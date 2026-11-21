@@ -491,11 +491,12 @@ def _ash(x, y, rnd):
 
 
 def _nebula(x, y, rnd):
-    c = rnd.choice(("#10303a", "#12343e", "#0e2c36"))
-    if rnd.random() < .06:
-        c = "#27c6e4"
-    elif rnd.random() < .05:
-        c = "#a6f6ff"
+    # dark teal stone washed with the nebula's light: soft patches, a rare glint
+    c = rnd.choice(("#10303a", "#12343e", "#0e2c36", "#143844"))
+    if math.sin(x * 0.9 + y * 0.5) > 0.7:
+        c = "#18404c"
+    if rnd.random() < .012:
+        c = "#5fd6ea"
     return c
 
 

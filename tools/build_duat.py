@@ -256,12 +256,16 @@ def objects(types, s8, s32, c8, c32):
 # ------------------------------------------------------------------------------------------------
 # the map
 
-W, H = 120, 118
-CX, CY = 60, 68                     # the dais's centre
+W, H = 140, 150
+CX, CY = 70, 88                     # the dais's centre
 HUB_R = 14.4                        # the dais: 29 squares across
-TRIAL_R, TRIAL_D = 10.5, 22         # trial platforms: radius, how far their centres are from the dais's
-KEEP_R = 10.2                       # the keepers' platforms
+TRIAL_R, TRIAL_D = 13.5, 25         # trial platforms: radius, how far their centres are from the dais's
+KEEP_R = 13.0                       # the keepers' platforms
+KEEP_DX, KEEP_DY = 40, 36           # where the four diagonal keepers are, east-west and north-south
 SPAWN_R = 2.6
+OVERLAP = 3                         # how far the dais hangs over each trial platform (at most FLOOR)
+BRIDGE_HALF = 1                     # a bridge or stair is 3 squares wide
+JETTY = 2                           # a bridge head: this many squares in, this many wider each side
 
 
 class Level:
@@ -270,7 +274,7 @@ class Level:
         self.ground = [[None] * W for _ in range(H)]
         self.obj = [[None] * W for _ in range(H)]
         self.region = [[None] * W for _ in range(H)]
-        self.bridge = set()         # squares of bridge or stair
+        self.bridge = set()         # squares of bridge, stair or bridge head
 
 
 PLATFORMS = [
@@ -280,106 +284,164 @@ PLATFORMS = [
     ("Trial East", (CX + TRIAL_D, CY), TRIAL_R, 1, "Duat Starstone"),
     ("Trial South", (CX, CY + TRIAL_D), TRIAL_R, 1, "Duat Starstone"),
     ("Trial West", (CX - TRIAL_D, CY), TRIAL_R, 1, "Duat Starstone"),
-    ("The Broken Wall", (CX, CY - 55), KEEP_R, 2, "Duat Marble"),
-    ("The Hall of Weighing", (CX + 31, CY - 31), KEEP_R, 2, "Duat Weighing Floor"),
-    ("The Nebula Shoals", (CX + 31, CY + 31), KEEP_R, 0, "Duat Nebula Stone"),
-    ("The Orrery", (CX - 31, CY + 31), KEEP_R, 2, "Duat Orrery Brass"),
-    ("The Forge of Stars", (CX - 31, CY - 31), KEEP_R, 0, "Duat Ember Ash"),
+    ("The Broken Wall", (CX, CY - TRIAL_D - TRIAL_R - 14 - KEEP_R), KEEP_R, 2, "Duat Marble"),
+    ("The Hall of Weighing", (CX + KEEP_DX, CY - KEEP_DY), KEEP_R, 2, "Duat Weighing Floor"),
+    ("The Nebula Shoals", (CX + KEEP_DX, CY + KEEP_DY), KEEP_R, 0, "Duat Nebula Stone"),
+    ("The Orrery", (CX - KEEP_DX, CY + KEEP_DY), KEEP_R, 2, "Duat Orrery Brass"),
+    ("The Forge of Stars", (CX - KEEP_DX, CY - KEEP_DY), KEEP_R, 0, "Duat Ember Ash"),
 ]
-# bridges: (from platform, to platform, axis, the column or row they run along); each runs
-# straight from the one's edge to the other's, climbing or dipping a floor in its middle
+# the stairs down from the dais, one to each trial platform
+STAIRS = ["Trial North", "Trial East", "Trial South", "Trial West"]
+# bridges: (from platform, to platform, axis they run along); each runs straight between the two,
+# on the row or column through the keeper's middle (or as near as the trial platform allows), climbing or dipping a
+# floor in its middle
 BRIDGES = [
-    ("Trial North", "The Broken Wall", "y", CX),
-    ("Trial North", "The Hall of Weighing", "x", CY - 30),
-    ("Trial East", "The Hall of Weighing", "y", CX + 30),
-    ("Trial East", "The Nebula Shoals", "y", CX + 30),
-    ("Trial South", "The Nebula Shoals", "x", CY + 30),
-    ("Trial South", "The Orrery", "x", CY + 30),
-    ("Trial West", "The Orrery", "y", CX - 30),
-    ("Trial West", "The Forge of Stars", "y", CX - 30),
-    ("Trial North", "The Forge of Stars", "x", CY - 30),
+    ("Trial North", "The Broken Wall", "y"),
+    ("Trial North", "The Hall of Weighing", "x"),
+    ("Trial East", "The Hall of Weighing", "y"),
+    ("Trial East", "The Nebula Shoals", "y"),
+    ("Trial South", "The Nebula Shoals", "x"),
+    ("Trial South", "The Orrery", "x"),
+    ("Trial West", "The Orrery", "y"),
+    ("Trial West", "The Forge of Stars", "y"),
+    ("Trial North", "The Forge of Stars", "x"),
 ]
-BRIDGE_HALF = 1     # a bridge is 3 squares wide
 
 
 def dist(x, y, c):
     return math.hypot(x + 0.5 - c[0], y + 0.5 - c[1])
 
 
+def deck(lift):
+    return "Duat Bridge" if lift == 0 else "Duat Ramp %d" % round(lift / RISE)
+
+
 def build_map():
     levels = [Level(k) for k in range(LEVELS)]
-    plat = {}
+    plat, squares = {}, {}
     for name, c, r, k, g in PLATFORMS:
-        plat[name] = (c, r, k)
-        lv = levels[k]
+        plat[name] = (c, r, k, g)
+        squares[name] = set()
         for y in range(H):
             for x in range(W):
                 # a little raggedness to the outline, as the islands have
                 wob = 0.35 * math.sin(x * 1.7 + y * 0.9) * math.cos(y * 1.3 - x * 0.4)
                 if dist(x, y, c) <= r + wob:
-                    lv.ground[y][x] = g
+                    assert levels[k].ground[y][x] is None, (name, x, y)
+                    levels[k].ground[y][x] = g
+                    squares[name].add((x, y))
 
-    # the stairs down from the dais to each trial platform: straight out along its axis, half a
-    # tile a square, from the dais's edge to the platform's floor
-    for name, (dx, dy) in (("Trial North", (0, -1)), ("Trial East", (1, 0)), ("Trial South", (0, 1)), ("Trial West", (-1, 0))):
+    def put(k, x, y, ground):
+        levels[k].ground[y][x] = ground
+        levels[k].bridge.add((x, y))
+
+    def carve(name, x, y):
+        # takes a square off a platform (where a bridge's head is cut straight, or a stair's well),
+        # unless a bridge is already there
+        k = plat[name][2]
+        if (x, y) in squares[name] and (x, y) not in levels[k].bridge:
+            levels[k].ground[y][x] = None
+            squares[name].discard((x, y))
+
+    def head(name, at, back, across):
+        # a bridge head on `name`: from the square `at` where its bridge meets it, JETTY squares
+        # back into the platform (`back` the step that way), JETTY squares wider than the bridge
+        # each side; and the platform cut straight across beside it, flush with its end, so the
+        # bridge meets a straight edge (as the Nexus islands' jetties)
+        k = plat[name][2]
+        for d in range(JETTY):
+            for s in range(-BRIDGE_HALF - JETTY, BRIDGE_HALF + JETTY + 1):
+                x, y = at[0] + back[0] * d + across[0] * s, at[1] + back[1] * d + across[1] * s
+                put(k, x, y, "Duat Bridge")
+                squares[name].add((x, y))
+        for d in range(1, 4):
+            for s in range(-BRIDGE_HALF - JETTY - 1, BRIDGE_HALF + JETTY + 2):
+                carve(name, at[0] - back[0] * d + across[0] * s, at[1] - back[1] * d + across[1] * s)
+
+    # the stairs down from the dais: out along the line between the centres, from the dais's edge
+    # down half a tile a square to the trial platform's floor, standing free in a well cut into
+    # that platform, with a bridge head at each end
+    for name in STAIRS:
+        (cx, cy), _, k, _ = plat[name]
+        step = (int(math.copysign(1, cx - CX)) if cx != CX else 0, int(math.copysign(1, cy - CY)) if cy != CY else 0)
+        across = (step[1], step[0])
         x, y = CX, CY
-        while levels[2].ground[y][x]:
-            x, y = x + dx, y + dy
-        for step in range(RAMPS + 1):
-            h = 2 * FLOOR - RISE * (step + 1)
-            k = int(h // FLOOR)
-            lift = round(h - k * FLOOR, 3)
+        while (x, y) in squares["Dais"]:
+            x, y = x + step[0], y + step[1]
+        top = (x - step[0], y - step[1])
+        for back in range(0, OVERLAP + 1):
+            for s in range(-BRIDGE_HALF - 1, BRIDGE_HALF + 2):
+                carve(name, x - step[0] * back + across[0] * s, y - step[1] * back + across[1] * s)
+        for n in range(RAMPS + 1):
+            h = 2 * FLOOR - RISE * (n + 1)
+            lift = round(h - FLOOR, 3)
+            sx, sy = x + step[0] * n, y + step[1] * n
+            if lift > 0:
+                for s in range(-BRIDGE_HALF - 1, BRIDGE_HALF + 2):
+                    carve(name, sx + across[0] * s, sy + across[1] * s)
             for s in range(-BRIDGE_HALF, BRIDGE_HALF + 1):
-                sx, sy = (x + s, y) if dx == 0 else (x, y + s)
-                g = "Duat Bridge" if lift == 0 else "Duat Ramp %d" % round(lift / RISE)
-                levels[k].ground[sy][sx] = g
-                levels[k].bridge.add((sx, sy))
-            x, y = x + dx, y + dy
+                put(1, sx + across[0] * s, sy + across[1] * s, deck(lift))
+        landing = (x + step[0] * (RAMPS + 1), y + step[1] * (RAMPS + 1))
+        head("Dais", top, (-step[0], -step[1]), across)
+        # the foot's head: on into the trial platform
+        for d in range(JETTY):
+            for s in range(-BRIDGE_HALF - JETTY, BRIDGE_HALF + JETTY + 1):
+                px, py = landing[0] + step[0] * d + across[0] * s, landing[1] + step[1] * d + across[1] * s
+                if (px, py) in squares[name] or abs(s) <= BRIDGE_HALF:
+                    put(1, px, py, "Duat Bridge")
+                    squares[name].add((px, py))
 
     # the bridges between trial platforms and keepers
-    for a, b, axis, line in BRIDGES:
-        (ca, ra, ka), (cb, rb, kb) = plat[a], plat[b]
-        if axis == "x":
-            span = sorted((ca[0], cb[0]))
-            along = range(int(span[0]), int(span[1]) + 1)
-            sq = lambda t, s: (t, line + s)
-            pos = lambda t: (t, line)
-        else:
-            span = sorted((ca[1], cb[1]))
-            along = range(int(span[0]), int(span[1]) + 1)
-            sq = lambda t, s: (line + s, t)
-            pos = lambda t: (line, t)
-        # the squares between the two platforms' edges, from a's side to b's
-        ts = [t for t in along if levels[ka].ground[pos(t)[1]][pos(t)[0]] is None and levels[kb].ground[pos(t)[1]][pos(t)[0]] is None]
-        if (ca[0] if axis == "x" else ca[1]) > (cb[0] if axis == "x" else cb[1]):
-            ts.reverse()
-        assert len(ts) >= RAMPS + 2 * (ka != kb), (a, b, len(ts))
+    for a, b, axis in BRIDGES:
+        (ca, ra, ka, _), (cb, rb, kb, _) = plat[a], plat[b]
+        i, j = (0, 1) if axis == "x" else (1, 0)         # i: along the bridge, j: across it
+        # as near the middle of each as both allow: the keeper's middle, kept well inside the trial
+        # platform's side
+        line = int(round(min(max(cb[j], ca[j] - ra + 3), ca[j] + ra - 3) - 0.5))
+        sgn = 1 if cb[i] > ca[i] else -1
+        step = (sgn, 0) if axis == "x" else (0, sgn)
+        across = (0, 1) if axis == "x" else (1, 0)
+
+        def at(t, line=line, axis=axis):
+            return (t, line) if axis == "x" else (line, t)
+        t = int(ca[i])
+        while at(t) in squares[a] or at(t + sgn) in squares[a]:
+            t += sgn
+        a_end = t - sgn
+        t = int(cb[i])
+        while at(t) in squares[b] or at(t - sgn) in squares[b]:
+            t -= sgn
+        b_end = t + sgn
+        head(a, at(a_end), (-step[0], -step[1]), across)
+        head(b, at(b_end), step, across)
+        ts = list(range(a_end + sgn, b_end, sgn))
         n = len(ts)
+        assert n >= RAMPS + 3, (a, b, n)
         climb = (kb - ka) * FLOOR
         ramp_from = (n - (RAMPS + 1)) // 2 if ka != kb else n
-        for i, t in enumerate(ts):
-            if i < ramp_from:
+        for idx, t in enumerate(ts):
+            if idx < ramp_from:
                 h = ka * FLOOR
-            elif i <= ramp_from + RAMPS:
-                h = ka * FLOOR + climb * (i - ramp_from + 1) / (RAMPS + 1)
+            elif idx <= ramp_from + RAMPS:
+                h = ka * FLOOR + climb * (idx - ramp_from + 1) / (RAMPS + 1)
             else:
                 h = kb * FLOOR
             k = int(round(h, 3) // FLOOR)
             lift = round(h - k * FLOOR, 3)
             for s in range(-BRIDGE_HALF, BRIDGE_HALF + 1):
-                x, y = sq(t, s)
-                if levels[k].ground[y][x] is not None and (x, y) not in levels[k].bridge:
-                    continue        # a platform's round edge, beside the bridge's middle
-                levels[k].ground[y][x] = "Duat Bridge" if lift == 0 else "Duat Ramp %d" % round(lift / RISE)
-                levels[k].bridge.add((x, y))
+                x, y = at(t)[0] + across[0] * s, at(t)[1] + across[1] * s
+                assert levels[k].ground[y][x] is None or (x, y) in levels[k].bridge, (a, b, x, y)
+                put(k, x, y, deck(lift))
 
-    # rims: a platform's edge squares, railed, except where a bridge or stair meets it
-    near_bridge = set()
+    # rims: a platform's edge squares, railed, except beside a bridge, stair or bridge head
+    near_bridge = {}
     for lv in levels:
+        near = set()
         for (x, y) in lv.bridge:
             for ddx in (-1, 0, 1):
                 for ddy in (-1, 0, 1):
-                    near_bridge.add((x + ddx, y + ddy))
+                    near.add((x + ddx, y + ddy))
+        near_bridge[lv.k] = near
     for lv in levels:
         edge = []
         for y in range(1, H - 1):
@@ -387,7 +449,7 @@ def build_map():
                 g = lv.ground[y][x]
                 if g is None or (x, y) in lv.bridge:
                     continue
-                if any(lv.ground[y + b][x + a] is None for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))) and (x, y) not in near_bridge:
+                if any(lv.ground[y + b][x + a] is None for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))) and (x, y) not in near_bridge[lv.k]:
                     edge.append((x, y))
         for x, y in edge:
             lv.ground[y][x] = "Duat Rim"
