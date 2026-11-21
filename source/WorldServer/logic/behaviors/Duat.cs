@@ -124,6 +124,7 @@ namespace WorldServer.logic.behaviors
         public readonly HashSet<string> Open = new();
         public bool Objective;                              // the last survival's
         public int Survivals;                               // done so far: what each one takes from you grows
+        public readonly HashSet<int> CrawlDone = new();     // players whose opening crawl is over (/skipcrawl)
 
         public DuatRun()
         {
@@ -203,6 +204,9 @@ namespace WorldServer.logic.behaviors
             public string SealedFor = "";
             public bool Named;
             public bool Sent;
+            // the opening crawl: who has come in, and how long each still held has been
+            public readonly HashSet<int> Seen = new();
+            public readonly Dictionary<int, int> Held = new();
         }
 
         protected override void OnStateEntry(Entity host, TickTime time, ref object state) => state = new Run();
@@ -216,6 +220,7 @@ namespace WorldServer.logic.behaviors
             run.Ms += time.ElapsedMsDelta;
             Guard(world, time, run, duat);
             var k = DuatUtil.Find(world, DuatUtil.Kheperu);
+            Crawl(world, time, run, duat, k);
 
             switch (run.Phase)
             {
@@ -387,7 +392,7 @@ namespace WorldServer.logic.behaviors
         private static void Home(World world, TickTime time)
         {
             var i = 0;
-            foreach (var p in DuatUtil.Living(world))
+            foreach (var p in DuatUtil.Living(world).Where(p => !DuatLayout.OnPlatform(p, "Antechamber", 2)))
             {
                 var a = i++ * 0.9;
                 p.TeleportPosition(time, DuatLayout.CentreX + (float)Math.Cos(a) * 2.5f, DuatLayout.CentreY + 3 + (float)Math.Sin(a) * 1.5f, true, DuatLayout.Height(2));
@@ -404,6 +409,81 @@ namespace WorldServer.logic.behaviors
                 var a = i++ * 1.1;
                 p.TeleportPosition(time, lx + (float)Math.Cos(a) * 1.5f, ly + (float)Math.Sin(a) * 1.5f, true, DuatLayout.Height(1));
             }
+        }
+
+        // The opening crawl. Everyone arrives on the Antechamber, joined to nothing, and is shown
+        // the crawl (ShowEffect 42 on them, the Rust client's crawl.rs) and held there meanwhile:
+        // paralysed, silenced and invincible, their pets in stasis. When their client says it's
+        // over (/skipcrawl: played out or skipped), or after CrawlHoldMs whatever it says (older
+        // clients say nothing), they're sent on to wherever the others are, invincible for 3 s.
+        private const int CrawlHoldMs = 37500;
+        private const int CrawlStartMs = 1500;
+        private const short CrawlEffect = 42;
+
+        private static void Crawl(World world, TickTime time, Run run, DuatRun duat, Enemy k)
+        {
+            foreach (var p in DuatUtil.Living(world))
+            {
+                if (run.Seen.Add(p.Id))
+                    run.Held[p.Id] = 0;
+                if (!run.Held.TryGetValue(p.Id, out var held))
+                    continue;
+                held += time.ElapsedMsDelta;
+                run.Held[p.Id] = held;
+                // a moment in, once their client has them in the world, the crawl starts
+                if (held >= CrawlStartMs && held - time.ElapsedMsDelta < CrawlStartMs)
+                {
+                    p.Client.SendPacket(new ShowEffect
+                    {
+                        EffectType = (EffectType)CrawlEffect,
+                        TargetObjectId = p.Id,
+                        Pos1 = new Position(p.X, p.Y),
+                        Pos2 = new Position(0, 0),
+                        Color = new ARGB(0xFFFFFFFF),
+                    });
+                }
+                if (held > CrawlStartMs && duat.CrawlDone.Remove(p.Id) || held >= CrawlHoldMs)
+                {
+                    run.Held.Remove(p.Id);
+                    var (x, y, z) = Rally(run, duat, k);
+                    p.TeleportPosition(time, x + (float)(Random.NextDouble() - 0.5) * 2, y + (float)(Random.NextDouble() - 0.5) * 2, true, z);
+                    p.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invincible, 3000));
+                    continue;
+                }
+                if (held % 400 < time.ElapsedMsDelta)
+                {
+                    p.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Paralyzed, 700));
+                    p.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Silenced, 700));
+                    p.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invincible, 700));
+                    foreach (var pet in world.Pets.Values)
+                        if (DuatLayout.OnPlatform(pet, "Antechamber", 3))
+                            pet.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Stasis, 700));
+                }
+            }
+        }
+
+        // Where someone coming out of the crawl joins the others: at a keeper's fight, on its
+        // platform by the bridge's head; in a survival or an open stretch, on that trial platform;
+        // otherwise on the dais.
+        private static (float X, float Y, float Z) Rally(Run run, DuatRun duat, Enemy k)
+        {
+            var dais = (DuatLayout.CentreX, DuatLayout.CentreY + 3, DuatLayout.Height(2));
+            if (run.Phase is Phase.KeeperGo or Phase.KeeperFight && duat.Platform != null)
+            {
+                var keeper = DuatLayout.Platform(duat.Platform);
+                var from = DuatLayout.Platform(DuatLayout.Keepers.First(kp => kp.Platform == duat.Platform).From);
+                var (dx, dy) = (from.X - keeper.X, from.Y - keeper.Y);
+                var d = MathF.Max(0.01f, MathF.Sqrt(dx * dx + dy * dy));
+                return (keeper.X + dx / d * (keeper.R - 4), keeper.Y + dy / d * (keeper.R - 4), DuatLayout.Height(keeper.Floor));
+            }
+            var st = k?.CurrentState?.Name ?? "";
+            if (run.Phase == Phase.Cycle && duat.Platform != null &&
+                (st.EndsWith(" Survive") || st.EndsWith(" Judge") || st.StartsWith("Open") || st.EndsWith(" Send") && run.Sent))
+            {
+                var (lx, ly) = DuatLayout.Landing(duat.Platform);
+                return (lx, ly, DuatLayout.Height(1));
+            }
+            return dais;
         }
 
         // the seals: a shimmer at both ends of every way that isn't open, and whoever steps onto a

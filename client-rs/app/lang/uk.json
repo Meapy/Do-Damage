@@ -1928,5 +1928,13 @@
 "Your forge storage hasn't enough for that yet.": "У запасах кузні поки не вистачає.",
 "Your {form}, not tempered yet, {where_}": "Ваш {form}, ще не загартований, {where_}",
 "Your {form}, rank {rank} of V, {where_}": "Ваш {form}, ранг {rank} з V, {where_}",
-"{title}: {events} event bosses defeated": "{title}: переможено босів подій: {events}"
+"{title}: {events} event bosses defeated": "{title}: переможено босів подій: {events}",
+"The Black Between": "The Black Between",
+"Part II": "Частина II",
+"The Duat": "Дуат",
+"Before the realm had a name, before the Mad God, there was the Between: the dark that holds the stars apart. In it dwelt one older than any god the realm remembers.": "Перш ніж царство отримало ім'я, перш ніж з'явився Божевільний бог, існувало Поміжжя — темрява, що тримає зорі окремо. У ній мешкав той, хто старший за будь-якого бога, якого пам'ятає царство.",
+"Oryx was a knight once, of a kingdom now fallen to shards. He spoke the incantation that made him a god, and with his godhood he raised a wall: a realm to stand between the world and the dark. For an age he held it shut. It cost him his mind.": "Колись Oryx був лицарем королівства, що нині розбите вщент. Він промовив закляття, яке зробило його богом, і своєю божественною силою звів стіну — царство, що стоїть між світом і темрявою. Цілу епоху він тримав її замкненою. Це коштувало йому розуму.",
+"You broke his castle, his cellar, his sanctuary, his inferno and his heaven. When the last Oryx fell, the wall fell with him.": "Ви зруйнували його замок, його льох, його святилище, його пекло і його небеса. Коли впав останній Oryx, разом із ним упала і стіна.",
+"You met the shadow he cast, and his children. Now his Rift stands open, and you have followed it home, into the Duat, to the feet of Kheperu, the Many-Formed.": "Ви зустріли тінь, яку він відкидав, і його дітей. Тепер його Розлом відкритий, і ви пішли за ним додому, у Дуат, до ніг Kheperu, Багатоликого.",
+"Click or press Escape to skip": "Клацніть або натисніть Esc, щоб пропустити"
 }

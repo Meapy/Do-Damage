@@ -1928,5 +1928,13 @@
 "Your forge storage hasn't enough for that yet.": "Demirhane deponda bunun için henüz yeterli yok.",
 "Your {form}, not tempered yet, {where_}": "{form} eşyan, henüz tavlanmadı, {where_}",
 "Your {form}, rank {rank} of V, {where_}": "{form} eşyan, V üzerinden {rank}. derece, {where_}",
-"{title}: {events} event bosses defeated": "{title}: {events} olay patronu yenildi"
+"{title}: {events} event bosses defeated": "{title}: {events} olay patronu yenildi",
+"The Black Between": "The Black Between",
+"Part II": "Bölüm II",
+"The Duat": "Duat",
+"Before the realm had a name, before the Mad God, there was the Between: the dark that holds the stars apart. In it dwelt one older than any god the realm remembers.": "Diyarın bir adı olmadan önce, Deli Tanrı'dan önce, Ara vardı: yıldızları birbirinden ayrı tutan karanlık. İçinde, diyarın hatırladığı her tanrıdan daha yaşlı biri yaşıyordu.",
+"Oryx was a knight once, of a kingdom now fallen to shards. He spoke the incantation that made him a god, and with his godhood he raised a wall: a realm to stand between the world and the dark. For an age he held it shut. It cost him his mind.": "Oryx bir zamanlar, artık paramparça olmuş bir krallığın şövalyesiydi. Onu tanrı yapan büyüyü okudu ve tanrılığıyla bir duvar yükseltti: dünya ile karanlık arasında duran bir diyar. Bir çağ boyunca onu kapalı tuttu. Bu ona aklına mal oldu.",
+"You broke his castle, his cellar, his sanctuary, his inferno and his heaven. When the last Oryx fell, the wall fell with him.": "Onun kalesini, mahzenini, tapınağını, cehennemini ve cennetini yıktın. Son Oryx düştüğünde duvar da onunla birlikte düştü.",
+"You met the shadow he cast, and his children. Now his Rift stands open, and you have followed it home, into the Duat, to the feet of Kheperu, the Many-Formed.": "Onun saldığı gölgeyle ve çocuklarıyla karşılaştın. Şimdi Yarığı açık duruyor ve onu evine kadar, Duat'a, Çok Biçimli Kheperu'nun ayaklarına dek izledin.",
+"Click or press Escape to skip": "Geçmek için tıkla ya da Escape'e bas"
 }

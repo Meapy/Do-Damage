@@ -16,6 +16,7 @@ mod crosshair;
 mod crucible;
 mod aurorasky;
 mod cruciblesky;
+mod crawl;
 mod death;
 mod emotes;
 mod events;
@@ -2266,6 +2267,15 @@ impl App {
         // Dying: a key (after a moment) skips to the end; it does nothing else.
         let now = self.now();
         if let Phase::Playing(game) = &mut self.phase {
+            // The Duat's opening crawl: Escape, Space or Enter skips it; nothing else meanwhile.
+            if let Some(at) = game.crawl {
+                if pressed && !repeat && crawl::can_skip(now - at) && matches!(code, KeyCode::Escape | KeyCode::Space | KeyCode::Enter) {
+                    game.crawl = None;
+                    game.say(crawl::DONE);
+                }
+                self.keys.clear();
+                return;
+            }
             if let Some(d) = &mut game.dying {
                 if pressed && !repeat && d.skipped_at.is_none() && now - d.at >= game::DYING_SKIP_MS {
                     d.skipped_at = Some(now);
@@ -2552,6 +2562,13 @@ impl App {
         let now = self.now();
         let dt = (now - self.last_frame).clamp(0, 200);
         self.last_frame = now;
+        // the Duat's opening crawl, played out: tell the server, which sends us on
+        if let Phase::Playing(game) = &mut self.phase {
+            if game.crawl.is_some_and(|at| now - at >= crawl::CRAWL_MS) {
+                game.crawl = None;
+                game.say(crawl::DONE);
+            }
+        }
         prof::start();
         // Fullscreen changed in the options or by F11. The window keeps its windowed size and
         // place to go back to; `Resized` follows, which resizes the surface.
@@ -2844,6 +2861,18 @@ impl App {
                 self.settings.save();
             }
             return;
+        }
+        // The Duat's opening crawl: a click skips it; the mouse does nothing else meanwhile.
+        if let Phase::Playing(game) = &mut self.phase {
+            if let Some(at) = game.crawl {
+                let clicked = self.clicks.drain(..).any(|(down, _)| down);
+                if clicked && crawl::can_skip(now - at) {
+                    game.crawl = None;
+                    game.say(crawl::DONE);
+                }
+                self.mouse_down = false;
+                self.autofire = false;
+            }
         }
         // Dying: the mouse does nothing but skip to the end (after a moment); the windows close.
         if let Phase::Playing(game) = &mut self.phase {
@@ -4078,6 +4107,11 @@ impl App {
             let (w, h) = renderer.size();
             let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
             death::draw(&mut ui, d, lay.camera_point(self.settings.centered), (w as f32, h as f32), now);
+        }
+        if let Phase::Playing(Game { crawl: Some(at), .. }) = &self.phase {
+            let (w, h) = renderer.size();
+            let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
+            crawl::draw(&mut ui, now - at, (w as f32, h as f32), now);
         }
         // Lingering at the grave: the banner (how we died, who we follow, Continue).
         self.grave_ui.buttons.clear();

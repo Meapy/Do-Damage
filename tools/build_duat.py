@@ -354,6 +354,9 @@ PLATFORMS = [
     ("The Nebula Shoals", (CX + KEEP_DX, CY + KEEP_DY), KEEP_R, 0, "Duat Nebula Stone"),
     ("The Orrery", (CX - KEEP_DX, CY + KEEP_DY), KEEP_R, 2, "Duat Orrery Brass"),
     ("The Forge of Stars", (CX - KEEP_DX, CY - KEEP_DY), KEEP_R, 0, "Duat Ember Ash"),
+    # where players arrive, joined to nothing: held here, safe, while the opening crawl plays,
+    # then sent on to wherever the others are (DuatConductor)
+    ("Antechamber", (CX, CY + 54), 5.5, 0, "Duat Dais"),
 ]
 # the stairs down from the dais, one to each trial platform
 STAIRS = ["Trial North", "Trial East", "Trial South", "Trial West"]
@@ -528,11 +531,12 @@ def build_map():
 
     # the Duat's heart (DuatConductor), just north of where players arrive
     levels[2].obj[CY - 5][CX] = "Duat Heart"
-    # where players arrive: the middle of the dais
+    # where players arrive: the middle of the Antechamber
+    ante = plat["Antechamber"][0]
     for y in range(H):
         for x in range(W):
-            if dist(x, y, (CX + 0.5, CY + 0.5)) <= SPAWN_R:
-                levels[2].region[y][x] = "Spawn"
+            if dist(x, y, ante) <= SPAWN_R:
+                levels[0].region[y][x] = "Spawn"
     return levels
 
 

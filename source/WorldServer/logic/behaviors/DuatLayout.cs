@@ -20,6 +20,7 @@ namespace WorldServer.logic.behaviors
             ("The Nebula Shoals", 110.0f, 124.0f, 13.0f, 0),
             ("The Orrery", 30.0f, 124.0f, 13.0f, 2),
             ("The Forge of Stars", 30.0f, 52.0f, 13.0f, 0),
+            ("Antechamber", 70.0f, 142.0f, 5.5f, 0),
         };
 
         // a stair ("Stair <trial platform>") or bridge ("Bridge <from>|<to>"): its squares as x,y,floor;...

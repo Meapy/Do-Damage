@@ -58,6 +58,8 @@ pub struct Game {
     pub guide: crate::guide::Guide,
     /// When a white bag last landed near us (its flash round the view, `whitebag`).
     pub white_bag_at: Option<i32>,
+    /// When the Duat's opening crawl began, while it plays (`crawl`).
+    pub crawl: Option<i32>,
     /// How many worlds we've entered (each `MapInfo`): a new one clears the windows' searches.
     pub maps_entered: u32,
     /// How many times we've changed worlds.
@@ -443,6 +445,7 @@ impl Game {
             guide_on: true,
             guide: crate::guide::Guide::default(),
             white_bag_at: None,
+            crawl: None,
             maps_entered: 0,
             reconnects: 0,
             camera_angle: DEFAULT_CAMERA_ANGLE,
@@ -751,6 +754,7 @@ impl Game {
                 self.quest = None;
                 self.guide.clear();
                 self.white_bag_at = None;
+                self.crawl = None;
                 self.map_key = (self.hello.game_id, info.name.clone(), info.width as i32, info.height as i32);
                 let mut world = World::new(info.width as i32, info.height as i32, &info.display_name, info.seed);
                 world.background = info.background;
@@ -1282,6 +1286,10 @@ impl Game {
             }
             ServerMessage::Aoe(a) => self.particles.aoe(a.pos.x as f64, a.pos.y as f64, a.radius as f64, a.color),
             ServerMessage::ShowEffect(e) => {
+                // the Duat's opening crawl, on us
+                if e.effect_type == crate::crawl::EFFECT && Some(e.target_object_id) == world.me && self.crawl.is_none() {
+                    self.crawl = Some(now);
+                }
                 // an Ascendant's forcefield (Forcefield.cs), or a Realmforged power's (look 85, its
                 // percent in `object_type` / 32): kept for our hits' numbers, however faint other
                 // players' effects are drawn
