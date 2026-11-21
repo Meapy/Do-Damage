@@ -254,7 +254,9 @@ struct GroundMark {
     start: i32,
     ms: i32,
     /// 0: a circle filling in; 1: the Mysterious One's rift opening out; 2: where a boss that
-    /// teleports is about to appear (pos2.y 0, 1 and -1).
+    /// teleports is about to appear; 3: a steady tint of colour, 4: a steady ring, neither filling
+    /// nor flashing (the Duat's halves, auras and marks on players, which older clients draw as
+    /// plain circles) (pos2.y 0, 1, -1, -2 and -3).
     style: u8,
     /// The height it lies at (ours when it came) and so its floor, on stacked floors: drawn with
     /// that floor's ground, not under a raised one.
@@ -684,7 +686,17 @@ impl Particles {
             // style (negative for a boss's arrival, which clients before it drew as a plain mark)
             40 => {
                 let radius = (p2.0).clamp(0.2, 20.0);
-                let style = if p2.1 >= 0.5 { 1 } else if p2.1 <= -0.5 { 2 } else { 0 };
+                let style = if p2.1 >= 0.5 {
+                    1
+                } else if p2.1 <= -2.5 {
+                    4
+                } else if p2.1 <= -1.5 {
+                    3
+                } else if p2.1 <= -0.5 {
+                    2
+                } else {
+                    0
+                };
                 let z = world.my_z();
                 let level = world.levels.as_ref().map_or(0, |l| ((z + 0.01) / l.height).floor().max(0.0) as u8);
                 self.marks.push(GroundMark { x: p1.0, y: p1.1, radius, color, start: now, ms: e.duration.clamp(1, 20_000), style, z, level });
@@ -748,7 +760,7 @@ impl Particles {
     pub fn update(&mut self, world: &World, now: i32, dt: i32) {
         self.floor = world.my_z();
         self.now = now;
-        self.marks.retain(|m| now - m.start < m.ms + MARK_FLASH);
+        self.marks.retain(|m| now - m.start < m.ms + if m.style >= 3 { 0 } else { MARK_FLASH });
         for (_, e) in self.delayed.extract_if(.., |(at, _)| *at <= now).collect::<Vec<_>>() {
             self.relic(&e, world, now);
         }
@@ -1245,6 +1257,22 @@ impl Particles {
                     renderer.triangle(renderer.white(), [centre, at(r, a0), at(r, a1)], [[0.5, 0.5]; 3], Tint::color(rgb, alpha));
                 }
             };
+            // the steady ones: a tint, or a ring, for as long as they last
+            if m.style == 3 {
+                disc(renderer, m.radius, m.color, 0.2);
+                continue;
+            }
+            if m.style == 4 {
+                let inner = (m.radius - 0.14).max(0.0);
+                for i in 0..SIDES {
+                    let (a0, a1) = (2.0 * PI * i as f64 / SIDES as f64, 2.0 * PI * (i + 1) as f64 / SIDES as f64);
+                    let (o0, o1, i0, i1) = (at(m.radius, a0), at(m.radius, a1), at(inner, a0), at(inner, a1));
+                    let tint = Tint::color(m.color, 0.85);
+                    renderer.triangle(renderer.white(), [o0, o1, i1], [[0.5, 0.5]; 3], tint);
+                    renderer.triangle(renderer.white(), [o0, i1, i0], [[0.5, 0.5]; 3], tint);
+                }
+                continue;
+            }
             if flash {
                 let rgb = match m.style {
                     1 => 0xE0B0FF,
@@ -1518,7 +1546,7 @@ mod tests {
     fn arrival_marks_have_their_own_style() {
         let world = World::new(10, 10, "test", 1);
         let mut p = Particles::default();
-        for (y, style) in [(0.0, 0), (1.0, 1), (-1.0, 2)] {
+        for (y, style) in [(0.0, 0), (1.0, 1), (-1.0, 2), (-2.0, 3), (-3.0, 4)] {
             let mut e = effect(40, 99, (5.0, 5.0), (1.2, y));
             e.duration = 800;
             p.show_effect(&e, &world, 1000);

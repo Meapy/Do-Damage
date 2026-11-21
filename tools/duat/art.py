@@ -555,3 +555,173 @@ def floor_tiles(name):
 def rim_face(seed):
     """Where a platform's edge drops: dressed pale stone in courses (a ground's `<Face>`)."""
     return underside("Duat Underside Rim", seed)
+
+
+# -------------------------------------------------------------------------------------------------
+# the run's other pieces: keepers, Oryx's echo, wardstones, the flame spirits, seals, shots
+
+ROOT = os.path.dirname(os.path.dirname(HERE))
+GOLD = R("#6a4410", "#b07e1c", "#e8b848", "#fff0b0")
+TURQ = R("#0c5a5a", "#16a0a0", "#4ae0d0", "#c0fff6")
+
+
+def seal(frame=0):
+    """A bridge he hasn't opened: a shimmer of both his lights across the way (8x8)."""
+    cv = Canvas(8, 8)
+    for y in range(8):
+        for x in range(8):
+            v = math.sin(x * 1.3 + y * 0.7 + frame * 1.6) + math.sin(y * 1.1 - frame)
+            if v > 0.6:
+                cv.px(x, y, CYAN[2] if (x + y + frame) % 2 else LIME[2], 170)
+            elif v > -0.2:
+                cv.px(x, y, "#a6f6ff", 70)
+    return cv.img
+
+
+def flame_spirit(ramp, frame=0, seed=0):
+    """One of his two flames let loose (the Two Flames), 32x32: a tall flame with two dark eyes."""
+    cv = Canvas()
+    flame(cv, 16, 29, 22, 11, ramp, frame, seed=seed)
+    cv.px(14, 17, VOIDC)
+    cv.px(18, 17, VOIDC)
+    return cv.img
+
+
+def wardstone(lit=False):
+    """One of Oryx's wardstones (32x32 cell, the stone itself 11 wide): white marble banded in
+    gold, a turquoise rune; lit, the rune burns."""
+    cv = Canvas()
+    marble = R("#6a6a78", "#a8a8b8", "#dcdce6", "#ffffff")
+    body = poly_mask([(16, 8), (21, 12), (21, 29), (11, 29), (11, 12)])
+    cv.shade(body, marble, grad=lambda x, y: 2 if x < 16 else 1)
+    for x in range(11, 22):
+        cv.px(x, 14, GOLD[2])
+        cv.px(x, 27, GOLD[1])
+    rune = [(16, 17), (16, 18), (16, 19), (16, 20), (16, 21), (15, 18), (17, 18), (14, 20), (18, 20), (16, 23)]
+    for (x, y) in rune:
+        cv.px(x, y, TURQ[3] if lit else TURQ[1])
+    if lit:
+        for (x, y) in rune:
+            for dx in (1, -1):
+                if (x + dx, y) not in rune:
+                    cv.px(x + dx, y, TURQ[2], 120)
+    for (x, y) in ((9, 30), (14, 31), (19, 31), (23, 30)):
+        cv.px(x, y, "#a6b0ff")
+    return cv.img
+
+
+def oryx_echo(frame=0):
+    """An echo of Oryx, the Ascended God: his own sprite (Oryx 5's, from his Elysium) at twice
+    the size, see-through and all gold."""
+    path = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "images", "ElysiumOryx16x16.png")
+    sheet = Image.open(path).convert("RGBA")
+    cell = sheet.crop((frame * 16, 0, frame * 16 + 16, 16)).resize((32, 32), Image.NEAREST)
+    out = Image.new("RGBA", (32, 32))
+    for y in range(32):
+        for x in range(32):
+            r, g, b, a = cell.getpixel((x, y))
+            if a:
+                lum = (r * 0.3 + g * 0.55 + b * 0.15) / 255
+                k = 0.55 + lum * 0.9
+                out.putpixel((x, y), (min(255, int(255 * k)), min(255, int(214 * k)), min(255, int(110 * k)), 200))
+    return out
+
+
+def apepheth(frame=0):
+    """Apepheth, the Coil Unending (32x32): a comet serpent in a coil, cyan scales darkening to
+    the void at the tail, its head raised, one lime eye."""
+    cv = Canvas()
+    scale = R("#05303a", "#0d6a80", "#27b6d4", "#a6f6ff")
+    dark = R("#020406", "#06141a", "#0a2a34", "#127a90")
+    for i in range(34, -1, -1):
+        t = i / 34
+        a = t * 9.5 + frame * 0.25
+        rr = 2.5 + t * 8.5
+        x, y = 16 + math.cos(a) * rr, 20 + math.sin(a) * rr * 0.62
+        size = 1.3 + t * 2.3
+        cv.shade(ell_mask(x, y, size, size * 0.85), scale if t > 0.25 else dark)
+    for k in range(6):
+        cv.shade(ell_mask(25 - k * 0.6, 17 - k * 1.6, 2.6, 2.2), scale)
+    head = poly_mask([(20, 4), (27, 3), (29, 6), (27, 9), (21, 9), (19, 7)])
+    cv.shade(head, scale, grad=lambda x, y: 2 if y < 6 else 1)
+    cv.px(25, 5, LIME[3])
+    cv.px(26, 5, LIME[2])
+    cv.px(29, 7 + frame % 2, "#ff6a6a")
+    for k in range(5):
+        cv.px(14 - k * 1.5, 21 + k * 0.4, "#a6f6ff", 200 - k * 35)
+    return cv.img
+
+
+def hour_keeper(frame=0):
+    """The Hour Keeper (32x32): a broken orrery of brass rings round a dial, its hand turning,
+    planets on the rings."""
+    cv = Canvas()
+    brass = R("#4a3812", "#8a6820", "#d0a840", "#fff0b0")
+    for rx, ry, tilt in ((13, 5, 0.3), (11, 9, -0.5), (8, 11, 1.2)):
+        for i in range(90):
+            a = i / 90 * 6.283
+            x = math.cos(a) * rx
+            y = math.sin(a) * ry
+            xr = x * math.cos(tilt) - y * math.sin(tilt)
+            yr = x * math.sin(tilt) + y * math.cos(tilt)
+            if (i // 6) % 5 != 4:
+                cv.px(16 + xr, 16 + yr, brass[2] if math.sin(a) < 0 else brass[1])
+    cv.shade(ell_mask(16, 16, 4.6, 4.6), R("#1a2a30", "#2e4a52", "#5a8a90", "#c0f0f0"))
+    for k in range(12):
+        a = k / 12 * 6.283
+        cv.px(16 + math.cos(a) * 3.6, 16 + math.sin(a) * 3.6, brass[3])
+    a = frame * 1.571 - 1.571
+    for t in range(4):
+        cv.px(16 + math.cos(a) * t, 16 + math.sin(a) * t, LIME[3] if t > 1 else "#ffffff")
+    for k, (ramp, ang) in enumerate(((CYAN, 0.6 + frame * 0.4), (LIME, 2.6 - frame * 0.3), (GOLD, 4.4 + frame * 0.2))):
+        orb(cv, 16 + math.cos(ang) * (12 - k * 2), 16 + math.sin(ang) * (5 + k * 3), 1.6, ramp)
+    return cv.img
+
+
+def starwright(frame=0, strike=False):
+    """The Starwright (32x32): a hulking smith of black ash in a leather apron, lime embers for
+    eyes, a great hammer raised (or brought down, striking)."""
+    cv = Canvas()
+    ash = R("#101010", "#1e1e1a", "#34342c", "#4c4c40")
+    leather = R("#2a1a0c", "#4a2e16", "#6a4422", "#8a5a30")
+    steel = R("#4a5060", "#7c8496", "#b8c0d0", "#f0f4ff")
+    cv.shade(poly_mask([(11, 12), (21, 12), (24, 18), (23, 29), (9, 29), (8, 18)]), ash)
+    cv.shade(poly_mask([(12, 17), (20, 17), (21, 29), (11, 29)]), leather)
+    cv.shade(ell_mask(16, 9, 4.2, 4.2), ash)
+    cv.px(14, 9, LIME[3])
+    cv.px(18, 9, LIME[3])
+    cv.px(14, 10, LIME[1])
+    cv.px(18, 10, LIME[1])
+    for (x, y) in ((13, 22), (18, 25), (15, 27), (10, 20), (22, 21)):
+        cv.px(x, y, LIME[2] if (x + frame) % 2 else "#e4ff9c")
+    if strike:
+        cv.shade(poly_mask([(22, 16), (24, 15), (27, 26), (25, 27)]), leather)
+        cv.shade(poly_mask([(21, 25), (31, 25), (31, 30), (21, 30)]), steel)
+        for x in range(20, 32):
+            cv.px(x, 31, LIME[2], 200)
+    else:
+        cv.shade(poly_mask([(21, 14), (23, 13), (27, 4), (25, 3)]), leather)
+        cv.shade(poly_mask([(21, 1), (31, 1), (31, 6), (21, 6)]), steel)
+        cv.px(26, 0, LIME[3])
+    cv.shade(poly_mask([(8, 14), (10, 13), (8, 22), (6, 21)]), ash)
+    return cv.img
+
+
+def shot(kind):
+    cv = Canvas(8, 8)
+    if kind == "Wardlight":
+        orb(cv, 4, 4, 2.6, TURQ, glow=GOLD[2])
+    elif kind == "Star Ember":
+        for (x, y) in ((4, 1), (4, 2), (4, 5), (4, 6), (1, 4), (2, 4), (5, 4), (6, 4)):
+            cv.px(x, y, LIME[2])
+        for (x, y) in ((3, 3), (5, 5), (3, 5), (5, 3)):
+            cv.px(x, y, "#e4ff9c")
+        cv.px(4, 4, "#ffffff")
+    elif kind == "Hour Spark":
+        cv.shade(poly_mask([(4, 0.5), (6, 4), (4, 7.5), (2, 4)]), R("#4a3812", "#8a6820", "#d0a840", "#fff0b0"))
+        cv.px(4, 4, "#ffffff")
+    elif kind == "Unbound Flame":
+        for (x, y) in ell_mask(4, 4, 3.4, 3.4):
+            cv.px(x, y, CYAN[3] if x < 3 else (LIME[3] if x > 4 else "#ffffff"))
+        cv.px(4, 4, "#ffffff")
+    return cv.img

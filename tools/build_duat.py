@@ -153,89 +153,154 @@ DJET, NEHEH = "Djet Shard", "Neheh Flame"
 
 def objects(types, s8, s32, c8, c32):
     out = []
-    for name, img in ((DJET, art.djet_shard()), (NEHEH, art.neheh_flame()), ("Twinflame Orb", art.kheperu_spiral())):
+    shots = [(DJET, art.djet_shard()), (NEHEH, art.neheh_flame()), ("Twinflame Orb", art.kheperu_spiral())]
+    shots += [(k, art.shot(k)) for k in ("Wardlight", "Star Ember", "Hour Spark", "Unbound Flame")]
+    for name, img in shots:
         e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
         sub(e, "Class", "Projectile")
         texture(e, SHEET8[0], s8.add(img))
         out.append(e)
 
-    # Kheperu, the Many-Formed: his second form, and (alt textures) cracking and his last form
-    e = ET.Element("Object", {"type": types.get("Kheperu, the Many-Formed", OBJECT_TYPES), "id": "Kheperu, the Many-Formed"})
-    sub(e, "Class", "Character")
-    sub(e, "Enemy")
-    frames = [art.kheperu(f) for f in range(3)]
-    texture(e, CHARS32[0], c32.add(frames, art.kheperu(1, cast=True)), "AnimatedTexture")
-    for k, row in enumerate(([art.cracking(0), art.cracking(1)], [art.final_form(0), art.final_form(1)]), start=1):
-        holder = sub(e, "AltTexture", id=k)
-        texture(holder, CHARS32[0], c32.add(row, row[-1]), "AnimatedTexture")
-    sub(e, "HitSound", "monster/mysterious_hit")
-    sub(e, "DeathSound", "monster/mysterious_death")
-    sub(e, "Size", 110)
-    sub(e, "MaxHitPoints", 720000)
-    sub(e, "Defense", 120)
-    for flag in ("Quest", "God", "ShowName", "NoArticle", "StasisImmune", "StunImmune", "ParalyzeImmune",
-                 "PetrifyImmune", "SlowedImmune", "DazedImmune"):
-        sub(e, flag)
-    sub(e, "Level", 20)
-    e.append(foe(0, "Twinflame Orb", 190, 55, 3200, 110))
-    e.append(foe(1, DJET, 210, 60, 3600, 110, effects=[("Slowed", 1.5)]))
-    e.append(foe(2, NEHEH, 200, 70, 3000, 110, effects=[("Sick", 1.5)]))
-    out.append(e)
+    def character(name, row, size, enemy=True, hp=None, defense=0, flags=(), shots=(), display=None, sound=None, alts=()):
+        e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
+        if display:
+            sub(e, "DisplayId", display)
+        sub(e, "Class", "Character")
+        if enemy:
+            sub(e, "Enemy")
+        texture(e, CHARS32[0] if row[0] == 32 else CHARS8[0], row[1], "AnimatedTexture")
+        for k, alt in enumerate(alts, start=1):
+            holder = sub(e, "AltTexture", id=k)
+            texture(holder, CHARS32[0], alt, "AnimatedTexture")
+        if enemy:
+            sub(e, "HitSound", "monster/%s_hit" % (sound or "ghost_god"))
+            sub(e, "DeathSound", "monster/%s_death" % (sound or "ghost_god"))
+        sub(e, "Size", size)
+        # helpers that aren't enemies still need health, or the server counts them dead at once
+        sub(e, "MaxHitPoints", hp or 1000)
+        sub(e, "Defense", defense)
+        for flag in flags:
+            sub(e, flag)
+        for p in shots:
+            e.append(p)
+        out.append(e)
+        return e
+
+    def row32(frames, attack=None):
+        return (32, c32.add(frames, attack if attack is not None else frames[-1]))
+
+    boss_flags = ("Quest", "ShowName", "StasisImmune", "StunImmune", "ParalyzeImmune", "PetrifyImmune", "SlowedImmune", "DazedImmune")
+    helper_flags = ("StasisImmune", "NoMiniMap")
+
+    # Kheperu, the Many-Formed: his second form, and (alt textures) cracking and his last form.
+    # His shots, in the behaviours' order (BehaviorDb.Duat.cs):
+    # 0 the Twin Spiral's orbs; 1 Djet's shard and 2 Neheh's flame, moving; 3 a shard hanging still
+    # (refreshed while it hangs); 4 a shard's first leg, five tiles before it stops; 5 a lime flame,
+    # fast (spirals, and their way back); 6 the Unbound flame (the finale); 7 a great aimed shard
+    k_frames = [art.kheperu(f) for f in range(3)]
+    k_alts = [c32.add(row, row[-1]) for row in ([art.cracking(0), art.cracking(1)], [art.final_form(0), art.final_form(1)])]
+    character("Kheperu, the Many-Formed", row32(k_frames, art.kheperu(1, cast=True)), 110, hp=720000, defense=120,
+              flags=boss_flags + ("God", "NoArticle"), sound="mysterious", alts=k_alts, shots=[
+        foe(0, "Twinflame Orb", 190, 55, 3200, 110),
+        foe(1, DJET, 210, 60, 3000, 110, effects=[("Slowed", 1.5)]),
+        foe(2, NEHEH, 200, 70, 3000, 110, effects=[("Sick", 1.5)]),
+        foe(3, DJET, 170, 0, 700, 110),
+        foe(4, DJET, 210, 60, 830, 110, effects=[("Slowed", 1.5)]),
+        foe(5, NEHEH, 180, 95, 2400, 110, effects=[("Sick", 1)]),
+        foe(6, "Unbound Flame", 240, 50, 4200, 130, effects=[("Slowed", 1), ("Sick", 1)]),
+        foe(7, DJET, 260, 75, 2600, 150, effects=[("Slowed", 2)]),
+    ])
+    sub(out[-1], "Level", 20)
 
     # the copies that walk out of him in the show of force: harmless, untouchable scenery
     for name, tint in (("Copy of the Many-Formed", (70, 200, 240)), ("Copy of the Many-Formed (Lime)", (150, 225, 50))):
-        e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
-        sub(e, "DisplayId", "Copy of the Many-Formed")
-        sub(e, "Class", "Character")
         frames = [art.copy_of(f, tint) for f in range(3)]
-        texture(e, CHARS32[0], c32.add(frames, frames[1]), "AnimatedTexture")
-        sub(e, "Size", 90)
+        e = character(name, row32(frames, frames[1]), 90, enemy=False, flags=helper_flags, display="Copy of the Many-Formed")
         sub(e, "ShadowSize", 0)
-        sub(e, "NoMiniMap")
-        out.append(e)
+    # his shadows (All My Shadows): cyan copies that shoot
+    frames = [art.copy_of(f, (70, 200, 240)) for f in range(3)]
+    character("Shadow of the Many-Formed", row32(frames, frames[1]), 100, flags=helper_flags, display="Kheperu, the Many-Formed",
+              shots=[foe(0, DJET, 180, 70, 2400, effects=[("Quiet", 1.5)])])
+    # his two flames, let loose (the Two Flames): Djet's hangs its shards, Neheh's spins
+    character("Flame of Djet", row32([art.flame_spirit(art.CYAN, f, 1) for f in range(3)]), 95, flags=helper_flags, shots=[
+        foe(0, DJET, 190, 35, 4500, effects=[("Slowed", 1)]),
+        foe(1, DJET, 160, 0, 1300),
+    ])
+    character("Flame of Neheh", row32([art.flame_spirit(art.LIME, f, 4) for f in range(3)]), 95, flags=helper_flags, shots=[
+        foe(0, NEHEH, 180, 90, 2000, effects=[("Sick", 1)]),
+        foe(1, NEHEH, 180, 90, 1500),
+    ])
 
-    # the keepers drawn so far (placeholders until their fights: no shots yet)
-    for name, fn, hp in (("The Warden of the Seal", art.warden, 140000), ("The Weigher of Stars", art.weigher, 140000)):
-        e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
-        sub(e, "Class", "Character")
-        sub(e, "Enemy")
-        frames = [fn(f) for f in range(4)]
-        texture(e, CHARS32[0], c32.add(frames[:3], frames[3]), "AnimatedTexture")
-        sub(e, "HitSound", "monster/ghost_god_hit")
-        sub(e, "DeathSound", "monster/ghost_god_death")
-        sub(e, "Size", 120)
-        sub(e, "MaxHitPoints", hp)
-        sub(e, "Defense", 80)
-        for flag in ("Quest", "ShowName", "StasisImmune", "StunImmune", "ParalyzeImmune", "PetrifyImmune", "SlowedImmune", "DazedImmune"):
-            sub(e, flag)
-        sub(e, "Level", 20)
-        out.append(e)
+    # the five keepers
+    character("The Warden of the Seal", row32([art.warden(f) for f in range(3)], art.warden(3)), 130, hp=160000, defense=70,
+              flags=boss_flags, shots=[
+        foe(0, "Wardlight", 200, 55, 3500, effects=[("Armor Broken", 2)]),
+        foe(1, "Wardlight", 240, 80, 2400, 140, effects=[("Dazed", 1.5)]),
+        foe(2, NEHEH, 180, 65, 3000),
+    ])
+    character("The Weigher of Stars", row32([art.weigher(f) for f in range(3)], art.weigher(3)), 130, hp=170000, defense=70,
+              flags=boss_flags, shots=[
+        foe(0, DJET, 200, 45, 4000, effects=[("Slowed", 1.5)]),
+        foe(1, DJET, 160, 0, 1300),
+        foe(2, NEHEH, 190, 80, 2600, effects=[("Sick", 1.5)]),
+        foe(3, "Twinflame Orb", 220, 60, 3000, 120),
+    ])
+    character("Apepheth, the Coil Unending", row32([art.apepheth(f) for f in range(3)], art.apepheth(3)), 140, hp=170000, defense=75,
+              flags=boss_flags, shots=[
+        foe(0, DJET, 200, 80, 2400, effects=[("Quiet", 1.5)]),
+        foe(1, DJET, 150, 0, 900, effects=[("Slowed", 1)]),
+    ])
+    character("The Hour Keeper", row32([art.hour_keeper(f) for f in range(3)], art.hour_keeper(3)), 140, hp=170000, defense=75,
+              flags=boss_flags, shots=[
+        foe(0, "Hour Spark", 200, 110, 1800, effects=[("Weak", 1.5)]),
+        foe(1, "Hour Spark", 190, 45, 4000, effects=[("Darkness", 1.5)]),
+        foe(2, "Twinflame Orb", 220, 60, 3000),
+    ])
+    character("The Starwright", row32([art.starwright(f) for f in range(3)], art.starwright(1, strike=True)), 140, hp=170000, defense=80,
+              flags=boss_flags, shots=[
+        foe(0, "Star Ember", 200, 40, 5000, effects=[("Silenced", 1)]),
+        foe(1, "Star Ember", 220, 85, 2400, effects=[("Sick", 1.5)]),
+    ])
+    # the Warden's chains: four wardstones it can't be hurt while they stand
+    character("Warden's Wardstone", row32([art.wardstone(False)]), 110, hp=22000, defense=40, flags=("StasisImmune",),
+              shots=[foe(0, "Wardlight", 160, 50, 3000)])
 
-    # Ember of Neheh: a minion of the bridges
-    e = ET.Element("Object", {"type": types.get("Ember of Neheh", OBJECT_TYPES), "id": "Ember of Neheh"})
-    sub(e, "Class", "Character")
-    sub(e, "Enemy")
+    # Ember of Neheh: a minion of the bridges and the keepers
     frames = [art.wisp(f) for f in range(3)]
-    texture(e, CHARS8[0], c8.add(frames, frames[2]), "AnimatedTexture")
-    sub(e, "HitSound", "monster/ghost_god_hit")
-    sub(e, "DeathSound", "monster/ghost_god_death")
-    sub(e, "Size", 110)
-    sub(e, "MaxHitPoints", 9000)
-    sub(e, "Defense", 40)
-    e.append(foe(0, NEHEH, 160, 60, 2000))
+    character("Ember of Neheh", (8, c8.add(frames, frames[2])), 110, hp=9000, defense=40, shots=[foe(0, NEHEH, 160, 60, 2000)])
+
+    # the survivals' objects, none of them hit by anything:
+    # Oryx's Wardblade (alt textures: half charged, charged)
+    blade = [c32.add([art.wardblade(c)], art.wardblade(c)) for c in (0, 0.5, 1)]
+    character("Oryx's Wardblade", (32, blade[0]), 120, enemy=False, flags=helper_flags, alts=blade[1:])
+    # the scales over the platform (the Weigher's, huge)
+    character("The Scales", row32([art.weigher(f) for f in range(3)]), 260, enemy=False, flags=helper_flags)
+    # Oryx's wardstones round the platform (alt: lit, shielded)
+    stones = [c32.add([art.wardstone(lit)], art.wardstone(lit)) for lit in (False, True)]
+    character("Oryx's Wardstone", (32, stones[0]), 120, enemy=False, flags=helper_flags, alts=stones[1:])
+    # the echo of Oryx
+    character("Echo of Oryx", row32([art.oryx_echo(f) for f in range(2)]), 150, enemy=False, flags=helper_flags, display="Oryx the Ascended God")
+
+    # the bridges he hasn't opened: a shimmer across the way (scenery, BehaviorDb.Duat.cs puts them)
+    e = ET.Element("Object", {"type": types.get("Duat Seal", OBJECT_TYPES), "id": "Duat Seal"})
+    sub(e, "Class", "GameObject")
+    first = s8.add(art.seal(0))
+    texture(e, SHEET8[0], first)
+    anim = sub(e, "Animation", prob="1.0")
+    for idx in [first] + [s8.add(art.seal(f)) for f in (1, 2, 3)]:
+        texture(sub(anim, "Frame", time="0.15"), SHEET8[0], idx)
+    sub(e, "Size", 100)
+    sub(e, "ShadowSize", 0)
+    sub(e, "NoMiniMap")
     out.append(e)
 
-    # Oryx's Wardblade, standing in a trial platform for the first survival: its charge as frames
-    e = ET.Element("Object", {"type": types.get("Oryx's Wardblade", OBJECT_TYPES), "id": "Oryx's Wardblade"})
+    # the Duat's heart: invisible, in the middle of the dais, runs the run (DuatConductor)
+    e = ET.Element("Object", {"type": types.get("Duat Heart", OBJECT_TYPES), "id": "Duat Heart"})
     sub(e, "Class", "GameObject")
-    cells = [s32.add(art.wardblade(c)) for c in (0, 0.5, 1)]
-    texture(e, SHEET32[0], cells[0])
-    for k, c in enumerate(cells[1:], start=1):
-        holder = sub(e, "AltTexture", id=k)
-        texture(holder, SHEET32[0], c)
-    sub(e, "Size", 120)
-    sub(e, "ShadowSize", 40)
-    sub(e, "Static")
+    texture(e, "invisible", 0)
+    sub(e, "NoMiniMap")
+    sub(e, "ShadowSize", 0)
+    sub(e, "Size", 0)
     out.append(e)
 
     # the Rift to Part III, sealed: left where he leaves (Part III is coming soon)
@@ -319,6 +384,7 @@ def deck(lift):
 def build_map():
     levels = [Level(k) for k in range(LEVELS)]
     plat, squares = {}, {}
+    routes, cur = {}, [None]        # each stair's and bridge's squares, for the server (DuatLayout.cs)
     for name, c, r, k, g in PLATFORMS:
         plat[name] = (c, r, k, g)
         squares[name] = set()
@@ -334,6 +400,8 @@ def build_map():
     def put(k, x, y, ground):
         levels[k].ground[y][x] = ground
         levels[k].bridge.add((x, y))
+        if cur[0]:
+            routes.setdefault(cur[0], set()).add((x, y, k))
 
     def carve(name, x, y):
         # takes a square off a platform (where a bridge's head is cut straight, or a stair's well),
@@ -362,6 +430,7 @@ def build_map():
     # down half a tile a square to the trial platform's floor, standing free in a well cut into
     # that platform, with a bridge head at each end
     for name in STAIRS:
+        cur[0] = "Stair " + name
         (cx, cy), _, k, _ = plat[name]
         step = (int(math.copysign(1, cx - CX)) if cx != CX else 0, int(math.copysign(1, cy - CY)) if cy != CY else 0)
         across = (step[1], step[0])
@@ -393,6 +462,7 @@ def build_map():
 
     # the bridges between trial platforms and keepers
     for a, b, axis in BRIDGES:
+        cur[0] = "Bridge %s|%s" % (a, b)
         (ca, ra, ka, _), (cb, rb, kb, _) = plat[a], plat[b]
         i, j = (0, 1) if axis == "x" else (1, 0)         # i: along the bridge, j: across it
         # as near the middle of each as both allow: the keeper's middle, kept well inside the trial
@@ -433,6 +503,8 @@ def build_map():
                 assert levels[k].ground[y][x] is None or (x, y) in levels[k].bridge, (a, b, x, y)
                 put(k, x, y, deck(lift))
 
+    cur[0] = None
+    build_map.routes = routes
     # rims: a platform's edge squares, railed, except beside a bridge, stair or bridge head
     near_bridge = {}
     for lv in levels:
@@ -454,6 +526,8 @@ def build_map():
         for x, y in edge:
             lv.ground[y][x] = "Duat Rim"
 
+    # the Duat's heart (DuatConductor), just north of where players arrive
+    levels[2].obj[CY - 5][CX] = "Duat Heart"
     # where players arrive: the middle of the dais
     for y in range(H):
         for x in range(W):
@@ -498,6 +572,39 @@ def preview(levels, out):
     img.save(os.path.join(out, "duat_map.png"))
 
 
+LAYOUT_CS = os.path.join(ROOT, "source", "WorldServer", "logic", "behaviors", "DuatLayout.cs")
+
+
+def write_layout(routes):
+    """The map as the server needs it (BehaviorDb.Duat.cs, behaviors/Duat.cs): each platform's
+    centre, radius and floor, and each stair's and bridge's squares (x, y, floor), so it can tell
+    which ways are open and who is on one that isn't."""
+    lines = [
+        "// Generated by tools/build_duat.py: the Duat's platforms and the squares of its stairs and bridges.",
+        "// Do not edit.",
+        "namespace WorldServer.logic.behaviors",
+        "{",
+        "    internal static partial class DuatLayout",
+        "    {",
+        "        public const float FloorHeight = %d;" % FLOOR,
+        "        public const float CentreX = %.1ff, CentreY = %.1ff;" % (CX, CY),
+        "",
+        "        // name, centre x, centre y, radius, floor",
+        "        public static readonly (string Name, float X, float Y, float R, int Floor)[] Platforms =",
+        "        {",
+    ]
+    for name, (cx, cy), r, k, _ in PLATFORMS:
+        lines.append('            ("%s", %.1ff, %.1ff, %.1ff, %d),' % (name, cx, cy, r, k))
+    lines += ["        };", "", "        // a stair (\"Stair <trial platform>\") or bridge (\"Bridge <from>|<to>\"): its squares as x,y,floor;...",
+              "        public static readonly (string Name, string Squares)[] Routes =", "        {"]
+    for name in sorted(routes):
+        sq = ";".join("%d,%d,%d" % t for t in sorted(routes[name]))
+        lines.append('            ("%s", "%s"),' % (name, sq))
+    lines += ["        };", "    }", "}", ""]
+    with open(LAYOUT_CS, "w", newline="\n") as f:
+        f.write("\n".join(lines))
+
+
 def main():
     types = Types()
     s8, s32 = Grid(8, 16), Grid(32, 8)
@@ -521,6 +628,7 @@ def main():
         used = {t for row in lv.ground for t in row} | {t for row in lv.obj for t in row if t}
         assert used <= known, used - known
         print("wrote", save_level(lv))
+    write_layout(build_map.routes)
     types.save()
     print("%d grounds, %d objects" % (len(g), len(o)))
     if "--preview" in sys.argv:
