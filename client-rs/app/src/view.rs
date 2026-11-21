@@ -1296,14 +1296,15 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     // islands (`<SkyUnder/>` models: their rocky undersides, the bridges' piers), back to front,
     // before any floor: everything else stands in front of them.
     let sky_under = |item: &Item| matches!(item, Item::Model { desc, .. } if desc.sky_under);
-    // The Black Between's void is the same: its starry sky, and rock hanging under the platform.
+    // The Black Between's void is the same: its starry sky, and rock hanging under the platform;
+    // and the Duat's (Part II), in its own colours.
     let islands = match world.background {
         crate::sunset::SKY_SUNSET => {
             ground.sky.draw(renderer, &cam, scene.time);
             Some(&crate::islands::SUNSET)
         }
         crate::voidsky::SKY_VOID => {
-            ground.void_sky.draw(renderer, &cam, scene.time);
+            ground.void_sky.draw(renderer, &cam, scene.time, &crate::voidsky::VOID);
             Some(&crate::islands::VOID)
         }
         crate::cruciblesky::SKY_CRUCIBLE => {
@@ -1317,6 +1318,10 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         crate::aurorasky::SKY_WINTER => {
             ground.aurora_sky.draw_winter(renderer, &cam, scene.time);
             Some(&crate::islands::WINTER)
+        }
+        crate::voidsky::SKY_DUAT => {
+            ground.void_sky.draw(renderer, &cam, scene.time, &crate::voidsky::DUAT);
+            Some(&crate::islands::DUAT)
         }
         _ => None,
     };

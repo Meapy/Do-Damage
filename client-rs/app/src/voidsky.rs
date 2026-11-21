@@ -4,7 +4,8 @@
 //! put as the camera moves, as the Nexus's sunset does (`sunset.rs`), and is drawn first, so it
 //! shows wherever there is no ground, past the map's edges too; the platform's rocky undersides
 //! hang into it (`islands.rs`). Drawn in cells the size of the art's pixels, so it reads as pixel
-//! art.
+//! art. The Duat (`SKY_DUAT`, the Black Between: Part II) is the same sky in his own two lights,
+//! cyan and lime (`DUAT`).
 
 use bsk_render::Renderer;
 
@@ -12,14 +13,37 @@ use crate::view::{Camera, TILE_PX};
 
 /// `MapInfo.background` for this sky (Dungeons.xml `<Background>`).
 pub const SKY_VOID: u8 = 8;
+/// The Duat's: the same void in Kheperu's cyan and lime.
+pub const SKY_DUAT: u8 = 11;
 
-/// The sky's bands from the top of the screen to the bottom: the deepest black low down, where the
-/// drop goes on for ever.
-const BANDS: [u32; 12] =
-    [0x1A1236, 0x181134, 0x161031, 0x140E2D, 0x120D29, 0x100B24, 0x0E0A20, 0x0C081B, 0x0A0717, 0x080512, 0x06040E, 0x05030A];
+/// A sky's colours.
+pub struct Palette {
+    /// Bands from the top of the screen to the bottom: the deepest black low down, where the drop
+    /// goes on for ever.
+    pub bands: [u32; 12],
+    /// Nebula clouds, faint: colour and strength.
+    pub nebulae: [(u32, f32); 3],
+    /// Stars, brightest first.
+    pub stars: [u32; 3],
+    /// A falling star's trail, from its head.
+    pub trail: [u32; 4],
+}
 
-/// Nebula clouds: violet and gold, faint.
-const NEBULAE: [(u32, f32); 3] = [(0x5A2A90, 0.16), (0x7A3AD0, 0.10), (0x8A6420, 0.10)];
+/// The Black Between's: deep indigo, nebulae in his daughter's violet and his son's gold.
+pub const VOID: Palette = Palette {
+    bands: [0x1A1236, 0x181134, 0x161031, 0x140E2D, 0x120D29, 0x100B24, 0x0E0A20, 0x0C081B, 0x0A0717, 0x080512, 0x06040E, 0x05030A],
+    nebulae: [(0x5A2A90, 0.16), (0x7A3AD0, 0.10), (0x8A6420, 0.10)],
+    stars: [0xFFFFFF, 0xD8D0FF, 0x8A80C0],
+    trail: [0xFFFFFF, 0xE0B0FF, 0xB040FF, 0xFFD24A],
+};
+
+/// The Duat's: a darker, colder blue-black, nebulae of Djet's cyan and Neheh's lime.
+pub const DUAT: Palette = Palette {
+    bands: [0x0C1C26, 0x0B1A23, 0x0A1820, 0x09161D, 0x08141A, 0x071217, 0x061014, 0x050E11, 0x040B0E, 0x03080B, 0x020608, 0x020406],
+    nebulae: [(0x127A90, 0.16), (0x27C6E4, 0.08), (0x5A9A12, 0.10)],
+    stars: [0xFFFFFF, 0xC8F6FF, 0x6F8F9A],
+    trail: [0xFFFFFF, 0xA6F6FF, 0x27C6E4, 0x97DE26],
+};
 
 /// A falling star in a window of `STAR_EVERY` ms, most windows.
 const STAR_EVERY: i64 = 14_000;
@@ -72,7 +96,7 @@ impl VoidSky {
         let clouds = ((cw * ch) / 5000.0).clamp(3.0, 10.0) as usize;
         for i in 0..clouds {
             let (cx, cy) = (r.next() * cw, r.next() * ch);
-            let k = i % NEBULAE.len();
+            let k = i % 3;
             // a cloud is a few overlapping puffs
             for _ in 0..5 {
                 self.puffs.push((cx + (r.next() - 0.5) * 30.0, cy + (r.next() - 0.5) * 16.0, 6.0 + r.next() * 12.0, k));
@@ -81,7 +105,7 @@ impl VoidSky {
     }
 
     /// The sky over the whole window, under everything else.
-    pub fn draw(&mut self, renderer: &mut Renderer, cam: &Camera, time: i32) {
+    pub fn draw(&mut self, renderer: &mut Renderer, cam: &Camera, time: i32, pal: &Palette) {
         let (w, h) = renderer.size();
         let cell = ((cam.scale / TILE_PX * 5.0).round() as u32).clamp(2, 12);
         if self.built != (w, h, cell) {
@@ -89,10 +113,10 @@ impl VoidSky {
         }
         let px = cell as f32;
         let rows = (h as f32 / px).ceil() as usize;
-        let per = (rows as f32 / BANDS.len() as f32).max(1.0);
+        let per = (rows as f32 / pal.bands.len() as f32).max(1.0);
         let mut y = 0usize;
-        for (i, &c) in BANDS.iter().enumerate() {
-            let end = if i + 1 == BANDS.len() { rows } else { ((i + 1) as f32 * per).round() as usize };
+        for (i, &c) in pal.bands.iter().enumerate() {
+            let end = if i + 1 == pal.bands.len() { rows } else { ((i + 1) as f32 * per).round() as usize };
             if end > y {
                 renderer.fill(0.0, y as f32 * px, w as f32, (end - y) as f32 * px, c, 1.0);
             }
@@ -101,7 +125,7 @@ impl VoidSky {
         // the nebulae: each puff a few rings of cells, fainter outward, breathing slowly
         let secs = time as f32 / 1000.0;
         for &(cx, cy, rad, k) in &self.puffs {
-            let (colour, alpha) = NEBULAE[k];
+            let (colour, alpha) = pal.nebulae[k];
             let breathe = 0.85 + 0.15 * (secs * 0.3 + cx * 0.1).sin();
             for ring in 0..3 {
                 let rr = rad * (1.0 - ring as f32 * 0.3);
@@ -117,7 +141,7 @@ impl VoidSky {
         for s in &self.stars {
             let twinkle = 0.55 + 0.45 * (secs * s.speed + s.phase).sin();
             let a = (0.25 + 0.75 * s.bright) * twinkle;
-            let colour = if s.bright > 0.8 { 0xFFFFFF } else if s.bright > 0.4 { 0xD8D0FF } else { 0x8A80C0 };
+            let colour = if s.bright > 0.8 { pal.stars[0] } else if s.bright > 0.4 { pal.stars[1] } else { pal.stars[2] };
             renderer.fill(s.x * px, s.y * px, px, px, colour, a);
             if s.bright > 0.9 {
                 // the brightest have a little cross
@@ -125,11 +149,11 @@ impl VoidSky {
                 renderer.fill(s.x * px, (s.y - 1.0) * px, px, 3.0 * px, colour, a * 0.35);
             }
         }
-        self.falling_star(renderer, w as f32, h as f32, px, time);
+        self.falling_star(renderer, w as f32, h as f32, px, time, &pal.trail);
     }
 
-    /// Now and then a star falls: a white head, a trail fading through violet into gold.
-    fn falling_star(&self, renderer: &mut Renderer, w: f32, h: f32, px: f32, time: i32) {
+    /// Now and then a star falls: a white head, a trail fading through the palette's colours.
+    fn falling_star(&self, renderer: &mut Renderer, w: f32, h: f32, px: f32, time: i32, trail: &[u32; 4]) {
         let t = time as i64;
         let window = t.div_euclid(STAR_EVERY);
         let mut r = Lcg((window as u32).wrapping_mul(2_654_435_761) ^ 0x5EED_B1AC);
@@ -149,12 +173,11 @@ impl VoidSky {
         let travel = 70.0 * px;
         let (hx, hy) = (x + dx * travel * p, y + dy * travel * p);
         let fade = (p * std::f32::consts::PI).sin().min(1.0);
-        const TRAIL: [u32; 4] = [0xFFFFFF, 0xE0B0FF, 0xB040FF, 0xFFD24A];
         let len = 22;
         for i in 0..len {
             let k = i as f32 / len as f32;
             let (cx, cy) = (hx - dx * k * len as f32 * px * 0.9, hy - dy * k * len as f32 * px * 0.9);
-            let colour = TRAIL[((k * TRAIL.len() as f32) as usize).min(TRAIL.len() - 1)];
+            let colour = trail[((k * trail.len() as f32) as usize).min(trail.len() - 1)];
             renderer.fill((cx / px).round() * px, (cy / px).round() * px, px, px, colour, fade * (1.0 - k).powf(1.4));
         }
     }

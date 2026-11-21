@@ -66,6 +66,9 @@ pub const ICE: Style = Style { rock: "Ice Tomb Underside Rock", soil: "Ice Tomb 
 /// The Nexus islands at Christmas (tools/build_nexus_christmas.py): the same rock under a band of
 /// snow over soil, fading into the winter night's horizon.
 pub const WINTER: Style = Style { rock: "NI Sky Rock", soil: "NX Island Rim", haze: 0x343E72 };
+/// The Duat's platforms (tools/build_duat.py): dark slate veined with Kheperu's cyan and lime under
+/// a band of pale dressed stone, fading into the Duat's blue-black.
+pub const DUAT: Style = Style { rock: "Duat Underside Rock", soil: "Duat Underside Rim", haze: 0x040A0E };
 
 /// A side of a column of rock, from a to b (going round its square clockwise), from `top` down to
 /// `bottom`: `deep` how deep its foot is (0 to 1 of `MAX_DEPTH`, for the haze), `tone` its stone's

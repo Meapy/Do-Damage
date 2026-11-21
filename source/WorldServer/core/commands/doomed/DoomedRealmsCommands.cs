@@ -511,7 +511,7 @@ namespace WorldServer.core.commands.doomed
         public override string CommandName => "dungeon";
 
         // dungeons players can't reach yet, opened here to try them
-        private static readonly string[] Testing = { "The Black Between" };
+        private static readonly string[] Testing = { "The Black Between", "The Duat" };
 
         protected override bool Process(Player player, TickTime time, string args)
         {

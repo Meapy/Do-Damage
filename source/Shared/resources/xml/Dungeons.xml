@@ -428,6 +428,23 @@
 		</Music>
 		<Dungeon/>
 	</World>
+	<!-- the Black Between: Part II, Kheperu's universe: platforms on three floors in his starry dark;
+	     built by tools/build_duat.py ("The Duat 1.jm" and "2.jm" are the floors above the map) -->
+	<World id="The Duat">
+		<Width>120</Width>
+		<Height>118</Height>
+		<MapJM>Dungeons/The Duat/The Duat.jm</MapJM>
+		<!-- the Rust client's Duat sky (voidsky.rs SKY_DUAT) and the platforms' undersides -->
+		<Background>11</Background>
+		<!-- no line of sight: the lowest floor would hide the floors above -->
+		<VisibilityType>0</VisibilityType>
+		<Levels height="3"/>
+		<MinSightRadius>35</MinSightRadius>
+		<Music>
+			<Track>the_black_between</Track>
+		</Music>
+		<Dungeon/>
+	</World>
 	<!-- Oryx 3; built by tools/build_oryx_sanctuary.py -->
 	<World id="Oryx's Sanctuary">
 		<Width>80</Width>
