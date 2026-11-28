@@ -161,8 +161,10 @@ Glacier** (arms of avalanche turning round the hall while waves of it roll out f
 Ysolde's **Frozen Hours** (the hall cut into six hours, the aurora burning in them by turns) and
 Hrimgar's **Wolf Moon** (three of his hounds loosed in the hall while rime cracks out under
 you), each only while the one who calls it lives, and caches like the Crucible's fall in the
-hall between. Each of the three fights as one of the Tomb of the Ancients' gods does, harder:
-every new turn as its health falls opens with a taunt and three seconds behind a blue shield
+hall between. Every floor that hurts stands out from the pale marble (the Avalanche violet, the
+Blizzard deep blue, the Permafrost dark teal); a frame of frost marks where arms, walls, tides
+and fissures are about to come. Each of the three fights as one of the Tomb of the Ancients' gods
+does, harder: every new turn as its health falls opens with a taunt and three seconds behind a blue shield
 (nothing hurts it), its **relics** come out at 40% (two) and 25% (one more) and circle it,
 firing, until they're shot down or it falls, and below 6% it **rages**, glowing red, running you
 down with everything it has and more relics. Kaldrun (as Bes) rings the hall with snowflakes from

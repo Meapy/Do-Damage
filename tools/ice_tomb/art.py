@@ -382,14 +382,15 @@ TILES = {
     "Frigid Water": (ripple("#0c2846", ["#163a60", "#1e4a74"], "#6ab4e0"), 4),
     # where something is coming (any of the fights): a frame of frost round each square, harmless
     "Rime Warning": (outline("#4e80ae", "#bfe8ff", inner="#8cc8ea"), 2),
-    # the Court's phases: each walkable, each burning with cold
-    "Avalanche": (boulders("#eef4fc", "#b8cce2", "#ffffff"), 3),
+    # the Court's phases: each walkable, each burning with cold. All deep or saturated, so none
+    # fades into the hall's pale marble or its cyan sigil
+    "Avalanche": (boulders("#4a38a8", "#22185c", "#ffffff"), 3),
     "Aurora Light": (luminous("#3cd8a2", "#b4fce0", hem="#8a6ae8", streaks=3), 3),
-    "Blizzard": (gale("#d8e8f6", "#ffffff", "#a8c0da"), 3),
+    "Blizzard": (gale("#1c52c0", "#ffffff", "#0c2a6e"), 3),
     "Frost Fissure": (fissure("#0e2038", "#5ad4ff", "#e0faff", "#1e4a72"), 4),
     "Frozen Scar": (fissure("#34567c", "#5a86b0", "#7aa6cc", "#3c5f86"), 2),
     "Polar Dark": (starry("#120e28", "#2e2458", "#9c86f0"), 3),
-    "Permafrost": (facets("#8ccaee", "#c8ecff", "#5aa4d6", "#ffffff"), 3),
+    "Permafrost": (facets("#0a7488", "#38d0e0", "#043c50", "#ffffff"), 3),
     # the floe the Shattered Lake leaves, and its rim
     "Ice Floe": (smooth("#cfe6f6", ["#bcdcf0", "#ddf0fb"], specks=3, sparkle=("#ffffff", "#e8f6ff")), 3),
     "Ice Floe Rim": (smooth("#f2faff", ["#dceefa"], specks=2), 2),

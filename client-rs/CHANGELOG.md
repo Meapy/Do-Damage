@@ -12,6 +12,11 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## Unreleased
+
+### Dungeons
+- **The Frozen Court's floors, slower and easier to see:** the moving floors that hurt (Avalanche, Aurora Veil, Frost Fissures, Blizzard, Calving Glacier, Wolf Moon, Permafrost and the Shattered Lake's drifting floe) move about 30% slower. The Avalanche is now violet, the Blizzard deep blue and the Permafrost dark teal, so they no longer fade into the pale marble.
+
 ## 2.6.11 (2026-11-28)
 
 ### Realm

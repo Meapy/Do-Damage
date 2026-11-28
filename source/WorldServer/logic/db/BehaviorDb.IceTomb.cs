@@ -432,29 +432,29 @@ namespace WorldServer.logic
                         new State("Avalanche",
                             new EntityNotExistsTransition(Kaldrun, 40, "Calm 2"),
                             new EncounterCue(30, Kaldrun, shake: true),
-                            new FloorWave("Avalanche", 18, 5, 3, 70, everyMs: 3400),
+                            new FloorWave("Avalanche", 18, 3.5, 3, 70, everyMs: 4800),
                             new TimedTransition(12000, "Calm 2")
                         ),
                         new State("Calm 2", new TimedTransition(4500, "Aurora")),
                         new State("Aurora",
                             new EntityNotExistsTransition(Ysolde, 40, "Calm 3"),
                             new EncounterCue(32, Ysolde),
-                            new SweepingArms("Aurora Light", 3, 3, 18, 2.2, 15, warnMs: 2000, warnTile: "Rime Warning"),
+                            new SweepingArms("Aurora Light", 3, 3, 18, 2.2, 10.5, warnMs: 2000, warnTile: "Rime Warning"),
                             new TimedTransition(14000, "Calm 3")
                         ),
                         new State("Calm 3", new TimedTransition(4500, "Fissures")),
                         new State("Fissures",
                             new EntityNotExistsTransition(Hrimgar, 40, "Calm 4"),
                             new EncounterCue(34, Hrimgar, shake: true),
-                            new LavaVeins("Frost Fissure", "Frozen Scar", 3, 13, 18, everyMs: 3800, warnMs: 900, warnTile: "Rime Warning"),
+                            new LavaVeins("Frost Fissure", "Frozen Scar", 3, 13, 18, everyMs: 3800, growMs: 100, warnMs: 900, warnTile: "Rime Warning"),
                             new TimedTransition(12000, "Calm 4")
                         ),
                         new State("Calm 4", new TimedTransition(4500, "Blizzard")),
                         new State("Blizzard",
                             new EntityNotExistsTransition(Ysolde, 40, "Calm 5"),
                             new EncounterCue(33, Ysolde),
-                            new TideSweep("Blizzard", 18, 3, 3.5, 2, 4.5, warnMs: 1800, everyMs: 6000, warnTile: "Rime Warning"),
-                            new TimedTransition(14000, "Calm 5")
+                            new TideSweep("Blizzard", 18, 3, 2.5, 2, 4.5, warnMs: 1800, everyMs: 8400, warnTile: "Rime Warning"),
+                            new TimedTransition(16000, "Calm 5")
                         ),
                         new State("Calm 5", new TimedTransition(4500, "Hailstorm")),
                         new State("Hailstorm",
@@ -472,8 +472,8 @@ namespace WorldServer.logic
                             new EntityNotExistsTransition(Kaldrun, 40, "Calm 7"),
                             new EncounterCue(44, Kaldrun, shake: true),
                             new FloorLayers(
-                                new SweepingArms("Avalanche", 4, 4, 18, 2.0, 14, warnMs: 2000, warnTile: "Rime Warning"),
-                                new FloorWave("Avalanche", 18, 4.5, 3, 70, everyMs: 4600)),
+                                new SweepingArms("Avalanche", 4, 4, 18, 2.0, 10, warnMs: 2000, warnTile: "Rime Warning"),
+                                new FloorWave("Avalanche", 18, 3.2, 3, 70, everyMs: 6500)),
                             new TimedTransition(13000, "Calm 7")
                         ),
                         new State("Calm 7", new TimedTransition(4500, "Frozen Hours")),
@@ -493,7 +493,7 @@ namespace WorldServer.logic
                             new EntityNotExistsTransition(Hrimgar, 40, "Calm 9"),
                             new EncounterCue(46, Hrimgar, shake: true),
                             new Spawn("Frostfang Hound", 3, 1, coolDown: 999999),
-                            new LavaVeins("Frost Fissure", "Frozen Scar", 2, 10, 18, everyMs: 4400, warnMs: 900, warnTile: "Rime Warning"),
+                            new LavaVeins("Frost Fissure", "Frozen Scar", 2, 10, 18, everyMs: 4400, growMs: 100, warnMs: 900, warnTile: "Rime Warning"),
                             new TimedTransition(12000, "Calm 9")
                         ),
                         new State("Calm 9", new TimedTransition(4500, "Avalanche"))
@@ -501,7 +501,7 @@ namespace WorldServer.logic
                     // the last of them, below 15%: the whole floor against the players
                     new State("Permafrost",
                         new CrucibleCaches(6000, 15000, TombCaches),
-                        new ClosingWalls("Permafrost", 17, 3, 1.4, 2, 3.6, everyMs: 7000, warnTile: "Rime Warning"),
+                        new ClosingWalls("Permafrost", 17, 3, 1.0, 2, 3.6, everyMs: 9800, warnTile: "Rime Warning"),
                         new EntitiesNotExistsTransition(40, "Silent", Kaldrun, Ysolde, Hrimgar)
                     ),
                     new State("Polar Night",
@@ -512,7 +512,7 @@ namespace WorldServer.logic
                     ),
                     new State("Shattered Lake",
                         new CrucibleCaches(6000, 15000, TombCaches),
-                        new SafeIsland("Frigid Water", "Ice Floe Rim", 18, 5, 8, 1.0, warnMs: 2500, pourMs: 6000, restMs: 4500,
+                        new SafeIsland("Frigid Water", "Ice Floe Rim", 18, 5, 8, 0.7, warnMs: 2500, pourMs: 6000, restMs: 4500,
                             warnTile: "Rime Warning"),
                         new EntitiesNotExistsTransition(40, "Silent", Kaldrun, Ysolde, Hrimgar)
                     ),

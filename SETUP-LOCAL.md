@@ -724,6 +724,14 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Frozen Court's floors slower and easier to see** (2026-11-28; `BehaviorDb.IceTomb.cs`
+  `Court Heart`, `tools/ice_tomb/art.py`, `tools/build_ice_tomb.py`): the moving floors travel
+  about 30% slower. Rings (`FloorWave`) 5 to 3.5 squares a second (Calving's 4.5 to 3.2), arms
+  (`SweepingArms`) 15 to 10.5 degrees a second (Calving's 14 to 10), the `TideSweep` 3.5 to 2.5
+  (its turn 16 s, was 14), `ClosingWalls` 1.4 to 1.0, `SafeIsland`'s drift 1.0 to 0.7 and a
+  vein (`LavaVeins`) a square every 100 ms (70); each repeating pattern comes round that much
+  later (`everyMs`), so its spacing stays. Avalanche, Blizzard and Permafrost are recoloured
+  (violet, cobalt, teal; minimap colours too). World server and client.
 - **Health and Magic Potions picked up from bags** (2026-11-28; `Player.AutoPickup.cs`, called
   from `Player.Tick`): within a tile of a loot bag the player may open (`CanTakeFrom`), its Health
   and Magic Potions move onto the potion stacks up to `MaxStackablePotions`; plain loot bags only
