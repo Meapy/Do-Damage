@@ -1,9 +1,12 @@
-Release 2.6.12: the Frozen Court's moving floors slower and easier to see. Deploys the world server, client and website; nobody is disconnected.
+Release 2.6.12: the Frozen Court's moving floors slower and easier to see, and pets used from a vault chest keep their level. Deploys the world server, client and website; nobody is disconnected.
 
 ## For players
 
 ### Dungeons
 - **The Frozen Court's floors, slower and easier to see:** every moving floor that hurts in the Ice Tomb's last fight travels about 30% slower, so there is more time to get out of its way or through its gaps. The Avalanche is now violet, the Blizzard deep blue and the Permafrost dark teal: none of them fades into the hall's pale marble or its snowflake any more.
+
+### Pets
+- **A pet used from a vault chest keeps its level:** a pet's generator used straight from a vault chest (or a bag) brought the pet out at level 1, and its food stayed behind on the emptied slot. It now comes out at its level, grown size and tuning, just as it does from your inventory.
 
 ## Details
 
@@ -13,6 +16,14 @@ Release 2.6.12: the Frozen Court's moving floors slower and easier to see. Deplo
 - **Deploys:** world server (speeds) and client (art). Nobody is disconnected; an older client shows the old colours. Redis: nothing.
 - **Not done:** not fought in game; the speeds may want tuning after a run.
 
+### Pet stones used from a container
+- **What and why:** `Player.UseItem.cs` read a used pet generator's slot data (its food, grown sizes and tuning) only when it was used from the player's own inventory (`container == this`). Used from a vault chest or a bag, the pet came out at level 1 and the food was left as data on the empty slot, where it then travelled with swaps of that slot. A player (dandoy) lost a level-30 Lil' Wine Cellar Oryx this way, about 6,800 fame of feeding. Now the data is read and cleared from whatever container the generator was used from, and put back on the stone if the use fails.
+- **Files:** `source/WorldServer/core/objects/player/Player.UseItem.cs`, the changelog.
+- **Deploys:** world server only. Nobody is disconnected. Redis: nothing migrated. dandoy's level (56,705 food on his Lil' Wine Cellar Oryx, char 476.9) is restored by hand while he's offline (food set to 56,705, the leftover data on an empty slot cleared). A scan of every account found only one other leftover: 56,705 food on dandoy's char 3 armor slot from 11-26, left as found (which pet it was isn't known).
+- **Not done:** pets out when a character dies still die with it, which the wiki doesn't say. Other empty-slot data left by this bug on other accounts isn't cleaned up.
+
 ## Checks
+
+- Pet stones from a container: `dotnet build` and `dotnet test` (572 passed); not tried in game.
 
 - Frozen Court floors: `dotnet test` (IceTomb, BehaviorStates, ElderDungeons, ArenaSeason2: 114 passed); the hazard tiles rendered on the hall's marble, sigil and rim before and after; `build_ice_tomb.py` rerun changes only the grounds' XML and the 8x8 sheet.

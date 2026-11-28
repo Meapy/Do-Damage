@@ -342,11 +342,13 @@ namespace WorldServer.core.objects
 
                     if (item.Consumable)
                     {
-                        // a pet generator's raise (Player.PetPen.cs), read before its slot is emptied
-                        if (container == this && item.ActivateEffects.Any(e => e.Effect == ActivateEffects.PermaPet) && slot < Inventory.Data.Length)
+                        // a pet generator's food and raise (Player.PetPen.cs), read before its slot is
+                        // emptied, from whatever it was used from: a stone used from a vault chest or a
+                        // bag came out at level 1 and left its food behind on the empty slot (2.6.12)
+                        if (item.ActivateEffects.Any(e => e.Effect == ActivateEffects.PermaPet) && slot < container.Inventory.Data.Length)
                         {
-                            _usedPetData = Inventory.Data[slot];
-                            Inventory.Data[slot] = null;
+                            _usedPetData = container.Inventory.Data[slot];
+                            container.Inventory.Data[slot] = null;
                         }
                         Item successor = null;
                         if (item.SuccessorId != null)
@@ -370,6 +372,10 @@ namespace WorldServer.core.objects
 
                     if (!Inventory.Execute(containerInventory)) // can result in the loss of an item if inv trans fails..
                     {
+                        // the stone stays, so its food goes back on it
+                        if (_usedPetData != null && slot < container.Inventory.Data.Length)
+                            container.Inventory.Data[slot] = _usedPetData;
+                        _usedPetData = null;
                         entity.ForceUpdate(slot);
                         return;
                     }

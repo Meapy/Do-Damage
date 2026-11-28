@@ -17,6 +17,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Dungeons
 - **The Frozen Court's floors, slower and easier to see:** the moving floors that hurt (Avalanche, Aurora Veil, Frost Fissures, Blizzard, Calving Glacier, Wolf Moon, Permafrost and the Shattered Lake's drifting floe) move about 30% slower. The Avalanche is now violet, the Blizzard deep blue and the Permafrost dark teal, so they no longer fade into the pale marble.
 
+### Pets
+- **A pet used from a vault chest keeps its level:** using a pet's generator straight from a vault chest or a bag brought the pet out at level 1, leaving its food behind. It now comes out at the level it was, as it does from your inventory.
+
 ## 2.6.11 (2026-11-28)
 
 ### Realm
