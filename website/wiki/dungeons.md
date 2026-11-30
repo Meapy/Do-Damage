@@ -140,6 +140,11 @@ shrines, hounds' dens, galleries round a pit, a crevasse, a honeycomb nest and a
 with a second band of the tomb's dead wandering it; the passages between them are five tiles
 wide. Its walls stand two tiles tall and turn see-through while you're behind one.
 
+The three Court bosses each have their own imposing silhouette: Kaldrun's spiked crown, ice
+shield and blade; Ysolde's sweeping aurora ribbons and staff; Hrimgar's wolf pelt and twin axes.
+The tomb's other creatures are easier to distinguish too, from the Mummy's rime-lit wrappings to
+the Scarab's golden shell and the Wraith's violet glow.
+
 Three of the rooms hold **seals**, each guarded by a keeper: the **Rime Colossus** (the Seal of
 the Warden), the **Aurora Matron** (the Seal of the Oracle) and the **Frostfang Alpha** (the Seal
 of the Reaver). A seal can't be hurt while its keeper lives. Each keeper has a last phase: the
