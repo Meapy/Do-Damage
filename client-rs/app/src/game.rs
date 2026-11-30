@@ -1781,6 +1781,11 @@ impl Game {
         }
     }
 
+    /// The remaining client-side ability cooldown, in milliseconds.
+    pub fn ability_cooldown_remaining(&self, now: i32) -> i32 {
+        self.next_ability.saturating_sub(now).max(0)
+    }
+
     /// Whether a held ability's key is down (`use_ability` started a `MultiPhase` one).
     pub fn ability_held(&self) -> bool {
         self.held_ability.is_some()

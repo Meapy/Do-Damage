@@ -158,6 +158,12 @@
         // a Sharklord's Frenzy (0 to Player.FrenzyMax; Player.Maw.cs), sent to everyone: the Rust
         // client draws the fins circling them (particles/maw.rs); an older client ignores it.
         Frenzy = 227,
+        // Remaining equipment-effect cooldowns in milliseconds, for the player's own four slots.
+        // The Rust client counts them down over the item whose effect is waiting.
+        EquipmentCooldown0 = 228,
+        EquipmentCooldown1 = 229,
+        EquipmentCooldown2 = 230,
+        EquipmentCooldown3 = 231,
         None = 255
     }
 }

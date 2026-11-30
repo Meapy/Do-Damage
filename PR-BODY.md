@@ -2,6 +2,9 @@ Release 2.6.12: the Frozen Court's moving floors slower and easier to see, and p
 
 ## For players
 
+### Game
+- **Cooldowns show over your gear:** abilities and gear effects now have a live countdown and progress ring over the item that is cooling down.
+
 ### Dungeons
 - **The Frozen Court's floors, slower and easier to see:** every moving floor that hurts in the Ice Tomb's last fight travels about 30% slower, so there is more time to get out of its way or through its gaps. The Avalanche is now violet, the Blizzard deep blue and the Permafrost dark teal: none of them fades into the hall's pale marble or its snowflake any more.
 
@@ -9,6 +12,12 @@ Release 2.6.12: the Frozen Court's moving floors slower and easier to see, and p
 - **A pet used from a vault chest keeps its level:** a pet's generator used straight from a vault chest (or a bag) brought the pet out at level 1, and its food stayed behind on the emptied slot. It now comes out at its level, grown size and tuning, just as it does from your inventory.
 
 ## Details
+
+### Cooldown countdowns
+- **What and why:** the client showed its own ability cooldown only by refusing another use; cooldowns on passive gear effects were invisible. The server now reports each equipment slot's effect cooldown to its owner, and the client draws a countdown and progress ring over the affected equipped item (including the ability's ordinary cooldown).
+- **Files:** `source/WorldServer/core/objects/player/Player.cs`, `source/WorldServer/core/net/stats/StatDataType.cs`, Rust client protocol/world/HUD code, `client-rs/CHANGELOG.md`, `website/wiki/getting-started.md`, `SETUP-LOCAL.md`.
+- **Deploys:** world server and client. Nobody is disconnected. Redis: nothing.
+- **Not done:** none.
 
 ### The Frozen Court's floors
 - **What and why:** the moving floors were too fast, and the white Avalanche and Blizzard (and the pale Permafrost, beside the cyan sigil) were hard to see. Speeds down about 30%: Avalanche rings 5 to 3.5 squares/s, Aurora arms 15 to 10.5 deg/s, Blizzard 3.5 to 2.5, Calving arms 14 to 10 and rings 4.5 to 3.2, fissure growth 70 to 100 ms a square, Permafrost walls 1.4 to 1.0, the Shattered Lake's floe 1.0 to 0.7. Each pattern's `everyMs` grew to match, so rings and walls are spaced as before; the Blizzard turn lasts 16 s (14) so its first sweep still crosses the hall. Warning times, damage, and the Frozen Hours, Polar Night and Hailstorm are unchanged.
@@ -23,6 +32,8 @@ Release 2.6.12: the Frozen Court's moving floors slower and easier to see, and p
 - **Not done:** pets out when a character dies still die with it, which the wiki doesn't say. Other empty-slot data left by this bug on other accounts isn't cleaned up.
 
 ## Checks
+
+- Cooldown countdowns: Rust client tests and server build; not tried in game.
 
 - Pet stones from a container: `dotnet build` and `dotnet test` (572 passed); not tried in game.
 

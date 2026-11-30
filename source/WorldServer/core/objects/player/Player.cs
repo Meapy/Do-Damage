@@ -625,7 +625,10 @@ namespace WorldServer.core.objects
 
         internal void SetSlotEffectCooldown(float time, int slot)
         {
-            _slotEffectCooldowns[slot] = (int)(time * 1000);
+            var cooldown = Math.Max((int)(time * 1000), 0);
+            _slotEffectCooldowns[slot] = cooldown;
+            if (cooldown > 0)
+                InvokeStatChange((StatDataType)((byte)StatDataType.EquipmentCooldown0 + slot), cooldown, true);
         }
 
         protected override void ExportStats(IDictionary<StatDataType, object> stats, bool isOtherPlayer)
@@ -675,6 +678,8 @@ namespace WorldServer.core.objects
             stats[StatDataType.HealthStackCount] = HealthPotionStack.Count;
             stats[StatDataType.MagicStackCount] = MagicPotionStack.Count;
             stats[StatDataType.HasBackpack] = HasBackpack ? 1 : 0;
+            for (var slot = 0; slot < InventoryConstants.NUM_EQUIPMENT_SLOTS; slot++)
+                stats[(StatDataType)((byte)StatDataType.EquipmentCooldown0 + slot)] = _slotEffectCooldowns[slot];
             stats[StatDataType.LDBoostTime] = LDBoostTime / 1000;
             stats[StatDataType.XPBoost] = (XPBoostTime != 0) ? 1 : 0;
             stats[StatDataType.XPBoostTime] = XPBoostTime / 1000;
@@ -843,7 +848,12 @@ namespace WorldServer.core.objects
         {
             var dt = time.ElapsedMsDelta;
             for (var slot = 0; slot < 4; slot++)
-                _slotEffectCooldowns[slot] = Math.Max(_slotEffectCooldowns[slot] - dt, 0);
+            {
+                var previous = _slotEffectCooldowns[slot];
+                _slotEffectCooldowns[slot] = Math.Max(previous - dt, 0);
+                if (previous > 0 && _slotEffectCooldowns[slot] == 0)
+                    InvokeStatChange((StatDataType)((byte)StatDataType.EquipmentCooldown0 + slot), 0, true);
+            }
         }
     }
 }

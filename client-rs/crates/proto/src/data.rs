@@ -615,6 +615,11 @@ pub mod stat {
     pub const CONDEMNED_PERCENT: i32 = 5;
     /// A Sharklord's Frenzy, 0 to 5 (the server's `Player.Maw.cs`; `particles/maw.rs` draws its fins).
     pub const FRENZY: u8 = 227;
+    /// The remaining cooldown on an equipped item's passive effect, in milliseconds.
+    pub const EQUIPMENT_COOLDOWN_BASE: u8 = 228;
+    pub const fn equipment_cooldown(slot: u8) -> u8 {
+        EQUIPMENT_COOLDOWN_BASE + slot
+    }
     /// The Sharklord's class: their shots do `BLOODIED_PERCENT` more to a Bloodied enemy (under
     /// half its health), after defence.
     pub const SHARKLORD: u16 = 0xD24E;
@@ -635,6 +640,7 @@ pub mod stat {
     pub fn is_expiry(id: u8) -> bool {
         id == HEALTH
             || id == LIFETIME_MS
+            || (EQUIPMENT_COOLDOWN_BASE..=EQUIPMENT_COOLDOWN_BASE + 3).contains(&id)
             || (CONDITION_DURATION_BASE + 1..=CONDITION_DURATION_BASE + 61).contains(&id)
     }
 

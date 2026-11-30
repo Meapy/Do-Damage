@@ -3872,7 +3872,7 @@ impl App {
                             options::key_label(self.settings.key(options::Bind::MagicPotion)),
                         ];
                         prof::mark("pre-panel");
-                        hud::draw_panel(&mut ui, &lay, world, &mut self.map_colors, p, &self.hud, &social, mouse);
+                        hud::draw_panel(&mut ui, &lay, world, &mut self.map_colors, p, &self.hud, &social, mouse, game.ability_cooldown_remaining(now));
                         if let Some(mini) = p.minimap() {
                             events::draw_minimap_marks(&mut ui, lay.s, &mini, game.realm_events.as_ref(), mouse);
                             events::draw_nexus_places(&mut ui, lay.s, &mini, &game.nexus_places, mouse);

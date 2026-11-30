@@ -14,6 +14,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ## Unreleased
 
+### Game
+- **Ability, ring and passive cooldowns show over their item:** a live countdown and progress ring show when each equipped item's effect is ready again.
+
 ### Dungeons
 - **The Frozen Court's floors, slower and easier to see:** the moving floors that hurt (Avalanche, Aurora Veil, Frost Fissures, Blizzard, Calving Glacier, Wolf Moon, Permafrost and the Shattered Lake's drifting floe) move about 30% slower. The Avalanche is now violet, the Blizzard deep blue and the Permafrost dark teal, so they no longer fade into the pale marble.
 

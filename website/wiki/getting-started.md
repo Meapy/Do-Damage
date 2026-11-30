@@ -236,6 +236,8 @@ The world fills the window, with one bar down the right:
   last 3 bosses: click one to see everyone who hit it.
 
 Hover over any item to see what it does; the numbers that beat what you're wearing show in green.
+While an equipped ability or gear effect is cooling down, its item shows a live timer and progress
+ring.
 Hold **Left Shift** to see what's in the loot bags around you, over each bag.
 Hover over a nearby player for their rank and gear. Right-click one in the Nearby players list (or
 on the minimap) to keep their card open, then hover the items they wear for each one's tooltip;

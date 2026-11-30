@@ -724,6 +724,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Cooldowns over abilities and passive gear** (2026-11-30; `Player.ItemEffects.cs`, `Player.cs`,
+  `StatDataType.cs`, Rust `proto`, `world` and `hud.rs`): the world server sends the remaining
+  cooldown for each equipment slot to its owner; the Rust client counts it down over the gear,
+  alongside the ability's own cooldown, with a timer and circular progress ring. Client and world
+  server.
 - **The Frozen Court's floors slower and easier to see** (2026-11-28; `BehaviorDb.IceTomb.cs`
   `Court Heart`, `tools/ice_tomb/art.py`, `tools/build_ice_tomb.py`): the moving floors travel
   about 30% slower. Rings (`FloorWave`) 5 to 3.5 squares a second (Calving's 4.5 to 3.2), arms
