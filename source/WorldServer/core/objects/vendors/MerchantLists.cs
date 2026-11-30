@@ -72,25 +72,25 @@ namespace WorldServer.core.objects.vendors
         // so are the Wine Cellar's and the Sanctuary's incantations: Oryx 1 and 2 leave those portals open
         private static readonly (string Key, int Price)[] DungeonKeyPrices =
         {
-            ("Pirate Cave Key", 10), ("Spider Den Key", 10), ("Totem Key", 10), ("Forest Maze Key", 15),
-            ("Snake Pit Key", 20), ("Sprite World Key", 20), ("Abyss of Demons Key", 20), ("Manor Key", 20),
-            ("Candy Key", 30), ("Magic Woods Key", 30), ("Treasure Map", 30), ("Toxic Sewers Key", 40),
-            ("Cemetery Key", 40), ("Ocean Trench Key", 50), ("Beachzone Key", 75), ("Cursed Library Key", 75),
-            ("Theatre Key", 75), ("Woodland Labyrinth Key", 75), ("Deadwater Docks Key", 75), ("The Hive Key", 75),
-            ("Bella's Key", 75), ("Undead Lair Key", 100), ("Lab Key", 100), ("Davy's Key", 100),
-            ("Reef Key", 100), ("Ice Cave Key", 100), ("The Crawling Depths Key", 100), ("Secluded Thicket Key", 100),
-            ("Fungal Cavern Key", 100), ("Parasite Chambers Key", 100), ("Mountain Temple Key", 100), ("Ancient Ruins Key", 100),
-            ("Cult Key", 150), ("Ice Tomb Key", 150), ("Shaitan's Key", 300), ("Draconis Key", 300),
-            ("Puppet Master's Encore Key", 300), ("Oryx's Castle Key", 300), ("Shatters Key", 400), ("Oryx Chamber Key", 400),
-            ("Battle Nexus Key", 400), ("Tomb of the Ancients Key", 500), ("Lost Halls Key", 500), ("The Nest Key", 400),
-            ("Oryx Chicken Chamber Key", 400)
+            ("Pirate Cave Key", 30), ("Spider Den Key", 30), ("Totem Key", 30), ("Forest Maze Key", 45),
+            ("Snake Pit Key", 60), ("Sprite World Key", 60), ("Abyss of Demons Key", 60), ("Manor Key", 60),
+            ("Candy Key", 90), ("Magic Woods Key", 90), ("Treasure Map", 90), ("Toxic Sewers Key", 120),
+            ("Cemetery Key", 120), ("Ocean Trench Key", 150), ("Beachzone Key", 225), ("Cursed Library Key", 225),
+            ("Theatre Key", 225), ("Woodland Labyrinth Key", 225), ("Deadwater Docks Key", 225), ("The Hive Key", 225),
+            ("Bella's Key", 225), ("Undead Lair Key", 300), ("Lab Key", 300), ("Davy's Key", 300),
+            ("Reef Key", 300), ("Ice Cave Key", 300), ("The Crawling Depths Key", 300), ("Secluded Thicket Key", 300),
+            ("Fungal Cavern Key", 300), ("Parasite Chambers Key", 300), ("Mountain Temple Key", 300), ("Ancient Ruins Key", 300),
+            ("Cult Key", 450), ("Ice Tomb Key", 450), ("Shaitan's Key", 900), ("Draconis Key", 900),
+            ("Puppet Master's Encore Key", 900), ("Oryx's Castle Key", 900), ("Shatters Key", 1200), ("Oryx Chamber Key", 1200),
+            ("Battle Nexus Key", 1200), ("Tomb of the Ancients Key", 1500), ("Lost Halls Key", 1500), ("The Nest Key", 1200),
+            ("Oryx Chicken Chamber Key", 1200)
         };
 
         // the Christmas Key isn't sold (it still opens its dungeon); sold for fame beside the
         // regular keys (Store 11) since the Elder keys took Store 12 for gold
         private static readonly (string Key, int Price)[] DoomedKeyPrices =
         {
-            ("Doom Crystal Key", 30), ("Zombies Key", 50), ("Birthday Key", 50), ("Island Key", 75),
+            ("Doom Crystal Key", 90), ("Zombies Key", 150), ("Birthday Key", 150), ("Island Key", 225),
             ("Hash Cellar Incantation", 500), ("Doomed Cellar Incantation", 1000)
         };
 

@@ -4,6 +4,7 @@ Release 2.6.12: the Frozen Court's moving floors slower and easier to see, pets 
 
 ### Game
 - **Cooldowns show over your gear:** abilities and gear effects now have a live countdown and progress ring over the item that is cooling down.
+- **Dungeon key prices rise:** every fame key in the Nexus Bazaar and `/shop keys` now costs three times its old fame price. The Hash and Doomed Cellar incantations keep their existing 500 and 1000 fame prices.
 
 ### Dungeons
 - **The Frozen Court's floors, slower and easier to see:** every moving floor that hurts in the Ice Tomb's last fight travels about 30% slower, so there is more time to get out of its way or through its gaps. The Avalanche is now violet, the Blizzard deep blue and the Permafrost dark teal: none of them fades into the hall's pale marble or its snowflake any more.
@@ -13,6 +14,12 @@ Release 2.6.12: the Frozen Court's moving floors slower and easier to see, pets 
 - **A pet used from a vault chest keeps its level:** a pet's generator used straight from a vault chest (or a bag) brought the pet out at level 1, and its food stayed behind on the emptied slot. It now comes out at its level, grown size and tuning, just as it does from your inventory.
 
 ## Details
+
+### Fame key prices
+- **What and why:** all fame-priced regular and Doomed dungeon keys in the Nexus Bazaar and `/shop keys` now cost three times their previous price. Hash and Doomed Cellar incantations remain at 500 and 1000 fame, and Elder keys remain gold-only.
+- **Files:** `source/WorldServer/core/objects/vendors/MerchantLists.cs`, `source/WorldServer/core/commands/doomed/DoomedEconomyData.cs`, `source/Tests/KeyShopTests.cs`, `client-rs/CHANGELOG.md`, `SETUP-LOCAL.md`.
+- **Deploys:** world server only. Nobody is disconnected. Redis: nothing.
+- **Not done:** no live or isolated-stack gameplay check.
 
 ### Ice Tomb sprite refresh
 - **What and why:** each Court boss now has its own imposing silhouette and signature gear; the keepers, minions and shots have clearer contrast and shape. No behaviour, stats or item types changed.
@@ -39,6 +46,8 @@ Release 2.6.12: the Frozen Court's moving floors slower and easier to see, pets 
 - **Not done:** pets out when a character dies still die with it, which the wiki doesn't say. Other empty-slot data left by this bug on other accounts isn't cleaned up.
 
 ## Checks
+
+- Fame key prices: focused `KeyShopTests` passed (5 tests), including the tripled prices and unchanged incantation prices.
 
 - Cooldown countdowns: Rust client tests and server build; not tried in game.
 

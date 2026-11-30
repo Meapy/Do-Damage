@@ -70,6 +70,18 @@ namespace Tests
         }
 
         [Fact]
+        public void FameKeyPricesAreTripledAndIncantationsStayUnchanged()
+        {
+            var prices = Keys().ToDictionary(k => k.Key, k => k.Price);
+            Assert.Equal(30, prices["Pirate Cave Key"]);
+            Assert.Equal(1500, prices["Lost Halls Key"]);
+            Assert.Equal(1200, prices["Shatters Key"]);
+            Assert.Equal(90, prices["Doom Crystal Key"]);
+            Assert.Equal(500, prices["Hash Cellar Incantation"]);
+            Assert.Equal(1000, prices["Doomed Cellar Incantation"]);
+        }
+
+        [Fact]
         public void EveryElderKeyIsSoldForTenToAHundredGoldOnly()
         {
             var elder = Keys("ElderKeyShopPrices");
