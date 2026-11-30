@@ -469,7 +469,7 @@ namespace WorldServer.core.objects
             Stars = GetStars();
 
             // staff show a green star: a rank above anyone's (the client's stars::STAFF)
-            if (Client.Account.Admin)
+            if (Client.Account.IsAdmin)
             {
                 Stars = STAFF_STARS;
             }

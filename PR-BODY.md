@@ -3,6 +3,7 @@ Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Froze
 ## For players
 
 ### Game
+- **Staff titles and green stars:** accounts can store a chat title, which appears in brackets before their name across chat channels. Rank 6/admin accounts show the green staff star. maxzilla is now rank 6 with the admin flag and the `[Community Manager]` title.
 - **Cooldowns show over your gear:** abilities and gear effects now have a live countdown and progress ring over the item that is cooling down.
 - **Dungeon key prices rise:** every fame key in the Nexus Bazaar and `/shop keys` now costs three times its old fame price. The Hash and Doomed Cellar incantations keep their existing 500 and 1000 fame prices.
 
@@ -17,6 +18,12 @@ Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Froze
 - **A pet used from a vault chest keeps its level:** a pet's generator used straight from a vault chest (or a bag) brought the pet out at level 1, and its food stayed behind on the emptied slot. It now comes out at its level, grown size and tuning, just as it does from your inventory.
 
 ## Details
+
+### Staff titles and green stars
+- **What and why:** stored account titles now prefix names in local and cross-server chat. Rank 6/admin accounts use the existing 1000-star staff value, so their star is green. maxzilla's live Redis account is set to rank 6, admin 1 and title `Community Manager`.
+- **Files:** `source/Shared/database/account/DbAccount.cs`, `source/WorldServer/core/miscfile/ChatManager.cs`, `source/WorldServer/core/objects/player/Player.cs`, `client-rs/CHANGELOG.md`, `PR-BODY.md`.
+- **Deploys:** world server and account server do not need a restart for Redis account fields to take effect after the player reconnects. Nobody is disconnected by this account change.
+- **Redis:** live account 594 sets `rank=6`, `admin=1`, and `title=Community Manager`; no migration.
 
 ### Marketplace tax totals
 - **What and why:** each completed sale atomically adds its withheld fame or gold tax to persistent totals. The Browse tab shows both totals; previous sales aren't included because complete historical sale data isn't retained.

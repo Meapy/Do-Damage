@@ -70,6 +70,7 @@ namespace Shared.database.account
         public int VaultChestsFame => GetValue<int>(UnlockPrices.VaultFameField);
         public string Name { get => GetValue<string>("name"); set => SetValue("name", value); }
         public bool NameChosen { get => GetValue<bool>("nameChosen"); set => SetValue("nameChosen", value); }
+        public string Title { get => GetValue<string>("title"); set => SetValue("title", value); }
         public int NextCharId { get => GetValue<int>("nextCharId"); set => SetValue("nextCharId", value); }
         public string Notes { get => GetValue<string>("notes"); set => SetValue("notes", value); }
         public int PartyId { get => GetValue<int>("partyId"); set => SetValue("partyId", value); }
