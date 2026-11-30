@@ -23,6 +23,10 @@ impl B {
         self.0.extend(v.to_be_bytes());
         self
     }
+    fn i64(mut self, v: i64) -> Self {
+        self.0.extend(v.to_be_bytes());
+        self
+    }
     fn f32(mut self, v: f32) -> Self {
         self.0.extend(v.to_be_bytes());
         self
@@ -365,11 +369,12 @@ fn vault_messages_match_vault_contents_handler() {
 
 #[test]
 fn marketplace_messages_match_market_handlers() {
-    // MarketBrowseHandler reads an int and, when there, a byte (1: we know listings in gold);
+    // MarketBrowseHandler reads an int and, when present, capability bytes for gold and tax totals;
     // MarketSellHandler a bool, an int, a byte, two ints and, when there, the currency (0 gold);
     // MarketActHandler a byte and two ints.
-    assert_eq!(ClientMessage::from(MarketBrowse { version: -1, gold: None }).to_frame(), B::default().i32(-1).frame(121));
-    assert_eq!(ClientMessage::from(MarketBrowse { version: -1, gold: Some(1) }).to_frame(), B::default().i32(-1).u8(1).frame(121));
+    assert_eq!(ClientMessage::from(MarketBrowse { version: -1, gold: None, tax_totals: None }).to_frame(), B::default().i32(-1).frame(121));
+    assert_eq!(ClientMessage::from(MarketBrowse { version: -1, gold: Some(1), tax_totals: None }).to_frame(), B::default().i32(-1).u8(1).frame(121));
+    assert_eq!(ClientMessage::from(MarketBrowse { version: -1, gold: Some(1), tax_totals: Some(1) }).to_frame(), B::default().i32(-1).u8(1).u8(1).frame(121));
     let sell = MarketSell { from_vault: true, chest: 2, slot: 5, price: 1500, hours: 72, currency: None };
     assert_eq!(ClientMessage::from(sell).to_frame(), B::default().u8(1).i32(2).u8(5).i32(1500).i32(72).frame(123));
     let sell = MarketSell { from_vault: true, chest: 2, slot: 5, price: 1500, hours: 72, currency: Some(0) };
@@ -397,10 +402,20 @@ fn marketplace_messages_match_market_handlers() {
     let ServerMessage::MarketListings(m) = ServerMessage::decode(122, &newer).unwrap() else { panic!() };
     assert_eq!((m.slot_price, m.gold_tax), (Some(1500), None));
     // to a client that knows gold: the gold tax, then each listing's and history line's currency
+    // (0 gold, 1 fame), in order, and the cumulative tax totals.
     newer.extend_from_slice(&B::default().u8(10).i16(1).u8(0).i16(1).u8(1).0);
     let ServerMessage::MarketListings(m) = ServerMessage::decode(122, &newer).unwrap() else { panic!() };
     assert_eq!(m.gold_tax, Some(10));
     assert_eq!((m.listing_currencies.unwrap().0, m.history_currencies.unwrap().0), (vec![0], vec![1]));
+    assert_eq!((m.fame_tax_removed, m.gold_tax_removed), (None, None));
+    newer.extend_from_slice(&B::default().i64(3_000_000_000).i64(900_000_000_000).0);
+    let ServerMessage::MarketListings(m) = ServerMessage::decode(122, &newer).unwrap() else {
+        panic!()
+    };
+    assert_eq!(
+        (m.fame_tax_removed, m.gold_tax_removed),
+        (Some(3_000_000_000), Some(900_000_000_000))
+    );
     assert_eq!(ClientMessage::from(MarketAct { action: 4, id: 0, price: 1500 }).to_frame(), B::default().u8(4).i32(0).i32(1500).frame(124));
     let body = B::default().u8(1).utf("Bought").i32(1234).0;
     let ServerMessage::MarketResult(r) = ServerMessage::decode(125, &body).unwrap() else { panic!() };

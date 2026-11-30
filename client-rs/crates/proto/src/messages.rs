@@ -242,10 +242,12 @@ messages! {
             slot_price: Option<i32>,
             // when we said we know listings in gold (MarketBrowse): the tax on a sale for gold,
             // then each listing's and each history line's currency (0 gold, 1 fame), in order;
-            // an older server sends none, and has only fame
+            // cumulative fame and gold taxes follow; an older server sends none
             gold_tax: Option<u8>,
             listing_currencies: Option<List16<u8>>,
             history_currencies: Option<List16<u8>>,
+            fame_tax_removed: Option<i64>,
+            gold_tax_removed: Option<i64>,
         },
         // How a Marketplace action went: what to tell the player, our fame now and (a newer
         // server) our gold.
@@ -446,8 +448,8 @@ messages! {
         119 => ArenaVote { action: u8 },
         // The Marketplace window: the listings if they changed since this version (-1: we have
         // none), and our box and history. An older server doesn't know it, and never answers.
-        // `gold` 1: we know listings in gold (without it the server leaves them out).
-        121 => MarketBrowse { version: i32, gold: Option<u8> },
+        // `gold` 1: we know listings in gold; `tax_totals` 1: we know cumulative tax totals.
+        121 => MarketBrowse { version: i32, gold: Option<u8>, tax_totals: Option<u8> },
         // List an item for this many fame for this many hours: an inventory slot, or (from_vault)
         // a vault chest's slot.
         // `currency`: 0 gold, 1 fame (fame without it).

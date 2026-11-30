@@ -14,6 +14,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ## Unreleased
 
+### Marketplace
+- **See how much tax the Marketplace has removed:** the Browse tab shows the total fame and gold taken in sales tax since tracking began.
+
 ### Game
 - **Ability, ring and passive cooldowns show over their item:** a live countdown and progress ring show when each equipped item's effect is ready again.
 - **Adjusted Dungeon keys fame cost:** every key sold for fame in the Bazaar and `/shop keys` now costs weere adjusted. The Hash and Doomed Cellar incantations keep their prices.

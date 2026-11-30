@@ -223,6 +223,7 @@ namespace Tests
             Assert.Equal(800, Fame(2));
             Assert.Equal(50 + 190, Fame(1));        // 5% of 200 kept as tax
             Assert.Equal(190, r.Net);
+            Assert.Equal((10L, 0L), _store.TaxRemoved());
             Assert.Equal(Sword, Items(buyer)[4]);
             Assert.Empty(_store.All());
             Assert.Equal(0, _store.ListingCount(1));
@@ -256,6 +257,7 @@ namespace Tests
             Assert.Equal(5 + 180, (int)_db.HashGet("account.1", "credits")); // 10% of 200 kept as tax
             Assert.Equal(180, (int)_db.HashGet("account.1", "totalCredits"));
             Assert.Equal(180, r.Net);
+            Assert.Equal((0L, 20L), _store.TaxRemoved());
             Assert.Equal((50, 1000), (Fame(1), Fame(2)));
             var news = _store.TakeNews(1).Single();
             Assert.Equal((CurrencyType.Gold, 180), (news.Currency, news.Net));
@@ -322,6 +324,7 @@ namespace Tests
             Assert.Equal(99, Fame(2));
             Assert.Equal(1000, Fame(3));
             Assert.Equal(0, Fame(1));
+            Assert.Equal((0L, 0L), _store.TaxRemoved());
             Assert.Single(_store.All());
             Assert.Equal(Empty, Items(rich)[4]);
         }

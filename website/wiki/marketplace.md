@@ -65,6 +65,9 @@ server's **#marketplace** channel. Every purchase is announced the same way, wit
 its fee. You can have **{{v:market_limit}} listings** at a
 time.
 
+The Browse tab also shows cumulative fame and gold sales tax since tracking began. Earlier sales
+aren't included.
+
 **More listing slots:** the button beside "listings in use" on the Sell tab buys another slot for
 fame (click it, then again to confirm). The first extra slot costs **{{v:market_slot_step}}
 fame**, and each one after it {{v:market_slot_step}} more than the last, up to

@@ -26,9 +26,12 @@ namespace WorldServer.networking.packets.outgoing.market
         public int SlotPrice;
         // For a client that knows listings in gold (MarketBrowse said so), after the rest: the tax
         // on a sale for gold, then each listing's and each history line's currency (0 gold, 1
-        // fame), in the order they came.
+        // fame), in the order they came. Newer clients can also request cumulative tax totals.
         public bool KnowsGold;
         public byte GoldTax;
+        public bool KnowsTaxTotals;
+        public long FameTaxRemoved;
+        public long GoldTaxRemoved;
 
         public override void Write(NetworkWriter wtr)
         {
@@ -79,6 +82,11 @@ namespace WorldServer.networking.packets.outgoing.market
             wtr.Write((short)History.Length);
             foreach (var h in History)
                 wtr.Write(Currency(h.Currency));
+            if (KnowsTaxTotals)
+            {
+                wtr.Write(FameTaxRemoved);
+                wtr.Write(GoldTaxRemoved);
+            }
         }
 
         private static byte Currency(Shared.resources.CurrencyType c) => (byte)(c == Shared.resources.CurrencyType.Gold ? 0 : 1);

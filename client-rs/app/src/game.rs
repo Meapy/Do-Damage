@@ -2003,7 +2003,12 @@ impl Game {
     pub fn market(&mut self, act: crate::market::Act) {
         use crate::market::Act;
         let msg: ClientMessage = match act {
-            Act::Browse(version) => bsk_proto::MarketBrowse { version, gold: Some(1) }.into(),
+            Act::Browse(version) => bsk_proto::MarketBrowse {
+                version,
+                gold: Some(1),
+                tax_totals: Some(1),
+            }
+            .into(),
             Act::Sell { from_vault, chest, slot, price, hours, gold } => {
                 bsk_proto::MarketSell { from_vault, chest, slot, price, hours, currency: Some(if gold { 0 } else { 1 }) }.into()
             }

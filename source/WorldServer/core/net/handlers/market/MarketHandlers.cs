@@ -19,6 +19,8 @@ namespace WorldServer.core.net.handlers.market
             var known = rdr.ReadInt32();
             // a client that knows listings in gold says so (1); an older one sees only fame's
             var knowsGold = rdr.BaseStream.Length - rdr.BaseStream.Position >= 1 && rdr.ReadByte() == 1;
+            // A separate flag keeps the new totals out of replies to older gold-aware clients.
+            var knowsTaxTotals = rdr.BaseStream.Length - rdr.BaseStream.Position >= 1 && rdr.ReadByte() == 1;
             var player = client.Player;
             if (player == null || !client.GameServer.Marketplace.MayView(player))
                 return;
@@ -27,6 +29,7 @@ namespace WorldServer.core.net.handlers.market
             var listings = knowsGold ? all : all.Where(l => l.Currency != Shared.resources.CurrencyType.Gold);
             var id = client.Account.AccountId;
             var history = market.Store.History(id);
+            var (fameTaxRemoved, goldTaxRemoved) = knowsTaxTotals ? market.Store.TaxRemoved() : (0L, 0L);
             client.SendPacket(new MarketListings
             {
                 Version = (int)version,
@@ -39,7 +42,10 @@ namespace WorldServer.core.net.handlers.market
                 Box = market.Store.Box(id).Select(b => b.Item).ToArray(),
                 History = (knowsGold ? history : history.Where(h => h.Currency != Shared.resources.CurrencyType.Gold)).ToArray(),
                 GoldTax = Marketplace.GoldTaxPercent,
-                KnowsGold = knowsGold
+                FameTaxRemoved = fameTaxRemoved,
+                GoldTaxRemoved = goldTaxRemoved,
+                KnowsGold = knowsGold,
+                KnowsTaxTotals = knowsTaxTotals
             });
         }
     }

@@ -17,6 +17,7 @@ namespace Shared.database.market
     //   nextMarketId              listing and box entry ids
     //   market.version            counter, raised by every change to `market`; world servers
     //                             reread the listings only when it moved (MarketIndex)
+    //   market.tax                hash of cumulative fame and gold taxes removed by completed sales
     //   market.seller.<acc>       set of the account's listing ids (the listing limit)
     //   market.box.<acc>          list of MarketBoxItem JSON: items waiting for the account (bought,
     //                             taken back or expired while its inventory was full or it was away)
@@ -34,6 +35,7 @@ namespace Shared.database.market
     {
         public const string MarketKey = "market";
         public const string VersionKey = "market.version";
+        public const string TaxKey = "market.tax";
         public const int HistoryLength = 50;
         public const string FeedKey = "market.feed";
         public const int FeedLength = 100;
@@ -151,6 +153,9 @@ redis.call('INCR', @versionKey)
 local left = redis.call('HINCRBY', @buyerAcc, field, -o.price)
 local tax = math.floor(o.price * taxPercent / 100)
 local net = o.price - tax
+if tax > 0 then
+  redis.call('HINCRBY', 'market.tax', gold and 'gold' or 'fame', tax)
+end
 if net > 0 then
   redis.call('HINCRBY', 'account.' .. o.sellerId, field, net)
   redis.call('HINCRBY', 'account.' .. o.sellerId, total, net)
@@ -476,6 +481,13 @@ return all
         public int FeedNewest() => Parse<MarketFeedEntry>(_db.ListGetByIndex(FeedKey, 0))?.Id ?? 0;
 
         public long ListingCount(int accountId) => _db.SetLength(SellerKey(accountId));
+
+        // The lifetime tax removed from Marketplace sales, since this counter was introduced.
+        public (long Fame, long Gold) TaxRemoved()
+        {
+            var totals = _db.HashGet(TaxKey, new RedisValue[] { "fame", "gold" });
+            return ((long?)totals[0] ?? 0, (long?)totals[1] ?? 0);
+        }
 
         // Buys the account's next listing slot for `price` fame, if it has bought `have` so far
         // and fewer than `max`. Answers the result, the fame left (or the fame it has, when that's

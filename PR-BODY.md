@@ -1,4 +1,4 @@
-Release 2.6.12: the Frozen Court's floors slower and easier to see, pets used from a vault chest keep their level, and the Ice Tomb bosses and enemy shots are bigger. Deploys the world server, client and website; nobody is disconnected.
+Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Frozen Court's floors are slower and easier to see, pets used from a vault chest keep their level, and the Ice Tomb bosses and enemy shots are bigger. Deploys the world server, client and website; nobody is disconnected.
 
 ## For players
 
@@ -10,10 +10,19 @@ Release 2.6.12: the Frozen Court's floors slower and easier to see, pets used fr
 - **The Frozen Court's floors, slower and easier to see:** every moving floor that hurts in the Ice Tomb's last fight travels about 30% slower, so there is more time to get out of its way or through its gaps. The Avalanche is now violet, the Blizzard deep blue and the Permafrost dark teal: none of them fades into the hall's pale marble or its snowflake any more.
 - **The Frozen Court's bosses, now larger:** Kaldrun's crown and shield, Ysolde's aurora ribbons, and Hrimgar's twin axes are more imposing at 30% larger; the keepers and tomb creatures are bigger too, and dungeon enemy shots are 30% larger.
 
+### Marketplace
+- **See how much tax the Marketplace has removed:** the Browse tab shows cumulative fame and gold sales tax since tracking began.
+
 ### Pets
 - **A pet used from a vault chest keeps its level:** a pet's generator used straight from a vault chest (or a bag) brought the pet out at level 1, and its food stayed behind on the emptied slot. It now comes out at its level, grown size and tuning, just as it does from your inventory.
 
 ## Details
+
+### Marketplace tax totals
+- **What and why:** each completed sale atomically adds its withheld fame or gold tax to persistent totals. The Browse tab shows both totals; previous sales aren't included because complete historical sale data isn't retained.
+- **Files:** `source/Shared/database/market/MarketStore.cs`, `source/WorldServer/core/net/handlers/market/MarketHandlers.cs`, `source/WorldServer/networking/packets/outgoing/market/MarketListings.cs`, Rust Marketplace protocol/UI/translations, `client-rs/CHANGELOG.md`, `website/wiki/marketplace.md`, `SETUP-LOCAL.md`.
+- **Deploys:** world server and client. Nobody is disconnected. Redis: adds `market.tax`, initialized as sales occur; no migration.
+- **Not done:** no isolated-stack UI check.
 
 ### Fame key prices
 - **What and why:** all fame-priced regular and Doomed dungeon keys in the Nexus Bazaar and `/shop keys` now cost three times their previous price. Hash and Doomed Cellar incantations remain at 500 and 1000 fame, and Elder keys remain gold-only.
@@ -47,6 +56,8 @@ Release 2.6.12: the Frozen Court's floors slower and easier to see, pets used fr
 
 ## Checks
 
+- Marketplace tax totals: `MarketStoreTests` (17 passed), Rust client (137 passed, one ignored) and protocol (32 passed). No isolated-stack visual check.
+- `cargo fmt --all -- --check` reports existing workspace-wide formatting differences; no unrelated reformatting was applied.
 - Fame key prices: focused `KeyShopTests` passed (5 tests), including the tripled prices and unchanged incantation prices.
 
 - Cooldown countdowns: Rust client tests and server build; not tried in game.

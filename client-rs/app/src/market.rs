@@ -152,6 +152,9 @@ pub struct Market {
     tax: u8,
     /// The tax on a sale for gold; 0 from a server that has only fame.
     gold_tax: u8,
+    /// Cumulative taxes withheld by the Marketplace, if the server supports them.
+    fame_tax_removed: Option<i64>,
+    gold_tax_removed: Option<i64>,
     /// The listings priced in gold, and which history lines were.
     gold: std::collections::HashSet<i32>,
     history_gold: Vec<bool>,
@@ -216,6 +219,15 @@ fn amount(n: i32, gold: bool) -> String {
 
 /// A fame amount with thousands separated: 12,500.
 pub fn fame(n: i32) -> String {
+    format_amount(i64::from(n))
+}
+
+/// A cumulative Marketplace total, which can exceed the range of an account balance.
+fn fame64(n: i64) -> String {
+    format_amount(n)
+}
+
+fn format_amount(n: i64) -> String {
     let digits = n.unsigned_abs().to_string();
     let mut out = String::new();
     let sep = crate::i18n::current().thousands;
@@ -367,6 +379,8 @@ impl Market {
                 self.limit = m.limit;
                 self.slot_price = m.slot_price.unwrap_or(0);
                 self.gold_tax = m.gold_tax.unwrap_or(0);
+                self.fame_tax_removed = m.fame_tax_removed;
+                self.gold_tax_removed = m.gold_tax_removed;
                 if self.gold_tax == 0 {
                     self.sell_gold = false;
                 }
@@ -783,8 +797,31 @@ impl Market {
         let sorts: Vec<(Hit, &str, bool)> = SORTS.iter().map(|&(t, l)| (Hit::Sort(t), tr(l), t == self.sort)).collect();
         self.chips(ui, x + 44.0 * s, b[1] + 42.0 * s, &sorts, s, mouse);
 
-        // The listings.
-        let top = b[1] + 78.0 * s;
+        // The listings and the cumulative tax summary.
+        let tax_totals = self
+            .fame_tax_removed
+            .zip(self.gold_tax_removed)
+            .map(|(fame, gold)| {
+                tf!(
+                    "Tax removed since tracking began: {fame} fame · {gold} gold",
+                    fame = fame64(fame),
+                    gold = fame64(gold)
+                )
+            });
+        let top = b[1] + (if tax_totals.is_some() { 106.0 } else { 78.0 }) * s;
+        if let Some(totals) = tax_totals {
+            let summary = [b[0], b[1] + 72.0 * s, b[2], 24.0 * s];
+            theme::fill(ui.renderer, summary, 6.0 * s, color::CHIP, 1.0);
+            ui.label_fit(
+                &totals,
+                summary[0] + 10.0 * s,
+                summary[1] + 4.0 * s,
+                summary[2] - 20.0 * s,
+                font(12.0),
+                false,
+                color::TEXT_DIM,
+            );
+        }
         let list = [b[0], top, b[2], b[1] + b[3] - top - 30.0 * s];
         theme::frame(ui.renderer, list, 8.0 * s, s.max(1.0), (color::BORDER, 1.0), ((color::INSET_TOP, 0.9), (color::INSET_BOTTOM, 0.9)));
         let row_h = 52.0 * s;
@@ -1112,6 +1149,8 @@ mod tests {
             gold_tax: None,
             listing_currencies: None,
             history_currencies: None,
+            fame_tax_removed: None,
+            gold_tax_removed: None,
         })
     }
 
@@ -1143,6 +1182,7 @@ mod tests {
         assert_eq!(fame(1234567), "1,234,567");
         assert_eq!(fame(950), "950");
         assert_eq!(fame(-12000), "-12,000");
+        assert_eq!(fame64(3_000_000_000), "3,000,000,000");
         assert_eq!(left(2 * 86400 + 4 * 3600 + 5), "2d 4h");
         assert_eq!(left(3 * 3600 + 20 * 60), "3h 20m");
         assert_eq!(left(30), "1m");

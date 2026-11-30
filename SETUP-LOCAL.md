@@ -724,6 +724,12 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Marketplace tax totals** (2026-11-30; `MarketStore`, `MarketListings`, Rust client `market.rs`): each
+  completed sale atomically adds the withheld tax to persistent fame or gold totals. The Browse
+  tab shows both totals, counted from when tracking was introduced; earlier sales aren't included.
+  The extra packet fields are sent only to clients that request tax-total support, preserving older
+  gold-aware clients.
+  World server and client.
 - **The Frozen Court's bosses, now larger** (2026-11-30; `tools/ice_tomb/art.py`,
   `tools/ice_tomb/pixels.py`, `tools/build_ice_tomb.py`, both copies of `IceTombObjects.xml`):
   Kaldrun's crown and shield, Ysolde's aurora ribbons, and Hrimgar's twin axes distinguish them;

@@ -1751,5 +1751,6 @@
 "Watch · {n} comment|Watch · {n} comments": "Смотреть · {n} комментарий|Смотреть · {n} комментария|Смотреть · {n} комментариев",
 "Watch · be the first to comment": "Смотреть · прокомментируйте первым",
 "{from} to {to} of {all} · scroll for more": "{from}–{to} из {all} · прокрутите, чтобы увидеть больше",
-"Click one to watch it again and comment": "Нажмите на повтор, чтобы пересмотреть и прокомментировать"
+"Click one to watch it again and comment": "Нажмите на повтор, чтобы пересмотреть и прокомментировать",
+"Tax removed since tracking began: {fame} fame · {gold} gold": "Налог удержан с начала подсчёта: {fame} славы · {gold} золота"
 }
