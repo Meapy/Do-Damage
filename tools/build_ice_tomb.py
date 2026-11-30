@@ -39,6 +39,7 @@ tools/gen_rs_manifest.py). Art: tools/ice_tomb/art.py. Type codes stay in tools/
 Needs Pillow.
 """
 import base64
+import copy
 import json
 import math
 import os
@@ -201,44 +202,45 @@ def grounds(types, sheet):
 SLOW = ("Slowed", 1.5)
 WAVY = dict(amplitude=0.7, frequency=1.4)
 RIBBON = dict(amplitude=1.0, frequency=1.1)
+HOSTILE_PROJECTILE_SCALE = 1.3
 
 MINIONS = {
-    "Rimebound Mummy": (3200, 20, 110, (), [
+    "Rimebound Mummy": (3200, 20, 125, (), [
         shot(0, "Rime Shard", 95, 60, 1700, effects=[SLOW]),
         shot(1, "Tomb Snowflake", 70, 45, 2300)]),
-    "Frost Wraith": (2200, 8, 100, (), [
+    "Frost Wraith": (2200, 8, 115, (), [
         shot(0, "Wraith Wisp", 85, 70, 1900, effects=[("Darkness", 1)], **WAVY)]),
-    "Glacial Scarab": (900, 25, 80, (), [
+    "Glacial Scarab": (900, 25, 100, (), [
         shot(0, "Frost Fang", 65, 90, 450)]),
-    "Frostfang Hound": (1600, 10, 100, (), [
+    "Frostfang Hound": (1600, 10, 115, (), [
         shot(0, "Frost Fang", 90, 110, 500, effects=[("Bleeding", 1.5)])]),
-    "Glacier Golem": (7000, 35, 150, (), [
+    "Glacier Golem": (7000, 35, 175, (), [
         shot(0, "Ice Boulder", 140, 45, 2400, 140),
         shot(1, "Rime Shard", 80, 70, 1500)]),
-    "Icicle Gargoyle": (4000, 30, 120, ("static",), [
+    "Icicle Gargoyle": (4000, 30, 140, ("static",), [
         shot(0, "Hailstone", 100, 55, 2600, 110),
         shot(1, "Tomb Snowflake", 60, 40, 3200)]),
-    "Aurora Wisp": (1400, 0, 90, (), [
+    "Aurora Wisp": (1400, 0, 105, (), [
         shot(0, "Aurora Spark", 70, 80, 1600)]),
-    "Frozen Revenant": (4500, 40, 110, (), [
+    "Frozen Revenant": (4500, 40, 125, (), [
         shot(0, "Glacial Lance", 120, 100, 900, 110),
         shot(1, "Steel Shard", 80, 60, 1300)]),
     # under the ice it can't be hurt; it surfaces to fire (AltTexture 1: below)
-    "Rime Serpent": (3500, 15, 110, (), [
+    "Rime Serpent": (3500, 15, 125, (), [
         shot(0, "Frost Bolt", 100, 65, 1900, effects=[("Slowed", 1)]),
         shot(1, "Tomb Snowflake", 60, 50, 2100)]),
 }
 # the three Seal Keepers (16x16, drawn large)
 KEEPERS = {
-    "Rime Colossus": (30000, 40, 210, ("quest", "immune"), [
+    "Rime Colossus": (30000, 40, 240, ("quest", "immune"), [
         foe(0, "Ice Boulder", 160, 50, 2600, 140),
         foe(1, "Steel Shard", 115, 70, 1700, effects=[("Armor Broken", 2)]),
         foe(2, "Tomb Snowflake", 85, 45, 3000)]),
-    "Aurora Matron": (24000, 20, 200, ("quest", "immune"), [
+    "Aurora Matron": (24000, 20, 230, ("quest", "immune"), [
         foe(0, "Aurora Ribbon", 130, 70, 2100, **RIBBON),
         foe(1, "Violet Ribbon", 120, 60, 2300, effects=[("Quiet", 2)], **RIBBON),
         foe(2, "Aurora Spark", 95, 55, 2600)]),
-    "Frostfang Alpha": (26000, 25, 200, ("quest", "immune"), [
+    "Frostfang Alpha": (26000, 25, 230, ("quest", "immune"), [
         foe(0, "Frost Fang", 150, 120, 650, effects=[("Bleeding", 2)]),
         foe(1, "Rime Shard", 110, 80, 1500, effects=[SLOW]),
         foe(2, "Tomb Snowflake", 85, 45, 3000)]),
@@ -277,11 +279,11 @@ COURT = {
 # as the Tomb of the Ancients' artifacts do (BehaviorDb.IceTomb.cs Relic): name -> (health, defence,
 # size, sound, [projectiles])
 RELICS = {
-    "Rime Relic": (5000, 45, 110, "monster/stone_walls", [
+    "Rime Relic": (5000, 45, 125, "monster/stone_walls", [
         foe(0, "Rime Shard", 130, 75, 1500, effects=[SLOW])]),
-    "Aurora Relic": (4000, 25, 110, "monster/ghosts", [
+    "Aurora Relic": (4000, 25, 125, "monster/ghosts", [
         foe(0, "Aurora Spark", 120, 80, 1500, effects=[("Darkness", 1)])]),
-    "Reaver Relic": (4500, 35, 110, "monster/stone_walls", [
+    "Reaver Relic": (4500, 35, 125, "monster/stone_walls", [
         foe(0, "Frost Fang", 140, 110, 1000, effects=[("Bleeding", 1.5)])]),
 }
 BOSSES = ("Kaldrun, the Rime Warden", "Ysolde, the Aurora Oracle", "Hrimgar, the Frost Reaver")
@@ -481,7 +483,12 @@ def objects(types, s8, s16, c16, c32):
                 sub(e, flag)
         if "noxp" in flags:
             sub(e, "XpMult", 0)
-        for p in shots:
+        for source_projectile in shots:
+            p = copy.deepcopy(source_projectile)
+            projectile_size = p.find("Size")
+            if projectile_size is None or projectile_size.text is None:
+                raise ValueError(f"{name} has a projectile without a size")
+            projectile_size.text = str(round(int(projectile_size.text) * HOSTILE_PROJECTILE_SCALE))
             e.append(p)
         return e
 
@@ -571,7 +578,7 @@ def objects(types, s8, s16, c16, c32):
     for name, (a, alts, hp, defense, display, shots) in COURT.items():
         boss = name in BOSSES
         flags = ("quest", "god", "immune") if boss else ("noxp", "immune")
-        out.append(character(name, CHARS32[0], row(a), 100 if boss else 90, hp, defense, shots, flags,
+        out.append(character(name, CHARS32[0], row(a), 130 if boss else 110, hp, defense, shots, flags,
                              [row(x) for x in alts], display))
 
     # the bosses' pets and their generators

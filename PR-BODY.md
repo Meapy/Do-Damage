@@ -1,4 +1,4 @@
-Release 2.6.12: the Frozen Court's moving floors slower and easier to see, pets used from a vault chest keep their level, and the Ice Tomb's bosses get new designs. Deploys the world server, client and website; nobody is disconnected.
+Release 2.6.12: the Frozen Court's floors slower and easier to see, pets used from a vault chest keep their level, and the Ice Tomb bosses and enemy shots are bigger. Deploys the world server, client and website; nobody is disconnected.
 
 ## For players
 
@@ -8,7 +8,7 @@ Release 2.6.12: the Frozen Court's moving floors slower and easier to see, pets 
 
 ### Dungeons
 - **The Frozen Court's floors, slower and easier to see:** every moving floor that hurts in the Ice Tomb's last fight travels about 30% slower, so there is more time to get out of its way or through its gaps. The Avalanche is now violet, the Blizzard deep blue and the Permafrost dark teal: none of them fades into the hall's pale marble or its snowflake any more.
-- **The Frozen Court's bosses look the part:** Kaldrun wears a spiked crown behind an ice shield, Ysolde's aurora ribbons stream around her staff, and Hrimgar charges in a wolf pelt with twin axes. The keepers and tomb creatures have sharper silhouettes and brighter accents too.
+- **The Frozen Court's bosses, now larger:** Kaldrun's crown and shield, Ysolde's aurora ribbons, and Hrimgar's twin axes are more imposing at 30% larger; the keepers and tomb creatures are bigger too, and dungeon enemy shots are 30% larger.
 
 ### Pets
 - **A pet used from a vault chest keeps its level:** a pet's generator used straight from a vault chest (or a bag) brought the pet out at level 1, and its food stayed behind on the emptied slot. It now comes out at its level, grown size and tuning, just as it does from your inventory.
@@ -22,10 +22,10 @@ Release 2.6.12: the Frozen Court's moving floors slower and easier to see, pets 
 - **Not done:** no live or isolated-stack gameplay check.
 
 ### Ice Tomb sprite refresh
-- **What and why:** each Court boss now has its own imposing silhouette and signature gear; the keepers, minions and shots have clearer contrast and shape. No behaviour, stats or item types changed.
-- **Files:** `tools/ice_tomb/art.py`, `tools/ice_tomb/pixels.py`; regenerated `IceTomb16x16.png`, `IceTombChars16x16.png` and `IceTombChars32x32.png`.
-- **Deploys:** client only. Nobody is disconnected. Redis: nothing.
-- **Not done:** none.
+- **What and why:** each Court boss has its own silhouette and signature gear; the three bosses are 30% larger, and the keepers, minions, relics and hostile shots are larger too. No attack patterns, damage or loot changed.
+- **Files:** `tools/build_ice_tomb.py`; regenerated `IceTombObjects.xml` in `source/Shared/resources/xml/custom/` and `client/src/kabam/rotmg/assets/custom/xmls/`.
+- **Deploys:** world server and client. Nobody is disconnected. Redis: nothing.
+- **Not done:** no in-game visual check.
 
 ### Cooldown countdowns
 - **What and why:** the client showed its own ability cooldown only by refusing another use; cooldowns on passive gear effects were invisible. The server now reports each equipment slot's effect cooldown to its owner, and the client draws a countdown and progress ring over the affected equipped item (including the ability's ordinary cooldown).

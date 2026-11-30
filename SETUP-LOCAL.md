@@ -724,10 +724,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
-- **The Frozen Court's bosses look the part** (2026-11-30; `tools/ice_tomb/art.py`,
-  `tools/ice_tomb/pixels.py`, `tools/build_ice_tomb.py`): Kaldrun bears a crown and ice shield,
-  Ysolde commands aurora ribbons with her staff, and Hrimgar fights in a wolf pelt with twin axes.
-  Keepers and minions have sharper silhouettes and brighter accents. Client only.
+- **The Frozen Court's bosses, now larger** (2026-11-30; `tools/ice_tomb/art.py`,
+  `tools/ice_tomb/pixels.py`, `tools/build_ice_tomb.py`, both copies of `IceTombObjects.xml`):
+  Kaldrun's crown and shield, Ysolde's aurora ribbons, and Hrimgar's twin axes distinguish them;
+  the bosses are 30% larger, and the keepers, tomb creatures and hostile shots are larger too.
+  Attack patterns, damage and loot are unchanged. World server and client.
 - **Cooldowns over abilities and passive gear** (2026-11-30; `Player.ItemEffects.cs`, `Player.cs`,
   `StatDataType.cs`, Rust `proto`, `world` and `hud.rs`): the world server sends the remaining
   cooldown for each equipment slot to its owner; the Rust client counts it down over the gear,

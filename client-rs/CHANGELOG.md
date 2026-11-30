@@ -20,7 +20,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Dungeons
 - **The Frozen Court's floors, slower and easier to see:** the moving floors that hurt (Avalanche, Aurora Veil, Frost Fissures, Blizzard, Calving Glacier, Wolf Moon, Permafrost and the Shattered Lake's drifting floe) move about 30% slower. The Avalanche is now violet, the Blizzard deep blue and the Permafrost dark teal, so they no longer fade into the pale marble.
-- **The Frozen Court's bosses look the part:** Kaldrun wears a spiked crown behind an ice shield, Ysolde's aurora ribbons stream around her staff, and Hrimgar charges in a wolf pelt with twin axes. The keepers and tomb creatures have sharper silhouettes and brighter accents too.
+- **The Frozen Court's bosses, now larger:** Kaldrun's crown and shield, Ysolde's aurora ribbons, and Hrimgar's twin axes are more imposing at 30% larger; the keepers and tomb creatures are bigger too, and dungeon enemy shots are 30% larger.
 
 ### Pets
 - **A pet used from a vault chest keeps its level:** using a pet's generator straight from a vault chest or a bag brought the pet out at level 1, leaving its food behind. It now comes out at the level it was, as it does from your inventory.

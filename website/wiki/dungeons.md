@@ -142,8 +142,10 @@ wide. Its walls stand two tiles tall and turn see-through while you're behind on
 
 The three Court bosses each have their own imposing silhouette: Kaldrun's spiked crown, ice
 shield and blade; Ysolde's sweeping aurora ribbons and staff; Hrimgar's wolf pelt and twin axes.
-The tomb's other creatures are easier to distinguish too, from the Mummy's rime-lit wrappings to
-the Scarab's golden shell and the Wraith's violet glow.
+They loom larger in the hall, with the keepers and tomb creatures scaled up too. Every hostile
+projectile is 30% larger, making the attacks easier to spot. The tomb's other creatures are easier
+to distinguish too, from the Mummy's rime-lit wrappings to the Scarab's golden shell and the
+Wraith's violet glow.
 
 Three of the rooms hold **seals**, each guarded by a keeper: the **Rime Colossus** (the Seal of
 the Warden), the **Aurora Matron** (the Seal of the Oracle) and the **Frostfang Alpha** (the Seal
