@@ -275,7 +275,7 @@ fn run(args: Args) -> Result<(), String> {
                 log::info!("saying {line}");
                 // the Marketplace's messages, as its window sends them: `!browse`, `!buy <id>`
                 if line == "!browse" {
-                    socket.send(&bsk_proto::MarketBrowse { version: -1, gold: Some(1) }.into());
+                    socket.send(&bsk_proto::MarketBrowse { version: -1, gold: Some(1), tax_totals: Some(1) }.into());
                 } else if let Some(id) = line.strip_prefix("!buy ").and_then(|v| v.trim().parse().ok()) {
                     socket.send(&bsk_proto::MarketAct { action: 1, id, price: 0 }.into());
                 } else {
