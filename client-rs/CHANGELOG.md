@@ -14,6 +14,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ## Unreleased
 
+### Crucible
+- **Crucible projectiles no longer share names with existing gear and shots:** its bubbles and Undertow now have distinct IDs.
+
 ### Classes
 - **Ascendant halos shield more, over a shorter reach:** their forcefields now reduce 50% more damage (rounded to whole percentages), but their range is 0.5 tiles shorter. The Halo of the Archangel now reduces damage by 15% (was 10%); the Ghost Bride's halo reduces it by 18% (was 12%).
 

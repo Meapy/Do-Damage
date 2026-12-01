@@ -302,9 +302,9 @@ CHAMPIONS = {
     "Nerissa, the Tidecaller": ("Nerissa, the Tidecaller", 115, 180000, 50, ["Nerissa, Maelstrom"], [
         foe(0, "Trident Bolt", 230, 95, 2200, effects=[("Bleeding", 2)], trail=(T_FOAM, 0.5, 400)),
         foe(1, "Tide Orb", 150, 50, 3600, 120, effects=[("Slowed", 1.5)], amplitude=1.0, frequency=0.6),
-        foe(2, "Bubble", 125, 40, 4000, 110, effects=[("Slowed", 1)]),
+        foe(2, "Crucible Bubble", 125, 40, 4000, 110, effects=[("Slowed", 1)]),
         foe(3, "Riptide Trident", 210, 120, 1800, effects=[("Confused", 1)], trail=(T_RIPTIDE, 0.6, 400)),
-        foe(4, "Undertow", 260, 42, 3800, 150, effects=[("Quiet", 2), ("Paralyzed", 0.8)], amplitude=0.6, frequency=0.4,
+        foe(4, "Crucible Undertow", 260, 42, 3800, 150, effects=[("Quiet", 2), ("Paralyzed", 0.8)], amplitude=0.6, frequency=0.4,
             trail=(T_FOAM, 1.0, 700)),
         foe(5, "Wave Crest", 170, 55, 3600, 150, effects=[("Slowed", 1)], boomerang=True, trail=(T_FOAM, 0.5, 500)),
     ]),
@@ -373,8 +373,8 @@ PETS = {
         shots=[
             boss_pets.shot(0, "Trident Bolt", 210, 140, 750, 90),
             boss_pets.shot(1, "Tide Orb", 300, 60, 1700, 110, effects=[("Slowed", 1.5)], multi=True, amplitude=1.0, frequency=0.6),
-            boss_pets.shot(2, "Bubble", 250, 70, 1400, 100, effects=[("Slowed", 1)]),
-            boss_pets.shot(3, "Bubble", 220, 80, 1200, 100),
+            boss_pets.shot(2, "Crucible Bubble", 250, 70, 1400, 100, effects=[("Slowed", 1)]),
+            boss_pets.shot(3, "Crucible Bubble", 220, 80, 1200, 100),
         ])),
     # his magma ball, cinder fans and rings, a meteor on the enemy and round it, and Molten Core's
     # spiral of magma: 420 / 1.8 s + 3 x 180 / 1.1 s + 200 / 3 s + 3 x 23/360 x 250 / 0.4 s x 0.4 + 1,250 / 3.5 s
@@ -432,13 +432,13 @@ ECHOES = {
 MINIONS = {
     "Iron Sentinel": (9000, 40, 110, True, [foe(0, "Iron Shard", 140, 70, 2400, effects=[("Bleeding", 1)])]),
     "Bastion Banner": (6000, 30, 120, True, [foe(0, "Iron Shard", 110, 50, 2000, effects=[("Armor Broken", 1.5)])]),
-    "Riptide Eel": (4000, 20, 100, False, [foe(0, "Bubble", 125, 60, 1600, effects=[("Slowed", 1), ("Quiet", 1)])]),
+    "Riptide Eel": (4000, 20, 100, False, [foe(0, "Crucible Bubble", 125, 60, 1600, effects=[("Slowed", 1), ("Quiet", 1)])]),
     "Molten Golem": (7000, 30, 110, False, [foe(0, "Cinder", 140, 80, 1400, effects=[("Sick", 1.5)])]),
     "Clockwork Sentry": (5000, 35, 100, False, [foe(0, "Gear Shot", 140, 70, 2000, effects=[("Unstable", 1.5)])]),
     # the rushers (small.py): quick and frail, they run at the nearest player and bite at close
     # range with their champion's affliction; kill them on the way in
     "Iron Hound": (3600, 15, 90, False, [foe(0, "Iron Shard", 160, 60, 450, effects=[("Bleeding", 2)])]),
-    "Brine Darter": (3000, 10, 85, False, [foe(0, "Bubble", 140, 60, 450, effects=[("Slowed", 1.5)])]),
+    "Brine Darter": (3000, 10, 85, False, [foe(0, "Crucible Bubble", 140, 60, 450, effects=[("Slowed", 1.5)])]),
     "Cinder Imp": (3300, 10, 85, False, [foe(0, "Cinder", 150, 60, 450, effects=[("Sick", 2)])]),
     "Clockwork Mite": (3000, 20, 80, False, [foe(0, "Gear Shot", 140, 60, 450, effects=[("Dazed", 1.5)])]),
     "Gilded Wisp": (3800, 15, 85, False, [foe(0, "Flame Feather", 170, 60, 450, effects=[("Quiet", 1.5)])]),

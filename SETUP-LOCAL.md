@@ -734,6 +734,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Realm announcements during disconnects:** realm chat skips a player whose connection has
+  already cleared its player reference while the world thread is processing cleanup. World server.
+  Crucible's `Bubble` and `Undertow` projectiles now have unique IDs, so they no longer shadow
+  existing game objects. World server and client; regenerated both `CrucibleObjects.xml` files.
 - **Time played** (`source/WorldServer/logic/FameCounter.cs`): time spent in the Nexus no longer
   counts toward a character's Played record. World server only; existing playtime is kept.
 - **Guild ranks at a glance** (Rust client): the player card shows the guild-rank badge next to

@@ -176,7 +176,11 @@ namespace WorldServer.core.objects
 
         internal void AnnouncementReceived(string text, string user = null) => Client.Player.SendInfo(string.Concat($"<{user ?? "ANNOUNCEMENT"}> ", text));
 
-        internal void RealmRecieved(string text) => Client.Player.SendRealm(text);
+        internal void RealmRecieved(string text)
+        {
+            if (Client?.Player == this)
+                SendRealm(text);
+        }
         internal void ArenaRecieved(string text) => Client.Player.SendArena(text);
 
         internal void DeathNotif(string text) => Client.SendPacket(new Text()

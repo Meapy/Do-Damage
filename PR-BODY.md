@@ -25,6 +25,12 @@ Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Froze
 
 ## Details
 
+### Realm disconnect chat race and Crucible projectile IDs
+- **What and why:** realm announcements could throw repeatedly when a disconnect cleared `Client.Player` before the world tick removed that player. Realm chat now skips stale client references. Crucible's `Bubble` and `Undertow` projectile IDs also collided with existing objects; they now have unique names in both client and server data.
+- **Files:** `source/WorldServer/core/objects/player/Player.Chat.cs`, `source/Tests/CrucibleTests.cs`, `tools/build_crucible.py`, `tools/crucible/small.py`, `tools/crucible/types.json`, both regenerated `CrucibleObjects.xml` files, `client-rs/CHANGELOG.md`, `SETUP-LOCAL.md`.
+- **Deploys:** world server and client. Rolling world deploy does not disconnect players; the changed XML is available to clients after their update. Redis: nothing.
+- **Checks:** focused Crucible test and server solution build.
+
 ### Guild rank icons
 - **What and why:** the player's hover card uses the existing five guild-rank badges beside the guild name, making each member's rank visible at a glance.
 - **Files:** Rust client `hud.rs` and `npc.rs`, `client-rs/CHANGELOG.md`, `SETUP-LOCAL.md`, `PR-BODY.md`.
