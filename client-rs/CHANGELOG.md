@@ -14,6 +14,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ## Unreleased
 
+### Items
+- New sprites drawn by players in the Sprite Editor: Soul Mask (by Alas).
+
 ### Marketplace
 - **See how much tax the Marketplace has removed:** the Browse tab shows the total fame and gold taken in sales tax since tracking began.
 

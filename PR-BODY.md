@@ -16,6 +16,7 @@ Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Froze
 
 ### Pets
 - **A pet used from a vault chest keeps its level:** a pet's generator used straight from a vault chest (or a bag) brought the pet out at level 1, and its food stayed behind on the emptied slot. It now comes out at its level, grown size and tuning, just as it does from your inventory.
+- **Player sprites:** new looks drawn by players in the Sprite Editor: Soul Mask (by Alas).
 
 ## Details
 
@@ -61,6 +62,12 @@ Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Froze
 - **Deploys:** world server only. Nobody is disconnected. Redis: nothing migrated. dandoy's level (56,705 food on his Lil' Wine Cellar Oryx, char 476.9) is restored by hand while he's offline (food set to 56,705, the leftover data on an empty slot cleared). A scan of every account found only one other leftover: 56,705 food on dandoy's char 3 armor slot from 11-26, left as found (which pet it was isn't known).
 - **Not done:** pets out when a character dies still die with it, which the wiki doesn't say. Other empty-slot data left by this bug on other accounts isn't cleaned up.
 
+### Player sprites (tools/community_sprites.py)
+
+Sprites players drew in the Sprite Editor and admins approved, taken in by `tools/community_sprites.py apply`: drawn into the community sheets (`CommunitySprites8x8.png`, `CommunitySprites16x16.png`), listed in `source/Shared/resources/data/community_sprites.json`, and each new look's item pointed at its cell in both XML copies. Redeploy the client (sheets, XML) and the servers (XML, the catalog, which marks them as in the game); nobody is disconnected, no Redis change.
+
+- #24: `Soul Mask`, drawn by `Alas`, approved by `Meapy`: `communitySprites8x8` `0x6`.
+
 ## Checks
 
 - Marketplace tax totals: `MarketStoreTests` (17 passed), Rust client (137 passed, one ignored) and protocol (32 passed). No isolated-stack visual check.
@@ -72,3 +79,4 @@ Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Froze
 - Pet stones from a container: `dotnet build` and `dotnet test` (572 passed); not tried in game.
 
 - Frozen Court floors: `dotnet test` (IceTomb, BehaviorStates, ElderDungeons, ArenaSeason2: 114 passed); the hazard tiles rendered on the hall's marble, sigil and rim before and after; `build_ice_tomb.py` rerun changes only the grounds' XML and the 8x8 sheet.
+- Player sprites: `python tools/community_sprites.py apply` drew them into the sheets and pointed the items at them; check them in a `--shot` of the client.
