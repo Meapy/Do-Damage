@@ -18,8 +18,15 @@ namespace WorldServer.core
         private static readonly Logger Log = LogManager.GetCurrentClassLogger();
         private static readonly ConcurrentDictionary<string, long> Counts = new ConcurrentDictionary<string, long>();
         private static readonly ConcurrentDictionary<ushort, long> Kills = new ConcurrentDictionary<ushort, long>();
+        private static readonly ConcurrentDictionary<DateTime, ActiveDay> ActiveAccounts = new ConcurrentDictionary<DateTime, ActiveDay>();
         private static IDatabase _db;
         private static Timer _timer;
+
+        private sealed class ActiveDay
+        {
+            public readonly ConcurrentDictionary<int, byte> Seen = new ConcurrentDictionary<int, byte>();
+            public readonly ConcurrentDictionary<int, byte> Pending = new ConcurrentDictionary<int, byte>();
+        }
 
         public static void Start(IDatabase db)
         {
@@ -30,6 +37,16 @@ namespace WorldServer.core
         public static void Count(string stat, long n = 1) => Counts.AddOrUpdate(stat, n, (_, v) => v + n);
 
         public static void Killed(ushort type) => Kills.AddOrUpdate(type, 1, (_, v) => v + 1);
+
+        public static void Active(int accountId)
+        {
+            if (accountId > 0)
+            {
+                var day = ActiveAccounts.GetOrAdd(DateTime.UtcNow.Date, _ => new ActiveDay());
+                if (day.Seen.TryAdd(accountId, 0))
+                    day.Pending.TryAdd(accountId, 0);
+            }
+        }
 
         public static void Stop()
         {
@@ -44,14 +61,24 @@ namespace WorldServer.core
                 return;
             var counts = Take(Counts);
             var kills = Take(Kills);
-            if (counts.Count == 0 && kills.Count == 0)
+            var activeAccounts = TakeActiveAccounts();
+            if (counts.Count == 0 && kills.Count == 0 && activeAccounts.Length == 0)
                 return;
             try
             {
-                DbWeeklyStats.Add(_db, counts, kills);
+                if (counts.Count != 0 || kills.Count != 0)
+                    DbWeeklyStats.Add(_db, counts, kills);
+                foreach (var (date, accounts) in activeAccounts)
+                    DbWeeklyStats.AddActiveAccounts(_db, date, accounts);
             }
             catch (Exception e)
             {
+                foreach (var (date, accounts) in activeAccounts)
+                {
+                    var day = ActiveAccounts.GetOrAdd(date, _ => new ActiveDay());
+                    foreach (var accountId in accounts)
+                        day.Pending.TryAdd(accountId, 0);
+                }
                 Log.Warn(e, "Weekly stats: couldn't save this batch");
             }
         }
@@ -64,6 +91,24 @@ namespace WorldServer.core
                 if (from.TryRemove(key, out var n) && n != 0)
                     taken[key] = n;
             return taken;
+        }
+
+        private static (DateTime Date, int[] Accounts)[] TakeActiveAccounts()
+        {
+            var taken = new System.Collections.Generic.List<(DateTime Date, int[] Accounts)>();
+            var yesterday = DateTime.UtcNow.Date.AddDays(-1);
+            foreach (var (date, day) in ActiveAccounts.ToArray())
+            {
+                var accounts = new System.Collections.Generic.List<int>();
+                foreach (var accountId in day.Pending.Keys.ToList())
+                    if (day.Pending.TryRemove(accountId, out _))
+                        accounts.Add(accountId);
+                if (accounts.Count != 0)
+                    taken.Add((date, accounts.ToArray()));
+                if (date < yesterday && day.Pending.IsEmpty)
+                    ActiveAccounts.TryRemove(date, out _);
+            }
+            return taken.ToArray();
         }
     }
 }

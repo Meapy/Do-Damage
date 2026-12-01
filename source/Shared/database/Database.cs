@@ -759,12 +759,20 @@ namespace Shared.database
         // has too little gold. The caller checks the skin may be sold and isn't owned already.
         public bool PurchaseSkin(DbAccount acc, ushort skinType, int cost)
         {
-            var credits = (int)_db.HashIncrement(acc.Key, "credits", -cost);
-            if (credits < 0)
-            {
-                acc.StoredCredits((int)_db.HashIncrement(acc.Key, "credits", cost));
+            acc.Reload("credits");
+            var have = acc.Credits;
+            if (have < cost)
                 return false;
-            }
+
+            var analyticsDate = DateTime.UtcNow;
+            var trans = _db.CreateTransaction();
+            trans.AddCondition(Condition.HashEqual(acc.Key, "credits", have));
+            var task = trans.HashIncrementAsync(acc.Key, "credits", -cost);
+            AdminAnalytics.RecordCurrency(trans, acc.AccountId, CurrencyType.Gold, -cost, "skinPurchase");
+            if (!trans.Execute())
+                return false;
+
+            var credits = (int)task.Result;
             acc.StoredCredits(credits);
 
             acc.Reload("skins");
@@ -1192,9 +1200,10 @@ namespace Shared.database
                 _db.HashSet($"account.{i}", "enemyKilled", 0);
         }
 
-        public Task UpdateCredit(DbAccount acc, int amount, ITransaction transaction = null)
+        public Task UpdateCredit(DbAccount acc, int amount, ITransaction transaction = null, string source = "other")
         {
             var trans = transaction ?? _db.CreateTransaction();
+            AdminAnalytics.RecordCurrency(trans, acc.AccountId, CurrencyType.Gold, amount, source);
 
             if (amount > 0)
                 trans.HashIncrementAsync(acc.Key, "totalCredits", amount).ContinueWith(t =>
@@ -1230,6 +1239,8 @@ namespace Shared.database
 
                 key = $"guild.{guildId}";
             }
+            else
+                AdminAnalytics.RecordCurrency(trans, accountId, currency, amount, "other");
 
             if (amount > 0)
                 trans.HashIncrementAsync(key, fields[0], amount);
@@ -1240,7 +1251,7 @@ namespace Shared.database
                 trans.Execute();
         }
 
-        public Task UpdateCurrency(DbAccount acc, int amount, CurrencyType currency, ITransaction transaction = null)
+        public Task UpdateCurrency(DbAccount acc, int amount, CurrencyType currency, ITransaction transaction = null, string source = "other")
         {
             var trans = transaction ?? _db.CreateTransaction();
             var key = acc.Key;
@@ -1258,6 +1269,8 @@ namespace Shared.database
 
                 key = $"guild.{guildId}";
             }
+            else
+                AdminAnalytics.RecordCurrency(trans, acc.AccountId, currency, amount, source);
 
             // validate acc value before setting - TODO check guild fame
             var currentAmount = GetCurrencyAmount(acc, currency);
@@ -1284,12 +1297,13 @@ namespace Shared.database
             return task;
         }
 
-        public Task UpdateFame(DbAccount acc, int amount, ITransaction transaction = null)
+        public Task UpdateFame(DbAccount acc, int amount, ITransaction transaction = null, string source = "other")
         {
             var trans = transaction ?? _db.CreateTransaction();
 
             acc.Reload("fame");
             acc.Reload("totalFame");
+            AdminAnalytics.RecordCurrency(trans, acc.AccountId, CurrencyType.Fame, amount, source);
 
             if (amount > 0)
                 trans.HashIncrementAsync(acc.Key, "totalFame", amount).ContinueWith(t =>

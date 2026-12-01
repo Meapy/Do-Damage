@@ -61,7 +61,7 @@ namespace WorldServer.core.objects.vendors
             if (!gold)
                 _ = trans.HashIncrementAsync(acc.Key, UnlockPrices.VaultFameField);
 
-            var t1 = db.UpdateCurrency(acc, -price, paid, trans);
+            var t1 = db.UpdateCurrency(acc, -price, paid, trans, "vaultUpgrade");
             var t2 = trans.ExecuteAsync();
 
             _ = Task.WhenAll(t1, t2).ContinueWith(t =>

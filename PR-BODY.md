@@ -1,4 +1,4 @@
-Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Frozen Court's floors are slower and easier to see, pets used from a vault chest keep their level, and the Ice Tomb bosses and enemy shots are bigger. Deploys the world server, client and website; nobody is disconnected.
+Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Frozen Court's floors are slower and easier to see, pets used from a vault chest keep their level, and the Ice Tomb bosses and enemy shots are bigger. Adds a private, game-admin-only website operations dashboard. Deploys the account server, world server, client, gateway and website; nobody is disconnected.
 
 ## For players
 
@@ -69,8 +69,15 @@ Sprites players drew in the Sprite Editor and admins approved, taken in by `tool
 - #24: `Soul Mask`, drawn by `Alas`, approved by `Meapy`: `communitySprites8x8` `0x6`.
 - #26: `Soul Mask`, drawn by `Alas`, approved by `Meapy`: `communitySprites8x8` `0x7`.
 
+### Admin operations dashboard and weekly pulse
+- **What and why:** staff can inspect live public-world health, weekly activity, dungeon popularity, gold-store sales and per-player account/economy data at `dodmg.com/admin.html`. Login uses the same game credentials, requires rank 6 or the admin flag, and is re-authorized server-side for every request. The weekly pulse and in-game Herald now show unique players, daily players, dungeon clears and monster kills; the Herald also ranks the most-cleared dungeons. Fame/gold source totals and dungeon clear trends begin when deployed and are retained for 90 days; weekly activity begins as it is collected, and older history is not fabricated.
+- **Files:** `website/admin.html`, `website/admin.js`, `website/index.html`, `website/site.js`, `website/style.css`, `client-rs/gateway/src/main.rs`, Rust account parsing and Herald rendering/translations, `source/App/Controllers/AdminDashboardController.cs`, `source/App/Controllers/StatsController.cs`, `source/Shared/database/AdminAnalytics.cs`, `source/Shared/database/Database.cs`, `source/Shared/database/GoldStore.cs`, `source/Shared/database/leaderboard/DbWeeklyStats.cs`, `source/Shared/database/market/MarketStore.cs`, `source/WorldServer/core/WeeklyStats.cs`, `source/WorldServer/core/worlds/World.cs`, `source/WorldServer/core/pass/PassTracker.cs`, `source/WorldServer/core/quests/QuestTracker.cs`, currency spend/reward call sites, analytics and weekly-stat tests, `client-rs/CHANGELOG.md`, `SETUP-LOCAL.md`, `PR-BODY.md`.
+- **Deploys:** account server, world server, Rust client, browser gateway and website. Nobody is disconnected. Redis: adds daily `admin.economy.*`, `admin.dungeons.*`, weekly activity hashes and unique-player sets; weekly keys expire after 35 days. No migration.
+- **Not done:** no historical breakdown before deployment, and no UI run against an isolated stack.
+
 ## Checks
 
+- Admin dashboard: `AdminAnalyticsTests`, `GoldStoreTests`, `MarketStoreTests`, App/WorldServer build, gateway tests and `python tools/build_site.py`; no isolated-stack UI check.
 - Marketplace tax totals: `MarketStoreTests` (17 passed), Rust client (137 passed, one ignored) and protocol (32 passed). No isolated-stack visual check.
 - `cargo fmt --all -- --check` reports existing workspace-wide formatting differences; no unrelated reformatting was applied.
 - Fame key prices: focused `KeyShopTests` passed (5 tests), including the tripled prices and unchanged incantation prices.

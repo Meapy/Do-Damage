@@ -91,7 +91,7 @@ namespace App.Controllers
 
                 var trans = db.Conn.CreateTransaction();
 
-                var t1 = db.UpdateCurrency(acc, -price, paid, trans);
+                var t1 = db.UpdateCurrency(acc, -price, paid, trans, "characterSlots");
 
                 trans.AddCondition(Condition.HashEqual(acc.Key, "maxCharSlot", acc.MaxCharSlot));
 

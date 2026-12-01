@@ -1536,6 +1536,7 @@ impl App {
             }
             Action::OpenDiscord => login::open_link(&format!("https://{}", screens::DISCORD_INVITE)),
             Action::OpenGoldStore => login::open_link(screens::GOLD_STORE),
+            Action::OpenAdminDashboard => login::open_link(screens::ADMIN_DASHBOARD),
             Action::SpriteEditor => {
                 self.sprite_editor.open();
                 self.front.show(screens::Screen::Sprites);

@@ -752,12 +752,15 @@ namespace WorldServer.core.worlds
                 if (entity is Player p)
                     p.Client.SendPacket(Layers());
             }
-            if (entity is Player)
+            if (entity is Player player)
             {
                 Visited = true;
-                if ((entity as Player).Client?.Account != null)
-                    NoteEntered((entity as Player).Client.Account.AccountId);
-                Players.TryAdd(entity.Id, entity as Player);
+                if (player.Client?.Account is { } account)
+                {
+                    NoteEntered(account.AccountId);
+                    WeeklyStats.Active(account.AccountId);
+                }
+                Players.TryAdd(entity.Id, player);
                 PlayersCollision.Insert(entity, entity.X, entity.Y);
             }
             else if (entity is SellableObject)

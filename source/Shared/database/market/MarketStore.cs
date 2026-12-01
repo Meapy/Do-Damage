@@ -156,9 +156,20 @@ local net = o.price - tax
 if tax > 0 then
   redis.call('HINCRBY', 'market.tax', gold and 'gold' or 'fame', tax)
 end
+local analyticsCurrency = gold and 'gold' or 'fame'
+local spentField = analyticsCurrency .. '.spent.marketplace'
+local earnedField = analyticsCurrency .. '.earned.marketplace'
+redis.call('HINCRBY', @analyticsGlobalKey, spentField, o.price)
+redis.call('HINCRBY', @buyerAnalyticsKey, spentField, o.price)
+redis.call('EXPIRE', @analyticsGlobalKey, @analyticsTtl)
+redis.call('EXPIRE', @buyerAnalyticsKey, @analyticsTtl)
 if net > 0 then
   redis.call('HINCRBY', 'account.' .. o.sellerId, field, net)
   redis.call('HINCRBY', 'account.' .. o.sellerId, total, net)
+  local sellerAnalyticsKey = 'admin.economy.' .. o.sellerId .. '.' .. @analyticsDay
+  redis.call('HINCRBY', @analyticsGlobalKey, earnedField, net)
+  redis.call('HINCRBY', sellerAnalyticsKey, earnedField, net)
+  redis.call('EXPIRE', sellerAnalyticsKey, @analyticsTtl)
 end
 local inInventory = 0
 if deliver(@lockKey, @token, @charKey, @items, @datas) then inInventory = 1 else box(@buyerId, o, 'bought', tonumber(@boxId), now) end
@@ -221,6 +232,10 @@ local fame = tonumber(redis.call('HGET', @accKey, 'fame') or '0') or 0
 if fame < price then return {-5, fame} end
 local left = redis.call('HINCRBY', @accKey, 'fame', -price)
 local slots = redis.call('HINCRBY', @accKey, 'marketSlots', 1)
+redis.call('HINCRBY', @analyticsGlobalKey, 'fame.spent.marketplace', price)
+redis.call('HINCRBY', @analyticsAccountKey, 'fame.spent.marketplace', price)
+redis.call('EXPIRE', @analyticsGlobalKey, @analyticsTtl)
+redis.call('EXPIRE', @analyticsAccountKey, @analyticsTtl)
 return {1, left, slots}
 ");
 
@@ -361,10 +376,15 @@ return all
             ushort[] items, ItemData[] datas, int now)
         {
             var (bytes, json) = items != null ? CharacterFields(items, datas) : (Array.Empty<byte>(), "");
+            var analyticsDate = DateTime.UtcNow;
             var r = (RedisResult[])_db.ScriptEvaluate(BuyScript, new
             {
                 marketKey = (RedisKey)MarketKey,
                 buyerAcc = (RedisKey)buyer.AccountKey,
+                analyticsGlobalKey = (RedisKey)AdminAnalytics.EconomyKey(analyticsDate),
+                buyerAnalyticsKey = (RedisKey)AdminAnalytics.AccountEconomyKey(buyer.AccountId, analyticsDate),
+                analyticsDay = analyticsDate.ToUniversalTime().ToString("yyyyMMdd"),
+                analyticsTtl = (int)AdminAnalytics.Retention.TotalSeconds,
                 versionKey = (RedisKey)VersionKey,
                 lockKey = (RedisKey)$"lock:{buyer.AccountId}",
                 charKey = (RedisKey)buyer.CharKey,
@@ -494,9 +514,13 @@ return all
         // too little) and the slots bought now (or so far, when they changed).
         public (Result Result, int Fame, int Slots) BuySlot(int accountId, int have, int max, int price)
         {
+            var analyticsDate = DateTime.UtcNow;
             var r = (RedisResult[])_db.ScriptEvaluate(BuySlotScript, new
             {
                 accKey = (RedisKey)("account." + accountId),
+                analyticsGlobalKey = (RedisKey)AdminAnalytics.EconomyKey(analyticsDate),
+                analyticsAccountKey = (RedisKey)AdminAnalytics.AccountEconomyKey(accountId, analyticsDate),
+                analyticsTtl = (int)AdminAnalytics.Retention.TotalSeconds,
                 have,
                 max,
                 price

@@ -708,6 +708,16 @@ Full admin powers come from a separate `admin` flag. It passes every command che
 echo HSET account.2 admin "\x01" | source\Redis\redis-cli.exe
 ```
 
+### Staff dashboard
+
+The private operations dashboard is at `https://dodmg.com/admin.html`; it is not linked from the public website or included in its sitemap. The Rust client's main menu shows an Admin dashboard button only for a signed-in account with the admin flag or rank 6. The button opens the page, where the admin must still sign in with the game's name or email and password. The account server verifies the account at sign-in and on every dashboard request. It issues an eight-hour, sliding, HttpOnly, Secure, SameSite=Strict cookie through the browser gateway; signing out revokes it. The page itself contains no account data until the API authorizes the session.
+
+The Overview shows public-world health and uptime, player counts and capacity, the current week's server activity, popular dungeons, dungeon-clear leaderboard, gold-store totals and a redacted recent payment list. Economy shows the recorded fame/gold adjustments by day and source. Players looks up an exact in-game name and shows account balances, lifetime earned counters, living characters, recent tracked economy and dungeon activity, and gold-store purchase history. Admin-only Testing worlds are excluded from public health counts.
+
+Per-account economy adjustments and credited dungeon clears start collecting when this build is deployed. Those daily Redis records expire after 90 days; the dashboard does not invent earlier history. Fame and gold adjustments include the Marketplace, Realm Pass, Gold Store credits and refunds, shop purchases, and other tagged game rewards and spends. Paid gold orders also appear in the separate Gold Store totals. Current balances, existing lifetime account totals and the existing weekly activity counters remain available. The dashboard does not reveal PayPal addresses or payment identifiers.
+
+Deploys the account server, world server, Rust client, browser gateway and website. No Redis migration is needed, and nobody is disconnected. The new daily analytics keys are `admin.economy.<yyyyMMdd>`, `admin.economy.<account>.<yyyyMMdd>`, `admin.dungeons.<yyyyMMdd>` and `admin.dungeons.<account>.<yyyyMMdd>`.
+
 ## Code history
 
 The code is [Meapy/Do-Damage](https://github.com/Meapy/Do-Damage), a standalone repository. It began as a fork of HaloCelsius/betterSkillys (itself from runes02/betterSkillys and Slendergo's TK-Reborn), merged with [Aurusenth/betterSkillys](https://github.com/Aurusenth/betterSkillys), which adds item tiers and glow, an admin class, the Admin Arena and Shaitan dungeons, Battle for the Nexus, a new nexus and vault, and more. In `PlayerShootHandler.cs`, the merge keeps HaloCelsius's rate-of-fire and projectile-count checks for players who aren't admins.
@@ -724,6 +734,12 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Admin dashboard and weekly pulse** (`website/admin.html`, `source/App/Controllers/StatsController.cs`,
+  `source/Shared/database/leaderboard/DbWeeklyStats.cs`, Rust Herald): the private admin dashboard
+  and the in-game Herald show weekly unique players and daily players, dungeon clears and monster
+  kills; the Herald also ranks the most-cleared dungeons. These counters collect forward-only;
+  weekly Redis keys expire after 35 days. The account
+  server, world server, website, browser gateway and Rust client ship together; nobody is disconnected.
 - **Marketplace tax totals** (2026-11-30; `MarketStore`, `MarketListings`, Rust client `market.rs`): each
   completed sale atomically adds the withheld tax to persistent fame or gold totals. The Browse
   tab shows both totals, counted from when tracking was introduced; earlier sales aren't included.

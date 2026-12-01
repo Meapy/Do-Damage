@@ -7,6 +7,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
+using Shared.database;
 using Shared.database.character.inventory;
 using Shared.database.market;
 using Shared.resources;
@@ -203,11 +204,13 @@ namespace Tests
             Assert.Equal((MarketStore.Result.NotEnoughFame, 700, 1), _store.BuySlot(1, 1, 2, 1000));
             Assert.Equal(700, Fame(1));
             Assert.Equal(1, (int)_db.HashGet("account.1", "marketSlots"));
+            Assert.Equal(500L, AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date, 1)["fame.spent.marketplace"]);
             // all bought
             _db.HashSet("account.1", "fame", 5000);
             Assert.Equal(MarketStore.Result.Ok, _store.BuySlot(1, 1, 2, 1000).Result);
             Assert.Equal((MarketStore.Result.NoMoreSlots, 0, 2), _store.BuySlot(1, 2, 2, 1500));
             Assert.Equal(4000, Fame(1));
+            Assert.Equal(1500L, AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date, 1)["fame.spent.marketplace"]);
         }
 
         [Fact]
@@ -234,6 +237,11 @@ namespace Tests
             Assert.Equal("Buyer", news.Single().Other);
             Assert.Empty(_store.TakeNews(1));
             Assert.Equal("bought", _store.History(2).Single().Kind);
+            var economy = AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date);
+            Assert.Equal(200L, economy["fame.spent.marketplace"]);
+            Assert.Equal(190L, economy["fame.earned.marketplace"]);
+            Assert.Equal(200L, AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date, 2)["fame.spent.marketplace"]);
+            Assert.Equal(190L, AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date, 1)["fame.earned.marketplace"]);
         }
 
         [Fact]
@@ -262,6 +270,9 @@ namespace Tests
             var news = _store.TakeNews(1).Single();
             Assert.Equal((CurrencyType.Gold, 180), (news.Currency, news.Net));
             Assert.Equal(CurrencyType.Gold, _store.History(2).Single().Currency);
+            var economy = AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date);
+            Assert.Equal(200L, economy["gold.spent.marketplace"]);
+            Assert.Equal(180L, economy["gold.earned.marketplace"]);
         }
 
         [Fact]

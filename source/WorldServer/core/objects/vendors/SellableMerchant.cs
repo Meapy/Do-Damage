@@ -151,7 +151,7 @@ namespace WorldServer.core.objects.vendors
         {
             var db = GameServer.Database;
             var trans = db.Conn.CreateTransaction();
-            var t1 = db.UpdateCurrency(player.Client.Account, -Price, Currency, trans);
+            var t1 = db.UpdateCurrency(player.Client.Account, -Price, Currency, trans, "shop");
             var invTrans = TransactionItem(player, item);
             var t2 = trans.ExecuteAsync();
 

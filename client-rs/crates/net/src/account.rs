@@ -67,6 +67,8 @@ pub struct CharList {
     pub name: String,
     pub credits: i32,
     pub fame: i32,
+    /// The account's staff flag or staff rank, from `<Account>`.
+    pub admin: bool,
     /// What the next character slot costs, and in what (0 gold, 1 fame).
     pub next_slot_price: i32,
     pub next_slot_currency: i32,
@@ -165,6 +167,8 @@ pub fn parse_char_list(xml: &str) -> Result<CharList, String> {
         list.account_id = int("AccountId");
         list.name = child_text(account, "Name").unwrap_or("").to_owned();
         list.credits = int("Credits");
+        list.admin = int("Rank") >= 6
+            || child_text(account, "Admin").is_some_and(|value| value.eq_ignore_ascii_case("true") || value == "1");
         list.next_slot_price = int("NextCharSlotPrice");
         list.next_slot_currency = int("NextCharSlotCurrency");
         list.next_slot_gold = int("NextCharSlotGoldPrice");
@@ -711,6 +715,16 @@ pub struct WeeklyStats {
     pub reset: i64,
     pub stats: Vec<(String, i64)>,
     pub killed: Vec<(u16, i64)>,
+    pub days: Vec<WeeklyDay>,
+    pub dungeons: Vec<(String, i64)>,
+}
+
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct WeeklyDay {
+    pub date: String,
+    pub active_players: i64,
+    pub dungeons: i64,
+    pub kills: i64,
 }
 
 impl WeeklyStats {
@@ -732,6 +746,14 @@ pub fn parse_weekly_stats(xml: &str) -> Result<WeeklyStats, String> {
         reset: num(root, "reset"),
         stats: root.children().filter(|c| c.has_tag_name("Stat")).map(|c| (c.attribute("id").unwrap_or("").to_owned(), num(c, "value"))).collect(),
         killed: root.children().filter(|c| c.has_tag_name("Killed")).map(|c| (num(c, "type") as u16, num(c, "count"))).filter(|(t, _)| *t != 0).collect(),
+        days: root.children().filter(|c| c.has_tag_name("Day")).map(|c| WeeklyDay {
+            date: c.attribute("date").unwrap_or("").to_owned(),
+            active_players: num(c, "activePlayers"),
+            dungeons: num(c, "dungeons"),
+            kills: num(c, "kills"),
+        }).collect(),
+        dungeons: root.children().filter(|c| c.has_tag_name("Dungeon"))
+            .map(|c| (c.attribute("name").unwrap_or("").to_owned(), num(c, "clears"))).collect(),
     })
 }
 
@@ -993,6 +1015,24 @@ mod tests {
     use super::*;
 
     #[test]
+    fn weekly_stats_include_daily_activity() {
+        let stats = parse_weekly_stats(
+            r#"<WeeklyStats now="10" start="1" reset="20"><Stat id="activePlayers" value="4"/>
+            <Day date="2026-12-01" activePlayers="2" dungeons="7" kills="90"/>
+            <Dungeon name="The Nest" clears="7"/>
+            <Killed type="4660" count="90"/></WeeklyStats>"#,
+        )
+        .unwrap();
+        assert_eq!(stats.get("activePlayers"), 4);
+        assert_eq!(
+            stats.days,
+            vec![WeeklyDay { date: "2026-12-01".into(), active_players: 2, dungeons: 7, kills: 90 }]
+        );
+        assert_eq!(stats.dungeons, vec![("The Nest".into(), 7)]);
+        assert_eq!(stats.killed, vec![(0x1234, 90)]);
+    }
+
+    #[test]
     fn sprites() {
         let pixels = [0, 0xFF12_34AB, 0, 0xFFFF_FFFF].repeat(16);
         let px = sprite_pixels_text(&pixels);
@@ -1051,6 +1091,20 @@ mod tests {
         assert_eq!(parse_discord_code("<Discord><Code>ABC234</Code><Seconds>600</Seconds></Discord>").as_deref(), Ok("ABC234"));
         assert_eq!(parse_discord_code("<Error>This account is linked to Discord already.</Error>").unwrap_err(), "This account is linked to Discord already.");
         assert!(parse_discord_code("<Success/>").is_err());
+    }
+
+    #[test]
+    fn account_admin_flag_or_rank_grants_staff_access() {
+        let admin = |rank: i32, flag: bool| {
+            parse_char_list(&format!(
+                "<Chars><Account><Rank>{rank}</Rank><Admin>{flag}</Admin></Account></Chars>"
+            ))
+            .unwrap()
+            .admin
+        };
+        assert!(admin(0, true));
+        assert!(admin(6, false));
+        assert!(!admin(5, false));
     }
 
     #[test]

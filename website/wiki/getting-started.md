@@ -319,8 +319,9 @@ islands you only talk to, and see the signs of, the people and things on your ow
 Hall of Champions' champions show from anywhere, high on the tower.
 
 The **Herald**, on the Arena island's court by the Arena Leaderboard, keeps
-everyone's week together: dungeons cleared, Oryx chains completed and failed, heroes fallen,
-monsters slain, realm events and realms, potions, forging, and the monsters slain most.
+everyone's week together: unique players, a day-by-day count of active players, dungeons cleared
+and monsters slain, Oryx chains completed and failed, heroes fallen, realm events and realms,
+potions, forging, the most-cleared dungeons, and the monsters slain most.
 
 `/nexus` or <kbd>R</kbd> brings you back from anywhere.
 

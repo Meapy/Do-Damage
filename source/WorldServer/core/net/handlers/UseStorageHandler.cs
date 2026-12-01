@@ -56,7 +56,7 @@ namespace WorldServer.core.net.handlers
                 return;
             }
 
-            player.GameServer.Database.UpdateFame(acc, -DbAccount.PotionStorageUpgradeCost).Wait();
+            player.GameServer.Database.UpdateFame(acc, -DbAccount.PotionStorageUpgradeCost, source: "potionStorage").Wait();
             player.CurrentFame = acc.Fame;
             acc.PotionStorageLevel++;
             acc.FlushAsync();

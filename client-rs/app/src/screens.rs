@@ -168,6 +168,8 @@ pub const DISCORD_INVITE: &str = "discord.gg/YTYWTFDRCD";
 
 /// The website's Gold Store, where gold is bought (website/gold.html).
 pub const GOLD_STORE: &str = "https://dodmg.com/gold.html";
+/// The staff dashboard, which still requires its own sign-in.
+pub const ADMIN_DASHBOARD: &str = "https://dodmg.com/admin.html";
 
 /// What the player types to the Discord bot with their code.
 fn link_command(code: &str) -> String {
@@ -239,6 +241,7 @@ enum Target {
     Quit,
     /// Open the Gold Store on the website (Home's button, the "+" beside the gold).
     GoldStore,
+    AdminDashboard,
     /// The Discord screen, and its buttons: ask for a code, copy the command, open the Discord
     /// server, unlink.
     ToDiscord,
@@ -286,6 +289,8 @@ pub enum Action {
     OpenDiscord,
     /// Open the Gold Store in the browser.
     OpenGoldStore,
+    /// Open the staff dashboard in the browser; it asks admins to sign in again.
+    OpenAdminDashboard,
     /// Open the Sprite Editor.
     SpriteEditor,
     /// Close the game.
@@ -822,6 +827,7 @@ impl Front {
             Target::Logout => return Some(Action::Logout),
             Target::Changelog => return Some(Action::Changelog),
             Target::GoldStore => return Some(Action::OpenGoldStore),
+            Target::AdminDashboard => return Some(Action::OpenAdminDashboard),
             // Signed in (or a guest): the characters; else play as a guest.
             Target::Play => {
                 self.message = None;
@@ -1073,6 +1079,10 @@ impl Front {
         self.button(ui, Target::ToSprites, [x, y, half, bh], tr("Sprite Editor"), Kind::Secondary, s, mouse);
         self.button(ui, Target::GoldStore, [x + half + gap, y, half, bh], tr("Gold Store"), Kind::Gold, s, mouse);
         y += bh + gap;
+        if self.list.as_ref().is_some_and(|list| list.admin) && !self.guest {
+            self.button(ui, Target::AdminDashboard, [x, y, bw, bh], tr("Admin dashboard"), Kind::Secondary, s, mouse);
+            y += bh + gap;
+        }
         // A browser tab is closed by the browser.
         if cfg!(not(target_arch = "wasm32")) {
             self.button(ui, Target::Quit, [x, y, bw, bh], tr("Quit"), Kind::Secondary, s, mouse);

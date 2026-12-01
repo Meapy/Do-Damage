@@ -913,7 +913,7 @@ namespace WorldServer.core.objects
 
             var acc = Client.Account;
             var trans = GameServer.Database.Conn.CreateTransaction();
-            GameServer.Database.UpdateCurrency(acc, eff.Amount, CurrencyType.Fame, trans)
+            GameServer.Database.UpdateCurrency(acc, eff.Amount, CurrencyType.Fame, trans, "itemEffect")
                 .ContinueWith(t =>
                 {
                     CurrentFame = acc.Fame;
@@ -928,7 +928,7 @@ namespace WorldServer.core.objects
 
             var acc = Client.Account;
             var trans = GameServer.Database.Conn.CreateTransaction();
-            GameServer.Database.UpdateCurrency(acc, eff.Amount, CurrencyType.Gold, trans)
+            GameServer.Database.UpdateCurrency(acc, eff.Amount, CurrencyType.Gold, trans, "itemEffect")
                 .ContinueWith(t =>
                 {
                     Credits = acc.Credits;
@@ -982,7 +982,7 @@ namespace WorldServer.core.objects
 
             var acc = Client.Account;
             var trans = GameServer.Database.Conn.CreateTransaction();
-            GameServer.Database.UpdateCurrency(acc, eff.Amount, CurrencyType.Fame, trans)
+            GameServer.Database.UpdateCurrency(acc, eff.Amount, CurrencyType.Fame, trans, "itemEffect")
                 .ContinueWith(t =>
                 {
                     CurrentFame = acc.Fame;

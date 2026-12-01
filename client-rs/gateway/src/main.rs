@@ -223,9 +223,9 @@ async fn cache_headers(req: axum::extract::Request, next: axum::middleware::Next
 
 /// What an account request passes on to the account server: the body's type, and the browser's
 /// "do I still have the newest?" questions (sounds and music, which it caches).
-const FORWARDED_REQUEST_HEADERS: &[&str] = &["content-type", "if-none-match", "if-modified-since"];
+const FORWARDED_REQUEST_HEADERS: &[&str] = &["content-type", "cookie", "if-none-match", "if-modified-since"];
 /// What comes back to the browser from the account server's answer.
-const FORWARDED_RESPONSE_HEADERS: &[&str] = &["content-type", "etag", "last-modified"];
+const FORWARDED_RESPONSE_HEADERS: &[&str] = &["content-type", "etag", "last-modified", "set-cookie"];
 
 /// The account server's sound effects and music (static files, `/sfx/...` and `/music/...`).
 fn is_sound(path: &str) -> bool {

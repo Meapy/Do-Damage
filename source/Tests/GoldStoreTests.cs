@@ -40,6 +40,8 @@ namespace Tests
             Assert.Equal(Order, (string)_db.StringGet(GoldStore.CaptureKey("CAP1")));
             Assert.Equal(1000, (int)_db.HashGet(GoldStore.SalesKey, "cents.USD"));
             Assert.Equal("paid", GoldStore.Log(_db, 5).Single()["kind"]);
+            Assert.Equal(1100L, AdminAnalytics.ReadEconomy(_db, Now.Date)["gold.earned.goldstore"]);
+            Assert.Equal(1100L, AdminAnalytics.ReadEconomy(_db, Now.Date, 7)["gold.earned.goldstore"]);
 
             // the page's capture, PayPal's webhook and a retry: one payment, one credit
             Assert.Equal(GoldStore.CreditResult.AlreadyCredited, GoldStore.Credit(_db, Order, "CAP1", "", Now, out balance));
@@ -97,6 +99,9 @@ namespace Tests
             Assert.Equal(GoldStore.Refunded, o.Status);
             Assert.Equal(150, o.TakenBack);
             Assert.Equal(950L, GoldStore.Log(_db, 1).Single()["missing"]);
+            var economy = AdminAnalytics.ReadEconomy(_db, Now.Date, 7);
+            Assert.Equal(1100L, economy["gold.earned.goldstore"]);
+            Assert.Equal(150L, economy["gold.spent.goldstorerefund"]);
 
             Assert.Null(GoldStore.TakeBack(_db, "CAP1", "refunded", Now, out _, out _));
             Assert.Null(GoldStore.TakeBack(_db, "NOTOURS", "refunded", Now, out _, out _));

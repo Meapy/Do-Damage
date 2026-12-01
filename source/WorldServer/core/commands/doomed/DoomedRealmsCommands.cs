@@ -334,7 +334,7 @@ namespace WorldServer.core.commands.doomed
             }
             var acc = player.Client.Account;
             var trans = player.GameServer.Database.Conn.CreateTransaction();
-            player.GameServer.Database.UpdateCurrency(acc, amount, Currency, trans)
+            player.GameServer.Database.UpdateCurrency(acc, amount, Currency, trans, "doomedShop")
                 .ContinueWith(t =>
                 {
                     if (Currency == CurrencyType.Gold)

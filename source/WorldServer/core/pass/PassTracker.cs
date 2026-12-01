@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Shared;
 using Shared.champions;
+using Shared.database;
 using Shared.pass;
 using Shared.quests;
 using StackExchange.Redis;
@@ -408,6 +409,7 @@ namespace WorldServer.core.pass
             trans.AddCondition(Condition.HashEqual(_account.Key, "credits", gold));
             var left = trans.HashIncrementAsync(_account.Key, "credits", -Book.Data.Price);
             _ = trans.HashSetAsync(_account.Key, "pass", json);
+            AdminAnalytics.RecordCurrency(trans, _account.AccountId, Shared.resources.CurrencyType.Gold, -Book.Data.Price, "realmPass");
             bool ok;
             try
             {
@@ -443,13 +445,18 @@ namespace WorldServer.core.pass
             var fame = rewards.Sum(r => r.Fame);
             if (fame > 0)
             {
-                DoomedWorlds.GiveFame(player, fame, $"the Realm Pass ({why})");
+                DoomedWorlds.GiveFame(player, fame, $"the Realm Pass ({why})", "realmPass");
                 DoomedWorlds.Notify(player, 0xFFFFC65C, $"+{fame:N0} Fame");
             }
             var gold = rewards.Sum(r => r.Gold);
             if (gold > 0)
             {
-                var now = (int)db.Conn.HashIncrement(_account.Key, "credits", gold);
+                var trans = db.Conn.CreateTransaction();
+                var credit = trans.HashIncrementAsync(_account.Key, "credits", gold);
+                AdminAnalytics.RecordCurrency(trans, _account.AccountId, Shared.resources.CurrencyType.Gold, gold, "realmPass");
+                if (!trans.Execute())
+                    throw new InvalidOperationException($"Realm Pass: couldn't pay {_player.Name} {gold} gold.");
+                var now = (int)credit.Result;
                 _account.StoredCredits(now);
                 player.Credits = now;
                 DoomedWorlds.Notify(player, 0xFFFFD24A, $"+{gold:N0} Gold");
@@ -487,7 +494,7 @@ namespace WorldServer.core.pass
                 var owned = _account.Skins.ToList();
                 if (owned.Contains(skin.Type))
                 {
-                    DoomedWorlds.GiveFame(player, Book.Data.RepeatFame, "the Realm Pass (a skin owned already)");
+                    DoomedWorlds.GiveFame(player, Book.Data.RepeatFame, "the Realm Pass (a skin owned already)", "realmPass");
                     DoomedWorlds.Notify(player, 0xFFFFC65C, $"+{Book.Data.RepeatFame:N0} Fame");
                     continue;
                 }

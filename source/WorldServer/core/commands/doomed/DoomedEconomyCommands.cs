@@ -195,7 +195,7 @@ namespace WorldServer.core.commands.doomed
             }
             // taken at once, so a second forge before the database answers can't spend it again
             player.CurrentFame -= fame;
-            DoomedWorlds.GiveFame(player, -fame);
+            DoomedWorlds.GiveFame(player, -fame, source: "doomedEconomy");
             if (from.Vault.Count > 0 || toVault)
             {
                 var took = string.Join(", ", from.Vault.Select(v => v.Value > 1 ? $"{v.Value} {Name(player, v.Key)}" : Name(player, v.Key)));
@@ -227,7 +227,7 @@ namespace WorldServer.core.commands.doomed
                 inv.Data[s] = null;
             }
             player.CurrentFame += fame;
-            DoomedWorlds.GiveFame(player, fame);
+            DoomedWorlds.GiveFame(player, fame, source: "doomedEconomy");
             return null;
         }
 
