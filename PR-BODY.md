@@ -1,4 +1,4 @@
-Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Frozen Court's floors are slower and easier to see, pets used from a vault chest keep their level, and the Ice Tomb bosses and enemy shots are bigger. Adds a private, game-admin-only website operations dashboard. Deploys the account server, world server, client, gateway and website; nobody is disconnected.
+Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Frozen Court's floors are slower and easier to see, pets used from a vault chest keep their level, Ascendant forcefields reduce more damage over a shorter reach, and the Ice Tomb bosses and enemy shots are bigger. Adds a private, game-admin-only website operations dashboard. Deploys the account server, world server, client, gateway and website; nobody is disconnected.
 
 ## For players
 
@@ -8,6 +8,9 @@ Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Froze
 - **Time played excludes the Nexus:** time spent in the Nexus no longer increases a character's Played record.
 - **Cooldowns show over your gear:** abilities and gear effects now have a live countdown and progress ring over the item that is cooling down.
 - **Dungeon key prices rise:** every fame key in the Nexus Bazaar and `/shop keys` now costs three times its old fame price. The Hash and Doomed Cellar incantations keep their existing 500 and 1000 fame prices.
+
+### Classes
+- **Ascendant halos shield more, over a shorter reach:** each forcefield now reduces 50% more damage (rounded to whole percentages), but reaches 0.5 tiles less. The Halo of the Archangel reduces damage by 15% (was 10%); the Ghost Bride's halo reduces it by 18% (was 12%).
 
 ### Dungeons
 - **The Frozen Court's floors, slower and easier to see:** every moving floor that hurts in the Ice Tomb's last fight travels about 30% slower, so there is more time to get out of its way or through its gaps. The Avalanche is now violet, the Blizzard deep blue and the Permafrost dark teal: none of them fades into the hall's pale marble or its snowflake any more.
@@ -61,6 +64,12 @@ Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Froze
 - **Files:** `source/WorldServer/core/objects/player/Player.cs`, `source/WorldServer/core/net/stats/StatDataType.cs`, Rust client protocol/world/HUD code, `client-rs/CHANGELOG.md`, `website/wiki/getting-started.md`, `SETUP-LOCAL.md`.
 - **Deploys:** world server and client. Nobody is disconnected. Redis: nothing.
 - **Not done:** none.
+
+### Ascendant halo balance
+- **What and why:** forcefield damage reduction increases by 50%, rounded to whole percentages; every halo's range shrinks by 0.5 tiles. Halo of the Archangel: 15% reduction and 6-tile range (was 10% and 6.5); Halo of the Ghost Bride: 18% (was 12%), at 6 tiles (was 6.5).
+- **Files:** both copies of `DoomedRealms.xml`, `CustomItems.xml` and `Resurrection.xml`, `client-rs/CHANGELOG.md`, `website/wiki/classes.md`, `SETUP-LOCAL.md`, `PR-BODY.md`.
+- **Deploys:** world server and client. Nobody is disconnected. Redis: nothing.
+- **Not done:** no isolated-stack gameplay check.
 
 ### The Frozen Court's floors
 - **What and why:** the moving floors were too fast, and the white Avalanche and Blizzard (and the pale Permafrost, beside the cyan sigil) were hard to see. Speeds down about 30%: Avalanche rings 5 to 3.5 squares/s, Aurora arms 15 to 10.5 deg/s, Blizzard 3.5 to 2.5, Calving arms 14 to 10 and rings 4.5 to 3.2, fissure growth 70 to 100 ms a square, Permafrost walls 1.4 to 1.0, the Shattered Lake's floe 1.0 to 0.7. Each pattern's `everyMs` grew to match, so rings and walls are spaced as before; the Blizzard turn lasts 16 s (14) so its first sweep still crosses the hall. Warning times, damage, and the Frozen Hours, Polar Night and Hailstorm are unchanged.

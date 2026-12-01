@@ -764,6 +764,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   cooldown for each equipment slot to its owner; the Rust client counts it down over the gear,
   alongside the ability's own cooldown, with a timer and circular progress ring. Client and world
   server.
+- **Ascendant halos shield more, over a shorter reach** (both copies of `DoomedRealms.xml`,
+  `CustomItems.xml` and `Resurrection.xml`): each forcefield reduces 50% more damage, rounded to
+  the nearest whole percentage, and each field's range is 0.5 tiles shorter. The Halo of the
+  Archangel reduces damage by 15% (was 10%), and the Ghost Bride's halo by 18% (was 12%). World
+  server and client.
 - **The Frozen Court's floors slower and easier to see** (2026-11-28; `BehaviorDb.IceTomb.cs`
   `Court Heart`, `tools/ice_tomb/art.py`, `tools/build_ice_tomb.py`): the moving floors travel
   about 30% slower. Rings (`FloorWave`) 5 to 3.5 squares a second (Calving's 4.5 to 3.2), arms

@@ -167,9 +167,11 @@ little pilot fish circling it) and the 16 by 16 Megalodon at 800, a crown of tee
 and a bone trident, a great fin's shadow circling it through dark water. Dyes work on all of them.
 
 **The Ascendant's forcefields.** An Ascendant's halo leaves a forcefield where it's cast, and every
-player standing in it takes a share less damage from each hit. Standing in several at once stacks
-them: the strongest counts in full, the next at half, the next at a quarter and so on, so two 10%
-fields take 15% off and three 17%, up to 90% at most.
+player standing in it takes a share less damage from each hit. Each halo now reduces 50% more
+damage (rounded to a whole percentage), but its range is 0.5 tiles shorter. The Halo of the
+Archangel reduces damage by 15%. Standing in several fields stacks them: the strongest counts in
+full, the next at half, the next at a quarter and so on, up to 90% at most; two 15% fields take 22%
+off, and three take 25%.
 
 **The Father's ward.** The Father swings a **censer** (Tin Censer at T0 up to the Censer of the
 Last Rite at T8, every tier forged from two of the one below). Its smoke hardens into a grey
