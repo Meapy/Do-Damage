@@ -16,7 +16,7 @@ Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Froze
 
 ### Pets
 - **A pet used from a vault chest keeps its level:** a pet's generator used straight from a vault chest (or a bag) brought the pet out at level 1, and its food stayed behind on the emptied slot. It now comes out at its level, grown size and tuning, just as it does from your inventory.
-- **Player sprites:** new looks drawn by players in the Sprite Editor: Soul Mask (by Alas).
+- **Player sprites:** new looks drawn by players in the Sprite Editor: Soul Mask (by Alas), Soul Mask (by Alas).
 
 ## Details
 
@@ -67,6 +67,7 @@ Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Froze
 Sprites players drew in the Sprite Editor and admins approved, taken in by `tools/community_sprites.py apply`: drawn into the community sheets (`CommunitySprites8x8.png`, `CommunitySprites16x16.png`), listed in `source/Shared/resources/data/community_sprites.json`, and each new look's item pointed at its cell in both XML copies. Redeploy the client (sheets, XML) and the servers (XML, the catalog, which marks them as in the game); nobody is disconnected, no Redis change.
 
 - #24: `Soul Mask`, drawn by `Alas`, approved by `Meapy`: `communitySprites8x8` `0x6`.
+- #26: `Soul Mask`, drawn by `Alas`, approved by `Meapy`: `communitySprites8x8` `0x7`.
 
 ## Checks
 
