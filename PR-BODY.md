@@ -4,6 +4,8 @@ Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Froze
 
 ### Game
 - **Staff titles and green stars:** accounts can store a chat title, which appears in brackets before their name across chat channels. Rank 6/admin accounts show the green staff star. maxzilla is now rank 6 with the admin flag and the `[Community Manager]` title.
+- **Guild ranks at a glance:** a player's card shows the guild-rank icon beside their guild name.
+- **Time played excludes the Nexus:** time spent in the Nexus no longer increases a character's Played record.
 - **Cooldowns show over your gear:** abilities and gear effects now have a live countdown and progress ring over the item that is cooling down.
 - **Dungeon key prices rise:** every fame key in the Nexus Bazaar and `/shop keys` now costs three times its old fame price. The Hash and Doomed Cellar incantations keep their existing 500 and 1000 fame prices.
 
@@ -19,6 +21,16 @@ Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Froze
 - **Player sprites:** new looks drawn by players in the Sprite Editor: Soul Mask (by Alas), Soul Mask (by Alas).
 
 ## Details
+
+### Guild rank icons
+- **What and why:** the player's hover card uses the existing five guild-rank badges beside the guild name, making each member's rank visible at a glance.
+- **Files:** Rust client `hud.rs` and `npc.rs`, `client-rs/CHANGELOG.md`, `SETUP-LOCAL.md`, `PR-BODY.md`.
+- **Deploys:** client only. Nobody is disconnected. No server, protocol or Redis changes.
+
+### Time played excludes the Nexus
+- **What and why:** time spent in the Nexus was counted in the character's Played record. The world server now pauses that counter in the Nexus; existing recorded time is unchanged.
+- **Files:** `source/WorldServer/logic/FameCounter.cs`, `client-rs/CHANGELOG.md`, `SETUP-LOCAL.md`, `PR-BODY.md`.
+- **Deploys:** world server only. Nobody is disconnected. No Redis migration.
 
 ### Staff titles and green stars
 - **What and why:** stored account titles now prefix names in local and cross-server chat. Rank 6/admin accounts use the existing 1000-star staff value, so their star is green. maxzilla's live Redis account is set to rank 6, admin 1 and title `Community Manager`.
@@ -70,14 +82,15 @@ Sprites players drew in the Sprite Editor and admins approved, taken in by `tool
 - #26: `Soul Mask`, drawn by `Alas`, approved by `Meapy`: `communitySprites8x8` `0x7`.
 
 ### Admin operations dashboard and weekly pulse
-- **What and why:** staff can inspect live public-world health, weekly activity, dungeon popularity, gold-store sales and per-player account/economy data at `dodmg.com/admin.html`. Login uses the same game credentials, requires rank 6 or the admin flag, and is re-authorized server-side for every request. The weekly pulse and in-game Herald now show unique players, daily players, dungeon clears and monster kills; the Herald also ranks the most-cleared dungeons. Fame/gold source totals and dungeon clear trends begin when deployed and are retained for 90 days; weekly activity begins as it is collected, and older history is not fabricated.
+- **What and why:** staff can inspect live public-world health, weekly activity, dungeon popularity, gold-store sales and per-player account/economy data at `dodmg.com/admin.html`. Login uses the same game credentials, requires rank 6 or the admin flag, and is re-authorized server-side for every request. The dashboard's weekly pulse shows unique players, daily player/dungeon/kill trends, fame earned and spent, and pet growth and feeding; it also breaks down Gold spent by item and skin, server-wide and for an individual player. The in-game Herald counts characters created and reaching level 20, and ranks the most-cleared dungeons and most-hunted monsters. Fame/gold source totals, item spending and dungeon clear trends begin when deployed and are retained for 90 days; weekly activity begins as it is collected, and older history is not fabricated.
 - **Files:** `website/admin.html`, `website/admin.js`, `website/index.html`, `website/site.js`, `website/style.css`, `client-rs/gateway/src/main.rs`, Rust account parsing and Herald rendering/translations, `source/App/Controllers/AdminDashboardController.cs`, `source/App/Controllers/StatsController.cs`, `source/Shared/database/AdminAnalytics.cs`, `source/Shared/database/Database.cs`, `source/Shared/database/GoldStore.cs`, `source/Shared/database/leaderboard/DbWeeklyStats.cs`, `source/Shared/database/market/MarketStore.cs`, `source/WorldServer/core/WeeklyStats.cs`, `source/WorldServer/core/worlds/World.cs`, `source/WorldServer/core/pass/PassTracker.cs`, `source/WorldServer/core/quests/QuestTracker.cs`, currency spend/reward call sites, analytics and weekly-stat tests, `client-rs/CHANGELOG.md`, `SETUP-LOCAL.md`, `PR-BODY.md`.
 - **Deploys:** account server, world server, Rust client, browser gateway and website. Nobody is disconnected. Redis: adds daily `admin.economy.*`, `admin.dungeons.*`, weekly activity hashes and unique-player sets; weekly keys expire after 35 days. No migration.
 - **Not done:** no historical breakdown before deployment, and no UI run against an isolated stack.
 
 ## Checks
 
-- Admin dashboard: `AdminAnalyticsTests`, `GoldStoreTests`, `MarketStoreTests`, App/WorldServer build, gateway tests and `python tools/build_site.py`; no isolated-stack UI check.
+- Time played excludes the Nexus: `dotnet test source\Tests\Tests.csproj -c Debug --no-restore` (578 passed; WorldServer built).
+- Admin dashboard: `AdminAnalyticsTests`, `GoldStoreTests`, `MarketStoreTests` (the focused analytics/marketplace selection passed 21 tests), App/WorldServer build, gateway tests, `python tools/build_site.py`, full server solution build, `node --check website/admin.js` and `git diff --check`; no isolated-stack UI check.
 - Marketplace tax totals: `MarketStoreTests` (17 passed), Rust client (137 passed, one ignored) and protocol (32 passed). No isolated-stack visual check.
 - `cargo fmt --all -- --check` reports existing workspace-wide formatting differences; no unrelated reformatting was applied.
 - Fame key prices: focused `KeyShopTests` passed (5 tests), including the tripled prices and unchanged incantation prices.

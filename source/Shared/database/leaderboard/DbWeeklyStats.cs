@@ -1,4 +1,6 @@
 using Shared.quests;
+using Shared.database;
+using Shared.resources;
 using StackExchange.Redis;
 using System;
 using System.Collections.Generic;
@@ -6,11 +8,11 @@ using System.Linq;
 
 namespace Shared.database.leaderboard
 {
-    /// The server's week, for the Herald in the Nexus (the account server's /stats/weekly): counts of
-    /// what every player did together, distinct active players, and the monsters killed most. A week
-    /// runs as the weekly quests' do (QuestPeriods, Monday 00:00 UTC). Weekly and daily counts, unique
-    /// players and kills are retained briefly; the world servers add them in batches (WorldServer's
-    /// WeeklyStats), so several add safely.
+    /// The server's week, for the Herald in the Nexus and the admin dashboard: shared activity counts,
+    /// distinct active players, and the monsters killed most. Fame totals come from the economy
+    /// analytics. A week runs as the weekly quests' do (QuestPeriods, Monday 00:00 UTC). Weekly and
+    /// daily counts, unique players and kills are retained briefly; the world servers add them in
+    /// batches (WorldServer's WeeklyStats), so several add safely.
     public static class DbWeeklyStats
     {
         // the counts, in the order the Herald shows them
@@ -24,7 +26,19 @@ namespace Shared.database.leaderboard
         public const string Potions = "potions";
         public const string Forged = "forged";
         public const string ActivePlayers = "activePlayers";
-        public static readonly string[] All = { Dungeons, ChainsCompleted, ChainsFailed, Deaths, Kills, Events, RealmsClosed, Potions, Forged, ActivePlayers };
+        public const string FameEarned = "fameEarned";
+        public const string FameSpent = "fameSpent";
+        public const string CharactersCreated = "charactersCreated";
+        public const string CharactersLevel20 = "charactersLevel20";
+        public const string PetsGrown = "petsGrown";
+        public const string PetLevels = "petLevels";
+        public const string PetFoodXp = "petFoodXp";
+        public const string PetFoodFameSpent = "petFoodFameSpent";
+        public static readonly string[] All =
+        {
+            Dungeons, ChainsCompleted, ChainsFailed, Deaths, Kills, Events, RealmsClosed, Potions, Forged, ActivePlayers,
+            FameEarned, FameSpent, CharactersCreated, CharactersLevel20, PetsGrown, PetLevels, PetFoodXp, PetFoodFameSpent
+        };
 
         private static readonly TimeSpan Keep = TimeSpan.FromDays(35);
 
@@ -88,6 +102,11 @@ namespace Shared.database.leaderboard
                 if (long.TryParse(e.Value, out var n))
                     counts[e.Name] = n;
             counts[ActivePlayers] = db.SetLength(PlayersKey(now));
+            var fame = AdminAnalytics.ReadCurrencyTotals(db, WeekStart(now), now, CurrencyType.Fame);
+            var petFoodFame = AdminAnalytics.ReadCurrencyTotals(db, WeekStart(now), now, CurrencyType.Fame, "petFood");
+            counts[FameEarned] = fame.Earned;
+            counts[FameSpent] = fame.Spent;
+            counts[PetFoodFameSpent] = petFoodFame.Spent;
             var kills = db.SortedSetRangeByRankWithScores(KillsKey(now), 0, top - 1, Order.Descending)
                 .Select(e => (ushort.TryParse(e.Element, out var t) ? t : (ushort)0, (long)e.Score))
                 .Where(e => e.Item1 != 0)

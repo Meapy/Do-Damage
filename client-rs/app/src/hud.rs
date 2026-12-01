@@ -2916,7 +2916,9 @@ fn draw_player_card(ui: &mut Ui, lay: &Layout, p: &GameObj, r: [f32; 4], pinned:
     ui.label(&info, x, y + 20.0 * s, lay.font(11.5), false, color::TEXT_DIM);
     let mut by = y + 36.0 * s;
     if let Some(guild) = p.stat_str(62).filter(|_| has_guild(p)) {
-        ui.label(guild, x, by, lay.font(11.0), true, 0xA6FF5D);
+        let guild_rank = stat(crate::npc::stat::GUILD_RANK);
+        ui.tile_icon("lofiInterfaceBig", crate::npc::rank_icon(guild_rank), 26, x + 7.0 * s, by + 6.5 * s, s);
+        ui.label(guild, x + 17.0 * s, by, lay.font(11.0), true, 0xA6FF5D);
         by += 15.0 * s;
     }
     let bar = |ui: &mut Ui, y: f32, label: &str, value: i32, max: i32, c: u32, tone: Option<u32>, ward: i32| {

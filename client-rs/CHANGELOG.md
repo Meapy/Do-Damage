@@ -22,8 +22,10 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Game
 - **Admins can open the staff dashboard from the client:** only admin accounts see the button, and the dashboard still asks them to sign in.
-- **The Herald tracks a livelier week:** see unique players, daily activity, the most-cleared dungeons and the most-hunted monsters.
+- **The Herald tracks a livelier week:** see unique players, characters created and reaching level 20, fame earned and spent, pet growth and feeding, the most-cleared dungeons and the most-hunted monsters.
 - **Staff can have custom titles:** chat names can show a title in brackets, and admin ranks always show the green staff star.
+- **Guild ranks at a glance:** a player's card shows the guild-rank icon beside their guild name.
+- **Time spent in the Nexus no longer counts as time played.**
 - **Ability, ring and passive cooldowns show over their item:** a live countdown and progress ring show when each equipped item's effect is ready again.
 - **Adjusted Dungeon keys fame cost:** every key sold for fame in the Bazaar and `/shop keys` now costs weere adjusted. The Hash and Doomed Cellar incantations keep their prices.
 

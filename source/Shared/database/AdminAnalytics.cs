@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using Shared.resources;
 using StackExchange.Redis;
@@ -15,6 +16,10 @@ namespace Shared.database
         public static string EconomyKey(DateTime utc) => $"admin.economy.{Day(utc)}";
 
         public static string AccountEconomyKey(int accountId, DateTime utc) => $"admin.economy.{accountId}.{Day(utc)}";
+
+        public static string GoldItemSpendKey(DateTime utc) => $"admin.economy.items.{Day(utc)}";
+
+        public static string AccountGoldItemSpendKey(int accountId, DateTime utc) => $"admin.economy.items.{accountId}.{Day(utc)}";
 
         public static string DungeonsKey(DateTime utc) => $"admin.dungeons.{Day(utc)}";
 
@@ -40,6 +45,62 @@ namespace Shared.database
             }
         }
 
+        public static void RecordGoldItemSpend(ITransaction transaction, int accountId, ushort itemType, int amount) =>
+            RecordGoldItemSpend(transaction, accountId, "item", itemType, amount);
+
+        public static void RecordGoldSkinSpend(ITransaction transaction, int accountId, ushort skinType, int amount) =>
+            RecordGoldItemSpend(transaction, accountId, "skin", skinType, amount);
+
+        private static void RecordGoldItemSpend(ITransaction transaction, int accountId, string kind, ushort type, int amount)
+        {
+            if (accountId <= 0 || type == 0 || amount <= 0)
+                return;
+
+            var now = DateTime.UtcNow;
+            var field = $"{kind}:{type.ToString(CultureInfo.InvariantCulture)}";
+            foreach (var key in new[] { GoldItemSpendKey(now), AccountGoldItemSpendKey(accountId, now) })
+            {
+                _ = transaction.HashIncrementAsync(key, $"{field}:gold", amount);
+                _ = transaction.HashIncrementAsync(key, $"{field}:count", 1);
+                _ = transaction.KeyExpireAsync(key, Retention);
+            }
+        }
+
+        public static (string Kind, ushort Type, long Purchases, long GoldSpent)[] ReadGoldItemSpending(
+            IDatabase database, DateTime start, DateTime end, int accountId = 0)
+        {
+            start = start.ToUniversalTime().Date;
+            end = end.ToUniversalTime().Date;
+            if (start > end)
+                return Array.Empty<(string Kind, ushort Type, long Purchases, long GoldSpent)>();
+
+            var totals = new Dictionary<(string Kind, ushort Type), (long Purchases, long GoldSpent)>();
+            for (var day = start; day <= end; day = day.AddDays(1))
+            {
+                var key = accountId > 0 ? AccountGoldItemSpendKey(accountId, day) : GoldItemSpendKey(day);
+                foreach (var entry in database.HashGetAll(key))
+                {
+                    var parts = entry.Name.ToString().Split(':');
+                    if (parts.Length != 3 || !ushort.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out var type) ||
+                        !long.TryParse(entry.Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) || value < 0)
+                        continue;
+
+                    var id = (parts[0], type);
+                    totals.TryGetValue(id, out var current);
+                    if (parts[2] == "gold")
+                        totals[id] = (current.Purchases, current.GoldSpent + value);
+                    else if (parts[2] == "count")
+                        totals[id] = (current.Purchases + value, current.GoldSpent);
+                }
+            }
+
+            return totals.Select(entry => (entry.Key.Kind, entry.Key.Type, entry.Value.Purchases, entry.Value.GoldSpent))
+                .OrderByDescending(entry => entry.GoldSpent)
+                .ThenBy(entry => entry.Kind, StringComparer.Ordinal)
+                .ThenBy(entry => entry.Type)
+                .ToArray();
+        }
+
         public static void CountDungeon(IDatabase database, int accountId, string dungeon, DateTime? utc = null)
         {
             if (string.IsNullOrWhiteSpace(dungeon))
@@ -60,6 +121,34 @@ namespace Shared.database
             return database.HashGetAll(key)
                 .Where(entry => long.TryParse(entry.Value, out _))
                 .ToDictionary(entry => entry.Name.ToString(), entry => (long)entry.Value);
+        }
+
+        public static (long Earned, long Spent) ReadCurrencyTotals(IDatabase database, DateTime start, DateTime end, CurrencyType currency, string source = null)
+        {
+            if (currency == CurrencyType.GuildFame)
+                return (0, 0);
+
+            start = start.ToUniversalTime().Date;
+            end = end.ToUniversalTime().Date;
+            if (start > end)
+                return (0, 0);
+
+            var kind = currency == CurrencyType.Gold ? "gold" : "fame";
+            var category = string.IsNullOrWhiteSpace(source) ? null : Category(source);
+            long earned = 0, spent = 0;
+            for (var day = start; day <= end; day = day.AddDays(1))
+            {
+                foreach (var (field, value) in ReadEconomy(database, day))
+                {
+                    if (category != null && !field.EndsWith("." + category, StringComparison.Ordinal))
+                        continue;
+                    if (field.StartsWith(kind + ".earned.", StringComparison.Ordinal))
+                        earned += value;
+                    else if (field.StartsWith(kind + ".spent.", StringComparison.Ordinal))
+                        spent += value;
+                }
+            }
+            return (earned, spent);
         }
 
         public static (string Name, long Clears)[] ReadDungeons(IDatabase database, DateTime utc, int accountId = 0, int count = 10)

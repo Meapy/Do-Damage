@@ -22,7 +22,16 @@ namespace Tests
             var now = new DateTime(2026, 12, 2, 12, 0, 0, DateTimeKind.Utc);
             DbWeeklyStats.Add(
                 _redis.Db,
-                new Dictionary<string, long> { [DbWeeklyStats.Dungeons] = 3, [DbWeeklyStats.Kills] = 42 },
+                new Dictionary<string, long>
+                {
+                    [DbWeeklyStats.Dungeons] = 3,
+                    [DbWeeklyStats.Kills] = 42,
+                    [DbWeeklyStats.PetsGrown] = 2,
+                    [DbWeeklyStats.PetLevels] = 5,
+                    [DbWeeklyStats.PetFoodXp] = 1500,
+                    [DbWeeklyStats.CharactersCreated] = 4,
+                    [DbWeeklyStats.CharactersLevel20] = 2
+                },
                 new Dictionary<ushort, long> { [0x1234] = 42 },
                 now);
             DbWeeklyStats.AddActiveAccounts(_redis.Db, now, new[] { 17, 18, 17 });
@@ -35,6 +44,11 @@ namespace Tests
             var tomorrow = days.Single(day => day.Date == now.Date.AddDays(1));
 
             Assert.Equal(3L, counts[DbWeeklyStats.ActivePlayers]);
+            Assert.Equal(2L, counts[DbWeeklyStats.PetsGrown]);
+            Assert.Equal(5L, counts[DbWeeklyStats.PetLevels]);
+            Assert.Equal(1500L, counts[DbWeeklyStats.PetFoodXp]);
+            Assert.Equal(4L, counts[DbWeeklyStats.CharactersCreated]);
+            Assert.Equal(2L, counts[DbWeeklyStats.CharactersLevel20]);
             Assert.Equal(3L, today.Counts[DbWeeklyStats.ActivePlayers]);
             Assert.Equal(3L, today.Counts[DbWeeklyStats.Dungeons]);
             Assert.Equal(42L, today.Counts[DbWeeklyStats.Kills]);

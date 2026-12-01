@@ -769,6 +769,7 @@ namespace Shared.database
             trans.AddCondition(Condition.HashEqual(acc.Key, "credits", have));
             var task = trans.HashIncrementAsync(acc.Key, "credits", -cost);
             AdminAnalytics.RecordCurrency(trans, acc.AccountId, CurrencyType.Gold, -cost, "skinPurchase");
+            AdminAnalytics.RecordGoldSkinSpend(trans, acc.AccountId, skinType, cost);
             if (!trans.Execute())
                 return false;
 

@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using WorldServer.core.worlds;
 using System.Linq;
 using Shared;
+using Shared.database;
 using WorldServer.core.worlds.impl;
 using WorldServer.utils;
 using WorldServer.core.objects;
@@ -153,6 +154,8 @@ namespace WorldServer.core.objects.vendors
             var trans = db.Conn.CreateTransaction();
             var t1 = db.UpdateCurrency(player.Client.Account, -Price, Currency, trans, "shop");
             var invTrans = TransactionItem(player, item);
+            if (Currency == CurrencyType.Gold)
+                AdminAnalytics.RecordGoldItemSpend(trans, player.Client.Account.AccountId, Item, Price);
             var t2 = trans.ExecuteAsync();
 
             await Task.WhenAll(t1, t2);

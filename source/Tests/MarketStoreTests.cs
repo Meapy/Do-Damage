@@ -242,6 +242,7 @@ namespace Tests
             Assert.Equal(190L, economy["fame.earned.marketplace"]);
             Assert.Equal(200L, AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date, 2)["fame.spent.marketplace"]);
             Assert.Equal(190L, AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date, 1)["fame.earned.marketplace"]);
+            Assert.Empty(AdminAnalytics.ReadGoldItemSpending(_db, DateTime.UtcNow.Date, DateTime.UtcNow.Date));
         }
 
         [Fact]
@@ -273,6 +274,10 @@ namespace Tests
             var economy = AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date);
             Assert.Equal(200L, economy["gold.spent.marketplace"]);
             Assert.Equal(180L, economy["gold.earned.marketplace"]);
+            Assert.Equal(("item", (ushort)Sword, 1L, 200L),
+                AdminAnalytics.ReadGoldItemSpending(_db, DateTime.UtcNow.Date, DateTime.UtcNow.Date).Single());
+            Assert.Equal(("item", (ushort)Sword, 1L, 200L),
+                AdminAnalytics.ReadGoldItemSpending(_db, DateTime.UtcNow.Date, DateTime.UtcNow.Date, 2).Single());
         }
 
         [Fact]

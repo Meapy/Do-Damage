@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using Shared.database;
+using Shared.database.leaderboard;
 using Shared.resources;
 using StackExchange.Redis;
 using Xunit;
@@ -23,6 +24,7 @@ namespace Tests
             var transaction = _db.CreateTransaction();
             AdminAnalytics.RecordCurrency(transaction, 17, CurrencyType.Fame, 230, "dungeonReward");
             AdminAnalytics.RecordCurrency(transaction, 17, CurrencyType.Fame, -45, "shop");
+            AdminAnalytics.RecordCurrency(transaction, 17, CurrencyType.Fame, -70, "petFood");
             AdminAnalytics.RecordCurrency(transaction, 17, CurrencyType.Gold, -12, "shop");
             Assert.True(transaction.Execute());
 
@@ -30,8 +32,16 @@ namespace Tests
             var values = AdminAnalytics.ReadEconomy(_db, today, 17);
             Assert.Equal(230, values["fame.earned.dungeonreward"]);
             Assert.Equal(45, values["fame.spent.shop"]);
+            Assert.Equal(70, values["fame.spent.petfood"]);
             Assert.Equal(12, values["gold.spent.shop"]);
             Assert.Empty(AdminAnalytics.ReadEconomy(_db, today, 18));
+            Assert.Equal((230L, 115L), AdminAnalytics.ReadCurrencyTotals(_db, today, today, CurrencyType.Fame));
+            Assert.Equal((0L, 45L), AdminAnalytics.ReadCurrencyTotals(_db, today, today, CurrencyType.Fame, "shop"));
+            Assert.Equal((0L, 70L), AdminAnalytics.ReadCurrencyTotals(_db, today, today, CurrencyType.Fame, "petFood"));
+            var (weekly, _) = DbWeeklyStats.Read(_db, 5, DateTime.UtcNow);
+            Assert.Equal(230L, weekly[DbWeeklyStats.FameEarned]);
+            Assert.Equal(115L, weekly[DbWeeklyStats.FameSpent]);
+            Assert.Equal(70L, weekly[DbWeeklyStats.PetFoodFameSpent]);
         }
 
         [Fact]
@@ -57,6 +67,26 @@ namespace Tests
             Assert.True(transaction.Execute());
 
             Assert.Empty(AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date, 17));
+        }
+
+        [Fact]
+        public void GoldItemSpendingIsGroupedByItemAndAccount()
+        {
+            var today = DateTime.UtcNow.Date;
+            var transaction = _db.CreateTransaction();
+            AdminAnalytics.RecordGoldItemSpend(transaction, 17, 0x0a01, 125);
+            AdminAnalytics.RecordGoldItemSpend(transaction, 17, 0x0a01, 75);
+            AdminAnalytics.RecordGoldSkinSpend(transaction, 17, 0x1234, 400);
+            AdminAnalytics.RecordGoldItemSpend(transaction, 18, 0x0a01, 250);
+            Assert.True(transaction.Execute());
+
+            var all = AdminAnalytics.ReadGoldItemSpending(_db, today, today);
+            Assert.Equal(("item", (ushort)0x0a01, 3L, 450L), all[0]);
+            Assert.Equal(("skin", (ushort)0x1234, 1L, 400L), all[1]);
+            var player = AdminAnalytics.ReadGoldItemSpending(_db, today, today, 17);
+            Assert.Equal(("skin", (ushort)0x1234, 1L, 400L), player[0]);
+            Assert.Equal(("item", (ushort)0x0a01, 2L, 200L), player[1]);
+            Assert.Equal(("item", (ushort)0x0a01, 1L, 250L), AdminAnalytics.ReadGoldItemSpending(_db, today, today, 18).Single());
         }
     }
 }

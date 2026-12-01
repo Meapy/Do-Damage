@@ -219,7 +219,10 @@
       ["Realm events", counts.events], ["Potions used", counts.potions],
       ["Items forged", counts.forged], ["Realm closures", counts.realmsClosed],
       ["Chains completed", counts.chainsCompleted], ["Chains failed", counts.chainsFailed],
-      ["Unique players", counts.activePlayers]
+      ["Unique players", counts.activePlayers], ["Fame earned", counts.fameEarned],
+      ["Fame spent", counts.fameSpent], ["Pets grown", counts.petsGrown],
+      ["Pet levels gained", counts.petLevels], ["Pet food XP fed", counts.petFoodXp],
+      ["Fame spent on pet food", counts.petFoodFameSpent]
     ];
     var target = el("weekly-stats");
     clear(target);
@@ -302,6 +305,17 @@
       target.appendChild(item);
     });
     el("economy-empty").hidden = !!(economy.sources || []).length;
+    renderItemSpending("gold-item-spending", economy.itemSpending);
+  }
+
+  function renderItemSpending(id, records) {
+    var target = el(id);
+    clear(target);
+    (records || []).forEach(function (entry) {
+      row(target, [entry.kind, entry.name, entry.typeId, fmt(entry.purchases), fmt(entry.goldSpent)]);
+    });
+    if (!target.children.length)
+      row(target, ["—", "No tracked item purchases", "—", "—", "—"]);
   }
 
   function renderEconomyChart(days) {
@@ -364,6 +378,7 @@
     });
 
     renderSources("player-economy", data.economy.sources || [], "No tracked currency activity for this player in the last 30 days.");
+    renderItemSpending("player-item-spending", data.economy.itemSpending);
     renderRanks("player-dungeons", data.popularDungeons, "clears", " clears");
     setText("player-dead", fmt(account.deadCharacters) + " dead characters");
     var characters = el("player-characters");

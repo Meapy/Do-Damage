@@ -259,7 +259,7 @@ namespace App.Controllers
             return parts.Length == 2 && int.TryParse(parts[index], out var value) ? value : 0;
         }
 
-        private static object EconomyPeriod(StackExchange.Redis.IDatabase db, int days, int accountId, DateTime now)
+        private object EconomyPeriod(StackExchange.Redis.IDatabase db, int days, int accountId, DateTime now)
         {
             var dayRows = new List<object>();
             var sources = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
@@ -287,12 +287,42 @@ namespace App.Controllers
                 dayRows.Add(new { date = date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), fameEarned = dayFameEarned, fameSpent = dayFameSpent, goldEarned = dayGoldEarned, goldSpent = dayGoldSpent });
             }
 
+            var itemSpending = AdminAnalytics.ReadGoldItemSpending(db, now.Date.AddDays(-days + 1), now.Date, accountId)
+                .Take(50)
+                .Select(entry => new
+                {
+                    kind = entry.Kind == "skin" ? "Skin" : "Item",
+                    name = GoldItemName(entry.Kind, entry.Type),
+                    typeId = "0x" + entry.Type.ToString("X4", CultureInfo.InvariantCulture),
+                    purchases = entry.Purchases,
+                    goldSpent = entry.GoldSpent
+                }).ToArray();
+
             return new
             {
                 days = dayRows,
                 totals = new { fameEarned, fameSpent, goldEarned, goldSpent },
-                sources = sources.OrderByDescending(entry => entry.Value).Select(entry => new { source = entry.Key, amount = entry.Value }).ToArray()
+                sources = sources.OrderByDescending(entry => entry.Value).Select(entry => new { source = entry.Key, amount = entry.Value }).ToArray(),
+                itemSpending
             };
+        }
+
+        private string GoldItemName(string kind, ushort type)
+        {
+            var gameData = _core.Resources.GameData;
+            if (kind == "skin")
+            {
+                if (gameData.Skins.TryGetValue(type, out var skin))
+                {
+                    if (!string.IsNullOrWhiteSpace(skin.ObjectId))
+                        return skin.ObjectId;
+                }
+                return "Skin 0x" + type.ToString("X4", CultureInfo.InvariantCulture);
+            }
+
+            if (gameData.Items.TryGetValue(type, out var item))
+                return item.DisplayName;
+            return "Item 0x" + type.ToString("X4", CultureInfo.InvariantCulture);
         }
 
         private static object DungeonPeriod(StackExchange.Redis.IDatabase db, int days, int accountId, DateTime now)

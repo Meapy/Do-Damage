@@ -163,6 +163,15 @@ redis.call('HINCRBY', @analyticsGlobalKey, spentField, o.price)
 redis.call('HINCRBY', @buyerAnalyticsKey, spentField, o.price)
 redis.call('EXPIRE', @analyticsGlobalKey, @analyticsTtl)
 redis.call('EXPIRE', @buyerAnalyticsKey, @analyticsTtl)
+if gold then
+  local itemField = 'item:' .. tostring(o.itemType)
+  redis.call('HINCRBY', @goldItemsGlobalKey, itemField .. ':gold', o.price)
+  redis.call('HINCRBY', @goldItemsGlobalKey, itemField .. ':count', 1)
+  redis.call('HINCRBY', @buyerGoldItemsKey, itemField .. ':gold', o.price)
+  redis.call('HINCRBY', @buyerGoldItemsKey, itemField .. ':count', 1)
+  redis.call('EXPIRE', @goldItemsGlobalKey, @analyticsTtl)
+  redis.call('EXPIRE', @buyerGoldItemsKey, @analyticsTtl)
+end
 if net > 0 then
   redis.call('HINCRBY', 'account.' .. o.sellerId, field, net)
   redis.call('HINCRBY', 'account.' .. o.sellerId, total, net)
@@ -383,6 +392,8 @@ return all
                 buyerAcc = (RedisKey)buyer.AccountKey,
                 analyticsGlobalKey = (RedisKey)AdminAnalytics.EconomyKey(analyticsDate),
                 buyerAnalyticsKey = (RedisKey)AdminAnalytics.AccountEconomyKey(buyer.AccountId, analyticsDate),
+                goldItemsGlobalKey = (RedisKey)AdminAnalytics.GoldItemSpendKey(analyticsDate),
+                buyerGoldItemsKey = (RedisKey)AdminAnalytics.AccountGoldItemSpendKey(buyer.AccountId, analyticsDate),
                 analyticsDay = analyticsDate.ToUniversalTime().ToString("yyyyMMdd"),
                 analyticsTtl = (int)AdminAnalytics.Retention.TotalSeconds,
                 versionKey = (RedisKey)VersionKey,

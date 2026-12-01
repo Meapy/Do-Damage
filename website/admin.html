@@ -128,7 +128,11 @@
             <p class="admin-empty" id="economy-empty" hidden>Tracking begins with this build. New transactions will appear here.</p>
           </article>
         </section>
-        <p class="admin-footnote">Economy totals include successful fame/gold adjustments made through the tracked game purchase and reward paths. Transactions are categorized by source and retained for 90 days. PayPal gold sales are shown separately in Overview. Current balances and lifetime account totals are available per player; lifetime totals are not the same as net earnings.</p>
+        <article class="admin-panel admin-character-panel">
+          <div class="admin-panel-head"><div><p class="eyebrow">Selected window</p><h2>Gold spent by item</h2></div><span class="admin-panel-meta">top purchases</span></div>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Type</th><th>Item</th><th>ID</th><th>Purchases</th><th>Gold spent</th></tr></thead><tbody id="gold-item-spending"></tbody></table></div>
+        </article>
+        <p class="admin-footnote">Economy totals include successful fame/gold adjustments made through the tracked game purchase and reward paths. Transactions are categorized by source and retained for 90 days. Gold item spending counts only completed item and skin purchases; other gold expenses remain grouped by source. PayPal gold sales are shown separately in Overview. Current balances and lifetime account totals are available per player; lifetime totals are not the same as net earnings.</p>
       </div>
 
       <div class="admin-view" id="view-players" role="tabpanel" hidden>
@@ -151,6 +155,10 @@
             <article class="admin-panel"><div class="admin-panel-head"><div><p class="eyebrow">Last 30 days</p><h2>Player economy</h2></div></div><div class="admin-source-list" id="player-economy"></div></article>
             <article class="admin-panel"><div class="admin-panel-head"><div><p class="eyebrow">Last 30 days</p><h2>Dungeons cleared</h2></div></div><div class="admin-rank-list" id="player-dungeons"></div></article>
           </section>
+          <article class="admin-panel admin-character-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">Last 30 days</p><h2>Gold spent by item</h2></div><span class="admin-panel-meta">this player</span></div>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Type</th><th>Item</th><th>ID</th><th>Purchases</th><th>Gold spent</th></tr></thead><tbody id="player-item-spending"></tbody></table></div>
+          </article>
           <article class="admin-panel admin-character-panel">
             <div class="admin-panel-head"><div><p class="eyebrow">Living characters</p><h2>Roster</h2></div><span class="admin-panel-meta" id="player-dead"></span></div>
             <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Class</th><th>Level</th><th>Fame</th><th>Created</th><th>Last seen</th></tr></thead><tbody id="player-characters"></tbody></table></div>

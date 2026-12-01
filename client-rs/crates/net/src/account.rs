@@ -715,16 +715,7 @@ pub struct WeeklyStats {
     pub reset: i64,
     pub stats: Vec<(String, i64)>,
     pub killed: Vec<(u16, i64)>,
-    pub days: Vec<WeeklyDay>,
     pub dungeons: Vec<(String, i64)>,
-}
-
-#[derive(Debug, Clone, PartialEq, Default)]
-pub struct WeeklyDay {
-    pub date: String,
-    pub active_players: i64,
-    pub dungeons: i64,
-    pub kills: i64,
 }
 
 impl WeeklyStats {
@@ -746,12 +737,6 @@ pub fn parse_weekly_stats(xml: &str) -> Result<WeeklyStats, String> {
         reset: num(root, "reset"),
         stats: root.children().filter(|c| c.has_tag_name("Stat")).map(|c| (c.attribute("id").unwrap_or("").to_owned(), num(c, "value"))).collect(),
         killed: root.children().filter(|c| c.has_tag_name("Killed")).map(|c| (num(c, "type") as u16, num(c, "count"))).filter(|(t, _)| *t != 0).collect(),
-        days: root.children().filter(|c| c.has_tag_name("Day")).map(|c| WeeklyDay {
-            date: c.attribute("date").unwrap_or("").to_owned(),
-            active_players: num(c, "activePlayers"),
-            dungeons: num(c, "dungeons"),
-            kills: num(c, "kills"),
-        }).collect(),
         dungeons: root.children().filter(|c| c.has_tag_name("Dungeon"))
             .map(|c| (c.attribute("name").unwrap_or("").to_owned(), num(c, "clears"))).collect(),
     })
@@ -1015,19 +1000,21 @@ mod tests {
     use super::*;
 
     #[test]
-    fn weekly_stats_include_daily_activity() {
+    fn weekly_stats_include_rankings() {
         let stats = parse_weekly_stats(
             r#"<WeeklyStats now="10" start="1" reset="20"><Stat id="activePlayers" value="4"/>
-            <Day date="2026-12-01" activePlayers="2" dungeons="7" kills="90"/>
+            <Stat id="fameEarned" value="1200"/><Stat id="charactersCreated" value="9"/>
+            <Stat id="charactersLevel20" value="3"/>
+            <Stat id="petFoodXp" value="750"/>
             <Dungeon name="The Nest" clears="7"/>
             <Killed type="4660" count="90"/></WeeklyStats>"#,
         )
         .unwrap();
         assert_eq!(stats.get("activePlayers"), 4);
-        assert_eq!(
-            stats.days,
-            vec![WeeklyDay { date: "2026-12-01".into(), active_players: 2, dungeons: 7, kills: 90 }]
-        );
+        assert_eq!(stats.get("fameEarned"), 1200);
+        assert_eq!(stats.get("charactersCreated"), 9);
+        assert_eq!(stats.get("charactersLevel20"), 3);
+        assert_eq!(stats.get("petFoodXp"), 750);
         assert_eq!(stats.dungeons, vec![("The Nest".into(), 7)]);
         assert_eq!(stats.killed, vec![(0x1234, 90)]);
     }

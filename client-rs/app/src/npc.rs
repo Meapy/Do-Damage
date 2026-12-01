@@ -117,6 +117,17 @@ pub fn rank_name(rank: i32) -> &'static str {
     }
 }
 
+/// `GuildUtil.rankToIcon`: the guild-rank badges in `lofiInterfaceBig`.
+pub fn rank_icon(rank: i32) -> u32 {
+    match rank {
+        r if r >= 40 => 16,
+        r if r >= 30 => 17,
+        r if r >= 20 => 18,
+        r if r >= 10 => 19,
+        _ => 20,
+    }
+}
+
 fn int(me: &GameObj, id: u8) -> i32 {
     me.stat_int(id).unwrap_or(0)
 }
@@ -591,8 +602,8 @@ impl Npcs {
                 (560.0, 74.0 + 44.0 + season_line + 118.0 + 30.0 * rest as f32 + 10.0)
             }
             Window::Champions(_) => crate::champions::SIZE,
-            // four rows of counts, the daily pulse, then the most slain
-            Window::Weekly { .. } => (600.0, 74.0 + 28.0 + 4.0 * 72.0 + 112.0 + 10.0 + 116.0),
+            // count cards, then the weekly leaders
+            Window::Weekly { .. } => (600.0, 74.0 + 28.0 + ((WEEK_CARDS.len() + 2) / 3) as f32 * 72.0 + 10.0 + 116.0),
         };
         // Never bigger than the view.
         let k = (lay.view_w() * 0.94 / (w * s)).min(lay.h * 0.94 / (h * s)).min(1.0);
@@ -957,7 +968,7 @@ impl Npcs {
 }
 
 /// The Herald's counts (`DbWeeklyStats`, in its order): the id, the card's icon, its label.
-const WEEK_CARDS: [(&str, u32, &str); 10] = [
+const WEEK_CARDS: [(&str, u32, &str); 18] = [
     ("dungeons", crate::hud::ui_icon::DUNGEON, mark("Dungeons cleared")),
     ("chainsCompleted", crate::hud::ui_icon::CROWN, mark("Oryx chains completed")),
     ("chainsFailed", crate::hud::ui_icon::CROWN_BROKEN, mark("Oryx chains failed")),
@@ -968,10 +979,18 @@ const WEEK_CARDS: [(&str, u32, &str); 10] = [
     ("potions", crate::hud::ui_icon::POTION, mark("Potions drunk")),
     ("forged", crate::hud::ui_icon::ANVIL, mark("Items forged")),
     ("activePlayers", crate::hud::ui_icon::NEXUS, mark("Unique players")),
+    ("fameEarned", crate::hud::ui_icon::CROWN, mark("Fame earned")),
+    ("fameSpent", crate::hud::ui_icon::CROWN_BROKEN, mark("Fame spent")),
+    ("charactersCreated", crate::hud::ui_icon::NEXUS, mark("Characters created")),
+    ("charactersLevel20", crate::hud::ui_icon::CROWN, mark("Characters reached level 20")),
+    ("petsGrown", crate::hud::ui_icon::NEXUS, mark("Pets grown")),
+    ("petLevels", crate::hud::ui_icon::CROWN, mark("Pet levels gained")),
+    ("petFoodXp", crate::hud::ui_icon::POTION, mark("Pet food XP fed")),
+    ("petFoodFameSpent", crate::hud::ui_icon::POTION, mark("Fame spent on pet food")),
 ];
 
 /// The server's week in `body`: when it starts afresh, a card for each count (its icon, the
-/// number large, what it counts), daily activity, then the monsters slain most.
+/// number large, what it counts), then the most-slain monsters and most-cleared dungeons.
 fn draw_week(ui: &mut Ui, w: &bsk_net::account::WeeklyStats, body: [f32; 4], s: f32) {
     const GOLD: u32 = 0xFFD24A;
     let font = |size: f32| (size * s).round().max(9.0);
@@ -985,6 +1004,7 @@ fn draw_week(ui: &mut Ui, w: &bsk_net::account::WeeklyStats, body: [f32; 4], s: 
     let gap = 8.0 * s;
     let cw = (body[2] - 2.0 * gap) / 3.0;
     let ch = 64.0 * s;
+    let rows = (WEEK_CARDS.len() + 2) / 3;
     for (i, (id, icon, label)) in WEEK_CARDS.iter().enumerate() {
         let cr = [body[0] + (i % 3) as f32 * (cw + gap), top + (i / 3) as f32 * (ch + gap), cw, ch];
         theme::frame(ui.renderer, cr, 8.0 * s, s.max(1.0), (color::BORDER, 1.0), ((color::SLOT_TOP, 1.0), (color::SLOT_BOTTOM, 1.0)));
@@ -995,33 +1015,7 @@ fn draw_week(ui: &mut Ui, w: &bsk_net::account::WeeklyStats, body: [f32; 4], s: 
         let ls = font(10.0);
         ui.label_fit(tr(label), cr[0] + 10.0 * s, cr[1] + ch - ls * 1.22 - 7.0 * s, cw - 20.0 * s, ls, true, color::TEXT_MUTED);
     }
-    let activity = [body[0], top + 4.0 * (ch + gap) + 4.0 * s, body[2], 112.0 * s];
-    theme::frame(ui.renderer, activity, 8.0 * s, s.max(1.0), (color::BORDER, 1.0), ((color::SLOT_TOP, 1.0), (color::SLOT_BOTTOM, 1.0)));
-    ui.label(tr("Daily activity"), activity[0] + 12.0 * s, activity[1] + 7.0 * s, font(12.0), true, color::GOLD);
-    let columns = [
-        (tr("Players"), activity[0] + 100.0 * s),
-        (tr("Dungeons"), activity[0] + 220.0 * s),
-        (tr("Kills"), activity[0] + 374.0 * s),
-    ];
-    for (label, x) in columns {
-        ui.label(label, x, activity[1] + 8.0 * s, font(10.0), true, color::TEXT_MUTED);
-    }
-    if w.days.is_empty() {
-        ui.label(tr("No activity recorded yet this week."), activity[0] + 12.0 * s, activity[1] + 48.0 * s, font(11.0), false, color::TEXT_MUTED);
-    } else {
-        for (i, day) in w.days.iter().take(7).enumerate() {
-            let y = activity[1] + (27.0 + i as f32 * 11.0) * s;
-            let date = day.date.get(5..).unwrap_or(&day.date);
-            ui.label(date, activity[0] + 12.0 * s, y, font(10.0), false, color::TEXT_DIM);
-            let players = crate::hud::group_digits(day.active_players.clamp(0, i32::MAX as i64) as i32);
-            let dungeons = crate::hud::group_digits(day.dungeons.clamp(0, i32::MAX as i64) as i32);
-            let kills = crate::hud::group_digits(day.kills.clamp(0, i32::MAX as i64) as i32);
-            for (value, x) in [(&players, activity[0] + 100.0 * s), (&dungeons, activity[0] + 220.0 * s), (&kills, activity[0] + 374.0 * s)] {
-                ui.label(value, x, y, font(10.0), false, color::TEXT_DIM);
-            }
-        }
-    }
-    let ranks_y = activity[1] + activity[3] + 10.0 * s;
+    let ranks_y = top + rows as f32 * (ch + gap) + 14.0 * s;
     let rank_gap = 8.0 * s;
     let rank_width = (body[2] - rank_gap) / 2.0;
     let monsters = [body[0], ranks_y, rank_width, 116.0 * s];
@@ -1302,6 +1296,10 @@ mod tests {
         assert_eq!(rank_name(0), "Initiate");
         assert_eq!(rank_name(20), "Officer");
         assert_eq!(rank_name(40), "Founder");
+        assert_eq!(
+            (0..=40).step_by(10).map(rank_icon).collect::<Vec<_>>(),
+            [20, 19, 18, 17, 16]
+        );
         assert_eq!(NpcKind::of_class("ReskinVendor"), Some(NpcKind::Reskin));
         assert_eq!(NpcKind::of_class("Forge"), Some(NpcKind::Forge));
         assert_eq!(NpcKind::of_class("Enchanter"), Some(NpcKind::Enchanter));

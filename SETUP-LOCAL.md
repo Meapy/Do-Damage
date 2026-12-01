@@ -734,10 +734,18 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Time played** (`source/WorldServer/logic/FameCounter.cs`): time spent in the Nexus no longer
+  counts toward a character's Played record. World server only; existing playtime is kept.
+- **Guild ranks at a glance** (Rust client): the player card shows the guild-rank badge next to
+  their guild name, using the five existing rank icons. Client only; no server or protocol change.
 - **Admin dashboard and weekly pulse** (`website/admin.html`, `source/App/Controllers/StatsController.cs`,
   `source/Shared/database/leaderboard/DbWeeklyStats.cs`, Rust Herald): the private admin dashboard
-  and the in-game Herald show weekly unique players and daily players, dungeon clears and monster
-  kills; the Herald also ranks the most-cleared dungeons. These counters collect forward-only;
+  shows weekly unique players and daily player, dungeon-clear and monster-kill trends; both weekly
+  reports include fame earned and spent, pet growth and level-ups, and food fed (food XP and fame).
+  The Herald also counts characters created and reaching level 20, and ranks the most-cleared
+  dungeons and most-hunted monsters. The dashboard also breaks down Gold spent by item and skin,
+  both server-wide and for an individual account; purchases are tracked from deployment forward.
+  These counters collect forward-only;
   weekly Redis keys expire after 35 days. The account
   server, world server, website, browser gateway and Rust client ship together; nobody is disconnected.
 - **Marketplace tax totals** (2026-11-30; `MarketStore`, `MarketListings`, Rust client `market.rs`): each

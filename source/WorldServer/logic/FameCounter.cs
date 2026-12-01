@@ -111,6 +111,9 @@ namespace WorldServer.logic
 
         public void Tick(TickTime time)
         {
+            if (Host.World.Id == -2)
+                return;
+
             elapsed += time.ElapsedMsDelta;
 
             if (elapsed > 60000)

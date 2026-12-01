@@ -6,6 +6,7 @@ using WorldServer.networking.packets;
 using WorldServer.networking;
 using WorldServer.networking.packets.outgoing;
 using Shared.database.character;
+using Shared.database.leaderboard;
 using System;
 using WorldServer.core.worlds;
 
@@ -24,6 +25,8 @@ namespace WorldServer.core.net.handlers
                 return;
 
             var status = client.GameServer.Database.CreateCharacter(client.Account, classType, skinType, out DbChar character);
+            if (status == DbCreateStatus.OK)
+                WorldServer.core.WeeklyStats.Count(DbWeeklyStats.CharactersCreated);
 
             if (status == DbCreateStatus.ReachCharLimit)
             {
