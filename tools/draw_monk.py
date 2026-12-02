@@ -6,8 +6,9 @@ icons (the Flowing Strike, tier 0 to 8) and its fists' chi strikes (their shots,
 
 Every figure is its own drawing, not a recolour:
 
-  Monk                   a shaven head with a topknot, a saffron robe with a crimson sash over one
-                         shoulder, prayer beads at the throat, hands wrapped in white cloth
+  Monk                   a shaven scalp with a dark topknot, a saffron robe with a crimson sash
+                         over one shoulder and a crimson belt, prayer beads at the throat, hands
+                         wrapped in white cloth
   Iron Lotus             black hair bound in a topknot round a pink lotus, a crimson robe crossed
                          by a saffron sash, fists ringed in gold
   Stormfist Disciple     ragged black hair, a white headband whose tails stream behind, a
@@ -24,7 +25,7 @@ Every figure is its own drawing, not a recolour:
                          second pair of arms raised with palms burning gold, a golden collar, a
                          crimson shawl, gold armlets, a saffron sash over crimson trousers
 
-The skins are drawn in the classes' own layout (players.png, as the King's are in
+The Monk and its skins are drawn in the classes' own layout (players.png, as the King's are in
 tools/draw_king.py): five-wide faces with black eyes, the classes' skin colour, two tones a
 material; the 16 by 16 at the Eclipse King's proportions, a head half the figure's width.
 
@@ -85,54 +86,6 @@ FIRST_TYPE = 0xE220
 # --- the 8 by 8 figures ---------------------------------------------------------------------------
 # `mask`: letter -> ("main" or "accent", how lit: 0 lit, 1 its base, 2 shadow)
 
-MONK_LOOK = {
-    "name": "Monk",
-    "colors": {
-        "k": 0x2A1A10, "s": 0xF0BC90, "S": 0xC08660, "e": 0x1A1010, "b": 0x6A3E1C, "o": 0xF0962E,
-        "O": 0xB0601A, "r": 0xD0342C, "R": 0x8A1E1C, "w": 0xF4EEE0, "l": 0x3A2818, "c": 0xFFE9A0,
-    },
-    "mask": {"o": ("main", 0), "O": ("main", 2), "r": ("accent", 1), "R": ("accent", 2)},
-    "right": {
-        "body": ["...kk...",
-                 "..ssss..",
-                 "..Ssse..",
-                 "..bSsb..",
-                 ".ooroo..",
-                 ".oOoro..",
-                 ".oOoOr.."],
-        "legs": [".l..l...", "..ll...."],
-        "weapon": [(5, 4, "w")],
-        "raise": [(5, 3, "w"), (6, 2, "w")],
-        "strike": [(5, 4, "o"), (6, 4, "s"), (7, 4, "w"), (8, 4, "w"), (9, 3, "c"), (10, 4, "c"), (9, 5, "c")],
-    },
-    "down": {
-        "body": ["...kk...",
-                 "..ssss..",
-                 "..eSSe..",
-                 "..bbbb..",
-                 ".roooor.",
-                 "w.rooO.w",
-                 ".oOrOoO."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(0, 5, "w"), (7, 5, "w")],
-        "raise": [(0, 3, "w"), (7, 3, "w")],
-        "strike": [(1, 5, "w"), (6, 6, "w"), (6, 7, "c"), (1, 7, "c")],
-    },
-    "up": {
-        "body": ["...kk...",
-                 "..ssss..",
-                 "..SssS..",
-                 "..bSSb..",
-                 ".ooooro.",
-                 "w.oorO.w",
-                 ".oOoroO."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(0, 5, "w"), (7, 5, "w")],
-        "raise": [(0, 3, "w"), (7, 3, "w")],
-        "strike": [(1, 3, "w"), (1, 2, "w"), (1, 1, "c"), (6, 3, "w")],
-    },
-}
-
 # The skins are laid out as the classes' own sprites are (players.png, and the King's skins in
 # tools/draw_king.py): the hair or headwear on top, a face five wide with two black eyes, shoulders
 # across the frame with a hand at each end, a belt, the body, the feet. Skin is the classes' own
@@ -178,6 +131,37 @@ def figure(name, look, colors, mask, right, down, up, weapon, legs=None):
         out[way] = dict(weapon[way], body=body, legs=lg[way])
     return out
 
+
+# The Monk: a shaven scalp with a dark topknot, a saffron robe with a crimson sash over one
+# shoulder and a crimson belt, prayer beads at the throat, hands wrapped in white cloth.
+MONK_LOOK = figure(
+    "Monk", None,
+    {"k": 0x2A1A10, "S": 0xE0A458, "o": 0xF0962E, "O": 0xB0601A, "r": 0xD0342C, "R": 0x8A1E1C,
+     "b": 0x6A3E1C, "l": 0x3A2818, "w": 0xF4EEE0, "c": 0xFFE9A0, "x": 0xFFFFFF},
+    {"o": ("main", 0), "O": ("main", 2), "r": ("accent", 1), "R": ("accent", 2)},
+    ["..kk....",
+     ".SSSSS..",
+     ".Ssgsg..",
+     ".Sssss..",
+     "ooooboo.",
+     "s.rRr...",
+     ".oOroO.."],
+    ["...kk...",
+     ".SSSSS..",
+     ".sgsgs..",
+     ".sssss..",
+     "orbbboo.",
+     "..rRr...",
+     ".oOroO.."],
+    ["....kk..",
+     "..SSSSS.",
+     "..SSSSS.",
+     "..SsssS.",
+     ".oooooro",
+     "...rRr..",
+     "..oOroO."],
+    fists("w", "c", "x", "o"),
+)
 
 # The Iron Lotus: black hair bound up in a topknot round a pink lotus bloom, a crimson robe
 # crossed by a saffron sash from the shoulder, fists ringed in gold.
