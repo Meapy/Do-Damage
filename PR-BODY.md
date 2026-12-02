@@ -13,6 +13,7 @@ Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Froze
 - **Ascendant halos shield more, over a shorter reach:** each forcefield now reduces 50% more damage (rounded to whole percentages), but reaches 0.5 tiles less. The Halo of the Archangel reduces damage by 15% (was 10%); the Ghost Bride's halo reduces it by 18% (was 12%).
 
 ### Dungeons
+- **The Black Between opens more often:** when Oryx the Ascended God falls in his Elysium, the Mysterious One's Rift into the Black Between now opens half the time, up from a quarter (still every time during an event that calls him).
 - **The Frozen Court's floors, slower and easier to see:** every moving floor that hurts in the Ice Tomb's last fight travels about 30% slower, so there is more time to get out of its way or through its gaps. The Avalanche is now violet, the Blizzard deep blue and the Permafrost dark teal: none of them fades into the hall's pale marble or its snowflake any more.
 - **The Frozen Court's bosses, now larger:** Kaldrun's crown and shield, Ysolde's aurora ribbons, and Hrimgar's twin axes are more imposing at 30% larger; the keepers and tomb creatures are bigger too, and dungeon enemy shots are 30% larger.
 
@@ -83,6 +84,11 @@ Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Froze
 - **Deploys:** world server (speeds) and client (art). Nobody is disconnected; an older client shows the old colours. Redis: nothing.
 - **Not done:** not fought in game; the speeds may want tuning after a run.
 
+### The Black Between's Rift at 50%
+- **What and why:** the owner asked for the Black Between to open half the time. `OpenTheBetween` on Oryx 5 rolls 0.5 (was 0.25); events with `mysteriousOne` still open it every time.
+- **Files:** `source/WorldServer/logic/db/BehaviorDb.Elysium.cs`, `source/WorldServer/logic/behaviors/BlackBetween.cs` (the default), `tools/build_wiki.py` (the dungeon page's line), the changelog, `SETUP-LOCAL.md`.
+- **Deploys:** world server only. Nobody is disconnected. Redis: nothing.
+
 ### Pet stones used from a container
 - **What and why:** `Player.UseItem.cs` read a used pet generator's slot data (its food, grown sizes and tuning) only when it was used from the player's own inventory (`container == this`). Used from a vault chest or a bag, the pet came out at level 1 and the food was left as data on the empty slot, where it then travelled with swaps of that slot. A player (dandoy) lost a level-30 Lil' Wine Cellar Oryx this way, about 6,800 fame of feeding. Now the data is read and cleared from whatever container the generator was used from, and put back on the stone if the use fails.
 - **Full inventory:** using a pet's generator while another pet is out gives the old pet's generator back with its food in its slot data, or into the Gift Chest, which keeps no data, when there's no free slot. Using it from the inventory frees its own slot, but used from a vault chest, a bag, the Gift Chest or the backpack's swap-out row with a full inventory the old pet came back at level 1 (dandoy lost his level-30 Lil' Wine Cellar Oryx again this way on 11-29). Now `UseItem` refuses ("Make room in your inventory for your pet's stone first.", as `/removepet` and the Pen Keeper already did) when the pet out has food or growth, there's no free slot, and the use doesn't free one (`FreesStoneSlot`).
@@ -117,3 +123,5 @@ Sprites players drew in the Sprite Editor and admins approved, taken in by `tool
 
 - Frozen Court floors: `dotnet test` (IceTomb, BehaviorStates, ElderDungeons, ArenaSeason2: 114 passed); the hazard tiles rendered on the hall's marble, sigil and rim before and after; `build_ice_tomb.py` rerun changes only the grounds' XML and the 8x8 sheet.
 - Player sprites: `python tools/community_sprites.py apply` drew them into the sheets and pointed the items at them; check them in a `--shot` of the client.
+
+- Black Between Rift at 50%: WorldServer build; the wiki's dungeon page built and read. Not tried in game (a chance roll).

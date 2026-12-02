@@ -1056,7 +1056,7 @@ namespace WorldServer.logic.behaviors
         private readonly double _chance;
         private readonly float _ahead;
 
-        public OpenTheBetween(double chance = 0.25, float ahead = 6)
+        public OpenTheBetween(double chance = 0.5, float ahead = 6)
         {
             _chance = chance;
             _ahead = ahead;
