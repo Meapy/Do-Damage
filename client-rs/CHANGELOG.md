@@ -12,6 +12,11 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## Unreleased
+
+### Marketplace
+- **Bids are announced:** every bid on an auction now gets a Marketplace line in chat and a post in #marketplace on Discord, saying who bid how much on what.
+
 ## 2.7.0 (2026-12-02)
 
 ### Crucible

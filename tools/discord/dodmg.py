@@ -353,7 +353,7 @@ def _lasts(l):
 
 def market_line(l):
     """One feed entry as #marketplace reads it: a listing, an auction, a buy order ("wanted"), a
-    sale ("sold") or an auction won ("won")."""
+    sale ("sold"), a bid on an auction ("bid") or an auction won ("won")."""
     # priced in gold ("currency": "gold") or fame (none)
     unit = "gold" if l.get("currency") == "gold" else "fame"
     kind = l.get("kind")
@@ -365,6 +365,9 @@ def market_line(l):
     if kind == "won":
         return "**%s** won **%s** at auction from **%s** for **%s** %s" % (
             _md(l.get("buyer", "?")), item, _md(l.get("seller", "?")), price, unit)
+    if kind == "bid":
+        return "**%s** bid **%s** %s on **%s** at **%s**'s auction" % (
+            _md(l.get("buyer", "?")), price, unit, item, _md(l.get("seller", "?")))
     if kind == "auction":
         buyout = int(l.get("buyout") or 0)
         now = " or **%s** %s to buy it now" % ("{:,}".format(buyout), unit) if buyout > 0 else ""

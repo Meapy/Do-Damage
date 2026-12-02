@@ -18,8 +18,8 @@ What it does:
   current version, or DISCORD_POSTED_UP_TO when that's set. Test publishes (--publish-to, the isolated stacks) write elsewhere and never
   reach that file, and without BSK_RELEASES it posts nothing.
 - A message in #server-status that it keeps up to date (players, 24-hour peak, uptime).
-- #marketplace: every new Marketplace listing (who, what, for how much), as the game's chat says
-  it too. Every 30 seconds it asks the account server for the listings after the last it posted
+- #marketplace: every new Marketplace listing (who, what, for how much), sale, auction bid and
+  win, as the game's chat says it too. Every 30 seconds it asks the account server for the listings after the last it posted
   (DiscordController, discord/market; the world servers keep the last 100 in Redis, market.feed).
   On its first start it only notes the newest, so old listings aren't posted. The channel is
   DISCORD_MARKET_CHANNEL, or else the server's channel named marketplace (setup_server.py makes it).
@@ -161,7 +161,8 @@ def dry_run(cfg, version):
                {"id": 3, "kind": "sold", "item": "Doom Bow", "price": 25000, "seller": "Tester", "buyer": "Some_one", "time": 1763164900},
                {"id": 4, "kind": "auction", "item": "Staff of the Cosmic Whole", "price": 5000, "buyout": 40000, "seller": "Tester", "hours": 72, "time": 1763164910},
                {"id": 5, "kind": "wanted", "item": "Potion of Life", "price": 800, "qty": 5, "buyer": "Some_one", "hours": 24, "time": 1763164920},
-               {"id": 6, "kind": "won", "item": "Staff of the Cosmic Whole", "price": 12000, "seller": "Tester", "buyer": "Some_one", "currency": "gold", "time": 1763165000}]
+               {"id": 6, "kind": "bid", "item": "Staff of the Cosmic Whole", "price": 6000, "seller": "Tester", "buyer": "Some_one", "time": 1763164950},
+               {"id": 7, "kind": "won", "item": "Staff of the Cosmic Whole", "price": 12000, "seller": "Tester", "buyer": "Some_one", "currency": "gold", "time": 1763165000}]
     for msg in dodmg.market_messages(made_up[:1]) + dodmg.market_messages(made_up):
         print(json.dumps(msg, indent=1, ensure_ascii=False))
     print("=== /link (no code) ===")

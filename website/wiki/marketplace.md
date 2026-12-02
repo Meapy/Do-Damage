@@ -71,7 +71,9 @@ least you can bid, each bid at least **{{v:market_bid_step}}%** above the last. 
 if someone outbids you, it comes back to you at once and you're told. When the auction ends,
 **the highest bid wins**: the item goes to the winner's box and the seller is paid. A bid in an
 auction's last {{v:market_snipe_minutes}} minutes pushes its end out to
-{{v:market_snipe_minutes}} minutes away, so everyone can answer it.
+{{v:market_snipe_minutes}} minutes away, so everyone can answer it. Every bid is announced: a
+**Marketplace** line in chat and the Discord server's **#marketplace** channel say who bid how
+much on what.
 
 Some auctions have a **buy-now price**: **Buy now** takes the item at that price straight away,
 and gives the bidders their bids back. A bid stands until it's beaten: you can't take it back, and

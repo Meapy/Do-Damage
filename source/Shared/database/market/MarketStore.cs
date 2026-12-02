@@ -741,7 +741,8 @@ return all
         // "gold" for a listing in gold; none for fame
         [JsonProperty("currency", NullValueHandling = NullValueHandling.Ignore)] public string Currency;
         // Since 2.6.12, Kind "auction": a listing up for auction from Price, with a buy-now price
-        // (or none); "wanted": a buy order, Buyer asking for Qty at Price each.
+        // (or none); "wanted": a buy order, Buyer asking for Qty at Price each. Since 2.7.1, "bid":
+        // Buyer bid Price on Seller's auction (a fresh Id, like a sale).
         [JsonProperty("buyout", NullValueHandling = NullValueHandling.Ignore)] public int? Buyout;
         [JsonProperty("qty", NullValueHandling = NullValueHandling.Ignore)] public int? Qty;
     }
