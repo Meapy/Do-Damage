@@ -1016,8 +1016,8 @@ def server_events():
 
 
 def market_rules():
-    """The Marketplace's taxes (fame, gold), listing limit and how long a listing lasts
-    (Marketplace.cs)."""
+    """The Marketplace's taxes (fame, gold), listing limit, how long a listing lasts, and the
+    offers', bids' and buy orders' limits (Marketplace.cs)."""
     src = _read(os.path.join(SRC, "WorldServer", "core", "market", "Marketplace.cs"))
 
     def const(name):
@@ -1026,7 +1026,9 @@ def market_rules():
     return {"tax": const("TaxPercent"), "gold_tax": const("GoldTaxPercent"), "limit": const("MaxListings"), "max_price": const("MaxPrice"),
             "default_days": const("DefaultHours") // 24, "max_days": const("MaxHours") // 24,
             "slot_step": const("SlotPriceStep"), "max_extra": const("MaxExtraSlots"),
-            "max_slots": const("MaxListings") + const("MaxExtraSlots")}
+            "max_slots": const("MaxListings") + const("MaxExtraSlots"),
+            "max_offers": const("MaxOffers"), "max_orders": const("MaxOrders"), "max_order_qty": const("MaxOrderQty"),
+            "bid_step": const("BidStepPercent"), "snipe_minutes": const("SnipeSeconds") // 60}
 
 
 def gear_rules():

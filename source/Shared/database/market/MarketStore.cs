@@ -31,7 +31,7 @@ namespace Shared.database.market
     // condition that this world server still holds the account's lock: the item is never both
     // listed and saved in the character. An item delivered into the inventory is written the same
     // way; with no room, it goes to the box instead, keeping its data (imprints, stack counts).
-    public sealed class MarketStore
+    public sealed partial class MarketStore
     {
         public const string MarketKey = "market";
         public const string VersionKey = "market.version";
@@ -67,14 +67,26 @@ namespace Shared.database.market
             ItemChanged = -10,  // the listing holds another item than the one expected
             SlotsChanged = -11, // the account has another number of bought slots than expected
             NoMoreSlots = -12,  // every slot there is has been bought
+            TooLow = -13,       // an offer or bid below what it must be (the answer says what)
+            TooHigh = -14,      // an offer at the price or more: buy it instead
+            TooManyOffers = -15,
+            NotForSale = -16,   // an auction without a buy-now price, or an offer to accept on one
+            HasBids = -17,      // an auction someone has bid on can't be taken back
+            CantWithdraw = -18, // a bid on an auction stands until someone outbids it
+            NoOffers = -19,     // the seller takes no offers on this listing
         }
 
-        // Shared by the scripts: a history line for an account, kept to the last 50.
+        // Shared by the scripts: a history line for an account, kept to the last 50; news for it;
+        // the box; delivering into the inventory; a sale settled; offers given back; a sale's
+        // price recorded (MarketStore.Deals.cs has the keys).
         private const string Lib = @"
 local function hist(acc, entry)
   local k = 'market.history.' .. acc
   redis.call('LPUSH', k, entry)
   redis.call('LTRIM', k, 0, 49)
+end
+local function news(acc, e)
+  redis.call('RPUSH', 'market.news.' .. acc, e)
 end
 local function entry(kind, o, price, net, other, now)
   return cjson.encode({kind = kind, itemType = o.itemType, itemData = o.itemData, price = price, net = net, other = other, time = now, currency = o.currency})
@@ -94,6 +106,121 @@ local function tidy(setKey, marketKey)
   for _, id in ipairs(redis.call('SMEMBERS', setKey)) do
     if redis.call('HEXISTS', marketKey, id) == 0 then redis.call('SREM', setKey, id) end
   end
+end
+-- 0 gold, 1 fame (every listing from before gold)
+local function cur(o)
+  if o.currency == 0 then return 0 end
+  return 1
+end
+-- A sale's price (or, expired, the asking price of a listing that ended unsold) among the item's
+-- last 20, and the average of the sales in each currency, with how many, the last price and when
+-- (market.prices: <type>:<currency> -> avg|count|last|time; none for a currency none of the 20
+-- sold in).
+local function record(itemType, price, c, now, expired)
+  local k = 'market.sales.' .. itemType
+  local e = {p = price, c = c, t = now}
+  if expired then e.x = 1 end
+  redis.call('LPUSH', k, cjson.encode(e))
+  redis.call('LTRIM', k, 0, 19)
+  local sum, n, last, at = {[0] = 0, [1] = 0}, {[0] = 0, [1] = 0}, {}, {}
+  for _, s in ipairs(redis.call('LRANGE', k, 0, -1)) do
+    local e = cjson.decode(s)
+    local x = 1
+    if e.c == 0 then x = 0 end
+    if e.x ~= 1 then
+      sum[x] = sum[x] + e.p
+      n[x] = n[x] + 1
+      if not last[x] then last[x] = e.p; at[x] = e.t end
+    end
+  end
+  for x = 0, 1 do
+    local f = itemType .. ':' .. x
+    if n[x] > 0 then
+      redis.call('HSET', 'market.prices', f, string.format('%d|%d|%d|%d', math.floor(sum[x] / n[x] + 0.5), n[x], last[x], at[x]))
+    else
+      redis.call('HDEL', 'market.prices', f)
+    end
+  end
+end
+-- Every offer on a listing given back to its bidder (but `quiet`, told nothing), with a history
+-- line and news of `why`; the bidders go into `touched`, to be told their fame or gold changed.
+local function refund_offers(listingId, why, now, touched, quiet)
+  local setKey = 'market.offers.' .. listingId
+  for _, oid in ipairs(redis.call('SMEMBERS', setKey)) do
+    local j = redis.call('HGET', 'market.offer', oid)
+    if j then
+      local f = cjson.decode(j)
+      if f.currency == 0 then
+        redis.call('HINCRBY', 'account.' .. f.bidderId, 'credits', f.amount)
+      else
+        redis.call('HINCRBY', 'account.' .. f.bidderId, 'fame', f.amount)
+      end
+      redis.call('HDEL', 'market.offer', oid)
+      redis.call('SREM', 'market.bidder.' .. f.bidderId, oid)
+      if tostring(f.bidderId) ~= quiet then
+        local e = cjson.encode({kind = why, itemType = f.itemType, price = f.amount, net = 0, other = f.sellerName or '', time = now, currency = f.currency})
+        hist(f.bidderId, e)
+        news(f.bidderId, e)
+      end
+      table.insert(touched, f.bidderId)
+    end
+  end
+  redis.call('DEL', setKey)
+end
+-- A sale of listing `o` at `price` to buyerId, whose fame or gold is already taken: the tax, the
+-- seller's share (counted in their totals), the day's analytics, the item (into the buyer's box
+-- unless delivered), both histories (news for whom isn't there to see it) and the price record.
+local function settle(o, buyerId, buyerName, price, now, day, ttl, taxFame, taxGold, boxId, delivered, tellBuyer, tellSeller)
+  local gold = o.currency == 0
+  local field, total, taxPercent = 'fame', 'totalFame', tonumber(taxFame)
+  if gold then field, total, taxPercent = 'credits', 'totalCredits', tonumber(taxGold) end
+  local tax = math.floor(price * taxPercent / 100)
+  local net = price - tax
+  local c = gold and 'gold' or 'fame'
+  if tax > 0 then redis.call('HINCRBY', 'market.tax', c, tax) end
+  local spent, earned = c .. '.spent.marketplace', c .. '.earned.marketplace'
+  local g, b = 'admin.economy.' .. day, 'admin.economy.' .. buyerId .. '.' .. day
+  redis.call('HINCRBY', g, spent, price)
+  redis.call('HINCRBY', b, spent, price)
+  redis.call('EXPIRE', g, ttl)
+  redis.call('EXPIRE', b, ttl)
+  if gold then
+    local f = 'item:' .. tostring(o.itemType)
+    for _, k in ipairs({'admin.economy.items.' .. day, 'admin.economy.items.' .. buyerId .. '.' .. day}) do
+      redis.call('HINCRBY', k, f .. ':gold', price)
+      redis.call('HINCRBY', k, f .. ':count', 1)
+      redis.call('EXPIRE', k, ttl)
+    end
+  end
+  if net > 0 then
+    local s = 'account.' .. o.sellerId
+    redis.call('HINCRBY', s, field, net)
+    redis.call('HINCRBY', s, total, net)
+    local sk = 'admin.economy.' .. o.sellerId .. '.' .. day
+    redis.call('HINCRBY', g, earned, net)
+    redis.call('HINCRBY', sk, earned, net)
+    redis.call('EXPIRE', sk, ttl)
+  end
+  if not delivered then box(buyerId, o, 'bought', boxId, now) end
+  local bought = entry('bought', o, price, 0, o.sellerName, now)
+  hist(buyerId, bought)
+  if tellBuyer then news(buyerId, bought) end
+  local sold = entry('sold', o, price, net, buyerName, now)
+  hist(o.sellerId, sold)
+  if tellSeller then news(o.sellerId, sold) end
+  record(o.itemType, price, cur(o), now, false)
+  return net
+end
+-- what this bidder has offered on the listing (0 for nothing): it counts towards a new offer
+local function offered(listingId, bidderId)
+  for _, oid in ipairs(redis.call('SMEMBERS', 'market.offers.' .. listingId)) do
+    local j = redis.call('HGET', 'market.offer', oid)
+    if j then
+      local f = cjson.decode(j)
+      if tostring(f.bidderId) == bidderId then return f.amount, f end
+    end
+  end
+  return 0, nil
 end
 ";
 
@@ -132,93 +259,92 @@ hist(@sellerId, entry('listed', o, o.price, 0, '', tonumber(@now)))
 return 1
 ");
 
+        // Buys a listing at its price (an auction at its buy-now price): every offer on it goes back.
         private static readonly LuaScript BuyScript = LuaScript.Prepare(Lib + @"
 local json = redis.call('HGET', @marketKey, @id)
 if not json then return {-1} end
 local o = cjson.decode(json)
 if tostring(o.sellerId) == @buyerId then return {-2} end
 if o.itemType ~= tonumber(@itemType) then return {-10} end
-if tonumber(@price) > 0 and o.price ~= tonumber(@price) then return {-3, o.price} end
+local price = o.price
+if o.auction then
+  price = o.buyout or 0
+  if price <= 0 then return {-16} end
+end
+if tonumber(@price) > 0 and price ~= tonumber(@price) then return {-3, price} end
 local now = tonumber(@now)
 if o.timeLeft <= now then return {-4} end
 -- priced in gold (currency 0) or fame (1, and every listing from before gold)
-local gold = o.currency == 0
-local field, total, taxPercent = 'fame', 'totalFame', tonumber(@tax)
-if gold then field, total, taxPercent = 'credits', 'totalCredits', tonumber(@goldTax) end
+local field = 'fame'
+if o.currency == 0 then field = 'credits' end
 local have = tonumber(redis.call('HGET', @buyerAcc, field) or '0') or 0
-if have < o.price then return {-5, have} end
+local mine = offered(@id, @buyerId)
+if have + mine < price then return {-5, have} end
 redis.call('HDEL', @marketKey, @id)
 redis.call('SREM', 'market.seller.' .. o.sellerId, @id)
 redis.call('INCR', @versionKey)
-local left = redis.call('HINCRBY', @buyerAcc, field, -o.price)
-local tax = math.floor(o.price * taxPercent / 100)
-local net = o.price - tax
-if tax > 0 then
-  redis.call('HINCRBY', 'market.tax', gold and 'gold' or 'fame', tax)
-end
-local analyticsCurrency = gold and 'gold' or 'fame'
-local spentField = analyticsCurrency .. '.spent.marketplace'
-local earnedField = analyticsCurrency .. '.earned.marketplace'
-redis.call('HINCRBY', @analyticsGlobalKey, spentField, o.price)
-redis.call('HINCRBY', @buyerAnalyticsKey, spentField, o.price)
-redis.call('EXPIRE', @analyticsGlobalKey, @analyticsTtl)
-redis.call('EXPIRE', @buyerAnalyticsKey, @analyticsTtl)
-if gold then
-  local itemField = 'item:' .. tostring(o.itemType)
-  redis.call('HINCRBY', @goldItemsGlobalKey, itemField .. ':gold', o.price)
-  redis.call('HINCRBY', @goldItemsGlobalKey, itemField .. ':count', 1)
-  redis.call('HINCRBY', @buyerGoldItemsKey, itemField .. ':gold', o.price)
-  redis.call('HINCRBY', @buyerGoldItemsKey, itemField .. ':count', 1)
-  redis.call('EXPIRE', @goldItemsGlobalKey, @analyticsTtl)
-  redis.call('EXPIRE', @buyerGoldItemsKey, @analyticsTtl)
-end
-if net > 0 then
-  redis.call('HINCRBY', 'account.' .. o.sellerId, field, net)
-  redis.call('HINCRBY', 'account.' .. o.sellerId, total, net)
-  local sellerAnalyticsKey = 'admin.economy.' .. o.sellerId .. '.' .. @analyticsDay
-  redis.call('HINCRBY', @analyticsGlobalKey, earnedField, net)
-  redis.call('HINCRBY', sellerAnalyticsKey, earnedField, net)
-  redis.call('EXPIRE', sellerAnalyticsKey, @analyticsTtl)
-end
+local touched = {}
+refund_offers(@id, 'offer_back', now, touched, @buyerId)
+local left = redis.call('HINCRBY', @buyerAcc, field, -price)
 local inInventory = 0
-if deliver(@lockKey, @token, @charKey, @items, @datas) then inInventory = 1 else box(@buyerId, o, 'bought', tonumber(@boxId), now) end
-hist(@buyerId, entry('bought', o, o.price, 0, o.sellerName, now))
-local sold = entry('sold', o, o.price, net, @buyerName, now)
-hist(o.sellerId, sold)
-redis.call('RPUSH', 'market.news.' .. o.sellerId, sold)
-return {1, left, inInventory, net, o.sellerId}
+if deliver(@lockKey, @token, @charKey, @items, @datas) then inInventory = 1 end
+local net = settle(o, @buyerId, @buyerName, price, now, @day, @ttl, @tax, @goldTax, tonumber(@boxId), inInventory == 1, false, true)
+return {1, left, inInventory, net, o.sellerId, price, unpack(touched)}
 ");
 
+        // Takes a listing back (not an auction someone has bid on): every offer on it goes back.
         private static readonly LuaScript CancelScript = LuaScript.Prepare(Lib + @"
 local json = redis.call('HGET', @marketKey, @id)
 if not json then return {-1} end
 local o = cjson.decode(json)
 if tostring(o.sellerId) ~= @sellerId then return {-6} end
+if o.auction and (o.topBidderId or 0) > 0 then return {-17} end
 local now = tonumber(@now)
 redis.call('HDEL', @marketKey, @id)
 redis.call('SREM', 'market.seller.' .. o.sellerId, @id)
 redis.call('INCR', @versionKey)
+local touched = {}
+refund_offers(@id, 'offer_back', now, touched, '')
 local inInventory = 0
 if deliver(@lockKey, @token, @charKey, @items, @datas) then inInventory = 1 else box(@sellerId, o, 'cancelled', tonumber(@boxId), now) end
 hist(@sellerId, entry('cancelled', o, o.price, 0, '', now))
-return {1, inInventory}
+return {1, inInventory, unpack(touched)}
 ");
 
-        // Only once the listing's time is up: a sweeper on any world server may call it.
+        // Only once the listing's time is up: a sweeper on any world server may call it. An
+        // auction with a bid goes to its highest bidder (2); anything else back to the seller's
+        // box (1), its offers given back. force (/forcecleanmarket): back to the seller, always.
         private static readonly LuaScript ExpireScript = LuaScript.Prepare(Lib + @"
 local json = redis.call('HGET', @marketKey, @id)
-if not json then return -1 end
+if not json then return {-1} end
 local o = cjson.decode(json)
 local now = tonumber(@now)
-if tonumber(@force) == 0 and o.timeLeft > now then return -4 end
+if tonumber(@force) == 0 and o.timeLeft > now then return {-4} end
 redis.call('HDEL', @marketKey, @id)
 redis.call('SREM', 'market.seller.' .. o.sellerId, @id)
 redis.call('INCR', @versionKey)
+local touched = {}
+local winner = o.topBidderId or 0
+if o.auction and winner > 0 and tonumber(@force) == 0 then
+  -- the winning bid was taken when it was made: it pays now
+  local _, f = offered(@id, tostring(winner))
+  if f then
+    redis.call('HDEL', 'market.offer', tostring(f.id))
+    redis.call('SREM', 'market.bidder.' .. winner, tostring(f.id))
+    redis.call('SREM', 'market.offers.' .. @id, tostring(f.id))
+    refund_offers(@id, 'offer_back', now, touched, '')
+    settle(o, winner, o.topBidder or '', f.amount, now, @day, @ttl, @tax, @goldTax, tonumber(@boxId), false, true, true)
+    return {2, winner, f.amount, unpack(touched)}
+  end
+end
+refund_offers(@id, 'offer_back', now, touched, '')
+-- unsold at its price (an auction at its starting bid): a hint for whoever sells one next
+if tonumber(@force) == 0 then record(o.itemType, o.price, cur(o), now, true) end
 box(o.sellerId, o, 'expired', tonumber(@boxId), now)
 local e = entry('expired', o, o.price, 0, '', now)
 hist(o.sellerId, e)
-redis.call('RPUSH', 'market.news.' .. o.sellerId, e)
-return 1
+news(o.sellerId, e)
+return {1, 0, 0, unpack(touched)}
 ");
 
         // An item out of the box into the inventory: exactly one entry, once.
@@ -375,27 +501,28 @@ return all
             public bool InInventory;    // delivered into the inventory, else into the box
             public int Net;             // what the seller got
             public int SellerId;
-            public int Price;           // PriceChanged: the listing's price
+            public int Price;           // what it cost; PriceChanged: the listing's price now
+            public int[] Touched = Array.Empty<int>(); // bidders whose offers came back
         }
 
+        // The day's analytics keys' date and how long they're kept.
+        private static (string Day, int Ttl) Analytics() =>
+            (DateTime.UtcNow.ToString("yyyyMMdd"), (int)AdminAnalytics.Retention.TotalSeconds);
+
+        private static int[] Rest(RedisResult[] r, int from) => r.Skip(from).Select(v => (int)v).ToArray();
+
         // Buys a listing: the fame (or gold, the seller paid less goldTaxPercent) moves, the
-        // listing goes, and the item lands in the buyer's inventory (items/datas: the inventory
-        // with it, or null when there's no room) or box.
+        // listing goes with any offers on it, and the item lands in the buyer's inventory
+        // (items/datas: the inventory with it, or null when there's no room) or box.
         public BuyResult Buy(Owner buyer, string buyerName, int id, ushort itemType, int expectedPrice, int taxPercent, int goldTaxPercent,
             ushort[] items, ItemData[] datas, int now)
         {
             var (bytes, json) = items != null ? CharacterFields(items, datas) : (Array.Empty<byte>(), "");
-            var analyticsDate = DateTime.UtcNow;
+            var (day, ttl) = Analytics();
             var r = (RedisResult[])_db.ScriptEvaluate(BuyScript, new
             {
                 marketKey = (RedisKey)MarketKey,
                 buyerAcc = (RedisKey)buyer.AccountKey,
-                analyticsGlobalKey = (RedisKey)AdminAnalytics.EconomyKey(analyticsDate),
-                buyerAnalyticsKey = (RedisKey)AdminAnalytics.AccountEconomyKey(buyer.AccountId, analyticsDate),
-                goldItemsGlobalKey = (RedisKey)AdminAnalytics.GoldItemSpendKey(analyticsDate),
-                buyerGoldItemsKey = (RedisKey)AdminAnalytics.AccountGoldItemSpendKey(buyer.AccountId, analyticsDate),
-                analyticsDay = analyticsDate.ToUniversalTime().ToString("yyyyMMdd"),
-                analyticsTtl = (int)AdminAnalytics.Retention.TotalSeconds,
                 versionKey = (RedisKey)VersionKey,
                 lockKey = (RedisKey)$"lock:{buyer.AccountId}",
                 charKey = (RedisKey)buyer.CharKey,
@@ -407,6 +534,8 @@ return all
                 now,
                 tax = taxPercent,
                 goldTax = goldTaxPercent,
+                day,
+                ttl,
                 boxId = NextId(),
                 token = buyer.LockToken,
                 items = bytes,
@@ -419,6 +548,8 @@ return all
                 result.InInventory = (int)r[2] == 1;
                 result.Net = (int)r[3];
                 result.SellerId = (int)r[4];
+                result.Price = (int)r[5];
+                result.Touched = Rest(r, 6);
             }
             else if (result.Result == Result.PriceChanged)
                 result.Price = (int)r[1];
@@ -426,7 +557,8 @@ return all
         }
 
         // Takes a listing back: into the inventory (items/datas with it) or, with no room, the box.
-        public (Result Result, bool InInventory) Cancel(Owner seller, int id, ushort[] items, ItemData[] datas, int now)
+        // Touched: the bidders whose offers came back.
+        public (Result Result, bool InInventory, int[] Touched) Cancel(Owner seller, int id, ushort[] items, ItemData[] datas, int now)
         {
             var (bytes, json) = items != null ? CharacterFields(items, datas) : (Array.Empty<byte>(), "");
             var r = (RedisResult[])_db.ScriptEvaluate(CancelScript, new
@@ -444,20 +576,40 @@ return all
                 datas = json
             });
             var result = (Result)(int)r[0];
-            return (result, result == Result.Ok && (int)r[1] == 1);
+            return result == Result.Ok ? (result, (int)r[1] == 1, Rest(r, 2)) : (result, false, Array.Empty<int>());
+        }
+
+        public sealed class ExpireResult
+        {
+            public Result Result;
+            public int WinnerId;    // an auction won: who won it, and for how much
+            public int Price;
+            public int[] Touched = Array.Empty<int>();
         }
 
         // Ends a listing whose time is up (or any, with force: the admin's /forcecleanmarket), its
-        // item to the seller's box.
-        public Result Expire(int id, int now, bool force = false) => (Result)(int)_db.ScriptEvaluate(ExpireScript, new
+        // item to the seller's box, or an auction's to its highest bidder.
+        public ExpireResult Expire(int id, int now, bool force = false, int taxPercent = 5, int goldTaxPercent = 10)
         {
-            marketKey = (RedisKey)MarketKey,
-            versionKey = (RedisKey)VersionKey,
-            id,
-            now,
-            force = force ? 1 : 0,
-            boxId = NextId()
-        });
+            var (day, ttl) = Analytics();
+            var r = (RedisResult[])_db.ScriptEvaluate(ExpireScript, new
+            {
+                marketKey = (RedisKey)MarketKey,
+                versionKey = (RedisKey)VersionKey,
+                id,
+                now,
+                force = force ? 1 : 0,
+                boxId = NextId(),
+                tax = taxPercent,
+                goldTax = goldTaxPercent,
+                day,
+                ttl
+            });
+            var code = (int)r[0];
+            if (code < 0)
+                return new ExpireResult { Result = (Result)code };
+            return new ExpireResult { Result = Result.Ok, WinnerId = code == 2 ? (int)r[1] : 0, Price = (int)r[2], Touched = Rest(r, 3) };
+        }
 
         // The items waiting in the account's box, oldest first, with their raw entries (to collect).
         public List<(MarketBoxItem Item, string Raw)> Box(int accountId) =>
@@ -582,17 +734,23 @@ return all
         [JsonProperty("seller")] public string Seller;
         [JsonProperty("hours")] public int Hours;
         [JsonProperty("time")] public int Time;
-        // "sold" for a purchase (Seller then being who sold it, Buyer who bought it); empty for a new
-        // listing. A sale's Id is a fresh one, so the feed stays in order for the bot.
+        // "sold" for a purchase (Seller then being who sold it, Buyer who bought it), "won" for an
+        // auction won by Buyer; empty for a new listing. A sale's Id is a fresh one, so the feed stays in order for the bot.
         [JsonProperty("kind", NullValueHandling = NullValueHandling.Ignore)] public string Kind;
         [JsonProperty("buyer", NullValueHandling = NullValueHandling.Ignore)] public string Buyer;
         // "gold" for a listing in gold; none for fame
         [JsonProperty("currency", NullValueHandling = NullValueHandling.Ignore)] public string Currency;
+        // Since 2.6.12, Kind "auction": a listing up for auction from Price, with a buy-now price
+        // (or none); "wanted": a buy order, Buyer asking for Qty at Price each.
+        [JsonProperty("buyout", NullValueHandling = NullValueHandling.Ignore)] public int? Buyout;
+        [JsonProperty("qty", NullValueHandling = NullValueHandling.Ignore)] public int? Qty;
     }
 
     public sealed class MarketHistoryEntry
     {
-        // listed, sold, bought, cancelled or expired
+        // listed, sold, bought, cancelled or expired; since 2.6.12 also offered and bid (ours),
+        // outbid, declined, offer_back (the listing went), withdrawn, ordered (net: how many) and
+        // order_ended (net: how many unfilled); news only: offer_in and bid_in (on our listing)
         [JsonProperty("kind")] public string Kind;
         [JsonProperty("itemType")] public ushort ItemType;
         [JsonProperty("itemData")] public string ItemData;

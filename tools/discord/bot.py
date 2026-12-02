@@ -158,7 +158,10 @@ def dry_run(cfg, version):
     print("=== #marketplace (made-up listings) ===")
     made_up = [{"id": 1, "item": "Doom Bow", "price": 25000, "seller": "Tester", "hours": 72, "time": 1763164800},
                {"id": 2, "item": "Potion of Life", "price": 900, "seller": "Some_one", "hours": 24, "time": 1763164830},
-               {"id": 3, "kind": "sold", "item": "Doom Bow", "price": 25000, "seller": "Tester", "buyer": "Some_one", "time": 1763164900}]
+               {"id": 3, "kind": "sold", "item": "Doom Bow", "price": 25000, "seller": "Tester", "buyer": "Some_one", "time": 1763164900},
+               {"id": 4, "kind": "auction", "item": "Staff of the Cosmic Whole", "price": 5000, "buyout": 40000, "seller": "Tester", "hours": 72, "time": 1763164910},
+               {"id": 5, "kind": "wanted", "item": "Potion of Life", "price": 800, "qty": 5, "buyer": "Some_one", "hours": 24, "time": 1763164920},
+               {"id": 6, "kind": "won", "item": "Staff of the Cosmic Whole", "price": 12000, "seller": "Tester", "buyer": "Some_one", "currency": "gold", "time": 1763165000}]
     for msg in dodmg.market_messages(made_up[:1]) + dodmg.market_messages(made_up):
         print(json.dumps(msg, indent=1, ensure_ascii=False))
     print("=== /link (no code) ===")

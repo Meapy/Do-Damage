@@ -20,7 +20,7 @@ namespace WorldServer.core.net.handlers.market
                 return;
             var me = client.Account.AccountId;
             var offers = client.GameServer.Marketplace.Listings().Listings
-                .Where(l => l.ItemType == itemType && l.SellerId != me)
+                .Where(l => l.ItemType == itemType && l.SellerId != me && !l.Auction)
                 .Select(MarketData.From).ToArray();
             client.SendPacket(new MarketSearchResult
             {

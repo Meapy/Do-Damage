@@ -25,6 +25,8 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Marketplace
 - **See how much tax the Marketplace has removed:** the Browse tab shows the total fame and gold taken in sales tax since tracking began.
+- **Offers, auctions and buy orders:** offer less than the asking price and let the seller accept or turn it down (sellers can choose not to take offers), put an item up for auction where the highest bid wins when it ends (with an optional buy-now price), or post a buy order on the new Wanted tab for what you want and let sellers come to you. Offers and bids are held until answered and come back if they don't win.
+- **Know what to charge:** the Sell tab's price check shows what an item last sold for, which listings didn't sell, its average price and the cheapest on sale now, with one click to use the average or undercut. Browse shows each item's average too, and #marketplace on Discord announces auctions, buy orders and auction wins.
 
 ### Game
 - **Admins can open the staff dashboard from the client:** only admin accounts see the button, and the dashboard still asks them to sign in.

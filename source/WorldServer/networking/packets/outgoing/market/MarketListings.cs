@@ -32,6 +32,15 @@ namespace WorldServer.networking.packets.outgoing.market
         public bool KnowsTaxTotals;
         public long FameTaxRemoved;
         public long GoldTaxRemoved;
+        // For a 2.6.12 client (MarketBrowse said so), after the tax totals: the limits, then with
+        // the listings (when they changed) each one's auction (bool, buy-now price, top bid, top
+        // bidder, bids) and whether it takes offers, the buy orders and the items' average prices; and each time our offers
+        // and the offers on our listings.
+        public bool KnowsDeals;
+        public MarketOrder[] Orders;
+        public MarketPrice[] Prices;
+        public MarketOffer[] MyOffers;
+        public MarketOffer[] OffersToMe;
 
         public override void Write(NetworkWriter wtr)
         {
@@ -82,10 +91,77 @@ namespace WorldServer.networking.packets.outgoing.market
             wtr.Write((short)History.Length);
             foreach (var h in History)
                 wtr.Write(Currency(h.Currency));
-            if (KnowsTaxTotals)
+            if (!KnowsTaxTotals)
+                return;
+            wtr.Write(FameTaxRemoved);
+            wtr.Write(GoldTaxRemoved);
+            if (!KnowsDeals)
+                return;
+            wtr.Write((byte)WorldServer.core.market.Marketplace.MaxOffers);
+            wtr.Write((byte)WorldServer.core.market.Marketplace.MaxOrders);
+            wtr.Write((byte)WorldServer.core.market.Marketplace.MaxOrderQty);
+            wtr.Write((byte)WorldServer.core.market.Marketplace.BidStepPercent);
+            if (Unchanged)
             {
-                wtr.Write(FameTaxRemoved);
-                wtr.Write(GoldTaxRemoved);
+                wtr.Write((short)0);
+                wtr.Write((short)0);
+                wtr.Write((short)0);
+            }
+            else
+            {
+                wtr.Write((short)Listings.Length);
+                foreach (var l in Listings)
+                {
+                    wtr.Write(l.Auction);
+                    wtr.Write(l.Buyout);
+                    wtr.Write(l.TopBid);
+                    wtr.WriteUTF16(l.TopBidder ?? "");
+                    wtr.Write((short)l.Bids);
+                    wtr.Write(!l.Auction && !l.NoOffers);
+                }
+                var orders = Orders ?? System.Array.Empty<MarketOrder>();
+                wtr.Write((short)orders.Length);
+                foreach (var o in orders)
+                {
+                    wtr.Write(o.Id);
+                    wtr.Write(o.ItemType);
+                    wtr.Write(o.Price);
+                    wtr.Write((byte)o.Currency);
+                    wtr.Write((short)o.Qty);
+                    wtr.Write((short)o.Filled);
+                    wtr.WriteUTF16(o.BuyerName ?? "");
+                    wtr.Write(o.EndTime);
+                }
+                var prices = Prices ?? System.Array.Empty<MarketPrice>();
+                wtr.Write((short)prices.Length);
+                foreach (var p in prices)
+                {
+                    wtr.Write(p.ItemType);
+                    wtr.Write(p.Currency);
+                    wtr.Write(p.Average);
+                    wtr.Write((byte)System.Math.Min(p.Count, 255));
+                    wtr.Write(p.Last);
+                    wtr.Write(p.LastTime);
+                }
+            }
+            var mine = MyOffers ?? System.Array.Empty<MarketOffer>();
+            wtr.Write((short)mine.Length);
+            foreach (var o in mine)
+            {
+                wtr.Write(o.Id);
+                wtr.Write(o.ListingId);
+                wtr.Write(o.Amount);
+                wtr.Write(o.Time);
+            }
+            var tome = OffersToMe ?? System.Array.Empty<MarketOffer>();
+            wtr.Write((short)tome.Length);
+            foreach (var o in tome)
+            {
+                wtr.Write(o.Id);
+                wtr.Write(o.ListingId);
+                wtr.WriteUTF16(o.BidderName ?? "");
+                wtr.Write(o.Amount);
+                wtr.Write(o.Time);
             }
         }
 
@@ -106,8 +182,40 @@ namespace WorldServer.networking.packets.outgoing.market
         // 1 bought, 2 taken back, 3 ended
         private static byte Why(string why) => why switch { "bought" => 1, "cancelled" => 2, "expired" => 3, _ => 0 };
 
-        // 1 listed, 2 sold, 3 bought, 4 taken back, 5 ended
-        private static byte Kind(string kind) => kind switch { "listed" => 1, "sold" => 2, "bought" => 3, "cancelled" => 4, "expired" => 5, _ => 0 };
+        // 1 listed, 2 sold, 3 bought, 4 taken back, 5 ended; 2.6.12: 6 offered, 7 bid, 8 outbid,
+        // 9 declined, 10 an offer back (the listing went), 11 withdrawn, 12 buy order posted (net:
+        // how many), 13 buy order ended (net: how many unfilled)
+        public static byte Kind(string kind) => kind switch
+        {
+            "listed" => 1, "sold" => 2, "bought" => 3, "cancelled" => 4, "expired" => 5,
+            "offered" => 6, "bid" => 7, "outbid" => 8, "declined" => 9, "offer_back" => 10, "withdrawn" => 11,
+            "ordered" => 12, "order_ended" => 13,
+            _ => 0
+        };
+    }
+
+    // An item's last sales, newest first (MARKET_PRICES, after MARKET_DEAL 8): its type, then each
+    // sale's price, currency (0 gold, 1 fame), time, and whether it was a listing that ended
+    // unsold instead (1, at its asking price).
+    public class MarketPrices : OutgoingMessage
+    {
+        public override MessageId MessageId => MessageId.MARKET_PRICES;
+
+        public ushort ItemType;
+        public MarketSale[] Sales;
+
+        public override void Write(NetworkWriter wtr)
+        {
+            wtr.Write(ItemType);
+            wtr.Write((short)Sales.Length);
+            foreach (var s in Sales)
+            {
+                wtr.Write(s.Price);
+                wtr.Write((byte)s.Currency);
+                wtr.Write(s.Time);
+                wtr.Write((byte)s.Expired);
+            }
+        }
     }
 
     // How a Marketplace action went (MARKET_RESULT): what to tell the player, and their fame now,

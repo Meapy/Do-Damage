@@ -392,8 +392,8 @@ namespace Tests
                 {
                     new Thread(() => { start.Wait(); if (_store.Buy(buyer, "B", l.Id, Sword, 100, 5, 10, Inv(Sword), new ItemData[28], end - 1).Result == MarketStore.Result.Ok) lock (outcomes) outcomes.Add("bought"); }),
                     new Thread(() => { start.Wait(); if (_store.Cancel(seller, l.Id, Inv(Sword), new ItemData[28], end).Result == MarketStore.Result.Ok) lock (outcomes) outcomes.Add("cancelled"); }),
-                    new Thread(() => { start.Wait(); if (_store.Expire(l.Id, end) == MarketStore.Result.Ok) lock (outcomes) outcomes.Add("expired"); }),
-                    new Thread(() => { start.Wait(); if (_store.Expire(l.Id, end) == MarketStore.Result.Ok) lock (outcomes) outcomes.Add("expired"); }),
+                    new Thread(() => { start.Wait(); if (_store.Expire(l.Id, end).Result == MarketStore.Result.Ok) lock (outcomes) outcomes.Add("expired"); }),
+                    new Thread(() => { start.Wait(); if (_store.Expire(l.Id, end).Result == MarketStore.Result.Ok) lock (outcomes) outcomes.Add("expired"); }),
                 };
                 tasks.ForEach(t => t.Start());
                 start.Set();
@@ -416,13 +416,13 @@ namespace Tests
             var other = Player(2, 0);
             var l = List(seller, Sword, 100);
             Assert.Equal(MarketStore.Result.NotYours, _store.Cancel(other, l.Id, Inv(Sword), new ItemData[28], Now).Result);
-            Assert.Equal(MarketStore.Result.Expired, _store.Expire(l.Id, Now + 10));
-            Assert.Equal(MarketStore.Result.Ok, _store.Expire(l.Id, Now + 24 * 3600));
+            Assert.Equal(MarketStore.Result.Expired, _store.Expire(l.Id, Now + 10).Result);
+            Assert.Equal(MarketStore.Result.Ok, _store.Expire(l.Id, Now + 24 * 3600).Result);
             Assert.Equal("expired", _store.Box(1).Single().Item.Why);
             Assert.Equal("expired", _store.TakeNews(1).Single().Kind);
             // a taken-back item with no room waits in the box too
             var l2 = List(seller, Bow, 5);
-            var (r, inInventory) = _store.Cancel(seller, l2.Id, null, null, Now);
+            var (r, inInventory, _) = _store.Cancel(seller, l2.Id, null, null, Now);
             Assert.Equal(MarketStore.Result.Ok, r);
             Assert.False(inInventory);
             Assert.Equal(2, _store.Box(1).Count);

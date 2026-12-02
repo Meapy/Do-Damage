@@ -33,7 +33,7 @@ namespace WorldServer.core.market
     //   box. Items wait in the box, imprints and all, until collected from the window.
     // - Sellers hear of sales and expiries at once if they're playing, else when they next come
     //   to the Nexus (OnEnterNexus).
-    public sealed class Marketplace
+    public sealed partial class Marketplace
     {
         // the Market Broker's class (Shared/resources/xml/custom/CustomObjects.xml): walking up
         // to it opens the window in the Rust client
@@ -52,6 +52,15 @@ namespace WorldServer.core.market
         public const int MaxHours = 168;
         // the most listings sent to a client at once
         public const int MaxSent = 2000;
+        // Offers and bids an account may have out at once, and buy orders; the most items one
+        // order may want.
+        public const int MaxOffers = 10;
+        public const int MaxOrders = 10;
+        public const int MaxOrderQty = 20;
+        // A bid must beat the top bid by this much (in percent, at least 1); a bid this close to
+        // an auction's end pushes the end out to this many seconds away, so it can be answered.
+        public const int BidStepPercent = 5;
+        public const int SnipeSeconds = 300;
 
         // Seconds between checks of the listings' version, and between expiry sweeps.
         private const double VersionCheck = 1.0;
@@ -62,6 +71,9 @@ namespace WorldServer.core.market
         private readonly object _cacheLock = new object();
         private long _version = -1;
         private DbMarketData[] _listings = Array.Empty<DbMarketData>();
+        private MarketOffer[] _offers = Array.Empty<MarketOffer>();
+        private MarketOrder[] _orders = Array.Empty<MarketOrder>();
+        private MarketPrice[] _prices = Array.Empty<MarketPrice>();
         private DateTime _checked = DateTime.MinValue;
 
         // Per account: actions (selling, buying, taking back, collecting) and window refreshes.
@@ -82,6 +94,20 @@ namespace WorldServer.core.market
             _server.InterServerManager.AddHandler<MarketMsg>(Channel.Market, OnMarketMsg);
             // listings from before the sellers' sets: count them in the listing limit
             Store.IndexSellers(Listings().Listings);
+            // what items sold for before the prices were kept: from the sellers' histories, once
+            try
+            {
+                var seeded = Store.SeedPrices(Now);
+                if (seeded > 0)
+                {
+                    Changed();
+                    StaticLogger.Instance.Info($"Marketplace: prices worked out from {seeded} earlier sales");
+                }
+            }
+            catch (RedisException e)
+            {
+                StaticLogger.Instance.Error($"Marketplace: working out earlier prices failed: {e.Message}");
+            }
         }
 
         private static int Now => DateTime.UtcNow.ToUnixTimestamp();
@@ -101,11 +127,22 @@ namespace WorldServer.core.market
                     if (v != _version)
                     {
                         _listings = Store.All().OrderByDescending(l => l.StartTime).ThenByDescending(l => l.Id).ToArray();
+                        _offers = Store.Offers().OrderBy(o => o.Time).ToArray();
+                        _orders = Store.Orders().OrderByDescending(o => o.StartTime).ThenByDescending(o => o.Id).ToArray();
+                        _prices = Store.Prices().ToArray();
                         _version = v;
                     }
                 }
                 return (_version, _listings);
             }
+        }
+
+        // The offers, buy orders and prices, read with the listings (the same version).
+        public (MarketOffer[] Offers, MarketOrder[] Orders, MarketPrice[] Prices) Deals()
+        {
+            Listings();
+            lock (_cacheLock)
+                return (_offers, _orders, _prices);
         }
 
         // After a change of ours: the next read rereads.
@@ -177,13 +214,39 @@ namespace WorldServer.core.market
             return null;
         }
 
-        public static string CheckPrice(int price, int hours, CurrencyType currency = CurrencyType.Fame)
+        public static string CheckPrice(int price, int hours, CurrencyType currency = CurrencyType.Fame, bool auction = false, int buyout = 0)
         {
             if (price < MinPrice || price > MaxPrice)
-                return $"Set a price from {MinPrice} to {MaxPrice:N0} {Unit(currency)}.";
+                return auction
+                    ? $"Set a starting bid from {MinPrice} to {MaxPrice:N0} {Unit(currency)}."
+                    : $"Set a price from {MinPrice} to {MaxPrice:N0} {Unit(currency)}.";
             if (hours < 1 || hours > MaxHours)
                 return "Listings last from an hour to 7 days.";
+            if (auction && buyout != 0 && (buyout <= price || buyout > MaxPrice))
+                return $"A buy-now price must be more than the starting bid, up to {MaxPrice:N0} {Unit(currency)}.";
             return null;
+        }
+
+        // A new listing, fixed-price or an auction.
+        private DbMarketData NewListing(Player player, Item item, ItemData data, int price, int now, int hours, CurrencyType currency, bool auction, int buyout,
+            bool noOffers)
+        {
+            var listing = MarketStore.NewListing(Store.NextId(), player.AccountId, player.Name, item.ObjectType, data, price, now, now + hours * 3600, currency);
+            listing.Auction = auction;
+            listing.Buyout = auction ? buyout : 0;
+            listing.NoOffers = !auction && noOffers;
+            return listing;
+        }
+
+        // What a new listing's seller is told.
+        private static string Listed(DbMarketData l, string name, string where)
+        {
+            var unit = Unit(l.Currency);
+            if (!l.Auction)
+                return $"Listed {name}{where} for {l.Price:N0} {unit}. You'll get {Net(l.Price, l.Currency):N0} when it sells.";
+            return l.Buyout > 0
+                ? $"Put {name}{where} up for auction from {l.Price:N0} {unit}, or {l.Buyout:N0} to buy it now. The highest bid wins when it ends."
+                : $"Put {name}{where} up for auction from {l.Price:N0} {unit}. The highest bid wins when it ends.";
         }
 
         // How many listings the account may have at once, with the slots it bought.
@@ -254,16 +317,22 @@ namespace WorldServer.core.market
             MarketStore.Result.TooMany => "Your listing slots are all in use: take one back, wait for a sale, or buy another slot on the Sell tab.",
             MarketStore.Result.VaultChanged => "Your vault changed meanwhile: try again.",
             MarketStore.Result.ItemChanged => "That listing isn't what you saw: look again.",
+            MarketStore.Result.TooManyOffers => $"You have {MaxOffers} offers and bids out already: take one back, or wait for an answer.",
+            MarketStore.Result.NotForSale => "That's an auction: bid on it, and the highest bid wins when it ends.",
+            MarketStore.Result.HasBids => "Someone has bid on that auction: it can't be taken back now.",
+            MarketStore.Result.CantWithdraw => "A bid stands until someone outbids it.",
+            MarketStore.Result.NoOffers => "Its seller takes no offers on that one: buy it at its price.",
             _ => "Something went wrong: try again."
         };
 
         // --- listing -------------------------------------------------------------------------
 
         // Lists the item in this inventory slot. Returns (done, what to tell the player).
-        public (bool Ok, string Message) Sell(Player player, int slot, int price, int hours, bool rate = true, CurrencyType currency = CurrencyType.Fame)
+        public (bool Ok, string Message) Sell(Player player, int slot, int price, int hours, bool rate = true, CurrencyType currency = CurrencyType.Fame,
+            bool auction = false, int buyout = 0, bool noOffers = false)
         {
             currency = Paid(currency);
-            var refusal = Refusal(player, rate) ?? CheckPrice(price, hours, currency);
+            var refusal = Refusal(player, rate) ?? CheckPrice(price, hours, currency, auction, buyout);
             if (refusal != null)
                 return (false, refusal);
             if (!Slots(player).Contains(slot))
@@ -276,7 +345,7 @@ namespace WorldServer.core.market
 
             var acc = player.Client.Account;
             var now = Now;
-            var listing = MarketStore.NewListing(Store.NextId(), acc.AccountId, player.Name, item.ObjectType, data, price, now, now + hours * 3600, currency);
+            var listing = NewListing(player, item, data, price, now, hours, currency, auction, buyout, noOffers);
             var (items, datas) = WithSlot(player, slot, null, null);
             MarketStore.Result r;
             try
@@ -293,16 +362,17 @@ namespace WorldServer.core.market
             SetSlot(player, slot, null, null);
             Changed();
             Announce(player, listing, item, hours, now);
-            StaticLogger.Instance.Info($"Marketplace: <{player.Name} {acc.AccountId}> listed {item.ObjectId} for {price} {Unit(currency)} ({listing.Id}, {hours} h)");
-            return (true, $"Listed {item.DisplayName} for {price:N0} {Unit(currency)}. You'll get {Net(price, currency):N0} when it sells.");
+            StaticLogger.Instance.Info($"Marketplace: <{player.Name} {acc.AccountId}> listed {item.ObjectId} for {price} {Unit(currency)} ({listing.Id}, {hours} h{(auction ? $", auction, buy now {buyout}" : "")})");
+            return (true, Listed(listing, item.DisplayName, ""));
         }
 
         // Lists the item in a vault chest's slot, from Redis (as the Divine Forge takes from the
         // vault): not while its owner is in the vault, whose world holds the chests.
-        public (bool Ok, string Message) SellFromVault(Player player, int chest, int slot, int price, int hours, CurrencyType currency = CurrencyType.Fame)
+        public (bool Ok, string Message) SellFromVault(Player player, int chest, int slot, int price, int hours, CurrencyType currency = CurrencyType.Fame,
+            bool auction = false, int buyout = 0, bool noOffers = false)
         {
             currency = Paid(currency);
-            var refusal = Refusal(player) ?? CheckPrice(price, hours, currency);
+            var refusal = Refusal(player) ?? CheckPrice(price, hours, currency, auction, buyout);
             if (refusal != null)
                 return (false, refusal);
             var acc = player.Client.Account;
@@ -339,7 +409,7 @@ namespace WorldServer.core.market
                 newDatas = System.Text.Encoding.UTF8.GetBytes(Newtonsoft.Json.JsonConvert.SerializeObject(datas));
             }
             var now = Now;
-            var listing = MarketStore.NewListing(Store.NextId(), acc.AccountId, player.Name, item.ObjectType, data, price, now, now + hours * 3600, currency);
+            var listing = NewListing(player, item, data, price, now, hours, currency, auction, buyout, noOffers);
             MarketStore.Result r;
             try
             {
@@ -354,8 +424,8 @@ namespace WorldServer.core.market
                 return (false, Describe(r));
             Changed();
             Announce(player, listing, item, hours, now);
-            StaticLogger.Instance.Info($"Marketplace: <{player.Name} {acc.AccountId}> listed {item.ObjectId} from vault chest {chest} for {price} {Unit(currency)} ({listing.Id}, {hours} h)");
-            return (true, $"Listed {item.DisplayName} from your vault for {price:N0} {Unit(currency)}. You'll get {Net(price, currency):N0} when it sells.");
+            StaticLogger.Instance.Info($"Marketplace: <{player.Name} {acc.AccountId}> listed {item.ObjectId} from vault chest {chest} for {price} {Unit(currency)} ({listing.Id}, {hours} h{(auction ? $", auction, buy now {buyout}" : "")})");
+            return (true, Listed(listing, item.DisplayName, " from your vault"));
         }
 
         // A new listing, told to everyone: a Marketplace line in every world server's chat, and the
@@ -365,12 +435,19 @@ namespace WorldServer.core.market
             if (player.Client.Account.Hidden)
                 return;
             var name = item.DisplayName;
-            _server.ChatManager.MarketListed(player.AccountId, $"{player.Name} listed {name} for {listing.Price:N0} {Unit(listing.Currency)}.");
+            var unit = Unit(listing.Currency);
+            _server.ChatManager.MarketListed(player.AccountId, !listing.Auction
+                ? $"{player.Name} listed {name} for {listing.Price:N0} {unit}."
+                : listing.Buyout > 0
+                    ? $"{player.Name} put {name} up for auction from {listing.Price:N0} {unit} (buy now {listing.Buyout:N0})."
+                    : $"{player.Name} put {name} up for auction from {listing.Price:N0} {unit}.");
             Store.RecordListed(new MarketFeedEntry
             {
                 Id = listing.Id,
+                Kind = listing.Auction ? "auction" : null,
                 Item = name,
                 Price = listing.Price,
+                Buyout = listing.Auction && listing.Buyout > 0 ? listing.Buyout : null,
                 Currency = listing.Currency == CurrencyType.Gold ? "gold" : null,
                 Seller = player.Name,
                 Hours = hours,
@@ -380,23 +457,36 @@ namespace WorldServer.core.market
 
         // A purchase, told to everyone like a listing: a chat line and a feed entry for #marketplace.
         // Not when the buyer is a hidden admin.
-        private void AnnounceSale(Player buyer, DbMarketData listing, Item item)
+        private void AnnounceSale(Player buyer, DbMarketData listing, Item item, int price) =>
+            AnnounceSale(buyer.AccountId, buyer.Name, buyer.Client.Account.Hidden, listing.SellerName, item.DisplayName, price, Paid(listing.Currency));
+
+        // A sale however it came about (bought, an offer taken, a buy order filled, or an auction
+        // won: `won`), told as a purchase: who bought what from whom, and for how much.
+        private void AnnounceSale(int buyerId, string buyerName, bool hidden, string sellerName, string itemName, int price, CurrencyType currency, bool won = false)
         {
-            if (buyer.Client.Account.Hidden)
+            if (hidden)
                 return;
-            var name = item.DisplayName;
-            _server.ChatManager.MarketListed(buyer.AccountId, $"{buyer.Name} bought {name} from {listing.SellerName} for {listing.Price:N0} {Unit(listing.Currency)}.");
+            _server.ChatManager.MarketListed(buyerId, won
+                ? $"{buyerName} won {itemName} at auction from {sellerName} for {price:N0} {Unit(currency)}."
+                : $"{buyerName} bought {itemName} from {sellerName} for {price:N0} {Unit(currency)}.");
             Store.RecordListed(new MarketFeedEntry
             {
                 Id = Store.NextId(),
-                Kind = "sold",
-                Item = name,
-                Price = listing.Price,
-                Currency = listing.Currency == CurrencyType.Gold ? "gold" : null,
-                Seller = listing.SellerName,
-                Buyer = buyer.Name,
+                Kind = won ? "won" : "sold",
+                Item = itemName,
+                Price = price,
+                Currency = currency == CurrencyType.Gold ? "gold" : null,
+                Seller = sellerName,
+                Buyer = buyerName,
                 Time = Now
             });
+        }
+
+        // Whether this account is a hidden admin's (whose deals aren't announced).
+        private bool HiddenAccount(int accountId)
+        {
+            try { return _server.Database.GetAccount(accountId)?.Hidden ?? false; }
+            catch (RedisException) { return false; }
         }
 
         // --- listing slots ------------------------------------------------------------------
@@ -473,8 +563,11 @@ namespace WorldServer.core.market
                 return (false, "That item no longer exists.");
             var currency = Paid(listing.Currency);
             var unit = Unit(currency);
-            if (player.GetCurrency(currency) < listing.Price)
-                return (false, $"You need {listing.Price:N0} {unit} for that, and have {player.GetCurrency(currency):N0}.");
+            if (listing.Auction && listing.Buyout <= 0)
+                return (false, Describe(MarketStore.Result.NotForSale));
+            var mine = Deals().Offers.Where(o => o.ListingId == id && o.BidderId == acc.AccountId).Sum(o => o.Amount);
+            if (player.GetCurrency(currency) + mine < listing.BuyNow)
+                return (false, $"You need {listing.BuyNow:N0} {unit} for that, and have {player.GetCurrency(currency):N0}.");
 
             var data = DataOf(listing.ItemData);
             var slot = FreeSlot(player);
@@ -513,11 +606,12 @@ namespace WorldServer.core.market
             if (r.InInventory)
                 SetSlot(player, slot, item, data);
             Notify(r.SellerId);
-            AnnounceSale(player, listing, item);
-            StaticLogger.Instance.Info($"Marketplace: <{player.Name} {acc.AccountId}> bought {item.ObjectId} ({id}) for {listing.Price} {unit} from <{listing.SellerName} {listing.SellerId}>");
+            NotifyAll(r.Touched.Where(t => t != acc.AccountId));
+            AnnounceSale(player, listing, item, r.Price);
+            StaticLogger.Instance.Info($"Marketplace: <{player.Name} {acc.AccountId}> bought {item.ObjectId} ({id}) for {r.Price} {unit} from <{listing.SellerName} {listing.SellerId}>");
             return (true, r.InInventory
-                ? $"Bought {item.DisplayName} for {listing.Price:N0} {unit}."
-                : $"Bought {item.DisplayName} for {listing.Price:N0} {unit}. Your inventory is full: it's waiting in your Marketplace box.");
+                ? $"Bought {item.DisplayName} for {r.Price:N0} {unit}."
+                : $"Bought {item.DisplayName} for {r.Price:N0} {unit}. Your inventory is full: it's waiting in your Marketplace box.");
         }
 
         // Takes one of the player's listings back, into the inventory or the box.
@@ -536,7 +630,7 @@ namespace WorldServer.core.market
             var data = DataOf(listing.ItemData);
             var slot = item != null ? FreeSlot(player) : -1;
             var (items, datas) = slot >= 0 ? WithSlot(player, slot, item, data) : (null, null);
-            (MarketStore.Result Result, bool InInventory) r;
+            (MarketStore.Result Result, bool InInventory, int[] Touched) r;
             try
             {
                 r = Store.Cancel(MarketStore.Of(acc, player.Client.Character), id, items, datas, Now);
@@ -551,6 +645,7 @@ namespace WorldServer.core.market
                 return (false, Describe(r.Result));
             if (r.InInventory)
                 SetSlot(player, slot, item, data);
+            NotifyAll(r.Touched);
             StaticLogger.Instance.Info($"Marketplace: <{player.Name} {acc.AccountId}> took back {listing.ItemType:x4} ({id})");
             return (true, r.InInventory ? $"Took back {Name(listing.ItemType)}." : $"Took back {Name(listing.ItemType)}: your inventory is full, so it's in your Marketplace box.");
         }
@@ -615,6 +710,12 @@ namespace WorldServer.core.market
         private void Notify(int accountId) =>
             _server.InterServerManager.Publish(Channel.Market, new MarketMsg { AccountId = accountId });
 
+        private void NotifyAll(IEnumerable<int> accountIds)
+        {
+            foreach (var id in accountIds.Distinct())
+                Notify(id);
+        }
+
         private void OnMarketMsg(object sender, InterServerEventArgs<MarketMsg> e)
         {
             var id = e.Content.AccountId;
@@ -650,9 +751,33 @@ namespace WorldServer.core.market
             try { news = Store.TakeNews(player.AccountId); }
             catch (RedisException) { return; }
             foreach (var n in news)
-                player.SendInfo(n.Kind == "sold"
-                    ? $"<Marketplace> {n.Other} bought your {Name(n.ItemType)} for {n.Price:N0} {Unit(n.Currency)}: you got {n.Net:N0} after the {Tax(Paid(n.Currency))}% tax."
-                    : $"<Marketplace> Your {Name(n.ItemType)} didn't sell in time: it's waiting in your Marketplace box.");
+            {
+                var line = NewsLine(n);
+                if (line != null)
+                    player.SendInfo("<Marketplace> " + line);
+            }
+        }
+
+        // What a player is told of something that happened while they weren't looking.
+        private string NewsLine(MarketHistoryEntry n)
+        {
+            var item = Name(n.ItemType);
+            var price = $"{n.Price:N0} {Unit(Paid(n.Currency))}";
+            return n.Kind switch
+            {
+                "sold" => $"{n.Other} bought your {item} for {price}: you got {n.Net:N0} after the {Tax(Paid(n.Currency))}% tax.",
+                "expired" => $"Your {item} didn't sell in time: it's waiting in your Marketplace box.",
+                "bought" => $"You bought {item} from {n.Other} for {price}: it's waiting in your Marketplace box.",
+                "offer_in" => $"{n.Other} offered {price} for your {item}: accept or decline it on the Marketplace's Offers tab.",
+                "bid_in" => $"{n.Other} bid {price} on your {item}.",
+                "outbid" => $"You were outbid on {item}: your {price} came back to you.",
+                "declined" => $"{n.Other} turned down your offer of {price} for {item}: it came back to you.",
+                "offer_back" => $"{item} is no longer for sale: your offer of {price} came back to you.",
+                "order_ended" => n.Net > 0
+                    ? $"Your buy order for {item} ended: {n.Net} unfilled, {(long)n.Net * n.Price:N0} {Unit(Paid(n.Currency))} came back to you."
+                    : $"Your buy order for {item} ended.",
+                _ => null
+            };
         }
 
         // A player came into the Nexus: what sold or ended while they were away, and, once a
@@ -687,10 +812,17 @@ namespace WorldServer.core.market
             {
                 try
                 {
-                    if (Store.Expire(l.Id, now, force) == MarketStore.Result.Ok)
+                    var r = Store.Expire(l.Id, now, force, TaxPercent, GoldTaxPercent);
+                    if (r.Result != MarketStore.Result.Ok)
+                        continue;
+                    ended++;
+                    Notify(l.SellerId);
+                    NotifyAll(r.Touched);
+                    if (r.WinnerId > 0)
                     {
-                        ended++;
-                        Notify(l.SellerId);
+                        Notify(r.WinnerId);
+                        AnnounceSale(r.WinnerId, l.TopBidder ?? "?", HiddenAccount(r.WinnerId), l.SellerName, Name(l.ItemType), r.Price, Paid(l.Currency), won: true);
+                        StaticLogger.Instance.Info($"Marketplace: auction {l.Id} ({l.ItemType:x4}) won by {r.WinnerId} for {r.Price} {Unit(l.Currency)}");
                     }
                 }
                 catch (RedisException e)
@@ -698,10 +830,26 @@ namespace WorldServer.core.market
                     StaticLogger.Instance.Error($"Marketplace: expiring {l.Id} failed: {e.Message}");
                 }
             }
+            foreach (var o in Deals().Orders.Where(o => force || o.EndTime <= now))
+            {
+                try
+                {
+                    var r = Store.EndOrder(o.Id, 0, false, now, force);
+                    if (r.Result == MarketStore.Result.Ok)
+                    {
+                        ended++;
+                        Notify(o.BuyerId);
+                    }
+                }
+                catch (RedisException e)
+                {
+                    StaticLogger.Instance.Error($"Marketplace: ending buy order {o.Id} failed: {e.Message}");
+                }
+            }
             if (ended > 0)
             {
                 Changed();
-                StaticLogger.Instance.Info($"Marketplace: {ended} listing{(ended == 1 ? "" : "s")} ended");
+                StaticLogger.Instance.Info($"Marketplace: {ended} listing{(ended == 1 ? "" : "s")} and buy order{(ended == 1 ? "" : "s")} ended");
             }
             return ended;
         }

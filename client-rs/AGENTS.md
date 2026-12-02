@@ -159,7 +159,7 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--mouse x,y` | Put the mouse there and ignore the real one: tooltips, aiming |
 | `--mouse-script "down@ms:x,y;move@ms:x,y;up@ms:x,y;right@ms:x,y"` | Mouse steps after joining (also `middle`, `mdown`, `mup` for pings), timed from the first world joined |
 | `--say <text>` | Chat lines or commands split by `;;`, each once another world is joined or 3 s after the last |
-| `--npc <class>` | Open that NPC's window once in the game (`GuildBoard`, `PotionStorage`, `Vault` in a vault, `ScryingGlass`, `CommunityGoals`...) |
+| `--npc <class>` | Open that NPC's window once in the game (`GuildBoard`, `PotionStorage`, `Vault` in a vault, `ScryingGlass`, `CommunityGoals`...); `MarketNPC:<tab>` opens the Marketplace at `browse`, `wanted`, `sell`, `mine`, `offers`, `box` or `history` |
 | `--champions <board>` | Open the Champions board at that board |
 | `--chat <channel>[:text]` | Open the chat box on `all`, `local`, `guild` or `party`, with the text typed in |
 | `--quests <tab>` | Open the quest log at `daily`, `weekly`, `monthly`, `login`, `achievements` or `customize` |
@@ -213,6 +213,12 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   arrive at (spawn it a step away, or test in the Nexus), and in the Nexus a pet can stand on you.
 - **`--effect` repeats** every half second, so two or three overlap in a shot: judge how heavy an
   effect looks from a real cast (`--mouse` on the target, `--hold space:150`).
+- **The Marketplace's tabs:** the copied data has no listings, offers or orders: put some into the
+  stack's Redis first (`market`, `market.offer`, `market.order`, `market.prices`, `market.sales.<type>`
+  as `MarketStore.Deals.cs` describes, then `incr market.version`), from Python with `redis-cli` as a
+  list of arguments (no shell quoting of the JSON). Two `--mouse-script` clicks on an item of the
+  Sell tab's grid didn't pick it: check the window's clicks in `market.rs`'s unit tests (`hit`)
+  instead, and use `--type` for the price.
 - **Website screenshots:** on the test account `--npc GuildBoard` shows "Not in guild" and an
   empty board, `/crucible` stays in the Nexus (Arena round 50 not reached), and
   `--npc ChampionsBoard` shows real players' names from the copied data: leave it out or rename

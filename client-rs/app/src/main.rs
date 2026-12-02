@@ -3076,8 +3076,15 @@ impl App {
                         game.vault(act, now);
                     }
                 }
-                if let Some(kind) = self.npc_test.take_if(|c| c != "Vault").and_then(|c| npc::NpcKind::of_class(&c)) {
-                    to_chars |= npc_open(kind, game, &mut self.npcs, &mut self.market, &mut self.forge, &mut self.forge_acts, (&mut self.quests, &mut self.quest_acts), (&mut self.pass, &mut self.pass_acts), (&mut self.community, &mut self.community_acts), (&mut self.collection, &mut self.pet_pen, &mut self.keeper_acts), self.front.list.as_ref(), data);
+                // --npc MarketNPC:<tab> opens the Marketplace at that tab
+                if let Some(arg) = self.npc_test.take_if(|c| c != "Vault") {
+                    let (class, tab) = arg.split_once(':').unwrap_or((arg.as_str(), ""));
+                    if let Some(kind) = npc::NpcKind::of_class(class) {
+                        to_chars |= npc_open(kind, game, &mut self.npcs, &mut self.market, &mut self.forge, &mut self.forge_acts, (&mut self.quests, &mut self.quest_acts), (&mut self.pass, &mut self.pass_acts), (&mut self.community, &mut self.community_acts), (&mut self.collection, &mut self.pet_pen, &mut self.keeper_acts), self.front.list.as_ref(), data);
+                        if kind == npc::NpcKind::Market && !tab.is_empty() {
+                            self.market.open_tab(tab);
+                        }
+                    }
                 }
                 // --chat: once the --say lines have gone, so they don't type into it
                 if self.say.is_empty() {

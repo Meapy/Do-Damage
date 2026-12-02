@@ -1,26 +1,36 @@
 //! The Marketplace window, opened at the Market Broker in the Nexus's market square
-//! (`MarketNPC`): players sell items to each other for fame (`Marketplace.cs` on the server).
+//! (`MarketNPC`): players sell items to each other for fame or gold (`Marketplace.cs` on the
+//! server).
 //!
 //! - Browse: every listing, searched by name, filtered by kind (weapons, abilities...) and
 //!   tier, sorted by newest, price or time left; an item's tooltip on hover; Buy asks once more
-//!   before it buys.
-//! - Sell: pick an item from the inventory or the vault, set a price and how long it lasts
-//!   (1, 3 or 7 days); the window shows what you get after the tax.
+//!   before it buys. With a 2.6.12 server: an offer below the price on any listing, bids on
+//!   auctions (and Buy now at their buy-now price), and each item's average sale price.
+//! - Wanted: everyone's buy orders, each sold to from the inventory in two clicks, and a form to
+//!   post one (any tradeable item, found by name, so many at a price each, paid up front).
+//! - Sell: pick an item from the inventory or the vault, set a price (or an auction's starting
+//!   bid and buy-now price) and how long it lasts (1, 3 or 7 days); the window shows what you get
+//!   after the tax, and a price check: what the item last sold for, its average and the
+//!   cheapest listed now.
 //! - My listings, with a button to take each back (and, on the Sell tab, more listing slots
-//!   bought for fame, asking once more first); the Box, where bought, taken-back and
-//!   unsold items wait when the inventory is full (imprints and all); and the History.
+//!   bought for fame, asking once more first); Offers: those on our listings to accept or turn
+//!   down, and ours to take back; the Box, where bought, won, taken-back and unsold items wait
+//!   (imprints and all); and the History.
 //!
 //! The window asks for everything when it opens and every few seconds while open
-//! (`MarketBrowse`); the server sends the listings only when they changed (by version), and the
-//! box and history each time (`MarketListings`). Each action is answered by `MarketResult`,
-//! shown at the foot of the window.
+//! (`MarketBrowse`); the server sends the listings, orders and prices only when they changed (by
+//! version), and the box, history and offers each time (`MarketListings`). Each action is answered
+//! by `MarketResult`, shown at the foot of the window; an item's last sales by `MarketPrices`.
 
 use crate::forge::Category;
 use crate::hud::{Layout, SlotKind, Ui};
 use crate::i18n::{mark, tf, tn, tr};
 use crate::theme::{self, color, Kind};
-use bsk_data::GameData;
-use bsk_proto::{MarketBoxItem, MarketHistory, MarketListing, MarketListings, MarketResult, VaultContents};
+use bsk_data::{GameData, ObjectClass};
+use bsk_proto::{
+    MarketAuction, MarketBoxItem, MarketHistory, MarketListing, MarketListings, MarketMyOffer, MarketOfferIn, MarketOrder, MarketPrice, MarketPrices, MarketResult,
+    MarketSale, VaultContents,
+};
 use bsk_world::GameObj;
 use std::collections::HashMap;
 use winit::keyboard::KeyCode;
@@ -30,9 +40,11 @@ use winit::keyboard::KeyCode;
 pub enum Act {
     /// The listings if they changed since this version, the box and the history.
     Browse(i32),
-    /// List an item, for gold or fame.
-    Sell { from_vault: bool, chest: i32, slot: u8, price: i32, hours: i32, gold: bool },
-    /// Buy this listing at the price we saw.
+    /// List an item, for gold or fame; an auction from `price`, with `buyout` to buy it now (0: none);
+    /// a fixed price taking offers or not. `deals`: the server has auctions and offers (else the
+    /// last three aren't sent).
+    Sell { from_vault: bool, chest: i32, slot: u8, price: i32, hours: i32, gold: bool, auction: bool, buyout: i32, offers: bool, deals: bool },
+    /// Buy this listing at the price we saw (an auction's buy-now price).
     Buy(i32, i32),
     Cancel(i32),
     /// Collect a box item (0: all that fit).
@@ -41,6 +53,21 @@ pub enum Act {
     Vault,
     /// Buy another listing slot at the price we saw.
     BuySlot(i32),
+    /// Offer (or bid on an auction) this much on a listing.
+    Offer(i32, i32),
+    /// Take our offer back.
+    Withdraw(i32),
+    /// Accept an offer on our listing, at the amount we saw.
+    Accept(i32, i32),
+    /// Turn an offer down.
+    Decline(i32),
+    /// Post a buy order: so many of an item at a price each, for so long.
+    Order { item: u16, price: i32, qty: i16, hours: i32, gold: bool },
+    /// Sell this inventory slot's item to a buy order, at the price we saw.
+    Fill(i32, u8, i32),
+    CancelOrder(i32),
+    /// An item's last sales (`MarketPrices`).
+    Prices(u16),
 }
 
 /// What the server said.
@@ -48,14 +75,17 @@ pub enum Act {
 pub enum Event {
     Listings(MarketListings),
     Result(MarketResult),
+    Prices(MarketPrices),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 enum Tab {
     #[default]
     Browse,
+    Wanted,
     Sell,
     Mine,
+    Offers,
     Box,
     History,
 }
@@ -93,19 +123,21 @@ const CATEGORIES: [(Category, &str); 6] = [
     (Category::Other, mark("Other")),
 ];
 
-/// How long a listing lasts: the server takes 1 hour to 7 days.
+/// How long a listing or buy order lasts: the server takes 1 hour to 7 days.
 const DAYS: [u8; 3] = [1, 3, 7];
+/// How many a buy order may ask for (up to the server's most).
+const QTYS: [u8; 6] = [1, 2, 3, 5, 10, 20];
 /// How often the open window asks again, and how long it waits for a first answer before
 /// taking it that the server doesn't know the Marketplace's messages (an older one).
 const REFRESH: i32 = 3000;
 const NO_ANSWER: i32 = 5000;
 /// How long a Buy waits for its second click.
 const CONFIRM_MS: i32 = 3000;
-/// `confirm`'s listing id while buying a listing slot (listing ids start at 1).
-const SLOT_CONFIRM: i32 = -1;
 /// `FAME_STAT`: the account's fame; `CREDITS_STAT`: its gold.
 const FAME_STAT: u8 = 39;
 const CREDITS_STAT: u8 = 35;
+/// Items a buy order's search shows at once.
+const FOUND: usize = 8;
 
 /// An item that can be listed: an inventory slot, or a vault chest's slot.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -114,12 +146,32 @@ enum Pick {
     Vault(i32, u8),
 }
 
+/// What a click asks to confirm with a second one.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Confirm {
+    Buy(i32),
+    Slot,
+    Fill(i32),
+    Accept(i32),
+}
+
+/// Where typing goes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+enum Focus {
+    #[default]
+    Search,
+    Price,
+    Buyout,
+    Offer,
+    OrderSearch,
+    OrderPrice,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Hit {
     Tab(Tab),
     Close,
-    Search,
-    Price,
+    Focus(Focus),
     Category(Category),
     Tier(Tier),
     Sort(Sort),
@@ -132,8 +184,34 @@ enum Hit {
     Days(u8),
     /// Sell for gold (true) or fame.
     Currency(bool),
+    /// Sell at auction (true) or a fixed price.
+    Auction(bool),
+    /// A fixed price takes offers, or not.
+    TakeOffers,
     List,
     BuySlot,
+    /// Open the offer (or bid) bar on a listing; send it; close it.
+    Offer(i32),
+    SendOffer,
+    CloseOffer,
+    Withdraw(i32),
+    Accept(i32),
+    Decline(i32),
+    /// A buy order: the item, how many, how long, in gold (true) or fame, post it.
+    OrderPick(u16),
+    OrderQty(u8),
+    OrderDays(u8),
+    OrderCurrency(bool),
+    PostOrder,
+    /// Sell to a buy order from this inventory slot; cancel our own.
+    Fill(i32, u8),
+    CancelOrder(i32),
+    /// Show only the buy orders we can sell to.
+    Fillable,
+    /// The price check's suggestions: put this price (in gold, true, or fame) in the Sell tab's
+    /// price, or the buy order's.
+    SetPrice(i32, bool),
+    SetOrderPrice(i32, bool),
     Up,
     Down,
 }
@@ -144,7 +222,7 @@ pub struct Market {
     pub open: bool,
     tab: Tab,
     query: String,
-    typing_price: bool,
+    focus: Focus,
     listings: Vec<MarketListing>,
     version: i32,
     /// The server's clock less ours (seconds), for the time left.
@@ -158,13 +236,49 @@ pub struct Market {
     /// The listings priced in gold, and which history lines were.
     gold: std::collections::HashSet<i32>,
     history_gold: Vec<bool>,
-    /// Selling for gold rather than fame.
+    /// Selling for gold rather than fame, at auction rather than a fixed price; the buy-now price.
     sell_gold: bool,
+    sell_auction: bool,
+    buyout: String,
+    /// A fixed price takes no offers (the box unticked).
+    sell_no_offers: bool,
     limit: u8,
     /// What our next listing slot costs, 0 when we have them all or the server doesn't sell them.
     slot_price: i32,
     boxed: Vec<MarketBoxItem>,
     history: Vec<MarketHistory>,
+    /// The server has offers, auctions, buy orders and prices (2.6.12), and its limits.
+    deals: bool,
+    max_offers: u8,
+    max_orders: u8,
+    max_order_qty: u8,
+    bid_step: u8,
+    /// The listings that are auctions, by id; the fixed prices that take no offers.
+    auctions: HashMap<i32, MarketAuction>,
+    no_offers: std::collections::HashSet<i32>,
+    orders: Vec<MarketOrder>,
+    /// Each item's average price, in gold (true) or fame.
+    prices: HashMap<(u16, bool), MarketPrice>,
+    my_offers: Vec<MarketMyOffer>,
+    offers_in: Vec<MarketOfferIn>,
+    /// An item's last sales as the server sent them; the item the window wants them for and the
+    /// one last asked about.
+    sales: Option<(u16, Vec<MarketSale>)>,
+    want_sales: Option<u16>,
+    asked_sales: Option<u16>,
+    /// The offer (or bid) bar: the listing and the amount typed.
+    offering: Option<i32>,
+    offer: String,
+    /// The buy order being written: the search, the item, its price, how many, how long, in gold.
+    order_query: String,
+    order_item: Option<u16>,
+    order_price: String,
+    order_qty: u8,
+    order_days: u8,
+    order_gold: bool,
+    fillable_only: bool,
+    /// Every tradeable item (type, lower-case name), by name: a buy order's search.
+    catalog: Vec<(u16, String)>,
     loaded: bool,
     /// Just opened: ask on the next tick.
     fresh: bool,
@@ -183,8 +297,8 @@ pub struct Market {
     /// The first row of the list drawn, and how many fit.
     row: usize,
     rows: usize,
-    /// A Buy clicked once: the listing and when.
-    confirm: Option<(i32, i32)>,
+    /// A click awaiting its second, and when.
+    confirm: Option<(Confirm, i32)>,
     /// Selling: from the vault (else the inventory), the vault's items as the server sent them
     /// (chest, slot, item, imprints), whether we asked for them, the item picked, the price and
     /// the days.
@@ -287,6 +401,22 @@ fn name_of(data: &GameData, item: i32) -> String {
     data.objects.get(&(item as u16)).map_or_else(|| tr("Unknown item").into(), |d| d.display_id.clone())
 }
 
+/// Digits typed into an amount: no leading zero, at most 8.
+fn type_amount(field: &mut String, c: char) {
+    if c.is_ascii_digit() && field.len() < 8 && !(field.is_empty() && c == '0') {
+        field.push(c);
+    }
+}
+
+/// The smallest bid an auction takes now: its starting bid, or the top bid and `step`% more.
+fn min_bid(price: i32, top: i32, step: u8) -> i32 {
+    if top <= 0 {
+        price
+    } else {
+        top + ((i64::from(top) * i64::from(step) / 100).max(1) as i32)
+    }
+}
+
 impl Market {
     /// A new world: the search starts empty.
     pub fn clear_search(&mut self) {
@@ -302,14 +432,45 @@ impl Market {
         self.open = true;
         self.message = None;
         self.confirm = None;
-        self.typing_price = self.tab == Tab::Sell;
+        self.offering = None;
+        self.focus = self.default_focus();
         if self.kinds.is_empty() {
             self.kinds = crate::forge::slot_categories(data);
         }
         if self.days == 0 {
             self.days = 3;
         }
+        if self.order_days == 0 {
+            self.order_days = 3;
+        }
+        if self.order_qty == 0 {
+            self.order_qty = 1;
+        }
         self.fresh = !self.unsupported;
+    }
+
+    /// Opens at a tab by name (`--npc MarketNPC:<tab>`): browse, wanted, sell, mine, offers,
+    /// box or history.
+    pub fn open_tab(&mut self, name: &str) {
+        self.tab = match name {
+            "wanted" => Tab::Wanted,
+            "sell" => Tab::Sell,
+            "mine" => Tab::Mine,
+            "offers" => Tab::Offers,
+            "box" => Tab::Box,
+            "history" => Tab::History,
+            _ => Tab::Browse,
+        };
+        self.focus = self.default_focus();
+    }
+
+    /// Where typing goes when a tab opens.
+    fn default_focus(&self) -> Focus {
+        match self.tab {
+            Tab::Sell => Focus::Price,
+            Tab::Wanted => Focus::OrderSearch,
+            _ => Focus::Search,
+        }
     }
 
     fn ask(&mut self, now: i32, again: bool) -> Vec<Act> {
@@ -341,6 +502,11 @@ impl Market {
                 self.message = Some((tr("This server's Marketplace is out of date: it can't be used from here.").into(), true));
             }
             return Vec::new();
+        }
+        // a price check for the item picked
+        if self.deals && self.want_sales.is_some() && self.want_sales != self.asked_sales {
+            self.asked_sales = self.want_sales;
+            return vec![Act::Prices(self.want_sales.unwrap_or(0))];
         }
         if now - self.asked > REFRESH {
             return self.ask(now, true);
@@ -383,19 +549,46 @@ impl Market {
                 self.gold_tax_removed = m.gold_tax_removed;
                 if self.gold_tax == 0 {
                     self.sell_gold = false;
+                    self.order_gold = false;
+                }
+                self.deals = m.max_offers.is_some();
+                self.max_offers = m.max_offers.unwrap_or(0);
+                self.max_orders = m.max_orders.unwrap_or(0);
+                self.max_order_qty = m.max_order_qty.unwrap_or(0);
+                self.bid_step = m.bid_step.unwrap_or(0);
+                if !self.deals {
+                    self.sell_auction = false;
+                    if matches!(self.tab, Tab::Wanted | Tab::Offers) {
+                        self.tab = Tab::Browse;
+                    }
                 }
                 if !m.unchanged || !self.loaded {
                     let currencies = m.listing_currencies.map(|c| c.0).unwrap_or_default();
                     self.gold = m.listings.0.iter().zip(currencies).filter(|&(_, c)| c == 0).map(|(l, _)| l.id).collect();
+                    let auctions = m.auctions.map(|a| a.0).unwrap_or_default();
+                    self.no_offers = m.listings.0.iter().zip(auctions.iter()).filter(|(_, a)| !a.auction && !a.offers).map(|(l, _)| l.id).collect();
+                    self.auctions = m.listings.0.iter().zip(auctions).filter(|(_, a)| a.auction).map(|(l, a)| (l.id, a)).collect();
                     self.listings = m.listings.0;
+                    self.orders = m.orders.map(|o| o.0).unwrap_or_default();
+                    self.prices = m.prices.map(|p| p.0).unwrap_or_default().into_iter().map(|p| ((p.item_type, p.currency == 0), p)).collect();
                     self.version = m.version;
                     self.dirty = true;
+                    if self.offering.is_some_and(|id| !self.listings.iter().any(|l| l.id == id)) {
+                        self.offering = None;
+                        self.focus = self.default_focus();
+                    }
                 }
                 self.loaded = true;
                 self.boxed = m.boxed.0;
                 let currencies = m.history_currencies.map(|c| c.0).unwrap_or_default();
                 self.history_gold = (0..m.history.0.len()).map(|i| currencies.get(i) == Some(&0)).collect();
                 self.history = m.history.0;
+                self.my_offers = m.my_offers.map(|o| o.0).unwrap_or_default();
+                self.offers_in = m.offers_to_me.map(|o| o.0).unwrap_or_default();
+                Vec::new()
+            }
+            Event::Prices(p) => {
+                self.sales = Some((p.item_type, p.sales.0));
                 Vec::new()
             }
             Event::Result(r) => {
@@ -403,6 +596,15 @@ impl Market {
                 if r.ok {
                     self.pick = None;
                     self.price.clear();
+                    self.buyout.clear();
+                    self.offering = None;
+                    self.offer.clear();
+                    self.order_price.clear();
+                    // a sale moves the prices: the next price check asks again
+                    self.asked_sales = None;
+                    if matches!(self.focus, Focus::Offer | Focus::Buyout) {
+                        self.focus = self.default_focus();
+                    }
                     if self.from_vault {
                         self.vault_asked = true;
                         let mut acts = self.ask(self.now, true);
@@ -426,6 +628,57 @@ impl Market {
 
     fn mine(&self, l: &MarketListing) -> bool {
         !self.me.is_empty() && l.seller.eq_ignore_ascii_case(&self.me)
+    }
+
+    fn is_me(&self, name: &str) -> bool {
+        !self.me.is_empty() && name.eq_ignore_ascii_case(&self.me)
+    }
+
+    /// What buying a listing outright costs: its price, or an auction's buy-now price (0: none).
+    fn buy_now(&self, l: &MarketListing) -> i32 {
+        self.auctions.get(&l.id).map_or(l.price, |a| a.buyout)
+    }
+
+    /// The least a bid on this auction may be now.
+    fn next_bid(&self, l: &MarketListing) -> i32 {
+        min_bid(l.price, self.auctions.get(&l.id).map_or(0, |a| a.top_bid), self.bid_step)
+    }
+
+    /// The cheapest listing of this item at a fixed price in gold or fame, if any.
+    fn cheapest(&self, item: u16, gold: bool) -> Option<i32> {
+        self.listings.iter().filter(|l| l.item_type == item && self.gold.contains(&l.id) == gold && !self.auctions.contains_key(&l.id)).map(|l| l.price).min()
+    }
+
+    /// "avg 1,200 fame" for an item in this currency, when it has sold before.
+    fn average_note(&self, item: u16, gold: bool) -> Option<String> {
+        self.prices.get(&(item, gold)).map(|p| tf!("avg {amount}", amount = amount(p.average, gold)))
+    }
+
+    /// Every tradeable item, by name, for a buy order's search (once).
+    fn catalog(&mut self, data: &GameData) -> &[(u16, String)] {
+        if self.catalog.is_empty() {
+            let mut all: Vec<(u16, String)> = data
+                .objects
+                .values()
+                .filter(|d| d.class == ObjectClass::Equipment && !d.untradeable() && !d.display_id.is_empty())
+                .map(|d| (d.object_type, d.display_id.to_lowercase()))
+                .collect();
+            all.sort_by(|a, b| a.1.cmp(&b.1).then(a.0.cmp(&b.0)));
+            self.catalog = all;
+        }
+        &self.catalog
+    }
+
+    /// The items a buy order's search finds: names starting with it first.
+    fn found(&mut self, data: &GameData) -> Vec<u16> {
+        let q = self.order_query.trim().to_lowercase();
+        if q.chars().count() < 2 {
+            return Vec::new();
+        }
+        let cat = self.catalog(data);
+        let mut hits: Vec<(bool, u16)> = cat.iter().filter(|(_, n)| n.contains(&q)).map(|(t, n)| (!n.starts_with(&q), *t)).collect();
+        hits.sort_by_key(|h| h.0);
+        hits.into_iter().map(|h| h.1).take(FOUND).collect()
     }
 
     /// The listings that pass the search and filters, in order.
@@ -453,16 +706,29 @@ impl Market {
                 }
             })
             .collect();
+        // an auction sorts by what it would cost now: its top bid, else its starting bid
+        let cost = |l: &MarketListing| self.auctions.get(&l.id).map_or(l.price, |a| a.top_bid.max(l.price));
         let ls = &self.listings;
         match self.sort {
             Sort::Newest => shown.sort_by_key(|&i| (std::cmp::Reverse(ls[i].start), std::cmp::Reverse(ls[i].id))),
-            Sort::Cheapest => shown.sort_by_key(|&i| (ls[i].price, std::cmp::Reverse(ls[i].start))),
-            Sort::Dearest => shown.sort_by_key(|&i| (std::cmp::Reverse(ls[i].price), std::cmp::Reverse(ls[i].start))),
+            Sort::Cheapest => shown.sort_by_key(|&i| (cost(&ls[i]), std::cmp::Reverse(ls[i].start))),
+            Sort::Dearest => shown.sort_by_key(|&i| (std::cmp::Reverse(cost(&ls[i])), std::cmp::Reverse(ls[i].start))),
             Sort::EndingSoon => shown.sort_by_key(|&i| ls[i].end),
         }
         self.shown = shown;
         self.row = self.row.min(self.shown.len().saturating_sub(1));
         self.dirty = false;
+    }
+
+    /// A click that asks for a second: true when this is the second.
+    fn confirmed(&mut self, c: Confirm) -> bool {
+        if self.confirm.is_some_and(|(x, _)| x == c) {
+            self.confirm = None;
+            true
+        } else {
+            self.confirm = Some((c, self.now));
+            false
+        }
     }
 
     pub fn click(&mut self, pos: (f64, f64), data: &GameData) -> Vec<Act> {
@@ -476,15 +742,15 @@ impl Market {
                 self.tab = t;
                 self.row = 0;
                 self.confirm = None;
-                self.typing_price = t == Tab::Sell;
+                self.offering = None;
+                self.focus = self.default_focus();
                 if t == Tab::Sell && self.from_vault {
                     self.vault_asked = true;
                     return vec![Act::Vault];
                 }
             }
             Hit::Close => self.open = false,
-            Hit::Search => self.typing_price = false,
-            Hit::Price => self.typing_price = true,
+            Hit::Focus(f) => self.focus = f,
             Hit::Category(c) => {
                 self.category = c;
                 self.dirty = true;
@@ -502,13 +768,41 @@ impl Market {
             }
             Hit::Buy(id) => {
                 let Some(l) = self.listings.iter().find(|l| l.id == id) else { return Vec::new() };
-                if self.confirm.is_some_and(|(c, _)| c == id) {
-                    self.confirm = None;
-                    self.message = Some((tf!("Buying {item}...", item = name_of(data, l.item_type as i32)), false));
-                    return vec![Act::Buy(id, l.price)];
+                let (item, price) = (l.item_type as i32, self.buy_now(l));
+                if price > 0 && self.confirmed(Confirm::Buy(id)) {
+                    self.message = Some((tf!("Buying {item}...", item = name_of(data, item)), false));
+                    return vec![Act::Buy(id, price)];
                 }
-                self.confirm = Some((id, self.now));
             }
+            Hit::Offer(id) => {
+                let Some(l) = self.listings.iter().find(|l| l.id == id) else { return Vec::new() };
+                self.offer = if self.auctions.contains_key(&id) { self.next_bid(l).to_string() } else { String::new() };
+                self.offering = Some(id);
+                self.focus = Focus::Offer;
+                self.confirm = None;
+            }
+            Hit::SendOffer => {
+                let Some(id) = self.offering else { return Vec::new() };
+                let amount: i32 = self.offer.parse().unwrap_or(0);
+                if amount <= 0 {
+                    self.message = Some((tr("Type how much you offer.").into(), true));
+                    return Vec::new();
+                }
+                return vec![Act::Offer(id, amount)];
+            }
+            Hit::CloseOffer => {
+                self.offering = None;
+                self.focus = self.default_focus();
+            }
+            Hit::Withdraw(id) => return vec![Act::Withdraw(id)],
+            Hit::Accept(id) => {
+                let Some(o) = self.offers_in.iter().find(|o| o.id == id) else { return Vec::new() };
+                let amount = o.amount;
+                if self.confirmed(Confirm::Accept(id)) {
+                    return vec![Act::Accept(id, amount)];
+                }
+            }
+            Hit::Decline(id) => return vec![Act::Decline(id)],
             Hit::Cancel(id) => return vec![Act::Cancel(id)],
             Hit::Collect(id) => return vec![Act::Collect(id)],
             Hit::CollectAll => return vec![Act::Collect(0)],
@@ -526,10 +820,17 @@ impl Market {
                     Pick::Inv(_) => self.pick.map_or(-1, |(_, i)| i),
                 };
                 self.pick = if self.pick.is_some_and(|(q, _)| q == p) { None } else { Some((p, item)) };
-                self.typing_price = true;
+                self.focus = Focus::Price;
             }
             Hit::Days(d) => self.days = d,
             Hit::Currency(gold) => self.sell_gold = gold && self.gold_tax > 0,
+            Hit::Auction(on) => {
+                self.sell_auction = on && self.deals;
+                if !self.sell_auction && self.focus == Focus::Buyout {
+                    self.focus = Focus::Price;
+                }
+            }
+            Hit::TakeOffers => self.sell_no_offers = !self.sell_no_offers,
             Hit::List => {
                 let price: i32 = self.price.parse().unwrap_or(0);
                 let Some((p, _)) = self.pick else {
@@ -537,26 +838,82 @@ impl Market {
                     return Vec::new();
                 };
                 let gold = self.sell_gold;
+                let auction = self.sell_auction && self.deals;
                 if price <= 0 {
-                    self.message = Some((if gold { tr("Set a price in gold.") } else { tr("Set a price in fame.") }.into(), true));
+                    self.message = Some((
+                        if auction {
+                            tr("Set a starting bid.")
+                        } else if gold {
+                            tr("Set a price in gold.")
+                        } else {
+                            tr("Set a price in fame.")
+                        }
+                        .into(),
+                        true,
+                    ));
+                    return Vec::new();
+                }
+                let buyout: i32 = if auction { self.buyout.parse().unwrap_or(0) } else { 0 };
+                if buyout > 0 && buyout <= price {
+                    self.message = Some((tr("A buy-now price must be more than the starting bid.").into(), true));
                     return Vec::new();
                 }
                 let hours = self.days as i32 * 24;
+                let (offers, deals) = (!auction && !self.sell_no_offers, self.deals);
                 return vec![match p {
-                    Pick::Inv(slot) => Act::Sell { from_vault: false, chest: 0, slot, price, hours, gold },
-                    Pick::Vault(chest, slot) => Act::Sell { from_vault: true, chest, slot, price, hours, gold },
+                    Pick::Inv(slot) => Act::Sell { from_vault: false, chest: 0, slot, price, hours, gold, auction, buyout, offers, deals },
+                    Pick::Vault(chest, slot) => Act::Sell { from_vault: true, chest, slot, price, hours, gold, auction, buyout, offers, deals },
                 }];
             }
             Hit::BuySlot => {
                 if self.slot_price <= 0 {
                     return Vec::new();
                 }
-                if self.confirm.is_some_and(|(c, _)| c == SLOT_CONFIRM) {
-                    self.confirm = None;
+                if self.confirmed(Confirm::Slot) {
                     self.message = Some((tr("Buying a listing slot...").to_owned(), false));
                     return vec![Act::BuySlot(self.slot_price)];
                 }
-                self.confirm = Some((SLOT_CONFIRM, self.now));
+            }
+            Hit::OrderPick(item) => {
+                self.order_item = if self.order_item == Some(item) { None } else { Some(item) };
+                self.focus = Focus::OrderPrice;
+            }
+            Hit::OrderQty(q) => self.order_qty = q,
+            Hit::OrderDays(d) => self.order_days = d,
+            Hit::OrderCurrency(gold) => self.order_gold = gold && self.gold_tax > 0,
+            Hit::PostOrder => {
+                let Some(item) = self.order_item else {
+                    self.message = Some((tr("Find the item you want first.").into(), true));
+                    return Vec::new();
+                };
+                let price: i32 = self.order_price.parse().unwrap_or(0);
+                if price <= 0 {
+                    self.message = Some((tr("Set the price you'll pay for each.").into(), true));
+                    return Vec::new();
+                }
+                return vec![Act::Order { item, price, qty: self.order_qty.max(1) as i16, hours: self.order_days as i32 * 24, gold: self.order_gold }];
+            }
+            Hit::Fill(id, slot) => {
+                let Some(o) = self.orders.iter().find(|o| o.id == id) else { return Vec::new() };
+                let price = o.price;
+                if self.confirmed(Confirm::Fill(id)) {
+                    return vec![Act::Fill(id, slot, price)];
+                }
+            }
+            Hit::CancelOrder(id) => return vec![Act::CancelOrder(id)],
+            Hit::Fillable => {
+                self.fillable_only = !self.fillable_only;
+                self.row = 0;
+            }
+            Hit::SetPrice(p, gold) => {
+                self.price = p.to_string();
+                self.sell_gold = gold && self.gold_tax > 0;
+                self.focus = Focus::Price;
+            }
+            Hit::SetOrderPrice(p, gold) => {
+                self.order_price = p.to_string();
+                self.order_gold = gold && self.gold_tax > 0;
+                self.focus = Focus::OrderPrice;
             }
             Hit::Up => self.row = self.row.saturating_sub(self.rows.max(1)),
             Hit::Down => self.row += self.rows.max(1),
@@ -568,29 +925,56 @@ impl Market {
         self.row = (self.row as i32 + rows).max(0) as usize;
     }
 
-    /// A key while the window is open: typing into the search or the price, Escape to close.
+    /// The field typing goes into.
+    fn typed(&mut self) -> &mut String {
+        match self.focus {
+            Focus::Search => &mut self.query,
+            Focus::Price => &mut self.price,
+            Focus::Buyout => &mut self.buyout,
+            Focus::Offer => &mut self.offer,
+            Focus::OrderSearch => &mut self.order_query,
+            Focus::OrderPrice => &mut self.order_price,
+        }
+    }
+
+    /// A key while the window is open: typing into the focused field, Tab to the next, Enter to
+    /// send an offer, Escape to close.
     pub fn key(&mut self, code: KeyCode, text: Option<&str>, _data: &GameData) {
+        let words = matches!(self.focus, Focus::Search | Focus::OrderSearch);
         match code {
+            KeyCode::Escape if self.offering.is_some() => {
+                self.offering = None;
+                self.focus = self.default_focus();
+            }
             KeyCode::Escape => self.open = false,
             KeyCode::Backspace => {
-                if self.typing_price {
-                    self.price.pop();
-                } else {
-                    self.query.pop();
+                self.typed().pop();
+                if self.focus == Focus::Search {
                     self.dirty = true;
                 }
             }
-            KeyCode::Tab => self.typing_price = !self.typing_price && self.tab == Tab::Sell,
+            KeyCode::Tab => {
+                self.focus = match (self.tab, self.focus) {
+                    (Tab::Sell, Focus::Price) if self.sell_auction => Focus::Buyout,
+                    (Tab::Sell, _) => Focus::Price,
+                    (Tab::Wanted, Focus::OrderSearch) => Focus::OrderPrice,
+                    (Tab::Wanted, _) => Focus::OrderSearch,
+                    (_, f) => f,
+                }
+            }
             _ => {
                 for c in text.unwrap_or("").chars() {
-                    if self.typing_price {
-                        if c.is_ascii_digit() && self.price.len() < 8 && !(self.price.is_empty() && c == '0') {
-                            self.price.push(c);
+                    if words {
+                        let field = self.typed();
+                        if !c.is_control() && field.chars().count() < 32 {
+                            field.push(c);
                         }
-                    } else if !c.is_control() && self.query.chars().count() < 32 {
-                        self.query.push(c);
-                        self.dirty = true;
-                        self.row = 0;
+                        if self.focus == Focus::Search {
+                            self.dirty = true;
+                            self.row = 0;
+                        }
+                    } else {
+                        type_amount(self.typed(), c);
                     }
                 }
             }
@@ -619,6 +1003,12 @@ impl Market {
         cx
     }
 
+    /// The chips' total width, to place them from the right.
+    fn chips_width(ui: &mut Ui, labels: &[&str], s: f32) -> f32 {
+        let size = (11.5 * s).round().max(9.0);
+        labels.iter().map(|l| ui.measure(l, size, true) + 16.0 * s + 5.0 * s).sum::<f32>() - 5.0 * s
+    }
+
     fn field(ui: &mut Ui, r: [f32; 4], text: &str, placeholder: &str, focused: bool, s: f32, now: i32) {
         ui.field_box(r, focused, s);
         let fs = (14.0 * s).round();
@@ -632,6 +1022,14 @@ impl Market {
                 ui.rect(cx, r[1] + 7.0 * s, (1.5 * s).max(1.0), r[3] - 14.0 * s, color::ACCENT, 1.0);
             }
         }
+    }
+
+    /// An amount field: the digits shown with separators.
+    #[allow(clippy::too_many_arguments)]
+    fn amount_field(&mut self, ui: &mut Ui, r: [f32; 4], value: &str, placeholder: &str, focus: Focus, s: f32, now: i32) {
+        let shown = value.parse::<i32>().map_or(String::new(), fame);
+        Self::field(ui, r, &shown, placeholder, self.focus == focus, s, now);
+        self.hits.push((Hit::Focus(focus), r));
     }
 
     /// An item's slot: its icon, stack count and the hover tooltip.
@@ -649,6 +1047,19 @@ impl Market {
         if over {
             self.hover = Some((item, imprints, note.to_owned()));
         }
+    }
+
+    /// A row's backdrop in a list: lit under the mouse, else every other one faintly.
+    fn row_back(ui: &mut Ui, rr: [f32; 4], i: usize, mouse: (f64, f64), s: f32) {
+        if inside(rr, mouse) {
+            theme::fill(ui.renderer, rr, 6.0 * s, 0xFFFFFF, 0.06);
+        } else if i % 2 == 0 {
+            theme::fill(ui.renderer, rr, 6.0 * s, 0xFFFFFF, 0.025);
+        }
+    }
+
+    fn inset(ui: &mut Ui, r: [f32; 4], s: f32) {
+        theme::frame(ui.renderer, r, 8.0 * s, s.max(1.0), (color::BORDER, 1.0), ((color::INSET_TOP, 0.9), (color::INSET_BOTTOM, 0.9)));
     }
 
     pub fn draw(&mut self, ui: &mut Ui, lay: &Layout, me: Option<&GameObj>, mouse: (f64, f64), now: i32) {
@@ -669,14 +1080,15 @@ impl Market {
             let data = ui.data;
             self.refilter(data);
         }
-        let (dw, dh) = (900.0, 600.0);
+        self.want_sales = None;
+        let (dw, dh) = (960.0, 640.0);
         let s = lay.s * (lay.view_w() * 0.96 / (dw * lay.s)).min(lay.h * 0.96 / (dh * lay.s)).min(1.0);
         let r = [((lay.view_w() - dw * s) / 2.0).round(), ((lay.h - dh * s) / 2.0).round(), dw * s, dh * s];
         self.rect = Some(r);
         theme::panel(ui.renderer, r, s);
         let font = |size: f32| (size * s).round().max(9.0);
 
-        // The title, our fame and the close button.
+        // The title, our fame and gold, and the close button.
         ui.label(tr("Marketplace"), r[0] + 22.0 * s, r[1] + 14.0 * s, font(22.0), true, color::TEXT);
         let fame_now = me.map_or(0, |m| m.stat_int(FAME_STAT).unwrap_or(0));
         let ft = tn!(fame_now, "{n} fame|{n} fame", n = fame(fame_now));
@@ -697,37 +1109,44 @@ impl Market {
         ui.label("×", cb[0] + (cb[2] - xw) / 2.0, cb[1] + (cb[3] - xs * 1.22) / 2.0, xs, true, color::TEXT_DIM);
         self.hits.push((Hit::Close, cb));
 
-        // The tabs, with counts.
+        // The tabs, with counts, on a row of their own.
         let mine = self.listings.iter().filter(|l| self.mine(l)).count();
-        let tabs = [
-            (Tab::Browse, tf!("Browse ({n})", n = self.listings.len())),
-            (Tab::Sell, tr("Sell").to_owned()),
-            (Tab::Mine, tf!("My listings ({mine}/{limit})", mine, limit = self.limit.max(1))),
-            (Tab::Box, if self.boxed.is_empty() { tr("Box").to_owned() } else { tf!("Box ({n})", n = self.boxed.len()) }),
-            (Tab::History, tr("History").to_owned()),
-        ];
-        let mut x = r[0] + 180.0 * s;
+        let mut tabs = vec![(Tab::Browse, tf!("Browse ({n})", n = self.listings.len()))];
+        if self.deals {
+            tabs.push((Tab::Wanted, tf!("Wanted ({n})", n = self.orders.len())));
+        }
+        tabs.push((Tab::Sell, tr("Sell").to_owned()));
+        tabs.push((Tab::Mine, tf!("My listings ({mine}/{limit})", mine, limit = self.limit.max(1))));
+        if self.deals {
+            let n = self.offers_in.len();
+            tabs.push((Tab::Offers, if n == 0 { tr("Offers").to_owned() } else { tf!("Offers ({n})", n) }));
+        }
+        tabs.push((Tab::Box, if self.boxed.is_empty() { tr("Box").to_owned() } else { tf!("Box ({n})", n = self.boxed.len()) }));
+        tabs.push((Tab::History, tr("History").to_owned()));
+        let mut x = r[0] + 22.0 * s;
         for (t, label) in tabs {
             let ts = font(13.0);
             let tw = ui.measure(&label, ts, true) + 26.0 * s;
-            let tr = [x, r[1] + 16.0 * s, tw, 28.0 * s];
+            let tr = [x, r[1] + 52.0 * s, tw, 28.0 * s];
             let on = t == self.tab;
-            let attention = t == Tab::Box && !self.boxed.is_empty() && !on;
+            let attention = !on && ((t == Tab::Box && !self.boxed.is_empty()) || (t == Tab::Offers && !self.offers_in.is_empty()));
             theme::fill(ui.renderer, tr, tr[3] / 2.0, if on { color::ACCENT } else if inside(tr, mouse) { color::SECONDARY } else { color::CHIP }, 1.0);
             ui.label(&label, tr[0] + 13.0 * s, tr[1] + (tr[3] - ts * 1.22) / 2.0, ts, true, if on { color::ACCENT_TEXT } else if attention { color::GOOD } else { color::TEXT_DIM });
             self.hits.push((Hit::Tab(t), tr));
             x += tw + 6.0 * s;
         }
 
-        let body = [r[0] + 22.0 * s, r[1] + 58.0 * s, r[2] - 44.0 * s, r[3] - 104.0 * s];
+        let body = [r[0] + 22.0 * s, r[1] + 94.0 * s, r[2] - 44.0 * s, r[3] - 140.0 * s];
         if !self.loaded {
             let t = if self.unsupported { "" } else { tr("Asking the Market Broker...") };
             ui.label(t, body[0], body[1] + 10.0 * s, font(14.0), false, color::TEXT_MUTED);
         } else {
             match self.tab {
                 Tab::Browse => self.draw_browse(ui, body, s, mouse),
+                Tab::Wanted => self.draw_wanted(ui, body, s, me, mouse, now),
                 Tab::Sell => self.draw_sell(ui, body, s, me, mouse, now),
                 Tab::Mine => self.draw_mine(ui, body, s, mouse),
+                Tab::Offers => self.draw_offers(ui, body, s, mouse),
                 Tab::Box => self.draw_box(ui, body, s, mouse),
                 Tab::History => self.draw_history(ui, body, s, mouse),
             }
@@ -740,7 +1159,9 @@ impl Market {
             Some((m, err)) => (m.clone(), if *err { color::DANGER } else { color::GOOD }),
             None => (
                 match self.tab {
+                    Tab::Browse if self.deals => tr("Buy, make an offer or bid at auction: what you win waits in your box.").to_owned(),
                     Tab::Browse => tr("Click Buy, then again to confirm. Items go to your inventory, or your box when it's full.").to_owned(),
+                    Tab::Wanted => tr("A buy order's fame or gold is held until someone sells to it; what you buy waits in your box.").to_owned(),
                     Tab::Sell if self.gold_tax > 0 => tf!(
                         "The Market Broker keeps {tax}% of each sale for fame and {gold}% for gold. Unsold items come back to your box.",
                         tax = self.tax,
@@ -748,20 +1169,23 @@ impl Market {
                     ),
                     Tab::Sell => tf!("The Market Broker keeps {tax}% of each sale. Unsold items come back to your box.", tax = self.tax),
                     Tab::Mine => tr("Taking a listing back returns it to your inventory, or your box when it's full.").to_owned(),
+                    Tab::Offers => tr("Offers are held until answered: turned down or outbid, they come back.").to_owned(),
                     Tab::Box => tr("Items wait here, imprints and all, until you collect them.").to_owned(),
                     Tab::History => tr("Your last 50 Marketplace events.").to_owned(),
                 },
                 color::TEXT_MUTED,
             ),
         };
-        ui.label(&text, r[0] + 22.0 * s, foot_y, font(13.0), true, col);
+        ui.label_fit(&text, r[0] + 22.0 * s, foot_y, r[2] - 44.0 * s, font(13.0), true, col);
 
         if let Some((item, imprints, note)) = self.hover.clone() {
             let mut lines = crate::hud::item_tooltip_imprinted(ui.data, item, me, SlotKind::Shop, imprints);
             lines.extend(crate::hud::imprint_lines(ui.data, item, imprints));
             if !note.is_empty() {
                 lines.push(crate::hud::Line::gap());
-                lines.push(crate::hud::Line::new(&note, 12.0, true, color::GOOD));
+                for part in note.split('\n') {
+                    lines.push(crate::hud::Line::new(part, 12.0, true, color::GOOD));
+                }
             }
             crate::hud::draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
         }
@@ -787,8 +1211,8 @@ impl Market {
         // The search and the filters.
         let fr = [b[0], b[1], 260.0 * s, 32.0 * s];
         let q = self.query.clone();
-        Self::field(ui, fr, &q, tr("Search items or sellers"), !self.typing_price, s, self.now);
-        self.hits.push((Hit::Search, fr));
+        Self::field(ui, fr, &q, tr("Search items or sellers"), self.focus == Focus::Search, s, self.now);
+        self.hits.push((Hit::Focus(Focus::Search), fr));
         let cats: Vec<(Hit, &str, bool)> = CATEGORIES.iter().map(|&(c, l)| (Hit::Category(c), tr(l), c == self.category)).collect();
         self.chips(ui, fr[0] + fr[2] + 12.0 * s, b[1] + 4.0 * s, &cats, s, mouse);
         let tiers: Vec<(Hit, &str, bool)> = TIERS.iter().map(|&(t, l)| (Hit::Tier(t), tr(l), t == self.tier)).collect();
@@ -798,34 +1222,19 @@ impl Market {
         self.chips(ui, x + 44.0 * s, b[1] + 42.0 * s, &sorts, s, mouse);
 
         // The listings and the cumulative tax summary.
-        let tax_totals = self
-            .fame_tax_removed
-            .zip(self.gold_tax_removed)
-            .map(|(fame, gold)| {
-                tf!(
-                    "Tax removed since tracking began: {fame} fame · {gold} gold",
-                    fame = fame64(fame),
-                    gold = fame64(gold)
-                )
-            });
+        let tax_totals = self.fame_tax_removed.zip(self.gold_tax_removed).map(|(fame, gold)| tf!("Tax removed since tracking began: {fame} fame · {gold} gold", fame = fame64(fame), gold = fame64(gold)));
         let top = b[1] + (if tax_totals.is_some() { 106.0 } else { 78.0 }) * s;
         if let Some(totals) = tax_totals {
             let summary = [b[0], b[1] + 72.0 * s, b[2], 24.0 * s];
             theme::fill(ui.renderer, summary, 6.0 * s, color::CHIP, 1.0);
-            ui.label_fit(
-                &totals,
-                summary[0] + 10.0 * s,
-                summary[1] + 4.0 * s,
-                summary[2] - 20.0 * s,
-                font(12.0),
-                false,
-                color::TEXT_DIM,
-            );
+            ui.label_fit(&totals, summary[0] + 10.0 * s, summary[1] + 4.0 * s, summary[2] - 20.0 * s, font(12.0), false, color::TEXT_DIM);
         }
         let list = [b[0], top, b[2], b[1] + b[3] - top - 30.0 * s];
-        theme::frame(ui.renderer, list, 8.0 * s, s.max(1.0), (color::BORDER, 1.0), ((color::INSET_TOP, 0.9), (color::INSET_BOTTOM, 0.9)));
+        Self::inset(ui, list, s);
         let row_h = 52.0 * s;
-        self.rows = (((list[3] - 12.0 * s) / row_h).floor() as usize).max(1);
+        // the offer bar takes the list's foot
+        let bar_h = if self.offering.is_some() { 56.0 * s } else { 0.0 };
+        self.rows = (((list[3] - 12.0 * s - bar_h) / row_h).floor() as usize).max(1);
         self.row = self.row.min(self.shown.len().saturating_sub(self.rows));
         if self.shown.is_empty() {
             let t = if self.listings.is_empty() { tr("Nothing is for sale yet. Be the first: list an item on the Sell tab.") } else { tr("Nothing matches: try another search or filter.") };
@@ -835,40 +1244,366 @@ impl Market {
         let shown: Vec<MarketListing> = self.shown.iter().skip(self.row).take(self.rows).map(|&i| self.listings[i].clone()).collect();
         for (i, l) in shown.iter().enumerate() {
             let rr = [list[0] + 6.0 * s, list[1] + 6.0 * s + i as f32 * row_h, list[2] - 12.0 * s, row_h - 4.0 * s];
-            if inside(rr, mouse) {
-                theme::fill(ui.renderer, rr, 6.0 * s, 0xFFFFFF, 0.06);
-            } else if i % 2 == 0 {
-                theme::fill(ui.renderer, rr, 6.0 * s, 0xFFFFFF, 0.025);
-            }
+            Self::row_back(ui, rr, i, mouse, s);
+            let gold = self.gold.contains(&l.id);
+            let auction = self.auctions.get(&l.id).cloned();
             let ir = [rr[0] + 4.0 * s, rr[1] + 2.0 * s, rr[3] - 4.0 * s, rr[3] - 4.0 * s];
             let imprints = [l.offensive as u32, l.defensive as u32, l.misc as u32, 0];
-            let note = tf!("Sold by {seller}", seller = l.seller);
+            let mut note = tf!("Sold by {seller}", seller = l.seller);
+            if let Some(p) = self.prices.get(&(l.item_type, gold)) {
+                note.push('\n');
+                note.push_str(&tn!(p.count, "Average of the last sale: {amount}|Average of the last {n} sales: {amount}", amount = amount(p.average, gold)));
+            }
             self.item(ui, ir, l.item_type as i32, l.stack, imprints, None, mouse, s, &note);
             let name = name_of(ui.data, l.item_type as i32);
             let name = if l.stack > 1 { format!("{name} ×{}", l.stack) } else { name };
             let tx = ir[0] + ir[2] + 12.0 * s;
-            ui.label(&name, tx, rr[1] + 6.0 * s, font(14.0), true, color::TEXT);
+            let buttons_w = if self.deals && !self.mine(l) { 200.0 } else { 118.0 } * s;
+            let name_w = rr[2] - (tx - rr[0]) - buttons_w - 150.0 * s;
+            ui.label_fit(&name, tx, rr[1] + 6.0 * s, name_w, font(14.0), true, color::TEXT);
+            if auction.is_some() {
+                // a gold tag after the name, so auctions stand out from fixed prices
+                let tag = tr("Auction");
+                let tw = ui.measure(tag, font(10.5), true) + 12.0 * s;
+                let nx = tx + ui.measure(&name, font(14.0), true).min(name_w) + 8.0 * s;
+                let pill = [nx, rr[1] + 7.0 * s, tw, 16.0 * s];
+                theme::fill(ui.renderer, pill, pill[3] / 2.0, color::GOLD, 0.18);
+                ui.label(tag, pill[0] + 6.0 * s, pill[1] + (pill[3] - font(10.5) * 1.22) / 2.0, font(10.5), true, color::GOLD);
+            }
             let tier = tier_label(ui.data, l.item_type as i32);
-            let sub = if tier.is_empty() {
+            let mut sub = if tier.is_empty() {
                 tf!("{seller} · {time} left", seller = l.seller, time = left(l.end as i64 - now))
             } else {
                 tf!("{tier} · {seller} · {time} left", tier, seller = l.seller, time = left(l.end as i64 - now))
             };
-            ui.label(&sub, tx, rr[1] + 26.0 * s, font(12.0), false, color::TEXT_MUTED);
-            let gold = self.gold.contains(&l.id);
-            let price = amount(l.price, gold);
-            let pw = ui.measure(&price, font(15.0), true);
-            ui.label(&price, rr[0] + rr[2] - 132.0 * s - pw, rr[1] + (rr[3] - font(15.0) * 1.22) / 2.0, font(15.0), true, if gold { color::GOLD } else { color::ACCENT });
-            let bb = [rr[0] + rr[2] - 118.0 * s, rr[1] + 8.0 * s, 112.0 * s, rr[3] - 16.0 * s];
+            if let Some(avg) = self.average_note(l.item_type, gold) {
+                sub = format!("{sub} · {avg}");
+            }
+            let my_offer = self.my_offers.iter().find(|o| o.listing == l.id).map(|o| o.amount);
+            let mut sub_col = color::TEXT_MUTED;
+            if let Some(a) = my_offer {
+                sub = format!("{sub} · {}", if auction.is_some() { tf!("you lead with {amount}", amount = amount(a, gold)) } else { tf!("you offered {amount}", amount = amount(a, gold)) });
+                sub_col = color::GOOD;
+            }
+            ui.label_fit(&sub, tx, rr[1] + 26.0 * s, rr[2] - (tx - rr[0]) - buttons_w - 150.0 * s, font(12.0), false, sub_col);
+
+            // The price: fixed, or an auction's top (or starting) bid with its bids and buy-now price.
+            let price_right = rr[0] + rr[2] - buttons_w - 14.0 * s;
+            let price_col = if gold { color::GOLD } else { color::ACCENT };
+            match &auction {
+                None => {
+                    let price = amount(l.price, gold);
+                    let pw = ui.measure(&price, font(15.0), true);
+                    ui.label(&price, price_right - pw, rr[1] + (rr[3] - font(15.0) * 1.22) / 2.0, font(15.0), true, price_col);
+                }
+                Some(a) => {
+                    let price = amount(a.top_bid.max(l.price), gold);
+                    let pw = ui.measure(&price, font(15.0), true);
+                    ui.label(&price, price_right - pw, rr[1] + 5.0 * s, font(15.0), true, price_col);
+                    let mut small = if a.bids > 0 { tn!(a.bids, "{n} bid|{n} bids") } else { tr("Starting bid").to_owned() };
+                    if a.buyout > 0 {
+                        small = format!("{small} · {}", tf!("buy now {amount}", amount = amount(a.buyout, gold)));
+                    }
+                    let sw = ui.measure(&small, font(11.5), false);
+                    ui.label(&small, price_right - sw, rr[1] + 27.0 * s, font(11.5), false, color::TEXT_MUTED);
+                }
+            }
+
+            // The buttons.
+            let bh = rr[3] - 16.0 * s;
             if self.mine(l) {
-                ui.label(tr("Yours"), bb[0] + 36.0 * s, bb[1] + 6.0 * s, font(13.0), true, color::TEXT_MUTED);
-            } else {
-                let confirming = self.confirm.is_some_and(|(c, _)| c == l.id);
+                ui.label(tr("Yours"), rr[0] + rr[2] - 82.0 * s, rr[1] + 14.0 * s, font(13.0), true, color::TEXT_MUTED);
+            } else if !self.deals {
+                let bb = [rr[0] + rr[2] - 118.0 * s, rr[1] + 8.0 * s, 112.0 * s, bh];
+                let confirming = self.confirm.is_some_and(|(c, _)| c == Confirm::Buy(l.id));
                 ui.button(bb, if confirming { tr("Confirm") } else { tr("Buy") }, if confirming { Kind::Danger } else { Kind::Primary }, inside(bb, mouse), s * 0.85);
                 self.hits.push((Hit::Buy(l.id), bb));
+            } else {
+                let (b1, b2) = ([rr[0] + rr[2] - 196.0 * s, rr[1] + 8.0 * s, 92.0 * s, bh], [rr[0] + rr[2] - 98.0 * s, rr[1] + 8.0 * s, 92.0 * s, bh]);
+                let confirming = self.confirm.is_some_and(|(c, _)| c == Confirm::Buy(l.id));
+                match &auction {
+                    None => {
+                        if self.no_offers.contains(&l.id) {
+                            let t = tr("No offers");
+                            let w = ui.measure(t, font(11.5), false);
+                            ui.label(t, b1[0] + (b1[2] - w) / 2.0, b1[1] + (b1[3] - font(11.5) * 1.22) / 2.0, font(11.5), false, color::TEXT_MUTED);
+                        } else {
+                            ui.button(b1, tr("Offer"), Kind::Secondary, inside(b1, mouse), s * 0.8);
+                            self.hits.push((Hit::Offer(l.id), b1));
+                        }
+                        ui.button(b2, if confirming { tr("Confirm") } else { tr("Buy") }, if confirming { Kind::Danger } else { Kind::Primary }, inside(b2, mouse), s * 0.8);
+                        self.hits.push((Hit::Buy(l.id), b2));
+                    }
+                    Some(a) => {
+                        ui.button(b1, tr("Bid"), Kind::Primary, inside(b1, mouse), s * 0.8);
+                        self.hits.push((Hit::Offer(l.id), b1));
+                        if a.buyout > 0 {
+                            ui.button(b2, if confirming { tr("Confirm") } else { tr("Buy now") }, if confirming { Kind::Danger } else { Kind::Secondary }, inside(b2, mouse), s * 0.8);
+                            self.hits.push((Hit::Buy(l.id), b2));
+                        }
+                    }
+                }
             }
         }
+        if let Some(id) = self.offering {
+            self.draw_offer_bar(ui, [list[0] + 6.0 * s, list[1] + list[3] - bar_h - 2.0 * s, list[2] - 12.0 * s, bar_h - 4.0 * s], id, s, mouse);
+        }
         self.pager(ui, b[0], list[1] + list[3] + 4.0 * s, self.shown.len(), s, mouse);
+    }
+
+    /// The bar for an offer (or a bid) on a listing: what it's for, the amount, send and close.
+    fn draw_offer_bar(&mut self, ui: &mut Ui, r: [f32; 4], id: i32, s: f32, mouse: (f64, f64)) {
+        let font = |size: f32| (size * s).round().max(9.0);
+        let Some(l) = self.listings.iter().find(|l| l.id == id).cloned() else { return };
+        theme::frame(ui.renderer, r, 8.0 * s, s.max(1.0), (color::ACCENT, 0.8), ((color::WARM_TOP, 1.0), (color::WARM_BOTTOM, 1.0)));
+        let gold = self.gold.contains(&id);
+        let name = name_of(ui.data, l.item_type as i32);
+        let auction = self.auctions.contains_key(&id);
+        let text = if auction {
+            tf!("Your bid on {item} (at least {amount})", item = name, amount = amount(self.next_bid(&l), gold))
+        } else {
+            tf!("Your offer for {item} (asking {amount})", item = name, amount = amount(l.price, gold))
+        };
+        let (cw, fw, sw) = (30.0 * s, 160.0 * s, 120.0 * s);
+        let label_w = r[2] - cw - fw - sw - 48.0 * s;
+        ui.label_fit(&text, r[0] + 14.0 * s, r[1] + (r[3] - font(13.0) * 1.22) / 2.0, label_w, font(13.0), true, color::TEXT);
+        let fr = [r[0] + r[2] - cw - sw - fw - 22.0 * s, r[1] + 8.0 * s, fw, r[3] - 16.0 * s];
+        let offer = self.offer.clone();
+        self.amount_field(ui, fr, &offer, if gold { tr("How much gold?") } else { tr("How much fame?") }, Focus::Offer, s, self.now);
+        let sb = [fr[0] + fw + 8.0 * s, r[1] + 8.0 * s, sw, r[3] - 16.0 * s];
+        ui.button(sb, if auction { tr("Place bid") } else { tr("Send offer") }, Kind::Primary, inside(sb, mouse), s * 0.8);
+        self.hits.push((Hit::SendOffer, sb));
+        let cb = [r[0] + r[2] - cw - 8.0 * s, r[1] + (r[3] - cw) / 2.0, cw, cw];
+        if inside(cb, mouse) {
+            theme::fill(ui.renderer, cb, 6.0 * s, 0xFFFFFF, 0.1);
+        }
+        let xw = ui.measure("×", font(16.0), true);
+        ui.label("×", cb[0] + (cb[2] - xw) / 2.0, cb[1] + (cb[3] - font(16.0) * 1.22) / 2.0, font(16.0), true, color::TEXT_DIM);
+        self.hits.push((Hit::CloseOffer, cb));
+    }
+
+    /// What an item sold for: its average in fame and gold, the cheapest listed now and its last
+    /// few sales (asked of the server for the item shown).
+    fn draw_price_check(&mut self, ui: &mut Ui, r: [f32; 4], item: Option<u16>, s: f32, mouse: (f64, f64)) {
+        let font = |size: f32| (size * s).round().max(9.0);
+        Self::inset(ui, r, s);
+        let (x, w) = (r[0] + 14.0 * s, r[2] - 28.0 * s);
+        let mut y = r[1] + 10.0 * s;
+        ui.label(tr("Price check"), x, y, font(13.0), true, color::TEXT_DIM);
+        y += 22.0 * s;
+        let Some(item) = item else {
+            ui.label_fit(tr("Pick an item to see what it has sold for."), x, y, w, font(12.5), false, color::TEXT_MUTED);
+            return;
+        };
+        self.want_sales = Some(item);
+        let mut any = false;
+        for gold in [false, true] {
+            if let Some(p) = self.prices.get(&(item, gold)) {
+                let t = tn!(p.count, "Average of the last sale: {amount}|Average of the last {n} sales: {amount}", amount = amount(p.average, gold));
+                ui.label_fit(&t, x, y, w, font(13.0), true, if gold { color::GOLD } else { color::ACCENT });
+                y += 20.0 * s;
+                any = true;
+            }
+        }
+        if !any {
+            ui.label_fit(tr("No sales of this item yet."), x, y, w, font(12.5), false, color::TEXT_MUTED);
+            y += 20.0 * s;
+        }
+        let cheapest: Vec<String> = [false, true].iter().filter_map(|&g| self.cheapest(item, g).map(|p| amount(p, g))).collect();
+        let t = if cheapest.is_empty() { tr("None listed now.").to_owned() } else { tf!("Cheapest listed now: {amount}", amount = cheapest.join(" · ")) };
+        ui.label_fit(&t, x, y, w, font(12.5), false, color::TEXT_DIM);
+        y += 22.0 * s;
+        // one click to price it: at the average, or just under the cheapest listed
+        let gold = self.sell_gold;
+        let avg = self.prices.get(&(item, gold)).or_else(|| self.prices.get(&(item, !gold))).map(|p| (p.average, p.currency == 0));
+        let under = self.cheapest(item, gold).map(|p| ((p - 1).max(1), gold)).or_else(|| self.cheapest(item, !gold).map(|p| ((p - 1).max(1), !gold)));
+        let labels: Vec<(Hit, String)> = avg
+            .map(|(p, g)| (Hit::SetPrice(p, g), tf!("Use average ({amount})", amount = amount(p, g))))
+            .into_iter()
+            .chain(under.map(|(p, g)| (Hit::SetPrice(p, g), tf!("Undercut ({amount})", amount = amount(p, g)))))
+            .collect();
+        if !labels.is_empty() {
+            let chips: Vec<(Hit, &str, bool)> = labels.iter().map(|(h, l)| (*h, l.as_str(), false)).collect();
+            self.chips(ui, x, y - 2.0 * s, &chips, s, mouse);
+            y += 30.0 * s;
+        }
+        // the last ones listed: what each sold for, or asked and didn't get
+        let now = self.server_now();
+        if let Some((_, sales)) = self.sales.as_ref().filter(|(t, _)| *t == item) {
+            if !sales.is_empty() {
+                let unsold = sales.iter().filter(|s| s.expired == 1).count();
+                let t = tf!("Last sales: {sold} sold, {unsold} didn't sell", sold = sales.len() - unsold, unsold);
+                ui.label_fit(&t, x, y, w, font(12.0), true, color::TEXT_MUTED);
+                y += 18.0 * s;
+            }
+            for sale in sales.iter().take(((r[1] + r[3] - y - 6.0 * s) / (17.0 * s)).max(0.0) as usize) {
+                let gold = sale.currency == 0;
+                let (what, col) = if sale.expired == 1 {
+                    (tf!("{amount} · didn't sell", amount = amount(sale.price, gold)), color::DANGER)
+                } else {
+                    (tf!("{amount} · sold", amount = amount(sale.price, gold)), if gold { color::GOLD } else { color::GOOD })
+                };
+                let line = format!("{what} · {}", ago(now - sale.time as i64));
+                ui.label_fit(&line, x + 8.0 * s, y, w - 8.0 * s, font(12.0), false, col);
+                y += 17.0 * s;
+            }
+        }
+    }
+
+    /// The inventory slots holding each item type (4-19), for selling to buy orders.
+    fn inventory(me: Option<&GameObj>) -> Vec<(u8, i32)> {
+        let Some(me) = me else { return Vec::new() };
+        let backpack = me.stat_int(crate::hud::stat::HAS_BACKPACK).unwrap_or(0) != 0;
+        (4..if backpack { 20 } else { 12 }).filter_map(|slot| Some((slot, me.stat_int(crate::hud::slot_stat(slot)).unwrap_or(-1))).filter(|&(_, i)| i > 0)).collect()
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn draw_wanted(&mut self, ui: &mut Ui, b: [f32; 4], s: f32, me: Option<&GameObj>, mouse: (f64, f64), now: i32) {
+        let font = |size: f32| (size * s).round().max(9.0);
+        let inv = Self::inventory(me);
+        let left_w = b[2] * 0.58;
+        // The buy orders.
+        let fillable = |o: &MarketOrder| inv.iter().find(|&&(_, i)| i == o.item_type as i32).map(|&(slot, _)| slot);
+        let orders: Vec<(MarketOrder, Option<u8>)> = self
+            .orders
+            .iter()
+            .filter(|o| !self.fillable_only || (fillable(o).is_some() && !self.is_me(&o.buyer)))
+            .map(|o| (o.clone(), fillable(o)))
+            .collect();
+        let mine = self.orders.iter().filter(|o| self.is_me(&o.buyer)).count();
+        ui.label(&tf!("{n} of {limit} buy orders in use", n = mine, limit = self.max_orders), b[0], b[1] + 5.0 * s, font(12.0), false, color::TEXT_MUTED);
+        let fl = tr("Ones I can sell to");
+        let fw = Self::chips_width(ui, &[fl], s);
+        self.chips(ui, b[0] + left_w - fw, b[1], &[(Hit::Fillable, fl, self.fillable_only)], s, mouse);
+        let list = [b[0], b[1] + 32.0 * s, left_w, b[3] - 62.0 * s];
+        Self::inset(ui, list, s);
+        let row_h = 52.0 * s;
+        self.rows = (((list[3] - 12.0 * s) / row_h).floor() as usize).max(1);
+        self.row = self.row.min(orders.len().saturating_sub(self.rows));
+        if orders.is_empty() {
+            let t = if self.orders.is_empty() { tr("No one is asking for anything yet: post the first buy order.") } else { tr("You have nothing these buy orders want.") };
+            ui.label_fit(t, list[0] + 16.0 * s, list[1] + 16.0 * s, list[2] - 32.0 * s, font(13.0), false, color::TEXT_MUTED);
+        }
+        let snow = self.server_now();
+        for (i, (o, slot)) in orders.iter().skip(self.row).take(self.rows).enumerate() {
+            let rr = [list[0] + 6.0 * s, list[1] + 6.0 * s + i as f32 * row_h, list[2] - 12.0 * s, row_h - 4.0 * s];
+            Self::row_back(ui, rr, i, mouse, s);
+            let gold = o.currency == 0;
+            let ir = [rr[0] + 4.0 * s, rr[1] + 2.0 * s, rr[3] - 4.0 * s, rr[3] - 4.0 * s];
+            let note = self.average_note(o.item_type, gold).unwrap_or_default();
+            self.item(ui, ir, o.item_type as i32, 0, [0; 4], None, mouse, s, &note);
+            let tx = ir[0] + ir[2] + 10.0 * s;
+            let text_w = rr[2] - (tx - rr[0]) - 230.0 * s;
+            let wanted = (o.qty - o.filled).max(0);
+            ui.label_fit(&name_of(ui.data, o.item_type as i32), tx, rr[1] + 6.0 * s, text_w, font(14.0), true, color::TEXT);
+            let sub = tn!(wanted, "{buyer} wants {n} more · {time} left|{buyer} wants {n} more · {time} left", buyer = o.buyer, time = left(o.end as i64 - snow));
+            ui.label_fit(&sub, tx, rr[1] + 26.0 * s, text_w, font(12.0), false, color::TEXT_MUTED);
+            let price = amount(o.price, gold);
+            let pw = ui.measure(&price, font(15.0), true);
+            let px = rr[0] + rr[2] - 120.0 * s - pw;
+            ui.label(&price, px, rr[1] + 5.0 * s, font(15.0), true, if gold { color::GOLD } else { color::ACCENT });
+            let each = tr("each");
+            let ew = ui.measure(each, font(11.5), false);
+            ui.label(each, rr[0] + rr[2] - 120.0 * s - ew, rr[1] + 27.0 * s, font(11.5), false, color::TEXT_MUTED);
+            let bb = [rr[0] + rr[2] - 108.0 * s, rr[1] + 8.0 * s, 102.0 * s, rr[3] - 16.0 * s];
+            if self.is_me(&o.buyer) {
+                ui.button(bb, tr("Cancel"), Kind::Danger, inside(bb, mouse), s * 0.8);
+                self.hits.push((Hit::CancelOrder(o.id), bb));
+            } else if let Some(slot) = *slot {
+                let confirming = self.confirm.is_some_and(|(c, _)| c == Confirm::Fill(o.id));
+                ui.button(bb, if confirming { tr("Confirm") } else { tr("Sell one") }, if confirming { Kind::Danger } else { Kind::Primary }, inside(bb, mouse), s * 0.8);
+                self.hits.push((Hit::Fill(o.id, slot), bb));
+            } else {
+                let t = tr("None to sell");
+                let tw = ui.measure(t, font(12.0), false);
+                ui.label(t, bb[0] + (bb[2] - tw) / 2.0, bb[1] + 8.0 * s, font(12.0), false, color::TEXT_MUTED);
+            }
+        }
+        self.pager(ui, b[0], list[1] + list[3] + 4.0 * s, orders.len(), s, mouse);
+
+        // The form for a new buy order.
+        let px = b[0] + left_w + 20.0 * s;
+        let pr = [px, b[1], b[0] + b[2] - px, b[3]];
+        Self::inset(ui, pr, s);
+        let (ix, iw) = (pr[0] + 16.0 * s, pr[2] - 32.0 * s);
+        let mut y = pr[1] + 12.0 * s;
+        ui.label(tr("Post a buy order"), ix, y, font(15.0), true, color::TEXT);
+        y += 26.0 * s;
+        let qr = [ix, y, iw, 32.0 * s];
+        let q = self.order_query.clone();
+        Self::field(ui, qr, &q, tr("Find an item to buy"), self.focus == Focus::OrderSearch, s, now);
+        self.hits.push((Hit::Focus(Focus::OrderSearch), qr));
+        y += 40.0 * s;
+        let data = ui.data;
+        let found = self.found(data);
+        let cell = ((iw - 7.0 * 5.0 * s) / FOUND as f32).min(44.0 * s);
+        if found.is_empty() {
+            let t = if self.order_query.trim().chars().count() < 2 { tr("Type part of its name.") } else { tr("No item by that name.") };
+            ui.label(t, ix, y + 12.0 * s, font(12.5), false, color::TEXT_MUTED);
+        }
+        for (i, item) in found.iter().enumerate() {
+            let cr = [ix + i as f32 * (cell + 5.0 * s), y, cell, cell];
+            let picked = self.order_item == Some(*item);
+            self.item(ui, cr, *item as i32, 0, [0; 4], if picked { Some(color::GOOD) } else { None }, mouse, s, "");
+            if picked {
+                theme::fill(ui.renderer, [cr[0] + s, cr[1] + s, cr[2] - 2.0 * s, cr[3] - 2.0 * s], 4.0 * s, color::GOOD, 0.2);
+            }
+            self.hits.push((Hit::OrderPick(*item), cr));
+        }
+        y += cell + 10.0 * s;
+        let gold = self.order_gold;
+        match self.order_item {
+            Some(item) => {
+                self.want_sales = Some(item);
+                let ir = [ix, y, 36.0 * s, 36.0 * s];
+                self.item(ui, ir, item as i32, 0, [0; 4], Some(color::ACCENT), mouse, s, "");
+                ui.label_fit(&name_of(ui.data, item as i32), ix + 46.0 * s, y + 1.0 * s, iw - 46.0 * s, font(14.0), true, color::TEXT);
+                let p = self.prices.get(&(item, gold)).or_else(|| self.prices.get(&(item, !gold))).cloned();
+                match p {
+                    Some(p) => {
+                        let g = p.currency == 0;
+                        let t = tn!(p.count, "Average of the last sale: {amount}|Average of the last {n} sales: {amount}", amount = amount(p.average, g));
+                        let use_label = tr("Use it");
+                        let cw = Self::chips_width(ui, &[use_label], s);
+                        ui.label_fit(&t, ix + 46.0 * s, y + 20.0 * s, iw - 52.0 * s - cw, font(12.0), false, color::TEXT_MUTED);
+                        self.chips(ui, ix + iw - cw, y + 14.0 * s, &[(Hit::SetOrderPrice(p.average, g), use_label, false)], s, mouse);
+                    }
+                    None => ui.label_fit(tr("No sales of this item yet."), ix + 46.0 * s, y + 20.0 * s, iw - 46.0 * s, font(12.0), false, color::TEXT_MUTED),
+                }
+            }
+            None => ui.label_fit(tr("Pick the item you want from those found."), ix, y + 10.0 * s, iw, font(12.5), false, color::TEXT_MUTED),
+        }
+        y += 46.0 * s;
+        ui.label(if gold { tr("Price each in gold") } else { tr("Price each in fame") }, ix, y, font(12.0), true, color::TEXT_DIM);
+        if self.gold_tax > 0 {
+            let (fl, gl) = (tr("Fame"), tr("Gold"));
+            let cw = Self::chips_width(ui, &[fl, gl], s);
+            self.chips(ui, ix + iw - cw, y - 5.0 * s, &[(Hit::OrderCurrency(false), fl, !gold), (Hit::OrderCurrency(true), gl, gold)], s, mouse);
+        }
+        let price_r = [ix, y + 20.0 * s, iw, 32.0 * s];
+        let op = self.order_price.clone();
+        self.amount_field(ui, price_r, &op, if gold { tr("How much gold?") } else { tr("How much fame?") }, Focus::OrderPrice, s, now);
+        y += 62.0 * s;
+        ui.label(tr("How many"), ix, y, font(12.0), true, color::TEXT_DIM);
+        let max = self.max_order_qty.max(1);
+        let qtys: Vec<(Hit, String, bool)> = QTYS.iter().filter(|&&q| q <= max).map(|&q| (Hit::OrderQty(q), q.to_string(), q == self.order_qty)).collect();
+        let qref: Vec<(Hit, &str, bool)> = qtys.iter().map(|(h, l, on)| (*h, l.as_str(), *on)).collect();
+        self.chips(ui, ix + 90.0 * s, y - 4.0 * s, &qref, s, mouse);
+        y += 30.0 * s;
+        ui.label(tr("Lasts"), ix, y, font(12.0), true, color::TEXT_DIM);
+        let days: Vec<(Hit, String, bool)> = DAYS.iter().map(|&d| (Hit::OrderDays(d), tn!(d, "{n} day|{n} days"), d == self.order_days)).collect();
+        let dref: Vec<(Hit, &str, bool)> = days.iter().map(|(h, l, on)| (*h, l.as_str(), *on)).collect();
+        self.chips(ui, ix + 90.0 * s, y - 4.0 * s, &dref, s, mouse);
+        y += 34.0 * s;
+        let price: i64 = self.order_price.parse().unwrap_or(0);
+        if price > 0 {
+            let total = (price * i64::from(self.order_qty.max(1))).min(i64::from(i32::MAX)) as i32;
+            let t = tf!("You pay {amount} now: what isn't bought comes back.", amount = amount(total, gold));
+            ui.label_fit(&t, ix, y, iw, font(12.5), true, if gold { color::GOLD } else { color::ACCENT });
+        }
+        let pb = [ix, pr[1] + pr[3] - 54.0 * s, iw, 42.0 * s];
+        ui.button(pb, tr("Post buy order"), Kind::Primary, inside(pb, mouse), s);
+        self.hits.push((Hit::PostOrder, pb));
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -880,22 +1615,20 @@ impl Market {
         let cell = 48.0 * s;
         let gap = 6.0 * s;
         let gy = b[1] + 36.0 * s;
+        // the price check takes the column's foot
+        let check_h = if self.deals { 196.0 * s } else { 0.0 };
         let mut items: Vec<(Pick, i32, [u32; 4], String)> = Vec::new();
         if self.from_vault {
             for &(chest, slot, item, imprints) in &self.vault {
                 items.push((Pick::Vault(chest, slot), item, imprints, tf!("In vault chest {n}", n = chest + 1)));
             }
-        } else if let Some(me) = me {
-            let backpack = me.stat_int(crate::hud::stat::HAS_BACKPACK).unwrap_or(0) != 0;
-            for slot in 4..if backpack { 20 } else { 12 } {
-                let item = me.stat_int(crate::hud::slot_stat(slot)).unwrap_or(-1);
-                if item > 0 {
-                    items.push((Pick::Inv(slot), item, [0; 4], if slot < 12 { tf!("Inventory slot {n}", n = slot - 3) } else { tf!("Backpack slot {n}", n = slot - 11) }));
-                }
+        } else {
+            for (slot, item) in Self::inventory(me) {
+                items.push((Pick::Inv(slot), item, [0; 4], if slot < 12 { tf!("Inventory slot {n}", n = slot - 3) } else { tf!("Backpack slot {n}", n = slot - 11) }));
             }
         }
         let cols = ((left_w + gap) / (cell + gap)).floor().max(1.0) as usize;
-        let max_rows = ((b[3] - 36.0 * s - 30.0 * s) / (cell + gap)).floor().max(1.0) as usize;
+        let max_rows = ((b[3] - 36.0 * s - 30.0 * s - check_h) / (cell + gap)).floor().max(1.0) as usize;
         if items.is_empty() {
             let t = if self.from_vault && self.vault_asked {
                 tr("Looking in your vault...")
@@ -925,7 +1658,7 @@ impl Market {
         if self.from_vault && items.len() > cols * max_rows {
             let total_rows = items.len().div_ceil(cols);
             self.row = self.row.min(total_rows.saturating_sub(max_rows));
-            self.pager(ui, b[0], b[1] + b[3] - 26.0 * s, total_rows, s, mouse);
+            self.pager(ui, b[0], b[1] + b[3] - check_h - 26.0 * s, total_rows, s, mouse);
         }
         // Remember the item behind an inventory pick, for the summary.
         if let Some((Pick::Inv(slot), _)) = self.pick {
@@ -935,47 +1668,90 @@ impl Market {
                 self.pick = None;
             }
         }
+        if self.deals {
+            let picked = self.pick.map(|(_, i)| i).filter(|&i| i > 0).map(|i| i as u16);
+            self.draw_price_check(ui, [b[0], b[1] + b[3] - check_h, left_w, check_h], picked, s, mouse);
+        }
 
-        // The listing: the item, the price, the days, what we'd get.
+        // The listing: the item, fixed price or auction, the price, the days, what we'd get.
         let px = b[0] + left_w + 24.0 * s;
         let pr = [px, b[1], b[0] + b[2] - px, b[3]];
-        theme::frame(ui.renderer, pr, 8.0 * s, s.max(1.0), (color::BORDER, 1.0), ((color::INSET_TOP, 0.9), (color::INSET_BOTTOM, 0.9)));
+        Self::inset(ui, pr, s);
         let ix = pr[0] + 18.0 * s;
+        let iw = pr[2] - 36.0 * s;
         let mut y = pr[1] + 16.0 * s;
         match self.pick {
             Some((_, item)) if item > 0 => {
                 let ir = [ix, y, 56.0 * s, 56.0 * s];
                 self.item(ui, ir, item, 0, [0; 4], Some(color::ACCENT), mouse, s, "");
-                ui.label(&name_of(ui.data, item), ix + 68.0 * s, y + 8.0 * s, font(16.0), true, color::TEXT);
+                ui.label_fit(&name_of(ui.data, item), ix + 68.0 * s, y + 8.0 * s, iw - 68.0 * s, font(16.0), true, color::TEXT);
                 let tier = tier_label(ui.data, item);
                 let sub = if self.from_vault { tf!("{tier} · from your vault", tier) } else { tf!("{tier} · from your inventory", tier) };
                 ui.label(sub.trim_start_matches(" · "), ix + 68.0 * s, y + 32.0 * s, font(12.0), false, color::TEXT_MUTED);
             }
             _ => ui.label(tr("Pick an item on the left to sell it."), ix, y + 18.0 * s, font(14.0), false, color::TEXT_MUTED),
         }
-        y += 76.0 * s;
+        y += 72.0 * s;
+        let auction = self.sell_auction && self.deals;
+        if self.deals {
+            self.chips(ui, ix, y, &[(Hit::Auction(false), tr("Fixed price"), !auction), (Hit::Auction(true), tr("Auction"), auction)], s, mouse);
+            y += 34.0 * s;
+        }
         let gold = self.sell_gold;
-        ui.label(if gold { tr("Price in gold") } else { tr("Price in fame") }, ix, y, font(12.0), true, color::TEXT_DIM);
+        let price_label = match (auction, gold) {
+            (true, true) => tr("Starting bid in gold"),
+            (true, false) => tr("Starting bid in fame"),
+            (false, true) => tr("Price in gold"),
+            (false, false) => tr("Price in fame"),
+        };
+        ui.label(price_label, ix, y, font(12.0), true, color::TEXT_DIM);
         if self.gold_tax > 0 {
             // for fame or for gold, beside the label
             let (fl, gl) = (tr("Fame"), tr("Gold"));
-            let cw = ui.measure(fl, font(12.0), true) + ui.measure(gl, font(12.0), true) + 50.0 * s;
-            self.chips(ui, pr[0] + pr[2] - 18.0 * s - cw, y - 6.0 * s, &[(Hit::Currency(false), fl, !gold), (Hit::Currency(true), gl, gold)], s, mouse);
+            let cw = Self::chips_width(ui, &[fl, gl], s);
+            self.chips(ui, ix + iw - cw, y - 6.0 * s, &[(Hit::Currency(false), fl, !gold), (Hit::Currency(true), gl, gold)], s, mouse);
         }
-        let fr = [ix, y + 20.0 * s, pr[2] - 36.0 * s, 34.0 * s];
+        let fr = [ix, y + 20.0 * s, iw, 34.0 * s];
         let price = self.price.clone();
-        let shown = price.parse::<i32>().map_or(String::new(), fame);
-        Self::field(ui, fr, &shown, if gold { tr("How much gold?") } else { tr("How much fame?") }, self.typing_price, s, now);
-        self.hits.push((Hit::Price, fr));
-        y += 66.0 * s;
+        self.amount_field(ui, fr, &price, if gold { tr("How much gold?") } else { tr("How much fame?") }, Focus::Price, s, now);
+        y += 64.0 * s;
+        if auction {
+            ui.label(tr("Buy-now price (optional)"), ix, y, font(12.0), true, color::TEXT_DIM);
+            let br = [ix, y + 20.0 * s, iw, 34.0 * s];
+            let buyout = self.buyout.clone();
+            self.amount_field(ui, br, &buyout, tr("None: bids only"), Focus::Buyout, s, now);
+            y += 64.0 * s;
+        }
         ui.label(tr("Lasts"), ix, y, font(12.0), true, color::TEXT_DIM);
         let days: Vec<(Hit, String, bool)> = DAYS.iter().map(|&d| (Hit::Days(d), tn!(d, "{n} day|{n} days"), d == self.days)).collect();
         let days_ref: Vec<(Hit, &str, bool)> = days.iter().map(|(h, l, on)| (*h, l.as_str(), *on)).collect();
-        self.chips(ui, ix, y + 20.0 * s, &days_ref, s, mouse);
-        y += 60.0 * s;
+        self.chips(ui, ix + 60.0 * s, y - 4.0 * s, &days_ref, s, mouse);
+        y += 32.0 * s;
+        if self.deals && !auction {
+            // Accept offers: a box ticked by default
+            let on = !self.sell_no_offers;
+            let label = tr("Accept offers");
+            let bs = 18.0 * s;
+            let hit = [ix, y - 2.0 * s, bs + 10.0 * s + ui.measure(label, font(12.5), true), bs + 4.0 * s];
+            let over = inside(hit, mouse);
+            let bx = [ix, y, bs, bs];
+            theme::fill(ui.renderer, bx, 4.0 * s, if on { color::ACCENT } else { color::FIELD }, 1.0);
+            theme::frame(ui.renderer, bx, 4.0 * s, s.max(1.0), (if on || over { color::ACCENT } else { color::BORDER_HI }, 1.0), ((color::FIELD, 0.0), (color::FIELD, 0.0)));
+            if on {
+                theme::fill(ui.renderer, [bx[0] + 5.0 * s, bx[1] + 5.0 * s, bs - 10.0 * s, bs - 10.0 * s], 2.0 * s, color::ACCENT_TEXT, 1.0);
+            }
+            ui.label(label, ix + bs + 10.0 * s, y + (bs - font(12.5) * 1.22) / 2.0, font(12.5), true, if on { color::TEXT } else { color::TEXT_DIM });
+            self.hits.push((Hit::TakeOffers, hit));
+            y += 30.0 * s;
+        }
         let p: i32 = self.price.parse().unwrap_or(0);
-        if p > 0 {
-            let tax = self.tax_of(gold);
+        let tax = self.tax_of(gold);
+        if auction {
+            if p > 0 {
+                let t = tf!("Bids start at {amount}; the highest wins when it ends ({tax}% tax).", amount = amount(p, gold), tax);
+                ui.label_fit(&t, ix, y, iw, font(12.5), false, color::TEXT_DIM);
+            }
+        } else if p > 0 {
             let net = p - p * tax / 100;
             let (pays, gets) = if gold {
                 (tf!("Buyers pay {price} gold", price = fame(p)), tf!("You get {net} gold ({tax}% tax)", net = fame(net), tax))
@@ -989,15 +1765,15 @@ impl Market {
         let sy = pr[1] + pr[3] - 92.0 * s;
         ui.label(&tf!("{mine} of {limit} listings in use", mine, limit = self.limit), ix, sy, font(12.0), false, color::TEXT_MUTED);
         if self.slot_price > 0 {
-            let confirming = self.confirm.is_some_and(|(c, _)| c == SLOT_CONFIRM);
+            let confirming = self.confirm.is_some_and(|(c, _)| c == Confirm::Slot);
             let label = if confirming { tf!("Confirm: {price} fame", price = fame(self.slot_price)) } else { tf!("+1 slot: {price} fame", price = fame(self.slot_price)) };
             let bw = ui.measure(&label, font(12.0), true) + 24.0 * s;
             let sb = [pr[0] + pr[2] - 18.0 * s - bw, sy - 6.0 * s, bw, 26.0 * s];
             ui.button(sb, &label, if confirming { Kind::Danger } else { Kind::Secondary }, inside(sb, mouse), s * 0.75);
             self.hits.push((Hit::BuySlot, sb));
         }
-        let lb = [ix, pr[1] + pr[3] - 66.0 * s, pr[2] - 36.0 * s, 44.0 * s];
-        ui.button(lb, tr("List on the Marketplace"), Kind::Primary, inside(lb, mouse), s);
+        let lb = [ix, pr[1] + pr[3] - 66.0 * s, iw, 44.0 * s];
+        ui.button(lb, if auction { tr("Start the auction") } else { tr("List on the Marketplace") }, Kind::Primary, inside(lb, mouse), s);
         self.hits.push((Hit::List, lb));
     }
 
@@ -1005,7 +1781,7 @@ impl Market {
         let font = |size: f32| (size * s).round().max(9.0);
         let now = self.server_now();
         let mine: Vec<MarketListing> = self.listings.iter().filter(|l| self.mine(l)).cloned().collect();
-        theme::frame(ui.renderer, b, 8.0 * s, s.max(1.0), (color::BORDER, 1.0), ((color::INSET_TOP, 0.9), (color::INSET_BOTTOM, 0.9)));
+        Self::inset(ui, b, s);
         if mine.is_empty() {
             ui.label(tr("You're not selling anything. List an item on the Sell tab."), b[0] + 16.0 * s, b[1] + 16.0 * s, font(14.0), false, color::TEXT_MUTED);
         }
@@ -1026,24 +1802,134 @@ impl Market {
             let ir = [rr[0] + 4.0 * s, rr[1] + 2.0 * s, rr[3] - 4.0 * s, rr[3] - 4.0 * s];
             self.item(ui, ir, l.item_type as i32, l.stack, [l.offensive as u32, l.defensive as u32, l.misc as u32, 0], None, mouse, s, "");
             let tx = ir[0] + ir[2] + 12.0 * s;
-            ui.label(&name_of(ui.data, l.item_type as i32), tx, rr[1] + 6.0 * s, font(14.0), true, color::TEXT);
+            let tw = rr[2] - (tx - rr[0]) - 130.0 * s;
+            ui.label_fit(&name_of(ui.data, l.item_type as i32), tx, rr[1] + 6.0 * s, tw, font(14.0), true, color::TEXT);
             let gold = self.gold.contains(&l.id);
-            let net = l.price - l.price * self.tax_of(gold) / 100;
-            let (price, net, time) = (fame(l.price), fame(net), left(l.end as i64 - now));
-            let line = if gold { tf!("{price} gold · you get {net} · {time} left", price, net, time) } else { tf!("{price} fame · you get {net} · {time} left", price, net, time) };
-            ui.label(&line, tx, rr[1] + 26.0 * s, font(12.0), false, color::TEXT_MUTED);
+            let time = left(l.end as i64 - now);
+            let auction = self.auctions.get(&l.id);
+            let (line, col) = match auction {
+                Some(a) if a.top_bid > 0 => (tf!("Top bid {amount} by {bidder} · {time} left", amount = amount(a.top_bid, gold), bidder = a.top_bidder, time), color::GOOD),
+                Some(_) => (tf!("Auction from {amount} · no bids yet · {time} left", amount = amount(l.price, gold), time), color::TEXT_MUTED),
+                None => {
+                    let net = l.price - l.price * self.tax_of(gold) / 100;
+                    let (price, net) = (fame(l.price), fame(net));
+                    let mut line = if gold { tf!("{price} gold · you get {net} · {time} left", price, net, time) } else { tf!("{price} fame · you get {net} · {time} left", price, net, time) };
+                    let offers = self.offers_in.iter().filter(|o| o.listing == l.id).count();
+                    if offers > 0 {
+                        line = format!("{line} · {}", tn!(offers, "{n} offer|{n} offers"));
+                    }
+                    (line, if offers > 0 { color::GOOD } else { color::TEXT_MUTED })
+                }
+            };
+            ui.label_fit(&line, tx, rr[1] + 26.0 * s, tw, font(12.0), false, col);
             let bb = [rr[0] + rr[2] - 118.0 * s, rr[1] + 8.0 * s, 112.0 * s, rr[3] - 16.0 * s];
-            ui.button(bb, tr("Take back"), Kind::Danger, inside(bb, mouse), s * 0.85);
-            self.hits.push((Hit::Cancel(l.id), bb));
+            if auction.is_some_and(|a| a.top_bid > 0) {
+                let t = tr("Has bids");
+                let w = ui.measure(t, font(12.0), true);
+                ui.label(t, bb[0] + (bb[2] - w) / 2.0, bb[1] + 8.0 * s, font(12.0), true, color::TEXT_MUTED);
+            } else {
+                ui.button(bb, tr("Take back"), Kind::Danger, inside(bb, mouse), s * 0.85);
+                self.hits.push((Hit::Cancel(l.id), bb));
+            }
         }
         self.pager(ui, b[0] + 10.0 * s, b[1] + b[3] - 30.0 * s, mine.len(), s, mouse);
+    }
+
+    /// Offers on our listings (to accept or turn down), and ours (to take back).
+    fn draw_offers(&mut self, ui: &mut Ui, b: [f32; 4], s: f32, mouse: (f64, f64)) {
+        let font = |size: f32| (size * s).round().max(9.0);
+        let now = self.server_now();
+        let half = (b[3] - 12.0 * s) / 2.0;
+        let row_h = 48.0 * s;
+        // Offers on our listings.
+        ui.label(tr("Offers on your listings"), b[0], b[1], font(13.0), true, color::TEXT_DIM);
+        let top = [b[0], b[1] + 22.0 * s, b[2], half - 22.0 * s];
+        Self::inset(ui, top, s);
+        let ins: Vec<MarketOfferIn> = self.offers_in.clone();
+        if ins.is_empty() {
+            ui.label(tr("No one has made an offer on your listings."), top[0] + 16.0 * s, top[1] + 14.0 * s, font(13.0), false, color::TEXT_MUTED);
+        }
+        let fit = (((top[3] - 8.0 * s) / row_h).floor() as usize).max(1);
+        for (i, o) in ins.iter().take(fit).enumerate() {
+            let Some(l) = self.listings.iter().find(|l| l.id == o.listing).cloned() else { continue };
+            let rr = [top[0] + 6.0 * s, top[1] + 4.0 * s + i as f32 * row_h, top[2] - 12.0 * s, row_h - 4.0 * s];
+            Self::row_back(ui, rr, i, mouse, s);
+            let gold = self.gold.contains(&l.id);
+            let ir = [rr[0] + 4.0 * s, rr[1] + 2.0 * s, rr[3] - 4.0 * s, rr[3] - 4.0 * s];
+            self.item(ui, ir, l.item_type as i32, l.stack, [l.offensive as u32, l.defensive as u32, l.misc as u32, 0], None, mouse, s, "");
+            let tx = ir[0] + ir[2] + 10.0 * s;
+            let tw = rr[2] - (tx - rr[0]) - 220.0 * s;
+            ui.label_fit(&name_of(ui.data, l.item_type as i32), tx, rr[1] + 4.0 * s, tw, font(13.5), true, color::TEXT);
+            let auction = self.auctions.contains_key(&l.id);
+            let line = if auction {
+                tf!("{bidder} leads with {amount} · ends in {time}", bidder = o.bidder, amount = amount(o.amount, gold), time = left(l.end as i64 - now))
+            } else {
+                tf!("{bidder} offers {amount} · you asked {price}", bidder = o.bidder, amount = amount(o.amount, gold), price = amount(l.price, gold))
+            };
+            ui.label_fit(&line, tx, rr[1] + 23.0 * s, tw, font(12.0), false, if gold { color::GOLD } else { color::ACCENT });
+            if auction {
+                let t = tr("Wins when it ends");
+                let w = ui.measure(t, font(12.0), false);
+                ui.label(t, rr[0] + rr[2] - w - 12.0 * s, rr[1] + 14.0 * s, font(12.0), false, color::TEXT_MUTED);
+            } else {
+                let (b1, b2) = ([rr[0] + rr[2] - 204.0 * s, rr[1] + 6.0 * s, 98.0 * s, rr[3] - 12.0 * s], [rr[0] + rr[2] - 100.0 * s, rr[1] + 6.0 * s, 94.0 * s, rr[3] - 12.0 * s]);
+                let confirming = self.confirm.is_some_and(|(c, _)| c == Confirm::Accept(o.id));
+                ui.button(b1, if confirming { tr("Confirm") } else { tr("Accept") }, if confirming { Kind::Danger } else { Kind::Primary }, inside(b1, mouse), s * 0.8);
+                self.hits.push((Hit::Accept(o.id), b1));
+                ui.button(b2, tr("Decline"), Kind::Secondary, inside(b2, mouse), s * 0.8);
+                self.hits.push((Hit::Decline(o.id), b2));
+            }
+        }
+        if ins.len() > fit {
+            let t = tf!("And {n} more", n = ins.len() - fit);
+            ui.label(&t, top[0] + 16.0 * s, top[1] + top[3] - 18.0 * s, font(11.5), false, color::TEXT_MUTED);
+        }
+
+        // Ours.
+        let y = b[1] + half + 12.0 * s;
+        ui.label(&tf!("Your offers and bids ({n}/{limit})", n = self.my_offers.len(), limit = self.max_offers), b[0], y, font(13.0), true, color::TEXT_DIM);
+        let bottom = [b[0], y + 22.0 * s, b[2], b[1] + b[3] - y - 22.0 * s];
+        Self::inset(ui, bottom, s);
+        let mine: Vec<MarketMyOffer> = self.my_offers.clone();
+        if mine.is_empty() {
+            ui.label(tr("You haven't made any offers. Make one from Browse."), bottom[0] + 16.0 * s, bottom[1] + 14.0 * s, font(13.0), false, color::TEXT_MUTED);
+        }
+        let fit = (((bottom[3] - 8.0 * s) / row_h).floor() as usize).max(1);
+        for (i, o) in mine.iter().take(fit).enumerate() {
+            let Some(l) = self.listings.iter().find(|l| l.id == o.listing).cloned() else { continue };
+            let rr = [bottom[0] + 6.0 * s, bottom[1] + 4.0 * s + i as f32 * row_h, bottom[2] - 12.0 * s, row_h - 4.0 * s];
+            Self::row_back(ui, rr, i, mouse, s);
+            let gold = self.gold.contains(&l.id);
+            let ir = [rr[0] + 4.0 * s, rr[1] + 2.0 * s, rr[3] - 4.0 * s, rr[3] - 4.0 * s];
+            self.item(ui, ir, l.item_type as i32, l.stack, [l.offensive as u32, l.defensive as u32, l.misc as u32, 0], None, mouse, s, "");
+            let tx = ir[0] + ir[2] + 10.0 * s;
+            let tw = rr[2] - (tx - rr[0]) - 130.0 * s;
+            ui.label_fit(&name_of(ui.data, l.item_type as i32), tx, rr[1] + 4.0 * s, tw, font(13.5), true, color::TEXT);
+            let auction = self.auctions.contains_key(&l.id);
+            let time = left(l.end as i64 - now);
+            let line = if auction {
+                tf!("Your bid of {amount} leads · ends in {time}", amount = amount(o.amount, gold), time)
+            } else {
+                tf!("You offered {amount} to {seller} · asking {price} · {time} left", amount = amount(o.amount, gold), seller = l.seller, price = amount(l.price, gold), time)
+            };
+            ui.label_fit(&line, tx, rr[1] + 23.0 * s, tw, font(12.0), false, if gold { color::GOLD } else { color::ACCENT });
+            let bb = [rr[0] + rr[2] - 118.0 * s, rr[1] + 6.0 * s, 112.0 * s, rr[3] - 12.0 * s];
+            if auction {
+                let t = tr("Leading");
+                let w = ui.measure(t, font(12.0), true);
+                ui.label(t, bb[0] + (bb[2] - w) / 2.0, bb[1] + 8.0 * s, font(12.0), true, color::GOOD);
+            } else {
+                ui.button(bb, tr("Take back"), Kind::Danger, inside(bb, mouse), s * 0.8);
+                self.hits.push((Hit::Withdraw(o.id), bb));
+            }
+        }
     }
 
     fn draw_box(&mut self, ui: &mut Ui, b: [f32; 4], s: f32, mouse: (f64, f64)) {
         let font = |size: f32| (size * s).round().max(9.0);
         let now = self.server_now();
         let list = [b[0], b[1], b[2], b[3] - 50.0 * s];
-        theme::frame(ui.renderer, list, 8.0 * s, s.max(1.0), (color::BORDER, 1.0), ((color::INSET_TOP, 0.9), (color::INSET_BOTTOM, 0.9)));
+        Self::inset(ui, list, s);
         if self.boxed.is_empty() {
             ui.label(tr("Your box is empty."), list[0] + 16.0 * s, list[1] + 16.0 * s, font(14.0), false, color::TEXT_MUTED);
         }
@@ -1082,21 +1968,14 @@ impl Market {
     fn draw_history(&mut self, ui: &mut Ui, b: [f32; 4], s: f32, mouse: (f64, f64)) {
         let font = |size: f32| (size * s).round().max(9.0);
         let now = self.server_now();
-        theme::frame(ui.renderer, b, 8.0 * s, s.max(1.0), (color::BORDER, 1.0), ((color::INSET_TOP, 0.9), (color::INSET_BOTTOM, 0.9)));
+        Self::inset(ui, b, s);
         if self.history.is_empty() {
             ui.label(tr("Nothing yet."), b[0] + 16.0 * s, b[1] + 16.0 * s, font(14.0), false, color::TEXT_MUTED);
         }
         let row_h = 40.0 * s;
         self.rows = (((b[3] - 40.0 * s) / row_h).floor() as usize).max(1);
         self.row = self.row.min(self.history.len().saturating_sub(self.rows));
-        let history: Vec<(MarketHistory, bool)> = self
-            .history
-            .iter()
-            .enumerate()
-            .skip(self.row)
-            .take(self.rows)
-            .map(|(i, h)| (h.clone(), self.history_gold.get(i).copied().unwrap_or(false)))
-            .collect();
+        let history: Vec<(MarketHistory, bool)> = self.history.iter().enumerate().skip(self.row).take(self.rows).map(|(i, h)| (h.clone(), self.history_gold.get(i).copied().unwrap_or(false))).collect();
         for (i, (h, gold)) in history.iter().enumerate() {
             let rr = [b[0] + 6.0 * s, b[1] + 6.0 * s + i as f32 * row_h, b[2] - 12.0 * s, row_h - 4.0 * s];
             if i % 2 == 0 {
@@ -1105,6 +1984,7 @@ impl Market {
             let ir = [rr[0] + 4.0 * s, rr[1] + 2.0 * s, rr[3] - 4.0 * s, rr[3] - 4.0 * s];
             self.item(ui, ir, h.item_type as i32, 0, [0; 4], None, mouse, s, "");
             let name = name_of(ui.data, h.item_type as i32);
+            let a = amount(h.price, *gold);
             let (text, col) = match h.kind {
                 1 if *gold => (tf!("Listed {name} for {price} gold", name, price = fame(h.price)), color::TEXT_DIM),
                 2 if *gold => (tf!("Sold {name} to {buyer} for {price} gold: you got {net}", name, buyer = h.other, price = fame(h.price), net = fame(h.net)), color::GOOD),
@@ -1114,12 +1994,20 @@ impl Market {
                 3 => (tf!("Bought {name} from {seller} for {price} fame", name, seller = h.other, price = fame(h.price)), color::ACCENT),
                 4 => (tf!("Took back {name}", name), color::TEXT_DIM),
                 5 => (tf!("{name} didn't sell in time", name), color::TEXT_MUTED),
+                6 => (tf!("Offered {amount} for {name}", amount = a, name), color::TEXT_DIM),
+                7 => (tf!("Bid {amount} on {name}", amount = a, name), color::TEXT_DIM),
+                8 => (tf!("Outbid on {name}: your {amount} came back", name, amount = a), color::TEXT_MUTED),
+                9 => (tf!("{seller} turned down your {amount} for {name}", seller = h.other, amount = a, name), color::TEXT_MUTED),
+                10 => (tf!("{name} went: your offer of {amount} came back", name, amount = a), color::TEXT_MUTED),
+                11 => (tf!("Took back your offer of {amount} for {name}", amount = a, name), color::TEXT_DIM),
+                12 => (tf!("Asked to buy {n} × {name} at {amount} each", n = h.net, name, amount = a), color::TEXT_DIM),
+                13 => (tf!("Buy order for {name} ended: {n} not bought", name, n = h.net), color::TEXT_MUTED),
                 _ => (name, color::TEXT_DIM),
             };
             let tx = ir[0] + ir[2] + 10.0 * s;
-            ui.label(&text, tx, rr[1] + (rr[3] - font(13.0) * 1.22) / 2.0, font(13.0), true, col);
             let t = ago(now - h.time as i64);
             let tw = ui.measure(&t, font(12.0), false);
+            ui.label_fit(&text, tx, rr[1] + (rr[3] - font(13.0) * 1.22) / 2.0, rr[2] - (tx - rr[0]) - tw - 24.0 * s, font(13.0), true, col);
             ui.label(&t, rr[0] + rr[2] - tw - 10.0 * s, rr[1] + (rr[3] - font(12.0) * 1.22) / 2.0, font(12.0), false, color::TEXT_MUTED);
         }
         self.pager(ui, b[0], b[1] + b[3] - 28.0 * s, self.history.len(), s, mouse);
@@ -1151,7 +2039,42 @@ mod tests {
             history_currencies: None,
             fame_tax_removed: None,
             gold_tax_removed: None,
+            max_offers: None,
+            max_orders: None,
+            max_order_qty: None,
+            bid_step: None,
+            auctions: None,
+            orders: None,
+            prices: None,
+            my_offers: None,
+            offers_to_me: None,
         })
+    }
+
+    /// An answer from a 2.6.12 server: the deals' limits, each listing's auction (or none).
+    fn with_deals(e: Event, auctions: Vec<MarketAuction>) -> Event {
+        let Event::Listings(mut m) = e else { unreachable!() };
+        m.gold_tax = Some(10);
+        m.listing_currencies = Some(List16(vec![1; m.listings.len()]));
+        m.history_currencies = Some(List16(Vec::new()));
+        m.fame_tax_removed = Some(0);
+        m.gold_tax_removed = Some(0);
+        (m.max_offers, m.max_orders, m.max_order_qty, m.bid_step) = (Some(10), Some(10), Some(20), Some(5));
+        m.auctions = Some(List16(auctions));
+        m.orders = Some(List16(Vec::new()));
+        m.prices = Some(List16(Vec::new()));
+        m.my_offers = Some(List16(Vec::new()));
+        m.offers_to_me = Some(List16(Vec::new()));
+        Event::Listings(m)
+    }
+
+    fn fixed() -> MarketAuction {
+        MarketAuction { auction: false, buyout: 0, top_bid: 0, top_bidder: String::new(), bids: 0, offers: true }
+    }
+
+    fn hit(m: &mut Market, h: Hit) -> Vec<Act> {
+        m.hits = vec![(h, [0.0, 0.0, 10.0, 10.0])];
+        m.click((5.0, 5.0), &GameData::default())
     }
 
     #[test]
@@ -1169,7 +2092,7 @@ mod tests {
         m.click((5.0, 5.0), &data);
         m.pick = Some((Pick::Inv(4), 9));
         m.price = "300".into();
-        assert_eq!(m.click((25.0, 5.0), &data), vec![Act::Sell { from_vault: false, chest: 0, slot: 4, price: 300, hours: 0, gold: true }]);
+        assert_eq!(m.click((25.0, 5.0), &data), vec![Act::Sell { from_vault: false, chest: 0, slot: 4, price: 300, hours: 0, gold: true, auction: false, buyout: 0, offers: true, deals: false }]);
         // an older server: fame only
         m.event(answer(Vec::new(), 3, false));
         assert!(!m.sell_gold && m.gold.is_empty());
@@ -1207,10 +2130,8 @@ mod tests {
         shown.sort_by_key(|&i| ls[i].price);
         assert_eq!(shown, vec![1, 0]);
         // Buy: a first click only asks to confirm
-        m.hits = vec![(Hit::Buy(2), [0.0, 0.0, 10.0, 10.0])];
-        let data = GameData::default();
-        assert!(m.click((5.0, 5.0), &data).is_empty());
-        assert_eq!(m.click((5.0, 5.0), &data), vec![Act::Buy(2, 10)]);
+        assert!(hit(&mut m, Hit::Buy(2)).is_empty());
+        assert_eq!(hit(&mut m, Hit::Buy(2)), vec![Act::Buy(2, 10)]);
     }
 
     #[test]
@@ -1218,22 +2139,20 @@ mod tests {
         let mut m = Market { open: true, ..Default::default() };
         m.event(answer(Vec::new(), 1, false));
         assert_eq!(m.slot_price, 500);
-        let data = GameData::default();
-        m.hits = vec![(Hit::BuySlot, [0.0, 0.0, 10.0, 10.0])];
-        assert!(m.click((5.0, 5.0), &data).is_empty());
-        assert_eq!(m.click((5.0, 5.0), &data), vec![Act::BuySlot(500)]);
+        assert!(hit(&mut m, Hit::BuySlot).is_empty());
+        assert_eq!(hit(&mut m, Hit::BuySlot), vec![Act::BuySlot(500)]);
         // the confirmation lapses
         m.now = 0;
-        assert!(m.click((5.0, 5.0), &data).is_empty());
+        assert!(hit(&mut m, Hit::BuySlot).is_empty());
         m.tick(CONFIRM_MS + 1);
-        assert!(m.click((5.0, 5.0), &data).is_empty());
+        assert!(hit(&mut m, Hit::BuySlot).is_empty());
         // an older server sends no price: nothing to buy
         let Event::Listings(mut old) = answer(Vec::new(), 1, false) else { unreachable!() };
         old.slot_price = None;
         m.event(Event::Listings(old));
         m.confirm = None;
-        assert!(m.click((5.0, 5.0), &data).is_empty());
-        assert!(m.click((5.0, 5.0), &data).is_empty());
+        assert!(hit(&mut m, Hit::BuySlot).is_empty());
+        assert!(hit(&mut m, Hit::BuySlot).is_empty());
     }
 
     #[test]
@@ -1243,5 +2162,85 @@ mod tests {
         assert!(m.tick(NO_ANSWER + 1).is_empty());
         assert!(m.unsupported);
         assert!(m.message.as_ref().is_some_and(|(_, err)| *err));
+    }
+
+    #[test]
+    fn an_offer_or_a_bid_goes_from_its_bar_and_an_auction_is_bought_at_its_buy_now_price() {
+        let mut m = Market { open: true, ..Default::default() };
+        let auction = MarketAuction { auction: true, buyout: 900, top_bid: 200, top_bidder: "X".into(), bids: 2, offers: false };
+        m.event(with_deals(answer(vec![listing(1, 500, 1, 9, "A"), listing(2, 100, 3, 5, "B")], 2, false), vec![fixed(), auction]));
+        assert!(m.deals && m.auctions.contains_key(&2) && !m.auctions.contains_key(&1) && m.no_offers.is_empty());
+        // an offer on a fixed price starts empty, typed in, sent
+        hit(&mut m, Hit::Offer(1));
+        assert_eq!((m.offering, m.focus, m.offer.as_str()), (Some(1), Focus::Offer, ""));
+        m.key(KeyCode::KeyA, Some("3x5"), &GameData::default());
+        assert_eq!(hit(&mut m, Hit::SendOffer), vec![Act::Offer(1, 35)]);
+        // a bid starts at the least it may be: the top bid and 5%
+        hit(&mut m, Hit::Offer(2));
+        assert_eq!(m.offer, "210");
+        assert_eq!(hit(&mut m, Hit::SendOffer), vec![Act::Offer(2, 210)]);
+        // Escape closes the bar before the window
+        m.key(KeyCode::Escape, None, &GameData::default());
+        assert!(m.open && m.offering.is_none());
+        // Buy now: at the buy-now price, after a second click
+        assert!(hit(&mut m, Hit::Buy(2)).is_empty());
+        assert_eq!(hit(&mut m, Hit::Buy(2)), vec![Act::Buy(2, 900)]);
+        // an auction without one can't be bought
+        let none = MarketAuction { buyout: 0, ..m.auctions[&2].clone() };
+        m.auctions.insert(2, none);
+        assert!(hit(&mut m, Hit::Buy(2)).is_empty() && hit(&mut m, Hit::Buy(2)).is_empty());
+        assert_eq!((min_bid(100, 0, 5), min_bid(100, 10, 5), min_bid(100, 1000, 5)), (100, 11, 1050));
+    }
+
+    #[test]
+    fn an_auction_is_listed_with_its_buy_now_price_only_where_the_server_has_deals() {
+        let mut m = Market { open: true, ..Default::default() };
+        m.event(with_deals(answer(Vec::new(), 1, false), Vec::new()));
+        m.pick = Some((Pick::Inv(5), 9));
+        hit(&mut m, Hit::Auction(true));
+        m.price = "100".into();
+        m.buyout = "50".into();
+        assert!(hit(&mut m, Hit::List).is_empty());
+        assert!(m.message.as_ref().is_some_and(|(_, err)| *err));
+        m.buyout = "800".into();
+        m.days = 1;
+        assert_eq!(hit(&mut m, Hit::List), vec![Act::Sell { from_vault: false, chest: 0, slot: 5, price: 100, hours: 24, gold: false, auction: true, buyout: 800, offers: false, deals: true }]);
+        // a fixed price, the box unticked: no offers
+        hit(&mut m, Hit::Auction(false));
+        hit(&mut m, Hit::TakeOffers);
+        assert_eq!(hit(&mut m, Hit::List), vec![Act::Sell { from_vault: false, chest: 0, slot: 5, price: 100, hours: 24, gold: false, auction: false, buyout: 0, offers: false, deals: true }]);
+        hit(&mut m, Hit::TakeOffers);
+        hit(&mut m, Hit::Auction(true));
+        // an older server: fixed prices only, and no Wanted or Offers tab
+        m.tab = Tab::Offers;
+        m.event(answer(Vec::new(), 2, false));
+        assert!(!m.deals && !m.sell_auction && m.tab == Tab::Browse);
+        assert_eq!(hit(&mut m, Hit::List), vec![Act::Sell { from_vault: false, chest: 0, slot: 5, price: 100, hours: 24, gold: false, auction: false, buyout: 0, offers: true, deals: false }]);
+    }
+
+    #[test]
+    fn a_buy_order_is_posted_filled_and_accepted_offers_ask_twice() {
+        let mut m = Market { open: true, order_qty: 1, order_days: 3, ..Default::default() };
+        let Event::Listings(mut a) = with_deals(answer(vec![listing(1, 500, 1, 9, "A")], 2, false), vec![fixed()]) else { unreachable!() };
+        a.orders = Some(List16(vec![MarketOrder { id: 7, item_type: 0x0a01, price: 300, currency: 0, qty: 5, filled: 1, buyer: "W".into(), end: 99 }]));
+        a.offers_to_me = Some(List16(vec![MarketOfferIn { id: 9, listing: 1, bidder: "O".into(), amount: 450, time: 3 }]));
+        m.event(Event::Listings(a));
+        assert!(hit(&mut m, Hit::PostOrder).is_empty());
+        hit(&mut m, Hit::OrderPick(0x0a02));
+        assert_eq!(m.focus, Focus::OrderPrice);
+        m.key(KeyCode::KeyA, Some("250"), &GameData::default());
+        hit(&mut m, Hit::OrderQty(5));
+        hit(&mut m, Hit::OrderCurrency(true));
+        assert_eq!(hit(&mut m, Hit::PostOrder), vec![Act::Order { item: 0x0a02, price: 250, qty: 5, hours: 72, gold: true }]);
+        // selling to an order: at its price, the second click
+        assert!(hit(&mut m, Hit::Fill(7, 6)).is_empty());
+        assert_eq!(hit(&mut m, Hit::Fill(7, 6)), vec![Act::Fill(7, 6, 300)]);
+        assert!(hit(&mut m, Hit::Accept(9)).is_empty());
+        assert_eq!(hit(&mut m, Hit::Accept(9)), vec![Act::Accept(9, 450)]);
+        assert_eq!(hit(&mut m, Hit::Decline(9)), vec![Act::Decline(9)]);
+        // a price check is asked for once per item
+        m.want_sales = Some(0x0a02);
+        assert_eq!(m.tick(1), vec![Act::Prices(0x0a02)]);
+        assert!(!m.tick(2).contains(&Act::Prices(0x0a02)));
     }
 }
