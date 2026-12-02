@@ -20,7 +20,7 @@ Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Froze
 - **See how much tax the Marketplace has removed:** the Browse tab shows cumulative fame and gold sales tax since tracking began.
 
 ### Pets
-- **A pet used from a vault chest keeps its level:** a pet's generator used straight from a vault chest (or a bag) brought the pet out at level 1, and its food stayed behind on the emptied slot. It now comes out at its level, grown size and tuning, just as it does from your inventory.
+- **A pet used from a vault chest keeps its level:** a pet's generator used straight from a vault chest (or a bag) brought the pet out at level 1, and its food stayed behind on the emptied slot. It now comes out at its level, grown size and tuning, just as it does from your inventory. And using a new pet's generator with a full inventory no longer sends the fed pet's generator to the Gift Chest at level 1: the game asks you to make room first.
 - **Player sprites:** new looks drawn by players in the Sprite Editor: Soul Mask (by Alas), Soul Mask (by Alas).
 
 ## Details
@@ -85,6 +85,7 @@ Release 2.6.12: see the Marketplace's total fame and gold tax removed; the Froze
 
 ### Pet stones used from a container
 - **What and why:** `Player.UseItem.cs` read a used pet generator's slot data (its food, grown sizes and tuning) only when it was used from the player's own inventory (`container == this`). Used from a vault chest or a bag, the pet came out at level 1 and the food was left as data on the empty slot, where it then travelled with swaps of that slot. A player (dandoy) lost a level-30 Lil' Wine Cellar Oryx this way, about 6,800 fame of feeding. Now the data is read and cleared from whatever container the generator was used from, and put back on the stone if the use fails.
+- **Full inventory:** using a pet's generator while another pet is out gives the old pet's generator back with its food in its slot data, or into the Gift Chest, which keeps no data, when there's no free slot. Using it from the inventory frees its own slot, but used from a vault chest, a bag, the Gift Chest or the backpack's swap-out row with a full inventory the old pet came back at level 1 (dandoy lost his level-30 Lil' Wine Cellar Oryx again this way on 11-29). Now `UseItem` refuses ("Make room in your inventory for your pet's stone first.", as `/removepet` and the Pen Keeper already did) when the pet out has food or growth, there's no free slot, and the use doesn't free one (`FreesStoneSlot`).
 - **Files:** `source/WorldServer/core/objects/player/Player.UseItem.cs`, the changelog.
 - **Deploys:** world server only. Nobody is disconnected. Redis: nothing migrated. dandoy's level (56,705 food on his Lil' Wine Cellar Oryx, char 476.9) is restored by hand while he's offline (food set to 56,705, the leftover data on an empty slot cleared). A scan of every account found only one other leftover: 56,705 food on dandoy's char 3 armor slot from 11-26, left as found (which pet it was isn't known).
 - **Not done:** pets out when a character dies still die with it, which the wiki doesn't say. Other empty-slot data left by this bug on other accounts isn't cleaned up.
@@ -112,7 +113,7 @@ Sprites players drew in the Sprite Editor and admins approved, taken in by `tool
 
 - Cooldown countdowns: Rust client tests and server build; not tried in game.
 
-- Pet stones from a container: `dotnet build` and `dotnet test` (572 passed); not tried in game.
+- Pet stones from a container and with a full inventory: `dotnet build` and `dotnet test` (579 passed); not tried in game.
 
 - Frozen Court floors: `dotnet test` (IceTomb, BehaviorStates, ElderDungeons, ArenaSeason2: 114 passed); the hazard tiles rendered on the hall's marble, sigil and rim before and after; `build_ice_tomb.py` rerun changes only the grounds' XML and the 8x8 sheet.
 - Player sprites: `python tools/community_sprites.py apply` drew them into the sheets and pointed the items at them; check them in a `--shot` of the client.
