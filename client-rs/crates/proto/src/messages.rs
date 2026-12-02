@@ -264,6 +264,8 @@ messages! {
         },
         // An item's last sales, newest first (after MarketDeal 8).
         179 => MarketPrices { item_type: u16, sales: List16<MarketSale> },
+        // An auction's bids, newest first (after MarketDeal 9; 2.7.1 servers).
+        180 => MarketBids { listing: i32, bids: List16<MarketBid> },
         // How a Marketplace action went: what to tell the player, our fame now and (a newer
         // server) our gold.
         125 => MarketResult { ok: bool, message: String, fame: i32, gold: Option<i32> },
@@ -482,7 +484,8 @@ messages! {
         // accept offer `id` (at the `amount` we saw), 4 turn it down, 5 post a buy order for item
         // type `id`, `qty` at `amount` each for `hours` in `currency` (0 gold, 1 fame), 6 sell
         // inventory `slot`'s item to order `id` (at the `amount` we saw), 7 cancel our order
-        // `id`, 8 ask for item type `id`'s last sales (MarketPrices).
+        // `id`, 8 ask for item type `id`'s last sales (MarketPrices), 9 ask for auction `id`'s
+        // bids (MarketBids; a 2.7.0 server answers that it doesn't know it).
         178 => MarketDeal { action: u8, id: i32, amount: i32, slot: u8, qty: i16, hours: i32, currency: u8 },
         // A visit request: 1 lets them in, 0 doesn't; 255 (id unused), once in each world, says
         // we can show VisitRequests. An older server doesn't know it (one unknown message per

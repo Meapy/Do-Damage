@@ -734,12 +734,16 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
-- **Auction bids announced, an auctions filter** (2026-12-02; `Marketplace.AnnounceBid`, `tools/discord/dodmg.py`):
+- **Auction bids announced, who's bidding, an auctions filter** (2026-12-02; `Marketplace.AnnounceBid`, `tools/discord/dodmg.py`):
   each bid on an auction, not a hidden admin's, gets a Marketplace chat line on every world server
   and a `market.feed` entry (`kind` "bid", the bidder as `buyer`), which the bot posts to
   #marketplace. Offers on fixed-price listings stay private. World server and Discord bot. The
   Rust client's Browse tab gains a sale filter (`market.rs` `Sale`: Fixed price or Auctions
-  chips at the search row's right, only where the server has auctions).
+  chips at the search row's right, only where the server has auctions). Who's bidding: the bid
+  script also pushes each auction bid onto `market.bids.<listing>` (`{b, a, t}`, the last 50, 14
+  days after the last bid); `MarketDeal` action 9 asks for them and `MARKET_BIDS` (180) answers.
+  Clicking an auction's row in the Rust client opens a panel with them (bids from before 2.7.1
+  weren't kept: it names the top bidder instead). World server and client ship together.
 - **The Unforgotten Scepter and the Royal Guard** (2026-12-02; `Player.RoyalGuard.cs`,
   `Player.Decree.cs`, `AllyTargets.cs`, `BehaviorDb.DoomedAllies.cs`, `BehaviorDb.Shatters.cs`):
   the Elder Forgotten King's white bag for the King (0x58C4 in both `CustomItems.xml`, 0.4% in his

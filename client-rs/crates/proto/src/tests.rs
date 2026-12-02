@@ -391,6 +391,10 @@ fn marketplace_messages_match_market_handlers() {
     let ServerMessage::MarketPrices(p) = ServerMessage::decode(179, &body).unwrap() else { panic!() };
     assert_eq!((p.item_type, p.sales.len(), p.sales[0].price, p.sales[1].currency, p.sales[1].time), (0x0a01, 2, 500, 0, 90));
     assert_eq!((p.sales[0].expired, p.sales[1].expired), (0, 1));
+    // MarketBids.Write: the listing, then each bid's bidder, amount and time
+    let body = B::default().i32(42).i16(2).utf("Meapy").i32(300).i32(90).utf("Tester").i32(200).i32(80).0;
+    let ServerMessage::MarketBids(b) = ServerMessage::decode(180, &body).unwrap() else { panic!() };
+    assert_eq!((b.listing, b.bids.len(), b.bids[0].bidder.as_str(), b.bids[0].amount, b.bids[1].time), (42, 2, "Meapy", 300, 80));
     assert_eq!(ClientMessage::from(MarketAct { action: 1, id: 42, price: 900 }).to_frame(), B::default().u8(1).i32(42).i32(900).frame(124));
     // MarketListings.Write: version, now, unchanged, tax, limit; listings (id, item, price,
     // seller, start, end, stack, imprints); box (id, item, stack, imprints, why, time); history

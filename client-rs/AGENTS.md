@@ -217,9 +217,10 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
 - **The Marketplace's tabs:** the copied data has no listings, offers or orders: put some into the
   stack's Redis first (`market`, `market.offer`, `market.order`, `market.prices`, `market.sales.<type>`
   as `MarketStore.Deals.cs` describes, then `incr market.version`), from Python with `redis-cli` as a
-  list of arguments (no shell quoting of the JSON). Two `--mouse-script` clicks on an item of the
-  Sell tab's grid didn't pick it: check the window's clicks in `market.rs`'s unit tests (`hit`)
-  instead, and use `--type` for the price.
+  list of arguments (no shell quoting of the JSON); an auction's bids are `market.bids.<listing>`.
+  The window takes neither `--mouse` nor `--mouse-script` (a Sell tab item wasn't picked, and a
+  Browse row didn't even light up under them): check its clicks in `market.rs`'s unit tests
+  (`hit`) instead, use `--type` for the price, and keep shots to what the window shows unclicked.
 - **Website screenshots:** on the test account `--npc GuildBoard` shows "Not in guild" and an
   empty board, `/crucible` stays in the Nexus (Arena round 50 not reached), and
   `--npc ChampionsBoard` shows real players' names from the copied data: leave it out or rename

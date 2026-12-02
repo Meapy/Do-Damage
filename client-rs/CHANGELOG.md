@@ -15,7 +15,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ## Unreleased
 
 ### Marketplace
-- **Auctions easier to follow:** every bid on an auction now gets a Marketplace line in chat and a post in #marketplace on Discord, saying who bid how much on what, and the Browse tab can show only auctions or only fixed prices.
+- **Auctions easier to follow:** every bid on an auction now gets a Marketplace line in chat and a post in #marketplace on Discord, saying who bid how much on what. Click an auction on the Browse tab to see who's bidding on it, how much and when, and filter the tab to show only auctions or only fixed prices.
 
 ## 2.7.0 (2026-12-02)
 

@@ -344,6 +344,13 @@ namespace WorldServer.core.market
 
         // --- prices ---------------------------------------------------------------------------
 
+        // An auction's bids, newest first (who's bidding on it).
+        public List<MarketBid> Bids(int listingId)
+        {
+            try { return Store.Bids(listingId); }
+            catch (RedisException) { return new List<MarketBid>(); }
+        }
+
         // The item's last sales, newest first (the window's price check).
         public List<MarketSale> Sales(ushort itemType)
         {

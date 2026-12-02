@@ -29,7 +29,7 @@ use crate::theme::{self, color, Kind};
 use bsk_data::{GameData, ObjectClass};
 use bsk_proto::{
     MarketAuction, MarketBoxItem, MarketHistory, MarketListing, MarketListings, MarketMyOffer, MarketOfferIn, MarketOrder, MarketPrice, MarketPrices, MarketResult,
-    MarketSale, VaultContents,
+    MarketSale, VaultContents, MarketBid, MarketBids,
 };
 use bsk_world::GameObj;
 use std::collections::HashMap;
@@ -68,6 +68,8 @@ pub enum Act {
     CancelOrder(i32),
     /// An item's last sales (`MarketPrices`).
     Prices(u16),
+    /// An auction's bids (`MarketBids`).
+    Bids(i32),
 }
 
 /// What the server said.
@@ -76,7 +78,11 @@ pub enum Event {
     Listings(MarketListings),
     Result(MarketResult),
     Prices(MarketPrices),
+    Bids(MarketBids),
 }
+
+/// Bids the bids panel shows at once; the rest are counted.
+const BIDS_SHOWN: usize = 5;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 enum Tab {
@@ -207,6 +213,9 @@ enum Hit {
     Offer(i32),
     SendOffer,
     CloseOffer,
+    /// Show who's bidding on an auction (its row); close that panel.
+    Bids(i32),
+    CloseBids,
     Withdraw(i32),
     Accept(i32),
     Decline(i32),
@@ -282,6 +291,11 @@ pub struct Market {
     /// The offer (or bid) bar: the listing and the amount typed.
     offering: Option<i32>,
     offer: String,
+    /// The bids panel: the auction it's open on, its bids as the server last sent them, and
+    /// the auction and bid count we last asked at (a new bid asks again).
+    bids_for: Option<i32>,
+    bids: Option<(i32, Vec<MarketBid>)>,
+    bids_asked: Option<(i32, i16)>,
     /// The buy order being written: the search, the item, its price, how many, how long, in gold.
     order_query: String,
     order_item: Option<u16>,
@@ -447,6 +461,7 @@ impl Market {
         self.message = None;
         self.confirm = None;
         self.offering = None;
+        self.bids_for = None;
         self.focus = self.default_focus();
         if self.kinds.is_empty() {
             self.kinds = crate::forge::slot_categories(data);
@@ -522,6 +537,14 @@ impl Market {
             self.asked_sales = self.want_sales;
             return vec![Act::Prices(self.want_sales.unwrap_or(0))];
         }
+        // the bids panel's auction: asked when it opens and again after each new bid
+        if let Some(id) = self.bids_for.filter(|_| self.deals) {
+            let count = self.auctions.get(&id).map_or(0, |a| a.bids);
+            if self.bids_asked != Some((id, count)) {
+                self.bids_asked = Some((id, count));
+                return vec![Act::Bids(id)];
+            }
+        }
         if now - self.asked > REFRESH {
             return self.ask(now, true);
         }
@@ -591,6 +614,10 @@ impl Market {
                         self.offering = None;
                         self.focus = self.default_focus();
                     }
+                    // the auction sold or ended: its panel goes too
+                    if self.bids_for.is_some_and(|id| !self.auctions.contains_key(&id)) {
+                        self.bids_for = None;
+                    }
                 }
                 self.loaded = true;
                 self.boxed = m.boxed.0;
@@ -603,6 +630,10 @@ impl Market {
             }
             Event::Prices(p) => {
                 self.sales = Some((p.item_type, p.sales.0));
+                Vec::new()
+            }
+            Event::Bids(b) => {
+                self.bids = Some((b.listing, b.bids.0));
                 Vec::new()
             }
             Event::Result(r) => {
@@ -771,6 +802,7 @@ impl Market {
                 self.row = 0;
                 self.confirm = None;
                 self.offering = None;
+                self.bids_for = None;
                 self.focus = self.default_focus();
                 if t == Tab::Sell && self.from_vault {
                     self.vault_asked = true;
@@ -827,6 +859,18 @@ impl Market {
                 self.offering = None;
                 self.focus = self.default_focus();
             }
+            Hit::Bids(id) => {
+                // its row again closes it
+                if self.bids_for == Some(id) {
+                    self.bids_for = None;
+                } else {
+                    self.bids_for = Some(id);
+                    // ask now, even if this auction was looked at before
+                    self.bids_asked = None;
+                }
+                self.confirm = None;
+            }
+            Hit::CloseBids => self.bids_for = None,
             Hit::Withdraw(id) => return vec![Act::Withdraw(id)],
             Hit::Accept(id) => {
                 let Some(o) = self.offers_in.iter().find(|o| o.id == id) else { return Vec::new() };
@@ -979,6 +1023,7 @@ impl Market {
                 self.offering = None;
                 self.focus = self.default_focus();
             }
+            KeyCode::Escape if self.bids_for.is_some() => self.bids_for = None,
             KeyCode::Escape => self.open = false,
             KeyCode::Backspace => {
                 self.typed().pop();
@@ -1274,8 +1319,10 @@ impl Market {
         let list = [b[0], top, b[2], b[1] + b[3] - top - 30.0 * s];
         Self::inset(ui, list, s);
         let row_h = 52.0 * s;
-        // the offer bar takes the list's foot
-        let bar_h = if self.offering.is_some() { 56.0 * s } else { 0.0 };
+        // the offer bar takes the list's foot, and the bids panel the rows above it
+        let offer_h = if self.offering.is_some() { 56.0 * s } else { 0.0 };
+        let bids_h = self.bids_for.map_or(0.0, |id| Self::bids_panel_height(self.bids_lines(id), s));
+        let bar_h = offer_h + bids_h;
         self.rows = (((list[3] - 12.0 * s - bar_h) / row_h).floor() as usize).max(1);
         self.row = self.row.min(self.shown.len().saturating_sub(self.rows));
         if self.shown.is_empty() {
@@ -1289,12 +1336,20 @@ impl Market {
             Self::row_back(ui, rr, i, mouse, s);
             let gold = self.gold.contains(&l.id);
             let auction = self.auctions.get(&l.id).cloned();
+            // the auction whose bids are shown stays lit
+            if self.bids_for == Some(l.id) {
+                theme::fill(ui.renderer, rr, 6.0 * s, color::ACCENT, 0.10);
+            }
             let ir = [rr[0] + 4.0 * s, rr[1] + 2.0 * s, rr[3] - 4.0 * s, rr[3] - 4.0 * s];
             let imprints = [l.offensive as u32, l.defensive as u32, l.misc as u32, 0];
             let mut note = tf!("Sold by {seller}", seller = l.seller);
             if let Some(p) = self.prices.get(&(l.item_type, gold)) {
                 note.push('\n');
                 note.push_str(&tn!(p.count, "Average of the last sale: {amount}|Average of the last {n} sales: {amount}", amount = amount(p.average, gold)));
+            }
+            if auction.is_some() && self.deals {
+                note.push('\n');
+                note.push_str(tr("Click the row to see who's bidding."));
             }
             self.item(ui, ir, l.item_type as i32, l.stack, imprints, None, mouse, s, &note);
             let name = name_of(ui.data, l.item_type as i32);
@@ -1347,7 +1402,9 @@ impl Market {
                         small = format!("{small} · {}", tf!("buy now {amount}", amount = amount(a.buyout, gold)));
                     }
                     let sw = ui.measure(&small, font(11.5), false);
-                    ui.label(&small, price_right - sw, rr[1] + 27.0 * s, font(11.5), false, color::TEXT_MUTED);
+                    // lit under the mouse: the row opens who's bidding
+                    let small_col = if self.deals && (inside(rr, mouse) || self.bids_for == Some(l.id)) { color::ACCENT } else { color::TEXT_MUTED };
+                    ui.label(&small, price_right - sw, rr[1] + 27.0 * s, font(11.5), false, small_col);
                 }
             }
 
@@ -1386,11 +1443,98 @@ impl Market {
                     }
                 }
             }
+            // the rest of an auction's row shows who's bidding (after its buttons, which win)
+            if auction.is_some() && self.deals {
+                self.hits.push((Hit::Bids(l.id), rr));
+            }
+        }
+        if let Some(id) = self.bids_for {
+            self.draw_bids_panel(ui, [list[0] + 6.0 * s, list[1] + list[3] - bar_h - 2.0 * s, list[2] - 12.0 * s, bids_h - 4.0 * s], id, s, mouse);
         }
         if let Some(id) = self.offering {
-            self.draw_offer_bar(ui, [list[0] + 6.0 * s, list[1] + list[3] - bar_h - 2.0 * s, list[2] - 12.0 * s, bar_h - 4.0 * s], id, s, mouse);
+            self.draw_offer_bar(ui, [list[0] + 6.0 * s, list[1] + list[3] - offer_h - 2.0 * s, list[2] - 12.0 * s, offer_h - 4.0 * s], id, s, mouse);
         }
         self.pager(ui, b[0], list[1] + list[3] + 4.0 * s, self.shown.len(), s, mouse);
+    }
+
+    /// The bids the panel has for this auction, once the server sent them.
+    fn bids_of(&self, id: i32) -> Option<&[MarketBid]> {
+        self.bids.as_ref().filter(|(l, _)| *l == id).map(|(_, b)| b.as_slice())
+    }
+
+    /// How many lines the bids panel takes: its bids (up to `BIDS_SHOWN`, and one counting the
+    /// rest), or one saying there are none or they're on their way.
+    fn bids_lines(&self, id: i32) -> usize {
+        match self.bids_of(id) {
+            Some(b) if !b.is_empty() => b.len().min(BIDS_SHOWN) + usize::from(b.len() > BIDS_SHOWN),
+            _ => 1,
+        }
+    }
+
+    fn bids_panel_height(lines: usize, s: f32) -> f32 {
+        (40.0 + lines as f32 * 22.0 + 10.0) * s
+    }
+
+    /// Who's bidding on an auction: each bid, newest (the top one) first, with how much and
+    /// when; closed by its × or by clicking its row again.
+    fn draw_bids_panel(&mut self, ui: &mut Ui, r: [f32; 4], id: i32, s: f32, mouse: (f64, f64)) {
+        let font = |size: f32| (size * s).round().max(9.0);
+        let Some(l) = self.listings.iter().find(|l| l.id == id).cloned() else { return };
+        let auction = self.auctions.get(&id).cloned();
+        theme::frame(ui.renderer, r, 8.0 * s, s.max(1.0), (color::BORDER, 1.0), ((color::WARM_TOP, 1.0), (color::WARM_BOTTOM, 1.0)));
+        let gold = self.gold.contains(&id);
+        let (x, w) = (r[0] + 14.0 * s, r[2] - 28.0 * s);
+        let cw = 30.0 * s;
+        let title = tf!("Bids on {item}", item = name_of(ui.data, l.item_type as i32));
+        ui.label_fit(&title, x, r[1] + 10.0 * s, w - cw, font(14.0), true, color::TEXT);
+        let cb = [r[0] + r[2] - cw - 8.0 * s, r[1] + 6.0 * s, cw, cw];
+        if inside(cb, mouse) {
+            theme::fill(ui.renderer, cb, 6.0 * s, 0xFFFFFF, 0.1);
+        }
+        let xw = ui.measure("×", font(16.0), true);
+        ui.label("×", cb[0] + (cb[2] - xw) / 2.0, cb[1] + (cb[3] - font(16.0) * 1.22) / 2.0, font(16.0), true, color::TEXT_DIM);
+        self.hits.push((Hit::CloseBids, cb));
+
+        let mut y = r[1] + 40.0 * s;
+        let now = self.server_now();
+        let bids = self.bids_of(id).map(<[MarketBid]>::to_vec);
+        match bids {
+            None => ui.label(tr("Loading…"), x, y, font(12.5), false, color::TEXT_MUTED),
+            Some(b) if b.is_empty() => {
+                // no bids, or only ones from before the server kept them: the top bid it knows
+                let t = match auction.filter(|a| a.top_bid > 0) {
+                    Some(a) => tf!("{bidder} leads with {amount} (earlier bids weren't kept)", bidder = a.top_bidder, amount = amount(a.top_bid, gold)),
+                    None => tr("No bids yet: be the first.").to_owned(),
+                };
+                ui.label_fit(&t, x, y, w, font(12.5), false, color::TEXT_MUTED);
+            }
+            Some(b) => {
+                let price_col = if gold { color::GOLD } else { color::ACCENT };
+                for (i, bid) in b.iter().take(BIDS_SHOWN).enumerate() {
+                    let rr = [r[0] + 6.0 * s, y - 2.0 * s, r[2] - 12.0 * s, 22.0 * s];
+                    if i == 0 {
+                        // the top bid, which wins if it stands
+                        theme::fill(ui.renderer, rr, 5.0 * s, color::GOOD, 0.10);
+                    }
+                    let mine = self.is_me(&bid.bidder);
+                    let who = if i == 0 { tf!("{bidder} (top bid)", bidder = bid.bidder) } else { bid.bidder.clone() };
+                    let who_col = if mine { color::GOOD } else { color::TEXT };
+                    let t = ago(now - bid.time as i64);
+                    let tw = ui.measure(&t, font(12.0), false);
+                    ui.label(&t, x + w - tw, y + 1.0 * s, font(12.0), false, color::TEXT_MUTED);
+                    let a = amount(bid.amount, gold);
+                    let aw = ui.measure(&a, font(13.0), true);
+                    let ax = x + w - 120.0 * s - aw;
+                    ui.label(&a, ax, y, font(13.0), true, price_col);
+                    ui.label_fit(&who, x, y, ax - x - 12.0 * s, font(13.0), i == 0, who_col);
+                    y += 22.0 * s;
+                }
+                if b.len() > BIDS_SHOWN {
+                    let rest = b.len() - BIDS_SHOWN;
+                    ui.label(&tn!(rest as i32, "and {n} earlier bid|and {n} earlier bids"), x, y, font(12.0), false, color::TEXT_MUTED);
+                }
+            }
+        }
     }
 
     /// The bar for an offer (or a bid) on a listing: what it's for, the amount, send and close.
@@ -2204,6 +2348,37 @@ mod tests {
         assert!(m.tick(NO_ANSWER + 1).is_empty());
         assert!(m.unsupported);
         assert!(m.message.as_ref().is_some_and(|(_, err)| *err));
+    }
+
+    #[test]
+    fn an_auctions_row_shows_whos_bidding_and_asks_again_after_each_new_bid() {
+        let mut m = Market { open: true, ..Default::default() };
+        let auction = |bids: i16| MarketAuction { auction: true, buyout: 0, top_bid: 300, top_bidder: "B".into(), bids, offers: false };
+        m.event(with_deals(answer(vec![listing(1, 500, 1, 9, "A"), listing(2, 100, 3, 5, "S")], 2, false), vec![fixed(), auction(2)]));
+        m.loaded = true;
+        m.asked = 0;
+        // clicking the row opens the panel, and the next tick asks for its bids, once
+        hit(&mut m, Hit::Bids(2));
+        assert_eq!(m.bids_for, Some(2));
+        assert_eq!(m.tick(1), vec![Act::Bids(2)]);
+        assert!(!m.tick(2).contains(&Act::Bids(2)));
+        assert_eq!(m.bids_lines(2), 1);
+        let bid = |b: &str, a: i32| MarketBid { bidder: b.into(), amount: a, time: 900 };
+        m.event(Event::Bids(MarketBids { listing: 2, bids: List16((0..7).map(|i| bid("B", 300 - i * 10)).collect()) }));
+        assert_eq!((m.bids_of(2).map(<[MarketBid]>::len), m.bids_lines(2)), (Some(7), BIDS_SHOWN + 1));
+        // a new bid asks again
+        m.event(with_deals(answer(vec![listing(1, 500, 1, 9, "A"), listing(2, 100, 3, 5, "S")], 3, false), vec![fixed(), auction(3)]));
+        assert_eq!(m.tick(3), vec![Act::Bids(2)]);
+        // Escape closes the panel before the window; its row again closes it too
+        m.key(KeyCode::Escape, None, &GameData::default());
+        assert!(m.open && m.bids_for.is_none());
+        hit(&mut m, Hit::Bids(2));
+        hit(&mut m, Hit::Bids(2));
+        assert!(m.bids_for.is_none());
+        // the auction sold: the panel goes
+        hit(&mut m, Hit::Bids(2));
+        m.event(with_deals(answer(vec![listing(1, 500, 1, 9, "A")], 4, false), vec![fixed()]));
+        assert!(m.bids_for.is_none());
     }
 
     #[test]

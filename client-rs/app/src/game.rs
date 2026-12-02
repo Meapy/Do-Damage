@@ -1086,6 +1086,7 @@ impl Game {
             ServerMessage::MarketListings(m) => self.market_events.push(crate::market::Event::Listings(m.clone())),
             ServerMessage::MarketResult(r) => self.market_events.push(crate::market::Event::Result(r.clone())),
             ServerMessage::MarketPrices(p) => self.market_events.push(crate::market::Event::Prices(p.clone())),
+            ServerMessage::MarketBids(b) => self.market_events.push(crate::market::Event::Bids(b.clone())),
             ServerMessage::ForgeData(d) => self.forge_events.push(crate::forge::Event::Data(
                 d.recipes.0.clone(),
                 d.prices.0.clone(),
@@ -2038,6 +2039,7 @@ impl Game {
             Act::Fill(id, slot, price) => bsk_proto::MarketDeal { slot, ..deal(6, id, price) }.into(),
             Act::CancelOrder(id) => deal(7, id, 0).into(),
             Act::Prices(item) => deal(8, item as i32, 0).into(),
+            Act::Bids(id) => deal(9, id, 0).into(),
         };
         self.send(msg);
     }

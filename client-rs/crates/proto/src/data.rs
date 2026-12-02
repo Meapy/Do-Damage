@@ -650,6 +650,15 @@ wire_struct! {
 }
 
 wire_struct! {
+    /// One bid on an auction (`MarketBids`): who, how much and when.
+    pub struct MarketBid {
+        pub bidder: String,
+        pub amount: i32,
+        pub time: i32,
+    }
+}
+
+wire_struct! {
     /// One sale of an item (`MarketPrices`): its price, currency (0 gold, 1 fame) and time, or
     /// (`expired` 1) a listing of it that ended unsold, at its asking price.
     pub struct MarketSale {

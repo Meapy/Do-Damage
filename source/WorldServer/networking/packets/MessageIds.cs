@@ -265,6 +265,8 @@ public enum MessageId : byte
     // (MARKET_DEAL; each answered by MARKET_RESULT, the sales by MARKET_PRICES).
     MARKET_DEAL = 178,
     MARKET_PRICES = 179,
+    // An auction's bids (Rust client 2.7.1), after MARKET_DEAL 9.
+    MARKET_BIDS = 180,
     // The Crucible's climb (Rust client 2.6.4, CrucibleWorld.cs): lobby countdowns, ascents,
     // champions arriving, their phases, floors cleared and the victory, for its banners and sky.
     CRUCIBLE = 175,

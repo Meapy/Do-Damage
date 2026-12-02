@@ -230,6 +230,29 @@ namespace Tests
         }
 
         [Fact]
+        public void AnAuctionKeepsEveryBidForWhosBiddingButAnOfferIsntOne()
+        {
+            var seller = Player(1, 0, Sword, Bow);
+            Player(2, 1000);
+            Player(3, 1000);
+            var l = List(seller, Sword, 100, auction: true);
+            Offer(2, l, 100, Now);
+            Offer(3, l, 200, Now + 5);
+            Offer(3, l, 99, Now + 6);   // too low: not a bid
+            Offer(2, l, 300, Now + 9);
+            var bids = _store.Bids(l.Id);
+            Assert.Equal(new[] { ("Bidder2", 300, Now + 9), ("Bidder3", 200, Now + 5), ("Bidder2", 100, Now) },
+                bids.Select(b => (b.Bidder, b.Amount, b.Time)));
+            Assert.True(_db.KeyTimeToLive(MarketStore.BidsKey(l.Id)) > TimeSpan.FromDays(13));
+
+            // an offer on a fixed price isn't a bid, and an auction no one bid on has none
+            var fixedPrice = List(seller, Bow, 500);
+            Offer(2, fixedPrice, 300);
+            Assert.Empty(_store.Bids(fixedPrice.Id));
+            Assert.Empty(_store.Bids(12345));
+        }
+
+        [Fact]
         public void AnAuctionIsBoughtAtItsBuyNowPriceOrNotAtAll()
         {
             var seller = Player(1, 0, Sword, Bow);

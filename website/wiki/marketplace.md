@@ -68,7 +68,9 @@ those on your listings.
 
 Some listings are **auctions**, marked with a gold **Auction** tag (the **Auctions** filter shows
 only them). They show the top bid so far
-(or the starting bid) and how many bids there have been. Click **Bid**: the window fills in the
+(or the starting bid) and how many bids there have been. **Click an auction's row** to see who's
+bidding: each bid, newest first, with who made it, how much and when; the top one is marked. Click
+the row again, its **×** or <kbd>Esc</kbd> to close it. Click **Bid**: the window fills in the
 least you can bid, each bid at least **{{v:market_bid_step}}%** above the last. Your bid is held;
 if someone outbids you, it comes back to you at once and you're told. When the auction ends,
 **the highest bid wins**: the item goes to the winner's box and the seller is paid. A bid in an
