@@ -2,7 +2,9 @@
 
     python tools/draw_mechanic_skins.py [--preview <png>]
 
-Every skin is painted pixel by pixel, a letter a colour. An 8 by 8 skin paints, for each way it
+Every skin is painted pixel by pixel, a letter a colour, the 8 by 8 in the classes' own layout
+(players.png: five-wide faces with black eyes, the classes' skin, two tones a material; `figure`,
+which the Druid's skins use too). An 8 by 8 skin paints, for each way it
 faces, its figure (`body`, rows 0 to 6), its feet (`legs`: standing, then a step, then the other
 step facing down or up; row 7) and its weapon apart (`weapon`, (x, y, letter) pixels), so its
 frames are put together as the classes' are: standing, two steps (one facing right), the weapon
@@ -48,193 +50,178 @@ def hexc(v):
 
 # --- the 8 by 8 skins, painted one by one -------------------------------------------------------
 
-# The Steamwright: a tall black top hat banded in brass, amber goggles on the band, a ruddy face
-# with a curled moustache, an oxblood frock coat over a cream shirt with brass buttons, a wrench.
-STEAMWRIGHT = {
-    "name": "Steamwright",
-    "colors": {
-        "K": 0x1C1620, "k": 0x52445A, "B": 0xC0862C, "G": 0xFFB030, "f": 0xF2C29A, "e": 0x2A1A14,
-        "m": 0x8A4A24, "c": 0xB0442E, "C": 0x6E2218, "v": 0xF0E4C8, "b": 0xFFD060, "w": 0xD0D6E0,
-        "W": 0x7A808C, "l": 0x2B1D18,
-    },
-    "right": {
-        "body": ["..KKK...",
-                 "..KkK...",
-                 ".KBGBK..",
-                 "..fffe..",
-                 "Cccvmmf.",
-                 "Cccvbcc.",
-                 ".CcccC.."],
-        "legs": [".l...l..", "..ll...."],
-        "weapon": [(6, 1, "w"), (7, 0, "w"), (7, 1, "w"), (7, 2, "w"), (7, 3, "W"), (7, 4, "W")],
-        "strike": [(7, 4, "W"), (8, 4, "W"), (9, 4, "w"), (10, 3, "w"), (10, 4, "w"), (10, 5, "w"),
-                   (11, 3, "w"), (11, 5, "w")],
-    },
-    "down": {
-        "body": ["..KKK...",
-                 "..KkK...",
-                 ".KGBGK..",
-                 ".fefef..",
-                 "cCmmmCf.",
-                 "Ccvbvcc.",
-                 ".CcccC.."],
-        "legs": [".l...l..", ".l......", ".....l.."],
-        "weapon": [(6, 1, "w"), (7, 0, "w"), (7, 1, "w"), (7, 2, "w"), (7, 3, "W"), (7, 4, "W")],
-        "strike": [(7, 4, "W"), (7, 5, "W"), (7, 6, "w"), (6, 7, "w"), (7, 7, "w")],
-    },
-    "up": {
-        "body": ["...KKK..",
-                 "...kKK..",
-                 "..KBBBK.",
-                 "...mmm..",
-                 ".fcCCCc.",
-                 ".cccCcc.",
-                 "..CcCc.."],
-        "legs": ["..l...l.", "..l.....", "......l."],
-        "weapon": [(1, 1, "w"), (0, 0, "w"), (0, 1, "w"), (0, 2, "w"), (0, 3, "W"), (0, 4, "W")],
-        "strike": [(1, 3, "W"), (1, 2, "w"), (0, 1, "w"), (2, 1, "w"), (0, 0, "w"), (2, 0, "w")],
-    },
-}
+# Laid out as the classes' own sprites are (players.png, and the King's and Monk's skins): the hat
+# or helm on top, a face five wide with two black eyes, shoulders across the frame with a hand at
+# the back end, a belt, the body, the feet; the weapon held upright down the frame's edge (column 7,
+# column 0 seen from behind). Skin is the classes' own (#ffc97a), each material two tones.
+
+SKIN = 0xFFC97A
+LEGS = {"right": [".l...l..", "..lll..."], "down": [".l...l..", "..l.....", "....l..."],
+        "up": ["..l...l.", ".....l..", "...l...."]}
+
+
+def figure(name, look, colors, mask, right, down, up, weapon, legs=None):
+    """A skin from its three bodies (rows 0 to 6, eight wide), its colours ('g' is always the black
+    of the eyes, 's' the classes' skin unless given), its dye mask and its weapon in each pose."""
+    lg = legs or LEGS
+    out = {"name": name, "look": look, "colors": dict(colors, s=colors.get("s", SKIN), g=0x000000),
+           "mask": mask}
+    for way, body in (("right", right), ("down", down), ("up", up)):
+        assert len(body) == 7 and all(len(r) == 8 for r in body), (name, way, body)
+        out[way] = dict(weapon[way], body=body, legs=lg[way])
+    return out
+
+
+# The Steamwright: a tall black top hat banded in brass with amber goggles on the band, a curled
+# moustache, an oxblood frock coat over a cream shirt with brass buttons, a wrench.
+STEAMWRIGHT = figure(
+    "Steamwright", None,
+    {"K": 0x1C1620, "k": 0x52445A, "B": 0xC0862C, "G": 0xFFB030, "m": 0x6A3A1C, "c": 0xB0442E,
+     "C": 0x6E2218, "v": 0xF0E4C8, "b": 0xFFD060, "w": 0xD0D6E0, "W": 0x7A808C, "l": 0x2B1D18,
+     "n": 0x6A4A30},
+    {},
+    ["..KKK...",
+     ".KBGBG..",
+     ".ssgsg..",
+     ".sssmm..",
+     "ccvbvcc.",
+     "s.vbv...",
+     ".CccCc.."],
+    ["..KKK...",
+     ".KGBGK..",
+     ".sgsgs..",
+     ".smmms..",
+     "ccvbvcc.",
+     "s.vbv...",
+     ".CcCcC.."],
+    ["...KKK..",
+     "..KBBBK.",
+     "..nnnnn.",
+     "..snnns.",
+     ".ccccccc",
+     "...cCc..",
+     "..CcCcC."],
+    {"right": {"weapon": [(6, 1, "w"), (7, 0, "w"), (7, 1, "w"), (7, 2, "w"), (7, 3, "W"), (7, 4, "s")],
+               "strike": [(6, 4, "s"), (7, 4, "W"), (8, 4, "W"), (9, 4, "w"), (10, 3, "w"), (10, 4, "w"),
+                          (10, 5, "w"), (11, 3, "w"), (11, 5, "w")]},
+     "down": {"weapon": [(6, 1, "w"), (7, 0, "w"), (7, 1, "w"), (7, 2, "w"), (7, 3, "W"), (7, 4, "s")],
+              "strike": [(7, 4, "s"), (7, 5, "W"), (7, 6, "w"), (6, 7, "w"), (7, 7, "w")]},
+     "up": {"weapon": [(1, 1, "w"), (0, 0, "w"), (0, 1, "w"), (0, 2, "w"), (0, 3, "W"), (0, 4, "s")],
+            "strike": [(0, 3, "s"), (0, 2, "W"), (0, 1, "w"), (1, 1, "w"), (0, 0, "w"), (1, 0, "w")]}},
+)
 
 # The Scrapper: a dented welding helmet with a white-hot slit, rust-orange overalls with a hazard
-# stripe, a green oxygen tank on the back and a jagged blade of rusty scrap.
-SCRAPPER = {
-    "name": "Scrapper",
-    "colors": {
-        "h": 0xA8B0BA, "H": 0x646A74, "d": 0x34383F, "S": 0xFF8A1A, "s": 0xFFF0B0, "o": 0xE8782A,
-        "O": 0xA24818, "y": 0xFFD23A, "k": 0x1E1E22, "g": 0x5A4030, "w": 0xD6DBE2, "r": 0xB8582A,
-        "l": 0x2A2420, "t": 0x9AD0A0, "T": 0x4E8A5A,
-    },
-    "right": {
-        "body": ["..hHH...",
-                 ".hHHHd..",
-                 ".HHSsd..",
-                 "..dHd...",
-                 "oykykog.",
-                 "Ooooooo.",
-                 ".OoOoO.."],
-        "legs": [".l...l..", "..ll...."],
-        "weapon": [(7, 0, "w"), (7, 1, "w"), (7, 2, "r"), (7, 3, "w"), (7, 4, "k")],
-        "strike": [(7, 4, "k"), (8, 4, "w"), (9, 4, "r"), (10, 4, "w"), (11, 4, "w"), (9, 3, "w")],
-    },
-    "down": {
-        "body": ["..hHH...",
-                 ".hHHHd..",
-                 ".dSsSd..",
-                 "..dHd...",
-                 "oykykog.",
-                 "Ooooooo.",
-                 ".Oo.oO.."],
-        "legs": [".l...l..", ".l......", ".....l.."],
-        "weapon": [(7, 0, "w"), (7, 1, "w"), (7, 2, "r"), (7, 3, "w"), (7, 4, "k")],
-        "strike": [(7, 4, "k"), (7, 5, "w"), (7, 6, "r"), (7, 7, "w")],
-    },
-    "up": {
-        "body": ["...HHh..",
-                 "..dHHHh.",
-                 "..dHHHH.",
-                 "...dHd..",
-                 ".goTtoy.",
-                 ".ooTtoo.",
-                 "..OTtO.."],
-        "legs": ["..l...l.", "..l.....", "......l."],
-        "weapon": [(0, 0, "w"), (0, 1, "w"), (0, 2, "r"), (0, 3, "w"), (0, 4, "k")],
-        "strike": [(1, 3, "k"), (1, 2, "w"), (1, 1, "r"), (1, 0, "w")],
-    },
-}
+# stripe at the belt, a green oxygen tank on the back and a jagged blade of rusty scrap.
+SCRAPPER = figure(
+    "Scrapper", None,
+    {"h": 0xA8B0BA, "H": 0x646A74, "S": 0xFF8A1A, "x": 0xFFF0B0, "o": 0xE8782A, "O": 0xA24818,
+     "y": 0xFFD23A, "k": 0x1E1E22, "w": 0xD6DBE2, "r": 0xB8582A, "l": 0x2A2420, "t": 0x9AD0A0,
+     "T": 0x4E8A5A, "s": 0x3A3430},
+    {},
+    ["..hhh...",
+     ".hhhhH..",
+     ".HSxxS..",
+     "THhhhH..",
+     "Toooooo.",
+     "s.yky...",
+     ".oOoOo.."],
+    ["..hhh...",
+     ".hhhhh..",
+     ".SxxxS..",
+     ".HhhhH..",
+     "ooooooo.",
+     "s.yky...",
+     ".oOoOo.."],
+    ["...hhh..",
+     "..hhhhh.",
+     "..hhhhh.",
+     "..HhhhH.",
+     ".ooTtToo",
+     "...TtT..",
+     "..oOoOo."],
+    {"right": {"weapon": [(7, 0, "w"), (7, 1, "w"), (7, 2, "r"), (7, 3, "w"), (7, 4, "k")],
+               "strike": [(6, 4, "k"), (7, 4, "k"), (8, 4, "w"), (9, 4, "r"), (10, 4, "w"), (11, 4, "w"),
+                          (9, 3, "w")]},
+     "down": {"weapon": [(7, 0, "w"), (7, 1, "w"), (7, 2, "r"), (7, 3, "w"), (7, 4, "k")],
+              "strike": [(7, 4, "k"), (7, 5, "w"), (7, 6, "r"), (7, 7, "w")]},
+     "up": {"weapon": [(0, 0, "w"), (0, 1, "w"), (0, 2, "r"), (0, 3, "w"), (0, 4, "k")],
+            "strike": [(0, 3, "k"), (0, 2, "w"), (0, 1, "r"), (0, 0, "w")]}},
+)
 
-# The Arcwright: a storm-blue hard hat with a white lamp, cyan goggles, a navy suit with a yellow
-# lightning bolt, a copper coil humming on the back and a blade of crackling arc.
-ARCWRIGHT = {
-    "name": "Arcwright",
-    "colors": {
-        "n": 0x4A62B8, "N": 0x1E2A5A, "x": 0xFFFFFF, "c": 0x7AF8FF, "C": 0x2AB8E8, "f": 0xE8B890,
-        "B": 0x3A64C8, "b": 0x7AA4F4, "y": 0xFFE23A, "g": 0x22222E, "k": 0xD07A3A, "l": 0x141830,
-    },
-    "right": {
-        "body": ["..nnn...",
-                 ".nNNNx..",
-                 ".NNfcc..",
-                 "..fff...",
-                 "bBByBBg.",
-                 "NBBByBB.",
-                 ".NBNBN.."],
-        "legs": [".l...l..", "..ll...."],
-        "weapon": [(7, 0, "x"), (7, 1, "c"), (7, 2, "c"), (7, 3, "C"), (7, 4, "k")],
-        "strike": [(7, 4, "k"), (8, 4, "C"), (9, 4, "c"), (10, 4, "c"), (11, 4, "x"), (11, 3, "c"),
-                   (10, 5, "c")],
-    },
-    "down": {
-        "body": ["..nnn...",
-                 ".nNxNn..",
-                 ".NcfcN..",
-                 "..fff...",
-                 "bBBByBg.",
-                 "NBByBBN.",
-                 ".BN.NB.."],
-        "legs": [".l...l..", ".l......", ".....l.."],
-        "weapon": [(7, 0, "x"), (7, 1, "c"), (7, 2, "c"), (7, 3, "C"), (7, 4, "k")],
-        "strike": [(7, 4, "k"), (7, 5, "C"), (7, 6, "c"), (7, 7, "x"), (6, 6, "c")],
-    },
-    "up": {
-        "body": ["...nnn..",
-                 "..nNNNn.",
-                 "..NNNNN.",
-                 "...NNN..",
-                 ".gBkckB.",
-                 ".NBkCkB.",
-                 "..NBBN.."],
-        "legs": ["..l...l.", "..l.....", "......l."],
-        "weapon": [(0, 0, "x"), (0, 1, "c"), (0, 2, "c"), (0, 3, "C"), (0, 4, "k")],
-        "strike": [(1, 3, "k"), (1, 2, "C"), (1, 1, "c"), (1, 0, "x"), (0, 0, "c"), (2, 0, "c")],
-    },
-}
+# The Arcwright: a storm-blue hard hat with a white lamp and cyan goggles on its brim, a navy suit
+# with a yellow lightning bolt, a copper coil humming on the back and a blade of crackling arc.
+ARCWRIGHT = figure(
+    "Arcwright", None,
+    {"n": 0x4A62B8, "N": 0x1E2A5A, "x": 0xFFFFFF, "c": 0x7AF8FF, "C": 0x2AB8E8, "B": 0x3A64C8,
+     "b": 0x24408C, "y": 0xFFE23A, "k": 0xD07A3A, "K": 0x8A4A20, "d": 0x3A2A20, "l": 0x141830},
+    {},
+    [".nnnnx..",
+     ".NcNcN..",
+     ".ssgsg..",
+     ".sssss..",
+     "kBByBBB.",
+     "s.yBb...",
+     ".bBbBb.."],
+    [".nnxnn..",
+     ".cNNNc..",
+     ".sgsgs..",
+     ".sssss..",
+     "BBBByBB.",
+     "s.byb...",
+     ".BbBbB.."],
+    ["..nnnnn.",
+     "..NNNNN.",
+     "..ddddd.",
+     "..sddds.",
+     ".BBkKkBB",
+     "...kKk..",
+     "..bBbBb."],
+    {"right": {"weapon": [(7, 0, "x"), (7, 1, "c"), (7, 2, "c"), (7, 3, "C"), (7, 4, "k")],
+               "strike": [(6, 4, "k"), (7, 4, "k"), (8, 4, "C"), (9, 4, "c"), (10, 4, "c"), (11, 4, "x"),
+                          (11, 3, "c"), (10, 5, "c")]},
+     "down": {"weapon": [(7, 0, "x"), (7, 1, "c"), (7, 2, "c"), (7, 3, "C"), (7, 4, "k")],
+              "strike": [(7, 4, "k"), (7, 5, "C"), (7, 6, "c"), (7, 7, "x"), (6, 6, "c")]},
+     "up": {"weapon": [(0, 0, "x"), (0, 1, "c"), (0, 2, "c"), (0, 3, "C"), (0, 4, "k")],
+            "strike": [(0, 3, "k"), (0, 2, "C"), (0, 1, "c"), (0, 0, "x"), (1, 0, "c")]}},
+)
 
-# The Clockwork Mechanic: an automaton of brass and gold with one red eye over a grille, steel
-# arms, a gear on its chest, a winding key in its back and a blade of polished steel.
-CLOCKWORK = {
-    "name": "Clockwork Mechanic",
-    "colors": {
-        "A": 0xFFE07A, "a": 0xE0A63A, "D": 0x9A6A1E, "d": 0x5A3A10, "r": 0xFF2A2A, "R": 0xFF9A7A,
-        "g": 0x3A2A10, "s": 0xDDE4EC, "S": 0x7A8290, "w": 0xFFF6C8,
-    },
-    "right": {
-        "body": ["..AAa...",
-                 ".AaaaD..",
-                 "waaarD..",
-                 "..DgD...",
-                 "SDAwADs.",
-                 ".aDaDa..",
-                 ".dDddD.."],
-        "legs": [".d...d..", "..dd...."],
-        "weapon": [(7, 0, "w"), (7, 1, "s"), (7, 2, "s"), (7, 3, "S"), (7, 4, "D")],
-        "strike": [(7, 4, "D"), (8, 4, "S"), (9, 4, "s"), (10, 4, "s"), (11, 4, "w")],
-    },
-    "down": {
-        "body": ["..AAA...",
-                 ".AaaaD..",
-                 ".aRrRD..",
-                 ".DgggD..",
-                 "SaAwAas.",
-                 ".DaDaD..",
-                 ".dDddD.."],
-        "legs": [".d...d..", ".d......", ".....d.."],
-        "weapon": [(7, 0, "w"), (7, 1, "s"), (7, 2, "s"), (7, 3, "S"), (7, 4, "D")],
-        "strike": [(7, 4, "D"), (7, 5, "S"), (7, 6, "s"), (7, 7, "w")],
-    },
-    "up": {
-        "body": ["...AAA..",
-                 "..DaaaA.",
-                 "..DaaaA.",
-                 "...wAw..",
-                 ".SDaADS.",
-                 "..aDaD..",
-                 "..dDddD."],
-        "legs": ["..d...d.", "..d.....", "......d."],
-        "weapon": [(0, 0, "w"), (0, 1, "s"), (0, 2, "s"), (0, 3, "S"), (0, 4, "D")],
-        "strike": [(1, 3, "D"), (1, 2, "S"), (1, 1, "s"), (1, 0, "w")],
-    },
-}
+# The Clockwork Mechanic: an automaton of brass and gold, one red eye over a black grille, steel
+# hands, a gear on its chest, a winding key in its back and a blade of polished steel.
+CLOCKWORK = figure(
+    "Clockwork Mechanic", None,
+    {"A": 0xFFE07A, "a": 0xE0A63A, "D": 0x9A6A1E, "d": 0x5A3A10, "r": 0xFF2A2A, "s": 0xDDE4EC,
+     "S": 0x7A8290, "w": 0xFFF6C8},
+    {},
+    ["..AAA...",
+     ".AaaaA..",
+     "waaarD..",
+     ".DgggD..",
+     "SaAwAaS.",
+     "s.DaD...",
+     ".aDaDa.."],
+    ["..AAA...",
+     ".AaaaA..",
+     ".aaraD..",
+     ".DgggD..",
+     "SaAwAaS.",
+     "s.DaD...",
+     ".aDaDa.."],
+    ["...AAA..",
+     "..AaaaA.",
+     "..aaaaa.",
+     "..DawaD.",
+     ".SaDwDaS",
+     "...DaD..",
+     "..aDaDa."],
+    {"right": {"weapon": [(7, 0, "w"), (7, 1, "s"), (7, 2, "s"), (7, 3, "S"), (7, 4, "D")],
+               "strike": [(6, 4, "D"), (7, 4, "D"), (8, 4, "S"), (9, 4, "s"), (10, 4, "s"), (11, 4, "w")]},
+     "down": {"weapon": [(7, 0, "w"), (7, 1, "s"), (7, 2, "s"), (7, 3, "S"), (7, 4, "D")],
+              "strike": [(7, 4, "D"), (7, 5, "S"), (7, 6, "s"), (7, 7, "w")]},
+     "up": {"weapon": [(0, 0, "w"), (0, 1, "s"), (0, 2, "s"), (0, 3, "S"), (0, 4, "D")],
+            "strike": [(0, 3, "D"), (0, 2, "S"), (0, 1, "s"), (0, 0, "w")]}},
+    legs={"right": [".d...d..", "..ddd..."], "down": [".d...d..", "..d.....", "....d..."],
+          "up": ["..d...d.", ".....d..", "...d...."]},
+)
 
 SMALL = [STEAMWRIGHT, SCRAPPER, ARCWRIGHT, CLOCKWORK]
 

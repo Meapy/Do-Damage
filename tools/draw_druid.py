@@ -5,16 +5,16 @@ gold, one 16 by 16 at 800), each with the dye mask that lets cloth and dyes colo
 
 Every figure is its own drawing, its own shape and weapon, not a recolour:
 
-  Druid               antlers rising through a moss-green hood, eyes glowing in its shadow, a
-                      cloak with a sash of autumn leaves, a wand of twisted wood tipped with a pearl
-  Deepwater Oracle    no hood but a crown of coral, sea-green hair to the waist, pale eyes, a robe
-                      of the deep with pearls at the throat, a tall coral staff crowned by a pearl
-  Autumn Warden       great antlers hung with red leaves, amber eyes in the dark of a hood, a heavy
-                      fur mantle over a russet cloak belted in gold, a golden sickle
-  Moonbloom Druid     long white hair crowned with moonflowers, violet eyes, a midnight robe with a
-                      silver collar and a train, a staff with a moonflower open at its head
-  Mosshide Hermit     hunched under a great red toadstool, eyes glinting in its shade, a beard of
-                      moss to the knees, a cloak of moss and lichen, a lantern on a crooked stick
+  Druid               antlers rising through a moss-green hood, a cloak with a sash of autumn
+                      leaves, a wand of twisted wood tipped with a pearl
+  Deepwater Oracle    no hood but a crown of coral, sea-green hair down the back, a robe of the
+                      deep with pearls at the throat, a tall driftwood staff crowned by a pearl
+  Autumn Warden       great antlers hung with red leaves, a russet hood, a heavy fur mantle over a
+                      russet cloak belted in gold, a golden sickle
+  Moonbloom Druid     long white hair crowned with moonflowers, a midnight robe with a silver
+                      collar and a train, a staff with a moonflower open at its head
+  Mosshide Hermit     under a great red toadstool, a beard of moss to the knees, a cloak of moss
+                      and lichen, a lantern on a crooked stick
   Archdruid  (16 by 16) a towering druid behind a stag's skull, eyes burning green in the
                       sockets, great antlers hung with leaves, a cloak of living leaves over a robe
                       of moss belted with bark, a staff of roots cradling a great glowing pearl
@@ -23,9 +23,9 @@ The skins' own effects (the Rust client's auras.rs, by their `<SkinLook>`) are e
 thing: the Oracle's bubbles, the Warden's falling leaves, the Moonbloom's moonlight, the Hermit's
 fireflies, the Archdruid's footsteps sprouting and its eyes' glow.
 
-The 8 by 8 figures are painted as the Mechanic's skins are (tools/draw_mechanic_skins.py
-`paint_small`: for each way it faces, the figure, its feet, its weapon held and struck out, a
-letter a colour); the 16 by 16 as the Realm Pass's skins are (tools/draw_pass_skins.py `block`).
+The 8 by 8 figures are drawn in the classes' own layout and painted as the Mechanic's skins are
+(tools/draw_mechanic_skins.py `figure` and `paint_small`: for each way it faces, the figure, its
+feet, its staff held and struck out (`staff`), a letter a colour); the 16 by 16 as the Realm Pass's skins are (tools/draw_pass_skins.py `block`).
 
 Dyes: a figure's `mask` says which letters (8 by 8) or materials (16 by 16) are cloth: red the
 main dye, green the accent. A dye replaces the pixel with the dye times the mask's amount, so the
@@ -80,251 +80,199 @@ def mask_color(which, idx):
 # --- the 8 by 8 figures ---------------------------------------------------------------------------
 # `mask`: letter -> ("main" or "accent", how lit: 1 its base, 2 shadow; 0 lit)
 
-DRUID_LOOK = {
-    "name": "Druid",
-    "colors": {
-        "A": 0xE6DAB8, "h": 0x5C9A44, "H": 0x3A6A2C, "f": 0xE8B48A, "e": 0xA8FFB8, "c": 0x4E8A3A,
-        "C": 0x2E5A24, "t": 0xD8A23A, "l": 0x3A2818, "w": 0x8A5A2A, "p": 0xE8FAFF, "P": 0x7AE0FF,
-    },
-    "mask": {"h": ("main", 0), "H": ("main", 2), "c": ("main", 1), "C": ("main", 2), "t": ("accent", 0)},
-    "right": {
-        "body": [".A..A...",
-                 "..AhA...",
-                 "..hhhh..",
-                 "..Hhfe..",
-                 ".Cctcf..",
-                 ".Ccctc..",
-                 "CccccC.."],
-        "legs": [".l..l...", "..ll...."],
-        "weapon": [(6, 1, "p"), (6, 2, "w"), (6, 3, "w"), (6, 4, "w")],
-        "strike": [(6, 4, "w"), (7, 4, "w"), (8, 4, "w"), (9, 4, "p"), (10, 4, "P"), (10, 3, "P"), (10, 5, "P")],
-    },
-    "down": {
-        "body": [".A....A.",
-                 "..AhhA..",
-                 "..hhhh..",
-                 "..heeh..",
-                 ".ctcccC.",
-                 ".cctccC.",
-                 ".CccctCC"],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(7, 1, "p"), (7, 2, "w"), (7, 3, "w"), (7, 4, "w")],
-        "strike": [(7, 4, "w"), (7, 5, "w"), (7, 6, "p"), (7, 7, "P"), (6, 7, "P")],
-    },
-    "up": {
-        "body": [".A....A.",
-                 "..AhhA..",
-                 "..hhhh..",
-                 "..HhhH..",
-                 ".ctcccC.",
-                 ".cctccC.",
-                 "CcCccCC."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(0, 1, "p"), (0, 2, "w"), (0, 3, "w"), (0, 4, "w")],
-        "strike": [(1, 3, "w"), (1, 2, "w"), (1, 1, "p"), (1, 0, "P"), (0, 0, "P"), (2, 0, "P")],
-    },
-}
+# Laid out as the classes' own sprites are (tools/draw_mechanic_skins.py `figure`): antlers, crown or
+# cap on top, a face five wide with two black eyes, shoulders across the frame with a hand at the
+# back end, a belt, the body, the feet, the staff held upright down the frame's edge (column 7,
+# column 0 seen from behind). Skin is the classes' own (#ffc97a), each material two tones.
 
-# The Deepwater Oracle: the robe takes the main dye, the hair the accent.
-ORACLE = {
-    "name": "Deepwater Oracle",
-    "look": "oracle",
-    "colors": {
-        "A": 0xE0604E, "a": 0xF29A84, "h": 0x2EA898, "H": 0x186A62, "f": 0xD6E6EA, "e": 0x8AF4FF,
-        "c": 0x1C5478, "C": 0x0C2A46, "T": 0xF4FCFF, "l": 0x0C1E2E, "w": 0xD8CCB0, "W": 0x9A8C70,
-        "p": 0xFFFFFF, "P": 0x46E2D4,
-    },
-    "mask": {"c": ("main", 1), "C": ("main", 2), "h": ("accent", 1), "H": ("accent", 2)},
-    "right": {
-        "body": ["..a.a...",
-                 "..AAA...",
-                 ".hhff...",
-                 ".hhfe...",
-                 "hhcTc...",
-                 ".hccc...",
-                 ".cccCc.."],
-        "legs": [".l..l...", "..ll...."],
-        "weapon": [(5, 0, "P"), (5, 1, "p"), (5, 2, "w"), (5, 3, "w"), (5, 4, "W"), (5, 5, "w"), (5, 6, "W")],
-        "raise": [(5, 0, "p"), (4, 0, "P"), (5, 1, "w"), (5, 2, "w"), (5, 3, "W"), (5, 4, "w"), (5, 5, "W")],
-        "strike": [(5, 4, "W"), (6, 4, "w"), (7, 4, "W"), (8, 4, "w"), (9, 4, "w"), (10, 4, "p"), (11, 4, "P")],
-    },
-    "down": {
-        "body": ["..a..a..",
-                 "..aAAa..",
-                 ".hffffh.",
-                 ".heffeh.",
-                 "hcTTTch.",
-                 "hcccccH.",
-                 ".cCccCc."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(7, 0, "P"), (7, 1, "p"), (7, 2, "w"), (7, 3, "w"), (7, 4, "W"), (7, 5, "w"), (7, 6, "W")],
-        "raise": [(7, 0, "p"), (7, 1, "w"), (7, 2, "w"), (7, 3, "W"), (7, 4, "w"), (7, 5, "W")],
-        "strike": [(7, 4, "W"), (7, 5, "w"), (7, 6, "p"), (7, 7, "P"), (6, 7, "P")],
-    },
-    "up": {
-        "body": ["..a..a..",
-                 "..aAAa..",
-                 ".hhhhhh.",
-                 ".hhHHhh.",
-                 ".hhhhhh.",
-                 ".chHHhc.",
-                 ".cCccCc."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(0, 0, "P"), (0, 1, "p"), (0, 2, "w"), (0, 3, "w"), (0, 4, "W"), (0, 5, "w"), (0, 6, "W")],
-        "raise": [(0, 0, "p"), (0, 1, "w"), (0, 2, "w"), (0, 3, "W"), (0, 4, "w"), (0, 5, "W")],
-        "strike": [(1, 3, "W"), (1, 2, "w"), (1, 1, "p"), (1, 0, "P")],
-    },
-}
 
-# The Autumn Warden: hood and cloak the main dye, the fur mantle the accent.
-WARDEN = {
-    "name": "Autumn Warden",
-    "look": "warden",
-    "colors": {
-        "A": 0xD8C098, "g": 0xE8482A, "h": 0x8A3A18, "H": 0x5A2410, "d": 0x2A140A, "e": 0xFFB830,
-        "F": 0xB8966A, "f": 0xE2CCA0, "c": 0xA84418, "C": 0x6A2610, "T": 0xF0C040, "l": 0x2E1A0C, "w": 0x5A3A1E,
-        "s": 0xFFE08A, "S": 0xC89A30,
-    },
-    "mask": {"h": ("main", 0), "H": ("main", 2), "c": ("main", 1), "C": ("main", 2), "F": ("accent", 1), "f": ("accent", 0)},
-    "right": {
-        "body": ["g.A.Ag..",
-                 ".AAhA...",
-                 "..hhhh..",
-                 "..Hdde..",
-                 ".FfFfF..",
-                 ".ccTcc..",
-                 ".CccCc.."],
-        "legs": [".l..l...", "..ll...."],
-        "weapon": [(6, 1, "S"), (7, 1, "s"), (7, 2, "s"), (7, 3, "S"), (6, 4, "w"), (6, 5, "w")],
-        "raise": [(6, 0, "S"), (7, 0, "s"), (7, 1, "s"), (7, 2, "S"), (6, 3, "w"), (6, 4, "w")],
-        "strike": [(6, 4, "w"), (7, 4, "w"), (8, 4, "w"), (9, 3, "S"), (10, 3, "s"), (11, 4, "s"), (11, 5, "s"),
-                   (10, 6, "S")],
-    },
-    "down": {
-        "body": ["gA....Ag",
-                 ".AA..AA.",
-                 "..hhhh..",
-                 "..deed..",
-                 ".FfFFfF.",
-                 ".ccTTcC.",
-                 ".CccccC."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(6, 2, "S"), (7, 2, "s"), (7, 3, "s"), (7, 4, "S"), (7, 5, "w"), (7, 6, "w")],
-        "strike": [(7, 4, "w"), (7, 5, "w"), (6, 6, "S"), (6, 7, "s"), (7, 7, "s"), (5, 7, "S")],
-    },
-    "up": {
-        "body": ["gA....Ag",
-                 ".AA..AA.",
-                 "..hhhh..",
-                 "..hHHh..",
-                 ".FfFfFF.",
-                 ".ccccgC.",
-                 ".CccccC."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(1, 2, "S"), (0, 2, "s"), (0, 3, "s"), (0, 4, "S"), (0, 5, "w"), (0, 6, "w")],
-        "strike": [(1, 3, "w"), (1, 2, "w"), (1, 1, "S"), (0, 0, "s"), (1, 0, "s"), (2, 0, "S")],
-    },
-}
+def staff(top, head, rod="w", hand="s", hook=None):
+    """A staff in each pose: `top` and `head` what crowns it, `rod` its wood, `hand` the hand, `hook`
+    a pixel hung beside the top (a sickle's blade, a lantern's hook)."""
+    def hooked(x, y, side):
+        return [(x + side, y, hook)] if hook else []
+    return {
+        "right": {
+            "weapon": [(7, 0, top), (7, 1, head), (7, 2, rod), (7, 3, rod), (7, 4, hand), (7, 5, rod),
+                       (7, 6, rod)] + hooked(7, 0, -1),
+            "raise": [(7, 0, head), (7, 1, rod), (7, 2, rod), (7, 3, hand), (7, 4, rod), (7, 5, rod),
+                      (6, 0, top)],
+            "strike": [(6, 4, hand), (7, 4, rod), (8, 4, rod), (9, 4, rod), (10, 4, head), (11, 4, top),
+                       (10, 3, top), (10, 5, top)] + hooked(11, 4, 1),
+        },
+        "down": {
+            "weapon": [(7, 0, top), (7, 1, head), (7, 2, rod), (7, 3, rod), (7, 4, hand), (7, 5, rod),
+                       (7, 6, rod)] + hooked(7, 0, -1),
+            "raise": [(7, 0, head), (7, 1, rod), (7, 2, rod), (7, 3, hand), (7, 4, rod), (7, 5, rod)],
+            "strike": [(7, 4, hand), (7, 5, rod), (7, 6, head), (7, 7, top), (6, 7, top)],
+        },
+        "up": {
+            "weapon": [(0, 0, top), (0, 1, head), (0, 2, rod), (0, 3, rod), (0, 4, hand), (0, 5, rod),
+                       (0, 6, rod)] + hooked(0, 0, 1),
+            "raise": [(0, 0, head), (0, 1, rod), (0, 2, rod), (0, 3, hand), (0, 4, rod), (0, 5, rod)],
+            "strike": [(0, 3, hand), (0, 2, rod), (0, 1, head), (0, 0, top), (1, 0, top)],
+        },
+    }
 
-# The Moonbloom Druid: the robe takes the main dye, the hair the accent.
-MOONBLOOM = {
-    "name": "Moonbloom Druid",
-    "look": "moonbloom",
-    "colors": {
-        "g": 0xFFFFFF, "A": 0xC8D0F0, "W": 0xECEAF8, "V": 0xA8A4C8, "f": 0xE0D6F0, "e": 0xC88CFF,
-        "c": 0x262A64, "C": 0x12143A, "t": 0xB8C4F0, "l": 0x0E0E22, "w": 0x9AA2C8, "p": 0xFFFFFF,
-        "P": 0xC890FF,
-    },
-    "mask": {"c": ("main", 1), "C": ("main", 2), "W": ("accent", 0), "V": ("accent", 2)},
-    "right": {
-        "body": ["..gAg...",
-                 ".WWWW...",
-                 ".WWfe...",
-                 "VWctc...",
-                 "Vccccf..",
-                 ".ccccC..",
-                 "CcccccC."],
-        "legs": [".l..l...", "..ll...."],
-        "weapon": [(6, 0, "P"), (7, 1, "P"), (6, 1, "p"), (6, 2, "w"), (6, 3, "w"), (6, 4, "w"), (6, 5, "w")],
-        "strike": [(6, 4, "w"), (7, 4, "w"), (8, 4, "w"), (9, 4, "w"), (10, 4, "p"), (10, 3, "P"), (11, 4, "P"),
-                   (10, 5, "P")],
-    },
-    "down": {
-        "body": ["..gAAg..",
-                 ".WWWWWW.",
-                 ".WeffeW.",
-                 ".WcttcW.",
-                 ".ccccgc.",
-                 ".cccccC.",
-                 "CcccccCC"],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(7, 0, "P"), (6, 1, "P"), (7, 1, "p"), (7, 2, "w"), (7, 3, "w"), (7, 4, "w"), (7, 5, "w")],
-        "strike": [(7, 4, "w"), (7, 5, "w"), (7, 6, "p"), (6, 6, "P"), (7, 7, "P")],
-    },
-    "up": {
-        "body": ["..gAAg..",
-                 ".WWWWWW.",
-                 ".WWVVWW.",
-                 ".WWWWWW.",
-                 ".cWVVWc.",
-                 ".ccWWcC.",
-                 "CcccccCC"],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(0, 0, "P"), (1, 1, "P"), (0, 1, "p"), (0, 2, "w"), (0, 3, "w"), (0, 4, "w"), (0, 5, "w")],
-        "strike": [(1, 3, "w"), (1, 2, "w"), (1, 1, "p"), (0, 1, "P"), (1, 0, "P")],
-    },
-}
 
-# The Mosshide Hermit: the cloak takes the main dye, the beard the accent.
-HERMIT = {
-    "name": "Mosshide Hermit",
-    "look": "hermit",
-    "colors": {
-        "m": 0xD8402C, "M": 0xFFF0DC, "h": 0x5E7034, "H": 0x3A4620, "f": 0xC09A74, "e": 0xFFF29A,
-        "b": 0xA8B490, "B": 0x748060, "l": 0x2A2014, "w": 0x5E3E1E, "k": 0x2A2A30, "p": 0xFFE070,
-    },
-    "mask": {"h": ("main", 1), "H": ("main", 2), "b": ("accent", 1), "B": ("accent", 2)},
-    "right": {
-        "body": [".mmmm...",
-                 "mMmmMm..",
-                 "..hfe...",
-                 ".hbbb...",
-                 "hhbbbf..",
-                 "hHhbB...",
-                 ".HhhH..."],
-        "legs": [".l..l...", "..ll...."],
-        "weapon": [(6, 0, "w"), (7, 0, "w"), (7, 1, "k"), (7, 2, "p"), (6, 1, "w"), (6, 2, "w"), (6, 3, "w"),
-                   (6, 4, "w"), (6, 5, "w")],
-        "raise": [(6, 0, "w"), (7, 0, "k"), (7, 1, "p"), (6, 1, "w"), (6, 2, "w"), (6, 3, "w"), (6, 4, "w")],
-        "strike": [(6, 4, "w"), (7, 4, "w"), (8, 3, "w"), (9, 3, "w"), (10, 3, "k"), (10, 4, "p"), (10, 5, "p")],
-    },
-    "down": {
-        "body": [".mmmmmm.",
-                 "mMmmmMmm",
-                 "..heeh..",
-                 "..bffb..",
-                 ".hbbbbh.",
-                 ".hhbBhH.",
-                 ".HhhhhH."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(7, 2, "w"), (7, 3, "w"), (7, 4, "k"), (7, 5, "p"), (7, 6, "p")],
-        "raise": [(7, 1, "w"), (7, 2, "w"), (7, 3, "k"), (7, 4, "p"), (7, 5, "p")],
-        "strike": [(7, 4, "w"), (7, 5, "w"), (7, 6, "k"), (7, 7, "p"), (6, 7, "p")],
-    },
-    "up": {
-        "body": [".mmmmmm.",
-                 "mmMmmMmm",
-                 "..hhhh..",
-                 ".hhHHhh.",
-                 ".hhhhhh.",
-                 ".hHhhHh.",
-                 ".HhhhhH."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(0, 2, "w"), (0, 3, "w"), (0, 4, "k"), (0, 5, "p"), (0, 6, "p")],
-        "raise": [(0, 1, "w"), (0, 2, "w"), (0, 3, "k"), (0, 4, "p"), (0, 5, "p")],
-        "strike": [(1, 3, "w"), (1, 2, "w"), (1, 1, "k"), (1, 0, "p")],
-    },
-}
+figure = mechskins.figure
+
+# The Druid: antlers rising through a moss-green hood, a cloak with a sash of autumn leaves, a wand
+# of twisted wood tipped with a pearl.
+DRUID_LOOK = figure(
+    "Druid", None,
+    {"A": 0xE6DAB8, "h": 0x5C9A44, "H": 0x3A6A2C, "c": 0x4E8A3A, "C": 0x2E5A24, "t": 0xD8A23A,
+     "T": 0x9A6A1E, "l": 0x3A2818, "w": 0x8A5A2A, "p": 0xE8FAFF, "P": 0x7AE0FF},
+    {"h": ("main", 0), "H": ("main", 2), "c": ("main", 1), "C": ("main", 2), "t": ("accent", 0),
+     "T": ("accent", 2)},
+    [".A...A..",
+     ".hhhhh..",
+     ".hsgsg..",
+     ".Hssss..",
+     "cctcccc.",
+     "s.tTt...",
+     ".cccCc.."],
+    [".A...A..",
+     ".hhhhh..",
+     "hsgsgsh.",
+     "HsssssH.",
+     "ctccccc.",
+     "s.tTt...",
+     ".cCtcC.."],
+    ["..A...A.",
+     "..hhhhh.",
+     "..hhhhh.",
+     "..HhhhH.",
+     ".cccccct",
+     "...tTt..",
+     "..cCcCc."],
+    staff("P", "p"),
+)
+
+# The Deepwater Oracle: a crown of coral, sea-green hair falling down the back, a robe of the deep
+# with pearls at the throat, a tall staff of pale driftwood crowned by a pearl.
+ORACLE = figure(
+    "Deepwater Oracle", "oracle",
+    {"a": 0xF29A84, "A": 0xC8503E, "h": 0x2EA898, "H": 0x186A62, "c": 0x1C5478, "C": 0x0C2A46,
+     "p": 0xFFFFFF, "t": 0xC8E0F0, "T": 0x7A9AB4, "l": 0x0C1E2E, "w": 0xD8CCB0, "P": 0x46E2D4},
+    {"c": ("main", 1), "C": ("main", 2), "h": ("accent", 1), "H": ("accent", 2)},
+    [".a.a.a..",
+     ".aAaAa..",
+     ".hsgsg..",
+     "hhssss..",
+     "hcpppcc.",
+     "s.tTt...",
+     ".hcccC.."],
+    [".a.a.a..",
+     ".aAaAa..",
+     "hsgsgsh.",
+     "hsssssh.",
+     "hcpppch.",
+     "s.tTt...",
+     ".cCcCc.."],
+    ["..a.a.a.",
+     "..aAaAa.",
+     "..hhhhh.",
+     "..hhhhh.",
+     ".chhhhhc",
+     "...hHh..",
+     "..cCcCc."],
+    staff("P", "p"),
+)
+
+# The Autumn Warden: great antlers hung with red leaves, a russet hood, a heavy fur mantle over a
+# russet cloak belted in gold, a golden sickle.
+WARDEN = figure(
+    "Autumn Warden", "warden",
+    {"A": 0xD8C098, "r": 0xE8482A, "h": 0x8A3A18, "H": 0x5A2410, "F": 0xB8966A, "f": 0xE2CCA0,
+     "c": 0xA84418, "C": 0x6A2610, "k": 0xF0C040, "K": 0xB08A20, "l": 0x2E1A0C, "w": 0x5A3A1E},
+    {"h": ("main", 0), "H": ("main", 2), "c": ("main", 1), "C": ("main", 2), "F": ("accent", 1),
+     "f": ("accent", 0)},
+    ["rA...Ar.",
+     ".AhhhA..",
+     ".hsgsg..",
+     ".Hssss..",
+     "FfFfFfF.",
+     "s.kKk...",
+     ".cccCc.."],
+    ["rA...Ar.",
+     ".AhhhA..",
+     "hsgsgsh.",
+     "HsssssH.",
+     "FfFfFfF.",
+     "s.kKk...",
+     ".cCcCc.."],
+    [".rA...Ar",
+     "..AhhhA.",
+     "..hhhhh.",
+     "..HhhhH.",
+     ".FfFfFfF",
+     "...kKk..",
+     "..cCcCc."],
+    staff("K", "k", hook="k"),
+)
+
+# The Moonbloom Druid: long white hair crowned with moonflowers, a midnight robe with a silver
+# collar and a train, a staff with a moonflower open at its head.
+MOONBLOOM = figure(
+    "Moonbloom Druid", "moonbloom",
+    {"m": 0xFFFFFF, "e": 0xC88CFF, "W": 0xECEAF8, "V": 0xA8A4C8, "c": 0x262A64, "C": 0x12143A,
+     "t": 0xB8C4F0, "l": 0x0E0E22, "w": 0x9AA2C8, "p": 0xFFFFFF, "P": 0xC890FF},
+    {"c": ("main", 1), "C": ("main", 2), "W": ("accent", 0), "V": ("accent", 2)},
+    [".m.e.m..",
+     ".WWWWW..",
+     ".Wsgsg..",
+     "WVssss..",
+     "Wctttcc.",
+     "s.ctc...",
+     ".cccCcC."],
+    [".m.e.m..",
+     ".WWWWW..",
+     "WsgsgsW.",
+     "VsssssV.",
+     "cctttcc.",
+     "s.ctc...",
+     ".cCccCc."],
+    ["..m.e.m.",
+     "..WWWWW.",
+     "..WWWWW.",
+     "..WWVWW.",
+     ".cWWVWWc",
+     "...WVW..",
+     "..cCccC."],
+    staff("P", "p"),
+)
+
+# The Mosshide Hermit: hunched under a great red toadstool, a beard of moss to the knees, a cloak of
+# moss and lichen, a lantern on a crooked stick.
+HERMIT = figure(
+    "Mosshide Hermit", "hermit",
+    {"m": 0xD8402C, "M": 0xFFF0DC, "h": 0x5E7034, "H": 0x3A4620, "b": 0xA8B490, "B": 0x748060,
+     "l": 0x2A2014, "w": 0x5E3E1E, "p": 0xFFE070, "P": 0xFFF6C0},
+    {"h": ("main", 1), "H": ("main", 2), "b": ("accent", 1), "B": ("accent", 2)},
+    [".mmmmm..",
+     "mMmmMmm.",
+     ".bsgsg..",
+     ".bbbbb..",
+     "hhbbbhh.",
+     "s.bBb...",
+     ".hhbHh.."],
+    [".mmmmm..",
+     "mMmmmMm.",
+     ".sgsgs..",
+     ".bbbbb..",
+     "hhbbbhh.",
+     "s.bBb...",
+     ".hHbHh.."],
+    ["..mmmmm.",
+     ".mMmmmMm",
+     "..hhhhh.",
+     "..hHhHh.",
+     ".hhhhhhh",
+     "...hHh..",
+     "..hHhhH."],
+    staff("w", "p", hook="w"),
+)
 
 SMALL = [ORACLE, WARDEN, MOONBLOOM, HERMIT]
 

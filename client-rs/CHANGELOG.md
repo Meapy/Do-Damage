@@ -20,6 +20,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Classes
 - **Ascendant halos shield more, over a shorter reach:** their forcefields now reduce 50% more damage (rounded to whole percentages), but their range is 0.5 tiles shorter. The Halo of the Archangel now reduces damage by 15% (was 10%); the Ghost Bride's halo reduces it by 18% (was 12%).
 - **The Monk and its skins redrawn:** the Monk itself (a shaven head with a topknot, a saffron robe and a crimson sash), the Iron Lotus, Stormfist Disciple, Ember Fist and Jade Wanderer now stand like the other classes, with clear faces, shoulders and fists. The two 800-gold skins have proper faces too: the Celestial Grandmaster is a small old master in a violet robe of stars, and the Thousand-Palm Avatar is bare-chested and four-armed under a crimson shawl.
+- **The Druid's and Mechanic's skins redrawn:** the Druid itself, the Deepwater Oracle, Autumn Warden, Moonbloom Druid and Mosshide Hermit, and the Mechanic's Steamwright, Scrapper, Arcwright and Clockwork Mechanic now stand like the other classes, with clear faces, shoulders and their weapons held at their side.
 
 ### Items
 - New sprites drawn by players in the Sprite Editor: Soul Mask (by Alas).

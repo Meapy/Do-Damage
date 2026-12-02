@@ -1,4 +1,4 @@
-Release 2.6.12: Marketplace offers, auctions, buy orders and price checks, and its total fame and gold tax removed; the Frozen Court's floors are slower and easier to see, pets used from a vault chest keep their level, Ascendant forcefields reduce more damage over a shorter reach, the Ice Tomb bosses and enemy shots are bigger, and the Monk and its skins are redrawn. Adds a private, game-admin-only website operations dashboard. Deploys the account server, world server, client, gateway, website and Discord bot; nobody is disconnected.
+Release 2.6.12: Marketplace offers, auctions, buy orders and price checks, and its total fame and gold tax removed; the Frozen Court's floors are slower and easier to see, pets used from a vault chest keep their level, Ascendant forcefields reduce more damage over a shorter reach, the Ice Tomb bosses and enemy shots are bigger, and the Monk's, Druid's and Mechanic's skins are redrawn. Adds a private, game-admin-only website operations dashboard. Deploys the account server, world server, client, gateway, website and Discord bot; nobody is disconnected.
 
 ## For players
 
@@ -12,6 +12,7 @@ Release 2.6.12: Marketplace offers, auctions, buy orders and price checks, and i
 ### Classes
 - **Ascendant halos shield more, over a shorter reach:** each forcefield now reduces 50% more damage (rounded to whole percentages), but reaches 0.5 tiles less. The Halo of the Archangel reduces damage by 15% (was 10%); the Ghost Bride's halo reduces it by 18% (was 12%).
 - **The Monk and its skins redrawn:** the Monk itself and its four 200-gold skins (Iron Lotus, Stormfist Disciple, Ember Fist, Jade Wanderer) are redrawn in the classes' own layout, with five-wide faces, shoulders, a belt and a fist at each hand, and they punch with a burst of chi. The Monk keeps its shaven head, topknot, saffron robe and crimson sash; the Iron Lotus wears a lotus in a black topknot, the Stormfist a white headband whose tails stream behind, the Ember Fist hair of flame and the Wanderer a wide straw hat. The two 800-gold skins are redrawn at the Eclipse King's proportions: the Celestial Grandmaster as a small old master with long white brows and beard in a violet robe scattered with gold stars, the Thousand-Palm Avatar bare-chested and bronze, with four arms, a third eye, a crimson shawl and gold armlets. Their names, prices, effects and dyes are unchanged.
+- **The Druid's and Mechanic's skins redrawn:** the Druid and its four 200-gold skins, and the Mechanic's four, are redrawn the same way, with five-wide faces, the classes' skin, shoulders, a belt and the weapon held upright at the side. Each keeps what made it itself: the Druid's antlers and moss hood, the Oracle's coral crown and sea-green hair, the Warden's leaf-hung antlers and fur mantle, the Moonbloom's moonflowers and white hair, the Hermit's red toadstool and mossy beard, the Steamwright's top hat and goggles, the Scrapper's welding helmet and oxygen tank, the Arcwright's hard hat and copper coil, the Clockwork Mechanic's brass body and one red eye. The 16 by 16 skins (Archdruid, Titan Artificer) already fit and are unchanged.
 
 ### Dungeons
 - **The Black Between opens more often:** when Oryx the Ascended God falls in his Elysium, the Mysterious One's Rift into the Black Between now opens half the time, up from a quarter (still every time during an event that calls him).
@@ -128,6 +129,11 @@ Sprites players drew in the Sprite Editor and admins approved, taken in by `tool
 - **Files:** `tools/draw_monk.py`, and regenerated `MonkSkins8x8.png`, `MonkSkins16x16.png` and their masks in the client's `custom/images`, the Monk's block in `doomed/images/players.png` and `playersMask.png` (the XML it writes came out the same), `client-rs/CHANGELOG.md`, `PR-BODY.md`. No wiki change: it names the skins and their effects, which stay.
 - **Deploys:** client only (the sheets). Nobody is disconnected. No Redis change.
 
+### Druid's and Mechanic's skins redrawn
+- **What and why:** like the Monk's, the Druid's 8 by 8 figures (the class and its four skins) had four-wide heads without clear faces, and the Mechanic's four skins small three-wide faces, mixed skin tones and coloured eyes. All are redrawn on the classes' layout: `figure` (now in `tools/draw_mechanic_skins.py`, used by both) builds a skin from its three bodies with the classes' skin and black eyes; the Druid's take a shared `staff` held at column 7 (column 0 from behind), the Mechanic's keep their own blades and wrench. Names, types, looks, dyes and auras are unchanged; the 16 by 16 skins and the base Mechanic (the game's own art) are untouched.
+- **Files:** `tools/draw_druid.py`, `tools/draw_mechanic_skins.py`; regenerated `DruidSkins8x8.png`, `DruidSkinsMask8x8.png`, `MechanicSkins8x8.png` and the Druid's block (index 14) in `players.png` and `playersMask.png` (the XML and 16 by 16 sheets came out the same), `client-rs/CHANGELOG.md`, `PR-BODY.md`.
+- **Deploys:** client only. Nobody is disconnected. No Redis change.
+
 ## Checks
 
 - Time played excludes the Nexus: `dotnet test source\Tests\Tests.csproj -c Debug --no-restore` (578 passed; WorldServer built).
@@ -143,6 +149,7 @@ Sprites players drew in the Sprite Editor and admins approved, taken in by `tool
 
 - Frozen Court floors: `dotnet test` (IceTomb, BehaviorStates, ElderDungeons, ArenaSeason2: 114 passed); the hazard tiles rendered on the hall's marble, sigil and rim before and after; `build_ice_tomb.py` rerun changes only the grounds' XML and the 8x8 sheet.
 - Monk and its skins: `python tools/draw_monk.py --preview` rendered the Monk and all six skins in every frame, undyed and dyed red and blue, and beside the classes, the King's, Druid's, Mechanic's, Sharklord's and Realm Pass skins at the same zoom; not tried in game.
+- Druid's and Mechanic's skins: both scripts' `--preview` rendered every frame (the Druid's dyed red and blue too), checked beside the classes, the King's and the Monk's at the same zoom; not tried in game.
 - Player sprites: `python tools/community_sprites.py apply` drew them into the sheets and pointed the items at them; check them in a `--shot` of the client.
 
 - Black Between Rift at 50%: WorldServer build; the wiki's dungeon page built and read. Not tried in game (a chance roll).
