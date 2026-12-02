@@ -1769,6 +1769,7 @@
 "And {n} more": "Et {n} de plus",
 "Asked to buy {n} × {name} at {amount} each": "Demandé {n} × {name} à {amount} pièce",
 "Auction": "Enchère",
+"Auctions": "Enchères",
 "Auction from {amount} · no bids yet · {time} left": "Enchère dès {amount} · aucune offre · reste {time}",
 "Average of the last sale: {amount}|Average of the last {n} sales: {amount}": "Moyenne de la dernière vente : {amount}|Moyenne des {n} dernières ventes : {amount}",
 "Bid": "Enchérir",

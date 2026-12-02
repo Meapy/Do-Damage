@@ -1769,6 +1769,7 @@
 "And {n} more": "Y {n} más",
 "Asked to buy {n} × {name} at {amount} each": "Pediste {n} × {name} a {amount} cada uno",
 "Auction": "Subasta",
+"Auctions": "Subastas",
 "Auction from {amount} · no bids yet · {time} left": "Subasta desde {amount} · sin pujas · quedan {time}",
 "Average of the last sale: {amount}|Average of the last {n} sales: {amount}": "Media de la última venta: {amount}|Media de las últimas {n} ventas: {amount}",
 "Bid": "Pujar",

@@ -1769,6 +1769,7 @@
 "And {n} more": "I jeszcze {n}",
 "Asked to buy {n} × {name} at {amount} each": "Zamówiono {n} × {name} po {amount} za sztukę",
 "Auction": "Aukcja",
+"Auctions": "Aukcje",
 "Auction from {amount} · no bids yet · {time} left": "Aukcja od {amount} · brak ofert · zostało {time}",
 "Average of the last sale: {amount}|Average of the last {n} sales: {amount}": "Średnia z ostatniej sprzedaży: {amount}|Średnia z ostatnich {n} sprzedaży: {amount}|Średnia z ostatnich {n} sprzedaży: {amount}",
 "Bid": "Licytuj",

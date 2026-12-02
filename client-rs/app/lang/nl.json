@@ -1769,6 +1769,7 @@
 "And {n} more": "En nog {n}",
 "Asked to buy {n} × {name} at {amount} each": "Gevraagd: {n} × {name} voor {amount} per stuk",
 "Auction": "Veiling",
+"Auctions": "Veilingen",
 "Auction from {amount} · no bids yet · {time} left": "Veiling vanaf {amount} · nog geen biedingen · nog {time}",
 "Average of the last sale: {amount}|Average of the last {n} sales: {amount}": "Gemiddelde van de laatste verkoop: {amount}|Gemiddelde van de laatste {n} verkopen: {amount}",
 "Bid": "Bieden",

@@ -114,6 +114,17 @@ enum Tier {
 
 const TIERS: [(Tier, &str); 5] = [(Tier::Any, mark("Any tier")), (Tier::Untiered, "UT"), (Tier::High, "T12+"), (Tier::Mid, "T8-11"), (Tier::Low, mark("T7 and below"))];
 
+/// The sale filter: only fixed prices, or only auctions (none lit: both).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+enum Sale {
+    #[default]
+    Any,
+    Fixed,
+    Auction,
+}
+
+const SALES: [(Sale, &str); 2] = [(Sale::Fixed, mark("Fixed price")), (Sale::Auction, mark("Auctions"))];
+
 const CATEGORIES: [(Category, &str); 6] = [
     (Category::All, mark("All")),
     (Category::Weapons, mark("Weapons")),
@@ -174,6 +185,8 @@ enum Hit {
     Focus(Focus),
     Category(Category),
     Tier(Tier),
+    /// Show only this kind of sale; again, both.
+    Sale(Sale),
     Sort(Sort),
     Buy(i32),
     Cancel(i32),
@@ -288,6 +301,7 @@ pub struct Market {
     unsupported: bool,
     category: Category,
     tier: Tier,
+    sale: Sale,
     sort: Sort,
     kinds: HashMap<i32, Category>,
     /// The listings that pass the search and filters, sorted (indices into `listings`); redone
@@ -681,12 +695,26 @@ impl Market {
         hits.into_iter().map(|h| h.1).take(FOUND).collect()
     }
 
+    /// Whether the sale filter lets this listing through.
+    fn sale_shown(&self, id: i32) -> bool {
+        match self.sale {
+            // a server without auctions shows no chips to undo the filter with
+            _ if !self.deals => true,
+            Sale::Any => true,
+            Sale::Fixed => !self.auctions.contains_key(&id),
+            Sale::Auction => self.auctions.contains_key(&id),
+        }
+    }
+
     /// The listings that pass the search and filters, in order.
     fn refilter(&mut self, data: &GameData) {
         let q = self.query.trim().to_lowercase();
         let mut shown: Vec<usize> = (0..self.listings.len())
             .filter(|&i| {
                 let l = &self.listings[i];
+                if !self.sale_shown(l.id) {
+                    return false;
+                }
                 let Some(d) = data.objects.get(&l.item_type) else { return false };
                 if !q.is_empty() && !d.display_id.to_lowercase().contains(&q) && !l.seller.to_lowercase().contains(&q) {
                     return false;
@@ -758,6 +786,11 @@ impl Market {
             }
             Hit::Tier(t) => {
                 self.tier = t;
+                self.dirty = true;
+                self.row = 0;
+            }
+            Hit::Sale(k) => {
+                self.sale = if self.sale == k { Sale::Any } else { k };
                 self.dirty = true;
                 self.row = 0;
             }
@@ -1215,11 +1248,20 @@ impl Market {
         self.hits.push((Hit::Focus(Focus::Search), fr));
         let cats: Vec<(Hit, &str, bool)> = CATEGORIES.iter().map(|&(c, l)| (Hit::Category(c), tr(l), c == self.category)).collect();
         self.chips(ui, fr[0] + fr[2] + 12.0 * s, b[1] + 4.0 * s, &cats, s, mouse);
+        // fixed prices or auctions, at the row's right (a server without auctions has only fixed prices)
+        if self.deals {
+            let sales: Vec<(Hit, &str, bool)> = SALES.iter().map(|&(k, l)| (Hit::Sale(k), tr(l), k == self.sale)).collect();
+            let labels: Vec<&str> = sales.iter().map(|x| x.1).collect();
+            let w = Self::chips_width(ui, &labels, s);
+            self.chips(ui, b[0] + b[2] - w, b[1] + 4.0 * s, &sales, s, mouse);
+        }
         let tiers: Vec<(Hit, &str, bool)> = TIERS.iter().map(|&(t, l)| (Hit::Tier(t), tr(l), t == self.tier)).collect();
         let x = self.chips(ui, b[0], b[1] + 42.0 * s, &tiers, s, mouse);
+        // the sort chips start after the label, however long it is in this language
+        let sort_w = ui.measure(tr("Sort"), font(12.0), true);
         ui.label(tr("Sort"), x + 10.0 * s, b[1] + 46.0 * s, font(12.0), true, color::TEXT_MUTED);
         let sorts: Vec<(Hit, &str, bool)> = SORTS.iter().map(|&(t, l)| (Hit::Sort(t), tr(l), t == self.sort)).collect();
-        self.chips(ui, x + 44.0 * s, b[1] + 42.0 * s, &sorts, s, mouse);
+        self.chips(ui, x + 10.0 * s + sort_w + 8.0 * s, b[1] + 42.0 * s, &sorts, s, mouse);
 
         // The listings and the cumulative tax summary.
         let tax_totals = self.fame_tax_removed.zip(self.gold_tax_removed).map(|(fame, gold)| tf!("Tax removed since tracking began: {fame} fame · {gold} gold", fame = fame64(fame), gold = fame64(gold)));
@@ -2162,6 +2204,25 @@ mod tests {
         assert!(m.tick(NO_ANSWER + 1).is_empty());
         assert!(m.unsupported);
         assert!(m.message.as_ref().is_some_and(|(_, err)| *err));
+    }
+
+    #[test]
+    fn browse_shows_only_auctions_or_only_fixed_prices_and_a_second_click_shows_both() {
+        let mut m = Market { open: true, ..Default::default() };
+        let auction = MarketAuction { auction: true, buyout: 0, top_bid: 0, top_bidder: String::new(), bids: 0, offers: false };
+        m.event(with_deals(answer(vec![listing(1, 500, 1, 9, "A"), listing(2, 100, 3, 5, "B")], 2, false), vec![fixed(), auction]));
+        let shown = |m: &Market| [1, 2].into_iter().filter(|&id| m.sale_shown(id)).collect::<Vec<_>>();
+        assert_eq!(shown(&m), vec![1, 2]);
+        hit(&mut m, Hit::Sale(Sale::Auction));
+        assert_eq!((shown(&m), m.dirty), (vec![2], true));
+        hit(&mut m, Hit::Sale(Sale::Fixed));
+        assert_eq!(shown(&m), vec![1]);
+        hit(&mut m, Hit::Sale(Sale::Fixed));
+        assert_eq!((m.sale, shown(&m)), (Sale::Any, vec![1, 2]));
+        // an older server has no auctions and no chips: everything shows whatever was picked
+        hit(&mut m, Hit::Sale(Sale::Auction));
+        m.event(answer(vec![listing(1, 500, 1, 9, "A")], 3, false));
+        assert!(!m.deals && m.sale_shown(1));
     }
 
     #[test]

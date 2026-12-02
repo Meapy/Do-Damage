@@ -1769,6 +1769,7 @@
 "And {n} more": "E altri {n}",
 "Asked to buy {n} × {name} at {amount} each": "Richiesti {n} × {name} a {amount} l'uno",
 "Auction": "Asta",
+"Auctions": "Aste",
 "Auction from {amount} · no bids yet · {time} left": "Asta da {amount} · nessuna offerta · mancano {time}",
 "Average of the last sale: {amount}|Average of the last {n} sales: {amount}": "Media dell'ultima vendita: {amount}|Media delle ultime {n} vendite: {amount}",
 "Bid": "Rilancia",

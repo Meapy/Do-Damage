@@ -1769,6 +1769,7 @@
 "And {n} more": "Ve {n} tane daha",
 "Asked to buy {n} × {name} at {amount} each": "Tanesi {amount} olmak üzere {n} × {name} istendi",
 "Auction": "Açık artırma",
+"Auctions": "Açık artırmalar",
 "Auction from {amount} · no bids yet · {time} left": "{amount} başlangıçlı açık artırma · teklif yok · {time} kaldı",
 "Average of the last sale: {amount}|Average of the last {n} sales: {amount}": "Son {n} satışın ortalaması: {amount}",
 "Bid": "Teklif ver",

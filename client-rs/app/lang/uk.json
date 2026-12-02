@@ -1769,6 +1769,7 @@
 "And {n} more": "І ще {n}",
 "Asked to buy {n} × {name} at {amount} each": "Заявка: {n} × {name} по {amount} за штуку",
 "Auction": "Аукціон",
+"Auctions": "Аукціони",
 "Auction from {amount} · no bids yet · {time} left": "Аукціон від {amount} · ставок немає · лишилося {time}",
 "Average of the last sale: {amount}|Average of the last {n} sales: {amount}": "Середня ціна останнього продажу: {amount}|Середня ціна останніх {n} продажів: {amount}|Середня ціна останніх {n} продажів: {amount}",
 "Bid": "Ставка",

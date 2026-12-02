@@ -39,7 +39,8 @@ The window's **Browse** tab lists everything for sale:
 
 - **Search** by an item's name or a seller's name.
 - **Filter** by kind (weapons, abilities, armor, rings, other) and by tier (UT, T12 and up, T8 to
-  T11, T7 and below).
+  T11, T7 and below), and by sale: **Auctions** or **Fixed price** only (click the lit one again
+  for both).
 - **Sort** by newest, cheapest, dearest, or ending soon.
 - Hover over an item for its full tooltip, imprints included.
 
@@ -65,7 +66,8 @@ those on your listings.
 
 ## Auctions
 
-Some listings are **auctions**, marked with a gold **Auction** tag. They show the top bid so far
+Some listings are **auctions**, marked with a gold **Auction** tag (the **Auctions** filter shows
+only them). They show the top bid so far
 (or the starting bid) and how many bids there have been. Click **Bid**: the window fills in the
 least you can bid, each bid at least **{{v:market_bid_step}}%** above the last. Your bid is held;
 if someone outbids you, it comes back to you at once and you're told. When the auction ends,

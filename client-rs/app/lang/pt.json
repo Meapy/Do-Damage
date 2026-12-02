@@ -1769,6 +1769,7 @@
 "And {n} more": "E mais {n}",
 "Asked to buy {n} × {name} at {amount} each": "Pediu {n} × {name} a {amount} cada",
 "Auction": "Leilão",
+"Auctions": "Leilões",
 "Auction from {amount} · no bids yet · {time} left": "Leilão a partir de {amount} · sem lances · faltam {time}",
 "Average of the last sale: {amount}|Average of the last {n} sales: {amount}": "Média da última venda: {amount}|Média das últimas {n} vendas: {amount}",
 "Bid": "Dar lance",
