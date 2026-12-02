@@ -598,6 +598,16 @@ class Gear:
                     "for each Chi spent (every third punch that lands builds one, up to five); with all five, the "
                     "enemies are Armor Broken for 3s and you go Berserk for 4s; you can't be hurt while you flow, and each enemy struck on the way gives back a Chi, up to two"
                     % (n("maxDistance", "6"), n("totalDamage"), n("impactDamage"), n("radius"), n("amount"), n("range")))
+        if e == "Judgement":
+            # a Vaelith's wings (Player.Judgement.cs): folded `duration`, `guardPercent` off each hit
+            # (after Frontline), each blow one more lance up to PlumeMax (3); then a burst and the
+            # lances fanned towards the cast's aim; a recast opens them at once, refunding the MP
+            return ("folds your wings round you for %ss: every hit takes %s%% less, and each blow they take adds a "
+                    "lance (up to 3 more); then they fly open, %s damage within %s tiles, and %s lances plus the "
+                    "blows taken fly where you aimed, %s damage each to every enemy in their way, up to %s tiles; "
+                    "cast again to open them at once towards your new aim, for no mana"
+                    % (n("duration"), n("guardPercent"), n("impactDamage"), n("radius"), n("blades", "3"),
+                       n("lanceDamage"), n("maxDistance", "7.5")))
         if e == "RoyalDecree":
             # a King's scepter (Player.Decree.cs): the seal falls DecreeFallMs after the cast, the
             # Condemned taking CondemnedPercent (5%) more damage; each that dies gives everyone who hurt it (and the King) a stack of

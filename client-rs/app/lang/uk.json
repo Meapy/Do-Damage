@@ -1850,5 +1850,14 @@
 "Use average ({amount})": "За середньою ({amount})",
 "Use it": "Взяти",
 "Accept offers": "Приймати пропозиції",
-"No offers": "Без пропозицій"
+"No offers": "Без пропозицій",
+"Wings": "Крила",
+"Lances": "Списи",
+"Guard": "Захист",
+"{time} folded in your wings, taking {p}% less from every hit": "{time} у коконі крил: кожен удар завдає на {p}% менше",
+"{n} lances, {damage} damage each, up to {range}": "{n} списів, по {damage} шкоди, до {range}",
+"Each blow your wings take adds one more, up to {n}": "Кожен удар по крилах додає ще один, до {n}",
+"Cast again to open them at once, towards your new aim, for no MP": "Застосуй знову, щоб розкрити їх одразу, у нову ціль, без витрат MP",
+"Wings of Judgement": "Крила Суду",
+"Folds your wings round you: every blow they take becomes a lance, loosed when they open": "Огортає тебе крилами: кожен удар по них стає списом, що летить, коли вони розкриються"
 }

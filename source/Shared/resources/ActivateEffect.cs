@@ -109,6 +109,11 @@ namespace Shared.resources
         public readonly float Spread;
         // the Ice Tomb's Maw (Player.Maw.cs): the Bloodied it bites are frozen solid this long (ms)
         public readonly int Frostbite;
+        // the Vaelith's wings (Player.Judgement.cs): the lances the wings open with, the share off
+        // each hit while folded, and what each lance does
+        public readonly int Blades;
+        public readonly int GuardPercent;
+        public readonly int LanceDamage;
 
         public ActivateEffect(XElement e)
         {
@@ -209,6 +214,9 @@ namespace Shared.resources
             TributeMp = e.GetAttribute<int>("tributeMp");
             Spread = e.GetAttribute<float>("spread");
             Frostbite = e.GetAttribute<int>("frostbite");
+            Blades = e.GetAttribute<int>("blades");
+            GuardPercent = e.GetAttribute<int>("guardPercent");
+            LanceDamage = e.GetAttribute<int>("lanceDamage");
 
             if (e.Attribute("totalDamage") != null)
                 TotalDamage = Utils.FromString(e.Attribute("totalDamage").Value);

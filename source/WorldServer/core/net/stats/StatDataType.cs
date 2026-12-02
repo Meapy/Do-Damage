@@ -164,6 +164,10 @@
         EquipmentCooldown1 = 229,
         EquipmentCooldown2 = 230,
         EquipmentCooldown3 = 231,
+        // a Vaelith's folded wings: the lances ready + 16 x tier + 256 x the percent off each hit,
+        // 0 when open (Player.Judgement.cs), sent to everyone: the Rust client draws them
+        // (particles/judgement.rs) and takes the share off the hits it shows (game.rs)
+        Wings = 232,
         None = 255
     }
 }

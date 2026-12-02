@@ -177,7 +177,16 @@ pub mod look {
     pub const THRALL_RISE: u8 = 72;
     /// A thrall shattering at pos1: shards of ice flung out to pos2.x, frost and snow.
     pub const THRALL_SHATTER: u8 = 73;
-    pub const LAST: u8 = 73;
+    /// The Vaelith's Sovereign's Descent (`Player.Descent.cs`; drawn by `descent.rs`): she (the
+    /// target, still where she set off) flies to pos1 over `duration` ms and lands there, pos2.x
+    /// round; `object_type` her wings' tier.
+    pub const FOLD: u8 = 74;
+    /// Her halo breaking into pos2.x blades to whirl round her (the target) for `duration` ms.
+    pub const UNFOLD: u8 = 75;
+    /// The blades flying out from pos1 as lances, pos2.x tiles: `object_type` the tier + 16 for
+    /// each + 256 fanned, `duration` the first one's heading in degrees.
+    pub const LANCES: u8 = 76;
+    pub const LAST: u8 = 76;
 }
 
 /// Falling, tiles a millisecond each millisecond (12 tiles a second each second).
@@ -829,6 +838,11 @@ impl Particles {
         // and the Sharklord's Maw of the Deep
         if (look::MAW..=look::FEED).contains(&look) {
             self.maw_look(e, look, world, now);
+            return;
+        }
+        // and the Vaelith's Descent
+        if (look::FOLD..=look::LANCES).contains(&look) {
+            self.judgement_look(e, look, world, now);
             return;
         }
         // and the Crucible's caches
@@ -2211,6 +2225,10 @@ impl Particles {
             }
             look::MAW..=look::FEED => {
                 self.test_maw(which, world, now);
+                return;
+            }
+            look::FOLD..=look::LANCES => {
+                self.test_judgement(which, world, now);
                 return;
             }
             _ => return,

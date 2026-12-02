@@ -1850,5 +1850,14 @@
 "Use average ({amount})": "По средней ({amount})",
 "Use it": "Взять",
 "Accept offers": "Принимать предложения",
-"No offers": "Без предложений"
+"No offers": "Без предложений",
+"Wings": "Крылья",
+"Lances": "Копья",
+"Guard": "Защита",
+"{time} folded in your wings, taking {p}% less from every hit": "{time} в коконе крыльев: каждый удар наносит на {p}% меньше",
+"{n} lances, {damage} damage each, up to {range}": "{n} копий, по {damage} урона, до {range}",
+"Each blow your wings take adds one more, up to {n}": "Каждый удар по крыльям добавляет ещё одно, до {n}",
+"Cast again to open them at once, towards your new aim, for no MP": "Примени снова, чтобы раскрыть их сразу, в новую цель, без затрат MP",
+"Wings of Judgement": "Крылья Суда",
+"Folds your wings round you: every blow they take becomes a lance, loosed when they open": "Окутывает тебя крыльями: каждый удар по ним становится копьём, летящим, когда они раскроются"
 }

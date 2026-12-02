@@ -1850,5 +1850,14 @@
 "Use average ({amount})": "Prendre la moyenne ({amount})",
 "Use it": "Prendre",
 "Accept offers": "Accepter les offres",
-"No offers": "Pas d’offres"
+"No offers": "Pas d’offres",
+"Wings": "Ailes",
+"Lances": "Lances",
+"Guard": "Garde",
+"{time} folded in your wings, taking {p}% less from every hit": "{time} enveloppée dans tes ailes, tu subis {p} % de moins à chaque coup",
+"{n} lances, {damage} damage each, up to {range}": "{n} lances, {damage} dégâts chacune, jusqu'à {range}",
+"Each blow your wings take adds one more, up to {n}": "Chaque coup que tes ailes encaissent en ajoute une, jusqu'à {n}",
+"Cast again to open them at once, towards your new aim, for no MP": "Relance-le pour les ouvrir aussitôt, vers ta nouvelle visée, sans PM",
+"Wings of Judgement": "Ailes du Jugement",
+"Folds your wings round you: every blow they take becomes a lance, loosed when they open": "T'enveloppe dans tes ailes : chaque coup qu'elles encaissent devient une lance, décochée à leur ouverture"
 }

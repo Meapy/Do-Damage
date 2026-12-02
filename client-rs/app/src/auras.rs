@@ -53,6 +53,15 @@
 //! - The Whale Shark: calm water and a ring of foam under it, three little pilot fish circling.
 //! - The Megalodon: dark water churning under it, a great fin's shadow circling through it, and
 //!   bubbles rising.
+//!
+//! The Vaelith's skins from the Armoire (`<SkinLook>`, tools/draw_vaelith.py), each a quiet thing:
+//! - The Dawn Herald: a warm glow under her, motes of dawn light drifting up round her.
+//! - Ravenwing: a dark shadow under it, a black feather now and then drifting down, swaying.
+//! - The Storm Valkyrie: a faint ring of storm light under her, a spark now and then jumping off
+//!   her helm's wings.
+//! - The Hollow Seraph: a violet glow under it, motes of violet drawn into the dark of its hood,
+//!   its one eye's light.
+//! - The Apex Sovereign: a ring of gold light on the ground, embers rising off her wingtips.
 
 use bsk_render::{Renderer, Tint};
 use std::collections::{HashMap, VecDeque};
@@ -94,6 +103,11 @@ pub enum SkinLook {
     Lantern,
     Whale,
     Megalodon,
+    Herald,
+    Raven,
+    Valkyrie,
+    Seraph,
+    Sovereign,
 }
 
 impl SkinLook {
@@ -123,6 +137,11 @@ impl SkinLook {
             "lantern" => SkinLook::Lantern,
             "whale" => SkinLook::Whale,
             "megalodon" => SkinLook::Megalodon,
+            "herald" => SkinLook::Herald,
+            "raven" => SkinLook::Raven,
+            "valkyrie" => SkinLook::Valkyrie,
+            "seraph" => SkinLook::Seraph,
+            "sovereign" => SkinLook::Sovereign,
             _ => return None,
         })
     }
@@ -147,6 +166,10 @@ impl SkinLook {
                 | SkinLook::Tiger
                 | SkinLook::Lantern
                 | SkinLook::Whale
+                | SkinLook::Herald
+                | SkinLook::Raven
+                | SkinLook::Valkyrie
+                | SkinLook::Seraph
         )
     }
 }
@@ -598,6 +621,26 @@ pub fn ground(r: &mut Renderer, w: &Wearer, trails: &Trails, to_screen: &dyn Fn(
             p.tri([[fx + dir * w * 0.5, fy], [fx - dir * w, fy], [fx - dir * w * 0.55, fy - h]], 0x182838, 0.55);
             p.glow(fx - dir * w * 1.3, fy, 0.14 * t, 0.05 * t, 0xE8F6FF, 0.2);
         }
+        SkinLook::Herald => {
+            p.glow(x, y, 0.48 * t, 0.2 * t, 0xFFB078, 0.12 + 0.04 * (ms * 0.0014).sin());
+        }
+        SkinLook::Raven => {
+            p.glow(x, y, 0.5 * t, 0.21 * t, 0x180810, 0.3);
+        }
+        SkinLook::Valkyrie => {
+            p.glow(x, y, 0.46 * t, 0.19 * t, 0x4C7CD8, 0.1);
+            p.band(x, y, 0.42 * t, 0.18 * t, 0.88, 1.0, 0.0, TAU, 0xB8F0FF, 0.16 + 0.06 * (ms * 0.0025).sin());
+        }
+        SkinLook::Seraph => {
+            // a violet glow, and an arc of it turning slowly round
+            p.glow(x, y, 0.5 * t, 0.21 * t, 0x6030A8, 0.16 + 0.05 * (ms * 0.0013).sin());
+            p.band(x, y, 0.46 * t, 0.19 * t, 0.86, 1.0, ms * 0.0009, ms * 0.0009 + 2.2, 0xC890FF, 0.22);
+        }
+        SkinLook::Sovereign => {
+            // a ring of gold light, as the Descent leaves where she lands
+            p.glow(x, y, 0.62 * t, 0.26 * t, 0xFFC850, 0.12 + 0.03 * (ms * 0.0016).sin());
+            p.band(x, y, 0.56 * t, 0.24 * t, 0.9, 1.0, 0.0, TAU, 0xFFF0B8, 0.24);
+        }
         SkinLook::Warden | SkinLook::Hermit => {}
     }
 }
@@ -1048,6 +1091,71 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
                 p.tri([[fx - dir * s * 0.4, fy], [fx - dir * s * 1.1, fy - s * 0.45], [fx - dir * s * 1.1, fy + s * 0.45]], 0x5C7890, 0.85 * near);
             }
         }
+        SkinLook::Herald => {
+            // motes of dawn light drifting up round her
+            for i in 0..4u32 {
+                let (ph, c) = cycle(now, i, 2800);
+                let mx = x + (h(i, c) - 0.5) * 0.9 * t + 0.05 * t * (ph * 5.0 + i as f32).sin();
+                let my = y - (0.2 + 1.0 * ph) * t;
+                p.glow(mx, my, 0.05 * t, 0.05 * t, 0xFFC890, 0.5 * (ph * PI).sin());
+                p.dot(mx, my, 0.016 * t, 0xFFF4E0, 0.8 * (ph * PI).sin());
+            }
+        }
+        SkinLook::Raven => {
+            // a black feather now and then drifting down, swaying as it falls
+            for i in 0..2u32 {
+                let (ph, c) = cycle(now, i * 3 + 1, 3400);
+                let sway = (ph * 7.0 + i as f32).sin();
+                let fx = x + (h(i, c) - 0.5) * 1.0 * t + 0.12 * t * sway;
+                let fy = y - (1.15 - 1.1 * ph) * t;
+                let a = 0.5 * sway;
+                let (ux, uy) = (a.cos() * 0.08 * t, a.sin() * 0.08 * t);
+                let al = 0.85 * (ph * PI).sin();
+                p.tri([[fx - ux, fy - uy], [fx + ux, fy + uy], [fx - uy * 0.35, fy + ux * 0.35]], 0x1C1C28, al);
+                p.line([fx - ux, fy - uy], [fx + ux, fy + uy], 0.012 * t, 0x5A5C78, al);
+            }
+        }
+        SkinLook::Valkyrie => {
+            // a spark now and then jumping off her helm's wings
+            for i in 0..2u32 {
+                let (ph, c) = cycle(now, i * 5 + 2, 1500);
+                if ph > 0.25 {
+                    continue;
+                }
+                let side = if i == 0 { -1.0 } else { 1.0 };
+                let (sx, sy) = (x + side * 0.28 * t, y - 0.95 * t);
+                let k = ph / 0.25;
+                let a = -PI / 2.0 + side * (0.4 + 0.8 * h(i, c));
+                let mid = [sx + 0.08 * t * a.cos() + 0.03 * t, sy + 0.08 * t * a.sin()];
+                let end = [sx + 0.18 * t * a.cos(), sy + 0.18 * t * a.sin()];
+                p.line([sx, sy], mid, 0.014 * t, 0xE8FCFF, 1.0 - k);
+                p.line(mid, end, 0.014 * t, 0x80E8FF, 1.0 - k);
+                p.glow(sx, sy, 0.06 * t, 0.06 * t, 0x80E8FF, 0.4 * (1.0 - k));
+            }
+        }
+        SkinLook::Seraph => {
+            // motes of violet drawn into the dark of its hood, and its one eye's light
+            let (cx, cy) = (x + 0.02 * t, y - 0.68 * t);
+            for i in 0..4u32 {
+                let (ph, c) = cycle(now, i, 2600);
+                let a = h(i, c) * TAU;
+                let d = (0.55 - 0.45 * ph) * t;
+                p.dot(cx + d * a.cos(), cy + d * a.sin(), 0.02 * t, 0xD8A8FF, 0.7 * (ph * PI).sin());
+            }
+            p.glow(cx, cy, 0.08 * t, 0.04 * t, 0xC070FF, 0.2 + 0.12 * (ms * 0.003).sin().abs());
+        }
+        SkinLook::Sovereign => {
+            // embers rising off her wingtips, gold turning to flame
+            for side in [-1.0f32, 1.0] {
+                for i in 0..3u32 {
+                    let (ph, c) = cycle(now, i + if side > 0.0 { 3 } else { 0 }, 1800);
+                    let ex = x + side * (0.5 + 0.08 * h(i, c)) * t + 0.04 * t * (ph * 6.0 + i as f32).sin();
+                    let ey = y - (0.55 + 0.6 * ph) * t;
+                    let col = if ph < 0.5 { 0xFFE080 } else { 0xFF8A3C };
+                    p.dot(ex, ey, 0.024 * t * (1.0 - 0.6 * ph), col, 0.8 * (ph * PI).sin());
+                }
+            }
+        }
     }
 }
 
@@ -1069,6 +1177,9 @@ mod tests {
         assert!(SkinLook::Eclipse.sixteen() && !SkinLook::Pharaoh.sixteen() && !SkinLook::Hollow.sixteen());
         assert_eq!(SkinLook::named("megalodon"), Some(SkinLook::Megalodon));
         assert!(SkinLook::Megalodon.sixteen() && !SkinLook::Hammerhead.sixteen() && !SkinLook::Whale.sixteen());
+        assert_eq!(SkinLook::named("sovereign"), Some(SkinLook::Sovereign));
+        assert_eq!(SkinLook::named("valkyrie"), Some(SkinLook::Valkyrie));
+        assert!(SkinLook::Sovereign.sixteen() && !SkinLook::Herald.sixteen() && !SkinLook::Raven.sixteen() && !SkinLook::Seraph.sixteen());
         let mut t = Trails::default();
         t.walk(1, 10.0, 10.0, 0);
         t.walk(1, 10.1, 10.0, 50);

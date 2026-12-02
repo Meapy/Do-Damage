@@ -692,6 +692,9 @@ pub mod stat {
     pub const FRENZY: u8 = 227;
     /// The remaining cooldown on an equipped item's passive effect, in milliseconds.
     pub const EQUIPMENT_COOLDOWN_BASE: u8 = 228;
+    /// A Vaelith's folded wings: lances ready + 16 x tier + 256 x the percent off each hit (the
+    /// server's `Player.Judgement.cs`; `particles/judgement.rs` draws them).
+    pub const WINGS: u8 = 232;
     pub const fn equipment_cooldown(slot: u8) -> u8 {
         EQUIPMENT_COOLDOWN_BASE + slot
     }

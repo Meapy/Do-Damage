@@ -1850,5 +1850,14 @@
 "Use average ({amount})": "Usar a média ({amount})",
 "Use it": "Usar",
 "Accept offers": "Aceitar ofertas",
-"No offers": "Sem ofertas"
+"No offers": "Sem ofertas",
+"Wings": "Asas",
+"Lances": "Lanças",
+"Guard": "Guarda",
+"{time} folded in your wings, taking {p}% less from every hit": "{time} envolta nas asas, recebes menos {p}% de cada golpe",
+"{n} lances, {damage} damage each, up to {range}": "{n} lanças, {damage} de dano cada, até {range}",
+"Each blow your wings take adds one more, up to {n}": "Cada golpe que as asas recebem junta mais uma, até {n}",
+"Cast again to open them at once, towards your new aim, for no MP": "Lança de novo para as abrir já, para a nova mira, sem gastar MP",
+"Wings of Judgement": "Asas do Juízo",
+"Folds your wings round you: every blow they take becomes a lance, loosed when they open": "Envolve-te nas asas: cada golpe que recebem torna-se uma lança, disparada quando se abrem"
 }

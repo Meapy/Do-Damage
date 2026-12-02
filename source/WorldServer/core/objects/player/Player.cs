@@ -331,6 +331,7 @@ namespace WorldServer.core.objects
             _chi = new StatTypeValue<int>(this, StatDataType.Chi, 0);
             _tribute = new StatTypeValue<int>(this, StatDataType.Tribute, 0);
             _frenzy = new StatTypeValue<int>(this, StatDataType.Frenzy, 0);
+            _wings = new StatTypeValue<int>(this, StatDataType.Wings, 0);
 
             Name = account.Name;
             Health = character.Health;
@@ -414,6 +415,7 @@ namespace WorldServer.core.objects
             dmg = (int)Stats.GetDefenseDamage(dmg, false);
             dmg = ShieldedDamage(dmg);
             dmg = FrontlineDamage(dmg);
+            dmg = WingsGuard(dmg, true);
             if (!HasConditionEffect(ConditionEffectIndex.Invulnerable))
             {
                 dmg = WardAbsorb(dmg);
@@ -596,6 +598,7 @@ namespace WorldServer.core.objects
                 ChiTick();
                 TributeTick();
                 FrenzyTick();
+                FoldTick(ref time);
                 LastBreath();
                 UpdateStatTones();
                 GroundEffect(time);
@@ -750,6 +753,8 @@ namespace WorldServer.core.objects
                 stats[StatDataType.Tribute] = Tribute;
             if (Frenzy != 0)
                 stats[StatDataType.Frenzy] = Frenzy;
+            if (Wings != 0)
+                stats[StatDataType.Wings] = Wings;
             stats[StatDataType.InventoryData0] = Inventory.Data[0]?.GetData() ?? "{}";
             stats[StatDataType.InventoryData1] = Inventory.Data[1]?.GetData() ?? "{}";
             stats[StatDataType.InventoryData2] = Inventory.Data[2]?.GetData() ?? "{}";

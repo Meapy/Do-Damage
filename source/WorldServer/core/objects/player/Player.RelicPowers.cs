@@ -92,6 +92,7 @@ namespace WorldServer.core.objects
             // Mechanic's flow, the King's seal and decree and the Sharklord's maw
             ThrallRise = 72,    // the Scroll of the Unwilling: an enemy rising as a frozen thrall (ms)
             ThrallShatter = 73, // the Scroll of the Unwilling: a thrall shattering into ice
+            // 74-76: the Vaelith's wings folding, opening and their lances, sent by Player.Judgement.cs
         }
 
         // the Ghost Bride's halo's forcefield (Forcefield.cs): pale, its petals drifting (relic.rs)

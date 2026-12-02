@@ -1850,5 +1850,14 @@
 "Use average ({amount})": "Ortalamayı kullan ({amount})",
 "Use it": "Kullan",
 "Accept offers": "Öneri kabul et",
-"No offers": "Öneri yok"
+"No offers": "Öneri yok",
+"Wings": "Kanatlar",
+"Lances": "Mızraklar",
+"Guard": "Siper",
+"{time} folded in your wings, taking {p}% less from every hit": "{time} kanatlarına sarılı, her vuruştan %{p} daha az alırsın",
+"{n} lances, {damage} damage each, up to {range}": "{n} mızrak, her biri {damage} hasar, en fazla {range}",
+"Each blow your wings take adds one more, up to {n}": "Kanatlarının aldığı her darbe bir tane daha ekler, en fazla {n}",
+"Cast again to open them at once, towards your new aim, for no MP": "Tekrar kullanınca hemen açılır, yeni hedefine doğru, MP harcamadan",
+"Wings of Judgement": "Yargı Kanatları",
+"Folds your wings round you: every blow they take becomes a lance, loosed when they open": "Seni kanatlarına sarar: aldıkları her darbe bir mızrağa dönüşür, açıldıklarında fırlar"
 }

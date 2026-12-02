@@ -40,7 +40,7 @@ Blademaster's jacket reach 6 tiles at T0 and half a tile further every other tie
 already reached further, such as many untiered seals and tomes, keep their range. Each item's
 card on its gear page gives its range.
 
-**The sword classes: Frontline.** The Warrior, Knight, Paladin and Pirate fight a few tiles from
+**The sword classes: Frontline.** The Warrior, Knight, Paladin, Pirate and Vaelith fight a few tiles from
 what they're hitting, so they share a passive, **Frontline**:
 
 - They take **5% less damage** from every hit, after defense (and after an Ascendant's
@@ -62,7 +62,7 @@ raised by wisdom like a tome's heal. **Armored** doubles your defense, and armor
 don't get through it.
 
 The **newer classes** (Mechanic, Ascendant, Summoner, Druid, Sharklord, Blademaster, King,
-Palemaster, Father, Adept, Monk, Pirate and Snowman) have abilities of their own: turrets, summons, halos, pearls and more. A Summoner can keep up to six summons out at a time; they're drawn small (the Dragon and Oryx about a player's size) so they don't hide what you're fighting. Where a class's own kind of item has no tiers,
+Palemaster, Father, Adept, Monk, Pirate, Snowman and Vaelith) have abilities of their own: turrets, summons, halos, pearls and more. A Summoner can keep up to six summons out at a time; they're drawn small (the Dragon and Oryx about a player's size) so they don't hide what you're fighting. Where a class's own kind of item has no tiers,
 `/gear` leaves that slot alone.
 
 **The Mechanic's turrets.** A Mechanic's turret blueprint throws a crate to where you aim, up to
@@ -144,6 +144,28 @@ Hollow King, an empty suit of armour with cold light in its visor) and the 16 by
 800, broad in black steel and ermine with the black sun on his chest, each with something quiet of
 its own round it (drifting sand, falling snow, smoke and smouldering eyes, a cold mist, the black
 sun's corona). Dyes work on all of them.
+
+**The Vaelith's Wings of Judgement.** The Vaelith fights with a sword and her **wings** (the
+Fledgling Wings at T0 up to the Wings of the Apex at T8; the Wings of the Starlit Host and of the
+Apex are soulbound). She doesn't dash in or out: she takes the pack's fire and gives it back.
+Casting folds her wings round her for 1.2 seconds (T0) up to 1.6 (T8), and while they're folded
+every hit takes **35% less** (T0) up to **55% less** (T8), after defense, forcefields and
+Frontline. Every blow the wings take (a shot or a monster's touch, not hurting ground) becomes
+**one more lance**, up to three more; her lances stand in a fan of light behind her head, so you
+can count them. When the time is up the wings **fly open**: a burst strikes every enemy round her
+(120 damage within 2.5 tiles at T0 up to 520 within 3.5 at T8), the Sovereign's star turns on the
+ground, and the lances fly out, fanned towards where she aimed as she cast: 3 at T0 up to 6 at T8,
+plus the blows taken, each striking every enemy in its way once (80 at T0 up to 280 at T8) over
+6 to 8 tiles, stopped by walls. **Cast again** while folded to open them at once, towards where
+you aim now, for no mana. So stand in front of the pack, let it hit you, and answer with a volley.
+The Vaelith is redrawn with a ring of gold light over honey-gold hair, white wings folded behind
+her, blue-silver mail and a violet surcoat. The Armoire sells her four skins at 200 gold, each its
+own figure (the Dawn Herald, veiled under a circlet with a long braid and a rose robe; Ravenwing, a
+crow knight with a bone beak and one red eye; the Storm Valkyrie, her helm's wings swept back over
+white braids; the Hollow Seraph, a broken halo over an empty hood with one violet eye) and the
+16 by 16 Apex Sovereign at 800, wings spread under a star crown with a lance in hand, each with
+something quiet of its own round it (motes of dawn light, a falling black feather, sparks off the
+helm's wings, violet motes drawn into the hood, embers off the wingtips). Dyes work on all of them.
 
 **The Sharklord's Maw of the Deep.** The Sharklord hunts by the smell of blood. Every enemy under
 half its health is **Bloodied** to them (a drop of blood hangs over it, which only Sharklords

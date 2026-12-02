@@ -20,6 +20,7 @@ pub(crate) mod relic;
 pub(crate) mod turret;
 pub(crate) mod decree;
 pub(crate) mod maw;
+pub(crate) mod judgement;
 mod flow;
 mod tide;
 
@@ -214,6 +215,10 @@ pub struct Particles {
     crowns: Vec<decree::Crown>,
     /// The Sharklords' Maws of the Deep: their fins and jaws (`maw.rs`, looks 70 and 71).
     maws: Vec<maw::MawLook>,
+    /// The Vaelith's Wings of Judgement (`judgement.rs`, looks 74 to 76): when each one's wings
+    /// began to fold, and the stars where they opened.
+    folds: Vec<judgement::FoldLook>,
+    stars: Vec<judgement::StarMark>,
     /// The Monks' Chi as we last saw it, by player id (`chi.rs`).
     pub chi: crate::chi::ChiMemory,
     /// The Crucible's caches' charges in flight to their champions (`cache.rs`, look 59).
@@ -321,6 +326,8 @@ impl Particles {
         self.seals.clear();
         self.crowns.clear();
         self.maws.clear();
+        self.folds.clear();
+        self.stars.clear();
         self.shells.clear();
         self.ward_on = None;
         self.dusk_on = None;
@@ -706,6 +713,7 @@ impl Particles {
         self.flow_update(now);
         self.decree_update(now);
         self.maw_update(now);
+        self.judgement_update(now);
         self.cache_update(world, now);
         // the steps of everyone in a skin (only the Realm Pass's leave marks, `auras.rs`), and of
         // pets whose effect leaves a trail (`petfx.rs`)
@@ -1167,6 +1175,7 @@ impl Particles {
         self.draw_flows(cam, renderer, level);
         self.draw_seals(cam, renderer, level);
         self.draw_maws(cam, renderer, level);
+        self.draw_stars(cam, renderer, level);
         for m in self.marks.iter().filter(|m| m.level == level) {
             let t = (self.now - m.start) as f64 / m.ms as f64;
             let fill = t.clamp(0.0, 1.0);

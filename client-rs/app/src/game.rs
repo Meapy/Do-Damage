@@ -1467,9 +1467,12 @@ impl Game {
         };
         // a sword class (Frontline) takes a share off every hit after that
         let front = world.player().is_some_and(|p| bsk_world::combat::frontline_class(data, p.object_type));
+        // a Vaelith's folded wings take their share off after that (`particles/judgement.rs`)
+        let guard = world.player().and_then(|p| p.stat_int(bsk_proto::stat::WINGS)).map_or(0, |w| crate::particles::judgement::wings_parts(w).2);
         let taken = |damage: i32| {
             let d = bsk_world::combat::shielded(damage, shield);
-            if front { bsk_world::combat::frontline(d) } else { d }
+            let d = if front { bsk_world::combat::frontline(d) } else { d };
+            bsk_world::combat::shielded(d, guard)
         };
         for hit in world.update_projectiles(now, data) {
             let hit = match hit {

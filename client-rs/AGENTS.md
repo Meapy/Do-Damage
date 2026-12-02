@@ -117,7 +117,8 @@ python tools\testclient\iso_stack.py --slot 1 stop
 ### The bot
 
 `bsk-bot` logs in, joins the Nexus with the first living character (`--char <id>` picks one, or it
-makes a Wizard) and follows Reconnects through new connections; it exits non-zero if
+makes a Wizard; `--char new` makes a character of `--class` even when the account has living
+ones, as Tester's two slots are full on the copied data: free one with `/char/delete`) and follows Reconnects through new connections; it exits non-zero if
 disconnected. The second form above goes through the gateway, as a browser does. Every 10 s it
 logs the server's ping and the gaps between NewTicks. Its flags:
 

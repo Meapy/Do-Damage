@@ -1850,5 +1850,14 @@
 "Use average ({amount})": "Schnitt nehmen ({amount})",
 "Use it": "Übernehmen",
 "Accept offers": "Vorschläge annehmen",
-"No offers": "Keine Vorschläge"
+"No offers": "Keine Vorschläge",
+"Wings": "Flügel",
+"Lances": "Lanzen",
+"Guard": "Schutz",
+"{time} folded in your wings, taking {p}% less from every hit": "{time} in deine Flügel gehüllt, nimmst du {p} % weniger von jedem Treffer",
+"{n} lances, {damage} damage each, up to {range}": "{n} Lanzen, je {damage} Schaden, bis zu {range}",
+"Each blow your wings take adds one more, up to {n}": "Jeder Schlag, den deine Flügel einstecken, fügt eine weitere hinzu, bis zu {n}",
+"Cast again to open them at once, towards your new aim, for no MP": "Erneut wirken öffnet sie sofort, auf dein neues Ziel, ohne MP",
+"Wings of Judgement": "Flügel des Gerichts",
+"Folds your wings round you: every blow they take becomes a lance, loosed when they open": "Hüllt dich in deine Flügel: jeder Schlag, den sie einstecken, wird zur Lanze, die beim Öffnen fliegt"
 }

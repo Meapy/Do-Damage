@@ -1850,5 +1850,14 @@
 "Use average ({amount})": "Użyj średniej ({amount})",
 "Use it": "Użyj",
 "Accept offers": "Przyjmuj oferty",
-"No offers": "Bez ofert"
+"No offers": "Bez ofert",
+"Wings": "Skrzydła",
+"Lances": "Lance",
+"Guard": "Osłona",
+"{time} folded in your wings, taking {p}% less from every hit": "Przez {time} owinięta skrzydłami przyjmujesz o {p}% mniej z każdego trafienia",
+"{n} lances, {damage} damage each, up to {range}": "{n} lanc, po {damage} obrażeń, do {range}",
+"Each blow your wings take adds one more, up to {n}": "Każdy cios przyjęty przez skrzydła dodaje jedną, do {n}",
+"Cast again to open them at once, towards your new aim, for no MP": "Użyj ponownie, by od razu je rozłożyć, w nowy cel, bez MP",
+"Wings of Judgement": "Skrzydła Sądu",
+"Folds your wings round you: every blow they take becomes a lance, loosed when they open": "Owija cię skrzydłami: każdy przyjęty cios staje się lancą, wystrzeloną, gdy się rozłożą"
 }

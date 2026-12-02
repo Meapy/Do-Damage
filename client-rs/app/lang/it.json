@@ -1850,5 +1850,14 @@
 "Use average ({amount})": "Usa la media ({amount})",
 "Use it": "Usa",
 "Accept offers": "Accetta offerte",
-"No offers": "Niente offerte"
+"No offers": "Niente offerte",
+"Wings": "Ali",
+"Lances": "Lance",
+"Guard": "Guardia",
+"{time} folded in your wings, taking {p}% less from every hit": "{time} avvolta nelle ali, subisci il {p}% in meno da ogni colpo",
+"{n} lances, {damage} damage each, up to {range}": "{n} lance, {damage} danni ciascuna, fino a {range}",
+"Each blow your wings take adds one more, up to {n}": "Ogni colpo che le ali incassano ne aggiunge una, fino a {n}",
+"Cast again to open them at once, towards your new aim, for no MP": "Lancialo di nuovo per aprirle subito, verso la nuova mira, senza MP",
+"Wings of Judgement": "Ali del Giudizio",
+"Folds your wings round you: every blow they take becomes a lance, loosed when they open": "Ti avvolge nelle ali: ogni colpo che incassano diventa una lancia, scagliata quando si aprono"
 }

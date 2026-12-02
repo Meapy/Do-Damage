@@ -734,6 +734,23 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Vaelith, a class for everyone** (2026-12-02; `Player.Judgement.cs`, `tools/draw_vaelith.py`,
+  the Rust client's `particles/judgement.rs`): the Vaelith (0x5719) is no longer `<AdminOnly/>`.
+  Slots: sword (1), wings (136, new), leather (6), ring (9); she starts with the Fledgling Wings.
+  The wings (0x58BB–0x58C3, T0–T8, in `CustomItems.xml` between the "the Vaelith's wings"
+  comments; slot 136 is in `MobDrops.AbilityT`) cast `Judgement` (`duration`, `guardPercent`,
+  `blades`, `impactDamage`, `radius`, `lanceDamage`, `maxDistance`): the wings fold for
+  `duration`, every hit taking `guardPercent` less (`WingsGuard`, after Frontline, from
+  `Player.Projectiles.cs`, `Player.cs` `Damage` and `Player.Ground.cs`; ground counts no blow),
+  each blow adding a lance (`PlumeMax` 3); then a burst and `blades` + blows lances fanned towards
+  the cast's aim. Recasting while folded opens them at once towards the new aim and refunds the
+  MP. Stat 232 (`Wings`: lances + 16 x tier + 256 x percent) shows the folded wings to everyone,
+  and the client takes the same share off the damage it shows (`game.rs`); Relic looks 74–76 are
+  the folding, the opening and the lances. The Vaelith's sprite is redrawn (players.png block 31,
+  the sheet grows from 744 to 768 rows) and the Armoire sells five skins (0xE260–0xE264,
+  `VaelithSkins.xml`, sheets `VaelithSkins8x8`/`16x16` with dye masks, auras in `auras.rs`). Being
+  a sword class she has Frontline. World server and client ship together; an older client
+  ignores the stat and the looks. Redis: nothing.
 - **Realm announcements during disconnects:** realm chat skips a player whose connection has
   already cleared its player reference while the world thread is processing cleanup. World server.
   Crucible's `Bubble` and `Undertow` projectiles now have unique IDs, so they no longer shadow
@@ -1410,7 +1427,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **Frontline, the sword classes' passive** (2026-11-18; `Player.Frontline.cs`, called from
   `Player.Projectiles.cs`, `Player.cs` `Damage` and `Player.Ground.cs`; the Rust client's
   `combat.rs` `frontline`, `frontline_class`): a class whose first slot type is 1 (swords: the
-  Warrior, Knight, Paladin and Pirate) takes `FrontlineCutPercent` (5%, 15% until 2.6.2) off every hit after
+  Warrior, Knight, Paladin, Pirate and Vaelith) takes `FrontlineCutPercent` (5%, 15% until 2.6.2) off every hit after
   defense and a forcefield, rounded to the nearest point, which the client predicts for the
   numbers it shows. Weapon hits on enemies feed a `FrontlineLeech`: 1.5% of the damage, at most
   40 health a second, paid about once a second as a green "+n" (not while Sick or a ghost). A
@@ -2894,7 +2911,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   - Ice Tomb's chest spawner runs on the map's Ice Tomb Boss Anchor. The Magic Woods fountain gate waits for the Fountain Spirit (it waited for a nonexistent "Grim Reaper" and opened at once).
 - **Admins handle items like everyone else:** admins can trade with players, drop items into public loot bags, and move items into and out of bags they don't own. Before, trades between an admin and a non-admin were refused or cancelled, everything an admin dropped went into a private soulbound bag, and admins couldn't touch other bags. Soulbound items still follow the usual rules.
 - **Skin selection showed every skin twice:** the client parses the class list twice at start-up (the regular classes, then the newer ones), and the skin parser, hooked to the same signal, added the whole skin list each time. A class's skin list now ignores a skin it already has (`CharacterSkins.addSkin`). Client only.
-- **Admin-only classes:** a class with `<AdminOnly/>` in its XML (Vaelith, "For Realm Creators") is only for admin accounts. For everyone else the account server lists it as unavailable, so the class screen hides it, and the world server refuses to create or load a character of that class ("Class locked"). Before this, any player could pick Vaelith, which can hold any item in any slot.
+- **Admin-only classes:** a class with `<AdminOnly/>` in its XML is only for admin accounts. For everyone else the account server lists it as unavailable, so the class screen hides it, and the world server refuses to create or load a character of that class ("Class locked"). The Vaelith was the one such class ("For Realm Creators", able to hold any item in any slot) until 2026-12-02, when she became a class for everyone (above); none is admin-only now.
 - **Potion storage:** it can be upgraded from its window: each upgrade costs 500 fame and holds 50 more of every potion (account field `potionStorageLevel`, 50 + 50 per level; `UseStorageHandler` action 4). `/account/grabPotions` sends the capacity after the eight counts, which older clients ignore. Its window opens only once at a time (the button or interact key closes it again), its X has a solid click area, and it closes cleanly; before, every press opened another window on top, so the X seemed not to close it. Potions stored above the limit (an account can hold more than it, from before the limit applied) show as a red "+N" beside the full bar instead of being hidden; they can still be used or withdrawn, but no more of that potion can be deposited until it is back under the limit.
 - **Tomb quests:** the closed sarcophagi are quests now, so the quest arrow leads to the nearest one; before, it had nothing to point at until a sarcophagus opened.
 - **Shadows on the GPU renderer:** every shadow was drawn as a hard-edged black oval with an uneven alpha (0.01 to 0.3 across its corners), ignoring its colour and gradient. They are now drawn like the software renderer draws them: the shadow's colour, half opaque in the middle and fading evenly to nothing at the edge (`Renderer.as`, `Graphic3D.as`). Coloured shadows, such as candle and brazier glows, now show their colour. Client only.
@@ -3456,7 +3473,9 @@ XML in step.
   tier drops, apart from the newer classes' slot types (`TierLoot.DoomedClassSlots`,
   `DoomedPoolItems`).
 - **Classes:** Mechanic, Ascendant, Summoner, Druid, Sharklord, Blademaster, King, Palemaster,
-  Father, Adept, Monk, Pirate and Snowman. The last two have the ids "Pirate (Doomed)" and
+  Father, Adept, Monk, Pirate and Snowman, and the Vaelith (its own XML in
+  `EmbeddedData_PlayersCXML.xml`, its wings in `CustomItems.xml`, its ability `Player.Judgement.cs`,
+  its sprites `tools/draw_vaelith.py`). Pirate and Snowman have the ids "Pirate (Doomed)" and
   "Snowman (Doomed)" (the plain names are monsters) and show as Pirate and Snowman. Their abilities
   are in `Player.UseItem.Doomed.cs` (PearlAbility, Summon, Forcefield, SamuraiAbility,
   TomeDamage, PartyAOE, MultiDecoy, MonsterToss, MiniPot; the forcefield is `Forcefield.cs`; the

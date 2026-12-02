@@ -3237,6 +3237,17 @@ fn activate_rows(a: &bsk_data::xml::Element, share: f64) -> (String, Vec<(String
         }
         // a Sharklord's oceanic spell (the server's `Player.Maw.cs`: `FeedMax`, `FrenzyMax`,
         // `FrenzySpeed`, `FrenzyBloodHits`, `MegalodonPercent`)
+        // a Vaelith's wings (the server's `Player.Judgement.cs`: `PlumeMax`)
+        "Judgement" => {
+            let r = vec![
+                row(tr("Guard"), tf!("{time} folded in your wings, taking {p}% less from every hit", time = secs(num("duration")), p = a.attr_int("guardPercent", 0))),
+                row(tr("Lances"), tf!("{n} lances, {damage} damage each, up to {range}", n = a.attr_int("blades", 3), damage = num("lanceDamage"), range = sqrs(num("maxDistance")))),
+                row("", tf!("Each blow your wings take adds one more, up to {n}", n = 3)),
+                row(tr("Burst"), tf!("{n} damage within {range}", n = num("impactDamage"), range = sqrs(num("radius")))),
+                row("", tr("Cast again to open them at once, towards your new aim, for no MP").to_owned()),
+            ];
+            (tr("Wings of Judgement"), r)
+        }
         "DeepMaw" => {
             let r = vec![
                 row(tr("Fin"), tf!("where you aim, up to {range} away", range = sqrs(num("maxDistance")))),
@@ -3759,6 +3770,7 @@ fn activate_detail(a: &bsk_data::xml::Element) -> String {
         "FlowStrike" => tr("Flows through your enemies and bursts like a fountain where you land").to_owned(),
         "DeepMaw" => tr("Sends a shark to bite where you aim, feeding you and working you into a Frenzy").to_owned(),
         "RoyalDecree" => tr("Condemns the enemies where you aim: those who bring them down hit harder").to_owned(),
+        "Judgement" => tr("Folds your wings round you: every blow they take becomes a lance, loosed when they open").to_owned(),
         "Pet" => tf!("Summons the pet {object}", object = text("objectId")),
         "RemoveNegativeConditions" => tf!("Removes negative conditions from allies within {range} sqrs", range = num("range")),
         "RemoveNegativeConditionsSelf" => tr("Removes your negative conditions").to_owned(),

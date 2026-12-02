@@ -1850,5 +1850,14 @@
 "Use average ({amount})": "Gemiddelde nemen ({amount})",
 "Use it": "Gebruiken",
 "Accept offers": "Biedingen toestaan",
-"No offers": "Geen biedingen"
+"No offers": "Geen biedingen",
+"Wings": "Vleugels",
+"Lances": "Lansen",
+"Guard": "Wacht",
+"{time} folded in your wings, taking {p}% less from every hit": "{time} in je vleugels gehuld, neem je {p}% minder van elke treffer",
+"{n} lances, {damage} damage each, up to {range}": "{n} lansen, elk {damage} schade, tot {range}",
+"Each blow your wings take adds one more, up to {n}": "Elke klap die je vleugels opvangen voegt er één toe, tot {n}",
+"Cast again to open them at once, towards your new aim, for no MP": "Opnieuw gebruiken opent ze meteen, naar je nieuwe doel, zonder MP",
+"Wings of Judgement": "Vleugels van het Oordeel",
+"Folds your wings round you: every blow they take becomes a lance, loosed when they open": "Hult je in je vleugels: elke klap die ze opvangen wordt een lans, afgevuurd als ze opengaan"
 }
