@@ -1,4 +1,4 @@
-Release 2.6.12: Marketplace offers, auctions, buy orders and price checks, and its total fame and gold tax removed; the Frozen Court's floors are slower and easier to see, pets used from a vault chest keep their level, Ascendant forcefields reduce more damage over a shorter reach, and the Ice Tomb bosses and enemy shots are bigger. Adds a private, game-admin-only website operations dashboard. Deploys the account server, world server, client, gateway, website and Discord bot; nobody is disconnected.
+Release 2.6.12: Marketplace offers, auctions, buy orders and price checks, and its total fame and gold tax removed; the Frozen Court's floors are slower and easier to see, pets used from a vault chest keep their level, Ascendant forcefields reduce more damage over a shorter reach, the Ice Tomb bosses and enemy shots are bigger, and the Monk's skins are redrawn. Adds a private, game-admin-only website operations dashboard. Deploys the account server, world server, client, gateway, website and Discord bot; nobody is disconnected.
 
 ## For players
 
@@ -11,6 +11,7 @@ Release 2.6.12: Marketplace offers, auctions, buy orders and price checks, and i
 
 ### Classes
 - **Ascendant halos shield more, over a shorter reach:** each forcefield now reduces 50% more damage (rounded to whole percentages), but reaches 0.5 tiles less. The Halo of the Archangel reduces damage by 15% (was 10%); the Ghost Bride's halo reduces it by 18% (was 12%).
+- **The Monk's skins redrawn:** the four 200-gold skins (Iron Lotus, Stormfist Disciple, Ember Fist, Jade Wanderer) are redrawn in the classes' own layout, with five-wide faces, shoulders, a belt and a fist at each hand, and they punch with a burst of chi. The Iron Lotus wears a lotus in a black topknot, the Stormfist a white headband whose tails stream behind, the Ember Fist hair of flame and the Wanderer a wide straw hat. The two 800-gold skins are redrawn at the Eclipse King's proportions: the Celestial Grandmaster as a small old master with long white brows and beard in a violet robe scattered with gold stars, the Thousand-Palm Avatar bare-chested and bronze, with four arms, a third eye, a crimson shawl and gold armlets. Their names, prices, effects and dyes are unchanged.
 
 ### Dungeons
 - **The Black Between opens more often:** when Oryx the Ascended God falls in his Elysium, the Mysterious One's Rift into the Black Between now opens half the time, up from a quarter (still every time during an event that calls him).
@@ -122,6 +123,11 @@ Sprites players drew in the Sprite Editor and admins approved, taken in by `tool
 - **Deploys:** account server, world server, Rust client, browser gateway and website. Nobody is disconnected. Redis: adds daily `admin.economy.*`, `admin.dungeons.*`, weekly activity hashes and unique-player sets; weekly keys expire after 35 days. No migration.
 - **Not done:** no historical breakdown before deployment, and no UI run against an isolated stack.
 
+### Monk skins redrawn
+- **What and why:** the Monk's skins didn't read as figures: 8 by 8 heads four wide, muddy colours, and two 16 by 16 skins with no faces (a white blob and a red bell). All six are redrawn as the King's were: the 8 by 8 on the classes' layout from `players.png` (the classes' skin `#ffc97a`, black eyes, two tones a material, a shared `fists` pose set: fist at the hip, raised guard, a punch ending in a chi burst), the 16 by 16 at the Eclipse King's proportions, each with its own silhouette. The Grandmaster's robe is violet now, not white, so it doesn't sit beside the Realm Pass's blue wizard. Type codes, `SkinLook`s and the auras are unchanged, so owned skins keep working; the base Monk is untouched.
+- **Files:** `tools/draw_monk.py`, and regenerated `MonkSkins8x8.png`, `MonkSkins16x16.png` and their masks in the client's `custom/images` (the XML it writes came out the same), `client-rs/CHANGELOG.md`, `PR-BODY.md`. No wiki change: it names the skins and their effects, which stay.
+- **Deploys:** client only (the sheets). Nobody is disconnected. No Redis change.
+
 ## Checks
 
 - Time played excludes the Nexus: `dotnet test source\Tests\Tests.csproj -c Debug --no-restore` (578 passed; WorldServer built).
@@ -136,6 +142,7 @@ Sprites players drew in the Sprite Editor and admins approved, taken in by `tool
 - Pet stones from a container and with a full inventory: `dotnet build` and `dotnet test` (579 passed); not tried in game.
 
 - Frozen Court floors: `dotnet test` (IceTomb, BehaviorStates, ElderDungeons, ArenaSeason2: 114 passed); the hazard tiles rendered on the hall's marble, sigil and rim before and after; `build_ice_tomb.py` rerun changes only the grounds' XML and the 8x8 sheet.
+- Monk skins: `python tools/draw_monk.py --preview` rendered all six in every frame, undyed and dyed red and blue, and beside the classes, the King's, Druid's, Mechanic's, Sharklord's and Realm Pass skins at the same zoom; not tried in game.
 - Player sprites: `python tools/community_sprites.py apply` drew them into the sheets and pointed the items at them; check them in a `--shot` of the client.
 
 - Black Between Rift at 50%: WorldServer build; the wiki's dungeon page built and read. Not tried in game (a chance roll).

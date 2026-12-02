@@ -8,19 +8,25 @@ Every figure is its own drawing, not a recolour:
 
   Monk                   a shaven head with a topknot, a saffron robe with a crimson sash over one
                          shoulder, prayer beads at the throat, hands wrapped in white cloth
-  Iron Lotus             a crimson robe and a saffron sash, a red mark on the brow, golden beads
-                         and knuckle rings, a lotus at the shoulder
-  Stormfist Disciple     a storm-blue gi, a white headband whose tails stream behind, black hair,
-                         hands crackling with blue light
-  Ember Fist             a black gi trimmed in red, hair standing up like flame, fists burning
-  Jade Wanderer          a wide straw hat over a shadowed face, a jade-green robe, a long mala of
-                         jade beads, a gourd at the hip
-  Celestial Grandmaster  (16 by 16) an old master with a white beard to the waist and long brows,
-                         eyes glowing sky blue, robes of white and gold with a sky sash, a ring
-                         of golden beads floating behind the head, palms glowing with chi
-  Thousand-Palm Avatar   (16 by 16) a Monk become more: burnished bronze skin, a third eye open on
-                         the brow, a second pair of arms raised with palms burning gold, a crimson
-                         robe with a saffron sash, a golden collar and hem
+  Iron Lotus             black hair bound in a topknot round a pink lotus, a crimson robe crossed
+                         by a saffron sash, fists ringed in gold
+  Stormfist Disciple     ragged black hair, a white headband whose tails stream behind, a
+                         storm-blue gi with a white collar and black belt, fists of blue light
+  Ember Fist             hair standing up like flame, a black gi with a red collar and belt,
+                         fists burning
+  Jade Wanderer          a wide straw hat shading the eyes, a jade-green robe, a string of jade
+                         beads, a gourd at the hip
+  Celestial Grandmaster  (16 by 16) a small old master: a bald dome, long white brows over eyes
+                         glowing sky blue, a white beard to the belt, wide sleeves, a robe of
+                         twilight violet scattered with gold stars, a sky sash
+  Thousand-Palm Avatar   (16 by 16) a Monk become more, broad and bare-chested: burnished bronze
+                         skin, a gold diadem round the topknot, a third eye open on the brow, a
+                         second pair of arms raised with palms burning gold, a golden collar, a
+                         crimson shawl, gold armlets, a saffron sash over crimson trousers
+
+The skins are drawn in the classes' own layout (players.png, as the King's are in
+tools/draw_king.py): five-wide faces with black eyes, the classes' skin colour, two tones a
+material; the 16 by 16 at the Eclipse King's proportions, a head half the figure's width.
 
 The skins' effects (the Rust client's auras.rs, by their `<SkinLook>`): the Lotus's petals
 drifting and a lotus under its feet, the Stormfist's sparks jumping between its hands, the Ember
@@ -127,231 +133,204 @@ MONK_LOOK = {
     },
 }
 
-# The Iron Lotus: the robe takes the main dye, the sash the accent.
-LOTUS = {
-    "name": "Iron Lotus",
-    "look": "lotus",
-    "colors": {
-        "s": 0xE8B088, "S": 0xB07A56, "e": 0x1A1010, "m": 0xFF3040, "g": 0xFFD040, "G": 0xB88A20,
-        "o": 0xC02A2A, "O": 0x7A1418, "y": 0xF8B030, "Y": 0xB87018, "p": 0xFF9AC8, "l": 0x2A1810,
-        "w": 0xFFE070,
-    },
-    "mask": {"o": ("main", 1), "O": ("main", 2), "y": ("accent", 0), "Y": ("accent", 2)},
-    "right": {
-        "body": ["..sss...",
-                 "..sssm..",
-                 "..Ssse..",
-                 "..gSsg..",
-                 ".poyoo..",
-                 ".oOyoo..",
-                 ".oOoyO.."],
-        "legs": [".l..l...", "..ll...."],
-        "weapon": [(5, 4, "w")],
-        "raise": [(5, 3, "w"), (6, 2, "g")],
-        "strike": [(5, 4, "o"), (6, 4, "s"), (7, 4, "w"), (8, 4, "g"), (9, 4, "p"), (10, 3, "p"), (10, 5, "p")],
-    },
-    "down": {
-        "body": ["...ss...",
-                 "..ssss..",
-                 "..emme..",
-                 "..gggg..",
-                 ".yooopo.",
-                 "w.yooO.w",
-                 ".oOyOoO."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(0, 5, "w"), (7, 5, "w")],
-        "raise": [(0, 3, "w"), (7, 3, "w")],
-        "strike": [(1, 5, "w"), (6, 6, "w"), (6, 7, "p"), (1, 7, "p")],
-    },
-    "up": {
-        "body": ["...ss...",
-                 "..ssss..",
-                 "..SssS..",
-                 "..gSSg..",
-                 ".poooyo.",
-                 "w.ooyO.w",
-                 ".oOoyoO."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(0, 5, "w"), (7, 5, "w")],
-        "raise": [(0, 3, "w"), (7, 3, "w")],
-        "strike": [(1, 3, "w"), (1, 2, "w"), (1, 1, "p"), (6, 3, "w")],
-    },
-}
+# The skins are laid out as the classes' own sprites are (players.png, and the King's skins in
+# tools/draw_king.py): the hair or headwear on top, a face five wide with two black eyes, shoulders
+# across the frame with a hand at each end, a belt, the body, the feet. Skin is the classes' own
+# (#ffc97a), each material two tones. The fists are the weapon: one held at the hip facing right
+# (the other hand behind), both at the hips facing down or up, raised to the guard, then a punch
+# with a burst of chi at the knuckles.
 
-# The Stormfist Disciple: the gi takes the main dye, the headband the accent.
-STORM = {
-    "name": "Stormfist Disciple",
-    "look": "storm",
-    "colors": {
-        "k": 0x14161E, "s": 0xF0C49C, "e": 0x6AE8FF, "h": 0xF4F6FF, "H": 0xA8B0C8, "o": 0x2A5AB8,
-        "O": 0x163070, "t": 0xE8ECF8, "l": 0x101828, "w": 0x8AF0FF, "c": 0xFFFFFF, "C": 0x40C8FF,
-    },
-    "mask": {"o": ("main", 1), "O": ("main", 2), "h": ("accent", 0), "H": ("accent", 2)},
-    "right": {
-        "body": ["..kkk...",
-                 "Hhhhhh..",
-                 ".Hkssek.",
-                 "..ksss..",
-                 ".ootoo..",
-                 ".oOtoo..",
-                 ".oOooO.."],
-        "legs": [".l..l...", "..ll...."],
-        "weapon": [(5, 4, "w")],
-        "raise": [(5, 3, "w"), (6, 2, "C")],
-        "strike": [(5, 4, "o"), (6, 4, "s"), (7, 4, "w"), (8, 4, "w"), (9, 4, "c"), (10, 3, "C"), (10, 5, "C"),
-                   (11, 4, "C")],
-    },
-    "down": {
-        "body": ["..kkkk..",
-                 ".hhhhhh.",
-                 "..esse..",
-                 "..ksss..",
-                 ".ootto..",
-                 "w.ottO.w",
-                 ".oOooOO."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(0, 5, "w"), (7, 5, "w")],
-        "raise": [(0, 3, "w"), (7, 3, "w")],
-        "strike": [(1, 5, "w"), (6, 6, "w"), (6, 7, "C"), (1, 7, "C"), (7, 7, "c")],
-    },
-    "up": {
-        "body": ["..kkkk..",
-                 ".hhhhhh.",
-                 ".kkHHkk.",
-                 "..kkkkH.",
-                 ".ooooo.H",
-                 "w.oooO.w",
-                 ".oOooOO."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(0, 5, "w"), (7, 5, "w")],
-        "raise": [(0, 3, "w"), (7, 3, "w")],
-        "strike": [(1, 3, "w"), (1, 2, "w"), (1, 1, "C"), (6, 3, "w")],
-    },
-}
+SKIN = 0xFFC97A
+LEGS = {"right": [".l...l..", "..lll..."], "down": [".l...l..", "..l.....", "....l..."],
+        "up": ["..l...l.", ".....l..", "...l...."]}
 
-# The Ember Fist: the gi takes the main dye, the trim the accent.
-EMBER = {
-    "name": "Ember Fist",
-    "look": "ember",
-    "colors": {
-        "f": 0xFF5A1E, "F": 0xFFC040, "s": 0xE0A880, "S": 0xA87050, "e": 0xFFE040, "o": 0x242028,
-        "O": 0x121014, "t": 0xD02A1E, "T": 0x80140E, "l": 0x101010, "w": 0xFF8A2A, "c": 0xFFF0A0,
-        "C": 0xFF4A10,
-    },
-    "mask": {"o": ("main", 1), "O": ("main", 2), "t": ("accent", 1), "T": ("accent", 2)},
-    "right": {
-        "body": ["..F.F...",
-                 ".fFfFf..",
-                 "..ffse..",
-                 "..Ssst..",
-                 ".ootoo..",
-                 ".oOoto..",
-                 ".OOooT.."],
-        "legs": [".l..l...", "..ll...."],
-        "weapon": [(5, 4, "w"), (5, 3, "F")],
-        "raise": [(5, 3, "w"), (6, 2, "w"), (6, 1, "F")],
-        "strike": [(5, 4, "o"), (6, 4, "s"), (7, 4, "w"), (8, 4, "w"), (9, 4, "c"), (10, 4, "F"), (10, 3, "C"),
-                   (10, 5, "C"), (11, 4, "C")],
-    },
-    "down": {
-        "body": [".F.FF.F.",
-                 ".fFffFf.",
-                 "..esse..",
-                 "..tSSt..",
-                 ".ottto..",
-                 "w.otoO.w",
-                 ".OOooOO."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(0, 5, "w"), (7, 5, "w"), (0, 4, "F"), (7, 4, "F")],
-        "raise": [(0, 3, "w"), (7, 3, "w"), (0, 2, "F"), (7, 2, "F")],
-        "strike": [(1, 5, "w"), (6, 6, "w"), (6, 7, "F"), (1, 7, "F"), (7, 7, "C")],
-    },
-    "up": {
-        "body": [".F.FF.F.",
-                 ".fFffFf.",
-                 "..ffff..",
-                 "..tfft..",
-                 ".ottto..",
-                 "w.oooO.w",
-                 ".OOooOO."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(0, 5, "w"), (7, 5, "w"), (0, 4, "F"), (7, 4, "F")],
-        "raise": [(0, 3, "w"), (7, 3, "w"), (0, 2, "F"), (7, 2, "F")],
-        "strike": [(1, 3, "w"), (1, 2, "w"), (1, 1, "F"), (6, 3, "w")],
-    },
-}
 
-# The Jade Wanderer: the robe takes the main dye, the hat the accent.
-JADE = {
-    "name": "Jade Wanderer",
-    "look": "jade",
-    "colors": {
-        "h": 0xE8C878, "H": 0xA88A44, "d": 0x1E1A14, "e": 0xA8FFD0, "s": 0xD8A880, "o": 0x2E9A6A,
-        "O": 0x186040, "j": 0x7AF0B0, "J": 0x30B078, "g": 0xC87A30, "l": 0x20180E, "w": 0xEAE2CC,
-    },
-    "mask": {"o": ("main", 1), "O": ("main", 2), "h": ("accent", 0), "H": ("accent", 2)},
-    "right": {
-        "body": ["...hh...",
-                 "..hhhh..",
-                 "HhhhhhhH",
-                 "..ddde..",
-                 ".ojooo..",
-                 ".oOjgo..",
-                 ".oOOjO.."],
-        "legs": [".l..l...", "..ll...."],
-        "weapon": [(5, 4, "w")],
-        "raise": [(5, 3, "w"), (6, 3, "w")],
-        "strike": [(5, 4, "o"), (6, 4, "s"), (7, 4, "w"), (8, 4, "w"), (9, 4, "j"), (10, 3, "J"), (10, 5, "J")],
-    },
-    "down": {
-        "body": ["...hh...",
-                 "..hhhh..",
-                 "HhhhhhhH",
-                 "..edde..",
-                 ".ojjjjo.",
-                 "w.oojO.w",
-                 ".oOgjoO."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(0, 5, "w"), (7, 5, "w")],
-        "raise": [(0, 4, "w"), (7, 4, "w")],
-        "strike": [(1, 5, "w"), (6, 6, "w"), (6, 7, "J"), (1, 7, "J")],
-    },
-    "up": {
-        "body": ["...hh...",
-                 "..hhhh..",
-                 "HhhhhhhH",
-                 "..dddd..",
-                 ".oooojo.",
-                 "w.oojO.w",
-                 ".oOjooO."],
-        "legs": ["..l..l..", "..l.....", ".....l.."],
-        "weapon": [(0, 5, "w"), (7, 5, "w")],
-        "raise": [(0, 4, "w"), (7, 4, "w")],
-        "strike": [(1, 3, "w"), (1, 2, "w"), (1, 1, "J"), (6, 3, "w")],
-    },
-}
+def fists(hand, glow, bright, sleeve):
+    """The fists in each pose: `hand` the fist, `sleeve` the forearm, `glow` and `bright` the chi
+    burst of the strike."""
+    return {
+        "right": {
+            "weapon": [(6, 5, hand)],
+            "raise": [(7, 4, sleeve), (7, 3, hand)],
+            "strike": [(7, 4, sleeve), (8, 4, hand), (9, 4, bright), (9, 3, glow), (9, 5, glow), (10, 4, glow),
+                       (11, 3, glow), (11, 5, glow), (12, 4, bright)],
+        },
+        "down": {
+            "weapon": [(0, 5, hand), (6, 5, hand)],
+            "raise": [(0, 3, hand), (6, 3, hand)],
+            "strike": [(0, 5, hand), (5, 5, sleeve), (5, 6, hand), (5, 7, bright), (4, 7, glow), (6, 7, glow),
+                       (6, 6, glow)],
+        },
+        "up": {
+            "weapon": [(1, 5, hand), (7, 5, hand)],
+            "raise": [(1, 3, hand), (7, 3, hand)],
+            "strike": [(1, 5, hand), (7, 3, sleeve), (7, 2, hand), (7, 1, bright), (6, 1, glow), (7, 0, glow)],
+        },
+    }
+
+
+def figure(name, look, colors, mask, right, down, up, weapon, legs=None):
+    lg = legs or LEGS
+    out = {"name": name, "look": look, "colors": dict(colors, s=colors.get("s", SKIN), g=0x000000),
+           "mask": mask}
+    for way, body in (("right", right), ("down", down), ("up", up)):
+        assert len(body) == 7 and all(len(r) == 8 for r in body), (name, way, body)
+        out[way] = dict(weapon[way], body=body, legs=lg[way])
+    return out
+
+
+# The Iron Lotus: black hair bound up in a topknot round a pink lotus bloom, a crimson robe
+# crossed by a saffron sash from the shoulder, fists ringed in gold.
+LOTUS = figure(
+    "Iron Lotus", "lotus",
+    {"p": 0xFF9AC8, "P": 0xD0508C, "n": 0x2A1A14, "S": 0xE0A458,
+     "o": 0xC82A2A, "O": 0x801418, "y": 0xF8B030, "Y": 0xB87018, "l": 0x4A2A1A,
+     "w": 0xFFD040, "c": 0xFF9AC8, "x": 0xFFFFFF},
+    {"o": ("main", 1), "O": ("main", 2), "y": ("accent", 0), "Y": ("accent", 2)},
+    ["..pPp...",
+     ".nnnnn..",
+     ".nsgsg..",
+     ".nSsss..",
+     "ooooyoo.",
+     "s.yYy...",
+     ".ooyOo.."],
+    ["..pPp...",
+     ".nnnnn..",
+     ".sgsgs..",
+     ".sssss..",
+     "oyoooOo.",
+     "..yYy...",
+     ".oOyoO.."],
+    ["...pPp..",
+     "..nnnnn.",
+     "..nnnnn.",
+     "..nnnnn.",
+     ".ooooyoo",
+     "...yYy..",
+     "..oOyoo."],
+    fists("w", "c", "x", "o"),
+)
+
+# The Stormfist Disciple: black hair standing in spikes, a white headband whose tails stream out
+# behind, a storm-blue gi with a white collar and a black belt, fists crackling with blue light.
+STORM = figure(
+    "Stormfist Disciple", "storm",
+    {"k": 0x1E2030, "S": 0xE0A458, "h": 0xF4F6FF, "H": 0xA8B0C8, "b": 0x2E64C8, "B": 0x183A80,
+     "t": 0xF4F6FF, "d": 0x14161E, "l": 0x14161E, "w": 0xC8F4FF, "c": 0x40C8FF, "x": 0xFFFFFF},
+    {"b": ("main", 1), "B": ("main", 2), "h": ("accent", 0), "H": ("accent", 2)},
+    [".kkk.k..",
+     "Hhhhhh..",
+     "Hksgsg..",
+     ".ksSss..",
+     "bbtbtbb.",
+     "s.ddd...",
+     ".bbbBb.."],
+    [".kk.kk..",
+     ".hhhhhH.",
+     ".sgsgsH.",
+     ".sssss..",
+     "bbtbtbb.",
+     "..ddd...",
+     ".bBbbB.."],
+    ["..kk.kk.",
+     "..hhhhh.",
+     "..kkHkk.",
+     "..kHkHk.",
+     ".bbbbbbb",
+     "...ddd..",
+     "..bBbbB."],
+    fists("w", "c", "x", "b"),
+)
+
+# The Ember Fist: hair standing up like flame, a black gi with a red collar and a red belt, fists
+# wrapped in burning orange.
+EMBER = figure(
+    "Ember Fist", "ember",
+    {"F": 0xFFD840, "f": 0xFF6A1E, "S": 0xE0A458, "d": 0x2E2A34, "D": 0x16141A,
+     "t": 0xE02A1E, "T": 0x881410, "l": 0x16141A, "w": 0xFF8A2A, "c": 0xFF4A10, "x": 0xFFF0A0},
+    {"d": ("main", 1), "D": ("main", 2), "t": ("accent", 1), "T": ("accent", 2)},
+    [".F.F.F..",
+     ".fFfFf..",
+     ".fsgsg..",
+     ".fSsss..",
+     "ddtdtdd.",
+     "s.tTt...",
+     ".dddDd.."],
+    [".F.F.F..",
+     ".fFfFf..",
+     ".sgsgs..",
+     ".sssss..",
+     "ddtdtdd.",
+     "..tTt...",
+     ".dDddD.."],
+    ["..F.F.F.",
+     "..fFfFf.",
+     "..fffff.",
+     "..fFfFf.",
+     ".ddddddd",
+     "...tTt..",
+     "..dDddD."],
+    fists("w", "c", "x", "d"),
+)
+
+# The Jade Wanderer: a wide straw hat shading the eyes, a jade-green robe, a long string of jade
+# beads, a brown belt with a gourd at the hip, hands wrapped in pale cloth.
+JADE = figure(
+    "Jade Wanderer", "jade",
+    {"h": 0xE8C878, "H": 0xA88A44, "S": 0xD09A58, "n": 0x2A2018, "o": 0x2E9A6A, "O": 0x186040,
+     "j": 0x9AF0C0, "J": 0x30B078, "t": 0x8A5A2A, "G": 0xE08A30, "l": 0x3A2818, "w": 0xEAE2CC,
+     "c": 0x7AF0B0, "x": 0xFFFFFF},
+    {"o": ("main", 1), "O": ("main", 2), "h": ("accent", 0), "H": ("accent", 2)},
+    ["..hhh...",
+     "hhhhhhH.",
+     ".nSgSg..",
+     ".nssss..",
+     "ojjooOo.",
+     "sGtjt...",
+     ".oooOo.."],
+    ["..hhh...",
+     "HhhhhhH.",
+     ".SgSgS..",
+     ".sssss..",
+     "ojoooJo.",
+     "..tjtG..",
+     ".oOooO.."],
+    ["...hhh..",
+     ".Hhhhhhh",
+     "..nnnnn.",
+     "..SsssS.",
+     ".oooooOo",
+     "...ttt..",
+     "..oOooo."],
+    fists("w", "c", "x", "o"),
+)
 
 SMALL = [LOTUS, STORM, EMBER, JADE]
 
 
 # --- the Celestial Grandmaster, 16 by 16 ---------------------------------------------------
+# Drawn at the classes' proportions, as the Eclipse King is (tools/draw_king.py): an old master,
+# small and stooped where the other great skins stand tall, a bald dome of a head, long white brows
+# hanging past the eyes, a white beard to the belt, wide sleeves he keeps his hands in, a robe of
+# twilight violet scattered with gold stars over a sky-blue sash, a gold hem. His aura (auras.rs) is the
+# ring of golden beads turning behind his head and his eyes' glow.
 
 GRAND_MATERIALS = {
     # skin
-    "k": [(255, 226, 198), (236, 188, 150), (190, 140, 104), (124, 88, 62)],
-    # white robe (the main dye)
-    "w": [(255, 255, 255), (232, 232, 244), (184, 186, 210), (118, 120, 150)],
-    # gold: the bead ring, trim and cuffs
+    "k": [(255, 230, 180), (255, 201, 122), (206, 150, 86), (140, 96, 52)],
+    # the twilight-violet robe (the main dye)
+    "w": [(184, 128, 236), (128, 72, 192), (84, 42, 136), (46, 22, 80)],
+    # gold: the stars, the hem and the cuffs
     "g": [(255, 244, 170), (244, 200, 76), (186, 136, 40), (112, 80, 22)],
     # the sky sash (the accent)
     "s": [(170, 232, 255), (84, 182, 244), (40, 120, 200), (20, 70, 132)],
     # white hair, brows and beard
-    "h": [(255, 255, 255), (222, 226, 238), (172, 178, 200), (112, 118, 142)],
-    # dark sandals and the inside of the sleeves
+    "h": [(255, 255, 255), (232, 234, 244), (184, 188, 208), (120, 124, 148)],
+    # sandals
     "d": [(96, 86, 76), (64, 54, 48), (42, 36, 32), (24, 20, 18)],
 }
 GRAND_GLOWS = {
-    "e": (170, 240, 255),
+    "e": (150, 236, 255),
     "x": (255, 255, 255),
     "c": (255, 220, 120),
     "q": (255, 250, 220),
@@ -361,109 +340,109 @@ GRAND_MASK = {"w": "main", "s": "accent"}
 GRANDMASTER = {
     "right": {
         "stand": [
-            "...g..g..g......",
-            "..g........g....",
-            ".g...kkkk...g...",
-            ".g..kkkkkk..g...",
-            ".g..khhkhe..g...",
-            "..g.kkkkkk.g....",
-            "...g.hhhhh......",
-            "....whhhhhw.....",
-            "...wwwhhhwwg....",
-            "..wwwssshwwg....",
-            "..wwwwwsshw.....",
-            "..gwwwwwssw.....",
-            "...wwwwwwsw.....",
-            "...wwwwwwwsw....",
-            "..wwwwwwwwwsw...",
-            "..gwwwwwwwwwwg..",
+            "................",
+            "......kkkkk.....",
+            ".....kkkkkkk....",
+            ".....kkkkkkkk...",
+            ".....kkkkhhhh...",
+            ".....hkkkkehk...",
+            ".....hkkkkkkk...",
+            "......hhhhhhhh..",
+            ".....wwhhhhhhh..",
+            "....wwwwhhhhhg..",
+            "....wgwwwhhhwg..",
+            "....wwwwwshhww..",
+            "....wwwwwwswww..",
+            "....wwwgwwwsww..",
+            "...wwwwwwwwwww..",
+            "...ggggggggggg..",
         ],
-        "hold": [(10, 9, "dk"), (11, 8, "k")],
-        "raise": [(10, 7, "w"), (11, 6, "k"), (11, 5, "kc")],
-        "strike": [(10, 9, "wwww"), (14, 9, "kk"), (16, 8, "c"), (16, 9, "q"), (16, 10, "c"), (17, 9, "cq"),
-                   (19, 8, "c.x"), (19, 10, "c"), (20, 9, "x")],
+        "hold": [(13, 10, "gk")],
+        "raise": [(13, 9, "g"), (13, 8, "kc"), (14, 7, "c")],
+        "strike": [(13, 10, "wwg"), (16, 10, "k"), (17, 9, "c"), (17, 10, "q"), (17, 11, "c"), (18, 10, "qx"),
+                   (19, 9, "c"), (19, 11, "c"), (20, 10, "x")],
         "steps": [
-            ["..wwwwwwwwwsw...", "...dd.....dd...."],
-            ["...wwwwwwwwsw...", ".....dddd......."],
+            ["...wwwwwwwwwww..", "....dd.....dd..."],
+            ["...wwwwwwwwwww..", "......dddd......"],
         ],
     },
     "down": {
         "stand": [
-            "...g..g..g..g...",
-            "..g..........g..",
-            ".g...kkkkkk...g.",
-            ".g..kkkkkkkk..g.",
-            ".g..khhkkhhk..g.",
-            "..g.kekkkkek.g..",
-            "....kkhhhhkk....",
-            "....whhhhhhw....",
+            "................",
+            "......kkkk......",
+            ".....kkkkkk.....",
+            "....kkkkkkkk....",
+            "....hhhkkhhh....",
+            "...hkekkkkekh...",
+            "...h.kkkkkk.h...",
+            ".....hhhhhh.....",
             "...wwhhhhhhww...",
-            "..gwwshhhhwwwg..",
-            "..dwwwsshhwwwd..",
-            "..kgwwwsshwwgk..",
-            "...wwwwwsswww...",
-            "...wwwwwwsswww..",
-            "..wwwwwwwwssww..",
-            "..gwwwwwwwwwwg..",
+            "..wwwhhhhhhwww..",
+            "..gwwwhhhhwwwg..",
+            "..wkwsshhsswkw..",
+            "...wwwwhhwwww...",
+            "...wgwwwwwwgw...",
+            "..wwwwwwwwwwww..",
+            "..gggggggggggg..",
         ],
-        "hold": [(2, 11, "k"), (13, 11, "k")],
-        "raise": [(2, 9, "kc"), (12, 9, "ck")],
+        "hold": [],
+        "raise": [(2, 9, "c"), (13, 9, "c")],
         "strike": [(6, 11, "kqqk"), (7, 12, "cc"), (6, 13, "c..c"), (7, 14, "xx")],
         "steps": [
-            ["..wwwwwwwwssww..", "...dd......dd..."],
-            ["..wwwwwwwwssww..", "....dd....dd...."],
+            ["..wwwwwwwwwwww..", "...dd......dd..."],
+            ["..wwwwwwwwwwww..", "....dd....dd...."],
         ],
     },
     "up": {
         "stand": [
-            "...g..g..g..g...",
-            "..g..........g..",
-            ".g...kkkkkk...g.",
-            ".g..kkkkkkkk..g.",
-            ".g..kkkkkkkk..g.",
-            "..g.kkkkkkkk.g..",
-            "....hhhkkhhh....",
-            "....wwhhhhww....",
-            "...wwwwhhwwww...",
-            "..gwwwwwwwwsgg..",
-            "..dwwwwwwwsswd..",
-            "..kgwwwwwsswgk..",
-            "...wwwwwsswww...",
-            "...wwwwsswwww...",
-            "..wwwwsswwwwww..",
-            "..gwwsswwwwwwg..",
+            "................",
+            "......kkkk......",
+            ".....kkkkkk.....",
+            "....kkkkkkkk....",
+            "....kkkkkkkk....",
+            "...hkkkkkkkkh...",
+            "...hhkkkkkkhh...",
+            ".....hkkkkh.....",
+            "...wwwwwwwwww...",
+            "..wwwwwwwwwwww..",
+            "..gwwwwgwwwwwg..",
+            "..wkwsssssswkw..",
+            "...wwwwwwwwww...",
+            "...wwwwwgwwww...",
+            "..wwwwwwwwwwww..",
+            "..gggggggggggg..",
         ],
-        "hold": [(2, 11, "k"), (13, 11, "k")],
-        "raise": [(2, 9, "kc"), (12, 9, "ck")],
-        "strike": [(2, 8, "k"), (2, 7, "c"), (13, 8, "k"), (13, 7, "c"), (6, 0, "cqqc")],
+        "hold": [],
+        "raise": [(2, 9, "c"), (13, 9, "c")],
+        "strike": [(3, 10, "k"), (3, 9, "c"), (12, 10, "k"), (12, 9, "c"), (6, 0, "cqqc")],
         "steps": [
-            ["..wwwwsswwwwww..", "...dd......dd..."],
-            ["..wwwwsswwwwww..", "....dd....dd...."],
+            ["..wwwwwwwwwwww..", "...dd......dd..."],
+            ["..wwwwwwwwwwww..", "....dd....dd...."],
         ],
     },
 }
 
 
 # --- the Thousand-Palm Avatar, 16 by 16 ----------------------------------------------------
-# A Monk become something more: skin of burnished bronze, a third eye open on the brow, a second
-# pair of arms raised over the head with palms burning gold, a crimson robe with a saffron sash
-# and a golden collar and hem. Its aura (auras.rs) is the wheel of a thousand palms behind it.
+# A Monk become something more, broad and bare-chested: skin of burnished bronze, a gold diadem
+# round a topknot, a third eye open on the brow, a second pair of arms raised over the head with
+# palms open and burning gold, a golden collar, a crimson shawl over the shoulders, gold armlets,
+# a saffron sash over crimson trousers and a gold hem. Its aura (auras.rs) is the wheel of a thousand palms behind it.
 
 AVATAR_MATERIALS = {
     # bronze skin
-    "k": [(255, 214, 150), (214, 150, 82), (150, 96, 46), (92, 56, 26)],
-    # the crimson robe (the main dye)
+    "k": [(240, 176, 112), (196, 124, 64), (140, 84, 40), (86, 48, 22)],
+    # the crimson trousers (the main dye)
     "r": [(250, 110, 96), (204, 52, 48), (140, 28, 34), (84, 14, 22)],
     # the saffron sash (the accent)
     "s": [(255, 214, 120), (244, 156, 40), (184, 100, 20), (112, 58, 12)],
-    # gold: the topknot's crown, the collar and the hem
+    # gold: the diadem, the collar, the armlets and the hem
     "g": [(255, 248, 180), (246, 206, 80), (190, 140, 40), (116, 80, 20)],
-    # dark sandals
-    "d": [(96, 70, 60), (64, 44, 38), (42, 28, 24), (24, 16, 14)],
+    # the topknot, the eyes and the sandals
+    "d": [(90, 66, 56), (54, 38, 32), (36, 24, 20), (20, 12, 10)],
 }
 AVATAR_GLOWS = {
     "t": (130, 244, 255),
-    "e": (255, 206, 96),
     "x": (255, 255, 255),
     "c": (255, 222, 110),
     "q": (255, 250, 220),
@@ -473,87 +452,92 @@ AVATAR_MASK = {"r": "main", "s": "accent"}
 AVATAR = {
     "right": {
         "stand": [
-            "......gg....c...",
-            ".....kkkk..ckc..",
-            "....kkkkkt..k...",
-            "....kkkkkek.k...",
-            "....kkkkkk..k...",
-            ".....kkkk..kk...",
-            "....ggrrrgkk....",
-            "...rrrrrrgr.....",
-            "...rrrrrrrgr....",
-            "..rrrrrrrrrr....",
-            "..rsssssssssr...",
-            "..rrrrrrrrrr....",
-            "..rrrrrrrrrr....",
-            "..rrrrrrrrrrr...",
-            "..grrrrrrrrrrg..",
-            "..gggggggggggg..",
+            "..c....dd...c...",
+            ".ckc..gggg.ckc..",
+            "..k..kkkkkk.k...",
+            "..k..kkkkkkkk...",
+            "..k..kkkkktkk...",
+            "..kk.kkkkkkdk...",
+            "...k.kkkkkkkk...",
+            "...kk.kkkkkk....",
+            "....kggggggk....",
+            "....rrrrrgkkk...",
+            "....rrrrrkkkk...",
+            "....grrrrkkkk...",
+            "....sssssssss...",
+            "....rrrrsrrrrr..",
+            "...rrrrrrsrrrr..",
+            "...gggggggggggg.",
         ],
-        "hold": [(10, 9, "kk")],
-        "raise": [(10, 7, "k"), (11, 6, "kc")],
-        "strike": [(10, 9, "rrrr"), (14, 9, "kk"), (16, 8, "c"), (16, 9, "q"), (16, 10, "c"), (17, 9, "cq"),
-                   (19, 8, "c.x"), (19, 10, "c"), (20, 9, "x")],
+        "hold": [(11, 10, "gk"), (12, 11, "k")],
+        "raise": [(11, 9, "gk"), (12, 8, "c")],
+        "strike": [(11, 10, "kkkk"), (15, 10, "k"), (16, 9, "c"), (16, 10, "q"), (16, 11, "c"), (17, 10, "qx"),
+                   (18, 9, "c"), (18, 11, "c"), (19, 10, "x")],
         "steps": [
-            ["..rrrrrrrrrrr...", "...dd.....dd...."],
-            ["...rrrrrrrrrr...", ".....dddd......."],
+            ["...rrrrrrsrrrr..", "...dd......dd..."],
+            ["...rrrrrrsrrrr..", ".....dddd......."],
         ],
     },
     "down": {
         "stand": [
-            "..c....gg....c..",
-            ".ckc..kkkk..ckc.",
+            "..c....dd....c..",
+            ".ckc..gggg..ckc.",
             "..k..kkkkkk..k..",
-            "..k..kktkkk..k..",
-            "..k..kekkek..k..",
-            "..kk.kkkkkk.kk..",
+            "..k.kkkkkkkk.k..",
+            "..k.kkkttkkk.k..",
+            "..kk.dkkkkd.kk..",
+            "...k.kkkkkk.k...",
             "...kk.kkkk.kk...",
-            "....ggrrrrgg....",
-            "...rrrgrrgrrr...",
-            "..krrrrggrrrrk..",
-            "..krrsssssrrrk..",
+            "....gggggggg....",
+            "..rrrrgkkgrrrr..",
+            "..grrrkkkkrrrg..",
+            "..k.rrkkkkrr.k..",
+            "..k.ssssssss.k..",
             "...rrrrssrrrr...",
-            "...rrrrrsrrrr...",
-            "..rrrrrrrsrrrr..",
-            "..grrrrrrrsrrg..",
+            "..rrrrrrrrrrrr..",
             "..gggggggggggg..",
         ],
-        "hold": [(2, 10, "k"), (13, 10, "k")],
-        "raise": [(2, 8, "kc"), (12, 8, "ck")],
+        "hold": [],
+        "raise": [(2, 10, "c"), (13, 10, "c")],
         "strike": [(6, 11, "kqqk"), (7, 12, "cc"), (6, 13, "c..c"), (7, 14, "xx")],
         "steps": [
-            ["..grrrrrrrsrrg..", "...dd......dd..."],
-            ["..grrrrrrrsrrg..", "....dd....dd...."],
+            ["..rrrrr..rrrrr..", "...dd......dd..."],
+            ["..rrrrr..rrrrr..", "....dd....dd...."],
         ],
     },
     "up": {
         "stand": [
-            "..c....gg....c..",
-            ".ckc..kkkk..ckc.",
+            "..c....dd....c..",
+            ".ckc..dddd..ckc.",
             "..k..kkkkkk..k..",
-            "..k..kkkkkk..k..",
-            "..k..kkkkkk..k..",
-            "..kk.kkkkkk.kk..",
+            "..k.kkkkkkkk.k..",
+            "..k.kkkkkkkk.k..",
+            "..kk.gkkkkg.kk..",
+            "...k.kkkkkk.k...",
             "...kk.kkkk.kk...",
-            "....ggrrrrgg....",
-            "...rrrrrrrrrr...",
-            "..krrrrrrrrrrk..",
-            "..krrsssssrrrk..",
-            "...rrrrrrrrrr...",
-            "...rrrrrrrrrr...",
+            "....gggggggg....",
             "..rrrrrrrrrrrr..",
             "..grrrrrrrrrrg..",
+            "..k.rrrrrrrr.k..",
+            "..k.ssssssss.k..",
+            "...rrrrrrrrrr...",
+            "..rrrrrrrrrrrr..",
             "..gggggggggggg..",
         ],
-        "hold": [(2, 10, "k"), (13, 10, "k")],
-        "raise": [(2, 8, "kc"), (12, 8, "ck")],
-        "strike": [(2, 8, "k"), (2, 7, "c"), (13, 8, "k"), (13, 7, "c"), (6, 0, "cqqc")],
+        "hold": [],
+        "raise": [(2, 10, "c"), (13, 10, "c")],
+        "strike": [(2, 12, "k"), (13, 12, "k"), (6, 0, "cqqc")],
         "steps": [
-            ["..grrrrrrrrrrg..", "...dd......dd..."],
-            ["..grrrrrrrrrrg..", "....dd....dd...."],
+            ["..rrrrr..rrrrr..", "...dd......dd..."],
+            ["..rrrrr..rrrrr..", "....dd....dd...."],
         ],
     },
 }
+
+for _look in (GRANDMASTER, AVATAR):
+    for _way, _d in _look.items():
+        assert len(_d["stand"]) == 16 and all(len(r) == 16 for r in _d["stand"]), _way
+        assert all(len(r) == 16 for s in _d["steps"] for r in s), _way
 
 
 def big_block(look, materials, glows, dyes, mask=False):
