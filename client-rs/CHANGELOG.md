@@ -38,6 +38,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Staff can have custom titles:** chat names can show a title in brackets, and admin ranks always show the green staff star.
 - **Guild ranks at a glance:** a player's card shows the guild-rank icon beside their guild name.
 - **Time spent in the Nexus no longer counts as time played.**
+- **Hall of Champions names in new colours:** the Achievements board's top 10 now show their name in chat in fuchsia (#1), amethyst (#2-3) or rose (#4-10) instead of gold, silver and bronze, which looked just like the Adventurer, Veteran and Champion ranks' colours. The Adventurer, Legend and Mythic rank colours moved too (a deeper bronze, a royal blue and a flame red), so no two name colours in chat look alike any more.
 - **Ability, ring and passive cooldowns show over their item:** a live countdown and progress ring show when each equipped item's effect is ready again.
 - **Adjusted Dungeon keys fame cost:** every key sold for fame in the Bazaar and `/shop keys` now costs weere adjusted. The Hash and Doomed Cellar incantations keep their prices.
 

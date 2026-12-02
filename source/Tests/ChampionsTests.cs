@@ -1,6 +1,10 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Shared.champions;
+using Shared.pass;
+using Shared.quests;
 using Shared.resources;
 using Xunit;
 
@@ -134,9 +138,50 @@ namespace Tests
         public void ColoursComeFromTheBestPlace()
         {
             Assert.Equal(ChampionBoards.Gold, ChampionPlaces.None.With(ChampionTab.Stars, 1).Glow);
-            Assert.Equal(ChampionBoards.Silver, ChampionPlaces.None.With(ChampionTab.Achievements, 3).NameColor);
+            Assert.Equal(ChampionBoards.NameAmethyst, ChampionPlaces.None.With(ChampionTab.Achievements, 3).NameColor);
             Assert.Equal(ChampionBoards.Bronze, ChampionPlaces.None.With(ChampionTab.Stars, 9).Glow);
             Assert.Equal(0, ChampionPlaces.None.With(ChampionTab.Stars, 9).NameColor);
+            Assert.Equal("Rose name in chat", ChampionBoards.Of(ChampionTab.Achievements).RewardText(2));
+        }
+
+        // Every name colour a player can wear in chat (the achievement ranks', the Realm Pass's,
+        // the Achievements board's, and the default, admin and ghost ones) looks unlike every
+        // other: CIE76 distance in Lab, 15 apart at least, the champions' 25.
+        [Fact]
+        public void NameColoursInChatDontLookAlike()
+        {
+            var dir = Path.Combine(AppContext.BaseDirectory, "resources", "data");
+            var named = new List<(string Name, int Rgb)> { ("default", 0x00FF00), ("admin", 0xF52476), ("ghost", 0x8FA3E8) };
+            named.AddRange(QuestData.Load(Path.Combine(dir, "quests.json")).Ranks.Where(r => r.ColorValue != 0).Select(r => ($"rank {r.Name}", r.ColorValue)));
+            named.AddRange(PassData.Load(Path.Combine(dir, "pass.json")).Colors.Select(c => ($"pass {c.Name}", c.ColorValue)));
+            var champions = ChampionBoards.Of(ChampionTab.Achievements).Values.Select((v, t) => ($"champion {ChampionBoards.TierNameTint(t)}", (int)v)).ToList();
+            named.AddRange(champions);
+            for (var i = 0; i < named.Count; i++)
+                for (var j = i + 1; j < named.Count; j++)
+                {
+                    var need = champions.Contains(named[i]) || champions.Contains(named[j]) ? 25 : 15;
+                    var d = LabDistance(named[i].Rgb, named[j].Rgb);
+                    if (d < need)
+                        Assert.Fail($"{named[i].Name} {named[i].Rgb:X6} and {named[j].Name} {named[j].Rgb:X6} look alike in chat ({d:0.0} apart, want {need})");
+                }
+        }
+
+        private static double LabDistance(int a, int b)
+        {
+            var (l1, a1, b1) = Lab(a);
+            var (l2, a2, b2) = Lab(b);
+            return Math.Sqrt((l1 - l2) * (l1 - l2) + (a1 - a2) * (a1 - a2) + (b1 - b2) * (b1 - b2));
+        }
+
+        private static (double L, double A, double B) Lab(int rgb)
+        {
+            static double Lin(int c) { var v = c / 255.0; return v <= 0.04045 ? v / 12.92 : Math.Pow((v + 0.055) / 1.055, 2.4); }
+            static double F(double t) => t > 216.0 / 24389 ? Math.Cbrt(t) : (24389.0 / 27 * t + 16) / 116;
+            double r = Lin((rgb >> 16) & 255), g = Lin((rgb >> 8) & 255), bl = Lin(rgb & 255);
+            var x = F((0.4124 * r + 0.3576 * g + 0.1805 * bl) / 0.95047);
+            var y = F(0.2126 * r + 0.7152 * g + 0.0722 * bl);
+            var z = F((0.0193 * r + 0.1192 * g + 0.9505 * bl) / 1.08883);
+            return (116 * y - 16, 500 * (x - y), 200 * (y - z));
         }
 
         [Fact]

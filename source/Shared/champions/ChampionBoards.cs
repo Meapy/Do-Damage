@@ -18,7 +18,7 @@ namespace Shared.champions
     {
         Loot,           // a loot boost everywhere (Value: a share, 0.03 is +3%)
         Glow,           // a glow around the character (Value: 0xRRGGBB), unless they chose their own
-        NameColor,      // the name's colour in chat (Value: 0xRRGGBB), over the rank colour picked
+        NameColor,      // the name's colour in chat (Value: 0xRRGGBB, NameFuchsia...), over the rank colour picked
         Experience,     // more experience, which at level 20 is fame (Value: a share)
         DungeonLoot,    // a loot boost in dungeons, anywhere but the realms (Value: a share)
         ArenaFame,      // more fame from the Arena's waves (Value: a share)
@@ -52,7 +52,7 @@ namespace Shared.champions
             {
                 ChampionReward.Loot => $"+{Percent(v)} loot",
                 ChampionReward.Glow => $"{metal} glow",
-                ChampionReward.NameColor => $"{metal} name in chat",
+                ChampionReward.NameColor => $"{ChampionBoards.TierNameTint(tier)} name in chat",
                 ChampionReward.Experience => $"+{Percent(v)} experience and fame",
                 ChampionReward.DungeonLoot => $"+{Percent(v)} loot in dungeons",
                 ChampionReward.ArenaFame => $"+{Percent(v)} fame from Arena waves",
@@ -78,6 +78,11 @@ namespace Shared.champions
 
         public const int Gold = 0xFFD24A, Silver = 0xD3DEEA, Bronze = 0xE0965A;
 
+        // The Achievements board's name colours. Not the metals: the achievement ranks' colours
+        // (quests.json) are bronze, silver and gold already, and a champion's name must stand
+        // apart from every rank, Realm Pass and staff colour in chat. ChampionsTests checks it.
+        public const int NameFuchsia = 0xF03CE6, NameAmethyst = 0x9466F7, NameRose = 0xFA90C0;
+
         public static readonly ChampionBoardDef[] All =
         {
             new ChampionBoardDef
@@ -96,7 +101,7 @@ namespace Shared.champions
             {
                 Tab = ChampionTab.Achievements, Id = "achievements", Name = "Achievements", Unit = "points",
                 Description = "Achievement points, from the tiers claimed in the quest log.",
-                Reward = ChampionReward.NameColor, Values = new double[] { Gold, Silver, Bronze },
+                Reward = ChampionReward.NameColor, Values = new double[] { NameFuchsia, NameAmethyst, NameRose },
             },
             new ChampionBoardDef
             {
@@ -172,6 +177,8 @@ namespace Shared.champions
         };
 
         public static string TierMetal(int tier) => tier switch { 0 => "Gold", 1 => "Silver", 2 => "Bronze", _ => "" };
+
+        public static string TierNameTint(int tier) => tier switch { 0 => "Fuchsia", 1 => "Amethyst", 2 => "Rose", _ => "" };
 
         public static string TierPlaces(int tier) => tier switch { 0 => "#1", 1 => "#2-3", 2 => "#4-10", _ => "" };
 

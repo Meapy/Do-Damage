@@ -7,6 +7,7 @@ Release 2.6.12: the Vaelith becomes a class for everyone, with the Wings of Judg
 - **Guild ranks at a glance:** a player's card shows the guild-rank icon beside their guild name.
 - **Time played excludes the Nexus:** time spent in the Nexus no longer increases a character's Played record.
 - **Cooldowns show over your gear:** abilities and gear effects now have a live countdown and progress ring over the item that is cooling down.
+- **Hall of Champions names in new colours:** the Achievements board's places now colour your name in chat fuchsia (#1), amethyst (#2-3) or rose (#4-10). Their gold, silver and bronze were nearly the Champion, Veteran and Adventurer ranks' own, so a champion couldn't be told from a rank. Three rank colours moved too, each away from a colour it was confused with: Adventurer a deeper bronze (from the Emberwake Flame pass colour), Legend a royal blue (from ghosts' names and party chat) and Mythic a flame red (from the Realm's orange and Emberwake Flame).
 - **Dungeon key prices rise:** every fame key in the Nexus Bazaar and `/shop keys` now costs three times its old fame price. The Hash and Doomed Cellar incantations keep their existing 500 and 1000 fame prices.
 
 ### Classes
@@ -157,8 +158,15 @@ Sprites players drew in the Sprite Editor and admins approved, taken in by `tool
 - **Deploys:** world server and client together (new item, objects and icon). Nobody is disconnected. Redis: nothing.
 - **Not done:** balance is a first guess (Tom about 270 a second up close at full volleys, Jerry about 215, before defense); only tried against Godlands monsters.
 
+### Hall of Champions name colours
+
+- **What and why:** the owner found the Achievements board's name colours (gold FFD24A, silver D3DEEA, bronze E0965A) too like the early achievement ranks' (Champion FFC65C, Veteran C9D2E3, Adventurer CD8A4E: CIEDE2000 4 to 6 apart, the same colour to the eye). Every name colour a player can wear in chat was measured against every other and against the channel and system colours; the board's three are now `NameFuchsia` F03CE6, `NameAmethyst` 9466F7 and `NameRose` FA90C0 (hues no other name colour uses, at least 16 apart from everything a player wears), and the reward reads "Fuchsia / Amethyst / Rose name in chat" (`TierNameTint`). Three ranks that sat too close to others moved: Adventurer CD8A4E to B56C44, Legend 77B5F2 to 3A7BEA, Mythic FF7A3D to FF6B5B. The Stars board's glows keep their metals. The Champion rank keeps the house gold FFC65C, which stays near the Marketplace, `*All*` and [Gilded] golds (a system name, a whole-line channel colour and a tag), not other players' names.
+- **Files:** `source/Shared/champions/ChampionBoards.cs`, `source/Shared/resources/data/quests.json` (ranks), `source/Tests/ChampionsTests.cs` (`NameColoursInChatDontLookAlike`: ranks, pass colours, the board's, default, admin and ghost at least 15 apart in Lab, the board's 25), `website/wiki/champions.md` (the quests page's rank table is generated from quests.json), the changelog.
+- **Deploys:** account and world servers (the account server sends the board's reward colours, the world server applies them). No client change: the client shows the colours the servers send. Nobody is disconnected. Redis: nothing kept or migrated: a rank colour worn is refreshed from quests.json at the next sign-in (`QuestTracker`), and a champion's is applied from the board's places.
+
 ## Checks
 
+- Hall of Champions name colours: `dotnet test` (602 passed, the new `NameColoursInChatDontLookAlike` among them); a chat mock-up of the old and new colours on the chat's dark background compared by eye; the wiki built and the champions and quests pages read. Not tried in game.
 - The Unforgotten Scepter: `dotnet test` (all passed, `KingTests.TheUnforgottenScepterCallsTheGuard` and the new `TypeCodeTests` among them; the latter caught the scepter first written as 0x58BB, the Vaelith's Fledgling Wings), the wiki built and its scepter, King and dungeon pages read. On an isolated stack a King with the scepter cast twice in the Godlands: Tom and Jerry rose, Tom leapt onto the seal and fired at a Mummy while Jerry circled the King; no server errors. Their dismissal 20 s after the last decree was not watched in game.
 
 - The Vaelith: `dotnet test` (598 passed, `VaelithTests` among them), Rust client tests (142 passed, translations included). On an isolated stack a new Vaelith bot cast it 78 times in the Godlands with no server exceptions, and a client run showed the wings folding, the lance fan, the guard's ring, the refund on a recast and the star where they opened.
