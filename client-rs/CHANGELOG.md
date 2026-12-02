@@ -12,7 +12,7 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
-## Unreleased
+## 2.7.0 (2026-12-02)
 
 ### Crucible
 - **Crucible projectiles no longer share names with existing gear and shots:** its bubbles and Undertow now have distinct IDs.

@@ -1,4 +1,4 @@
-Release 2.6.12: the Vaelith becomes a class for everyone, with the Wings of Judgement, nine wings and five skins; Marketplace offers, auctions, buy orders and price checks, and its total fame and gold tax removed; the Frozen Court's floors are slower and easier to see, Oryx 1 is armoured instead of invulnerable, pets used from a vault chest keep their level, Ascendant forcefields reduce more damage over a shorter reach, the Ice Tomb bosses and enemy shots are bigger, and the Monk's, Druid's and Mechanic's skins are redrawn, and the Elder Forgotten King drops the Unforgotten Scepter, whose decrees call Tom and Jerry to the King's side. Adds a private, game-admin-only website operations dashboard. Deploys the account server, world server, client, gateway, website and Discord bot; nobody is disconnected.
+Release 2.7.0: the Vaelith becomes a class for everyone, with the Wings of Judgement, nine wings and five skins; Marketplace offers, auctions, buy orders and price checks, and its total fame and gold tax removed; the Frozen Court's floors are slower and easier to see, Oryx 1 is armoured instead of invulnerable, pets used from a vault chest keep their level, Ascendant forcefields reduce more damage over a shorter reach, the Ice Tomb bosses and enemy shots are bigger, and the Monk's, Druid's and Mechanic's skins are redrawn, and the Elder Forgotten King drops the Unforgotten Scepter, whose decrees call Tom and Jerry to the King's side. Adds a private, game-admin-only website operations dashboard. Deploys the account server, world server, client, gateway, website and Discord bot; nobody is disconnected.
 
 ## For players
 
@@ -33,7 +33,7 @@ Release 2.6.12: the Vaelith becomes a class for everyone, with the Wings of Judg
 
 ### Pets
 - **A pet used from a vault chest keeps its level:** a pet's generator used straight from a vault chest (or a bag) brought the pet out at level 1, and its food stayed behind on the emptied slot. It now comes out at its level, grown size and tuning, just as it does from your inventory. And using a new pet's generator with a full inventory no longer sends the fed pet's generator to the Gift Chest at level 1: the game asks you to make room first.
-- **Player sprites:** new looks drawn by players in the Sprite Editor: Soul Mask (by Alas), Soul Mask (by Alas).
+- **Player sprites:** new looks drawn by players in the Sprite Editor: Soul Mask (by Alas).
 
 ## Details
 
