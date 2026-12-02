@@ -13,6 +13,12 @@
 
   function el(id) { return document.getElementById(id); }
   function fmt(value) { return number.format(Number(value) || 0); }
+  function countryName(code) {
+    if (!/^[A-Z]{2}$/.test(code || "")) return "Unknown";
+    if (typeof Intl.DisplayNames === "function")
+      return new Intl.DisplayNames(["en"], { type: "region" }).of(code) || code;
+    return code;
+  }
   function date(value) {
     if (!value) return "—";
     var d = new Date(value);
@@ -360,6 +366,7 @@
     setText("player-id", "#" + account.id);
     setText("player-title", account.name);
     setText("player-meta", (account.guest ? "Guest" : "Registered") + " · Rank " + account.rank + (account.guildId ? " · Guild " + account.guildId : "") + " · Joined " + date(account.created) + " · Last seen " + date(account.lastSeen));
+    setText("player-countries", "Registered in " + countryName(account.registrationCountry) + " · Last game sign-in from " + countryName(account.lastSignInCountry));
     var online = el("player-online");
     online.textContent = account.online ? "Online / account locked" : "Offline";
     online.classList.toggle("down", !account.online);

@@ -54,6 +54,8 @@ namespace Shared.database.account
         public bool HideFromGlass { get => GetValue<bool>("hideFromGlass"); set => SetValue("hideFromGlass", value); }
         public int[] IgnoreList { get => GetValue<int[]>("ignoreList") ?? new int[0]; set => SetValue("ignoreList", value); }
         public string IP { get => GetValue<string>("ip"); set => SetValue("ip", value); }
+        public string RegistrationCountry { get => GetValue<string>("registrationCountry"); set => SetValue("registrationCountry", value); }
+        public string LastSignInCountry { get => GetValue<string>("lastSignInCountry"); set => SetValue("lastSignInCountry", value); }
         public DateTime LastRecoveryTime { get => GetValue<DateTime>("lastRecoveryTime"); set => SetValue("lastRecoveryTime", value); }
         public int LastSeen { get => GetValue<int>("lastSeen"); set => SetValue("lastSeen", value); }
         public int FuelContributed { get => GetValue<int>("fuelContributed"); set => SetValue("fuelContributed", value); }

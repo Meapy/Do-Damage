@@ -179,6 +179,8 @@ namespace App.Controllers
                     admin = account.IsAdmin,
                     guest = account.Guest,
                     guildId = account.GuildId,
+                    registrationCountry = account.RegistrationCountry,
+                    lastSignInCountry = account.LastSignInCountry,
                     created = account.RegTime,
                     lastSeen = account.LastSeen > 0
                         ? DateTimeOffset.FromUnixTimeSeconds(account.LastSeen).UtcDateTime

@@ -749,6 +749,14 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   The Herald also counts characters created and reaching level 20, and ranks the most-cleared
   dungeons and most-hunted monsters. The dashboard also breaks down Gold spent by item and skin,
   both server-wide and for an individual account; purchases are tracked from deployment forward.
+  Player lookup shows the registration country and most recent game sign-in country, derived
+  locally from their IP addresses using MaxMind's GeoLite2 Country database. To enable it, install
+  `GeoLite2-Country.mmdb` at `/opt/bsk/GeoLite2-Country.mmdb` on both VPSes and keep it updated
+  under MaxMind's GeoLite2 terms; the database is not stored in git or bundled with deploys. IPs
+  are not sent to an external lookup service. Install the database before deploying this change:
+  older accounts have no stored registration IP to backfill, and registrations made without the
+  database keep an Unknown registration country. Existing accounts' last-sign-in country fills in
+  on their next game sign-in. Without the database, countries show as Unknown.
   These counters collect forward-only;
   weekly Redis keys expire after 35 days. The account
   server, world server, website, browser gateway and Rust client ship together; nobody is disconnected.
