@@ -9,8 +9,9 @@ namespace WorldServer.logic
 {
     // Oryx the Mad God 1 in his Chamber, as the original game's server ran him (release 7.0,
     // oryxChamber.xml): nine attacks drawn at random, never one of his last three, each after five
-    // invulnerable seconds to get clear (none after the Hadouken), shields that drop for a second
-    // or so at a time, and below 6% his last stand with his Assassins. Shots of type "auto" there
+    // shielded seconds to get clear (none after the Hadouken), shields that drop for a second
+    // or so at a time, and below 6% his last stand with his Assassins. Where the original made him
+    // invulnerable, ours only armours him. Shots of type "auto" there
     // start their spread at their angle, ours centre on it: Auto() converts.
     partial class BehaviorDb
     {
@@ -24,7 +25,7 @@ namespace WorldServer.logic
         // how an Oryx fights Oryx 1's fight (OryxFight): Oryx 1 as the original game ran him by default
         private sealed class OryxSpec
         {
-            public int Pause = 5000;            // the invulnerable warning before each attack, ms
+            public int Pause = 5000;            // the shielded warning before each attack, ms
             public double AllIn = 0.06;         // his last stand below this share of health
             public bool Bubble = true;          // taunts over his head as well as in chat
             public string Inner;                // the Artifact Dance's close elements (null: Guardian Elements 1-4)
@@ -34,12 +35,12 @@ namespace WorldServer.logic
             public int Size = 160;              // how big he grows for it
             public double ShutFor = 1.0;        // his shields' shut spells, as a share of Oryx 1's
             public double OpenFor = 1.0;        // and their open ones
-            // Oryx 1 stays invulnerable through parts of his attacks (some grenade and bullet turns,
+            // Oryx 1 stays shielded through parts of his attacks (some grenade and bullet turns,
             // the Minion Toss, the Artifact Dance's end, his shields' last spell); unguarded, he
             // doesn't, and those last spells shut and open again and again
             public bool Guarded = true;
-            // what his shields and warnings give him: Oryx 1 is invulnerable, Oryx 4 only armoured
-            public ConditionEffectIndex Shield = ConditionEffectIndex.Invulnerable;
+            // what his shields and warnings give him: armoured (his defense doubled), never invulnerable
+            public ConditionEffectIndex Shield = ConditionEffectIndex.Armored;
             public string Minion = "Minion of Oryx";      // the minions he calls and throws
             public string Assassin = "Assassin of Oryx";  // and his Assassins
             public string[] Draws = new string[0];   // attacks of his own, drawn with Oryx 1's
@@ -53,14 +54,14 @@ namespace WorldServer.logic
             public int Open(int ms) => (int)(ms * OpenFor);
         }
 
-        // invulnerable for `on` ms, open for `off`, again and again
+        // shielded for `on` ms, open for `off`, again and again
         private static State[] O1Shield(OryxSpec o, string p, int on, int off) => new[]
         {
             new State(p + " Shut", new ConditionEffectBehavior(o.Shield), new TimedTransition(o.Shut(on), p + " Open")),
             new State(p + " Open", new TimedTransition(o.Open(off), p + " Shut"))
         };
 
-        // invulnerable for `on` ms, open for `off`, then shut till the attack ends; unguarded, shut
+        // shielded for `on` ms, open for `off`, then shut till the attack ends; unguarded, shut
         // for `again` ms and round again instead
         private static State[] O1ShieldOnce(OryxSpec o, string p, int on, int off, int again, params IStateChildren[] open) => new[]
         {
@@ -71,7 +72,7 @@ namespace WorldServer.logic
                 : new State(p + " Shut Again", new ConditionEffectBehavior(o.Shield), new TimedTransition(o.Shut(again), p + " Open"))
         };
 
-        // a guarded part of an attack: its children, invulnerable only while guarded
+        // a guarded part of an attack: its children, shielded only while guarded
         private static IStateChildren[] O1Guarded(OryxSpec o, params IStateChildren[] c)
         {
             var l = new List<IStateChildren>();
@@ -79,14 +80,14 @@ namespace WorldServer.logic
             return l.Concat(c).ToArray();
         }
 
-        // invulnerable in this part of an attack only while guarded
+        // shielded in this part of an attack only while guarded
         private static void O1Guard(OryxSpec o, List<IStateChildren> c)
         {
             if (o.Guarded)
                 c.Add(new ConditionEffectBehavior(o.Shield));
         }
 
-        // the invulnerable seconds before an attack (five for Oryx 1), with the line that warns of it
+        // the shielded seconds before an attack (five for Oryx 1), with the line that warns of it
         private static State O1Pause(OryxSpec o, string attack, params string[] taunt)
         {
             var c = new List<IStateChildren>

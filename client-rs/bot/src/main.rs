@@ -19,7 +19,8 @@
 //! `--fight` plays as a player does (`fight.rs`): it circles the nearest enemy, shoots it and
 //! uses its ability, with the client's game logic and the game's XML (the client's assets,
 //! packaged beside the bot or the repository's). `--class <type>` is the class a new character
-//! gets (hex as in the XML, `0x0300`, or a name: rogue, archer, wizard...), `--view <tiles>` the
+//! gets (hex as in the XML, `0x0300`, or a name: rogue, archer, wizard, king, vaelith...), and
+//! `--char new` makes one even when the account has living characters. `--view <tiles>` is the
 //! sight radius it asks for, as a large window does (default 15).
 //!
 //! `--enter <portals>` takes portals by object id (split by `;;`, the first that matches in each
@@ -98,6 +99,7 @@ const CLASSES: &[(&str, u16)] = &[
     ("rogue", 0x0300), ("archer", 0x0307), ("wizard", 0x030e), ("priest", 0x0310), ("warrior", 0x031d),
     ("knight", 0x031e), ("paladin", 0x031f), ("assassin", 0x0320), ("necromancer", 0x0321), ("huntress", 0x0322),
     ("mystic", 0x0323), ("trickster", 0x0324), ("sorcerer", 0x0325), ("ninja", 0x0326),
+    ("vaelith", 0x5719),
 ];
 
 fn parse_class(v: &str) -> Result<u16, String> {
@@ -117,7 +119,11 @@ fn parse_args() -> Result<Args, String> {
             "--account" => args.account = value()?,
             "--credentials" => args.credentials = value()?,
             "--seconds" => args.seconds = value()?.parse().map_err(|e| format!("--seconds: {e}"))?,
-            "--char" => args.char_id = Some(value()?.parse().map_err(|e| format!("--char: {e}"))?),
+            // `new`: a new character of `--class`, whatever the account has (0 is never an id)
+            "--char" => {
+                let v = value()?;
+                args.char_id = Some(if v == "new" { 0 } else { v.parse().map_err(|e| format!("--char: {e}"))? });
+            }
             "--gateway" => args.gateway = Some(value()?),
             "--say" => args.say = value()?.split(";;").map(|l| l.trim().to_owned()).filter(|l| !l.is_empty()).collect(),
             "--wander" => args.wander = value()?.parse().map_err(|e| format!("--wander: {e}"))?,
@@ -191,6 +197,7 @@ fn run(args: Args) -> Result<(), String> {
     let list = account::parse_char_list(&xml)?;
     // with no living character (a fresh test account), a new Wizard
     let ch = match args.char_id {
+        Some(0) => None,
         Some(id) => Some(list.chars.iter().find(|c| c.id == id).ok_or(format!("no character {id}"))?),
         None => list.chars.iter().find(|c| !c.dead),
     };
@@ -200,7 +207,7 @@ fn run(args: Args) -> Result<(), String> {
             "character {} (type 0x{:04x}, level {}), server {} at {}:{}",
             ch.id, ch.object_type, ch.level, server.name, server.host, server.port
         ),
-        None => log::info!("no living character: a new Wizard, server {} at {}:{}", server.name, server.host, server.port),
+        None => log::info!("a new character (type 0x{:04x}), server {} at {}:{}", args.class, server.name, server.host, server.port),
     }
     let mut char_id = ch.map(|c| c.id);
     let join = |char_id: Option<i32>| match char_id {
@@ -275,7 +282,7 @@ fn run(args: Args) -> Result<(), String> {
                 log::info!("saying {line}");
                 // the Marketplace's messages, as its window sends them: `!browse`, `!buy <id>`
                 if line == "!browse" {
-                    socket.send(&bsk_proto::MarketBrowse { version: -1, gold: Some(1) }.into());
+                    socket.send(&bsk_proto::MarketBrowse { version: -1, gold: Some(1), tax_totals: Some(1), deals: Some(1) }.into());
                 } else if let Some(id) = line.strip_prefix("!buy ").and_then(|v| v.trim().parse().ok()) {
                     socket.send(&bsk_proto::MarketAct { action: 1, id, price: 0 }.into());
                 } else {

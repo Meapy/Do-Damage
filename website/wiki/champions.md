@@ -36,7 +36,7 @@ The rewards come in three steps: **#1**, **#2-3** and **#4-10**.
 |---|---|---|---|---|
 | **Fame** | the most fame on a living character (each account's best) | +3% loot | +2% loot | +1% loot |
 | **Stars** | class stars: up to five per class, from its best character's fame | gold glow | silver glow | bronze glow |
-| **Achievements** | achievement points, from the tiers claimed in the [quest log](quests.html) | gold name in chat | silver name in chat | bronze name in chat |
+| **Achievements** | achievement points, from the tiers claimed in the [quest log](quests.html) | fuchsia name in chat | amethyst name in chat | rose name in chat |
 | **Arena Solo** | your best [Arena](progression.html#the-arena) run on your own this season: its wave, then the quicker run | +15% fame from Arena waves | +10% | +5% |
 | **Arena Group** | the best Arena runs with others this season: each place is a **whole group** (the same players, its best run), and everyone in it holds the place | +15% fame from Arena waves | +10% | +5% |
 | **Weekly Fame** | fame earned this week, on all your characters together | +10% experience and fame | +6% | +3% |
@@ -62,7 +62,8 @@ The rewards come in three steps: **#1**, **#2-3** and **#4-10**.
 - **Experience** at level 20 turns into fame, so Weekly Fame's reward is more fame too.
 - **Glow and name colour:** the **Customize** window (Escape, then Customize) picks where each comes
   from. Your name: an achievement rank's colour, or the Achievements board's while you hold a place
-  there. Your glow: the Stars board's, the Arena's hot pink (for the players of the #1 solo run and
+  there (fuchsia, amethyst and rose: colours no rank, Realm Pass colour or staff name wears, so a
+  champion stands out in chat). Your glow: the Stars board's, the Arena's hot pink (for the players of the #1 solo run and
   the #1 group run of Arena Season 1, for good), the Legends' red (a character on a Legends board,
   the dead's fame), your own `/glow`, or none. Left on **Automatic**, your own glow shows first,
   then the Stars glow, then the Arena's hot pink, then the Legends' red. A choice whose place you lose falls back to the usual order and comes

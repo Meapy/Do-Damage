@@ -140,6 +140,13 @@ shrines, hounds' dens, galleries round a pit, a crevasse, a honeycomb nest and a
 with a second band of the tomb's dead wandering it; the passages between them are five tiles
 wide. Its walls stand two tiles tall and turn see-through while you're behind one.
 
+The three Court bosses each have their own imposing silhouette: Kaldrun's spiked crown, ice
+shield and blade; Ysolde's sweeping aurora ribbons and staff; Hrimgar's wolf pelt and twin axes.
+They loom larger in the hall, with the keepers and tomb creatures scaled up too. Every hostile
+projectile is 30% larger, making the attacks easier to spot. The tomb's other creatures are easier
+to distinguish too, from the Mummy's rime-lit wrappings to the Scarab's golden shell and the
+Wraith's violet glow.
+
 Three of the rooms hold **seals**, each guarded by a keeper: the **Rime Colossus** (the Seal of
 the Warden), the **Aurora Matron** (the Seal of the Oracle) and the **Frostfang Alpha** (the Seal
 of the Reaver). A seal can't be hurt while its keeper lives. Each keeper has a last phase: the
@@ -161,8 +168,10 @@ Glacier** (arms of avalanche turning round the hall while waves of it roll out f
 Ysolde's **Frozen Hours** (the hall cut into six hours, the aurora burning in them by turns) and
 Hrimgar's **Wolf Moon** (three of his hounds loosed in the hall while rime cracks out under
 you), each only while the one who calls it lives, and caches like the Crucible's fall in the
-hall between. Each of the three fights as one of the Tomb of the Ancients' gods does, harder:
-every new turn as its health falls opens with a taunt and three seconds behind a blue shield
+hall between. Every floor that hurts stands out from the pale marble (the Avalanche violet, the
+Blizzard deep blue, the Permafrost dark teal); a frame of frost marks where arms, walls, tides
+and fissures are about to come. Each of the three fights as one of the Tomb of the Ancients' gods
+does, harder: every new turn as its health falls opens with a taunt and three seconds behind a blue shield
 (nothing hurts it), its **relics** come out at 40% (two) and 25% (one more) and circle it,
 firing, until they're shot down or it falls, and below 6% it **rages**, glowing red, running you
 down with everything it has and more relics. Kaldrun (as Bes) rings the hall with snowflakes from
@@ -245,7 +254,10 @@ attacks), and a phase of its own for each boss:
 Each Elder boss drops a Potion of Max (Defense, Mana and Life), better gear, the Shatters' own
 rings at twice the chance, and a ring found nowhere else: the **Bracer of the Elder Guardian**
 (braces you with defense when your health falls), **The Eclipsed Gemstone** (every kill restores
-mana) and **The Remembered Crown** (your ability lends you attack). The Elder Shatters Key drops
+mana) and **The Remembered Crown** (your ability lends you attack). The Elder Forgotten King
+also drops a white bag for the King, **The Unforgotten Scepter**: every decree calls Tom and
+Jerry, the two great statues that stood before his throne, to fight at your side, and Tom leaps
+onto every seal you bring down. The Elder Shatters Key drops
 from all three. Like every Elder boss they can be raised again, below, for a trap, a spell and
 a cloak of their own.
 

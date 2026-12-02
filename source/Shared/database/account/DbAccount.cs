@@ -54,6 +54,8 @@ namespace Shared.database.account
         public bool HideFromGlass { get => GetValue<bool>("hideFromGlass"); set => SetValue("hideFromGlass", value); }
         public int[] IgnoreList { get => GetValue<int[]>("ignoreList") ?? new int[0]; set => SetValue("ignoreList", value); }
         public string IP { get => GetValue<string>("ip"); set => SetValue("ip", value); }
+        public string RegistrationCountry { get => GetValue<string>("registrationCountry"); set => SetValue("registrationCountry", value); }
+        public string LastSignInCountry { get => GetValue<string>("lastSignInCountry"); set => SetValue("lastSignInCountry", value); }
         public DateTime LastRecoveryTime { get => GetValue<DateTime>("lastRecoveryTime"); set => SetValue("lastRecoveryTime", value); }
         public int LastSeen { get => GetValue<int>("lastSeen"); set => SetValue("lastSeen", value); }
         public int FuelContributed { get => GetValue<int>("fuelContributed"); set => SetValue("fuelContributed", value); }
@@ -70,6 +72,7 @@ namespace Shared.database.account
         public int VaultChestsFame => GetValue<int>(UnlockPrices.VaultFameField);
         public string Name { get => GetValue<string>("name"); set => SetValue("name", value); }
         public bool NameChosen { get => GetValue<bool>("nameChosen"); set => SetValue("nameChosen", value); }
+        public string Title { get => GetValue<string>("title"); set => SetValue("title", value); }
         public int NextCharId { get => GetValue<int>("nextCharId"); set => SetValue("nextCharId", value); }
         public string Notes { get => GetValue<string>("notes"); set => SetValue("notes", value); }
         public int PartyId { get => GetValue<int>("partyId"); set => SetValue("partyId", value); }

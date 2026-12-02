@@ -46,7 +46,8 @@ namespace WorldServer.core.market
             var market = _world.GameServer.Marketplace;
             var (version, all) = market.Listings();
             var now = DateTime.UtcNow.ToUnixTimestamp();
-            var listings = all.Where(l => l.TimeLeft > now && market.Name(l.ItemType) != "an item").ToList();
+            // auctions are bid on in the window: a stall sells at a fixed price
+            var listings = all.Where(l => l.TimeLeft > now && !l.Auction && market.Name(l.ItemType) != "an item").ToList();
             var pages = Math.Max(1, (listings.Count + _spots.Count - 1) / _spots.Count);
             var turned = _turn <= 0 && pages > 1;
             if (version == _version && !turned)

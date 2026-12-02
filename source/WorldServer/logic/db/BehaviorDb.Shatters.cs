@@ -2467,6 +2467,8 @@ namespace WorldServer.logic
                     ),
                 ElderLoot(0.03,
                     new ItemLoot("The Remembered Crown", 0.01),
+                    // the King's white bag: the Royal Guard answers its holder (Player.RoyalGuard.cs)
+                    new ItemLoot("The Unforgotten Scepter", 0.004),
                     new ItemLoot("Potion of Max Life", 0.025),
                     new ItemLoot("Elder Shatters Key", 0.02)
                     ),

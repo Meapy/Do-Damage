@@ -1634,7 +1634,7 @@ impl Panel {
 /// The bar down the right: the minimap, bars and character card at the top; the Nexus
 /// button, equipment, tabs and potions, inventory and interact area at the foot.
 #[allow(clippy::too_many_arguments)]
-pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColors, panel: &Panel, state: &HudState, social: &Social, mouse: (f64, f64)) {
+pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColors, panel: &Panel, state: &HudState, social: &Social, mouse: (f64, f64), ability_cooldown_ms: i32) {
     let s = lay.s;
     let Some(me) = world.player() else { return };
 
@@ -1710,7 +1710,12 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
     for slot in &panel.slots {
         let dragged = state.drag.is_some_and(|d| d.is(slot));
         let target = hover_target.is_some_and(|h| h.is(slot));
-        draw_slot(ui, lay, slot, dragged, target, inside(slot.rect, mouse), &state.potion_keys);
+        let cooldown = if !dragged && slot.item > 0 {
+            equipment_cooldown(me, ui.data, slot, social.now, ability_cooldown_ms)
+        } else {
+            None
+        };
+        draw_slot(ui, lay, slot, dragged, target, inside(slot.rect, mouse), &state.potion_keys, cooldown);
     }
 
     // Nothing to interact with: the invitation, or the players around us.
@@ -2188,7 +2193,7 @@ pub fn draw_stats(ui: &mut Ui, lay: &Layout, me: &GameObj, r: [f32; 4]) {
     }
 }
 
-fn draw_slot(ui: &mut Ui, lay: &Layout, slot: &Slot, dragged: bool, target: bool, hover: bool, potion_keys: &[String; 2]) {
+fn draw_slot(ui: &mut Ui, lay: &Layout, slot: &Slot, dragged: bool, target: bool, hover: bool, potion_keys: &[String; 2], cooldown: Option<(i32, i32)>) {
     let s = lay.s;
     let [x, y, w, h] = slot.rect;
     let empty = slot.item <= 0 || dragged || matches!(slot.kind, SlotKind::Potion(0));
@@ -2246,6 +2251,77 @@ fn draw_slot(ui: &mut Ui, lay: &Layout, slot: &Slot, dragged: bool, target: bool
             let nw = ui.measure(&n, small, true);
             ui.label(&n, x + w - nw - 4.0 * s, y + h - small * 1.3, small, true, color::TEXT);
         }
+    }
+    if let Some((remaining, total)) = cooldown {
+        draw_slot_cooldown(ui, slot.rect, remaining, total, s);
+    }
+}
+
+fn equipment_cooldown(me: &GameObj, data: &GameData, slot: &Slot, now: i32, ability_ms: i32) -> Option<(i32, i32)> {
+    let SlotKind::Equip(_) = slot.kind else { return None };
+    let id = bsk_proto::stat::equipment_cooldown(slot.index);
+    let mut remaining = me.stat_int_remaining(id, now).unwrap_or(0);
+    let mut total = me.stat_int(id).unwrap_or(0).max(0);
+    if slot.index == 1 && ability_ms > remaining {
+        remaining = ability_ms;
+        total = data.objects.get(&(slot.item as u16)).map_or(ability_ms, |item| (item.xml.number("Cooldown", 0.5) * 1000.0) as i32).max(ability_ms);
+    }
+    (remaining > 0).then_some((remaining, total.max(remaining)))
+}
+
+fn draw_slot_cooldown(ui: &mut Ui, r: [f32; 4], remaining: i32, total: i32, s: f32) {
+    let [x, y, w, h] = r;
+    let side = w.min(h);
+    let cx = x + w / 2.0;
+    let cy = y + h / 2.0;
+    let ratio = (remaining as f32 / total.max(1) as f32).clamp(0.0, 1.0);
+    theme::fill(ui.renderer, [x + s, y + s, w - 2.0 * s, h - 2.0 * s], 5.0 * s, color::BACKGROUND, 0.72);
+    draw_cooldown_ring(ui.renderer, cx, cy, side * 0.39, 2.2 * s, 1.0, color::BORDER_HI, 0.72);
+    let ring_color = if remaining <= 1_000 { color::GOLD } else { color::ACCENT_HI };
+    draw_cooldown_ring(ui.renderer, cx, cy, side * 0.39, 2.2 * s, ratio, ring_color, 1.0);
+
+    let label = cooldown_label(remaining);
+    let label_size = ui.fit_size(&label, side * 0.62, (14.0 * s).max(8.0), true);
+    let label_w = ui.measure(&label, label_size, true);
+    let badge = [cx - side * 0.34, cy - 8.5 * s, side * 0.68, 17.0 * s];
+    theme::fill(ui.renderer, badge, 7.0 * s, color::BACKGROUND, 0.93);
+    ui.label(&label, cx - label_w / 2.0, cy - label_size * 0.58, label_size, true, color::TEXT);
+}
+
+fn cooldown_label(remaining: i32) -> String {
+    if remaining < 1_000 {
+        let tenths = (remaining.max(1).saturating_add(99) / 100).min(9);
+        format!("0.{tenths}")
+    } else {
+        (remaining.saturating_add(999) / 1_000).to_string()
+    }
+}
+
+fn draw_cooldown_ring(renderer: &mut Renderer, cx: f32, cy: f32, radius: f32, width: f32, fraction: f32, rgb: u32, alpha: f32) {
+    let fraction = fraction.clamp(0.0, 1.0);
+    if fraction <= 0.0 || radius <= width / 2.0 {
+        return;
+    }
+    const SEGMENTS: usize = 48;
+    let count = (SEGMENTS as f32 * fraction).ceil() as usize;
+    let sweep = std::f32::consts::TAU * fraction;
+    let step = sweep / count as f32;
+    let inner = radius - width;
+    let c = bsk_render::rgb_f32(rgb);
+    let color = [c[0], c[1], c[2], alpha];
+    let white = renderer.white();
+    for i in 0..count {
+        let a0 = -std::f32::consts::FRAC_PI_2 + i as f32 * step;
+        let a1 = a0 + step;
+        let (sin0, cos0, sin1, cos1) = (a0.sin(), a0.cos(), a1.sin(), a1.cos());
+        let points = [
+            [cx + cos0 * radius, cy + sin0 * radius],
+            [cx + cos1 * radius, cy + sin1 * radius],
+            [cx + cos1 * inner, cy + sin1 * inner],
+            [cx + cos0 * inner, cy + sin0 * inner],
+        ];
+        renderer.triangle_colors(white, [points[0], points[1], points[2]], [[0.5, 0.5]; 3], [color; 3]);
+        renderer.triangle_colors(white, [points[0], points[2], points[3]], [[0.5, 0.5]; 3], [color; 3]);
     }
 }
 
@@ -2840,7 +2916,9 @@ fn draw_player_card(ui: &mut Ui, lay: &Layout, p: &GameObj, r: [f32; 4], pinned:
     ui.label(&info, x, y + 20.0 * s, lay.font(11.5), false, color::TEXT_DIM);
     let mut by = y + 36.0 * s;
     if let Some(guild) = p.stat_str(62).filter(|_| has_guild(p)) {
-        ui.label(guild, x, by, lay.font(11.0), true, 0xA6FF5D);
+        let guild_rank = stat(crate::npc::stat::GUILD_RANK);
+        ui.tile_icon("lofiInterfaceBig", crate::npc::rank_icon(guild_rank), 26, x + 7.0 * s, by + 6.5 * s, s);
+        ui.label(guild, x + 17.0 * s, by, lay.font(11.0), true, 0xA6FF5D);
         by += 15.0 * s;
     }
     let bar = |ui: &mut Ui, y: f32, label: &str, value: i32, max: i32, c: u32, tone: Option<u32>, ward: i32| {
@@ -3159,6 +3237,17 @@ fn activate_rows(a: &bsk_data::xml::Element, share: f64) -> (String, Vec<(String
         }
         // a Sharklord's oceanic spell (the server's `Player.Maw.cs`: `FeedMax`, `FrenzyMax`,
         // `FrenzySpeed`, `FrenzyBloodHits`, `MegalodonPercent`)
+        // a Vaelith's wings (the server's `Player.Judgement.cs`: `PlumeMax`)
+        "Judgement" => {
+            let r = vec![
+                row(tr("Guard"), tf!("{time} folded in your wings, taking {p}% less from every hit", time = secs(num("duration")), p = a.attr_int("guardPercent", 0))),
+                row(tr("Lances"), tf!("{n} lances, {damage} damage each, up to {range}", n = a.attr_int("blades", 3), damage = num("lanceDamage"), range = sqrs(num("maxDistance")))),
+                row("", tf!("Each blow your wings take adds one more, up to {n}", n = 3)),
+                row(tr("Burst"), tf!("{n} damage within {range}", n = num("impactDamage"), range = sqrs(num("radius")))),
+                row("", tr("Cast again to open them at once, towards your new aim, for no MP").to_owned()),
+            ];
+            (tr("Wings of Judgement"), r)
+        }
         "DeepMaw" => {
             let r = vec![
                 row(tr("Fin"), tf!("where you aim, up to {range} away", range = sqrs(num("maxDistance")))),
@@ -3681,6 +3770,7 @@ fn activate_detail(a: &bsk_data::xml::Element) -> String {
         "FlowStrike" => tr("Flows through your enemies and bursts like a fountain where you land").to_owned(),
         "DeepMaw" => tr("Sends a shark to bite where you aim, feeding you and working you into a Frenzy").to_owned(),
         "RoyalDecree" => tr("Condemns the enemies where you aim: those who bring them down hit harder").to_owned(),
+        "Judgement" => tr("Folds your wings round you: every blow they take becomes a lance, loosed when they open").to_owned(),
         "Pet" => tf!("Summons the pet {object}", object = text("objectId")),
         "RemoveNegativeConditions" => tf!("Removes negative conditions from allies within {range} sqrs", range = num("range")),
         "RemoveNegativeConditionsSelf" => tr("Removes your negative conditions").to_owned(),
@@ -5503,6 +5593,14 @@ mod tests {
         assert_eq!(slot_stat(20), 144);
         assert_eq!(slot_stat(23), 147);
     }
+
+    #[test]
+    fn cooldown_labels_count_down_cleanly() {
+        assert_eq!(cooldown_label(5_001), "6");
+        assert_eq!(cooldown_label(999), "0.9");
+        assert_eq!(cooldown_label(850), "0.9");
+    }
+
     #[test]
     fn tome_buffs_show_their_reach() {
         use bsk_data::xml::Element;

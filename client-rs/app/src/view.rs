@@ -1570,6 +1570,17 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         let [px, py] = scene.stand(obj);
         crate::particles::maw::draw_frenzy(renderer, px, py, crate::auras::TILE * k * size, stacks, scene.time, alpha);
     }
+    // a Vaelith's folded wings (`particles/judgement.rs`)
+    for (_, item) in items.iter() {
+        let Item::Sprite { obj, desc } = item else { continue };
+        let blades = obj.stat_int(bsk_proto::stat::WINGS).unwrap_or(0);
+        if !desc.player || blades <= 0 || hidden(obj) || scene.particles.disabled {
+            continue;
+        }
+        let alpha = fade(scene, obj, desc) * if Some(obj.id) == world.me { 1.0 } else { scene.show.player_alpha };
+        let z = scene.height(obj) + 0.45;
+        crate::particles::judgement::draw_wings(renderer, &cam, obj.x, obj.y, z, blades, scene.particles.fold_start(obj.id), scene.time, alpha);
+    }
     // to a Sharklord, blood dripping over every Bloodied enemy (`particles/maw.rs`)
     if world.player().is_some_and(|me| me.object_type == bsk_proto::stat::SHARKLORD) && !scene.particles.disabled {
         for (obj, [x, y]) in &tops {

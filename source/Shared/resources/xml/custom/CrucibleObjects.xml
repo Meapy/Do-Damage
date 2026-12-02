@@ -58,14 +58,14 @@
 			<Index>0x07</Index>
 		</Texture>
 	</Object>
-	<Object type="0xC644" id="Bubble">
+	<Object type="0xC644" id="Crucible Bubble">
 		<Class>Projectile</Class>
 		<Texture>
 			<File>crucible16x16</File>
 			<Index>0x08</Index>
 		</Texture>
 	</Object>
-	<Object type="0xC685" id="Undertow">
+	<Object type="0xC685" id="Crucible Undertow">
 		<Class>Projectile</Class>
 		<Texture>
 			<File>crucible16x16</File>
@@ -353,7 +353,7 @@
 			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Bubble</ObjectId>
+			<ObjectId>Crucible Bubble</ObjectId>
 			<Damage>125</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>4000</LifetimeMS>
@@ -372,7 +372,7 @@
 			<ParticleTrail intensity="0.6" lifetimeMS="400">0xA070FF</ParticleTrail>
 		</Projectile>
 		<Projectile id="4">
-			<ObjectId>Undertow</ObjectId>
+			<ObjectId>Crucible Undertow</ObjectId>
 			<Damage>260</Damage>
 			<Speed>42</Speed>
 			<LifetimeMS>3800</LifetimeMS>
@@ -908,7 +908,7 @@
 		<StasisImmune />
 		<XpMult>0.5</XpMult>
 		<Projectile id="0">
-			<ObjectId>Bubble</ObjectId>
+			<ObjectId>Crucible Bubble</ObjectId>
 			<Damage>125</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>1600</LifetimeMS>
@@ -1005,7 +1005,7 @@
 		<StasisImmune />
 		<XpMult>0.5</XpMult>
 		<Projectile id="0">
-			<ObjectId>Bubble</ObjectId>
+			<ObjectId>Crucible Bubble</ObjectId>
 			<Damage>140</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>450</LifetimeMS>
@@ -1703,7 +1703,7 @@
 			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Bubble</ObjectId>
+			<ObjectId>Crucible Bubble</ObjectId>
 			<Damage>250</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>1400</LifetimeMS>
@@ -1711,7 +1711,7 @@
 			<ConditionEffect duration="1">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Bubble</ObjectId>
+			<ObjectId>Crucible Bubble</ObjectId>
 			<Damage>220</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1200</LifetimeMS>

@@ -892,7 +892,7 @@
 		<SlotType>126</SlotType>
 		<Sound>spell/major_heal</Sound>
 		<Cooldown>4</Cooldown>
-		<Activate range="6.5" amount="12" duration="26">Forcefield</Activate>
+		<Activate range="6" amount="18" duration="26">Forcefield</Activate>
 		<Usable />
 		<MpCost>110</MpCost>
 		<ActivateOnEquip stat="26" amount="5">IncrementStat</ActivateOnEquip>

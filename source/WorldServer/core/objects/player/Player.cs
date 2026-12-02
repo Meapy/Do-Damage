@@ -331,6 +331,7 @@ namespace WorldServer.core.objects
             _chi = new StatTypeValue<int>(this, StatDataType.Chi, 0);
             _tribute = new StatTypeValue<int>(this, StatDataType.Tribute, 0);
             _frenzy = new StatTypeValue<int>(this, StatDataType.Frenzy, 0);
+            _wings = new StatTypeValue<int>(this, StatDataType.Wings, 0);
 
             Name = account.Name;
             Health = character.Health;
@@ -414,6 +415,7 @@ namespace WorldServer.core.objects
             dmg = (int)Stats.GetDefenseDamage(dmg, false);
             dmg = ShieldedDamage(dmg);
             dmg = FrontlineDamage(dmg);
+            dmg = WingsGuard(dmg, true);
             if (!HasConditionEffect(ConditionEffectIndex.Invulnerable))
             {
                 dmg = WardAbsorb(dmg);
@@ -469,7 +471,7 @@ namespace WorldServer.core.objects
             Stars = GetStars();
 
             // staff show a green star: a rank above anyone's (the client's stars::STAFF)
-            if (Client.Account.Admin)
+            if (Client.Account.IsAdmin)
             {
                 Stars = STAFF_STARS;
             }
@@ -596,6 +598,7 @@ namespace WorldServer.core.objects
                 ChiTick();
                 TributeTick();
                 FrenzyTick();
+                FoldTick(ref time);
                 LastBreath();
                 UpdateStatTones();
                 GroundEffect(time);
@@ -625,7 +628,10 @@ namespace WorldServer.core.objects
 
         internal void SetSlotEffectCooldown(float time, int slot)
         {
-            _slotEffectCooldowns[slot] = (int)(time * 1000);
+            var cooldown = Math.Max((int)(time * 1000), 0);
+            _slotEffectCooldowns[slot] = cooldown;
+            if (cooldown > 0)
+                InvokeStatChange((StatDataType)((byte)StatDataType.EquipmentCooldown0 + slot), cooldown, true);
         }
 
         protected override void ExportStats(IDictionary<StatDataType, object> stats, bool isOtherPlayer)
@@ -675,6 +681,8 @@ namespace WorldServer.core.objects
             stats[StatDataType.HealthStackCount] = HealthPotionStack.Count;
             stats[StatDataType.MagicStackCount] = MagicPotionStack.Count;
             stats[StatDataType.HasBackpack] = HasBackpack ? 1 : 0;
+            for (var slot = 0; slot < InventoryConstants.NUM_EQUIPMENT_SLOTS; slot++)
+                stats[(StatDataType)((byte)StatDataType.EquipmentCooldown0 + slot)] = _slotEffectCooldowns[slot];
             stats[StatDataType.LDBoostTime] = LDBoostTime / 1000;
             stats[StatDataType.XPBoost] = (XPBoostTime != 0) ? 1 : 0;
             stats[StatDataType.XPBoostTime] = XPBoostTime / 1000;
@@ -745,6 +753,8 @@ namespace WorldServer.core.objects
                 stats[StatDataType.Tribute] = Tribute;
             if (Frenzy != 0)
                 stats[StatDataType.Frenzy] = Frenzy;
+            if (Wings != 0)
+                stats[StatDataType.Wings] = Wings;
             stats[StatDataType.InventoryData0] = Inventory.Data[0]?.GetData() ?? "{}";
             stats[StatDataType.InventoryData1] = Inventory.Data[1]?.GetData() ?? "{}";
             stats[StatDataType.InventoryData2] = Inventory.Data[2]?.GetData() ?? "{}";
@@ -843,7 +853,12 @@ namespace WorldServer.core.objects
         {
             var dt = time.ElapsedMsDelta;
             for (var slot = 0; slot < 4; slot++)
-                _slotEffectCooldowns[slot] = Math.Max(_slotEffectCooldowns[slot] - dt, 0);
+            {
+                var previous = _slotEffectCooldowns[slot];
+                _slotEffectCooldowns[slot] = Math.Max(previous - dt, 0);
+                if (previous > 0 && _slotEffectCooldowns[slot] == 0)
+                    InvokeStatChange((StatDataType)((byte)StatDataType.EquipmentCooldown0 + slot), 0, true);
+            }
         }
     }
 }

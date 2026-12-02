@@ -1536,6 +1536,7 @@ impl App {
             }
             Action::OpenDiscord => login::open_link(&format!("https://{}", screens::DISCORD_INVITE)),
             Action::OpenGoldStore => login::open_link(screens::GOLD_STORE),
+            Action::OpenAdminDashboard => login::open_link(screens::ADMIN_DASHBOARD),
             Action::SpriteEditor => {
                 self.sprite_editor.open();
                 self.front.show(screens::Screen::Sprites);
@@ -3075,8 +3076,15 @@ impl App {
                         game.vault(act, now);
                     }
                 }
-                if let Some(kind) = self.npc_test.take_if(|c| c != "Vault").and_then(|c| npc::NpcKind::of_class(&c)) {
-                    to_chars |= npc_open(kind, game, &mut self.npcs, &mut self.market, &mut self.forge, &mut self.forge_acts, (&mut self.quests, &mut self.quest_acts), (&mut self.pass, &mut self.pass_acts), (&mut self.community, &mut self.community_acts), (&mut self.collection, &mut self.pet_pen, &mut self.keeper_acts), self.front.list.as_ref(), data);
+                // --npc MarketNPC:<tab> opens the Marketplace at that tab
+                if let Some(arg) = self.npc_test.take_if(|c| c != "Vault") {
+                    let (class, tab) = arg.split_once(':').unwrap_or((arg.as_str(), ""));
+                    if let Some(kind) = npc::NpcKind::of_class(class) {
+                        to_chars |= npc_open(kind, game, &mut self.npcs, &mut self.market, &mut self.forge, &mut self.forge_acts, (&mut self.quests, &mut self.quest_acts), (&mut self.pass, &mut self.pass_acts), (&mut self.community, &mut self.community_acts), (&mut self.collection, &mut self.pet_pen, &mut self.keeper_acts), self.front.list.as_ref(), data);
+                        if kind == npc::NpcKind::Market && !tab.is_empty() {
+                            self.market.open_tab(tab);
+                        }
+                    }
                 }
                 // --chat: once the --say lines have gone, so they don't type into it
                 if self.say.is_empty() {
@@ -3872,7 +3880,7 @@ impl App {
                             options::key_label(self.settings.key(options::Bind::MagicPotion)),
                         ];
                         prof::mark("pre-panel");
-                        hud::draw_panel(&mut ui, &lay, world, &mut self.map_colors, p, &self.hud, &social, mouse);
+                        hud::draw_panel(&mut ui, &lay, world, &mut self.map_colors, p, &self.hud, &social, mouse, game.ability_cooldown_remaining(now));
                         if let Some(mini) = p.minimap() {
                             events::draw_minimap_marks(&mut ui, lay.s, &mini, game.realm_events.as_ref(), mouse);
                             events::draw_nexus_places(&mut ui, lay.s, &mini, &game.nexus_places, mouse);

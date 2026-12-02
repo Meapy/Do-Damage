@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Shared.database.character.inventory;
+using Shared.database.leaderboard;
 using Shared.pets;
 using Shared.resources;
 using WorldServer.core.net.datas;
@@ -314,14 +315,14 @@ namespace WorldServer.core.objects
                     return $"{what} costs {credits:N0} gold: you have {Credits:N0}.";
                 // taken at once, so a second press before the database answers can't spend it again
                 Credits -= credits;
-                GameServer.Database.UpdateCurrency(acc, -credits, CurrencyType.Gold).ContinueWith(_ => Credits = acc.Credits);
+                GameServer.Database.UpdateCurrency(acc, -credits, CurrencyType.Gold, source: "petPen").ContinueWith(_ => Credits = acc.Credits);
             }
             else
             {
                 if (CurrentFame < fame)
                     return $"{what} costs {fame:N0} fame: you have {CurrentFame:N0}.";
                 CurrentFame -= fame;
-                DoomedWorlds.GiveFame(this, -fame);
+                DoomedWorlds.GiveFame(this, -fame, source: "petPen");
             }
             return null;
         }
@@ -349,6 +350,7 @@ namespace WorldServer.core.objects
         private PetPenData Grown(int size, string paid)
         {
             PetGrown++;
+            WorldServer.core.WeeklyStats.Count(DbWeeklyStats.PetsGrown);
             var next = PetLevels.Sizes[size + 1];
             SpawnPetIfAttached(World);
             if (Pet != null)
@@ -476,7 +478,7 @@ namespace WorldServer.core.objects
                 return $"Feeding this costs {fame:N0} fame: you have {CurrentFame:N0}.";
             // taken at once, so a second feed before the database answers can't spend it again
             CurrentFame -= fame;
-            DoomedWorlds.GiveFame(this, -fame);
+            DoomedWorlds.GiveFame(this, -fame, source: "petFood");
             _feedFame = fame;
             return null;
         }
@@ -491,6 +493,9 @@ namespace WorldServer.core.objects
             var before = PetLevel;
             PetXp = Math.Min(PetXp + xp, PetLevels.XpAt(max));
             var after = PetLevel;
+            WorldServer.core.WeeklyStats.Count(DbWeeklyStats.PetFoodXp, xp);
+            if (after > before)
+                WorldServer.core.WeeklyStats.Count(DbWeeklyStats.PetLevels, after - before);
             var name = GameServer.Resources.GameData.ObjectDescs.TryGetValue((ushort)PetId, out var d) ? d.DisplayName : "Your pet";
             if (after > before)
             {

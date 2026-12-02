@@ -655,7 +655,7 @@ python deploy\deploy.py --status           # includes bsk-discord
 - *In Redis:* `account.<id>` gains `discordId`, `discordName` (the Discord name when linked) and `discordReward` (when the potion was given); the hash `discord.accounts` maps Discord ids to account ids; the set `discord.rewarded` holds the Discord ids that have had the potion; the set `discord.unlinked` those unlinked in the game until the bot has taken their role away; `discord.code.<code>`, `discord.codeFor.<account>`, `discord.tries.<Discord id>` and `discord.reset.<account>` last 10 minutes each. To unlink someone by hand: `hdel account.<id> discordId discordName` and `hdel discord.accounts <Discord id>`.
 - *Trying it without Discord:* start an isolated stack with `BSK_DISCORD_SECRET=<anything>` in the environment, give the bot an env file with `BSK_ACCOUNT=http://127.0.0.1:<account port>` and `BSK_LINK_SECRET=<the same>`, and run a command as a made-up member: `python tools\discord\bot.py --env <file> --as-member 111:alice --try "link ABC234"` (also `account`, `resetpassword`, `unlink`). The client's `--screen discord-code` shows a code (client-rs/AGENTS.md).
 
-**Marketplace listings.** Each new listing (from the inventory or the vault; not a hidden admin's) is announced by the world server that took it (`Marketplace.Announce`): a `Marketplace` line in chat to every player on every world server (`ChatType.Market` over the inter-server chat channel, skipped by anyone who ignores the seller), and an entry in the Redis list `market.feed` (JSON: listing id, item name, price, seller, hours, time; newest first, the last 100). The bot asks the account server every 30 seconds for those after the last it posted (`discord/market`, with the linking secret) and posts them to #marketplace, up to 15 to a message. It keeps the last id it posted in its state file (`market_after`); on its first start it only notes the newest, so nothing old is posted. The channel is `DISCORD_MARKET_CHANNEL`, or else the server's channel named marketplace (`setup_server.py --apply` makes it, read-only, and writes the id in). Each purchase (`Marketplace.AnnounceSale`; not a hidden admin's) is announced the same way: the chat line, and a feed entry with `kind` "sold" and the buyer, its id taken fresh from `market.NextId` so the feed stays in order for the `market_after` cursor. Without the linking secret it posts none.
+**Marketplace listings.** Each new listing (from the inventory or the vault; not a hidden admin's) is announced by the world server that took it (`Marketplace.Announce`): a `Marketplace` line in chat to every player on every world server (`ChatType.Market` over the inter-server chat channel, skipped by anyone who ignores the seller), and an entry in the Redis list `market.feed` (JSON: listing id, item name, price, seller, hours, time; newest first, the last 100). The bot asks the account server every 30 seconds for those after the last it posted (`discord/market`, with the linking secret) and posts them to #marketplace, up to 15 to a message. It keeps the last id it posted in its state file (`market_after`); on its first start it only notes the newest, so nothing old is posted. The channel is `DISCORD_MARKET_CHANNEL`, or else the server's channel named marketplace (`setup_server.py --apply` makes it, read-only, and writes the id in). Each purchase (`Marketplace.AnnounceSale`; not a hidden admin's) is announced the same way: the chat line, and a feed entry with `kind` "sold" and the buyer, its id taken fresh from `market.NextId` so the feed stays in order for the `market_after` cursor. So are an offer taken and a buy order filled ("sold"), an auction won ("won", when the sweeper settles it), a listing put up for auction ("auction", with `buyout` when it has a buy-now price) and a buy order posted ("wanted", with `qty` and the `buyer`); `tools/discord/dodmg.py` (`market_line`) words each kind. Without the linking secret it posts none.
 
 **Testing:**
 - `python tools\discord\bot.py --dry-run` prints the release post (`--release 2.2.0` for another one from the changelog) and the `/status`, `/online` and `/wiki` answers and two made-up #marketplace posts, without connecting to Discord.
@@ -708,6 +708,16 @@ Full admin powers come from a separate `admin` flag. It passes every command che
 echo HSET account.2 admin "\x01" | source\Redis\redis-cli.exe
 ```
 
+### Staff dashboard
+
+The private operations dashboard is at `https://dodmg.com/admin.html`; it is not linked from the public website or included in its sitemap. The Rust client's main menu shows an Admin dashboard button only for a signed-in account with the admin flag or rank 6. The button opens the page, where the admin must still sign in with the game's name or email and password. The account server verifies the account at sign-in and on every dashboard request. It issues an eight-hour, sliding, HttpOnly, Secure, SameSite=Strict cookie through the browser gateway; signing out revokes it. The page itself contains no account data until the API authorizes the session.
+
+The Overview shows public-world health and uptime, player counts and capacity, the current week's server activity, popular dungeons, dungeon-clear leaderboard, gold-store totals and a redacted recent payment list. Economy shows the recorded fame/gold adjustments by day and source. Players looks up an exact in-game name and shows account balances, lifetime earned counters, living characters, recent tracked economy and dungeon activity, and gold-store purchase history. Admin-only Testing worlds are excluded from public health counts.
+
+Per-account economy adjustments and credited dungeon clears start collecting when this build is deployed. Those daily Redis records expire after 90 days; the dashboard does not invent earlier history. Fame and gold adjustments include the Marketplace, Realm Pass, Gold Store credits and refunds, shop purchases, and other tagged game rewards and spends. Paid gold orders also appear in the separate Gold Store totals. Current balances, existing lifetime account totals and the existing weekly activity counters remain available. The dashboard does not reveal PayPal addresses or payment identifiers.
+
+Deploys the account server, world server, Rust client, browser gateway and website. No Redis migration is needed, and nobody is disconnected. The new daily analytics keys are `admin.economy.<yyyyMMdd>`, `admin.economy.<account>.<yyyyMMdd>`, `admin.dungeons.<yyyyMMdd>` and `admin.dungeons.<account>.<yyyyMMdd>`.
+
 ## Code history
 
 The code is [Meapy/Do-Damage](https://github.com/Meapy/Do-Damage), a standalone repository. It began as a fork of HaloCelsius/betterSkillys (itself from runes02/betterSkillys and Slendergo's TK-Reborn), merged with [Aurusenth/betterSkillys](https://github.com/Aurusenth/betterSkillys), which adds item tiers and glow, an admin class, the Admin Arena and Shaitan dungeons, Battle for the Nexus, a new nexus and vault, and more. In `PlayerShootHandler.cs`, the merge keeps HaloCelsius's rate-of-fire and projectile-count checks for players who aren't admins.
@@ -724,6 +734,103 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Unforgotten Scepter and the Royal Guard** (2026-12-02; `Player.RoyalGuard.cs`,
+  `Player.Decree.cs`, `AllyTargets.cs`, `BehaviorDb.DoomedAllies.cs`, `BehaviorDb.Shatters.cs`):
+  the Elder Forgotten King's white bag for the King (0x58C4 in both `CustomItems.xml`, 0.4% in his
+  Elder loot, icon cell 9 of `KingScepters16x16.png` from `tools/draw_king.py`). A Royal Decree
+  (520 within 4, 7 s, 16 MP, 100 MP, `color="0xE04040"`) with `guard="20"`
+  (`ActivateEffect.GuardMs`): each cast calls `Royal Guard Tom` (0x7c15) and `Royal Guard Jerry`
+  (0x7c16, both `CustomObjects.xml`, the Royal Guardians' sprite at 120 and 75) as allies of the
+  King if they aren't there, and keeps both until `guard` seconds after the last cast
+  (`DismissLater` checks again when that time is up). As the seal lands, Tom leaps onto it if
+  within `TomLeapReach` (14) and slams (`TomSlamDamage` 420 within `TomSlamRadius` 2.5, Armor
+  Broken 3 s). Both go for the Condemned first (`AllyCharge`/`AllyShoot` `condemnedFirst`); Tom
+  charges (rings of stone, bursts of fire), Jerry orbits the King (`AllyOrbit`). Looks reuse
+  relic looks 25 (Pillar) and 24 (the Forgotten mist) as they rise and go, and 20 (Earthshaker)
+  for the slam: no client code. World server and client.
+- **The Vaelith, a class for everyone** (2026-12-02; `Player.Judgement.cs`, `tools/draw_vaelith.py`,
+  the Rust client's `particles/judgement.rs`): the Vaelith (0x5719) is no longer `<AdminOnly/>`.
+  Slots: sword (1), wings (136, new), leather (6), ring (9); she starts with the Fledgling Wings.
+  The wings (0x58BB–0x58C3, T0–T8, in `CustomItems.xml` between the "the Vaelith's wings"
+  comments; slot 136 is in `MobDrops.AbilityT`) cast `Judgement` (`duration`, `guardPercent`,
+  `blades`, `impactDamage`, `radius`, `lanceDamage`, `maxDistance`): the wings fold for
+  `duration`, every hit taking `guardPercent` less (`WingsGuard`, after Frontline, from
+  `Player.Projectiles.cs`, `Player.cs` `Damage` and `Player.Ground.cs`; ground counts no blow),
+  each blow adding a lance (`PlumeMax` 3); then a burst and `blades` + blows lances fanned towards
+  the cast's aim. Recasting while folded opens them at once towards the new aim and refunds the
+  MP. Stat 232 (`Wings`: lances + 16 x tier + 256 x percent) shows the folded wings to everyone,
+  and the client takes the same share off the damage it shows (`game.rs`); Relic looks 74–76 are
+  the folding, the opening and the lances. The Vaelith's sprite is redrawn (players.png block 31,
+  the sheet grows from 744 to 768 rows) and the Armoire sells five skins (0xE260–0xE264,
+  `VaelithSkins.xml`, sheets `VaelithSkins8x8`/`16x16` with dye masks, auras in `auras.rs`). Being
+  a sword class she has Frontline. World server and client ship together; an older client
+  ignores the stat and the looks. Redis: nothing.
+- **Realm announcements during disconnects:** realm chat skips a player whose connection has
+  already cleared its player reference while the world thread is processing cleanup. World server.
+  Crucible's `Bubble` and `Undertow` projectiles now have unique IDs, so they no longer shadow
+  existing game objects. World server and client; regenerated both `CrucibleObjects.xml` files.
+- **Time played** (`source/WorldServer/logic/FameCounter.cs`): time spent in the Nexus no longer
+  counts toward a character's Played record. World server only; existing playtime is kept.
+- **Guild ranks at a glance** (Rust client): the player card shows the guild-rank badge next to
+  their guild name, using the five existing rank icons. Client only; no server or protocol change.
+- **Admin dashboard and weekly pulse** (`website/admin.html`, `source/App/Controllers/StatsController.cs`,
+  `source/Shared/database/leaderboard/DbWeeklyStats.cs`, Rust Herald): the private admin dashboard
+  shows weekly unique players and daily player, dungeon-clear and monster-kill trends; both weekly
+  reports include fame earned and spent, pet growth and level-ups, and food fed (food XP and fame).
+  The Herald also counts characters created and reaching level 20, and ranks the most-cleared
+  dungeons and most-hunted monsters. The dashboard also breaks down Gold spent by item and skin,
+  both server-wide and for an individual account; purchases are tracked from deployment forward.
+  Player lookup shows the registration country and most recent game sign-in country, derived
+  locally from their IP addresses using MaxMind's GeoLite2 Country database. To enable it, install
+  `GeoLite2-Country.mmdb` at `/opt/bsk/GeoLite2-Country.mmdb` on both VPSes and keep it updated
+  under MaxMind's GeoLite2 terms; the database is not stored in git or bundled with deploys. IPs
+  are not sent to an external lookup service. Install the database before deploying this change:
+  older accounts have no stored registration IP to backfill, and registrations made without the
+  database keep an Unknown registration country. Existing accounts' last-sign-in country fills in
+  on their next game sign-in. Without the database, countries show as Unknown.
+  These counters collect forward-only;
+  weekly Redis keys expire after 35 days. The account
+  server, world server, website, browser gateway and Rust client ship together; nobody is disconnected.
+- **Marketplace offers, auctions, buy orders and prices** (2026-12-02; `MarketStore.Deals.cs`,
+  `Marketplace.Deals.cs`, `MarketHandlers.cs`, Rust client `market.rs`): offers below a fixed price
+  (held, accepted or declined by the seller, withdrawn; `noOffers` listings refuse them), auctions
+  (`auction`, `buyout`, `topBid`...; 5% bid steps, a bid in the last 5 minutes pushes the end out,
+  the sweeper settles the top bid), buy orders (`market.order`, paid up front, filled from
+  inventories into the buyer's box, refunded at the end) and price history (`market.sales.<type>`,
+  `market.prices`; unsold expiries kept at their asking price, outside the averages; seeded once
+  from the sellers' histories). New messages `MARKET_DEAL` (178) and `MARKET_PRICES` (179), only
+  after the client said `deals` in `MarketBrowse`; older clients aren't sent auctions. The feed
+  gains `auction`, `wanted` and `won` entries for #marketplace. World server, client and the
+  Discord bot.
+- **Marketplace tax totals** (2026-11-30; `MarketStore`, `MarketListings`, Rust client `market.rs`): each
+  completed sale atomically adds the withheld tax to persistent fame or gold totals. The Browse
+  tab shows both totals, counted from when tracking was introduced; earlier sales aren't included.
+  The extra packet fields are sent only to clients that request tax-total support, preserving older
+  gold-aware clients.
+  World server and client.
+- **The Frozen Court's bosses, now larger** (2026-11-30; `tools/ice_tomb/art.py`,
+  `tools/ice_tomb/pixels.py`, `tools/build_ice_tomb.py`, both copies of `IceTombObjects.xml`):
+  Kaldrun's crown and shield, Ysolde's aurora ribbons, and Hrimgar's twin axes distinguish them;
+  the bosses are 30% larger, and the keepers, tomb creatures and hostile shots are larger too.
+  Attack patterns, damage and loot are unchanged. World server and client.
+- **Cooldowns over abilities and passive gear** (2026-11-30; `Player.ItemEffects.cs`, `Player.cs`,
+  `StatDataType.cs`, Rust `proto`, `world` and `hud.rs`): the world server sends the remaining
+  cooldown for each equipment slot to its owner; the Rust client counts it down over the gear,
+  alongside the ability's own cooldown, with a timer and circular progress ring. Client and world
+  server.
+- **Ascendant halos shield more, over a shorter reach** (both copies of `DoomedRealms.xml`,
+  `CustomItems.xml` and `Resurrection.xml`): each forcefield reduces 50% more damage, rounded to
+  the nearest whole percentage, and each field's range is 0.5 tiles shorter. The Halo of the
+  Archangel reduces damage by 15% (was 10%), and the Ghost Bride's halo by 18% (was 12%). World
+  server and client.
+- **The Frozen Court's floors slower and easier to see** (2026-11-28; `BehaviorDb.IceTomb.cs`
+  `Court Heart`, `tools/ice_tomb/art.py`, `tools/build_ice_tomb.py`): the moving floors travel
+  about 30% slower. Rings (`FloorWave`) 5 to 3.5 squares a second (Calving's 4.5 to 3.2), arms
+  (`SweepingArms`) 15 to 10.5 degrees a second (Calving's 14 to 10), the `TideSweep` 3.5 to 2.5
+  (its turn 16 s, was 14), `ClosingWalls` 1.4 to 1.0, `SafeIsland`'s drift 1.0 to 0.7 and a
+  vein (`LavaVeins`) a square every 100 ms (70); each repeating pattern comes round that much
+  later (`everyMs`), so its spacing stays. Avalanche, Blizzard and Permafrost are recoloured
+  (violet, cobalt, teal; minimap colours too). World server and client.
 - **Health and Magic Potions picked up from bags** (2026-11-28; `Player.AutoPickup.cs`, called
   from `Player.Tick`): within a tile of a loot bag the player may open (`CanTakeFrom`), its Health
   and Magic Potions move onto the potion stacks up to `MaxStackablePotions`; plain loot bags only
@@ -1334,7 +1441,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **Frontline, the sword classes' passive** (2026-11-18; `Player.Frontline.cs`, called from
   `Player.Projectiles.cs`, `Player.cs` `Damage` and `Player.Ground.cs`; the Rust client's
   `combat.rs` `frontline`, `frontline_class`): a class whose first slot type is 1 (swords: the
-  Warrior, Knight, Paladin and Pirate) takes `FrontlineCutPercent` (5%, 15% until 2.6.2) off every hit after
+  Warrior, Knight, Paladin, Pirate and Vaelith) takes `FrontlineCutPercent` (5%, 15% until 2.6.2) off every hit after
   defense and a forcefield, rounded to the nearest point, which the client predicts for the
   numbers it shows. Weapon hits on enemies feed a `FrontlineLeech`: 1.5% of the damage, at most
   40 health a second, paid about once a second as a green "+n" (not while Sick or a ghost). A
@@ -2733,7 +2840,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **Monsters without HP:** objects with no `MaxHitPoints` (anchors, spawners, traps, controllers) started at 0 HP and `Enemy.Tick` killed them on their first tick, before their behaviour ran. 139 behaviours were affected, among them the Tomb's boss anchor (which dropped the exit portal at once), the Pentaract, turrets and most dungeon controllers. Only enemies with HP now die at 0 HP; the others end through their behaviour.
 - **Missing projectiles:** 358 `Shoot` behaviours named a projectile index that their monster's XML doesn't define, so `Shoot` logged "Doesnt have projectile" and the attack never fired. Each now uses the projectile it most plausibly meant: the Forgotten King's tentacle spirals 4 → 0 (White Bullet, otherwise only in its death burst), the rage rings of Oryx 2 and Oryx Deux 7/8 → 13/14 (the Quiet and Weak spinners), Cyclops God's blade attack 4 → 10 (Blade), the NM Blue Dragon God 4 → 6 (the Red Spinning Fireball it never used), Stheno's spiral 2 → 1 (the blinding bullet), the Red Guardian Bee 4 → 3 (its Ball; the other guardian bees' 4 is a second Ball), Archdemon Malphas and Malphas Deux in their small phase 1 → 0 (fast small bullet), the Royal Cnidarian's rings 0 → 2 (Bubble Wave), F.E.R.A.L.'s spray 0 → 2 (Psychic Attack), and the Wishing Troll, Epic Larva and small Cnidarians to the only projectile each has. `python tools/check_shoot_projectiles.py` lists any such call; it attributes each `Shoot` to the `.Init` it is in, or to every `.Init` that calls its helper method.
 - **Nexus Bazaar** (`Exalt/Nexus New Auru.jm`, built by `tools/build_nexus_bazaar.py`): the big sand island south of the town, with the class memorial, couldn't be reached, because the town's dock ended at Dark Water Flowing. A bridge now continues the dock to the island, a road with lanterns leads to the memorial plaza, and nine market pavilions stand around it, with palm trees and beach umbrellas on the open sand. Only stores 5 and 6 (pet generators, large cloths) had stalls on this map, and the other shop lists were empty. Every bazaar shop sells for fame (players have no way to earn gold); prices match the Doomed Realms `/shop` where both sell an item (`MerchantLists.cs`):
-  - Dungeon Keys (Store 11): the regular key of each of the 43 dungeons that has a world, 10 to 500 fame, and since 2026-11-19 the Doomed keys and incantations (`DoomedKeyPrices`) too. Elder Keys (Store 12): every Elder dungeon's key, for gold only (`ElderKeyPrices`, "Elder keys for gold" in Changes from upstream); before, Store 12 sold the Elder and Doomed keys for fame. The Christmas Key isn't sold anywhere since 2026-10-24. Keys players hold still open Christmas Oryx's Chamber; nothing drops it. Enchanted Keys (Store 4): 18 keys that also turn into a Mystery ST Crate, at twice the key plus 250. Guild, test and reusable keys aren't sold.
+  - Dungeon Keys (Store 11): the regular key of each of the 43 dungeons that has a world, 30 to 1500 fame (three times the old prices), and the Doomed keys too, with the Hash and Doomed Cellar incantations kept at 500 and 1000 fame (`DoomedKeyPrices`). Elder Keys (Store 12): every Elder dungeon's key, for gold only (`ElderKeyPrices`, "Elder keys for gold" in Changes from upstream); before, Store 12 sold the Elder and Doomed keys for fame. The Christmas Key isn't sold anywhere since 2026-10-24. Keys players hold still open Christmas Oryx's Chamber; nothing drops it. Enchanted Keys (Store 4): 18 keys that also turn into a Mystery ST Crate, at twice the key plus 250. Guild, test and reusable keys aren't sold.
   - Stat Potions (Store 1): the eight stat potions, 150 fame (Life and Mana 300). Consumables (Store 2): health and magic potions, tinctures, effusions and drake eggs. Specials (Store 3): XP Boosters, the Loot Drop Potion, Backpack and mystery dyes; Vault Chest and Char Slot Unlockers aren't sold in the Nexus Bazaar. More vault chests cost 500 fame in the vault; character slots cost 1,000 fame on the character screen. Small cloths, clothing dyes and accessory dyes (Stores 7 to 9) rotate through their stalls as the town's large cloths do.
   - Merchant fixes: a stall whose shop had every item out on other stalls was dropped for good (`NexusWorld.SendOutMerchant`); it now waits and tries again. A shop item missing from the game data is removed at start-up instead of becoming a merchant with an invalid item.
 - **Nexus fountains:** the four fountains in the nexus's water basins were the frozen winter kind, which give off nothing. They are now the White Fountain, with its spray, and standing within 3.5 tiles of one gives the Healing condition (`NexusWorld.HealByFountains`, renewed every half second). The map change and the healing take effect when the world server restarts.
@@ -2818,7 +2925,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   - Ice Tomb's chest spawner runs on the map's Ice Tomb Boss Anchor. The Magic Woods fountain gate waits for the Fountain Spirit (it waited for a nonexistent "Grim Reaper" and opened at once).
 - **Admins handle items like everyone else:** admins can trade with players, drop items into public loot bags, and move items into and out of bags they don't own. Before, trades between an admin and a non-admin were refused or cancelled, everything an admin dropped went into a private soulbound bag, and admins couldn't touch other bags. Soulbound items still follow the usual rules.
 - **Skin selection showed every skin twice:** the client parses the class list twice at start-up (the regular classes, then the newer ones), and the skin parser, hooked to the same signal, added the whole skin list each time. A class's skin list now ignores a skin it already has (`CharacterSkins.addSkin`). Client only.
-- **Admin-only classes:** a class with `<AdminOnly/>` in its XML (Vaelith, "For Realm Creators") is only for admin accounts. For everyone else the account server lists it as unavailable, so the class screen hides it, and the world server refuses to create or load a character of that class ("Class locked"). Before this, any player could pick Vaelith, which can hold any item in any slot.
+- **Admin-only classes:** a class with `<AdminOnly/>` in its XML is only for admin accounts. For everyone else the account server lists it as unavailable, so the class screen hides it, and the world server refuses to create or load a character of that class ("Class locked"). The Vaelith was the one such class ("For Realm Creators", able to hold any item in any slot) until 2026-12-02, when she became a class for everyone (above); none is admin-only now.
 - **Potion storage:** it can be upgraded from its window: each upgrade costs 500 fame and holds 50 more of every potion (account field `potionStorageLevel`, 50 + 50 per level; `UseStorageHandler` action 4). `/account/grabPotions` sends the capacity after the eight counts, which older clients ignore. Its window opens only once at a time (the button or interact key closes it again), its X has a solid click area, and it closes cleanly; before, every press opened another window on top, so the X seemed not to close it. Potions stored above the limit (an account can hold more than it, from before the limit applied) show as a red "+N" beside the full bar instead of being hidden; they can still be used or withdrawn, but no more of that potion can be deposited until it is back under the limit.
 - **Tomb quests:** the closed sarcophagi are quests now, so the quest arrow leads to the nearest one; before, it had nothing to point at until a sarcophagus opened.
 - **Shadows on the GPU renderer:** every shadow was drawn as a hard-edged black oval with an uneven alpha (0.01 to 0.3 across its corners), ignoring its colour and gradient. They are now drawn like the software renderer draws them: the shadow's colour, half opaque in the middle and fading evenly to nothing at the edge (`Renderer.as`, `Graphic3D.as`). Coloured shadows, such as candle and brazier glows, now show their colour. Client only.
@@ -3048,7 +3155,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **The Black Between, the owner's fourth round** (2026-11-09): as Vesper gathers for her Veil (and the father for his Eclipse) everyone is moved into the diamond (`GatherIntoQuadrants`), a few seconds before the floor outside it burns. Aurel's Zenith Leap aims where its target is heading (the last tick's movement, carried on for the mark's fill), not where they stand. The Mysterious One has 420,000 health (was 480,000). His black hole is part of his attacks: every 15 s from 40% (12 s below 10%) his rift opens round him, 6.5 tiles across in 3.5 s, while he keeps shooting, and his 10% Supernova comes with his volleys, rings and starshards. His portal (still a Nexus Portal, the way out) reads "Part II: Coming Soon".
 - **The Black Between: Vesper's copies** (2026-11-09): in the Veil her copies fire every 2.5 s (was 1.6 s), their bolts 35 damage but armour-piercing (was 180). Her rings' orbs darken and slow for 1.5 s (the slow as her Gravity Well's). The Rust client now draws Darkness (`view.rs`, with `death::vignette`): the world goes dark but for a little light round you, under the names and bars; before, it showed only the condition's icon.
 - **The Black Between, updates 3** (2026-11-10): Aurel redrawn in his sister's manner (`bosses.py` `aurel`, `greatsword`: wings, swept golden hair, a long ivory coat flaring like her gown, a broad greatsword in his hand, swung down when he strikes; the gauntlet form empty-handed). His kit adds a weaving fan of sunsparks (projectile 6) and a bowing, armour-breaking ring of crescents (7); his leap breaks armour (was daze) and has an echo: `Aurel's Echo` (his look and name, not invulnerable) leaps onto another player, or across the arena from a player alone, while he takes the other mark, which at random (`LeapStrike` `echo`), then strikes once and is gone. When the Mysterious One fades, the Rift on the north rim becomes `Rift of the Between: Part II`, a locked portal ("Part II: Coming Soon"; entering says Part II is coming soon), in place of the Nexus Portal; players leave by the Nexus key. `ReturnToSpawn` no longer steps past the spawn point (a step longer than what was left overshot it, and a boss with a small radius shuffled there: the Mysterious One in the middle).
-- **The Black Between: the way in, his loot** (2026-11-10, updates 4): when Oryx the Ascended God falls in his Elysium, a quarter of the time (every time while an event has `"mysteriousOne": true`: `ServerEvent.mysteriousOne`, the event "The Voice in the Void" in `wServer.json`, 10 November to 1 December) the Mysterious One's Rift opens 6 tiles north of where Oryx began, 3.5 s later (`OpenTheBetween`, on Oryx in `BehaviorDb.Elysium.cs`; never in an Arena game): `Rift of the Between (Open)`, a portal into the Black Between, open until the Elysium closes, and the `Mysterious One Visitant` steps out of it onto ground he turns to the void (`Void Scar`, harmless), speaks and watches. The Mysterious One's loot: life and mana potions only, about as many as Oryx 5's potions, the eight Max potions at 2.5% each (half the Elder bosses'), and `Unstable Essence` (white bag) at 11.25%, nine tenths of an Ascended shard's chance, for the Cosmic Anvil to come. The imprints' border (the Rust client's `hud::draw_imprint_marks`): the colours at the slot's edge and a gold line inside, no outer gold (3 pixels at scale 1, was 4).
+- **The Black Between: the way in, his loot** (2026-11-10, updates 4): when Oryx the Ascended God falls in his Elysium, half the time (a quarter until 2026-12-02; every time while an event has `"mysteriousOne": true`: `ServerEvent.mysteriousOne`, the event "The Voice in the Void" in `wServer.json`, 10 November to 1 December) the Mysterious One's Rift opens 6 tiles north of where Oryx began, 3.5 s later (`OpenTheBetween`, on Oryx in `BehaviorDb.Elysium.cs`; never in an Arena game): `Rift of the Between (Open)`, a portal into the Black Between, open until the Elysium closes, and the `Mysterious One Visitant` steps out of it onto ground he turns to the void (`Void Scar`, harmless), speaks and watches. The Mysterious One's loot: life and mana potions only, about as many as Oryx 5's potions, the eight Max potions at 2.5% each (half the Elder bosses'), and `Unstable Essence` (white bag) at 11.25%, nine tenths of an Ascended shard's chance, for the Cosmic Anvil to come. The imprints' border (the Rust client's `hud::draw_imprint_marks`): the colours at the slot's edge and a gold line inside, no outer gold (3 pixels at scale 1, was 4).
 - **Corruption and the Cosmic Anvil** (2026-11-10, updates 4): when the Mysterious One fades, the `Cosmic Anvil` (class `CosmicAnvil`) stands as a map object three squares south of the middle (`PlaceOnDeath`, so `DoomedEconomy.NearObject` finds it). The Rust client opens the Divine Workbench there as the Cosmic Anvil (`forge/corrupt.rs`: its one tab, Corrupt), and `CORRUPT` (160) / `CORRUPT_RESULT` (161) (`CorruptHandler.cs`; numbered from 160, clear of Meapy's next ids) spend one `Unstable Essence` from the inventory on a piece of Enthroned gear in the inventory: each of its four values (`ItemData.Corruption`: damage, range, rate of fire, stats) moves by -3 to +2, kept between -6 and +6 (`Shared/resources/Corruption.cs`). On a weapon damage and range change by that many percent and rate of fire by twice as many (`ImprintShot.Of`, after the imprints; the client's `imprint::Shot::corrupted` matches); any worn gear's stats rise or fall by its stats value (`Player.ImprintStats`). An Enthroned Staff is reversed a tenth of the time each corruption (`ItemData.Unique` 1): its shots start at the far end of their flight and fly back to where they were fired (`combat.rs`; the server takes a shot's start as sent). Corrupted gear's edge is purple (`hud::draw_item_marks`, `CORRUPTED`), its tooltip has a Corruption section (`corruption_lines`). The window's new lines are in every language table. Not shown on the vault's or market's lists, whose messages don't carry the data.
 - **The Black Between: the family's gear** (2026-11-10, updates 4): six abilities the Mysterious One drops in white bags at 1% each (past 3% of his damage), each with a `<RelicPower>` worked in `Player.BetweenPowers.cs`: the Quiver of the Solar Cyclone (`SolarCyclone`: its Cyclone Arrow, on hitting an enemy, does 2,000 within 3 tiles and fires the quiver's second projectile, eight 300 sunsparks, `ServerPlayerShoot`), the Trinity Trap (`TrinityTrap`: at the target, 0.3 s later lightning 300 and Paralyzed 2 s, at 0.9 s 300 and Slowed 4 s, at 1.5 s 200 and a 450 bleed over 3 s), the Helm of the Dawn Blade (`DawnHelm`: three 1,200 swords, each hit heals 8% of its damage), the Prism of the Dusk Veil (`DuskVeil`: its decoy, from `Decoy.Tick`, fires three 320 dusk bolts at the nearest enemy within 11 tiles once a second), the Cloak of the Planar Rift (`PlanarRift`: Invisible and Teleport 13; where its wearer lands, 400 within 3 tiles, five 250 armour-piercing sunsparks and Armored 2 s) and the Vial of Cascading Dusk (`CascadeDusk`: 400 and a 3,000 bleed over 6 s (doubled in 2.6.1, when it also got its own looks, `ShowEffect` 41 looks 43-45), then four splashes 3.5 tiles out at half, then four 7 tiles out at a quarter). The items come from `tools/build_black_between.py` (`ITEM_SPECS`; `TOOLTIPS` gives the Vial and the Trinity Trap, which shoot nothing, their numbers as `ExtraTooltipData`). The wiki lists the Black Between from its card (`build_wiki.py`: no portal drops, so it says how it opens) and the Imprints guide has a Corruption section.
 - **The Black Between: fixes after the gear** (2026-11-11, the owner's notes): every boss 20% tougher (288,000 / 336,000 / 504,000); Vesper's volleys silence, her copies' bolts 50, and from her last Veil the Gravity Well and her dusk mines never stop; Aurel's survival phases have twice the lightning, he fights from the middle during the Sword Lanes, his Noon has the Sunwheel, and his Cyclone ends with its last dash (`CycloneDoneTransition`; the old timer cut it short, sending his twin away mid-dash); pets are in stasis all through the Mysterious One's trial. A world can give players a larger least sight radius (`<MinSightRadius>`, 35 in the Black Between). The dungeon's music and the family's hit and death sounds come from `tools/black_between/sound.py` (numpy, lameenc). The anvil and the essence no longer explain corruption.
@@ -3199,8 +3306,9 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     The Inferno's Pyre is about 17 tiles across each way, so the Chase Course's outer ring (22
     tiles) lands in the walls and is dropped (`TossObject` skips impassable tiles).
   - **Oryx 4 armoured, with minions of his own** (2026-11-14, release 2.5.9): `OryxSpec` gains
-    `Shield` (the effect of every shield, warning and set-up moment: `Invulnerable`, Oryx 4
-    `Armored`), `ShutFor`/`OpenFor` (scales on the shields' shut and open spells; Oryx 4 0.5 and
+    `Shield` (the effect of every shield, warning and set-up moment: `Armored` for both since
+    2026-12-02, release 2.6.12, when Oryx 1 stopped going invulnerable; he still is in "Wait" and
+    "Intro", before the fight, test `Oryx1IsNeverInvulnerableInTheFight`), `ShutFor`/`OpenFor` (scales on the shields' shut and open spells; Oryx 4 0.5 and
     2.0), `Guarded` (the invulnerable stretches inside attacks; Oryx 4 false) and `Minion`/
     `Assassin` (whom he calls and throws). Oryx 4: `Pause` 2500, his Awaken, arena wake
     (`ArenaWake`'s new effect parameter) and arena Doom Ring armoured; only Dormant stays
@@ -3379,7 +3487,9 @@ XML in step.
   tier drops, apart from the newer classes' slot types (`TierLoot.DoomedClassSlots`,
   `DoomedPoolItems`).
 - **Classes:** Mechanic, Ascendant, Summoner, Druid, Sharklord, Blademaster, King, Palemaster,
-  Father, Adept, Monk, Pirate and Snowman. The last two have the ids "Pirate (Doomed)" and
+  Father, Adept, Monk, Pirate and Snowman, and the Vaelith (its own XML in
+  `EmbeddedData_PlayersCXML.xml`, its wings in `CustomItems.xml`, its ability `Player.Judgement.cs`,
+  its sprites `tools/draw_vaelith.py`). Pirate and Snowman have the ids "Pirate (Doomed)" and
   "Snowman (Doomed)" (the plain names are monsters) and show as Pirate and Snowman. Their abilities
   are in `Player.UseItem.Doomed.cs` (PearlAbility, Summon, Forcefield, SamuraiAbility,
   TomeDamage, PartyAOE, MultiDecoy, MonsterToss, MiniPot; the forcefield is `Forcefield.cs`; the

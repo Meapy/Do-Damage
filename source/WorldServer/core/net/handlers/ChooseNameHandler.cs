@@ -67,7 +67,7 @@ namespace WorldServer.core.net.handlers
                     {
                         // a name change (not the first name) costs fame
                         if (client.Account.NameChosen)
-                            client.GameServer.Database.UpdateFame(client.Account, -NAME_CHANGE_FAME).Wait();
+                            client.GameServer.Database.UpdateFame(client.Account, -NAME_CHANGE_FAME, source: "nameChange").Wait();
 
                         // rename
                         var oldName = client.Account.Name;

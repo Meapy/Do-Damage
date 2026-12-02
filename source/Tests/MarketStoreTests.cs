@@ -7,6 +7,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
+using Shared.database;
 using Shared.database.character.inventory;
 using Shared.database.market;
 using Shared.resources;
@@ -203,11 +204,13 @@ namespace Tests
             Assert.Equal((MarketStore.Result.NotEnoughFame, 700, 1), _store.BuySlot(1, 1, 2, 1000));
             Assert.Equal(700, Fame(1));
             Assert.Equal(1, (int)_db.HashGet("account.1", "marketSlots"));
+            Assert.Equal(500L, AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date, 1)["fame.spent.marketplace"]);
             // all bought
             _db.HashSet("account.1", "fame", 5000);
             Assert.Equal(MarketStore.Result.Ok, _store.BuySlot(1, 1, 2, 1000).Result);
             Assert.Equal((MarketStore.Result.NoMoreSlots, 0, 2), _store.BuySlot(1, 2, 2, 1500));
             Assert.Equal(4000, Fame(1));
+            Assert.Equal(1500L, AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date, 1)["fame.spent.marketplace"]);
         }
 
         [Fact]
@@ -223,6 +226,7 @@ namespace Tests
             Assert.Equal(800, Fame(2));
             Assert.Equal(50 + 190, Fame(1));        // 5% of 200 kept as tax
             Assert.Equal(190, r.Net);
+            Assert.Equal((10L, 0L), _store.TaxRemoved());
             Assert.Equal(Sword, Items(buyer)[4]);
             Assert.Empty(_store.All());
             Assert.Equal(0, _store.ListingCount(1));
@@ -233,6 +237,12 @@ namespace Tests
             Assert.Equal("Buyer", news.Single().Other);
             Assert.Empty(_store.TakeNews(1));
             Assert.Equal("bought", _store.History(2).Single().Kind);
+            var economy = AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date);
+            Assert.Equal(200L, economy["fame.spent.marketplace"]);
+            Assert.Equal(190L, economy["fame.earned.marketplace"]);
+            Assert.Equal(200L, AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date, 2)["fame.spent.marketplace"]);
+            Assert.Equal(190L, AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date, 1)["fame.earned.marketplace"]);
+            Assert.Empty(AdminAnalytics.ReadGoldItemSpending(_db, DateTime.UtcNow.Date, DateTime.UtcNow.Date));
         }
 
         [Fact]
@@ -256,10 +266,18 @@ namespace Tests
             Assert.Equal(5 + 180, (int)_db.HashGet("account.1", "credits")); // 10% of 200 kept as tax
             Assert.Equal(180, (int)_db.HashGet("account.1", "totalCredits"));
             Assert.Equal(180, r.Net);
+            Assert.Equal((0L, 20L), _store.TaxRemoved());
             Assert.Equal((50, 1000), (Fame(1), Fame(2)));
             var news = _store.TakeNews(1).Single();
             Assert.Equal((CurrencyType.Gold, 180), (news.Currency, news.Net));
             Assert.Equal(CurrencyType.Gold, _store.History(2).Single().Currency);
+            var economy = AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date);
+            Assert.Equal(200L, economy["gold.spent.marketplace"]);
+            Assert.Equal(180L, economy["gold.earned.marketplace"]);
+            Assert.Equal(("item", (ushort)Sword, 1L, 200L),
+                AdminAnalytics.ReadGoldItemSpending(_db, DateTime.UtcNow.Date, DateTime.UtcNow.Date).Single());
+            Assert.Equal(("item", (ushort)Sword, 1L, 200L),
+                AdminAnalytics.ReadGoldItemSpending(_db, DateTime.UtcNow.Date, DateTime.UtcNow.Date, 2).Single());
         }
 
         [Fact]
@@ -322,6 +340,7 @@ namespace Tests
             Assert.Equal(99, Fame(2));
             Assert.Equal(1000, Fame(3));
             Assert.Equal(0, Fame(1));
+            Assert.Equal((0L, 0L), _store.TaxRemoved());
             Assert.Single(_store.All());
             Assert.Equal(Empty, Items(rich)[4]);
         }
@@ -373,8 +392,8 @@ namespace Tests
                 {
                     new Thread(() => { start.Wait(); if (_store.Buy(buyer, "B", l.Id, Sword, 100, 5, 10, Inv(Sword), new ItemData[28], end - 1).Result == MarketStore.Result.Ok) lock (outcomes) outcomes.Add("bought"); }),
                     new Thread(() => { start.Wait(); if (_store.Cancel(seller, l.Id, Inv(Sword), new ItemData[28], end).Result == MarketStore.Result.Ok) lock (outcomes) outcomes.Add("cancelled"); }),
-                    new Thread(() => { start.Wait(); if (_store.Expire(l.Id, end) == MarketStore.Result.Ok) lock (outcomes) outcomes.Add("expired"); }),
-                    new Thread(() => { start.Wait(); if (_store.Expire(l.Id, end) == MarketStore.Result.Ok) lock (outcomes) outcomes.Add("expired"); }),
+                    new Thread(() => { start.Wait(); if (_store.Expire(l.Id, end).Result == MarketStore.Result.Ok) lock (outcomes) outcomes.Add("expired"); }),
+                    new Thread(() => { start.Wait(); if (_store.Expire(l.Id, end).Result == MarketStore.Result.Ok) lock (outcomes) outcomes.Add("expired"); }),
                 };
                 tasks.ForEach(t => t.Start());
                 start.Set();
@@ -397,13 +416,13 @@ namespace Tests
             var other = Player(2, 0);
             var l = List(seller, Sword, 100);
             Assert.Equal(MarketStore.Result.NotYours, _store.Cancel(other, l.Id, Inv(Sword), new ItemData[28], Now).Result);
-            Assert.Equal(MarketStore.Result.Expired, _store.Expire(l.Id, Now + 10));
-            Assert.Equal(MarketStore.Result.Ok, _store.Expire(l.Id, Now + 24 * 3600));
+            Assert.Equal(MarketStore.Result.Expired, _store.Expire(l.Id, Now + 10).Result);
+            Assert.Equal(MarketStore.Result.Ok, _store.Expire(l.Id, Now + 24 * 3600).Result);
             Assert.Equal("expired", _store.Box(1).Single().Item.Why);
             Assert.Equal("expired", _store.TakeNews(1).Single().Kind);
             // a taken-back item with no room waits in the box too
             var l2 = List(seller, Bow, 5);
-            var (r, inInventory) = _store.Cancel(seller, l2.Id, null, null, Now);
+            var (r, inInventory, _) = _store.Cancel(seller, l2.Id, null, null, Now);
             Assert.Equal(MarketStore.Result.Ok, r);
             Assert.False(inInventory);
             Assert.Equal(2, _store.Box(1).Count);

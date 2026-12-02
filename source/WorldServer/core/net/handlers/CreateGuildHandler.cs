@@ -62,7 +62,7 @@ namespace WorldServer.core.net.handlers
             }
 
             if (price > 0)
-                client.GameServer.Database.UpdateFame(acc, -price);
+                client.GameServer.Database.UpdateFame(acc, -price, source: "guildCreation");
             client.Player.CurrentFame = acc.Fame;
             client.Player.Guild = guild.Name;
             client.Player.GuildRank = 40;

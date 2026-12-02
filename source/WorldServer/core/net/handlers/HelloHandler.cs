@@ -90,6 +90,7 @@ namespace WorldServer.core.net.handlers
             // log ip
             cManager.Database.LogAccountByIp(client.IpAddress, acc.AccountId);
             acc.IP = client.IpAddress;
+            acc.LastSignInCountry = GeoIpCountry.Lookup(client.IpAddress) ?? "";
             acc.FlushAsync();
 
             client.Account = acc;

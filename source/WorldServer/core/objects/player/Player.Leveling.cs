@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using Shared.database.leaderboard;
 using Shared.quests;
 using Shared.resources;
 using WorldServer.core.net.datas;
@@ -235,7 +236,10 @@ namespace WorldServer.core.objects
                 ExperienceGoal = GetExpGoal(Level);
                 Quests?.Event(new QuestEvent(QuestEvents.Level));
                 if (Level == 20)
+                {
+                    WorldServer.core.WeeklyStats.Count(DbWeeklyStats.CharactersLevel20);
                     Quests?.CheckClasses();
+                }
 
                 if (Level < 20)
                 {

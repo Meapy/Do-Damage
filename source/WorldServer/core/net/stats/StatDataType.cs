@@ -158,6 +158,16 @@
         // a Sharklord's Frenzy (0 to Player.FrenzyMax; Player.Maw.cs), sent to everyone: the Rust
         // client draws the fins circling them (particles/maw.rs); an older client ignores it.
         Frenzy = 227,
+        // Remaining equipment-effect cooldowns in milliseconds, for the player's own four slots.
+        // The Rust client counts them down over the item whose effect is waiting.
+        EquipmentCooldown0 = 228,
+        EquipmentCooldown1 = 229,
+        EquipmentCooldown2 = 230,
+        EquipmentCooldown3 = 231,
+        // a Vaelith's folded wings: the lances ready + 16 x tier + 256 x the percent off each hit,
+        // 0 when open (Player.Judgement.cs), sent to everyone: the Rust client draws them
+        // (particles/judgement.rs) and takes the share off the hits it shows (game.rs)
+        Wings = 232,
         None = 255
     }
 }

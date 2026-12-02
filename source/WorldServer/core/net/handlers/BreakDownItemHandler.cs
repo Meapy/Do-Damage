@@ -82,7 +82,7 @@ namespace WorldServer.core.net.handlers
             var db = player.GameServer.Database;
             var acc = player.Client.Account;
             var trans = db.Conn.CreateTransaction();
-            var t1 = db.UpdateCurrency(acc, fameToGive, CurrencyType.Fame, trans);
+            var t1 = db.UpdateCurrency(acc, fameToGive, CurrencyType.Fame, trans, "itemBreakdown");
             var t2 = trans.ExecuteAsync();
 
             _ = Task.WhenAll(t1, t2).ContinueWith(t =>
@@ -225,7 +225,7 @@ namespace WorldServer.core.net.handlers
             var db = player.GameServer.Database;
             var acc = player.Client.Account;
             var trans = db.Conn.CreateTransaction();
-            var t1 = db.UpdateCurrency(acc, fameToGive, CurrencyType.Fame, trans);
+            var t1 = db.UpdateCurrency(acc, fameToGive, CurrencyType.Fame, trans, "itemBreakdown");
             var t2 = trans.ExecuteAsync();
 
             _ = Task.WhenAll(t1, t2).ContinueWith(t =>

@@ -91,7 +91,7 @@ namespace App.Controllers
 
                 var trans = db.Conn.CreateTransaction();
 
-                var t1 = db.UpdateCurrency(acc, -price, paid, trans);
+                var t1 = db.UpdateCurrency(acc, -price, paid, trans, "characterSlots");
 
                 trans.AddCondition(Condition.HashEqual(acc.Key, "maxCharSlot", acc.MaxCharSlot));
 
@@ -408,7 +408,8 @@ namespace App.Controllers
                 return;
             }
 
-            if (!RegisterLimit.Allow(ClientIp()))
+            var registrationIp = ClientIp();
+            if (!RegisterLimit.Allow(registrationIp))
             {
                 Response.CreateError("Too many new accounts from here. Try again later.");
                 return;
@@ -443,6 +444,7 @@ namespace App.Controllers
                     var s = _core.Database.Register(newGuid, newPassword, false, out var acc);
                     if (s == DbRegisterStatus.OK)
                     {
+                        acc.RegistrationCountry = GeoIpCountry.Lookup(registrationIp) ?? "";
                         while (!_core.Database.RenameIGN(acc, name, nameLockToken)) ;
 
                         Response.CreateSuccess();
@@ -488,6 +490,7 @@ namespace App.Controllers
 
                     db.ChangePassword(email, newPw);
                     acc.Guest = false;
+                    acc.RegistrationCountry = GeoIpCountry.Lookup(registrationIp) ?? "";
                     while (!db.RenameIGN(acc, newName, nameLock)) ;
                     var accountIdHash = Convert.ToHexString(
                         SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(acc.AccountId.ToString()))

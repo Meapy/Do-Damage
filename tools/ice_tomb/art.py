@@ -24,7 +24,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from black_between.bosses import Canvas, R, poly_mask, ell_mask, sparkle, orb, spectral  # noqa: E402
 from black_between.small import put, C  # noqa: E402
-from crucible.bosses import line, rect_mask  # noqa: E402
+from crucible.bosses import line, rect_mask, thick  # noqa: E402
 from ice_tomb import pixels  # noqa: E402
 
 # =================================================================================================
@@ -382,14 +382,15 @@ TILES = {
     "Frigid Water": (ripple("#0c2846", ["#163a60", "#1e4a74"], "#6ab4e0"), 4),
     # where something is coming (any of the fights): a frame of frost round each square, harmless
     "Rime Warning": (outline("#4e80ae", "#bfe8ff", inner="#8cc8ea"), 2),
-    # the Court's phases: each walkable, each burning with cold
-    "Avalanche": (boulders("#eef4fc", "#b8cce2", "#ffffff"), 3),
+    # the Court's phases: each walkable, each burning with cold. All deep or saturated, so none
+    # fades into the hall's pale marble or its cyan sigil
+    "Avalanche": (boulders("#4a38a8", "#22185c", "#ffffff"), 3),
     "Aurora Light": (luminous("#3cd8a2", "#b4fce0", hem="#8a6ae8", streaks=3), 3),
-    "Blizzard": (gale("#d8e8f6", "#ffffff", "#a8c0da"), 3),
+    "Blizzard": (gale("#1c52c0", "#ffffff", "#0c2a6e"), 3),
     "Frost Fissure": (fissure("#0e2038", "#5ad4ff", "#e0faff", "#1e4a72"), 4),
     "Frozen Scar": (fissure("#34567c", "#5a86b0", "#7aa6cc", "#3c5f86"), 2),
     "Polar Dark": (starry("#120e28", "#2e2458", "#9c86f0"), 3),
-    "Permafrost": (facets("#8ccaee", "#c8ecff", "#5aa4d6", "#ffffff"), 3),
+    "Permafrost": (facets("#0a7488", "#38d0e0", "#043c50", "#ffffff"), 3),
     # the floe the Shattered Lake leaves, and its rim
     "Ice Floe": (smooth("#cfe6f6", ["#bcdcf0", "#ddf0fb"], specks=3, sparkle=("#ffffff", "#e8f6ff")), 3),
     "Ice Floe Rim": (smooth("#f2faff", ["#dceefa"], specks=2), 2),
@@ -746,9 +747,194 @@ def minions():
 # =================================================================================================
 # the Frozen Court (32x32)
 
+def _warden(frame=0, attack=False, permafrost=False):
+    cv = Canvas()
+    f = frame % 3
+    bob = (0, 1, 0)[f]
+    armor = R("#102247", "#294a84", "#78a9e8", "#d9efff")
+    cloak = R("#08142d", "#12264a", "#213e6d", "#31598a")
+    gold = R("#59400d", "#a47b20", "#e9bd50", "#fff1a5")
+    glow = R("#267bb0", "#52cce8", "#a3f4ff", "#ffffff")
+    if permafrost:
+        armor = R("#123151", "#27638e", "#69b9df", "#e8fbff")
+        cloak = R("#081c32", "#103551", "#1c5373", "#367b9b")
+        gold = R("#17516d", "#347e9f", "#77d6f4", "#e8fbff")
+    cape = poly_mask([(9, 9), (22, 9), (27, 16), (25, 27), (20, 31), (11, 31), (6, 26), (5, 16)])
+    cv.shade(cape, cloak)
+    for x in range(10, 23, 3):
+        line(cv, 16, 12, x, 29, armor[1], 190)
+    if attack:
+        thick(cv, 21, 20, 31, 11, 3.2, armor)
+        line(cv, 21, 20, 31, 11, glow[3])
+    else:
+        thick(cv, 21, 21, 29, 4, 3.0, armor)
+        line(cv, 21, 21, 29, 4, glow[3])
+    cv.shade(poly_mask([(10, 24), (15, 24), (15, 30 - bob), (9, 30 - bob), (8, 28)]), cloak)
+    cv.shade(poly_mask([(17, 24), (22, 24), (24, 28), (22, 30 - bob), (17, 30 - bob)]), cloak)
+    for x in (11, 19):
+        cv.shade(ell_mask(x, 12, 4.2, 3.5), armor)
+        line(cv, x - 2, 10, x, 7, glow[2])
+    body = poly_mask([(11, 11), (21, 11), (25, 16), (23, 24), (20, 27), (12, 27), (8, 23), (7, 16)])
+    cv.shade(body, armor, grad=lambda x, y: 2 if x < 16 else 1)
+    cv.shade(poly_mask([(12, 13), (20, 13), (21, 20), (16, 24), (11, 20)]), cloak)
+    for y in range(15, 21, 2):
+        line(cv, 12, y, 20, y, armor[2])
+    orb(cv, 16, 18, 2.0, glow, glow=glow[1])
+    helm = poly_mask([(12, 3), (20, 3), (22, 8), (20, 13), (12, 13), (10, 8)])
+    cv.shade(helm, cloak)
+    cv.shade(poly_mask([(13, 5), (19, 5), (20, 9), (18, 11), (14, 11), (12, 9)]), armor)
+    line(cv, 13, 8, 19, 8, glow[2])
+    for x, d in ((12, -1), (20, 1)):
+        line(cv, x, 6, x + d * 4, 3, gold[2])
+        line(cv, x + d * 4, 3, x + d * 5, 0, gold[3])
+    for x in (14, 16, 18):
+        line(cv, x, 4, x, 1 if x == 16 else 2, gold[3])
+    shield = poly_mask([(1, 12), (8, 10), (11, 13), (10, 25), (6, 30), (1, 25)])
+    cv.shade(shield, armor)
+    line(cv, 3, 14, 8, 13, glow[2])
+    line(cv, 8, 13, 8, 24, glow[1])
+    line(cv, 8, 24, 6, 27, glow[2])
+    sparkle(cv, 6, 20, glow[3], big=True)
+    for x, y in ((2, 14), (9, 15), (3, 24), (8, 25)):
+        cv.px(x, y, gold[2])
+    line(cv, 21, 18, 25, 20, gold[2])
+    line(cv, 24, 19, 28, 4, glow[3])
+    sparkle(cv, 29, 3, glow[2])
+    return cv.img
+
+
+def _oracle(frame=0, attack=False, polar=False):
+    cv = Canvas()
+    f = frame % 3
+    sway = (-1, 0, 1)[f]
+    robe = R("#29184b", "#523484", "#8962c0", "#d6c6f4")
+    light = R("#7892b7", "#bacce5", "#e7f2ff", "#ffffff")
+    aurora = R("#087c68", "#16cb94", "#70ffd6", "#d8fff2")
+    violet = R("#53218c", "#8a55cf", "#c38bff", "#f0d8ff")
+    if polar:
+        robe = R("#130c2c", "#27174e", "#4b2d7b", "#9d7bd0")
+        aurora = R("#26115c", "#5823a8", "#c18cff", "#eedcff")
+        violet = R("#25103f", "#552877", "#a66bce", "#f1d8ff")
+    for path, ramp in (
+            ([(8, 14), (3, 8 + sway), (1, 2), (5, 6), (9, 11)], aurora),
+            ([(22, 14), (28, 9 - sway), (30, 3), (27, 8), (23, 12)], violet),
+            ([(8, 18), (3, 22 + sway), (2, 29), (7, 25), (11, 21)], violet),
+            ([(22, 18), (28, 22 - sway), (30, 29), (25, 25), (21, 21)], aurora)):
+        for a, b in zip(path, path[1:]):
+            thick(cv, a[0], a[1], b[0], b[1], 2.7, ramp)
+            line(cv, a[0], a[1] - 1, b[0], b[1] - 1, ramp[3], 190)
+    skirt = poly_mask([(12, 14), (20, 14), (23, 20), (29, 30), (25, 31), (7, 31), (3, 29), (10, 20)])
+    cv.shade(skirt, robe, grad=lambda x, y: 2 if x < 16 else 1)
+    for x in range(8, 27, 3):
+        line(cv, 16, 18, x + sway, 30, violet[2], 210)
+    for x, y in ((8, 27), (12, 30), (20, 29), (24, 26), (16, 25)):
+        cv.px(x, y, aurora[3])
+    bodice = poly_mask([(13, 10), (19, 10), (21, 16), (19, 21), (13, 21), (11, 16)])
+    cv.shade(bodice, light)
+    cv.shade(poly_mask([(13, 14), (19, 14), (18, 18), (14, 18)]), violet)
+    for y in (14, 16, 18):
+        cv.px(16, y, aurora[3])
+    cv.shade(ell_mask(16, 7, 3.6, 4.0), light)
+    cv.shade(poly_mask([(12, 7), (13, 3), (18, 2), (21, 6), (19, 10), (16, 12), (12, 10)]), robe)
+    for x in (15, 18):
+        cv.px(x, 7, "#ffffff")
+        cv.px(x, 8, violet[3])
+    line(cv, 13, 4, 16, 1, aurora[2])
+    line(cv, 16, 1, 19, 4, aurora[2])
+    orb(cv, 16, 3, 1.8, violet, glow=aurora[2])
+    line(cv, 18, 17, 25, 20, light[2])
+    staff_y = 9 if attack else 12
+    thick(cv, 26, staff_y, 27, 31, 2.0, robe)
+    line(cv, 26, staff_y, 26, 30, light[3])
+    orb(cv, 26, staff_y - 2, 3.0 if attack else 2.4, aurora, glow=aurora[1])
+    sparkle(cv, 26, staff_y - 2, "#ffffff", big=True)
+    if attack:
+        for k in range(7):
+            x = 16 + math.cos(k * math.pi / 3) * (8 + k % 2)
+            y = 16 + math.sin(k * math.pi / 3) * 7
+            sparkle(cv, x, y, (aurora if k % 2 else violet)[2])
+    return cv.img
+
+
+def _reaver(frame=0, attack=False, shattered=False):
+    cv = Canvas()
+    f = frame % 3
+    bob = (0, 1, 0)[f]
+    fur = R("#596b82", "#9aadc4", "#d9e8f6", "#ffffff")
+    armor = R("#10243f", "#263d68", "#4a83b9", "#a5e5ff")
+    ice = R("#28658f", "#4fa8d4", "#a4efff", "#ffffff")
+    scar = R("#3a102c", "#9a244d", "#ff5878", "#ffd0de")
+    if shattered:
+        armor = R("#142444", "#244875", "#3f79b6", "#a9e9ff")
+        scar = R("#54122d", "#cb294f", "#ff6d84", "#ffd4df")
+    for x, direction in ((10, -1), (22, 1)):
+        if attack:
+            hand = (x, 15)
+            head = (x + direction * 3, 5)
+        else:
+            hand = (x, 19)
+            head = (x + direction * 3, 10)
+        thick(cv, hand[0], hand[1], head[0], head[1], 2.0, armor)
+        ax, ay = head
+        axe = poly_mask([(ax, ay - 5), (ax + direction * 5, ay - 3), (ax + direction * 6, ay),
+                         (ax + direction * 4, ay + 4), (ax, ay + 3), (ax - direction, ay)])
+        cv.shade(axe, ice)
+        line(cv, ax, ay - 4, ax + direction * 4, ay - 2, "#ffffff")
+    pelt = poly_mask([(8, 10), (11, 7), (14, 9), (16, 6), (19, 9), (22, 7), (25, 11),
+                      (27, 17), (23, 18), (20, 15), (17, 18), (14, 15), (10, 18), (5, 17)])
+    cv.shade(pelt, fur)
+    for x, y in ((8, 13), (12, 11), (16, 10), (20, 11), (24, 13)):
+        cv.px(x, y, "#ffffff")
+    cv.shade(poly_mask([(10, 15), (22, 15), (24, 24), (21, 28), (11, 28), (8, 24)]), armor)
+    cv.shade(poly_mask([(12, 16), (20, 16), (21, 22), (16, 25), (11, 22)]), fur)
+    line(cv, 16, 17, 16, 23, scar[2] if shattered else ice[2])
+    line(cv, 13, 19, 16, 22, scar[1] if shattered else armor[3])
+    line(cv, 19, 19, 16, 22, scar[1] if shattered else armor[3])
+    cv.shade(poly_mask([(11, 25), (15, 25), (15, 30 - bob), (9, 30 - bob), (8, 28)]), armor)
+    cv.shade(poly_mask([(17, 25), (21, 25), (24, 28), (22, 30 - bob), (17, 30 - bob)]), armor)
+    for x in (11, 20):
+        cv.px(x + 2, 29 - bob, ice[2])
+    helm = poly_mask([(12, 4), (20, 4), (22, 8), (20, 13), (16, 16), (12, 13), (10, 8)])
+    cv.shade(helm, fur)
+    cv.shade(poly_mask([(13, 7), (19, 7), (19, 11), (16, 13), (13, 11)]), armor)
+    for x, d in ((12, -1), (20, 1)):
+        line(cv, x, 7, x + d * 4, 3, fur[3])
+        line(cv, x + d * 4, 3, x + d * 5, 1, ice[2])
+    for x in (14, 18):
+        cv.px(x, 9, scar[3] if shattered else ice[3])
+    for x in (14, 16, 18):
+        line(cv, x, 13, x + (x - 16) // 2, 17, ice[2])
+    line(cv, 10, 23, 22, 23, fur[3])
+    for x in (12, 15, 18, 21):
+        cv.px(x, 23, scar[2] if shattered else ice[2])
+    if attack:
+        for x in (6, 26):
+            sparkle(cv, x, 5, scar[2] if shattered else ice[2])
+    return cv.img
+
+
+def _warden_frames(permafrost=False):
+    return [_warden(f, permafrost=permafrost) for f in (0, 1, 2)] + [_warden(2, True, permafrost)]
+
+
+def _oracle_frames(polar=False):
+    return [_oracle(f, polar=polar) for f in (0, 1, 2)] + [_oracle(2, True, polar)]
+
+
+def _reaver_frames(shattered=False):
+    return [_reaver(f, shattered=shattered) for f in (0, 1, 2)] + [_reaver(2, True, shattered)]
+
+
 def court_sprites():
     """name -> [stand frames x3, attack]; each boss and its last form (pixels.py)."""
-    return {name: pixels.court_frames(name) for name in pixels.COURT}
+    return {
+        "Kaldrun, the Rime Warden": _warden_frames(),
+        "Kaldrun, Permafrost": _warden_frames(True),
+        "Ysolde, the Aurora Oracle": _oracle_frames(),
+        "Ysolde, Polar Night": _oracle_frames(True),
+        "Hrimgar, the Frost Reaver": _reaver_frames(),
+        "Hrimgar, Shattered": _reaver_frames(True),
+    }
 
 
 def encased(frame):

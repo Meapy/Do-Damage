@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0c0915">
+  <title>Staff console: {{NAME}}</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v={{BUILD}}">
+</head>
+<body class="sub-page admin-page">
+  <header class="bar">
+    <a class="logo" href="./"><i class="sprite" data-sprite="crown" data-px="2"></i><span>{{NAME}}</span></a>
+    <nav class="links"><a href="./">Public site</a><a href="wiki/">Wiki</a></nav>
+    <a class="pill-play" href="play/">Play</a>
+  </header>
+
+  <main class="admin-shell">
+    <section class="admin-login" id="admin-login">
+      <p class="eyebrow">Restricted · Staff only</p>
+      <h1>Realm <em>control</em></h1>
+      <p class="admin-intro">Sign in with your game account. Admin access is checked by the account server on every request.</p>
+      <form class="admin-login-form" id="admin-signin">
+        <label>In-game name or email<input name="guid" autocomplete="username" maxlength="128" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+        <button class="btn btn-ember" type="submit">Enter staff console</button>
+        <p class="admin-error" id="admin-login-error" role="alert"></p>
+        <p class="admin-fine">Credentials are sent only to the Do Damage account server. Your session is an HttpOnly, secure cookie and expires after 8 hours.</p>
+      </form>
+    </section>
+
+    <section class="admin-workspace" id="admin-workspace" hidden>
+      <header class="admin-heading">
+        <div>
+          <p class="eyebrow"><span class="admin-live-dot"></span> Staff console</p>
+          <h1>Realm <em>control</em></h1>
+          <p class="admin-subtitle">A live read on server health, player activity and the economy.</p>
+        </div>
+        <div class="admin-account">
+          <span id="admin-who"></span>
+          <button class="btn btn-ghost admin-signout" id="admin-signout" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <div class="admin-toolbar">
+        <div class="admin-tabs" role="tablist" aria-label="Dashboard sections">
+          <button class="admin-tab active" role="tab" aria-selected="true" data-view="overview">Overview</button>
+          <button class="admin-tab" role="tab" aria-selected="false" data-view="economy">Economy</button>
+          <button class="admin-tab" role="tab" aria-selected="false" data-view="players">Players</button>
+        </div>
+        <div class="admin-tools">
+          <label class="admin-range">Window
+            <select id="admin-days"><option value="7">7 days</option><option value="30">30 days</option><option value="90">90 days</option></select>
+          </label>
+          <span class="admin-updated" id="admin-updated">Waiting for data</span>
+          <button class="btn btn-ghost admin-refresh" id="admin-refresh" type="button" aria-label="Refresh dashboard">Refresh</button>
+        </div>
+      </div>
+      <p class="admin-error admin-banner" id="admin-data-error" role="alert" hidden></p>
+
+      <div class="admin-view" id="view-overview" role="tabpanel">
+        <section class="admin-kpis" aria-label="Server at a glance">
+          <article class="admin-kpi admin-kpi-primary"><span>Players online</span><strong id="kpi-online">—</strong><small id="kpi-peak">24h peak —</small></article>
+          <article class="admin-kpi"><span>Public worlds</span><strong id="kpi-worlds">—</strong><small id="kpi-capacity">capacity —</small></article>
+          <article class="admin-kpi"><span>Registered accounts</span><strong id="kpi-accounts">—</strong><small>all account records</small></article>
+          <article class="admin-kpi"><span>Weekly dungeon clears</span><strong id="kpi-dungeons">—</strong><small id="kpi-week">current week</small></article>
+          <article class="admin-kpi"><span>Weekly deaths</span><strong id="kpi-deaths">—</strong><small id="kpi-realms">— realm closures</small></article>
+        </section>
+
+        <section class="admin-grid admin-grid-health">
+          <article class="admin-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">Live operations</p><h2>World health</h2></div><span class="admin-status" id="world-status">Checking</span></div>
+            <div class="admin-server-list" id="server-list"></div>
+            <div class="admin-uptime"><span>Recent uptime</span><div class="admin-uptime-bars" id="uptime-bars"></div><small>7 days · each block is a UTC day</small></div>
+          </article>
+          <article class="admin-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">Last <span class="js-range">7</span> days</p><h2>Dungeon routes</h2></div><span class="admin-panel-meta">credited clears</span></div>
+            <div class="admin-rank-list" id="popular-dungeons"></div>
+            <p class="admin-empty" id="dungeons-empty" hidden>No dungeon clears recorded in this window yet.</p>
+          </article>
+        </section>
+
+        <section class="admin-grid admin-grid-activity">
+          <article class="admin-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">Current reset window</p><h2>Weekly pulse</h2></div><span class="admin-panel-meta" id="week-reset"></span></div>
+            <div class="admin-stat-grid" id="weekly-stats"></div>
+            <div class="admin-weekly-days" id="weekly-days"></div>
+          </article>
+          <article class="admin-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">Players this week</p><h2>Dungeon regulars</h2></div><span class="admin-panel-meta">leaderboard credit</span></div>
+            <div class="admin-rank-list compact" id="dungeon-leaders"></div>
+          </article>
+        </section>
+
+        <section class="admin-grid admin-grid-money">
+          <article class="admin-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">All time</p><h2>Gold store</h2></div><span class="admin-panel-meta">paid orders</span></div>
+            <div class="admin-store-stats" id="gold-stats"></div>
+            <div class="admin-table-wrap">
+              <table class="admin-table"><thead><tr><th>When</th><th>Player</th><th>Activity</th><th>Gold</th><th>Payment</th></tr></thead><tbody id="gold-recent"></tbody></table>
+            </div>
+          </article>
+          <article class="admin-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">Weekly leaders</p><h2>Most hunted</h2></div><span class="admin-panel-meta">this week</span></div>
+            <div class="admin-rank-list" id="top-monsters"></div>
+          </article>
+        </section>
+        <p class="admin-footnote">Player-level economy and dungeon tracking, weekly unique-player counts and daily activity start when this build is deployed. Older activity cannot be reconstructed from current records; no historical values are guessed. Private Testing worlds are excluded from live-world health.</p>
+      </div>
+
+      <div class="admin-view" id="view-economy" role="tabpanel" hidden>
+        <section class="admin-kpis admin-economy-kpis">
+          <article class="admin-kpi"><span>Fame earned · tracked</span><strong id="economy-fame-earned">—</strong><small>selected window</small></article>
+          <article class="admin-kpi"><span>Fame spent · tracked</span><strong id="economy-fame-spent">—</strong><small>selected window</small></article>
+          <article class="admin-kpi"><span>Gold earned · tracked</span><strong id="economy-gold-earned">—</strong><small>excludes paid store orders</small></article>
+          <article class="admin-kpi"><span>Gold spent · tracked</span><strong id="economy-gold-spent">—</strong><small>selected window</small></article>
+        </section>
+        <section class="admin-grid admin-grid-economy">
+          <article class="admin-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">Daily totals</p><h2>Currency flow</h2></div><span class="admin-panel-meta">earned vs spent</span></div>
+            <div class="admin-flow-chart" id="economy-chart"></div>
+          </article>
+          <article class="admin-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">Tracked events</p><h2>Where it moves</h2></div><span class="admin-panel-meta">by reason</span></div>
+            <div class="admin-source-list" id="economy-sources"></div>
+            <p class="admin-empty" id="economy-empty" hidden>Tracking begins with this build. New transactions will appear here.</p>
+          </article>
+        </section>
+        <article class="admin-panel admin-character-panel">
+          <div class="admin-panel-head"><div><p class="eyebrow">Selected window</p><h2>Gold spent by item</h2></div><span class="admin-panel-meta">top purchases</span></div>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Type</th><th>Item</th><th>ID</th><th>Purchases</th><th>Gold spent</th></tr></thead><tbody id="gold-item-spending"></tbody></table></div>
+        </article>
+        <p class="admin-footnote">Economy totals include successful fame/gold adjustments made through the tracked game purchase and reward paths. Transactions are categorized by source and retained for 90 days. Gold item spending counts only completed item and skin purchases; other gold expenses remain grouped by source. PayPal gold sales are shown separately in Overview. Current balances and lifetime account totals are available per player; lifetime totals are not the same as net earnings.</p>
+      </div>
+
+      <div class="admin-view" id="view-players" role="tabpanel" hidden>
+        <section class="admin-panel admin-player-search">
+          <div class="admin-panel-head"><div><p class="eyebrow">Account lookup</p><h2>Find a player</h2></div><span class="admin-panel-meta">exact in-game name</span></div>
+          <form id="player-search" class="admin-search-form">
+            <label class="sr-only" for="player-name">Player name</label>
+            <input id="player-name" name="name" autocomplete="off" maxlength="32" placeholder="Enter an in-game name" required>
+            <button class="btn btn-ember" type="submit">Look up</button>
+            <p class="admin-error" id="player-error" role="alert"></p>
+          </form>
+        </section>
+        <section class="admin-player-result" id="player-result" hidden>
+          <header class="admin-player-head">
+            <div><p class="eyebrow">Account <span id="player-id"></span></p><h2 id="player-title"></h2><p class="admin-player-meta" id="player-meta"></p><p class="admin-player-meta" id="player-countries"></p></div>
+            <span class="admin-status" id="player-online"></span>
+          </header>
+          <div class="admin-kpis admin-player-kpis" id="player-kpis"></div>
+          <section class="admin-grid admin-grid-economy">
+            <article class="admin-panel"><div class="admin-panel-head"><div><p class="eyebrow">Last 30 days</p><h2>Player economy</h2></div></div><div class="admin-source-list" id="player-economy"></div></article>
+            <article class="admin-panel"><div class="admin-panel-head"><div><p class="eyebrow">Last 30 days</p><h2>Dungeons cleared</h2></div></div><div class="admin-rank-list" id="player-dungeons"></div></article>
+          </section>
+          <article class="admin-panel admin-character-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">Last 30 days</p><h2>Gold spent by item</h2></div><span class="admin-panel-meta">this player</span></div>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Type</th><th>Item</th><th>ID</th><th>Purchases</th><th>Gold spent</th></tr></thead><tbody id="player-item-spending"></tbody></table></div>
+          </article>
+          <article class="admin-panel admin-character-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">Living characters</p><h2>Roster</h2></div><span class="admin-panel-meta" id="player-dead"></span></div>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Class</th><th>Level</th><th>Fame</th><th>Created</th><th>Last seen</th></tr></thead><tbody id="player-characters"></tbody></table></div>
+          </article>
+          <article class="admin-panel admin-character-panel">
+            <div class="admin-panel-head"><div><p class="eyebrow">Account record</p><h2>Gold purchases</h2></div></div>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>When</th><th>Gold</th><th>Paid</th><th>Status</th><th>Returned</th></tr></thead><tbody id="player-purchases"></tbody></table></div>
+          </article>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><span class="mono">{{NAME}} {{VERSION}}</span> · <a href="./">Public site</a> · <a href="play/">Play</a></p>
+    <p class="dim">Staff data is private. Keep this dashboard and account credentials to authorized staff.</p>
+  </footer>
+  <script src="site.js?v={{BUILD}}"></script>
+  <script src="admin.js?v={{BUILD}}"></script>
+</body>
+</html>

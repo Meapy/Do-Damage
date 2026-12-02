@@ -49,6 +49,7 @@
         BuildTower,
         FlowStrike,
         RoyalDecree,
+        Judgement,
         DeepMaw,
         MonsterToss,
         PartyAOE,

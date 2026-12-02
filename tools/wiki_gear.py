@@ -598,6 +598,16 @@ class Gear:
                     "for each Chi spent (every third punch that lands builds one, up to five); with all five, the "
                     "enemies are Armor Broken for 3s and you go Berserk for 4s; you can't be hurt while you flow, and each enemy struck on the way gives back a Chi, up to two"
                     % (n("maxDistance", "6"), n("totalDamage"), n("impactDamage"), n("radius"), n("amount"), n("range")))
+        if e == "Judgement":
+            # a Vaelith's wings (Player.Judgement.cs): folded `duration`, `guardPercent` off each hit
+            # (after Frontline), each blow one more lance up to PlumeMax (3); then a burst and the
+            # lances fanned towards the cast's aim; a recast opens them at once, refunding the MP
+            return ("folds your wings round you for %ss: every hit takes %s%% less, and each blow they take adds a "
+                    "lance (up to 3 more); then they fly open, %s damage within %s tiles, and %s lances plus the "
+                    "blows taken fly where you aimed, %s damage each to every enemy in their way, up to %s tiles; "
+                    "cast again to open them at once towards your new aim, for no mana"
+                    % (n("duration"), n("guardPercent"), n("impactDamage"), n("radius"), n("blades", "3"),
+                       n("lanceDamage"), n("maxDistance", "7.5")))
         if e == "RoyalDecree":
             # a King's scepter (Player.Decree.cs): the seal falls DecreeFallMs after the cast, the
             # Condemned taking CondemnedPercent (5%) more damage; each that dies gives everyone who hurt it (and the King) a stack of
@@ -609,12 +619,19 @@ class Gear:
             spread = ("; Winter's Edict: each Condemned enemy that falls Condemns every enemy within %s tiles of it "
                       "for the rest of the decree%s, and those spread it again when they fall"
                       % (n("spread"), " (Slowed too)" if slowed else "")) if g("spread") else ""
+            # the Elder Shatters' scepter: `guard` (Player.RoyalGuard.cs, TomLeapReach, TomSlamDamage,
+            # TomSlamRadius, TomSlamBrokenMs)
+            guard = ("; the Royal Guard: every decree calls Tom and Jerry, the Forgotten King's two statues, to "
+                     "fight at your side until %ss after your last decree, both going for the Condemned first: Tom "
+                     "marches on them with rings of stone and bursts of fire, and leaps onto each seal that lands "
+                     "within 14 tiles of him (420 damage within 2.5 tiles, their armor broken for 3s); Jerry circles "
+                     "you, firing at them" % n("guard")) if g("guard") else ""
             return ("calls the royal seal down where you aim (up to %s tiles): %s damage within %s tiles, and the "
                     "enemies under it are Condemned for %ss, taking 5%% more damage from everyone%s; each "
                     "Condemned enemy that falls gives everyone who hurt it, and you, a stack of Tribute: +10 "
                     "damage on every shot, past defense, up to 10 stacks, fading one a second 10s after the "
                     "last; the first three of each decree also restore %s MP to you%s"
-                    % (n("maxDistance", "9"), n("impactDamage"), n("radius"), n("duration"), slowed, n("tributeMp"), spread))
+                    % (n("maxDistance", "9"), n("impactDamage"), n("radius"), n("duration"), slowed, n("tributeMp"), spread + guard))
         if e == "DeepMaw":
             # a Sharklord's oceanic spell (Player.Maw.cs): FinPathWidth, BiteDamage, FeedMax,
             # BiteFrenzyMax, FrenzyMax, FrenzySpeed/FrenzyDex, MegalodonPercent, MegalodonBleedPercent

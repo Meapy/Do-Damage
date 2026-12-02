@@ -72,6 +72,14 @@ namespace Tests
             }
         }
 
+        [Fact]
+        public void CrucibleProjectilesDoNotShadowExistingObjects()
+        {
+            var (data, _) = Game.Value;
+            Assert.NotEqual(data.IdToObjectType["Bubble"], data.IdToObjectType["Crucible Bubble"]);
+            Assert.NotEqual(data.IdToObjectType["Undertow"], data.IdToObjectType["Crucible Undertow"]);
+        }
+
         // CrucibleWorld puts a floor's Heart back to Idle when its champion falls: each needs one
         [Fact]
         public void EveryHeartStartsIdle()

@@ -389,7 +389,7 @@ namespace WorldServer.core.quests
             var fame = rewards.Sum(r => r.Fame);
             if (fame > 0)
             {
-                DoomedWorlds.GiveFame(player, fame);
+                DoomedWorlds.GiveFame(player, fame, source: "questReward");
                 DoomedWorlds.Notify(player, 0xFFFFC65C, $"+{fame} Fame");
             }
             var data = player.GameServer.Resources.GameData;
@@ -560,6 +560,7 @@ namespace WorldServer.core.quests
             };
             foreach (var p in credited)
             {
+                Shared.database.AdminAnalytics.CountDungeon(p.GameServer.Database.Conn, p.AccountId, world.IdName);
                 p.Quests?.Event(e);
                 p.FameCounter?.CompleteDungeon(world.IdName);
             }

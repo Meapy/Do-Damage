@@ -10,6 +10,7 @@ namespace Shared.database.market
         [JsonProperty("currency")] public CurrencyType Currency;
         [JsonProperty("marketId")] public int Id;
         [JsonProperty("itemType")] public ushort ItemType;
+        // a fixed price, or an auction's starting bid
         [JsonProperty("price")] public int Price;
         [JsonProperty("sellerId")] public int SellerId;
         [JsonProperty("sellerName")] public string SellerName;
@@ -18,5 +19,20 @@ namespace Shared.database.market
         [JsonProperty("timeLeft")] public int TimeLeft;
         // the item's ItemData JSON (imprints, a stack's count), or null
         [JsonProperty("itemData")] public string ItemData;
+
+        // Since 2.6.12: an auction (the highest bid when it ends wins), with an optional price to
+        // buy it at once (Buyout, 0 for none), its highest bid so far and who made it, and how
+        // many bids it has had. Older listings have none of these: fixed prices.
+        [JsonProperty("auction", DefaultValueHandling = DefaultValueHandling.Ignore)] public bool Auction;
+        [JsonProperty("buyout", DefaultValueHandling = DefaultValueHandling.Ignore)] public int Buyout;
+        [JsonProperty("topBid", DefaultValueHandling = DefaultValueHandling.Ignore)] public int TopBid;
+        [JsonProperty("topBidderId", DefaultValueHandling = DefaultValueHandling.Ignore)] public int TopBidderId;
+        [JsonProperty("topBidder", NullValueHandling = NullValueHandling.Ignore)] public string TopBidder;
+        [JsonProperty("bids", DefaultValueHandling = DefaultValueHandling.Ignore)] public int Bids;
+        // A fixed price its seller takes no offers on (2.6.12; every older listing takes them).
+        [JsonProperty("noOffers", DefaultValueHandling = DefaultValueHandling.Ignore)] public bool NoOffers;
+
+        // What buying it outright costs: the price, or an auction's buy-now price (0: it can't be).
+        [JsonIgnore] public int BuyNow => Auction ? Buyout : Price;
     }
 }

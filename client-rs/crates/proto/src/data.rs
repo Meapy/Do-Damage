@@ -585,6 +585,81 @@ wire_struct! {
     }
 }
 
+wire_struct! {
+    /// A listing's auction (`MarketListings`, in the listings' order): whether it is one, its
+    /// buy-now price (0: none), the top bid and bidder so far, how many bids it has had, and
+    /// whether (a fixed price) it takes offers.
+    pub struct MarketAuction {
+        pub auction: bool,
+        pub buyout: i32,
+        pub top_bid: i32,
+        pub top_bidder: String,
+        pub bids: i16,
+        /// A fixed price that takes offers (its seller said so; every auction: false).
+        pub offers: bool,
+    }
+}
+
+wire_struct! {
+    /// A buy order: `qty` of an item at `price` each (0 gold, 1 fame), `filled` of them bought,
+    /// who wants them and when it ends.
+    pub struct MarketOrder {
+        pub id: i32,
+        pub item_type: u16,
+        pub price: i32,
+        pub currency: u8,
+        pub qty: i16,
+        pub filled: i16,
+        pub buyer: String,
+        pub end: i32,
+    }
+}
+
+wire_struct! {
+    /// An item's average sale price in a currency (0 gold, 1 fame) over its last sales, how many,
+    /// and the last one's price and time.
+    pub struct MarketPrice {
+        pub item_type: u16,
+        pub currency: u8,
+        pub average: i32,
+        pub count: u8,
+        pub last: i32,
+        pub last_time: i32,
+    }
+}
+
+wire_struct! {
+    /// An offer or bid of ours: its id, the listing, the amount held and when.
+    pub struct MarketMyOffer {
+        pub id: i32,
+        pub listing: i32,
+        pub amount: i32,
+        pub time: i32,
+    }
+}
+
+wire_struct! {
+    /// An offer or bid on one of our listings: its id, the listing, who and how much, and when.
+    pub struct MarketOfferIn {
+        pub id: i32,
+        pub listing: i32,
+        pub bidder: String,
+        pub amount: i32,
+        pub time: i32,
+    }
+}
+
+wire_struct! {
+    /// One sale of an item (`MarketPrices`): its price, currency (0 gold, 1 fame) and time, or
+    /// (`expired` 1) a listing of it that ended unsold, at its asking price.
+    pub struct MarketSale {
+        pub price: i32,
+        pub currency: u8,
+        pub time: i32,
+        pub expired: u8,
+    }
+}
+
 /// Stat ids (`StatData.as`, `StatDataType.cs`). Only the ones the protocol itself needs; the
 /// game model names the rest.
 pub mod stat {
@@ -615,6 +690,14 @@ pub mod stat {
     pub const CONDEMNED_PERCENT: i32 = 5;
     /// A Sharklord's Frenzy, 0 to 5 (the server's `Player.Maw.cs`; `particles/maw.rs` draws its fins).
     pub const FRENZY: u8 = 227;
+    /// The remaining cooldown on an equipped item's passive effect, in milliseconds.
+    pub const EQUIPMENT_COOLDOWN_BASE: u8 = 228;
+    /// A Vaelith's folded wings: lances ready + 16 x tier + 256 x the percent off each hit (the
+    /// server's `Player.Judgement.cs`; `particles/judgement.rs` draws them).
+    pub const WINGS: u8 = 232;
+    pub const fn equipment_cooldown(slot: u8) -> u8 {
+        EQUIPMENT_COOLDOWN_BASE + slot
+    }
     /// The Sharklord's class: their shots do `BLOODIED_PERCENT` more to a Bloodied enemy (under
     /// half its health), after defence.
     pub const SHARKLORD: u16 = 0xD24E;
@@ -635,6 +718,7 @@ pub mod stat {
     pub fn is_expiry(id: u8) -> bool {
         id == HEALTH
             || id == LIFETIME_MS
+            || (EQUIPMENT_COOLDOWN_BASE..=EQUIPMENT_COOLDOWN_BASE + 3).contains(&id)
             || (CONDITION_DURATION_BASE + 1..=CONDITION_DURATION_BASE + 61).contains(&id)
     }
 

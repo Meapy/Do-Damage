@@ -93,6 +93,8 @@ namespace WorldServer.core.objects
                 SlowMs = slowMs,
             };
             var ms = eff.DurationMS > 0 ? eff.DurationMS : 5000;
+            // the Unforgotten Scepter: Tom and Jerry come (Player.RoyalGuard.cs)
+            CallGuard(eff.GuardMs);
 
             world.BroadcastIfVisible(new ShowEffect
             {
@@ -118,6 +120,8 @@ namespace WorldServer.core.objects
                         e.ApplyConditionEffect(ConditionEffectIndex.Slowed, slowMs);
                     RelicDamage(e, eff.ImpactDamage, ref t, false);
                 }
+                if (eff.GuardMs > 0)
+                    TomAnswers(spot);
             });
         }
 

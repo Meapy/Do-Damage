@@ -587,7 +587,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/mummies_hit</HitSound>
 		<DeathSound>monster/mummies_death</DeathSound>
-		<Size>110</Size>
+		<Size>125</Size>
 		<MaxHitPoints>3200</MaxHitPoints>
 		<Defense>20</Defense>
 		<StasisImmune />
@@ -596,7 +596,7 @@
 			<Damage>95</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>1700</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
@@ -604,7 +604,7 @@
 			<Damage>70</Damage>
 			<Speed>45</Speed>
 			<LifetimeMS>2300</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 		</Projectile>
 		<Group>Ice Tomb Dead</Group>
 	</Object>
@@ -617,7 +617,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
-		<Size>100</Size>
+		<Size>115</Size>
 		<MaxHitPoints>2200</MaxHitPoints>
 		<Defense>8</Defense>
 		<StasisImmune />
@@ -626,7 +626,7 @@
 			<Damage>85</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>1900</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<Amplitude>0.7</Amplitude>
 			<Frequency>1.4</Frequency>
 			<ConditionEffect duration="1">Darkness</ConditionEffect>
@@ -642,7 +642,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/scarabs_hit</HitSound>
 		<DeathSound>monster/scarabs_death</DeathSound>
-		<Size>80</Size>
+		<Size>100</Size>
 		<MaxHitPoints>900</MaxHitPoints>
 		<Defense>25</Defense>
 		<StasisImmune />
@@ -651,7 +651,7 @@
 			<Damage>65</Damage>
 			<Speed>90</Speed>
 			<LifetimeMS>450</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 		</Projectile>
 		<Group>Ice Tomb Dead</Group>
 	</Object>
@@ -664,7 +664,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/wolves_hit</HitSound>
 		<DeathSound>monster/wolves_death</DeathSound>
-		<Size>100</Size>
+		<Size>115</Size>
 		<MaxHitPoints>1600</MaxHitPoints>
 		<Defense>10</Defense>
 		<StasisImmune />
@@ -673,7 +673,7 @@
 			<Damage>90</Damage>
 			<Speed>110</Speed>
 			<LifetimeMS>500</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<ConditionEffect duration="1.5">Bleeding</ConditionEffect>
 		</Projectile>
 		<Group>Ice Tomb Dead</Group>
@@ -687,7 +687,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<Size>150</Size>
+		<Size>175</Size>
 		<MaxHitPoints>7000</MaxHitPoints>
 		<Defense>35</Defense>
 		<StasisImmune />
@@ -696,14 +696,14 @@
 			<Damage>140</Damage>
 			<Speed>45</Speed>
 			<LifetimeMS>2400</LifetimeMS>
-			<Size>140</Size>
+			<Size>182</Size>
 		</Projectile>
 		<Projectile id="1">
 			<ObjectId>Rime Shard</ObjectId>
 			<Damage>80</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>1500</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 		</Projectile>
 		<Group>Ice Tomb Dead</Group>
 	</Object>
@@ -716,7 +716,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<Size>120</Size>
+		<Size>140</Size>
 		<MaxHitPoints>4000</MaxHitPoints>
 		<Defense>30</Defense>
 		<Static />
@@ -726,14 +726,14 @@
 			<Damage>100</Damage>
 			<Speed>55</Speed>
 			<LifetimeMS>2600</LifetimeMS>
-			<Size>110</Size>
+			<Size>143</Size>
 		</Projectile>
 		<Projectile id="1">
 			<ObjectId>Tomb Snowflake</ObjectId>
 			<Damage>60</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>3200</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 		</Projectile>
 		<Group>Ice Tomb Dead</Group>
 	</Object>
@@ -746,7 +746,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
-		<Size>90</Size>
+		<Size>105</Size>
 		<MaxHitPoints>1400</MaxHitPoints>
 		<Defense>0</Defense>
 		<StasisImmune />
@@ -755,7 +755,7 @@
 			<Damage>70</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1600</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 		</Projectile>
 		<Group>Ice Tomb Dead</Group>
 	</Object>
@@ -768,7 +768,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/orcs_hit</HitSound>
 		<DeathSound>monster/orcs_death</DeathSound>
-		<Size>110</Size>
+		<Size>125</Size>
 		<MaxHitPoints>4500</MaxHitPoints>
 		<Defense>40</Defense>
 		<StasisImmune />
@@ -777,14 +777,14 @@
 			<Damage>120</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>900</LifetimeMS>
-			<Size>110</Size>
+			<Size>143</Size>
 		</Projectile>
 		<Projectile id="1">
 			<ObjectId>Steel Shard</ObjectId>
 			<Damage>80</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>1300</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 		</Projectile>
 		<Group>Ice Tomb Dead</Group>
 	</Object>
@@ -803,7 +803,7 @@
 		</AltTexture>
 		<HitSound>monster/snakes_hit</HitSound>
 		<DeathSound>monster/snakes_death</DeathSound>
-		<Size>110</Size>
+		<Size>125</Size>
 		<MaxHitPoints>3500</MaxHitPoints>
 		<Defense>15</Defense>
 		<StasisImmune />
@@ -812,7 +812,7 @@
 			<Damage>100</Damage>
 			<Speed>65</Speed>
 			<LifetimeMS>1900</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<ConditionEffect duration="1">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
@@ -820,7 +820,7 @@
 			<Damage>60</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>2100</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 		</Projectile>
 		<Group>Ice Tomb Dead</Group>
 	</Object>
@@ -833,7 +833,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>210</Size>
+		<Size>240</Size>
 		<MaxHitPoints>30000</MaxHitPoints>
 		<Defense>40</Defense>
 		<Quest />
@@ -850,7 +850,7 @@
 			<Damage>160</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>2600</LifetimeMS>
-			<Size>140</Size>
+			<Size>182</Size>
 			<MultiHit />
 		</Projectile>
 		<Projectile id="1">
@@ -858,7 +858,7 @@
 			<Damage>115</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>1700</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 			<ConditionEffect duration="2">Armor Broken</ConditionEffect>
 		</Projectile>
@@ -867,7 +867,7 @@
 			<Damage>85</Damage>
 			<Speed>45</Speed>
 			<LifetimeMS>3000</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 		</Projectile>
 	</Object>
@@ -880,7 +880,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>200</Size>
+		<Size>230</Size>
 		<MaxHitPoints>24000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Quest />
@@ -897,7 +897,7 @@
 			<Damage>130</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>2100</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<Amplitude>1.0</Amplitude>
 			<Frequency>1.1</Frequency>
 			<MultiHit />
@@ -907,7 +907,7 @@
 			<Damage>120</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2300</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<Amplitude>1.0</Amplitude>
 			<Frequency>1.1</Frequency>
 			<MultiHit />
@@ -918,7 +918,7 @@
 			<Damage>95</Damage>
 			<Speed>55</Speed>
 			<LifetimeMS>2600</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 		</Projectile>
 	</Object>
@@ -931,7 +931,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>200</Size>
+		<Size>230</Size>
 		<MaxHitPoints>26000</MaxHitPoints>
 		<Defense>25</Defense>
 		<Quest />
@@ -948,7 +948,7 @@
 			<Damage>150</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>650</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 			<ConditionEffect duration="2">Bleeding</ConditionEffect>
 		</Projectile>
@@ -957,7 +957,7 @@
 			<Damage>110</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1500</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
 		</Projectile>
@@ -966,7 +966,7 @@
 			<Damage>85</Damage>
 			<Speed>45</Speed>
 			<LifetimeMS>3000</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 		</Projectile>
 	</Object>
@@ -979,7 +979,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<Size>110</Size>
+		<Size>125</Size>
 		<MaxHitPoints>5000</MaxHitPoints>
 		<Defense>45</Defense>
 		<StasisImmune />
@@ -989,7 +989,7 @@
 			<Damage>130</Damage>
 			<Speed>75</Speed>
 			<LifetimeMS>1500</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
 		</Projectile>
@@ -1003,7 +1003,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
-		<Size>110</Size>
+		<Size>125</Size>
 		<MaxHitPoints>4000</MaxHitPoints>
 		<Defense>25</Defense>
 		<StasisImmune />
@@ -1013,7 +1013,7 @@
 			<Damage>120</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1500</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 			<ConditionEffect duration="1">Darkness</ConditionEffect>
 		</Projectile>
@@ -1027,7 +1027,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<Size>110</Size>
+		<Size>125</Size>
 		<MaxHitPoints>4500</MaxHitPoints>
 		<Defense>35</Defense>
 		<StasisImmune />
@@ -1037,7 +1037,7 @@
 			<Damage>140</Damage>
 			<Speed>110</Speed>
 			<LifetimeMS>1000</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 			<ConditionEffect duration="1.5">Bleeding</ConditionEffect>
 		</Projectile>
@@ -1317,7 +1317,7 @@
 		</AltTexture>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>100</Size>
+		<Size>130</Size>
 		<MaxHitPoints>90000</MaxHitPoints>
 		<Defense>55</Defense>
 		<Quest />
@@ -1336,7 +1336,7 @@
 			<Damage>220</Damage>
 			<Speed>110</Speed>
 			<LifetimeMS>1300</LifetimeMS>
-			<Size>130</Size>
+			<Size>169</Size>
 			<MultiHit />
 			<ConditionEffect duration="2">Armor Broken</ConditionEffect>
 		</Projectile>
@@ -1345,7 +1345,7 @@
 			<Damage>160</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2600</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 		</Projectile>
 		<Projectile id="2">
@@ -1353,7 +1353,7 @@
 			<Damage>180</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>2100</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
 		</Projectile>
@@ -1362,7 +1362,7 @@
 			<Damage>200</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>3600</LifetimeMS>
-			<Size>150</Size>
+			<Size>195</Size>
 			<MultiHit />
 		</Projectile>
 		<Projectile id="4">
@@ -1370,7 +1370,7 @@
 			<Damage>140</Damage>
 			<Speed>48</Speed>
 			<LifetimeMS>3400</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 		</Projectile>
 	</Object>
@@ -1395,7 +1395,7 @@
 		</AltTexture>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>100</Size>
+		<Size>130</Size>
 		<MaxHitPoints>70000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Quest />
@@ -1414,7 +1414,7 @@
 			<Damage>170</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>2300</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<Amplitude>1.0</Amplitude>
 			<Frequency>1.1</Frequency>
 			<MultiHit />
@@ -1424,7 +1424,7 @@
 			<Damage>160</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>2500</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<Amplitude>1.0</Amplitude>
 			<Frequency>1.1</Frequency>
 			<MultiHit />
@@ -1435,7 +1435,7 @@
 			<Damage>150</Damage>
 			<Speed>55</Speed>
 			<LifetimeMS>3300</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 		</Projectile>
 		<Projectile id="3">
@@ -1443,7 +1443,7 @@
 			<Damage>190</Damage>
 			<Speed>42</Speed>
 			<LifetimeMS>3800</LifetimeMS>
-			<Size>120</Size>
+			<Size>156</Size>
 			<MultiHit />
 			<ConditionEffect duration="1.5">Darkness</ConditionEffect>
 		</Projectile>
@@ -1452,7 +1452,7 @@
 			<Damage>120</Damage>
 			<Speed>40</Speed>
 			<LifetimeMS>3600</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 		</Projectile>
 	</Object>
@@ -1477,7 +1477,7 @@
 		</AltTexture>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>100</Size>
+		<Size>130</Size>
 		<MaxHitPoints>80000</MaxHitPoints>
 		<Defense>35</Defense>
 		<Quest />
@@ -1496,7 +1496,7 @@
 			<Damage>240</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>950</LifetimeMS>
-			<Size>130</Size>
+			<Size>169</Size>
 			<MultiHit />
 			<ConditionEffect duration="2">Bleeding</ConditionEffect>
 		</Projectile>
@@ -1505,7 +1505,7 @@
 			<Damage>170</Damage>
 			<Speed>120</Speed>
 			<LifetimeMS>750</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 		</Projectile>
 		<Projectile id="2">
@@ -1513,7 +1513,7 @@
 			<Damage>190</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>2900</LifetimeMS>
-			<Size>120</Size>
+			<Size>156</Size>
 			<MultiHit />
 		</Projectile>
 		<Projectile id="3">
@@ -1521,7 +1521,7 @@
 			<Damage>170</Damage>
 			<Speed>90</Speed>
 			<LifetimeMS>1800</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
 		</Projectile>
@@ -1530,7 +1530,7 @@
 			<Damage>130</Damage>
 			<Speed>45</Speed>
 			<LifetimeMS>3400</LifetimeMS>
-			<Size>100</Size>
+			<Size>130</Size>
 			<MultiHit />
 		</Projectile>
 	</Object>
@@ -1544,7 +1544,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>90</Size>
+		<Size>110</Size>
 		<MaxHitPoints>100000</MaxHitPoints>
 		<Defense>0</Defense>
 		<StasisImmune />
@@ -1559,7 +1559,7 @@
 			<Damage>150</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>3000</LifetimeMS>
-			<Size>110</Size>
+			<Size>143</Size>
 			<MultiHit />
 		</Projectile>
 	</Object>
@@ -1573,7 +1573,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>90</Size>
+		<Size>110</Size>
 		<MaxHitPoints>100000</MaxHitPoints>
 		<Defense>0</Defense>
 		<StasisImmune />
@@ -1588,7 +1588,7 @@
 			<Damage>140</Damage>
 			<Speed>45</Speed>
 			<LifetimeMS>3200</LifetimeMS>
-			<Size>110</Size>
+			<Size>143</Size>
 			<MultiHit />
 		</Projectile>
 	</Object>
@@ -1602,7 +1602,7 @@
 		</AnimatedTexture>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>90</Size>
+		<Size>110</Size>
 		<MaxHitPoints>100000</MaxHitPoints>
 		<Defense>0</Defense>
 		<StasisImmune />
@@ -1617,7 +1617,7 @@
 			<Damage>150</Damage>
 			<Speed>55</Speed>
 			<LifetimeMS>2800</LifetimeMS>
-			<Size>110</Size>
+			<Size>143</Size>
 			<MultiHit />
 		</Projectile>
 	</Object>

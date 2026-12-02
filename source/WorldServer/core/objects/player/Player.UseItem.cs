@@ -289,6 +289,15 @@ namespace WorldServer.core.objects
                     }
                 }
 
+            // nor one whose pet out would go back into its stone in the gift chest, which keeps no
+            // food: a fed pet came back at level 1 when the inventory was full (2.6.12)
+            foreach (var eff in item.ActivateEffects)
+                if (eff.Effect == ActivateEffects.PermaPet && PetId != 0 && !RoomForPetStone(PetId) && !FreesStoneSlot(container, slot, item))
+                {
+                    Refuse("Make room in your inventory for your pet's stone first.");
+                    return;
+                }
+
             // a Samurai cut whose dash would end in a wall isn't spent for nothing
             foreach (var eff in item.ActivateEffects)
                 if (eff.Effect == ActivateEffects.SamuraiAbility && SamuraiDest(pos) is var dest
@@ -342,11 +351,13 @@ namespace WorldServer.core.objects
 
                     if (item.Consumable)
                     {
-                        // a pet generator's raise (Player.PetPen.cs), read before its slot is emptied
-                        if (container == this && item.ActivateEffects.Any(e => e.Effect == ActivateEffects.PermaPet) && slot < Inventory.Data.Length)
+                        // a pet generator's food and raise (Player.PetPen.cs), read before its slot is
+                        // emptied, from whatever it was used from: a stone used from a vault chest or a
+                        // bag came out at level 1 and left its food behind on the empty slot (2.6.12)
+                        if (item.ActivateEffects.Any(e => e.Effect == ActivateEffects.PermaPet) && slot < container.Inventory.Data.Length)
                         {
-                            _usedPetData = Inventory.Data[slot];
-                            Inventory.Data[slot] = null;
+                            _usedPetData = container.Inventory.Data[slot];
+                            container.Inventory.Data[slot] = null;
                         }
                         Item successor = null;
                         if (item.SuccessorId != null)
@@ -370,6 +381,10 @@ namespace WorldServer.core.objects
 
                     if (!Inventory.Execute(containerInventory)) // can result in the loss of an item if inv trans fails..
                     {
+                        // the stone stays, so its food goes back on it
+                        if (_usedPetData != null && slot < container.Inventory.Data.Length)
+                            container.Inventory.Data[slot] = _usedPetData;
+                        _usedPetData = null;
                         entity.ForceUpdate(slot);
                         return;
                     }
@@ -794,6 +809,9 @@ namespace WorldServer.core.objects
                     case ActivateEffects.RoyalDecree:
                         AERoyalDecree(time, item, target, eff);
                         break;
+                    case ActivateEffects.Judgement:
+                        AEJudgement(time, item, target, eff);
+                        break;
                     case ActivateEffects.DeepMaw:
                         AEDeepMaw(time, item, target, eff);
                         break;
@@ -907,7 +925,7 @@ namespace WorldServer.core.objects
 
             var acc = Client.Account;
             var trans = GameServer.Database.Conn.CreateTransaction();
-            GameServer.Database.UpdateCurrency(acc, eff.Amount, CurrencyType.Fame, trans)
+            GameServer.Database.UpdateCurrency(acc, eff.Amount, CurrencyType.Fame, trans, "itemEffect")
                 .ContinueWith(t =>
                 {
                     CurrentFame = acc.Fame;
@@ -922,7 +940,7 @@ namespace WorldServer.core.objects
 
             var acc = Client.Account;
             var trans = GameServer.Database.Conn.CreateTransaction();
-            GameServer.Database.UpdateCurrency(acc, eff.Amount, CurrencyType.Gold, trans)
+            GameServer.Database.UpdateCurrency(acc, eff.Amount, CurrencyType.Gold, trans, "itemEffect")
                 .ContinueWith(t =>
                 {
                     Credits = acc.Credits;
@@ -976,7 +994,7 @@ namespace WorldServer.core.objects
 
             var acc = Client.Account;
             var trans = GameServer.Database.Conn.CreateTransaction();
-            GameServer.Database.UpdateCurrency(acc, eff.Amount, CurrencyType.Fame, trans)
+            GameServer.Database.UpdateCurrency(acc, eff.Amount, CurrencyType.Fame, trans, "itemEffect")
                 .ContinueWith(t =>
                 {
                     CurrentFame = acc.Fame;
@@ -1920,6 +1938,14 @@ namespace WorldServer.core.objects
 
         /// <summary>Whether a pet that has eaten can go back into its stone here: its food rides in
         /// the stone's slot data, which the gift chest doesn't keep, so it needs a free slot.</summary>
+        /// <summary>Whether using `item` from `slot` of `container` empties a slot the stone of the
+        /// pet it replaces can go into (GetAvailableInventorySlot's): one used up from the player's
+        /// own inventory or backpack, not the swap-out row, leaving nothing behind.</summary>
+        private bool FreesStoneSlot(IContainer container, int slot, Item item) =>
+            container == this && item.Consumable && item.SuccessorId == null &&
+            slot >= InventoryConstants.NUM_EQUIPMENT_SLOTS && slot < (HasBackpack ? InventoryConstants.SWAP_FIRST : InventoryConstants.NUM_EQUIPMENT_SLOTS + InventoryConstants.NUM_INVENTORY_SLOTS) &&
+            (slot >= Inventory.Data.Length || Shared.database.character.inventory.ItemData.DosesLeft(item, Inventory.Data[slot]) <= 1);
+
         public bool RoomForPetStone(int petType) =>
             PetXp <= 0 && PetGrown <= 0 || PetGenerator(petType) is not { } g || Inventory.GetAvailableInventorySlot(g) != -1;
 

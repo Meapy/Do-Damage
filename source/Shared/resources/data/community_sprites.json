@@ -83,6 +83,34 @@
       "sheet": "communitySprites8x8",
       "index": 5,
       "added": "2026-11-14"
+    },
+    {
+      "id": 24,
+      "kind": "item",
+      "item": "Soul Mask",
+      "name": "",
+      "slot": "",
+      "note": "AI used",
+      "author": "Alas",
+      "approvedBy": "Meapy",
+      "size": 8,
+      "sheet": "communitySprites8x8",
+      "index": 6,
+      "added": "2026-12-01"
+    },
+    {
+      "id": 26,
+      "kind": "item",
+      "item": "Soul Mask",
+      "name": "",
+      "slot": "",
+      "note": "v2",
+      "author": "Alas",
+      "approvedBy": "Meapy",
+      "size": 8,
+      "sheet": "communitySprites8x8",
+      "index": 7,
+      "added": "2026-12-01"
     }
   ]
 }

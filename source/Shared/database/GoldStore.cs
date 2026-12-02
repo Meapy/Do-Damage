@@ -357,6 +357,11 @@ namespace Shared.database
                 redis.call('PERSIST', KEYS[1])
                 redis.call('HINCRBY', account, 'totalCredits', gold)
                 local balance = redis.call('HINCRBY', account, 'credits', gold)
+                local analyticsAccount = 'admin.economy.' .. redis.call('HGET', KEYS[1], 'account') .. '.' .. ARGV[6]
+                redis.call('HINCRBY', KEYS[4], 'gold.earned.goldstore', gold)
+                redis.call('HINCRBY', analyticsAccount, 'gold.earned.goldstore', gold)
+                redis.call('EXPIRE', KEYS[4], ARGV[7])
+                redis.call('EXPIRE', analyticsAccount, ARGV[7])
                 local currency = redis.call('HGET', KEYS[1], 'currency')
                 local price = redis.call('HGET', KEYS[1], 'price')
                 redis.call('HINCRBY', KEYS[2], 'gold', gold)
@@ -367,8 +372,9 @@ namespace Shared.database
                 redis.call('LTRIM', KEYS[3], 0, tonumber(ARGV[5]) - 1)
                 return {0, balance}";
             var r = (RedisResult[])db.ScriptEvaluate(script,
-                new RedisKey[] { OrderKey(orderId), SalesKey, LogKey },
-                new RedisValue[] { captureId ?? "", payer ?? "", now.ToString("o"), orderId, LogLength });
+                new RedisKey[] { OrderKey(orderId), SalesKey, LogKey, AdminAnalytics.EconomyKey(now) },
+                new RedisValue[] { captureId ?? "", payer ?? "", now.ToString("o"), orderId, LogLength,
+                    now.ToUniversalTime().ToString("yyyyMMdd"), (int)AdminAnalytics.Retention.TotalSeconds });
             balance = (int)r[1];
             return (int)r[0] switch
             {
@@ -400,7 +406,14 @@ namespace Shared.database
                 local gold = tonumber(redis.call('HGET', KEYS[1], 'gold'))
                 local have = tonumber(redis.call('HGET', account, 'credits') or '0')
                 local take = math.min(gold, math.max(have, 0))
-                if take > 0 then redis.call('HINCRBY', account, 'credits', -take) end
+                if take > 0 then
+                    redis.call('HINCRBY', account, 'credits', -take)
+                    local analyticsAccount = 'admin.economy.' .. id .. '.' .. ARGV[6]
+                    redis.call('HINCRBY', KEYS[4], 'gold.spent.goldstorerefund', take)
+                    redis.call('HINCRBY', analyticsAccount, 'gold.spent.goldstorerefund', take)
+                    redis.call('EXPIRE', KEYS[4], ARGV[7])
+                    redis.call('EXPIRE', analyticsAccount, ARGV[7])
+                end
                 redis.call('HSET', KEYS[1], 'status', 'refunded')
                 redis.call('HSET', KEYS[1], 'takenBack', take)
                 redis.call('HINCRBY', KEYS[2], 'refunds', 1)
@@ -409,8 +422,9 @@ namespace Shared.database
                 redis.call('LTRIM', KEYS[3], 0, tonumber(ARGV[5]) - 1)
                 return {0, take, tonumber(id)}";
             var r = (RedisResult[])db.ScriptEvaluate(script,
-                new RedisKey[] { OrderKey(orderId), SalesKey, LogKey },
-                new RedisValue[] { why ?? "refunded", now.ToString("o"), orderId, captureId, LogLength });
+                new RedisKey[] { OrderKey(orderId), SalesKey, LogKey, AdminAnalytics.EconomyKey(now) },
+                new RedisValue[] { why ?? "refunded", now.ToString("o"), orderId, captureId, LogLength,
+                    now.ToUniversalTime().ToString("yyyyMMdd"), (int)AdminAnalytics.Retention.TotalSeconds });
             if ((int)r[0] != 0)
                 return null;
             taken = (int)r[1];

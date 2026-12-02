@@ -179,6 +179,7 @@ namespace WorldServer.core.objects
             dmg = RelicAbsorb(dmg);
             dmg = ShieldedDamage(dmg);
             dmg = FrontlineDamage(dmg);
+            dmg = WingsGuard(dmg, true);
             dmg = WardAbsorb(dmg);
             dmg = VowedDamage(dmg);
             Health -= dmg;

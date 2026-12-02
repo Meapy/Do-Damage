@@ -676,7 +676,7 @@ CHRONO = R("#0a4a5a", "#1a8aa8", "#4af0ff", "#d8ffff")
 BLADE = R("#5a0a0a", "#b01818", "#e83a2a", "#ffd0a0")
 RIPTIDE = R("#1a0a3a", "#4a2a8a", "#8a5ad8", "#e0c8ff")
 WOOD = R("#2a160a", "#4a2a14", "#6a4020", "#9a6a3a")
-SPIN = {"Forge Hammer": 45, "Undertow": 70, "Slag Boulder": 90, "Gear Shot": 60, "Cog": 80,
+SPIN = {"Forge Hammer": 45, "Crucible Undertow": 70, "Slag Boulder": 90, "Gear Shot": 60, "Cog": 80,
         "Stolen Moment": 140, "Sovereign Star": 60, "Halo Shard": 50, "Iron Rivet": 70}
 
 
@@ -967,8 +967,8 @@ def shots():
         "Trident Bolt": _s16(lambda cv: _trident(cv, GOLD, "#bff4ff", "#bff4ff")),
         "Riptide Trident": _s16(lambda cv: _trident(cv, RIPTIDE, "#c8a0ff", "#8a5ad8")),
         "Tide Orb": _s16(_tide_orb),
-        "Bubble": _s16(_bubble),
-        "Undertow": _s16(_undertow),
+        "Crucible Bubble": _s16(_bubble),
+        "Crucible Undertow": _s16(_undertow),
         "Wave Crest": _s16(_wave_crest),
         # Pyrrhax: the melt
         "Magma Ball": _s16(_magma_ball),

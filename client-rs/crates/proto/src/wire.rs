@@ -69,7 +69,7 @@ macro_rules! wire_number {
         }
     )*};
 }
-wire_number!(u8, i8, u16, i16, u32, i32, f32, f64);
+wire_number!(u8, i8, u16, i16, u32, i32, i64, f32, f64);
 
 impl Wire for bool {
     fn read(r: &mut Reader) -> Result<Self> {

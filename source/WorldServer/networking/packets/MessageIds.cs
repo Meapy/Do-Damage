@@ -260,6 +260,11 @@ public enum MessageId : byte
     COMMUNITY_BOOST = 175,
     GUIDE_SUBSCRIBE = 176,
     DUNGEON_GUIDE = 177,
+    // The Marketplace's deals (Rust client 2.6.12, MarketHandlers.cs), only once MARKET_LISTINGS
+    // said the server has them: offers and auction bids, buy orders, and an item's last sales
+    // (MARKET_DEAL; each answered by MARKET_RESULT, the sales by MARKET_PRICES).
+    MARKET_DEAL = 178,
+    MARKET_PRICES = 179,
     // The Crucible's climb (Rust client 2.6.4, CrucibleWorld.cs): lobby countdowns, ascents,
     // champions arriving, their phases, floors cleared and the victory, for its banners and sky.
     CRUCIBLE = 175,

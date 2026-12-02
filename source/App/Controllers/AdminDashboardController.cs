@@ -1,0 +1,366 @@
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Shared;
+using Shared.champions;
+using Shared.database;
+using Shared.database.account;
+using Shared.database.character;
+using Shared.database.leaderboard;
+using Shared.quests;
+using Shared.utils;
+using StackExchange.Redis;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Security.Cryptography;
+
+namespace App.Controllers
+{
+    [ApiController]
+    [Route("admin-dashboard")]
+    public sealed class AdminDashboardController : ControllerBase
+    {
+        private const string CookieName = "bsk_admin";
+        private static readonly TimeSpan SessionLife = TimeSpan.FromHours(8);
+        private readonly CoreService _core;
+
+        public AdminDashboardController(CoreService core) => _core = core;
+
+        [HttpPost("signin")]
+        public IActionResult SignIn([FromForm] string guid, [FromForm] string password)
+        {
+            NoStore();
+            var status = _core.Database.Verify(guid?.Trim(), password, out var account);
+            if (status != DbLoginStatus.OK)
+                return Unauthorized(new { error = status == DbLoginStatus.TooManyAttempts
+                    ? status.GetInfo()
+                    : "The account name or password was not accepted." });
+            if (account.Banned)
+                return StatusCode(StatusCodes.Status403Forbidden, new { error = "This account is banned." });
+            if (!account.IsAdmin)
+                return StatusCode(StatusCodes.Status403Forbidden, new { error = "This game account is not an admin." });
+
+            var token = Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
+            _core.Database.Conn.StringSet(SessionKey(token), account.AccountId, SessionLife);
+            Response.Cookies.Append(CookieName, token, CookieOptions(SessionLife));
+            return Ok(new { name = account.Name, accountId = account.AccountId });
+        }
+
+        [HttpGet("session")]
+        public IActionResult Session()
+        {
+            NoStore();
+            var account = CurrentAdmin();
+            return account == null
+                ? Unauthorized(new { error = "Sign in with an admin game account." })
+                : Ok(new { name = account.Name, accountId = account.AccountId });
+        }
+
+        [HttpPost("signout")]
+        public IActionResult Logout()
+        {
+            NoStore();
+            var token = Request.Cookies[CookieName];
+            if (ValidToken(token))
+                _core.Database.Conn.KeyDelete(SessionKey(token));
+            Response.Cookies.Delete(CookieName, CookieOptions(TimeSpan.Zero));
+            return Ok(new { ok = true });
+        }
+
+        [HttpGet("overview")]
+        public IActionResult Overview([FromQuery] int days = 7)
+        {
+            NoStore();
+            if (CurrentAdmin() == null)
+                return Unauthorized(new { error = "Admin sign-in required." });
+
+            days = days == 30 || days == 90 ? days : 7;
+            var db = _core.Database.Conn;
+            var now = DateTime.UtcNow;
+            var (counts, monsters) = DbWeeklyStats.Read(db, 8, now);
+            var status = _core.Status.Report();
+            var servers = _core.GetServerList()
+                .Where(server => !server.AdminOnly)
+                .Select(server => new
+                {
+                    name = server.Name,
+                    players = UsagePart(server.UsageText, 0),
+                    capacity = UsagePart(server.UsageText, 1)
+                }).ToArray();
+
+            var week = QuestPeriods.WeekKey(now);
+            var dungeonBoard = db.SortedSetRangeByRankWithScores(
+                DbChampions.WeekKey(week, ChampionTab.WeeklyDungeons), 0, 7, StackExchange.Redis.Order.Descending)
+                .Select(entry =>
+                {
+                    var id = (int)entry.Element;
+                    return new
+                    {
+                        name = _core.Database.ResolveIgn(id) ?? $"Account {id}",
+                        clears = (long)entry.Score
+                    };
+                }).ToArray();
+
+            var species = monsters.Select(entry =>
+            {
+                var name = _core.Resources.GameData.ObjectDescs.TryGetValue(entry.Type, out var desc)
+                    ? desc.IdName
+                    : entry.Type.ToString(CultureInfo.InvariantCulture);
+                return new { name, kills = entry.Kills };
+            }).ToArray();
+
+            return Ok(new
+            {
+                generatedAt = now,
+                accountCount = Math.Max(0, _core.Database.TotalAccounts),
+                onlinePlayers = servers.Sum(server => server.players),
+                servers,
+                status,
+                weekly = new
+                {
+                    start = DbWeeklyStats.WeekStart(now),
+                    reset = QuestPeriods.NextReset(QuestPeriod.Weekly, now),
+                    counts,
+                    days = DbWeeklyStats.ReadDays(db, now).Select(day => new
+                    {
+                        date = day.Date,
+                        activePlayers = day.Counts[DbWeeklyStats.ActivePlayers],
+                        dungeons = day.Counts[DbWeeklyStats.Dungeons],
+                        kills = day.Counts[DbWeeklyStats.Kills]
+                    }),
+                    topMonsters = species,
+                    dungeonLeaders = dungeonBoard
+                },
+                economy = EconomyPeriod(db, days, 0, now),
+                popularDungeons = DungeonPeriod(db, days, 0, now),
+                gold = GoldSummary(db),
+                historyDays = days
+            });
+        }
+
+        [HttpGet("player")]
+        public IActionResult Player([FromQuery] string name)
+        {
+            NoStore();
+            if (CurrentAdmin() == null)
+                return Unauthorized(new { error = "Admin sign-in required." });
+            if (string.IsNullOrWhiteSpace(name) || name.Trim().Length > 32)
+                return BadRequest(new { error = "Enter a player name." });
+
+            var accountId = _core.Database.Conn.HashGet("names", name.Trim().ToUpperInvariant());
+            if (!int.TryParse(accountId, out var id))
+                return NotFound(new { error = "No account has that in-game name." });
+            var account = _core.Database.GetAccount(id);
+            if (account == null)
+                return NotFound(new { error = "That account no longer exists." });
+
+            var alive = _core.Database.GetAliveCharacters(account).Select(charId => Character(account, charId)).Where(c => c != null).ToArray();
+            var dead = _core.Database.GetDeadCharacters(account).Count();
+            var now = DateTime.UtcNow;
+            var db = _core.Database.Conn;
+            var purchases = GoldStore.History(db, id).Select(order => new
+            {
+                at = (order.Credited ?? order.Created),
+                order.Gold,
+                order.Price,
+                order.Currency,
+                order.Status,
+                order.TakenBack
+            }).ToArray();
+
+            return Ok(new
+            {
+                account = new
+                {
+                    id = account.AccountId,
+                    name = account.Name,
+                    rank = account.Rank,
+                    admin = account.IsAdmin,
+                    guest = account.Guest,
+                    guildId = account.GuildId,
+                    registrationCountry = account.RegistrationCountry,
+                    lastSignInCountry = account.LastSignInCountry,
+                    created = account.RegTime,
+                    lastSeen = account.LastSeen > 0
+                        ? DateTimeOffset.FromUnixTimeSeconds(account.LastSeen).UtcDateTime
+                        : (DateTime?)null,
+                    online = db.KeyExists($"lock:{id}"),
+                    fame = account.Fame,
+                    lifetimeFameEarned = account.TotalFame,
+                    gold = account.Credits,
+                    lifetimeGoldEarned = account.TotalCredits,
+                    livingCharacters = alive.Length,
+                    deadCharacters = dead
+                },
+                characters = alive,
+                economy = EconomyPeriod(db, 30, id, now),
+                popularDungeons = DungeonPeriod(db, 30, id, now),
+                goldPurchases = purchases
+            });
+        }
+
+        private object Character(DbAccount account, int charId)
+        {
+            var character = _core.Database.LoadCharacter(account.AccountId, charId);
+            if (character == null || character.IsNull || character.Dead)
+                return null;
+            var className = _core.Resources.GameData.ObjectDescs.TryGetValue(character.ObjectType, out var desc)
+                ? desc.IdName
+                : character.ObjectType.ToString(CultureInfo.InvariantCulture);
+            return new
+            {
+                character.CharId,
+                @class = className,
+                character.Level,
+                fame = character.Fame,
+                created = character.CreateTime,
+                lastSeen = character.LastSeen
+            };
+        }
+
+        private DbAccount CurrentAdmin()
+        {
+            var token = Request.Cookies[CookieName];
+            if (!ValidToken(token))
+                return null;
+            var db = _core.Database.Conn;
+            var value = db.StringGet(SessionKey(token));
+            if (!int.TryParse(value, out var id))
+                return null;
+
+            var account = _core.Database.GetAccount(id);
+            if (account == null || account.Banned || !account.IsAdmin)
+            {
+                db.KeyDelete(SessionKey(token));
+                return null;
+            }
+            db.KeyExpire(SessionKey(token), SessionLife);
+            return account;
+        }
+
+        private static string SessionKey(string token) => "admin.dashboard.session." + token;
+
+        private static bool ValidToken(string token) =>
+            token != null && token.Length == 64 && token.All(Uri.IsHexDigit);
+
+        private CookieOptions CookieOptions(TimeSpan life) => new CookieOptions
+        {
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.Strict,
+            Path = "/api/admin-dashboard",
+            MaxAge = life
+        };
+
+        private void NoStore() => Response.Headers["Cache-Control"] = "no-store";
+
+        private static int UsagePart(string usage, int index)
+        {
+            var parts = (usage ?? "").Split('/');
+            return parts.Length == 2 && int.TryParse(parts[index], out var value) ? value : 0;
+        }
+
+        private object EconomyPeriod(StackExchange.Redis.IDatabase db, int days, int accountId, DateTime now)
+        {
+            var dayRows = new List<object>();
+            var sources = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+            long fameEarned = 0, fameSpent = 0, goldEarned = 0, goldSpent = 0;
+            for (var offset = days - 1; offset >= 0; offset--)
+            {
+                var date = now.Date.AddDays(-offset);
+                var fields = AdminAnalytics.ReadEconomy(db, date, accountId);
+                long dayFameEarned = 0, dayFameSpent = 0, dayGoldEarned = 0, dayGoldSpent = 0;
+                foreach (var field in fields)
+                {
+                    var parts = field.Key.Split('.');
+                    if (parts.Length != 3)
+                        continue;
+                    sources[field.Key] = sources.TryGetValue(field.Key, out var total) ? total + field.Value : field.Value;
+                    if (parts[0] == "fame" && parts[1] == "earned") dayFameEarned += field.Value;
+                    else if (parts[0] == "fame" && parts[1] == "spent") dayFameSpent += field.Value;
+                    else if (parts[0] == "gold" && parts[1] == "earned") dayGoldEarned += field.Value;
+                    else if (parts[0] == "gold" && parts[1] == "spent") dayGoldSpent += field.Value;
+                }
+                fameEarned += dayFameEarned;
+                fameSpent += dayFameSpent;
+                goldEarned += dayGoldEarned;
+                goldSpent += dayGoldSpent;
+                dayRows.Add(new { date = date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), fameEarned = dayFameEarned, fameSpent = dayFameSpent, goldEarned = dayGoldEarned, goldSpent = dayGoldSpent });
+            }
+
+            var itemSpending = AdminAnalytics.ReadGoldItemSpending(db, now.Date.AddDays(-days + 1), now.Date, accountId)
+                .Take(50)
+                .Select(entry => new
+                {
+                    kind = entry.Kind == "skin" ? "Skin" : "Item",
+                    name = GoldItemName(entry.Kind, entry.Type),
+                    typeId = "0x" + entry.Type.ToString("X4", CultureInfo.InvariantCulture),
+                    purchases = entry.Purchases,
+                    goldSpent = entry.GoldSpent
+                }).ToArray();
+
+            return new
+            {
+                days = dayRows,
+                totals = new { fameEarned, fameSpent, goldEarned, goldSpent },
+                sources = sources.OrderByDescending(entry => entry.Value).Select(entry => new { source = entry.Key, amount = entry.Value }).ToArray(),
+                itemSpending
+            };
+        }
+
+        private string GoldItemName(string kind, ushort type)
+        {
+            var gameData = _core.Resources.GameData;
+            if (kind == "skin")
+            {
+                if (gameData.Skins.TryGetValue(type, out var skin))
+                {
+                    if (!string.IsNullOrWhiteSpace(skin.ObjectId))
+                        return skin.ObjectId;
+                }
+                return "Skin 0x" + type.ToString("X4", CultureInfo.InvariantCulture);
+            }
+
+            if (gameData.Items.TryGetValue(type, out var item))
+                return item.DisplayName;
+            return "Item 0x" + type.ToString("X4", CultureInfo.InvariantCulture);
+        }
+
+        private static object DungeonPeriod(StackExchange.Redis.IDatabase db, int days, int accountId, DateTime now)
+        {
+            var totals = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+            for (var offset = days - 1; offset >= 0; offset--)
+                foreach (var (name, clears) in AdminAnalytics.ReadDungeons(db, now.Date.AddDays(-offset), accountId, 100))
+                    totals[name] = totals.TryGetValue(name, out var total) ? total + clears : clears;
+            return totals.OrderByDescending(entry => entry.Value).Take(12)
+                .Select(entry => new { name = entry.Key, clears = entry.Value }).ToArray();
+        }
+
+        private object GoldSummary(StackExchange.Redis.IDatabase db)
+        {
+            var sales = db.HashGetAll(GoldStore.SalesKey).ToDictionary(entry => entry.Name.ToString(), entry =>
+                long.TryParse(entry.Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) ? value : 0L);
+            var recent = GoldStore.Log(db, 12).Select(entry =>
+            {
+                var id = ReadLong(entry, "account");
+                return new
+                {
+                    at = ReadText(entry, "at"),
+                    kind = ReadText(entry, "kind"),
+                    player = id > 0 ? _core.Database.ResolveIgn((int)id) ?? $"Account {id}" : "—",
+                    gold = ReadLong(entry, "gold"),
+                    price = ReadText(entry, "price"),
+                    currency = ReadText(entry, "currency")
+                };
+            }).ToArray();
+            return new { sales, recent };
+        }
+
+        private static string ReadText(Dictionary<string, object> values, string key) =>
+            values.TryGetValue(key, out var value) ? Convert.ToString(value, CultureInfo.InvariantCulture) : "";
+
+        private static long ReadLong(Dictionary<string, object> values, string key) =>
+            long.TryParse(ReadText(values, key), NumberStyles.Integer, CultureInfo.InvariantCulture, out var result) ? result : 0;
+    }
+}

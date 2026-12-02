@@ -12,6 +12,45 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## 2.7.0 (2026-12-02)
+
+### Crucible
+- **Crucible projectiles no longer share names with existing gear and shots:** its bubbles and Undertow now have distinct IDs.
+
+### Classes
+- **The Vaelith, a new class for everyone:** a winged sword-bearer whose wings are her ability, the **Wings of Judgement**. Fold them round you and stand your ground, taking far less from every hit; every blow they take becomes another lance, and when they fly open they strike everything round you and loose the lances where you aimed (cast again to open them at once). Nine wings from the Fledgling Wings to the Wings of the Apex drop in the realm. She's redrawn, and the Armoire sells her four skins at 200 gold (the Dawn Herald, Ravenwing, the Storm Valkyrie and the Hollow Seraph) and the 16 by 16 Apex Sovereign at 800, each its own figure, with dyes working on all of them.
+- **Ascendant halos shield more, over a shorter reach:** their forcefields now reduce 50% more damage (rounded to whole percentages), but their range is 0.5 tiles shorter. The Halo of the Archangel now reduces damage by 15% (was 10%); the Ghost Bride's halo reduces it by 18% (was 12%).
+- **The Monk and its skins redrawn:** the Monk itself (a shaven head with a topknot, a saffron robe and a crimson sash), the Iron Lotus, Stormfist Disciple, Ember Fist and Jade Wanderer now stand like the other classes, with clear faces, shoulders and fists. The two 800-gold skins have proper faces too: the Celestial Grandmaster is a small old master in a violet robe of stars, and the Thousand-Palm Avatar is bare-chested and four-armed under a crimson shawl.
+- **The Druid's and Mechanic's skins redrawn:** the Druid itself, the Deepwater Oracle, Autumn Warden, Moonbloom Druid and Mosshide Hermit, and the Mechanic's Steamwright, Scrapper, Arcwright and Clockwork Mechanic now stand like the other classes, with clear faces, shoulders and their weapons held at their side.
+
+### Items
+- **The Unforgotten Scepter, a white bag from the Elder Forgotten King:** a scepter for the King whose every decree calls **Tom and Jerry**, the two great statues that stood before the Forgotten King's throne, to fight at your side. They stay as long as you keep decreeing and go for the Condemned first: Tom marches on them with rings of stone and bursts of fire and leaps onto every seal you bring down, smashing the ground and breaking armor, while little Jerry circles you, firing at them.
+- New sprites drawn by players in the Sprite Editor: Soul Mask (by Alas).
+
+### Marketplace
+- **See how much tax the Marketplace has removed:** the Browse tab shows the total fame and gold taken in sales tax since tracking began.
+- **Offers, auctions and buy orders:** offer less than the asking price and let the seller accept or turn it down (sellers can choose not to take offers), put an item up for auction where the highest bid wins when it ends (with an optional buy-now price), or post a buy order on the new Wanted tab for what you want and let sellers come to you. Offers and bids are held until answered and come back if they don't win.
+- **Know what to charge:** the Sell tab's price check shows what an item last sold for, which listings didn't sell, its average price and the cheapest on sale now, with one click to use the average or undercut. Browse shows each item's average too, and #marketplace on Discord announces auctions, buy orders and auction wins.
+
+### Game
+- **Admins can open the staff dashboard from the client:** only admin accounts see the button, and the dashboard still asks them to sign in.
+- **The Herald tracks a livelier week:** see unique players, characters created and reaching level 20, fame earned and spent, pet growth and feeding, the most-cleared dungeons and the most-hunted monsters.
+- **Staff can have custom titles:** chat names can show a title in brackets, and admin ranks always show the green staff star.
+- **Guild ranks at a glance:** a player's card shows the guild-rank icon beside their guild name.
+- **Time spent in the Nexus no longer counts as time played.**
+- **Hall of Champions names in new colours:** the Achievements board's top 10 now show their name in chat in fuchsia (#1), amethyst (#2-3) or rose (#4-10) instead of gold, silver and bronze, which looked just like the Adventurer, Veteran and Champion ranks' colours. The Adventurer, Legend and Mythic rank colours moved too (a deeper bronze, a royal blue and a flame red), so no two name colours in chat look alike any more.
+- **Ability, ring and passive cooldowns show over their item:** a live countdown and progress ring show when each equipped item's effect is ready again.
+- **Adjusted Dungeon keys fame cost:** every key sold for fame in the Bazaar and `/shop keys` now costs weere adjusted. The Hash and Doomed Cellar incantations keep their prices.
+
+### Dungeons
+- **Oryx 1 is armoured, never invulnerable:** in his Chamber his shields and the warnings before his attacks now only double his defense, as Oryx 4's do, so you can always hurt him once the fight begins.
+- **The Black Between opens more often:** the Mysterious One's Rift now opens half the time when Oryx the Ascended God falls in his Elysium (was a quarter).
+- **The Frozen Court's floors, slower and easier to see:** the moving floors that hurt (Avalanche, Aurora Veil, Frost Fissures, Blizzard, Calving Glacier, Wolf Moon, Permafrost and the Shattered Lake's drifting floe) move about 30% slower. The Avalanche is now violet, the Blizzard deep blue and the Permafrost dark teal, so they no longer fade into the pale marble.
+- **The Frozen Court's bosses, now larger:** Kaldrun's crown and shield, Ysolde's aurora ribbons, and Hrimgar's twin axes are more imposing at 30% larger; the keepers and tomb creatures are bigger too, and dungeon enemy shots are 30% larger.
+
+### Pets
+- **A pet used from a vault chest keeps its level:** using a pet's generator straight from a vault chest or a bag brought the pet out at level 1, leaving its food behind. It now comes out at the level it was, as it does from your inventory. And a new pet no longer sends your fed one to the Gift Chest at level 1 when your inventory is full: make room for its generator first.
+
 ## 2.6.11 (2026-11-28)
 
 ### Realm

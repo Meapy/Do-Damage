@@ -345,18 +345,38 @@ def _md(text):
     return re.sub(r"([\\*_~`|>#\[\]()-])", r"\\\1", str(text))
 
 
-def market_line(l):
-    # priced in gold ("currency": "gold") or fame (none)
-    unit = "gold" if l.get("currency") == "gold" else "fame"
-    if l.get("kind") == "sold":
-        return "**%s** bought **%s** from **%s** for **%s** %s" % (
-            _md(l.get("buyer", "?")), _md(l.get("item", "an item")), _md(l.get("seller", "?")),
-            "{:,}".format(int(l.get("price") or 0)), unit)
+def _lasts(l):
     hours = int(l.get("hours") or 0)
     days = hours // 24
-    lasts = ("1 day" if days == 1 else "%d days" % days) if hours >= 24 and hours % 24 == 0 else "%d h" % hours
+    return ("1 day" if days == 1 else "%d days" % days) if hours >= 24 and hours % 24 == 0 else "%d h" % hours
+
+
+def market_line(l):
+    """One feed entry as #marketplace reads it: a listing, an auction, a buy order ("wanted"), a
+    sale ("sold") or an auction won ("won")."""
+    # priced in gold ("currency": "gold") or fame (none)
+    unit = "gold" if l.get("currency") == "gold" else "fame"
+    kind = l.get("kind")
+    price = "{:,}".format(int(l.get("price") or 0))
+    item = _md(l.get("item", "an item"))
+    if kind == "sold":
+        return "**%s** bought **%s** from **%s** for **%s** %s" % (
+            _md(l.get("buyer", "?")), item, _md(l.get("seller", "?")), price, unit)
+    if kind == "won":
+        return "**%s** won **%s** at auction from **%s** for **%s** %s" % (
+            _md(l.get("buyer", "?")), item, _md(l.get("seller", "?")), price, unit)
+    if kind == "auction":
+        buyout = int(l.get("buyout") or 0)
+        now = " or **%s** %s to buy it now" % ("{:,}".format(buyout), unit) if buyout > 0 else ""
+        return "**%s** put **%s** up for auction from **%s** %s%s (ends in %s)" % (
+            _md(l.get("seller", "?")), item, price, unit, now, _lasts(l))
+    if kind == "wanted":
+        qty = int(l.get("qty") or 1)
+        what = item if qty == 1 else "%d × %s" % (qty, item)
+        return "**%s** wants to buy **%s** for **%s** %s%s (for %s)" % (
+            _md(l.get("buyer", "?")), what, price, unit, " each" if qty > 1 else "", _lasts(l))
     return "**%s** listed **%s** for **%s** %s (for %s)" % (
-        _md(l.get("seller", "?")), _md(l.get("item", "an item")), "{:,}".format(int(l.get("price") or 0)), unit, lasts)
+        _md(l.get("seller", "?")), item, price, unit, _lasts(l))
 
 
 def market_messages(listings, site=SITE):

@@ -1,6 +1,6 @@
 """Draws the King: his own 8 by 8 sprite, his skins sold at the Armoire (four 8 by 8 at 200 gold,
 one 16 by 16 at 800), each with the dye mask that lets cloth and dyes colour it, and his scepters'
-icons (the Royal Decree, tier 0 to 8).
+icons (the Royal Decree, tier 0 to 8, then the Unforgotten Scepter).
 
     python tools/draw_king.py [--preview <png>]
 
@@ -498,6 +498,60 @@ def icon(tier):
     return img
 
 
+# The Unforgotten Scepter (the Elder Forgotten King's white bag, the last cell): the Forgotten
+# King's own, black iron under a three-pointed crown, its gem an ember in his red (the server's
+# Player.GuardColor), cracks of it glowing down the rod and a red haze round the head.
+UNFORGOTTEN_RED = 0xE04040
+IRON = ((206, 196, 214), (124, 110, 134), (62, 50, 72))
+CROWN_HEAD = [
+    ".l.l.l.",
+    ".mlmmd.",
+    ".mmmmd.",
+    "lmHGGmd",
+    "lmGGGmd",
+    ".mmmmd.",
+    "..mmd..",
+    "...d...",
+]
+
+
+def unforgotten_icon():
+    img = Image.new("RGBA", (ICON, ICON), (0, 0, 0, 0))
+    gem = monk.hexc(UNFORGOTTEN_RED)
+    ember = (255, 150, 90)
+    gem_light = monk.mixc(gem, (255, 230, 200), 0.6)
+    lit, base, shadow = IRON
+    for y in range(ICON):
+        for x in range(ICON):
+            d = math.hypot(x - 11, y - 4)
+            if d < 5.5:
+                img.putpixel((x, y), gem + (int(120 * (1 - d / 5.5)),))
+    for i in range(7):
+        x, y = 10 - i, 8 + i
+        img.putpixel((x, y), lit + (255,))
+        img.putpixel((x + 1, y), shadow + (255,))
+    # cracks of ember down the rod, and the grip wound in red
+    for i in (1, 3):
+        img.putpixel((10 - i, 8 + i), ember + (255,))
+    for i in (4, 5):
+        img.putpixel((10 - i, 8 + i), monk.mixc(gem, (20, 0, 0), 0.5) + (255,))
+    for x, y, c in ((2, 15, base), (3, 15, shadow), (3, 14, ember)):
+        img.putpixel((x, y), c + (255,))
+    hx, hy = HEAD_AT
+    shades = {"l": lit, "m": base, "d": shadow, "G": gem, "H": gem_light}
+    for y, row in enumerate(CROWN_HEAD):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                img.putpixel((hx + x, hy + y), shades[ch] + (255,))
+    # the crown's points tipped with embers
+    for x in (9, 11, 13):
+        img.putpixel((x, 0), ember + (255,))
+    # sparks rising off it
+    for x, y in ((5, 2), (15, 8)):
+        img.putpixel((x, y), ember + (230,))
+    return img
+
+
 # --- the sheets ----------------------------------------------------------------------------------
 
 # name, gold, sheet, index, size, look
@@ -528,9 +582,10 @@ def main():
     big, big_mask = big_sheet(), big_sheet(mask=True)
     big.save(OUT_16)
     big_mask.save(OUT_16_MASK)
-    icons = Image.new("RGBA", (ICON * 9, ICON), (0, 0, 0, 0))
+    icons = Image.new("RGBA", (ICON * 10, ICON), (0, 0, 0, 0))
     for t in range(9):
         icons.paste(icon(t), (t * ICON, 0))
+    icons.paste(unforgotten_icon(), (9 * ICON, 0))
     icons.save(OUT_ICONS)
     root = ET.Element("Objects")
     for i, (name, gold, sheet, index, size, look) in enumerate(SKINS):
@@ -553,7 +608,7 @@ def main():
     for path in OUT_XML:
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
-    print(f"King, {len(SKINS)} skins and 9 scepters")
+    print(f"King, {len(SKINS)} skins and 10 scepters")
     if "--preview" in sys.argv:
         path = sys.argv[sys.argv.index("--preview") + 1]
         root_, ext = os.path.splitext(path)

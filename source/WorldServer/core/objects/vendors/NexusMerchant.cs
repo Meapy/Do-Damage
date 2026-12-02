@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Shared;
+using Shared.database;
 using Shared.resources;
 using WorldServer.core.net.stats;
 using WorldServer.core.objects.inventory;
@@ -265,8 +267,10 @@ namespace WorldServer.core.objects.vendors
         {
             var db = GameServer.Database;
             var trans = db.Conn.CreateTransaction();
-            var t1 = db.UpdateCurrency(player.Client.Account, -Price, (CurrencyType)Currency, trans);
+            var t1 = db.UpdateCurrency(player.Client.Account, -Price, (CurrencyType)Currency, trans, "shop");
             var invTrans = TransactionItem(player, item);
+            if ((CurrencyType)Currency == CurrencyType.Gold)
+                AdminAnalytics.RecordGoldItemSpend(trans, player.Client.Account.AccountId, (ushort)Type, Price);
             var t2 = trans.ExecuteAsync();
 
             await Task.WhenAll(t1, t2);

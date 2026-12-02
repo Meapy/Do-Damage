@@ -242,11 +242,28 @@ messages! {
             slot_price: Option<i32>,
             // when we said we know listings in gold (MarketBrowse): the tax on a sale for gold,
             // then each listing's and each history line's currency (0 gold, 1 fame), in order;
-            // an older server sends none, and has only fame
+            // cumulative fame and gold taxes follow; an older server sends none
             gold_tax: Option<u8>,
             listing_currencies: Option<List16<u8>>,
             history_currencies: Option<List16<u8>>,
+            fame_tax_removed: Option<i64>,
+            gold_tax_removed: Option<i64>,
+            // when we said we know the deals (2.6.12): how many offers and buy orders we may have
+            // out, the most one order may want and how much a bid must beat the top one by (%);
+            // with the listings (none when unchanged) each one's auction, the buy orders and the
+            // items' average prices; then our offers and the offers on our listings, every time
+            max_offers: Option<u8>,
+            max_orders: Option<u8>,
+            max_order_qty: Option<u8>,
+            bid_step: Option<u8>,
+            auctions: Option<List16<MarketAuction>>,
+            orders: Option<List16<MarketOrder>>,
+            prices: Option<List16<MarketPrice>>,
+            my_offers: Option<List16<MarketMyOffer>>,
+            offers_to_me: Option<List16<MarketOfferIn>>,
         },
+        // An item's last sales, newest first (after MarketDeal 8).
+        179 => MarketPrices { item_type: u16, sales: List16<MarketSale> },
         // How a Marketplace action went: what to tell the player, our fame now and (a newer
         // server) our gold.
         125 => MarketResult { ok: bool, message: String, fame: i32, gold: Option<i32> },
@@ -446,16 +463,27 @@ messages! {
         119 => ArenaVote { action: u8 },
         // The Marketplace window: the listings if they changed since this version (-1: we have
         // none), and our box and history. An older server doesn't know it, and never answers.
-        // `gold` 1: we know listings in gold (without it the server leaves them out).
-        121 => MarketBrowse { version: i32, gold: Option<u8> },
+        // `gold` 1: we know listings in gold; `tax_totals` 1: we know cumulative tax totals.
+        // `deals` 1 (2.6.12): we know offers, auctions, buy orders and prices.
+        121 => MarketBrowse { version: i32, gold: Option<u8>, tax_totals: Option<u8>, deals: Option<u8> },
         // List an item for this many fame for this many hours: an inventory slot, or (from_vault)
         // a vault chest's slot.
         // `currency`: 0 gold, 1 fame (fame without it).
-        123 => MarketSell { from_vault: bool, chest: i32, slot: u8, price: i32, hours: i32, currency: Option<u8> },
+        // `auction` 1 (2.6.12, only once MarketListings said the server has deals): an auction
+        // from `price`, with `buyout` to buy it now (0: none); `offers` 1: a fixed price takes
+        // offers, 0 not.
+        123 => MarketSell { from_vault: bool, chest: i32, slot: u8, price: i32, hours: i32, currency: Option<u8>, auction: Option<u8>, buyout: Option<i32>, offers: Option<u8> },
         // 1 buys listing `id` at the price we saw, 2 takes our listing `id` back, 3 collects box
         // item `id` (0: all that fit), 4 buys another listing slot at the price we saw (id 0; an
         // older server answers that it doesn't know it).
         124 => MarketAct { action: u8, id: i32, price: i32 },
+        // The deals (2.6.12; only once MarketListings brought `max_offers`, an older server not
+        // knowing it): 1 offer or bid `amount` on listing `id`, 2 take our offer `id` back, 3
+        // accept offer `id` (at the `amount` we saw), 4 turn it down, 5 post a buy order for item
+        // type `id`, `qty` at `amount` each for `hours` in `currency` (0 gold, 1 fame), 6 sell
+        // inventory `slot`'s item to order `id` (at the `amount` we saw), 7 cancel our order
+        // `id`, 8 ask for item type `id`'s last sales (MarketPrices).
+        178 => MarketDeal { action: u8, id: i32, amount: i32, slot: u8, qty: i16, hours: i32, currency: u8 },
         // A visit request: 1 lets them in, 0 doesn't; 255 (id unused), once in each world, says
         // we can show VisitRequests. An older server doesn't know it (one unknown message per
         // world).

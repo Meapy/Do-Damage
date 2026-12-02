@@ -280,7 +280,7 @@
 		</RandomTexture>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>90</MaxDamage>
-		<Color>0xF0F6FF</Color>
+		<Color>0x4A38A8</Color>
 	</Ground>
 	<Ground type="0xCA0C" id="Aurora Light">
 		<RandomTexture>
@@ -320,7 +320,7 @@
 		<MaxDamage>80</MaxDamage>
 		<Speed>0.7</Speed>
 		<Animate dx=".25">Flow</Animate>
-		<Color>0xDCECF8</Color>
+		<Color>0x1C52C0</Color>
 	</Ground>
 	<Ground type="0xCA0E" id="Frost Fissure">
 		<RandomTexture>
@@ -394,7 +394,7 @@
 		</RandomTexture>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>90</MaxDamage>
-		<Color>0xA8DCF6</Color>
+		<Color>0x0A7488</Color>
 	</Ground>
 	<Ground type="0xCA12" id="Ice Floe">
 		<RandomTexture>

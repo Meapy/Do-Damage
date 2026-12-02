@@ -63,7 +63,7 @@ namespace Tests
                 .Select(o => o.Attribute("id").Value)
                 .OrderBy(i => i)
                 .ToArray();
-            Assert.Equal(new[] { "Knight", "Paladin", "Pirate (Doomed)", "Warrior" }, players);
+            Assert.Equal(new[] { "Knight", "Paladin", "Pirate (Doomed)", "Vaelith", "Warrior" }, players);
         }
     }
 }

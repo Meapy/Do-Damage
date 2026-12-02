@@ -16,6 +16,12 @@ namespace WorldServer.core.miscfile
 
         public ChatManager(GameServer gameServer) => GameServer = gameServer;
 
+        private static string NameTag(string title)
+        {
+            title = title?.Trim();
+            return string.IsNullOrEmpty(title) ? "" : $"[{title}] ";
+        }
+
         public void ServerAnnounce(string text)
         {
             if (string.IsNullOrWhiteSpace(text))
@@ -211,7 +217,7 @@ namespace WorldServer.core.miscfile
                 return;
             }
 
-            var nameTag = "";
+            var nameTag = NameTag(player.Client.Account.Title);
             // Definiujemy domyślne kolory
             var nameColor = player.ColorNameChat != 0 ? player.ColorNameChat : 0x123456;
             var textColor = player.ColorChat != 0 ? player.ColorChat : 0xFFFFFF;
@@ -219,14 +225,14 @@ namespace WorldServer.core.miscfile
             // Specjalne kolory dla Admina
             if (player.Client.Account.Admin)
             {
-                nameTag = ""; // Tag pozostaje pusty zgodnie z Twoją poprzednią zmianą
                 nameColor = 0xF52476; // różowy
                 textColor = 0xDF63FD; // różowy
             }
             // Opcjonalnie: Specjalne kolory dla Moderatora
             else if (player.Client.Account.Rank == (int)RankingType.Moderator)
             {
-                nameTag = "[!] ";
+                if (string.IsNullOrEmpty(NameTag(player.Client.Account.Title)))
+                    nameTag = "[!] ";
                 nameColor = 0x00FF00; // Zielony nick
                 textColor = 0xFFFFFF; // Biały tekst
             }
@@ -379,6 +385,9 @@ namespace WorldServer.core.miscfile
                 case ChatType.Tell:
                     {
                         var from = GameServer.Database.ResolveIgn(e.Content.From);
+                        var fromAccount = GameServer.Database.GetAccount(e.Content.From);
+                        if (fromAccount != null)
+                            from = NameTag(fromAccount.Title) + from;
                         var to = GameServer.Database.ResolveIgn(e.Content.To);
                         var dummies = GameServer.ConnectionManager.Clients
                             .Keys.Where(_ => _.Player != null && _.Account != null
@@ -411,6 +420,9 @@ namespace WorldServer.core.miscfile
                 case ChatType.HelpCall:
                     {
                         var from = GameServer.Database.ResolveIgn(e.Content.From);
+                        var fromAccount = GameServer.Database.GetAccount(e.Content.From);
+                        if (fromAccount != null)
+                            from = NameTag(fromAccount.Title) + from;
                         var clients = GameServer.ConnectionManager.Clients.Keys
                             .Where(client => client.Player != null
                                 && client.Account != null
@@ -423,6 +435,9 @@ namespace WorldServer.core.miscfile
                 case ChatType.All:
                     {
                         var from = GameServer.Database.ResolveIgn(e.Content.From);
+                        var fromAccount = GameServer.Database.GetAccount(e.Content.From);
+                        if (fromAccount != null)
+                            from = NameTag(fromAccount.Title) + from;
                         var clients = GameServer.ConnectionManager.Clients.Keys
                             .Where(client => client.Player != null
                                 && client.Account != null
@@ -446,6 +461,9 @@ namespace WorldServer.core.miscfile
                 case ChatType.Guild:
                     {
                         var from = GameServer.Database.ResolveIgn(e.Content.From);
+                        var fromAccount = GameServer.Database.GetAccount(e.Content.From);
+                        if (fromAccount != null)
+                            from = NameTag(fromAccount.Title) + from;
                         var dummies = GameServer.ConnectionManager.Clients
                             .Keys.Where(_ => _.Player != null && _.Account != null
                                 && !_.Account.IgnoreList.Contains(e.Content.From)
@@ -466,6 +484,9 @@ namespace WorldServer.core.miscfile
                 case ChatType.Party:
                     {
                         var from = GameServer.Database.ResolveIgn(e.Content.From);
+                        var fromAccount = GameServer.Database.GetAccount(e.Content.From);
+                        if (fromAccount != null)
+                            from = NameTag(fromAccount.Title) + from;
                         var dummies = GameServer.ConnectionManager.Clients
                             .Keys.Where(_ => _.Player != null && _.Account != null
                                 && !_.Account.IgnoreList.Contains(e.Content.From)

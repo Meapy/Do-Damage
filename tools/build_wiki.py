@@ -938,7 +938,7 @@ class Gen:
                 special.append(self.sealed[wid][2])
             # the Black Between opens from a behaviour (OpenTheBetween), not from a dropped portal
             if wid == "The Black Between":
-                special.append("Opens in Oryx's Elysium a quarter of the time when Oryx the Ascended God falls (every "
+                special.append("Opens in Oryx's Elysium half the time when Oryx the Ascended God falls (every "
                                "time during an event): the Mysterious One steps out of his Rift, and it stays open "
                                "behind him.")
             if wid == "Oryx's Castle":

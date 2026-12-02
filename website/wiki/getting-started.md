@@ -223,6 +223,7 @@ The world fills the window, with one bar down the right:
 - **Your character card:** your name, class and level, with three tabs: your stats, your records
   (kills, god and Oryx kills, quests, dungeons, accuracy, potions drunk and time played), and your
   pet (its size and level, the food to its next level, and the damage and healing it does now).
+  Time spent in the Nexus doesn't count toward your Played record.
   Out of combat you walk faster: **+20 Speed** (shown in green beside it) whenever no enemy has
   hit you and you haven't hit one for 10 seconds. It goes the moment either happens.
 - **At the foot:** the Nexus button, your equipment, your inventory (two small buttons switch to
@@ -236,6 +237,8 @@ The world fills the window, with one bar down the right:
   last 3 bosses: click one to see everyone who hit it.
 
 Hover over any item to see what it does; the numbers that beat what you're wearing show in green.
+While an equipped ability or gear effect is cooling down, its item shows a live timer and progress
+ring.
 Hold **Left Shift** to see what's in the loot bags around you, over each bag.
 Hover over a nearby player for their rank and gear. Right-click one in the Nearby players list (or
 on the minimap) to keep their card open, then hover the items they wear for each one's tooltip;
@@ -317,8 +320,10 @@ islands you only talk to, and see the signs of, the people and things on your ow
 Hall of Champions' champions show from anywhere, high on the tower.
 
 The **Herald**, on the Arena island's court by the Arena Leaderboard, keeps
-everyone's week together: dungeons cleared, Oryx chains completed and failed, heroes fallen,
-monsters slain, realm events and realms, potions, forging, and the monsters slain most.
+everyone's week together: unique players, characters created and reaching level 20, fame earned and
+spent, pet growth and feeding, dungeons cleared and monsters slain, Oryx chains completed and failed,
+heroes fallen, realm events and realms, potions, forging, the most-cleared dungeons, and the monsters
+slain most.
 
 `/nexus` or <kbd>R</kbd> brings you back from anywhere.
 

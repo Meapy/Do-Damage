@@ -37,6 +37,7 @@ fn countdown_stats_track_server_updates() {
     let mut hero = obj(2, PLAYER, 5.5, 5.5, 75);
     hero.status.stats = vec![
         StatData { id: stat::LIFETIME_MS, value: StatValue::Int(3_000) },
+        StatData { id: stat::equipment_cooldown(1), value: StatValue::Int(2_500) },
         StatData { id: stat::condition_duration(condition::DAZED as u8), value: StatValue::Int(1_000) },
         StatData { id: stat::HEALTH, value: StatValue::Int(1_200) },
     ]
@@ -47,6 +48,7 @@ fn countdown_stats_track_server_updates() {
 
     let hero = &w.objects[&2];
     assert_eq!(hero.stat_int_remaining(stat::LIFETIME_MS, 900), Some(2_200));
+    assert_eq!(hero.stat_int_remaining(stat::equipment_cooldown(1), 900), Some(1_700));
     assert_eq!(hero.stat_int_remaining(stat::condition_duration(condition::DAZED as u8), 900), Some(200));
     assert_eq!(hero.stat_int_remaining(stat::HEALTH, 900), Some(400));
     assert_eq!(hero.stat_int_remaining(stat::LIFETIME_MS, 3_500), Some(0));

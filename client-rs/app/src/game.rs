@@ -1085,6 +1085,7 @@ impl Game {
             ServerMessage::SwitchMusic(m) => self.music = Some(m.music.clone()),
             ServerMessage::MarketListings(m) => self.market_events.push(crate::market::Event::Listings(m.clone())),
             ServerMessage::MarketResult(r) => self.market_events.push(crate::market::Event::Result(r.clone())),
+            ServerMessage::MarketPrices(p) => self.market_events.push(crate::market::Event::Prices(p.clone())),
             ServerMessage::ForgeData(d) => self.forge_events.push(crate::forge::Event::Data(
                 d.recipes.0.clone(),
                 d.prices.0.clone(),
@@ -1466,9 +1467,12 @@ impl Game {
         };
         // a sword class (Frontline) takes a share off every hit after that
         let front = world.player().is_some_and(|p| bsk_world::combat::frontline_class(data, p.object_type));
+        // a Vaelith's folded wings take their share off after that (`particles/judgement.rs`)
+        let guard = world.player().and_then(|p| p.stat_int(bsk_proto::stat::WINGS)).map_or(0, |w| crate::particles::judgement::wings_parts(w).2);
         let taken = |damage: i32| {
             let d = bsk_world::combat::shielded(damage, shield);
-            if front { bsk_world::combat::frontline(d) } else { d }
+            let d = if front { bsk_world::combat::frontline(d) } else { d };
+            bsk_world::combat::shielded(d, guard)
         };
         for hit in world.update_projectiles(now, data) {
             let hit = match hit {
@@ -1781,6 +1785,11 @@ impl Game {
         }
     }
 
+    /// The remaining client-side ability cooldown, in milliseconds.
+    pub fn ability_cooldown_remaining(&self, now: i32) -> i32 {
+        self.next_ability.saturating_sub(now).max(0)
+    }
+
     /// Whether a held ability's key is down (`use_ability` started a `MultiPhase` one).
     pub fn ability_held(&self) -> bool {
         self.held_ability.is_some()
@@ -1993,21 +2002,42 @@ impl Game {
         self.session.map.as_ref().map_or("", |m| m.name.as_str())
     }
 
-    /// Ask the market (`marketSearch`, `marketBuy`, `marketAdd`, `marketRemove`,
-    /// `marketMyOffers`).
+    /// Ask the Marketplace (`MarketHandlers.cs`).
     pub fn market(&mut self, act: crate::market::Act) {
         use crate::market::Act;
+        // MarketDealHandler: the deals (only sent once the server said it has them)
+        let deal = |action: u8, id: i32, amount: i32| bsk_proto::MarketDeal { action, id, amount, slot: 0, qty: 0, hours: 0, currency: 1 };
         let msg: ClientMessage = match act {
-            Act::Browse(version) => bsk_proto::MarketBrowse { version, gold: Some(1) }.into(),
-            Act::Sell { from_vault, chest, slot, price, hours, gold } => {
-                bsk_proto::MarketSell { from_vault, chest, slot, price, hours, currency: Some(if gold { 0 } else { 1 }) }.into()
+            Act::Browse(version) => bsk_proto::MarketBrowse { version, gold: Some(1), tax_totals: Some(1), deals: Some(1) }.into(),
+            Act::Sell { from_vault, chest, slot, price, hours, gold, auction, buyout, offers, deals } => bsk_proto::MarketSell {
+                from_vault,
+                chest,
+                slot,
+                price,
+                hours,
+                currency: Some(if gold { 0 } else { 1 }),
+                // only to a server with deals (which the window knows: `deals`)
+                auction: deals.then_some(u8::from(auction)),
+                buyout: deals.then_some(buyout),
+                offers: deals.then_some(u8::from(offers)),
             }
+            .into(),
             // MarketActHandler: 1 buy, 2 take back, 3 collect from the box, 4 buy a listing slot
             Act::Buy(id, price) => bsk_proto::MarketAct { action: 1, id, price }.into(),
             Act::Cancel(id) => bsk_proto::MarketAct { action: 2, id, price: 0 }.into(),
             Act::Collect(id) => bsk_proto::MarketAct { action: 3, id, price: 0 }.into(),
             Act::Vault => bsk_proto::VaultContentsRequest {}.into(),
             Act::BuySlot(price) => bsk_proto::MarketAct { action: 4, id: 0, price }.into(),
+            Act::Offer(id, amount) => deal(1, id, amount).into(),
+            Act::Withdraw(id) => deal(2, id, 0).into(),
+            Act::Accept(id, amount) => deal(3, id, amount).into(),
+            Act::Decline(id) => deal(4, id, 0).into(),
+            Act::Order { item, price, qty, hours, gold } => {
+                bsk_proto::MarketDeal { action: 5, id: item as i32, amount: price, slot: 0, qty, hours, currency: if gold { 0 } else { 1 } }.into()
+            }
+            Act::Fill(id, slot, price) => bsk_proto::MarketDeal { slot, ..deal(6, id, price) }.into(),
+            Act::CancelOrder(id) => deal(7, id, 0).into(),
+            Act::Prices(item) => deal(8, item as i32, 0).into(),
         };
         self.send(msg);
     }

@@ -23,11 +23,14 @@ namespace WorldServer.logic.behaviors
         private readonly float _radius;
         private readonly float? _rotateAngle;
         private readonly float _shootAngle;
+        // the Royal Guard's: the Condemned first (AllyTargets)
+        private readonly bool _condemnedFirst;
         private Cooldown _coolDown;
         private int _rotateCount;
 
-        public AllyShoot(double radius, int count = 1, double? shootAngle = null, int projectileIndex = 0, double? fixedAngle = null, double? rotateAngle = null, double angleOffset = 0, double? defaultAngle = null, double predictive = 0, int coolDownOffset = 0, Cooldown coolDown = new Cooldown(), bool shootLowHp = false, bool seeInvis = false)
+        public AllyShoot(double radius, int count = 1, double? shootAngle = null, int projectileIndex = 0, double? fixedAngle = null, double? rotateAngle = null, double angleOffset = 0, double? defaultAngle = null, double predictive = 0, int coolDownOffset = 0, Cooldown coolDown = new Cooldown(), bool shootLowHp = false, bool seeInvis = false, bool condemnedFirst = false)
         {
+            _condemnedFirst = condemnedFirst;
             _radius = (float)radius;
             _count = count;
             _shootAngle = count == 1 ? 0 : (float)((shootAngle ?? 360.0 / count) * Math.PI / 180);
@@ -73,7 +76,7 @@ namespace WorldServer.logic.behaviors
             if (host.HasConditionEffect(ConditionEffectIndex.Dazed))
                 count = (int)Math.Ceiling(_count / 2.0);
 
-            var entity = host.GetNearestEntity(_radius, false, e => (e is Enemy en && en.AllyOwnerId == -1 && !en.HasConditionEffect(ConditionEffectIndex.Invincible))); // kihnda hacky to rpevent t argeting other npcs
+            var entity = AllyTargets.Pick(host, _radius, _condemnedFirst);
             if (entity != null || _defaultAngle != null || _fixedAngle != null)
             {
                 var hasProjectileDesc = host.ObjectDesc.Projectiles.TryGetValue(_projectileIndex, out var desc);
