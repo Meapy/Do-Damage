@@ -1117,6 +1117,7 @@
 "{rarity} {item}": "{item} ({rarity})",
 "{rarity} {pct}%": "{rarity} {pct}%",
 "{rarity}!": "{rarity}!",
+"{value} {stat}": "{value} {stat}",
 "{rarity}: {chance} a roll at a tier, {best} at {bonus} {level}.": "{rarity}: {chance} a tiro a un grado, {best} a {bonus} {level}.",
 "{tier} tier": "Grado {tier}",
 "You're in it: hold on!": "Ci sei: tieni duro!",

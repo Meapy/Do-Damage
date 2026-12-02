@@ -734,6 +734,20 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Player cards, the Scrying Glass's zoom and pets** (2026-12-02; Rust client `hud.rs`
+  `draw_player_card`, `pet_of`, `pet_stone`, `draw_pet_slot`; `glass.rs`; world server
+  `StatsManager`, `Player.ExportOther`): a player's card shows their character as they look
+  (`draw_character`, skin and dyes, `fit_char` keeping 16-pixel skins the size of 8-pixel ones)
+  left of the name, and their pet (the object whose `PetOwner` is them) in a fifth slot whose
+  tooltip is its stone's (the item whose `PermaPet` names it; looked up once per pet type). On a
+  card kept open, hovering a stat chip shows its whole value ("55 DEX", the new line
+  "{value} {stat}"). The world server now sends everyone the six stats' whole values (Attack to
+  Wisdom; the boosts stay the player's own) and their changes (`StatsManager`'s stat values were
+  self-only but for health and magic); an older client ignores them, and a new client on an older
+  server shows no value. The Scrying Glass's big view zooms between 7 and 22 tiles tall (15 at
+  first; − and + over the picture's top right, the wheel over the picture; kept across
+  reconnects), shows the watched player's skin by their name and their pet after their gear.
+  World server and client ship together; nothing in Redis.
 - **/pause and /afk tightened** (2026-12-02; `DoomedPause` in `DoomedEconomyCommands.cs`,
   `Mysterious One Apparition` in `tools/build_black_between.py` and `BehaviorDb.BlackBetween.cs`):
   both are refused with an enemy within 10 tiles (`DoomedPause.RADIUS`; was 6 for /pause and 8

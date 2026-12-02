@@ -241,8 +241,10 @@ While an equipped ability or gear effect is cooling down, its item shows a live 
 ring.
 Hold **Left Shift** to see what's in the loot bags around you, over each bag.
 Hover over a nearby player for their rank and gear. Right-click one in the Nearby players list (or
-on the minimap) to keep their card open, then hover the items they wear for each one's tooltip;
-right-click again or click anywhere else to close it.
+on the minimap) to keep their card open: it shows them as they look (their skin) beside their name,
+and their pet after the items they wear. Hover an item, or the pet, for its tooltip, and one of
+their stats (ATT, DEF, SPD, DEX, VIT, WIS) for its value, gear and all; right-click again or click
+anywhere else to close it.
 
 ## The Nexus
 
@@ -269,8 +271,9 @@ the stone water basins at its corners do. From there:
   and its tabs (or the Tab key) switch to the All, Local, Guild and Party chats. Its last tab,
   **Replays**, lists the 20 latest deaths and [deaths saved](progression.html) on the server
   with how many have commented: click one to watch it there and then, comment on it, and Back
-  returns to the glass. The corner of
-  the picture shows the gear they wear (hover an item for its details), its top corner the boss
+  returns to the glass. Its **−** and **+** buttons (or the mouse wheel over the picture) zoom
+  out to see more round them or in for a closer look. The corner of
+  the picture shows the gear they wear and their pet (hover one for its details), its top corner the boss
   they're after once it's in sight (its health, and the top five by damage, with their own share
   when they're not among them), and **Ask to join** asks
   them to let you in where they are, as [`/visit`](commands.html) does, and into a realm too:

@@ -4487,7 +4487,7 @@ impl ApplicationHandler<UserEvent> for App {
                 self.wheel += lines;
                 let notches = self.wheel.trunc();
                 self.wheel -= notches;
-                self.glass.scroll(notches as i32);
+                self.glass.scroll(notches as i32, self.mouse);
             }
             WindowEvent::MouseWheel { delta, .. } if self.vault.open && matches!(self.phase, Phase::Playing(_)) => {
                 // The vault's chests scroll a row a notch.
