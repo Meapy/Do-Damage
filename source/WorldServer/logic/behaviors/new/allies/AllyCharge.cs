@@ -11,9 +11,12 @@ namespace WorldServer.logic.behaviors
         private readonly float acquireRange;
         private readonly float range;
         private readonly float speed;
+        // the Royal Guard's: the Condemned first (AllyTargets)
+        private readonly bool condemnedFirst;
 
-        public AllyCharge(double speed, double acquireRange = 10, double range = 6)
+        public AllyCharge(double speed, double acquireRange = 10, double range = 6, bool condemnedFirst = false)
         {
+            this.condemnedFirst = condemnedFirst;
             this.speed = (float)speed;
             this.acquireRange = (float)acquireRange;
             this.range = (float)range;
@@ -24,7 +27,7 @@ namespace WorldServer.logic.behaviors
             if (host.HasConditionEffect(ConditionEffectIndex.Paralyzed))
                 return;
 
-            var entity = host.GetNearestEntity(acquireRange, false, e => (e is Enemy en && en.AllyOwnerId == -1 && !en.HasConditionEffect(ConditionEffectIndex.Invincible))); // kihnda hacky to rpevent t argeting other npcs
+            var entity = AllyTargets.Pick(host, acquireRange, condemnedFirst);
             if (entity == null)
             {
                 Status = CycleStatus.Completed;

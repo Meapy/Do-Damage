@@ -24,6 +24,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **The Druid's and Mechanic's skins redrawn:** the Druid itself, the Deepwater Oracle, Autumn Warden, Moonbloom Druid and Mosshide Hermit, and the Mechanic's Steamwright, Scrapper, Arcwright and Clockwork Mechanic now stand like the other classes, with clear faces, shoulders and their weapons held at their side.
 
 ### Items
+- **The Unforgotten Scepter, a white bag from the Elder Forgotten King:** a scepter for the King whose every decree calls **Tom and Jerry**, the two great statues that stood before the Forgotten King's throne, to fight at your side. They stay as long as you keep decreeing and go for the Condemned first: Tom marches on them with rings of stone and bursts of fire and leaps onto every seal you bring down, smashing the ground and breaking armor, while little Jerry circles you, firing at them.
 - New sprites drawn by players in the Sprite Editor: Soul Mask (by Alas).
 
 ### Marketplace

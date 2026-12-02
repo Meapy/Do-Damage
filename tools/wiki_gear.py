@@ -619,12 +619,19 @@ class Gear:
             spread = ("; Winter's Edict: each Condemned enemy that falls Condemns every enemy within %s tiles of it "
                       "for the rest of the decree%s, and those spread it again when they fall"
                       % (n("spread"), " (Slowed too)" if slowed else "")) if g("spread") else ""
+            # the Elder Shatters' scepter: `guard` (Player.RoyalGuard.cs, TomLeapReach, TomSlamDamage,
+            # TomSlamRadius, TomSlamBrokenMs)
+            guard = ("; the Royal Guard: every decree calls Tom and Jerry, the Forgotten King's two statues, to "
+                     "fight at your side until %ss after your last decree, both going for the Condemned first: Tom "
+                     "marches on them with rings of stone and bursts of fire, and leaps onto each seal that lands "
+                     "within 14 tiles of him (420 damage within 2.5 tiles, their armor broken for 3s); Jerry circles "
+                     "you, firing at them" % n("guard")) if g("guard") else ""
             return ("calls the royal seal down where you aim (up to %s tiles): %s damage within %s tiles, and the "
                     "enemies under it are Condemned for %ss, taking 5%% more damage from everyone%s; each "
                     "Condemned enemy that falls gives everyone who hurt it, and you, a stack of Tribute: +10 "
                     "damage on every shot, past defense, up to 10 stacks, fading one a second 10s after the "
                     "last; the first three of each decree also restore %s MP to you%s"
-                    % (n("maxDistance", "9"), n("impactDamage"), n("radius"), n("duration"), slowed, n("tributeMp"), spread))
+                    % (n("maxDistance", "9"), n("impactDamage"), n("radius"), n("duration"), slowed, n("tributeMp"), spread + guard))
         if e == "DeepMaw":
             # a Sharklord's oceanic spell (Player.Maw.cs): FinPathWidth, BiteDamage, FeedMax,
             # BiteFrenzyMax, FrenzyMax, FrenzySpeed/FrenzyDex, MegalodonPercent, MegalodonBleedPercent

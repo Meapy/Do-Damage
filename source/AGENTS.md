@@ -131,8 +131,9 @@ dotnet test source\Tests                                                        
 - **Items, objects, grounds:** XML in `Shared/resources/xml`; most files have a client copy under
   `client/src/kabam/rotmg/assets/` (what the Rust client reads): edit both. Characters store items
   by type code, so never renumber an object. New object ids must not repeat any id in any XML (a
-  shot named `Snowflake` clashed with a Permapets object): no test catches it. Some tools keep
-  type codes stable for what they write (`tools/<name>/types.json`).
+  shot named `Snowflake` clashed with a Permapets object): no test catches that. Two objects
+  sharing a type code (two branches each taking the next free one) fail `TypeCodeTests`. Some
+  tools keep type codes stable for what they write (`tools/<name>/types.json`).
 - **Behaviours:** `logic/db/BehaviorDb.<Area>.cs`, partial classes of `BehaviorDb`, built from
   `logic/behaviors/` and `logic/transitions/`. `ArenaSeason2Tests` fails if a monster the Arena's
   season 2 still fights (`ArenaSeason2.cs`) loses its behaviour, so when you rewrite a dungeon,

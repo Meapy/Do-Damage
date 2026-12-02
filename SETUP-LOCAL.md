@@ -734,6 +734,20 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Unforgotten Scepter and the Royal Guard** (2026-12-02; `Player.RoyalGuard.cs`,
+  `Player.Decree.cs`, `AllyTargets.cs`, `BehaviorDb.DoomedAllies.cs`, `BehaviorDb.Shatters.cs`):
+  the Elder Forgotten King's white bag for the King (0x58C4 in both `CustomItems.xml`, 0.4% in his
+  Elder loot, icon cell 9 of `KingScepters16x16.png` from `tools/draw_king.py`). A Royal Decree
+  (520 within 4, 7 s, 16 MP, 100 MP, `color="0xE04040"`) with `guard="20"`
+  (`ActivateEffect.GuardMs`): each cast calls `Royal Guard Tom` (0x7c15) and `Royal Guard Jerry`
+  (0x7c16, both `CustomObjects.xml`, the Royal Guardians' sprite at 120 and 75) as allies of the
+  King if they aren't there, and keeps both until `guard` seconds after the last cast
+  (`DismissLater` checks again when that time is up). As the seal lands, Tom leaps onto it if
+  within `TomLeapReach` (14) and slams (`TomSlamDamage` 420 within `TomSlamRadius` 2.5, Armor
+  Broken 3 s). Both go for the Condemned first (`AllyCharge`/`AllyShoot` `condemnedFirst`); Tom
+  charges (rings of stone, bursts of fire), Jerry orbits the King (`AllyOrbit`). Looks reuse
+  relic looks 25 (Pillar) and 24 (the Forgotten mist) as they rise and go, and 20 (Earthshaker)
+  for the slam: no client code. World server and client.
 - **The Vaelith, a class for everyone** (2026-12-02; `Player.Judgement.cs`, `tools/draw_vaelith.py`,
   the Rust client's `particles/judgement.rs`): the Vaelith (0x5719) is no longer `<AdminOnly/>`.
   Slots: sword (1), wings (136, new), leather (6), ring (9); she starts with the Fledgling Wings.

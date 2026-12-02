@@ -92,6 +92,34 @@ namespace Tests
             Assert.All(data.Items.Values.Where(i => i.SlotType == 134 && i.Tier >= 0), s => Assert.Equal(0f, s.ActivateEffects[0].Spread));
         }
 
+        // the Elder Forgotten King's white bag: a Royal Decree that calls the Royal Guard, Tom and
+        // Jerry (Player.RoyalGuard.cs), in the old King's red, its icon the last of the scepters'
+        [Fact]
+        public void TheUnforgottenScepterCallsTheGuard()
+        {
+            var data = Data.Value;
+            var scepter = data.Items[data.IdToObjectType["The Unforgotten Scepter"]];
+            Assert.Equal(134, scepter.SlotType);
+            Assert.Equal(-1, scepter.Tier);
+            Assert.Equal(6, scepter.BagType);
+            var eff = Assert.Single(scepter.ActivateEffects);
+            Assert.Equal(ActivateEffects.RoyalDecree, eff.Effect);
+            Assert.Equal(20000, eff.GuardMs);
+            Assert.Equal(Player.GuardColor & 0xFFFFFF, eff.Color);
+            var t8 = data.Items.Values.Single(i => i.SlotType == 134 && i.Tier == 8).ActivateEffects[0];
+            if (!(eff.ImpactDamage < t8.ImpactDamage && eff.Radius < t8.Radius))
+                Assert.Fail("the Unforgotten Scepter pays for its guard with a smaller seal than the T8's");
+            // both guards are allies the client knows, not monsters
+            foreach (var id in new[] { Player.TomId, Player.JerryId })
+            {
+                var desc = data.ObjectDescs[data.IdToObjectType[id]];
+                Assert.False(desc.Enemy, id);
+                Assert.True(desc.Projectiles.Count > 0, id);
+            }
+            // no other scepter calls them
+            Assert.All(data.Items.Values.Where(i => i.SlotType == 134 && i != scepter), s => Assert.Equal(0, s.ActivateEffects[0].GuardMs));
+        }
+
         // a decree's first TributeMpKills enemies to fall pay the King mana, the rest only heal
         [Fact]
         public void OnlyTheFirstFewPayMana()

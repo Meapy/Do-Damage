@@ -107,6 +107,9 @@ namespace Shared.resources
         // the Ice Tomb's scepter (Player.Decree.cs): a Condemned enemy that falls condemns those
         // within this many tiles of it with the same decree (Winter's Edict)
         public readonly float Spread;
+        // the Elder Shatters' scepter (Player.RoyalGuard.cs): each decree calls the Royal Guard, Tom
+        // and Jerry, to the King's side for this long (ms) after the last
+        public readonly int GuardMs;
         // the Ice Tomb's Maw (Player.Maw.cs): the Bloodied it bites are frozen solid this long (ms)
         public readonly int Frostbite;
         // the Vaelith's wings (Player.Judgement.cs): the lances the wings open with, the share off
@@ -213,6 +216,7 @@ namespace Shared.resources
             MaxPearls = e.GetAttribute<int>("pearls", 1);
             TributeMp = e.GetAttribute<int>("tributeMp");
             Spread = e.GetAttribute<float>("spread");
+            GuardMs = (int)(e.GetAttribute<float>("guard") * 1000);
             Frostbite = e.GetAttribute<int>("frostbite");
             Blades = e.GetAttribute<int>("blades");
             GuardPercent = e.GetAttribute<int>("guardPercent");

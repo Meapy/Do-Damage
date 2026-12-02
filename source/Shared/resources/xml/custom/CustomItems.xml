@@ -2982,6 +2982,36 @@
 		<feedPower>900</feedPower>
 		<Soulbound/>
 	</Object>
+	<!-- The Elder Forgotten King's white bag (BehaviorDb.Shatters.cs): the King's scepter whose
+	     decree calls the Royal Guard, Tom and Jerry (`guard`, Player.RoyalGuard.cs; the guards in
+	     CustomObjects.xml); its icon is the last of kingScepters16x16 (tools/draw_king.py) -->
+	<Object type="0x58C4" id="The Unforgotten Scepter">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>kingScepters16x16</File>
+			<Index>9</Index>
+		</Texture>
+		<SlotType>134</SlotType>
+		<Description>The Forgotten King's own scepter, black iron set with an ember that never cooled. The two great statues that stood before his throne still answer to it, whoever holds it now. The Royal Decree: a seal of embers strikes where you aim and Condemns the enemies under it. The Royal Guard: every decree calls Tom and Jerry to your side, and they go for the Condemned first; Tom leaps to every seal you bring down and smashes the ground under it. Each Condemned enemy that falls pays tribute to all who brought it down; your first three each decree restore your mana.</Description>
+		<Sound>spell/major_heal</Sound>
+		<Activate maxDistance="9" radius="4" impactDamage="520" duration="7" tributeMp="16" guard="20" color="0xE04040">RoyalDecree</Activate>
+		<ExtraTooltipData>
+			<EffectInfo name="The Royal Guard" description="Each decree calls Tom and Jerry, the Forgotten King's statues, to fight at your side; they stay 20 seconds after your last decree and go for the Condemned first" />
+			<EffectInfo name="Tom" description="Marches on your enemies with rings of stone and bursts of fire; as each seal lands within 14 tiles of him he leaps onto it, 420 damage within 2.5 tiles and their armor broken for 3 seconds" />
+			<EffectInfo name="Jerry" description="Circles you as he circled the Forgotten King, firing at the nearest enemy" />
+		</ExtraTooltipData>
+		<ActivateOnEquip stat="20" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<MpCost>100</MpCost>
+		<feedPower>900</feedPower>
+		<Soulbound/>
+	</Object>
 	<!-- The Realm Pass's pet food (Shared/pets/PetFood.cs: fed at the Pen Keeper without fame) and Growth Tonic; art by tools/draw_pet_treats.py -->
 	<Object type="0x58A9" id="Pet Biscuit">
 		<Class>Equipment</Class>

@@ -902,4 +902,47 @@
 		</Projectile>
 		<NoMiniMap/>
 	</Object>
+	<!-- the Royal Guard, called by the Unforgotten Scepter's decree (Player.RoyalGuard.cs; their
+	     behaviours in BehaviorDb.DoomedAllies.cs): the two Royal Guardians that stood before the
+	     Forgotten King, the big one and the small one -->
+	<Object type="0x7c15" id="Royal Guard Tom">
+		<DisplayId>Tom</DisplayId>
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>chars16x16rEncounters</File>
+			<Index>114</Index>
+		</AnimatedTexture>
+		<Size>120</Size>
+		<Projectile id="0">
+			<ObjectId>White Bullet</ObjectId>
+			<Speed>45</Speed>
+			<Damage>70</Damage>
+			<Size>100</Size>
+			<LifetimeMS>2400</LifetimeMS>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Fire Bullet</ObjectId>
+			<Speed>90</Speed>
+			<Damage>95</Damage>
+			<LifetimeMS>1300</LifetimeMS>
+		</Projectile>
+		<NoMiniMap/>
+	</Object>
+	<Object type="0x7c16" id="Royal Guard Jerry">
+		<DisplayId>Jerry</DisplayId>
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>chars16x16rEncounters</File>
+			<Index>114</Index>
+		</AnimatedTexture>
+		<Size>75</Size>
+		<Flying/>
+		<Projectile id="0">
+			<ObjectId>White Bullet</ObjectId>
+			<Speed>100</Speed>
+			<Damage>70</Damage>
+			<LifetimeMS>1000</LifetimeMS>
+		</Projectile>
+		<NoMiniMap/>
+	</Object>
 </Objects>

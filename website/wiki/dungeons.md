@@ -254,7 +254,10 @@ attacks), and a phase of its own for each boss:
 Each Elder boss drops a Potion of Max (Defense, Mana and Life), better gear, the Shatters' own
 rings at twice the chance, and a ring found nowhere else: the **Bracer of the Elder Guardian**
 (braces you with defense when your health falls), **The Eclipsed Gemstone** (every kill restores
-mana) and **The Remembered Crown** (your ability lends you attack). The Elder Shatters Key drops
+mana) and **The Remembered Crown** (your ability lends you attack). The Elder Forgotten King
+also drops a white bag for the King, **The Unforgotten Scepter**: every decree calls Tom and
+Jerry, the two great statues that stood before his throne, to fight at your side, and Tom leaps
+onto every seal you bring down. The Elder Shatters Key drops
 from all three. Like every Elder boss they can be raised again, below, for a trap, a spell and
 a cloak of their own.
 
