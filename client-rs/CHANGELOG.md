@@ -40,6 +40,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Adjusted Dungeon keys fame cost:** every key sold for fame in the Bazaar and `/shop keys` now costs weere adjusted. The Hash and Doomed Cellar incantations keep their prices.
 
 ### Dungeons
+- **Oryx 1 is armoured, never invulnerable:** in his Chamber his shields and the warnings before his attacks now only double his defense, as Oryx 4's do, so you can always hurt him once the fight begins.
 - **The Black Between opens more often:** the Mysterious One's Rift now opens half the time when Oryx the Ascended God falls in his Elysium (was a quarter).
 - **The Frozen Court's floors, slower and easier to see:** the moving floors that hurt (Avalanche, Aurora Veil, Frost Fissures, Blizzard, Calving Glacier, Wolf Moon, Permafrost and the Shattered Lake's drifting floe) move about 30% slower. The Avalanche is now violet, the Blizzard deep blue and the Permafrost dark teal, so they no longer fade into the pale marble.
 - **The Frozen Court's bosses, now larger:** Kaldrun's crown and shield, Ysolde's aurora ribbons, and Hrimgar's twin axes are more imposing at 30% larger; the keepers and tomb creatures are bigger too, and dungeon enemy shots are 30% larger.

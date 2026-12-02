@@ -3267,8 +3267,9 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     The Inferno's Pyre is about 17 tiles across each way, so the Chase Course's outer ring (22
     tiles) lands in the walls and is dropped (`TossObject` skips impassable tiles).
   - **Oryx 4 armoured, with minions of his own** (2026-11-14, release 2.5.9): `OryxSpec` gains
-    `Shield` (the effect of every shield, warning and set-up moment: `Invulnerable`, Oryx 4
-    `Armored`), `ShutFor`/`OpenFor` (scales on the shields' shut and open spells; Oryx 4 0.5 and
+    `Shield` (the effect of every shield, warning and set-up moment: `Armored` for both since
+    2026-12-02, release 2.6.12, when Oryx 1 stopped going invulnerable; he still is in "Wait" and
+    "Intro", before the fight, test `Oryx1IsNeverInvulnerableInTheFight`), `ShutFor`/`OpenFor` (scales on the shields' shut and open spells; Oryx 4 0.5 and
     2.0), `Guarded` (the invulnerable stretches inside attacks; Oryx 4 false) and `Minion`/
     `Assassin` (whom he calls and throws). Oryx 4: `Pause` 2500, his Awaken, arena wake
     (`ArenaWake`'s new effect parameter) and arena Doom Ring armoured; only Dormant stays

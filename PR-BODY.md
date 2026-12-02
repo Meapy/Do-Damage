@@ -1,4 +1,4 @@
-Release 2.6.12: Marketplace offers, auctions, buy orders and price checks, and its total fame and gold tax removed; the Frozen Court's floors are slower and easier to see, pets used from a vault chest keep their level, Ascendant forcefields reduce more damage over a shorter reach, the Ice Tomb bosses and enemy shots are bigger, and the Monk's, Druid's and Mechanic's skins are redrawn. Adds a private, game-admin-only website operations dashboard. Deploys the account server, world server, client, gateway, website and Discord bot; nobody is disconnected.
+Release 2.6.12: Marketplace offers, auctions, buy orders and price checks, and its total fame and gold tax removed; the Frozen Court's floors are slower and easier to see, Oryx 1 is armoured instead of invulnerable, pets used from a vault chest keep their level, Ascendant forcefields reduce more damage over a shorter reach, the Ice Tomb bosses and enemy shots are bigger, and the Monk's, Druid's and Mechanic's skins are redrawn. Adds a private, game-admin-only website operations dashboard. Deploys the account server, world server, client, gateway, website and Discord bot; nobody is disconnected.
 
 ## For players
 
@@ -15,6 +15,7 @@ Release 2.6.12: Marketplace offers, auctions, buy orders and price checks, and i
 - **The Druid's and Mechanic's skins redrawn:** the Druid and its four 200-gold skins, and the Mechanic's four, are redrawn the same way, with five-wide faces, the classes' skin, shoulders, a belt and the weapon held upright at the side. Each keeps what made it itself: the Druid's antlers and moss hood, the Oracle's coral crown and sea-green hair, the Warden's leaf-hung antlers and fur mantle, the Moonbloom's moonflowers and white hair, the Hermit's red toadstool and mossy beard, the Steamwright's top hat and goggles, the Scrapper's welding helmet and oxygen tank, the Arcwright's hard hat and copper coil, the Clockwork Mechanic's brass body and one red eye. The 16 by 16 skins (Archdruid, Titan Artificer) already fit and are unchanged.
 
 ### Dungeons
+- **Oryx 1 is armoured, never invulnerable:** in his Chamber, his shields, the five-second warnings before his attacks and the guarded stretches inside them now only double his defense, as Oryx 4's shields do, instead of making him invulnerable. You can always hurt him once the fight begins (he still can't be hurt while he waits for you and taunts).
 - **The Black Between opens more often:** when Oryx the Ascended God falls in his Elysium, the Mysterious One's Rift into the Black Between now opens half the time, up from a quarter (still every time during an event that calls him).
 - **The Frozen Court's floors, slower and easier to see:** every moving floor that hurts in the Ice Tomb's last fight travels about 30% slower, so there is more time to get out of its way or through its gaps. The Avalanche is now violet, the Blizzard deep blue and the Permafrost dark teal: none of them fades into the hall's pale marble or its snowflake any more.
 - **The Frozen Court's bosses, now larger:** Kaldrun's crown and shield, Ysolde's aurora ribbons, and Hrimgar's twin axes are more imposing at 30% larger; the keepers and tomb creatures are bigger too, and dungeon enemy shots are 30% larger.
@@ -99,6 +100,12 @@ Release 2.6.12: Marketplace offers, auctions, buy orders and price checks, and i
 - **Deploys:** world server (speeds) and client (art). Nobody is disconnected; an older client shows the old colours. Redis: nothing.
 - **Not done:** not fought in game; the speeds may want tuning after a run.
 
+### Oryx 1 armoured, not invulnerable
+- **What and why:** the owner asked for Oryx 1 to go armoured instead of invulnerable. `OryxSpec.Shield` defaults to `Armored` (was `Invulnerable`); only Oryx 1 used the default (Oryx 4 already set `Armored`), so every shield, pause, chooser and guarded stretch of his fight now armours him. "Wait" and "Intro" (before the fight) stay invulnerable, as do his helpers. New test `Oryx1IsNeverInvulnerableInTheFight`.
+- **Files:** `source/WorldServer/logic/db/BehaviorDb.OryxChamber.cs`, `source/Tests/BehaviorStatesTests.cs`, the changelog, `website/wiki/endgame.md`, `SETUP-LOCAL.md`.
+- **Deploys:** world server only. Nobody is disconnected. Redis: nothing.
+- **Not done:** not fought in game; he takes damage far more of the fight now (about four fifths of it was invulnerable), so his health or timing may want tuning after a run.
+
 ### The Black Between's Rift at 50%
 - **What and why:** the owner asked for the Black Between to open half the time. `OpenTheBetween` on Oryx 5 rolls 0.5 (was 0.25); events with `mysteriousOne` still open it every time.
 - **Files:** `source/WorldServer/logic/db/BehaviorDb.Elysium.cs`, `source/WorldServer/logic/behaviors/BlackBetween.cs` (the default), `tools/build_wiki.py` (the dungeon page's line), the changelog, `SETUP-LOCAL.md`.
@@ -152,4 +159,5 @@ Sprites players drew in the Sprite Editor and admins approved, taken in by `tool
 - Druid's and Mechanic's skins: both scripts' `--preview` rendered every frame (the Druid's dyed red and blue too), checked beside the classes, the King's and the Monk's at the same zoom; not tried in game.
 - Player sprites: `python tools/community_sprites.py apply` drew them into the sheets and pointed the items at them; check them in a `--shot` of the client.
 
+- Oryx 1 armoured: `BehaviorStatesTests` (the new `Oryx1IsNeverInvulnerableInTheFight` with the Oryx 4 one) and the WorldServer build; the wiki's endgame page read. Not tried in game.
 - Black Between Rift at 50%: WorldServer build; the wiki's dungeon page built and read. Not tried in game (a chance roll).

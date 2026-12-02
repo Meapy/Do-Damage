@@ -87,7 +87,7 @@ event, and isn't sold or dropped then; if you have one, keep it for the next.
   living floors throw Quiet Bombs at you from a distance and fire silencing rings up close; the
   Insect Commanders keep a swarm that bites only up close.
 - **Oryx 1** (Chamber) picks his attacks at random, never one of his last three, with five
-  invulnerable seconds between them (he flashes green; some he names). Minions; **Circle Combat**,
+  armoured seconds between them (he flashes green; some he names). Minions; **Circle Combat**,
   inside a ring of elements under grenades and silencing and weakening rings, with Anti-Spectators
   circling outside for anyone hanging back; **Artifact Dance**, four Guardian Elements spinning close
   and three further out; the **Hadouken**, his flames for anyone within ten tiles (below 55%
@@ -95,7 +95,8 @@ event, and isn't sold or dropped then; if you have one, keep it for the next.
   minions and Assassins thrown round him; **Bullet Dance**, spinning crosses inside a ring;
   **Orbitals**, Black Planets and their moons; **Chase Course**, a field of Chase Elements he
   charges through; **White Planet**, moons racing round far out while planets swing in and out.
-  His shield drops for a second or so at a time during most of them. Below 55% only the harder
+  His shields only **armour** him (his defense doubled), never make him invulnerable: you can
+  always hurt him, and they drop for a second or so at a time during most of his attacks. Below 55% only the harder
   ones; below 6% his helpers burst, he heals a little, grows, and hunts you with his Assassins.
 - **Oryx 2** (Wine Cellar) throws six kinds of star, each at its own reach (the Blade only up
   close), and rings of fire bolts. Up to three Henchmen guard him, each with three of his four kinds
@@ -135,9 +136,8 @@ and Armor Broken still work on them).
   **half his health he ignites**, once: a triple ring of fire, he grows, and from then on a sweep
   of two hellfire arms turns round him through everything else he does. His attacks come with
   two and a half seconds'
-  warning instead of five, and his shields only **armour** him (his defense doubled) instead of
-  making him invulnerable, and for less of the time (about half the fight, where Oryx 1 is
-  invulnerable four fifths): you can always hurt him; hellfire bolts at anyone within ten tiles throughout; his own burnt
+  warning instead of five, and his shields, which only **armour** him as Oryx 1's do, are up
+  for less of the time (about half the fight, where Oryx 1's are up four fifths); hellfire bolts at anyone within ten tiles throughout; his own burnt
   **Infernal Minions** and **Infernal Assassins** in place of Oryx 1's (nearly twice the health,
   more defense, shots about 40% stronger and a quarter faster); an Infernal
   Officer and a Brimstone Major back at his side with every wave of minions; and in his Artifact

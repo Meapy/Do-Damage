@@ -103,6 +103,20 @@ namespace Tests
             Assert.Contains(Monsters(), m => m.Monster == "Oryx the Mad God 4" && m.State.Name == "Pre Hadouken");
         }
 
+        // Oryx 1's shields and warnings only armour him too: invulnerable only before the fight
+        // ("Wait" for a player, the "Intro" taunt)
+        [Fact]
+        public void Oryx1IsNeverInvulnerableInTheFight()
+        {
+            var found = Monsters()
+                .Where(m => m.Monster == "Oryx the Mad God 1" && m.State.Name != "Wait" && m.State.Name != "Intro")
+                .Where(m => m.State.Behaviors.Any(b => b.GetType().Name == "ConditionEffectBehavior"
+                    && Field<ConditionEffectIndex>(b, "effect") == ConditionEffectIndex.Invulnerable))
+                .Select(m => m.State.Name).ToList();
+            Assert.True(found.Count == 0, "Oryx 1 invulnerable in: " + string.Join(", ", found));
+            Assert.Contains(Monsters(), m => m.Monster == "Oryx the Mad God 1" && m.State.Name == "Pre Hadouken");
+        }
+
         // A behaviour's states share one list of names, the last of a name winning: Hrimgar's three
         // hunts were named alike, so the first one's leap went to the last one's, and he never
         // reached his Frenzy. The Frozen Court's names stay their own, and each has the Tomb of
