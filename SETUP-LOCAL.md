@@ -734,6 +734,16 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **/pause and /afk tightened** (2026-12-02; `DoomedPause` in `DoomedEconomyCommands.cs`,
+  `Mysterious One Apparition` in `tools/build_black_between.py` and `BehaviorDb.BlackBetween.cs`):
+  both are refused with an enemy within 10 tiles (`DoomedPause.RADIUS`; was 6 for /pause and 8
+  for /afk), except in the Nexus, where nothing hurts (the garden's XP Ducks are enemies and
+  would block the spawn). In the Black Between they are never allowed: the Mysterious One Apparition (the
+  father's look, not an enemy, invulnerable, gone after 3.5 s) appears beside the player, who is
+  paralysed for 2 s, and he says "<name> attempted to take privileges in my realm that he did not
+  have" in the world's chat. A second try while he stands there paralyses again without another
+  apparition. World server and client (the new object in both `BlackBetweenObjects.xml`) ship
+  together; an older client draws nothing where he stands but still shows his line.
 - **Auction bids announced, who's bidding, an auctions filter** (2026-12-02; `Marketplace.AnnounceBid`, `tools/discord/dodmg.py`):
   each bid on an auction, not a hidden admin's, gets a Marketplace chat line on every world server
   and a `market.feed` entry (`kind` "bid", the bidder as `buyer`), which the bot posts to

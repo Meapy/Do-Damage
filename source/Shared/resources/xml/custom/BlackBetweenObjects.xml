@@ -93,6 +93,27 @@
 		<DazedImmune />
 		<XpMult>0</XpMult>
 	</Object>
+	<Object type="0x8D4F" id="Mysterious One Apparition">
+		<DisplayId>The Mysterious One</DisplayId>
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>blackBetweenChars32x32</File>
+			<Index>0</Index>
+		</AnimatedTexture>
+		<HitSound>monster/ghost_god_hit</HitSound>
+		<DeathSound>monster/ghost_god_death</DeathSound>
+		<Size>100</Size>
+		<MaxHitPoints>420000</MaxHitPoints>
+		<Defense>110</Defense>
+		<NoArticle />
+		<StasisImmune />
+		<StunImmune />
+		<ParalyzeImmune />
+		<PetrifyImmune />
+		<SlowedImmune />
+		<DazedImmune />
+		<XpMult>0</XpMult>
+	</Object>
 	<Object type="0x8D27" id="The Mysterious One">
 		<Class>Character</Class>
 		<Enemy />
