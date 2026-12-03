@@ -33,9 +33,11 @@ Outputs (generated, don't edit):
 - the map, source/Shared/resources/worlds/Dungeons/The Duat/The Duat.jm;
 - DuatGrounds.xml and DuatObjects.xml, in source/Shared/resources/xml/custom and the client's
   custom/xmls;
-- the sheets Duat8x8.png, Duat32x32.png, DuatChars8x8.png and DuatChars32x32.png in the client's
-  custom/images (registered for the Rust client by tools/gen_rs_manifest.py).
-The art is drawn by tools/duat/art.py. Type codes are kept stable in tools/duat/types.json.
+- the sheets Duat8x8.png, Duat16x16.png, Duat32x32.png, DuatChars16x16.png and DuatChars32x32.png
+  in the client's custom/images (registered for the Rust client by tools/gen_rs_manifest.py).
+The art is drawn by tools/duat/tiles.py (the floors and the temple under them) and
+tools/duat/figures.py (everyone in it, the trials' things and the shots). Type codes are kept
+stable in tools/duat/types.json.
 Needs Pillow.
 """
 import json
@@ -47,8 +49,8 @@ import xml.etree.ElementTree as ET
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from duat import art, tiles  # noqa: E402
-from build_black_between import Grid, Chars, sub, texture, foe, write_xml  # noqa: E402
+from duat import figures, tiles  # noqa: E402
+from build_black_between import Grid, Chars, sub, texture, write_xml  # noqa: E402
 import build_black_between as bbb  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -67,8 +69,9 @@ TYPES = os.path.join(ROOT, "tools", "duat", "types.json")
 GROUND_TYPES = (0x8E00, 0x8E40)
 OBJECT_TYPES = (0x8E40, 0x9000)
 SHEET8 = ("duat8x8", "Duat8x8.png")
+SHEET16 = ("duat16x16", "Duat16x16.png")
 SHEET32 = ("duat32x32", "Duat32x32.png")
-CHARS8 = ("duatChars8x8", "DuatChars8x8.png")
+CHARS16 = ("duatChars16x16", "DuatChars16x16.png")
 CHARS32 = ("duatChars32x32", "DuatChars32x32.png")
 
 FLOOR = 3           # tiles between floors (Dungeons.xml <Levels height="3"/>): one floor only, but
@@ -98,8 +101,9 @@ class Types:
 
 GOLD_RAIL = "0xC8962C"
 PLATFORM = {"BlendPriority": "10"}
-# laid in shapes on the platforms (bands, rays): over the stone round them
-TRIM = {"BlendPriority": "11"}
+# laid in shapes on the platforms (bands, rays): level with the stone round them, so neither
+# blends over the other and the shapes stay crisp, as inlaid
+TRIM = {"BlendPriority": "10"}
 RIM = {"BlendPriority": "12", "Rail": GOLD_RAIL}
 # the ways: a causeway of sandstone between gilded rails
 WAY = {"BlendPriority": "14", "Rail": GOLD_RAIL, "RailHeight": "0.45"}
@@ -108,9 +112,9 @@ GROUNDS = {
     # the dais: lapis, the sun he rolls at its middle, gold bands and rays round it, an outer ring
     # of basalt set with stars
     "Duat Dais": ("0x203572", PLATFORM, True),
-    "Duat Sun": ("0xD4A22C", TRIM, True),
+    "Duat Sun": ("0xB8382A", TRIM, True),
     "Duat Gold Band": ("0xD4A22C", TRIM, True),
-    "Duat Ray": ("0xA57818", TRIM, True),
+    "Duat Hour": ("0x111C48", TRIM, True),
     "Duat Night Band": ("0x131722", TRIM, True),
     "Duat Rim": ("0x1B2030", RIM, True),
     # the landings
@@ -178,18 +182,30 @@ def grounds(types, sheet):
 # ------------------------------------------------------------------------------------------------
 # objects
 
+def foe(pid, obj, damage, speed, life, size=100, trail=None, **kw):
+    """An enemy's shot (the Black Between's), with sparks left behind it if `trail` is given:
+    (colour, how thick, ms each spark lasts)."""
+    p = bbb.foe(pid, obj, damage, speed, life, size, **kw)
+    if trail:
+        colour, intensity, ms = trail
+        sub(p, "ParticleTrail", colour, intensity=intensity, lifetimeMS=ms)
+    return p
+
+
 DJET, NEHEH = "Djet Shard", "Neheh Flame"
+# the sparks his moving shots leave behind them (<ParticleTrail>)
+T_DJET, T_NEHEH, T_BOTH = "0x5AE0FF", "0xB4F040", "0xD8FFF4"
 
 
-def objects(types, s8, s32, c8, c32):
+def objects(types, s8, s16, s32, c16, c32):
     out = []
-    shots = [(DJET, art.djet_shard()), (NEHEH, art.neheh_flame()), ("Twinflame Orb", art.kheperu_spiral())]
-    shots += [(k, art.shot(k)) for k in ("Wardlight", "Star Ember", "Hour Spark", "Unbound Flame")]
-    shots += [("Gold Ray", art.ray(art.GOLD)), ("Turquoise Ray", art.ray(art.TURQ)), ("Mirror Shard", art.mirror_shard())]
+    shots = [(DJET, figures.djet_shard()), (NEHEH, figures.neheh_flame()), ("Twinflame Orb", figures.kheperu_spiral())]
+    shots += [(k, figures.shot(k)) for k in ("Wardlight", "Star Ember", "Hour Spark", "Unbound Flame")]
+    shots += [("Gold Ray", figures.ray(figures.GOLD)), ("Turquoise Ray", figures.ray(figures.TURQ)), ("Mirror Shard", figures.mirror_shard())]
     for name, img in shots:
         e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
         sub(e, "Class", "Projectile")
-        texture(e, SHEET8[0], s8.add(img))
+        texture(e, SHEET16[0], s16.add(img))
         out.append(e)
 
     def character(name, row, size, enemy=True, hp=None, defense=0, flags=(), shots=(), display=None, sound=None, alts=()):
@@ -199,7 +215,7 @@ def objects(types, s8, s32, c8, c32):
         sub(e, "Class", "Character")
         if enemy:
             sub(e, "Enemy")
-        texture(e, CHARS32[0] if row[0] == 32 else CHARS8[0], row[1], "AnimatedTexture")
+        texture(e, CHARS32[0] if row[0] == 32 else CHARS16[0], row[1], "AnimatedTexture")
         for k, alt in enumerate(alts, start=1):
             holder = sub(e, "AltTexture", id=k)
             texture(holder, CHARS32[0], alt, "AnimatedTexture")
@@ -228,36 +244,36 @@ def objects(types, s8, s32, c8, c32):
     # 0 the Twin Spiral's orbs; 1 Djet's shard and 2 Neheh's flame, moving; 3 a shard hanging still
     # (refreshed while it hangs); 4 a shard's first leg, five tiles before it stops; 5 a lime flame,
     # fast (spirals, and their way back); 6 the Unbound flame (the finale); 7 a great aimed shard
-    k_frames = [art.kheperu(f) for f in range(3)]
-    k_alts = [c32.add(row, row[-1]) for row in ([art.cracking(0), art.cracking(1)], [art.final_form(0), art.final_form(1)])]
-    character("Kheperu, the Many-Formed", row32(k_frames, art.kheperu(1, cast=True)), 110, hp=720000, defense=120,
+    k_frames = [figures.kheperu(f) for f in range(3)]
+    k_alts = [c32.add(row, row[-1]) for row in ([figures.cracking(0), figures.cracking(1)], [figures.final_form(0), figures.final_form(1)])]
+    character("Kheperu, the Many-Formed", row32(k_frames, figures.kheperu(1, cast=True)), 110, hp=720000, defense=120,
               flags=boss_flags + ("God", "NoArticle"), sound="mysterious", alts=k_alts, shots=[
         foe(0, "Twinflame Orb", 190, 55, 3200, 110),
-        foe(1, DJET, 210, 60, 3000, 110, effects=[("Slowed", 1.5)]),
-        foe(2, NEHEH, 200, 70, 3000, 110, effects=[("Sick", 1.5)]),
+        foe(1, DJET, 210, 60, 3000, 110, effects=[("Slowed", 1.5)], trail=(T_DJET, 0.5, 350)),
+        foe(2, NEHEH, 200, 70, 3000, 110, effects=[("Sick", 1.5)], trail=(T_NEHEH, 0.5, 350)),
         foe(3, DJET, 170, 0, 700, 110),
         foe(4, DJET, 210, 60, 830, 110, effects=[("Slowed", 1.5)]),
         foe(5, NEHEH, 180, 95, 2400, 110, effects=[("Sick", 1)]),
-        foe(6, "Unbound Flame", 240, 50, 4200, 130, effects=[("Slowed", 1), ("Sick", 1)]),
-        foe(7, DJET, 260, 75, 2600, 150, effects=[("Slowed", 2)]),
+        foe(6, "Unbound Flame", 240, 50, 4200, 130, effects=[("Slowed", 1), ("Sick", 1)], trail=(T_BOTH, 0.8, 500)),
+        foe(7, DJET, 260, 75, 2600, 150, effects=[("Slowed", 2)], trail=(T_DJET, 0.8, 500)),
     ])
     sub(out[-1], "Level", 20)
 
     # the copies that walk out of him in the show of force: harmless, untouchable scenery
     for name, tint in (("Copy of the Many-Formed", (70, 200, 240)), ("Copy of the Many-Formed (Lime)", (150, 225, 50))):
-        frames = [art.copy_of(f, tint) for f in range(3)]
+        frames = [figures.copy_of(f, tint) for f in range(3)]
         e = character(name, row32(frames, frames[1]), 90, enemy=False, flags=helper_flags, display="Copy of the Many-Formed")
         sub(e, "ShadowSize", 0)
     # his shadows (All My Shadows): cyan copies that shoot
-    frames = [art.copy_of(f, (70, 200, 240)) for f in range(3)]
+    frames = [figures.copy_of(f, (70, 200, 240)) for f in range(3)]
     character("Shadow of the Many-Formed", row32(frames, frames[1]), 100, flags=helper_flags, display="Kheperu, the Many-Formed",
               shots=[foe(0, DJET, 180, 70, 2400, effects=[("Quiet", 1.5)])])
     # his two flames, let loose (the Two Flames): Djet's hangs its shards, Neheh's spins
-    character("Flame of Djet", row32([art.flame_spirit(art.CYAN, f, 1) for f in range(3)]), 95, flags=helper_flags, shots=[
+    character("Flame of Djet", row32([figures.flame_spirit(figures.CYAN, f, 1) for f in range(3)]), 95, flags=helper_flags, shots=[
         foe(0, DJET, 190, 35, 4500, effects=[("Slowed", 1)]),
         foe(1, DJET, 160, 0, 1300),
     ])
-    character("Flame of Neheh", row32([art.flame_spirit(art.LIME, f, 4) for f in range(3)]), 95, flags=helper_flags, shots=[
+    character("Flame of Neheh", row32([figures.flame_spirit(figures.LIME, f, 4) for f in range(3)]), 95, flags=helper_flags, shots=[
         foe(0, NEHEH, 180, 90, 2000, effects=[("Sick", 1)]),
         foe(1, NEHEH, 180, 90, 1500),
     ])
@@ -265,34 +281,34 @@ def objects(types, s8, s32, c8, c32):
     # the five keepers, each one a trial (DuatKeepers.cs); their shots in the trials' order
     # the Warden: 0 and 1 its two beams, gold and turquoise (fired close, they make a beam); 2 its
     # walls of light, with gaps
-    character("The Warden of the Seal", row32([art.warden(f) for f in range(3)], art.warden(3)), 130, hp=160000, defense=70,
+    character("The Warden of the Seal", row32([figures.warden(f) for f in range(3)], figures.warden(3)), 130, hp=160000, defense=70,
               flags=boss_flags, shots=[
         foe(0, "Gold Ray", 150, 100, 1100, 120),
         foe(1, "Turquoise Ray", 150, 100, 1100, 120),
         foe(2, "Wardlight", 160, 40, 3000, effects=[("Slowed", 1)]),
     ])
     # the Weigher: 0 its stars' spirals; 2 their aimed shots (sickening: the carrier is spared)
-    character("The Weigher of Stars", row32([art.weigher(f) for f in range(3)], art.weigher(3)), 130, hp=170000, defense=70,
+    character("The Weigher of Stars", row32([figures.weigher(f) for f in range(3)], figures.weigher(3)), 130, hp=170000, defense=70,
               flags=boss_flags, shots=[
         foe(0, DJET, 170, 45, 4000, effects=[("Slowed", 1)]),
         foe(1, DJET, 160, 0, 1300),
         foe(2, NEHEH, 190, 80, 2600, effects=[("Sick", 1.5)]),
     ])
     # the Mirror of the Ka: 0 its rings of shards
-    character("The Mirror of the Ka", row32([art.mirror_ka(f) for f in range(3)], art.mirror_ka(3, flash=True)), 130, hp=170000,
+    character("The Mirror of the Ka", row32([figures.mirror_ka(f) for f in range(3)], figures.mirror_ka(3, flash=True)), 130, hp=170000,
               defense=70, flags=boss_flags, shots=[
         foe(0, "Mirror Shard", 170, 50, 2800),
     ])
     # the Hour Keeper: 0 its hands, 1 its rings, 2 its aimed volleys; none reaching ten tiles, so
     # played back they start on its platform
-    character("The Hour Keeper", row32([art.hour_keeper(f) for f in range(3)], art.hour_keeper(3)), 140, hp=110000, defense=50,
+    character("The Hour Keeper", row32([figures.hour_keeper(f) for f in range(3)], figures.hour_keeper(3)), 140, hp=110000, defense=50,
               flags=boss_flags, shots=[
         foe(0, "Hour Spark", 150, 60, 1600),
         foe(1, "Hour Spark", 140, 45, 2200, effects=[("Slowed", 1)]),
         foe(2, "Twinflame Orb", 180, 90, 1100),
     ])
     # the Starwright: 0 its spiral, 1 the sparks its rings burst into, 2 a ring's first four tiles
-    character("The Starwright", row32([art.starwright(f) for f in range(3)], art.starwright(1, strike=True)), 140, hp=170000, defense=80,
+    character("The Starwright", row32([figures.starwright(f) for f in range(3)], figures.starwright(1, strike=True)), 140, hp=170000, defense=80,
               flags=boss_flags, shots=[
         foe(0, "Star Ember", 160, 45, 4000),
         foe(1, "Star Ember", 170, 70, 1500, effects=[("Sick", 1)]),
@@ -300,29 +316,29 @@ def objects(types, s8, s32, c8, c32):
     ])
 
     # Ember of Neheh: a minion of the bridges and the keepers
-    frames = [art.wisp(f) for f in range(3)]
-    character("Ember of Neheh", (8, c8.add(frames, frames[2])), 110, hp=9000, defense=40, shots=[foe(0, NEHEH, 160, 60, 2000)])
+    frames = [figures.ember_of_neheh(f) for f in range(3)]
+    character("Ember of Neheh", (16, c16.add(frames, figures.ember_of_neheh(3))), 85, hp=9000, defense=40, shots=[foe(0, NEHEH, 160, 60, 2000)])
 
     # the trials' things, none of them hit by anything:
     # Oryx's wardstones, the Warden's anchors (alt: lit, a player by it)
-    stones = [c32.add([art.wardstone(lit)], art.wardstone(lit)) for lit in (False, True)]
+    stones = [c32.add([figures.wardstone(lit)], figures.wardstone(lit)) for lit in (False, True)]
     character("Oryx's Wardstone", (32, stones[0]), 120, enemy=False, flags=helper_flags, alts=stones[1:])
     # the Weigher's four stars, and what is carried to it
-    character("Star of the Weighing", row32([art.star_of_weighing(f) for f in range(3)]), 90, enemy=False, flags=helper_flags)
-    for name, img in (("Feather of Ma'at", art.feather_of_maat()), ("Heart of the Weighed", art.heart_of_weighed())):
+    character("Star of the Weighing", row32([figures.star_of_weighing(f) for f in range(3)]), 90, enemy=False, flags=helper_flags)
+    for name, img in (("Feather of Ma'at", figures.feather_of_maat()), ("Heart of the Weighed", figures.heart_of_weighed())):
         character(name, (32, c32.add([img], img)), 80, enemy=False, flags=helper_flags)
     # a player's reflection (the Mirror's trial): new clients draw the player's own look on it
-    frames = [art.reflection(f) for f in range(3)]
+    frames = [figures.reflection(f) for f in range(3)]
     e = character("Reflection of the Ka", row32(frames, frames[1]), 100, enemy=False, flags=("StasisImmune", "Reflection"))
     sub(e, "ShadowSize", 0)
 
     # the bridges he hasn't opened: a shimmer across the way (scenery, BehaviorDb.Duat.cs puts them)
     e = ET.Element("Object", {"type": types.get("Duat Seal", OBJECT_TYPES), "id": "Duat Seal"})
     sub(e, "Class", "GameObject")
-    first = s8.add(art.seal(0))
+    first = s8.add(figures.seal(0))
     texture(e, SHEET8[0], first)
     anim = sub(e, "Animation", prob="1.0")
-    for idx in [first] + [s8.add(art.seal(f)) for f in (1, 2, 3)]:
+    for idx in [first] + [s8.add(figures.seal(f)) for f in (1, 2, 3)]:
         texture(sub(anim, "Frame", time="0.15"), SHEET8[0], idx)
     sub(e, "Size", 100)
     sub(e, "ShadowSize", 0)
@@ -342,7 +358,7 @@ def objects(types, s8, s32, c8, c32):
     e = ET.Element("Object", {"type": types.get("Rift of the Duat: Part III", OBJECT_TYPES), "id": "Rift of the Duat: Part III"})
     sub(e, "Class", "Portal")
     sub(e, "LockedPortal")
-    cells = [s32.add(art.rift3(f)) for f in range(4)]
+    cells = [s32.add(figures.rift3(f)) for f in range(4)]
     texture(e, SHEET32[0], cells[0])
     anim = sub(e, "Animation", prob="1.0")
     for c in cells + cells[2:0:-1]:
@@ -414,26 +430,26 @@ def dist(x, y, c):
 
 def pattern(name, dx, dy, r):
     """What's laid into a platform at (dx, dy) from its middle, else its own stone (None):
-    - the dais: the sun he rolls at its middle, a gold band round it and twelve rays out to a
-      second band (the twelve hours of the night), then a ring of basalt set with stars;
+    - the dais: the sun he rolls at its middle (red, as the old walls paint Ra's disc), a gold
+      band round it and twelve wedges out to a second band, every other one a deeper lapis (the
+      twelve hours of the night), then a ring of basalt set with stars;
     - the Antechamber: a small sun and a band;
     - the landings and the Threshold: a gold band near their edge;
     - each keeper's arena: a gold band inside its rim."""
     d = math.hypot(dx, dy)
     if name == "Dais":
-        if d < 2.6:
+        if d < 3.0:
             return "Duat Sun"
         if 4.1 <= d < 5.1 or 11.9 <= d < 12.9:
             return "Duat Gold Band"
         if 5.1 <= d < 11.9:
-            a = math.atan2(dy, dx) / (2 * math.pi) * 12 % 1
-            if min(a, 1 - a) * 2 * math.pi / 12 * d < 0.5:
-                return "Duat Ray"
+            # twelve wedges, the night's hours, every other one a deeper lapis
+            return "Duat Hour" if int(math.atan2(dy, dx) / (2 * math.pi) * 12 + 12.5) % 2 else None
         if d >= 12.9:
             return "Duat Night Band"
         return None
     if name == "Antechamber":
-        return "Duat Sun" if d < 1.5 else "Duat Gold Band" if 3.2 <= d < 4.2 else None
+        return "Duat Sun" if d < 1.6 else "Duat Gold Band" if 3.2 <= d < 4.2 else None
     if r <= 6:
         return "Duat Gold Band" if r - 2.3 <= d < r - 1.3 else None
     return "Duat Gold Band" if r - 2.6 <= d < r - 1.6 else None
@@ -591,15 +607,16 @@ def write_layout(routes):
 
 def main():
     types = Types()
-    s8, s32 = Grid(8, 16), Grid(32, 8)
-    c8, c32 = Chars(8), Chars(32)
+    s8, s16, s32 = Grid(8, 16), Grid(16, 16), Grid(32, 8)
+    c16, c32 = Chars(16), Chars(32)
     levels = build_map()
     g = grounds(types, s8)
-    o = objects(types, s8, s32, c8, c32)
+    o = objects(types, s8, s16, s32, c16, c32)
     os.makedirs(IMAGES, exist_ok=True)
     s8.write(os.path.join(IMAGES, SHEET8[1]))
+    s16.write(os.path.join(IMAGES, SHEET16[1]))
     s32.write(os.path.join(IMAGES, SHEET32[1]))
-    c8.write(os.path.join(IMAGES, CHARS8[1]))
+    c16.write(os.path.join(IMAGES, CHARS16[1]))
     c32.write(os.path.join(IMAGES, CHARS32[1]))
     write_xml(OUT_XML["grounds"], "GroundTypes", g,
               "Generated by tools/build_duat.py: the Duat's floors and ways. Do not edit.")

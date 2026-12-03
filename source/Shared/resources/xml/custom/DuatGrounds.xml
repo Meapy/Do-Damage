@@ -61,8 +61,8 @@
 				</Texture>
 			</RandomTexture>
 		</Face>
-		<BlendPriority>11</BlendPriority>
-		<Color>0xD4A22C</Color>
+		<BlendPriority>10</BlendPriority>
+		<Color>0xB8382A</Color>
 	</Ground>
 	<Ground type="0x8E21" id="Duat Gold Band">
 		<RandomTexture>
@@ -91,10 +91,10 @@
 				</Texture>
 			</RandomTexture>
 		</Face>
-		<BlendPriority>11</BlendPriority>
+		<BlendPriority>10</BlendPriority>
 		<Color>0xD4A22C</Color>
 	</Ground>
-	<Ground type="0x8E22" id="Duat Ray">
+	<Ground type="0x8E28" id="Duat Hour">
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
@@ -108,80 +108,92 @@
 				<File>duat8x8</File>
 				<Index>0x12</Index>
 			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x13</Index>
+			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x14</Index>
+			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x15</Index>
+			</Texture>
 		</RandomTexture>
 		<Face>
 			<RandomTexture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x13</Index>
+					<Index>0x16</Index>
 				</Texture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x14</Index>
+					<Index>0x17</Index>
 				</Texture>
 			</RandomTexture>
 		</Face>
-		<BlendPriority>11</BlendPriority>
-		<Color>0xA57818</Color>
+		<BlendPriority>10</BlendPriority>
+		<Color>0x111C48</Color>
 	</Ground>
 	<Ground type="0x8E23" id="Duat Night Band">
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
-				<Index>0x15</Index>
-			</Texture>
-			<Texture>
-				<File>duat8x8</File>
-				<Index>0x16</Index>
-			</Texture>
-			<Texture>
-				<File>duat8x8</File>
-				<Index>0x17</Index>
-			</Texture>
-			<Texture>
-				<File>duat8x8</File>
 				<Index>0x18</Index>
+			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x19</Index>
+			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x1a</Index>
+			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x1b</Index>
 			</Texture>
 		</RandomTexture>
 		<Face>
 			<RandomTexture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x19</Index>
+					<Index>0x1c</Index>
 				</Texture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x1a</Index>
+					<Index>0x1d</Index>
 				</Texture>
 			</RandomTexture>
 		</Face>
-		<BlendPriority>11</BlendPriority>
+		<BlendPriority>10</BlendPriority>
 		<Color>0x131722</Color>
 	</Ground>
 	<Ground type="0x8E02" id="Duat Rim">
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
-				<Index>0x1b</Index>
+				<Index>0x1e</Index>
 			</Texture>
 			<Texture>
 				<File>duat8x8</File>
-				<Index>0x1c</Index>
+				<Index>0x1f</Index>
 			</Texture>
 			<Texture>
 				<File>duat8x8</File>
-				<Index>0x1d</Index>
+				<Index>0x20</Index>
 			</Texture>
 		</RandomTexture>
 		<Face>
 			<RandomTexture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x1e</Index>
+					<Index>0x21</Index>
 				</Texture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x1f</Index>
+					<Index>0x22</Index>
 				</Texture>
 			</RandomTexture>
 		</Face>
@@ -193,30 +205,30 @@
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
-				<Index>0x20</Index>
-			</Texture>
-			<Texture>
-				<File>duat8x8</File>
-				<Index>0x21</Index>
-			</Texture>
-			<Texture>
-				<File>duat8x8</File>
-				<Index>0x22</Index>
-			</Texture>
-			<Texture>
-				<File>duat8x8</File>
 				<Index>0x23</Index>
+			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x24</Index>
+			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x25</Index>
+			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x26</Index>
 			</Texture>
 		</RandomTexture>
 		<Face>
 			<RandomTexture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x24</Index>
+					<Index>0x27</Index>
 				</Texture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x25</Index>
+					<Index>0x28</Index>
 				</Texture>
 			</RandomTexture>
 		</Face>
@@ -227,30 +239,30 @@
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
-				<Index>0x26</Index>
-			</Texture>
-			<Texture>
-				<File>duat8x8</File>
-				<Index>0x27</Index>
-			</Texture>
-			<Texture>
-				<File>duat8x8</File>
-				<Index>0x28</Index>
-			</Texture>
-			<Texture>
-				<File>duat8x8</File>
 				<Index>0x29</Index>
+			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x2a</Index>
+			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x2b</Index>
+			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x2c</Index>
 			</Texture>
 		</RandomTexture>
 		<Face>
 			<RandomTexture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x2a</Index>
+					<Index>0x2d</Index>
 				</Texture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x2b</Index>
+					<Index>0x2e</Index>
 				</Texture>
 			</RandomTexture>
 		</Face>
@@ -263,18 +275,6 @@
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
-				<Index>0x2c</Index>
-			</Texture>
-			<Texture>
-				<File>duat8x8</File>
-				<Index>0x2d</Index>
-			</Texture>
-			<Texture>
-				<File>duat8x8</File>
-				<Index>0x2e</Index>
-			</Texture>
-			<Texture>
-				<File>duat8x8</File>
 				<Index>0x2f</Index>
 			</Texture>
 			<Texture>
@@ -285,24 +285,14 @@
 				<File>duat8x8</File>
 				<Index>0x31</Index>
 			</Texture>
-		</RandomTexture>
-		<Face>
-			<RandomTexture>
-				<Texture>
-					<File>duat8x8</File>
-					<Index>0x32</Index>
-				</Texture>
-				<Texture>
-					<File>duat8x8</File>
-					<Index>0x33</Index>
-				</Texture>
-			</RandomTexture>
-		</Face>
-		<BlendPriority>10</BlendPriority>
-		<Color>0xD8D9E4</Color>
-	</Ground>
-	<Ground type="0x8E05" id="Duat Ember Ash">
-		<RandomTexture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x32</Index>
+			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x33</Index>
+			</Texture>
 			<Texture>
 				<File>duat8x8</File>
 				<Index>0x34</Index>
@@ -329,9 +319,9 @@
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0x191C24</Color>
+		<Color>0xD8D9E4</Color>
 	</Ground>
-	<Ground type="0x8E11" id="Duat Forged Ash">
+	<Ground type="0x8E05" id="Duat Ember Ash">
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
@@ -359,11 +349,9 @@
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<MinDamage>110</MinDamage>
-		<MaxDamage>140</MaxDamage>
-		<Color>0xA6F6FF</Color>
+		<Color>0x191C24</Color>
 	</Ground>
-	<Ground type="0x8E06" id="Duat Nebula Stone">
+	<Ground type="0x8E11" id="Duat Forged Ash">
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
@@ -377,28 +365,30 @@
 				<File>duat8x8</File>
 				<Index>0x40</Index>
 			</Texture>
-			<Texture>
-				<File>duat8x8</File>
-				<Index>0x41</Index>
-			</Texture>
 		</RandomTexture>
 		<Face>
 			<RandomTexture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x42</Index>
+					<Index>0x41</Index>
 				</Texture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x43</Index>
+					<Index>0x42</Index>
 				</Texture>
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0x0A2D36</Color>
+		<MinDamage>110</MinDamage>
+		<MaxDamage>140</MaxDamage>
+		<Color>0xA6F6FF</Color>
 	</Ground>
-	<Ground type="0x8E07" id="Duat Orrery Brass">
+	<Ground type="0x8E06" id="Duat Nebula Stone">
 		<RandomTexture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x43</Index>
+			</Texture>
 			<Texture>
 				<File>duat8x8</File>
 				<Index>0x44</Index>
@@ -411,28 +401,28 @@
 				<File>duat8x8</File>
 				<Index>0x46</Index>
 			</Texture>
-			<Texture>
-				<File>duat8x8</File>
-				<Index>0x47</Index>
-			</Texture>
 		</RandomTexture>
 		<Face>
 			<RandomTexture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x48</Index>
+					<Index>0x47</Index>
 				</Texture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x49</Index>
+					<Index>0x48</Index>
 				</Texture>
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0x8E5E20</Color>
+		<Color>0x0A2D36</Color>
 	</Ground>
-	<Ground type="0x8E08" id="Duat Weighing Floor">
+	<Ground type="0x8E07" id="Duat Orrery Brass">
 		<RandomTexture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x49</Index>
+			</Texture>
 			<Texture>
 				<File>duat8x8</File>
 				<Index>0x4a</Index>
@@ -445,28 +435,28 @@
 				<File>duat8x8</File>
 				<Index>0x4c</Index>
 			</Texture>
-			<Texture>
-				<File>duat8x8</File>
-				<Index>0x4d</Index>
-			</Texture>
 		</RandomTexture>
 		<Face>
 			<RandomTexture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x4e</Index>
+					<Index>0x4d</Index>
 				</Texture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x4f</Index>
+					<Index>0x4e</Index>
 				</Texture>
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0xC0AA7E</Color>
+		<Color>0x8E5E20</Color>
 	</Ground>
-	<Ground type="0x8E12" id="Duat Shade Violet">
+	<Ground type="0x8E08" id="Duat Weighing Floor">
 		<RandomTexture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x4f</Index>
+			</Texture>
 			<Texture>
 				<File>duat8x8</File>
 				<Index>0x50</Index>
@@ -493,9 +483,9 @@
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0x1C1034</Color>
+		<Color>0xC0AA7E</Color>
 	</Ground>
-	<Ground type="0x8E13" id="Duat Shade Teal">
+	<Ground type="0x8E12" id="Duat Shade Violet">
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
@@ -523,9 +513,9 @@
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0x07252C</Color>
+		<Color>0x1C1034</Color>
 	</Ground>
-	<Ground type="0x8E14" id="Duat Shade Moss">
+	<Ground type="0x8E13" id="Duat Shade Teal">
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
@@ -553,9 +543,9 @@
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0x121C0A</Color>
+		<Color>0x07252C</Color>
 	</Ground>
-	<Ground type="0x8E15" id="Duat Shade Void">
+	<Ground type="0x8E14" id="Duat Shade Moss">
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
@@ -583,9 +573,9 @@
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0x050508</Color>
+		<Color>0x121C0A</Color>
 	</Ground>
-	<Ground type="0x8E16" id="Duat Chain Inlay">
+	<Ground type="0x8E15" id="Duat Shade Void">
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
@@ -613,9 +603,9 @@
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0x232733</Color>
+		<Color>0x050508</Color>
 	</Ground>
-	<Ground type="0x8E17" id="Duat Scale Inlay">
+	<Ground type="0x8E16" id="Duat Chain Inlay">
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
@@ -643,9 +633,9 @@
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0xA57818</Color>
+		<Color>0x232733</Color>
 	</Ground>
-	<Ground type="0x8E18" id="Duat Mirror Inlay">
+	<Ground type="0x8E17" id="Duat Scale Inlay">
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
@@ -673,9 +663,9 @@
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0x7890A8</Color>
+		<Color>0xA57818</Color>
 	</Ground>
-	<Ground type="0x8E19" id="Duat Hour Inlay">
+	<Ground type="0x8E18" id="Duat Mirror Inlay">
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
@@ -703,9 +693,9 @@
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0xA57818</Color>
+		<Color>0x7890A8</Color>
 	</Ground>
-	<Ground type="0x8E1A" id="Duat Forge Seam">
+	<Ground type="0x8E19" id="Duat Hour Inlay">
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
@@ -733,9 +723,9 @@
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0x27C6E4</Color>
+		<Color>0xA57818</Color>
 	</Ground>
-	<Ground type="0x8E1B" id="Duat Spent Stone">
+	<Ground type="0x8E1A" id="Duat Forge Seam">
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
@@ -763,9 +753,9 @@
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0x46484E</Color>
+		<Color>0x27C6E4</Color>
 	</Ground>
-	<Ground type="0x8E1C" id="Duat Spent Inlay">
+	<Ground type="0x8E1B" id="Duat Spent Stone">
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
@@ -775,28 +765,28 @@
 				<File>duat8x8</File>
 				<Index>0x83</Index>
 			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x84</Index>
+			</Texture>
 		</RandomTexture>
 		<Face>
 			<RandomTexture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x84</Index>
+					<Index>0x85</Index>
 				</Texture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x85</Index>
+					<Index>0x86</Index>
 				</Texture>
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0x5E6066</Color>
+		<Color>0x46484E</Color>
 	</Ground>
-	<Ground type="0x8E1D" id="Duat Failed Stone">
+	<Ground type="0x8E1C" id="Duat Spent Inlay">
 		<RandomTexture>
-			<Texture>
-				<File>duat8x8</File>
-				<Index>0x86</Index>
-			</Texture>
 			<Texture>
 				<File>duat8x8</File>
 				<Index>0x87</Index>
@@ -819,9 +809,9 @@
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0x3A0E12</Color>
+		<Color>0x5E6066</Color>
 	</Ground>
-	<Ground type="0x8E1E" id="Duat Failed Inlay">
+	<Ground type="0x8E1D" id="Duat Failed Stone">
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
@@ -831,28 +821,28 @@
 				<File>duat8x8</File>
 				<Index>0x8c</Index>
 			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0x8d</Index>
+			</Texture>
 		</RandomTexture>
 		<Face>
 			<RandomTexture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x8d</Index>
+					<Index>0x8e</Index>
 				</Texture>
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0x8e</Index>
+					<Index>0x8f</Index>
 				</Texture>
 			</RandomTexture>
 		</Face>
 		<BlendPriority>10</BlendPriority>
-		<Color>0x5A1C20</Color>
+		<Color>0x3A0E12</Color>
 	</Ground>
-	<Ground type="0x8E09" id="Duat Black Floor">
+	<Ground type="0x8E1E" id="Duat Failed Inlay">
 		<RandomTexture>
-			<Texture>
-				<File>duat8x8</File>
-				<Index>0x8f</Index>
-			</Texture>
 			<Texture>
 				<File>duat8x8</File>
 				<Index>0x90</Index>
@@ -862,20 +852,23 @@
 				<Index>0x91</Index>
 			</Texture>
 		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-		<NoUnderside />
-		<Color>0x050507</Color>
+		<Face>
+			<RandomTexture>
+				<Texture>
+					<File>duat8x8</File>
+					<Index>0x92</Index>
+				</Texture>
+				<Texture>
+					<File>duat8x8</File>
+					<Index>0x93</Index>
+				</Texture>
+			</RandomTexture>
+		</Face>
+		<BlendPriority>10</BlendPriority>
+		<Color>0x5A1C20</Color>
 	</Ground>
-	<Ground type="0x8E0F" id="Duat Underside Rock">
+	<Ground type="0x8E09" id="Duat Black Floor">
 		<RandomTexture>
-			<Texture>
-				<File>duat8x8</File>
-				<Index>0x92</Index>
-			</Texture>
-			<Texture>
-				<File>duat8x8</File>
-				<Index>0x93</Index>
-			</Texture>
 			<Texture>
 				<File>duat8x8</File>
 				<Index>0x94</Index>
@@ -888,16 +881,17 @@
 				<File>duat8x8</File>
 				<Index>0x96</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+		<NoUnderside />
+		<Color>0x050507</Color>
+	</Ground>
+	<Ground type="0x8E0F" id="Duat Underside Rock">
+		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
 				<Index>0x97</Index>
 			</Texture>
-		</RandomTexture>
-		<NoWalk />
-		<Color>0x131722</Color>
-	</Ground>
-	<Ground type="0x8E10" id="Duat Underside Rim">
-		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
 				<Index>0x98</Index>
@@ -914,26 +908,20 @@
 				<File>duat8x8</File>
 				<Index>0x9b</Index>
 			</Texture>
-		</RandomTexture>
-		<NoWalk />
-		<Color>0x18295E</Color>
-	</Ground>
-	<Ground type="0x8E24" id="Duat Underside Lip">
-		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
 				<Index>0x9c</Index>
 			</Texture>
+		</RandomTexture>
+		<NoWalk />
+		<Color>0x131722</Color>
+	</Ground>
+	<Ground type="0x8E10" id="Duat Underside Rim">
+		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
 				<Index>0x9d</Index>
 			</Texture>
-		</RandomTexture>
-		<NoWalk />
-		<Color>0xD4A22C</Color>
-	</Ground>
-	<Ground type="0x8E25" id="Duat Underside Glyph">
-		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
 				<Index>0x9e</Index>
@@ -946,9 +934,41 @@
 				<File>duat8x8</File>
 				<Index>0xa0</Index>
 			</Texture>
+		</RandomTexture>
+		<NoWalk />
+		<Color>0x18295E</Color>
+	</Ground>
+	<Ground type="0x8E24" id="Duat Underside Lip">
+		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
 				<Index>0xa1</Index>
+			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0xa2</Index>
+			</Texture>
+		</RandomTexture>
+		<NoWalk />
+		<Color>0xD4A22C</Color>
+	</Ground>
+	<Ground type="0x8E25" id="Duat Underside Glyph">
+		<RandomTexture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0xa3</Index>
+			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0xa4</Index>
+			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0xa5</Index>
+			</Texture>
+			<Texture>
+				<File>duat8x8</File>
+				<Index>0xa6</Index>
 			</Texture>
 		</RandomTexture>
 		<NoWalk />
@@ -958,11 +978,11 @@
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
-				<Index>0xa2</Index>
+				<Index>0xa7</Index>
 			</Texture>
 			<Texture>
 				<File>duat8x8</File>
-				<Index>0xa3</Index>
+				<Index>0xa8</Index>
 			</Texture>
 		</RandomTexture>
 		<NoWalk />
@@ -972,11 +992,11 @@
 		<RandomTexture>
 			<Texture>
 				<File>duat8x8</File>
-				<Index>0xa4</Index>
+				<Index>0xa9</Index>
 			</Texture>
 			<Texture>
 				<File>duat8x8</File>
-				<Index>0xa5</Index>
+				<Index>0xaa</Index>
 			</Texture>
 		</RandomTexture>
 		<NoWalk />

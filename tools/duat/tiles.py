@@ -1,4 +1,4 @@
-"""The Duat's floors and the temple under them, 8x8 (tools/build_duat.py, tools/duat/art.py).
+"""The Duat's floors and the temple under them, 8x8 (tools/build_duat.py).
 
 The look: a night temple of lapis lazuli and basalt laid with gold, its ways of pale sandstone,
 each keeper's arena of its own stone. Each floor is a few pictures (a ground's RandomTexture);
@@ -28,6 +28,8 @@ TEAL = ("#03141a", "#062026", "#0a2d36", "#103e4a", "#1a5664", "#2e7a8a")
 CYAN = ("#06303e", "#0d7590", "#27c6e4", "#a6f6ff")
 LIME = ("#223e06", "#4f8e10", "#97de26", "#e4ff9c")
 SILVER = ("#4a586c", "#7890a8", "#bcd2e2", "#f2fbff")
+NIGHT_LAPIS = ("#05091c", "#080f2a", "#0c1538", "#111c48", "#18275e", "#223478")
+CARNELIAN = ("#3a0a0a", "#6e1612", "#9c2a1e", "#c4402a", "#e8704a")
 
 
 def hexc(h):
@@ -107,31 +109,31 @@ def dais(seed):
 
 
 def sun(seed):
-    # the gold of the sun he rolls, beaten: soft hammer marks, a glint
+    # the sun he rolls, red as the old walls paint Ra's disc: carnelian, polished, a fleck of
+    # gold here and there (its gold ring is the band round it)
     rnd = random.Random(seed)
-    t = Tile(GOLD[3])
+    t = Tile(CARNELIAN[2])
     for y in range(8):
         for x in range(8):
             r = rnd.random()
-            t.set(x, y, GOLD[3] if r < .55 else GOLD[4] if r < .75 else GOLD[2])
-    for _ in range(2):
-        x, y = rnd.randint(0, 6), rnd.randint(0, 6)
-        t.set(x, y, GOLD[5])
-        t.set(x + 1, y + 1, GOLD[2])
+            t.set(x, y, CARNELIAN[2] if r < .55 else CARNELIAN[3] if r < .8 else CARNELIAN[1])
+    x, y = rnd.randint(1, 6), rnd.randint(1, 6)
+    t.set(x, y, GOLD[3])
+    if seed % 2:
+        t.set(x + 1, y, CARNELIAN[4])
     return t
 
 
 def gold_band(seed):
-    # a band of gold laid in the stone: polished, a glint or two
+    # a band of gold laid in the stone: beaten, not mirror-bright (bright gold blooms), a glint
     rnd = random.Random(seed)
-    t = Tile(GOLD[3])
+    t = Tile(GOLD[2])
     for y in range(8):
         for x in range(8):
             r = rnd.random()
-            t.set(x, y, GOLD[3] if r < .7 else GOLD[4] if r < .9 else GOLD[2])
+            t.set(x, y, GOLD[2] if r < .55 else GOLD[3] if r < .88 else mix(GOLD[2], GOLD[1], .5))
     x, y = rnd.randint(1, 6), rnd.randint(1, 6)
-    t.set(x, y, GOLD[5])
-    t.set(x + 1, y, GOLD[4])
+    t.set(x, y, GOLD[4])
     return t
 
 
@@ -143,6 +145,18 @@ def ray(seed):
         for x in range(8):
             r = rnd.random()
             t.set(x, y, GOLD[2] if r < .6 else GOLD[1] if r < .85 else GOLD[3])
+    return t
+
+
+def hour(seed):
+    # one of the night's twelve hours, a wedge of the dais between his sun's rings: a deeper
+    # lapis, a star of the hour in one slab in six
+    rnd = random.Random(seed)
+    t = slab(seed + 21, NIGHT_LAPIS, flecks=(GOLD[2],), fleck_n=seed % 2, soft=True)
+    if seed == 0:
+        x, y = rnd.randint(2, 5), rnd.randint(2, 5)
+        t.set(x, y, GOLD[4])
+        t.set(x + 1, y, GOLD[2]); t.set(x - 1, y, GOLD[2]); t.set(x, y - 1, GOLD[2]); t.set(x, y + 1, GOLD[2])
     return t
 
 
@@ -218,7 +232,7 @@ def path(seed):
 
 def marble(seed):
     # Oryx's Elysium marble: white, a grey vein wandering across, gold in it here and there; one
-    # slab in six cracked through to the void
+    # slab in eight with a hairline crack, the void's light just showing in it
     rnd = random.Random(seed)
     t = slab(seed + 3, MARBLE, soft=True)
     y = rnd.randint(1, 6)
@@ -226,9 +240,9 @@ def marble(seed):
         if rnd.random() < .45:
             y = max(1, min(6, y + rnd.choice((-1, 1))))
         t.set(x, y, MARBLE[1] if (x + seed) % 5 else GOLD[3])
-    if seed % 6 == 5:
+    if seed % 8 == 7:
         cx, cy = rnd.randint(2, 5), rnd.randint(2, 4)
-        stamp(t, ["a.", ".a", "ab", ".a"], {"a": BASALT[0], "b": "#c8d0ff"}, cx, cy)
+        stamp(t, ["a.", ".a", "ab", ".a"], {"a": MARBLE[0], "b": "#c8d0ff"}, cx, cy)
     return t
 
 
@@ -345,14 +359,13 @@ SHADE_VOID = ("#010102", "#030305", "#050508", "#08080c", "#0c0c12", "#14141c")
 
 # a keeper's arena laid with its trial's shape (DuatMap.Motif): squares filled edge to edge
 def chain_inlay(seed):
-    # dark iron let into the marble, a link's glint
-    rnd = random.Random(seed)
-    t = Tile(IRON[3])
-    for y in range(8):
-        for x in range(8):
-            r = rnd.random()
-            t.set(x, y, IRON[3] if r < .6 else IRON[4] if r < .8 else IRON[2])
-    t.set(rnd.randint(1, 6), rnd.randint(1, 6), MARBLE[3])
+    # a chain of iron laid into the marble, a link a slab, lying one way or the other
+    t = marble(seed + 11)
+    link = (["..aaaa..", ".abbbba.", "ab....ca", "ab....ca", ".acccca.", "..aaaa.."] if seed % 2 == 0 else
+            ["..aa..", ".abca.", "ab..ca", "ab..ca", "ab..ca", "ab..ca", ".abca.", "..aa.."])
+    stamp(t, link, {"a": IRON[1], "b": IRON[4], "c": IRON[2]}, 0 if seed % 2 == 0 else 1, 1 if seed % 2 == 0 else 0)
+    if seed == 2:
+        t.set(2, 1, MARBLE[5])
     return t
 
 
@@ -424,12 +437,12 @@ FLOORS = {
     "Duat Dais": (dais, 4),
     "Duat Sun": (sun, 3),
     "Duat Gold Band": (gold_band, 3),
-    "Duat Ray": (ray, 3),
+    "Duat Hour": (hour, 6),
     "Duat Night Band": (night_band, 4),
     "Duat Rim": (rim, 3),
     "Duat Starstone": (starstone, 4),
     "Duat Path": (path, 4),
-    "Duat Marble": (marble, 6),
+    "Duat Marble": (marble, 8),
     "Duat Weighing Floor": (weighing, 4),
     "Duat Nebula Stone": (nebula, 4),
     "Duat Orrery Brass": (orrery, 4),

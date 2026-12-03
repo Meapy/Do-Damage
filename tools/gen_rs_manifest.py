@@ -44,8 +44,9 @@ RS_ONLY_SETS = [
     # the Ice Tomb's floors, walls, scenery and shots (tools/build_ice_tomb.py)
     ("iceTomb8x8", "kabam/rotmg/assets/custom/images/IceTomb8x8.png", 8, 8),
     ("iceTomb16x16", "kabam/rotmg/assets/custom/images/IceTomb16x16.png", 16, 16),
-    # the Duat's floors, shots, Wardblade and sealed Rift (tools/build_duat.py)
+    # the Duat's floors and temple, its shots, the trials' things and the sealed Rift (tools/build_duat.py)
     ("duat8x8", "kabam/rotmg/assets/custom/images/Duat8x8.png", 8, 8),
+    ("duat16x16", "kabam/rotmg/assets/custom/images/Duat16x16.png", 16, 16),
     ("duat32x32", "kabam/rotmg/assets/custom/images/Duat32x32.png", 32, 32),
     # the Divine Forge and the Enchanter, and the imprints' wisps and bolt (tools/draw_forge_sprite.py)
     ("customAssets32x32", "kabam/rotmg/assets/custom/images/CustomAssets32x32.png", 32, 32),
@@ -222,7 +223,7 @@ RS_ONLY_CHARS = [
     ("iceTombChars16x16", "kabam/rotmg/assets/custom/images/IceTombChars16x16.png", 16, 16, 112, 16, "right"),
     ("iceTombChars32x32", "kabam/rotmg/assets/custom/images/IceTombChars32x32.png", 32, 32, 224, 32, "right"),
     # Kheperu, his copies, the keepers and the minions of the Duat (tools/build_duat.py)
-    ("duatChars8x8", "kabam/rotmg/assets/custom/images/DuatChars8x8.png", 8, 8, 56, 8, "right"),
+    ("duatChars16x16", "kabam/rotmg/assets/custom/images/DuatChars16x16.png", 16, 16, 112, 16, "right"),
     ("duatChars32x32", "kabam/rotmg/assets/custom/images/DuatChars32x32.png", 32, 32, 224, 32, "right"),
 ]
 # (name, file): 3D models only the Rust client draws: the Nexus garden's houses, teahouse,

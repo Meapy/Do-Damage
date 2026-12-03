@@ -3,71 +3,71 @@
 	<Object type="0x8E40" id="Djet Shard">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>duat8x8</File>
-			<Index>0xa6</Index>
+			<File>duat16x16</File>
+			<Index>0x00</Index>
 		</Texture>
 	</Object>
 	<Object type="0x8E41" id="Neheh Flame">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>duat8x8</File>
-			<Index>0xa7</Index>
+			<File>duat16x16</File>
+			<Index>0x01</Index>
 		</Texture>
 	</Object>
 	<Object type="0x8E42" id="Twinflame Orb">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>duat8x8</File>
-			<Index>0xa8</Index>
+			<File>duat16x16</File>
+			<Index>0x02</Index>
 		</Texture>
 	</Object>
 	<Object type="0x8E4B" id="Wardlight">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>duat8x8</File>
-			<Index>0xa9</Index>
+			<File>duat16x16</File>
+			<Index>0x03</Index>
 		</Texture>
 	</Object>
 	<Object type="0x8E4C" id="Star Ember">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>duat8x8</File>
-			<Index>0xaa</Index>
+			<File>duat16x16</File>
+			<Index>0x04</Index>
 		</Texture>
 	</Object>
 	<Object type="0x8E4D" id="Hour Spark">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>duat8x8</File>
-			<Index>0xab</Index>
+			<File>duat16x16</File>
+			<Index>0x05</Index>
 		</Texture>
 	</Object>
 	<Object type="0x8E4E" id="Unbound Flame">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>duat8x8</File>
-			<Index>0xac</Index>
+			<File>duat16x16</File>
+			<Index>0x06</Index>
 		</Texture>
 	</Object>
 	<Object type="0x8E5C" id="Gold Ray">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>duat8x8</File>
-			<Index>0xad</Index>
+			<File>duat16x16</File>
+			<Index>0x07</Index>
 		</Texture>
 	</Object>
 	<Object type="0x8E5D" id="Turquoise Ray">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>duat8x8</File>
-			<Index>0xae</Index>
+			<File>duat16x16</File>
+			<Index>0x08</Index>
 		</Texture>
 	</Object>
 	<Object type="0x8E5E" id="Mirror Shard">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>duat8x8</File>
-			<Index>0xaf</Index>
+			<File>duat16x16</File>
+			<Index>0x09</Index>
 		</Texture>
 	</Object>
 	<Object type="0x8E43" id="Kheperu, the Many-Formed">
@@ -120,6 +120,7 @@
 			<Size>110</Size>
 			<MultiHit />
 			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
+			<ParticleTrail intensity="0.5" lifetimeMS="350">0x5AE0FF</ParticleTrail>
 		</Projectile>
 		<Projectile id="2">
 			<ObjectId>Neheh Flame</ObjectId>
@@ -129,6 +130,7 @@
 			<Size>110</Size>
 			<MultiHit />
 			<ConditionEffect duration="1.5">Sick</ConditionEffect>
+			<ParticleTrail intensity="0.5" lifetimeMS="350">0xB4F040</ParticleTrail>
 		</Projectile>
 		<Projectile id="3">
 			<ObjectId>Djet Shard</ObjectId>
@@ -165,6 +167,7 @@
 			<MultiHit />
 			<ConditionEffect duration="1">Slowed</ConditionEffect>
 			<ConditionEffect duration="1">Sick</ConditionEffect>
+			<ParticleTrail intensity="0.8" lifetimeMS="500">0xD8FFF4</ParticleTrail>
 		</Projectile>
 		<Projectile id="7">
 			<ObjectId>Djet Shard</ObjectId>
@@ -174,6 +177,7 @@
 			<Size>150</Size>
 			<MultiHit />
 			<ConditionEffect duration="2">Slowed</ConditionEffect>
+			<ParticleTrail intensity="0.8" lifetimeMS="500">0x5AE0FF</ParticleTrail>
 		</Projectile>
 		<Level>20</Level>
 	</Object>
@@ -512,12 +516,12 @@
 		<Class>Character</Class>
 		<Enemy />
 		<AnimatedTexture>
-			<File>duatChars8x8</File>
+			<File>duatChars16x16</File>
 			<Index>0</Index>
 		</AnimatedTexture>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>110</Size>
+		<Size>85</Size>
 		<MaxHitPoints>9000</MaxHitPoints>
 		<Defense>40</Defense>
 		<Projectile id="0">
@@ -600,31 +604,31 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>duat8x8</File>
-			<Index>0xb0</Index>
+			<Index>0xab</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xb0</Index>
+					<Index>0xab</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xb1</Index>
+					<Index>0xac</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xb2</Index>
+					<Index>0xad</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xb3</Index>
+					<Index>0xae</Index>
 				</Texture>
 			</Frame>
 		</Animation>

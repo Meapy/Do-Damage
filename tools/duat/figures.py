@@ -1,0 +1,1118 @@
+"""The Duat's figures, its trials' things and its shots (tools/build_duat.py).
+
+Kheperu, the Many-Formed, is Khepri of the old myths as the Duat's own god: a scarab for a head,
+the sun he rolls through the night above it, wings of a scarab spread behind him (Djet's cyan on
+his right hand, Neheh's lime on his left) and a flame of each in his hands, the broad collar and
+linen of the old gods. His last form is the scarab itself, black as the night between the stars,
+the sun in its forelegs. His keepers are the Duat's: the Warden of the Seal (Oryx's marble jailer),
+the Weigher of Stars (the jackal who weighs the heart), the Mirror of the Ka, the Hour Keeper (a
+goddess of the night's hours, a star on her head) and the Starwright (the smith of the gods).
+
+Drawn as the Crucible's and the Black Between's are (tools/black_between/bosses.py): shapes shaded
+from the upper left in four-tone ramps, hand-placed details, no outline of their own (the client
+draws it). No faint glow round a figure or a thing: the client outlines every pixel that isn't
+clear, so a halo comes out as a dark disc; light is drawn as solid pixels (sparks, motes, lit
+edges). The shots keep the Crucible's one-pixel glow (`_halo`), which reads as a soft edge.
+Shots are 16x16, pointing right, the way they fly; the client draws them the size an 8x8 would be."""
+import math
+import os
+import random
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from black_between.bosses import Canvas, C, R, poly_mask, ell_mask, sparkle, orb, spectral  # noqa: E402
+from crucible.bosses import rect_mask, line, thick, glow_ring  # noqa: E402
+
+CYAN = R("#06303e", "#0d7590", "#27c6e4", "#a6f6ff")
+LIME = R("#223e06", "#4f8e10", "#97de26", "#e4ff9c")
+GOLD = R("#6e4a10", "#a57818", "#d4a22c", "#f6dc78")
+GOLD_HI = "#fff4c0"
+LAPIS = R("#111d47", "#1c2f6b", "#2c4690", "#4a6cc0")
+NIGHT = R("#0a0f24", "#141c3e", "#22305e", "#34488a")      # his skin, the night's blue
+LINEN = R("#9a96a0", "#cac6cc", "#e8e4e6", "#fcfaf6")
+SCARAB = R("#06141a", "#0c2e30", "#17584c", "#2e8c6a")    # the carapace, its sheen added
+TURQ = R("#0c4a4a", "#138080", "#2ab8a8", "#8ae8dc")
+MARBLE = R("#8c90a6", "#b4b8cc", "#d8dae6", "#f6f6fc")
+BLACK = R("#06060a", "#101018", "#1c1c28", "#2e2e40")
+SILVER = R("#4a586c", "#7890a8", "#bcd2e2", "#f2fbff")
+BRONZE = R("#4a2c0e", "#7a4e18", "#b07a2c", "#e0aa52")
+RED = R("#4a0a10", "#8a1a20", "#c8343a", "#f07a6a")
+WHITE = "#ffffff"
+
+
+def flame(cv, cx, base, h, w, ramp, frame, seed=0, lean=0.0, gap=None):
+    """A living flame, white at its heart: a teardrop licking upward, moving with the frame. With
+    `gap`, a ring of that colour round it where it's drawn over something, so it stands clear."""
+    pts, mid = set(), {}
+    for y in range(int(base - h), int(base) + 1):
+        t = (base - y) / h
+        if t < 0 or t > 1:
+            continue
+        half = w * .5 * min(1, t * 4 + .45) * (1 - t) ** .8
+        wob = math.sin(t * 5.5 - frame * 2.1 + seed) * t * 1.2 + lean * t * h * .3
+        mid[y] = cx + wob
+        for x in range(int(cx - half + wob) - 1, int(cx + half + wob) + 2):
+            if abs(x + .5 - (cx + wob)) <= half:
+                pts.add((x, y))
+    rnd = random.Random(seed * 13 + frame)
+    if mid:
+        tip = mid[min(mid)]
+        side = rnd.choice((-1, 1))
+        pts.add((int(tip + side * .5), int(base - h)))
+        pts.add((int(tip - side * .5), int(base - h) - 1))
+    if gap:
+        for (x, y) in pts:
+            for dx, dy in ((1, 0), (-1, 0), (0, -1), (0, 1)):
+                q = (x + dx, y + dy)
+                if q not in pts and cv.get(*q)[3]:
+                    cv.px(*q, gap)
+    for (x, y) in pts:
+        t = (base - y) / h
+        m = mid.get(y, cx)
+        d = abs(x + .5 - m)
+        edge = (x - 1, y) not in pts or (x + 1, y) not in pts or (x, y - 1) not in pts
+        if t < .45 and d < 1.1:
+            c = WHITE
+        elif t < .7 and d < 1.5:
+            c = ramp[3]
+        elif edge:
+            c = ramp[2]
+        else:
+            c = ramp[3] if t < .3 else ramp[2]
+        cv.px(x, y, c)
+    # the flame's foot: its darker root
+    for (x, y) in pts:
+        if (x, y + 1) not in pts and (base - y) / h < .15:
+            cv.px(x, y, ramp[1])
+
+
+def halo(cv, x, y, r, c, a=70):
+    for (gx, gy) in ell_mask(x, y, r, r):
+        if cv.get(gx, gy)[3] == 0:
+            cv.px(gx, gy, c, a)
+
+
+# =================================================================================================
+# Kheperu, the Many-Formed
+
+def _sun(cv, x, y, r, f, blaze=False):
+    """The sun he rolls: a disc of gold, lit from the upper left; blazing, its rays round it."""
+    m = ell_mask(x, y, r, r)
+    cv.shade(m, GOLD, grad=lambda px, py: 3 if (px - x) + (py - y) < -r * .5 else 2 if (px - x) + (py - y) < r * .6 else 1)
+    cv.px(x - r * .5, y - r * .5, GOLD_HI)
+    cv.px(x - r * .5 + 1, y - r * .5, GOLD[3])
+    cv.px(x - r * .5, y - r * .5 + 1, GOLD[3])
+    rays = 8 if blaze else 4
+    for k in range(rays):
+        a = k * 2 * math.pi / rays + (math.pi / 4 if not blaze else f * .2)
+        for dd in ((1.4, 2.4) if blaze else (1.2,)):
+            cv.px(x + math.cos(a) * (r + dd), y + math.sin(a) * (r + dd), GOLD_HI if (k + f) % 2 else GOLD[3])
+
+
+SCARAB_HEAD = [
+    # an 11-wide scarab seen from above, as his head: k dark, h its sheen, H the lit side, m the
+    # shadowed, e his eyes, g the seam of its wing cases (gold), L the lime light on its far edge
+    "...k.k.k...",
+    "..kHhhhmk..",
+    ".ekHhhhmke.",
+    "..kmhhmmk..",
+    ".kHHhhhhmk.",
+    "kHHhhhhhmLk",
+    "kHhhhhhhmmk",
+    ".kmmmgmmmk.",
+    "kHhhmgmhmLk",
+    "kHhhmgmhmmk",
+    ".kHhmgmhmk.",
+    "..kkmgmkk..",
+]
+
+
+def _scarab_head(cv, cx, top, f, glow=True):
+    """His head: a scarab seen from above, as the old painters gave him; its sheen cyan on the lit
+    side, lime on the far edge, his eyes burning at the sides of its head."""
+    pal = {"k": SCARAB[0], "h": SCARAB[2], "H": CYAN[2], "m": SCARAB[1], "g": GOLD[2], "L": LIME[2],
+           "e": (CYAN[3] if f != 1 else WHITE) if glow else SCARAB[1]}
+    for y, row in enumerate(SCARAB_HEAD):
+        for x, ch in enumerate(row):
+            if ch == ".":
+                continue
+            c = pal[ch]
+            if ch == "H" and (x + y + f) % 4 == 0:
+                c = CYAN[3]
+            if ch == "e" and x > 5 and glow:
+                c = LIME[3] if f != 1 else WHITE
+            cv.px(cx - 5 + x, top + y, c)
+
+
+def _collar(cv, cx, y, half):
+    """The broad collar of the old gods: rows of gold, lapis and turquoise, gold drops below."""
+    for (x, yy) in ell_mask(cx, y, half, 3.4):
+        if yy < y - .5:
+            continue
+        r = math.hypot((x + .5 - cx) / half, (yy + .5 - y) / 3.4)
+        c = GOLD[3] if r > .86 else LAPIS[2] if r > .66 else TURQ[2] if r > .46 else GOLD[2]
+        if x > cx + 1 and c == GOLD[3]:
+            c = GOLD[2]
+        cv.px(x, yy, c)
+    for k in range(-3, 4):
+        x = cx + k * half / 3.6
+        cv.px(x, y + 3.1 - abs(k) * .28, GOLD[2] if k % 2 else GOLD[3])
+
+
+MEMBRANE = R("#070b1c", "#0e1632", "#18234a", "#243364")
+
+
+def _wing(cv, side, f, ramp, spread=0.0):
+    """A scarab's hind wing, from the shoulder up and out to the corner: a dark membrane like the
+    night, its veins and edge lit with his light; the hard wing case raised over its leading
+    edge."""
+    sx, sy = 16 + side * 5, 14
+    tip = (16 + side * (15.2 + spread), 1.5 - spread)
+    mid = (16 + side * (15 + spread), 11)
+    low = (16 + side * (13 + spread * .5), 23 + spread)
+    pts = [(sx, sy - 1), (16 + side * 9, 3.5 - spread), tip, mid, low, (16 + side * 8.5, 20.5), (sx, sy + 2)]
+    m = poly_mask(pts)
+    cv.shade(m, MEMBRANE, grad=lambda x, y: 2 if y < 9 else 1, rim=False)
+    # veins, from the root out, his light running along them
+    for k, (vx, vy) in enumerate((tip, (16 + side * 15.5, 6), mid, (16 + side * 14.5, 17), low)):
+        n = 14
+        for i in range(2, n + 1):
+            t = i / n
+            x = sx + (vx - sx) * t
+            y = sy + (vy - sy) * t + math.sin(t * 3) * .5
+            if (int(x), int(y)) in m:
+                lit = (i - f * 3 - k) % 6 == 0
+                cv.px(x, y, ramp[3] if lit else ramp[1])
+    # its edge, glowing
+    for (x, y) in m:
+        out = (x + side, y) not in m or (x, y - 1) not in m and (x - side * 0, y + 1) in m and abs(x - sx) > 6
+        if out and abs(x + .5 - sx) > 3:
+            cv.px(x, y, ramp[2])
+    # the wing case: hard, dark, raised over the leading edge, its sheen his light
+    case = poly_mask([(sx - side * .5, sy - 2.5), (16 + side * 8.5, 4.6 - spread), (16 + side * 10.5, 5.6 - spread),
+                      (16 + side * 7.5, 9), (sx + side, sy + .5)])
+    cv.shade(case, SCARAB, grad=lambda x, y: 3 if (x - sx) * side < 3 else 2)
+    line(cv, sx + side, sy - 2, 16 + side * 8.5, 5 - spread, ramp[2])
+
+
+def kheperu(frame=0, cast=False, glow=True):
+    """Kheperu, the Many-Formed: 32x32. Frames 0-2 breathe (the sun, his wings' veins, his
+    flames); `cast` raises both flames high, the sun blazing."""
+    cv = Canvas()
+    f = frame % 3
+    bob = (0, 1, 0)[f]
+    # his shadow: he stands a little above the floor
+    for (x, y) in ell_mask(16, 30.8, 7, 1.2):
+        cv.px(x, y, "#000000", 60)
+    # his wings behind him: Djet's on his right (our left), Neheh's on his left
+    _wing(cv, -1, f, CYAN, spread=.6 if cast else 0)
+    _wing(cv, 1, f, LIME, spread=.6 if cast else 0)
+    # the sun he rolls, over his head
+    _sun(cv, 16, 3.2 - (1 if cast else 0), 3.0, f, blaze=cast)
+    # legs, his sandals gold
+    for lx in (13, 17):
+        cv.shade(rect_mask(lx, 24 + bob, lx + 2, 29), NIGHT, grad=lambda x, y: 2 if x == lx else 1)
+        cv.shade(rect_mask(lx - (1 if lx < 16 else 0), 30, lx + 2 + (0 if lx < 16 else 1), 30), GOLD)
+    # the kilt: pleated linen, a gold belt, the apron's tab lapis and gold
+    kilt = poly_mask([(12, 19.5 + bob), (20, 19.5 + bob), (22.5, 25.5), (9.5, 25.5)])
+    cv.shade(kilt, LINEN, grad=lambda x, y: 3 if x < 13 else 2 if x < 18 else 1)
+    for x in (11, 13, 18, 20):
+        line(cv, 16 + (x - 16) * .7, 21 + bob, x, 25, LINEN[1])
+    line(cv, 9.5, 25, 22.5, 25, GOLD[2])
+    cv.shade(rect_mask(11, 19 + bob, 20, 20 + bob), GOLD)
+    tab = poly_mask([(14.5, 20.5 + bob), (17.5, 20.5 + bob), (17, 26), (15, 26)])
+    cv.shade(tab, LAPIS)
+    for y in range(int(21 + bob), 26, 2):
+        cv.px(15.5, y, GOLD[3])
+    # the body: the night's blue, lit from the upper left
+    torso = poly_mask([(11, 14.5 + bob), (21, 14.5 + bob), (20.2, 20 + bob), (11.8, 20 + bob)])
+    cv.shade(torso, NIGHT, grad=lambda x, y: 2 if x < 15 else 1)
+    cv.px(14, 17 + bob, NIGHT[3]); cv.px(17, 17 + bob, NIGHT[0])
+    # arms and their flames
+    if cast:
+        for side, ramp in ((-1, CYAN), (1, LIME)):
+            sx = 16 + side * 5
+            thick(cv, sx, 15.5 + bob, sx + side * 2.5, 11, 2.2, NIGHT)
+            thick(cv, sx + side * 2.5, 11, sx + side * 2, 7.5, 2, NIGHT)
+            cv.shade(rect_mask(sx + side * 2.5 - 1, 10, sx + side * 2.5, 11), GOLD)
+            flame(cv, sx + side * 2 + .5, 7.5, 9, 5.4, ramp, f, seed=4 if side < 0 else 7, gap=MEMBRANE[0])
+    else:
+        # his forearms out to the sides, a flame burning in each upturned hand
+        for side, ramp in ((-1, CYAN), (1, LIME)):
+            sx = 16 + side * 5
+            thick(cv, sx, 15.5 + bob, sx + side * 2.6, 19 + bob, 2.2, NIGHT)
+            thick(cv, sx + side * 2.6, 19 + bob, sx + side * 4.6, 17.5 + bob, 2, NIGHT)
+            cv.shade(rect_mask(sx + side * 2.6 - 1, 18 + bob, sx + side * 2.6, 19 + bob), GOLD)
+            flame(cv, sx + side * 4.8 + .5, 17.5 + bob, 10, 5.6, ramp, f, seed=4 if side < 0 else 7, gap=MEMBRANE[0])
+    # the collar, then his head
+    _collar(cv, 16, 13.5 + bob, 6.2)
+    _scarab_head(cv, 16, 4 + bob, f, glow=glow)
+    return cv.img
+
+
+def copy_of(frame=0, tint=(70, 200, 240)):
+    """A copy of him walking out of him in his show of force: his shape in one light, see-through."""
+    return spectral(kheperu(frame, glow=False), tint)
+
+
+def cracking(frame=0):
+    """Him cracking as the Unbound comes: light breaking through his shape, pieces of it lifting
+    away."""
+    img = kheperu(frame).copy()
+    rnd = random.Random(5)
+    cracks = [((16, 8), (14, 14), (16, 19), (13, 25)), ((19, 15), (22, 18), (24, 12)), ((10, 6), (7, 10), (9, 15)),
+              ((22, 5), (26, 9), (24, 16))]
+    cv = Canvas()
+    cv.img = img
+    for path in cracks:
+        for a, b in zip(path, path[1:]):
+            n = int(max(abs(b[0] - a[0]), abs(b[1] - a[1]))) + 1
+            for i in range(n + 1):
+                t = i / max(1, n)
+                x, y = round(a[0] + (b[0] - a[0]) * t), round(a[1] + (b[1] - a[1]) * t)
+                if img.getpixel((x, y))[3]:
+                    cv.px(x, y, WHITE if (i + frame) % 3 else GOLD_HI)
+                    if img.getpixel((x + 1, y))[3] and rnd.random() < .5:
+                        cv.px(x + 1, y, GOLD[3], 200)
+    # shards lifting away
+    for k, (x, y) in enumerate(((5, 4), (27, 7), (4, 18), (28, 20), (11, 1), (22, 0))):
+        if (k + frame) % 2 == 0:
+            cv.px(x, y - frame, WHITE)
+            cv.px(x + 1, y - frame, CYAN[2] if x < 16 else LIME[2])
+    return img
+
+
+def final_form(frame=0):
+    """His last form: the scarab itself, black as the night between the stars and full of them, its
+    wings of his two lights spread, the sun held in its forelegs."""
+    cv = Canvas()
+    f = frame % 2
+    rnd = random.Random(11)
+    # the wings: cyan one side, lime the other, spread wide behind it
+    for side, ramp in ((-1, CYAN), (1, LIME)):
+        root = (16 + side * 3.5, 14)
+        pts = [(16 + side * 3, 12), (16 + side * 11, 4 - f), (16 + side * 15.5, 8 - f), (16 + side * 15, 18), (16 + side * 10, 27 + f),
+               (16 + side * 4, 22)]
+        m = poly_mask(pts)
+        cv.shade(m, MEMBRANE, grad=lambda x, y: 2 if y < 12 else 1, rim=False)
+        for k in range(1, 5):
+            vx, vy = pts[k]
+            n = 14
+            for i in range(2, n + 1):
+                t = i / n
+                x, y = root[0] + (vx - root[0]) * t, root[1] + (vy - root[1]) * t
+                if (int(x), int(y)) in m:
+                    cv.px(x, y, ramp[3] if (i - f * 3 - k) % 5 == 0 else ramp[1])
+        for (x, y) in m:
+            if ((x + side, y) not in m or (x, y + 1) not in m) and abs(x + .5 - root[0]) > 3:
+                cv.px(x, y, ramp[2])
+    # its forelegs, holding the sun up before it
+    for side in (-1, 1):
+        thick(cv, 16 + side * 3, 9, 16 + side * 5.5, 5, 1.4, BLACK)
+        thick(cv, 16 + side * 5.5, 5, 16 + side * 3.2, 2.5, 1.2, BLACK)
+        thick(cv, 16 + side * 4, 20, 16 + side * 8, 24, 1.3, BLACK)
+        thick(cv, 16 + side * 8, 24, 16 + side * 7, 29, 1.2, BLACK)
+    # the body: head, shield and the two wing cases, black, full of stars
+    body = ell_mask(16, 17.5, 6.2, 9.5) | poly_mask([(12.5, 9), (19.5, 9), (18.5, 6.5), (13.5, 6.5)])
+    cv.shade(body, BLACK, grad=lambda x, y: 3 if x < 14 and y < 14 else 2 if x < 16 else 1)
+    for y in range(13, 27):
+        cv.px(15.5, y, GOLD[2] if (y + f) % 4 else GOLD_HI)
+    for _ in range(14):
+        x, y = rnd.randint(11, 20), rnd.randint(9, 26)
+        if (x, y) in body and x != 15:
+            cv.px(x, y, rnd.choice((WHITE, CYAN[3], LIME[3], "#c8d0ff")) if (x + y + f) % 4 else BLACK[3])
+    line(cv, 11, 12.5, 21, 12.5, GOLD[2], 220)
+    # the sun in its forelegs
+    _sun(cv, 16, 3.5, 2.8, f, blaze=True)
+    return cv.img
+
+
+# =================================================================================================
+# his flames let loose (the Two Flames): a spirit of each in a lamp of gold
+
+def flame_spirit(ramp, frame=0, seed=0):
+    """A flame of his let loose: a living flame with eyes, rising out of a floating lamp of gold."""
+    cv = Canvas()
+    f = frame % 3
+    bob = (0, -1, 0)[f]
+    for (x, y) in ell_mask(16, 30.5, 5, 1):
+        cv.px(x, y, "#000000", 50)
+    flame(cv, 16, 22 + bob, 20, 14, ramp, f, seed=seed)
+    # eyes in the flame
+    for ex in (13.5, 17.5):
+        cv.px(ex, 15 + bob, "#04080c")
+        cv.px(ex + 1, 15 + bob, "#04080c")
+        cv.px(ex, 16 + bob, ramp[0])
+    # the lamp: a shallow bowl of gold, a lapis band, a foot
+    bowl = poly_mask([(9, 21.5 + bob), (23, 21.5 + bob), (21, 25 + bob), (11, 25 + bob)])
+    cv.shade(bowl, GOLD, grad=lambda x, y: 3 if y < 23 + bob and x < 16 else 2 if x < 18 else 1)
+    for x in range(10, 22):
+        cv.px(x, 23 + bob, LAPIS[2] if x % 3 else TURQ[2])
+    cv.shade(rect_mask(14, 25 + bob, 17, 26 + bob), GOLD)
+    cv.shade(rect_mask(12.5, 27 + bob, 18.5, 27 + bob), GOLD)
+    return cv.img
+
+
+# =================================================================================================
+# the keepers
+
+VIOLET = R("#1c0a2e", "#36145a", "#5a2490", "#8a4ac8")      # Oryx's colour, on his Warden
+IRONC = R("#14161c", "#262a34", "#3e4452", "#5e6676")
+
+
+def _chain(cv, pts, f, ramp=IRONC):
+    """A chain along the points: links alternately face-on and edge-on, catching the light."""
+    k = 0
+    for a, b in zip(pts, pts[1:]):
+        n = int(max(abs(b[0] - a[0]), abs(b[1] - a[1]))) + 1
+        for i in range(n):
+            t = i / n
+            x, y = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+            on = (k + f) % 3
+            cv.px(x, y, ramp[3] if on == 0 else ramp[2] if on == 1 else ramp[0])
+            k += 1
+
+
+def warden(frame=0):
+    """The Warden of the Seal: Oryx's jailer, a colossus of his white marble trimmed with gold, a
+    faceless horned helm with a slit of turquoise light, his violet on its tabard, a seal burning
+    on its breast, chains hung from it, the great key of the seal in its hand. Frames 0-2 its
+    chains swing and its light breathes; 3 the key raised, the slit and the seal blazing."""
+    cv = Canvas()
+    f = frame % 3
+    raised = frame == 3
+    glow = TURQ[3] if raised or f == 1 else TURQ[2]
+    for (x, y) in ell_mask(16, 30.6, 10, 1.3):
+        cv.px(x, y, "#000000", 70)
+    # the key of the seal: a gold rod, its bow an ankh's loop, held upright on its left (our right)
+    kx = 26
+    ky = -4 if raised else 0
+    thick(cv, kx, 6 + ky, kx, 29 + ky, 1.6, GOLD)
+    for (x, y) in ell_mask(kx, 4.2 + ky, 2.6, 2.6) - ell_mask(kx, 4.2 + ky, 1.2, 1.2):
+        cv.px(x, y, GOLD[3] if x < kx else GOLD[2])
+    cv.shade(rect_mask(kx - 2.5, 7 + ky, kx + 2.5, 7.8 + ky), GOLD)
+    for y in (22, 25):
+        cv.shade(rect_mask(kx + .5, y + ky, kx + 2.5, y + 1 + ky), GOLD)
+    if raised:
+        for k in range(6):
+            a = k * math.pi / 3
+            cv.px(kx + math.cos(a) * 4.6, 4.2 + ky + math.sin(a) * 4.6, TURQ[3])
+    # legs: marble greaves, gold-trimmed sabatons
+    for lx in (11.5, 17.5):
+        cv.shade(rect_mask(lx, 23, lx + 3, 29), MARBLE, grad=lambda x, y: 3 if x == int(lx) else 2 if x < lx + 2 else 1)
+        cv.shade(rect_mask(lx - .5, 29, lx + 3.5, 30), GOLD)
+        cv.px(lx + 1, 25, GOLD[2])
+    # the tabard: Oryx's violet, gold at its hem
+    tab = poly_mask([(13, 18), (19, 18), (19.5, 28), (16, 29.5), (12.5, 28)])
+    cv.shade(tab, VIOLET, grad=lambda x, y: 2 if x < 16 else 1)
+    for (x, y) in tab:
+        if (x, y + 1) not in tab:
+            cv.px(x, y, GOLD[2])
+    cv.px(15.5, 22, GOLD[3]); cv.px(15.5, 23, GOLD[2]); cv.px(14.5, 23, GOLD[2]); cv.px(16.5, 23, GOLD[2])
+    # the body: a barrel of marble plate
+    body = poly_mask([(8.5, 10.5), (23.5, 10.5), (22.5, 19), (9.5, 19)])
+    cv.shade(body, MARBLE, grad=lambda x, y: 3 if x < 12 and y < 14 else 2 if x < 17 else 1)
+    line(cv, 9.5, 19, 22.5, 19, GOLD[2])
+    # the seal on its breast: a gold ring round a turquoise sign
+    for (x, y) in ell_mask(16, 14.5, 3.2, 3.2) - ell_mask(16, 14.5, 2.1, 2.1):
+        cv.px(x, y, GOLD[3] if x + y < 30 else GOLD[2])
+    cv.shade(ell_mask(16, 14.5, 2.1, 2.1), TURQ)
+    cv.px(15.5, 13.5, glow); cv.px(15.5, 14.5, glow); cv.px(14.5, 14.5, glow); cv.px(16.5, 14.5, glow); cv.px(15.5, 15.5, glow)
+    if raised:
+        cv.px(15.5, 14.5, WHITE)
+    # chains across the breast and hanging from the arms, swinging
+    sw = (0, 1, 0, -1)[frame % 4] * .5
+    _chain(cv, [(9, 11), (13, 17.5), (19, 17.5), (23, 11)], f)
+    # arms: marble, the left (ours) hanging, a chain from its wrist
+    thick(cv, 7.5, 12, 6.5, 20, 3, MARBLE)
+    cv.shade(rect_mask(5, 19, 8, 21), GOLD)
+    _chain(cv, [(6.5, 21), (6 + sw, 24), (7 + sw, 27), (6 + sw * 2, 29)], f + 1)
+    thick(cv, 24.5, 12, 25.5, 19 + ky * .5, 3, MARBLE)
+    cv.shade(ell_mask(25.8, 19.5 + ky * .5, 1.8, 1.6), GOLD)
+    # pauldrons: marble domes, gold rims, a horn's stub each
+    for px_, d in ((8.5, -1), (23.5, 1)):
+        m = ell_mask(px_, 11, 4, 3.2)
+        cv.shade(m, MARBLE, grad=lambda x, y: 3 if y < 10 and x < px_ + 1 else 2 if y < 12 else 1)
+        for (x, y) in m:
+            if (x, y + 1) not in m:
+                cv.px(x, y, GOLD[2])
+        cv.px(px_ + d * 2, 8, MARBLE[3]); cv.px(px_ + d * 3, 7, MARBLE[2])
+    # the helm: faceless, horned, a slit of turquoise light down its face
+    helm = poly_mask([(12, 1.5), (20, 1.5), (21.5, 8), (19.5, 11), (12.5, 11), (10.5, 8)])
+    cv.shade(helm, MARBLE, grad=lambda x, y: 3 if x < 14 else 2 if x < 18 else 1)
+    for hx, d in ((12, -1), (20, 1)):
+        line(cv, hx, 3, hx + d * 2.5, 1, GOLD[2])
+        line(cv, hx + d * 2.5, 1, hx + d * 3, -1, GOLD[3])
+    line(cv, 12.5, 8.5, 19.5, 8.5, GOLD[2])
+    for y in range(3, 9):
+        cv.px(15.5, y, glow if y < 8 else TURQ[1])
+        cv.px(16.5, y, TURQ[1])
+    if raised:
+        for y in range(2, 10):
+            cv.px(15.5, y, WHITE if y % 2 else TURQ[3])
+    return cv.img
+
+
+JACKAL = R("#050508", "#0e0e16", "#1c1c2a", "#34344a")
+
+
+JACKAL_HEAD = [          # in profile, facing right: two tall ears, the long muzzle, his nemes behind
+    "..hk..........",
+    "..Kgk.hk......",
+    "..Kgk.Kgk.....",
+    "..KgkkKgk.....",
+    ".lKKKKKKk.....",
+    ".lhKKKKKKk....",
+    "lgKKKeKKKKkk..",
+    "lgKKKKKKKKKKKk",
+    "lgkKKKKkkkkkkn",
+    "lgkkKKk.......",
+    "lgl.kk........",
+    "glg...........",
+]
+
+
+def weigher(frame=0):
+    """The Weigher of Stars: the jackal of the old myths who weighs the heart, drawn in profile as
+    the old walls draw him, black with gold in his ears and eye, a striped nemes, the broad collar,
+    a linen kilt. He holds the scales out before him, Ma'at's feather in one pan and a heart in the
+    other, the beam swaying as they weigh; an ankh in his other hand. Frame 3 the pans flare."""
+    cv = Canvas()
+    f = frame % 3
+    flare = frame == 3
+    tilt = (0, 1, -1)[f] if not flare else 0
+    for (x, y) in ell_mask(14, 30.6, 7, 1.2):
+        cv.px(x, y, "#000000", 70)
+    # legs in stride, black; gold sandals
+    for lx, top in ((9, 25), (14, 25)):
+        cv.shade(rect_mask(lx, top, lx + 2, 29), JACKAL, grad=lambda x, y, lx=lx: 2 if x == lx else 1)
+        cv.shade(rect_mask(lx, 30, lx + 3, 30), GOLD)
+    # the was sceptre upright in his back hand: a forked foot, a beast's head for its top
+    for y in range(4, 30):
+        cv.px(3, y, GOLD[3] if y % 5 else GOLD[2])
+        cv.px(4, y, GOLD[1])
+    cv.px(2, 30, GOLD[2]); cv.px(5, 30, GOLD[2]); cv.px(2, 29, GOLD[2]); cv.px(5, 29, GOLD[1])
+    for (x, y, c) in ((3, 3, 3), (4, 2, 3), (5, 2, 2), (6, 3, 2), (2, 2, 3), (2, 1, 2)):
+        cv.px(x, y, GOLD[c])
+    thick(cv, 8, 14, 5, 19, 2, JACKAL)
+    cv.shade(rect_mask(3, 18.5, 5.5, 19.5), JACKAL, grad=lambda x, y: 2)
+    cv.px(5.5, 17.5, GOLD[2])
+    # the kilt, white linen, gold belted, its front panel
+    kilt = poly_mask([(7.5, 19.5), (16.5, 19.5), (18.5, 25.5), (6.5, 25.5)])
+    cv.shade(kilt, LINEN, grad=lambda x, y: 3 if x < 10 else 2 if x < 15 else 1)
+    for (x, y) in kilt:
+        if (x - y) % 3 == 0 and y > 20:
+            cv.px(x, y, LINEN[1])      # its pleats
+    line(cv, 12, 20, 15, 25, GOLD[2])
+    cv.shade(rect_mask(7.5, 19.2, 16.5, 19.8), GOLD)
+    # the body
+    torso = poly_mask([(7, 12.5), (17, 12.5), (16.2, 19.5), (7.8, 19.5)])
+    cv.shade(torso, JACKAL, grad=lambda x, y: 3 if x < 9 and y < 15 else 2 if x < 12 else 1)
+    _collar(cv, 12, 12.5, 5.6)
+    # his front arm reaching out and up, the scales hanging from his fist
+    thick(cv, 16, 14, 20, 15, 2, JACKAL)
+    thick(cv, 20, 15, 23.5, 11, 1.8, JACKAL)
+    cv.shade(rect_mask(19, 14, 20.5, 15), GOLD)
+    hx, hy = 24.5, 10
+    cv.shade(ell_mask(hx, hy, 1.5, 1.5), JACKAL, grad=lambda x, y: 3 if x < hx else 2)
+    for (x, y) in ell_mask(hx, hy - 2.4, 1.3, 1.3) - ell_mask(hx, hy - 2.4, .5, .5):
+        cv.px(x, y, GOLD[3])
+    line(cv, hx, hy + 1, hx, hy + 3, GOLD[2])
+    by = hy + 3.5
+    left, right = (19.5, by + tilt), (29.5, by - tilt)
+    line(cv, left[0], left[1], right[0], right[1], GOLD[3])
+    line(cv, left[0], left[1] + 1, right[0], right[1] + 1, GOLD[1])
+    cv.shade(ell_mask(hx, by + .5, 1.2, 1.2), GOLD)
+    cv.px(hx - .5, by, GOLD_HI)
+    for (bx, bby), load in ((left, "feather"), (right, "heart")):
+        line(cv, bx - 1.5, bby + 1, bx, bby + 6, GOLD[1])
+        line(cv, bx + 1.5, bby + 1, bx, bby + 6, GOLD[1])
+        pan = poly_mask([(bx - 2.5, bby + 6), (bx + 2.5, bby + 6), (bx + 1.5, bby + 8), (bx - 1.5, bby + 8)])
+        cv.shade(pan, GOLD, grad=lambda x, y, bx=bx: 3 if x < bx else 2)
+        if load == "feather":
+            # Ma'at's feather, standing in its pan, its tip curled over
+            for y in range(int(bby + 1), int(bby + 6)):
+                cv.px(bx + .5, y, WHITE if y % 2 else LINEN[2])
+                cv.px(bx - .5, y, LINEN[1] if y % 2 else LINEN[2])
+            cv.px(bx - .5, bby, WHITE)
+            cv.px(bx - 1.5, bby + .5, LINEN[2])
+        else:
+            cv.shade(ell_mask(bx, bby + 4.4, 1.9, 1.7), RED, grad=lambda x, y, bx=bx: 3 if x < bx and y < bby + 4 else 2 if x < bx + 1 else 1)
+            cv.px(bx - .5, bby + 2.5, RED[1]); cv.px(bx + .5, bby + 2.5, RED[1])
+        if flare:
+            c = CYAN[3] if load == "feather" else LIME[3]
+            for k in range(6):
+                a = k * math.pi / 3 + .5
+                cv.px(bx + math.cos(a) * 3.8, bby + 4 + math.sin(a) * 4, c)
+            cv.px(bx, bby - 1.5, WHITE)
+    # his head
+    ox, oy = 6, 0
+    pal = {"k": JACKAL[1], "K": JACKAL[2], "h": JACKAL[3], "n": JACKAL[0], "g": GOLD[2],
+           "l": LAPIS[2], "e": GOLD_HI if f == 1 or flare else GOLD[3]}
+    for y, row in enumerate(JACKAL_HEAD):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                cv.px(ox + x, oy + y, pal[ch])
+    cv.px(ox + 6, oy + 6, JACKAL[0])          # the brow over his eye
+    line(cv, ox + 1, oy + 4, ox + 7, oy + 4, GOLD[2])    # his headband
+    return cv.img
+
+
+def mirror_ka(frame=0, flash=False):
+    """The Mirror of the Ka: a great hand mirror of the old kind floating upright, a disc of
+    silver in a gold rim, the Ka's raised arms over it, its handle a papyrus column with a
+    Hathor's face; in the silver, the night, and an eye that looks about. `flash`: the silver
+    blazing."""
+    cv = Canvas()
+    f = frame % 3
+    for (x, y) in ell_mask(16, 30.6, 5, 1):
+        cv.px(x, y, "#000000", 60)
+    # the handle: a papyrus column, gold, flaring at its foot
+    thick(cv, 16, 21, 16, 28, 2.4, GOLD)
+    for y in (23, 25, 27):
+        line(cv, 14.8, y, 17.2, y, GOLD[1])
+    foot = poly_mask([(13, 28), (19, 28), (18, 30), (14, 30)])
+    cv.shade(foot, GOLD)
+    # Hathor's face where the handle meets the disc: a gold face, cow's ears
+    cv.shade(ell_mask(16, 20, 2.3, 2), GOLD, grad=lambda x, y: 3 if x < 16 else 2)
+    cv.px(13, 19, GOLD[2]); cv.px(19, 19, GOLD[2])
+    cv.px(15, 20, LAPIS[0]); cv.px(17, 20, LAPIS[0])
+    # the disc: silver in a gold rim
+    cx, cy, r = 16, 10.5, 8.2
+    for (x, y) in ell_mask(cx, cy, r + 1, r + 1) - ell_mask(cx, cy, r, r):
+        cv.px(x, y, GOLD[3] if (x - cx) + (y - cy) < 0 else GOLD[2])
+    face = ell_mask(cx, cy, r, r)
+    if flash:
+        cv.shade(face, SILVER, grad=lambda x, y: 3)
+        for (x, y) in face:
+            if (x + y) % 5 == 0:
+                cv.px(x, y, WHITE)
+        sparkle(cv, cx - 3, cy - 3, SILVER[3], big=True)
+        sparkle(cv, cx + 4, cy + 2, SILVER[3])
+    else:
+        # the night in it, a gleam across the silver's edge
+        for (x, y) in face:
+            d = math.hypot(x + .5 - cx, y + .5 - cy) / r
+            c = "#0a1028" if d < .55 else "#141c3e" if d < .8 else SILVER[1]
+            if d >= .8 and (x - cx) + (y - cy) < -3:
+                c = SILVER[2]
+            cv.px(x, y, c)
+        for k, (x, y) in enumerate(((cx - 4, cy - 4), (cx + 3, cy - 5), (cx + 5, cy - 2), (cx - 5, cy + 2), (cx + 2, cy + 5))):
+            cv.px(x, y, WHITE if (k + f) % 3 else SILVER[2])
+        # the eye, looking about
+        lx = (-1, 0, 1)[f]
+        for (x, y) in ell_mask(cx, cy, 3.6, 1.8):
+            cv.px(x, y, SILVER[3])
+        cv.shade(ell_mask(cx + lx, cy, 1.5, 1.5), TURQ)
+        cv.px(cx + lx - .5, cy - .5, "#020408")
+        cv.px(cx + lx + .5, cy - 1, WHITE)
+    # the Ka's arms raised over the disc
+    for side in (-1, 1):
+        line(cv, cx + side * 1.5, cy - r - .5, cx + side * 4.5, cy - r - .5, GOLD[3])
+        line(cv, cx + side * 4.5, cy - r - .5, cx + side * 4.5, cy - r - 3.5, GOLD[3])
+        cv.px(cx + side * 4.5, cy - r - 4, GOLD[2])
+    return cv.img
+
+
+STARRY = R("#060a1e", "#0e1638", "#1a2658", "#2a3a7a")
+HAIR = R("#030308", "#0a0a14", "#161624", "#262638")
+
+
+def hour_keeper(frame=0):
+    """The Hour Keeper: a goddess of the night's hours, as the Duat's old tellers drew them, a
+    star on a stem over her head, in a sheath of the night set with stars, her hair black and
+    banded with gold, holding the sceptre of the hours; round her a ring of brass on which a world
+    runs. Frames 0-2 the world goes round; 3 her star blazes."""
+    cv = Canvas()
+    f = frame % 3
+    blaze = frame == 3
+    ang = f * 2 * math.pi / 3 + .4
+    ring_back = []
+    for k in range(40):
+        a = k / 40 * 2 * math.pi
+        x, y = 16 + math.cos(a) * 12.5, 19 + math.sin(a) * 3.6
+        (ring_back if math.sin(a) < 0 else []).append((x, y))
+    # the ring behind her
+    for (x, y) in ring_back:
+        cv.px(x, y, BRONZE[1])
+    wx, wy = 16 + math.cos(ang) * 12.5, 19 + math.sin(ang) * 3.6
+    if math.sin(ang) < 0:
+        orb(cv, wx, wy, 1.6, TURQ)
+    for (x, y) in ell_mask(16, 30.6, 5, 1):
+        cv.px(x, y, "#000000", 60)
+    # the sheath: night, close-fitting, flaring at the hem, set with stars
+    dress = poly_mask([(12.5, 13), (19.5, 13), (19, 22), (21, 30), (11, 30), (13, 22)])
+    cv.shade(dress, STARRY, grad=lambda x, y: 2 if x < 15 else 1)
+    rnd = random.Random(7)
+    for _ in range(9):
+        x, y = rnd.randint(12, 20), rnd.randint(14, 29)
+        if (x, y) in dress:
+            cv.px(x, y, GOLD[3] if (x + y + f) % 3 else GOLD_HI)
+    line(cv, 11, 30, 21, 30, GOLD[2])
+    cv.shade(rect_mask(12.5, 17, 19.5, 17.6), GOLD)
+    # her arms: one at her side, one holding the sceptre upright
+    SKIN = R("#5a3a24", "#8a5c38", "#b8845a", "#dcae80")
+    thick(cv, 12.5, 13.5, 11, 20, 1.8, SKIN)
+    thick(cv, 19.5, 13.5, 22, 17, 1.8, SKIN)
+    cv.shade(rect_mask(10.5, 18, 12, 18.6), GOLD)
+    # the sceptre of the hours: a gold staff, its head a was's
+    thick(cv, 22.5, 4, 22.5, 29, 1.2, GOLD)
+    cv.shade(rect_mask(21.5, 3, 24, 4.5), GOLD)
+    cv.px(24, 2, GOLD[3])
+    cv.px(22, 16.5, SKIN[2]); cv.px(23, 16.5, SKIN[1])
+    # the collar
+    _collar(cv, 16, 12.5, 4.6)
+    # her head: face, hair black to her shoulders banded with gold
+    hair = poly_mask([(12.5, 5), (19.5, 5), (20.5, 13), (11.5, 13)])
+    cv.shade(hair, HAIR, grad=lambda x, y: 2 if x < 15 else 1)
+    for y in (8, 11):
+        line(cv, 12, y, 13, y, GOLD[2]); line(cv, 19, y, 20, y, GOLD[2])
+    face = ell_mask(16, 8.5, 2.6, 3)
+    cv.shade(face, SKIN, grad=lambda x, y: 3 if x < 16 else 2)
+    cv.px(15, 8, HAIR[0]); cv.px(17, 8, HAIR[0])
+    cv.px(14.5, 7.5, LAPIS[2]); cv.px(17.5, 7.5, LAPIS[2])
+    cv.px(16, 10, SKIN[1])
+    line(cv, 12.5, 5, 19.5, 5, GOLD[2])
+    # the star on its stem over her head
+    line(cv, 16, 1.5, 16, 4.5, GOLD[1])
+    star_c = GOLD_HI if blaze or f == 1 else GOLD[3]
+    for (x, y) in ((16, 0), (15, 1), (16, 1), (17, 1), (14, 2), (15, 2), (16, 2), (17, 2), (18, 2), (15, 3), (17, 3)):
+        cv.px(x, y, star_c if (x, y) != (16, 1) else WHITE)
+    if blaze:
+        for (x, y) in ((16, -1), (12, 2), (20, 2), (14, 5), (18, 5)):
+            cv.px(x, y, GOLD_HI)
+    # the ring before her, and the world on it
+    for k in range(40):
+        a = k / 40 * 2 * math.pi
+        if math.sin(a) >= 0:
+            x, y = 16 + math.cos(a) * 12.5, 19 + math.sin(a) * 3.6
+            cv.px(x, y, BRONZE[3] if math.cos(a) < 0 else BRONZE[2])
+    for k in range(4):
+        a = k * math.pi / 2 + .8
+        cv.px(16 + math.cos(a) * 12.5, 19 + math.sin(a) * 3.6, GOLD_HI if math.sin(a) >= 0 else BRONZE[2])
+    if math.sin(ang) >= 0:
+        orb(cv, wx, wy, 1.6, TURQ)
+    return cv.img
+
+
+PTAH_SKIN = R("#0c3a34", "#16605a", "#249080", "#5ac8b0")
+
+
+def starwright(frame=0, strike=False):
+    """The Starwright: the smith of the gods, as Ptah was drawn, his skin the green of new things,
+    a cap of lapis close on his head, a straight beard of gold, wrapped close in white; a hammer of
+    star-metal in his hand and a star of his making hung at his side. `strike`: the hammer down on
+    the star, sparks bursting."""
+    cv = Canvas()
+    f = frame % 3
+    for (x, y) in ell_mask(16, 30.6, 6, 1.1):
+        cv.px(x, y, "#000000", 70)
+    # the star he forges, at his right (our left)
+    sx, sy = (7, 20) if not strike else (9, 24)
+    star = [(0, -3), (-1, -1), (-3, 0), (-1, 1), (0, 3), (1, 1), (3, 0), (1, -1)]
+    cv.shade(poly_mask([(sx + dx * 1.1, sy + dy * 1.1) for dx, dy in star]), CYAN, grad=lambda x, y: 3)
+    cv.px(sx, sy, WHITE)
+    cv.px(sx - .5, sy - .5, WHITE)
+    if f == 1 or strike:
+        for (dx, dy) in ((0, -5), (-5, 0), (5, 0), (0, 5)):
+            cv.px(sx + dx, sy + dy, CYAN[3])
+    # wrapped close in white, a feathered pattern down it, from shoulders to his feet
+    body = poly_mask([(12, 12), (20, 12), (20.5, 22), (19.5, 29.5), (12.5, 29.5), (11.5, 22)])
+    cv.shade(body, LINEN, grad=lambda x, y: 3 if x < 14 else 2 if x < 18 else 1)
+    for y in range(14, 29, 2):
+        for x in range(13, 20, 2):
+            if (x, y) in body:
+                cv.px(x + (y // 2) % 2, y, LINEN[1])
+    cv.shade(rect_mask(12, 29.5, 20, 30), GOLD)
+    # his arms out of the wrap: one holding the hammer up, one reaching to the star
+    thick(cv, 12, 14, 9.5, 19 if not strike else 22, 2, PTAH_SKIN)
+    hx, hy = (24, 8) if not strike else (13, 18)
+    thick(cv, 20, 14, 22, 17 if not strike else 18, 2, PTAH_SKIN)
+    if not strike:
+        thick(cv, 22, 17, 23.5, 11, 1.8, PTAH_SKIN)
+    # the hammer: an iron haft, its head star-metal, glowing
+    if not strike:
+        thick(cv, 23.5, 15, 24, 5, 1.3, IRONC)
+        head = rect_mask(21, 2, 27, 5)
+        cv.shade(head, IRONC, grad=lambda x, y: 2 if y < 3 else 1)
+        for x in range(22, 27):
+            cv.px(x, 3.5, CYAN[2] if (x + f) % 2 else CYAN[3])
+    else:
+        thick(cv, 21, 17, 12, 20.5, 1.3, IRONC)
+        head = rect_mask(8, 19, 13, 22)
+        cv.shade(head, IRONC)
+        for x in range(9, 13):
+            cv.px(x, 20.5, CYAN[3])
+        for k in range(8):
+            a = k * math.pi / 4 + .3
+            cv.px(sx + math.cos(a) * (4 + k % 2), sy + math.sin(a) * (4 + k % 2), WHITE if k % 2 else CYAN[3])
+    # the collar, gold and turquoise
+    _collar(cv, 16, 12.5, 5)
+    # his head: green, the lapis cap close on it, the straight gold beard
+    face = ell_mask(16, 8.4, 3, 3.2)
+    cv.shade(face, PTAH_SKIN, grad=lambda x, y: 3 if x < 16 and y < 9 else 2 if x < 17 else 1)
+    cap = {(x, y) for (x, y) in ell_mask(16, 7.2, 3.4, 3.4) if y < 7.4}
+    cv.shade(cap, LAPIS, grad=lambda x, y: 3 if x < 15 else 2)
+    cv.px(14.5, 8.5, "#041410"); cv.px(17.5, 8.5, "#041410")
+    cv.px(14.5, 8, WHITE)
+    for y in range(11, 14):
+        cv.shade(rect_mask(15.5, y, 16.5, y), GOLD, grad=lambda x, yy: 3 if x < 16 else 2)
+    cv.px(16, 14, GOLD[1])
+    return cv.img
+
+
+# =================================================================================================
+# the trials' things
+
+CARNELIAN = R("#4a0c0c", "#8a1e18", "#c4402a", "#f08a5a")
+PLUME = R("#7a8498", "#c0c8d8", "#eaeef6", "#ffffff")
+
+def wardstone(lit=False):
+    """One of Oryx's wardstones, the Warden's anchors: a stele of his white marble, round-topped,
+    banded in gold, his violet in its socket and a turquoise rune cut in it. Lit (a player by it),
+    the rune burns white and motes of its light rise off it."""
+    cv = Canvas()
+    for (x, y) in ell_mask(16, 29.6, 8, 1.6):
+        cv.px(x, y, "#000000", 70)
+    # its plinth: two steps of gold-trimmed basalt
+    cv.shade(rect_mask(9, 27, 23, 29), BLACK, grad=lambda x, y: 2 if y == 27 else 1)
+    line(cv, 9, 27, 23, 27, GOLD[2])
+    cv.shade(rect_mask(10.5, 25, 21.5, 26.5), BLACK, grad=lambda x, y: 3 if y == 25 else 2)
+    # the stele
+    body = poly_mask([(11.5, 25), (11.5, 11), (12.5, 7.5), (16, 5.5), (19.5, 7.5), (20.5, 11), (20.5, 25)])
+    cv.shade(body, MARBLE, grad=lambda x, y: 3 if x < 13 else 2 if x < 18 else 1)
+    for (x, y) in body:
+        if (x, y - 1) not in body:
+            cv.px(x, y, GOLD[3] if x < 16 else GOLD[2])
+    for y in (11, 23):
+        line(cv, 11.5, y, 20.5, y, GOLD[2])
+    # the socket: Oryx's violet, in a gold ring
+    for (x, y) in ell_mask(16, 8.8, 1.8, 1.6):
+        cv.px(x, y, VIOLET[2] if not lit else VIOLET[3])
+    cv.px(15.5, 8, VIOLET[3] if not lit else WHITE)
+    # the rune: an eye over a cross-staff, the Warden's sign
+    rune = [(15, 14), (16, 14), (14, 15), (17, 15), (15, 16), (16, 16),
+            (15.5, 17), (15.5, 18), (15.5, 19), (15.5, 20), (14, 18), (17, 18), (14.5, 21), (16.5, 21)]
+    for (x, y) in rune:
+        cv.px(x, y, (WHITE if (x + y) % 3 else TURQ[3]) if lit else TURQ[1])
+    if lit:
+        for (x, y) in rune:
+            for dx in (1, -1):
+                if (x + dx, y) not in rune and (x + dx, y) in body:
+                    cv.px(x + dx, y, TURQ[2])
+        for (x, y) in ((9, 20), (23, 16), (8, 12), (24, 9), (12, 3), (20, 2), (16, 0)):
+            cv.px(x, y, TURQ[3] if (x + y) % 2 else WHITE)
+        line(cv, 10.5, 25, 21.5, 25, TURQ[3])
+    return cv.img
+
+
+def star_of_weighing(frame=0):
+    """A star of the weighing: one of four on the Hall's rim, a gold star of eight rays that turns
+    and burns, white at its heart (it fires at the one carrying)."""
+    cv = Canvas()
+    a0 = frame * math.pi / 12
+    for k in range(8):
+        a = a0 + k * math.pi / 4
+        long_ = k % 2 == 0
+        n = 11 if long_ else 7
+        w = 2.4 if long_ else 1.6
+        tip = (16 + math.cos(a) * n, 16 + math.sin(a) * n)
+        side = (math.cos(a + math.pi / 2) * w, math.sin(a + math.pi / 2) * w)
+        ray = poly_mask([(16 + side[0], 16 + side[1]), tip, (16 - side[0], 16 - side[1])])
+        lit_side = poly_mask([(16, 16), tip, (16 + side[0], 16 + side[1])])
+        cv.shade(ray, GOLD, grad=lambda x, y: 1)
+        cv.shade(ray & lit_side, GOLD, grad=lambda x, y: 3 if long_ else 2)
+        cv.px(tip[0] - math.cos(a), tip[1] - math.sin(a), GOLD_HI)
+    cv.shade(ell_mask(16, 16, 3.4, 3.4), GOLD, grad=lambda x, y: 3)
+    for (x, y) in ell_mask(16, 16, 2, 2):
+        cv.px(x, y, GOLD_HI)
+    cv.px(15.5, 15.5, WHITE); cv.px(16, 16, WHITE)
+    return cv.img
+
+
+def feather_of_maat():
+    """The feather of Ma'at, carried to the Weigher: the tall ostrich plume the heart is weighed
+    against, white, its tip curling over, its quill gold, bound at its foot with a gold band."""
+    cv = Canvas()
+    vane = poly_mask([(15.2, 25), (12, 20), (11, 14), (12, 9), (14.5, 5.5), (18, 4.5), (20.5, 6), (19.5, 7.5),
+                      (17.6, 7.2), (18, 12), (18.8, 18), (17, 25)])
+    cv.shade(vane, PLUME, grad=lambda x, y: 3 if x < 14 else 2 if x < 17 else 1)
+    for k in range(8):        # its barbs, swept down off the quill
+        y = 9 + k * 2
+        line(cv, 15, y, 12.5, y + 1.5, PLUME[1])
+        line(cv, 16.5, y + .5, 18, y + 2, PLUME[1])
+    for y in range(6, 28):
+        x = 15.6 + (0.8 if y < 10 else 0) - (0.4 if y > 24 else 0)
+        cv.px(x, y, GOLD[3] if y < 25 else GOLD[2])
+    cv.shade(rect_mask(14, 25, 17, 26), GOLD)
+    cv.px(15, 28, GOLD[1])
+    cv.px(19.5, 6, WHITE)
+    return cv.img
+
+
+def heart_of_weighed():
+    """A heart to be weighed: the ib as the old walls draw it, a squat vessel of carnelian with
+    two small handles and a gold collar, a gleam of lime light in it, the life still there."""
+    cv = Canvas()
+    body = ell_mask(16, 19, 6.2, 6.6) | poly_mask([(12.5, 13), (19.5, 13), (18.5, 16), (13.5, 16)])
+    cv.shade(body, CARNELIAN, grad=lambda x, y: 3 if (x - 16) + (y - 18) < -5 else 2 if (x - 16) + (y - 18) < 1 else 1)
+    for side in (-1, 1):
+        ring = ell_mask(16 + side * 6.6, 15.2, 1.5, 1.9) - ell_mask(16 + side * 6.6, 15.2, .5, .8)
+        cv.shade(ring, CARNELIAN, grad=lambda x, y: 2)
+    cv.shade(poly_mask([(13.5, 10), (18.5, 10), (18, 13.4), (14, 13.4)]), CARNELIAN, grad=lambda x, y: 2 if x < 16 else 1)
+    for x in range(13, 20):
+        cv.px(x, 13, GOLD[3] if x < 16 else GOLD[2])
+        cv.px(x, 14, GOLD[1])
+    for x in range(14, 19):
+        cv.px(x, 9.5, GOLD[3])
+    cv.px(17, 20, LIME[3]); cv.px(18, 21, LIME[2]); cv.px(17, 21, LIME[2])
+    cv.px(13, 16, "#ffd0b0"); cv.px(12.5, 17, CARNELIAN[3])
+    return cv.img
+
+
+def reflection(frame=0):
+    """A reflection of the Ka: what old clients see of a player's reflection (new ones draw the
+    player's own look): his form silvered, see-through."""
+    return spectral(kheperu(frame), (200, 214, 232))
+
+
+def rift3(frame=0):
+    """The Rift to Part III, sealed, left where he leaves: a gateway of the old temples, two gold
+    pylon towers and a lintel with a winged sun; in it the night torn open, an eye beyond looking
+    through, and across it the seal the old tombs were shut with: a cord, here of his light, cyan
+    and lime, bound to a gold cartouche."""
+    cv = Canvas()
+    f = frame % 4
+    for (x, y) in ell_mask(16, 30.4, 11, 1.2):
+        cv.px(x, y, "#000000", 60)
+    # the tear: the deep night, stars in it, its edges lit
+    tear = poly_mask([(16, 6), (19.5, 11), (20.5, 18), (19.5, 25), (16, 29.5), (12.5, 25), (11.5, 18), (12.5, 11)])
+    for (x, y) in tear:
+        d = abs(x + .5 - 16) / 4.5
+        cv.px(x, y, "#020308" if d < .45 else "#0a0e24" if d < .8 else "#16204a")
+    for (x, y) in ((14, 9), (17, 24), (15, 27), (18, 10), (14, 23)):
+        if (x, y) in tear:
+            cv.px(x, y, WHITE if (x + y + f) % 3 else SILVER[1])
+    for (x, y) in tear:
+        if any((x + dx, y) not in tear for dx in (1, -1)):
+            cv.px(x, y, CYAN[3] if x < 16 else LIME[3])
+    # the eye beyond, opening and closing
+    open_ = (0.4, 1.0, 1.6, 1.0)[f]
+    for (x, y) in ell_mask(16, 15, 3.2, open_ + .3):
+        cv.px(x, y, "#f2f6ff")
+    if open_ > .6:
+        cv.shade(ell_mask(16, 15, 1.2, min(1.2, open_)), LIME, grad=lambda x, y: 3)
+        cv.px(15.5, 15, "#05030a")
+    # the two towers: gold, battered inward, a lapis band and a glyph of his light each
+    for side in (-1, 1):
+        x0 = 16 + side * 6.5
+        tower = poly_mask([(x0, 4), (x0 + side * 5, 4), (x0 + side * 6.5, 30), (x0 - side * .5, 30)])
+        cv.shade(tower, GOLD, grad=lambda x, y, side=side: 3 if side < 0 and x < 6 else 2 if side < 0 else 1)
+        for y in (9, 26):
+            for (x, yy) in tower:
+                if yy == y:
+                    cv.px(x, yy, LAPIS[2])
+        gx = x0 + side * 2.8
+        for (dx, dy) in ((0, 0), (-1, 1), (1, 1), (0, 1), (0, 2), (0, 3), (0, 4)):
+            cv.px(gx + dx, 14 + dy, (CYAN if side < 0 else LIME)[3 if (f + dy) % 4 < 2 else 2])
+    # the lintel, a winged sun on it
+    cv.shade(rect_mask(8, 2.5, 24, 5), GOLD, grad=lambda x, y: 3 if y < 3.5 else 2)
+    line(cv, 8, 5.5, 24, 5.5, GOLD[0])
+    cv.shade(ell_mask(16, 3.6, 1.6, 1.6), RED)
+    cv.px(15.5, 3, RED[3])
+    for side in (-1, 1):
+        for k in range(5):
+            cv.px(16 + side * (2.5 + k), 3.4 + (k * .15), TURQ[3] if k % 2 else LAPIS[3])
+    # the seal: a cord of light from tower to tower, sagging, pulsing, bound to the cartouche
+    for x in range(9, 24):
+        sag = 21 + 1.6 * (1 - ((x - 16) / 7.5) ** 2)
+        lit = (x + f * 2) % 6 < 3
+        ramp = CYAN if x < 16 else LIME
+        cv.px(x, sag, ramp[3] if lit else ramp[2])
+        cv.px(x, sag + 1, ramp[1])
+    cart = ell_mask(16, 22.6, 2.2, 3.2)
+    cv.shade(cart, GOLD, grad=lambda x, y: 3 if x < 16 and y < 22 else 2)
+    for (x, y) in cart:
+        if (x, y + 1) not in cart:
+            cv.px(x, y, GOLD[0])
+    cv.px(15.5, 21.5, LAPIS[2]); cv.px(15.5, 22.5, LAPIS[3]); cv.px(15.5, 23.5, LAPIS[2])
+    return cv.img
+
+
+def seal(frame=0):
+    """A way he hasn't opened, 8x8: a lattice of his light across it, its crossings running
+    along it."""
+    cv = Canvas(8, 8)
+    for y in range(8):
+        for x in range(8):
+            u, v = (x + y + frame) % 4, (x - y + frame * 3) % 4
+            if u == 0 and v == 0:
+                cv.px(x, y, WHITE, 230)
+            elif u == 0 or v == 0:
+                cv.px(x, y, CYAN[3] if u == 0 else LIME[3], 150)
+    return cv.img
+
+
+# =================================================================================================
+# the minion and the shots, 16x16: shots point right, the way they fly
+
+def _halo(cv, m, c, a=80, r=1):
+    """A soft glow `r` pixels round a shot, under nothing already drawn (the Crucible's)."""
+    a = min(255, a + 40)
+    ring = {(x + dx, y + dy) for (x, y) in m for dx in range(-r, r + 1) for dy in range(-r, r + 1)} - m
+    for (x, y) in ring:
+        if not cv.get(x, y)[3]:
+            cv.px(x, y, c, a)
+
+
+def ember_of_neheh(frame=0):
+    """Ember of Neheh, 16x16: a little lime fire of the cycling time, three tongues and a face of
+    sparks, that drifts and flickers; frame 3 it flares to shoot."""
+    cv = Canvas(16, 16)
+    f = frame % 3
+    flare = frame == 3
+    flame(cv, 4.5, 14.5, 6 + (f == 1), 3.6, LIME, f, seed=2, lean=-.3)
+    flame(cv, 11.5, 14.5, 6 + (f == 2), 3.6, LIME, f, seed=5, lean=.3)
+    flame(cv, 8, 15, 13.5 if flare else 11.5, 7.5, LIME, f, seed=9)
+    cv.px(6.5, 10, "#0a1a02"); cv.px(9.5, 10, "#0a1a02")
+    cv.px(6.5, 9, WHITE); cv.px(9.5, 9, WHITE)
+    if flare:
+        for (x, y) in ((1, 5), (14, 4), (8, 0)):
+            cv.px(x, y, LIME[3])
+    return cv.img
+
+
+def _crystal(cv, ramp, x0, x1, w):
+    """A long crystal point first: a facet in light over one in shade, an edge of white between."""
+    top = poly_mask([(x0, 8), (x0 + 3, 8 - w), (x1 - 4, 8 - w), (x1, 8)])
+    bot = poly_mask([(x0, 8), (x0 + 3, 8 + w), (x1 - 4, 8 + w), (x1, 8)])
+    cv.shade(bot, ramp, grad=lambda x, y: 1)
+    cv.shade(top, ramp, grad=lambda x, y: 2 if y < 8 - w + 1 else 3)
+    line(cv, x0 + 1, 8, x1 - 1, 8, ramp[3])
+    return top | bot
+
+
+def djet_shard():
+    """Djet, the time that stands still: a shard of cyan crystal, sharp and cold, its tip white."""
+    cv = Canvas(16, 16)
+    m = _crystal(cv, CYAN, 1, 15.5, 2.6)
+    for x in (12, 13, 14):
+        cv.px(x, 7.5, WHITE)
+    cv.px(4, 6, CYAN[3]); cv.px(5, 6, WHITE)
+    _halo(cv, m, CYAN[2], 60)
+    return cv.img
+
+
+def neheh_flame():
+    """Neheh, the time that comes round again: a lime flame flying head first, its tongues
+    streaming back, white at its heart (a flame drawn upright, turned to fly)."""
+    up = Canvas(16, 16)
+    flame(up, 8, 14.5, 14, 9, LIME, 0, seed=3)
+    for (x, y) in ell_mask(8, 11.5, 2.2, 2.2):
+        up.px(x, y, WHITE)
+    img = up.img.rotate(90)
+    cv = Canvas(16, 16)
+    cv.img.paste(img, (0, 0), img)
+    m = {(x, y) for y in range(16) for x in range(16) if img.getpixel((x, y))[3]}
+    _halo(cv, m, LIME[2], 50)
+    return cv.img
+
+
+def kheperu_spiral():
+    """The Twinflame Orb: his two lights wound round each other, cyan and lime, a white sun at
+    their heart."""
+    cv = Canvas(16, 16)
+    m = ell_mask(8, 8, 5.2, 5.2)
+    for (x, y) in m:
+        a = math.atan2(y + .5 - 8, x + .5 - 8)
+        r = math.hypot(x + .5 - 8, y + .5 - 8)
+        s = math.sin(a + r * .9)
+        cv.px(x, y, (CYAN if s > 0 else LIME)[3 if r < 2.5 else 2 if r < 4.2 else 1])
+    for (x, y) in ell_mask(8, 8, 1.8, 1.8):
+        cv.px(x, y, WHITE)
+    _halo(cv, m, "#c8f8f0", 50)
+    return cv.img
+
+
+def _sba(cv, cx, cy, r, ramp, a0=-math.pi / 2):
+    """The star as the old walls write it: five points."""
+    pts = []
+    for k in range(10):
+        a = a0 + k * math.pi / 5
+        rr = r if k % 2 == 0 else r * .42
+        pts.append((cx + math.cos(a) * rr, cy + math.sin(a) * rr))
+    m = poly_mask(pts)
+    cv.shade(m, ramp, grad=lambda x, y: 3 if (x - cx) + (y - cy) < -1 else 2)
+    return m
+
+
+def shot(kind):
+    cv = Canvas(16, 16)
+    if kind == "Wardlight":
+        # the Warden's walls: a turquoise light in a gold ward
+        ward = poly_mask([(8, 2), (14, 8), (8, 14), (2, 8)])
+        cv.shade(ward, GOLD, grad=lambda x, y: 3 if x + y < 15 else 1)
+        inner = poly_mask([(8, 4), (12, 8), (8, 12), (4, 8)])
+        cv.shade(inner, TURQ, grad=lambda x, y: 3 if x + y < 14 else 2)
+        cv.px(8, 8, WHITE); cv.px(7, 7, WHITE)
+        _halo(cv, ward, TURQ[2], 60)
+    elif kind == "Star Ember":
+        # the Starwright's: a spark of a forged star, white-hot, cyan-edged, four-pointed
+        m = poly_mask([(8, 1.5), (9.3, 6.7), (14.5, 8), (9.3, 9.3), (8, 14.5), (6.7, 9.3), (1.5, 8), (6.7, 6.7)])
+        cv.shade(m, CYAN, grad=lambda x, y: 3)
+        for (x, y) in ell_mask(8, 8, 2, 2):
+            cv.px(x, y, WHITE)
+        for (x, y) in ((3, 3), (12, 3), (3, 12), (12, 12)):
+            cv.px(x, y, GOLD[3])
+        _halo(cv, m, CYAN[2], 50)
+    elif kind == "Hour Spark":
+        # the Hour Keeper's: a gold star of the hours with a short trail behind it
+        for x, a in ((1, 110), (3, 160), (5, 210)):
+            cv.px(x, 8, GOLD[2], a)
+        m = _sba(cv, 9.5, 8.4, 5.6, GOLD, a0=0)
+        cv.px(9.5, 8, WHITE); cv.px(10, 8, GOLD_HI)
+        _halo(cv, m, GOLD[3], 50)
+    elif kind == "Unbound Flame":
+        # the finale's: both his flames let loose and twisted together, flying head first
+        head = ell_mask(10.5, 8, 4.6, 4.2)
+        tail_c = poly_mask([(0.5, 3), (7, 5), (8, 8), (3, 7.5)])
+        tail_l = poly_mask([(0.5, 13), (7, 11), (8, 8), (3, 8.5)])
+        cv.shade(tail_c, CYAN, grad=lambda x, y: 2)
+        cv.shade(tail_l, LIME, grad=lambda x, y: 2)
+        for (x, y) in head:
+            cv.px(x, y, (CYAN if y < 8 else LIME)[3 if math.hypot(x + .5 - 11, y + .5 - 8) < 2.8 else 2])
+        for (x, y) in ell_mask(11.5, 8, 2, 1.8):
+            cv.px(x, y, WHITE)
+        _halo(cv, head | tail_c | tail_l, "#c8f8f0", 60)
+    return cv.img
+
+
+def ray(ramp):
+    """A beam's segment: a band of light, white at its core; fired close, they make a beam."""
+    cv = Canvas(16, 16)
+    for x in range(16):
+        cv.px(x, 5, ramp[1])
+        cv.px(x, 6, ramp[2])
+        cv.px(x, 7, ramp[3] if x % 4 else WHITE)
+        cv.px(x, 8, WHITE if x % 4 else ramp[3])
+        cv.px(x, 9, ramp[2])
+        cv.px(x, 10, ramp[1])
+    return cv.img
+
+
+def mirror_shard():
+    """A shard of the Mirror: a sliver of the silver flying point first, the night caught in it,
+    its two edges throwing back cyan and lime."""
+    cv = Canvas(16, 16)
+    m = poly_mask([(1, 6), (7, 4), (15.5, 8), (7, 12), (2, 10)])
+    cv.shade(m, SILVER, grad=lambda x, y: 3 if y < 8 else 2)
+    for (x, y) in poly_mask([(4, 7.5), (9, 6.5), (12, 8), (9, 9.5), (4, 9)]):
+        cv.px(x, y, "#141c3e")
+    for (x, y) in m:
+        if (x, y - 1) not in m:
+            cv.px(x, y, CYAN[3])
+        elif (x, y + 1) not in m:
+            cv.px(x, y, LIME[3])
+    cv.px(14, 8, WHITE); cv.px(8, 7, WHITE)
+    _halo(cv, m, SILVER[2], 50)
+    return cv.img

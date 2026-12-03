@@ -1322,6 +1322,12 @@
    "h": 8
   },
   {
+   "name": "duat16x16",
+   "file": "kabam/rotmg/assets/custom/images/Duat16x16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
    "name": "duat32x32",
    "file": "kabam/rotmg/assets/custom/images/Duat32x32.png",
    "w": 32,
@@ -3576,13 +3582,13 @@
    "dir": "right"
   },
   {
-   "name": "duatChars8x8",
-   "file": "kabam/rotmg/assets/custom/images/DuatChars8x8.png",
+   "name": "duatChars16x16",
+   "file": "kabam/rotmg/assets/custom/images/DuatChars16x16.png",
    "mask": null,
-   "w": 8,
-   "h": 8,
-   "sheet_w": 56,
-   "sheet_h": 8,
+   "w": 16,
+   "h": 16,
+   "sheet_w": 112,
+   "sheet_h": 16,
    "dir": "right"
   },
   {
