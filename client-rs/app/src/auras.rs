@@ -62,6 +62,12 @@
 //! - The Hollow Seraph: a violet glow under it, motes of violet drawn into the dark of its hood,
 //!   its one eye's light.
 //! - The Apex Sovereign: a ring of gold light on the ground, embers rising off her wingtips.
+//!
+//! The Summoner's skins from the Armoire (`<SkinLook>`, tools/draw_summoner_skins.py):
+//! - The Ashen Acolyte: a faint ember glow under them, flakes of ash and an ember now and then
+//!   drifting up off them.
+//! - The Pactbinder: a summoning circle of runes turning slowly under him, two bound wisps
+//!   circling him on their chains, the sigil on his chest pulsing.
 
 use bsk_render::{Renderer, Tint};
 use std::collections::{HashMap, VecDeque};
@@ -108,6 +114,8 @@ pub enum SkinLook {
     Valkyrie,
     Seraph,
     Sovereign,
+    Ashen,
+    Pactbinder,
 }
 
 impl SkinLook {
@@ -142,6 +150,8 @@ impl SkinLook {
             "valkyrie" => SkinLook::Valkyrie,
             "seraph" => SkinLook::Seraph,
             "sovereign" => SkinLook::Sovereign,
+            "ashen" => SkinLook::Ashen,
+            "pactbinder" => SkinLook::Pactbinder,
             _ => return None,
         })
     }
@@ -170,6 +180,7 @@ impl SkinLook {
                 | SkinLook::Raven
                 | SkinLook::Valkyrie
                 | SkinLook::Seraph
+                | SkinLook::Ashen
         )
     }
 }
@@ -640,6 +651,35 @@ pub fn ground(r: &mut Renderer, w: &Wearer, trails: &Trails, to_screen: &dyn Fn(
             // a ring of gold light, as the Descent leaves where she lands
             p.glow(x, y, 0.62 * t, 0.26 * t, 0xFFC850, 0.12 + 0.03 * (ms * 0.0016).sin());
             p.band(x, y, 0.56 * t, 0.24 * t, 0.9, 1.0, 0.0, TAU, 0xFFF0B8, 0.24);
+        }
+        SkinLook::Ashen => {
+            // a faint ember glow, as of a fire banked under ash
+            p.glow(x, y, 0.46 * t, 0.19 * t, 0xD05A20, 0.1 + 0.04 * (ms * 0.0021).sin());
+        }
+        SkinLook::Pactbinder => {
+            // a summoning circle: two rings of violet light, runes on the outer one turning
+            // slowly one way, the inner ring's spokes the other
+            let breath = 0.5 + 0.5 * (ms * 0.0014).sin();
+            let (rx, ry) = (0.62 * t, 0.26 * t);
+            p.glow(x, y, rx, ry, 0x3A1870, 0.18 + 0.05 * breath);
+            p.band(x, y, rx, ry, 0.92, 1.0, 0.0, TAU, 0xB070FF, 0.22 + 0.08 * breath);
+            p.band(x, y, rx, ry, 0.6, 0.66, 0.0, TAU, 0x9050E0, 0.18);
+            let turn = ms * 0.00035;
+            for i in 0..6u32 {
+                let a = turn + i as f32 * TAU / 6.0;
+                let (cx, cy) = (x + 0.8 * rx * a.cos(), y + 0.8 * ry * a.sin());
+                let (s, rune) = (0.045 * t, 0xE0C0FF);
+                let al = 0.35 + 0.25 * (ms * 0.003 + i as f32 * 1.3).sin().max(0.0);
+                // each rune a little mark of its own: a bar and a tick, turned by its place
+                let k = (i % 3) as f32 * 0.9 + a;
+                p.line([cx - s * k.cos(), cy - 0.5 * s * k.sin()], [cx + s * k.cos(), cy + 0.5 * s * k.sin()], 0.018 * t, rune, al);
+                p.dot(cx + 0.6 * s * (k + 1.6).cos(), cy + 0.3 * s * (k + 1.6).sin(), 0.022 * t, rune, al);
+            }
+            for i in 0..3u32 {
+                let a = -turn * 1.6 + i as f32 * TAU / 3.0;
+                let at = |k: f32| [x + k * rx * a.cos(), y + k * ry * a.sin()];
+                p.line(at(0.12), at(0.6), 0.016 * t, 0xA060F0, 0.2);
+            }
         }
         SkinLook::Warden | SkinLook::Hermit => {}
     }
@@ -1156,6 +1196,36 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
                 }
             }
         }
+        SkinLook::Ashen => {
+            // flakes of ash drifting up off the robe, swaying; one in four still an ember
+            for i in 0..5u32 {
+                let (ph, c) = cycle(now, i, 2600);
+                let ax = x + (h(i, c) - 0.5) * 0.7 * t + 0.07 * t * (ph * 5.0 + i as f32).sin();
+                let ay = y - (0.25 + 0.95 * ph) * t;
+                let (col, size) = if i % 4 == 0 { (ramp(&FIRE, 0.3 + 0.6 * ph), 0.022) } else { (0x8C8894, 0.026) };
+                p.dot(ax, ay, size * t * (1.0 - 0.4 * ph), col, 0.7 * (ph * PI).sin());
+            }
+        }
+        SkinLook::Pactbinder => {
+            // the sigil on his chest pulsing where the chains lock
+            let pulse = 0.5 + 0.5 * (ms * 0.0025).sin();
+            p.glow(x, y - 0.42 * t, 0.1 * t, 0.08 * t, 0xC478FF, 0.12 + 0.14 * pulse);
+            // two bound wisps circling him, each trailing its chain of motes
+            for i in 0..2u32 {
+                let base = -ms * 0.0013 + i as f32 * PI;
+                let bob = 0.05 * t * (ms * 0.003 + i as f32 * 2.0).sin();
+                for k in 0..4u32 {
+                    let a = base - k as f32 * 0.22;
+                    let (wx, wy) = (x + 0.62 * t * a.cos(), y - 0.55 * t + 0.2 * t * a.sin() + bob);
+                    if k == 0 {
+                        p.glow(wx, wy, 0.09 * t, 0.09 * t, 0x9C5CFF, 0.35);
+                        p.dot(wx, wy, 0.04 * t, 0xF0E0FF, 0.9);
+                    } else {
+                        p.dot(wx, wy, 0.018 * t, 0xB890FF, 0.5 - 0.12 * k as f32);
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -1180,6 +1250,9 @@ mod tests {
         assert_eq!(SkinLook::named("sovereign"), Some(SkinLook::Sovereign));
         assert_eq!(SkinLook::named("valkyrie"), Some(SkinLook::Valkyrie));
         assert!(SkinLook::Sovereign.sixteen() && !SkinLook::Herald.sixteen() && !SkinLook::Raven.sixteen() && !SkinLook::Seraph.sixteen());
+        assert_eq!(SkinLook::named("ashen"), Some(SkinLook::Ashen));
+        assert_eq!(SkinLook::named("pactbinder"), Some(SkinLook::Pactbinder));
+        assert!(SkinLook::Pactbinder.sixteen() && !SkinLook::Ashen.sixteen());
         let mut t = Trails::default();
         t.walk(1, 10.0, 10.0, 0);
         t.walk(1, 10.1, 10.0, 50);

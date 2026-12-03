@@ -158,7 +158,7 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--hold <key>:<ms>` | Hold keys in turn, from the first world joined: `w a s d q e r o z 0 1`-`8 space hp mp`, `f` fires toward `--aim`, `i` toggles autofire, `-` waits |
 | `--aim <degrees>` / `--aim auto` | Where `f` fires, or at the nearest enemy (turns on `/autoaim`, which needs an admin) |
 | `--mouse x,y` | Put the mouse there and ignore the real one: tooltips, aiming |
-| `--mouse-script "down@ms:x,y;move@ms:x,y;up@ms:x,y;right@ms:x,y"` | Mouse steps after joining (also `middle`, `mdown`, `mup` for pings), timed from the first world joined |
+| `--mouse-script "down@ms:x,y;move@ms:x,y;up@ms:x,y;right@ms:x,y"` | Mouse steps after joining (also `middle`, `mdown`, `mup` for pings), timed from the first world joined; with `--stay` from the character list, the main menu or a `--screen class:0x...` page instead |
 | `--say <text>` | Chat lines or commands split by `;;`, each once another world is joined or 3 s after the last |
 | `--npc <class>` | Open that NPC's window once in the game (`GuildBoard`, `PotionStorage`, `Vault` in a vault, `ScryingGlass`, `CommunityGoals`...); `MarketNPC:<tab>` opens the Marketplace at `browse`, `wanted`, `sell`, `mine`, `offers`, `box` or `history` |
 | `--champions <board>` | Open the Champions board at that board |

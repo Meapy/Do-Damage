@@ -734,6 +734,17 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Summoner's skins** (2026-12-03; `tools/draw_summoner_skins.py`): the Armoire sells the
+  Summoner two skins, types 0xE270-0xE271 in `SummonerSkins.xml` (both copies): the 8 by 8 Ashen
+  Acolyte at `<Cost>0</Cost>` and the 16 by 16 Pactbinder at 800 (`<Size>65</Size>`), with dye
+  masks; sheets `SummonerSkins8x8.png` / `SummonerSkins16x16.png` and their masks, registered in
+  `tools/gen_rs_manifest.py` ("summonerSkins8", "summonerSkins16"). The Summoner's own sprite is
+  unchanged. Their effects are `<SkinLook>` `ashen` and `pactbinder` in the Rust client's
+  `auras.rs`. A free skin: the Armoire (`npc.rs`) and the class page (`screens.rs`,
+  `Target::FreeSkin`) show "Free" and take it at a click with no question; the account server and
+  `ReskinHandler` already sold a 0-gold skin, and `Database.PurchaseSkin` now skips the gold and
+  the analytics for one ("Skin unlocked." in chat). Client and world server ship together (an
+  older client asks "Buy ... for 0 gold?" first and works); nothing in Redis.
 - **Player cards, the Scrying Glass's zoom and pets** (2026-12-02; Rust client `hud.rs`
   `draw_player_card`, `pet_of`, `pet_stone`, `draw_pet_slot`; `glass.rs`; world server
   `StatsManager`, `Player.ExportOther`): a player's card shows their character as they look

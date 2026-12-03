@@ -3290,6 +3290,26 @@
    "dir": "right"
   },
   {
+   "name": "summonerSkins8",
+   "file": "kabam/rotmg/assets/custom/images/SummonerSkins8x8.png",
+   "mask": "kabam/rotmg/assets/custom/images/SummonerSkinsMask8x8.png",
+   "w": 8,
+   "h": 8,
+   "sheet_w": 56,
+   "sheet_h": 24,
+   "dir": "right"
+  },
+  {
+   "name": "summonerSkins16",
+   "file": "kabam/rotmg/assets/custom/images/SummonerSkins16x16.png",
+   "mask": "kabam/rotmg/assets/custom/images/SummonerSkinsMask16x16.png",
+   "w": 16,
+   "h": 16,
+   "sheet_w": 112,
+   "sheet_h": 48,
+   "dir": "right"
+  },
+  {
    "name": "hashCellarChars16x16",
    "file": "kabam/rotmg/assets/custom/images/HashCellarChars16x16.png",
    "mask": null,
@@ -3907,7 +3927,8 @@
   "kabam/rotmg/assets/custom/xmls/MonkStrikes.xml",
   "kabam/rotmg/assets/custom/xmls/KingSkins.xml",
   "kabam/rotmg/assets/custom/xmls/SharklordSkins.xml",
-  "kabam/rotmg/assets/custom/xmls/VaelithSkins.xml"
+  "kabam/rotmg/assets/custom/xmls/VaelithSkins.xml",
+  "kabam/rotmg/assets/custom/xmls/SummonerSkins.xml"
  ],
  "region_xml": [
   "kabam/rotmg/assets/prod/xmls/Regions.xml"

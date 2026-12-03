@@ -764,17 +764,20 @@ namespace Shared.database
             if (have < cost)
                 return false;
 
-            var analyticsDate = DateTime.UtcNow;
-            var trans = _db.CreateTransaction();
-            trans.AddCondition(Condition.HashEqual(acc.Key, "credits", have));
-            var task = trans.HashIncrementAsync(acc.Key, "credits", -cost);
-            AdminAnalytics.RecordCurrency(trans, acc.AccountId, CurrencyType.Gold, -cost, "skinPurchase");
-            AdminAnalytics.RecordGoldSkinSpend(trans, acc.AccountId, skinType, cost);
-            if (!trans.Execute())
-                return false;
+            // a free skin (Cost 0) takes no gold and leaves no spend in the analytics
+            if (cost > 0)
+            {
+                var trans = _db.CreateTransaction();
+                trans.AddCondition(Condition.HashEqual(acc.Key, "credits", have));
+                var task = trans.HashIncrementAsync(acc.Key, "credits", -cost);
+                AdminAnalytics.RecordCurrency(trans, acc.AccountId, CurrencyType.Gold, -cost, "skinPurchase");
+                AdminAnalytics.RecordGoldSkinSpend(trans, acc.AccountId, skinType, cost);
+                if (!trans.Execute())
+                    return false;
 
-            var credits = (int)task.Result;
-            acc.StoredCredits(credits);
+                var credits = (int)task.Result;
+                acc.StoredCredits(credits);
+            }
 
             acc.Reload("skins");
             acc.Skins = acc.Skins.Append(skinType).Distinct().ToArray();
