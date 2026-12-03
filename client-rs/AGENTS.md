@@ -163,13 +163,13 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--mouse x,y` | Put the mouse there and ignore the real one: tooltips, aiming |
 | `--mouse-script "down@ms:x,y;move@ms:x,y;up@ms:x,y;right@ms:x,y"` | Mouse steps after joining (also `middle`, `mdown`, `mup` for pings), timed from the first world joined; with `--stay` from the character list, the main menu or a `--screen class:0x...` page instead |
 | `--say <text>` | Chat lines or commands split by `;;`, each once another world is joined or 3 s after the last |
-| `--npc <class>` | Open that NPC's window once in the game (`GuildBoard`, `PotionStorage`, `Vault` in a vault, `ScryingGlass`, `CommunityGoals`...); `MarketNPC:<tab>` opens the Marketplace at `browse`, `wanted`, `sell`, `mine`, `offers`, `box` or `history` |
+| `--npc <class>` | Open that NPC's window once in the game (`GuildBoard`, `PotionStorage`, `Vault` in a vault, `ScryingGlass`, `CommunityGoals`...); `MarketNPC:<tab>` opens the Marketplace at `browse`, `wanted`, `sell`, `mine`, `offers`, `box` or `history`, and `Forge:<tab>` the Divine Workbench at `shards`, `sell` or `realmforge` |
 | `--champions <board>` | Open the Champions board at that board |
 | `--chat <channel>[:text]` | Open the chat box on `all`, `local`, `guild` or `party`, with the text typed in |
 | `--quests <tab>` | Open the quest log at `daily`, `weekly`, `monthly`, `login`, `achievements` or `customize` |
 | `--pass <tab>` | Open the Realm Pass at `rewards`, `earn`, `looks` or `pets` |
 | `--options <tab>` | Open Options at `controls`, `gameplay`, `graphics`, `visuals`, `crosshair`, `sound` or `language` |
-| `--effect <type>` | Show that `ShowEffect` type on you every half second (40: a boss's arrival mark, every 1.5 s; 101 and up: the Necromantic, Ascendant and Father looks, `relic::look`, 133 to 138 the ward's; 140 to 148: the halos' forcefields, tier 0 to 8; 2xx: look xx, for the looks from 39 on; 243 plays the Vial of Cascading Dusk's whole cascade) |
+| `--effect <type>` | Show that `ShowEffect` type on you every half second (40: a boss's arrival mark, every 1.5 s; 101 and up: the Necromantic, Ascendant and Father looks, `relic::look`, 133 to 138 the ward's; 140 to 148: the halos' forcefields, tier 0 to 8; 2xx: look xx, for the looks from 39 on (281 to 303: the Realmforged items' powers, `particles/realm.rs`); 243 plays the Vial of Cascading Dusk's whole cascade) |
 | `--type <text>` | Type into the first NPC prompt, the guild board, the forge's or vault's search, the Marketplace's price or the Scrying Glass's chat |
 | `--display-of <text>` | Open on the display that window is on (Windows only; by default Visual Studio Code's) |
 
@@ -194,8 +194,14 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   change both, or take the others out of `alive.1` (The test copy's data, below).
 - **Abilities:** `--hold space:<ms>` doesn't always send it (3 of 7 runs with the same flags; never
   for a Mechanic's blueprint in the vault): check the log for `sent:` naming `UseItem`, and MP in
-  the shot, before reading anything into it; one run that sends it is enough. Test an ability's
-  logic with a server unit test rather than spending runs on it.
+  the shot, before reading anything into it; one run that sends it is enough. Even a sent
+  `UseItem` may do nothing: a Realmforged turret equipped by a scripted double-click in the same
+  run sent one, MP stayed full and no refusal came. Test an ability's logic with a server unit
+  test rather than spending runs on it, and look at a power's effect with `--effect 2xx`.
+- **The Divine Forge's window** opens anywhere with `--npc Forge` (`Forge:realmforge` at that
+  tab), but the server only forges for someone standing at it: add `--say "/forge"`. Tester has
+  no fame and an empty forge storage on the copied data: set `fame`, and `forgeShards` (24
+  little-endian int32s: the 8 shards, Realmstone, then the 15 cores) through `redis-cli -x`.
 - **Looking at monsters:** Tester's character on the copied data is a Mechanic, and its turrets
   and pet kill what you `/spawn` in a vault within seconds (a Court boss inside 20 s), and the
   monsters crowd onto you. For a sprite's look, render the sheet with an outline instead (as

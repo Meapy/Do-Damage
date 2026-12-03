@@ -268,6 +268,7 @@ namespace WorldServer.core.objects
         // anything of ours killed an enemy
         public void RelicKill(Entity victim = null)
         {
+            RealmKill(victim);
             if (Power(1) == "SoulHarvest" && _souls < 5)
             {
                 _souls++;

@@ -348,6 +348,22 @@ class Gear:
             items = " + ".join(("%d &times; " % n if n > 1 else "") + h.esc(d.name(i)) for i, n in counts.items())
             rows.append(("Divine Forge", "%s, %s fame%s" % (items, "{:,}".format(r["fame"]),
                                                              " (needs a Forge Amulet)" if r["advanced"] else "")))
+        # a realm event's signature line (tools/build_realm_lines.py): the Realmforge makes its UT
+        # from the event's core and its Realmforged item from the UT, in one of two forms
+        line = it["el"].find("RealmLine")
+        if line is not None:
+            prices = self.gen.realm_prices()
+            if it["el"].find("Realmforged") is None:
+                cores, stone, fame = prices["ut"]
+                rows.append(("Realmforge", "%d &times; %s + %d &times; Realmstone, %s fame" % (
+                    cores, h.esc(d.name(line.get("core"))), stone, "{:,}".format(fame))))
+            else:
+                cores, stone, fame = prices["forged"]
+                rows.append(("Realmforge", "%s + %d &times; %s + %d &times; Realmstone, %s fame" % (
+                    h.esc(d.name(line.get("ut"))), cores, h.esc(d.name(line.get("core"))), stone, "{:,}".format(fame))))
+                for f in it["el"].findall("RealmForm"):
+                    rows.append(("Form", "<b>%s</b>: %s <i>At rank III: %s</i>" % (
+                        h.esc(f.get("name", "")), h.esc((f.text or "").strip()), h.esc(f.get("awakened", "")))))
         if oid in self.starts:
             rows.append(("Starting gear", h.esc(", ".join(self.starts[oid]))))
         if oid in self.gear_gives:

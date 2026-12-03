@@ -76,6 +76,8 @@ namespace Shared.pass
         public int DungeonStep { get; set; } = 15;
         public int Elder { get; set; } = 50;
         public int Boss { get; set; } = 10;
+        // a realm event's boss (counted as a boss)
+        public int RealmEvent { get; set; } = 20;
         public int Oryx { get; set; } = 100;
         public int RealmClosed { get; set; } = 60;
         public int ArenaWave { get; set; } = 5;

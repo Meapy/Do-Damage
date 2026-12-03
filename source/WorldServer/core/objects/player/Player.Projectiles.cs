@@ -63,7 +63,8 @@ namespace WorldServer.core.objects
             var item = Inventory[slot];
             // the weapon's imprints (never an ability's): on the roll, then the attack multiplier,
             // as the client works it out
-            var imprints = slot == 0 ? WeaponImprints : ImprintShot.None;
+            // (a Realmforged ability's own shots: its temper, Player.Realmforged.cs)
+            var imprints = slot == 0 ? WeaponImprints : slot == 1 ? RealmAbilityShot : ImprintShot.None;
 
             var roll = (int)Client.Random.NextIntRange((uint)projectileDesc.MinDamage, (uint)projectileDesc.MaxDamage);
             var damage = (int)(imprints.Damage(roll) * Stats.GetAttackMult());
@@ -92,7 +93,10 @@ namespace WorldServer.core.objects
             if (slot == 0)
                 WispCaller();
             else if (slot == 1)
+            {
                 BetweenShot(item, startingPosition, angle, projectileDesc);
+                RealmAbilityShoot(item, newBulletId, startingPosition, angle);
+            }
             FameCounter.Shoot();
         }
 
@@ -179,6 +183,7 @@ namespace WorldServer.core.objects
             // the Vaelith's wings catch the shot whole, to throw it back (Invulnerable or not)
             WingsCatch(projectile.Damage, World.GetEntity(objectId), projectile.StartX, projectile.StartY);
             dmg = RelicAbsorb(dmg);
+            dmg = RealmAbsorb(dmg);
             dmg = ShieldedDamage(dmg);
             dmg = FrontlineDamage(dmg);
             dmg = WingsGuard(dmg);
@@ -260,7 +265,9 @@ namespace WorldServer.core.objects
                 var damage = projectile.FalloffReach > 0
                     ? Turret.Falloff(projectile.Damage, entity.DistTo(projectile.StartX, projectile.StartY), projectile.FalloffReach)
                     : projectile.Damage;
-                var dmg = StatsManager.DamageWithDefense(entity, damage, projectileDesc.ArmorPiercing, entity.Defense);
+                // (a Realmforged weapon's form may take its armour piercing away: Player.Realmforged.cs)
+                var pierces = projectile.FromWeapon ? RealmPierces(projectileDesc.ArmorPiercing) : projectileDesc.ArmorPiercing;
+                var dmg = StatsManager.DamageWithDefense(entity, damage, pierces, entity.Defense);
                 // a Sharklord's Blood in the Water: more on a Bloodied enemy (Player.Maw.cs; the
                 // Rust client works out the same, combat.rs)
                 var bloodied = IsSharklord && Bloodied(entity.Health, entity.MaxHealth);
@@ -297,13 +304,20 @@ namespace WorldServer.core.objects
                         entity.StackShred(shred.Percent, shred.Max, shred.DurationMs);
                     ImprintHit(entity, dmg, entity.Health <= 0, ref tickTime);
                     RelicHit(entity, dmg, entity.Health <= 0, ref tickTime);
+                    RealmHit(entity, dmg, entity.Health <= 0, ref tickTime);
                     ChiHit(bulletId);
                     if (bloodied)
                         FrenzyBloodHit(bulletId);
                     FrontlineHit(dmg);
                 }
                 else if (!projectile.FromWeapon && Inventory[1]?.ObjectType == projectile.ContainerType)
+                {
                     BetweenHit(entity, dmg, projectileDesc, ref tickTime);
+                    RealmAbilityHit(entity, dmg, bulletId, ref tickTime);
+                }
+                // a summon's (AllyShoot fires them as its summoner's)
+                else if (!projectile.FromWeapon)
+                    RealmAllyHit(entity, dmg, projectile.ContainerType, ref tickTime);
 
                 // At 0 health, as in Enemy.Damage: the client counts a shot that leaves it at 0 as
                 // a kill and stops hitting it.

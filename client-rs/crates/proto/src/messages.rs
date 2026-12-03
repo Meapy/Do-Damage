@@ -311,6 +311,9 @@ messages! {
         // The answer to Corrupt (the Cosmic Anvil): whether it worked, the inventory slot, what went
         // wrong, how far each value moved (signed bytes: damage, range, rate of fire, stats) and
         // whether a staff's shots are now reversed.
+        // The answer to Realmforge: whether it worked, the action, the item it made or changed, and
+        // what went wrong. The forge storage's new counts come as ForgeShards.
+        182 => RealmforgeResult { success: bool, action: u8, item: u16, message: String },
         161 => CorruptResult { success: bool, slot: u8, message: String, damage: u8, range: u8, rate: u8, stats: u8, reversed: bool },
         // The Scrying Glass in the Nexus (after Spectate 1 or 2): who it shows now. A new serial
         // starts the picture afresh: their object id in it (0: no one), name, the world's name,
@@ -524,6 +527,11 @@ messages! {
         // Corrupt the Enthroned item in this inventory slot with an Unstable Essence, by the Cosmic
         // Anvil. Answered by CorruptResult.
         160 => Corrupt { slot: u8 },
+        // The Realmforge, the Divine Forge's tab for the realm's lines: action (0 forge a UT, 1 forge
+        // a Realmforged item from the UT in `slot`, 2 temper and 3 re-form the one in `slot`), the
+        // item to make, and the form chosen. Answered by RealmforgeResult (an older server doesn't
+        // know it).
+        181 => Realmforge { action: u8, item_type: u16, slot: u8, form: u8 },
         // The Scrying Glass: 0 stop watching, 1 watch it (it's in view), 2 open its big view, 3 the
         // next player, 4 the one before, 5 close the big view, 6 stay on the one shown, 7 let the
         // glass pick again, 8 ask to join the one shown (a /visit request; from 2.6.3). An older

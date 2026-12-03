@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using WorldServer.core.net.datas;
 using WorldServer.core.structures;
@@ -25,6 +26,13 @@ namespace WorldServer.core.objects
         public const int LOOK_SEEN = 32;     // already up when a player came into view
         public const uint COLOR = 0xFFFFD34A;
 
+        // A Realmforged power's field (Player.Realmforged.cs) has a look of its own: look 85
+        // (realm.rs, REALM_FIELD) with ObjectType its style, 16 more if it was already up, and 32 x
+        // its percent. 0 is the Ascendant's.
+        public const int LOOK_REALM = 85;
+        public const int STYLE_CRYSTAL = 1, STYLE_SHELL = 2, STYLE_SHIELD = 3;
+        public int Style;
+
         // each tier's field (the halo's Tier, 0 to 8), which the Rust client also knows them by
         // (relic.rs, `field_style`): Worn iron, Rusty, Bronze, Silver, Golden, Eternal Peace's jade,
         // God's Blessing's radiance, the Seraphim's flame and the Archangel's violet
@@ -47,6 +55,8 @@ namespace WorldServer.core.objects
         private readonly uint color;
         private readonly bool vow;
         private readonly HashSet<int> shown = new();
+        // a Realmforged halo's power (Player.Realmforged.cs): a blow this field turned from a player
+        public Action<Player> OnBlock;
         private int t;
         private int ring;
         private int look;
@@ -70,10 +80,10 @@ namespace WorldServer.core.objects
             EffectType = EffectType.Relic,
             TargetObjectId = Id,
             Pos1 = new Position(X, Y),
-            Pos2 = new Position(radius, which),
+            Pos2 = new Position(radius, Style > 0 ? LOOK_REALM : which),
             Color = new ARGB(color),
             Duration = System.Math.Max(1, lifetime - t),
-            ObjectType = (ushort)percent,
+            ObjectType = (ushort)(Style > 0 ? Style + (which == LOOK_SEEN ? 16 : 0) + 32 * percent : percent),
             SourceId = owner.Id,
         };
 

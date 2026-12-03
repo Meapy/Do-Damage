@@ -734,6 +734,47 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The realm's signature lines and the Realmforge** (2026-12-03; `Shared/resources/RealmLines.cs`,
+  `tools/build_realm_lines.py`, `Player.Realmforged.cs`, `commands/doomed/Realmforge.cs`, the Rust
+  client's `forge/realmforge.rs` and `particles/realm.rs`): the realm as the place to grind. Each
+  of 15 events (`RealmLines.All`: its bosses, UT, Realmforged item, core, weapon or ability, two
+  forms) has a core; `Realmforge.Materials` (from `DamageCounter.Death`) puts Realmstone and the
+  core straight into the forge storage of each player past `Threshold` (0.5%) of the boss's
+  health, damage and assists (`PerKill`: an event of several kills shares them; Realm 2 and the
+  day's `Bounty` double the cores; Realm 2's other quest monsters `Realm2Stone`/`Realm2Core`; the
+  Lucky gods stone only), and `CloseCaches` (from `RealmManager`'s close, `EventHelped`) gives
+  `CacheStone`/`CacheCores` to those who helped with `CacheEvents`. The forge storage
+  (`ForgeStorage.Shards`) appends `RealmLines.Materials` after the 8 shards: never reorder.
+  Items (0x8E00-0x8E4F, `CustomItems.xml` both copies between its BEGIN/END marks, sheets
+  `RealmLines8x8`/`16x16` drawn by `tools/realm_line_art.py`): Realmstone and the cores
+  0x8E00-0x8E0F (`<RealmMaterial/>`, used into the forge storage), 13 new UTs 0x8E10-0x8E1C (the
+  Dirk of Cronus and Kageboshi are the other two lines'), the Realmforged items 0x8E20-0x8E2E
+  (`<Realmforged/>`, untradeable, `<RealmLine>` and two `<RealmForm>` with what they do), and the
+  summons' and turrets' objects and shots 0x8E40-0x8E4E. Each event boss drops its UT at 0.5% and
+  its Realmforged item at 0.05% past 0.5% (the two older lines only the latter; split between a multi-boss event's bosses). The
+  Realmforge (`RealmforgeHandler`, messages 181 `REALMFORGE` and 182 `REALMFORGE_RESULT`; the
+  Divine Forge's Realmforge tab) forges a UT (`UtCores`/`UtStone`/`UtFame`), a Realmforged item
+  from a carried UT in a form (`Forged*`, `ItemData.Form`, `Forger`), re-forms it (`Reform*`) and
+  tempers it to rank V (`TemperCost`, `TemperShard`: an Infernal and an Ascended shard at IV and
+  V; `ItemData.Temper`); prices are final, `PriceScale` doesn't touch them. Rank III awakens the
+  form (`AwakenedAt`). A Realmforged weapon's shots take `WeaponDamagePercents` (temper, then the
+  Realm Bond in the realm and Realm 2) through `ImprintShot.Realm`; a tempered ability
+  `AbilityPercent` and `MpCost`; every form's power `Power` with the Bond. The powers hook into
+  each class's ability file (`Player.Flow.cs`, `Player.Forcefield.cs`, `Player.Judgement.cs`,
+  `Player.Ward.cs`, `Player.TidePearls.cs`, `Player.Turrets.cs`, `Player.Ballad.cs`,
+  `Player.Projectiles.cs`, `Player.UseItem*.cs`, `Forcefield.cs`, `Turret.cs`), and their looks
+  are relic looks 81-103 (`RealmLook`; `RealmShoot` shots use projectile 1). The Chronicle
+  (`ItemData.Chronicle`, `RealmChronicle`) counts event bosses, gods and realm closes, with
+  `Milestones` as titles. Quests `w_realmstone`, `w_temper`, `m_signature` (events
+  `realmMaterial`, `temper`, `realmforge`), Realm Pass XP `realmEvent` 20 a realm event's boss,
+  weekly stats `eventCredits`, `realmforged`, `tempered` (admin dashboard). `RealmLinesTests`
+  checks the data, drops, prices and item data; the Rust client's `bsk_data::realm` repeats the
+  sums for its shots and tooltips. World server, client and account server ship together; an
+  older client can't use the Realmforge and doesn't draw the new items. Redis: the forge storage
+  array grows (old ones read as zeros), item data gains `Form`, `Temper`, `Forger`, `Chronicle`
+  (left out when unset). Not done: a summon's or turret's shots aren't tempered; Empowered
+  events give no materials; the close cache's record of who helped isn't kept across a realm's
+  hand-over to a new server.
 - **The Bard's Ballad** (2026-12-03; `Player.Ballad.cs`, `tools/draw_bard.py`, the Rust client's
   `particles/ballad.rs`): every lute (`slotType` 28) casts `Ballad` (`duration`, `range`,
   `radius`, `pulseDamage`, `noteDamage`, `maxDistance`, `harmony`, `impactDamage`, `amount`,
@@ -3643,6 +3684,10 @@ XML in step.
   hand-written `Init` of the same monster. `DoomedExtraLoot.cs` adds drops where theirs are thin;
   `DoomedAliases` (`BehaviorDb.Initialize`) lets an Elder monster share its regular version's
   behaviour.
+- **The realm's lines and the Realmforge:** `Shared/resources/RealmLines.cs` (the lines, prices
+  and tempering), `tools/build_realm_lines.py` (the items, written into `CustomItems.xml`; its art
+  `tools/realm_line_art.py`), `Player.Realmforged.cs` (the forms' powers and looks) and
+  `commands/doomed/Realmforge.cs` (the materials and the Realmforge's actions).
 - **Economy:** `core/commands/doomed/DoomedEconomyData.cs` holds the forge's special recipes, the
   sell prices and the `/shop` lists; `ForgeRecipes.cs` adds the two-of-the-tier-below recipes;
   `DoomedEconomyCommands.cs` and `ForgeHandlers.cs` (messages 95-99 and 102) run the Divine Forge,

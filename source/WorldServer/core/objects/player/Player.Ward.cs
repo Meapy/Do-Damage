@@ -155,6 +155,8 @@ namespace WorldServer.core.objects
             if (Ward <= 0)
             {
                 WardFx(LOOK_WARD_BREAK, 1.1f, 0);
+                // a Realmforged censer's Skullbrand (Player.Realmforged.cs)
+                _wardBy?.RealmWardBroke(this);
                 if (_wardBurst > 0)
                     _wardBursting = true;
                 WardMax = 0;
@@ -166,6 +168,20 @@ namespace WorldServer.core.objects
                 WardFx(LOOK_WARD_HIT, 0.9f, WardMax > 0 ? Ward * 100 / WardMax : 0);
             }
             return dmg;
+        }
+
+        // whether a ward `by` raised is up on this player
+        public bool WardFrom(Player by) => Ward > 0 && _wardBy == by && Environment.TickCount64 < _wardUntil;
+
+        // a Realmforged censer's Bone Toll: points back on the ward (never past what it was raised with,
+        // and the Toll's cap)
+        public void RestoreWard(int amount)
+        {
+            if (amount <= 0 || Ward <= 0)
+                return;
+            Ward += amount;
+            WardMax = Math.Max(WardMax, Ward);
+            WardFx(LOOK_WARD_HIT, 0.9f, 100);
         }
 
         private void WardFx(int look, float radius, int value)

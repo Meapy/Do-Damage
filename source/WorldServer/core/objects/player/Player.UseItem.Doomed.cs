@@ -121,6 +121,7 @@ namespace WorldServer.core.objects
             field.Move(X, Y);
             field.Z = Z;
             World.EnterWorld(field);
+            RealmForcefield(field);
         }
 
         // Tome of Noble Assault: damages every enemy around the player.

@@ -18,9 +18,13 @@
 //! Imprints: puts imprints on gear (`ImprintHandlers.cs`), or with no gear picked lists them all.
 //!
 //! Corrupt: the window as the Cosmic Anvil, its one tab (`corrupt.rs`, `CorruptHandler.cs`).
+//!
+//! Realmforge: the realm's signature lines, their UTs and Realmforged items (`realmforge.rs`,
+//! `RealmforgeHandler.cs`).
 
 mod corrupt;
 mod imprints;
+mod realmforge;
 
 use crate::hud::{Layout, SlotKind, Ui};
 use crate::i18n::{mark, tf, tr};
@@ -51,6 +55,9 @@ pub enum Act {
     ImprintVault(u16, u8, u8),
     /// The Cosmic Anvil: corrupt the Enthroned item in this inventory slot.
     Corrupt(u8),
+    /// The Realmforge: action (`realmforge::CRAFT_UT` and on), the item to make or change, the
+    /// inventory slot it works on and the form chosen.
+    Realmforge(u8, u16, u8, u8),
 }
 
 /// What the server said.
@@ -68,6 +75,8 @@ pub enum Event {
     ImprintVault(Vec<bsk_proto::VaultGear>),
     /// The answer to a corruption: how far each value moved, and whether its shots are reversed.
     Corrupt { success: bool, message: String, changes: [i32; 4], reversed: bool },
+    /// The answer to a Realmforge action: the item it made or changed.
+    Realmforge { success: bool, action: u8, item: u16, message: String },
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
@@ -80,6 +89,8 @@ enum Tab {
     Imprints,
     /// The Cosmic Anvil's tab, the only one it shows.
     Corrupt,
+    /// The realm's lines (`realmforge.rs`).
+    Realmforge,
 }
 
 /// What a recipe makes, by the slots a class wears it in (`SlotTypes`: weapon, ability, armor,
@@ -172,6 +183,10 @@ enum Hit {
     /// The Cosmic Anvil: pick the item in this slot; corrupt it.
     CorItem(u8),
     CorApply,
+    /// The Realmforge: pick a line; a form to forge in; an action on this slot's item.
+    RfLine(usize),
+    RfForm(usize),
+    RfAct(u8, u8),
 }
 
 /// Where a forging is.
@@ -279,6 +294,15 @@ pub struct Forge {
     cor_pending: bool,
     cor_last: Option<[i32; 4]>,
     gear_corruption: Vec<(u8, [i32; 4], bool)>,
+    /// Each gear slot's item data (a Realmforged item's form and temper).
+    gear_data: Vec<(u8, String)>,
+    /// The Realmforge: its lines, the one picked, the form picked, when an action went out (its
+    /// answer not back yet), and the flare of the last that worked (time, item, action).
+    rf_lines: Vec<realmforge::Line>,
+    rf_pick: usize,
+    rf_form: usize,
+    rf_pending: Option<i32>,
+    rf_flash: Option<(i32, u16, u8)>,
 }
 
 fn inside(r: [f32; 4], (x, y): (f64, f64)) -> bool {
@@ -310,6 +334,18 @@ impl Forge {
             self.kinds = slot_categories(data);
         }
         (!self.loaded).then_some(Act::Data)
+    }
+
+    /// `--npc Forge:<tab>` (tests): open at that tab (`shards`, `sell`, `realmforge`).
+    pub fn open_tab(&mut self, tab: &str) {
+        if let Some(t) = match tab {
+            "shards" => Some(Tab::Shards),
+            "sell" => Some(Tab::Sell),
+            "realmforge" => Some(Tab::Realmforge),
+            _ => None,
+        } {
+            self.tab = t;
+        }
     }
 
     /// Whether the recipes came.
@@ -535,6 +571,7 @@ impl Forge {
                     self.message = Some((message, true));
                 }
             }
+            Event::Realmforge { success, action, item, message } => self.realmforge_done(success, action, item, message, data),
             Event::Imprint { success, message } => {
                 self.imp_pending = false;
                 self.message = Some(if success { (tr("Imprinted.").into(), false) } else { (message, true) });
@@ -577,6 +614,15 @@ impl Forge {
                 self.message = None;
             }
             Hit::CorApply => return self.corrupt(data),
+            Hit::RfLine(i) => {
+                self.rf_pick = i;
+                self.message = None;
+            }
+            Hit::RfForm(k) => {
+                self.rf_form = k;
+                self.message = None;
+            }
+            Hit::RfAct(action, slot) => return self.realmforge(action, slot, data),
             Hit::ImpChoice(k) => self.next_choice(k),
             Hit::Tab(t) => {
                 if !matches!(self.forging, Some(Forging::Going { .. })) {
@@ -735,10 +781,14 @@ impl Forge {
         }
         self.fame = me.stat_int(FAME_STAT).unwrap_or(0);
         self.gear.clear();
+        self.gear_data.clear();
         for slot in 0..if self.backpack { 20 } else { 12 } {
             let item = me.stat_int(crate::hud::slot_stat(slot)).unwrap_or(-1);
             if item > 0 {
                 self.gear.push((slot, item, crate::hud::slot_imprints(me, slot)));
+                if self.tab == Tab::Realmforge {
+                    self.gear_data.push((slot, me.stat_str(crate::hud::slot_data_stat(slot)).unwrap_or("").to_owned()));
+                }
             }
         }
         self.gear_corruption =
@@ -820,7 +870,7 @@ impl Forge {
         let ts = font(22.0);
         let title = if self.anvil { tr("Cosmic Anvil") } else { tr("Divine Workbench") };
         ui.label(title, r[0] + 22.0 * s, (mid - ui.digit_middle(ts, true)).round(), ts, true, color::GOLD);
-        let all: &[(Tab, &str)] = &[(Tab::Forge, tr("Forge")), (Tab::Shards, tr("Shards")), (Tab::Sell, tr("Sell for fame")), (Tab::Imprints, tr("Imprints"))];
+        let all: &[(Tab, &str)] = &[(Tab::Forge, tr("Forge")), (Tab::Shards, tr("Shards")), (Tab::Sell, tr("Sell for fame")), (Tab::Imprints, tr("Imprints")), (Tab::Realmforge, tr("Realmforge"))];
         let anvil: &[(Tab, &str)] = &[(Tab::Corrupt, tr("Corrupt"))];
         let tabs = if self.anvil { anvil } else { all };
         let cs = font(13.0);
@@ -857,6 +907,7 @@ impl Forge {
             Tab::Shards => self.draw_shards(ui, body, s, mouse),
             Tab::Imprints => self.draw_imprints(ui, body, s, mouse, now),
             Tab::Corrupt => self.draw_corrupt(ui, body, s, mouse),
+            Tab::Realmforge => self.draw_realmforge(ui, body, s, mouse, now),
         }
         let foot_y = r[1] + r[3] - 36.0 * s;
         if let Some((m, err)) = &self.message {
@@ -1182,9 +1233,12 @@ impl Forge {
             ui.label(tr("This server has no forge storage yet."), body[0], body[1] + 60.0 * s, font(13.0), false, color::TEXT_MUTED);
             return;
         }
-        let cell = 64.0 * s;
-        let (gx, gy) = (120.0 * s, 52.0 * s);
-        let cols = 4;
+        // the forge shards, and after them the realm's materials (a row of eight each)
+        let many = self.shards.len() > 8;
+        let cell = if many { 50.0 * s } else { 64.0 * s };
+        let cols = if many { 8 } else { 4 };
+        let gx = if many { (body[2] - cols as f32 * cell) / (cols - 1) as f32 } else { 120.0 * s };
+        let gy = if many { 30.0 * s } else { 52.0 * s };
         let grid_w = cols as f32 * cell + (cols - 1) as f32 * gx;
         let x0 = body[0] + (body[2] - grid_w) / 2.0;
         let y0 = body[1] + 70.0 * s;
@@ -1193,7 +1247,7 @@ impl Forge {
             let over = inside(sr, mouse);
             let edge = if count > 0 { crate::screens::tier_edge(ui.data, item as i32) } else { None };
             ui.slot_box(sr, edge, over && count > 0, s);
-            ui.item_icon(item as i32, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s * 1.1);
+            ui.item_icon(item as i32, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s * if many { 0.9 } else { 1.1 });
             if count <= 0 {
                 theme::fill(ui.renderer, sr, 5.0 * s, 0x000000, 0.55);
             }
@@ -1202,9 +1256,11 @@ impl Forge {
             let w = ui.measure(&t, fs, true);
             ui.label(&t, sr[0] + sr[2] - w - 5.0 * s, sr[1] + sr[3] - fs * 1.3, fs, true, if count > 0 { color::TEXT } else { color::TEXT_MUTED });
             let name = ui.data.objects.get(&item).map_or(String::new(), |d| d.display_id.clone());
-            let ns = font(11.5);
+            let ns = font(if many { 10.5 } else { 11.5 });
+            let room = cell + gx - 6.0 * s;
+            let ns = ui.fit_size(&name, room, ns, false);
             let nw = ui.measure(&name, ns, false);
-            ui.label(&name, sr[0] + (sr[2] - nw) / 2.0, sr[1] + sr[3] + 6.0 * s, ns, false, color::TEXT_DIM);
+            ui.label(&name, sr[0] + (sr[2] - nw) / 2.0, sr[1] + sr[3] + 5.0 * s, ns, false, color::TEXT_DIM);
             if over {
                 self.hover_item = Some(item as i32);
             }

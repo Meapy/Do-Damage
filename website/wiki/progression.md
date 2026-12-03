@@ -172,6 +172,10 @@ Three of them play differently from the rest:
   and raises them again every 20 seconds or so. Below 30% it calls a whiteout and runs you down
   under falling hail. It always leaves the portal to the **Ice Tomb**.
 
+Every event also has a **signature line**, a UT and a Realmforged item it drops, and gives
+the players who helped with it **Realmstone** and its own **core**, straight into the forge
+storage, for the [Realmforge](forge.html#the-realmforge) to make them from.
+
 Each drops weapons found nowhere else: the Heart of Gold Prism, Keychain Cutlass and Dueling
 Daggers (the Gilded Thief), the Comet of Calamity, Starlight Recurve and Moonbeam Blade (the
 Starborn Colossus) and the Gaseous Glaive, Corrosion Cutter and Sewer Cocktail (the Blight

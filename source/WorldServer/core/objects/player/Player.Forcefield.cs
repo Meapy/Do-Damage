@@ -87,6 +87,11 @@ namespace WorldServer.core.objects
             if (percent <= 0)
                 return dmg;
             dmg -= (dmg * percent + 50) / 100;
+            // a Realmforged halo's field answers the blow (Player.Realmforged.cs)
+            if (World != null)
+                foreach (var id in _shields.Keys.ToList())
+                    if (World.GetEntity(id) is Forcefield field)
+                        field.OnBlock?.Invoke(this);
 
             // the field flares round the player it turned a blow from, at most every 250 ms
             var now = Environment.TickCount64;

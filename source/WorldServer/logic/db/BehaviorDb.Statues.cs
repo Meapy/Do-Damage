@@ -160,6 +160,10 @@ namespace WorldServer.logic
                         new TimedTransition(1500, "ChooseRandomV2")
                     )
                 ),
+               // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+               new Threshold(0.005,
+                   new ItemLoot("Realmforged Kageboshi", 0.00025)
+                   ),
                new Threshold(0.01,
                    LootTemplates.BasicPots()
                    ),
@@ -309,6 +313,10 @@ namespace WorldServer.logic
                         new TimedTransition(1500, "ChooseRandomV2")
                     )
                 ),
+                // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+                new Threshold(0.005,
+                    new ItemLoot("Realmforged Kageboshi", 0.00025)
+                    ),
                 new Threshold(0.01,
                     LootTemplates.BasicPots()
                     ),

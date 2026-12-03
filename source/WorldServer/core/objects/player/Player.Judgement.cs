@@ -222,6 +222,12 @@ namespace WorldServer.core.objects
             if (src != null)
                 (x, y) = (src.X, src.Y);
             CatchBlow(fold.Caught, new Caught { SourceId = src?.Id ?? 0, X = x, Y = y, Damage = raw });
+            // a Realmforged pair's Long Night: each blow counts twice (Player.Realmforged.cs)
+            if (RealmCatchTwice)
+            {
+                CatchBlow(fold.Caught, new Caught { SourceId = src?.Id ?? 0, X = x, Y = y, Damage = raw });
+                RealmNightCatch();
+            }
             Wings = WingsStat(fold.Lances + fold.Caught.Count, fold.Tier, fold.Percent);
         }
 
@@ -255,7 +261,7 @@ namespace WorldServer.core.objects
                 }
 
             if (fold.Lances > 0)
-                Volley(fold, from, LanceHeadings(fold.Lances, aim, true), fold.Reach, fold.LanceDamage);
+                Volley(fold, from, LanceHeadings(fold.Lances, aim, true), fold.Reach, fold.LanceDamage, true);
 
             // the blows caught, thrown back at who dealt them, those from one foe side by side
             foreach (var group in fold.Caught.GroupBy(c => c.SourceId == 0 ? -1 - fold.Caught.IndexOf(c) : c.SourceId))
@@ -275,7 +281,7 @@ namespace WorldServer.core.objects
 
         // Lances flying out from `from` along `headings`, `reach` tiles, each striking every enemy in
         // its way once for `damage`; one look for them all, fanned LanceFanDegrees apart (or one).
-        private void Volley(Fold fold, Position from, float[] headings, float reach, int damage)
+        private void Volley(Fold fold, Position from, float[] headings, float reach, int damage, bool own = false)
         {
             var world = World;
             if (headings.Length == 0)
@@ -305,7 +311,13 @@ namespace WorldServer.core.objects
                     if (!TidePearl.OnWay(from.X, from.Y, ex, ey, e.X, e.Y, LanceWidth, out var u))
                         continue;
                     var enemy = e;
-                    After(Math.Max(1, (int)(u * len / LanceSpeed * 1000)), (w, t) => RelicDamage(enemy, damage, ref t, false));
+                    After(Math.Max(1, (int)(u * len / LanceSpeed * 1000)), (w, t) =>
+                    {
+                        RelicDamage(enemy, damage, ref t, false);
+                        // the wings' own lances: a Realmforged pair's Starfall (Player.Realmforged.cs)
+                        if (own)
+                            RealmLanceHit(enemy);
+                    });
                 }
             }
         }

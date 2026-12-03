@@ -248,6 +248,8 @@ namespace WorldServer.core.objects
                     p.ApplyConditionEffect(ConditionEffectIndex.Inspired, ms);
                     if (extra > 0)
                         p.Resonate(extra, ms);
+                    // a Realmforged lute's Barrow Chill (Player.Realmforged.cs)
+                    RealmInspired(p);
                     if (p != this)
                         p.BuffedBy(this, ms, ConditionEffectIndex.Inspired);
                 }

@@ -3,7 +3,7 @@
 
 use crate::condition::{self, has};
 use crate::{World, LEVEL_REACH, NO_TILE};
-use bsk_data::imprint;
+use bsk_data::{imprint, realm};
 use bsk_data::{GameData, ObjectClass, ProjectileDesc};
 use std::collections::HashSet;
 use std::f64::consts::PI;
@@ -24,6 +24,8 @@ const STAT_HP: u8 = 1;
 const STAT_INVENTORY_0: u8 = 8;
 /// `INVDATA0`: the weapon's item data (its imprints).
 const STAT_INVENTORY_DATA_0: u8 = 122;
+/// `INVDATA1`: the ability's item data (a Realmforged one's temper).
+const STAT_INVENTORY_DATA_1: u8 = 123;
 const STAT_ATTACK: u8 = 20;
 const STAT_DEFENSE: u8 = 21;
 const STAT_DEXTERITY: u8 = 28;
@@ -358,6 +360,17 @@ impl World {
                 .corrupted(imprint::corruption(data));
             s.reversed = imprint::reversed(data);
             s
+        } else if weapon.xml.has("Realmforged") {
+            // a Realmforged weapon: its temper and the Realm Bond (`ImprintShot.Realm`), the
+            // awakened Tesseract's half a tile further, the Lion's Pounce's armour left whole
+            let data = player.stat_str(STAT_INVENTORY_DATA_0).unwrap_or("");
+            let temper = realm::temper(data);
+            let form = realm::form_name(&weapon.xml, data);
+            let reach = match (form, weapon.projectiles.get(&0)) {
+                (Some("Tesseract"), Some(p)) if realm::awakened(temper) => p.speed * p.lifetime / 1000 + 5,
+                _ => 0,
+            };
+            imprint::Shot::realm(temper, self.realm_bond, reach, form == Some("Lion's Pounce"))
         } else {
             imprint::Shot::default()
         };
@@ -414,7 +427,14 @@ impl World {
     pub fn shoot_ability(&mut self, time: i32, item_type: i32, angle: f64, last_move: i32, data: &GameData) -> Vec<Projectile> {
         let Some(player) = self.player() else { return vec![] };
         let att_mult = self.attack_multiplier(player.stat_int(STAT_ATTACK).unwrap_or(0), player.conditions());
-        self.do_shoot_with(time, item_type, 0, angle, att_mult, last_move, data, None)
+        // a tempered Realmforged ability's shots, less what its form takes for its power
+        // (`Player.RealmAbilityShot`)
+        let tempered = data.objects.get(&(item_type as u16)).filter(|d| d.xml.has("Realmforged")).map(|d| {
+            let item_data = player.stat_str(STAT_INVENTORY_DATA_1).unwrap_or("");
+            let form = realm::form_name(&d.xml, item_data).unwrap_or("");
+            imprint::Shot::percent(realm::ability_percent(realm::temper(item_data)) * realm::form_shot_percent(form) / 100)
+        });
+        self.do_shoot_with(time, item_type, 0, angle, att_mult, last_move, data, tempered.as_ref())
     }
 
     /// `Player.doShoot`: the item's projectiles fanned around `angle`, each rolling its damage.

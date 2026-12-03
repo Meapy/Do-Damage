@@ -828,10 +828,26 @@ namespace WorldServer.core.worlds
                 {
                     var closed = new Shared.quests.QuestEvent(Shared.quests.QuestEvents.RealmClosed) { Occurrence = Shared.quests.QuestEvent.NewOccurrence() };
                     foreach (var player in World.Players.Values)
+                    {
                         player.Quests?.Event(closed);
+                        player.RealmChronicle(Shared.resources.RealmLines.ChronicleRealms);
+                    }
+                    // the Realmforge's cache for those who helped with its events
+                    WorldServer.core.commands.doomed.Realmforge.CloseCaches(World, _eventHelpers);
                 }
                 _ = World.CloseRealm();
             }
+        }
+
+        // who helped with which of its events (the core each gave; null for a starter event), by
+        // account, for its close's cache (Realmforge.CloseCaches)
+        private readonly Dictionary<int, List<string>> _eventHelpers = new Dictionary<int, List<string>>();
+
+        public void EventHelped(Player player, string core)
+        {
+            if (!_eventHelpers.TryGetValue(player.AccountId, out var list))
+                _eventHelpers[player.AccountId] = list = new List<string>();
+            list.Add(core);
         }
 
         // the first event comes from EnsureQuest, 15 s in (EventGapMs)

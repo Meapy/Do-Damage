@@ -148,6 +148,11 @@ namespace WorldServer.logic
                     new Decay(100)
                     )
                 ),
+                // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+                new Threshold(0.005,
+                    new ItemLoot("Heart of the Hive", 0.002),
+                    new ItemLoot("Realmforged Heart of the Hive", 0.0002)
+                    ),
                 new Threshold(0.01,
                     new ItemLoot("EH Blue Quiver", 0.012),
                     new ItemLoot("EH Blue Bee Armor", 0.02)
@@ -239,6 +244,11 @@ namespace WorldServer.logic
                     new Decay(100)
                     )
                 ),
+                // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+                new Threshold(0.005,
+                    new ItemLoot("Heart of the Hive", 0.002),
+                    new ItemLoot("Realmforged Heart of the Hive", 0.0002)
+                    ),
                 new Threshold(0.01,
                     new ItemLoot("EH Yellow Quiver", 0.012),
                     new ItemLoot("EH Yellow Bee Armor", 0.02)
@@ -331,6 +341,11 @@ namespace WorldServer.logic
                     new Decay(100)
                     )
                 ),
+                // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+                new Threshold(0.005,
+                    new ItemLoot("Heart of the Hive", 0.002),
+                    new ItemLoot("Realmforged Heart of the Hive", 0.0002)
+                    ),
                 new Threshold(0.01,
                     new ItemLoot("EH Red Quiver", 0.012),
                     new ItemLoot("EH Red Bee Armor", 0.02)

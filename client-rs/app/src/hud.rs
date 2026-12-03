@@ -2406,6 +2406,65 @@ pub fn corruption_lines(data: &GameData, item: i32, corruption: [i32; 4], revers
     lines
 }
 
+/// A Realmforged item's colour in its tooltip: the realm's violet-gold.
+pub const REALMFORGED: u32 = 0xE8B8FF;
+
+/// The Realmforged section of an item's tooltip (`bsk_data::realm`): the form it was forged in
+/// and what it does, its temper and whether it has awakened, the other form it can be re-formed
+/// into, who forged it, its Chronicle and the Realm Bond. A line's UT gets a line on what the
+/// Realmforge makes of it. `item_data` is its slot's data; `bond` whether we're in a realm.
+pub fn realm_lines(data: &GameData, item: i32, item_data: &str, bond: bool) -> Vec<Line> {
+    use bsk_data::realm;
+    let mut lines = Vec::new();
+    let Some(desc) = data.objects.get(&(item as u16)) else { return lines };
+    let xml = &desc.xml;
+    let Some((_, _, _, forged)) = realm::line(xml) else { return lines };
+    if !xml.has("Realmforged") {
+        lines.push(Line::gap());
+        lines.push(Line::new(&tf!("The Realmforge makes it into the {item}.", item = forged), 12.0, false, REALMFORGED));
+        return lines;
+    }
+    lines.push(Line::gap());
+    lines.push(Line { band: Some(REALMFORGED), ..Line::new(tr("Realmforged"), 13.0, true, REALMFORGED) });
+    let forms = realm::forms(xml);
+    let chosen = realm::form(item_data);
+    let temper = realm::temper(item_data);
+    if let Some(&(name, what, awakened)) = forms.get(chosen) {
+        lines.push(Line::new(name, 13.0, true, color::GOLD));
+        lines.push(Line::new(what, 12.0, false, DESCRIPTION));
+        if realm::awakened(temper) {
+            lines.push(Line::new(&tf!("Awakened: {what}", what = awakened), 12.0, false, color::GOOD));
+        } else {
+            lines.push(Line::new(&tf!("Awakens at rank III: {what}", what = awakened), 12.0, false, ATTR));
+        }
+    }
+    let ranks = ["", "I", "II", "III", "IV", "V"];
+    let rank = if temper > 0 { tf!("Tempered to rank {rank} of V", rank = ranks[temper as usize]) } else { tr("Not tempered yet").to_owned() };
+    lines.push(Line::new(&rank, 12.0, false, if temper > 0 { VALUE } else { ATTR }));
+    if let Some(&(other, _, _)) = forms.get(1 - chosen) {
+        lines.push(Line::new(&tf!("Can be re-formed into {form} at the Realmforge.", form = other), 11.0, false, ATTR));
+    }
+    let [events, gods, realms] = realm::chronicle(item_data);
+    let m = realm::milestone(events);
+    if m > 0 {
+        lines.push(Line::new(&tf!("{title}: {events} event bosses defeated", title = realm::MILESTONES[m - 1].1, events), 12.0, true, color::GOLD));
+    }
+    if events + gods + realms > 0 {
+        lines.push(Line::new(&tf!("Chronicle: {events} event bosses, {gods} gods, {realms} realms closed", events, gods, realms), 11.0, false, ATTR));
+    }
+    if let Some(name) = realm::forger(item_data) {
+        lines.push(Line::new(&tf!("Forged by {name}", name), 11.0, false, ATTR));
+    }
+    let weapon = desc.xml.has("Projectile") && !desc.xml.has("Activate");
+    let bond_text = if weapon {
+        tf!("Realm Bond: +{damage}% damage and +{power}% to its power in a realm", damage = realm::BOND_DAMAGE, power = realm::BOND_POWER)
+    } else {
+        tf!("Realm Bond: +{power}% to its power in a realm", power = realm::BOND_POWER)
+    };
+    lines.push(Line::new(&bond_text, 11.0, false, if bond { color::GOOD } else { ATTR }));
+    lines
+}
+
 /// How far in from a slot's edge its contents start when it carries imprints (their border).
 pub(crate) fn imprint_border(s: f32) -> f32 {
     (2.0 * s).round().max(2.0) + s.round().max(1.0)
@@ -2867,6 +2926,8 @@ pub fn draw_overlay(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, sta
         }
         lines.extend(imprint_lines(ui.data, slot.item, slot.imprints));
         lines.extend(corrupted);
+        let item_data = world.objects.get(&slot.owner).and_then(|o| o.stat_str(slot_data_stat(slot.index))).unwrap_or("");
+        lines.extend(realm_lines(ui.data, slot.item, item_data, world.realm_bond));
         lines
     } else {
         let text = match slot.kind {

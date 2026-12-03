@@ -106,6 +106,11 @@ namespace WorldServer.logic
                     new Vanish()
                     )
                 ),
+            // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+            new Threshold(0.005,
+                new ItemLoot("Pickpocket's Twinblades", 0.005),
+                new ItemLoot("Realmforged Pickpocket's Twinblades", 0.0005)
+                ),
             new Threshold(0.005, LootTemplates.BasicDrop()),
             new Threshold(0.005, LootTemplates.BasicPots()),
             new Threshold(0.01,
@@ -263,6 +268,11 @@ namespace WorldServer.logic
                     new Starfall(Starfall.Area.Scatter, 13, 2.5, 120, new Cooldown(700, 200), color: 0xFF8D4FE0, throwColor: 0xFFEFFCFF)
                     )
                 ),
+            // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+            new Threshold(0.005,
+                new ItemLoot("Starfallen Wings", 0.005),
+                new ItemLoot("Realmforged Starfallen Wings", 0.0005)
+                ),
             new Threshold(0.005, LootTemplates.BasicDrop()),
             new Threshold(0.005, LootTemplates.BasicPots()),
             new Threshold(0.01,
@@ -351,6 +361,11 @@ namespace WorldServer.logic
                     new TossObject("Blight Spore Pod", 10, coolDown: 3000, minAngle: 0, maxAngle: 360, minRange: 4, maxRange: 10,
                         densityRange: 18, maxDensity: 6)
                     )
+                ),
+            // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+            new Threshold(0.005,
+                new ItemLoot("Scroll of the Blight Mother", 0.005),
+                new ItemLoot("Realmforged Scroll of the Blight Mother", 0.0005)
                 ),
             new Threshold(0.005, LootTemplates.BasicDrop()),
             new Threshold(0.005, LootTemplates.BasicPots()),
@@ -474,6 +489,11 @@ namespace WorldServer.logic
                         new TimedTransition(1300, "Stalk")
                         )
                     )
+                ),
+            // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+            new Threshold(0.005,
+                new ItemLoot("Rimesong Lute", 0.005),
+                new ItemLoot("Realmforged Rimesong Lute", 0.0005)
                 ),
             new Threshold(0.005, LootTemplates.BasicDrop()),
             new Threshold(0.005, LootTemplates.BasicPots()),

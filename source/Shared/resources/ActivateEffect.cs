@@ -277,5 +277,39 @@ namespace Shared.resources
             if (e.HasAttribute("targetMouseRange"))
                 TargetMouseRange = float.Parse(e.Attribute("targetMouseRange").Value);
         }
+
+        // A Realmforged ability tempered (RealmLines.AbilityPercent): a copy with what it does, its
+        // damage and its heals or shields, at `percent` of the item's own. Counts (pearls, blades,
+        // turrets), ranges and times stay as they are.
+        public ActivateEffect Scaled(int percent)
+        {
+            if (percent == 100)
+                return this;
+            var copy = (ActivateEffect)MemberwiseClone();
+            foreach (var name in ScaledFields)
+            {
+                var f = typeof(ActivateEffect).GetField(name);
+                f.SetValue(copy, (int)f.GetValue(this) * percent / 100);
+            }
+            // a ward's, a forcefield's or a fountain's, a pearl's and a song's heal or shield
+            if (Effect == ActivateEffects.Ward || Effect == ActivateEffects.Forcefield || Effect == ActivateEffects.FlowStrike
+                || Effect == ActivateEffects.TidePearl || Effect == ActivateEffects.Ballad)
+                typeof(ActivateEffect).GetField(nameof(Amount)).SetValue(copy, Amount * percent / 100);
+            return copy;
+        }
+
+        // a copy with one field set (a Realmforged form's own numbers, Player.Realmforged.cs)
+        public ActivateEffect With(string field, object value)
+        {
+            var copy = (ActivateEffect)MemberwiseClone();
+            typeof(ActivateEffect).GetField(field).SetValue(copy, value);
+            return copy;
+        }
+
+        private static readonly string[] ScaledFields =
+        {
+            nameof(ImpactDamage), nameof(TotalDamage), nameof(PulseDamage), nameof(PulseHeal), nameof(LanceDamage),
+            nameof(NoteDamage),
+        };
     }
 }

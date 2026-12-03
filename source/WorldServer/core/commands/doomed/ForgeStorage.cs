@@ -7,19 +7,23 @@ using WorldServer.networking.packets.outgoing;
 namespace WorldServer.core.commands.doomed
 {
     // The forge storage: the account's forge shards (tools/build_ascended_items.py), which Oryx 4 and
-    // Oryx 5 drop. A shard used anywhere goes into it, as a stat potion goes to potion storage; the
+    // Oryx 5 drop, and the realm's materials (tools/build_realm_lines.py), which its events drop. A shard used anywhere goes into it, as a stat potion goes to potion storage; the
     // Divine Forge takes a recipe's shards from it, and its window takes them back out
     // (FORGE_WITHDRAW), to trade. Kept on the account (DbAccount.ForgeShards, by index here).
     internal static class ForgeStorage
     {
-        // in storage order: only ever add to the end
-        public static readonly string[] Shards =
+        // in storage order: only ever add to the end. After the shards, the realm's materials
+        // (Shared/resources/RealmLines.cs: Realmstone and each event's core), which the Realmforge
+        // takes from here the same way.
+        public static readonly string[] Shards = new[]
         {
             "Infernal Weapon Shard", "Infernal Ability Shard", "Infernal Armor Shard", "Infernal Accessory Shard",
             "Ascended Weapon Shard", "Ascended Ability Shard", "Ascended Armor Shard", "Ascended Accessory Shard",
-        };
+        }.Concat(Shared.resources.RealmLines.Materials).ToArray();
 
         public const int Capacity = 9999;
+        // the forge shards' entries; the realm's materials come after
+        public const int ShardCount = 8;
 
         public static int Index(string itemId) => Array.IndexOf(Shards, itemId);
 
@@ -51,8 +55,29 @@ namespace WorldServer.core.commands.doomed
                 return false;
             counts[i]++;
             Save(player, counts);
+            // the realm's materials count for the Realmforge's quests
+            if (i >= ShardCount)
+                player.Quests?.Event(new Shared.quests.QuestEvent(Shared.quests.QuestEvents.RealmMaterial) { Name = itemId });
             player.SendInfo($"Added {Shards[i]} to your forge storage! [{counts[i]}]");
             return true;
+        }
+
+        // Materials straight into storage (the realm's, at an event's kill: Realmforge.Materials), up
+        // to its capacity, without a word each. Returns how many went in.
+        public static int Add(Player player, string itemId, int n)
+        {
+            var i = Index(itemId);
+            var counts = Counts(player);
+            if (i < 0 || n <= 0)
+                return 0;
+            n = Math.Min(n, Capacity - counts[i]);
+            if (n <= 0)
+                return 0;
+            counts[i] += n;
+            Save(player, counts);
+            if (i >= ShardCount)
+                player.Quests?.Event(new Shared.quests.QuestEvent(Shared.quests.QuestEvents.RealmMaterial, n) { Name = itemId });
+            return n;
         }
 
         // Whether storage holds these shards (by item id, a count each).
@@ -78,7 +103,7 @@ namespace WorldServer.core.commands.doomed
         {
             var data = player.GameServer.Resources.GameData;
             if (!data.Items.TryGetValue(type, out var item) || Index(item.ObjectId) is var i && i < 0)
-                return "That isn't a forge shard.";
+                return "That isn't a forge shard or a realm material.";
             var counts = Counts(player);
             if (counts[i] <= 0)
                 return $"You have no {item.ObjectId} in your forge storage.";

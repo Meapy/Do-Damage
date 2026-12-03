@@ -191,7 +191,7 @@ namespace WorldServer.core.objects
             if (slot == 1 && entity == this && container == this && PlayNote(clientTime, time, item, pos))
                 return;
 
-            if (Mana < item.MpCost)
+            if (Mana < MpCostOf(item, slot))
             {
                 Refuse(null);
                 return;
@@ -441,6 +441,7 @@ namespace WorldServer.core.objects
                     {
                         AbilityBoosts();
                         RelicAbility(pos, ref time);
+                        RealmAbility(item, pos, ref time);
                         BetweenAbility(pos, ref time);
                         CrucibleAbility(pos, ref time);
                     }
@@ -632,7 +633,7 @@ namespace WorldServer.core.objects
             if (useType != END_USE)
             {
                 if (!FreeCast(slot))
-                    Mana -= item.MpCost;
+                    Mana -= MpCostOf(item, slot);
                 Benediction(item, slot);
             }
 
@@ -678,7 +679,8 @@ namespace WorldServer.core.objects
             if (ForgeStorage.Index(item.ObjectId) >= 0)
                 ForgeStorage.Store(this, item.ObjectId);
 
-            foreach (var eff in item.ActivateEffects)
+            // (a Realmforged ability's as its temper and form make them: Player.Realmforged.cs)
+            foreach (var eff in RealmEffects(item, slot))
             {
                 // a held ability's release (the client sends it as the key comes up) only ends what
                 // was held: the Crystal Shield's slowing, say, isn't applied a second time

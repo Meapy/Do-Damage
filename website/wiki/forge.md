@@ -4,7 +4,7 @@ nav: 24
 section: Classes, gear and pets
 sprite: anvil
 eyebrow: Gear and stuff
-summary: Forging items at the Divine Forge in the Nexus: two of a tier make one of the next, what each tier costs, forge shards and the Ascended items, every other recipe, and selling items for fame.
+summary: Forging items at the Divine Forge in the Nexus: two of a tier make one of the next, what each tier costs, forge shards and the Ascended items, the Realmforge's realm UTs and Realmforged items, every other recipe, and selling items for fame.
 blurb: Turn two items into a better one, or sell what you don't need.
 image: divine-forge
 image_alt: The Divine Workbench's Forge tab: pick a recipe on the left and forge it on the right.
@@ -13,6 +13,7 @@ image_alt: The Divine Workbench's Forge tab: pick a recipe on the left and forge
 > - Type `/forge` to go to the **Divine Forge** in the Nexus.
 > - **Two of a tier make one of the next**: two T10 swords make a T11 sword, for a little fame.
 > - It also has special recipes (UT items, a **Potion of Oryx**), and its **Sell for fame** tab buys what you don't need.
+> - Its **Realmforge** tab turns what the realm's events give you into their UTs and **Realmforged** items you choose the form of.
 
 The **Divine Forge** turns items you don't need into ones you do. It knows {{v:forge_recipes}}
 recipes: {{v:forge_chains}} of them make any tiered weapon, ability, armor or ring from two of the
@@ -87,6 +88,55 @@ Wisdom, the Armor shard Defense and Vitality, the Accessory shard Life and Speed
 [Progression](progression.html#stat-potions-and-maxing). The old forge
 materials (the Shattered Rune of Oryx, Broken Oryx Armor and Purified Doom Saliva) and the Forge
 Amulet are gone: nothing drops them, and the forge neither takes nor buys them.
+
+## The Realmforge
+
+Every realm event has a **signature line**: its own UT, and a **Realmforged** version of that UT
+that's yours alone. Most of the lines are for the classes that had the fewest UTs. The forge's
+**Realmforge** tab makes them, from what the realm's events give you.
+
+### Realmstone and cores
+
+Help with a realm event (deal or earn in assists half a percent of its boss's health) and its
+**Realmstone** and its own **core** (a Cube Fragment from the Cube God, a Lost Crystal from the Lord
+of the Lost Lands and so on) go straight into your [forge storage](#forge-shards-and-the-forge-storage),
+whoever lands the last blow. An event of several bosses shares them out between its kills.
+
+- **Realm 2** gives twice the cores, and its quest monsters sometimes give a Realmstone or a core
+  of any line.
+- **The daily bounty:** one line a day gives twice the cores (the chat says so when they come).
+- **The realm's cache:** be in a realm when it closes, having helped with three or more of its
+  events, and you get 5 Realmstone and 3 cores of the events you helped with.
+- The Lucky Ent God and Lucky Djinn give Realmstone only.
+
+The Shards tab shows what you hold, and a click takes one out to trade.
+
+### What it makes
+
+Pick a line on the left of the Realmforge tab, and its right side shows what you can do with it:
+
+- **Forge the event's UT** from its cores and Realmstone. The events drop their UTs too.
+- **Realmforge a UT** you carry into its Realmforged item, in one of its **two forms**. Each form
+  changes how the item plays (one Halo turns blows back at your enemies, the other Exposes them)
+  and has its own look. Pick the form on its card before you forge.
+- **Re-form** a Realmforged item into its other form, as often as you like.
+- **Temper** a Realmforged item, up to rank V. Each rank gives a weapon 4% more damage, or an
+  ability 2% more to its numbers and a mana point off its cost. At **rank III its form awakens**
+  (the card says what that adds), and ranks IV and V also take an Infernal and an Ascended shard
+  of its kind.
+
+A Realmforged item **can't be traded**, and it's lost when you die, like anything else you carry.
+In a realm or Realm 2 it's stronger still: the **Realm Bond** gives a weapon 10% more damage and
+every form's power 25% more. It carries the name of whoever forged it, and its **Chronicle**
+counts the event bosses, gods and realms it has helped defeat, with a title as it grows: Blooded at
+25 event bosses, Bane at 100, Storied at 500 and Legendary at 2,000. The events drop Realmforged
+items too, a tenth as often as their UTs.
+
+{{gen:realm-prices}}
+
+### The lines
+
+{{gen:realm-lines}}
 
 ## The Ascended items
 

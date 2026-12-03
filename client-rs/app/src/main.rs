@@ -3088,6 +3088,9 @@ impl App {
                         if kind == npc::NpcKind::Market && !tab.is_empty() {
                             self.market.open_tab(tab);
                         }
+                        if kind == npc::NpcKind::Forge && !tab.is_empty() {
+                            self.forge.open_tab(tab);
+                        }
                     }
                 }
                 // --chat: once the --say lines have gone, so they don't type into it

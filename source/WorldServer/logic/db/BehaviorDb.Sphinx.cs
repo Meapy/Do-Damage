@@ -86,6 +86,11 @@ namespace WorldServer.logic
                         new TimedTransition(1900, "Attack1")
                         )
                     ),
+                // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+                new Threshold(0.005,
+                    new ItemLoot("Wraps of the Sand Riddle", 0.005),
+                    new ItemLoot("Realmforged Wraps of the Sand Riddle", 0.0005)
+                    ),
                 new Threshold(0.005,
                     LootTemplates.BasicDrop()
                     ),

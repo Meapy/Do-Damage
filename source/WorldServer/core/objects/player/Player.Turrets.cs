@@ -115,6 +115,8 @@ namespace WorldServer.core.objects
                 turret.Move(spot.X, spot.Y);
                 turret.Z = z;
                 w.EnterWorld(turret);
+                // a Realmforged blueprint's Shield Generator or Overclock (Player.Realmforged.cs)
+                RealmTurretLanded(turret, spot, eff);
                 if (bastion)
                     MortarFx(BastionLook, spot, BastionSlamRadius, 0, color: BastionIron);
             });

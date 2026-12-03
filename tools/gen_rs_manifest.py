@@ -113,6 +113,10 @@ RS_ONLY_SETS = [
     # (tools/draw_oryx_uts.py)
     ("oryxUts8x8", "kabam/rotmg/assets/custom/images/OryxUts8x8.png", 8, 8),
     ("oryxUts16x16", "kabam/rotmg/assets/custom/images/OryxUts16x16.png", 16, 16),
+    # the realm's signature lines: their materials, UTs, Realmforged items and shots
+    # (tools/build_realm_lines.py, drawn in tools/realm_line_art.py)
+    ("realmLines8x8", "kabam/rotmg/assets/custom/images/RealmLines8x8.png", 8, 8),
+    ("realmLines16x16", "kabam/rotmg/assets/custom/images/RealmLines16x16.png", 16, 16),
     # ability shots recoloured for items of their own (tools/draw_ability_fx.py)
     ("abilityFx8x8", "kabam/rotmg/assets/custom/images/AbilityFx8x8.png", 8, 8),
     # Realm 2's grounds, scenery, walls, key and portal (tools/build_realm2.py)

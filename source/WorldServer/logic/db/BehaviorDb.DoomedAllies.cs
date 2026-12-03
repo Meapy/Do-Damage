@@ -17,6 +17,12 @@ namespace WorldServer.logic
             .Init("Wasp Summon", new State(new State("attack", new AllyCharge(1, 10, 1), new AllyShoot(10, 1, projectileIndex: 0, coolDown: 1000), new NoEntityWithinAllyTransition(10, false, "follow")), new State("follow", new AllyFollow(1, 10, 1.5), new EntityWithinAllyTransition(10, "attack"))))
             .Init("Wisp Summon", new State(new State("attack", new AllyCharge(1, 10, 1), new AllyShoot(10, 1, projectileIndex: 0, coolDown: 1000), new AllyShoot(10, 1, projectileIndex: 0, coolDown: 1000), new AllyShoot(10, 1, projectileIndex: 0, coolDown: 1000), new NoEntityWithinAllyTransition(10, false, "follow")), new State("follow", new AllyFollow(1, 10, 1.5), new EntityWithinAllyTransition(10, "attack"))))
             .Init("Wolf Summon", new State(new State("attack", new AllyCharge(1, 10, 1), new AllyShoot(10, 1, projectileIndex: 0, coolDown: 1000), new NoEntityWithinAllyTransition(10, false, "follow")), new State("follow", new AllyFollow(1, 10, 1.5), new EntityWithinAllyTransition(10, "attack"))))
+            // the Scroll of the Blight Mother's (tools/build_realm_lines.py): she drifts after her
+            // summoner and lobs fans of spores; her Realmforged and Blighted Bond selves the same, their
+            // powers on her hits (Player.Realmforged.cs, RealmAllyHit)
+            .Init("Blight Mother Ally Summon", BlightMotherAlly())
+            .Init("Blight Mother Ally Forged Summon", BlightMotherAlly())
+            .Init("Blight Mother Ally Forged Bond Summon", BlightMotherAlly())
             // the Scroll of the Unwilling's shade (Resurrection.xml): Esben's fans of icicles and,
             // every 2.4 s, his boomerang; it keeps its distance rather than charging in
             .Init("Unwilling Shade Summon", new State(
@@ -48,5 +54,13 @@ namespace WorldServer.logic
             .Init("Royal Guard Jerry", new State(
                 new AllyOrbit(2.5, 110),
                 new AllyShoot(10, 2, shootAngle: 8, projectileIndex: 0, predictive: 0.5, coolDown: 650, condemnedFirst: true)));
+
+        private static State BlightMotherAlly() => new State(
+            new State("attack",
+                new AllyCharge(0.9, 10, 3),
+                new AllyShoot(10, 3, shootAngle: 14, projectileIndex: 0, predictive: 0.3, coolDown: 1000),
+                new AllyShoot(8, 6, shootAngle: 60, projectileIndex: 0, coolDown: 3000, coolDownOffset: 1500),
+                new NoEntityWithinAllyTransition(10, false, "follow")),
+            new State("follow", new AllyFollow(1, 10, 1.5), new EntityWithinAllyTransition(10, "attack")));
     }
 }

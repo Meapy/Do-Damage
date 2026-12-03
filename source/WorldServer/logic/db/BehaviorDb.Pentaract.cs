@@ -54,6 +54,11 @@ namespace WorldServer.logic
                     new Suicide()
                     )
                 ),
+            // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+            new Threshold(0.005,
+                new ItemLoot("Halo of the Watching Eyes", 0.005),
+                new ItemLoot("Realmforged Halo of the Watching Eyes", 0.0005)
+                ),
             new Threshold(0.01,
                 new ItemLoot("Pentaract Eye Generator", 0.015),
                 new ItemLoot("Seal of Blasphemous Prayer", 0.003)

@@ -34,10 +34,16 @@ namespace Shared.database.leaderboard
         public const string PetLevels = "petLevels";
         public const string PetFoodXp = "petFoodXp";
         public const string PetFoodFameSpent = "petFoodFameSpent";
+        // the realm as the place to grind (RealmLines.cs): players credited with a realm event's
+        // kill (each past its damage threshold), Realmforged items forged and ranks tempered
+        public const string EventCredits = "eventCredits";
+        public const string Realmforged = "realmforged";
+        public const string Tempered = "tempered";
         public static readonly string[] All =
         {
             Dungeons, ChainsCompleted, ChainsFailed, Deaths, Kills, Events, RealmsClosed, Potions, Forged, ActivePlayers,
-            FameEarned, FameSpent, CharactersCreated, CharactersLevel20, PetsGrown, PetLevels, PetFoodXp, PetFoodFameSpent
+            FameEarned, FameSpent, CharactersCreated, CharactersLevel20, PetsGrown, PetLevels, PetFoodXp, PetFoodFameSpent,
+            EventCredits, Realmforged, Tempered
         };
 
         private static readonly TimeSpan Keep = TimeSpan.FromDays(35);

@@ -23,6 +23,7 @@ pub(crate) mod maw;
 pub(crate) mod judgement;
 pub(crate) mod ballad;
 mod flow;
+mod realm;
 mod tide;
 
 #[derive(Clone, Debug)]
@@ -226,6 +227,8 @@ pub struct Particles {
     pub chi: crate::chi::ChiMemory,
     /// The Crucible's caches' charges in flight to their champions (`cache.rs`, look 59).
     shells: Vec<cache::Shell>,
+    /// The realm's signature items' powers (`realm.rs`, looks 81 to 103).
+    realms: Vec<realm::RealmLook>,
 }
 
 /// How a player's ward has looked of late: its censer's colour, when it was raised and last
@@ -333,6 +336,7 @@ impl Particles {
         self.songs.clear();
         self.stars.clear();
         self.shells.clear();
+        self.realms.clear();
         self.ward_on = None;
         self.dusk_on = None;
         self.jitter_since = None;
@@ -715,6 +719,7 @@ impl Particles {
         self.turret_update(world, now, dt);
         self.tide_update(world, now);
         self.flow_update(now);
+        self.realm_update(world, now);
         self.decree_update(now);
         self.maw_update(now);
         self.judgement_update(now);
@@ -1181,6 +1186,7 @@ impl Particles {
         self.draw_seals(cam, renderer, level);
         self.draw_maws(cam, renderer, level);
         self.draw_stars(cam, renderer, level);
+        self.draw_realm_ground(cam, renderer, level);
         for m in self.marks.iter().filter(|m| m.level == level) {
             let t = (self.now - m.start) as f64 / m.ms as f64;
             let fill = t.clamp(0.0, 1.0);
@@ -1632,16 +1638,16 @@ mod tests {
             let mut e = effect(41, 99, (5.0, 5.0), (2.0, look as f32));
             e.duration = 1500;
             p.show_effect(&e, &world, 0);
-            assert!(!p.list.is_empty() || !p.decals.is_empty() || !p.auras.is_empty() || !p.turrets.is_empty() || !p.pools.is_empty() || !p.flows.is_empty() || !p.seals.is_empty() || !p.crowns.is_empty() || !p.maws.is_empty(), "look {look} shows nothing");
+            assert!(!p.list.is_empty() || !p.decals.is_empty() || !p.auras.is_empty() || !p.turrets.is_empty() || !p.pools.is_empty() || !p.flows.is_empty() || !p.seals.is_empty() || !p.crowns.is_empty() || !p.maws.is_empty() || !p.realms.is_empty(), "look {look} shows nothing");
             let mut now = 0;
             while now < 12_000 {
                 now += 50;
                 p.update(&world, now, 50);
             }
-            assert!(p.list.is_empty() && p.decals.is_empty() && p.auras.is_empty() && p.turrets.is_empty() && p.pools.is_empty() && p.flows.is_empty() && p.seals.is_empty() && p.crowns.is_empty() && p.maws.is_empty(), "look {look} stays");
+            assert!(p.list.is_empty() && p.decals.is_empty() && p.auras.is_empty() && p.turrets.is_empty() && p.pools.is_empty() && p.flows.is_empty() && p.seals.is_empty() && p.crowns.is_empty() && p.maws.is_empty() && p.realms.is_empty(), "look {look} stays");
         }
         // an unknown look does nothing, and particles off shows nothing
-        p.show_effect(&effect(41, 99, (5.0, 5.0), (2.0, 99.0)), &world, 0);
+        p.show_effect(&effect(41, 99, (5.0, 5.0), (2.0, 250.0)), &world, 0);
         p.disabled = true;
         p.show_effect(&effect(41, 99, (5.0, 5.0), (2.0, 1.0)), &world, 0);
         assert!(p.list.is_empty() && p.decals.is_empty() && p.auras.is_empty());

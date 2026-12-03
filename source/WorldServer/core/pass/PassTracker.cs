@@ -125,6 +125,10 @@ namespace WorldServer.core.pass
                 case QuestEvents.Kill when e.Oryx:
                     Gain(PassSource.Oryx, xp.Oryx);
                     break;
+                // a realm event's boss counts as a boss, for more (the realm as the place to grind)
+                case QuestEvents.Kill when e.RealmEvent:
+                    Gain(PassSource.Boss, xp.RealmEvent);
+                    break;
                 case QuestEvents.Kill when e.Boss:
                     Gain(PassSource.Boss, xp.Boss);
                     break;

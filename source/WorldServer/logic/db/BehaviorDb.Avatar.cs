@@ -1522,6 +1522,11 @@ namespace WorldServer.logic
                       )
                    )
                 ),
+                // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+                new Threshold(0.005,
+                    new ItemLoot("Defense System Turret", 0.005),
+                    new ItemLoot("Realmforged Defense System Turret", 0.0005)
+                    ),
                 new Threshold(0.03,
                     new ItemLoot("Tablet of the King's Avatar", 0.005)
                     ),

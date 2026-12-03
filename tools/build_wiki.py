@@ -666,6 +666,54 @@ class Gen:
         return ('<div class="table-wrap fr-list"><table><thead><tr><th>Makes</th><th>From</th><th>Fame</th></tr>'
                 '</thead><tbody>%s</tbody></table></div>' % "".join(rows))
 
+    # --- the Realmforge (Shared/resources/RealmLines.cs; the items by tools/build_realm_lines.py) --
+    def realm_prices(self):
+        """The Realmforge's prices as RealmLines.cs fixes them: (cores, Realmstone, fame) for a UT, a
+        Realmforged item and a re-forming, and each temper rank's (Realmstone, cores, fame)."""
+        src = open(os.path.join(wd.SRC, "Shared", "resources", "RealmLines.cs"), encoding="utf-8-sig").read()
+
+        def consts(*names):
+            return tuple(int(re.search(r"\b%s = (\d+)" % n, src).group(1)) for n in names)
+
+        temper = re.search(r"TemperCosts =\s*\{(.*?)\};", src, re.S).group(1)
+        ranks = [tuple(int(x) for x in t) for t in re.findall(r"\((\d+), (\d+), (\d+)\)", temper)][1:]
+        return {"ut": consts("UtCores", "UtStone", "UtFame"), "forged": consts("ForgedCores", "ForgedStone", "ForgedFame"),
+                "reform": consts("ReformCores", "ReformStone") + (0,), "temper": ranks}
+
+    def gen_realm_lines(self, used):
+        """The realm's signature lines, an event a row: its core, its UT and its Realmforged item with
+        the two forms (what each does, and what awakening at rank III adds)."""
+        lines = []
+        for oid, el in self.d.elements.items():
+            line = el.find("RealmLine")
+            if line is None or el.find("Realmforged") is None:
+                continue
+            forms = [(f.get("name", ""), (f.text or "").strip(), f.get("awakened", "")) for f in el.findall("RealmForm")]
+            lines.append((self.d.objects[oid]["type"], line.get("event"), line.get("core"), line.get("ut"), oid, forms))
+        rows = []
+        for _, event, core, ut, forged, forms in sorted(lines):
+            fs = "".join('<p><b>%s</b>: %s <i>At rank III: %s</i></p>' % (esc(n), esc(t), esc(a)) for n, t, a in forms)
+            rows.append('<tr><td>%s<br>%s</td><td>%s</td><td>%s%s</td></tr>' % (
+                esc(event), self.forge_item(core), self.forge_item(ut), self.forge_item(forged), fs))
+        return ('<div class="table-wrap wide fr-list"><table><thead><tr><th>Event and its core</th><th>UT</th>'
+                '<th>Realmforged item and its two forms</th></tr></thead><tbody>%s</tbody></table></div>' % "".join(rows))
+
+    def gen_realm_prices(self, used):
+        """What the Realmforge takes for each thing it does."""
+        p = self.realm_prices()
+        ranks = ["I", "II", "III", "IV", "V"]
+        rows = [("Forge an event's UT", p["ut"][0], p["ut"][1], p["ut"][2], ""),
+                ("Forge a UT into its Realmforged item", p["forged"][0], p["forged"][1], p["forged"][2], "the UT"),
+                ("Re-form it into its other form", p["reform"][0], p["reform"][1], 0, "")]
+        for k, (stone, cores, fame) in enumerate(p["temper"]):
+            more = "an Infernal shard" if k == 3 else "an Ascended shard" if k == 4 else ""
+            rows.append(("Temper it to rank %s" % ranks[k], cores, stone, fame, more))
+        body = "".join('<tr><td>%s</td><td>%d</td><td>%d</td><td>%s</td><td>%s</td></tr>' % (
+            esc(what), cores, stone, "{:,}".format(fame) if fame else "&ndash;", esc(more) or "&ndash;")
+            for what, cores, stone, fame, more in rows)
+        return ('<div class="table-wrap fr-list"><table><thead><tr><th>What</th><th>Cores</th><th>Realmstone</th>'
+                '<th>Fame</th><th>Also</th></tr></thead><tbody>%s</tbody></table></div>' % body)
+
     # --- the Gear statistics page (tools/wiki_balance.py) ------------------------------------
     @property
     def balance(self):

@@ -234,6 +234,11 @@ namespace WorldServer.logic
 
                 ),
             new ItemLoot("Ghost Pirate Rum", 1),
+            // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+            new Threshold(0.005,
+                new ItemLoot("Vile Spirit Cannon", 0.005),
+                new ItemLoot("Realmforged Vile Spirit Cannon", 0.0005)
+                ),
             new Threshold(0.01,
                 new ItemLoot("Trap of the Vile Spirit", 0.001)
                 ),

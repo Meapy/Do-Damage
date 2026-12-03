@@ -54,6 +54,9 @@ namespace WorldServer.logic
             if (enemy.World is RealmWorld)
                 (enemy.World as RealmWorld).EnemyKilled(enemy, (Parent ?? this).LastHitter);
 
+            // the realm's materials (Realmforge.cs): straight into the forge storage
+            WorldServer.core.commands.doomed.Realmforge.Materials(enemy, (Parent ?? this).GetLootCredit());
+
             var levelUpAssists = 0;
             // quests and achievements: everyone near counts the kill, as they share its experience
             var questKill = QuestTracker.KillCounts(enemy) ? QuestTracker.KillEvent(enemy) : (QuestEvent?)null;
@@ -127,7 +130,18 @@ namespace WorldServer.logic
                     enemy.World.StrongestBossHp = Math.Max(enemy.World.StrongestBossHp, enemy.ObjectDesc.MaxHP);
                 }
                 if (questKill.HasValue)
+                {
                     player.Quests?.Event(questKill.Value);
+                    // a Realmforged item's Chronicle (Player.Realmforged.cs), and the realm's
+                    // records of who each event's kill is shared with
+                    if (questKill.Value.RealmEvent)
+                    {
+                        player.RealmChronicle(Shared.resources.RealmLines.ChronicleEvents);
+                        WorldServer.core.WeeklyStats.Count(Shared.database.leaderboard.DbWeeklyStats.EventCredits);
+                    }
+                    else if (questKill.Value.God)
+                        player.RealmChronicle(Shared.resources.RealmLines.ChronicleGods);
+                }
             }
 
             if ((Parent ?? this).LastHitter != null)

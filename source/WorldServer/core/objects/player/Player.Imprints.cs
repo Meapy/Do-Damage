@@ -42,7 +42,10 @@ namespace WorldServer.core.objects
             return 0;
         }
 
-        public ImprintShot WeaponImprints => ImprintShot.Of(ImprintsAt(0), Inventory[0], CorruptionAt(0));
+        // (a Realmforged weapon's are its temper and the Realm Bond's: Player.Realmforged.cs)
+        public ImprintShot WeaponImprints => Inventory[0]?.Realmforged == true
+            ? RealmWeaponShot
+            : ImprintShot.Of(ImprintsAt(0), Inventory[0], CorruptionAt(0));
 
         // the corruption of the item in this slot (Corruption.cs), or null
         public int[] CorruptionAt(int slot) => slot >= 0 && slot < Inventory.Length ? Inventory.Data[slot]?.Corruption : null;
