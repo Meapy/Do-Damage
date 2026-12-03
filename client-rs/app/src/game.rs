@@ -1168,6 +1168,7 @@ impl Game {
                 log::info!("floors: {} squares above the map, {} tiles apart", l.tiles.len(), l.height);
                 world.set_layers(l.height as f64, &l.tiles)
             }
+            ServerMessage::FloorTiles(f) => world.patch_floors(&f.tiles),
             ServerMessage::EnemyShoot(e) => {
                 let Some(owner) = world.objects.get(&e.owner_id).filter(|o| !o.dead) else { return };
                 let container = owner.object_type;

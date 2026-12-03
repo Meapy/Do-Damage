@@ -717,6 +717,30 @@ fn stacked_floors_up_the_steps() {
 }
 
 #[test]
+fn floors_patched_while_here() {
+    // FloorTiles: a square of the floor above gone, one built where there was none, one of the
+    // map changed; each logged once, with what it was
+    let mut d = data();
+    let mut w = stacked(&mut d, 4.5, 8.5, 0.0);
+    let (log, floors) = (w.tile_log().len(), w.floor_log().len());
+    w.patch_floors(&[
+        LayerTile { level: 1, x: 1, y: 1, tile_type: crate::NO_TILE },
+        LayerTile { level: 1, x: 2, y: 5, tile_type: FLOOR },
+        LayerTile { level: 0, x: 3, y: 8, tile_type: 7 },
+        LayerTile { level: 1, x: 8, y: 1, tile_type: FLOOR },
+    ]);
+    assert_eq!(w.level_tile(1, 1, 1), None);
+    assert_eq!(w.level_tile(1, 2, 5), Some(FLOOR));
+    assert_eq!(w.tile(3, 8), Some(7));
+    assert_eq!(w.tile_log().len(), log + 4);
+    let changes = &w.floor_log()[floors..];
+    assert_eq!(changes.len(), 3, "the square already that ground isn't a change: {changes:?}");
+    assert_eq!((changes[0].level, changes[0].was, changes[0].now), (1, FLOOR, crate::NO_TILE));
+    assert_eq!((changes[1].was, changes[1].now), (crate::NO_TILE, FLOOR));
+    assert_eq!((changes[2].level, changes[2].was, changes[2].now), (0, FLOOR, 7));
+}
+
+#[test]
 fn stacked_floors_edge_is_a_drop() {
     // up on the floor over the map's floor: its south edge stops us
     let mut d = data();

@@ -271,6 +271,10 @@ public enum MessageId : byte
     // tempered and re-formed at the Divine Forge, each answered by REALMFORGE_RESULT.
     REALMFORGE = 181,
     REALMFORGE_RESULT = 182,
+    // Squares of a world of stacked floors changed while players are in it (the Duat's map,
+    // built as the run gets there: World.SetFloorTiles), for the Rust client; anyone arriving
+    // later gets them in LAYERS.
+    FLOOR_TILES = 183,
     // The Crucible's climb (Rust client 2.6.4, CrucibleWorld.cs): lobby countdowns, ascents,
     // champions arriving, their phases, floors cleared and the victory, for its banners and sky.
     CRUCIBLE = 175,

@@ -8,8 +8,8 @@ floors FLOOR tiles apart (`<Levels height="3"/>` in Dungeons.xml, as the Nexus i
 
 - his dais in the middle, the top floor (2): where he shows his force and is fought (his boss
   phases, one before each keeper);
-- the Antechamber, a small platform on floor 0 joined to nothing: where players arrive (the
-  Spawn region) and watch the opening crawl;
+- the Antechamber, a small platform on floor 0: where players arrive (the Spawn region) and
+  watch the opening crawl, joined by a bridge up to the southern trial platform (the way in);
 - four platforms a floor down (1), north, east, south and west, each tucked partly under the
   dais's rim (it hangs over them, as the Nexus's floors hang over each other) and reached by a
   stair down from the dais: the way on to the keepers' bridges;
@@ -19,6 +19,11 @@ floors FLOOR tiles apart (`<Levels height="3"/>` in Dungeons.xml, as the Nexus i
   Nebula Shoals (south-east, the Mirror of the Ka), the Orrery (south-west, the Hour Keeper) and
   the Forge of Stars (north-west, the Starwright). Each keeper is one of his trials, on its own
   platform (DuatKeepers.cs).
+
+The map holds the whole web, but a run shows none of it at first but the Antechamber: the server
+takes everything else away as the Duat opens and builds it as the run gets there (DuatMap.cs):
+the way in ahead of whoever walks it, the dais once they're climbing to it, each keeper's way
+and arena (with its trial's shape inlaid) when he calls it.
 
 Between the platforms there is no ground at all: the client draws the Duat's sky there
 (`<Background>11</Background>`, voidsky.rs SKY_DUAT) and hangs rock under every platform
@@ -114,6 +119,23 @@ GROUNDS = {
     "Duat Nebula Stone": ("0x12343E", PLATFORM, True),
     "Duat Orrery Brass": ("0x6A5020", PLATFORM, True),
     "Duat Weighing Floor": ("0x5A6476", PLATFORM, True),
+    # Kheperu's show of force: the dais's slabs turning through his dark tones while he multiplies
+    # (DuatMap.Swirl); never on the map
+    "Duat Shade Violet": ("0x1A1030", PLATFORM, True),
+    "Duat Shade Teal": ("0x08262C", PLATFORM, True),
+    "Duat Shade Moss": ("0x141E0A", PLATFORM, True),
+    "Duat Shade Void": ("0x060609", PLATFORM, True),
+    # each keeper's arena, laid as players come to it (DuatMap.Motif): its trial's shape inlaid
+    "Duat Chain Inlay": ("0x2A2E38", PLATFORM, True),
+    "Duat Scale Inlay": ("0xA07C2C", PLATFORM, True),
+    "Duat Mirror Inlay": ("0xBCD2E2", PLATFORM, True),
+    "Duat Hour Inlay": ("0xA07C2C", PLATFORM, True),
+    "Duat Forge Seam": ("0x1F8AA0", PLATFORM, True),
+    # a keeper's arena once its trial is over: grey passed, red failed (DuatMap.Settle)
+    "Duat Spent Stone": ("0x4A4C52", PLATFORM, True),
+    "Duat Spent Inlay": ("0x76787E", PLATFORM, True),
+    "Duat Failed Stone": ("0x3A1014", PLATFORM, True),
+    "Duat Failed Inlay": ("0x6A181C", PLATFORM, True),
     # the ending: where everything was, one flat black floor (not on the map yet)
     "Duat Black Floor": ("0x050507", {"BlendPriority": "1", "NoUnderside": None}, False),
 }
@@ -364,8 +386,8 @@ PLATFORMS = [
     ("The Nebula Shoals", (CX + KEEP_DX, CY + KEEP_DY), KEEP_R, 0, "Duat Nebula Stone"),
     ("The Orrery", (CX - KEEP_DX, CY + KEEP_DY), KEEP_R, 2, "Duat Orrery Brass"),
     ("The Forge of Stars", (CX - KEEP_DX, CY - KEEP_DY), KEEP_R, 0, "Duat Ember Ash"),
-    # where players arrive, joined to nothing: held here, safe, while the opening crawl plays,
-    # then sent on to wherever the others are (DuatConductor)
+    # where players arrive: held here, safe, while the opening crawl plays, then on up the way in
+    # (or, once the fight has begun, sent on to wherever the others are: DuatConductor)
     ("Antechamber", (CX, CY + 54), 5.5, 0, "Duat Dais"),
 ]
 # the stairs down from the dais, one to each trial platform
@@ -374,6 +396,8 @@ STAIRS = ["Trial North", "Trial East", "Trial South", "Trial West"]
 # on the row or column through the keeper's middle (or as near as the trial platform allows), climbing or dipping a
 # floor in its middle
 BRIDGES = [
+    # the way in: from the Antechamber, where players arrive, up to the southern trial platform
+    ("Antechamber", "Trial South", "y"),
     ("Trial North", "The Broken Wall", "y"),
     ("Trial North", "The Hall of Weighing", "x"),
     ("Trial East", "The Hall of Weighing", "y"),

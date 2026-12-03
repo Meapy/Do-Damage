@@ -266,6 +266,9 @@ messages! {
         179 => MarketPrices { item_type: u16, sales: List16<MarketSale> },
         // An auction's bids, newest first (after MarketDeal 9; 2.7.1 servers).
         180 => MarketBids { listing: i32, bids: List16<MarketBid> },
+        // Squares of the floors changed while we're here (the Duat's map built as the run gets
+        // there): each floor's square and its new ground (`NO_TILE`: none now), as `Layers`.
+        183 => FloorTiles { tiles: List16<LayerTile> },
         // How a Marketplace action went: what to tell the player, our fame now and (a newer
         // server) our gold.
         125 => MarketResult { ok: bool, message: String, fame: i32, gold: Option<i32> },

@@ -13,7 +13,8 @@ namespace WorldServer.core.commands
         // shows the run, `/duat keeper` goes to the current keeper's platform, `/duat dais` back to
         // the dais, `/duat pass` and `/duat fail` end the current keeper's trial passed or failed,
         // `/duat next <name>` makes the keeper whose name has <name> in it the next to come, and
-        // `/duat skip` brings Kheperu down to where his current boss phase ends.
+        // `/duat skip` brings Kheperu down to where his current boss phase ends. Moving about builds
+        // the map on the way at once (DuatMap); `/duat show` builds all of it.
         internal class DuatTest : Command
         {
             public override RankingType RankRequirement => RankingType.Admin;
@@ -39,11 +40,17 @@ namespace WorldServer.core.commands
                             player.SendError("No keeper yet.");
                             return false;
                         }
+                        duat.Map?.ShowNow();
                         var p = DuatLayout.Platform(duat.Platform);
                         player.TeleportPosition(time, p.X + 3, p.Y + 3, true, DuatLayout.Height(p.Floor));
                         return true;
                     case "dais":
+                        duat.Map?.ShowNow();
                         player.TeleportPosition(time, DuatLayout.CentreX, DuatLayout.CentreY + 3, true, DuatLayout.Height(2));
+                        return true;
+                    case "show":
+                        duat.Map?.ShowAll();
+                        player.SendInfo("The whole Duat is there.");
                         return true;
                     case "pass":
                     case "fail":
@@ -92,6 +99,7 @@ namespace WorldServer.core.commands
                     $"to come {string.Join(", ", duat.Keepers.Skip(duat.Round + 1).Select(k => k.Keeper))}, " +
                     $"failures {duat.Failures}, your Unmade {player.Unmade}, cancelled {duat.Cancelled}, " +
                     $"open {string.Join(" + ", duat.Open.OrderBy(s => s))}, " +
+                    $"built {string.Join(", ", duat.Map?.ShownPieces.OrderBy(s => s) ?? Enumerable.Empty<string>())}{(duat.Map?.Building == true ? " (building)" : "")}, " +
                     $"monsters {string.Join(", ", world.Enemies.Values.Where(e => !e.Dead).GroupBy(e => e.ObjectDesc.IdName).Select(g => $"{g.Key} x{g.Count()}"))}";
                 player.SendInfo(line);
                 Log.Info(line);

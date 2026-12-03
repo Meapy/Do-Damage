@@ -41,9 +41,12 @@ dotnet test source\Tests                                                        
   `/killall <new monster>` 3 s later reports how many came (it works only in your vault).
 - **The Duat** (`/dungeon The Duat`, admins, inside it): `/duat` shows the run; `/duat next
   <part of a keeper's name>` picks the next keeper, `skip` ends Kheperu's boss phase, `keeper` and
-  `dais` move you, `pass` and `fail` end the keeper's trial. The opening crawl can't be skipped
-  the first time in, so a scripted run waits about 36 s after arriving (pad `--say` with `/duat`
-  lines, 3 s each) before it can do anything.
+  `dais` move you (building what's on the way at once; `show` builds the whole map), `pass` and
+  `fail` end the keeper's trial. The opening crawl can't be skipped the first time in, so a
+  scripted run waits about 36 s after arriving (pad `--say` with `/duat` lines, 3 s each) before
+  it can do anything. The map builds only as someone walks it: `--walk-to` starts once every
+  `--say` line has gone, so say first (`/duat dais`, `/duat skip`), then walk (the way in runs
+  north up x 70 from the Antechamber, 70,142).
 - **Random layouts:** `IceTombTests` with `BSK_LAYOUT_DUMP=<folder>` writes six Ice Tomb layouts
   as JSON; `python tools/ice_tomb/draw_layout.py <out.png> <folder>/seed0.json` draws one with the
   real tiles, quicker than walking them in game.

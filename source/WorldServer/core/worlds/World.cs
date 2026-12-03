@@ -636,6 +636,37 @@ namespace WorldServer.core.worlds
             return new LayersMessage { Height = LevelHeight, Tiles = _layerTiles };
         }
 
+        /// <summary>Changes squares of the floors while players are here (the Duat's map built as
+        /// the run gets there, DuatMap): each floor's ground set (0xFF: none), everyone here told
+        /// at once (FLOOR_TILES), and LAYERS from now on as they are now.</summary>
+        public void SetFloorTiles(IEnumerable<(int Level, int X, int Y, ushort Tile)> tiles)
+        {
+            if (Levels == null)
+                return;
+            var changed = new List<(byte, short, short, ushort)>();
+            foreach (var (level, x, y, id) in tiles)
+            {
+                if (level < 0 || level >= Levels.Count || !Map.Contains(x, y))
+                    continue;
+                var tile = Levels[level][x, y];
+                if (tile.TileId == id)
+                    continue;
+                tile.TileId = id;
+                tile.UpdateCount++;
+                changed.Add(((byte)level, (short)x, (short)y, id));
+            }
+            if (changed.Count == 0)
+                return;
+            _layerTiles = null;
+            const int Most = 6000;
+            for (var i = 0; i < changed.Count; i += Most)
+            {
+                var message = new FloorTilesMessage { Tiles = changed.GetRange(i, Math.Min(Most, changed.Count - i)) };
+                foreach (var player in Players.Values)
+                    player.Client?.SendPacket(message);
+            }
+        }
+
         /// <summary>The square (x, y) for something at height z: Map's, or on stacked floors the
         /// floor's at that height (none, Exists false, if there is no floor there).</summary>
         public WmapTile TileFor(int x, int y, float z)

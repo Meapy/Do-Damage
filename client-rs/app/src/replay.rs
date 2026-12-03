@@ -1046,6 +1046,7 @@ fn apply(world: &mut World, particles: &mut crate::particles::Particles, floater
         ServerMessage::Update(u) => world.apply_update(u, data, now),
         ServerMessage::NewTick(t) => world.apply_new_tick(t, now),
         ServerMessage::Layers(l) => world.set_layers(l.height as f64, &l.tiles),
+        ServerMessage::FloorTiles(f) => world.patch_floors(&f.tiles),
         ServerMessage::Goto(g) => world.apply_goto(g.object_id, g.pos.x as f64, g.pos.y as f64, now, data),
         ServerMessage::EnemyShoot(e) => {
             let Some(owner) = world.objects.get(&e.owner_id).filter(|o| !o.dead) else { return };

@@ -206,6 +206,8 @@ pub struct Particles {
     /// The Crucible's ground as we last knew it, for what builds and falls round us
     /// (`relic::GroundWatch`, `crucible_ground`).
     crucible: relic::GroundWatch,
+    /// How far through the Duat's changed squares we are (`relic::FloorWatch`, `duat_ground`).
+    duat: relic::FloorWatch,
     /// The Mechanics' turrets standing (`turret.rs`, looks 54 to 57): their plates and links.
     turrets: Vec<turret::TurretLook>,
     /// The Druids' pearls lying in their pools (`tide.rs`, looks 61 to 65).

@@ -895,3 +895,96 @@ def _forged(x, y, rnd):
 
 
 FLOORS["Duat Forged Ash"] = (_forged, 3)
+
+
+# -------------------------------------------------------------------------------------------------
+# the map built as the run goes (DuatMap.cs): his dark tones in the show of force, each keeper's
+# arena inlaid with its trial's shape, and an arena spent (grey) or failed (red)
+
+def _slab(tones, joint, glints=(), chance=0.0):
+    """A floor of square slabs a tile, as the dais's: `tones` the stone, `joint` along two sides,
+    now and then a glint."""
+    def fn(x, y, rnd):
+        c = rnd.choice(tones)
+        if x == 0 or y == 0:
+            c = joint
+        elif glints and rnd.random() < chance:
+            c = rnd.choice(glints)
+        return c
+    return fn
+
+
+_shade_violet = _slab(("#160c26", "#1a1030", "#1d1236", "#140a22"), "#0e0818", ("#6a3aa8", "#9a6ae0"), .05)
+_shade_teal = _slab(("#06222a", "#08262c", "#0a2a32", "#05202a"), "#03161c", ("#27c6e4", "#a6f6ff"), .05)
+_shade_moss = _slab(("#121c08", "#141e0a", "#16220c", "#101a06"), "#0a1204", ("#97de26", "#e4ff9c"), .05)
+_shade_void = _slab(("#050508", "#060609", "#07070b", "#040407"), "#020203", ("#e8f0ff", "#a6b0ff"), .04)
+_spent = _slab(("#46484e", "#4a4c52", "#4e5056", "#484a50"), "#3a3c42", ("#5e6066",), .04)
+_failed = _slab(("#3a1014", "#36100f", "#3e1216", "#3a1214"), "#2a0a0c", ("#7a1c22",), .03)
+
+
+def _bevel(face, light, dark, base):
+    """An inlaid slab: `face` filling it, lit along its top and left, shadowed along its bottom and
+    right, set into `base`'s joints."""
+    def fn(x, y, rnd):
+        if x == 0 or y == 0:
+            return base(x, y, rnd)
+        if x == 1 or y == 1:
+            return light
+        if x == 7 or y == 7:
+            return dark
+        return rnd.choice(face)
+    return fn
+
+
+def _chain_inlay(x, y, rnd):
+    # dark iron let into the marble: a chain's link, end to end with the next
+    c = _marble(x, y, rnd)
+    e = ((x - 3.5) / 3.2) ** 2 + ((y - 3.5) / 2.2) ** 2
+    if 0.45 <= e <= 1.25:
+        c = "#4a5060" if y < 3.5 else "#2a2e38"
+    if y in (3, 4) and x in (0, 7):
+        c = "#3a3e48"
+    return c
+
+
+_scale_inlay = _bevel(("#a07c2c", "#a88230", "#9c782a"), "#d8aa48", "#5a4214", _weighing)
+_hour_inlay = _bevel(("#9a7628", "#a07c2c", "#94722a"), "#c89a40", "#4a3812", _brass)
+
+
+def _mirror_inlay(x, y, rnd):
+    # silvered glass let into the nebula's stone, a gleam across it
+    if x == 0 or y == 0:
+        return _nebula(x, y, rnd)
+    c = rnd.choice(("#bcd2e2", "#c4d2e2", "#b4c8da"))
+    if x + y in (6, 7):
+        c = "#f6fbff"
+    if x == 7 or y == 7:
+        c = "#7a8aa0"
+    return c
+
+
+def _forge_seam(x, y, rnd):
+    # a seam in the Starwright's ash still glowing from his anvil: square by square it makes
+    # unbroken lines, whichever way they run
+    r = rnd.random()
+    return "#a6f6ff" if r < .04 else "#27c6e4" if r < .2 else "#1f8aa0" if r < .55 else rnd.choice(("#0e2e36", "#12404c"))
+
+
+_spent_inlay = _bevel(("#76787e", "#72747a", "#7a7c82"), "#9a9ca2", "#56585e", _spent)
+_failed_inlay = _bevel(("#6a181c", "#66161a", "#6e1a1e"), "#963038", "#3a0a0c", _failed)
+
+FLOORS.update({
+    "Duat Shade Violet": (_shade_violet, 3),
+    "Duat Shade Teal": (_shade_teal, 3),
+    "Duat Shade Moss": (_shade_moss, 3),
+    "Duat Shade Void": (_shade_void, 3),
+    "Duat Chain Inlay": (_chain_inlay, 2),
+    "Duat Scale Inlay": (_scale_inlay, 2),
+    "Duat Mirror Inlay": (_mirror_inlay, 2),
+    "Duat Hour Inlay": (_hour_inlay, 2),
+    "Duat Forge Seam": (_forge_seam, 3),
+    "Duat Spent Stone": (_spent, 3),
+    "Duat Spent Inlay": (_spent_inlay, 2),
+    "Duat Failed Stone": (_failed, 3),
+    "Duat Failed Inlay": (_failed_inlay, 2),
+})
