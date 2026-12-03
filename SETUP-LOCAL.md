@@ -734,6 +734,41 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Summoner's skins** (2026-12-03; `tools/draw_summoner_skins.py`): the Armoire sells the
+  Summoner two skins, types 0xE270-0xE271 in `SummonerSkins.xml` (both copies): the 8 by 8 Ashen
+  Acolyte at `<Cost>0</Cost>` and the 16 by 16 Pactbinder at 800 (`<Size>65</Size>`), with dye
+  masks; sheets `SummonerSkins8x8.png` / `SummonerSkins16x16.png` and their masks, registered in
+  `tools/gen_rs_manifest.py` ("summonerSkins8", "summonerSkins16"). The Summoner's own sprite is
+  unchanged. Their effects are `<SkinLook>` `ashen` and `pactbinder` in the Rust client's
+  `auras.rs`. A free skin: the Armoire (`npc.rs`) and the class page (`screens.rs`,
+  `Target::FreeSkin`) show "Free" and take it at a click with no question; the account server and
+  `ReskinHandler` already sold a 0-gold skin, and `Database.PurchaseSkin` now skips the gold and
+  the analytics for one ("Skin unlocked." in chat). Client and world server ship together (an
+  older client asks "Buy ... for 0 gold?" first and works); nothing in Redis.
+- **Player cards, the Scrying Glass's zoom and pets** (2026-12-02; Rust client `hud.rs`
+  `draw_player_card`, `pet_of`, `pet_stone`, `draw_pet_slot`; `glass.rs`; world server
+  `StatsManager`, `Player.ExportOther`): a player's card shows their character as they look
+  (`draw_character`, skin and dyes, `fit_char` keeping 16-pixel skins the size of 8-pixel ones)
+  left of the name, and their pet (the object whose `PetOwner` is them) in a fifth slot whose
+  tooltip is its stone's (the item whose `PermaPet` names it; looked up once per pet type). On a
+  card kept open, hovering a stat chip shows its whole value ("55 DEX", the new line
+  "{value} {stat}"). The world server now sends everyone the six stats' whole values (Attack to
+  Wisdom; the boosts stay the player's own) and their changes (`StatsManager`'s stat values were
+  self-only but for health and magic); an older client ignores them, and a new client on an older
+  server shows no value. The Scrying Glass's big view zooms between 7 and 22 tiles tall (15 at
+  first; − and + over the picture's top right, the wheel over the picture; kept across
+  reconnects), shows the watched player's skin by their name and their pet after their gear.
+  World server and client ship together; nothing in Redis.
+- **/pause and /afk tightened** (2026-12-02; `DoomedPause` in `DoomedEconomyCommands.cs`,
+  `Mysterious One Apparition` in `tools/build_black_between.py` and `BehaviorDb.BlackBetween.cs`):
+  both are refused with an enemy within 10 tiles (`DoomedPause.RADIUS`; was 6 for /pause and 8
+  for /afk), except in the Nexus, where nothing hurts (the garden's XP Ducks are enemies and
+  would block the spawn). In the Black Between they are never allowed: the Mysterious One Apparition (the
+  father's look, not an enemy, invulnerable, gone after 3.5 s) appears beside the player, who is
+  paralysed for 2 s, and he says "<name> attempted to take privileges in my realm that he did not
+  have" in the world's chat. A second try while he stands there paralyses again without another
+  apparition. World server and client (the new object in both `BlackBetweenObjects.xml`) ship
+  together; an older client draws nothing where he stands but still shows his line.
 - **Auction bids announced, who's bidding, an auctions filter** (2026-12-02; `Marketplace.AnnounceBid`, `tools/discord/dodmg.py`):
   each bid on an auction, not a hidden admin's, gets a Marketplace chat line on every world server
   and a `market.feed` entry (`kind` "bid", the bidder as `buyer`), which the bot posts to

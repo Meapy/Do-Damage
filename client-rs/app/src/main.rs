@@ -2637,8 +2637,12 @@ impl App {
                 }
             }
         }
-        // A mouse script can also start on the character list or the main menu (tests of the screens).
-        if self.holds_from.is_none() && !self.mouse_script.is_empty() && matches!(self.phase, Phase::Menu) && matches!(self.front.screen, screens::Screen::Chars | screens::Screen::Home) {
+        // A mouse script can also start on the character list, the main menu or a class's page (tests of the screens).
+        if self.holds_from.is_none()
+            && !self.mouse_script.is_empty()
+            && matches!(self.phase, Phase::Menu)
+            && matches!(self.front.screen, screens::Screen::Chars | screens::Screen::Home | screens::Screen::Class(_))
+        {
             self.holds_from = Some(now);
         }
         if self.holds_from.is_none() && !(self.holds.is_empty() && self.mouse_script.is_empty()) && self.walk_to.is_none() {
@@ -4487,7 +4491,7 @@ impl ApplicationHandler<UserEvent> for App {
                 self.wheel += lines;
                 let notches = self.wheel.trunc();
                 self.wheel -= notches;
-                self.glass.scroll(notches as i32);
+                self.glass.scroll(notches as i32, self.mouse);
             }
             WindowEvent::MouseWheel { delta, .. } if self.vault.open && matches!(self.phase, Phase::Playing(_)) => {
                 // The vault's chests scroll a row a notch.

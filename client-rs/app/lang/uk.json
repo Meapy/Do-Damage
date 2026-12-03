@@ -1117,6 +1117,7 @@
 "{rarity} {item}": "{item} ({rarity})",
 "{rarity} {pct}%": "{rarity} {pct}%",
 "{rarity}!": "{rarity}!",
+"{value} {stat}": "{value} {stat}",
 "{rarity}: {chance} a roll at a tier, {best} at {bonus} {level}.": "{rarity}: {chance} за кидок на щаблі, {best} на «{bonus} {level}».",
 "{tier} tier": "Щабель: {tier}",
 "You're in it: hold on!": "Ви в топі: тримайтеся!",

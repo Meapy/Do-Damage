@@ -42,9 +42,15 @@ use bsk_render::{Renderer, Tint};
 use bsk_world::{GameObj, MoveInput, Projectile, World};
 use winit::keyboard::KeyCode;
 
-/// How many tiles the picture shows from top to bottom: in the big view, on the glass itself.
+/// How many tiles the picture shows from top to bottom: in the big view (at first: its + and −
+/// buttons and the mouse wheel over it zoom between the two ends below), on the glass itself.
 const BIG_TILES: f64 = 15.0;
 const SMALL_TILES: f64 = 9.0;
+/// The big view's zoom: the closest and the farthest (about as far as the one watched sees, so
+/// the picture's edges aren't empty), and each step's factor.
+const ZOOM_MIN_TILES: f64 = 7.0;
+const ZOOM_MAX_TILES: f64 = 22.0;
+const ZOOM_STEP: f64 = 1.2;
 /// The glass's screen in the world, in tiles: its width and height, and how far its foot stands
 /// over the ground on its two posts.
 const SCREEN_W: f64 = 4.6;
@@ -183,8 +189,11 @@ enum Hit {
     Stay,
     /// Ask the one shown to let us join them.
     Join,
-    /// One of the gear slots of the one shown.
+    /// One of the gear slots of the one shown (4: their pet).
     Gear(u8),
+    /// Zoom the big view's picture in (closer) or out.
+    ZoomIn,
+    ZoomOut,
     Tab(Tab),
     /// A row of the Replays tab: watch it.
     Replay(usize),
@@ -261,6 +270,10 @@ pub struct Glass {
     want_feed: bool,
     watch: Option<ReplayId>,
     feed_scroll: usize,
+    /// How many tiles the big view's picture shows from top to bottom (0: not zoomed yet, so
+    /// `BIG_TILES`), and where the picture was last drawn (the wheel zooms over it).
+    zoom: f64,
+    pic_rect: Option<[f32; 4]>,
 }
 
 fn inside(r: [f32; 4], (x, y): (f64, f64)) -> bool {
@@ -275,9 +288,19 @@ pub fn picture_show(show: Show) -> Show {
 }
 
 impl Glass {
-    /// A new connection: the server has forgotten us. The tab picked stays.
+    /// A new connection: the server has forgotten us. The tab picked and the zoom stay.
     pub fn reset(&mut self) {
-        *self = Glass { tab: self.tab, ..Glass::default() };
+        *self = Glass { tab: self.tab, zoom: self.zoom, ..Glass::default() };
+    }
+
+    /// The big view's picture's height in tiles.
+    fn zoom_tiles(&self) -> f64 {
+        if self.zoom > 0.0 { self.zoom } else { BIG_TILES }
+    }
+
+    /// Zooms the big view's picture `steps` in (or out, negative).
+    fn zoom_by(&mut self, steps: i32) {
+        self.zoom = (self.zoom_tiles() / ZOOM_STEP.powi(steps)).clamp(ZOOM_MIN_TILES, ZOOM_MAX_TILES);
     }
 
     /// The messages to send: the glass's asks and the watchers' lines (`Game::glass`), and the
@@ -511,7 +534,13 @@ impl Glass {
         }
     }
 
-    pub fn scroll(&mut self, rows: i32) {
+    /// The mouse wheel, `rows` notches up, at `pos`: over the picture it zooms, elsewhere it
+    /// scrolls the chat (or the Replays tab).
+    pub fn scroll(&mut self, rows: i32, pos: (f64, f64)) {
+        if self.pic_rect.is_some_and(|r| inside(r, pos)) {
+            self.zoom_by(rows);
+            return;
+        }
         if self.tab == Tab::Replays {
             self.feed_scroll = (self.feed_scroll as i32 - rows).clamp(0, 100) as usize;
             return;
@@ -528,8 +557,8 @@ impl Glass {
             KeyCode::Escape => self.close(),
             // the Replays tab has nothing to type into
             KeyCode::Enter | KeyCode::NumpadEnter if self.tab == Tab::Replays => {}
-            KeyCode::PageUp if self.tab == Tab::Replays => self.scroll(5),
-            KeyCode::PageDown if self.tab == Tab::Replays => self.scroll(-5),
+            KeyCode::PageUp if self.tab == Tab::Replays => self.scroll(5, (-1.0, -1.0)),
+            KeyCode::PageDown if self.tab == Tab::Replays => self.scroll(-5, (-1.0, -1.0)),
             _ if self.tab == Tab::Replays && !matches!(code, KeyCode::Tab | KeyCode::ArrowLeft | KeyCode::ArrowRight) => {}
             KeyCode::Enter | KeyCode::NumpadEnter => {
                 let line = std::mem::take(&mut self.input.text);
@@ -551,8 +580,8 @@ impl Glass {
             }
             KeyCode::ArrowLeft if self.input.text.is_empty() => self.out.push(4),
             KeyCode::ArrowRight if self.input.text.is_empty() => self.out.push(3),
-            KeyCode::PageUp => self.scroll(5),
-            KeyCode::PageDown => self.scroll(-5),
+            KeyCode::PageUp => self.scroll(5, (-1.0, -1.0)),
+            KeyCode::PageDown => self.scroll(-5, (-1.0, -1.0)),
             _ => {
                 if self.input.max == 0 {
                     self.input = LineEdit::new("", CHAT_MAX);
@@ -595,6 +624,8 @@ impl Glass {
                 self.asked = true;
             }
             Some(Hit::Gear(_)) => {}
+            Some(Hit::ZoomIn) => self.zoom_by(1),
+            Some(Hit::ZoomOut) => self.zoom_by(-1),
             Some(Hit::Stay) => {
                 let picked = self.status.as_ref().is_some_and(|s| s.picked);
                 self.out.push(if picked { 7 } else { 6 });
@@ -616,6 +647,7 @@ impl Glass {
         }
         if !self.open {
             self.rect = None;
+            self.pic_rect = None;
             return;
         }
         let s = lay.s;
@@ -634,7 +666,11 @@ impl Glass {
         let mut x = r[0] + pad + ui.measure(tr("Scrying Glass"), ts, true) + 22.0 * s;
         let ns = font(15.0);
         if let Some(p) = &self.picture {
-            if p.object_type != 0 {
+            // as they look (their skin), once their character is in the picture
+            if let Some(t) = p.target() {
+                crate::hud::draw_mini_portrait(ui, t, x + 12.0 * s, mid, s);
+                x += 30.0 * s;
+            } else if p.object_type != 0 {
                 crate::hud::object_icon(ui, p.object_type, x + 12.0 * s, mid, 26.0 * s);
                 x += 30.0 * s;
             }
@@ -673,7 +709,9 @@ impl Glass {
         let pic = [r[0] + pad + 3.0 * frame_px, top + 3.0 * frame_px, r[2] - chat_w - 3.0 * pad - 6.0 * frame_px, r[1] + r[3] - top - pad - foot - 6.0 * frame_px];
         frame(ui.renderer, pic, frame_px, now);
         let pic_show = picture_show(show);
-        self.draw_picture(ui.renderer, ui.redrawer, ui.fonts, ui.text, ui.sprites, ui.data, pic_show, pic, BIG_TILES, now);
+        self.pic_rect = Some(pic);
+        let tiles = self.zoom_tiles();
+        self.draw_picture(ui.renderer, ui.redrawer, ui.fonts, ui.text, ui.sprites, ui.data, pic_show, pic, tiles, now);
         let count = self.status.as_ref().map_or(0, |s| s.count);
         if self.picture.is_none() {
             let (a, b) = (tr("No one is out adventuring right now."), tr("The glass clears when someone heads out."));
@@ -738,6 +776,9 @@ impl Glass {
             let at = [pic[0] + 10.0 * s, pic[1] + 10.0 * s];
             crate::hud::draw_watched_boss(ui, lay, at, &p.world, p.quest, p.quest_damage.as_ref(), p.target());
         }
+        if self.picture.is_some() {
+            self.draw_zoom(ui, pic, s, mouse);
+        }
         let hovered = self.draw_gear(ui, pic, s, mouse);
 
         self.draw_chat(ui, [r[0] + r[2] - pad - chat_w, top, chat_w, r[1] + r[3] - top - pad], s, game_chat, me, mouse, now);
@@ -757,14 +798,49 @@ impl Glass {
         (now - line.at < REPLY_MS).then(|| (line.text.clone(), if line.name == "*Error*" { color::DANGER } else { color::GOOD }))
     }
 
+    /// The zoom's − and + at the picture's top right, the + dimmed at the closest and the −
+    /// at the farthest.
+    fn draw_zoom(&mut self, ui: &mut Ui, pic: [f32; 4], s: f32, mouse: (f64, f64)) {
+        let side = 28.0 * s;
+        let gap = 6.0 * s;
+        let tiles = self.zoom_tiles();
+        let y = pic[1] + 10.0 * s;
+        let right = pic[0] + pic[2] - 10.0 * s;
+        let buttons = [
+            (Hit::ZoomOut, "−", tiles < ZOOM_MAX_TILES - 1e-6, right - 2.0 * side - gap),
+            (Hit::ZoomIn, "+", tiles > ZOOM_MIN_TILES + 1e-6, right - side),
+        ];
+        for (hit, label, live, x) in buttons {
+            let br = [x, y, side, side];
+            let over = live && inside(br, mouse);
+            theme::fill(ui.renderer, br, 6.0 * s, if over { color::ACCENT } else { 0x000000 }, if over { 0.95 } else { 0.55 });
+            let fs = (18.0 * s).round().max(10.0);
+            let lw = ui.measure(label, fs, true);
+            let c = if !live {
+                color::TEXT_MUTED
+            } else if over {
+                color::ACCENT_TEXT
+            } else {
+                color::TEXT
+            };
+            ui.label(label, br[0] + (side - lw) / 2.0, br[1] + (side - fs * 1.22) / 2.0, fs, true, c);
+            self.hits.push((hit, br));
+        }
+    }
+
     /// What the one watched wears, in a box at the picture's foot on the left: their level and
-    /// class over their four equipment slots. The item under the mouse, with its imprints.
+    /// class over their four equipment slots and their pet. The item under the mouse, with its
+    /// imprints (for the pet, its stone).
     fn draw_gear(&mut self, ui: &mut Ui, pic: [f32; 4], s: f32, mouse: (f64, f64)) -> Option<(i32, [u32; 4])> {
-        let target = self.picture.as_ref()?.target()?;
+        let p = self.picture.as_ref()?;
+        let target = p.target()?;
+        let pet = crate::hud::pet_of(&p.world, target.id);
         let slot = 40.0 * s;
         let (gap, pad) = (4.0 * s, 8.0 * s);
         let ls = (11.5 * s).round().max(9.0);
-        let w = 4.0 * slot + 3.0 * gap + 2.0 * pad;
+        // the pet's slot a little apart from the gear
+        let pet_gap = 6.0 * s;
+        let w = 5.0 * slot + 4.0 * gap + pet_gap + 2.0 * pad;
         let h = pad + ls * 1.3 + 4.0 * s + slot + pad;
         let r = [pic[0] + 10.0 * s, pic[1] + pic[3] - h - 10.0 * s, w, h];
         theme::fill(ui.renderer, r, 8.0 * s, 0x000000, 0.6);
@@ -789,6 +865,11 @@ impl Glass {
             }
             hits.push((Hit::Gear(i), sr));
         }
+        let sr = [r[0] + pad + 4.0 * (slot + gap) + pet_gap, r[1] + pad + ls * 1.3 + 4.0 * s, slot, slot];
+        if let Some(stone) = crate::hud::draw_pet_slot(ui, pet, sr, inside(sr, mouse), s) {
+            hovered = Some((stone, [0; 4]));
+        }
+        hits.push((Hit::Gear(4), sr));
         self.hits.extend(hits);
         hovered
     }

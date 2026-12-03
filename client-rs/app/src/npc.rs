@@ -439,6 +439,8 @@ impl Npcs {
                 let k = *skins.get(i)?;
                 match k.lock {
                     SkinLock::Owned => Some(Act::Reskin(k.skin as i32)),
+                    // a free one is taken at a click: nothing to ask
+                    SkinLock::ForSale if k.cost <= 0 => Some(Act::BuySkin(k.skin as i32)),
                     SkinLock::ForSale => {
                         *confirm = Some(k);
                         None
@@ -688,6 +690,7 @@ impl Npcs {
                     // what it takes, under the name
                     let tag = match k.lock {
                         SkinLock::Owned => None,
+                        SkinLock::ForSale if k.cost <= 0 => Some((tr("Free").to_owned(), color::GOLD)),
                         SkinLock::ForSale => Some((tf!("{price} gold", price = k.cost), if gold < k.cost { color::DANGER } else { color::GOLD })),
                         SkinLock::Level(level) => Some((tf!("Level {level}", level), color::TEXT_MUTED)),
                         SkinLock::Pass => Some((tr("Realm Pass").to_owned(), color::TEXT_MUTED)),
@@ -1263,15 +1266,18 @@ mod tests {
     #[test]
     fn the_armoire_asks_before_buying() {
         let skin = |skin, lock| ArmoireSkin { skin, lock, cost: 200 };
-        let skins = vec![skin(0, SkinLock::Owned), skin(1, SkinLock::Owned), skin(2, SkinLock::ForSale), skin(3, SkinLock::Level(20)), skin(4, SkinLock::Pass)];
+        let free = ArmoireSkin { skin: 5, lock: SkinLock::ForSale, cost: 0 };
+        let skins = vec![skin(0, SkinLock::Owned), skin(1, SkinLock::Owned), skin(2, SkinLock::ForSale), skin(3, SkinLock::Level(20)), skin(4, SkinLock::Pass), free];
         let mut npcs = Npcs::default();
         npcs.open(Window::Skins { class: 0x30e, skins, confirm: None });
         // buttons as drawn: one per tile
         let tile = |i: usize| [i as f32 * 100.0, 0.0, 90.0, 90.0];
-        npcs.buttons = (0..5).map(|i| (Hit::Skin(i), tile(i))).collect();
+        npcs.buttons = (0..6).map(|i| (Hit::Skin(i), tile(i))).collect();
         let at = |i: usize| (i as f64 * 100.0 + 10.0, 10.0);
-        // an owned skin goes on; one for sale asks first; locked ones do nothing
+        // an owned skin goes on; a free one is taken at once; one for sale asks first; locked
+        // ones do nothing
         assert_eq!(npcs.click(at(1), None), Some(Act::Reskin(1)));
+        assert_eq!(npcs.click(at(5), None), Some(Act::BuySkin(5)));
         assert_eq!(npcs.click(at(3), None), None);
         assert_eq!(npcs.click(at(4), None), None);
         assert_eq!(npcs.click(at(2), None), None);

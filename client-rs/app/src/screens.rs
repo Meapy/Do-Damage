@@ -204,6 +204,8 @@ enum Target {
     NewChar,
     Class(u16),
     Skin(u16),
+    /// A free skin the account hasn't taken yet: taken at a click.
+    FreeSkin(u16),
     Create,
     BuySlot,
     ToLegends,
@@ -780,6 +782,7 @@ impl Front {
                     self.confirm = Some(Confirm::BuySkin(t));
                 }
             }
+            Target::FreeSkin(t) => return Some(Action::BuySkin(t)),
             Target::Create => {
                 if let Screen::Class(class) = self.screen {
                     return Some(Action::Create(class, self.skin));
@@ -1676,7 +1679,7 @@ impl Front {
         ui.label(&gold, x0 + skins_w + 16.0 * s, left[1] + 9.0 * s, gs, true, 0xFFE27A);
         let (tw_, th_, gap) = (104.0 * s, 128.0 * s, 10.0 * s);
         let cols = (((w - x0 - pad + gap) / (tw_ + gap)).floor() as usize).max(1);
-        let mut entries: Vec<(u16, &ObjectDesc, bool, Option<String>, i32)> = vec![(0, desc, true, None, 0)];
+        let mut entries: Vec<(u16, &ObjectDesc, bool, Option<String>, i32, bool)> = vec![(0, desc, true, None, 0, false)];
         for k in &skins {
             let note = if k.owned {
                 None
@@ -1684,16 +1687,19 @@ impl Front {
                 Some(tf!("Level {level}", level))
             } else if k.pass {
                 Some(tr("Realm Pass").to_owned())
+            } else if k.cost <= 0 {
+                Some(tr("Free").to_owned())
             } else {
                 Some(tf!("{price} gold", price = k.cost))
             };
-            entries.push((k.desc.object_type, k.desc, k.owned, note, k.cost));
+            let buyable = !k.owned && k.needs_level.is_none() && !k.pass;
+            entries.push((k.desc.object_type, k.desc, k.owned, note, k.cost, buyable));
         }
         let max_rows = (((left[3] - 40.0 * s) / (th_ + gap)).floor() as usize).max(1);
-        for (i, (t, d, owned, note, cost)) in entries.iter().take(cols * max_rows).enumerate() {
+        for (i, (t, d, owned, note, cost, buyable)) in entries.iter().take(cols * max_rows).enumerate() {
+            let buyable = *buyable;
             let r = [x0 + (i % cols) as f32 * (tw_ + gap), left[1] + 40.0 * s + (i / cols) as f32 * (th_ + gap), tw_, th_];
             let selected = self.skin == *t;
-            let buyable = !owned && note.as_deref().is_some_and(|n| n.ends_with("gold"));
             let usable = *owned || *t == 0;
             let over = inside(r, mouse) && (usable || buyable) && self.confirm.is_none();
             let edge = if selected { color::ACCENT } else if over { color::ACCENT_HI } else { color::BORDER };
@@ -1714,7 +1720,7 @@ impl Front {
                 ui.label(n, r[0] + (r[2] - w2) / 2.0, r[1] + 106.0 * s, small, true, c);
             }
             if usable || buyable {
-                self.targets.push((Target::Skin(*t), r));
+                self.targets.push((if buyable && *cost <= 0 { Target::FreeSkin(*t) } else { Target::Skin(*t) }, r));
             }
         }
         self.button(ui, Target::Back, [x0, h - 70.0 * s, 120.0 * s, 40.0 * s], tr("Back"), Kind::Secondary, s, mouse);

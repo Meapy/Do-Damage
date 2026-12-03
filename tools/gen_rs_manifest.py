@@ -166,6 +166,11 @@ RS_ONLY_CHARS = [
      "kabam/rotmg/assets/custom/images/VaelithSkinsMask8x8.png"),
     ("vaelithSkins16", "kabam/rotmg/assets/custom/images/VaelithSkins16x16.png", 16, 16, 112, 48, "right",
      "kabam/rotmg/assets/custom/images/VaelithSkinsMask16x16.png"),
+    # the Summoner's skins sold at the Armoire, with their dye masks (tools/draw_summoner_skins.py)
+    ("summonerSkins8", "kabam/rotmg/assets/custom/images/SummonerSkins8x8.png", 8, 8, 56, 24, "right",
+     "kabam/rotmg/assets/custom/images/SummonerSkinsMask8x8.png"),
+    ("summonerSkins16", "kabam/rotmg/assets/custom/images/SummonerSkins16x16.png", 16, 16, 112, 48, "right",
+     "kabam/rotmg/assets/custom/images/SummonerSkinsMask16x16.png"),
     # Oryx's Inferno's Infernal Court and Oryx 4 (tools/build_hash_cellar.py)
     ("hashCellarChars16x16", "kabam/rotmg/assets/custom/images/HashCellarChars16x16.png", 16, 16, 112, 16, "right"),
     ("hashCellarCharsDown16x16", "kabam/rotmg/assets/custom/images/HashCellarCharsDown16x16.png", 16, 16, 112, 16, "down"),
@@ -228,7 +233,8 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/MonkStrikes.xml",
                       "kabam/rotmg/assets/custom/xmls/KingSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/SharklordSkins.xml",
-                      "kabam/rotmg/assets/custom/xmls/VaelithSkins.xml"]
+                      "kabam/rotmg/assets/custom/xmls/VaelithSkins.xml",
+                      "kabam/rotmg/assets/custom/xmls/SummonerSkins.xml"]
 ADD_EMOTE = re.compile(r'addEmote\("((?:[^"\\]|\\.)*)",\s*AssetLibrary\.getImageFromSet\("(\w+)",\s*(\d+)\)(?:,\s*([\d.]+))?')
 
 EMBED_VAR = re.compile(
