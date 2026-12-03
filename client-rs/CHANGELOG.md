@@ -14,6 +14,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ## Unreleased
 
+### The Godlands
+- **Five new gods out of the old myths:** Loki and his tricks (one in six backfires), Chronos and the hands of time, Raijin and his lightning (keep moving), the twins Apollo and Artemis (each grieves when the other falls) and Fenrir and his pups. Each fights alone and drops more than the older gods. The older gods' potions are spread more evenly across the stats and come more often from the tougher gods, the Headless Horseman's above all.
+
 ### Realm Pass
 - **Two new Gilded perks:** `/back` takes you back into the last dungeon (or Arena) you left, once for each dungeon and on top of your `/visit` and `/summon` trips; a dungeon you leave stays open 5 minutes for it, so you can come back after a death on your next character. And in the Arena you can pick +5 at any wave, past wave 30 too (in a group, the others' picks keep their limit).
 

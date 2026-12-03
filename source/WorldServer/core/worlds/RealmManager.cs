@@ -354,18 +354,24 @@ namespace WorldServer.core.worlds
             { TerrainType.Mountains, Tuple.Create(
                 125, new []
                 {
-                    Tuple.Create("White Demon", 0.09),
-                    Tuple.Create("Sprite God", 0.09),
-                    Tuple.Create("Medusa", 0.09),
-                    Tuple.Create("Ent God", 0.09),
-                    Tuple.Create("Beholder", 0.09),
-                    Tuple.Create("Flying Brain", 0.09),
-                    Tuple.Create("Slime God", 0.09),
-                    Tuple.Create("Ghost God", 0.09),
+                    Tuple.Create("White Demon", 0.065),
+                    Tuple.Create("Sprite God", 0.065),
+                    Tuple.Create("Medusa", 0.065),
+                    Tuple.Create("Ent God", 0.065),
+                    Tuple.Create("Beholder", 0.065),
+                    Tuple.Create("Flying Brain", 0.065),
+                    Tuple.Create("Slime God", 0.065),
+                    Tuple.Create("Ghost God", 0.065),
                     Tuple.Create("Rock Bot", 0.01),
-                    Tuple.Create("Djinn", 0.09),
-                    Tuple.Create("Leviathan", 0.09),
-                    Tuple.Create("Arena Headless Horseman", 0.09)
+                    Tuple.Create("Djinn", 0.065),
+                    Tuple.Create("Leviathan", 0.065),
+                    Tuple.Create("Arena Headless Horseman", 0.065),
+                    // the newer gods, from the old myths (BehaviorDb.Godlands.cs): one at a time
+                    Tuple.Create("Trickster Loki", 0.055),
+                    Tuple.Create("Chronos", 0.055),
+                    Tuple.Create("Raijin", 0.055),
+                    Tuple.Create("Apollo", 0.055),
+                    Tuple.Create("Fenrir", 0.055)
                 })
             },
         };

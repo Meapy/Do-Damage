@@ -513,7 +513,8 @@ FLICKER = {"R2 Bone Brazier", "R2 Soul Brazier", "R2 Ember Vent", "R2 Stone Lant
 # monsters: name -> (shown as, health, defence, size, flags, projectiles)
 # a projectile: (object id, damage, speed, lifetime ms, {extras})
 # flags: q quest (with its level), f flying, s stationary (doesn't move), g counts as a god, e one of
-# the realm events' own (in both realms: not a Realm 2 land's group)
+# the realm events' own (in both realms: not a Realm 2 land's group), o one of the Godlands' gods (in
+# both realms, the group Gods)
 
 def shot(obj, damage, speed, life, **extra):
     return (obj, damage, speed, life, extra)
@@ -714,6 +715,44 @@ MOBS = {
     "Herald's Sarcophagus": ("Frozen Sarcophagus", 6000, 0, 130, "es", [shot("Tomb Snowflake", 80, 45, 1800)]),
     "Herald's Dead": ("Barrow Dead", 3000, 15, 100, "e", [
         shot("Rime Shard", 90, 70, 1500, effect=("Slowed", 1.5))]),
+    # --- the newer gods of the Godlands, from the old myths (both realms: RealmManager's Mountains,
+    # BehaviorDb.Godlands.cs)
+    # Loki: plays a trick at random, and now and then it backfires
+    "Trickster Loki": ("Loki", 8000, 15, 110, "go", [
+        shot("Gold Blade", 100, 100, 900), shot("Green Star", 85, 60, 2000),
+        shot("Green Magic", 120, 55, 2400, size=130), shot("Green Bolt", 95, 90, 1300)]),
+    "Loki Illusion": ("Loki", 1200, 0, 110, "o", [shot("Gold Blade", 60, 100, 900)]),
+    # Chronos: the hands of time sweep round him, and on the hour he strikes
+    "Chronos": ("Chronos", 9000, 22, 120, "go", [
+        shot("Rewind Blade", 85, 55, 2600), shot("Grey Star", 120, 40, 3200, size=120),
+        shot("Silver Shield", 110, 70, 1800, multi=True)]),
+    # Raijin: his lightning finds whoever stands still
+    "Raijin": ("Raijin", 7000, 10, 120, "gfo", [
+        shot("Water Shot", 75, 90, 1100), shot("Lightning Bolt", 110, 120, 900, effect=("Slowed", 1)),
+        shot("Static Star", 90, 45, 2500, amplitude=0.6, frequency=1.5)]),
+    # the twins, Apollo and Artemis: each grieves when the other falls
+    "Apollo": ("Apollo", 6000, 15, 110, "go", [
+        shot("Sunspark", 85, 90, 1100), shot("Sun Bullet", 110, 60, 1800), shot("Sun Shockwave", 130, 50, 2000, multi=True)]),
+    "Huntress Artemis": ("Artemis", 6000, 15, 110, "go", [
+        shot("Blue Arrow", 110, 120, 1100), shot("Moon Shot", 90, 50, 2600, amplitude=0.8, frequency=1),
+        shot("Static Star", 0, 40, 2600, effect=("Darkness", 2))]),
+    # Fenrir: leaps on his prey, bites, howls, and brings his pups
+    "Fenrir": ("Fenrir", 10000, 20, 130, "go", [
+        shot("Blade", 120, 130, 420, multi=True), shot("White Shard Bolt", 85, 70, 1500),
+        shot("Grey Star", 90, 60, 1600), shot("Sound Wave", 110, 60, 1600, multi=True)]),
+    "Fenrir Pup": ("Wolf Pup", 400, 0, 80, "o", [shot("Blade", 45, 90, 600)]),
+}
+
+# a Godlands god's sounds (where its land's would be)
+OWN_SOUNDS = {
+    "Trickster Loki": ("monster/djinn_hit", "monster/djinn_death"),
+    "Chronos": ("monster/ghost_god_hit", "monster/ghost_god_death"),
+    "Raijin": ("monster/cube_god_hit", "monster/cube_god_death"),
+    "Loki Illusion": ("monster/djinn_hit", "monster/djinn_death"),
+    "Apollo": ("monster/medusa_hit", "monster/medusa_death"),
+    "Huntress Artemis": ("monster/medusa_hit", "monster/medusa_death"),
+    "Fenrir": ("monster/lizard_god_hit", "monster/lizard_god_death"),
+    "Fenrir Pup": ("monster/lizard_god_hit", "monster/lizard_god_death"),
 }
 
 # each monster's land
@@ -944,12 +983,12 @@ def build(preview=None):
         sub(o, "DisplayId", shown)
         sub(o, "Class", "Character")
         sub(o, "Enemy")
-        # an area's monsters heal each other (HealGroup); the events' own are apart
-        sub(o, "Group", "Realm events" if "e" in flags else "Realm 2 " + area)
+        # an area's monsters heal each other (HealGroup); the events' own and the gods are apart
+        sub(o, "Group", "Gods" if "o" in flags else "Realm events" if "e" in flags else "Realm 2 " + area)
         at = sub(o, "AnimatedTexture")
         sub(at, "File", sheet_name)
         sub(at, "Index", index)
-        hit, death = SOUNDS[area]
+        hit, death = OWN_SOUNDS.get(name) or SOUNDS[area]
         sub(o, "HitSound", hit)
         sub(o, "DeathSound", death)
         sub(o, "Size", size)

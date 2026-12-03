@@ -111,7 +111,24 @@ The Godlands are the realm's highest ground and its richest. The gods that live 
 
 {{gen:godlands}}
 
-They drop the realm's best gear and stat potions, and several drop dungeon portals.
+They drop the realm's best gear and stat potions, and several drop dungeon portals. Each god drops
+one kind of potion, more often the tougher it is: about one in 25 from a small god that comes in a
+group, up to one in seven from Fenrir.
+
+Among them walk five gods out of the old myths, each alone and each a fight of its own:
+
+- **Loki** plays a trick every few seconds: a wheel of knives, green fire under your feet,
+  illusions of himself (they burst into knives when hit), a feint, a spiral of seidr. One trick in
+  six backfires and leaves him stunned and open: that's the time to hit him.
+- **Chronos** sweeps the hands of time round him, two streams turning opposite ways, and on the hour
+  strikes everything near him and throws a ring of scythes: get away when he tolls. Below half
+  health, time runs fast.
+- **Raijin**'s lightning lands where you stand when it's called (the ground is marked first), so
+  keep moving. Now and then he stops to beat his drums in rings of lightning.
+- **Apollo and Artemis** come together, the twins: his sunfire, her arrows and the dark of the
+  moon. Kill one and the other grieves and turns wrathful, so bring them down together.
+- **Fenrir** runs you down, leaps where you're heading and bites, and brings his pups. Below 40%
+  his chain breaks and he howls.
 `/godlands` takes you straight there from anywhere (outside a realm, to the busiest realm first).
 Be at least level 20 and bring friends.
 

@@ -51,7 +51,7 @@ namespace WorldServer.logic
                     LootTemplates.MountainDrop()
                     ),
                 new Threshold(0.01,
-                    new ItemLoot("Potion of Wisdom", 0.05)
+                    new ItemLoot("Potion of Wisdom", 0.15)
                     )
             )
         .Init("White Demon",
@@ -68,9 +68,9 @@ namespace WorldServer.logic
                     LootTemplates.MountainDrop()
                     ),
                 new Threshold(0.01,
-                    new ItemLoot("Potion of Attack", 0.05)
-                    ),
-            new ItemLoot("Demon Frog Generator", 0.00125)
+                    new ItemLoot("Demon Frog Generator", 0.00125),
+                    new ItemLoot("Potion of Attack", 0.04)
+                    )
         )
         .Init("Sprite God",
             new State(
@@ -87,7 +87,7 @@ namespace WorldServer.logic
                     LootTemplates.MountainDrop()
                     ),
                 new Threshold(0.01,
-                    new ItemLoot("Potion of Attack", 0.05)
+                    new ItemLoot("Potion of Dexterity", 0.07)
                     )
         )
         .Init("Sprite Child",
@@ -116,9 +116,9 @@ namespace WorldServer.logic
                     LootTemplates.MountainDrop()
                     ),
                 new Threshold(0.01,
-                    new ItemLoot("Potion of Speed", 0.05)
-                    ),
-            new ItemLoot("Lil' Medusa Generator", 0.00125)
+                    new ItemLoot("Lil' Medusa Generator", 0.00125),
+                    new ItemLoot("Potion of Speed", 0.06)
+                    )
         )
         .Init("Ent God",
             new State(
@@ -138,9 +138,9 @@ namespace WorldServer.logic
                     LootTemplates.MountainDrop()
                     ),
                 new Threshold(0.01,
-                    new ItemLoot("Potion of Defense", 0.05)
-                    ),
-            new ItemLoot("Lil' Ent Generator", 0.00125)
+                    new ItemLoot("Lil' Ent Generator", 0.00125),
+                    new ItemLoot("Potion of Vitality", 0.04)
+                    )
             )
         .Init("Beholder",
             new State(
@@ -162,7 +162,7 @@ namespace WorldServer.logic
                     ),
                 new Threshold(0.01,
                     new ItemLoot("Beholder Generator", 0.00125),
-                    new ItemLoot("Potion of Defense", 0.05)
+                    new ItemLoot("Potion of Wisdom", 0.05)
                     )
             )
         .Init("Flying Brain",
@@ -184,9 +184,9 @@ namespace WorldServer.logic
                     LootTemplates.MountainDrop()
                     ),
                 new Threshold(0.01,
-                    new ItemLoot("Potion of Attack", 0.05)
-                    ),
-            new ItemLoot("Lil' Flying Brain Generator", 0.00125)
+                    new ItemLoot("Lil' Flying Brain Generator", 0.00125),
+                    new ItemLoot("Potion of Wisdom", 0.04)
+                    )
         )
         .Init("Slime God",
             new State(
@@ -208,7 +208,7 @@ namespace WorldServer.logic
                     LootTemplates.MountainDrop()
                     ),
                 new Threshold(0.01,
-                    new ItemLoot("Potion of Defense", 0.05)
+                    new ItemLoot("Potion of Defense", 0.04)
                     )
             )
         .Init("Ghost God",
@@ -230,9 +230,9 @@ namespace WorldServer.logic
                     LootTemplates.MountainDrop()
                     ),
                 new Threshold(0.01,
-                    new ItemLoot("Potion of Speed", 0.05)
-                    ),
-            new ItemLoot("Lil' Ghost Generator", 0.00125)
+                    new ItemLoot("Lil' Ghost Generator", 0.00125),
+                    new ItemLoot("Potion of Attack", 0.04)
+                    )
         )
         .Init("Rock Bot",
             new State(
@@ -309,9 +309,9 @@ namespace WorldServer.logic
                     LootTemplates.MountainDrop()
                     ),
                 new Threshold(0.01,
+                    new ItemLoot("Robobuddy Generator", 0.00125),
                     new ItemLoot("Potion of Speed", 0.05)
-                    ),
-            new ItemLoot("Robobuddy Generator", 0.00125)           
+                    )
             )
         .Init("Djinn",
             new State(
@@ -379,7 +379,7 @@ namespace WorldServer.logic
                 new Threshold(0.01,
                     new ItemLoot("Djinn Generator", 0.00125),
                     new ItemLoot("Tornado Generator", 0.00125),
-                    new ItemLoot("Potion of Speed", 0.05)
+                    new ItemLoot("Potion of Dexterity", 0.04)
                     )
             )
         .Init("Lucky Djinn",
@@ -520,7 +520,7 @@ namespace WorldServer.logic
                     ),
                 new Threshold(0.01,
                     new ItemLoot("Gyarados Generator", 0.00125),
-                    new ItemLoot("Potion of Defense", 0.05)
+                    new ItemLoot("Potion of Defense", 0.06)
                     )
             )
         ;

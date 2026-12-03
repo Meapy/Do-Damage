@@ -734,6 +734,22 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The newer Godlands gods** (2026-12-03; `logic/db/BehaviorDb.Godlands.cs`, drawn and written by
+  `tools/build_realm2.py` with the realm events' monsters: `tools/realm2/art.py`, flag `o` for the
+  group Gods, `OWN_SOUNDS`): five gods from the old myths in RealmManager's Mountains table, at
+  5.5% each beside the older gods' 6.5%, each spawning alone. Loki (id `Trickster Loki`, as
+  `Loki` is a player skin) picks a random trick every few seconds, one of them a backfire that
+  stuns him; his `Loki Illusion`s are `ThiefBlink` decoys. Chronos sweeps two turning streams and
+  tolls (a `Starfall` round himself, then a ring). Raijin's lightning is a `Starfall` on players
+  with `lightning: true`. Apollo brings `Huntress Artemis` once (a real spawn: loot and
+  experience) and each turns wrathful when the other is gone (`EntityNotExistsTransition`).
+  Fenrir uses `LeapStrike` and keeps up to three `Fenrir Pup`s (no loot; they vanish when he
+  does). The same day the Godlands' drops were evened out in `BehaviorDb.Mountain.cs`: each god's
+  potion chance follows its health (4% at 1,000, 6% at 2,000, 10-15% for the new gods, 15% for the
+  Headless Horseman's Wisdom), the potions spread across the six stats, and every pet generator
+  inside the god's damage threshold. `LootTemplates.MountainDrop` is unchanged (Realm 2 and the
+  Hive share it). `GodlandsTests` checks the table adds up to 1 and that every god has a
+  behaviour. Client and world server ship together; nothing in Redis.
 - **The Summoner's skins** (2026-12-03; `tools/draw_summoner_skins.py`): the Armoire sells the
   Summoner two skins, types 0xE270-0xE271 in `SummonerSkins.xml` (both copies): the 8 by 8 Ashen
   Acolyte at `<Cost>0</Cost>` and the 16 by 16 Pactbinder at 800 (`<Size>65</Size>`), with dye
