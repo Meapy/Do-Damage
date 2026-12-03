@@ -6,14 +6,13 @@ namespace WorldServer.logic
 {
     // The Duat, the Black Between: Part II (tools/build_duat.py; behaviors/Duat.cs): Kheperu, the
     // Many-Formed, in his own universe. The Duat Heart on his dais runs the run (DuatConductor):
-    // his show of force, then a keeper, a cycle, a keeper, ... (five keepers between his four
-    // cycles, each in a random order), then the finale and his last form. Each cycle is a trial on
-    // the dais (one pattern, until he has lost a tenth of his health), a survival on the trial
-    // platform he names (he can't be hurt; an objective, the four survivals' own), and an open
-    // stretch on that platform (another tenth: his armour broken and cursed if the objective was
-    // met, else everyone in the Duat Unmade once more, a tenth off every stat). Below a fifth, the
-    // finale; at the end he doesn't die: he cracks, shows his last form for ten seconds and leaves,
-    // and the sealed Rift to Part III stays.
+    // his show of force, then five rounds of a boss phase on the dais (one of his patterns, 9% of
+    // his health), a keeper on its own platform with one of his trials laid there (an objective and
+    // three minutes; the Duat Trial), and free damage back on the dais (7%: his armour broken and
+    // cursed if the trial was passed; if failed, everyone in the Duat is Unmade once more, a fifth
+    // off every stat, and the fourth failure cancels the run). Below a fifth, the Unbound; at the
+    // end he doesn't die: he cracks, shows his last form for ten seconds and leaves, and the sealed
+    // Rift to Part III stays.
     partial class BehaviorDb
     {
         // far enough to reach anyone on a platform from anywhere round it
@@ -26,6 +25,18 @@ namespace WorldServer.logic
         private _ Duat = () => Behav()
             .Init("Duat Heart",
                 new State(new DuatConductor())
+            )
+            // a keeper's trial, laid on its platform while it's fought (DuatConductor switches it
+            // to the run's trial for that keeper)
+            .Init("Duat Trial",
+                new State(
+                    new State("Idle"),
+                    new State("Blade", new WardbladeObjective(10000)),
+                    new State("Scales", new ScalesObjective(4000, 6)),
+                    new State("Stones", new WardstoneObjective(6000, 3)),
+                    new State("Echo", new EchoObjective(15000)),
+                    new State("Sigils", new SigilObjective(5000, 5))
+                )
             )
 
             // ---- Kheperu, the Many-Formed ----
@@ -57,119 +68,66 @@ namespace WorldServer.logic
                             new TimedTransition(3500, "Rest")
                         )
                     ),
-                    // between everything: on the dais, out of reach
+                    // while a keeper is fought, and between everything: out of reach
                     new State("Rest",
                         new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable)
                     ),
 
-                    // ---- the Blade: the Twin Spiral, then Oryx's Wardblade ----
-                    new State("Blade Trial",
+                    // ---- his boss phases, one a round: each until he's down to the round's mark ----
+                    // the Twin Spiral
+                    new State("Spiral",
                         new Taunt(true, "Cyan holds. Lime returns. Learn it.") { Bubble = false },
-                        new HpDropSwitch(0.1, "Blade Send"),
+                        new HpToSwitch("Rest"),
                         new TwinSpiral(180, 7),
                         new Shoot(DuatSight, 1, projectileIndex: 7, coolDown: 3000)
                     ),
-                    new State("Blade Send",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new TimedTransition(6000, "Blade Survive")
-                    ),
-                    new State("Blade Survive",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new DuatGoTo("Hover"),
-                        new SurvivalToll(),
-                        new WardbladeObjective(8000),
-                        new TwinSpiral(150, 9),
-                        new Starfall(Starfall.Area.Players, DuatSight, 1.5, 300, 1300, color: DLime, origins: new[] { Kh }),
-                        new TimedTransition(16000, "Blade Judge")
-                    ),
-                    new State("Blade Judge", new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable), new Judge()),
-
-                    // ---- the Scales: the Two Flames, then the Scales ----
-                    new State("Scales Trial",
+                    // the Two Flames
+                    new State("Flames",
                         new Taunt(true, "My flames have minds of their own. Mind them both.") { Bubble = false },
-                        new HpDropSwitch(0.1, "Scales Send"),
+                        new HpToSwitch("Rest"),
                         new Spawn("Flame of Djet", 1, 1),
                         new Spawn("Flame of Neheh", 1, 1),
                         new RemoveEntitiesOnExit(40, "Flame of Djet", "Flame of Neheh"),
                         new Shoot(DuatSight, 3, 14, projectileIndex: 2, coolDown: 1400)
                     ),
-                    new State("Scales Send",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new TimedTransition(6000, "Scales Survive")
-                    ),
-                    new State("Scales Survive",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new DuatGoTo("Hover"),
-                        new SurvivalToll(),
-                        new ScalesObjective(4000, 4),
-                        new Shoot(0, 10, 36, projectileIndex: 0, fixedAngle: 0, rotateAngle: 11, coolDown: 1800),
-                        new Shoot(DuatSight, 1, projectileIndex: 7, coolDown: 2600),
-                        new TimedTransition(21000, "Scales Judge")
-                    ),
-                    new State("Scales Judge", new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable), new Judge()),
-
-                    // ---- the Stones: Djet, the Stillness, then Oryx's Wardstones ----
-                    new State("Stones Trial",
+                    // Djet, the Stillness
+                    new State("Stillness",
                         new Taunt(true, "Djet. Everything stays where I put it... until it doesn't.") { Bubble = false },
-                        new HpDropSwitch(0.1, "Stones Send"),
+                        new HpToSwitch("Rest"),
                         new HangField(500, 3, 6000, 3, 1, 1.5, 10),
                         new Shoot(DuatSight, 1, projectileIndex: 7, coolDown: 3200)
                     ),
-                    new State("Stones Send",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new TimedTransition(6000, "Stones Survive")
-                    ),
-                    new State("Stones Survive",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new DuatGoTo("Hover"),
-                        new SurvivalToll(),
-                        new WardstoneObjective(3200, 3),
-                        new HangField(800, 3, 4000, 3, 1, 3, 14),
-                        new TimedTransition(20000, "Stones Judge")
-                    ),
-                    new State("Stones Judge", new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable), new Judge()),
-
-                    // ---- the Echo: All My Shadows, then Oryx's Echo ----
-                    new State("Echo Trial",
+                    // All My Shadows
+                    new State("Shadows",
                         new Taunt(true, "What you fought before was my shadow. These are its shadows.") { Bubble = false },
-                        new HpDropSwitch(0.1, "Echo Send"),
+                        new HpToSwitch("Rest"),
                         new SpawnRing("Shadow of the Many-Formed", 4, 9, 45, aroundSpawn: true),
                         new RemoveEntitiesOnExit(40, "Shadow of the Many-Formed"),
                         new TwinSpiral(260, 6),
                         new Starfall(Starfall.Area.Scatter, 13, 1.6, 320, 900, color: DCyan, throwColor: DLime, twoTone: true, origins: new[] { Kh })
                     ),
-                    new State("Echo Send",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new TimedTransition(6000, "Echo Survive")
+                    // the Many Forms, always the last round's: something of each
+                    new State("Forms",
+                        new Taunt(true, "You have learned four of my shapes. Now meet them together.") { Bubble = false },
+                        new HpToSwitch("Rest"),
+                        new TwinSpiral(220, 8),
+                        new Starfall(Starfall.Area.Players, DuatSight, 1.5, 300, 1600, color: DLime, origins: new[] { Kh }),
+                        new Shoot(0, 12, 30, projectileIndex: 5, fixedAngle: 0, rotateAngle: 13, coolDown: 1700),
+                        new Shoot(DuatSight, 1, projectileIndex: 7, coolDown: 2800)
                     ),
-                    new State("Echo Survive",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new DuatGoTo("Hover"),
-                        new SurvivalToll(),
-                        new EchoObjective(12000),
-                        new Starfall(Starfall.Area.Players, DuatSight, 1.6, 320, 900, color: DLime, throwColor: DCyan, twoTone: true, origins: new[] { Kh }),
-                        new Shoot(0, 12, 30, projectileIndex: 5, fixedAngle: 0, rotateAngle: 13, coolDown: 1500),
-                        new TimedTransition(22000, "Echo Judge")
-                    ),
-                    new State("Echo Judge", new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable), new Judge()),
 
-                    // ---- the open stretch, on the platform where the survival was ----
+                    // ---- free damage, after each keeper, on the dais ----
+                    // the trial passed: he takes it, his armour broken and cursed
                     new State("Open Won",
-                        new DuatGoTo("Land"),
                         new ConditionEffectBehavior(ConditionEffectIndex.ArmorBroken),
                         new ConditionEffectBehavior(ConditionEffectIndex.Curse),
                         new Flash(DGold, 0.4, 6),
-                        new HpDropSwitch(0.1, "Return")
+                        new HpToSwitch("Rest")
                     ),
+                    // the trial failed: he fights back
                     new State("Open Lost",
-                        new DuatGoTo("Land"),
                         new Shoot(0, 8, 45, projectileIndex: 0, fixedAngle: 0, rotateAngle: 9, coolDown: 2600),
-                        new HpDropSwitch(0.1, "Return")
-                    ),
-                    new State("Return",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new DuatGoTo("Dais"),
-                        new TimedTransition(400, "Rest")
+                        new HpToSwitch("Rest")
                     ),
 
                     // ---- the finale: his flames become one ----

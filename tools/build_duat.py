@@ -6,16 +6,19 @@ Part I) in his own universe, a web of floating platforms at three heights in the
 The plan is in ..Context-Txts/21112026/ (the artifact "The Black Between II"). The map, on three
 floors FLOOR tiles apart (`<Levels height="3"/>` in Dungeons.xml, as the Nexus islands):
 
-- his dais in the middle, the top floor (2): where players arrive (the Spawn region at its
-  centre), where he shows his force and fights his trials;
-- four trial platforms a floor down (1), north, east, south and west, each tucked partly under
-  the dais's rim (it hangs over them, as the Nexus's floors hang over each other) and reached by a
-  stair down from the dais: where he sends players for each survival;
+- his dais in the middle, the top floor (2): where he shows his force and is fought, his boss
+  phases and the free damage after each keeper;
+- the Antechamber, a small platform on floor 0 joined to nothing: where players arrive (the
+  Spawn region) and watch the opening crawl;
+- four platforms a floor down (1), north, east, south and west, each tucked partly under the
+  dais's rim (it hangs over them, as the Nexus's floors hang over each other) and reached by a
+  stair down from the dais: the way on to the keepers' bridges;
 - five keepers' platforms round the outside, at floors 0 and 2, each joined by stone bridges on
   arches to the trial platforms beside it (the web): the Broken Wall (north, the Warden of the
   Seal, in Oryx's Elysium marble), the Hall of Weighing (north-east, the Weigher of Stars), the
   Nebula Shoals (south-east, Apepheth), the Orrery (south-west, the Hour Keeper) and the Forge of
-  Stars (north-west, the Starwright).
+  Stars (north-west, the Starwright). Each keeper is fought with one of his trials laid on its
+  platform.
 
 Between the platforms there is no ground at all: the client draws the Duat's sky there
 (`<Background>11</Background>`, voidsky.rs SKY_DUAT) and hangs rock under every platform
@@ -297,6 +300,17 @@ def objects(types, s8, s32, c8, c32):
     # the Duat's heart: invisible, in the middle of the dais, runs the run (DuatConductor)
     e = ET.Element("Object", {"type": types.get("Duat Heart", OBJECT_TYPES), "id": "Duat Heart"})
     sub(e, "Class", "GameObject")
+    texture(e, "invisible", 0)
+    sub(e, "NoMiniMap")
+    sub(e, "ShadowSize", 0)
+    sub(e, "Size", 0)
+    out.append(e)
+
+    # a keeper's trial: invisible, in the middle of its platform while it's fought, laying his
+    # objective there (Duat.cs); named for him, as what its objective does is his
+    e = ET.Element("Object", {"type": types.get("Duat Trial", OBJECT_TYPES), "id": "Duat Trial"})
+    sub(e, "Class", "GameObject")
+    sub(e, "DisplayId", "Kheperu, the Many-Formed")
     texture(e, "invisible", 0)
     sub(e, "NoMiniMap")
     sub(e, "ShadowSize", 0)

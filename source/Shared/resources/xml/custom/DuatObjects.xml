@@ -656,6 +656,17 @@
 		<ShadowSize>0</ShadowSize>
 		<Size>0</Size>
 	</Object>
+	<Object type="0x8E5B" id="Duat Trial">
+		<Class>GameObject</Class>
+		<DisplayId>Kheperu, the Many-Formed</DisplayId>
+		<Texture>
+			<File>invisible</File>
+			<Index>0x00</Index>
+		</Texture>
+		<NoMiniMap />
+		<ShadowSize>0</ShadowSize>
+		<Size>0</Size>
+	</Object>
 	<Object type="0x8E4A" id="Rift of the Duat: Part III">
 		<Class>Portal</Class>
 		<LockedPortal />

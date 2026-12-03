@@ -145,9 +145,9 @@ namespace WorldServer.core
             }
         }
 
-        // Unmade, Kheperu's debuff in the Duat (BehaviorDb.Duat.cs): every failed survival takes a
-        // tenth more off every stat, stacking, for as long as the player is in that world (a player
-        // is made afresh in each world, so it ends there); never below 1
+        // Unmade, Kheperu's debuff in the Duat (behaviors/Duat.cs): every failed trial takes a fifth
+        // more off every stat, stacking, for as long as the player is in that world (a player is
+        // made afresh in each world, so it ends there); never below 1
         private void ApplyUnmade()
         {
             var stacks = _player?.Unmade ?? 0;
@@ -156,7 +156,7 @@ namespace WorldServer.core
             for (var i = 0; i < 8 && i < _boost.Length; i++)
             {
                 var total = _parent.Base[i] + _boost[i];
-                var cut = total * System.Math.Min(stacks * 10, 90) / 100;
+                var cut = total * System.Math.Min(stacks * Player.UnmadePercent, 90) / 100;
                 if (total - cut < 1)
                     cut = total - 1;
                 if (cut > 0)
