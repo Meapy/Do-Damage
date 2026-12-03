@@ -48,6 +48,17 @@ namespace Tests
         }
 
         [Fact]
+        public void GildedPicksFiveAtAnyWave()
+        {
+            Assert.Equal(5, ArenaPools.MaxCombineAt(27, gilded: true));
+            Assert.Equal(5, ArenaPools.MaxCombineAt(30, gilded: true));
+            Assert.Equal(5, ArenaPools.MaxCombineAt(55, gilded: true));
+            Assert.Equal(2, ArenaPools.MaxCombineAt(30, gilded: false));
+            // a gilded +5 beside a capped +2: two of two back +2 only
+            Assert.Equal(2, ArenaPools.CombineDecided(new[] { 5, 2 }, ArenaPools.MaxCombine));
+        }
+
+        [Fact]
         public void CombinedWavesPayWhatTheyWouldOneByOne()
         {
             // waves 2 to 6 paid together after a combined fight of waves 1-5, alone, at half fame

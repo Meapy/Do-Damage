@@ -288,8 +288,11 @@ namespace WorldServer.core.worlds.impl.doomed
     // alone and nobody is dragged into more than most want. A combined fight spawns every one of
     // its waves' monsters at once and pays each wave's fame and quest progress as it would have
     // one by one, so combining only saves time. From ArenaPools.CombineBeforeWave (Oryx) on,
-    // a fight combines at most two waves (a second Oryx stands beside the middle). While the votes are open, subscribers see what the next fight
-    // will be (ARENA_ROUND).
+    // a fight combines at most two waves (the Oryxes after the first stand beside the middle);
+    // a player with the Gilded pass may pick +5 at any wave, so a gilded player alone (or a group
+    // most of whom are gilded) can still fight five at once. Each player's ARENA_VOTES carries
+    // their own most. While the votes are open, subscribers see what the next fight will be
+    // (ARENA_ROUND).
     //
     // Two Arena Chests stand inside the ring (ArenaChest): anyone in the Arena can leave items in
     // them for the others, and they don't go the way loot bags do. When the Arena closes (everyone
@@ -418,8 +421,9 @@ namespace WorldServer.core.worlds.impl.doomed
         // the wave the next fight starts at
         private int NextWave => _started ? Wave : _forceWave > 0 ? _forceWave : 1;
 
-        // the most waves the next fight may combine: up to ArenaPools.MaxCombine, never into the Oryx stage
-        private int MaxCombine => ArenaPools.MaxCombineAt(NextWave);
+        // the most waves this player may pick for the next fight: up to ArenaPools.MaxCombine,
+        // never into the Oryx stage, unless they hold the Gilded pass
+        private int MaxCombineFor(Player p) => ArenaPools.MaxCombineAt(NextWave, p.Pass?.IsGilded == true);
 
         private int NextNeeded => ArenaPools.NextVotesNeeded(Players.Count);
 
@@ -429,7 +433,9 @@ namespace WorldServer.core.worlds.impl.doomed
         private int CombineNeeded => ArenaPools.CombineVotesNeeded(Players.Count);
 
         // how many waves the next fight combines as the votes stand (ArenaPools.CombineDecided)
-        private int Combine => ArenaPools.CombineDecided(Players.Keys.Select(id => _combinePicks.TryGetValue(id, out var k) ? k : 1), MaxCombine);
+        // (each pick held to that player's own most)
+        private int Combine => ArenaPools.CombineDecided(Players.Values.Select(p =>
+            Math.Min(_combinePicks.TryGetValue(p.Id, out var k) ? k : 1, MaxCombineFor(p))), ArenaPools.MaxCombine);
 
         // ARENA_VOTE: 0 Next (again to take it back), 1 to 5 a combine pick (+1 is no combining),
         // 255 to get ARENA_VOTES (and ARENA_ROUND) from now on
@@ -486,11 +492,11 @@ namespace WorldServer.core.worlds.impl.doomed
             SendVotes();
         }
 
-        private ArenaVotes VotesMessage() => new ArenaVotes
+        private ArenaVotes VotesMessage(Player to) => new ArenaVotes
         {
             Open = VotingOpen,
             NextWave = NextWave,
-            MaxCombine = (byte)MaxCombine,
+            MaxCombine = (byte)MaxCombineFor(to),
             Combine = (byte)Combine,
             NextNeeded = (byte)Math.Min(255, NextNeeded),
             CombineNeeded = (byte)Math.Min(255, CombineNeeded),
@@ -506,9 +512,8 @@ namespace WorldServer.core.worlds.impl.doomed
             var to = only != null ? new[] { only } : Players.Values.Where(p => _voteSubscribers.Contains(p.Id)).ToArray();
             if (to.Length == 0)
                 return;
-            var message = VotesMessage();
             foreach (var p in to)
-                p.Client?.SendPacket(message);
+                p.Client?.SendPacket(VotesMessage(p));
             if (!VotingOpen)
             {
                 _previewSent = null;
@@ -700,11 +705,19 @@ namespace WorldServer.core.worlds.impl.doomed
         // the tile nearest BesideMiddleTiles to one side of the middle
         private Enemy _middleOryx;
         private const int BesideMiddleTiles = 8;
+        // the Oryxes standing beside the middle (spawned this tick ones aren't in Enemies yet)
+        private readonly List<Enemy> _besideOryxes = new List<Enemy>();
 
+        // (west, east, north or south: the one with the fewest Oryxes near, so several spread out)
         private (float X, float Y) BesideMiddle()
         {
-            var dx = Random.Shared.Next(2) == 0 ? -BesideMiddleTiles : BesideMiddleTiles;
-            var (tx, ty) = (_middle.X + dx, _middle.Y);
+            _besideOryxes.RemoveAll(e => e.Dead || e.World != this);
+            var oryxes = _besideOryxes;
+            var (tx, ty) = new[] { (-1, 0), (1, 0), (0, -1), (0, 1) }
+                .Select(d => (_middle.X + d.Item1 * BesideMiddleTiles, _middle.Y + d.Item2 * BesideMiddleTiles))
+                .OrderBy(s => oryxes.Count(e => Math.Abs(e.X - s.Item1) < 4 && Math.Abs(e.Y - s.Item2) < 4))
+                .ThenBy(_ => Random.Shared.Next())
+                .First();
             var f = _floor.OrderBy(f => (f.X - tx) * (f.X - tx) + (f.Y - ty) * (f.Y - ty)).First();
             return (f.X + 0.5f, f.Y + 0.5f);
         }
@@ -809,14 +822,16 @@ namespace WorldServer.core.worlds.impl.doomed
         private Enemy SpawnMonster(string name, ArenaRound round, bool boss, double capShare)
         {
             var oryx = ArenaPools.IsOryx(name);
-            // an Oryx stands in the middle; a second one while the first lives (a +2 fight from
-            // wave 30) takes a spot to the side, so they don't share it
+            // an Oryx stands in the middle; another one while the first lives (a +2 fight from
+            // wave 30, or a gilded +5) takes a spot to the side, so they don't share it
             var crowded = oryx && _middleOryx != null && !_middleOryx.Dead && _middleOryx.World == this;
             var (x, y) = !oryx ? SpawnSpot() : crowded ? BesideMiddle() : Middle;
             if (Spawn(name, x, y) is not Enemy e)
                 return null;
             if (oryx && !crowded)
                 _middleOryx = e;
+            else if (crowded)
+                _besideOryxes.Add(e);
             Wake(e);
             var cap = 0;
             if (boss)

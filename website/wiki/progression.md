@@ -305,8 +305,10 @@ boss rising and a boss rush's next boss get banners of their own.
     decide. Your pick stays from break to break until you change it (+1 is no combining).
   - A combined fight pays each wave's fame and counts each wave for quests and achievements, the
     same as playing them one by one: it only saves time. Up to five waves combine before wave 30;
-    from wave 28 on (Oryx's stage) a fight brings at most two, and when both have an Oryx, the
-    second stands a few tiles to the side of the middle.
+    from wave 28 on (Oryx's stage) a fight brings at most two, and when more than one has an
+    Oryx, the others stand a few tiles to the sides of the middle. With a Gilded
+    [Realm Pass](realm-pass.html) your own pick can be +5 at any wave, past wave 30 too; the
+    others' picks keep their limit, so in a group it takes most of you gilded to fight five.
 - **The Arena Chests:** two chests stand just south of the middle. Anyone in that Arena can put
   items in or take them out, and they don't vanish like loot bags. They're gone with the Arena,
   though: anything still inside when everyone has left is lost. Soulbound items can't go in.

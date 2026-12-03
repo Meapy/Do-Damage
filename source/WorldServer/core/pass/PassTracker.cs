@@ -257,6 +257,10 @@ namespace WorldServer.core.pass
         // The Gilded pass of this season is bought (twice the /visit and /summon trips, one save in the Arena).
         public bool IsGilded => !Off && Book.Active && Book.State.Gilded;
 
+        // ... as it was, even once the player's connection has gone (Player.NoteLeft, as they leave
+        // a world on disconnecting): not in a test world, nor for a guest
+        public bool HeldGilded => !_account.Guest && _player.World is not TestWorld && Book.Active && Book.State.Gilded;
+
         // The [Gilded] title in chat: a Gilded pass whose holder hasn't turned it off.
         public bool ShowsTitle => IsGilded && !Book.State.HideTitle;
 

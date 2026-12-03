@@ -1438,6 +1438,13 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   east of the Warcaller. Rust client: `pass.rs` (the window, Y, the HUD's Pass button) and
   `auras.rs` (auras and the skins' effects). `/pass`; admins `/passadmin xp|tier|gilded|reset|
   time|look`. The wiki's Realm Pass page comes from the data (`tools/wiki_pass.py`).
+  Two more Gilded perks (2026-12-03): **`/back`** (`Command.Back`, `Player.GoBack`) takes the
+  player into the last instance they left (`Player.NoteLeft` from `World.RemoveFromWorld`,
+  kept in memory by world id), once a world (`World.UseBack`), apart from `/visit`'s and
+  `/summon`'s trips; an empty instance a gilded player left with it unused stays open
+  `World.BackHoldMs` (5 min) instead of closing at a minute old. And in the Arena a gilded
+  player's own combine pick may be +5 at any wave (`ArenaPools.MaxCombineAt(wave, gilded)`,
+  each player's `MaxCombine` in their own `ARENA_VOTES`); the majority rule is unchanged.
 - **Slots and vault chests for gold, the Marketplace in gold, a bigger vault** (2026-11-19):
   character slots and vault chests cost fame doubling every 5 bought with fame (1,000 and 500 to
   start; `Shared/database/UnlockPrices.cs`, counted in the account fields `charSlotsFame` and

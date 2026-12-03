@@ -271,5 +271,43 @@ namespace Tests
             Assert.Null(book.Answer(2, r.Id, true, 10));
             Assert.False(book.Any);
         }
+        [Fact]
+        public void BackIsGildedOnceADungeonAndApartFromTrips()
+        {
+            var p = Dungeon();
+            Assert.Contains("Gilded", VisitRules.BackRefusal(p, gilded: false, used: false));
+            Assert.Null(VisitRules.BackRefusal(p, gilded: true, used: false));
+            Assert.Contains("once a dungeon", VisitRules.BackRefusal(p, gilded: true, used: true));
+            // trips used up don't stop it
+            p.Trips = 2;
+            p.Allowed = VisitRules.GildedTrips;
+            p.BeenIn = true;
+            Assert.Null(VisitRules.BackRefusal(p, gilded: true, used: false));
+            p.Same = true;
+            Assert.Contains("already", VisitRules.BackRefusal(p, gilded: true, used: false));
+        }
+
+        [Theory]
+        [InlineData(VisitRules.Kind.Gone)]
+        [InlineData(VisitRules.Kind.Nexus)]
+        [InlineData(VisitRules.Kind.Realm)]
+        [InlineData(VisitRules.Kind.Shared)]
+        public void BackOnlyReachesInstances(VisitRules.Kind kind)
+        {
+            var p = Dungeon();
+            p.Kind = kind;
+            Assert.NotNull(VisitRules.BackRefusal(p, gilded: true, used: false));
+        }
+
+        [Fact]
+        public void BackRespectsBegunAndFull()
+        {
+            var p = Dungeon();
+            p.Begun = true;
+            Assert.Contains("begun", VisitRules.BackRefusal(p, gilded: true, used: false));
+            p.Begun = false;
+            p.Full = true;
+            Assert.Contains("full", VisitRules.BackRefusal(p, gilded: true, used: false));
+        }
     }
 }

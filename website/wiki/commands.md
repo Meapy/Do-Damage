@@ -49,6 +49,13 @@ straight there, invulnerable for their first 3 seconds; if they don't answer in 
 The Scrying Glass's **Ask to join** button sends the same request to the player it shows, and
 from there it reaches realms too (you arrive at the realm's shore).
 
+With a Gilded [Realm Pass](realm-pass.html), `/back` takes you straight back into the last
+dungeon (or Arena, or other instance) you left: after dying in it, say, on your next character.
+A dungeon you leave with your `/back` unused stays open for you 5 minutes, even with nobody left
+inside. It works once for each dungeon and needs nobody's Yes. It's apart from the
+trips below: it doesn't use one, and using them doesn't stop it. It can't take you into a full
+instance or a Crucible climb that has begun.
+
 From a dungeon or instance, `/help` sends summon requests to eligible online players currently in
 the Nexus or a realm. `/phelp` and `/ghelp` limit the call to online party or guild members in
 those worlds. The `/help` call is announced in chat to everyone online across the world servers and
@@ -58,9 +65,10 @@ to players on the same world server and follow the usual summon rules. The chat 
 You can ask multiple players at once; each recipient can accept their request, and
 `/summon cancel` takes back all outstanding help requests.
 
-- Each player gets into an instance this way **once**, and never back into one they've already
-  been in, on any of their characters: dying in a dungeon and visiting (or being summoned) your
-  way back in doesn't work.
+- Each player gets into an instance this way **once** (twice with the Gilded pass), and never
+  back into one they've already been in, on any of their characters: dying in a dungeon and
+  visiting (or being summoned) your way back in doesn't work (but `/back` does, with the
+  Gilded pass).
 - Realms, the Nexus, vaults, guild halls and the Daily Quest Room can't be visited or summoned
   into, and nor can a full instance or one made for a single player. For realms, take a realm
   portal from the Nexus or use `/realm2`.

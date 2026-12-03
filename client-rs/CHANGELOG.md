@@ -14,6 +14,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ## Unreleased
 
+### Realm Pass
+- **Two new Gilded perks:** `/back` takes you back into the last dungeon (or Arena) you left, once for each dungeon and on top of your `/visit` and `/summon` trips; a dungeon you leave stays open 5 minutes for it, so you can come back after a death on your next character. And in the Arena you can pick +5 at any wave, past wave 30 too (in a group, the others' picks keep their limit).
+
 ### Dungeons
 - **The Empowered Ghost of Skuld is fairer and his graveyard grows:** raised, he tears his graveyard open (the fence bursts apart, the dead forest withers back, new rows of graves and monuments claw up out of the ground and the fence rises again seven tiles further out on every side), so there's room to dodge, and his shots hit softer and he fights a little slower than before.
 

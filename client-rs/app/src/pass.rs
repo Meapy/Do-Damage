@@ -189,9 +189,8 @@ const PET_FOOD: [(&str, i32); 4] = [("Pet Biscuit", 750), ("Hearty Pet Stew", 25
 /// The pet a pet effect is shown on when none is out.
 const SAMPLE_PET: &str = "Black Cat (Doomed)";
 
-/// `/visit` and `/summon` trips into one instance, without and with the Gilded pass (the
-/// server's `VisitRules.Trips` and `GildedTrips`).
-const TRIPS: i32 = 1;
+/// `/visit` and `/summon` trips into one instance with the Gilded pass (the server's
+/// `VisitRules.GildedTrips`; without it, `Trips`, one).
 const GILDED_TRIPS: i32 = 2;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -1114,11 +1113,12 @@ impl Pass {
         };
         ui.label_fit(&sub, body[0], body[1] + 24.0 * s, body[2], font(12.0), false, color::TEXT_MUTED);
 
-        // (icon, title, text): the trips, the Arena, the community goals, the chat title, the track
-        let trips = tf!("/visit and /summon take you into each dungeon {gilded} times instead of {plain}.", gilded = GILDED_TRIPS, plain = TRIPS);
+        // (icon, title, text): the trips and /back, the Arena, the community goals, the chat title, the track
+        let trips = tf!("/visit and /summon take you into each dungeon {gilded} times, and /back once into the last one you left.", gilded = GILDED_TRIPS);
         let mut perks: Vec<(u8, &str, String)> = vec![
             (0, tr("Twice the trips"), trips),
             (1, tr("A second chance in the Arena"), tr("Once a game, a defeat in the Arena puts you back on your feet instead of sending you out.").to_owned()),
+            (1, tr("Five waves at a time"), tr("In the Arena, pick +5 to combine five waves into one fight at any wave, past wave 30 too.").to_owned()),
         ];
         if d.community_luck > 0 || d.community_rolls > 0 {
             perks.push((2, tr("Luckier community goal loot"), tr("A Gilded pass makes each stage's loot luckier, with an extra roll.").to_owned()));

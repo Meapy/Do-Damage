@@ -75,7 +75,8 @@ it's on.
 Buy it from the Rewards tab for **{{v:pass_price}} gold**, once a season. It lasts until the season
 ends and gives, besides its track:
 
-- **Two trips and an Arena save**: `/visit` and `/summon` take you into any one dungeon or instance once; with the Gilded pass, twice. In the Arena, the first defeat of each game is undone: you stay on your feet at full health, invulnerable for 3 seconds.
+- **Two trips and `/back`**: `/visit` and `/summon` take you into any one dungeon or instance once; with the Gilded pass, twice. And `/back` takes you into the last dungeon you left, once a dungeon, on top of those trips ([Commands](commands.html#visiting-a-friend)).
+- **The Arena**: the first defeat of each game is undone: you stay on your feet at full health, invulnerable for 3 seconds. And you can pick +5 to combine five waves at any wave, past wave 30 too ([The Arena](progression.html#the-arena)).
 - **The community goals' loot, boosted**: while your pass is Gilded, the loot of every
   [community goal](community-goals.html) tier you claim is rolled {{v:pass_luck}} Overdrive level
   luckier, and rolled {{v:pass_rolls}} more time.
