@@ -14,6 +14,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ## Unreleased
 
+### Dungeons
+- **The Empowered Ghost of Skuld is fairer and his graveyard grows:** raised, he tears his graveyard open (the fence bursts apart, the dead forest withers back, new rows of graves and monuments claw up out of the ground and the fence rises again seven tiles further out on every side), so there's room to dodge, and his shots hit softer and he fights a little slower than before.
+
 ### Marketplace
 - **Auctions easier to follow:** every bid on an auction now gets a Marketplace line in chat and a post in #marketplace on Discord, saying who bid how much on what. Click an auction on the Browse tab to see who's bidding on it, how much and when, and filter the tab to show only auctions or only fixed prices.
 

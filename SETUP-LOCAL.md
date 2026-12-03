@@ -3453,6 +3453,26 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   existing effects, so old clients draw it. Each step calls `Player.UpdateTiles()` (tiles otherwise
   reach a player only when they step onto another square); the Forgotten King's floor does too
   now. Placed objects need their `ObjDesc` and a new `ObjId`. World server only.
+- **The Empowered Ghost of Skuld's graveyard grows, and he hits softer** (2026-12-03;
+  `resurrection/SkuldArena.cs`, called from `EmpoweredGround.Widen`; `Empowered.cs` `Tunings`;
+  `source/Tests/EmpoweredPhaseTests.cs` `EmpoweredSkuldIsSofter`): raised in the Elder Cemetery's
+  last world (`Elder Cemetery Final Battle`), he finds the fence round him (tile objects whose ids
+  start `Gate`, within 32 tiles, all on one rectangle's edge and at least 90% of it) and lays the
+  graveyard out 7 tiles further each way (12-37 to 5-44 on the map; fewer where the map's edge,
+  less 3 tiles, is nearer; none if under 3, so a second raise changes nothing), over about 3.5 s:
+  the old fence is unplaced from its four gateways to the corners (pieces thrown out to the new
+  line, bursts, lightning), the forest's objects inside the new fence go and the ground becomes
+  Elder Cemetery Grass (some Yellow and Flowers), with the stone paths two wide through the middle;
+  a row of `Arena Grave Stones` on Dirt Pile down each side's new ground at 5.5, 9.5 and 13.5 tiles
+  either side of the middle (the old rows' places) and a `Monument 2`/`3` in each corner, each
+  with a soul streamed into it; the new fence rises as the wave reaches it, each side's stretch
+  between the old corners copied from the old side (its gateway and posts), posts at the corners
+  and where the old ones stood, plain `Gate`/`Gate 2` between; and 3 tiles behind it become
+  `Elder Cemetery Grass No Walk` with nothing on them (the forest's tall trees hid the rails).
+  Objects from `TombCourt.Court` and `Steps`, effects targeted at the boss as `ColossusArena`'s.
+  The Empowered Skuld's damage and haste are 1.1 / 1.2 and 1.15 / 1.3 (calm / enraged; the default
+  1.3 / 1.45 and 1.25 / 1.45 put his Giga Ghost X at 422 enraged), which also scales his phases
+  and soul shots. World server only; nothing in Redis.
 
 - **Realm 2 is an island** (2026-11-26; `Realm2Generator` (`Version` 2), `RealmManager.Realm2.cs`'s
   `SweepWater`, `RealmSnapshot.Map`, `RealmManager.Snapshot.RestoreLayout`; test

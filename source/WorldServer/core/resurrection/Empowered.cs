@@ -46,6 +46,10 @@ namespace WorldServer.core.resurrection
             ["Elder LH Malus 2"] = new Tuning(1.15f, 1.25f, 1.1f, 1.25f),
             // the Void Entity's shots hit 10% softer than the default, calm and enraged
             ["Elder LH Void Entity"] = new Tuning(1.17f, 1.305f, 1.25f, 1.45f),
+            // Skuld fires seven-shot fans, rings of Giga Ghost Xs and paralysing crosses all at
+            // once: at the default his Giga Ghost Xs hit for over 420. A little softer and slower
+            // (his graveyard is built wider too: SkuldArena)
+            ["Elder Ghost of Skuld"] = new Tuning(1.1f, 1.2f, 1.15f, 1.3f),
         };
 
         public static Tuning TuningFor(string boss) =>
