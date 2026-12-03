@@ -25,6 +25,9 @@ namespace WorldServer.core.worlds
         public int Events;          // defeated toward closing
         public List<RealmSnapshotEvent> Running = new List<RealmSnapshotEvent>();
         public List<string> Left;   // a realm's events it can still have (one-per-realm ones go)
+        // who helped with which of its events (the core each gave, null for one without), by
+        // account: its close's cache (Realmforge.CloseCaches)
+        public Dictionary<int, List<string>> Helped;
 
         // Realm 2
         public int Seed;

@@ -840,7 +840,8 @@ namespace WorldServer.core.worlds
         }
 
         // who helped with which of its events (the core each gave; null for a starter event), by
-        // account, for its close's cache (Realmforge.CloseCaches)
+        // account, for its close's cache (Realmforge.CloseCaches); kept in its snapshot, so a
+        // rolling deploy's hand-over keeps it
         private readonly Dictionary<int, List<string>> _eventHelpers = new Dictionary<int, List<string>>();
 
         public void EventHelped(Player player, string core)
@@ -848,6 +849,7 @@ namespace WorldServer.core.worlds
             if (!_eventHelpers.TryGetValue(player.AccountId, out var list))
                 _eventHelpers[player.AccountId] = list = new List<string>();
             list.Add(core);
+            _snapshotDirty = true;
         }
 
         // the first event comes from EnsureQuest, 15 s in (EventGapMs)

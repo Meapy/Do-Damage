@@ -115,7 +115,7 @@ namespace WorldServer.logic.behaviors
                 // owner's ability range, one each, as PetShoot does: ids from the ally's own counter
                 // clashed with the owner's weapon shots, and a volley sharing one id counted one hit
                 var bulletId = player.GetNextBulletId(count, true);
-                var damage = Random.Shared.Next(desc.MinDamage, desc.MaxDamage);
+                var damage = host.AllyDamage(Random.Shared.Next(desc.MinDamage, desc.MaxDamage));
                 float startAngle = angle - _shootAngle * (count - 1) / 2;
                 for (int i = 0; i < count; i++)
                 {

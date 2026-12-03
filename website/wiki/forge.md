@@ -121,9 +121,9 @@ Pick a line on the left of the Realmforge tab, and its right side shows what you
   and has its own look. Pick the form on its card before you forge.
 - **Re-form** a Realmforged item into its other form, as often as you like.
 - **Temper** a Realmforged item, up to rank V. Each rank gives a weapon 4% more damage, or an
-  ability 2% more to its numbers and a mana point off its cost. At **rank III its form awakens**
-  (the card says what that adds), and ranks IV and V also take an Infernal and an Ascended shard
-  of its kind.
+  ability 2% more to its numbers (its summons' and turrets' hits too) and a mana point off its
+  cost. At **rank III its form awakens** (the card says what that adds), and ranks IV and V also
+  take an Infernal and an Ascended shard of its kind.
 
 A Realmforged item **can't be traded**, and it's lost when you die, like anything else you carry.
 In a realm or Realm 2 it's stronger still: the **Realm Bond** gives a weapon 10% more damage and

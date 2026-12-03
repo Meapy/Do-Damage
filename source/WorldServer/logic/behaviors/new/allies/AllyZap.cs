@@ -77,7 +77,7 @@ namespace WorldServer.logic.behaviors
                 Pos1 = new Position() { X = target.X, Y = target.Y },
                 Pos2 = new Position() { X = 350 }
             }, host);
-            var dmg = Random.Next(_minDamage, _maxDamage + 1);
+            var dmg = host.AllyDamage(Random.Next(_minDamage, _maxDamage + 1));
             if (_effect is ConditionEffectIndex effect && Random.NextDouble() < _effectChance)
                 target.Damage(player, ref time, dmg, true, false, new ConditionEffect(effect, _effectMs));
             else

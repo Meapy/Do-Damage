@@ -114,7 +114,9 @@ that stays the same from server to server (`core/worlds/RealmSnapshots.cs`,
 `RealmManager.Snapshot.cs`):
 
 - **What's kept:** the realm's name, the events defeated toward closing, the events running (by
-  name and place, not their health) and a realm's events still to come. For Realm 2 also its
+  name and place, not their health), a realm's events still to come and who helped with which
+  events (`Helped`, for the close's caches; while two servers hold the realm, each player's longer
+  list wins). For Realm 2 also its
   map's seed (`Realm2Generator` makes the same map from it, `Map` saying which generator), every land drawn (theme, centre, size,
   its painter's seed, its bridge or pool, whether its Lost Sentry still stands), its waystones and
   the order of the events to come.
@@ -772,9 +774,13 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   sums for its shots and tooltips. World server, client and account server ship together; an
   older client can't use the Realmforge and doesn't draw the new items. Redis: the forge storage
   array grows (old ones read as zeros), item data gains `Form`, `Temper`, `Forger`, `Chronicle`
-  (left out when unset). Not done: a summon's or turret's shots aren't tempered; Empowered
-  events give no materials; the close cache's record of who helped isn't kept across a realm's
-  hand-over to a new server.
+  (left out when unset). A tempered ability's summons and turrets hit harder by its
+  `AbilityPercent` too (`Entity.AllyDamagePercent`, set as they're made, through `AllyDamage`
+  in the ally behaviours and the turret's `DamageMult`). Who helped with a realm's events is
+  kept in its snapshot (`Helped`), so a rolling deploy's hand-over keeps the close's caches.
+  Empowered realm events (some events arriving Empowered, for more cores) aren't built: the
+  Empowered system works on generated copies of a boss that carry the soul shots
+  (`tools/build_resurrection.py`), so each realm boss would need one and a test of its own.
 - **The Bard's Ballad** (2026-12-03; `Player.Ballad.cs`, `tools/draw_bard.py`, the Rust client's
   `particles/ballad.rs`): every lute (`slotType` 28) casts `Ballad` (`duration`, `range`,
   `radius`, `pulseDamage`, `noteDamage`, `maxDistance`, `harmony`, `impactDamage`, `amount`,

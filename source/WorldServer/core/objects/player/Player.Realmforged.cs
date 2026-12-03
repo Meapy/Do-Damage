@@ -143,6 +143,10 @@ namespace WorldServer.core.objects
                 ? ImprintShot.Percent(RealmLines.AbilityPercent(r.Temper) * FormShotPercent(r.Line.Forms[r.Form]) / 100)
                 : ImprintShot.None;
 
+        // its summons' and turret's hits (Entity.AllyDamagePercent), tempered as its own shots are
+        private int RealmAllyPercent(Item item) =>
+            item.Realmforged && Inventory[1] == item && Realm(1) is { } r ? RealmLines.AbilityPercent(r.Temper) : 100;
+
         // the forms that pay for their power with their ability's own shots
         private static int FormShotPercent(string power) => power switch
         {
@@ -160,13 +164,16 @@ namespace WorldServer.core.objects
             slot == 1 && item.Realmforged && Inventory[1] == item && Realm(1) is { } r ? RealmLines.MpCost(item.MpCost, r.Temper) : item.MpCost;
 
         // The ability's effects as this one does them: tempered, and as its form changes them.
-        private IEnumerable<ActivateEffect> RealmEffects(Item item, int slot)
+        private IEnumerable<ActivateEffect> RealmEffects(Item item, int slot) =>
+            slot != 1 || !item.Realmforged || Realm(1) is not { } r
+                ? item.ActivateEffects
+                : RealmEffectsOf(item, r.Line.Forms[r.Form], r.Temper);
+
+        /// <summary>A Realmforged ability's effects in this form (its power) at this temper rank.</summary>
+        public static List<ActivateEffect> RealmEffectsOf(Item item, string power, int temper)
         {
-            if (slot != 1 || !item.Realmforged || Realm(1) is not { } r)
-                return item.ActivateEffects;
-            var power = r.Line.Forms[r.Form];
-            var awake = RealmLines.Awakened(r.Temper);
-            var pct = RealmLines.AbilityPercent(r.Temper);
+            var awake = RealmLines.Awakened(temper);
+            var pct = RealmLines.AbilityPercent(temper);
             var effects = new List<ActivateEffect>();
             foreach (var e in item.ActivateEffects)
             {

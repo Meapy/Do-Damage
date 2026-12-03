@@ -195,9 +195,12 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
 - **Abilities:** `--hold space:<ms>` doesn't always send it (3 of 7 runs with the same flags; never
   for a Mechanic's blueprint in the vault): check the log for `sent:` naming `UseItem`, and MP in
   the shot, before reading anything into it; one run that sends it is enough. Even a sent
-  `UseItem` may do nothing: a Realmforged turret equipped by a scripted double-click in the same
-  run sent one, MP stayed full and no refusal came. Test an ability's logic with a server unit
-  test rather than spending runs on it, and look at a power's effect with `--effect 2xx`.
+  `UseItem` may do nothing: the server keeps a halo's, ward's, wings' or turret's cooldown across
+  an item swap (`_abilityReadyAt`) and refuses inside it without a word, so an ability equipped
+  by a scripted double-click and cast in the same run can leave MP full. Test an ability's logic
+  with a server unit test rather than spending runs on it (`RealmLinesTests` casts every
+  Realmforged form), and look at a power's effect with `--effect 2xx`. On the copied data
+  Tester's character 2 already carries a Realmforged blueprint (Overclock, rank I).
 - **The Divine Forge's window** opens anywhere with `--npc Forge` (`Forge:realmforge` at that
   tab), but the server only forges for someone standing at it: add `--say "/forge"`. Tester has
   no fame and an empty forge storage on the copied data: set `fame`, and `forgeShards` (24

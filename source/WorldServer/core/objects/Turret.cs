@@ -332,7 +332,7 @@ namespace WorldServer.core.objects
         // its hits: harder for Damaging and attack boosts, as a player's
         private float DamageMult()
         {
-            var mult = 1 + Math.Max(0, Boosted(StatDataType.Attack)) / 100f;
+            var mult = (1 + Math.Max(0, Boosted(StatDataType.Attack)) / 100f) * AllyDamagePercent / 100f;
             if (HasConditionEffect(ConditionEffectIndex.Damaging))
                 mult *= DAMAGING;
             if (HasConditionEffect(ConditionEffectIndex.Weak))

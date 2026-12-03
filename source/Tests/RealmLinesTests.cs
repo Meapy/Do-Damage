@@ -7,6 +7,7 @@ using System.Runtime.CompilerServices;
 using Shared.database.character.inventory;
 using Shared.resources;
 using WorldServer.core;
+using WorldServer.core.objects;
 using WorldServer.logic;
 using WorldServer.logic.loot;
 using Xunit;
@@ -177,6 +178,59 @@ namespace Tests
             Assert.Equal((1, 4, "Tester"), (back.FormIndex, back.TemperRank, back.Forger));
             Assert.Equal(7, back.ChronicleOf(RealmLines.ChronicleRealms));
             Assert.Equal(RealmLines.MaxTemper, new ItemData { Temper = 12 }.TemperRank);
+        }
+
+        // every Realmforged ability, in both forms at every rank, does what its ability does: what it
+        // summons or builds is in the game, tempering never takes anything away, and the forms that
+        // change its numbers change them as written
+        [Fact]
+        public void EveryFormCastsSomethingThatExists()
+        {
+            var data = Data.Value;
+            foreach (var line in RealmLines.All.Where(l => !l.Weapon))
+            {
+                var item = data.Items[data.IdToObjectType[line.Forged]];
+                for (var form = 0; form < 2; form++)
+                {
+                    var power = line.Forms[form];
+                    var bare = Player.RealmEffectsOf(item, power, 0);
+                    Assert.NotEmpty(bare);
+                    for (var rank = 0; rank <= RealmLines.MaxTemper; rank++)
+                    {
+                        var effects = Player.RealmEffectsOf(item, power, rank);
+                        Assert.Equal(bare.Count, effects.Count);
+                        for (var i = 0; i < effects.Count; i++)
+                        {
+                            var e = effects[i];
+                            Assert.True(e.TotalDamage >= bare[i].TotalDamage && e.ImpactDamage >= bare[i].ImpactDamage
+                                && e.PulseHeal >= bare[i].PulseHeal, $"{line.Forged} {power} rank {rank}");
+                            if (e.Effect == ActivateEffects.Summon)
+                                Assert.True(data.IdToObjectType.ContainsKey(e.ObjectId + " Summon"), $"{power}: no {e.ObjectId} Summon");
+                            if (e.Effect == ActivateEffects.BuildTower)
+                                Assert.True(data.IdToObjectType.ContainsKey(e.ObjectId), $"{power}: no {e.ObjectId}");
+                        }
+                    }
+                    if (power == "CrystalWall")
+                        Assert.DoesNotContain(bare, e => e.Effect == ActivateEffects.StatBoostAura);
+                    if (power == "Overclock")
+                    {
+                        var turret = Player.RealmEffectsOf(item, power, 0).Single(e => e.Effect == ActivateEffects.BuildTower);
+                        Assert.Equal((10000, 1000, 1400), (turret.DurationMS, turret.TurretHp, turret.TotalDamage));
+                    }
+                }
+            }
+        }
+
+        // a tempered ability's summons and turrets hit as much harder as its own shots do
+        [Fact]
+        public void SummonsHitAsTheirAbilityIsTempered()
+        {
+            var ally = (WorldServer.core.objects.Entity)RuntimeHelpers.GetUninitializedObject(typeof(WorldServer.core.objects.Entity));
+            ally.AllyDamagePercent = 100;
+            Assert.Equal(500, ally.AllyDamage(500));
+            ally.AllyDamagePercent = RealmLines.AbilityPercent(RealmLines.MaxTemper);
+            Assert.Equal(500 * RealmLines.AbilityPercent(RealmLines.MaxTemper) / 100, ally.AllyDamage(500));
+            Assert.True(ally.AllyDamage(500) > 500);
         }
     }
 }

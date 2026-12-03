@@ -62,7 +62,9 @@ namespace WorldServer.core.objects
         {
             if (!IsMechanicTurret(eff))
             {
-                SpawnAlly(eff.ObjectId, new Position(X, Y), eff.DurationMS > 0 ? eff.DurationMS : 10000);
+                var ally = SpawnAlly(eff.ObjectId, new Position(X, Y), eff.DurationMS > 0 ? eff.DurationMS : 10000);
+                if (ally != null)
+                    ally.AllyDamagePercent = RealmAllyPercent(item);
                 return;
             }
             if (eff.ObjectId == null || !GameServer.Resources.GameData.IdToObjectType.TryGetValue(eff.ObjectId, out var type))
@@ -86,6 +88,7 @@ namespace WorldServer.core.objects
             }
 
             var turret = new Turret(this, type, eff, color);
+            turret.AllyDamagePercent = RealmAllyPercent(item);
             if (bastion)
                 turret.SetSlam(new Turret.Slam(BastionSlamRadius, BastionSlamDamage, BastionSlamMs, BastionBrokenMs,
                     BastionLook, BastionIron));
