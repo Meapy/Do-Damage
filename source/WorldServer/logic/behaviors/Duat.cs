@@ -261,6 +261,11 @@ namespace WorldServer.logic.behaviors
         private const int WalkBackMs = 60000;
         private const int FailuresToCancel = 4;
         private static readonly int[] Warnings = { 60000, 30000, 10000 };
+        // Gathering: a boss phase (or the Unbound) begins as the first player reaches the dais, a
+        // keeper's trial as the first reaches its arena; he (or it) fights at once but can't be
+        // hurt, and the trial's clock doesn't run, until everyone in the Duat is there. Anyone
+        // still on the way after this long is brought there, and it begins.
+        private const int GatherMs = 10000;
 
         private class Run
         {
@@ -272,7 +277,9 @@ namespace WorldServer.logic.behaviors
             public string SealedFor = "";
             // a platform has come, and what's to arrive on it is on its way (its mark shown)
             public bool Arriving;
-            // the current keeper's trial
+            // everyone coming to the fight (Gather); the current keeper's trial
+            public bool Gathering;
+            public int GatheredMs;
             public bool Started;
             public bool Judged;
             public int TrialMs;
@@ -339,8 +346,10 @@ namespace WorldServer.logic.behaviors
                     break;
 
                 case Phase.Boss:
-                    // down to the round's mark: he calls a keeper
-                    if (k != null && st == "Rest" && run.Ms > 500)
+                    // everyone to the dais first; then down to the round's mark: he calls a keeper
+                    if (k != null && run.Gathering && Gather(world, time, run, k, DuatLayout.Dais))
+                        duat.Open.Clear();
+                    else if (k != null && !run.Gathering && st == "Rest" && run.Ms > 500)
                         Keeper(world, run, duat, k);
                     break;
 
@@ -374,15 +383,16 @@ namespace WorldServer.logic.behaviors
                             Boss(world, time, run, duat, k);
                         else
                         {
-                            Home(world, time, run);
-                            duat.Open.Clear();
                             DuatUtil.Switch(k, "Unbound");
                             Go(run, Phase.Finale);
+                            run.Gathering = true;
                         }
                     }
                     break;
 
                 case Phase.Finale:
+                    if (k != null && run.Gathering && Gather(world, time, run, k, DuatLayout.Dais))
+                        duat.Open.Clear();
                     if (k == null || st == "Gone")
                     {
                         var c = (X: DuatLayout.CentreX, Y: DuatLayout.CentreY - 6);
@@ -393,16 +403,50 @@ namespace WorldServer.logic.behaviors
             }
         }
 
-        // a boss phase: everyone home to the dais, every way sealed, and his next pattern until he's
-        // down to the round's mark
+        // a boss phase: his next pattern until he's down to the round's mark, once everyone has
+        // gathered on the dais (the ways stay open until then, so nobody on one is turned back)
         private static void Boss(World world, TickTime time, Run run, DuatRun duat, Enemy k)
         {
             duat.Map?.EndSwirl(k);
-            Home(world, time, run);
-            duat.Open.Clear();
             duat.Until = 1 - (duat.Round + 1) * BossShare;
             DuatUtil.Switch(k, duat.Patterns[duat.Round]);
             Go(run, Phase.Boss);
+            run.Gathering = true;
+        }
+
+        // Everyone coming to the fight on `platform`: meanwhile `foe` fights but can't be hurt.
+        // True once they're all there, or once GatherMs has passed and the rest have been brought
+        // (and then `foe` can be hurt again).
+        private static bool Gather(World world, TickTime time, Run run, Enemy foe, string platform)
+        {
+            run.GatheredMs += time.ElapsedMsDelta;
+            var away = DuatUtil.Living(world).Where(p => !run.Held.ContainsKey(p.Id) && !DuatLayout.OnPlatform(p, platform, 1)).ToList();
+            if (away.Count > 0 && run.GatheredMs < GatherMs)
+            {
+                foe.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, 400));
+                return false;
+            }
+            if (away.Count > 0)
+            {
+                if (platform == DuatLayout.Dais)
+                    Home(world, time, run);
+                else
+                {
+                    var (x, y, z) = Gathering(platform);
+                    var i = 0;
+                    foreach (var p in away)
+                    {
+                        var a = i++ * 0.9;
+                        p.TeleportPosition(time, x + (float)Math.Cos(a) * 1.5f, y + (float)Math.Sin(a) * 1.5f, true, z);
+                    }
+                }
+                foreach (var p in away)
+                    p.SendInfo("You were brought to the fight.");
+            }
+            foe.RemoveCondition(ConditionEffectIndex.Invulnerable);
+            run.Gathering = false;
+            run.GatheredMs = 0;
+            return true;
         }
 
         // he calls the round's keeper, and its way opens
@@ -420,6 +464,7 @@ namespace WorldServer.logic.behaviors
         }
 
         // A keeper's trial. It waits, out of reach, until the first player reaches its platform;
+        // then it fights (its "Gather" state, out of reach) until everyone is there (Gather), and
         // then its trial starts (its "Trial" state) and the clock runs. Passed when it falls (its
         // objective met, or the Hour Keeper killed); failed when the clock runs out or its trial
         // is lost (DuatRun.Failed), and then it leaves.
@@ -427,7 +472,12 @@ namespace WorldServer.logic.behaviors
         {
             var (platform, keeper) = duat.Keepers[duat.Round];
             var foe = DuatUtil.Find(world, keeper);
-            if (!run.Started && foe != null && DuatUtil.Living(world).Any(p => DuatLayout.OnPlatform(p, platform)))
+            if (!run.Started && !run.Gathering && foe != null && DuatUtil.Living(world).Any(p => DuatLayout.OnPlatform(p, platform)))
+            {
+                run.Gathering = true;
+                DuatUtil.Switch(foe, "Gather");
+            }
+            if (!run.Started && run.Gathering && foe != null && Gather(world, time, run, foe, platform))
             {
                 run.Started = true;
                 run.TrialMs = 0;
@@ -539,6 +589,8 @@ namespace WorldServer.logic.behaviors
             run.TrialMs = 0;
             run.Warned = 0;
             run.Arriving = false;
+            run.Gathering = false;
+            run.GatheredMs = 0;
         }
 
         // something about to arrive at `at` (he on the dais, a keeper in its arena): a mark closing
@@ -586,10 +638,10 @@ namespace WorldServer.logic.behaviors
         // where it may be), or after CrawlHoldMs whatever it says (older clients say nothing),
         // they're let go, invincible for 3 s: before the fight, where they stand, to walk the way
         // in; once it has begun, sent on to wherever the others are.
-        private const int CrawlHoldMs = 37500;
+        private const int CrawlHoldMs = 33500;
         private const int CrawlStartMs = 1500;
         // how long it plays (crawl.rs CRAWL_MS), less a little for the client's clock
-        private const int CrawlPlayMs = 33000;
+        private const int CrawlPlayMs = 29000;
         private const short CrawlEffect = 42;
 
         private static void Crawl(World world, TickTime time, Run run, DuatRun duat, Enemy k)
@@ -645,6 +697,16 @@ namespace WorldServer.logic.behaviors
             }
         }
 
+        // where those still on their way to a keeper's arena are brought: on it, by its bridge's head
+        private static (float X, float Y, float Z) Gathering(string platform)
+        {
+            var keeper = DuatLayout.Platform(platform);
+            var from = DuatLayout.Platform(DuatLayout.Keepers.First(kp => kp.Platform == platform).From);
+            var (dx, dy) = (from.X - keeper.X, from.Y - keeper.Y);
+            var d = MathF.Max(0.01f, MathF.Sqrt(dx * dx + dy * dy));
+            return (keeper.X + dx / d * (keeper.R - 4), keeper.Y + dy / d * (keeper.R - 4), DuatLayout.Height(keeper.Floor));
+        }
+
         // Where someone coming out of the crawl joins the others: before the fight, nowhere (they
         // walk the way in from the Antechamber); at a keeper's trial, on its platform by the
         // bridge's head, once it's there; otherwise on the dais.
@@ -653,13 +715,7 @@ namespace WorldServer.logic.behaviors
             if (run.Phase is Phase.Spawn or Phase.Waiting)
                 return null;
             if (run.Phase is Phase.KeeperGo or Phase.KeeperFight && duat.Platform != null && duat.Map?.Shown(duat.Platform) != false)
-            {
-                var keeper = DuatLayout.Platform(duat.Platform);
-                var from = DuatLayout.Platform(DuatLayout.Keepers.First(kp => kp.Platform == duat.Platform).From);
-                var (dx, dy) = (from.X - keeper.X, from.Y - keeper.Y);
-                var d = MathF.Max(0.01f, MathF.Sqrt(dx * dx + dy * dy));
-                return (keeper.X + dx / d * (keeper.R - 4), keeper.Y + dy / d * (keeper.R - 4), DuatLayout.Height(keeper.Floor));
-            }
+                return Gathering(duat.Platform);
             return (DuatLayout.CentreX, DuatLayout.CentreY + 3, DuatLayout.Height(2));
         }
 

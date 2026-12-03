@@ -1,3 +1,4 @@
+using System.Linq;
 using Shared.resources;
 using WorldServer.logic.behaviors;
 using WorldServer.logic.transitions;
@@ -204,6 +205,7 @@ namespace WorldServer.logic
             .Init("The Warden of the Seal", Keeper(
                 new BossStats(160000, 70, 1.0, 0.35),
                 "THE SEAL... HOLDS... NO LONGER.",
+                new IStateChildren[] { new Shoot(0, 6, 60, projectileIndex: 2, fixedAngle: 0, rotateAngle: 11, coolDown: 900) },
                 new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
                 new ChainTrial()
             ))
@@ -211,6 +213,11 @@ namespace WorldServer.logic
             .Init("The Weigher of Stars", Keeper(
                 new BossStats(170000, 70, 1.0, 0.35),
                 "Unweighed. Then you are found wanting.",
+                new IStateChildren[]
+                {
+                    new Shoot(0, 8, 45, projectileIndex: 0, fixedAngle: 0, rotateAngle: 13, coolDown: 1000),
+                    new Shoot(14, 1, projectileIndex: 2, coolDown: 1600),
+                },
                 new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
                 new WeighingTrial()
             ))
@@ -219,6 +226,7 @@ namespace WorldServer.logic
             .Init("The Mirror of the Ka", Keeper(
                 new BossStats(170000, 70, 1.0, 0.35),
                 "You never knew yourself at all.",
+                new IStateChildren[] { new Shoot(0, 10, 36, projectileIndex: 0, fixedAngle: 0, rotateAngle: 9, coolDown: 1000) },
                 new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
                 new MirrorTrial()
             ))
@@ -227,12 +235,22 @@ namespace WorldServer.logic
             .Init("The Hour Keeper", Keeper(
                 new BossStats(110000, 50, 1.0, 0.35),
                 "Your hours are spent.",
+                new IStateChildren[]
+                {
+                    new Shoot(0, 12, 30, projectileIndex: 1, fixedAngle: 0, rotateAngle: 7, coolDown: 900),
+                    new Shoot(14, 1, projectileIndex: 0, coolDown: 1200),
+                },
                 new HourTrial()
             ))
             // the Starwright (the Forge of Stars): its marks held until they're forged into burning ash
             .Init("The Starwright", Keeper(
                 new BossStats(170000, 80, 1.0, 0.35),
                 "Not one of you could hold a mark. Useless.",
+                new IStateChildren[]
+                {
+                    new Shoot(0, 8, 45, projectileIndex: 0, fixedAngle: 0, rotateAngle: 13, coolDown: 1000),
+                    new Shoot(14, 1, projectileIndex: 1, coolDown: 1400),
+                },
                 new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
                 new ForgeTrial()
             ))
@@ -244,16 +262,18 @@ namespace WorldServer.logic
                 )
             );
 
-        // A keeper's states: out of reach until the first player reaches its platform; then its
-        // trial (DuatConductor switches it to "Trial"); "Fall" when its trial is passed, "Leave"
-        // when it's lost (saying `lostLine`), then gone (DuatConductor counts a keeper that falls
-        // as passed).
-        private static State Keeper(IStateChildren stats, string lostLine, params IStateChildren[] trial) =>
+        // A keeper's states: out of reach until the first player reaches its platform; then it
+        // fights, still out of reach, while the others come (`gather`: "Gather"); then its trial
+        // (DuatConductor switches it to "Trial"); "Fall" when its trial is passed, "Leave" when
+        // it's lost (saying `lostLine`), then gone (DuatConductor counts a keeper that falls as
+        // passed).
+        private static State Keeper(IStateChildren stats, string lostLine, IStateChildren[] gather, params IStateChildren[] trial) =>
             new State(
                 stats,
                 new State("Waiting",
                     new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable)
                 ),
+                new State("Gather", gather.Prepend<IStateChildren>(new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable)).ToArray()),
                 new State("Trial", trial),
                 new State("Fall",
                     new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),

@@ -12,8 +12,11 @@ use bsk_render::Renderer;
 
 /// `ShowEffect` type that starts it.
 pub const EFFECT: u8 = 42;
-/// How long it lasts, ms (the server lets us go a little after, in case we never say).
-pub const CRAWL_MS: i32 = 34_000;
+/// How long it lasts, ms (the server lets us go a little after, in case we never say): it ends
+/// as its last lines go into the distance, before they've quite gone past the top.
+pub const CRAWL_MS: i32 = 30_000;
+/// How long the whole crawl would take to scroll right past the top, ms: its pace.
+const SCROLL_MS: i32 = 32_500;
 /// What we send when it's over.
 pub const DONE: &str = "/skipcrawl";
 
@@ -102,7 +105,7 @@ pub fn draw(ui: &mut Ui, t: i32, (w, h): (f32, f32), now: i32, skippable: bool) 
     while rise(travel - total) < h * 1.05 {
         travel += h * 0.25;
     }
-    let scroll = travel * (t as f32 / (CRAWL_MS - 1_500) as f32).min(1.0);
+    let scroll = travel * (t as f32 / SCROLL_MS as f32).min(1.0);
     let fade = (t as f32 / 600.0).min(1.0) * ((CRAWL_MS - t) as f32 / 900.0).clamp(0.0, 1.0);
 
     let mut y = 0.0;

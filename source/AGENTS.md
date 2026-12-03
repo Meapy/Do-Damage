@@ -43,7 +43,7 @@ dotnet test source\Tests                                                        
   <part of a keeper's name>` picks the next keeper, `skip` ends Kheperu's boss phase, `keeper` and
   `dais` move you (building what's on the way at once; `show` builds the whole map), `pass` and
   `fail` end the keeper's trial. The opening crawl can't be skipped the first time in, so a
-  scripted run waits about 36 s after arriving (pad `--say` with `/duat` lines, 3 s each) before
+  scripted run waits about 32 s after arriving (pad `--say` with `/duat` lines, 3 s each) before
   it can do anything. The map builds only as someone walks it: `--walk-to` starts once every
   `--say` line has gone, so say first (`/duat dais`, `/duat skip`), then walk (the way in runs
   north up x 70 from the Antechamber, 70,142).
