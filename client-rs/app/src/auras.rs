@@ -68,6 +68,14 @@
 //!   drifting up off them.
 //! - The Pactbinder: a summoning circle of runes turning slowly under him, two bound wisps
 //!   circling him on their chains, the sigil on his chest pulsing.
+//!
+//! The Bard's skins from the Armoire (`<SkinLook>`, tools/draw_bard.py), each a quiet thing:
+//! - The Rose Minstrel: a rosy glow under them, a petal now and then drifting down.
+//! - The Harlequin: a scrap of red or white confetti now and then tumbling down round them.
+//! - The Skald: a hearth's warm light under them, sparks rising as off a fire in the hall.
+//! - The Phantom Virtuoso: a pale mist under it, two candle flames floating at its shoulders.
+//! - The Grand Maestro: the staff's five lines in gold on the ground, a note riding them round,
+//!   and the tip of his lyre-bow glinting as he keeps time.
 
 use bsk_render::{Renderer, Tint};
 use std::collections::{HashMap, VecDeque};
@@ -116,6 +124,11 @@ pub enum SkinLook {
     Sovereign,
     Ashen,
     Pactbinder,
+    Minstrel,
+    Harlequin,
+    Skald,
+    Phantom,
+    Maestro,
 }
 
 impl SkinLook {
@@ -152,6 +165,11 @@ impl SkinLook {
             "sovereign" => SkinLook::Sovereign,
             "ashen" => SkinLook::Ashen,
             "pactbinder" => SkinLook::Pactbinder,
+            "minstrel" => SkinLook::Minstrel,
+            "harlequin" => SkinLook::Harlequin,
+            "skald" => SkinLook::Skald,
+            "phantom" => SkinLook::Phantom,
+            "maestro" => SkinLook::Maestro,
             _ => return None,
         })
     }
@@ -181,6 +199,10 @@ impl SkinLook {
                 | SkinLook::Valkyrie
                 | SkinLook::Seraph
                 | SkinLook::Ashen
+                | SkinLook::Minstrel
+                | SkinLook::Harlequin
+                | SkinLook::Skald
+                | SkinLook::Phantom
         )
     }
 }
@@ -681,7 +703,38 @@ pub fn ground(r: &mut Renderer, w: &Wearer, trails: &Trails, to_screen: &dyn Fn(
                 p.line(at(0.12), at(0.6), 0.016 * t, 0xA060F0, 0.2);
             }
         }
-        SkinLook::Warden | SkinLook::Hermit => {}
+        SkinLook::Minstrel => {
+            p.glow(x, y, 0.46 * t, 0.19 * t, 0xE86A8A, 0.1 + 0.03 * (ms * 0.0017).sin());
+        }
+        SkinLook::Skald => {
+            // a hearth's light, flickering
+            let flick = 0.8 + 0.2 * (ms * 0.013).sin() * (ms * 0.007).cos();
+            p.glow(x, y, 0.48 * t, 0.2 * t, 0xE08A3C, 0.12 * flick);
+        }
+        SkinLook::Phantom => {
+            // a pale mist low round it, drifting
+            for i in 0..3u32 {
+                let (ph, c) = cycle(now, i, 3400);
+                let a = h(i, c) * TAU + ph;
+                let d = (0.12 + 0.2 * h(i + 4, c)) * t;
+                p.glow(x + d * a.cos(), y + 0.45 * d * a.sin(), (0.16 + 0.1 * ph) * t, (0.07 + 0.04 * ph) * t, 0xB8B0D8, 0.12 * (ph * PI).sin());
+            }
+        }
+        SkinLook::Maestro => {
+            // the staff in gold on the ground, its five lines, one note riding them round
+            let (rx, ry) = (0.6 * t, 0.26 * t);
+            p.glow(x, y, rx, ry, 0x1C2450, 0.16);
+            for k in 0..5 {
+                let at = 0.78 + 0.055 * k as f32;
+                p.band(x, y, rx, ry, at, at + 0.022, 0.0, TAU, 0xF0C860, if k == 2 { 0.3 } else { 0.18 });
+            }
+            let a = ms * 0.0008;
+            let k = 0.79 + 0.055 * (2.0 + 2.0 * (ms * 0.0021).sin()).round();
+            let (nx, ny) = (x + k * rx * a.cos(), y + k * ry * a.sin());
+            p.dot(nx, ny, 0.04 * t, 0xFFE8A0, 0.75);
+            p.line([nx + 0.035 * t, ny], [nx + 0.035 * t, ny - 0.14 * t], 0.016 * t, 0xFFE8A0, 0.75);
+        }
+        SkinLook::Warden | SkinLook::Hermit | SkinLook::Harlequin => {}
     }
 }
 
@@ -1226,6 +1279,53 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
                 }
             }
         }
+        SkinLook::Minstrel => {
+            // a rose petal now and then drifting down, rocking as it falls
+            for i in 0..2u32 {
+                let (ph, c) = cycle(now, i * 3 + 2, 3200);
+                let sway = (ph * 6.0 + i as f32).sin();
+                let fx = x + (h(i, c) - 0.5) * 0.9 * t + 0.1 * t * sway;
+                let fy = y - (1.1 - 1.05 * ph) * t;
+                p.diamond(fx, fy, 0.045 * t, 0.03 * t, 0.6 * sway, 0xC83C64, 0xF08CA8, 0.8 * (ph * PI).sin());
+            }
+        }
+        SkinLook::Harlequin => {
+            // confetti, red and white, tumbling down round them
+            for i in 0..4u32 {
+                let (ph, c) = cycle(now, i, 2600);
+                let fx = x + (h(i, c) - 0.5) * 1.0 * t + 0.05 * t * (ph * 9.0 + i as f32).sin();
+                let fy = y - (1.15 - 1.1 * ph) * t;
+                let spin = ph * 14.0 + i as f32;
+                let (col, edge) = if i % 2 == 0 { (0xD02838, 0xFF6070) } else { (0xF4F0F0, 0xFFFFFF) };
+                p.diamond(fx, fy, 0.035 * t * spin.cos().abs().max(0.25), 0.035 * t, 0.0, col, edge, 0.85 * (ph * PI).sin());
+            }
+        }
+        SkinLook::Skald => {
+            // sparks rising as off the fire in the hall
+            for i in 0..4u32 {
+                let (ph, c) = cycle(now, i, 1900);
+                let sx = x + (h(i, c) - 0.5) * 0.7 * t + 0.08 * t * (ph * 5.0 + i as f32).sin() * ph;
+                let sy = y - (0.1 + 1.1 * ph) * t;
+                p.dot(sx, sy, (0.03 - 0.015 * ph) * t, ramp(&FIRE, ph), 0.85 * (1.0 - ph * ph));
+            }
+        }
+        SkinLook::Phantom => {
+            // two candle flames floating at its shoulders, bobbing out of step, flickering
+            for (i, side) in [-1.0f32, 1.0].into_iter().enumerate() {
+                let bob = 0.04 * t * (ms * 0.0022 + i as f32 * 2.3).sin();
+                let (cx, cy) = (x + side * 0.42 * t, y - 0.75 * t + bob);
+                let flick = 0.8 + 0.2 * (ms * 0.017 + i as f32 * 3.0).sin();
+                p.glow(cx, cy, 0.1 * t, 0.1 * t, 0xA890FF, 0.22 * flick);
+                p.tri([[cx - 0.025 * t, cy], [cx + 0.025 * t, cy], [cx + 0.008 * t * (ms * 0.01).sin(), cy - 0.09 * t * flick]], 0xC8B8FF, 0.85);
+                p.dot(cx, cy - 0.01 * t, 0.018 * t, 0xFFFFFF, 0.9);
+            }
+        }
+        SkinLook::Maestro => {
+            // the tip of his lyre-bow glinting on the beat he keeps
+            let k = (ms / 750.0).fract();
+            let tw = (1.0 - k).powi(3);
+            p.twinkle(x + 0.36 * t, y - 0.95 * t, 0.07 * t * (0.4 + tw), 0xFFE8A0, 0.3 + 0.6 * tw);
+        }
     }
 }
 
@@ -1253,6 +1353,12 @@ mod tests {
         assert_eq!(SkinLook::named("ashen"), Some(SkinLook::Ashen));
         assert_eq!(SkinLook::named("pactbinder"), Some(SkinLook::Pactbinder));
         assert!(SkinLook::Pactbinder.sixteen() && !SkinLook::Ashen.sixteen());
+        for (name, look) in [("minstrel", SkinLook::Minstrel), ("harlequin", SkinLook::Harlequin), ("skald", SkinLook::Skald), ("phantom", SkinLook::Phantom)] {
+            assert_eq!(SkinLook::named(name), Some(look));
+            assert!(!look.sixteen(), "{name}");
+        }
+        assert_eq!(SkinLook::named("maestro"), Some(SkinLook::Maestro));
+        assert!(SkinLook::Maestro.sixteen());
         let mut t = Trails::default();
         t.walk(1, 10.0, 10.0, 0);
         t.walk(1, 10.1, 10.0, 50);

@@ -168,6 +168,10 @@
         // 0 when open (Player.Judgement.cs), sent to everyone: the Rust client draws them
         // (particles/judgement.rs) and takes the share off the hits it shows (game.rs)
         Wings = 232,
+        // a Bard's song while it plays: 1 + the Crescendo (0 to 4) + 8 x the lute's tier, 0 when
+        // silent (Player.Ballad.cs), sent to everyone: the Rust client draws the song round them and
+        // the beat for its own (particles/ballad.rs), and plays notes for the Bard's ability then
+        Song = 233,
         None = 255
     }
 }

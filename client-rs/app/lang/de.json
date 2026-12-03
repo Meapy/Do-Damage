@@ -1869,5 +1869,19 @@
 "Every shot your wings catch flies back at whoever fired it, {p}% of its damage": "Jeder Schuss, den deine Flügel fangen, fliegt mit {p} % seines Schadens zu dem zurück, der ihn abgefeuert hat",
 "{n} lances, {damage} damage each, up to {range}": "{n} Lanzen, je {damage} Schaden, bis zu {range}",
 "Wings of Judgement": "Flügel des Gerichts",
-"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Hüllt dich in deine Flügel, die jeden Schuss fangen, der sie trifft, und ihn beim Öffnen zurückwerfen"
+"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Hüllt dich in deine Flügel, die jeden Schuss fangen, der sie trifft, und ihn beim Öffnen zurückwerfen",
+"Ballad": "Ballade",
+"Song": "Lied",
+"Notes": "Noten",
+"Crescendo": "Crescendo",
+"Finale": "Finale",
+"Perfect!": "Perfekt!",
+"Good": "Gut",
+"Miss": "Daneben",
+"Finale!": "Finale!",
+"{n} beats: allies within {party} Inspired, their shots flying {p}% further; a pulse of {damage} damage within {range} on each": "{n} Schläge: Verbündete im Umkreis von {party} inspiriert, ihre Schüsse fliegen {p}% weiter; bei jedem ein Puls von {damage} Schaden im Umkreis von {range}",
+"Use it again on the beat ({mp} MP): {damage} damage where you aim, up to {range}": "Im Takt erneut einsetzen ({mp} MP): {damage} Schaden, wohin du zielst, bis zu {range}",
+"Each note in time a step, up to {max}: allies' shots fly {p}% further a step, and +{n} Attack and Dexterity; a miss loses one": "Jede Note im Takt eine Stufe, bis zu {max}: Schüsse der Verbündeten fliegen je Stufe {p}% weiter, und +{n} Angriff und Geschick; ein Fehlschlag kostet eine",
+"In time at the top: {n} damage within {range}; allies healed {heal}, Berserk and at full reach for {time}": "Im Takt auf der Spitze: {n} Schaden im Umkreis von {range}; Verbündete um {heal} geheilt, Berserker und {time} lang mit voller Reichweite",
+"Strikes up a song that sends your allies' shots further: play it again on the beat to build a Crescendo and end in a Finale": "Stimmt ein Lied an, das die Schüsse deiner Verbündeten weiter trägt: spiel im Takt erneut, um ein Crescendo aufzubauen und in einem Finale zu enden"
 }

@@ -1869,5 +1869,19 @@
 "Every shot your wings catch flies back at whoever fired it, {p}% of its damage": "Cada tiro que as asas apanham volta para quem o disparou, com {p}% do seu dano",
 "{n} lances, {damage} damage each, up to {range}": "{n} lanças, {damage} de dano cada, até {range}",
 "Wings of Judgement": "Asas do Juízo",
-"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Envolve-te nas asas, que apanham cada tiro que as atinge e o devolvem quando se abrem"
+"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Envolve-te nas asas, que apanham cada tiro que as atinge e o devolvem quando se abrem",
+"Ballad": "Balada",
+"Song": "Canção",
+"Notes": "Notas",
+"Crescendo": "Crescendo",
+"Finale": "Final",
+"Perfect!": "Perfeito!",
+"Good": "Bom",
+"Miss": "Erro",
+"Finale!": "Final!",
+"{n} beats: allies within {party} Inspired, their shots flying {p}% further; a pulse of {damage} damage within {range} on each": "{n} batidas: aliados a {party} inspirados, seus tiros voam {p}% mais longe; um pulso de {damage} de dano a {range} em cada",
+"Use it again on the beat ({mp} MP): {damage} damage where you aim, up to {range}": "Use de novo no ritmo ({mp} PM): {damage} de dano onde você mira, até {range}",
+"Each note in time a step, up to {max}: allies' shots fly {p}% further a step, and +{n} Attack and Dexterity; a miss loses one": "Cada nota no ritmo um degrau, até {max}: os tiros aliados voam {p}% mais longe por degrau, e +{n} de Ataque e Destreza; um erro tira um",
+"In time at the top: {n} damage within {range}; allies healed {heal}, Berserk and at full reach for {time}": "No ritmo no topo: {n} de dano a {range}; aliados curados em {heal}, Berserk e com alcance máximo por {time}",
+"Strikes up a song that sends your allies' shots further: play it again on the beat to build a Crescendo and end in a Finale": "Começa uma canção que leva mais longe os tiros dos seus aliados: toque de novo no ritmo para formar um Crescendo e terminar num Final"
 }

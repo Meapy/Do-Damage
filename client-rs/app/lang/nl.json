@@ -1869,5 +1869,19 @@
 "Every shot your wings catch flies back at whoever fired it, {p}% of its damage": "Elk schot dat je vleugels vangen vliegt terug naar wie het afvuurde, met {p}% van de schade",
 "{n} lances, {damage} damage each, up to {range}": "{n} lansen, elk {damage} schade, tot {range}",
 "Wings of Judgement": "Vleugels van het Oordeel",
-"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Hult je in je vleugels, die elk schot vangen dat ze raakt en het terugwerpen als ze opengaan"
+"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Hult je in je vleugels, die elk schot vangen dat ze raakt en het terugwerpen als ze opengaan",
+"Ballad": "Ballade",
+"Song": "Lied",
+"Notes": "Noten",
+"Crescendo": "Crescendo",
+"Finale": "Finale",
+"Perfect!": "Perfect!",
+"Good": "Goed",
+"Miss": "Mis",
+"Finale!": "Finale!",
+"{n} beats: allies within {party} Inspired, their shots flying {p}% further; a pulse of {damage} damage within {range} on each": "{n} tellen: bondgenoten binnen {party} geïnspireerd, hun schoten vliegen {p}% verder; elke tel een golf van {damage} schade binnen {range}",
+"Use it again on the beat ({mp} MP): {damage} damage where you aim, up to {range}": "Gebruik het opnieuw op de tel ({mp} MP): {damage} schade waar je mikt, tot {range}",
+"Each note in time a step, up to {max}: allies' shots fly {p}% further a step, and +{n} Attack and Dexterity; a miss loses one": "Elke noot op de tel een trede, tot {max}: schoten van bondgenoten vliegen {p}% verder per trede, en +{n} Aanval en Behendigheid; een misser kost er een",
+"In time at the top: {n} damage within {range}; allies healed {heal}, Berserk and at full reach for {time}": "Op de tel aan de top: {n} schade binnen {range}; bondgenoten {heal} genezen, Berserk en {time} lang op volle reikwijdte",
+"Strikes up a song that sends your allies' shots further: play it again on the beat to build a Crescendo and end in a Finale": "Zet een lied in dat de schoten van je bondgenoten verder draagt: speel opnieuw op de tel om een Crescendo op te bouwen en te eindigen in een Finale"
 }

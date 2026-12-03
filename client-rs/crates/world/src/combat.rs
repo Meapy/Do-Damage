@@ -395,7 +395,7 @@ impl World {
         let player = self.objects.get(&me)?;
         let desc = data.objects.get(&bolt)?.projectiles.get(&0)?;
         let (px, py) = (player.x, player.y);
-        let speed_mult = if has(player.conditions(), condition::INSPIRED) { 1.25 } else { 1.0 };
+        let speed_mult = inspired_speed(player);
         let bullet_id = self.next_bullet_id;
         self.next_bullet_id += 1;
         let mut damage = self.random.next_int_range(desc.min_damage as u32, desc.max_damage as u32) as i32;
@@ -437,7 +437,7 @@ impl World {
         let Some(item) = data.objects.get(&(item_type as u16)) else { return vec![] };
         let Some(desc) = item.projectiles.get(&bullet_type) else { return vec![] };
         let (px, py, floor) = (player.x, player.y, player.z);
-        let speed_mult = if has(player.conditions(), condition::INSPIRED) { 1.25 } else { 1.0 };
+        let speed_mult = inspired_speed(player);
         let num = imprints.map_or(item.num_projectiles(), |i| i.num_projectiles(item.num_projectiles()));
         let arc_gap = item.arc_gap_degrees() * PI / 180.0;
         let mut a = angle - arc_gap * (num - 1) as f64 / 2.0;
@@ -837,3 +837,18 @@ mod tests {
         assert_eq!(frontline(0), 0);
     }
 }
+
+/// How much faster and further a player's shots fly: Inspired a quarter, more in a Bard's
+/// Resonance (the server's `Player.Ballad.cs`), which the server sends us as `SpeedMult` (142).
+pub fn inspired_speed(player: &crate::GameObj) -> f64 {
+    if !has(player.conditions(), condition::INSPIRED) {
+        return 1.0;
+    }
+    match player.stat_int(SPEED_MULT) {
+        Some(m) if (125..=200).contains(&m) => m as f64 / 100.0,
+        _ => 1.25,
+    }
+}
+
+/// `StatDataType.SpeedMult`: a player's Inspired shot speed, in percent (sent to them alone).
+pub const SPEED_MULT: u8 = 142;

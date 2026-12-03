@@ -223,7 +223,13 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   view (`--npc ScryingGlass`) takes `--mouse-script` clicks only once it's open, about 5 s after
   joining.
 - **What hides the player:** a monster `/spawn`ed in a vault stays across runs on the spot you
-  arrive at (spawn it a step away, or test in the Nexus), and in the Nexus a pet can stand on you.
+  arrive at (spawn it a step away, or test in the Nexus), and a pet can stand on you, in the vault
+  too (Tester's Lil' Oryx, a black horned figure, covered a whole class sprite): step aside first
+  (`--hold a:900` after the leading wait) so it trails beside you.
+- **A class Tester has no character of:** the copied data's two slots are full. On the test copy,
+  `/char/delete` one (`guid`, `password`, `charId`), then
+  `bsk-bot --char new --class <name or 0x type>`; `--credentials` then plays it if it comes first
+  in `/char/list`.
 - **`--effect` repeats** every half second, so two or three overlap in a shot: judge how heavy an
   effect looks from a real cast (`--mouse` on the target, `--hold space:150`).
 - **The Marketplace's tabs:** the copied data has no listings, offers or orders: put some into the

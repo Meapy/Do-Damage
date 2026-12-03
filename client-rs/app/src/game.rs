@@ -184,6 +184,8 @@ pub struct Game {
     merchant_talk: std::collections::HashMap<i32, (i32, usize)>,
     /// When the ability (Space) can be used again (`Player.nextAltAttack_`).
     next_ability: i32,
+    /// When our Bard may play the next note of a song (`use_ability`).
+    next_note: i32,
     /// When we were last invisible: a plane walk (a teleport that makes us invisible) waits until we've been seen
     /// for `VISIBLE_BEFORE_INVISIBLE` ms, as the server does (`Player.UseItem.cs`).
     last_invisible: i32,
@@ -503,6 +505,7 @@ impl Game {
             gold_sale: None,
             merchant_talk: Default::default(),
             next_ability: 0,
+            next_note: 0,
             last_invisible: i32::MIN / 2,
             counts: Default::default(),
             chat: Vec::new(),
@@ -1288,6 +1291,23 @@ impl Game {
                     Some(id) => Some(id) != world.me,
                     None => Some(e.target_object_id) != world.me && player(e.target_object_id),
                 };
+                // our own Bard's notes judged, and the Finale (`particles/ballad.rs`): the words
+                // over us
+                if e.effect_type == 41 && Some(e.target_object_id) == world.me {
+                    let (text, color) = match look {
+                        79 => match (e.object_type >> 4) & 3 {
+                            2 => (crate::i18n::tr("Perfect!"), 0xFFE070),
+                            1 => (crate::i18n::tr("Good"), 0x9AE8FF),
+                            _ => (crate::i18n::tr("Miss"), 0xA0A0A8),
+                        },
+                        80 => (crate::i18n::tr("Finale!"), 0xFFC850),
+                        _ => ("", 0),
+                    };
+                    if !text.is_empty() {
+                        self.floaters.retain(|f| !(f.object_id == e.target_object_id && f.life == 700));
+                        self.floaters.push(crate::view::Floater { object_id: e.target_object_id, text: text.to_owned(), color, at: now, life: 700, others: false });
+                    }
+                }
                 if !others {
                     self.particles.show_effect(e, world, now);
                 } else if self.particles.others > 0.0 {
@@ -1726,6 +1746,27 @@ impl Game {
         let paused = [bsk_world::condition::PAUSED, bsk_world::condition::SILENCED].iter().any(|&c| bsk_world::condition::has(me.conditions(), c));
         let id = me.id;
         let Some(xml) = data.objects.get(&(item as u16)).map(|d| &d.xml) else { return };
+        // a Bard's lute while its song plays: a note (the server's `Player.Ballad.cs`), for
+        // `NOTE_MP` and with no cooldown but a moment's, so every beat can be played
+        let singing = me.stat_int(bsk_proto::stat::SONG).unwrap_or(0) > 0 && xml.children_named("Activate").any(|a| a.text.trim() == "Ballad");
+        if singing {
+            if paused || now < self.next_note {
+                return;
+            }
+            if mp < crate::particles::ballad::NOTE_MP {
+                self.sounds.push(("no_mana".into(), 1.0, false));
+                return;
+            }
+            self.next_note = now + 120;
+            let msg = UseItem {
+                time: now,
+                slot_object: SlotObject { object_id: id, slot_id: 1, object_type: item },
+                item_use_pos: WorldPos { x: x as f32, y: y as f32 },
+                use_type: 1,
+            };
+            self.send(msg.into());
+            return;
+        }
         if now < self.next_ability {
             return;
         }

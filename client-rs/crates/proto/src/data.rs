@@ -704,6 +704,9 @@ pub mod stat {
     /// A Vaelith's folded wings: lances ready + 16 x tier + 256 x the percent off each hit (the
     /// server's `Player.Judgement.cs`; `particles/judgement.rs` draws them).
     pub const WINGS: u8 = 232;
+    /// A Bard's song while it plays: 1 + the Crescendo + 8 x the lute's tier (the server's
+    /// `Player.Ballad.cs`; `particles/ballad.rs` draws it).
+    pub const SONG: u8 = 233;
     pub const fn equipment_cooldown(slot: u8) -> u8 {
         EQUIPMENT_COOLDOWN_BASE + slot
     }

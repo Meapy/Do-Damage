@@ -1869,5 +1869,19 @@
 "Every shot your wings catch flies back at whoever fired it, {p}% of its damage": "Kanatlarının yakaladığı her atış, hasarının %{p} kadarıyla onu atana geri döner",
 "{n} lances, {damage} damage each, up to {range}": "{n} mızrak, her biri {damage} hasar, en fazla {range}",
 "Wings of Judgement": "Yargı Kanatları",
-"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Seni kanatlarına sarar; onlara çarpan her atışı yakalar ve açıldıklarında geri fırlatır"
+"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Seni kanatlarına sarar; onlara çarpan her atışı yakalar ve açıldıklarında geri fırlatır",
+"Ballad": "Balad",
+"Song": "Şarkı",
+"Notes": "Notalar",
+"Crescendo": "Kreşendo",
+"Finale": "Final",
+"Perfect!": "Kusursuz!",
+"Good": "İyi",
+"Miss": "Iska",
+"Finale!": "Final!",
+"{n} beats: allies within {party} Inspired, their shots flying {p}% further; a pulse of {damage} damage within {range} on each": "{n} vuruş: {party} içindeki müttefikler ilham dolu, atışları %{p} daha uzağa gider; her birinde {range} içinde {damage} hasarlık bir dalga",
+"Use it again on the beat ({mp} MP): {damage} damage where you aim, up to {range}": "Ritimde yeniden kullan ({mp} MP): nişan aldığın yere {damage} hasar, {range} uzağa kadar",
+"Each note in time a step, up to {max}: allies' shots fly {p}% further a step, and +{n} Attack and Dexterity; a miss loses one": "Ritimdeki her nota bir basamak, en çok {max}: müttefiklerin atışları basamak başına %{p} daha uzağa gider, ve +{n} Saldırı ve Beceri; bir ıska bir basamak götürür",
+"In time at the top: {n} damage within {range}; allies healed {heal}, Berserk and at full reach for {time}": "Zirvede ritimde: {range} içinde {n} hasar; müttefikler {heal} iyileşir, {time} boyunca Berserk ve tam menzilde",
+"Strikes up a song that sends your allies' shots further: play it again on the beat to build a Crescendo and end in a Finale": "Müttefiklerinin atışlarını daha uzağa taşıyan bir şarkı başlatır: Kreşendo kurup Final ile bitirmek için ritimde yeniden çal"
 }

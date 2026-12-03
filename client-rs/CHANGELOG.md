@@ -30,6 +30,10 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Vaelith
 - **The Wings of Judgement throw your enemies' shots back:** folding your wings now makes you untouchable for a moment (half a second at T0 up to nearly a second at T8), then takes far less from every hit as before, for 2 to 2.4 seconds in all. Everything that hits your wings in that time is caught, and when they open every shot flies back as a lance at whoever fired it, for 100% (T0) up to 180% (T8) of its damage, along with your own lances and the burst. The wings now have a 5-second cooldown, and casting again no longer opens them early.
 
+### Bard
+- **The Bard plays a Ballad:** a lute now strikes up a song with a beat every three quarters of a second. On every beat your allies are Inspired (their shots fly a quarter further, as before) and enemies round you take a pulse of damage; a ring closing in on the staff round your feet shows when the next beat falls. Press the ability again on the beat (10 MP) to play a note: a sound wave where you aim and a step of the Crescendo, up to four, each step sending your allies' shots 5% further still and giving them Attack and Dexterity. A note off the beat loses a step. Play in time at the top for the Finale: a great blast, the party healed and Berserk, their shots at full reach a while longer. Every lute sings, untiered ones too, and Vaelith's Final Aria ends its song in her aria.
+- **The Bard redrawn, with five skins at the Armoire:** a plumed cap, a doublet slashed with gold and a lute on the back; the Rose Minstrel, the Harlequin, the Skald and the Phantom Virtuoso at 200 gold and the 16 by 16 Grand Maestro at 800, each with something quiet of its own round it. Dyes work on all of them, and the lutes have new icons.
+
 ### Summoner
 - **Two Summoner skins at the Armoire:** the **Ashen Acolyte**, free for everyone (ash-grey robes, ember eyes, ash drifting up off it), and the 16 by 16 **Pactbinder** at 800 gold, horned and hooded in violet and gold with chains locked by a glowing sigil, a summoning circle turning under him and two bound wisps circling him. Dyes work on both.
 

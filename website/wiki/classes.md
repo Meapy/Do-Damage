@@ -33,7 +33,7 @@ assist credit on those monsters, so you get a share of their loot without shooti
 Priest; its drawbacks, such as a Curse, stay on the Priest. A tome's speed buff is **Swift**, not
 Speedy: half Speedy's speed boost (+17.5% movement instead of +35%), for the time the tome says.
 
-**Party buffs reach well past your own spot.** A Warrior's helm, a Bard's lute and a
+**Party buffs reach well past your own spot.** A Warrior's helm, a Bard's song and a
 Blademaster's jacket reach 6 tiles at T0 and half a tile further every other tier, up to 8 at T8
 (7 for an untiered one). A Paladin's seal and a Priest's tome reach 5 tiles at T0 up to 7 at T8
 (6.5 untiered), and wisdom from 50 up stretches that further, by half again at 75. Abilities that
@@ -147,6 +147,37 @@ Hollow King, an empty suit of armour with cold light in its visor) and the 16 by
 800, broad in black steel and ermine with the black sun on his chest, each with something quiet of
 its own round it (drifting sand, falling snow, smoke and smouldering eyes, a cold mist, the black
 sun's corona). Dyes work on all of them.
+
+**The Bard's Ballad.** The Bard's lute (the Novice's Lute at T0 up to the Nether Lute at T8)
+strikes up a **song**, 6 beats at T0 up to 11 at T8, one every three quarters of a second. A
+staff of five lines rings the ground round the Bard while it plays. On **every beat** the allies
+within 6 tiles (T0) up to 8 (T8) are **Inspired**, their shots flying **25% further** (and so
+faster), and every enemy within 2.5 to 3.5 tiles takes a pulse of damage (40 at T0 up to 180 at
+T8). Press the ability again **on the beat** to play a **note** for 10 MP: a ring closing in on
+the staff shows when the beat falls, and the note is judged by how close you came: **Perfect**,
+**Good** (a little off, 60% of the damage) or **Miss**. A note in time fires a sound wave where
+you aim (100 damage at T0 up to 440 at T8, up to 8 tiles, through every enemy in its way) and
+raises the **Crescendo** a step, up to four, shown as a scale climbing a little staff over the
+Bard's head. Each step sends the party's shots **5% further** still (up to 45% further at the
+top) and gives them **Harmony**, +1 Attack and Dexterity a step at T0 up to +3 at T6-T8, for
+2.5 seconds after each note. A miss, or a second note on the same beat, loses a step. A note in
+time at the top of the Crescendo plays the **Finale**: a blast round the Bard (300 at T0 up to
+1,050 at T8, within 4 to 5.6 tiles), the party healed (40 up to 200) and **Berserk** (2 up to 4
+seconds), and their shots kept at full reach for at least 3 seconds, a turret's too; then the
+song ends. A song that runs out leaves the party Inspired for 3 seconds more, at the reach it had
+built. Every lute sings, the untiered ones as a T7 does besides what they did before, and
+**Vaelith's Final Aria** ends its song in her aria (four verses, see [The Crucible](crucible.html)).
+So the Bard keeps time for the whole party: keep the beat and everyone's shots carry further and
+hit harder, and the Finale is yours to time for the moment it matters.
+The Bard is redrawn, a plumed cap with a long gold feather over chestnut hair, a doublet of blue
+slashed with gold, a lute slung on the back and a bow of yew. The Armoire sells four skins at 200
+gold, each its own figure (the Rose Minstrel, in rose with a white plume; the Harlequin, in a
+red-and-black jester's hood and a white mask; the Skald, a horned helm and a braided red beard
+over a fur cloak; the Phantom Virtuoso, a wide black hat and a white half-mask) and the 16 by 16
+Grand Maestro at 800, a silver-haired conductor in a starry midnight tailcoat with a golden
+lyre-bow, each with something quiet of its own round it (rose petals, confetti, sparks off the
+hearth, two candle flames, a staff of gold under the Maestro with a note riding it). Dyes work
+on all of them.
 
 **The Vaelith's Wings of Judgement.** The Vaelith fights with a sword and her **wings** (the
 Fledgling Wings at T0 up to the Wings of the Apex at T8; the Wings of the Starlit Host and of the

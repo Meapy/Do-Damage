@@ -1869,5 +1869,19 @@
 "Every shot your wings catch flies back at whoever fired it, {p}% of its damage": "Ogni colpo che le ali afferrano torna a chi l'ha sparato, con il {p}% del suo danno",
 "{n} lances, {damage} damage each, up to {range}": "{n} lance, {damage} danni ciascuna, fino a {range}",
 "Wings of Judgement": "Ali del Giudizio",
-"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Ti avvolge nelle ali, che afferrano ogni colpo che le raggiunge e lo rimandano indietro quando si aprono"
+"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Ti avvolge nelle ali, che afferrano ogni colpo che le raggiunge e lo rimandano indietro quando si aprono",
+"Ballad": "Ballata",
+"Song": "Canto",
+"Notes": "Note",
+"Crescendo": "Crescendo",
+"Finale": "Finale",
+"Perfect!": "Perfetto!",
+"Good": "Bene",
+"Miss": "Mancato",
+"Finale!": "Finale!",
+"{n} beats: allies within {party} Inspired, their shots flying {p}% further; a pulse of {damage} damage within {range} on each": "{n} battute: alleati entro {party} ispirati, i loro colpi volano il {p}% più lontano; un'onda di {damage} danni entro {range} a ognuna",
+"Use it again on the beat ({mp} MP): {damage} damage where you aim, up to {range}": "Riusalo a tempo ({mp} PM): {damage} danni dove miri, fino a {range}",
+"Each note in time a step, up to {max}: allies' shots fly {p}% further a step, and +{n} Attack and Dexterity; a miss loses one": "Ogni nota a tempo un gradino, fino a {max}: i colpi alleati volano il {p}% più lontano a gradino, e +{n} Attacco e Destrezza; un errore ne toglie uno",
+"In time at the top: {n} damage within {range}; allies healed {heal}, Berserk and at full reach for {time}": "A tempo in cima: {n} danni entro {range}; alleati curati di {heal}, Berserk e a piena gittata per {time}",
+"Strikes up a song that sends your allies' shots further: play it again on the beat to build a Crescendo and end in a Finale": "Intona un canto che porta più lontano i colpi dei tuoi alleati: suonalo di nuovo a tempo per costruire un Crescendo e chiudere con un Finale"
 }

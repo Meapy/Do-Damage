@@ -120,6 +120,10 @@ namespace Shared.resources
         public readonly int LanceDamage;
         public readonly int InvulnMS;
         public readonly int ReflectPercent;
+        // the Bard's lutes (Player.Ballad.cs): what a note played on the beat does where it's aimed,
+        // and the Attack and Dexterity each step of the Crescendo gives the party
+        public readonly int NoteDamage;
+        public readonly int Harmony;
 
         public ActivateEffect(XElement e)
         {
@@ -226,6 +230,8 @@ namespace Shared.resources
             LanceDamage = e.GetAttribute<int>("lanceDamage");
             InvulnMS = (int)(e.GetAttribute<float>("invuln") * 1000);
             ReflectPercent = e.GetAttribute<int>("reflectPercent");
+            NoteDamage = e.GetAttribute<int>("noteDamage");
+            Harmony = e.GetAttribute<int>("harmony");
 
             if (e.Attribute("totalDamage") != null)
                 TotalDamage = Utils.FromString(e.Attribute("totalDamage").Value);

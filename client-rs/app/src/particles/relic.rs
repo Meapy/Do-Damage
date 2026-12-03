@@ -186,7 +186,17 @@ pub mod look {
     /// The blades flying out from pos1 as lances, pos2.x tiles: `object_type` the tier + 16 for
     /// each + 256 fanned, `duration` the first one's heading in degrees.
     pub const LANCES: u8 = 76;
-    pub const LAST: u8 = 76;
+    /// A Bard's song (`Player.Ballad.cs`; drawn by `ballad.rs`) striking up round them (the
+    /// target), pos2.x across, `duration` ms long; `object_type` the lute's tier.
+    pub const SONG: u8 = 77;
+    /// A beat of it: pos2.x across, `duration` how late it was sent, + 16 x the Crescendo.
+    pub const BEAT: u8 = 78;
+    /// A note from pos1 towards `duration` degrees, pos2.x tiles: + 16 x the grade (0 a miss, 1
+    /// good, 2 perfect) + 64 x the Crescendo after.
+    pub const NOTE: u8 = 79;
+    /// The Finale round the Bard, pos2.x across.
+    pub const FINALE: u8 = 80;
+    pub const LAST: u8 = 80;
 }
 
 /// Falling, tiles a millisecond each millisecond (12 tiles a second each second).
@@ -843,6 +853,11 @@ impl Particles {
         // and the Vaelith's Descent
         if (look::FOLD..=look::LANCES).contains(&look) {
             self.judgement_look(e, look, world, now);
+            return;
+        }
+        // and the Bard's Ballad
+        if (look::SONG..=look::FINALE).contains(&look) {
+            self.ballad_look(e, look, world, now);
             return;
         }
         // and the Crucible's caches
@@ -2229,6 +2244,10 @@ impl Particles {
             }
             look::FOLD..=look::LANCES => {
                 self.test_judgement(which, world, now);
+                return;
+            }
+            look::SONG..=look::FINALE => {
+                self.test_ballad(which, world, now);
                 return;
             }
             _ => return,

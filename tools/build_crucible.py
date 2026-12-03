@@ -522,15 +522,15 @@ WHITES = {
         info=[("Stolen Hours", "enemies within 6 sqrs slowed and you Speedy for 3 secs"),
               ("Clock Hand", "2 sweeps of 0.8 secs, 320 to each enemy within 6 sqrs a sweep")]),
     "Vaelith's Final Aria": dict(
-        slot=28, sound="spell/major_heal", mp=120, cooldown=6, power="FinalAria",
+        slot=28, sound="spell/major_heal", mp=100, cooldown=0.5, power="FinalAria",
         stats=[(0, 60), (3, 60), (20, 5), (28, 5)],
-        activate=[("ConditionEffectAura", dict(duration=7, effect="Inspired", range=8))],
-        description="The Sovereign's own lute, strung with the light of the Apex. Its chord inspires your allies, "
-                    "and the aria rings on: four verses, each a wider ring of light from you, harder than the last, "
-                    "and the last a crescendo that breaks armor and drives allies into a fury.",
-        info=[("Party Effect", "Inspired within 8 sqrs for 7 secs"),
-              ("Verses", "4, every 0.6 secs, following you: 250 to 6 sqrs, 320 to 7, 400 to 8"),
-              ("Crescendo", "700 to 9 sqrs, armor broken for 3 secs; allies within 9 sqrs berserk for 3 secs")]),
+        activate=[("Ballad", dict(duration=8.25, range=8, radius=3.5, pulseDamage=200, noteDamage=480,
+                                  maxDistance=8, harmony=3, impactDamage=0, amount=220, condDuration=3))],
+        description="The Sovereign's own lute, strung with the light of the Apex. Its song keeps time as a lute's "
+                    "does, and its finale is her aria: four verses, each a wider ring of light from you, harder than "
+                    "the last, and the last a great one that breaks armor and drives allies into a fury.",
+        info=[("Finale", "the aria: 4 verses, every 0.6 secs, following you: 250 to 6 sqrs, 320 to 7, 400 to 8"),
+              ("Last Verse", "700 to 9 sqrs, armor broken for 3 secs; allies within 9 sqrs berserk for 3 secs")]),
 }
 
 # the white bags' allies: the turret (Ferrogrim's sentinel: a Mechanic's turret, Turret.cs, its

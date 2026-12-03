@@ -21,6 +21,7 @@ pub(crate) mod turret;
 pub(crate) mod decree;
 pub(crate) mod maw;
 pub(crate) mod judgement;
+pub(crate) mod ballad;
 mod flow;
 mod tide;
 
@@ -219,6 +220,8 @@ pub struct Particles {
     /// began to fold, and the stars where they opened.
     folds: Vec<judgement::FoldLook>,
     stars: Vec<judgement::StarMark>,
+    /// The Bards' songs (`ballad.rs`, looks 77 to 80): when each one's beats fall.
+    songs: Vec<ballad::SongClock>,
     /// The Monks' Chi as we last saw it, by player id (`chi.rs`).
     pub chi: crate::chi::ChiMemory,
     /// The Crucible's caches' charges in flight to their champions (`cache.rs`, look 59).
@@ -327,6 +330,7 @@ impl Particles {
         self.crowns.clear();
         self.maws.clear();
         self.folds.clear();
+        self.songs.clear();
         self.stars.clear();
         self.shells.clear();
         self.ward_on = None;
@@ -714,6 +718,7 @@ impl Particles {
         self.decree_update(now);
         self.maw_update(now);
         self.judgement_update(now);
+        self.ballad_update(now);
         self.cache_update(world, now);
         // the steps of everyone in a skin (only the Realm Pass's leave marks, `auras.rs`), and of
         // pets whose effect leaves a trail (`petfx.rs`)

@@ -1869,5 +1869,19 @@
 "Every shot your wings catch flies back at whoever fired it, {p}% of its damage": "Każdy pocisk złapany przez skrzydła wraca do tego, kto go wystrzelił, z {p}% obrażeń",
 "{n} lances, {damage} damage each, up to {range}": "{n} lanc, po {damage} obrażeń, do {range}",
 "Wings of Judgement": "Skrzydła Sądu",
-"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Owija cię skrzydłami, które łapią każdy trafiający je pocisk i odrzucają go, gdy się rozłożą"
+"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Owija cię skrzydłami, które łapią każdy trafiający je pocisk i odrzucają go, gdy się rozłożą",
+"Ballad": "Ballada",
+"Song": "Pieśń",
+"Notes": "Nuty",
+"Crescendo": "Crescendo",
+"Finale": "Finał",
+"Perfect!": "Idealnie!",
+"Good": "Dobrze",
+"Miss": "Pudło",
+"Finale!": "Finał!",
+"{n} beats: allies within {party} Inspired, their shots flying {p}% further; a pulse of {damage} damage within {range} on each": "{n} taktów: sojusznicy w promieniu {party} natchnieni, ich pociski lecą o {p}% dalej; w każdym fala {damage} obrażeń w promieniu {range}",
+"Use it again on the beat ({mp} MP): {damage} damage where you aim, up to {range}": "Użyj ponownie w takt ({mp} PM): {damage} obrażeń tam, gdzie celujesz, do {range}",
+"Each note in time a step, up to {max}: allies' shots fly {p}% further a step, and +{n} Attack and Dexterity; a miss loses one": "Każda nuta w takt to stopień, do {max}: pociski sojuszników lecą o {p}% dalej na stopień, i +{n} Ataku i Zręczności; pudło odbiera jeden",
+"In time at the top: {n} damage within {range}; allies healed {heal}, Berserk and at full reach for {time}": "W takt na szczycie: {n} obrażeń w promieniu {range}; sojusznicy uleczeni o {heal}, Szał i pełny zasięg przez {time}",
+"Strikes up a song that sends your allies' shots further: play it again on the beat to build a Crescendo and end in a Finale": "Zaczyna pieśń, która niesie pociski sojuszników dalej: zagraj ponownie w takt, by zbudować Crescendo i zakończyć Finałem"
 }

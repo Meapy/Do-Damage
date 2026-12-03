@@ -88,6 +88,8 @@ RS_ONLY_SETS = [
     ("mechanicShots8x8", "kabam/rotmg/assets/custom/images/MechanicShots8x8.png", 8, 8),
     # the Druid's pearls, tier 0 to 8 (tools/draw_pearls.py)
     ("druidPearls16x16", "kabam/rotmg/assets/custom/images/DruidPearls16x16.png", 16, 16),
+    # the Bard's lutes, tier 0 to 8 (tools/draw_bard.py)
+    ("bardLutes16x16", "kabam/rotmg/assets/custom/images/BardLutes16x16.png", 16, 16),
     # the Monk's fountains, the Flowing Strike's icons by tier (tools/draw_monk.py)
     ("monkFountains16x16", "kabam/rotmg/assets/custom/images/MonkFountains16x16.png", 16, 16),
     # the Monk's fists' chi strikes, a shot by tier (tools/draw_monk.py)
@@ -156,6 +158,11 @@ RS_ONLY_CHARS = [
      "kabam/rotmg/assets/custom/images/KingSkinsMask8x8.png"),
     ("kingSkins16", "kabam/rotmg/assets/custom/images/KingSkins16x16.png", 16, 16, 112, 48, "right",
      "kabam/rotmg/assets/custom/images/KingSkinsMask16x16.png"),
+    # the Bard's skins sold at the Armoire, with their dye masks (tools/draw_bard.py)
+    ("bardSkins8", "kabam/rotmg/assets/custom/images/BardSkins8x8.png", 8, 8, 56, 24, "right",
+     "kabam/rotmg/assets/custom/images/BardSkinsMask8x8.png"),
+    ("bardSkins16", "kabam/rotmg/assets/custom/images/BardSkins16x16.png", 16, 16, 112, 48, "right",
+     "kabam/rotmg/assets/custom/images/BardSkinsMask16x16.png"),
     # the Sharklord's skins sold at the Armoire, with their dye masks (tools/draw_sharklord.py)
     ("sharklordSkins8", "kabam/rotmg/assets/custom/images/SharklordSkins8x8.png", 8, 8, 56, 24, "right",
      "kabam/rotmg/assets/custom/images/SharklordSkinsMask8x8.png"),
@@ -232,6 +239,7 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/MonkSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/MonkStrikes.xml",
                       "kabam/rotmg/assets/custom/xmls/KingSkins.xml",
+                      "kabam/rotmg/assets/custom/xmls/BardSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/SharklordSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/VaelithSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/SummonerSkins.xml"]

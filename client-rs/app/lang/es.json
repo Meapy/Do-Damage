@@ -1869,5 +1869,19 @@
 "Every shot your wings catch flies back at whoever fired it, {p}% of its damage": "Cada disparo que atrapan tus alas vuelve contra quien lo lanzó, con el {p} % de su daño",
 "{n} lances, {damage} damage each, up to {range}": "{n} lanzas, {damage} de daño cada una, hasta {range}",
 "Wings of Judgement": "Alas del Juicio",
-"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Te envuelve en tus alas, que atrapan cada disparo que las alcanza y lo devuelven al abrirse"
+"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Te envuelve en tus alas, que atrapan cada disparo que las alcanza y lo devuelven al abrirse",
+"Ballad": "Balada",
+"Song": "Canción",
+"Notes": "Notas",
+"Crescendo": "Crescendo",
+"Finale": "Final",
+"Perfect!": "¡Perfecto!",
+"Good": "Bien",
+"Miss": "Fallo",
+"Finale!": "¡Final!",
+"{n} beats: allies within {party} Inspired, their shots flying {p}% further; a pulse of {damage} damage within {range} on each": "{n} compases: aliados a {party} inspirados, sus disparos llegan un {p}% más lejos; un pulso de {damage} de daño a {range} en cada uno",
+"Use it again on the beat ({mp} MP): {damage} damage where you aim, up to {range}": "Úsalo de nuevo al compás ({mp} PM): {damage} de daño donde apuntes, hasta {range}",
+"Each note in time a step, up to {max}: allies' shots fly {p}% further a step, and +{n} Attack and Dexterity; a miss loses one": "Cada nota a tiempo, un paso, hasta {max}: los disparos aliados llegan un {p}% más lejos por paso, y +{n} de Ataque y Destreza; un fallo resta uno",
+"In time at the top: {n} damage within {range}; allies healed {heal}, Berserk and at full reach for {time}": "A tiempo en la cima: {n} de daño a {range}; aliados curados {heal}, Berserk y con alcance máximo durante {time}",
+"Strikes up a song that sends your allies' shots further: play it again on the beat to build a Crescendo and end in a Finale": "Entona una canción que lleva más lejos los disparos de tus aliados: tócala de nuevo al compás para crear un Crescendo y acabar en un Final"
 }

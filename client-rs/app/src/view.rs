@@ -1581,6 +1581,19 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         let z = scene.height(obj) + 0.45;
         crate::particles::judgement::draw_wings(renderer, &cam, obj.x, obj.y, z, blades, scene.particles.fold_start(obj.id), scene.time, alpha);
     }
+    // a Bard's song (`particles/ballad.rs`): the staff round them, the Crescendo over their head,
+    // and round our own the beat to play on
+    for (_, item) in items.iter() {
+        let Item::Sprite { obj, desc } = item else { continue };
+        let song = obj.stat_int(bsk_proto::stat::SONG).unwrap_or(0);
+        if !desc.player || song <= 0 || hidden(obj) || scene.particles.disabled {
+            continue;
+        }
+        let mine = Some(obj.id) == world.me;
+        let alpha = fade(scene, obj, desc) * if mine { 1.0 } else { scene.show.player_alpha };
+        let z = scene.height(obj) + 0.45;
+        crate::particles::ballad::draw_song(renderer, &cam, obj.x, obj.y, z, song, scene.particles.song(obj.id), mine, scene.time, alpha);
+    }
     // to a Sharklord, blood dripping over every Bloodied enemy (`particles/maw.rs`)
     if world.player().is_some_and(|me| me.object_type == bsk_proto::stat::SHARKLORD) && !scene.particles.disabled {
         for (obj, [x, y]) in &tops {

@@ -187,6 +187,10 @@ namespace WorldServer.core.objects
                 return;
             }
 
+            // a Bard's lute while its song plays: a note in time, not a new song (Player.Ballad.cs)
+            if (slot == 1 && entity == this && container == this && PlayNote(clientTime, time, item, pos))
+                return;
+
             if (Mana < item.MpCost)
             {
                 Refuse(null);
@@ -813,6 +817,9 @@ namespace WorldServer.core.objects
                         break;
                     case ActivateEffects.Judgement:
                         AEJudgement(time, item, target, eff);
+                        break;
+                    case ActivateEffects.Ballad:
+                        AEBallad(time, item, target, eff);
                         break;
                     case ActivateEffects.DeepMaw:
                         AEDeepMaw(time, item, target, eff);

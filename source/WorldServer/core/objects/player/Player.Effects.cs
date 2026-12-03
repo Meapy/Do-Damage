@@ -74,8 +74,10 @@ namespace WorldServer.core.objects
                 }
             }
 
+            // Inspired: shots fly a quarter faster and further, more in a Bard's Resonance
+            // (Player.Ballad.cs)
             if (HasConditionEffect(ConditionEffectIndex.Inspired))
-                SpeedMult = 125;
+                SpeedMult = InspiredSpeed + Resonance;
             else
                 SpeedMult = 100;
 

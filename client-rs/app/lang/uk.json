@@ -1869,5 +1869,19 @@
 "Every shot your wings catch flies back at whoever fired it, {p}% of its damage": "Кожен постріл, спійманий крилами, летить назад у того, хто стріляв, з {p}% шкоди",
 "{n} lances, {damage} damage each, up to {range}": "{n} списів, по {damage} шкоди, до {range}",
 "Wings of Judgement": "Крила Суду",
-"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Огортає тебе крилами: вони ловлять кожен постріл і повертають його, коли розкриваються"
+"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Огортає тебе крилами: вони ловлять кожен постріл і повертають його, коли розкриваються",
+"Ballad": "Балада",
+"Song": "Пісня",
+"Notes": "Ноти",
+"Crescendo": "Крещендо",
+"Finale": "Фінал",
+"Perfect!": "Ідеально!",
+"Good": "Добре",
+"Miss": "Повз",
+"Finale!": "Фінал!",
+"{n} beats: allies within {party} Inspired, their shots flying {p}% further; a pulse of {damage} damage within {range} on each": "{n} долей: союзники в межах {party} натхненні, їхні постріли летять на {p}% далі; на кожній хвиля в {damage} шкоди в межах {range}",
+"Use it again on the beat ({mp} MP): {damage} damage where you aim, up to {range}": "Використайте знову в такт ({mp} MP): {damage} шкоди туди, куди цілитеся, до {range}",
+"Each note in time a step, up to {max}: allies' shots fly {p}% further a step, and +{n} Attack and Dexterity; a miss loses one": "Кожна нота в такт — сходинка, до {max}: постріли союзників летять на {p}% далі за сходинку, і +{n} до Атаки та Спритності; промах забирає одну",
+"In time at the top: {n} damage within {range}; allies healed {heal}, Berserk and at full reach for {time}": "У такт на вершині: {n} шкоди в межах {range}; союзників зцілено на {heal}, Берсерк і повна дальність на {time}",
+"Strikes up a song that sends your allies' shots further: play it again on the beat to build a Crescendo and end in a Finale": "Заводить пісню, що несе постріли союзників далі: грайте знову в такт, щоб набрати Крещендо й закінчити Фіналом"
 }

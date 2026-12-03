@@ -1869,5 +1869,19 @@
 "Every shot your wings catch flies back at whoever fired it, {p}% of its damage": "Каждый выстрел, пойманный крыльями, летит обратно в стрелявшего с {p}% урона",
 "{n} lances, {damage} damage each, up to {range}": "{n} копий, по {damage} урона, до {range}",
 "Wings of Judgement": "Крылья Суда",
-"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Окутывает тебя крыльями: они ловят каждый выстрел и возвращают его, когда раскрываются"
+"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Окутывает тебя крыльями: они ловят каждый выстрел и возвращают его, когда раскрываются",
+"Ballad": "Баллада",
+"Song": "Песнь",
+"Notes": "Ноты",
+"Crescendo": "Крещендо",
+"Finale": "Финал",
+"Perfect!": "Идеально!",
+"Good": "Хорошо",
+"Miss": "Мимо",
+"Finale!": "Финал!",
+"{n} beats: allies within {party} Inspired, their shots flying {p}% further; a pulse of {damage} damage within {range} on each": "{n} долей: союзники в пределах {party} воодушевлены, их выстрелы летят на {p}% дальше; на каждой волна в {damage} урона в пределах {range}",
+"Use it again on the beat ({mp} MP): {damage} damage where you aim, up to {range}": "Используйте снова в такт ({mp} MP): {damage} урона туда, куда целитесь, до {range}",
+"Each note in time a step, up to {max}: allies' shots fly {p}% further a step, and +{n} Attack and Dexterity; a miss loses one": "Каждая нота в такт — ступень, до {max}: выстрелы союзников летят на {p}% дальше за ступень, и +{n} к Атаке и Ловкости; промах отнимает одну",
+"In time at the top: {n} damage within {range}; allies healed {heal}, Berserk and at full reach for {time}": "В такт на вершине: {n} урона в пределах {range}; союзники исцелены на {heal}, Берсерк и полная дальность на {time}",
+"Strikes up a song that sends your allies' shots further: play it again on the beat to build a Crescendo and end in a Finale": "Заводит песнь, что несёт выстрелы союзников дальше: играйте снова в такт, чтобы набрать Крещендо и закончить Финалом"
 }

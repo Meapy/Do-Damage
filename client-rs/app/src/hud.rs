@@ -3346,6 +3346,17 @@ fn activate_rows(a: &bsk_data::xml::Element, share: f64) -> (String, Vec<(String
             ];
             (tr("Wings of Judgement"), r)
         }
+        // a Bard's lute (the server's `Player.Ballad.cs`: `BeatMs`, `NoteMp`, `CrescendoMax`)
+        "Ballad" => {
+            let beats = (num("duration") * 1000.0 / crate::particles::ballad::BEAT_MS as f64).floor().max(1.0) as i32;
+            let r = vec![
+                row(tr("Song"), tf!("{n} beats: allies within {party} Inspired, their shots flying {p}% further; a pulse of {damage} damage within {range} on each", n = beats, party = sqrs(num("range")), p = 25, damage = num("pulseDamage"), range = sqrs(num("radius")))),
+                row(tr("Notes"), tf!("Use it again on the beat ({mp} MP): {damage} damage where you aim, up to {range}", mp = crate::particles::ballad::NOTE_MP, damage = num("noteDamage"), range = sqrs(num("maxDistance")))),
+                row(tr("Crescendo"), tf!("Each note in time a step, up to {max}: allies' shots fly {p}% further a step, and +{n} Attack and Dexterity; a miss loses one", max = crate::particles::ballad::CRESCENDO_MAX, p = 5, n = a.attr_int("harmony", 1))),
+                row(tr("Finale"), tf!("In time at the top: {n} damage within {range}; allies healed {heal}, Berserk and at full reach for {time}", n = num("impactDamage"), range = sqrs(num("radius") * 1.6), heal = num("amount"), time = secs(num("condDuration")))),
+            ];
+            (tr("Ballad"), r)
+        }
         "DeepMaw" => {
             let r = vec![
                 row(tr("Fin"), tf!("where you aim, up to {range} away", range = sqrs(num("maxDistance")))),
@@ -3868,6 +3879,7 @@ fn activate_detail(a: &bsk_data::xml::Element) -> String {
         "FlowStrike" => tr("Flows through your enemies and bursts like a fountain where you land").to_owned(),
         "DeepMaw" => tr("Sends a shark to bite where you aim, feeding you and working you into a Frenzy").to_owned(),
         "RoyalDecree" => tr("Condemns the enemies where you aim: those who bring them down hit harder").to_owned(),
+        "Ballad" => tr("Strikes up a song that sends your allies' shots further: play it again on the beat to build a Crescendo and end in a Finale").to_owned(),
         "Judgement" => tr("Folds your wings round you and catches every shot that strikes them, throwing them back when they open").to_owned(),
         "Pet" => tf!("Summons the pet {object}", object = text("objectId")),
         "RemoveNegativeConditions" => tf!("Removes negative conditions from allies within {range} sqrs", range = num("range")),

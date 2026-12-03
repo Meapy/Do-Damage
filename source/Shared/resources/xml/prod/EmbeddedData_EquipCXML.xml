@@ -27111,22 +27111,18 @@
 		<Class>Equipment</Class>
 		<Item/>
 		<Texture>
-			<File>lofiObj6</File>
-			<Index>0xd0</Index>
+			<File>bardLutes16x16</File>
+			<Index>0</Index>
 		</Texture>
 		<SlotType>28</SlotType>
 		<Tier>0</Tier>
 		<Description>A magical lute that inspires allies.</Description>
-		<ExtraTooltipData>
-			<EffectInfo name="Party Effect" description=" Within 4.5 sqrs Inspired for 3 seconds."/>
-			<EffectInfo name="Range Multiplier" description="x1.25"/>
-		</ExtraTooltipData>
 		<Sound>spell/major_heal</Sound>
 		<Usable/>
-		<Activate duration="3" effect="Inspired" range="6">ConditionEffectAura</Activate>
-		<Cooldown>4</Cooldown>
+		<Activate duration="4.5" range="6" radius="2.5" pulseDamage="40" noteDamage="100" maxDistance="8" harmony="1" impactDamage="300" amount="40" condDuration="2">Ballad</Activate>
+		<Cooldown>0.5</Cooldown>
 		<BagType>1</BagType>
-		<MpCost>70</MpCost>
+		<MpCost>55</MpCost>
 		<feedPower>5</feedPower>
 		<DropTradable/>
 	</Object>
@@ -27134,22 +27130,18 @@
 		<Class>Equipment</Class>
 		<Item/>
 		<Texture>
-			<File>lofiObj6</File>
-			<Index>0xd1</Index>
+			<File>bardLutes16x16</File>
+			<Index>1</Index>
 		</Texture>
 		<SlotType>28</SlotType>
 		<Tier>1</Tier>
 		<Description>A sturdy lute made of finely cut oakwood.</Description>
-		<ExtraTooltipData>
-			<EffectInfo name="Party Effect" description=" Within 4.5 sqrs Inspired for 3.5 seconds."/>
-			<EffectInfo name="Range Multiplier" description="x1.25"/>
-		</ExtraTooltipData>
 		<Sound>spell/major_heal</Sound>
 		<Usable/>
-		<Activate duration="3.5" effect="Inspired" range="6">ConditionEffectAura</Activate>
-		<Cooldown>4.5</Cooldown>
+		<Activate duration="5.25" range="6" radius="2.5" pulseDamage="55" noteDamage="140" maxDistance="8" harmony="1" impactDamage="380" amount="60" condDuration="2">Ballad</Activate>
+		<Cooldown>0.5</Cooldown>
 		<BagType>1</BagType>
-		<MpCost>75</MpCost>
+		<MpCost>60</MpCost>
 		<feedPower>10</feedPower>
 		<DropTradable/>
 	</Object>
@@ -27157,22 +27149,18 @@
 		<Class>Equipment</Class>
 		<Item/>
 		<Texture>
-			<File>lofiObj6</File>
-			<Index>0xd2</Index>
+			<File>bardLutes16x16</File>
+			<Index>2</Index>
 		</Texture>
 		<SlotType>28</SlotType>
 		<Tier>2</Tier>
 		<Description>A special lute given to apprentice musicians to compose their finest ballads.</Description>
-		<ExtraTooltipData>
-			<EffectInfo name="Party Effect" description=" Within 4.5 sqrs Inspired for 4 seconds."/>
-			<EffectInfo name="Range Multiplier" description="x1.25"/>
-		</ExtraTooltipData>
 		<Sound>spell/major_heal</Sound>
 		<Usable/>
-		<Activate duration="4" effect="Inspired" range="6.5">ConditionEffectAura</Activate>
-		<Cooldown>5</Cooldown>
+		<Activate duration="6" range="6.5" radius="2.75" pulseDamage="70" noteDamage="180" maxDistance="8" harmony="1" impactDamage="460" amount="80" condDuration="2.5">Ballad</Activate>
+		<Cooldown>0.5</Cooldown>
 		<BagType>1</BagType>
-		<MpCost>80</MpCost>
+		<MpCost>65</MpCost>
 		<feedPower>20</feedPower>
 		<DropTradable/>
 	</Object>
@@ -27180,24 +27168,19 @@
 		<Class>Equipment</Class>
 		<Item/>
 		<Texture>
-			<File>lofiObj6</File>
-			<Index>0xd3</Index>
+			<File>bardLutes16x16</File>
+			<Index>3</Index>
 		</Texture>
 		<SlotType>28</SlotType>
 		<Tier>3</Tier>
 		<Description>A polished lute built for combat against undead menaces.</Description>
-		<ExtraTooltipData>
-			<EffectInfo name="Party Effect" description=" Within 4.5 sqrs Inspired for 4.5 seconds."/>
-			<EffectInfo name="Range Multiplier" description="x1.25"/>
-		</ExtraTooltipData>
 		<Sound>spell/major_heal</Sound>
 		<Usable/>
-		<Activate duration="4.5" effect="Inspired" range="6.5">ConditionEffectAura</Activate>
+		<Activate duration="6" range="6.5" radius="2.75" pulseDamage="85" noteDamage="220" maxDistance="8" harmony="2" impactDamage="540" amount="100" condDuration="2.5">Ballad</Activate>
 		<ActivateOnEquip stat="22" amount="1">IncrementStat</ActivateOnEquip>
-		<Activate stat="21" amount="4" duration="2.5">StatBoostSelf</Activate>
-		<Cooldown>5.5</Cooldown>
+		<Cooldown>0.5</Cooldown>
 		<BagType>2</BagType>
-		<MpCost>85</MpCost>
+		<MpCost>70</MpCost>
 		<feedPower>45</feedPower>
 		<FameBonus>1</FameBonus>
 		<DropTradable/>
@@ -27206,24 +27189,19 @@
 		<Class>Equipment</Class>
 		<Item/>
 		<Texture>
-			<File>lofiObj6</File>
-			<Index>0xd4</Index>
+			<File>bardLutes16x16</File>
+			<Index>4</Index>
 		</Texture>
 		<SlotType>28</SlotType>
 		<Tier>4</Tier>
 		<Description>A lightweight lute designed to project strong sounds across the chaos of battlefields.</Description>
-		<ExtraTooltipData>
-			<EffectInfo name="Party Effect" description=" Within 4.5 sqrs Inspired for 5 seconds."/>
-			<EffectInfo name="Range Multiplier" description="x1.25"/>
-		</ExtraTooltipData>
 		<Sound>spell/major_heal</Sound>
 		<Usable/>
-		<Activate duration="5" effect="Inspired" range="7">ConditionEffectAura</Activate>
+		<Activate duration="6.75" range="7" radius="3" pulseDamage="100" noteDamage="260" maxDistance="8" harmony="2" impactDamage="620" amount="120" condDuration="3">Ballad</Activate>
 		<ActivateOnEquip stat="22" amount="2">IncrementStat</ActivateOnEquip>
-		<Activate stat="21" amount="6" duration="3">StatBoostSelf</Activate>
-		<Cooldown>6</Cooldown>
+		<Cooldown>0.5</Cooldown>
 		<BagType>2</BagType>
-		<MpCost>90</MpCost>
+		<MpCost>75</MpCost>
 		<feedPower>90</feedPower>
 		<FameBonus>2</FameBonus>
 		<DropTradable/>
@@ -27232,79 +27210,63 @@
 		<Class>Equipment</Class>
 		<Item/>
 		<Texture>
-			<File>lofiObj6</File>
-			<Index>0xd5</Index>
+			<File>bardLutes16x16</File>
+			<Index>5</Index>
 		</Texture>
 		<SlotType>28</SlotType>
 		<Tier>5</Tier>
 		<Description>An immaculate lute granted to the appointed bards of wealthy rulers as their travel companions.</Description>
-		<ExtraTooltipData>
-			<EffectInfo name="Party Effect" description=" Within 4.5 sqrs Inspired for 5.5 seconds."/>
-			<EffectInfo name="Range Multiplier" description="x1.25"/>
-		</ExtraTooltipData>
 		<Sound>spell/major_heal</Sound>
 		<Usable/>
-		<Activate duration="5.5" effect="Inspired" range="7">ConditionEffectAura</Activate>
+		<Activate duration="6.75" range="7" radius="3" pulseDamage="120" noteDamage="300" maxDistance="8" harmony="2" impactDamage="720" amount="140" condDuration="3">Ballad</Activate>
 		<ActivateOnEquip stat="22" amount="3">IncrementStat</ActivateOnEquip>
-		<Activate stat="21" amount="8" duration="3.5">StatBoostSelf</Activate>
 		<BagType>4</BagType>
-		<MpCost>95</MpCost>
+		<MpCost>80</MpCost>
 		<feedPower>185</feedPower>
 		<FameBonus>3</FameBonus>
-		<Cooldown>6.5</Cooldown>
+		<Cooldown>0.5</Cooldown>
 	</Object>
 	<Object type="0xcff7" id="Skyward Lute">
 		<Class>Equipment</Class>
 		<Item/>
 		<Texture>
-			<File>lofiObj6</File>
-			<Index>0xd6</Index>
+			<File>bardLutes16x16</File>
+			<Index>6</Index>
 		</Texture>
 		<SlotType>28</SlotType>
 		<Tier>6</Tier>
 		<Description>A misty lute created by the exalted songweavers in their task to awaken the wind deity Shu.</Description>
-		<ExtraTooltipData>
-			<EffectInfo name="Party Effect" description=" Within 4.5 sqrs Inspired for 6 seconds."/>
-			<EffectInfo name="Range Multiplier" description="x1.25"/>
-		</ExtraTooltipData>
 		<Sound>spell/major_heal</Sound>
 		<Usable/>
-		<Activate duration="6" effect="Inspired" range="7.5">ConditionEffectAura</Activate>
+		<Activate duration="7.5" range="7.5" radius="3.25" pulseDamage="140" noteDamage="340" maxDistance="8" harmony="3" impactDamage="820" amount="160" condDuration="3.5">Ballad</Activate>
 		<ActivateOnEquip stat="22" amount="4">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="20">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="20">IncrementStat</ActivateOnEquip>
-		<Activate stat="21" amount="10" duration="4">StatBoostSelf</Activate>
 		<BagType>4</BagType>
-		<MpCost>100</MpCost>
+		<MpCost>85</MpCost>
 		<feedPower>380</feedPower>
 		<FameBonus>4</FameBonus>
-		<Cooldown>7</Cooldown>
+		<Cooldown>0.5</Cooldown>
 	</Object>
 	<Object type="0xcff8" id="Nebular Lute">
 		<Class>Equipment</Class>
 		<Item/>
 		<Texture>
-			<File>lofiObj6</File>
-			<Index>0xd7</Index>
+			<File>bardLutes16x16</File>
+			<Index>7</Index>
 		</Texture>
 		<SlotType>28</SlotType>
 		<Tier>7</Tier>
 		<Description>A mysterious lute of dark matter, capable of playing joyous songs even in the oppressive sound void of space.</Description>
-		<ExtraTooltipData>
-			<EffectInfo name="Party Effect" description=" Within 4.5 sqrs Inspired for 6.5 seconds."/>
-			<EffectInfo name="Range Multiplier" description="x1.25"/>
-		</ExtraTooltipData>
 		<Sound>spell/major_heal</Sound>
 		<Usable/>
-		<Activate duration="6.5" effect="Inspired" range="7.5">ConditionEffectAura</Activate>
+		<Activate duration="7.5" range="7.5" radius="3.25" pulseDamage="160" noteDamage="390" maxDistance="8" harmony="3" impactDamage="920" amount="180" condDuration="3.5">Ballad</Activate>
 		<ActivateOnEquip stat="22" amount="5">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="40">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="40">IncrementStat</ActivateOnEquip>
-		<Activate stat="21" amount="12" duration="4.5">StatBoostSelf</Activate>
-		<Activate stat="28" amount="5" duration="4.5" noStack="true">StatBoostSelf</Activate>
-		<Cooldown>7.5</Cooldown>
+		<Cooldown>0.5</Cooldown>
 		<BagType>9</BagType>
-		<MpCost>105</MpCost>
+		<MpCost>90</MpCost>
 		<feedPower>570</feedPower>
 		<FameBonus>5</FameBonus>
 		<Soulbound/>
@@ -27313,27 +27275,21 @@
 		<Class>Equipment</Class>
 		<Item/>
 		<Texture>
-			<File>lofiObj6</File>
-			<Index>0xd8</Index>
+			<File>bardLutes16x16</File>
+			<Index>8</Index>
 		</Texture>
 		<SlotType>28</SlotType>
 		<Tier>8</Tier>
 		<Description>A fiery lute consumed in scorching heat, whose sounds inspire hope among grief for the anguished souls bound to eternal perdition.</Description>
-		<ExtraTooltipData>
-			<EffectInfo name="Party Effect" description=" Within 4.5 sqrs Inspired for 7 seconds."/>
-			<EffectInfo name="Range Multiplier" description="x1.25"/>
-		</ExtraTooltipData>
 		<Sound>spell/major_heal</Sound>
 		<Usable/>
-		<Activate duration="7" effect="Inspired" range="8">ConditionEffectAura</Activate>
+		<Activate duration="8.25" range="8" radius="3.5" pulseDamage="180" noteDamage="440" maxDistance="8" harmony="3" impactDamage="1050" amount="200" condDuration="4">Ballad</Activate>
 		<ActivateOnEquip stat="22" amount="6">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
-		<Activate stat="21" amount="14" duration="5">StatBoostSelf</Activate>
-		<Activate stat="28" amount="10" duration="5" noStack="true">StatBoostSelf</Activate>
-		<Cooldown>8</Cooldown>
+		<Cooldown>0.5</Cooldown>
 		<BagType>9</BagType>
-		<MpCost>110</MpCost>
+		<MpCost>95</MpCost>
 		<feedPower>855</feedPower>
 		<FameBonus>6</FameBonus>
 		<Soulbound/>
@@ -27392,6 +27348,7 @@
 		<Activate duration="4" effect="Inspired" range="7">ConditionEffectAura</Activate>
 		<Activate range="7" duration="4" stat="0" noStack="true" amount="80">StatBoostAura</Activate>
 		<Usable/>
+		<Activate duration="7.5" range="7.5" radius="3.25" pulseDamage="150" noteDamage="380" maxDistance="8" harmony="3" impactDamage="900" amount="160" condDuration="3.5">Ballad</Activate>
 		<BagType>8</BagType>
 		<FameBonus>5</FameBonus>
 		<MpCost>120</MpCost>
@@ -27455,6 +27412,7 @@
 		<ActivateOnEquip amount="4" stat="20">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip amount="4" stat="28">IncrementStat</ActivateOnEquip>
 		<Usable/>
+		<Activate duration="7.5" range="7.5" radius="3.25" pulseDamage="150" noteDamage="380" maxDistance="8" harmony="3" impactDamage="900" amount="160" condDuration="3.5">Ballad</Activate>
 		<Activate duration="4" effect="Inspired" range="7">ConditionEffectAura</Activate>
 		<Activate objectId="Concertina Big Parrot" throwTime="0.6">ObjectToss</Activate>
 		<OnPlayerShootActivate cooldown="1" objectId="Concertina Small Parrot" proc="0.05">Pet</OnPlayerShootActivate>
@@ -27476,6 +27434,7 @@
 		<Sound>spell/fire_spray</Sound>
 		<ActivateOnEquip amount="7" stat="22">IncrementStat</ActivateOnEquip>
 		<Usable/>
+		<Activate duration="7.5" range="7.5" radius="3.25" pulseDamage="150" noteDamage="380" maxDistance="8" harmony="3" impactDamage="900" amount="160" condDuration="3.5">Ballad</Activate>
 		<Activate duration="4" effect="Speedy" range="7">ConditionEffectAura</Activate>
 		<Activate stat="21" amount="8" duration="2.5" range="7" noStack="true">StatBoostAura</Activate>
 		<BagType>6</BagType>
@@ -27504,6 +27463,7 @@
 		<ActivateOnEquip amount="4" stat="21">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip amount="4" stat="26">IncrementStat</ActivateOnEquip>
 		<Usable/>
+		<Activate duration="7.5" range="7.5" radius="3.25" pulseDamage="150" noteDamage="380" maxDistance="8" harmony="3" impactDamage="900" amount="160" condDuration="3.5">Ballad</Activate>
 		<Activate duration="5" effect="Inspired" range="7">ConditionEffectAura</Activate>
 		<Activate objectId="Lullaby Pharaoh Mask">Pet</Activate>
 		<OnPlayerHitActivate proc="1" damageThreshold="50" cooldown="15" effect="Weak" duration="5" range="5" color="0x808080" target="enemy" center="player">GenericActivate</OnPlayerHitActivate>
@@ -27897,6 +27857,7 @@
 		</ExtraTooltipData>
 		<Sound>spell/fire_spray</Sound>
 		<Usable/>
+		<Activate duration="7.5" range="7.5" radius="3.25" pulseDamage="150" noteDamage="380" maxDistance="8" harmony="3" impactDamage="900" amount="160" condDuration="3.5">Ballad</Activate>
 		<Activate objectId="AoOLute Banner">Pet</Activate>
 		<Activate duration="5" effect="Inspired" range="7">ConditionEffectAura</Activate>
 		<OnPlayerAbilityActivate proc="1" cooldown="10" center="player" color="0x6e0400" duration="4" effect="Slowed" range="4" target="enemy">GenericActivate</OnPlayerAbilityActivate>

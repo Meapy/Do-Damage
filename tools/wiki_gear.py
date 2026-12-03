@@ -612,6 +612,25 @@ class Gear:
                     % (n("duration"), n("invuln"), n("guardPercent"), n("impactDamage"), n("radius"),
                        n("blades", "3"), n("lanceDamage"), n("maxDistance", "7.5"), n("reflectPercent"),
                        int(float(g("lanceDamage") or 0)) * 4))
+        if e == "Ballad":
+            # a Bard's lute (Player.Ballad.cs): a beat every BeatMs (0.75s), each Inspiring allies
+            # within `range` (InspiredSpeed, 125%) and pulsing `pulseDamage` within `radius`; a note
+            # played again on the beat (NoteMp, judged PerfectMs / GoodMs, a Good GoodPercent) fires
+            # `noteDamage` up to `maxDistance` and raises the Crescendo (CrescendoMax, ResonanceStep
+            # 5% further a step, `harmony` Attack and Dexterity a step for HarmonyMs); in time at the
+            # top, the Finale (FinaleScale, `amount`, Berserk `condDuration`)
+            beats = max(1, round(float(g("duration") or 0) * 1000 / 750))
+            finale = ("%s damage within %g tiles, " % (n("impactDamage"), float(g("radius") or 0) * 1.6)
+                      if float(g("impactDamage") or 0) > 0 else "")
+            return ("strikes up a song of %d beats, one every 0.75s: on each, allies within %s tiles are Inspired "
+                    "(their shots fly 25%% further) and enemies within %s tiles take %s damage. Use it again on "
+                    "the beat (10 MP) to play a note: %s damage where you aim, up to %s tiles (60%% if a little "
+                    "off the beat), and a step of the Crescendo, up to 4: each step sends allies' shots 5%% further "
+                    "still and gives them +%s Attack and Dexterity; a note off the beat loses a step. A note in "
+                    "time at the top plays the Finale: %sallies healed %s HP and Berserk for %ss, their shots at "
+                    "full reach for at least 3s, and the song ends"
+                    % (beats, n("range"), n("radius"), n("pulseDamage"), n("noteDamage"), n("maxDistance", "8"),
+                       n("harmony"), finale, n("amount"), n("condDuration")))
         if e == "RoyalDecree":
             # a King's scepter (Player.Decree.cs): the seal falls DecreeFallMs after the cast, the
             # Condemned taking CondemnedPercent (5%) more damage; each that dies gives everyone who hurt it (and the King) a stack of

@@ -1869,5 +1869,19 @@
 "Every shot your wings catch flies back at whoever fired it, {p}% of its damage": "Chaque tir que tes ailes attrapent repart vers celui qui l'a lancé, avec {p} % de ses dégâts",
 "{n} lances, {damage} damage each, up to {range}": "{n} lances, {damage} dégâts chacune, jusqu'à {range}",
 "Wings of Judgement": "Ailes du Jugement",
-"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "T'enveloppe dans tes ailes, qui attrapent chaque tir qui les frappe et le renvoient à leur ouverture"
+"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "T'enveloppe dans tes ailes, qui attrapent chaque tir qui les frappe et le renvoient à leur ouverture",
+"Ballad": "Ballade",
+"Song": "Chant",
+"Notes": "Notes",
+"Crescendo": "Crescendo",
+"Finale": "Final",
+"Perfect!": "Parfait !",
+"Good": "Bien",
+"Miss": "Raté",
+"Finale!": "Final !",
+"{n} beats: allies within {party} Inspired, their shots flying {p}% further; a pulse of {damage} damage within {range} on each": "{n} temps : alliés à {party} inspirés, leurs tirs portent {p}% plus loin ; une onde de {damage} dégâts à {range} à chacun",
+"Use it again on the beat ({mp} MP): {damage} damage where you aim, up to {range}": "Rejouez-le en rythme ({mp} PM) : {damage} dégâts là où vous visez, jusqu'à {range}",
+"Each note in time a step, up to {max}: allies' shots fly {p}% further a step, and +{n} Attack and Dexterity; a miss loses one": "Chaque note en rythme, un palier, jusqu'à {max} : les tirs alliés portent {p}% plus loin par palier, et +{n} Attaque et Dextérité ; une fausse note en retire un",
+"In time at the top: {n} damage within {range}; allies healed {heal}, Berserk and at full reach for {time}": "En rythme au sommet : {n} dégâts à {range} ; alliés soignés de {heal}, Berserk et à pleine portée pendant {time}",
+"Strikes up a song that sends your allies' shots further: play it again on the beat to build a Crescendo and end in a Finale": "Entonne un chant qui porte plus loin les tirs de vos alliés : rejouez en rythme pour bâtir un Crescendo et finir sur un Final"
 }
