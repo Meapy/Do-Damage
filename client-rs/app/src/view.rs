@@ -1326,9 +1326,10 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         _ => None,
     };
     if let Some(style) = islands {
-        // rock hangs below its floor, so it shows from further up the screen
-        let below = 14;
-        ground.undersides.draw(world, scene.data, scene.sprites, renderer, &cam, x0, x1, y0 - raise as i32 - below, y1 + raise as i32, style);
+        // rock hangs below its floor, so it shows from further up the screen (the Duat's keels
+        // further still)
+        let below = if style.temple.is_some() { 24 } else { 14 };
+        ground.undersides.draw(world, scene.data, scene.sprites, renderer, &cam, x0, x1, y0 - raise as i32 - below, y1 + raise as i32, style, scene.time);
     }
     for (_, item) in items.iter().filter(|(_, i)| sky_under(i)) {
         if let Item::Model { obj, desc, model } = item {

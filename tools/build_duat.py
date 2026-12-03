@@ -47,7 +47,7 @@ import xml.etree.ElementTree as ET
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from duat import art  # noqa: E402
+from duat import art, tiles  # noqa: E402
 from build_black_between import Grid, Chars, sub, texture, foe, write_xml  # noqa: E402
 import build_black_between as bbb  # noqa: E402
 
@@ -96,73 +96,82 @@ class Types:
 # ------------------------------------------------------------------------------------------------
 # grounds: name -> (minimap colour, tags, has a face where its edge drops)
 
-SILVER_RAIL = "0x8C98AE"
+GOLD_RAIL = "0xC8962C"
 PLATFORM = {"BlendPriority": "10"}
-RIM = {"BlendPriority": "12", "Rail": SILVER_RAIL}
-# a bridge's deck: slopes from square to square, stays solid, on stone arches, walled
-BRIDGE = {"BlendPriority": "14", "StaySolid": None, "Piers": "stone", "Slope": None, "Parapet": None,
-          "RailHeight": "0.6", "Rail": SILVER_RAIL}
+# laid in shapes on the platforms (bands, rays): over the stone round them
+TRIM = {"BlendPriority": "11"}
+RIM = {"BlendPriority": "12", "Rail": GOLD_RAIL}
+# the ways: a causeway of sandstone between gilded rails
+WAY = {"BlendPriority": "14", "Rail": GOLD_RAIL, "RailHeight": "0.45"}
 
 GROUNDS = {
-    "Duat Starstone": ("0x16262F", PLATFORM, True),
-    "Duat Dais": ("0x3A4658", PLATFORM, True),
-    "Duat Rim": ("0x6C788E", RIM, True),
-    "Duat Bridge": ("0x4A5466", BRIDGE, True),
-    # the ways between the platforms: a causeway of flagstones on a ribbon of floating rock
-    "Duat Path": ("0x3A4A6A", {"BlendPriority": "14"}, True),
-    "Duat Marble": ("0xD6D6E0", PLATFORM, True),
-    "Duat Ember Ash": ("0x1E1E18", PLATFORM, True),
-    # the Starwright's marks once held: forged into ash that burns (its trial, DuatKeepers.cs)
-    "Duat Forged Ash": ("0x16323A", dict(PLATFORM, MinDamage="110", MaxDamage="140"), True),
-    "Duat Nebula Stone": ("0x12343E", PLATFORM, True),
-    "Duat Orrery Brass": ("0x6A5020", PLATFORM, True),
-    "Duat Weighing Floor": ("0x5A6476", PLATFORM, True),
+    # the dais: lapis, the sun he rolls at its middle, gold bands and rays round it, an outer ring
+    # of basalt set with stars
+    "Duat Dais": ("0x203572", PLATFORM, True),
+    "Duat Sun": ("0xD4A22C", TRIM, True),
+    "Duat Gold Band": ("0xD4A22C", TRIM, True),
+    "Duat Ray": ("0xA57818", TRIM, True),
+    "Duat Night Band": ("0x131722", TRIM, True),
+    "Duat Rim": ("0x1B2030", RIM, True),
+    # the landings
+    "Duat Starstone": ("0x131722", PLATFORM, True),
+    "Duat Path": ("0xA18A62", WAY, True),
+    # the keepers' arenas
+    "Duat Marble": ("0xD8D9E4", PLATFORM, True),
+    "Duat Ember Ash": ("0x191C24", PLATFORM, True),
+    # the Starwright's marks once held: the grate white-hot, burning (its trial, DuatKeepers.cs)
+    "Duat Forged Ash": ("0xA6F6FF", dict(PLATFORM, MinDamage="110", MaxDamage="140"), True),
+    "Duat Nebula Stone": ("0x0A2D36", PLATFORM, True),
+    "Duat Orrery Brass": ("0x8E5E20", PLATFORM, True),
+    "Duat Weighing Floor": ("0xC0AA7E", PLATFORM, True),
     # Kheperu's show of force: the dais's slabs turning through his dark tones while he multiplies
     # (DuatMap.Swirl); never on the map
-    "Duat Shade Violet": ("0x1A1030", PLATFORM, True),
-    "Duat Shade Teal": ("0x08262C", PLATFORM, True),
-    "Duat Shade Moss": ("0x141E0A", PLATFORM, True),
-    "Duat Shade Void": ("0x060609", PLATFORM, True),
+    "Duat Shade Violet": ("0x1C1034", PLATFORM, True),
+    "Duat Shade Teal": ("0x07252C", PLATFORM, True),
+    "Duat Shade Moss": ("0x121C0A", PLATFORM, True),
+    "Duat Shade Void": ("0x050508", PLATFORM, True),
     # each keeper's arena, laid as players come to it (DuatMap.Motif): its trial's shape inlaid
-    "Duat Chain Inlay": ("0x2A2E38", PLATFORM, True),
-    "Duat Scale Inlay": ("0xA07C2C", PLATFORM, True),
-    "Duat Mirror Inlay": ("0xBCD2E2", PLATFORM, True),
-    "Duat Hour Inlay": ("0xA07C2C", PLATFORM, True),
-    "Duat Forge Seam": ("0x1F8AA0", PLATFORM, True),
+    "Duat Chain Inlay": ("0x232733", PLATFORM, True),
+    "Duat Scale Inlay": ("0xA57818", PLATFORM, True),
+    "Duat Mirror Inlay": ("0x7890A8", PLATFORM, True),
+    "Duat Hour Inlay": ("0xA57818", PLATFORM, True),
+    "Duat Forge Seam": ("0x27C6E4", PLATFORM, True),
     # a keeper's arena once its trial is over: grey passed, red failed (DuatMap.Settle)
-    "Duat Spent Stone": ("0x4A4C52", PLATFORM, True),
-    "Duat Spent Inlay": ("0x76787E", PLATFORM, True),
-    "Duat Failed Stone": ("0x3A1014", PLATFORM, True),
-    "Duat Failed Inlay": ("0x6A181C", PLATFORM, True),
+    "Duat Spent Stone": ("0x46484E", PLATFORM, True),
+    "Duat Spent Inlay": ("0x5E6066", PLATFORM, True),
+    "Duat Failed Stone": ("0x3A0E12", PLATFORM, True),
+    "Duat Failed Inlay": ("0x5A1C20", PLATFORM, True),
     # the ending: where everything was, one flat black floor (not on the map yet)
     "Duat Black Floor": ("0x050507", {"BlendPriority": "1", "NoUnderside": None}, False),
 }
-# never on the map: the rock the client hangs under the platforms, and its band under the floor
-UNDERSIDE = {"Duat Underside Rock": "0x16262E", "Duat Underside Rim": "0x7C889E"}
+# never on the map: the temple the client hangs under the platforms and ways (islands.rs,
+# `Temple`): its masonry, the frieze under the rim, a tier's gilded foot, the glowing glyphs, the
+# keel's faces, the lamps under the ways (tools/duat/tiles.py)
+UNDERSIDE = list(tiles.UNDERSIDES)
 
 
 def grounds(types, sheet):
     out = []
 
-    def ground(name, colour, tags, tiles, face):
+    def ground(name, colour, tags, pictures, face):
         e = ET.Element("Ground", {"type": types.get(name, GROUND_TYPES), "id": name})
         rt = sub(e, "RandomTexture")
-        for img in tiles:
+        for img in pictures:
             texture(rt, SHEET8[0], sheet.add(img))
         if face:
             f = sub(e, "Face")
             frt = sub(f, "RandomTexture")
             for s in (1, 6):
-                texture(frt, SHEET8[0], sheet.add(art.rim_face(s)))
+                texture(frt, SHEET8[0], sheet.add(tiles.rim_face(s)))
         for k, v in tags.items():
             sub(e, k, v)
         sub(e, "Color", colour)
         out.append(e)
 
     for name, (colour, tags, face) in GROUNDS.items():
-        ground(name, colour, tags, art.floor_tiles(name), face)
-    for name, colour in UNDERSIDE.items():
-        ground(name, colour, {"NoWalk": None}, [art.underside(name, s) for s in (0, 3, 7)], False)
+        ground(name, colour, tags, tiles.floor_tiles(name), face)
+    for name in UNDERSIDE:
+        ground(name, tiles.UNDERSIDES[name][0], {"NoWalk": None}, tiles.underside_tiles(name), False)
     return out
 
 
@@ -403,6 +412,33 @@ def dist(x, y, c):
     return math.hypot(x + 0.5 - c[0], y + 0.5 - c[1])
 
 
+def pattern(name, dx, dy, r):
+    """What's laid into a platform at (dx, dy) from its middle, else its own stone (None):
+    - the dais: the sun he rolls at its middle, a gold band round it and twelve rays out to a
+      second band (the twelve hours of the night), then a ring of basalt set with stars;
+    - the Antechamber: a small sun and a band;
+    - the landings and the Threshold: a gold band near their edge;
+    - each keeper's arena: a gold band inside its rim."""
+    d = math.hypot(dx, dy)
+    if name == "Dais":
+        if d < 2.6:
+            return "Duat Sun"
+        if 4.1 <= d < 5.1 or 11.9 <= d < 12.9:
+            return "Duat Gold Band"
+        if 5.1 <= d < 11.9:
+            a = math.atan2(dy, dx) / (2 * math.pi) * 12 % 1
+            if min(a, 1 - a) * 2 * math.pi / 12 * d < 0.5:
+                return "Duat Ray"
+        if d >= 12.9:
+            return "Duat Night Band"
+        return None
+    if name == "Antechamber":
+        return "Duat Sun" if d < 1.5 else "Duat Gold Band" if 3.2 <= d < 4.2 else None
+    if r <= 6:
+        return "Duat Gold Band" if r - 2.3 <= d < r - 1.3 else None
+    return "Duat Gold Band" if r - 2.6 <= d < r - 1.6 else None
+
+
 def build_map():
     levels = [Level(0)]
     lv = levels[0]
@@ -468,6 +504,15 @@ def build_map():
                 edge.append((x, y))
     for x, y in edge:
         lv.ground[y][x] = "Duat Rim"
+
+    # what's laid in each platform (not its rim)
+    for name, (c, r, k, g) in plat.items():
+        for (x, y) in squares[name]:
+            if lv.ground[y][x] == "Duat Rim":
+                continue
+            laid = pattern(name, x + 0.5 - c[0], y + 0.5 - c[1], r)
+            if laid:
+                lv.ground[y][x] = laid
 
     # the Duat's heart (DuatConductor), on the dais
     lv.obj[CY - 5][CX] = "Duat Heart"

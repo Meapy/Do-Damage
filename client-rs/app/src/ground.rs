@@ -140,6 +140,16 @@ pub fn plain(data: &GameData, sprites: &Sprites, tile: u16, x: i32, y: i32) -> O
     texture_rect(sprites, &data.grounds.get(&tile)?.texture, bsk_data::ground::tile_hash(x, y))
 }
 
+/// Every picture a ground has, in its XML's order (one, unless it's a `<RandomTexture>`).
+pub fn pictures(data: &GameData, sprites: &Sprites, tile: u16) -> Vec<AtlasRect> {
+    let Some(g) = data.grounds.get(&tile) else { return Vec::new() };
+    let n = match &g.texture.main {
+        TextureRef::Random(choices) => choices.len().max(1),
+        _ => 1,
+    };
+    (0..n as i32).filter_map(|i| texture_rect(sprites, &g.texture, i)).collect()
+}
+
 /// What a ground shows on its sides where it drops, on stacked floors: its `<Face>` (stone under
 /// a floor's edge) and true, or its own texture and false.
 pub fn face(data: &GameData, sprites: &Sprites, tile: u16, x: i32, y: i32) -> Option<(AtlasRect, bool)> {
