@@ -13,9 +13,11 @@
 //!   arches along its sides, and no piers;
 //! - in the Duat (`Style::temple`), not rough rock but a temple hung upside down under every
 //!   platform and way: tiers of dark masonry, each a square in from the one above and `TIER_H`
-//!   deeper, gilded along its foot, every other one banded with glyphs whose light runs round
-//!   it; under each platform's middle a keel, an obelisk hanging point down with a light at its
-//!   tip that sheds motes into the dark; and lamps on chains under the ways.
+//!   deeper, a line of old gold along its foot, every other one banded with glyphs whose pale
+//!   light runs round it; under each platform's middle a keel, an obelisk hanging point down with
+//!   a light at its tip that sheds motes into the dark; and lamps on chains under the ways. Its
+//!   tiers are whole courses of its masonry high, and every face of a tier the same stone in the
+//!   same light, so the courses and joints run on round it unbroken.
 //!
 //! All of it is drawn before any floor, back to front (`view::draw`), so the islands and
 //! everything on them stand in front of it.
@@ -72,8 +74,8 @@ pub const ICE: Style = Style { rock: "Ice Tomb Underside Rock", soil: "Ice Tomb 
 /// The Nexus islands at Christmas (tools/build_nexus_christmas.py): the same rock under a band of
 /// snow over soil, fading into the winter night's horizon.
 pub const WINTER: Style = Style { rock: "NI Sky Rock", soil: "NX Island Rim", haze: 0x343E72, temple: None };
-/// The Duat's platforms and ways (tools/build_duat.py): a temple upside down, its masonry lapis
-/// and basalt under a frieze of lapis and gold, fading into the Duat's night.
+/// The Duat's platforms and ways (tools/build_duat.py): a temple upside down, its masonry one
+/// dark slate-blue stone under a cornice and old gold, fading into the Duat's night.
 pub const DUAT: Style = Style { rock: "Duat Underside Rock", soil: "Duat Underside Rim", haze: 0x060A1C, temple: Some(&DUAT_TEMPLE) };
 
 /// A temple's pictures (grounds never on the map, tools/build_duat.py) and lights: each tier's
@@ -90,17 +92,17 @@ pub struct Temple {
     pub light: u32,
 }
 
-/// The Duat's: Djet's cyan and Neheh's lime in the lamps; under the dais the sun's gold, under
+/// The Duat's: oil lamps' warm white under the ways; under the dais the sun's pale gold, under
 /// each keeper's arena its own light.
 pub const DUAT_TEMPLE: Temple = Temple {
     lip: "Duat Underside Lip",
     glyph: "Duat Underside Glyph",
     keel: "Duat Underside Keel",
     lamp: "Duat Underside Lamp",
-    lamp_lights: &[0x27C6E4, 0x97DE26],
+    lamp_lights: &[0xF0D088, 0xF4DCA0],
     lights: &[
-        ("Duat Dais", 0xFFC24A),
-        ("Duat Sun", 0xFFC24A),
+        ("Duat Dais", 0xF0D8A0),
+        ("Duat Sun", 0xF0D8A0),
         ("Duat Marble", 0xF4F0FF),
         ("Duat Weighing Floor", 0xFFD86A),
         ("Duat Nebula Stone", 0x9AE8FF),
@@ -112,11 +114,13 @@ pub const DUAT_TEMPLE: Temple = Temple {
 
 /// A temple's tiers: each this much deeper than the one above, a square further in; this many
 /// at most (inside them the underside is flat, and the keel hangs from it).
-const TIER_H: f64 = 2.4;
+const TIER_H: f64 = 2.25;
 const TIERS: u8 = 6;
 /// The bands on a tier's face, top to bottom, in tiles (a picture's row is an eighth): the
 /// frieze under the rim (the first tier only), the glyphs (every other tier), the gilded foot.
-const FRIEZE: f64 = 0.75;
+/// Whatever bands a tier has, the masonry between them is whole courses (half a tile each:
+/// `TIER_H` less the foot, or less the foot and a frieze or the glyphs), so no course is cut.
+const FRIEZE: f64 = 0.5;
 const GLYPH: f64 = 0.5;
 const LIP: f64 = 0.25;
 
@@ -444,7 +448,8 @@ fn columns(world: &World, dist: &[Vec<u8>], level: u8, cx: i32, cy: i32, temple:
             let Some(d) = at(x, y) else { continue };
             let bottom = base - depth(d, x, y);
             let (fx, fy) = (x as f64, y as f64);
-            let tone = if temple { 0.95 + unit(hash(x, y, 13)) as f32 * 0.1 } else { 0.9 + unit(hash(x, y, 13)) as f32 * 0.2 };
+            // a temple's stone is all one (its faces side by side one wall), rock varies
+            let tone = if temple { 1.0 } else { 0.9 + unit(hash(x, y, 13)) as f32 * 0.2 };
             let sides = [
                 ([fx, fy], [fx + 1.0, fy], (0, -1)),
                 ([fx + 1.0, fy], [fx + 1.0, fy + 1.0], (1, 0)),
@@ -754,16 +759,14 @@ impl Undersides {
                             band(top, top - FRIEZE, pick(&frieze), stone(top), stone(top - FRIEZE));
                             top -= FRIEZE;
                         }
-                        // the masonry, a tile at a time, down to the glyphs (the second tier's
-                        // in Djet's cyan, the fourth's in Neheh's lime) and the gilded foot
+                        // the masonry, a tile at a time, down to the glyphs (on the second and
+                        // fourth tiers, each its own signs) and the gilded foot
                         let glyphs = f.tier == 1 || f.tier == 3;
                         let foot = f.bottom + LIP + if glyphs { GLYPH } else { 0.0 };
-                        // now and then a pilaster, gold down its middle, among the masonry
-                        let pilaster = f.pick % 5 == 0;
                         let mut course = 0;
                         while top - foot > 0.01 {
                             let low = (top - 1.0).max(foot);
-                            let rect = if pilaster { keel[(f.pick as usize + course) % keel.len()] } else { rock[(f.pick as usize + course) % rock.len()] };
+                            let rect = rock[(f.pick as usize + course) % rock.len()];
                             band(top, low, rect, stone(top), stone(low));
                             top = low;
                             course += 1;
@@ -774,7 +777,7 @@ impl Undersides {
                             let run = 0.5 + 0.5 * (secs * 1.6 - (mx + my) * 0.35 + f.tier as f32).sin();
                             let k = (0.62 + 0.38 * run.powf(3.0)) * (1.0 - 0.45 * at(top));
                             let c = hazed(k, at(top) * 0.4, 1.0);
-                            // half the pictures cyan, half lime
+                            // half the pictures the second tier's signs, half the fourth's
                             let half = (glyph.len() / 2).max(1);
                             let rect = glyph[(if f.tier == 1 { 0 } else { half }) + f.pick as usize % half];
                             band(top, top - GLYPH, rect, c, c);

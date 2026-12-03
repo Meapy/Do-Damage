@@ -109,13 +109,18 @@ RIM = {"BlendPriority": "12", "Rail": GOLD_RAIL}
 WAY = {"BlendPriority": "14", "Rail": GOLD_RAIL, "RailHeight": "0.45"}
 
 GROUNDS = {
-    # the dais: lapis, the sun he rolls at its middle, gold bands and rays round it, an outer ring
-    # of basalt set with stars
-    "Duat Dais": ("0x203572", PLATFORM, True),
-    "Duat Sun": ("0xB8382A", TRIM, True),
-    "Duat Gold Band": ("0xD4A22C", TRIM, True),
-    "Duat Hour": ("0x111C48", TRIM, True),
-    "Duat Night Band": ("0x131722", TRIM, True),
+    # the dais: its old blue-grey slabs, the sun he rolls at its middle polished smooth, two rings
+    # of darker stone round it and the night's twelve hours between them, every other one a shade
+    # deeper, then an outer ring of darker slabs
+    "Duat Dais": ("0x3A4657", PLATFORM, True),
+    "Duat Sun": ("0x46526A", TRIM, True),
+    "Duat Dais Ring": ("0x202836", TRIM, True),
+    "Duat Hour": ("0x323D52", TRIM, True),
+    "Duat Night Band": ("0x2A3342", TRIM, True),
+    # a band of gold inside the rim of the landings and the keepers' arenas; the Hall of Weighing's
+    # is lapis
+    "Duat Gold Band": ("0x8E7238", TRIM, True),
+    "Duat Lapis Band": ("0x203572", TRIM, True),
     "Duat Rim": ("0x1B2030", RIM, True),
     # the landings
     "Duat Starstone": ("0x131722", PLATFORM, True),
@@ -127,7 +132,7 @@ GROUNDS = {
     "Duat Forged Ash": ("0xA6F6FF", dict(PLATFORM, MinDamage="110", MaxDamage="140"), True),
     "Duat Nebula Stone": ("0x0A2D36", PLATFORM, True),
     "Duat Orrery Brass": ("0x8E5E20", PLATFORM, True),
-    "Duat Weighing Floor": ("0xC0AA7E", PLATFORM, True),
+    "Duat Weighing Floor": ("0xA8A396", PLATFORM, True),
     # Kheperu's show of force: the dais's slabs turning through his dark tones while he multiplies
     # (DuatMap.Swirl); never on the map
     "Duat Shade Violet": ("0x1C1034", PLATFORM, True),
@@ -136,7 +141,7 @@ GROUNDS = {
     "Duat Shade Void": ("0x050508", PLATFORM, True),
     # each keeper's arena, laid as players come to it (DuatMap.Motif): its trial's shape inlaid
     "Duat Chain Inlay": ("0x232733", PLATFORM, True),
-    "Duat Scale Inlay": ("0xA57818", PLATFORM, True),
+    "Duat Scale Inlay": ("0x2C4690", PLATFORM, True),
     "Duat Mirror Inlay": ("0x7890A8", PLATFORM, True),
     "Duat Hour Inlay": ("0xA57818", PLATFORM, True),
     "Duat Forge Seam": ("0x27C6E4", PLATFORM, True),
@@ -430,18 +435,18 @@ def dist(x, y, c):
 
 def pattern(name, dx, dy, r):
     """What's laid into a platform at (dx, dy) from its middle, else its own stone (None):
-    - the dais: the sun he rolls at its middle (red, as the old walls paint Ra's disc), a gold
-      band round it and twelve wedges out to a second band, every other one a deeper lapis (the
-      twelve hours of the night), then a ring of basalt set with stars;
-    - the Antechamber: a small sun and a band;
+    - the dais: the sun he rolls at its middle, a ring round it and twelve wedges out to a second
+      ring, every other one a shade deeper (the twelve hours of the night), then a ring of darker
+      slabs; all of it in the dais's own blue-grey stone, a shade apart, so it stays calm;
+    - the Antechamber: a small sun and a ring;
     - the landings and the Threshold: a gold band near their edge;
-    - each keeper's arena: a gold band inside its rim."""
+    - each keeper's arena: a gold band inside its rim (the Hall of Weighing's lapis)."""
     d = math.hypot(dx, dy)
     if name == "Dais":
         if d < 3.0:
             return "Duat Sun"
         if 4.1 <= d < 5.1 or 11.9 <= d < 12.9:
-            return "Duat Gold Band"
+            return "Duat Dais Ring"
         if 5.1 <= d < 11.9:
             # twelve wedges, the night's hours, every other one a deeper lapis
             return "Duat Hour" if int(math.atan2(dy, dx) / (2 * math.pi) * 12 + 12.5) % 2 else None
@@ -449,10 +454,11 @@ def pattern(name, dx, dy, r):
             return "Duat Night Band"
         return None
     if name == "Antechamber":
-        return "Duat Sun" if d < 1.6 else "Duat Gold Band" if 3.2 <= d < 4.2 else None
+        return "Duat Sun" if d < 1.6 else "Duat Dais Ring" if 3.2 <= d < 4.2 else None
     if r <= 6:
         return "Duat Gold Band" if r - 2.3 <= d < r - 1.3 else None
-    return "Duat Gold Band" if r - 2.6 <= d < r - 1.6 else None
+    band = "Duat Lapis Band" if name == "The Hall of Weighing" else "Duat Gold Band"
+    return band if r - 2.6 <= d < r - 1.6 else None
 
 
 def build_map():

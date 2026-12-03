@@ -6,8 +6,9 @@ floors that are laid in shapes (the gold bands, the inlays) fill their square ed
 squares side by side join into one line whichever way it runs.
 
 Under every platform and way the client hangs a temple upside down (client-rs islands.rs,
-`Temple`), drawn with the `Duat Underside` pictures: its masonry, the frieze under the rim, the
-gilded foot of each tier and the glowing glyphs of every other one (each the top rows of its
+`Temple`), drawn with the `Duat Underside` pictures: its masonry (one stone, every picture's
+joints in the same places, so the courses run on from face to face), the cornice under the rim,
+the old gold at each tier's foot and the glyphs of every other one (each the top rows of its
 picture, a row a pixel), the keel's faces, and the lamps hung under the ways."""
 import math
 import random
@@ -30,6 +31,7 @@ LIME = ("#223e06", "#4f8e10", "#97de26", "#e4ff9c")
 SILVER = ("#4a586c", "#7890a8", "#bcd2e2", "#f2fbff")
 NIGHT_LAPIS = ("#05091c", "#080f2a", "#0c1538", "#111c48", "#18275e", "#223478")
 CARNELIAN = ("#3a0a0a", "#6e1612", "#9c2a1e", "#c4402a", "#e8704a")
+OLD_GOLD = ("#2a1e0c", "#4a3818", "#6e5628", "#8e7238", "#ab8c4c", "#c8aa68")    # gold dulled with age
 
 
 def hexc(h):
@@ -102,38 +104,75 @@ def slab(seed, ramp, flecks=(), fleck_n=0, vein=None, soft=False):
     return t
 
 
+# the dais: slabs of the blue-grey stone it always was, the sun, its rings and the night's hours
+# laid in them quietly, a shade apart, so the floor stays calm under the fight
+DAIS = ("#222a36", "#2c3644", "#3a4657", "#3e4a5c", "#46526a", "#525e76")
+DAIS_HOUR = ("#1e2534", "#283042", "#323d52", "#364156", "#3e4a62", "#4a566e")
+DAIS_NIGHT = ("#181e2a", "#202836", "#2a3342", "#2e3848", "#36405a", "#424c66")
+PALE_GOLD = ("#4a3e26", "#6a5a38", "#8a7a52", "#a8966a")
+
+
+def flag(seed, ramp, fleck=None, odds=0.0):
+    """A square slab a tile, as the dais's always were: its joint along its top and left, a lit
+    line inside it, its face mottled a shade either way; now and then a fleck."""
+    rnd = random.Random(seed)
+    t = Tile(ramp[2])
+    for y in range(8):
+        for x in range(8):
+            c = rnd.choice((ramp[2], ramp[3], ramp[2], mix(ramp[2], ramp[3], .5)))
+            if x == 0 or y == 0:
+                c = ramp[1]
+            elif x == 1 or y == 1:
+                c = ramp[4]
+            elif fleck and rnd.random() < odds:
+                c = fleck
+            t.set(x, y, c)
+    return t
+
+
 def dais(seed):
-    # lapis, flecked with pyrite as lapis is, now and then a pale vein of calcite
-    return slab(seed, LAPIS, flecks=(GOLD[2], GOLD[3], GOLD[1]), fleck_n=(0, 1, 2, 1)[seed % 4],
-                vein=LAPIS[4] if seed % 3 == 1 else None, soft=True)
+    return flag(seed + 1, DAIS, DAIS[5], .03)
 
 
 def sun(seed):
-    # the sun he rolls, red as the old walls paint Ra's disc: carnelian, polished, a fleck of
-    # gold here and there (its gold ring is the band round it)
-    rnd = random.Random(seed)
-    t = Tile(CARNELIAN[2])
+    # the sun he rolls, at the dais's middle: one disc of the stone polished smooth (no joints),
+    # a shade lighter, flecked with pale gold
+    rnd = random.Random(seed + 3)
+    t = Tile(DAIS[4])
     for y in range(8):
         for x in range(8):
             r = rnd.random()
-            t.set(x, y, CARNELIAN[2] if r < .55 else CARNELIAN[3] if r < .8 else CARNELIAN[1])
-    x, y = rnd.randint(1, 6), rnd.randint(1, 6)
-    t.set(x, y, GOLD[3])
-    if seed % 2:
-        t.set(x + 1, y, CARNELIAN[4])
+            t.set(x, y, DAIS[4] if r < .7 else mix(DAIS[4], DAIS[3], .5) if r < .93 else DAIS[5])
+    if seed % 2 == 0:
+        t.set(rnd.randint(1, 6), rnd.randint(1, 6), PALE_GOLD[3])
+    return t
+
+
+def dais_ring(seed):
+    # the rings round the sun: a line of darker stone inlaid, unjointed so it runs on unbroken, a
+    # stud of pale gold in it now and then
+    rnd = random.Random(seed + 9)
+    t = Tile(DAIS_NIGHT[1])
+    for y in range(8):
+        for x in range(8):
+            t.set(x, y, DAIS_NIGHT[1] if rnd.random() < .7 else DAIS_NIGHT[2])
+    if seed % 2 == 0:
+        x, y = rnd.randint(2, 5), rnd.randint(2, 5)
+        t.set(x, y, PALE_GOLD[3]); t.set(x + 1, y + 1, PALE_GOLD[1])
     return t
 
 
 def gold_band(seed):
-    # a band of gold laid in the stone: beaten, not mirror-bright (bright gold blooms), a glint
+    # a band of old gold laid in the stone: beaten and dulled with age, so it frames the floor
+    # without glaring (bright gold blooms), a glint now and then
     rnd = random.Random(seed)
-    t = Tile(GOLD[2])
+    t = Tile(OLD_GOLD[3])
     for y in range(8):
         for x in range(8):
             r = rnd.random()
-            t.set(x, y, GOLD[2] if r < .55 else GOLD[3] if r < .88 else mix(GOLD[2], GOLD[1], .5))
-    x, y = rnd.randint(1, 6), rnd.randint(1, 6)
-    t.set(x, y, GOLD[4])
+            t.set(x, y, OLD_GOLD[3] if r < .55 else OLD_GOLD[2] if r < .85 else OLD_GOLD[4])
+    if seed % 2 == 0:
+        t.set(rnd.randint(1, 6), rnd.randint(1, 6), OLD_GOLD[5])
     return t
 
 
@@ -149,28 +188,22 @@ def ray(seed):
 
 
 def hour(seed):
-    # one of the night's twelve hours, a wedge of the dais between his sun's rings: a deeper
-    # lapis, a star of the hour in one slab in six
-    rnd = random.Random(seed)
-    t = slab(seed + 21, NIGHT_LAPIS, flecks=(GOLD[2],), fleck_n=seed % 2, soft=True)
+    # one of the night's twelve hours, every other wedge between the rings: the slabs a shade
+    # deeper and bluer, a pale star in one in six
+    t = flag(seed + 21, DAIS_HOUR)
     if seed == 0:
-        x, y = rnd.randint(2, 5), rnd.randint(2, 5)
-        t.set(x, y, GOLD[4])
-        t.set(x + 1, y, GOLD[2]); t.set(x - 1, y, GOLD[2]); t.set(x, y - 1, GOLD[2]); t.set(x, y + 1, GOLD[2])
+        t.set(4, 4, PALE_GOLD[3])
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            t.set(4 + dx, 4 + dy, DAIS_HOUR[5])
     return t
 
 
 def night_band(seed):
-    # the dais's outer ring: basalt set with the hours' stars
-    rnd = random.Random(seed)
-    t = slab(seed + 11, BASALT, soft=True)
+    # the dais's outer ring, past the hours: darker slabs, a faint star in some
+    t = flag(seed + 11, DAIS_NIGHT)
     if seed % 2 == 0:
-        x, y = rnd.randint(2, 5), rnd.randint(2, 5)
-        t.set(x, y, GOLD[5])
-        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            t.set(x + dx, y + dy, GOLD[2])
-    else:
-        t.set(rnd.randint(1, 6), rnd.randint(1, 6), CYAN[2] if seed % 4 == 1 else GOLD[3])
+        rnd = random.Random(seed)
+        t.set(rnd.randint(2, 6), rnd.randint(2, 6), "#8890a8")
     return t
 
 
@@ -246,25 +279,34 @@ def marble(seed):
     return t
 
 
+# the Hall of Weighing: the Hall of the Two Truths, pale limestone (a cool white, not the ways'
+# sand), its scales and the band inside its rim lapis lazuli flecked with pyrite
+LIMESTONE = ("#6a665e", "#8a857a", "#a8a396", "#b6b1a3", "#c6c1b2", "#d6d2c4")
+
+
 def weighing(seed):
-    # the Hall of Weighing: pale sandstone slabs set in black basalt, now and then a feather of
-    # gold let into one
-    t = Tile(SAND[4])
-    rnd = random.Random(seed)
+    # limestone slabs, their joints soft (no dark grout), one in six with Ma'at's feather cut
+    # into it in low relief
+    t = flag(seed + 5, LIMESTONE, LIMESTONE[1], .02)
+    if seed % 6 == 5:
+        stamp(t, ["..a", ".ab", ".ab", "ab.", "a.."], {"a": LIMESTONE[2], "b": LIMESTONE[4]}, 3, 2)
+    return t
+
+
+def lapis_inlay(seed, ramp=LAPIS, lift=0):
+    # lapis laid in the floor, unjointed so a shape runs on unbroken: its blue mottled, its
+    # pyrite's gold flecks and a pale vein of calcite
+    rnd = random.Random(seed + 13)
+    t = Tile(ramp[3 + lift])
     for y in range(8):
         for x in range(8):
             r = rnd.random()
-            t.set(x, y, SAND[4] if r < .6 else SAND[5] if r < .8 else SAND[3])
-    for k in range(8):
-        t.set(k, 0, BASALT[1])
-        t.set(0, k, BASALT[1])
-        t.set(k, 1, SAND[5])
-        t.set(1, k, SAND[5])
-        t.set(k, 7, SAND[2])
-        t.set(7, k, SAND[2])
-    t.set(0, 0, BASALT[0])
+            t.set(x, y, ramp[3 + lift] if r < .55 else ramp[2 + lift] if r < .85 else ramp[4 + lift])
+    if seed % 2 == 0:
+        t.set(rnd.randint(1, 6), rnd.randint(1, 6), GOLD[3] if seed % 4 else GOLD[2])
     if seed % 3 == 2:
-        stamp(t, ["..a", ".ab", ".ab", "ab.", "c.."], {"a": GOLD[3], "b": GOLD[4], "c": GOLD[2]}, 3, 2)
+        x, y = rnd.randint(0, 5), rnd.randint(0, 7)
+        t.set(x, y, ramp[5]); t.set(x + 1, y, ramp[4 + lift]); t.set(x + 2, y, ramp[5])
     return t
 
 
@@ -370,9 +412,8 @@ def chain_inlay(seed):
 
 
 def scale_inlay(seed):
-    # gold, darker than the hall's own bands
-    t = ray(seed + 31)
-    return t
+    # the scales on the Hall's floor: lapis, a shade brighter than the band inside its rim
+    return lapis_inlay(seed + 31, lift=1)
 
 
 def mirror_inlay(seed):
@@ -436,14 +477,16 @@ FLOORS = {
     # name: (picture of seed, how many)
     "Duat Dais": (dais, 4),
     "Duat Sun": (sun, 3),
+    "Duat Dais Ring": (dais_ring, 4),
     "Duat Gold Band": (gold_band, 3),
+    "Duat Lapis Band": (lapis_inlay, 3),
     "Duat Hour": (hour, 6),
     "Duat Night Band": (night_band, 4),
     "Duat Rim": (rim, 3),
     "Duat Starstone": (starstone, 4),
     "Duat Path": (path, 4),
     "Duat Marble": (marble, 8),
-    "Duat Weighing Floor": (weighing, 4),
+    "Duat Weighing Floor": (weighing, 6),
     "Duat Nebula Stone": (nebula, 4),
     "Duat Orrery Brass": (orrery, 4),
     "Duat Ember Ash": (forge, 3),
@@ -473,112 +516,100 @@ def floor_tiles(name):
 # -------------------------------------------------------------------------------------------------
 # the temple under the platforms (client-rs islands.rs)
 
+# the temple's stone: one dark slate-blue, a shade lighter than the night it hangs in, its gold
+# dulled with age; its light a pale turquoise, its lamps an oil lamp's warm white
+STONE = ("#0b0e18", "#121726", "#1a2032", "#222a40", "#2c3550", "#3a4566")
+GLYPH_LIGHT = ("#123a42", "#2a6e78", "#5aa8b0", "#a4dcdc")
+
+
 def masonry(seed):
-    # ashlar of basalt and lapis: two courses a picture, their joints staggered
+    """Ashlar, two courses a picture: every picture's joints in the same places (the first
+    course's at its left edge, the second's at its middle), so the faces side by side lay one
+    running bond and the courses run on round each tier unbroken; the stones differ only in their
+    grain, one in six with a sign cut in it."""
     rnd = random.Random(seed)
-    t = Tile(BASALT[3])
-    off = (0, 3, 5)[seed % 3]
+    t = Tile(STONE[2])
     for y in range(8):
-        course = y // 4
-        ramp = LAPIS if (course + seed) % 3 == 0 else BASALT
         for x in range(8):
             r = rnd.random()
-            t.set(x, y, ramp[2] if r < .6 else ramp[3] if r < .85 else ramp[1])
-        if y % 4 == 0:
-            for x in range(8):
-                t.set(x, y, ramp[4])
-        if y % 4 == 3:
-            for x in range(8):
-                t.set(x, y, BASALT[0])
+            t.set(x, y, STONE[2] if r < .6 else STONE[3] if r < .82 else mix(STONE[2], STONE[1], .5))
     for course in (0, 1):
-        jx = (off + course * 4) % 8
-        for y in range(course * 4, course * 4 + 4):
-            t.set(jx, y, BASALT[0])
-            t.set((jx + 1) % 8, y, BASALT[4] if y % 4 != 3 else BASALT[0])
-    if seed % 4 == 3:
-        t.set(rnd.randint(1, 6), rnd.choice((1, 2, 5, 6)), GOLD[2])
+        y0, jx = course * 4, course * 4
+        for x in range(8):
+            t.set(x, y0, STONE[3] if (x + seed) % 5 else STONE[4])     # its lit top
+            t.set(x, y0 + 3, STONE[0])                                  # the joint under it
+        for y in range(y0, y0 + 3):
+            t.set(jx, y, STONE[0])
+            t.set((jx + 1) % 8, y, STONE[3])
+    if seed % 6 == 5:
+        stamp(t, ["a.a", "aaa"], {"a": STONE[1]}, 3, 1)
     return t
 
 
 def frieze(seed):
-    # under the rim: a band of lapis set with gold signs (a star, an ankh, an eye, a scarab), a
-    # gold line under it (six rows show)
-    t = Tile(LAPIS[2])
-    rnd = random.Random(seed)
-    for y in range(8):
-        for x in range(8):
-            t.set(x, y, LAPIS[2] if rnd.random() < .75 else LAPIS[3])
+    # under the rim (four rows show): the slab's shadow, a lit moulding, a row of dentils, a line
+    # of old gold
+    t = Tile(STONE[2])
     for x in range(8):
-        t.set(x, 0, BASALT[0])
-        t.set(x, 5, GOLD[3])
-        t.set(x, 6, GOLD[1])
-        t.set(x, 7, BASALT[1])
-    sign = [
-        ["..a..", ".aba.", "..a.."],          # a star
-        [".aa.", "a..a", ".aa.", "aaaa"],     # an ankh, squashed into the band
-        ["aaaa.", "abba.", ".aaa."],          # an eye
-        [".a.a.", "aaaaa", ".a.a."],          # a scarab
-    ][seed % 4]
-    pal = {"a": GOLD[3], "b": GOLD[5]}
-    stamp(t, sign, pal, 2 if len(sign[0]) < 5 else 1, 1)
+        t.set(x, 0, STONE[0])
+        t.set(x, 1, STONE[4] if (x + seed) % 4 else STONE[5])
+        t.set(x, 2, STONE[3] if x % 3 != 2 else STONE[0])
+        t.set(x, 3, OLD_GOLD[3] if (x + seed) % 4 else OLD_GOLD[4])
+        for y in range(4, 8):
+            t.set(x, y, STONE[1])
     return t
 
 
 def lip(seed):
-    # a tier's gilded foot (two rows show); below them the gold goes on darker
-    t = Tile(GOLD[2])
+    # a tier's foot (two rows show): a line of old gold, its shadow under it
+    t = Tile(OLD_GOLD[1])
     for x in range(8):
-        t.set(x, 0, GOLD[4] if (x + seed) % 4 else GOLD[5])
-        t.set(x, 1, GOLD[2] if (x + seed) % 3 else GOLD[1])
+        t.set(x, 0, OLD_GOLD[4] if (x + seed) % 5 else OLD_GOLD[5])
+        t.set(x, 1, OLD_GOLD[2])
         for y in range(2, 8):
-            t.set(x, y, GOLD[1] if y % 2 else GOLD[2])
+            t.set(x, y, OLD_GOLD[1] if y % 2 else OLD_GOLD[2])
     return t
 
 
 def glyphs(seed):
-    # every other tier's band of glyphs (four rows show): his signs cut through the basalt, his
+    # every other tier's band of glyphs (four rows show): his signs cut through the stone, a pale
     # light behind them (the client runs it round the tier)
-    t = Tile(BASALT[1])
-    ramp = CYAN if seed < 2 else LIME
+    t = Tile(STONE[1])
     for x in range(8):
-        t.set(x, 0, BASALT[0])
-        t.set(x, 3, BASALT[0])
+        t.set(x, 0, STONE[0])
     sign = [
-        ["a.ba", "a..b", "abba"][::1],
+        ["a.ba", "a..b", "abba"],
         ["b.a.", "baaa", "b.a."],
         [".ab.", "a..a", ".ba."],
         ["aab.", "..b.", ".aab"],
     ][seed % 4]
-    stamp(t, [r.ljust(4, ".") * 2 for r in sign], {"a": ramp[2], "b": ramp[3]}, 0, 1)
-    for x in range(8):
-        for y in range(4, 8):
-            t.set(x, y, BASALT[1])
+    stamp(t, [r.ljust(4, ".") * 2 for r in sign], {"a": GLYPH_LIGHT[1], "b": GLYPH_LIGHT[2]}, 0, 1)
     return t
 
 
 def keel(seed):
-    # the keel's faces: basalt, a column of gold signs down its middle, lit on its left
+    # the keel's faces: the stone, a column of old gold signs down its middle, lit on its left
     rnd = random.Random(seed)
-    t = Tile(BASALT[2])
+    t = Tile(STONE[2])
     for y in range(8):
         for x in range(8):
             r = rnd.random()
-            t.set(x, y, BASALT[2] if r < .6 else BASALT[3] if r < .85 else BASALT[1])
-        t.set(0, y, BASALT[4])
-        t.set(7, y, BASALT[0])
+            t.set(x, y, STONE[2] if r < .6 else STONE[3] if r < .85 else STONE[1])
+        t.set(0, y, STONE[4])
+        t.set(7, y, STONE[0])
     for y in range(8):
-        t.set(3, y, GOLD[1])
-        t.set(4, y, GOLD[1])
+        t.set(3, y, OLD_GOLD[1])
+        t.set(4, y, OLD_GOLD[1])
     marks = [(1, "a"), (2, "b"), (4, "a"), (5, "a"), (6, "b")] if seed % 2 else [(0, "b"), (2, "a"), (3, "a"), (5, "b"), (7, "a")]
     for y, k in marks:
-        t.set(3, y, GOLD[3] if k == "a" else GOLD[4])
-        t.set(4, y, GOLD[2] if k == "a" else GOLD[3])
+        t.set(3, y, OLD_GOLD[3] if k == "a" else OLD_GOLD[4])
+        t.set(4, y, OLD_GOLD[2] if k == "a" else OLD_GOLD[3])
     return t
 
 
 def lamp(seed):
-    # a lamp hung under a way: a gold cage round Djet's cyan (or Neheh's lime) light
-    ramp = (CYAN, LIME)[seed % 2]
+    # a lamp hung under a way: a cage of old gold round an oil flame's warm white
+    flame = (("#fff4d8", "#f0d088", "#c89a48"), ("#fff8e8", "#f4dca0", "#d0a858"))[seed % 2]
     img = Image.new("RGBA", (8, 8), (0, 0, 0, 0))
     rows = [
         "...g....",
@@ -590,7 +621,7 @@ def lamp(seed):
         "...g....",
         "........",
     ]
-    pal = {"g": GOLD[2], "G": GOLD[4], "W": "#ffffff", "L": ramp[3], "l": ramp[2]}
+    pal = {"g": OLD_GOLD[2], "G": OLD_GOLD[4], "W": flame[0], "L": flame[1], "l": flame[2]}
     for y, row in enumerate(rows):
         for x, ch in enumerate(row):
             if ch in pal:
@@ -602,25 +633,26 @@ def lamp(seed):
 
 
 def rim_face(seed):
-    """Where a floor's edge drops (a ground's `<Face>`, the slab's side, three rows show): gold."""
-    t = Tile(GOLD[2])
+    """Where a floor's edge drops (a ground's `<Face>`, the slab's side, three rows show): a line of
+    old gold over the stone."""
+    t = Tile(STONE[1])
     for x in range(8):
-        t.set(x, 0, GOLD[5] if (x + seed) % 5 == 0 else GOLD[4])
-        t.set(x, 1, GOLD[3])
-        t.set(x, 2, GOLD[1])
+        t.set(x, 0, OLD_GOLD[5] if (x + seed) % 5 == 0 else OLD_GOLD[4])
+        t.set(x, 1, OLD_GOLD[3])
+        t.set(x, 2, OLD_GOLD[1])
         for y in range(3, 8):
-            t.set(x, y, LAPIS[1])
+            t.set(x, y, STONE[1])
     return t.image()
 
 
 UNDERSIDES = {
     # name: (minimap colour, picture of seed, how many)
-    "Duat Underside Rock": ("0x131722", masonry, 6),
-    "Duat Underside Rim": ("0x18295E", frieze, 4),
-    "Duat Underside Lip": ("0xD4A22C", lip, 2),
-    "Duat Underside Glyph": ("0x27C6E4", glyphs, 4),
-    "Duat Underside Keel": ("0x131722", keel, 2),
-    "Duat Underside Lamp": ("0xD4A22C", lamp, 2),
+    "Duat Underside Rock": ("0x1A2032", masonry, 6),
+    "Duat Underside Rim": ("0x2C3550", frieze, 4),
+    "Duat Underside Lip": ("0x8E7238", lip, 2),
+    "Duat Underside Glyph": ("0x2A6E78", glyphs, 4),
+    "Duat Underside Keel": ("0x1A2032", keel, 2),
+    "Duat Underside Lamp": ("0xF0D088", lamp, 2),
 }
 
 
