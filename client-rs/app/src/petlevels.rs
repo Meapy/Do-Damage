@@ -169,7 +169,9 @@ pub fn heal(amount: i32, level: i32, max: i32, base_max: i32, tune: f32) -> i32 
     ((amount as f32 * heal_scale(level, max, base_max) * tune) as f64).round_ties_even() as i32
 }
 
-/// Its damage a second at `level`, from its stone's.
+/// Its damage a second at `level`, from its stone's (its kit alone: the window shows
+/// `effective_dps`; this stays to check the curve against the server's).
+#[cfg(test)]
 pub fn dps(dps: i32, level: i32, max: i32, base_max: i32) -> i32 {
     ((dps as f32 * damage_scale(level, max, base_max)) as f64).round_ties_even() as i32
 }
