@@ -24,7 +24,7 @@ namespace WorldServer.logic.behaviors
         {
             ("The Broken Wall", "The Warden of the Seal", "Trial North"),
             ("The Hall of Weighing", "The Weigher of Stars", "Trial East"),
-            ("The Nebula Shoals", "Apepheth, the Coil Unending", "Trial South"),
+            ("The Nebula Shoals", "The Mirror of the Ka", "Trial South"),
             ("The Orrery", "The Hour Keeper", "Trial West"),
             ("The Forge of Stars", "The Starwright", "Trial North"),
         };
@@ -108,8 +108,8 @@ namespace WorldServer.logic.behaviors
         }
     }
 
-    // One run of the Duat: the order of his boss phases, his keepers and their trials (random each
-    // run), which way is open, and how the trials went.
+    // One run of the Duat: the order of his boss phases and his keepers (random each run), which
+    // way is open, and how the keepers' trials went.
     internal class DuatRun
     {
         private static readonly ConditionalWeakTable<World, DuatRun> Runs = new();
@@ -120,24 +120,47 @@ namespace WorldServer.logic.behaviors
         // Many Forms, all four at once
         public readonly List<string> Patterns;
         public readonly List<(string Platform, string Keeper)> Keepers;
-        // each keeper's trial (the Duat Trial's states): one objective per keeper
-        public readonly List<string> Trials;
-        public int Round;                                   // 0..4: boss phase, keeper, free damage
+        public int Round;                                   // 0..4: a boss phase, then a keeper
         public string Platform;                             // the current keeper's
         public readonly HashSet<string> Open = new();
-        public bool Objective;                              // the current trial's objective, met so far
-        public bool Passed;                                 // the last trial
+        public bool Passed;                                 // the last keeper's trial
+        public bool Failed;                                 // the current keeper's trial, lost before the clock ran out
         public int Failures;                                // trials failed: each Unmades everyone once more
         public double Until;                                // the health his current stretch ends at (a fraction)
         public bool Cancelled;                              // four trials failed: the run is over
         public readonly HashSet<int> CrawlDone = new();     // players whose opening crawl is over (/skipcrawl)
+        // what the current keeper's trial has put in the world, and the squares it has changed:
+        // all gone, and the floor back as it was, when the trial ends (DuatConductor.EndKeeper)
+        public readonly List<Entity> Things = new();
+        public readonly List<(int X, int Y, ushort Ground)> Painted = new();
 
         public DuatRun()
         {
             var rnd = new Random();
             Patterns = new List<string> { "Spiral", "Flames", "Stillness", "Shadows" }.OrderBy(_ => rnd.Next()).Append("Forms").ToList();
             Keepers = DuatLayout.Keepers.Select(k => (k.Platform, k.Keeper)).OrderBy(_ => rnd.Next()).ToList();
-            Trials = new List<string> { "Blade", "Scales", "Stones", "Echo", "Sigils" }.OrderBy(_ => rnd.Next()).ToList();
+        }
+
+        // whatever the current trial made goes with it, and its floor comes back
+        public void ClearTrial(World world)
+        {
+            foreach (var e in Things)
+                if (e?.World == world)
+                    world.LeaveWorld(e);
+            Things.Clear();
+            if (Painted.Count > 0)
+            {
+                var map = world.Map;
+                foreach (var (x, y, ground) in Painted)
+                {
+                    var tile = map[x, y];
+                    tile.TileId = ground;
+                    tile.UpdateCount++;
+                }
+                Painted.Clear();
+                foreach (var player in world.Players.Values)
+                    player.UpdateTiles();
+            }
         }
     }
 
@@ -146,6 +169,7 @@ namespace WorldServer.logic.behaviors
         public const uint Cyan = 0xFF27C6E4;
         public const uint Lime = 0xFF97DE26;
         public const uint Gold = 0xFFF2C14E;
+        public const uint Turquoise = 0xFF4AE0D0;
         public const string Kheperu = "Kheperu, the Many-Formed";
 
         public static State FindState(Entity host, string name)
@@ -186,26 +210,38 @@ namespace WorldServer.logic.behaviors
                 Pos1 = new Position(0.25f, 3),
                 Color = new ARGB(color),
             }, e);
+
+        public static void Blast(World world, Entity at, float radius, uint color)
+        {
+            var pos = new Position(at.X, at.Y);
+            world.BroadcastIfVisible(new ShowEffect
+            {
+                EffectType = EffectType.BlastWave,
+                TargetObjectId = at.Id,
+                Pos1 = pos,
+                Pos2 = new Position(radius, 0),
+                Color = new ARGB(color),
+            }, ref pos);
+        }
     }
 
     // The Duat Heart (invisible, on the dais) runs the run: Kheperu's show of force, then five
-    // rounds of a boss phase on the dais (a pattern, until he is down to the round's mark), a keeper
-    // (its way opens; a trial on its platform: an objective and a time limit), and free damage back
-    // on the dais (his armour broken and cursed if the trial was passed); then the Unbound and his
-    // last form. Which pattern, which keeper and which trial come when is random. Every failed
-    // trial Unmades everyone once more, a fifth off every stat; the fourth cancels the run: every
-    // monster is gone, and the players are left to wander. It seals every stair and bridge that
-    // isn't open (whoever steps onto a sealed one is put back where they came from) and tells
-    // Kheperu what comes next (his states, BehaviorDb.Duat.cs).
+    // rounds of a boss phase on the dais (a pattern, until he is down to the round's mark) and a
+    // keeper (its way opens; the keeper is the trial: its own objective, on its own platform,
+    // against the clock); then the Unbound and his last form. Which pattern and which keeper come
+    // when is random. Every failed trial Unmades everyone once more, a fifth off every stat; the
+    // fourth cancels the run: every monster is gone, and the players are left to wander. It seals
+    // every stair and bridge that isn't open (whoever steps onto a sealed one is put back where
+    // they came from) and tells Kheperu what comes next (his states, BehaviorDb.Duat.cs).
     internal class DuatConductor : Behavior
     {
-        private enum Phase { Spawn, Waiting, Force, Boss, KeeperGo, KeeperFight, KeeperDone, Free, Finale, End, Cancelled }
+        private enum Phase { Spawn, Waiting, Force, Boss, KeeperGo, KeeperFight, KeeperDone, Finale, End, Cancelled }
 
-        // his health, round by round: a boss phase takes 9%, the free damage after its keeper 7%
-        // (five rounds: down to 20%), and the Unbound the rest, down to 3% and his ending
-        private const double BossShare = 0.09, FreeShare = 0.07;
-        // a keeper's trial: from the first player reaching its platform, kill it and meet the
-        // objective within this
+        // his health: each round's boss phase takes 16% (five rounds: down to 20%), and the Unbound
+        // the rest, down to 3% and his ending
+        private const double BossShare = 0.16;
+        // a keeper's trial: from the first player reaching its platform, meet its objective (the
+        // Hour Keeper's: kill it) within this
         public const int TrialMs = 180000;
         // after a keeper falls: anyone not back on the dais by then is brought back
         private const int WalkBackMs = 60000;
@@ -225,10 +261,12 @@ namespace WorldServer.logic.behaviors
             public bool Judged;
             public int TrialMs;
             public int Warned;
-            public Entity Trial;
-            // the opening crawl: who has come in, and how long each still held has been
+            // the opening crawl: the accounts that have been in, who is held and for how long, and
+            // whether each may skip it
+            public readonly HashSet<int> Accounts = new();
             public readonly HashSet<int> Seen = new();
             public readonly Dictionary<int, int> Held = new();
+            public readonly Dictionary<int, bool> Skippable = new();
         }
 
         protected override void OnStateEntry(Entity host, TickTime time, ref object state) => state = new Run();
@@ -287,23 +325,13 @@ namespace WorldServer.logic.behaviors
                     break;
 
                 case Phase.KeeperDone:
-                    // they walk back to him; the free damage starts as the first of them reaches the
-                    // dais (anyone left behind is brought back in the end)
+                    // they walk back to him; his next boss phase starts as the first of them
+                    // reaches the dais (anyone left behind is brought back in the end)
                     if (run.Ms > 1500 && DuatUtil.Living(world).Any(p => DuatLayout.OnPlatform(p, DuatLayout.Dais)) || run.Ms > WalkBackMs)
                     {
-                        if (run.Ms > WalkBackMs)
-                            Home(world, time);
-                        duat.Until = 1 - (duat.Round + 1) * (BossShare + FreeShare);
-                        if (k != null)
-                            DuatUtil.Switch(k, duat.Passed ? "Open Won" : "Open Lost");
-                        Go(run, Phase.Free);
-                    }
-                    break;
-
-                case Phase.Free:
-                    if (k != null && st == "Rest" && run.Ms > 500)
-                    {
                         duat.Round++;
+                        if (k == null)
+                            break;
                         if (duat.Round < duat.Keepers.Count)
                             Boss(world, time, run, duat, k);
                         else
@@ -333,7 +361,7 @@ namespace WorldServer.logic.behaviors
         {
             Home(world, time);
             duat.Open.Clear();
-            duat.Until = 1 - duat.Round * (BossShare + FreeShare) - BossShare;
+            duat.Until = 1 - (duat.Round + 1) * BossShare;
             DuatUtil.Switch(k, duat.Patterns[duat.Round]);
             Go(run, Phase.Boss);
         }
@@ -343,6 +371,7 @@ namespace WorldServer.logic.behaviors
         {
             var (platform, keeper) = duat.Keepers[duat.Round];
             duat.Platform = platform;
+            duat.Failed = false;
             duat.Open.Clear();
             foreach (var w in DuatLayout.WayTo(platform))
                 duat.Open.Add(w);
@@ -350,10 +379,10 @@ namespace WorldServer.logic.behaviors
             Go(run, Phase.KeeperGo);
         }
 
-        // A keeper's fight and its trial. The trial starts as the first player reaches the platform:
-        // its objective laid there (the Duat Trial, on the platform's middle) and the clock running.
-        // Passed if the keeper falls in time with the objective met; failed on the clock running out
-        // (the keeper fights on) or the keeper falling with the objective unmet.
+        // A keeper's trial. It waits, out of reach, until the first player reaches its platform;
+        // then its trial starts (its "Trial" state) and the clock runs. Passed when it falls (its
+        // objective met, or the Hour Keeper killed); failed when the clock runs out or its trial
+        // is lost (DuatRun.Failed), and then it leaves.
         private static void Fight(World world, TickTime time, Run run, DuatRun duat, Enemy k)
         {
             var (platform, keeper) = duat.Keepers[duat.Round];
@@ -362,12 +391,10 @@ namespace WorldServer.logic.behaviors
             {
                 run.Started = true;
                 run.TrialMs = 0;
-                duat.Objective = false;
-                var p = DuatLayout.Platform(platform);
-                run.Trial = world.CreateNewEntity("Duat Trial", p.X, p.Y, DuatLayout.Height(p.Floor));
-                if (run.Trial != null)
-                    DuatUtil.Switch(run.Trial, duat.Trials[duat.Round]);
-                DuatUtil.Say(world, k, DuatUtil.Kheperu, "Three minutes. Pass my trial before my keeper falls.");
+                DuatUtil.Switch(foe, "Trial");
+                DuatUtil.Say(world, k, DuatUtil.Kheperu, keeper == "The Hour Keeper"
+                    ? "Three minutes. Kill my Hour Keeper before its hours run out."
+                    : "Three minutes. Pass my keeper's trial.");
             }
             if (run.Started && !run.Judged)
             {
@@ -383,9 +410,11 @@ namespace WorldServer.logic.behaviors
                     });
                     run.Warned++;
                 }
-                if (left <= 0)
+                if (left <= 0 || duat.Failed)
                 {
-                    Judge(world, run, duat, k, false, "Too slow. ");
+                    Judge(world, run, duat, k, false, left <= 0 ? "Too slow. " : "");
+                    if (foe != null)
+                        DuatUtil.Switch(foe, "Leave");
                     if (duat.Cancelled)
                         return;
                 }
@@ -393,24 +422,24 @@ namespace WorldServer.logic.behaviors
             if (run.Ms > 2000 && foe == null)
             {
                 if (!run.Judged)
-                    Judge(world, run, duat, k, run.Started && duat.Objective, "");
+                    Judge(world, run, duat, k, true, "");
                 if (duat.Cancelled)
                     return;
+                duat.ClearTrial(world);
                 DuatUtil.Say(world, k, DuatUtil.Kheperu, KeeperFallen[Math.Min(duat.Round, KeeperFallen.Length - 1)]);
                 Go(run, Phase.KeeperDone);
             }
         }
 
-        // how the trial went: passed, he'll give them free damage; failed, everyone in the Duat is
-        // Unmade once more, and the fourth failure ends the run
+        // how the trial went: failed, everyone in the Duat is Unmade once more, and the fourth
+        // failure ends the run
         private static void Judge(World world, Run run, DuatRun duat, Enemy k, bool passed, string why)
         {
             run.Judged = true;
             duat.Passed = passed;
-            EndTrial(run);
             if (passed)
             {
-                DuatUtil.Say(world, k, DuatUtil.Kheperu, "...So. You passed my trial. Come back to me, and strike while I let you.");
+                DuatUtil.Say(world, k, DuatUtil.Kheperu, "...So. You passed my keeper's trial. Come back to me.");
                 return;
             }
             duat.Failures++;
@@ -424,17 +453,7 @@ namespace WorldServer.logic.behaviors
                 p.SetUnmade(duat.Failures);
                 p.SendInfo($"Unmade: every stat {p.Unmade * Player.UnmadePercent}% lower while you are in the Duat. Fail {FailuresToCancel - duat.Failures} more and it is over.");
             }
-            DuatUtil.Say(world, k, DuatUtil.Kheperu, why + "You failed my trial. I take a little of what you are.");
-        }
-
-        private static void EndTrial(Run run)
-        {
-            if (run.Trial?.World == null)
-                return;
-            // its objective's things go with it
-            DuatUtil.Switch(run.Trial, "Idle");
-            run.Trial.World.LeaveWorld(run.Trial);
-            run.Trial = null;
+            DuatUtil.Say(world, k, DuatUtil.Kheperu, why + "You failed my keeper's trial. I take a little of what you are.");
         }
 
         // The fourth failure: the run is over. He and every monster are gone, every way opens, and
@@ -443,19 +462,12 @@ namespace WorldServer.logic.behaviors
         {
             duat.Cancelled = true;
             DuatUtil.Say(world, k, DuatUtil.Kheperu, "Four times you have failed me. There is nothing here for you. Wander my Duat, little things, for as long as you like.");
+            duat.ClearTrial(world);
             foreach (var e in world.Enemies.Values.ToList())
             {
                 if (e.World != world)
                     continue;
-                var at = new Position(e.X, e.Y);
-                world.BroadcastIfVisible(new ShowEffect
-                {
-                    EffectType = EffectType.BlastWave,
-                    TargetObjectId = e.Id,
-                    Pos1 = at,
-                    Pos2 = new Position(2, 0),
-                    Color = new ARGB(0xFFFFFFFF),
-                }, ref at);
+                DuatUtil.Blast(world, e, 2, 0xFFFFFFFF);
                 world.LeaveWorld(e);
             }
             duat.Open.Clear();
@@ -486,13 +498,13 @@ namespace WorldServer.logic.behaviors
         }
 
         private static string KeeperCall(string keeper, bool first) =>
-            (first ? "Five keep my gates, and each one holds a trial of mine. " : "") + keeper switch
+            (first ? "Five keep my gates, and each one is a trial of mine. " : "") + keeper switch
             {
-                "The Warden of the Seal" => "The Warden of the Broken Wall. Oryx made it; it should feel like home.",
-                "The Weigher of Stars" => "Go to the Hall of Weighing. Let the Weigher see what you are worth.",
-                "Apepheth, the Coil Unending" => "The Nebula Shoals. Mind the coil.",
+                "The Warden of the Seal" => "The Warden of the Broken Wall. Oryx made it; let it chain you as he chained me.",
+                "The Weigher of Stars" => "Go to the Hall of Weighing. Bring the Weigher a feather, and a heart.",
+                "The Mirror of the Ka" => "The Nebula Shoals. My Mirror will show you who you are.",
                 "The Hour Keeper" => "The Orrery. The Hour Keeper counts your time.",
-                _ => "The Forge of Stars. The Starwright is waiting with its hammer.",
+                _ => "The Forge of Stars. The Starwright needs hands at its anvil.",
             };
 
         // everyone not already there back to the middle of the dais (but not anyone watching the crawl)
@@ -508,11 +520,15 @@ namespace WorldServer.logic.behaviors
 
         // The opening crawl. Everyone arrives on the Antechamber, joined to nothing, and is shown
         // the crawl (ShowEffect 42 on them, the Rust client's crawl.rs) and held there meanwhile:
-        // paralysed, silenced and invincible, their pets in stasis. When their client says it's
-        // over (/skipcrawl: played out or skipped), or after CrawlHoldMs whatever it says (older
-        // clients say nothing), they're sent on to wherever the others are, invincible for 3 s.
+        // paralysed, silenced and invincible, their pets in stasis. The first time an account sees
+        // it in this Duat it plays out, unless the fight has already begun: only then may it be
+        // skipped (pos2.x 1). When their client says it's over (/skipcrawl: played out, or skipped
+        // where it may be), or after CrawlHoldMs whatever it says (older clients say nothing),
+        // they're sent on to wherever the others are, invincible for 3 s.
         private const int CrawlHoldMs = 37500;
         private const int CrawlStartMs = 1500;
+        // how long it plays (crawl.rs CRAWL_MS), less a little for the client's clock
+        private const int CrawlPlayMs = 33000;
         private const short CrawlEffect = 42;
 
         private static void Crawl(World world, TickTime time, Run run, DuatRun duat, Enemy k)
@@ -520,11 +536,16 @@ namespace WorldServer.logic.behaviors
             foreach (var p in DuatUtil.Living(world))
             {
                 if (run.Seen.Add(p.Id))
+                {
                     run.Held[p.Id] = 0;
+                    var before = !run.Accounts.Add(p.AccountId);
+                    run.Skippable[p.Id] = before || run.Phase is not (Phase.Spawn or Phase.Waiting);
+                }
                 if (!run.Held.TryGetValue(p.Id, out var held))
                     continue;
                 held += time.ElapsedMsDelta;
                 run.Held[p.Id] = held;
+                var skippable = run.Skippable.GetValueOrDefault(p.Id);
                 // a moment in, once their client has them in the world, the crawl starts
                 if (held >= CrawlStartMs && held - time.ElapsedMsDelta < CrawlStartMs)
                 {
@@ -533,12 +554,16 @@ namespace WorldServer.logic.behaviors
                         EffectType = (EffectType)CrawlEffect,
                         TargetObjectId = p.Id,
                         Pos1 = new Position(p.X, p.Y),
-                        Pos2 = new Position(0, 0),
+                        Pos2 = new Position(skippable ? 1 : 0, 0),
                         Color = new ARGB(0xFFFFFFFF),
                     });
                 }
-                if (held > CrawlStartMs && duat.CrawlDone.Remove(p.Id) || held >= CrawlHoldMs)
+                // their client says it's over: believed when it may be skipped, or once it has
+                // had time to play out
+                var said = held > CrawlStartMs && duat.CrawlDone.Contains(p.Id) && (skippable || held >= CrawlStartMs + CrawlPlayMs);
+                if (said || held >= CrawlHoldMs)
                 {
+                    duat.CrawlDone.Remove(p.Id);
                     run.Held.Remove(p.Id);
                     var (x, y, z) = Rally(run, duat, k);
                     p.TeleportPosition(time, x + (float)(Random.NextDouble() - 0.5) * 2, y + (float)(Random.NextDouble() - 0.5) * 2, true, z);
@@ -559,7 +584,7 @@ namespace WorldServer.logic.behaviors
             }
         }
 
-        // Where someone coming out of the crawl joins the others: at a keeper's fight, on its
+        // Where someone coming out of the crawl joins the others: at a keeper's trial, on its
         // platform by the bridge's head; otherwise on the dais.
         private static (float X, float Y, float Z) Rally(Run run, DuatRun duat, Enemy k)
         {
@@ -918,394 +943,6 @@ namespace WorldServer.logic.behaviors
             }
             var step = Math.Min(d, _speed * time.ElapsedMsDelta / 1000f);
             host.Move(host.X + dx / d * step, host.Y + dy / d * step);
-        }
-    }
-
-    // ---- the keepers' trials ---------------------------------------------------------------------
-    // Each runs on the Duat Trial (invisible, in the middle of the keeper's platform) while the
-    // keeper is fought, and keeps DuatRun.Objective up to date: whether it's met so far. The
-    // conductor reads it as the keeper falls.
-
-    internal abstract class Objective : Behavior
-    {
-        // ground marks that neither fill nor flash (clients from this release; older ones draw
-        // plain circles): a tint of colour, and a ring
-        protected const int Tint = -2, Ring = -3;
-
-        protected const string Kh = DuatUtil.Kheperu;
-
-        protected static (string Name, float X, float Y, float R, int Floor) P(Entity host) =>
-            DuatLayout.Platform(DuatRun.Of(host.World).Platform);
-
-        protected static List<Player> On(Entity host) =>
-            DuatUtil.Living(host.World).Where(p => DuatLayout.OnPlatform(p, DuatRun.Of(host.World).Platform, 3)).ToList();
-
-        protected static void Mark(Entity host, float x, float y, double r, int ms, uint color, int style = 0) =>
-            Strike.Mark(host, new Position(x, y), r, ms, color, style);
-
-        protected static Entity Make(Entity host, string id, float x, float y) =>
-            host.World.CreateNewEntity(id, x, y, DuatLayout.Height(P(host).Floor));
-
-        protected static void Remove(Entity e)
-        {
-            if (e?.World != null)
-                e.World.LeaveWorld(e);
-        }
-    }
-
-    // Oryx's Wardblade: it falls into the platform somewhere; stand in its ring (two tiles) to
-    // charge it, `needMs` from anyone in all.
-    internal class WardbladeObjective : Objective
-    {
-        private readonly int _needMs;
-
-        public WardbladeObjective(int needMs = 10000) => _needMs = needMs;
-
-        private class S { public Entity Blade; public int Charge; public int MarkMs; }
-
-        protected override void OnStateEntry(Entity host, TickTime time, ref object state)
-        {
-            var p = P(host);
-            var a = Random.NextDouble() * Math.PI * 2;
-            var d = Random.NextDouble() * (p.R - 5);
-            var s = new S { Blade = Make(host, "Oryx's Wardblade", p.X + (float)(Math.Cos(a) * d), p.Y + (float)(Math.Sin(a) * d)) };
-            DuatRun.Of(host.World).Objective = false;
-            DuatUtil.Say(host.World, host, Kh, "Oryx's own blade. He sealed the wall with it. Hold it until it remembers you.");
-            state = s;
-        }
-
-        protected override void TickCore(Entity host, TickTime time, ref object state)
-        {
-            if (state is not S s || s.Blade?.World == null)
-                return;
-            var b = s.Blade;
-            if (s.Charge < _needMs && On(host).Any(pl => pl.DistTo(b.X, b.Y) <= 2))
-            {
-                s.Charge += time.ElapsedMsDelta;
-                b.AltTextureIndex = s.Charge >= _needMs ? 2 : s.Charge >= _needMs / 2 ? 1 : 0;
-                if (s.Charge >= _needMs)
-                {
-                    DuatRun.Of(host.World).Objective = true;
-                    DuatUtil.Flash(b, DuatUtil.Gold);
-                }
-            }
-            s.MarkMs -= time.ElapsedMsDelta;
-            if (s.MarkMs <= 0)
-            {
-                s.MarkMs = 600;
-                // the ring, and how far it has filled
-                Mark(host, b.X, b.Y, 2, 650, s.Charge >= _needMs ? DuatUtil.Gold : 0xFFF2E6B0, Ring);
-                if (s.Charge > 0)
-                    Mark(host, b.X, b.Y, 2.0 * Math.Min(1, s.Charge / (double)_needMs), 650, DuatUtil.Gold, Tint);
-            }
-        }
-
-        protected override void OnStateExit(Entity host, TickTime time, ref object state)
-        {
-            if (state is S s)
-                Remove(s.Blade);
-        }
-    }
-
-    // The Scales: the platform's floor in two halves, cyan and lime, the line between them turning;
-    // each player has a flame of one colour, changing every `swapMs`. Standing on the other colour
-    // burns. Each change with everyone on their own colour levels the scales a step; `needed` steps
-    // and it's met.
-    internal class ScalesObjective : Objective
-    {
-        private readonly int _swapMs, _needed;
-
-        public ScalesObjective(int swapMs = 4000, int needed = 6)
-        {
-            _swapMs = swapMs;
-            _needed = needed;
-        }
-
-        private class S { public Entity Scales; public double A; public int Swap; public int Turn; public int Level; public int Tick; }
-
-        protected override void OnStateEntry(Entity host, TickTime time, ref object state)
-        {
-            var p = P(host);
-            state = new S { Scales = Make(host, "The Scales", p.X, p.Y - (p.R - 3)), Swap = _swapMs, A = Random.NextDouble() * Math.PI };
-            DuatRun.Of(host.World).Objective = false;
-            DuatUtil.Say(host.World, host, Kh, "Be weighed. Stand where your flame says, when it says.");
-        }
-
-        // a player's colour this turn: 0 cyan, 1 lime
-        private static int Colour(Player pl, int turn) => (pl.Id + turn) % 2;
-
-        private static int Side(Player pl, float cx, float cy, double a) =>
-            Math.Cos(a) * (pl.X - cx) + Math.Sin(a) * (pl.Y - cy) < 0 ? 0 : 1;
-
-        protected override void TickCore(Entity host, TickTime time, ref object state)
-        {
-            if (state is not S s)
-                return;
-            var p = P(host);
-            var dt = time.ElapsedMsDelta;
-            s.A += 0.22 * dt / 1000.0;
-            s.Swap -= dt;
-            s.Tick -= dt;
-            var players = On(host);
-            if (s.Swap <= 0)
-            {
-                s.Swap = _swapMs;
-                if (players.Count > 0 && players.All(pl => Side(pl, p.X, p.Y, s.A) == Colour(pl, s.Turn)))
-                {
-                    s.Level++;
-                    if (s.Level >= _needed)
-                        DuatRun.Of(host.World).Objective = true;
-                }
-                s.Turn++;
-                foreach (var pl in players)
-                    DuatUtil.Flash(pl, Colour(pl, s.Turn) == 0 ? DuatUtil.Cyan : DuatUtil.Lime);
-            }
-            if (s.Tick > 0)
-                return;
-            s.Tick = 500;
-            // the halves washed in their colours, the line between them, each player's flame
-            for (var i = 0; i < 2; i++)
-            {
-                var r = Random.NextDouble() * (p.R - 1);
-                var side = Random.Next(2);
-                var a = s.A + (side == 0 ? Math.PI / 2 : -Math.PI / 2) + (Random.NextDouble() - 0.5) * 2.6;
-                var ang = side == 0 ? s.A + Math.PI : s.A;
-                var (x, y) = ((float)(p.X + Math.Cos(ang) * r * 0.5 + Math.Cos(a) * r * 0.5), (float)(p.Y + Math.Sin(ang) * r * 0.5 + Math.Sin(a) * r * 0.5));
-                Mark(host, x, y, 3.2, 1600, side == 0 ? DuatUtil.Cyan : DuatUtil.Lime, Tint);
-            }
-            for (var t = -3; t <= 3; t++)
-            {
-                var (x, y) = ((float)(p.X - Math.Sin(s.A) * t * 4), (float)(p.Y + Math.Cos(s.A) * t * 4));
-                Mark(host, x, y, 0.45, 600, 0xFFFFFFFF, Tint);
-            }
-            foreach (var pl in players)
-            {
-                var c = Colour(pl, s.Turn);
-                Mark(host, pl.X, pl.Y, 0.9, 600, c == 0 ? DuatUtil.Cyan : DuatUtil.Lime, Ring);
-                if (Side(pl, p.X, p.Y, s.A) != c && !pl.HasConditionEffect(ConditionEffectIndex.Invincible))
-                    pl.Damage(90, host);
-            }
-        }
-
-        protected override void OnStateExit(Entity host, TickTime time, ref object state)
-        {
-            if (state is S s)
-                Remove(s.Scales);
-        }
-    }
-
-    // Oryx's Wardstones: four round the platform; every `everyMs` he turns a beam on one, its line
-    // filling over two seconds; someone standing on it shields it, else it breaks. Met while
-    // `needed` still stand.
-    internal class WardstoneObjective : Objective
-    {
-        private readonly int _everyMs, _needed;
-
-        public WardstoneObjective(int everyMs = 6000, int needed = 3)
-        {
-            _everyMs = everyMs;
-            _needed = needed;
-        }
-
-        private class S { public readonly List<Entity> Stones = new(); public int Cool = 1500; public Entity Target; public int Fill; }
-
-        protected override void OnStateEntry(Entity host, TickTime time, ref object state)
-        {
-            var p = P(host);
-            var s = new S();
-            for (var i = 0; i < 4; i++)
-            {
-                var a = Math.PI / 4 + i * Math.PI / 2;
-                var st = Make(host, "Oryx's Wardstone", p.X + (float)(Math.Cos(a) * (p.R - 4)), p.Y + (float)(Math.Sin(a) * (p.R - 4)));
-                if (st != null)
-                    s.Stones.Add(st);
-            }
-            state = s;
-            DuatRun.Of(host.World).Objective = true;
-            DuatUtil.Say(host.World, host, Kh, "His wardstones, still. Let us see how many survive me.");
-        }
-
-        protected override void TickCore(Entity host, TickTime time, ref object state)
-        {
-            if (state is not S s)
-                return;
-            var dt = time.ElapsedMsDelta;
-            if (s.Target == null)
-            {
-                s.Cool -= dt;
-                if (s.Cool > 0 || s.Stones.Count == 0)
-                    return;
-                s.Cool = _everyMs - 2000;
-                s.Target = s.Stones[Random.Next(s.Stones.Count)];
-                s.Fill = 0;
-                // the beam's line, filling from him to the stone, and the stone's ring
-                for (var t = 1; t <= 8; t++)
-                {
-                    var k = t / 8f;
-                    Mark(host, host.X + (s.Target.X - host.X) * k, host.Y + (s.Target.Y - host.Y) * k, 0.6, 2000, DuatUtil.Gold);
-                }
-                Mark(host, s.Target.X, s.Target.Y, 1.4, 2000, DuatUtil.Gold);
-                return;
-            }
-            s.Fill += dt;
-            if (s.Fill < 2000)
-                return;
-            var stone = s.Target;
-            s.Target = null;
-            if (On(host).Any(pl => pl.DistTo(stone.X, stone.Y) <= 1.5))
-            {
-                stone.AltTextureIndex = 1;
-                DuatUtil.Flash(stone, DuatUtil.Gold);
-                host.World.StartNewTimer(800, (w, t) => stone.AltTextureIndex = 0);
-            }
-            else
-            {
-                var at = new Position(stone.X, stone.Y);
-                Strike.Land(host.World, host, at, 1.8, 300, DuatUtil.Gold);
-                s.Stones.Remove(stone);
-                Remove(stone);
-            }
-            DuatRun.Of(host.World).Objective = s.Stones.Count >= _needed;
-        }
-
-        protected override void OnStateExit(Entity host, TickTime time, ref object state)
-        {
-            if (state is S s)
-                foreach (var st in s.Stones)
-                    Remove(st);
-        }
-    }
-
-    // Oryx's Echo: the Ascended Oryx, see-through and gold, chains him and walks slowly round the
-    // platform; anyone inside his aura (three tiles) lends him strength, filling his hold over
-    // `needMs`. Filled, it's met.
-    internal class EchoObjective : Objective
-    {
-        private readonly int _needMs;
-
-        public EchoObjective(int needMs = 15000) => _needMs = needMs;
-
-        private class S { public Entity Echo; public double A; public int Hold; public int MarkMs; public bool Said; }
-
-        protected override void OnStateEntry(Entity host, TickTime time, ref object state)
-        {
-            var p = P(host);
-            var a = Random.NextDouble() * Math.PI * 2;
-            var e = Make(host, "Echo of Oryx", p.X + (float)(Math.Cos(a) * p.R * 0.5), p.Y + (float)(Math.Sin(a) * p.R * 0.5));
-            state = new S { Echo = e, A = a };
-            DuatRun.Of(host.World).Objective = false;
-            if (e != null)
-                DuatUtil.Say(host.World, e, "Oryx the Ascended God", "I held you for an age, Many-Formed. I can hold you a moment more.");
-        }
-
-        protected override void TickCore(Entity host, TickTime time, ref object state)
-        {
-            if (state is not S s || s.Echo?.World == null)
-                return;
-            var p = P(host);
-            var dt = time.ElapsedMsDelta;
-            s.A += 0.12 * dt / 1000.0;
-            s.Echo.Move(p.X + (float)(Math.Cos(s.A) * p.R * 0.5), p.Y + (float)(Math.Sin(s.A) * p.R * 0.5));
-            if (s.Hold < _needMs && On(host).Any(pl => pl.DistTo(s.Echo.X, s.Echo.Y) <= 3))
-            {
-                s.Hold += dt;
-                if (s.Hold >= _needMs)
-                {
-                    DuatRun.Of(host.World).Objective = true;
-                    if (!s.Said)
-                    {
-                        s.Said = true;
-                        DuatUtil.Say(host.World, s.Echo, "Oryx the Ascended God", "Now, heroes. Strike.");
-                    }
-                }
-            }
-            s.MarkMs -= dt;
-            if (s.MarkMs <= 0)
-            {
-                s.MarkMs = 600;
-                Mark(host, s.Echo.X, s.Echo.Y, 3, 650, DuatUtil.Gold, Ring);
-                if (s.Hold > 0)
-                    Mark(host, s.Echo.X, s.Echo.Y, 3.0 * Math.Min(1, s.Hold / (double)_needMs), 650, DuatUtil.Gold, Tint);
-            }
-        }
-
-        protected override void OnStateExit(Entity host, TickTime time, ref object state)
-        {
-            if (state is S s)
-                Remove(s.Echo);
-        }
-    }
-
-    // Oryx's Sigils: the words of his incantation, written in light. One at a time a sigil appears
-    // somewhere on the platform and fades over `lastMs`; whoever steps on it (a tile and a bit)
-    // reads it. `needed` read, and it's met.
-    internal class SigilObjective : Objective
-    {
-        private readonly int _lastMs, _needed;
-        private const int Between = 1800;
-
-        public SigilObjective(int lastMs = 5000, int needed = 5)
-        {
-            _lastMs = lastMs;
-            _needed = needed;
-        }
-
-        private class S { public float X, Y; public bool Up; public int Left; public int Cool = 2500; public int Read; public int MarkMs; }
-
-        protected override void OnStateEntry(Entity host, TickTime time, ref object state)
-        {
-            state = new S();
-            DuatRun.Of(host.World).Objective = false;
-            DuatUtil.Say(host.World, host, Kh, "The incantation that made him a god, written in light. Read it back to me before it fades.");
-        }
-
-        protected override void TickCore(Entity host, TickTime time, ref object state)
-        {
-            if (state is not S s)
-                return;
-            var p = P(host);
-            var dt = time.ElapsedMsDelta;
-            if (!s.Up)
-            {
-                s.Cool -= dt;
-                if (s.Cool > 0)
-                    return;
-                var a = Random.NextDouble() * Math.PI * 2;
-                var d = 3 + Random.NextDouble() * (p.R - 6);
-                (s.X, s.Y) = ((float)(p.X + Math.Cos(a) * d), (float)(p.Y + Math.Sin(a) * d));
-                s.Up = true;
-                s.Left = _lastMs;
-                s.MarkMs = 0;
-                return;
-            }
-            s.Left -= dt;
-            var on = On(host);
-            if (on.Any(pl => pl.DistTo(s.X, s.Y) <= 1.2))
-            {
-                s.Up = false;
-                s.Cool = Between;
-                s.Read++;
-                Mark(host, s.X, s.Y, 1.8, 500, DuatUtil.Gold);
-                if (s.Read >= _needed)
-                    DuatRun.Of(host.World).Objective = true;
-                foreach (var pl in on)
-                    pl.SendInfo(s.Read >= _needed ? "Oryx's incantation is read." : $"Sigils read: {s.Read} of {_needed}.");
-                return;
-            }
-            if (s.Left <= 0)
-            {
-                s.Up = false;
-                s.Cool = Between;
-                return;
-            }
-            s.MarkMs -= dt;
-            if (s.MarkMs <= 0)
-            {
-                s.MarkMs = 500;
-                // the sigil, and how much of it is left
-                Mark(host, s.X, s.Y, 1.2, 550, DuatUtil.Gold, Ring);
-                Mark(host, s.X, s.Y, 1.2 * Math.Max(0.15, s.Left / (double)_lastMs), 550, 0xFFF2E6B0, Tint);
-            }
         }
     }
 }

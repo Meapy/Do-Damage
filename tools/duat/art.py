@@ -725,3 +725,173 @@ def shot(kind):
             cv.px(x, y, CYAN[3] if x < 3 else (LIME[3] if x > 4 else "#ffffff"))
         cv.px(4, 4, "#ffffff")
     return cv.img
+
+
+# -------------------------------------------------------------------------------------------------
+# the keepers' trials (keepers1): the Mirror of the Ka and the reflections, the Weigher's feather,
+# heart and stars, the Warden's beams, the Starwright's forged ash
+
+MIRROR = R("#3a4656", "#7a8aa0", "#c4d2e2", "#f6fbff")
+FAIENCE = R("#0a3a3a", "#127070", "#2aa8a0", "#8ae8dc")
+
+
+def mirror_ka(frame=0, flash=False):
+    """The Mirror of the Ka (32x32): a great Egyptian hand mirror standing in the dark, a polished
+    disc on a papyrus handle, gold-rimmed. A bright line splits the disc: its left half throws back
+    cyan, its right lime, and a faint figure stands in each, facing the other. A gleam crosses it."""
+    cv = Canvas()
+    bob = (0, -1, 0, 1)[frame % 4]
+    # the handle: a papyrus stalk of blue-green faience, gold bands, flaring under the disc
+    cv.shade(poly_mask([(14.5, 20 + bob), (17.5, 20 + bob), (17, 28 + bob), (15, 28 + bob)]), FAIENCE,
+             grad=lambda x, y: 2 if x < 16 else 1)
+    cv.shade(poly_mask([(11.5, 18 + bob), (20.5, 18 + bob), (17.5, 21.5 + bob), (14.5, 21.5 + bob)]), FAIENCE)
+    for x in range(15, 18):
+        cv.px(x, 23 + bob, GOLD[2])
+        cv.px(x, 26 + bob, GOLD[1])
+    cv.shade(poly_mask([(13, 28 + bob), (19, 28 + bob), (20, 30 + bob), (12, 30 + bob)]), GOLD)
+    # the disc: gold rim, polished face
+    cx, cy, r = 16, 10 + bob, 8.6
+    cv.shade(ell_mask(cx, cy, r, r * 0.94), GOLD, grad=lambda x, y: 2 if (x - cx) + (y - cy) < 0 else 1)
+    face = ell_mask(cx, cy, r - 1.4, r * 0.94 - 1.4)
+    for (x, y) in face:
+        left = x + 0.5 < cx
+        base = CYAN if left else LIME
+        # silver washed with the half's flame, lighter towards the upper left
+        lv = 2 if (x - cx) + (y - cy) < -2 else 1
+        mix = MIRROR[lv]
+        tint = base[2]
+        cv.px(x, y, tuple(int(mix[i] * 0.62 + tint[i] * 0.38) for i in range(3)))
+    # the gleam, crossing the face frame by frame
+    g = -6 + (frame % 4) * 4
+    for (x, y) in face:
+        if abs((x - cx) - (y - cy) * 0.6 - g) < 0.9:
+            cv.px(x, y, "#ffffff", 150)
+    # a figure in each half, facing the other: the ka and its body
+    for side in (-1, 1):
+        fx = cx + side * 3.2
+        col = CYAN[0] if side < 0 else LIME[0]
+        for (x, y) in ell_mask(fx, cy - 2.6, 1.1, 1.1) | poly_mask([(fx - 1.6, cy - 1.2), (fx + 1.6, cy - 1.2), (fx + 1.2, cy + 4), (fx - 1.2, cy + 4)]):
+            if (x, y) in face:
+                cv.px(x, y, col, 150)
+    # the line between them
+    for y in range(int(cy - r * 0.94 + 2), int(cy + r * 0.94 - 1)):
+        cv.px(cx, y, "#ffffff" if flash or (y + frame) % 3 else MIRROR[3])
+        if flash:
+            cv.px(cx - 1, y, "#ffffff", 120)
+            cv.px(cx + 1, y, "#ffffff", 120)
+    # an eye of gold on the rim's crown
+    cv.px(cx, cy - r * 0.94 + 0.3, "#ffffff")
+    cv.px(cx - 1, cy - r * 0.94 + 0.6, GOLD[3])
+    cv.px(cx + 1, cy - r * 0.94 + 0.6, GOLD[3])
+    for (x, y) in ((9, 31), (13, 31), (19, 31), (23, 30)):
+        cv.px(x, y, "#a6b0ff")
+    return cv.img
+
+
+def reflection(frame=0):
+    """A reflection of the Ka: what old clients see of a player's reflection (new ones draw the
+    player's own look): a silvered copy of his form, see-through."""
+    return spectral(kheperu(frame), (200, 214, 232))
+
+
+def feather_of_maat():
+    """The feather of Ma'at (32x32 cell): the tall ostrich plume the heart is weighed against,
+    white, its tip curling over, a gold quill, a faint glow round it."""
+    cv = Canvas()
+    WHITE = R("#8a94a8", "#c8d0de", "#eef2f8", "#ffffff")
+    # the plume: wide in the middle, its top curled over to the right
+    vane = poly_mask([(15.2, 25), (12, 20), (11, 14), (12, 9), (14.5, 5.5), (18, 4.5), (20.2, 6), (19, 7.2),
+                      (17.4, 7), (17.6, 12), (18.4, 18), (17, 25)])
+    for (gx, gy) in {(x + dx, y + dy) for (x, y) in vane for dx in (-1, 0, 1) for dy in (-1, 0, 1)} - vane:
+        cv.px(gx, gy, GOLD[3], 60)
+    cv.shade(vane, WHITE, grad=lambda x, y: 2 if x < 15 else 1)
+    # its barbs: faint diagonal lines down each side
+    for k in range(7):
+        y = 9 + k * 2.2
+        cv.px(13 + (k % 2) * 0.5, y, WHITE[1])
+        cv.px(17, y + 0.6, WHITE[1])
+    # the quill, gold, down the middle and below
+    for y in range(7, 29):
+        x = 15.6 + (0.6 if y < 12 else 0) - (0.4 if y > 24 else 0)
+        cv.px(x, y, GOLD[2] if y < 25 else GOLD[1])
+    cv.px(15, 29, GOLD[0])
+    sparkle(cv, 20, 5, GOLD[3])
+    return cv.img
+
+
+def heart_of_weighed():
+    """A heart to be weighed (32x32 cell): the ib, the heart as the Egyptians drew it, a squat
+    vessel of carnelian with two small handles, a gold collar, a glint of lime light in it."""
+    cv = Canvas()
+    CARNELIAN = R("#4a0c0c", "#8a1e18", "#c4402a", "#f08a5a")
+    body = ell_mask(16, 19, 6.2, 6.6) | poly_mask([(12.5, 13), (19.5, 13), (18.5, 16), (13.5, 16)])
+    for (gx, gy) in {(x + dx, y + dy) for (x, y) in body for dx in (-1, 0, 1) for dy in (-1, 0, 1)} - body:
+        cv.px(gx, gy, LIME[2], 50)
+    cv.shade(body, CARNELIAN, grad=lambda x, y: 2 if (x - 16) + (y - 18) < -1 else 1)
+    # the handles, one each side of the neck
+    for side in (-1, 1):
+        cv.shade(ell_mask(16 + side * 6.6, 15.2, 1.4, 1.8), CARNELIAN)
+        cv.img.putpixel((int(16 + side * 6.6), 15), (0, 0, 0, 0))
+    # the neck and its gold collar
+    cv.shade(poly_mask([(13.5, 10), (18.5, 10), (18, 13.4), (14, 13.4)]), CARNELIAN)
+    for x in range(13, 20):
+        cv.px(x, 13, GOLD[2])
+        cv.px(x, 14, GOLD[1])
+    for x in range(14, 19):
+        cv.px(x, 9.5, GOLD[3])
+    # a lime glint inside, the life in it
+    cv.px(17, 20, LIME[3])
+    cv.px(18, 21, LIME[2])
+    cv.px(13, 17, "#ffd0b0")
+    return cv.img
+
+
+def star_of_weighing(frame=0):
+    """A star of the weighing (32x32 cell): one of four on the Hall's rim, a gold star that turns
+    and burns, firing at the carrier."""
+    cv = Canvas()
+    a0 = frame * math.pi / 8
+    for k in range(8):
+        a = a0 + k * math.pi / 4
+        length = 9 if k % 2 == 0 else 5
+        for t in range(1, length):
+            x, y = 16 + math.cos(a) * t, 17 + math.sin(a) * t
+            cv.px(x, y, GOLD[3] if t < 3 else GOLD[2] if t < length - 2 else GOLD[1], 255 if t < length - 1 else 150)
+    orb(cv, 16, 17, 3, GOLD, glow=GOLD[3])
+    cv.px(16, 17, "#ffffff")
+    return cv.img
+
+
+def ray(ramp):
+    """A beam's segment (8x8): long and narrow, bright at the core; fired close, they make a beam."""
+    cv = Canvas(8, 8)
+    for x in range(8):
+        cv.px(x, 3, ramp[2])
+        cv.px(x, 4, ramp[3] if 1 <= x <= 6 else ramp[2])
+        cv.px(x, 2, ramp[1], 140)
+        cv.px(x, 5, ramp[1], 140)
+    return cv.img
+
+
+def mirror_shard():
+    """A shard of the Mirror (8x8): a sliver of silver, half cyan half lime."""
+    cv = Canvas(8, 8)
+    shard = poly_mask([(1, 4), (4, 1.5), (7.5, 4), (4, 6.5)])
+    for (x, y) in shard:
+        cv.px(x, y, CYAN[3] if x < 4 else LIME[3])
+    for x in range(2, 7):
+        cv.px(x, 4, "#ffffff")
+    return cv.img
+
+
+def _forged(x, y, rnd):
+    # ash the Starwright has forged: black, cracked through with his cyan, still burning
+    c = rnd.choice(("#14161a", "#181a1e", "#121418", "#16181c"))
+    if (x == y or x + y == 9) and rnd.random() < .8:
+        c = rnd.choice(("#0d7590", "#1f8aa0"))
+    if rnd.random() < .03:
+        c = "#a6f6ff"
+    return c
+
+
+FLOORS["Duat Forged Ash"] = (_forged, 3)

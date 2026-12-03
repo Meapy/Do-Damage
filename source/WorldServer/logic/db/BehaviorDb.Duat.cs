@@ -4,15 +4,14 @@ using WorldServer.logic.transitions;
 
 namespace WorldServer.logic
 {
-    // The Duat, the Black Between: Part II (tools/build_duat.py; behaviors/Duat.cs): Kheperu, the
-    // Many-Formed, in his own universe. The Duat Heart on his dais runs the run (DuatConductor):
-    // his show of force, then five rounds of a boss phase on the dais (one of his patterns, 9% of
-    // his health), a keeper on its own platform with one of his trials laid there (an objective and
-    // three minutes; the Duat Trial), and free damage back on the dais (7%: his armour broken and
-    // cursed if the trial was passed; if failed, everyone in the Duat is Unmade once more, a fifth
-    // off every stat, and the fourth failure cancels the run). Below a fifth, the Unbound; at the
-    // end he doesn't die: he cracks, shows his last form for ten seconds and leaves, and the sealed
-    // Rift to Part III stays.
+    // The Duat, the Black Between: Part II (tools/build_duat.py; behaviors/Duat.cs and
+    // DuatKeepers.cs): Kheperu, the Many-Formed, in his own universe. The Duat Heart on his dais
+    // runs the run (DuatConductor): his show of force, then five rounds of a boss phase on the dais
+    // (one of his patterns, 16% of his health) and a keeper on its own platform, which is one of his
+    // trials: its own objective, three minutes (failed, everyone in the Duat is Unmade once more, a
+    // fifth off every stat, and the fourth failure cancels the run). Below a fifth, the Unbound; at
+    // the end he doesn't die: he cracks, shows his last form for ten seconds and leaves, and the
+    // sealed Rift to Part III stays.
     partial class BehaviorDb
     {
         // far enough to reach anyone on a platform from anywhere round it
@@ -25,18 +24,6 @@ namespace WorldServer.logic
         private _ Duat = () => Behav()
             .Init("Duat Heart",
                 new State(new DuatConductor())
-            )
-            // a keeper's trial, laid on its platform while it's fought (DuatConductor switches it
-            // to the run's trial for that keeper)
-            .Init("Duat Trial",
-                new State(
-                    new State("Idle"),
-                    new State("Blade", new WardbladeObjective(10000)),
-                    new State("Scales", new ScalesObjective(4000, 6)),
-                    new State("Stones", new WardstoneObjective(6000, 3)),
-                    new State("Echo", new EchoObjective(15000)),
-                    new State("Sigils", new SigilObjective(5000, 5))
-                )
             )
 
             // ---- Kheperu, the Many-Formed ----
@@ -114,20 +101,6 @@ namespace WorldServer.logic
                         new Starfall(Starfall.Area.Players, DuatSight, 1.5, 300, 1600, color: DLime, origins: new[] { Kh }),
                         new Shoot(0, 12, 30, projectileIndex: 5, fixedAngle: 0, rotateAngle: 13, coolDown: 1700),
                         new Shoot(DuatSight, 1, projectileIndex: 7, coolDown: 2800)
-                    ),
-
-                    // ---- free damage, after each keeper, on the dais ----
-                    // the trial passed: he takes it, his armour broken and cursed
-                    new State("Open Won",
-                        new ConditionEffectBehavior(ConditionEffectIndex.ArmorBroken),
-                        new ConditionEffectBehavior(ConditionEffectIndex.Curse),
-                        new Flash(DGold, 0.4, 6),
-                        new HpToSwitch("Rest")
-                    ),
-                    // the trial failed: he fights back
-                    new State("Open Lost",
-                        new Shoot(0, 8, 45, projectileIndex: 0, fixedAngle: 0, rotateAngle: 9, coolDown: 2600),
-                        new HpToSwitch("Rest")
                     ),
 
                     // ---- the finale: his flames become one ----
@@ -225,123 +198,74 @@ namespace WorldServer.logic
                 )
             )
 
-            // ---- the five keepers ----
-            // the Warden of the Seal (the Broken Wall): chained to four wardstones, untouchable while
-            // they stand; then Oryx's gold and turquoise, bent by the Between
-            .Init("The Warden of the Seal",
-                new State(
-                    new BossStats(160000, 70, 1.0, 0.35),
-                    new State("Chain",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new SpawnRing("Warden's Wardstone", 4, 7, 45, aroundSpawn: true),
-                        new TimedTransition(600, "Chained")
-                    ),
-                    new State("Chained",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new Shoot(0, 16, 22.5, projectileIndex: 0, fixedAngle: 0, rotateAngle: 9, coolDown: 2000),
-                        new Shoot(DuatSight, 1, projectileIndex: 2, coolDown: 900),
-                        new EntityNotExistsTransition("Warden's Wardstone", 25, "Free")
-                    ),
-                    new State("Free",
-                        new Taunt(true, "THE SEAL... IS... BROKEN.") { Bubble = false },
-                        new Prioritize(new StayCloseToSpawn(0.4, 5), new Wander(0.3)),
-                        new Shoot(0, 16, 22.5, projectileIndex: 0, fixedAngle: 0, rotateAngle: 9, coolDown: 1400),
-                        new Shoot(DuatSight, 3, 14, projectileIndex: 1, coolDown: 1100),
-                        new Shoot(DuatSight, 1, projectileIndex: 2, coolDown: 600),
-                        new HpLessTransition(0.4, "Fury")
-                    ),
-                    new State("Fury",
-                        new Prioritize(new StayCloseToSpawn(0.5, 6), new Wander(0.4)),
-                        new Spawn("Ember of Neheh", 3, 0.5, coolDown: 9000),
-                        new Shoot(0, 20, 18, projectileIndex: 0, fixedAngle: 0, rotateAngle: 11, coolDown: 1100),
-                        new Shoot(DuatSight, 5, 12, projectileIndex: 1, coolDown: 1300),
-                        new Shoot(DuatSight, 1, projectileIndex: 2, coolDown: 450)
-                    )
-                )
-            )
-            .Init("Warden's Wardstone",
-                new State(
-                    new Shoot(DuatSight, 1, projectileIndex: 0, coolDown: 1800)
-                )
-            )
-            // the Weigher of Stars (the Hall of Weighing): its two pans by turns, cyan holding, lime
-            // returning, and a burst from the pan as it tips each time
-            .Init("The Weigher of Stars",
-                new State(
-                    new BossStats(170000, 70, 1.0, 0.35),
-                    new State("Cyan",
-                        new HangField(700, 3, 5000, 1, 0, 1.5, 9),
-                        new Shoot(0, 10, 36, projectileIndex: 0, fixedAngle: 0, rotateAngle: 13, coolDown: 1800),
-                        new TimedTransition(6000, "Tip Lime")
-                    ),
-                    new State("Tip Lime",
-                        new Flash(DLime, 0.2, 3),
-                        new Shoot(0, 24, 15, projectileIndex: 3, fixedAngle: 7, coolDown: 99999),
-                        new TimedTransition(800, "Lime")
-                    ),
-                    new State("Lime",
-                        new Shoot(0, 4, 90, projectileIndex: 2, fixedAngle: 0, rotateAngle: 19, coolDown: 260),
-                        new Shoot(DuatSight, 1, projectileIndex: 3, coolDown: 1500),
-                        new TimedTransition(6000, "Tip Cyan")
-                    ),
-                    new State("Tip Cyan",
-                        new Flash(DCyan, 0.2, 3),
-                        new Shoot(0, 24, 15, projectileIndex: 3, fixedAngle: 0, coolDown: 99999),
-                        new TimedTransition(800, "Cyan")
-                    )
-                )
-            )
-            // Apepheth, the Coil Unending (the Nebula Shoals): it winds about the platform, its tail
-            // leaving shards hanging where it went
-            .Init("Apepheth, the Coil Unending",
-                new State(
-                    new BossStats(170000, 75, 1.0, 0.35),
-                    new Prioritize(new StayCloseToSpawn(0.9, 9), new Wander(0.9)),
-                    new Trail(1, 220),
-                    new Shoot(DuatSight, 3, 12, projectileIndex: 0, coolDown: 900),
-                    new State("Coil", new TimedTransition(7000, "Strike")),
-                    new State("Strike",
-                        new Shoot(0, 18, 20, projectileIndex: 0, fixedAngle: 0, coolDown: 99999),
-                        new TimedTransition(500, "Coil")
-                    )
-                )
-            )
-            // the Hour Keeper (the Orrery): two hands turning round it; on the hour, a ring and the
-            // planets falling where they will
-            .Init("The Hour Keeper",
-                new State(
-                    new BossStats(170000, 75, 1.0, 0.35),
-                    new ClockHands(2, 0, 34, 130),
-                    new State("Hours",
-                        new Shoot(DuatSight, 1, projectileIndex: 2, coolDown: 1600),
-                        new TimedTransition(10000, "Strike")
-                    ),
-                    new State("Strike",
-                        new Taunt(true, "The hour strikes.") { Bubble = false },
-                        new Shoot(0, 30, 12, projectileIndex: 1, fixedAngle: 0, coolDown: 99999),
-                        new Starfall(Starfall.Area.Scatter, 11, 1.8, 320, 99999, perVolley: 6, color: DGold),
-                        new TimedTransition(1200, "Hours")
-                    )
-                )
-            )
-            // the Starwright (the Forge of Stars): its hammer comes down where the circle has filled,
-            // stars flying out from the anvil
-            .Init("The Starwright",
-                new State(
-                    new BossStats(170000, 80, 1.0, 0.35),
-                    new Prioritize(new StayCloseToSpawn(0.4, 4), new Wander(0.3)),
-                    new Starfall(Starfall.Area.Players, DuatSight, 1.8, 340, 1500, color: DLime,
-                        effect: ConditionEffectIndex.Silenced, effectMs: 1500),
-                    new Shoot(0, 12, 30, projectileIndex: 0, fixedAngle: 0, rotateAngle: 10, coolDown: 2200),
-                    new Shoot(DuatSight, 3, 10, projectileIndex: 1, coolDown: 1200)
-                )
-            )
+            // ---- the five keepers: each one a trial (DuatKeepers.cs) ----
+            // the Warden of the Seal (the Broken Wall): chains everyone within a shrinking circle;
+            // beams baited over its wardstones burn the chain's links
+            .Init("The Warden of the Seal", Keeper(
+                new BossStats(160000, 70, 1.0, 0.35),
+                "THE SEAL... HOLDS... NO LONGER.",
+                new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                new ChainTrial()
+            ))
+            // the Weigher of Stars (the Hall of Weighing): the feather, then the heart, carried to it
+            .Init("The Weigher of Stars", Keeper(
+                new BossStats(170000, 70, 1.0, 0.35),
+                "Unweighed. Then you are found wanting.",
+                new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                new WeighingTrial()
+            ))
+            // the Mirror of the Ka (the Nebula Shoals): your reflection across its line, and switches
+            // pressed together on both sides
+            .Init("The Mirror of the Ka", Keeper(
+                new BossStats(170000, 70, 1.0, 0.35),
+                "You never knew yourself at all.",
+                new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                new MirrorTrial()
+            ))
+            // the Hour Keeper (the Orrery): killed before its hours run out; each hour plays the last
+            // one backwards
+            .Init("The Hour Keeper", Keeper(
+                new BossStats(110000, 50, 1.0, 0.35),
+                "Your hours are spent.",
+                new HourTrial()
+            ))
+            // the Starwright (the Forge of Stars): its marks held until they're forged into burning ash
+            .Init("The Starwright", Keeper(
+                new BossStats(170000, 80, 1.0, 0.35),
+                "Not one of you could hold a mark. Useless.",
+                new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                new ForgeTrial()
+            ))
             // the embers of the bridges and keepers
             .Init("Ember of Neheh",
                 new State(
                     new Prioritize(new Follow(0.6, 12, 3), new Wander(0.4)),
                     new Shoot(10, 1, projectileIndex: 0, coolDown: 1000)
                 )
+            );
+
+        // A keeper's states: out of reach until the first player reaches its platform; then its
+        // trial (DuatConductor switches it to "Trial"); "Fall" when its trial is passed, "Leave"
+        // when it's lost (saying `lostLine`), then gone (DuatConductor counts a keeper that falls
+        // as passed).
+        private static State Keeper(IStateChildren stats, string lostLine, params IStateChildren[] trial) =>
+            new State(
+                stats,
+                new State("Waiting",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable)
+                ),
+                new State("Trial", trial),
+                new State("Fall",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new Flash(0xFFFFFFFF, 0.25, 5),
+                    new TimedTransition(1500, "Gone")
+                ),
+                new State("Leave",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new Taunt(true, lostLine) { Bubble = false },
+                    new TimedTransition(1500, "Gone")
+                ),
+                new State("Gone", new KeeperGone())
             );
     }
 }

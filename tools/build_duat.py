@@ -6,8 +6,8 @@ Part I) in his own universe, a web of floating platforms at three heights in the
 The plan is in ..Context-Txts/21112026/ (the artifact "The Black Between II"). The map, on three
 floors FLOOR tiles apart (`<Levels height="3"/>` in Dungeons.xml, as the Nexus islands):
 
-- his dais in the middle, the top floor (2): where he shows his force and is fought, his boss
-  phases and the free damage after each keeper;
+- his dais in the middle, the top floor (2): where he shows his force and is fought (his boss
+  phases, one before each keeper);
 - the Antechamber, a small platform on floor 0 joined to nothing: where players arrive (the
   Spawn region) and watch the opening crawl;
 - four platforms a floor down (1), north, east, south and west, each tucked partly under the
@@ -16,9 +16,9 @@ floors FLOOR tiles apart (`<Levels height="3"/>` in Dungeons.xml, as the Nexus i
 - five keepers' platforms round the outside, at floors 0 and 2, each joined by stone bridges on
   arches to the trial platforms beside it (the web): the Broken Wall (north, the Warden of the
   Seal, in Oryx's Elysium marble), the Hall of Weighing (north-east, the Weigher of Stars), the
-  Nebula Shoals (south-east, Apepheth), the Orrery (south-west, the Hour Keeper) and the Forge of
-  Stars (north-west, the Starwright). Each keeper is fought with one of his trials laid on its
-  platform.
+  Nebula Shoals (south-east, the Mirror of the Ka), the Orrery (south-west, the Hour Keeper) and
+  the Forge of Stars (north-west, the Starwright). Each keeper is one of his trials, on its own
+  platform (DuatKeepers.cs).
 
 Between the platforms there is no ground at all: the client draws the Duat's sky there
 (`<Background>11</Background>`, voidsky.rs SKY_DUAT) and hangs rock under every platform
@@ -109,6 +109,8 @@ GROUNDS = {
     "Duat Bridge": ("0x4A5466", BRIDGE, True),
     "Duat Marble": ("0xD6D6E0", PLATFORM, True),
     "Duat Ember Ash": ("0x1E1E18", PLATFORM, True),
+    # the Starwright's marks once held: forged into ash that burns (its trial, DuatKeepers.cs)
+    "Duat Forged Ash": ("0x16323A", dict(PLATFORM, MinDamage="110", MaxDamage="140"), True),
     "Duat Nebula Stone": ("0x12343E", PLATFORM, True),
     "Duat Orrery Brass": ("0x6A5020", PLATFORM, True),
     "Duat Weighing Floor": ("0x5A6476", PLATFORM, True),
@@ -158,6 +160,7 @@ def objects(types, s8, s32, c8, c32):
     out = []
     shots = [(DJET, art.djet_shard()), (NEHEH, art.neheh_flame()), ("Twinflame Orb", art.kheperu_spiral())]
     shots += [(k, art.shot(k)) for k in ("Wardlight", "Star Ember", "Hour Spark", "Unbound Flame")]
+    shots += [("Gold Ray", art.ray(art.GOLD)), ("Turquoise Ray", art.ray(art.TURQ)), ("Mirror Shard", art.mirror_shard())]
     for name, img in shots:
         e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
         sub(e, "Class", "Projectile")
@@ -234,55 +237,59 @@ def objects(types, s8, s32, c8, c32):
         foe(1, NEHEH, 180, 90, 1500),
     ])
 
-    # the five keepers
+    # the five keepers, each one a trial (DuatKeepers.cs); their shots in the trials' order
+    # the Warden: 0 and 1 its two beams, gold and turquoise (fired close, they make a beam); 2 its
+    # walls of light, with gaps
     character("The Warden of the Seal", row32([art.warden(f) for f in range(3)], art.warden(3)), 130, hp=160000, defense=70,
               flags=boss_flags, shots=[
-        foe(0, "Wardlight", 200, 55, 3500, effects=[("Armor Broken", 2)]),
-        foe(1, "Wardlight", 240, 80, 2400, 140, effects=[("Dazed", 1.5)]),
-        foe(2, NEHEH, 180, 65, 3000),
+        foe(0, "Gold Ray", 150, 100, 1100, 120),
+        foe(1, "Turquoise Ray", 150, 100, 1100, 120),
+        foe(2, "Wardlight", 160, 40, 3000, effects=[("Slowed", 1)]),
     ])
+    # the Weigher: 0 its stars' spirals; 2 their aimed shots (sickening: the carrier is spared)
     character("The Weigher of Stars", row32([art.weigher(f) for f in range(3)], art.weigher(3)), 130, hp=170000, defense=70,
               flags=boss_flags, shots=[
-        foe(0, DJET, 200, 45, 4000, effects=[("Slowed", 1.5)]),
+        foe(0, DJET, 170, 45, 4000, effects=[("Slowed", 1)]),
         foe(1, DJET, 160, 0, 1300),
         foe(2, NEHEH, 190, 80, 2600, effects=[("Sick", 1.5)]),
-        foe(3, "Twinflame Orb", 220, 60, 3000, 120),
     ])
-    character("Apepheth, the Coil Unending", row32([art.apepheth(f) for f in range(3)], art.apepheth(3)), 140, hp=170000, defense=75,
+    # the Mirror of the Ka: 0 its rings of shards
+    character("The Mirror of the Ka", row32([art.mirror_ka(f) for f in range(3)], art.mirror_ka(3, flash=True)), 130, hp=170000,
+              defense=70, flags=boss_flags, shots=[
+        foe(0, "Mirror Shard", 170, 50, 2800),
+    ])
+    # the Hour Keeper: 0 its hands, 1 its rings, 2 its aimed volleys; none reaching ten tiles, so
+    # played back they start on its platform
+    character("The Hour Keeper", row32([art.hour_keeper(f) for f in range(3)], art.hour_keeper(3)), 140, hp=110000, defense=50,
               flags=boss_flags, shots=[
-        foe(0, DJET, 200, 80, 2400, effects=[("Quiet", 1.5)]),
-        foe(1, DJET, 150, 0, 900, effects=[("Slowed", 1)]),
+        foe(0, "Hour Spark", 150, 60, 1600),
+        foe(1, "Hour Spark", 140, 45, 2200, effects=[("Slowed", 1)]),
+        foe(2, "Twinflame Orb", 180, 90, 1100),
     ])
-    character("The Hour Keeper", row32([art.hour_keeper(f) for f in range(3)], art.hour_keeper(3)), 140, hp=170000, defense=75,
-              flags=boss_flags, shots=[
-        foe(0, "Hour Spark", 200, 110, 1800, effects=[("Weak", 1.5)]),
-        foe(1, "Hour Spark", 190, 45, 4000, effects=[("Darkness", 1.5)]),
-        foe(2, "Twinflame Orb", 220, 60, 3000),
-    ])
+    # the Starwright: 0 its spiral, 1 the sparks its rings burst into, 2 a ring's first four tiles
     character("The Starwright", row32([art.starwright(f) for f in range(3)], art.starwright(1, strike=True)), 140, hp=170000, defense=80,
               flags=boss_flags, shots=[
-        foe(0, "Star Ember", 200, 40, 5000, effects=[("Silenced", 1)]),
-        foe(1, "Star Ember", 220, 85, 2400, effects=[("Sick", 1.5)]),
+        foe(0, "Star Ember", 160, 45, 4000),
+        foe(1, "Star Ember", 170, 70, 1500, effects=[("Sick", 1)]),
+        foe(2, "Star Ember", 180, 60, 660),
     ])
-    # the Warden's chains: four wardstones it can't be hurt while they stand
-    character("Warden's Wardstone", row32([art.wardstone(False)]), 110, hp=22000, defense=40, flags=("StasisImmune",),
-              shots=[foe(0, "Wardlight", 160, 50, 3000)])
 
     # Ember of Neheh: a minion of the bridges and the keepers
     frames = [art.wisp(f) for f in range(3)]
     character("Ember of Neheh", (8, c8.add(frames, frames[2])), 110, hp=9000, defense=40, shots=[foe(0, NEHEH, 160, 60, 2000)])
 
-    # the survivals' objects, none of them hit by anything:
-    # Oryx's Wardblade (alt textures: half charged, charged)
-    blade = [c32.add([art.wardblade(c)], art.wardblade(c)) for c in (0, 0.5, 1)]
-    character("Oryx's Wardblade", (32, blade[0]), 120, enemy=False, flags=helper_flags, alts=blade[1:])
-    # the scales over the platform (the Weigher's, huge)
-    character("The Scales", row32([art.weigher(f) for f in range(3)]), 260, enemy=False, flags=helper_flags)
-    # Oryx's wardstones round the platform (alt: lit, shielded)
+    # the trials' things, none of them hit by anything:
+    # Oryx's wardstones, the Warden's anchors (alt: lit, a player by it)
     stones = [c32.add([art.wardstone(lit)], art.wardstone(lit)) for lit in (False, True)]
     character("Oryx's Wardstone", (32, stones[0]), 120, enemy=False, flags=helper_flags, alts=stones[1:])
-    # the echo of Oryx
-    character("Echo of Oryx", row32([art.oryx_echo(f) for f in range(2)]), 150, enemy=False, flags=helper_flags, display="Oryx the Ascended God")
+    # the Weigher's four stars, and what is carried to it
+    character("Star of the Weighing", row32([art.star_of_weighing(f) for f in range(3)]), 90, enemy=False, flags=helper_flags)
+    for name, img in (("Feather of Ma'at", art.feather_of_maat()), ("Heart of the Weighed", art.heart_of_weighed())):
+        character(name, (32, c32.add([img], img)), 80, enemy=False, flags=helper_flags)
+    # a player's reflection (the Mirror's trial): new clients draw the player's own look on it
+    frames = [art.reflection(f) for f in range(3)]
+    e = character("Reflection of the Ka", row32(frames, frames[1]), 100, enemy=False, flags=("StasisImmune", "Reflection"))
+    sub(e, "ShadowSize", 0)
 
     # the bridges he hasn't opened: a shimmer across the way (scenery, BehaviorDb.Duat.cs puts them)
     e = ET.Element("Object", {"type": types.get("Duat Seal", OBJECT_TYPES), "id": "Duat Seal"})
@@ -300,17 +307,6 @@ def objects(types, s8, s32, c8, c32):
     # the Duat's heart: invisible, in the middle of the dais, runs the run (DuatConductor)
     e = ET.Element("Object", {"type": types.get("Duat Heart", OBJECT_TYPES), "id": "Duat Heart"})
     sub(e, "Class", "GameObject")
-    texture(e, "invisible", 0)
-    sub(e, "NoMiniMap")
-    sub(e, "ShadowSize", 0)
-    sub(e, "Size", 0)
-    out.append(e)
-
-    # a keeper's trial: invisible, in the middle of its platform while it's fought, laying his
-    # objective there (Duat.cs); named for him, as what its objective does is his
-    e = ET.Element("Object", {"type": types.get("Duat Trial", OBJECT_TYPES), "id": "Duat Trial"})
-    sub(e, "Class", "GameObject")
-    sub(e, "DisplayId", "Kheperu, the Many-Formed")
     texture(e, "invisible", 0)
     sub(e, "NoMiniMap")
     sub(e, "ShadowSize", 0)

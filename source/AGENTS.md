@@ -39,6 +39,11 @@ dotnet test source\Tests                                                        
 - **Monsters that turn into others (`BecomeSome`)** do it on their first tick, so a short walk
   through the dungeon may meet none. Count them in a vault instead: `/spawn 10 <monster>`, then
   `/killall <new monster>` 3 s later reports how many came (it works only in your vault).
+- **The Duat** (`/dungeon The Duat`, admins, inside it): `/duat` shows the run; `/duat next
+  <part of a keeper's name>` picks the next keeper, `skip` ends Kheperu's boss phase, `keeper` and
+  `dais` move you, `pass` and `fail` end the keeper's trial. The opening crawl can't be skipped
+  the first time in, so a scripted run waits about 36 s after arriving (pad `--say` with `/duat`
+  lines, 3 s each) before it can do anything.
 - **Random layouts:** `IceTombTests` with `BSK_LAYOUT_DUMP=<folder>` writes six Ice Tomb layouts
   as JSON; `python tools/ice_tomb/draw_layout.py <out.png> <folder>/seed0.json` draws one with the
   real tiles, quicker than walking them in game.

@@ -1,8 +1,10 @@
 //! The Duat's opening crawl (the Black Between: Part II): as we arrive the story scrolls up the
 //! screen and away into the distance over a field of stars, the way films open. The server starts
 //! it (`ShowEffect` `EFFECT` on us) and holds us safe meanwhile, out of the fight (behaviors/
-//! Duat.cs, DuatConductor); a click or a key skips it, and either way, as it ends, we tell the
-//! server (`/skipcrawl`) and it sends us on to the others.
+//! Duat.cs, DuatConductor). The first time we see it in a Duat it plays out; when the server
+//! says it may be skipped (`pos2.x` 1: we've been in this Duat before, or the fight has begun) a
+//! click or a key skips it. Either way, as it ends, we tell the server (`/skipcrawl`) and it sends
+//! us on to the others.
 
 use crate::hud::Ui;
 use crate::i18n::tr;
@@ -18,8 +20,9 @@ pub const DONE: &str = "/skipcrawl";
 /// After this long, it can be skipped (a stray click as we arrive shouldn't).
 const SKIP_AFTER_MS: i32 = 1_200;
 
-pub fn can_skip(t: i32) -> bool {
-    t >= SKIP_AFTER_MS
+/// Whether a click or a key skips it now: only when the server said it may be skipped.
+pub fn can_skip(t: i32, skippable: bool) -> bool {
+    skippable && t >= SKIP_AFTER_MS
 }
 
 enum Line {
@@ -71,7 +74,7 @@ fn lines(ui: &mut Ui, size: f32, width: f32) -> Vec<Line> {
 }
 
 /// Draw it, `t` ms in, over the whole window.
-pub fn draw(ui: &mut Ui, t: i32, (w, h): (f32, f32), now: i32) {
+pub fn draw(ui: &mut Ui, t: i32, (w, h): (f32, f32), now: i32, skippable: bool) {
     let s = crate::screens::scale(w, h);
     // the dark, and its stars (still, twinkling)
     ui.rect(0.0, 0.0, w, h, 0x02040A, 1.0);
@@ -132,7 +135,7 @@ pub fn draw(ui: &mut Ui, t: i32, (w, h): (f32, f32), now: i32) {
     }
 
     // that it can be skipped
-    if can_skip(t) {
+    if can_skip(t, skippable) {
         let line = tr("Click or press Escape to skip");
         let size = (13.0 * s).round();
         let lw = ui.measure(line, size, true);

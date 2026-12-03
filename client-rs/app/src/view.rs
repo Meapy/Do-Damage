@@ -1878,10 +1878,11 @@ fn fade(scene: &Scene, obj: &GameObj, desc: &ObjectDesc) -> f32 {
 
 /// A player lingering at their grave as a ghost (grave.rs): the server's `GHOST` stat, or us
 /// once we've risen.
-/// A player wearing a Realm Pass aura or skin (`auras.rs`), as it's drawn round them; none for a
-/// ghost, one faded out, or while particles are off.
+/// A player wearing a Realm Pass aura or skin (`auras.rs`), as it's drawn round them, or a
+/// player's reflection wearing theirs (`<Reflection/>`: the Duat's, DuatReflection.cs); none for
+/// a ghost, one faded out, or while particles are off.
 fn wearer(scene: &Scene, obj: &GameObj, desc: &ObjectDesc, me: Option<i32>, k: f32) -> Option<crate::auras::Wearer> {
-    if !desc.player || scene.particles.disabled || is_ghost(scene, obj, desc) {
+    if !(desc.player || desc.xml.has("Reflection")) || scene.particles.disabled || is_ghost(scene, obj, desc) {
         return None;
     }
     let aura = obj.stat_int(bsk_proto::stat::AURA).unwrap_or(0).clamp(0, 255) as u8;

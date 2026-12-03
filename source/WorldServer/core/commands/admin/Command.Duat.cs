@@ -9,9 +9,11 @@ namespace WorldServer.core.commands
 {
     public abstract partial class Command
     {
-        // Testing the Duat (behaviors/Duat.cs), admins only, inside it: `/duat` shows the run,
-        // `/duat keeper` goes to the current keeper's platform, `/duat dais` back to the dais, and
-        // `/duat pass` counts the current trial's objective as met.
+        // Testing the Duat (behaviors/Duat.cs, DuatKeepers.cs), admins only, inside it: `/duat`
+        // shows the run, `/duat keeper` goes to the current keeper's platform, `/duat dais` back to
+        // the dais, `/duat pass` and `/duat fail` end the current keeper's trial passed or failed,
+        // `/duat next <name>` makes the keeper whose name has <name> in it the next to come, and
+        // `/duat skip` brings Kheperu down to where his current boss phase ends.
         internal class DuatTest : Command
         {
             public override RankingType RankRequirement => RankingType.Admin;
@@ -27,7 +29,9 @@ namespace WorldServer.core.commands
                     return false;
                 }
                 var duat = DuatRun.Of(world);
-                switch (args.Trim().ToLowerInvariant())
+                var words = args.Trim().ToLowerInvariant().Split(' ', 2, System.StringSplitOptions.RemoveEmptyEntries);
+                var keeperNow = duat.Round < duat.Keepers.Count ? DuatUtil.Find(world, duat.Keepers[duat.Round].Keeper) : null;
+                switch (words.Length > 0 ? words[0] : "")
                 {
                     case "keeper":
                         if (duat.Platform == null)
@@ -42,15 +46,50 @@ namespace WorldServer.core.commands
                         player.TeleportPosition(time, DuatLayout.CentreX, DuatLayout.CentreY + 3, true, DuatLayout.Height(2));
                         return true;
                     case "pass":
-                        duat.Objective = true;
-                        player.SendInfo("The current trial's objective counts as met.");
+                    case "fail":
+                        if (keeperNow == null)
+                        {
+                            player.SendError("No keeper is out.");
+                            return false;
+                        }
+                        if (words[0] == "pass")
+                            DuatUtil.Switch(keeperNow, "Fall");
+                        else
+                            duat.Failed = true;
+                        player.SendInfo($"{keeperNow.ObjectDesc.IdName}'s trial: {words[0]}ed.");
                         return true;
+                    case "skip":
+                    {
+                        var kh = DuatUtil.Find(world, DuatUtil.Kheperu);
+                        if (kh == null)
+                        {
+                            player.SendError("He isn't here.");
+                            return false;
+                        }
+                        kh.Health = System.Math.Max(1, (int)(kh.MaxHealth * duat.Until) - 1);
+                        player.SendInfo($"Kheperu down to {duat.Until * 100:0}%.");
+                        return true;
+                    }
+                    case "next":
+                    {
+                        var want = words.Length > 1 ? words[1] : "";
+                        var from = duat.Round + (keeperNow != null || duat.Platform != null && duat.Keepers[duat.Round].Platform == duat.Platform ? 1 : 0);
+                        var at = duat.Keepers.FindIndex(from, k => want.Length > 0 && k.Keeper.ToLowerInvariant().Contains(want));
+                        if (at < 0)
+                        {
+                            player.SendError($"No keeper still to come has \"{want}\" in its name: {string.Join(", ", duat.Keepers.Skip(from).Select(k => k.Keeper))}.");
+                            return false;
+                        }
+                        (duat.Keepers[from], duat.Keepers[at]) = (duat.Keepers[at], duat.Keepers[from]);
+                        player.SendInfo($"Next keeper: {duat.Keepers[from].Keeper}.");
+                        return true;
+                    }
                 }
                 var k = DuatUtil.Find(world, DuatUtil.Kheperu);
                 var hp = k == null ? "gone" : $"{k.Health * 100.0 / k.MaxHealth:0.0}% ({k.CurrentState?.Name})";
                 var line = $"Duat: round {duat.Round + 1}, Kheperu {hp}, stretch ends at {duat.Until * 100:0}%, " +
                     $"keeper {(duat.Round < duat.Keepers.Count ? duat.Keepers[duat.Round].Keeper : "-")}, " +
-                    $"trial {(duat.Round < duat.Trials.Count ? duat.Trials[duat.Round] : "-")} (met {duat.Objective}), " +
+                    $"to come {string.Join(", ", duat.Keepers.Skip(duat.Round + 1).Select(k => k.Keeper))}, " +
                     $"failures {duat.Failures}, your Unmade {player.Unmade}, cancelled {duat.Cancelled}, " +
                     $"open {string.Join(" + ", duat.Open.OrderBy(s => s))}, " +
                     $"monsters {string.Join(", ", world.Enemies.Values.Where(e => !e.Dead).GroupBy(e => e.ObjectDesc.IdName).Select(g => $"{g.Key} x{g.Count()}"))}";

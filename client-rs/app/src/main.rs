@@ -2267,9 +2267,10 @@ impl App {
         // Dying: a key (after a moment) skips to the end; it does nothing else.
         let now = self.now();
         if let Phase::Playing(game) = &mut self.phase {
-            // The Duat's opening crawl: Escape, Space or Enter skips it; nothing else meanwhile.
+            // The Duat's opening crawl: Escape, Space or Enter skips it (when it may be
+            // skipped); nothing else meanwhile.
             if let Some(at) = game.crawl {
-                if pressed && !repeat && crawl::can_skip(now - at) && matches!(code, KeyCode::Escape | KeyCode::Space | KeyCode::Enter) {
+                if pressed && !repeat && crawl::can_skip(now - at, game.crawl_skip) && matches!(code, KeyCode::Escape | KeyCode::Space | KeyCode::Enter) {
                     game.crawl = None;
                     game.say(crawl::DONE);
                 }
@@ -2862,11 +2863,12 @@ impl App {
             }
             return;
         }
-        // The Duat's opening crawl: a click skips it; the mouse does nothing else meanwhile.
+        // The Duat's opening crawl: a click skips it (when it may be skipped); the mouse does
+        // nothing else meanwhile.
         if let Phase::Playing(game) = &mut self.phase {
             if let Some(at) = game.crawl {
                 let clicked = self.clicks.drain(..).any(|(down, _)| down);
-                if clicked && crawl::can_skip(now - at) {
+                if clicked && crawl::can_skip(now - at, game.crawl_skip) {
                     game.crawl = None;
                     game.say(crawl::DONE);
                 }
@@ -4108,10 +4110,10 @@ impl App {
             let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
             death::draw(&mut ui, d, lay.camera_point(self.settings.centered), (w as f32, h as f32), now);
         }
-        if let Phase::Playing(Game { crawl: Some(at), .. }) = &self.phase {
+        if let Phase::Playing(Game { crawl: Some(at), crawl_skip, .. }) = &self.phase {
             let (w, h) = renderer.size();
             let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
-            crawl::draw(&mut ui, now - at, (w as f32, h as f32), now);
+            crawl::draw(&mut ui, now - at, (w as f32, h as f32), now, *crawl_skip);
         }
         // Lingering at the grave: the banner (how we died, who we follow, Continue).
         self.grave_ui.buttons.clear();

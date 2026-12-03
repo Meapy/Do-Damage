@@ -60,6 +60,8 @@ pub struct Game {
     pub white_bag_at: Option<i32>,
     /// When the Duat's opening crawl began, while it plays (`crawl`).
     pub crawl: Option<i32>,
+    /// Whether the server lets us skip it (we've seen it in this Duat, or the fight has begun).
+    pub crawl_skip: bool,
     /// How many worlds we've entered (each `MapInfo`): a new one clears the windows' searches.
     pub maps_entered: u32,
     /// How many times we've changed worlds.
@@ -446,6 +448,7 @@ impl Game {
             guide: crate::guide::Guide::default(),
             white_bag_at: None,
             crawl: None,
+            crawl_skip: false,
             maps_entered: 0,
             reconnects: 0,
             camera_angle: DEFAULT_CAMERA_ANGLE,
@@ -1289,6 +1292,7 @@ impl Game {
                 // the Duat's opening crawl, on us
                 if e.effect_type == crate::crawl::EFFECT && Some(e.target_object_id) == world.me && self.crawl.is_none() {
                     self.crawl = Some(now);
+                    self.crawl_skip = e.pos2.x >= 0.5;
                 }
                 // an Ascendant's forcefield (Forcefield.cs), or a Realmforged power's (look 85, its
                 // percent in `object_type` / 32): kept for our hits' numbers, however faint other
