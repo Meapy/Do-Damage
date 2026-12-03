@@ -78,6 +78,10 @@ namespace WorldServer.core.objects
         public bool Muted { get; set; }
 
 
+        // an admin's /god: invincible whatever else gives or takes it (ConditionEffectManager.Held);
+        // for as long as they are in this world
+        public bool God;
+
         private StatTypeValue<int> _accountId;
         public int AccountId
         {

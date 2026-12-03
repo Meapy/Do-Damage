@@ -290,14 +290,18 @@ namespace WorldServer.core.commands.doomed
 
         protected override bool Process(Player player, TickTime time, string args)
         {
-            if (player.HasConditionEffect(ConditionEffectIndex.Invincible))
+            // on and off by its own flag, not by whether they're invincible just now (a timed
+            // invincibility read as god mode turned it off); while on, nothing takes it away
+            if (player.God)
             {
+                player.God = false;
                 player.RemoveCondition(ConditionEffectIndex.Invincible);
                 player.SendInfo("Godmode off.");
             }
             else
             {
                 player.ApplyPermanentConditionEffect(ConditionEffectIndex.Invincible);
+                player.God = true;
                 player.SendInfo("Godmode on.");
             }
             return true;

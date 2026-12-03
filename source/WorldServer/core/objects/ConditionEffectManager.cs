@@ -30,8 +30,14 @@ namespace WorldServer.core.objects
             _batch2 = new StatTypeValue<int>(host, StatDataType.ConditionBatch2, 0);
         }
 
+        // an admin's /god (Player.God): invincible for good, whatever gives or takes invincibility
+        // for a while (a crawl, a respawn's grace, /hide): nothing shortens or clears it
+        private bool Held(byte effect) => effect == (byte)ConditionEffectIndex.Invincible && _host is Player { God: true };
+
         public void AddCondition(byte effect, int duration)
         {
+            if (Held(effect))
+                return;
             _durations[effect] = duration; // Math.Max(Durations[effect], duration);
 
             var batchType = GetBatch(effect);
@@ -43,6 +49,8 @@ namespace WorldServer.core.objects
 
         public void ExtendCondition(byte effect, int duration)
         {
+            if (Held(effect))
+                return;
             if (_durations[effect] == -1 || duration <= _durations[effect])
                 return;
 
@@ -103,6 +111,8 @@ namespace WorldServer.core.objects
 
         public void RemoveCondition(byte effect)
         {
+            if (Held(effect))
+                return;
             var wasActive = HasCondition(effect) || _durations[effect] != 0;
             _durations[effect] = 0;
 
