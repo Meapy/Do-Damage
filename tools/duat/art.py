@@ -535,6 +535,7 @@ FLOORS = {
     "Duat Dais": (_dais, 3),
     "Duat Rim": (_rim, 3),
     "Duat Bridge": (_bridge, 3),
+    "Duat Path": (_bridge, 3),
     "Duat Marble": (_marble, 3),
     "Duat Ember Ash": (_ash, 3),
     "Duat Nebula Stone": (_nebula, 3),

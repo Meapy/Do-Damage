@@ -12,17 +12,19 @@ namespace WorldServer.logic.behaviors
     // The Duat's map, built as the run gets there. The maps hold the whole web, but as the Duat
     // opens, everything but the Antechamber is taken away (Hide) and comes back piece by piece
     // (World.SetFloorTiles; the Rust client raises it out of the sky, particles.rs duat_ground):
-    // a way (a stair or a bridge) builds itself ahead of whoever is furthest along it, and the
-    // platform it leads to comes together outward from where it meets it (Lead). The way in (the
-    // Antechamber's bridge, the southern trial platform and its stair) ends at the dais; each
+    // a way builds itself ahead of whoever is furthest along it, and the platform it leads to
+    // comes together outward from where it meets it (Lead). The way in (from the Antechamber to
+    // the Threshold, and on from there) ends at the dais; each
     // keeper's way and arena come when Kheperu calls the keeper, the arena inlaid with its trial's
     // shape (Motif), and once the trial is over the arena goes grey, passed, or red, failed
     // (Settle). While he shows his force, the dais's slabs turn through his dark tones (Swirl).
     internal class DuatMap
     {
         public const string Antechamber = "Antechamber";
-        public const string WayIn = "Bridge Antechamber|Trial South";
-        public static readonly string[] PathIn = { WayIn, "Trial South", "Stair Trial South", DuatLayout.Dais };
+        public const string Threshold = "The Threshold";
+        public const string WayIn = "Way " + Antechamber + "|" + Threshold;
+        public const string WayOn = "Way " + Threshold + "|" + DuatLayout.Dais;
+        public static readonly string[] PathIn = { WayIn, Threshold, WayOn, DuatLayout.Dais };
 
         private const int Ahead = 5;            // a way builds this many squares ahead of the furthest along it
         private const int FirstSteps = 3;       // and shows this many as it starts
@@ -52,7 +54,7 @@ namespace WorldServer.logic.behaviors
             public List<(int L, int X, int Y, ushort G, float At)> Order;
             public int Next;
             public float Reach;
-            public float OX, OY, DX, DY;   // a way: where it starts and which way it goes; a platform: where it grows from
+            public float OX, OY;            // a platform: where it grows from
         }
 
         public DuatMap(World world, Entity host)
@@ -70,8 +72,7 @@ namespace WorldServer.logic.behaviors
 
         // ---- taking it away ----
 
-        // which piece a square of floor `l` belongs to: its stair or bridge, else the platform
-        // round it
+        // which piece a square of floor `l` belongs to: its way, else the platform round it
         private static string PieceAt(int l, int x, int y)
         {
             var route = DuatLayout.RouteAt(x, y, l);
@@ -183,8 +184,8 @@ namespace WorldServer.logic.behaviors
         // ---- building it ----
 
         /// <summary>The pieces given, in order, built as players get to them, each after the one
-        /// before it: a way (stair or bridge) ahead of whoever walks it from the platform before
-        /// it (`from` for the first), a platform outward from where its way meets it.</summary>
+        /// before it: a way ahead of whoever walks it from the platform before it (`from` for the
+        /// first), a platform outward from where its way meets it.</summary>
         public void Lead(string from, params string[] pieces)
         {
             var (before, wayBefore) = (from, (string)null);
@@ -230,13 +231,20 @@ namespace WorldServer.logic.behaviors
                 float reach;
                 if (leg.Way)
                 {
+                    // how far along it the furthest of them is: the step of its square nearest
+                    // each, for those near it (on its platform at the start, or on it)
                     var lead = float.MinValue;
                     foreach (var p in players)
                     {
-                        var (rx, ry) = (p.X - leg.OX, p.Y - leg.OY);
-                        var along = rx * leg.DX + ry * leg.DY;
-                        if (MathF.Abs(-rx * leg.DY + ry * leg.DX) <= Band && along >= -2 * Band)
-                            lead = MathF.Max(lead, along);
+                        var (best, at) = (Band * Band, float.MinValue);
+                        foreach (var s in leg.Order)
+                        {
+                            var (dx, dy) = (s.X + 0.5f - p.X, s.Y + 0.5f - p.Y);
+                            var d = dx * dx + dy * dy;
+                            if (d < best)
+                                (best, at) = (d, s.At);
+                        }
+                        lead = MathF.Max(lead, at);
                     }
                     reach = MathF.Max(FirstSteps - 1, lead + Ahead);
                 }
@@ -266,9 +274,9 @@ namespace WorldServer.logic.behaviors
             }
         }
 
-        // the leg's squares in the order they come: a way's by how far along it from its start
-        // (the end by the platform it's walked from), a platform's by how far from where it grows
-        // (the end of the way before it, else its middle)
+        // the leg's squares in the order they come: a way's by how far along it from the platform
+        // it's walked from, a platform's by how far from where it grows (the end of the way before
+        // it, else its middle)
         private Leg Begin(Leg leg)
         {
             if (leg.Order != null)
@@ -276,22 +284,14 @@ namespace WorldServer.logic.behaviors
             var squares = _pieces[leg.Piece];
             if (leg.Way)
             {
-                var from = DuatLayout.Platform(leg.From);
-                var (minX, maxX) = (squares.Min(s => s.X), squares.Max(s => s.X));
-                var (minY, maxY) = (squares.Min(s => s.Y), squares.Max(s => s.Y));
-                var alongX = maxX - minX >= maxY - minY;
-                int start, dir;
-                if (alongX)
-                {
-                    (start, dir) = MathF.Abs(minX + 0.5f - from.X) <= MathF.Abs(maxX + 0.5f - from.X) ? (minX, 1) : (maxX, -1);
-                    (leg.OX, leg.OY, leg.DX, leg.DY) = (start + 0.5f, (minY + maxY + 1) / 2f, dir, 0);
-                }
-                else
-                {
-                    (start, dir) = MathF.Abs(minY + 0.5f - from.Y) <= MathF.Abs(maxY + 0.5f - from.Y) ? (minY, 1) : (maxY, -1);
-                    (leg.OX, leg.OY, leg.DX, leg.DY) = ((minX + maxX + 1) / 2f, start + 0.5f, 0, dir);
-                }
-                leg.Order = squares.Select(s => (s.L, s.X, s.Y, s.G, At: (float)((alongX ? s.X : s.Y) - start) * dir))
+                // "Way <a>|<b>" counts its steps from <a>
+                var back = !leg.Piece.StartsWith("Way " + leg.From + "|");
+                var last = squares.Max(s => DuatLayout.RouteStep(s.X, s.Y, s.L));
+                leg.Order = squares.Select(s =>
+                    {
+                        var step = DuatLayout.RouteStep(s.X, s.Y, s.L);
+                        return (s.L, s.X, s.Y, s.G, At: (float)(back ? last - step : step));
+                    })
                     .OrderBy(s => s.At).ToList();
             }
             else

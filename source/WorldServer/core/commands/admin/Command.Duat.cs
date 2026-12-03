@@ -46,7 +46,7 @@ namespace WorldServer.core.commands
                         return true;
                     case "dais":
                         duat.Map?.ShowNow();
-                        player.TeleportPosition(time, DuatLayout.CentreX, DuatLayout.CentreY + 3, true, DuatLayout.Height(2));
+                        player.TeleportPosition(time, DuatLayout.CentreX, DuatLayout.CentreY + 3, true, DuatLayout.DaisHeight);
                         return true;
                     case "show":
                         duat.Map?.ShowAll();

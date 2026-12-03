@@ -12,25 +12,27 @@ using WorldServer.networking.packets.outgoing;
 namespace WorldServer.logic.behaviors
 {
     // The Duat, the Black Between: Part II (tools/build_duat.py, BehaviorDb.Duat.cs): Kheperu, the
-    // Many-Formed, in his own universe, a web of platforms on three floors. The map's layout (each
-    // platform, and the squares of each stair and bridge) is DuatLayout.cs, written by the build.
+    // Many-Formed, in his own universe, a web of floating platforms joined by winding ways. The
+    // map's layout (each platform, and the squares of each way) is DuatLayout.cs, written by the
+    // build.
 
     internal static partial class DuatLayout
     {
         public const string Dais = "Dais";
-        public static readonly string[] Trials = { "Trial North", "Trial East", "Trial South", "Trial West" };
-        // each keeper's platform, who keeps it, and the trial platform its open way runs from
+        // each keeper's platform, who keeps it, and the landing its way branches from (a way runs
+        // from the dais to each landing)
         public static readonly (string Platform, string Keeper, string From)[] Keepers =
         {
-            ("The Broken Wall", "The Warden of the Seal", "Trial North"),
-            ("The Hall of Weighing", "The Weigher of Stars", "Trial East"),
-            ("The Nebula Shoals", "The Mirror of the Ka", "Trial South"),
-            ("The Orrery", "The Hour Keeper", "Trial West"),
-            ("The Forge of Stars", "The Starwright", "Trial North"),
+            ("The Broken Wall", "The Warden of the Seal", "The North Landing"),
+            ("The Hall of Weighing", "The Weigher of Stars", "The East Landing"),
+            ("The Nebula Shoals", "The Mirror of the Ka", "The East Landing"),
+            ("The Orrery", "The Hour Keeper", "The West Landing"),
+            ("The Forge of Stars", "The Starwright", "The West Landing"),
         };
 
         private static Dictionary<string, HashSet<(int X, int Y, int Floor)>> _routes;
         private static Dictionary<(int, int, int), string> _routeAt;
+        private static Dictionary<(int, int, int), int> _routeStep;
 
         public static Dictionary<string, HashSet<(int X, int Y, int Floor)>> RouteSquares
         {
@@ -40,6 +42,7 @@ namespace WorldServer.logic.behaviors
                 {
                     var routes = new Dictionary<string, HashSet<(int, int, int)>>();
                     var at = new Dictionary<(int, int, int), string>();
+                    var step = new Dictionary<(int, int, int), int>();
                     foreach (var (name, squares) in Routes)
                     {
                         var set = new HashSet<(int, int, int)>();
@@ -49,10 +52,12 @@ namespace WorldServer.logic.behaviors
                             var sq = (int.Parse(p[0]), int.Parse(p[1]), int.Parse(p[2]));
                             set.Add(sq);
                             at[sq] = name;
+                            step[sq] = p.Length > 3 ? int.Parse(p[3]) : 0;
                         }
                         routes[name] = set;
                     }
                     _routeAt = at;
+                    _routeStep = step;
                     _routes = routes;
                 }
                 return _routes;
@@ -65,49 +70,40 @@ namespace WorldServer.logic.behaviors
             return _routeAt.TryGetValue((x, y, floor), out var name) ? name : null;
         }
 
+        // how far along its way ("Way <from>|<to>") a square is, from <from>
+        public static int RouteStep(int x, int y, int floor)
+        {
+            _ = RouteSquares;
+            return _routeStep.TryGetValue((x, y, floor), out var step) ? step : 0;
+        }
+
+        // the way between two platforms, whichever way round it's named
+        public static string Way(string a, string b) =>
+            RouteSquares.ContainsKey("Way " + a + "|" + b) ? "Way " + a + "|" + b : "Way " + b + "|" + a;
+
         public static (string Name, float X, float Y, float R, int Floor) Platform(string name) =>
             Platforms.First(p => p.Name == name);
 
         public static float Height(int floor) => floor * FloorHeight;
 
-        // the floor someone at height z stands on (a stair's squares belong to the floor below)
+        // where the dais is, and he stands
+        public static float DaisHeight => Height(Platform(Dais).Floor);
+
+        // the floor someone at height z stands on
         public static int FloorOf(float z) => Math.Clamp((int)MathF.Floor((z + 0.05f) / FloorHeight), 0, 2);
 
-        // the way out from the dais to a platform: its stair, and for a keeper its bridge too
+        // the ways out from the dais to a keeper's arena: to its landing, and on from there
         public static string[] WayTo(string platform)
         {
-            if (Trials.Contains(platform))
-                return new[] { "Stair " + platform };
             var k = Keepers.First(k => k.Platform == platform);
-            return new[] { "Stair " + k.From, "Bridge " + k.From + "|" + platform };
+            return new[] { Way(Dais, k.From), Way(k.From, platform) };
         }
 
-        // the pieces of the map between the dais and a platform, in order (DuatMap.Lead): its stair,
-        // and for a keeper the trial platform it comes down on and the bridge on from there
+        // the pieces of the map between the dais and a keeper's arena, in order (DuatMap.Lead)
         public static string[] PathTo(string platform)
         {
-            if (Trials.Contains(platform))
-                return new[] { "Stair " + platform, platform };
             var k = Keepers.First(k => k.Platform == platform);
-            return new[] { "Stair " + k.From, k.From, "Bridge " + k.From + "|" + platform, platform };
-        }
-
-        // a trial platform's outward direction from the dais (unit vector)
-        public static (float X, float Y) Outward(string platform)
-        {
-            var p = Platform(platform);
-            var (dx, dy) = (p.X - CentreX, p.Y - CentreY);
-            var d = MathF.Max(0.01f, MathF.Sqrt(dx * dx + dy * dy));
-            return (dx / d, dy / d);
-        }
-
-        // where players land on a trial platform when sent there: just past its middle (the stair
-        // comes down on its near side)
-        public static (float X, float Y) Landing(string platform)
-        {
-            var p = Platform(platform);
-            var (ox, oy) = Outward(platform);
-            return (p.X + ox * 1.5f, p.Y + oy * 1.5f);
+            return new[] { Way(Dais, k.From), k.From, Way(k.From, platform), platform };
         }
 
         public static bool OnPlatform(Entity e, string platform, float margin = 0)
@@ -317,14 +313,14 @@ namespace WorldServer.logic.behaviors
                         duat.Map = new DuatMap(world, host);
                         duat.Map.Hide();
                         duat.Open.Add(DuatMap.WayIn);
-                        duat.Open.Add("Stair Trial South");
+                        duat.Open.Add(DuatMap.WayOn);
                         duat.Map.Lead(DuatMap.Antechamber, DuatMap.PathIn);
                     }
                     if (!duat.Map.Shown(DuatLayout.Dais))
                         break;
                     if (Arrive(host, time, run, new Position(DuatLayout.CentreX, DuatLayout.CentreY), DuatUtil.Lime, 3))
                     {
-                        world.CreateNewEntity(DuatUtil.Kheperu, DuatLayout.CentreX, DuatLayout.CentreY, DuatLayout.Height(2));
+                        world.CreateNewEntity(DuatUtil.Kheperu, DuatLayout.CentreX, DuatLayout.CentreY, DuatLayout.DaisHeight);
                         Go(run, Phase.Waiting);
                     }
                     break;
@@ -396,7 +392,7 @@ namespace WorldServer.logic.behaviors
                     if (k == null || st == "Gone")
                     {
                         var c = (X: DuatLayout.CentreX, Y: DuatLayout.CentreY - 6);
-                        world.CreateNewEntity("Rift of the Duat: Part III", c.X, c.Y, DuatLayout.Height(2));
+                        world.CreateNewEntity("Rift of the Duat: Part III", c.X, c.Y, DuatLayout.DaisHeight);
                         Go(run, Phase.End);
                     }
                     break;
@@ -626,7 +622,7 @@ namespace WorldServer.logic.behaviors
             foreach (var p in DuatUtil.Living(world).Where(p => !run.Held.ContainsKey(p.Id) && !DuatLayout.OnPlatform(p, DuatLayout.Dais)))
             {
                 var a = i++ * 0.9;
-                p.TeleportPosition(time, DuatLayout.CentreX + (float)Math.Cos(a) * 2.5f, DuatLayout.CentreY + 3 + (float)Math.Sin(a) * 1.5f, true, DuatLayout.Height(2));
+                p.TeleportPosition(time, DuatLayout.CentreX + (float)Math.Cos(a) * 2.5f, DuatLayout.CentreY + 3 + (float)Math.Sin(a) * 1.5f, true, DuatLayout.DaisHeight);
             }
         }
 
@@ -697,30 +693,33 @@ namespace WorldServer.logic.behaviors
             }
         }
 
-        // where those still on their way to a keeper's arena are brought: on it, by its bridge's head
+        // where those still on their way to a keeper's arena are brought: on it, by where its way
+        // comes in
         private static (float X, float Y, float Z) Gathering(string platform)
         {
             var keeper = DuatLayout.Platform(platform);
-            var from = DuatLayout.Platform(DuatLayout.Keepers.First(kp => kp.Platform == platform).From);
-            var (dx, dy) = (from.X - keeper.X, from.Y - keeper.Y);
+            var way = DuatLayout.Way(DuatLayout.Keepers.First(kp => kp.Platform == platform).From, platform);
+            var head = DuatLayout.RouteSquares[way]
+                .OrderBy(s => (s.X + 0.5f - keeper.X) * (s.X + 0.5f - keeper.X) + (s.Y + 0.5f - keeper.Y) * (s.Y + 0.5f - keeper.Y)).First();
+            var (dx, dy) = (head.X + 0.5f - keeper.X, head.Y + 0.5f - keeper.Y);
             var d = MathF.Max(0.01f, MathF.Sqrt(dx * dx + dy * dy));
             return (keeper.X + dx / d * (keeper.R - 4), keeper.Y + dy / d * (keeper.R - 4), DuatLayout.Height(keeper.Floor));
         }
 
         // Where someone coming out of the crawl joins the others: before the fight, nowhere (they
-        // walk the way in from the Antechamber); at a keeper's trial, on its platform by the
-        // bridge's head, once it's there; otherwise on the dais.
+        // walk the way in from the Antechamber); at a keeper's trial, on its platform by where its
+        // way comes in, once it's there; otherwise on the dais.
         private static (float X, float Y, float Z)? Rally(Run run, DuatRun duat)
         {
             if (run.Phase is Phase.Spawn or Phase.Waiting)
                 return null;
             if (run.Phase is Phase.KeeperGo or Phase.KeeperFight && duat.Platform != null && duat.Map?.Shown(duat.Platform) != false)
                 return Gathering(duat.Platform);
-            return (DuatLayout.CentreX, DuatLayout.CentreY + 3, DuatLayout.Height(2));
+            return (DuatLayout.CentreX, DuatLayout.CentreY + 3, DuatLayout.DaisHeight);
         }
 
         // the seals: a shimmer at both ends of every way that isn't open, and whoever steps onto a
-        // sealed stair or bridge put back on the platform they came from
+        // sealed way put back on the platform they came from
         private static void Guard(World world, TickTime time, Run run, DuatRun duat)
         {
             run.SealMs -= time.ElapsedMsDelta;
@@ -764,15 +763,17 @@ namespace WorldServer.logic.behaviors
             }
         }
 
-        // a way's two ends: its squares furthest along its length each way
+        // a way's two ends: its first and last squares along it
         private static IEnumerable<(int X, int Y, int F)> Ends(HashSet<(int X, int Y, int Floor)> squares)
         {
-            var (minX, maxX) = (squares.Min(s => s.X), squares.Max(s => s.X));
-            var (minY, maxY) = (squares.Min(s => s.Y), squares.Max(s => s.Y));
-            var alongX = maxX - minX >= maxY - minY;
+            var steps = squares.Select(s => DuatLayout.RouteStep(s.X, s.Y, s.Floor)).ToList();
+            var (first, last) = (steps.Min(), steps.Max());
             foreach (var s in squares)
-                if (alongX ? s.X == minX || s.X == maxX : s.Y == minY || s.Y == maxY)
+            {
+                var step = DuatLayout.RouteStep(s.X, s.Y, s.Floor);
+                if (step == first || step == last)
                     yield return (s.X, s.Y, s.Floor);
+            }
         }
     }
 
