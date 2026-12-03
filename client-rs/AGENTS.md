@@ -123,7 +123,10 @@ disconnected. The second form above goes through the gateway, as a browser does.
 logs the server's ping and the gaps between NewTicks. Its flags:
 
 - `--say "/godlands;;/god"`: lines (split by `;;`) 3 s apart after each join. God mode is lost
-  with each world change, so `--say` it after joining (`"/gear;;/arena;;/god"`).
+  with each world change, so `--say` it after joining (`"/gear;;/arena;;/god"`). God mode
+  (Invincible) lets shots pass through you, so the client sends no PlayerHit: leave it off to
+  test what happens when you're hit. From Git Bash, prefix `MSYS_NO_PATHCONV=1`, or `/godlands`
+  is said as a Windows path.
 - `--wander <tiles>`: walk a circle, for load tests (accounts from `/account/register`).
 - `--fight`: play like a player (`bot/src/fight.rs`): circle the nearest enemy at weapon reach,
   shoot at the weapon's rate, use the ability, avoid hurting ground. `--class <name or 0x type>`
