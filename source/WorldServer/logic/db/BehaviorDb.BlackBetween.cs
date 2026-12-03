@@ -718,6 +718,16 @@ namespace WorldServer.logic
                     new State("Watching")
                 )
             )
+
+            // ---- in the Black Between, beside a player who tries /pause or /afk (DoomedPause): he
+            // appears, looks on while they stand paralysed, and is gone ----
+            .Init("Mysterious One Apparition",
+                new State(
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new Flash(0xFFB040FF, 0.3, 4),
+                    new Decay(3500)
+                )
+            )
             .Init("Spectral Vesper",
                 new State(
                     new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),

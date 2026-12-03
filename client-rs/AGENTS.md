@@ -158,7 +158,7 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--hold <key>:<ms>` | Hold keys in turn, from the first world joined: `w a s d q e r o z 0 1`-`8 space hp mp`, `f` fires toward `--aim`, `i` toggles autofire, `-` waits |
 | `--aim <degrees>` / `--aim auto` | Where `f` fires, or at the nearest enemy (turns on `/autoaim`, which needs an admin) |
 | `--mouse x,y` | Put the mouse there and ignore the real one: tooltips, aiming |
-| `--mouse-script "down@ms:x,y;move@ms:x,y;up@ms:x,y;right@ms:x,y"` | Mouse steps after joining (also `middle`, `mdown`, `mup` for pings), timed from the first world joined |
+| `--mouse-script "down@ms:x,y;move@ms:x,y;up@ms:x,y;right@ms:x,y"` | Mouse steps after joining (also `middle`, `mdown`, `mup` for pings), timed from the first world joined; with `--stay` from the character list, the main menu or a `--screen class:0x...` page instead |
 | `--say <text>` | Chat lines or commands split by `;;`, each once another world is joined or 3 s after the last |
 | `--npc <class>` | Open that NPC's window once in the game (`GuildBoard`, `PotionStorage`, `Vault` in a vault, `ScryingGlass`, `CommunityGoals`...); `MarketNPC:<tab>` opens the Marketplace at `browse`, `wanted`, `sell`, `mine`, `offers`, `box` or `history` |
 | `--champions <board>` | Open the Champions board at that board |
@@ -210,6 +210,15 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   refused by the client without a word. A random-layout dungeon's rooms differ each run, so reach
   one with `/tq <an object in it>` (`Lake Heart`, `Chasm Heart`, a keeper) and expect "There is
   no ..." when that run didn't pick the room.
+- **Two players on a fresh stack** (a card, the Scrying Glass): register a second account with
+  `/account/register` (`newGuid`, `newPassword`, `name`) for the bot. The account server allows
+  5 new accounts an hour from one address, in memory: past that it answers "Too many new
+  accounts" (an HTTP error, which a script may take for no answer), and restarting the stack
+  resets it. Edit a bot's character in Redis (`skin`, `petId`) only while it's offline, or its
+  next save puts it back; a skin must also be in the account's `skins`
+  (`HSET account.<id> skins "\x00\xe1"` through redis-cli's stdin for 0xE100). The glass's big
+  view (`--npc ScryingGlass`) takes `--mouse-script` clicks only once it's open, about 5 s after
+  joining.
 - **What hides the player:** a monster `/spawn`ed in a vault stays across runs on the spot you
   arrive at (spawn it a step away, or test in the Nexus), and in the Nexus a pet can stand on you.
 - **`--effect` repeats** every half second, so two or three overlap in a shot: judge how heavy an

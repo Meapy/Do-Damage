@@ -17,6 +17,13 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Dungeons
 - **The Empowered Ghost of Skuld is fairer and his graveyard grows:** raised, he tears his graveyard open (the fence bursts apart, the dead forest withers back, new rows of graves and monuments claw up out of the ground and the fence rises again seven tiles further out on every side), so there's room to dodge, and his shots hit softer and he fights a little slower than before.
 
+### Game
+- **Updated /pause and /afk mechanics.**
+- **A closer look at other players:** a player's card (right-click them in Nearby players) shows them as they look, skin and all, beside their name, their pet beside their gear (hover it for its details), and hovering one of their stats shows its value, such as "55 DEX". The Scrying Glass shows the pet too, and zooms in and out with its − and + buttons or the mouse wheel over the picture.
+
+### Summoner
+- **Two Summoner skins at the Armoire:** the **Ashen Acolyte**, free for everyone (ash-grey robes, ember eyes, ash drifting up off it), and the 16 by 16 **Pactbinder** at 800 gold, horned and hooded in violet and gold with chains locked by a glowing sigil, a summoning circle turning under him and two bound wisps circling him. Dyes work on both.
+
 ### Marketplace
 - **Auctions easier to follow:** every bid on an auction now gets a Marketplace line in chat and a post in #marketplace on Discord, saying who bid how much on what. Click an auction on the Browse tab to see who's bidding on it, how much and when, and filter the tab to show only auctions or only fixed prices.
 

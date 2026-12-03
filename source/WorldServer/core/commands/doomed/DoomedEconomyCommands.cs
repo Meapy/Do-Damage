@@ -11,6 +11,8 @@ using WorldServer.core.structures;
 using WorldServer.core.worlds;
 using WorldServer.core.worlds.impl;
 using WorldServer.core.worlds.impl.doomed;
+using WorldServer.networking.packets.outgoing;
+using WorldServer.utils;
 
 // More commands ported from the Doomed Realms server (wserver/realm/commands): the forge and selling
 // items for fame (now the Divine Forge's window, ForgeHandlers.cs), the shops, the minigame arenas and leaderboards, AFK, and some staff tools.
@@ -557,19 +559,29 @@ namespace WorldServer.core.commands.doomed
     {
         public override string CommandName => "afk";
 
-        protected override bool Process(Player player, TickTime time, string args) => DoomedPause.Toggle(player, 8, true);
+        protected override bool Process(Player player, TickTime time, string args) => DoomedPause.Toggle(player, true);
     }
 
     internal class PauseCommand : Command
     {
         public override string CommandName => "pause";
 
-        protected override bool Process(Player player, TickTime time, string args) => DoomedPause.Toggle(player, 6, false);
+        protected override bool Process(Player player, TickTime time, string args) => DoomedPause.Toggle(player, false);
     }
 
+    // /pause and /afk make the player untouchable, so they're refused with an enemy within RADIUS
+    // tiles (about where enemies are on screen and shooting; never in the Nexus, where nothing
+    // hurts), and never allowed in the Black
+    // Between: there the Mysterious One appears beside whoever tries (the Mysterious One
+    // Apparition, which only looks on), holds them paralysed for a moment and says so to everyone.
     internal static class DoomedPause
     {
-        public static bool Toggle(Player player, double radius, bool afk)
+        public const double RADIUS = 10;
+        public const int BLACK_BETWEEN_PARALYZE_MS = 2000;
+        private const string BLACK_BETWEEN = "The Black Between";
+        private const string APPARITION = "Mysterious One Apparition";
+
+        public static bool Toggle(Player player, bool afk)
         {
             if (DoomedEconomy.InArena(player))
             {
@@ -584,9 +596,15 @@ namespace WorldServer.core.commands.doomed
                 player.SendInfo(afk ? "Active!" : "Game resumed.");
                 return true;
             }
-            if (!DoomedEconomy.SafeToPause(player, radius))
+            if (player.World.IdName == BLACK_BETWEEN)
             {
-                player.SendInfo(afk ? "Not safe to go AFK." : "Not safe to pause.");
+                Rebuke(player);
+                return false;
+            }
+            // nothing in the Nexus hurts (its garden's XP Ducks are enemies, but harmless)
+            if (!(player.World is NexusWorld) && !DoomedEconomy.SafeToPause(player, RADIUS))
+            {
+                player.SendInfo(afk ? "Not safe to go AFK: enemies are nearby." : "Not safe to pause: enemies are nearby.");
                 return false;
             }
             player.ApplyPermanentConditionEffect(ConditionEffectIndex.Paused);
@@ -594,6 +612,48 @@ namespace WorldServer.core.commands.doomed
                 player.World.ForeachPlayer(p => DoomedWorlds.Notify(p, 0xff00ff00, player.Name + " is AFK"));
             player.SendInfo(afk ? "AFK!" : "Game paused.");
             return true;
+        }
+
+        private static void Rebuke(Player player)
+        {
+            var world = player.World;
+            player.ApplyConditionEffect(ConditionEffectIndex.Paralyzed, BLACK_BETWEEN_PARALYZE_MS);
+
+            // one apparition at a time beside them: asking again while he stands there only
+            // paralyses them again
+            var apparition = player.GetNearestEntityByName(4, APPARITION);
+            if (apparition == null && Entity.Resolve(player.GameServer, APPARITION) is { } spawned)
+            {
+                var (x, y) = BesidePlayer(player);
+                spawned.Move(x, y);
+                world.EnterWorld(spawned);
+                apparition = spawned;
+            }
+
+            world.Broadcast(new Text()
+            {
+                Name = "#The Mysterious One",
+                ObjectId = apparition?.Id ?? -1,
+                NumStars = -1,
+                BubbleTime = 3,
+                Recipient = "",
+                Txt = $"{player.Name} attempted to take privileges in my realm that he did not have"
+            });
+        }
+
+        // a walkable spot a tile and a half from the player (first to their right, then round
+        // them), or their own spot
+        private static (float X, float Y) BesidePlayer(Player player)
+        {
+            for (var i = 0; i < 8; i++)
+            {
+                var a = i * Math.PI / 4;
+                var x = player.X + (float)(1.5 * Math.Cos(a));
+                var y = player.Y + (float)(1.5 * Math.Sin(a));
+                if (player.World.IsPassable(x, y))
+                    return (x, y);
+            }
+            return (player.X, player.Y);
         }
     }
 

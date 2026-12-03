@@ -29,8 +29,10 @@ namespace WorldServer.core.net.stats
 
             _stats = new StatTypeValue<int>[NumStatTypes];
 
+            // every stat's whole value goes to everyone: the Rust client's player card shows
+            // anyone's on hover (Player.ExportOther); the boosts stay the player's own
             for (var i = 0; i < NumStatTypes; i++)
-                _stats[i] = new StatTypeValue<int>(Owner, GetStatType(i), this[i], i != 0 && i != 1); // make maxHP and maxMP global update
+                _stats[i] = new StatTypeValue<int>(Owner, GetStatType(i), this[i]);
         }
 
         public int this[int index] => Base[index] + Boost[index];

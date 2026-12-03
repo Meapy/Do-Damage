@@ -712,6 +712,14 @@ namespace WorldServer.core.objects
         private void ExportOther(IDictionary<StatDataType, object> stats)
         {
             stats[StatDataType.AccountId] = AccountId;
+            // the six stats' whole values (gear and all), for the Rust client's player card: a
+            // stat's value shows when its chip is hovered. An older client ignores them.
+            stats[StatDataType.Attack] = Stats[2];
+            stats[StatDataType.Defense] = Stats[3];
+            stats[StatDataType.Speed] = Stats[4];
+            stats[StatDataType.Dexterity] = Stats[5];
+            stats[StatDataType.Vitality] = Stats[6];
+            stats[StatDataType.Wisdom] = Stats[7];
             stats[StatDataType.Experience] = Experience - GetLevelExp(Level);
             stats[StatDataType.ExperienceGoal] = ExperienceGoal;
             stats[StatDataType.Level] = Level;

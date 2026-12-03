@@ -62,7 +62,10 @@ raised by wisdom like a tome's heal. **Armored** doubles your defense, and armor
 don't get through it.
 
 The **newer classes** (Mechanic, Ascendant, Summoner, Druid, Sharklord, Blademaster, King,
-Palemaster, Father, Adept, Monk, Pirate, Snowman and Vaelith) have abilities of their own: turrets, summons, halos, pearls and more. A Summoner can keep up to six summons out at a time; they're drawn small (the Dragon and Oryx about a player's size) so they don't hide what you're fighting. Where a class's own kind of item has no tiers,
+Palemaster, Father, Adept, Monk, Pirate, Snowman and Vaelith) have abilities of their own: turrets, summons, halos, pearls and more. A Summoner can keep up to six summons out at a time; they're drawn small (the Dragon and Oryx about a player's size) so they don't hide what you're fighting. The Armoire has two Summoner skins: the
+Ashen Acolyte, free (ash-grey robes and ember eyes, ash drifting up off it), and the 16 by 16
+Pactbinder at 800 gold (a horned violet hood, chains locked by a glowing sigil, a summoning circle
+turning under him and two bound wisps circling him). Where a class's own kind of item has no tiers,
 `/gear` leaves that slot alone.
 
 **The Mechanic's turrets.** A Mechanic's turret blueprint throws a crate to where you aim, up to

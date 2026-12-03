@@ -128,7 +128,7 @@ COMMAND_HELP = {
     "unignore": "Shows an ignored player's chat again.",
     "lock": "Locks a player (they show first in your lists); <code>/unlock</code> undoes it.",
     "unlock": "Unlocks a player.",
-    "afk": "Pauses you while no monster is near (not in the Arena). Again to unpause.",
+    "afk": "Pauses you while no monster is within 10 tiles (not in the Arena, and never in the Black Between). Again to unpause.",
     "pause": "The same as /afk.",
     "arenas": "Lists the Arena games running now.",
     "leaderboard": "The best Arena waves of the current season, solo runs and group runs apart; <code>/leaderboard 1</code> for Season 1.",
