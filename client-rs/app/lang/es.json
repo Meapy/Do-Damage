@@ -1864,10 +1864,10 @@
 "Wings": "Alas",
 "Lances": "Lanzas",
 "Guard": "Guardia",
-"{time} folded in your wings, taking {p}% less from every hit": "{time} envuelta en tus alas, recibes un {p} % menos de cada golpe",
+"{time} folded in your wings: nothing hurts you for {first}, then every hit takes {p}% less": "{time} envuelta en tus alas: nada te hiere durante {first}, y luego recibes un {p} % menos de cada golpe",
+"Thrown back": "Devolución",
+"Every shot your wings catch flies back at whoever fired it, {p}% of its damage": "Cada disparo que atrapan tus alas vuelve contra quien lo lanzó, con el {p} % de su daño",
 "{n} lances, {damage} damage each, up to {range}": "{n} lanzas, {damage} de daño cada una, hasta {range}",
-"Each blow your wings take adds one more, up to {n}": "Cada golpe que reciben tus alas añade una más, hasta {n}",
-"Cast again to open them at once, towards your new aim, for no MP": "Lánzalo de nuevo para abrirlas al instante, hacia donde apuntes ahora, sin gastar PM",
 "Wings of Judgement": "Alas del Juicio",
-"Folds your wings round you: every blow they take becomes a lance, loosed when they open": "Te envuelve en tus alas: cada golpe que reciben se vuelve una lanza, lanzada al abrirse"
+"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Te envuelve en tus alas, que atrapan cada disparo que las alcanza y lo devuelven al abrirse"
 }

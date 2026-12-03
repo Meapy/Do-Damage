@@ -797,13 +797,17 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   the Rust client's `particles/judgement.rs`): the Vaelith (0x5719) is no longer `<AdminOnly/>`.
   Slots: sword (1), wings (136, new), leather (6), ring (9); she starts with the Fledgling Wings.
   The wings (0x58BB–0x58C3, T0–T8, in `CustomItems.xml` between the "the Vaelith's wings"
-  comments; slot 136 is in `MobDrops.AbilityT`) cast `Judgement` (`duration`, `guardPercent`,
-  `blades`, `impactDamage`, `radius`, `lanceDamage`, `maxDistance`): the wings fold for
-  `duration`, every hit taking `guardPercent` less (`WingsGuard`, after Frontline, from
-  `Player.Projectiles.cs`, `Player.cs` `Damage` and `Player.Ground.cs`; ground counts no blow),
-  each blow adding a lance (`PlumeMax` 3); then a burst and `blades` + blows lances fanned towards
-  the cast's aim. Recasting while folded opens them at once towards the new aim and refunds the
-  MP. Stat 232 (`Wings`: lances + 16 x tier + 256 x percent) shows the folded wings to everyone,
+  comments; slot 136 is in `MobDrops.AbilityT`) cast `Judgement` (`duration`, `invuln`,
+  `guardPercent`, `reflectPercent`, `blades`, `impactDamage`, `radius`, `lanceDamage`,
+  `maxDistance`) on a 5 s `<Cooldown>` the server holds them to (`Player.UseItem.cs`, as the
+  forcefields): the wings fold for `duration`, Invulnerable for the first `invuln`, then every hit
+  taking `guardPercent` less (`WingsGuard`, after Frontline, from `Player.Projectiles.cs`,
+  `Player.cs` `Damage` and `Player.Ground.cs`). Every blow (a shot or a touch, not the ground,
+  hurt or not) is caught (`WingsCatch`: its damage before defense and who dealt it; `ReturnMax`
+  12, the hardest kept); then a burst, `blades` lances fanned towards the cast's aim, and each
+  blow caught thrown back as a lance at its dealer for `reflectPercent` of its damage (at most
+  `ReturnCap` 4 x `lanceDamage`; 2026-12-03, replacing a lance per blow up to three and the
+  recast that opened them early). Stat 232 (`Wings`: lances + 16 x tier + 256 x percent) shows the folded wings to everyone,
   and the client takes the same share off the damage it shows (`game.rs`); Relic looks 74–76 are
   the folding, the opening and the lances. The Vaelith's sprite is redrawn (players.png block 31,
   the sheet grows from 744 to 768 rows) and the Armoire sells five skins (0xE260–0xE264,

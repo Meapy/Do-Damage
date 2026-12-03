@@ -216,9 +216,11 @@ namespace WorldServer.core.objects
                 return;
             }
 
-            // a halo's forcefield or a censer's ward not again before its cooldown (4 s) is over, as the client waits it
-            // out; a little slack for the trip (other abilities' cooldowns are still the client's alone)
+            // a halo's forcefield, a censer's ward or a Vaelith's wings (their Invulnerable start) not again before
+            // its cooldown is over, as the client waits it out; a little slack for the trip (other abilities'
+            // cooldowns are still the client's alone)
             if (slot == 1 && entity == this && item.Cooldown >= 1 && item.ActivateEffects.Any(e => e.Effect == ActivateEffects.Forcefield || e.Effect == ActivateEffects.Ward
+                || e.Effect == ActivateEffects.Judgement
                 || e.Effect == ActivateEffects.BuildTower && IsMechanicTurret(e)))
             {
                 var now = Environment.TickCount64;

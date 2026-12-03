@@ -406,16 +406,24 @@ namespace WorldServer.core.objects
         public void Damage(int dmg, Entity src)
         {
             if (IsInvulnerable)
+            {
+                // the Vaelith's wings catch a blow even while nothing hurts them
+                if (src is Enemy && HasConditionEffect(ConditionEffectIndex.Invulnerable))
+                    WingsCatch(dmg, src, src.X, src.Y);
                 return;
+            }
 
             if (src is Enemy)
+            {
                 EnterCombat();
+                WingsCatch(dmg, src, src.X, src.Y);
+            }
             dmg = GameServer.DamageEvent.Apply(src, dmg);
             var raw = dmg;
             dmg = (int)Stats.GetDefenseDamage(dmg, false);
             dmg = ShieldedDamage(dmg);
             dmg = FrontlineDamage(dmg);
-            dmg = WingsGuard(dmg, true);
+            dmg = WingsGuard(dmg);
             if (!HasConditionEffect(ConditionEffectIndex.Invulnerable))
             {
                 dmg = WardAbsorb(dmg);

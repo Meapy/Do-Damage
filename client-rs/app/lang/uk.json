@@ -1864,10 +1864,10 @@
 "Wings": "Крила",
 "Lances": "Списи",
 "Guard": "Захист",
-"{time} folded in your wings, taking {p}% less from every hit": "{time} у коконі крил: кожен удар завдає на {p}% менше",
+"{time} folded in your wings: nothing hurts you for {first}, then every hit takes {p}% less": "{time} у коконі крил: {first} тебе ніщо не ранить, потім кожен удар завдає на {p}% менше",
+"Thrown back": "Повернення",
+"Every shot your wings catch flies back at whoever fired it, {p}% of its damage": "Кожен постріл, спійманий крилами, летить назад у того, хто стріляв, з {p}% шкоди",
 "{n} lances, {damage} damage each, up to {range}": "{n} списів, по {damage} шкоди, до {range}",
-"Each blow your wings take adds one more, up to {n}": "Кожен удар по крилах додає ще один, до {n}",
-"Cast again to open them at once, towards your new aim, for no MP": "Застосуй знову, щоб розкрити їх одразу, у нову ціль, без витрат MP",
 "Wings of Judgement": "Крила Суду",
-"Folds your wings round you: every blow they take becomes a lance, loosed when they open": "Огортає тебе крилами: кожен удар по них стає списом, що летить, коли вони розкриються"
+"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Огортає тебе крилами: вони ловлять кожен постріл і повертають його, коли розкриваються"
 }

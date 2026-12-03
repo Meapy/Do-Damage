@@ -66,7 +66,7 @@ namespace WorldServer.core.objects
                 var rolled = dmg;
                 dmg = ShieldedDamage(dmg);
                 dmg = FrontlineDamage(dmg);
-                dmg = WingsGuard(dmg, false);
+                dmg = WingsGuard(dmg);
                 dmg = WardAbsorb(dmg);
                 dmg = VowedDamage(dmg);
                 Health -= dmg;
@@ -118,7 +118,7 @@ namespace WorldServer.core.objects
                     var rolled = dmg;
                     dmg = ShieldedDamage(dmg);
                     dmg = FrontlineDamage(dmg);
-                    dmg = WingsGuard(dmg, false);
+                    dmg = WingsGuard(dmg);
                     dmg = WardAbsorb(dmg);
                     dmg = VowedDamage(dmg);
 

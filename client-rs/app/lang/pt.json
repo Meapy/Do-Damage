@@ -1864,10 +1864,10 @@
 "Wings": "Asas",
 "Lances": "Lanças",
 "Guard": "Guarda",
-"{time} folded in your wings, taking {p}% less from every hit": "{time} envolta nas asas, recebes menos {p}% de cada golpe",
+"{time} folded in your wings: nothing hurts you for {first}, then every hit takes {p}% less": "{time} envolta nas asas: nada te fere durante {first}, depois recebes menos {p}% de cada golpe",
+"Thrown back": "Devolução",
+"Every shot your wings catch flies back at whoever fired it, {p}% of its damage": "Cada tiro que as asas apanham volta para quem o disparou, com {p}% do seu dano",
 "{n} lances, {damage} damage each, up to {range}": "{n} lanças, {damage} de dano cada, até {range}",
-"Each blow your wings take adds one more, up to {n}": "Cada golpe que as asas recebem junta mais uma, até {n}",
-"Cast again to open them at once, towards your new aim, for no MP": "Lança de novo para as abrir já, para a nova mira, sem gastar MP",
 "Wings of Judgement": "Asas do Juízo",
-"Folds your wings round you: every blow they take becomes a lance, loosed when they open": "Envolve-te nas asas: cada golpe que recebem torna-se uma lança, disparada quando se abrem"
+"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Envolve-te nas asas, que apanham cada tiro que as atinge e o devolvem quando se abrem"
 }

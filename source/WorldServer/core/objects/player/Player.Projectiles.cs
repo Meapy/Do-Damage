@@ -176,10 +176,12 @@ namespace WorldServer.core.objects
                 ResendConditions();
                 return;
             }
+            // the Vaelith's wings catch the shot whole, to throw it back (Invulnerable or not)
+            WingsCatch(projectile.Damage, World.GetEntity(objectId), projectile.StartX, projectile.StartY);
             dmg = RelicAbsorb(dmg);
             dmg = ShieldedDamage(dmg);
             dmg = FrontlineDamage(dmg);
-            dmg = WingsGuard(dmg, true);
+            dmg = WingsGuard(dmg);
             dmg = WardAbsorb(dmg);
             dmg = VowedDamage(dmg);
             Health -= dmg;

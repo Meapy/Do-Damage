@@ -151,16 +151,19 @@ sun's corona). Dyes work on all of them.
 **The Vaelith's Wings of Judgement.** The Vaelith fights with a sword and her **wings** (the
 Fledgling Wings at T0 up to the Wings of the Apex at T8; the Wings of the Starlit Host and of the
 Apex are soulbound). She doesn't dash in or out: she takes the pack's fire and gives it back.
-Casting folds her wings round her for 1.2 seconds (T0) up to 1.6 (T8), and while they're folded
-every hit takes **35% less** (T0) up to **55% less** (T8), after defense, forcefields and
-Frontline. Every blow the wings take (a shot or a monster's touch, not hurting ground) becomes
-**one more lance**, up to three more; her lances stand in a fan of light behind her head, so you
-can count them. When the time is up the wings **fly open**: a burst strikes every enemy round her
-(120 damage within 2.5 tiles at T0 up to 520 within 3.5 at T8), the Sovereign's star turns on the
-ground, and the lances fly out, fanned towards where she aimed as she cast: 3 at T0 up to 6 at T8,
-plus the blows taken, each striking every enemy in its way once (80 at T0 up to 280 at T8) over
-6 to 8 tiles, stopped by walls. **Cast again** while folded to open them at once, towards where
-you aim now, for no mana. So stand in front of the pack, let it hit you, and answer with a volley.
+Casting folds her wings round her for 2 seconds (T0) up to 2.4 (T8), on a 5-second cooldown. For
+the first 0.5 seconds (T0) up to 0.9 (T8) **nothing hurts her**; after that every hit takes **35%
+less** (T0) up to **55% less** (T8), after defense, forcefields and Frontline. All the while the
+wings **catch every blow** that strikes them (a shot or a monster's touch, not hurting ground),
+hurt or not: up to 12, the hardest kept, and her lances stand in a fan of light behind her head,
+so you can count them. When the time is up the wings **fly open**: a burst strikes every enemy
+round her (120 damage within 2.5 tiles at T0 up to 520 within 3.5 at T8), the Sovereign's star
+turns on the ground, her own lances fly out fanned towards where she aimed as she cast (3 at T0 up
+to 6 at T8, 80 damage at T0 up to 280 at T8, over 6 to 8 tiles), and **every blow caught is thrown
+back** as a lance at whoever dealt it (where it stands now, or where it stood if it's gone), for
+**100%** of the blow's own damage (T0) up to **180%** (T8), at most four of her lances' worth each.
+Every lance strikes every enemy in its way once and is stopped by walls. So step in front of the
+boss as you cast, let it hit you while nothing can, and give its own shots back.
 The Vaelith is redrawn with a ring of gold light over honey-gold hair, white wings folded behind
 her, blue-silver mail and a violet surcoat. The Armoire sells her four skins at 200 gold, each its
 own figure (the Dawn Herald, veiled under a circlet with a long braid and a rose robe; Ravenwing, a

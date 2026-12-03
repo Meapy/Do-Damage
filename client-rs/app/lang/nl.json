@@ -1864,10 +1864,10 @@
 "Wings": "Vleugels",
 "Lances": "Lansen",
 "Guard": "Wacht",
-"{time} folded in your wings, taking {p}% less from every hit": "{time} in je vleugels gehuld, neem je {p}% minder van elke treffer",
+"{time} folded in your wings: nothing hurts you for {first}, then every hit takes {p}% less": "{time} in je vleugels gehuld: {first} lang kan niets je raken, daarna neem je {p}% minder van elke treffer",
+"Thrown back": "Teruggeworpen",
+"Every shot your wings catch flies back at whoever fired it, {p}% of its damage": "Elk schot dat je vleugels vangen vliegt terug naar wie het afvuurde, met {p}% van de schade",
 "{n} lances, {damage} damage each, up to {range}": "{n} lansen, elk {damage} schade, tot {range}",
-"Each blow your wings take adds one more, up to {n}": "Elke klap die je vleugels opvangen voegt er één toe, tot {n}",
-"Cast again to open them at once, towards your new aim, for no MP": "Opnieuw gebruiken opent ze meteen, naar je nieuwe doel, zonder MP",
 "Wings of Judgement": "Vleugels van het Oordeel",
-"Folds your wings round you: every blow they take becomes a lance, loosed when they open": "Hult je in je vleugels: elke klap die ze opvangen wordt een lans, afgevuurd als ze opengaan"
+"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Hult je in je vleugels, die elk schot vangen dat ze raakt en het terugwerpen als ze opengaan"
 }

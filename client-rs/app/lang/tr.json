@@ -1864,10 +1864,10 @@
 "Wings": "Kanatlar",
 "Lances": "Mızraklar",
 "Guard": "Siper",
-"{time} folded in your wings, taking {p}% less from every hit": "{time} kanatlarına sarılı, her vuruştan %{p} daha az alırsın",
+"{time} folded in your wings: nothing hurts you for {first}, then every hit takes {p}% less": "{time} kanatlarına sarılı: {first} boyunca hiçbir şey sana zarar veremez, sonra her vuruştan %{p} daha az alırsın",
+"Thrown back": "Geri fırlatma",
+"Every shot your wings catch flies back at whoever fired it, {p}% of its damage": "Kanatlarının yakaladığı her atış, hasarının %{p} kadarıyla onu atana geri döner",
 "{n} lances, {damage} damage each, up to {range}": "{n} mızrak, her biri {damage} hasar, en fazla {range}",
-"Each blow your wings take adds one more, up to {n}": "Kanatlarının aldığı her darbe bir tane daha ekler, en fazla {n}",
-"Cast again to open them at once, towards your new aim, for no MP": "Tekrar kullanınca hemen açılır, yeni hedefine doğru, MP harcamadan",
 "Wings of Judgement": "Yargı Kanatları",
-"Folds your wings round you: every blow they take becomes a lance, loosed when they open": "Seni kanatlarına sarar: aldıkları her darbe bir mızrağa dönüşür, açıldıklarında fırlar"
+"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Seni kanatlarına sarar; onlara çarpan her atışı yakalar ve açıldıklarında geri fırlatır"
 }

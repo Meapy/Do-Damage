@@ -1864,10 +1864,10 @@
 "Wings": "Skrzydła",
 "Lances": "Lance",
 "Guard": "Osłona",
-"{time} folded in your wings, taking {p}% less from every hit": "Przez {time} owinięta skrzydłami przyjmujesz o {p}% mniej z każdego trafienia",
+"{time} folded in your wings: nothing hurts you for {first}, then every hit takes {p}% less": "Przez {time} owinięta skrzydłami: przez {first} nic cię nie rani, potem przyjmujesz o {p}% mniej z każdego trafienia",
+"Thrown back": "Odwet",
+"Every shot your wings catch flies back at whoever fired it, {p}% of its damage": "Każdy pocisk złapany przez skrzydła wraca do tego, kto go wystrzelił, z {p}% obrażeń",
 "{n} lances, {damage} damage each, up to {range}": "{n} lanc, po {damage} obrażeń, do {range}",
-"Each blow your wings take adds one more, up to {n}": "Każdy cios przyjęty przez skrzydła dodaje jedną, do {n}",
-"Cast again to open them at once, towards your new aim, for no MP": "Użyj ponownie, by od razu je rozłożyć, w nowy cel, bez MP",
 "Wings of Judgement": "Skrzydła Sądu",
-"Folds your wings round you: every blow they take becomes a lance, loosed when they open": "Owija cię skrzydłami: każdy przyjęty cios staje się lancą, wystrzeloną, gdy się rozłożą"
+"Folds your wings round you and catches every shot that strikes them, throwing them back when they open": "Owija cię skrzydłami, które łapią każdy trafiający je pocisk i odrzucają go, gdy się rozłożą"
 }
