@@ -437,6 +437,14 @@ namespace WorldServer.logic.loot
             return bag;
         }
 
+        /// <summary>These items in the player's own bag where the enemy fell (the realm events'
+        /// materials, Realmforge.Materials).</summary>
+        public static void DropOwn(Enemy enemy, Player player, IList<Item> items)
+        {
+            if (items.Count > 0 && player?.Client != null)
+                ProcessSoulbound(enemy, items, enemy.GameServer, 0, player);
+        }
+
         private static void ProcessSoulbound(Enemy enemy, IEnumerable<Item> loots, GameServer gameServer, double share, params Player[] owners)
         {
             var player = owners[0] ?? null;

@@ -97,16 +97,11 @@ namespace Shared.resources
         public const int EmpoweredCores = 2;
         public const int EmpoweredForged = 3;
 
-        // Realm 2's quest monsters (not its events): these chances of a Realmstone and of a core
-        public const double Realm2Stone = 0.25, Realm2Core = 0.15;
         // a realm's close: to each player who helped with CacheEvents of its events, this many
         // Realmstone and cores (of the events they helped with)
         public const int CacheEvents = 3, CacheStone = 5, CacheCores = 3;
         // a share of a boss's health a player must have dealt (or earned in assists) for its materials
         public const double Threshold = 0.005;
-
-        // the starter events: Realmstone only
-        public static readonly string[] StoneOnly = { "Lucky Ent God", "Lucky Djinn" };
 
         // the forge storage's order of the realm materials (ForgeStorage.Shards appends these)
         public static readonly string[] Materials = new[] { Realmstone }.Concat(All.Select(l => l.Core)).ToArray();

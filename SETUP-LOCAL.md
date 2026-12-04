@@ -740,11 +740,12 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `tools/build_realm_lines.py`, `Player.Realmforged.cs`, `commands/doomed/Realmforge.cs`, the Rust
   client's `forge/realmforge.rs` and `particles/realm.rs`): the realm as the place to grind. Each
   of 15 events (`RealmLines.All`: its bosses, UT, Realmforged item, core, weapon or ability, two
-  forms) has a core; `Realmforge.Materials` (from `DamageCounter.Death`) puts Realmstone and the
-  core straight into the forge storage of each player past `Threshold` (0.5%) of the boss's
-  health, damage and assists (`PerKill`: an event of several kills shares them; the day's
-  `Bounty` doubles the cores, Realm 2 gives a realm's; Realm 2's other quest monsters `Realm2Stone`/`Realm2Core`; the
-  Lucky gods stone only), and `CloseCaches` (from `RealmManager`'s close, `EventHelped`) gives
+  forms) has a core; `Realmforge.Materials` (from `DamageCounter.Death`; only `RealmLines.OfBoss`
+  bosses, not one a behaviour spawned) drops Realmstone and the core as items in the own loot bag
+  (`Loot.DropOwn`) of each player past `Threshold` (0.5%) of the boss's health, damage and
+  assists, and using one stores it (`ForgeStorage.Store`) (`PerKill`: an event of several kills
+  shares them; the day's `Bounty` doubles the cores, Realm 2 gives a realm's; the Lucky gods and
+  other quest monsters give none), and `CloseCaches` (from `RealmManager`'s close, `EventHelped`) gives
   `CacheStone`/`CacheCores` to those who helped with `CacheEvents`. The forge storage
   (`ForgeStorage.Shards`) appends `RealmLines.Materials` after the 8 shards: never reorder.
   Items (0x8E00-0x8E4F, `CustomItems.xml` both copies between its BEGIN/END marks, sheets

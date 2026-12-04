@@ -90,16 +90,6 @@ namespace WorldServer.core.objects
             RealmFx(RealmLook.Forge, this, Here, 1.2f, LineColor(RealmLines.OfItem(item.ObjectId)), 1400, action + 16 * rank);
         }
 
-        // an event's materials flying from the boss at `from` to this player: `count` of them
-        public void RealmLootFx(Position from, int count, RealmLine line)
-        {
-            if (World == null || count <= 0)
-                return;
-            RealmFx(RealmLook.Loot, this, from, 0, LineColor(line), 700 + (int)(MathF.Sqrt(DistSqr(from)) * 30), Math.Min(6, count));
-        }
-
-        private float DistSqr(Position p) => (p.X - X) * (p.X - X) + (p.Y - Y) * (p.Y - Y);
-
         // ---- the item and its form ----
 
         // the Realmforged item in this slot (0 weapon, 1 ability): its line, form and temper

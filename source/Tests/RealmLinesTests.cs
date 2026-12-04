@@ -141,6 +141,16 @@ namespace Tests
             Assert.Equal(new[] { 0, 1, 1, 2, 4 }, new[] { 24, 25, 99, 100, 5000 }.Select(RealmLines.Milestone));
         }
 
+        // only the events' own bosses give materials (Realmforge.Materials): not the Lucky gods, the
+        // Pentaract's living towers or its eye, nor the realm's other quest monsters
+        [Fact]
+        public void OnlyTheEventsBossesGiveMaterials()
+        {
+            foreach (var id in new[] { "Lucky Ent God", "Lucky Djinn", "Pentaract Tower", "Pentaract", "EH Event Hive", "Oryx the Mad God 1" })
+                Assert.Null(RealmLines.OfBoss(id));
+            Assert.All(RealmLines.All, l => Assert.All(l.Bosses, b => Assert.Same(l, RealmLines.OfBoss(b))));
+        }
+
         // an event's materials: its kills together give its Realmstone and one core (Realm 2 the
         // same, twice that on its bounty day); the bounty goes round every line
         [Fact]

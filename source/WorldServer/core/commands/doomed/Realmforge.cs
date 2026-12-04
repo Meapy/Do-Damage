@@ -121,23 +121,25 @@ namespace WorldServer.core.commands.doomed
 
         // ---- the materials ----
 
-        // A boss died in a realm (DamageCounter.Death): its event's Realmstone and core straight into
-        // the forge storage of each player past RealmLines.Threshold of its health (their damage
-        // and assists: the loot's credit), and Realm 2's quest monsters' chances of them. Returns
-        // the line, if it was an event's.
+        // A boss died in a realm (DamageCounter.Death): only the 15 lines' event bosses
+        // (RealmLines.OfBoss; not the Lucky gods, nor other quest monsters, nor a copy a behaviour
+        // spawned) drop their event's Realmstone and core, as items in the own loot bag of each
+        // player past RealmLines.Threshold of its health (their damage and assists: the loot's
+        // credit). Used, they go into the forge storage (ForgeStorage.Store). Returns the line, if
+        // it was an event's.
         public static RealmLine Materials(Enemy enemy, System.Tuple<Player, int>[] credit)
         {
-            if (enemy.World is not RealmWorld realm || credit == null || credit.Length == 0)
+            if (enemy.World is not RealmWorld realm || credit == null || credit.Length == 0 || enemy.SpawnedByBehavior)
                 return null;
-            var id = enemy.ObjectDesc.IdName;
-            var line = RealmLines.OfBoss(id);
-            var stoneOnly = RealmLines.StoneOnly.Contains(id);
-            var realm2 = realm is Realm2World;
-            var questOnly = line == null && !stoneOnly && realm2 && enemy.ObjectDesc.Quest;
-            if (line == null && !stoneOnly && !questOnly)
+            var line = RealmLines.OfBoss(enemy.ObjectDesc.IdName);
+            if (line == null)
                 return null;
-            var bounty = line != null && RealmLines.Bounty(System.DateTime.UtcNow) == line;
-            var empowered = line != null && realm.RealmManager != null && realm.RealmManager.EmpoweredKill(enemy);
+            var bounty = RealmLines.Bounty(System.DateTime.UtcNow) == line;
+            var empowered = realm.RealmManager != null && realm.RealmManager.EmpoweredKill(enemy);
+            var data = enemy.GameServer.Resources.GameData;
+            Item ItemOf(string id) => data.IdToObjectType.TryGetValue(id, out var t) && data.Items.TryGetValue(t, out var it) ? it : null;
+            var stoneItem = ItemOf(RealmLines.Realmstone);
+            var coreItem = ItemOf(line.Core);
             var need = enemy.MaxHealth * RealmLines.Threshold;
             var rand = System.Random.Shared;
             int Roll(double mean) => (int)mean + (rand.NextDouble() < mean - (int)mean ? 1 : 0);
@@ -146,36 +148,24 @@ namespace WorldServer.core.commands.doomed
                 var (player, dealt) = (share.Item1, share.Item2);
                 if (player?.Client?.Account == null || dealt < need)
                     continue;
-                int stone, cores = 0;
-                string core = line?.Core;
-                if (questOnly)
+                var (s, c) = RealmLines.PerKill(line, bounty, empowered);
+                int stone = Roll(s), cores = Roll(c);
+                var drops = new List<Item>();
+                for (var n = 0; n < stone && stoneItem != null; n++)
+                    drops.Add(stoneItem);
+                for (var n = 0; n < cores && coreItem != null; n++)
+                    drops.Add(coreItem);
+                if (drops.Count > 0)
                 {
-                    stone = rand.NextDouble() < RealmLines.Realm2Stone ? 1 : 0;
-                    if (rand.NextDouble() < RealmLines.Realm2Core)
-                    {
-                        core = RealmLines.All[rand.Next(RealmLines.All.Length)].Core;
-                        cores = 1;
-                    }
+                    WorldServer.logic.loot.Loot.DropOwn(enemy, player, drops);
+                    var got = new List<string>();
+                    if (stone > 0)
+                        got.Add($"{stone} Realmstone");
+                    if (cores > 0)
+                        got.Add($"{cores} {Name(data, line.Core)}");
+                    player.SendInfo($"In your loot: {string.Join(", ", got)}{Doubled(bounty, empowered)}. Use them to put them in your forge storage.");
                 }
-                else if (stoneOnly)
-                    stone = 1;
-                else
-                {
-                    var (s, c) = RealmLines.PerKill(line, bounty, empowered);
-                    stone = Roll(s);
-                    cores = Roll(c);
-                }
-                var got = new List<string>();
-                if (stone > 0 && ForgeStorage.Add(player, RealmLines.Realmstone, stone) is var a && a > 0)
-                    got.Add($"{a} Realmstone");
-                if (cores > 0 && core != null && ForgeStorage.Add(player, core, cores) is var b && b > 0)
-                    got.Add($"{b} {Name(player.GameServer.Resources.GameData, core)}");
-                if (got.Count > 0)
-                    player.RealmLootFx(new WorldServer.core.structures.Position(enemy.X, enemy.Y), stone + cores, line);
-                if (got.Count > 0)
-                    player.SendInfo($"Into your forge storage: {string.Join(", ", got)}{Doubled(bounty, empowered)}.");
-                if (line != null || stoneOnly)
-                    realm.RealmManager?.EventHelped(player, core);
+                realm.RealmManager?.EventHelped(player, line.Core);
             }
             return line;
         }

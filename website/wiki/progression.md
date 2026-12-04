@@ -187,8 +187,8 @@ Realmforged item, and every chance of its loot doubled as an Empowered boss's is
 falls the souls go free. An event that was Empowered comes back so after a server update.
 
 Every event also has a **signature line**, a UT and a Realmforged item it drops, and gives
-the players who helped with it **Realmstone** and its own **core**, straight into the forge
-storage, for the [Realmforge](forge.html#the-realmforge) to make them from.
+the players who helped with it **Realmstone** and its own **core** in their own loot bags; used,
+they go into the forge storage, for the [Realmforge](forge.html#the-realmforge) to make them from.
 
 Each drops weapons found nowhere else: the Heart of Gold Prism, Keychain Cutlass and Dueling
 Daggers (the Gilded Thief), the Comet of Calamity, Starlight Recurve and Moonbeam Blade (the
