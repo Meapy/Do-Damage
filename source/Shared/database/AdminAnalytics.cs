@@ -30,6 +30,10 @@ namespace Shared.database
             if (amount == 0 || currency == CurrencyType.GuildFame)
                 return;
 
+            // admins' gold (handed out with commands, test purchases) would skew the dashboard: not logged
+            if (currency == CurrencyType.Gold && IsAdmin(ReadDatabase(transaction), accountId))
+                return;
+
             var kind = currency == CurrencyType.Gold ? "gold" : "fame";
             var direction = amount > 0 ? "earned" : "spent";
             var category = Category(source);
@@ -53,7 +57,7 @@ namespace Shared.database
 
         private static void RecordGoldItemSpend(ITransaction transaction, int accountId, string kind, ushort type, int amount)
         {
-            if (accountId <= 0 || type == 0 || amount <= 0)
+            if (accountId <= 0 || type == 0 || amount <= 0 || IsAdmin(ReadDatabase(transaction), accountId))
                 return;
 
             var now = DateTime.UtcNow;
@@ -66,8 +70,40 @@ namespace Shared.database
             }
         }
 
+        /// <summary>Whether the account is an admin (the admin flag or the Admin rank), as DbAccount.IsAdmin says.</summary>
+        public static bool IsAdmin(IDatabase database, int accountId)
+        {
+            if (accountId <= 0)
+                return false;
+            var values = database.HashGet($"account.{accountId}", new RedisValue[] { "admin", "rank" });
+            return IsAdmin(values[0], values[1]);
+        }
+
+        private static bool IsAdmin(RedisValue admin, RedisValue rank)
+        {
+            byte[] flag = admin;
+            return flag != null && flag.Length > 0 && flag[0] != 0 ||
+                int.TryParse(rank, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value >= (int)RankingType.Admin;
+        }
+
+        /// <summary>Every admin account's id, read in one batch.</summary>
+        public static int[] AdminAccounts(IDatabase database)
+        {
+            var last = (int)database.StringGet("nextAccId");
+            var batch = database.CreateBatch();
+            var reads = new List<(int Id, System.Threading.Tasks.Task<RedisValue[]> Values)>();
+            for (var id = 1; id <= last; id++)
+                reads.Add((id, batch.HashGetAsync($"account.{id}", new RedisValue[] { "admin", "rank" })));
+            batch.Execute();
+            return reads.Where(read => IsAdmin(read.Values.Result[0], read.Values.Result[1])).Select(read => read.Id).ToArray();
+        }
+
+        // The database a transaction writes to, for the reads that decide what goes into it.
+        private static IDatabase ReadDatabase(ITransaction transaction) =>
+            transaction.Multiplexer.GetDatabase(transaction is IDatabase database ? database.Database : -1);
+
         public static (string Kind, ushort Type, long Purchases, long GoldSpent)[] ReadGoldItemSpending(
-            IDatabase database, DateTime start, DateTime end, int accountId = 0)
+            IDatabase database, DateTime start, DateTime end, int accountId = 0, IReadOnlyCollection<int> leaveOut = null)
         {
             start = start.ToUniversalTime().Date;
             end = end.ToUniversalTime().Date;
@@ -78,7 +114,12 @@ namespace Shared.database
             for (var day = start; day <= end; day = day.AddDays(1))
             {
                 var key = accountId > 0 ? AccountGoldItemSpendKey(accountId, day) : GoldItemSpendKey(day);
-                foreach (var entry in database.HashGetAll(key))
+                var entries = database.HashGetAll(key).Select(entry => (entry.Name, entry.Value, Sign: 1L));
+                // what the left-out accounts logged before admins' gold stopped being logged
+                if (accountId <= 0 && leaveOut != null)
+                    foreach (var id in leaveOut)
+                        entries = entries.Concat(database.HashGetAll(AccountGoldItemSpendKey(id, day)).Select(entry => (entry.Name, entry.Value, Sign: -1L)));
+                foreach (var entry in entries.ToArray())
                 {
                     var parts = entry.Name.ToString().Split(':');
                     if (parts.Length != 3 || !ushort.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out var type) ||
@@ -87,6 +128,7 @@ namespace Shared.database
 
                     var id = (parts[0], type);
                     totals.TryGetValue(id, out var current);
+                    value *= entry.Sign;
                     if (parts[2] == "gold")
                         totals[id] = (current.Purchases, current.GoldSpent + value);
                     else if (parts[2] == "count")
@@ -94,7 +136,7 @@ namespace Shared.database
                 }
             }
 
-            return totals.Select(entry => (entry.Key.Kind, entry.Key.Type, entry.Value.Purchases, entry.Value.GoldSpent))
+            return totals.Where(entry => entry.Value.Purchases > 0 || entry.Value.GoldSpent > 0).Select(entry => (entry.Key.Kind, entry.Key.Type, entry.Value.Purchases, entry.Value.GoldSpent))
                 .OrderByDescending(entry => entry.GoldSpent)
                 .ThenBy(entry => entry.Kind, StringComparer.Ordinal)
                 .ThenBy(entry => entry.Type)
@@ -115,12 +157,28 @@ namespace Shared.database
             }
         }
 
-        public static Dictionary<string, long> ReadEconomy(IDatabase database, DateTime utc, int accountId = 0)
+        /// <summary>
+        /// The day's economy fields. leaveOut: accounts whose gold is taken out of the server's
+        /// totals (admins, whose gold logged before it stopped being logged).
+        /// </summary>
+        public static Dictionary<string, long> ReadEconomy(IDatabase database, DateTime utc, int accountId = 0, IReadOnlyCollection<int> leaveOut = null)
         {
             var key = accountId > 0 ? AccountEconomyKey(accountId, utc) : EconomyKey(utc);
-            return database.HashGetAll(key)
+            var fields = database.HashGetAll(key)
                 .Where(entry => long.TryParse(entry.Value, out _))
                 .ToDictionary(entry => entry.Name.ToString(), entry => (long)entry.Value);
+            if (accountId > 0 || leaveOut == null)
+                return fields;
+
+            foreach (var id in leaveOut)
+                foreach (var entry in database.HashGetAll(AccountEconomyKey(id, utc)))
+                {
+                    var name = entry.Name.ToString();
+                    if (name.StartsWith("gold.", StringComparison.Ordinal) && long.TryParse(entry.Value, out var value) &&
+                        fields.TryGetValue(name, out var total))
+                        fields[name] = total - value;
+                }
+            return fields.Where(entry => entry.Value > 0).ToDictionary(entry => entry.Key, entry => entry.Value);
         }
 
         public static (long Earned, long Spent) ReadCurrencyTotals(IDatabase database, DateTime start, DateTime end, CurrencyType currency, string source = null)

@@ -79,6 +79,8 @@ namespace App.Controllers
             var db = _core.Database.Conn;
             var now = DateTime.UtcNow;
             var (counts, monsters) = DbWeeklyStats.Read(db, 8, now);
+            // admins' gold is left out of the totals (it isn't logged now; this takes out what was)
+            var admins = AdminAnalytics.AdminAccounts(db);
             var status = _core.Status.Report();
             var servers = _core.GetServerList()
                 .Where(server => !server.AdminOnly)
@@ -132,9 +134,9 @@ namespace App.Controllers
                     topMonsters = species,
                     dungeonLeaders = dungeonBoard
                 },
-                economy = EconomyPeriod(db, days, 0, now),
+                economy = EconomyPeriod(db, days, 0, now, admins),
                 popularDungeons = DungeonPeriod(db, days, 0, now),
-                gold = GoldSummary(db),
+                gold = GoldSummary(db, admins),
                 historyDays = days
             });
         }
@@ -194,7 +196,7 @@ namespace App.Controllers
                     deadCharacters = dead
                 },
                 characters = alive,
-                economy = EconomyPeriod(db, 30, id, now),
+                economy = EconomyPeriod(db, 30, id, now, account.IsAdmin ? new[] { id } : null),
                 popularDungeons = DungeonPeriod(db, 30, id, now),
                 goldPurchases = purchases
             });
@@ -261,20 +263,22 @@ namespace App.Controllers
             return parts.Length == 2 && int.TryParse(parts[index], out var value) ? value : 0;
         }
 
-        private object EconomyPeriod(StackExchange.Redis.IDatabase db, int days, int accountId, DateTime now)
+        // leaveOut: admins, whose gold isn't shown (for one player's view, that player when an admin)
+        private object EconomyPeriod(StackExchange.Redis.IDatabase db, int days, int accountId, DateTime now, int[] leaveOut)
         {
+            var hideGold = accountId > 0 && leaveOut != null && leaveOut.Contains(accountId);
             var dayRows = new List<object>();
             var sources = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
             long fameEarned = 0, fameSpent = 0, goldEarned = 0, goldSpent = 0;
             for (var offset = days - 1; offset >= 0; offset--)
             {
                 var date = now.Date.AddDays(-offset);
-                var fields = AdminAnalytics.ReadEconomy(db, date, accountId);
+                var fields = AdminAnalytics.ReadEconomy(db, date, accountId, leaveOut);
                 long dayFameEarned = 0, dayFameSpent = 0, dayGoldEarned = 0, dayGoldSpent = 0;
                 foreach (var field in fields)
                 {
                     var parts = field.Key.Split('.');
-                    if (parts.Length != 3)
+                    if (parts.Length != 3 || hideGold && parts[0] == "gold")
                         continue;
                     sources[field.Key] = sources.TryGetValue(field.Key, out var total) ? total + field.Value : field.Value;
                     if (parts[0] == "fame" && parts[1] == "earned") dayFameEarned += field.Value;
@@ -289,7 +293,9 @@ namespace App.Controllers
                 dayRows.Add(new { date = date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), fameEarned = dayFameEarned, fameSpent = dayFameSpent, goldEarned = dayGoldEarned, goldSpent = dayGoldSpent });
             }
 
-            var itemSpending = AdminAnalytics.ReadGoldItemSpending(db, now.Date.AddDays(-days + 1), now.Date, accountId)
+            var itemSpending = (hideGold
+                    ? Array.Empty<(string Kind, ushort Type, long Purchases, long GoldSpent)>()
+                    : AdminAnalytics.ReadGoldItemSpending(db, now.Date.AddDays(-days + 1), now.Date, accountId, leaveOut))
                 .Take(50)
                 .Select(entry => new
                 {
@@ -337,11 +343,11 @@ namespace App.Controllers
                 .Select(entry => new { name = entry.Key, clears = entry.Value }).ToArray();
         }
 
-        private object GoldSummary(StackExchange.Redis.IDatabase db)
+        private object GoldSummary(StackExchange.Redis.IDatabase db, int[] admins)
         {
             var sales = db.HashGetAll(GoldStore.SalesKey).ToDictionary(entry => entry.Name.ToString(), entry =>
                 long.TryParse(entry.Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) ? value : 0L);
-            var recent = GoldStore.Log(db, 12).Select(entry =>
+            var recent = GoldStore.Log(db, 50).Where(entry => !admins.Contains((int)ReadLong(entry, "account"))).Take(12).Select(entry =>
             {
                 var id = ReadLong(entry, "account");
                 return new
