@@ -251,6 +251,8 @@ pub struct Scene<'a> {
     /// Draws the Scrying Glass standing in the world, in its place among the things round it
     /// (instead of its sprite): the frame and the picture in it.
     pub glass: Option<&'a std::cell::RefCell<GlassDraw<'a>>>,
+    /// The accounts we ignore (`Game::ignored`): their names are drawn red.
+    pub ignored: Option<&'a std::collections::HashSet<String>>,
 }
 
 /// `Scene.glass`: draws a Scrying Glass (`obj`, standing `z` high) with the camera.
@@ -1779,7 +1781,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     }
 
     // Names (`GameObject.drawName`): bold 16 px, centred under the object. Other players' are
-    // coloured for party, guild or a chosen name, with their rank star before.
+    // coloured for ignored (red), party, guild or a chosen name, with their rank star before.
     let me = world.player();
     let my_guild = me.and_then(|m| m.stat_str(62)).filter(|g| !g.is_empty());
     let my_party = me.and_then(|m| m.stat_int(121)).filter(|&p| p != 0);
@@ -1793,8 +1795,15 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
             continue;
         }
         let Some(name) = obj.name() else { continue };
+        let ignored = player
+            && scene.ignored.is_some_and(|set| {
+                let account = obj.stat_str(38).map(str::to_owned).or_else(|| obj.stat_int(38).map(|v| v.to_string()));
+                account.is_some_and(|a| set.contains(&a))
+            });
         let color = if !player {
             0xFFFFFF
+        } else if ignored {
+            crate::hud::IGNORED_COLOR
         } else if my_party.is_some() && obj.stat_int(121) == my_party {
             0xFFC0CB
         } else if my_guild.is_some() && obj.stat_str(62) == my_guild {

@@ -803,7 +803,7 @@ fn apply_action(game: &mut Game, panel: &hud::Panel, action: hud::Action, now: i
                 hud::MenuOpt::Whisper => return Some(format!("/tell {name} ")),
                 hud::MenuOpt::Trade => game.request_trade(&name),
                 hud::MenuOpt::Party => game.party_invite(&name),
-                hud::MenuOpt::Ignore => game.edit_list(1, true, id),
+                hud::MenuOpt::Ignore | hud::MenuOpt::ConfirmIgnore => game.edit_list(1, true, id),
                 hud::MenuOpt::Unignore => game.edit_list(1, false, id),
             }
         }
@@ -3807,7 +3807,7 @@ impl App {
                         let glass_draw = std::cell::RefCell::new(|r: &mut Renderer, rd: &mut redraw::Redrawer, f: &text::Fonts, t: &mut text::Text, obj: &bsk_world::GameObj, cam: &view::Camera, z: f64| {
                             glass_ref.draw_in_world(r, rd, f, t, sprites, data, glass_show, obj, cam, z, now);
                         });
-                        let scene = view::Scene { sprites, data, world, camera, time: now, floaters: &game.floaters, bubbles: &game.bubbles, particles: &game.particles, show, hallucinating, roof, me_alpha, inset: None, glass: Some(&glass_draw) };
+                        let scene = view::Scene { sprites, data, world, camera, time: now, floaters: &game.floaters, bubbles: &game.bubbles, particles: &game.particles, show, hallucinating, roof, me_alpha, inset: None, glass: Some(&glass_draw), ignored: Some(&game.ignored) };
                         prof::mark("pre-world");
                         ground.crucible_sky.state = game.crucible.as_ref().map(|c| c.sky(now)).unwrap_or((0, None, 0.0));
                         view::draw(&scene, renderer, redrawer, ground, fonts, text);

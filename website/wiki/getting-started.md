@@ -246,6 +246,12 @@ and their pet after the items they wear. Hover an item, or the pet, for its tool
 their stats (ATT, DEF, SPD, DEX, VIT, WIS) for its value, gear and all; right-click again or click
 anywhere else to close it.
 
+Click a player in the Nearby players list (or on the minimap, or their name in chat) for their
+menu: teleport to them, whisper, trade, invite them to your party or guild, lock or ignore them.
+**Ignore** asks first: click it again to confirm. Names in the list show red for players you
+ignore, gold for ones you've locked, then as over their heads: pink for your party, green for your
+guild, else their chat name colour. Ignored players' names show red over their heads too.
+
 ## The Nexus
 
 The Nexus is the safe hub between runs: a cluster of floating islands in a sunset sky, at two

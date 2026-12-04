@@ -477,6 +477,7 @@ impl Glass {
                 me_alpha: 1.0,
                 inset: Some(rect),
                 glass: None,
+                ignored: None,
             };
             view::draw(&scene, r, rd, &mut p.ground, fonts, text);
             Some(())

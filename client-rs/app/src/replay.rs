@@ -643,6 +643,7 @@ impl Viewer {
                 me_alpha: 1.0,
                 inset: Some(r),
                 glass: None,
+                ignored: None,
             };
             view::draw(&scene, ui.renderer, ui.redrawer, &mut self.ground, ui.fonts, ui.text);
         }

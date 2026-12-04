@@ -881,6 +881,8 @@ pub enum MenuOpt {
     Trade,
     Party,
     Ignore,
+    /// Ignore, clicked once: a second click ignores them.
+    ConfirmIgnore,
     Unignore,
 }
 
@@ -895,6 +897,7 @@ impl MenuOpt {
             MenuOpt::Trade => tr("Trade"),
             MenuOpt::Party => tr("Invite to party"),
             MenuOpt::Ignore => tr("Ignore"),
+            MenuOpt::ConfirmIgnore => tr("Confirm ignore"),
             MenuOpt::Unignore => tr("Unignore"),
         }
     }
@@ -926,6 +929,36 @@ pub struct Social<'a> {
 /// A player's account id (`ACCOUNT_ID_STAT`), as the account lists hold it.
 fn account_id(o: &GameObj) -> Option<String> {
     o.stat_str(38).map(str::to_owned).or_else(|| o.stat_int(38).map(|v| v.to_string()))
+}
+
+/// An ignored player's name in the nearby list.
+pub const IGNORED_COLOR: u32 = color::DANGER;
+/// A locked player's name in the nearby list.
+pub const LOCKED_COLOR: u32 = 0xFFD24A;
+
+/// A nearby player's name colour in the list: red when ignored, gold when locked, else as over
+/// their head (`view.rs`: party, then guild), then the name colour they show in chat, then the
+/// chosen name's yellow.
+fn member_color(o: &GameObj, me: Option<&GameObj>, account: Option<String>, social: &Social) -> u32 {
+    if account.as_ref().is_some_and(|a| social.ignored.contains(a)) {
+        return IGNORED_COLOR;
+    }
+    if account.as_ref().is_some_and(|a| social.locked.contains(a)) {
+        return LOCKED_COLOR;
+    }
+    let my_party = me.and_then(|m| m.stat_int(121)).filter(|&p| p > 0);
+    let my_guild = me.and_then(|m| m.stat_str(62)).filter(|g| !g.is_empty());
+    if my_party.is_some() && o.stat_int(121) == my_party {
+        0xFFC0CB
+    } else if my_guild.is_some() && o.stat_str(62) == my_guild {
+        0xA6FF5D
+    } else if let Some(c) = o.stat_int(114).map(|c| c as u32 & 0xFF_FFFF).filter(|&c| c != 0 && c != 0x12_3456) {
+        c
+    } else if o.stat_int(56).unwrap_or(0) != 0 {
+        0xFCDF00
+    } else {
+        color::TEXT
+    }
 }
 
 /// `Party.update`: up to six other players within 50 tiles, locked ones first, then nearest.
@@ -1070,6 +1103,8 @@ pub struct HudState {
     last_click: Option<(i32, u8, i32)>,
     /// The player menu: for whom, and where it opened.
     menu: Option<(i32, (f32, f32))>,
+    /// Ignore was clicked in the player menu for this player: the option now asks to confirm.
+    ignore_asked: Option<i32>,
     /// A player's card kept open by a right-click, so their gear can be looked over: whose, and
     /// where it was opened.
     pinned: Option<(i32, (f64, f64))>,
@@ -1200,8 +1235,8 @@ pub struct Panel {
     menu_rect: Option<[f32; 4]>,
     /// The player card kept open (`HudState::pinned`): whose, and where it is.
     pinned: Option<(i32, [f32; 4])>,
-    /// The nearby players listed, and the invitation shown.
-    members: Vec<(i32, String, i32, bool)>,
+    /// The nearby players listed (id, name, level, the name's colour), and the invitation shown.
+    members: Vec<(i32, String, i32, u32)>,
     /// Other players on the minimap: id, name, where.
     minimap_players: Vec<(i32, String, (f32, f32))>,
     minimap: Option<MiniView>,
@@ -1400,9 +1435,9 @@ impl Panel {
             let block = MEMBER_PITCH * members.len() as f32 - (MEMBER_PITCH - MEMBER_ROW_H);
             let top = MEMBER_TOP + ((GRID8.1 - MEMBER_TOP) - block).max(0.0) / 2.0;
             for (i, o) in members.into_iter().enumerate() {
-                let starred = account_id(o).is_some_and(|a| social.locked.contains(&a));
                 let name = o.name().unwrap_or("?").to_owned();
-                panel.members.push((o.id, name, o.stat_int(stat::LEVEL).unwrap_or(0), starred));
+                let tint = member_color(o, world.player(), account_id(o), social);
+                panel.members.push((o.id, name, o.stat_int(stat::LEVEL).unwrap_or(0), tint));
                 panel.buttons.push((Button::Member(o.id), ia(4.0, top + MEMBER_PITCH * i as f32, 176.0, MEMBER_ROW_H)));
             }
         }
@@ -1431,7 +1466,13 @@ impl Panel {
                 let acc = account_id(p);
                 opts.push(if acc.as_ref().is_some_and(|a| social.locked.contains(a)) { MenuOpt::Unlock } else { MenuOpt::Lock });
                 opts.extend([MenuOpt::Whisper, MenuOpt::Trade, MenuOpt::Party]);
-                opts.push(if acc.as_ref().is_some_and(|a| social.ignored.contains(a)) { MenuOpt::Unignore } else { MenuOpt::Ignore });
+                opts.push(if acc.as_ref().is_some_and(|a| social.ignored.contains(a)) {
+                    MenuOpt::Unignore
+                } else if state.ignore_asked == Some(id) {
+                    MenuOpt::ConfirmIgnore
+                } else {
+                    MenuOpt::Ignore
+                });
                 let s = lay.s;
                 let (w, row) = (160.0 * s, 28.0 * s);
                 let h = row * opts.len() as f32 + 34.0 * s;
@@ -1504,11 +1545,21 @@ impl Panel {
         }
         // The player menu: an option, or a click anywhere else closes it.
         if let Some(r) = self.menu_rect {
-            state.menu = None;
             // Only the menu's own options: it lies over the panel's buttons.
             let option = self.buttons.iter().find(|(b, r)| matches!(b, Button::Menu(..)) && inside(*r, pos));
+            // Ignore asks first: the menu stays open, the option asking to confirm.
+            if let Some((Button::Menu(MenuOpt::Ignore, id), _)) = option {
+                state.ignore_asked = Some(*id);
+                return true;
+            }
+            state.menu = None;
+            state.ignore_asked = None;
             if let Some((b, _)) = option {
-                actions.push(Action::Button(*b));
+                let b = match *b {
+                    Button::Menu(MenuOpt::ConfirmIgnore, id) => Button::Menu(MenuOpt::Ignore, id),
+                    b => b,
+                };
+                actions.push(Action::Button(b));
             }
             return inside(r, pos) || self.on_hud(lay, pos);
         }
@@ -1736,7 +1787,7 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
         } else if !panel.members.is_empty() {
             ui.label(tr("Nearby players"), ib[0] + 6.0 * s, iy(3.0), lay.font(11.0), true, color::TEXT_MUTED);
             let classes = crate::stars::class_count(ui.data);
-            for (id, name, level, starred) in &panel.members {
+            for (id, name, level, tint) in &panel.members {
                 let br = panel.buttons.iter().find(|(b, _)| *b == Button::Member(*id)).map(|(_, r)| *r).unwrap_or([0.0; 4]);
                 if inside(br, mouse) {
                     theme::fill(ui.renderer, br, 3.0 * s, 0xFFFFFF, 0.07);
@@ -1759,8 +1810,7 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
                     draw_mini_portrait(ui, p, x + 8.0 * s, cy, s);
                     x += 20.0 * s;
                 }
-                // A locked player's name in gold.
-                ui.label(name, x, y, size, true, if *starred { 0xFFD24A } else { color::TEXT });
+                ui.label(name, x, y, size, true, *tint);
                 let lv = format!("{level}");
                 let lw = ui.measure(&lv, size, false);
                 let lx = br[0] + br[2] - lw - 4.0 * s;
@@ -4279,8 +4329,15 @@ pub fn draw_windows(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, soc
                 theme::fill(ui.renderer, *br, 4.0 * s, color::ACCENT, 0.22);
             }
             let size = lay.font(13.0);
-            let c = if matches!(opt, MenuOpt::Ignore) { 0xFF8A80 } else { color::TEXT };
-            ui.label(opt.label(), br[0] + 8.0 * s, br[1] + (br[3] - size * 1.22) / 2.0, size, false, c);
+            let (c, bold) = match opt {
+                MenuOpt::Ignore => (0xFF8A80, false),
+                MenuOpt::ConfirmIgnore => (color::DANGER, true),
+                _ => (color::TEXT, false),
+            };
+            if matches!(opt, MenuOpt::ConfirmIgnore) && !over {
+                theme::fill(ui.renderer, *br, 4.0 * s, color::DANGER, 0.14);
+            }
+            ui.label_fit(opt.label(), br[0] + 8.0 * s, br[1] + (br[3] - size * 1.22) / 2.0, br[2] - 12.0 * s, size, bold, c);
         }
     }
 }
@@ -5041,6 +5098,7 @@ impl HudState {
     /// Open the player menu for `id` at `pos` (a name clicked in the chat).
     pub fn open_menu(&mut self, id: i32, pos: (f64, f64)) {
         self.menu = Some((id, (pos.0 as f32, pos.1 as f32)));
+        self.ignore_asked = None;
     }
 }
 
@@ -5709,6 +5767,42 @@ pub(crate) fn wrap(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn ignore_asks_for_a_second_click() {
+        let lay = Layout::new(1920, 1080);
+        let menu = |opt: MenuOpt| Panel {
+            slots: Vec::new(),
+            buttons: vec![(Button::Menu(opt, 7), [100.0, 100.0, 140.0, 26.0])],
+            interact: None,
+            has_backpack: false,
+            shop_icon: None,
+            trade_rect: None,
+            menu_rect: Some([94.0, 70.0, 160.0, 64.0]),
+            pinned: None,
+            members: Vec::new(),
+            minimap_players: Vec::new(),
+            minimap: None,
+            history: Vec::new(),
+        };
+        let mut state = HudState { menu: Some((7, (94.0, 70.0))), ..Default::default() };
+        let mut actions = Vec::new();
+        // The first click only asks: the menu stays open and nothing is sent.
+        assert!(menu(MenuOpt::Ignore).press(&mut state, &lay, (110.0, 110.0), false, 0, &mut actions));
+        assert!(actions.is_empty());
+        assert_eq!(state.ignore_asked, Some(7));
+        assert!(state.menu.is_some());
+        // The second, on the option now asking to confirm, ignores them and closes the menu.
+        menu(MenuOpt::ConfirmIgnore).press(&mut state, &lay, (110.0, 110.0), false, 0, &mut actions);
+        assert!(matches!(actions.as_slice(), [Action::Button(Button::Menu(MenuOpt::Ignore, 7))]));
+        assert_eq!((state.menu, state.ignore_asked), (None, None));
+        // A click elsewhere after asking forgets the question.
+        let mut state = HudState { menu: Some((7, (94.0, 70.0))), ignore_asked: Some(7), ..Default::default() };
+        let mut actions = Vec::new();
+        menu(MenuOpt::ConfirmIgnore).press(&mut state, &lay, (600.0, 600.0), false, 0, &mut actions);
+        assert!(actions.is_empty());
+        assert_eq!((state.menu, state.ignore_asked), (None, None));
+    }
 
     #[test]
     fn glass_lines_are_marked_and_local() {
