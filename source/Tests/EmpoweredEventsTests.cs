@@ -137,11 +137,11 @@ namespace Tests
         {
             foreach (var line in RealmLines.All)
             {
-                var plain = RealmLines.PerKill(line, false, false);
-                var empowered = RealmLines.PerKill(line, false, false, true);
+                var plain = RealmLines.PerKill(line, false);
+                var empowered = RealmLines.PerKill(line, false, true);
                 Assert.Equal(plain.Stone, empowered.Stone, 6);
                 Assert.Equal(2.0, empowered.Cores * line.Kills, 6);
-                Assert.Equal(4.0, RealmLines.PerKill(line, false, true, true).Cores * line.Kills, 6);
+                Assert.Equal(4.0, RealmLines.PerKill(line, true, true).Cores * line.Kills, 6);
             }
             Assert.Equal(3, RealmLines.EmpoweredForged);
         }

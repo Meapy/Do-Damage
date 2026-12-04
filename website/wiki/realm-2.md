@@ -124,8 +124,8 @@ makes you invulnerable for a few seconds. No monsters spawn round a waystone.
 
 ## Closing Realm 2
 
-Realm 2's events give twice the cores a realm's do for the [Realmforge](forge.html#the-realmforge),
-and its quest monsters sometimes give a Realmstone or a core too.
+Realm 2's events give the same Realmstone and cores for the [Realmforge](forge.html#the-realmforge)
+as a realm's, and its quest monsters sometimes give a Realmstone or a core too.
 
 Realm 2 closes once thirteen of its events are defeated: the two Lucky gods and eleven lands'
 bosses. Oryx then sends everyone in it to his Castle, as a realm does. A busy Realm 2 needs

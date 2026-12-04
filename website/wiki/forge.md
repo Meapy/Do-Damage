@@ -102,7 +102,7 @@ Help with a realm event (deal or earn in assists half a percent of its boss's he
 of the Lost Lands and so on) go straight into your [forge storage](#forge-shards-and-the-forge-storage),
 whoever lands the last blow. An event of several bosses shares them out between its kills.
 
-- **Realm 2** gives twice the cores, and its quest monsters sometimes give a Realmstone or a core
+- **Realm 2** gives the same, and its quest monsters sometimes give a Realmstone or a core
   of any line.
 - **The daily bounty:** one line a day gives twice the cores (the chat says so when they come).
 - **An [Empowered event](progression.html#realm-events)** gives twice the cores too (four times

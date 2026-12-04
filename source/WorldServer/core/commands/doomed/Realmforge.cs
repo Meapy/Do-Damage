@@ -161,7 +161,7 @@ namespace WorldServer.core.commands.doomed
                     stone = 1;
                 else
                 {
-                    var (s, c) = RealmLines.PerKill(line, realm2, bounty, empowered);
+                    var (s, c) = RealmLines.PerKill(line, bounty, empowered);
                     stone = Roll(s);
                     cores = Roll(c);
                 }

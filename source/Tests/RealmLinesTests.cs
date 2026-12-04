@@ -141,17 +141,17 @@ namespace Tests
             Assert.Equal(new[] { 0, 1, 1, 2, 4 }, new[] { 24, 25, 99, 100, 5000 }.Select(RealmLines.Milestone));
         }
 
-        // an event's materials: its kills together give its Realmstone and one core (two in Realm 2,
-        // twice that on its bounty day); the bounty goes round every line
+        // an event's materials: its kills together give its Realmstone and one core (Realm 2 the
+        // same, twice that on its bounty day); the bounty goes round every line
         [Fact]
         public void AnEventGivesItsMaterials()
         {
             foreach (var line in RealmLines.All)
             {
-                var (stone, cores) = RealmLines.PerKill(line, false, false);
+                var (stone, cores) = RealmLines.PerKill(line, false);
                 Assert.Equal(line.Realmstone, stone * line.Kills, 6);
                 Assert.Equal(1.0, cores * line.Kills, 6);
-                Assert.Equal(4.0, RealmLines.PerKill(line, true, true).Cores * line.Kills, 6);
+                Assert.Equal(2.0, RealmLines.PerKill(line, true).Cores * line.Kills, 6);
             }
             var day = new DateTime(2026, 12, 3);
             var bounties = Enumerable.Range(0, RealmLines.All.Length).Select(d => RealmLines.Bounty(day.AddDays(d))).ToHashSet();

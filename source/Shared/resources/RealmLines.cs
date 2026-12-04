@@ -82,10 +82,10 @@ namespace Shared.resources
         public static RealmLine Bounty(DateTime utc) => All[(int)((utc.Date - new DateTime(2026, 1, 1)).TotalDays % All.Length + All.Length) % All.Length];
 
         // What one boss kill gives each player past its threshold, on average: Realmstone and cores
-        // (an event of several kills shares them out; Realm 2 doubles the cores, as do the bounty and
-        // an Empowered event).
-        public static (double Stone, double Cores) PerKill(RealmLine line, bool realm2, bool bounty, bool empowered = false) =>
-            ((double)line.Realmstone / line.Kills, (realm2 ? 2.0 : 1.0) * (bounty ? 2 : 1) * (empowered ? EmpoweredCores : 1) / line.Kills);
+        // (an event of several kills shares them out; the bounty and an Empowered event double the
+        // cores; Realm 2 gives the same as a realm).
+        public static (double Stone, double Cores) PerKill(RealmLine line, bool bounty, bool empowered = false) =>
+            ((double)line.Realmstone / line.Kills, (bounty ? 2.0 : 1.0) * (empowered ? EmpoweredCores : 1) / line.Kills);
 
         // ---- Empowered events (RealmManager.Empowered.cs) ----
 

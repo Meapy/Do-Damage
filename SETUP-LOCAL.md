@@ -742,8 +742,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   of 15 events (`RealmLines.All`: its bosses, UT, Realmforged item, core, weapon or ability, two
   forms) has a core; `Realmforge.Materials` (from `DamageCounter.Death`) puts Realmstone and the
   core straight into the forge storage of each player past `Threshold` (0.5%) of the boss's
-  health, damage and assists (`PerKill`: an event of several kills shares them; Realm 2 and the
-  day's `Bounty` double the cores; Realm 2's other quest monsters `Realm2Stone`/`Realm2Core`; the
+  health, damage and assists (`PerKill`: an event of several kills shares them; the day's
+  `Bounty` doubles the cores, Realm 2 gives a realm's; Realm 2's other quest monsters `Realm2Stone`/`Realm2Core`; the
   Lucky gods stone only), and `CloseCaches` (from `RealmManager`'s close, `EventHelped`) gives
   `CacheStone`/`CacheCores` to those who helped with `CacheEvents`. The forge storage
   (`ForgeStorage.Shards`) appends `RealmLines.Materials` after the 8 shards: never reorder.
