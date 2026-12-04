@@ -1,4 +1,4 @@
-Release 2.7.2: Empowered realm events open Elder dungeons, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, and rarer Crucible pets. Deploys the account server, world server and client; nobody is disconnected.
+Release 2.7.2: Empowered realm events open Elder dungeons, a fairer Black Between phase for the Mysterious One, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, and rarer Crucible pets. Deploys the account server, world server and client; nobody is disconnected.
 
 ## For players
 
@@ -7,6 +7,9 @@ Release 2.7.2: Empowered realm events open Elder dungeons, and admins' fame and 
 
 ### The Crucible
 - **Rarer champion pets:** each of the five champions' pets (Lil' Ferrogrim, Lil' Nerissa, Lil' Pyrrhax, Lil' Chronarch, Lil' Vaelith) drops half as often as before: 0.5%, 1 in 200 kills, down from 1%. The Black Between's and the Frozen Court's pets stay at 1%.
+
+### The Black Between
+- **The Mysterious One's Black Between, fairer:** at 40% the platform goes dark and only the Constellation Path is safe. The path used to wander out over the platform's rim, which burns away at 70%, so when the phase ended and the floor came back, whoever was following it out there was left standing in the fire. The path still goes out to the rim, but once the phase ends the burnt edge is floor again for the rest of the fight. The path also moves 10% slower (a step every 0.36 seconds rather than 0.33).
 
 ### Items
 - **Tidier ability tooltips:** an ability's reach and durations show at most two decimal places; the Bard's Finale had read "4.800000000000001 sqrs".
@@ -20,6 +23,14 @@ An Empowered event is the realm's hardest fight, so the dungeon it leaves is now
 - Files: `source/WorldServer/core/worlds/ElderPortals.cs`, `source/WorldServer/core/worlds/World.cs`, `source/WorldServer/logic/behaviors/DropPortalOnDeath.cs`, `source/WorldServer/logic/behaviors/ApplySetpieceAtDeath.cs`, `source/Tests/ElderDungeonsTests.cs`, `client-rs/CHANGELOG.md`, `website/wiki/progression.md`.
 - Deploys the world server only; nobody is disconnected. No Redis data changes.
 - Not tried in game: the swap is covered by the build and the mapping test, not by killing an Empowered event on a test stack.
+
+### The Black Between's burnt edge mended after the path
+From 70% the platform's edge past `BrokenR` (12.5) is "Black Between" ground (`LavaRing` in the Observatory Heart's `T3 Broken`), which was meant to stay for the rest of the fight. That ground is walkable, so at 40% the Constellation Path (out to 14.5 tiles) was lit over it, and when the phase ended it went back to burning ground under whoever was following the path out there.
+
+- **How:** the Heart's `Trial III` has a new `T3 Mended` (`T3M Calm`, `T3M Rain`) beside `T3 Broken`, and from `Black End` on the Mysterious One orders those instead of `T3B Calm` / `T3B Rain`. Leaving `T3 Broken` runs `LavaRing`'s exit, which gives the edge its ground back; `ConstellationPath` (in the child state) exits first, so its own restore to the burnt tile is undone by the ring's. `T3B Rain` and `T3M Rain` share a `Rain()` helper. The path keeps its range; its `stepMs` goes from 330 to 363 (10% slower).
+- Files: `source/WorldServer/logic/db/BehaviorDb.BlackBetween.cs`, `client-rs/CHANGELOG.md`, `SETUP-LOCAL.md`. The wiki doesn't describe the phase.
+- Deploys the world server only; nobody is disconnected. No Redis data changes.
+- Not tried in game: covered by the build, not by a fight on a test stack.
 
 ### Admins' fame and gold left out of the admin dashboard
 Fame and gold that admin accounts (the `admin` flag or rank 6) earn or spend, through commands, test Gold Store orders, shops, skins, the Marketplace or the Realm Pass, made the dashboard's economy figures say more about testing than about players.
@@ -49,4 +60,5 @@ The champions' pets dropped too often for how strong they are.
 - `dotnet test source\Tests` for `AdminAnalytics`, `GoldStore`, `MarketStore` and the weekly stats (all pass), including new tests that admins' fame and gold aren't logged (by flag or rank 6), that what admins logged before is subtracted from the totals and item spending, that an admin's Gold Store order and refund leave no analytics, and that a Marketplace sale leaves out only the admin side, as does an admin's slot purchase.
 - `dotnet build source\betterSkillys.sln` builds.
 - `cargo test -p bsk-client` passes with the tooltip rounding.
+- The world server builds with the Black Between's edge mended after the path and the path slowed to 363 ms a step.
 - The world server builds with the halved Crucible pet chances; the wiki built to a scratch folder shows 0.5% on the Crucible and Pets pages.

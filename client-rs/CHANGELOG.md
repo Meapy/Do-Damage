@@ -20,6 +20,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### The Crucible
 - **champion pets:** adjusted each champion's pet drops 
 
+### The Black Between
+- **The Mysterious One's Black Between is fairer:** when it ends, the platform's burnt edge is floor again for the rest of the fight, so following the path out to the rim no longer leaves you standing in the fire; and the path moves 10% slower.
+
 ### Items
 - **Tidier ability tooltips:** reaches and durations are rounded to two places (the Bard's Finale said 4.800000000000001 sqrs).
 

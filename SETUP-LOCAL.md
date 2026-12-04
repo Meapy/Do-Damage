@@ -3660,6 +3660,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   events dropped, those lands queued to come again. `Realm2MapTests` checks five seeds (no void,
   every walkable tile reachable from the spawn, the kept stretches) and with `R2_PREVIEW=<folder>`
   writes each map as a picture, with and without eleven event lands drawn in. World server only.
+- **The Black Between: the edge mended after the path** (2026-12-04): once the Black Between ends, the Observatory Heart leaves `T3 Broken` for `T3 Mended` (`T3M Calm`, `T3M Rain`; the Mysterious One orders those from `Black End` on), so `LavaRing` gives the burnt edge its ground back for the rest of the fight: the Constellation Path, which goes out to the rim, used to leave players on burning ground when it ended. The path moves 10% slower (363 ms a step).
 
 ## Classes, minigames and the economy
 
