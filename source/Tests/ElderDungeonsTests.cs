@@ -573,6 +573,30 @@ namespace Tests
                 _out.WriteLine($"world: {w.IdName} teleport={w.AllowTeleport} maps={string.Join(",", w.MapJM)}");
         }
 
+        // An Empowered realm event opens the Elder form of the dungeon it would open
+        // (ElderPortals): each pair names two real portals, both to worlds that exist.
+        [Fact]
+        public void EmpoweredEventsOpenElderDungeons()
+        {
+            var data = Data.Value.Data;
+            foreach (var (portal, elder) in WorldServer.core.worlds.ElderPortals.ElderOf)
+            {
+                Assert.True(data.IdToObjectType.TryGetValue(portal, out var type) && data.Portals.ContainsKey(type), $"no portal {portal}");
+                Assert.True(data.IdToObjectType.TryGetValue(elder, out var elderType) && data.Portals.ContainsKey(elderType), $"no portal {elder}");
+                Assert.Equal(elderType, WorldServer.core.worlds.ElderPortals.For(data, type));
+                var dungeon = data.Portals[elderType].DungeonName;
+                Assert.True(data.AllWorlds.Any(w => w.IdName == dungeon), $"{elder}: no world {dungeon}");
+            }
+            // every Elder dungeon's entrance has its regular one
+            foreach (var p in data.Portals.Values.Where(p => p.IdName.StartsWith("Elder ") && p.DungeonName != null
+                         && data.AllWorlds.Any(w => w.IdName == p.DungeonName) && !p.IdName.Contains("Gates") && !p.IdName.Contains("Graves")
+                         && !p.IdName.Contains("Final Rest") && !p.IdName.Contains("LH ") && !p.IdName.Contains("shtrs ") && !p.IdName.Contains("Inner Sanctum")))
+                Assert.Contains(p.IdName, WorldServer.core.worlds.ElderPortals.ElderOf.Values);
+            // a dungeon with no Elder form keeps its portal
+            var parasite = data.IdToObjectType["Parasite Chambers Portal"];
+            Assert.Equal(parasite, WorldServer.core.worlds.ElderPortals.For(data, parasite));
+        }
+
         private sealed class Audit
         {
             public readonly Dictionary<string, List<LootDef>> Loot = new Dictionary<string, List<LootDef>>();

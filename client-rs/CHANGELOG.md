@@ -12,6 +12,11 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## Unreleased
+
+### The realm
+- **Empowered events open Elder dungeons:** an Empowered event that leaves a dungeon's portal now opens its Elder form instead, where it has one: the Grand Sphinx the Elder Tomb, the Hermit God the Elder Ocean Trench, the Ghost Ship the Elder Davy Jones' Locker, the Lord of the Lost Lands the Elder Ice Cave, the Avatar the Elder Shatters and the Dragon Head the Lair of Elder Draconis.
+
 ## 2.7.1 (2026-12-04)
 
 ### The realm

@@ -1,8 +1,19 @@
-Release 2.7.2: admins' fame and gold left out of the admin dashboard. Deploys the account server and world server; nobody is disconnected.
+Release 2.7.2: Empowered realm events open Elder dungeons, and admins' fame and gold left out of the admin dashboard. Deploys the account server and world server; nobody is disconnected.
 
 ## For players
 
+### The realm
+- **Empowered events open Elder dungeons:** when an Empowered realm event leaves a dungeon's portal, it opens that dungeon's Elder form instead, where one exists: the Grand Sphinx opens the Elder Tomb, the Hermit God the Elder Ocean Trench, the Ghost Ship the Elder Davy Jones' Locker, the Lord of the Lost Lands the Elder Ice Cave (when it leaves one), the Avatar the Elder Shatters and the Dragon Head the Lair of Elder Draconis. The portal stays open as long as the regular one would. Events whose dungeons have no Elder form (the Cube God's Parasite Chambers, the Rime Herald's Ice Tomb and so on) are unchanged.
+
 ## Details
+
+### Empowered realm events open Elder dungeons
+An Empowered event is the realm's hardest fight, so the dungeon it leaves is now the harder, better-dropping Elder one.
+
+- **How:** `ElderPortals` (new, `core/worlds/ElderPortals.cs`) maps each dungeon portal to its Elder dungeon's (the 18 dungeons with an Elder form). A monster that is Empowered (`Enemy.Empowered`, set on every monster of an Empowered event) and in a realm opens the Elder form: `DropPortalOnDeath` swaps the portal it drops, keeping the regular portal's timeout and chance; `PlaceMapAtDeath` (the Ghost Ship's death set piece, which holds the Davy Jones' Locker portal) swaps the portals the set piece just placed, still waiting to join the world (`World.PendingCount`, `World.ReplacePending`). Dungeon bosses raised by a Necromantic Relic are in dungeons, so nothing changes for them; ordinary realm monsters are untouched.
+- Files: `source/WorldServer/core/worlds/ElderPortals.cs`, `source/WorldServer/core/worlds/World.cs`, `source/WorldServer/logic/behaviors/DropPortalOnDeath.cs`, `source/WorldServer/logic/behaviors/ApplySetpieceAtDeath.cs`, `source/Tests/ElderDungeonsTests.cs`, `client-rs/CHANGELOG.md`, `website/wiki/progression.md`.
+- Deploys the world server only; nobody is disconnected. No Redis data changes.
+- Not tried in game: the swap is covered by the build and the mapping test, not by killing an Empowered event on a test stack.
 
 ### Admins' fame and gold left out of the admin dashboard
 Fame and gold that admin accounts (the `admin` flag or rank 6) earn or spend, through commands, test Gold Store orders, shops, skins, the Marketplace or the Realm Pass, made the dashboard's economy figures say more about testing than about players.
@@ -15,5 +26,6 @@ Fame and gold that admin accounts (the `admin` flag or rank 6) earn or spend, th
 - Deploys the account server (dashboard, Gold Store) and world server (shops, skins, pass, Marketplace); nobody is disconnected. No Redis migration: old records stay and are left out when read.
 
 ## Checks
+- `dotnet test source\Tests` for `ElderDungeonsTests`, `EmpoweredEvents` and `PortalSources` (107 pass), including a new test that every portal in `ElderPortals` and its Elder form exist and lead to real worlds, that every Elder dungeon's entrance is mapped, and that a dungeon with no Elder form keeps its portal.
 - `dotnet test source\Tests` for `AdminAnalytics`, `GoldStore`, `MarketStore` and the weekly stats (all pass), including new tests that admins' fame and gold aren't logged (by flag or rank 6), that what admins logged before is subtracted from the totals and item spending, that an admin's Gold Store order and refund leave no analytics, and that a Marketplace sale leaves out only the admin side, as does an admin's slot purchase.
 - `dotnet build source\betterSkillys.sln` builds.

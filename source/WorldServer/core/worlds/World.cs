@@ -78,6 +78,17 @@ namespace WorldServer.core.worlds
         private readonly List<Entity> EntitiesToAdd = new List<Entity>();
         // the map's objects between loading and the first tick, for a world's Init to adjust
         protected IReadOnlyList<Entity> PendingEntities => EntitiesToAdd;
+
+        /// <summary>How many entities wait to join at the next tick.</summary>
+        public int PendingCount => EntitiesToAdd.Count;
+
+        /// <summary>Swaps each entity waiting to join, from index <paramref name="from"/> on (those a set
+        /// piece just placed), for what <paramref name="replace"/> gives for it.</summary>
+        public void ReplacePending(int from, Func<Entity, Entity> replace)
+        {
+            for (var i = Math.Max(0, from); i < EntitiesToAdd.Count; i++)
+                EntitiesToAdd[i] = replace(EntitiesToAdd[i]) ?? EntitiesToAdd[i];
+        }
         private readonly List<Entity> EntitiesToRemove = new List<Entity>();
 
         private readonly List<WorldTimer> Timers = new List<WorldTimer>();

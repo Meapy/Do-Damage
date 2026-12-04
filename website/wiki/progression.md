@@ -183,8 +183,11 @@ last), the statues' Twin Judgement (one half of the ground, then the other), the
 Lockdown (turning beams and blasts that lock on) and so on. The rest of an event's monsters (the
 Pentaract's towers, the other statue, the guardian bees, the moons) come Empowered too: stronger,
 without the souls. An Empowered event gives **double cores**, **three times the chance** of its
-Realmforged item, and every chance of its loot doubled as an Empowered boss's is. When its boss
-falls the souls go free. An event that was Empowered comes back so after a server update.
+Realmforged item, and every chance of its loot doubled as an Empowered boss's is. A dungeon
+portal it leaves opens the dungeon's **Elder** form where there is one: the Grand Sphinx's the
+Elder Tomb, the Hermit God's the Elder Ocean Trench, the Ghost Ship's the Elder Davy Jones'
+Locker, the Lord of the Lost Lands' the Elder Ice Cave, the Avatar's the Elder Shatters and the
+Dragon Head's the Lair of Elder Draconis. When its boss falls the souls go free. An event that was Empowered comes back so after a server update.
 
 Every event also has a **signature line**, a UT and a Realmforged item it drops, and gives
 the players who helped with it **Realmstone** and its own **core** in their own loot bags; used,
