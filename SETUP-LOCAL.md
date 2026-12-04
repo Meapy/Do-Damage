@@ -1673,7 +1673,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `SPECTATE_CHAT` and 167 `SPECTATE_SAY` (the watchers' chat). The hub, ticked by the main Nexus
   once a second, picks a channel at random every 45 s among players outside the Nexus, vaults,
   guild halls and test worlds (falling back to the Nexus's own players), not hidden and not
-  `/glass off` (`DbAccount.HideFromGlass`, `hideFromGlass`). Each viewer's feed is built on the
+  `/glass off` (`DbAccount.HideFromGlass`, `hideFromGlass`; since 2.7.2 a Gilded pass perk,
+  counted only while the pass is Gilded: `SpectatorHub.HidesFromGlass`). Each viewer's feed is built on the
   watched player's own world thread right after their `UpdateState`, from what that player sees
   (`SightTiles`, `KnownObjects`): tiles only when their sight changed (`SightStamp`), one shared
   `NewTick` per watched player with their own stats cut down to the public ones, and the packets

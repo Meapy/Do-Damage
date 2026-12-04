@@ -99,11 +99,15 @@ namespace WorldServer.core.spectate
 
         public bool Any => !_spectators.IsEmpty;
 
+        // /glass off is a Gilded Realm Pass perk: it keeps you off the glass only while your pass is
+        // Gilded, so a pass that lapses (or a choice made before it was a perk) shows you again.
+        public static bool HidesFromGlass(Player p) => p.Client?.Account?.HideFromGlass == true && p.Pass?.IsGilded == true;
+
         public static bool CanBeShown(Player p)
         {
             var w = p?.World;
             var c = p?.Client;
-            if (w == null || c?.Account == null || c.State == ProtocolState.Disconnected || p.IsHidden || p.Ghost || c.Account.HideFromGlass)
+            if (w == null || c?.Account == null || c.State == ProtocolState.Disconnected || p.IsHidden || p.Ghost || HidesFromGlass(p))
                 return false;
             return !(w is VaultWorld) && w.InstanceType != WorldResourceInstanceType.Guild && w.InstanceType != WorldResourceInstanceType.Test;
         }

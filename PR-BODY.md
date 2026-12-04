@@ -1,4 +1,4 @@
-Release 2.7.2: Empowered realm events open Elder dungeons, a realm-close cache of cores and forge shards by the events you helped with, the Mysterious One's Black Between before the Platform Breaks, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, rarer Crucible pets, and the Marble Colossus's cores gone with it. Deploys the account server, world server and client; nobody is disconnected.
+Release 2.7.2: Empowered realm events open Elder dungeons, a realm-close cache of cores and forge shards by the events you helped with, the Mysterious One's Black Between before the Platform Breaks, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, rarer Crucible pets, the Marble Colossus's cores gone with it and `/glass off` for the Gilded pass only. Deploys the account server, world server and client; nobody is disconnected.
 
 ## For players
 
@@ -14,6 +14,9 @@ Release 2.7.2: Empowered realm events open Elder dungeons, a realm-close cache o
 
 ### The Elder Lost Halls
 - **The Marble Colossus's loot reachable:** its rocks, marble cores, pillars and lasers now go with it however it dies. A group that burned the Elder Colossus down during the Reckoning (13 seconds open to damage, from 40%) killed it before its death phase, which is what cleared them, so its cores and rocks kept circling and shooting over its loot bags. It now also goes straight to its death phase if it falls below 5% during the Reckoning.
+
+### Realm Pass
+- **Hiding from the Scrying Glass is a Gilded perk:** `/glass off` needs a Gilded Realm Pass now; without one it says so and changes nothing. It keeps you off the Scrying Glass only while your pass is Gilded: when the season ends, or for anyone who turned it off before, you may be shown again until you gild a pass. `/glass on` works for everyone.
 
 ### Items
 - **Tidier ability tooltips:** an ability's reach and durations show at most two decimal places; the Bard's Finale had read "4.800000000000001 sqrs".
@@ -76,6 +79,13 @@ The champions' pets dropped too often for how strong they are.
 - Files: `source/WorldServer/logic/db/BehaviorDb.Crucible.cs`, `client-rs/CHANGELOG.md`, `website/wiki/crucible.md`, `website/wiki/pets.md`, `SETUP-LOCAL.md`.
 - Deploys the world server (and the website for the wiki); nobody is disconnected. No Redis data changes.
 
+### `/glass off` for the Gilded pass only
+Hiding from the Scrying Glass becomes a Gilded perk.
+
+- `Command.Glass.cs`: `/glass off` is refused without `Pass.IsGilded`; `/glass on` and `/glass` work for everyone, and `/glass` names the perk to those without it. `SpectatorHub.HidesFromGlass` (new) is what `CanBeShown` checks: the account's `hideFromGlass` and a Gilded pass, so the stored choice is kept but only counts while the pass is Gilded (accounts that hid before without a pass are shown again, and hidden again if they gild).
+- Files: `source/WorldServer/core/commands/player/Command.Glass.cs`, `source/WorldServer/core/spectate/SpectatorHub.cs`, `client-rs/CHANGELOG.md`, `website/wiki/realm-pass.md`, `website/wiki/getting-started.md`, `SETUP-LOCAL.md`.
+- Deploys the world server (and the website for the wiki); nobody is disconnected. No Redis data changes. The pass window's Gilded perks tab doesn't list it (a client change with translations).
+
 ## Checks
 - `dotnet test source\Tests` for `RealmLinesTests` and `RealmSnapshots` (19 pass), including a new test of the close cache's numbers, that every Infernal and Ascended shard it can give exists, and that an event of several kills counts once.
 - `dotnet test source\Tests` for `ElderDungeonsTests`, `EmpoweredEvents` and `PortalSources` (107 pass), including a new test that every portal in `ElderPortals` and its Elder form exist and lead to real worlds, that every Elder dungeon's entrance is mapped, and that a dungeon with no Elder form keeps its portal.
@@ -84,4 +94,5 @@ The champions' pets dropped too often for how strong they are.
 - `cargo test -p bsk-client` passes with the tooltip rounding.
 - The world server builds with the Mysterious One's Black Between at 70%, the Platform Breaks at 40% and the path slowed to 363 ms a step.
 - The world server builds with the Colossus's helpers removed on its death and the Reckoning's 5% exit; `ElderDungeonsTests` and the Empowered tests pass (129).
+- The world server builds with `/glass off` gated on the Gilded pass.
 - The world server builds with the halved Crucible pet chances; the wiki built to a scratch folder shows 0.5% on the Crucible and Pets pages.

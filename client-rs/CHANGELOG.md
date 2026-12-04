@@ -27,6 +27,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### The Elder Lost Halls
 - **The Marble Colossus's loot reachable:** a Colossus killed quickly no longer leaves its marble cores and rocks behind, circling and shooting over its loot.
 
+### Realm Pass
+- **Hiding from the Scrying Glass is a Gilded perk:** `/glass off` now needs a Gilded pass, and keeps you off the glass only while your pass is Gilded; everyone else may be shown there.
+
 ### Items
 - **Tidier ability tooltips:** reaches and durations are rounded to two places (the Bard's Finale said 4.800000000000001 sqrs).
 

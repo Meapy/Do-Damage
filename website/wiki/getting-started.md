@@ -285,7 +285,7 @@ the stone water basins at its corners do. From there:
   when they're not among them), and **Ask to join** asks
   them to let you in where they are, as [`/visit`](commands.html) does, and into a realm too:
   if they say Yes you go straight there. Players in the Nexus, a vault or a guild hall
-  aren't shown, and `/glass off` keeps you out of it.
+  aren't shown, and with a Gilded [Realm Pass](realm-pass.html) `/glass off` keeps you out of it.
   The koi pond round the deck is shallow: wade across it, west, east or south, to the paths to
   the big bridges. Every ten minutes the Support Bot lets a flock of **XP ducks** onto the pond:
   shoot them for experience, and now and then a Health or Magic Potion. Frogs sit among the lily pads in the pond's north-east, and cherry
