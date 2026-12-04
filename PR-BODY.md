@@ -1,9 +1,12 @@
-Release 2.7.2: Empowered realm events open Elder dungeons, and admins' fame and gold left out of the admin dashboard. Deploys the account server and world server; nobody is disconnected.
+Release 2.7.2: Empowered realm events open Elder dungeons, and admins' fame and gold left out of the admin dashboard, and tidier ability tooltips. Deploys the account server, world server and client; nobody is disconnected.
 
 ## For players
 
 ### The realm
 - **Empowered events open Elder dungeons:** when an Empowered realm event leaves a dungeon's portal, it opens that dungeon's Elder form instead, where one exists: the Grand Sphinx opens the Elder Tomb, the Hermit God the Elder Ocean Trench, the Ghost Ship the Elder Davy Jones' Locker, the Lord of the Lost Lands the Elder Ice Cave (when it leaves one), the Avatar the Elder Shatters and the Dragon Head the Lair of Elder Draconis. The portal stays open as long as the regular one would. Events whose dungeons have no Elder form (the Cube God's Parasite Chambers, the Rime Herald's Ice Tomb and so on) are unchanged.
+
+### Items
+- **Tidier ability tooltips:** an ability's reach and durations show at most two decimal places; the Bard's Finale had read "4.800000000000001 sqrs".
 
 ## Details
 
@@ -25,7 +28,14 @@ Fame and gold that admin accounts (the `admin` flag or rank 6) earn or spend, th
 - Files: `source/Shared/database/AdminAnalytics.cs`, `source/Shared/database/GoldStore.cs`, `source/Shared/database/market/MarketStore.cs`, `source/App/Controllers/AdminDashboardController.cs`, `source/Tests/AdminAnalyticsTests.cs`, `source/Tests/GoldStoreTests.cs`, `source/Tests/MarketStoreTests.cs`, `SETUP-LOCAL.md`.
 - Deploys the account server (dashboard, Gold Store) and world server (shops, skins, pass, Marketplace); nobody is disconnected. No Redis migration: old records stay and are left out when read.
 
+### Ability tooltips rounded
+The tooltip's `sqrs` and `secs` values (`hud.rs` `activate_rows`) are rounded to two places; a reach computed as `radius * 1.6` (the Bard's Finale) showed floating-point noise.
+
+- Files: `client-rs/app/src/hud.rs`, `client-rs/CHANGELOG.md`.
+- Deploys the client only; nobody is disconnected. No Redis data changes.
+
 ## Checks
 - `dotnet test source\Tests` for `ElderDungeonsTests`, `EmpoweredEvents` and `PortalSources` (107 pass), including a new test that every portal in `ElderPortals` and its Elder form exist and lead to real worlds, that every Elder dungeon's entrance is mapped, and that a dungeon with no Elder form keeps its portal.
 - `dotnet test source\Tests` for `AdminAnalytics`, `GoldStore`, `MarketStore` and the weekly stats (all pass), including new tests that admins' fame and gold aren't logged (by flag or rank 6), that what admins logged before is subtracted from the totals and item spending, that an admin's Gold Store order and refund leave no analytics, and that a Marketplace sale leaves out only the admin side, as does an admin's slot purchase.
 - `dotnet build source\betterSkillys.sln` builds.
+- `cargo test -p bsk-client` passes with the tooltip rounding.

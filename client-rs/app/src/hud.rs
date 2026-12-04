@@ -3430,8 +3430,10 @@ fn activate_rows(a: &bsk_data::xml::Element, share: f64) -> (String, Vec<(String
     let has = |k: &str| a.attr(k).is_some();
     let text = |k: &str| a.attr(k).unwrap_or("").to_owned();
     let area = || if has("radius") { num("radius") } else { num("range") };
-    let secs = |v: f64| tf!("{v} secs", v);
-    let sqrs = |v: f64| tf!("{v} sqrs", v);
+    // Rounded to two places: a product such as `radius * 1.6` would show as 4.800000000000001.
+    let round = |v: f64| (v * 100.0).round() / 100.0;
+    let secs = |v: f64| tf!("{v} secs", v = round(v));
+    let sqrs = |v: f64| tf!("{v} sqrs", v = round(v));
     let row = |l: &str, v: String| (l.to_owned(), v);
     let (name, mut rows): (&str, Vec<(String, String)>) = match effect {
         // Poison ignores defense (the server's `PoisonEnemy`).
