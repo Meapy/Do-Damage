@@ -23,6 +23,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### The Black Between
 - **The Mysterious One's phases swapped:** the Black Between now comes at 70%, over the whole platform, and the platform breaks at 40%, so the path no longer leaves you standing in the fire of the burnt edge and the fight ends on the smaller platform. The path also moves 10% slower.
 
+### The Elder Lost Halls
+- **The Marble Colossus's loot reachable:** a Colossus killed quickly no longer leaves its marble cores and rocks behind, circling and shooting over its loot.
+
 ### Items
 - **Tidier ability tooltips:** reaches and durations are rounded to two places (the Bard's Finale said 4.800000000000001 sqrs).
 

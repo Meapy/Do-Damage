@@ -1,4 +1,4 @@
-Release 2.7.2: Empowered realm events open Elder dungeons, the Mysterious One's Black Between before the Platform Breaks, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, and rarer Crucible pets. Deploys the account server, world server and client; nobody is disconnected.
+Release 2.7.2: Empowered realm events open Elder dungeons, the Mysterious One's Black Between before the Platform Breaks, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, rarer Crucible pets, and the Marble Colossus's cores gone with it. Deploys the account server, world server and client; nobody is disconnected.
 
 ## For players
 
@@ -10,6 +10,9 @@ Release 2.7.2: Empowered realm events open Elder dungeons, the Mysterious One's 
 
 ### The Black Between
 - **The Mysterious One's Black Between before the platform breaks:** his two survival phases swap places. At 70% the platform goes dark and only the Constellation Path is safe, over the whole platform, rim and all; when it ends the whole floor comes back. At 40% the Platform Breaks: its edge burns away and the rest of the fight (his children, the Supernova, the last 10%) is on the smaller platform with the fire round it. Before, the platform broke first and the path still went out over the burnt rim, so when the phase ended whoever followed it out there was left standing in the fire. The heal from your realm now comes before the Platform Breaks, the sickening phase now, and the Eclipse between them covers the whole platform. The path also moves 10% slower (a step every 0.36 seconds rather than 0.33).
+
+### The Elder Lost Halls
+- **The Marble Colossus's loot reachable:** its rocks, marble cores, pillars and lasers now go with it however it dies. A group that burned the Elder Colossus down during the Reckoning (13 seconds open to damage, from 40%) killed it before its death phase, which is what cleared them, so its cores and rocks kept circling and shooting over its loot bags. It now also goes straight to its death phase if it falls below 5% during the Reckoning.
 
 ### Items
 - **Tidier ability tooltips:** an ability's reach and durations show at most two decimal places; the Bard's Finale had read "4.800000000000001 sqrs".
@@ -49,6 +52,14 @@ The tooltip's `sqrs` and `secs` values (`hud.rs` `activate_rows`) are rounded to
 - Files: `client-rs/app/src/hud.rs`, `client-rs/CHANGELOG.md`.
 - Deploys the client only; nobody is disconnected. No Redis data changes.
 
+### The Marble Colossus's helpers go with it
+Only the Colossus's death phase (`P-D`) removed its rocks, pillars, marble cores and lasers (`RemoveEntity` on entry). The Elder-only `Reckoning` is open to damage after 2.5 s and had no health check, just a 13 s timer, so a strong group could take it from 40% to 0 there: it died outside `P-D` and its helpers (Rocks 11-13, Cores 2-8) stayed, circling and firing over the loot.
+
+- **Fix:** `DestroyOnDeath` for the four helper names on the Colossus's root state, so they're removed whichever phase it dies in (regular and Elder; Empowered runs the Elder behaviour). `Reckoning` also gets `HpLessTransition(0.05, "PR-D")`, so the scripted death (and its taunt and spiral) still plays.
+- Files: `source/WorldServer/logic/db/BehaviorDb.LostHalls.cs`, `source/Tests/ElderDungeonsTests.cs` (the Reckoning now leads to `PR-D` as well as `C-3`), `client-rs/CHANGELOG.md`.
+- Deploys the world server only; nobody is disconnected. No Redis data changes.
+- Not tried in game: covered by the build.
+
 ### Crucible pets halved
 The champions' pets dropped too often for how strong they are.
 
@@ -62,4 +73,5 @@ The champions' pets dropped too often for how strong they are.
 - `dotnet build source\betterSkillys.sln` builds.
 - `cargo test -p bsk-client` passes with the tooltip rounding.
 - The world server builds with the Mysterious One's Black Between at 70%, the Platform Breaks at 40% and the path slowed to 363 ms a step.
+- The world server builds with the Colossus's helpers removed on its death and the Reckoning's 5% exit; `ElderDungeonsTests` and the Empowered tests pass (129).
 - The world server builds with the halved Crucible pet chances; the wiki built to a scratch folder shows 0.5% on the Crucible and Pets pages.

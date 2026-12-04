@@ -442,10 +442,11 @@ namespace Tests
         }
 
         // Each of the three has a phase the regular one doesn't, entered from a state the regular
-        // one has too. The Colossus's and Malus' lead back into the fight; the Void Entity's is its
+        // one has too. The Colossus's and Malus' lead back into the fight (the Colossus's, burnt
+        // below 5% there, on to its death: its helpers went only from there); the Void Entity's is its
         // last.
         [Theory]
-        [InlineData("LH Marble Colossus", "Reckoning", "C-3")]
+        [InlineData("LH Marble Colossus", "Reckoning", "PR-D C-3")]
         [InlineData("LH Malus 2", "Pentagram", "Argus")]
         [InlineData("LH Void Entity", "Singularity", null)]
         public void TheElderLostHallsBossesHaveTheirOwnPhase(string boss, string phase, string next)
@@ -459,7 +460,7 @@ namespace Tests
             Assert.Contains(phase, All(elder).SelectMany(Targets));
             var state = All(elder).Single(s => s.Name == phase);
             Assert.Empty(state.States);
-            Assert.Equal(next == null ? Array.Empty<string>() : new[] { next }, Targets(state));
+            Assert.Equal(next == null ? Array.Empty<string>() : next.Split(' '), Targets(state));
             // the Empowered form fights as the Elder one does
             Assert.Same(elder, a.States[a.Data.IdToObjectType["Empowered Elder " + boss]]);
         }
