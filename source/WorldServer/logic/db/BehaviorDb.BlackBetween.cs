@@ -104,7 +104,21 @@ namespace WorldServer.logic
                         new State("Trial III",
                             new EntityNotExistsTransition("The Mysterious One", 60, "Done"),
                             new State("T3 Calm"),
-                            // from 70% the platform's edge is gone, until the Black Between
+                            // the Black Between (70%): only the Constellation Path is safe, over the whole
+                            // platform; when it ends the floor comes back, all of it
+                            new State("T3 Black",
+                                new ConstellationPath("Black Between", "Constellation Path", PlatformR + 1, stepMs: 363)
+                            ),
+                            // the Eclipse: Vesper's veil, starshards from her spectres
+                            new State("T3 Eclipse",
+                                new GatherIntoQuadrants(Diamond, PlatformR + 2),
+                                new PaintFloor("Veil of Dusk", PlatformR, (dx, dy) => Math.Abs(dx) + Math.Abs(dy) > Diamond),
+                                new SpawnRing("Spectral Vesper", 4, Diamond, aroundSpawn: true),
+                                new RemoveEntitiesOnExit(30, "Spectral Vesper"),
+                                new Starfall(Starfall.Area.Diamond, Diamond, 1.6, 360, 350, color: Violet,
+                                    effect: ConditionEffectIndex.Quiet, effectMs: 1500, origins: new[] { "Spectral Vesper" })
+                            ),
+                            // from 40% the platform's edge is gone for the rest of the fight
                             new State("T3 Broken",
                                 new LavaRing("Black Between", PlatformR, PlatformR, BrokenR, 3, 12000),
                                 new State("T3B Crumble",
@@ -112,30 +126,13 @@ namespace WorldServer.logic
                                         origins: new[] { "The Mysterious One" })
                                 ),
                                 new State("T3B Calm"),
-                                // the Eclipse: Vesper's veil, starshards from her spectres
-                                new State("T3B Eclipse",
-                                    new GatherIntoQuadrants(Diamond, BrokenR + 2),
-                                    new PaintFloor("Veil of Dusk", BrokenR, (dx, dy) => Math.Abs(dx) + Math.Abs(dy) > Diamond),
-                                    new SpawnRing("Spectral Vesper", 4, Diamond, aroundSpawn: true),
-                                    new RemoveEntitiesOnExit(30, "Spectral Vesper"),
-                                    new Starfall(Starfall.Area.Diamond, Diamond, 1.6, 360, 350, color: Violet,
-                                        effect: ConditionEffectIndex.Quiet, effectMs: 1500, origins: new[] { "Spectral Vesper" })
-                                ),
-                                // the Black Between: only the Constellation Path is safe
-                                new State("T3B Black",
-                                    // the whole platform, rim and all, whether or not its edge has burnt yet
-                                    new ConstellationPath("Black Between", "Constellation Path", PlatformR + 1, stepMs: 363)
-                                ),
                                 // his daughter's spectres on the rim, starshards at the players
-                                new State("T3B Rain", Rain())
-                            ),
-                            // after the Black Between the whole platform is floor again: leaving T3 Broken
-                            // gives the burnt edge its ground back (the path's own squares first, as
-                            // children leave before their parents), so whoever followed the path out
-                            // there stands on floor
-                            new State("T3 Mended",
-                                new State("T3M Calm"),
-                                new State("T3M Rain", Rain())
+                                new State("T3B Rain",
+                                    new SpawnRing("Spectral Vesper", 2, BrokenR - 1, 90, aroundSpawn: true),
+                                    new RemoveEntitiesOnExit(30, "Spectral Vesper"),
+                                    new Starfall(Starfall.Area.Players, Sight, 1.7, 360, 650, color: Violet,
+                                        effect: ConditionEffectIndex.Quiet, effectMs: 1500, origins: new[] { "Spectral Vesper" })
+                                )
                             )
                         )
                     ),
@@ -468,11 +465,12 @@ namespace WorldServer.logic
             // - 100% to 70%: Twin Heritage: his violet eye (Vesper's weaving volleys and bowing rings,
             //   starshards at you, dusk mines) and his gold eye (Aurel's crescents, divine lightning,
             //   a spectral Cyclone) in turn; always a slow ring of Eclipse Orbs.
-            // - 70%: the Platform Breaks (15 s, a first survival phase): its edge burns away to BrokenR
-            //   for the rest of the fight, meteors and a spectral Cyclone meanwhile.
+            // - 70%: the Black Between (22 s, a first survival phase): everyone is put on the
+            //   Constellation Path's start and must follow it, over the whole platform, while he fires
+            //   on them.
             // - 70% to 40%: Twin Heritage and the Eclipse in turn.
-            // - 40%: the Black Between (22 s, his last survival phase): everyone is put on the
-            //   Constellation Path's start and must follow it while he fires on them.
+            // - 40%: the Platform Breaks (15 s, his last survival phase): its edge burns away to BrokenR
+            //   for the rest of the fight, meteors and a spectral Cyclone meanwhile.
             // - 40% to 10%: everything faster, his children in turn: Vesper's spectres casting
             //   starshards, then Aurel's sword flying its lanes and a spectral Cyclone; and every 15 s
             //   his black hole opens round him while all of that goes on.
@@ -499,26 +497,35 @@ namespace WorldServer.logic
                         new TimedTransition(3000, "Heritage Dusk")
                     ),
                     new State("Heritage",
-                        new HpLessTransition(0.7, "Break"),
+                        new HpLessTransition(0.7, "Black"),
                         new Prioritize(new StayCloseToSpawn(0.5, 4), new Wander(0.3)),
                         EclipseRing(3200),
                         HeritageDusk("Heritage Dusk", "Heritage Dawn", 6000, 1.0),
                         HeritageDawn("Heritage Dawn", "Heritage Dusk", 6000, 1.0)
                     ),
-                    S("Break", Survival(false),
+                    // he fires on them all the while they follow the path
+                    S("Black", Survival(false),
                         new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
                         new ReturnToSpawn(1.5),
-                        new Flash(0xFFFF4040, 0.3, 10),
-                        new Taunt(true, "This platform was a kindness. I take it back.") { Bubble = false },
-                        new Order(60, "Observatory Heart", "T3B Crumble"),
-                        new TossObject("Spectral Aurel", 2, 0, coolDown: 6000, coolDownOffset: 2000),
-                        new Shoot(0, 10, fixedAngle: 0, rotateAngle: 13, projectileIndex: 5, coolDown: 2400),
-                        new TimedTransition(15000, "Eclipse Heritage")
+                        new Taunt(true, "Now... see where I live. Stand in the light, while it lasts.") { Bubble = false },
+                        new Order(60, "Observatory Heart", "T3 Black"),
+                        // no tornadoes while they walk the path: any spectral Cyclone still about is gone
+                        new Order(60, "Spectral Aurel", "Gone"),
+                        new Shoot(0, 10, fixedAngle: 0, rotateAngle: 13, projectileIndex: 5, coolDown: 1900, coolDownOffset: 2500),
+                        new Shoot(Sight, 3, 16, projectileIndex: 0, coolDown: 1300, coolDownOffset: 3000),
+                        new Starfall(Starfall.Area.Players, Sight, 1.3, 260, 2300, color: Gold, lightning: true, fillMs: 1200,
+                            coolDownOffset: 3500),
+                        new TimedTransition(22500, "Black End")
+                    ),
+                    new State("Black End",
+                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                        new Order(60, "Observatory Heart", "T3 Calm"),
+                        new TimedTransition(1500, "Eclipse Heritage")
                     ),
                     new State("Eclipse",
-                        new HpLessTransition(0.4, "Black Heal"),
+                        new HpLessTransition(0.4, "Break Heal"),
                         new State("Eclipse Heritage",
-                            new Order(60, "Observatory Heart", "T3B Calm"),
+                            new Order(60, "Observatory Heart", "T3 Calm"),
                             new Prioritize(new StayCloseToSpawn(0.5, 4), new Wander(0.3)),
                             EclipseRing(3000),
                             HeritageDusk("E Dusk", "E Dawn", 5000, 0.9),
@@ -535,36 +542,27 @@ namespace WorldServer.logic
                         ),
                         new State("Eclipse Fall",
                             new ReturnToSpawn(1.5),
-                            new Order(60, "Observatory Heart", "T3B Eclipse"),
+                            new Order(60, "Observatory Heart", "T3 Eclipse"),
                             new Shoot(0, 8, fixedAngle: 22.5, rotateAngle: 9, projectileIndex: 4, coolDown: 2800),
                             new TimedTransition(14000, "Eclipse Heritage")
                         )
                     ),
                     // before each sickening phase: his heal, from their realm
-                    new State("Black Heal",
+                    new State("Break Heal",
                         new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new Order(60, "Observatory Heart", "T3B Calm"),
+                        new Order(60, "Observatory Heart", "T3 Calm"),
                         new RealmHeal(1800),
-                        new TimedTransition(1800, "Black")
+                        new TimedTransition(1800, "Break")
                     ),
-                    // he fires on them all the while they follow the path
-                    S("Black", Survival(true),
+                    S("Break", Survival(true),
                         new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
                         new ReturnToSpawn(1.5),
-                        new Taunt(true, "Now... see where I live. Stand in the light, while it lasts.") { Bubble = false },
-                        new Order(60, "Observatory Heart", "T3B Black"),
-                        // no tornadoes while they walk the path: any spectral Cyclone still about is gone
-                        new Order(60, "Spectral Aurel", "Gone"),
-                        new Shoot(0, 10, fixedAngle: 0, rotateAngle: 13, projectileIndex: 5, coolDown: 1900, coolDownOffset: 2500),
-                        new Shoot(Sight, 3, 16, projectileIndex: 0, coolDown: 1300, coolDownOffset: 3000),
-                        new Starfall(Starfall.Area.Players, Sight, 1.3, 260, 2300, color: Gold, lightning: true, fillMs: 1200,
-                            coolDownOffset: 3500),
-                        new TimedTransition(22500, "Black End")
-                    ),
-                    new State("Black End",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new Order(60, "Observatory Heart", "T3M Calm"),
-                        new TimedTransition(1500, "Children Heritage")
+                        new Flash(0xFFFF4040, 0.3, 10),
+                        new Taunt(true, "This platform was a kindness. I take it back.") { Bubble = false },
+                        new Order(60, "Observatory Heart", "T3B Crumble"),
+                        new TossObject("Spectral Aurel", 2, 0, coolDown: 6000, coolDownOffset: 2000),
+                        new Shoot(0, 10, fixedAngle: 0, rotateAngle: 13, projectileIndex: 5, coolDown: 2400),
+                        new TimedTransition(15000, "Children Heritage")
                     ),
                     new State("Children",
                         new HpLessTransition(0.1, "Nova Heal"),
@@ -572,20 +570,20 @@ namespace WorldServer.logic
                         EclipseRing(2600),
                         BlackHole(15000, 6000),
                         new State("Children Heritage",
-                            new Order(60, "Observatory Heart", "T3M Calm"),
+                            new Order(60, "Observatory Heart", "T3B Calm"),
                             HeritageDusk("C Dusk", "C Dawn", 4000, 0.8),
                             HeritageDawn("C Dawn", "C Daughter", 4000, 0.8),
                             new State("C Daughter", new TimedTransition(1, "Children Daughter"))
                         ),
                         new State("Children Daughter",
                             new Taunt(0.4, "Vesper.") { Bubble = false },
-                            new Order(60, "Observatory Heart", "T3M Rain"),
+                            new Order(60, "Observatory Heart", "T3B Rain"),
                             DuskVolleyFather(1100),
                             new TimedTransition(7000, "Children Son")
                         ),
-                        // his son's sword along its lanes
+                        // his son's sword along its lanes, over what's left of the platform
                         new State("Children Son",
-                            new Order(60, "Observatory Heart", "T3M Calm"),
+                            new Order(60, "Observatory Heart", "T3B Calm"),
                             new Taunt(0.4, "Aurel.") { Bubble = false },
                             new SwordLanes(BrokenR, 6, 1),
                             new TossObject("Spectral Aurel", 2, 0, coolDown: 90000000),
@@ -594,14 +592,14 @@ namespace WorldServer.logic
                     ),
                     new State("Nova Heal",
                         new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new Order(60, "Observatory Heart", "T3M Calm"),
+                        new Order(60, "Observatory Heart", "T3B Calm"),
                         new RealmHeal(1800),
                         new TimedTransition(1800, "Nova Gather")
                     ),
                     // back to the middle first, then his rift opens round him there
                     S("Nova Gather", Survival(true),
                         new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new Order(60, "Observatory Heart", "T3M Calm"),
+                        new Order(60, "Observatory Heart", "T3B Calm"),
                         new ReturnToSpawn(2.5, 0.3),
                         new Flash(0xFFB040FF, 0.25, 8),
                         new Taunt(true, "Everything I am, all at once. RUN.") { Bubble = false },
@@ -631,7 +629,7 @@ namespace WorldServer.logic
                     // does his portal come, and the announcement)
                     new State("Fading",
                         new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new Order(60, "Observatory Heart", "T3M Calm"),
+                        new Order(60, "Observatory Heart", "T3B Calm"),
                         new State("Fading Words",
                             new ReturnToSpawn(2.5, 0.3),
                             new Flash(0xFFFFFFFF, 0.4, 6),
@@ -838,15 +836,6 @@ namespace WorldServer.logic
 
         // Vesper's Fourfold Veil: she goes to the middle, splits (copies east, south and west), goes
         // to the north point herself, and the Heart raises the veil (heartState) for `ms`.
-        // the arena's starshards from two of Vesper's spectres on the rim, at the players
-        private static IStateChildren[] Rain() => new IStateChildren[]
-        {
-            new SpawnRing("Spectral Vesper", 2, BrokenR - 1, 90, aroundSpawn: true),
-            new RemoveEntitiesOnExit(30, "Spectral Vesper"),
-            new Starfall(Starfall.Area.Players, Sight, 1.7, 360, 650, color: Violet,
-                effect: ConditionEffectIndex.Quiet, effectMs: 1500, origins: new[] { "Spectral Vesper" })
-        };
-
         private static State VeilPhase(string name, string heartState, int ms, string next, bool last) =>
             new State(name,
                 new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),

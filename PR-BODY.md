@@ -1,4 +1,4 @@
-Release 2.7.2: Empowered realm events open Elder dungeons, a fairer Black Between phase for the Mysterious One, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, and rarer Crucible pets. Deploys the account server, world server and client; nobody is disconnected.
+Release 2.7.2: Empowered realm events open Elder dungeons, the Mysterious One's Black Between before the Platform Breaks, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, and rarer Crucible pets. Deploys the account server, world server and client; nobody is disconnected.
 
 ## For players
 
@@ -9,7 +9,7 @@ Release 2.7.2: Empowered realm events open Elder dungeons, a fairer Black Betwee
 - **Rarer champion pets:** each of the five champions' pets (Lil' Ferrogrim, Lil' Nerissa, Lil' Pyrrhax, Lil' Chronarch, Lil' Vaelith) drops half as often as before: 0.5%, 1 in 200 kills, down from 1%. The Black Between's and the Frozen Court's pets stay at 1%.
 
 ### The Black Between
-- **The Mysterious One's Black Between, fairer:** at 40% the platform goes dark and only the Constellation Path is safe. The path used to wander out over the platform's rim, which burns away at 70%, so when the phase ended and the floor came back, whoever was following it out there was left standing in the fire. The path still goes out to the rim, but once the phase ends the burnt edge is floor again for the rest of the fight. The path also moves 10% slower (a step every 0.36 seconds rather than 0.33).
+- **The Mysterious One's Black Between before the platform breaks:** his two survival phases swap places. At 70% the platform goes dark and only the Constellation Path is safe, over the whole platform, rim and all; when it ends the whole floor comes back. At 40% the Platform Breaks: its edge burns away and the rest of the fight (his children, the Supernova, the last 10%) is on the smaller platform with the fire round it. Before, the platform broke first and the path still went out over the burnt rim, so when the phase ended whoever followed it out there was left standing in the fire. The heal from your realm now comes before the Platform Breaks, the sickening phase now, and the Eclipse between them covers the whole platform. The path also moves 10% slower (a step every 0.36 seconds rather than 0.33).
 
 ### Items
 - **Tidier ability tooltips:** an ability's reach and durations show at most two decimal places; the Bard's Finale had read "4.800000000000001 sqrs".
@@ -24,11 +24,12 @@ An Empowered event is the realm's hardest fight, so the dungeon it leaves is now
 - Deploys the world server only; nobody is disconnected. No Redis data changes.
 - Not tried in game: the swap is covered by the build and the mapping test, not by killing an Empowered event on a test stack.
 
-### The Black Between's burnt edge mended after the path
-From 70% the platform's edge past `BrokenR` (12.5) is "Black Between" ground (`LavaRing` in the Observatory Heart's `T3 Broken`), which was meant to stay for the rest of the fight. That ground is walkable, so at 40% the Constellation Path (out to 14.5 tiles) was lit over it, and when the phase ended it went back to burning ground under whoever was following the path out there.
+### The Mysterious One's Black Between before the Platform Breaks
+From 70% the platform's edge past `BrokenR` (12.5) was "Black Between" ground for the rest of the fight (`LavaRing` in the Observatory Heart's `T3 Broken`). That ground is walkable, so at 40% the Constellation Path (out to 14.5 tiles) was lit over it, and when the phase ended it went back to burning ground under whoever was following the path out there. The owner chose to swap the phases rather than mend the edge, so the fight still ends on the smaller platform.
 
-- **How:** the Heart's `Trial III` has a new `T3 Mended` (`T3M Calm`, `T3M Rain`) beside `T3 Broken`, and from `Black End` on the Mysterious One orders those instead of `T3B Calm` / `T3B Rain`. Leaving `T3 Broken` runs `LavaRing`'s exit, which gives the edge its ground back; `ConstellationPath` (in the child state) exits first, so its own restore to the burnt tile is undone by the ring's. `T3B Rain` and `T3M Rain` share a `Rain()` helper. The path keeps its range; its `stepMs` goes from 330 to 363 (10% slower).
-- Files: `source/WorldServer/logic/db/BehaviorDb.BlackBetween.cs`, `client-rs/CHANGELOG.md`, `SETUP-LOCAL.md`. The wiki doesn't describe the phase.
+- **The boss:** `Heritage` goes to `Black` at 70% (now `Survival(false)`: silenced, pets in stasis), `Black End` back to the `Eclipse` cycle, and at 40% `Break Heal` (the realm's heal, was `Black Heal`) then `Break` (now `Survival(true)`, sickened too), then `Children`. Every boss's first survival phase silences and its last sickens, as before.
+- **The arena:** `T3 Black` and `T3 Eclipse` move out of `T3 Broken` beside it, as the platform is whole then; the Eclipse's veil floor and gathering reach `PlatformR` (were `BrokenR`) so there's no safe ground outside it. `T3 Broken` keeps `T3B Crumble`, `T3B Calm` and `T3B Rain` for the rest of the fight. `ConstellationPath`'s `stepMs` goes from 330 to 363 (10% slower).
+- Files: `source/WorldServer/logic/db/BehaviorDb.BlackBetween.cs`, `client-rs/CHANGELOG.md`, `SETUP-LOCAL.md`. The wiki doesn't describe the fight's phases.
 - Deploys the world server only; nobody is disconnected. No Redis data changes.
 - Not tried in game: covered by the build, not by a fight on a test stack.
 
@@ -60,5 +61,5 @@ The champions' pets dropped too often for how strong they are.
 - `dotnet test source\Tests` for `AdminAnalytics`, `GoldStore`, `MarketStore` and the weekly stats (all pass), including new tests that admins' fame and gold aren't logged (by flag or rank 6), that what admins logged before is subtracted from the totals and item spending, that an admin's Gold Store order and refund leave no analytics, and that a Marketplace sale leaves out only the admin side, as does an admin's slot purchase.
 - `dotnet build source\betterSkillys.sln` builds.
 - `cargo test -p bsk-client` passes with the tooltip rounding.
-- The world server builds with the Black Between's edge mended after the path and the path slowed to 363 ms a step.
+- The world server builds with the Mysterious One's Black Between at 70%, the Platform Breaks at 40% and the path slowed to 363 ms a step.
 - The world server builds with the halved Crucible pet chances; the wiki built to a scratch folder shows 0.5% on the Crucible and Pets pages.
