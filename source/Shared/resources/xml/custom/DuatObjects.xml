@@ -84,6 +84,20 @@
 			<Index>0x0b</Index>
 		</Texture>
 	</Object>
+	<Object type="0x8E66" id="Djet Waiting">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>duat16x16</File>
+			<Index>0x0c</Index>
+		</Texture>
+	</Object>
+	<Object type="0x8E67" id="Minute Hand">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>duat16x16</File>
+			<Index>0x0d</Index>
+		</Texture>
+	</Object>
 	<Object type="0x8E43" id="Kheperu, the Many-Formed">
 		<Class>Character</Class>
 		<Enemy />
@@ -133,6 +147,7 @@
 			<LifetimeMS>3000</LifetimeMS>
 			<Size>110</Size>
 			<MultiHit />
+			<ArmorPiercing />
 			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
 			<ParticleTrail intensity="0.5" lifetimeMS="350">0x5AE0FF</ParticleTrail>
 		</Projectile>
@@ -147,12 +162,13 @@
 			<ParticleTrail intensity="0.5" lifetimeMS="350">0xB4F040</ParticleTrail>
 		</Projectile>
 		<Projectile id="3">
-			<ObjectId>Djet Shard</ObjectId>
-			<Damage>170</Damage>
+			<ObjectId>Djet Waiting</ObjectId>
+			<Damage>0</Damage>
 			<Speed>0</Speed>
 			<LifetimeMS>700</LifetimeMS>
 			<Size>110</Size>
 			<MultiHit />
+			<Harmless />
 		</Projectile>
 		<Projectile id="4">
 			<ObjectId>Djet Shard</ObjectId>
@@ -179,6 +195,7 @@
 			<LifetimeMS>4200</LifetimeMS>
 			<Size>130</Size>
 			<MultiHit />
+			<ArmorPiercing />
 			<ConditionEffect duration="1">Slowed</ConditionEffect>
 			<ConditionEffect duration="1">Sick</ConditionEffect>
 			<ParticleTrail intensity="0.8" lifetimeMS="500">0xD8FFF4</ParticleTrail>
@@ -190,10 +207,17 @@
 			<LifetimeMS>2600</LifetimeMS>
 			<Size>150</Size>
 			<MultiHit />
+			<ArmorPiercing />
 			<ConditionEffect duration="2">Slowed</ConditionEffect>
 			<ParticleTrail intensity="0.8" lifetimeMS="500">0x5AE0FF</ParticleTrail>
 		</Projectile>
 		<Level>20</Level>
+		<AltTexture id="3">
+			<AnimatedTexture>
+				<File>blackBetweenChars32x32</File>
+				<Index>0</Index>
+			</AnimatedTexture>
+		</AltTexture>
 	</Object>
 	<Object type="0x8E44" id="Copy of the Many-Formed">
 		<DisplayId>Copy of the Many-Formed</DisplayId>
@@ -245,6 +269,7 @@
 			<LifetimeMS>2400</LifetimeMS>
 			<Size>100</Size>
 			<MultiHit />
+			<ArmorPiercing />
 			<ConditionEffect duration="1.5">Quiet</ConditionEffect>
 		</Projectile>
 	</Object>
@@ -272,12 +297,13 @@
 			<ConditionEffect duration="1">Slowed</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Djet Shard</ObjectId>
-			<Damage>160</Damage>
+			<ObjectId>Djet Waiting</ObjectId>
+			<Damage>0</Damage>
 			<Speed>0</Speed>
-			<LifetimeMS>1300</LifetimeMS>
+			<LifetimeMS>700</LifetimeMS>
 			<Size>100</Size>
 			<MultiHit />
+			<Harmless />
 		</Projectile>
 	</Object>
 	<Object type="0x8E51" id="Flame of Neheh">
@@ -301,6 +327,7 @@
 			<LifetimeMS>2000</LifetimeMS>
 			<Size>100</Size>
 			<MultiHit />
+			<ArmorPiercing />
 			<ConditionEffect duration="1">Sick</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
@@ -364,6 +391,7 @@
 			<LifetimeMS>1800</LifetimeMS>
 			<Size>110</Size>
 			<MultiHit />
+			<ArmorPiercing />
 		</Projectile>
 		<Projectile id="4">
 			<ObjectId>Wardlight</ObjectId>
@@ -382,6 +410,7 @@
 			<LifetimeMS>727</LifetimeMS>
 			<Size>300</Size>
 			<MultiHit />
+			<ArmorPiercing />
 		</Projectile>
 		<Projectile id="6">
 			<ObjectId>Seal Slam</ObjectId>
@@ -390,6 +419,7 @@
 			<LifetimeMS>1327</LifetimeMS>
 			<Size>300</Size>
 			<MultiHit />
+			<ArmorPiercing />
 		</Projectile>
 	</Object>
 	<Object type="0x8E47" id="The Weigher of Stars">
@@ -436,7 +466,7 @@
 			<LifetimeMS>2600</LifetimeMS>
 			<Size>100</Size>
 			<MultiHit />
-			<ConditionEffect duration="1.5">Sick</ConditionEffect>
+			<ArmorPiercing />
 		</Projectile>
 		<Projectile id="3">
 			<ObjectId>Djet Shard</ObjectId>
@@ -453,7 +483,6 @@
 			<LifetimeMS>3000</LifetimeMS>
 			<Size>100</Size>
 			<MultiHit />
-			<ConditionEffect duration="1">Sick</ConditionEffect>
 		</Projectile>
 		<Projectile id="5">
 			<ObjectId>Ammit Fang</ObjectId>
@@ -462,6 +491,7 @@
 			<LifetimeMS>1000</LifetimeMS>
 			<Size>110</Size>
 			<MultiHit />
+			<ArmorPiercing />
 		</Projectile>
 	</Object>
 	<Object type="0x8E5F" id="The Mirror of the Ka">
@@ -499,6 +529,7 @@
 			<LifetimeMS>1700</LifetimeMS>
 			<Size>120</Size>
 			<MultiHit />
+			<ArmorPiercing />
 		</Projectile>
 		<Projectile id="2">
 			<ObjectId>Mirror Shard</ObjectId>
@@ -515,6 +546,7 @@
 			<LifetimeMS>1800</LifetimeMS>
 			<Size>110</Size>
 			<MultiHit />
+			<ArmorPiercing />
 			<Boomerang />
 		</Projectile>
 	</Object>
@@ -563,6 +595,7 @@
 			<LifetimeMS>1300</LifetimeMS>
 			<Size>100</Size>
 			<MultiHit />
+			<ArmorPiercing />
 		</Projectile>
 		<Projectile id="3">
 			<ObjectId>Hour Spark</ObjectId>
@@ -591,11 +624,11 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="6">
-			<ObjectId>Hour Spark</ObjectId>
+			<ObjectId>Minute Hand</ObjectId>
 			<Damage>150</Damage>
 			<Speed>75</Speed>
 			<LifetimeMS>2100</LifetimeMS>
-			<Size>100</Size>
+			<Size>110</Size>
 			<MultiHit />
 		</Projectile>
 		<Projectile id="7">
@@ -605,6 +638,7 @@
 			<LifetimeMS>2800</LifetimeMS>
 			<Size>140</Size>
 			<MultiHit />
+			<ArmorPiercing />
 		</Projectile>
 		<Projectile id="8">
 			<ObjectId>Hour Spark</ObjectId>
@@ -612,6 +646,22 @@
 			<Speed>40</Speed>
 			<LifetimeMS>3800</LifetimeMS>
 			<Size>80</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="9">
+			<ObjectId>Hour Spark</ObjectId>
+			<Damage>160</Damage>
+			<Speed>85</Speed>
+			<LifetimeMS>1700</LifetimeMS>
+			<Size>105</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="10">
+			<ObjectId>Twinflame Orb</ObjectId>
+			<Damage>150</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>2150</LifetimeMS>
+			<Size>110</Size>
 			<MultiHit />
 		</Projectile>
 	</Object>
@@ -671,11 +721,12 @@
 		</Projectile>
 		<Projectile id="4">
 			<ObjectId>Star Ember</ObjectId>
-			<Damage>180</Damage>
+			<Damage>270</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>2100</LifetimeMS>
 			<Size>120</Size>
 			<MultiHit />
+			<ArmorPiercing />
 		</Projectile>
 	</Object>
 	<Object type="0x8E48" id="Ember of Neheh">
@@ -770,31 +821,31 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>duat8x8</File>
-			<Index>0xc7</Index>
+			<Index>0xea</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xc7</Index>
+					<Index>0xea</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xc8</Index>
+					<Index>0xeb</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xc9</Index>
+					<Index>0xec</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xca</Index>
+					<Index>0xed</Index>
 				</Texture>
 			</Frame>
 		</Animation>

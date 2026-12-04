@@ -3500,6 +3500,27 @@ impl Particles {
                 self.debris(x, y, 36, &[0xDCF6FF, 0x8CC8EA, c, 0xFFFFFF], 120.0, 6.0, 6.0, 900, 0);
                 self.puffs(x, y, 12, &[0xE8F4FF, 0xBCD2EA], 240.0, 1.4, 1.0, 1300, 60);
             }
+            // the Duat: Kheperu's phases and the keepers' trials: rings of his two lights (lime
+            // and cyan) and the gold of the hall, gold sand thrown up; his veil falling, a white
+            // flash; the Unbound, the dark opening
+            47..=60 => {
+                let c = match cue {
+                    48 | 50 => 0x97DE26,
+                    49 | 51 | 52 => 0x27C6E4,
+                    54 => 0xA828D8,
+                    55 => 0xFFFFFF,
+                    _ => 0xF2C14E,
+                };
+                self.decal(DecalKind::Ring, x, y, 6.5, c, now, 620, None);
+                self.decal(DecalKind::Ring, x, y, 3.5, if c == 0xF2C14E { 0x27C6E4 } else { 0xF2C14E }, now + 120, 460, None);
+                self.debris(x, y, 32, &[0xF2C14E, 0xC89A3A, c, 0xFFF0C0], 120.0, 6.0, 6.0, 900, 0);
+                if cue == 54 {
+                    self.decal(DecalKind::BlackHole, x, y, 2.5, c, now, 2000, Some(id));
+                }
+                if cue == 55 {
+                    self.add(Particle::new(x, y, 0.6, 0xFFFFFF, 1200.0, 200, Motion::Spark));
+                }
+            }
             // Vaelith: the Sovereign's decree: his star drawn on the floor, a column of light; the
             // echoes each in their floor's colour; the Crucible breaking; the void unbound
             _ => {

@@ -428,6 +428,84 @@ def lake_of_fire(seed):
     return t
 
 
+def forge_hot(seed):
+    # the Forge's iron glowing red-hot in the hammer's cone, before it comes down (the
+    # Starwright's warning; it doesn't burn)
+    t = forge(seed)
+    for y in range(8):
+        for x in range(8):
+            t.set(x, y, mix(t.get(x, y), CARNELIAN[3], .62))
+    for (x, y) in ((1, 1), (6, 1), (1, 6), (6, 6)):
+        t.set(x, y, LAVA[5])
+    rnd = random.Random(seed + 13)
+    for _ in range(3):
+        t.set(rnd.randint(1, 6), rnd.randint(1, 6), LAVA[4])
+    return t
+
+
+# the Hour Keeper's floor warnings: orange, then red, then black (who stands on it then is held)
+HOUR_WARN = ("#4a2006", "#7a3a0a", "#b45e12", "#e08a22", "#f8b44a", "#ffe0a0")
+HOUR_RED = ("#3e0606", "#6a0c0c", "#9e1616", "#cc2a20", "#f05a44", "#ffb0a0")
+
+
+def hour_glow(ramp):
+    """The Orrery's brass glowing in the colour: a plate lit from within, a ring of the hour round
+    its middle."""
+    def draw(seed):
+        t = orrery(seed)
+        for y in range(8):
+            for x in range(8):
+                t.set(x, y, mix(t.get(x, y), ramp[3], .7))
+        for (x, y) in ((2, 1), (3, 1), (4, 1), (5, 1), (6, 2), (6, 3), (6, 4), (6, 5), (5, 6), (4, 6), (3, 6), (2, 6), (1, 5), (1, 4), (1, 3), (1, 2)):
+            t.set(x, y, ramp[5] if (x + y + seed) % 3 == 0 else ramp[4])
+        return t
+    return draw
+
+
+def hour_dark(seed):
+    # a warning gone black: the brass burnt dark, a faint ring left in it
+    rnd = random.Random(seed + 29)
+    t = Tile("#07070a")
+    for y in range(8):
+        for x in range(8):
+            t.set(x, y, rnd.choice(("#07070a", "#0a0a0e", "#0d0c12")))
+    for (x, y) in ((2, 1), (5, 1), (6, 3), (6, 4), (5, 6), (2, 6), (1, 4), (1, 3)):
+        t.set(x, y, "#2a2230")
+    return t
+
+
+# Kheperu's two lights (the Two Lights): pools of his cyan and his lime set in the dais
+def light_pool(ramp):
+    """A pool of his light: bright glass, white-hot at its middle, edged in its deepest tone."""
+    def draw(seed):
+        rnd = random.Random(seed + 61)
+        t = Tile(ramp[2])
+        for y in range(8):
+            for x in range(8):
+                r = rnd.random()
+                t.set(x, y, ramp[3] if r < .35 else ramp[2] if r < .9 else ramp[1])
+        for k in range(8):
+            t.set(k, 0, ramp[3])
+            t.set(0, k, ramp[3])
+        stamp(t, [".a.", "aba", ".a."], {"a": ramp[3], "b": "#ffffff"}, 2 + seed % 3, 3 - seed % 2)
+        return t
+    return draw
+
+
+def dais_danger(seed):
+    # the dais red-hot before it bursts (the Two Lights): its slab glowing through, cracked with fire
+    t = dais(seed)
+    for y in range(8):
+        for x in range(8):
+            t.set(x, y, mix(t.get(x, y), CARNELIAN[3], .55))
+    rnd = random.Random(seed + 91)
+    x = rnd.randint(1, 6)
+    for y in range(8):
+        t.set(x, y, LAVA[4] if y % 3 else LAVA[5])
+        x = max(0, min(7, x + rnd.choice((-1, 0, 1))))
+    return t
+
+
 def black(seed):
     # the ending: one flat black floor, the faintest stars in it
     rnd = random.Random(seed)
@@ -539,6 +617,13 @@ FLOORS = {
     "Duat Forge Mark": (forge_mark(MARK_GREEN), 2),
     "Duat Forge Next": (forge_mark(MARK_ORANGE), 2),
     "Duat Lake Warning": (lake_warning, 4),
+    "Duat Forge Hot": (forge_hot, 3),
+    "Duat Hour Warn": (hour_glow(HOUR_WARN), 3),
+    "Duat Hour Red": (hour_glow(HOUR_RED), 3),
+    "Duat Hour Dark": (hour_dark, 3),
+    "Duat Light Lime": (light_pool(("#223e06", "#4f8e10", "#97de26", "#c8f070", "#e4ff9c", "#ffffff")), 3),
+    "Duat Light Cyan": (light_pool(("#06303e", "#0d7590", "#27c6e4", "#70e0f4", "#a6f6ff", "#ffffff")), 3),
+    "Duat Dais Danger": (dais_danger, 3),
     "Duat Lake of Fire": (lake_of_fire, 4),
     "Duat Black Floor": (black, 3),
     "Duat Shade Violet": (_shade(SHADE_VIOLET, ("#7a4ad0", "#b48aff")), 3),

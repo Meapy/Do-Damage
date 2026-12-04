@@ -40,7 +40,8 @@ dotnet test source\Tests                                                        
   through the dungeon may meet none. Count them in a vault instead: `/spawn 10 <monster>`, then
   `/killall <new monster>` 3 s later reports how many came (it works only in your vault).
 - **The Duat** (`/dungeon The Duat`, admins, inside it): `/duat` shows the run; `/duat next
-  <part of a keeper's name>` picks the next keeper, `skip` ends Kheperu's boss phase, `keeper` and
+  <part of a keeper's name>` picks the next keeper, `skip` ends Kheperu's boss phase (from his
+  first one on, about 22 s after his show of force begins), `keeper` and
   `dais` move you (building what's on the way at once; `show` builds the whole map), `pass` and
   `fail` end the keeper's trial. The opening crawl can't be skipped the first time in, so a
   scripted run waits about 29 s after arriving (pad `--say` with `/duat` lines, 3 s each) before
@@ -60,7 +61,9 @@ dotnet test source\Tests                                                        
   player leaves. Under `/god` nothing hurts you: the Mirror's hits on your reflection show
   numbers but take no health, so test those with `/god` said again after the spawn. The camera
   keeps the player low in the middle, so a reflection to their west is under the chat box:
-  stand east of the line or use `--size 1920x1200`.
+  stand east of the line or use `--size 1920x1200`. Its banners (`DuatBanner`) show for 3 s, the
+  title card 5 s, and scripted runs drift by a second or two: time a `--shot` for one from the
+  chat lines in an earlier run's log (the title comes with his first show-of-force line).
 - **Random layouts:** `IceTombTests` with `BSK_LAYOUT_DUMP=<folder>` writes six Ice Tomb layouts
   as JSON; `python tools/ice_tomb/draw_layout.py <out.png> <folder>/seed0.json` draws one with the
   real tiles, quicker than walking them in game.

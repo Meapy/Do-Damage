@@ -563,6 +563,9 @@ impl World {
         p.heading = p.heading_at(desc, elapsed);
         p.x = x;
         p.y = y;
+        if desc.harmless {
+            return true;
+        }
         // Blocked by what stands on the square.
         if let Some(obstacle) = obstacle {
             if let Some(od) = data.objects.get(&obstacle.object_type) {
@@ -744,6 +747,7 @@ mod tests {
             magnitude: 3.0,
             turn_rate: 0.0,
             trail: None,
+            harmless: false,
         }
     }
 

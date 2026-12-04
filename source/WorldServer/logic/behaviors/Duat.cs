@@ -2,11 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using Shared.crucible;
 using Shared.resources;
 using WorldServer.core.net.datas;
 using WorldServer.core.objects;
+using WorldServer.core.objects.containers;
 using WorldServer.core.structures;
 using WorldServer.core.worlds;
+using WorldServer.logic.loot;
 using WorldServer.networking.packets.outgoing;
 
 namespace WorldServer.logic.behaviors
@@ -122,8 +125,9 @@ namespace WorldServer.logic.behaviors
 
         public static DuatRun Of(World world) => Runs.GetValue(world, _ => new DuatRun());
 
-        // Kheperu's boss phases (his states, BehaviorDb.Duat.cs): four in a random order, then the
-        // Many Forms, all four at once
+        // Kheperu's boss phases (his states, BehaviorDb.Duat.cs): first the Veil (the Unbound's
+        // pattern, still in the Mysterious One's shape, which falls away after it), then the Two
+        // Lights, then two of the four others at random, then the Many Forms, all four at once
         public readonly List<string> Patterns;
         public readonly List<(string Platform, string Keeper)> Keepers;
         public int Round;                                   // 0..4: a boss phase, then a keeper
@@ -133,7 +137,7 @@ namespace WorldServer.logic.behaviors
         public bool Failed;                                 // the current keeper's trial, lost before the clock ran out
         public int Failures;                                // trials failed: each Unmades everyone once more
         public double Until;                                // the health his current stretch ends at (a fraction)
-        public bool Cancelled;                              // four trials failed: the run is over
+        public bool Cancelled;                              // three trials failed: the run is over
         public readonly HashSet<int> CrawlDone = new();     // players whose opening crawl is over (/skipcrawl)
         // what the current keeper's trial has put in the world, and the squares it has changed:
         // all gone, and the floor back as it was, when the trial ends (DuatConductor.EndKeeper)
@@ -148,7 +152,9 @@ namespace WorldServer.logic.behaviors
         public DuatRun()
         {
             var rnd = new Random();
-            Patterns = new List<string> { "Spiral", "Flames", "Stillness", "Shadows" }.OrderBy(_ => rnd.Next()).Append("Forms").ToList();
+            Patterns = new List<string> { "Veiled", "Lights" }
+                .Concat(new[] { "Spiral", "Flames", "Stillness", "Shadows" }.OrderBy(_ => rnd.Next()).Take(2))
+                .Append("Forms").ToList();
             Keepers = DuatLayout.Keepers.Select(k => (k.Platform, k.Keeper)).OrderBy(_ => rnd.Next()).ToList();
         }
 
@@ -183,6 +189,100 @@ namespace WorldServer.logic.behaviors
         }
     }
 
+    // The Duat's banners on everyone's screens (the Crucible's: CrucibleMessage, the Rust client's
+    // crucible.rs, which shows FloorNumber DuatFloor as the Duat's own encounter): the run's title
+    // card, each boss phase and each keeper as it comes, and the strike counter (the trials failed,
+    // and how weak pets are here).
+    internal static class DuatBanner
+    {
+        public static void Title(World world, Entity k) =>
+            Send(world, new CrucibleMessage { Kind = CrucibleMessage.Floor, FloorNumber = CrucibleCues.DuatFloor, Champion = k.ObjectType, Text = "The Duat" });
+
+        public static void Cue(World world, byte cue, ushort champion) =>
+            Send(world, new CrucibleMessage { Kind = CrucibleMessage.Cue, FloorNumber = CrucibleCues.DuatFloor, CueId = cue, Champion = champion, Text = CrucibleCues.Name(cue) });
+
+        // the strike counter: to everyone, or to `only` (just arrived)
+        public static void Trials(World world, DuatRun duat, Player only = null)
+        {
+            var m = new CrucibleMessage
+            {
+                Kind = CrucibleMessage.Trials,
+                FloorNumber = CrucibleCues.DuatFloor,
+                CueId = (byte)Math.Min(duat.Failures, 255),
+                Seconds = DuatConductor.FailuresToCancel,
+                Champion = (ushort)Math.Round(DuatConductor.PetRate * 100),
+            };
+            if (only != null)
+                only.Client?.SendPacket(m);
+            else
+                Send(world, m);
+        }
+
+        // his boss phases' banners (CrucibleCues 47 to 54)
+        public static byte PhaseCue(string pattern) => pattern switch
+        {
+            "Veiled" => 47,
+            "Lights" => 48,
+            "Spiral" => 49,
+            "Flames" => 50,
+            "Stillness" => 51,
+            "Shadows" => 52,
+            "Forms" => 53,
+            _ => 0,
+        };
+
+        // each keeper's objective (CrucibleCues 56 to 60)
+        public static byte KeeperCue(string keeper) => keeper switch
+        {
+            "The Warden of the Seal" => 56,
+            "The Weigher of Stars" => 57,
+            "The Mirror of the Ka" => 58,
+            "The Hour Keeper" => 59,
+            "The Starwright" => 60,
+            _ => 0,
+        };
+
+        public static ushort TypeOf(World world, string id) =>
+            world.GameServer.Resources.GameData.IdToObjectType.TryGetValue(id, out var t) ? t : (ushort)0;
+
+        private static void Send(World world, CrucibleMessage m)
+        {
+            foreach (var p in world.Players.Values)
+                p.Client?.SendPacket(m);
+        }
+    }
+
+    // The Duat's sure drops: Infernal Potions (never of Life or Mana), each player's own bag.
+    internal static class DuatLoot
+    {
+        private static readonly string[] Potions =
+        {
+            "Infernal Potion of Attack", "Infernal Potion of Defense", "Infernal Potion of Speed",
+            "Infernal Potion of Dexterity", "Infernal Potion of Vitality", "Infernal Potion of Wisdom",
+        };
+
+        // `count` potions, each of a stat at random, for everyone in the Duat, by (x, y)
+        public static void Give(World world, float x, float y, float z, int count)
+        {
+            var data = world.GameServer.Resources.GameData;
+            foreach (var p in DuatUtil.Living(world))
+            {
+                var items = new List<Item>();
+                for (var i = 0; i < count; i++)
+                    if (data.IdToObjectType.TryGetValue(Potions[Random.Shared.Next(Potions.Length)], out var t) && data.Items.TryGetValue(t, out var item))
+                        items.Add(item);
+                if (items.Count == 0 || !data.IdToObjectType.TryGetValue(Loot.GetBagType(items, false), out var bag))
+                    continue;
+                var c = new Container(world.GameServer, bag, 120000, true) { BagOwners = new[] { p.AccountId } };
+                for (var i = 0; i < items.Count; i++)
+                    c.Inventory[i] = items[i];
+                c.Move(x + (float)(Random.Shared.NextDouble() - 0.5) * 2, y + (float)(Random.Shared.NextDouble() - 0.5));
+                c.Z = z;
+                world.EnterWorld(c);
+            }
+        }
+    }
+
     internal static class DuatUtil
     {
         public const uint Cyan = 0xFF27C6E4;
@@ -209,6 +309,18 @@ namespace WorldServer.logic.behaviors
 
         public static Enemy Find(World world, string idName) =>
             world.Enemies.Values.FirstOrDefault(e => e.ObjectDesc.IdName == idName && !e.Dead);
+
+        // a hit the server works out on a player, shown to them too (Player.Damage tells only the
+        // others), unless nothing can hurt them now
+        public static void Hurt(Player p, int damage, Entity src, bool pierce = false)
+        {
+            if (p.HasConditionEffect(ConditionEffectIndex.Invincible) || p.HasConditionEffect(ConditionEffectIndex.Stasis))
+                return;
+            var before = p.Health;
+            p.Damage(damage, src, pierce);
+            var dealt = Math.Max(0, before - p.Health);
+            p.Client?.SendPacket(new DamageMessage { TargetId = p.Id, DamageAmount = dealt, Kill = p.Health <= 0, ObjectId = src.Id });
+        }
 
         public static void Say(World world, Entity speaker, string name, string text) =>
             world.Broadcast(new Text { Name = "#" + name, ObjectId = speaker?.Id ?? -1, NumStars = -1, BubbleTime = 0, Recipient = "", Txt = text });
@@ -267,7 +379,9 @@ namespace WorldServer.logic.behaviors
         public const int TrialMs = 180000;
         // after a keeper falls: anyone not back on the dais by then is brought back
         private const int WalkBackMs = 60000;
-        private const int FailuresToCancel = 4;
+        public const int FailuresToCancel = 3;
+        // Pet Impairment: pets do a tenth of what they do elsewhere, all through the Duat
+        public const float PetRate = 0.1f;
         private static readonly int[] Warnings = { 60000, 30000, 10000 };
         // Gathering: a boss phase (or the Unbound) begins as the first player reaches the dais, a
         // keeper's trial as the first reaches its arena; he (or it) fights at once but can't be
@@ -325,6 +439,7 @@ namespace WorldServer.logic.behaviors
                     // they walk it; once the dais has come, he arrives on it
                     if (duat.Map == null)
                     {
+                        world.PetRate = PetRate;
                         duat.Map = new DuatMap(world, host);
                         duat.Map.Hide();
                         duat.Open.Add(DuatMap.WayIn);
@@ -345,6 +460,7 @@ namespace WorldServer.logic.behaviors
                     if (k != null && DuatUtil.Living(world).Any(p => DuatLayout.OnPlatform(p, DuatLayout.Dais)) && run.Ms > 1000)
                     {
                         DuatUtil.Switch(k, "Force");
+                        DuatBanner.Title(world, k);
                         Go(run, Phase.Force);
                     }
                     break;
@@ -396,6 +512,7 @@ namespace WorldServer.logic.behaviors
                         else
                         {
                             DuatUtil.Switch(k, "Unbound");
+                            DuatBanner.Cue(world, 54, k.ObjectType);
                             Go(run, Phase.Finale);
                             run.Gathering = true;
                         }
@@ -409,6 +526,8 @@ namespace WorldServer.logic.behaviors
                     {
                         var c = (X: DuatLayout.CentreX, Y: DuatLayout.CentreY - 6);
                         world.CreateNewEntity("Rift of the Duat: Part III", c.X, c.Y, DuatLayout.DaisHeight);
+                        // his spoils: two Infernal Potions for everyone who saw him off
+                        DuatLoot.Give(world, DuatLayout.CentreX, DuatLayout.CentreY + 2, DuatLayout.DaisHeight, 2);
                         // it's over: the whole Duat is theirs to walk
                         OpenAll(duat);
                         Go(run, Phase.End);
@@ -423,7 +542,10 @@ namespace WorldServer.logic.behaviors
         {
             duat.Map?.EndSwirl(k);
             duat.Until = 1 - (duat.Round + 1) * BossShare;
-            DuatUtil.Switch(k, duat.Patterns[duat.Round]);
+            var pattern = duat.Patterns[duat.Round];
+            DuatUtil.Switch(k, pattern);
+            if (DuatBanner.PhaseCue(pattern) is var cue and > 0)
+                DuatBanner.Cue(world, cue, k.ObjectType);
             Go(run, Phase.Boss);
             run.Gathering = true;
         }
@@ -474,6 +596,8 @@ namespace WorldServer.logic.behaviors
                 duat.Open.Add(w);
             duat.Map?.Lead(DuatLayout.Dais, DuatLayout.PathTo(platform));
             DuatUtil.Say(world, k, DuatUtil.Kheperu, KeeperCall(keeper, duat.Round == 0));
+            if (DuatBanner.KeeperCue(keeper) is var cue and > 0)
+                DuatBanner.Cue(world, cue, DuatBanner.TypeOf(world, keeper));
             Go(run, Phase.KeeperGo);
         }
 
@@ -539,7 +663,7 @@ namespace WorldServer.logic.behaviors
             }
         }
 
-        // how the trial went: failed, everyone in the Duat is Unmade once more, and the fourth
+        // how the trial went: failed, everyone in the Duat is Unmade once more, and the third
         // failure ends the run
         private static void Judge(World world, Run run, DuatRun duat, Enemy k, bool passed, string why)
         {
@@ -548,9 +672,16 @@ namespace WorldServer.logic.behaviors
             if (passed)
             {
                 DuatUtil.Say(world, k, DuatUtil.Kheperu, "...So. You passed my keeper's trial. Come back to me.");
+                // its spoils: an Infernal Potion for everyone there
+                if (duat.Platform != null)
+                {
+                    var at = DuatLayout.Platform(duat.Platform);
+                    DuatLoot.Give(world, at.X, at.Y + 1.5f, DuatLayout.Height(at.Floor), 1);
+                }
                 return;
             }
             duat.Failures++;
+            DuatBanner.Trials(world, duat);
             if (duat.Failures >= FailuresToCancel)
             {
                 Cancel(world, run, duat, k);
@@ -564,12 +695,12 @@ namespace WorldServer.logic.behaviors
             DuatUtil.Say(world, k, DuatUtil.Kheperu, why + "You failed my keeper's trial. I take a little of what you are.");
         }
 
-        // The fourth failure: the run is over. He and every monster are gone, every way opens, and
+        // The third failure: the run is over. He and every monster are gone, every way opens, and
         // the players can only wander the platforms (or leave).
         private static void Cancel(World world, Run run, DuatRun duat, Enemy k)
         {
             duat.Cancelled = true;
-            DuatUtil.Say(world, k, DuatUtil.Kheperu, "Four times you have failed me. There is nothing here for you. Wander my Duat, little things, for as long as you like.");
+            DuatUtil.Say(world, k, DuatUtil.Kheperu, "Three times you have failed me. There is nothing here for you. Wander my Duat, little things, for as long as you like.");
             duat.ClearTrial(world);
             duat.Map?.ShowAll();
             duat.Map?.Settle(duat.Platform, false);
@@ -721,6 +852,9 @@ namespace WorldServer.logic.behaviors
                     p.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invincible, 3000));
                     if (duat.Failures > 0 && !duat.Cancelled)
                         p.SetUnmade(duat.Failures);
+                    DuatBanner.Trials(world, duat, p);
+                    if (p.Pet != null)
+                        p.SendInfo($"Pet Impairment: your pet can barely reach you here. It does {Math.Round(PetRate * 100)}% of what it does elsewhere while you are in the Duat.");
                     continue;
                 }
                 if (held % 400 < time.ElapsedMsDelta)
@@ -874,6 +1008,192 @@ namespace WorldServer.logic.behaviors
 
     // ---- Kheperu's patterns --------------------------------------------------------------------
 
+    // A banner on everyone's screens as the state begins: Kheperu's phase, or his veil falling
+    // (DuatBanner, CrucibleCues 47 on).
+    internal class DuatCue : Behavior
+    {
+        private readonly byte _cue;
+
+        public DuatCue(byte cue) => _cue = cue;
+
+        protected override void OnStateEntry(Entity host, TickTime time, ref object state)
+        {
+            if (host.World != null)
+                DuatBanner.Cue(host.World, _cue, host.ObjectType);
+        }
+
+        protected override void TickCore(Entity host, TickTime time, ref object state) { }
+    }
+
+    // The Two Lights (his second boss phase), between his own pattern (the behaviours beside it):
+    // every so often two pools of light are inlaid in the dais, lime and cyan, opposite each other
+    // across him, and he glows one of the two colours. The rest of the dais goes red-hot for its
+    // last two seconds; then all of it but the pool of his colour explodes, and whoever isn't
+    // standing in that pool takes `damage`, through armour. The other pool is a lie.
+    internal class TwoLights : Behavior
+    {
+        private const int CycleMs = 9500, WarnMs = 4500, DangerAt = 2500, GlowMs = 420, AfterMs = 700;
+        // the pools: this big, this far out from the dais's middle
+        private const float PoolR = 2.6f, PoolFrom = 7.5f;
+        private const string LimeTile = "Duat Light Lime", CyanTile = "Duat Light Cyan", DangerTile = "Duat Dais Danger";
+        private readonly int _damage;
+
+        public TwoLights(int damage = 800) => _damage = damage;
+
+        private class S
+        {
+            public int Cool = 4500, Ms = -1, GlowCool, Rounds;
+            public bool Lime, Hot;
+            public float GoodX, GoodY, BadX, BadY;
+            public readonly List<(int X, int Y, ushort Ground)> Painted = new();
+            public readonly HashSet<(int X, int Y)> Pools = new();
+        }
+
+        protected override void OnStateEntry(Entity host, TickTime time, ref object state) => state = new S();
+
+        protected override void OnStateExit(Entity host, TickTime time, ref object state)
+        {
+            if (state is S s && host.World != null)
+            {
+                Floor.Restore(host, s.Painted);
+                s.Pools.Clear();
+            }
+        }
+
+        private static ushort Ground(Entity host, string id) =>
+            host.GameServer.Resources.GameData.IdToTileType.TryGetValue(id, out var t) ? t : (ushort)0;
+
+        protected override void TickCore(Entity host, TickTime time, ref object state)
+        {
+            if (state is not S s || host.World == null)
+                return;
+            var dt = time.ElapsedMsDelta;
+            var dais = DuatLayout.Platform(DuatLayout.Dais);
+            if (s.Ms < 0)
+            {
+                if ((s.Cool -= dt) > 0)
+                    return;
+                Begin(host, s, dais);
+                return;
+            }
+            s.Ms += dt;
+            var color = s.Lime ? DuatUtil.Lime : DuatUtil.Cyan;
+            // he glows his colour
+            if ((s.GlowCool -= dt) <= 0 && s.Ms < WarnMs)
+            {
+                s.GlowCool = GlowMs;
+                DuatUtil.Flash(host, color);
+            }
+            // the rest of the dais goes red-hot
+            if (!s.Hot && s.Ms >= DangerAt)
+            {
+                s.Hot = true;
+                var danger = Ground(host, DangerTile);
+                foreach (var (x, y) in Squares(dais))
+                    if (!s.Pools.Contains((x, y)))
+                        Floor.Set(host, x, y, danger, s.Painted);
+                Floor.Refresh(host);
+            }
+            if (s.Ms >= WarnMs && s.Ms - dt < WarnMs)
+                Explode(host, s, dais);
+            if (s.Ms >= WarnMs + AfterMs)
+            {
+                Floor.Restore(host, s.Painted);
+                s.Pools.Clear();
+                s.Ms = -1;
+                s.Cool = CycleMs - WarnMs - AfterMs;
+            }
+        }
+
+        // two pools, opposite each other across him; he takes one colour
+        private void Begin(Entity host, S s, (string Name, float X, float Y, float R, int Floor) dais)
+        {
+            s.Ms = 0;
+            s.Hot = false;
+            s.GlowCool = 0;
+            s.Lime = Random.Next(2) == 0;
+            var a = Random.NextDouble() * Math.PI * 2;
+            var (lx, ly) = (dais.X + (float)Math.Cos(a) * PoolFrom, dais.Y + (float)Math.Sin(a) * PoolFrom);
+            var (cx, cy) = (dais.X - (float)Math.Cos(a) * PoolFrom, dais.Y - (float)Math.Sin(a) * PoolFrom);
+            (s.GoodX, s.GoodY, s.BadX, s.BadY) = s.Lime ? (lx, ly, cx, cy) : (cx, cy, lx, ly);
+            foreach (var (px, py, tile) in new[] { (lx, ly, LimeTile), (cx, cy, CyanTile) })
+            {
+                var ground = Ground(host, tile);
+                for (var y = (int)(py - PoolR); y <= (int)(py + PoolR); y++)
+                    for (var x = (int)(px - PoolR); x <= (int)(px + PoolR); x++)
+                        if ((x + 0.5f - px) * (x + 0.5f - px) + (y + 0.5f - py) * (y + 0.5f - py) <= PoolR * PoolR)
+                        {
+                            Floor.Set(host, x, y, ground, s.Painted);
+                            s.Pools.Add((x, y));
+                        }
+            }
+            Floor.Refresh(host);
+            var color = s.Lime ? DuatUtil.Lime : DuatUtil.Cyan;
+            var at = new Position(host.X, host.Y);
+            host.World.BroadcastIfVisible(new ShowEffect
+            {
+                EffectType = EffectType.BlastWave,
+                TargetObjectId = host.Id,
+                Pos1 = at,
+                Pos2 = new Position(PoolFrom, 0),
+                Color = new ARGB(color),
+            }, ref at);
+            if (s.Rounds++ == 0)
+                DuatUtil.Say(host.World, host, DuatUtil.Kheperu, "Two lights. Stand in the one I wear. The other is a lie.");
+        }
+
+        // everything but the pool of his colour explodes
+        private void Explode(Entity host, S s, (string Name, float X, float Y, float R, int Floor) dais)
+        {
+            var world = host.World;
+            world.BroadcastIfVisible(new ShowEffect { EffectType = EffectType.Earthquake, TargetObjectId = host.Id, Pos1 = new Position(0, 0), Pos2 = new Position(0, 0) }, host);
+            var color = s.Lime ? DuatUtil.Lime : DuatUtil.Cyan;
+            // fire all over the dais, and the false pool going up with it
+            for (var k = 0; k < 28; k++)
+            {
+                var a = Random.NextDouble() * Math.PI * 2;
+                var d = Math.Sqrt(Random.NextDouble()) * (dais.R - 1);
+                var (x, y) = (dais.X + (float)(Math.Cos(a) * d), dais.Y + (float)(Math.Sin(a) * d));
+                if ((x - s.GoodX) * (x - s.GoodX) + (y - s.GoodY) * (y - s.GoodY) < (PoolR + 1) * (PoolR + 1))
+                    continue;
+                Burst(world, host, x, y, 2.2f, 0xFFFF6A1A);
+            }
+            Burst(world, host, s.BadX, s.BadY, PoolR + 1, s.Lime ? DuatUtil.Cyan : DuatUtil.Lime);
+            Burst(world, host, s.GoodX, s.GoodY, PoolR, color);
+            foreach (var p in DuatUtil.Living(world))
+            {
+                if (!DuatLayout.OnPlatform(p, DuatLayout.Dais, 1))
+                    continue;
+                var (dx, dy) = (p.X - s.GoodX, p.Y - s.GoodY);
+                if (dx * dx + dy * dy <= (PoolR + 0.3f) * (PoolR + 0.3f))
+                    continue;
+                DuatUtil.Hurt(p, (int)(_damage * ((host as Enemy)?.DamageScale ?? 1)), host, pierce: true);
+            }
+        }
+
+        private static void Burst(World world, Entity host, float x, float y, float r, uint color)
+        {
+            var at = new Position(x, y);
+            world.BroadcastIfVisible(new ShowEffect
+            {
+                EffectType = EffectType.BlastWave,
+                TargetObjectId = host.Id,
+                Pos1 = at,
+                Pos2 = new Position(r, 0),
+                Color = new ARGB(color),
+            }, ref at);
+        }
+
+        // the dais's squares, rim and all
+        private static IEnumerable<(int X, int Y)> Squares((string Name, float X, float Y, float R, int Floor) dais)
+        {
+            for (var y = (int)(dais.Y - dais.R); y <= (int)(dais.Y + dais.R); y++)
+                for (var x = (int)(dais.X - dais.R); x <= (int)(dais.X + dais.R); x++)
+                    if ((x + 0.5f - dais.X) * (x + 0.5f - dais.X) + (y + 0.5f - dais.Y) * (y + 0.5f - dais.Y) <= dais.R * dais.R)
+                        yield return (x, y);
+        }
+    }
+
     // The Twin Spiral: eight arms of shots turning round him, cyan and lime by turns. The cyan arms
     // turn one way and each shot stops for a moment five tiles out (its first leg, projectile 4;
     // hanging, 3) before going on (1). The lime arms (5) turn the other way, and every fifth
@@ -945,7 +1265,8 @@ namespace WorldServer.logic.behaviors
     }
 
     // Djet, the Stillness: every `coolDown` ms `count` shots go out a little way and hang there
-    // (projectile `still`, refreshed while they hang); every `pulseMs` the lime pulse sets them all
+    // (projectile `still`, refreshed while they hang: in the Duat it is harmless, an arrow showing the
+    // way it will go, so only a moving shard hurts); every `pulseMs` the lime pulse sets them all
     // moving again at once, each the way it was going (projectile `moving`), and a ring of light
     // goes out from the host.
     internal class HangField : Behavior
@@ -991,8 +1312,8 @@ namespace WorldServer.logic.behaviors
             }
             if (s.Refresh <= 0)
             {
-                // the still shots last a little over a second: put them there again
-                s.Refresh = 1100;
+                // the still shots last 0.7 s: put them there again just before they go
+                s.Refresh = 650;
                 foreach (var (x, y, a) in s.Hang)
                     Strike.FireFrom(host, x, y, _still, a);
             }

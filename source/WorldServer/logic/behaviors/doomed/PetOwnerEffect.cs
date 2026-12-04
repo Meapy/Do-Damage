@@ -40,7 +40,7 @@ namespace WorldServer.logic.behaviors.doomed
             if (owner?.World == null || owner.World != host.World || owner.Dead || host.DistTo(owner) > _range)
                 return;
 
-            owner.ApplyConditionEffect(_effect, _durationMs);
+            owner.ApplyConditionEffect(_effect, Pet.RatedMs(host, _durationMs));
             owner.World.BroadcastIfVisible(new ShowEffect() { EffectType = EffectType.Potion, TargetObjectId = owner.Id, Color = new ARGB(0xffffffff) }, owner);
         }
     }

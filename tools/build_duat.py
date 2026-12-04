@@ -124,7 +124,8 @@ GROUNDS = {
     "Duat Rim": ("0x1B2030", RIM, True),
     # the landings
     "Duat Starstone": ("0x131722", PLATFORM, True),
-    "Duat Path": ("0xA18A62", WAY, True),
+    # the ways quicken whoever walks them (as the Nexus's roads do)
+    "Duat Path": ("0xA18A62", dict(WAY, Speed="1.5"), True),
     # the keepers' arenas
     "Duat Marble": ("0xD8D9E4", PLATFORM, True),
     "Duat Ember Ash": ("0x191C24", PLATFORM, True),
@@ -136,6 +137,16 @@ GROUNDS = {
     # the Hall of Weighing glowing where the fire is coming, and the Lake of Fire it turns to, all
     # but its paths (the Weigher's trial)
     "Duat Lake Warning": ("0xE08A40", PLATFORM, True),
+    # the Starwright's hammer's cone, glowing before it comes down (harmless)
+    "Duat Forge Hot": ("0xB4321E", TRIM, True),
+    # the Hour Keeper's warnings: orange, red, and black (whoever is on it then is held a second)
+    "Duat Hour Warn": ("0xE08A22", TRIM, True),
+    "Duat Hour Red": ("0xCC2A20", TRIM, True),
+    "Duat Hour Dark": ("0x0A0A0E", TRIM, True),
+    # Kheperu's Two Lights: the pools of his lime and cyan, and the dais red-hot round them
+    "Duat Light Lime": ("0x97DE26", TRIM, True),
+    "Duat Light Cyan": ("0x27C6E4", TRIM, True),
+    "Duat Dais Danger": ("0xA8402A", TRIM, True),
     "Duat Lake of Fire": ("0xD24A10", dict(PLATFORM, MinDamage="120", MaxDamage="150", Animate=("Wave", {"dx": "0.25", "dy": "0.25"})), True),
     "Duat Nebula Stone": ("0x0A2D36", PLATFORM, True),
     "Duat Orrery Brass": ("0x8E5E20", PLATFORM, True),
@@ -196,16 +207,19 @@ def grounds(types, sheet):
 # ------------------------------------------------------------------------------------------------
 # objects
 
-def foe(pid, obj, damage, speed, life, size=100, trail=None, turn=None, boomerang=False, **kw):
+def foe(pid, obj, damage, speed, life, size=100, trail=None, turn=None, boomerang=False, harmless=False, **kw):
     """An enemy's shot (the Black Between's), with sparks left behind it if `trail` is given:
     (colour, how thick, ms each spark lasts); `turn` degrees a second it turns as it flies
     (<TurnRate>, positive clockwise: Rust clients from this release draw it going round a circle,
-    older ones straight); `boomerang`, it comes back from halfway."""
+    older ones straight); `boomerang`, it comes back from halfway; `harmless`, it hits no one
+    (<Harmless/>: a shot hanging still, shown before it moves)."""
     p = bbb.foe(pid, obj, damage, speed, life, size, **kw)
     if turn:
         sub(p, "TurnRate", turn)
     if boomerang:
         sub(p, "Boomerang")
+    if harmless:
+        sub(p, "Harmless")
     if trail:
         colour, intensity, ms = trail
         sub(p, "ParticleTrail", colour, intensity=intensity, lifetimeMS=ms)
@@ -223,6 +237,7 @@ def objects(types, s8, s16, s32, c16, c32):
     shots += [(k, figures.shot(k)) for k in ("Wardlight", "Star Ember", "Hour Spark", "Unbound Flame")]
     shots += [("Gold Ray", figures.ray(figures.GOLD)), ("Turquoise Ray", figures.ray(figures.TURQ)), ("Mirror Shard", figures.mirror_shard())]
     shots += [("Seal Slam", figures.seal_slam()), ("Ammit Fang", figures.ammit_fang())]
+    shots += [("Djet Waiting", figures.djet_waiting()), ("Minute Hand", figures.minute_hand())]
     for name, img in shots:
         e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
         sub(e, "Class", "Projectile")
@@ -263,22 +278,26 @@ def objects(types, s8, s16, s32, c16, c32):
     # Kheperu, the Many-Formed: his second form, and (alt textures) cracking and his last form.
     # His shots, in the behaviours' order (BehaviorDb.Duat.cs):
     # 0 the Twin Spiral's orbs; 1 Djet's shard and 2 Neheh's flame, moving; 3 a shard hanging still
-    # (refreshed while it hangs); 4 a shard's first leg, five tiles before it stops; 5 a lime flame,
-    # fast (spirals, and their way back); 6 the Unbound flame (the finale); 7 a great aimed shard
+    # (refreshed while it hangs; harmless, an arrow showing the way it will go); 4 a shard's first
+    # leg, five tiles before it stops; 5 a lime flame, fast (spirals, and their way back); 6 the
+    # Unbound flame (the Veil and the finale); 7 a great aimed shard. His third look (alt texture
+    # 3) is the Mysterious One's, the shape he wore in the Black Between: his first boss phase.
     k_frames = [figures.kheperu(f) for f in range(3)]
     k_alts = [c32.add(row, row[-1]) for row in ([figures.cracking(0), figures.cracking(1)], [figures.final_form(0), figures.final_form(1)])]
     character("Kheperu, the Many-Formed", row32(k_frames, figures.kheperu(1, cast=True)), 110, hp=720000, defense=120,
               flags=boss_flags + ("God", "NoArticle"), sound="mysterious", alts=k_alts, shots=[
         foe(0, "Twinflame Orb", 190, 55, 3200, 110),
-        foe(1, DJET, 210, 60, 3000, 110, effects=[("Slowed", 1.5)], trail=(T_DJET, 0.5, 350)),
+        foe(1, DJET, 210, 60, 3000, 110, effects=[("Slowed", 1.5)], trail=(T_DJET, 0.5, 350), piercing=True),
         foe(2, NEHEH, 200, 70, 3000, 110, effects=[("Sick", 1.5)], trail=(T_NEHEH, 0.5, 350)),
-        foe(3, DJET, 170, 0, 700, 110),
+        foe(3, "Djet Waiting", 0, 0, 700, 110, harmless=True),
         foe(4, DJET, 210, 60, 830, 110, effects=[("Slowed", 1.5)]),
         foe(5, NEHEH, 180, 95, 2400, 110, effects=[("Sick", 1)]),
-        foe(6, "Unbound Flame", 240, 50, 4200, 130, effects=[("Slowed", 1), ("Sick", 1)], trail=(T_BOTH, 0.8, 500)),
-        foe(7, DJET, 260, 75, 2600, 150, effects=[("Slowed", 2)], trail=(T_DJET, 0.8, 500)),
+        foe(6, "Unbound Flame", 240, 50, 4200, 130, effects=[("Slowed", 1), ("Sick", 1)], trail=(T_BOTH, 0.8, 500), piercing=True),
+        foe(7, DJET, 260, 75, 2600, 150, effects=[("Slowed", 2)], trail=(T_DJET, 0.8, 500), piercing=True),
     ])
     sub(out[-1], "Level", 20)
+    veil = sub(out[-1], "AltTexture", id=3)
+    texture(veil, "blackBetweenChars32x32", 0, "AnimatedTexture")
 
     # the copies that walk out of him in the show of force: harmless, untouchable scenery
     for name, tint in (("Copy of the Many-Formed", (70, 200, 240)), ("Copy of the Many-Formed (Lime)", (150, 225, 50))):
@@ -288,14 +307,14 @@ def objects(types, s8, s16, s32, c16, c32):
     # his shadows (All My Shadows): cyan copies that shoot
     frames = [figures.copy_of(f, (70, 200, 240)) for f in range(3)]
     character("Shadow of the Many-Formed", row32(frames, frames[1]), 100, flags=helper_flags, display="Kheperu, the Many-Formed",
-              shots=[foe(0, DJET, 180, 70, 2400, effects=[("Quiet", 1.5)])])
+              shots=[foe(0, DJET, 180, 70, 2400, effects=[("Quiet", 1.5)], piercing=True)])
     # his two flames, let loose (the Two Flames): Djet's hangs its shards, Neheh's spins
     character("Flame of Djet", row32([figures.flame_spirit(figures.CYAN, f, 1) for f in range(3)]), 95, flags=helper_flags, shots=[
         foe(0, DJET, 190, 35, 4500, effects=[("Slowed", 1)]),
-        foe(1, DJET, 160, 0, 1300),
+        foe(1, "Djet Waiting", 0, 0, 700, harmless=True),
     ])
     character("Flame of Neheh", row32([figures.flame_spirit(figures.LIME, f, 4) for f in range(3)]), 95, flags=helper_flags, shots=[
-        foe(0, NEHEH, 180, 90, 2000, effects=[("Sick", 1)]),
+        foe(0, NEHEH, 180, 90, 2000, effects=[("Sick", 1)], piercing=True),
         foe(1, NEHEH, 180, 90, 1500),
     ])
 
@@ -308,21 +327,21 @@ def objects(types, s8, s16, s32, c16, c32):
         foe(0, "Gold Ray", 150, 100, 1100, 120),
         foe(1, "Turquoise Ray", 150, 100, 1100, 120),
         foe(2, "Wardlight", 160, 40, 3000, effects=[("Slowed", 1)]),
-        foe(3, "Wardlight", 170, 80, 1800, 110),
+        foe(3, "Wardlight", 170, 80, 1800, 110, piercing=True),
         foe(4, "Wardlight", 150, 55, 2600, 100, amplitude=0.6, frequency=2),
-        foe(5, "Seal Slam", 450, 110, 727, 300),
-        foe(6, "Seal Slam", 450, 110, 1327, 300),
+        foe(5, "Seal Slam", 450, 110, 727, 300, piercing=True),
+        foe(6, "Seal Slam", 450, 110, 1327, 300, piercing=True),
     ])
-    # the Weigher: 0 its stars' spirals (while the others come); 2 its stars' aimed shots
-    # (sickening: the carrier is spared); 3 its rings; 4 its stars' crossfire; 5 Ammit's fangs
+    # the Weigher: 0 its stars' spirals (while the others come); 2 its stars' aimed shots at the
+    # carrier; 3 its rings; 4 its stars' crossfire; 5 Ammit's fangs
     character("The Weigher of Stars", row32([figures.weigher(f) for f in range(3)], figures.weigher(3)), 130, hp=170000, defense=70,
               flags=boss_flags, shots=[
         foe(0, DJET, 170, 45, 4000, effects=[("Slowed", 1)]),
         foe(1, DJET, 160, 0, 1300),
-        foe(2, NEHEH, 190, 80, 2600, effects=[("Sick", 1.5)]),
+        foe(2, NEHEH, 190, 80, 2600, piercing=True),
         foe(3, DJET, 160, 40, 4200),
-        foe(4, NEHEH, 170, 85, 3000, effects=[("Sick", 1)]),
-        foe(5, "Ammit Fang", 220, 70, 1000, 110),
+        foe(4, NEHEH, 170, 85, 3000),
+        foe(5, "Ammit Fang", 220, 70, 1000, 110, piercing=True),
     ])
     # the Mirror of the Ka: 0 its rings of shards, 1 its volleys at the reflections, 2 its
     # kaleidoscope's shards, 3 its glass that comes back (its trial follows them all to see which
@@ -330,36 +349,40 @@ def objects(types, s8, s16, s32, c16, c32):
     character("The Mirror of the Ka", row32([figures.mirror_ka(f) for f in range(3)], figures.mirror_ka(3, flash=True)), 130, hp=150000,
               defense=70, flags=boss_flags, shots=[
         foe(0, "Mirror Shard", 170, 50, 2800),
-        foe(1, "Mirror Shard", 190, 85, 1700, 120),
+        foe(1, "Mirror Shard", 190, 85, 1700, 120, piercing=True),
         foe(2, "Mirror Shard", 115, 60, 2600, 90),
-        foe(3, "Mirror Shard", 170, 70, 1800, 110, boomerang=True),
+        foe(3, "Mirror Shard", 170, 70, 1800, 110, boomerang=True, piercing=True),
     ])
     # the Hour Keeper: 0 and 1 its loops, each shot turning a whole circle in its life (4.5 s at 80
     # degrees a second, five tiles round) and coming back into it, clockwise and back; 2 its aimed
     # volleys, reaching thirteen tiles, so played back they start on its platform; 3 and 4 its
     # small loops (half the size, the other way round, and back); 5 its arms to the corners; 6 the
-    # minute hand; 7 the hour hand; 8 the ticks
+    # minute hand's needles; 7 the hour hand; 8 the ticks; 9 the pendulum; 10 the rings closing in
+    # from the rim as an hour runs back (13.5 tiles in, to just short of it)
     character("The Hour Keeper", row32([figures.hour_keeper(f) for f in range(3)], figures.hour_keeper(3)), 140, hp=110000, defense=50,
               flags=boss_flags, shots=[
         foe(0, "Hour Spark", 150, 70, 4500, turn=80),
         foe(1, "Hour Spark", 150, 70, 4500, turn=-80),
-        foe(2, "Twinflame Orb", 180, 100, 1300),
+        foe(2, "Twinflame Orb", 180, 100, 1300, piercing=True),
         foe(3, "Hour Spark", 140, 70, 2250, 85, turn=-160),
         foe(4, "Hour Spark", 140, 70, 2250, 85, turn=160),
         foe(5, "Hour Spark", 160, 60, 2600, 110),
-        foe(6, "Hour Spark", 150, 75, 2100),
-        foe(7, "Twinflame Orb", 190, 55, 2800, 140),
+        foe(6, "Minute Hand", 150, 75, 2100, 110),
+        foe(7, "Twinflame Orb", 190, 55, 2800, 140, piercing=True),
         foe(8, "Hour Spark", 130, 40, 3800, 80),
+        foe(9, "Hour Spark", 160, 85, 1700, 105),
+        foe(10, "Twinflame Orb", 150, 60, 2150, 110),
     ])
     # the Starwright: 0 its embers' spiral (they curve), 1 the sparks its blooms burst into, 2 a
-    # bloom's first four tiles, 3 the bellows' fire, 4 its hammer's waves
+    # bloom's first four tiles, 3 the bellows' fire, 4 its hammer's waves (warned by a cone of hot
+    # floor, so they hit hard, through armour)
     character("The Starwright", row32([figures.starwright(f) for f in range(3)], figures.starwright(1, strike=True)), 140, hp=170000, defense=80,
               flags=boss_flags, shots=[
         foe(0, "Star Ember", 160, 45, 4000, turn=30),
         foe(1, "Star Ember", 170, 70, 1500, effects=[("Sick", 1)]),
         foe(2, "Star Ember", 180, 60, 660),
         foe(3, "Star Ember", 150, 95, 1500, 90),
-        foe(4, "Star Ember", 180, 70, 2100, 120),
+        foe(4, "Star Ember", 270, 70, 2100, 120, piercing=True),
     ])
 
     # Ember of Neheh: a minion of the bridges and the keepers

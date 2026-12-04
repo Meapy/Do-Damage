@@ -73,6 +73,12 @@ namespace WorldServer.core.commands
                             player.SendError("He isn't here.");
                             return false;
                         }
+                        // before his first boss phase there's no mark to bring him down to
+                        if (duat.Until <= 0)
+                        {
+                            player.SendError("His first boss phase hasn't begun.");
+                            return false;
+                        }
                         kh.Health = System.Math.Max(1, (int)(kh.MaxHealth * duat.Until) - 1);
                         player.SendInfo($"Kheperu down to {duat.Until * 100:0}%.");
                         return true;

@@ -1,4 +1,5 @@
 using System.Linq;
+using Shared.crucible;
 using Shared.resources;
 using WorldServer.logic.behaviors;
 using WorldServer.logic.transitions;
@@ -10,9 +11,11 @@ namespace WorldServer.logic
     // runs the run (DuatConductor): his show of force, then five rounds of a boss phase on the dais
     // (one of his patterns, 16% of his health) and a keeper on its own platform, which is one of his
     // trials: its own objective, three minutes (failed, everyone in the Duat is Unmade once more, a
-    // fifth off every stat, and the fourth failure cancels the run). Below a fifth, the Unbound; at
-    // the end he doesn't die: he cracks, shows his last form for ten seconds and leaves, and the
-    // sealed Rift to Part III stays.
+    // fifth off every stat, and the third failure cancels the run). His first boss phase is the
+    // Veil, fought in the shape he wore in the Black Between (the Mysterious One's), which falls
+    // away after it; his second the Two Lights. Below a fifth, the Unbound; at the end he doesn't
+    // die: he cracks, shows his last form for ten seconds and leaves, and the sealed Rift to Part
+    // III stays. Pets do a tenth of what they do elsewhere, all through the Duat.
     partial class BehaviorDb
     {
         // far enough to reach anyone on a platform from anywhere round it
@@ -31,8 +34,10 @@ namespace WorldServer.logic
             .Init(Kh,
                 new State(
                     new BossStats(720000, 120, 1.0, 0.35),
+                    // he comes as he was in the Black Between: the Mysterious One (alt texture 3)
                     new State("Dormant",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable)
+                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                        new SetAltTexture(3)
                     ),
                     // his show of force: copies walk out of him while he speaks, fill the dais, and
                     // walk back into him at the end
@@ -53,7 +58,12 @@ namespace WorldServer.logic
                         ),
                         new State("Force 4",
                             new Taunt(true, "...and I have taken a great many.") { Bubble = false },
-                            new TimedTransition(3500, "Rest")
+                            new TimedTransition(3500, "Force 5")
+                        ),
+                        // Pet Impairment (DuatConductor.PetRate)
+                        new State("Force 5",
+                            new Taunt(true, "And your little beasts? They are far from home. Here they can barely reach you.") { Bubble = false },
+                            new TimedTransition(4000, "Rest")
                         )
                     ),
                     // while a keeper is fought, and between everything: out of reach
@@ -62,6 +72,33 @@ namespace WorldServer.logic
                     ),
 
                     // ---- his boss phases, one a round: each until he's down to the round's mark ----
+                    // the Veil: the Unbound's pattern, fought while he still wears the shape he wore
+                    // in the Black Between; its hanging shards harmless until they move
+                    new State("Veiled",
+                        new Taunt(true, "You know this face. You followed it all the way here.") { Bubble = false },
+                        new HpToSwitch("Unveiling"),
+                        new TwinSpiral(140, 9),
+                        new HangField(700, 3, 5000, 3, 1, 2, 11),
+                        new Shoot(0, 12, 30, projectileIndex: 6, fixedAngle: 0, rotateAngle: 11, coolDown: 1700),
+                        new Shoot(DuatSight, 1, projectileIndex: 7, coolDown: 2200)
+                    ),
+                    // the veil falls: the Many-Formed from now on
+                    new State("Unveiling",
+                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                        new DuatCue(CrucibleCues.VeilFalls),
+                        new SetAltTexture(0),
+                        new Flash(0xFFFFFFFF, 0.3, 8),
+                        new Taunt(true, "That face was a veil, a shape I wore for your realm. This is the one I wear at home.") { Bubble = false },
+                        new TimedTransition(3500, "Rest")
+                    ),
+                    // the Two Lights: his spiral and aimed shards, and now and then the two pools
+                    // (TwoLights): stand in the one of the colour he glows, or burn
+                    new State("Lights",
+                        new HpToSwitch("Rest"),
+                        new TwoLights(800),
+                        new TwinSpiral(200, 7),
+                        new Shoot(DuatSight, 1, projectileIndex: 7, coolDown: 3000)
+                    ),
                     // the Twin Spiral
                     new State("Spiral",
                         new Taunt(true, "Cyan holds. Lime returns. Learn it.") { Bubble = false },

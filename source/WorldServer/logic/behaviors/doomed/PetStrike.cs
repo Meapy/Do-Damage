@@ -72,7 +72,7 @@ namespace WorldServer.logic.behaviors.doomed
             host.World.BroadcastIfVisible(new ShowEffect() { EffectType = EffectType.Potion, TargetObjectId = target.Id, Color = color }, target);
             target.Damage(owner, ref time, Pet.Hit(host, Random.Next(_min, _max + 1)), false);
             if (_bleedDamage > 0 && !target.Dead)
-                target.Bleed(owner, PetLevels.Effective(_bleedDamage), _bleedMs);
+                target.Bleed(owner, Pet.Rated(host, PetLevels.Effective(_bleedDamage)), _bleedMs);
         }
     }
 }

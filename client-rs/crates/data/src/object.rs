@@ -87,6 +87,9 @@ pub struct ProjectileDesc {
     pub turn_rate: f64,
     /// `<ParticleTrail>`: sparks of a colour left behind it as it flies.
     pub trail: Option<Trail>,
+    /// `<Harmless/>`: it hits no one and nothing stops it, only shows where something is (the
+    /// Duat's still shards, an arrow pointing where each will go).
+    pub harmless: bool,
 }
 
 /// A projectile's trail (`ProjectileProperties.particleTrail_`): its colour (the element's text,
@@ -124,6 +127,7 @@ impl ProjectileDesc {
             frequency: xml.number("Frequency", 1.0),
             magnitude: xml.number("Magnitude", 3.0),
             turn_rate: xml.number("TurnRate", 0.0),
+            harmless: xml.has("Harmless"),
             trail: xml.child("ParticleTrail").map(|t| {
                 let color = crate::xml::as3_int(t.text.trim()) as u32 & 0xFF_FFFF;
                 Trail {

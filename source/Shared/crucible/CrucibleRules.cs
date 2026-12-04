@@ -120,12 +120,22 @@ namespace Shared.crucible
             [42] = "The Court Falls", [43] = "The Way Opens",
             // (2.6.10) Kaldrun's, Ysolde's and Hrimgar's third phases
             [44] = "Calving Glacier", [45] = "Frozen Hours", [46] = "Wolf Moon",
+            // the Duat (WorldServer logic/behaviors/Duat.cs), an encounter of its own (FloorNumber
+            // DuatFloor): Kheperu's boss phases, his veil falling, and each keeper's objective
+            [47] = "The Veil", [48] = "The Two Lights", [49] = "Twin Spiral", [50] = "The Two Flames",
+            [51] = "Djet, the Stillness", [52] = "All My Shadows", [53] = "The Many Forms", [54] = "Unbound at Last",
+            [55] = "The Veil Falls", [56] = "Break the Wardstones", [57] = "Carry the Feather and the Heart",
+            [58] = "Break the Mirror", [59] = "Before the Hours Run Out", [60] = "Hold the Marks",
         };
 
         /// The "floor" an Ice Tomb banner carries: clients from 2.6.9 show floors from 10 on as
         /// encounters outside the Crucible (no climb tracker, their own title and colour).
         public const byte IceTombFloor = 10;
         public const byte CourtWakes = 29, WayOpens = 43, CourtFalls = 42, CourtMourns = 41;
+
+        /// The "floor" the Duat's banners carry (clients from 2.7.2 on).
+        public const byte DuatFloor = 11;
+        public const byte VeilFalls = 55;
 
         public static string Name(byte cue) => Names.TryGetValue(cue, out var n) ? n : "";
     }

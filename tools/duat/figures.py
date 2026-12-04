@@ -1094,6 +1094,40 @@ def djet_shard():
     return cv.img
 
 
+def djet_waiting():
+    """A Djet shard hanging still, harmless until it moves: the shard dimmed and hollow, and ahead
+    of its tip an arrowhead of white light, pointing the way it will fly."""
+    cv = Canvas(16, 16)
+    m = _crystal(cv, CYAN, 0.5, 10.5, 2.2)
+    # hollow: its facets dimmed to a frame
+    inner = poly_mask([(2.5, 8), (4, 6.8), (7.5, 6.8), (9, 8), (7.5, 9.2), (4, 9.2)])
+    for (x, y) in inner & m:
+        cv.px(x, y, CYAN[0], 150)
+    # the arrowhead: two strokes meeting at the front
+    for k in range(4):
+        cv.px(11 + k, 4.5 + k, CYAN[3] if k < 2 else WHITE)
+        cv.px(11 + k, 11.5 - k, CYAN[3] if k < 2 else WHITE)
+    cv.px(15, 8, WHITE)
+    cv.px(15, 7.5, WHITE)
+    _halo(cv, m | {(11 + k, 4 + k) for k in range(5)} | {(11 + k, 11 - k) for k in range(5)}, CYAN[2], 40)
+    return cv.img
+
+
+def minute_hand():
+    """The Hour Keeper's minute hand: a slim gold needle with a pointed tip and a ring at its root,
+    like a clock's hand flying point first."""
+    cv = Canvas(16, 16)
+    blade = poly_mask([(4, 7.2), (12, 7.2), (15.5, 8), (12, 8.8), (4, 8.8)])
+    cv.shade(blade, GOLD, grad=lambda x, y: 3 if y < 8 else 1)
+    line(cv, 5, 8, 14, 8, GOLD_HI)
+    ring = ell_mask(3, 8, 2.4, 2.4) - ell_mask(3, 8, 1.1, 1.1)
+    cv.shade(ring, GOLD, grad=lambda x, y: 3 if x + y < 11 else 2)
+    tail = poly_mask([(0, 7.4), (1.2, 7.4), (1.2, 8.6), (0, 8.6)])
+    cv.shade(tail, GOLD, grad=lambda x, y: 2)
+    _halo(cv, blade | ring, GOLD[2], 50)
+    return cv.img
+
+
 def neheh_flame():
     """Neheh, the time that comes round again: a lime flame flying head first, its tongues
     streaming back, white at its heart (a flame drawn upright, turned to fly)."""

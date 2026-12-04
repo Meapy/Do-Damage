@@ -408,7 +408,11 @@ namespace WorldServer.core.objects
             return true;
         }
 
-        public void Damage(int dmg, Entity src)
+        public void Damage(int dmg, Entity src) => Damage(dmg, src, false);
+
+        /// <summary>A hit from `src` the server works out itself; `pierce`: through armour (its
+        /// defence doesn't count).</summary>
+        public void Damage(int dmg, Entity src, bool pierce)
         {
             if (IsInvulnerable)
             {
@@ -425,7 +429,7 @@ namespace WorldServer.core.objects
             }
             dmg = GameServer.DamageEvent.Apply(src, dmg);
             var raw = dmg;
-            dmg = (int)Stats.GetDefenseDamage(dmg, false);
+            dmg = (int)Stats.GetDefenseDamage(dmg, pierce);
             dmg = ShieldedDamage(dmg);
             dmg = FrontlineDamage(dmg);
             dmg = WingsGuard(dmg);

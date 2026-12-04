@@ -63,6 +63,9 @@ namespace WorldServer.core.worlds
         public double FameRate { get; protected set; } = 1;
         // the share of the usual experience, so fame, from kills at level 20 (FameRates): 0.75 in the arenas
         public double KillFameRate { get; protected set; } = 1;
+        // how much pets do here, their hits, healing and help all times this (Pet.Rated): 0.1 in
+        // the Duat, Kheperu's Pet Impairment (DuatConductor)
+        public float PetRate { get; set; } = 1;
         private long Lifetime { get; set; }
 
         public bool isWeekend { get; set; } = false;

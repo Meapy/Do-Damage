@@ -45,12 +45,14 @@ namespace WorldServer.logic.behaviors.doomed
 
             var stats = owner.Stats;
             var idx = StatsManager.GetStatIndex(_stat);
-            stats.Boost.ActivateBoost[idx].Push(_amount);
-            stats.Boost.ExtendBoostCondition(idx, _durationMs);
+            var amount = Pet.Rated(host, _amount);
+            var ms = Pet.RatedMs(host, _durationMs);
+            stats.Boost.ActivateBoost[idx].Push(amount);
+            stats.Boost.ExtendBoostCondition(idx, ms);
             stats.ReCalculateValues();
-            owner.World.StartNewTimer(_durationMs, (world, t) =>
+            owner.World.StartNewTimer(ms, (world, t) =>
             {
-                stats.Boost.ActivateBoost[idx].Pop(_amount);
+                stats.Boost.ActivateBoost[idx].Pop(amount);
                 stats.ReCalculateValues();
             });
             owner.World.BroadcastIfVisible(new ShowEffect() { EffectType = EffectType.Potion, TargetObjectId = owner.Id, Color = new ARGB(0xffffffff) }, owner);
