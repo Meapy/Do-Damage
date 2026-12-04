@@ -56,6 +56,28 @@ namespace App.Controllers
             return acc;
         }
 
+        // <Gilded/> in an answer about an account whose Realm Pass is Gilded this season, for the
+        // bot to give its member the Gilded role at once (the bot's loop does the rest, "gilded")
+        private XElement Gilded(DbAccount acc) =>
+            DiscordLinks.IsGilded(acc, _core.Pass.At(System.DateTime.UtcNow)) ? new XElement("Gilded", "1") : null;
+
+        /// <summary>
+        /// The Discord ids (comma-separated, in Ids) of every linked account whose Realm Pass is
+        /// Gilded in the season running now, for the bot's Gilded role: it gives the role to these
+        /// members and takes it from the others it gave it to, so a pass that ran out with its
+        /// season, or an account unlinked, loses it. Ends: when this season ends (ISO 8601 UTC).
+        /// </summary>
+        [HttpPost("gilded")]
+        public void GildedMembers([FromForm] string secret, [FromForm] string discordId)
+        {
+            if (!FromBot(secret, ref discordId))
+                return;
+            var season = _core.Pass.At(System.DateTime.UtcNow);
+            Response.CreateXml(new XElement("Gilded",
+                new XElement("Ids", string.Join(",", DiscordLinks.GildedIds(_core.Database, season))),
+                season != null ? new XElement("Ends", season.EndsAt.ToString("yyyy-MM-ddTHH:mm:ssZ")) : null).ToString());
+        }
+
         [HttpPost("link")]
         public void Link([FromForm] string secret, [FromForm] string discordId, [FromForm] string discordName, [FromForm] string code)
         {
@@ -70,7 +92,8 @@ namespace App.Controllers
                     _core.Logger.Info($"Discord {discordId} linked to <{acc.Name}-{acc.AccountId}>{(rewarded ? ", with the first link's reward" : "")}".ForLog());
                     Response.CreateXml(new XElement("Linked",
                         new XElement("Name", acc.Name),
-                        rewarded ? new XElement("Reward", DiscordLinks.RewardItem) : null).ToString());
+                        rewarded ? new XElement("Reward", DiscordLinks.RewardItem) : null,
+                        Gilded(acc)).ToString());
                     return;
                 case DiscordLinkStatus.TooManyTries:
                     Response.CreateError("Too many tries");
@@ -149,7 +172,8 @@ namespace App.Controllers
                 new XElement("Fame", acc.Fame),
                 new XElement("TotalFame", acc.TotalFame),
                 new XElement("Characters", _core.Database.GetAliveCharacters(acc).Count()),
-                guild != null ? new XElement("Guild", guild.Name) : null).ToString());
+                guild != null ? new XElement("Guild", guild.Name) : null,
+                Gilded(acc)).ToString());
         }
 
         /// <summary>

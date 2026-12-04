@@ -95,6 +95,10 @@ ends and gives, besides its track:
   soft glint runs across every few seconds. Rather go without? The **Hide** button on its card in
   the pass's Gilded perks tab (or `/pass title off`) hides it, and **Show** (or `/pass title on`)
   brings it back. Your choice is kept for later seasons.
+- **A Gilded role on Discord**: with your game account linked to Discord (Link Discord on the
+  main menu, then `/link` in the Do Damage Discord), you wear the gold **Gilded** role there,
+  shown apart in the member list. It comes within a few minutes of gilding your pass (at once
+  with `/link` or `/account`) and goes when the season ends, or if you unlink.
 - A gold crown of light when you buy it, which everyone around you sees.
 
 Gold comes from the [Gold Store](../gold.html), and the Gilded track pays some

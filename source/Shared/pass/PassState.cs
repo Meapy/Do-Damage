@@ -42,6 +42,11 @@ namespace Shared.pass
         public bool FreeTaken(int tier) => (FreeClaimed & (1L << tier)) != 0;
         public bool GildedTaken(int tier) => (GildedClaimed & (1L << tier)) != 0;
 
+        // Gilded in the season running now (season: PassData.At). The state moves to a new season
+        // only when its player next plays (PassBook.Refresh), so a pass Gilded last season still
+        // says Gilded until then: it ran out with its season.
+        public bool GildedIn(Season season) => Gilded && season != null && Season == season.Key;
+
         public string ToJson() => JsonConvert.SerializeObject(this);
 
         public static PassState FromJson(string json)

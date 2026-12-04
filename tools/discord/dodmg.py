@@ -467,6 +467,8 @@ def _link_reply(what, answer, error):
                  "Characters alive: %s" % answer.get("Characters", "0")]
         if answer.get("Guild"):
             lines.append("Guild: %s" % answer["Guild"])
+        if answer.get("Gilded"):
+            lines.append("Realm Pass: **Gilded** this season")
         return "\n".join(lines)
     if what == "resetPassword":
         return ("**%s** has a new password. Sign in with:\n"

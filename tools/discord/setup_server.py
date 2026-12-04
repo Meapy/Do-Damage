@@ -1,4 +1,4 @@
-"""Lays out the Do Damage Discord server: categories, channels, the Updates and Verified roles, who may write where,
+"""Lays out the Do Damage Discord server: categories, channels, the Updates, Verified and Gilded roles, who may write where,
 nicknames only the bot sets (members with a linked game account go by their game name), and
 the bot's name and picture in the server, and its welcome, getting-started and FAQ messages (from tools/discord/messages/). It only adds and
 arranges: it never deletes a channel, role or message. Run it again after changing the layout or a
@@ -12,7 +12,7 @@ message; what's already right is left alone.
 An existing channel with the same name (emoji and separators aside, so "📢┃updates" is updates) is
 moved into its category and given the layout's permissions, keeping its messages and any other
 permissions it has. --apply writes the ids the bot needs (DISCORD_GUILD_ID, DISCORD_UPDATES_CHANNEL,
-DISCORD_STATUS_CHANNEL, DISCORD_MARKET_CHANNEL, DISCORD_UPDATES_ROLE, DISCORD_VERIFIED_ROLE, and DISCORD_POSTED_UP_TO: the
+DISCORD_STATUS_CHANNEL, DISCORD_MARKET_CHANNEL, DISCORD_UPDATES_ROLE, DISCORD_VERIFIED_ROLE, DISCORD_GILDED_ROLE, and DISCORD_POSTED_UP_TO: the
 newest release in the changelog, already announced) into the --env file, beside the token.
 """
 import argparse
@@ -54,6 +54,9 @@ ROLES = [
     ("Updates", 0xF1C40F, False, False, 0),
     # members whose Discord is linked to a game account (the bot's /link): given and taken by the bot
     ("Verified", 0x2ECC71, False, False, 0),
+    # members whose linked game account has a Gilded Realm Pass this season: given and taken by
+    # the bot, shown apart in the member list, in the pass's gold
+    ("Gilded", 0xE8B53A, True, False, 0),
 ]
 # the server's own roles that may write in the read-only channels
 STAFF = ["Owner", "Developer"]
@@ -204,8 +207,9 @@ def main():
                {"permissions": str(perms & ~CHANGE_NICKNAME)})
         except RuntimeError as e:
             print("  !! couldn't take Change Nickname from %s (%s): untick it by hand" % (name, e))
-    if "<" not in str(role_ids["Verified"]) and roles.get("verified", {}).get("position", 0) >= top:
-        print("  !! the Verified role is above the bot's own: drag the bot's role above it (Server Settings, Roles)")
+    for name in ("Verified", "Gilded"):
+        if "<" not in str(role_ids[name]) and roles.get(name.lower(), {}).get("position", 0) >= top:
+            print("  !! the %s role is above the bot's own: drag the bot's role above it (Server Settings, Roles)" % name)
 
     # --- categories and channels
     channels = rest("GET", "/guilds/%d/channels" % g)
@@ -280,6 +284,7 @@ def main():
                              "DISCORD_MARKET_CHANNEL": ids["marketplace"],
                              "DISCORD_UPDATES_ROLE": role_ids["Updates"],
                              "DISCORD_VERIFIED_ROLE": role_ids["Verified"],
+                             "DISCORD_GILDED_ROLE": role_ids["Gilded"],
                              "DISCORD_POSTED_UP_TO": dodmg.releases_from_changelog()[0][0]})
         print("wrote the ids into %s" % args.env)
     left = [c["name"] for c in channels if c["id"] not in placed]

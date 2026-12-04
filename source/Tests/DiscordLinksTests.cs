@@ -1,5 +1,8 @@
+using System;
+using System.IO;
 using System.Linq;
 using Shared.database;
+using Shared.pass;
 using Xunit;
 
 namespace Tests
@@ -53,6 +56,27 @@ namespace Tests
             Assert.Null(DiscordLinks.CleanId(new string('1', 30)));
             Assert.Equal("meapy", DiscordLinks.CleanName(" me\napy<> "));
             Assert.Equal(40, DiscordLinks.CleanName(new string('x', 90)).Length);
+        }
+
+        // The Discord Gilded role follows the pass: Gilded in the season running now, and gone once
+        // that season ends, even before the player plays again and the pass moves on.
+        [Fact]
+        public void GildedLastsTheSeasonItWasBoughtIn()
+        {
+            var data = PassData.Load(Path.Combine(AppContext.BaseDirectory, "resources", "data", "pass.json"));
+            var december = data.At(new DateTime(2026, 12, 15, 12, 0, 0, DateTimeKind.Utc));
+            var january = data.At(december.EndsAt.AddMinutes(1));
+            Assert.NotNull(december);
+            Assert.NotEqual(december.Key, january.Key);
+
+            var gilded = new PassState { Season = december.Key, Gilded = true };
+            Assert.True(gilded.GildedIn(december));
+            Assert.False(gilded.GildedIn(january));
+            Assert.False(gilded.GildedIn(null));
+            Assert.False(new PassState { Season = december.Key }.GildedIn(december));
+            // as kept in the account's pass field
+            Assert.True(PassState.FromJson(gilded.ToJson()).GildedIn(december));
+            Assert.False(PassState.FromJson(null).GildedIn(december));
         }
 
         [Fact]

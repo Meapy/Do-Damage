@@ -112,6 +112,31 @@ namespace App
             }
         }
 
+        private Shared.pass.PassData _pass;
+
+        /// <summary>
+        /// The Realm Pass (resources/data/pass.json), read once, for whose pass is Gilded this season
+        /// (DiscordController). Unreadable: no seasons, so nobody is Gilded here.
+        /// </summary>
+        public Shared.pass.PassData Pass
+        {
+            get
+            {
+                if (_pass != null)
+                    return _pass;
+                try
+                {
+                    _pass = Shared.pass.PassData.Load($"{Resources.ResourcePath}/data/pass.json");
+                }
+                catch (Exception e)
+                {
+                    Logger.Error($"Realm Pass: can't read pass.json ({e.Message}); nobody counts as Gilded for Discord");
+                    _pass = new Shared.pass.PassData();
+                }
+                return _pass;
+            }
+        }
+
         public bool IsProduction()
         {
 #if DEBUG
