@@ -171,6 +171,34 @@ namespace Tests
             Assert.Same(RealmLines.OfItem("Dirk of Cronus"), RealmLines.OfCore("Cube Fragment"));
         }
 
+        // a realm's close: a core per event helped with, an Infernal shard every 3, an Ascended every
+        // 10; an event of several kills counts once
+        [Fact]
+        public void TheClosesCacheGrowsWithTheEvents()
+        {
+            Assert.Equal((0, 0, 0), RealmLines.CloseCache(0));
+            Assert.Equal((1, 0, 0), RealmLines.CloseCache(1));
+            Assert.Equal((3, 1, 0), RealmLines.CloseCache(3));
+            Assert.Equal((10, 3, 1), RealmLines.CloseCache(10));
+            Assert.Equal((25, 8, 2), RealmLines.CloseCache(25));
+            foreach (var kind in new[] { "Weapon", "Ability", "Armor", "Accessory" })
+            {
+                ItemOf($"Infernal {kind} Shard");
+                ItemOf($"Ascended {kind} Shard");
+            }
+
+            var kills = new List<string> { "Cube Fragment", "Cube Fragment", "Jade Sliver", "Jade Sliver" }
+                .Concat(Enumerable.Repeat("Pentaract Iris", 7)).Concat(new[] { "Royal Honeycomb" }).ToList();
+            var events = RealmLines.HelpedEvents(kills);
+            // two Cube Gods, one statues event, one Pentaract (7 of 5 towers), one of three bees doesn't count
+            Assert.Equal(2, events.Count(e => e == "Cube Fragment"));
+            Assert.Equal(1, events.Count(e => e == "Jade Sliver"));
+            Assert.Equal(1, events.Count(e => e == "Pentaract Iris"));
+            Assert.DoesNotContain("Royal Honeycomb", events);
+            Assert.Single(RealmLines.HelpedEvents(new[] { "Jade Sliver" }));
+            Assert.Empty(RealmLines.HelpedEvents(new string[0]));
+        }
+
         // a Realmforged item's data: what's not set stays out (an untouched item's data is as before),
         // and what is comes back as it went in
         [Fact]

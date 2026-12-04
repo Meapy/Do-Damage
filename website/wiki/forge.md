@@ -108,9 +108,12 @@ them: not the Lucky Ent God or Lucky Djinn, nor the realm's other quest monsters
 - **The daily bounty:** one line a day gives twice the cores.
 - **An [Empowered event](progression.html#realm-events)** gives twice the cores too (four times
   on its bounty day), and three times the chance of its Realmforged item.
-- **The realm's cache:** be in a realm when it closes, having helped with three or more of its
-  events, and you get 5 Realmstone and 3 cores of the events you helped with, straight into the
-  forge storage (you're on your way to Oryx's Castle).
+- **The realm's cache:** be in a realm when it closes and you get a cache for the events you
+  helped with, straight into the forge storage (you're on your way to Oryx's Castle): a core of
+  each of those events, an **Infernal** forge shard for every 3 events and an **Ascended** one
+  for every 10, each of a random kind (weapon, ability, armor or accessory). An event of several
+  bosses (the statues, the bees, the Pentaract) counts once. Ten events give 10 cores, 3 Infernal
+  shards and an Ascended shard.
 
 The Shards tab shows what you hold, and a click takes one out to trade.
 
