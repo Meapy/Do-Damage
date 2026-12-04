@@ -99,7 +99,7 @@ const CLASSES: &[(&str, u16)] = &[
     ("rogue", 0x0300), ("archer", 0x0307), ("wizard", 0x030e), ("priest", 0x0310), ("warrior", 0x031d),
     ("knight", 0x031e), ("paladin", 0x031f), ("assassin", 0x0320), ("necromancer", 0x0321), ("huntress", 0x0322),
     ("mystic", 0x0323), ("trickster", 0x0324), ("sorcerer", 0x0325), ("ninja", 0x0326),
-    ("vaelith", 0x5719),
+    ("bard", 0x031c), ("vaelith", 0x5719),
 ];
 
 fn parse_class(v: &str) -> Result<u16, String> {

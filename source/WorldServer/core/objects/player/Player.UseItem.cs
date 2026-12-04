@@ -187,7 +187,11 @@ namespace WorldServer.core.objects
                 return;
             }
 
-            if (Mana < item.MpCost)
+            // a Bard's lute while its song plays: a note in time, not a new song (Player.Ballad.cs)
+            if (slot == 1 && entity == this && container == this && PlayNote(clientTime, time, item, pos))
+                return;
+
+            if (Mana < MpCostOf(item, slot))
             {
                 Refuse(null);
                 return;
@@ -216,9 +220,11 @@ namespace WorldServer.core.objects
                 return;
             }
 
-            // a halo's forcefield or a censer's ward not again before its cooldown (4 s) is over, as the client waits it
-            // out; a little slack for the trip (other abilities' cooldowns are still the client's alone)
+            // a halo's forcefield, a censer's ward or a Vaelith's wings (their Invulnerable start) not again before
+            // its cooldown is over, as the client waits it out; a little slack for the trip (other abilities'
+            // cooldowns are still the client's alone)
             if (slot == 1 && entity == this && item.Cooldown >= 1 && item.ActivateEffects.Any(e => e.Effect == ActivateEffects.Forcefield || e.Effect == ActivateEffects.Ward
+                || e.Effect == ActivateEffects.Judgement
                 || e.Effect == ActivateEffects.BuildTower && IsMechanicTurret(e)))
             {
                 var now = Environment.TickCount64;
@@ -435,6 +441,7 @@ namespace WorldServer.core.objects
                     {
                         AbilityBoosts();
                         RelicAbility(pos, ref time);
+                        RealmAbility(item, pos, ref time);
                         BetweenAbility(pos, ref time);
                         CrucibleAbility(pos, ref time);
                     }
@@ -626,7 +633,7 @@ namespace WorldServer.core.objects
             if (useType != END_USE)
             {
                 if (!FreeCast(slot))
-                    Mana -= item.MpCost;
+                    Mana -= MpCostOf(item, slot);
                 Benediction(item, slot);
             }
 
@@ -672,7 +679,8 @@ namespace WorldServer.core.objects
             if (ForgeStorage.Index(item.ObjectId) >= 0)
                 ForgeStorage.Store(this, item.ObjectId);
 
-            foreach (var eff in item.ActivateEffects)
+            // (a Realmforged ability's as its temper and form make them: Player.Realmforged.cs)
+            foreach (var eff in RealmEffects(item, slot))
             {
                 // a held ability's release (the client sends it as the key comes up) only ends what
                 // was held: the Crystal Shield's slowing, say, isn't applied a second time
@@ -811,6 +819,9 @@ namespace WorldServer.core.objects
                         break;
                     case ActivateEffects.Judgement:
                         AEJudgement(time, item, target, eff);
+                        break;
+                    case ActivateEffects.Ballad:
+                        AEBallad(time, item, target, eff);
                         break;
                     case ActivateEffects.DeepMaw:
                         AEDeepMaw(time, item, target, eff);

@@ -85,7 +85,7 @@ namespace WorldServer.core.net.handlers
             }
 
             player.Credits = acc.Credits;
-            player.SendInfo($"Skin bought for {skinDesc.Cost} gold.");
+            player.SendInfo(skinDesc.Cost > 0 ? $"Skin bought for {skinDesc.Cost} gold." : "Skin unlocked.");
             return true;
         }
     }

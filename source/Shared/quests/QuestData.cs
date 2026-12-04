@@ -28,9 +28,14 @@ namespace Shared.quests
         public const string Quest = "quest";            // a quest claimed
         public const string Classes = "classes";        // classes at level 20 (Value)
         public const string MaxedStats = "maxedStats";  // stats maxed on the character (Value)
+        public const string Realmforge = "realmforge";  // a signature UT or Realmforged item forged at the Realmforge (Name)
+        public const string Temper = "temper";          // a Realmforged item tempered a rank (Value: the rank)
+        public const string RealmMaterial = "realmMaterial"; // realm materials put in the forge storage (Amount, Name)
+        public const string EmpoweredKill = "empoweredKill"; // helped defeat an Empowered realm event's boss (Name)
 
         public static readonly string[] All =
-            { Kill, Dungeon, RealmClosed, ArenaWave, Potion, Fame, Level, Forge, WhiteBag, Trade, Login, Quest, Classes, MaxedStats };
+            { Kill, Dungeon, RealmClosed, ArenaWave, Potion, Fame, Level, Forge, WhiteBag, Trade, Login, Quest, Classes, MaxedStats,
+              Realmforge, Temper, RealmMaterial, EmpoweredKill };
     }
 
     // One thing that happened: a type, how much it adds, a value for "max" counters, and what it

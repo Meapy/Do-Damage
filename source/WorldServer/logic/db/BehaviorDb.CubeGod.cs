@@ -33,6 +33,10 @@ namespace WorldServer.logic
                     new Suicide()
                    )
                 ),
+            // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+            new Threshold(0.005,
+                new ItemLoot("Realmforged Dirk of Cronus", 0.0005)
+                ),
             new Threshold(0.03,
                 new ItemLoot("Dirk of Cronus", 0.003)
                 ),

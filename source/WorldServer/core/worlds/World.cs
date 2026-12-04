@@ -172,6 +172,20 @@ namespace WorldServer.core.worlds
 
         public void MarkBeenIn(int accountId) => _beenIn.AddOrUpdate(accountId, 1, (_, n) => (byte)Math.Min(n + 1, 100));
 
+        // accounts that have had their /back into this world (Player.GoBack): once each
+        private readonly ConcurrentDictionary<int, byte> _backUsed = new ConcurrentDictionary<int, byte>();
+
+        public bool BackUsed(int accountId) => _backUsed.ContainsKey(accountId);
+
+        public void UseBack(int accountId) => _backUsed.TryAdd(accountId, 1);
+
+        // an empty instance normally closes once it's a minute old; one a gilded player left with
+        // their /back unused stays open BackHoldMs more (from when they left), so they can come back
+        public const int BackHoldMs = 5 * 60 * 1000;
+        private long _backHoldUntil;
+
+        public void HoldForBack() => _backHoldUntil = Math.Max(_backHoldUntil, Lifetime + BackHoldMs);
+
         // arriving (any way): counts a first time only, so the trip that brought them isn't counted twice
         private void NoteEntered(int accountId) => _beenIn.TryAdd(accountId, 1);
 
@@ -797,6 +811,7 @@ namespace WorldServer.core.worlds
             {
                 Players.Remove(entity.Id);
                 PlayersCollision.Remove(entity);
+                Player.NoteLeft(player, this); // the dungeon /back returns to
 
                 // if in trade, cancel it...
                 if (player != null && player.TradeTarget != null)
@@ -1251,6 +1266,9 @@ namespace WorldServer.core.worlds
                 return false;
 
             if (Deleted)
+                return false;
+
+            if (Lifetime < _backHoldUntil)
                 return false;
 
             if (Lifetime >= 60000)

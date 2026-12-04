@@ -30,7 +30,22 @@ namespace WorldServer.core.resurrection
     /// The Soul Nova waits while a phase attack plays, so the two never land together.
     /// Its loot is its Elder form's, with every player's boost raised by 1 (twice the chances) and its
     /// own drops rolled again (BossResurrection.Initialize).
+    /// A realm event that comes Empowered (RealmManager.Empowered.cs) is made of the same: its heart
+    /// (<see cref="EmpoweredRole.Heart"/>) fights as an Empowered boss, its phases following the
+    /// whole event's health and a signature phase of its own (<see cref="EmpoweredRealmPhases"/>), and
+    /// its other monsters (<see cref="EmpoweredRole.Part"/>) only glow, fight faster and hit harder.
+    /// The realm scales their health (it already does for the players near).
     /// </summary>
+    public enum EmpoweredRole
+    {
+        /// <summary>A boss raised by a Necromantic Relic, or the Arena's.</summary>
+        Boss,
+        /// <summary>A realm event's heart: the monster it's counted by, with the souls and the phases.</summary>
+        Heart,
+        /// <summary>A realm event's other monsters: stronger, without the souls' attacks.</summary>
+        Part,
+    }
+
     public sealed class Empowered
     {
         /// <summary>How much harder its shots hit and how much faster it fights, calm and enraged.</summary>
@@ -46,6 +61,10 @@ namespace WorldServer.core.resurrection
             ["Elder LH Malus 2"] = new Tuning(1.15f, 1.25f, 1.1f, 1.25f),
             // the Void Entity's shots hit 10% softer than the default, calm and enraged
             ["Elder LH Void Entity"] = new Tuning(1.17f, 1.305f, 1.25f, 1.45f),
+            // Skuld fires seven-shot fans, rings of Giga Ghost Xs and paralysing crosses all at
+            // once: at the default his Giga Ghost Xs hit for over 420. A little softer and slower
+            // (his graveyard is built wider too: SkuldArena)
+            ["Elder Ghost of Skuld"] = new Tuning(1.1f, 1.2f, 1.15f, 1.3f),
         };
 
         public static Tuning TuningFor(string boss) =>
@@ -74,14 +93,24 @@ namespace WorldServer.core.resurrection
         private int _stage = 2000;
         private int _opened;
         private Arena _arena;
+        private readonly EmpoweredRole _role;
+        // a realm event's heart: the share of its whole event's health left (its phases and rage follow it)
+        private readonly Func<double> _share;
 
-        public Empowered(BossInfo info)
+        public Empowered(BossInfo info, EmpoweredRole role = EmpoweredRole.Boss, Func<double> share = null)
         {
             _info = info;
+            _role = role;
+            _share = share;
             _tuning = TuningFor(info?.Boss);
             _haste = _tuning.Haste;
-            _phases = EmpoweredPhases.For(info);
+            _phases = role == EmpoweredRole.Part ? new List<SoulPhase>() : EmpoweredPhases.For(info);
+            // a realm event arrives where nobody sees it, ready to fight
+            if (role != EmpoweredRole.Boss)
+                _rising = 0;
         }
+
+        public EmpoweredRole Role => _role;
 
         /// <summary>Its phases' names, in the order they open (for the tests).</summary>
         public IEnumerable<string> PhaseNames => _phases.Select(p => p.Name);
@@ -124,6 +153,30 @@ namespace WorldServer.core.resurrection
             boss.World.ForeachPlayer(p => p.SendInfo(msg));
         }
 
+        /// <summary>A realm event's monster, Empowered as it enters the world (RealmManager.Empowered.cs):
+        /// bigger, glowing, souls about it (the client draws them round anything with its glow).</summary>
+        public void Arrive(Enemy boss)
+        {
+            boss.IsLegendary = boss.IsEpic = boss.IsRare = false;
+            boss.Size = (int)Math.Round(boss.ObjectDesc.Size * (_role == EmpoweredRole.Heart ? HeartSize : PartSize));
+            Apply(boss);
+            BossResurrection.Effect(boss, EffectType.Flashing, BossResurrection.SoulGreen, new Position(0.2f, 12));
+            if (_role != EmpoweredRole.Heart)
+                return;
+            BossResurrection.Notify(boss, "EMPOWERED", 0xFFFF4FD8);
+            BossResurrection.Say(boss, DisplayName(boss), Pick(ArriveLines), true);
+        }
+
+        public const double HeartSize = 1.25, PartSize = 1.12;
+
+        private static readonly string[] ArriveLines =
+        {
+            "The souls of the realm's fallen fill me! COME, THEN!",
+            "I have drunk deep of the dead. Now I drink of YOU!",
+            "Every soul you sent to Oryx now fights for me!",
+            "Feel that? The realm's dead are restless. And they are MINE.",
+        };
+
         private static readonly string[] RiseLines =
         {
             "I... LIVE... AGAIN! And this time, none of you leave!",
@@ -147,7 +200,7 @@ namespace WorldServer.core.resurrection
         // its health, defense and glow, put back whenever its behaviour sets them afresh
         private void Apply(Enemy boss)
         {
-            if (boss.MaxHealth > 0)
+            if (boss.MaxHealth > 0 && _role == EmpoweredRole.Boss)
             {
                 _health ??= new EmpoweredHealth(boss.ObjectDesc.MaxHP > 0 ? boss.ObjectDesc.MaxHP : boss.MaxHealth);
                 var (max, health) = _health.Update(boss.MaxHealth, boss.Health);
@@ -182,15 +235,21 @@ namespace WorldServer.core.resurrection
             if (boss.HasConditionEffect(ConditionEffectIndex.Stunned))
                 return;
 
-            if (!_enraged && boss.Health < boss.MaxHealth * 0.3)
+            if (!_enraged && Share(boss) < 0.3)
             {
                 _enraged = true;
                 _haste = _tuning.EnragedHaste;
                 Apply(boss);
-                BossResurrection.Notify(boss, "ENRAGED", 0xFFFF4FD8);
                 BossResurrection.Effect(boss, EffectType.AreaBlast, 0xFFFF4FD8, new Position(5, 0));
-                BossResurrection.Say(boss, DisplayName(boss), Pick(RageLines), true);
+                if (_role != EmpoweredRole.Part)
+                {
+                    BossResurrection.Notify(boss, "ENRAGED", 0xFFFF4FD8);
+                    BossResurrection.Say(boss, DisplayName(boss), Pick(RageLines), true);
+                }
             }
+            // a realm event's other monsters only fight harder
+            if (_role == EmpoweredRole.Part)
+                return;
 
             // only with someone to fight (cloaked or not: hiding held every phase back)
             if (boss.GetNearestEntity(20, null, false, ignoreInvisible: true) == null)
@@ -225,7 +284,7 @@ namespace WorldServer.core.resurrection
         private void Phases(Enemy boss, int dt, int realDt)
         {
             _arena ??= new Arena(boss, _info, this);
-            var share = boss.MaxHealth > 0 ? boss.Health / (double)boss.MaxHealth : 1;
+            var share = Share(boss);
             foreach (var phase in _phases)
             {
                 if (phase.Open || share >= phase.Below)
@@ -254,6 +313,10 @@ namespace WorldServer.core.resurrection
             BossResurrection.Notify(boss, next.Name, next.Color);
             next.Run(_arena);
         }
+
+        // its health's share left: a realm event's heart, its whole event's
+        private double Share(Enemy boss) =>
+            _share?.Invoke() ?? (boss.MaxHealth > 0 ? boss.Health / (double)boss.MaxHealth : 1);
 
         private void Announce(Enemy boss, SoulPhase phase)
         {
@@ -302,6 +365,18 @@ namespace WorldServer.core.resurrection
                 BossResurrection.Say(boss, "Escaping Souls", "We hunt for our master!", false);
         }
 
+        /// <summary>A realm event's heart gone (killed, or its event over): its souls round it go free.</summary>
+        public static void SoulsFree(Enemy boss)
+        {
+            var world = boss.World;
+            if (world == null)
+                return;
+            foreach (var soul in world.Enemies.Values.Where(e => e.ObjectType == BossResurrection.WailingSoulType && e.DistTo(boss) < 40).ToList())
+                world.LeaveWorld(soul);
+            BossResurrection.Effect(boss, EffectType.AreaBlast, BossResurrection.SoulGreen, new Position(7, 0));
+            BossResurrection.Notify(boss, "The souls are free", BossResurrection.SoulGreen);
+        }
+
         /// <summary>Wailing Souls at these spots (a phase's own, as Malus's ritual), with this share of the boss's health each.</summary>
         public List<Enemy> SummonSoulsAt(Enemy boss, IEnumerable<Position> spots, double healthShare)
         {
@@ -331,6 +406,15 @@ namespace WorldServer.core.resurrection
         public void Died(Enemy boss)
         {
             var world = boss.World;
+            if (_role == EmpoweredRole.Part)
+                return;
+            if (_role == EmpoweredRole.Heart)
+            {
+                SoulsFree(boss);
+                var fell = $"The Empowered {DisplayName(boss)} has fallen! The realm's souls are at peace.";
+                world.ForeachPlayer(p => p.SendInfo(fell));
+                return;
+            }
             foreach (var soul in world.Enemies.Values.Where(e => e.ObjectType == BossResurrection.WailingSoulType).ToList())
                 world.LeaveWorld(soul);
             BossResurrection.Effect(boss, EffectType.AreaBlast, BossResurrection.SoulGreen, new Position(7, 0));

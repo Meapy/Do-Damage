@@ -10,6 +10,7 @@
 
 use super::{inside, Act, Category, Forge, Hit, Tab, ENCHANTER, FRAME_MS};
 use crate::hud::Ui;
+use bsk_world::GameObj;
 use crate::i18n::{tf, tn, tr};
 use crate::theme::{self, color, Kind as ButtonKind};
 use bsk_data::imprint::{self, Kind};
@@ -165,7 +166,7 @@ impl Forge {
         }
     }
 
-    pub(super) fn draw_imprints(&mut self, ui: &mut Ui, body: [f32; 4], s: f32, mouse: (f64, f64), now: i32) {
+    pub(super) fn draw_imprints(&mut self, ui: &mut Ui, me: Option<&GameObj>, body: [f32; 4], s: f32, mouse: (f64, f64), now: i32) {
         let font = |size: f32| (size * s).round().max(9.0);
         // the picked item may have moved or gone
         if let Some(p) = self.imp_pick {
@@ -314,20 +315,29 @@ impl Forge {
         let mut rows = Vec::new();
         let mut used = 0.0;
         let choosing = |imp: &imprint::Imprint| imp.picks() && slot_type.is_some();
+        // what an Apotheosis imprint would do to the stats, with the gear worn now
+        let item = picked.map(|(_, (item, _))| item);
+        let choice = self.choice();
+        let data = ui.data;
+        let change = |imp: &imprint::Imprint| {
+            let value = if imp.picks() { imprint::with_choice(imp.id, choice[0], [choice[1], choice[2]]) } else { imp.id as u32 };
+            me.zip(item).and_then(|(me, item)| crate::hud::apotheosis_change(data, me, item, value))
+        };
         for imp in list.iter().skip(self.imp_scroll) {
             let lines = crate::npc::wrap(ui, imp.description, font(11.5), text_w);
-            let h = (28.0 + 15.0 * lines.len() as f32 + if choosing(imp) { 30.0 } else { 0.0 }) * s;
+            let changes = change(imp);
+            let h = (28.0 + 15.0 * lines.len() as f32 + if choosing(imp) { 30.0 } else { 0.0 } + if changes.is_some() { 18.0 } else { 0.0 }) * s;
             if top + used + h > foot {
                 break;
             }
             used += h + 6.0 * s;
-            rows.push((imp, lines, h));
+            rows.push((imp, lines, h, changes));
         }
         let last = self.imp_scroll + rows.len();
         if self.imp_scroll == 0 && last == list.len() {
             y += ((foot - top - used) / 2.0).max(0.0);
         }
-        for (imp, lines, h) in rows {
+        for (imp, lines, h, changes) in rows {
             let has = imprint::id_of(current[kind as usize]) == imp.id && slot_type.is_some() && !imp.picks();
             let row = [x0, y, inner_w - 10.0 * s, h];
             theme::fill(ui.renderer, row, 6.0 * s, 0x000000, 0.22);
@@ -351,6 +361,23 @@ impl Forge {
                     self.chip(ui, cr, &t, false, mouse, cs);
                     self.hits.push((Hit::ImpChoice(k), cr));
                     cx += cw + 6.0 * s;
+                }
+            }
+            // what it would raise and lower, by how much, with the gear worn now
+            if let Some(change) = changes {
+                let cy = y + 28.0 * s + 15.0 * lines.len() as f32 * s + if choosing(imp) { 30.0 * s } else { 0.0 };
+                let size = font(11.5);
+                let head = tr("With your gear now:");
+                ui.label(head, x0 + 12.0 * s, cy, size, true, color::TEXT_DIM);
+                let mut cx = x0 + 12.0 * s + ui.measure(head, size, true) + 8.0 * s;
+                let shown: Vec<(usize, i32)> = change.into_iter().enumerate().filter(|&(_, n)| n != 0).collect();
+                if shown.is_empty() {
+                    ui.label(tr("no change"), cx, cy, size, false, color::TEXT_MUTED);
+                }
+                for (i, n) in shown {
+                    let t = format!("{} {n:+}", tr(STAT_SHORT[i]));
+                    ui.label(&t, cx, cy, size, true, if n > 0 { color::GOOD } else { color::DANGER });
+                    cx += ui.measure(&t, size, true) + 10.0 * s;
                 }
             }
             // the button and its price under it, both inside the row (with nothing picked, the

@@ -6,6 +6,7 @@ pub mod imprint;
 pub mod ground;
 pub mod model;
 pub mod object;
+pub mod realm;
 pub mod texture;
 pub mod xml;
 

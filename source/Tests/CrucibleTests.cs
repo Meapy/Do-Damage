@@ -280,8 +280,11 @@ namespace Tests
         public void EveryPearlIsATidePearl()
         {
             var (data, db) = Game.Value;
-            var pearls = data.Items.Values.Where(i => i.SlotType == 30).ToList();
+            // the Hermit God's line (RealmLines.cs) is a Tide Pearl of its own, checked below
+            var pearls = data.Items.Values.Where(i => i.SlotType == 30 && RealmLines.OfItem(i.ObjectId) == null).ToList();
             Assert.Equal(10, pearls.Count);
+            foreach (var line in data.Items.Values.Where(i => i.SlotType == 30 && RealmLines.OfItem(i.ObjectId) != null))
+                Assert.Single(line.ActivateEffects, e => e.Effect == ActivateEffects.TidePearl);
             ActivateEffect before = null;
             foreach (var pearl in pearls.Where(i => i.RelicPower == null).OrderBy(i => i.Tier))
             {

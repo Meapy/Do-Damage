@@ -62,14 +62,20 @@
   "R2 Wreck Planks": "0x7812"
  },
  "objects": {
+  "Apollo": "0x79C1",
   "Blight Mother": "0x79AC",
   "Blight Spore Pod": "0x79AD",
+  "Chronos": "0x79BF",
+  "Fenrir": "0x79C3",
+  "Fenrir Pup": "0x79C4",
   "Gilded Coffer": "0x79A7",
   "Gilded Decoy": "0x79A6",
   "Gilded Mimic": "0x79A8",
   "Gilded Thief": "0x79A5",
   "Herald's Dead": "0x79BD",
   "Herald's Sarcophagus": "0x79BC",
+  "Huntress Artemis": "0x79C2",
+  "Loki Illusion": "0x79C5",
   "R2 Abyssal Kraken": "0x7954",
   "R2 Anchor": "0x7912",
   "R2 Ancient Snapper": "0x794E",
@@ -245,12 +251,14 @@
   "R2 Wreck Hull": "0x7911",
   "R2 Wreck Wraith": "0x7952",
   "R2 Wyrm Matriarch": "0x796B",
+  "Raijin": "0x79C0",
   "Realm 2 Key": "0x797A",
   "Realm2": "0x7979",
   "Rime Herald": "0x79BB",
   "Sporeling": "0x79AE",
   "Star Fragment": "0x79AB",
   "Star Satellite": "0x79AA",
-  "Starborn Colossus": "0x79A9"
+  "Starborn Colossus": "0x79A9",
+  "Trickster Loki": "0x79BE"
  }
 }

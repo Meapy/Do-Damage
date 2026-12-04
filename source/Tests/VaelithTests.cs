@@ -7,7 +7,7 @@ using Xunit;
 
 namespace Tests
 {
-    // The Vaelith: the Wings of Judgement, their guard and their lances (Player.Judgement.cs).
+    // The Vaelith: the Wings of Judgement, their guard, their lances and the blows they throw back (Player.Judgement.cs).
     public class VaelithTests
     {
         private static readonly Lazy<XmlData> Data = new Lazy<XmlData>(() =>
@@ -28,7 +28,8 @@ namespace Tests
             Assert.Equal(ActivateEffects.Judgement, Assert.Single(start.ActivateEffects).Effect);
         }
 
-        // the wings, T0 to T8, each a Judgement at least as strong as the one below
+        // the wings, T0 to T8, each a Judgement at least as strong as the one below, on a cooldown
+        // longer than the wings stay folded, and Invulnerable only for the start of it
         [Fact]
         public void EveryTieredWingsIsAJudgement()
         {
@@ -41,12 +42,16 @@ namespace Tests
             {
                 var eff = Assert.Single(w.ActivateEffects);
                 Assert.Equal(ActivateEffects.Judgement, eff.Effect);
-                Assert.True(eff.Radius > 0 && eff.MaximumDistance > 0 && eff.DurationMS >= 1000 && eff.DurationMS <= 2000, w.ObjectId);
+                Assert.True(eff.Radius > 0 && eff.MaximumDistance > 0 && eff.DurationMS >= 1500 && eff.DurationMS <= 3000, w.ObjectId);
+                Assert.True(eff.InvulnMS >= 300 && eff.InvulnMS <= eff.DurationMS / 2, w.ObjectId);
+                Assert.True(w.Cooldown * 1000 >= eff.DurationMS * 2, w.ObjectId);
                 Assert.InRange(eff.Blades, 3, 6);
                 Assert.InRange(eff.GuardPercent, 30, 60);
+                Assert.InRange(eff.ReflectPercent, 100, 200);
                 if (before != null)
                     Assert.True(eff.ImpactDamage > before.ImpactDamage && eff.LanceDamage > before.LanceDamage
                         && eff.GuardPercent > before.GuardPercent && eff.Blades >= before.Blades
+                        && eff.ReflectPercent > before.ReflectPercent && eff.InvulnMS >= before.InvulnMS
                         && eff.Radius >= before.Radius && eff.DurationMS >= before.DurationMS, w.ObjectId);
                 before = eff;
             }
@@ -65,14 +70,33 @@ namespace Tests
             Assert.Equal(80, Player.GuardedDamage(80, 0));
         }
 
-        // each blow taken is one more lance, up to PlumeMax more
+        // the wings keep every blow up to ReturnMax, then the hardest ones
         [Fact]
-        public void BlowsTakenBecomeLances()
+        public void TheWingsKeepTheHardestBlows()
         {
-            Assert.Equal(3, Player.LanceCount(3, 0));
-            Assert.Equal(5, Player.LanceCount(3, 2));
-            Assert.Equal(3 + Player.PlumeMax, Player.LanceCount(3, 40));
-            Assert.Equal(6 + Player.PlumeMax, Player.LanceCount(6, Player.PlumeMax));
+            var caught = new System.Collections.Generic.List<Player.Caught>();
+            for (var i = 1; i <= Player.ReturnMax; i++)
+                Player.CatchBlow(caught, new Player.Caught { SourceId = i, Damage = 10 * i });
+            Assert.Equal(Player.ReturnMax, caught.Count);
+            Player.CatchBlow(caught, new Player.Caught { SourceId = 99, Damage = 5 });
+            Assert.DoesNotContain(caught, c => c.SourceId == 99);
+            Player.CatchBlow(caught, new Player.Caught { SourceId = 77, Damage = 500 });
+            Assert.Equal(Player.ReturnMax, caught.Count);
+            Assert.Contains(caught, c => c.SourceId == 77);
+            Assert.DoesNotContain(caught, c => c.Damage == 10);
+            Player.CatchBlow(caught, new Player.Caught { SourceId = 5, Damage = 0 });
+            Assert.Equal(Player.ReturnMax, caught.Count);
+        }
+
+        // a blow comes back as its share of its own damage, at most ReturnCap lances' worth
+        [Fact]
+        public void BlowsComeBackAsTheirShare()
+        {
+            Assert.Equal(100, Player.ReturnDamage(100, 100, 80));
+            Assert.Equal(180, Player.ReturnDamage(100, 180, 280));
+            Assert.Equal(Player.ReturnCap * 80, Player.ReturnDamage(1000, 150, 80));
+            Assert.Equal(0, Player.ReturnDamage(0, 150, 80));
+            Assert.Equal(0, Player.ReturnDamage(100, 0, 80));
         }
 
         // the stat: lances, tier and percent, each where the client reads it (judgement.rs)
@@ -100,6 +124,8 @@ namespace Tests
             Assert.Equal(0f, even[1] + even[2], 4);
             Assert.Empty(Player.LanceHeadings(0, 0f, true));
             Assert.Equal(Player.LanceMax, Player.LanceHeadings(30, 0f, true).Length);
+            var back = Player.LanceHeadings(3, 0f, true, Player.ReturnFanDegrees);
+            Assert.Equal(-Player.ReturnFanDegrees * MathF.PI / 180, back[0], 4);
         }
 
         // the look's ObjectType: the tier, 16 for each lance, 256 when fanned (judgement.rs reads it so)

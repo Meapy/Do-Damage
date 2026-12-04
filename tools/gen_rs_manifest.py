@@ -88,6 +88,8 @@ RS_ONLY_SETS = [
     ("mechanicShots8x8", "kabam/rotmg/assets/custom/images/MechanicShots8x8.png", 8, 8),
     # the Druid's pearls, tier 0 to 8 (tools/draw_pearls.py)
     ("druidPearls16x16", "kabam/rotmg/assets/custom/images/DruidPearls16x16.png", 16, 16),
+    # the Bard's lutes, tier 0 to 8 (tools/draw_bard.py)
+    ("bardLutes16x16", "kabam/rotmg/assets/custom/images/BardLutes16x16.png", 16, 16),
     # the Monk's fountains, the Flowing Strike's icons by tier (tools/draw_monk.py)
     ("monkFountains16x16", "kabam/rotmg/assets/custom/images/MonkFountains16x16.png", 16, 16),
     # the Monk's fists' chi strikes, a shot by tier (tools/draw_monk.py)
@@ -111,6 +113,10 @@ RS_ONLY_SETS = [
     # (tools/draw_oryx_uts.py)
     ("oryxUts8x8", "kabam/rotmg/assets/custom/images/OryxUts8x8.png", 8, 8),
     ("oryxUts16x16", "kabam/rotmg/assets/custom/images/OryxUts16x16.png", 16, 16),
+    # the realm's signature lines: their materials, UTs, Realmforged items and shots
+    # (tools/build_realm_lines.py, drawn in tools/realm_line_art.py)
+    ("realmLines8x8", "kabam/rotmg/assets/custom/images/RealmLines8x8.png", 8, 8),
+    ("realmLines16x16", "kabam/rotmg/assets/custom/images/RealmLines16x16.png", 16, 16),
     # ability shots recoloured for items of their own (tools/draw_ability_fx.py)
     ("abilityFx8x8", "kabam/rotmg/assets/custom/images/AbilityFx8x8.png", 8, 8),
     # Realm 2's grounds, scenery, walls, key and portal (tools/build_realm2.py)
@@ -156,6 +162,11 @@ RS_ONLY_CHARS = [
      "kabam/rotmg/assets/custom/images/KingSkinsMask8x8.png"),
     ("kingSkins16", "kabam/rotmg/assets/custom/images/KingSkins16x16.png", 16, 16, 112, 48, "right",
      "kabam/rotmg/assets/custom/images/KingSkinsMask16x16.png"),
+    # the Bard's skins sold at the Armoire, with their dye masks (tools/draw_bard.py)
+    ("bardSkins8", "kabam/rotmg/assets/custom/images/BardSkins8x8.png", 8, 8, 56, 24, "right",
+     "kabam/rotmg/assets/custom/images/BardSkinsMask8x8.png"),
+    ("bardSkins16", "kabam/rotmg/assets/custom/images/BardSkins16x16.png", 16, 16, 112, 48, "right",
+     "kabam/rotmg/assets/custom/images/BardSkinsMask16x16.png"),
     # the Sharklord's skins sold at the Armoire, with their dye masks (tools/draw_sharklord.py)
     ("sharklordSkins8", "kabam/rotmg/assets/custom/images/SharklordSkins8x8.png", 8, 8, 56, 24, "right",
      "kabam/rotmg/assets/custom/images/SharklordSkinsMask8x8.png"),
@@ -166,6 +177,11 @@ RS_ONLY_CHARS = [
      "kabam/rotmg/assets/custom/images/VaelithSkinsMask8x8.png"),
     ("vaelithSkins16", "kabam/rotmg/assets/custom/images/VaelithSkins16x16.png", 16, 16, 112, 48, "right",
      "kabam/rotmg/assets/custom/images/VaelithSkinsMask16x16.png"),
+    # the Summoner's skins sold at the Armoire, with their dye masks (tools/draw_summoner_skins.py)
+    ("summonerSkins8", "kabam/rotmg/assets/custom/images/SummonerSkins8x8.png", 8, 8, 56, 24, "right",
+     "kabam/rotmg/assets/custom/images/SummonerSkinsMask8x8.png"),
+    ("summonerSkins16", "kabam/rotmg/assets/custom/images/SummonerSkins16x16.png", 16, 16, 112, 48, "right",
+     "kabam/rotmg/assets/custom/images/SummonerSkinsMask16x16.png"),
     # Oryx's Inferno's Infernal Court and Oryx 4 (tools/build_hash_cellar.py)
     ("hashCellarChars16x16", "kabam/rotmg/assets/custom/images/HashCellarChars16x16.png", 16, 16, 112, 16, "right"),
     ("hashCellarCharsDown16x16", "kabam/rotmg/assets/custom/images/HashCellarCharsDown16x16.png", 16, 16, 112, 16, "down"),
@@ -227,8 +243,10 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/MonkSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/MonkStrikes.xml",
                       "kabam/rotmg/assets/custom/xmls/KingSkins.xml",
+                      "kabam/rotmg/assets/custom/xmls/BardSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/SharklordSkins.xml",
-                      "kabam/rotmg/assets/custom/xmls/VaelithSkins.xml"]
+                      "kabam/rotmg/assets/custom/xmls/VaelithSkins.xml",
+                      "kabam/rotmg/assets/custom/xmls/SummonerSkins.xml"]
 ADD_EMOTE = re.compile(r'addEmote\("((?:[^"\\]|\\.)*)",\s*AssetLibrary\.getImageFromSet\("(\w+)",\s*(\d+)\)(?:,\s*([\d.]+))?')
 
 EMBED_VAR = re.compile(

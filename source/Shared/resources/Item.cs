@@ -35,6 +35,8 @@ namespace Shared.resources
         // Oryx 5's own gear, made by the Divine Forge from his top tier and an Ascended shard
         // (tools/build_ascended_items.py): dropped, it goes in a bag only its owner sees
         public bool Ascended;
+        // a Realmforged item (RealmLines.cs): never traded, its form, temper and Chronicle on its ItemData
+        public bool Realmforged;
         // each hit on an enemy takes Percent of its defense for Seconds, stacking up to Max times;
         // a hit renews all of them (<ArmorShred percent="1" max="10" duration="5"/>)
         public (float Percent, int Max, int DurationMs)? ArmorShred;
@@ -117,7 +119,8 @@ namespace Shared.resources
             Description = e.GetValue<string>("Description");
             Consumable = e.HasElement("Consumable");
             Soulbound = e.HasElement("Soulbound");
-            Untradeable = e.HasElement("Admin") || OpItems.Contains(ObjectId);
+            Realmforged = e.HasElement("Realmforged");
+            Untradeable = e.HasElement("Admin") || OpItems.Contains(ObjectId) || Realmforged;
             Potion = e.HasElement("Potion");
             Usable = e.HasElement("Usable");
             Resurrects = e.HasElement("Resurrects");

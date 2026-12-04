@@ -12,7 +12,8 @@ namespace WorldServer.core.commands
         // /realm2, for everyone: go into the Nexus's Realm 2, the one its portal leads to (never a new
         // one, so there's only ever the one; not those a Realm 2 Key opens). In a Realm 2, admins can
         // list its lands so far, /realm2 next to bring its next event (and land) now (/realm2 next
-        // <land> for that land's: thief, star, blight...), or
+        // <land> for that land's: thief, star, blight...; `empowered` after it brings it Empowered,
+        // RealmManager.Empowered.cs), or
         // /realm2 <land> (its key or a word of its name: midlands, godlands, cube, penta, garden...;
         // last for the newest) to go there.
         internal class Realm2 : Command
@@ -52,7 +53,11 @@ namespace WorldServer.core.commands
                 var areas = realm.Layout.Areas;
                 if (args == "next" || args.StartsWith("next "))
                 {
-                    player.SendInfo(realm.RealmManager.ForceLayoutEvent(args.Length > 4 ? args[5..].Trim() : null));
+                    var land = args.Length > 4 ? args[5..].Trim() : "";
+                    var empowered = land == "empowered" || land.EndsWith(" empowered", System.StringComparison.OrdinalIgnoreCase);
+                    if (empowered)
+                        land = land[..^9].Trim();
+                    player.SendInfo(realm.RealmManager.ForceLayoutEvent(land.Length > 0 ? land : null, empowered));
                     return true;
                 }
                 if (args.Length == 0)

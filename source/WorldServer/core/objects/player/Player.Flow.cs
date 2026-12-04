@@ -67,7 +67,7 @@ namespace WorldServer.core.objects
                 return;
             _chiShot = bulletId;
             _chiLastHit = Now;
-            if (++_chiPunches < ChiPunches)
+            if (++_chiPunches < ChiPunchesNow)
                 return;
             _chiPunches = 0;
             if (Chi < ChiMax)
@@ -188,12 +188,18 @@ namespace WorldServer.core.objects
                     if (chi >= ChiMax && !e.Dead)
                         e.ApplyConditionEffect(ConditionEffectIndex.ArmorBroken, FlowArmorBreakMs);
                 }
+                // (a Realmforged heart's Royal Jelly and Swarm: Player.Realmforged.cs)
+                var chiBack = 0;
                 foreach (var p in w.Players.Values)
                     if (!p.Dead && p.DistTo(end.X, end.Y) <= range)
-                        ActivateHealHp(p, heal, false, this);
+                        ActivateHealHp(p, RealmHeal(p, heal, ref chiBack), false, this);
                 HealTurrets(end.X, end.Y, range, heal);
                 if (chi >= ChiMax)
+                {
                     ApplyConditionEffect(ConditionEffectIndex.Berserk, FlowBerserkMs);
+                    RealmFullFlow();
+                }
+                RealmFlowBurst(end, chiBack);
             });
 
             // the momentum: Chi back for the enemies struck on the way (not less than they've

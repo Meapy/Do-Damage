@@ -113,10 +113,17 @@ namespace Shared.resources
         // the Ice Tomb's Maw (Player.Maw.cs): the Bloodied it bites are frozen solid this long (ms)
         public readonly int Frostbite;
         // the Vaelith's wings (Player.Judgement.cs): the lances the wings open with, the share off
-        // each hit while folded, and what each lance does
+        // each hit while folded, what each lance does, how long nothing hurts them at first (ms)
+        // and the share of each blow caught they throw back
         public readonly int Blades;
         public readonly int GuardPercent;
         public readonly int LanceDamage;
+        public readonly int InvulnMS;
+        public readonly int ReflectPercent;
+        // the Bard's lutes (Player.Ballad.cs): what a note played on the beat does where it's aimed,
+        // and the Attack and Dexterity each step of the Crescendo gives the party
+        public readonly int NoteDamage;
+        public readonly int Harmony;
 
         public ActivateEffect(XElement e)
         {
@@ -221,6 +228,10 @@ namespace Shared.resources
             Blades = e.GetAttribute<int>("blades");
             GuardPercent = e.GetAttribute<int>("guardPercent");
             LanceDamage = e.GetAttribute<int>("lanceDamage");
+            InvulnMS = (int)(e.GetAttribute<float>("invuln") * 1000);
+            ReflectPercent = e.GetAttribute<int>("reflectPercent");
+            NoteDamage = e.GetAttribute<int>("noteDamage");
+            Harmony = e.GetAttribute<int>("harmony");
 
             if (e.Attribute("totalDamage") != null)
                 TotalDamage = Utils.FromString(e.Attribute("totalDamage").Value);
@@ -266,5 +277,39 @@ namespace Shared.resources
             if (e.HasAttribute("targetMouseRange"))
                 TargetMouseRange = float.Parse(e.Attribute("targetMouseRange").Value);
         }
+
+        // A Realmforged ability tempered (RealmLines.AbilityPercent): a copy with what it does, its
+        // damage and its heals or shields, at `percent` of the item's own. Counts (pearls, blades,
+        // turrets), ranges and times stay as they are.
+        public ActivateEffect Scaled(int percent)
+        {
+            if (percent == 100)
+                return this;
+            var copy = (ActivateEffect)MemberwiseClone();
+            foreach (var name in ScaledFields)
+            {
+                var f = typeof(ActivateEffect).GetField(name);
+                f.SetValue(copy, (int)f.GetValue(this) * percent / 100);
+            }
+            // a ward's, a forcefield's or a fountain's, a pearl's and a song's heal or shield
+            if (Effect == ActivateEffects.Ward || Effect == ActivateEffects.Forcefield || Effect == ActivateEffects.FlowStrike
+                || Effect == ActivateEffects.TidePearl || Effect == ActivateEffects.Ballad)
+                typeof(ActivateEffect).GetField(nameof(Amount)).SetValue(copy, Amount * percent / 100);
+            return copy;
+        }
+
+        // a copy with one field set (a Realmforged form's own numbers, Player.Realmforged.cs)
+        public ActivateEffect With(string field, object value)
+        {
+            var copy = (ActivateEffect)MemberwiseClone();
+            typeof(ActivateEffect).GetField(field).SetValue(copy, value);
+            return copy;
+        }
+
+        private static readonly string[] ScaledFields =
+        {
+            nameof(ImpactDamage), nameof(TotalDamage), nameof(PulseDamage), nameof(PulseHeal), nameof(LanceDamage),
+            nameof(NoteDamage),
+        };
     }
 }

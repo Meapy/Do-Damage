@@ -1385,21 +1385,20 @@
 			<Index>0x67</Index>
 		</Texture>
 		<SlotType>28</SlotType>
-		<Description>The Sovereign's own lute, strung with the light of the Apex. Its chord inspires your allies, and the aria rings on: four verses, each a wider ring of light from you, harder than the last, and the last a crescendo that breaks armor and drives allies into a fury.</Description>
+		<Description>The Sovereign's own lute, strung with the light of the Apex. Its song keeps time as a lute's does, and its finale is her aria: four verses, each a wider ring of light from you, harder than the last, and the last a great one that breaks armor and drives allies into a fury.</Description>
 		<ExtraTooltipData>
-			<EffectInfo name="Party Effect" description="Inspired within 8 sqrs for 7 secs" />
-			<EffectInfo name="Verses" description="4, every 0.6 secs, following you: 250 to 6 sqrs, 320 to 7, 400 to 8" />
-			<EffectInfo name="Crescendo" description="700 to 9 sqrs, armor broken for 3 secs; allies within 9 sqrs berserk for 3 secs" />
+			<EffectInfo name="Finale" description="the aria: 4 verses, every 0.6 secs, following you: 250 to 6 sqrs, 320 to 7, 400 to 8" />
+			<EffectInfo name="Last Verse" description="700 to 9 sqrs, armor broken for 3 secs; allies within 9 sqrs berserk for 3 secs" />
 		</ExtraTooltipData>
 		<Sound>spell/major_heal</Sound>
 		<Usable />
-		<Activate duration="7" effect="Inspired" range="8">ConditionEffectAura</Activate>
+		<Activate duration="8.25" range="8" radius="3.5" pulseDamage="200" noteDamage="480" maxDistance="8" harmony="3" impactDamage="0" amount="220" condDuration="3">Ballad</Activate>
 		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="20" amount="5">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="28" amount="5">IncrementStat</ActivateOnEquip>
-		<MpCost>120</MpCost>
-		<Cooldown>6</Cooldown>
+		<MpCost>100</MpCost>
+		<Cooldown>0.5</Cooldown>
 		<RelicPower>FinalAria</RelicPower>
 		<BagType>6</BagType>
 		<FameBonus>6</FameBonus>

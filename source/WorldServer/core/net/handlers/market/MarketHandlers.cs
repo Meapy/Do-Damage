@@ -138,12 +138,13 @@ namespace WorldServer.core.net.handlers.market
     // 3 accepts offer `id` on our listing (at the `amount` we saw), 4 turns it down, 5 posts a buy
     // order for item type `id`, `qty` of them at `amount` each for `hours` in `currency` (0 gold,
     // 1 fame), 6 sells the item in inventory `slot` to order `id` (at the `amount` we saw), 7
-    // cancels our order `id`, 8 asks for item type `id`'s last sales (answered by MARKET_PRICES).
+    // cancels our order `id`, 8 asks for item type `id`'s last sales (answered by MARKET_PRICES),
+    // 9 (2.7.1) asks for auction `id`'s bids (answered by MARKET_BIDS).
     public class MarketDealHandler : IMessageHandler
     {
         public override MessageId MessageId => MessageId.MARKET_DEAL;
 
-        public const byte Offer = 1, Withdraw = 2, Accept = 3, Decline = 4, Order = 5, Fill = 6, CancelOrder = 7, Prices = 8;
+        public const byte Offer = 1, Withdraw = 2, Accept = 3, Decline = 4, Order = 5, Fill = 6, CancelOrder = 7, Prices = 8, Bids = 9;
 
         public override void Handle(Client client, NetworkReader rdr, ref TickTime time)
         {
@@ -162,6 +163,12 @@ namespace WorldServer.core.net.handlers.market
             {
                 if (market.MayView(player))
                     client.SendPacket(new MarketPrices { ItemType = (ushort)id, Sales = market.Sales((ushort)id).ToArray() });
+                return;
+            }
+            if (action == Bids)
+            {
+                if (market.MayView(player))
+                    client.SendPacket(new MarketBids { ListingId = id, Bids = market.Bids(id).ToArray() });
                 return;
             }
             var (ok, message) = action switch

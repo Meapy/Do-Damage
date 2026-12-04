@@ -93,6 +93,7 @@ namespace WorldServer.core.objects
             ThrallRise = 72,    // the Scroll of the Unwilling: an enemy rising as a frozen thrall (ms)
             ThrallShatter = 73, // the Scroll of the Unwilling: a thrall shattering into ice
             // 74-76: the Vaelith's wings folding, opening and their lances, sent by Player.Judgement.cs
+            // 77-80: the Bard's song starting, its beats, its notes and its Finale, sent by Player.Ballad.cs
         }
 
         // the Ghost Bride's halo's forcefield (Forcefield.cs): pale, its petals drifting (relic.rs)
@@ -267,6 +268,7 @@ namespace WorldServer.core.objects
         // anything of ours killed an enemy
         public void RelicKill(Entity victim = null)
         {
+            RealmKill(victim);
             if (Power(1) == "SoulHarvest" && _souls < 5)
             {
                 _souls++;

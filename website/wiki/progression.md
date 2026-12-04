@@ -111,7 +111,24 @@ The Godlands are the realm's highest ground and its richest. The gods that live 
 
 {{gen:godlands}}
 
-They drop the realm's best gear and stat potions, and several drop dungeon portals.
+They drop the realm's best gear and stat potions, and several drop dungeon portals. Each god drops
+one kind of potion, more often the tougher it is: about one in 25 from a small god that comes in a
+group, up to one in seven from Fenrir.
+
+Among them walk five gods out of the old myths, each alone and each a fight of its own:
+
+- **Loki** plays a trick every few seconds: a wheel of knives, green fire under your feet,
+  illusions of himself (they burst into knives when hit), a feint, a spiral of seidr. One trick in
+  six backfires and leaves him stunned and open: that's the time to hit him.
+- **Chronos** sweeps the hands of time round him, two streams turning opposite ways, and on the hour
+  strikes everything near him and throws a ring of scythes: get away when he tolls. Below half
+  health, time runs fast.
+- **Raijin**'s lightning lands where you stand when it's called (the ground is marked first), so
+  keep moving. Now and then he stops to beat his drums in rings of lightning.
+- **Apollo and Artemis** come together, the twins: his sunfire, her arrows and the dark of the
+  moon. Kill one and the other grieves and turns wrathful, so bring them down together.
+- **Fenrir** runs you down, leaps where you're heading and bites, and brings his pups. Below 40%
+  his chain breaks and he howls.
 `/godlands` takes you straight there from anywhere (outside a realm, to the busiest realm first).
 Be at least level 20 and bring friends.
 
@@ -154,6 +171,24 @@ Three of them play differently from the rest:
   Sarcophagi** round it and is Armored until they are broken, each letting out one of its dead,
   and raises them again every 20 seconds or so. Below 30% it calls a whiteout and runs you down
   under falling hail. It always leaves the portal to the **Ice Tomb**.
+
+**Empowered events.** One event in twenty (more in a busy realm, up to one in eight) arrives
+**Empowered**, the realm's restless dead pouring into it. A banner tells the realm, and it shows
+pink in the event list and on the minimap. Its boss glows, stands bigger with souls swirling
+round it, fights faster and hits harder, and fights as an [Empowered boss](necromantic-relic.html#the-empowered-form)
+does: the souls' bolts and rings, Wailing Souls, and the souls' phases as the whole event's health
+falls. Below half its health it unleashes an attack of its own, named over it as it begins (the
+list above names each one): the Cube God's Hypercube (cells that burst round you, the middle
+last), the statues' Twin Judgement (one half of the ground, then the other), the Avatar's
+Lockdown (turning beams and blasts that lock on) and so on. The rest of an event's monsters (the
+Pentaract's towers, the other statue, the guardian bees, the moons) come Empowered too: stronger,
+without the souls. An Empowered event gives **double cores**, **three times the chance** of its
+Realmforged item, and every chance of its loot doubled as an Empowered boss's is. When its boss
+falls the souls go free. An event that was Empowered comes back so after a server update.
+
+Every event also has a **signature line**, a UT and a Realmforged item it drops, and gives
+the players who helped with it **Realmstone** and its own **core** in their own loot bags; used,
+they go into the forge storage, for the [Realmforge](forge.html#the-realmforge) to make them from.
 
 Each drops weapons found nowhere else: the Heart of Gold Prism, Keychain Cutlass and Dueling
 Daggers (the Gilded Thief), the Comet of Calamity, Starlight Recurve and Moonbeam Blade (the
@@ -305,8 +340,10 @@ boss rising and a boss rush's next boss get banners of their own.
     decide. Your pick stays from break to break until you change it (+1 is no combining).
   - A combined fight pays each wave's fame and counts each wave for quests and achievements, the
     same as playing them one by one: it only saves time. Up to five waves combine before wave 30;
-    from wave 28 on (Oryx's stage) a fight brings at most two, and when both have an Oryx, the
-    second stands a few tiles to the side of the middle.
+    from wave 28 on (Oryx's stage) a fight brings at most two, and when more than one has an
+    Oryx, the others stand a few tiles to the sides of the middle. With a Gilded
+    [Realm Pass](realm-pass.html) your own pick can be +5 at any wave, past wave 30 too; the
+    others' picks keep their limit, so in a group it takes most of you gilded to fight five.
 - **The Arena Chests:** two chests stand just south of the middle. Anyone in that Arena can put
   items in or take them out, and they don't vanish like loot bags. They're gone with the Arena,
   though: anything still inside when everyone has left is lost. Soulbound items can't go in.

@@ -114,7 +114,9 @@ that stays the same from server to server (`core/worlds/RealmSnapshots.cs`,
 `RealmManager.Snapshot.cs`):
 
 - **What's kept:** the realm's name, the events defeated toward closing, the events running (by
-  name and place, not their health) and a realm's events still to come. For Realm 2 also its
+  name and place, not their health), a realm's events still to come and who helped with which
+  events (`Helped`, for the close's caches; while two servers hold the realm, each player's longer
+  list wins). For Realm 2 also its
   map's seed (`Realm2Generator` makes the same map from it, `Map` saying which generator), every land drawn (theme, centre, size,
   its painter's seed, its bridge or pool, whether its Lost Sentry still stands), its waystones and
   the order of the events to come.
@@ -650,12 +652,13 @@ python deploy\deploy.py --status           # includes bsk-discord
 - *What a linked member can do* (all answered privately): `/account` (name, fame, living characters, guild), `/resetpassword` (after a confirm button: a new 12-character password and the account's email; the old password stops working, the count of wrong passwords starts again, at most one reset per account in 10 minutes) and `/unlink`. The client's Discord screen unlinks too (`account/discordUnlink`).
 - *The reward:* the first link puts a Potion of Maxy (`DiscordLinks.RewardItem`) in the account's gift chest, once per game account (its `discordReward` field) and once per Discord account (the set `discord.rewarded`), so unlinking and linking again, or one Discord linking account after account, gives no more.
 - *Verified:* a linked member has the **Verified** role and their game name as their nickname in the server (`bot.py` `verify`); `/unlink` takes both away, and so does unlinking in the game, within a minute or so: the account server keeps those Discord ids in the set `discord.unlinked` and the bot asks for them every minute (`discord/unlinked`), saying which it has dealt with. `/account` puts both back for a member who left the server and came back (the bot has no members intent, so it isn't told when someone joins). Nobody renames themselves: `setup_server.py` makes the Verified role, writes `DISCORD_VERIFIED_ROLE` into the bot's settings and takes **Change Nickname** from @everyone and from any other role that gives it (the staff's, managed roles and administrators aside). The bot needs **Manage Roles** and **Manage Nicknames**, with its own role above Verified; the script says so when it lacks them. Discord lets no bot rename the server's owner or anyone ranked above it: they get the role, and are told the nickname couldn't be set. Without `DISCORD_VERIFIED_ROLE` the bot leaves roles and nicknames alone.
+- *Gilded:* a linked member whose account's Realm Pass is Gilded in the season running now has the **Gilded** role (gold, shown apart in the member list; `bot.py` `gilded_loop`). Every 5 minutes, and 5 seconds after the season's end (the answer's `Ends`), the bot asks the account server for those members (`discord/gilded`: `DiscordLinks.GildedIds`, the linked accounts in `discord.accounts` whose `pass` field is Gilded for the season `PassData.At` gives now, `PassState.GildedIn`), gives them the role and takes it from the members it gave it to who aren't on the list: their season ended (the pass's own field changes only when its player next plays, so the season is what decides), or they unlinked. `/link` and `/account` give or take it at once (`<Gilded>` in the answer), and `/unlink` takes it. It keeps the members it gave it to in its state file (`gilded`), takes the role only from those (one given by hand stays), and changes nothing while the account server doesn't answer. Without the members intent it isn't told who rejoins, so every hour it looks at every Gilded member again. The role is `DISCORD_GILDED_ROLE`, or else the server's role named Gilded (`setup_server.py --apply` makes it and writes the id in); with neither, no role. The bot's role must be above it. Try it without Discord: `bot.py --env <file> --try gilded` prints who has it.
 - *The rules:* one Discord account to one game account. Guests can't link (they register first). A member gets 5 wrong codes in 10 minutes.
 - *The secret:* the bot's requests (`discord/link`, `unlink`, `account`, `resetPassword`; `source/App/Controllers/DiscordController.cs`) carry a secret the account server checks (`serverSettings.discordSecret` in its `server.json`, or `BSK_DISCORD_SECRET` in its environment, as in the containers). With none set there's no linking: those requests fail, the character list has no `<Discord>` and the client shows no reminder. Nobody sets it by hand: `deploy.py` makes it from the bot's token in `deploy/discord.local.env` (HMAC-SHA256, `dodmg.link_secret`; or `BSK_LINK_SECRET` there, if the owner wants one of their own) and writes it into the account server's `server.json`, and the bot makes the same from its token. A deploy without the bot's settings keeps the secret the server has (`install.sh`). A new token changes both at the next deploy. The requests go over https (`https://dodmg.com/api/discord/...`, forwarded to the game machine's gateway); the account server's port 8080 answers them too, to anyone with the secret.
 - *In Redis:* `account.<id>` gains `discordId`, `discordName` (the Discord name when linked) and `discordReward` (when the potion was given); the hash `discord.accounts` maps Discord ids to account ids; the set `discord.rewarded` holds the Discord ids that have had the potion; the set `discord.unlinked` those unlinked in the game until the bot has taken their role away; `discord.code.<code>`, `discord.codeFor.<account>`, `discord.tries.<Discord id>` and `discord.reset.<account>` last 10 minutes each. To unlink someone by hand: `hdel account.<id> discordId discordName` and `hdel discord.accounts <Discord id>`.
 - *Trying it without Discord:* start an isolated stack with `BSK_DISCORD_SECRET=<anything>` in the environment, give the bot an env file with `BSK_ACCOUNT=http://127.0.0.1:<account port>` and `BSK_LINK_SECRET=<the same>`, and run a command as a made-up member: `python tools\discord\bot.py --env <file> --as-member 111:alice --try "link ABC234"` (also `account`, `resetpassword`, `unlink`). The client's `--screen discord-code` shows a code (client-rs/AGENTS.md).
 
-**Marketplace listings.** Each new listing (from the inventory or the vault; not a hidden admin's) is announced by the world server that took it (`Marketplace.Announce`): a `Marketplace` line in chat to every player on every world server (`ChatType.Market` over the inter-server chat channel, skipped by anyone who ignores the seller), and an entry in the Redis list `market.feed` (JSON: listing id, item name, price, seller, hours, time; newest first, the last 100). The bot asks the account server every 30 seconds for those after the last it posted (`discord/market`, with the linking secret) and posts them to #marketplace, up to 15 to a message. It keeps the last id it posted in its state file (`market_after`); on its first start it only notes the newest, so nothing old is posted. The channel is `DISCORD_MARKET_CHANNEL`, or else the server's channel named marketplace (`setup_server.py --apply` makes it, read-only, and writes the id in). Each purchase (`Marketplace.AnnounceSale`; not a hidden admin's) is announced the same way: the chat line, and a feed entry with `kind` "sold" and the buyer, its id taken fresh from `market.NextId` so the feed stays in order for the `market_after` cursor. So are an offer taken and a buy order filled ("sold"), an auction won ("won", when the sweeper settles it), a listing put up for auction ("auction", with `buyout` when it has a buy-now price) and a buy order posted ("wanted", with `qty` and the `buyer`); `tools/discord/dodmg.py` (`market_line`) words each kind. Without the linking secret it posts none.
+**Marketplace listings.** Each new listing (from the inventory or the vault; not a hidden admin's) is announced by the world server that took it (`Marketplace.Announce`): a `Marketplace` line in chat to every player on every world server (`ChatType.Market` over the inter-server chat channel, skipped by anyone who ignores the seller), and an entry in the Redis list `market.feed` (JSON: listing id, item name, price, seller, hours, time; newest first, the last 100). The bot asks the account server every 30 seconds for those after the last it posted (`discord/market`, with the linking secret) and posts them to #marketplace, up to 15 to a message. It keeps the last id it posted in its state file (`market_after`); on its first start it only notes the newest, so nothing old is posted. The channel is `DISCORD_MARKET_CHANNEL`, or else the server's channel named marketplace (`setup_server.py --apply` makes it, read-only, and writes the id in). Each purchase (`Marketplace.AnnounceSale`; not a hidden admin's) is announced the same way: the chat line, and a feed entry with `kind` "sold" and the buyer, its id taken fresh from `market.NextId` so the feed stays in order for the `market_after` cursor. So are an offer taken and a buy order filled ("sold"), an auction won ("won", when the sweeper settles it), a bid on an auction ("bid", `Marketplace.AnnounceBid`, with the bidder as `buyer` and a fresh id; offers on fixed-price listings aren't announced), a listing put up for auction ("auction", with `buyout` when it has a buy-now price) and a buy order posted ("wanted", with `qty` and the `buyer`); `tools/discord/dodmg.py` (`market_line`) words each kind. Without the linking secret it posts none.
 
 **Testing:**
 - `python tools\discord\bot.py --dry-run` prints the release post (`--release 2.2.0` for another one from the changelog) and the `/status`, `/online` and `/wiki` answers and two made-up #marketplace posts, without connecting to Discord.
@@ -734,6 +737,159 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The realm's signature lines and the Realmforge** (2026-12-03; `Shared/resources/RealmLines.cs`,
+  `tools/build_realm_lines.py`, `Player.Realmforged.cs`, `commands/doomed/Realmforge.cs`, the Rust
+  client's `forge/realmforge.rs` and `particles/realm.rs`): the realm as the place to grind. Each
+  of 15 events (`RealmLines.All`: its bosses, UT, Realmforged item, core, weapon or ability, two
+  forms) has a core; `Realmforge.Materials` (from `DamageCounter.Death`; only `RealmLines.OfBoss`
+  bosses, not one a behaviour spawned) drops Realmstone and the core as items in the own loot bag
+  (`Loot.DropOwn`) of each player past `Threshold` (0.5%) of the boss's health, damage and
+  assists, and using one stores it (`ForgeStorage.Store`) (`PerKill`: an event of several kills
+  shares them; the day's `Bounty` doubles the cores, Realm 2 gives a realm's; the Lucky gods and
+  other quest monsters give none; no chat line), and `CloseCaches` (from `RealmManager`'s close, `EventHelped`) gives
+  `CacheStone`/`CacheCores` to those who helped with `CacheEvents`. The forge storage
+  (`ForgeStorage.Shards`) appends `RealmLines.Materials` after the 8 shards: never reorder.
+  Items (0x8E00-0x8E4F, `CustomItems.xml` both copies between its BEGIN/END marks, sheets
+  `RealmLines8x8`/`16x16` drawn by `tools/realm_line_art.py`): Realmstone and the cores
+  0x8E00-0x8E0F (`<RealmMaterial/>`, used into the forge storage), 13 new UTs 0x8E10-0x8E1C (the
+  Dirk of Cronus and Kageboshi are the other two lines'), the Realmforged items 0x8E20-0x8E2E
+  (`<Realmforged/>`, untradeable, `<RealmLine>` and two `<RealmForm>` with what they do), and the
+  summons' and turrets' objects and shots 0x8E40-0x8E4E. Each event boss drops its UT at 0.5% and
+  its Realmforged item at 0.05% past 0.5% (the two older lines only the latter; split between a multi-boss event's bosses). The
+  Realmforge (`RealmforgeHandler`, messages 181 `REALMFORGE` and 182 `REALMFORGE_RESULT`; the
+  Divine Forge's Realmforge tab) forges a UT (`UtCores`/`UtStone`/`UtFame`), a Realmforged item
+  from a carried UT in a form (`Forged*`, `ItemData.Form`, `Forger`), re-forms it (`Reform*`) and
+  tempers it to rank V (`TemperCost`, `TemperShard`: an Infernal and an Ascended shard at IV and
+  V; `ItemData.Temper`); prices are final (raised 1.5 times in Realmstone and cores on 2026-12-04; the
+  Rust client's `bsk_data::realm` repeats them), `PriceScale` doesn't touch them. Rank III awakens the
+  form (`AwakenedAt`). A Realmforged weapon's shots take `WeaponDamagePercents` (temper, then the
+  Realm Bond in the realm and Realm 2) through `ImprintShot.Realm`; a tempered ability
+  `AbilityPercent` and `MpCost`; every form's power `Power` with the Bond. The powers hook into
+  each class's ability file (`Player.Flow.cs`, `Player.Forcefield.cs`, `Player.Judgement.cs`,
+  `Player.Ward.cs`, `Player.TidePearls.cs`, `Player.Turrets.cs`, `Player.Ballad.cs`,
+  `Player.Projectiles.cs`, `Player.UseItem*.cs`, `Forcefield.cs`, `Turret.cs`), and their looks
+  are relic looks 81-103 (`RealmLook`; `RealmShoot` shots use projectile 1). The Chronicle
+  (`ItemData.Chronicle`, `RealmChronicle`) counts event bosses, gods and realm closes, with
+  `Milestones` as titles. Quests `w_realmstone`, `w_temper`, `m_signature` (events
+  `realmMaterial`, `temper`, `realmforge`), achievements `empowered` (event `empoweredKill`,
+  fired by `Realmforge.Materials`), `realmstores`, `realmforged`, `tempered` (max rank), Realm Pass XP `realmEvent` 20 a realm event's boss,
+  weekly stats `eventCredits`, `realmforged`, `tempered` (admin dashboard). `RealmLinesTests`
+  checks the data, drops, prices and item data; the Rust client's `bsk_data::realm` repeats the
+  sums for its shots and tooltips. World server, client and account server ship together; an
+  older client can't use the Realmforge and doesn't draw the new items. Redis: the forge storage
+  array grows (old ones read as zeros), item data gains `Form`, `Temper`, `Forger`, `Chronicle`
+  (left out when unset). A tempered ability's summons and turrets hit harder by its
+  `AbilityPercent` too (`Entity.AllyDamagePercent`, set as they're made, through `AllyDamage`
+  in the ally behaviours and the turret's `DamageMult`). Who helped with a realm's events is
+  kept in its snapshot (`Helped`), so a rolling deploy's hand-over keeps the close's caches.
+- **Empowered realm events** (2026-12-03; `core/worlds/RealmManager.Empowered.cs`,
+  `core/resurrection/EmpoweredRealmPhases.cs`, `tools/realm_empowered.py`): a realm event's
+  counted part (its heart, `EventParts`' first) arrives Empowered at
+  `RealmLines.EmpoweredChance` (5%, half a percent more per player past 6, at most 12%), or when
+  asked (`ComeEmpowered`, 15 s: `/realmevent <word> [here] empowered`, `/realm2 next <land>
+  empowered`, a snapshot's `RealmSnapshotEvent.Empowered`). Only the 15 lines' events
+  (`EmpoweredLines`, event to its line), not the Lucky gods. The realm event itself is Empowered,
+  not a generated copy, so ids and behaviours stay: `Empowered` gained `EmpoweredRole`. The heart
+  (`Heart`) takes the souls, the shared phases and a signature phase of its own below half
+  (`EmpoweredRealmPhases.For`, one per heart), all following the share of the whole event's
+  health (`EventShare`, never rising), and its souls go free when it dies or the event ends
+  (`Empowered.SoulsFree`). Its other monsters within 30 tiles (`Part`: towers, the other statue,
+  guardian bees, satellites) only glow, swell, fight faster and hit harder. Neither takes
+  `EmpoweredHealth`: the realm's own scaling stays, its `BaseHealth` raised by
+  `EmpoweredHealth.ScaleFor`. Each heart carries its shots in its own XML all the time (enemy
+  shots name no object, so they can't come from another): projectiles 90-93 (the souls', damage
+  0.9 of its middling shot) and 100-101 (its signature shots), written into the prod XMLs and the
+  client's copies between marks by `tools/realm_empowered.py`, Realm 2's four by
+  `tools/build_realm2.py` through `realm_empowered.shots`. Kills give double cores
+  (`EmpoweredCores`, `Realmforge.Materials` through `EmpoweredKill`: an Empowered monster, or its
+  line's bosses near an event running or over for a minute, such as the Pentaract's tower
+  corpses) and three times the Realmforged chance (`EmpoweredForged`, `Loots`), on top of every
+  Empowered monster's loot boost. Announced in chat and by a banner (`ArenaRoundMessage` kind 4
+  `EmpoweredEvent`, its title and a monster of it; an older client shows it as a wave banner);
+  its event-list entries are kind 3 (`EntryEmpowered`, pink in the Rust client). The client
+  draws souls round any enemy glowing the Empowered colours (`particles::EMPOWERED_GLOWS`). World
+  server and client ship together; nothing in Redis beyond the snapshot's new flag.
+- **The Bard's Ballad** (2026-12-03; `Player.Ballad.cs`, `tools/draw_bard.py`, the Rust client's
+  `particles/ballad.rs`): every lute (`slotType` 28) casts `Ballad` (`duration`, `range`,
+  `radius`, `pulseDamage`, `noteDamage`, `maxDistance`, `harmony`, `impactDamage`, `amount`,
+  `condDuration`): a song with a beat every `BeatMs` (750), each Inspiring the party within
+  `range` and pulsing `pulseDamage` within `radius`. Using the lute again during its song is a
+  note (`PlayNote`, ahead of the MP check in `Player.UseItem.cs`; `NoteMp` 10), judged on the
+  nearest beat from `C2STime(clientTime) - RoundTrip` (`PerfectMs` 90, `GoodMs` 170): in time, a
+  sound wave, a step of the Crescendo (up to `CrescendoMax` 4) and Harmony (`harmony` Att and Dex
+  a step, 2.5 s, noStack); a miss a step down. Inspired's `SpeedMult` is `InspiredSpeed` 125 +
+  `ResonanceStep` 5 a step (`Player.Effects.cs`); the Rust client reads it off stat 142
+  (`combat.rs` `inspired_speed`). In time at the top, the Finale: a blast, heal, Berserk, full
+  reach held `LingerMs` or more; then the song ends. Stat 233 (`Song`), relic looks 77-80. The
+  tiered lutes lost their aura and self boosts (the T7/T8 Dex boost under "Tiered ability
+  balance" is gone) and cost 55-95 MP on a 0.5 s cooldown; the untiered ones gained a T7-like
+  Ballad; Vaelith's Final Aria is a Ballad whose Finale runs its verses (`FinalAria`). The Bard
+  is redrawn (players.png block 32, the sheet from 768 to 792 rows; `drPlayers` 32 in both
+  `Players` XML), the lutes' icons are `BardLutes16x16.png`, and the Armoire sells five skins
+  (0xE280-0xE284, `BardSkins.xml`, sheets `BardSkins8x8`/`16x16` with dye masks, looks in
+  `auras.rs`). `BardTests` checks the lutes, the judging, the Crescendo and the stat. World
+  server and client ship together; an older client can't play notes. Redis: nothing.
+- **The newer Godlands gods** (2026-12-03; `logic/db/BehaviorDb.Godlands.cs`, drawn and written by
+  `tools/build_realm2.py` with the realm events' monsters: `tools/realm2/art.py`, flag `o` for the
+  group Gods, `OWN_SOUNDS`): five gods from the old myths in RealmManager's Mountains table, at
+  5.5% each beside the older gods' 6.5%, each spawning alone. Loki (id `Trickster Loki`, as
+  `Loki` is a player skin) picks a random trick every few seconds, one of them a backfire that
+  stuns him; his `Loki Illusion`s are `ThiefBlink` decoys. Chronos sweeps two turning streams and
+  tolls (a `Starfall` round himself, then a ring). Raijin's lightning is a `Starfall` on players
+  with `lightning: true`. Apollo brings `Huntress Artemis` once (a real spawn: loot and
+  experience) and each turns wrathful when the other is gone (`EntityNotExistsTransition`).
+  Fenrir uses `LeapStrike` and keeps up to three `Fenrir Pup`s (no loot; they vanish when he
+  does). The same day the Godlands' drops were evened out in `BehaviorDb.Mountain.cs`: each god's
+  potion chance follows its health (4% at 1,000, 6% at 2,000, 10-15% for the new gods, 15% for the
+  Headless Horseman's Wisdom), the potions spread across the six stats, and every pet generator
+  inside the god's damage threshold. `LootTemplates.MountainDrop` is unchanged (Realm 2 and the
+  Hive share it). `GodlandsTests` checks the table adds up to 1 and that every god has a
+  behaviour. Client and world server ship together; nothing in Redis.
+- **The Summoner's skins** (2026-12-03; `tools/draw_summoner_skins.py`): the Armoire sells the
+  Summoner two skins, types 0xE270-0xE271 in `SummonerSkins.xml` (both copies): the 8 by 8 Ashen
+  Acolyte at `<Cost>0</Cost>` and the 16 by 16 Pactbinder at 800 (`<Size>65</Size>`), with dye
+  masks; sheets `SummonerSkins8x8.png` / `SummonerSkins16x16.png` and their masks, registered in
+  `tools/gen_rs_manifest.py` ("summonerSkins8", "summonerSkins16"). The Summoner's own sprite is
+  unchanged. Their effects are `<SkinLook>` `ashen` and `pactbinder` in the Rust client's
+  `auras.rs`. A free skin: the Armoire (`npc.rs`) and the class page (`screens.rs`,
+  `Target::FreeSkin`) show "Free" and take it at a click with no question; the account server and
+  `ReskinHandler` already sold a 0-gold skin, and `Database.PurchaseSkin` now skips the gold and
+  the analytics for one ("Skin unlocked." in chat). Client and world server ship together (an
+  older client asks "Buy ... for 0 gold?" first and works); nothing in Redis.
+- **Player cards, the Scrying Glass's zoom and pets** (2026-12-02; Rust client `hud.rs`
+  `draw_player_card`, `pet_of`, `pet_stone`, `draw_pet_slot`; `glass.rs`; world server
+  `StatsManager`, `Player.ExportOther`): a player's card shows their character as they look
+  (`draw_character`, skin and dyes, `fit_char` keeping 16-pixel skins the size of 8-pixel ones)
+  left of the name, and their pet (the object whose `PetOwner` is them) in a fifth slot whose
+  tooltip is its stone's (the item whose `PermaPet` names it; looked up once per pet type). On a
+  card kept open, hovering a stat chip shows its whole value ("55 DEX", the new line
+  "{value} {stat}"). The world server now sends everyone the six stats' whole values (Attack to
+  Wisdom; the boosts stay the player's own) and their changes (`StatsManager`'s stat values were
+  self-only but for health and magic); an older client ignores them, and a new client on an older
+  server shows no value. The Scrying Glass's big view zooms between 7 and 22 tiles tall (15 at
+  first; − and + over the picture's top right, the wheel over the picture; kept across
+  reconnects), shows the watched player's skin by their name and their pet after their gear.
+  World server and client ship together; nothing in Redis.
+- **/pause and /afk tightened** (2026-12-02; `DoomedPause` in `DoomedEconomyCommands.cs`,
+  `Mysterious One Apparition` in `tools/build_black_between.py` and `BehaviorDb.BlackBetween.cs`):
+  both are refused with an enemy within 10 tiles (`DoomedPause.RADIUS`; was 6 for /pause and 8
+  for /afk), except in the Nexus, where nothing hurts (the garden's XP Ducks are enemies and
+  would block the spawn). In the Black Between they are never allowed: the Mysterious One Apparition (the
+  father's look, not an enemy, invulnerable, gone after 3.5 s) appears beside the player, who is
+  paralysed for 2 s, and he says "<name> attempted to take privileges in my realm that he did not
+  have" in the world's chat. A second try while he stands there paralyses again without another
+  apparition. World server and client (the new object in both `BlackBetweenObjects.xml`) ship
+  together; an older client draws nothing where he stands but still shows his line.
+- **Auction bids announced, who's bidding, an auctions filter** (2026-12-02; `Marketplace.AnnounceBid`, `tools/discord/dodmg.py`):
+  each bid on an auction, not a hidden admin's, gets a Marketplace chat line on every world server
+  and a `market.feed` entry (`kind` "bid", the bidder as `buyer`), which the bot posts to
+  #marketplace. Offers on fixed-price listings stay private. World server and Discord bot. The
+  Rust client's Browse tab gains a sale filter (`market.rs` `Sale`: Fixed price or Auctions
+  chips at the search row's right, only where the server has auctions). Who's bidding: the bid
+  script also pushes each auction bid onto `market.bids.<listing>` (`{b, a, t}`, the last 50, 14
+  days after the last bid); `MarketDeal` action 9 asks for them and `MARKET_BIDS` (180) answers.
+  Clicking an auction's row in the Rust client opens a panel with them (bids from before 2.7.1
+  weren't kept: it names the top bidder instead). World server and client ship together.
 - **The Unforgotten Scepter and the Royal Guard** (2026-12-02; `Player.RoyalGuard.cs`,
   `Player.Decree.cs`, `AllyTargets.cs`, `BehaviorDb.DoomedAllies.cs`, `BehaviorDb.Shatters.cs`):
   the Elder Forgotten King's white bag for the King (0x58C4 in both `CustomItems.xml`, 0.4% in his
@@ -752,13 +908,17 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   the Rust client's `particles/judgement.rs`): the Vaelith (0x5719) is no longer `<AdminOnly/>`.
   Slots: sword (1), wings (136, new), leather (6), ring (9); she starts with the Fledgling Wings.
   The wings (0x58BB–0x58C3, T0–T8, in `CustomItems.xml` between the "the Vaelith's wings"
-  comments; slot 136 is in `MobDrops.AbilityT`) cast `Judgement` (`duration`, `guardPercent`,
-  `blades`, `impactDamage`, `radius`, `lanceDamage`, `maxDistance`): the wings fold for
-  `duration`, every hit taking `guardPercent` less (`WingsGuard`, after Frontline, from
-  `Player.Projectiles.cs`, `Player.cs` `Damage` and `Player.Ground.cs`; ground counts no blow),
-  each blow adding a lance (`PlumeMax` 3); then a burst and `blades` + blows lances fanned towards
-  the cast's aim. Recasting while folded opens them at once towards the new aim and refunds the
-  MP. Stat 232 (`Wings`: lances + 16 x tier + 256 x percent) shows the folded wings to everyone,
+  comments; slot 136 is in `MobDrops.AbilityT`) cast `Judgement` (`duration`, `invuln`,
+  `guardPercent`, `reflectPercent`, `blades`, `impactDamage`, `radius`, `lanceDamage`,
+  `maxDistance`) on a 5 s `<Cooldown>` the server holds them to (`Player.UseItem.cs`, as the
+  forcefields): the wings fold for `duration`, Invulnerable for the first `invuln`, then every hit
+  taking `guardPercent` less (`WingsGuard`, after Frontline, from `Player.Projectiles.cs`,
+  `Player.cs` `Damage` and `Player.Ground.cs`). Every blow (a shot or a touch, not the ground,
+  hurt or not) is caught (`WingsCatch`: its damage before defense and who dealt it; `ReturnMax`
+  12, the hardest kept); then a burst, `blades` lances fanned towards the cast's aim, and each
+  blow caught thrown back as a lance at its dealer for `reflectPercent` of its damage (at most
+  `ReturnCap` 4 x `lanceDamage`; 2026-12-03, replacing a lance per blow up to three and the
+  recast that opened them early). Stat 232 (`Wings`: lances + 16 x tier + 256 x percent) shows the folded wings to everyone,
   and the client takes the same share off the damage it shows (`game.rs`); Relic looks 74–76 are
   the folding, the opening and the lances. The Vaelith's sprite is redrawn (players.png block 31,
   the sheet grows from 744 to 768 rows) and the Armoire sells five skins (0xE260–0xE264,
@@ -1393,6 +1553,13 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   east of the Warcaller. Rust client: `pass.rs` (the window, Y, the HUD's Pass button) and
   `auras.rs` (auras and the skins' effects). `/pass`; admins `/passadmin xp|tier|gilded|reset|
   time|look`. The wiki's Realm Pass page comes from the data (`tools/wiki_pass.py`).
+  Two more Gilded perks (2026-12-03): **`/back`** (`Command.Back`, `Player.GoBack`) takes the
+  player into the last instance they left (`Player.NoteLeft` from `World.RemoveFromWorld`,
+  kept in memory by world id), once a world (`World.UseBack`), apart from `/visit`'s and
+  `/summon`'s trips; an empty instance a gilded player left with it unused stays open
+  `World.BackHoldMs` (5 min) instead of closing at a minute old. And in the Arena a gilded
+  player's own combine pick may be +5 at any wave (`ArenaPools.MaxCombineAt(wave, gilded)`,
+  each player's `MaxCombine` in their own `ARENA_VOTES`); the majority rule is unchanged.
 - **Slots and vault chests for gold, the Marketplace in gold, a bigger vault** (2026-11-19):
   character slots and vault chests cost fame doubling every 5 bought with fame (1,000 and 500 to
   start; `Shared/database/UnlockPrices.cs`, counted in the account fields `charSlotsFame` and
@@ -1632,8 +1799,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   the Frozen Barrow (`frost`), has Barrow Mummies (with Ice Mites), Rime Wraiths and Frostfang
   Wolves, adapted from the Ice Tomb's art (`tools/realm2/adapted.py`), and quests the Barrow
   Colossus and Frostfang Packmother (Ice Cave Portal, 0.3); it drops the Ice Tomb's Frozen Wand,
-  Arctic Bow and Tome of Frigid Protection (0.4%). A Realm 2 shows 11 of 15 lands. Admins: `/realmevent <word> [here]` starts one of the realm's events nearby (with `here`, 8 tiles east of you),
-  `/realm2 next <land>` brings that land next.
+  Arctic Bow and Tome of Frigid Protection (0.4%). A Realm 2 shows 11 of 15 lands. Admins: `/realmevent <word> [here] [empowered]` starts one of the realm's events nearby (with `here`, 8 tiles east of you;
+  with `empowered`, Empowered), `/realm2 next <land> [empowered]` brings that land next.
 
 - **The Necromantic items' looks** (2026-11-12; server `Player.RelicPowers.cs` `Fx`/`RelicFx`,
   `ShowEffect.cs` `EffectType.Relic` (41), `Enemy.cs`; client `particles/relic.rs`,
@@ -2948,7 +3115,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **Arena defeats** (`Player.Death`, `World.DefeatToNexus`): in a world with `<DefeatToNexus/>` in its XML (or `DefeatToNexus = true` in its class), a lethal hit (shot, contact, ground, `/kill`) sends the player to the Nexus at full HP and MP with a chat line ("You were defeated in the arena..."), the way the test world and resurrecting items do: the character, its gear and fame stay, and there's no grave, death record, Legends or Recent Deaths entry, fame bonus or announcement. It comes before a Resurrect item, which isn't used up. On for the betterSkillys arena (`/arena`, `Worlds.xml`), the Admin Arena (`Dungeons.xml`, an empty room for admin-run fights) and Doomed Realms' Battle Arena and Free Battle Arena (`DoomedBattleArena`, whose world XML is generated). Leaving this way is the same as leaving the arena any other way: the waves go on for the others, the wave reached still goes on `/leaderboard` once everyone has left, and the arena resets when it empties. The flag belongs to the world, so a portal opened inside an arena leads to an ordinary world. Not on for Battle for the Nexus (a boss dungeon with loot) or the Zombies minigames.
 - **Tiered weapon rebalance** (item XML, both copies): "post tier N" below means the tiers above N. The top weapon tiers give stats, +2 a tier from T11 (T14: +8) and +2 a tier from T12 (T14: +6): Swords Def and Att, Daggers Dex and Att, Bows Dex and Att, Wands Att and Dex, Katanas Def and Att, Staves Def only, Dual Blades Def and Spd, the Monk's fists Att and Spd. Ranges (speed × `LifetimeMS` ÷ 10000, exact): Swords 4 from T13 (100 × 400), Daggers 6 (150 × 400), Bows 7.2 (160 × 450), Katanas 5.25 (150 × 350); every Wand 8 (200 × 400, was 180 × 500 = 9), every Dual Blades 5 (200 × 250) and the fists 5 (125 × 400). Speeds went up where the old one couldn't give the range in whole milliseconds (7.99, 6.01 and the like). Wands and Katanas do 10% more damage on every tier (rounded to whole numbers). Multi-shot bows' `ArcGap` is 10% narrower (8 to 7.2; the Double Bow, which used the default 11.25, gets 10.125). Rage Claw Blades (T9) fire at the normal rate (was 1.5x) for 105-168 damage (was 115-170), between T8 and T10. New in `CustomItems.xml` (both copies), 0x5800-0x5810: T13 Sovereign Blades and T14 Eclipse Blades (+5% damage a tier over Master Blades, Soulbound like the other T13/T14s), and the Monk's fists T0-T14 (Cloth Hand Wraps to Fists of the Eternal Master), whose damage follows the staves' curve from T12 = 140-200 (the T12 Dual Blades), range 5, with the Fists of Broken Bones sprite. The tier drops pick them up by slot and tier (`TierLoot`). Fists of Broken Bones, a boss drop that sat at T1 (so T1 tier drops could give a T14-strength weapon), is untiered. The items in the base weapon slots (Oryx Tooth Sword and the like) are unchanged.
 - **Tiered abilities** (`DoomedRealms.xml` and `CustomItems.xml`, both copies): every class's ability has one item at each tier from T0 to T8, all in the tier drops. The Doomed Realms copies in the betterSkillys classes' ability slots (a second T7 and T8 of every ability, a second T6 Quiver, the Samurai's slashes beside the Wakizashis at T0-T6, Sword Shield at T10, Skull of the Twizted at T9, the test item Class Test at "T53") never dropped, since the tier drops leave Doomed Realms items out of those slots, and are now untiered, as are Oceanic Curse (T9, no source) and Oceanic Nova (T10, still dropped by Oryx the Christmas God). The items stay in the data, as someone may hold one. Power of the Fountains, the Monk's only ability, moves from T1 to T7 (its 350 heal is a T7's). New in `CustomItems.xml`, 0x5811-0x5823: Halo of the Seraphim (T7) and Halo of the Archangel (T8) for the Ascendant, Scroll of the Mad God (T8, Oryx for 120 s) for the Summoner, the Monk's fountains T0-T6 and T8 (heal and range scaled from Power of the Fountains by the Tome's curve, teleport 10-21 tiles, the Tome's MP) and the Sharklord's oceanic spells T0-T6 and T8 (Ripple to Tsunami, damage scaled from Tidal Wave by the Spell's curve). The newer classes' tiered abilities use the betterSkillys abilities' bags by tier (brown T0-T2, pink T3-T4, purple T5-T6, Soulbound T7-T8), in the XML as well as at runtime (`Loots.Initialize`). The Sharklord still starts with Tidal Wave (T7).
-- **Tiered ability balance** (prod item XML, both copies; `ActivateEffect.NoStack`, `Player.AEStatBoostAura`): damage changes are rounded to the nearest 5. Quivers do 10% more, and T5-T8 shoot 3 arrows 7.2° apart (the tiered bows' arc). Tomes T5-T8 also give the caster +2 Att and +2 Dex for 4 s. Helms lose their `<Cooldown>` (it was the buff's duration plus 1 s), so a helm can be used again at once and refreshes Berserk and Speedy (`AddCondition` sets the duration). Shields do 10% less. Seals T7 and T8 also give the caster +2 and +4 Spd for 4.5 s. Poisons do 15% more (impact and poison). Skulls do 15% more and give +2/+4/+6/+8 Att at T5-T8. Mantlecrusher Trap (T8) gives +7 Att (was 5, below T7's 6). Prisms T7 and T8 make the caster Damaging and Armored for 4 and 6 s. Scepters do 20% more at T0-T5 and 35% more at T6-T8 (`decrDamage` scaled too, though `AELightning` doesn't use it). Shurikens shoot their star (`Shoot`) for 40-150 MP (+10 a tier, +20 from T6), with the same damage and sprites: they used `ShurikenAbility`'s hold-and-release (`MultiPhase`, `MpEndCost`), which the Rust client doesn't send, so a tap only left the Ninja Speedy for good and threw nothing. Lutes T7 and T8 also give the caster +5 and +10 Dex while their Def boost lasts. The new self boosts are `noStack`, so using the item again refreshes them. `noStack` was read as a child element, never as the attribute the XML has, so it was always off: a seal used again while its HP boost lasted added half of it again on top (`ActivateBoost`'s stack); now it refreshes the boost, and `AEStatBoostAura` honours `noStack` as `AEStatBoostSelf` already did. Only seals (and BardST1) set it.
+- **Tiered ability balance** (prod item XML, both copies; `ActivateEffect.NoStack`, `Player.AEStatBoostAura`): damage changes are rounded to the nearest 5. Quivers do 10% more, and T5-T8 shoot 3 arrows 7.2° apart (the tiered bows' arc). Tomes T5-T8 also give the caster +2 Att and +2 Dex for 4 s. Helms lose their `<Cooldown>` (it was the buff's duration plus 1 s), so a helm can be used again at once and refreshes Berserk and Speedy (`AddCondition` sets the duration). Shields do 10% less. Seals T7 and T8 also give the caster +2 and +4 Spd for 4.5 s. Poisons do 15% more (impact and poison). Skulls do 15% more and give +2/+4/+6/+8 Att at T5-T8. Mantlecrusher Trap (T8) gives +7 Att (was 5, below T7's 6). Prisms T7 and T8 make the caster Damaging and Armored for 4 and 6 s. Scepters do 20% more at T0-T5 and 35% more at T6-T8 (`decrDamage` scaled too, though `AELightning` doesn't use it). Shurikens shoot their star (`Shoot`) for 40-150 MP (+10 a tier, +20 from T6), with the same damage and sprites: they used `ShurikenAbility`'s hold-and-release (`MultiPhase`, `MpEndCost`), which the Rust client doesn't send, so a tap only left the Ninja Speedy for good and threw nothing. Lutes T7 and T8 also gave the caster +5 and +10 Dex while their Def boost lasted (gone since the Bard's Ballad, 2026-12-03). The new self boosts are `noStack`, so using the item again refreshes them. `noStack` was read as a child element, never as the attribute the XML has, so it was always off: a seal used again while its HP boost lasted added half of it again on top (`ActivateBoost`'s stack); now it refreshes the boost, and `AEStatBoostAura` honours `noStack` as `AEStatBoostSelf` already did. Only seals (and BardST1) set it.
 - **Gear statistics on the wiki** (`website/wiki/gear-statistics.md`, `tools/wiki_balance.py`): every tiered item by kind with the change from the tier below, each class's damage a second with each weapon tier and the same tier of its armor (its highest Att and Dex plus the weapon's and the armor's bonuses, against 50 defense, every shot hitting, from `StatsManager`'s formulas: rolls are `MinDamage` to `MaxDamage - 1`), and each class's effective health with each armor tier, T1-T15 (highest HP and Def plus the armor's, against hits of 100 and 200: health × hit ÷ max(15% of the hit, hit - Def)), and a class totals table at the top tier (T14 weapon, T15 armor: DPS, EHP against 100, each divided by the weapon's range, and each as a percentage below the best class). The wiki's sidebar groups pages (`group:` and `parent:` in a page's front matter, `build_wiki.py`): Getting started has Commands, Getting stronger and The Oryx chain under it; Characters opens on Classes, with Items, Gear, Gear statistics and Pets under it. Sub-pages show while one of their group is showing.
 - **Oryx's Elysium open** (2026-10-24): its entry in `SealedDungeons` is gone, so the incantation works, the Bazaar sells it and Oryx 4's hint and announcement name it again. The last placeholders got their fights (`tools/build_elysium.py` `VOID_ENTITY` and `GUARDIANS` now carry shots; `BehaviorDb.Elysium.cs`): the `Elysian Void Entity` (60,000 health, 25% more per extra player) shoots the Lost Halls' void sprites, aimed darkening bullets and a wavering ring, then a spinning ring of unstable wheels, then aimed silencing shuriken and a slow ring of shockwaves, all three at once below 50%, and drops potions, T14/T15 gear, T6 abilities and rings and the Ascended shards (3%) for everyone who did 3% of its damage; the `Ascended Warden`s (25% more health per extra player) fire two gold missiles at the nearest player and a turning cross of slowing halos once one is within 14 tiles, and drop `ElysianLoot`. Oryx 5 still leaves a Nexus Portal, not a Realm Portal: the chain ends there. Needs a client release (the two objects' projectiles are in `ElysiumObjects.xml`) as well as a world server deploy.
 - **Oryx's Elysium sealed** (until 2026-10-24; `core/worlds/SealedDungeons.cs`, now empty): a dungeon listed there is closed to everyone but admins: entering it through any portal is refused (`UsePortalHandler`), the item that opens its portal is refused before it's spent (`Player.ChangeObjectTarget`) and isn't sold (the Nexus Bazaar's `DoomedKeys`, `/shop keys`), and Oryx 4's locked portal hint and death announcement say so (`BehaviorDb.OryxDoomed`). Oryx's Elysium (Oryx the Mad God 5, the Doomed Cellar before its rebuild) is listed while he is reworked (his dungeon and fight are rebuilt; his guardians and drops are next); remove its entry to open it again. Oryx's Sanctuary still drops the incantation (5%).
@@ -3443,6 +3610,26 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   existing effects, so old clients draw it. Each step calls `Player.UpdateTiles()` (tiles otherwise
   reach a player only when they step onto another square); the Forgotten King's floor does too
   now. Placed objects need their `ObjDesc` and a new `ObjId`. World server only.
+- **The Empowered Ghost of Skuld's graveyard grows, and he hits softer** (2026-12-03;
+  `resurrection/SkuldArena.cs`, called from `EmpoweredGround.Widen`; `Empowered.cs` `Tunings`;
+  `source/Tests/EmpoweredPhaseTests.cs` `EmpoweredSkuldIsSofter`): raised in the Elder Cemetery's
+  last world (`Elder Cemetery Final Battle`), he finds the fence round him (tile objects whose ids
+  start `Gate`, within 32 tiles, all on one rectangle's edge and at least 90% of it) and lays the
+  graveyard out 7 tiles further each way (12-37 to 5-44 on the map; fewer where the map's edge,
+  less 3 tiles, is nearer; none if under 3, so a second raise changes nothing), over about 3.5 s:
+  the old fence is unplaced from its four gateways to the corners (pieces thrown out to the new
+  line, bursts, lightning), the forest's objects inside the new fence go and the ground becomes
+  Elder Cemetery Grass (some Yellow and Flowers), with the stone paths two wide through the middle;
+  a row of `Arena Grave Stones` on Dirt Pile down each side's new ground at 5.5, 9.5 and 13.5 tiles
+  either side of the middle (the old rows' places) and a `Monument 2`/`3` in each corner, each
+  with a soul streamed into it; the new fence rises as the wave reaches it, each side's stretch
+  between the old corners copied from the old side (its gateway and posts), posts at the corners
+  and where the old ones stood, plain `Gate`/`Gate 2` between; and 3 tiles behind it become
+  `Elder Cemetery Grass No Walk` with nothing on them (the forest's tall trees hid the rails).
+  Objects from `TombCourt.Court` and `Steps`, effects targeted at the boss as `ColossusArena`'s.
+  The Empowered Skuld's damage and haste are 1.1 / 1.2 and 1.15 / 1.3 (calm / enraged; the default
+  1.3 / 1.45 and 1.25 / 1.45 put his Giga Ghost X at 422 enraged), which also scales his phases
+  and soul shots. World server only; nothing in Redis.
 
 - **Realm 2 is an island** (2026-11-26; `Realm2Generator` (`Version` 2), `RealmManager.Realm2.cs`'s
   `SweepWater`, `RealmSnapshot.Map`, `RealmManager.Snapshot.RestoreLayout`; test
@@ -3489,7 +3676,8 @@ XML in step.
 - **Classes:** Mechanic, Ascendant, Summoner, Druid, Sharklord, Blademaster, King, Palemaster,
   Father, Adept, Monk, Pirate and Snowman, and the Vaelith (its own XML in
   `EmbeddedData_PlayersCXML.xml`, its wings in `CustomItems.xml`, its ability `Player.Judgement.cs`,
-  its sprites `tools/draw_vaelith.py`). Pirate and Snowman have the ids "Pirate (Doomed)" and
+  its sprites `tools/draw_vaelith.py`). The Bard is an original class, but its Ballad is
+  `Player.Ballad.cs` and its sprite, skins and lutes' icons `tools/draw_bard.py`. Pirate and Snowman have the ids "Pirate (Doomed)" and
   "Snowman (Doomed)" (the plain names are monsters) and show as Pirate and Snowman. Their abilities
   are in `Player.UseItem.Doomed.cs` (PearlAbility, Summon, Forcefield, SamuraiAbility,
   TomeDamage, PartyAOE, MultiDecoy, MonsterToss, MiniPot; the forcefield is `Forcefield.cs`; the
@@ -3530,6 +3718,10 @@ XML in step.
   hand-written `Init` of the same monster. `DoomedExtraLoot.cs` adds drops where theirs are thin;
   `DoomedAliases` (`BehaviorDb.Initialize`) lets an Elder monster share its regular version's
   behaviour.
+- **The realm's lines and the Realmforge:** `Shared/resources/RealmLines.cs` (the lines, prices
+  and tempering), `tools/build_realm_lines.py` (the items, written into `CustomItems.xml`; its art
+  `tools/realm_line_art.py`), `Player.Realmforged.cs` (the forms' powers and looks) and
+  `commands/doomed/Realmforge.cs` (the materials and the Realmforge's actions).
 - **Economy:** `core/commands/doomed/DoomedEconomyData.cs` holds the forge's special recipes, the
   sell prices and the `/shop` lists; `ForgeRecipes.cs` adds the two-of-the-tier-below recipes;
   `DoomedEconomyCommands.cs` and `ForgeHandlers.cs` (messages 95-99 and 102) run the Divine Forge,

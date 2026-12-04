@@ -186,7 +186,58 @@ pub mod look {
     /// The blades flying out from pos1 as lances, pos2.x tiles: `object_type` the tier + 16 for
     /// each + 256 fanned, `duration` the first one's heading in degrees.
     pub const LANCES: u8 = 76;
-    pub const LAST: u8 = 76;
+    /// A Bard's song (`Player.Ballad.cs`; drawn by `ballad.rs`) striking up round them (the
+    /// target), pos2.x across, `duration` ms long; `object_type` the lute's tier.
+    pub const SONG: u8 = 77;
+    /// A beat of it: pos2.x across, `duration` how late it was sent, + 16 x the Crescendo.
+    pub const BEAT: u8 = 78;
+    /// A note from pos1 towards `duration` degrees, pos2.x tiles: + 16 x the grade (0 a miss, 1
+    /// good, 2 perfect) + 64 x the Crescendo after.
+    pub const NOTE: u8 = 79;
+    /// The Finale round the Bard, pos2.x across.
+    pub const FINALE: u8 = 80;
+    /// The realm's signature items' powers (`realm.rs`, the server's `Player.Realmforged.cs`):
+    /// Cubic Split's cubes and Tesseract's fold (the Realmforged Dirk of Cronus).
+    pub const CUBES: u8 = 81;
+    pub const TESSERACT: u8 = 82;
+    /// The Watching Eyes: Five Eyes' bolt and All-Seeing's eye.
+    pub const EYE: u8 = 83;
+    /// The Coat of the Lost Lands' Crystal Guard.
+    pub const GUARD: u8 = 84;
+    /// A Realmforged field (`Forcefield.cs` with a style): Crystal Wall, Shell Ward, Shield Generator.
+    pub const REALM_FIELD: u8 = 85;
+    /// The Vile Spirit Cannon's Haunted Wake and Ghost Crew.
+    pub const HAUNT: u8 = 86;
+    pub const GUNNER: u8 = 87;
+    /// The Wraps of the Sand Riddle: Lion's Pounce and the riddle.
+    pub const SAND: u8 = 88;
+    /// The Pickpocket's Twinblades: Sleight of Hand and Gilded Greed.
+    pub const COIN: u8 = 89;
+    /// The Hermit's Pearl's Tide Pull.
+    pub const TIDE_PULL: u8 = 90;
+    /// The Censer of the Bonefields: Bone Toll and Skullbrand.
+    pub const BONE: u8 = 91;
+    /// Kageboshi: garnet and jade, and the jade echo.
+    pub const JADE: u8 = 92;
+    /// The Dragonscale Wakizashi: Scales and Dragon's Breath.
+    pub const SCALES: u8 = 93;
+    pub const BREATH: u8 = 94;
+    /// The Defense System Turret's Overclock.
+    pub const SENTRY: u8 = 95;
+    /// The Heart of the Hive: the Swarm and Royal Jelly.
+    pub const BEES: u8 = 96;
+    pub const JELLY: u8 = 97;
+    /// The Starfallen Wings: Starfall and the Long Night.
+    pub const STAR: u8 = 98;
+    pub const NIGHT: u8 = 99;
+    /// The Scroll of the Blight Mother: Sporelings and the Blighted Bond.
+    pub const SPORE: u8 = 100;
+    /// The Rimesong Lute: Barrow Chill and Frozen Refrain.
+    pub const FROST: u8 = 101;
+    /// The Realmforge at work, and an event's materials flying to a player.
+    pub const FORGE: u8 = 102;
+    pub const LOOT: u8 = 103;
+    pub const LAST: u8 = 103;
 }
 
 /// Falling, tiles a millisecond each millisecond (12 tiles a second each second).
@@ -843,6 +894,16 @@ impl Particles {
         // and the Vaelith's Descent
         if (look::FOLD..=look::LANCES).contains(&look) {
             self.judgement_look(e, look, world, now);
+            return;
+        }
+        // and the Bard's Ballad
+        if (look::SONG..=look::FINALE).contains(&look) {
+            self.ballad_look(e, look, world, now);
+            return;
+        }
+        // and the realm's signature items
+        if (look::CUBES..=look::LOOT).contains(&look) {
+            self.realm_look(e, look, world, now);
             return;
         }
         // and the Crucible's caches
@@ -2229,6 +2290,14 @@ impl Particles {
             }
             look::FOLD..=look::LANCES => {
                 self.test_judgement(which, world, now);
+                return;
+            }
+            look::SONG..=look::FINALE => {
+                self.test_ballad(which, world, now);
+                return;
+            }
+            look::CUBES..=look::LOOT => {
+                self.test_realm(which, world, now);
                 return;
             }
             _ => return,

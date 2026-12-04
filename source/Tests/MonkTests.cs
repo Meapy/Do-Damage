@@ -80,8 +80,11 @@ namespace Tests
         public void EveryFountainIsAFlowingStrike()
         {
             var data = Data.Value;
-            var fountains = data.Items.Values.Where(i => i.SlotType == 130).OrderBy(i => i.Tier).ToList();
+            // the Hive's line (RealmLines.cs) is a Flowing Strike of its own, checked below
+            var fountains = data.Items.Values.Where(i => i.SlotType == 130 && RealmLines.OfItem(i.ObjectId) == null).OrderBy(i => i.Tier).ToList();
             Assert.Equal(9, fountains.Count);
+            foreach (var line in data.Items.Values.Where(i => i.SlotType == 130 && RealmLines.OfItem(i.ObjectId) != null))
+                Assert.Equal(ActivateEffects.FlowStrike, Assert.Single(line.ActivateEffects).Effect);
             ActivateEffect before = null;
             foreach (var f in fountains)
             {

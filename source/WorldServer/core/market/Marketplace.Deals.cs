@@ -75,6 +75,8 @@ namespace WorldServer.core.market
                     SetCurrency(player, currency, r.Left);
                     Notify(r.Other);
                     NotifyAll(r.Touched.Where(t => t != acc.AccountId));
+                    if (listing.Auction)
+                        AnnounceBid(player, listing, name, amount, currency);
                     StaticLogger.Instance.Info($"Marketplace: <{player.Name} {acc.AccountId}> {(listing.Auction ? "bid" : "offered")} {amount} {Unit(currency)} on {listingId}");
                     return (true, listing.Auction
                         ? $"You bid {Amount(amount, currency)} on {name}. It's held until you're outbid, or it's yours when the auction ends."
@@ -91,6 +93,28 @@ namespace WorldServer.core.market
                 default:
                     return (false, Describe(r.Result));
             }
+        }
+
+        // A bid on an auction, told to everyone like a listing: a Marketplace line in every world
+        // server's chat and a feed entry for #marketplace. Offers on fixed-price listings stay
+        // between bidder and seller; a hidden admin's bids aren't told.
+        private void AnnounceBid(Player player, DbMarketData listing, string itemName, int amount, CurrencyType currency)
+        {
+            if (player.Client.Account.Hidden)
+                return;
+            _server.ChatManager.MarketListed(player.AccountId,
+                $"{player.Name} bid {Amount(amount, currency)} on {itemName} at {listing.SellerName}'s auction.");
+            Store.RecordListed(new MarketFeedEntry
+            {
+                Id = Store.NextId(),
+                Kind = "bid",
+                Item = itemName,
+                Price = amount,
+                Currency = currency == CurrencyType.Gold ? "gold" : null,
+                Seller = listing.SellerName,
+                Buyer = player.Name,
+                Time = Now
+            });
         }
 
         // The seller takes an offer: sold at its amount (expected: what the window showed).
@@ -319,6 +343,13 @@ namespace WorldServer.core.market
         }
 
         // --- prices ---------------------------------------------------------------------------
+
+        // An auction's bids, newest first (who's bidding on it).
+        public List<MarketBid> Bids(int listingId)
+        {
+            try { return Store.Bids(listingId); }
+            catch (RedisException) { return new List<MarketBid>(); }
+        }
 
         // The item's last sales, newest first (the window's price check).
         public List<MarketSale> Sales(ushort itemType)

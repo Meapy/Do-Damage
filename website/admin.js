@@ -228,7 +228,9 @@
       ["Unique players", counts.activePlayers], ["Fame earned", counts.fameEarned],
       ["Fame spent", counts.fameSpent], ["Pets grown", counts.petsGrown],
       ["Pet levels gained", counts.petLevels], ["Pet food XP fed", counts.petFoodXp],
-      ["Fame spent on pet food", counts.petFoodFameSpent]
+      ["Fame spent on pet food", counts.petFoodFameSpent],
+      ["Realm event credits", counts.eventCredits], ["Realmforged items", counts.realmforged],
+      ["Temper ranks", counts.tempered]
     ];
     var target = el("weekly-stats");
     clear(target);

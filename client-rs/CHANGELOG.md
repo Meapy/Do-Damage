@@ -12,6 +12,44 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## 2.7.1 (2026-12-04)
+
+### The realm
+- **The realm is the place to grind now:** every realm event you help with drops Realmstone and that event's own core in your loot bag (twice the cores for the day's bounty event); use them to put them in your forge storage. Being there when a realm closes after helping with three of its events gives a cache of more. Only the events' own bosses drop them, not the Lucky gods or other quest monsters.
+- **13 new UTs from the realm's events,** for the classes that had the fewest: a halo for the Ascendant, a coat and twinblades for the Blademaster, a cannon for the Pirate, wraps and a fountain for the Monk, a pearl for the Druid, a censer for the Father, a wakizashi for the Samurai, a turret for the Mechanic, wings for the Vaelith, a scroll for the Summoner and a lute for the Bard. Each event drops its own, and the Realmforge makes them from its cores.
+- **The Realmforge, a new tab at the Divine Forge in the Nexus:** forge an event's UT into its Realmforged version (the Dirk of Cronus and the Kageboshi too) in one of two forms that change how it plays, each with its own look; switch forms whenever you like. Temper it up to rank V for more damage (or a stronger, cheaper ability), and at rank III its form awakens. In a realm it's stronger still (the Realm Bond). A Realmforged item can't be traded, carries the name of whoever forged it and keeps a Chronicle of the bosses it has helped defeat. The events drop them too, rarely.
+- **Empowered events:** now and then (one in twenty, more often when the realm is busy) a realm event arrives Empowered, the realm's restless dead pouring into it: it glows, swells and swirls with souls, hits harder and faster, fires the souls' bolts and rings, raises Wailing Souls, and below half its health unleashes an attack of its own (the Cube God's Hypercube, the Ghost Ship's Broadside, the statues' Twin Judgement, the Avatar's Lockdown and more, one for every event). A banner and a pink entry in the event list say when one comes; it gives double cores, three times the chance of its Realmforged item and the Empowered bosses' better loot.
+- **New quests and achievements:** Realmstone to gather and a Realmforged item to temper each week, and something to forge at the Realmforge each month; every realm event you help with also gives Realm Pass XP. Four new achievements: Soulbreaker (Empowered event bosses), Realm Hoarder (Realmstone and cores stored), Realmforger (forging at the Realmforge) and Tempered Steel (an item's highest rank).
+
+### The Godlands
+- **Five new gods out of the old myths:** Loki and his tricks (one in six backfires), Chronos and the hands of time, Raijin and his lightning (keep moving), the twins Apollo and Artemis (each grieves when the other falls) and Fenrir and his pups. Each fights alone and drops more than the older gods. The older gods' potions are spread more evenly across the stats and come more often from the tougher gods, the Headless Horseman's above all.
+
+### Realm Pass
+- **Two new Gilded perks:** `/back` takes you back into the last dungeon (or Arena) you left, once for each dungeon and on top of your `/visit` and `/summon` trips; a dungeon you leave stays open 5 minutes for it, so you can come back after a death on your next character. And in the Arena you can pick +5 at any wave, past wave 30 too (in a group, the others' picks keep their limit).
+- **A Gilded role on Discord:** link your game account to Discord (`/link`) and while your pass is Gilded you have the gold **Gilded** role in the Do Damage Discord, shown apart in the member list. It comes within a few minutes of gilding your pass and goes when the season ends.
+
+### Dungeons
+- **The Empowered Ghost of Skuld is fairer and his graveyard grows:** raised, he tears his graveyard open (the fence bursts apart, the dead forest withers back, new rows of graves and monuments claw up out of the ground and the fence rises again seven tiles further out on every side), so there's room to dodge, and his shots hit softer and he fights a little slower than before.
+
+### Game
+- **Updated /pause and /afk mechanics.**
+- **Apotheosis imprints show what they do to your stats:** an item's tooltip and the Enchanter's list now say how much an Apotheosis imprint raises and lowers each stat with the gear you wear, such as +20 Maximum HP, -10 Vitality, -12 Wisdom.
+- **A closer look at other players:** a player's card (right-click them in Nearby players) shows them as they look, skin and all, beside their name, their pet beside their gear (hover it for its details), and hovering one of their stats shows its value, such as "55 DEX". The Scrying Glass shows the pet too, and zooms in and out with its − and + buttons or the mouse wheel over the picture.
+- **Ignoring asks first, and ignored players show red:** Ignore in a player's menu now asks you to click again to confirm. Players you ignore have red names in Nearby players and over their heads, and the Nearby players list now shows names in their proper colours: your party in pink, your guild in green, locked players in gold, and everyone else in their chat name colour.
+
+### Vaelith
+- **The Wings of Judgement throw your enemies' shots back:** folding your wings now makes you untouchable for a moment (half a second at T0 up to nearly a second at T8), then takes far less from every hit as before, for 2 to 2.4 seconds in all. Everything that hits your wings in that time is caught, and when they open every shot flies back as a lance at whoever fired it, for 100% (T0) up to 180% (T8) of its damage, along with your own lances and the burst. The wings now have a 5-second cooldown, and casting again no longer opens them early.
+
+### Bard
+- **The Bard plays a Ballad:** a lute now strikes up a song with a beat every three quarters of a second. On every beat your allies are Inspired (their shots fly a quarter further, as before) and enemies round you take a pulse of damage; a ring closing in on the staff round your feet shows when the next beat falls. Press the ability again on the beat (10 MP) to play a note: a sound wave where you aim and a step of the Crescendo, up to four, each step sending your allies' shots 5% further still and giving them Attack and Dexterity. A note off the beat loses a step. Play in time at the top for the Finale: a great blast, the party healed and Berserk, their shots at full reach a while longer. Every lute sings, untiered ones too, and Vaelith's Final Aria ends its song in her aria.
+- **The Bard redrawn, with five skins at the Armoire:** a plumed cap, a doublet slashed with gold and a lute on the back; the Rose Minstrel, the Harlequin, the Skald and the Phantom Virtuoso at 200 gold and the 16 by 16 Grand Maestro at 800, each with something quiet of its own round it. Dyes work on all of them, and the lutes have new icons.
+
+### Summoner
+- **Two Summoner skins at the Armoire:** the **Ashen Acolyte**, free for everyone (ash-grey robes, ember eyes, ash drifting up off it), and the 16 by 16 **Pactbinder** at 800 gold, horned and hooded in violet and gold with chains locked by a glowing sigil, a summoning circle turning under him and two bound wisps circling him. Dyes work on both.
+
+### Marketplace
+- **Auctions easier to follow:** every bid on an auction now gets a Marketplace line in chat and a post in #marketplace on Discord, saying who bid how much on what. Click an auction on the Browse tab to see who's bidding on it, how much and when, and filter the tab to show only auctions or only fixed prices.
+
 ## 2.7.0 (2026-12-02)
 
 ### Crucible

@@ -65,6 +65,11 @@ Apotheosis imprints go on gear in your inventory only: take a piece out of your 
 raises, and each **Lower** for the two it lowers (each click moves on to the next stat). Imprinting
 it again with other stats costs it again.
 
+Under each Apotheosis imprint, the Enchanter shows how much it would raise and lower each stat with
+the gear you wear now (for a piece you don't wear, as if it took the worn one's place), and the
+piece's tooltip shows the same under **With imprints**: "+20 Maximum HP, -10 Vitality, -12 Wisdom".
+The numbers follow your gear and boosts, so they change as those do.
+
 Imprints show wherever the item does: in your inventory and bags, in the trade window, on other
 players' gear in their card (the players near you, bottom right), and on the character list.
 

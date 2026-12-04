@@ -184,6 +184,8 @@ pub struct Game {
     merchant_talk: std::collections::HashMap<i32, (i32, usize)>,
     /// When the ability (Space) can be used again (`Player.nextAltAttack_`).
     next_ability: i32,
+    /// When our Bard may play the next note of a song (`use_ability`).
+    next_note: i32,
     /// When we were last invisible: a plane walk (a teleport that makes us invisible) waits until we've been seen
     /// for `VISIBLE_BEFORE_INVISIBLE` ms, as the server does (`Player.UseItem.cs`).
     last_invisible: i32,
@@ -503,6 +505,7 @@ impl Game {
             gold_sale: None,
             merchant_talk: Default::default(),
             next_ability: 0,
+            next_note: 0,
             last_invisible: i32::MIN / 2,
             counts: Default::default(),
             chat: Vec::new(),
@@ -751,6 +754,7 @@ impl Game {
                 self.map_key = (self.hello.game_id, info.name.clone(), info.width as i32, info.height as i32);
                 let mut world = World::new(info.width as i32, info.height as i32, &info.display_name, info.seed);
                 world.background = info.background;
+                world.realm_bond = matches!(info.name.as_str(), "Realm of the Mad God" | "Realm 2");
                 log::info!("map {} ({}x{}), background {}", info.name, info.width, info.height, info.background);
                 if let Some((_, squares)) = self.seen_maps.iter().find(|(k, _)| *k == self.map_key) {
                     world.restore_squares(squares);
@@ -1086,6 +1090,7 @@ impl Game {
             ServerMessage::MarketListings(m) => self.market_events.push(crate::market::Event::Listings(m.clone())),
             ServerMessage::MarketResult(r) => self.market_events.push(crate::market::Event::Result(r.clone())),
             ServerMessage::MarketPrices(p) => self.market_events.push(crate::market::Event::Prices(p.clone())),
+            ServerMessage::MarketBids(b) => self.market_events.push(crate::market::Event::Bids(b.clone())),
             ServerMessage::ForgeData(d) => self.forge_events.push(crate::forge::Event::Data(
                 d.recipes.0.clone(),
                 d.prices.0.clone(),
@@ -1119,6 +1124,12 @@ impl Game {
                 message: r.message.clone(),
                 changes: [r.damage as i8 as i32, r.range as i8 as i32, r.rate as i8 as i32, r.stats as i8 as i32],
                 reversed: r.reversed,
+            }),
+            ServerMessage::RealmforgeResult(r) => self.forge_events.push(crate::forge::Event::Realmforge {
+                success: r.success,
+                action: r.action,
+                item: r.item,
+                message: r.message.clone(),
             }),
             ServerMessage::ImprintResult(r) => {
                 self.forge_events.push(crate::forge::Event::Imprint { success: r.success, message: r.message.clone() })
@@ -1271,14 +1282,16 @@ impl Game {
             }
             ServerMessage::Aoe(a) => self.particles.aoe(a.pos.x as f64, a.pos.y as f64, a.radius as f64, a.color),
             ServerMessage::ShowEffect(e) => {
-                // an Ascendant's forcefield (Forcefield.cs): kept for our hits' numbers, however
-                // faint other players' effects are drawn
+                // an Ascendant's forcefield (Forcefield.cs), or a Realmforged power's (look 85, its
+                // percent in `object_type` / 32): kept for our hits' numbers, however faint other
+                // players' effects are drawn
                 let look = e.pos2.y.round() as i32;
-                if e.effect_type == 41 && (look == 30 || look == 32) {
+                if e.effect_type == 41 && (look == 30 || look == 32 || look == 85) {
                     let id = e.target_object_id;
                     self.forcefields.retain(|f| f.0 != id);
                     let until = now + e.duration.clamp(0, 60_000);
-                    self.forcefields.push((id, e.pos1.x as f64, e.pos1.y as f64, e.pos2.x as f64, until, e.object_type as i32));
+                    let percent = if look == 85 { e.object_type as i32 / 32 } else { e.object_type as i32 };
+                    self.forcefields.push((id, e.pos1.x as f64, e.pos1.y as f64, e.pos2.x as f64, until, percent));
                 }
                 // another player's spell or Necromantic power, as faint as their shots (Options,
                 // Visuals): a power names its player (`source_id`), even when it shows on a monster
@@ -1287,6 +1300,23 @@ impl Game {
                     Some(id) => Some(id) != world.me,
                     None => Some(e.target_object_id) != world.me && player(e.target_object_id),
                 };
+                // our own Bard's notes judged, and the Finale (`particles/ballad.rs`): the words
+                // over us
+                if e.effect_type == 41 && Some(e.target_object_id) == world.me {
+                    let (text, color) = match look {
+                        79 => match (e.object_type >> 4) & 3 {
+                            2 => (crate::i18n::tr("Perfect!"), 0xFFE070),
+                            1 => (crate::i18n::tr("Good"), 0x9AE8FF),
+                            _ => (crate::i18n::tr("Miss"), 0xA0A0A8),
+                        },
+                        80 => (crate::i18n::tr("Finale!"), 0xFFC850),
+                        _ => ("", 0),
+                    };
+                    if !text.is_empty() {
+                        self.floaters.retain(|f| !(f.object_id == e.target_object_id && f.life == 700));
+                        self.floaters.push(crate::view::Floater { object_id: e.target_object_id, text: text.to_owned(), color, at: now, life: 700, others: false });
+                    }
+                }
                 if !others {
                     self.particles.show_effect(e, world, now);
                 } else if self.particles.others > 0.0 {
@@ -1725,6 +1755,33 @@ impl Game {
         let paused = [bsk_world::condition::PAUSED, bsk_world::condition::SILENCED].iter().any(|&c| bsk_world::condition::has(me.conditions(), c));
         let id = me.id;
         let Some(xml) = data.objects.get(&(item as u16)).map(|d| &d.xml) else { return };
+        // a tempered Realmforged ability costs a mana point less a rank (`RealmLines.MpCost`)
+        let cost = if xml.has("Realmforged") {
+            bsk_data::realm::mp_cost(xml.int("MpCost", 0), bsk_data::realm::temper(me.stat_str(123).unwrap_or("")))
+        } else {
+            xml.int("MpCost", 0)
+        };
+        // a Bard's lute while its song plays: a note (the server's `Player.Ballad.cs`), for
+        // `NOTE_MP` and with no cooldown but a moment's, so every beat can be played
+        let singing = me.stat_int(bsk_proto::stat::SONG).unwrap_or(0) > 0 && xml.children_named("Activate").any(|a| a.text.trim() == "Ballad");
+        if singing {
+            if paused || now < self.next_note {
+                return;
+            }
+            if mp < crate::particles::ballad::NOTE_MP {
+                self.sounds.push(("no_mana".into(), 1.0, false));
+                return;
+            }
+            self.next_note = now + 120;
+            let msg = UseItem {
+                time: now,
+                slot_object: SlotObject { object_id: id, slot_id: 1, object_type: item },
+                item_use_pos: WorldPos { x: x as f32, y: y as f32 },
+                use_type: 1,
+            };
+            self.send(msg.into());
+            return;
+        }
         if now < self.next_ability {
             return;
         }
@@ -1739,7 +1796,7 @@ impl Game {
             self.sounds.push(("error".into(), 1.0, false));
             return;
         }
-        if xml.int("MpCost", 0) > mp {
+        if cost > mp {
             self.sounds.push(("no_mana".into(), 1.0, false));
             return;
         }
@@ -2038,6 +2095,7 @@ impl Game {
             Act::Fill(id, slot, price) => bsk_proto::MarketDeal { slot, ..deal(6, id, price) }.into(),
             Act::CancelOrder(id) => deal(7, id, 0).into(),
             Act::Prices(item) => deal(8, item as i32, 0).into(),
+            Act::Bids(id) => deal(9, id, 0).into(),
         };
         self.send(msg);
     }
@@ -2057,6 +2115,7 @@ impl Game {
             }
             Act::ImprintVault(chest, slot, imprint) => bsk_proto::ImprintVaultApply { chest, slot, imprint }.into(),
             Act::Corrupt(slot) => bsk_proto::Corrupt { slot }.into(),
+            Act::Realmforge(action, item_type, slot, form) => bsk_proto::Realmforge { action, item_type, slot, form }.into(),
         };
         self.send(msg);
     }

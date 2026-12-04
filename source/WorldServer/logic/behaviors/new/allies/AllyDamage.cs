@@ -41,7 +41,7 @@ namespace WorldServer.logic.behaviors
                 foreach (var entity in host.GetNearestEntities(_radius, 0, false))
                 {
                     if (entity is Enemy en)
-                        en.Damage(player, ref time, _damage, false);
+                        en.Damage(player, ref time, host.AllyDamage(_damage), false);
                 }
                 cool = _coolDown;
             }

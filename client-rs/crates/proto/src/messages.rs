@@ -264,6 +264,8 @@ messages! {
         },
         // An item's last sales, newest first (after MarketDeal 8).
         179 => MarketPrices { item_type: u16, sales: List16<MarketSale> },
+        // An auction's bids, newest first (after MarketDeal 9; 2.7.1 servers).
+        180 => MarketBids { listing: i32, bids: List16<MarketBid> },
         // How a Marketplace action went: what to tell the player, our fame now and (a newer
         // server) our gold.
         125 => MarketResult { ok: bool, message: String, fame: i32, gold: Option<i32> },
@@ -309,6 +311,9 @@ messages! {
         // The answer to Corrupt (the Cosmic Anvil): whether it worked, the inventory slot, what went
         // wrong, how far each value moved (signed bytes: damage, range, rate of fire, stats) and
         // whether a staff's shots are now reversed.
+        // The answer to Realmforge: whether it worked, the action, the item it made or changed, and
+        // what went wrong. The forge storage's new counts come as ForgeShards.
+        182 => RealmforgeResult { success: bool, action: u8, item: u16, message: String },
         161 => CorruptResult { success: bool, slot: u8, message: String, damage: u8, range: u8, rate: u8, stats: u8, reversed: bool },
         // The Scrying Glass in the Nexus (after Spectate 1 or 2): who it shows now. A new serial
         // starts the picture afresh: their object id in it (0: no one), name, the world's name,
@@ -482,7 +487,8 @@ messages! {
         // accept offer `id` (at the `amount` we saw), 4 turn it down, 5 post a buy order for item
         // type `id`, `qty` at `amount` each for `hours` in `currency` (0 gold, 1 fame), 6 sell
         // inventory `slot`'s item to order `id` (at the `amount` we saw), 7 cancel our order
-        // `id`, 8 ask for item type `id`'s last sales (MarketPrices).
+        // `id`, 8 ask for item type `id`'s last sales (MarketPrices), 9 ask for auction `id`'s
+        // bids (MarketBids; a 2.7.0 server answers that it doesn't know it).
         178 => MarketDeal { action: u8, id: i32, amount: i32, slot: u8, qty: i16, hours: i32, currency: u8 },
         // A visit request: 1 lets them in, 0 doesn't; 255 (id unused), once in each world, says
         // we can show VisitRequests. An older server doesn't know it (one unknown message per
@@ -521,6 +527,11 @@ messages! {
         // Corrupt the Enthroned item in this inventory slot with an Unstable Essence, by the Cosmic
         // Anvil. Answered by CorruptResult.
         160 => Corrupt { slot: u8 },
+        // The Realmforge, the Divine Forge's tab for the realm's lines: action (0 forge a UT, 1 forge
+        // a Realmforged item from the UT in `slot`, 2 temper and 3 re-form the one in `slot`), the
+        // item to make, and the form chosen. Answered by RealmforgeResult (an older server doesn't
+        // know it).
+        181 => Realmforge { action: u8, item_type: u16, slot: u8, form: u8 },
         // The Scrying Glass: 0 stop watching, 1 watch it (it's in view), 2 open its big view, 3 the
         // next player, 4 the one before, 5 close the big view, 6 stay on the one shown, 7 let the
         // glass pick again, 8 ask to join the one shown (a /visit request; from 2.6.3). An older

@@ -14,7 +14,7 @@ Outputs (generated, don't edit):
 - the Pentaract Tower's sprite (realm2/art16.py), in its XML in the server's and the client's
   Encounters;
 - Realm2Grounds.xml and Realm2Objects.xml, in source/Shared/resources/xml/custom and the client's
-  custom/xmls;
+  custom/xmls (the realm event bosses with their Empowered shots, tools/realm_empowered.py);
 - the sheets Realm2Env8x8.png (grounds, scenery, walls, the key), Realm2Env16x16.png (the portal),
   Realm2Chars8x8.png and Realm2Chars16x16.png (monsters and quest monsters, seven frames each) in
   the client's custom/images, registered for the Rust client by tools/gen_rs_manifest.py.
@@ -31,6 +31,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from realm2 import adapt, adapted, art, art16, setpieces  # noqa: E402
+import realm_empowered  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 XML_DIR = os.path.join(ROOT, "source", "Shared", "resources", "xml")
@@ -513,7 +514,8 @@ FLICKER = {"R2 Bone Brazier", "R2 Soul Brazier", "R2 Ember Vent", "R2 Stone Lant
 # monsters: name -> (shown as, health, defence, size, flags, projectiles)
 # a projectile: (object id, damage, speed, lifetime ms, {extras})
 # flags: q quest (with its level), f flying, s stationary (doesn't move), g counts as a god, e one of
-# the realm events' own (in both realms: not a Realm 2 land's group)
+# the realm events' own (in both realms: not a Realm 2 land's group), o one of the Godlands' gods (in
+# both realms, the group Gods)
 
 def shot(obj, damage, speed, life, **extra):
     return (obj, damage, speed, life, extra)
@@ -714,6 +716,44 @@ MOBS = {
     "Herald's Sarcophagus": ("Frozen Sarcophagus", 6000, 0, 130, "es", [shot("Tomb Snowflake", 80, 45, 1800)]),
     "Herald's Dead": ("Barrow Dead", 3000, 15, 100, "e", [
         shot("Rime Shard", 90, 70, 1500, effect=("Slowed", 1.5))]),
+    # --- the newer gods of the Godlands, from the old myths (both realms: RealmManager's Mountains,
+    # BehaviorDb.Godlands.cs)
+    # Loki: plays a trick at random, and now and then it backfires
+    "Trickster Loki": ("Loki", 8000, 15, 110, "go", [
+        shot("Gold Blade", 100, 100, 900), shot("Green Star", 85, 60, 2000),
+        shot("Green Magic", 120, 55, 2400, size=130), shot("Green Bolt", 95, 90, 1300)]),
+    "Loki Illusion": ("Loki", 1200, 0, 110, "o", [shot("Gold Blade", 60, 100, 900)]),
+    # Chronos: the hands of time sweep round him, and on the hour he strikes
+    "Chronos": ("Chronos", 9000, 22, 120, "go", [
+        shot("Rewind Blade", 85, 55, 2600), shot("Grey Star", 120, 40, 3200, size=120),
+        shot("Silver Shield", 110, 70, 1800, multi=True)]),
+    # Raijin: his lightning finds whoever stands still
+    "Raijin": ("Raijin", 7000, 10, 120, "gfo", [
+        shot("Water Shot", 75, 90, 1100), shot("Lightning Bolt", 110, 120, 900, effect=("Slowed", 1)),
+        shot("Static Star", 90, 45, 2500, amplitude=0.6, frequency=1.5)]),
+    # the twins, Apollo and Artemis: each grieves when the other falls
+    "Apollo": ("Apollo", 6000, 15, 110, "go", [
+        shot("Sunspark", 85, 90, 1100), shot("Sun Bullet", 110, 60, 1800), shot("Sun Shockwave", 130, 50, 2000, multi=True)]),
+    "Huntress Artemis": ("Artemis", 6000, 15, 110, "go", [
+        shot("Blue Arrow", 110, 120, 1100), shot("Moon Shot", 90, 50, 2600, amplitude=0.8, frequency=1),
+        shot("Static Star", 0, 40, 2600, effect=("Darkness", 2))]),
+    # Fenrir: leaps on his prey, bites, howls, and brings his pups
+    "Fenrir": ("Fenrir", 10000, 20, 130, "go", [
+        shot("Blade", 120, 130, 420, multi=True), shot("White Shard Bolt", 85, 70, 1500),
+        shot("Grey Star", 90, 60, 1600), shot("Sound Wave", 110, 60, 1600, multi=True)]),
+    "Fenrir Pup": ("Wolf Pup", 400, 0, 80, "o", [shot("Blade", 45, 90, 600)]),
+}
+
+# a Godlands god's sounds (where its land's would be)
+OWN_SOUNDS = {
+    "Trickster Loki": ("monster/djinn_hit", "monster/djinn_death"),
+    "Chronos": ("monster/ghost_god_hit", "monster/ghost_god_death"),
+    "Raijin": ("monster/cube_god_hit", "monster/cube_god_death"),
+    "Loki Illusion": ("monster/djinn_hit", "monster/djinn_death"),
+    "Apollo": ("monster/medusa_hit", "monster/medusa_death"),
+    "Huntress Artemis": ("monster/medusa_hit", "monster/medusa_death"),
+    "Fenrir": ("monster/lizard_god_hit", "monster/lizard_god_death"),
+    "Fenrir Pup": ("monster/lizard_god_hit", "monster/lizard_god_death"),
 }
 
 # each monster's land
@@ -944,12 +984,12 @@ def build(preview=None):
         sub(o, "DisplayId", shown)
         sub(o, "Class", "Character")
         sub(o, "Enemy")
-        # an area's monsters heal each other (HealGroup); the events' own are apart
-        sub(o, "Group", "Realm events" if "e" in flags else "Realm 2 " + area)
+        # an area's monsters heal each other (HealGroup); the events' own and the gods are apart
+        sub(o, "Group", "Gods" if "o" in flags else "Realm events" if "e" in flags else "Realm 2 " + area)
         at = sub(o, "AnimatedTexture")
         sub(at, "File", sheet_name)
         sub(at, "Index", index)
-        hit, death = SOUNDS[area]
+        hit, death = OWN_SOUNDS.get(name) or SOUNDS[area]
         sub(o, "HitSound", hit)
         sub(o, "DeathSound", death)
         sub(o, "Size", size)
@@ -981,6 +1021,19 @@ def build(preview=None):
             if "effect" in extra:
                 cond, dur = extra["effect"]
                 sub(p, "ConditionEffect", cond, duration=str(dur))
+        # an event boss's shots for when its event comes Empowered (tools/realm_empowered.py)
+        if name in realm_empowered.REALM2:
+            for pid, obj, speed, damage, psize, life, effects, multi in realm_empowered.shots(name, [s[1] for s in shots]):
+                p = sub(o, "Projectile", id=str(pid))
+                sub(p, "ObjectId", obj)
+                sub(p, "Speed", speed)
+                sub(p, "Damage", damage)
+                sub(p, "Size", psize)
+                sub(p, "LifetimeMS", life)
+                for cond, dur in effects:
+                    sub(p, "ConditionEffect", cond, duration=str(dur))
+                if multi:
+                    sub(p, "MultiHit")
         objects.append(o)
     missing = set(pictures) - set(MOBS)
     if missing:

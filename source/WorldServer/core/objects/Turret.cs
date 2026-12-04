@@ -332,7 +332,7 @@ namespace WorldServer.core.objects
         // its hits: harder for Damaging and attack boosts, as a player's
         private float DamageMult()
         {
-            var mult = 1 + Math.Max(0, Boosted(StatDataType.Attack)) / 100f;
+            var mult = (1 + Math.Max(0, Boosted(StatDataType.Attack)) / 100f) * AllyDamagePercent / 100f;
             if (HasConditionEffect(ConditionEffectIndex.Damaging))
                 mult *= DAMAGING;
             if (HasConditionEffect(ConditionEffectIndex.Weak))
@@ -569,6 +569,9 @@ namespace WorldServer.core.objects
         }
 
         // its blast: `blastDamage` to the enemies within `blastRadius`, its look to everyone in view
+        // a Realmforged blueprint's awakened Overclock: it bursts a second time where it stood
+        public bool EchoBlast;
+
         public void Detonate(ref TickTime time)
         {
             if (Gone)
@@ -577,6 +580,8 @@ namespace WorldServer.core.objects
             if (World == null)
                 return;
             World.BroadcastIfVisible(Look(LOOK_BLAST, blastRadius), this);
+            if (EchoBlast && owner.World == World)
+                owner.RealmEchoBlast(new Position(X, Y), blastRadius, blastDamage);
             if (blastDamage > 0 && owner.World == World)
             {
                 var now = time;

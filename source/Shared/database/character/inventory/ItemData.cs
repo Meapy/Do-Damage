@@ -55,6 +55,28 @@ namespace Shared.database.character.inventory
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public int? Doses { get; set; }
 
+        // a Realmforged item (Shared/resources/RealmLines.cs): the form chosen at the Realmforge (0 or
+        // 1, left out for the first), its temper rank (1-5, left out for none), who forged it, and its
+        // Chronicle: the event bosses, gods and realm closes it has helped with
+        // (RealmLines.ChronicleEvents...)
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public int? Form { get; set; }
+
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public int? Temper { get; set; }
+
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public string Forger { get; set; }
+
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public int[] Chronicle { get; set; }
+
+        [JsonIgnore]
+        public int FormIndex => Form is int f && f == 1 ? 1 : 0;
+        [JsonIgnore]
+        public int TemperRank => Temper is int t ? Math.Clamp(t, 0, RealmLines.MaxTemper) : 0;
+        public int ChronicleOf(int index) => Chronicle != null && index < Chronicle.Length ? Chronicle[index] : 0;
+
         // The doses an item of many doses with no next one has left before it's used (0 for any other
         // item, which goes or becomes its next as before): its count, or all of them while it's full.
         public static int DosesLeft(Item item, ItemData data)

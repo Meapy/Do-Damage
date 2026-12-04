@@ -229,6 +229,9 @@ pub struct World {
     await_height: u8,
     /// The world's `Background` (MapInfo): what is drawn where there is no ground (`SKY_SUNSET`).
     pub background: u8,
+    /// A realm (the realm or Realm 2): the Realm Bond holds, and a Realmforged weapon does more
+    /// (`bsk_data::realm`, the server's `Player.InRealm`).
+    pub realm_bond: bool,
     pub objects: rustc_hash::FxHashMap<i32, GameObj>,
     /// Our player's object id.
     pub me: Option<i32>,
@@ -292,6 +295,7 @@ impl World {
             lost_height: None,
             await_height: 0,
             background: 0,
+            realm_bond: false,
             objects: Default::default(),
             me: None,
             watched: None,

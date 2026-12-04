@@ -68,7 +68,7 @@ namespace WorldServer.logic.behaviors
                     var player = host.World.Players.GetValueOrDefault(host.AllyOwnerId);
                     if (player == null)
                         return;
-                    (targets[i] as Enemy).Damage(player, ref time, (int)damage, false);
+                    (targets[i] as Enemy).Damage(player, ref time, host.AllyDamage((int)damage), false);
 
                     host.World.BroadcastIfVisible(new ShowEffect()
                     {

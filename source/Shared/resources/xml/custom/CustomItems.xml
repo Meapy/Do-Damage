@@ -2755,12 +2755,13 @@
 		</Texture>
 		<SlotType>136</SlotType>
 		<Tier>0</Tier>
-		<Description>Downy, grey and still too small. They lift you all the same. Wings of Judgement: fold your wings round you and stand your ground, taking far less from every hit. Each blow they take becomes one more lance. When they fly open they strike everything round you and loose their lances where you aimed; cast again to open them at once, towards your new aim.</Description>
+		<Description>Downy, grey and still too small. They lift you all the same. Wings of Judgement: fold your wings round you and stand your ground: for a moment nothing hurts you, then every hit takes far less. Your wings catch every shot that strikes them, and when they fly open they strike everything round you, loose their lances where you aimed and throw every shot they caught back at whoever fired it.</Description>
 		<Sound>spell/magic_nova</Sound>
-		<Activate duration="1.2" guardPercent="35" blades="3" impactDamage="120" radius="2.5" lanceDamage="80" maxDistance="6">Judgement</Activate>
+		<Activate duration="2" invuln="0.5" guardPercent="35" reflectPercent="100" blades="3" impactDamage="120" radius="2.5" lanceDamage="80" maxDistance="6">Judgement</Activate>
 		<Usable/>
 		<BagType>1</BagType>
 		<MpCost>50</MpCost>
+		<Cooldown>5</Cooldown>
 		<feedPower>5</feedPower>
 		<DropTradable/>
 	</Object>
@@ -2773,12 +2774,13 @@
 		</Texture>
 		<SlotType>136</SlotType>
 		<Tier>1</Tier>
-		<Description>White as the first light on the Apex. They carry no anger, only weight. Wings of Judgement: fold your wings round you and stand your ground, taking far less from every hit. Each blow they take becomes one more lance. When they fly open they strike everything round you and loose their lances where you aimed; cast again to open them at once, towards your new aim.</Description>
+		<Description>White as the first light on the Apex. They carry no anger, only weight. Wings of Judgement: fold your wings round you and stand your ground: for a moment nothing hurts you, then every hit takes far less. Your wings catch every shot that strikes them, and when they fly open they strike everything round you, loose their lances where you aimed and throw every shot they caught back at whoever fired it.</Description>
 		<Sound>spell/magic_nova</Sound>
-		<Activate duration="1.2" guardPercent="38" blades="3" impactDamage="150" radius="2.5" lanceDamage="95" maxDistance="6">Judgement</Activate>
+		<Activate duration="2" invuln="0.5" guardPercent="38" reflectPercent="110" blades="3" impactDamage="150" radius="2.5" lanceDamage="95" maxDistance="6">Judgement</Activate>
 		<Usable/>
 		<BagType>1</BagType>
 		<MpCost>55</MpCost>
+		<Cooldown>5</Cooldown>
 		<feedPower>10</feedPower>
 		<DropTradable/>
 	</Object>
@@ -2791,12 +2793,13 @@
 		</Texture>
 		<SlotType>136</SlotType>
 		<Tier>2</Tier>
-		<Description>Barred brown and gold, made for the stoop: fold, fall, strike. Wings of Judgement: fold your wings round you and stand your ground, taking far less from every hit. Each blow they take becomes one more lance. When they fly open they strike everything round you and loose their lances where you aimed; cast again to open them at once, towards your new aim.</Description>
+		<Description>Barred brown and gold, made for the stoop: fold, fall, strike. Wings of Judgement: fold your wings round you and stand your ground: for a moment nothing hurts you, then every hit takes far less. Your wings catch every shot that strikes them, and when they fly open they strike everything round you, loose their lances where you aimed and throw every shot they caught back at whoever fired it.</Description>
 		<Sound>spell/magic_nova</Sound>
-		<Activate duration="1.3" guardPercent="40" blades="4" impactDamage="190" radius="2.75" lanceDamage="115" maxDistance="6.5">Judgement</Activate>
+		<Activate duration="2.1" invuln="0.6" guardPercent="40" reflectPercent="120" blades="4" impactDamage="190" radius="2.75" lanceDamage="115" maxDistance="6.5">Judgement</Activate>
 		<Usable/>
 		<BagType>1</BagType>
 		<MpCost>60</MpCost>
+		<Cooldown>5</Cooldown>
 		<feedPower>20</feedPower>
 		<DropTradable/>
 	</Object>
@@ -2809,13 +2812,14 @@
 		</Texture>
 		<SlotType>136</SlotType>
 		<Tier>3</Tier>
-		<Description>Every feather beaten from silver. They ring as they open. Wings of Judgement: fold your wings round you and stand your ground, taking far less from every hit. Each blow they take becomes one more lance. When they fly open they strike everything round you and loose their lances where you aimed; cast again to open them at once, towards your new aim.</Description>
+		<Description>Every feather beaten from silver. They ring as they open. Wings of Judgement: fold your wings round you and stand your ground: for a moment nothing hurts you, then every hit takes far less. Your wings catch every shot that strikes them, and when they fly open they strike everything round you, loose their lances where you aimed and throw every shot they caught back at whoever fired it.</Description>
 		<Sound>spell/magic_nova</Sound>
-		<Activate duration="1.3" guardPercent="43" blades="4" impactDamage="230" radius="2.75" lanceDamage="135" maxDistance="6.5">Judgement</Activate>
+		<Activate duration="2.1" invuln="0.6" guardPercent="43" reflectPercent="130" blades="4" impactDamage="230" radius="2.75" lanceDamage="135" maxDistance="6.5">Judgement</Activate>
 		<Usable/>
 		<BagType>2</BagType>
 		<FameBonus>1</FameBonus>
 		<MpCost>65</MpCost>
+		<Cooldown>5</Cooldown>
 		<feedPower>45</feedPower>
 		<DropTradable/>
 	</Object>
@@ -2828,13 +2832,14 @@
 		</Texture>
 		<SlotType>136</SlotType>
 		<Tier>4</Tier>
-		<Description>Gold over silver, the plumage of the Sovereign's guard. Wings of Judgement: fold your wings round you and stand your ground, taking far less from every hit. Each blow they take becomes one more lance. When they fly open they strike everything round you and loose their lances where you aimed; cast again to open them at once, towards your new aim.</Description>
+		<Description>Gold over silver, the plumage of the Sovereign's guard. Wings of Judgement: fold your wings round you and stand your ground: for a moment nothing hurts you, then every hit takes far less. Your wings catch every shot that strikes them, and when they fly open they strike everything round you, loose their lances where you aimed and throw every shot they caught back at whoever fired it.</Description>
 		<Sound>spell/magic_nova</Sound>
-		<Activate duration="1.4" guardPercent="45" blades="4" impactDamage="280" radius="3" lanceDamage="160" maxDistance="7">Judgement</Activate>
+		<Activate duration="2.2" invuln="0.7" guardPercent="45" reflectPercent="140" blades="4" impactDamage="280" radius="3" lanceDamage="160" maxDistance="7">Judgement</Activate>
 		<Usable/>
 		<BagType>2</BagType>
 		<FameBonus>2</FameBonus>
 		<MpCost>70</MpCost>
+		<Cooldown>5</Cooldown>
 		<feedPower>90</feedPower>
 		<DropTradable/>
 	</Object>
@@ -2847,13 +2852,14 @@
 		</Texture>
 		<SlotType>136</SlotType>
 		<Tier>5</Tier>
-		<Description>Rose and amber, they open with the sun. Whatever they fall on sees it rise. Wings of Judgement: fold your wings round you and stand your ground, taking far less from every hit. Each blow they take becomes one more lance. When they fly open they strike everything round you and loose their lances where you aimed; cast again to open them at once, towards your new aim.</Description>
+		<Description>Rose and amber, they open with the sun. Whatever they fall on sees it rise. Wings of Judgement: fold your wings round you and stand your ground: for a moment nothing hurts you, then every hit takes far less. Your wings catch every shot that strikes them, and when they fly open they strike everything round you, loose their lances where you aimed and throw every shot they caught back at whoever fired it.</Description>
 		<Sound>spell/magic_nova</Sound>
-		<Activate duration="1.4" guardPercent="48" blades="5" impactDamage="330" radius="3" lanceDamage="185" maxDistance="7">Judgement</Activate>
+		<Activate duration="2.2" invuln="0.7" guardPercent="48" reflectPercent="150" blades="5" impactDamage="330" radius="3" lanceDamage="185" maxDistance="7">Judgement</Activate>
 		<Usable/>
 		<BagType>4</BagType>
 		<FameBonus>3</FameBonus>
 		<MpCost>75</MpCost>
+		<Cooldown>5</Cooldown>
 		<feedPower>185</feedPower>
 		<DropTradable/>
 	</Object>
@@ -2866,9 +2872,9 @@
 		</Texture>
 		<SlotType>136</SlotType>
 		<Tier>6</Tier>
-		<Description>Worn by those who sang the Sovereign's hymns, and fell on whoever would not listen. Wings of Judgement: fold your wings round you and stand your ground, taking far less from every hit. Each blow they take becomes one more lance. When they fly open they strike everything round you and loose their lances where you aimed; cast again to open them at once, towards your new aim.</Description>
+		<Description>Worn by those who sang the Sovereign's hymns, and fell on whoever would not listen. Wings of Judgement: fold your wings round you and stand your ground: for a moment nothing hurts you, then every hit takes far less. Your wings catch every shot that strikes them, and when they fly open they strike everything round you, loose their lances where you aimed and throw every shot they caught back at whoever fired it.</Description>
 		<Sound>spell/magic_nova</Sound>
-		<Activate duration="1.5" guardPercent="50" blades="5" impactDamage="390" radius="3.25" lanceDamage="215" maxDistance="7.5">Judgement</Activate>
+		<Activate duration="2.3" invuln="0.8" guardPercent="50" reflectPercent="160" blades="5" impactDamage="390" radius="3.25" lanceDamage="215" maxDistance="7.5">Judgement</Activate>
 		<ActivateOnEquip stat="22" amount="2">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="28" amount="2">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="20">IncrementStat</ActivateOnEquip>
@@ -2877,6 +2883,7 @@
 		<BagType>4</BagType>
 		<FameBonus>4</FameBonus>
 		<MpCost>80</MpCost>
+		<Cooldown>5</Cooldown>
 		<feedPower>380</feedPower>
 		<DropTradable/>
 	</Object>
@@ -2889,9 +2896,9 @@
 		</Texture>
 		<SlotType>136</SlotType>
 		<Tier>7</Tier>
-		<Description>Night-blue, strewn with stars. Its halo cuts like the cold between them. Wings of Judgement: fold your wings round you and stand your ground, taking far less from every hit. Each blow they take becomes one more lance. When they fly open they strike everything round you and loose their lances where you aimed; cast again to open them at once, towards your new aim.</Description>
+		<Description>Night-blue, strewn with stars. Its halo cuts like the cold between them. Wings of Judgement: fold your wings round you and stand your ground: for a moment nothing hurts you, then every hit takes far less. Your wings catch every shot that strikes them, and when they fly open they strike everything round you, loose their lances where you aimed and throw every shot they caught back at whoever fired it.</Description>
 		<Sound>spell/magic_nova</Sound>
-		<Activate duration="1.5" guardPercent="53" blades="6" impactDamage="450" radius="3.25" lanceDamage="245" maxDistance="7.5">Judgement</Activate>
+		<Activate duration="2.3" invuln="0.8" guardPercent="53" reflectPercent="170" blades="6" impactDamage="450" radius="3.25" lanceDamage="245" maxDistance="7.5">Judgement</Activate>
 		<ActivateOnEquip stat="22" amount="3">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="28" amount="3">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="40">IncrementStat</ActivateOnEquip>
@@ -2900,6 +2907,7 @@
 		<BagType>9</BagType>
 		<FameBonus>5</FameBonus>
 		<MpCost>85</MpCost>
+		<Cooldown>5</Cooldown>
 		<feedPower>600</feedPower>
 		<Soulbound/>
 	</Object>
@@ -2912,9 +2920,9 @@
 		</Texture>
 		<SlotType>136</SlotType>
 		<Tier>8</Tier>
-		<Description>Vaelith's own, burning gold at the edges. The Crucible's summit answers to them. Wings of Judgement: fold your wings round you and stand your ground, taking far less from every hit. Each blow they take becomes one more lance. When they fly open they strike everything round you and loose their lances where you aimed; cast again to open them at once, towards your new aim.</Description>
+		<Description>Vaelith's own, burning gold at the edges. The Crucible's summit answers to them. Wings of Judgement: fold your wings round you and stand your ground: for a moment nothing hurts you, then every hit takes far less. Your wings catch every shot that strikes them, and when they fly open they strike everything round you, loose their lances where you aimed and throw every shot they caught back at whoever fired it.</Description>
 		<Sound>spell/magic_nova</Sound>
-		<Activate duration="1.6" guardPercent="55" blades="6" impactDamage="520" radius="3.5" lanceDamage="280" maxDistance="8">Judgement</Activate>
+		<Activate duration="2.4" invuln="0.9" guardPercent="55" reflectPercent="180" blades="6" impactDamage="520" radius="3.5" lanceDamage="280" maxDistance="8">Judgement</Activate>
 		<ActivateOnEquip stat="22" amount="4">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="28" amount="4">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
@@ -2923,6 +2931,7 @@
 		<BagType>9</BagType>
 		<FameBonus>6</FameBonus>
 		<MpCost>95</MpCost>
+		<Cooldown>5</Cooldown>
 		<feedPower>855</feedPower>
 		<Soulbound/>
 	</Object>
@@ -3066,4 +3075,1194 @@
 		<Soulbound/>
 	</Object>
 	<!-- END The Realm Pass's pet food -->
+	<!-- BEGIN the realm's signature lines (tools/build_realm_lines.py) -->
+	<Object type="0x8e00" id="Realmstone">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x00</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>Stone from the realm itself, warm with the Mad God's lands. Every realm event leaves some. The Realmforge works it with an event's core into that event's signature items. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e01" id="Cube Fragment">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x01</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>A shard of the Cube God, still humming. The Realmforge makes the Dirk of Cronus from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e02" id="Pentaract Iris">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x02</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>An eye of the Pentaract, still watching. The Realmforge makes the Halo of the Watching Eyes from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e03" id="Lost Crystal">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x03</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>A crystal from the Lord of the Lost Lands. The Realmforge makes the Coat of the Lost Lands from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e04" id="Spectral Plank">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x04</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>A plank of the Ghost Ship, cold to the touch. The Realmforge makes the Vile Spirit Cannon from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e05" id="Sphinx Scarab">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x05</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>A gold scarab from the Grand Sphinx's riddles. The Realmforge makes the Wraps of the Sand Riddle from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e06" id="Hermit Shell">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x06</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>A piece of the Hermit God's shell. The Realmforge makes the Hermit's Pearl from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e07" id="Shrine Ember">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x07</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>An ember from the Skull Shrine's fires. The Realmforge makes the Censer of the Bonefields from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e08" id="Jade Sliver">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x08</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>A sliver of the Jade Statue. The Realmforge makes Kageboshi from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e09" id="Dragon Scale">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x09</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>A scale from the Dragon Head. The Realmforge makes the Dragonscale Wakizashi from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e0a" id="Sentry Core">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x0a</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>The core of the Avatar's defense system. The Realmforge makes the Defense System Turret from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e0b" id="Royal Honeycomb">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x0b</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>Honeycomb from the Killer Bee Nest's guardians. The Realmforge makes the Heart of the Hive from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e0c" id="Gilded Coin">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x0c</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>A coin the Gilded Thief stole and lost. The Realmforge makes the Pickpocket's Twinblades from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e0d" id="Starborn Fragment">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x0d</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>A fragment of the Starborn Colossus. The Realmforge makes the Starfallen Wings from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e0e" id="Blight Spore">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x0e</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>A spore of the Blight Mother. The Realmforge makes the Scroll of the Blight Mother from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e0f" id="Rime Crystal">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x0f</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>Frost from the Rime Herald's song. The Realmforge makes the Rimesong Lute from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e20" id="Realmforged Dirk of Cronus">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x10</Index>
+		</Texture>
+		<SlotType>2</SlotType>
+		<Description>The Dirk of Cronus, reforged in the realm's stone: three shots where it had one, further and faster. Realmforged: it can't be traded.</Description>
+		<RealmLine event="Cube God" core="Cube Fragment" ut="Dirk of Cronus" forged="Realmforged Dirk of Cronus"/>
+		<Realmforged/>
+		<RealmForm name="Cubic Split" awakened="6 cubes, within 3 tiles.">An enemy its shots kill bursts into 4 cubes, each striking an enemy within 2.5 tiles of it for 150, past defense.</RealmForm>
+		<RealmForm name="Tesseract" awakened="Its shots fly half a tile further.">Every 10th volley whose three shots strike one enemy folds: a second later that enemy takes most of the volley again, past defense.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<RateOfFire>1.0</RateOfFire>
+		<Sound>weapon/fire_dagger</Sound>
+		<NumProjectiles>3</NumProjectiles>
+		<ArcGap>8</ArcGap>
+		<Projectile>
+			<ObjectId>Realm Cube Shard</ObjectId>
+			<Speed>180</Speed>
+			<MinDamage>55</MinDamage>
+			<MaxDamage>76</MaxDamage>
+			<LifetimeMS>300</LifetimeMS>
+			<ParticleTrail intensity="0.5" lifetimeMS="300">0x60C8FF</ParticleTrail>
+		</Projectile>
+		<ActivateOnEquip stat="27" amount="8">IncrementStat</ActivateOnEquip>
+	</Object>
+	<Object type="0x8e10" id="Halo of the Watching Eyes">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x00</Index>
+		</Texture>
+		<SlotType>126</SlotType>
+		<Description>Five eyes ring this halo, and none of them blinks. Its forcefield reaches further than any other's, if it turns a little less of each blow.</Description>
+		<RealmLine event="Pentaract" core="Pentaract Iris" ut="Halo of the Watching Eyes" forged="Realmforged Halo of the Watching Eyes"/>
+		<BagType>6</BagType>
+		<FameBonus>5</FameBonus>
+		<Soulbound/>
+		<Sound>spell/major_heal</Sound>
+		<Cooldown>4</Cooldown>
+		<Activate range="7.5" amount="12" duration="24">Forcefield</Activate>
+		<ActivateOnEquip stat="26" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<MpCost>110</MpCost>
+	</Object>
+	<Object type="0x8e21" id="Realmforged Halo of the Watching Eyes">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x01</Index>
+		</Texture>
+		<SlotType>126</SlotType>
+		<Description>The Watching Eyes, reforged in the realm's stone. They see whoever strikes at those you shield. Realmforged: it can't be traded.</Description>
+		<RealmLine event="Pentaract" core="Pentaract Iris" ut="Halo of the Watching Eyes" forged="Realmforged Halo of the Watching Eyes"/>
+		<Realmforged/>
+		<RealmForm name="Five Eyes" awakened="300.">The first blow its forcefield turns from a player every 2 s flies back as an eye bolt at the nearest enemy, 200 past defense.</RealmForm>
+		<RealmForm name="All-Seeing" awakened="Exposed for 4 s.">Casting it Exposes the enemies within 6 tiles for 3 s; its forcefield turns 13% of each blow.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<Sound>spell/major_heal</Sound>
+		<Cooldown>4</Cooldown>
+		<Activate range="7" amount="15" duration="24">Forcefield</Activate>
+		<ActivateOnEquip stat="26" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="5">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<ActivateOnEquip stat="0" amount="61">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="61">IncrementStat</ActivateOnEquip>
+		<MpCost>105</MpCost>
+	</Object>
+	<Object type="0x8e11" id="Coat of the Lost Lands">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x11</Index>
+		</Texture>
+		<SlotType>37</SlotType>
+		<Description>Woven through with the Lost Lands' crystals. It guards your friends as much as it drives you on.</Description>
+		<RealmLine event="Lord of the Lost Lands" core="Lost Crystal" ut="Coat of the Lost Lands" forged="Realmforged Coat of the Lost Lands"/>
+		<BagType>6</BagType>
+		<FameBonus>5</FameBonus>
+		<Soulbound/>
+		<Sound>spell/fire_nova</Sound>
+		<Usable/>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<MpCost>100</MpCost>
+		<ActivateOnEquip stat="26" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+		<Activate effect="Armored" duration="4.5" range="8">ConditionEffectAura</Activate>
+		<Activate effect="Damaging" duration="4.5">ConditionEffectSelf</Activate>
+		<Activate stat="20" amount="15" duration="6">StatBoostSelf</Activate>
+		<Activate stat="21" amount="8" duration="5" range="8">StatBoostAura</Activate>
+	</Object>
+	<Object type="0x8e22" id="Realmforged Coat of the Lost Lands">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x12</Index>
+		</Texture>
+		<SlotType>37</SlotType>
+		<Description>The Coat of the Lost Lands, reforged in the realm's stone. Its crystals answer when you're struck. Realmforged: it can't be traded.</Description>
+		<RealmLine event="Lord of the Lost Lands" core="Lost Crystal" ut="Coat of the Lost Lands" forged="Realmforged Coat of the Lost Lands"/>
+		<Realmforged/>
+		<RealmForm name="Crystal Guard" awakened="The next 5.">Your next 3 hits taken within 6 s are halved.</RealmForm>
+		<RealmForm name="Crystal Wall" awakened="They stand for 6 s.">Crystals rise round you for 4 s: everyone within 3 tiles takes 15% less from every blow. No defense aura.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<Sound>spell/fire_nova</Sound>
+		<Usable/>
+		<ActivateOnEquip stat="0" amount="61">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="61">IncrementStat</ActivateOnEquip>
+		<MpCost>100</MpCost>
+		<ActivateOnEquip stat="26" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="5">IncrementStat</ActivateOnEquip>
+		<Activate effect="Armored" duration="5" range="8">ConditionEffectAura</Activate>
+		<Activate effect="Damaging" duration="5">ConditionEffectSelf</Activate>
+		<Activate stat="20" amount="15" duration="7">StatBoostSelf</Activate>
+		<Activate stat="21" amount="6" duration="5" range="8">StatBoostAura</Activate>
+	</Object>
+	<Object type="0x8e12" id="Vile Spirit Cannon">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x13</Index>
+		</Texture>
+		<SlotType>5005</SlotType>
+		<Description>Cast from the Ghost Ship's own guns. Its ball passes through everything in its way.</Description>
+		<RealmLine event="Ghost Ship" core="Spectral Plank" ut="Vile Spirit Cannon" forged="Realmforged Vile Spirit Cannon"/>
+		<BagType>6</BagType>
+		<FameBonus>5</FameBonus>
+		<Soulbound/>
+		<Sound>weapon/cannon_shot</Sound>
+		<Projectile>
+			<ObjectId>Realm Spectral Cannonball</ObjectId>
+			<Speed>150</Speed>
+			<MinDamage>760</MinDamage>
+			<MaxDamage>840</MaxDamage>
+			<LifetimeMS>1000</LifetimeMS>
+			<Size>150</Size>
+			<ConditionEffect duration="3">Paralyzed</ConditionEffect>
+			<MultiHit/>
+			<PassesCover/>
+			<ParticleTrail intensity="1.0" lifetimeMS="500">0x90FFC8</ParticleTrail>
+		</Projectile>
+		<ActivateOnEquip stat="26" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="8">IncrementStat</ActivateOnEquip>
+		<ConditionEffect duration="3">Paralyzed</ConditionEffect>
+		<Usable/>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<MpCost>90</MpCost>
+		<Activate>Shoot</Activate>
+	</Object>
+	<Object type="0x8e23" id="Realmforged Vile Spirit Cannon">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x14</Index>
+		</Texture>
+		<SlotType>5005</SlotType>
+		<Description>The Vile Spirit Cannon, reforged in the realm's stone. Its dead crew still mans it. Realmforged: it can't be traded.</Description>
+		<RealmLine event="Ghost Ship" core="Spectral Plank" ut="Vile Spirit Cannon" forged="Realmforged Vile Spirit Cannon"/>
+		<Realmforged/>
+		<RealmForm name="Haunted Wake" awakened="For 3 s.">The ball's way is haunted for 2 s: 30 every half second to the enemies in it, past defense.</RealmForm>
+		<RealmForm name="Ghost Crew" awakened="The gunner's ball Slows for 1 s.">Every third shot, a spectral gunner beside you fires a second ball for half as much; its own ball does 760-840.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<Sound>weapon/cannon_shot</Sound>
+		<Projectile>
+			<ObjectId>Realm Spectral Cannonball</ObjectId>
+			<Speed>150</Speed>
+			<MinDamage>800</MinDamage>
+			<MaxDamage>880</MaxDamage>
+			<LifetimeMS>1000</LifetimeMS>
+			<Size>150</Size>
+			<ConditionEffect duration="3">Paralyzed</ConditionEffect>
+			<MultiHit/>
+			<PassesCover/>
+			<ParticleTrail intensity="1.0" lifetimeMS="500">0x90FFC8</ParticleTrail>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Realm Ghost Crew Cannonball</ObjectId>
+			<Speed>150</Speed>
+			<MinDamage>800</MinDamage>
+			<MaxDamage>880</MaxDamage>
+			<LifetimeMS>1000</LifetimeMS>
+			<Size>150</Size>
+			<ConditionEffect duration="3">Paralyzed</ConditionEffect>
+			<MultiHit/>
+			<PassesCover/>
+			<ParticleTrail intensity="0.6" lifetimeMS="400">0x90FFC8</ParticleTrail>
+		</Projectile>
+		<ActivateOnEquip stat="26" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="9">IncrementStat</ActivateOnEquip>
+		<ConditionEffect duration="3">Paralyzed</ConditionEffect>
+		<Usable/>
+		<ActivateOnEquip stat="0" amount="61">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="61">IncrementStat</ActivateOnEquip>
+		<MpCost>90</MpCost>
+		<Activate>Shoot</Activate>
+	</Object>
+	<Object type="0x8e13" id="Wraps of the Sand Riddle">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x15</Index>
+		</Texture>
+		<SlotType>200</SlotType>
+		<Description>Wrapped in the Sphinx's riddles, written in sand. Its punches find the gaps in any armour.</Description>
+		<RealmLine event="Grand Sphinx" core="Sphinx Scarab" ut="Wraps of the Sand Riddle" forged="Realmforged Wraps of the Sand Riddle"/>
+		<BagType>6</BagType>
+		<FameBonus>5</FameBonus>
+		<Soulbound/>
+		<RateOfFire>1.0</RateOfFire>
+		<Sound>weapon/fire_dagger</Sound>
+		<Projectile>
+			<ObjectId>Realm Sand Crescent</ObjectId>
+			<Speed>125</Speed>
+			<MinDamage>150</MinDamage>
+			<MaxDamage>215</MaxDamage>
+			<LifetimeMS>360</LifetimeMS>
+			<MultiHit/>
+			<ArmorPiercing/>
+			<ParticleTrail intensity="0.6" lifetimeMS="350">0xE8C068</ParticleTrail>
+		</Projectile>
+		<ActivateOnEquip stat="20" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="22" amount="5">IncrementStat</ActivateOnEquip>
+	</Object>
+	<Object type="0x8e24" id="Realmforged Wraps of the Sand Riddle">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x16</Index>
+		</Texture>
+		<SlotType>200</SlotType>
+		<Description>The Wraps of the Sand Riddle, reforged in the realm's stone. The riddle is answered with your fists. Realmforged: it can't be traded.</Description>
+		<RealmLine event="Grand Sphinx" core="Sphinx Scarab" ut="Wraps of the Sand Riddle" forged="Realmforged Wraps of the Sand Riddle"/>
+		<Realmforged/>
+		<RealmForm name="Riddle of the Sands" awakened="A Flow of all five Chi also makes you Speedy for 3 s.">Its punches pierce armour, and a Chi builds every second punch instead of every third.</RealmForm>
+		<RealmForm name="Lion's Pounce" awakened="A kill made that way gives a Chi back.">Its punches don't pierce armour, but do 40% more to enemies under a quarter of their health.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<RateOfFire>1.0</RateOfFire>
+		<Sound>weapon/fire_dagger</Sound>
+		<Projectile>
+			<ObjectId>Realm Sand Crescent</ObjectId>
+			<Speed>125</Speed>
+			<MinDamage>155</MinDamage>
+			<MaxDamage>225</MaxDamage>
+			<LifetimeMS>400</LifetimeMS>
+			<MultiHit/>
+			<ArmorPiercing/>
+			<ParticleTrail intensity="0.6" lifetimeMS="350">0xE8C068</ParticleTrail>
+		</Projectile>
+		<ActivateOnEquip stat="20" amount="6">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="22" amount="6">IncrementStat</ActivateOnEquip>
+	</Object>
+	<Object type="0x8e14" id="Hermit's Pearl">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x02</Index>
+		</Texture>
+		<SlotType>30</SlotType>
+		<Description>Grown inside the Hermit God's shell. Two great pearls, each a wide pool of tide.</Description>
+		<RealmLine event="Hermit God" core="Hermit Shell" ut="Hermit's Pearl" forged="Realmforged Hermit's Pearl"/>
+		<BagType>6</BagType>
+		<FameBonus>5</FameBonus>
+		<Soulbound/>
+		<Sound>spell/fire_spray</Sound>
+		<ActivateOnEquip stat="26" amount="8">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<MpCost>95</MpCost>
+		<Activate range="8" radius="4" duration="5" impactDamage="500" pulseDamage="160" pulseHeal="20" totalDamage="800" amount="250" pearls="2">TidePearl</Activate>
+	</Object>
+	<Object type="0x8e25" id="Realmforged Hermit's Pearl">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x03</Index>
+		</Texture>
+		<SlotType>30</SlotType>
+		<Description>The Hermit's Pearl, reforged in the realm's stone. Its tide guards and gathers. Realmforged: it can't be traded.</Description>
+		<RealmLine event="Hermit God" core="Hermit Shell" ut="Hermit's Pearl" forged="Realmforged Hermit's Pearl"/>
+		<Realmforged/>
+		<RealmForm name="Shell Ward" awakened="15%.">Players in a pearl's pool take 10% less from every blow.</RealmForm>
+		<RealmForm name="Tide Pull" awakened="Pools 4.5 tiles wide.">Its pools draw the small enemies round them to their middle over a second; pulses a little weaker.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<Sound>spell/fire_spray</Sound>
+		<ActivateOnEquip stat="26" amount="9">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="61">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<ActivateOnEquip stat="3" amount="61">IncrementStat</ActivateOnEquip>
+		<MpCost>95</MpCost>
+		<Activate range="8" radius="3.75" duration="5" impactDamage="400" pulseDamage="128" pulseHeal="20" totalDamage="640" amount="260" pearls="3">TidePearl</Activate>
+	</Object>
+	<Object type="0x8e15" id="Censer of the Bonefields">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x04</Index>
+		</Texture>
+		<SlotType>132</SlotType>
+		<Description>Its smoke smells of the Skull Shrine's pyres. Its wards are thin, but burst hard when they break.</Description>
+		<RealmLine event="Skull Shrine" core="Shrine Ember" ut="Censer of the Bonefields" forged="Realmforged Censer of the Bonefields"/>
+		<BagType>6</BagType>
+		<FameBonus>5</FameBonus>
+		<Soulbound/>
+		<Sound>spell/major_heal</Sound>
+		<Usable/>
+		<MpCost>95</MpCost>
+		<Cooldown>4</Cooldown>
+		<Activate range="6.5" amount="120" duration="8" useWisMod="true" radius="3.5" totalDamage="500">Ward</Activate>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="26" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+	</Object>
+	<Object type="0x8e26" id="Realmforged Censer of the Bonefields">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x05</Index>
+		</Texture>
+		<SlotType>132</SlotType>
+		<Description>The Censer of the Bonefields, reforged in the realm's stone. The dead pay their toll to it. Realmforged: it can't be traded.</Description>
+		<RealmLine event="Skull Shrine" core="Shrine Ember" ut="Censer of the Bonefields" forged="Realmforged Censer of the Bonefields"/>
+		<Realmforged/>
+		<RealmForm name="Bone Toll" awakened="30, up to 150.">Each enemy killed within its reach while its wards hold gives them 20 back, up to 100 a cast.</RealmForm>
+		<RealmForm name="Skullbrand" awakened="Cursed for 4 s.">When a ward it raised breaks, the enemies within 3 tiles are Cursed for 3 s, once every 8 s; wards of 150.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<Sound>spell/major_heal</Sound>
+		<Usable/>
+		<MpCost>95</MpCost>
+		<Cooldown>4</Cooldown>
+		<Activate range="6.5" amount="160" duration="8" useWisMod="true" radius="3" totalDamage="440">Ward</Activate>
+		<ActivateOnEquip stat="0" amount="61">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="61">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="26" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="5">IncrementStat</ActivateOnEquip>
+	</Object>
+	<Object type="0x8e27" id="Realmforged Kageboshi">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x17</Index>
+		</Texture>
+		<SlotType>25</SlotType>
+		<Description>Kageboshi, reforged in the realm's stone and the statues' jade. Realmforged: it can't be traded.</Description>
+		<RealmLine event="Garnet and Jade Statues" core="Jade Sliver" ut="Kageboshi" forged="Realmforged Kageboshi"/>
+		<Realmforged/>
+		<RealmForm name="Jade Echo" awakened="30%.">0.4 s after each star, a jade echo flies the same way for 20% of it.</RealmForm>
+		<RealmForm name="Garnet and Jade" awakened="Jade also holds small enemies still for 1 s.">Its stars take turns: garnet strikes again for a quarter more without slowing; jade Slows for 3 s and Exposes for 2 s.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<Sound>spell/fire_spray</Sound>
+		<ExtraTooltipData>
+			<EffectInfo name="While Key Held" description=""/>
+			<EffectInfo name="" description="Speedy on self"/>
+			<EffectInfo name="" description="Drain 10 MP/sec"/>
+			<EffectInfo name="When Key Released" description=""/>
+		</ExtraTooltipData>
+		<Projectile>
+			<ObjectId>Realm Garnet and Jade Star</ObjectId>
+			<Speed>161</Speed>
+			<MinDamage>1075</MinDamage>
+			<MaxDamage>1175</MaxDamage>
+			<LifetimeMS>522</LifetimeMS>
+			<Size>100</Size>
+			<PassesCover/>
+			<MultiHit/>
+			<ConditionEffect duration="2.5">Slowed</ConditionEffect>
+			<ParticleTrail intensity="0.5" lifetimeMS="300">0x50E090</ParticleTrail>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Realm Jade Echo Star</ObjectId>
+			<Speed>161</Speed>
+			<MinDamage>1075</MinDamage>
+			<MaxDamage>1175</MaxDamage>
+			<LifetimeMS>522</LifetimeMS>
+			<Size>100</Size>
+			<PassesCover/>
+			<MultiHit/>
+			<ConditionEffect duration="2.5">Slowed</ConditionEffect>
+			<ParticleTrail intensity="0.8" lifetimeMS="400">0x50E090</ParticleTrail>
+		</Projectile>
+		<ActivateOnEquip stat="21" amount="3">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="26" amount="6">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<MpCost>0</MpCost>
+		<MpEndCost>120</MpEndCost>
+		<MultiPhase/>
+		<Activate>ShurikenAbility</Activate>
+	</Object>
+	<Object type="0x8e16" id="Dragonscale Wakizashi">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x18</Index>
+		</Texture>
+		<SlotType>27</SlotType>
+		<Description>Forged from the Dragon Head's scales. Four heavy blades where others throw five.</Description>
+		<RealmLine event="Dragon Head" core="Dragon Scale" ut="Dragonscale Wakizashi" forged="Realmforged Dragonscale Wakizashi"/>
+		<BagType>6</BagType>
+		<FameBonus>5</FameBonus>
+		<Soulbound/>
+		<Projectile>
+			<ObjectId>Realm Dragonscale Blade</ObjectId>
+			<Speed>180</Speed>
+			<MinDamage>600</MinDamage>
+			<MaxDamage>660</MaxDamage>
+			<LifetimeMS>350</LifetimeMS>
+			<PassesCover/>
+			<MultiHit/>
+			<ConditionEffect duration="4.5">Exposed</ConditionEffect>
+			<ParticleTrail intensity="0.7" lifetimeMS="350">0xFF6A28</ParticleTrail>
+		</Projectile>
+		<ActivateOnEquip stat="28" amount="8">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<MpCost>90</MpCost>
+		<Activate numShots="4" gapAngle="45" gapTiles="0.4" offsetAngle="90">BulletCreate</Activate>
+	</Object>
+	<Object type="0x8e28" id="Realmforged Dragonscale Wakizashi">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x19</Index>
+		</Texture>
+		<SlotType>27</SlotType>
+		<Description>The Dragonscale Wakizashi, reforged in the realm's stone. The dragon's scales and breath are yours. Realmforged: it can't be traded.</Description>
+		<RealmLine event="Dragon Head" core="Dragon Scale" ut="Dragonscale Wakizashi" forged="Realmforged Dragonscale Wakizashi"/>
+		<Realmforged/>
+		<RealmForm name="Scales" awakened="3, up to 15.">Each blade that hits gives you 2 defense for 4 s, up to 10.</RealmForm>
+		<RealmForm name="Dragon's Breath" awakened="20%.">Blades that hit burn for 15% of their damage over 2 s; blades of 490-550.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<Projectile>
+			<ObjectId>Realm Dragonscale Blade</ObjectId>
+			<Speed>180</Speed>
+			<MinDamage>520</MinDamage>
+			<MaxDamage>580</MaxDamage>
+			<LifetimeMS>350</LifetimeMS>
+			<PassesCover/>
+			<MultiHit/>
+			<ConditionEffect duration="4.5">Exposed</ConditionEffect>
+			<ParticleTrail intensity="0.7" lifetimeMS="350">0xFF6A28</ParticleTrail>
+		</Projectile>
+		<ActivateOnEquip stat="28" amount="9">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="61">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="61">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<MpCost>90</MpCost>
+		<Activate numShots="5" gapAngle="45" gapTiles="0.4" offsetAngle="90">BulletCreate</Activate>
+	</Object>
+	<Object type="0x8e17" id="Defense System Turret">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x06</Index>
+		</Texture>
+		<SlotType>32</SlotType>
+		<Description>A blueprint stolen from the Avatar's defense system: a sturdier turret, firing three bolts at a time.</Description>
+		<RealmLine event="Avatar of the Forgotten King" core="Sentry Core" ut="Defense System Turret" forged="Realmforged Defense System Turret"/>
+		<BagType>6</BagType>
+		<FameBonus>5</FameBonus>
+		<Soulbound/>
+		<Sound>spell/light_heal</Sound>
+		<Usable/>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<Activate objectId="Defense System Sentry" duration="20" range="8" amount="3" totalDamage="900" radius="3.5" allyDamage="110" allyShots="3" allyMs="700" hp="1500">BuildTower</Activate>
+		<ActivateOnEquip stat="28" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="21" amount="2">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="26" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+		<MpCost>110</MpCost>
+		<Cooldown>1</Cooldown>
+		<OldSound>use_potion</OldSound>
+	</Object>
+	<Object type="0x8e29" id="Realmforged Defense System Turret">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x07</Index>
+		</Texture>
+		<SlotType>32</SlotType>
+		<Description>The Defense System Turret, reforged in the realm's stone. The Avatar's defenses now defend you. Realmforged: it can't be traded.</Description>
+		<RealmLine event="Avatar of the Forgotten King" core="Sentry Core" ut="Defense System Turret" forged="Realmforged Defense System Turret"/>
+		<Realmforged/>
+		<RealmForm name="Shield Generator" awakened="15%.">Players within 3 tiles of its turret take 10% less from every blow.</RealmForm>
+		<RealmForm name="Overclock" awakened="It blasts a second time.">Its turret stands 10 s with 1,000 health, but fires twice as fast and ends in a blast of 1,400.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<Sound>spell/light_heal</Sound>
+		<Usable/>
+		<ActivateOnEquip stat="0" amount="61">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="61">IncrementStat</ActivateOnEquip>
+		<Activate objectId="Realmforged Defense System Sentry" duration="20" range="8" amount="3" totalDamage="1100" radius="3.5" allyDamage="120" allyShots="3" allyMs="700" hp="1500">BuildTower</Activate>
+		<ActivateOnEquip stat="28" amount="6">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="21" amount="3">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="26" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="5">IncrementStat</ActivateOnEquip>
+		<MpCost>110</MpCost>
+		<Cooldown>1</Cooldown>
+		<OldSound>use_potion</OldSound>
+	</Object>
+	<Object type="0x8e18" id="Heart of the Hive">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x08</Index>
+		</Texture>
+		<SlotType>130</SlotType>
+		<Description>The hive's royal jelly flows through it. Its burst heals far more than it harms.</Description>
+		<RealmLine event="Killer Bee Nest" core="Royal Honeycomb" ut="Heart of the Hive" forged="Realmforged Heart of the Hive"/>
+		<BagType>6</BagType>
+		<FameBonus>5</FameBonus>
+		<Soulbound/>
+		<Sound>spell/major_heal</Sound>
+		<Activate maxDistance="8" totalDamage="400" impactDamage="560" radius="3.5" amount="480" range="10">FlowStrike</Activate>
+		<ActivateOnEquip stat="26" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<MpCost>95</MpCost>
+	</Object>
+	<Object type="0x8e2a" id="Realmforged Heart of the Hive">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x09</Index>
+		</Texture>
+		<SlotType>130</SlotType>
+		<Description>The Heart of the Hive, reforged in the realm's stone. The hive answers its Monk. Realmforged: it can't be traded.</Description>
+		<RealmLine event="Killer Bee Nest" core="Royal Honeycomb" ut="Heart of the Hive" forged="Realmforged Heart of the Hive"/>
+		<Realmforged/>
+		<RealmForm name="Swarm" awakened="3 bees.">The burst leaves 2 bees for 4 s, each stinging the nearest enemy for 20 a second, past defense.</RealmForm>
+		<RealmForm name="Royal Jelly" awakened="A Chi back for each player it doubles on, up to 2.">Its heal doubles on players under half health and clears Sick, Bleeding and Weak; heal of 380.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<Sound>spell/major_heal</Sound>
+		<Activate maxDistance="8" totalDamage="400" impactDamage="560" radius="3.5" amount="420" range="10">FlowStrike</Activate>
+		<ActivateOnEquip stat="26" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="5">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<ActivateOnEquip stat="0" amount="61">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="61">IncrementStat</ActivateOnEquip>
+		<MpCost>95</MpCost>
+	</Object>
+	<Object type="0x8e19" id="Pickpocket's Twinblades">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x1a</Index>
+		</Texture>
+		<SlotType>36</SlotType>
+		<Description>The Gilded Thief's own, quick and light. Two blades at a time, reaching a little further.</Description>
+		<RealmLine event="Gilded Thief" core="Gilded Coin" ut="Pickpocket's Twinblades" forged="Realmforged Pickpocket's Twinblades"/>
+		<BagType>6</BagType>
+		<FameBonus>5</FameBonus>
+		<Soulbound/>
+		<RateOfFire>1.0</RateOfFire>
+		<Sound>weapon/fire_dagger</Sound>
+		<NumProjectiles>2</NumProjectiles>
+		<ArcGap>6</ArcGap>
+		<Projectile>
+			<ObjectId>Realm Gilded Knife</ObjectId>
+			<Speed>200</Speed>
+			<MinDamage>78</MinDamage>
+			<MaxDamage>110</MaxDamage>
+			<LifetimeMS>275</LifetimeMS>
+			<ParticleTrail intensity="0.4" lifetimeMS="250">0xFFD040</ParticleTrail>
+		</Projectile>
+		<ActivateOnEquip stat="22" amount="6">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="4">IncrementStat</ActivateOnEquip>
+	</Object>
+	<Object type="0x8e2b" id="Realmforged Pickpocket's Twinblades">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x1b</Index>
+		</Texture>
+		<SlotType>36</SlotType>
+		<Description>The Pickpocket's Twinblades, reforged in the realm's stone. They steal more than gold. Realmforged: it can't be traded.</Description>
+		<RealmLine event="Gilded Thief" core="Gilded Coin" ut="Pickpocket's Twinblades" forged="Realmforged Pickpocket's Twinblades"/>
+		<Realmforged/>
+		<RealmForm name="Sleight of Hand" awakened="2 s.">A hit on an enemy you haven't hit in the last 3 s does double.</RealmForm>
+		<RealmForm name="Gilded Greed" awakened="Speedy for 4 s.">Every 30 hits on one enemy, its stolen coins burst for 150 past defense and you're Speedy for 2 s.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<RateOfFire>1.0</RateOfFire>
+		<Sound>weapon/fire_dagger</Sound>
+		<NumProjectiles>2</NumProjectiles>
+		<ArcGap>6</ArcGap>
+		<Projectile>
+			<ObjectId>Realm Gilded Knife</ObjectId>
+			<Speed>200</Speed>
+			<MinDamage>85</MinDamage>
+			<MaxDamage>118</MaxDamage>
+			<LifetimeMS>275</LifetimeMS>
+			<MultiHit/>
+			<ParticleTrail intensity="0.4" lifetimeMS="250">0xFFD040</ParticleTrail>
+		</Projectile>
+		<ActivateOnEquip stat="22" amount="8">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="5">IncrementStat</ActivateOnEquip>
+	</Object>
+	<Object type="0x8e1a" id="Starfallen Wings">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x0a</Index>
+		</Texture>
+		<SlotType>136</SlotType>
+		<Description>Feathers of starlight that fell from the Colossus. More lances, each a little lighter.</Description>
+		<RealmLine event="Starborn Colossus" core="Starborn Fragment" ut="Starfallen Wings" forged="Realmforged Starfallen Wings"/>
+		<BagType>6</BagType>
+		<FameBonus>5</FameBonus>
+		<Soulbound/>
+		<Sound>spell/magic_nova</Sound>
+		<Activate duration="2.4" invuln="0.9" guardPercent="50" reflectPercent="180" blades="8" impactDamage="400" radius="3.5" lanceDamage="220" maxDistance="8">Judgement</Activate>
+		<ActivateOnEquip stat="22" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<MpCost>95</MpCost>
+		<Cooldown>5</Cooldown>
+	</Object>
+	<Object type="0x8e2c" id="Realmforged Starfallen Wings">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x0b</Index>
+		</Texture>
+		<SlotType>136</SlotType>
+		<Description>The Starfallen Wings, reforged in the realm's stone. The night sky folds with them. Realmforged: it can't be traded.</Description>
+		<RealmLine event="Starborn Colossus" core="Starborn Fragment" ut="Starfallen Wings" forged="Realmforged Starfallen Wings"/>
+		<Realmforged/>
+		<RealmForm name="Starfall" awakened="The first three.">The first two of its lances that strike call a star down a second later, 100 within 1.5 tiles.</RealmForm>
+		<RealmForm name="Long Night" awakened="Guard of 55%.">The wings stay folded a second longer and every blow they catch counts twice; guard of 50%.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<Sound>spell/magic_nova</Sound>
+		<Activate duration="2.4" invuln="0.9" guardPercent="55" reflectPercent="180" blades="6" impactDamage="520" radius="3.5" lanceDamage="270" maxDistance="8">Judgement</Activate>
+		<ActivateOnEquip stat="22" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="61">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="61">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<MpCost>95</MpCost>
+		<Cooldown>5</Cooldown>
+	</Object>
+	<Object type="0x8e1b" id="Scroll of the Blight Mother">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x1c</Index>
+		</Texture>
+		<SlotType>128</SlotType>
+		<Description>Binds the Blight Mother herself to your will, for a while. Her spores pierce armour.</Description>
+		<RealmLine event="Blight Mother" core="Blight Spore" ut="Scroll of the Blight Mother" forged="Realmforged Scroll of the Blight Mother"/>
+		<BagType>6</BagType>
+		<FameBonus>5</FameBonus>
+		<Soulbound/>
+		<Sound>spell/major_heal</Sound>
+		<Activate objectId="Blight Mother Ally" duration="120" allyDamage="80" allyShots="5" allyMs="1000">Summon</Activate>
+		<ActivateOnEquip stat="26" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<MpCost>110</MpCost>
+	</Object>
+	<Object type="0x8e2d" id="Realmforged Scroll of the Blight Mother">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x1d</Index>
+		</Texture>
+		<SlotType>128</SlotType>
+		<Description>The Scroll of the Blight Mother, reforged in the realm's stone. Her blight spreads. Realmforged: it can't be traded.</Description>
+		<RealmLine event="Blight Mother" core="Blight Spore" ut="Scroll of the Blight Mother" forged="Realmforged Scroll of the Blight Mother"/>
+		<Realmforged/>
+		<RealmForm name="Sporelings" awakened="5 at most.">An enemy her shots kill rises as a Sporeling for 4 s, biting the nearest enemy for 100 a second; 3 at most.</RealmForm>
+		<RealmForm name="Blighted Bond" awakened="5 times.">Her shots poison for 60 over 2 s, stacking 3 times; her shots of 75.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<Sound>spell/major_heal</Sound>
+		<Activate objectId="Blight Mother Ally Forged" duration="120" allyDamage="85" allyShots="5" allyMs="1000">Summon</Activate>
+		<ActivateOnEquip stat="26" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="5">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<ActivateOnEquip stat="0" amount="61">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="61">IncrementStat</ActivateOnEquip>
+		<MpCost>110</MpCost>
+	</Object>
+	<Object type="0x8e1c" id="Rimesong Lute">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x0c</Index>
+		</Texture>
+		<SlotType>28</SlotType>
+		<Description>Strung with the Rime Herald's frost. Its song carries further than any other lute's.</Description>
+		<RealmLine event="Rime Herald" core="Rime Crystal" ut="Rimesong Lute" forged="Realmforged Rimesong Lute"/>
+		<BagType>6</BagType>
+		<FameBonus>5</FameBonus>
+		<Soulbound/>
+		<Sound>spell/major_heal</Sound>
+		<Usable/>
+		<Activate duration="7.5" range="9" radius="3.5" pulseDamage="160" noteDamage="400" maxDistance="8" harmony="3" impactDamage="950" amount="220" condDuration="4">Ballad</Activate>
+		<ActivateOnEquip stat="22" amount="6">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<Cooldown>0.5</Cooldown>
+		<MpCost>95</MpCost>
+	</Object>
+	<Object type="0x8e2e" id="Realmforged Rimesong Lute">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x0d</Index>
+		</Texture>
+		<SlotType>28</SlotType>
+		<Description>The Rimesong Lute, reforged in the realm's stone. Its song is cold and clear. Realmforged: it can't be traded.</Description>
+		<RealmLine event="Rime Herald" core="Rime Crystal" ut="Rimesong Lute" forged="Realmforged Rimesong Lute"/>
+		<Realmforged/>
+		<RealmForm name="Barrow Chill" awakened="8 defense.">The players its song Inspires also get 5 defense.</RealmForm>
+		<RealmForm name="Frozen Refrain" awakened="Every second song.">Every third song frees the players in range of Slowed, Paralyzed, Stunned and Dazed and makes them Speedy for 2 s.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<Sound>spell/major_heal</Sound>
+		<Usable/>
+		<Activate duration="8.25" range="9" radius="3.5" pulseDamage="175" noteDamage="430" maxDistance="8" harmony="3" impactDamage="1050" amount="220" condDuration="4">Ballad</Activate>
+		<ActivateOnEquip stat="22" amount="7">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="61">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="61">IncrementStat</ActivateOnEquip>
+		<Cooldown>0.5</Cooldown>
+		<MpCost>95</MpCost>
+	</Object>
+	<Object type="0x8e40" id="Blight Mother Ally Summon">
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>68</Index>
+		</AnimatedTexture>
+		<Size>90</Size>
+		<Projectile id="0">
+			<ObjectId>Realm Blight Spore</ObjectId>
+			<Speed>90</Speed>
+			<Damage>80</Damage>
+			<LifetimeMS>1100</LifetimeMS>
+			<ArmorPiercing/>
+			<ParticleTrail intensity="0.5" lifetimeMS="400">0x9AD040</ParticleTrail>
+		</Projectile>
+		<NoMiniMap/>
+	</Object>
+	<Object type="0x8e41" id="Blight Mother Ally Forged Summon">
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>68</Index>
+		</AnimatedTexture>
+		<Size>90</Size>
+		<Projectile id="0">
+			<ObjectId>Realm Blight Spore</ObjectId>
+			<Speed>90</Speed>
+			<Damage>85</Damage>
+			<LifetimeMS>1100</LifetimeMS>
+			<ArmorPiercing/>
+			<ParticleTrail intensity="0.5" lifetimeMS="400">0x9AD040</ParticleTrail>
+		</Projectile>
+		<NoMiniMap/>
+	</Object>
+	<Object type="0x8e42" id="Blight Mother Ally Forged Bond Summon">
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>68</Index>
+		</AnimatedTexture>
+		<Size>90</Size>
+		<Projectile id="0">
+			<ObjectId>Realm Blight Spore</ObjectId>
+			<Speed>90</Speed>
+			<Damage>75</Damage>
+			<LifetimeMS>1100</LifetimeMS>
+			<ArmorPiercing/>
+			<ParticleTrail intensity="0.5" lifetimeMS="400">0x9AD040</ParticleTrail>
+		</Projectile>
+		<NoMiniMap/>
+	</Object>
+	<Object type="0x8e43" id="Defense System Sentry">
+		<Class>Character</Class>
+		<Texture>
+			<File>mechanicTurrets16x16</File>
+			<Index>0x12</Index>
+		</Texture>
+		<Size>80</Size>
+		<TurretHead>0x1c</TurretHead>
+		<Projectile id="0">
+			<ObjectId>Realm Sentry Bolt</ObjectId>
+			<Speed>160</Speed>
+			<Damage>110</Damage>
+			<LifetimeMS>680</LifetimeMS>
+			<MultiHit/>
+			<ParticleTrail intensity="0.5" lifetimeMS="250">0x60F0FF</ParticleTrail>
+		</Projectile>
+		<NoMiniMap/>
+	</Object>
+	<Object type="0x8e44" id="Realmforged Defense System Sentry">
+		<Class>Character</Class>
+		<Texture>
+			<File>mechanicTurrets16x16</File>
+			<Index>0x12</Index>
+		</Texture>
+		<Size>80</Size>
+		<TurretHead>0x1c</TurretHead>
+		<Projectile id="0">
+			<ObjectId>Realm Sentry Bolt</ObjectId>
+			<Speed>160</Speed>
+			<Damage>120</Damage>
+			<LifetimeMS>680</LifetimeMS>
+			<MultiHit/>
+			<ParticleTrail intensity="0.5" lifetimeMS="250">0x60F0FF</ParticleTrail>
+		</Projectile>
+		<NoMiniMap/>
+	</Object>
+	<Object type="0x8e45" id="Realm Cube Shard">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x1e</Index>
+		</Texture>
+		<Rotation>300</Rotation>
+	</Object>
+	<Object type="0x8e46" id="Realm Sand Crescent">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x1f</Index>
+		</Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x8e47" id="Realm Gilded Knife">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x20</Index>
+		</Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x8e48" id="Realm Spectral Cannonball">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x21</Index>
+		</Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x8e49" id="Realm Ghost Crew Cannonball">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x22</Index>
+		</Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x8e4a" id="Realm Garnet and Jade Star">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x23</Index>
+		</Texture>
+		<Rotation>160</Rotation>
+	</Object>
+	<Object type="0x8e4b" id="Realm Jade Echo Star">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x24</Index>
+		</Texture>
+		<Rotation>160</Rotation>
+	</Object>
+	<Object type="0x8e4c" id="Realm Dragonscale Blade">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x25</Index>
+		</Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x8e4d" id="Realm Blight Spore">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x26</Index>
+		</Texture>
+		<Rotation>220</Rotation>
+	</Object>
+	<Object type="0x8e4e" id="Realm Sentry Bolt">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x27</Index>
+		</Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<!-- END the realm's signature lines -->
 </Objects>

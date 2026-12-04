@@ -28,12 +28,16 @@ namespace Tests
                 Lands = new List<RealmSnapshotLand> { new RealmSnapshotLand { Key = "cube", X = 300, Y = 200, Radius = 52, Seed = 9, LinkX = 1, LinkY = 2, Pool = true, Sentry = true } },
                 Waystones = new List<RealmSnapshotPoint> { new RealmSnapshotPoint { X = 301, Y = 201 } },
                 SinceBeacon = 1, Voiced = true,
+                Helped = new Dictionary<int, List<string>> { [12] = new List<string> { "Cube Fragment", null, "Spectral Plank" } },
             };
             var back = RealmSnapshots.Read(RealmSnapshots.Write(s));
             Assert.Equal(RealmSnapshots.Write(s), RealmSnapshots.Write(back));
             Assert.Equal(7, back.Events);
             Assert.Equal("cube", back.Lands.Single().Key);
             Assert.Equal(2, back.Lands.Single().LinkY);
+            Assert.Equal(new[] { "Cube Fragment", null, "Spectral Plank" }, back.Helped[12]);
+            // one written before the close's cache was kept: no one has helped yet
+            Assert.Null(RealmSnapshots.Read("{\"Key\":\"k\",\"Events\":3}").Helped);
         }
 
         [Theory]

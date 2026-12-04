@@ -116,6 +116,19 @@ namespace Tests
             Assert.Equal(d.EnragedHaste, v.EnragedHaste);
         }
 
+        // the Empowered Ghost of Skuld hits softer and fights a little slower than the default, and
+        // his Giga Ghost X (325 in the Elder fight) stays under 400 enraged
+        [Fact]
+        public void EmpoweredSkuldIsSofter()
+        {
+            var skuld = Empowered.TuningFor("Elder Ghost of Skuld");
+            var d = Empowered.DefaultTuning;
+            Assert.True(skuld.Damage < d.Damage && skuld.EnragedDamage < d.EnragedDamage);
+            Assert.True(skuld.Haste < d.Haste && skuld.EnragedHaste < d.EnragedHaste);
+            Assert.True(skuld.Damage > 1 && skuld.Haste > 1, "Empowered Skuld is still harder than the Elder one");
+            Assert.InRange(325 * skuld.EnragedDamage, 0, 400);
+        }
+
         // Empowered Malus fights softer and slower than the others, and his ritual souls can be
         // broken in time
         [Fact]

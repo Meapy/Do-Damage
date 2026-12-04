@@ -106,7 +106,8 @@ wire_struct! {
 
 wire_struct! {
     /// One of a realm's events (`RealmEvents`): an event that counts toward closing it (kind 0), a
-    /// side quest (1, the Lost Sentry) or a Realm 2 waystone to teleport to (2), with where it is.
+    /// side quest (1, the Lost Sentry), a Realm 2 waystone to teleport to (2) or an event that came
+    /// Empowered (3, counting as 0 does), with where it is.
     pub struct RealmEventEntry {
         pub kind: u8,
         pub object_id: i32,
@@ -650,6 +651,15 @@ wire_struct! {
 }
 
 wire_struct! {
+    /// One bid on an auction (`MarketBids`): who, how much and when.
+    pub struct MarketBid {
+        pub bidder: String,
+        pub amount: i32,
+        pub time: i32,
+    }
+}
+
+wire_struct! {
     /// One sale of an item (`MarketPrices`): its price, currency (0 gold, 1 fame) and time, or
     /// (`expired` 1) a listing of it that ended unsold, at its asking price.
     pub struct MarketSale {
@@ -695,6 +705,9 @@ pub mod stat {
     /// A Vaelith's folded wings: lances ready + 16 x tier + 256 x the percent off each hit (the
     /// server's `Player.Judgement.cs`; `particles/judgement.rs` draws them).
     pub const WINGS: u8 = 232;
+    /// A Bard's song while it plays: 1 + the Crescendo + 8 x the lute's tier (the server's
+    /// `Player.Ballad.cs`; `particles/ballad.rs` draws it).
+    pub const SONG: u8 = 233;
     pub const fn equipment_cooldown(slot: u8) -> u8 {
         EQUIPMENT_COOLDOWN_BASE + slot
     }

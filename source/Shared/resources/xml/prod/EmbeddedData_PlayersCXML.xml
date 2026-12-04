@@ -491,10 +491,10 @@
 	</Object>
 	<Object type="0x031c" id="Bard">
 		<Class>Player</Class>
-		<Description>The bard uses his lute to inspire allies and enhance their combat capabilities.</Description>
+		<Description>The bard keeps time for the whole party: his song carries his allies' shots further, and every note he plays on the beat sends them further still, building to a Finale.</Description>
 		<AnimatedTexture>
-			<File>players</File>
-			<Index>15</Index>
+			<File>drPlayers</File>
+			<Index>32</Index>
 		</AnimatedTexture>
 		<HitSound>player/archer_hit</HitSound>
 		<DeathSound>player/archer_death</DeathSound>

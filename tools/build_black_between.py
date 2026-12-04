@@ -228,6 +228,9 @@ BOSSES = {
     "Mysterious One Herald": ("The Mysterious One", 100, 420000, 110, "herald", [], []),
     # in Oryx's Elysium when Oryx 5 falls: he steps out of his Rift and invites them in
     "Mysterious One Visitant": ("The Mysterious One", 100, 420000, 110, "herald", [], []),
+    # in the Black Between, beside a player who tries /pause or /afk (DoomedPause): he only looks
+    # on, so he isn't an enemy and nothing hits him
+    "Mysterious One Apparition": ("The Mysterious One", 100, 420000, 110, "apparition", [], []),
     "The Mysterious One": ("The Mysterious One", 100, 504000, 110, "boss", [], [
         foe(0, "Dusk Bolt", 200, 90, 2400, amplitude=WAVE[0], frequency=WAVE[1]),
         foe(1, "Umbral Orb", 170, 55, 4000, 110, effects=[("Darkness", 2)], amplitude=ARC[0], frequency=ARC[1]),
@@ -286,8 +289,9 @@ FAMILY_SOUND = {
     "Aurel, the Dawn Blade": "aurel", "Aurel's Echo": "aurel", "Spectral Aurel": "aurel",
     "The Mysterious One": "mysterious", "Mysterious One Herald": "mysterious", "Mysterious One Visitant": "mysterious",
 }
-IMMUNE = {"The Mysterious One", "Mysterious One Herald", "Mysterious One Visitant", "Vesper, the Dusk Star", "Aurel, the Dawn Blade"}
-DISPLAY = {"Mysterious One Herald": "The Mysterious One", "Mysterious One Visitant": "The Mysterious One", "Aurel's Twin Cyclone": "Aurel, the Dawn Blade",
+IMMUNE = {"The Mysterious One", "Mysterious One Herald", "Mysterious One Visitant", "Mysterious One Apparition", "Vesper, the Dusk Star", "Aurel, the Dawn Blade"}
+DISPLAY = {"Mysterious One Herald": "The Mysterious One", "Mysterious One Visitant": "The Mysterious One",
+           "Mysterious One Apparition": "The Mysterious One", "Aurel's Twin Cyclone": "Aurel, the Dawn Blade",
            "Aurel's Echo": "Aurel, the Dawn Blade"}
 
 # minions (8x8): name -> (health, defence, size, [projectiles])
@@ -488,7 +492,8 @@ def objects(types, s8, s16, s32, c8, c32):
         if name in DISPLAY:
             sub(e, "DisplayId", DISPLAY[name])
         sub(e, "Class", "Character")
-        sub(e, "Enemy")
+        if kind != "apparition":
+            sub(e, "Enemy")
         texture(e, CHARS32[0], row(art), "AnimatedTexture")
         for k, alt in enumerate(alts, start=1):
             holder = sub(e, "AltTexture", id=k)
@@ -505,7 +510,7 @@ def objects(types, s8, s16, s32, c8, c32):
             sub(e, "Level", 20)
             sub(e, "God")
             sub(e, "ShowName")
-        if kind in ("boss", "herald"):
+        if kind in ("boss", "herald", "apparition"):
             sub(e, "NoArticle")
         sub(e, "StasisImmune")
         if name in IMMUNE:

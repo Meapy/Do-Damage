@@ -881,6 +881,8 @@ pub enum MenuOpt {
     Trade,
     Party,
     Ignore,
+    /// Ignore, clicked once: a second click ignores them.
+    ConfirmIgnore,
     Unignore,
 }
 
@@ -895,6 +897,7 @@ impl MenuOpt {
             MenuOpt::Trade => tr("Trade"),
             MenuOpt::Party => tr("Invite to party"),
             MenuOpt::Ignore => tr("Ignore"),
+            MenuOpt::ConfirmIgnore => tr("Confirm ignore"),
             MenuOpt::Unignore => tr("Unignore"),
         }
     }
@@ -926,6 +929,36 @@ pub struct Social<'a> {
 /// A player's account id (`ACCOUNT_ID_STAT`), as the account lists hold it.
 fn account_id(o: &GameObj) -> Option<String> {
     o.stat_str(38).map(str::to_owned).or_else(|| o.stat_int(38).map(|v| v.to_string()))
+}
+
+/// An ignored player's name in the nearby list.
+pub const IGNORED_COLOR: u32 = color::DANGER;
+/// A locked player's name in the nearby list.
+pub const LOCKED_COLOR: u32 = 0xFFD24A;
+
+/// A nearby player's name colour in the list: red when ignored, gold when locked, else as over
+/// their head (`view.rs`: party, then guild), then the name colour they show in chat, then the
+/// chosen name's yellow.
+fn member_color(o: &GameObj, me: Option<&GameObj>, account: Option<String>, social: &Social) -> u32 {
+    if account.as_ref().is_some_and(|a| social.ignored.contains(a)) {
+        return IGNORED_COLOR;
+    }
+    if account.as_ref().is_some_and(|a| social.locked.contains(a)) {
+        return LOCKED_COLOR;
+    }
+    let my_party = me.and_then(|m| m.stat_int(121)).filter(|&p| p > 0);
+    let my_guild = me.and_then(|m| m.stat_str(62)).filter(|g| !g.is_empty());
+    if my_party.is_some() && o.stat_int(121) == my_party {
+        0xFFC0CB
+    } else if my_guild.is_some() && o.stat_str(62) == my_guild {
+        0xA6FF5D
+    } else if let Some(c) = o.stat_int(114).map(|c| c as u32 & 0xFF_FFFF).filter(|&c| c != 0 && c != 0x12_3456) {
+        c
+    } else if o.stat_int(56).unwrap_or(0) != 0 {
+        0xFCDF00
+    } else {
+        color::TEXT
+    }
 }
 
 /// `Party.update`: up to six other players within 50 tiles, locked ones first, then nearest.
@@ -1070,6 +1103,8 @@ pub struct HudState {
     last_click: Option<(i32, u8, i32)>,
     /// The player menu: for whom, and where it opened.
     menu: Option<(i32, (f32, f32))>,
+    /// Ignore was clicked in the player menu for this player: the option now asks to confirm.
+    ignore_asked: Option<i32>,
     /// A player's card kept open by a right-click, so their gear can be looked over: whose, and
     /// where it was opened.
     pinned: Option<(i32, (f64, f64))>,
@@ -1200,8 +1235,8 @@ pub struct Panel {
     menu_rect: Option<[f32; 4]>,
     /// The player card kept open (`HudState::pinned`): whose, and where it is.
     pinned: Option<(i32, [f32; 4])>,
-    /// The nearby players listed, and the invitation shown.
-    members: Vec<(i32, String, i32, bool)>,
+    /// The nearby players listed (id, name, level, the name's colour), and the invitation shown.
+    members: Vec<(i32, String, i32, u32)>,
     /// Other players on the minimap: id, name, where.
     minimap_players: Vec<(i32, String, (f32, f32))>,
     minimap: Option<MiniView>,
@@ -1400,9 +1435,9 @@ impl Panel {
             let block = MEMBER_PITCH * members.len() as f32 - (MEMBER_PITCH - MEMBER_ROW_H);
             let top = MEMBER_TOP + ((GRID8.1 - MEMBER_TOP) - block).max(0.0) / 2.0;
             for (i, o) in members.into_iter().enumerate() {
-                let starred = account_id(o).is_some_and(|a| social.locked.contains(&a));
                 let name = o.name().unwrap_or("?").to_owned();
-                panel.members.push((o.id, name, o.stat_int(stat::LEVEL).unwrap_or(0), starred));
+                let tint = member_color(o, world.player(), account_id(o), social);
+                panel.members.push((o.id, name, o.stat_int(stat::LEVEL).unwrap_or(0), tint));
                 panel.buttons.push((Button::Member(o.id), ia(4.0, top + MEMBER_PITCH * i as f32, 176.0, MEMBER_ROW_H)));
             }
         }
@@ -1431,7 +1466,13 @@ impl Panel {
                 let acc = account_id(p);
                 opts.push(if acc.as_ref().is_some_and(|a| social.locked.contains(a)) { MenuOpt::Unlock } else { MenuOpt::Lock });
                 opts.extend([MenuOpt::Whisper, MenuOpt::Trade, MenuOpt::Party]);
-                opts.push(if acc.as_ref().is_some_and(|a| social.ignored.contains(a)) { MenuOpt::Unignore } else { MenuOpt::Ignore });
+                opts.push(if acc.as_ref().is_some_and(|a| social.ignored.contains(a)) {
+                    MenuOpt::Unignore
+                } else if state.ignore_asked == Some(id) {
+                    MenuOpt::ConfirmIgnore
+                } else {
+                    MenuOpt::Ignore
+                });
                 let s = lay.s;
                 let (w, row) = (160.0 * s, 28.0 * s);
                 let h = row * opts.len() as f32 + 34.0 * s;
@@ -1504,11 +1545,21 @@ impl Panel {
         }
         // The player menu: an option, or a click anywhere else closes it.
         if let Some(r) = self.menu_rect {
-            state.menu = None;
             // Only the menu's own options: it lies over the panel's buttons.
             let option = self.buttons.iter().find(|(b, r)| matches!(b, Button::Menu(..)) && inside(*r, pos));
+            // Ignore asks first: the menu stays open, the option asking to confirm.
+            if let Some((Button::Menu(MenuOpt::Ignore, id), _)) = option {
+                state.ignore_asked = Some(*id);
+                return true;
+            }
+            state.menu = None;
+            state.ignore_asked = None;
             if let Some((b, _)) = option {
-                actions.push(Action::Button(*b));
+                let b = match *b {
+                    Button::Menu(MenuOpt::ConfirmIgnore, id) => Button::Menu(MenuOpt::Ignore, id),
+                    b => b,
+                };
+                actions.push(Action::Button(b));
             }
             return inside(r, pos) || self.on_hud(lay, pos);
         }
@@ -1736,7 +1787,7 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
         } else if !panel.members.is_empty() {
             ui.label(tr("Nearby players"), ib[0] + 6.0 * s, iy(3.0), lay.font(11.0), true, color::TEXT_MUTED);
             let classes = crate::stars::class_count(ui.data);
-            for (id, name, level, starred) in &panel.members {
+            for (id, name, level, tint) in &panel.members {
                 let br = panel.buttons.iter().find(|(b, _)| *b == Button::Member(*id)).map(|(_, r)| *r).unwrap_or([0.0; 4]);
                 if inside(br, mouse) {
                     theme::fill(ui.renderer, br, 3.0 * s, 0xFFFFFF, 0.07);
@@ -1759,8 +1810,7 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
                     draw_mini_portrait(ui, p, x + 8.0 * s, cy, s);
                     x += 20.0 * s;
                 }
-                // A locked player's name in gold.
-                ui.label(name, x, y, size, true, if *starred { 0xFFD24A } else { color::TEXT });
+                ui.label(name, x, y, size, true, *tint);
                 let lv = format!("{level}");
                 let lw = ui.measure(&lv, size, false);
                 let lx = br[0] + br[2] - lw - 4.0 * s;
@@ -2406,6 +2456,65 @@ pub fn corruption_lines(data: &GameData, item: i32, corruption: [i32; 4], revers
     lines
 }
 
+/// A Realmforged item's colour in its tooltip: the realm's violet-gold.
+pub const REALMFORGED: u32 = 0xE8B8FF;
+
+/// The Realmforged section of an item's tooltip (`bsk_data::realm`): the form it was forged in
+/// and what it does, its temper and whether it has awakened, the other form it can be re-formed
+/// into, who forged it, its Chronicle and the Realm Bond. A line's UT gets a line on what the
+/// Realmforge makes of it. `item_data` is its slot's data; `bond` whether we're in a realm.
+pub fn realm_lines(data: &GameData, item: i32, item_data: &str, bond: bool) -> Vec<Line> {
+    use bsk_data::realm;
+    let mut lines = Vec::new();
+    let Some(desc) = data.objects.get(&(item as u16)) else { return lines };
+    let xml = &desc.xml;
+    let Some((_, _, _, forged)) = realm::line(xml) else { return lines };
+    if !xml.has("Realmforged") {
+        lines.push(Line::gap());
+        lines.push(Line::new(&tf!("The Realmforge makes it into the {item}.", item = forged), 12.0, false, REALMFORGED));
+        return lines;
+    }
+    lines.push(Line::gap());
+    lines.push(Line { band: Some(REALMFORGED), ..Line::new(tr("Realmforged"), 13.0, true, REALMFORGED) });
+    let forms = realm::forms(xml);
+    let chosen = realm::form(item_data);
+    let temper = realm::temper(item_data);
+    if let Some(&(name, what, awakened)) = forms.get(chosen) {
+        lines.push(Line::new(name, 13.0, true, color::GOLD));
+        lines.push(Line::new(what, 12.0, false, DESCRIPTION));
+        if realm::awakened(temper) {
+            lines.push(Line::new(&tf!("Awakened: {what}", what = awakened), 12.0, false, color::GOOD));
+        } else {
+            lines.push(Line::new(&tf!("Awakens at rank III: {what}", what = awakened), 12.0, false, ATTR));
+        }
+    }
+    let ranks = ["", "I", "II", "III", "IV", "V"];
+    let rank = if temper > 0 { tf!("Tempered to rank {rank} of V", rank = ranks[temper as usize]) } else { tr("Not tempered yet").to_owned() };
+    lines.push(Line::new(&rank, 12.0, false, if temper > 0 { VALUE } else { ATTR }));
+    if let Some(&(other, _, _)) = forms.get(1 - chosen) {
+        lines.push(Line::new(&tf!("Can be re-formed into {form} at the Realmforge.", form = other), 11.0, false, ATTR));
+    }
+    let [events, gods, realms] = realm::chronicle(item_data);
+    let m = realm::milestone(events);
+    if m > 0 {
+        lines.push(Line::new(&tf!("{title}: {events} event bosses defeated", title = realm::MILESTONES[m - 1].1, events), 12.0, true, color::GOLD));
+    }
+    if events + gods + realms > 0 {
+        lines.push(Line::new(&tf!("Chronicle: {events} event bosses, {gods} gods, {realms} realms closed", events, gods, realms), 11.0, false, ATTR));
+    }
+    if let Some(name) = realm::forger(item_data) {
+        lines.push(Line::new(&tf!("Forged by {name}", name), 11.0, false, ATTR));
+    }
+    let weapon = desc.xml.has("Projectile") && !desc.xml.has("Activate");
+    let bond_text = if weapon {
+        tf!("Realm Bond: +{damage}% damage and +{power}% to its power in a realm", damage = realm::BOND_DAMAGE, power = realm::BOND_POWER)
+    } else {
+        tf!("Realm Bond: +{power}% to its power in a realm", power = realm::BOND_POWER)
+    };
+    lines.push(Line::new(&bond_text, 11.0, false, if bond { color::GOOD } else { ATTR }));
+    lines
+}
+
 /// How far in from a slot's edge its contents start when it carries imprints (their border).
 pub(crate) fn imprint_border(s: f32) -> f32 {
     (2.0 * s).round().max(2.0) + s.round().max(1.0)
@@ -2414,7 +2523,7 @@ pub(crate) fn imprint_border(s: f32) -> f32 {
 /// The Imprints section at the foot of an item's tooltip: a bar with its title, each imprint's
 /// name in its colour and what it does, then a bar with what they change on the item (its numbers
 /// before and after). Imprints only work on Enthroned gear.
-pub fn imprint_lines(data: &GameData, item: i32, imprints: [u32; 4]) -> Vec<Line> {
+pub fn imprint_lines(data: &GameData, item: i32, imprints: [u32; 4], me: Option<&GameObj>) -> Vec<Line> {
     use bsk_data::imprint::{self, Kind};
     let mut lines = Vec::new();
     let Some(desc) = data.objects.get(&(item as u16)) else { return lines };
@@ -2503,6 +2612,10 @@ pub fn imprint_lines(data: &GameData, item: i32, imprints: [u32; 4]) -> Vec<Line
     for (stat, n) in added.into_iter().filter(|&(_, n)| n != 0) {
         diff.push(Line::new(&tf!("+{n} {stat}", n, stat = stat_name(stat)), 12.0, false, color::GOOD));
     }
+    // the Apotheosis imprint's share of the player's stats, with their gear as it is now
+    if let Some(change) = me.and_then(|me| apotheosis_change(data, me, item, fitting[Kind::Apotheosis as usize])) {
+        diff.extend(stat_change_lines(change));
+    }
     if guarded {
         diff.push(Line::new(tr("Its own stats become +20 Maximum HP and +1 to every other stat"), 12.0, false, color::DANGER));
     }
@@ -2513,13 +2626,99 @@ pub fn imprint_lines(data: &GameData, item: i32, imprints: [u32; 4]) -> Vec<Line
     lines
 }
 
+/// The boost stat ids by stat index (as [`STAT_IDS`]).
+const BOOST_IDS: [u8; 8] = [
+    stat::MAX_HP_BOOST,
+    stat::MAX_MP_BOOST,
+    stat::ATTACK_BOOST,
+    stat::DEFENSE_BOOST,
+    stat::SPEED_BOOST,
+    stat::DEXTERITY_BOOST,
+    stat::VITALITY_BOOST,
+    stat::WISDOM_BOOST,
+];
+
+/// What an item adds to a stat (its `ActivateOnEquip` IncrementStat, by stat id).
+fn own_stat(data: &GameData, item: i32, stat: i32) -> i32 {
+    data.objects.get(&(item as u16)).map_or(0, |d| {
+        d.xml
+            .children_named("ActivateOnEquip")
+            .filter(|a| a.text.trim() == "IncrementStat" && a.attr_int("stat", -1) == stat)
+            .map(|a| a.attr_int("amount", 0))
+            .sum()
+    })
+}
+
+/// What an Apotheosis imprint (a stored value) on an item does to the player's stats, by stat
+/// index: worn, with the rest of their gear and boosts as they are now (an item not worn taking the
+/// place of the one worn in its slot). None when it's no Apotheosis imprint or doesn't work there.
+/// The server scales the boosts last (`BoostStatManager.ApplyImprintScaling`), so what gear adds
+/// before that is worked back from the stats shown.
+pub fn apotheosis_change(data: &GameData, me: &GameObj, item: i32, value: u32) -> Option<[i32; 8]> {
+    use bsk_data::imprint::{self, Kind, Scaling};
+    let imp = imprint::get(value as i64).filter(|i| i.kind == Kind::Apotheosis)?;
+    let slot = match imp.id {
+        imprint::APOTHEOSIS_OF_MIGHT => 0,
+        imprint::APOTHEOSIS_OF_WARD => 2,
+        _ => 3,
+    };
+    let works = |item: i32, value: u32| {
+        data.objects.get(&(item as u16)).is_some_and(|d| d.xml.has("Ascended") && imprint::get(value as i64).is_some_and(|i| i.fits(d.xml.int("SlotType", 0))))
+    };
+    if !works(item, value) {
+        return None;
+    }
+    let worn = |s: u8| me.stat_int(slot_stat(s)).filter(|&t| t > 0);
+    // the scaling the stats show now, and without the slot's
+    let (mut now, mut others) = (Scaling::default(), Scaling::default());
+    for s in 0..4u8 {
+        let Some(t) = worn(s) else { continue };
+        for v in slot_imprints(me, s) {
+            if imprint::get(v as i64).is_some_and(|i| i.kind == Kind::Apotheosis) && works(t, v) {
+                now.add(v);
+                if s != slot {
+                    others.add(v);
+                }
+            }
+        }
+    }
+    let mut with = others;
+    with.add(value);
+    let swapped = worn(slot) != Some(item);
+    let mut out = [0; 8];
+    for (i, o) in out.iter_mut().enumerate() {
+        let shown = me.stat_int(BOOST_IDS[i]).unwrap_or(0);
+        let base = me.stat_int(STAT_IDS[i] as u8).unwrap_or(0) - shown;
+        let mut added = now.unboost(i, base, shown);
+        if swapped {
+            added += own_stat(data, item, STAT_IDS[i]) - worn(slot).map_or(0, |t| own_stat(data, t, STAT_IDS[i]));
+        }
+        *o = with.boost(i, base, added) - others.boost(i, base, added);
+    }
+    Some(out)
+}
+
+/// A line for each stat a change raises (green) or lowers (red).
+fn stat_change_lines(change: [i32; 8]) -> Vec<Line> {
+    let mut lines = Vec::new();
+    for (i, n) in change.into_iter().enumerate().filter(|&(_, n)| n != 0) {
+        let stat = stat_name(STAT_IDS[i]);
+        lines.push(if n > 0 {
+            Line::new(&tf!("+{n} {stat}", n, stat), 12.0, false, color::GOOD)
+        } else {
+            Line::new(&tf!("-{n} {stat}", n = -n, stat), 12.0, false, color::DANGER)
+        });
+    }
+    lines
+}
+
 /// The player's portrait (`Player.getPortrait`): the class (or skin) standing, dyed.
 fn draw_portrait(ui: &mut Ui, lay: &Layout, me: &GameObj, cx: f32, cy: f32) {
     draw_character(ui, me, cx, cy, ((60.0 * lay.s * 0.8).round() as i32).max(1));
 }
 
 /// A player's character small enough for a list row (the 8-pixel sprite at about twice size).
-fn draw_mini_portrait(ui: &mut Ui, p: &GameObj, cx: f32, cy: f32, s: f32) {
+pub fn draw_mini_portrait(ui: &mut Ui, p: &GameObj, cx: f32, cy: f32, s: f32) {
     draw_character(ui, p, cx, cy, (((40.0 * s) / 5.0).round() as i32 * 5).max(5));
 }
 
@@ -2773,7 +2972,8 @@ pub fn draw_overlay(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, sta
     // The card kept open by a right-click, and the tooltip of the item under the mouse on it.
     if let Some((id, r)) = panel.pinned {
         if let Some(p) = world.objects.get(&id) {
-            draw_player_card(ui, lay, p, r, true);
+            let pet = pet_of(world, id);
+            let stone = draw_player_card(ui, lay, p, pet, r, Some(mouse));
             if inside(r, mouse) {
                 let slots = player_card_slots(lay, p, r);
                 let slot = (0..4u8).find(|&i| inside(slots[i as usize], mouse));
@@ -2781,8 +2981,24 @@ pub fn draw_overlay(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, sta
                 if let (Some(i), true) = (slot, item > 0) {
                     let imprints = slot_imprints(p, i);
                     let mut lines = item_tooltip_imprinted(ui.data, item, world.player(), SlotKind::Shop, imprints);
-                    lines.extend(imprint_lines(ui.data, item, imprints));
+                    lines.extend(imprint_lines(ui.data, item, imprints, None));
                     draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
+                } else if inside(player_card_pet_slot(lay, p, r), mouse) {
+                    match stone {
+                        Some(stone) => {
+                            let lines = item_tooltip(ui.data, stone, world.player(), SlotKind::Shop);
+                            draw_tooltip(ui, lay, &lines, Some(stone), crate::screens::tier_edge(ui.data, stone), mouse);
+                        }
+                        None if pet.is_none() => draw_key_hint(ui, lay, tr("No pet out"), "", mouse),
+                        None => {}
+                    }
+                } else if let Some(k) = player_card_chips(lay, p, r).iter().position(|c| inside(*c, mouse)) {
+                    // the stat's whole value, gear and all (from a server that sends it)
+                    if let (label, Some(value)) = card_stats(p)[k] {
+                        let line = tf!("{value} {stat}", value, stat = label);
+                        let c = stat_tone(p, k + 2).flatten().unwrap_or(color::TEXT);
+                        draw_tooltip(ui, lay, &[Line::new(&line, 14.0, true, c)], None, None, mouse);
+                    }
                 }
                 return;
             }
@@ -2795,14 +3011,14 @@ pub fn draw_overlay(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, sta
     });
     let hovered = |id: i32| panel.pinned.is_none_or(|(p, _)| p != id);
     if let Some(p) = member.filter(|&id| hovered(id)).and_then(|id| world.objects.get(&id)) {
-        draw_player_card(ui, lay, p, player_card_rect(lay, p, mouse), false);
+        draw_player_card(ui, lay, p, pet_of(world, p.id), player_card_rect(lay, p, mouse), None);
         return;
     }
     // Players under the mouse on the minimap (`PlayerGroupToolTip`): one is shown in full.
     let near = panel.minimap_players_at(mouse, lay.s);
     if let [(id, _, _)] = near.as_slice() {
         if let Some(p) = world.objects.get(id).filter(|_| hovered(*id)) {
-            draw_player_card(ui, lay, p, player_card_rect(lay, p, mouse), false);
+            draw_player_card(ui, lay, p, pet_of(world, p.id), player_card_rect(lay, p, mouse), None);
             return;
         }
     }
@@ -2848,8 +3064,10 @@ pub fn draw_overlay(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, sta
         if let Some(n) = slot.doses {
             set_doses(&mut lines, n);
         }
-        lines.extend(imprint_lines(ui.data, slot.item, slot.imprints));
+        lines.extend(imprint_lines(ui.data, slot.item, slot.imprints, me.filter(|m| m.id == slot.owner)));
         lines.extend(corrupted);
+        let item_data = world.objects.get(&slot.owner).and_then(|o| o.stat_str(slot_data_stat(slot.index))).unwrap_or("");
+        lines.extend(realm_lines(ui.data, slot.item, item_data, world.realm_bond));
         lines
     } else {
         let text = match slot.kind {
@@ -2870,7 +3088,7 @@ fn has_guild(p: &GameObj) -> bool {
 /// Where a player's card sits, beside the mouse at `mouse`.
 fn player_card_rect(lay: &Layout, p: &GameObj, mouse: (f64, f64)) -> [f32; 4] {
     let s = lay.s;
-    let (w, h) = (230.0 * s, if has_guild(p) { 189.0 } else { 174.0 } * s);
+    let (w, h) = (242.0 * s, if has_guild(p) { 189.0 } else { 174.0 } * s);
     let (mut x0, mut y0) = (mouse.0 as f32 + 16.0 * s, mouse.1 as f32 + 8.0 * s);
     if x0 + w > lay.w {
         x0 = mouse.0 as f32 - w - 8.0 * s;
@@ -2888,19 +3106,95 @@ fn player_card_slots(lay: &Layout, p: &GameObj, r: [f32; 4]) -> [[f32; 4]; 4] {
     std::array::from_fn(|i| [r[0] + 10.0 * s + i as f32 * 44.0 * s, sy, 40.0 * s, 40.0 * s])
 }
 
-/// `PlayerToolTip`: a player's name, guild, level and class, health and magic, how far their
-/// stats are maxed (gold, orange past it, deep red at the Infernal potions' end), and the four
-/// items they wear, in a box at `r`; `pinned` when a right-click keeps it open.
-fn draw_player_card(ui: &mut Ui, lay: &Layout, p: &GameObj, r: [f32; 4], pinned: bool) {
+/// Their pet's slot on the card, a little apart after the equipment.
+fn player_card_pet_slot(lay: &Layout, p: &GameObj, r: [f32; 4]) -> [f32; 4] {
     let s = lay.s;
+    let last = player_card_slots(lay, p, r)[3];
+    [last[0] + last[2] + 10.0 * s, last[1], 40.0 * s, 40.0 * s]
+}
+
+/// The six stats' chips on the card (ATT, DEF, SPD, DEX, VIT, WIS).
+fn player_card_chips(lay: &Layout, p: &GameObj, r: [f32; 4]) -> [[f32; 4]; 6] {
+    let s = lay.s;
+    let pad = 10.0 * s;
+    let cw = (r[2] - 2.0 * pad - 5.0 * 4.0 * s) / 6.0;
+    let cy = r[1] + pad + if has_guild(p) { 89.0 } else { 74.0 } * s;
+    std::array::from_fn(|k| [r[0] + pad + k as f32 * (cw + 4.0 * s), cy, cw, 15.0 * s])
+}
+
+/// The six stats' labels and whole values (gear and all), in the chips' order; a value is
+/// `None` from a server that doesn't send other players' stats.
+fn card_stats(p: &GameObj) -> [(&'static str, Option<i32>); 6] {
+    [
+        (tr("ATT"), p.stat_int(stat::ATTACK)),
+        (tr("DEF"), p.stat_int(stat::DEFENSE)),
+        (tr("SPD"), p.stat_int(stat::SPEED)),
+        (tr("DEX"), p.stat_int(stat::DEXTERITY)),
+        (tr("VIT"), p.stat_int(stat::VITALITY)),
+        (tr("WIS"), p.stat_int(stat::WISDOM)),
+    ]
+}
+
+/// The pet following the player `owner` in `world`, if they have one out.
+pub fn pet_of(world: &World, owner: i32) -> Option<&GameObj> {
+    world.objects.values().find(|o| o.pet_owner() == Some(owner) && !o.dead)
+}
+
+thread_local! {
+    /// Each pet's stone (the item whose PermaPet gives it), once looked for; 0 for none.
+    static PET_STONES: std::cell::RefCell<HashMap<u16, i32>> = std::cell::RefCell::new(HashMap::new());
+}
+
+/// The stone of the pet `pet` (an object type): the item whose PermaPet gives it.
+pub fn pet_stone(data: &GameData, pet: u16) -> Option<i32> {
+    let stone = PET_STONES.with(|c| {
+        *c.borrow_mut().entry(pet).or_insert_with(|| {
+            let Some(id) = data.objects.get(&pet).map(|d| d.id.as_str()) else { return 0 };
+            data.objects
+                .iter()
+                .filter(|(_, d)| d.xml.children_named("Activate").any(|a| a.text.trim() == "PermaPet" && a.attr("objectId") == Some(id)))
+                .map(|(&t, _)| t as i32)
+                .min()
+                .unwrap_or(0)
+        })
+    });
+    (stone > 0).then_some(stone)
+}
+
+/// A pet's slot at `sr`: the pet itself in it (or empty), lit under the mouse. Its stone, for
+/// the tooltip, when the mouse is `over` it.
+pub fn draw_pet_slot(ui: &mut Ui, pet: Option<&GameObj>, sr: [f32; 4], over: bool, s: f32) -> Option<i32> {
+    let stone = pet.and_then(|p| pet_stone(ui.data, p.object_type));
+    ui.slot_box(sr, stone.and_then(|t| crate::screens::tier_edge(ui.data, t)), over && pet.is_some(), s);
+    match pet {
+        Some(p) => object_icon(ui, p.object_type, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, sr[3] * 0.62),
+        None => {}
+    }
+    stone.filter(|_| over)
+}
+
+/// `PlayerToolTip`: a player's character (their skin) beside their name, guild, level and
+/// class, health and magic, how far their stats are maxed (gold, orange past it, deep red at the
+/// Infernal potions' end), the four items they wear and their pet, in a box at `r`. `mouse` when
+/// a right-click keeps it open (the stat under it lit). Their pet's stone, for its tooltip.
+fn draw_player_card(ui: &mut Ui, lay: &Layout, p: &GameObj, pet: Option<&GameObj>, r: [f32; 4], mouse: Option<(f64, f64)>) -> Option<i32> {
+    let s = lay.s;
+    let pinned = mouse.is_some();
     let (w, pad) = (r[2], 10.0 * s);
     theme::shadow(ui.renderer, r, 8.0 * s, 12.0 * s, 0.5);
     theme::frame(ui.renderer, r, 8.0 * s, s.max(1.0), (color::BORDER_HI, 0.9), ((color::PANEL_TOP, 0.97), (color::PANEL_BOTTOM, 0.98)));
-    let (x, y) = (r[0] + pad, r[1] + pad);
+    let (x0, y) = (r[0] + pad, r[1] + pad);
+    // their character as they look (skin and dyes), the same size whatever the skin's sprite,
+    // left of the name and level
+    let portrait = 30.0 * s;
+    theme::fill(ui.renderer, [x0, y, portrait, portrait + 2.0 * s], 6.0 * s, color::CHIP, 1.0);
+    draw_character(ui, p, x0 + portrait / 2.0, y + portrait / 2.0 + 3.0 * s, (((50.0 * s) / 5.0).round() as i32 * 5).max(5));
+    let x = x0 + portrait + 6.0 * s;
     let stat = |id: u8| p.stat_int(id).unwrap_or(0);
     let name = p.name().unwrap_or("?");
     let chosen = stat(56) != 0;
-    ui.label(name, x, y, lay.font(15.0), true, if chosen { 0xFCDF00 } else { 0xFFFFFF });
+    // (room left for their rank at the top right)
+    ui.label_fit(name, x, y, r[0] + w - pad - 44.0 * s - x, lay.font(15.0), true, if chosen { 0xFCDF00 } else { 0xFFFFFF });
     // Their rank (`RankText`), at the top right.
     let stars = stat(30);
     if stars >= 0 {
@@ -2913,8 +3207,9 @@ fn draw_player_card(ui: &mut Ui, lay: &Layout, p: &GameObj, r: [f32; 4], pinned:
     }
     let class = ui.data.objects.get(&p.object_type).map_or("", |d| d.display_id.as_str()).to_owned();
     let info = tf!("Level {level} {class}", level = stat(stat::LEVEL), class);
-    ui.label(&info, x, y + 20.0 * s, lay.font(11.5), false, color::TEXT_DIM);
+    ui.label_fit(&info, x, y + 20.0 * s, r[0] + w - pad - x, lay.font(11.5), false, color::TEXT_DIM);
     let mut by = y + 36.0 * s;
+    let x = x0;
     if let Some(guild) = p.stat_str(62).filter(|_| has_guild(p)) {
         let guild_rank = stat(crate::npc::stat::GUILD_RANK);
         ui.tile_icon("lofiInterfaceBig", crate::npc::rank_icon(guild_rank), 26, x + 7.0 * s, by + 6.5 * s, s);
@@ -2942,14 +3237,15 @@ fn draw_player_card(ui: &mut Ui, lay: &Layout, p: &GameObj, r: [f32; 4], pinned:
     let tone = |i: usize| stat_tone(p, i).flatten();
     bar(ui, by, tr("HP"), stat(stat::HP), stat(stat::MAX_HP), 0xE03434, tone(0), stat(crate::ward::WARD));
     bar(ui, by + 18.0 * s, tr("MP"), stat(stat::MP), stat(stat::MAX_MP), 0x3A6FE0, tone(1), 0);
-    // the six other stats, each lit in its tone (dim below its maximum)
-    let labels = [tr("ATT"), tr("DEF"), tr("SPD"), tr("DEX"), tr("VIT"), tr("WIS")];
-    let cw = (w - 2.0 * pad - 5.0 * 4.0 * s) / 6.0;
-    let cy = by + 38.0 * s;
-    for (k, label) in labels.into_iter().enumerate() {
-        let cr = [x + k as f32 * (cw + 4.0 * s), cy, cw, 15.0 * s];
+    // the six other stats, each lit in its tone (dim below its maximum); on a card kept open,
+    // the one under the mouse shows its value (`draw_overlay`)
+    let chips = player_card_chips(lay, p, r);
+    let cw = chips[0][2];
+    for (k, (label, value)) in card_stats(p).into_iter().enumerate() {
+        let cr = chips[k];
         let t = tone(k + 2);
-        theme::fill(ui.renderer, cr, 4.0 * s, t.unwrap_or(color::CHIP), if t.is_some() { 0.22 } else { 1.0 });
+        let lit = value.is_some() && mouse.is_some_and(|m| inside(cr, m));
+        theme::fill(ui.renderer, cr, 4.0 * s, t.unwrap_or(color::CHIP), if lit { 0.5 } else if t.is_some() { 0.22 } else { 1.0 });
         let size = lay.font(9.5);
         let lw = ui.measure(label, size, true);
         ui.label(label, cr[0] + (cw - lw) / 2.0, cr[1] + (cr[3] - size * 1.22) / 2.0, size, true, t.unwrap_or(color::TEXT_MUTED));
@@ -2965,8 +3261,12 @@ fn draw_player_card(ui: &mut Ui, lay: &Layout, p: &GameObj, r: [f32; 4], pinned:
             draw_imprint_marks(ui, slot_imprints(p, i), sr, s);
         }
     }
+    let pet_slot = player_card_pet_slot(lay, p, r);
+    draw_pet_slot(ui, pet, pet_slot, mouse.is_some_and(|m| inside(pet_slot, m)), s);
+    let stone = pet.and_then(|p| pet_stone(ui.data, p.object_type));
     let hint = if pinned { tr("Hover an item to see it, right-click to close") } else { tr("Right-click to keep open") };
     ui.label(hint, x, slots[0][1] + 44.0 * s, lay.font(10.0), false, color::TEXT_MUTED);
+    stone
 }
 
 /// One line of a tooltip: one or more pieces, each in its colour.
@@ -3237,16 +3537,26 @@ fn activate_rows(a: &bsk_data::xml::Element, share: f64) -> (String, Vec<(String
         }
         // a Sharklord's oceanic spell (the server's `Player.Maw.cs`: `FeedMax`, `FrenzyMax`,
         // `FrenzySpeed`, `FrenzyBloodHits`, `MegalodonPercent`)
-        // a Vaelith's wings (the server's `Player.Judgement.cs`: `PlumeMax`)
+        // a Vaelith's wings (the server's `Player.Judgement.cs`: the blows caught thrown back)
         "Judgement" => {
             let r = vec![
-                row(tr("Guard"), tf!("{time} folded in your wings, taking {p}% less from every hit", time = secs(num("duration")), p = a.attr_int("guardPercent", 0))),
+                row(tr("Guard"), tf!("{time} folded in your wings: nothing hurts you for {first}, then every hit takes {p}% less", time = secs(num("duration")), first = secs(num("invuln")), p = a.attr_int("guardPercent", 0))),
                 row(tr("Lances"), tf!("{n} lances, {damage} damage each, up to {range}", n = a.attr_int("blades", 3), damage = num("lanceDamage"), range = sqrs(num("maxDistance")))),
-                row("", tf!("Each blow your wings take adds one more, up to {n}", n = 3)),
+                row(tr("Thrown back"), tf!("Every shot your wings catch flies back at whoever fired it, {p}% of its damage", p = a.attr_int("reflectPercent", 0))),
                 row(tr("Burst"), tf!("{n} damage within {range}", n = num("impactDamage"), range = sqrs(num("radius")))),
-                row("", tr("Cast again to open them at once, towards your new aim, for no MP").to_owned()),
             ];
             (tr("Wings of Judgement"), r)
+        }
+        // a Bard's lute (the server's `Player.Ballad.cs`: `BeatMs`, `NoteMp`, `CrescendoMax`)
+        "Ballad" => {
+            let beats = (num("duration") * 1000.0 / crate::particles::ballad::BEAT_MS as f64).floor().max(1.0) as i32;
+            let r = vec![
+                row(tr("Song"), tf!("{n} beats: allies within {party} Inspired, their shots flying {p}% further; a pulse of {damage} damage within {range} on each", n = beats, party = sqrs(num("range")), p = 25, damage = num("pulseDamage"), range = sqrs(num("radius")))),
+                row(tr("Notes"), tf!("Use it again on the beat ({mp} MP): {damage} damage where you aim, up to {range}", mp = crate::particles::ballad::NOTE_MP, damage = num("noteDamage"), range = sqrs(num("maxDistance")))),
+                row(tr("Crescendo"), tf!("Each note in time a step, up to {max}: allies' shots fly {p}% further a step, and +{n} Attack and Dexterity; a miss loses one", max = crate::particles::ballad::CRESCENDO_MAX, p = 5, n = a.attr_int("harmony", 1))),
+                row(tr("Finale"), tf!("In time at the top: {n} damage within {range}; allies healed {heal}, Berserk and at full reach for {time}", n = num("impactDamage"), range = sqrs(num("radius") * 1.6), heal = num("amount"), time = secs(num("condDuration")))),
+            ];
+            (tr("Ballad"), r)
         }
         "DeepMaw" => {
             let r = vec![
@@ -3770,7 +4080,8 @@ fn activate_detail(a: &bsk_data::xml::Element) -> String {
         "FlowStrike" => tr("Flows through your enemies and bursts like a fountain where you land").to_owned(),
         "DeepMaw" => tr("Sends a shark to bite where you aim, feeding you and working you into a Frenzy").to_owned(),
         "RoyalDecree" => tr("Condemns the enemies where you aim: those who bring them down hit harder").to_owned(),
-        "Judgement" => tr("Folds your wings round you: every blow they take becomes a lance, loosed when they open").to_owned(),
+        "Ballad" => tr("Strikes up a song that sends your allies' shots further: play it again on the beat to build a Crescendo and end in a Finale").to_owned(),
+        "Judgement" => tr("Folds your wings round you and catches every shot that strikes them, throwing them back when they open").to_owned(),
         "Pet" => tf!("Summons the pet {object}", object = text("objectId")),
         "RemoveNegativeConditions" => tf!("Removes negative conditions from allies within {range} sqrs", range = num("range")),
         "RemoveNegativeConditionsSelf" => tr("Removes your negative conditions").to_owned(),
@@ -3995,7 +4306,7 @@ pub fn draw_windows(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, soc
         }
         if let Some((item, imprints)) = hovered {
             let mut lines = item_tooltip_imprinted(ui.data, item, world.player(), SlotKind::Shop, imprints);
-            lines.extend(imprint_lines(ui.data, item, imprints));
+            lines.extend(imprint_lines(ui.data, item, imprints, world.player()));
             draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
         }
     }
@@ -4018,8 +4329,15 @@ pub fn draw_windows(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, soc
                 theme::fill(ui.renderer, *br, 4.0 * s, color::ACCENT, 0.22);
             }
             let size = lay.font(13.0);
-            let c = if matches!(opt, MenuOpt::Ignore) { 0xFF8A80 } else { color::TEXT };
-            ui.label(opt.label(), br[0] + 8.0 * s, br[1] + (br[3] - size * 1.22) / 2.0, size, false, c);
+            let (c, bold) = match opt {
+                MenuOpt::Ignore => (0xFF8A80, false),
+                MenuOpt::ConfirmIgnore => (color::DANGER, true),
+                _ => (color::TEXT, false),
+            };
+            if matches!(opt, MenuOpt::ConfirmIgnore) && !over {
+                theme::fill(ui.renderer, *br, 4.0 * s, color::DANGER, 0.14);
+            }
+            ui.label_fit(opt.label(), br[0] + 8.0 * s, br[1] + (br[3] - size * 1.22) / 2.0, br[2] - 12.0 * s, size, bold, c);
         }
     }
 }
@@ -4780,6 +5098,7 @@ impl HudState {
     /// Open the player menu for `id` at `pos` (a name clicked in the chat).
     pub fn open_menu(&mut self, id: i32, pos: (f64, f64)) {
         self.menu = Some((id, (pos.0 as f32, pos.1 as f32)));
+        self.ignore_asked = None;
     }
 }
 
@@ -5181,8 +5500,8 @@ pub fn draw_arena_round(ui: &mut Ui, lay: &Layout, fight: &bsk_proto::ArenaRound
 pub const ARENA_BANNER_MS: i32 = 4200;
 
 /// The banner over the world as a fight begins (its waves, its title large, its shape and twist
-/// and what they mean, its bosses' portraits), an Empowered boss rises, or a boss rush's next
-/// boss comes.
+/// and what they mean, its bosses' portraits), an Empowered boss rises, a boss rush's next
+/// boss comes, or a realm event comes Empowered (what it's worth, and a monster of it).
 pub fn draw_arena_banner(ui: &mut Ui, lay: &Layout, banner: &(bsk_proto::ArenaRound, i32), now: i32) {
     const EMPOWERED: u32 = 0xFF4FD8;
     let (b, at) = banner;
@@ -5200,6 +5519,7 @@ pub fn draw_arena_banner(ui: &mut Ui, lay: &Layout, banner: &(bsk_proto::ArenaRo
     let (kicker, kicker_color, title, title_color) = match b.kind {
         2 => (tr("EMPOWERED").to_owned(), EMPOWERED, tf!("{name} has risen!", name = first.title), EMPOWERED),
         3 => (tr("NEXT CHALLENGER").to_owned(), color::ACCENT_HI, first.title.clone(), color::TEXT),
+        4 => (tr("EMPOWERED EVENT").to_owned(), EMPOWERED, first.title.clone(), color::TEXT),
         _ => {
             let waves = if b.last_wave > b.wave { tf!("WAVES {from}–{to}", from = b.wave, to = b.last_wave) } else { tf!("WAVE {wave}", wave = b.wave) };
             let showdown = first.format == 4;
@@ -5226,6 +5546,10 @@ pub fn draw_arena_banner(ui: &mut Ui, lay: &Layout, banner: &(bsk_proto::ArenaRo
             let more = b.rounds.iter().skip(1).map(|r| r.title.as_str()).collect::<Vec<_>>().join(", ");
             notes.insert(0, (tf!("Then: {rounds}", rounds = more), color::TEXT_MUTED));
         }
+    }
+    if b.kind == 4 {
+        notes.push((tr("The realm's restless dead pour into it").to_owned(), color::TEXT_DIM));
+        notes.push((tr("Double cores  ·  three times the Realmforged chance").to_owned(), color::GOLD));
     }
     let bosses: Vec<u16> = b.rounds.iter().flat_map(|r| r.bosses.iter().copied()).take(6).collect();
     let portrait = 40.0 * s;
@@ -5445,6 +5769,42 @@ mod tests {
     use super::*;
 
     #[test]
+    fn ignore_asks_for_a_second_click() {
+        let lay = Layout::new(1920, 1080);
+        let menu = |opt: MenuOpt| Panel {
+            slots: Vec::new(),
+            buttons: vec![(Button::Menu(opt, 7), [100.0, 100.0, 140.0, 26.0])],
+            interact: None,
+            has_backpack: false,
+            shop_icon: None,
+            trade_rect: None,
+            menu_rect: Some([94.0, 70.0, 160.0, 64.0]),
+            pinned: None,
+            members: Vec::new(),
+            minimap_players: Vec::new(),
+            minimap: None,
+            history: Vec::new(),
+        };
+        let mut state = HudState { menu: Some((7, (94.0, 70.0))), ..Default::default() };
+        let mut actions = Vec::new();
+        // The first click only asks: the menu stays open and nothing is sent.
+        assert!(menu(MenuOpt::Ignore).press(&mut state, &lay, (110.0, 110.0), false, 0, &mut actions));
+        assert!(actions.is_empty());
+        assert_eq!(state.ignore_asked, Some(7));
+        assert!(state.menu.is_some());
+        // The second, on the option now asking to confirm, ignores them and closes the menu.
+        menu(MenuOpt::ConfirmIgnore).press(&mut state, &lay, (110.0, 110.0), false, 0, &mut actions);
+        assert!(matches!(actions.as_slice(), [Action::Button(Button::Menu(MenuOpt::Ignore, 7))]));
+        assert_eq!((state.menu, state.ignore_asked), (None, None));
+        // A click elsewhere after asking forgets the question.
+        let mut state = HudState { menu: Some((7, (94.0, 70.0))), ignore_asked: Some(7), ..Default::default() };
+        let mut actions = Vec::new();
+        menu(MenuOpt::ConfirmIgnore).press(&mut state, &lay, (600.0, 600.0), false, 0, &mut actions);
+        assert!(actions.is_empty());
+        assert_eq!((state.menu, state.ignore_asked), (None, None));
+    }
+
+    #[test]
     fn glass_lines_are_marked_and_local() {
         let line = |recipient: &str| ChatLine { name: "Seer".into(), recipient: recipient.into(), text: "nice dodge".into(), name_color: 0, text_color: 0, stars: 3, title: 0, at: 0 };
         let pieces = line("*Glass*").pieces("Me");
@@ -5475,6 +5835,55 @@ mod tests {
         };
         assert_eq!(text(0x7001).last().map(String::as_str), Some("Sprite by Painter"));
         assert!(!text(0x7002).iter().any(|l| l.starts_with("Sprite by")));
+    }
+
+    #[test]
+    fn apotheosis_of_balance_shows_what_it_changes() {
+        use bsk_data::imprint::{with_choice, APOTHEOSIS_OF_BALANCE};
+        let mut data = GameData::default();
+        data.add_objects(
+            r#"<Objects>
+                <Object type="0x20" id="Hero"><Class>Player</Class><Player/></Object>
+                <Object type="0x7101" id="Worn Ring"><Class>Equipment</Class><Item/><SlotType>9</SlotType><Ascended/>
+                    <ActivateOnEquip stat="0" amount="200">IncrementStat</ActivateOnEquip>
+                    <ActivateOnEquip stat="26" amount="10">IncrementStat</ActivateOnEquip>
+                    <ActivateOnEquip stat="27" amount="10">IncrementStat</ActivateOnEquip></Object>
+                <Object type="0x7102" id="Other Ring"><Class>Equipment</Class><Item/><SlotType>9</SlotType><Ascended/>
+                    <ActivateOnEquip stat="0" amount="100">IncrementStat</ActivateOnEquip></Object>
+            </Objects>"#,
+        )
+        .unwrap();
+        // HP raised, Vitality and Wisdom lowered, on the worn ring: the server's boosts are then
+        // HP 200 + 20, Vitality (40 + 10) less 10, Wisdom (50 + 10) less 12
+        let balance = with_choice(APOTHEOSIS_OF_BALANCE, 0, [6, 7]);
+        let int = |id: u8, v: i32| bsk_proto::StatData { id, value: bsk_proto::StatValue::Int(v) };
+        let stats = vec![
+            int(stat::MAX_HP, 920),
+            int(stat::MAX_HP_BOOST, 220),
+            int(stat::VITALITY, 40),
+            int(stat::VITALITY_BOOST, 0),
+            int(stat::WISDOM, 48),
+            int(stat::WISDOM_BOOST, -2),
+            int(slot_stat(3), 0x7101),
+            bsk_proto::StatData { id: slot_data_stat(3), value: bsk_proto::StatValue::Str(format!(r#"{{"Imprints":[0,0,0,{balance}]}}"#)) },
+        ];
+        let hero = bsk_proto::ObjectData {
+            object_type: 0x20,
+            status: bsk_proto::ObjectStatus { object_id: 1, pos: bsk_proto::WorldPos { x: 1.5, y: 1.5 }, stats: stats.into() },
+        };
+        let mut world = World::new(4, 4, "test", 1);
+        world.apply_update(&bsk_proto::Update { new_objs: vec![hero].into(), ..Default::default() }, &data, 0);
+        world.me = Some(1);
+        let me = world.player().unwrap();
+        assert_eq!(slot_imprints(me, 3)[3], balance);
+        assert_eq!(apotheosis_change(&data, me, 0x7101, balance), Some([20, 0, 0, 0, 0, 0, -10, -12]));
+        // another ring in its place: what it adds counts instead of the worn one's
+        assert_eq!(apotheosis_change(&data, me, 0x7102, balance), Some([10, 0, 0, 0, 0, 0, -8, -10]));
+        // and in the tooltip
+        let text: Vec<String> = imprint_lines(&data, 0x7101, [0, 0, 0, balance], Some(me)).iter().map(|l| l.pieces.iter().map(|p| p.0.as_str()).collect()).collect();
+        for want in ["+20 Maximum HP", "-10 Vitality", "-12 Wisdom"] {
+            assert!(text.iter().any(|l| l == want), "{want} in {text:?}");
+        }
     }
 
     #[test]

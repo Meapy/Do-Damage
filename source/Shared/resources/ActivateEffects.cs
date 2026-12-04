@@ -50,6 +50,7 @@
         FlowStrike,
         RoyalDecree,
         Judgement,
+        Ballad,
         DeepMaw,
         MonsterToss,
         PartyAOE,

@@ -9,7 +9,8 @@ namespace WorldServer.networking.packets.outgoing
     // encounter's name), its shape (ArenaFormat) and twist (ArenaTwist), and its bosses' types.
     public sealed class ArenaRoundMessage : OutgoingMessage
     {
-        public const byte Next = 0, Begins = 1, EmpoweredRises = 2, NextChallenger = 3;
+        // EmpoweredEvent: a realm event came Empowered (RealmManager.Empowered.cs), its title and a monster of it
+        public const byte Next = 0, Begins = 1, EmpoweredRises = 2, NextChallenger = 3, EmpoweredEvent = 4;
 
         public byte Kind { get; set; }
         public byte Season { get; set; }

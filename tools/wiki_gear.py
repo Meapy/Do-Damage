@@ -348,6 +348,22 @@ class Gear:
             items = " + ".join(("%d &times; " % n if n > 1 else "") + h.esc(d.name(i)) for i, n in counts.items())
             rows.append(("Divine Forge", "%s, %s fame%s" % (items, "{:,}".format(r["fame"]),
                                                              " (needs a Forge Amulet)" if r["advanced"] else "")))
+        # a realm event's signature line (tools/build_realm_lines.py): the Realmforge makes its UT
+        # from the event's core and its Realmforged item from the UT, in one of two forms
+        line = it["el"].find("RealmLine")
+        if line is not None:
+            prices = self.gen.realm_prices()
+            if it["el"].find("Realmforged") is None:
+                cores, stone, fame = prices["ut"]
+                rows.append(("Realmforge", "%d &times; %s + %d &times; Realmstone, %s fame" % (
+                    cores, h.esc(d.name(line.get("core"))), stone, "{:,}".format(fame))))
+            else:
+                cores, stone, fame = prices["forged"]
+                rows.append(("Realmforge", "%s + %d &times; %s + %d &times; Realmstone, %s fame" % (
+                    h.esc(d.name(line.get("ut"))), cores, h.esc(d.name(line.get("core"))), stone, "{:,}".format(fame))))
+                for f in it["el"].findall("RealmForm"):
+                    rows.append(("Form", "<b>%s</b>: %s <i>At rank III: %s</i>" % (
+                        h.esc(f.get("name", "")), h.esc((f.text or "").strip()), h.esc(f.get("awakened", "")))))
         if oid in self.starts:
             rows.append(("Starting gear", h.esc(", ".join(self.starts[oid]))))
         if oid in self.gear_gives:
@@ -599,15 +615,38 @@ class Gear:
                     "enemies are Armor Broken for 3s and you go Berserk for 4s; you can't be hurt while you flow, and each enemy struck on the way gives back a Chi, up to two"
                     % (n("maxDistance", "6"), n("totalDamage"), n("impactDamage"), n("radius"), n("amount"), n("range")))
         if e == "Judgement":
-            # a Vaelith's wings (Player.Judgement.cs): folded `duration`, `guardPercent` off each hit
-            # (after Frontline), each blow one more lance up to PlumeMax (3); then a burst and the
-            # lances fanned towards the cast's aim; a recast opens them at once, refunding the MP
-            return ("folds your wings round you for %ss: every hit takes %s%% less, and each blow they take adds a "
-                    "lance (up to 3 more); then they fly open, %s damage within %s tiles, and %s lances plus the "
-                    "blows taken fly where you aimed, %s damage each to every enemy in their way, up to %s tiles; "
-                    "cast again to open them at once towards your new aim, for no mana"
-                    % (n("duration"), n("guardPercent"), n("impactDamage"), n("radius"), n("blades", "3"),
-                       n("lanceDamage"), n("maxDistance", "7.5")))
+            # a Vaelith's wings (Player.Judgement.cs): folded `duration`, Invulnerable the first
+            # `invuln`, then `guardPercent` off each hit (after Frontline); every blow caught (up to
+            # ReturnMax, 12, the hardest kept) thrown back at its dealer for `reflectPercent` of its
+            # damage, at most ReturnCap (4) lances' worth; then a burst and the lances fanned
+            # towards the cast's aim
+            return ("folds your wings round you for %ss: nothing hurts you for the first %ss, then every hit takes "
+                    "%s%% less; they catch every shot or touch that strikes them (up to 12, the hardest kept). Then "
+                    "they fly open: %s damage within %s tiles, %s lances fly where you aimed, %s damage each to "
+                    "every enemy in their way, up to %s tiles, and every blow caught is thrown back at whoever "
+                    "dealt it for %s%% of its damage (at most %s)"
+                    % (n("duration"), n("invuln"), n("guardPercent"), n("impactDamage"), n("radius"),
+                       n("blades", "3"), n("lanceDamage"), n("maxDistance", "7.5"), n("reflectPercent"),
+                       int(float(g("lanceDamage") or 0)) * 4))
+        if e == "Ballad":
+            # a Bard's lute (Player.Ballad.cs): a beat every BeatMs (0.75s), each Inspiring allies
+            # within `range` (InspiredSpeed, 125%) and pulsing `pulseDamage` within `radius`; a note
+            # played again on the beat (NoteMp, judged PerfectMs / GoodMs, a Good GoodPercent) fires
+            # `noteDamage` up to `maxDistance` and raises the Crescendo (CrescendoMax, ResonanceStep
+            # 5% further a step, `harmony` Attack and Dexterity a step for HarmonyMs); in time at the
+            # top, the Finale (FinaleScale, `amount`, Berserk `condDuration`)
+            beats = max(1, round(float(g("duration") or 0) * 1000 / 750))
+            finale = ("%s damage within %g tiles, " % (n("impactDamage"), float(g("radius") or 0) * 1.6)
+                      if float(g("impactDamage") or 0) > 0 else "")
+            return ("strikes up a song of %d beats, one every 0.75s: on each, allies within %s tiles are Inspired "
+                    "(their shots fly 25%% further) and enemies within %s tiles take %s damage. Use it again on "
+                    "the beat (10 MP) to play a note: %s damage where you aim, up to %s tiles (60%% if a little "
+                    "off the beat), and a step of the Crescendo, up to 4: each step sends allies' shots 5%% further "
+                    "still and gives them +%s Attack and Dexterity; a note off the beat loses a step. A note in "
+                    "time at the top plays the Finale: %sallies healed %s HP and Berserk for %ss, their shots at "
+                    "full reach for at least 3s, and the song ends"
+                    % (beats, n("range"), n("radius"), n("pulseDamage"), n("noteDamage"), n("maxDistance", "8"),
+                       n("harmony"), finale, n("amount"), n("condDuration")))
         if e == "RoyalDecree":
             # a King's scepter (Player.Decree.cs): the seal falls DecreeFallMs after the cast, the
             # Condemned taking CondemnedPercent (5%) more damage; each that dies gives everyone who hurt it (and the King) a stack of

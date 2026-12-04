@@ -18,8 +18,8 @@ What it does:
   current version, or DISCORD_POSTED_UP_TO when that's set. Test publishes (--publish-to, the isolated stacks) write elsewhere and never
   reach that file, and without BSK_RELEASES it posts nothing.
 - A message in #server-status that it keeps up to date (players, 24-hour peak, uptime).
-- #marketplace: every new Marketplace listing (who, what, for how much), as the game's chat says
-  it too. Every 30 seconds it asks the account server for the listings after the last it posted
+- #marketplace: every new Marketplace listing (who, what, for how much), sale, auction bid and
+  win, as the game's chat says it too. Every 30 seconds it asks the account server for the listings after the last it posted
   (DiscordController, discord/market; the world servers keep the last 100 in Redis, market.feed).
   On its first start it only notes the newest, so old listings aren't posted. The channel is
   DISCORD_MARKET_CHANNEL, or else the server's channel named marketplace (setup_server.py makes it).
@@ -33,6 +33,12 @@ What it does:
   Members can't rename themselves: setup_server.py takes Change Nickname from @everyone. The bot
   needs Manage Roles and Manage Nicknames, and can't change the server's owner or anyone ranked
   above it.
+- Gilded members: a linked member whose game account has a Gilded Realm Pass this season has the
+  Gilded role. Every few minutes, and just after a season ends, the bot asks the account server
+  who that is (discord/gilded), gives them the role and takes it from the members it gave it to
+  who aren't any more: their season ended, or they unlinked. /link and /account give it at once.
+  It only takes the role from members it gave it to (kept in the state file), so one given by
+  hand stays.
 
 Settings (KEY=value lines in the --env file, or the environment):
     DISCORD_TOKEN            the bot's token (secret)
@@ -44,6 +50,8 @@ Settings (KEY=value lines in the --env file, or the environment):
     DISCORD_UPDATES_ROLE     the Updates role's id (pinged on releases, and /updates); empty: none
     DISCORD_VERIFIED_ROLE    the Verified role's id (members with a linked game account); empty: none,
                              and nicknames are left alone
+    DISCORD_GILDED_ROLE      the Gilded role's id (members with a Gilded Realm Pass); empty: the
+                             server's role named Gilded, if there is one, or none
     BSK_SITE                 the website (default https://dodmg.com)
     BSK_RELEASES             the published latest.json to watch; empty: no release posts
     DISCORD_STATE            the state file (default discord-state.json beside the --env file)
@@ -65,6 +73,10 @@ RELEASE_CHECK = 60
 UNLINK_CHECK = 60
 STATUS_REFRESH = 120
 MARKET_CHECK = 30
+GILDED_CHECK = 300
+# every this many checks, every Gilded member is looked at again, not just the new ones (one who
+# left the server and came back, or had the role taken by hand)
+GILDED_RECHECK_EVERY = 12
 
 
 def settings(path):
@@ -81,6 +93,7 @@ def settings(path):
         "market": num("DISCORD_MARKET_CHANNEL"),
         "role": num("DISCORD_UPDATES_ROLE"),
         "verified": num("DISCORD_VERIFIED_ROLE"),
+        "gilded": num("DISCORD_GILDED_ROLE"),
         "site": (env.get("BSK_SITE") or dodmg.SITE).rstrip("/"),
         "releases": env.get("BSK_RELEASES", ""),
         "state": state,
@@ -108,6 +121,16 @@ class State:
             json.dump(self.data, f, indent=1)
         os.replace(tmp, self.path)
 
+    def gilded(self):
+        """The members the bot gave the Gilded role to (Discord ids, as strings)."""
+        return set(self.data.get("gilded") or [])
+
+    def set_gilded(self, ids):
+        ids = sorted(ids)
+        if ids != sorted(self.data.get("gilded") or []):
+            self.data["gilded"] = ids
+            self.save()
+
     def newest_posted(self):
         return max(self.data["posted"], key=dodmg.version_key, default=None)
 
@@ -122,6 +145,23 @@ def to_post(state, version, posted_up_to):
         print("releases: first start, %s counts as posted" % state.newest_posted(), flush=True)
     newest = state.newest_posted()
     return not newest or dodmg.version_key(version) > dodmg.version_key(newest)
+
+
+def gilded_plan(want, given, recheck):
+    """What a Gilded role check does: (look_at, take), sets of Discord ids. want: the members
+    Gilded now; given: those the bot gave the role to. The new ones are looked at (to give them
+    the role), everyone Gilded on a recheck, and the role is taken from the given members who
+    aren't Gilded now."""
+    return (set(want) if recheck else set(want) - set(given)), set(given) - set(want)
+
+
+def season_end(answer):
+    """When the season in a discord/gilded answer ends (an aware datetime), or None."""
+    from datetime import datetime
+    try:
+        return datetime.fromisoformat(answer["Ends"].replace("Z", "+00:00")) if (answer or {}).get("Ends") else None
+    except ValueError:
+        return None
 
 
 def dry_run(cfg, version):
@@ -161,7 +201,8 @@ def dry_run(cfg, version):
                {"id": 3, "kind": "sold", "item": "Doom Bow", "price": 25000, "seller": "Tester", "buyer": "Some_one", "time": 1763164900},
                {"id": 4, "kind": "auction", "item": "Staff of the Cosmic Whole", "price": 5000, "buyout": 40000, "seller": "Tester", "hours": 72, "time": 1763164910},
                {"id": 5, "kind": "wanted", "item": "Potion of Life", "price": 800, "qty": 5, "buyer": "Some_one", "hours": 24, "time": 1763164920},
-               {"id": 6, "kind": "won", "item": "Staff of the Cosmic Whole", "price": 12000, "seller": "Tester", "buyer": "Some_one", "currency": "gold", "time": 1763165000}]
+               {"id": 6, "kind": "bid", "item": "Staff of the Cosmic Whole", "price": 6000, "seller": "Tester", "buyer": "Some_one", "time": 1763164950},
+               {"id": 7, "kind": "won", "item": "Staff of the Cosmic Whole", "price": 12000, "seller": "Tester", "buyer": "Some_one", "currency": "gold", "time": 1763165000}]
     for msg in dodmg.market_messages(made_up[:1]) + dodmg.market_messages(made_up):
         print(json.dumps(msg, indent=1, ensure_ascii=False))
     print("=== /link (no code) ===")
@@ -191,9 +232,14 @@ def try_command(cfg, member, line):
     (for an isolated stack: BSK_ACCOUNT and BSK_LINK_SECRET in the --env file)."""
     sys.stdout.reconfigure(encoding="utf-8")
     words = line.split()
-    what = {"link": "link", "unlink": "unlink", "account": "account", "resetpassword": "resetPassword"}.get(words[0].lower() if words else "")
+    what = {"link": "link", "unlink": "unlink", "account": "account", "resetpassword": "resetPassword",
+            "gilded": "gilded"}.get(words[0].lower() if words else "")
     if what is None:
-        sys.exit("--try takes: link <code>, account, resetpassword or unlink")
+        sys.exit("--try takes: link <code>, account, resetpassword, unlink or gilded")
+    if what == "gilded":
+        answer, error = dodmg.Accounts(cfg["account"], cfg["link_secret"])("gilded", 0)
+        print(error or "Gilded now: %s (the season ends %s)" % (answer.get("Ids") or "nobody", answer.get("Ends") or "-"))
+        return
     member_id, _, name = member.partition(":")
     fields = {"code": " ".join(words[1:]), "discordName": name or "tester"} if what == "link" else {}
     answer, error = dodmg.Accounts(cfg["account"], cfg["link_secret"])(what, member_id, **fields)
@@ -285,6 +331,80 @@ def run(cfg):
             print("verified: member %s: %r" % (member.id, e), flush=True)
             return None
 
+    gilded_role = {"role": None}
+
+    def find_gilded_role(server):
+        """The Gilded role: DISCORD_GILDED_ROLE, or the server's role named Gilded; None: none."""
+        if server is None:
+            return None
+        if cfg["gilded"]:
+            return server.get_role(cfg["gilded"])
+        if gilded_role["role"] is None or server.get_role(gilded_role["role"].id) is None:
+            gilded_role["role"] = next((r for r in server.roles if r.name.lower() == "gilded"), None)
+        return gilded_role["role"]
+
+    async def set_gilded(member, gilded):
+        """Gives the member the Gilded role (gilded), or takes it if the bot gave it."""
+        role = find_gilded_role(getattr(member, "guild", None))
+        if role is None or not isinstance(member, discord.Member):
+            return
+        given = state.gilded()
+        mid = str(member.id)
+        has = any(r.id == role.id for r in member.roles)
+        try:
+            if gilded:
+                if not has:
+                    await member.add_roles(role, reason="a Gilded Realm Pass in the game")
+                state.set_gilded(given | {mid})
+            elif mid in given:
+                if has:
+                    await member.remove_roles(role, reason="no Gilded Realm Pass this season")
+                state.set_gilded(given - {mid})
+        except discord.Forbidden:
+            print("gilded: Discord refused to change member %s (is the bot's role above Gilded?)" % member.id, flush=True)
+        except discord.HTTPException as e:
+            print("gilded: member %s: %r" % (member.id, e), flush=True)
+
+    async def gilded_check(recheck):
+        """Gives the Gilded role to the members Gilded now and takes it from the others the bot
+        gave it to. Returns when the season ends, or None. Nothing changes while the account
+        server doesn't answer, so its restarts take no one's role away."""
+        server = client.get_guild(cfg["guild"])
+        if find_gilded_role(server) is None:
+            return None
+        answer, error = await asyncio.to_thread(accounts, "gilded", 0)
+        if error:
+            if error != "unreachable":
+                print("gilded: %s" % error, flush=True)
+            return None
+        want = set(filter(None, (answer.get("Ids") or "").split(",")))
+        look, take = gilded_plan(want, state.gilded(), recheck)
+        for mid, gilded in [(m, True) for m in sorted(look)] + [(m, False) for m in sorted(take)]:
+            try:
+                await set_gilded(await server.fetch_member(int(mid)), gilded)
+            except discord.NotFound:
+                # not in the server (leaving it took the role): forgotten until they're back
+                state.set_gilded(state.gilded() - {mid})
+            except discord.HTTPException as e:
+                print("gilded: member %s: %r" % (mid, e), flush=True)
+        return season_end(answer)
+
+    async def gilded_loop():
+        """The Gilded role kept in step: every GILDED_CHECK seconds, and just after a season ends."""
+        from datetime import datetime, timezone
+        n = 0
+        while True:
+            ends = None
+            try:
+                ends = await gilded_check(n % GILDED_RECHECK_EVERY == 0)
+            except Exception as e:
+                print("gilded: %r" % e, flush=True)
+            n += 1
+            wait = GILDED_CHECK
+            if ends is not None:
+                wait = min(wait, max(5, (ends - datetime.now(timezone.utc)).total_seconds() + 5))
+            await asyncio.sleep(wait)
+
     async def account_call(what, user, **fields):
         answer, error = await asyncio.to_thread(accounts, what, user.id, **fields)
         if error not in (None, "Not linked", "Bad code", "Too soon"):
@@ -294,8 +414,10 @@ def run(cfg):
             # /account too: a member who left the server and came back gets both again
             verified = await verify(user, answer.get("Name"))
             verified = None if what == "account" and verified == "marked" else verified
+            await set_gilded(user, bool(answer.get("Gilded")))
         elif what == "unlink" and answer or error == "Not linked":
             verified = await verify(user, None)
+            await set_gilded(user, False)
             verified = verified if what == "unlink" and answer else None
         return dodmg.link_reply(what, answer, error, verified)
 
@@ -479,6 +601,8 @@ def run(cfg):
             asyncio.create_task(unlinked_loop())
         if (cfg["market"] or cfg["guild"]) and cfg["link_secret"]:
             asyncio.create_task(market_loop())
+        if cfg["guild"] and cfg["link_secret"]:
+            asyncio.create_task(gilded_loop())
 
     client.run(cfg["token"], log_handler=None)
 
@@ -491,7 +615,7 @@ def main():
     ap.add_argument("--post-release", metavar="VERSION", help="post this release to --channel now, and stop")
     ap.add_argument("--channel", type=int, help="the channel for --post-release")
     ap.add_argument("--try", dest="try_", metavar="COMMAND", help='a linked-account command, answered here: "link <code>", '
-                    "account, resetpassword or unlink, as --as-member")
+                    "account, resetpassword or unlink, as --as-member; or gilded (who has the Gilded role's pass)")
     ap.add_argument("--as-member", metavar="ID[:NAME]", help="the Discord member for --try (a made-up id on a test stack)")
     args = ap.parse_args()
     cfg = settings(args.env)
@@ -499,7 +623,7 @@ def main():
         dry_run(cfg, args.release)
         return
     if args.try_:
-        if not args.as_member:
+        if not args.as_member and args.try_.strip().lower() != "gilded":
             sys.exit("--try needs --as-member")
         try_command(cfg, args.as_member, args.try_)
         return

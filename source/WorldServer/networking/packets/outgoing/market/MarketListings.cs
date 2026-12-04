@@ -218,6 +218,28 @@ namespace WorldServer.networking.packets.outgoing.market
         }
     }
 
+    // An auction's bids, newest first (MARKET_BIDS, after MARKET_DEAL 9; 2.7.1): the listing,
+    // then each bid's bidder, amount and time. Bids from before 2.7.1 weren't kept.
+    public class MarketBids : OutgoingMessage
+    {
+        public override MessageId MessageId => MessageId.MARKET_BIDS;
+
+        public int ListingId;
+        public MarketBid[] Bids;
+
+        public override void Write(NetworkWriter wtr)
+        {
+            wtr.Write(ListingId);
+            wtr.Write((short)Bids.Length);
+            foreach (var b in Bids)
+            {
+                wtr.WriteUTF16(b.Bidder ?? "");
+                wtr.Write(b.Amount);
+                wtr.Write(b.Time);
+            }
+        }
+    }
+
     // How a Marketplace action went (MARKET_RESULT): what to tell the player, and their fame now,
     // then their gold (an older client stops before it).
     public class MarketResult : OutgoingMessage

@@ -12,6 +12,7 @@ use bsk_data::{GameData, TextureData, TextureRef};
 use bsk_proto::ShowEffect;
 use bsk_render::{AtlasRect, Quad, Renderer, Tint};
 use bsk_world::{Impact, World};
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::f64::consts::PI;
 
@@ -21,7 +22,9 @@ pub(crate) mod turret;
 pub(crate) mod decree;
 pub(crate) mod maw;
 pub(crate) mod judgement;
+pub(crate) mod ballad;
 mod flow;
+mod realm;
 mod tide;
 
 #[derive(Clone, Debug)]
@@ -219,10 +222,14 @@ pub struct Particles {
     /// began to fold, and the stars where they opened.
     folds: Vec<judgement::FoldLook>,
     stars: Vec<judgement::StarMark>,
+    /// The Bards' songs (`ballad.rs`, looks 77 to 80): when each one's beats fall.
+    songs: Vec<ballad::SongClock>,
     /// The Monks' Chi as we last saw it, by player id (`chi.rs`).
     pub chi: crate::chi::ChiMemory,
     /// The Crucible's caches' charges in flight to their champions (`cache.rs`, look 59).
     shells: Vec<cache::Shell>,
+    /// The realm's signature items' powers (`realm.rs`, looks 81 to 103).
+    realms: Vec<realm::RealmLook>,
 }
 
 /// How a player's ward has looked of late: its censer's colour, when it was raised and last
@@ -274,6 +281,42 @@ enum Emitter {
 
 /// How far from us objects' effects run, tiles.
 const EFFECT_RANGE: f64 = 22.0;
+
+/// An Empowered monster's glow (GLOW_ENEMY_COLOR, the server's Empowered.GlowCalm and
+/// GlowEnraged): a realm event that came Empowered has no Souls effect of its own in its XML,
+/// so the souls swirling round it are drawn from its glow.
+pub const EMPOWERED_GLOWS: [u32; 2] = [0x9B5CFF, 0xFF4FD8];
+
+/// The souls round an Empowered monster of `scale` times a normal size (its SIZE stat / 100):
+/// the Elder forms' Souls (Resurrection.xml), wider for a bigger one, pinker when it rages.
+pub fn empowered_souls(scale: f64, enraged: bool) -> bsk_data::EffectProps {
+    let scale = scale.clamp(0.5, 4.0);
+    bsk_data::EffectProps {
+        id: "Souls".into(),
+        particle: String::new(),
+        cooldown: 0.0,
+        color: if enraged { 0xFF8FE6 } else { 0x7DFFCF },
+        color2: if enraged { 0x9B5CFF } else { 0x148C5E },
+        rate: 6.0 + 4.0 * scale,
+        speed: 0.05,
+        speed_variance: 0.5,
+        spread: 0.0,
+        life: 1.8,
+        life_variance: 0.45,
+        size: 5,
+        friction: 0.0,
+        rise: 0.6,
+        rise_variance: 0.0,
+        rise_acc: 0.0,
+        range_x: 0,
+        range_y: 0,
+        z_offset: 0.3,
+        min_radius: 0.5 * scale,
+        max_radius: 1.8 * scale,
+        amount: 1,
+        bitmap: None,
+    }
+}
 
 /// At most this many particles at once, so a busy fight stays smooth.
 const MAX_PARTICLES: usize = 6000;
@@ -327,8 +370,10 @@ impl Particles {
         self.crowns.clear();
         self.maws.clear();
         self.folds.clear();
+        self.songs.clear();
         self.stars.clear();
         self.shells.clear();
+        self.realms.clear();
         self.ward_on = None;
         self.dusk_on = None;
         self.jitter_since = None;
@@ -711,9 +756,11 @@ impl Particles {
         self.turret_update(world, now, dt);
         self.tide_update(world, now);
         self.flow_update(now);
+        self.realm_update(world, now);
         self.decree_update(now);
         self.maw_update(now);
         self.judgement_update(now);
+        self.ballad_update(now);
         self.cache_update(world, now);
         // the steps of everyone in a skin (only the Realm Pass's leave marks, `auras.rs`), and of
         // pets whose effect leaves a trail (`petfx.rs`)
@@ -898,17 +945,26 @@ impl Particles {
         if self.disabled {
             return;
         }
-        let near: Vec<(i32, f64, f64, &bsk_data::EffectProps, f64)> = world
+        let near: Vec<(i32, f64, f64, Cow<bsk_data::EffectProps>, f64)> = world
             .objects
             .values()
             .filter(|o| (o.x - mx).hypot(o.y - my) <= EFFECT_RANGE)
             .filter(|o| !(self.hide_pets && world.others_pet(o)))
             .filter_map(|o| {
                 let d = data.objects.get(&o.object_type)?;
-                d.effect.as_ref().map(|e| (o.id, o.x, o.y, e, d.z))
+                if let Some(e) = d.effect.as_ref() {
+                    return Some((o.id, o.x, o.y, Cow::Borrowed(e), d.z));
+                }
+                // an Empowered monster without souls of its own (a realm event's)
+                let glow = if d.enemy { o.stat_int(115).unwrap_or(0) as u32 } else { 0 };
+                EMPOWERED_GLOWS.contains(&glow).then(|| {
+                    let scale = o.stat_int(2).unwrap_or(100) as f64 / 100.0;
+                    (o.id, o.x, o.y, Cow::Owned(empowered_souls(scale, glow == EMPOWERED_GLOWS[1])), d.z)
+                })
             })
             .collect();
         for (id, x, y, e, z) in near {
+            let e: &bsk_data::EffectProps = &e;
             let state = match self.emitters.get(&id) {
                 Some(s) => *s,
                 None => {
@@ -1176,6 +1232,7 @@ impl Particles {
         self.draw_seals(cam, renderer, level);
         self.draw_maws(cam, renderer, level);
         self.draw_stars(cam, renderer, level);
+        self.draw_realm_ground(cam, renderer, level);
         for m in self.marks.iter().filter(|m| m.level == level) {
             let t = (self.now - m.start) as f64 / m.ms as f64;
             let fill = t.clamp(0.0, 1.0);
@@ -1627,16 +1684,16 @@ mod tests {
             let mut e = effect(41, 99, (5.0, 5.0), (2.0, look as f32));
             e.duration = 1500;
             p.show_effect(&e, &world, 0);
-            assert!(!p.list.is_empty() || !p.decals.is_empty() || !p.auras.is_empty() || !p.turrets.is_empty() || !p.pools.is_empty() || !p.flows.is_empty() || !p.seals.is_empty() || !p.crowns.is_empty() || !p.maws.is_empty(), "look {look} shows nothing");
+            assert!(!p.list.is_empty() || !p.decals.is_empty() || !p.auras.is_empty() || !p.turrets.is_empty() || !p.pools.is_empty() || !p.flows.is_empty() || !p.seals.is_empty() || !p.crowns.is_empty() || !p.maws.is_empty() || !p.realms.is_empty(), "look {look} shows nothing");
             let mut now = 0;
             while now < 12_000 {
                 now += 50;
                 p.update(&world, now, 50);
             }
-            assert!(p.list.is_empty() && p.decals.is_empty() && p.auras.is_empty() && p.turrets.is_empty() && p.pools.is_empty() && p.flows.is_empty() && p.seals.is_empty() && p.crowns.is_empty() && p.maws.is_empty(), "look {look} stays");
+            assert!(p.list.is_empty() && p.decals.is_empty() && p.auras.is_empty() && p.turrets.is_empty() && p.pools.is_empty() && p.flows.is_empty() && p.seals.is_empty() && p.crowns.is_empty() && p.maws.is_empty() && p.realms.is_empty(), "look {look} stays");
         }
         // an unknown look does nothing, and particles off shows nothing
-        p.show_effect(&effect(41, 99, (5.0, 5.0), (2.0, 99.0)), &world, 0);
+        p.show_effect(&effect(41, 99, (5.0, 5.0), (2.0, 250.0)), &world, 0);
         p.disabled = true;
         p.show_effect(&effect(41, 99, (5.0, 5.0), (2.0, 1.0)), &world, 0);
         assert!(p.list.is_empty() && p.decals.is_empty() && p.auras.is_empty());

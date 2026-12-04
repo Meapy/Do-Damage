@@ -111,6 +111,14 @@ python tools\testclient\iso_stack.py --slot 1 stop
   has `NexusGuide.OpenDungeon` (`RealmManager.Restore` or `opened again` don't always show).
   Before that the account server lists no world servers and the client stops at the server list.
 - Each `start --data-from` copies the data again: changes made to the test copy are lost.
+- A world server that dies at start with `SocketException (10048)` in `ws.out` found its port
+  taken, sometimes by another program's outgoing connection (`netstat -ano` shows the port as a
+  local one, ESTABLISHED to some server): stop the slot and start the next one.
+- `/realm` goes into the Nexus's Realm 2, not a classic realm (that's a cavern portal in the
+  Nexus, out of the bot's sight from its spawn). Realm 2 has every realm event as a land: bring
+  one with `/realm2 next <land> [empowered]`, then `/realm2 last` to stand beside its arena, and
+  `/smite <radius> <damage>` to wear it down (`/nothing` lines pad `--say` out to wait). It closes
+  after 11 lands, so test at most 10 a run.
 - No server is needed for the menu and sign-in screens (`--account http://127.0.0.1:1 --shot ...`)
   or a death replay (`--account http://127.0.0.1:1 --replay <file>`).
 
@@ -123,7 +131,10 @@ disconnected. The second form above goes through the gateway, as a browser does.
 logs the server's ping and the gaps between NewTicks. Its flags:
 
 - `--say "/godlands;;/god"`: lines (split by `;;`) 3 s apart after each join. God mode is lost
-  with each world change, so `--say` it after joining (`"/gear;;/arena;;/god"`).
+  with each world change, so `--say` it after joining (`"/gear;;/arena;;/god"`). God mode
+  (Invincible) lets shots pass through you, so the client sends no PlayerHit: leave it off to
+  test what happens when you're hit. From Git Bash, prefix `MSYS_NO_PATHCONV=1`, or `/godlands`
+  is said as a Windows path.
 - `--wander <tiles>`: walk a circle, for load tests (accounts from `/account/register`).
 - `--fight`: play like a player (`bot/src/fight.rs`): circle the nearest enemy at weapon reach,
   shoot at the weapon's rate, use the ability, avoid hurting ground. `--class <name or 0x type>`
@@ -158,15 +169,15 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--hold <key>:<ms>` | Hold keys in turn, from the first world joined: `w a s d q e r o z 0 1`-`8 space hp mp`, `f` fires toward `--aim`, `i` toggles autofire, `-` waits |
 | `--aim <degrees>` / `--aim auto` | Where `f` fires, or at the nearest enemy (turns on `/autoaim`, which needs an admin) |
 | `--mouse x,y` | Put the mouse there and ignore the real one: tooltips, aiming |
-| `--mouse-script "down@ms:x,y;move@ms:x,y;up@ms:x,y;right@ms:x,y"` | Mouse steps after joining (also `middle`, `mdown`, `mup` for pings), timed from the first world joined |
+| `--mouse-script "down@ms:x,y;move@ms:x,y;up@ms:x,y;right@ms:x,y"` | Mouse steps after joining (also `middle`, `mdown`, `mup` for pings), timed from the first world joined; with `--stay` from the character list, the main menu or a `--screen class:0x...` page instead |
 | `--say <text>` | Chat lines or commands split by `;;`, each once another world is joined or 3 s after the last |
-| `--npc <class>` | Open that NPC's window once in the game (`GuildBoard`, `PotionStorage`, `Vault` in a vault, `ScryingGlass`, `CommunityGoals`...); `MarketNPC:<tab>` opens the Marketplace at `browse`, `wanted`, `sell`, `mine`, `offers`, `box` or `history` |
+| `--npc <class>` | Open that NPC's window once in the game (`GuildBoard`, `PotionStorage`, `Vault` in a vault, `ScryingGlass`, `CommunityGoals`...); `MarketNPC:<tab>` opens the Marketplace at `browse`, `wanted`, `sell`, `mine`, `offers`, `box` or `history`, and `Forge:<tab>` the Divine Workbench at `shards`, `sell` or `realmforge` |
 | `--champions <board>` | Open the Champions board at that board |
 | `--chat <channel>[:text]` | Open the chat box on `all`, `local`, `guild` or `party`, with the text typed in |
 | `--quests <tab>` | Open the quest log at `daily`, `weekly`, `monthly`, `login`, `achievements` or `customize` |
 | `--pass <tab>` | Open the Realm Pass at `rewards`, `earn`, `looks` or `pets` |
 | `--options <tab>` | Open Options at `controls`, `gameplay`, `graphics`, `visuals`, `crosshair`, `sound` or `language` |
-| `--effect <type>` | Show that `ShowEffect` type on you every half second (40: a boss's arrival mark, every 1.5 s; 101 and up: the Necromantic, Ascendant and Father looks, `relic::look`, 133 to 138 the ward's; 140 to 148: the halos' forcefields, tier 0 to 8; 2xx: look xx, for the looks from 39 on; 243 plays the Vial of Cascading Dusk's whole cascade) |
+| `--effect <type>` | Show that `ShowEffect` type on you every half second (40: a boss's arrival mark, every 1.5 s; 101 and up: the Necromantic, Ascendant and Father looks, `relic::look`, 133 to 138 the ward's; 140 to 148: the halos' forcefields, tier 0 to 8; 2xx: look xx, for the looks from 39 on (281 to 303: the Realmforged items' powers, `particles/realm.rs`); 243 plays the Vial of Cascading Dusk's whole cascade) |
 | `--type <text>` | Type into the first NPC prompt, the guild board, the forge's or vault's search, the Marketplace's price or the Scrying Glass's chat |
 | `--display-of <text>` | Open on the display that window is on (Windows only; by default Visual Studio Code's) |
 
@@ -191,8 +202,17 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   change both, or take the others out of `alive.1` (The test copy's data, below).
 - **Abilities:** `--hold space:<ms>` doesn't always send it (3 of 7 runs with the same flags; never
   for a Mechanic's blueprint in the vault): check the log for `sent:` naming `UseItem`, and MP in
-  the shot, before reading anything into it; one run that sends it is enough. Test an ability's
-  logic with a server unit test rather than spending runs on it.
+  the shot, before reading anything into it; one run that sends it is enough. Even a sent
+  `UseItem` may do nothing: the server keeps a halo's, ward's, wings' or turret's cooldown across
+  an item swap (`_abilityReadyAt`) and refuses inside it without a word, so an ability equipped
+  by a scripted double-click and cast in the same run can leave MP full. Test an ability's logic
+  with a server unit test rather than spending runs on it (`RealmLinesTests` casts every
+  Realmforged form), and look at a power's effect with `--effect 2xx`. On the copied data
+  Tester's character 2 already carries a Realmforged blueprint (Overclock, rank I).
+- **The Divine Forge's window** opens anywhere with `--npc Forge` (`Forge:realmforge` at that
+  tab), but the server only forges for someone standing at it: add `--say "/forge"`. Tester has
+  no fame and an empty forge storage on the copied data: set `fame`, and `forgeShards` (24
+  little-endian int32s: the 8 shards, Realmstone, then the 15 cores) through `redis-cli -x`.
 - **Looking at monsters:** Tester's character on the copied data is a Mechanic, and its turrets
   and pet kill what you `/spawn` in a vault within seconds (a Court boss inside 20 s), and the
   monsters crowd onto you. For a sprite's look, render the sheet with an outline instead (as
@@ -210,16 +230,32 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   refused by the client without a word. A random-layout dungeon's rooms differ each run, so reach
   one with `/tq <an object in it>` (`Lake Heart`, `Chasm Heart`, a keeper) and expect "There is
   no ..." when that run didn't pick the room.
+- **Two players on a fresh stack** (a card, the Scrying Glass): register a second account with
+  `/account/register` (`newGuid`, `newPassword`, `name`) for the bot. The account server allows
+  5 new accounts an hour from one address, in memory: past that it answers "Too many new
+  accounts" (an HTTP error, which a script may take for no answer), and restarting the stack
+  resets it. Edit a bot's character in Redis (`skin`, `petId`) only while it's offline, or its
+  next save puts it back; a skin must also be in the account's `skins`
+  (`HSET account.<id> skins "\x00\xe1"` through redis-cli's stdin for 0xE100). The glass's big
+  view (`--npc ScryingGlass`) takes `--mouse-script` clicks only once it's open, about 5 s after
+  joining.
 - **What hides the player:** a monster `/spawn`ed in a vault stays across runs on the spot you
-  arrive at (spawn it a step away, or test in the Nexus), and in the Nexus a pet can stand on you.
+  arrive at (spawn it a step away, or test in the Nexus), and a pet can stand on you, in the vault
+  too (Tester's Lil' Oryx, a black horned figure, covered a whole class sprite): step aside first
+  (`--hold a:900` after the leading wait) so it trails beside you.
+- **A class Tester has no character of:** the copied data's two slots are full. On the test copy,
+  `/char/delete` one (`guid`, `password`, `charId`), then
+  `bsk-bot --char new --class <name or 0x type>`; `--credentials` then plays it if it comes first
+  in `/char/list`.
 - **`--effect` repeats** every half second, so two or three overlap in a shot: judge how heavy an
   effect looks from a real cast (`--mouse` on the target, `--hold space:150`).
 - **The Marketplace's tabs:** the copied data has no listings, offers or orders: put some into the
   stack's Redis first (`market`, `market.offer`, `market.order`, `market.prices`, `market.sales.<type>`
   as `MarketStore.Deals.cs` describes, then `incr market.version`), from Python with `redis-cli` as a
-  list of arguments (no shell quoting of the JSON). Two `--mouse-script` clicks on an item of the
-  Sell tab's grid didn't pick it: check the window's clicks in `market.rs`'s unit tests (`hit`)
-  instead, and use `--type` for the price.
+  list of arguments (no shell quoting of the JSON); an auction's bids are `market.bids.<listing>`.
+  The window takes neither `--mouse` nor `--mouse-script` (a Sell tab item wasn't picked, and a
+  Browse row didn't even light up under them): check its clicks in `market.rs`'s unit tests
+  (`hit`) instead, use `--type` for the price, and keep shots to what the window shows unclicked.
 - **Website screenshots:** on the test account `--npc GuildBoard` shows "Not in guild" and an
   empty board, `/crucible` stays in the Nexus (Arena round 50 not reached), and
   `--npc ChampionsBoard` shows real players' names from the copied data: leave it out or rename

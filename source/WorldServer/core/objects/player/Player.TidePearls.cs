@@ -95,6 +95,8 @@ namespace WorldServer.core.objects
             // Nerissa's: the sea answers (Player.CruciblePowers.cs)
             if (pearl.Tier == TidePearl.NERISSA)
                 NerissaTide(new Position(pearl.X, pearl.Y), ref time);
+            // a Realmforged pearl's Shell Ward or Tide Pull (Player.Realmforged.cs)
+            RealmPearlLands(pearl);
         }
 
         // a pulse of its pool

@@ -83,6 +83,29 @@ namespace Shared
             return null;
         }
 
+        // Why /back (Command.Back: the Gilded pass's way back into the last dungeon the player left,
+        // once a dungeon) can't take them into `p` (Name: the dungeon), or null when it can.
+        // `gilded`: they hold the pass; `used`: they've had their /back into this one. It doesn't
+        // count against /visit's and /summon's trips, nor they against it.
+        public static string BackRefusal(Place p, bool gilded, bool used)
+        {
+            if (!gilded)
+                return "/back is for the Gilded Realm Pass: it takes you back into the last dungeon you left.";
+            if (p.Kind == Kind.Gone)
+                return "The last dungeon you left has closed.";
+            if (p.Kind != Kind.Instance)
+                return "/back only takes you into dungeons, the Arena and other instances from a portal.";
+            if (p.Same)
+                return $"You're already in {p.Name}.";
+            if (used)
+                return $"You've already used /back into that {p.Name}: once a dungeon.";
+            if (p.Begun)
+                return $"The climb of {p.Name} has begun: it can only be joined at the start.";
+            if (p.Full)
+                return $"That {p.Name} is full.";
+            return null;
+        }
+
         private static string SummonRefusal(Place p, string target)
         {
             switch (p.Kind)

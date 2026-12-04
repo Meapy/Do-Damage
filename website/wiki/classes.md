@@ -33,7 +33,7 @@ assist credit on those monsters, so you get a share of their loot without shooti
 Priest; its drawbacks, such as a Curse, stay on the Priest. A tome's speed buff is **Swift**, not
 Speedy: half Speedy's speed boost (+17.5% movement instead of +35%), for the time the tome says.
 
-**Party buffs reach well past your own spot.** A Warrior's helm, a Bard's lute and a
+**Party buffs reach well past your own spot.** A Warrior's helm, a Bard's song and a
 Blademaster's jacket reach 6 tiles at T0 and half a tile further every other tier, up to 8 at T8
 (7 for an untiered one). A Paladin's seal and a Priest's tome reach 5 tiles at T0 up to 7 at T8
 (6.5 untiered), and wisdom from 50 up stretches that further, by half again at 75. Abilities that
@@ -62,7 +62,10 @@ raised by wisdom like a tome's heal. **Armored** doubles your defense, and armor
 don't get through it.
 
 The **newer classes** (Mechanic, Ascendant, Summoner, Druid, Sharklord, Blademaster, King,
-Palemaster, Father, Adept, Monk, Pirate, Snowman and Vaelith) have abilities of their own: turrets, summons, halos, pearls and more. A Summoner can keep up to six summons out at a time; they're drawn small (the Dragon and Oryx about a player's size) so they don't hide what you're fighting. Where a class's own kind of item has no tiers,
+Palemaster, Father, Adept, Monk, Pirate, Snowman and Vaelith) have abilities of their own: turrets, summons, halos, pearls and more. A Summoner can keep up to six summons out at a time; they're drawn small (the Dragon and Oryx about a player's size) so they don't hide what you're fighting. The Armoire has two Summoner skins: the
+Ashen Acolyte, free (ash-grey robes and ember eyes, ash drifting up off it), and the 16 by 16
+Pactbinder at 800 gold (a horned violet hood, chains locked by a glowing sigil, a summoning circle
+turning under him and two bound wisps circling him). Where a class's own kind of item has no tiers,
 `/gear` leaves that slot alone.
 
 **The Mechanic's turrets.** A Mechanic's turret blueprint throws a crate to where you aim, up to
@@ -145,19 +148,53 @@ Hollow King, an empty suit of armour with cold light in its visor) and the 16 by
 its own round it (drifting sand, falling snow, smoke and smouldering eyes, a cold mist, the black
 sun's corona). Dyes work on all of them.
 
+**The Bard's Ballad.** The Bard's lute (the Novice's Lute at T0 up to the Nether Lute at T8)
+strikes up a **song**, 6 beats at T0 up to 11 at T8, one every three quarters of a second. A
+staff of five lines rings the ground round the Bard while it plays. On **every beat** the allies
+within 6 tiles (T0) up to 8 (T8) are **Inspired**, their shots flying **25% further** (and so
+faster), and every enemy within 2.5 to 3.5 tiles takes a pulse of damage (40 at T0 up to 180 at
+T8). Press the ability again **on the beat** to play a **note** for 10 MP: a ring closing in on
+the staff shows when the beat falls, and the note is judged by how close you came: **Perfect**,
+**Good** (a little off, 60% of the damage) or **Miss**. A note in time fires a sound wave where
+you aim (100 damage at T0 up to 440 at T8, up to 8 tiles, through every enemy in its way) and
+raises the **Crescendo** a step, up to four, shown as a scale climbing a little staff over the
+Bard's head. Each step sends the party's shots **5% further** still (up to 45% further at the
+top) and gives them **Harmony**, +1 Attack and Dexterity a step at T0 up to +3 at T6-T8, for
+2.5 seconds after each note. A miss, or a second note on the same beat, loses a step. A note in
+time at the top of the Crescendo plays the **Finale**: a blast round the Bard (300 at T0 up to
+1,050 at T8, within 4 to 5.6 tiles), the party healed (40 up to 200) and **Berserk** (2 up to 4
+seconds), and their shots kept at full reach for at least 3 seconds, a turret's too; then the
+song ends. A song that runs out leaves the party Inspired for 3 seconds more, at the reach it had
+built. Every lute sings, the untiered ones as a T7 does besides what they did before, and
+**Vaelith's Final Aria** ends its song in her aria (four verses, see [The Crucible](crucible.html)).
+So the Bard keeps time for the whole party: keep the beat and everyone's shots carry further and
+hit harder, and the Finale is yours to time for the moment it matters.
+The Bard is redrawn, a plumed cap with a long gold feather over chestnut hair, a doublet of blue
+slashed with gold, a lute slung on the back and a bow of yew. The Armoire sells four skins at 200
+gold, each its own figure (the Rose Minstrel, in rose with a white plume; the Harlequin, in a
+red-and-black jester's hood and a white mask; the Skald, a horned helm and a braided red beard
+over a fur cloak; the Phantom Virtuoso, a wide black hat and a white half-mask) and the 16 by 16
+Grand Maestro at 800, a silver-haired conductor in a starry midnight tailcoat with a golden
+lyre-bow, each with something quiet of its own round it (rose petals, confetti, sparks off the
+hearth, two candle flames, a staff of gold under the Maestro with a note riding it). Dyes work
+on all of them.
+
 **The Vaelith's Wings of Judgement.** The Vaelith fights with a sword and her **wings** (the
 Fledgling Wings at T0 up to the Wings of the Apex at T8; the Wings of the Starlit Host and of the
 Apex are soulbound). She doesn't dash in or out: she takes the pack's fire and gives it back.
-Casting folds her wings round her for 1.2 seconds (T0) up to 1.6 (T8), and while they're folded
-every hit takes **35% less** (T0) up to **55% less** (T8), after defense, forcefields and
-Frontline. Every blow the wings take (a shot or a monster's touch, not hurting ground) becomes
-**one more lance**, up to three more; her lances stand in a fan of light behind her head, so you
-can count them. When the time is up the wings **fly open**: a burst strikes every enemy round her
-(120 damage within 2.5 tiles at T0 up to 520 within 3.5 at T8), the Sovereign's star turns on the
-ground, and the lances fly out, fanned towards where she aimed as she cast: 3 at T0 up to 6 at T8,
-plus the blows taken, each striking every enemy in its way once (80 at T0 up to 280 at T8) over
-6 to 8 tiles, stopped by walls. **Cast again** while folded to open them at once, towards where
-you aim now, for no mana. So stand in front of the pack, let it hit you, and answer with a volley.
+Casting folds her wings round her for 2 seconds (T0) up to 2.4 (T8), on a 5-second cooldown. For
+the first 0.5 seconds (T0) up to 0.9 (T8) **nothing hurts her**; after that every hit takes **35%
+less** (T0) up to **55% less** (T8), after defense, forcefields and Frontline. All the while the
+wings **catch every blow** that strikes them (a shot or a monster's touch, not hurting ground),
+hurt or not: up to 12, the hardest kept, and her lances stand in a fan of light behind her head,
+so you can count them. When the time is up the wings **fly open**: a burst strikes every enemy
+round her (120 damage within 2.5 tiles at T0 up to 520 within 3.5 at T8), the Sovereign's star
+turns on the ground, her own lances fly out fanned towards where she aimed as she cast (3 at T0 up
+to 6 at T8, 80 damage at T0 up to 280 at T8, over 6 to 8 tiles), and **every blow caught is thrown
+back** as a lance at whoever dealt it (where it stands now, or where it stood if it's gone), for
+**100%** of the blow's own damage (T0) up to **180%** (T8), at most four of her lances' worth each.
+Every lance strikes every enemy in its way once and is stopped by walls. So step in front of the
+boss as you cast, let it hit you while nothing can, and give its own shots back.
 The Vaelith is redrawn with a ring of gold light over honey-gold hair, white wings folded behind
 her, blue-silver mail and a violet surcoat. The Armoire sells her four skins at 200 gold, each its
 own figure (the Dawn Herald, veiled under a circlet with a long braid and a rose robe; Ravenwing, a

@@ -1090,7 +1090,19 @@ def realm():
         "events": re.findall(r'Tuple\.Create\("([^"]+)"', events.group(1)) if events else [],
         "close_after": close,
         "zones": zones,
+        "empowered": empowered_phases(),
     }
+
+
+def empowered_phases():
+    """Each realm event's heart and the attack it unleashes when it comes Empowered
+    (EmpoweredRealmPhases.cs: its switch names a builder, whose phase has a Name)."""
+    path = os.path.join(SRC, "WorldServer", "core", "resurrection", "EmpoweredRealmPhases.cs")
+    if not os.path.exists(path):
+        return {}
+    src = open(path, encoding="utf-8").read()
+    names = dict(re.findall(r'private static SoulPhase (\w+)\(\) => new SoulPhase\s*\{\s*Name = "([^"]+)"', src))
+    return {heart: names[fn] for heart, fn in re.findall(r'"([^"]+)" => new\[\] \{ (\w+)\(\) \}', src) if fn in names}
 
 
 def account():

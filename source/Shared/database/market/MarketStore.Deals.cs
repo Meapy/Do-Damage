@@ -21,6 +21,8 @@ namespace Shared.database.market
     //   market.sales.<type>       list of {p, c, t} JSON: the item's last 20 sales, newest first
     //   market.prices             hash: <type>:<currency> -> avg|count|last|time over those
     //   market.sales.seeded       set once the prices were first worked out from the histories
+    //   market.bids.<listing>     list of {b, a, t} JSON: an auction's last 50 bids (bidder,
+    //                             amount, time), newest first, 14 days after the last (2.7.1)
     //
     // Offers and orders raise `market.version` as listings do, so the windows reread them with
     // the listings.
@@ -31,8 +33,13 @@ namespace Shared.database.market
         public const string PricesKey = "market.prices";
         public const string SeededKey = "market.sales.seeded";
         public const int SalesKept = 20;
+        // An auction's bids kept for who's bidding, and for how long after the last (its
+        // longest run is 7 days, a late bid pushing it a little further).
+        public const int BidsKept = 50;
+        public const int BidsTtlSeconds = 14 * 86400;
 
         public static string OffersOf(int listingId) => "market.offers." + listingId;
+        public static string BidsKey(int listingId) => "market.bids." + listingId;
         public static string BidderKey(int accountId) => "market.bidder." + accountId;
         public static string OrdersKey(int accountId) => "market.orders." + accountId;
         public static string SalesKey(ushort itemType) => "market.sales." + itemType;
@@ -93,6 +100,11 @@ if o.auction then
   o.bids = (o.bids or 0) + 1
   if o.timeLeft - now < tonumber(@snipe) then o.timeLeft = now + tonumber(@snipe) end
   redis.call('HSET', 'market', @id, cjson.encode(o))
+  -- every bid, for who's bidding (the outbid ones aren't kept in market.offer)
+  local bids = 'market.bids.' .. @id
+  redis.call('LPUSH', bids, cjson.encode({b = @bidderName, a = amount, t = now}))
+  redis.call('LTRIM', bids, 0, tonumber(@bidsKept) - 1)
+  redis.call('EXPIRE', bids, tonumber(@bidsTtl))
 end
 redis.call('INCR', 'market.version')
 hist(@bidderId, entry(kind, o, amount, 0, o.sellerName, now))
@@ -271,7 +283,9 @@ return n
                 step = stepPercent,
                 snipe = snipeSeconds,
                 now,
-                offerId = NextId().ToString()
+                offerId = NextId().ToString(),
+                bidsKept = BidsKept,
+                bidsTtl = BidsTtlSeconds
             });
             var d = new DealResult { Result = (Result)(int)r[0] };
             if (d.Result == Result.Ok)
@@ -432,6 +446,10 @@ return n
         public List<MarketSale> Sales(ushort itemType) =>
             _db.ListRange(SalesKey(itemType)).Select(v => Parse<MarketSale>(v)).Where(s => s != null).ToList();
 
+        // An auction's bids, newest first (since 2.7.1: earlier ones weren't kept).
+        public List<MarketBid> Bids(int listingId) =>
+            _db.ListRange(BidsKey(listingId)).Select(v => Parse<MarketBid>(v)).Where(b => b != null).ToList();
+
         // Works the prices out once from what the sellers' histories remember ('sold' lines, and
         // 'expired' ones as unsold), oldest first; does nothing when that was done before. Returns
         // how many lines it took.
@@ -502,6 +520,14 @@ return n
         public int Count;
         public int Last;
         public int LastTime;
+    }
+
+    // One bid on an auction (market.bids.<listing>): who, how much, when.
+    public sealed class MarketBid
+    {
+        [JsonProperty("b")] public string Bidder;
+        [JsonProperty("a")] public int Amount;
+        [JsonProperty("t")] public int Time;
     }
 
     // One sale of an item (market.sales.<type>), or a listing of it that ended unsold (Expired, at

@@ -108,6 +108,11 @@ namespace WorldServer.logic
                     new Suicide()
                     )
                 ),
+                // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+                new Threshold(0.005,
+                    new ItemLoot("Coat of the Lost Lands", 0.005),
+                    new ItemLoot("Realmforged Coat of the Lost Lands", 0.0005)
+                    ),
                 new Threshold(0.005,
                     LootTemplates.BasicDrop()
                 ),

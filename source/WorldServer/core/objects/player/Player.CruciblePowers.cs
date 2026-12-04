@@ -72,16 +72,9 @@ namespace WorldServer.core.objects
             var item = Inventory[1];
             switch (item?.RelicPower)
             {
-                // the chord (the Inspired aura is the item's own Activate), then the verses
+                // a Bard's song (the item's Ballad): the aria is its Finale (FinalAria, from
+                // Player.Ballad.cs)
                 case "FinalAria":
-                    for (var i = 0; i < AriaVerses.Length; i++)
-                    {
-                        var verse = i;
-                        if (verse == 0)
-                            AriaVerse(verse, ref time);
-                        else
-                            After(verse * AriaVerseMs, (w, t) => AriaVerse(verse, ref t));
-                    }
                     break;
                 // the shell arcs to where it's aimed (9 tiles at most), its landing marked; it
                 // bursts, meteors rain round the crater, and a pool of slag burns on in it
@@ -199,6 +192,19 @@ namespace WorldServer.core.objects
                     foreach (var e in EnemiesNear(at.X, at.Y, MortarPoolRadius))
                         RelicDamage(e, MortarPoolDamage, ref t, false);
                 });
+        }
+
+        // Vaelith's Final Aria: its four verses, one every AriaVerseMs, following the Bard.
+        private void FinalAria(ref TickTime time)
+        {
+            for (var i = 0; i < AriaVerses.Length; i++)
+            {
+                var verse = i;
+                if (verse == 0)
+                    AriaVerse(verse, ref time);
+                else
+                    After(verse * AriaVerseMs, (w, t) => AriaVerse(verse, ref t));
+            }
         }
 
         private void AriaVerse(int verse, ref TickTime time)

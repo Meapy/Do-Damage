@@ -17,6 +17,11 @@ namespace WorldServer.logic
                 new Reproduce("Red Flaming Skull", 40, 20, coolDown: 300),
                 new Reproduce("Blue Flaming Skull", 40, 20, coolDown: 300)
                 ),
+                // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+                new Threshold(0.005,
+                    new ItemLoot("Censer of the Bonefields", 0.005),
+                    new ItemLoot("Realmforged Censer of the Bonefields", 0.0005)
+                    ),
                 new Threshold(0.005,
                     LootTemplates.BasicDrop()
                     ),

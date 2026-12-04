@@ -283,6 +283,10 @@ namespace WorldServer.logic.loot
 
             var privDrops = new Dictionary<Player, IList<Item>>();
             var shares = new Dictionary<Player, double>();
+            // an Empowered realm event's kill (RealmManager.Empowered.cs): its line's Realmforged item
+            // RealmLines.EmpoweredForged times as likely, without the Empowered loot boost on top
+            var empoweredKill = enemy.World is WorldServer.core.worlds.impl.RealmWorld realm && realm.RealmManager != null
+                && realm.RealmManager.EmpoweredKill(enemy);
             foreach (var tupPlayer in playersAvaliable)
             {
                 var player = tupPlayer.Item1;
@@ -343,7 +347,9 @@ namespace WorldServer.logic.loot
                         var own = potion ? i.Probabilty * potionChance
                             : Shared.crucible.CrucibleRules.IsWhiteBag(item.ObjectId) ? i.Probabilty * crucibleWhite
                             : i.Probabilty;
-                        var probability = Chance(own, totalBoost, rate * PetRate(enemy, i, worldRate));
+                        var forged = empoweredKill && item.Realmforged;
+                        var probability = Chance(forged ? own * Shared.resources.RealmLines.EmpoweredForged : own,
+                            forged ? totalBoost - enemy.LootBoost : totalBoost, rate * PetRate(enemy, i, worldRate));
 
                         if (c >= probability && !(lucky.TryGetValue(i, out var luckyOne) && luckyOne == player))
                             continue;
@@ -429,6 +435,14 @@ namespace WorldServer.logic.loot
             if (boosted)
                 bag += " Boost";
             return bag;
+        }
+
+        /// <summary>These items in the player's own bag where the enemy fell (the realm events'
+        /// materials, Realmforge.Materials).</summary>
+        public static void DropOwn(Enemy enemy, Player player, IList<Item> items)
+        {
+            if (items.Count > 0 && player?.Client != null)
+                ProcessSoulbound(enemy, items, enemy.GameServer, 0, player);
         }
 
         private static void ProcessSoulbound(Enemy enemy, IEnumerable<Item> loots, GameServer gameServer, double share, params Player[] owners)

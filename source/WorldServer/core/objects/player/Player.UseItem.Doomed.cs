@@ -49,8 +49,10 @@ namespace WorldServer.core.objects
                 _summons.RemoveAt(0);
             }
             var summon = SpawnAlly(eff.ObjectId + " Summon", new Position(X, Y), eff.DurationMS > 0 ? eff.DurationMS : 30000);
-            if (summon != null)
-                _summons.Add(summon);
+            if (summon == null)
+                return;
+            summon.AllyDamagePercent = RealmAllyPercent(item);
+            _summons.Add(summon);
         }
 
         // Throws a monster (hostile, as in Doomed Realms) that appears at the target after 1.5 s.
@@ -121,6 +123,7 @@ namespace WorldServer.core.objects
             field.Move(X, Y);
             field.Z = Z;
             World.EnterWorld(field);
+            RealmForcefield(field);
         }
 
         // Tome of Noble Assault: damages every enemy around the player.

@@ -225,6 +225,7 @@ namespace WorldServer.core.resurrection
                 LastBreath(),
             };
             list.AddRange(EmpoweredSignatures.For(info.Boss));
+            list.AddRange(EmpoweredRealmPhases.For(info.Boss));
             return list.OrderByDescending(p => p.Below).ToList();
         }
 

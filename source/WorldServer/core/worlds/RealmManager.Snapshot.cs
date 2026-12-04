@@ -9,7 +9,8 @@ using WorldServer.core.worlds.realm2;
 namespace WorldServer.core.worlds
 {
     // A realm's state across world servers (RealmSnapshots; SETUP-LOCAL.md, "Realm state across
-    // restarts"): its name, the events defeated toward closing, those running, and Realm 2's map,
+    // restarts"): its name, the events defeated toward closing, those running, who helped with
+    // them (the close's cache), and Realm 2's map,
     // lands, waystones and the events still to come. Written when it changes and every 30 s;
     // the next world server opens the realm again from it (Restore). While a rolling deploy hands
     // over, the old server's realm and the new one's are the same realm: each takes up the other's
@@ -68,12 +69,22 @@ namespace WorldServer.core.worlds
                 World.CloseRealm();
                 return;
             }
+            AdoptHelpers(s.Helped);
             if (s.Events <= _EventCount)
                 return;
             _EventCount = s.Events;
             SendEventLists();
             if (_EventCount >= EventsNeeded)
                 World.CloseRealm();
+        }
+
+        // who helped with its events, from the other server's snapshot (or the one it opens from):
+        // a player is on one server at a time, so of the two lists the longer is the newer
+        private void AdoptHelpers(Dictionary<int, List<string>> helped)
+        {
+            foreach (var (account, events) in helped ?? new Dictionary<int, List<string>>())
+                if (events != null && (!_eventHelpers.TryGetValue(account, out var mine) || mine.Count < events.Count))
+                    _eventHelpers[account] = events.ToList();
         }
 
         /// <summary>RealmWorld.CloseRealm: closed for good, on every server.</summary>
@@ -93,10 +104,11 @@ namespace WorldServer.core.worlds
                 At = RealmSnapshots.Now(),
                 By = World.GameServer.InstanceId,
                 Events = _EventCount,
+                Helped = _eventHelpers.ToDictionary(p => p.Key, p => p.Value.ToList()),
             };
             foreach (var part in _parts)
                 if (part.Counted && !part.Static && !part.Enemy.Dead && part.Enemy.World == World)
-                    s.Running.Add(new RealmSnapshotEvent { Name = part.Event, X = (int)part.Enemy.X, Y = (int)part.Enemy.Y });
+                    s.Running.Add(new RealmSnapshotEvent { Name = part.Event, X = (int)part.Enemy.X, Y = (int)part.Enemy.Y, Empowered = part.Enemy.Empowered != null });
 
             if (Layout == null)
             {
@@ -125,6 +137,7 @@ namespace WorldServer.core.worlds
         public void Restore(RealmSnapshot s)
         {
             _EventCount = Math.Max(0, s.Events);
+            AdoptHelpers(s.Helped);
             if (Layout != null)
                 RestoreLayout(s);
             else if (s.Left != null)
@@ -135,6 +148,8 @@ namespace WorldServer.core.worlds
             _spawned++;
             foreach (var evt in s.Running ?? new List<RealmSnapshotEvent>())
             {
+                if (evt.Empowered && EmpoweredLines.ContainsKey(evt.Name))
+                    ComeEmpowered(evt.Name);
                 if (Layout != null)
                 {
                     var mid = Layout.Areas.First(a => a.Kind == Realm2Themes.Midlands);

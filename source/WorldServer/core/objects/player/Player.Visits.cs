@@ -68,26 +68,28 @@ namespace WorldServer.core.objects
             catch { return false; }
         }
 
+        // What kind of place a world is, for /visit, /summon and /back.
+        public static VisitRules.Kind KindOf(World world)
+        {
+            if (world == null || world.Deleted)
+                return VisitRules.Kind.Gone;
+            if (world is NexusWorld || world.InstanceType == WorldResourceInstanceType.Nexus)
+                return VisitRules.Kind.Nexus;
+            if (world.IsRealm || world is RealmWorld || world.InstanceType == WorldResourceInstanceType.Realm2)
+                return VisitRules.Kind.Realm;
+            if (world is VaultWorld || world.InstanceType == WorldResourceInstanceType.Vault)
+                return VisitRules.Kind.Vault;
+            if (world is GuildHallWorld || world.InstanceType == WorldResourceInstanceType.Guild)
+                return VisitRules.Kind.GuildHall;
+            if (world is TestWorld || world.InstanceType == WorldResourceInstanceType.Test)
+                return VisitRules.Kind.Test;
+            return world.Persist ? VisitRules.Kind.Shared : VisitRules.Kind.Instance;
+        }
+
         // ... or the player with this account, wherever they are (on another world server: RemoteVisits).
         public static VisitRules.Place VisitPlace(World world, int moverAccountId)
         {
-            var p = new VisitRules.Place { Name = world?.GetDisplayName() ?? "" };
-            if (world == null || world.Deleted)
-                p.Kind = VisitRules.Kind.Gone;
-            else if (world is NexusWorld || world.InstanceType == WorldResourceInstanceType.Nexus)
-                p.Kind = VisitRules.Kind.Nexus;
-            else if (world.IsRealm || world is RealmWorld || world.InstanceType == WorldResourceInstanceType.Realm2)
-                p.Kind = VisitRules.Kind.Realm;
-            else if (world is VaultWorld || world.InstanceType == WorldResourceInstanceType.Vault)
-                p.Kind = VisitRules.Kind.Vault;
-            else if (world is GuildHallWorld || world.InstanceType == WorldResourceInstanceType.Guild)
-                p.Kind = VisitRules.Kind.GuildHall;
-            else if (world is TestWorld || world.InstanceType == WorldResourceInstanceType.Test)
-                p.Kind = VisitRules.Kind.Test;
-            else if (world.Persist)
-                p.Kind = VisitRules.Kind.Shared;
-            else
-                p.Kind = VisitRules.Kind.Instance;
+            var p = new VisitRules.Place { Name = world?.GetDisplayName() ?? "", Kind = KindOf(world) };
             if (world != null)
             {
                 p.Trips = world.TripsUsed(moverAccountId);
@@ -98,6 +100,51 @@ namespace WorldServer.core.objects
             p.Closed = world is RealmWorld realm && realm.Closed;
             p.Begun = world != null && world.Begun;
             return p;
+        }
+
+        // /back (Command.Back): the last dungeon (any instance /visit reaches) each account left on
+        // this world server, by world id. Kept in memory: a restart or a hand-over forgets it.
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, int> LastDungeon = new System.Collections.Concurrent.ConcurrentDictionary<int, int>();
+
+        // a player left `world` (World.RemoveFromWorld): remember it if it's a dungeon, and with
+        // the Gilded pass and their /back into it unused, keep it open a while for them
+        internal static void NoteLeft(Player player, World world)
+        {
+            // (the client's account is gone by now when they left by a reconnect or disconnect)
+            var id = player.AccountId;
+            if (id <= 0 || KindOf(world) != VisitRules.Kind.Instance)
+                return;
+            LastDungeon[id] = world.Id;
+            if (player.Pass?.HeldGilded == true && !world.BackUsed(id))
+                world.HoldForBack();
+        }
+
+        // /back: with the Gilded pass, into the last dungeon this player left, once a dungeon,
+        // whatever /visit's and /summon's trips say (and without using one)
+        public bool GoBack()
+        {
+            var accountId = Client.Account.AccountId;
+            var world = LastDungeon.TryGetValue(accountId, out var worldId) ? GameServer.WorldManager.GetWorld(worldId) : null;
+            var place = new VisitRules.Place
+            {
+                Kind = KindOf(world),
+                Name = world?.GetDisplayName() ?? "",
+                Same = world != null && World == world,
+                Begun = world != null && world.Begun,
+                Full = world != null && world.IsPlayersMax(),
+            };
+            var refusal = VisitRules.BackRefusal(place, Pass?.IsGilded == true, world != null && world.BackUsed(accountId));
+            if (refusal != null)
+            {
+                SendError(refusal);
+                return false;
+            }
+            world.UseBack(accountId);
+            world.Invite(accountId); // even into an Arena game that has started
+            SendInfo($"Going back to {place.Name}.");
+            ShieldArrival(accountId);
+            Reconnect(world);
+            return true;
         }
 
         // Runs `action` with the client's player on its world's thread, if it's still in a world.

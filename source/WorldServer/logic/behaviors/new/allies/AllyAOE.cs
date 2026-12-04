@@ -104,9 +104,9 @@ namespace WorldServer.logic.behaviors
                 if (entity is not Enemy en)
                     return;
                 if (_effect is ConditionEffectIndex effect && Random.NextDouble() < _effectChance)
-                    en.Damage(player, ref time, Random.Next(_minDamage, _maxDamage + 1), true, false, new ConditionEffect(effect, _effectMs));
+                    en.Damage(player, ref time, host.AllyDamage(Random.Next(_minDamage, _maxDamage + 1)), true, false, new ConditionEffect(effect, _effectMs));
                 else
-                    en.Damage(player, ref time, Random.Next(_minDamage, _maxDamage + 1), true);
+                    en.Damage(player, ref time, host.AllyDamage(Random.Next(_minDamage, _maxDamage + 1)), true);
             });
 
             cool = _coolDown.Next(Random);

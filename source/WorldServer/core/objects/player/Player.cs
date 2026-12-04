@@ -332,6 +332,7 @@ namespace WorldServer.core.objects
             _tribute = new StatTypeValue<int>(this, StatDataType.Tribute, 0);
             _frenzy = new StatTypeValue<int>(this, StatDataType.Frenzy, 0);
             _wings = new StatTypeValue<int>(this, StatDataType.Wings, 0);
+            _songStat = new StatTypeValue<int>(this, StatDataType.Song, 0);
 
             Name = account.Name;
             Health = character.Health;
@@ -406,16 +407,24 @@ namespace WorldServer.core.objects
         public void Damage(int dmg, Entity src)
         {
             if (IsInvulnerable)
+            {
+                // the Vaelith's wings catch a blow even while nothing hurts them
+                if (src is Enemy && HasConditionEffect(ConditionEffectIndex.Invulnerable))
+                    WingsCatch(dmg, src, src.X, src.Y);
                 return;
+            }
 
             if (src is Enemy)
+            {
                 EnterCombat();
+                WingsCatch(dmg, src, src.X, src.Y);
+            }
             dmg = GameServer.DamageEvent.Apply(src, dmg);
             var raw = dmg;
             dmg = (int)Stats.GetDefenseDamage(dmg, false);
             dmg = ShieldedDamage(dmg);
             dmg = FrontlineDamage(dmg);
-            dmg = WingsGuard(dmg, true);
+            dmg = WingsGuard(dmg);
             if (!HasConditionEffect(ConditionEffectIndex.Invulnerable))
             {
                 dmg = WardAbsorb(dmg);
@@ -599,6 +608,7 @@ namespace WorldServer.core.objects
                 TributeTick();
                 FrenzyTick();
                 FoldTick(ref time);
+                SongTick(ref time);
                 LastBreath();
                 UpdateStatTones();
                 GroundEffect(time);
@@ -712,6 +722,14 @@ namespace WorldServer.core.objects
         private void ExportOther(IDictionary<StatDataType, object> stats)
         {
             stats[StatDataType.AccountId] = AccountId;
+            // the six stats' whole values (gear and all), for the Rust client's player card: a
+            // stat's value shows when its chip is hovered. An older client ignores them.
+            stats[StatDataType.Attack] = Stats[2];
+            stats[StatDataType.Defense] = Stats[3];
+            stats[StatDataType.Speed] = Stats[4];
+            stats[StatDataType.Dexterity] = Stats[5];
+            stats[StatDataType.Vitality] = Stats[6];
+            stats[StatDataType.Wisdom] = Stats[7];
             stats[StatDataType.Experience] = Experience - GetLevelExp(Level);
             stats[StatDataType.ExperienceGoal] = ExperienceGoal;
             stats[StatDataType.Level] = Level;
@@ -755,6 +773,8 @@ namespace WorldServer.core.objects
                 stats[StatDataType.Frenzy] = Frenzy;
             if (Wings != 0)
                 stats[StatDataType.Wings] = Wings;
+            if (SongStat != 0)
+                stats[StatDataType.Song] = SongStat;
             stats[StatDataType.InventoryData0] = Inventory.Data[0]?.GetData() ?? "{}";
             stats[StatDataType.InventoryData1] = Inventory.Data[1]?.GetData() ?? "{}";
             stats[StatDataType.InventoryData2] = Inventory.Data[2]?.GetData() ?? "{}";

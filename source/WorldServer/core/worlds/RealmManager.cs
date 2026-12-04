@@ -354,18 +354,24 @@ namespace WorldServer.core.worlds
             { TerrainType.Mountains, Tuple.Create(
                 125, new []
                 {
-                    Tuple.Create("White Demon", 0.09),
-                    Tuple.Create("Sprite God", 0.09),
-                    Tuple.Create("Medusa", 0.09),
-                    Tuple.Create("Ent God", 0.09),
-                    Tuple.Create("Beholder", 0.09),
-                    Tuple.Create("Flying Brain", 0.09),
-                    Tuple.Create("Slime God", 0.09),
-                    Tuple.Create("Ghost God", 0.09),
+                    Tuple.Create("White Demon", 0.065),
+                    Tuple.Create("Sprite God", 0.065),
+                    Tuple.Create("Medusa", 0.065),
+                    Tuple.Create("Ent God", 0.065),
+                    Tuple.Create("Beholder", 0.065),
+                    Tuple.Create("Flying Brain", 0.065),
+                    Tuple.Create("Slime God", 0.065),
+                    Tuple.Create("Ghost God", 0.065),
                     Tuple.Create("Rock Bot", 0.01),
-                    Tuple.Create("Djinn", 0.09),
-                    Tuple.Create("Leviathan", 0.09),
-                    Tuple.Create("Arena Headless Horseman", 0.09)
+                    Tuple.Create("Djinn", 0.065),
+                    Tuple.Create("Leviathan", 0.065),
+                    Tuple.Create("Arena Headless Horseman", 0.065),
+                    // the newer gods, from the old myths (BehaviorDb.Godlands.cs): one at a time
+                    Tuple.Create("Trickster Loki", 0.055),
+                    Tuple.Create("Chronos", 0.055),
+                    Tuple.Create("Raijin", 0.055),
+                    Tuple.Create("Apollo", 0.055),
+                    Tuple.Create("Fenrir", 0.055)
                 })
             },
         };
@@ -546,6 +552,7 @@ namespace WorldServer.core.worlds
                         if (time.TotalElapsedMs - _lastScale >= 1000)
                         {
                             ScaleEventHealth();
+                            EmpoweredTick();
                             _lastScale = time.TotalElapsedMs;
                         }
 
@@ -707,6 +714,8 @@ namespace WorldServer.core.worlds
                 SetEventHealth(part, 1);
             }
             _parts.Add(part);
+            // an event that comes Empowered, or one of its monsters
+            EmpowerPart(part);
         }
 
         private void LoadPartTypes()
@@ -822,10 +831,28 @@ namespace WorldServer.core.worlds
                 {
                     var closed = new Shared.quests.QuestEvent(Shared.quests.QuestEvents.RealmClosed) { Occurrence = Shared.quests.QuestEvent.NewOccurrence() };
                     foreach (var player in World.Players.Values)
+                    {
                         player.Quests?.Event(closed);
+                        player.RealmChronicle(Shared.resources.RealmLines.ChronicleRealms);
+                    }
+                    // the Realmforge's cache for those who helped with its events
+                    WorldServer.core.commands.doomed.Realmforge.CloseCaches(World, _eventHelpers);
                 }
                 _ = World.CloseRealm();
             }
+        }
+
+        // who helped with which of its events (the core each gave; null for a starter event), by
+        // account, for its close's cache (Realmforge.CloseCaches); kept in its snapshot, so a
+        // rolling deploy's hand-over keeps it
+        private readonly Dictionary<int, List<string>> _eventHelpers = new Dictionary<int, List<string>>();
+
+        public void EventHelped(Player player, string core)
+        {
+            if (!_eventHelpers.TryGetValue(player.AccountId, out var list))
+                _eventHelpers[player.AccountId] = list = new List<string>();
+            list.Add(core);
+            _snapshotDirty = true;
         }
 
         // the first event comes from EnsureQuest, 15 s in (EventGapMs)

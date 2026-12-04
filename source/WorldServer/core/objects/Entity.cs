@@ -141,6 +141,11 @@ namespace WorldServer.core.objects
         public int NextAbilityBulletId = 0x40000000;
 
         public int AllyOwnerId = -1;
+        // an ally's hits, in percent: a tempered Realmforged ability's summons hit as much harder as
+        // its own shots do (Player.Realmforged.cs, RealmAllyPercent)
+        public int AllyDamagePercent = 100;
+
+        public int AllyDamage(int damage) => AllyDamagePercent == 100 ? damage : damage * AllyDamagePercent / 100;
 
         public int GetNextBulletId(int numShots = 1, bool ability = false)
         {

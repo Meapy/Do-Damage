@@ -43,6 +43,12 @@ namespace WorldServer.core.resurrection
                 VoidArena.Grow(boss);
                 return;
             }
+            // and the Ghost of Skuld's graveyard is laid out again wider (SkuldArena)
+            if (SkuldArena.Grows(info) && boss.World != null)
+            {
+                SkuldArena.Grow(boss);
+                return;
+            }
             if (info?.Boss != King || boss.World == null)
                 return;
             var world = boss.World;

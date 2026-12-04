@@ -128,6 +128,8 @@ Things to know when reading it:
 - The runs used the T14 weapons. The T15 weapons, from Oryx the Ascended God, came on 23 October
   2026 and do about a quarter more, so "Weapon only" is low for every class now. The Staff of
   Endless Energy (the staves' T15) does 100-135 since then too.
+- The Bard's lutes play a Ballad since 2.7.1 (a pulse on every beat, notes on the beat, a
+  Finale), so the Bard's "With 3 abilities" is out of date.
 - The Druid's pearls were reworked on 25 November 2026 (thrown into a tide pool that pulses, then
   called home through the enemies), so the Druid's "With 3 abilities" is out of date.
 - The Mechanic's turrets were reworked in 2.6.4 (built where you aim, up to three at once, faster

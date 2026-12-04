@@ -287,7 +287,10 @@ Each Elder boss drops a Potion of Max (Speed from the Bride, Wisdom from the Car
 from Skuld), better gear, and the Elder Cemetery Key; Skuld drops the Cemetery's own items at
 twice the chance. Raised again, below, each drops an item for a class that had none: the
 Ascendant's **Halo of the Ghost Bride**, the Father's **The Gravekeeper's Censer** and the
-Assassin's **Pestilence of Skuld**, the strongest poison in the game.
+Assassin's **Pestilence of Skuld**, the strongest poison in the game. Raising Skuld tears his
+graveyard open: the iron fence bursts apart from its gates, the dead forest withers back, new rows
+of graves and four monuments claw up out of the ground and the fence rises again seven tiles
+further out on every side, so the Empowered fight has room to move.
 
 ## The Ice Cave and the Elder Ice Cave
 

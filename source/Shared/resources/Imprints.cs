@@ -209,6 +209,26 @@ namespace Shared.resources
             return new ImprintShot(damage.ToArray(), rangePercent, rangeTenths, noPierce, gathered, rateMult);
         }
 
+        // A Realmforged weapon (RealmLines.cs; it takes no imprints or corruption): its temper's damage,
+        // then the Realm Bond's in a realm, and `extraTenths` more range (the Tesseract awakened). The
+        // client's `imprint::Shot::realm` is the same.
+        public static ImprintShot Realm(Item weapon, int temper, bool bond, int extraTenths = 0)
+        {
+            if (weapon == null || !weapon.Realmforged)
+                return None;
+            var rangeTenths = 0;
+            if (extraTenths > 0 && weapon.Projectiles != null && weapon.Projectiles.Length > 0)
+            {
+                var p = weapon.Projectiles[0];
+                rangeTenths = (int)(p.Speed * p.LifetimeMS / 1000) + extraTenths;
+            }
+            return new ImprintShot(RealmLines.WeaponDamagePercents(temper, bond), 100, rangeTenths, false, false, 1);
+        }
+
+        // an ability's own shots at `percent` of their damage (a tempered Realmforged ability)
+        public static ImprintShot Percent(int percent) =>
+            percent == 100 ? None : new ImprintShot(new[] { percent }, 100, 0, false, false, 1);
+
         public int Damage(int roll)
         {
             foreach (var p in DamagePercents)
