@@ -1,9 +1,12 @@
-Release 2.7.2: Empowered realm events open Elder dungeons, and admins' fame and gold left out of the admin dashboard, and tidier ability tooltips. Deploys the account server, world server and client; nobody is disconnected.
+Release 2.7.2: Empowered realm events open Elder dungeons, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, and rarer Crucible pets. Deploys the account server, world server and client; nobody is disconnected.
 
 ## For players
 
 ### The realm
 - **Empowered events open Elder dungeons:** when an Empowered realm event leaves a dungeon's portal, it opens that dungeon's Elder form instead, where one exists: the Grand Sphinx opens the Elder Tomb, the Hermit God the Elder Ocean Trench, the Ghost Ship the Elder Davy Jones' Locker, the Lord of the Lost Lands the Elder Ice Cave (when it leaves one), the Avatar the Elder Shatters and the Dragon Head the Lair of Elder Draconis. The portal stays open as long as the regular one would. Events whose dungeons have no Elder form (the Cube God's Parasite Chambers, the Rime Herald's Ice Tomb and so on) are unchanged.
+
+### The Crucible
+- **Rarer champion pets:** each of the five champions' pets (Lil' Ferrogrim, Lil' Nerissa, Lil' Pyrrhax, Lil' Chronarch, Lil' Vaelith) drops half as often as before: 0.5%, 1 in 200 kills, down from 1%. The Black Between's and the Frozen Court's pets stay at 1%.
 
 ### Items
 - **Tidier ability tooltips:** an ability's reach and durations show at most two decimal places; the Bard's Finale had read "4.800000000000001 sqrs".
@@ -34,8 +37,16 @@ The tooltip's `sqrs` and `secs` values (`hud.rs` `activate_rows`) are rounded to
 - Files: `client-rs/app/src/hud.rs`, `client-rs/CHANGELOG.md`.
 - Deploys the client only; nobody is disconnected. No Redis data changes.
 
+### Crucible pets halved
+The champions' pets dropped too often for how strong they are.
+
+- Each champion's `ItemLoot("Lil' ... Generator")` goes from 0.02 to 0.01 (0.5% once `Loots.PetDropRate` halves it). The wiki's chance is hand-written (no generated page lists these generators).
+- Files: `source/WorldServer/logic/db/BehaviorDb.Crucible.cs`, `client-rs/CHANGELOG.md`, `website/wiki/crucible.md`, `website/wiki/pets.md`, `SETUP-LOCAL.md`.
+- Deploys the world server (and the website for the wiki); nobody is disconnected. No Redis data changes.
+
 ## Checks
 - `dotnet test source\Tests` for `ElderDungeonsTests`, `EmpoweredEvents` and `PortalSources` (107 pass), including a new test that every portal in `ElderPortals` and its Elder form exist and lead to real worlds, that every Elder dungeon's entrance is mapped, and that a dungeon with no Elder form keeps its portal.
 - `dotnet test source\Tests` for `AdminAnalytics`, `GoldStore`, `MarketStore` and the weekly stats (all pass), including new tests that admins' fame and gold aren't logged (by flag or rank 6), that what admins logged before is subtracted from the totals and item spending, that an admin's Gold Store order and refund leave no analytics, and that a Marketplace sale leaves out only the admin side, as does an admin's slot purchase.
 - `dotnet build source\betterSkillys.sln` builds.
 - `cargo test -p bsk-client` passes with the tooltip rounding.
+- The world server builds with the halved Crucible pet chances; the wiki built to a scratch folder shows 0.5% on the Crucible and Pets pages.

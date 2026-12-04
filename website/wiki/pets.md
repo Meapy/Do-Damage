@@ -138,9 +138,9 @@ Until 27 November 2026, every account can claim a free Lil' Oryx from the quest 
 Rewards tab.
 
 The bosses of the hardest places do the same: each of [The Black Between](dungeons.html)'s
-three bosses, [The Crucible](crucible.html)'s five champions and the
-[Ice Tomb](dungeons.html#the-ice-tomb)'s Frozen Court has a **1% chance** to drop a
-little copy of itself, in a white bag. It fights as its boss does, with the boss's own shots in
+three bosses and the [Ice Tomb](dungeons.html#the-ice-tomb)'s Frozen Court has a
+**1% chance** to drop a little copy of itself, in a white bag, and each of
+[The Crucible](crucible.html)'s five champions a **0.5% chance**. It fights as its boss does, with the boss's own shots in
 its patterns (weaving volleys, rings that turn, its blast on the enemy and everything round it),
 and the champions' pets take on their champion's last form every 10 seconds to throw out its
 spiral. Each is as strong as a Lil' Oryx (damage a second at level 30 below; half that at level

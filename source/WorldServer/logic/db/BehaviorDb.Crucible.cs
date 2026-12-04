@@ -239,8 +239,8 @@ namespace WorldServer.logic
                     new ItemLoot("Greater Potion of Life", 0.15),
                     new ItemLoot("Ascended Armor Shard", 0.06),
                     new ItemLoot("Ferrogrim's Bastion Turret", 0.01), // the white bag (Player.CruciblePowers.cs)
-                    // its pet, 1 in 100 (written twice that: Loots.PetDropRate halves every pet)
-                    new ItemLoot("Lil' Ferrogrim Generator", 0.02)
+                    // its pet, 1 in 200 (written twice that: Loots.PetDropRate halves every pet)
+                    new ItemLoot("Lil' Ferrogrim Generator", 0.01)
                 )
             )
             // the tower's caches (CrucibleCaches.cs): broken, each launches its charge at the champion
@@ -416,8 +416,8 @@ namespace WorldServer.logic
                     new ItemLoot("Greater Potion of Mana", 0.15),
                     new ItemLoot("Ascended Accessory Shard", 0.06),
                     new ItemLoot("Nerissa's Tidepearl", 0.01), // the white bag (Player.CruciblePowers.cs)
-                    // its pet, 1 in 100 (written twice that: Loots.PetDropRate halves every pet)
-                    new ItemLoot("Lil' Nerissa Generator", 0.02)
+                    // its pet, 1 in 200 (written twice that: Loots.PetDropRate halves every pet)
+                    new ItemLoot("Lil' Nerissa Generator", 0.01)
                 )
             )
             .Init("Riptide Eel",
@@ -576,8 +576,8 @@ namespace WorldServer.logic
                     new ItemLoot("Greater Potion of Life", 0.2),
                     new ItemLoot("Ascended Weapon Shard", 0.06),
                     new ItemLoot("Pyrrhax's Meteor Mortar", 0.01), // the white bag (Player.CruciblePowers.cs)
-                    // its pet, 1 in 100 (written twice that: Loots.PetDropRate halves every pet)
-                    new ItemLoot("Lil' Pyrrhax Generator", 0.02)
+                    // its pet, 1 in 200 (written twice that: Loots.PetDropRate halves every pet)
+                    new ItemLoot("Lil' Pyrrhax Generator", 0.01)
                 )
             )
             .Init("Molten Golem",
@@ -745,8 +745,8 @@ namespace WorldServer.logic
                     new ItemLoot("Greater Potion of Mana", 0.2),
                     new ItemLoot("Ascended Ability Shard", 0.06),
                     new ItemLoot("Chronarch's Coat of Stolen Hours", 0.01), // the white bag (Player.CruciblePowers.cs)
-                    // its pet, 1 in 100 (written twice that: Loots.PetDropRate halves every pet)
-                    new ItemLoot("Lil' Chronarch Generator", 0.02)
+                    // its pet, 1 in 200 (written twice that: Loots.PetDropRate halves every pet)
+                    new ItemLoot("Lil' Chronarch Generator", 0.01)
                 )
             )
             // the keepers of the fractured clock's hours: they stand still and never shoot, the Heart
@@ -941,8 +941,8 @@ namespace WorldServer.logic
                     new ItemLoot("Ascended Ability Shard", 0.15),
                     new ItemLoot("Ascended Armor Shard", 0.15),
                     new ItemLoot("Ascended Accessory Shard", 0.15),
-                    // her pet, 1 in 100 (written twice that: Loots.PetDropRate halves every pet)
-                    new ItemLoot("Lil' Vaelith Generator", 0.02)
+                    // her pet, 1 in 200 (written twice that: Loots.PetDropRate halves every pet)
+                    new ItemLoot("Lil' Vaelith Generator", 0.01)
                 )
             )
             // the fallen champions' ghosts on the Apex: untouchable, each firing its own shot

@@ -1338,7 +1338,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `PETS` in `tools/build_black_between.py` and `tools/build_crucible.py`, the pets' behaviours
   beside their bosses' in `BehaviorDb.BlackBetween.cs` and `BehaviorDb.Crucible.cs`
   (`ChampionPet`), `PetShoot`'s `rotateAngle`): each of the eight bosses drops a Lil' copy of
-  itself (its generator `ItemLoot` at 0.02, so 1% once `Loots.PetDropRate` halves it; Vesper and
+  itself (its generator `ItemLoot` at 0.02, so 1% once `Loots.PetDropRate` halves it; the five
+  champions' at 0.01, 0.5%, since 2026-12-04; Vesper and
   Aurel had no loot before). Each is drawn with its boss's own row of the dungeon's 32x32 character
   sheet (and its last form as AltTexture 1, for the champions), its generator's icon the boss
   shrunk to 16x16 (`black_between/small.pet_icon`, on the dungeon's 16x16 sheet), and fires its
