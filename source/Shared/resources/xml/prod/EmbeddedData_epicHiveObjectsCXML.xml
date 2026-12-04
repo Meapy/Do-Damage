@@ -3320,6 +3320,57 @@
          <ConditionEffect duration="2">Quiet</ConditionEffect>
          <MultiHit/>
       </Projectile>
+      <!-- Empowered realm event: the souls' and its signature shots (tools/realm_empowered.py) -->
+      <Projectile id="90">
+         <ObjectId>Necromantic Soul Bolt</ObjectId>
+         <Speed>55</Speed>
+         <Damage>90</Damage>
+         <Size>80</Size>
+         <LifetimeMS>2600</LifetimeMS>
+         <ConditionEffect duration="1">Quiet</ConditionEffect>
+         <MultiHit/>
+      </Projectile>
+      <Projectile id="91">
+         <ObjectId>Necromantic Soul Bolt</ObjectId>
+         <Speed>90</Speed>
+         <Damage>63</Damage>
+         <Size>65</Size>
+         <LifetimeMS>1600</LifetimeMS>
+         <ConditionEffect duration="2">Slowed</ConditionEffect>
+         <ConditionEffect duration="1">Quiet</ConditionEffect>
+      </Projectile>
+      <Projectile id="92">
+         <ObjectId>Necromantic Soul Bolt</ObjectId>
+         <Speed>28</Speed>
+         <Damage>117</Damage>
+         <Size>140</Size>
+         <LifetimeMS>4200</LifetimeMS>
+         <ConditionEffect duration="1">Quiet</ConditionEffect>
+         <MultiHit/>
+      </Projectile>
+      <Projectile id="93">
+         <ObjectId>Necromantic Soul Bolt</ObjectId>
+         <Speed>110</Speed>
+         <Damage>54</Damage>
+         <Size>60</Size>
+         <LifetimeMS>1200</LifetimeMS>
+         <ConditionEffect duration="1">Quiet</ConditionEffect>
+      </Projectile>
+      <Projectile id="100">
+         <ObjectId>EH Hive Spiral Shot</ObjectId>
+         <Speed>60</Speed>
+         <Damage>90</Damage>
+         <Size>130</Size>
+         <LifetimeMS>3600</LifetimeMS>
+      </Projectile>
+      <Projectile id="101">
+         <ObjectId>EH Red Ball</ObjectId>
+         <Speed>125</Speed>
+         <Damage>72</Damage>
+         <Size>110</Size>
+         <LifetimeMS>1500</LifetimeMS>
+      </Projectile>
+      <!-- end of the Empowered realm event's shots -->
    </Object>
    <Object type="0x10e0" id="EH Fake Event Hive">
       <Class>Character</Class>

@@ -108,7 +108,7 @@ namespace WorldServer.core.worlds
             };
             foreach (var part in _parts)
                 if (part.Counted && !part.Static && !part.Enemy.Dead && part.Enemy.World == World)
-                    s.Running.Add(new RealmSnapshotEvent { Name = part.Event, X = (int)part.Enemy.X, Y = (int)part.Enemy.Y });
+                    s.Running.Add(new RealmSnapshotEvent { Name = part.Event, X = (int)part.Enemy.X, Y = (int)part.Enemy.Y, Empowered = part.Enemy.Empowered != null });
 
             if (Layout == null)
             {
@@ -148,6 +148,8 @@ namespace WorldServer.core.worlds
             _spawned++;
             foreach (var evt in s.Running ?? new List<RealmSnapshotEvent>())
             {
+                if (evt.Empowered && EmpoweredLines.ContainsKey(evt.Name))
+                    ComeEmpowered(evt.Name);
                 if (Layout != null)
                 {
                     var mid = Layout.Areas.First(a => a.Kind == Realm2Themes.Midlands);

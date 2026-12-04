@@ -172,6 +172,20 @@ Three of them play differently from the rest:
   and raises them again every 20 seconds or so. Below 30% it calls a whiteout and runs you down
   under falling hail. It always leaves the portal to the **Ice Tomb**.
 
+**Empowered events.** One event in twenty (more in a busy realm, up to one in eight) arrives
+**Empowered**, the realm's restless dead pouring into it. A banner tells the realm, and it shows
+pink in the event list and on the minimap. Its boss glows, stands bigger with souls swirling
+round it, fights faster and hits harder, and fights as an [Empowered boss](necromantic-relic.html#the-empowered-form)
+does: the souls' bolts and rings, Wailing Souls, and the souls' phases as the whole event's health
+falls. Below half its health it unleashes an attack of its own, named over it as it begins (the
+list above names each one): the Cube God's Hypercube (cells that burst round you, the middle
+last), the statues' Twin Judgement (one half of the ground, then the other), the Avatar's
+Lockdown (turning beams and blasts that lock on) and so on. The rest of an event's monsters (the
+Pentaract's towers, the other statue, the guardian bees, the moons) come Empowered too: stronger,
+without the souls. An Empowered event gives **double cores**, **three times the chance** of its
+Realmforged item, and every chance of its loot doubled as an Empowered boss's is. When its boss
+falls the souls go free. An event that was Empowered comes back so after a server update.
+
 Every event also has a **signature line**, a UT and a Realmforged item it drops, and gives
 the players who helped with it **Realmstone** and its own **core**, straight into the forge
 storage, for the [Realmforge](forge.html#the-realmforge) to make them from.

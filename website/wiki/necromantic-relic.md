@@ -53,6 +53,9 @@ raised it.
 
 ## The Empowered form
 
+Realm events sometimes come Empowered by themselves, without a relic: see
+[Realm events](progression.html#realm-events).
+
 An Empowered boss is the same boss, and it fights as it always did, but stronger in every way:
 
 - a fifth bigger, wreathed in souls and glowing violet;

@@ -552,6 +552,7 @@ namespace WorldServer.core.worlds
                         if (time.TotalElapsedMs - _lastScale >= 1000)
                         {
                             ScaleEventHealth();
+                            EmpoweredTick();
                             _lastScale = time.TotalElapsedMs;
                         }
 
@@ -713,6 +714,8 @@ namespace WorldServer.core.worlds
                 SetEventHealth(part, 1);
             }
             _parts.Add(part);
+            // an event that comes Empowered, or one of its monsters
+            EmpowerPart(part);
         }
 
         private void LoadPartTypes()

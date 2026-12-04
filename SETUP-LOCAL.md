@@ -778,9 +778,33 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `AbilityPercent` too (`Entity.AllyDamagePercent`, set as they're made, through `AllyDamage`
   in the ally behaviours and the turret's `DamageMult`). Who helped with a realm's events is
   kept in its snapshot (`Helped`), so a rolling deploy's hand-over keeps the close's caches.
-  Empowered realm events (some events arriving Empowered, for more cores) aren't built: the
-  Empowered system works on generated copies of a boss that carry the soul shots
-  (`tools/build_resurrection.py`), so each realm boss would need one and a test of its own.
+- **Empowered realm events** (2026-12-03; `core/worlds/RealmManager.Empowered.cs`,
+  `core/resurrection/EmpoweredRealmPhases.cs`, `tools/realm_empowered.py`): a realm event's
+  counted part (its heart, `EventParts`' first) arrives Empowered at
+  `RealmLines.EmpoweredChance` (5%, half a percent more per player past 6, at most 12%), or when
+  asked (`ComeEmpowered`, 15 s: `/realmevent <word> [here] empowered`, `/realm2 next <land>
+  empowered`, a snapshot's `RealmSnapshotEvent.Empowered`). Only the 15 lines' events
+  (`EmpoweredLines`, event to its line), not the Lucky gods. The realm event itself is Empowered,
+  not a generated copy, so ids and behaviours stay: `Empowered` gained `EmpoweredRole`. The heart
+  (`Heart`) takes the souls, the shared phases and a signature phase of its own below half
+  (`EmpoweredRealmPhases.For`, one per heart), all following the share of the whole event's
+  health (`EventShare`, never rising), and its souls go free when it dies or the event ends
+  (`Empowered.SoulsFree`). Its other monsters within 30 tiles (`Part`: towers, the other statue,
+  guardian bees, satellites) only glow, swell, fight faster and hit harder. Neither takes
+  `EmpoweredHealth`: the realm's own scaling stays, its `BaseHealth` raised by
+  `EmpoweredHealth.ScaleFor`. Each heart carries its shots in its own XML all the time (enemy
+  shots name no object, so they can't come from another): projectiles 90-93 (the souls', damage
+  0.9 of its middling shot) and 100-101 (its signature shots), written into the prod XMLs and the
+  client's copies between marks by `tools/realm_empowered.py`, Realm 2's four by
+  `tools/build_realm2.py` through `realm_empowered.shots`. Kills give double cores
+  (`EmpoweredCores`, `Realmforge.Materials` through `EmpoweredKill`: an Empowered monster, or its
+  line's bosses near an event running or over for a minute, such as the Pentaract's tower
+  corpses) and three times the Realmforged chance (`EmpoweredForged`, `Loots`), on top of every
+  Empowered monster's loot boost. Announced in chat and by a banner (`ArenaRoundMessage` kind 4
+  `EmpoweredEvent`, its title and a monster of it; an older client shows it as a wave banner);
+  its event-list entries are kind 3 (`EntryEmpowered`, pink in the Rust client). The client
+  draws souls round any enemy glowing the Empowered colours (`particles::EMPOWERED_GLOWS`). World
+  server and client ship together; nothing in Redis beyond the snapshot's new flag.
 - **The Bard's Ballad** (2026-12-03; `Player.Ballad.cs`, `tools/draw_bard.py`, the Rust client's
   `particles/ballad.rs`): every lute (`slotType` 28) casts `Ballad` (`duration`, `range`,
   `radius`, `pulseDamage`, `noteDamage`, `maxDistance`, `harmony`, `impactDamage`, `amount`,
@@ -1771,8 +1795,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   the Frozen Barrow (`frost`), has Barrow Mummies (with Ice Mites), Rime Wraiths and Frostfang
   Wolves, adapted from the Ice Tomb's art (`tools/realm2/adapted.py`), and quests the Barrow
   Colossus and Frostfang Packmother (Ice Cave Portal, 0.3); it drops the Ice Tomb's Frozen Wand,
-  Arctic Bow and Tome of Frigid Protection (0.4%). A Realm 2 shows 11 of 15 lands. Admins: `/realmevent <word> [here]` starts one of the realm's events nearby (with `here`, 8 tiles east of you),
-  `/realm2 next <land>` brings that land next.
+  Arctic Bow and Tome of Frigid Protection (0.4%). A Realm 2 shows 11 of 15 lands. Admins: `/realmevent <word> [here] [empowered]` starts one of the realm's events nearby (with `here`, 8 tiles east of you;
+  with `empowered`, Empowered), `/realm2 next <land> [empowered]` brings that land next.
 
 - **The Necromantic items' looks** (2026-11-12; server `Player.RelicPowers.cs` `Fx`/`RelicFx`,
   `ShowEffect.cs` `EffectType.Relic` (41), `Enemy.cs`; client `particles/relic.rs`,

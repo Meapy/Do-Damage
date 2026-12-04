@@ -58,8 +58,9 @@ namespace WorldServer.core.commands
             }
         }
 
-        // /realmevent <event> [here]: start one of the realm's events now, out of sight nearby (a word
-        // of its id or name: thief, colossus, blight, cube...), or 8 tiles away with `here`;
+        // /realmevent <event> [here] [empowered]: start one of the realm's events now, out of sight
+        // nearby (a word of its id or name: thief, colossus, blight, cube...), or 8 tiles away with
+        // `here`, Empowered with `empowered` (RealmManager.Empowered.cs);
         // with nothing, list them. Not in Realm 2,
         // whose events come with their lands (/realm2 next <land>).
         internal class RealmEvent : Command
@@ -75,8 +76,11 @@ namespace WorldServer.core.commands
                     return true;
                 }
                 args = args.Trim();
+                var empowered = args.EndsWith(" empowered", System.StringComparison.OrdinalIgnoreCase);
+                if (empowered)
+                    args = args[..^10].Trim();
                 var here = args.EndsWith(" here");
-                player.SendInfo(rw.RealmManager.ForceEvent(here ? args[..^5].Trim() : args, here ? player : null));
+                player.SendInfo(rw.RealmManager.ForceEvent(here ? args[..^5].Trim() : args, here ? player : null, empowered));
                 return true;
             }
         }

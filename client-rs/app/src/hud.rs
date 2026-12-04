@@ -5352,8 +5352,8 @@ pub fn draw_arena_round(ui: &mut Ui, lay: &Layout, fight: &bsk_proto::ArenaRound
 pub const ARENA_BANNER_MS: i32 = 4200;
 
 /// The banner over the world as a fight begins (its waves, its title large, its shape and twist
-/// and what they mean, its bosses' portraits), an Empowered boss rises, or a boss rush's next
-/// boss comes.
+/// and what they mean, its bosses' portraits), an Empowered boss rises, a boss rush's next
+/// boss comes, or a realm event comes Empowered (what it's worth, and a monster of it).
 pub fn draw_arena_banner(ui: &mut Ui, lay: &Layout, banner: &(bsk_proto::ArenaRound, i32), now: i32) {
     const EMPOWERED: u32 = 0xFF4FD8;
     let (b, at) = banner;
@@ -5371,6 +5371,7 @@ pub fn draw_arena_banner(ui: &mut Ui, lay: &Layout, banner: &(bsk_proto::ArenaRo
     let (kicker, kicker_color, title, title_color) = match b.kind {
         2 => (tr("EMPOWERED").to_owned(), EMPOWERED, tf!("{name} has risen!", name = first.title), EMPOWERED),
         3 => (tr("NEXT CHALLENGER").to_owned(), color::ACCENT_HI, first.title.clone(), color::TEXT),
+        4 => (tr("EMPOWERED EVENT").to_owned(), EMPOWERED, first.title.clone(), color::TEXT),
         _ => {
             let waves = if b.last_wave > b.wave { tf!("WAVES {from}–{to}", from = b.wave, to = b.last_wave) } else { tf!("WAVE {wave}", wave = b.wave) };
             let showdown = first.format == 4;
@@ -5397,6 +5398,10 @@ pub fn draw_arena_banner(ui: &mut Ui, lay: &Layout, banner: &(bsk_proto::ArenaRo
             let more = b.rounds.iter().skip(1).map(|r| r.title.as_str()).collect::<Vec<_>>().join(", ");
             notes.insert(0, (tf!("Then: {rounds}", rounds = more), color::TEXT_MUTED));
         }
+    }
+    if b.kind == 4 {
+        notes.push((tr("The realm's restless dead pour into it").to_owned(), color::TEXT_DIM));
+        notes.push((tr("Double cores  ·  three times the Realmforged chance").to_owned(), color::GOLD));
     }
     let bosses: Vec<u16> = b.rounds.iter().flat_map(|r| r.bosses.iter().copied()).take(6).collect();
     let portrait = 40.0 * s;

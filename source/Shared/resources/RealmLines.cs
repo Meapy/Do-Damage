@@ -82,9 +82,20 @@ namespace Shared.resources
         public static RealmLine Bounty(DateTime utc) => All[(int)((utc.Date - new DateTime(2026, 1, 1)).TotalDays % All.Length + All.Length) % All.Length];
 
         // What one boss kill gives each player past its threshold, on average: Realmstone and cores
-        // (an event of several kills shares them out; Realm 2 doubles the cores, as does the bounty).
-        public static (double Stone, double Cores) PerKill(RealmLine line, bool realm2, bool bounty) =>
-            ((double)line.Realmstone / line.Kills, (realm2 ? 2.0 : 1.0) * (bounty ? 2 : 1) / line.Kills);
+        // (an event of several kills shares them out; Realm 2 doubles the cores, as do the bounty and
+        // an Empowered event).
+        public static (double Stone, double Cores) PerKill(RealmLine line, bool realm2, bool bounty, bool empowered = false) =>
+            ((double)line.Realmstone / line.Kills, (realm2 ? 2.0 : 1.0) * (bounty ? 2 : 1) * (empowered ? EmpoweredCores : 1) / line.Kills);
+
+        // ---- Empowered events (RealmManager.Empowered.cs) ----
+
+        // The chance a realm event comes Empowered: 5%, half a point more for each player in the realm
+        // past 6, 12% at most (20 players).
+        public static double EmpoweredChance(int players) => Math.Min(0.12, 0.05 + 0.005 * Math.Max(0, players - 6));
+        // its cores are multiplied by this, and its Realmforged item's chance (the loot boost every
+        // Empowered boss gives doesn't count for that item)
+        public const int EmpoweredCores = 2;
+        public const int EmpoweredForged = 3;
 
         // Realm 2's quest monsters (not its events): these chances of a Realmstone and of a core
         public const double Realm2Stone = 0.25, Realm2Core = 0.15;

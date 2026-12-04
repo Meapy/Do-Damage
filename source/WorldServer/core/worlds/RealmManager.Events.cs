@@ -11,8 +11,10 @@ namespace WorldServer.core.worlds
     public sealed partial class RealmManager
     {
         // Kind of each entry: an event that counts toward closing, a side quest (the Lost Sentry),
-        // a beacon to teleport to.
-        public const byte EntryEvent = 0, EntrySide = 1, EntryBeacon = 2;
+        // a beacon to teleport to, an event that came Empowered (RealmManager.Empowered.cs).
+        public const byte EntryEvent = 0, EntrySide = 1, EntryBeacon = 2, EntryEmpowered = 3;
+
+        private static byte EventKind(EventPart part) => part.Enemy.Empowered != null ? EntryEmpowered : EntryEvent;
 
         private readonly List<Enemy> _sideQuests = new List<Enemy>();
 
@@ -23,12 +25,12 @@ namespace WorldServer.core.worlds
             // each running event by its counted part; one whose counted part has gone while the rest
             // fight on (the hive's bees) by the first of those
             foreach (var part in alive.Where(p => p.Counted))
-                list.Add((EntryEvent, part.Enemy.Id, part.Enemy.ObjectType, EventTitle(part.Event), part.Enemy.X, part.Enemy.Y));
+                list.Add((EventKind(part), part.Enemy.Id, part.Enemy.ObjectType, EventTitle(part.Event), part.Enemy.X, part.Enemy.Y));
             foreach (var evt in alive.Where(p => !p.Counted).GroupBy(p => p.Event))
                 if (!alive.Any(p => p.Counted && p.Event == evt.Key))
                 {
                     var part = evt.First();
-                    list.Add((EntryEvent, part.Enemy.Id, part.Enemy.ObjectType, EventTitle(evt.Key), part.Enemy.X, part.Enemy.Y));
+                    list.Add((EventKind(part), part.Enemy.Id, part.Enemy.ObjectType, EventTitle(evt.Key), part.Enemy.X, part.Enemy.Y));
                 }
 
             _sideQuests.RemoveAll(e => e.Dead || e.World != World);
@@ -43,9 +45,9 @@ namespace WorldServer.core.worlds
         /// <summary>
         /// For /realmevent: start the event a word of whose id or name is `what`, out of sight not far
         /// from the players (as EnsureQuest does), or with `here` 8 tiles east of them; with
-        /// nothing, the list of them.
+        /// nothing, the list of them. `empowered`: it comes Empowered (RealmManager.Empowered.cs).
         /// </summary>
-        public string ForceEvent(string what, Player here = null)
+        public string ForceEvent(string what, Player here = null, bool empowered = false)
         {
             var names = EventParts.Keys.ToList();
             if (string.IsNullOrEmpty(what))
@@ -56,6 +58,10 @@ namespace WorldServer.core.worlds
                 return $"No event '{what}': " + string.Join(", ", names.Select(n => EventTitle(n)));
             if (DisableSpawning)
                 return "No events come here now.";
+            if (empowered && !EmpoweredLines.ContainsKey(name))
+                return $"{EventTitle(name)} doesn't come Empowered.";
+            if (empowered)
+                ComeEmpowered(name);
             if (here != null)
             {
                 var sp = SetPieceFor(name) ?? new setpieces.NamedEntitySetPiece(name);
@@ -66,7 +72,7 @@ namespace WorldServer.core.worlds
                 SpawnEvent(name, SetPieceFor(name));
             _spawned++;
             _lastEventChange = _now;
-            return $"{EventTitle(name)} is coming.";
+            return $"{EventTitle(name)} is coming{(empowered ? ", Empowered" : "")}.";
         }
 
         // Every 2 s, and when an event falls: each player who asked gets the list when it has changed

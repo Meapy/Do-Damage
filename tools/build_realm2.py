@@ -14,7 +14,7 @@ Outputs (generated, don't edit):
 - the Pentaract Tower's sprite (realm2/art16.py), in its XML in the server's and the client's
   Encounters;
 - Realm2Grounds.xml and Realm2Objects.xml, in source/Shared/resources/xml/custom and the client's
-  custom/xmls;
+  custom/xmls (the realm event bosses with their Empowered shots, tools/realm_empowered.py);
 - the sheets Realm2Env8x8.png (grounds, scenery, walls, the key), Realm2Env16x16.png (the portal),
   Realm2Chars8x8.png and Realm2Chars16x16.png (monsters and quest monsters, seven frames each) in
   the client's custom/images, registered for the Rust client by tools/gen_rs_manifest.py.
@@ -31,6 +31,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from realm2 import adapt, adapted, art, art16, setpieces  # noqa: E402
+import realm_empowered  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 XML_DIR = os.path.join(ROOT, "source", "Shared", "resources", "xml")
@@ -1020,6 +1021,19 @@ def build(preview=None):
             if "effect" in extra:
                 cond, dur = extra["effect"]
                 sub(p, "ConditionEffect", cond, duration=str(dur))
+        # an event boss's shots for when its event comes Empowered (tools/realm_empowered.py)
+        if name in realm_empowered.REALM2:
+            for pid, obj, speed, damage, psize, life, effects, multi in realm_empowered.shots(name, [s[1] for s in shots]):
+                p = sub(o, "Projectile", id=str(pid))
+                sub(p, "ObjectId", obj)
+                sub(p, "Speed", speed)
+                sub(p, "Damage", damage)
+                sub(p, "Size", psize)
+                sub(p, "LifetimeMS", life)
+                for cond, dur in effects:
+                    sub(p, "ConditionEffect", cond, duration=str(dur))
+                if multi:
+                    sub(p, "MultiHit")
         objects.append(o)
     missing = set(pictures) - set(MOBS)
     if missing:

@@ -12,6 +12,7 @@ use bsk_data::{GameData, TextureData, TextureRef};
 use bsk_proto::ShowEffect;
 use bsk_render::{AtlasRect, Quad, Renderer, Tint};
 use bsk_world::{Impact, World};
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::f64::consts::PI;
 
@@ -280,6 +281,42 @@ enum Emitter {
 
 /// How far from us objects' effects run, tiles.
 const EFFECT_RANGE: f64 = 22.0;
+
+/// An Empowered monster's glow (GLOW_ENEMY_COLOR, the server's Empowered.GlowCalm and
+/// GlowEnraged): a realm event that came Empowered has no Souls effect of its own in its XML,
+/// so the souls swirling round it are drawn from its glow.
+pub const EMPOWERED_GLOWS: [u32; 2] = [0x9B5CFF, 0xFF4FD8];
+
+/// The souls round an Empowered monster of `scale` times a normal size (its SIZE stat / 100):
+/// the Elder forms' Souls (Resurrection.xml), wider for a bigger one, pinker when it rages.
+pub fn empowered_souls(scale: f64, enraged: bool) -> bsk_data::EffectProps {
+    let scale = scale.clamp(0.5, 4.0);
+    bsk_data::EffectProps {
+        id: "Souls".into(),
+        particle: String::new(),
+        cooldown: 0.0,
+        color: if enraged { 0xFF8FE6 } else { 0x7DFFCF },
+        color2: if enraged { 0x9B5CFF } else { 0x148C5E },
+        rate: 6.0 + 4.0 * scale,
+        speed: 0.05,
+        speed_variance: 0.5,
+        spread: 0.0,
+        life: 1.8,
+        life_variance: 0.45,
+        size: 5,
+        friction: 0.0,
+        rise: 0.6,
+        rise_variance: 0.0,
+        rise_acc: 0.0,
+        range_x: 0,
+        range_y: 0,
+        z_offset: 0.3,
+        min_radius: 0.5 * scale,
+        max_radius: 1.8 * scale,
+        amount: 1,
+        bitmap: None,
+    }
+}
 
 /// At most this many particles at once, so a busy fight stays smooth.
 const MAX_PARTICLES: usize = 6000;
@@ -908,17 +945,26 @@ impl Particles {
         if self.disabled {
             return;
         }
-        let near: Vec<(i32, f64, f64, &bsk_data::EffectProps, f64)> = world
+        let near: Vec<(i32, f64, f64, Cow<bsk_data::EffectProps>, f64)> = world
             .objects
             .values()
             .filter(|o| (o.x - mx).hypot(o.y - my) <= EFFECT_RANGE)
             .filter(|o| !(self.hide_pets && world.others_pet(o)))
             .filter_map(|o| {
                 let d = data.objects.get(&o.object_type)?;
-                d.effect.as_ref().map(|e| (o.id, o.x, o.y, e, d.z))
+                if let Some(e) = d.effect.as_ref() {
+                    return Some((o.id, o.x, o.y, Cow::Borrowed(e), d.z));
+                }
+                // an Empowered monster without souls of its own (a realm event's)
+                let glow = if d.enemy { o.stat_int(115).unwrap_or(0) as u32 } else { 0 };
+                EMPOWERED_GLOWS.contains(&glow).then(|| {
+                    let scale = o.stat_int(2).unwrap_or(100) as f64 / 100.0;
+                    (o.id, o.x, o.y, Cow::Owned(empowered_souls(scale, glow == EMPOWERED_GLOWS[1])), d.z)
+                })
             })
             .collect();
         for (id, x, y, e, z) in near {
+            let e: &bsk_data::EffectProps = &e;
             let state = match self.emitters.get(&id) {
                 Some(s) => *s,
                 None => {

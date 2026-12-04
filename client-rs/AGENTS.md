@@ -111,6 +111,14 @@ python tools\testclient\iso_stack.py --slot 1 stop
   has `NexusGuide.OpenDungeon` (`RealmManager.Restore` or `opened again` don't always show).
   Before that the account server lists no world servers and the client stops at the server list.
 - Each `start --data-from` copies the data again: changes made to the test copy are lost.
+- A world server that dies at start with `SocketException (10048)` in `ws.out` found its port
+  taken, sometimes by another program's outgoing connection (`netstat -ano` shows the port as a
+  local one, ESTABLISHED to some server): stop the slot and start the next one.
+- `/realm` goes into the Nexus's Realm 2, not a classic realm (that's a cavern portal in the
+  Nexus, out of the bot's sight from its spawn). Realm 2 has every realm event as a land: bring
+  one with `/realm2 next <land> [empowered]`, then `/realm2 last` to stand beside its arena, and
+  `/smite <radius> <damage>` to wear it down (`/nothing` lines pad `--say` out to wait). It closes
+  after 11 lands, so test at most 10 a run.
 - No server is needed for the menu and sign-in screens (`--account http://127.0.0.1:1 --shot ...`)
   or a death replay (`--account http://127.0.0.1:1 --replay <file>`).
 

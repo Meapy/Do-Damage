@@ -106,7 +106,8 @@ wire_struct! {
 
 wire_struct! {
     /// One of a realm's events (`RealmEvents`): an event that counts toward closing it (kind 0), a
-    /// side quest (1, the Lost Sentry) or a Realm 2 waystone to teleport to (2), with where it is.
+    /// side quest (1, the Lost Sentry), a Realm 2 waystone to teleport to (2) or an event that came
+    /// Empowered (3, counting as 0 does), with where it is.
     pub struct RealmEventEntry {
         pub kind: u8,
         pub object_id: i32,

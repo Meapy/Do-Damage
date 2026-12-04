@@ -88,7 +88,7 @@ namespace WorldServer.core.worlds
         /// For /realm2 next: bring the next event now, whatever is running; with `land` (a word of a
         /// land's key or name: thief, star, blight, cube...), that land's event.
         /// </summary>
-        public string ForceLayoutEvent(string land = null)
+        public string ForceLayoutEvent(string land = null, bool empowered = false)
         {
             if (Layout == null || DisableSpawning)
                 return "No events come here now.";
@@ -107,10 +107,14 @@ namespace WorldServer.core.worlds
                     _upcoming.Enqueue(e);
             }
             var next = _upcoming.Peek();
+            if (empowered && !EmpoweredLines.ContainsKey(next))
+                return $"{EventTitle(next)} doesn't come Empowered.";
+            if (empowered)
+                ComeEmpowered(next);
             if (!SpawnNextLayoutEvent(true))
                 return $"Nowhere fits {EventTitle(next)}.";
             _lastEventChange = _now;
-            return $"{EventTitle(next)} is coming.";
+            return $"{EventTitle(next)} is coming{(empowered ? ", Empowered" : "")}.";
         }
 
         // ---- events

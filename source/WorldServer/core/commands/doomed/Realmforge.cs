@@ -137,6 +137,7 @@ namespace WorldServer.core.commands.doomed
             if (line == null && !stoneOnly && !questOnly)
                 return null;
             var bounty = line != null && RealmLines.Bounty(System.DateTime.UtcNow) == line;
+            var empowered = line != null && realm.RealmManager != null && realm.RealmManager.EmpoweredKill(enemy);
             var need = enemy.MaxHealth * RealmLines.Threshold;
             var rand = System.Random.Shared;
             int Roll(double mean) => (int)mean + (rand.NextDouble() < mean - (int)mean ? 1 : 0);
@@ -160,7 +161,7 @@ namespace WorldServer.core.commands.doomed
                     stone = 1;
                 else
                 {
-                    var (s, c) = RealmLines.PerKill(line, realm2, bounty);
+                    var (s, c) = RealmLines.PerKill(line, realm2, bounty, empowered);
                     stone = Roll(s);
                     cores = Roll(c);
                 }
@@ -172,12 +173,18 @@ namespace WorldServer.core.commands.doomed
                 if (got.Count > 0)
                     player.RealmLootFx(new WorldServer.core.structures.Position(enemy.X, enemy.Y), stone + cores, line);
                 if (got.Count > 0)
-                    player.SendInfo($"Into your forge storage: {string.Join(", ", got)}{(bounty ? " (today's bounty: double cores)" : "")}.");
+                    player.SendInfo($"Into your forge storage: {string.Join(", ", got)}{Doubled(bounty, empowered)}.");
                 if (line != null || stoneOnly)
                     realm.RealmManager?.EventHelped(player, core);
             }
             return line;
         }
+
+        // what doubled the cores, said after them
+        private static string Doubled(bool bounty, bool empowered) =>
+            bounty && empowered ? " (today's bounty and Empowered: four times the cores)"
+            : bounty ? " (today's bounty: double cores)"
+            : empowered ? " (Empowered: double cores)" : "";
 
         // A realm closed: everyone still in it who helped with RealmLines.CacheEvents of its events
         // gets its cache, Realmstone and cores of the events they helped with.

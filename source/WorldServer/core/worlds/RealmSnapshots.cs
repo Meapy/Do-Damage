@@ -43,6 +43,7 @@ namespace WorldServer.core.worlds
     {
         public string Name;
         public int X, Y;
+        public bool Empowered;      // it came Empowered (RealmManager.Empowered.cs), and comes back so
     }
 
     public sealed class RealmSnapshotLand

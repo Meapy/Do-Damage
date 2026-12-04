@@ -105,6 +105,8 @@ whoever lands the last blow. An event of several bosses shares them out between 
 - **Realm 2** gives twice the cores, and its quest monsters sometimes give a Realmstone or a core
   of any line.
 - **The daily bounty:** one line a day gives twice the cores (the chat says so when they come).
+- **An [Empowered event](progression.html#realm-events)** gives twice the cores too (four times
+  on its bounty day), and three times the chance of its Realmforged item.
 - **The realm's cache:** be in a realm when it closes, having helped with three or more of its
   events, and you get 5 Realmstone and 3 cores of the events you helped with.
 - The Lucky Ent God and Lucky Djinn give Realmstone only.

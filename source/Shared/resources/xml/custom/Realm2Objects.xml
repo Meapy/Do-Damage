@@ -3675,6 +3675,55 @@
 			<LifetimeMS>2000</LifetimeMS>
 			<Size>120</Size>
 		</Projectile>
+		<Projectile id="90">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>55</Speed>
+			<Damage>81</Damage>
+			<Size>80</Size>
+			<LifetimeMS>2600</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="91">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>90</Speed>
+			<Damage>57</Damage>
+			<Size>65</Size>
+			<LifetimeMS>1600</LifetimeMS>
+			<ConditionEffect duration="2">Slowed</ConditionEffect>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+		</Projectile>
+		<Projectile id="92">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>28</Speed>
+			<Damage>105</Damage>
+			<Size>140</Size>
+			<LifetimeMS>4200</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="93">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>110</Speed>
+			<Damage>49</Damage>
+			<Size>60</Size>
+			<LifetimeMS>1200</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+		</Projectile>
+		<Projectile id="100">
+			<ObjectId>Golden Coin</ObjectId>
+			<Speed>60</Speed>
+			<Damage>81</Damage>
+			<Size>120</Size>
+			<LifetimeMS>3600</LifetimeMS>
+		</Projectile>
+		<Projectile id="101">
+			<ObjectId>Gold Blade</ObjectId>
+			<Speed>125</Speed>
+			<Damage>65</Damage>
+			<Size>110</Size>
+			<LifetimeMS>1500</LifetimeMS>
+		</Projectile>
 	</Object>
 	<Object type="0x79A6" id="Gilded Decoy">
 		<DisplayId>Gilded Thief</DisplayId>
@@ -3789,6 +3838,55 @@
 			<Speed>40</Speed>
 			<LifetimeMS>3500</LifetimeMS>
 		</Projectile>
+		<Projectile id="90">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>55</Speed>
+			<Damage>99</Damage>
+			<Size>80</Size>
+			<LifetimeMS>2600</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="91">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>90</Speed>
+			<Damage>69</Damage>
+			<Size>65</Size>
+			<LifetimeMS>1600</LifetimeMS>
+			<ConditionEffect duration="2">Slowed</ConditionEffect>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+		</Projectile>
+		<Projectile id="92">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>28</Speed>
+			<Damage>129</Damage>
+			<Size>140</Size>
+			<LifetimeMS>4200</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="93">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>110</Speed>
+			<Damage>59</Damage>
+			<Size>60</Size>
+			<LifetimeMS>1200</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+		</Projectile>
+		<Projectile id="100">
+			<ObjectId>Colossal Star</ObjectId>
+			<Speed>60</Speed>
+			<Damage>99</Damage>
+			<Size>120</Size>
+			<LifetimeMS>3600</LifetimeMS>
+		</Projectile>
+		<Projectile id="101">
+			<ObjectId>Starbound Mote</ObjectId>
+			<Speed>125</Speed>
+			<Damage>79</Damage>
+			<Size>110</Size>
+			<LifetimeMS>1500</LifetimeMS>
+		</Projectile>
 	</Object>
 	<Object type="0x79AA" id="Star Satellite">
 		<DisplayId>Star Satellite</DisplayId>
@@ -3877,6 +3975,55 @@
 			<ObjectId>Poison Fireball</ObjectId>
 			<Damage>140</Damage>
 			<Speed>70</Speed>
+			<LifetimeMS>1500</LifetimeMS>
+		</Projectile>
+		<Projectile id="90">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>55</Speed>
+			<Damage>117</Damage>
+			<Size>80</Size>
+			<LifetimeMS>2600</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="91">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>90</Speed>
+			<Damage>82</Damage>
+			<Size>65</Size>
+			<LifetimeMS>1600</LifetimeMS>
+			<ConditionEffect duration="2">Slowed</ConditionEffect>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+		</Projectile>
+		<Projectile id="92">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>28</Speed>
+			<Damage>152</Damage>
+			<Size>140</Size>
+			<LifetimeMS>4200</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="93">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>110</Speed>
+			<Damage>70</Damage>
+			<Size>60</Size>
+			<LifetimeMS>1200</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+		</Projectile>
+		<Projectile id="100">
+			<ObjectId>GC Purple Mushroom Spore</ObjectId>
+			<Speed>60</Speed>
+			<Damage>117</Damage>
+			<Size>130</Size>
+			<LifetimeMS>3600</LifetimeMS>
+		</Projectile>
+		<Projectile id="101">
+			<ObjectId>Poison Fireball</ObjectId>
+			<Speed>125</Speed>
+			<Damage>94</Damage>
+			<Size>110</Size>
 			<LifetimeMS>1500</LifetimeMS>
 		</Projectile>
 	</Object>
@@ -3968,6 +4115,55 @@
 			<Speed>70</Speed>
 			<LifetimeMS>1800</LifetimeMS>
 			<ConditionEffect duration="2">Slowed</ConditionEffect>
+		</Projectile>
+		<Projectile id="90">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>55</Speed>
+			<Damage>126</Damage>
+			<Size>80</Size>
+			<LifetimeMS>2600</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="91">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>90</Speed>
+			<Damage>88</Damage>
+			<Size>65</Size>
+			<LifetimeMS>1600</LifetimeMS>
+			<ConditionEffect duration="2">Slowed</ConditionEffect>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+		</Projectile>
+		<Projectile id="92">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>28</Speed>
+			<Damage>164</Damage>
+			<Size>140</Size>
+			<LifetimeMS>4200</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="93">
+			<ObjectId>Necromantic Soul Bolt</ObjectId>
+			<Speed>110</Speed>
+			<Damage>76</Damage>
+			<Size>60</Size>
+			<LifetimeMS>1200</LifetimeMS>
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+		</Projectile>
+		<Projectile id="100">
+			<ObjectId>Glacial Lance</ObjectId>
+			<Speed>60</Speed>
+			<Damage>126</Damage>
+			<Size>120</Size>
+			<LifetimeMS>3600</LifetimeMS>
+		</Projectile>
+		<Projectile id="101">
+			<ObjectId>Hailstone</ObjectId>
+			<Speed>125</Speed>
+			<Damage>101</Damage>
+			<Size>130</Size>
+			<LifetimeMS>1500</LifetimeMS>
 		</Projectile>
 	</Object>
 	<Object type="0x79BC" id="Herald's Sarcophagus">

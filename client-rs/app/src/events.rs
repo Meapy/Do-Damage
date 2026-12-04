@@ -1,7 +1,7 @@
 //! The realm's events list (`RealmEvents`), at the top left under the quest's health (and, near
 //! it, who hit it): how many events are defeated of the number that closes the realm, then, while
 //! we're far from the quest (`hud::QUEST_NEAR`; near it the list folds to its count, and a click on
-//! the header shows it anyway), each running event, the side
+//! the header shows it anyway), each running event (one that came Empowered in pink), the side
 //! quests (the Lost Sentry, light blue) nearest first, then the one Realm 2 waystone nearest the
 //! quest, five rows at a time (the wheel scrolls the rest). A click on an event points the quest
 //! arrow at it (again: back to the nearest, as before), a click on the waystone teleports there,
@@ -20,9 +20,10 @@ const HEADER: f32 = 34.0;
 const ROW: f32 = 22.0;
 const ROWS: usize = 5;
 
-/// An event's colours on the list and the minimap: events in the ember accent, side quests light
-/// blue, waystones cyan.
+/// An event's colours on the list and the minimap: events in the ember accent, one that came
+/// Empowered in the Empowered's pink, side quests light blue, waystones cyan.
 pub const EVENT_COLOR: u32 = 0xFF7A3D;
+pub const EMPOWERED_COLOR: u32 = 0xFF4FD8;
 pub const SIDE_COLOR: u32 = 0x8FD8FF;
 pub const BEACON_COLOR: u32 = 0x5CF2E6;
 
@@ -178,18 +179,14 @@ impl EventsPanel {
                     let e: &RealmEventEntry = &info.entries.0[*i];
                     let picked = e.kind != 2 && info.picked == e.object_id;
                     let followed = e.kind != 2 && quest == Some(e.object_id);
-                    let tint = match e.kind {
-                        1 => SIDE_COLOR,
-                        2 => BEACON_COLOR,
-                        _ => EVENT_COLOR,
-                    };
+                    let tint = kind_color(e.kind);
                     if picked || followed || over {
                         theme::fill(ui.renderer, [r[0] + 4.0 * s, r[1], r[2] - 14.0 * s, r[3]], 4.0 * s, tint, if picked { 0.26 } else if followed { 0.14 } else { 0.1 });
                     }
                     theme::fill(ui.renderer, [r[0] + 6.0 * s, r[1] + 4.0 * s, 3.0 * s, r[3] - 8.0 * s], s, tint, 1.0);
                     hud::object_icon(ui, e.object_type, r[0] + 22.0 * s, r[1] + r[3] / 2.0, 18.0 * s);
                     let size = lay.font(11.0);
-                    let mut name = e.name.clone();
+                    let mut name = if e.kind == 3 { tf!("Empowered {name}", name = e.name) } else { e.name.clone() };
                     let room = r[2] - 106.0 * s;
                     if ui.measure(&name, size, false) > room {
                         while name.chars().count() > 3 && ui.measure(&format!("{name}…"), size, false) > room {
@@ -197,8 +194,9 @@ impl EventsPanel {
                         }
                         name.push('…');
                     }
-                    let strong = picked || followed;
-                    ui.label(&name, r[0] + 34.0 * s, r[1] + 4.0 * s, size, strong, if strong { color::TEXT } else { color::TEXT_DIM });
+                    let strong = picked || followed || e.kind == 3;
+                    let text = if picked || followed { color::TEXT } else if e.kind == 3 { EMPOWERED_COLOR } else { color::TEXT_DIM };
+                    ui.label(&name, r[0] + 34.0 * s, r[1] + 4.0 * s, size, strong, text);
                     // how far, or what a click does
                     let right = if e.kind == 2 {
                         tr("Teleport").to_owned()
@@ -243,12 +241,22 @@ fn shown(info: &RealmEvents, me: Option<(f64, f64)>, quest: Option<i32>) -> Vec<
     order
 }
 
+/// An entry's colour on the list and the minimap, by its kind.
+fn kind_color(kind: u8) -> u32 {
+    match kind {
+        1 => SIDE_COLOR,
+        2 => BEACON_COLOR,
+        3 => EMPOWERED_COLOR,
+        _ => EVENT_COLOR,
+    }
+}
+
 /// Where an entry's mark is on the minimap (at the box's edge when it's out of it), and its half
 /// size.
 fn mark_at(s: f32, mini: &hud::MiniView, e: &RealmEventEntry) -> (f32, f32, f32) {
     let [x0, y0, side, _] = mini.rect;
     let (px, py) = mini.to_map(e.x as f64, e.y as f64);
-    let d = if e.kind == 2 { 4.5 * s } else { 3.5 * s };
+    let d = if e.kind == 2 || e.kind == 3 { 4.5 * s } else { 3.5 * s };
     (px.clamp(x0 + d, x0 + side - d), py.clamp(y0 + d, y0 + side - d), d)
 }
 
@@ -292,7 +300,7 @@ pub fn draw_minimap_marks(ui: &mut Ui, s: f32, mini: &hud::MiniView, info: Optio
             }
             continue;
         }
-        let c = if e.kind == 1 { SIDE_COLOR } else { EVENT_COLOR };
+        let c = kind_color(e.kind);
         ui.rect(px - d - s, py - d - s, 2.0 * (d + s), 2.0 * (d + s), 0x000000, 0.8);
         ui.rect(px - d, py - d, 2.0 * d, 2.0 * d, c, 1.0);
     }

@@ -918,6 +918,10 @@ class Gen:
             # what the event leads to: the dungeon portals it (or its boss) drops
             dungeons = sorted({self.d.objects[p]["dungeon"] for p in ps if self.d.objects[p].get("dungeon")})
             tail = " (can open: %s)" % ", ".join(esc(x) for x in dungeons) if dungeons else ""
+            # what it unleashes when it comes Empowered
+            phase = self.realm.get("empowered", {}).get(e)
+            if phase:
+                tail += ' <span class="dim">Empowered: %s</span>' % esc(phase)
             items.append("<li><strong>%s</strong>%s</li>" % (esc(n), tail))
         return '<ul class="cols">%s</ul>' % "".join(items)
 
