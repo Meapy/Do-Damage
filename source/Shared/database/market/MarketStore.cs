@@ -167,6 +167,11 @@ local function refund_offers(listingId, why, now, touched, quiet)
   end
   redis.call('DEL', setKey)
 end
+-- an admin (the admin flag or rank 6, RankingType.Admin): their fame and gold aren't in the analytics
+local function is_admin(accountId)
+  local k = 'account.' .. accountId
+  return ((redis.call('HGET', k, 'admin') or ''):byte(1) or 0) ~= 0 or (tonumber(redis.call('HGET', k, 'rank')) or 0) >= 6
+end
 -- A sale of listing `o` at `price` to buyerId, whose fame or gold is already taken: the tax, the
 -- seller's share (counted in their totals), the day's analytics, the item (into the buyer's box
 -- unless delivered), both histories (news for whom isn't there to see it) and the price record.
@@ -180,11 +185,14 @@ local function settle(o, buyerId, buyerName, price, now, day, ttl, taxFame, taxG
   if tax > 0 then redis.call('HINCRBY', 'market.tax', c, tax) end
   local spent, earned = c .. '.spent.marketplace', c .. '.earned.marketplace'
   local g, b = 'admin.economy.' .. day, 'admin.economy.' .. buyerId .. '.' .. day
-  redis.call('HINCRBY', g, spent, price)
-  redis.call('HINCRBY', b, spent, price)
-  redis.call('EXPIRE', g, ttl)
-  redis.call('EXPIRE', b, ttl)
-  if gold then
+  local buyerAdmin = is_admin(buyerId)
+  if not buyerAdmin then
+    redis.call('HINCRBY', g, spent, price)
+    redis.call('HINCRBY', b, spent, price)
+    redis.call('EXPIRE', g, ttl)
+    redis.call('EXPIRE', b, ttl)
+  end
+  if gold and not buyerAdmin then
     local f = 'item:' .. tostring(o.itemType)
     for _, k in ipairs({'admin.economy.items.' .. day, 'admin.economy.items.' .. buyerId .. '.' .. day}) do
       redis.call('HINCRBY', k, f .. ':gold', price)
@@ -196,10 +204,13 @@ local function settle(o, buyerId, buyerName, price, now, day, ttl, taxFame, taxG
     local s = 'account.' .. o.sellerId
     redis.call('HINCRBY', s, field, net)
     redis.call('HINCRBY', s, total, net)
-    local sk = 'admin.economy.' .. o.sellerId .. '.' .. day
-    redis.call('HINCRBY', g, earned, net)
-    redis.call('HINCRBY', sk, earned, net)
-    redis.call('EXPIRE', sk, ttl)
+    if not is_admin(o.sellerId) then
+      local sk = 'admin.economy.' .. o.sellerId .. '.' .. day
+      redis.call('HINCRBY', g, earned, net)
+      redis.call('HINCRBY', sk, earned, net)
+      redis.call('EXPIRE', g, ttl)
+      redis.call('EXPIRE', sk, ttl)
+    end
   end
   if not delivered then box(buyerId, o, 'bought', boxId, now) end
   local bought = entry('bought', o, price, 0, o.sellerName, now)
@@ -367,10 +378,13 @@ local fame = tonumber(redis.call('HGET', @accKey, 'fame') or '0') or 0
 if fame < price then return {-5, fame} end
 local left = redis.call('HINCRBY', @accKey, 'fame', -price)
 local slots = redis.call('HINCRBY', @accKey, 'marketSlots', 1)
-redis.call('HINCRBY', @analyticsGlobalKey, 'fame.spent.marketplace', price)
-redis.call('HINCRBY', @analyticsAccountKey, 'fame.spent.marketplace', price)
-redis.call('EXPIRE', @analyticsGlobalKey, @analyticsTtl)
-redis.call('EXPIRE', @analyticsAccountKey, @analyticsTtl)
+-- an admin's fame (the admin flag or rank 6) isn't in the analytics
+if not (((redis.call('HGET', @accKey, 'admin') or ''):byte(1) or 0) ~= 0 or (tonumber(redis.call('HGET', @accKey, 'rank')) or 0) >= 6) then
+  redis.call('HINCRBY', @analyticsGlobalKey, 'fame.spent.marketplace', price)
+  redis.call('HINCRBY', @analyticsAccountKey, 'fame.spent.marketplace', price)
+  redis.call('EXPIRE', @analyticsGlobalKey, @analyticsTtl)
+  redis.call('EXPIRE', @analyticsAccountKey, @analyticsTtl)
+end
 return {1, left, slots}
 ");
 

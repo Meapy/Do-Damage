@@ -30,8 +30,8 @@ namespace Shared.database
             if (amount == 0 || currency == CurrencyType.GuildFame)
                 return;
 
-            // admins' gold (handed out with commands, test purchases) would skew the dashboard: not logged
-            if (currency == CurrencyType.Gold && IsAdmin(ReadDatabase(transaction), accountId))
+            // admins' fame and gold (handed out with commands, test purchases) would skew the dashboard: not logged
+            if (IsAdmin(ReadDatabase(transaction), accountId))
                 return;
 
             var kind = currency == CurrencyType.Gold ? "gold" : "fame";
@@ -158,8 +158,8 @@ namespace Shared.database
         }
 
         /// <summary>
-        /// The day's economy fields. leaveOut: accounts whose gold is taken out of the server's
-        /// totals (admins, whose gold logged before it stopped being logged).
+        /// The day's economy fields. leaveOut: accounts whose fame and gold are taken out of the
+        /// server's totals (admins, for what was logged before admins stopped being logged).
         /// </summary>
         public static Dictionary<string, long> ReadEconomy(IDatabase database, DateTime utc, int accountId = 0, IReadOnlyCollection<int> leaveOut = null)
         {
@@ -174,7 +174,7 @@ namespace Shared.database
                 foreach (var entry in database.HashGetAll(AccountEconomyKey(id, utc)))
                 {
                     var name = entry.Name.ToString();
-                    if (name.StartsWith("gold.", StringComparison.Ordinal) && long.TryParse(entry.Value, out var value) &&
+                    if (long.TryParse(entry.Value, out var value) &&
                         fields.TryGetValue(name, out var total))
                         fields[name] = total - value;
                 }

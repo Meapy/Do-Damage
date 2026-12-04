@@ -79,7 +79,7 @@ namespace App.Controllers
             var db = _core.Database.Conn;
             var now = DateTime.UtcNow;
             var (counts, monsters) = DbWeeklyStats.Read(db, 8, now);
-            // admins' gold is left out of the totals (it isn't logged now; this takes out what was)
+            // admins' fame and gold are left out of the totals (not logged now; this takes out what was)
             var admins = AdminAnalytics.AdminAccounts(db);
             var status = _core.Status.Report();
             var servers = _core.GetServerList()
@@ -263,10 +263,10 @@ namespace App.Controllers
             return parts.Length == 2 && int.TryParse(parts[index], out var value) ? value : 0;
         }
 
-        // leaveOut: admins, whose gold isn't shown (for one player's view, that player when an admin)
+        // leaveOut: admins, whose fame and gold aren't shown (for one player's view, that player when an admin)
         private object EconomyPeriod(StackExchange.Redis.IDatabase db, int days, int accountId, DateTime now, int[] leaveOut)
         {
-            var hideGold = accountId > 0 && leaveOut != null && leaveOut.Contains(accountId);
+            var hidden = accountId > 0 && leaveOut != null && leaveOut.Contains(accountId);
             var dayRows = new List<object>();
             var sources = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
             long fameEarned = 0, fameSpent = 0, goldEarned = 0, goldSpent = 0;
@@ -278,7 +278,7 @@ namespace App.Controllers
                 foreach (var field in fields)
                 {
                     var parts = field.Key.Split('.');
-                    if (parts.Length != 3 || hideGold && parts[0] == "gold")
+                    if (parts.Length != 3 || hidden)
                         continue;
                     sources[field.Key] = sources.TryGetValue(field.Key, out var total) ? total + field.Value : field.Value;
                     if (parts[0] == "fame" && parts[1] == "earned") dayFameEarned += field.Value;
@@ -293,7 +293,7 @@ namespace App.Controllers
                 dayRows.Add(new { date = date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), fameEarned = dayFameEarned, fameSpent = dayFameSpent, goldEarned = dayGoldEarned, goldSpent = dayGoldSpent });
             }
 
-            var itemSpending = (hideGold
+            var itemSpending = (hidden
                     ? Array.Empty<(string Kind, ushort Type, long Purchases, long GoldSpent)>()
                     : AdminAnalytics.ReadGoldItemSpending(db, now.Date.AddDays(-days + 1), now.Date, accountId, leaveOut))
                 .Take(50)

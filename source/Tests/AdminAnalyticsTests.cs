@@ -90,13 +90,15 @@ namespace Tests
         }
 
         [Fact]
-        public void AdminsGoldIsNotLoggedAndIsLeftOutOfTheTotals()
+        public void AdminsFameAndGoldAreNotLoggedAndAreLeftOutOfTheTotals()
         {
             var today = DateTime.UtcNow.Date;
             _db.StringSet("nextAccId", 19);
             // 17 was an admin's gold logged before admins' gold stopped being logged
             var before = _db.CreateTransaction();
             AdminAnalytics.RecordCurrency(before, 17, CurrencyType.Gold, 500, "command");
+            AdminAnalytics.RecordCurrency(before, 17, CurrencyType.Fame, 80, "dungeonReward");
+            AdminAnalytics.RecordCurrency(before, 18, CurrencyType.Fame, 20, "dungeonReward");
             AdminAnalytics.RecordGoldItemSpend(before, 17, 0x0a01, 125);
             AdminAnalytics.RecordGoldItemSpend(before, 18, 0x0a01, 250);
             AdminAnalytics.RecordCurrency(before, 18, CurrencyType.Gold, -250, "shop");
@@ -114,9 +116,10 @@ namespace Tests
             AdminAnalytics.RecordGoldItemSpend(after, 16, 0x0a01, 40);
             Assert.True(after.Execute());
 
-            // what admins did since isn't logged (their fame still is)
+            // what admins did since isn't logged
             Assert.Equal(500L, AdminAnalytics.ReadEconomy(_db, today, 17)["gold.earned.command"]);
-            Assert.Equal(30L, AdminAnalytics.ReadEconomy(_db, today, 17)["fame.earned.dungeonreward"]);
+            Assert.Equal(80L, AdminAnalytics.ReadEconomy(_db, today, 17)["fame.earned.dungeonreward"]);
+            Assert.Equal(100L, AdminAnalytics.ReadEconomy(_db, today)["fame.earned.dungeonreward"]);
             Assert.Empty(AdminAnalytics.ReadEconomy(_db, today, 16));
             Assert.Equal(500L, AdminAnalytics.ReadEconomy(_db, today)["gold.earned.command"]);
 
@@ -125,7 +128,7 @@ namespace Tests
             var totals = AdminAnalytics.ReadEconomy(_db, today, 0, admins);
             Assert.False(totals.ContainsKey("gold.earned.command"));
             Assert.Equal(250L, totals["gold.spent.shop"]);
-            Assert.Equal(30L, totals["fame.earned.dungeonreward"]);
+            Assert.Equal(20L, totals["fame.earned.dungeonreward"]);
             Assert.Equal(("item", (ushort)0x0a01, 1L, 250L), AdminAnalytics.ReadGoldItemSpending(_db, today, today, 0, admins).Single());
         }
     }
