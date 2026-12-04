@@ -12,7 +12,7 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
-## Unreleased
+## 2.7.1 (2026-12-04)
 
 ### The realm
 - **The realm is the place to grind now:** every realm event you help with drops Realmstone and that event's own core in your loot bag (twice the cores for the day's bounty event); use them to put them in your forge storage. Being there when a realm closes after helping with three of its events gives a cache of more. Only the events' own bosses drop them, not the Lucky gods or other quest monsters.
