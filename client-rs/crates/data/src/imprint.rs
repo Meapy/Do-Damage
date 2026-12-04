@@ -264,6 +264,77 @@ pub fn choice(value: u32) -> Option<(u8, [u8; 2])> {
     (ok(r) && ok(a) && ok(b) && r != a && r != b && a != b).then_some((r as u8, [a as u8, b as u8]))
 }
 
+/// What the Apotheosis imprints on worn gear do to the stats, by stat index (HP, MP, Att, Def, Spd,
+/// Dex, Vit, Wis), as the server's `Player.ImprintScaling` and `BoostStatManager.ApplyImprintScaling`:
+/// a share more of what gear and boosts add to a stat, and a fifth off all of a lowered one (never
+/// below 1). They're applied after everything else adds to the stats.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Scaling {
+    /// The percent more of what gear and boosts add.
+    pub added: [i32; 8],
+    /// The stats lowered by a fifth.
+    pub lowered: [bool; 8],
+}
+
+impl Scaling {
+    /// Adds an imprint's part (a stored value) when it's an Apotheosis imprint; the caller checks
+    /// it works on the item it's on (Enthroned gear it fits, worn).
+    pub fn add(&mut self, value: u32) {
+        match id_of(value) {
+            APOTHEOSIS_OF_MIGHT => {
+                self.added[2] += 10;
+                self.added[5] += 10;
+            }
+            APOTHEOSIS_OF_WARD => {
+                self.added[3] += 10;
+                self.added[6] += 10;
+            }
+            APOTHEOSIS_OF_BALANCE => {
+                if let Some((up, [a, b])) = choice(value) {
+                    self.added[up as usize] += 10;
+                    self.lowered[a as usize] = true;
+                    self.lowered[b as usize] = true;
+                }
+            }
+            _ => {}
+        }
+    }
+
+    /// The boost a stat ends with, from its base and what everything else adds to it.
+    pub fn boost(&self, i: usize, base: i32, mut boost: i32) -> i32 {
+        if self.added[i] > 0 && boost > 0 {
+            boost += boost * self.added[i] / 100;
+        }
+        if self.lowered[i] {
+            let total = base + boost;
+            let mut cut = total * 20 / 100;
+            if total - cut < 1 {
+                cut = total - 1;
+            }
+            if cut > 0 {
+                boost -= cut;
+            }
+        }
+        boost
+    }
+
+    /// What everything else adds to a stat, from the boost it ends with ([`Scaling::boost`] the
+    /// other way; that rises with what's added, so the most that gives no more than `shown`: a
+    /// lowered stat's fifth, rounded down, gives two totals the same number now and then).
+    pub fn unboost(&self, i: usize, base: i32, shown: i32) -> i32 {
+        let (mut lo, mut hi) = (-100_000, 100_000);
+        while lo < hi {
+            let mid = lo + (hi - lo + 1) / 2;
+            if self.boost(i, base, mid) <= shown {
+                lo = mid;
+            } else {
+                hi = mid - 1;
+            }
+        }
+        lo
+    }
+}
+
 /// The imprints in an item's data (the JSON the server sends per slot), by [`Kind`]: 0 for none.
 pub fn parse(data: &str) -> Set {
     let mut out = [0u32; 4];
@@ -443,6 +514,28 @@ mod tests {
         assert_eq!(choice(APOTHEOSIS_OF_BALANCE as u32), None);
         // the same stat twice isn't a choice
         assert_eq!(choice(with_choice(APOTHEOSIS_OF_BALANCE, 3, [3, 4])), None);
+    }
+
+    #[test]
+    fn apotheosis_scaling_as_the_server_works_it_out() {
+        let mut s = Scaling::default();
+        s.add(with_choice(APOTHEOSIS_OF_BALANCE, 0, [6, 7]));
+        s.add(APOTHEOSIS_OF_MIGHT as u32);
+        // HP: +10% of what's added; Vit: a fifth off all of it (base 40 + 25 = 65, 13 off)
+        assert_eq!(s.boost(0, 700, 125), 137);
+        assert_eq!(s.boost(6, 40, 25), 12);
+        // never below 1, and nothing added stays as it is
+        assert_eq!(s.boost(7, 1, 0), 0);
+        assert_eq!(s.boost(2, 50, -5), -5);
+        // and back: what was added, from what shows (a lowered stat's fifth can give two totals
+        // the same number, so one that ends the same)
+        for (i, base, boost) in [(0, 700, 125), (6, 40, 25), (2, 60, 33), (7, 3, -1), (4, 50, 0), (6, 40, 24)] {
+            let shown = s.boost(i, base, boost);
+            let back = s.unboost(i, base, shown);
+            assert_eq!(s.boost(i, base, back), shown, "stat {i}");
+            assert!((back - boost).abs() <= 1, "stat {i}: {back} for {boost}");
+        }
+        assert_eq!(s.unboost(0, 700, 137), 125);
     }
 
     #[test]

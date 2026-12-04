@@ -905,7 +905,7 @@ impl Forge {
             Tab::Forge => self.draw_forge(ui, body, s, mouse, now),
             Tab::Sell => self.draw_sell(ui, body, s, mouse),
             Tab::Shards => self.draw_shards(ui, body, s, mouse),
-            Tab::Imprints => self.draw_imprints(ui, body, s, mouse, now),
+            Tab::Imprints => self.draw_imprints(ui, me, body, s, mouse, now),
             Tab::Corrupt => self.draw_corrupt(ui, body, s, mouse),
             Tab::Realmforge => self.draw_realmforge(ui, body, s, mouse, now),
         }
@@ -922,7 +922,7 @@ impl Forge {
                 lines.push(crate::hud::Line::gap());
                 lines.push(crate::hud::Line::new(&tf!("From your vault ({n} there)", n), 12.0, true, color::GOOD));
             }
-            lines.extend(crate::hud::imprint_lines(ui.data, item, self.hover_imprints));
+            lines.extend(crate::hud::imprint_lines(ui.data, item, self.hover_imprints, me));
             crate::hud::draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
         }
     }

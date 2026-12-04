@@ -2473,7 +2473,7 @@ pub(crate) fn imprint_border(s: f32) -> f32 {
 /// The Imprints section at the foot of an item's tooltip: a bar with its title, each imprint's
 /// name in its colour and what it does, then a bar with what they change on the item (its numbers
 /// before and after). Imprints only work on Enthroned gear.
-pub fn imprint_lines(data: &GameData, item: i32, imprints: [u32; 4]) -> Vec<Line> {
+pub fn imprint_lines(data: &GameData, item: i32, imprints: [u32; 4], me: Option<&GameObj>) -> Vec<Line> {
     use bsk_data::imprint::{self, Kind};
     let mut lines = Vec::new();
     let Some(desc) = data.objects.get(&(item as u16)) else { return lines };
@@ -2562,12 +2562,102 @@ pub fn imprint_lines(data: &GameData, item: i32, imprints: [u32; 4]) -> Vec<Line
     for (stat, n) in added.into_iter().filter(|&(_, n)| n != 0) {
         diff.push(Line::new(&tf!("+{n} {stat}", n, stat = stat_name(stat)), 12.0, false, color::GOOD));
     }
+    // the Apotheosis imprint's share of the player's stats, with their gear as it is now
+    if let Some(change) = me.and_then(|me| apotheosis_change(data, me, item, fitting[Kind::Apotheosis as usize])) {
+        diff.extend(stat_change_lines(change));
+    }
     if guarded {
         diff.push(Line::new(tr("Its own stats become +20 Maximum HP and +1 to every other stat"), 12.0, false, color::DANGER));
     }
     if !diff.is_empty() {
         lines.push(Line { band: Some(color::ACCENT), ..Line::new(tr("With imprints"), 12.0, true, color::TEXT) });
         lines.extend(diff);
+    }
+    lines
+}
+
+/// The boost stat ids by stat index (as [`STAT_IDS`]).
+const BOOST_IDS: [u8; 8] = [
+    stat::MAX_HP_BOOST,
+    stat::MAX_MP_BOOST,
+    stat::ATTACK_BOOST,
+    stat::DEFENSE_BOOST,
+    stat::SPEED_BOOST,
+    stat::DEXTERITY_BOOST,
+    stat::VITALITY_BOOST,
+    stat::WISDOM_BOOST,
+];
+
+/// What an item adds to a stat (its `ActivateOnEquip` IncrementStat, by stat id).
+fn own_stat(data: &GameData, item: i32, stat: i32) -> i32 {
+    data.objects.get(&(item as u16)).map_or(0, |d| {
+        d.xml
+            .children_named("ActivateOnEquip")
+            .filter(|a| a.text.trim() == "IncrementStat" && a.attr_int("stat", -1) == stat)
+            .map(|a| a.attr_int("amount", 0))
+            .sum()
+    })
+}
+
+/// What an Apotheosis imprint (a stored value) on an item does to the player's stats, by stat
+/// index: worn, with the rest of their gear and boosts as they are now (an item not worn taking the
+/// place of the one worn in its slot). None when it's no Apotheosis imprint or doesn't work there.
+/// The server scales the boosts last (`BoostStatManager.ApplyImprintScaling`), so what gear adds
+/// before that is worked back from the stats shown.
+pub fn apotheosis_change(data: &GameData, me: &GameObj, item: i32, value: u32) -> Option<[i32; 8]> {
+    use bsk_data::imprint::{self, Kind, Scaling};
+    let imp = imprint::get(value as i64).filter(|i| i.kind == Kind::Apotheosis)?;
+    let slot = match imp.id {
+        imprint::APOTHEOSIS_OF_MIGHT => 0,
+        imprint::APOTHEOSIS_OF_WARD => 2,
+        _ => 3,
+    };
+    let works = |item: i32, value: u32| {
+        data.objects.get(&(item as u16)).is_some_and(|d| d.xml.has("Ascended") && imprint::get(value as i64).is_some_and(|i| i.fits(d.xml.int("SlotType", 0))))
+    };
+    if !works(item, value) {
+        return None;
+    }
+    let worn = |s: u8| me.stat_int(slot_stat(s)).filter(|&t| t > 0);
+    // the scaling the stats show now, and without the slot's
+    let (mut now, mut others) = (Scaling::default(), Scaling::default());
+    for s in 0..4u8 {
+        let Some(t) = worn(s) else { continue };
+        for v in slot_imprints(me, s) {
+            if imprint::get(v as i64).is_some_and(|i| i.kind == Kind::Apotheosis) && works(t, v) {
+                now.add(v);
+                if s != slot {
+                    others.add(v);
+                }
+            }
+        }
+    }
+    let mut with = others;
+    with.add(value);
+    let swapped = worn(slot) != Some(item);
+    let mut out = [0; 8];
+    for (i, o) in out.iter_mut().enumerate() {
+        let shown = me.stat_int(BOOST_IDS[i]).unwrap_or(0);
+        let base = me.stat_int(STAT_IDS[i] as u8).unwrap_or(0) - shown;
+        let mut added = now.unboost(i, base, shown);
+        if swapped {
+            added += own_stat(data, item, STAT_IDS[i]) - worn(slot).map_or(0, |t| own_stat(data, t, STAT_IDS[i]));
+        }
+        *o = with.boost(i, base, added) - others.boost(i, base, added);
+    }
+    Some(out)
+}
+
+/// A line for each stat a change raises (green) or lowers (red).
+fn stat_change_lines(change: [i32; 8]) -> Vec<Line> {
+    let mut lines = Vec::new();
+    for (i, n) in change.into_iter().enumerate().filter(|&(_, n)| n != 0) {
+        let stat = stat_name(STAT_IDS[i]);
+        lines.push(if n > 0 {
+            Line::new(&tf!("+{n} {stat}", n, stat), 12.0, false, color::GOOD)
+        } else {
+            Line::new(&tf!("-{n} {stat}", n = -n, stat), 12.0, false, color::DANGER)
+        });
     }
     lines
 }
@@ -2841,7 +2931,7 @@ pub fn draw_overlay(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, sta
                 if let (Some(i), true) = (slot, item > 0) {
                     let imprints = slot_imprints(p, i);
                     let mut lines = item_tooltip_imprinted(ui.data, item, world.player(), SlotKind::Shop, imprints);
-                    lines.extend(imprint_lines(ui.data, item, imprints));
+                    lines.extend(imprint_lines(ui.data, item, imprints, None));
                     draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
                 } else if inside(player_card_pet_slot(lay, p, r), mouse) {
                     match stone {
@@ -2924,7 +3014,7 @@ pub fn draw_overlay(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, sta
         if let Some(n) = slot.doses {
             set_doses(&mut lines, n);
         }
-        lines.extend(imprint_lines(ui.data, slot.item, slot.imprints));
+        lines.extend(imprint_lines(ui.data, slot.item, slot.imprints, me.filter(|m| m.id == slot.owner)));
         lines.extend(corrupted);
         let item_data = world.objects.get(&slot.owner).and_then(|o| o.stat_str(slot_data_stat(slot.index))).unwrap_or("");
         lines.extend(realm_lines(ui.data, slot.item, item_data, world.realm_bond));
@@ -4166,7 +4256,7 @@ pub fn draw_windows(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, soc
         }
         if let Some((item, imprints)) = hovered {
             let mut lines = item_tooltip_imprinted(ui.data, item, world.player(), SlotKind::Shop, imprints);
-            lines.extend(imprint_lines(ui.data, item, imprints));
+            lines.extend(imprint_lines(ui.data, item, imprints, world.player()));
             draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
         }
     }
@@ -5651,6 +5741,55 @@ mod tests {
         };
         assert_eq!(text(0x7001).last().map(String::as_str), Some("Sprite by Painter"));
         assert!(!text(0x7002).iter().any(|l| l.starts_with("Sprite by")));
+    }
+
+    #[test]
+    fn apotheosis_of_balance_shows_what_it_changes() {
+        use bsk_data::imprint::{with_choice, APOTHEOSIS_OF_BALANCE};
+        let mut data = GameData::default();
+        data.add_objects(
+            r#"<Objects>
+                <Object type="0x20" id="Hero"><Class>Player</Class><Player/></Object>
+                <Object type="0x7101" id="Worn Ring"><Class>Equipment</Class><Item/><SlotType>9</SlotType><Ascended/>
+                    <ActivateOnEquip stat="0" amount="200">IncrementStat</ActivateOnEquip>
+                    <ActivateOnEquip stat="26" amount="10">IncrementStat</ActivateOnEquip>
+                    <ActivateOnEquip stat="27" amount="10">IncrementStat</ActivateOnEquip></Object>
+                <Object type="0x7102" id="Other Ring"><Class>Equipment</Class><Item/><SlotType>9</SlotType><Ascended/>
+                    <ActivateOnEquip stat="0" amount="100">IncrementStat</ActivateOnEquip></Object>
+            </Objects>"#,
+        )
+        .unwrap();
+        // HP raised, Vitality and Wisdom lowered, on the worn ring: the server's boosts are then
+        // HP 200 + 20, Vitality (40 + 10) less 10, Wisdom (50 + 10) less 12
+        let balance = with_choice(APOTHEOSIS_OF_BALANCE, 0, [6, 7]);
+        let int = |id: u8, v: i32| bsk_proto::StatData { id, value: bsk_proto::StatValue::Int(v) };
+        let stats = vec![
+            int(stat::MAX_HP, 920),
+            int(stat::MAX_HP_BOOST, 220),
+            int(stat::VITALITY, 40),
+            int(stat::VITALITY_BOOST, 0),
+            int(stat::WISDOM, 48),
+            int(stat::WISDOM_BOOST, -2),
+            int(slot_stat(3), 0x7101),
+            bsk_proto::StatData { id: slot_data_stat(3), value: bsk_proto::StatValue::Str(format!(r#"{{"Imprints":[0,0,0,{balance}]}}"#)) },
+        ];
+        let hero = bsk_proto::ObjectData {
+            object_type: 0x20,
+            status: bsk_proto::ObjectStatus { object_id: 1, pos: bsk_proto::WorldPos { x: 1.5, y: 1.5 }, stats: stats.into() },
+        };
+        let mut world = World::new(4, 4, "test", 1);
+        world.apply_update(&bsk_proto::Update { new_objs: vec![hero].into(), ..Default::default() }, &data, 0);
+        world.me = Some(1);
+        let me = world.player().unwrap();
+        assert_eq!(slot_imprints(me, 3)[3], balance);
+        assert_eq!(apotheosis_change(&data, me, 0x7101, balance), Some([20, 0, 0, 0, 0, 0, -10, -12]));
+        // another ring in its place: what it adds counts instead of the worn one's
+        assert_eq!(apotheosis_change(&data, me, 0x7102, balance), Some([10, 0, 0, 0, 0, 0, -8, -10]));
+        // and in the tooltip
+        let text: Vec<String> = imprint_lines(&data, 0x7101, [0, 0, 0, balance], Some(me)).iter().map(|l| l.pieces.iter().map(|p| p.0.as_str()).collect()).collect();
+        for want in ["+20 Maximum HP", "-10 Vitality", "-12 Wisdom"] {
+            assert!(text.iter().any(|l| l == want), "{want} in {text:?}");
+        }
     }
 
     #[test]

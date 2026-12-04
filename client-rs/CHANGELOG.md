@@ -32,6 +32,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Game
 - **Updated /pause and /afk mechanics.**
+- **Apotheosis imprints show what they do to your stats:** an item's tooltip and the Enchanter's list now say how much an Apotheosis imprint raises and lowers each stat with the gear you wear, such as +20 Maximum HP, -10 Vitality, -12 Wisdom.
 - **A closer look at other players:** a player's card (right-click them in Nearby players) shows them as they look, skin and all, beside their name, their pet beside their gear (hover it for its details), and hovering one of their stats shows its value, such as "55 DEX". The Scrying Glass shows the pet too, and zooms in and out with its − and + buttons or the mouse wheel over the picture.
 
 ### Vaelith
