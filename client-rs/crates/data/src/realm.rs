@@ -19,12 +19,12 @@ pub const TEMPER_ABILITY: i32 = 2;
 /// The Chronicle's milestones: event bosses helped with, and the title each gives.
 pub const MILESTONES: [(i32, &str); 4] = [(25, "Blooded"), (100, "Bane"), (500, "Storied"), (2000, "Legendary")];
 /// Forging: the cores, Realmstone and fame a UT takes, a Realmforged item, and re-forming one.
-pub const UT_COST: (i32, i32, i32) = (20, 80, 750);
-pub const FORGED_COST: (i32, i32, i32) = (10, 50, 1500);
-pub const REFORM_COST: (i32, i32, i32) = (10, 25, 0);
+pub const UT_COST: (i32, i32, i32) = (30, 120, 750);
+pub const FORGED_COST: (i32, i32, i32) = (15, 75, 1500);
+pub const REFORM_COST: (i32, i32, i32) = (15, 38, 0);
 /// Tempering to each rank (1 to 5): Realmstone, cores and fame; ranks IV and V also an Infernal
 /// and an Ascended shard of the item's kind.
-pub const TEMPER_COSTS: [(i32, i32, i32); 5] = [(20, 3, 250), (30, 6, 500), (40, 9, 750), (60, 12, 1000), (80, 15, 1500)];
+pub const TEMPER_COSTS: [(i32, i32, i32); 5] = [(30, 5, 250), (45, 9, 500), (60, 14, 750), (90, 18, 1000), (120, 23, 1500)];
 
 fn field<'a>(data: &'a str, key: &str) -> Option<&'a str> {
     let i = data.find(&format!("\"{key}\""))?;

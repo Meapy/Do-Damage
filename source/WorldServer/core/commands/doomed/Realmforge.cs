@@ -155,26 +155,14 @@ namespace WorldServer.core.commands.doomed
                     drops.Add(stoneItem);
                 for (var n = 0; n < cores && coreItem != null; n++)
                     drops.Add(coreItem);
-                if (drops.Count > 0)
-                {
-                    WorldServer.logic.loot.Loot.DropOwn(enemy, player, drops);
-                    var got = new List<string>();
-                    if (stone > 0)
-                        got.Add($"{stone} Realmstone");
-                    if (cores > 0)
-                        got.Add($"{cores} {Name(data, line.Core)}");
-                    player.SendInfo($"In your loot: {string.Join(", ", got)}{Doubled(bounty, empowered)}. Use them to put them in your forge storage.");
-                }
+                // in the bag, without a word (the bag shows what came)
+                WorldServer.logic.loot.Loot.DropOwn(enemy, player, drops);
                 realm.RealmManager?.EventHelped(player, line.Core);
+                if (empowered)
+                    player.Quests?.Event(new Shared.quests.QuestEvent(Shared.quests.QuestEvents.EmpoweredKill) { Name = enemy.ObjectDesc.IdName });
             }
             return line;
         }
-
-        // what doubled the cores, said after them
-        private static string Doubled(bool bounty, bool empowered) =>
-            bounty && empowered ? " (today's bounty and Empowered: four times the cores)"
-            : bounty ? " (today's bounty: double cores)"
-            : empowered ? " (Empowered: double cores)" : "";
 
         // A realm closed: everyone still in it who helped with RealmLines.CacheEvents of its events
         // gets its cache, Realmstone and cores of the events they helped with.

@@ -90,6 +90,7 @@
     { "id": "gods", "category": "Combat", "title": "Godslayer", "text": "Defeat {n} gods.", "event": "kill", "filter": { "god": true }, "tiers": [ 100, 1000, 5000, 20000 ] },
     { "id": "bosses", "category": "Combat", "title": "Boss Hunter", "text": "Help defeat {n} bosses.", "event": "kill", "filter": { "boss": true }, "tiers": [ 25, 250, 1000, 5000 ] },
     { "id": "oryx", "category": "Combat", "title": "Oryx's Bane", "text": "Help defeat Oryx the Mad God {n} time{s}.", "event": "kill", "filter": { "oryx": true }, "tiers": [ 1, 10, 50, 200 ] },
+    { "id": "empowered", "category": "Combat", "title": "Soulbreaker", "text": "Help defeat {n} Empowered realm event boss{es}.", "event": "empoweredKill", "tiers": [ 1, 10, 50, 200 ] },
     { "id": "arena", "category": "Combat", "title": "Arena Legend", "text": "Reach wave {n} in the Arena.", "event": "arenaWave", "mode": "max", "tiers": [ 5, 15, 25, 35 ] },
 
     { "id": "dungeons", "category": "Dungeons", "title": "Delver", "text": "Clear {n} dungeon{s}.", "event": "dungeon", "tiers": [ 10, 100, 500, 2000 ] },
@@ -112,7 +113,10 @@
 
     { "id": "potions", "category": "Collection", "title": "Alchemist", "text": "Drink {n} stat potions on stats that aren't maxed yet.", "event": "potion", "tiers": [ 10, 100, 500, 2000 ] },
     { "id": "forged", "category": "Collection", "title": "Master Smith", "text": "Forge {n} item{s} at the Divine Forge.", "event": "forge", "tiers": [ 1, 25, 100, 500 ] },
-    { "id": "quests", "category": "Collection", "title": "Quest Taker", "text": "Complete {n} quests.", "event": "quest", "tiers": [ 10, 50, 200, 1000 ] }
+    { "id": "quests", "category": "Collection", "title": "Quest Taker", "text": "Complete {n} quests.", "event": "quest", "tiers": [ 10, 50, 200, 1000 ] },
+    { "id": "realmstores", "category": "Collection", "title": "Realm Hoarder", "text": "Put {n} Realmstone or cores in your forge storage.", "event": "realmMaterial", "tiers": [ 100, 1000, 5000, 20000 ] },
+    { "id": "realmforged", "category": "Collection", "title": "Realmforger", "text": "Forge at the Realmforge {n} time{s}.", "event": "realmforge", "tiers": [ 1, 5, 20, 50 ] },
+    { "id": "tempered", "category": "Collection", "title": "Tempered Steel", "text": "Temper a Realmforged item to rank {n}.", "event": "temper", "mode": "max", "tiers": [ 1, 3, 4, 5 ] }
   ],
   "tierPoints": [ 10, 20, 40, 80 ],
   "tierRewards": [

@@ -105,7 +105,7 @@ An event of several bosses shares them out between its kills. Only the events' o
 them: not the Lucky Ent God or Lucky Djinn, nor the realm's other quest monsters.
 
 - **Realm 2** gives the same.
-- **The daily bounty:** one line a day gives twice the cores (the chat says so when they come).
+- **The daily bounty:** one line a day gives twice the cores.
 - **An [Empowered event](progression.html#realm-events)** gives twice the cores too (four times
   on its bounty day), and three times the chance of its Realmforged item.
 - **The realm's cache:** be in a realm when it closes, having helped with three or more of its

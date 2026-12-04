@@ -745,7 +745,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (`Loot.DropOwn`) of each player past `Threshold` (0.5%) of the boss's health, damage and
   assists, and using one stores it (`ForgeStorage.Store`) (`PerKill`: an event of several kills
   shares them; the day's `Bounty` doubles the cores, Realm 2 gives a realm's; the Lucky gods and
-  other quest monsters give none), and `CloseCaches` (from `RealmManager`'s close, `EventHelped`) gives
+  other quest monsters give none; no chat line), and `CloseCaches` (from `RealmManager`'s close, `EventHelped`) gives
   `CacheStone`/`CacheCores` to those who helped with `CacheEvents`. The forge storage
   (`ForgeStorage.Shards`) appends `RealmLines.Materials` after the 8 shards: never reorder.
   Items (0x8E00-0x8E4F, `CustomItems.xml` both copies between its BEGIN/END marks, sheets
@@ -759,7 +759,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   Divine Forge's Realmforge tab) forges a UT (`UtCores`/`UtStone`/`UtFame`), a Realmforged item
   from a carried UT in a form (`Forged*`, `ItemData.Form`, `Forger`), re-forms it (`Reform*`) and
   tempers it to rank V (`TemperCost`, `TemperShard`: an Infernal and an Ascended shard at IV and
-  V; `ItemData.Temper`); prices are final, `PriceScale` doesn't touch them. Rank III awakens the
+  V; `ItemData.Temper`); prices are final (raised 1.5 times in Realmstone and cores on 2026-12-04; the
+  Rust client's `bsk_data::realm` repeats them), `PriceScale` doesn't touch them. Rank III awakens the
   form (`AwakenedAt`). A Realmforged weapon's shots take `WeaponDamagePercents` (temper, then the
   Realm Bond in the realm and Realm 2) through `ImprintShot.Realm`; a tempered ability
   `AbilityPercent` and `MpCost`; every form's power `Power` with the Bond. The powers hook into
@@ -769,7 +770,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   are relic looks 81-103 (`RealmLook`; `RealmShoot` shots use projectile 1). The Chronicle
   (`ItemData.Chronicle`, `RealmChronicle`) counts event bosses, gods and realm closes, with
   `Milestones` as titles. Quests `w_realmstone`, `w_temper`, `m_signature` (events
-  `realmMaterial`, `temper`, `realmforge`), Realm Pass XP `realmEvent` 20 a realm event's boss,
+  `realmMaterial`, `temper`, `realmforge`), achievements `empowered` (event `empoweredKill`,
+  fired by `Realmforge.Materials`), `realmstores`, `realmforged`, `tempered` (max rank), Realm Pass XP `realmEvent` 20 a realm event's boss,
   weekly stats `eventCredits`, `realmforged`, `tempered` (admin dashboard). `RealmLinesTests`
   checks the data, drops, prices and item data; the Rust client's `bsk_data::realm` repeats the
   sums for its shots and tooltips. World server, client and account server ship together; an

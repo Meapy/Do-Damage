@@ -118,9 +118,9 @@ namespace Shared.resources
 
         // The recipes: a signature UT from its cores; its Realmforged from the UT and more; a switch of
         // form. Final prices: the forge's PriceScale doesn't touch them.
-        public const int UtCores = 20, UtStone = 80, UtFame = 750;
-        public const int ForgedCores = 10, ForgedStone = 50, ForgedFame = 1500;
-        public const int ReformCores = 10, ReformStone = 25;
+        public const int UtCores = 30, UtStone = 120, UtFame = 750;
+        public const int ForgedCores = 15, ForgedStone = 75, ForgedFame = 1500;
+        public const int ReformCores = 15, ReformStone = 38;
 
         // Tempering, by the rank it reaches (index 1-5): Realmstone, cores, fame, and a forge shard
         // of the item's kind from rank IV (Infernal) and V (Ascended), as Oryx 4 and 5 drop them.
@@ -128,7 +128,7 @@ namespace Shared.resources
         public const int AwakenedAt = 3;
         private static readonly (int Stone, int Cores, int Fame)[] TemperCosts =
         {
-            (0, 0, 0), (20, 3, 250), (30, 6, 500), (40, 9, 750), (60, 12, 1000), (80, 15, 1500),
+            (0, 0, 0), (30, 5, 250), (45, 9, 500), (60, 14, 750), (90, 18, 1000), (120, 23, 1500),
         };
 
         public static (int Stone, int Cores, int Fame) TemperCost(int rank) => TemperCosts[Math.Clamp(rank, 1, MaxTemper)];

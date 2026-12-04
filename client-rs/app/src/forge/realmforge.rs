@@ -444,14 +444,14 @@ mod tests {
     #[test]
     fn costs_follow_the_servers_numbers() {
         let line = Line { event: "Cube God".into(), core: 1, ut: 2, forged: 3, weapon: true };
-        let f = Forge { shards: vec![(1, 20), (9, 80)], fame: 750, ..Default::default() };
+        let f = Forge { shards: vec![(1, 30), (9, 120)], fame: 750, ..Default::default() };
         let data = GameData::default();
         // with no Realmstone in the data, only the core is counted
         let c = f.rf_cost(&data, &line, CRAFT_UT, 0);
-        assert_eq!(c, Cost { items: vec![(1, 20)], fame: 750 });
+        assert_eq!(c, Cost { items: vec![(1, 30)], fame: 750 });
         assert!(f.affordable(&c));
         let t = f.rf_cost(&data, &line, TEMPER, 5);
-        assert_eq!(t, Cost { items: vec![(1, 15)], fame: 1500 });
+        assert_eq!(t, Cost { items: vec![(1, 23)], fame: 1500 });
         assert!(!f.affordable(&t));
     }
 }
