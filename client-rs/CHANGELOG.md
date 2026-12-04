@@ -18,7 +18,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Empowered events open Elder dungeons:** an Empowered event that leaves a dungeon's portal now opens its Elder form instead, where it has one: the Grand Sphinx the Elder Tomb, the Hermit God the Elder Ocean Trench, the Ghost Ship the Elder Davy Jones' Locker, the Lord of the Lost Lands the Elder Ice Cave, the Avatar the Elder Shatters and the Dragon Head the Lair of Elder Draconis.
 
 ### The Crucible
-- **Rarer champion pets:** each champion's pet now drops half as often, 1 in 200 kills.
+- **champion pets:** adjusted each champion's pet drops 
 
 ### Items
 - **Tidier ability tooltips:** reaches and durations are rounded to two places (the Bard's Finale said 4.800000000000001 sqrs).
