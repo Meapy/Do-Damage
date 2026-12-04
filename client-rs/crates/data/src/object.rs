@@ -81,6 +81,10 @@ pub struct ProjectileDesc {
     pub amplitude: f64,
     pub frequency: f64,
     pub magnitude: f64,
+    /// `<TurnRate>`: degrees a second it turns as it flies (positive: towards larger angles,
+    /// clockwise on screen), so it goes round a circle; a whole turn in its lifetime brings it
+    /// back where it was fired (the Duat's Hour Keeper). 0: straight.
+    pub turn_rate: f64,
     /// `<ParticleTrail>`: sparks of a colour left behind it as it flies.
     pub trail: Option<Trail>,
 }
@@ -119,6 +123,7 @@ impl ProjectileDesc {
             amplitude: xml.number("Amplitude", 0.0),
             frequency: xml.number("Frequency", 1.0),
             magnitude: xml.number("Magnitude", 3.0),
+            turn_rate: xml.number("TurnRate", 0.0),
             trail: xml.child("ParticleTrail").map(|t| {
                 let color = crate::xml::as3_int(t.text.trim()) as u32 & 0xFF_FFFF;
                 Trail {

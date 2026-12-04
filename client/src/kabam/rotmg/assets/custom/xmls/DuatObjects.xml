@@ -343,6 +343,14 @@
 			<MultiHit />
 			<ConditionEffect duration="1">Slowed</ConditionEffect>
 		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Wardlight</ObjectId>
+			<Damage>170</Damage>
+			<Speed>80</Speed>
+			<LifetimeMS>1800</LifetimeMS>
+			<Size>110</Size>
+			<MultiHit />
+		</Projectile>
 	</Object>
 	<Object type="0x8E47" id="The Weigher of Stars">
 		<Class>Character</Class>
@@ -401,7 +409,7 @@
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
 		<Size>130</Size>
-		<MaxHitPoints>170000</MaxHitPoints>
+		<MaxHitPoints>150000</MaxHitPoints>
 		<Defense>70</Defense>
 		<Quest />
 		<ShowName />
@@ -417,6 +425,14 @@
 			<Speed>50</Speed>
 			<LifetimeMS>2800</LifetimeMS>
 			<Size>100</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Mirror Shard</ObjectId>
+			<Damage>190</Damage>
+			<Speed>85</Speed>
+			<LifetimeMS>1700</LifetimeMS>
+			<Size>120</Size>
 			<MultiHit />
 		</Projectile>
 	</Object>
@@ -443,25 +459,26 @@
 		<Projectile id="0">
 			<ObjectId>Hour Spark</ObjectId>
 			<Damage>150</Damage>
-			<Speed>60</Speed>
-			<LifetimeMS>1600</LifetimeMS>
+			<Speed>70</Speed>
+			<LifetimeMS>4500</LifetimeMS>
 			<Size>100</Size>
 			<MultiHit />
+			<TurnRate>80</TurnRate>
 		</Projectile>
 		<Projectile id="1">
 			<ObjectId>Hour Spark</ObjectId>
-			<Damage>140</Damage>
-			<Speed>45</Speed>
-			<LifetimeMS>2200</LifetimeMS>
+			<Damage>150</Damage>
+			<Speed>70</Speed>
+			<LifetimeMS>4500</LifetimeMS>
 			<Size>100</Size>
 			<MultiHit />
-			<ConditionEffect duration="1">Slowed</ConditionEffect>
+			<TurnRate>-80</TurnRate>
 		</Projectile>
 		<Projectile id="2">
 			<ObjectId>Twinflame Orb</ObjectId>
 			<Damage>180</Damage>
-			<Speed>90</Speed>
-			<LifetimeMS>1100</LifetimeMS>
+			<Speed>100</Speed>
+			<LifetimeMS>1300</LifetimeMS>
 			<Size>100</Size>
 			<MultiHit />
 		</Projectile>
@@ -604,31 +621,31 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>duat8x8</File>
-			<Index>0xb8</Index>
+			<Index>0xbe</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xb8</Index>
+					<Index>0xbe</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xb9</Index>
+					<Index>0xbf</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xba</Index>
+					<Index>0xc0</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xbb</Index>
+					<Index>0xc1</Index>
 				</Texture>
 			</Frame>
 		</Animation>

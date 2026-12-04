@@ -130,6 +130,8 @@ GROUNDS = {
     "Duat Ember Ash": ("0x191C24", PLATFORM, True),
     # the Starwright's marks once held: the grate white-hot, burning (its trial, DuatKeepers.cs)
     "Duat Forged Ash": ("0xA6F6FF", dict(PLATFORM, MinDamage="110", MaxDamage="140"), True),
+    # the Lake of Fire the Hall of Weighing turns to, all but its paths (the Weigher's trial)
+    "Duat Lake of Fire": ("0xD24A10", dict(PLATFORM, MinDamage="120", MaxDamage="150", Animate=("Wave", {"dx": "0.25", "dy": "0.25"})), True),
     "Duat Nebula Stone": ("0x0A2D36", PLATFORM, True),
     "Duat Orrery Brass": ("0x8E5E20", PLATFORM, True),
     "Duat Weighing Floor": ("0xA8A396", PLATFORM, True),
@@ -173,7 +175,10 @@ def grounds(types, sheet):
             for s in (1, 6):
                 texture(frt, SHEET8[0], sheet.add(tiles.rim_face(s)))
         for k, v in tags.items():
-            sub(e, k, v)
+            if k == "Animate":
+                sub(e, "Animate", v[0], **v[1])
+            else:
+                sub(e, k, v)
         sub(e, "Color", colour)
         out.append(e)
 
@@ -187,10 +192,14 @@ def grounds(types, sheet):
 # ------------------------------------------------------------------------------------------------
 # objects
 
-def foe(pid, obj, damage, speed, life, size=100, trail=None, **kw):
+def foe(pid, obj, damage, speed, life, size=100, trail=None, turn=None, **kw):
     """An enemy's shot (the Black Between's), with sparks left behind it if `trail` is given:
-    (colour, how thick, ms each spark lasts)."""
+    (colour, how thick, ms each spark lasts); `turn` degrees a second it turns as it flies
+    (<TurnRate>, positive clockwise: Rust clients from this release draw it going round a circle,
+    older ones straight)."""
     p = bbb.foe(pid, obj, damage, speed, life, size, **kw)
+    if turn:
+        sub(p, "TurnRate", turn)
     if trail:
         colour, intensity, ms = trail
         sub(p, "ParticleTrail", colour, intensity=intensity, lifetimeMS=ms)
@@ -284,13 +293,14 @@ def objects(types, s8, s16, s32, c16, c32):
     ])
 
     # the five keepers, each one a trial (DuatKeepers.cs); their shots in the trials' order
-    # the Warden: 0 and 1 its two beams, gold and turquoise (fired close, they make a beam); 2 its
-    # walls of light, with gaps
+    # the Warden: 0 and 1 its two hands, gold and turquoise (fired close, they make a beam); 2 its
+    # walls of light, with gaps; 3 its volleys at everyone
     character("The Warden of the Seal", row32([figures.warden(f) for f in range(3)], figures.warden(3)), 130, hp=160000, defense=70,
               flags=boss_flags, shots=[
         foe(0, "Gold Ray", 150, 100, 1100, 120),
         foe(1, "Turquoise Ray", 150, 100, 1100, 120),
         foe(2, "Wardlight", 160, 40, 3000, effects=[("Slowed", 1)]),
+        foe(3, "Wardlight", 170, 80, 1800, 110),
     ])
     # the Weigher: 0 its stars' spirals; 2 their aimed shots (sickening: the carrier is spared)
     character("The Weigher of Stars", row32([figures.weigher(f) for f in range(3)], figures.weigher(3)), 130, hp=170000, defense=70,
@@ -299,18 +309,21 @@ def objects(types, s8, s16, s32, c16, c32):
         foe(1, DJET, 160, 0, 1300),
         foe(2, NEHEH, 190, 80, 2600, effects=[("Sick", 1.5)]),
     ])
-    # the Mirror of the Ka: 0 its rings of shards
-    character("The Mirror of the Ka", row32([figures.mirror_ka(f) for f in range(3)], figures.mirror_ka(3, flash=True)), 130, hp=170000,
+    # the Mirror of the Ka: 0 its rings of shards, 1 its volleys at the reflections (its trial
+    # follows both to see which reflections they hit)
+    character("The Mirror of the Ka", row32([figures.mirror_ka(f) for f in range(3)], figures.mirror_ka(3, flash=True)), 130, hp=150000,
               defense=70, flags=boss_flags, shots=[
         foe(0, "Mirror Shard", 170, 50, 2800),
+        foe(1, "Mirror Shard", 190, 85, 1700, 120),
     ])
-    # the Hour Keeper: 0 its hands, 1 its rings, 2 its aimed volleys; none reaching ten tiles, so
-    # played back they start on its platform
+    # the Hour Keeper: 0 and 1 its loops, each shot turning a whole circle in its life (4.5 s at 80
+    # degrees a second, five tiles round) and coming back into it, clockwise and back; 2 its aimed
+    # volleys, reaching thirteen tiles, so played back they start on its platform
     character("The Hour Keeper", row32([figures.hour_keeper(f) for f in range(3)], figures.hour_keeper(3)), 140, hp=110000, defense=50,
               flags=boss_flags, shots=[
-        foe(0, "Hour Spark", 150, 60, 1600),
-        foe(1, "Hour Spark", 140, 45, 2200, effects=[("Slowed", 1)]),
-        foe(2, "Twinflame Orb", 180, 90, 1100),
+        foe(0, "Hour Spark", 150, 70, 4500, turn=80),
+        foe(1, "Hour Spark", 150, 70, 4500, turn=-80),
+        foe(2, "Twinflame Orb", 180, 100, 1300),
     ])
     # the Starwright: 0 its spiral, 1 the sparks its rings burst into, 2 a ring's first four tiles
     character("The Starwright", row32([figures.starwright(f) for f in range(3)], figures.starwright(1, strike=True)), 140, hp=170000, defense=80,

@@ -200,16 +200,17 @@ namespace WorldServer.logic
             )
 
             // ---- the five keepers: each one a trial (DuatKeepers.cs) ----
-            // the Warden of the Seal (the Broken Wall): chains everyone within a shrinking circle;
-            // beams baited over its wardstones burn the chain's links
+            // the Warden of the Seal (the Broken Wall): its slams, aimed at the nearest and the
+            // furthest, must break its four wardstones before three of them miss
             .Init("The Warden of the Seal", Keeper(
                 new BossStats(160000, 70, 1.0, 0.35),
                 "THE SEAL... HOLDS... NO LONGER.",
                 new IStateChildren[] { new Shoot(0, 6, 60, projectileIndex: 2, fixedAngle: 0, rotateAngle: 11, coolDown: 900) },
                 new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                new ChainTrial()
+                new WardenTrial()
             ))
             // the Weigher of Stars (the Hall of Weighing): the feather, then the heart, carried to it
+            // along paths across the Lake of Fire
             .Init("The Weigher of Stars", Keeper(
                 new BossStats(170000, 70, 1.0, 0.35),
                 "Unweighed. Then you are found wanting.",
@@ -221,24 +222,23 @@ namespace WorldServer.logic
                 new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
                 new WeighingTrial()
             ))
-            // the Mirror of the Ka (the Nebula Shoals): your reflection across its line, and switches
-            // pressed together on both sides
+            // the Mirror of the Ka (the Nebula Shoals): broken before the clock runs out, while what
+            // hits your reflection across its line hits you
             .Init("The Mirror of the Ka", Keeper(
-                new BossStats(170000, 70, 1.0, 0.35),
+                new BossStats(150000, 70, 1.0, 0.35),
                 "You never knew yourself at all.",
                 new IStateChildren[] { new Shoot(0, 10, 36, projectileIndex: 0, fixedAngle: 0, rotateAngle: 9, coolDown: 1000) },
-                new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
                 new MirrorTrial()
             ))
-            // the Hour Keeper (the Orrery): killed before its hours run out; each hour plays the last
-            // one backwards
+            // the Hour Keeper (the Orrery): killed before its hours run out; its loops of shots turn
+            // round it like a flower's petals, and each hour plays the last one backwards
             .Init("The Hour Keeper", Keeper(
                 new BossStats(110000, 50, 1.0, 0.35),
                 "Your hours are spent.",
                 new IStateChildren[]
                 {
-                    new Shoot(0, 12, 30, projectileIndex: 1, fixedAngle: 0, rotateAngle: 7, coolDown: 900),
-                    new Shoot(14, 1, projectileIndex: 0, coolDown: 1200),
+                    new Shoot(0, 4, 90, projectileIndex: 0, fixedAngle: 0, rotateAngle: 3, coolDown: 150),
+                    new Shoot(14, 1, projectileIndex: 2, coolDown: 1500),
                 },
                 new HourTrial()
             ))

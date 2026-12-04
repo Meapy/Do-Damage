@@ -43,12 +43,17 @@ dotnet test source\Tests                                                        
   <part of a keeper's name>` picks the next keeper, `skip` ends Kheperu's boss phase, `keeper` and
   `dais` move you (building what's on the way at once; `show` builds the whole map), `pass` and
   `fail` end the keeper's trial. The opening crawl can't be skipped the first time in, so a
-  scripted run waits about 32 s after arriving (pad `--say` with `/duat` lines, 3 s each) before
+  scripted run waits about 29 s after arriving (pad `--say` with `/duat` lines, 3 s each) before
   it can do anything. The map builds only as someone walks it: `--walk-to` starts once every
   `--say` line has gone, so say first (`/duat dais`, `/duat skip`), then walk. The ways wind and
   there is no ground beside them, so a straight `--walk-to` stalls at the first bend: give it a
   point every few squares along the way, from its squares in `DuatLayout.cs` (the way in starts at
-  the Antechamber, 96,182, by the Threshold, 108,146, to the dais, 100,100).
+  the Antechamber, 96,182, by the Threshold, 108,146, to the dais, 100,100). Without `/god` the
+  test character dies in Kheperu's boss phase before reaching a keeper: to take a trial's hits,
+  say `/god` from the start and again after `/duat keeper` (it toggles). On this PC a client
+  answers a teleport before the server's next tick, so a check that reads where the server just
+  sent someone passes here and fails across the internet: leave them out of such checks until
+  they've arrived (`DuatConductor.Send`).
 - **Random layouts:** `IceTombTests` with `BSK_LAYOUT_DUMP=<folder>` writes six Ice Tomb layouts
   as JSON; `python tools/ice_tomb/draw_layout.py <out.png> <folder>/seed0.json` draws one with the
   real tiles, quicker than walking them in game.

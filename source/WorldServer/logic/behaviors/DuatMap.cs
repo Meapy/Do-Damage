@@ -119,10 +119,10 @@ namespace WorldServer.logic.behaviors
         }
 
         // A keeper's arena, its trial's shape inlaid in its floor (never on its rim):
-        // - the Warden of the Seal: the chain's circle at its widest, and the seal it closes to;
+        // - the Warden of the Seal: a ring of chain round its wardstones, and one round it;
         // - the Weigher of Stars: the scales, a beam across and a pan hanging from each end;
-        // - the Mirror of the Ka: its line both ways it lies (it turns a quarter halfway), and a
-        //   ring of silvered glass;
+        // - the Mirror of the Ka: its line both ways it first lies (it turns a quarter a third of the
+        //   way through), and a ring of silvered glass;
         // - the Hour Keeper: a clock's face, its hours and two hands;
         // - the Starwright: his anvil's seams, glowing, across the floor.
         private void Motif(string platform, string keeper)

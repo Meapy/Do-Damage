@@ -372,6 +372,30 @@ def forged(seed):
     return t
 
 
+LAVA = ("#2a0604", "#5a0e06", "#9a2008", "#d24a10", "#f08a20", "#ffd060")
+
+
+def lake_of_fire(seed):
+    # the Lake of Fire under the scales (the Weigher's trial): molten, its currents swirling (the
+    # ground's Animate moves it), a dark crust here and there; each picture's swirl wraps round, so
+    # squares side by side run on
+    rnd = random.Random(seed + 71)
+    t = Tile(LAVA[3])
+    ph = seed * 2.1
+    for y in range(8):
+        for x in range(8):
+            v = (math.sin(2 * math.pi * x / 8 + 1.4 * math.sin(2 * math.pi * y / 8 + ph))
+                 + 0.7 * math.sin(2 * math.pi * 2 * y / 8 + ph * 1.7 + math.cos(2 * math.pi * x / 8)))
+            c = LAVA[2] if v < -1.0 else LAVA[3] if v < 0.3 else LAVA[4] if v < 1.15 else LAVA[5]
+            t.set(x, y, c)
+    for _ in range(2):
+        x, y = rnd.randint(0, 7), rnd.randint(0, 7)
+        if t.get(x, y) in (LAVA[2], LAVA[3]):
+            t.set(x, y, LAVA[1])
+            t.set(x + 1, y, LAVA[0] if rnd.random() < .5 else LAVA[1])
+    return t
+
+
 def black(seed):
     # the ending: one flat black floor, the faintest stars in it
     rnd = random.Random(seed)
@@ -491,6 +515,7 @@ FLOORS = {
     "Duat Orrery Brass": (orrery, 4),
     "Duat Ember Ash": (forge, 3),
     "Duat Forged Ash": (forged, 3),
+    "Duat Lake of Fire": (lake_of_fire, 4),
     "Duat Black Floor": (black, 3),
     "Duat Shade Violet": (_shade(SHADE_VIOLET, ("#7a4ad0", "#b48aff")), 3),
     "Duat Shade Teal": (_shade(SHADE_TEAL, (CYAN[2], CYAN[3])), 3),

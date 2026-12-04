@@ -14,7 +14,7 @@ use bsk_render::Renderer;
 pub const EFFECT: u8 = 42;
 /// How long it lasts, ms (the server lets us go a little after, in case we never say): it ends
 /// as its last lines go into the distance, before they've quite gone past the top.
-pub const CRAWL_MS: i32 = 30_000;
+pub const CRAWL_MS: i32 = 27_000;
 /// How long the whole crawl would take to scroll right past the top, ms: its pace.
 const SCROLL_MS: i32 = 32_500;
 /// What we send when it's over.

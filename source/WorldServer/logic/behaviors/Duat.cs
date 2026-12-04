@@ -208,7 +208,8 @@ namespace WorldServer.logic.behaviors
             e.Z = z;
         }
 
-        public static IEnumerable<Player> Living(World world) => world.Players.Values.Where(p => p.Health > 0 && p.Client != null);
+        // everyone in the run: not the dead, nor a ghost waiting by its grave (Player.Grave.cs)
+        public static IEnumerable<Player> Living(World world) => world.Players.Values.Where(p => p.Health > 0 && p.Client != null && !p.Ghost);
 
         public static void Flash(Entity e, uint color) =>
             e.World?.BroadcastIfVisible(new ShowEffect
@@ -251,7 +252,7 @@ namespace WorldServer.logic.behaviors
         // the rest, down to 3% and his ending
         private const double BossShare = 0.16;
         // a keeper's trial: from the first player reaching its platform, meet its objective (the
-        // Hour Keeper's: kill it) within this
+        // Hour Keeper's and the Mirror's: kill it) within this
         public const int TrialMs = 180000;
         // after a keeper falls: anyone not back on the dais by then is brought back
         private const int WalkBackMs = 60000;
@@ -269,6 +270,9 @@ namespace WorldServer.logic.behaviors
             public int Ms;                  // in this phase
             public int SealMs;
             public readonly Dictionary<int, (float X, float Y, float Z)> Safe = new();
+            // players the run has just moved (Send), left alone by the seals meanwhile: the server
+            // has them where they were until their client says it has arrived
+            public readonly Dictionary<int, int> Moving = new();
             public readonly List<Entity> Seals = new();
             public string SealedFor = "";
             // a platform has come, and what's to arrive on it is on its way (its mark shown)
@@ -433,7 +437,7 @@ namespace WorldServer.logic.behaviors
                     foreach (var p in away)
                     {
                         var a = i++ * 0.9;
-                        p.TeleportPosition(time, x + (float)Math.Cos(a) * 1.5f, y + (float)Math.Sin(a) * 1.5f, true, z);
+                        Send(run, p, time, x + (float)Math.Cos(a) * 1.5f, y + (float)Math.Sin(a) * 1.5f, z);
                     }
                 }
                 foreach (var p in away)
@@ -462,8 +466,8 @@ namespace WorldServer.logic.behaviors
         // A keeper's trial. It waits, out of reach, until the first player reaches its platform;
         // then it fights (its "Gather" state, out of reach) until everyone is there (Gather), and
         // then its trial starts (its "Trial" state) and the clock runs. Passed when it falls (its
-        // objective met, or the Hour Keeper killed); failed when the clock runs out or its trial
-        // is lost (DuatRun.Failed), and then it leaves.
+        // objective met, or the Hour Keeper or the Mirror killed); failed when the clock runs out or
+        // its trial is lost (DuatRun.Failed), and then it leaves.
         private static void Fight(World world, TickTime time, Run run, DuatRun duat, Enemy k)
         {
             var (platform, keeper) = duat.Keepers[duat.Round];
@@ -478,9 +482,12 @@ namespace WorldServer.logic.behaviors
                 run.Started = true;
                 run.TrialMs = 0;
                 DuatUtil.Switch(foe, "Trial");
-                DuatUtil.Say(world, k, DuatUtil.Kheperu, keeper == "The Hour Keeper"
-                    ? "Three minutes. Kill my Hour Keeper before its hours run out."
-                    : "Three minutes. Pass my keeper's trial.");
+                DuatUtil.Say(world, k, DuatUtil.Kheperu, keeper switch
+                {
+                    "The Hour Keeper" => "Three minutes. Kill my Hour Keeper before its hours run out.",
+                    "The Mirror of the Ka" => "Three minutes. Break my Mirror, and mind your ka: what strikes it, strikes you.",
+                    _ => "Three minutes. Pass my keeper's trial.",
+                });
             }
             if (run.Started && !run.Judged)
             {
@@ -622,8 +629,22 @@ namespace WorldServer.logic.behaviors
             foreach (var p in DuatUtil.Living(world).Where(p => !run.Held.ContainsKey(p.Id) && !DuatLayout.OnPlatform(p, DuatLayout.Dais)))
             {
                 var a = i++ * 0.9;
-                p.TeleportPosition(time, DuatLayout.CentreX + (float)Math.Cos(a) * 2.5f, DuatLayout.CentreY + 3 + (float)Math.Sin(a) * 1.5f, true, DuatLayout.DaisHeight);
+                Send(run, p, time, DuatLayout.CentreX + (float)Math.Cos(a) * 2.5f, DuatLayout.CentreY + 3 + (float)Math.Sin(a) * 1.5f, DuatLayout.DaisHeight);
             }
+        }
+
+        // Moves someone for the run. Their server position stays where it was until their client
+        // has arrived, so the seals leave them alone meanwhile, and where they're sent is where a
+        // seal would put them back: else bringing someone off a way just as it closes (the next
+        // boss phase starting while they walk back) had the seals send them back where they'd
+        // come from, the keeper's landing, every way sealed.
+        private const int MovingMs = 2500;
+
+        private static void Send(Run run, Player p, TickTime time, float x, float y, float z)
+        {
+            p.TeleportPosition(time, x, y, true, z);
+            run.Safe[p.Id] = (x, y, z);
+            run.Moving[p.Id] = MovingMs;
         }
 
         // The opening crawl. Everyone arrives on the Antechamber, joined to nothing, and is shown
@@ -634,10 +655,10 @@ namespace WorldServer.logic.behaviors
         // where it may be), or after CrawlHoldMs whatever it says (older clients say nothing),
         // they're let go, invincible for 3 s: before the fight, where they stand, to walk the way
         // in; once it has begun, sent on to wherever the others are.
-        private const int CrawlHoldMs = 33500;
+        private const int CrawlHoldMs = 30500;
         private const int CrawlStartMs = 1500;
         // how long it plays (crawl.rs CRAWL_MS), less a little for the client's clock
-        private const int CrawlPlayMs = 29000;
+        private const int CrawlPlayMs = 26000;
         private const short CrawlEffect = 42;
 
         private static void Crawl(World world, TickTime time, Run run, DuatRun duat, Enemy k)
@@ -675,7 +696,7 @@ namespace WorldServer.logic.behaviors
                     duat.CrawlDone.Remove(p.Id);
                     run.Held.Remove(p.Id);
                     if (Rally(run, duat) is { } at)
-                        p.TeleportPosition(time, at.X + (float)(Random.NextDouble() - 0.5) * 2, at.Y + (float)(Random.NextDouble() - 0.5) * 2, true, at.Z);
+                        Send(run, p, time, at.X + (float)(Random.NextDouble() - 0.5) * 2, at.Y + (float)(Random.NextDouble() - 0.5) * 2, at.Z);
                     p.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invincible, 3000));
                     if (duat.Failures > 0 && !duat.Cancelled)
                         p.SetUnmade(duat.Failures);
@@ -722,6 +743,9 @@ namespace WorldServer.logic.behaviors
         // sealed way put back on the platform they came from
         private static void Guard(World world, TickTime time, Run run, DuatRun duat)
         {
+            foreach (var id in run.Moving.Keys.ToList())
+                if ((run.Moving[id] -= time.ElapsedMsDelta) <= 0)
+                    run.Moving.Remove(id);
             run.SealMs -= time.ElapsedMsDelta;
             if (run.SealMs > 0)
                 return;
@@ -751,16 +775,51 @@ namespace WorldServer.logic.behaviors
 
             foreach (var p in DuatUtil.Living(world))
             {
+                if (run.Moving.ContainsKey(p.Id))
+                    continue;
                 var floor = DuatLayout.FloorOf(p.Z);
                 var route = DuatLayout.RouteAt((int)p.X, (int)p.Y, floor);
                 if (route == null)
                     run.Safe[p.Id] = (p.X, p.Y, p.Z);
-                else if (!duat.Open.Contains(route) && run.Safe.TryGetValue(p.Id, out var back))
+                else if (!duat.Open.Contains(route))
                 {
-                    p.TeleportPosition(time, back.X, back.Y, true, back.Z);
-                    p.SendInfo("The way is sealed. He hasn't opened it.");
+                    // A way's ends lie within the platforms they join, so it can close under
+                    // someone who has all but arrived (on the dais as far as the fight is
+                    // concerned): they step on onto that platform. Anyone else goes back where
+                    // they came from.
+                    if (Onto(p, floor) is { } on)
+                        Send(run, p, time, on.X, on.Y, on.Z);
+                    else if (run.Safe.TryGetValue(p.Id, out var back))
+                    {
+                        Send(run, p, time, back.X, back.Y, back.Z);
+                        p.SendInfo("The way is sealed. He hasn't opened it.");
+                    }
                 }
             }
+        }
+
+        // the nearest square off the ways, inward, of the platform `p` is at the edge of (on a way)
+        private static (float X, float Y, float Z)? Onto(Player p, int floor)
+        {
+            foreach (var pl in DuatLayout.Platforms)
+            {
+                if (pl.Floor != floor || !DuatLayout.OnPlatform(p, pl.Name, 1))
+                    continue;
+                var (dx, dy) = (pl.X - p.X, pl.Y - p.Y);
+                var d = MathF.Sqrt(dx * dx + dy * dy);
+                if (d < 0.01f)
+                    continue;
+                for (var step = 0.5f; step < d; step += 0.5f)
+                {
+                    var (x, y) = (p.X + dx / d * step, p.Y + dy / d * step);
+                    if (DuatLayout.RouteAt((int)x, (int)y, floor) == null)
+                    {
+                        var k = Math.Min(d, step + 1);
+                        return (p.X + dx / d * k, p.Y + dy / d * k, DuatLayout.Height(floor));
+                    }
+                }
+            }
+            return null;
         }
 
         // a way's two ends: its first and last squares along it
