@@ -139,6 +139,9 @@ namespace WorldServer.logic.behaviors
         // all gone, and the floor back as it was, when the trial ends (DuatConductor.EndKeeper)
         public readonly List<Entity> Things = new();
         public readonly List<(int X, int Y, ushort Ground)> Painted = new();
+        public readonly HashSet<(int X, int Y)> Kept = new();
+        // the keeper DuatConductor brought (any other is one spawned by hand: KeeperArena)
+        public int KeeperId;
         // the map, built as the run gets there (DuatMap.cs)
         public DuatMap Map;
 
@@ -156,19 +159,27 @@ namespace WorldServer.logic.behaviors
                 if (e?.World == world)
                     world.LeaveWorld(e);
             Things.Clear();
-            if (Painted.Count > 0)
+            Restore(world, Painted);
+            Kept.Clear();
+        }
+
+        // the floor a trial painted back as it was: last painted first, so a square painted more
+        // than once ends as it began
+        public static void Restore(World world, List<(int X, int Y, ushort Ground)> painted)
+        {
+            if (painted.Count == 0)
+                return;
+            var map = world.Map;
+            for (var i = painted.Count - 1; i >= 0; i--)
             {
-                var map = world.Map;
-                foreach (var (x, y, ground) in Painted)
-                {
-                    var tile = map[x, y];
-                    tile.TileId = ground;
-                    tile.UpdateCount++;
-                }
-                Painted.Clear();
-                foreach (var player in world.Players.Values)
-                    player.UpdateTiles();
+                var (x, y, ground) = painted[i];
+                var tile = map[x, y];
+                tile.TileId = ground;
+                tile.UpdateCount++;
             }
+            painted.Clear();
+            foreach (var player in world.Players.Values)
+                player.UpdateTiles();
         }
     }
 
@@ -361,7 +372,8 @@ namespace WorldServer.logic.behaviors
                     var p = DuatLayout.Platform(duat.Platform);
                     if (Arrive(host, time, run, new Position(p.X, p.Y), DuatUtil.Gold, 2.5))
                     {
-                        world.CreateNewEntity(duat.Keepers[duat.Round].Keeper, p.X, p.Y, DuatLayout.Height(p.Floor));
+                        var keeper = world.CreateNewEntity(duat.Keepers[duat.Round].Keeper, p.X, p.Y, DuatLayout.Height(p.Floor));
+                        duat.KeeperId = keeper?.Id ?? 0;
                         Go(run, Phase.KeeperFight);
                     }
                     break;
@@ -397,6 +409,8 @@ namespace WorldServer.logic.behaviors
                     {
                         var c = (X: DuatLayout.CentreX, Y: DuatLayout.CentreY - 6);
                         world.CreateNewEntity("Rift of the Duat: Part III", c.X, c.Y, DuatLayout.DaisHeight);
+                        // it's over: the whole Duat is theirs to walk
+                        OpenAll(duat);
                         Go(run, Phase.End);
                     }
                     break;
@@ -566,12 +580,19 @@ namespace WorldServer.logic.behaviors
                 DuatUtil.Blast(world, e, 2, 0xFFFFFFFF);
                 world.LeaveWorld(e);
             }
-            duat.Open.Clear();
-            foreach (var name in DuatLayout.RouteSquares.Keys)
-                duat.Open.Add(name);
+            OpenAll(duat);
             foreach (var p in DuatUtil.Living(world))
                 p.SendInfo("The Duat is undone. Nothing here will fight you now.");
             Go(run, Phase.Cancelled);
+        }
+
+        // every platform shown and every way open: the run is over, won or undone
+        private static void OpenAll(DuatRun duat)
+        {
+            duat.Map?.ShowAll();
+            duat.Open.Clear();
+            foreach (var name in DuatLayout.RouteSquares.Keys)
+                duat.Open.Add(name);
         }
 
         private static readonly string[] KeeperFallen =

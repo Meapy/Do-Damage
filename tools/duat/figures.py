@@ -1191,6 +1191,37 @@ def ray(ramp):
     return cv.img
 
 
+def seal_slam():
+    """The Warden's slam: a crescent of the seal's light, rolling head first, gold round a white-hot
+    turquoise heart, its horns swept back."""
+    cv = Canvas(16, 16)
+    outer = ell_mask(8.5, 8, 7, 7.5)
+    bite = ell_mask(3.5, 8, 6.2, 6.6)
+    m = {q for q in outer if q not in bite}
+    cv.shade(m, GOLD, grad=lambda x, y: 3 if x >= 12 else 2 if x >= 9 else 1)
+    for (x, y) in m:
+        # the heart of the wave, along its leading edge
+        if math.hypot(x + .5 - 8.5, y + .5 - 8) > 5.6 and abs(y + .5 - 8) < 4.5:
+            cv.px(x, y, TURQ[3] if abs(y + .5 - 8) > 2 else WHITE)
+    _halo(cv, m, GOLD[3], 70)
+    return cv.img
+
+
+def ammit_fang():
+    """A fang of Ammit, the devourer: ivory, curved, flying point first, green with the swamp at
+    its root."""
+    cv = Canvas(16, 16)
+    m = poly_mask([(1.5, 5), (6, 5.5), (11, 6.5), (15.5, 8.5), (11, 9.8), (6, 10), (1.5, 10.5)])
+    ivory = ("#8a7a5a", "#c8b88e", "#ece0be", "#fffaf0")
+    cv.shade(m, ivory, grad=lambda x, y: 3 if y < 7 else 2 if y < 9 else 1)
+    for (x, y) in m:
+        if x <= 3:
+            cv.px(x, y, "#2f7a52" if y % 2 else "#3cc8a0")
+    cv.px(14, 8, WHITE)
+    _halo(cv, m, "#3cc8a0", 50)
+    return cv.img
+
+
 def mirror_shard():
     """A shard of the Mirror: a sliver of the silver flying point first, the night caught in it,
     its two edges throwing back cyan and lime."""

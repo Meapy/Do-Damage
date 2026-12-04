@@ -201,7 +201,7 @@ namespace WorldServer.logic
 
             // ---- the five keepers: each one a trial (DuatKeepers.cs) ----
             // the Warden of the Seal (the Broken Wall): its slams, aimed at the nearest and the
-            // furthest, must break its four wardstones before three of them miss
+            // furthest, must strike its circling wardstones four times before three of them miss
             .Init("The Warden of the Seal", Keeper(
                 new BossStats(160000, 70, 1.0, 0.35),
                 "THE SEAL... HOLDS... NO LONGER.",
@@ -266,12 +266,14 @@ namespace WorldServer.logic
         // fights, still out of reach, while the others come (`gather`: "Gather"); then its trial
         // (DuatConductor switches it to "Trial"); "Fall" when its trial is passed, "Leave" when
         // it's lost (saying `lostLine`), then gone (DuatConductor counts a keeper that falls as
-        // passed).
+        // passed). One spawned by hand, outside a run, starts its trial by itself as someone comes
+        // near (KeeperAlone).
         private static State Keeper(IStateChildren stats, string lostLine, IStateChildren[] gather, params IStateChildren[] trial) =>
             new State(
                 stats,
                 new State("Waiting",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable)
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new KeeperAlone()
                 ),
                 new State("Gather", gather.Prepend<IStateChildren>(new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable)).ToArray()),
                 new State("Trial", trial),

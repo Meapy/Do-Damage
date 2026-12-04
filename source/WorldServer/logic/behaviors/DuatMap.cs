@@ -121,13 +121,12 @@ namespace WorldServer.logic.behaviors
         // A keeper's arena, its trial's shape inlaid in its floor (never on its rim):
         // - the Warden of the Seal: a ring of chain round its wardstones, and one round it;
         // - the Weigher of Stars: the scales, a beam across and a pan hanging from each end;
-        // - the Mirror of the Ka: its line both ways it first lies (it turns a quarter a third of the
-        //   way through), and a ring of silvered glass;
+        // - the Mirror of the Ka: its line, north to south, and a ring of silvered glass;
         // - the Hour Keeper: a clock's face, its hours and two hands;
-        // - the Starwright: his anvil's seams, glowing, across the floor.
+        // - the Starwright: nothing, his floor all one iron so his marks stand out on it.
         private void Motif(string platform, string keeper)
         {
-            if (!_pieces.TryGetValue(platform, out var squares))
+            if (!_pieces.TryGetValue(platform, out var squares) || keeper == "The Starwright")
                 return;
             var p = DuatLayout.Platform(platform);
             var (name, inlaid) = keeper switch
@@ -139,14 +138,12 @@ namespace WorldServer.logic.behaviors
                     || MathF.Abs(dx) < 0.6f && dy > -3 && dy < 5                     // its post
                     || Ring(dx - 6.5f, dy - 1, 2.4f) || Ring(dx + 6.5f, dy - 1, 2.4f)), // its pans
                 "The Mirror of the Ka" => ("Duat Mirror Inlay", (dx, dy, d) =>
-                    MathF.Abs(dx) < 0.6f || MathF.Abs(dy) < 0.6f || d is >= 10.2f and < 11.2f),
-                "The Hour Keeper" => ("Duat Hour Inlay", (dx, dy, d) =>
+                    MathF.Abs(dx) < 0.6f || d is >= 10.2f and < 11.2f),
+                _ => ("Duat Hour Inlay", (dx, dy, d) =>
                     d is >= 10.2f and < 11.2f
                     || d is >= 7.6f and < 9.2f && Near(Hour(dx, dy), 0.16f)
                     || d < 5.2f && Hand(dx, dy, -Math.PI / 2 + Math.PI / 3, 0.6f)   // the hour hand
                     || d < 7.6f && Hand(dx, dy, -Math.PI / 2 - Math.PI / 6, 0.6f)), // the minute hand
-                _ => ("Duat Forge Seam", (dx, dy, d) =>
-                    d < 10.5f && (Mod5(dx) || Mod5(dy))),
             };
             var tile = _tile(name);
             var inlay = new HashSet<(int, int)>();
@@ -169,7 +166,6 @@ namespace WorldServer.logic.behaviors
                 var d = MathF.Sqrt(dx * dx + dy * dy);
                 return d >= r - 0.55f && d < r + 0.55f;
             }
-            static bool Mod5(float v) => ((int)MathF.Floor(v + 0.5f) % 5 + 5) % 5 == 0;
             // how far round the clock (0..12) a square is, from twelve
             static double Hour(float dx, float dy) => ((Math.Atan2(dy, dx) + Math.PI / 2) / (Math.PI * 2) * 12 + 12) % 12;
             static bool Near(double hour, float by) => Math.Abs(hour - Math.Round(hour)) * Math.PI * 2 / 12 * 8.4 < 0.6 + by;

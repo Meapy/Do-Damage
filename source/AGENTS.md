@@ -53,7 +53,14 @@ dotnet test source\Tests                                                        
   say `/god` from the start and again after `/duat keeper` (it toggles). On this PC a client
   answers a teleport before the server's next tick, so a check that reads where the server just
   sent someone passes here and fails across the internet: leave them out of such checks until
-  they've arrived (`DuatConductor.Send`).
+  they've arrived (`DuatConductor.Send`). One keeper on its own is quicker: after the crawl, say
+  `/duat show`, `/tppos` to its platform (Forge 42 50, Hall of Weighing 160 48, Nebula Shoals 150
+  154, Orrery 52 158, Broken Wall 104 24) and `/spawn <keeper's name>`. It starts its trial once
+  someone is on the platform (`KeeperAlone`), and puts its floor back when it dies or the
+  player leaves. Under `/god` nothing hurts you: the Mirror's hits on your reflection show
+  numbers but take no health, so test those with `/god` said again after the spawn. The camera
+  keeps the player low in the middle, so a reflection to their west is under the chat box:
+  stand east of the line or use `--size 1920x1200`.
 - **Random layouts:** `IceTombTests` with `BSK_LAYOUT_DUMP=<folder>` writes six Ice Tomb layouts
   as JSON; `python tools/ice_tomb/draw_layout.py <out.png> <folder>/seed0.json` draws one with the
   real tiles, quicker than walking them in game.

@@ -128,9 +128,14 @@ GROUNDS = {
     # the keepers' arenas
     "Duat Marble": ("0xD8D9E4", PLATFORM, True),
     "Duat Ember Ash": ("0x191C24", PLATFORM, True),
-    # the Starwright's marks once held: the grate white-hot, burning (its trial, DuatKeepers.cs)
-    "Duat Forged Ash": ("0xA6F6FF", dict(PLATFORM, MinDamage="110", MaxDamage="140"), True),
-    # the Lake of Fire the Hall of Weighing turns to, all but its paths (the Weigher's trial)
+    # the Starwright's marks (its trial, DuatKeepers.cs): green to hold, orange the next, and once
+    # held, molten star-metal, which burns
+    "Duat Forge Mark": ("0x249A30", TRIM, True),
+    "Duat Forge Next": ("0xB45E0C", TRIM, True),
+    "Duat Forged Ash": ("0xD24A10", dict(PLATFORM, MinDamage="110", MaxDamage="140"), True),
+    # the Hall of Weighing glowing where the fire is coming, and the Lake of Fire it turns to, all
+    # but its paths (the Weigher's trial)
+    "Duat Lake Warning": ("0xE08A40", PLATFORM, True),
     "Duat Lake of Fire": ("0xD24A10", dict(PLATFORM, MinDamage="120", MaxDamage="150", Animate=("Wave", {"dx": "0.25", "dy": "0.25"})), True),
     "Duat Nebula Stone": ("0x0A2D36", PLATFORM, True),
     "Duat Orrery Brass": ("0x8E5E20", PLATFORM, True),
@@ -146,7 +151,6 @@ GROUNDS = {
     "Duat Scale Inlay": ("0x2C4690", PLATFORM, True),
     "Duat Mirror Inlay": ("0x7890A8", PLATFORM, True),
     "Duat Hour Inlay": ("0xA57818", PLATFORM, True),
-    "Duat Forge Seam": ("0x27C6E4", PLATFORM, True),
     # a keeper's arena once its trial is over: grey passed, red failed (DuatMap.Settle)
     "Duat Spent Stone": ("0x46484E", PLATFORM, True),
     "Duat Spent Inlay": ("0x5E6066", PLATFORM, True),
@@ -192,14 +196,16 @@ def grounds(types, sheet):
 # ------------------------------------------------------------------------------------------------
 # objects
 
-def foe(pid, obj, damage, speed, life, size=100, trail=None, turn=None, **kw):
+def foe(pid, obj, damage, speed, life, size=100, trail=None, turn=None, boomerang=False, **kw):
     """An enemy's shot (the Black Between's), with sparks left behind it if `trail` is given:
     (colour, how thick, ms each spark lasts); `turn` degrees a second it turns as it flies
     (<TurnRate>, positive clockwise: Rust clients from this release draw it going round a circle,
-    older ones straight)."""
+    older ones straight); `boomerang`, it comes back from halfway."""
     p = bbb.foe(pid, obj, damage, speed, life, size, **kw)
     if turn:
         sub(p, "TurnRate", turn)
+    if boomerang:
+        sub(p, "Boomerang")
     if trail:
         colour, intensity, ms = trail
         sub(p, "ParticleTrail", colour, intensity=intensity, lifetimeMS=ms)
@@ -216,6 +222,7 @@ def objects(types, s8, s16, s32, c16, c32):
     shots = [(DJET, figures.djet_shard()), (NEHEH, figures.neheh_flame()), ("Twinflame Orb", figures.kheperu_spiral())]
     shots += [(k, figures.shot(k)) for k in ("Wardlight", "Star Ember", "Hour Spark", "Unbound Flame")]
     shots += [("Gold Ray", figures.ray(figures.GOLD)), ("Turquoise Ray", figures.ray(figures.TURQ)), ("Mirror Shard", figures.mirror_shard())]
+    shots += [("Seal Slam", figures.seal_slam()), ("Ammit Fang", figures.ammit_fang())]
     for name, img in shots:
         e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
         sub(e, "Class", "Projectile")
@@ -294,43 +301,65 @@ def objects(types, s8, s16, s32, c16, c32):
 
     # the five keepers, each one a trial (DuatKeepers.cs); their shots in the trials' order
     # the Warden: 0 and 1 its two hands, gold and turquoise (fired close, they make a beam); 2 its
-    # walls of light, with gaps; 3 its volleys at everyone
+    # walls of light, with gaps; 3 its volleys at everyone; 4 its chains' links, swaying; 5 and 6
+    # its slam's wave, three side by side, as far as a wardstone (eight tiles) or to the edge
     character("The Warden of the Seal", row32([figures.warden(f) for f in range(3)], figures.warden(3)), 130, hp=160000, defense=70,
               flags=boss_flags, shots=[
         foe(0, "Gold Ray", 150, 100, 1100, 120),
         foe(1, "Turquoise Ray", 150, 100, 1100, 120),
         foe(2, "Wardlight", 160, 40, 3000, effects=[("Slowed", 1)]),
         foe(3, "Wardlight", 170, 80, 1800, 110),
+        foe(4, "Wardlight", 150, 55, 2600, 100, amplitude=0.6, frequency=2),
+        foe(5, "Seal Slam", 450, 110, 727, 300),
+        foe(6, "Seal Slam", 450, 110, 1327, 300),
     ])
-    # the Weigher: 0 its stars' spirals; 2 their aimed shots (sickening: the carrier is spared)
+    # the Weigher: 0 its stars' spirals (while the others come); 2 its stars' aimed shots
+    # (sickening: the carrier is spared); 3 its rings; 4 its stars' crossfire; 5 Ammit's fangs
     character("The Weigher of Stars", row32([figures.weigher(f) for f in range(3)], figures.weigher(3)), 130, hp=170000, defense=70,
               flags=boss_flags, shots=[
         foe(0, DJET, 170, 45, 4000, effects=[("Slowed", 1)]),
         foe(1, DJET, 160, 0, 1300),
         foe(2, NEHEH, 190, 80, 2600, effects=[("Sick", 1.5)]),
+        foe(3, DJET, 160, 40, 4200),
+        foe(4, NEHEH, 170, 85, 3000, effects=[("Sick", 1)]),
+        foe(5, "Ammit Fang", 220, 70, 1000, 110),
     ])
-    # the Mirror of the Ka: 0 its rings of shards, 1 its volleys at the reflections (its trial
-    # follows both to see which reflections they hit)
+    # the Mirror of the Ka: 0 its rings of shards, 1 its volleys at the reflections, 2 its
+    # kaleidoscope's shards, 3 its glass that comes back (its trial follows them all to see which
+    # reflections they hit)
     character("The Mirror of the Ka", row32([figures.mirror_ka(f) for f in range(3)], figures.mirror_ka(3, flash=True)), 130, hp=150000,
               defense=70, flags=boss_flags, shots=[
         foe(0, "Mirror Shard", 170, 50, 2800),
         foe(1, "Mirror Shard", 190, 85, 1700, 120),
+        foe(2, "Mirror Shard", 115, 60, 2600, 90),
+        foe(3, "Mirror Shard", 170, 70, 1800, 110, boomerang=True),
     ])
     # the Hour Keeper: 0 and 1 its loops, each shot turning a whole circle in its life (4.5 s at 80
     # degrees a second, five tiles round) and coming back into it, clockwise and back; 2 its aimed
-    # volleys, reaching thirteen tiles, so played back they start on its platform
+    # volleys, reaching thirteen tiles, so played back they start on its platform; 3 and 4 its
+    # small loops (half the size, the other way round, and back); 5 its arms to the corners; 6 the
+    # minute hand; 7 the hour hand; 8 the ticks
     character("The Hour Keeper", row32([figures.hour_keeper(f) for f in range(3)], figures.hour_keeper(3)), 140, hp=110000, defense=50,
               flags=boss_flags, shots=[
         foe(0, "Hour Spark", 150, 70, 4500, turn=80),
         foe(1, "Hour Spark", 150, 70, 4500, turn=-80),
         foe(2, "Twinflame Orb", 180, 100, 1300),
+        foe(3, "Hour Spark", 140, 70, 2250, 85, turn=-160),
+        foe(4, "Hour Spark", 140, 70, 2250, 85, turn=160),
+        foe(5, "Hour Spark", 160, 60, 2600, 110),
+        foe(6, "Hour Spark", 150, 75, 2100),
+        foe(7, "Twinflame Orb", 190, 55, 2800, 140),
+        foe(8, "Hour Spark", 130, 40, 3800, 80),
     ])
-    # the Starwright: 0 its spiral, 1 the sparks its rings burst into, 2 a ring's first four tiles
+    # the Starwright: 0 its embers' spiral (they curve), 1 the sparks its blooms burst into, 2 a
+    # bloom's first four tiles, 3 the bellows' fire, 4 its hammer's waves
     character("The Starwright", row32([figures.starwright(f) for f in range(3)], figures.starwright(1, strike=True)), 140, hp=170000, defense=80,
               flags=boss_flags, shots=[
-        foe(0, "Star Ember", 160, 45, 4000),
+        foe(0, "Star Ember", 160, 45, 4000, turn=30),
         foe(1, "Star Ember", 170, 70, 1500, effects=[("Sick", 1)]),
         foe(2, "Star Ember", 180, 60, 660),
+        foe(3, "Star Ember", 150, 95, 1500, 90),
+        foe(4, "Star Ember", 180, 70, 2100, 120),
     ])
 
     # Ember of Neheh: a minion of the bridges and the keepers
@@ -453,7 +482,8 @@ def pattern(name, dx, dy, r):
       slabs; all of it in the dais's own blue-grey stone, a shade apart, so it stays calm;
     - the Antechamber: a small sun and a ring;
     - the landings and the Threshold: a gold band near their edge;
-    - each keeper's arena: a gold band inside its rim (the Hall of Weighing's lapis)."""
+    - each keeper's arena: a gold band inside its rim (the Hall of Weighing's lapis; none in the
+      Forge of Stars)."""
     d = math.hypot(dx, dy)
     if name == "Dais":
         if d < 3.0:
@@ -470,6 +500,9 @@ def pattern(name, dx, dy, r):
         return "Duat Sun" if d < 1.6 else "Duat Dais Ring" if 3.2 <= d < 4.2 else None
     if r <= 6:
         return "Duat Gold Band" if r - 2.3 <= d < r - 1.3 else None
+    if name == "The Forge of Stars":
+        # the Forge all one iron, so the Starwright's marks stand out on it
+        return None
     band = "Duat Lapis Band" if name == "The Hall of Weighing" else "Duat Gold Band"
     return band if r - 2.6 <= d < r - 1.6 else None
 

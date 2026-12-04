@@ -339,40 +339,72 @@ def orrery(seed):
     return t
 
 
+# the Forge of Stars' floor: dark iron, all one colour, so the Starwright's marks stand out on it
+FORGE_IRON = ("#121419", "#1a1d25", "#22262f", "#282c37", "#323745", "#3c4252")
+# its marks: green to hold, orange the next
+MARK_GREEN = ("#0a3410", "#16601e", "#249a30", "#46cc4e", "#9cf292", "#eaffe4")
+MARK_ORANGE = ("#3a1a04", "#723406", "#b45e0c", "#e8861c", "#ffbe5a", "#fff0c8")
+
+
 def forge(seed):
-    # the Forge of Stars: an iron grate over star-fire, the fire breathing up between its bars
-    rnd = random.Random(seed)
-    t = Tile(IRON[2])
-    for y in range(8):
-        for x in range(8):
-            bar = y % 4 in (0, 1, 2)
-            if bar:
-                c = IRON[3] if y % 4 == 0 else IRON[2] if y % 4 == 1 else IRON[1]
-                if x == 7:
-                    c = IRON[0]
-            else:
-                r = rnd.random()
-                c = CYAN[1] if r < .55 else CYAN[0] if r < .85 else CYAN[2]
-            t.set(x, y, c)
-    if seed % 3 == 0:
-        t.set(rnd.randint(0, 6), rnd.choice((3, 7)), CYAN[3])
+    # the Forge of Stars: plates of dark iron, riveted at their corners
+    t = slab(seed + 3, FORGE_IRON, soft=True)
+    for (x, y) in ((1, 1), (6, 1), (1, 6), (6, 6)):
+        t.set(x, y, FORGE_IRON[4])
     return t
 
 
+def forge_mark(ramp):
+    """One of the Starwright's marks: a plate of star-glass glowing in its colour, framed bright,
+    a four-pointed star at its middle."""
+    def draw(seed):
+        rnd = random.Random(seed + 51)
+        t = Tile(ramp[2])
+        for y in range(8):
+            for x in range(8):
+                edge = min(x, y, 7 - x, 7 - y)
+                if edge == 0:
+                    c = ramp[4]
+                elif edge == 1:
+                    c = ramp[1]
+                else:
+                    c = ramp[3] if rnd.random() < .3 else ramp[2]
+                t.set(x, y, c)
+        stamp(t, ["..a..", ".aba.", "abcba", ".aba.", "..a.."], {"a": ramp[3], "b": ramp[4], "c": ramp[5]}, 2 - (seed % 2), 2 - (seed % 2))
+        return t
+    return draw
+
+
 def forged(seed):
-    # the Starwright's marks once held: the grate white-hot (it burns)
-    t = forge(seed)
+    # the Starwright's marks once forged: molten star-metal welling up through the plate (it burns)
+    rnd = random.Random(seed + 31)
+    t = Tile(LAVA[3])
     for y in range(8):
         for x in range(8):
-            c = t.get(x, y)
-            if c in CYAN[:2]:
-                t.set(x, y, CYAN[3] if (x + y + seed) % 3 else "#ffffff")
-            elif c in IRON:
-                t.set(x, y, mix(c, CYAN[1], .45))
+            v = math.sin((x + seed * 2) * 1.3) + math.cos((y - seed) * 1.1) + rnd.random() * 0.8
+            t.set(x, y, LAVA[5] if v > 1.6 else LAVA[4] if v > 0.8 else LAVA[3] if v > -0.4 else LAVA[2])
+    for k in range(8):
+        for (x, y) in ((k, 0), (k, 7), (0, k), (7, k)):
+            t.set(x, y, LAVA[1] if (x + y + seed) % 3 else LAVA[2])
     return t
 
 
 LAVA = ("#2a0604", "#5a0e06", "#9a2008", "#d24a10", "#f08a20", "#ffd060")
+
+
+def lake_warning(seed):
+    # the Hall of Weighing where the fire is coming: the limestone glowing, cracks of fire in it
+    # (flashed on and off before it burns: the Weigher's trial)
+    t = weighing(seed)
+    for y in range(8):
+        for x in range(8):
+            t.set(x, y, mix(t.get(x, y), LAVA[4], .5))
+    rnd = random.Random(seed + 77)
+    x = rnd.randint(1, 6)
+    for y in range(8):
+        t.set(x, y, LAVA[5])
+        x = max(0, min(7, x + rnd.choice((-1, 0, 1))))
+    return t
 
 
 def lake_of_fire(seed):
@@ -463,17 +495,6 @@ def hour_inlay(seed):
     return t
 
 
-def forge_seam(seed):
-    # a seam of the forge's star-fire: glowing, even, so the seams run unbroken
-    rnd = random.Random(seed)
-    t = Tile(CYAN[1])
-    for y in range(8):
-        for x in range(8):
-            r = rnd.random()
-            t.set(x, y, CYAN[2] if r < .5 else CYAN[1] if r < .9 else CYAN[3])
-    return t
-
-
 SPENT = ("#2a2c32", "#3a3c42", "#46484e", "#505258", "#5e6066", "#6e7076")
 FAILED = ("#1a0406", "#2a080a", "#3a0e12", "#481418", "#5a1c20", "#702228")
 
@@ -515,6 +536,9 @@ FLOORS = {
     "Duat Orrery Brass": (orrery, 4),
     "Duat Ember Ash": (forge, 3),
     "Duat Forged Ash": (forged, 3),
+    "Duat Forge Mark": (forge_mark(MARK_GREEN), 2),
+    "Duat Forge Next": (forge_mark(MARK_ORANGE), 2),
+    "Duat Lake Warning": (lake_warning, 4),
     "Duat Lake of Fire": (lake_of_fire, 4),
     "Duat Black Floor": (black, 3),
     "Duat Shade Violet": (_shade(SHADE_VIOLET, ("#7a4ad0", "#b48aff")), 3),
@@ -525,7 +549,6 @@ FLOORS = {
     "Duat Scale Inlay": (scale_inlay, 3),
     "Duat Mirror Inlay": (mirror_inlay, 3),
     "Duat Hour Inlay": (hour_inlay, 3),
-    "Duat Forge Seam": (forge_seam, 3),
     "Duat Spent Stone": (lambda s: slab(s + 41, SPENT, soft=True), 3),
     "Duat Spent Inlay": (spent_inlay, 2),
     "Duat Failed Stone": (lambda s: slab(s + 43, FAILED, soft=True), 3),

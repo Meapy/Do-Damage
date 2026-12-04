@@ -70,6 +70,20 @@
 			<Index>0x09</Index>
 		</Texture>
 	</Object>
+	<Object type="0x8E64" id="Seal Slam">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>duat16x16</File>
+			<Index>0x0a</Index>
+		</Texture>
+	</Object>
+	<Object type="0x8E65" id="Ammit Fang">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>duat16x16</File>
+			<Index>0x0b</Index>
+		</Texture>
+	</Object>
 	<Object type="0x8E43" id="Kheperu, the Many-Formed">
 		<Class>Character</Class>
 		<Enemy />
@@ -351,6 +365,32 @@
 			<Size>110</Size>
 			<MultiHit />
 		</Projectile>
+		<Projectile id="4">
+			<ObjectId>Wardlight</ObjectId>
+			<Damage>150</Damage>
+			<Speed>55</Speed>
+			<LifetimeMS>2600</LifetimeMS>
+			<Size>100</Size>
+			<Amplitude>0.6</Amplitude>
+			<Frequency>2</Frequency>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="5">
+			<ObjectId>Seal Slam</ObjectId>
+			<Damage>450</Damage>
+			<Speed>110</Speed>
+			<LifetimeMS>727</LifetimeMS>
+			<Size>300</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="6">
+			<ObjectId>Seal Slam</ObjectId>
+			<Damage>450</Damage>
+			<Speed>110</Speed>
+			<LifetimeMS>1327</LifetimeMS>
+			<Size>300</Size>
+			<MultiHit />
+		</Projectile>
 	</Object>
 	<Object type="0x8E47" id="The Weigher of Stars">
 		<Class>Character</Class>
@@ -398,6 +438,31 @@
 			<MultiHit />
 			<ConditionEffect duration="1.5">Sick</ConditionEffect>
 		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Djet Shard</ObjectId>
+			<Damage>160</Damage>
+			<Speed>40</Speed>
+			<LifetimeMS>4200</LifetimeMS>
+			<Size>100</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="4">
+			<ObjectId>Neheh Flame</ObjectId>
+			<Damage>170</Damage>
+			<Speed>85</Speed>
+			<LifetimeMS>3000</LifetimeMS>
+			<Size>100</Size>
+			<MultiHit />
+			<ConditionEffect duration="1">Sick</ConditionEffect>
+		</Projectile>
+		<Projectile id="5">
+			<ObjectId>Ammit Fang</ObjectId>
+			<Damage>220</Damage>
+			<Speed>70</Speed>
+			<LifetimeMS>1000</LifetimeMS>
+			<Size>110</Size>
+			<MultiHit />
+		</Projectile>
 	</Object>
 	<Object type="0x8E5F" id="The Mirror of the Ka">
 		<Class>Character</Class>
@@ -434,6 +499,23 @@
 			<LifetimeMS>1700</LifetimeMS>
 			<Size>120</Size>
 			<MultiHit />
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Mirror Shard</ObjectId>
+			<Damage>115</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>2600</LifetimeMS>
+			<Size>90</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Mirror Shard</ObjectId>
+			<Damage>170</Damage>
+			<Speed>70</Speed>
+			<LifetimeMS>1800</LifetimeMS>
+			<Size>110</Size>
+			<MultiHit />
+			<Boomerang />
 		</Projectile>
 	</Object>
 	<Object type="0x8E53" id="The Hour Keeper">
@@ -482,6 +564,56 @@
 			<Size>100</Size>
 			<MultiHit />
 		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Hour Spark</ObjectId>
+			<Damage>140</Damage>
+			<Speed>70</Speed>
+			<LifetimeMS>2250</LifetimeMS>
+			<Size>85</Size>
+			<MultiHit />
+			<TurnRate>-160</TurnRate>
+		</Projectile>
+		<Projectile id="4">
+			<ObjectId>Hour Spark</ObjectId>
+			<Damage>140</Damage>
+			<Speed>70</Speed>
+			<LifetimeMS>2250</LifetimeMS>
+			<Size>85</Size>
+			<MultiHit />
+			<TurnRate>160</TurnRate>
+		</Projectile>
+		<Projectile id="5">
+			<ObjectId>Hour Spark</ObjectId>
+			<Damage>160</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>2600</LifetimeMS>
+			<Size>110</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="6">
+			<ObjectId>Hour Spark</ObjectId>
+			<Damage>150</Damage>
+			<Speed>75</Speed>
+			<LifetimeMS>2100</LifetimeMS>
+			<Size>100</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="7">
+			<ObjectId>Twinflame Orb</ObjectId>
+			<Damage>190</Damage>
+			<Speed>55</Speed>
+			<LifetimeMS>2800</LifetimeMS>
+			<Size>140</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="8">
+			<ObjectId>Hour Spark</ObjectId>
+			<Damage>130</Damage>
+			<Speed>40</Speed>
+			<LifetimeMS>3800</LifetimeMS>
+			<Size>80</Size>
+			<MultiHit />
+		</Projectile>
 	</Object>
 	<Object type="0x8E54" id="The Starwright">
 		<Class>Character</Class>
@@ -510,6 +642,7 @@
 			<LifetimeMS>4000</LifetimeMS>
 			<Size>100</Size>
 			<MultiHit />
+			<TurnRate>30</TurnRate>
 		</Projectile>
 		<Projectile id="1">
 			<ObjectId>Star Ember</ObjectId>
@@ -526,6 +659,22 @@
 			<Speed>60</Speed>
 			<LifetimeMS>660</LifetimeMS>
 			<Size>100</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Star Ember</ObjectId>
+			<Damage>150</Damage>
+			<Speed>95</Speed>
+			<LifetimeMS>1500</LifetimeMS>
+			<Size>90</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="4">
+			<ObjectId>Star Ember</ObjectId>
+			<Damage>180</Damage>
+			<Speed>70</Speed>
+			<LifetimeMS>2100</LifetimeMS>
+			<Size>120</Size>
 			<MultiHit />
 		</Projectile>
 	</Object>
@@ -621,31 +770,31 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>duat8x8</File>
-			<Index>0xbe</Index>
+			<Index>0xc7</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xbe</Index>
+					<Index>0xc7</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xbf</Index>
+					<Index>0xc8</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xc0</Index>
+					<Index>0xc9</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xc1</Index>
+					<Index>0xca</Index>
 				</Texture>
 			</Frame>
 		</Animation>
