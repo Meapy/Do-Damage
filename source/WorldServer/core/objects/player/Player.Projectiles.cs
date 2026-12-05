@@ -437,9 +437,10 @@ namespace WorldServer.core.objects
                 return;
             }
 
-            // must be static
+            // must be static; a shot worked out past the map's edge has no tile (reading one
+            // disconnected everyone who saw the shot)
             var tile = World.Map[(int)hitPos.X, (int)hitPos.Y];
-            if (tile.ObjId == targetId) // still unable to find?
+            if (tile.Exists && tile.ObjId == targetId) // still unable to find?
             {
                 projectile.Disabled = true;
                 //Console.WriteLine($"[OtherHit] {Name} -> (Static) Success, Disabled Projectile");

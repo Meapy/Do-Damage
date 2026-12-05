@@ -1,4 +1,4 @@
-Release 2.7.2: Empowered realm events open Elder dungeons, a realm-close cache of cores and forge shards by the events you helped with, the Mysterious One's Black Between before the Platform Breaks, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, rarer Crucible pets, the Marble Colossus's cores gone with it and `/glass off` for the Gilded pass only. Deploys the account server, world server and client; nobody is disconnected.
+Release 2.7.2: Empowered realm events open Elder dungeons, a realm-close cache of cores and forge shards by the events you helped with, the Mysterious One's Black Between before the Platform Breaks, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, rarer Crucible pets, the Marble Colossus's cores gone with it `/glass off` for the Gilded pass only, and a fix for groups disconnected by shots near the map's edge. Deploys the account server, world server and client; nobody is disconnected.
 
 ## For players
 
@@ -20,6 +20,9 @@ Release 2.7.2: Empowered realm events open Elder dungeons, a realm-close cache o
 
 ### Items
 - **Tidier ability tooltips:** an ability's reach and durations show at most two decimal places; the Bard's Finale had read "4.800000000000001 sqrs".
+
+### Fixes
+- **No more group disconnects from shots near the map's edge:** a shot that hit something near the edge of the map disconnected every player who saw it at once, with "An error occurred while processing data from your client". It happened 22 times on 5 December (most to the same few players at once) and on 30 November.
 
 ## Details
 
@@ -86,6 +89,11 @@ Hiding from the Scrying Glass becomes a Gilded perk.
 - Files: `source/WorldServer/core/commands/player/Command.Glass.cs`, `source/WorldServer/core/spectate/SpectatorHub.cs`, `client-rs/CHANGELOG.md`, `website/wiki/realm-pass.md`, `website/wiki/getting-started.md`, `SETUP-LOCAL.md`.
 - Deploys the world server (and the website for the wiki); nobody is disconnected. No Redis data changes. The pass window's Gilded perks tab doesn't list it (a client change with translations).
 
+### Off-map shot hits no longer disconnect
+- **What and why:** players reported being disconnected with "An error occurred while processing data from your client". The live world servers' `error.txt` (5 December, both slots) held 22 of them, every one a `NullReferenceException` in `Player.OtherHit` (`OtherHitHandler`), several players within 100 ms of each other. When a shot's hit isn't on an entity, `OtherHit` looks for a static object at the shot's worked-out position; past the map's edge `Wmap`'s indexer gives a `default` tile with no map behind it, and reading its `ObjId` threw. Any exception from a handler disconnects the sender (`Player.HandleIO`), so every player who reported the same shot went at once. It now checks `tile.Exists` first. 30 November had the same error; the other packet errors of 29 November (`PlayerShootHandler`, an `IndexOutOfRangeException`) haven't come back since 1 December.
+- Files: `source/WorldServer/core/objects/player/Player.Projectiles.cs`, `client-rs/CHANGELOG.md`.
+- Deploys the world server; nobody is disconnected. No Redis data changes.
+
 ## Checks
 - `dotnet test source\Tests` for `RealmLinesTests` and `RealmSnapshots` (19 pass), including a new test of the close cache's numbers, that every Infernal and Ascended shard it can give exists, and that an event of several kills counts once.
 - `dotnet test source\Tests` for `ElderDungeonsTests`, `EmpoweredEvents` and `PortalSources` (107 pass), including a new test that every portal in `ElderPortals` and its Elder form exist and lead to real worlds, that every Elder dungeon's entrance is mapped, and that a dungeon with no Elder form keeps its portal.
@@ -96,3 +104,4 @@ Hiding from the Scrying Glass becomes a Gilded perk.
 - The world server builds with the Colossus's helpers removed on its death and the Reckoning's 5% exit; `ElderDungeonsTests` and the Empowered tests pass (129).
 - The world server builds with `/glass off` gated on the Gilded pass.
 - The world server builds with the halved Crucible pet chances; the wiki built to a scratch folder shows 0.5% on the Crucible and Pets pages.
+- The world server builds with `OtherHit` checking the tile exists before reading it.

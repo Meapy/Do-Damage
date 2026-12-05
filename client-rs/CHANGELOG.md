@@ -33,6 +33,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Items
 - **Tidier ability tooltips:** reaches and durations are rounded to two places (the Bard's Finale said 4.800000000000001 sqrs).
 
+### Fixes
+- Groups were disconnected together ("An error occurred while processing data from your client") when a shot hit something near the edge of the map.
+
 ## 2.7.1 (2026-12-04)
 
 ### The realm
