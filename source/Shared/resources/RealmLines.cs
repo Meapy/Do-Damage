@@ -97,13 +97,17 @@ namespace Shared.resources
         public const int EmpoweredCores = 2;
         public const int EmpoweredForged = 3;
 
-        // A realm's close: to each player still in it, for the events they helped with, a core of
-        // each (CloseCores), an Infernal forge shard every CacheInfernalEvery events and an
-        // Ascended one every CacheAscendedEvery, of a random kind (Realmforge.CloseCaches).
-        public const int CacheInfernalEvery = 3, CacheAscendedEvery = 10;
+        // A realm's close: to each player still in it who helped with CacheEvents of its events,
+        // CacheCores cores (of those events) and CacheStone Realmstone; fewer events give a share
+        // of that, rounded (1 event: 1 core and 2 Realmstone; 2: 2 and 3) (Realmforge.CloseCaches).
+        public const int CacheEvents = 3, CacheStone = 5, CacheCores = 3;
 
-        public static (int Cores, int Infernal, int Ascended) CloseCache(int events) =>
-            events <= 0 ? (0, 0, 0) : (events, events / CacheInfernalEvery, events / CacheAscendedEvery);
+        public static (int Cores, int Stone) CloseCache(int events)
+        {
+            var k = Math.Clamp(events, 0, CacheEvents);
+            int Share(int full) => (full * k * 2 + CacheEvents) / (CacheEvents * 2);
+            return (Share(CacheCores), Share(CacheStone));
+        }
 
         // The events a player helped with, one entry each (its core; null for a starter event), from
         // what RealmManager.EventHelped kept: a core for every boss kill helped with, so an event of

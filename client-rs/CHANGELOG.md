@@ -15,7 +15,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ## Unreleased
 
 ### The realm
-- **A bigger cache when a realm closes, for the events you helped with:** a core of each of them, an Infernal forge shard for every 3 and an Ascended one for every 10, instead of 5 Realmstone and 3 cores; one event is enough for something now.
+- **A realm's closing cache for fewer events too:** helping with three of its events still gives the full 5 Realmstone and 3 cores; one or two now give part of it (2 Realmstone and a core, or 3 and 2) rather than nothing. An event of several bosses counts once.
 - **Empowered events open Elder dungeons:** an Empowered event that leaves a dungeon's portal now opens its Elder form instead, where it has one: the Grand Sphinx the Elder Tomb, the Hermit God the Elder Ocean Trench, the Ghost Ship the Elder Davy Jones' Locker, the Lord of the Lost Lands the Elder Ice Cave, the Avatar the Elder Shatters and the Dragon Head the Lair of Elder Draconis.
 
 ### The Crucible

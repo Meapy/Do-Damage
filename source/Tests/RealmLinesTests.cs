@@ -171,21 +171,16 @@ namespace Tests
             Assert.Same(RealmLines.OfItem("Dirk of Cronus"), RealmLines.OfCore("Cube Fragment"));
         }
 
-        // a realm's close: a core per event helped with, an Infernal shard every 3, an Ascended every
-        // 10; an event of several kills counts once
+        // a realm's close: 3 cores and 5 Realmstone from 3 events helped with, never more; a share
+        // for fewer; an event of several kills counts once
         [Fact]
         public void TheClosesCacheGrowsWithTheEvents()
         {
-            Assert.Equal((0, 0, 0), RealmLines.CloseCache(0));
-            Assert.Equal((1, 0, 0), RealmLines.CloseCache(1));
-            Assert.Equal((3, 1, 0), RealmLines.CloseCache(3));
-            Assert.Equal((10, 3, 1), RealmLines.CloseCache(10));
-            Assert.Equal((25, 8, 2), RealmLines.CloseCache(25));
-            foreach (var kind in new[] { "Weapon", "Ability", "Armor", "Accessory" })
-            {
-                ItemOf($"Infernal {kind} Shard");
-                ItemOf($"Ascended {kind} Shard");
-            }
+            Assert.Equal((0, 0), RealmLines.CloseCache(0));
+            Assert.Equal((1, 2), RealmLines.CloseCache(1));
+            Assert.Equal((2, 3), RealmLines.CloseCache(2));
+            Assert.Equal((3, 5), RealmLines.CloseCache(3));
+            Assert.Equal((3, 5), RealmLines.CloseCache(25));
 
             var kills = new List<string> { "Cube Fragment", "Cube Fragment", "Jade Sliver", "Jade Sliver" }
                 .Concat(Enumerable.Repeat("Pentaract Iris", 7)).Concat(new[] { "Royal Honeycomb" }).ToList();

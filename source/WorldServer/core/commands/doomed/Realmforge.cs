@@ -165,12 +165,11 @@ namespace WorldServer.core.commands.doomed
         }
 
         // A realm closed: everyone still in it who helped with its events gets its cache, by how
-        // many (RealmLines.CloseCache): a core of each event (a starter event's, one of the realm's
-        // lines at random) and Infernal and Ascended forge shards of random kinds.
+        // many (RealmLines.CloseCache): Realmstone and cores of the events they helped with (for a
+        // starter event, one of the realm's lines at random).
         public static void CloseCaches(RealmWorld realm, Dictionary<int, List<string>> helped)
         {
             var rand = System.Random.Shared;
-            string[] kinds = { "Weapon", "Ability", "Armor", "Accessory" };
             foreach (var player in realm.Players.Values)
             {
                 if (player.Client?.Account == null || !helped.TryGetValue(player.AccountId, out var kills))
@@ -178,7 +177,7 @@ namespace WorldServer.core.commands.doomed
                 var events = RealmLines.HelpedEvents(kills);
                 if (events.Count == 0)
                     continue;
-                var (cores, infernal, ascended) = RealmLines.CloseCache(events.Count);
+                var (cores, stone) = RealmLines.CloseCache(events.Count);
                 var given = new Dictionary<string, int>();
                 void Give(string id)
                 {
@@ -186,16 +185,11 @@ namespace WorldServer.core.commands.doomed
                     given[id] = n + 1;
                 }
                 for (var i = 0; i < cores; i++)
-                    Give(events[i] ?? RealmLines.All[rand.Next(RealmLines.All.Length)].Core);
-                for (var i = 0; i < infernal; i++)
-                    Give($"Infernal {kinds[rand.Next(kinds.Length)]} Shard");
-                for (var i = 0; i < ascended; i++)
-                    Give($"Ascended {kinds[rand.Next(kinds.Length)]} Shard");
+                    Give(events[rand.Next(events.Count)] ?? RealmLines.All[rand.Next(RealmLines.All.Length)].Core);
+                given[RealmLines.Realmstone] = stone;
                 foreach (var g in given)
                     ForgeStorage.Add(player, g.Key, g.Value);
-                var shards = infernal + ascended == 0 ? ""
-                    : $", {(infernal > 0 ? $"{infernal} Infernal" : "")}{(infernal > 0 && ascended > 0 ? " and " : "")}{(ascended > 0 ? $"{ascended} Ascended" : "")} shard{(infernal + ascended == 1 ? "" : "s")}";
-                player.SendInfo($"The realm's cache: {cores} core{(cores == 1 ? "" : "s")}{shards} into your forge storage, for the {events.Count} event{(events.Count == 1 ? "" : "s")} you helped with.");
+                player.SendInfo($"The realm's cache: {stone} Realmstone and {cores} core{(cores == 1 ? "" : "s")} into your forge storage, for the {events.Count} event{(events.Count == 1 ? "" : "s")} you helped with.");
                 Log(player, $"close cache for {events.Count} events: {string.Join(", ", given.Select(g => $"{g.Value} {g.Key}"))}");
             }
         }

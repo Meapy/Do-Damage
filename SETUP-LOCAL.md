@@ -748,9 +748,9 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   shares them; the day's `Bounty` doubles the cores, Realm 2 gives a realm's; the Lucky gods and
   other quest monsters give none; no chat line), and `CloseCaches` (from `RealmManager`'s close, `EventHelped`) gives
   everyone there `RealmLines.CloseCache` for the events they helped with (`HelpedEvents`, an
-  event of several kills counted once): a core of each, an Infernal shard every
-  `CacheInfernalEvery` (3) and an Ascended one every `CacheAscendedEvery` (10), random kinds
-  (Realmstone and a flat 3 cores from 3 events until 2026-12-04). The forge storage
+  event of several kills counted once): `CacheStone` (5) Realmstone and `CacheCores` (3) cores
+  of those events from `CacheEvents` (3), a rounded share of that for fewer (nothing below 3
+  until 2026-12-05). The forge storage
   (`ForgeStorage.Shards`) appends `RealmLines.Materials` after the 8 shards: never reorder.
   Items (0x8E00-0x8E4F, `CustomItems.xml` both copies between its BEGIN/END marks, sheets
   `RealmLines8x8`/`16x16` drawn by `tools/realm_line_art.py`): Realmstone and the cores

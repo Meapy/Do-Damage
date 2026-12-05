@@ -1,9 +1,9 @@
-Release 2.7.2: Empowered realm events open Elder dungeons, a realm-close cache of cores and forge shards by the events you helped with, the Mysterious One's Black Between before the Platform Breaks, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, rarer Crucible pets, the Marble Colossus's cores gone with it `/glass off` for the Gilded pass only, and a fix for groups disconnected by shots near the map's edge. Deploys the account server, world server and client; nobody is disconnected.
+Release 2.7.2: Empowered realm events open Elder dungeons, a share of the realm-close cache for fewer than three events, the Mysterious One's Black Between before the Platform Breaks, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, rarer Crucible pets, the Marble Colossus's cores gone with it `/glass off` for the Gilded pass only, and a fix for groups disconnected by shots near the map's edge. Deploys the account server, world server and client; nobody is disconnected.
 
 ## For players
 
 ### The realm
-- **A bigger cache when a realm closes:** everyone in a realm when it closes gets, for the events they helped with, a core of each (into the forge storage), an Infernal forge shard for every 3 events and an Ascended one for every 10, each of a random kind (weapon, ability, armor or accessory). Ten events give 10 cores, 3 Infernal shards and an Ascended shard. Before, it was a flat 5 Realmstone and 3 cores, and only from 3 events; now one event is enough for a core. An event of several bosses (the statues, the bees, the Pentaract) counts once.
+- **The realm's closing cache by the events you helped with:** helping with three or more of a realm's events still gives the full cache when it closes, 5 Realmstone and 3 cores of those events, into the forge storage. One or two events now give part of it, 2 Realmstone and a core or 3 Realmstone and 2 cores, rather than nothing. An event of several bosses (the statues, the bees, the Pentaract) counts once, where each of its kills used to count towards the three.
 - **Empowered events open Elder dungeons:** when an Empowered realm event leaves a dungeon's portal, it opens that dungeon's Elder form instead, where one exists: the Grand Sphinx opens the Elder Tomb, the Hermit God the Elder Ocean Trench, the Ghost Ship the Elder Davy Jones' Locker, the Lord of the Lost Lands the Elder Ice Cave (when it leaves one), the Avatar the Elder Shatters and the Dragon Head the Lair of Elder Draconis. The portal stays open as long as the regular one would. Events whose dungeons have no Elder form (the Cube God's Parasite Chambers, the Rime Herald's Ice Tomb and so on) are unchanged.
 
 ### The Crucible
@@ -26,10 +26,10 @@ Release 2.7.2: Empowered realm events open Elder dungeons, a realm-close cache o
 
 ## Details
 
-### The realm's close cache: cores and forge shards by the events helped with
-The cache was the same 5 Realmstone and 3 cores whether you helped with 3 events or 20; now it grows with what you did, and pays in forge shards, which the realm didn't give before.
+### The realm's close cache scaled by the events helped with
+The cache was all or nothing at 3 events; now the full cache stays the most anyone gets, and those who helped less get less.
 
-- **How:** `RealmLines.CloseCache(events)` gives a core per event, `events / CacheInfernalEvery` (3) Infernal shards and `events / CacheAscendedEvery` (10) Ascended shards; `Realmforge.CloseCaches` gives each a random kind and puts everything in the forge storage (`ForgeStorage.Add`), with one chat line and a log line. `RealmLines.HelpedEvents` turns `RealmManager.EventHelped`'s list (a core per boss kill helped with) into one entry per event, an event of several kills counted once, rounded (one of the two statues counts; two of the five Pentaract towers don't). Before, those kills each counted towards the old 3-event threshold.
+- **How:** `RealmLines.CloseCache(events)` gives `CacheStone` (5) Realmstone and `CacheCores` (3) cores at `CacheEvents` (3) or more, and a rounded share of both below (1 event: 2 and 1; 2 events: 3 and 2); `Realmforge.CloseCaches` puts them in the forge storage, the cores picked from the events helped with as before (`ForgeStorage.Add`), with one chat line and a log line. `RealmLines.HelpedEvents` turns `RealmManager.EventHelped`'s list (a core per boss kill helped with) into one entry per event, an event of several kills counted once, rounded (one of the two statues counts; two of the five Pentaract towers don't). Before, those kills each counted towards the old 3-event threshold.
 - Files: `source/Shared/resources/RealmLines.cs`, `source/WorldServer/core/commands/doomed/Realmforge.cs`, `source/Tests/RealmLinesTests.cs`, `client-rs/CHANGELOG.md`, `website/wiki/forge.md`, `SETUP-LOCAL.md`.
 - Deploys the world server only; nobody is disconnected. No Redis data changes: the realms' snapshots keep the same `Helped` list.
 - Not tried in game: covered by the tests and the build, not by closing a realm on a test stack.
@@ -95,7 +95,7 @@ Hiding from the Scrying Glass becomes a Gilded perk.
 - Deploys the world server; nobody is disconnected. No Redis data changes.
 
 ## Checks
-- `dotnet test source\Tests` for `RealmLinesTests` and `RealmSnapshots` (19 pass), including a new test of the close cache's numbers, that every Infernal and Ascended shard it can give exists, and that an event of several kills counts once.
+- `dotnet test source\Tests` for `RealmLinesTests` and `RealmSnapshots` (19 pass), including a new test of the close cache's numbers and that an event of several kills counts once.
 - `dotnet test source\Tests` for `ElderDungeonsTests`, `EmpoweredEvents` and `PortalSources` (107 pass), including a new test that every portal in `ElderPortals` and its Elder form exist and lead to real worlds, that every Elder dungeon's entrance is mapped, and that a dungeon with no Elder form keeps its portal.
 - `dotnet test source\Tests` for `AdminAnalytics`, `GoldStore`, `MarketStore` and the weekly stats (all pass), including new tests that admins' fame and gold aren't logged (by flag or rank 6), that what admins logged before is subtracted from the totals and item spending, that an admin's Gold Store order and refund leave no analytics, and that a Marketplace sale leaves out only the admin side, as does an admin's slot purchase.
 - `dotnet build source\betterSkillys.sln` builds.
