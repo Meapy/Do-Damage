@@ -9,9 +9,8 @@ namespace WorldServer.logic.behaviors
 {
     // A spiral or a sweep that belongs to each monster: every volley of `count` shots (`shootAngle`
     // degrees apart, evenly round the circle by default) is centred on an angle that starts at
-    // `startAngle` when the state is entered and turns `turn` degrees after each volley. Unlike
-    // Shoot's rotateAngle, two monsters of a kind keep spirals of their own, and a new phase starts
-    // the spiral again.
+    // `startAngle` when the state is entered and turns `turn` degrees after each volley, kept per
+    // monster and started again with each phase (as Shoot's rotateAngle, which turns from the aim).
     // - randomEach: each volley at a random angle instead (a rotating burst with no pattern).
     // - scatter: each shot at a random angle; with aimCone (degrees) within that much either side
     //   of the nearest player (a shotgun spray).

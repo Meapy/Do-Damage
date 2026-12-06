@@ -24,8 +24,7 @@ namespace WorldServer.logic.behaviors
         private readonly bool _seeInvis;
         private readonly float _shootAngle;
         private readonly bool _shootLowHp;
-        private Cooldown _coolDown;
-        private int _rotateCount;
+        private readonly Cooldown _coolDown;
 
         public Shoot(double radius, int count = 1, double? shootAngle = null, int projectileIndex = 0, double? fixedAngle = null, double? rotateAngle = null, double angleOffset = 0, double? defaultAngle = null, double predictive = 0, int coolDownOffset = 0, Cooldown coolDown = new Cooldown(), bool shootLowHp = false, bool seeInvis = false)
         {
@@ -44,10 +43,13 @@ namespace WorldServer.logic.behaviors
             _seeInvis = seeInvis;
         }
 
-        // the cooldown, kept in one object per monster rather than a new boxed int every tick
+        // the cooldown and how many volleys rotateAngle has turned, kept in one object per monster
+        // rather than a new boxed int every tick. Both start again when the monster enters the
+        // state, so each monster turns its own pattern from its own start in every phase.
         private sealed class CooldownLeft
         {
             public int Ms;
+            public int Turns;
         }
 
         protected override void OnStateEntry(Entity host, TickTime time, ref object state) => state = new CooldownLeft { Ms = _coolDownOffset };
@@ -111,9 +113,9 @@ namespace WorldServer.logic.behaviors
                 else
                     a = 0;
 
-                a += _angleOffset + (_rotateAngle != null ? (float)_rotateAngle * _rotateCount : 0);
+                a += _angleOffset + (_rotateAngle != null ? (float)_rotateAngle * box.Turns : 0);
 
-                _rotateCount++;
+                box.Turns++;
 
                 var dmg = (double)Random.Next(desc.MinDamage, desc.MaxDamage);
 

@@ -25,8 +25,7 @@ namespace WorldServer.logic.behaviors
         private readonly float _shootAngle;
         // the Royal Guard's: the Condemned first (AllyTargets)
         private readonly bool _condemnedFirst;
-        private Cooldown _coolDown;
-        private int _rotateCount;
+        private readonly Cooldown _coolDown;
 
         public AllyShoot(double radius, int count = 1, double? shootAngle = null, int projectileIndex = 0, double? fixedAngle = null, double? rotateAngle = null, double angleOffset = 0, double? defaultAngle = null, double predictive = 0, int coolDownOffset = 0, Cooldown coolDown = new Cooldown(), bool shootLowHp = false, bool seeInvis = false, bool condemnedFirst = false)
         {
@@ -44,14 +43,24 @@ namespace WorldServer.logic.behaviors
             _coolDown = coolDown.Normalize();
         }
 
-        protected override void OnStateEntry(Entity host, TickTime time, ref object state) => state = _coolDownOffset;
+        // the cooldown and how many volleys rotateAngle has turned, per ally and started again with
+        // its state, as Shoot keeps them
+        private sealed class ShotState
+        {
+            public int Ms;
+            public int Turns;
+        }
+
+        protected override void OnStateEntry(Entity host, TickTime time, ref object state) => state = new ShotState { Ms = _coolDownOffset };
 
         protected override void TickCore(Entity host, TickTime time, ref object state)
         {
             if (host.Dead) // i hate that i have to do this.
                 return;
 
-            var cool = (int?)state ?? -1; // <-- crashes server due to state being null... patched now but should be looked at.
+            var box = state as ShotState ?? new ShotState { Ms = -1 };
+            state = box;
+            var cool = box.Ms;
 
             Status = CycleStatus.NotStarted;
 
@@ -59,7 +68,7 @@ namespace WorldServer.logic.behaviors
             {
                 cool -= time.ElapsedMsDelta;
                 Status = CycleStatus.InProgress;
-                state = cool;
+                box.Ms = cool;
                 return;
             }
 
@@ -67,7 +76,7 @@ namespace WorldServer.logic.behaviors
             {
                 cool = _coolDown.Next(Random);
                 Status = CycleStatus.Completed;
-                state = cool;
+                box.Ms = cool;
                 return;
             }
 
@@ -84,7 +93,7 @@ namespace WorldServer.logic.behaviors
                 {
                     cool = _coolDown.Next(Random);
                     Status = CycleStatus.Completed;
-                    state = cool;
+                    box.Ms = cool;
                     return;
                 }
 
@@ -103,9 +112,9 @@ namespace WorldServer.logic.behaviors
                 else
                     angle = 0;
 
-                angle += _angleOffset + (_rotateAngle != null ? (float)_rotateAngle * _rotateCount : 0);
+                angle += _angleOffset + (_rotateAngle != null ? (float)_rotateAngle * box.Turns : 0);
 
-                _rotateCount++;
+                box.Turns++;
 
                 var player = host.World.Players.GetValueOrDefault(host.AllyOwnerId);
                 if (player == null)
@@ -129,7 +138,7 @@ namespace WorldServer.logic.behaviors
 
             Status = CycleStatus.Completed;
 
-            state = cool;
+            box.Ms = cool;
         }
 
         private static float Predict(Entity host, Entity target)
