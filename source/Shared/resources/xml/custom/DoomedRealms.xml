@@ -11825,7 +11825,7 @@
 		<Player />
 		<BloodProb>1.0</BloodProb>
 		<SlotTypes>17, 5000, 14, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
-		<Equipment>0xa97, 0xD115, -1, -1, 0xa22, -1, -1, -1, -1, -1, -1, -1</Equipment>
+		<Equipment>0xa97, 0x581c, -1, -1, 0xa22, -1, -1, -1, -1, -1, -1, -1</Equipment>
 		<MaxHitPoints max="750">120</MaxHitPoints>
 		<MaxMagicPoints max="300">100</MaxMagicPoints>
 		<Attack max="70">13</Attack>
