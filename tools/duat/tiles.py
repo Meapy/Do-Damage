@@ -625,6 +625,7 @@ FLOORS = {
     "Duat Light Cyan": (light_pool(("#06303e", "#0d7590", "#27c6e4", "#70e0f4", "#a6f6ff", "#ffffff")), 3),
     "Duat Dais Danger": (dais_danger, 3),
     "Duat Lake of Fire": (lake_of_fire, 4),
+    "Duat Dais Fire": (lake_of_fire, 4),
     "Duat Black Floor": (black, 3),
     "Duat Shade Violet": (_shade(SHADE_VIOLET, ("#7a4ad0", "#b48aff")), 3),
     "Duat Shade Teal": (_shade(SHADE_TEAL, (CYAN[2], CYAN[3])), 3),

@@ -13,8 +13,10 @@ namespace WorldServer.core.commands
         // shows the run, `/duat keeper` goes to the current keeper's platform, `/duat dais` back to
         // the dais, `/duat pass` and `/duat fail` end the current keeper's trial passed or failed,
         // `/duat next <name>` makes the keeper whose name has <name> in it the next to come, and
-        // `/duat skip` brings Kheperu down to where his current boss phase ends. Moving about builds
-        // the map on the way at once (DuatMap); `/duat show` builds all of it.
+        // `/duat skip` brings Kheperu down to where his current boss phase ends, and `/duat phase
+        // <name>` puts him in the boss phase whose state has <name> in it (Veiled, Lights, Narrow,
+        // Spiral, Flames, Stillness, Shadows, Forms) now if he's in one, else makes it his next.
+        // Moving about builds the map on the way at once (DuatMap); `/duat show` builds all of it.
         internal class DuatTest : Command
         {
             public override RankingType RankRequirement => RankingType.Admin;
@@ -81,6 +83,34 @@ namespace WorldServer.core.commands
                         }
                         kh.Health = System.Math.Max(1, (int)(kh.MaxHealth * duat.Until) - 1);
                         player.SendInfo($"Kheperu down to {duat.Until * 100:0}%.");
+                        return true;
+                    }
+                    case "phase":
+                    {
+                        var kh = DuatUtil.Find(world, DuatUtil.Kheperu);
+                        var want = words.Length > 1 ? words[1] : "";
+                        var name = DuatRun.AllPatterns.FirstOrDefault(n => want.Length > 0 && n.ToLowerInvariant().Contains(want));
+                        if (name == null)
+                        {
+                            player.SendError($"No boss phase has \"{want}\" in its name: {string.Join(", ", DuatRun.AllPatterns)}.");
+                            return false;
+                        }
+                        var now = kh != null && DuatRun.AllPatterns.Contains(kh.CurrentState?.Name);
+                        var called = duat.Platform != null && duat.Round < duat.Keepers.Count && duat.Keepers[duat.Round].Platform == duat.Platform;
+                        var at = now ? duat.Round : duat.Round + (called ? 1 : 0);
+                        if (at >= duat.Patterns.Count)
+                        {
+                            player.SendError("He has no boss phase left before the Unbound.");
+                            return false;
+                        }
+                        duat.Patterns[at] = name;
+                        if (now)
+                        {
+                            DuatUtil.Switch(kh, name);
+                            if (DuatBanner.PhaseCue(name) is var cue and > 0)
+                                DuatBanner.Cue(world, cue, kh.ObjectType);
+                        }
+                        player.SendInfo(now ? $"Kheperu: {name}, now." : $"His next boss phase: {name}.");
                         return true;
                     }
                     case "next":

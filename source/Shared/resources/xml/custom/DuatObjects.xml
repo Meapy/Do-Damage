@@ -98,6 +98,20 @@
 			<Index>0x0d</Index>
 		</Texture>
 	</Object>
+	<Object type="0x8E68" id="Lapis Bead">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>duat16x16</File>
+			<Index>0x0e</Index>
+		</Texture>
+	</Object>
+	<Object type="0x8E69" id="Twilight Wisp">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>duat16x16</File>
+			<Index>0x0f</Index>
+		</Texture>
+	</Object>
 	<Object type="0x8E43" id="Kheperu, the Many-Formed">
 		<Class>Character</Class>
 		<Enemy />
@@ -210,6 +224,58 @@
 			<ArmorPiercing />
 			<ConditionEffect duration="2">Slowed</ConditionEffect>
 			<ParticleTrail intensity="0.8" lifetimeMS="500">0x5AE0FF</ParticleTrail>
+		</Projectile>
+		<Projectile id="8">
+			<ObjectId>Lapis Bead</ObjectId>
+			<Damage>120</Damage>
+			<Speed>45</Speed>
+			<LifetimeMS>7600</LifetimeMS>
+			<Size>120</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="9">
+			<ObjectId>Twilight Wisp</ObjectId>
+			<Damage>180</Damage>
+			<Speed>55</Speed>
+			<LifetimeMS>6400</LifetimeMS>
+			<Size>120</Size>
+			<Amplitude>2.2</Amplitude>
+			<Frequency>4</Frequency>
+			<MultiHit />
+			<ArmorPiercing />
+			<ParticleTrail intensity="0.6" lifetimeMS="400">0xA46AE0</ParticleTrail>
+		</Projectile>
+		<Projectile id="10">
+			<ObjectId>Twinflame Orb</ObjectId>
+			<Damage>170</Damage>
+			<Speed>40</Speed>
+			<LifetimeMS>4600</LifetimeMS>
+			<Size>110</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="11">
+			<ObjectId>Twilight Wisp</ObjectId>
+			<Damage>180</Damage>
+			<Speed>48</Speed>
+			<LifetimeMS>7300</LifetimeMS>
+			<Size>120</Size>
+			<Amplitude>1.3</Amplitude>
+			<Frequency>8</Frequency>
+			<MultiHit />
+			<ArmorPiercing />
+			<ParticleTrail intensity="0.6" lifetimeMS="400">0xA46AE0</ParticleTrail>
+		</Projectile>
+		<Projectile id="12">
+			<ObjectId>Twilight Wisp</ObjectId>
+			<Damage>180</Damage>
+			<Speed>62</Speed>
+			<LifetimeMS>5700</LifetimeMS>
+			<Size>120</Size>
+			<Amplitude>3.0</Amplitude>
+			<Frequency>3</Frequency>
+			<MultiHit />
+			<ArmorPiercing />
+			<ParticleTrail intensity="0.6" lifetimeMS="400">0xA46AE0</ParticleTrail>
 		</Projectile>
 		<Level>20</Level>
 		<AltTexture id="3">
@@ -821,31 +887,31 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>duat8x8</File>
-			<Index>0xea</Index>
+			<Index>0xf0</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xea</Index>
+					<Index>0xf0</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xeb</Index>
+					<Index>0xf1</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xec</Index>
+					<Index>0xf2</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
-					<Index>0xed</Index>
+					<Index>0xf3</Index>
 				</Texture>
 			</Frame>
 		</Animation>

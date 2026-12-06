@@ -127,8 +127,11 @@ namespace WorldServer.logic.behaviors
 
         // Kheperu's boss phases (his states, BehaviorDb.Duat.cs): first the Veil (the Unbound's
         // pattern, still in the Mysterious One's shape, which falls away after it), then the Two
-        // Lights, then two of the four others at random, then the Many Forms, all four at once
+        // Lights, then the Narrow Way, then one of the four others at random, then the Many Forms,
+        // all four at once
         public readonly List<string> Patterns;
+        // every boss phase he has (/duat phase)
+        public static readonly string[] AllPatterns = { "Veiled", "Lights", "Narrow", "Spiral", "Flames", "Stillness", "Shadows", "Forms" };
         public readonly List<(string Platform, string Keeper)> Keepers;
         public int Round;                                   // 0..4: a boss phase, then a keeper
         public string Platform;                             // the current keeper's
@@ -139,6 +142,7 @@ namespace WorldServer.logic.behaviors
         public double Until;                                // the health his current stretch ends at (a fraction)
         public bool Cancelled;                              // three trials failed: the run is over
         public readonly HashSet<int> CrawlDone = new();     // players whose opening crawl is over (/skipcrawl)
+        public bool Gathering;                              // everyone still coming to the fight (DuatConductor's Gather)
         // what the current keeper's trial has put in the world, and the squares it has changed:
         // all gone, and the floor back as it was, when the trial ends (DuatConductor.EndKeeper)
         public readonly List<Entity> Things = new();
@@ -152,8 +156,8 @@ namespace WorldServer.logic.behaviors
         public DuatRun()
         {
             var rnd = new Random();
-            Patterns = new List<string> { "Veiled", "Lights" }
-                .Concat(new[] { "Spiral", "Flames", "Stillness", "Shadows" }.OrderBy(_ => rnd.Next()).Take(2))
+            Patterns = new List<string> { "Veiled", "Lights", "Narrow" }
+                .Concat(new[] { "Spiral", "Flames", "Stillness", "Shadows" }.OrderBy(_ => rnd.Next()).Take(1))
                 .Append("Forms").ToList();
             Keepers = DuatLayout.Keepers.Select(k => (k.Platform, k.Keeper)).OrderBy(_ => rnd.Next()).ToList();
         }
@@ -218,11 +222,12 @@ namespace WorldServer.logic.behaviors
                 Send(world, m);
         }
 
-        // his boss phases' banners (CrucibleCues 47 to 54)
+        // his boss phases' banners (CrucibleCues 47 to 54, and 61)
         public static byte PhaseCue(string pattern) => pattern switch
         {
             "Veiled" => 47,
             "Lights" => 48,
+            "Narrow" => 61,
             "Spiral" => 49,
             "Flames" => 50,
             "Stillness" => 51,
@@ -426,6 +431,7 @@ namespace WorldServer.logic.behaviors
                 return;
             var duat = DuatRun.Of(world);
             run.Ms += time.ElapsedMsDelta;
+            duat.Gathering = run.Gathering;
             Guard(world, time, run, duat);
             duat.Map?.Tick(time.ElapsedMsDelta);
             var k = DuatUtil.Find(world, DuatUtil.Kheperu);
@@ -807,10 +813,10 @@ namespace WorldServer.logic.behaviors
         // where it may be), or after CrawlHoldMs whatever it says (older clients say nothing),
         // they're let go, invincible for 3 s: before the fight, where they stand, to walk the way
         // in; once it has begun, sent on to wherever the others are.
-        private const int CrawlHoldMs = 30500;
+        private const int CrawlHoldMs = 22500;
         private const int CrawlStartMs = 1500;
         // how long it plays (crawl.rs CRAWL_MS), less a little for the client's clock
-        private const int CrawlPlayMs = 26000;
+        private const int CrawlPlayMs = 18000;
         private const short CrawlEffect = 42;
 
         private static void Crawl(World world, TickTime time, Run run, DuatRun duat, Enemy k)
@@ -1191,6 +1197,308 @@ namespace WorldServer.logic.behaviors
                 for (var x = (int)(dais.X - dais.R); x <= (int)(dais.X + dais.R); x++)
                     if ((x + 0.5f - dais.X) * (x + 0.5f - dais.X) + (y + 0.5f - dais.Y) * (y + 0.5f - dais.Y) <= dais.R * dais.R)
                         yield return (x, y);
+        }
+    }
+
+    // The Narrow Way (his third boss phase). First, while everyone gathers and gets ready, slow
+    // rings of orbs out of him and aimed orbs (ReadyMs, once all are on the dais). Then the dais
+    // burns from both sides inward in three bands, each flashing before it turns to the Lake of
+    // Fire, until only a way 2 * Half wide is left down its middle, north to south, and he has
+    // moved to its north end. Down it he fires rows of lapis beads, side to side and out over the
+    // fire, all but a gap that swings from one side to the other as the rows go: the rows fall
+    // into walls either side of a narrow way winding down towards everyone, who must keep in it.
+    // Wisps of twilight weave down it too, to dodge within it: one to three at a time, every second
+    // or so, each from anywhere across the way, a little off straight down, and weaving tight and
+    // slow, wide and fast, or between. Until he's down to the round's mark (HpToSwitch beside it); before the way is laid he
+    // can't be brought more than halfway there. When it ends the floor comes back as it was and
+    // he returns to the middle.
+    internal class NarrowWay : Behavior
+    {
+        private enum Step { Ready, Closing, Way }
+
+        private const int ReadyMs = 7000;
+        // each band flashes WarnMs, then burns; the next starts flashing BandEvery after it began
+        private const int WarnMs = 2400, BandEvery = 2600, GlowMs = 450, DarkMs = 200;
+        // the bands burn beyond these distances from the dais's middle line, outermost first; the
+        // last also takes the way's north end, behind him (squares north of TopY)
+        private const float Half = 3f, TopY = 84f, HeY = 86f, Walk = 6f;
+        private static readonly float[] Bands = { 11f, 7f, Half };
+        // a row every RowMs from RowY (behind him, over the fire at the way's north end, so no one
+        // stands north of where the rows begin; the beads last until they're past its south end), a
+        // bead every Spacing (under a player's width: no slipping between), Over beyond the way on
+        // each side; its gap Gap either side of its middle, from GapStart as the way begins
+        private const int RowMs = 200, EaseMs = 1800;
+        private const float Spacing = 0.95f, Over = 1.6f, RowY = 83.3f, Gap = 1.25f, GapStart = 2.8f, BeadSpeed = 4.5f;
+        // how far the gap's middle keeps from the way's edges, and how fast it swings, tiles a second
+        private const float Edge = 0.15f, Leeway = 0.8f, SwingMin = 1.7f, SwingMax = 2.3f;
+        private const int WispMin = 700, WispMax = 1700, WispFirst = 2500;
+        private const double WispSlant = 0.18;
+        private const int RingEvery = 1400, RingEveryClosing = 1900, AimEvery = 2100;
+        // the dais's own fire, hotter than the Weigher's lake (standing in it is no way round the walls)
+        private const string Lake = "Duat Dais Fire", Warning = "Duat Lake Warning";
+        // his projectiles (BehaviorDb.Duat.cs, tools/build_duat.py)
+        private const int Aim = 0, Bead = 8, Ring = 10;
+        private static readonly int[] Wisps = { 9, 11, 12 };
+
+        private class S
+        {
+            public Step Step;
+            public int Ms, RingCool = 600, AimCool = 1500, RowCool, WispCool = WispFirst, FlashCool, Rings, Band = -1, Burnt;
+            public bool Lit;
+            public double Floor;                // the health he can't be brought below before the way is laid
+            public float GapX, GapTo, Swing;
+            public readonly Dictionary<(int X, int Y), ushort> Before = new();
+            public readonly List<List<(int X, int Y)>> Squares = new();     // each band's
+        }
+
+        protected override void OnStateEntry(Entity host, TickTime time, ref object state)
+        {
+            var s = new S();
+            if (host is Enemy e && host.World != null)
+            {
+                var until = DuatRun.Of(host.World).Until;
+                var now = e.Health / (double)e.MaxHealth;
+                s.Floor = e.MaxHealth * (until + Math.Max(0, now - until) / 2);
+            }
+            state = s;
+        }
+
+        protected override void OnStateExit(Entity host, TickTime time, ref object state)
+        {
+            if (state is S s && host.World != null)
+            {
+                var world = host.World;
+                var map = world.Map;
+                var lake = Ground(host, Lake);
+                foreach (var ((x, y), was) in s.Before)
+                {
+                    var tile = map[x, y];
+                    if (tile.TileId == lake)
+                        world.GroundPaintedOver(x, y, lake);
+                    tile.TileId = was;
+                    tile.UpdateCount++;
+                }
+                s.Before.Clear();
+                Floor.Refresh(host);
+                // back to the middle of the dais
+                var home = new Position(DuatLayout.CentreX, DuatLayout.CentreY);
+                if (host.DistTo(home.X, home.Y) > 0.5f)
+                    Strike.Glide(host, home, 1200, () => { });
+            }
+            state = null;
+        }
+
+        private static ushort Ground(Entity host, string id) =>
+            host.GameServer.Resources.GameData.IdToTileType.TryGetValue(id, out var t) ? t : (ushort)0;
+
+        protected override void TickCore(Entity host, TickTime time, ref object state)
+        {
+            if (state is not S s || host.World == null || host is not Enemy e)
+                return;
+            var world = host.World;
+            var dt = time.ElapsedMsDelta;
+            var dais = DuatLayout.Platform(DuatLayout.Dais);
+            // he can't be brought too far down before the way is laid
+            if (s.Step != Step.Way && e.Health <= s.Floor)
+                e.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, 300));
+
+            switch (s.Step)
+            {
+                case Step.Ready:
+                    Rings(host, s, dt, RingEvery);
+                    // the clock waits while they're still coming (DuatConductor's Gather)
+                    if (!DuatRun.Of(world).Gathering)
+                        s.Ms += dt;
+                    if (s.Ms >= ReadyMs)
+                        Close(host, s, dais);
+                    break;
+
+                case Step.Closing:
+                {
+                    s.Ms += dt;
+                    Rings(host, s, dt, RingEveryClosing);
+                    // he walks to the north end of what will be left
+                    var (tx, ty) = (dais.X, HeY);
+                    var (dx, dy) = (tx - host.X, ty - host.Y);
+                    var far = MathF.Sqrt(dx * dx + dy * dy);
+                    if (far > 0.05f)
+                    {
+                        var step = Math.Min(far, Walk * dt / 1000f);
+                        host.Move(host.X + dx / far * step, host.Y + dy / far * step);
+                    }
+                    // every band whose warning is over burns (more than one, after a slow tick)
+                    while (s.Burnt < Bands.Length && s.Ms >= s.Burnt * BandEvery + WarnMs)
+                    {
+                        Paint(host, s, s.Squares[s.Burnt++], Ground(host, Lake));
+                        world.BroadcastIfVisible(new ShowEffect { EffectType = EffectType.Earthquake, TargetObjectId = host.Id, Pos1 = new Position(0, 0), Pos2 = new Position(0, 0) }, host);
+                    }
+                    if (s.Burnt == Bands.Length)
+                    {
+                        Open(host, s, dais);
+                        break;
+                    }
+                    // the band to burn next flashes, glowing longer than not
+                    var band = s.Ms / BandEvery;
+                    if (band >= s.Burnt && band < Bands.Length && s.Ms - band * BandEvery < WarnMs)
+                    {
+                        if (band != s.Band)
+                        {
+                            s.Band = band;
+                            s.Lit = false;
+                            s.FlashCool = 0;
+                            DuatUtil.Flash(host, 0xFFE04A1A);
+                        }
+                        if ((s.FlashCool -= dt) <= 0)
+                        {
+                            s.Lit = !s.Lit;
+                            s.FlashCool = s.Lit ? GlowMs : DarkMs;
+                            Paint(host, s, s.Squares[band], s.Lit ? Ground(host, Warning) : (ushort)0);
+                        }
+                    }
+                    break;
+                }
+
+                case Step.Way:
+                    s.Ms += dt;
+                    Swing(s, dais.X, dt);
+                    s.RowCool -= dt;
+                    while (s.RowCool <= 0)
+                    {
+                        // a row a tick late is fired as far down as it would have come
+                        Row(host, s, dais.X, RowY + BeadSpeed * -s.RowCool / 1000f);
+                        s.RowCool += RowMs;
+                    }
+                    if ((s.WispCool -= dt) <= 0)
+                    {
+                        s.WispCool = Random.Next(WispMin, WispMax + 1);
+                        for (var n = Random.Next(1, 4); n > 0; n--)
+                        {
+                            var x = dais.X - Half + 0.5f + (float)Random.NextDouble() * (Half * 2 - 1);
+                            var slant = (Random.NextDouble() * 2 - 1) * WispSlant;
+                            Strike.FireFrom(host, x, RowY, Wisps[Random.Next(Wisps.Length)], Math.PI / 2 + slant);
+                        }
+                    }
+                    break;
+            }
+        }
+
+        // while the way is laid: slow rings out of him, each turned half a gap from the last, and
+        // three orbs at someone now and then
+        private static void Rings(Entity host, S s, int dt, int every)
+        {
+            if ((s.RingCool -= dt) <= 0)
+            {
+                s.RingCool = every;
+                const int n = 16;
+                Strike.Fire(host, Ring, (s.Rings++ % 2) * Math.PI / n + s.Rings * 0.07, n, Math.PI * 2 / n);
+            }
+            if ((s.AimCool -= dt) <= 0)
+            {
+                s.AimCool = AimEvery;
+                var on = DuatUtil.Living(host.World).Where(p => DuatLayout.OnPlatform(p, DuatLayout.Dais, 1)).ToList();
+                if (on.Count > 0)
+                {
+                    var p = on[Random.Next(on.Count)];
+                    Strike.Fire(host, Aim, Math.Atan2(p.Y - host.Y, p.X - host.X), 3, 0.2);
+                }
+            }
+        }
+
+        // the floor starts to burn: each band's squares, outermost first
+        private void Close(Entity host, S s, (string Name, float X, float Y, float R, int Floor) dais)
+        {
+            s.Step = Step.Closing;
+            s.Ms = 0;
+            for (var k = 0; k < Bands.Length; k++)
+                s.Squares.Add(new List<(int, int)>());
+            for (var y = (int)(dais.Y - dais.R); y <= (int)(dais.Y + dais.R); y++)
+                for (var x = (int)(dais.X - dais.R); x <= (int)(dais.X + dais.R); x++)
+                {
+                    var (dx, dy) = (x + 0.5f - dais.X, y + 0.5f - dais.Y);
+                    if (dx * dx + dy * dy > dais.R * dais.R)
+                        continue;
+                    var side = Math.Abs(dx);
+                    var band = Array.FindIndex(Bands, b => side > b);
+                    if (band < 0 && y < TopY)
+                        band = Bands.Length - 1;
+                    if (band >= 0)
+                        s.Squares[band].Add((x, y));
+                }
+            DuatUtil.Say(host.World, host, DuatUtil.Kheperu, "My Duat is wide. My way through it is not.");
+        }
+
+        // only the way is left: he begins
+        private void Open(Entity host, S s, (string Name, float X, float Y, float R, int Floor) dais)
+        {
+            s.Step = Step.Way;
+            s.Ms = 0;
+            s.RowCool = 0;
+            s.GapX = dais.X;
+            s.GapTo = Turn(dais.X, Random.Next(2) == 0);
+            s.Swing = SwingMin + (float)Random.NextDouble() * (SwingMax - SwingMin);
+            host.Move(dais.X, HeY);
+            host.RemoveCondition(ConditionEffectIndex.Invulnerable);
+            DuatUtil.Say(host.World, host, DuatUtil.Kheperu, "One way through. Keep to it, if you can.");
+        }
+
+        // where the gap turns next: on the left of the way or its right, a little in from its edge
+        private static float Turn(float mid, bool left)
+        {
+            var reach = Half - Gap - Edge - (float)Random.NextDouble() * Leeway;
+            return left ? mid - reach : mid + reach;
+        }
+
+        // the gap swings towards where it turns; there it turns back the other way, at a new pace
+        private static void Swing(S s, float mid, int dt)
+        {
+            var step = s.Swing * dt / 1000f;
+            if (Math.Abs(s.GapTo - s.GapX) <= step)
+            {
+                s.GapX = s.GapTo;
+                s.GapTo = Turn(mid, s.GapTo > mid);
+                s.Swing = SwingMin + (float)Random.NextDouble() * (SwingMax - SwingMin);
+            }
+            else
+                s.GapX += Math.Sign(s.GapTo - s.GapX) * step;
+        }
+
+        // a row of beads falling south from `y`, side to side but for the gap (wider as the way begins)
+        private static void Row(Entity host, S s, float mid, float y)
+        {
+            var gap = s.Ms < EaseMs ? GapStart + (Gap - GapStart) * s.Ms / EaseMs : Gap;
+            var (from, to) = (mid - Half - Over, mid + Half + Over);
+            for (var x = s.GapX - gap; x >= from; x -= Spacing)
+                Strike.FireFrom(host, x, y, Bead, Math.PI / 2);
+            for (var x = s.GapX + gap; x <= to; x += Spacing)
+                Strike.FireFrom(host, x, y, Bead, Math.PI / 2);
+        }
+
+        // `squares` of the dais to `ground` (0: back to what they were), what each was kept once;
+        // not void, ground no one walks on, nor under a solid object
+        private static void Paint(Entity host, S s, List<(int X, int Y)> squares, ushort ground)
+        {
+            var world = host.World;
+            var map = world.Map;
+            var data = host.GameServer.Resources.GameData;
+            foreach (var (x, y) in squares)
+            {
+                if (!map.Contains(x, y))
+                    continue;
+                var tile = map[x, y];
+                if (!s.Before.TryGetValue((x, y), out var was))
+                {
+                    if (ground == 0 || tile.TileId == 0xFF || !data.Tiles.TryGetValue(tile.TileId, out var desc) || desc.NoWalk
+                        || tile.ObjType != 0 && tile.ObjDesc?.FullOccupy == true)
+                        continue;
+                    s.Before[(x, y)] = was = tile.TileId;
+                }
+                var to = ground == 0 ? was : ground;
+                if (tile.TileId == to)
+                    continue;
+                tile.TileId = to;
+                tile.UpdateCount++;
+            }
+            Floor.Refresh(host);
         }
     }
 

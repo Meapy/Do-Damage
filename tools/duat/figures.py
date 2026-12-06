@@ -1272,3 +1272,41 @@ def mirror_shard():
     cv.px(14, 8, WHITE); cv.px(8, 7, WHITE)
     _halo(cv, m, SILVER[2], 50)
     return cv.img
+
+
+def lapis_bead():
+    """A bead of the Narrow Way's walls (Kheperu's third boss phase): lapis cut long, like the
+    beads of an old collar, a cyan light in its heart, banded with gold across its middle, falling
+    point first. Fired side by side, row after row, they make the walls of the way."""
+    cv = Canvas(16, 16)
+    m = poly_mask([(1, 8), (4.5, 4.2), (11.5, 4.2), (15.5, 8), (11.5, 11.8), (4.5, 11.8)])
+    cv.shade(m, LAPIS, grad=lambda x, y: 3 if y < 6.5 else 2 if y < 9.5 else 1)
+    for (x, y) in ell_mask(9, 8, 3.2, 2):
+        cv.px(x, y, CYAN[2])
+    for (x, y) in ell_mask(9.5, 7.6, 1.6, 1):
+        cv.px(x, y, CYAN[3])
+    cv.px(10, 7, WHITE); cv.px(14, 8, CYAN[3])
+    for y in range(5, 12):
+        if (6, y) in m:
+            cv.px(6, y, GOLD[3] if y < 8 else GOLD[2])
+    _halo(cv, m, CYAN[2], 60)
+    return cv.img
+
+
+def twilight_wisp():
+    """A wisp of his twilight (the Narrow Way's wavy shots): violet fire flying head first, its
+    tail streaming back in his two colours, cyan above and lime below, white at its heart."""
+    up = Canvas(16, 16)
+    flame(up, 8, 15, 14, 8.5, VIOLET, 0, seed=7)
+    for (x, y) in ell_mask(8, 11.8, 2, 2):
+        up.px(x, y, WHITE)
+    img = up.img.rotate(90)
+    cv = Canvas(16, 16)
+    cv.img.paste(img, (0, 0), img)
+    m = {(x, y) for y in range(16) for x in range(16) if img.getpixel((x, y))[3]}
+    # the tail's last licks take his two colours
+    for (x, y) in m:
+        if x <= 3:
+            cv.px(x, y, CYAN[3] if y < 8 else LIME[3])
+    _halo(cv, m, VIOLET[3], 60)
+    return cv.img

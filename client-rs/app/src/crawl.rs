@@ -13,8 +13,11 @@ use bsk_render::Renderer;
 /// `ShowEffect` type that starts it.
 pub const EFFECT: u8 = 42;
 /// How long it lasts, ms (the server lets us go a little after, in case we never say): it ends
-/// as its last lines go into the distance, before they've quite gone past the top.
-pub const CRAWL_MS: i32 = 27_000;
+/// with its last lines still on their way up, the screen fading out over them, rather than
+/// holding everyone until every line has gone.
+pub const CRAWL_MS: i32 = 19_000;
+/// How long the screen takes to fade out at the end, ms.
+const FADE_OUT_MS: f32 = 900.0;
 /// How long the whole crawl would take to scroll right past the top, ms: its pace.
 const SCROLL_MS: i32 = 32_500;
 /// What we send when it's over.
@@ -79,9 +82,11 @@ fn lines(ui: &mut Ui, size: f32, width: f32) -> Vec<Line> {
 /// Draw it, `t` ms in, over the whole window.
 pub fn draw(ui: &mut Ui, t: i32, (w, h): (f32, f32), now: i32, skippable: bool) {
     let s = crate::screens::scale(w, h);
+    // at the end the whole of it fades out, text and all, over the world
+    let out = ((CRAWL_MS - t) as f32 / FADE_OUT_MS).clamp(0.0, 1.0);
     // the dark, and its stars (still, twinkling)
-    ui.rect(0.0, 0.0, w, h, 0x02040A, 1.0);
-    stars(ui.renderer, w, h, s, now);
+    ui.rect(0.0, 0.0, w, h, 0x02040A, out);
+    stars(ui.renderer, w, h, s, now, out);
 
     let base = (25.0 * s).round().max(12.0);
     let width = (640.0 * s).min(w - 48.0 * s);
@@ -106,7 +111,7 @@ pub fn draw(ui: &mut Ui, t: i32, (w, h): (f32, f32), now: i32, skippable: bool) 
         travel += h * 0.25;
     }
     let scroll = travel * (t as f32 / SCROLL_MS as f32).min(1.0);
-    let fade = (t as f32 / 600.0).min(1.0) * ((CRAWL_MS - t) as f32 / 900.0).clamp(0.0, 1.0);
+    let fade = (t as f32 / 600.0).min(1.0) * out;
 
     let mut y = 0.0;
     for l in &lines {
@@ -148,7 +153,7 @@ pub fn draw(ui: &mut Ui, t: i32, (w, h): (f32, f32), now: i32, skippable: bool) 
 }
 
 /// The field of stars behind it: fixed points, each twinkling at its own pace.
-fn stars(renderer: &mut Renderer, w: f32, h: f32, s: f32, now: i32) {
+fn stars(renderer: &mut Renderer, w: f32, h: f32, s: f32, now: i32, out: f32) {
     let mut r = Lcg(0x5EED_D0A7);
     let px = (2.0 * s).round().max(1.0);
     let count = ((w * h) / 5200.0).clamp(80.0, 600.0) as usize;
@@ -156,7 +161,7 @@ fn stars(renderer: &mut Renderer, w: f32, h: f32, s: f32, now: i32) {
     for _ in 0..count {
         let (x, y, b, ph) = (r.next() * w, r.next() * h, r.next(), r.next() * std::f32::consts::TAU);
         let colour = if b > 0.85 { 0xFFFFFF } else if b > 0.55 { 0xC8F6FF } else if b > 0.3 { 0xE4FF9C } else { 0x6F8F9A };
-        let a = (0.35 + 0.65 * b) * (0.6 + 0.4 * (secs * (0.6 + b * 2.0) + ph).sin());
+        let a = (0.35 + 0.65 * b) * (0.6 + 0.4 * (secs * (0.6 + b * 2.0) + ph).sin()) * out;
         renderer.fill((x / px).floor() * px, (y / px).floor() * px, px, px, colour, a);
     }
 }

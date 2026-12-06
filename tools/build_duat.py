@@ -148,6 +148,9 @@ GROUNDS = {
     "Duat Light Cyan": ("0x27C6E4", TRIM, True),
     "Duat Dais Danger": ("0xA8402A", TRIM, True),
     "Duat Lake of Fire": ("0xD24A10", dict(PLATFORM, MinDamage="120", MaxDamage="150", Animate=("Wave", {"dx": "0.25", "dy": "0.25"})), True),
+    # the dais burning down to the Narrow Way (Kheperu's third boss phase, Duat.cs NarrowWay): the
+    # lake's fire, hotter, so no one stands in it beside the walls rather than keep to the way
+    "Duat Dais Fire": ("0xD24A10", dict(PLATFORM, MinDamage="200", MaxDamage="240", Animate=("Wave", {"dx": "0.25", "dy": "0.25"})), True),
     "Duat Nebula Stone": ("0x0A2D36", PLATFORM, True),
     "Duat Orrery Brass": ("0x8E5E20", PLATFORM, True),
     "Duat Weighing Floor": ("0xA8A396", PLATFORM, True),
@@ -228,7 +231,7 @@ def foe(pid, obj, damage, speed, life, size=100, trail=None, turn=None, boomeran
 
 DJET, NEHEH = "Djet Shard", "Neheh Flame"
 # the sparks his moving shots leave behind them (<ParticleTrail>)
-T_DJET, T_NEHEH, T_BOTH = "0x5AE0FF", "0xB4F040", "0xD8FFF4"
+T_DJET, T_NEHEH, T_BOTH, T_WISP = "0x5AE0FF", "0xB4F040", "0xD8FFF4", "0xA46AE0"
 
 
 def objects(types, s8, s16, s32, c16, c32):
@@ -238,6 +241,7 @@ def objects(types, s8, s16, s32, c16, c32):
     shots += [("Gold Ray", figures.ray(figures.GOLD)), ("Turquoise Ray", figures.ray(figures.TURQ)), ("Mirror Shard", figures.mirror_shard())]
     shots += [("Seal Slam", figures.seal_slam()), ("Ammit Fang", figures.ammit_fang())]
     shots += [("Djet Waiting", figures.djet_waiting()), ("Minute Hand", figures.minute_hand())]
+    shots += [("Lapis Bead", figures.lapis_bead()), ("Twilight Wisp", figures.twilight_wisp())]
     for name, img in shots:
         e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
         sub(e, "Class", "Projectile")
@@ -280,8 +284,11 @@ def objects(types, s8, s16, s32, c16, c32):
     # 0 the Twin Spiral's orbs; 1 Djet's shard and 2 Neheh's flame, moving; 3 a shard hanging still
     # (refreshed while it hangs; harmless, an arrow showing the way it will go); 4 a shard's first
     # leg, five tiles before it stops; 5 a lime flame, fast (spirals, and their way back); 6 the
-    # Unbound flame (the Veil and the finale); 7 a great aimed shard. His third look (alt texture
-    # 3) is the Mysterious One's, the shape he wore in the Black Between: his first boss phase.
+    # Unbound flame (the Veil and the finale); 7 a great aimed shard; the Narrow Way (NarrowWay,
+    # Duat.cs): 8 a bead of its walls, falling in rows, 9 a wisp of twilight weaving down it (11
+    # and 12 weave tighter and slower, wider and faster), 10 the slow orbs of his rings while
+    # it's laid. His third look (alt texture 3) is the Mysterious
+    # One's, the shape he wore in the Black Between: his first boss phase.
     k_frames = [figures.kheperu(f) for f in range(3)]
     k_alts = [c32.add(row, row[-1]) for row in ([figures.cracking(0), figures.cracking(1)], [figures.final_form(0), figures.final_form(1)])]
     character("Kheperu, the Many-Formed", row32(k_frames, figures.kheperu(1, cast=True)), 110, hp=720000, defense=120,
@@ -294,6 +301,11 @@ def objects(types, s8, s16, s32, c16, c32):
         foe(5, NEHEH, 180, 95, 2400, 110, effects=[("Sick", 1)]),
         foe(6, "Unbound Flame", 240, 50, 4200, 130, effects=[("Slowed", 1), ("Sick", 1)], trail=(T_BOTH, 0.8, 500), piercing=True),
         foe(7, DJET, 260, 75, 2600, 150, effects=[("Slowed", 2)], trail=(T_DJET, 0.8, 500), piercing=True),
+        foe(8, "Lapis Bead", 120, 45, 7600, 120),
+        foe(9, "Twilight Wisp", 180, 55, 6400, 120, amplitude=2.2, frequency=4, trail=(T_WISP, 0.6, 400), piercing=True),
+        foe(10, "Twinflame Orb", 170, 40, 4600, 110),
+        foe(11, "Twilight Wisp", 180, 48, 7300, 120, amplitude=1.3, frequency=8, trail=(T_WISP, 0.6, 400), piercing=True),
+        foe(12, "Twilight Wisp", 180, 62, 5700, 120, amplitude=3.0, frequency=3, trail=(T_WISP, 0.6, 400), piercing=True),
     ])
     sub(out[-1], "Level", 20)
     veil = sub(out[-1], "AltTexture", id=3)

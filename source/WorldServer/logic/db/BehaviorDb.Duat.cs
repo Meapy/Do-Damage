@@ -13,9 +13,10 @@ namespace WorldServer.logic
     // trials: its own objective, three minutes (failed, everyone in the Duat is Unmade once more, a
     // fifth off every stat, and the third failure cancels the run). His first boss phase is the
     // Veil, fought in the shape he wore in the Black Between (the Mysterious One's), which falls
-    // away after it; his second the Two Lights. Below a fifth, the Unbound; at the end he doesn't
-    // die: he cracks, shows his last form for ten seconds and leaves, and the sealed Rift to Part
-    // III stays. Pets do a tenth of what they do elsewhere, all through the Duat.
+    // away after it; his second the Two Lights; his third the Narrow Way. Below a fifth, the
+    // Unbound; at the end he doesn't die: he cracks, shows his last form for ten seconds and
+    // leaves, and the sealed Rift to Part III stays. Pets do a tenth of what they do elsewhere, all
+    // through the Duat.
     partial class BehaviorDb
     {
         // far enough to reach anyone on a platform from anywhere round it
@@ -98,6 +99,14 @@ namespace WorldServer.logic
                         new TwoLights(800),
                         new TwinSpiral(200, 7),
                         new Shoot(DuatSight, 1, projectileIndex: 7, coolDown: 3000)
+                    ),
+                    // the Narrow Way (NarrowWay): rings while they get ready; then the dais burns
+                    // down to a way down its middle, he goes to its north end and fires its walls
+                    // down it, the way winding from side to side, and wisps weaving down it
+                    new State("Narrow",
+                        new Taunt(true, "Let us see how well you follow.") { Bubble = false },
+                        new HpToSwitch("Rest"),
+                        new NarrowWay()
                     ),
                     // the Twin Spiral
                     new State("Spiral",
