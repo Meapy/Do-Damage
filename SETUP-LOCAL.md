@@ -755,8 +755,25 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   PassDamageOnDeath (`TransferDamageOnDeath`), LayGroundOnDeath (`ChangeGroundOnDeath`), HpBelow
   (`BelowHealth`), AnyHitTransition (`DamageTakenTransition`), ChatTransition
   (`PlayerTextTransition`), PickUnusedTransition (`FreshRandomTransition`), ShootVolleys (several
-  `Shoot`s) and ShootTurning's lanes (`ShootFormation`). No monster uses them yet; nothing for
-  players or Redis.
+  `Shoot`s) and ShootTurning's lanes (`ShootFormation`). The Elder Septavius and Malphas fights
+  (below) use them; nothing for Redis.
+
+- **Heroic fights for Elder Septavius and Elder Malphas** (2026-12-06;
+  `logic/db/BehaviorDb.ElderHeroic.cs`, `BehaviorDb.UndeadLair.cs`, `BehaviorDb.Abyss.cs`,
+  `logic/behaviors/CircleSpawn.cs`, `DashAcross.cs`, `OrbitSlots.cs`, `DoomedRealms.xml` (both
+  copies)): Exalted Sanctum's Heroic Undead Lair and Infernal Abyss fights, rebuilt from our
+  building blocks for the Elder bosses only: `UndeadLairBehaviours` and `AbyssBehaviours` take
+  `HeroicSeptavius()`, `HeroicMalphas()`, `HeroicTrap()` (the Lair Burst and Blast Traps) when
+  `elder`, and the Elder Malphas Protector orbits on `OrbitSlots`. The regular bosses keep their
+  fights. Existing monsters stand in for Exalted Sanctum's: the Elder Lair Ghost heroes for its
+  guards, the Elder Ghost Warrior/Mage/Rogue of Septavius for its summons, the Elder Malphas
+  Flamer for its hounds. New: the **Spirit Orb of Septavius** (0xD308, the Lost Soul's art), which
+  rings its spawner (`OrbitSlots` with no target circles the `ParentEntity`) and follows his
+  phases by `Order`; `CircleSpawn` (circle the spawn point) and `DashAcross` (dash through the
+  spawn point, shooting out of both sides). The bosses' projectiles are unchanged, so
+  `Resurrection.xml` needs no rebuild; the Empowered forms and Arena Season 2 fight them the same
+  way. Not ported, as they need new art: the living armour statues, the spectral skeleton
+  miniboss and the new trap kinds.
 
 - **The Christmas Nexus** (2026-12-06; `tools/build_nexus_christmas.py`, `tools/nexus_garden/christmas.py`, `Shared/resources/MapEvents.cs`, the Rust client's `aurorasky.rs`, `petals.rs`, `islands.rs`): through December the Nexus loads `Exalt/Nexus Islands Christmas.jm` and its floors, a copy of the islands written by `build_nexus_christmas.py` (run by `build_nexus_islands.py` after the islands, so it follows every change to them): grass to snow, the pond to ice, every other ground and the garden's objects frosted or snowcapped (`NX ...`), the trees firs (some lit), the flowers and pond life gone for drifts, presents, snowmen, holly and candy canes by the paths, and the elder cherry the Great Christmas Tree, a model (`nexusChristmasGreatTree.obj`, ten whorls of snowy boughs over a scalloped skirt, baubles, tinsel, lights and a star) with blockers `GREAT_TREE_BLOCKS` round it. Grounds 0xD400 up, objects 0xD500 up (`tools/nexus_garden/christmas_types.json`). *Server:* `MapEvents.Current` picks the event: `serverSettings.mapEvent` when set (`none` turns events off), else by the month in UTC (`MapEvents.Seasons`: `Christmas` in December); `World.MapEventFor` loads the event's copy where one exists, stacked floors too, and a sunset sky (7) becomes the winter one (`SKY_WINTER`, 11). Behind the world proxy, `GameServer` checks once a minute whether the Nexus's event is still the month's and, when not, asks for one rolling restart (`restart.request`), which kicks nobody; so the Nexus turns Christmas on 1 December and back on 1 January by itself. Without the proxy it changes at the next restart. In the Christmas Nexus a player arriving is greeted with where to find the tree. `wServer.json`'s `mapEvent` is empty now (it said `Halloween`, which has no maps left, and would have overridden the month). *Client:* background 11 is a winter night (`aurorasky::draw_winter`: deep blue bands, the aurora's curtains higher, a moon, a sleigh crossing every 75 s), the islands' undersides in `islands::WINTER`, snow falling everywhere instead of petals (`petals.rs`'s snow mode), and model faces with a `GlowTwinkle0`-`3` material twinkle (`bsk_data::model::twinkle`). A client before this one shows no sky behind the Christmas Nexus (it doesn't know background 11) until it updates. Checked on an isolated stack: the winter sky, snow, the frosted islands, the frozen pond, the greeting and the tree.
 

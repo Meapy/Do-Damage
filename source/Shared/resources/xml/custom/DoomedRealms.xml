@@ -15358,6 +15358,55 @@
 		</Projectile>
 		<XpBonus>2</XpBonus>
 	</Object>
+	<Object type="0xD308" id="Spirit Orb of Septavius">
+		<Class>Character</Class>
+		<Enemy/>
+		<Texture>
+			<File>lofiObj3</File>
+			<Index>0xbc</Index>
+		</Texture>
+		<Animation prob="1.0" period="0.0">
+			<Frame time="0.2">
+				<RandomTexture>
+					<Texture>
+						<File>lofiObj3</File>
+						<Index>0xbc</Index>
+					</Texture>
+					<Texture>
+						<File>lofiObj3</File>
+						<Index>0xbd</Index>
+					</Texture>
+					<Texture>
+						<File>lofiObj3</File>
+						<Index>0xbe</Index>
+					</Texture>
+				</RandomTexture>
+			</Frame>
+		</Animation>
+		<Exp>0</Exp>
+		<XpMult>0</XpMult>
+		<MaxHitPoints>1000</MaxHitPoints>
+		<Size>80</Size>
+		<ShadowSize>70</ShadowSize>
+		<Z>0.33</Z>
+		<Flying/>
+		<Invincible/>
+		<DeathSound>monster/flaming_skulls_hit</DeathSound>
+		<Projectile id="0">
+			<ObjectId>Spirit Bolt</ObjectId>
+			<Damage>75</Damage>
+			<Speed>45</Speed>
+			<Size>70</Size>
+			<LifetimeMS>1600</LifetimeMS>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Spirit Bolt</ObjectId>
+			<Damage>110</Damage>
+			<Speed>30</Speed>
+			<Size>120</Size>
+			<LifetimeMS>2400</LifetimeMS>
+		</Projectile>
+	</Object>
 	<Object type="0xD303" id="Elder Septavius the Ghost God">
 		<Enemy />
 		<Class>Character</Class>

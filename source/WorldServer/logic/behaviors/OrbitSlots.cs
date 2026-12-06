@@ -7,7 +7,8 @@ using WorldServer.utils;
 
 namespace WorldServer.logic.behaviors
 {
-    // Minions of one kind sharing a ring round `target` (the nearest within `acquireRange`): each
+    // Minions of one kind sharing a ring round `target` (the nearest within `acquireRange`; with no
+    // target, the monster that spawned them, so they follow an Empowered form as well): each
     // takes the first free of `slots` places, evenly spaced, and the ring turns as one, so they stay
     // spread out however many there are, where Orbit lets them bunch up. The ring keeps up with its
     // centre at `speed`, opens or closes to `radius` and turns at that speed along its rim. A minion
@@ -21,7 +22,7 @@ namespace WorldServer.logic.behaviors
 
         private readonly float speed, radius, acquireRange;
         private readonly int slots;
-        private readonly ushort target;
+        private readonly ushort? target;
         private readonly bool reverse;
         private readonly string ringKey;
 
@@ -33,15 +34,15 @@ namespace WorldServer.logic.behaviors
             public double Angle, X, Y, Radius;
         }
 
-        public OrbitSlots(double speed, double radius, int slots, string target, double acquireRange = 40, bool reverse = false)
+        public OrbitSlots(double speed, double radius, int slots, string target = null, double acquireRange = 40, bool reverse = false)
         {
             this.speed = (float)speed;
             this.radius = (float)radius;
             this.slots = Math.Max(1, slots);
             this.acquireRange = (float)acquireRange;
-            this.target = GetObjType(target);
+            this.target = target != null ? GetObjType(target) : null;
             this.reverse = reverse;
-            ringKey = "OrbitSlots.ring:" + target;
+            ringKey = "OrbitSlots.ring:" + (target ?? "parent");
         }
 
         protected override void TickCore(Entity host, TickTime time, ref object state)
@@ -49,7 +50,7 @@ namespace WorldServer.logic.behaviors
             Status = CycleStatus.NotStarted;
             if (host.HasConditionEffect(ConditionEffectIndex.Paralyzed))
                 return;
-            var centre = host.GetNearestEntity(acquireRange, target);
+            var centre = target != null ? host.GetNearestEntity(acquireRange, target.Value) : Parent(host);
             if (centre == null)
                 return;
 
@@ -62,6 +63,9 @@ namespace WorldServer.logic.behaviors
                 host.ValidateAndMove(x, y);
             Status = CycleStatus.InProgress;
         }
+
+        private static Entity Parent(Entity host) =>
+            host is Enemy e && e.ParentEntity is Enemy p && !p.Dead && p.World == host.World ? p : null;
 
         private int Slot(Entity host, Entity centre)
         {

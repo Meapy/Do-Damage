@@ -28,6 +28,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### The Black Between
 - **The Mysterious One's phases swapped:** the Black Between now comes at 70%, over the whole platform, and the platform breaks at 40%, so the path no longer leaves you standing in the fire of the burnt edge and the fight ends on the smaller platform. The path also moves 10% slower.
 
+### The Elder Undead Lair and the Elder Abyss
+- **Elder Septavius and Elder Malphas fight anew:** Elder Septavius first sends his ghost heroes, then rises again and again behind spirit orbs that circle him, soul bombs, crosses and his Ghost summons; Elder Malphas grows with each phase, circling his arena with his protectors in a ring round him, then his hounds and lava bombs, and at the end dashes across it. The Elder Lair's traps light up before they go off. The regular dungeons are unchanged.
+
 ### The Elder Lost Halls
 - **The Marble Colossus's loot reachable:** a Colossus killed quickly no longer leaves its marble cores and rocks behind, circling and shooting over its loot.
 

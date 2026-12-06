@@ -20,8 +20,9 @@ namespace WorldServer.logic
             MobDrops ElderLoot(double threshold, params MobDrops[] drops) => new Threshold(threshold, elder ? drops : new MobDrops[0]);
 
             return db
+                // the Elder one fights as the heroic lair's (BehaviorDb.ElderHeroic.cs)
                 .Init(E("Septavius the Ghost God"),
-                    new State(
+                    elder ? HeroicSeptavius() : new State(
                         // the regular dungeon leads to its Elder version half the time
                         new DropPortalOnDeath("Elder Undead Lair Portal", elder ? 0 : 0.5, xAdjustment: 3),
                         new DropPortalOnDeath("Realm Portal", probability: 1.0, timeout: null),
@@ -100,6 +101,7 @@ namespace WorldServer.logic
                     new ItemLoot("Undead Lair Key", 0.009, 0, 0.03)
                     ), Elder("Septavius the Ghost God"),
                 ElderLoot(0.01, new ItemLoot("Elder Undead Lair Key", 0.009)))
+            .Init(elder ? SeptaviusOrb : null, SpiritOrb())
             // the map's Doomed Realms helper would drop a second portal when Septavius dies
             .Init(E("Septavius Summoner"), new State(new Decay(0)))
             .Init(E("Ghost Mage of Septavius"),
@@ -426,7 +428,7 @@ namespace WorldServer.logic
                     new TierLoot(4, ItemType.Ability, 0.15)
                     ), Elder("Lair White Spectre"))
             .Init(E("Lair Burst Trap"),
-                new State(
+                elder ? HeroicTrap(false) : new State(
                     new State("FinnaBustANut",
                         new PlayerWithinTransition(3, "Aaa")
                         ),
@@ -435,7 +437,7 @@ namespace WorldServer.logic
                         new Suicide()
                         )), Elder("Lair Burst Trap"))
             .Init(E("Lair Blast Trap"),
-                new State(
+                elder ? HeroicTrap(true) : new State(
                     new State("FinnaBustANut",
                         new PlayerWithinTransition(3, "Aaa")
                         ),

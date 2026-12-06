@@ -318,6 +318,30 @@ white bag, the Summoner's **Scroll of the Unwilling**. Raised again, below, he d
 often: it calls Esben's shade to fight for you, and every enemy that dies near your summons rises
 as a frozen thrall for a few seconds, then shatters into slowing ice.
 
+## The Elder Undead Lair and the Elder Abyss
+
+Half the time Septavius the Ghost God and Archdemon Malphas leave the portal to their Elder
+dungeon, and an Elder key opens one anywhere: the same dungeon, every monster in its Elder
+version, and a boss fight of its own.
+
+- **Elder Septavius the Ghost God** sleeps until you come close, then sends his nine ghost heroes
+  (an archer, two knights, a mage, a paladin, two rogues, two warriors): he can't be hurt until
+  they're gone. Then he rises, again at 80%, 65%, 45% and 25% health, glowing blue and safe for a
+  moment each time, and fights harder after each: four **spirit orbs** circle him and shoot with
+  him, soul bombs fall in rings round him (a blue circle fills where each will burst), and at 45%
+  he calls three Ghost Warriors, two Mages and two Rogues and can't be hurt until they fall. Below
+  25% he's armoured and follows you. When he dies his orbs fade.
+- **The Elder Lair's traps** light up before they go off: the burst traps fire two rings a moment
+  apart, the blast traps a short spiral.
+- **Elder Archdemon Malphas** is armoured from the start, his six protectors spaced on one ring
+  round him. At 75%, 50% and 25% he flashes red, safe for a moment, and grows: at 75% he circles
+  his arena; at 50% he calls three hounds (Elder Malphas Flamers) and throws rings of lava bombs;
+  at 25% he throws lava at you, circles faster and dashes across the arena through its middle,
+  firing out of both sides.
+
+Their loot is as before. Raised again (below), the Empowered Septavius and Malphas fight the same
+way.
+
 ## Raising an Elder boss
 
 Every Elder dungeon's boss can be fought twice. When it falls it leaves its remains for a little
