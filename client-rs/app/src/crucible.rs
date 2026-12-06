@@ -78,7 +78,7 @@ fn encounter(floor: u8) -> Option<&'static (&'static str, &'static str, u32)> {
 }
 
 /// The champions' phases (`CrucibleCues` on the server): never renumbered.
-const CUES: [&str; 62] = [
+const CUES: [&str; 64] = [
     "",
     mark("Hammerfall"),
     mark("Lockdown"),
@@ -143,6 +143,8 @@ const CUES: [&str; 62] = [
     mark("Before the Hours Run Out"),
     mark("Hold the Marks"),
     mark("The Narrow Way"),
+    mark("Rebirth"),
+    mark("Dawn"),
 ];
 
 pub fn floor_name(floor: u8) -> &'static str {

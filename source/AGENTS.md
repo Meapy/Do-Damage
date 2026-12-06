@@ -41,9 +41,12 @@ dotnet test source\Tests                                                        
   `/killall <new monster>` 3 s later reports how many came (it works only in your vault).
 - **The Duat** (`/dungeon The Duat`, admins, inside it): `/duat` shows the run; `/duat next
   <part of a keeper's name>` picks the next keeper, `skip` ends Kheperu's boss phase (from his
-  first one on, about 22 s after his show of force begins), `phase <part of a state's name>`
-  puts him in that boss phase now (once his first has begun: say it after his last show-of-force
-  line) or makes it his next, `keeper` and
+  first one on, about 22 s after his show of force begins; in his finale, to Dawn at 15%, then to
+  his end), `phase <part of a state's name>` puts him in that boss phase now or makes it his next
+  (`phase rebirth` starts his finale). Say it after his last show-of-force line ("You know this
+  face...", about 24 s after his first): said during the show, the show's painted floor and
+  copies stay on the dais. His attacks within a phase are picked at random, so to shoot one,
+  force it in a local build for that run and put it back. `keeper` and
   `dais` move you (building what's on the way at once; `show` builds the whole map), `pass` and
   `fail` end the keeper's trial. The opening crawl can't be skipped the first time in, so a
   scripted run waits about 21 s after arriving (pad `--say` with `/duat` lines, 3 s each) before
@@ -171,6 +174,9 @@ dotnet test source\Tests                                                        
   A monster's states share one list of names, the last of a name winning, with no warning: a
   helper that builds the same named states twice (a cycle reused in several phases) sends every
   copy's transitions into the last copy. Give such helpers a prefix (`ReaverCycle(turn, ...)`).
+  The Rust client fades only players under `Invisible`, so an invisible monster is still drawn
+  in full: to change how one looks for a while, give its object an `AltTexture` and set
+  `AltTextureIndex` (as Kheperu's lone sun does in `DuatForms.cs`).
 - **The second behaviour engine:** some monsters run on `logic/doomed/DoomedRuntime.cs` (its own
   composites, attacks, movement, spawning, events and loot), defined in
   `logic/doomed/DoomedMonsters.cs` and registered in `BehaviorDb.DoomedMonsters.cs` with

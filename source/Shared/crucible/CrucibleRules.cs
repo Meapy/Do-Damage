@@ -126,8 +126,8 @@ namespace Shared.crucible
             [51] = "Djet, the Stillness", [52] = "All My Shadows", [53] = "The Many Forms", [54] = "Unbound at Last",
             [55] = "The Veil Falls", [56] = "Break the Wardstones", [57] = "Carry the Feather and the Heart",
             [58] = "Break the Mirror", [59] = "Before the Hours Run Out", [60] = "Hold the Marks",
-            // (the Duat) Kheperu's third boss phase
-            [61] = "The Narrow Way",
+            // (the Duat) Kheperu's third boss phase, and his finale and its last stretch
+            [61] = "The Narrow Way", [62] = "Rebirth", [63] = "Dawn",
         };
 
         /// The "floor" an Ice Tomb banner carries: clients from 2.6.9 show floors from 10 on as

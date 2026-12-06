@@ -13,9 +13,11 @@ namespace WorldServer.core.commands
         // shows the run, `/duat keeper` goes to the current keeper's platform, `/duat dais` back to
         // the dais, `/duat pass` and `/duat fail` end the current keeper's trial passed or failed,
         // `/duat next <name>` makes the keeper whose name has <name> in it the next to come, and
-        // `/duat skip` brings Kheperu down to where his current boss phase ends, and `/duat phase
+        // `/duat skip` brings Kheperu down to where his current boss phase ends (in his finale: to
+        // Dawn, then to his end), and `/duat phase
         // <name>` puts him in the boss phase whose state has <name> in it (Veiled, Lights, Narrow,
-        // Spiral, Flames, Stillness, Shadows, Forms) now if he's in one, else makes it his next.
+        // Spiral, Flames, Stillness, Shadows, Forms) now if he's in one, else makes it his next
+        // (`rebirth`: his finale, now).
         // Moving about builds the map on the way at once (DuatMap); `/duat show` builds all of it.
         internal class DuatTest : Command
         {
@@ -75,6 +77,14 @@ namespace WorldServer.core.commands
                             player.SendError("He isn't here.");
                             return false;
                         }
+                        // in his finale: down to Dawn, then to his end
+                        if (kh.CurrentState?.Name == "Rebirth")
+                        {
+                            var to = kh.Health > kh.MaxHealth * 0.15 ? 0.15 : 0.03;
+                            kh.Health = System.Math.Max(1, (int)(kh.MaxHealth * to) - 1);
+                            player.SendInfo($"Kheperu down to {to * 100:0}%.");
+                            return true;
+                        }
                         // before his first boss phase there's no mark to bring him down to
                         if (duat.Until <= 0)
                         {
@@ -89,6 +99,15 @@ namespace WorldServer.core.commands
                     {
                         var kh = DuatUtil.Find(world, DuatUtil.Kheperu);
                         var want = words.Length > 1 ? words[1] : "";
+                        // his finale, now (the run's own end, the Rift and the spoils, only comes
+                        // after the last keeper)
+                        if (want.Length > 0 && "rebirth".Contains(want) && kh != null)
+                        {
+                            DuatUtil.Switch(kh, "Rebirth");
+                            DuatBanner.Cue(world, DuatBanner.RebirthCue, kh.ObjectType);
+                            player.SendInfo("Kheperu: Rebirth, now.");
+                            return true;
+                        }
                         var name = DuatRun.AllPatterns.FirstOrDefault(n => want.Length > 0 && n.ToLowerInvariant().Contains(want));
                         if (name == null)
                         {
@@ -100,7 +119,7 @@ namespace WorldServer.core.commands
                         var at = now ? duat.Round : duat.Round + (called ? 1 : 0);
                         if (at >= duat.Patterns.Count)
                         {
-                            player.SendError("He has no boss phase left before the Unbound.");
+                            player.SendError("He has no boss phase left before the Rebirth.");
                             return false;
                         }
                         duat.Patterns[at] = name;

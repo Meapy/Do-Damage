@@ -125,7 +125,7 @@ namespace WorldServer.logic.behaviors
 
         public static DuatRun Of(World world) => Runs.GetValue(world, _ => new DuatRun());
 
-        // Kheperu's boss phases (his states, BehaviorDb.Duat.cs): first the Veil (the Unbound's
+        // Kheperu's boss phases (his states, BehaviorDb.Duat.cs): first the Veil (his old finale's
         // pattern, still in the Mysterious One's shape, which falls away after it), then the Two
         // Lights, then the Narrow Way, then one of the four others at random, then the Many Forms,
         // all four at once
@@ -222,7 +222,10 @@ namespace WorldServer.logic.behaviors
                 Send(world, m);
         }
 
-        // his boss phases' banners (CrucibleCues 47 to 54, and 61)
+        // the finale's banner (Dawn's, 63, comes from Rebirth)
+        public const byte RebirthCue = 62;
+
+        // his boss phases' banners (CrucibleCues 47 to 53, and 61)
         public static byte PhaseCue(string pattern) => pattern switch
         {
             "Veiled" => 47,
@@ -367,7 +370,7 @@ namespace WorldServer.logic.behaviors
     // arena when he's called), Kheperu's show of force, then five
     // rounds of a boss phase on the dais (a pattern, until he is down to the round's mark) and a
     // keeper (its way opens; the keeper is the trial: its own objective, on its own platform,
-    // against the clock); then the Unbound and his last form. Which pattern and which keeper come
+    // against the clock); then the Rebirth and his last form. Which pattern and which keeper come
     // when is random. Every failed trial Unmades everyone once more, a fifth off every stat; the
     // fourth cancels the run: every monster is gone, and the players are left to wander. It seals
     // every stair and bridge that isn't open (whoever steps onto a sealed one is put back where
@@ -376,7 +379,7 @@ namespace WorldServer.logic.behaviors
     {
         private enum Phase { Spawn, Waiting, Force, Boss, KeeperGo, KeeperFight, KeeperDone, Finale, End, Cancelled }
 
-        // his health: each round's boss phase takes 16% (five rounds: down to 20%), and the Unbound
+        // his health: each round's boss phase takes 16% (five rounds: down to 20%), and the Rebirth
         // the rest, down to 3% and his ending
         private const double BossShare = 0.16;
         // a keeper's trial: from the first player reaching its platform, meet its objective (the
@@ -388,7 +391,7 @@ namespace WorldServer.logic.behaviors
         // Pet Impairment: pets do a tenth of what they do elsewhere, all through the Duat
         public const float PetRate = 0.1f;
         private static readonly int[] Warnings = { 60000, 30000, 10000 };
-        // Gathering: a boss phase (or the Unbound) begins as the first player reaches the dais, a
+        // Gathering: a boss phase (or the Rebirth) begins as the first player reaches the dais, a
         // keeper's trial as the first reaches its arena; he (or it) fights at once but can't be
         // hurt, and the trial's clock doesn't run, until everyone in the Duat is there. Anyone
         // still on the way after this long is brought there, and it begins.
@@ -517,8 +520,8 @@ namespace WorldServer.logic.behaviors
                             Boss(world, time, run, duat, k);
                         else
                         {
-                            DuatUtil.Switch(k, "Unbound");
-                            DuatBanner.Cue(world, 54, k.ObjectType);
+                            DuatUtil.Switch(k, "Rebirth");
+                            DuatBanner.Cue(world, DuatBanner.RebirthCue, k.ObjectType);
                             Go(run, Phase.Finale);
                             run.Gathering = true;
                         }

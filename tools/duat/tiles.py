@@ -631,6 +631,7 @@ FLOORS = {
     "Duat Shade Teal": (_shade(SHADE_TEAL, (CYAN[2], CYAN[3])), 3),
     "Duat Shade Moss": (_shade(SHADE_MOSS, (LIME[2], LIME[3])), 3),
     "Duat Shade Void": (_shade(SHADE_VOID, ("#e8f0ff", "#a6b0ff")), 3),
+    "Duat Void": (_shade(SHADE_VOID, ("#b48aff", "#5ac8e8")), 3),
     "Duat Chain Inlay": (chain_inlay, 3),
     "Duat Scale Inlay": (scale_inlay, 3),
     "Duat Mirror Inlay": (mirror_inlay, 3),

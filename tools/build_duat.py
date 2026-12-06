@@ -150,6 +150,8 @@ GROUNDS = {
     "Duat Lake of Fire": ("0xD24A10", dict(PLATFORM, MinDamage="120", MaxDamage="150", Animate=("Wave", {"dx": "0.25", "dy": "0.25"})), True),
     # the dais burning down to the Narrow Way (Kheperu's third boss phase, Duat.cs NarrowWay): the
     # lake's fire, hotter, so no one stands in it beside the walls rather than keep to the way
+    # the Many Forms: the dais gone to void but for a ring and four petals (DuatForms.cs); it burns
+    "Duat Void": ("0x050508", dict(PLATFORM, MinDamage="140", MaxDamage="170"), True),
     "Duat Dais Fire": ("0xD24A10", dict(PLATFORM, MinDamage="200", MaxDamage="240", Animate=("Wave", {"dx": "0.25", "dy": "0.25"})), True),
     "Duat Nebula Stone": ("0x0A2D36", PLATFORM, True),
     "Duat Orrery Brass": ("0x8E5E20", PLATFORM, True),
@@ -287,7 +289,11 @@ def objects(types, s8, s16, s32, c16, c32):
     # Unbound flame (the Veil and the finale); 7 a great aimed shard; the Narrow Way (NarrowWay,
     # Duat.cs): 8 a bead of its walls, falling in rows, 9 a wisp of twilight weaving down it (11
     # and 12 weave tighter and slower, wider and faster), 10 the slow orbs of his rings while
-    # it's laid. His third look (alt texture 3) is the Mysterious
+    # it's laid; the Many Forms (ManyForms, DuatForms.cs): 13 and 14 the streams between his forms,
+    # cyan and lime, 15 the slow orbs they fire in at the void (none of the Many Forms' shots
+    # pierce armour: everyone is Silenced); the Rebirth (Rebirth, DuatRebirth.cs): 16 a flare going
+    # on at a player (after its first leg, 4, and hanging, 3), 17 his slow rings, 18 and 19 the
+    # rings he lands in, 20 the shots falling in at the sun, 21 its burst. His third look (alt texture 3) is the Mysterious
     # One's, the shape he wore in the Black Between: his first boss phase.
     k_frames = [figures.kheperu(f) for f in range(3)]
     k_alts = [c32.add(row, row[-1]) for row in ([figures.cracking(0), figures.cracking(1)], [figures.final_form(0), figures.final_form(1)])]
@@ -306,11 +312,33 @@ def objects(types, s8, s16, s32, c16, c32):
         foe(10, "Twinflame Orb", 170, 40, 4600, 110),
         foe(11, "Twilight Wisp", 180, 48, 7300, 120, amplitude=1.3, frequency=8, trail=(T_WISP, 0.6, 400), piercing=True),
         foe(12, "Twilight Wisp", 180, 62, 5700, 120, amplitude=3.0, frequency=3, trail=(T_WISP, 0.6, 400), piercing=True),
+        foe(13, DJET, 150, 100, 2600, 110),
+        foe(14, NEHEH, 150, 100, 2600, 110),
+        foe(15, "Twinflame Orb", 160, 35, 4000, 110),
+        foe(16, DJET, 200, 85, 2400, 120, trail=(T_DJET, 0.5, 300), piercing=True),
+        foe(17, "Twinflame Orb", 180, 38, 5000, 110),
+        foe(18, NEHEH, 220, 70, 2600, 120, piercing=True),
+        foe(19, DJET, 220, 50, 3400, 120, piercing=True),
+        foe(20, "Unbound Flame", 200, 45, 2900, 120),
+        foe(21, "Unbound Flame", 240, 60, 3200, 130, trail=(T_BOTH, 0.8, 400), piercing=True),
     ])
     sub(out[-1], "Level", 20)
     veil = sub(out[-1], "AltTexture", id=3)
     texture(veil, "blackBetweenChars32x32", 0, "AnimatedTexture")
+    # his fifth look (alt texture 4): only the sun he rolls, while his forms fight (the Many Forms)
+    lone = sub(out[-1], "AltTexture", id=4)
+    suns = [figures.lone_sun(f) for f in range(3)]
+    texture(lone, CHARS32[0], c32.add(suns, suns[0]), "AnimatedTexture")
 
+    # his forms in the Many Forms: himself four times over, circling the dais; what hurts one hurts
+    # him (the server's Enemy.PartOf), so they're as hard to hurt as he is
+    character("Form of the Many-Formed", row32(k_frames, figures.kheperu(1, cast=True)), 105, hp=720000, defense=120,
+              flags=helper_flags + ("StunImmune", "ParalyzeImmune", "PetrifyImmune", "SlowedImmune", "DazedImmune"),
+              display="Kheperu, the Many-Formed", sound="mysterious")
+    # the sun he rolls in the Rebirth: rolling across the dais on its own, untouchable
+    suns = [figures.sun_orb(f) for f in range(3)]
+    e = character("Sun of Khepri", row32(suns, suns[0]), 150, enemy=False, flags=helper_flags)
+    sub(e, "ShadowSize", 0)
     # the copies that walk out of him in the show of force: harmless, untouchable scenery
     for name, tint in (("Copy of the Many-Formed", (70, 200, 240)), ("Copy of the Many-Formed (Lime)", (150, 225, 50))):
         frames = [figures.copy_of(f, tint) for f in range(3)]

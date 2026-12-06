@@ -13,9 +13,10 @@ namespace WorldServer.logic
     // trials: its own objective, three minutes (failed, everyone in the Duat is Unmade once more, a
     // fifth off every stat, and the third failure cancels the run). His first boss phase is the
     // Veil, fought in the shape he wore in the Black Between (the Mysterious One's), which falls
-    // away after it; his second the Two Lights; his third the Narrow Way. Below a fifth, the
-    // Unbound; at the end he doesn't die: he cracks, shows his last form for ten seconds and
-    // leaves, and the sealed Rift to Part III stays. Pets do a tenth of what they do elsewhere, all
+    // away after it; his second the Two Lights; his third the Narrow Way; his last, before the last
+    // keeper, the Many Forms. After the last keeper, the Rebirth, and Dawn from 15%; at the end he
+    // doesn't die: he cracks, shows his last form for ten seconds and leaves, and the sealed Rift
+    // to Part III stays. Pets do a tenth of what they do elsewhere, all
     // through the Duat.
     partial class BehaviorDb
     {
@@ -73,7 +74,7 @@ namespace WorldServer.logic
                     ),
 
                     // ---- his boss phases, one a round: each until he's down to the round's mark ----
-                    // the Veil: the Unbound's pattern, fought while he still wears the shape he wore
+                    // the Veil: his old finale's pattern, fought while he still wears the shape he wore
                     // in the Black Between; its hanging shards harmless until they move
                     new State("Veiled",
                         new Taunt(true, "You know this face. You followed it all the way here.") { Bubble = false },
@@ -140,31 +141,21 @@ namespace WorldServer.logic
                         new TwinSpiral(260, 6),
                         new Starfall(Starfall.Area.Scatter, 13, 1.6, 320, 900, color: DCyan, throwColor: DLime, twoTone: true, origins: new[] { Kh })
                     ),
-                    // the Many Forms, always the last round's: something of each
+                    // the Many Forms (ManyForms, DuatForms.cs), always the last round's: he splits
+                    // into four forms circling the dais, over a floor gone to void but for a ring
+                    // round its middle and four petals, everyone Silenced
                     new State("Forms",
                         new Taunt(true, "You have learned four of my shapes. Now meet them together.") { Bubble = false },
                         new HpToSwitch("Rest"),
-                        new TwinSpiral(220, 8),
-                        new Starfall(Starfall.Area.Players, DuatSight, 1.5, 300, 1600, color: DLime, origins: new[] { Kh }),
-                        new Shoot(0, 12, 30, projectileIndex: 5, fixedAngle: 0, rotateAngle: 13, coolDown: 1700),
-                        new Shoot(DuatSight, 1, projectileIndex: 7, coolDown: 2800)
+                        new ManyForms()
                     ),
 
-                    // ---- the finale: his flames become one ----
-                    new State("Unbound",
+                    // ---- the finale, after the last keeper: the Rebirth (Rebirth, DuatRebirth.cs):
+                    // a fifth of his health back, his power escaping him, the chase and the rolled
+                    // sun by turns, everyone Silenced; from 15%, Dawn ----
+                    new State("Rebirth",
                         new HpLessTransition(0.03, "Ending"),
-                        new State("Unbound Words",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                            new Flash(0xFFFFFFFF, 0.3, 8),
-                            new Taunt(true, "Then I stop holding back.") { Bubble = false },
-                            new TimedTransition(2500, "Unbound Fight")
-                        ),
-                        new State("Unbound Fight",
-                            new TwinSpiral(140, 9),
-                            new HangField(700, 3, 5000, 3, 1, 2, 11),
-                            new Shoot(0, 12, 30, projectileIndex: 6, fixedAngle: 0, rotateAngle: 11, coolDown: 1700),
-                            new Shoot(DuatSight, 1, projectileIndex: 7, coolDown: 2200)
-                        )
+                        new Rebirth()
                     ),
 
                     // ---- the end: he cracks, shows his last form, and leaves ----
@@ -208,6 +199,11 @@ namespace WorldServer.logic
                 )
             )
 
+            // his forms in the Many Forms: ManyForms moves them and fires for them, and what hurts
+            // one hurts him
+            .Init("Form of the Many-Formed",
+                new State(new State("Form"))
+            )
             // the copies of his show of force: they wander the dais, and walk back into him
             .Init("Copy of the Many-Formed",
                 new State(

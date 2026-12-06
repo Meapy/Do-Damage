@@ -255,6 +255,11 @@ namespace WorldServer.core.objects
             }
         }
 
+        // A part of another (Kheperu's forms in the Duat, behaviors/DuatForms.cs): what hurts it hurts
+        // that one instead, by this one's defence, and is shown where this one was hit; it keeps its
+        // own health.
+        public Enemy PartOf;
+
         public int Damage(Player from, ref TickTime time, int dmg, bool noDef, bool itsPoison = false, params ConditionEffect[] effs)
         {
             // the Empowered Forgotten King can always be hurt: his Elder fight's hiding and crystal
@@ -269,11 +274,17 @@ namespace WorldServer.core.objects
                 var dmgd = StatsManager.DamageWithDefense(this, dmg, noDef, def);
 
                 var effDmg = dmgd;
+                var whole = PartOf != null && PartOf.World == World && !PartOf.Dead ? PartOf : null;
+                var hurt = whole ?? this;
 
-                if (effDmg > Health)
-                    effDmg = Health;
+                if (effDmg > hurt.Health)
+                    effDmg = hurt.Health;
 
-                if (open || !HasConditionEffect(ConditionEffectIndex.Invulnerable))
+                if (whole != null && (HasConditionEffect(ConditionEffectIndex.Invulnerable) || whole.HasConditionEffect(ConditionEffectIndex.Invulnerable)))
+                    effDmg = 0;
+                if (whole != null)
+                    whole.Health -= effDmg;
+                else if (open || !HasConditionEffect(ConditionEffectIndex.Invulnerable))
                     Health -= effDmg;
 
                 ApplyConditionEffect(effs);
@@ -282,20 +293,20 @@ namespace WorldServer.core.objects
                     TargetId = Id,
                     Effects = 0,
                     DamageAmount = effDmg,
-                    Kill = Health <= 0,
+                    Kill = whole == null && Health <= 0,
                     BulletId = 0,
                     ObjectId = from.Id,
                     Pierce = noDef          // the client shows damage that ignored defense in purple
                 }, this);
 
-                DamageCounter?.HitBy(from, effDmg);
+                hurt.DamageCounter?.HitBy(from, effDmg);
                 from?.EnterCombat();
-                if (Health <= 0)
-                    from?.RelicKill(this);
-                logic.doomed.DoomedRuntime.OnHit(this, from, time);
+                if (hurt.Health <= 0)
+                    from?.RelicKill(hurt);
+                logic.doomed.DoomedRuntime.OnHit(hurt, from, time);
 
-                if (Health <= 0 && World != null)
-                    Death(ref time);
+                if (hurt.Health <= 0 && hurt.World != null)
+                    hurt.Death(ref time);
 
                 return effDmg;
             }

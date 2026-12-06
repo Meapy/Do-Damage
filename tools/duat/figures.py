@@ -1310,3 +1310,31 @@ def twilight_wisp():
             cv.px(x, y, CYAN[3] if y < 8 else LIME[3])
     _halo(cv, m, VIOLET[3], 60)
     return cv.img
+
+
+def lone_sun(frame=0):
+    """What's left of him while his forms fight (the Many Forms, alt texture 4): only the sun he
+    rolls, blazing alone in the void at the dais's middle, a mote of each of his lights going
+    round it."""
+    cv = Canvas()
+    f = frame % 3
+    _sun(cv, 16, 17, 5.5, f, blaze=True)
+    for k, ramp in ((0, CYAN), (1, LIME)):
+        a = f * 2 * math.pi / 3 + k * math.pi
+        x, y = 16 + math.cos(a) * 10, 17 + math.sin(a) * 6
+        cv.px(x, y, ramp[3])
+        cv.px(x + 1, y, ramp[2])
+        cv.px(x, y + 1, ramp[2])
+    return cv.img
+
+
+def sun_orb(frame=0):
+    """The sun he rolls (the Rebirth), out on its own: a great disc of gold lit from the upper left,
+    its rays turning as it rolls, a ring of his two lights round its rim."""
+    cv = Canvas()
+    f = frame % 3
+    _sun(cv, 16, 16, 9.5, f, blaze=True)
+    for k in range(12):
+        a = k * math.pi / 6 + f * math.pi / 18
+        cv.px(16 + math.cos(a) * 13.5, 16 + math.sin(a) * 13.5, (CYAN if k % 2 else LIME)[3])
+    return cv.img
