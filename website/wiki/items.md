@@ -172,6 +172,10 @@ Using a **Mystery ST Crate** gives one of these, with these chances:
 {{gen:crate}}
 
 - The **Mystery ST Chest** gives any set (ST) piece.
+- **Mystery ST Shards** join: drop one onto another and they become one of their sum (a x3 onto a
+  x3 makes a x6), up to x15; what's past 15 stays where the dropped one was. Double-click a x15
+  to turn it into a Mystery ST Chest. Other tokens that show a count in their name (Hearts, the
+  fragments, the coupons) join the same way.
 - A **Mystery Key** opens a random dungeon's portal where you use it, as that dungeon's key would.
   Bronze opens the easy ones, Silver the middling ones, Gold the hardest, and now and then (10%)
   Oryx's Castle instead:

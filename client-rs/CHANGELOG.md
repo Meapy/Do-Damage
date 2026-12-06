@@ -37,6 +37,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Items
 - **Tidier ability tooltips:** reaches and durations are rounded to two places (the Bard's Finale said 4.800000000000001 sqrs).
 - **Dreadstump's Drowned Cutlass weaker:** its Broadside cannonball, every 6th hit, now deals 1.5 times the hit rather than 3 times.
+- **Mystery ST Shards join up:** drop one shard onto another to join them (a x3 onto a x3 makes a x6), up to x15, which you double-click for a Mystery ST Chest; what's past 15 stays behind. Before, shards never joined, so none could ever become a chest. The other counted tokens (Hearts, the fragments, the coupons) join the same way.
 
 ### Fixes
 - Groups were disconnected together ("An error occurred while processing data from your client") when a shot hit something near the edge of the map.

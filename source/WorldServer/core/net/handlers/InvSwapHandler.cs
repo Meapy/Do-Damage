@@ -196,6 +196,10 @@ namespace WorldServer.core.net.handlers
                 return;
             }
 
+            // a counted token dropped onto another of its kind (Mystery ST Shards): they join
+            if (vaultFrom == null && vaultTo == null && JoinTokens(player, from, to, slotFrom, slotTo))
+                return;
+
             var conDataFromTrans = conFrom.Inventory.CreateDataTransaction();
             var conDataToTrans = conTo.Inventory.CreateDataTransaction();
             var dataFrom = conDataFromTrans[slotFrom];
@@ -279,6 +283,45 @@ namespace WorldServer.core.net.handlers
             player.Client.SendPacket(new InvResult() { Result = 1 });
         }
 
+
+        // Joins a counted token (Shared/resources/TokenStacks.cs: "Mystery ST Shard x3") dropped onto
+        // another of its kind into the item of their sum, up to the kind's biggest ("x15"); what's
+        // over stays in the slot it came from. False when they don't join, for a plain swap. Gift
+        // chests keep their items in Redis and the guild vault logs swaps, so neither joins.
+        private static bool JoinTokens(Player player, Entity from, Entity to, int slotFrom, int slotTo)
+        {
+            if (from is GiftChest || to is GiftChest || from is SpecialChest || to is SpecialChest)
+                return false;
+            if (from == to && slotFrom == slotTo)
+                return false;
+
+            var conFrom = (IContainer)from;
+            var conTo = (IContainer)to;
+            var dropped = conFrom.Inventory[slotFrom];
+            var onto = conTo.Inventory[slotTo];
+            if (!TokenStacks.Of(player.GameServer.Resources.GameData).Join(onto, dropped, out var joined, out var rest))
+                return false;
+
+            var fromTrans = conFrom.Inventory.CreateTransaction();
+            var toTrans = from == to ? fromTrans : conTo.Inventory.CreateTransaction();
+            fromTrans[slotFrom] = rest;
+            toTrans[slotTo] = joined;
+            var done = from == to ? Inventory.Execute(fromTrans) : Inventory.Execute(fromTrans, toTrans);
+            if (done)
+            {
+                // a token carries nothing of its own
+                if (slotFrom < conFrom.Inventory.Data.Length)
+                    conFrom.Inventory.Data[slotFrom] = null;
+                if (slotTo < conTo.Inventory.Data.Length)
+                    conTo.Inventory.Data[slotTo] = null;
+            }
+
+            // the client guessed a swap: put both slots right
+            from.ForceUpdate(slotFrom);
+            to.ForceUpdate(slotTo);
+            player.Client.SendPacket(new InvResult() { Result = done ? 0 : 1 });
+            return true;
+        }
 
         private bool ValidateStackable(ItemData itemA, ItemData itemB, int slotA, int slotB) =>
             itemA != null && itemB != null
