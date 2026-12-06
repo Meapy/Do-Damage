@@ -144,6 +144,7 @@ namespace WorldServer.logic.behaviors
         public readonly HashSet<int> CrawlDone = new();     // players whose opening crawl is over (/skipcrawl)
         public bool Gathering;                              // everyone still coming to the fight (DuatConductor's Gather)
         public bool FinaleNow;                              // `/duat phase rebirth`: the conductor starts his finale
+        public bool HoldFire;                               // the Two Lights' pools have just come: his patterns wait (TwoLights)
         // what the current keeper's trial has put in the world, and the squares it has changed:
         // all gone, and the floor back as it was, when the trial ends (DuatConductor.EndKeeper)
         public readonly List<Entity> Things = new();
@@ -392,7 +393,7 @@ namespace WorldServer.logic.behaviors
 
         // his health: each round's boss phase takes 16% (five rounds: down to 20%), and the Rebirth
         // the rest, down to 3% and his ending
-        private const double BossShare = 0.16;
+        public const double BossShare = 0.16;
         // a keeper's trial: from the first player reaching its platform, meet its objective (the
         // Hour Keeper's and the Mirror's: kill it) within this
         public const int TrialMs = 180000;
@@ -407,6 +408,13 @@ namespace WorldServer.logic.behaviors
         // hurt, and the trial's clock doesn't run, until everyone in the Duat is there. Anyone
         // still on the way after this long is brought there, and it begins.
         private const int GatherMs = 10000;
+        // Nobody walking a keeper's way (all of them waiting on the dais) mustn't stall the run:
+        // after this long its way and arena come up by themselves, and once the keeper has been
+        // there this long with nobody on its platform, the gathering begins anyway and brings
+        // them all, a few seconds after he says so (BringMs before GatherMs is up).
+        private const int BuildItselfMs = 10000;
+        private const int ComeMs = 10000;
+        private const int BringMs = 4000;
 
         private class Run
         {
@@ -517,7 +525,10 @@ namespace WorldServer.logic.behaviors
 
                 case Phase.KeeperGo:
                 {
-                    // its arena has come together: the keeper arrives in the middle
+                    // its arena has come together: the keeper arrives in the middle (and if nobody
+                    // walks the way, it comes together by itself)
+                    if (!run.Arriving && run.Ms > BuildItselfMs && duat.Map?.Shown(duat.Platform) == false)
+                        duat.Map.ShowNow();
                     if (run.Ms < 300 || duat.Map != null && !duat.Map.Shown(duat.Platform))
                         break;
                     var p = DuatLayout.Platform(duat.Platform);
@@ -654,6 +665,15 @@ namespace WorldServer.logic.behaviors
             {
                 run.Gathering = true;
                 DuatUtil.Switch(foe, "Gather");
+            }
+            // nobody has come (they wait on the dais, or lost the way): they're brought (not while
+            // all of them still watch the crawl: it would start with no one there)
+            else if (!run.Started && !run.Gathering && foe != null && run.Ms > ComeMs && DuatUtil.Living(world).Any(p => !run.Held.ContainsKey(p.Id)))
+            {
+                run.Gathering = true;
+                run.GatheredMs = GatherMs - BringMs;
+                DuatUtil.Switch(foe, "Gather");
+                DuatUtil.Say(world, k, DuatUtil.Kheperu, "You keep my keeper waiting. Then I will take you to it.");
             }
             if (!run.Started && run.Gathering && foe != null && Gather(world, time, run, foe, platform))
             {
@@ -1069,20 +1089,28 @@ namespace WorldServer.logic.behaviors
     // every so often two pools of light are inlaid in the dais, lime and cyan, opposite each other
     // across him, and he glows one of the two colours. The rest of the dais goes red-hot for its
     // last two seconds; then all of it but the pool of his colour explodes, and whoever isn't
-    // standing in that pool takes `damage`, through armour. The other pool is a lie.
+    // standing in that pool takes `damage`, through armour. The other pool is a lie. From the
+    // pools' coming until the dais goes red-hot he holds his fire (DuatRun.HoldFire: his spiral
+    // waits, and so does his aimed shard, projectile `aim` every `aimEvery`, fired from here), so
+    // everyone can walk to the right one.
     internal class TwoLights : Behavior
     {
         private const int CycleMs = 9500, WarnMs = 4500, DangerAt = 2500, GlowMs = 420, AfterMs = 700;
         // the pools: this big, this far out from the dais's middle
         private const float PoolR = 2.6f, PoolFrom = 7.5f;
         private const string LimeTile = "Duat Light Lime", CyanTile = "Duat Light Cyan", DangerTile = "Duat Dais Danger";
-        private readonly int _damage;
+        private readonly int _damage, _aim, _aimEvery;
 
-        public TwoLights(int damage = 800) => _damage = damage;
+        public TwoLights(int damage = 800, int aim = -1, int aimEvery = 3000)
+        {
+            _damage = damage;
+            _aim = aim;
+            _aimEvery = aimEvery;
+        }
 
         private class S
         {
-            public int Cool = 4500, Ms = -1, GlowCool, Rounds;
+            public int Cool = 4500, Ms = -1, GlowCool, Rounds, AimCool = 1500;
             public bool Lime, Hot;
             public float GoodX, GoodY, BadX, BadY;
             public readonly List<(int X, int Y, ushort Ground)> Painted = new();
@@ -1097,6 +1125,7 @@ namespace WorldServer.logic.behaviors
             {
                 Floor.Restore(host, s.Painted);
                 s.Pools.Clear();
+                DuatRun.Of(host.World).HoldFire = false;
             }
         }
 
@@ -1109,6 +1138,17 @@ namespace WorldServer.logic.behaviors
                 return;
             var dt = time.ElapsedMsDelta;
             var dais = DuatLayout.Platform(DuatLayout.Dais);
+            var hold = s.Ms >= 0 && s.Ms < DangerAt;
+            DuatRun.Of(host.World).HoldFire = hold;
+            // his aimed shard, at the nearest on the dais, but not while he holds his fire
+            if (_aim >= 0 && (s.AimCool -= dt) <= 0 && !hold)
+            {
+                s.AimCool = _aimEvery;
+                var target = DuatUtil.Living(host.World).Where(p => DuatLayout.OnPlatform(p, DuatLayout.Dais, 1))
+                    .OrderBy(p => (p.X - host.X) * (p.X - host.X) + (p.Y - host.Y) * (p.Y - host.Y)).FirstOrDefault();
+                if (target != null)
+                    Strike.Fire(host, _aim, Math.Atan2(target.Y - host.Y, target.X - host.X), 1, 0);
+            }
             if (s.Ms < 0)
             {
                 if ((s.Cool -= dt) > 0)
@@ -1560,7 +1600,8 @@ namespace WorldServer.logic.behaviors
             if (state is not S s || host.World == null)
                 return;
             s.Cool -= time.ElapsedMsDelta;
-            if (s.Cool > 0)
+            // the Two Lights' pools have just come: he holds his fire (TwoLights)
+            if (s.Cool > 0 || DuatRun.Of(host.World).HoldFire)
                 return;
             s.Cool = _coolDown;
             s.Volley++;
@@ -1576,14 +1617,15 @@ namespace WorldServer.logic.behaviors
                     var a = s.A + k * Math.PI / 4;
                     Strike.FireFrom(host, hx, hy, 4, a);
                     var (ex, ey) = ((float)(hx + Math.Cos(a) * 5), (float)(hy + Math.Sin(a) * 5));
+                    // (what's still on its way waits too while he holds his fire: TwoLights)
                     world.StartNewTimer(830, (w, t) =>
                     {
-                        if (host.World != w)
+                        if (host.World != w || DuatRun.Of(w).HoldFire)
                             return;
                         Strike.FireFrom(host, ex, ey, 3, a);
                         w.StartNewTimer(600, (w2, t2) =>
                         {
-                            if (host.World == w2)
+                            if (host.World == w2 && !DuatRun.Of(w2).HoldFire)
                                 Strike.FireFrom(host, ex, ey, 1, a);
                         });
                     });
@@ -1597,7 +1639,7 @@ namespace WorldServer.logic.behaviors
                         var (ex, ey) = ((float)(hx + Math.Cos(a) * 9), (float)(hy + Math.Sin(a) * 9));
                         world.StartNewTimer(950, (w, t) =>
                         {
-                            if (host.World == w)
+                            if (host.World == w && !DuatRun.Of(w).HoldFire)
                                 Strike.FireFrom(host, ex, ey, 5, a + Math.PI);
                         });
                     }

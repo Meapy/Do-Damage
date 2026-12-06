@@ -28,11 +28,15 @@ namespace WorldServer.logic.behaviors
     //   to the middle and falls in on itself: rings of shots in from the dais's edge, then a burst
     //   out.
     // All through, as the Mysterious One fought his last in the Black Between: fans of flame aimed at
-    // someone, a slow ring of orbs turning, and stars falling under people (marked, then bursting).
+    // someone, a slow ring of orbs turning, and stars falling under people (marked, then bursting);
+    // and his two flames (FlamePair) circling the dais's rim, opposite ways, Djet's sending slow
+    // fans of shards in across it and Neheh's throwing flames at the nearest, both bursting where
+    // they cross.
     // Down to 15%, Dawn: he goes back to the middle; for three seconds all of the dais but a circle
     // of light round him flashes, the circle's edge marked, and nothing new is fired, so everyone
-    // can come in; then the dark takes the rest (it burns), the Silence lifts, and his cracks run
-    // out at their fastest, cyan and lime by turns, down to the end (HpLessTransition beside it).
+    // can come in, his flames closing in to circle just outside the light; then the dark takes the
+    // rest (it burns), the Silence lifts, and his cracks run out at their fastest, cyan and lime by
+    // turns, his flames firing in from the dark, down to the end (HpLessTransition beside it).
     // When it's over, every square he changed is put back. Past four minutes of it he loses
     // patience: everything comes a quarter sooner.
     internal class Rebirth : Behavior
@@ -53,7 +57,7 @@ namespace WorldServer.logic.behaviors
         private const int DawnWarnMs = 3000;
         // all through (the Black Between's last fight): a fan aimed at someone, a slow ring
         // turning, stars falling under people
-        private const int FanEvery = 1200, DawnFanEvery = 900, FanShots = 5, EclipseEvery = 2400, EclipseShots = 8;
+        private const int FanEvery = 1000, DawnFanEvery = 900, FanShots = 5, EclipseEvery = 2400, EclipseShots = 10;
         private const int FallEvery = 2000, DawnFallEvery = 1600, FallWarnMs = 1400, FallDamage = 300;
         private const float FallR = 1.5f;
         // the chase: the mark, gathering to jump (the landing fixed LockMs before), the leap, the
@@ -73,6 +77,13 @@ namespace WorldServer.logic.behaviors
         private const int FanShot = 5, EclipseShot = 10;
         private const float FirstLegTiles = 4.98f;
         private const int FirstLegMs = 830, WaitingMs = 700;
+        // his flames: round the rim RimIn inside its edge, at Dawn DawnOut outside the light,
+        // turning so many radians a second; Djet's fans of slow shards in across the dais every
+        // DjetEvery, Neheh's at the nearest every NehehEvery; where they cross, rings of CrossShots
+        private const float RimIn = 2.5f, DawnOut = 1.8f;
+        private const double RimTurn = 0.33, DawnTurn = 0.55, DjetInc = 14 * Math.PI / 180, NehehInc = 10 * Math.PI / 180;
+        private const int DjetEvery = 2400, DawnDjetEvery = 2000, DjetShots = 5, DawnDjetShots = 3, NehehEvery = 1500, DawnNehehEvery = 1700,
+            NehehShots = 3, CrossShots = 10;
 
         private class Crack { public int X, Y, At, Shown = -1; public bool Lime; public readonly HashSet<int> Hit = new(); }
 
@@ -98,6 +109,9 @@ namespace WorldServer.logic.behaviors
             public double Curve, FlareA;
             public int Bounced, FlareCool = 1000, EmberCool = 1500, ImplodeMs = -1;
             public readonly Dictionary<(int X, int Y), int> Burnt = new();
+            // his flames
+            public FlamePair Pair;
+            public int DjetCool = 2000, NehehCool = 2600;
         }
 
         protected override void OnStateEntry(Entity host, TickTime time, ref object state)
@@ -112,12 +126,16 @@ namespace WorldServer.logic.behaviors
             DuatUtil.Flash(k, 0xFFFFFFFF);
             DuatUtil.Blast(k.World, k, 10, DuatUtil.Gold);
             DuatUtil.Say(k.World, k, DuatUtil.Kheperu, "Did you think the sun stays down? Every night it is swallowed. Every dawn it rises.");
+            s.Pair = FlamePair.Loose(k);
         }
 
         protected override void OnStateExit(Entity host, TickTime time, ref object state)
         {
             if (state is S s && host.World != null)
+            {
                 Clear(host, s);
+                s.Pair?.Gone(host);
+            }
             state = null;
         }
 
@@ -160,6 +178,7 @@ namespace WorldServer.logic.behaviors
             }
             Cracks(host, s);
             Volleys(host, s, dt);
+            Flames(host, s, dt);
 
             switch (s.Part)
             {
@@ -751,6 +770,39 @@ namespace WorldServer.logic.behaviors
             DuatUtil.Say(world, host, DuatUtil.Kheperu, "Dawn. All the light I have left, and you stand in it. Take what you can.");
         }
 
+        // ---- all through: his flames, round the rim (at Dawn, round the light) ----
+
+        private static void Flames(Entity host, S s, int dt)
+        {
+            var pair = s.Pair;
+            if (pair == null || !pair.Out)
+                return;
+            var world = host.World;
+            var dawn = s.Part == Part.Dawn;
+            var dais = DuatLayout.Platform(DuatLayout.Dais);
+            var crossed = pair.Circle(DuatLayout.CentreX, DuatLayout.CentreY, dawn ? LightR + DawnOut : dais.R - RimIn, dawn ? DawnTurn : RimTurn, dt);
+            // not while he speaks, nor while Dawn's dark comes
+            if (s.Part == Part.Words || dawn && s.DawnWarn >= 0)
+                return;
+            if (pair.Djet is { } d && d.World == world && (s.DjetCool -= dt) <= 0)
+            {
+                s.DjetCool = Cool(s, dawn ? DawnDjetEvery : DjetEvery);
+                Strike.FireFrom(d, d.X, d.Y, FlamePair.Shard, Math.Atan2(DuatLayout.CentreY - d.Y, DuatLayout.CentreX - d.X),
+                    dawn ? DawnDjetShots : DjetShots, DjetInc);
+            }
+            if (pair.Neheh is { } n && n.World == world && (s.NehehCool -= dt) <= 0)
+            {
+                var on = DuatUtil.Living(world).Where(p => DuatLayout.OnPlatform(p, DuatLayout.Dais, 1)).ToList();
+                if (FlamePair.Nearest(n, on) is { } t)
+                {
+                    s.NehehCool = Cool(s, dawn ? DawnNehehEvery : NehehEvery);
+                    Strike.FireFrom(n, n.X, n.Y, FlamePair.Spark, Math.Atan2(t.Y - n.Y, t.X - n.X), NehehShots, NehehInc);
+                }
+            }
+            if (crossed && !dawn)
+                pair.Burst(world, CrossShots);
+        }
+
         // ---- all through: the Black Between's last fight ----
 
         // a fan of flames at someone on the dais, a slow ring of orbs turning out of him, and stars
@@ -766,8 +818,8 @@ namespace WorldServer.logic.behaviors
             {
                 s.FanCool = Cool(s, dawn ? DawnFanEvery : FanEvery);
                 var p = on[s.Fans++ % on.Count];
-                var inc = 12 * Math.PI / 180;
-                Strike.Fire(host, FanShot, Math.Atan2(p.Y - host.Y, p.X - host.X) - inc * (FanShots - 1) / 2, FanShots, inc);
+                // centred on them (Fire spreads the fan either side of the angle)
+                Strike.Fire(host, FanShot, Math.Atan2(p.Y - host.Y, p.X - host.X), FanShots, 12 * Math.PI / 180);
             }
             if ((s.EclipseCool -= dt) <= 0)
             {

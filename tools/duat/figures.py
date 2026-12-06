@@ -967,11 +967,11 @@ def reflection(frame=0):
     return spectral(kheperu(frame), (200, 214, 232))
 
 
-def rift3(frame=0):
+def rift3(frame=0, sealed=True):
     """The Rift to Part III, sealed, left where he leaves: a gateway of the old temples, two gold
     pylon towers and a lintel with a winged sun; in it the night torn open, an eye beyond looking
     through, and across it the seal the old tombs were shut with: a cord, here of his light, cyan
-    and lime, bound to a gold cartouche."""
+    and lime, bound to a gold cartouche. Unsealed, the way into the Duat."""
     cv = Canvas()
     f = frame % 4
     for (x, y) in ell_mask(16, 30.4, 11, 1.2):
@@ -1014,6 +1014,8 @@ def rift3(frame=0):
     for side in (-1, 1):
         for k in range(5):
             cv.px(16 + side * (2.5 + k), 3.4 + (k * .15), TURQ[3] if k % 2 else LAPIS[3])
+    if not sealed:
+        return cv.img
     # the seal: a cord of light from tower to tower, sagging, pulsing, bound to the cartouche
     for x in range(9, 24):
         sag = 21 + 1.6 * (1 - ((x - 16) / 7.5) ** 2)

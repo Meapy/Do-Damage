@@ -27,6 +27,10 @@ namespace WorldServer.logic
         private const uint DLime = 0xFF97DE26;
         private const uint DGold = 0xFFF2C14E;
         private const string Kh = "Kheperu, the Many-Formed";
+        // his and his keepers' health: one player faces 60% of it, each one after adds 45% (so
+        // 1.05 for two, 1.5 for three, 1.95 for four, 3.75 for eight): shorter alone or in pairs,
+        // a little longer in a crowd, than the usual all of it and 35% more each
+        private const double DuatSolo = 0.6, DuatPerPlayer = 0.45;
 
         private _ Duat = () => Behav()
             .Init("Duat Heart",
@@ -36,7 +40,7 @@ namespace WorldServer.logic
             // ---- Kheperu, the Many-Formed ----
             .Init(Kh,
                 new State(
-                    new BossStats(720000, 120, 1.0, 0.35),
+                    new BossStats(720000, 120, 1.0, DuatPerPlayer, solo: DuatSolo),
                     // he comes as he was in the Black Between: the Mysterious One (alt texture 3)
                     new State("Dormant",
                         new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
@@ -95,12 +99,12 @@ namespace WorldServer.logic
                         new TimedTransition(3500, "Rest")
                     ),
                     // the Two Lights: his spiral and aimed shards, and now and then the two pools
-                    // (TwoLights): stand in the one of the colour he glows, or burn
+                    // (TwoLights): stand in the one of the colour he glows, or burn; he holds his
+                    // fire from the pools' coming until the dais goes red-hot
                     new State("Lights",
                         new HpToSwitch("Rest"),
-                        new TwoLights(800),
-                        new TwinSpiral(200, 7),
-                        new Shoot(DuatSight, 1, projectileIndex: 7, coolDown: 3000)
+                        new TwoLights(800, aim: 7, aimEvery: 3000),
+                        new TwinSpiral(200, 7)
                     ),
                     // the Narrow Way (NarrowWay): rings while they get ready; then the dais burns
                     // down to a way down its middle, he goes to its north end and fires its walls
@@ -117,13 +121,11 @@ namespace WorldServer.logic
                         new TwinSpiral(180, 7),
                         new Shoot(DuatSight, 1, projectileIndex: 7, coolDown: 3000)
                     ),
-                    // the Two Flames
+                    // the Two Flames (TwoFlames, DuatFlames.cs): his flames circling him, opposite ways
                     new State("Flames",
                         new Taunt(true, "My flames have minds of their own. Mind them both.") { Bubble = false },
                         new HpToSwitch("Rest"),
-                        new Spawn("Flame of Djet", 1, 1),
-                        new Spawn("Flame of Neheh", 1, 1),
-                        new RemoveEntitiesOnExit(40, "Flame of Djet", "Flame of Neheh"),
+                        new TwoFlames(),
                         new Shoot(DuatSight, 3, 14, projectileIndex: 2, coolDown: 1400)
                     ),
                     // Djet, the Stillness
@@ -225,20 +227,16 @@ namespace WorldServer.logic
                     new Shoot(DuatSight, 3, 14, projectileIndex: 0, coolDown: 1600)
                 )
             )
-            // his two flames, let loose (the Two Flames): round him, opposite ways
+            // his two flames, let loose (the Two Flames, the Rebirth): he moves them and fires for
+            // them (FlamePair, DuatFlames.cs)
             .Init("Flame of Djet",
                 new State(
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Orbit(0.6, 6, 20, Kh, orbitClockwise: true),
-                    new HangField(900, 2, 4500, 1, 0, 1, 5),
-                    new Shoot(DuatSight, 1, projectileIndex: 0, coolDown: 1200)
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable)
                 )
             )
             .Init("Flame of Neheh",
                 new State(
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Orbit(0.6, 6, 20, Kh, orbitClockwise: false),
-                    new Shoot(0, 3, 120, projectileIndex: 0, fixedAngle: 0, rotateAngle: 17, coolDown: 280)
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable)
                 )
             )
 
@@ -246,29 +244,29 @@ namespace WorldServer.logic
             // the Warden of the Seal (the Broken Wall): its slams, aimed at the nearest and the
             // furthest, must strike its circling wardstones four times before three of them miss
             .Init("The Warden of the Seal", Keeper(
-                new BossStats(160000, 70, 1.0, 0.35),
+                new BossStats(160000, 70, 1.0, DuatPerPlayer, solo: DuatSolo),
                 "THE SEAL... HOLDS... NO LONGER.",
                 new IStateChildren[] { new Shoot(0, 6, 60, projectileIndex: 2, fixedAngle: 0, rotateAngle: 11, coolDown: 900) },
                 new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
                 new WardenTrial()
             ))
             // the Weigher of Stars (the Hall of Weighing): the feather, then the heart, carried to it
-            // along paths across the Lake of Fire
+            // along paths across the Lake of Fire, each followed by a Judgement, when it can be
+            // struck (WeighingTrial keeps it out of reach otherwise)
             .Init("The Weigher of Stars", Keeper(
-                new BossStats(170000, 70, 1.0, 0.35),
+                new BossStats(170000, 70, 1.0, DuatPerPlayer, solo: DuatSolo),
                 "Unweighed. Then you are found wanting.",
                 new IStateChildren[]
                 {
                     new Shoot(0, 8, 45, projectileIndex: 0, fixedAngle: 0, rotateAngle: 13, coolDown: 1000),
                     new Shoot(14, 1, projectileIndex: 2, coolDown: 1600),
                 },
-                new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
                 new WeighingTrial()
             ))
             // the Mirror of the Ka (the Nebula Shoals): broken before the clock runs out, while what
             // hits your reflection across its line hits you
             .Init("The Mirror of the Ka", Keeper(
-                new BossStats(150000, 70, 1.0, 0.35),
+                new BossStats(150000, 70, 1.0, DuatPerPlayer, solo: DuatSolo),
                 "You never knew yourself at all.",
                 new IStateChildren[] { new Shoot(0, 10, 36, projectileIndex: 0, fixedAngle: 0, rotateAngle: 9, coolDown: 1000) },
                 new MirrorTrial()
@@ -276,7 +274,7 @@ namespace WorldServer.logic
             // the Hour Keeper (the Orrery): killed before its hours run out; its loops of shots turn
             // round it like a flower's petals, and each hour plays the last one backwards
             .Init("The Hour Keeper", Keeper(
-                new BossStats(110000, 50, 1.0, 0.35),
+                new BossStats(110000, 50, 1.0, DuatPerPlayer, solo: DuatSolo),
                 "Your hours are spent.",
                 new IStateChildren[]
                 {
@@ -287,7 +285,7 @@ namespace WorldServer.logic
             ))
             // the Starwright (the Forge of Stars): its marks held until they're forged into burning ash
             .Init("The Starwright", Keeper(
-                new BossStats(170000, 80, 1.0, 0.35),
+                new BossStats(170000, 80, 1.0, DuatPerPlayer, solo: DuatSolo),
                 "Not one of you could hold a mark. Useless.",
                 new IStateChildren[]
                 {

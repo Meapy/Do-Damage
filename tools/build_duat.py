@@ -287,8 +287,8 @@ def objects(types, s8, s16, s32, c16, c32):
     # (refreshed while it hangs; harmless, an arrow showing the way it will go); 4 a shard's first
     # leg, five tiles before it stops; 5 a lime flame, fast (spirals, and their way back); 6 the
     # Unbound flame (the Veil and the finale); 7 a great aimed shard; the Narrow Way (NarrowWay,
-    # Duat.cs): 8 a bead of its walls, falling in rows, 9 a wisp of twilight weaving down it (11
-    # and 12 weave tighter and slower, wider and faster), 10 the slow orbs of his rings while
+    # Duat.cs): 8 a bead of its walls, falling in rows, 9 a wisp of twilight weaving down it, slowing
+    # whoever it hits (11 and 12 weave tighter and slower, wider and faster), 10 the slow orbs of his rings while
     # it's laid; the Many Forms (ManyForms, DuatForms.cs): 13 and 14 the streams between his forms,
     # cyan and lime, 15 the slow orbs they fire in at the void (none of the Many Forms' shots
     # pierce armour: everyone is Silenced); the Rebirth (Rebirth, DuatRebirth.cs): 16 a flare going
@@ -308,10 +308,10 @@ def objects(types, s8, s16, s32, c16, c32):
         foe(6, "Unbound Flame", 240, 50, 4200, 130, effects=[("Slowed", 1), ("Sick", 1)], trail=(T_BOTH, 0.8, 500), piercing=True),
         foe(7, DJET, 260, 75, 2600, 150, effects=[("Slowed", 2)], trail=(T_DJET, 0.8, 500), piercing=True),
         foe(8, "Lapis Bead", 120, 45, 7600, 120),
-        foe(9, "Twilight Wisp", 180, 55, 6400, 120, amplitude=2.2, frequency=4, trail=(T_WISP, 0.6, 400), piercing=True),
+        foe(9, "Twilight Wisp", 180, 55, 6400, 120, amplitude=2.2, frequency=4, effects=[("Slowed", 1.2)], trail=(T_WISP, 0.6, 400), piercing=True),
         foe(10, "Twinflame Orb", 170, 40, 4600, 110),
-        foe(11, "Twilight Wisp", 180, 48, 7300, 120, amplitude=1.3, frequency=8, trail=(T_WISP, 0.6, 400), piercing=True),
-        foe(12, "Twilight Wisp", 180, 62, 5700, 120, amplitude=3.0, frequency=3, trail=(T_WISP, 0.6, 400), piercing=True),
+        foe(11, "Twilight Wisp", 180, 48, 7300, 120, amplitude=1.3, frequency=8, effects=[("Slowed", 1.2)], trail=(T_WISP, 0.6, 400), piercing=True),
+        foe(12, "Twilight Wisp", 180, 62, 5700, 120, amplitude=3.0, frequency=3, effects=[("Slowed", 1.2)], trail=(T_WISP, 0.6, 400), piercing=True),
         foe(13, DJET, 150, 100, 2600, 110),
         foe(14, NEHEH, 150, 100, 2600, 110),
         foe(15, "Twinflame Orb", 160, 35, 4000, 110),
@@ -470,6 +470,22 @@ def objects(types, s8, s16, s32, c16, c32):
     sub(e, "Class", "Portal")
     sub(e, "LockedPortal")
     cells = [s32.add(figures.rift3(f)) for f in range(4)]
+    texture(e, SHEET32[0], cells[0])
+    anim = sub(e, "Animation", prob="1.0")
+    for c in cells + cells[2:0:-1]:
+        texture(sub(anim, "Frame", time="0.18"), SHEET32[0], c)
+    sub(e, "Size", 160)
+    sub(e, "ShadowSize", 0)
+    out.append(e)
+
+    # the way in, for admins to put down anywhere (`/spawn the duat portal`): the same gateway,
+    # open, no seal across it
+    e = ET.Element("Object", {"type": types.get("The Duat Portal", OBJECT_TYPES), "id": "The Duat Portal"})
+    sub(e, "DisplayId", "The Duat")
+    sub(e, "Class", "Portal")
+    sub(e, "IntergamePortal")
+    sub(e, "DungeonName", "The Duat")
+    cells = [s32.add(figures.rift3(f, sealed=False)) for f in range(4)]
     texture(e, SHEET32[0], cells[0])
     anim = sub(e, "Animation", prob="1.0")
     for c in cells + cells[2:0:-1]:

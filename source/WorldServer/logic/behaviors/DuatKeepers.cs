@@ -230,8 +230,10 @@ namespace WorldServer.logic.behaviors
     // and every square of its floor that is to burn flashes, glowing, then turns to fire: all but
     // the shore inside its rim, the middle and the paths. The feather of Ma'at appears on the
     // shore at a path's head; whoever walks onto it carries it (slowed, healing, and the Weigher's
-    // sickness can't take them) along a path to the Weigher. Then new paths are laid (the old ones
-    // flash, and burn), and a heart appears; the same. Both weighed, it falls. Meanwhile, two
+    // sickness can't take them) along a path to the Weigher. Out of reach until then, it opens to
+    // their blows once the feather is weighed (the Judgement: until it's down to the first of
+    // JudgedTo); then new paths are laid (the old ones flash, and burn), and a heart appears; the
+    // same, and a second Judgement, down to the second. Then it falls. Meanwhile, two
     // patterns in turn, nine seconds each, made to be dodged along a narrow path, by waiting or
     // pressing on, rather than by stepping aside:
     // - the Rings of the Weighing: slow rings out from the Weigher, three gaps in each, turning
@@ -253,6 +255,10 @@ namespace WorldServer.logic.behaviors
         // crossfire's, 5 a fang
         private const int AimShot = 2, RingShot = 3, CrossShot = 4, Fang = 5;
         private static readonly string[] Items = { "Feather of Ma'at", "Heart of the Weighed" };
+        // the Judgements: after the feather, and after the heart, it can be struck until it's down
+        // to these (fractions of its health), glowing gold every JudgeGlowMs meanwhile
+        private static readonly double[] JudgedTo = { 0.65, 0.3 };
+        private const int JudgeGlowMs = 1200;
 
         private class S
         {
@@ -261,6 +267,8 @@ namespace WorldServer.logic.behaviors
             public int Ms, RingCool = 800, CrossCool, AimCool = 600, FallCool = 2500, BiteCool = 5000, CarryCool;
             public Entity Item;
             public int Weighed, Carrier = -1, NextItem = -1;
+            // 0, or which Judgement it's in (1 after the feather, 2 after the heart)
+            public int Judging, JudgeGlow;
             public int Warn, FlashCool;
             public bool Lit;
             public HashSet<(int X, int Y)> Laid = new();
@@ -281,8 +289,37 @@ namespace WorldServer.logic.behaviors
                 Make(host, "Star of the Weighing", x, y);
             }
             state = s;
+            host.ApplyConditionEffect(ConditionEffectIndex.Invulnerable, -1);
             LayPaths(host, s);
             DuatUtil.Say(host.World, host, "The Weigher of Stars", "The scales hang over the Lake of Fire. Walk my paths, and bring me the feather of Ma'at. Then a heart.");
+        }
+
+        // a Judgement begins: it can be struck
+        private static void Judge(Entity host, S s)
+        {
+            s.Judging = s.Weighed;
+            s.JudgeGlow = 0;
+            host.RemoveCondition(ConditionEffectIndex.Invulnerable);
+            DuatUtil.Blast(host.World, host, 6, DuatUtil.Gold);
+            DuatUtil.Say(host.World, host, "The Weigher of Stars", s.Weighed == 1
+                ? "The feather is weighed. Now I weigh you. Strike me, and let the scales feel it."
+                : "The heart is weighed. One weighing left: the hands that carried it. Strike.");
+        }
+
+        // and ends: out of reach again; the heart comes, or the scales are level
+        private static void Judged(Entity host, S s)
+        {
+            s.Judging = 0;
+            host.ApplyConditionEffect(ConditionEffectIndex.Invulnerable, -1);
+            DuatUtil.Flash(host, 0xFFFFFFFF);
+            if (s.Weighed >= Items.Length)
+            {
+                DuatUtil.Say(host.World, host, "The Weigher of Stars", "Feather and heart and hands... the scales are level. Pass, then.");
+                Passed(host);
+                return;
+            }
+            DuatUtil.Say(host.World, host, "The Weigher of Stars", "Enough. Now a heart. The lake shifts: find the new paths.");
+            LayPaths(host, s);
         }
 
         // New paths are laid, winding in from the shore to the middle, and the squares that are
@@ -376,6 +413,22 @@ namespace WorldServer.logic.behaviors
             var players = On(host);
             var carrier = players.FirstOrDefault(pl => pl.Id == s.Carrier);
 
+            // a Judgement: struck down to its mark, it ends
+            if (s.Judging > 0 && host is Enemy weigher)
+            {
+                if (weigher.Health <= weigher.MaxHealth * JudgedTo[s.Judging - 1])
+                {
+                    Judged(host, s);
+                    if (s.Weighed >= Items.Length)
+                        return;
+                }
+                else if ((s.JudgeGlow -= dt) <= 0)
+                {
+                    s.JudgeGlow = JudgeGlowMs;
+                    DuatUtil.Flash(host, DuatUtil.Gold);
+                }
+            }
+
             if (s.Warn > 0)
             {
                 if ((s.Warn -= dt) <= 0)
@@ -445,14 +498,7 @@ namespace WorldServer.logic.behaviors
                         s.Weighed++;
                         DuatUtil.Flash(host, DuatUtil.Gold);
                         DuatUtil.Blast(world, host, 3, DuatUtil.Gold);
-                        if (s.Weighed >= Items.Length)
-                        {
-                            DuatUtil.Say(world, host, "The Weigher of Stars", "Feather and heart... the scales are level. Pass, then.");
-                            Passed(host);
-                            return;
-                        }
-                        DuatUtil.Say(world, host, "The Weigher of Stars", "The feather is weighed. Now a heart. The lake shifts: find the new paths.");
-                        LayPaths(host, s);
+                        Judge(host, s);
                     }
                 }
             }
@@ -802,7 +848,8 @@ namespace WorldServer.logic.behaviors
     }
 
     // The Hour Keeper (the Orrery): kill it before its hours run out. Its hours come in turn, two
-    // kinds, each played forwards and then backwards:
+    // kinds, each played forwards and then backwards, an hour striking each time it's brought
+    // down another fifth of its health (Marks), and below the last its last hour:
     // - the Hour of the Flower: four loops of shots pouring out of it, each shot turning a whole
     //   circle in its life and coming back into it (TurnRate, tools/build_duat.py), the four
     //   streams turning round it clockwise as they pour: a flower of four petals ten tiles across
@@ -816,18 +863,23 @@ namespace WorldServer.logic.behaviors
     //   needles part.
     // Through both, four arms of shots run straight out from it to the arena's corners, the cross
     // turning slowly, with gaps to slip through, and now and then a volley at someone; in the
-    // first two hours a pendulum too, a fan swinging to and fro across the players. Its shots stop
-    // a lifetime before the hour strikes, so it's empty when it does: from the last shot until
-    // the hour strikes it can't be hurt. Then it is still for a second and time runs back: the
-    // next hour plays the last one backwards (the loops round the other way), while rings close
-    // in on it from the arena's rim, as the Gravity Well's do; then a new hour of the other kind
-    // forwards. All the while the floor warns: spots flash orange, then red, and go black, and
-    // whoever stands on one then is paralysed for a second.
+    // first two hours a pendulum too, a fan swinging to and fro across the players. Brought down
+    // to the next mark, it stops firing and can't be hurt until its last shot is gone, so it's
+    // empty when the hour strikes. Then it is still for a second and time runs back: the next
+    // hour plays the last one backwards (the loops round the other way, from the start again if
+    // it runs out), while rings close in on it from the arena's rim, as the Gravity Well's do;
+    // then a new hour of the other kind forwards. Its last hour, from a fifth of its health until
+    // it falls: the big flower and the minute hand at once, and the rings closing in. All the
+    // while the floor warns: spots flash orange, then red, and go black, and whoever stands on one
+    // then is paralysed for a second (in its last hour, more of them, more often).
     internal class HourTrial : KeeperTrial
     {
         // a volley of the loops every tick (0.7 tiles apart, too close to slip between), of the
         // small loops every other, of the arms every 0.35 s (two tiles apart)
-        private const int HourMs = 14000, StrikeMs = 1000, LoopMs = 100, InnerMs = 200, ArmMs = 350, AimMs = 1500;
+        private const int StrikeMs = 1000, LoopMs = 100, InnerMs = 200, ArmMs = 350, AimMs = 1500;
+        // the hours strike as it's brought down to these (fractions of its health); below the
+        // last comes its last hour, until it falls
+        private static readonly double[] Marks = { 0.8, 0.6, 0.4, 0.2 };
         // the hands' streams, the ticks
         private const int MinuteMs = 120, HourHandMs = 170, TickMs = 1000;
         // the pendulum (its first hours, both kinds): a fan of three every PendulumMs, swinging
@@ -837,6 +889,9 @@ namespace WorldServer.logic.behaviors
         // the rings closing in as an hour runs back: RingShots from the rim, every RingMs, each
         // ring turned half a step from the last
         private const int RingMs = 1100, RingShots = 24;
+        // its last hour: the minute hand's needles further apart, rings closing in less often, and
+        // the floor warning in more places, more often
+        private const int LastMinuteMs = 170, LastRingMs = 1700, LastSpotsMs = 3000, LastSpotCount = 7;
         // the floor's warnings: every SpotsMs a few spots (a cross of five squares) flash orange,
         // then red and orange in turn, and go black at BlackAt (whoever is on one then is
         // paralysed for ParalyzeMs); black until ClearAt, then the floor comes back
@@ -852,7 +907,8 @@ namespace WorldServer.logic.behaviors
         // pendulum's; a closing ring's (from the rim to it)
         private const int Loop = 0, LoopBack = 1, Aimed = 2, Inner = 3, InnerBack = 4, Arm = 5, Minute = 6, HourHand = 7, Ticking = 8,
             Pendulum = 9, Closing = 10;
-        private static readonly int[] FlowerShots = { Loop, Inner, Arm, Aimed, Pendulum }, HandShots = { Minute, HourHand, Ticking, Arm, Aimed, Pendulum };
+        private static readonly int[] FlowerShots = { Loop, Inner, Arm, Aimed, Pendulum }, HandShots = { Minute, HourHand, Ticking, Arm, Aimed, Pendulum },
+            BackShots = { Loop, LoopBack, Inner, InnerBack, Closing, Arm, Aimed };
 
         private struct Shot { public int At, Index, Count; public float X, Y; public double A, Inc; }
 
@@ -860,8 +916,10 @@ namespace WorldServer.logic.behaviors
 
         private class S
         {
-            public bool Back, Striking, Hands;
-            public int Ms, Hours, Next;
+            public bool Back, Striking, Hands, Winding, Last;
+            // Ms: into the hour (or its winding down, or its strike); HourLen: how long the last
+            // hour forwards ran; ReplayMs: how far into playing it back
+            public int Ms, Hours, Next, HourLen, ReplayMs, WindFor;
             public double Flower, Small, Cross, MinuteA, HourA, TickA, Axis, RingA;
             public int LoopCool, InnerCool, ArmCool = 600, AimCool = 900, MinuteCool, HourHandCool, TickCool, PendulumCool, SwingT, RingCool, SpotCool = 2000;
             public List<Shot> Record = new();
@@ -874,7 +932,7 @@ namespace WorldServer.logic.behaviors
         {
             var f = Random.NextDouble() * Math.PI * 2;
             state = new S { Flower = f, Small = f + Math.PI / 4, Cross = f + Math.PI / 4, MinuteA = f, HourA = f + Math.PI * 0.6, Axis = f };
-            DuatUtil.Say(host.World, host, "The Hour Keeper", "Turn with my hours, or be cut by them. And every hour I strike, time runs back.");
+            DuatUtil.Say(host.World, host, "The Hour Keeper", "Turn with my hours, or be cut by them. Every hour you take from me strikes, and time runs back.");
         }
 
         private static float Life(Entity host, int index) =>
@@ -893,45 +951,85 @@ namespace WorldServer.logic.behaviors
                     return;
                 s.Striking = false;
                 s.Ms = 0;
+                s.Next = 0;
+                s.ReplayMs = 0;
+                if (s.Hours >= Marks.Length)
+                {
+                    // its last hour, until it falls
+                    s.Last = true;
+                    s.Back = false;
+                    Reset(host, s);
+                    s.RingCool = LastRingMs / 2;
+                    DuatUtil.Flash(host, 0xFFE0303A);
+                    DuatUtil.Say(host.World, host, "The Hour Keeper", "My last hour. Every hand of it at once.");
+                    return;
+                }
                 s.Back = !s.Back;
                 if (s.Back)
                 {
-                    s.Replay = Backwards(host, s.Record);
+                    s.Replay = Backwards(host, s.Record, s.HourLen);
                     s.RingCool = 0;
                 }
                 else
                 {
                     // a new hour, of the other kind
                     s.Hands = !s.Hands;
-                    s.Record.Clear();
-                    s.LoopCool = s.InnerCool = s.MinuteCool = s.HourHandCool = s.TickCool = s.PendulumCool = s.SwingT = 0;
-                    s.ArmCool = 600;
-                    s.AimCool = 900;
-                    s.Axis = Towards(host, s.Axis);
-                    if (s.Hours <= 4)
-                        DuatUtil.Say(host.World, host, "The Hour Keeper", s.Hands ? "The hour of the hands." : "The hour of the flower.");
+                    Reset(host, s);
+                    DuatUtil.Say(host.World, host, "The Hour Keeper", s.Hands ? "The hour of the hands." : "The hour of the flower.");
                 }
-                s.Next = 0;
                 return;
             }
 
-            if (!s.Back)
+            // brought down to its next mark, the hour winds down: no new shots, out of reach,
+            // until the last of them is gone (so it's empty when it strikes); then it strikes
+            if (!s.Winding && !s.Last && host is Enemy keeper && keeper.Health <= keeper.MaxHealth * Marks[s.Hours])
+            {
+                s.Winding = true;
+                if (!s.Back)
+                    s.HourLen = s.Ms;
+                s.WindFor = (int)(s.Back ? BackShots : s.Hands ? HandShots : FlowerShots).Max(i => Life(host, i));
+                s.Ms = 0;
+            }
+            if (s.Winding)
+            {
+                Quiet(host);
+                if (s.Ms >= s.WindFor)
+                {
+                    s.Winding = false;
+                    Strikes(host, s);
+                }
+                return;
+            }
+
+            if (s.Last)
+                Last(host, s, dt);
+            else if (!s.Back)
                 Forwards(host, s, dt);
             else
                 Backwards(host, s, dt);
+        }
 
-            if (s.Ms >= HourMs)
-            {
-                // the hour strikes
-                s.Striking = true;
-                s.Ms = 0;
-                s.Hours++;
-                host.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, StrikeMs));
-                DuatUtil.Flash(host, DuatUtil.Gold);
-                DuatUtil.Blast(host.World, host, 4, DuatUtil.Gold);
-                if (s.Hours <= 2)
-                    DuatUtil.Say(host.World, host, "The Hour Keeper", s.Back ? "The hour strikes. Forwards again." : "The hour strikes. Time returns.");
-            }
+        // the hour strikes: still for a second, out of reach
+        private static void Strikes(Entity host, S s)
+        {
+            s.Striking = true;
+            s.Ms = 0;
+            s.Hours++;
+            host.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, StrikeMs));
+            DuatUtil.Flash(host, DuatUtil.Gold);
+            DuatUtil.Blast(host.World, host, 4, DuatUtil.Gold);
+            if (s.Hours <= 2)
+                DuatUtil.Say(host.World, host, "The Hour Keeper", s.Back ? "The hour strikes. Forwards again." : "The hour strikes. Time returns.");
+        }
+
+        // a new hour forwards: nothing of the last one remembered, every pattern from its start
+        private static void Reset(Entity host, S s)
+        {
+            s.Record.Clear();
+            s.LoopCool = s.InnerCool = s.MinuteCool = s.HourHandCool = s.TickCool = s.PendulumCool = s.SwingT = 0;
+            s.ArmCool = 600;
+            s.AimCool = 900;
+            s.Axis = Towards(host, s.Axis);
         }
 
         // no new shots until the hour strikes: it can't be hurt meanwhile (renewed every tick, so
@@ -939,41 +1037,50 @@ namespace WorldServer.logic.behaviors
         private static void Quiet(Entity host) =>
             host.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, 400));
 
-        // The last hour backwards: each loop leaves where it ended when, played back, it would
-        // have, the other way round the same circle. (Straight shots aren't played back: the
-        // closing rings come in from the rim instead.)
-        private static List<Shot> Backwards(Entity host, List<Shot> record) =>
+        // The last hour (`length` long) backwards: each loop leaves where it ended when, played
+        // back, it would have, the other way round the same circle. (Straight shots aren't played
+        // back: the closing rings come in from the rim instead.)
+        private static List<Shot> Backwards(Entity host, List<Shot> record, int length) =>
             record.Where(r => r.Index is Loop or LoopBack or Inner or InnerBack).Select(r => new Shot
             {
-                At = Math.Max(0, HourMs - r.At - (int)Life(host, r.Index)), X = r.X, Y = r.Y, A = r.A + Math.PI,
+                At = Math.Max(0, length - r.At - (int)Life(host, r.Index)), X = r.X, Y = r.Y, A = r.A + Math.PI,
                 Index = r.Index switch { Loop => LoopBack, LoopBack => Loop, Inner => InnerBack, _ => Inner },
                 Count = r.Count, Inc = r.Inc,
             }).OrderBy(r => r.At).ToList();
 
-        // an hour backwards: the loops played back, and the rings closing in from the rim, each
-        // gone before the hour strikes
+        // an hour backwards: the loops played back (from the start again if it runs out before
+        // the hour strikes), the rings closing in from the rim, and the cross and the volleys
         private static void Backwards(Entity host, S s, int dt)
         {
-            while (s.Next < s.Replay.Count && s.Replay[s.Next].At <= s.Ms)
+            s.ReplayMs += dt;
+            while (s.Next < s.Replay.Count && s.Replay[s.Next].At <= s.ReplayMs)
             {
                 var r = s.Replay[s.Next++];
                 Strike.FireFrom(host, r.X, r.Y, r.Index, r.A, r.Count, r.Inc);
             }
-            var ringsEnd = HourMs - (int)Life(host, Closing);
-            if (s.Ms < ringsEnd && (s.RingCool -= dt) <= 0)
+            if (s.Next >= s.Replay.Count && s.ReplayMs >= Math.Max(s.HourLen, 2000))
+            {
+                s.ReplayMs = 0;
+                s.Next = 0;
+            }
+            if ((s.RingCool -= dt) <= 0)
             {
                 s.RingCool += RingMs;
-                s.RingA += Math.PI / RingShots;
-                var reach = P(host).R - 1.5f;
-                for (var k = 0; k < RingShots; k++)
-                {
-                    var a = s.RingA + k * Math.PI * 2 / RingShots;
-                    Strike.FireFrom(host, host.X + (float)Math.Cos(a) * reach, host.Y + (float)Math.Sin(a) * reach, Closing, a + Math.PI);
-                }
+                Closes(host, s);
             }
-            var lastShot = s.Replay.Count > 0 ? s.Replay[^1].At : 0;
-            if (s.Next >= s.Replay.Count && s.Ms >= Math.Max(lastShot, ringsEnd))
-                Quiet(host);
+            Through(host, s, dt, (index, a, count, inc) => Strike.FireFrom(host, host.X, host.Y, index, a, count, inc));
+        }
+
+        // a ring closing in on it from the arena's rim, turned half a step from the last
+        private static void Closes(Entity host, S s)
+        {
+            s.RingA += Math.PI / RingShots;
+            var reach = P(host).R - 1.5f;
+            for (var k = 0; k < RingShots; k++)
+            {
+                var a = s.RingA + k * Math.PI * 2 / RingShots;
+                Strike.FireFrom(host, host.X + (float)Math.Cos(a) * reach, host.Y + (float)Math.Sin(a) * reach, Closing, a + Math.PI);
+            }
         }
 
         // the way to the players (their middle), or `was` with none on the platform
@@ -986,22 +1093,14 @@ namespace WorldServer.logic.behaviors
         }
 
         // an hour forwards, its kind's patterns; through both the cross and a volley at someone
-        // now and then (and in the first hours the pendulum); each shot remembered. It stops
-        // firing once its slowest shot could no longer be gone by the hour.
+        // now and then (and in the first hours the pendulum); each shot remembered
         private static void Forwards(Entity host, S s, int dt)
         {
-            var quietFrom = HourMs - (int)(s.Hands ? HandShots : FlowerShots).Max(i => Life(host, i));
-            if (s.Ms >= quietFrom)
-            {
-                Quiet(host);
-                return;
-            }
             void Fire(int index, double a, int count = 1, double inc = 0)
             {
                 Strike.FireFrom(host, host.X, host.Y, index, a, count, inc);
                 s.Record.Add(new Shot { At = s.Ms, X = host.X, Y = host.Y, A = a, Index = index, Count = count, Inc = inc });
             }
-            s.Cross += ArmTurn * dt / 1000;
             if (!s.Hands)
             {
                 s.Flower += FlowerTurn * dt / 1000;
@@ -1052,10 +1151,52 @@ namespace WorldServer.logic.behaviors
                     Fire(Pendulum, s.Axis + Swing * Math.Sin(2 * Math.PI * s.SwingT / SwingMs), 3, 0.16);
                 }
             }
+            Through(host, s, dt, Fire);
+        }
+
+        // through every hour: the cross of arms turning, and now and then a volley at someone
+        private static void Through(Entity host, S s, int dt, Action<int, double, int, double> fire)
+        {
+            s.Cross += ArmTurn * dt / 1000;
             if ((s.ArmCool -= dt) <= 0)
             {
                 s.ArmCool += ArmMs;
-                Fire(Arm, s.Cross, 4, Math.PI / 2);
+                fire(Arm, s.Cross, 4, Math.PI / 2);
+            }
+            if ((s.AimCool -= dt) <= 0)
+            {
+                s.AimCool = AimMs;
+                var players = On(host);
+                if (players.Count > 0)
+                {
+                    var t = players[Random.Next(players.Count)];
+                    fire(Aimed, Angle(host.X, host.Y, t.X, t.Y), 3, 0.22);
+                }
+            }
+        }
+
+        // its last hour: the big flower and the minute hand at once, the minute hand slower and
+        // its needles further apart, rings closing in from the rim, volleys at someone, and the
+        // floor warning in more places (Spots)
+        private static void Last(Entity host, S s, int dt)
+        {
+            void Fire(int index, double a, int count = 1, double inc = 0) => Strike.FireFrom(host, host.X, host.Y, index, a, count, inc);
+            s.Flower += FlowerTurn * dt / 1000;
+            s.MinuteA += MinuteTurn * 0.75 * dt / 1000;
+            if ((s.LoopCool -= dt) <= 0)
+            {
+                s.LoopCool += LoopMs;
+                Fire(Loop, s.Flower, 4, Math.PI / 2);
+            }
+            if ((s.MinuteCool -= dt) <= 0)
+            {
+                s.MinuteCool += LastMinuteMs;
+                Fire(Minute, s.MinuteA, 2, Math.PI);
+            }
+            if ((s.RingCool -= dt) <= 0)
+            {
+                s.RingCool += LastRingMs;
+                Closes(host, s);
             }
             if ((s.AimCool -= dt) <= 0)
             {
@@ -1076,10 +1217,10 @@ namespace WorldServer.logic.behaviors
             var changed = false;
             if ((s.SpotCool -= dt) <= 0)
             {
-                s.SpotCool = SpotsMs;
+                s.SpotCool = s.Last ? LastSpotsMs : SpotsMs;
                 var p = P(host);
                 var map = host.World.Map;
-                for (var i = 0; i < SpotCount; i++)
+                for (var i = 0; i < (s.Last ? LastSpotCount : SpotCount); i++)
                 {
                     // anywhere on the platform but right by the keeper and on its rim
                     var a = Random.NextDouble() * Math.PI * 2;

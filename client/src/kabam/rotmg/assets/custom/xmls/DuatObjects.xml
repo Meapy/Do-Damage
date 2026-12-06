@@ -243,6 +243,7 @@
 			<Frequency>4</Frequency>
 			<MultiHit />
 			<ArmorPiercing />
+			<ConditionEffect duration="1.2">Slowed</ConditionEffect>
 			<ParticleTrail intensity="0.6" lifetimeMS="400">0xA46AE0</ParticleTrail>
 		</Projectile>
 		<Projectile id="10">
@@ -263,6 +264,7 @@
 			<Frequency>8</Frequency>
 			<MultiHit />
 			<ArmorPiercing />
+			<ConditionEffect duration="1.2">Slowed</ConditionEffect>
 			<ParticleTrail intensity="0.6" lifetimeMS="400">0xA46AE0</ParticleTrail>
 		</Projectile>
 		<Projectile id="12">
@@ -275,6 +277,7 @@
 			<Frequency>3</Frequency>
 			<MultiHit />
 			<ArmorPiercing />
+			<ConditionEffect duration="1.2">Slowed</ConditionEffect>
 			<ParticleTrail intensity="0.6" lifetimeMS="400">0xA46AE0</ParticleTrail>
 		</Projectile>
 		<Projectile id="13">
@@ -1089,6 +1092,56 @@
 				<Texture>
 					<File>duat32x32</File>
 					<Index>0x01</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Size>160</Size>
+		<ShadowSize>0</ShadowSize>
+	</Object>
+	<Object type="0x8E6C" id="The Duat Portal">
+		<DisplayId>The Duat</DisplayId>
+		<Class>Portal</Class>
+		<IntergamePortal />
+		<DungeonName>The Duat</DungeonName>
+		<Texture>
+			<File>duat32x32</File>
+			<Index>0x04</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.18">
+				<Texture>
+					<File>duat32x32</File>
+					<Index>0x04</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.18">
+				<Texture>
+					<File>duat32x32</File>
+					<Index>0x05</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.18">
+				<Texture>
+					<File>duat32x32</File>
+					<Index>0x06</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.18">
+				<Texture>
+					<File>duat32x32</File>
+					<Index>0x07</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.18">
+				<Texture>
+					<File>duat32x32</File>
+					<Index>0x06</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.18">
+				<Texture>
+					<File>duat32x32</File>
+					<Index>0x05</Index>
 				</Texture>
 			</Frame>
 		</Animation>
