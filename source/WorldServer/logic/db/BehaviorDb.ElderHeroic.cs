@@ -1,3 +1,4 @@
+using System.Linq;
 using Shared.resources;
 using WorldServer.logic.behaviors;
 using WorldServer.logic.transitions;
@@ -29,7 +30,7 @@ namespace WorldServer.logic
         private const int SepBolt = 0, SepBoomerang = 1, SepStar = 2, SepOrb = 4, SepShot = 5;
         private const uint SoulBlue = 0x4F94CD;
 
-        // Waits behind his guards, the six ghost heroes, spiralling while they live. Then four
+        // Waits behind his guards, nine ghost heroes, spiralling while they live. Then four
         // spirit orbs rise round him and he fights in five phases, each opened by a shield, the orbs
         // shooting with him: (to 80%) twin spirals, (to 65%) rings of orbs and rings of soul bombs,
         // (to 45%) bursts and spirals by turns, (at 45%) invincible until his ghosts are dead, (to
@@ -216,7 +217,7 @@ namespace WorldServer.logic
         // Asleep until you come near, then four phases, each opened by a shield and growing him:
         // (to 75%) armoured at home in a ring of six protectors, with rotating fans and spears; (to
         // 50%) pacing a circle round his room, either aiming fans of shields or spinning them; (to
-        // 25%) three flamers loosed, rings of lava bombs, and either spirals from his place or great
+        // 25%) three hounds loosed, rings of lava bombs, and either spirals from his place or great
         // orbs as he wanders; (the rest) circling and dashing across his room through its middle,
         // leaving walls of bolts, with lava thrown at you.
         private static State HeroicMalphas() => new State(
@@ -261,7 +262,7 @@ namespace WorldServer.logic
             new State("hm p3",
                 new ConditionEffectBehavior(ConditionEffectIndex.Armored),
                 new ChangeSize(5, 190),
-                new Spawn("Elder Malphas Flamer", 3, 1),
+                new Spawn(MalphasHound, 3, 1),
                 new BombPattern(6, new[] { 4.0, 8.0 }, 2, 160, Lava, 3200, turn: 30, coolDownOffset: 1000),
                 new HpLessTransition(0.25, "hm p4 shield"),
                 new State("hm p3 shield",
@@ -300,6 +301,205 @@ namespace WorldServer.logic
                     new DashAcross(9.5, 2000, MalBolt),
                     new TimedTransition(2400, "hm circle")
                     )
+                )
+            );
+
+        // ---- The heroic lair's and abyss's other monsters, for the Elder dungeons. The maps stay as
+        // they are: some of their monsters come as these instead (BecomeSome, in the builders).
+
+        internal const string LivingArmor = "Elder Living Armor";
+        internal const string LivingSkeleton = "Elder Living Skeleton";
+        internal const string SpectralSkeleton = "Elder Spectral Skeleton";
+        internal const string BoomerangTrap = "Elder Lair Boomerang Trap";
+        internal const string SilenceTrap = "Elder Lair Silence Trap";
+        internal const string SpiralTrap = "Elder Lair Spiral Trap";
+        internal const string SplitTrap = "Elder Lair Split Trap";
+        internal const string MalphasHound = "Elder Malphas Hound";
+        internal const string RedDemon = "Elder Red Demon of the Abyss";
+        internal const string Magus = "Elder Magus of the Abyss";
+        internal const string Sorceress = "Elder Sorceress of the Abyss";
+
+        // A suit of armour or a heap of bones until someone comes near, then it rises (its alt
+        // textures 1, 2 and 3: still, stirring, standing) and fights: a fan of three slashes, each
+        // slower than the last, so they arrive one after another.
+        private static State RisingFighter(double wake, int riseMs, double speed, int coolDown) => new State(
+            new State("rise still",
+                new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                new SetAltTexture(1),
+                new PlayerWithinTransition(wake, "rise stir")
+                ),
+            new State("rise stir",
+                new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                new SetAltTexture(2),
+                new Flash(0xB8A8FF, 0.15, 3),
+                new TimedTransition(riseMs / 2, "rise stand")
+                ),
+            new State("rise stand",
+                new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                new SetAltTexture(3),
+                new TimedTransition(riseMs / 2, "rise fight")
+                ),
+            new State("rise fight",
+                new SetAltTexture(0),
+                new Prioritize(
+                    new Follow(speed, 12, 2),
+                    new Wander(0.3)
+                    ),
+                new Shoot(12, 3, 18, projectileIndex: 0, coolDown: coolDown),
+                new Shoot(12, 3, 18, projectileIndex: 1, coolDown: coolDown),
+                new Shoot(12, 3, 18, projectileIndex: 2, coolDown: coolDown)
+                )
+            );
+
+        private static State ElderLivingArmor() => RisingFighter(6, 1800, 0.6, 1200);
+        private static State ElderLivingSkeleton() => RisingFighter(4.2, 1000, 0.75, 1400);
+
+        // One side of a square of bones, flying out from the skeleton: shots along a line, the
+        // ones further from its middle faster (projectiles 1 to 6, 40 / cos of their angle), so the
+        // line stays straight; four sides at once make a square that grows.
+        private static IStateChildren[] BoneSquare(double middle, int offset, int period)
+        {
+            var off = new[] { 11.31, 21.80, 30.96, 38.66 };
+            var list = new System.Collections.Generic.List<IStateChildren>
+            {
+                new Shoot(25, 4, 90, projectileIndex: 1, fixedAngle: middle, coolDownOffset: offset, coolDown: period),
+            };
+            for (var i = 0; i < off.Length; i++)
+            {
+                list.Add(new Shoot(25, 4, 90, projectileIndex: 2 + i, fixedAngle: middle - off[i], coolDownOffset: offset, coolDown: period));
+                list.Add(new Shoot(25, 4, 90, projectileIndex: 2 + i, fixedAngle: middle + off[i], coolDownOffset: offset, coolDown: period));
+            }
+            list.Add(new Shoot(25, 4, 90, projectileIndex: 6, fixedAngle: middle + 45, coolDownOffset: offset, coolDown: period));
+            return list.ToArray();
+        }
+
+        // The Elder Lair's miniboss: a heap of glowing bones (alt 1) that rises when you come near
+        // (alt 2) and throws squares of bones, one turned 45 degrees from the next, with a spiral of
+        // spectral bones turning round it; at half health it shields, and comes back faster.
+        private static State ElderSpectralSkeleton()
+        {
+            State Fight(string name, int period, string next)
+            {
+                var children = BoneSquare(0, 1, period).Concat(BoneSquare(45, period / 2, period)).ToList();
+                children.Add(new ShootTurning(9, 4, 90, projectileIndex: 7, startAngle: -113, turn: -7.5, coolDown: period / 12));
+                if (next != null)
+                    children.Add(new HpLessTransition(0.5, next));
+                return new State(name, children.ToArray());
+            }
+            return new State(
+                new State("ss asleep",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new SetAltTexture(1),
+                    new PlayerWithinTransition(9, "ss wake")
+                    ),
+                new State("ss wake",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new SetAltTexture(2),
+                    new Flash(0x9FF4FF, 0.2, 10),
+                    new TimedTransition(2000, "ss first")
+                    ),
+                new State("ss fight",
+                    new SetAltTexture(0),
+                    Fight("ss first", 2400, "ss half"),
+                    new State("ss half",
+                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                        new Flash(0x9FF4FF, 0.2, 10),
+                        new TimedTransition(2000, "ss again")
+                        ),
+                    Fight("ss again", 1800, null)
+                    )
+                );
+        }
+
+        // The Elder Lair's new traps: dark until someone steps near (alt 0), then lit (alt 1) for
+        // a moment before they fire and go
+        private static State ElderTrap(int fireMs, params IStateChildren[] fire) => new State(
+            new State("et armed",
+                new PlayerWithinTransition(4, "et lit")
+                ),
+            new State("et lit",
+                new SetAltTexture(1),
+                new Flash(0xFFFFFF, 0.1, 4),
+                new TimedTransition(400, "et fire")
+                ),
+            new State("et fire", fire.Append(new TimedTransition(fireMs, "et spent")).ToArray()),
+            new State("et spent",
+                new Suicide()
+                )
+            );
+
+        // eight boomerangs that go out and come back
+        private static State BoomerangTrapFight() =>
+            ElderTrap(300, new Shoot(10, 8, 45, projectileIndex: 0, fixedAngle: 157.5));
+
+        // ten silencing bolts
+        private static State SilenceTrapFight() =>
+            ElderTrap(300, new Shoot(10, 10, 36, projectileIndex: 0, fixedAngle: 162));
+
+        // two arms of a spiral, turning for two seconds
+        private static State SpiralTrapFight() =>
+            ElderTrap(2000, new ShootTurning(25, 2, 180, projectileIndex: 0, startAngle: 298, turn: 28, coolDown: 200, unseen: true));
+
+        // a pair, then pairs either side of it, turning a quarter
+        private static State SplitTrapFight() =>
+            ElderTrap(1200,
+                new ShootTurning(25, 2, 180, projectileIndex: 0, startAngle: 315, turn: 90, coolDown: 600, unseen: true),
+                new ShootTurning(25, 2, 30, projectileIndex: 0, startAngle: 285, turn: 90, coolDown: 600, coolDownOffset: 200, unseen: true),
+                new ShootTurning(25, 2, 30, projectileIndex: 0, startAngle: 105, turn: 90, coolDown: 600, coolDownOffset: 200, unseen: true));
+
+        // Malphas's hounds: run you down snapping wavy flames, and go with him
+        private static State ElderMalphasHound() => new State(
+            new State("hound hunt",
+                new OnParentDeathTransition("hound gone"),
+                new Prioritize(
+                    new Follow(1.1, 20, 1),
+                    new Wander(0.4)
+                    ),
+                new Shoot(6, 1, projectileIndex: 0, coolDown: 400)
+                ),
+            new State("hound gone",
+                new Suicide()
+                )
+            );
+
+        // keeps its distance, a fan of five fireballs and a slow drifting bolt between
+        private static State ElderRedDemon() => new State(
+            new Prioritize(
+                new Follow(0.7, 12, 4),
+                new Wander(0.35)
+                ),
+            new Shoot(12, 5, 5, projectileIndex: 0, coolDown: 1200, coolDownOffset: 400),
+            new Shoot(12, 1, projectileIndex: 1, coolDown: 800, coolDownOffset: 200)
+            );
+
+        // a spray of little flames, then three waves of great slow fire bolts, wider each time
+        private static State ElderMagus() => new State(
+            new Prioritize(
+                new Follow(0.4, 10, 5),
+                new Wander(0.25)
+                ),
+            new State("magus spray",
+                new Shoot(10, 5, 12, projectileIndex: 1, coolDown: 200),
+                new TimedTransition(1400, "magus bolts")
+                ),
+            new State("magus bolts",
+                new Shoot(12, 1, projectileIndex: 0, coolDown: 1400),
+                new Shoot(12, 2, 20, projectileIndex: 0, coolDown: 1400, coolDownOffset: 200),
+                new Shoot(12, 2, 40, projectileIndex: 0, coolDown: 1400, coolDownOffset: 400),
+                new TimedTransition(5600, "magus spray")
+                )
+            );
+
+        // stands her ground: blasts of three and two, then a three-armed spiral
+        private static State ElderSorceress() => new State(
+            new State("sorc blasts",
+                new Shoot(12, 3, 15, projectileIndex: 0, coolDown: 800),
+                new Shoot(12, 2, 15, projectileIndex: 0, coolDown: 800, coolDownOffset: 400),
+                new TimedTransition(2400, "sorc spiral")
+                ),
+            new State("sorc spiral",
+                new ShootTurning(12, 3, 120, projectileIndex: 1, turn: 22, coolDown: 200),
+                new TimedTransition(1200, "sorc blasts")
                 )
             );
     }

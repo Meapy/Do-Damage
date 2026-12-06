@@ -1334,6 +1334,12 @@
    "h": 16
   },
   {
+   "name": "elderHeroicTraps8x8",
+   "file": "kabam/rotmg/assets/custom/images/ElderHeroicTraps8x8.png",
+   "w": 8,
+   "h": 8
+  },
+  {
    "name": "champions32x32",
    "file": "kabam/rotmg/assets/custom/images/Champions32x32.png",
    "w": 32,
@@ -3208,6 +3214,26 @@
    "dir": "down"
   },
   {
+   "name": "elderHeroicChars16",
+   "file": "kabam/rotmg/assets/custom/images/ElderHeroicChars16x16.png",
+   "mask": null,
+   "w": 16,
+   "h": 16,
+   "sheet_w": 112,
+   "sheet_h": 16,
+   "dir": "right"
+  },
+  {
+   "name": "elderHeroicChars8",
+   "file": "kabam/rotmg/assets/custom/images/ElderHeroicChars8x8.png",
+   "mask": null,
+   "w": 8,
+   "h": 8,
+   "sheet_w": 56,
+   "sheet_h": 8,
+   "dir": "right"
+  },
+  {
    "name": "passSkins16",
    "file": "kabam/rotmg/assets/custom/images/PassSkins16x16.png",
    "mask": null,
@@ -3985,6 +4011,7 @@
   "kabam/rotmg/assets/prod/xmls/ancientRuinsObjects.xml",
   "kabam/rotmg/assets/prod/xmls/Skins.xml",
   "kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
+  "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
   "kabam/rotmg/assets/custom/xmls/ElysiumObjects.xml",
   "kabam/rotmg/assets/custom/xmls/Realm2Objects.xml",
   "kabam/rotmg/assets/custom/xmls/NexusGardenObjects.xml",

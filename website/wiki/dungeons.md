@@ -332,12 +332,29 @@ version, and a boss fight of its own.
   he calls three Ghost Warriors, two Mages and two Rogues and can't be hurt until they fall. Below
   25% he's armoured and follows you. When he dies his orbs fade.
 - **The Elder Lair's traps** light up before they go off: the burst traps fire two rings a moment
-  apart, the blast traps a short spiral.
+  apart, the blast traps a short spiral. Some are new kinds: **boomerang traps** (eight shots
+  that come back), **silence traps** (ten bolts that silence you), **spiral traps** (two arms
+  turning for two seconds) and **split traps** (pairs either side of a pair, turning).
+- **Living Armor** stands in for some of the Lair's construct giants: a suit of armour until you
+  come within six tiles, when it rises and walks after you, slashing fans of three that arrive one
+  after another. Some of its skeletons lie as **heaps of bones** that rise the same way when you
+  step close.
+- **The Spectral Skeleton**, a miniboss, may lie in place of one of the Lair's skeleton kings: a
+  heap of glowing bones that rises when you come within nine tiles and throws squares of bones
+  that grow as they fly, one turned from the next, with a spiral round it. At half health it
+  shields for a moment and comes back faster. It can drop a Potion of Wisdom and the Doom Bow.
 - **Elder Archdemon Malphas** is armoured from the start, his six protectors spaced on one ring
   round him. At 75%, 50% and 25% he flashes red, safe for a moment, and grows: at 75% he circles
-  his arena; at 50% he calls three hounds (Elder Malphas Flamers) and throws rings of lava bombs;
+  his arena; at 50% he looses three **hounds** that run you down snapping fire, and throws rings
+  of lava bombs;
   at 25% he throws lava at you, circles faster and dashes across the arena through its middle,
   firing out of both sides.
+
+- **The Elder Abyss's demons** include three new ones in place of some of its demons and mages:
+  the **Red Demon**, keeping its distance behind fans of fireballs and slow drifting bolts, the
+  **Magus**, spraying little flames and then waves of great slow fire bolts, and the
+  **Sorceress**, standing her ground between blasts and a three-armed spiral. They drop what the
+  monsters they replace do.
 
 Their loot is as before. Raised again (below), the Empowered Septavius and Malphas fight the same
 way.

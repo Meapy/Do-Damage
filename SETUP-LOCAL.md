@@ -772,8 +772,18 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   phases by `Order`; `CircleSpawn` (circle the spawn point) and `DashAcross` (dash through the
   spawn point, shooting out of both sides). The bosses' projectiles are unchanged, so
   `Resurrection.xml` needs no rebuild; the Empowered forms and Arena Season 2 fight them the same
-  way. Not ported, as they need new art: the living armour statues, the spectral skeleton
-  miniboss and the new trap kinds.
+  way. The heroic dungeons' other monsters are in too (`ElderHeroic.xml`, both copies, 0xD309 to
+  0xD38C): Living Armor and Living Skeletons (alt textures 1-3: still, stirring, standing), the
+  Spectral Skeleton miniboss, the boomerang, silence, spiral and split traps, the Malphas Hound
+  (in place of the flamers) and the Red Demon, Magus and Sorceress of the Abyss. The maps are
+  unchanged: `Ctor.Becomes` puts a `BecomeSome` first in an Elder monster's root state, which on
+  its first tick turns it into one of the new ones by chance (some giants, skeletons, burst and
+  blast traps, demons and mages; at most one Spectral Skeleton a dungeon, from the skeleton
+  kings). Their art (`ElderHeroicChars16x16.png`, `ElderHeroicChars8x8.png`,
+  `ElderHeroicTraps8x8.png`, registered in `gen_rs_manifest.py`) is drawn by
+  `tools/draw_elder_heroic.py` from Exalted Sanctum's sheets (`--from` its client's `Sheets`
+  folder), redrawn in our look: three flat tones a material, brighter, no dithering; the Red Demon
+  is our own Red Demon in the abyss's colours. The AIR client doesn't have them.
 
 - **Shoot's `rotateAngle` per monster and phase** (2026-12-06; `logic/behaviors/Shoot.cs`,
   `new/allies/AllyShoot.cs`): the volley count `rotateAngle` turns by was a field of the

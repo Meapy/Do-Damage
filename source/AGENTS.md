@@ -36,6 +36,9 @@ dotnet test source\Tests                                                        
   started: in the Elder Inner Sanctum the Empowered Esben takes the crosses' path, since the
   generator is there. Raise a boss in a `/vault` to see what its real revival does (Esben's Risen
   cycle).
+- **Monsters that turn into others (`BecomeSome`)** do it on their first tick, so a short walk
+  through the dungeon may meet none. Count them in a vault instead: `/spawn 10 <monster>`, then
+  `/killall <new monster>` 3 s later reports how many came (it works only in your vault).
 - **Random layouts:** `IceTombTests` with `BSK_LAYOUT_DUMP=<folder>` writes six Ice Tomb layouts
   as JSON; `python tools/ice_tomb/draw_layout.py <out.png> <folder>/seed0.json` draws one with the
   real tiles, quicker than walking them in game.

@@ -69,6 +69,9 @@ namespace WorldServer.logic
                     new Threshold(0.5,
                         new ItemLoot("Mithril Armor", 0.01)
                         ), Elder("Demon of the Abyss"))
+                // the infernal abyss's demons in the Elder one (BehaviorDb.ElderHeroic.cs)
+                .Becomes(elder ? "Elder Demon of the Abyss" : null, (RedDemon, 0.3, 0))
+                .Init(elder ? RedDemon : null, ElderRedDemon(), Elder("Demon of the Abyss"))
                 .Init(E("Demon Warrior of the Abyss"),
                     new State(
                         new Prioritize(
@@ -95,6 +98,10 @@ namespace WorldServer.logic
                         new ItemLoot("Essence Tap Skull", 0.01),
                         new ItemLoot("Demonhunter Trap", 0.01)
                         ), Elder("Demon Mage of the Abyss"))
+                .Becomes(elder ? "Elder Demon Mage of the Abyss" : null, (Magus, 0.25, 0), (Sorceress, 0.2, 0))
+                .Init(elder ? Magus : null, ElderMagus(), Elder("Demon Mage of the Abyss"))
+                .Init(elder ? Sorceress : null, ElderSorceress(), Elder("Demon Mage of the Abyss"))
+                .Init(elder ? MalphasHound : null, ElderMalphasHound())
                 .Init(E("Brute of the Abyss"),
                     new State(
                         new Prioritize(

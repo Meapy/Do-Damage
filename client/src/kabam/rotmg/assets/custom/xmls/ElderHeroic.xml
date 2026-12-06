@@ -1,0 +1,422 @@
+<!-- The Elder Undead Lair's and Elder Abyss's monsters from the heroic dungeons (BehaviorDb.ElderHeroic.cs),
+     drawn by tools/draw_elder_heroic.py. Keep the server's and the client's copy the same. -->
+<Objects>
+	<Object type="0xD309" id="Elder Living Armor">
+		<Group>Lair Constructs</Group>
+		<Enemy />
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>elderHeroicChars16</File>
+			<Index>0</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>elderHeroicChars16</File>
+				<Index>1</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="2">
+			<AnimatedTexture>
+				<File>elderHeroicChars16</File>
+				<Index>2</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="3">
+			<AnimatedTexture>
+				<File>elderHeroicChars16</File>
+				<Index>3</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<HitSound>monster/dwarf_god_hit</HitSound>
+		<DeathSound>monster/dwarf_god_death</DeathSound>
+		<Size>100</Size>
+		<MaxHitPoints>2400</MaxHitPoints>
+		<Defense>30</Defense>
+		<Projectile id="0">
+			<ObjectId>Blade</ObjectId>
+			<Damage>120</Damage>
+			<Speed>30</Speed>
+			<LifetimeMS>1600</LifetimeMS>
+			<Size>120</Size>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Blade</ObjectId>
+			<Damage>120</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>1600</LifetimeMS>
+			<Size>120</Size>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Blade</ObjectId>
+			<Damage>120</Damage>
+			<Speed>90</Speed>
+			<LifetimeMS>1600</LifetimeMS>
+			<Size>120</Size>
+		</Projectile>
+		<XpBonus>2</XpBonus>
+	</Object>
+	<Object type="0xD339" id="Elder Living Skeleton">
+		<Group>Lair Skeletons</Group>
+		<Enemy />
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>elderHeroicChars16</File>
+			<Index>4</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>elderHeroicChars16</File>
+				<Index>5</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="2">
+			<AnimatedTexture>
+				<File>elderHeroicChars16</File>
+				<Index>6</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="3">
+			<AnimatedTexture>
+				<File>elderHeroicChars16</File>
+				<Index>7</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<HitSound>monster/skeletons_hit</HitSound>
+		<DeathSound>monster/skeletons_death</DeathSound>
+		<Size>90</Size>
+		<MaxHitPoints>1100</MaxHitPoints>
+		<Defense>10</Defense>
+		<Projectile id="0">
+			<ObjectId>Blade</ObjectId>
+			<Damage>90</Damage>
+			<Speed>30</Speed>
+			<LifetimeMS>1600</LifetimeMS>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>White Bolt</ObjectId>
+			<Damage>90</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>1600</LifetimeMS>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Blade</ObjectId>
+			<Damage>90</Damage>
+			<Speed>90</Speed>
+			<LifetimeMS>1600</LifetimeMS>
+		</Projectile>
+		<XpBonus>2</XpBonus>
+	</Object>
+	<Object type="0xD33A" id="Elder Spectral Skeleton">
+		<Group>Lair Skeletons</Group>
+		<Enemy />
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>elderHeroicChars16</File>
+			<Index>8</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>elderHeroicChars16</File>
+				<Index>9</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="2">
+			<AnimatedTexture>
+				<File>elderHeroicChars16</File>
+				<Index>10</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<HitSound>monster/skeletons_hit</HitSound>
+		<DeathSound>monster/skeletons_death</DeathSound>
+		<Size>140</Size>
+		<MaxHitPoints>14000</MaxHitPoints>
+		<Defense>25</Defense>
+		<Projectile id="0">
+			<ObjectId>White Bolt</ObjectId>
+			<Damage>115</Damage>
+			<Speed>40</Speed>
+			<LifetimeMS>3125</LifetimeMS>
+			<Size>90</Size>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>White Bolt</ObjectId>
+			<Damage>115</Damage>
+			<Speed>40</Speed>
+			<LifetimeMS>3125</LifetimeMS>
+			<Size>90</Size>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>White Bolt</ObjectId>
+			<Damage>115</Damage>
+			<Speed>40.79</Speed>
+			<LifetimeMS>3125</LifetimeMS>
+			<Size>90</Size>
+		</Projectile>
+		<Projectile id="3">
+			<ObjectId>White Bolt</ObjectId>
+			<Damage>115</Damage>
+			<Speed>43.08</Speed>
+			<LifetimeMS>3125</LifetimeMS>
+			<Size>90</Size>
+		</Projectile>
+		<Projectile id="4">
+			<ObjectId>White Bolt</ObjectId>
+			<Damage>115</Damage>
+			<Speed>46.65</Speed>
+			<LifetimeMS>3125</LifetimeMS>
+			<Size>90</Size>
+		</Projectile>
+		<Projectile id="5">
+			<ObjectId>White Bolt</ObjectId>
+			<Damage>115</Damage>
+			<Speed>51.22</Speed>
+			<LifetimeMS>3125</LifetimeMS>
+			<Size>90</Size>
+		</Projectile>
+		<Projectile id="6">
+			<ObjectId>White Bolt</ObjectId>
+			<Damage>115</Damage>
+			<Speed>56.57</Speed>
+			<LifetimeMS>3125</LifetimeMS>
+			<Size>90</Size>
+		</Projectile>
+		<Projectile id="7">
+			<ObjectId>Spirit Bolt</ObjectId>
+			<Damage>100</Damage>
+			<Speed>50</Speed>
+			<LifetimeMS>3125</LifetimeMS>
+			<Size>110</Size>
+		</Projectile>
+		<XpBonus>2</XpBonus>
+	</Object>
+	<Object type="0xD33C" id="Elder Lair Boomerang Trap">
+		<Group>Lair Traps</Group>
+		<Enemy />
+		<Class>Character</Class>
+		<Texture>
+			<File>elderHeroicTraps8x8</File>
+			<Index>0</Index>
+		</Texture>
+		<AltTexture id="1">
+			<Texture>
+				<File>elderHeroicTraps8x8</File>
+				<Index>1</Index>
+			</Texture>
+		</AltTexture>
+		<HitSound>monster/traps_hit</HitSound>
+		<DeathSound>monster/traps_death</DeathSound>
+		<Size>100</Size>
+		<MaxHitPoints>200</MaxHitPoints>
+		<Defense>10</Defense>
+		<DrawOnGround />
+		<NoMiniMap />
+		<Projectile id="0">
+			<ObjectId>Orange Magic</ObjectId>
+			<Damage>130</Damage>
+			<Speed>80</Speed>
+			<LifetimeMS>1000</LifetimeMS>
+			<Boomerang />
+		</Projectile>
+		<XpBonus>2</XpBonus>
+	</Object>
+	<Object type="0xD33E" id="Elder Lair Silence Trap">
+		<Group>Lair Traps</Group>
+		<Enemy />
+		<Class>Character</Class>
+		<Texture>
+			<File>elderHeroicTraps8x8</File>
+			<Index>2</Index>
+		</Texture>
+		<AltTexture id="1">
+			<Texture>
+				<File>elderHeroicTraps8x8</File>
+				<Index>3</Index>
+			</Texture>
+		</AltTexture>
+		<HitSound>monster/traps_hit</HitSound>
+		<DeathSound>monster/traps_death</DeathSound>
+		<Size>100</Size>
+		<MaxHitPoints>200</MaxHitPoints>
+		<Defense>10</Defense>
+		<DrawOnGround />
+		<NoMiniMap />
+		<Projectile id="0">
+			<ObjectId>Blue Magic</ObjectId>
+			<Damage>80</Damage>
+			<Speed>80</Speed>
+			<LifetimeMS>1000</LifetimeMS>
+			<ConditionEffect duration="2">Silenced</ConditionEffect>
+		</Projectile>
+		<XpBonus>2</XpBonus>
+	</Object>
+	<Object type="0xD33F" id="Elder Lair Spiral Trap">
+		<Group>Lair Traps</Group>
+		<Enemy />
+		<Class>Character</Class>
+		<Texture>
+			<File>elderHeroicTraps8x8</File>
+			<Index>4</Index>
+		</Texture>
+		<AltTexture id="1">
+			<Texture>
+				<File>elderHeroicTraps8x8</File>
+				<Index>5</Index>
+			</Texture>
+		</AltTexture>
+		<HitSound>monster/traps_hit</HitSound>
+		<DeathSound>monster/traps_death</DeathSound>
+		<Size>100</Size>
+		<MaxHitPoints>200</MaxHitPoints>
+		<Defense>10</Defense>
+		<DrawOnGround />
+		<NoMiniMap />
+		<Projectile id="0">
+			<ObjectId>Purple Magic</ObjectId>
+			<Damage>150</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>1400</LifetimeMS>
+		</Projectile>
+		<XpBonus>2</XpBonus>
+	</Object>
+	<Object type="0xD355" id="Elder Lair Split Trap">
+		<Group>Lair Traps</Group>
+		<Enemy />
+		<Class>Character</Class>
+		<Texture>
+			<File>elderHeroicTraps8x8</File>
+			<Index>6</Index>
+		</Texture>
+		<AltTexture id="1">
+			<Texture>
+				<File>elderHeroicTraps8x8</File>
+				<Index>7</Index>
+			</Texture>
+		</AltTexture>
+		<HitSound>monster/traps_hit</HitSound>
+		<DeathSound>monster/traps_death</DeathSound>
+		<Size>100</Size>
+		<MaxHitPoints>200</MaxHitPoints>
+		<Defense>10</Defense>
+		<DrawOnGround />
+		<NoMiniMap />
+		<Projectile id="0">
+			<ObjectId>Green Magic</ObjectId>
+			<Damage>140</Damage>
+			<Speed>80</Speed>
+			<LifetimeMS>1000</LifetimeMS>
+		</Projectile>
+		<XpBonus>2</XpBonus>
+	</Object>
+	<Object type="0xD35A" id="Elder Malphas Hound">
+		<Group>Flamers</Group>
+		<Enemy />
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>elderHeroicChars8</File>
+			<Index>0</Index>
+		</AnimatedTexture>
+		<HitSound>monster/demons_hit</HitSound>
+		<DeathSound>monster/demons_death</DeathSound>
+		<Size>100</Size>
+		<MaxHitPoints>1200</MaxHitPoints>
+		<Defense>8</Defense>
+		<XpMult>0.0</XpMult>
+		<Projectile id="0">
+			<ObjectId>Red Fire</ObjectId>
+			<Damage>75</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>750</LifetimeMS>
+			<Size>100</Size>
+			<Amplitude>0.3</Amplitude>
+			<Frequency>0.5</Frequency>
+		</Projectile>
+		<XpBonus>2</XpBonus>
+	</Object>
+	<Object type="0xD362" id="Elder Red Demon of the Abyss">
+		<Group>Abyss Demons</Group>
+		<Enemy />
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>elderHeroicChars16</File>
+			<Index>11</Index>
+		</AnimatedTexture>
+		<HitSound>monster/abyss_demons_hit</HitSound>
+		<DeathSound>monster/abyss_demons_death</DeathSound>
+		<Size>100</Size>
+		<MaxHitPoints>2600</MaxHitPoints>
+		<Defense>15</Defense>
+		<Projectile id="0">
+			<ObjectId>Fireball</ObjectId>
+			<Damage>150</Damage>
+			<Speed>50</Speed>
+			<LifetimeMS>3000</LifetimeMS>
+			<Size>120</Size>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Red Bolt</ObjectId>
+			<Damage>120</Damage>
+			<Speed>10</Speed>
+			<LifetimeMS>9000</LifetimeMS>
+			<Size>130</Size>
+		</Projectile>
+		<XpBonus>2</XpBonus>
+	</Object>
+	<Object type="0xD363" id="Elder Magus of the Abyss">
+		<Group>Abyss Demons</Group>
+		<Enemy />
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>elderHeroicChars16</File>
+			<Index>12</Index>
+		</AnimatedTexture>
+		<HitSound>monster/abyss_demons_hit</HitSound>
+		<DeathSound>monster/abyss_demons_death</DeathSound>
+		<Size>90</Size>
+		<MaxHitPoints>1400</MaxHitPoints>
+		<Defense>30</Defense>
+		<Projectile id="0">
+			<ObjectId>Fire Bolt</ObjectId>
+			<Damage>140</Damage>
+			<Speed>25</Speed>
+			<LifetimeMS>3000</LifetimeMS>
+			<Size>130</Size>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Red Fire</ObjectId>
+			<Damage>45</Damage>
+			<Speed>35</Speed>
+			<LifetimeMS>2000</LifetimeMS>
+			<Size>90</Size>
+		</Projectile>
+		<XpBonus>2</XpBonus>
+	</Object>
+	<Object type="0xD38C" id="Elder Sorceress of the Abyss">
+		<Group>Abyss Demons</Group>
+		<Enemy />
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>elderHeroicChars16</File>
+			<Index>13</Index>
+		</AnimatedTexture>
+		<HitSound>monster/abyss_demons_hit</HitSound>
+		<DeathSound>monster/abyss_demons_death</DeathSound>
+		<Size>90</Size>
+		<MaxHitPoints>1200</MaxHitPoints>
+		<Defense>30</Defense>
+		<Projectile id="0">
+			<ObjectId>Fireball</ObjectId>
+			<Damage>125</Damage>
+			<Speed>80</Speed>
+			<LifetimeMS>2500</LifetimeMS>
+			<Size>120</Size>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Purple Bolt</ObjectId>
+			<Damage>75</Damage>
+			<Speed>40</Speed>
+			<LifetimeMS>3500</LifetimeMS>
+			<Size>100</Size>
+		</Projectile>
+		<XpBonus>2</XpBonus>
+	</Object>
+</Objects>

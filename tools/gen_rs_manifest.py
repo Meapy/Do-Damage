@@ -49,6 +49,8 @@ RS_ONLY_SETS = [
     ("imprintFx8x8", "kabam/rotmg/assets/custom/images/ImprintFx8x8.png", 8, 8),
     # the Tinkerer and the Chronicler, the quest NPCs (tools/draw_quest_npcs.py)
     ("questNpcs16x16", "kabam/rotmg/assets/custom/images/QuestNpcs16x16.png", 16, 16),
+    # the Elder Undead Lair's new traps (tools/draw_elder_heroic.py)
+    ("elderHeroicTraps8x8", "kabam/rotmg/assets/custom/images/ElderHeroicTraps8x8.png", 8, 8),
     # the Hall of Champions' monument and plinths (tools/draw_champions.py)
     ("champions32x32", "kabam/rotmg/assets/custom/images/Champions32x32.png", 32, 32),
     # Oryx's Inferno's burnt sanctuary tiles and portal (tools/build_hash_cellar.py)
@@ -148,6 +150,10 @@ RS_ONLY_SETS = [
 ]
 # (name, file, frame width, frame height, sheet width, sheet height, direction): characters
 RS_ONLY_CHARS = [
+    # the Elder Undead Lair's and Elder Abyss's heroic monsters, their statues and bone heaps
+    # (tools/draw_elder_heroic.py)
+    ("elderHeroicChars16", "kabam/rotmg/assets/custom/images/ElderHeroicChars16x16.png", 16, 16, 112, 16, "right"),
+    ("elderHeroicChars8", "kabam/rotmg/assets/custom/images/ElderHeroicChars8x8.png", 8, 8, 56, 8, "right"),
     # the Realm Pass's skins (tools/draw_pass_skins.py)
     ("passSkins16", "kabam/rotmg/assets/custom/images/PassSkins16x16.png", 16, 16, 112, 48, "right"),
     # the Mechanic's skins sold at the Armoire (tools/draw_mechanic_skins.py)
@@ -237,6 +243,7 @@ RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/CrucibleGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml"]
 RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
+                      "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
                       "kabam/rotmg/assets/custom/xmls/ElysiumObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/Realm2Objects.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusGardenObjects.xml",
