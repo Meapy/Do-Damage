@@ -1,4 +1,4 @@
-Release 2.7.2: Empowered realm events open Elder dungeons, Realmstone and cores used from loot bags by themselves, a share of the realm-close cache for fewer than three events, the Mysterious One's Black Between before the Platform Breaks, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, rarer Crucible pets, the Marble Colossus's cores gone with it `/glass off` for the Gilded pass only, and a fix for groups disconnected by shots near the map's edge. Deploys the account server, world server and client; nobody is disconnected.
+Release 2.7.2: Empowered realm events open Elder dungeons, Realmstone and cores used from loot bags by themselves, a share of the realm-close cache for fewer than three events, the Mysterious One's Black Between before the Platform Breaks, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, rarer Crucible pets, the Marble Colossus's cores gone with it, a weaker Drowned Cutlass, `/glass off` for the Gilded pass only, and a fix for groups disconnected by shots near the map's edge. Deploys the account server, world server and client; nobody is disconnected.
 
 ## For players
 
@@ -21,6 +21,7 @@ Release 2.7.2: Empowered realm events open Elder dungeons, Realmstone and cores 
 
 ### Items
 - **Tidier ability tooltips:** an ability's reach and durations show at most two decimal places; the Bard's Finale had read "4.800000000000001 sqrs".
+- **Dreadstump's Drowned Cutlass nerfed:** its Broadside (every 6th weapon hit, a cannonball bursting on the target) now deals 1.5 times the hit to every enemy within 2 tiles, down from 3 times. The tooltip says so.
 
 ### Fixes
 - **No more group disconnects from shots near the map's edge:** a shot that hit something near the edge of the map disconnected every player who saw it at once, with "An error occurred while processing data from your client". It happened 22 times on 5 December (most to the same few players at once) and on 30 November.
@@ -101,6 +102,11 @@ Hiding from the Scrying Glass becomes a Gilded perk.
 - Deploys the client only; nobody is disconnected. No Redis data changes.
 - Not tried in game: covered by the client tests and build, not by standing on an event's bag on a test stack.
 
+### Drowned Cutlass's Broadside halved
+- **What and why:** the owner asked for a nerf: the Broadside's burst is now `dmg * 3 / 2` (at least 1) instead of `dmg * 3`.
+- Files: `source/WorldServer/core/objects/player/Player.RelicPowers.cs`, the power's description in `tools/build_resurrection.py` and its output line in both `Resurrection.xml` copies (edited by hand: rerunning the generator now also rewrites unrelated parts, potion chances in `resurrection.json` among them, so its output has drifted from what's committed), `client-rs/CHANGELOG.md`.
+- Deploys the world server (and the XML with the client for the tooltip); nobody is disconnected. No Redis data changes.
+
 ## Checks
 - `dotnet test source\Tests` for `RealmLinesTests` and `RealmSnapshots` (19 pass), including a new test of the close cache's numbers and that an event of several kills counts once.
 - `dotnet test source\Tests` for `ElderDungeonsTests`, `EmpoweredEvents` and `PortalSources` (107 pass), including a new test that every portal in `ElderPortals` and its Elder form exist and lead to real worlds, that every Elder dungeon's entrance is mapped, and that a dungeon with no Elder form keeps its portal.
@@ -113,3 +119,4 @@ Hiding from the Scrying Glass becomes a Gilded perk.
 - The world server builds with the halved Crucible pet chances; the wiki built to a scratch folder shows 0.5% on the Crucible and Pets pages.
 - The world server builds with `OtherHit` checking the tile exists before reading it.
 - `cargo test -p bsk-client` passes (149) with the Realmstone and cores switch, the translation checks included.
+- The world server builds with the Broadside at 1.5 times the hit.

@@ -423,7 +423,7 @@ ACTIVATE_ATTRS = {
 
 # each item's power (Player.RelicPowers.cs): its id, and its name and what it does for the tooltip
 POWERS = {
-    "Dreadstump's Drowned Cutlass": ("Broadside", "Broadside", "Every 6th hit, a cannonball bursts on the target for 3 times the hit to every enemy within 2 tiles"),
+    "Dreadstump's Drowned Cutlass": ("Broadside", "Broadside", "Every 6th hit, a cannonball bursts on the target for 1.5 times the hit to every enemy within 2 tiles"),
     "Widowfang": ("Venom", "Widow's Venom", "Hits build venom on an enemy; the 5th bursts it for 650 damage, ignoring defense"),
     "Quiver of the Feathered Serpent": ("SerpentsWind", "Serpent's Wind", "Using it gives +10 dexterity for 4 seconds"),
     "Gorgon's Gaze": ("StoneGaze", "Stone Gaze", "Hits on an enemy above 75% health deal half as much again, ignoring defense"),
