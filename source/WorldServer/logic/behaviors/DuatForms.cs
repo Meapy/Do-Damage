@@ -120,11 +120,12 @@ namespace WorldServer.logic.behaviors
     // The Many Forms (his fourth boss phase, always the last before the last keeper). He splits into
     // four forms of himself that circle the dais, and all that stays at its middle is the sun he
     // rolls (alt texture 4), out of reach;
-    // what hurts a form hurts him (Enemy.PartOf), so there's one health bar. The dais goes to void
+    // what hurts a form hurts him (Enemy.PartOf, Share), so there's one health bar. The dais goes to void
     // (Duat Void, it burns) but for a ring round the void at its middle and four petals out from
     // it, north, south, east and west. Everyone on the dais is Silenced. The forms glow cyan or
     // lime, by turns round the circle; now and then they all flash white, and a second later they
-    // turn back the other way. Between his attacks, slow rings with gaps out of each form; his
+    // turn back the other way. Between his attacks, slow rings with gaps out of each form, and all
+    // the while a spiral of slow orbs out of the sun in the middle, turning as they go; his
     // attacks, a second or two apart:
     // - Crossfire: two forms opposite each other mark the line between them, then fire streams at
     //   each other across the dais, the line sweeping round as they go;
@@ -160,6 +161,10 @@ namespace WorldServer.logic.behaviors
         // his projectiles (BehaviorDb.Duat.cs, tools/build_duat.py): 10 the rings' slow orbs, 13
         // and 14 the streams (cyan, lime), 15 the pull's; none pierce armour (Silenced, no heals)
         private const int SprayShot = 10, CyanStream = 13, LimeStream = 14, PullShot = 15;
+        // the spiral out of the middle (the pull's slow orbs, 15), by stage
+        private const int SpiralShot = 15;
+        private const double SpiralTurn = 12;
+        private static readonly int[] SpiralEvery = { 380, 320, 270 }, SpiralArms = { 3, 4, 4 };
 
         private enum Attack { None, Crossfire, Constellation, Collapse, Pull }
 
@@ -174,6 +179,11 @@ namespace WorldServer.logic.behaviors
             public int Pair;
             public bool NorthLime, GlowLime, CollapseRed, CollapseVoid;
             public float LightX, LightY;
+            // the health the forms were last given (his): what they've lost since is his to lose
+            public int Shown;
+            // his own fire from the middle: a spiral out through the ring and the petals
+            public int SpiralCool = 800;
+            public double SpiralA;
             public readonly List<Enemy> Forms = new();
             public readonly DaisFloor Floor = new();
             public readonly List<(int X, int Y)> Void = new(), North = new(), East = new();
@@ -211,9 +221,29 @@ namespace WorldServer.logic.behaviors
                 var f = world.CreateNewEntity(Form, k.X, k.Y, DuatLayout.DaisHeight) as Enemy;
                 if (f == null)
                     continue;
-                f.PartOf = k;
+                f.MakePartOf(k);
                 s.Forms.Add(f);
             }
+            Share(k, s);
+        }
+
+        // One health bar: whatever the forms have lost since the last tick (to shots, pets, bleeds,
+        // anything), he loses (unless he can't be hurt; his Invincible while split only keeps
+        // shots off the lone sun), and they're given his health, so every bar shows his.
+        private static void Share(Enemy k, S s)
+        {
+            var lost = 0;
+            foreach (var f in s.Forms)
+                if (s.Shown > 0 && f.Health < s.Shown)
+                    lost += s.Shown - f.Health;
+            if (lost > 0 && !k.HasConditionEffect(ConditionEffectIndex.Invulnerable))
+                k.Health = Math.Max(1, k.Health - lost);
+            foreach (var f in s.Forms)
+            {
+                f.MaxHealth = k.MaxHealth;
+                f.Health = k.Health;
+            }
+            s.Shown = k.Health;
         }
 
         // an ellipse along one axis: `along` the way it points (out from the middle, either side),
@@ -236,9 +266,11 @@ namespace WorldServer.logic.behaviors
             s.Floor.Restore(host);
             // the forms slide into the void and are gone; he takes shape again
             var home = new Position(DuatLayout.CentreX, DuatLayout.CentreY);
+            if (host is Enemy whole)
+                Share(whole, s);
             foreach (var f in s.Forms.Where(f => f.World == world))
             {
-                f.PartOf = null;
+                f.MakePartOf(null);
                 f.ApplyPermanentConditionEffect(ConditionEffectIndex.Invincible);
                 Strike.Glide(f, home, 900, () =>
                 {
@@ -267,6 +299,7 @@ namespace WorldServer.logic.behaviors
             var dt = time.ElapsedMsDelta;
             s.Ms += dt;
             s.Forms.RemoveAll(f => f.World != world);
+            Share(k, s);
             if ((s.SilenceCool -= dt) <= 0)
             {
                 s.SilenceCool = 500;
@@ -332,6 +365,8 @@ namespace WorldServer.logic.behaviors
             // the rings between attacks (through them too, once he's a third of the way down)
             if (s.Atk == Attack.None || stage >= 1)
                 Spray(host, s, dt, stage);
+            // and all the while, his spiral out of the middle
+            Spiral(host, s, dt, stage);
 
             if (s.Atk == Attack.None)
             {
@@ -392,6 +427,18 @@ namespace WorldServer.logic.behaviors
             const int n = 10;
             var inc = Math.PI * 2 / n;
             Strike.FireFrom(host, f.X, f.Y, SprayShot, Random.NextDouble() * Math.PI * 2, n - 2, inc);
+        }
+
+        // the lone sun's spiral: arms of slow orbs out through the ring and the petals, turning the
+        // way the forms go; more arms and quicker as he weakens
+        private static void Spiral(Entity host, S s, int dt, int stage)
+        {
+            if ((s.SpiralCool -= dt) > 0)
+                return;
+            s.SpiralCool = SpiralEvery[stage];
+            var arms = SpiralArms[stage];
+            s.SpiralA += s.Dir * SpiralTurn * Math.PI / 180;
+            Strike.FireFrom(host, host.X, host.Y, SpiralShot, s.SpiralA, arms, Math.PI * 2 / arms);
         }
 
         private void Begin(Entity host, S s)

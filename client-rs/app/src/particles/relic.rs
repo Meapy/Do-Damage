@@ -3502,13 +3502,16 @@ impl Particles {
             }
             // the Duat: Kheperu's phases and the keepers' trials: rings of his two lights (lime
             // and cyan) and the gold of the hall, gold sand thrown up; his veil falling, a white
-            // flash; the Unbound, the dark opening
-            47..=60 => {
+            // flash; the Unbound, the dark opening; the Narrow Way's lapis; his Rebirth and its
+            // Dawn, a flash of the sun (no star on the floor: that's Vaelith's, below)
+            47..=63 => {
                 let c = match cue {
                     48 | 50 => 0x97DE26,
                     49 | 51 | 52 => 0x27C6E4,
                     54 => 0xA828D8,
                     55 => 0xFFFFFF,
+                    61 => 0x4A7CE0,
+                    63 => 0xFFF0C0,
                     _ => 0xF2C14E,
                 };
                 self.decal(DecalKind::Ring, x, y, 6.5, c, now, 620, None);
@@ -3517,7 +3520,7 @@ impl Particles {
                 if cue == 54 {
                     self.decal(DecalKind::BlackHole, x, y, 2.5, c, now, 2000, Some(id));
                 }
-                if cue == 55 {
+                if matches!(cue, 55 | 62 | 63) {
                     self.add(Particle::new(x, y, 0.6, 0xFFFFFF, 1200.0, 200, Motion::Spark));
                 }
             }

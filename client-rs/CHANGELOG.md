@@ -71,6 +71,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Dungeons
 - **The Empowered Ghost of Skuld is fairer and his graveyard grows:** raised, he tears his graveyard open (the fence bursts apart, the dead forest withers back, new rows of graves and monuments claw up out of the ground and the fence rises again seven tiles further out on every side), so there's room to dodge, and his shots hit softer and he fights a little slower than before.
+- **Unstable Essence comes in a cyan bag** now, not a white one.
 
 ### Game
 - **Updated /pause and /afk mechanics.**

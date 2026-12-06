@@ -464,7 +464,8 @@ def objects(types, s8, s16, s32, c16, c32):
     sub(e, "Size", 0)
     out.append(e)
 
-    # the Rift to Part III, sealed: left where he leaves (Part III is coming soon)
+    # the Rift to Part III, sealed (Part III is coming soon): not placed for now, as the Duat ends
+    # with a Nexus portal and the Cosmic Anvil (DuatConductor)
     e = ET.Element("Object", {"type": types.get("Rift of the Duat: Part III", OBJECT_TYPES), "id": "Rift of the Duat: Part III"})
     sub(e, "Class", "Portal")
     sub(e, "LockedPortal")

@@ -143,6 +143,7 @@ namespace WorldServer.logic.behaviors
         public bool Cancelled;                              // three trials failed: the run is over
         public readonly HashSet<int> CrawlDone = new();     // players whose opening crawl is over (/skipcrawl)
         public bool Gathering;                              // everyone still coming to the fight (DuatConductor's Gather)
+        public bool FinaleNow;                              // `/duat phase rebirth`: the conductor starts his finale
         // what the current keeper's trial has put in the world, and the squares it has changed:
         // all gone, and the floor back as it was, when the trial ends (DuatConductor.EndKeeper)
         public readonly List<Entity> Things = new();
@@ -260,17 +261,21 @@ namespace WorldServer.logic.behaviors
         }
     }
 
-    // The Duat's sure drops: Infernal Potions (never of Life or Mana), each player's own bag.
+    // The Duat's sure drops: Infernal Potions (never of Life or Mana), and whatever else is given
+    // (Kheperu's Unstable Essence), each player's own bag.
     internal static class DuatLoot
     {
+        public const string Essence = "Unstable Essence";
+
         private static readonly string[] Potions =
         {
             "Infernal Potion of Attack", "Infernal Potion of Defense", "Infernal Potion of Speed",
             "Infernal Potion of Dexterity", "Infernal Potion of Vitality", "Infernal Potion of Wisdom",
         };
 
-        // `count` potions, each of a stat at random, for everyone in the Duat, by (x, y)
-        public static void Give(World world, float x, float y, float z, int count)
+        // `count` potions, each of a stat at random, and `also` (so many of an item), for everyone
+        // in the Duat, by (x, y); a bag holds eight
+        public static void Give(World world, float x, float y, float z, int count, params (string Id, int Count)[] also)
         {
             var data = world.GameServer.Resources.GameData;
             foreach (var p in DuatUtil.Living(world))
@@ -279,6 +284,12 @@ namespace WorldServer.logic.behaviors
                 for (var i = 0; i < count; i++)
                     if (data.IdToObjectType.TryGetValue(Potions[Random.Shared.Next(Potions.Length)], out var t) && data.Items.TryGetValue(t, out var item))
                         items.Add(item);
+                foreach (var (id, n) in also)
+                    if (data.IdToObjectType.TryGetValue(id, out var t) && data.Items.TryGetValue(t, out var item))
+                        for (var i = 0; i < n; i++)
+                            items.Add(item);
+                if (items.Count > 8)
+                    items.RemoveRange(8, items.Count - 8);
                 if (items.Count == 0 || !data.IdToObjectType.TryGetValue(Loot.GetBagType(items, false), out var bag))
                     continue;
                 var c = new Container(world.GameServer, bag, 120000, true) { BagOwners = new[] { p.AccountId } };
@@ -440,6 +451,21 @@ namespace WorldServer.logic.behaviors
             var k = DuatUtil.Find(world, DuatUtil.Kheperu);
             Crawl(world, time, run, duat, k);
             var st = k?.CurrentState?.Name ?? "";
+            // `/duat phase rebirth` (testing): his finale now, as after the last keeper, so the
+            // run's own end comes after it
+            if (duat.FinaleNow)
+            {
+                duat.FinaleNow = false;
+                if (k != null && run.Phase is Phase.Force or Phase.Boss or Phase.KeeperGo or Phase.KeeperFight or Phase.KeeperDone)
+                {
+                    duat.Map?.EndSwirl(k);
+                    DuatUtil.Switch(k, "Rebirth");
+                    DuatBanner.Cue(world, DuatBanner.RebirthCue, k.ObjectType);
+                    Go(run, Phase.Finale);
+                    run.Gathering = false;
+                    st = k.CurrentState?.Name ?? "";
+                }
+            }
 
             switch (run.Phase)
             {
@@ -533,10 +559,15 @@ namespace WorldServer.logic.behaviors
                         duat.Open.Clear();
                     if (k == null || st == "Gone")
                     {
-                        var c = (X: DuatLayout.CentreX, Y: DuatLayout.CentreY - 6);
-                        world.CreateNewEntity("Rift of the Duat: Part III", c.X, c.Y, DuatLayout.DaisHeight);
-                        // his spoils: two Infernal Potions for everyone who saw him off
-                        DuatLoot.Give(world, DuatLayout.CentreX, DuatLayout.CentreY + 2, DuatLayout.DaisHeight, 2);
+                        // the dais as it was built, whatever any of his phases left on it
+                        duat.Map?.ResetDais();
+                        // the way home, north of the middle, and the Cosmic Anvil south of it, for
+                        // the Unstable Essence he leaves (CorruptHandler finds it near)
+                        world.CreateNewEntity("Nexus Portal", DuatLayout.CentreX, DuatLayout.CentreY - 6, DuatLayout.DaisHeight);
+                        world.CreateNewEntity("Cosmic Anvil", DuatLayout.CentreX, DuatLayout.CentreY + 5, DuatLayout.DaisHeight);
+                        // his spoils: two Infernal Potions and five Unstable Essence for everyone
+                        // who saw him off
+                        DuatLoot.Give(world, DuatLayout.CentreX, DuatLayout.CentreY + 2, DuatLayout.DaisHeight, 2, (DuatLoot.Essence, 5));
                         // it's over: the whole Duat is theirs to walk
                         OpenAll(duat);
                         Go(run, Phase.End);

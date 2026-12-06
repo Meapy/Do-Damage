@@ -15,8 +15,9 @@ namespace WorldServer.logic
     // Veil, fought in the shape he wore in the Black Between (the Mysterious One's), which falls
     // away after it; his second the Two Lights; his third the Narrow Way; his last, before the last
     // keeper, the Many Forms. After the last keeper, the Rebirth, and Dawn from 15%; at the end he
-    // doesn't die: he cracks, shows his last form for ten seconds and leaves, and the sealed Rift
-    // to Part III stays. Pets do a tenth of what they do elsewhere, all
+    // doesn't die: he cracks, shows his last form for ten seconds and leaves; the dais is put back,
+    // and a Nexus portal and the Cosmic Anvil come (DuatConductor), with five Unstable Essence for
+    // everyone. Pets do a tenth of what they do elsewhere, all
     // through the Duat.
     partial class BehaviorDb
     {

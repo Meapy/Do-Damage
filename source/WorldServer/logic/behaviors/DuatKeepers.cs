@@ -234,7 +234,8 @@ namespace WorldServer.logic.behaviors
     // flash, and burn), and a heart appears; the same. Both weighed, it falls. Meanwhile, two
     // patterns in turn, nine seconds each, made to be dodged along a narrow path, by waiting or
     // pressing on, rather than by stepping aside:
-    // - the Rings of the Weighing: slow rings out from the Weigher, three gaps in each, turning;
+    // - the Rings of the Weighing: slow rings out from the Weigher, three gaps in each, turning
+    //   (held while someone carries the feather or the heart: they have to walk into him);
     // - the Stars' Crossfire: the four stars on the shore sweep streams across the lake;
     // through both, two of the stars fire at whoever carries, and stars fall where they stand;
     // and every few seconds Ammit, the devourer of the unworthy, bites: two jaws of fangs marked
@@ -460,8 +461,9 @@ namespace WorldServer.logic.behaviors
             var p = P(host);
             if (s.Ms / PatternMs % 2 == 0)
             {
-                // the Rings of the Weighing: twenty-four, three gaps of two, turning
-                if ((s.RingCool -= dt) <= 0)
+                // the Rings of the Weighing: twenty-four, three gaps of two, turning; held while
+                // someone carries the feather or the heart, as they have to walk into him
+                if (carrier == null && (s.RingCool -= dt) <= 0)
                 {
                     s.RingCool = RingMs;
                     s.RingA += 0.3;

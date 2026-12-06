@@ -421,6 +421,22 @@ namespace WorldServer.logic.behaviors
             }
         }
 
+        /// <summary>His end: every square of the dais (rim and all) as it was built, whatever a
+        /// phase left painted on it.</summary>
+        public void ResetDais()
+        {
+            if (!_pieces.TryGetValue(DuatLayout.Dais, out var dais) || _world.Levels == null)
+                return;
+            var data = _world.GameServer.Resources.GameData;
+            foreach (var (l, x, y, g) in dais)
+                if (l >= 0 && l < _world.Levels.Count && _world.Map.Contains(x, y) && _world.Levels[l][x, y] is { } tile
+                    && tile.TileId != g && data.Tiles.TryGetValue(tile.TileId, out var now) && now.MaxDamage > 0)
+                    _world.GroundPaintedOver(x, y, tile.TileId);
+            _world.SetFloorTiles(dais);
+            foreach (var player in _world.Players.Values)
+                player.UpdateTiles();
+        }
+
         /// <summary>The show of force over: the dais as it was, all at once, with a flash.</summary>
         public void EndSwirl(Entity k)
         {

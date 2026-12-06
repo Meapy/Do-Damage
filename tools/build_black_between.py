@@ -652,7 +652,8 @@ def objects(types, s8, s16, s32, c8, c32):
     sub(e, "SlotType", 10)
     # what it does is for players to find out
     sub(e, "Description", "A phial of the Between, never still. The Cosmic Anvil knows what to do with it.")
-    sub(e, "BagType", 6)
+    # a cyan bag, as the Incantation's: sure in the Duat and the Black Between, so no white bag
+    sub(e, "BagType", 4)
     out.append(e)
 
     # the family's gear, the Mysterious One's white bags (BehaviorDb.BlackBetween.cs): what each does

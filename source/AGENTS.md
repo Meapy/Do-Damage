@@ -43,7 +43,9 @@ dotnet test source\Tests                                                        
   <part of a keeper's name>` picks the next keeper, `skip` ends Kheperu's boss phase (from his
   first one on, about 22 s after his show of force begins; in his finale, to Dawn at 15%, then to
   his end), `phase <part of a state's name>` puts him in that boss phase now or makes it his next
-  (`phase rebirth` starts his finale). Say it after his last show-of-force line ("You know this
+  (`phase rebirth` starts his finale as after the last keeper, so the run's own end follows: the
+  Nexus portal, the anvil and the spoils come some 15 s after `skip` to 3%). Say it after his last
+  show-of-force line ("You know this
   face...", about 24 s after his first): said during the show, the show's painted floor and
   copies stay on the dais. His attacks within a phase are picked at random, so to shoot one,
   force it in a local build for that run and put it back. `keeper` and
@@ -174,6 +176,9 @@ dotnet test source\Tests                                                        
   A monster's states share one list of names, the last of a name winning, with no warning: a
   helper that builds the same named states twice (a cycle reused in several phases) sends every
   copy's transitions into the last copy. Give such helpers a prefix (`ReaverCycle(turn, ...)`).
+  A player's shot takes an enemy's health in `Player.EnemyHit`, not through `Enemy.Damage`
+  (abilities, pets and the like go through `Damage`): anything that passes damage on or blocks
+  it has to handle both (as `ManyForms.Share` hands its forms' lost health to Kheperu each tick).
   The Rust client fades only players under `Invisible`, so an invisible monster is still drawn
   in full: to change how one looks for a while, give its object an `AltTexture` and set
   `AltTextureIndex` (as Kheperu's lone sun does in `DuatForms.cs`).

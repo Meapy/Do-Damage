@@ -99,12 +99,11 @@ namespace WorldServer.core.commands
                     {
                         var kh = DuatUtil.Find(world, DuatUtil.Kheperu);
                         var want = words.Length > 1 ? words[1] : "";
-                        // his finale, now (the run's own end, the Rift and the spoils, only comes
-                        // after the last keeper)
+                        // his finale, now, as after the last keeper (DuatConductor starts it, so
+                        // the run's own end comes after it: the portal, the anvil, the spoils)
                         if (want.Length > 0 && "rebirth".Contains(want) && kh != null)
                         {
-                            DuatUtil.Switch(kh, "Rebirth");
-                            DuatBanner.Cue(world, DuatBanner.RebirthCue, kh.ObjectType);
+                            duat.FinaleNow = true;
                             player.SendInfo("Kheperu: Rebirth, now.");
                             return true;
                         }

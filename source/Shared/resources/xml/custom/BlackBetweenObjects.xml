@@ -788,7 +788,7 @@
 		</Texture>
 		<SlotType>10</SlotType>
 		<Description>A phial of the Between, never still. The Cosmic Anvil knows what to do with it.</Description>
-		<BagType>6</BagType>
+		<BagType>4</BagType>
 	</Object>
 	<Object type="0x8D42" id="Cyclone Arrow">
 		<Class>Projectile</Class>

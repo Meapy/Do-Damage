@@ -255,10 +255,19 @@ namespace WorldServer.core.objects
             }
         }
 
-        // A part of another (Kheperu's forms in the Duat, behaviors/DuatForms.cs): what hurts it hurts
-        // that one instead, by this one's defence, and is shown where this one was hit; it keeps its
-        // own health.
-        public Enemy PartOf;
+        // A part of another (Kheperu's forms in the Duat, behaviors/DuatForms.cs): what hurts it
+        // through Damage hurts that one instead, by this one's defence, and is shown where this one
+        // was hit; a player's shot takes this one's own health, which its behaviour hands on to the
+        // whole each tick (ManyForms.Share). Either way the hit counts on the whole's damage counter
+        // (one share of the loot, one record), and a part's death drops none of the whole's loot.
+        public Enemy PartOf { get; private set; }
+
+        public void MakePartOf(Enemy whole)
+        {
+            PartOf = whole;
+            if (whole != null)
+                DamageCounter = whole.DamageCounter;
+        }
 
         public int Damage(Player from, ref TickTime time, int dmg, bool noDef, bool itsPoison = false, params ConditionEffect[] effs)
         {
@@ -397,7 +406,9 @@ namespace WorldServer.core.objects
         {
             if (!Dead)
             {
-                DamageCounter.Death();
+                // a part's counter is its whole's (MakePartOf): only the whole's death settles it
+                if (DamageCounter.Host == this)
+                    DamageCounter.Death();
                 CurrentState?.OnDeath(this, ref time);
                 OnDeath?.Invoke(this, new BehaviorEventArgs(this, time));
                 if (GameServer.BehaviorDb.Definitions.TryGetValue(ObjectType, out var loot))

@@ -14,8 +14,8 @@ namespace WorldServer.logic.behaviors
     // and everyone on the dais is Silenced. Then, round and round, about eighteen seconds each:
     // - his power escaping him: from where he stands in the middle, cracks run out across the dais,
     //   each square red, flashing twice, then cyan (it slows) or lime (it breaks armour) for a
-    //   moment, hurting whoever is on it: spokes turning a little each time, a spiral arm, or a
-    //   ripple going out with one gap through it; and slow rings of his orbs between;
+    //   moment, hurting whoever is on it: spokes turning a little each time, or spiral arms; and
+    //   slow rings of his orbs between;
     // - the chase: three times a scarab's ring under someone, then he gathers himself to jump (out
     //   of reach), his shadow following them to where he'll land, fixed a moment before he does; he
     //   lands in a ring of shots with gaps (the third, two rings and narrower gaps), stands a
@@ -27,17 +27,21 @@ namespace WorldServer.logic.behaviors
     //   and it drops embers that burst a little later where it's been. After three bounces it rolls
     //   to the middle and falls in on itself: rings of shots in from the dais's edge, then a burst
     //   out.
-    // Down to 15%, Dawn: he goes back to the middle, the dark takes all the dais but a circle of
-    // light round him (it burns outside), the Silence lifts, and his cracks run out at their
-    // fastest, cyan and lime by turns, down to the end (HpLessTransition beside it). Past four
-    // minutes of it he loses patience: everything comes a quarter sooner.
+    // All through, as the Mysterious One fought his last in the Black Between: fans of flame aimed at
+    // someone, a slow ring of orbs turning, and stars falling under people (marked, then bursting).
+    // Down to 15%, Dawn: he goes back to the middle; for three seconds all of the dais but a circle
+    // of light round him flashes, the circle's edge marked, and nothing new is fired, so everyone
+    // can come in; then the dark takes the rest (it burns), the Silence lifts, and his cracks run
+    // out at their fastest, cyan and lime by turns, down to the end (HpLessTransition beside it).
+    // When it's over, every square he changed is put back. Past four minutes of it he loses
+    // patience: everything comes a quarter sooner.
     internal class Rebirth : Behavior
     {
         private enum Part { Words, Escape, Chase, Sun, Dawn }
 
         private const int WordsMs = 3000, PartMs = 18000, RageMs = 240000;
         private const double Heal = 0.2, DawnAt = 0.15;
-        private const string Red = "Duat Dais Danger", CyanTile = "Duat Light Cyan", LimeTile = "Duat Light Lime";
+        private const string Red = "Duat Dais Danger", CyanTile = "Duat Light Cyan", LimeTile = "Duat Light Lime", Warning = "Duat Lake Warning";
         private const string VoidTile = "Duat Void", Scorch = "Duat Dais Fire", SunId = "Sun of Khepri";
         // a crack's square: red, dark, red, then his colour (when it hurts), then back
         private static readonly int[] CrackSteps = { 300, 450, 750, 1350 };
@@ -45,6 +49,13 @@ namespace WorldServer.logic.behaviors
         private const int CrackDamage = 200, SlowMs = 2500, BrokenMs = 3000;
         private const int WaveEvery = 2600, DawnWaveEvery = 1300, RingEvery = 1500, DawnRingEvery = 1200;
         private const float LightR = 7f;
+        // Dawn's warning: the dark-to-be flashing, the light's edge marked
+        private const int DawnWarnMs = 3000;
+        // all through (the Black Between's last fight): a fan aimed at someone, a slow ring
+        // turning, stars falling under people
+        private const int FanEvery = 1200, DawnFanEvery = 900, FanShots = 5, EclipseEvery = 2400, EclipseShots = 8;
+        private const int FallEvery = 2000, DawnFallEvery = 1600, FallWarnMs = 1400, FallDamage = 300;
+        private const float FallR = 1.5f;
         // the chase: the mark, gathering to jump (the landing fixed LockMs before), the leap, the
         // pause, the run
         private const int MarkMs = 1000, ChargeMs = 1300, LockMs = 400, LeapMs = 300, StillMs = 1000, RunMs = 3500;
@@ -58,6 +69,8 @@ namespace WorldServer.logic.behaviors
         // arrow), 4 a shard's first leg (five tiles), 16 the flare going on at a player, 17 the slow
         // rings, 18 and 19 the landing's rings, 20 the shots falling in, 21 the burst
         private const int Waiting = 3, FirstLeg = 4, Flare = 16, RingShot = 17, Land1 = 18, Land2 = 19, Inward = 20, Burst = 21;
+        // 5 the fans' fast flames, 10 the slow ring's orbs
+        private const int FanShot = 5, EclipseShot = 10;
         private const float FirstLegTiles = 4.98f;
         private const int FirstLegMs = 830, WaitingMs = 700;
 
@@ -69,6 +82,9 @@ namespace WorldServer.logic.behaviors
             public int Ms, Clock, SilenceCool, RingCool = 800, WaveCool = 600, Waves, Rings;
             public double Spin;
             public bool Raged, DawnLime;
+            public int FanCool = 1500, EclipseCool = 1000, FallCool = 2500, Fans, DawnWarn = -1, DawnFlash;
+            public double EclipseA;
+            public bool DawnLit;
             public readonly DaisFloor Floor = new();
             public readonly List<Crack> Cracks = new();
             // the chase
@@ -143,6 +159,7 @@ namespace WorldServer.logic.behaviors
                 return;
             }
             Cracks(host, s);
+            Volleys(host, s, dt);
 
             switch (s.Part)
             {
@@ -171,6 +188,11 @@ namespace WorldServer.logic.behaviors
                     break;
 
                 case Part.Dawn:
+                    if (s.DawnWarn >= 0)
+                    {
+                        DawnWarning(host, s, dt);
+                        break;
+                    }
                     Rings(host, s, dt, DawnRingEvery);
                     if ((s.WaveCool -= dt) <= 0)
                     {
@@ -224,22 +246,19 @@ namespace WorldServer.logic.behaviors
             Strike.Fire(host, RingShot, s.Rings++ * 0.21, n, Math.PI * 2 / n);
         }
 
-        // the next pattern of cracks: spokes, a spiral, spokes, a ripple, and round again
+        // the next pattern of cracks: four spokes, spiral arms, eight spokes, and round again
         private static void Wave(Entity host, S s)
         {
             var reach = DuatLayout.Platform(DuatLayout.Dais).R - 0.5f;
-            switch (s.Waves++ % 4)
+            switch (s.Waves++ % 3)
             {
                 case 0:
                 case 2:
-                    Spokes(s, s.Waves % 4 == 1 ? 4 : 8, false, true, 40, reach);
+                    Spokes(s, s.Waves % 3 == 1 ? 4 : 8, false, true, 40, reach);
                     s.Spin += 11 * Math.PI / 180;
                     break;
-                case 1:
-                    Spiral(s, reach);
-                    break;
                 default:
-                    Ripple(s, reach);
+                    Spiral(s, reach);
                     break;
             }
         }
@@ -266,29 +285,6 @@ namespace WorldServer.logic.behaviors
                 for (var r = 1.5f; r <= reach; r += 0.3f)
                     Add(s, seen, s.Spin + arm * Math.PI + r * 0.33, r, (int)(r / 3) % 2 == arm, (int)(r * 45));
             s.Spin += 23 * Math.PI / 180;
-        }
-
-        // rings going out from him one after another, a gap in each in the same place; half of each
-        // ring cyan, half lime
-        private static void Ripple(S s, float reach)
-        {
-            var gap = Random.NextDouble() * Math.PI * 2;
-            var half = 26 * Math.PI / 180;
-            var c = (X: DuatLayout.CentreX, Y: DuatLayout.CentreY);
-            var at = 0;
-            for (var r = 3f; r <= reach; r += 2f, at += 300)
-                for (var y = (int)(c.Y - r - 1); y <= (int)(c.Y + r + 1); y++)
-                    for (var x = (int)(c.X - r - 1); x <= (int)(c.X + r + 1); x++)
-                    {
-                        var (dx, dy) = (x + 0.5f - c.X, y + 0.5f - c.Y);
-                        if (Math.Abs(MathF.Sqrt(dx * dx + dy * dy) - r) > 0.55f)
-                            continue;
-                        var a = Math.Atan2(dy, dx);
-                        var off = Math.Abs(Math.IEEERemainder(a - gap, Math.PI * 2));
-                        if (off < half)
-                            continue;
-                        s.Cracks.Add(new Crack { X = x, Y = y, At = s.Clock + at, Lime = Math.IEEERemainder(a - gap, Math.PI * 2) > 0 });
-                    }
         }
 
         private static void Add(S s, HashSet<(int, int)> seen, double a, float r, bool lime, int delay)
@@ -708,23 +704,92 @@ namespace WorldServer.logic.behaviors
 
         // ---- Dawn ----
 
+        // Down to 15%: he goes back to the middle, and the dark-to-be flashes a while (DawnWarning)
+        // before it comes, so no one is caught at the edge
         private void Dawn(Entity host, S s)
         {
             Clear(host, s);
             s.Part = Part.Dawn;
             s.Ms = 0;
             s.WaveCool = 1500;
+            s.DawnWarn = 0;
+            s.DawnFlash = 0;
+            s.DawnLit = false;
             var world = host.World;
             if (host.DistTo(DuatLayout.CentreX, DuatLayout.CentreY) > 0.5f)
                 Strike.Glide(host, new Position(DuatLayout.CentreX, DuatLayout.CentreY), 800, () => { });
-            // the dark takes all but a circle of light round him
-            s.Floor.Paint(host, DaisFloor.Squares().Where(q => DaisFloor.Far(q.X, q.Y) > LightR).ToList(), DaisFloor.Ground(host, VoidTile));
+            host.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, DawnWarnMs));
+            DuatUtil.Flash(host, 0xFFFFFFFF);
+            DuatBanner.Cue(world, DawnCue, host.ObjectType);
+            DuatUtil.Say(world, host, DuatUtil.Kheperu, "Come into the light, little things. The dark is coming for the rest.");
+        }
+
+        private static List<(int X, int Y)> Dark() =>
+            DaisFloor.Squares().Where(q => DaisFloor.Far(q.X, q.Y) > LightR).ToList();
+
+        // the dark-to-be flashing, the light's edge marked; then the dark comes
+        private static void DawnWarning(Entity host, S s, int dt)
+        {
+            var world = host.World;
+            s.DawnWarn += dt;
+            if ((s.DawnFlash -= dt) <= 0)
+            {
+                s.DawnLit = !s.DawnLit;
+                s.DawnFlash = s.DawnLit ? 450 : 200;
+                s.Floor.Paint(host, Dark(), s.DawnLit ? DaisFloor.Ground(host, Warning) : (ushort)0);
+                var c = new Position(DuatLayout.CentreX, DuatLayout.CentreY);
+                Strike.Mark(host, c, LightR, 650, DuatUtil.Gold, KeeperMark.Ring);
+            }
+            if (s.DawnWarn < DawnWarnMs)
+                return;
+            s.DawnWarn = -1;
+            s.Floor.Paint(host, Dark(), DaisFloor.Ground(host, VoidTile));
             foreach (var p in DuatUtil.Living(world))
                 p.RemoveCondition(ConditionEffectIndex.Silenced);
             DuatUtil.Flash(host, 0xFFFFFFFF);
             DuatUtil.Blast(world, host, (int)LightR, DuatUtil.Gold);
-            DuatBanner.Cue(world, DawnCue, host.ObjectType);
             DuatUtil.Say(world, host, DuatUtil.Kheperu, "Dawn. All the light I have left, and you stand in it. Take what you can.");
+        }
+
+        // ---- all through: the Black Between's last fight ----
+
+        // a fan of flames at someone on the dais, a slow ring of orbs turning out of him, and stars
+        // falling under people; not while he gathers himself or leaps, nor while Dawn's dark comes
+        private static void Volleys(Entity host, S s, int dt)
+        {
+            if (s.Part == Part.Words || s.Part == Part.Dawn && s.DawnWarn >= 0 || s.Part == Part.Chase && s.Step is 1 or 2
+                || s.Part == Part.Sun && s.ImplodeMs >= 0)
+                return;
+            var dawn = s.Part == Part.Dawn;
+            var on = DuatUtil.Living(host.World).Where(p => DuatLayout.OnPlatform(p, DuatLayout.Dais, 1)).ToList();
+            if ((s.FanCool -= dt) <= 0 && on.Count > 0)
+            {
+                s.FanCool = Cool(s, dawn ? DawnFanEvery : FanEvery);
+                var p = on[s.Fans++ % on.Count];
+                var inc = 12 * Math.PI / 180;
+                Strike.Fire(host, FanShot, Math.Atan2(p.Y - host.Y, p.X - host.X) - inc * (FanShots - 1) / 2, FanShots, inc);
+            }
+            if ((s.EclipseCool -= dt) <= 0)
+            {
+                s.EclipseCool = Cool(s, EclipseEvery);
+                s.EclipseA += 9 * Math.PI / 180;
+                Strike.Fire(host, EclipseShot, s.EclipseA, EclipseShots, Math.PI * 2 / EclipseShots);
+            }
+            if ((s.FallCool -= dt) <= 0 && on.Count > 0)
+            {
+                s.FallCool = Cool(s, dawn ? DawnFallEvery : FallEvery);
+                var world = host.World;
+                foreach (var p in on)
+                {
+                    var at = new Position(p.X, p.Y);
+                    Strike.Mark(host, at, FallR, FallWarnMs, DuatUtil.Lime);
+                    world.StartNewTimer(FallWarnMs, (w, t) =>
+                    {
+                        if (host.World == w)
+                            Strike.Land(w, host, at, FallR, (int)(FallDamage * ((host as Enemy)?.DamageScale ?? 1)), DuatUtil.Lime);
+                    });
+                }
+            }
         }
 
         // Dawn's banner (CrucibleCues)
