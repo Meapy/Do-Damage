@@ -27,6 +27,9 @@ Release 2.7.2: Wisdom in every class's ability damage, Empowered realm events op
 - **Dreadstump's Drowned Cutlass nerfed:** its Broadside (every 6th weapon hit, a cannonball bursting on the target) now deals 1.5 times the hit to every enemy within 2 tiles, down from 3 times. The tooltip says so.
 - **Mystery ST Shards join up:** drop a Mystery ST Shard onto another and they join into one of their sum (a x3 onto a x3 makes a x6, a x10 onto a x8 a x15 with a x3 left where the x10 was), up to x15. A x15 double-clicked becomes a Mystery ST Chest, which gives a random set (ST) piece. Before, shards from the Mystery ST Crate and the Death Spin swapped places instead of joining, so they could never reach 15. Every other token that comes as one item per count joins the same way: Hearts, Love Letters, Golden Eggs, the gem shards, the Godlands fragments, the coupons and the rest. A full stack swaps as before, and gift chests and the guild vault don't join.
 
+### Game
+- The rank star turns white only at the most stars there are (150 with 30 classes), not from 134; the eight colours below spread evenly up to it, and the rank tooltip's ranges follow.
+
 ### Fixes
 - **No more group disconnects from shots near the map's edge:** a shot that hit something near the edge of the map disconnected every player who saw it at once, with "An error occurred while processing data from your client". It happened 22 times on 5 December (most to the same few players at once) and on 30 November.
 
@@ -129,7 +132,12 @@ Hiding from the Scrying Glass becomes a Gilded perk.
 - Files: `source/Shared/resources/TokenStacks.cs` (new), `source/WorldServer/core/net/handlers/InvSwapHandler.cs`, `source/Tests/TokenStacksTests.cs` (new), `source/Shared/resources/xml/prod/EmbeddedData_TokenCXML.xml` and `client/src/kabam/rotmg/assets/prod/xmls/Token.xml` (descriptions), `client-rs/CHANGELOG.md`, `website/wiki/items.md`, `SETUP-LOCAL.md`.
 - Deploys the world server (the descriptions ship with the client); nobody is disconnected. Older clients work: they send the same swap. No Redis data changes.
 
+### White rank star at the top only
+- **What and why:** white began at 134 of 150 stars (a ninth of the range). It now shows only at `max_stars` (150 with 30 classes); `stars::color` splits 0 to max-1 into eight steps and `step_start` and the rank tooltip's legend (`screens.rs`) match (white shows as one number).
+- Files: `client-rs/app/src/stars.rs`, `client-rs/app/src/screens.rs`. Client only; the server's staff rank is unchanged. Nobody is disconnected.
+
 ## Checks
+- `cargo test -p bsk-client stars` (3 pass), including the new colour steps.
 - `dotnet test source\Tests` for `RealmLinesTests` and `RealmSnapshots` (19 pass), including a new test of the close cache's numbers and that an event of several kills counts once.
 - `dotnet test source\Tests` for `ElderDungeonsTests`, `EmpoweredEvents` and `PortalSources` (107 pass), including a new test that every portal in `ElderPortals` and its Elder form exist and lead to real worlds, that every Elder dungeon's entrance is mapped, and that a dungeon with no Elder form keeps its portal.
 - `dotnet test source\Tests` for `AdminAnalytics`, `GoldStore`, `MarketStore` and the weekly stats (all pass), including new tests that admins' fame and gold aren't logged (by flag or rank 6), that what admins logged before is subtracted from the totals and item spending, that an admin's Gold Store order and refund leave no analytics, and that a Marketplace sale leaves out only the admin side, as does an admin's slot purchase.

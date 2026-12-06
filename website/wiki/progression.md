@@ -46,8 +46,8 @@ Each class has {{v:star_count}} **class quests**: having a character of that cla
 {{v:stars}} fame. Fame counts while the character is alive, so you don't have to die to complete
 them. Every class quest you complete is one **rank star**, so with {{v:class_count}} classes there
 are {{v:max_stars}} stars in all. Your star's colour moves through nine colours as you go:
-light blue, blue, violet, red, red-orange, orange, gold, pale yellow and, with every class quest
-done, white.
+light blue, blue, violet, red, red-orange, orange, gold and pale yellow, spread evenly up to the
+top, and white only when every class quest of every class is done ({{v:max_stars}} stars).
 
 - The character screen shows your rank (hover over it for the colours), each character's next
   class quest and how many of its 8 stats are maxed (a gold **8/8** when all are). Type to search
