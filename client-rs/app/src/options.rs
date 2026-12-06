@@ -226,6 +226,7 @@ pub enum Toggle {
     Music,
     PingSounds,
     AutoDrink,
+    AutoRealm,
     OthersDamage,
     Linger,
     DungeonGuide,
@@ -310,8 +311,9 @@ const GRAPHICS: [(Toggle, &str); 8] = [
 ];
 
 /// How the game plays for you.
-const GAMEPLAY: [(Toggle, &str); 3] = [
+const GAMEPLAY: [(Toggle, &str); 4] = [
     (Toggle::AutoDrink, mark("Drink stat potions from loot bags")),
+    (Toggle::AutoRealm, mark("Use Realmstone and cores from loot bags")),
     (Toggle::Linger, mark("Stay as a ghost when you die")),
     (Toggle::DungeonGuide, mark("Show the way to a dungeon's boss (Gilded Realm Pass)")),
 ];
@@ -410,6 +412,9 @@ pub struct Settings {
     pub ping_sounds: bool,
     /// The stat potions in a loot bag you stand on are drunk by themselves (`auto_drink` in main.rs).
     pub auto_drink: bool,
+    /// The Realmstone and realm events' cores in a loot bag you stand on are used by themselves,
+    /// into the forge storage (`auto_drink` in main.rs).
+    pub auto_realm: bool,
     /// Dying, stay at the grave as a ghost (watching and chatting) until Continue, on a server
     /// that keeps us (grave.rs); else straight on to the death's summary.
     pub linger: bool,
@@ -491,6 +496,7 @@ impl Default for Settings {
             pings_from: PingsFrom::Everyone,
             ping_sounds: true,
             auto_drink: false,
+            auto_realm: false,
             linger: true,
             dungeon_guide: true,
             crosshair: true,
@@ -568,6 +574,7 @@ impl Settings {
             Toggle::Music => &mut self.sound.music,
             Toggle::PingSounds => &mut self.ping_sounds,
             Toggle::AutoDrink => &mut self.auto_drink,
+            Toggle::AutoRealm => &mut self.auto_realm,
             Toggle::Linger => &mut self.linger,
             Toggle::DungeonGuide => &mut self.dungeon_guide,
             Toggle::OthersDamage => &mut self.others_damage,
@@ -608,6 +615,7 @@ impl Settings {
         flag("playMusic", self.sound.music);
         flag("pingSounds", self.ping_sounds);
         flag("autoDrinkPotions", self.auto_drink);
+        flag("autoUseRealmMaterials", self.auto_realm);
         flag("lingerAtGrave", self.linger);
         flag("dungeonGuide", self.dungeon_guide);
         flag("othersDamageNumbers", self.others_damage);
@@ -700,6 +708,7 @@ impl Settings {
                 "playMusic" => s.sound.music = on,
                 "pingSounds" => s.ping_sounds = on,
                 "autoDrinkPotions" => s.auto_drink = on,
+                "autoUseRealmMaterials" => s.auto_realm = on,
                 "lingerAtGrave" => s.linger = on,
                 "dungeonGuide" => s.dungeon_guide = on,
                 "pingsFrom" => s.pings_from = PingsFrom::from_name(value).unwrap_or_default(),

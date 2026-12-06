@@ -127,8 +127,10 @@ Open **Options** with <kbd>O</kbd>, or from the <kbd>Esc</kbd> menu or the main 
   right mouse button.
 - **Gameplay:** "Drink stat potions from loot bags": while it's on, the stat potions in a bag you
   stand on are drunk by themselves, Potions of Oryx too (a maxed stat's go to your potion storage),
-  leaving Potions of Max for you to keep; only loot bags, never your vault's gift chest. It's off
-  unless you turn it on.
+  leaving Potions of Max for you to keep; only loot bags, never your vault's gift chest. "Use
+  Realmstone and cores from loot bags" does the same for the realm events' Realmstone and cores,
+  which go into your forge storage (one your storage has no room for stays in the bag). Both are
+  off unless you turn them on.
 - **Visuals**, in three parts:
   **World**: "Pets' shots" (every pet's, yours too: Normal, Subtle, the default, with smaller
   see-through shots, or Hidden), particles, shadows, health bars, damage numbers and the crosshair.

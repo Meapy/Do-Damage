@@ -311,7 +311,7 @@ struct App {
     /// The Realm Pass window, its XP pills and tier banner, and what it asked of the server.
     pass: pass::Pass,
     pass_acts: Vec<pass::Act>,
-    /// Options, Gameplay: what drinking from loot bags has done (`auto_drink`).
+    /// Options, Gameplay: what drinking or using from loot bags has done (`auto_drink`).
     auto_drunk: AutoDrink,
     /// The world (`Game::maps_entered`) the vault's search was typed in: a new one clears it.
     search_map: u32,
@@ -671,12 +671,14 @@ struct AutoDrink {
 /// The least time between two potions drunk from a bag (ms), so each one's message shows.
 const AUTO_DRINK_GAP_MS: i32 = 250;
 
-/// Options, Gameplay, "Drink stat potions from loot bags": the stat potions in the bag we stand on
-/// are drunk one after another, as a double-click on each would (a maxed stat's goes to the potion
-/// storage). Only plain stat potions and the Potion of Oryx (one of each): not a Potion of Max,
-/// which a player may keep for another character. Only loot bags (`<Loot/>`): never the vault's
-/// gift chest or chests, a gravestone or an arena chest.
-fn auto_drink(game: &mut Game, panel: &hud::Panel, now: i32, data: &GameData, state: &mut AutoDrink) {
+/// Options, Gameplay, "Drink stat potions from loot bags" (`potions`): the stat potions in the bag
+/// we stand on are drunk one after another, as a double-click on each would (a maxed stat's goes to
+/// the potion storage). Only plain stat potions and the Potion of Oryx (one of each): not a Potion
+/// of Max, which a player may keep for another character. "Use Realmstone and cores from loot bags"
+/// (`realm`): the realm events' materials (`<RealmMaterial/>`) in it are used the same way, into the
+/// forge storage. Only loot bags (`<Loot/>`): never the vault's gift chest or chests, a gravestone
+/// or an arena chest.
+fn auto_drink(game: &mut Game, panel: &hud::Panel, now: i32, data: &GameData, state: &mut AutoDrink, potions: bool, realm: bool) {
     let bag = panel
         .interact
         .as_ref()
@@ -688,10 +690,10 @@ fn auto_drink(game: &mut Game, panel: &hud::Panel, now: i32, data: &GameData, st
     if bag.is_none() || now.wrapping_sub(state.last) < AUTO_DRINK_GAP_MS {
         return;
     }
-    let next = panel
-        .slots
-        .iter()
-        .find(|s| s.kind == hud::SlotKind::Container && s.item > 0 && !state.tried.contains(&(s.index, s.item)) && plain_stat_potion(data, s.item));
+    let next = panel.slots.iter().find(|s| {
+        s.kind == hud::SlotKind::Container && s.item > 0 && !state.tried.contains(&(s.index, s.item))
+            && (potions && plain_stat_potion(data, s.item) || realm && realm_material(data, s.item))
+    });
     if let Some(s) = next {
         state.tried.insert((s.index, s.item));
         state.last = now;
@@ -719,6 +721,12 @@ fn plain_stat_potion(data: &GameData, item: i32) -> bool {
         && xml.has("Potion")
         && xml.has("Consumable")
         && acts.all(|a| a.text.trim() == "IncrementStat" && a.attr("storeAmount").is_none() && (1..=10).contains(&a.attr_int("amount", 0)))
+}
+
+/// A realm event's material `auto_drink` uses: Realmstone or an event's core, which go into the
+/// forge storage when used.
+fn realm_material(data: &GameData, item: i32) -> bool {
+    data.objects.get(&(item as u16)).is_some_and(|d| d.xml.has("RealmMaterial") && d.xml.has("Consumable"))
 }
 
 /// Carry out what the player did on the HUD (`ItemGridMediator`).
@@ -3614,9 +3622,9 @@ impl App {
                     self.mouse_down = down && !lay.on_panel(self.mouse.0, self.mouse.1);
                 }
             }
-            if self.settings.auto_drink {
+            if self.settings.auto_drink || self.settings.auto_realm {
                 if let Some(p) = &built {
-                    auto_drink(game, p, now, data, &mut self.auto_drunk);
+                    auto_drink(game, p, now, data, &mut self.auto_drunk, self.settings.auto_drink, self.settings.auto_realm);
                 }
             }
             panel = built;

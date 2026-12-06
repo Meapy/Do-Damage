@@ -1,10 +1,11 @@
-Release 2.7.2: Empowered realm events open Elder dungeons, a share of the realm-close cache for fewer than three events, the Mysterious One's Black Between before the Platform Breaks, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, rarer Crucible pets, the Marble Colossus's cores gone with it `/glass off` for the Gilded pass only, and a fix for groups disconnected by shots near the map's edge. Deploys the account server, world server and client; nobody is disconnected.
+Release 2.7.2: Empowered realm events open Elder dungeons, Realmstone and cores used from loot bags by themselves, a share of the realm-close cache for fewer than three events, the Mysterious One's Black Between before the Platform Breaks, and admins' fame and gold left out of the admin dashboard, tidier ability tooltips, rarer Crucible pets, the Marble Colossus's cores gone with it `/glass off` for the Gilded pass only, and a fix for groups disconnected by shots near the map's edge. Deploys the account server, world server and client; nobody is disconnected.
 
 ## For players
 
 ### The realm
 - **The realm's closing cache by the events you helped with:** helping with three or more of a realm's events still gives the full cache when it closes, 5 Realmstone and 3 cores of those events, into the forge storage. One or two events now give part of it, 2 Realmstone and a core or 3 Realmstone and 2 cores, rather than nothing. An event of several bosses (the statues, the bees, the Pentaract) counts once, where each of its kills used to count towards the three.
 - **Empowered events open Elder dungeons:** when an Empowered realm event leaves a dungeon's portal, it opens that dungeon's Elder form instead, where one exists: the Grand Sphinx opens the Elder Tomb, the Hermit God the Elder Ocean Trench, the Ghost Ship the Elder Davy Jones' Locker, the Lord of the Lost Lands the Elder Ice Cave (when it leaves one), the Avatar the Elder Shatters and the Dragon Head the Lair of Elder Draconis. The portal stays open as long as the regular one would. Events whose dungeons have no Elder form (the Cube God's Parasite Chambers, the Rime Herald's Ice Tomb and so on) are unchanged.
+- **Realmstone and cores used from loot bags by themselves:** a new switch in Options, Gameplay, "Use Realmstone and cores from loot bags", beside "Drink stat potions from loot bags", and working the same way: the Realmstone and the events' cores in a loot bag you stand on are used one after another, into your forge storage. Only loot bags, never the vault's chests; one your forge storage has no room for stays in the bag. Off unless you turn it on, and either switch works without the other.
 
 ### The Crucible
 - **Rarer champion pets:** each of the five champions' pets (Lil' Ferrogrim, Lil' Nerissa, Lil' Pyrrhax, Lil' Chronarch, Lil' Vaelith) drops half as often as before: 0.5%, 1 in 200 kills, down from 1%. The Black Between's and the Frozen Court's pets stay at 1%.
@@ -94,6 +95,12 @@ Hiding from the Scrying Glass becomes a Gilded perk.
 - Files: `source/WorldServer/core/objects/player/Player.Projectiles.cs`, `client-rs/CHANGELOG.md`.
 - Deploys the world server; nobody is disconnected. No Redis data changes.
 
+### Realmstone and cores used from loot bags by themselves
+- **What and why:** asked for alongside the stat potion auto-drink, so the realm events' materials don't have to be double-clicked out of every event's bag. A new toggle `Toggle::AutoRealm` (`Settings::auto_realm`, saved as `autoUseRealmMaterials`, off by default) in the Gameplay tab. `auto_drink` in `main.rs` now takes both switches and, with this one on, also uses any item in the loot bag with `<RealmMaterial/>` and `<Consumable/>` (Realmstone and the 15 cores), the same way and at the same pace (250 ms apart, each slot tried once a bag). The server needs nothing new: a realm material used from a bag goes into the forge storage (`Player.UseItem`, `ForgeStorage.Store`), and one whose storage is full is refused and stays.
+- Files: `client-rs/app/src/main.rs`, `client-rs/app/src/options.rs`, `client-rs/app/lang/*.json` (the switch's label in every language), `client-rs/CHANGELOG.md`, `website/wiki/getting-started.md`, `website/wiki/forge.md`.
+- Deploys the client only; nobody is disconnected. No Redis data changes.
+- Not tried in game: covered by the client tests and build, not by standing on an event's bag on a test stack.
+
 ## Checks
 - `dotnet test source\Tests` for `RealmLinesTests` and `RealmSnapshots` (19 pass), including a new test of the close cache's numbers and that an event of several kills counts once.
 - `dotnet test source\Tests` for `ElderDungeonsTests`, `EmpoweredEvents` and `PortalSources` (107 pass), including a new test that every portal in `ElderPortals` and its Elder form exist and lead to real worlds, that every Elder dungeon's entrance is mapped, and that a dungeon with no Elder form keeps its portal.
@@ -105,3 +112,4 @@ Hiding from the Scrying Glass becomes a Gilded perk.
 - The world server builds with `/glass off` gated on the Gilded pass.
 - The world server builds with the halved Crucible pet chances; the wiki built to a scratch folder shows 0.5% on the Crucible and Pets pages.
 - The world server builds with `OtherHit` checking the tile exists before reading it.
+- `cargo test -p bsk-client` passes (149) with the Realmstone and cores switch, the translation checks included.
