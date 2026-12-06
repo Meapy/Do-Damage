@@ -959,6 +959,20 @@ fn aim_arg() -> Option<f64> {
     Some(0.0)
 }
 
+/// What we hold, as `bsk_net::replay::keys` bits: the way we walk (as the keys, or a scripted
+/// walk, push us), whether we shoot, and the ability.
+fn held_keys(walk: (f64, f64), shooting: bool, ability: bool) -> u8 {
+    use bsk_net::replay::keys;
+    const LEAN: f64 = 0.38;
+    let mut held = 0;
+    for (on, bit) in [(walk.1 < -LEAN, keys::UP), (walk.0 < -LEAN, keys::LEFT), (walk.1 > LEAN, keys::DOWN), (walk.0 > LEAN, keys::RIGHT), (shooting, keys::SHOOT), (ability, keys::ABILITY)] {
+        if on {
+            held |= bit;
+        }
+    }
+    held
+}
+
 /// For `--aim auto`: the world angle from the player to the nearest live enemy, if any.
 fn nearest_enemy_angle(world: &bsk_world::World, data: &bsk_data::GameData) -> Option<f64> {
     let me = world.player()?;
@@ -2844,6 +2858,7 @@ impl App {
                 self.sprite_editor.draw(&mut ui, w as f32, h as f32, mouse, now);
             }
             if let (screens::Screen::Replay, Some(v)) = (self.front.screen, self.replay.as_mut()) {
+                v.set_key_names(&self.settings);
                 v.draw(&mut ui, show, w as f32, h as f32, mouse);
             }
             self.options_ui.in_game = false;
@@ -3986,6 +4001,8 @@ impl App {
                 (fire, ability_at, ability_release) = (None, None, None);
             }
             game.want_view_radius(far, now);
+            // what we hold, for our death replay
+            game.hold_keys(held_keys(keys, fire.is_some(), ability_down || ability_at.is_some()), now);
             if let Some(angle) = fire {
                 game.shoot(now, angle, data);
             }
@@ -4133,6 +4150,7 @@ impl App {
         if let (true, Some(v)) = (self.replay_over_game, self.replay.as_mut()) {
             let (w, h) = renderer.size();
             let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
+            v.set_key_names(&self.settings);
             v.draw(&mut ui, show, w as f32, h as f32, mouse);
         }
         if self.game_menu {
@@ -4824,6 +4842,25 @@ mod frame_cap_tests {
         assert_eq!(frame_cap(20, true), Some(20));
         assert_eq!(frame_cap(0, false), None);
         assert_eq!(frame_cap(144, false), Some(144));
+    }
+}
+
+#[cfg(test)]
+mod held_keys_tests {
+    use super::held_keys;
+    use bsk_net::replay::keys;
+
+    #[test]
+    fn says_the_ways_walked() {
+        assert_eq!(held_keys((0.0, 0.0), false, false), 0);
+        assert_eq!(held_keys((0.0, -1.0), true, false), keys::UP | keys::SHOOT);
+        assert_eq!(held_keys((1.0, 1.0), false, true), keys::RIGHT | keys::DOWN | keys::ABILITY);
+        // a scripted walk, a little left of straight up: up only
+        let a = -std::f64::consts::FRAC_PI_2 - 0.2;
+        assert_eq!(held_keys((a.cos(), a.sin()), false, false), keys::UP);
+        // and on the diagonal: both
+        let a = -3.0 * std::f64::consts::FRAC_PI_4;
+        assert_eq!(held_keys((a.cos(), a.sin()), false, false), keys::UP | keys::LEFT);
     }
 }
 

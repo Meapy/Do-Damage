@@ -239,7 +239,9 @@ dotnet test source\Tests                                                        
   `resources/data/community_sprites.json`, written by `tools/community_sprites.py` only.
 - **Death replays** (`Shared/database/DeathReplays.cs`, recorded by `core/replay/ReplayRecorder.cs`):
   `replay.<account>.<char>`, gzipped, 30 days (no expiry for an all-time legend). Read one with
-  `/fame/replay` or the client's `--screen replay:<account>:<char>`.
+  `/fame/replay` or the client's `--screen replay:<account>:<char>`. A new kind of record goes
+  in as a new kind number (older clients pass unknown kinds over), not a new `Version`: the keys
+  held (`KindKeys`, from the client's `REPLAY_KEYS`) are kind 4.
 - **Gold store** (`Shared/database/GoldStore.cs`, `App/Controllers/GoldController.cs`):
   `gold.order.<id>` hashes (paid ones kept for good: they're the payment records),
   `gold.orders.<acc>`, `gold.capture.<id>`, `gold.sales`, `gold.log`, `gold.session.<token>`,

@@ -47,6 +47,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Game
 - **The white rank star is for 150 stars:** your star only turns white when every class quest of every class is done (150 stars); the eight colours below it are spread evenly up to there.
+- **Death replays show the keys pressed:** in the corner of the picture, the way they walked, the mouse while they shot, the ability and the Nexus key light up as they were held, so you can see whether they tried to get out.
 
 ### Fixes
 - Groups were disconnected together ("An error occurred while processing data from your client") when a shot hit something near the edge of the map.

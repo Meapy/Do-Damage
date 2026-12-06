@@ -343,8 +343,10 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
   (`vault.rs`, which stops asking after 5 s without an answer); `QuestDamageFull` (91/92) beside
   `QuestDamage` (89/90) for boss damage (`Game::boss_history`, the last 3 bosses);
   `GuideSubscribe` (176) with `DungeonGuide` (177) for the Gilded pass's trail to a dungeon's boss
-  (`guide.rs`; Options, Gameplay turns it off), and `CommunityBoost` (175) to rally a goal
-  (`community.rs`).
+  (`guide.rs`; Options, Gameplay turns it off), `CommunityBoost` (175) to rally a goal
+  (`community.rs`), and `ReplayKeys` (182): offered once in each world, and once the world
+  answers `ReplayKeysWanted` (it keeps death replays) each change of the keys held goes
+  (`Game::hold_keys`), for the replay's keys (`replay.rs`, `Record::Keys`).
 - **Async loading:** everything touching files or the GPU at startup is `async` (the browser can't
   block); desktop runs it under `pollster::block_on`.
 

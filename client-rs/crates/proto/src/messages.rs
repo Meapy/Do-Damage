@@ -371,6 +371,8 @@ messages! {
         // boss, as the tiles along it (every second one) with the boss's type and place and how
         // many tiles the walk is. No points: the guide goes away.
         177 => DungeonGuide { object_type: u16, x: f32, y: f32, length: i32, points: List16<GuidePoint> },
+        // The answer to ReplayKeys 255: this world keeps death replays, so say which keys we hold.
+        184 => ReplayKeysWanted {},
     }
 }
 
@@ -551,5 +553,9 @@ messages! {
         // 5 open the Wayfarer's Caches, 6 show (1) or hide (0) the Gilded chat title (from 2.6.3).
         // An older server doesn't know it.
         171 => PassAct { kind: u8, value: i32 },
+        // The keys we hold, for our death replay (`bsk_net::replay::keys` bits): 255, once in each
+        // world, offers them; only once the server answers (ReplayKeysWanted) is each change sent.
+        // An older server doesn't know it (one unknown message per world, and no answer).
+        184 => ReplayKeys { keys: u8 },
     }
 }

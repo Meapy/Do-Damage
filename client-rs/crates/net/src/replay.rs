@@ -59,6 +59,22 @@ pub enum Record {
     Death(String),
     /// A death saved: by whom it would have been, and what saved them (its type and name).
     Saved { killer: String, item_type: u16, item: String },
+    /// The keys they held from then on (`keys` bits), as their client said: at each change, and
+    /// at the start of what was kept.
+    Keys(u8),
+}
+
+/// The keys a player holds (`Record::Keys`, and `ReplayKeys` as the client sends them).
+pub mod keys {
+    pub const UP: u8 = 1;
+    pub const LEFT: u8 = 2;
+    pub const DOWN: u8 = 4;
+    pub const RIGHT: u8 = 8;
+    pub const SHOOT: u8 = 16;
+    pub const ABILITY: u8 = 32;
+    pub const NEXUS: u8 = 64;
+    /// Sent once in each world: we can say them (`ReplayKeys`).
+    pub const OFFER: u8 = 255;
 }
 
 /// A death's replay.
@@ -109,6 +125,7 @@ const KIND_MESSAGE: u8 = 0;
 const KIND_HURT: u8 = 1;
 const KIND_DEATH: u8 = 2;
 const KIND_SAVED: u8 = 3;
+const KIND_KEYS: u8 = 4;
 
 struct Cursor<'a> {
     b: &'a [u8],
@@ -203,6 +220,7 @@ pub fn parse(bytes: &[u8]) -> Result<Replay, String> {
             }),
             KIND_DEATH => Record::Death(body.string()?),
             KIND_SAVED => Record::Saved { killer: body.string()?, item_type: body.u16()?, item: body.string()? },
+            KIND_KEYS => Record::Keys(body.u8()?),
             // a kind a newer server keeps: passed over
             _ => continue,
         };
@@ -458,6 +476,21 @@ mod tests {
         assert_eq!(r.saved_by(), Some((0x0aa1, "Amulet of Life")));
         assert_eq!(r.file_name(), "Tester-2-7-saved-1700000000.bskreplay");
         assert_eq!(parse(&recording()).unwrap().saved_by(), None);
+    }
+
+    #[test]
+    fn reads_the_keys() {
+        // the same, with up and shooting held from 14 800 ms
+        let mut b = recording();
+        let death = b.split_off(b.len() - (4 + 1 + 4 + 8));
+        b.extend(14_800i32.to_be_bytes());
+        b.push(KIND_KEYS);
+        b.extend(1i32.to_be_bytes());
+        b.push(keys::UP | keys::SHOOT);
+        b.extend(death);
+        let r = parse(&b).unwrap();
+        assert_eq!(r.records[2], (14_800, Record::Keys(keys::UP | keys::SHOOT)));
+        assert_eq!(r.records[3], (15_000, Record::Death("Pirate".into())));
     }
 
     #[test]

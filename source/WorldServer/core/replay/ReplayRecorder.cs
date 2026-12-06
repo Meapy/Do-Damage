@@ -25,7 +25,8 @@ namespace WorldServer.core.replay
     /// tick's moves and stats with the player's own place, and the shots and effects they're
     /// sent (<see cref="Forward"/>), each as the message's id and body. With it, every hit the
     /// player took as the server counted it (<see cref="Hurt"/>): what dealt it, its damage before
-    /// and after defense, and the health left, so a death can be checked against what was seen.
+    /// and after defense, and the health left, so a death can be checked against what was seen;
+    /// and the keys they held, as their client said (<see cref="Keys"/>), shown over the replay.
     ///
     /// It's kept in segments of <see cref="SegmentMs"/>, each opening with a snapshot of
     /// everything in sight then, so the oldest can be let go: a replay is the oldest segment's
@@ -53,6 +54,19 @@ namespace WorldServer.core.replay
         // the end of a death saved (an amulet, a ring's Guardian Angel): the would-be killer, then
         // what saved them (its type and name); a client that doesn't know it passes it over
         public const byte KindSaved = 3;
+        // the keys the player holds (a byte of Key* bits), as their client said (REPLAY_KEYS):
+        // at each change, and at each segment's start, so a replay knows them from its first frame
+        public const byte KindKeys = 4;
+
+        // the keys' bits (KindKeys)
+        public const byte KeyUp = 1;
+        public const byte KeyLeft = 2;
+        public const byte KeyDown = 4;
+        public const byte KeyRight = 8;
+        public const byte KeyShoot = 16;
+        public const byte KeyAbility = 32;
+        public const byte KeyNexus = 64;
+        public const byte KeysAll = 127;
 
         // what dealt a hit (KindHurt)
         public const byte FromShot = 0;
@@ -91,6 +105,8 @@ namespace WorldServer.core.replay
         private int _sightStamp = -1;
         private int _ticks;
         private HashSet<StatDataType> _shown;
+        // the keys held now (KindKeys), kept through a fresh recording: they're still held
+        private byte _keys;
 
         // the stats of the player kept beyond the public ones: what their defense took off
         private static readonly StatDataType[] Own = { StatDataType.Defense, StatDataType.DefenseBonus, StatDataType.Vitality, StatDataType.VitalityBonus };
@@ -301,6 +317,9 @@ namespace WorldServer.core.replay
             var seg = new Segment { Start = now, Snapshot = ms.ToArray() };
             seg.Writer = new NetworkWriter(seg.Events);
             _segments.Add(seg);
+            // what's held as it starts
+            if (_keys != 0)
+                WriteKeys(now);
         }
 
         private static void WriteMessage(NetworkWriter w, OutgoingMessage m)
@@ -388,6 +407,32 @@ namespace WorldServer.core.replay
                 Append(KindHurt, Now);
                 LastHit = (dealt, _player.Health + dealt, _player.Stats[0]);
             }
+        }
+
+        /// <summary>
+        /// The keys the player holds now (any thread), as their client said: kept at each change.
+        /// </summary>
+        public void Keys(byte keys)
+        {
+            keys &= KeysAll;
+            lock (this)
+            {
+                if (keys == _keys)
+                    return;
+                _keys = keys;
+                if (_world == null || _segments.Count == 0)
+                    return;
+                WriteKeys(Now);
+            }
+        }
+
+        private void WriteKeys(long now)
+        {
+            _scratch.Position = 0;
+            _scratch.SetLength(0);
+            _scratchWriter.Write(_keys);
+            _scratchWriter.Flush();
+            Append(KindKeys, now);
         }
 
         /// <summary>
