@@ -51,7 +51,7 @@ namespace WorldServer.core.objects
             var summon = SpawnAlly(eff.ObjectId + " Summon", new Position(X, Y), eff.DurationMS > 0 ? eff.DurationMS : 30000);
             if (summon == null)
                 return;
-            summon.AllyDamagePercent = RealmAllyPercent(item);
+            summon.AllyDamagePercent = WisAllyPercent(RealmAllyPercent(item));
             _summons.Add(summon);
         }
 
@@ -129,10 +129,11 @@ namespace WorldServer.core.objects
         // Tome of Noble Assault: damages every enemy around the player.
         private void AETomeDamage(TickTime time, Item item, Position target, ActivateEffect eff)
         {
+            var damage = AbilityDamage(eff.TotalDamage);
             this.AOE(eff.Range, false, enemy =>
             {
                 if (enemy is Enemy e)
-                    e.Damage(this, ref time, eff.TotalDamage, false);
+                    e.Damage(this, ref time, damage, false);
             });
             World.BroadcastIfVisible(new ShowEffect()
             {
@@ -181,10 +182,11 @@ namespace WorldServer.core.objects
                 Pos1 = target,
                 Pos2 = new Position(target.X + eff.Radius, target.Y)
             }, this);
+            var cut = AbilityDamage(eff.TotalDamage);
             World.AOE(target, eff.Radius, false, enemy =>
             {
                 if (enemy is Enemy e)
-                    e.Damage(this, ref time, eff.TotalDamage, false, false,
+                    e.Damage(this, ref time, cut, false, false,
                         new ConditionEffect(ConditionEffectIndex.Bleeding, eff.DurationMS > 0 ? eff.DurationMS : 3000));
             });
             TeleportPosition(time, dest, true);

@@ -118,7 +118,7 @@ namespace WorldServer.core.objects
                     Condemn(e, decree, ms);
                     if (slowMs > 0)
                         e.ApplyConditionEffect(ConditionEffectIndex.Slowed, slowMs);
-                    RelicDamage(e, eff.ImpactDamage, ref t, false);
+                    RelicDamage(e, AbilityDamage(eff.ImpactDamage), ref t, false);
                 }
                 if (eff.GuardMs > 0)
                     TomAnswers(spot);

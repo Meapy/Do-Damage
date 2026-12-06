@@ -97,7 +97,7 @@ namespace WorldServer.core.objects
             {
                 if (entity is not Player player || player.Dead)
                     return;
-                player.GiveWard(this, amount, ms, color, item.Tier, eff.TotalDamage, eff.Radius);
+                player.GiveWard(this, amount, ms, color, item.Tier, AbilityDamage(eff.TotalDamage), eff.Radius);
                 if (player != this)
                     player.BuffedBy(this, ms);
             });

@@ -3895,6 +3895,17 @@ pub fn item_tooltip_pet(data: &GameData, item: i32, me: Option<&GameObj>, kind: 
             attr(tr("MP Cost"), cost.trim().to_owned(), compare(mine.mp_cost, worn.mp_cost, false));
         }
         attr(tr("Cooldown"), tf!("{v} secs", v = xml.number("Cooldown", 0.5)), compare(mine.cooldown, worn.cooldown, false));
+        // what our Wisdom adds to its damage (bsk_data::wisdom), on an ability our class uses
+        if let Some(me) = me {
+            let class = data.objects.get(&me.object_type);
+            let ability_slot = class.and_then(|c| c.xml.text_of("SlotTypes")).and_then(|s| s.split(',').nth(1)).and_then(|s| s.trim().parse::<i32>().ok());
+            let half = xml.children_named("Activate").filter_map(bsk_data::wisdom::scaling).min_by_key(|&h| h);
+            if let (Some(half), true) = (half, ability_slot.is_some_and(|s| s == xml.int("SlotType", 0))) {
+                let mult = bsk_data::wisdom::ability_mult(me.stat_int(stat::WISDOM).unwrap_or(0), bsk_data::wisdom::class_max(class), half);
+                let pct = ((mult - 1.0) * 100.0).round() as i32;
+                attr(tr("Wisdom bonus"), tf!("+{pct}% damage", pct), if pct > 0 { color::GOOD } else { VALUE });
+            }
+        }
     }
     if let Some(doses) = xml.text_of("Doses") {
         attr(tr("Doses"), doses.trim().to_owned(), VALUE);

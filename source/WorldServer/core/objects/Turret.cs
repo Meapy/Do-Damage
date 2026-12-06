@@ -206,7 +206,7 @@ namespace WorldServer.core.objects
             lifetime = eff.DurationMS > 0 ? eff.DurationMS : 15000;
             baseHp = HpOf(eff);
             maxHp = new StatTypeValue<int>(this, StatDataType.MaximumHealth, baseHp);
-            blastDamage = eff.TotalDamage;
+            blastDamage = owner.AbilityDamage(eff.TotalDamage);
             blastRadius = eff.Radius;
             // how far its shot flies (speed is tenths of a tile a second)
             reach = shot == null ? 0 : shot.Speed * shot.LifetimeMS / 10000f;

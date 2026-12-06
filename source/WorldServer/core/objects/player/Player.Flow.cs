@@ -147,7 +147,7 @@ namespace WorldServer.core.objects
                         continue;
                     struck++;
                     var enemy = e;
-                    var damage = eff.TotalDamage;
+                    var damage = AbilityDamage(eff.TotalDamage);
                     After(Math.Max(1, (int)(u * FlowDashMs)), (w, t) => RelicDamage(enemy, damage, ref t, false));
                 }
             var echo = ChiEcho(struck);
@@ -175,7 +175,7 @@ namespace WorldServer.core.objects
 
             // the fountain bursting where they land
             var boost = ChiBoost(chi);
-            var burst = eff.ImpactDamage * boost / 100;
+            var burst = AbilityDamage(eff.ImpactDamage * boost / 100);
             var heal = eff.Amount * boost / 100;
             var range = eff.Range > 0 ? eff.Range : radius;
             After(FlowDashMs, (w, t) =>

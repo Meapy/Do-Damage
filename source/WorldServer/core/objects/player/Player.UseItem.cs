@@ -921,7 +921,7 @@ namespace WorldServer.core.objects
                 fPos.Y += eff.GapTiles * (float)Math.Cos(-eff.GapAngle * (Math.PI / 180)) * i;
 
                 var nextBulletId = GetNextBulletId(1, true);
-                var damage = Random.Shared.Next(prjDesc.MinDamage, prjDesc.MaxDamage);
+                var damage = AbilityDamage(Random.Shared.Next(prjDesc.MinDamage, prjDesc.MaxDamage));
                 shoots.Add(new ServerPlayerShoot(Id, nextBulletId, item.ObjectType, fPos, (float)angle, damage, prjDesc));
             }
             World.BroadcastIfVisible(shoots, ref target);
@@ -1096,7 +1096,7 @@ namespace WorldServer.core.objects
 
                 var angle = (float)(i * (Math.PI * 2) / numShots);
 
-                var damage = Random.Shared.Next(projectileDesc.MinDamage, projectileDesc.MaxDamage);
+                var damage = AbilityDamage(Random.Shared.Next(projectileDesc.MinDamage, projectileDesc.MaxDamage));
                 shoots.Add(new ServerPlayerShoot(Id, nextBulletId, item.ObjectType, target, angle, damage, projectileDesc));
             }
 
@@ -1442,6 +1442,7 @@ namespace WorldServer.core.objects
             World.EnterWorld(decoy);
 
             var numShots = eff.NumShots;
+            var wisMult = AbilityWisMult();
             if (eff.NumShots != 0)
             {
                 World.StartNewTimer(eff.DurationMS, (world, t) =>
@@ -1453,7 +1454,7 @@ namespace WorldServer.core.objects
                         var projectileDesc = item.Projectiles[0];
                         var angle = (float)(i * (Math.PI * 2) / numShots);
 
-                        var damage = Random.Shared.Next(projectileDesc.MinDamage, projectileDesc.MaxDamage);
+                        var damage = (int)(Random.Shared.Next(projectileDesc.MinDamage, projectileDesc.MaxDamage) * wisMult);
 
                         shots.Add(new ServerPlayerShoot(Id, nextBulletId, item.ObjectType, decoy.Position, angle, damage, projectileDesc));
                     }
@@ -1813,7 +1814,7 @@ namespace WorldServer.core.objects
 
                 var prev = i == 0 ? this : targets[i - 1];
 
-                var damage = eff.UseWisMod ? UseWisMod(eff.TotalDamage) : eff.TotalDamage;
+                var damage = AbilityDamage(eff.TotalDamage);
 
                 (targets[i] as Enemy).Damage(this, ref time, (int)damage, false);
 
@@ -1990,9 +1991,8 @@ namespace WorldServer.core.objects
         {
             // an assassin's poison may carry further (throwRange)
             target = ClampAbilityTarget(target, eff.ThrowRange > 0 ? eff.ThrowRange : MAX_ABILITY_DIST);
-            var impDamage = eff.ImpactDamage;
-            if (eff.UseWisMod)
-                impDamage = (int)UseWisMod(eff.ImpactDamage);
+            var impDamage = AbilityDamage(eff.ImpactDamage);
+            var poison = AbilityDamage(eff.TotalDamage);
 
             World.BroadcastIfVisible(new ShowEffect()
             {
@@ -2029,8 +2029,8 @@ namespace WorldServer.core.objects
                     // the impact first, then the poison; a poison without one sends no 0-damage hit
                     if (impDamage > 0)
                         ((Enemy)entity).Damage(this, ref time, impDamage, true);
-                    if (eff.TotalDamage > 0)
-                        PoisonEnemy(world, (Enemy)entity, eff, eff.UseWisMod, plague);
+                    if (poison > 0)
+                        PoisonEnemy(world, (Enemy)entity, poison, eff.DurationMS, eff.Radius, plague);
                     // and its condEffect, for condDuration (the Infernal Brimstone Poison's Curse)
                     if (eff.ConditionEffect is { } cond && eff.EffectDuration > 0)
                     {
@@ -2186,7 +2186,7 @@ namespace WorldServer.core.objects
             // lands when the throw does (1.5 s unless the item says)
             World.StartNewTimer(eff.ThrowTime, (world, t) =>
             {
-                var trap = new Trap(this, eff.Radius, eff.TotalDamage, eff.ConditionEffect ?? ConditionEffectIndex.Slowed, eff.EffectDuration);
+                var trap = new Trap(this, eff.Radius, AbilityDamage(eff.TotalDamage), eff.ConditionEffect ?? ConditionEffectIndex.Slowed, eff.EffectDuration);
                 trap.Move(target.X, target.Y);
                 trap.Z = Z;
                 world.EnterWorld(trap);
@@ -2223,7 +2223,7 @@ namespace WorldServer.core.objects
             World.BroadcastIfVisible(pkts[1], ref target);
 
             var totalDmg = 0;
-            var effDamage = eff.UseWisMod ? UseWisMod(eff.TotalDamage) : eff.TotalDamage;
+            var effDamage = AbilityDamage(eff.TotalDamage);
             var enemies = new List<Enemy>();
 
             World.AOE(target, eff.Radius, false, enemy =>
@@ -2356,9 +2356,6 @@ namespace WorldServer.core.objects
 
             tmr = world.StartNewTimer(200, healTick);
         }
-
-        private void PoisonEnemy(World world, Enemy enemy, ActivateEffect eff, bool poisonWis, Plague plague = null) =>
-            PoisonEnemy(world, enemy, poisonWis ? (int)UseWisMod(eff.TotalDamage) : eff.TotalDamage, eff.DurationMS, eff.Radius, plague);
 
         // plague: an enemy that dies while poisoned spreads it (Contagion, Player.RelicPowers.cs),
         // from a cloud of `radius`

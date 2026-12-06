@@ -67,7 +67,10 @@ namespace WorldServer.core.objects
             var imprints = slot == 0 ? WeaponImprints : slot == 1 ? RealmAbilityShot : ImprintShot.None;
 
             var roll = (int)Client.Random.NextIntRange((uint)projectileDesc.MinDamage, (uint)projectileDesc.MaxDamage);
-            var damage = (int)(imprints.Damage(roll) * Stats.GetAttackMult());
+            // an ability's own shots (Activate Shoot) also take half of Wisdom's share
+            // (Player.WisDamage.cs), as the client works it out
+            var mult = slot == 1 ? Stats.GetAttackMult() * AbilityWisMult(true) : Stats.GetAttackMult();
+            var damage = (int)(imprints.Damage(roll) * mult);
 
             if (!ActiveProjectiles.ContainsKey(Id))
                 ActiveProjectiles[Id] = new Dictionary<int, ValidatedProjectile>();

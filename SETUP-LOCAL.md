@@ -737,6 +737,14 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Wisdom in ability damage** (2026-12-06; `Player.WisDamage.cs`, the Rust client's
+  `bsk_data::wisdom`): every damaging ability's damage is multiplied, when it's used, by
+  `1 + min(wis / class max wis, 1.25) × 0.30` (`WisAbilityDamage`, `WisAbilityPastMax`), and
+  `Shoot` abilities' shots (`Player.PlayerShoot`, `slot == 1`, already × Attack) by half of it, as
+  the client's `shoot_ability` works it out. Summons and turrets take it in `AllyDamagePercent`
+  (`WisAllyPercent`). Relic and Realmforged item powers aren't abilities and don't take it. The
+  ability tooltip's "Wisdom bonus" line shows it. Client and server constants must match.
+
 - **The realm's signature lines and the Realmforge** (2026-12-03; `Shared/resources/RealmLines.cs`,
   `tools/build_realm_lines.py`, `Player.Realmforged.cs`, `commands/doomed/Realmforge.cs`, the Rust
   client's `forge/realmforge.rs` and `particles/realm.rs`): the realm as the place to grind. Each

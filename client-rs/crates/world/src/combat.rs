@@ -3,7 +3,7 @@
 
 use crate::condition::{self, has};
 use crate::{World, LEVEL_REACH, NO_TILE};
-use bsk_data::{imprint, realm};
+use bsk_data::{imprint, realm, wisdom};
 use bsk_data::{GameData, ObjectClass, ProjectileDesc};
 use std::collections::HashSet;
 use std::f64::consts::PI;
@@ -29,6 +29,7 @@ const STAT_INVENTORY_DATA_1: u8 = 123;
 const STAT_ATTACK: u8 = 20;
 const STAT_DEFENSE: u8 = 21;
 const STAT_DEXTERITY: u8 = 28;
+const STAT_WISDOM: u8 = 27;
 
 #[derive(Debug, Clone)]
 pub struct Projectile {
@@ -423,10 +424,12 @@ impl World {
 
     /// The shots of an ability that has `<Activate>Shoot</Activate>` (`Player.useAltWeapon`):
     /// the item's projectiles. The AIR client leaves out the attack multiplier here, but the
-    /// server (`Player.PlayerShoot`) applies it to every shot, so we do too.
+    /// server (`Player.PlayerShoot`) applies it to every shot, so we do too, and half of
+    /// Wisdom's share in ability damage ([`wisdom::ability_mult`]) with it.
     pub fn shoot_ability(&mut self, time: i32, item_type: i32, angle: f64, last_move: i32, data: &GameData) -> Vec<Projectile> {
         let Some(player) = self.player() else { return vec![] };
-        let att_mult = self.attack_multiplier(player.stat_int(STAT_ATTACK).unwrap_or(0), player.conditions());
+        let wis_mult = wisdom::ability_mult_for(data, player.object_type, player.stat_int(STAT_WISDOM).unwrap_or(0), true);
+        let att_mult = self.attack_multiplier(player.stat_int(STAT_ATTACK).unwrap_or(0), player.conditions()) * wis_mult;
         // a tempered Realmforged ability's shots, less what its form takes for its power
         // (`Player.RealmAbilityShot`)
         let tempered = data.objects.get(&(item_type as u16)).filter(|d| d.xml.has("Realmforged")).map(|d| {

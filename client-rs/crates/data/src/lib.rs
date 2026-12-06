@@ -8,6 +8,7 @@ pub mod model;
 pub mod object;
 pub mod realm;
 pub mod texture;
+pub mod wisdom;
 pub mod xml;
 
 pub use animation::{AnimationData, Animations};

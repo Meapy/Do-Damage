@@ -14,6 +14,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ## Unreleased
 
+### Classes
+- **Wisdom makes abilities hit harder:** every class's damaging ability gains up to 30% damage from Wisdom at the class's highest Wisdom (up to 37.5% with Wisdom past it), and abilities whose shots Attack already raises, such as quivers, shields and stars, gain half that. Each ability's tooltip shows your bonus.
+
 ### The realm
 - **A realm's closing cache for fewer events too:** helping with three of its events still gives the full 5 Realmstone and 3 cores; one or two now give part of it (2 Realmstone and a core, or 3 and 2) rather than nothing. An event of several bosses counts once.
 - **Realmstone and cores used from loot bags by themselves:** a new option in Options, Gameplay, "Use Realmstone and cores from loot bags", puts the realm events' Realmstone and cores in a bag you stand on into your forge storage, as the stat potions option drinks potions. It's off unless you turn it on.
