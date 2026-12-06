@@ -145,7 +145,16 @@ Hiding from the Scrying Glass becomes a Gilded perk.
 - **Deploys** the world server and the client; nobody is disconnected. Merged in December, the world server's rolling deploy brings the Christmas Nexus in straight away. A client older than this shows the Christmas Nexus with no sky behind it until it updates. No Redis data changes.
 - **The owner:** nothing to do. To keep it off, set `mapEvent` to `none` in the VPS's `wServer.json`; to try it out of season, `Christmas`.
 
+### Behaviour building blocks from Exalted Sanctum
+New behaviours for bosses, ported from Exalted Sanctum (AGPL-3.0, as ours), ahead of porting its dungeons (the Heroic Undead Lair and Infernal Abyss first).
+
+- **What:** `AimedLaser` (a warning shot, then the hit along the same line), `BombPattern` (rings of delayed bombs with a filling ground mark on each spot, turning or aimed), `ShootTurning` (a spiral or sweep per monster that restarts with its state, plus random bursts, shotgun cones and hazards that fire with nobody near), `OrbitSlots` (minions spaced evenly on one turning ring round a centre), `CornerHop` (corner to corner round an anchor) and `HpRaise` (a phase's health floor). `EnemyShot` sends a volley from any point. Their ones we already had equivalents of were left out (SETUP-LOCAL.md lists them).
+- Files: `source/WorldServer/logic/behaviors/AimedLaser.cs`, `BombPattern.cs`, `ShootTurning.cs`, `OrbitSlots.cs`, `CornerHop.cs`, `HpRaise.cs`, `EnemyShot.cs` (all new), `SETUP-LOCAL.md`, `client-rs/AGENTS.md` (a testing note).
+- Deploys the world server; nobody is disconnected. No monster uses them yet, so players see nothing. No Redis data changes.
+- Not done: no dungeon or event uses them yet. Their movement is in our speed units (1 is 5 tiles a second), not Exalted Sanctum's, so speeds need converting when its monsters are ported.
+
 ## Checks
+- Behaviour building blocks: on a test stack, with a throwaway setup (not committed) giving a vault's spawned monster every new behaviour, the bot's `--shots` log showed the laser fan (warning, then the hit a second later, along the 0, +30 and -30 degree lines), `ShootTurning` turning 20 and 12 degrees a volley for each monster separately, and 52 bomb bursts (`Aoe`) with no server errors. The orbiting and corner-hopping were not checked by eye (the one screenshot came before that phase). `dotnet test source\Tests` passes.
 - `cargo test -p bsk-client stars` (3 pass), including the new colour steps.
 - `dotnet test source\Tests` for `RealmLinesTests` and `RealmSnapshots` (19 pass), including a new test of the close cache's numbers and that an event of several kills counts once.
 - `dotnet test source\Tests` for `ElderDungeonsTests`, `EmpoweredEvents` and `PortalSources` (107 pass), including a new test that every portal in `ElderPortals` and its Elder form exist and lead to real worlds, that every Elder dungeon's entrance is mapped, and that a dungeon with no Elder form keeps its portal.

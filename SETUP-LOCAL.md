@@ -737,6 +737,27 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Behaviour building blocks from Exalted Sanctum** (2026-12-06; `logic/behaviors/AimedLaser.cs`,
+  `BombPattern.cs`, `ShootTurning.cs`, `OrbitSlots.cs`, `CornerHop.cs`, `HpRaise.cs`,
+  `EnemyShot.cs`): ported from [Exalted Sanctum](https://github.com/raymondbweaver/exalted-sanctum)
+  (AGPL-3.0, as this repository) for the dungeons and realm events to be ported from it, and for
+  our own bosses. `AimedLaser` fires a harmless warning shot at a player and the hurting one along
+  the same line a set time later (a fan with `offsets`); `BombPattern` throws rings of bombs round
+  the monster that burst after a delay, each spot marked by a filling `GroundMark` circle, the ring
+  turning each volley or aimed at a player; `ShootTurning` is a spiral or sweep kept per monster
+  and restarted with its state (Shoot's `rotateAngle` counts on the behaviour, shared by every
+  monster using it), with random bursts, a shotgun's `aimCone` and `unseen` room hazards;
+  `OrbitSlots` spaces minions of one kind evenly round a centre on one turning ring; `CornerHop`
+  runs between the corners of a square round an anchor; `HpRaise` lifts a phase's health to a
+  floor when the state starts. `EnemyShot` sends one volley from any point, as Shoot does. Their
+  movement speeds follow Follow's and MoveTo's (1 is 5 tiles a second); Exalted Sanctum's speeds
+  are in its own units, so convert them when porting a monster. Not taken, as we have them:
+  PassDamageOnDeath (`TransferDamageOnDeath`), LayGroundOnDeath (`ChangeGroundOnDeath`), HpBelow
+  (`BelowHealth`), AnyHitTransition (`DamageTakenTransition`), ChatTransition
+  (`PlayerTextTransition`), PickUnusedTransition (`FreshRandomTransition`), ShootVolleys (several
+  `Shoot`s) and ShootTurning's lanes (`ShootFormation`). No monster uses them yet; nothing for
+  players or Redis.
+
 - **The Christmas Nexus** (2026-12-06; `tools/build_nexus_christmas.py`, `tools/nexus_garden/christmas.py`, `Shared/resources/MapEvents.cs`, the Rust client's `aurorasky.rs`, `petals.rs`, `islands.rs`): through December the Nexus loads `Exalt/Nexus Islands Christmas.jm` and its floors, a copy of the islands written by `build_nexus_christmas.py` (run by `build_nexus_islands.py` after the islands, so it follows every change to them): grass to snow, the pond to ice, every other ground and the garden's objects frosted or snowcapped (`NX ...`), the trees firs (some lit), the flowers and pond life gone for drifts, presents, snowmen, holly and candy canes by the paths, and the elder cherry the Great Christmas Tree, a model (`nexusChristmasGreatTree.obj`, ten whorls of snowy boughs over a scalloped skirt, baubles, tinsel, lights and a star) with blockers `GREAT_TREE_BLOCKS` round it. Grounds 0xD400 up, objects 0xD500 up (`tools/nexus_garden/christmas_types.json`). *Server:* `MapEvents.Current` picks the event: `serverSettings.mapEvent` when set (`none` turns events off), else by the month in UTC (`MapEvents.Seasons`: `Christmas` in December); `World.MapEventFor` loads the event's copy where one exists, stacked floors too, and a sunset sky (7) becomes the winter one (`SKY_WINTER`, 11). Behind the world proxy, `GameServer` checks once a minute whether the Nexus's event is still the month's and, when not, asks for one rolling restart (`restart.request`), which kicks nobody; so the Nexus turns Christmas on 1 December and back on 1 January by itself. Without the proxy it changes at the next restart. In the Christmas Nexus a player arriving is greeted with where to find the tree. `wServer.json`'s `mapEvent` is empty now (it said `Halloween`, which has no maps left, and would have overridden the month). *Client:* background 11 is a winter night (`aurorasky::draw_winter`: deep blue bands, the aurora's curtains higher, a moon, a sleigh crossing every 75 s), the islands' undersides in `islands::WINTER`, snow falling everywhere instead of petals (`petals.rs`'s snow mode), and model faces with a `GlowTwinkle0`-`3` material twinkle (`bsk_data::model::twinkle`). A client before this one shows no sky behind the Christmas Nexus (it doesn't know background 11) until it updates. Checked on an isolated stack: the winter sky, snow, the frosted islands, the frozen pond, the greeting and the tree.
 
 - **Wisdom in ability damage** (2026-12-06; `Player.WisDamage.cs`, the Rust client's

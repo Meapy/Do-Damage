@@ -149,7 +149,8 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 - `--ping "1;3"`: ping those kinds (0 look, 1 danger, 2 go, 3 loot, 4 help) and log every
   `PingShow`; `--ping ""` only listens.
 - `--shots`: log every enemy volley seen (monster, projectile id, count, spread, angle, damage):
-  `/spawn` a monster in a `/vault` to check its behaviour.
+  `/spawn` a monster in a `/vault` to check its behaviour. Thrown bombs and other ground blasts aren't shots: their
+  bursts show only as `Aoe` in the message counts logged at the end.
 
 ### The client's scripted flags (desktop only)
 
