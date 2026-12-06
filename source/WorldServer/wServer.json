@@ -31,7 +31,7 @@
         "wkndBoost": 0.3,
         "damageEvent": 0,
         "damageEventEnemies": [],
-        "mapEvent": "Halloween",
+        "mapEvent": "",
         "freeGuildsUntil": "2026-12-01T00:00:00Z",
         "nexusAfkMinutes": 20,
         "events": [

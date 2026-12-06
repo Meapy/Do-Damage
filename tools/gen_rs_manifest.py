@@ -135,6 +135,12 @@ RS_ONLY_SETS = [
     ("nexusIslands8x8", "kabam/rotmg/assets/custom/images/NexusIslands8x8.png", 8, 8),
     ("nexusIslands16x16", "kabam/rotmg/assets/custom/images/NexusIslands16x16.png", 16, 16),
     ("nexusIslandsModels128x128", "kabam/rotmg/assets/custom/images/NexusIslandsModels128x128.png", 128, 128),
+    # the Nexus islands at Christmas (tools/build_nexus_christmas.py)
+    ("nexusChristmas8x8", "kabam/rotmg/assets/custom/images/NexusChristmas8x8.png", 8, 8),
+    ("nexusChristmas16x16", "kabam/rotmg/assets/custom/images/NexusChristmas16x16.png", 16, 16),
+    ("nexusChristmas32x32", "kabam/rotmg/assets/custom/images/NexusChristmas32x32.png", 32, 32),
+    ("nexusChristmas48x48", "kabam/rotmg/assets/custom/images/NexusChristmas48x48.png", 48, 48),
+    ("nexusChristmasModels128x128", "kabam/rotmg/assets/custom/images/NexusChristmasModels128x128.png", 128, 128),
     # the Necromantic Relic, the soul bolt and wisp, the ritual's soul and the Wailing Soul
     # (tools/build_resurrection.py)
     ("resurrection8x8", "kabam/rotmg/assets/custom/images/Resurrection8x8.png", 8, 8),
@@ -218,6 +224,7 @@ RS_ONLY_MODELS = [
     # the Nexus islands' bar (tools/build_nexus_islands.py)
     ("NI Bar", "kabam/rotmg/assets/custom/objects/nexusIslandsBar.obj"),
     ("NI Tower Cap", "kabam/rotmg/assets/custom/objects/nexusIslandsTowerCap.obj"),
+    ("NX Great Christmas Tree", "kabam/rotmg/assets/custom/objects/nexusChristmasGreatTree.obj"),
 ]
 # game data only the Rust client loads
 RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",
@@ -225,6 +232,7 @@ RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/Realm2Grounds.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusGardenGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusIslandsGrounds.xml",
+                      "kabam/rotmg/assets/custom/xmls/NexusChristmasGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/BlackBetweenGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/CrucibleGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml"]
@@ -233,6 +241,7 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/Realm2Objects.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusGardenObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusIslandsObjects.xml",
+                      "kabam/rotmg/assets/custom/xmls/NexusChristmasObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/Resurrection.xml",
                       "kabam/rotmg/assets/custom/xmls/BlackBetweenObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/CrucibleObjects.xml",

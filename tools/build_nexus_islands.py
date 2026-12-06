@@ -4,6 +4,8 @@ islands' own art.
 
     python tools/build_nexus_islands.py [--preview <folder>] [--dry-run]
 
+Then builds the Christmas copy of the islands (tools/build_nexus_christmas.py).
+
 Writes `Exalt/Nexus Islands.jm` (the lowest floor) and `Nexus Islands 1.jm` to `3.jm` (the floors
 above it, `FLOOR` tiles apart: the world's `<Levels height="3"/>`), all `SIZE`, and the islands'
 art: NexusIslandsGrounds.xml and NexusIslandsObjects.xml (server and client copies), the sheets
@@ -1178,6 +1180,9 @@ def main():
             cm.save(g, os.path.join(WORLDS, g.name + ".jm"))
     if folder:
         preview(levels, folder)
+    # and the islands at Christmas, from the same floors
+    import build_nexus_christmas
+    build_nexus_christmas.main(levels)
 
 
 if __name__ == "__main__":

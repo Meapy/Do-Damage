@@ -5,6 +5,11 @@
 //! shows wherever there is no ground, as the Black Between's void does (`voidsky.rs`); the
 //! glacier the tomb is cut into hangs into it (`islands::ICE`). Drawn in cells the size of the
 //! art's pixels.
+//!
+//! The Nexus islands at Christmas (`SKY_WINTER`, the world server's while the Christmas map
+//! plays: tools/build_nexus_christmas.py) have the same night, merrier: deep indigo lightening
+//! toward the horizon, the aurora green going red as it rises, a full moon, and now and then a
+//! sleigh drawn by reindeer flying across it, a trail of sparkles behind it (`sleigh`).
 
 use bsk_render::Renderer;
 
@@ -12,6 +17,30 @@ use crate::view::{Camera, TILE_PX};
 
 /// `MapInfo.background` for this sky (Dungeons.xml `<Background>`).
 pub const SKY_AURORA: u8 = 10;
+/// `MapInfo.background` for the Nexus islands at Christmas (World.SKY_WINTER on the server).
+pub const SKY_WINTER: u8 = 11;
+
+/// The winter night's bands, top to bottom: indigo, lighter and violet toward the horizon.
+const WINTER_BANDS: [u32; 12] =
+    [0x080C26, 0x0A102E, 0x0C1436, 0x10183E, 0x141E48, 0x182452, 0x1C2A5A, 0x223062, 0x28366A, 0x2E3C70, 0x343E72, 0x3A4274];
+/// Its aurora's rays go red at their tops: Christmas colours.
+const WINTER_TOP: u32 = 0xE0485E;
+/// The moon: where (0..1 of the window) and its radius in cells; how often the sleigh flies (ms)
+/// and how long it takes to cross (s).
+const MOON: (f32, f32, f32) = (0.78, 0.16, 7.0);
+const SLEIGH_EVERY: i32 = 75_000;
+const SLEIGH_CROSSING: f32 = 16.0;
+/// The sleigh and its reindeer, facing left, one character a cell: r red, w white fur, g gold,
+/// b brown, d dark brown, n Rudolph's nose, s Santa's face.
+const SLEIGH: [&str; 7] = [
+    "..b.b.......b.b...........ww.....",
+    "...bb........bb..........wrrw....",
+    "n.bbb.......bbb.........wwsrr....",
+    ".bbbbbbbbb.bbbbbbbbb...rrrrrrgr..",
+    "..bbbbbbb...bbbbbbb.ggrrrrrrrrrg.",
+    "..b.b..b....b.b..b.....grrrrrrg..",
+    ".d...d.....d...d....gggggggggggg.",
+];
 
 /// The sky's bands from the top of the screen to the bottom.
 const BANDS: [u32; 12] =
@@ -103,6 +132,15 @@ impl AuroraSky {
 
     /// The sky over the whole window, under everything else.
     pub fn draw(&mut self, renderer: &mut Renderer, cam: &Camera, time: i32) {
+        self.draw_night(renderer, cam, time, false);
+    }
+
+    /// The Christmas night over the Nexus islands (`SKY_WINTER`).
+    pub fn draw_winter(&mut self, renderer: &mut Renderer, cam: &Camera, time: i32) {
+        self.draw_night(renderer, cam, time, true);
+    }
+
+    fn draw_night(&mut self, renderer: &mut Renderer, cam: &Camera, time: i32, winter: bool) {
         let (w, h) = renderer.size();
         let cell = ((cam.scale / TILE_PX * 5.0).round() as u32).clamp(2, 12);
         if self.built != (w, h, cell) {
@@ -113,8 +151,9 @@ impl AuroraSky {
         let rows = ch.ceil() as usize;
         let per = (rows as f32 / BANDS.len() as f32).max(1.0);
         let mut y = 0usize;
-        for (i, &c) in BANDS.iter().enumerate() {
-            let end = if i + 1 == BANDS.len() { rows } else { ((i + 1) as f32 * per).round() as usize };
+        let bands = if winter { &WINTER_BANDS } else { &BANDS };
+        for (i, &c) in bands.iter().enumerate() {
+            let end = if i + 1 == bands.len() { rows } else { ((i + 1) as f32 * per).round() as usize };
             if end > y {
                 renderer.fill(0.0, y as f32 * px, w as f32, (end - y) as f32 * px, c, 1.0);
             }
@@ -131,7 +170,13 @@ impl AuroraSky {
                 renderer.fill(s.x * px, (s.y - 1.0) * px, px, 3.0 * px, colour, a * 0.3);
             }
         }
-        self.curtains(renderer, cw, ch, px, secs);
+        if winter {
+            moon(renderer, cw, ch, px);
+        }
+        self.curtains(renderer, cw, ch, px, secs, if winter { WINTER_TOP } else { TOP });
+        if winter {
+            sleigh(renderer, cw, ch, px, time);
+        }
         // ice mist low down, breathing
         let mist_rows = (ch * 0.22).ceil() as i32;
         for i in 0..mist_rows {
@@ -150,7 +195,7 @@ impl AuroraSky {
 
     /// The aurora's curtains: each a hem winding across the sky and drifting, rays standing up
     /// off it, brightest at the hem, green going violet as they rise; the light ripples along.
-    fn curtains(&self, renderer: &mut Renderer, cw: f32, ch: f32, px: f32, secs: f32) {
+    fn curtains(&self, renderer: &mut Renderer, cw: f32, ch: f32, px: f32, secs: f32, top: u32) {
         const SEGMENTS: usize = 6;
         let cols = cw.ceil() as i32;
         for &(height, amp, wave, drift, rays, bright) in &CURTAINS {
@@ -178,11 +223,83 @@ impl AuroraSky {
                 let seg = tall / SEGMENTS as f32;
                 for s in 0..SEGMENTS {
                     let k = s as f32 / SEGMENTS as f32;
-                    let colour = if k < 0.5 { mix(HEM, RAY, k * 2.0) } else { mix(RAY, TOP, (k - 0.5) * 2.0) };
+                    let colour = if k < 0.5 { mix(HEM, RAY, k * 2.0) } else { mix(RAY, top, (k - 0.5) * 2.0) };
                     let top = hem - seg * (s + 1) as f32;
                     renderer.fill(xf * px, top.floor() * px, px, seg.ceil() * px, colour, a * 0.45 * (1.0 - k).powf(1.3));
                 }
             }
         }
+    }
+}
+
+/// A full moon, pale and cratered, lit from the left, in a halo.
+fn moon(renderer: &mut Renderer, cw: f32, ch: f32, px: f32) {
+    let (mx, my, r) = (MOON.0 * cw, MOON.1 * ch, MOON.2);
+    let reach = (r * 2.6).ceil() as i32;
+    for dy in -reach..=reach {
+        for dx in -reach..=reach {
+            let d = ((dx * dx + dy * dy) as f32).sqrt();
+            let (x, y) = ((mx + dx as f32).floor(), (my + dy as f32).floor());
+            if d <= r {
+                // lit from the left, a few darker seas on its face
+                let lit = 0.82 + 0.18 * (-(dx as f32) / r).clamp(-1.0, 1.0);
+                let sea = [(-2.0, -2.0, 1.6), (2.0, 1.0, 2.0), (-1.0, 3.0, 1.2)]
+                    .iter()
+                    .any(|&(sx, sy, sr): &(f32, f32, f32)| (dx as f32 - sx).powi(2) + (dy as f32 - sy).powi(2) <= sr * sr);
+                let colour = if sea { mix(0xC8D0E4, 0xF4F2E8, lit - 0.35) } else { mix(0xD8DEEC, 0xFFFDF2, lit) };
+                renderer.fill(x * px, y * px, px, px, colour, 1.0);
+            } else {
+                let a = 0.16 * (1.0 - (d - r) / (reach as f32 - r)).max(0.0).powf(1.8);
+                if a > 0.01 {
+                    renderer.fill(x * px, y * px, px, px, 0xDCE6FF, a);
+                }
+            }
+        }
+    }
+}
+
+/// Every `SLEIGH_EVERY` ms the sleigh flies across the sky, right to left past the moon, rising
+/// and falling gently, its reindeer's legs at a gallop, sparkles trailing behind it.
+fn sleigh(renderer: &mut Renderer, cw: f32, ch: f32, px: f32, time: i32) {
+    let t = time.rem_euclid(SLEIGH_EVERY) as f32 / 1000.0;
+    if t > SLEIGH_CROSSING {
+        return;
+    }
+    let k = t / SLEIGH_CROSSING;
+    let w = SLEIGH[0].len() as f32;
+    let x0 = cw + 4.0 - k * (cw + w + 30.0);
+    let y0 = (MOON.1 * ch - 2.0 + (k * 9.0).sin() * 3.0 - k * 4.0).floor();
+    let gallop = (time / 160) % 2 == 0;
+    for (row, line) in SLEIGH.iter().enumerate() {
+        for (col, c) in line.chars().enumerate() {
+            let colour = match c {
+                'r' => 0xC8283A,
+                'w' => 0xF4F4F8,
+                'g' => 0xF2C84A,
+                'b' => 0x8A5A3A,
+                'd' => 0x5A3A26,
+                'n' => 0xFF3040,
+                's' => 0xF2C8A0,
+                _ => continue,
+            };
+            // the reindeer's legs (their bottom two rows) step as they gallop
+            let dx = if row >= 5 && col < 20 && gallop { 1.0 } else { 0.0 };
+            renderer.fill((x0 + col as f32 + dx).floor() * px, (y0 + row as f32) * px, px, px, colour, 1.0);
+        }
+    }
+    // Rudolph's nose glows
+    renderer.fill(((x0 - 1.0).floor()) * px, (y0 + 1.0) * px, 3.0 * px, 3.0 * px, 0xFF4050, 0.35);
+    // the reins from the sleigh to the reindeer
+    for col in 4..22 {
+        renderer.fill((x0 + col as f32).floor() * px, (y0 + 3.0) * px, px, px, 0xB08A50, 0.5);
+    }
+    // a trail of sparkles behind the sleigh, fading
+    for i in 0..26 {
+        let back = i as f32 * 1.7;
+        let x = x0 + w + back;
+        let y = y0 + 5.0 + (back * 0.35 + t * 6.0).sin() * 1.5 + back * 0.12;
+        let a = (1.0 - i as f32 / 26.0) * (0.55 + 0.45 * (t * 9.0 + i as f32 * 1.3).sin());
+        let colour = if i % 3 == 0 { 0xFFFFFF } else { 0xFFE08A };
+        renderer.fill(x.floor() * px, y.floor() * px, px, px, colour, a.max(0.0));
     }
 }

@@ -63,6 +63,9 @@ pub const CRUCIBLE: Style = Style { rock: "Crucible Underside Rock", soil: "Cruc
 /// The Ice Tomb over its polar abyss (tools/build_ice_tomb.py): the glacier it is cut into, blue
 /// ice streaked with light under a band of snow, fading into the night.
 pub const ICE: Style = Style { rock: "Ice Tomb Underside Rock", soil: "Ice Tomb Underside Rim", haze: 0x081430 };
+/// The Nexus islands at Christmas (tools/build_nexus_christmas.py): the same rock under a band of
+/// snow over soil, fading into the winter night's horizon.
+pub const WINTER: Style = Style { rock: "NI Sky Rock", soil: "NX Island Rim", haze: 0x343E72 };
 
 /// A side of a column of rock, from a to b (going round its square clockwise), from `top` down to
 /// `bottom`: `deep` how deep its foot is (0 to 1 of `MAX_DEPTH`, for the haze), `tone` its stone's

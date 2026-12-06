@@ -1634,6 +1634,36 @@
    "h": 128
   },
   {
+   "name": "nexusChristmas8x8",
+   "file": "kabam/rotmg/assets/custom/images/NexusChristmas8x8.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "name": "nexusChristmas16x16",
+   "file": "kabam/rotmg/assets/custom/images/NexusChristmas16x16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "nexusChristmas32x32",
+   "file": "kabam/rotmg/assets/custom/images/NexusChristmas32x32.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "nexusChristmas48x48",
+   "file": "kabam/rotmg/assets/custom/images/NexusChristmas48x48.png",
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "nexusChristmasModels128x128",
+   "file": "kabam/rotmg/assets/custom/images/NexusChristmasModels128x128.png",
+   "w": 128,
+   "h": 128
+  },
+  {
    "name": "resurrection8x8",
    "file": "kabam/rotmg/assets/custom/images/Resurrection8x8.png",
    "w": 8,
@@ -3796,6 +3826,10 @@
   {
    "name": "NI Tower Cap",
    "file": "kabam/rotmg/assets/custom/objects/nexusIslandsTowerCap.obj"
+  },
+  {
+   "name": "NX Great Christmas Tree",
+   "file": "kabam/rotmg/assets/custom/objects/nexusChristmasGreatTree.obj"
   }
  ],
  "particles": "kabam/rotmg/assets/prod/objects/particles.dat",
@@ -3835,6 +3869,7 @@
   "kabam/rotmg/assets/custom/xmls/Realm2Grounds.xml",
   "kabam/rotmg/assets/custom/xmls/NexusGardenGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/NexusIslandsGrounds.xml",
+  "kabam/rotmg/assets/custom/xmls/NexusChristmasGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/BlackBetweenGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/CrucibleGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml"
@@ -3954,6 +3989,7 @@
   "kabam/rotmg/assets/custom/xmls/Realm2Objects.xml",
   "kabam/rotmg/assets/custom/xmls/NexusGardenObjects.xml",
   "kabam/rotmg/assets/custom/xmls/NexusIslandsObjects.xml",
+  "kabam/rotmg/assets/custom/xmls/NexusChristmasObjects.xml",
   "kabam/rotmg/assets/custom/xmls/Resurrection.xml",
   "kabam/rotmg/assets/custom/xmls/BlackBetweenObjects.xml",
   "kabam/rotmg/assets/custom/xmls/CrucibleObjects.xml",

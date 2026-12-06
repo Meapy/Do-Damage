@@ -34,6 +34,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Realm Pass
 - **Hiding from the Scrying Glass is a Gilded perk:** `/glass off` now needs a Gilded pass, and keeps you off the glass only while your pass is Gilded; everyone else may be shown there.
 
+### The Nexus
+- **A Christmas Nexus all December:** the Nexus is snowed in until the end of the month: snow falls, the islands are frosted and the pond frozen under a winter night with northern lights, a full moon and the odd sleigh crossing it, the cherry trees are firs hung with lights and baubles, with presents, snowmen, candy canes and holly about, and the elder cherry is the Great Christmas Tree, ten tiles of snowy boughs with twinkling lights and a star. On 1 January the Nexus is itself again.
+
 ### Items
 - **Tidier ability tooltips:** reaches and durations are rounded to two places (the Bard's Finale said 4.800000000000001 sqrs).
 - **Dreadstump's Drowned Cutlass weaker:** its Broadside cannonball, every 6th hit, now deals 1.5 times the hit rather than 3 times.

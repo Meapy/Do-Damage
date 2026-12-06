@@ -1314,6 +1314,10 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
             ground.aurora_sky.draw(renderer, &cam, scene.time);
             Some(&crate::islands::ICE)
         }
+        crate::aurorasky::SKY_WINTER => {
+            ground.aurora_sky.draw_winter(renderer, &cam, scene.time);
+            Some(&crate::islands::WINTER)
+        }
         _ => None,
     };
     if let Some(style) = islands {
@@ -2153,7 +2157,11 @@ fn draw_model(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &Obje
         if u[0] * v[1] - u[1] * v[0] < 0.0 {
             continue;
         }
-        let shade = if face.glow { 1.0 } else { shade_with(normal(world[i0], world[i1], world[il]), contrast) };
+        let shade = match face.twinkle {
+            Some(turn) => bsk_data::model::twinkle(turn, scene.time),
+            None if face.glow => 1.0,
+            None => shade_with(normal(world[i0], world[i1], world[il]), contrast),
+        };
         let (src, tint) = match (face.textured, texture) {
             (true, Some(t)) => (t, Tint { mul: [shade, shade, shade, alpha], add: [0.0; 3] }),
             _ => {

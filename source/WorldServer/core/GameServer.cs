@@ -155,6 +155,8 @@ namespace WorldServer.core
             var restart = false;
             var restartRequested = false;
             var nextRestartRequest = RestartCloseTime;
+            var nextMapEventCheck = utcNow;
+            var mapEventRestart = false;
 
             // a world thread stuck in its loop: a rolling restart (behind the proxy) and a dump
             Watchdog = new WorldWatchdog(this, () => TryWriteFile(RESTART_REQUEST, ""));
@@ -178,6 +180,21 @@ namespace WorldServer.core
                         restartRequested = true;
                         nextRestartRequest = DateTime.UtcNow.AddMinutes(30);
                         TryWriteFile(RESTART_REQUEST, "");
+                    }
+                    // the season's maps changed (MapEvents: the Christmas Nexus on 1 December, back
+                    // to the islands on 1 January): a rolling restart, so the Nexus is made anew
+                    // with them and nobody is kicked
+                    if (!Draining && !mapEventRestart && DateTime.UtcNow >= nextMapEventCheck)
+                    {
+                        nextMapEventCheck = DateTime.UtcNow.AddMinutes(1);
+                        var nexus = WorldManager.Nexus;
+                        if (nexus?.BaseMap != null && nexus.MapEventFor(nexus.BaseMap, DateTime.UtcNow) != nexus.MapEvent)
+                        {
+                            Log.Info($"The Nexus's map event changed (\"{nexus.MapEvent}\" now \"{nexus.MapEventFor(nexus.BaseMap, DateTime.UtcNow)}\"): asking the world proxy for a rolling restart.");
+                            mapEventRestart = restartRequested = true;
+                            nextRestartRequest = DateTime.UtcNow.AddMinutes(30);
+                            TryWriteFile(RESTART_REQUEST, "");
+                        }
                     }
                     if (DrainTick())
                         break;

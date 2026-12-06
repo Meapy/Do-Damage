@@ -40,6 +40,15 @@ namespace WorldServer.core.worlds
         public bool IsRealm { get; set; }
         public bool AllowTeleport { get; protected set; }
         public byte Background { get; protected set; }
+        // The event whose copy of the map this world plays ("Christmas"; MapEvents), empty for
+        // the map as it is
+        public string MapEvent { get; private set; } = "";
+        // the map it was made from, before any event's copy (MapEventFor)
+        public string BaseMap { get; private set; }
+        // MapInfo's background for the islands' sunset sky (Worlds.xml), and the winter night
+        // the Rust client draws over them at Christmas (aurorasky.rs) instead
+        public const byte SKY_SUNSET = 7;
+        public const byte SKY_WINTER = 11;
         public byte Blocking { get; protected set; }
         public string Music { get; set; }
         public byte Difficulty { get; protected set; }
@@ -892,14 +901,16 @@ namespace WorldServer.core.worlds
         public virtual bool LoadMapFromData(WorldResource worldResource)
         {
             var map = worldResource.MapJM[Random.Shared.Next(0, worldResource.MapJM.Count)];
-            var mapEvent = GameServer.Configuration.serverSettings.mapEvent;
-            // a world of floors has no event copies (the Nexus islands, for now)
             var stacked = worldResource.LevelHeight > 0 && map.EndsWith(".jm");
-            if (!string.IsNullOrEmpty(mapEvent) && map.EndsWith(".jm") && !stacked)
+            BaseMap = map;
+            // the event's copy, where there is one (its floors too: "<map> <event> 1.jm" and up)
+            var mapEvent = MapEventFor(map, DateTime.UtcNow);
+            if (mapEvent.Length > 0)
             {
-                var eventMap = $"{map[..^3]} {mapEvent}.jm";
-                if (GameServer.Resources.GameData.GetWorldData(eventMap) != null)
-                    map = eventMap;
+                map = MapEvents.EventMap(map, mapEvent);
+                MapEvent = mapEvent;
+                if (mapEvent == MapEvents.Christmas && Background == SKY_SUNSET)
+                    Background = SKY_WINTER;
             }
             var data = GameServer.Resources.GameData.GetWorldData(map);
             if (data == null)
@@ -916,6 +927,15 @@ namespace WorldServer.core.worlds
                 }
             }
             return true;
+        }
+
+        // The event whose copy of `map` would play at `utcNow` (MapEvents), empty if none or it
+        // has no copy
+        public string MapEventFor(string map, DateTime utcNow)
+        {
+            var mapEvent = MapEvents.Current(GameServer.Configuration.serverSettings.mapEvent, utcNow);
+            var eventMap = MapEvents.EventMap(map, mapEvent);
+            return eventMap != null && GameServer.Resources.GameData.GetWorldData(eventMap) != null ? mapEvent : "";
         }
 
         public virtual void Init()
