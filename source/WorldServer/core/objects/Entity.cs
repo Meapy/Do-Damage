@@ -398,7 +398,7 @@ namespace WorldServer.core.objects
             while (state != null)
             {
                 foreach (var t in state.Transitions.OfType<PlayerTextTransition>())
-                    t.OnChatReceived(player, text);
+                    t.OnChatReceived(this, player, text);
 
                 state = state.Parent;
             }

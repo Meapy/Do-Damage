@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 using WorldServer.core.objects;
 using WorldServer.core.worlds;
 using WorldServer.utils;
@@ -8,15 +7,14 @@ namespace WorldServer.logic.transitions
 {
     internal class PlayerTextTransition : Transition
     {
-        //State storage: none
+        // State storage: the player whose last chat line matched, per monster. One transition
+        // serves every monster of a kind, so the match can't be kept on the transition: a line
+        // said to one would move them all, in every world. It's used once: the monster that
+        // moves on forgets it, so coming back to the state needs the words said again.
 
         private readonly double? _distSqr;
-        private readonly string _regex;
+        private readonly Regex _regex;
         private readonly bool _setAttackTarget;
-        private readonly bool _ignoreCase;
-
-        private bool _transition;
-        private Player _player;
 
         public PlayerTextTransition(
             string targetState,
@@ -28,40 +26,36 @@ namespace WorldServer.logic.transitions
         {
             if (dist != null)
                 _distSqr = dist.Value * dist.Value;
-            _regex = regex;
+            _regex = new Regex(regex, ignoreCase ? RegexOptions.IgnoreCase : RegexOptions.None);
             _setAttackTarget = setAttackTarget;
-            _ignoreCase = ignoreCase;
         }
 
         protected override bool TickCore(Entity host, TickTime time, ref object state)
         {
-            if (host == null || host.World == null || _transition == false
-                || _player == null || !host.World.GetPlayers().Contains(_player))
+            if (host?.World == null || state is not Player player)
+                return false;
+            if (player.World != host.World)
+            {
+                state = null;
+                return false;
+            }
+
+            if (_distSqr != null && MathsUtils.DistSqr(player.X, player.Y, host.X, host.Y) > _distSqr)
                 return false;
 
-            host.AttackTarget = _setAttackTarget ? _player : null;
-
-            if (_distSqr != null)
-                return MathsUtils.DistSqr(_player.X, _player.Y, host.X, host.Y) <= _distSqr;
+            host.AttackTarget = _setAttackTarget ? player : null;
+            state = null;
             return true;
         }
 
-        public void OnChatReceived(Player player, string text)
+        // Entity.OnChatTextReceived, on the world's thread: a matching line marks this monster's
+        // transition, any other line clears it, as before
+        public void OnChatReceived(Entity host, Player player, string text)
         {
-            var rgx = _ignoreCase
-                ? new Regex(_regex, RegexOptions.IgnoreCase)
-                : new Regex(_regex);
-
-            var match = rgx.Match(text);
-            if (!match.Success)
-            {
-                _transition = false;
-                _player = null;
-                return;
-            }
-
-            _transition = true;
-            _player = player;
+            if (_regex.IsMatch(text))
+                host.StateStorage[this] = player;
+            else
+                host.StateStorage.Remove(this);
         }
     }
 }

@@ -137,14 +137,16 @@ namespace Tests
         // One Shoot is shared by every monster of a kind, so what changes as it fires (the cooldown,
         // how far rotateAngle has turned) lives in the monster's state storage. A field that changes
         // would turn every monster's pattern together and carry it from one phase into the next.
+        // PlayerTextTransition likewise keeps the chat line that matched per monster.
         [Theory]
         [InlineData("Shoot")]
         [InlineData("AllyShoot")]
         [InlineData("ShootTurning")]
         [InlineData("ShootFormation")]
+        [InlineData("transitions.PlayerTextTransition")]
         public void ShootersKeepNothingSharedBetweenMonsters(string name)
         {
-            var type = typeof(BehaviorDb).Assembly.GetType("WorldServer.logic.behaviors." + name);
+            var type = typeof(BehaviorDb).Assembly.GetType("WorldServer.logic." + (name.Contains('.') ? name : "behaviors." + name));
             Assert.NotNull(type);
             var changing = type.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
                 .Where(f => !f.IsInitOnly)

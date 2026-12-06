@@ -51,6 +51,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Fixes
 - Groups were disconnected together ("An error occurred while processing data from your client") when a shot hit something near the edge of the map.
 - Monsters' turning shot patterns (spirals, wheels, rotating rings) no longer turn together for every monster of a kind or carry on where the last phase left off: each monster turns its own from the start of each phase, as the fight was written.
+- Monsters that wait for words (the Haunted Cemetery's "ready", the Master Rat's riddles, the Ocean Trench's prize) now go by what's said to each of them: words said earlier, or by a player in another dungeon, no longer set one off or cancel it.
 
 ## 2.7.1 (2026-12-04)
 
