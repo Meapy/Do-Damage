@@ -59,6 +59,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Deaths Saved without admins:** the Legends' Deaths Saved no longer lists admins.
 - **The white rank star is for 150 stars:** your star only turns white when every class quest of every class is done (150 stars); the eight colours below it are spread evenly up to there.
 - **Death replays show the keys pressed:** in the corner of the picture, the way they walked, the mouse while they shot, the ability and the Nexus key light up as they were held, so you can see whether they tried to get out.
+- **Choose what the chat shows:** while you type, **Show** at the right end of the chat box opens a list of All, Local, Guild, Party and System (the game's own lines: notices such as a dungeon opening, what NPCs and bosses say, the Support Bot, help). All are ticked; untick one to hide its lines, and it stays that way. The answer to a command you've just typed always shows, and the tabs above the box still pick where you speak.
 - **Monsters and loot stay on screen round corners:** in a dungeon, a monster, loot bag or portal you've seen no longer vanishes when a wall, a corner or a pillar comes between you: it stays on screen, moving, while it's within your view. One you haven't seen yet still shows only once you can see it.
 
 ### Fixes

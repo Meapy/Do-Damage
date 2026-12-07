@@ -839,6 +839,15 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   the object, so unexplored rooms stay hidden. Worlds without line of sight (the realms, the
   Nexus) are unchanged. World server only; nothing in Redis.
 
+- **The chat's Show list** (2026-12-07; `client-rs/app/src/hud.rs` `ChatKind`, `draw_show_button`,
+  `draw_show_menu`; `options.rs` `chatShown`; `game.rs` `asked_at`): a Show button at the chat
+  box's right end, while typing, opens a list of the kinds of line to show: the four channels
+  (`channel_of`) and System, the game's own lines in Local (named "", "&", `*Client*`, `*Help*`,
+  `*Error*`, `#...` or `@...`: notices, NPCs, bosses, the Support Bot). All shown to begin with;
+  the ticks are saved as a bit mask. A line among "", "&", `*Help*` and `*Error*` within 3 s of a
+  command we sent is its answer (`ChatLine::reply`) and shows whatever is hidden. The channel
+  tabs above the box still pick where a line goes. Client only.
+
 - **The Duat, the Black Between: Part II, for admins to test** (2026-12-07; `tools/build_duat.py`
   with `tools/duat/` (tiles, figures, music), `BehaviorDb.Duat.cs`, `logic/behaviors/Duat*.cs`,
   `core/objects/DuatReflection.cs`, `Player.Unmade.cs`, `commands/admin/Command.Duat.cs`,

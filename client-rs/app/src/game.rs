@@ -221,6 +221,9 @@ pub struct Game {
     pub counts: std::collections::BTreeMap<&'static str, u32>,
     /// Chat, oldest first (kept across worlds, as the AIR client's TextBox is).
     pub chat: Vec<crate::hud::ChatLine>,
+    /// When we last sent a command (a line starting `/`), ms: the server's lines that come in
+    /// the next `REPLY_MS` answer it, and show even while the chat hides the game's own lines.
+    asked_at: i32,
     /// A new version is ready: the next portal's Reconnect is kept in `held` for it, not
     /// followed (see `update.rs`).
     pub hold_reconnect: bool,
@@ -427,6 +430,8 @@ const TELEPORT_REFUSAL_MS: i32 = 3_000;
 
 /// How many chat lines to keep.
 const CHAT_KEEP: usize = 500;
+/// How long after a command the server's lines count as its answer, ms (`Game::asked_at`).
+const REPLY_MS: i32 = 3000;
 
 /// How long a community claim's chat lines wait for its answer before they go anyway (ms).
 const CLAIM_HOLD_MS: i32 = 5000;
@@ -542,6 +547,7 @@ impl Game {
             last_invisible: i32::MIN / 2,
             counts: Default::default(),
             chat: Vec::new(),
+            asked_at: i32::MIN / 2,
             hold_reconnect: false,
             held: None,
             fallback_to_nexus: false,
@@ -1415,6 +1421,7 @@ impl Game {
             stars,
             title: 0,
             at: now,
+            reply: matches!(name, "" | "&" | "*Help*" | "*Error*") && now.saturating_sub(self.asked_at) <= REPLY_MS,
         });
         if self.chat.len() > CHAT_KEEP {
             self.chat.drain(..self.chat.len() - CHAT_KEEP);
@@ -1426,6 +1433,9 @@ impl Game {
     /// see-through or back, to see what is under them.
     pub fn say(&mut self, text: &str) {
         let text = text.trim();
+        if text.starts_with('/') {
+            self.asked_at = self.now;
+        }
         if let Some(world) = self.world.as_mut().filter(|w| w.levels.is_some() && text.eq_ignore_ascii_case("/floors")) {
             world.see_through = !world.see_through;
             let line = if world.see_through { "The floors are see-through: you can see what is under them." } else { "The floors are solid again." };
