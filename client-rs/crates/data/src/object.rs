@@ -80,6 +80,9 @@ pub struct ProjectileDesc {
     pub boomerang: bool,
     pub amplitude: f64,
     pub frequency: f64,
+    /// `<ZigZag/>`: its `amplitude` sways it in straight strokes with sharp turns (a triangle
+    /// wave of the same height and `frequency`) rather than smoothly.
+    pub zigzag: bool,
     pub magnitude: f64,
     /// `<TurnRate>`: degrees a second it turns as it flies (positive: towards larger angles,
     /// clockwise on screen), so it goes round a circle; a whole turn in its lifetime brings it
@@ -125,6 +128,7 @@ impl ProjectileDesc {
             boomerang: xml.has("Boomerang"),
             amplitude: xml.number("Amplitude", 0.0),
             frequency: xml.number("Frequency", 1.0),
+            zigzag: xml.has("ZigZag"),
             magnitude: xml.number("Magnitude", 3.0),
             turn_rate: xml.number("TurnRate", 0.0),
             harmless: xml.has("Harmless"),

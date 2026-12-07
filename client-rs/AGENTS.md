@@ -227,10 +227,17 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   `PlayerShoot`; `--hold i:100` (autofire) with `--mouse` does. The `--hold` steps start at the
   first world joined, after `--shot-after`'s clock has started, so keep a leading `--hold -:<ms>`
   short (3000). Your Lil' Oryx pet fights the vault's dummy too (its grey blades fly from where
-  you stand, its hits count in `EnemyHit`), so neither shows that you fired. To hit the Training
-  Dummy with a sword: `--size 1280x720 --say "/vault" --mouse 320,530 --hold -:3000 --hold i:100`
-  (read its place off a first `--shot`; `/position` says where you stand).
-- **`/autoaim` toggles:** with `--aim auto` already on, saying it turns it off.
+  you stand, its hits count in `EnemyHit`), so neither shows that you fired. A test stack gives
+  every character a Lil' Oryx in each world (`TestStackStart`), so clearing `petId` doesn't take
+  it away. Its readings on the dummy repeat from run to run (20,057, 21,683, 17,888...): for a
+  weapon's damage a second, take a run without firing and subtract. To hit the Training Dummy with
+  a sword: `--size 1280x720 --say "/vault" --mouse 320,530 --hold -:3000 --hold i:100` (read its
+  place off a first `--shot`; `/position` says where you stand). Standing on it, every shot hits:
+  `--say "/vault;;/tq Training Dummy" --aim auto --hold -:6000 --hold f:40000`.
+- **`/autoaim` toggles, and stays on for the account between runs:** a second run with
+  `--aim auto` turns it off, and `f` then fires nowhere near. Look for "Auto-aim on" in the log.
+  When the last run left it on, start `--say` with `/autoaim`: the flag's own turns it off, and
+  yours turns it back on.
 - **Teleports:** `/tq <id>` lands beside the object; teleporting onto ground no one can walk on is
   refused by the client without a word. A random-layout dungeon's rooms differ each run, so reach
   one with `/tq <an object in it>` (`Lake Heart`, `Chasm Heart`, a keeper) and expect "There is

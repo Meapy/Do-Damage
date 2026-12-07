@@ -23,6 +23,9 @@ namespace Shared.resources
         public bool PassesCover;
         public float Speed;
         public bool Wavy;
+        // <ZigZag/>: its Amplitude sways it in straight strokes with sharp turns (a triangle wave
+        // of the same height and Frequency) rather than smoothly
+        public bool ZigZag;
         // a bleed on the enemy it hits (pets' shots): <Bleed duration="seconds">total damage</Bleed>
         public int BleedDamage;
         public int BleedDurationMS;
@@ -62,11 +65,16 @@ namespace Shared.resources
             PassesCover = e.HasElement("PassesCover");
             ArmorPiercing = e.HasElement("ArmorPiercing");
             Wavy = e.HasElement("Wavy");
+            ZigZag = e.HasElement("ZigZag");
             Parametric = e.HasElement("Parametric");
             Boomerang = e.HasElement("Boomerang");
             Amplitude = e.GetValue<float>("Amplitude", 0);
             Frequency = e.GetValue<float>("Frequency", 1);
             Magnitude = e.GetValue<float>("Magnitude", 3);
         }
+
+        // how far its Amplitude sways it at `turn` (radians): a sine, or with ZigZag a triangle wave
+        // through the same points, from -1 to 1
+        public double Sway(double turn) => ZigZag ? 2 / System.Math.PI * System.Math.Asin(System.Math.Sin(turn)) : System.Math.Sin(turn);
     }
 }

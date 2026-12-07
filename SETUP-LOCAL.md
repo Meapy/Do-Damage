@@ -894,6 +894,24 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   tall he stands. Older clients see the flash and the shake. Try them with `--effect 309` (both,
   at his size) and `310`. World server and client deploy together; nothing in Redis.
 
+- **Kheperu's bow and dagger, the Duat's first whites** (2026-12-07; `tools/build_duat.py`
+  `whites`, `tools/duat/items16.py`, `ProjectileDesc.cs`, `ValidatedProjectile.cs`, the Rust
+  client's `data/src/object.rs` and `world/src/combat.rs`): their icons and shots are 16x16 on
+  `duat16x16`, drawn as big as 8x8 ones. The Bow of the Rolling Sun (slot 3) shoots as the Admin
+  Bow does: six arrows 6 degrees apart, `Amplitude` 0.27, speed 180 for 600 ms, `MultiHit` and
+  `PassesCover`, 100 each, rate 1.04, +8 Attack +10 Dexterity. Standing on the Training Dummy, a
+  maxed Archer does 9,070 a second with it (the Enthroned Bow 4,550 there). The Dagger of the Two
+  Eternities (slot 2) fires two shots from the same point (`ArcGap` 0, `VolleyProjectiles` 0,1:
+  the Fang of Djet and the Fang of Neheh), 165-195 each, rate 1.15, speed 140 for 400 ms (a tiered
+  dagger's 5.6 tiles), `Amplitude` 0.55, `Frequency` 2.5 and the new `<ZigZag/>`, +8 Attack +10
+  Dexterity. A maxed Rogue does about 6,000 a second with it (the Enthroned Dagger about 3,300,
+  the Corruption Cutter 4,000). `<ZigZag/>` makes a shot's sideways sway go in straight strokes
+  (a triangle wave) instead of a sine, `ProjectileDesc.Sway` on the server and the same in
+  `combat.rs`. The pair start on opposite sides, as a staff's do, so they cross and cross again
+  in sharp turns. Types 0x8F2E-0x8F32. The Duat's whites drop at 1 in 50 each (see below). World
+  server and client deploy together: an older client draws a `<ZigZag/>` shot as a wave, and the
+  server checks its hits along the zig-zag.
+
 - **The Duat, the Black Between: Part II, for admins to test** (2026-12-07; `tools/build_duat.py`
   with `tools/duat/` (tiles, figures, music), `BehaviorDb.Duat.cs`, `logic/behaviors/Duat*.cs`,
   `core/objects/DuatReflection.cs`, `Player.Unmade.cs`, `commands/admin/Command.Duat.cs`,

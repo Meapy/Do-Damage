@@ -49,7 +49,7 @@ import xml.etree.ElementTree as ET
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from duat import figures, tiles  # noqa: E402
+from duat import figures, items16, tiles  # noqa: E402
 from build_black_between import Grid, Chars, sub, texture, write_xml  # noqa: E402
 import build_black_between as bbb  # noqa: E402
 
@@ -503,6 +503,81 @@ def objects(types, s8, s16, s32, c16, c32):
 
 
 # ------------------------------------------------------------------------------------------------
+# the Duat's whites: each 1 in 50 for whoever helped beat what drops it (Duat.cs DuatLoot), in a
+# white bag; their icons and shots 16x16 (duat/items16.py)
+
+def weapon(types, s16, name, slot, text, rof, shots, num=1, arc=0, stats=(), sound=None, extra=()):
+    e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
+    sub(e, "Class", "Equipment")
+    sub(e, "Item")
+    texture(e, SHEET16[0], s16.add(items16.ICONS[name]()))
+    sub(e, "SlotType", slot)
+    sub(e, "Description", text)
+    sub(e, "RateOfFire", rof)
+    if sound:
+        sub(e, "Sound", sound)
+    for p in shots:
+        e.append(p)
+    if num > 1:
+        sub(e, "NumProjectiles", num)
+        sub(e, "ArcGap", arc)
+    for tag, value in extra:
+        sub(e, tag, value)
+    for stat, amount in stats:
+        sub(e, "ActivateOnEquip", "IncrementStat", stat=bbb.STAT[stat], amount=amount)
+    sub(e, "BagType", 6)
+    sub(e, "FameBonus", 6)
+    return e
+
+
+def mine(pid, obj, damage, speed, life, multi=False, cover=False, amplitude=None, frequency=None, zigzag=False):
+    """A player's shot: `damage` a number or (least, most)."""
+    p = ET.Element("Projectile", {"id": str(pid)})
+    sub(p, "ObjectId", obj)
+    lo, hi = damage if isinstance(damage, tuple) else (damage, damage)
+    sub(p, "MinDamage", lo)
+    sub(p, "MaxDamage", hi)
+    sub(p, "Speed", speed)
+    sub(p, "LifetimeMS", life)
+    if amplitude is not None:
+        sub(p, "Amplitude", amplitude)
+        sub(p, "Frequency", frequency)
+    if zigzag:
+        sub(p, "ZigZag")
+    if multi:
+        sub(p, "MultiHit")
+    if cover:
+        sub(p, "PassesCover")
+    return p
+
+
+def whites(types, s16):
+    out = []
+    for name, fn in items16.SHOTS.items():
+        e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
+        sub(e, "Class", "Projectile")
+        texture(e, SHEET16[0], s16.add(fn()))
+        out.append(e)
+    # Kheperu's own. The bow shoots as the Admin Bow does, six arrows weaving through everything
+    # in their way, 100 each: about 9,000 a second on a maxed Archer standing on the target (the
+    # Enthroned Bow about 5,000); the best dagger, two fangs crossing in hard zig-zags (<ZigZag>),
+    # at a tiered dagger's range
+    out.append(weapon(types, s16, "Bow of the Rolling Sun", 3,
+                      "Kheperu's own bow, strung across the sky. Its six arrows weave as the sun rolls, "
+                      "pass through trees and go on through every enemy in their way.",
+                      1.04, [mine(0, "Rolling Sun Arrow", 100, 180, 600, multi=True, cover=True, amplitude=0.27, frequency=1)],
+                      num=6, arc=6, stats=[("ATT", 8), ("DEX", 10)], sound="weapon/golden_bow"))
+    out.append(weapon(types, s16, "Dagger of the Two Eternities", 2,
+                      "Kheperu's knife. It throws his two eternities at once, a fang of Djet and a fang of "
+                      "Neheh, that cross and cross again in sharp zig-zags as they fly.",
+                      1.15, [mine(0, "Fang of Djet", (165, 195), 140, 400, amplitude=0.55, frequency=2.5, zigzag=True),
+                             mine(1, "Fang of Neheh", (165, 195), 140, 400, amplitude=0.55, frequency=2.5, zigzag=True)],
+                      num=2, arc=0, stats=[("ATT", 8), ("DEX", 10)], sound="weapon/fire_dagger",
+                      extra=[("VolleyProjectiles", "0,1")]))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------
 # the map
 
 W, H = 200, 200
@@ -750,6 +825,7 @@ def main():
     levels = build_map()
     g = grounds(types, s8)
     o = objects(types, s8, s16, s32, c16, c32)
+    o += whites(types, s16)
     os.makedirs(IMAGES, exist_ok=True)
     s8.write(os.path.join(IMAGES, SHEET8[1]))
     s16.write(os.path.join(IMAGES, SHEET16[1]))

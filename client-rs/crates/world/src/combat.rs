@@ -302,7 +302,9 @@ impl Projectile {
             x += dist * self.angle.cos();
             y += dist * self.angle.sin();
             if desc.amplitude != 0.0 {
-                let deflection = desc.amplitude * (phase + elapsed / lifetime * desc.frequency * 2.0 * PI).sin();
+                let turn = phase + elapsed / lifetime * desc.frequency * 2.0 * PI;
+                // a sine, or with `ZigZag` a triangle wave through the same points
+                let deflection = desc.amplitude * if desc.zigzag { 2.0 / PI * turn.sin().asin() } else { turn.sin() };
                 x += deflection * (self.angle + PI / 2.0).cos();
                 y += deflection * (self.angle + PI / 2.0).sin();
             }
@@ -763,6 +765,7 @@ mod tests {
             boomerang: false,
             amplitude: 0.0,
             frequency: 1.0,
+            zigzag: false,
             magnitude: 3.0,
             turn_rate: 0.0,
             trail: None,
@@ -835,6 +838,18 @@ mod tests {
         // At a quarter of the lifetime the sine peaks: one tile to the side.
         let p = proj(2, 0.0).position_at(&d, 250);
         assert!(close(p, (12.5, 11.0)), "{p:?}");
+    }
+
+    #[test]
+    fn a_zigzag_sways_in_straight_strokes() {
+        let d = ProjectileDesc { amplitude: 1.0, frequency: 1.0, zigzag: true, ..desc() };
+        // the same peak as the sine, a quarter of the way, but straight on either side of it:
+        // halfway up at an eighth (the sine would be at 0.71), down again by halfway
+        assert!(close(proj(2, 0.0).position_at(&d, 250), (12.5, 11.0)));
+        assert!(close(proj(2, 0.0).position_at(&d, 125), (11.25, 10.5)));
+        assert!(close(proj(2, 0.0).position_at(&d, 500), (15.0, 10.0)));
+        // the other of a pair sways the other way, so the two cross
+        assert!(close(proj(1, 0.0).position_at(&d, 125), (11.25, 9.5)));
     }
 
     #[test]
