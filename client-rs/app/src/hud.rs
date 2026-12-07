@@ -5176,7 +5176,7 @@ pub enum ChatClickTarget {
     Visit(String),
     /// A channel button above the chat box: that channel for the lines typed from now on.
     Channel(ChatChannel),
-    /// The Show button at the box's right end: open or close its list.
+    /// The menu button at the box's right end: open or close the list of kinds to show.
     ShowMenu,
     /// A row of that list: show or hide that kind of line.
     Show(ChatKind),
@@ -5197,7 +5197,7 @@ fn draw_chat_tabs(ui: &mut Ui, r: [f32; 4], channel: ChatChannel, mouse: (f32, f
     let accent = channel.colour();
     let radius = 6.0 * s;
     let b = s.max(1.0);
-    let tab_size = (size * 0.86).round().max(10.0);
+    let tab_size = (size * 0.95).round().max(12.0);
     let pad = 11.0 * s;
     let dot = (tab_size * 0.42).round().max(4.0);
     let tab_h = (tab_size * 1.85).round();
@@ -5224,8 +5224,9 @@ fn draw_chat_tabs(ui: &mut Ui, r: [f32; 4], channel: ChatChannel, mouse: (f32, f
         let body = [t[0], t[1] + lowered, t[2], t[3] - lowered + radius];
         let (top_rgb, bottom_rgb) = if hover { (theme::shade(color::PANEL_TOP, 0.08), color::PANEL_TOP) } else { (color::PANEL_TOP, color::PANEL_BOTTOM) };
         theme::frame(ui.renderer, body, radius, b, (if hover { color::BORDER_HI } else { color::BORDER }, 0.95), ((top_rgb, 0.9), (bottom_rgb, 0.92)));
-        let text = if hover { color::TEXT } else { color::TEXT_DIM };
-        draw_label(ui, c, t, lowered, (if hover { 1.0 } else { 0.7 }, text, false));
+        // bright and bold even while quiet, so every channel reads at a glance
+        let text = if hover { 0xFFFFFF } else { color::TEXT };
+        draw_label(ui, c, t, lowered, (1.0, text, true));
         clicks.push(ChatClick { target: ChatClickTarget::Channel(c), rect: [t[0], t[1], t[2], r[1] - t[1]] });
     }
     // the box, its edge and a soft glow in the channel's colour
@@ -5260,23 +5261,25 @@ pub fn channel_of(line: &ChatLine) -> ChatChannel {
     }
 }
 
-/// What a chat line is, for the list the box's Show button opens: a channel's (as `channel_of`
-/// has it), or the game's own (`System`: the server's notices, NPCs and bosses, the Support Bot,
-/// help and errors). Each is a bit of `Settings::chat_shown`; all are shown to begin with.
+/// What a chat line is, for the list the box's menu button opens: a channel's (as `channel_of`
+/// has it), a whisper, or the game's own (`System`: the server's notices, NPCs and bosses, the
+/// Support Bot, help and errors). Each is a bit of `Settings::chat_hidden`, so all show to begin
+/// with, and a kind added later shows until it's unticked.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ChatKind {
     All,
     Local,
     Guild,
     Party,
+    Whispers,
     System,
 }
 
 impl ChatKind {
     /// The list's rows, in order.
-    pub const ALL: [ChatKind; 5] = [ChatKind::All, ChatKind::Local, ChatKind::Guild, ChatKind::Party, ChatKind::System];
-    /// Every kind shown.
-    pub const EVERY: u8 = 0b1_1111;
+    pub const ALL: [ChatKind; 6] = [ChatKind::All, ChatKind::Local, ChatKind::Guild, ChatKind::Party, ChatKind::Whispers, ChatKind::System];
+    /// Every kind's bit.
+    pub const EVERY: u8 = 0b11_1111;
 
     pub fn bit(self) -> u8 {
         1 << self as u8
@@ -5288,16 +5291,19 @@ impl ChatKind {
             ChatKind::Local => tr("Local"),
             ChatKind::Guild => tr("Guild"),
             ChatKind::Party => tr("Party"),
+            ChatKind::Whispers => tr("Whispers"),
             ChatKind::System => tr("System"),
         }
     }
 
+    /// The colour its lines are drawn in, which fills its box in the list while it's shown.
     fn colour(self) -> u32 {
         match self {
             ChatKind::All => ChatChannel::All.colour(),
             ChatKind::Local => ChatChannel::Local.colour(),
             ChatKind::Guild => ChatChannel::Guild.colour(),
             ChatKind::Party => ChatChannel::Party.colour(),
+            ChatKind::Whispers => 0x00F0FF,
             // the server's own yellow
             ChatKind::System => 0xFFFF00,
         }
@@ -5310,73 +5316,110 @@ pub fn is_system(name: &str) -> bool {
     matches!(name, "" | "&" | "*Client*" | "*Help*" | "*Error*") || name.starts_with('#') || name.starts_with('@')
 }
 
-/// What kind of line it is: its channel's, or `System` for the game's own lines in Local.
+/// What kind of line it is: its channel's; a whisper (to us or from us, its recipient a
+/// player's name); or `System` for the game's own lines in Local.
 pub fn kind_of(line: &ChatLine) -> ChatKind {
     match channel_of(line) {
         ChatChannel::All => ChatKind::All,
         ChatChannel::Guild => ChatKind::Guild,
         ChatChannel::Party => ChatKind::Party,
+        ChatChannel::Local if !line.recipient.is_empty() && !line.recipient.starts_with('*') => ChatKind::Whispers,
         ChatChannel::Local if is_system(&line.name) => ChatKind::System,
         ChatChannel::Local => ChatKind::Local,
     }
 }
 
-/// Whether the chat shows `line` while the kinds in `shown` are ticked.
-pub fn chat_shows(line: &ChatLine, shown: u8) -> bool {
-    line.reply || shown & kind_of(line).bit() != 0
+/// Whether the chat shows `line` while the kinds in `hidden` are unticked.
+pub fn chat_shows(line: &ChatLine, hidden: u8) -> bool {
+    line.reply || hidden & kind_of(line).bit() == 0
 }
 
-/// The Show button at the right end of the chat box `r`, for the list of kinds to show; lit
-/// while some are hidden. Returns where it is.
-fn draw_show_button(ui: &mut Ui, r: [f32; 4], (shown, open): (u8, bool), mouse: (f32, f32), clicks: &mut Vec<ChatClick>, size: f32, s: f32) -> [f32; 4] {
-    let text_size = (size * 0.86).round().max(10.0);
-    let label = tr("Show");
-    let pad = 9.0 * s;
-    let caret = 4.0 * s;
-    let w = pad + ui.measure(label, text_size, true) + 7.0 * s + 2.0 * caret + pad;
-    let b = [r[0] + r[2] - w - 4.0 * s, r[1] + 4.0 * s, w, r[3] - 8.0 * s];
+/// A straight stroke from `a` to `b`, `w` thick.
+fn stroke(ui: &mut Ui, a: [f32; 2], b: [f32; 2], w: f32, rgb: u32) {
+    let (dx, dy) = (b[0] - a[0], b[1] - a[1]);
+    let len = dx.hypot(dy).max(0.001);
+    let (nx, ny) = (-dy / len * w / 2.0, dx / len * w / 2.0);
+    let white = ui.renderer.white();
+    let c = bsk_render::rgb_f32(rgb);
+    let col = [[c[0], c[1], c[2], 1.0]; 3];
+    let p = [[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]];
+    ui.renderer.triangle_colors(white, [p[0], p[1], p[2]], [[0.5, 0.5]; 3], col);
+    ui.renderer.triangle_colors(white, [p[0], p[2], p[3]], [[0.5, 0.5]; 3], col);
+}
+
+/// A tick box `b` (square): while `on`, filled with `rgb` and ticked in dark ink; else dark, with
+/// a light edge so it reads as a box to tick.
+fn tick_box(ui: &mut Ui, b: [f32; 4], on: bool, rgb: u32, hover: bool, s: f32) {
+    let radius = (b[2] * 0.2).round().max(2.0);
+    let edge = (1.5 * s).max(1.0).round();
+    if on {
+        theme::frame(ui.renderer, b, radius, edge, (theme::shade(rgb, -0.35), 1.0), ((theme::shade(rgb, 0.1), 1.0), (rgb, 1.0)));
+        let k = b[2];
+        let (x, y) = (b[0], b[1]);
+        let w = (k * 0.15).max(2.0);
+        let mid = [x + k * 0.42, y + k * 0.72];
+        stroke(ui, [x + k * 0.2, y + k * 0.5], mid, w, 0x141020);
+        stroke(ui, [mid[0] - w * 0.3, mid[1] + w * 0.3], [x + k * 0.8, y + k * 0.26], w, 0x141020);
+    } else {
+        let line = if hover { color::TEXT } else { color::TEXT_DIM };
+        theme::frame(ui.renderer, b, radius, edge, (line, 1.0), ((color::FIELD, 1.0), (color::FIELD, 1.0)));
+    }
+}
+
+/// The menu button (three bars) at the right end of the chat box `r`, opening the list of kinds
+/// to show; its bars orange while some are hidden. Returns where it is.
+fn draw_show_button(ui: &mut Ui, r: [f32; 4], (hidden, open): (u8, bool), mouse: (f32, f32), clicks: &mut Vec<ChatClick>, s: f32) -> [f32; 4] {
+    let side = r[3] - 8.0 * s;
+    let b = [r[0] + r[2] - side - 4.0 * s, r[1] + 4.0 * s, side, side];
     let hover = inside(b, (mouse.0 as f64, mouse.1 as f64));
-    let filtered = shown & ChatKind::EVERY != ChatKind::EVERY;
+    let filtered = hidden & ChatKind::EVERY != 0;
     let edge = if open || hover { color::BORDER_HI } else { color::BORDER };
-    let (top, bottom) = if hover { (theme::shade(color::PANEL_TOP, 0.08), color::PANEL_TOP) } else { (color::PANEL_TOP, color::PANEL_BOTTOM) };
+    let (top, bottom) = if hover || open { (theme::shade(color::PANEL_TOP, 0.08), color::PANEL_TOP) } else { (color::PANEL_TOP, color::PANEL_BOTTOM) };
     theme::frame(ui.renderer, b, 5.0 * s, s.max(1.0), (edge, 0.95), ((top, 1.0), (bottom, 1.0)));
     let rgb = if filtered { color::ACCENT_HI } else if hover || open { color::TEXT } else { color::TEXT_DIM };
-    ui.label(label, b[0] + pad, b[1] + (b[3] - text_size * 1.22) / 2.0, text_size, true, rgb);
-    crate::options::caret(ui, b[0] + b[2] - pad - caret, b[1] + b[3] / 2.0, caret, open);
+    let bar_w = (side * 0.52).round();
+    let bar_h = (side * 0.1).round().max(2.0);
+    let gap = (side * 0.18).round().max(3.0);
+    let x = (b[0] + (side - bar_w) / 2.0).round();
+    let y0 = (b[1] + side / 2.0 - bar_h / 2.0 - gap).round();
+    for i in 0..3 {
+        theme::fill(ui.renderer, [x, y0 + i as f32 * gap, bar_w, bar_h], bar_h / 2.0, rgb, 1.0);
+    }
     clicks.push(ChatClick { target: ChatClickTarget::ShowMenu, rect: b });
     b
 }
 
-/// The list the Show button opens, above it: a row for each kind, ticked while it's shown. Its
-/// clicks go first, before the chat's names it covers.
-fn draw_show_menu(ui: &mut Ui, button: [f32; 4], shown: u8, mouse: (f32, f32), clicks: &mut Vec<ChatClick>, size: f32, s: f32) {
-    let text_size = (size * 0.86).round().max(10.0);
+/// The list the menu button opens, above it: "Show in chat", then a row for each kind, its box
+/// filled with the kind's colour while it's shown. Its clicks go first, before the chat's names
+/// it covers.
+fn draw_show_menu(ui: &mut Ui, button: [f32; 4], hidden: u8, mouse: (f32, f32), clicks: &mut Vec<ChatClick>, size: f32, s: f32) {
+    let text_size = size.round().max(13.0);
+    let title_size = (text_size * 0.85).round().max(11.0);
     let rh = (text_size * 2.0).round();
-    let tick = (text_size * 1.05).round();
-    let dot = (text_size * 0.42).round().max(4.0);
-    let widest = ChatKind::ALL.iter().map(|k| ui.measure(k.label(), text_size, false)).fold(0.0, f32::max);
-    let w = (8.0 * s + tick + 10.0 * s + dot + 7.0 * s + widest + 14.0 * s).max(button[2]);
-    let h = rh * ChatKind::ALL.len() as f32 + 8.0 * s;
+    let tick = (text_size * 1.15).round();
+    let pad = 10.0 * s;
+    let title = tr("Show in chat");
+    let title_w = ui.measure(title, title_size, true) - tick - 10.0 * s;
+    let widest = ChatKind::ALL.iter().map(|k| ui.measure(k.label(), text_size, true)).fold(title_w, f32::max);
+    let w = pad + tick + 10.0 * s + widest + pad + 6.0 * s;
+    let head = (title_size * 2.0).round();
+    let h = head + rh * ChatKind::ALL.len() as f32 + 6.0 * s;
     let list = [button[0] + button[2] - w, button[1] - 6.0 * s - h, w, h];
-    theme::frame(ui.renderer, list, 6.0 * s, s.max(1.0), (color::BORDER_HI, 1.0), ((color::FIELD, 1.0), (color::FIELD, 1.0)));
+    theme::frame(ui.renderer, list, 7.0 * s, s.max(1.0), (color::BORDER_HI, 1.0), ((color::PANEL_TOP, 1.0), (color::PANEL_BOTTOM, 1.0)));
+    ui.label(title, list[0] + pad, list[1] + (head - title_size * 1.22) / 2.0 + 1.0 * s, title_size, true, color::TEXT_DIM);
+    ui.rect(list[0] + pad, list[1] + head - 1.0, list[2] - 2.0 * pad, s.max(1.0), color::BORDER_HI, 1.0);
     let mut rows = Vec::new();
     for (i, kind) in ChatKind::ALL.into_iter().enumerate() {
-        let row = [list[0] + 4.0 * s, list[1] + 4.0 * s + i as f32 * rh, list[2] - 8.0 * s, rh];
-        if inside(row, (mouse.0 as f64, mouse.1 as f64)) {
-            theme::fill(ui.renderer, row, 4.0 * s, 0xFFFFFF, 0.06);
+        let row = [list[0] + 4.0 * s, list[1] + head + 2.0 * s + i as f32 * rh, list[2] - 8.0 * s, rh];
+        let hover = inside(row, (mouse.0 as f64, mouse.1 as f64));
+        if hover {
+            theme::fill(ui.renderer, row, 5.0 * s, 0xFFFFFF, 0.07);
         }
-        let on = shown & kind.bit() != 0;
-        let t = [row[0] + 4.0 * s, row[1] + (rh - tick) / 2.0, tick, tick];
-        theme::fill(ui.renderer, t, 4.0 * s, if on { color::ACCENT } else { color::SECONDARY }, 1.0);
-        if on {
-            let inner = (tick * 0.4).round();
-            theme::fill(ui.renderer, [t[0] + (tick - inner) / 2.0, t[1] + (tick - inner) / 2.0, inner, inner], inner / 2.0, 0xFFFFFF, 1.0);
-        }
-        let x = t[0] + tick + 10.0 * s;
-        let cy = row[1] + rh / 2.0;
-        theme::fill(ui.renderer, [x, cy - dot / 2.0, dot, dot], dot / 2.0, kind.colour(), if on { 1.0 } else { 0.5 });
-        let rgb = if on { color::TEXT } else { color::TEXT_DIM };
-        ui.label(kind.label(), x + dot + 7.0 * s, row[1] + (rh - text_size * 1.22) / 2.0, text_size, false, rgb);
+        let on = hidden & kind.bit() == 0;
+        let t = [(row[0] + pad - 4.0 * s).round(), (row[1] + (rh - tick) / 2.0).round(), tick, tick];
+        tick_box(ui, t, on, kind.colour(), hover, s);
+        let rgb = if on || hover { color::TEXT } else { color::TEXT_DIM };
+        ui.label(kind.label(), t[0] + tick + 10.0 * s, row[1] + (rh - text_size * 1.22) / 2.0, text_size, true, rgb);
         rows.push(ChatClick { target: ChatClickTarget::Show(kind), rect: row });
     }
     rows.push(ChatClick { target: ChatClickTarget::ShowList, rect: list });
@@ -5397,9 +5440,9 @@ impl HudState {
 /// The chat box at the bottom left of the view: the newest lines (all of them, `scroll` rows
 /// back, after Page Up), wrapped to fit, and the line being typed, `chat_size` times its usual
 /// text, width and height (Options, Visuals), on a glass `chat_alpha` times its usual darkness.
-/// Only the kinds of line in `shown` (`ChatKind` bits) are drawn; while typing, the Show button
+/// The kinds of line in `hidden` (`ChatKind` bits) are left out; while typing, the menu button
 /// at the box's right end picks them, its list open while `menu`. Returns clickable player
-/// names, help links, the channel tabs and the Show button and list.
+/// names, help links, the channel tabs and the menu button and list.
 #[allow(clippy::too_many_arguments)]
 pub fn draw_chat(
     ui: &mut Ui,
@@ -5408,7 +5451,7 @@ pub fn draw_chat(
     me: &str,
     input: Option<&crate::textedit::LineEdit>,
     channel: ChatChannel,
-    (shown, menu): (u8, bool),
+    (hidden, menu): (u8, bool),
     mouse: (f32, f32),
     scroll: Option<usize>,
     chat_size: f32,
@@ -5427,11 +5470,11 @@ pub fn draw_chat(
     if let Some(input) = input {
         let r = [margin, bottom - line_h - 12.0 * s, max_w + 16.0 * s, line_h + 12.0 * s];
         bottom = draw_chat_tabs(ui, r, channel, mouse, &mut clicks, size, s) - 6.0 * s;
-        let b = draw_show_button(ui, r, (shown, menu), mouse, &mut clicks, size, s);
+        let b = draw_show_button(ui, r, (hidden, menu), mouse, &mut clicks, s);
         draw_line_edit(ui, input, [r[0] + 10.0 * s, r[1], b[0] - r[0] - 18.0 * s, r[3]], size, tr("Say something, or /help"), now);
         button = Some(b);
     }
-    let lines: Vec<&ChatLine> = lines.iter().filter(|l| chat_shows(l, shown)).collect();
+    let lines: Vec<&ChatLine> = lines.iter().filter(|l| chat_shows(l, hidden)).collect();
     // Wrap the newest lines into rows, newest at the bottom. A speaker's rank star leads the
     // line's first row.
     let classes = crate::stars::class_count(ui.data);
@@ -5465,7 +5508,7 @@ pub fn draw_chat(
     rows.truncate(max_rows);
     if rows.is_empty() {
         if let Some(b) = button.filter(|_| menu) {
-            draw_show_menu(ui, b, shown, mouse, &mut clicks, size, s);
+            draw_show_menu(ui, b, hidden, mouse, &mut clicks, size, s);
         }
         return clicks;
     }
@@ -5540,9 +5583,9 @@ pub fn draw_chat(
             x += w;
         }
     }
-    // the Show list last, over the lines it covers
+    // the list last, over the lines it covers
     if let Some(b) = button.filter(|_| menu) {
-        draw_show_menu(ui, b, shown, mouse, &mut clicks, size, s);
+        draw_show_menu(ui, b, hidden, mouse, &mut clicks, size, s);
     }
     clicks
 }
@@ -6131,19 +6174,24 @@ mod tests {
         for name in ["", "&", "*Client*", "*Help*", "*Error*", "#The Warden of the Seal", "#Support Bot", "@Event"] {
             assert_eq!(kind_of(&line(name, "")), ChatKind::System, "{name}");
         }
-        // players, whispers and the Scrying Glass are Local; the channels their own
+        // players and the Scrying Glass are Local, whispers (either way) their own, the channels
+        // theirs
         assert_eq!(kind_of(&line("Bob", "")), ChatKind::Local);
-        assert_eq!(kind_of(&line("Bob", "Me")), ChatKind::Local);
+        assert_eq!(kind_of(&line("Bob", "Me")), ChatKind::Whispers);
+        assert_eq!(kind_of(&line("Me", "Bob")), ChatKind::Whispers);
         assert_eq!(kind_of(&line("Bob", "*Glass*")), ChatKind::Local);
         assert_eq!(kind_of(&line("Bob", "*All*")), ChatKind::All);
         assert_eq!(kind_of(&line("Bob", "*Guild*")), ChatKind::Guild);
         assert_eq!(kind_of(&line("", "*Party*")), ChatKind::Party);
         // the bits are apart and make up EVERY
         assert_eq!(ChatKind::ALL.iter().fold(0, |m, k| m | k.bit()), ChatKind::EVERY);
-        let no_system = ChatKind::EVERY & !ChatKind::System.bit();
+        let no_system = ChatKind::System.bit();
+        assert!(chat_shows(&line("#Oryx", ""), 0));
         assert!(!chat_shows(&line("#Oryx", ""), no_system));
         assert!(chat_shows(&line("Bob", ""), no_system));
-        assert!(!chat_shows(&line("Bob", "*Guild*"), ChatKind::EVERY & !ChatKind::Guild.bit()));
+        assert!(!chat_shows(&line("Bob", "*Guild*"), ChatKind::Guild.bit()));
+        assert!(!chat_shows(&line("Bob", "Me"), ChatKind::Whispers.bit()));
+        assert!(chat_shows(&line("Bob", "Me"), ChatKind::Local.bit()));
         // an answer to our own command shows whatever is hidden
         assert!(chat_shows(&ChatLine { reply: true, ..line("", "") }, no_system));
     }

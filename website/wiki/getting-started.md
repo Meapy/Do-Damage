@@ -103,7 +103,7 @@ jobs.
 | <kbd>R</kbd> | Back to the Nexus |
 | <kbd>J</kbd> | The quest log: quests, the daily reward and achievements |
 | <kbd>K</kbd> | In your vault: the vault window, every vault chest at once ([Items](items.html#your-vault)) |
-| <kbd>Enter</kbd> | Chat; <kbd>Tab</kbd> whispers, <kbd>G</kbd> guild chat, <kbd>P</kbd> party chat. The buttons above the chat box (All, Local, Guild, Party) pick where the lines you type go; **Show**, at the box's right end, opens a list of what the chat shows (All, Local, Guild, Party and System, the game's own lines: notices, NPCs and bosses, the Support Bot, help): untick one to hide its lines, kept for next time. The answer to a command you've just typed shows anyway |
+| <kbd>Enter</kbd> | Chat; <kbd>Tab</kbd> whispers, <kbd>G</kbd> guild chat, <kbd>P</kbd> party chat. The buttons above the chat box (All, Local, Guild, Party) pick where the lines you type go; the menu button (three bars) at the box's right end opens **Show in chat**, a list of what the chat shows (All, Local, Guild, Party, Whispers and System, the game's own lines: notices, NPCs and bosses, the Support Bot, help): untick one to hide its lines, kept for next time. The answer to a command you've just typed shows anyway |
 | <kbd>L</kbd> | Show the frame rate and your ping |
 | <kbd>X</kbd> | Center the view on you |
 | <kbd>F11</kbd> or <kbd>Alt</kbd>+<kbd>Enter</kbd> | Borderless fullscreen, and back to a window |

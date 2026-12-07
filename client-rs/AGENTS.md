@@ -187,7 +187,7 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 Runs with `--shot`, `--hold` or `--mouse-script` open without taking focus. A run without
 `--credentials` signs in with the owner's saved login (their email on screen): don't share those
 shots. Every run shares the owner's settings (`%APPDATA%\betterSkillys-rs\settings.txt`), and a
-setting a test changes (an Options switch, the chat's Show list) is saved there for their own
+setting a test changes (an Options switch, the chat's Show in chat list) is saved there for their own
 game: put the line back after the run (or delete it, for the default). `RUST_LOG=info,betterskillys=debug` logs every chat line (`chat <name>: <text>`), and the
 log's `sent: {...}` lines show each message sent.
 

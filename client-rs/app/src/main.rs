@@ -201,7 +201,7 @@ struct App {
     chat_scroll: Option<usize>,
     /// Where the lines typed from now on go (the buttons above the chat box, `hud::ChatChannel`).
     chat_channel: hud::ChatChannel,
-    /// The chat box's Show list is open (it closes with the box).
+    /// The list of kinds the chat shows is open (its menu button's; it closes with the box).
     chat_menu: bool,
     /// The chat log kept from the last game, for the next (`Game::chat`).
     chat_log: Vec<hud::ChatLine>,
@@ -3620,7 +3620,7 @@ impl App {
                             hud::ChatClickTarget::Channel(channel) => self.chat_channel = *channel,
                             hud::ChatClickTarget::ShowMenu => self.chat_menu = !self.chat_menu,
                             hud::ChatClickTarget::Show(kind) => {
-                                self.settings.chat_shown ^= kind.bit();
+                                self.settings.chat_hidden ^= kind.bit();
                                 self.chat_scroll = None;
                                 self.settings.save();
                             }
@@ -3979,7 +3979,7 @@ impl App {
                 let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
                 prof::mark("pre-chat");
                 self.chat_menu &= self.chat_input.is_some();
-                self.chat_clicks = hud::draw_chat(&mut ui, &lay, &game.chat, &me, self.chat_input.as_ref(), self.chat_channel, (self.settings.chat_shown, self.chat_menu), (self.mouse.0 as f32, self.mouse.1 as f32), self.chat_scroll, self.settings.chat_size, self.settings.chat_alpha, now);
+                self.chat_clicks = hud::draw_chat(&mut ui, &lay, &game.chat, &me, self.chat_input.as_ref(), self.chat_channel, (self.settings.chat_hidden, self.chat_menu), (self.mouse.0 as f32, self.mouse.1 as f32), self.chat_scroll, self.settings.chat_size, self.settings.chat_alpha, now);
                 self.buy_gold = None;
                 if let Some(p) = game.world.as_ref().and_then(|w| w.player()) {
                     // The frame rate and the ping (L), under the gold and fame.
