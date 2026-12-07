@@ -1436,8 +1436,7 @@ impl Front {
             ui.slot_box(sr, edge, false, s);
             if item > 0 {
                 ui.item_icon(item, 80, sr[0] + side / 2.0, sr[1] + side / 2.0, s * 0.64);
-                let imprints = bsk_data::imprint::parse(c.item_datas.get(k).map_or("", String::as_str));
-                crate::hud::draw_imprint_marks(ui, imprints, sr, s);
+                crate::hud::draw_data_marks(ui, c.item_datas.get(k).map_or("", String::as_str), sr, s);
             }
         }
         // The class quest it's working on (`makeTagline`): its fame of the next one's.
@@ -1840,8 +1839,7 @@ impl Front {
                                 ui.slot_box(sr, if item > 0 { tier_edge(ui.data, item) } else { None }, false, s);
                                 if item > 0 {
                                     ui.item_icon(item, 80, sr[0] + side / 2.0, sr[1] + side / 2.0, s * 0.7);
-                                    let imprints = bsk_data::imprint::parse(l.item_datas.get(k).map_or("", String::as_str));
-                                    crate::hud::draw_imprint_marks(ui, imprints, sr, s);
+                                    crate::hud::draw_data_marks(ui, l.item_datas.get(k).map_or("", String::as_str), sr, s);
                                 }
                             }
                             ui.label(&fame, r[0] + r[2] - fw - 14.0 * s, r[1] + (r[3] - fs * 1.22) / 2.0, fs, true, color::ACCENT);
@@ -2385,8 +2383,7 @@ impl Front {
                     ui.slot_box(sr, if item > 0 { tier_edge(ui.data, item) } else { None }, false, s);
                     if item > 0 {
                         ui.item_icon(item, 80, sr[0] + side / 2.0, sr[1] + side / 2.0, s * 0.72);
-                        let imprints = bsk_data::imprint::parse(sum.item_datas.get(slot).map_or("", String::as_str));
-                        crate::hud::draw_imprint_marks(ui, imprints, sr, s);
+                        crate::hud::draw_data_marks(ui, sum.item_datas.get(slot).map_or("", String::as_str), sr, s);
                         if inside(sr, mouse) {
                             hovered = Some(item);
                         }

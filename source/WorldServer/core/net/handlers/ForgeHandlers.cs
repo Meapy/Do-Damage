@@ -83,7 +83,7 @@ namespace WorldServer.core.net.handlers
                 && (!data.Items.TryGetValue(result, out var forged) || forged.Tier < 0 || fame >= ForgeRecipes.CountedTierFame))
             {
                 player.Quests?.Event(new Shared.quests.QuestEvent(Shared.quests.QuestEvents.Forge));
-                WeeklyStats.Count(Shared.database.leaderboard.DbWeeklyStats.Forged);
+                WeeklyStats.Count(player, Shared.database.leaderboard.DbWeeklyStats.Forged);
             }
             client.SendPacket(new ForgeResult() { Success = error == null, Item = result, Fame = fame, Message = error });
         }

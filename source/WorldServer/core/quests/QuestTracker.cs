@@ -549,7 +549,8 @@ namespace WorldServer.core.quests
             var credited = world.Players.Values.Where(p => world.BossCredit.Contains(p.AccountId)).ToList();
             if (credited.Count == 0)
                 return;
-            WeeklyStats.Count(Shared.database.leaderboard.DbWeeklyStats.Dungeons);
+            if (credited.Any(p => !p.IsAdmin))
+                WeeklyStats.Count(Shared.database.leaderboard.DbWeeklyStats.Dungeons);
             var e = new QuestEvent(QuestEvents.Dungeon)
             {
                 Name = world.IdName,
@@ -560,7 +561,8 @@ namespace WorldServer.core.quests
             };
             foreach (var p in credited)
             {
-                Shared.database.AdminAnalytics.CountDungeon(p.GameServer.Database.Conn, p.AccountId, world.IdName);
+                if (!p.IsAdmin)
+                    Shared.database.AdminAnalytics.CountDungeon(p.GameServer.Database.Conn, p.AccountId, world.IdName);
                 p.Quests?.Event(e);
                 p.FameCounter?.CompleteDungeon(world.IdName);
             }

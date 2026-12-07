@@ -219,7 +219,7 @@ namespace WorldServer.core.objects
             var classStats = new Shared.database.character.DbClassStats(Client.Account);
             var bestFames = classStats.AllKeys.Select(x => classStats[ushort.Parse(x)].BestFame).ToArray();
             var equipped = Enumerable.Range(0, 4).Select(i => Inventory[i]?.ObjectType ?? (ushort)0xffff).ToArray();
-            var character = new Shared.CharacterModel { Id = Client.Character.CharId, Level = Level };
+            var character = new Shared.CharacterModel { Id = Client.Character.CharId, Level = Level, Maxed = GetMaxedStats() };
             var (total, lines) = stats.Expected(GameServer.Resources.GameData, character, Fame, equipped,
                 bestFames.Length > 0 ? bestFames.Max() : (int?)null);
             Client.SendPacket(new DeathFame { BaseFame = Fame, Total = total, Lines = lines.ToArray() });
@@ -254,7 +254,7 @@ namespace WorldServer.core.objects
                 Quests?.Event(new QuestEvent(QuestEvents.Level));
                 if (Level == 20)
                 {
-                    WorldServer.core.WeeklyStats.Count(DbWeeklyStats.CharactersLevel20);
+                    WorldServer.core.WeeklyStats.Count(this, DbWeeklyStats.CharactersLevel20);
                     Quests?.CheckClasses();
                 }
 

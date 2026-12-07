@@ -71,7 +71,7 @@ namespace WorldServer.core.commands.doomed
                         Forger = player.Name,
                     };
                     made = forged.ObjectType;
-                    WeeklyStats.Count(DbWeeklyStats.Realmforged);
+                    WeeklyStats.Count(player, DbWeeklyStats.Realmforged);
                     player.Stats.ReCalculateValues();
                     Log(player, $"forged {forged.ObjectId} ({line.FormNames[form]})");
                     return null;
@@ -110,7 +110,7 @@ namespace WorldServer.core.commands.doomed
                     tempered.ObjectId ??= item.ObjectId;
                     tempered.Temper = rank;
                     inv.Data[slot] = tempered;
-                    WeeklyStats.Count(DbWeeklyStats.Tempered);
+                    WeeklyStats.Count(player, DbWeeklyStats.Tempered);
                     player.Stats.ReCalculateValues();
                     Log(player, $"tempered {item.ObjectId} to rank {rank}");
                     return null;

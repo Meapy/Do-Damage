@@ -10,6 +10,8 @@ namespace WorldServer.core.commands.player
     internal class SkipCrawlCommand : Command
     {
         public override string CommandName => "skipcrawl";
+        // the client's, not one to type
+        public override bool ListAsCommand => false;
 
         protected override bool Process(Player player, TickTime time, string args)
         {

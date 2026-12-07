@@ -66,9 +66,33 @@ pub fn part_of(parts: usize, left: bool, top: bool) -> usize {
     }
 }
 
+/// Where five parts of a ring meet on its edge, from its middle in halves of its width and height
+/// (x to the right, y down), clockwise: up the left side, the top's middle, up the right side, and
+/// the bottom twice. They stay on the straight sides (clear of the rounded corners), and the parts
+/// between them come out nearly even: upper left, upper right, the right side, the bottom's
+/// middle, the left side.
+pub const FIVE_CUTS: [[f32; 2]; 5] = [[-1.0, -0.4], [0.0, -1.0], [1.0, -0.4], [0.6, 1.0], [-0.6, 1.0]];
+
+/// `FIVE_CUTS` on the edge of `r`, each with whether it's on the top or the bottom (else a side).
+pub fn five_cuts(r: [f32; 4]) -> [([f32; 2], bool); 5] {
+    let (cx, cy, hw, hh) = (r[0] + r[2] / 2.0, r[1] + r[3] / 2.0, r[2] / 2.0, r[3] / 2.0);
+    FIVE_CUTS.map(|[x, y]| ([cx + x * hw, cy + y * hh], y.abs() >= 1.0))
+}
+
+/// Which of five parts of a ring round `r` (between its `FIVE_CUTS`) the point `p` falls in.
+pub fn part_of_five(r: [f32; 4], p: [f32; 2]) -> usize {
+    let (cx, cy) = (r[0] + r[2] / 2.0, r[1] + r[3] / 2.0);
+    let cuts = five_cuts(r);
+    let angle = |q: [f32; 2]| (q[1] - cy).atan2(q[0] - cx);
+    let start = angle(cuts[0].0);
+    let from_start = |q: [f32; 2]| (angle(q) - start).rem_euclid(std::f32::consts::TAU);
+    let at = from_start(p);
+    cuts[1..].iter().take_while(|c| from_start(c.0) <= at).count()
+}
+
 /// A rounded ring round the inside edge of `r`, `band` wide, split into `colours.len()` parts
-/// (1 to 4) as `part_of` places them, each in its colour. The ring follows the corners: its inner
-/// edge is the outer one `band` in, on the same corner centres.
+/// (1 to 4 as `part_of` places them, 5 as `part_of_five`), each in its colour. The ring follows
+/// the corners: its inner edge is the outer one `band` in, on the same corner centres.
 pub fn split_ring(renderer: &mut Renderer, r: [f32; 4], radius: f32, band: f32, colours: &[(u32, f32)]) {
     if colours.is_empty() || r[2] <= 2.0 * band || r[3] <= 2.0 * band {
         return;
@@ -77,32 +101,49 @@ pub fn split_ring(renderer: &mut Renderer, r: [f32; 4], radius: f32, band: f32, 
     let outer = outline(r, rad);
     let inner = outline([r[0] + band, r[1] + band, r[2] - 2.0 * band, r[3] - 2.0 * band], rad - band);
     let (cx, cy) = (r[0] + r[2] / 2.0, r[1] + r[3] / 2.0);
+    let five = colours.len() >= 5;
     let white = renderer.white();
     let quad = |renderer: &mut Renderer, o0: [f32; 2], o1: [f32; 2], i1: [f32; 2], i0: [f32; 2]| {
         let mid = [(o0[0] + o1[0] + i0[0] + i1[0]) / 4.0, (o0[1] + o1[1] + i0[1] + i1[1]) / 4.0];
-        let (c, a) = colours[part_of(colours.len(), mid[0] < cx, mid[1] < cy).min(colours.len() - 1)];
+        let part = if five { part_of_five(r, mid) } else { part_of(colours.len(), mid[0] < cx, mid[1] < cy) };
+        let (c, a) = colours[part.min(colours.len() - 1)];
         let col = [rgba(c, a); 3];
         renderer.triangle_colors(white, [o0, o1, i1], [[0.5, 0.5]; 3], col);
         renderer.triangle_colors(white, [o0, i1, i0], [[0.5, 0.5]; 3], col);
     };
+    // where parts meet on the straight sides: their middles, or with five parts its FIVE_CUTS
+    let cuts: Vec<[f32; 2]> = if five {
+        five_cuts(r).iter().map(|c| c.0).collect()
+    } else {
+        vec![[cx, r[1]], [cx, r[1] + r[3]], [r[0], cy], [r[0] + r[2], cy]]
+    };
     for k in 0..outer.len() {
         let n = (k + 1) % outer.len();
         let (o0, o1, i0, i1) = (outer[k], outer[n], inner[k], inner[n]);
-        // a straight side crossing the middle is cut there, so each half takes its own part
-        let cut = if (o0[1] - o1[1]).abs() < 1e-3 && (o0[0] - cx) * (o1[0] - cx) < 0.0 {
-            Some(([cx, o0[1]], [cx, i0[1]]))
-        } else if (o0[0] - o1[0]).abs() < 1e-3 && (o0[1] - cy) * (o1[1] - cy) < 0.0 {
-            Some(([o0[0], cy], [i0[0], cy]))
-        } else {
-            None
-        };
-        match cut {
-            Some((om, im)) => {
-                quad(renderer, o0, om, im, i0);
-                quad(renderer, om, o1, i1, im);
-            }
-            None => quad(renderer, o0, o1, i1, i0),
+        // a straight side is cut where parts meet on it, so each piece takes its own part
+        let flat = (o0[1] - o1[1]).abs() < 1e-3;
+        let upright = (o0[0] - o1[0]).abs() < 1e-3;
+        let mut at: Vec<f32> = cuts
+            .iter()
+            .filter_map(|c| {
+                if flat && (c[1] - o0[1]).abs() < 0.5 && (c[0] - o0[0]) * (c[0] - o1[0]) < 0.0 {
+                    Some((c[0] - o0[0]) / (o1[0] - o0[0]))
+                } else if upright && (c[0] - o0[0]).abs() < 0.5 && (c[1] - o0[1]) * (c[1] - o1[1]) < 0.0 {
+                    Some((c[1] - o0[1]) / (o1[1] - o0[1]))
+                } else {
+                    None
+                }
+            })
+            .collect();
+        at.sort_by(|a, b| a.total_cmp(b));
+        let lerp = |a: [f32; 2], b: [f32; 2], t: f32| [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+        let (mut po, mut pi) = (o0, i0);
+        for t in at {
+            let (om, im) = (lerp(o0, o1, t), lerp(i0, i1, t));
+            quad(renderer, po, om, im, pi);
+            (po, pi) = (om, im);
         }
+        quad(renderer, po, o1, i1, pi);
     }
 }
 
@@ -303,6 +344,29 @@ mod tests {
         assert_eq!(at(2), [0, 1, 0, 1], "left and right halves");
         assert_eq!(at(3), [0, 1, 2, 2], "the top's halves, then the bottom");
         assert_eq!(at(4), [0, 1, 2, 3], "the quarters");
+    }
+
+    #[test]
+    fn five_ring_parts() {
+        // a slot 40 wide: points just inside its edge, clockwise from the upper left
+        let r = [10.0, 20.0, 40.0, 40.0];
+        let at = |x: f32, y: f32| part_of_five(r, [10.0 + x, 20.0 + y]);
+        assert_eq!(at(1.0, 5.0), 0, "the left side's top");
+        assert_eq!(at(10.0, 1.0), 0, "the top's left half");
+        assert_eq!(at(30.0, 1.0), 1, "the top's right half");
+        assert_eq!(at(39.0, 5.0), 1, "the right side's top");
+        assert_eq!(at(39.0, 30.0), 2, "the right side's foot");
+        assert_eq!(at(20.0, 39.0), 3, "the bottom's middle");
+        assert_eq!(at(1.0, 30.0), 4, "the left side's foot");
+        // the cuts lie on the straight sides, clear of corners rounded 5 in
+        for (p, flat) in five_cuts(r) {
+            let (x, y) = (p[0] - 10.0, p[1] - 20.0);
+            if flat {
+                assert!((5.0..=35.0).contains(&x) && (y == 0.0 || y == 40.0), "{p:?}");
+            } else {
+                assert!((5.0..=35.0).contains(&y) && (x == 0.0 || x == 40.0), "{p:?}");
+            }
+        }
     }
 }
 

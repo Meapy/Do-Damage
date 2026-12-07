@@ -464,6 +464,9 @@ namespace WorldServer.core.objects
             _ => 0,
         };
 
+        // the admin flag or rank 6 (DbAccount.IsAdmin): left out of the Herald's week and the staff dashboard
+        public bool IsAdmin => Client?.Account?.IsAdmin == true;
+
         public int GetMaxedStats()
         {
             var playerDesc = GameServer.Resources.GameData.Classes[ObjectType];

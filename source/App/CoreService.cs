@@ -225,6 +225,22 @@ namespace App
             return publicAddress;
         }
 
+        /// <summary>
+        /// The players on each public world server (those behind one proxy as one), admins (the
+        /// flag or rank 6) left out: what the status history and the staff dashboard count, so
+        /// staff online don't skew them. The server list players see still counts everyone.
+        /// </summary>
+        public List<(string Name, int Players, int Capacity)> PlayersOnline()
+        {
+            var groups = ISManager.GetServerList().Where(_ => _.type == ServerType.World && !_.adminOnly)
+                .GroupBy(_ => (_.address, _.port)).ToList();
+            var ids = groups.SelectMany(g => g.SelectMany(s => s.playerList).Select(p => p.AccountId)).ToHashSet();
+            var admins = AdminAnalytics.AdminsAmong(Database.Conn, ids);
+            return groups.Select(g => (g.First().name,
+                g.SelectMany(s => s.playerList).Select(p => p.AccountId).Distinct().Count(id => !admins.Contains(id)),
+                g.Max(s => s.maxPlayers))).ToList();
+        }
+
         public List<ServerItem> GetServerList(System.Net.IPAddress clientIp = null)
         {
             var ret = new List<ServerItem>();

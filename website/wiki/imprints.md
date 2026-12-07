@@ -32,10 +32,11 @@ Every piece of Enthroned gear has four imprint slots, one of each colour:
 - **Apotheosis** (light blue): gear's last step, one for weapons, one for armour and one for rings,
   each making more of the stats your gear and boosts give you.
 
-An item's imprints edge its slot, each a band in its colour framed in gold: one goes all the way
-round, two share it left and right, three take the top's two halves and the bottom, and four a
-quarter each, red at the top left, green at the top right, orange at the bottom left and light blue
-at the bottom right. Its tooltip shows its numbers with the
+An item's imprints edge its slot, each a band in its colour framed in gold, and so does its
+corruption, in purple, after them: one goes all the way round, two share it left and right, three
+take the top's two halves and the bottom, four a quarter each (red at the top left, green at the
+top right, orange at the bottom left and light blue at the bottom right) and five a fifth each,
+round from red at the upper left to purple on the left side. Its tooltip shows its numbers with the
 imprints (in green where they change them), lists the imprints under **Imprints** and sums up what
 they change under **With imprints**.
 
@@ -105,7 +106,7 @@ damage), and sometimes a third. Walk up to the anvil, open it, pick a piece of g
 you wear or carry and press **Corrupt**: the essence is used up and the piece changes, for better or
 worse. What changes, and how far, is for you to find out.
 
-Corrupted gear has a band of **ember orange** in its slot's ring, inside its imprints' colours (all round the
+Corrupted gear has a part of **purple** in its slot's ring, beside its imprints' colours (all round the
 edge when it has none), and its tooltip shows how it has changed.
 
 ## Every imprint

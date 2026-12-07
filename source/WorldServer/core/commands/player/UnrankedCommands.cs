@@ -1010,18 +1010,23 @@ namespace WorldServer.core.commands.player
     {
         public override string CommandName => "commands";
 
+        // What the player can use, in groups: everyone's commands, then those of the ranks above
+        // (supporters, moderators), then for an admin the admin-only ones (RankRequirement Admin,
+        // which no other list shows). A command that isn't ListAsCommand (a test or upkeep tool) is
+        // left out of the first two.
         protected override bool Process(Player player, TickTime time, string args)
         {
-            var sb = new StringBuilder("Available commands: ");
-            var cmds = player.GameServer.CommandManager.Commands.Values.Distinct().Where(x => x.HasPermission(player) && x.ListAsCommand).ToArray();
-            Array.Sort(cmds, (c1, c2) => c1.CommandName.CompareTo(c2.CommandName));
-            for (int i = 0; i < cmds.Length; i++)
+            var usable = player.GameServer.CommandManager.Commands.Values.Distinct().Where(x => x.HasPermission(player)).ToArray();
+            void List(string heading, IEnumerable<Command> cmds)
             {
-                if (i != 0) sb.Append(", ");
-                sb.Append(cmds[i].CommandName);
+                var names = cmds.Select(c => c.CommandName).OrderBy(n => n, StringComparer.Ordinal).ToArray();
+                if (names.Length > 0)
+                    player.SendInfo($"{heading}: {string.Join(", ", names)}");
             }
-
-            player.SendInfo(sb.ToString());
+            List("Commands", usable.Where(c => c.RankRequirement == RankingType.Regular && c.ListAsCommand));
+            List("Supporter commands", usable.Where(c => c.RankRequirement != RankingType.Regular && c.RankRequirement != RankingType.Admin && c.ListAsCommand));
+            if (player.Client.Account.IsAdmin)
+                List("Admin commands", usable.Where(c => c.RankRequirement == RankingType.Admin));
             return true;
         }
     }
@@ -1066,6 +1071,7 @@ namespace WorldServer.core.commands.player
     internal class imNotGuest : Command
     {
         public override string CommandName => "imnotguest";
+        public override bool ListAsCommand => false;
 
         protected override bool Process(Player player, TickTime time, string args)
         {

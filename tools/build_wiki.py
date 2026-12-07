@@ -139,10 +139,10 @@ COMMAND_HELP = {
     "removepet": "Sends your pet away.",
     "fixpots": "Repairs your potion storage if it shows nothing.",
     "checkid": "Shows your account and player ids (for bug reports).",
-    "nothing": "Does nothing.",
 }
 # commands players see in the list but that don't do anything useful for them
-COMMAND_HIDDEN = {"join", "imnotguest", "deltatime"}
+# besides those /commands leaves out (ListAsCommand => false)
+COMMAND_HIDDEN = {"join"}
 
 
 # --- Markdown ------------------------------------------------------------------------------------
@@ -882,11 +882,11 @@ class Gen:
         rows = []
         missing = []
         staff = 0
-        for name, alias, rank, path in wd.commands():
+        for name, alias, rank, path, listed in wd.commands():
             if rank != "Regular":
                 staff += 1
                 continue
-            if name in COMMAND_HIDDEN:
+            if name in COMMAND_HIDDEN or not listed:
                 continue
             words = COMMAND_HELP.get(name)
             if not words:
@@ -899,6 +899,19 @@ class Gen:
         return ('<div class="table-wrap"><table class="cmds"><thead><tr><th>Command</th><th>What it does</th></tr></thead>'
                 '<tbody>%s</tbody></table></div><p class="dim">%d more commands are for supporters and staff.</p>'
                 % ("".join(rows), staff))
+
+    def gen_fame_bonuses(self, used):
+        """The death bonuses (FameStats.cs), in the order they're added: what each asks and adds,
+        and the dungeons each of the Tunnel Rat-like ones asks to clear."""
+        rows = []
+        for b in wd.fame_bonuses():
+            asks = esc(b["asks"])
+            if b["dungeons"]:
+                asks += '<br><span class="dim">%s</span>' % esc(", ".join(self.d.worlds[x]["name"] if x in self.d.worlds else x
+                                                                          for x in b["dungeons"]))
+            rows.append("<tr><td><b>%s</b></td><td>%s</td><td>+%s%%</td></tr>" % (esc(b["name"]), asks, "%g" % (b["share"] * 100)))
+        return ('<div class="table-wrap wide"><table><thead><tr><th>Bonus</th><th>What it asks</th><th>Adds</th></tr></thead>'
+                '<tbody>%s</tbody></table></div>' % "".join(rows))
 
     def gen_bot_tips(self, used):
         return "<ol class=\"tips\">%s</ol>" % "".join("<li>%s</li>" % esc(t) for t in self.bot["tips"])

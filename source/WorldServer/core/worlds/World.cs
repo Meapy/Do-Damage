@@ -825,11 +825,13 @@ namespace WorldServer.core.worlds
             }
             if (entity is Player player)
             {
-                Visited = true;
+                if (!player.IsAdmin)
+                    Visited = true;
                 if (player.Client?.Account is { } account)
                 {
                     NoteEntered(account.AccountId);
-                    WeeklyStats.Active(account.AccountId);
+                    if (!account.IsAdmin)
+                        WeeklyStats.Active(account.AccountId);
                 }
                 Players.TryAdd(entity.Id, player);
                 PlayersCollision.Insert(entity, entity.X, entity.Y);
@@ -1110,7 +1112,7 @@ namespace WorldServer.core.worlds
         public readonly Dictionary<string, int> Counts = new Dictionary<string, int>();
         public int StrongestBossHp { get; set; }
         private bool _clearCounted;
-        // for the Herald's week (WeeklyStats): a player came in, and an Oryx chain stage's boss fell
+        // for the Herald's week (WeeklyStats): a player (not an admin) came in, and an Oryx chain stage's boss fell
         public bool Visited { get; private set; }
         public bool StageBossDown { get; private set; }
 
@@ -1122,7 +1124,8 @@ namespace WorldServer.core.worlds
                 StageBossDown = true;
                 if (stageBoss == OryxChain.LastBoss)
                 {
-                    WeeklyStats.Count(Shared.database.leaderboard.DbWeeklyStats.ChainsCompleted);
+                    if (Players.Values.Any(p => !p.IsAdmin))
+                        WeeklyStats.Count(Shared.database.leaderboard.DbWeeklyStats.ChainsCompleted);
                     // the chain completed, for the death fame's Chain Breaker: everyone here when he fell
                     ForeachPlayer(p => p.FameCounter?.CompleteChain());
                 }

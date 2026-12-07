@@ -717,7 +717,7 @@ The private operations dashboard is at `https://dodmg.com/admin.html`; it is not
 
 The Overview shows public-world health and uptime, player counts and capacity, the current week's server activity, popular dungeons, dungeon-clear leaderboard, gold-store totals and a redacted recent payment list. Economy shows the recorded fame/gold adjustments by day and source. Players looks up an exact in-game name and shows account balances, lifetime earned counters, living characters, recent tracked economy and dungeon activity, and gold-store purchase history. Admin-only Testing worlds are excluded from public health counts.
 
-Per-account economy adjustments and credited dungeon clears start collecting when this build is deployed. Those daily Redis records expire after 90 days; the dashboard does not invent earlier history. Fame and gold adjustments include the Marketplace, Realm Pass, Gold Store credits and refunds, shop purchases, and other tagged game rewards and spends. Paid gold orders also appear in the separate Gold Store totals. Admin accounts' fame and gold (the admin flag or rank 6) are not logged, and what was logged before is left out of the server-wide totals, item spending and recent payments; in a Marketplace sale only the admin's side is left out. The Gold Store's sales totals still count admins' paid orders. Current balances, existing lifetime account totals and the existing weekly activity counters remain available. The dashboard does not reveal PayPal addresses or payment identifiers.
+Per-account economy adjustments and credited dungeon clears start collecting when this build is deployed. Those daily Redis records expire after 90 days; the dashboard does not invent earlier history. Fame and gold adjustments include the Marketplace, Realm Pass, Gold Store credits and refunds, shop purchases, and other tagged game rewards and spends. Paid gold orders also appear in the separate Gold Store totals. Admin accounts (the admin flag or rank 6) are left out of everything it shows, as their tests and commands would skew it: their fame and gold are not logged, and what was logged before is left out of the server-wide totals, item spending and recent payments (in a Marketplace sale only the admin's side); their dungeon clears are not logged (`QuestTracker.DungeonCleared`) and those logged before come off Popular dungeons; the account count leaves them out, players online count only those who aren't admins (`CoreService.PlayersOnline`, from the world servers' shared player lists; the status history the website shows counts the same, while the server list players see still counts everyone), the weekly dungeon board skips them, and the Gold Store's totals as shown take off admins' own credited and refunded orders (their last 50; the records stay as they are). The world servers leave them out of the week's activity counters (`WeeklyStats.Count(player, ...)`: deaths, level 20s, characters made, potions, forging, pets, event credits; a kill, a realm event or a completed chain counts only with someone who isn't an admin near or in the world, a dungeon only with one credited, a failed chain only one a non-admin went into; the Herald's week shows the same counts). Current balances and existing lifetime account totals remain available. The dashboard does not reveal PayPal addresses or payment identifiers.
 
 Deploys the account server, world server, Rust client, browser gateway and website. No Redis migration is needed, and nobody is disconnected. The new daily analytics keys are `admin.economy.<yyyyMMdd>`, `admin.economy.<account>.<yyyyMMdd>`, `admin.dungeons.<yyyyMMdd>` and `admin.dungeons.<account>.<yyyyMMdd>`.
 
@@ -737,6 +737,37 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Death bonuses for dungeons, events and maxed stats** (2026-12-07; `Shared/FameStats.cs`,
+  `FameCounter.cs`, `DamageCounter.cs`, `Player.Leveling.cs` `SendDeathFame`,
+  `client-rs/app/src/hud.rs` `draw_death_fame`, `tools/wiki_data.py` `fame_bonuses`,
+  `tools/build_wiki.py` `gen_fame_bonuses`): Ancestor, Pacifist, Thirsty and Mundane are gone.
+  New, after Tunnel Rat: Spelunker (+10%), Pathfinder (+10%) and Conqueror (+15%) for every one
+  of the realm's lesser, greater and hardest dungeons past the classic ten; Elder Delver (+10%,
+  10 Elder clears, `ElderDungeonsCompleted`, stat id 28); Elder Tunnel Rat (+10%) and Elder
+  Conqueror (+15%) for the classic ten's Elder versions and every other Elder dungeon; Event
+  Hunter (+10%, 50 realm event bosses helped, counted as the quests count them,
+  `EventBossesHelped`, id 27); Maxed (+10%, all 8 stats, `CharacterModel.Maxed`, from the
+  character's base stats). The dungeon sets are lists in `FameStats` (the wiki's table reads
+  them); a character keeps which it has cleared as bits, ids 29 to 31, by each dungeon's place in
+  `FameStats.Tracked`, to which dungeons are only ever added (the classic ten go by their old
+  counts). The Records' Death fame adds how far along a bonus is ("(3/14)") and, for an unmet
+  set, a second line of the dungeons still to clear, which the client shows when hovered (an
+  older client shows both lines in the row). `FameStats.Read` passes over an id it doesn't know
+  whole, and reads by the stream's position (`PeekChar` read an id from 0x80 on as text and
+  threw). Dungeons and events count from this update on. World server, account server (the
+  death screen's bonuses) and client together; the server first, as an older server misreads the
+  new ids.
+
+- **`/commands` in groups, admins out of the staff dashboard** (2026-12-07;
+  `UnrankedCommands.cs` `HelpCommand`, `WeeklyStats.cs`, `Player.IsAdmin`,
+  `AdminDashboardController.cs`, `CoreService.PlayersOnline`, `StatusHistory.cs`,
+  `tools/wiki_data.py` `commands`): `/commands` lists everyone's commands, then those of the ranks
+  between (supporters, moderators), then for an admin the Admin-rank ones (`/passadmin`, `/spawn`
+  and the rest, which no list showed), a line each. `/deltatime`, `/imnotguest`, `/nothing` and
+  `/skipcrawl` (the client's) are `ListAsCommand => false`, and the wiki's command list follows
+  that flag. Admins are left out of the dashboard's and the Herald's numbers (Staff dashboard,
+  above). World server and account server.
+
 - **The King and the Vaelith move as they fight** (2026-12-07; `tools/draw_king.py` `animate`,
   `tools/draw_vaelith.py`, `tools/draw_mechanic_skins.py` `paint_small`): their 8 by 8 frames
   (the class and its four Armoire skins each) only ever moved the weapon, so walking showed only
@@ -753,11 +784,15 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   sheets and `VaelithSkins16x16.png` change. Client only.
 
 - **Imprint colours, corruption in the ring, icons in the Forge** (2026-12-07;
-  `client-rs/crates/data/src/imprint.rs`, `app/src/hud.rs` `draw_item_marks`, `app/src/forge.rs`,
-  `forge/imprints.rs`, `collection.rs`, `tools/build_wiki.py`): Misc imprints are orange
-  (`#f7941d`, were purple). Corruption is a band of ember orange (`hud::CORRUPTED`, `#e8541a`) in
-  the slot's ring inside the imprints' colours, or all round the edge with none (it was a black
-  edge, unseen on the dark slots); the Enchanter's gear and picked piece draw it too. The Forge's
+  `client-rs/crates/data/src/imprint.rs`, `app/src/hud.rs` `draw_item_marks`, `draw_data_marks`,
+  `app/src/theme.rs` `split_ring`, `five_cuts`, `app/src/forge.rs`, `forge/imprints.rs`,
+  `collection.rs`, `glass.rs`, `screens.rs`, `tools/build_wiki.py`): Misc imprints are orange
+  (`#f7941d`, were purple). Corruption is a part of the slot's ring in purple (`hud::CORRUPTED`,
+  `#a040ff`), after the imprints' colours, so up to five parts (it was a black edge, unseen on the
+  dark slots); five parts meet at fixed points on the straight sides (`theme::FIVE_CUTS`), and a
+  gold line crosses the band at each. Every ring shows it: the inventory, the Enchanter and the
+  Cosmic Anvil, other players' cards and the Scrying Glass, trades, the character list, the
+  graveyard and the death summary (`hud::draw_imprint_marks`, which left it out, is gone). The Forge's
   slot kinds and the Enchanter's "fits" are outline icons of an item of the kind (an Ascended one first),
   as the Collection's (`forge::kind_outline`, `kind_item`, `kind_tip`). Client only.
 

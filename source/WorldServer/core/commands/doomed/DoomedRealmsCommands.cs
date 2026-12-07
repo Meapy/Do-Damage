@@ -136,6 +136,7 @@ namespace WorldServer.core.commands.doomed
     internal class NothingCommand : Command
     {
         public override string CommandName => "nothing";
+        public override bool ListAsCommand => false;
 
         protected override bool Process(Player player, TickTime time, string args)
         {

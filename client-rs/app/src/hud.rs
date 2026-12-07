@@ -2205,18 +2205,24 @@ pub fn draw_death_fame(ui: &mut Ui, lay: &Layout, fame: Option<&bsk_proto::Death
         y += row_h;
     }
     for l in &unmet {
-        // its name, and what it asks beside it
+        // its name, and what it asks beside it (its first line: a second, the dungeons still to
+        // clear, shows when hovered)
         let ty = y + (row_h - size * 1.22) / 2.0;
         let nw = ui.measure(&l.name, size, true).min(w * 0.45);
         ui.label_fit(&l.name, x0, ty, nw, size, true, color::TEXT_DIM);
-        ui.label_fit(&l.description, x0 + nw + 8.0 * s, ty, w - nw - 8.0 * s, size * 0.92, false, color::TEXT_MUTED);
+        let asks = l.description.lines().next().unwrap_or("");
+        ui.label_fit(asks, x0 + nw + 8.0 * s, ty, w - nw - 8.0 * s, size * 0.92, false, color::TEXT_MUTED);
         if inside([x0, y, w, row_h], mouse) {
             hover = Some(*l);
         }
         y += row_h;
     }
     if let Some(l) = hover {
-        let lines = [Line::new(&l.name, 12.0, true, if l.met { color::GOOD } else { color::TEXT_DIM }), Line::new(&l.description, 11.0, false, color::TEXT)];
+        let mut lines = vec![Line::new(&l.name, 12.0, true, if l.met { color::GOOD } else { color::TEXT_DIM })];
+        // what it asks, then (for a set of dungeons) the ones still to clear
+        for (i, part) in l.description.lines().enumerate() {
+            lines.push(Line::new(part, 11.0, false, if i == 0 { color::TEXT } else { color::TEXT_MUTED }));
+        }
         draw_tooltip(ui, lay, &lines, None, None, mouse);
     }
 }
@@ -2496,60 +2502,64 @@ fn draw_cooldown_ring(renderer: &mut Renderer, cx: f32, cy: f32, radius: f32, wi
     }
 }
 
-/// An item's imprints as a border round its slot `r`: each imprint it carries a band in its colour
-/// at the slot's edge, a thin gold line inside it, in the order Offensive (red), Defensive (green),
-/// Misc (orange), Apotheosis (light blue). One goes all the way round; two share it half and half,
-/// left and right; three take the top's two halves and the bottom; four a quarter each, red at the
-/// top left and light blue at the bottom right (`theme::part_of`). Gold lines part them. Nothing
-/// when it has none.
-pub(crate) fn draw_imprint_marks(ui: &mut Ui, imprints: [u32; 4], r: [f32; 4], s: f32) {
-    draw_item_marks(ui, imprints, false, r, s);
+/// The marks of an item from its slot's data (`ItemData` JSON): its imprints and its corruption.
+pub(crate) fn draw_data_marks(ui: &mut Ui, item_data: &str, r: [f32; 4], s: f32) {
+    let corrupted = bsk_data::imprint::corruption(item_data) != [0; 4];
+    draw_item_marks(ui, bsk_data::imprint::parse(item_data), corrupted, r, s);
 }
 
-/// The ember orange of corruption (the Cosmic Anvil): its band in the slot's ring, its tooltip
-/// section and the anvil's. Deeper and redder than the Misc imprints' orange beside it.
-pub const CORRUPTED: u32 = 0xE8541A;
+/// The purple of corruption (the Cosmic Anvil): its part of the slot's ring, its tooltip section
+/// and the anvil's.
+pub const CORRUPTED: u32 = 0xA040FF;
 
-/// `draw_imprint_marks`, for gear that may be corrupted: then corruption has a band of its own in
-/// the ring, good corruption or bad, inside the imprints' colours (all round the edge with none).
+/// An item's imprints and corruption as a border round its slot `r`: a band at the slot's edge in
+/// a colour for each it carries, a thin gold line inside it, in the order Offensive (red),
+/// Defensive (green), Misc (orange), Apotheosis (light blue) and corruption (purple, good or bad),
+/// so up to five. One goes all the way round; two share it half and half, left and right; three
+/// take the top's two halves and the bottom; four a quarter each, red at the top left and the last
+/// at the bottom right (`theme::part_of`); five a fifth each, clockwise from red at the upper left
+/// to purple on the left side (`theme::FIVE_CUTS`). Gold lines part them. Nothing when it has none.
 pub(crate) fn draw_item_marks(ui: &mut Ui, imprints: [u32; 4], corrupted: bool, r: [f32; 4], s: f32) {
     use bsk_data::imprint::Kind;
     let mut colours: Vec<(u32, f32)> = Kind::ALL.into_iter().filter(|&k| imprints[k as usize] != 0).map(|k| (k.color(), 1.0)).collect();
-    // corruption's own band, inside the imprints' (with none, it takes the edge)
-    let inner_band = corrupted && !colours.is_empty();
-    if colours.is_empty() {
-        if !corrupted {
-            return;
-        }
+    if corrupted {
         colours.push((CORRUPTED, 1.0));
+    }
+    if colours.is_empty() {
+        return;
     }
     let gold = s.round().max(1.0);
     let band = (2.0 * s).round().max(2.0);
     let all = band + gold;
     let r = [r[0].round(), r[1].round(), r[2].round(), r[3].round()];
     let radius = (5.0 * s).max(all);
-    // the colours at the edge, corruption's band inside them, a gold line inside that, gold between them
+    // the colours at the edge, a gold line inside them, gold between them
     theme::split_ring(ui.renderer, r, radius, band, &colours);
-    let mut inset = band;
-    if inner_band {
-        theme::split_ring(ui.renderer, [r[0] + band, r[1] + band, r[2] - 2.0 * band, r[3] - 2.0 * band], radius - band, band, &[(CORRUPTED, 1.0)]);
-        inset += band;
-    }
-    theme::split_ring(ui.renderer, [r[0] + inset, r[1] + inset, r[2] - 2.0 * inset, r[3] - 2.0 * inset], radius - inset, gold, &[(color::GOLD, 1.0)]);
-    let (cx, cy) = ((r[0] + r[2] / 2.0 - gold / 2.0).round(), (r[1] + r[3] / 2.0 - gold / 2.0).round());
-    let (top, bottom, left, right) = (
-        [cx, r[1], gold, band],
-        [cx, r[1] + r[3] - band, gold, band],
-        [r[0], cy, band, gold],
-        [r[0] + r[2] - band, cy, band, gold],
-    );
-    let lines: &[[f32; 4]] = match colours.len() {
-        1 => &[],
-        2 => &[top, bottom],
-        3 => &[top, left, right],
-        _ => &[top, bottom, left, right],
+    theme::split_ring(ui.renderer, [r[0] + band, r[1] + band, r[2] - 2.0 * band, r[3] - 2.0 * band], radius - band, gold, &[(color::GOLD, 1.0)]);
+    // a gold line across the band where two parts meet: upright on the top and bottom, flat on the sides
+    let across = |(p, flat): ([f32; 2], bool)| {
+        if flat {
+            let y = if p[1] < r[1] + r[3] / 2.0 { r[1] } else { r[1] + r[3] - band };
+            [(p[0] - gold / 2.0).round(), y, gold, band]
+        } else {
+            let x = if p[0] < r[0] + r[2] / 2.0 { r[0] } else { r[0] + r[2] - band };
+            [x, (p[1] - gold / 2.0).round(), band, gold]
+        }
     };
-    for &l in lines {
+    let (top, bottom, left, right) = (
+        across(([r[0] + r[2] / 2.0, r[1]], true)),
+        across(([r[0] + r[2] / 2.0, r[1] + r[3]], true)),
+        across(([r[0], r[1] + r[3] / 2.0], false)),
+        across(([r[0] + r[2], r[1] + r[3] / 2.0], false)),
+    );
+    let lines: Vec<[f32; 4]> = match colours.len() {
+        1 => vec![],
+        2 => vec![top, bottom],
+        3 => vec![top, left, right],
+        4 => vec![top, bottom, left, right],
+        _ => theme::five_cuts(r).into_iter().map(across).collect(),
+    };
+    for l in lines {
         theme::fill(ui.renderer, l, 0.0, color::GOLD, 1.0);
     }
 }
@@ -3383,7 +3393,7 @@ fn draw_player_card(ui: &mut Ui, lay: &Layout, p: &GameObj, pet: Option<&GameObj
         ui.slot_box(sr, if item > 0 { crate::screens::tier_edge(ui.data, item) } else { None }, false, s);
         if item > 0 {
             ui.item_icon(item, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s);
-            draw_imprint_marks(ui, slot_imprints(p, i), sr, s);
+            draw_item_marks(ui, slot_imprints(p, i), slot_corruption(p, i) != [0; 4], sr, s);
         }
     }
     let pet_slot = player_card_pet_slot(lay, p, r);
@@ -4418,7 +4428,7 @@ pub fn draw_windows(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, soc
                     let dim = !item.tradeable;
                     let imprints = bsk_data::imprint::parse(&item.item_data);
                     ui.item_icon(item.item, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s);
-                    draw_imprint_marks(ui, imprints, sr, s);
+                    draw_data_marks(ui, &item.item_data, sr, s);
                     if dim {
                         theme::fill(ui.renderer, sr, 5.0 * s, 0x000000, 0.5);
                     }

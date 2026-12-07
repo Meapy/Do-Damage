@@ -860,7 +860,7 @@ impl Glass {
             if item > 0 {
                 let imprints = crate::hud::slot_imprints(target, i);
                 ui.item_icon(item, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s);
-                crate::hud::draw_imprint_marks(ui, imprints, sr, s);
+                crate::hud::draw_item_marks(ui, imprints, crate::hud::slot_corruption(target, i) != [0; 4], sr, s);
                 if over {
                     hovered = Some((item, imprints));
                 }

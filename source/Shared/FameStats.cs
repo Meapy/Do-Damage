@@ -7,7 +7,8 @@ using Shared.resources;
 
 namespace Shared
 {
-    public struct CharacterModel { public int Id; public int Level; }
+    // Maxed: how many of the character's eight stats are at their class's maximum (or past it)
+    public struct CharacterModel { public int Id; public int Level; public int Maxed; }
 
     /// <summary>A line of what a death would pay now (the Records' Death fame, FameStats.Expected):
     /// a bonus, what it asks, what it would add, and whether it's met.</summary>
@@ -26,142 +27,152 @@ namespace Shared
         public Func<double, int> Bonus;
     }
 
+    /// <summary>A death bonus: what it asks (Met) and what it adds, a share of the fame and the
+    /// bonuses before it. One that counts towards a goal says how far along it is (Progress: what's
+    /// done and what it needs), and one that asks for a set of dungeons names them (Dungeons), so
+    /// the Records can say which are still to clear.</summary>
+    public sealed class FameBonus
+    {
+        public readonly string Name, Description;
+        public readonly double Share;
+        public readonly Func<FameStats, CharacterModel, bool> Met;
+        public readonly Func<FameStats, CharacterModel, (int Have, int Need)> Progress;
+        public readonly string[] Dungeons;
+
+        public FameBonus(string name, string description, double share, Func<FameStats, CharacterModel, bool> met,
+            Func<FameStats, CharacterModel, (int, int)> progress = null)
+        {
+            Name = name;
+            Description = description;
+            Share = share;
+            Met = met;
+            Progress = progress;
+        }
+
+        // every one of these dungeons cleared (FameStats.HasCleared)
+        public FameBonus(string name, string description, double share, string[] dungeons)
+            : this(name, description, share, (s, c) => dungeons.All(s.HasCleared), (s, c) => (dungeons.Count(s.HasCleared), dungeons.Length))
+        {
+            Dungeons = dungeons;
+        }
+
+        public int Amount(double fame) => (int)(fame * Share);
+    }
+
     public class FameStats
     {
-        private static readonly Tuple<string, string, Func<FameStats, CharacterModel, int, bool>, Func<double, int>>[] bonusDat
-            = new[] {
-            Tuple.Create(
-                "Ancestor",
-                "First death of any of your characters",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => character.Id < 2),
-                new Func<double, int>(f => (int) (f * 0.1 + 20))
-            ),
-            Tuple.Create(
-                "Pacifist",
-                "Never shot a bullet which hit an enemy",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.ShotsThatDamage == 0),
-                new Func<double, int>(f => (int) (f * 0.25))
-            ),
-            Tuple.Create(
-                "Thirsty",
-                "Never drank a potion from inventory",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.PotionsDrunk == 0),
-                new Func<double, int>(f => (int) (f * 0.25))
-            ),
-            Tuple.Create(
-                "Mundane",
-                "Never used special ability (requires level 20)",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame)
-                    => character.Level == 20 && fStats.SpecialAbilityUses == 0),
-                new Func<double, int>(f => (int) (f * 0.25))
-            ),
-            Tuple.Create(
-                "Boots on the Ground",
-                "Never teleported",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.Teleports == 0),
-                new Func<double, int>(f => (int) (f * 0.25))
-            ),
-            Tuple.Create(
-                "Tunnel Rat",
-                "Completed every dungeon type",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame)
-                    => fStats.PirateCavesCompleted > 0 && fStats.UndeadLairsCompleted > 0 &&
-                    fStats.AbyssOfDemonsCompleted > 0 && fStats.SnakePitsCompleted > 0 &&
-                    fStats.SpiderDensCompleted > 0 && fStats.SpriteWorldsCompleted > 0 &&
-                    fStats.TombsCompleted > 0 && fStats.TrenchesCompleted > 0 &&
-                    fStats.JunglesCompleted > 0 && fStats.ManorsCompleted > 0),
-                new Func<double, int>(f => (int) (f * 0.1))
-            ),
-            Tuple.Create(
-                "Enemy of the Gods",
-                "More than 10% of kills are gods (requires level 20)",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame)
-                    => character.Level == 20 && (double)fStats.GodKills / (fStats.GodKills + fStats.MonsterKills) > 0.1),
-                new Func<double, int>(f => (int) (f * 0.1))
-            ),
-            Tuple.Create(
-                "Slayer of the Gods",
-                "More than 50% of kills are gods (requires level 20)",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame)
-                    => character.Level == 20 && (double)fStats.GodKills / (fStats.GodKills + fStats.MonsterKills) > 0.5),
-                new Func<double, int>(f => (int) (f * 0.1))
-            ),
-            Tuple.Create(
-                "Oryx Slayer",
-                "Dealt Killing blow to Oryx",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.OryxKills > 0),
-                new Func<double, int>(f => (int) (f * 0.1))
-            ),
-            Tuple.Create(
-                "Chain Breaker",
-                "Completed an Oryx chain (there when Oryx the Ascended God fell)",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.ChainsCompleted > 0),
-                new Func<double, int>(f => (int) (f * 0.1))
-            ),
-            Tuple.Create(
-                "Bane of the Mad God",
-                "Completed 5 Oryx chains",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.ChainsCompleted >= 5),
-                new Func<double, int>(f => (int) (f * 0.1))
-            ),
-            Tuple.Create(
-                "Accurate",
-                "Accuracy of better than 25% (requires level 20)",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame)
-                    => character.Level == 20 && (double)fStats.ShotsThatDamage / fStats.Shots > 0.25),
-                new Func<double, int>(f => (int) (f * 0.1))
-            ),
-            Tuple.Create(
-                "Sharpshooter",
-                "Accuracy of better than 50% (requires level 20)",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame)
-                    => character.Level == 20 && (double)fStats.ShotsThatDamage / fStats.Shots > 0.5),
-                new Func<double, int>(f => (int) (f * 0.1))
-            ),
-            Tuple.Create(
-                "Sniper",
-                "Accuracy of better than 75% (requires level 20)",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame)
-                    => character.Level == 20 && (double)fStats.ShotsThatDamage / fStats.Shots > 0.75),
-                new Func<double, int>(f => (int) (f * 0.1))
-            ),
-            Tuple.Create(
-                "Explorer",
-                "More than 1 million tiles uncovered",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.TilesUncovered > 1000000),
-                new Func<double, int>(f => (int) (f * 0.05))
-            ),
-            Tuple.Create(
-                "Cartographer",
-                "More than 4 million tiles uncovered",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.TilesUncovered > 4000000),
-                new Func<double, int>(f => (int) (f * 0.05))
-            ),
-            Tuple.Create(
-                "Team Player",
-                "More than 100 party member level ups",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.LevelUpAssists > 100),
-                new Func<double, int>(f => (int) (f * 0.1))
-            ),
-            Tuple.Create(
-                "Leader of Men",
-                "More than 1000 party member level ups",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.LevelUpAssists > 1000),
-                new Func<double, int>(f => (int) (f * 0.1))
-            ),
-            Tuple.Create(
-                "Doer of Deeds",
-                "More than 1000 quests completed",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.QuestsCompleted > 1000),
-                new Func<double, int>(f => (int) (f * 0.05))
-            ),
-            Tuple.Create(
-                "Friend of the Cubes",
-                "Never killed a cube (requires level 20)",
-                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => character.Level == 20 && fStats.CubeKills == 0),
-                new Func<double, int>(f => (int) (f * 0.05))
-            ),
+        // The dungeons the Tunnel Rat-like bonuses ask for, by world id (Dungeons.xml,
+        // DoomedRealmsWorlds.xml), each to be cleared once by the character; tools/build_wiki.py
+        // lists them on the wiki from here. A dungeon here must also be in Tracked.
+        public static readonly string[] ClassicDungeons =
+        {
+            "Pirate Cave", "Spider Den", "Forbidden Jungle", "Snake Pit", "Undead Lair", "Sprite World",
+            "Abyss of Demons", "Manor of the Immortals", "Ocean Trench", "Tomb of the Ancients",
         };
+        // the realm's lesser dungeons past the classic ten
+        public static readonly string[] SpelunkerDungeons =
+        {
+            "Forest Maze", "Deadwater Docks", "The Hive", "Candyland Hunting Grounds", "Ancient Ruins",
+            "Magic Woods", "Toxic Sewers", "Mad Lab", "Beachzone", "Cursed Library", "Puppet Master's Theatre",
+            "Woodland Labyrinth", "Davy Jones' Locker", "Lair of Draconis",
+        };
+        // its greater ones
+        public static readonly string[] PathfinderDungeons =
+        {
+            "Cave of A Thousand Treasures", "Haunted Cemetery", "The Crawling Depths", "Ice Cave",
+            "Battle for the Nexus", "Lair of Shaitan", "Belladonna's Garden", "Mountain Temple",
+        };
+        // its hardest
+        public static readonly string[] ConquerorDungeons =
+        {
+            "Fungal Cavern", "Crystal Cavern", "Ice Tomb", "Puppet Master's Encore", "Parasite Chambers",
+            "Secluded Thicket", "The Ivory Wyvern", "The Shatters", "The Nest", "Lost Halls", "Cultist Hideout",
+            "The Void", "Cnidarian Reef",
+        };
+        // the classic ten's Elder versions
+        public static readonly string[] ElderClassicDungeons =
+        {
+            "Elder Pirate Cave", "Elder Spider Den", "Elder Jungle", "Elder Snake Pit", "Elder Undead Lair",
+            "Elder Sprite World", "Elder Abyss", "Elder Manor", "Elder Ocean Trench", "Elder Tomb of the Ancients",
+        };
+        // the other Elder dungeons
+        public static readonly string[] ElderConquerorDungeons =
+        {
+            "Elder Beach Zone", "Elder Davy Jones' Locker", "Lair of Elder Draconis", "Elder Cemetery",
+            "Elder Ice Cave", "The Elder Ivory Wyvern", "The Elder Shatters", "Elder Lost Halls",
+            "Elder Cultist Hideout", "The Elder Void",
+        };
+
+        // Every dungeon whose first clear a character keeps (Cleared: its place here is its bit, 32 to
+        // a word, from id 29 on). Only ever add to the end: moving or removing one moves every
+        // character's clears with it.
+        private static readonly string[] Tracked =
+        {
+            // 0
+            "Forest Maze", "Deadwater Docks", "The Hive", "Candyland Hunting Grounds", "Ancient Ruins",
+            "Magic Woods", "Toxic Sewers", "Mad Lab", "Beachzone", "Cursed Library", "Puppet Master's Theatre",
+            "Woodland Labyrinth", "Davy Jones' Locker", "Lair of Draconis",
+            // 14
+            "Cave of A Thousand Treasures", "Haunted Cemetery", "The Crawling Depths", "Ice Cave",
+            "Battle for the Nexus", "Lair of Shaitan", "Belladonna's Garden", "Mountain Temple",
+            // 22
+            "Fungal Cavern", "Crystal Cavern", "Ice Tomb", "Puppet Master's Encore", "Parasite Chambers",
+            "Secluded Thicket", "The Ivory Wyvern", "The Shatters", "The Nest", "Lost Halls", "Cultist Hideout",
+            "The Void", "Cnidarian Reef",
+            // 35
+            "Elder Pirate Cave", "Elder Spider Den", "Elder Jungle", "Elder Snake Pit", "Elder Undead Lair",
+            "Elder Sprite World", "Elder Abyss", "Elder Manor", "Elder Ocean Trench", "Elder Tomb of the Ancients",
+            // 45
+            "Elder Beach Zone", "Elder Davy Jones' Locker", "Lair of Elder Draconis", "Elder Cemetery",
+            "Elder Ice Cave", "The Elder Ivory Wyvern", "The Elder Shatters", "Elder Lost Halls",
+            "Elder Cultist Hideout", "The Elder Void",
+        };
+        private const byte ClearedId = 29;
+        private const int ClearedWords = 3;
+        private static readonly Dictionary<string, int> TrackedBit = Tracked.Select((n, i) => (n, i)).ToDictionary(p => p.n, p => p.i);
+
+        public static IReadOnlyList<string> TrackedDungeons => Tracked;
+
+        // what Elder Delver and Event Hunter ask
+        public const int ElderDelverClears = 10, EventHunterBosses = 50;
+
+        private static readonly FameBonus[] Bonuses =
+        {
+            new FameBonus("Boots on the Ground", "Never teleported", 0.25, (s, c) => s.Teleports == 0),
+            new FameBonus("Tunnel Rat", "Cleared the ten classic dungeons, the Pirate Cave to the Tomb", 0.1, ClassicDungeons),
+            new FameBonus("Spelunker", "Cleared every one of the realm's lesser dungeons past the classic ten", 0.1, SpelunkerDungeons),
+            new FameBonus("Pathfinder", "Cleared every one of the realm's greater dungeons", 0.1, PathfinderDungeons),
+            new FameBonus("Conqueror", "Cleared every one of the realm's hardest dungeons", 0.15, ConquerorDungeons),
+            new FameBonus("Elder Delver", $"Cleared {ElderDelverClears} Elder dungeons", 0.1,
+                (s, c) => s.ElderDungeonsCompleted >= ElderDelverClears, (s, c) => (s.ElderDungeonsCompleted, ElderDelverClears)),
+            new FameBonus("Elder Tunnel Rat", "Cleared the Elder versions of the ten classic dungeons", 0.1, ElderClassicDungeons),
+            new FameBonus("Elder Conqueror", "Cleared every other Elder dungeon", 0.15, ElderConquerorDungeons),
+            new FameBonus("Event Hunter", $"Helped defeat {EventHunterBosses} realm event bosses", 0.1,
+                (s, c) => s.EventBossesHelped >= EventHunterBosses, (s, c) => (s.EventBossesHelped, EventHunterBosses)),
+            new FameBonus("Maxed", "All 8 stats maxed", 0.1, (s, c) => c.Maxed >= 8, (s, c) => (c.Maxed, 8)),
+            new FameBonus("Enemy of the Gods", "More than 10% of kills are gods (requires level 20)", 0.1,
+                (s, c) => c.Level == 20 && (double)s.GodKills / (s.GodKills + s.MonsterKills) > 0.1),
+            new FameBonus("Slayer of the Gods", "More than 50% of kills are gods (requires level 20)", 0.1,
+                (s, c) => c.Level == 20 && (double)s.GodKills / (s.GodKills + s.MonsterKills) > 0.5),
+            new FameBonus("Oryx Slayer", "Dealt Killing blow to Oryx", 0.1, (s, c) => s.OryxKills > 0),
+            new FameBonus("Chain Breaker", "Completed an Oryx chain (there when Oryx the Ascended God fell)", 0.1, (s, c) => s.ChainsCompleted > 0),
+            new FameBonus("Bane of the Mad God", "Completed 5 Oryx chains", 0.1, (s, c) => s.ChainsCompleted >= 5, (s, c) => (s.ChainsCompleted, 5)),
+            new FameBonus("Accurate", "Accuracy of better than 25% (requires level 20)", 0.1,
+                (s, c) => c.Level == 20 && (double)s.ShotsThatDamage / s.Shots > 0.25),
+            new FameBonus("Sharpshooter", "Accuracy of better than 50% (requires level 20)", 0.1,
+                (s, c) => c.Level == 20 && (double)s.ShotsThatDamage / s.Shots > 0.5),
+            new FameBonus("Sniper", "Accuracy of better than 75% (requires level 20)", 0.1,
+                (s, c) => c.Level == 20 && (double)s.ShotsThatDamage / s.Shots > 0.75),
+            new FameBonus("Explorer", "More than 1 million tiles uncovered", 0.05, (s, c) => s.TilesUncovered > 1000000),
+            new FameBonus("Cartographer", "More than 4 million tiles uncovered", 0.05, (s, c) => s.TilesUncovered > 4000000),
+            new FameBonus("Team Player", "More than 100 party member level ups", 0.1, (s, c) => s.LevelUpAssists > 100),
+            new FameBonus("Leader of Men", "More than 1000 party member level ups", 0.1, (s, c) => s.LevelUpAssists > 1000),
+            new FameBonus("Doer of Deeds", "More than 1000 quests completed", 0.05, (s, c) => s.QuestsCompleted > 1000),
+            new FameBonus("Friend of the Cubes", "Never killed a cube (requires level 20)", 0.05, (s, c) => c.Level == 20 && s.CubeKills == 0),
+        };
+
+        /// <summary>Every death bonus in the death screen's order (the wiki's list, tools/build_wiki.py).</summary>
+        public static IReadOnlyList<FameBonus> AllBonuses => Bonuses;
 
         public int AbyssOfDemonsCompleted { get; set; }
         public int CubeKills { get; set; }
@@ -192,16 +203,51 @@ namespace Shared
         public int DungeonsCompleted { get; set; }
         // Oryx chains completed: there when Oryx the Ascended God fell (FameCounter.CompleteChain)
         public int ChainsCompleted { get; set; }
+        // realm event bosses helped defeat, as the quests count them (FameCounter.EventBossHelped)
+        public int EventBossesHelped { get; set; }
+        // Elder dungeons cleared
+        public int ElderDungeonsCompleted { get; set; }
+        // which of the Tracked dungeons the character has cleared, a bit each
+        private readonly int[] _cleared = new int[ClearedWords];
+
+        /// <summary>Whether the character has cleared this dungeon: the classic ten by their counts,
+        /// the rest by what was kept from when they were first counted.</summary>
+        public bool HasCleared(string dungeon)
+        {
+            switch (dungeon)
+            {
+                case "Pirate Cave": return PirateCavesCompleted > 0;
+                case "Spider Den": return SpiderDensCompleted > 0;
+                case "Forbidden Jungle": return JunglesCompleted > 0;
+                case "Snake Pit": return SnakePitsCompleted > 0;
+                case "Undead Lair": return UndeadLairsCompleted > 0;
+                case "Sprite World": return SpriteWorldsCompleted > 0;
+                case "Abyss of Demons": return AbyssOfDemonsCompleted > 0;
+                case "Manor of the Immortals": return ManorsCompleted > 0;
+                case "Ocean Trench": return TrenchesCompleted > 0;
+                case "Tomb of the Ancients": return TombsCompleted > 0;
+            }
+            return TrackedBit.TryGetValue(dungeon, out var bit) && (_cleared[bit / 32] & (1 << (bit % 32))) != 0;
+        }
+
+        /// <summary>Keeps that the character has cleared this dungeon, if it's one the bonuses ask for.</summary>
+        public void MarkCleared(string dungeon)
+        {
+            if (TrackedBit.TryGetValue(dungeon, out var bit))
+                _cleared[bit / 32] |= 1 << (bit % 32);
+        }
 
         public static FameStats Read(byte[] bytes)
         {
             var ret = new FameStats();
-            var reader = new NetworkReader(new MemoryStream(bytes));
+            var stream = new MemoryStream(bytes);
+            var reader = new NetworkReader(stream);
 
             byte id;
             var hasDungeons = false;
 
-            while (reader.PeekChar() != -1)
+            // by the stream's position (PeekChar reads the next byte as text: an id from 0x80 on threw)
+            while (stream.Position < stream.Length)
             {
                 id = reader.ReadByte();
 
@@ -234,6 +280,14 @@ namespace Shared
                     case 24: ret.ManorsCompleted = reader.ReadInt32(); break;
                     case 25: ret.DungeonsCompleted = reader.ReadInt32(); hasDungeons = true; break;
                     case 26: ret.ChainsCompleted = reader.ReadInt32(); break;
+                    case 27: ret.EventBossesHelped = reader.ReadInt32(); break;
+                    case 28: ret.ElderDungeonsCompleted = reader.ReadInt32(); break;
+                    default:
+                        // every id holds an int; one from a newer server is passed over whole
+                        var value = reader.ReadInt32();
+                        if (id >= ClearedId && id < ClearedId + ClearedWords)
+                            ret._cleared[id - ClearedId] = value;
+                        break;
                 }
             }
             // a character from before the count of every dungeon starts from the ones it had
@@ -244,7 +298,34 @@ namespace Shared
             return ret;
         }
 
-        private static CharacterModel Model(DbChar character) => new CharacterModel { Id = character.CharId, Level = character.Level };
+        private static CharacterModel Model(XmlData data, DbChar character) => new CharacterModel
+        {
+            Id = character.CharId,
+            Level = character.Level,
+            Maxed = MaxedStats(data, character.ObjectType, character.Stats),
+        };
+
+        /// <summary>How many of the eight base stats are at their class's maximum or past it.</summary>
+        public static int MaxedStats(XmlData data, ushort classType, int[] stats)
+        {
+            if (stats == null || data?.Classes == null || !data.Classes.TryGetValue(classType, out var desc))
+                return 0;
+            return desc.Stats.Where((t, i) => i < stats.Length && stats[i] >= t.MaxValue).Count();
+        }
+
+        // a bonus's description, with how far along it is ("(3/14)") and, for a set of dungeons not
+        // all cleared, a second line naming the rest (the Records show the first line in the list
+        // and both when hovered)
+        private string Described(FameBonus b, CharacterModel character, bool met)
+        {
+            if (b.Progress == null)
+                return b.Description;
+            var (have, need) = b.Progress(this, character);
+            var text = $"{b.Description} ({Math.Min(have, need)}/{need})";
+            if (!met && b.Dungeons != null)
+                text += "\nStill to clear: " + string.Join(", ", b.Dungeons.Where(d => !HasCleared(d)));
+            return text;
+        }
 
         /// <summary>
         /// What a death now would pay, as Database.Death sums it (CalculateTotal), for the Records'
@@ -257,12 +338,12 @@ namespace Shared
         {
             var lines = new List<FameBonusLine>();
             var f = 0;
-            foreach (var i in bonusDat)
+            foreach (var b in Bonuses)
             {
-                var met = i.Item3(this, character, baseFame);
-                var val = met ? i.Item4(baseFame + f) : 0;
+                var met = b.Met(this, character);
+                var val = met ? b.Amount(baseFame + f) : 0;
                 f += val;
-                lines.Add(new FameBonusLine { Name = i.Item1, Description = i.Item2, Amount = val, Met = met });
+                lines.Add(new FameBonusLine { Name = b.Name, Description = Described(b, character, met), Amount = val, Met = met });
             }
 
             var bonus = equipped.Take(4).Where(x => x != 0xffff && data.Items.ContainsKey(x)).Sum(x => data.Items[x].FameBonus) / 100.0;
@@ -280,10 +361,11 @@ namespace Shared
         public int CalculateTotal(XmlData data, DbChar character, DbClassStats stats, out bool firstBorn)
         {
             var f = 0;
+            var model = Model(data, character);
 
-            foreach (var i in bonusDat)
-                if (i.Item3(this, Model(character), character.Fame))
-                    f += i.Item4(character.Fame + f);
+            foreach (var b in Bonuses)
+                if (b.Met(this, model))
+                    f += b.Amount(character.Fame + f);
 
             //Well Equiped
             var bonus = character.Items.Take(4).Where(x => x != 0xffff).Sum(x => data.Items[x].FameBonus) / 100.0;
@@ -306,10 +388,11 @@ namespace Shared
         public int CalculateTotal(XmlData data, DbChar character, bool firstBorn)
         {
             var f = 0;
+            var model = Model(data, character);
 
-            foreach (var i in bonusDat)
-                if (i.Item3(this, Model(character), character.Fame))
-                    f += i.Item4(character.Fame + f);
+            foreach (var b in Bonuses)
+                if (b.Met(this, model))
+                    f += b.Amount(character.Fame + f);
 
             //Well Equiped
             var bonus = character.Items.Take(4).Where(x => x != 0xffff).Sum(x => data.Items[x].FameBonus) / 100.0;
@@ -324,15 +407,16 @@ namespace Shared
         public IEnumerable<Tuple<string, string, int>> GetBonuses(XmlData data, DbChar character, bool firstBorn)
         {
             var f = 0;
+            var model = Model(data, character);
 
-            foreach (var i in bonusDat)
-                if (i.Item3(this, Model(character), character.Fame + f))
+            foreach (var b in Bonuses)
+                if (b.Met(this, model))
                 {
-                    var val = i.Item4(character.Fame + f);
+                    var val = b.Amount(character.Fame + f);
 
                     f += val;
 
-                    yield return Tuple.Create(i.Item1, i.Item2, val);
+                    yield return Tuple.Create(b.Name, b.Description, val);
                 }
 
             //Well Equiped
@@ -358,7 +442,7 @@ namespace Shared
 
         public byte[] Write()
         {
-            var dat = new Tuple<byte, int>[]
+            var dat = new List<Tuple<byte, int>>
             {
                 new Tuple<byte, int>(0, Shots),
                 new Tuple<byte, int>(1, ShotsThatDamage),
@@ -387,7 +471,11 @@ namespace Shared
                 new Tuple<byte, int>(24, ManorsCompleted),
                 new Tuple<byte, int>(25, DungeonsCompleted),
                 new Tuple<byte, int>(26, ChainsCompleted),
+                new Tuple<byte, int>(27, EventBossesHelped),
+                new Tuple<byte, int>(28, ElderDungeonsCompleted),
             };
+            for (var i = 0; i < ClearedWords; i++)
+                dat.Add(new Tuple<byte, int>((byte)(ClearedId + i), _cleared[i]));
 
             var ret = new MemoryStream();
 

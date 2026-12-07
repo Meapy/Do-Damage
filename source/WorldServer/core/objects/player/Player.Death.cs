@@ -123,7 +123,7 @@ namespace WorldServer.core.objects
                 Shared.database.DeathReplays.Save(GameServer.Database.Conn, AccountId, Client.Character.CharId, replayData);
 
             SaveToCharacter();
-            WeeklyStats.Count(Shared.database.leaderboard.DbWeeklyStats.Deaths);
+            WeeklyStats.Count(this, Shared.database.leaderboard.DbWeeklyStats.Deaths);
             var rewards = RollDeathRewards();
             GameServer.Database.Death(GameServer.Resources.GameData, Client.Account, Client.Character, FameCounter.Stats, killer, World.GetDisplayName(), rewards);
 
