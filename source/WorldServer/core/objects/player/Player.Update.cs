@@ -105,7 +105,7 @@ namespace WorldServer.core.objects
                 if (entity is Player && (entity as Player).CanBeSeenBy(this))
                     continue;
 
-                if (entity is Player || _activeTiles.Contains((int)entity.X, (int)entity.Y))
+                if (entity is Player || StaysInSight((int)entity.X, (int)entity.Y))
                     continue;
 
                 drops.Add(entity.Id);
@@ -117,6 +117,22 @@ namespace WorldServer.core.objects
             if (staticDrops.Count != 0)
                 _ = _newStaticObjects.RemoveWhere(_ => staticDrops.Contains(_.ObjId));
         }
+
+        /// <summary>
+        /// Whether an object the client already has stays with it. Where nothing blocks sight,
+        /// while its tile is in sight. Where walls block sight, while it's within the sight's
+        /// circle at all: coming into sight still takes a line to it (GetNewObjects), but once
+        /// seen, an enemy, a loot bag or a portal doesn't vanish round a corner or behind a pillar,
+        /// where the client still shows the floor it saw.
+        /// </summary>
+        private bool StaysInSight(int x, int y)
+        {
+            if (World.Blocking == 0)
+                return _activeTiles.Contains(x, y);
+            return InSightCircle(x - _sightX, y - _sightY, SightRadius);
+        }
+
+        private static bool InSightCircle(int dx, int dy, int radius) => dx * dx + dy * dy <= radius * radius;
 
         public void HandleStatChanges(object entity, StatChangedEventArgs statChange)
         {
@@ -533,12 +549,12 @@ namespace WorldServer.core.objects
         private static HashSet<IntPoint> Cache(int radius, bool circumferenceCheck)
         {
             var ret = new HashSet<IntPoint>();
-            var radiusSqr = radius * radius;
             var innerSqr = (radius - 2) * (radius - 2);
             for (var x = -radius; x <= radius; x++)
                 for (var y = -radius; y <= radius; y++)
                 {
-                    var flag = x * x + y * y <= radiusSqr;
+                    // the same circle StaysInSight keeps objects in
+                    var flag = InSightCircle(x, y, radius);
                     if (circumferenceCheck)
                         flag &= x * x + y * y > innerSqr;
                     if (flag)

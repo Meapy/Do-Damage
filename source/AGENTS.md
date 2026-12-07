@@ -159,7 +159,9 @@ dotnet test source\Tests                                                        
   text as a fallback for older clients.
 - **Players:** partial classes in `core/objects/player/`. Sight is `Player.SightRadius`, 15 tiles
   by default, up to 40 when the client asks (message 88, `SetSightRadius`); enemies tick only in
-  active chunks near players.
+  active chunks near players. Where walls block sight (a world's `VisibilityType` 1, lines, or 2,
+  paths: nearly every dungeon), only the tiles in sight are sent and an object comes into sight
+  only on one of them, but once sent it stays while within the radius (`StaysInSight`).
 - **Worlds:** `core/worlds/WorldManager.cs` creates them (its default case asks
   `impl/doomed/DoomedWorlds.Create` first, for the minigames). Definitions are in
   `Shared/resources/xml` (`Worlds.xml`, `Dungeons.xml`, `custom/DoomedRealmsWorlds.xml`); maps are

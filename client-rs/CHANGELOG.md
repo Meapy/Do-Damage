@@ -49,6 +49,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Game
 - **The white rank star is for 150 stars:** your star only turns white when every class quest of every class is done (150 stars); the eight colours below it are spread evenly up to there.
 - **Death replays show the keys pressed:** in the corner of the picture, the way they walked, the mouse while they shot, the ability and the Nexus key light up as they were held, so you can see whether they tried to get out.
+- **Monsters and loot stay on screen round corners:** in a dungeon, a monster, loot bag or portal you've seen no longer vanishes when a wall, a corner or a pillar comes between you: it stays on screen, moving, while it's within your view. One you haven't seen yet still shows only once you can see it.
 
 ### Fixes
 - Groups were disconnected together ("An error occurred while processing data from your client") when a shot hit something near the edge of the map.

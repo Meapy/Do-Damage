@@ -737,6 +737,15 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Objects stay in sight once seen, in dungeons** (2026-12-07;
+  `core/objects/player/Player.Update.cs`, `StaysInSight`): where walls block sight
+  (`VisibilityType` 1 and 2, nearly every dungeon), an enemy, loot bag or portal the client has is
+  kept while it's within the player's sight radius, rather than dropped as soon as no line reaches
+  its tile (the end of a wall, a corner or a pillar between): the client keeps the floor it saw,
+  so they seemed to vanish from a room still on screen. Coming into sight still takes a line to
+  the object, so unexplored rooms stay hidden. Worlds without line of sight (the realms, the
+  Nexus) are unchanged. World server only; nothing in Redis.
+
 - **The Duat, the Black Between: Part II, for admins to test** (2026-12-07; `tools/build_duat.py`
   with `tools/duat/` (tiles, figures, music), `BehaviorDb.Duat.cs`, `logic/behaviors/Duat*.cs`,
   `core/objects/DuatReflection.cs`, `Player.Unmade.cs`, `commands/admin/Command.Duat.cs`,
