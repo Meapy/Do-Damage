@@ -1,6 +1,6 @@
 //! The imprints the Enchanter puts on gear: the client's copy of the server's list
 //! (`Shared/resources/Imprints.cs`; keep the ids, names, costs and rules in step). Every Enthroned
-//! item (`<Ascended/>`) has an Offensive (red), a Defensive (green), a Misc (purple) and an
+//! item (`<Ascended/>`) has an Offensive (red), a Defensive (green), a Misc (orange) and an
 //! Apotheosis (light blue) slot, stored in the item's data
 //! (`"Imprints":[offensive, defensive, misc, apotheosis]`, 0 for none). A value is the imprint's
 //! id, and for the Apotheosis of Balance also the stats picked for it ([`choice`]). [`Shot`] is
@@ -31,12 +31,13 @@ impl Kind {
         }
     }
 
-    /// Its colour (`0xRRGGBB`): red, green, purple, the light blue of Oryx 5's crystal.
+    /// Its colour (`0xRRGGBB`): red, green, orange (it was purple, which
+    /// hid on the windows' purple), the light blue of Oryx 5's crystal.
     pub fn color(self) -> u32 {
         match self {
             Kind::Offensive => 0xd6283a,
             Kind::Defensive => 0x2fb44f,
-            Kind::Misc => 0x9446dc,
+            Kind::Misc => 0xf7941d,
             Kind::Apotheosis => 0x5ec8f2,
         }
     }

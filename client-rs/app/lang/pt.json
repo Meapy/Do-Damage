@@ -1956,5 +1956,10 @@
 "Dawn": "Alvorada",
 "Unbound at Last": "Enfim liberto",
 "Failed": "Falhas",
-"Pet Impairment: {percent}%": "Mascotes enfraquecidos: {percent}%"
+"Pet Impairment: {percent}%": "Mascotes enfraquecidos: {percent}%",
+"Death fame": "Fama ao morrer",
+"Death fame: {n}": "Fama ao morrer: {n}",
+"What this character's death would give now": "O que a morte deste personagem daria agora",
+"Your fame": "Sua fama",
+"Not earned yet": "Ainda não conquistados"
 }

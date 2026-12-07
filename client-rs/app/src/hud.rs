@@ -51,6 +51,8 @@ const CARD_TAB_H: f32 = 20.0;
 pub const CARD_TABS: usize = 3;
 /// The card's pet tab (`HudState::card_tab`), whose page asks the server for the pet out.
 pub const CARD_PET: usize = 2;
+/// The card's Records tab, whose foot shows what a death would pay now (`draw_death_fame`).
+pub const CARD_RECORDS: usize = 1;
 const CARD_MIN_H: f32 = CARD_HEADER + CARD_TAB_H + 6.0 + 60.0 + 8.0;
 /// A slot, the space between slots, and a slot grid's padding (across, down).
 const SLOT: f32 = 40.0;
@@ -166,6 +168,22 @@ impl Layout {
         let (s, r) = (self.s, self.card_box());
         let y = CARD_HEADER + CARD_TAB_H + 6.0;
         [r[0] + 8.0 * s, r[1] + y * s, 184.0 * s, r[3] - (y + 8.0) * s]
+    }
+
+    /// The Records page's foot: what a death would pay now, a click opening its breakdown.
+    pub fn death_fame_button(&self) -> [f32; 4] {
+        let b = self.card_body();
+        let h = 18.0 * self.s;
+        [b[0], b[1] + b[3] - h, b[2], h]
+    }
+
+    /// The Death fame breakdown: left of the bar, from the card's top, as tall as the screen lets it.
+    pub fn death_fame_panel(&self) -> [f32; 4] {
+        let s = self.s;
+        let card = self.card_box();
+        let (w, h) = (330.0 * s, (560.0 * s).min(self.h - 16.0 * s));
+        let y = card[1].min(self.h - h - 8.0 * s).max(8.0 * s);
+        [(card[0] - w - 10.0 * s).round(), y.round(), w, h]
     }
 
     /// Where the gold and fame end on the right: beside the bar.
@@ -826,6 +844,8 @@ pub enum Page {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Button {
     Nexus,
+    /// The Records page's Death fame: open or close its breakdown.
+    DeathFame,
     /// Open the quest log.
     Quests,
     /// Open the Realm Pass.
@@ -924,6 +944,8 @@ pub struct Social<'a> {
     pub visit: Option<&'a crate::game::VisitAsk>,
     /// The Crucible Portal whose warning is up (`Game::crucible_ask`).
     pub crucible_ask: Option<i32>,
+    /// What our death would pay now (`Game::death_fame`), for the Records page.
+    pub death_fame: Option<&'a bsk_proto::DeathFame>,
 }
 
 /// A player's account id (`ACCOUNT_ID_STAT`), as the account lists hold it.
@@ -1133,6 +1155,8 @@ pub struct HudState {
     pub history_pick: Option<usize>,
     /// The character card's tab: 0 the stats, 1 the fame records, 2 the pet (`CARD_PET`).
     pub card_tab: usize,
+    /// The Records' Death fame breakdown is open (`draw_death_fame`).
+    pub death_fame_open: bool,
     /// What the interact area shows (its object's id) and since when (`see_interact`).
     interact_seen: Option<(i32, i32)>,
 }
@@ -1371,6 +1395,13 @@ impl Panel {
         for i in 0..CARD_TABS {
             panel.buttons.push((Button::CardTab(i), lay.card_tab(i)));
         }
+        if state.card_tab == CARD_RECORDS {
+            panel.buttons.push((Button::DeathFame, lay.death_fame_button()));
+            // the breakdown counts as the HUD's, so clicks on it never shoot
+            if state.death_fame_open {
+                panel.history.push(lay.death_fame_panel());
+            }
+        }
         // The minimap: zoom buttons in its corner, and the players on it.
         let mini = MiniView::new(lay, world, me, state.minimap_zoom);
         panel.minimap = Some(mini);
@@ -1590,6 +1621,11 @@ impl Panel {
             }
             Some(Button::CardTab(i)) => {
                 state.card_tab = i;
+                state.death_fame_open &= i == CARD_RECORDS;
+                return true;
+            }
+            Some(Button::DeathFame) => {
+                state.death_fame_open = !state.death_fame_open;
                 return true;
             }
             Some(Button::HistoryBoss(i)) => {
@@ -1722,6 +1758,9 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
     // The bars under it, and the character card under them.
     draw_bars(ui, lay, me, lay.bars_box());
     draw_card(ui, lay, me, state.card_tab, social, mouse);
+    if state.card_tab == CARD_RECORDS && state.death_fame_open {
+        draw_death_fame(ui, lay, social.death_fame, mouse);
+    }
 
     // The bar's foot, from the top: the Nexus button, the equipment, the tabs and potions, the
     // inventory, the interact area.
@@ -2006,7 +2045,21 @@ pub fn draw_card(ui: &mut Ui, lay: &Layout, me: &GameObj, tab: usize, social: &S
     let body = lay.card_body();
     match tab {
         0 => draw_stats(ui, lay, me, body),
-        1 => draw_records(ui, lay, social.fame, body, mouse),
+        1 => {
+            // the records, and under them what a death would pay now
+            let foot = lay.death_fame_button();
+            draw_records(ui, lay, social.fame, [body[0], body[1], body[2], body[3] - foot[3] - 4.0 * s], mouse);
+            let over = inside(foot, mouse);
+            theme::fill(ui.renderer, foot, foot[3] / 2.0, if over { color::SECONDARY } else { color::CHIP }, 1.0);
+            let label = match social.death_fame {
+                Some(f) => tf!("Death fame: {n}", n = group_digits(f.total)),
+                None => tr("Death fame").to_owned(),
+            };
+            let size = lay.font(10.5);
+            let room = foot[2] - 12.0 * s;
+            let w = ui.measure(&label, size, true).min(room);
+            ui.label_fit(&label, foot[0] + (foot[2] - w) / 2.0, foot[1] + (foot[3] - size * 1.22) / 2.0, room, size, true, color::GOLD);
+        }
         _ => draw_pet(ui, lay, social.pet, body),
     }
 }
@@ -2097,6 +2150,74 @@ pub fn draw_pet(ui: &mut Ui, lay: &Layout, pet: Option<&bsk_proto::PetPen>, r: [
         let value = forms.iter().find(|v| ui.measure(v, value_size, true) <= room).unwrap_or(&forms[forms.len() - 1]);
         let vw = ui.measure(value, value_size, true);
         ui.label(value, cx + col_w - 6.0 * s - vw, ty, value_size, true, color::TEXT);
+    }
+}
+
+/// The Records' Death fame (`Social::death_fame`): what a death now would pay, summed as the
+/// death screen will sum it. The total at the top, the character's fame, each bonus met with what
+/// it adds, then those not yet met with what they ask; the mouse over a met bonus shows what it
+/// asked. The rows shrink to fit the screen.
+pub fn draw_death_fame(ui: &mut Ui, lay: &Layout, fame: Option<&bsk_proto::DeathFame>, mouse: (f64, f64)) {
+    let s = lay.s;
+    let r = lay.death_fame_panel();
+    theme::panel(ui.renderer, r, s);
+    let (x0, w) = (r[0] + 14.0 * s, r[2] - 28.0 * s);
+    ui.label(tr("Death fame"), x0, r[1] + 10.0 * s, lay.font(16.0), true, color::TEXT);
+    ui.label_fit(tr("What this character's death would give now"), x0, r[1] + 32.0 * s, w, lay.font(10.5), false, color::TEXT_MUTED);
+    let Some(fame) = fame else {
+        ui.label(tr("Loading…"), x0, r[1] + 58.0 * s, lay.font(12.0), false, color::TEXT_DIM);
+        return;
+    };
+    let total = group_digits(fame.total);
+    let ts = lay.font(18.0);
+    let tw = ui.measure(&total, ts, true);
+    ui.label(&total, r[0] + r[2] - 14.0 * s - tw, r[1] + 9.0 * s, ts, true, color::GOLD);
+    let met: Vec<&bsk_proto::FameBonusLine> = fame.lines.iter().filter(|l| l.met).collect();
+    let unmet: Vec<&bsk_proto::FameBonusLine> = fame.lines.iter().filter(|l| !l.met).collect();
+    // the fame, the bonuses met, a heading, the rest
+    let top = r[1] + 54.0 * s;
+    let rows = 1 + met.len() + usize::from(!unmet.is_empty()) + unmet.len();
+    let row_h = ((r[1] + r[3] - 10.0 * s - top) / rows.max(1) as f32).min(18.0 * s);
+    let size = (row_h * 0.66).min(lay.font(12.0)).max(8.0);
+    let mut y = top;
+    let mut hover = None;
+    let row = |ui: &mut Ui, name: &str, name_c: u32, right: &str, right_c: u32, y: f32| {
+        let ty = y + (row_h - size * 1.22) / 2.0;
+        let rw = ui.measure(right, size, true);
+        ui.label_fit(name, x0, ty, w - rw - 10.0 * s, size, true, name_c);
+        ui.label(right, x0 + w - rw, ty, size, true, right_c);
+    };
+    row(ui, tr("Your fame"), color::TEXT, &group_digits(fame.base_fame), color::TEXT, y);
+    y += row_h;
+    for l in &met {
+        row(ui, &l.name, color::GOOD, &format!("+{}", group_digits(l.amount)), color::GOOD, y);
+        if inside([x0, y, w, row_h], mouse) {
+            hover = Some(*l);
+        }
+        y += row_h;
+    }
+    if !unmet.is_empty() {
+        theme::fill(ui.renderer, [x0, y + row_h / 2.0, w, s.max(1.0)], 0.0, color::BORDER, 0.8);
+        let head = tr("Not earned yet");
+        let hw = ui.measure(head, size, true);
+        theme::fill(ui.renderer, [x0 + (w - hw) / 2.0 - 6.0 * s, y, hw + 12.0 * s, row_h], 0.0, color::PANEL_BOTTOM, 1.0);
+        ui.label(head, x0 + (w - hw) / 2.0, y + (row_h - size * 1.22) / 2.0, size, true, color::TEXT_MUTED);
+        y += row_h;
+    }
+    for l in &unmet {
+        // its name, and what it asks beside it
+        let ty = y + (row_h - size * 1.22) / 2.0;
+        let nw = ui.measure(&l.name, size, true).min(w * 0.45);
+        ui.label_fit(&l.name, x0, ty, nw, size, true, color::TEXT_DIM);
+        ui.label_fit(&l.description, x0 + nw + 8.0 * s, ty, w - nw - 8.0 * s, size * 0.92, false, color::TEXT_MUTED);
+        if inside([x0, y, w, row_h], mouse) {
+            hover = Some(*l);
+        }
+        y += row_h;
+    }
+    if let Some(l) = hover {
+        let lines = [Line::new(&l.name, 12.0, true, if l.met { color::GOOD } else { color::TEXT_DIM }), Line::new(&l.description, 11.0, false, color::TEXT)];
+        draw_tooltip(ui, lay, &lines, None, None, mouse);
     }
 }
 
@@ -2377,7 +2498,7 @@ fn draw_cooldown_ring(renderer: &mut Renderer, cx: f32, cy: f32, radius: f32, wi
 
 /// An item's imprints as a border round its slot `r`: each imprint it carries a band in its colour
 /// at the slot's edge, a thin gold line inside it, in the order Offensive (red), Defensive (green),
-/// Misc (purple), Apotheosis (light blue). One goes all the way round; two share it half and half,
+/// Misc (orange), Apotheosis (light blue). One goes all the way round; two share it half and half,
 /// left and right; three take the top's two halves and the bottom; four a quarter each, red at the
 /// top left and light blue at the bottom right (`theme::part_of`). Gold lines part them. Nothing
 /// when it has none.
@@ -2385,32 +2506,36 @@ pub(crate) fn draw_imprint_marks(ui: &mut Ui, imprints: [u32; 4], r: [f32; 4], s
     draw_item_marks(ui, imprints, false, r, s);
 }
 
-/// The purple of corruption (the Cosmic Anvil) in words: its tooltip section and the anvil's.
-pub const CORRUPTED: u32 = 0xA040FF;
-/// The black that marks corrupted gear's slot: its edge's gold line turns this colour, and
-/// corrupted gear with no imprints has a band of it all round.
-pub const CORRUPTED_EDGE: u32 = 0x000000;
+/// The ember orange of corruption (the Cosmic Anvil): its band in the slot's ring, its tooltip
+/// section and the anvil's. Deeper and redder than the Misc imprints' orange beside it.
+pub const CORRUPTED: u32 = 0xE8541A;
 
-/// `draw_imprint_marks`, for gear that may be corrupted: then its gold lines are black, good
-/// corruption or bad, and with no imprints a black band goes all round.
+/// `draw_imprint_marks`, for gear that may be corrupted: then corruption has a band of its own in
+/// the ring, good corruption or bad, inside the imprints' colours (all round the edge with none).
 pub(crate) fn draw_item_marks(ui: &mut Ui, imprints: [u32; 4], corrupted: bool, r: [f32; 4], s: f32) {
     use bsk_data::imprint::Kind;
     let mut colours: Vec<(u32, f32)> = Kind::ALL.into_iter().filter(|&k| imprints[k as usize] != 0).map(|k| (k.color(), 1.0)).collect();
+    // corruption's own band, inside the imprints' (with none, it takes the edge)
+    let inner_band = corrupted && !colours.is_empty();
     if colours.is_empty() {
         if !corrupted {
             return;
         }
-        colours.push((CORRUPTED_EDGE, 0.85));
+        colours.push((CORRUPTED, 1.0));
     }
-    let edge = if corrupted { CORRUPTED_EDGE } else { color::GOLD };
     let gold = s.round().max(1.0);
     let band = (2.0 * s).round().max(2.0);
     let all = band + gold;
     let r = [r[0].round(), r[1].round(), r[2].round(), r[3].round()];
     let radius = (5.0 * s).max(all);
-    // the colours at the edge, a gold line inside them, gold between them
+    // the colours at the edge, corruption's band inside them, a gold line inside that, gold between them
     theme::split_ring(ui.renderer, r, radius, band, &colours);
-    theme::split_ring(ui.renderer, [r[0] + band, r[1] + band, r[2] - 2.0 * band, r[3] - 2.0 * band], radius - band, gold, &[(edge, 1.0)]);
+    let mut inset = band;
+    if inner_band {
+        theme::split_ring(ui.renderer, [r[0] + band, r[1] + band, r[2] - 2.0 * band, r[3] - 2.0 * band], radius - band, band, &[(CORRUPTED, 1.0)]);
+        inset += band;
+    }
+    theme::split_ring(ui.renderer, [r[0] + inset, r[1] + inset, r[2] - 2.0 * inset, r[3] - 2.0 * inset], radius - inset, gold, &[(color::GOLD, 1.0)]);
     let (cx, cy) = ((r[0] + r[2] / 2.0 - gold / 2.0).round(), (r[1] + r[3] / 2.0 - gold / 2.0).round());
     let (top, bottom, left, right) = (
         [cx, r[1], gold, band],
@@ -2425,7 +2550,7 @@ pub(crate) fn draw_item_marks(ui: &mut Ui, imprints: [u32; 4], corrupted: bool, 
         _ => &[top, bottom, left, right],
     };
     for &l in lines {
-        theme::fill(ui.renderer, l, 0.0, edge, 1.0);
+        theme::fill(ui.renderer, l, 0.0, color::GOLD, 1.0);
     }
 }
 
@@ -5980,7 +6105,7 @@ mod tests {
     #[test]
     fn portal_button_waits_for_its_panel() {
         let (locked, fame) = (Default::default(), HashMap::new());
-        let social = Social { trade: None, invite: None, locked: &locked, ignored: &locked, now: 0, history: &[], fame: &fame, pet: None, arena_votes: None, arena_next: None, visit: None, crucible_ask: None };
+        let social = Social { trade: None, invite: None, locked: &locked, ignored: &locked, now: 0, history: &[], fame: &fame, pet: None, arena_votes: None, arena_next: None, visit: None, crucible_ask: None , death_fame: None};
         let (lay, data, world) = (Layout::new(1920, 1080), GameData::default(), World::new(10, 10, "test", 1));
         let mut state = HudState::default();
         let mut panel = Panel::new(&lay, &world, &data, &state, &social);

@@ -1956,5 +1956,10 @@
 "Dawn": "Morgengrauen",
 "Unbound at Last": "Endlich entfesselt",
 "Failed": "Gescheitert",
-"Pet Impairment: {percent}%": "Haustier-Schwächung: {percent}%"
+"Pet Impairment: {percent}%": "Haustier-Schwächung: {percent}%",
+"Death fame": "Todesruhm",
+"Death fame: {n}": "Todesruhm: {n}",
+"What this character's death would give now": "Was der Tod dieses Charakters jetzt einbrächte",
+"Your fame": "Dein Ruhm",
+"Not earned yet": "Noch nicht verdient"
 }

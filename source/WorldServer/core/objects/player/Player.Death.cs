@@ -227,7 +227,8 @@ namespace WorldServer.core.objects
         }
 
         // A death saved: its replay, ending with what saved them, and its line in the Legends'
-        // Deaths Saved (Shared/database/leaderboard/DbSavedDeaths.cs)
+        // Deaths Saved (Shared/database/leaderboard/DbSavedDeaths.cs). Not an admin's, whose deaths
+        // stay off the Legends as well.
         private void RecordSave(string killer, Item saver, bool angel)
         {
             try
@@ -236,6 +237,8 @@ namespace WorldServer.core.objects
                 var blow = Replay.LastHit;
                 var name = saver?.DisplayName ?? "";
                 var replayData = Replay.Finish(killer, ((ushort)(saver?.ObjectType ?? 0), name));
+                if (Client.Account.IsAdmin)
+                    return;
                 var id = Shared.database.leaderboard.DbSavedDeaths.NextId(db);
                 if (replayData != null)
                     Shared.database.DeathReplays.SaveSaved(db, id, replayData);

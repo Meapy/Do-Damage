@@ -27,7 +27,8 @@ tier below, and the rest are special recipes.
 2. Stand by it: the bottom of your HUD says "The Divine Workbench: forge, sell or imprint". Press
    **Open**. The **Divine Workbench** opens at its **Forge** tab; its **Shards**, **Sell for fame**
    and **Imprints** tabs are the same window's (the Enchanter opens it at Imprints).
-3. Browse the recipes by what they make (weapons, abilities, armor, rings, the rest, then by kind),
+3. Browse the recipes by what they make (weapons, abilities, armor, rings, the rest, then by kind,
+   each kind shown by its icon as in the Collection: hover one for its name),
    narrow them to **UT** (untiered gear, the Ascended items first) or **Highest tier** (the top tier
    the forge makes of each kind), search for one, or turn on **Forge Ready Items** to see only what
    you can make with what you carry and what's in your vault.

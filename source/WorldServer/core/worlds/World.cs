@@ -1121,7 +1121,11 @@ namespace WorldServer.core.worlds
             {
                 StageBossDown = true;
                 if (stageBoss == OryxChain.LastBoss)
+                {
                     WeeklyStats.Count(Shared.database.leaderboard.DbWeeklyStats.ChainsCompleted);
+                    // the chain completed, for the death fame's Chain Breaker: everyone here when he fell
+                    ForeachPlayer(p => p.FameCounter?.CompleteChain());
+                }
             }
             if (IsRealm || InstanceType != WorldResourceInstanceType.Dungeon || IdName.Contains("Arena") || IdName.Contains("Zombies"))
                 return;

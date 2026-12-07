@@ -1956,5 +1956,10 @@
 "Dawn": "Şafak",
 "Unbound at Last": "Sonunda Zincirsiz",
 "Failed": "Başarısız",
-"Pet Impairment: {percent}%": "Evciller zayıfladı: %{percent}"
+"Pet Impairment: {percent}%": "Evciller zayıfladı: %{percent}",
+"Death fame": "Ölüm şöhreti",
+"Death fame: {n}": "Ölüm şöhreti: {n}",
+"What this character's death would give now": "Bu karakterin ölümü şu an ne kazandırırdı",
+"Your fame": "Şöhretin",
+"Not earned yet": "Henüz kazanılmadı"
 }

@@ -1956,5 +1956,10 @@
 "Dawn": "Świt",
 "Unbound at Last": "Wreszcie wyzwolony",
 "Failed": "Porażki",
-"Pet Impairment: {percent}%": "Osłabienie zwierzaków: {percent}%"
+"Pet Impairment: {percent}%": "Osłabienie zwierzaków: {percent}%",
+"Death fame": "Sława po śmierci",
+"Death fame: {n}": "Sława po śmierci: {n}",
+"What this character's death would give now": "Co dałaby teraz śmierć tej postaci",
+"Your fame": "Twoja sława",
+"Not earned yet": "Jeszcze nie zdobyte"
 }

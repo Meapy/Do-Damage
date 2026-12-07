@@ -1956,5 +1956,10 @@
 "Dawn": "Alba",
 "Unbound at Last": "Finalmente scatenato",
 "Failed": "Fallite",
-"Pet Impairment: {percent}%": "Famigli indeboliti: {percent}%"
+"Pet Impairment: {percent}%": "Famigli indeboliti: {percent}%",
+"Death fame": "Fama alla morte",
+"Death fame: {n}": "Fama alla morte: {n}",
+"What this character's death would give now": "Cosa darebbe ora la morte di questo personaggio",
+"Your fame": "La tua fama",
+"Not earned yet": "Non ancora ottenuti"
 }

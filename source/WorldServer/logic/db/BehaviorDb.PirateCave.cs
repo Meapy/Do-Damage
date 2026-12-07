@@ -56,6 +56,13 @@ namespace WorldServer.logic
                 new TierLoot(3, ItemType.Armor, 0.05),
                 new TierLoot(4, ItemType.Armor, 0.01),
                 new TierLoot(1, ItemType.Ring, 0.1),
+                // the lowest tiers, which nothing else here dropped: the T0 ring (the Ring of Minor
+                // Defense), T2 abilities and rings, and the Spiral Shuriken and Firebrand Staff more often
+                new TierLoot(0, ItemType.Ring, 0.2),
+                new TierLoot(2, ItemType.Ability, 0.15),
+                new TierLoot(2, ItemType.Ring, 0.05),
+                new ItemLoot("Spiral Shuriken", 0.04),
+                new ItemLoot("Firebrand Staff", 0.04),
                 new ItemLoot("Pirate Rum", 0.01), Elder("Dreadstump the Pirate King"),
                 ElderLoot(0.03, new ItemLoot("Elder Pirate Cave Key", 0.01)),
                 // the Elder dungeon's Potion of Max
@@ -73,6 +80,8 @@ namespace WorldServer.logic
                 new TierLoot(2, ItemType.Weapon, 0.15),
                 new TierLoot(1, ItemType.Armor, 0.2),
                 new TierLoot(1, ItemType.Ring, 0.1),
+                new TierLoot(2, ItemType.Ability, 0.08),
+                new TierLoot(0, ItemType.Ring, 0.05),
                 new ItemLoot("Pirate Rum", 0.01), Elder("Pirate Lieutenant"))
             .Init(E("Pirate Captain"),
                 new State(
@@ -87,6 +96,8 @@ namespace WorldServer.logic
                 new TierLoot(2, ItemType.Weapon, 0.15),
                 new TierLoot(1, ItemType.Armor, 0.2),
                 new TierLoot(1, ItemType.Ring, 0.1),
+                new TierLoot(2, ItemType.Ability, 0.08),
+                new TierLoot(0, ItemType.Ring, 0.05),
                 new ItemLoot("Pirate Rum", 0.01) //swiggity
                 , Elder("Pirate Captain"))
             .Init(E("Pirate Commander"),
@@ -101,6 +112,8 @@ namespace WorldServer.logic
                 new TierLoot(2, ItemType.Weapon, 0.15),
                 new TierLoot(1, ItemType.Armor, 0.2),
                 new TierLoot(1, ItemType.Ring, 0.1),
+                new TierLoot(2, ItemType.Ability, 0.08),
+                new TierLoot(0, ItemType.Ring, 0.05),
                 new ItemLoot("Pirate Rum", 0.01) //swooty
                 , Elder("Pirate Commander"))
             .Init(E("Cave Pirate Brawler"),
@@ -111,7 +124,7 @@ namespace WorldServer.logic
                         new Shoot(radius: 5, count: 1, projectileIndex: 0, coolDown: Cd(1000))
                         )
                     ),
-                new ItemLoot("Magic Potion", 0.2), Elder("Cave Pirate Brawler"))
+                new ItemLoot("Magic Potion", 0.2), new TierLoot(0, ItemType.Ring, 0.05), Elder("Cave Pirate Brawler"))
             .Init(E("Cave Pirate Sailor"),
                 new State(
                     new State("booty",
@@ -120,49 +133,49 @@ namespace WorldServer.logic
                         new Shoot(radius: 5, count: 1, projectileIndex: 0, coolDown: Cd(1000))
                         )
                     ),
-                new ItemLoot("Magic Potion", 0.2), Elder("Cave Pirate Sailor"))
+                new ItemLoot("Magic Potion", 0.2), new TierLoot(0, ItemType.Ring, 0.05), Elder("Cave Pirate Sailor"))
             .Init(E("Cave Pirate Cabin Boy"),
                 new State(
                     new Prioritize(
                         new Wander(0.5)
                         )
                     ),
-                new TierLoot(1, ItemType.Weapon, 0.4), Elder("Cave Pirate Cabin Boy"))
+                new TierLoot(1, ItemType.Weapon, 0.4), new TierLoot(0, ItemType.Weapon, 0.15), Elder("Cave Pirate Cabin Boy"))
             .Init(E("Cave Pirate Macaw"),
                 new State(
                     new Prioritize(
                         new Wander(0.5)
                         )
                     ),
-                new TierLoot(1, ItemType.Ability, 0.2), Elder("Cave Pirate Macaw"))
+                new TierLoot(1, ItemType.Ability, 0.2), new TierLoot(0, ItemType.Ability, 0.1), Elder("Cave Pirate Macaw"))
             .Init(E("Cave Pirate Moll"),
                 new State(
                     new Prioritize(
                         new Wander(0.1)
                         )
                     ),
-                new TierLoot(1, ItemType.Ability, 0.2), Elder("Cave Pirate Moll"))
+                new TierLoot(1, ItemType.Ability, 0.2), new TierLoot(0, ItemType.Ability, 0.1), Elder("Cave Pirate Moll"))
             .Init(E("Cave Pirate Monkey"),
                 new State(
                     new Prioritize(
                         new Wander(0.1)
                         )
                     ),
-                new TierLoot(1, ItemType.Ability, 0.2), Elder("Cave Pirate Monkey"))
+                new TierLoot(1, ItemType.Ability, 0.2), new TierLoot(0, ItemType.Ability, 0.1), Elder("Cave Pirate Monkey"))
             .Init(E("Cave Pirate Parrot"),
                 new State(
                     new Prioritize(
                         new Wander(0.1)
                         )
                     ),
-                new TierLoot(1, ItemType.Ability, 0.2), Elder("Cave Pirate Parrot"))
+                new TierLoot(1, ItemType.Ability, 0.2), new TierLoot(0, ItemType.Ability, 0.1), Elder("Cave Pirate Parrot"))
             .Init(E("Cave Pirate Hunchback"),
                 new State(
                     new Prioritize(
                         new Wander(0.5)
                         )
                     ),
-                new TierLoot(1, ItemType.Ability, 0.2), Elder("Cave Pirate Hunchback"))
+                new TierLoot(1, ItemType.Ability, 0.2), new TierLoot(0, ItemType.Ability, 0.1), Elder("Cave Pirate Hunchback"))
             .Init(E("Cave Pirate Veteran"),
                 new State(
                     new State("woot",
@@ -171,7 +184,7 @@ namespace WorldServer.logic
                         new Shoot(radius: 5, count: 1, projectileIndex: 0, coolDown: Cd(1000))
                         )
                     ),
-                new ItemLoot("Magic Potion", 0.2), Elder("Cave Pirate Veteran"))
+                new ItemLoot("Magic Potion", 0.2), new TierLoot(0, ItemType.Ring, 0.05), Elder("Cave Pirate Veteran"))
             .Init(E("Pirate Admiral"),
                 new State(
                     new Prioritize(
@@ -186,6 +199,8 @@ namespace WorldServer.logic
                 new TierLoot(1, ItemType.Armor, 0.2),
                 new TierLoot(2, ItemType.Armor, 0.1),
                 new TierLoot(1, ItemType.Ring, 0.1),
+                new TierLoot(2, ItemType.Ability, 0.08),
+                new TierLoot(0, ItemType.Ring, 0.05),
                 new ItemLoot("Pirate Rum", 0.01) //coming for that booty
                 , Elder("Pirate Admiral"));
         }

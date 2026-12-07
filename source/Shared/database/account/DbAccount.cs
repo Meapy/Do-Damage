@@ -1,5 +1,6 @@
 ﻿using StackExchange.Redis;
 using System;
+using System.Linq;
 using Shared;
 
 namespace Shared.database.account
@@ -11,6 +12,8 @@ namespace Shared.database.account
         public bool Admin { get => GetValue<bool>("admin"); set => SetValue("admin", value); }
         // an admin by the flag or by rank (the owner is rank 6 without the flag)
         public bool IsAdmin => Admin || Rank >= (int)RankingType.Admin;
+        // a skin it may wear: one it owns (bought, or the Realm Pass's), or any at all for an admin
+        public bool OwnsSkin(ushort type) => IsAdmin || (Skins?.Contains(type) ?? false);
         public int BanLiftTime { get => GetValue<int>("banLiftTime"); set => SetValue("banLiftTime", value); }
         public bool Banned { get => GetValue<bool>("banned"); set => SetValue("banned", value); }
         public int ColorChat { get => GetValue<int>("colorchat"); set => SetValue("colorchat", value); }

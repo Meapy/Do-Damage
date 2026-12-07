@@ -232,14 +232,15 @@ namespace Shared.database
             return ids.Where(id => AccountOf(db, id) == null).ToArray();
         }
 
-        /// <summary>Whether the account's Realm Pass is Gilded in the season running now (season: PassData.At).</summary>
-        public static bool IsGilded(DbAccount acc, Season season) => PassState.FromJson(acc.Pass).GildedIn(season);
+        /// <summary>Whether the account's Realm Pass is Gilded in the season running now (season: PassData.At).
+        /// Never an admin's, whose pass may be maxed for testing (/passadmin max).</summary>
+        public static bool IsGilded(DbAccount acc, Season season) => !acc.IsAdmin && PassState.FromJson(acc.Pass).GildedIn(season);
 
         /// <summary>
         /// The Discord ids of every linked account whose Realm Pass is Gilded in the season running
         /// now (season: PassData.At; none without one), for the bot's Gilded role. A pass bought
         /// shows here once it's saved (at once: purchases save before paying), and one from a
-        /// season that has ended doesn't.
+        /// season that has ended doesn't. Nor an admin's (IsGilded).
         /// </summary>
         public static string[] GildedIds(Database db, Season season)
         {
@@ -249,14 +250,15 @@ namespace Shared.database
             var links = conn.HashGetAll(Accounts);
             var batch = conn.CreateBatch();
             var reads = links.Select(l => (DiscordId: (string)l.Name,
-                Fields: batch.HashGetAsync("account." + (string)l.Value, new RedisValue[] { "discordId", "pass" }))).ToList();
+                Fields: batch.HashGetAsync("account." + (string)l.Value, new RedisValue[] { "discordId", "pass", "admin", "rank" }))).ToList();
             batch.Execute();
             var ids = new System.Collections.Generic.List<string>();
             foreach (var (discordId, fields) in reads)
             {
                 var values = fields.Result;
                 // the account's own field decides, as in AccountOf: a stale entry links nothing
-                if ((string)values[0] == discordId && PassState.FromJson(values[1]).GildedIn(season))
+                if ((string)values[0] == discordId && !AdminAnalytics.IsAdmin(values[2], values[3])
+                    && PassState.FromJson(values[1]).GildedIn(season))
                     ids.Add(discordId);
             }
             return ids.ToArray();

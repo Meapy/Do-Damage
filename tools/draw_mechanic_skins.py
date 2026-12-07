@@ -251,6 +251,12 @@ def paint_small(skin):
         raised = d.get("raise") or [(x, y - 1, ch) for x, y, ch in d["weapon"]]
         frames[4] = small_frame(skin, way, legs[0], raised)
         frames[5] = small_frame(skin, way, legs[0], d["strike"], 16 if way == "right" else 8)
+        # a figure may pose its whole body in a frame, not only its weapon (tools/draw_king.py
+        # `animate`): {frame: {"body", "legs", "weapon"}}, what it leaves out as it stands
+        for f, pose in d.get("poses", {}).items():
+            posed = dict(skin, **{way: dict(d, body=pose.get("body", d["body"]))})
+            frames[f] = small_frame(posed, way, pose.get("legs", legs[0]), pose["weapon"],
+                                    16 if (f == 5 and way == "right") else 8)
         for f, g in frames.items():
             for y, row in enumerate(g):
                 for x, ch in enumerate(row):

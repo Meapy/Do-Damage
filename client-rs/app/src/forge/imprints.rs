@@ -1,7 +1,7 @@
 //! The Divine Workbench's Imprints tab, where the Enchanter opens it. The player's gear
 //! (equipped, in the inventory, and the Enthroned gear in the vault) on the left, with the
 //! imprints each carries; on the right, the picked piece, its four imprint slots (red Offensive,
-//! green Defensive, purple Misc, light blue Apotheosis) and the imprints of the colour shown that
+//! green Defensive, orange Misc, light blue Apotheosis) and the imprints of the colour shown that
 //! fit it, each with what it does, its price in shards and a button to put it on
 //! (`bsk_data::imprint`); the Apotheosis of Balance with the three stats picked for it, a click
 //! on each choosing the next. With nothing picked (or the picked piece clicked again) every
@@ -142,8 +142,14 @@ impl Forge {
         }
     }
 
-    /// One slot of gear on the left: the item, its imprints, picked or not, dimmed if it can't
-    /// take imprints.
+    /// Whether the piece picked from there is corrupted, for its ring (gear in the vault isn't
+    /// read for it, so it shows its imprints alone).
+    fn corrupted(&self, pick: Pick) -> bool {
+        matches!(pick, Pick::Inv(slot) if self.corruption_of(slot).0 != [0; 4])
+    }
+
+    /// One slot of gear on the left: the item, its imprints and corruption, picked or not, dimmed
+    /// if it can't take imprints.
     #[allow(clippy::too_many_arguments)]
     fn gear_slot(&mut self, ui: &mut Ui, sr: [f32; 4], found: Option<(i32, [u32; 4])>, pick: Pick, s: f32, mouse: (f64, f64)) {
         let picked = self.imp_pick == Some(pick);
@@ -153,7 +159,7 @@ impl Forge {
         ui.slot_box(sr, edge, over && usable, s);
         let Some((item, imps)) = found else { return };
         ui.item_icon(item, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s * sr[2] / (54.0 * s));
-        crate::hud::draw_imprint_marks(ui, imps, sr, s);
+        crate::hud::draw_item_marks(ui, imps, self.corrupted(pick), sr, s);
         if !usable {
             theme::fill(ui.renderer, sr, 5.0 * s, 0x000000, 0.55);
         }
@@ -235,7 +241,7 @@ impl Forge {
                 let ib = [x0, y, 56.0 * s, 56.0 * s];
                 ui.slot_box(ib, crate::screens::tier_edge(ui.data, item), false, s);
                 ui.item_icon(item, 80, ib[0] + ib[2] / 2.0, ib[1] + ib[3] / 2.0, s);
-                crate::hud::draw_imprint_marks(ui, current, ib, s);
+                crate::hud::draw_item_marks(ui, current, self.corrupted(pick), ib, s);
                 let desc = ui.data.objects.get(&(item as u16));
                 let name = desc.map_or(String::new(), |d| d.display_id.clone());
                 let slot_type = desc.map_or(0, |d| d.xml.int("SlotType", 0));
@@ -344,7 +350,26 @@ impl Forge {
             theme::fill(ui.renderer, [row[0], row[1], 4.0 * s, row[3]], 2.0 * s, kind.color(), 1.0);
             ui.label(imp.name, x0 + 12.0 * s, y + 6.0 * s, font(13.0), true, kind.color());
             let fw = ui.measure(imp.name, font(13.0), true);
-            ui.label(&format!("·  {}", imp.fits_text()), x0 + 18.0 * s + fw, y + 7.5 * s, font(11.0), false, color::TEXT_MUTED);
+            // what it fits: each kind's outline (its name on hover), as the Collection shows them;
+            // in words when it's any gear
+            let fx = x0 + 18.0 * s + fw;
+            match imp.slots {
+                Some(slots) => {
+                    ui.label("·", fx, y + 7.5 * s, font(11.0), false, color::TEXT_MUTED);
+                    let icon = 18.0 * s;
+                    let mut ix = fx + 10.0 * s;
+                    for &t in slots {
+                        let Some(item) = super::kind_item(ui.data, &mut self.kind_items, t) else { continue };
+                        let r = [ix, y + 3.5 * s, icon, icon];
+                        super::kind_outline(ui, item, r[0] + icon / 2.0, r[1] + icon / 2.0, icon, color::TEXT_MUTED);
+                        if inside(r, mouse) {
+                            super::kind_tip(ui, super::slot_name(t), r[0] + icon / 2.0, r[1], s);
+                        }
+                        ix += icon + 3.0 * s;
+                    }
+                }
+                None => ui.label(&format!("·  {}", imp.fits_text()), fx, y + 7.5 * s, font(11.0), false, color::TEXT_MUTED),
+            }
             for (k, l) in lines.iter().enumerate() {
                 ui.label(l, x0 + 12.0 * s, y + 25.0 * s + k as f32 * 15.0 * s, font(11.5), false, color::TEXT_DIM);
             }

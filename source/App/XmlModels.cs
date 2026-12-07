@@ -363,7 +363,8 @@ namespace App
                 Stats = Stats.FromDb(acc, new DbClassStats(acc)),
                 Guild = GuildIdentity.FromDb(acc, new DbGuild(acc)),
 
-                Skins = acc.Skins ?? new ushort[0],
+                // an admin has every skin to wear (DbAccount.OwnsSkin)
+                Skins = acc.IsAdmin ? core.Resources.GameData.Skins.Keys.ToArray() : acc.Skins ?? new ushort[0],
 
                 DiscordOffered = core.DiscordSecret.Length > 0,
                 DiscordName = string.IsNullOrEmpty(acc.DiscordId) ? null : acc.DiscordName ?? "",

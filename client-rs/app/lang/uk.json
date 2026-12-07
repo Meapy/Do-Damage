@@ -1956,5 +1956,10 @@
 "Dawn": "Світанок",
 "Unbound at Last": "Нарешті звільнений",
 "Failed": "Провалено",
-"Pet Impairment: {percent}%": "Улюбленці ослаблені: {percent}%"
+"Pet Impairment: {percent}%": "Улюбленці ослаблені: {percent}%",
+"Death fame": "Слава за смерть",
+"Death fame: {n}": "Слава за смерть: {n}",
+"What this character's death would give now": "Що дала б смерть цього персонажа зараз",
+"Your fame": "Ваша слава",
+"Not earned yet": "Ще не отримані"
 }

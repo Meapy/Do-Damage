@@ -1956,5 +1956,10 @@
 "Dawn": "Рассвет",
 "Unbound at Last": "Наконец освобождённый",
 "Failed": "Провалено",
-"Pet Impairment: {percent}%": "Питомцы ослаблены: {percent}%"
+"Pet Impairment: {percent}%": "Питомцы ослаблены: {percent}%",
+"Death fame": "Слава за смерть",
+"Death fame: {n}": "Слава за смерть: {n}",
+"What this character's death would give now": "Что дала бы смерть этого персонажа сейчас",
+"Your fame": "Ваша слава",
+"Not earned yet": "Ещё не получены"
 }

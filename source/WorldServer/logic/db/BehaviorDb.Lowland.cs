@@ -37,6 +37,8 @@ namespace WorldServer.logic
             new TierLoot(2, ItemType.Armor, 0.3),
             new TierLoot(1, ItemType.Ring, 0.11),
             new TierLoot(1, ItemType.Ability, 0.39),
+            new TierLoot(2, ItemType.Ability, 0.15),
+            new TierLoot(2, ItemType.Ring, 0.04),
             new ItemLoot("Health Potion", 0.02),
             new ItemLoot("Magic Potion", 0.02)
             )
@@ -109,6 +111,8 @@ namespace WorldServer.logic
             new TierLoot(3, ItemType.Armor, 0.3),
             new TierLoot(1, ItemType.Ring, 0.12),
             new TierLoot(1, ItemType.Ability, 0.39),
+            new TierLoot(2, ItemType.Ability, 0.2),
+            new TierLoot(2, ItemType.Ring, 0.06),
             new ItemLoot("Magic Potion", 0.03)
             )
         .Init("Undead Hobbit Archer",
@@ -249,6 +253,8 @@ namespace WorldServer.logic
             new TierLoot(2, ItemType.Armor, 0.36),
             new TierLoot(1, ItemType.Ring, 0.11),
             new TierLoot(1, ItemType.Ability, 0.39),
+            new TierLoot(2, ItemType.Ability, 0.15),
+            new TierLoot(2, ItemType.Ring, 0.04),
             new ItemLoot("Health Potion", 0.02),
             new ItemLoot("Magic Potion", 0.02)
             )
@@ -357,6 +363,8 @@ namespace WorldServer.logic
             new TierLoot(3, ItemType.Armor, 0.3),
             new TierLoot(1, ItemType.Ring, 0.09),
             new TierLoot(1, ItemType.Ability, 0.38),
+            new TierLoot(2, ItemType.Ability, 0.2),
+            new TierLoot(2, ItemType.Ring, 0.06),
             new ItemLoot("Health Potion", 0.02),
             new ItemLoot("Magic Potion", 0.02)
             )
@@ -432,6 +440,8 @@ namespace WorldServer.logic
             new TierLoot(3, ItemType.Armor, 0.3),
             new TierLoot(1, ItemType.Ring, 0.11),
             new TierLoot(1, ItemType.Ability, 0.39),
+            new TierLoot(2, ItemType.Ability, 0.15),
+            new TierLoot(2, ItemType.Ring, 0.04),
             new ItemLoot("Health Potion", 0.04),
             new ItemLoot("Tan Cat Generator", 0.00125)
             )
@@ -506,6 +516,8 @@ namespace WorldServer.logic
             new TierLoot(2, ItemType.Armor, 0.19),
             new TierLoot(1, ItemType.Ring, 0.05),
             new TierLoot(1, ItemType.Ability, 0.28),
+            new TierLoot(2, ItemType.Ability, 0.12),
+            new TierLoot(2, ItemType.Ring, 0.04),
             new ItemLoot("Health Potion", 0.02),
             new ItemLoot("Magic Potion", 0.02),
             new ItemLoot("Crab Generator", 0.000625)

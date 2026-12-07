@@ -32,6 +32,12 @@ dotnet test source\Tests                                                        
   death record, no replay). Set the character's health low on the copy
   (`redis-cli -p <port> hset char.1.<id> hp 1`) and send the bot to the Godlands
   (`--fight --say "/godlands"`): it dies within 30 s.
+- **Gear with imprints or corruption on a test stack:** no command makes it. With the character
+  offline, write its `datas` (a JSON list, one `ItemData` or `null` a slot:
+  `{"Imprints":[1,0,21,0],"Corruption":[2,0,0,0]}`, imprint ids by colour, Offensive, Defensive,
+  Misc, Apotheosis; corruption's damage, range, rate, stats) from a file with
+  `redis-cli -p <port> -x hset char.<account>.<char> datas < file`. The Enchanter picks only
+  Enthroned gear: a starter weapon shows its ring there but can't be picked.
 - **`/empower` where the boss's helpers still stand** runs its Elder fight as if it had just
   started: in the Elder Inner Sanctum the Empowered Esben takes the crosses' path, since the
   generator is there. Raise a boss in a `/vault` to see what its real revival does (Esben's Risen

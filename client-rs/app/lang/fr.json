@@ -1956,5 +1956,10 @@
 "Dawn": "Aube",
 "Unbound at Last": "Enfin déchaîné",
 "Failed": "Échecs",
-"Pet Impairment: {percent}%": "Familiers affaiblis : {percent} %"
+"Pet Impairment: {percent}%": "Familiers affaiblis : {percent} %",
+"Death fame": "Renommée à la mort",
+"Death fame: {n}": "Renommée à la mort : {n}",
+"What this character's death would give now": "Ce que rapporterait la mort de ce personnage maintenant",
+"Your fame": "Ta renommée",
+"Not earned yet": "Pas encore obtenus"
 }

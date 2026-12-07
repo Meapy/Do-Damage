@@ -9,6 +9,16 @@ namespace Shared
 {
     public struct CharacterModel { public int Id; public int Level; }
 
+    /// <summary>A line of what a death would pay now (the Records' Death fame, FameStats.Expected):
+    /// a bonus, what it asks, what it would add, and whether it's met.</summary>
+    public struct FameBonusLine
+    {
+        public string Name;
+        public string Description;
+        public int Amount;
+        public bool Met;
+    }
+
     public struct FameStatInfo
     {
         public string Description;
@@ -18,43 +28,43 @@ namespace Shared
 
     public class FameStats
     {
-        private static readonly Tuple<string, string, Func<FameStats, DbChar, int, bool>, Func<double, int>>[] bonusDat
+        private static readonly Tuple<string, string, Func<FameStats, CharacterModel, int, bool>, Func<double, int>>[] bonusDat
             = new[] {
             Tuple.Create(
                 "Ancestor",
                 "First death of any of your characters",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame) => character.CharId < 2),
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => character.Id < 2),
                 new Func<double, int>(f => (int) (f * 0.1 + 20))
             ),
             Tuple.Create(
                 "Pacifist",
                 "Never shot a bullet which hit an enemy",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame) => fStats.ShotsThatDamage == 0),
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.ShotsThatDamage == 0),
                 new Func<double, int>(f => (int) (f * 0.25))
             ),
             Tuple.Create(
                 "Thirsty",
                 "Never drank a potion from inventory",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame) => fStats.PotionsDrunk == 0),
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.PotionsDrunk == 0),
                 new Func<double, int>(f => (int) (f * 0.25))
             ),
             Tuple.Create(
                 "Mundane",
                 "Never used special ability (requires level 20)",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame)
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame)
                     => character.Level == 20 && fStats.SpecialAbilityUses == 0),
                 new Func<double, int>(f => (int) (f * 0.25))
             ),
             Tuple.Create(
                 "Boots on the Ground",
                 "Never teleported",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame) => fStats.Teleports == 0),
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.Teleports == 0),
                 new Func<double, int>(f => (int) (f * 0.25))
             ),
             Tuple.Create(
                 "Tunnel Rat",
                 "Completed every dungeon type",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame)
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame)
                     => fStats.PirateCavesCompleted > 0 && fStats.UndeadLairsCompleted > 0 &&
                     fStats.AbyssOfDemonsCompleted > 0 && fStats.SnakePitsCompleted > 0 &&
                     fStats.SpiderDensCompleted > 0 && fStats.SpriteWorldsCompleted > 0 &&
@@ -65,78 +75,90 @@ namespace Shared
             Tuple.Create(
                 "Enemy of the Gods",
                 "More than 10% of kills are gods (requires level 20)",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame)
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame)
                     => character.Level == 20 && (double)fStats.GodKills / (fStats.GodKills + fStats.MonsterKills) > 0.1),
                 new Func<double, int>(f => (int) (f * 0.1))
             ),
             Tuple.Create(
                 "Slayer of the Gods",
                 "More than 50% of kills are gods (requires level 20)",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame)
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame)
                     => character.Level == 20 && (double)fStats.GodKills / (fStats.GodKills + fStats.MonsterKills) > 0.5),
                 new Func<double, int>(f => (int) (f * 0.1))
             ),
             Tuple.Create(
                 "Oryx Slayer",
                 "Dealt Killing blow to Oryx",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame) => fStats.OryxKills > 0),
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.OryxKills > 0),
+                new Func<double, int>(f => (int) (f * 0.1))
+            ),
+            Tuple.Create(
+                "Chain Breaker",
+                "Completed an Oryx chain (there when Oryx the Ascended God fell)",
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.ChainsCompleted > 0),
+                new Func<double, int>(f => (int) (f * 0.1))
+            ),
+            Tuple.Create(
+                "Bane of the Mad God",
+                "Completed 5 Oryx chains",
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.ChainsCompleted >= 5),
                 new Func<double, int>(f => (int) (f * 0.1))
             ),
             Tuple.Create(
                 "Accurate",
                 "Accuracy of better than 25% (requires level 20)",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame)
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame)
                     => character.Level == 20 && (double)fStats.ShotsThatDamage / fStats.Shots > 0.25),
                 new Func<double, int>(f => (int) (f * 0.1))
             ),
             Tuple.Create(
                 "Sharpshooter",
                 "Accuracy of better than 50% (requires level 20)",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame)
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame)
                     => character.Level == 20 && (double)fStats.ShotsThatDamage / fStats.Shots > 0.5),
                 new Func<double, int>(f => (int) (f * 0.1))
             ),
             Tuple.Create(
                 "Sniper",
                 "Accuracy of better than 75% (requires level 20)",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame)
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame)
                     => character.Level == 20 && (double)fStats.ShotsThatDamage / fStats.Shots > 0.75),
                 new Func<double, int>(f => (int) (f * 0.1))
             ),
             Tuple.Create(
                 "Explorer",
                 "More than 1 million tiles uncovered",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame) => fStats.TilesUncovered > 1000000),
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.TilesUncovered > 1000000),
                 new Func<double, int>(f => (int) (f * 0.05))
             ),
             Tuple.Create(
                 "Cartographer",
                 "More than 4 million tiles uncovered",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame) => fStats.TilesUncovered > 4000000),
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.TilesUncovered > 4000000),
                 new Func<double, int>(f => (int) (f * 0.05))
             ),
             Tuple.Create(
                 "Team Player",
                 "More than 100 party member level ups",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame) => fStats.LevelUpAssists > 100),
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.LevelUpAssists > 100),
                 new Func<double, int>(f => (int) (f * 0.1))
             ),
             Tuple.Create(
                 "Leader of Men",
                 "More than 1000 party member level ups",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame) => fStats.LevelUpAssists > 1000),
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.LevelUpAssists > 1000),
                 new Func<double, int>(f => (int) (f * 0.1))
             ),
             Tuple.Create(
                 "Doer of Deeds",
                 "More than 1000 quests completed",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame) => fStats.QuestsCompleted > 1000),
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => fStats.QuestsCompleted > 1000),
                 new Func<double, int>(f => (int) (f * 0.05))
             ),
             Tuple.Create(
                 "Friend of the Cubes",
                 "Never killed a cube (requires level 20)",
-                new Func<FameStats, DbChar, int, bool>((fStats, character, baseFame) => character.Level == 20 && fStats.CubeKills == 0),
+                new Func<FameStats, CharacterModel, int, bool>((fStats, character, baseFame) => character.Level == 20 && fStats.CubeKills == 0),
                 new Func<double, int>(f => (int) (f * 0.05))
             ),
         };
@@ -168,6 +190,8 @@ namespace Shared
         public int UndeadLairsCompleted { get; set; }
         // every dungeon cleared (FameCounter.CompleteDungeon), which the ones above only count some of
         public int DungeonsCompleted { get; set; }
+        // Oryx chains completed: there when Oryx the Ascended God fell (FameCounter.CompleteChain)
+        public int ChainsCompleted { get; set; }
 
         public static FameStats Read(byte[] bytes)
         {
@@ -209,6 +233,7 @@ namespace Shared
                     case 23: ret.JunglesCompleted = reader.ReadInt32(); break;
                     case 24: ret.ManorsCompleted = reader.ReadInt32(); break;
                     case 25: ret.DungeonsCompleted = reader.ReadInt32(); hasDungeons = true; break;
+                    case 26: ret.ChainsCompleted = reader.ReadInt32(); break;
                 }
             }
             // a character from before the count of every dungeon starts from the ones it had
@@ -219,12 +244,45 @@ namespace Shared
             return ret;
         }
 
+        private static CharacterModel Model(DbChar character) => new CharacterModel { Id = character.CharId, Level = character.Level };
+
+        /// <summary>
+        /// What a death now would pay, as Database.Death sums it (CalculateTotal), for the Records'
+        /// Death fame: every bonus in the death screen's order, those met with what each adds (on
+        /// the fame and the bonuses before it) and the rest with 0, then Well Equipped and First
+        /// Born. `equipped`: the first four items worn (0xffff for none); `bestFame`: the best fame
+        /// of any of the account's characters before (null with none).
+        /// </summary>
+        public (int Total, List<FameBonusLine> Lines) Expected(XmlData data, CharacterModel character, int baseFame, IEnumerable<ushort> equipped, int? bestFame)
+        {
+            var lines = new List<FameBonusLine>();
+            var f = 0;
+            foreach (var i in bonusDat)
+            {
+                var met = i.Item3(this, character, baseFame);
+                var val = met ? i.Item4(baseFame + f) : 0;
+                f += val;
+                lines.Add(new FameBonusLine { Name = i.Item1, Description = i.Item2, Amount = val, Met = met });
+            }
+
+            var bonus = equipped.Take(4).Where(x => x != 0xffff && data.Items.ContainsKey(x)).Sum(x => data.Items[x].FameBonus) / 100.0;
+            var equippedVal = (int)((baseFame + f) * bonus);
+            f += equippedVal;
+            lines.Add(new FameBonusLine { Name = "Well Equipped", Description = "Bonus for equipment", Amount = equippedVal, Met = bonus > 0 });
+
+            var firstBorn = bestFame == null || baseFame + f > bestFame.Value;
+            var bornVal = firstBorn ? (int)((baseFame + f) * 0.1) : 0;
+            f += bornVal;
+            lines.Add(new FameBonusLine { Name = "First Born", Description = "Best fame of any of your previous incarnations", Amount = bornVal, Met = firstBorn });
+            return (baseFame + f, lines);
+        }
+
         public int CalculateTotal(XmlData data, DbChar character, DbClassStats stats, out bool firstBorn)
         {
             var f = 0;
 
             foreach (var i in bonusDat)
-                if (i.Item3(this, character, character.Fame))
+                if (i.Item3(this, Model(character), character.Fame))
                     f += i.Item4(character.Fame + f);
 
             //Well Equiped
@@ -250,7 +308,7 @@ namespace Shared
             var f = 0;
 
             foreach (var i in bonusDat)
-                if (i.Item3(this, character, character.Fame))
+                if (i.Item3(this, Model(character), character.Fame))
                     f += i.Item4(character.Fame + f);
 
             //Well Equiped
@@ -268,7 +326,7 @@ namespace Shared
             var f = 0;
 
             foreach (var i in bonusDat)
-                if (i.Item3(this, character, character.Fame + f))
+                if (i.Item3(this, Model(character), character.Fame + f))
                 {
                     var val = i.Item4(character.Fame + f);
 
@@ -328,6 +386,7 @@ namespace Shared
                 new Tuple<byte, int>(23, JunglesCompleted),
                 new Tuple<byte, int>(24, ManorsCompleted),
                 new Tuple<byte, int>(25, DungeonsCompleted),
+                new Tuple<byte, int>(26, ChainsCompleted),
             };
 
             var ret = new MemoryStream();

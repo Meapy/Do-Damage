@@ -826,7 +826,7 @@ fn apply_action(game: &mut Game, panel: &hud::Panel, action: hud::Action, now: i
         Action::Button(Button::VisitYes) => game.answer_visit(true),
         Action::Button(Button::VisitNo) => game.answer_visit(false),
         Action::Button(Button::Member(_)) => {}
-        Action::Button(Button::Page(_) | Button::Npc(_) | Button::Quests | Button::Pass | Button::Vault | Button::Zoom(_) | Button::CardTab(_) | Button::History | Button::HistoryBoss(_)) => {}
+        Action::Button(Button::Page(_) | Button::Npc(_) | Button::Quests | Button::Pass | Button::Vault | Button::Zoom(_) | Button::CardTab(_) | Button::DeathFame | Button::History | Button::HistoryBoss(_)) => {}
     }
     None
 }
@@ -3021,6 +3021,7 @@ impl App {
                 arena_next: game.arena_next.as_ref(),
                 visit: game.visit.as_ref(),
                 crucible_ask: game.crucible_ask,
+                death_fame: game.death_fame.as_ref(),
                 fame: &game.fame_stats,
                 pet: game.pet_out.as_ref(),
             };
@@ -3401,6 +3402,17 @@ impl App {
                 }
             } else {
                 game.pet_asked = None;
+            }
+            // the card's Records page: what a death would pay now, asked as it opens and every
+            // 5 s while it shows (every 2 s while its breakdown is open)
+            if self.hud.card_tab == hud::CARD_RECORDS {
+                let every = if self.hud.death_fame_open { 2_000 } else { 5_000 };
+                if game.death_fame_asked.is_none_or(|at| now - at >= every) {
+                    game.death_fame_asked = Some(now);
+                    game.death_fame_ask();
+                }
+            } else {
+                game.death_fame_asked = None;
             }
             for act in std::mem::take(&mut self.keeper_acts) {
                 log::info!("keeper: {act:?}");
@@ -3925,6 +3937,7 @@ impl App {
                             arena_next: game.arena_next.as_ref(),
                             visit: game.visit.as_ref(),
                             crucible_ask: game.crucible_ask,
+                death_fame: game.death_fame.as_ref(),
                             fame: &game.fame_stats,
                             pet: game.pet_out.as_ref(),
                         };
@@ -4038,6 +4051,7 @@ impl App {
                     arena_next: game.arena_next.as_ref(),
                     visit: game.visit.as_ref(),
                     crucible_ask: game.crucible_ask,
+                death_fame: game.death_fame.as_ref(),
                     fame: &game.fame_stats,
                     pet: game.pet_out.as_ref(),
                 };

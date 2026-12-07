@@ -1956,5 +1956,10 @@
 "Dawn": "Dageraad",
 "Unbound at Last": "Eindelijk ontketend",
 "Failed": "Mislukt",
-"Pet Impairment: {percent}%": "Huisdieren verzwakt: {percent}%"
+"Pet Impairment: {percent}%": "Huisdieren verzwakt: {percent}%",
+"Death fame": "Doodsroem",
+"Death fame: {n}": "Doodsroem: {n}",
+"What this character's death would give now": "Wat de dood van dit personage nu zou opleveren",
+"Your fame": "Jouw roem",
+"Not earned yet": "Nog niet verdiend"
 }

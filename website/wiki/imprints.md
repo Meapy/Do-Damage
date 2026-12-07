@@ -28,13 +28,13 @@ Every piece of Enthroned gear has four imprint slots, one of each colour:
   on a ring;
 - **Defensive** (green): more health and defense, or more of the ring's own defense, vitality and
   wisdom on a ring;
-- **Misc** (purple): an effect of its own, most of them for one kind of weapon, and four for rings;
+- **Misc** (orange): an effect of its own, most of them for one kind of weapon, and four for rings;
 - **Apotheosis** (light blue): gear's last step, one for weapons, one for armour and one for rings,
   each making more of the stats your gear and boosts give you.
 
 An item's imprints edge its slot, each a band in its colour framed in gold: one goes all the way
 round, two share it left and right, three take the top's two halves and the bottom, and four a
-quarter each, red at the top left, green at the top right, purple at the bottom left and light blue
+quarter each, red at the top left, green at the top right, orange at the bottom left and light blue
 at the bottom right. Its tooltip shows its numbers with the
 imprints (in green where they change them), lists the imprints under **Imprints** and sums up what
 they change under **With imprints**.
@@ -56,7 +56,8 @@ them as Oryx's crystal **Sigil**.
 2. Pick a piece of Enthroned gear: equipped, in your inventory (or backpack), or in your vault
    (the **Vault** section lists the Enthroned gear in your own vault chests). Only the imprints
    that fit it show. Click it again, or **Show all imprints**, to look over every imprint of each
-   colour and what it fits; the list scrolls with the mouse wheel.
+   colour and what it fits (the kinds of gear as icons: hover one for its name); the list scrolls
+   with the mouse wheel.
 3. Pick a colour, then press **Imprint** on the imprint you want. A slot that already holds one
    says **Replace**: the new imprint takes the old one's place.
 
@@ -104,7 +105,8 @@ damage), and sometimes a third. Walk up to the anvil, open it, pick a piece of g
 you wear or carry and press **Corrupt**: the essence is used up and the piece changes, for better or
 worse. What changes, and how far, is for you to find out.
 
-Corrupted gear has a **black** edge in place of its gold one, and its tooltip shows how it has changed.
+Corrupted gear has a band of **ember orange** in its slot's ring, inside its imprints' colours (all round the
+edge when it has none), and its tooltip shows how it has changed.
 
 ## Every imprint
 

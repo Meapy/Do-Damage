@@ -15,6 +15,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ## Unreleased
 
 ### Classes
+- **The King and the Vaelith move as they fight:** walking, their arms swing and the scepter or sword moves with them (the Vaelith's wings beat), and their attacks draw back and swing through, the King leaning into the thrust, so shooting on the move no longer leaves them still but for the weapon. Facing north, the King's blow (and the Apex Sovereign's) now swings down past his side, as the other classes' do.
 - **Wisdom makes abilities hit harder:** every class's damaging ability gains up to 30% damage from Wisdom at the class's highest Wisdom (up to 37.5% with Wisdom past it), and abilities whose shots Attack already raises, such as quivers, shields and stars, gain half that. Each ability's tooltip shows your bonus.
 
 ### The realm
@@ -42,11 +43,18 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **A Christmas Nexus all December:** the Nexus is snowed in until the end of the month: snow falls, the islands are frosted and the pond frozen under a winter night with northern lights, a full moon and the odd sleigh crossing it, the cherry trees are firs hung with lights and baubles, with presents, snowmen, candy canes and holly about, and the elder cherry is the Great Christmas Tree, ten tiles of snowy boughs with twinkling lights and a star. On 1 January the Nexus is itself again.
 
 ### Items
+- **The lowest tiers drop again:** the Pirate Cave drops the Ring of Minor Defense (no monster dropped it), tier 2 abilities and rings, and the Spiral Shuriken and Firebrand Staff more often; the shore's pirates, snakes and scorpions drop tier 0 gear, the Bandits tier 1 and 2 abilities, and the lowland mages, the Sandsman King and the Giant Crab tier 2 abilities and rings, in the realm and Realm 2's low lands alike.
+- **No item takes your Speed:** the Book of Geb's, the Botany Book's and Holy Water's tooltips said they removed Speedy, which they never did; the line is gone.
+- **Misc imprints are orange, and corruption shows in the ring:** Misc imprints are orange now, not purple, and corrupted gear has a band of ember orange in its slot's ring, inside its imprints' colours (all round the edge with none), where it had a black edge you could hardly see.
+- **Icons in the Forge:** the Forge's kinds of weapon, ability, armor and ring are shown by their icons, as in the Collection, and so is the gear each imprint fits; hover one for its name.
 - **Tidier ability tooltips:** reaches and durations are rounded to two places (the Bard's Finale said 4.800000000000001 sqrs).
 - **Dreadstump's Drowned Cutlass weaker:** its Broadside cannonball, every 6th hit, now deals 1.5 times the hit rather than 3 times.
 - **Mystery ST Shards join up:** drop one shard onto another to join them (a x3 onto a x3 makes a x6), up to x15, which you double-click for a Mystery ST Chest; what's past 15 stays behind. Before, shards never joined, so none could ever become a chest. The other counted tokens (Hearts, the fragments, the coupons) join the same way.
 
 ### Game
+- **Death fame on the Records tab:** your character card's Records tab shows what the character's death would give now; click it for the breakdown, each bonus earned and what it adds, and the ones not earned yet with what they need.
+- **Fame for Oryx chains:** being there when Oryx the Ascended God falls gives a death bonus, Chain Breaker (+10%), and five chains give Bane of the Mad God (+10% more).
+- **Deaths Saved without admins:** the Legends' Deaths Saved no longer lists admins.
 - **The white rank star is for 150 stars:** your star only turns white when every class quest of every class is done (150 stars); the eight colours below it are spread evenly up to there.
 - **Death replays show the keys pressed:** in the corner of the picture, the way they walked, the mouse while they shot, the ability and the Nexus key light up as they were held, so you can see whether they tried to get out.
 - **Monsters and loot stay on screen round corners:** in a dungeon, a monster, loot bag or portal you've seen no longer vanishes when a wall, a corner or a pillar comes between you: it stays on screen, moving, while it's within your view. One you haven't seen yet still shows only once you can see it.

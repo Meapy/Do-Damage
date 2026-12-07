@@ -139,7 +139,8 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 - `--wander <tiles>`: walk a circle, for load tests (accounts from `/account/register`).
 - `--fight`: play like a player (`bot/src/fight.rs`): circle the nearest enemy at weapon reach,
   shoot at the weapon's rate, use the ability, avoid hurting ground. `--class <name or 0x type>`
-  for a new character, `--view <tiles>` for its sight. It reads the game's XML from `assets/`
+  for a new character (by name only the first classes, the Bard and the Vaelith: give the others
+  by type, as `0xD24B` for the King, from its `<Object type>`), `--view <tiles>` for its sight. It reads the game's XML from `assets/`
   beside it, or the repository's.
 - `--enter "Wine Cellar Portal;;Oryx's Sanctuary Portal"`: take the first portal with each id,
   once each (with `/tq` and `/smite` it walks the Oryx chain).

@@ -73,6 +73,9 @@ namespace WorldServer.logic
             }
         }
 
+        // An Oryx chain completed: Oryx the Ascended God fell with the player in his Elysium (World.BossDied).
+        public void CompleteChain() => Stats.ChainsCompleted++;
+
         public void DrinkPot(int count = 1)
         {
             Stats.PotionsDrunk += count;

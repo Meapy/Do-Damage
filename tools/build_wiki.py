@@ -633,7 +633,7 @@ class Gen:
         colour: name, what it does, what it fits, its price in shards."""
         imps = wd.imprints()
         out = []
-        for kind, colour in (("Offensive", "#d6283a"), ("Defensive", "#2fb44f"), ("Misc", "#9446dc"),
+        for kind, colour in (("Offensive", "#d6283a"), ("Defensive", "#2fb44f"), ("Misc", "#f7941d"),
                              ("Apotheosis", "#5ec8f2")):
             rows = "".join('<tr><td><b style="color:%s">%s</b></td><td>%s</td><td>%s</td><td>%d</td></tr>' % (
                 colour, esc(i["name"]), esc(i["description"]), esc(i["fits"]), i["cost"]) for i in imps if i["kind"] == kind)

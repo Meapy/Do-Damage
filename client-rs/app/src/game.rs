@@ -110,6 +110,10 @@ pub struct Game {
     /// card's pet page, and when that page last asked for it.
     pub pet_out: Option<bsk_proto::PetPen>,
     pub pet_asked: Option<i32>,
+    /// What our death would pay now (`DeathFame`), for the card's Records page and its Death
+    /// fame panel, and when it was last asked for.
+    pub death_fame: Option<bsk_proto::DeathFame>,
+    pub death_fame_asked: Option<i32>,
     /// Quests, daily rewards and achievements, for the quest log (`quests.rs`).
     pub quest_events: Vec<crate::quests::Event>,
     /// The Realm Pass, for its window and the HUD's button (`pass.rs`).
@@ -488,6 +492,8 @@ impl Game {
             pet_pen: None,
             pet_out: None,
             pet_asked: None,
+            death_fame: None,
+            death_fame_asked: None,
             quest_events: Vec::new(),
             pass_events: Vec::new(),
             community_events: Vec::new(),
@@ -890,6 +896,7 @@ impl Game {
                 self.set_quest_damage(d.object_id, None, hitters, (d.mine, 0), data);
             }
             ServerMessage::FameStats(f) => self.fame_stats = f.stats.iter().map(|s| (s.id, s.value)).collect(),
+            ServerMessage::DeathFame(d) => self.death_fame = Some(d.clone()),
             ServerMessage::QuestDamageFull(d) => {
                 let hitters = full_hitters(d);
                 let mine_assist = d.mine_assist.unwrap_or(0);
@@ -2182,6 +2189,11 @@ impl Game {
     /// Ask the Pen Keeper, or have him act (`PetPenActHandler.cs`).
     pub fn pet_pen(&mut self, action: u8, slot: u8) {
         self.send(bsk_proto::PetPenAct { action, slot }.into());
+    }
+
+    /// Ask what our death would pay now (the Records' Death fame), answered by `DeathFame`.
+    pub fn death_fame_ask(&mut self) {
+        self.send(bsk_proto::DeathFameAsk {}.into());
     }
 
     /// Ask for the vault window's contents (`VaultContentsHandler.cs`), or move an item for it.

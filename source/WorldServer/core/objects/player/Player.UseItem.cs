@@ -1110,14 +1110,16 @@ namespace WorldServer.core.objects
             World.BroadcastIfVisible(shoots, ref target);
         }
 
+        // Removes the effect from allies near, or only those with checkExistingEffect. (It made a bit
+        // mask of that effect and cast it to an index, which came out Nothing, so with a check it
+        // never fired: no item uses it with one now, the Speedy-clearing lines of the Book of Geb,
+        // the Botany Book and Holy Water gone, so Speed is never taken.)
         private void AEClearConditionEffectAura(Item item, Position target, ActivateEffect eff)
         {
+            var condition = eff.CheckExistingEffect;
             this.AOE(eff.Range, true, player =>
             {
-                var condition = eff.CheckExistingEffect;
-                ConditionEffectIndex conditions = 0;
-                conditions |= (ConditionEffectIndex)(1 << (Byte)condition.Value);
-                if (!condition.HasValue || player.HasConditionEffect(conditions))
+                if (!condition.HasValue || player.HasConditionEffect(condition.Value))
                     player.RemoveCondition(eff.ConditionEffect.Value);
             });
         }
@@ -1125,12 +1127,7 @@ namespace WorldServer.core.objects
         private void AEClearConditionEffectSelf(Item item, Position target, ActivateEffect eff)
         {
             var condition = eff.CheckExistingEffect;
-            ConditionEffectIndex conditions = 0;
-
-            if (condition.HasValue)
-                conditions |= (ConditionEffectIndex)(1 << (Byte)condition.Value);
-
-            if (!condition.HasValue || HasConditionEffect(conditions))
+            if (!condition.HasValue || HasConditionEffect(condition.Value))
                 RemoveCondition(eff.ConditionEffect.Value);
         }
 

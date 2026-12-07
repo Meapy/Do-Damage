@@ -268,14 +268,9 @@ impl Collection {
             let over = inside(cr, mouse);
             theme::fill(ui.renderer, cr, 8.0 * s, if on { color::ACCENT } else if over { color::SECONDARY } else { color::CHIP }, 1.0);
             // the kind's outline, in the window's colours
-            let rgb = bsk_render::rgb_f32(if on { color::ACCENT_TEXT } else { color::TEXT_DIM });
-            ui.item_icon_tinted(item as i32, 80, cr[0] + h / 2.0, cr[1] + h / 2.0, s * 0.7, Tint { mul: [0.0, 0.0, 0.0, 1.0], add: rgb });
+            crate::forge::kind_outline(ui, item, cr[0] + h / 2.0, cr[1] + h / 2.0, h, if on { color::ACCENT_TEXT } else { color::TEXT_DIM });
             if over {
-                let name = crate::forge::slot_name(slot);
-                let nw = ui.measure(name, size, true);
-                let tip = [cr[0] + h / 2.0 - nw / 2.0 - 6.0 * s, cr[1] - 22.0 * s, nw + 12.0 * s, 20.0 * s];
-                theme::fill(ui.renderer, tip, 5.0 * s, color::CHIP, 0.96);
-                ui.label(name, tip[0] + 6.0 * s, tip[1] + 2.0 * s, size, true, color::TEXT);
+                crate::forge::kind_tip(ui, crate::forge::slot_name(slot), cr[0] + h / 2.0, cr[1], s);
             }
             self.hits.push((Hit::Slot(Some(slot)), cr));
             x += h + gap;

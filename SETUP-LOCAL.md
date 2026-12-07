@@ -737,6 +737,64 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The King and the Vaelith move as they fight** (2026-12-07; `tools/draw_king.py` `animate`,
+  `tools/draw_vaelith.py`, `tools/draw_mechanic_skins.py` `paint_small`): their 8 by 8 frames
+  (the class and its four Armoire skins each) only ever moved the weapon, so walking showed only
+  their dark feet and shooting on the move froze the body. `animate` gives each frame a pose of
+  the whole figure, as the classic Warrior and Rogue move: on a step a hand swings in, a shoulder
+  turns away and the weapon is held in a column or dropped a row; attacking, the weapon is drawn
+  back over the shoulder and swung through (thrust facing right, cut across the front facing us,
+  past the side seen from behind, which fixes the King's north attack), the free hand swings with
+  it and, facing right, the feet step in and the head leans back and into the blow. A Vaelith's
+  wings (each figure's `wings` letters) beat on a step and the draw. `paint_small` takes the
+  poses as an opt-in `poses` key, so the Druid's, Bard's and Mechanic's sprites are unchanged. The
+  Apex Sovereign's north strike points down past her side (it was lost on her gold wing). Only
+  blocks 24 and 31 of the client's `doomed/images/players.png` (and its mask), the 8 by 8 skin
+  sheets and `VaelithSkins16x16.png` change. Client only.
+
+- **Imprint colours, corruption in the ring, icons in the Forge** (2026-12-07;
+  `client-rs/crates/data/src/imprint.rs`, `app/src/hud.rs` `draw_item_marks`, `app/src/forge.rs`,
+  `forge/imprints.rs`, `collection.rs`, `tools/build_wiki.py`): Misc imprints are orange
+  (`#f7941d`, were purple). Corruption is a band of ember orange (`hud::CORRUPTED`, `#e8541a`) in
+  the slot's ring inside the imprints' colours, or all round the edge with none (it was a black
+  edge, unseen on the dark slots); the Enchanter's gear and picked piece draw it too. The Forge's
+  slot kinds and the Enchanter's "fits" are outline icons of an item of the kind (an Ascended one first),
+  as the Collection's (`forge::kind_outline`, `kind_item`, `kind_tip`). Client only.
+
+- **Death fame on the Records tab, and fame for Oryx chains** (2026-12-07; `Shared/FameStats.cs`
+  `Expected`, `FameCounter.cs`, `World.cs` `BossDied`, `Player.Leveling.cs` `SendDeathFame`,
+  `DeathFameHandler.cs`, `outgoing/DeathFame.cs`; `client-rs/app/src/hud.rs`, `game.rs`,
+  `main.rs`, `crates/proto`): message `DEATH_FAME` (185) both ways: the client asks while the
+  character card's Records tab shows (every 5 s, 2 s with the breakdown open) and the server
+  answers with the base fame, the total and every bonus (name, description, amount, earned),
+  worked out as a death works them out. New bonuses after Oryx Slayer: Chain Breaker (a chain
+  completed, +10%) and Bane of the Mad God (five, +10%), counted in `FameStats.ChainsCompleted`
+  (stat id 26) for everyone in the world when its stage boss is Oryx the Ascended God; characters
+  from before count from none. World server and client together; an older client never asks.
+
+- **Admins: every cosmetic, a maxed pass, and out of the lists** (2026-12-07;
+  `DbAccount.OwnsSkin`, `PassBook.OwnsAll`, `PassTracker.cs`, `Command.PassAdmin.cs`,
+  `DbSavedDeaths.cs`, `AdminAnalytics.AdminsAmong`, `Player.Death.cs`, `DiscordLinks.cs`): an
+  admin (the flag or rank 6) may wear every skin, aura, name colour and pet effect without owning
+  it (nothing is added to what they own). `/passadmin max` raises the pass to its last tier and
+  gilds it free. Admins' deaths cheated aren't saved to the Legends' Deaths Saved, and those saved
+  before are taken off the list when it's read (`deaths:saved:hidden` keeps the count right); an
+  admin's Gilded pass doesn't give the Discord Gilded role. Recent Deaths still list admins.
+  World server and account server.
+
+- **No item takes Speed** (2026-12-07; `EmbeddedData_EquipCXML.xml` and the client's `Equip.xml`,
+  `Player.UseItem.cs`): the Book of Geb, the Botany Book and Holy Water had a Speedy-clearing line
+  that a broken check kept from ever firing, though their tooltips showed it; the lines are gone
+  and the check (`checkExistingEffect`) fixed. Nothing else used it.
+
+- **The lowest tiers drop again** (2026-12-07; `BehaviorDb.PirateCave.cs`, `BehaviorDb.Shore.cs`,
+  `BehaviorDb.Lowland.cs`): the tier 0 ring (Ring of Minor Defense) dropped from nothing and the
+  T2 abilities and rings, the Spiral Shuriken and the Firebrand Staff were rare. The Pirate Cave
+  (and its Elder form) drops them; the shore's pirates, snakes and scorpions drop tier 0 gear, the
+  Bandits tier 1 and 2 abilities and tier 1 rings, and the lowland mages, the Sandsman King
+  and the Giant Crab tier 2 abilities and rings. The shore and lowland monsters are Realm 2's low
+  lands' too, so every tier 0 to 4 item drops in Realm 2. World server only.
+
 - **Objects stay in sight once seen, in dungeons** (2026-12-07;
   `core/objects/player/Player.Update.cs`, `StaysInSight`): where walls block sight
   (`VisibilityType` 1 and 2, nearly every dungeon), an enemy, loot bag or portal the client has is

@@ -281,6 +281,10 @@ public enum MessageId : byte
     // holds (the bits of ReplayRecorder.Key*). An older server doesn't know it: one unknown
     // message per world, and no answer, so nothing more is sent.
     REPLAY_KEYS = 184,
+    // The Records' Death fame (Rust client): the client asks (no body) what its character's death
+    // would pay now, every few seconds while it shows, and the same id answers (DeathFame: the
+    // fame, the total and every bonus, met or not). An older server ignores the ask.
+    DEATH_FAME = 185,
     // The Crucible's climb (Rust client 2.6.4, CrucibleWorld.cs): lobby countdowns, ascents,
     // champions arriving, their phases, floors cleared and the victory, for its banners and sky.
     CRUCIBLE = 175,
