@@ -1,9 +1,9 @@
 //! The Black Between's gear at work (the server's `Player.BetweenPowers.cs`, the Mysterious One's
-//! white bags): `ShowEffect` 41 looks 104 to 108 (`relic::look::SOLAR` to `VEIL_CAST`). pos1 is
-//! where it happens, pos2.x its radius, `duration` how long it takes, the target the player whose
-//! power it is, and `object_type` which part of it (below). The server sends each before the plain
-//! throw, bursts and lightning older clients draw instead, which this client then leaves out
-//! (`Particles::dusk_on`).
+//! white bags), and Kheperu's end: `ShowEffect` 41 looks 104 to 110 (`relic::look::SOLAR` to
+//! `VOID_POP`). pos1 is where it happens, pos2.x its radius, `duration` how long it takes, the
+//! target the player whose power it is, and `object_type` which part of it (below). The server
+//! sends the gear's before the plain throw, bursts and lightning older clients draw instead, which
+//! this client then leaves out (`Particles::dusk_on`).
 //!
 //! - 104, the Quiver of the Solar Cyclone's arrow coming down: Aurel's tornado touching the ground
 //!   and bursting, its three arms of gold wind flung open, the sun's rays across the floor.
@@ -19,15 +19,22 @@
 //! - 108, the Prism of the Dusk Veil: one of its decoys (pos1) casting Vesper's bolts along
 //!   `object_type` (degrees), her veil turning round it.
 //!
+//! - 109 and 110, Kheperu's end in the Duat (the server's `BehaviorDb.Duat.cs`): his last form
+//!   (`tools/duat/figures.py` `void_form`) swelling as the void in him gives way, on him for
+//!   `duration` ms, his mist drawn in and the eclipse's light splitting out of him (109); then
+//!   popping (110), the void's mist, light and shards thrown across pos2.x. `object_type` is how
+//!   wide his sprite is in pixels (32), for how tall he stands.
+//!
 //! The colours are the gear's own (`tools/black_between/items16.py`): Aurel's gold, ivory and sky;
-//! Vesper's violets and magenta; their father's night and rift.
+//! Vesper's violets and magenta; their father's night and rift. Kheperu's void is his last form's
+//! mist and the pink rim of his eclipse.
 
 use super::relic::{hash, look, mix, DecalKind, Pen, GRAVITY};
 use super::{Motion, Particle, Particles};
 use crate::view::Camera;
 use bsk_proto::ShowEffect;
 use bsk_render::{Renderer, Tint};
-use bsk_world::World;
+use bsk_world::{GameObj, World};
 use std::f64::consts::{PI, TAU};
 
 /// The most looks kept at once.
@@ -50,6 +57,16 @@ const NIGHT_DEEP: u32 = 0x0A0716;
 const NIGHT: u32 = 0x18122E;
 const RIFT: u32 = 0xA040E0;
 const RIFT_HI: u32 = 0xF0B0FF;
+const VOID_DEEP: u32 = 0x12082A;
+const MIST_DEEP: u32 = 0x2E1058;
+const MIST: u32 = 0x5A24A0;
+const MIST_LIGHT: u32 = 0x9446E0;
+const MIST_HI: u32 = 0xD4A4FF;
+
+/// How tall an 8-pixel sprite stands at size 100, tiles (drawn 5 times over, 50 pixels a tile).
+const TALL_8: f64 = 0.8;
+/// Where a figure's heart is, up it.
+const HEART: f64 = 0.55;
 
 /// The Trinity Trap's parts (look 105's `object_type`).
 pub(super) const TRAP_LIGHTNING: u16 = 0;
@@ -79,6 +96,9 @@ pub(super) enum Kind {
     Crest,
     /// A Prism decoy's cast.
     Cast,
+    /// Kheperu's void swelling, then popping.
+    Swell,
+    Pop,
 }
 
 /// A look as it's drawn: on the ground (`draw_between_ground`) and standing over it
@@ -96,8 +116,11 @@ pub(super) struct BetweenLook {
     r: f64,
     /// On the ground, radians.
     heading: f64,
-    /// The object it stays on (the Helm's wearer).
+    /// The object it stays on (the Helm's wearer, Kheperu).
     follow: Option<i32>,
+    /// How tall that object stands (Kheperu), tiles, and how wide its sprite is, pixels.
+    tall: f64,
+    px: f64,
     z: f64,
     level: u8,
     dim: f32,
@@ -124,6 +147,11 @@ impl BetweenLook {
     }
 }
 
+/// How tall `o` stands, tiles, its sprite `px` pixels wide.
+fn tall_of(o: &GameObj, px: f64) -> f64 {
+    o.stat_int(2).unwrap_or(100) as f64 / 100.0 * TALL_8 * px / 8.0
+}
+
 fn ease(t: f64) -> f64 {
     let t = t.clamp(0.0, 1.0);
     1.0 - (1.0 - t).powi(3)
@@ -147,14 +175,16 @@ fn opening(t: f64, open: f64, hold: f64, close: f64) -> f64 {
 }
 
 impl Particles {
-    /// Looks 104 to 108 (`relic` hands them here).
+    /// Looks 104 to 110 (`relic` hands them here).
     pub(super) fn between_look(&mut self, e: &ShowEffect, which: u8, world: &World, now: i32) {
         let (x, y) = (e.pos1.x as f64, e.pos1.y as f64);
-        let r = (e.pos2.x as f64).clamp(0.3, 8.0);
         let id = e.target_object_id;
         let on = world.objects.get(&id).map(|o| (o.x, o.y));
-        // the plain throw, bursts and lightning sent after it, for older clients, aren't drawn
-        self.dusk_on = Some((id, now));
+        // the plain throw, bursts and lightning sent after the gear's, for older clients, aren't
+        // drawn
+        if which <= look::VEIL_CAST {
+            self.dusk_on = Some((id, now));
+        }
         let kind = match which {
             look::SOLAR => Kind::Solar,
             look::TRINITY => match e.object_type {
@@ -169,8 +199,14 @@ impl Particles {
             },
             look::RIFT_STEP => Kind::Step,
             look::DAWN_CREST => Kind::Crest,
+            look::VOID_SWELL => Kind::Swell,
+            look::VOID_POP => Kind::Pop,
             _ => Kind::Cast,
         };
+        let void = matches!(kind, Kind::Swell | Kind::Pop);
+        let r = (e.pos2.x as f64).clamp(0.3, if void { 14.0 } else { 8.0 });
+        let px = if e.object_type == 0 { 8.0 } else { e.object_type.clamp(8, 64) as f64 };
+        let tall = world.objects.get(&id).map_or(TALL_8 * px / 8.0, |o| tall_of(o, px));
         let ms = match kind {
             Kind::Flight => e.duration.clamp(200, 3000),
             Kind::Solar => 950,
@@ -180,19 +216,22 @@ impl Particles {
             Kind::Step => 1000,
             Kind::Crest => 900,
             Kind::Cast => 480,
+            Kind::Swell => e.duration.clamp(500, 6000),
+            Kind::Pop => 2600,
         };
         let from = on.unwrap_or((x - 1.0, y - 1.0));
-        // the Helm's swords rise from its wearer, wherever they go
-        let (x, y) = if kind == Kind::Crest { on.unwrap_or((x, y)) } else { (x, y) };
-        let follow = (kind == Kind::Crest && on.is_some()).then_some(id);
-        let heading = (e.object_type as f64).to_radians();
+        // the Helm's swords rise from its wearer, wherever they go, and Kheperu's void is in him
+        let stays = matches!(kind, Kind::Crest | Kind::Swell);
+        let (x, y) = if stays || kind == Kind::Pop { on.unwrap_or((x, y)) } else { (x, y) };
+        let follow = (stays && on.is_some()).then_some(id);
+        let heading = if void { 0.0 } else { (e.object_type as f64).to_radians() };
         if !self.disabled && self.muting < 1.0 {
             if self.betweens.len() >= MAX_LOOKS {
                 self.betweens.remove(0);
             }
             let seed = (self.random() * u32::MAX as f64) as u64;
             let (z, level) = self.here;
-            self.betweens.push(BetweenLook { kind, start: now, ms, x, y, from, r, heading, follow, z, level, dim: 1.0 - self.muting, seed });
+            self.betweens.push(BetweenLook { kind, start: now, ms, x, y, from, r, heading, follow, tall, px, z, level, dim: 1.0 - self.muting, seed });
         }
         match kind {
             Kind::Solar => self.solar_burst(x, y, r, now),
@@ -203,6 +242,8 @@ impl Particles {
             Kind::Step => self.rift_step(x, y, r, now),
             Kind::Crest => self.dawn_crest(x, y, r, now),
             Kind::Cast => self.veil_cast(x, y),
+            Kind::Swell => self.void_swell(x, y, r, tall * HEART, ms),
+            Kind::Pop => self.void_pop(x, y, r, tall * HEART, now),
         }
     }
 
@@ -373,11 +414,74 @@ impl Particles {
         }
     }
 
+    /// The void in Kheperu swelling over `ms`: wisps of his mist drawn in to his heart (`heart`
+    /// tiles up) from all round, ever quicker (the clouds of it are drawn in `air`); motes of the
+    /// eclipse's light shaken off him.
+    fn void_swell(&mut self, x: f64, y: f64, r: f64, heart: f64, ms: i32) {
+        let n = (ms / 25).clamp(12, 140);
+        for i in 0..n {
+            let f = i as f64 / n as f64;
+            let a = TAU * self.random();
+            let d = r * (0.8 + 0.6 * self.random());
+            let z = heart * (0.1 + 1.6 * self.random());
+            let life = (700.0 - 320.0 * f) as i32;
+            let c = self.pick(&[MIST, MIST_LIGHT, MIST_LIGHT, MIST_HI, MAGENTA, 0xFFFFFF]);
+            let (dx, dy) = (d * a.cos(), d * a.sin());
+            let delay = (f * ms as f64) as i32;
+            let mut p = Particle::new(x + dx, y + dy, z, c, 80.0 + 60.0 * self.random(), life, Motion::Plain)
+                .moving(-dx / life as f64, -dy / life as f64, (heart - z) / life as f64);
+            p.delay = delay;
+            self.add(p);
+            if i % 4 == 1 {
+                // a mote of the eclipse shaken off him
+                let b = TAU * self.random();
+                let c = self.pick(&[MAGENTA, MAGENTA_HI, MIST_HI]);
+                let mut s = Particle::new(x + 0.6 * b.cos(), y + 0.6 * b.sin(), heart * (0.6 + 0.8 * self.random()), c, 75.0, 750, Motion::Ballistic { g: GRAVITY * 0.15 })
+                    .moving(b.cos() * 0.003, b.sin() * 0.003, 0.002);
+                s.delay = delay;
+                s.fade = true;
+                self.add(s);
+            }
+        }
+    }
+
+    /// Kheperu popping: rings racing out, stars flung from his heart, motes of the void rising
+    /// after. Its flash and his mist thrown wide are drawn in `air`: as particles, which are
+    /// square, they showed as blocks.
+    fn void_pop(&mut self, x: f64, y: f64, r: f64, heart: f64, now: i32) {
+        self.decal(DecalKind::Ring, x, y, r, MAGENTA_HI, now, 650, None);
+        self.decal(DecalKind::Ring, x, y, r * 0.65, 0xFFFFFF, now + 50, 450, None);
+        self.decal(DecalKind::Ring, x, y, r * 1.35, MIST_LIGHT, now + 160, 900, None);
+        self.decal(DecalKind::Stars, x, y, r * 0.6, MIST_HI, now + 120, 2400, None);
+        // shards of him and stars, flung from his heart, falling slowly and glittering out
+        for i in 0..48 {
+            let a = TAU * self.random();
+            let s = r * (0.3 + 0.9 * self.random()) / 1000.0;
+            let c = self.pick(&[0xFFFFFF, MIST_HI, MAGENTA_HI, MAGENTA, MIST_LIGHT]);
+            let size = if i % 3 == 0 { 140.0 } else { 70.0 + 50.0 * self.random() };
+            let life = 1100 + (self.random() * 900.0) as i32;
+            let mut p = Particle::new(x, y, heart * (0.7 + 0.6 * self.random()), c, size, life, Motion::Ballistic { g: GRAVITY * 0.35 })
+                .moving(a.cos() * s, a.sin() * s, (1.0 + 4.0 * self.random()) / 1000.0);
+            p.fade = true;
+            self.add(p);
+        }
+        // the void's motes rising where he was, long after
+        for i in 0..14 {
+            let angle = i as f64 * TAU / 14.0;
+            let motion = Motion::Soul { cx: x, cy: y, angle, speed: 0.05, rad: r * (0.2 + 0.3 * self.random()), out: r * 0.0002, rise: 0.0016 };
+            let mut p = Particle::new(x, y, 0.3, self.pick(&[MIST_HI, MAGENTA_HI, 0xFFFFFF]), 90.0, 2200, motion);
+            p.alpha = 0.0;
+            p.delay = 250 + i * 40;
+            self.add(p);
+        }
+    }
+
     pub(super) fn between_update(&mut self, world: &World, now: i32) {
         self.betweens.retain(|l| now < l.until());
         for l in self.betweens.iter_mut() {
             if let Some(o) = l.follow.and_then(|id| world.objects.get(&id)) {
                 (l.x, l.y) = (o.x, o.y);
+                l.tall = tall_of(o, l.px);
             }
         }
     }
@@ -509,7 +613,47 @@ fn ground(pen: &mut Pen, l: &BetweenLook, now: i32) {
             pen.band(rr - 0.07, rr, MAGENTA, 0.6 * fade);
             pen.disc(rr * 0.8, VIOLET_DEEP, 0.2 * fade);
         }
+        // the void pooling under Kheperu, its pink rim; rings of his mist closing in and his mist
+        // drawn in along the floor, ever quicker
+        Kind::Swell => {
+            let fade_in = ease(t / 0.15) as f32;
+            let ph = swell_phase(el);
+            let pool = l.r * (0.2 + 0.45 * ease(t / 0.7));
+            pen.disc(pool * 1.25, MIST_DEEP, 0.25 * fade_in);
+            pen.disc(pool, VOID_DEEP, 0.55 * fade_in);
+            pen.band(pool - 0.14, pool, MAGENTA, 0.6 * fade_in);
+            for k in 0..3 {
+                let f = (ph + k as f64 / 3.0).fract();
+                let rr = l.r * 1.5 * (1.0 - f) + pool * f;
+                pen.band(rr - 0.2, rr, MIST_LIGHT, 0.45 * f as f32 * fade_in);
+            }
+            for i in 0..28u64 {
+                let a = hash(l.seed, 300 + i) * TAU;
+                let f = (ph * 1.4 + hash(l.seed, 330 + i)).fract();
+                let r0 = l.r * 1.4 * (1.0 - f) + pool * f;
+                let r1 = r0 + 0.5 + 0.6 * (1.0 - f);
+                let c = if i % 3 == 0 { MIST_HI } else { MIST_LIGHT };
+                pen.line((r0 * a.cos(), r0 * a.sin()), (r1 * a.cos(), r1 * a.sin()), 0.08, c, 0.55 * f as f32 * fade_in);
+            }
+        }
+        // where he was: the flash on the floor, then his mist lying over it, thinning
+        Kind::Pop => {
+            let flash = (1.0 - el / 320.0).max(0.0) as f32;
+            pen.disc(l.r * 0.7, MAGENTA_HI, 0.55 * flash);
+            let spread = l.r * 0.95 * ease(t / 0.25);
+            let fade = (1.0 - t).powf(1.4) as f32;
+            pen.disc(spread, MIST_DEEP, 0.4 * fade);
+            pen.disc(spread * 0.58, VOID_DEEP, 0.35 * fade);
+            pen.band(spread - 0.25, spread, MIST_LIGHT, 0.35 * fade);
+        }
     }
+}
+
+/// How far the swell's rings have come in, `el` ms into it: once a second at first, quicker as it
+/// goes.
+fn swell_phase(el: f64) -> f64 {
+    let s = el / 1000.0;
+    s * 1.1 + s * s * 0.45
 }
 
 /// The Trinity Trap lying on the floor, `since` ms after landing: its gold toothed rim, the night
@@ -663,6 +807,16 @@ impl Sky<'_> {
         let h = (w * self.k() / 2.0) as f32;
         let (nx, ny) = (-dy / len * h, dx / len * h);
         self.quad([[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]], rgb, alpha);
+    }
+
+    /// A ring round `c` from `r0` to `r1` tiles out.
+    fn ring(&mut self, c: [f32; 2], r0: f64, r1: f64, rgb: u32, alpha: f32) {
+        const N: usize = 40;
+        for i in 0..N {
+            let (a0, a1) = (i as f64 * TAU / N as f64, (i + 1) as f64 * TAU / N as f64);
+            let q = [self.off(c, r0 * a0.cos(), r0 * a0.sin(), 0.0), self.off(c, r1 * a0.cos(), r1 * a0.sin(), 0.0), self.off(c, r1 * a1.cos(), r1 * a1.sin(), 0.0), self.off(c, r0 * a1.cos(), r0 * a1.sin(), 0.0)];
+            self.quad(q, rgb, alpha);
+        }
     }
 
     /// A four-pointed star of light, `r` tiles long.
@@ -821,6 +975,94 @@ fn air(sky: &mut Sky, l: &BetweenLook, now: i32) {
             sky.spark(g, 0.5 * (1.0 - 0.6 * t), el * 0.006, MAGENTA_HI, fade);
             sky.spark(g, 0.22 * (1.0 - 0.6 * t), el * 0.006 + PI / 4.0, 0xFFFFFF, fade);
         }
+        // the void in Kheperu: a dark heart pulsing ever quicker, the eclipse's light splitting
+        // out of it in more and more cracks, white-hot as it gives
+        Kind::Swell => {
+            let fade_in = ease(t / 0.15) as f32;
+            let beat = 0.5 + 0.5 * (TAU * swell_phase(el) * 1.6).sin();
+            let heart = l.z + l.tall * HEART;
+            let c = sky.at(l.x, l.y, heart);
+            let body = l.tall * 0.5;
+            // clouds of his mist spiralling in to him
+            let ph = swell_phase(el);
+            for i in 0..18u64 {
+                let f = (ph * 0.8 + hash(l.seed, 600 + i)).fract();
+                let a = hash(l.seed, 620 + i) * TAU + f * 1.2;
+                let d = l.r * 1.3 * (1.0 - f);
+                let z = heart + l.tall * HEART * (hash(l.seed, 640 + i) * 1.2 - 0.7) * (1.0 - f);
+                let p = sky.at(l.x + d * a.cos(), l.y + d * a.sin(), z);
+                let c = [MIST, MIST_LIGHT, MIST_DEEP][i as usize % 3];
+                sky.glow(p, 0.6 + 1.0 * (1.0 - f), c, fade_in * (4.0 * f * (1.0 - f)) as f32);
+            }
+            sky.glow(c, body * (0.7 + 0.2 * beat + 0.3 * t), MIST_LIGHT, fade_in * (0.55 + 0.45 * beat as f32));
+            sky.disc(c, body * 0.16 * (1.0 + 0.3 * beat), VOID_DEEP, 0.7 * fade_in);
+            let cracks = 3 + (17.0 * t) as u64;
+            for k in 0..cracks {
+                let grow = ease((t - k as f64 / 20.0) / 0.12);
+                let a = hash(l.seed, 200 + k) * TAU;
+                let len = body * (0.45 + 0.5 * hash(l.seed, 220 + k)) * grow;
+                let flick = (0.75 + 0.25 * (el * 0.03 + k as f64 * 2.1).sin()) as f32;
+                let mut prev = c;
+                for st in 1..=4u64 {
+                    let f = st as f64 / 4.0;
+                    let b = a + (hash(l.seed, 240 + k * 8 + st) - 0.5) * 0.7 * (1.0 - 0.5 * f);
+                    let p = sky.off(c, len * f * b.cos(), len * f * b.sin(), 0.0);
+                    let w = 0.2 * (1.15 - 0.7 * f);
+                    sky.line(prev, p, w * 2.2, MAGENTA, 0.35 * flick * fade_in);
+                    sky.line(prev, p, w, MAGENTA_HI, 0.9 * flick * fade_in);
+                    sky.line(prev, p, w * 0.4, 0xFFFFFF, fade_in);
+                    prev = p;
+                }
+            }
+            let hot = ease((t - 0.72) / 0.28);
+            if hot > 0.0 {
+                sky.glow(c, body * 0.9 * hot, MAGENTA_HI, hot as f32);
+                sky.spark(c, body * 0.55 * hot, el * 0.004, 0xFFFFFF, hot as f32);
+            }
+        }
+        // the pop: a flash of the eclipse's light, rays from his heart, a shell of the void
+        // swelling out and thinning with its pink rim, the afterglow
+        Kind::Pop => {
+            let c = sky.at(l.x, l.y, l.z + l.tall * HEART);
+            let flash = (1.0 - el / 450.0).max(0.0);
+            if flash > 0.0 {
+                sky.glow(c, l.tall * (0.6 + 0.6 * (1.0 - flash)), MAGENTA_HI, flash as f32);
+                sky.glow(c, l.tall * 0.35, 0xFFFFFF, flash as f32);
+                sky.spark(c, l.tall * 0.6 * flash, 0.0, 0xFFFFFF, flash as f32);
+            }
+            let ray = (1.0 - el / 520.0).max(0.0) as f32;
+            if ray > 0.0 {
+                let reach = l.r * 1.3 * ease(el / 220.0);
+                for i in 0..16u64 {
+                    let a = i as f64 * TAU / 16.0 + (hash(l.seed, 400 + i) - 0.5) * 0.3;
+                    let long = reach * (0.55 + 0.45 * hash(l.seed, 420 + i));
+                    let w = 0.35 * (0.6 + 0.4 * hash(l.seed, 440 + i));
+                    let (s, co) = a.sin_cos();
+                    let tri = [sky.off(c, -w * s, w * co, 0.0), sky.off(c, long * co, long * s, 0.0), sky.off(c, w * s, -w * co, 0.0)];
+                    sky.tri(tri, if i % 2 == 0 { MAGENTA_HI } else { MIST_HI }, 0.8 * ray);
+                }
+            }
+            let shell = el / 700.0;
+            if shell < 1.0 {
+                let rs = l.r * 0.85 * ease(shell);
+                let a = (1.0 - shell) as f32;
+                sky.ring(c, rs * 0.72, rs, VOID_DEEP, 0.4 * a);
+                sky.ring(c, rs - 0.5, rs, MAGENTA, 0.5 * a);
+                sky.ring(c, rs - 0.2, rs, MAGENTA_HI, a);
+            }
+            sky.glow(c, l.tall * 0.35, MIST_LIGHT, (1.0 - t).powi(2) as f32);
+            // his mist thrown out at every height, slowing, hanging and thinning
+            let fade = (1.0 - t).powf(1.2) as f32 * ease(el / 120.0) as f32;
+            let spread = ease(el / 1400.0);
+            for i in 0..34u64 {
+                let a = hash(l.seed, 500 + i) * TAU;
+                let d = l.r * (0.15 + 0.75 * hash(l.seed, 520 + i)) * spread;
+                let z = l.z + l.tall * HEART * (0.1 + 1.5 * hash(l.seed, 540 + i));
+                let p = sky.at(l.x + d * a.cos(), l.y + d * a.sin(), z);
+                let size = (0.9 + 1.1 * hash(l.seed, 560 + i)) * (0.6 + 0.8 * spread);
+                sky.glow(p, size, [MIST_DEEP, MIST, MIST_LIGHT, MIST][i as usize % 4], 0.9 * fade);
+            }
+        }
         Kind::Lightning | Kind::Rift => {}
     }
 }
@@ -916,8 +1158,9 @@ fn sword(sky: &mut Sky, c: [f32; 2], rot: f64, len: f64, alpha: f32) {
 }
 
 impl Particles {
-    /// `--effect 304` to `308` (tests): each look on us or a few tiles to the right of us; 305
-    /// plays the Trinity Trap's whole throw, timed as the server's `TrinityTrap` has it.
+    /// `--effect 304` to `310` (tests): each look on us or a few tiles to the right of us; 305
+    /// plays the Trinity Trap's whole throw, timed as the server's `TrinityTrap` has it, and 309
+    /// Kheperu's whole end, the swell and the pop, at his size.
     pub(super) fn test_between(&mut self, which: u8, world: &World, now: i32) {
         let Some(me) = world.player() else { return };
         let (mx, my) = (me.x as f32, me.y as f32);
@@ -943,6 +1186,11 @@ impl Particles {
             }
             look::RIFT_STEP => self.between_look(&fx((mx, my), 3.0, look::RIFT_STEP, 0xFFFFD24A, 0, 0), look::RIFT_STEP, world, now),
             look::DAWN_CREST => self.between_look(&fx((mx, my), 7.5, look::DAWN_CREST, 0xFFFFD24A, 0, 0), look::DAWN_CREST, world, now),
+            look::VOID_SWELL => {
+                self.between_look(&fx((mx, my), 6.0, look::VOID_SWELL, 0xFFB040FF, 2600, 32), look::VOID_SWELL, world, now);
+                self.delayed.push((now + 2600, fx((mx, my), 10.0, look::VOID_POP, 0xFFFF5AD0, 2600, 32)));
+            }
+            look::VOID_POP => self.between_look(&fx((mx, my), 10.0, look::VOID_POP, 0xFFFF5AD0, 2600, 32), look::VOID_POP, world, now),
             _ => self.between_look(&fx(there, 1.0, look::VEIL_CAST, 0xFFB040FF, 0, 180), look::VEIL_CAST, world, now),
         }
     }

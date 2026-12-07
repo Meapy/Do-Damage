@@ -3739,10 +3739,12 @@ impl App {
                 // (the Necromantic items' looks, 101 and up, last longer: every 0.9 s; the Vial of
                 // Cascading Dusk's whole cascade, 243, and the Trinity Trap's whole throw, 305,
                 // every 4 s; the Black Between's gear's other looks and a boss's arrival mark, 40,
-                // every 1.5 s)
+                // every 1.5 s; Kheperu's whole end, 309, every 6 s, and its pop, 310, every 3 s)
                 let every = match *kind {
                     243 | 305 => 4000,
                     304 | 306..=308 => 1500,
+                    309 => 6000,
+                    310 => 3000,
                     40 => 1500,
                     101.. => 900,
                     _ => 500,

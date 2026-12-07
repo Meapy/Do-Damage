@@ -880,6 +880,20 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   bursts and lightning, which the new client then leaves out. Try them with the client's
   `--effect 304` to `308`.
 
+- **Kheperu's end, undone into the void** (2026-12-07; `tools/duat/figures.py` `void_form`,
+  `tools/build_duat.py`, `BehaviorDb.Duat.cs`, `logic/behaviors/RelicLook.cs`, the Rust client's
+  `particles/between.rs`): his last form (AltTexture 2 on `duatChars32x32`, a scarab before) is
+  `figures.kheperu` drawn in the void's colours (`VOID_COLOURS`, swapped for the module's own
+  while it draws), with the eclipse's pink rim, a third eye, a galaxy over his apron and mist off
+  his edges. After "Come and find it." he no longer shrinks back into the scarab: `Unravelling`
+  (2.6 s) grows him to 300% and flashes him violet, `Pop` shakes the screen, then `Gone` as
+  before. Each sends a Relic look by `RelicLook` (new: a look on its host as the state starts,
+  `detail` its `ObjectType`, `shake` an Earthquake with it): 109 the swell (the void pooling under
+  him, his mist drawn in, cracks of light splitting out of him) and 110 the pop (a flash, rays, a
+  shell of the void, his mist thrown wide); their `ObjectType`, 32, is his sprite's width, for how
+  tall he stands. Older clients see the flash and the shake. Try them with `--effect 309` (both,
+  at his size) and `310`. World server and client deploy together; nothing in Redis.
+
 - **The Duat, the Black Between: Part II, for admins to test** (2026-12-07; `tools/build_duat.py`
   with `tools/duat/` (tiles, figures, music), `BehaviorDb.Duat.cs`, `logic/behaviors/Duat*.cs`,
   `core/objects/DuatReflection.cs`, `Player.Unmade.cs`, `commands/admin/Command.Duat.cs`,

@@ -190,14 +190,20 @@ namespace WorldServer.logic
                             ),
                             new State("Last Form 3",
                                 new Taunt(true, "Come and find it.") { Bubble = false },
-                                new TimedTransition(2500, "Leaving")
+                                new TimedTransition(2500, "Unravelling")
                             )
                         ),
-                        new State("Leaving",
-                            new SetAltTexture(0),
-                            new ChangeSize(-40, 0),
-                            new Flash(0xFFFFFFFF, 0.2, 8),
-                            new TimedTransition(2500, "Gone")
+                        // his last form comes undone: the void in him swells, drawing the mist in
+                        // and splitting with light (the Rust client's look 109), then pops (110)
+                        new State("Unravelling",
+                            new RelicLook(109, 6, 2600, 0xFFB040FF, detail: 32),
+                            new ChangeSize(4, 300),
+                            new Flash(0xFFB040FF, 0.13, 20),
+                            new TimedTransition(2600, "Pop")
+                        ),
+                        new State("Pop",
+                            new RelicLook(110, 10, 2600, 0xFFFF5AD0, detail: 32, shake: true),
+                            new TimedTransition(150, "Gone")
                         ),
                         new State("Gone", new Suicide())
                     )

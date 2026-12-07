@@ -245,7 +245,10 @@ pub mod look {
     pub const RIFT_STEP: u8 = 106;
     pub const DAWN_CREST: u8 = 107;
     pub const VEIL_CAST: u8 = 108;
-    pub const LAST: u8 = 108;
+    /// Kheperu's end in the Duat (`between.rs` too): his last form swelling, then popping.
+    pub const VOID_SWELL: u8 = 109;
+    pub const VOID_POP: u8 = 110;
+    pub const LAST: u8 = 110;
 }
 
 /// Falling, tiles a millisecond each millisecond (12 tiles a second each second).
@@ -914,8 +917,8 @@ impl Particles {
             self.realm_look(e, look, world, now);
             return;
         }
-        // and the Black Between's gear
-        if (look::SOLAR..=look::VEIL_CAST).contains(&look) {
+        // and the Black Between's gear, and Kheperu's end
+        if (look::SOLAR..=look::VOID_POP).contains(&look) {
             self.between_look(e, look, world, now);
             return;
         }
@@ -2313,7 +2316,7 @@ impl Particles {
                 self.test_realm(which, world, now);
                 return;
             }
-            look::SOLAR..=look::VEIL_CAST => {
+            look::SOLAR..=look::VOID_POP => {
                 self.test_between(which, world, now);
                 return;
             }

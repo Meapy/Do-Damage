@@ -54,7 +54,11 @@ dotnet test source\Tests                                                        
   first one on, about 22 s after his show of force begins; in his finale, to Dawn at 15%, then to
   his end), `phase <part of a state's name>` puts him in that boss phase now or makes it his next
   (`phase rebirth` starts his finale as after the last keeper, so the run's own end follows: the
-  Nexus portal, the anvil and the spoils come some 15 s after `skip` to 3%). Say it after his last
+  Nexus portal, the anvil and the spoils come some 24 s after `skip` to 3%, "Come and find it."
+  17 s after it, his swell 2.5 s after that and his pop 2.6 s later; with `/dungeon The Duat`,
+  `/god`, nine `/duat` lines, `/duat dais`, eight more, `phase rebirth`, three, `skip`, three and `skip`, "Come and find it."
+  comes about 100 s after the client starts, a second either way, so time a `--shot` of his end
+  from that run's log, and judge the looks themselves with `--effect 309`). Say it after his last
   show-of-force line ("You know this
   face...", about 24 s after his first): said during the show, the show's painted floor and
   copies stay on the dais. His attacks within a phase are picked at random, so to shoot one,

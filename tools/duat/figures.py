@@ -3,8 +3,8 @@
 Kheperu, the Many-Formed, is Khepri of the old myths as the Duat's own god, wearing the hooded
 shape of Part I: the sun he rolls through the night risen behind his head, the wings of the old
 gods spread behind him (their long feathers Djet's cyan on his right hand, Neheh's lime on his
-left), a flame of each in his hands, the broad collar, nemes and apron of the old kings. His last form is the scarab itself, black as the night between the stars,
-the sun in its forelegs. His keepers are the Duat's: the Warden of the Seal (Oryx's marble jailer),
+left), a flame of each in his hands, the broad collar, nemes and apron of the old kings. His last
+form is himself undone into the void, the sun gone dark behind him. His keepers are the Duat's: the Warden of the Seal (Oryx's marble jailer),
 the Weigher of Stars (the jackal who weighs the heart), the Mirror of the Ka, the Hour Keeper (a
 goddess of the night's hours, a star on her head) and the Starwright (the smith of the gods).
 
@@ -390,48 +390,96 @@ def cracking(frame=0):
     return img
 
 
-def final_form(frame=0):
-    """His last form: the scarab itself, black as the night between the stars and full of them, its
-    wings of his two lights spread, the sun held in its forelegs."""
+# his colours as the void has them (void_form): the night with nothing in it for his robe and
+# hood, dark violet feathers, violet light for his gold, a violet and a magenta flame for his two,
+# the sun gone dark
+VOID_COLOURS = {
+    "ROBE": R("#030108", "#08030f", "#120828", "#22103e"),
+    "VOID_FACE": R("#000000", "#020006", "#06020e", "#0c0618"),
+    "DJET_W": R("#0c0420", "#1e0c44", "#3a1878", "#7a44c8"),
+    "NEHEH_W": R("#16041e", "#320c46", "#5c1a78", "#a84ac8"),
+    "COVERT": R("#0a0418", "#170830", "#261048", "#3c1c6a"),
+    "GOLD": R("#3a1468", "#6a2aa8", "#9a50e0", "#d0a0ff"),
+    "GOLD_HI": "#f0d8ff",
+    "LAPIS": R("#0c0420", "#160a34", "#22104c", "#341a6c"),
+    "TURQ": R("#2a0830", "#4a1050", "#7a2088", "#b040c0"),
+    "SUN": R("#000000", "#030108", "#0a0414", "#1a0a2c"),
+    "CYAN": R("#2a0a4a", "#5a1c98", "#a050f0", "#e8c8ff"),
+    "LIME": R("#4a0a3a", "#9a1878", "#f050c8", "#ffc8f0"),
+}
+MIST = R("#2e1058", "#5a24a0", "#9446e0", "#d4a4ff")
+ECLIPSE = R("#6a0c5a", "#b0209a", "#ff5ad0", "#ffd0f4")
+
+
+def void_form(frame=0, cast=False):
+    """His last form: himself undone into the void he came out of. His own shape, feather by
+    feather (kheperu(), drawn in the void's colours), gone to the night with nothing in it but
+    stars, his gold become violet light; the sun he rolled gone dark behind his head, an eclipse
+    with a burning pink rim; his third eye open at last over his two; a violet flame and a
+    magenta one in his hands; a galaxy turning where the kings' apron was; and all of him coming
+    apart into purple mist off his wings' tips and his hem. Frames 0-2 breathe (his own frames);
+    `cast` is his casting frame, the eclipse blazing and the galaxy wide."""
+    f = frame % 3
+    bob = (0, 1, 0)[f]
+    g = globals()
+    kept = {k: g[k] for k in VOID_COLOURS}
+    g.update(VOID_COLOURS)
+    try:
+        img = kheperu(frame, cast=cast)
+    finally:
+        g.update(kept)
     cv = Canvas()
-    f = frame % 2
-    rnd = random.Random(11)
-    # the wings: cyan one side, lime the other, spread wide behind it
-    for side, ramp in ((-1, CYAN), (1, LIME)):
-        root = (16 + side * 3.5, 14)
-        pts = [(16 + side * 3, 12), (16 + side * 11, 4 - f), (16 + side * 15.5, 8 - f), (16 + side * 15, 18), (16 + side * 10, 27 + f),
-               (16 + side * 4, 22)]
-        m = poly_mask(pts)
-        cv.shade(m, MEMBRANE, grad=lambda x, y: 2 if y < 12 else 1, rim=False)
-        for k in range(1, 5):
-            vx, vy = pts[k]
-            n = 14
-            for i in range(2, n + 1):
-                t = i / n
-                x, y = root[0] + (vx - root[0]) * t, root[1] + (vy - root[1]) * t
-                if (int(x), int(y)) in m:
-                    cv.px(x, y, ramp[3] if (i - f * 3 - k) % 5 == 0 else ramp[1])
-        for (x, y) in m:
-            if ((x + side, y) not in m or (x, y + 1) not in m) and abs(x + .5 - root[0]) > 3:
-                cv.px(x, y, ramp[2])
-    # its forelegs, holding the sun up before it
-    for side in (-1, 1):
-        thick(cv, 16 + side * 3, 9, 16 + side * 5.5, 5, 1.4, BLACK)
-        thick(cv, 16 + side * 5.5, 5, 16 + side * 3.2, 2.5, 1.2, BLACK)
-        thick(cv, 16 + side * 4, 20, 16 + side * 8, 24, 1.3, BLACK)
-        thick(cv, 16 + side * 8, 24, 16 + side * 7, 29, 1.2, BLACK)
-    # the body: head, shield and the two wing cases, black, full of stars
-    body = ell_mask(16, 17.5, 6.2, 9.5) | poly_mask([(12.5, 9), (19.5, 9), (18.5, 6.5), (13.5, 6.5)])
-    cv.shade(body, BLACK, grad=lambda x, y: 3 if x < 14 and y < 14 else 2 if x < 16 else 1)
-    for y in range(13, 27):
-        cv.px(15.5, y, GOLD[2] if (y + f) % 4 else GOLD_HI)
-    for _ in range(14):
-        x, y = rnd.randint(11, 20), rnd.randint(9, 26)
-        if (x, y) in body and x != 15:
-            cv.px(x, y, rnd.choice((WHITE, CYAN[3], LIME[3], "#c8d0ff")) if (x + y + f) % 4 else BLACK[3])
-    line(cv, 11, 12.5, 21, 12.5, GOLD[2], 220)
-    # the sun in its forelegs
-    _sun(cv, 16, 3.5, 2.8, f, blaze=True)
+    cv.img = img
+    # his robe's nebulae, his two lights' colours, gone to the void's
+    for y in range(32):
+        for x in range(32):
+            p = img.getpixel((x, y))
+            if p[3] and p[:3] in (C("#12546a")[:3], C("#3e6414")[:3]):
+                cv.px(x, y, "#2a0e50" if x < 16 else "#3a0c40")
+    # the eclipse's burning rim and the flares off it
+    for k in range(40):
+        a = k * 2 * math.pi / 40
+        x, y = 16 + math.cos(a) * 6.6, 7.2 + bob + math.sin(a) * 6.6
+        p = cv.get(int(x), int(y))
+        if p[3] and sum(p[:3]) < 90:
+            cv.px(x, y, ECLIPSE[3] if (k + f) % 4 == 0 else ECLIPSE[2])
+    for k in range(10):
+        a = k * 2 * math.pi / 10 + f * .3
+        if (k + f) % 2 == 0 or cast:
+            x, y = 16 + math.cos(a) * 8.0, 7.2 + bob + math.sin(a) * 8.0
+            if not cv.get(int(x), int(y))[3]:
+                cv.px(x, y, ECLIPSE[3] if cast else ECLIPSE[2])
+    # the third eye, open at last; his two kept, cyan and lime (white when he casts)
+    for (x, y, c) in ((15, 5, ECLIPSE[2]), (16, 5, ECLIPSE[1]), (15, 6, WHITE), (16, 6, ECLIPSE[3]), (15, 7, ECLIPSE[1]), (16, 7, ECLIPSE[0])):
+        cv.px(x, y + bob, c)
+    e1, e2 = (WHITE, WHITE) if cast else (CYAN[3], LIME[3])
+    cv.px(14, 8 + bob, e1); cv.px(17, 8 + bob, e2)
+    cv.px(14, 9 + bob, CYAN[1]); cv.px(17, 9 + bob, LIME[1])
+    # a galaxy turning where the apron was
+    for (x, y) in poly_mask([(14.6, 18.5 + bob), (17.4, 18.5 + bob), (18.0, 30.6), (14.0, 30.6)]):
+        if cv.get(x, y)[3]:
+            cv.px(x, y, VOID_COLOURS["ROBE"][1] if x < 16 else VOID_COLOURS["ROBE"][0])
+    cx, cy = 16, 23
+    for arm in range(2):
+        for i in range(14):
+            t = i / 13
+            a = arm * math.pi + t * 3.4 + f * .8
+            r = .5 + t * (3.6 if cast else 3.1)
+            c = WHITE if t < .15 else ECLIPSE[3] if t < .4 else ECLIPSE[2] if t < .65 else MIST[2]
+            cv.px(cx + math.cos(a) * r * .75, cy + math.sin(a) * r, c)
+    cv.px(cx, cy, WHITE)
+    # coming apart: motes of mist lifting off his edges, most of all his wings' tips and his hem
+    shape = {(x, y) for y in range(32) for x in range(32) if cv.get(x, y)[3]}
+    rnd = random.Random(47 + f)
+    for (x, y) in sorted(shape):
+        if (x, y - 1) in shape and (x - 1, y) in shape and (x + 1, y) in shape and (x, y + 1) in shape:
+            continue
+        far = abs(x + .5 - 16) > 9 or y > 26
+        if rnd.random() < (.22 if far else .05):
+            dx = 1 if x > 16 else -1 if x < 15 else 0
+            nx, ny = x + dx * rnd.randint(1, 2), y - rnd.randint(1, 2)
+            if (nx, ny) not in shape:
+                cv.px(nx, ny, MIST[2] if rnd.random() < .55 else MIST[3] if rnd.random() < .7 else ECLIPSE[3])
     return cv.img
 
 

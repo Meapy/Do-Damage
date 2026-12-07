@@ -299,7 +299,9 @@ def objects(types, s8, s16, s32, c16, c32):
     # rings he lands in, 20 the shots falling in at the sun, 21 its burst. His third look (alt texture 3) is the Mysterious
     # One's, the shape he wore in the Black Between: his first boss phase.
     k_frames = [figures.kheperu(f) for f in range(3)]
-    k_alts = [c32.add(row, row[-1]) for row in ([figures.cracking(0), figures.cracking(1)], [figures.final_form(0), figures.final_form(1)])]
+    # his second look (alt texture 1) cracking, his third (2) his last form, undone into the void
+    k_alts = [c32.add([figures.cracking(0), figures.cracking(1)], figures.cracking(1)),
+              c32.add([figures.void_form(f) for f in range(3)], figures.void_form(1, cast=True))]
     character("Kheperu, the Many-Formed", row32(k_frames, figures.kheperu(1, cast=True)), 110, hp=720000, defense=120,
               flags=boss_flags + ("God", "NoArticle"), sound="mysterious", alts=k_alts, shots=[
         foe(0, "Twinflame Orb", 190, 55, 3200, 110),
