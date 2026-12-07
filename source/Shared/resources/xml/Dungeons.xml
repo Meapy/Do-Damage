@@ -435,7 +435,7 @@
 		<Height>200</Height>
 		<MapJM>Dungeons/The Duat/The Duat.jm</MapJM>
 		<!-- the Rust client's Duat sky (voidsky.rs SKY_DUAT) and the platforms' undersides -->
-		<Background>11</Background>
+		<Background>12</Background>
 		<!-- no line of sight: there are no walls to hide behind -->
 		<VisibilityType>0</VisibilityType>
 		<!-- a world of floors (only the one), so the Rust client hangs rock under the platforms -->

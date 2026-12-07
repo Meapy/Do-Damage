@@ -14,8 +14,9 @@ use crate::view::{Camera, TILE_PX};
 
 /// `MapInfo.background` for this sky (Dungeons.xml `<Background>`).
 pub const SKY_VOID: u8 = 8;
-/// The Duat's: the same void in Kheperu's cyan and lime.
-pub const SKY_DUAT: u8 = 11;
+/// The Duat's: the same void in Kheperu's cyan and lime (11 is the Christmas Nexus's,
+/// aurorasky::SKY_WINTER).
+pub const SKY_DUAT: u8 = 12;
 
 /// A sky's colours.
 pub struct Palette {

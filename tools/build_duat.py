@@ -26,7 +26,7 @@ the way in ahead of whoever walks it, the dais once they're climbing to it, each
 and arena (with its trial's shape inlaid) when he calls it.
 
 Between the platforms there is no ground at all: the client draws the Duat's sky there
-(`<Background>11</Background>`, voidsky.rs SKY_DUAT) and hangs rock under every platform and way
+(`<Background>12</Background>`, voidsky.rs SKY_DUAT) and hangs rock under every platform and way
 (islands.rs, with the `Duat Underside` grounds); platforms are railed at their rims (`<Rail>`).
 
 Outputs (generated, don't edit):
@@ -67,7 +67,7 @@ OUT_XML = {
 }
 TYPES = os.path.join(ROOT, "tools", "duat", "types.json")
 GROUND_TYPES = (0x8E00, 0x8E40)
-OBJECT_TYPES = (0x8E40, 0x9000)
+OBJECT_TYPES = (0x8F00, 0x9000)
 SHEET8 = ("duat8x8", "Duat8x8.png")
 SHEET16 = ("duat16x16", "Duat16x16.png")
 SHEET32 = ("duat32x32", "Duat32x32.png")

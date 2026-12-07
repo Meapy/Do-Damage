@@ -27,6 +27,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### The Black Between
 - **The Mysterious One's phases swapped:** the Black Between now comes at 70%, over the whole platform, and the platform breaks at 40%, so the path no longer leaves you standing in the fire of the burnt edge and the fight ends on the smaller platform. The path also moves 10% slower.
+- **Unstable Essence comes in a cyan bag** now, not a white one.
 
 ### The Elder Undead Lair and the Elder Abyss
 - **Elder Septavius and Elder Malphas fight anew:** Elder Septavius first sends his ghost heroes, then rises again and again behind spirit orbs that circle him, soul bombs, crosses and his Ghost summons; Elder Malphas grows with each phase, circling his arena with his protectors in a ring round him, then his hounds and lava bombs, and at the end dashes across it. The Elder Lair's traps light up before they go off. New in them: suits of Living Armor and heaps of bones that rise as you pass, the Spectral Skeleton (a miniboss throwing squares of bones), boomerang, silence, spiral and split traps, and in the Elder Abyss Malphas's hounds, Red Demons, Magi and Sorceresses. The regular dungeons are unchanged.
@@ -72,7 +73,6 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Dungeons
 - **The Empowered Ghost of Skuld is fairer and his graveyard grows:** raised, he tears his graveyard open (the fence bursts apart, the dead forest withers back, new rows of graves and monuments claw up out of the ground and the fence rises again seven tiles further out on every side), so there's room to dodge, and his shots hit softer and he fights a little slower than before.
-- **Unstable Essence comes in a cyan bag** now, not a white one.
 
 ### Game
 - **Updated /pause and /afk mechanics.**
