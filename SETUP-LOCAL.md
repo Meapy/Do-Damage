@@ -870,6 +870,16 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   same stack; another throw's starts again). The six drop at 1 in 75 each (was 1 in 100). World
   server and client (XML and the quiver's flight) deploy together; nothing in Redis.
 
+- **The Black Between's gear redrawn** (2026-12-07; `tools/black_between/items16.py`,
+  `tools/build_black_between.py`, the Rust client's `particles/between.rs`,
+  `Player.BetweenPowers.cs` `BetweenFx`): the six icons are 16x16 on `blackBetween16x16` and the
+  gear has its own shots (Cyclone Spark, Veil Bolt, Dawnblade; the bosses and pets keep Sunspark,
+  Dusk Bolt and Dawn Sword). Each power sends a `ShowEffect` Relic look (104 the quiver's burst,
+  105 the Trinity Trap by `ObjectType`: 3 its flight, 0 lightning, 4 a bolt on an enemy, 1 veil, 2
+  rift; 106 the cloak's landing, 107 the helm, 108 a Prism decoy's cast) before the plain throw,
+  bursts and lightning, which the new client then leaves out. Try them with the client's
+  `--effect 304` to `308`.
+
 - **The Duat, the Black Between: Part II, for admins to test** (2026-12-07; `tools/build_duat.py`
   with `tools/duat/` (tiles, figures, music), `BehaviorDb.Duat.cs`, `logic/behaviors/Duat*.cs`,
   `core/objects/DuatReflection.cs`, `Player.Unmade.cs`, `commands/admin/Command.Duat.cs`,

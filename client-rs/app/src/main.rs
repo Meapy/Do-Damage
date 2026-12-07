@@ -3737,10 +3737,12 @@ impl App {
             }
             if let (Some((kind, last)), Some(world)) = (&mut self.effect_test, &game.world) {
                 // (the Necromantic items' looks, 101 and up, last longer: every 0.9 s; the Vial of
-                // Cascading Dusk's whole cascade, 243, every 4 s; a boss's arrival mark, 40, every
-                // 1.5 s)
+                // Cascading Dusk's whole cascade, 243, and the Trinity Trap's whole throw, 305,
+                // every 4 s; the Black Between's gear's other looks and a boss's arrival mark, 40,
+                // every 1.5 s)
                 let every = match *kind {
-                    243 => 4000,
+                    243 | 305 => 4000,
+                    304 | 306..=308 => 1500,
                     40 => 1500,
                     101.. => 900,
                     _ => 500,

@@ -1513,6 +1513,8 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     scene.particles.draw(&cam, renderer);
     // the realm's signature items' powers: what stands or flies over them
     scene.particles.draw_realm_air(&cam, renderer);
+    // and the Black Between's gear's
+    scene.particles.draw_between_air(&cam, renderer);
     crate::prof::mark("v.particles");
     // the Realm Pass's auras and skins: what floats round their wearers
     for (_, item) in items.iter() {

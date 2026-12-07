@@ -237,7 +237,15 @@ pub mod look {
     /// The Realmforge at work, and an event's materials flying to a player.
     pub const FORGE: u8 = 102;
     pub const LOOT: u8 = 103;
-    pub const LAST: u8 = 103;
+    /// The Black Between's gear (`between.rs`, the server's `Player.BetweenPowers.cs`): the Solar
+    /// Cyclone's burst, the Trinity Trap, the Planar Rift's step, the Dawn Blade's swords and a
+    /// Dusk Veil decoy's cast.
+    pub const SOLAR: u8 = 104;
+    pub const TRINITY: u8 = 105;
+    pub const RIFT_STEP: u8 = 106;
+    pub const DAWN_CREST: u8 = 107;
+    pub const VEIL_CAST: u8 = 108;
+    pub const LAST: u8 = 108;
 }
 
 /// Falling, tiles a millisecond each millisecond (12 tiles a second each second).
@@ -904,6 +912,11 @@ impl Particles {
         // and the realm's signature items
         if (look::CUBES..=look::LOOT).contains(&look) {
             self.realm_look(e, look, world, now);
+            return;
+        }
+        // and the Black Between's gear
+        if (look::SOLAR..=look::VEIL_CAST).contains(&look) {
+            self.between_look(e, look, world, now);
             return;
         }
         // and the Crucible's caches
@@ -2298,6 +2311,10 @@ impl Particles {
             }
             look::CUBES..=look::LOOT => {
                 self.test_realm(which, world, now);
+                return;
+            }
+            look::SOLAR..=look::VEIL_CAST => {
+                self.test_between(which, world, now);
                 return;
             }
             _ => return,

@@ -47,7 +47,7 @@ import zlib
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from black_between import bosses, small  # noqa: E402
+from black_between import bosses, items16, small  # noqa: E402
 import boss_pets  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -381,7 +381,7 @@ ITEM_SPECS = {
             "down, strikes an enemy or meets a wall, it bursts for 4,000 to everything round it and throws "
             "eight sunsparks of 600 each."),
         [("Shoot", {})],
-        [shot(0, "Cyclone Arrow", 680, 90, 1600, 120, cover=True), shot(1, "Sunspark", 600, 90, 900)],
+        [shot(0, "Cyclone Arrow", 680, 90, 1600, 120, cover=True), shot(1, "Cyclone Spark", 600, 90, 900)],
         {"ToCursor": None}),
     "Trinity Trap": (20, 110, 0, [("ATT", 6), ("DEX", 6), ("HP", 25), ("MP", 25)], "TrinityTrap",
         _nb("Thrown, it opens three times where it lands, each marked on the ground as it comes: Aurel's "
@@ -394,21 +394,21 @@ ITEM_SPECS = {
             "6% of the damage it does."),
         [("ConditionEffectAura", {"effect": "Berserk", "duration": 6.5, "range": 7.5}),
          ("ConditionEffectSelf", {"effect": "Speedy", "duration": 6.5}), ("Shoot", {})],
-        [shot(0, "Dawn Sword", 1200, 140, 900, 120, multi=True)],
+        [shot(0, "Dawnblade", 1200, 140, 900, 120, multi=True)],
         {"NumProjectiles": 3, "ArcGap": 14}),
     "Prism of the Dusk Veil": (22, 85, 0, [("WIS", 8), ("DEX", 8), ("HP", 60), ("MP", 60)], "DuskVeil",
         _nb("Vesper's veil, cut into a prism. Every decoy it leaves is one of her copies: while it lasts it "
             "casts her three weaving dusk bolts at the nearest enemy, 320 each through any armour, once a "
             "second."),
         [("Decoy", {"duration": 11, "speed": 1.3, "distance": 9}), ("Teleport", {"maxDistance": 13})],
-        [shot(0, "Dusk Bolt", 320, 95, 1600, amplitude=WAVE[0], frequency=WAVE[1], piercing=True)], {}),
+        [shot(0, "Veil Bolt", 320, 95, 1600, amplitude=WAVE[0], frequency=WAVE[1], piercing=True)], {}),
     "Cloak of the Planar Rift": (13, 100, 1.5, [("SPD", 7), ("DEX", 7)], "PlanarRift",
         _nb("A step through the Between of up to 13 tiles, unseen for a while after and untouchable for "
             "1.5 s. Where you land, the ground bursts for 400 as when Aurel lands, ten sunsparks fly out (250 "
             "each, through any armour) and you are armored for 2 s."),
         [("ConditionEffectSelf", {"effect": "Invulnerable", "duration": 1.5}),
          ("ConditionEffectSelf", {"effect": "Invisible", "duration": 5.5}), ("Teleport", {"maxDistance": 13})],
-        [shot(0, "Sunspark", 250, 110, 700)], {}),
+        [shot(0, "Cyclone Spark", 250, 110, 700)], {}),
     "Vial of Cascading Dusk": (18, 90, 0, [("ATT", 3), ("WIS", 3)], "CascadeDusk",
         _nb("Thrown, it splashes where it lands for 400, and 3,000 more over 6 s. The dusk spreads close "
             "round it, so all of it falls on what it lands on: four splashes for half that, then four more "
@@ -440,7 +440,8 @@ def gear_item(types, sheet, name, spec):
     e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
     sub(e, "Class", "Equipment")
     sub(e, "Item")
-    texture(e, SHEET8[0], sheet.add(small.item_icon(name)))
+    # 16x16, drawn as big as the 8x8 icons with twice the detail (items16.py)
+    texture(e, SHEET16[0], sheet.add(items16.ICONS[name]()))
     sub(e, "SlotType", slot)
     sub(e, "Description", text)
     for stat, amount in stats:
@@ -680,12 +681,17 @@ def objects(types, s8, s16, s32, c8, c32):
 
     # the family's gear, the Mysterious One's white bags (BehaviorDb.BlackBetween.cs): what each does
     # beyond its numbers is its <RelicPower> (Player.BetweenPowers.cs)
-    cyclone_arrow = projectile(types, s16, "Cyclone Arrow", small.whirl(), SHEET16[0])
+    cyclone_arrow = projectile(types, s16, "Cyclone Arrow", items16.cyclone_arrow(), SHEET16[0])
     # it whirls as it flies (the client spins a projectile by its Rotation)
     sub(cyclone_arrow, "Rotation", 70)
     out.append(cyclone_arrow)
+    # the gear's own shots, drawn for it at 16x16: the bosses and pets keep their Sunspark, Dusk
+    # Bolt and Dawn Sword
+    for name, fn in (("Cyclone Spark", items16.sunspark), ("Veil Bolt", items16.dusk_bolt),
+                     ("Dawnblade", items16.dawn_sword)):
+        out.append(projectile(types, s16, name, fn(), SHEET16[0]))
     for name, spec in ITEM_SPECS.items():
-        out.append(gear_item(types, s8, name, spec))
+        out.append(gear_item(types, s16, name, spec))
 
     # the Rift once he's gone: a locked portal ("Part II: Coming Soon", BehaviorDb.BlackBetween.cs)
     e = ET.Element("Object", {"type": types.get("Rift of the Between: Part II", OBJECT_TYPES), "id": "Rift of the Between: Part II"})

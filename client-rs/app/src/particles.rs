@@ -23,6 +23,7 @@ pub(crate) mod decree;
 pub(crate) mod maw;
 pub(crate) mod judgement;
 pub(crate) mod ballad;
+mod between;
 mod flow;
 mod realm;
 mod tide;
@@ -197,8 +198,9 @@ pub struct Particles {
     /// The last ward cast (`relic`, look 33): its Father and when. The plain blast the server
     /// sends with it, for older clients, isn't drawn.
     ward_on: Option<(i32, i32)>,
-    /// The last Vial of Cascading Dusk look (`relic`, looks 43 to 45): its thrower and when. The
-    /// plain throw and bursts the server sends with them, for older clients, aren't drawn.
+    /// The last look of the Black Between's gear (`relic`, the Vial of Cascading Dusk's looks 43
+    /// to 45, and `between`, 104 to 108): its user and when. The plain throw, bursts and lightning
+    /// the server sends after them, for older clients, aren't drawn.
     dusk_on: Option<(i32, i32)>,
     /// The Father's wards on players, by player id (`relic`, looks 34 to 37), for the shell drawn
     /// round them (`ward.rs`).
@@ -232,6 +234,8 @@ pub struct Particles {
     shells: Vec<cache::Shell>,
     /// The realm's signature items' powers (`realm.rs`, looks 81 to 103).
     realms: Vec<realm::RealmLook>,
+    /// The Black Between's gear at work (`between.rs`, looks 104 to 108).
+    betweens: Vec<between::BetweenLook>,
 }
 
 /// How a player's ward has looked of late: its censer's colour, when it was raised and last
@@ -382,6 +386,7 @@ impl Particles {
         self.stars.clear();
         self.shells.clear();
         self.realms.clear();
+        self.betweens.clear();
         self.ward_on = None;
         self.dusk_on = None;
         self.jitter_since = None;
@@ -524,7 +529,7 @@ impl Particles {
         if e.effect_type == 5 && self.ward_on.is_some_and(|(id, at)| id == e.target_object_id && (0..500).contains(&(now - at))) {
             return;
         }
-        if matches!(e.effect_type, 4 | 8) && self.dusk_on.is_some_and(|(id, at)| id == e.target_object_id && (0..500).contains(&(now - at))) {
+        if matches!(e.effect_type, 4 | 8 | 11) && self.dusk_on.is_some_and(|(id, at)| id == e.target_object_id && (0..500).contains(&(now - at))) {
             return;
         }
         if e.effect_type == 10 {
@@ -780,6 +785,7 @@ impl Particles {
         self.realm_update(world, now);
         self.decree_update(now);
         self.maw_update(now);
+        self.between_update(world, now);
         self.judgement_update(now);
         self.ballad_update(now);
         self.cache_update(world, now);
@@ -1254,6 +1260,7 @@ impl Particles {
         self.draw_maws(cam, renderer, level);
         self.draw_stars(cam, renderer, level);
         self.draw_realm_ground(cam, renderer, level);
+        self.draw_between_ground(cam, renderer, level);
         for m in self.marks.iter().filter(|m| m.level == level) {
             let t = (self.now - m.start) as f64 / m.ms as f64;
             let fill = t.clamp(0.0, 1.0);
@@ -1733,13 +1740,13 @@ mod tests {
             let mut e = effect(41, 99, (5.0, 5.0), (2.0, look as f32));
             e.duration = 1500;
             p.show_effect(&e, &world, 0);
-            assert!(!p.list.is_empty() || !p.decals.is_empty() || !p.auras.is_empty() || !p.turrets.is_empty() || !p.pools.is_empty() || !p.flows.is_empty() || !p.seals.is_empty() || !p.crowns.is_empty() || !p.maws.is_empty() || !p.realms.is_empty(), "look {look} shows nothing");
+            assert!(!p.list.is_empty() || !p.decals.is_empty() || !p.auras.is_empty() || !p.turrets.is_empty() || !p.pools.is_empty() || !p.flows.is_empty() || !p.seals.is_empty() || !p.crowns.is_empty() || !p.maws.is_empty() || !p.realms.is_empty() || !p.betweens.is_empty(), "look {look} shows nothing");
             let mut now = 0;
             while now < 12_000 {
                 now += 50;
                 p.update(&world, now, 50);
             }
-            assert!(p.list.is_empty() && p.decals.is_empty() && p.auras.is_empty() && p.turrets.is_empty() && p.pools.is_empty() && p.flows.is_empty() && p.seals.is_empty() && p.crowns.is_empty() && p.maws.is_empty() && p.realms.is_empty(), "look {look} stays");
+            assert!(p.list.is_empty() && p.decals.is_empty() && p.auras.is_empty() && p.turrets.is_empty() && p.pools.is_empty() && p.flows.is_empty() && p.seals.is_empty() && p.crowns.is_empty() && p.maws.is_empty() && p.realms.is_empty() && p.betweens.is_empty(), "look {look} stays");
         }
         // an unknown look does nothing, and particles off shows nothing
         p.show_effect(&effect(41, 99, (5.0, 5.0), (2.0, 250.0)), &world, 0);

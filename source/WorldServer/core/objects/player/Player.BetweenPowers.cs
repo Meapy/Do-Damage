@@ -25,14 +25,19 @@ namespace WorldServer.core.objects
         // a thrown trap or vial lands in this long
         private const int ThrowMs = 1000;
 
-        // the Vial's own looks (ShowEffect Relic, drawn by the Rust client from 2.6.1:
-        // client-rs/app/src/particles/relic.rs, looks 43-45): the vial's flight, a splash (objectType:
-        // 0 the vial's, 1 the four round it, 2 the four beyond) and the dusk running out to the next
-        // splash (objectType its heading in degrees, radius how far). Sent before the plain throw and
-        // bursts older clients draw, which the new client then leaves out.
+        // the gear's own looks (ShowEffect Relic, drawn by the Rust client). The Vial's, from 2.6.1
+        // (client-rs/app/src/particles/relic.rs, looks 43-45): its flight, a splash (objectType: 0
+        // the vial's, 1 the four round it, 2 the four beyond) and the dusk running out to the next
+        // splash (objectType its heading in degrees, radius how far). The rest's from the release
+        // after 2.7.1 (particles/between.rs, looks 104-108): the Solar Cyclone's burst, the Trinity
+        // Trap (objectType one of Trap*), the Planar Rift's step, the Dawn Blade's swords and a Dusk
+        // Veil decoy's cast (objectType their heading in degrees). Each is sent before the plain
+        // throw, bursts and lightning older clients draw, which the new client then leaves out.
         private const int DuskThrow = 43, DuskSplash = 44, DuskFlow = 45;
+        private const int SolarBurst = 104, Trinity = 105, RiftStep = 106, DawnCrest = 107, VeilCast = 108;
+        private const int TrapLightning = 0, TrapVeil = 1, TrapRift = 2, TrapFlight = 3, TrapBolt = 4;
 
-        private void DuskFx(int look, Position at, float radius, uint color, int ms = 0, int objectType = 0) =>
+        private void BetweenFx(int look, Position at, float radius, uint color, int ms = 0, int objectType = 0) =>
             World?.BroadcastIfVisible(new ShowEffect
             {
                 EffectType = EffectType.Relic, TargetObjectId = Id, Pos1 = at, Pos2 = new Position(radius, look),
@@ -43,9 +48,12 @@ namespace WorldServer.core.objects
         private void DuskRun(Position from, Position to, uint color, int ms)
         {
             var (dx, dy) = (to.X - from.X, to.Y - from.Y);
-            var deg = (int)MathF.Round(MathF.Atan2(dy, dx) * 180 / MathF.PI);
-            DuskFx(DuskFlow, from, MathF.Sqrt(dx * dx + dy * dy), color, ms, (deg % 360 + 360) % 360);
+            BetweenFx(DuskFlow, from, MathF.Sqrt(dx * dx + dy * dy), color, ms, Degrees(dx, dy));
         }
+
+        // a heading on the ground, whole degrees 0-359
+        private static int Degrees(float dx, float dy) =>
+            ((int)MathF.Round(MathF.Atan2(dy, dx) * 180 / MathF.PI) % 360 + 360) % 360;
 
         // the quiver's arrow in flight: which one, and whether it has burst; where it was aimed (the
         // ability's use, which comes just before its shot), as it comes down there
@@ -113,13 +121,16 @@ namespace WorldServer.core.objects
                 case "TrinityTrap":
                 {
                     var at = pos;
+                    BetweenFx(Trinity, at, 3.5f, Gold, ThrowMs, TrapFlight);
                     Throw(at, Gold);
                     Mark(at, 3.5f, ThrowMs + 300, Gold);
                     After(ThrowMs + 300, (w, t) =>
                     {
+                        BetweenFx(Trinity, at, 3.5f, Gold, 0, TrapLightning);
                         Burst(at, 3.5f, Gold);
                         foreach (var e in EnemiesNear(at.X, at.Y, 3.5f))
                         {
+                            BetweenFx(Trinity, new Position(e.X, e.Y), 1, Gold, 0, TrapBolt);
                             w.BroadcastIfVisible(new ShowEffect { EffectType = EffectType.Lightning, TargetObjectId = Id, Pos1 = new Position(e.X, e.Y), Pos2 = new Position(90, 0), Color = new ARGB(Gold) }, this);
                             RelicDamage(e, 600, ref t, false);
                             e.ApplyConditionEffect(ConditionEffectIndex.Paralyzed, 2000);
@@ -128,6 +139,7 @@ namespace WorldServer.core.objects
                     });
                     After(ThrowMs + 900, (w, t) =>
                     {
+                        BetweenFx(Trinity, at, 3.5f, Violet, 0, TrapVeil);
                         Burst(at, 3.5f, Violet);
                         foreach (var e in EnemiesNear(at.X, at.Y, 3.5f))
                         {
@@ -139,6 +151,7 @@ namespace WorldServer.core.objects
                     });
                     After(ThrowMs + 1500, (w, t) =>
                     {
+                        BetweenFx(Trinity, at, 4, Rift, 0, TrapRift);
                         Burst(at, 4, Rift);
                         foreach (var e in EnemiesNear(at.X, at.Y, 4))
                         {
@@ -153,7 +166,7 @@ namespace WorldServer.core.objects
                 case "PlanarRift":
                 {
                     var at = pos;
-                    Mark(at, 3, 150, Gold);
+                    BetweenFx(RiftStep, at, 3, Gold);
                     Burst(at, 3, Gold);
                     foreach (var e in EnemiesNear(at.X, at.Y, 3))
                         RelicDamage(e, 400, ref time, false);
@@ -169,7 +182,7 @@ namespace WorldServer.core.objects
                 {
                     var at = pos;
                     var stack = ++_duskThrow;
-                    DuskFx(DuskThrow, at, 2.5f, DuskShades[0], ThrowMs);
+                    BetweenFx(DuskThrow, at, 2.5f, DuskShades[0], ThrowMs);
                     Throw(at, DuskShades[0]);
                     After(ThrowMs, (w, t) =>
                     {
@@ -198,6 +211,11 @@ namespace WorldServer.core.objects
                 case "SolarCyclone":
                     _cycloneTarget = pos;
                     break;
+                // the helm: its three swords rising from the crest and turning where they fly, the
+                // dawn ringing out as far as its Berserk reaches
+                case "DawnHelm":
+                    BetweenFx(DawnCrest, new Position(X, Y), 7.5f, Gold, 0, Degrees(pos.X - X, pos.Y - Y));
+                    break;
             }
         }
 
@@ -211,7 +229,7 @@ namespace WorldServer.core.objects
         // one splash of the Vial: 400 and 3,000 over 6 s at full strength
         private void Splash(Position at, float radius, float scale, uint color, int stage, int stack, ref TickTime time)
         {
-            DuskFx(DuskSplash, at, radius, color, 0, stage);
+            BetweenFx(DuskSplash, at, radius, color, 0, stage);
             Burst(at, radius, color);
             foreach (var e in EnemiesNear(at.X, at.Y, radius))
             {
@@ -274,7 +292,7 @@ namespace WorldServer.core.objects
         private void CycloneBurst(Item item, Position at, ref TickTime time)
         {
             _cycloneBurst = true;
-            Mark(at, 3, 120, Gold);
+            BetweenFx(SolarBurst, at, 3, Gold);
             Burst(at, 3, Gold);
             foreach (var e in EnemiesNear(at.X, at.Y, 3))
                 RelicDamage(e, 4000, ref time, false);
@@ -335,6 +353,7 @@ namespace WorldServer.core.objects
                 return;
             decoy.NextCastAt = Now + 1000;
             var a = MathF.Atan2(target.Y - decoy.Y, target.X - decoy.X);
+            BetweenFx(VeilCast, new Position(decoy.X, decoy.Y), 1, Violet, 0, Degrees(target.X - decoy.X, target.Y - decoy.Y));
             ShootFrom(item, 0, new Position(decoy.X, decoy.Y), new[] { a - 0.18f, a, a + 0.18f });
         }
     }
