@@ -156,7 +156,10 @@ copies under the live process names (`redis-server.exe`, `App.exe`, `WorldServer
 - Another session may be editing the same tree: stage and commit explicit paths only (never
   `git add -A` or `commit -a`), and check `git status` for changes that aren't yours.
 - `core.autocrlf` is on: the repository stores LF, many working files are CRLF. Scripts that patch
-  text should keep each file's line endings (`sed -i` in Git Bash can turn CRLF into LF).
+  text should keep each file's line endings (`sed -i` in Git Bash can turn CRLF into LF, and its
+  `grep` doesn't see the ``: check a file's endings in Python, counting `b"
+"` in
+  `open(f, "rb").read()`).
 - `origin` is [Meapy/Do-Damage](https://github.com/Meapy/Do-Damage), standalone. Its history was
   condensed on 2026-10-18; the full history is the local branch `full-history` (never push it) and
   Meapy/betterSkillys. Move a branch cut before then with

@@ -16,6 +16,7 @@ mod crosshair;
 mod crucible;
 mod aurorasky;
 mod cruciblesky;
+mod crawl;
 mod death;
 mod emotes;
 mod events;
@@ -956,6 +957,20 @@ fn aim_arg() -> Option<f64> {
     }
     #[cfg(target_arch = "wasm32")]
     Some(0.0)
+}
+
+/// What we hold, as `bsk_net::replay::keys` bits: the way we walk (as the keys, or a scripted
+/// walk, push us), whether we shoot, and the ability.
+fn held_keys(walk: (f64, f64), shooting: bool, ability: bool) -> u8 {
+    use bsk_net::replay::keys;
+    const LEAN: f64 = 0.38;
+    let mut held = 0;
+    for (on, bit) in [(walk.1 < -LEAN, keys::UP), (walk.0 < -LEAN, keys::LEFT), (walk.1 > LEAN, keys::DOWN), (walk.0 > LEAN, keys::RIGHT), (shooting, keys::SHOOT), (ability, keys::ABILITY)] {
+        if on {
+            held |= bit;
+        }
+    }
+    held
 }
 
 /// For `--aim auto`: the world angle from the player to the nearest live enemy, if any.
@@ -2266,6 +2281,16 @@ impl App {
         // Dying: a key (after a moment) skips to the end; it does nothing else.
         let now = self.now();
         if let Phase::Playing(game) = &mut self.phase {
+            // The Duat's opening crawl: Escape, Space or Enter skips it (when it may be
+            // skipped); nothing else meanwhile.
+            if let Some(at) = game.crawl {
+                if pressed && !repeat && crawl::can_skip(now - at, game.crawl_skip) && matches!(code, KeyCode::Escape | KeyCode::Space | KeyCode::Enter) {
+                    game.crawl = None;
+                    game.say(crawl::DONE);
+                }
+                self.keys.clear();
+                return;
+            }
             if let Some(d) = &mut game.dying {
                 if pressed && !repeat && d.skipped_at.is_none() && now - d.at >= game::DYING_SKIP_MS {
                     d.skipped_at = Some(now);
@@ -2552,6 +2577,13 @@ impl App {
         let now = self.now();
         let dt = (now - self.last_frame).clamp(0, 200);
         self.last_frame = now;
+        // the Duat's opening crawl, played out: tell the server, which sends us on
+        if let Phase::Playing(game) = &mut self.phase {
+            if game.crawl.is_some_and(|at| now - at >= crawl::CRAWL_MS) {
+                game.crawl = None;
+                game.say(crawl::DONE);
+            }
+        }
         prof::start();
         // Fullscreen changed in the options or by F11. The window keeps its windowed size and
         // place to go back to; `Resized` follows, which resizes the surface.
@@ -2826,6 +2858,7 @@ impl App {
                 self.sprite_editor.draw(&mut ui, w as f32, h as f32, mouse, now);
             }
             if let (screens::Screen::Replay, Some(v)) = (self.front.screen, self.replay.as_mut()) {
+                v.set_key_names(&self.settings);
                 v.draw(&mut ui, show, w as f32, h as f32, mouse);
             }
             self.options_ui.in_game = false;
@@ -2844,6 +2877,19 @@ impl App {
                 self.settings.save();
             }
             return;
+        }
+        // The Duat's opening crawl: a click skips it (when it may be skipped); the mouse does
+        // nothing else meanwhile.
+        if let Phase::Playing(game) = &mut self.phase {
+            if let Some(at) = game.crawl {
+                let clicked = self.clicks.drain(..).any(|(down, _)| down);
+                if clicked && crawl::can_skip(now - at, game.crawl_skip) {
+                    game.crawl = None;
+                    game.say(crawl::DONE);
+                }
+                self.mouse_down = false;
+                self.autofire = false;
+            }
         }
         // Dying: the mouse does nothing but skip to the end (after a moment); the windows close.
         if let Phase::Playing(game) = &mut self.phase {
@@ -3688,6 +3734,7 @@ impl App {
                 game.particles.champion_auras(world, data, dt);
                 game.particles.cache_auras(world, data, dt);
                 game.particles.crucible_ground(world, data);
+                game.particles.duat_ground(world, data);
                 game.particles.trails(world, data, dt);
             }
             jitter = game.particles.jitter(now);
@@ -3954,6 +4001,8 @@ impl App {
                 (fire, ability_at, ability_release) = (None, None, None);
             }
             game.want_view_radius(far, now);
+            // what we hold, for our death replay
+            game.hold_keys(held_keys(keys, fire.is_some(), ability_down || ability_at.is_some()), now);
             if let Some(angle) = fire {
                 game.shoot(now, angle, data);
             }
@@ -4079,6 +4128,11 @@ impl App {
             let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
             death::draw(&mut ui, d, lay.camera_point(self.settings.centered), (w as f32, h as f32), now);
         }
+        if let Phase::Playing(Game { crawl: Some(at), crawl_skip, .. }) = &self.phase {
+            let (w, h) = renderer.size();
+            let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
+            crawl::draw(&mut ui, now - at, (w as f32, h as f32), now, *crawl_skip);
+        }
         // Lingering at the grave: the banner (how we died, who we follow, Continue).
         self.grave_ui.buttons.clear();
         if let Phase::Playing(game @ Game { dying: None, grave: Some(_), .. }) = &self.phase {
@@ -4096,6 +4150,7 @@ impl App {
         if let (true, Some(v)) = (self.replay_over_game, self.replay.as_mut()) {
             let (w, h) = renderer.size();
             let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
+            v.set_key_names(&self.settings);
             v.draw(&mut ui, show, w as f32, h as f32, mouse);
         }
         if self.game_menu {
@@ -4787,6 +4842,25 @@ mod frame_cap_tests {
         assert_eq!(frame_cap(20, true), Some(20));
         assert_eq!(frame_cap(0, false), None);
         assert_eq!(frame_cap(144, false), Some(144));
+    }
+}
+
+#[cfg(test)]
+mod held_keys_tests {
+    use super::held_keys;
+    use bsk_net::replay::keys;
+
+    #[test]
+    fn says_the_ways_walked() {
+        assert_eq!(held_keys((0.0, 0.0), false, false), 0);
+        assert_eq!(held_keys((0.0, -1.0), true, false), keys::UP | keys::SHOOT);
+        assert_eq!(held_keys((1.0, 1.0), false, true), keys::RIGHT | keys::DOWN | keys::ABILITY);
+        // a scripted walk, a little left of straight up: up only
+        let a = -std::f64::consts::FRAC_PI_2 - 0.2;
+        assert_eq!(held_keys((a.cos(), a.sin()), false, false), keys::UP);
+        // and on the diagonal: both
+        let a = -3.0 * std::f64::consts::FRAC_PI_4;
+        assert_eq!(held_keys((a.cos(), a.sin()), false, false), keys::UP | keys::LEFT);
     }
 }
 

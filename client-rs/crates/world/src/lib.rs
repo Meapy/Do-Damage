@@ -52,6 +52,16 @@ pub const LEVEL_REACH: f64 = 1.5;
 /// (`railed`).
 pub const RAIL_DROP: f64 = 0.6;
 
+/// A square of a floor changed (`World::patch_floors`): its floor, its square (`x + y *
+/// width`), its ground before and after (`NO_TILE`: none).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct FloorChange {
+    pub level: u8,
+    pub index: u32,
+    pub was: u16,
+    pub now: u16,
+}
+
 /// A world of floors stacked one above another (`Layers`): the map is the lowest, and each floor
 /// above it `height` tiles above the one below. Everything then has a height (`GameObj.z`): it
 /// walks on the floor at its height, and only hits and is hit by what is on its own.
@@ -220,6 +230,10 @@ pub struct World {
     /// How many times the floors above the map have come (`set_layers`): for caches of what's
     /// drawn on them.
     layers_gen: u32,
+    /// Squares of any floor changed since we came (`patch_floors`): which floor, which square
+    /// (`x + y * width`), and its ground before and after (`NO_TILE`: none), oldest first, for
+    /// what's shown as ground comes and goes (`particles::duat_ground`).
+    floor_log: Vec<FloorChange>,
     /// On stacked floors, put (a Goto) where our squares haven't come yet, so our floor isn't
     /// known: our height comes from the server's (our `Height` stat) or, once the squares come,
     /// from the ground (`climb`).
@@ -292,6 +306,7 @@ impl World {
             see_through: false,
             level_occupant: Default::default(),
             layers_gen: 0,
+            floor_log: Vec::new(),
             lost_height: None,
             await_height: 0,
             background: 0,
@@ -373,6 +388,36 @@ impl World {
         for id in ids {
             self.restand(id);
         }
+    }
+
+    /// `FloorTiles`: squares of the floors changed while we're here (the Duat's map built as the
+    /// run gets there). The map's own go in its tile log, as `Update`'s do; the floors' above
+    /// it too (the caches of what's drawn work out each logged square again, on every floor).
+    pub fn patch_floors(&mut self, tiles: &[LayerTile]) {
+        for t in tiles {
+            let Some(i) = self.index(t.x as i32, t.y as i32) else { continue };
+            let level = t.level as usize;
+            let was = self.level_tile(t.level, t.x as i32, t.y as i32).unwrap_or(NO_TILE);
+            if level == 0 {
+                self.set_tile(t.x as i32, t.y as i32, t.tile_type);
+            } else {
+                let n = self.tiles.len();
+                let Some(levels) = self.levels.as_mut() else { continue };
+                while levels.upper.len() < level {
+                    levels.upper.push(vec![NO_TILE; n]);
+                }
+                levels.upper[level - 1][i] = t.tile_type;
+                self.tile_log.push(i as u32);
+            }
+            if was != t.tile_type {
+                self.floor_log.push(FloorChange { level: t.level, index: i as u32, was, now: t.tile_type });
+            }
+        }
+    }
+
+    /// The squares of the floors changed since we came (`patch_floors`), oldest first.
+    pub fn floor_log(&self) -> &[FloorChange] {
+        &self.floor_log
     }
 
     /// Changes each time the floors above the map come (`set_layers`).

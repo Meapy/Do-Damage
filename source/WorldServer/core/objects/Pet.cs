@@ -31,7 +31,18 @@ namespace WorldServer.core.objects
         public bool OwnHealing { get; set; }
 
         /// <summary>A pet's hit: amount times its level's DamageScale and PetLevels.Effectiveness.</summary>
-        public static int Hit(Entity host, int amount) => (int)(amount * ((host as Pet)?.DamageScale ?? 1) * PetLevels.Effectiveness);
+        public static int Hit(Entity host, int amount) => (int)(amount * ((host as Pet)?.DamageScale ?? 1) * PetLevels.Effectiveness * (host?.World?.PetRate ?? 1));
+
+        /// <summary>An amount a pet gives (healing, a stat raised), as much as the world lets pets
+        /// do (World.PetRate): at least 1 of anything it gives at all.</summary>
+        public static int Rated(Entity host, int amount)
+        {
+            var rate = host?.World?.PetRate ?? 1;
+            return rate >= 1 || amount <= 0 ? amount : System.Math.Max(1, (int)System.Math.Round(amount * rate));
+        }
+
+        /// <summary>How long a pet's help lasts here (World.PetRate).</summary>
+        public static int RatedMs(Entity host, int ms) => (int)(ms * System.Math.Min(1f, host?.World?.PetRate ?? 1));
 
         public void Damage(int dmg, Entity src) { }
 

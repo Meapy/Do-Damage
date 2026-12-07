@@ -17,7 +17,9 @@ namespace WorldServer.logic.behaviors
     // times damageScale (Shoot applies Enemy.DamageScale). It also clears the random rare, epic and
     // legendary rolls that quest monsters get, which would multiply the tuned health.
     // With world set, it only applies in that world and wins over an untargeted BossStats; with arena
-    // set, the same in any arena (ArenaTransition). List it before the untargeted one.
+    // set, the same in any arena (ArenaTransition). List it before the untargeted one. `solo` is the
+    // share of `health` a single player faces (the Duat's: less than all of it, so one or two
+    // players aren't there all night, each player after adding perPlayer of the whole).
     internal class BossStats : Behavior
     {
         private readonly int _health;
@@ -27,11 +29,13 @@ namespace WorldServer.logic.behaviors
         private readonly double _range;
         private readonly string _world;
         private readonly bool _arena;
+        private readonly double _solo;
 
         public BossStats(int health, int defense, double damageScale = 1.0, double perPlayer = 0.3, double range = 30, string world = null,
-            bool arena = false)
+            bool arena = false, double solo = 1.0)
         {
             _health = health;
+            _solo = solo;
             _defense = defense;
             _damageScale = damageScale;
             _perPlayer = perPlayer;
@@ -63,12 +67,17 @@ namespace WorldServer.logic.behaviors
 
             enemy.IsLegendary = enemy.IsEpic = enemy.IsRare = false;
             enemy.GlowEnemy = 0;
-            enemy.MaxHealth = _health;
-            enemy.Health = _health;
+            enemy.MaxHealth = Solo(_health, _solo);
+            enemy.Health = enemy.MaxHealth;
             enemy.Defense = _defense;
             enemy.DamageScale = (float)_damageScale;
             state = new ScaleState();
         }
+
+        // the health one player faces, and what `players` add on top of it
+        public static int Solo(int health, double solo) => System.Math.Max(1, (int)(health * solo));
+
+        public static int Added(int health, double perPlayer, int players) => (int)(health * perPlayer * System.Math.Max(0, players - 1));
 
         protected override void TickCore(Entity host, TickTime time, ref object state)
         {
@@ -86,9 +95,9 @@ namespace WorldServer.logic.behaviors
             foreach (var player in host.GetNearestEntities(_range, null, true).OfType<Player>())
                 s.Counted.Add(player.Id);
 
-            // the first player is the base health; each one after adds perPlayer of it (half as much
-            // in the hardest dungeons, GroupScaling)
-            var added = (int)(_health * _perPlayer * GroupScaling.Share(host) * System.Math.Max(0, s.Counted.Count - 1));
+            // the first player is the base health (or its solo share); each one after adds perPlayer
+            // of it (half as much in the hardest dungeons, GroupScaling)
+            var added = Added(_health, _perPlayer * GroupScaling.Share(host), s.Counted.Count);
             if (added == s.Added)
                 return;
             if (added > s.Added)

@@ -44,6 +44,10 @@ RS_ONLY_SETS = [
     # the Ice Tomb's floors, walls, scenery and shots (tools/build_ice_tomb.py)
     ("iceTomb8x8", "kabam/rotmg/assets/custom/images/IceTomb8x8.png", 8, 8),
     ("iceTomb16x16", "kabam/rotmg/assets/custom/images/IceTomb16x16.png", 16, 16),
+    # the Duat's floors and temple, its shots, the trials' things and the sealed Rift (tools/build_duat.py)
+    ("duat8x8", "kabam/rotmg/assets/custom/images/Duat8x8.png", 8, 8),
+    ("duat16x16", "kabam/rotmg/assets/custom/images/Duat16x16.png", 16, 16),
+    ("duat32x32", "kabam/rotmg/assets/custom/images/Duat32x32.png", 32, 32),
     # the Divine Forge and the Enchanter, and the imprints' wisps and bolt (tools/draw_forge_sprite.py)
     ("customAssets32x32", "kabam/rotmg/assets/custom/images/CustomAssets32x32.png", 32, 32),
     ("imprintFx8x8", "kabam/rotmg/assets/custom/images/ImprintFx8x8.png", 8, 8),
@@ -218,6 +222,9 @@ RS_ONLY_CHARS = [
     # the Ice Tomb's monsters, keepers and the Frozen Court (tools/build_ice_tomb.py)
     ("iceTombChars16x16", "kabam/rotmg/assets/custom/images/IceTombChars16x16.png", 16, 16, 112, 16, "right"),
     ("iceTombChars32x32", "kabam/rotmg/assets/custom/images/IceTombChars32x32.png", 32, 32, 224, 32, "right"),
+    # Kheperu, his copies, the keepers and the minions of the Duat (tools/build_duat.py)
+    ("duatChars16x16", "kabam/rotmg/assets/custom/images/DuatChars16x16.png", 16, 16, 112, 16, "right"),
+    ("duatChars32x32", "kabam/rotmg/assets/custom/images/DuatChars32x32.png", 32, 32, 224, 32, "right"),
 ]
 # (name, file): 3D models only the Rust client draws: the Nexus garden's houses, teahouse,
 # storehouse, pagoda, smithy, torii, railings and fences (tools/build_nexus_garden.py)
@@ -241,7 +248,8 @@ RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusChristmasGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/BlackBetweenGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/CrucibleGrounds.xml",
-                      "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml"]
+                      "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml",
+                      "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml"]
 RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
                       "kabam/rotmg/assets/custom/xmls/ElysiumObjects.xml",
@@ -262,7 +270,9 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/BardSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/SharklordSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/VaelithSkins.xml",
-                      "kabam/rotmg/assets/custom/xmls/SummonerSkins.xml"]
+                      "kabam/rotmg/assets/custom/xmls/SummonerSkins.xml",
+                      "kabam/rotmg/assets/custom/xmls/DuatObjects.xml",
+                      "kabam/rotmg/assets/custom/xmls/PassSkins.xml"]
 ADD_EMOTE = re.compile(r'addEmote\("((?:[^"\\]|\\.)*)",\s*AssetLibrary\.getImageFromSet\("(\w+)",\s*(\d+)\)(?:,\s*([\d.]+))?')
 
 EMBED_VAR = re.compile(

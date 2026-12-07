@@ -220,6 +220,11 @@ pub fn stacked_shield(percents: impl IntoIterator<Item = i32>) -> i32 {
     p.iter().take(30).enumerate().map(|(i, &v)| v >> i).sum::<i32>().min(90)
 }
 
+/// How fast a shot turns (`TurnRate`), radians a millisecond.
+fn turn_per_ms(desc: &ProjectileDesc) -> f64 {
+    desc.turn_rate.to_radians() / 1000.0
+}
+
 impl Projectile {
     #[allow(clippy::too_many_arguments)]
     pub fn new(owner_id: i32, bullet_id: i32, container_type: u16, bullet_type: i32, angle: f64, start_time: i32, x: f64, y: f64, speed_mul: f64, damage: i32, damages_players: bool) -> Self {
@@ -247,12 +252,12 @@ impl Projectile {
         }
     }
 
-    /// The way it's moving `elapsed` ms after it was fired: its angle, unless its path bends
-    /// (`Wavy`, `Parametric`, `Boomerang` or an `Amplitude`), then the direction between where it
-    /// is a moment before and where it is.
+    /// The way it's moving `elapsed` ms after it was fired: its angle, turned by its `TurnRate`,
+    /// unless its path bends otherwise (`Wavy`, `Parametric`, `Boomerang` or an `Amplitude`), then
+    /// the direction between where it is a moment before and where it is.
     pub fn heading_at(&self, desc: &ProjectileDesc, elapsed: i32) -> f64 {
         if !(desc.wavy || desc.parametric || desc.boomerang || desc.amplitude != 0.0) {
-            return self.angle;
+            return if desc.turn_rate != 0.0 { bound_to_pi(self.angle + turn_per_ms(desc) * elapsed as f64) } else { self.angle };
         }
         let (a, b) = if elapsed >= 8 { (elapsed - 8, elapsed) } else { (elapsed, elapsed + 8) };
         let ((x0, y0), (x1, y1)) = (self.position_at(desc, a), self.position_at(desc, b));
@@ -280,6 +285,13 @@ impl Projectile {
             let (sin, cos) = self.angle.sin_cos();
             x += (px * cos - py * sin) * desc.magnitude;
             y += (px * sin + py * cos) * desc.magnitude;
+        } else if desc.turn_rate != 0.0 {
+            // round a circle of radius speed / turn, from its angle on
+            let w = turn_per_ms(desc);
+            let r = desc.speed as f64 / 10000.0 * self.speed_mul / w;
+            let (a0, a1) = (self.angle, self.angle + w * elapsed);
+            x += r * (a1.sin() - a0.sin());
+            y += r * (a0.cos() - a1.cos());
         } else {
             if desc.boomerang {
                 let halfway = lifetime * ((desc.speed as f64 * self.speed_mul) / 10000.0) / 2.0;
@@ -551,6 +563,9 @@ impl World {
         p.heading = p.heading_at(desc, elapsed);
         p.x = x;
         p.y = y;
+        if desc.harmless {
+            return true;
+        }
         // Blocked by what stands on the square.
         if let Some(obstacle) = obstacle {
             if let Some(od) = data.objects.get(&obstacle.object_type) {
@@ -730,7 +745,9 @@ mod tests {
             amplitude: 0.0,
             frequency: 1.0,
             magnitude: 3.0,
+            turn_rate: 0.0,
             trail: None,
+            harmless: false,
         }
     }
 
@@ -799,6 +816,27 @@ mod tests {
         // At a quarter of the lifetime the sine peaks: one tile to the side.
         let p = proj(2, 0.0).position_at(&d, 250);
         assert!(close(p, (12.5, 11.0)), "{p:?}");
+    }
+
+    #[test]
+    fn a_turning_shot_goes_round_a_circle() {
+        // 0.01 tiles/ms turning 90 degrees a second: a quarter turn in 1000 ms, a circle of
+        // radius 10 / (π/2) round (10, 10 + r); the whole turn in 4 s brings it back
+        let d = ProjectileDesc { turn_rate: 90.0, lifetime: 4000, ..desc() };
+        let r = 10.0 / (PI / 2.0);
+        assert!(close(proj(1, 0.0).position_at(&d, 0), (10.0, 10.0)));
+        let p = proj(1, 0.0).position_at(&d, 1000);
+        assert!((p.0 - (10.0 + r)).abs() < 1e-9 && (p.1 - (10.0 + r)).abs() < 1e-9, "{p:?}");
+        let p = proj(1, 0.0).position_at(&d, 2000);
+        assert!((p.0 - 10.0).abs() < 1e-9 && (p.1 - (10.0 + 2.0 * r)).abs() < 1e-9, "{p:?}");
+        let p = proj(1, 0.0).position_at(&d, 4000);
+        assert!((p.0 - 10.0).abs() < 1e-9 && (p.1 - 10.0).abs() < 1e-9, "{p:?}");
+        // turning the other way, the mirror image; and it points the way it's going
+        let m = ProjectileDesc { turn_rate: -90.0, ..d.clone() };
+        let p = proj(1, 0.0).position_at(&m, 1000);
+        assert!((p.0 - (10.0 + r)).abs() < 1e-9 && (p.1 - (10.0 - r)).abs() < 1e-9, "{p:?}");
+        assert!((proj(1, 0.0).heading_at(&d, 1000) - PI / 2.0).abs() < 1e-9);
+        assert!((proj(1, 0.0).heading_at(&m, 1000) + PI / 2.0).abs() < 1e-9);
     }
 
     #[test]

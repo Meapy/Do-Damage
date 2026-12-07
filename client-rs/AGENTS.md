@@ -131,7 +131,8 @@ disconnected. The second form above goes through the gateway, as a browser does.
 logs the server's ping and the gaps between NewTicks. Its flags:
 
 - `--say "/godlands;;/god"`: lines (split by `;;`) 3 s apart after each join. God mode is lost
-  with each world change, so `--say` it after joining (`"/gear;;/arena;;/god"`). God mode
+  with each world change, so `--say` it after joining (`"/gear;;/arena;;/god"`); `/god` is a
+  toggle (a second one turns it off), and nothing else takes it away meanwhile. God mode
   (Invincible) lets shots pass through you, so the client sends no PlayerHit: leave it off to
   test what happens when you're hit. From Git Bash, prefix `MSYS_NO_PATHCONV=1`, or `/godlands`
   is said as a Windows path.
@@ -342,8 +343,10 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
   (`vault.rs`, which stops asking after 5 s without an answer); `QuestDamageFull` (91/92) beside
   `QuestDamage` (89/90) for boss damage (`Game::boss_history`, the last 3 bosses);
   `GuideSubscribe` (176) with `DungeonGuide` (177) for the Gilded pass's trail to a dungeon's boss
-  (`guide.rs`; Options, Gameplay turns it off), and `CommunityBoost` (175) to rally a goal
-  (`community.rs`).
+  (`guide.rs`; Options, Gameplay turns it off), `CommunityBoost` (175) to rally a goal
+  (`community.rs`), and `ReplayKeys` (182): offered once in each world, and once the world
+  answers `ReplayKeysWanted` (it keeps death replays) each change of the keys held goes
+  (`Game::hold_keys`), for the replay's keys (`replay.rs`, `Record::Keys`).
 - **Async loading:** everything touching files or the GPU at startup is `async` (the browser can't
   block); desktop runs it under `pollster::block_on`.
 

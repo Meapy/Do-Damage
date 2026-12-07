@@ -13,6 +13,10 @@
 //! The server hears of the player late, so as recorded they'd trail the shots: `sync` moves them
 //! along their recorded places a little early and shows each hit as its shot meets them.
 //!
+//! The keys the player held (as their client told the server, `Record::Keys`) show bottom left
+//! of the picture: the four ways they walked, the mouse while they shot, the ability and the
+//! Nexus key, lit while held, under the viewer's own key names. Older recordings have none.
+//!
 //! A death saved (an amulet that resurrects, a ring's Guardian Angel: Legends' Deaths Saved, the
 //! Scrying Glass's Replays) ends in gold rather than red: what saved them, and the blow they
 //! lived through.
@@ -33,7 +37,7 @@ use crate::view::{self, Camera, Floater, Scene, Show};
 use bsk_data::GameData;
 use crate::screens::SAVED_GOLD;
 use crate::textedit::LineEdit;
-use bsk_net::replay::{flag, from, Comment, Hurt, Record, Replay, ReplayId};
+use bsk_net::replay::{flag, from, keys, Comment, Hurt, Record, Replay, ReplayId};
 use bsk_proto::{ServerMessage, StatValue};
 use bsk_world::{Impact, MoveInput, Projectile, World};
 use winit::keyboard::KeyCode;
@@ -70,6 +74,8 @@ enum Event {
     Death,
     /// A death saved: the light that carried them off.
     Saved,
+    /// The keys they held from then on (`keys` bits).
+    Keys(u8),
 }
 
 /// What shows beside the picture.
@@ -158,6 +164,11 @@ pub struct Viewer {
     post_error: Option<String>,
     /// Comments scrolled up from the newest.
     comments_scroll: usize,
+    /// The keys they hold now, whether the recording has them at all, and the viewer's own names
+    /// for them (up, left, down, right, the ability, the Nexus: `set_key_names`).
+    held: u8,
+    has_keys: bool,
+    key_names: [String; 6],
 }
 
 impl Viewer {
@@ -173,6 +184,7 @@ impl Viewer {
         let mut events = Vec::with_capacity(file.records.len());
         let mut hurts = Vec::new();
         let mut end = file.duration;
+        let mut has_keys = false;
         for (at, r) in &file.records {
             match r {
                 Record::Message(id, b) => {
@@ -191,6 +203,10 @@ impl Viewer {
                 Record::Saved { .. } => {
                     end = *at;
                     events.push((*at, Event::Saved));
+                }
+                Record::Keys(k) => {
+                    has_keys = true;
+                    events.push((*at, Event::Keys(*k)));
                 }
             }
         }
@@ -235,6 +251,21 @@ impl Viewer {
             posting: false,
             post_error: None,
             comments_scroll: 0,
+            held: 0,
+            has_keys,
+            key_names: Default::default(),
+        }
+    }
+
+    /// The viewer's own names for the keys shown held (their Options' keys).
+    pub fn set_key_names(&mut self, settings: &crate::options::Settings) {
+        use crate::options::{key_label, Bind};
+        let binds = [Bind::MoveUp, Bind::MoveLeft, Bind::MoveDown, Bind::MoveRight, Bind::Ability, Bind::Nexus];
+        for (name, b) in self.key_names.iter_mut().zip(binds) {
+            let label = key_label(settings.key(b));
+            if *name != label {
+                *name = label;
+            }
         }
     }
 
@@ -306,6 +337,12 @@ impl Viewer {
         for (h, (at, _)) in self.hurts.iter_mut().zip(&s.hurts) {
             h.0 = *at;
         }
+        // the keys come with the player's moves: as early as the player is shown
+        for (at, e) in &mut self.events {
+            if let Event::Keys(_) = e {
+                *at = (*at - s.lead).max(0);
+            }
+        }
         self.events.sort_by_key(|e| e.0);
         self.sync = Some(s);
     }
@@ -330,6 +367,7 @@ impl Viewer {
         self.stepped = 0;
         self.next = 0;
         self.held_hp = None;
+        self.held = 0;
     }
 
     /// Moves the world to `to` ms in, everything that happened on the way happening in turn;
@@ -395,6 +433,7 @@ impl Viewer {
                         }
                     }
                 }
+                Event::Keys(k) => self.held = *k,
                 Event::Saved => {
                     // rings of holy light where the blow would have killed them
                     if let Some(o) = world.objects.get(&self.file.target_id) {
@@ -647,6 +686,7 @@ impl Viewer {
             };
             view::draw(&scene, ui.renderer, ui.redrawer, &mut self.ground, ui.fonts, ui.text);
         }
+        self.draw_keys(ui, r, s);
         // their health, top left
         let target = self.world.as_ref().and_then(|w| w.objects.get(&self.file.target_id));
         let (hp, max) = target.map_or((0, 0), |o| (o.stat_int(stat::HP).unwrap_or(0), o.stat_int(stat::MAX_HP).unwrap_or(0)));
@@ -701,6 +741,52 @@ impl Viewer {
             ui.rect(r[0] + (r[2] - lw) / 2.0 - 14.0 * s, r[1] + r[3] * 0.2 - 8.0 * s, lw + 28.0 * s, size * 1.3 + 16.0 * s, 0x000000, 0.6);
             ui.label_fit(&line, r[0] + (r[2] - lw) / 2.0, r[1] + r[3] * 0.2, lw, size, true, color::DANGER);
         }
+    }
+
+    /// The keys they hold, bottom left of the picture: the four ways (as the viewer's keys), the
+    /// mouse's left button while they shoot, the ability and the Nexus key, each lit and pressed
+    /// down while held.
+    fn draw_keys(&self, ui: &mut Ui, r: [f32; 4], s: f32) {
+        if !self.has_keys {
+            return;
+        }
+        let k = (26.0 * s).round();
+        let gap = (4.0 * s).round();
+        let wide = (k * 2.6).round();
+        let mouse_w = (k * 1.15).round();
+        let apart = 3.0 * gap;
+        let w = 3.0 * k + 2.0 * gap + apart + mouse_w + apart + wide + gap + k;
+        let h = 2.0 * k + gap;
+        let x0 = r[0] + 14.0 * s;
+        let y0 = r[1] + r[3] - 14.0 * s - h;
+        if w + 28.0 * s > r[2] || h + 28.0 * s > r[3] {
+            return;
+        }
+        let pad = 7.0 * s;
+        theme::fill(ui.renderer, [x0 - pad, y0 - pad, w + 2.0 * pad, h + 2.0 * pad], 8.0 * s, 0x000000, 0.6);
+        let on = |bit: u8| self.held & bit != 0;
+        let low = y0 + k + gap;
+        let n = &self.key_names;
+        key_cap(ui, [x0 + k + gap, y0, k, k], &n[0], on(keys::UP), s);
+        key_cap(ui, [x0, low, k, k], &n[1], on(keys::LEFT), s);
+        key_cap(ui, [x0 + k + gap, low, k, k], &n[2], on(keys::DOWN), s);
+        key_cap(ui, [x0 + 2.0 * (k + gap), low, k, k], &n[3], on(keys::RIGHT), s);
+        // the mouse, its left button lit while they shoot
+        let mx = x0 + 3.0 * k + 2.0 * gap + apart;
+        let body = [mx, y0, mouse_w, h];
+        theme::fill(ui.renderer, body, mouse_w * 0.45, color::CHIP, 0.95);
+        let line = (1.5 * s).max(1.0);
+        let button = [mx, y0, mouse_w / 2.0 - line / 2.0, h * 0.42];
+        if on(keys::SHOOT) {
+            theme::fill(ui.renderer, button, mouse_w * 0.45, color::ACCENT, 1.0);
+            ui.rect(mx, y0 + button[3] * 0.5, button[2], button[3] * 0.5, color::ACCENT, 1.0);
+        }
+        ui.rect(mx + mouse_w / 2.0 - line / 2.0, y0, line, h * 0.42, 0x000000, 0.6);
+        ui.rect(mx, y0 + h * 0.42, mouse_w, line, 0x000000, 0.6);
+        // the ability, then the Nexus key, on the lower row
+        let ax = mx + mouse_w + apart;
+        key_cap(ui, [ax, low, wide, k], &n[4], on(keys::ABILITY), s);
+        key_cap(ui, [ax + wide + gap, low, k, k], &n[5], on(keys::NEXUS), s);
     }
 
     /// Where a hit came from, in words.
@@ -1034,6 +1120,20 @@ fn save(file: &Replay) -> Result<String, String> {
     Ok(name)
 }
 
+/// A key of the keys shown held: lit and pressed down while `on`.
+fn key_cap(ui: &mut Ui, b: [f32; 4], name: &str, on: bool, s: f32) {
+    let depth = (3.0 * s).round();
+    let radius = 4.0 * s;
+    let face = if on { color::ACCENT } else { color::CHIP };
+    // its side under it, and its face up (or pressed down onto the side)
+    theme::fill(ui.renderer, [b[0], b[1] + depth, b[2], b[3] - depth], radius, theme::shade(face, -0.45), 1.0);
+    let top = if on { [b[0], b[1] + depth, b[2], b[3] - depth] } else { [b[0], b[1], b[2], b[3] - depth] };
+    theme::fill(ui.renderer, top, radius, face, if on { 1.0 } else { 0.95 });
+    let size = (11.0 * s).round();
+    let w = ui.measure(name, size, true).min(b[2] - 6.0 * s);
+    ui.label_fit(name, top[0] + (top[2] - w) / 2.0, top[1] + (top[3] - size * 1.22) / 2.0, w, size, true, if on { color::ACCENT_TEXT } else { color::TEXT_DIM });
+}
+
 fn inside(r: [f32; 4], (x, y): (f64, f64)) -> bool {
     let (x, y) = (x as f32, y as f32);
     x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3]
@@ -1046,6 +1146,7 @@ fn apply(world: &mut World, particles: &mut crate::particles::Particles, floater
         ServerMessage::Update(u) => world.apply_update(u, data, now),
         ServerMessage::NewTick(t) => world.apply_new_tick(t, now),
         ServerMessage::Layers(l) => world.set_layers(l.height as f64, &l.tiles),
+        ServerMessage::FloorTiles(f) => world.patch_floors(&f.tiles),
         ServerMessage::Goto(g) => world.apply_goto(g.object_id, g.pos.x as f64, g.pos.y as f64, now, data),
         ServerMessage::EnemyShoot(e) => {
             let Some(owner) = world.objects.get(&e.owner_id).filter(|o| !o.dead) else { return };

@@ -26,6 +26,24 @@ const VISIBLE_BEFORE_INVISIBLE: i32 = 500;
 const MIN_VIEW_RADIUS: i32 = 15;
 const MAX_VIEW_RADIUS: i32 = 40;
 
+/// How often at most we tell the keys we hold (`Game::hold_keys`), and how long a tap of the
+/// ability or the Nexus key stays lit.
+const HELD_KEYS_GAP_MS: i32 = 40;
+const HELD_KEY_TAP_MS: i32 = 250;
+
+/// The keys we hold, as told for our death replay (`ReplayKeys`).
+#[derive(Default)]
+struct HeldKeys {
+    /// Our world keeps death replays: it answered our offer (`ReplayKeysWanted`).
+    wanted: bool,
+    /// What we last told, and when.
+    sent: u8,
+    sent_at: i32,
+    /// Until when a tap of the ability or the Nexus key stays lit.
+    ability_until: i32,
+    nexus_until: i32,
+}
+
 pub struct Game {
     socket: GameSocket,
     session: Session,
@@ -56,8 +74,14 @@ pub struct Game {
     /// the server last showed, and whether our world has said it knows it.
     pub guide_on: bool,
     pub guide: crate::guide::Guide,
+    /// The keys we hold, as told for our death replay (`hold_keys`).
+    held_keys: HeldKeys,
     /// When a white bag last landed near us (its flash round the view, `whitebag`).
     pub white_bag_at: Option<i32>,
+    /// When the Duat's opening crawl began, while it plays (`crawl`).
+    pub crawl: Option<i32>,
+    /// Whether the server lets us skip it (we've seen it in this Duat, or the fight has begun).
+    pub crawl_skip: bool,
     /// How many worlds we've entered (each `MapInfo`): a new one clears the windows' searches.
     pub maps_entered: u32,
     /// How many times we've changed worlds.
@@ -442,7 +466,10 @@ impl Game {
             linger: true,
             guide_on: true,
             guide: crate::guide::Guide::default(),
+            held_keys: HeldKeys::default(),
             white_bag_at: None,
+            crawl: None,
+            crawl_skip: false,
             maps_entered: 0,
             reconnects: 0,
             camera_angle: DEFAULT_CAMERA_ANGLE,
@@ -751,6 +778,7 @@ impl Game {
                 self.quest = None;
                 self.guide.clear();
                 self.white_bag_at = None;
+                self.crawl = None;
                 self.map_key = (self.hello.game_id, info.name.clone(), info.width as i32, info.height as i32);
                 let mut world = World::new(info.width as i32, info.height as i32, &info.display_name, info.seed);
                 world.background = info.background;
@@ -813,6 +841,9 @@ impl Game {
                 self.socket.send(&bsk_proto::PingMark { kind: crate::pings::HELLO, x: 0.0, y: 0.0, z: 0.0, target_id: 0 }.into());
                 // we can stay at our grave as a ghost when we die
                 self.socket.send(&bsk_proto::Grave { action: 255 }.into());
+                // we can say which keys we hold, for a death replay (a world that keeps them answers)
+                self.held_keys = HeldKeys::default();
+                self.socket.send(&bsk_proto::ReplayKeys { keys: bsk_net::replay::keys::OFFER }.into());
                 // and show a Gilded pass's way to a dungeon's boss
                 if self.guide_on {
                     self.socket.send(&bsk_proto::GuideSubscribe { on: true }.into());
@@ -1161,6 +1192,7 @@ impl Game {
                 log::info!("floors: {} squares above the map, {} tiles apart", l.tiles.len(), l.height);
                 world.set_layers(l.height as f64, &l.tiles)
             }
+            ServerMessage::FloorTiles(f) => world.patch_floors(&f.tiles),
             ServerMessage::EnemyShoot(e) => {
                 let Some(owner) = world.objects.get(&e.owner_id).filter(|o| !o.dead) else { return };
                 let container = owner.object_type;
@@ -1245,6 +1277,7 @@ impl Game {
                 _ => self.arena_banner = Some((r.clone(), now)),
             },
             ServerMessage::PingShow(p) => self.pings.show(p, now),
+            ServerMessage::ReplayKeysWanted(_) => self.held_keys.wanted = true,
             ServerMessage::SpectateInfo(_) | ServerMessage::SpectateFeed(_) | ServerMessage::SpectateStatus(_) | ServerMessage::SpectateChat(_) => {
                 self.glass_events.push(msg.clone())
             }
@@ -1282,6 +1315,11 @@ impl Game {
             }
             ServerMessage::Aoe(a) => self.particles.aoe(a.pos.x as f64, a.pos.y as f64, a.radius as f64, a.color),
             ServerMessage::ShowEffect(e) => {
+                // the Duat's opening crawl, on us
+                if e.effect_type == crate::crawl::EFFECT && Some(e.target_object_id) == world.me && self.crawl.is_none() {
+                    self.crawl = Some(now);
+                    self.crawl_skip = e.pos2.x >= 0.5;
+                }
                 // an Ascendant's forcefield (Forcefield.cs), or a Realmforged power's (look 85, its
                 // percent in `object_type` / 32): kept for our hits' numbers, however faint other
                 // players' effects are drawn
@@ -2332,8 +2370,41 @@ impl Game {
             return;
         }
         if self.session.map.as_ref().is_some_and(|m| m.name != "Nexus") {
+            // the Nexus key, told before we go (a death on the way shows it)
+            let now = self.now;
+            self.held_keys.nexus_until = now + HELD_KEY_TAP_MS * 2;
+            let held = self.held_keys.sent | bsk_net::replay::keys::NEXUS;
+            self.tell_keys(held, now, true);
             self.socket.send(&Escape {}.into());
         }
+    }
+
+    /// What we hold now (`bsk_net::replay::keys` bits), each frame: told to a world that keeps
+    /// death replays at each change, at most every `HELD_KEYS_GAP_MS`. A press of the ability
+    /// or the Nexus key stays lit `HELD_KEY_TAP_MS` or so, so a tap is seen.
+    pub fn hold_keys(&mut self, held: u8, now: i32) {
+        use bsk_net::replay::keys;
+        let k = &mut self.held_keys;
+        let mut held = held & !keys::NEXUS;
+        if held & keys::ABILITY != 0 {
+            k.ability_until = now + HELD_KEY_TAP_MS;
+        } else if now < k.ability_until {
+            held |= keys::ABILITY;
+        }
+        if now < k.nexus_until {
+            held |= keys::NEXUS;
+        }
+        self.tell_keys(held, now, false);
+    }
+
+    fn tell_keys(&mut self, held: u8, now: i32, at_once: bool) {
+        let k = &self.held_keys;
+        if !k.wanted || self.dying.is_some() || self.grave.is_some() || held == k.sent || (!at_once && now - k.sent_at < HELD_KEYS_GAP_MS) {
+            return;
+        }
+        self.held_keys.sent = held;
+        self.held_keys.sent_at = now;
+        self.send(bsk_proto::ReplayKeys { keys: held }.into());
     }
 
     pub fn close(&mut self) {

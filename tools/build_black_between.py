@@ -630,6 +630,20 @@ def objects(types, s8, s16, s32, c8, c32):
     sub(e, "ShadowSize", 0)
     out.append(e)
 
+    # the same way in, for admins to put down anywhere (`/spawn the black between portal`)
+    e = ET.Element("Object", {"type": types.get("The Black Between Portal", OBJECT_TYPES), "id": "The Black Between Portal"})
+    sub(e, "DisplayId", "The Black Between")
+    sub(e, "Class", "Portal")
+    sub(e, "IntergamePortal")
+    sub(e, "DungeonName", "The Black Between")
+    texture(e, SHEET16[0], rift_cells[0])
+    anim = sub(e, "Animation", prob="1.0")
+    for idx in rift_cells:
+        texture(sub(anim, "Frame", time="0.12"), SHEET16[0], idx)
+    sub(e, "Size", 220)
+    sub(e, "ShadowSize", 0)
+    out.append(e)
+
     # the Cosmic Anvil, which he leaves where he fades: corrupts Enthroned gear (CorruptHandler.cs)
     e = ET.Element("Object", {"type": types.get("Cosmic Anvil", OBJECT_TYPES), "id": "Cosmic Anvil"})
     sub(e, "Class", "CosmicAnvil")
@@ -652,7 +666,8 @@ def objects(types, s8, s16, s32, c8, c32):
     sub(e, "SlotType", 10)
     # what it does is for players to find out
     sub(e, "Description", "A phial of the Between, never still. The Cosmic Anvil knows what to do with it.")
-    sub(e, "BagType", 6)
+    # a cyan bag, as the Incantation's: sure in the Duat and the Black Between, so no white bag
+    sub(e, "BagType", 4)
     out.append(e)
 
     # the family's gear, the Mysterious One's white bags (BehaviorDb.BlackBetween.cs): what each does

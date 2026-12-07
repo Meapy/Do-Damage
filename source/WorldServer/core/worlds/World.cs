@@ -63,6 +63,9 @@ namespace WorldServer.core.worlds
         public double FameRate { get; protected set; } = 1;
         // the share of the usual experience, so fame, from kills at level 20 (FameRates): 0.75 in the arenas
         public double KillFameRate { get; protected set; } = 1;
+        // how much pets do here, their hits, healing and help all times this (Pet.Rated): 0.1 in
+        // the Duat, Kheperu's Pet Impairment (DuatConductor)
+        public float PetRate { get; set; } = 1;
         private long Lifetime { get; set; }
 
         public bool isWeekend { get; set; } = false;
@@ -214,6 +217,9 @@ namespace WorldServer.core.worlds
         // player who dropped out mid-fight can be brought back
         public bool CanEnter(Client client)
         {
+            // a dungeon still being tested: only admins, however they were sent (SealedDungeons)
+            if (SealedDungeons.WhyAdminsOnly(IdName) != null && !client.Account.IsAdmin)
+                return false;
             var id = client.Account.AccountId;
             if ((!Begun || _comped.ContainsKey(id)) && _invited.TryGetValue(id, out var until))
             {
@@ -634,6 +640,37 @@ namespace WorldServer.core.worlds
                     StaticLogger.Instance.Error($"{IdName}: {_layerTiles.Count} squares on its floors, more than LAYERS carries");
             }
             return new LayersMessage { Height = LevelHeight, Tiles = _layerTiles };
+        }
+
+        /// <summary>Changes squares of the floors while players are here (the Duat's map built as
+        /// the run gets there, DuatMap): each floor's ground set (0xFF: none), everyone here told
+        /// at once (FLOOR_TILES), and LAYERS from now on as they are now.</summary>
+        public void SetFloorTiles(IEnumerable<(int Level, int X, int Y, ushort Tile)> tiles)
+        {
+            if (Levels == null)
+                return;
+            var changed = new List<(byte, short, short, ushort)>();
+            foreach (var (level, x, y, id) in tiles)
+            {
+                if (level < 0 || level >= Levels.Count || !Map.Contains(x, y))
+                    continue;
+                var tile = Levels[level][x, y];
+                if (tile.TileId == id)
+                    continue;
+                tile.TileId = id;
+                tile.UpdateCount++;
+                changed.Add(((byte)level, (short)x, (short)y, id));
+            }
+            if (changed.Count == 0)
+                return;
+            _layerTiles = null;
+            const int Most = 6000;
+            for (var i = 0; i < changed.Count; i += Most)
+            {
+                var message = new FloorTilesMessage { Tiles = changed.GetRange(i, Math.Min(Most, changed.Count - i)) };
+                foreach (var player in Players.Values)
+                    player.Client?.SendPacket(message);
+            }
         }
 
         /// <summary>The square (x, y) for something at height z: Map's, or on stacked floors the

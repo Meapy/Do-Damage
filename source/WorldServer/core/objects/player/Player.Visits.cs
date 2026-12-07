@@ -181,6 +181,9 @@ namespace WorldServer.core.objects
             var them = target.Player;
             var world = summon ? World : them.World;
             var refusal = VisitRules.Refusal(VisitPlace(world, summon ? them : this), them.Name, summon, realm: glass && !summon);
+            // a dungeon still being tested takes in admins only (SealedDungeons.WhyAdminsOnly)
+            if (refusal == null && !(summon ? target.Account : me).IsAdmin)
+                refusal = SealedDungeons.WhyAdminsOnly(world.IdName);
             if (refusal == null && target.Account.IgnoreList.Contains(me.AccountId))
                 refusal = "Player not found!";
             VisitBook.Request request = null;
@@ -209,6 +212,11 @@ namespace WorldServer.core.objects
             if (VisitPlace(world, this).Kind != VisitRules.Kind.Instance)
             {
                 SendError("You can only call for help from a dungeon or instance.");
+                return new List<VisitBook.Request>();
+            }
+            if (SealedDungeons.WhyAdminsOnly(world.IdName) is { } adminsOnly)
+            {
+                SendError(adminsOnly);
                 return new List<VisitBook.Request>();
             }
             if (world.Begun)

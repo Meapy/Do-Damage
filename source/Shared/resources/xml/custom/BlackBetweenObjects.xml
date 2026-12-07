@@ -754,6 +754,44 @@
 		<Size>220</Size>
 		<ShadowSize>0</ShadowSize>
 	</Object>
+	<Object type="0x8D50" id="The Black Between Portal">
+		<DisplayId>The Black Between</DisplayId>
+		<Class>Portal</Class>
+		<IntergamePortal />
+		<DungeonName>The Black Between</DungeonName>
+		<Texture>
+			<File>blackBetween16x16</File>
+			<Index>0x07</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.12">
+				<Texture>
+					<File>blackBetween16x16</File>
+					<Index>0x07</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>blackBetween16x16</File>
+					<Index>0x08</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>blackBetween16x16</File>
+					<Index>0x09</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>blackBetween16x16</File>
+					<Index>0x0a</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Size>220</Size>
+		<ShadowSize>0</ShadowSize>
+	</Object>
 	<Object type="0x8D41" id="Cosmic Anvil">
 		<Class>CosmicAnvil</Class>
 		<Texture>
@@ -788,7 +826,7 @@
 		</Texture>
 		<SlotType>10</SlotType>
 		<Description>A phial of the Between, never still. The Cosmic Anvil knows what to do with it.</Description>
-		<BagType>6</BagType>
+		<BagType>4</BagType>
 	</Object>
 	<Object type="0x8D42" id="Cyclone Arrow">
 		<Class>Projectile</Class>

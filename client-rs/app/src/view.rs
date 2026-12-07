@@ -1296,14 +1296,15 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     // islands (`<SkyUnder/>` models: their rocky undersides, the bridges' piers), back to front,
     // before any floor: everything else stands in front of them.
     let sky_under = |item: &Item| matches!(item, Item::Model { desc, .. } if desc.sky_under);
-    // The Black Between's void is the same: its starry sky, and rock hanging under the platform.
+    // The Black Between's void is the same: its starry sky, and rock hanging under the platform;
+    // and the Duat's (Part II), in its own colours.
     let islands = match world.background {
         crate::sunset::SKY_SUNSET => {
             ground.sky.draw(renderer, &cam, scene.time);
             Some(&crate::islands::SUNSET)
         }
         crate::voidsky::SKY_VOID => {
-            ground.void_sky.draw(renderer, &cam, scene.time);
+            ground.void_sky.draw(renderer, &cam, scene.time, &crate::voidsky::VOID);
             Some(&crate::islands::VOID)
         }
         crate::cruciblesky::SKY_CRUCIBLE => {
@@ -1318,12 +1319,17 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
             ground.aurora_sky.draw_winter(renderer, &cam, scene.time);
             Some(&crate::islands::WINTER)
         }
+        crate::voidsky::SKY_DUAT => {
+            ground.void_sky.draw(renderer, &cam, scene.time, &crate::voidsky::DUAT);
+            Some(&crate::islands::DUAT)
+        }
         _ => None,
     };
     if let Some(style) = islands {
-        // rock hangs below its floor, so it shows from further up the screen
-        let below = 14;
-        ground.undersides.draw(world, scene.data, scene.sprites, renderer, &cam, x0, x1, y0 - raise as i32 - below, y1 + raise as i32, style);
+        // rock hangs below its floor, so it shows from further up the screen (the Duat's keels
+        // further still)
+        let below = if style.temple.is_some() { 24 } else { 14 };
+        ground.undersides.draw(world, scene.data, scene.sprites, renderer, &cam, x0, x1, y0 - raise as i32 - below, y1 + raise as i32, style, scene.time);
     }
     for (_, item) in items.iter().filter(|(_, i)| sky_under(i)) {
         if let Item::Model { obj, desc, model } = item {
@@ -1873,10 +1879,11 @@ fn fade(scene: &Scene, obj: &GameObj, desc: &ObjectDesc) -> f32 {
 
 /// A player lingering at their grave as a ghost (grave.rs): the server's `GHOST` stat, or us
 /// once we've risen.
-/// A player wearing a Realm Pass aura or skin (`auras.rs`), as it's drawn round them; none for a
-/// ghost, one faded out, or while particles are off.
+/// A player wearing a Realm Pass aura or skin (`auras.rs`), as it's drawn round them, or a
+/// player's reflection wearing theirs (`<Reflection/>`: the Duat's, DuatReflection.cs); none for
+/// a ghost, one faded out, or while particles are off.
 fn wearer(scene: &Scene, obj: &GameObj, desc: &ObjectDesc, me: Option<i32>, k: f32) -> Option<crate::auras::Wearer> {
-    if !desc.player || scene.particles.disabled || is_ghost(scene, obj, desc) {
+    if !(desc.player || desc.xml.has("Reflection")) || scene.particles.disabled || is_ghost(scene, obj, desc) {
         return None;
     }
     let aura = obj.stat_int(bsk_proto::stat::AURA).unwrap_or(0).clamp(0, 255) as u8;

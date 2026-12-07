@@ -78,6 +78,10 @@ namespace WorldServer.core.objects
         public bool Muted { get; set; }
 
 
+        // an admin's /god: invincible whatever else gives or takes it (ConditionEffectManager.Held);
+        // for as long as they are in this world
+        public bool God;
+
         private StatTypeValue<int> _accountId;
         public int AccountId
         {
@@ -404,7 +408,11 @@ namespace WorldServer.core.objects
             return true;
         }
 
-        public void Damage(int dmg, Entity src)
+        public void Damage(int dmg, Entity src) => Damage(dmg, src, false);
+
+        /// <summary>A hit from `src` the server works out itself; `pierce`: through armour (its
+        /// defence doesn't count).</summary>
+        public void Damage(int dmg, Entity src, bool pierce)
         {
             if (IsInvulnerable)
             {
@@ -421,7 +429,7 @@ namespace WorldServer.core.objects
             }
             dmg = GameServer.DamageEvent.Apply(src, dmg);
             var raw = dmg;
-            dmg = (int)Stats.GetDefenseDamage(dmg, false);
+            dmg = (int)Stats.GetDefenseDamage(dmg, pierce);
             dmg = ShieldedDamage(dmg);
             dmg = FrontlineDamage(dmg);
             dmg = WingsGuard(dmg);
@@ -534,6 +542,14 @@ namespace WorldServer.core.objects
             if (world == null)
             {
                 SendError("Portal Not Implemented!");
+                return;
+            }
+
+            // a dungeon still being tested: only admins go in, whatever brings them (a portal,
+            // /visit, /summon, /back, a party)
+            if (SealedDungeons.WhyAdminsOnly(world.IdName) is { } adminsOnly && !Client.Account.IsAdmin)
+            {
+                SendError(adminsOnly);
                 return;
             }
 

@@ -1,6 +1,6 @@
 """Isolated test servers, next to the live ones and sharing nothing with them.
 
-    python tools/testclient/iso_stack.py start [--fresh-data] [--no-build] [--data-from DIR]
+    python tools/testclient/iso_stack.py start [--fresh-data] [--no-build] [--data-from DIR] [--main-data]
     python tools/testclient/iso_stack.py stop [--take-over]
     python tools/testclient/iso_stack.py status
 
@@ -12,6 +12,11 @@ with --port 8081 to use it.
   stack holds slot 0.
 - --data-from DIR copies the Redis data from DIR instead of source/Redis/data (a worktree has no
   live data; point it at the main checkout's source/Redis/data).
+- --main-data runs Redis on the main checkout's data for this slot (its build/iso<N>/redis), not
+  this checkout's: a worktree's stack then has the same accounts and characters as the main
+  checkout's, and what's done on either stays (Dev Test.bat uses it; in the main checkout it
+  changes nothing). Only one stack holds a slot's ports at a time, so the two never run on that
+  data at once. Not with --fresh-data, which would replace the main checkout's data.
 
 - start builds App and WorldServer from the current source into build/iso (the live servers'
   bin folders are locked while they run, and are left alone), sets their ports, and starts them.
@@ -169,7 +174,9 @@ def start(args):
         sys.exit("slot %d's ports are taken, most likely by a stack started from another checkout or worktree "
                  "(this one's stop only stops its own): stop it there (python tools/testclient/iso_stack.py "
                  "--slot %d stop) or use another --slot.%s" % (SLOT, SLOT, "".join("\n  " + t for t in taken)))
-    redis_dir = os.path.join(ISO, "redis")
+    redis_dir = os.path.join(main_checkout() if args.main_data else ROOT, os.path.relpath(ISO, ROOT), "redis")
+    if args.main_data and args.fresh_data and os.path.normcase(redis_dir) != os.path.normcase(os.path.join(ISO, "redis")):
+        sys.exit("--fresh-data with --main-data would replace the main checkout's test data: leave one out")
     app_dir = os.path.join(ISO, "app")
     world_dir = os.path.join(ISO, "ws")
     os.makedirs(redis_dir, exist_ok=True)
@@ -229,6 +236,14 @@ def start(args):
     json.dump(pids, open(PIDS, "w"))
     print("started", pids, "- Redis %d, account %d, world %d; world log %s"
           % (REDIS_PORT, APP_PORT, WORLD_PORT, os.path.relpath(os.path.join(world_dir, "ws.out"), ROOT)))
+
+
+def main_checkout():
+    """The main checkout's folder (this one's, outside a worktree): where git's common folder is."""
+    common = subprocess.run(["git", "rev-parse", "--git-common-dir"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    if not common:
+        sys.exit("--main-data: git couldn't name the main checkout")
+    return os.path.dirname(os.path.abspath(os.path.join(ROOT, common)))
 
 
 def make_tester_admin():
@@ -307,6 +322,8 @@ def main():
     s.add_argument("--fresh-data", action="store_true", help="copy the live database again")
     s.add_argument("--no-build", action="store_true", help="reuse the last build in build/iso")
     s.add_argument("--data-from", help="copy the Redis data from this folder")
+    s.add_argument("--main-data", action="store_true",
+                   help="use the main checkout's data for this slot (from a worktree: the same accounts and characters)")
     s.add_argument("--rolling", action="store_true", help="the world server behind the world proxy (rolling_restart.py)")
     s.add_argument("--paypal", metavar="URL",
                    help="the gold store's PayPal API: a stand-in such as tools/testclient/paypal_mock.py "
