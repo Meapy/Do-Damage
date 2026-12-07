@@ -290,7 +290,10 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
 - **Play another character:** take the others out of the living set and put them back after:
   `printf '\x01\x00\x00\x00' | redis-cli -p <port> -x srem alive.1` (`sadd` to put it back).
 - **Change class:** `hset char.1.<id> charType <type in decimal>`, then give it that class's gear
-  (`/gear` gives nothing at level 20, and the old weapon and ability are dropped). `items` is 28
+  (`/gear` gives nothing at level 20, and the old weapon and ability are dropped). It's also the
+  way to try another class's ability: an item written into a slot its class can't hold is moved
+  to the inventory when the character loads, and the client won't drag it back (even for an
+  admin, whom the server would let use it). `items` is 28
   little-endian ushorts (0xFFFF empty):
   `python -c "import sys,struct; sys.stdout.buffer.write(b''.join(struct.pack('<H', i & 0xffff) for i in [0x5810, 0x581b] + [-1] * 26))" | redis-cli -p <port> -x hset char.1.<id> items`.
 - **Wear a skin:** the server resets `skin` to 0 at sign-in unless the account owns it, so add it

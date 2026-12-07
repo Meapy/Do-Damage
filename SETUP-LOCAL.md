@@ -849,6 +849,27 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   command we sent is its answer (`ChatLine::reply`) and shows whatever is hidden. The channel
   tabs above the box still pick where a line goes. Client only.
 
+- **The vault's sea** (2026-12-07; `tools/build_vault.py` `SEA_MARGIN`, `pad`): the vault map has 24
+  squares of sea round the island (it had 2), so its shores show sea to a 1920-pixel-wide screen
+  at the furthest zoom, not the void. Only the map changed (`Vault Garden.jm`, 94x106);
+  `VaultWorld` finds its chests and spawn by region.
+
+- **The Black Between's gear, the owner's changes** (2026-12-07; `tools/build_black_between.py`
+  `ITEM_SPECS`, `Player.BetweenPowers.cs`, `Enemy.Bleed`, `BehaviorDb.BlackBetween.cs`
+  `FamilyGear`; the Rust client's `World::land_at`): the Trinity Trap's three stages do twice as
+  much (600, 600, 400 and a 900 bleed), +6 Dexterity. The Quiver of the Solar Cyclone: twice the
+  damage (arrow 680, burst 4,000, sunsparks 600), no `Cooldown`, `<PassesCover/>` on the arrow, and
+  `<ToCursor/>` on the item: the client cuts the arrow's flight to end at the cursor (`land_at`),
+  and `BetweenShot` takes where the ability was used (`_cycloneTarget`, set by `BetweenAbility`
+  just before the shot comes) and the first square that stops a shot (`StopsShot`, as
+  `TurretShots.Blocked`) to know where it comes down. The Prism's dusk bolts pierce armour, +8
+  Dexterity. The Cloak gives Invulnerable 1.5 s (an `<Activate>`; its cooldown is still 1.5 s). The
+  Vial: no ground marks before its splashes, the four round it 1.3 tiles out and the four more 2.2
+  out (were 3.5 and 6.5; each 3 across, so both rings cover the middle), and one throw's bleeds add
+  up (`Enemy.Bleed`'s `stack`: what the running bleed still owed is added when the new one has the
+  same stack; another throw's starts again). The six drop at 1 in 75 each (was 1 in 100). World
+  server and client (XML and the quiver's flight) deploy together; nothing in Redis.
+
 - **The Duat, the Black Between: Part II, for admins to test** (2026-12-07; `tools/build_duat.py`
   with `tools/duat/` (tiles, figures, music), `BehaviorDb.Duat.cs`, `logic/behaviors/Duat*.cs`,
   `core/objects/DuatReflection.cs`, `Player.Unmade.cs`, `commands/admin/Command.Duat.cs`,

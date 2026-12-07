@@ -1884,8 +1884,13 @@ impl Game {
         self.send(msg.into());
         if shoots {
             let last_move = self.session.last_move_time().unwrap_or(now);
+            let to_cursor = xml.has("ToCursor");
             let Some(world) = &mut self.world else { return };
-            for p in world.shoot_ability(now, item, angle, last_move, data) {
+            let mut shots = world.shoot_ability(now, item, angle, last_move, data);
+            if to_cursor {
+                world.land_at(&mut shots, x, y, data);
+            }
+            for p in shots {
                 let msg = PlayerShoot {
                     time: now,
                     bullet_id: p.bullet_id,

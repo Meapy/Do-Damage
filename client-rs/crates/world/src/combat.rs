@@ -452,6 +452,25 @@ impl World {
         self.do_shoot_with(time, item_type, 0, angle, att_mult, last_move, data, tempered.as_ref())
     }
 
+    /// Shots that come down where they were aimed (an ability with `<ToCursor/>`, the Quiver of
+    /// the Solar Cyclone's): each one's flight cut short to end at (`x`, `y`), as the server
+    /// bursts it there (`Player.BetweenShot`).
+    pub fn land_at(&mut self, shots: &mut [Projectile], x: f64, y: f64, data: &GameData) {
+        for s in shots.iter_mut() {
+            let Some(desc) = self.projectile_desc(s, data) else { continue };
+            let per_ms = desc.speed as f64 / 10000.0 * s.speed_mul;
+            if per_ms <= 0.0 {
+                continue;
+            }
+            let reach = (x - s.start_x).hypot(y - s.start_y);
+            let life = ((reach / per_ms).ceil() as i32).clamp(1, s.life.unwrap_or(desc.lifetime));
+            s.life = Some(life);
+            if let Some(p) = self.projectiles.iter_mut().find(|p| p.owner_id == s.owner_id && p.bullet_id == s.bullet_id) {
+                p.life = Some(life);
+            }
+        }
+    }
+
     /// `Player.doShoot`: the item's projectiles fanned around `angle`, each rolling its damage.
     /// The weapon's imprints, if any, change their damage (on the roll, as the server does), their
     /// number, how far they fly and whether they pierce.

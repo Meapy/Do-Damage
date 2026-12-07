@@ -152,7 +152,8 @@ def texture(parent, file, index, tag="Texture"):
     return t
 
 
-def shot(pid, obj, damage, speed, life, size=100, effects=(), multi=False, amplitude=None, frequency=None, piercing=False):
+def shot(pid, obj, damage, speed, life, size=100, effects=(), multi=False, amplitude=None, frequency=None, piercing=False,
+         cover=False):
     p = ET.Element("Projectile", {"id": str(pid)})
     sub(p, "ObjectId", obj)
     sub(p, "Damage", damage)
@@ -166,6 +167,8 @@ def shot(pid, obj, damage, speed, life, size=100, effects=(), multi=False, ampli
         sub(p, "MultiHit")
     if piercing:
         sub(p, "ArmorPiercing")
+    if cover:
+        sub(p, "PassesCover")
     for effect, duration in effects:
         sub(p, "ConditionEffect", effect, duration=duration)
     return p
@@ -372,16 +375,18 @@ def _nb(text):
 
 
 ITEM_SPECS = {
-    "Quiver of the Solar Cyclone": (15, 100, 5, [("ATT", 6), ("DEX", 4)], "SolarCyclone",
-        _nb("Aurel's Solar Cyclone, bound in a quiver. Its arrow is a whirling tornado that throws sunsparks "
-            "to either side as it flies; where it strikes an enemy or comes down, it bursts for 2,000 to "
-            "everything round it and throws eight sunsparks of 300 each."),
+    "Quiver of the Solar Cyclone": (15, 100, 0, [("ATT", 6), ("DEX", 4)], "SolarCyclone",
+        _nb("Aurel's Solar Cyclone, bound in a quiver. Its arrow is a whirling tornado that flies to where you "
+            "aim, through trees and all else but walls, throwing sunsparks to either side; where it comes "
+            "down, strikes an enemy or meets a wall, it bursts for 4,000 to everything round it and throws "
+            "eight sunsparks of 600 each."),
         [("Shoot", {})],
-        [shot(0, "Cyclone Arrow", 340, 90, 1600, 120), shot(1, "Sunspark", 300, 90, 900)], {}),
-    "Trinity Trap": (20, 110, 0, [("ATT", 6), ("HP", 25), ("MP", 25)], "TrinityTrap",
+        [shot(0, "Cyclone Arrow", 680, 90, 1600, 120, cover=True), shot(1, "Sunspark", 600, 90, 900)],
+        {"ToCursor": None}),
+    "Trinity Trap": (20, 110, 0, [("ATT", 6), ("DEX", 6), ("HP", 25), ("MP", 25)], "TrinityTrap",
         _nb("Thrown, it opens three times where it lands, each marked on the ground as it comes: Aurel's "
-            "lightning (300, paralysed for 2 s), Vesper's veil (300, slowed for 4 s) and their father's rift "
-            "(200, and 450 more as it bleeds them over 3 s)."),
+            "lightning (600, paralysed for 2 s), Vesper's veil (600, slowed for 4 s) and their father's rift "
+            "(400, and 900 more as it bleeds them over 3 s)."),
         [], [], {}),
     "Helm of the Dawn Blade": (16, 90, 3, [("HP", 60), ("MP", 60), ("DEF", 7), ("ATT", 7)], "DawnHelm",
         _nb("Berserk for everyone near you and speed for you, as the finest helms give. Aurel's three swords "
@@ -391,20 +396,23 @@ ITEM_SPECS = {
          ("ConditionEffectSelf", {"effect": "Speedy", "duration": 6.5}), ("Shoot", {})],
         [shot(0, "Dawn Sword", 1200, 140, 900, 120, multi=True)],
         {"NumProjectiles": 3, "ArcGap": 14}),
-    "Prism of the Dusk Veil": (22, 85, 0, [("WIS", 8), ("HP", 60), ("MP", 60)], "DuskVeil",
+    "Prism of the Dusk Veil": (22, 85, 0, [("WIS", 8), ("DEX", 8), ("HP", 60), ("MP", 60)], "DuskVeil",
         _nb("Vesper's veil, cut into a prism. Every decoy it leaves is one of her copies: while it lasts it "
-            "casts her three weaving dusk bolts at the nearest enemy, 320 each, once a second."),
+            "casts her three weaving dusk bolts at the nearest enemy, 320 each through any armour, once a "
+            "second."),
         [("Decoy", {"duration": 11, "speed": 1.3, "distance": 9}), ("Teleport", {"maxDistance": 13})],
-        [shot(0, "Dusk Bolt", 320, 95, 1600, amplitude=WAVE[0], frequency=WAVE[1])], {}),
+        [shot(0, "Dusk Bolt", 320, 95, 1600, amplitude=WAVE[0], frequency=WAVE[1], piercing=True)], {}),
     "Cloak of the Planar Rift": (13, 100, 1.5, [("SPD", 7), ("DEX", 7)], "PlanarRift",
-        _nb("A step through the Between of up to 13 tiles, unseen for a while after. Where you land, the "
-            "ground bursts for 400 as when Aurel lands, ten sunsparks fly out (250 each, through any armour) "
-            "and you are armored for 2 s."),
-        [("ConditionEffectSelf", {"effect": "Invisible", "duration": 5.5}), ("Teleport", {"maxDistance": 13})],
+        _nb("A step through the Between of up to 13 tiles, unseen for a while after and untouchable for "
+            "1.5 s. Where you land, the ground bursts for 400 as when Aurel lands, ten sunsparks fly out (250 "
+            "each, through any armour) and you are armored for 2 s."),
+        [("ConditionEffectSelf", {"effect": "Invulnerable", "duration": 1.5}),
+         ("ConditionEffectSelf", {"effect": "Invisible", "duration": 5.5}), ("Teleport", {"maxDistance": 13})],
         [shot(0, "Sunspark", 250, 110, 700)], {}),
     "Vial of Cascading Dusk": (18, 90, 0, [("ATT", 3), ("WIS", 3)], "CascadeDusk",
-        _nb("Thrown, it splashes where it lands for 400, and 3,000 more over 6 s. The dusk spreads: four "
-            "splashes round it for half that, then four more beyond for half again, each a shade darker."),
+        _nb("Thrown, it splashes where it lands for 400, and 3,000 more over 6 s. The dusk spreads close "
+            "round it, so all of it falls on what it lands on: four splashes for half that, then four more "
+            "for half again, each a shade darker, their poison adding up."),
         [], [], {}),
 }
 
@@ -413,16 +421,16 @@ ITEM_SPECS = {
 # projectile or an <Activate> with numbers, the client has no damage to show
 TOOLTIPS = {
     "Trinity Trap": [
-        ("Lightning", "300, paralysed for 2 secs"),
-        ("Veil", "300, slowed for 4 secs"),
-        ("Rift", "200 + 450 over 3 secs"),
+        ("Lightning", "600, paralysed for 2 secs"),
+        ("Veil", "600, slowed for 4 secs"),
+        ("Rift", "400 + 900 over 3 secs"),
         ("Radius", "3.5 sqrs (rift 4)"),
     ],
     "Vial of Cascading Dusk": [
         ("Splash", "400 + 3,000 over 6 secs"),
         ("Radius", "2.5 sqrs"),
         ("4 round it", "200 + 1,500 over 6 secs"),
-        ("4 beyond", "100 + 750 over 6 secs"),
+        ("4 more", "100 + 750 over 6 secs"),
         ("", "Damage over time ignores defense"),
     ],
 }
@@ -448,7 +456,7 @@ def gear_item(types, sheet, name, spec):
         for label, text in TOOLTIPS[name]:
             sub(extra_data, "EffectInfo", name=label, description=text)
     for k, v in extra.items():
-        sub(e, k, v)
+        sub(e, k, v)                    # None: an empty tag (the quiver's <ToCursor/>)
     for p in shots:
         e.append(p)
     # the cloak's sunsparks pass through armour

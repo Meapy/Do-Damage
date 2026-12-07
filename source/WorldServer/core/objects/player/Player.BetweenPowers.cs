@@ -47,9 +47,13 @@ namespace WorldServer.core.objects
             DuskFx(DuskFlow, from, MathF.Sqrt(dx * dx + dy * dy), color, ms, (deg % 360 + 360) % 360);
         }
 
-        // the quiver's arrow in flight: which one, and whether it has burst
+        // the quiver's arrow in flight: which one, and whether it has burst; where it was aimed (the
+        // ability's use, which comes just before its shot), as it comes down there
         private int _cycloneFlight;
         private bool _cycloneBurst;
+        private Position? _cycloneTarget;
+        // the Vial's throws, each one's splashes bleeding together (Enemy.Bleed's stack)
+        private int _duskThrow;
 
         private void Mark(Position at, float radius, int ms, uint color, int style = 0) =>
             World?.BroadcastIfVisible(new ShowEffect
@@ -117,7 +121,7 @@ namespace WorldServer.core.objects
                         foreach (var e in EnemiesNear(at.X, at.Y, 3.5f))
                         {
                             w.BroadcastIfVisible(new ShowEffect { EffectType = EffectType.Lightning, TargetObjectId = Id, Pos1 = new Position(e.X, e.Y), Pos2 = new Position(90, 0), Color = new ARGB(Gold) }, this);
-                            RelicDamage(e, 300, ref t, false);
+                            RelicDamage(e, 600, ref t, false);
                             e.ApplyConditionEffect(ConditionEffectIndex.Paralyzed, 2000);
                         }
                         Mark(at, 3.5f, 600, Violet);
@@ -127,7 +131,7 @@ namespace WorldServer.core.objects
                         Burst(at, 3.5f, Violet);
                         foreach (var e in EnemiesNear(at.X, at.Y, 3.5f))
                         {
-                            RelicDamage(e, 300, ref t, false);
+                            RelicDamage(e, 600, ref t, false);
                             e.ApplyConditionEffect(ConditionEffectIndex.Slowed, 4000);
                         }
                         // the rift, opening as the Mysterious One's does
@@ -138,8 +142,8 @@ namespace WorldServer.core.objects
                         Burst(at, 4, Rift);
                         foreach (var e in EnemiesNear(at.X, at.Y, 4))
                         {
-                            RelicDamage(e, 200, ref t, false);
-                            e.Bleed(this, 450, 3000);
+                            RelicDamage(e, 400, ref t, false);
+                            e.Bleed(this, 900, 3000);
                         }
                     });
                     break;
@@ -157,63 +161,70 @@ namespace WorldServer.core.objects
                     ApplyConditionEffect(ConditionEffectIndex.Armored, 2000);
                     break;
                 }
-                // the Vial, thrown: a splash, then four round it at half, then four beyond at half
-                // again, each ring a little apart and a shade darker
+                // the Vial, thrown: a splash, then four round it at half, then four more at half
+                // again, each a shade darker; all close enough round where it lands that what it
+                // lands on is in every splash, their bleeds adding up (one throw's, not the next's).
+                // No marks on the floor before them (the owner's call: the vial's own looks show it)
                 case "CascadeDusk":
                 {
                     var at = pos;
+                    var stack = ++_duskThrow;
                     DuskFx(DuskThrow, at, 2.5f, DuskShades[0], ThrowMs);
                     Throw(at, DuskShades[0]);
-                    Mark(at, 2.5f, ThrowMs, DuskShades[0]);
                     After(ThrowMs, (w, t) =>
                     {
-                        Splash(at, 2.5f, 1f, DuskShades[0], 0, ref t);
+                        Splash(at, 2.5f, 1f, DuskShades[0], 0, stack, ref t);
                         foreach (var a in Ring(4))
-                        {
-                            DuskRun(at, Out(at, a, 3.5f), DuskShades[1], 500);
-                            Mark(Out(at, a, 3.5f), 3, 500, DuskShades[1]);
-                        }
+                            DuskRun(at, Out(at, a, DuskRound), DuskShades[1], 500);
                     });
                     After(ThrowMs + 500, (w, t) =>
                     {
                         foreach (var a in Ring(4))
                         {
-                            Splash(Out(at, a, 3.5f), 3, 0.5f, DuskShades[1], 1, ref t);
+                            Splash(Out(at, a, DuskRound), 3, 0.5f, DuskShades[1], 1, stack, ref t);
                             // each runs on to the two beyond it either side
                             foreach (var side in new[] { -MathF.PI / 4, MathF.PI / 4 })
-                                DuskRun(Out(at, a, 3.5f), Out(at, a + side, 6.5f), DuskShades[2], 500);
+                                DuskRun(Out(at, a, DuskRound), Out(at, a + side, DuskBeyond), DuskShades[2], 500);
                         }
-                        foreach (var a in Ring(4, MathF.PI / 4))
-                            Mark(Out(at, a, 6.5f), 3, 500, DuskShades[2]);
                     });
                     After(ThrowMs + 1000, (w, t) =>
                     {
                         foreach (var a in Ring(4, MathF.PI / 4))
-                            Splash(Out(at, a, 6.5f), 3, 0.25f, DuskShades[2], 2, ref t);
+                            Splash(Out(at, a, DuskBeyond), 3, 0.25f, DuskShades[2], 2, stack, ref t);
                     });
                     break;
                 }
+                // the quiver: where it was aimed, for its arrow (BetweenShot)
+                case "SolarCyclone":
+                    _cycloneTarget = pos;
+                    break;
             }
         }
 
         private static Position Out(Position at, float angle, float dist) =>
             new Position(at.X + MathF.Cos(angle) * dist, at.Y + MathF.Sin(angle) * dist);
 
+        // how far out from where the Vial lands its four splashes round it and its four more fall
+        // (each 3 across: both rings reach over the middle)
+        private const float DuskRound = 1.3f, DuskBeyond = 2.2f;
+
         // one splash of the Vial: 400 and 3,000 over 6 s at full strength
-        private void Splash(Position at, float radius, float scale, uint color, int stage, ref TickTime time)
+        private void Splash(Position at, float radius, float scale, uint color, int stage, int stack, ref TickTime time)
         {
             DuskFx(DuskSplash, at, radius, color, 0, stage);
             Burst(at, radius, color);
             foreach (var e in EnemiesNear(at.X, at.Y, radius))
             {
                 RelicDamage(e, (int)(400 * scale), ref time, false);
-                e.Bleed(this, (int)(3000 * scale), 6000);
+                e.Bleed(this, (int)(3000 * scale), 6000, stack);
             }
         }
 
         // the ability's own projectile was fired (PlayerShoot from slot 1): the quiver's arrow
-        // throws sunsparks to either side as it flies, and bursts where it comes down unless it
-        // burst on an enemy first
+        // throws sunsparks to either side as it flies, and bursts where it comes down (where it
+        // was aimed, or at the first wall in the way: it passes through trees and the like, as the
+        // client's arrow does, <PassesCover/>, and stops there too, <ToCursor/>) unless it burst on
+        // an enemy first
         private void BetweenShot(Item item, Position start, float angle, ProjectileDesc desc)
         {
             if (World == null || item?.RelicPower != "SolarCyclone" || desc.BulletType != 0)
@@ -223,6 +234,22 @@ namespace WorldServer.core.objects
             var life = (int)desc.LifetimeMS;
             var perMs = desc.Speed / 10000f;
             Position At(int ms) => new Position(start.X + MathF.Cos(angle) * perMs * ms, start.Y + MathF.Sin(angle) * perMs * ms);
+            if (_cycloneTarget is Position aim)
+            {
+                var (dx, dy) = (aim.X - start.X, aim.Y - start.Y);
+                life = Math.Clamp((int)MathF.Ceiling(MathF.Sqrt(dx * dx + dy * dy) / perMs), 1, life);
+                _cycloneTarget = null;
+            }
+            // the first wall: it comes down just short of it
+            for (var ms = 25; ms <= life; ms += 25)
+            {
+                var p = At(ms);
+                if (StopsShot(p.X, p.Y, desc))
+                {
+                    life = Math.Max(1, ms - 25);
+                    break;
+                }
+            }
             const int Every = 200;
             void Step(int ms)
             {
@@ -250,8 +277,24 @@ namespace WorldServer.core.objects
             Mark(at, 3, 120, Gold);
             Burst(at, 3, Gold);
             foreach (var e in EnemiesNear(at.X, at.Y, 3))
-                RelicDamage(e, 2000, ref time, false);
+                RelicDamage(e, 4000, ref time, false);
             ShootFrom(item, 1, at, Ring(8, RandomTurn()));
+        }
+
+        // what stops a player's shot here, as the Rust client has it: off the map, no ground (but
+        // in open air), or an object taking up its square (only walls and the like, for a shot
+        // that passes cover)
+        private bool StopsShot(float x, float y, ProjectileDesc desc)
+        {
+            var map = World?.Map;
+            if (map == null || !map.Contains((int)x, (int)y))
+                return true;
+            var tile = World.GroundTile((int)x, (int)y);
+            if (!tile.Exists || tile.TileId == 0xff)
+                return World.Background != TurretShots.OPEN_AIR;
+            if (tile.ObjType == 0 || tile.ObjDesc == null)
+                return false;
+            return tile.ObjDesc.EnemyOccupySquare || (!desc.PassesCover && tile.ObjDesc.OccupySquare);
         }
 
         // one of the ability's own shots hit an enemy for dmg

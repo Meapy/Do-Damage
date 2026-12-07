@@ -40,6 +40,8 @@ namespace WorldServer.logic
         // many tiles south of the middle and on; and where on the platform the causeway's mouth is
         private const int CausewayPad = 38;
         private const double CausewayMouth = 14;
+        // the chance of each of the family's white-bag gear, for each player
+        private const double FamilyGear = 1 / 75.0;
         private const uint Gold = 0xFFFFD24A;
         private const uint Violet = 0xFFB040FF;
 
@@ -679,13 +681,13 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Max Dexterity", 0.0125),
                     new ItemLoot("Potion of Max Vitality", 0.0125),
                     new ItemLoot("Potion of Max Wisdom", 0.0125),
-                    // the family's gear, white bags: about one in a hundred each
-                    new ItemLoot("Quiver of the Solar Cyclone", 0.01),
-                    new ItemLoot("Trinity Trap", 0.01),
-                    new ItemLoot("Helm of the Dawn Blade", 0.01),
-                    new ItemLoot("Prism of the Dusk Veil", 0.01),
-                    new ItemLoot("Cloak of the Planar Rift", 0.01),
-                    new ItemLoot("Vial of Cascading Dusk", 0.01),
+                    // the family's gear, white bags: one in 75 each (one in 100 until 2026-12-07)
+                    new ItemLoot("Quiver of the Solar Cyclone", FamilyGear),
+                    new ItemLoot("Trinity Trap", FamilyGear),
+                    new ItemLoot("Helm of the Dawn Blade", FamilyGear),
+                    new ItemLoot("Prism of the Dusk Veil", FamilyGear),
+                    new ItemLoot("Cloak of the Planar Rift", FamilyGear),
+                    new ItemLoot("Vial of Cascading Dusk", FamilyGear),
                     // his pet, 1 in 100 (written twice that: Loots.PetDropRate halves every pet)
                     new ItemLoot("Lil' Mysterious One Generator", 0.02)
                 )
