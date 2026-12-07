@@ -439,6 +439,18 @@ impl Ui<'_> {
         self.text.measure(self.fonts, self.renderer, s, Style { size, bold, color: 0 })
     }
 
+    /// `measure` for `label_smooth`, at any size.
+    pub(crate) fn measure_smooth(&mut self, s: &str, size: f32, bold: bool) -> f32 {
+        self.text.measure_smooth(self.fonts, self.renderer, s, size, bold)
+    }
+
+    /// `label_alpha` at any size and anywhere, drawn smoothly so it can move and shrink a
+    /// fraction of a pixel at a time (`Text::draw_smooth`): text on the move.
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn label_smooth(&mut self, s: &str, x: f32, y: f32, size: f32, bold: bool, color: u32, alpha: f32) {
+        self.text.draw_smooth(self.fonts, self.renderer, s, x, y, Style { size, bold, color }, alpha);
+    }
+
     /// Like `measure`, with emotes as pictures.
     pub(crate) fn measure_rich(&mut self, s: &str, size: f32) -> f32 {
         crate::emotes::measure(self.sprites, self.fonts, self.text, self.renderer, s, Style { size, bold: false, color: 0 })

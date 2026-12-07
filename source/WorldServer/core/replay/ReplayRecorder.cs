@@ -190,7 +190,8 @@ namespace WorldServer.core.replay
                         continue;
                     var key = point.X << 16 | point.Y;
                     var known = _tiles.TryGetValue(key, out var count);
-                    if (known ? count >= tile.UpdateCount : tile.TileId == 0xFF)
+                    // sent again whenever its count has changed (it goes round: Player.AddSightTile)
+                    if (known ? count == tile.UpdateCount : tile.TileId == 0xFF)
                         continue;
                     _tiles[key] = tile.UpdateCount;
                     update.Tiles.Add(new TileData(point.X, point.Y, tile.TileId));

@@ -1,6 +1,7 @@
 // One instanced quad per sprite. The quad is the unit square mapped to the screen by an affine
 // transform; colour is `texel * mul + add * texel.a` (premultiplied alpha, like Flash's
-// ColorTransform with the offset scaled by coverage), after an optional colour filter.
+// ColorTransform with the offset scaled by coverage), after an optional colour filter. Texels
+// are read nearest, as pixel art is, unless the sprite asks to be drawn smoothly (add.w 3).
 
 struct Globals {
     screen: vec2<f32>,
@@ -47,7 +48,27 @@ struct VertexOut {
     @location(1) mul: vec4<f32>,
     @location(2) add: vec4<f32>,
     @location(3) @interpolate(flat) page: u32,
+    @location(4) @interpolate(flat) rect: vec4<f32>,
 };
+
+// Bilinear between the four texels round `uv`, each kept inside the sprite's own rectangle
+// (`rect`: u0, v0, u1, v1) so nothing beside it in the atlas bleeds in: a sprite drawn smoothly
+// scaled and placed between pixels (Filter::Smooth: text receding, as the Duat's crawl). The
+// atlas is premultiplied, so its edges blend cleanly. Every page is the same size.
+fn smooth_texel(page: u32, uv: vec2<f32>, rect: vec4<f32>) -> vec4<f32> {
+    let size = vec2<f32>(textureDimensions(p0));
+    let texel = 1.0 / size;
+    let lo = rect.xy + texel * 0.5;
+    let hi = rect.zw - texel * 0.5;
+    let st = uv * size - 0.5;
+    let f = fract(st);
+    let c = (floor(st) + 0.5) * texel;
+    let a = page_texel(page, clamp(c, lo, hi));
+    let b = page_texel(page, clamp(c + vec2<f32>(texel.x, 0.0), lo, hi));
+    let d = page_texel(page, clamp(c + vec2<f32>(0.0, texel.y), lo, hi));
+    let e = page_texel(page, clamp(c + texel, lo, hi));
+    return mix(mix(a, b, f.x), mix(d, e, f.x), f.y);
+}
 
 @vertex
 fn vs_main(@builtin(vertex_index) vi: u32, inst: Instance) -> VertexOut {
@@ -64,16 +85,24 @@ fn vs_main(@builtin(vertex_index) vi: u32, inst: Instance) -> VertexOut {
     out.mul = inst.mul;
     out.add = inst.add;
     out.page = inst.page;
+    out.rect = inst.uv;
     return out;
 }
 
 @fragment
 fn fs_main(in: VertexOut) -> @location(0) vec4<f32> {
-    let t = page_texel(in.page, in.uv);
-    // add.w picks a colour filter first: 1 grey (greyscaleFilterMatrix), 2 red (redFilterMatrix).
+    // add.w picks a colour filter first: 1 grey (greyscaleFilterMatrix), 2 red (redFilterMatrix);
+    // 3 none, but drawn smoothly
+    var t: vec4<f32>;
+    if (in.add.w > 2.5) {
+        t = smooth_texel(in.page, in.uv, in.rect);
+    } else {
+        t = page_texel(in.page, in.uv);
+    }
     let l = dot(t.rgb, vec3<f32>(0.3, 0.59, 0.11));
     var c = t.rgb;
-    if (in.add.w > 1.5) {
+    if (in.add.w > 2.5) {
+    } else if (in.add.w > 1.5) {
         c = vec3<f32>(l, 0.0, 0.0);
     } else if (in.add.w > 0.5) {
         c = vec3<f32>(l, l, l);

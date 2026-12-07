@@ -77,13 +77,18 @@ dotnet test source\Tests                                                        
   they've arrived (`DuatConductor.Send`). To get through a keeper's objective by command: `/tq <object>` moves you onto the Weigher's
   feather or heart (carrying it) and then onto the Weigher, and `/smite <radius> <damage>` takes
   a keeper's health down (the Weigher's Judgements, the Hour Keeper's hours; 0 while it can't be
-  hurt). `/tq` waits 10 s between uses: one sooner is refused ("Too soon to teleport again!")
+  hurt). Health is one player's share: the Hour Keeper alone has 66,000, so `/smite 12 17000`
+  takes it just past its 80% mark, and a bigger hit crosses two marks at once, cutting the hour
+  run back short. `/tq` waits 10 s between uses: one sooner is refused ("Too soon to teleport again!")
   though the command still says "Teleported to...", so put three `/duat` lines between them
   (`/duat keeper` has no wait). One keeper on its own is quicker: after the crawl, say
   `/duat show`, `/tppos` to its platform (Forge 42 50, Hall of Weighing 160 48, Nebula Shoals 150
   154, Orrery 52 158, Broken Wall 104 24) and `/spawn <keeper's name>`. It starts its trial once
   someone is on the platform (`KeeperAlone`), and puts its floor back when it dies or the
-  player leaves. Under `/god` nothing hurts you: the Mirror's hits on your reflection show
+  player leaves. With eight `/duat` lines before them, the spawn's first line comes some 33 s
+  after the client starts and the trial 1.5 s later: the Starwright's first casting 6 s into it
+  (red-hot 2.2 s after, bursting 1.6 s later), the Warden's first chosen player about 6 s in, the
+  Mirror's Ka Alone 18 s in (its third 9 s pattern, only while you stand off its line). Under `/god` nothing hurts you: the Mirror's hits on your reflection show
   numbers but take no health, so test those with `/god` said again after the spawn. The camera
   keeps the player low in the middle, so a reflection to their west is under the chat box:
   stand east of the line or use `--size 1920x1200`. Its banners (`DuatBanner`) show for 3 s, the

@@ -262,11 +262,12 @@ namespace WorldServer.logic.behaviors
         }
     }
 
-    // The Duat's sure drops: Infernal Potions (never of Life or Mana), and whatever else is given
-    // (Kheperu's Unstable Essence), each player's own bag.
+    // The Duat's drops: Infernal Potions (never of Life or Mana), each one a chance (PotionChance),
+    // and whatever else is given (Kheperu's Unstable Essence, sure), each player's own bag.
     internal static class DuatLoot
     {
         public const string Essence = "Unstable Essence";
+        public const double PotionChance = 0.5;
 
         private static readonly string[] Potions =
         {
@@ -274,8 +275,8 @@ namespace WorldServer.logic.behaviors
             "Infernal Potion of Dexterity", "Infernal Potion of Vitality", "Infernal Potion of Wisdom",
         };
 
-        // `count` potions, each of a stat at random, and `also` (so many of an item), for everyone
-        // in the Duat, by (x, y); a bag holds eight
+        // up to `count` potions (each a PotionChance, each of a stat at random), and `also` (so
+        // many of an item), for everyone in the Duat, by (x, y); a bag holds eight
         public static void Give(World world, float x, float y, float z, int count, params (string Id, int Count)[] also)
         {
             var data = world.GameServer.Resources.GameData;
@@ -283,7 +284,8 @@ namespace WorldServer.logic.behaviors
             {
                 var items = new List<Item>();
                 for (var i = 0; i < count; i++)
-                    if (data.IdToObjectType.TryGetValue(Potions[Random.Shared.Next(Potions.Length)], out var t) && data.Items.TryGetValue(t, out var item))
+                    if (Random.Shared.NextDouble() < PotionChance
+                        && data.IdToObjectType.TryGetValue(Potions[Random.Shared.Next(Potions.Length)], out var t) && data.Items.TryGetValue(t, out var item))
                         items.Add(item);
                 foreach (var (id, n) in also)
                     if (data.IdToObjectType.TryGetValue(id, out var t) && data.Items.TryGetValue(t, out var item))
@@ -394,9 +396,27 @@ namespace WorldServer.logic.behaviors
         // his health: each round's boss phase takes 16% (five rounds: down to 20%), and the Rebirth
         // the rest, down to 3% and his ending
         public const double BossShare = 0.16;
-        // a keeper's trial: from the first player reaching its platform, meet its objective (the
-        // Hour Keeper's and the Mirror's: kill it) within this
-        public const int TrialMs = 180000;
+        // a keeper's trial: from everyone gathering at it, meet its objective (the Hour Keeper's
+        // and the Mirror's: kill it) within its time, about as long as it needs and not much
+        // more: the Starwright's four castings take under a minute, the Warden's slams at most
+        // six (about 80 s); the Weigher, the Hour Keeper and the Mirror are worn down (the
+        // Mirror out of reach a third of the time)
+        public static int TrialMsFor(string keeper) => keeper switch
+        {
+            "The Starwright" => 90000,
+            "The Warden of the Seal" => 120000,
+            "The Weigher of Stars" or "The Hour Keeper" => 150000,
+            _ => 180000,
+        };
+
+        // the time, as Kheperu says it
+        private static string Spoken(int ms) => ms switch
+        {
+            90000 => "Ninety seconds",
+            120000 => "Two minutes",
+            150000 => "Two and a half minutes",
+            _ => "Three minutes",
+        };
         // after a keeper falls: anyone not back on the dais by then is brought back
         private const int WalkBackMs = 60000;
         public const int FailuresToCancel = 3;
@@ -576,8 +596,8 @@ namespace WorldServer.logic.behaviors
                         // the Unstable Essence he leaves (CorruptHandler finds it near)
                         world.CreateNewEntity("Nexus Portal", DuatLayout.CentreX, DuatLayout.CentreY - 6, DuatLayout.DaisHeight);
                         world.CreateNewEntity("Cosmic Anvil", DuatLayout.CentreX, DuatLayout.CentreY + 5, DuatLayout.DaisHeight);
-                        // his spoils: two Infernal Potions and five Unstable Essence for everyone
-                        // who saw him off
+                        // his spoils: two chances at an Infernal Potion and five Unstable Essence
+                        // for everyone who saw him off
                         DuatLoot.Give(world, DuatLayout.CentreX, DuatLayout.CentreY + 2, DuatLayout.DaisHeight, 2, (DuatLoot.Essence, 5));
                         // it's over: the whole Duat is theirs to walk
                         OpenAll(duat);
@@ -680,17 +700,17 @@ namespace WorldServer.logic.behaviors
                 run.Started = true;
                 run.TrialMs = 0;
                 DuatUtil.Switch(foe, "Trial");
-                DuatUtil.Say(world, k, DuatUtil.Kheperu, keeper switch
+                DuatUtil.Say(world, k, DuatUtil.Kheperu, Spoken(TrialMsFor(keeper)) + keeper switch
                 {
-                    "The Hour Keeper" => "Three minutes. Kill my Hour Keeper before its hours run out.",
-                    "The Mirror of the Ka" => "Three minutes. Break my Mirror, and mind your ka: what strikes it, strikes you.",
-                    _ => "Three minutes. Pass my keeper's trial.",
+                    "The Hour Keeper" => ". Kill my Hour Keeper before its hours run out.",
+                    "The Mirror of the Ka" => ". Break my Mirror, and mind your ka: what strikes it, strikes you.",
+                    _ => ". Pass my keeper's trial.",
                 });
             }
             if (run.Started && !run.Judged)
             {
                 run.TrialMs += time.ElapsedMsDelta;
-                var left = TrialMs - run.TrialMs;
+                var left = TrialMsFor(keeper) - run.TrialMs;
                 if (run.Warned < Warnings.Length && left <= Warnings[run.Warned])
                 {
                     DuatUtil.Say(world, k, DuatUtil.Kheperu, Warnings[run.Warned] switch
@@ -732,7 +752,7 @@ namespace WorldServer.logic.behaviors
             if (passed)
             {
                 DuatUtil.Say(world, k, DuatUtil.Kheperu, "...So. You passed my keeper's trial. Come back to me.");
-                // its spoils: an Infernal Potion for everyone there
+                // its spoils: a chance at an Infernal Potion for everyone there
                 if (duat.Platform != null)
                 {
                     var at = DuatLayout.Platform(duat.Platform);
@@ -1101,7 +1121,7 @@ namespace WorldServer.logic.behaviors
         private const string LimeTile = "Duat Light Lime", CyanTile = "Duat Light Cyan", DangerTile = "Duat Dais Danger";
         private readonly int _damage, _aim, _aimEvery;
 
-        public TwoLights(int damage = 800, int aim = -1, int aimEvery = 3000)
+        public TwoLights(int damage = 400, int aim = -1, int aimEvery = 3000)
         {
             _damage = damage;
             _aim = aim;
@@ -1283,9 +1303,10 @@ namespace WorldServer.logic.behaviors
     // into walls either side of a narrow way winding down towards everyone, who must keep in it.
     // Wisps of twilight weave down it too, to dodge within it: one to three at a time, every second
     // or so, each from anywhere across the way, a little off straight down, and weaving tight and
-    // slow, wide and fast, or between. Until he's down to the round's mark (HpToSwitch beside it); before the way is laid he
-    // can't be brought more than halfway there. When it ends the floor comes back as it was and
-    // he returns to the middle.
+    // slow, wide and fast, or between. Everyone on the dais is Silenced all through, and the
+    // beads break armour. Until he's down to the round's mark (HpToSwitch beside it); before the
+    // way is laid he can't be brought more than halfway there. When it ends the floor comes back
+    // as it was and he returns to the middle.
     internal class NarrowWay : Behavior
     {
         private enum Step { Ready, Closing, Way }
@@ -1317,7 +1338,7 @@ namespace WorldServer.logic.behaviors
         private class S
         {
             public Step Step;
-            public int Ms, RingCool = 600, AimCool = 1500, RowCool, WispCool = WispFirst, FlashCool, Rings, Band = -1, Burnt;
+            public int Ms, RingCool = 600, AimCool = 1500, RowCool, WispCool = WispFirst, FlashCool, Rings, Band = -1, Burnt, SilenceCool;
             public bool Lit;
             public double Floor;                // the health he can't be brought below before the way is laid
             public float GapX, GapTo, Swing;
@@ -1375,6 +1396,12 @@ namespace WorldServer.logic.behaviors
             // he can't be brought too far down before the way is laid
             if (s.Step != Step.Way && e.Health <= s.Floor)
                 e.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, 300));
+            // everyone on the dais Silenced: no healing or teleporting out of the way's walls
+            if ((s.SilenceCool -= dt) <= 0)
+            {
+                s.SilenceCool = 500;
+                DaisFloor.Silence(world, 1200);
+            }
 
             switch (s.Step)
             {

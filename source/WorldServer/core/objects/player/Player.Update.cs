@@ -244,12 +244,14 @@ namespace WorldServer.core.objects
 
             // what the client has of the tile: an array for maps up to 1024 x 1024 (dungeons, the
             // Arena, the Nexus: an index instead of a hash), the dictionary for realms (2048 x 2048
-            // would be 4 MB a player)
+            // would be 4 MB a player). Sent again whenever its count differs from the one sent: the
+            // count goes round past 255 (a floor repainted all fight long, the Duat's dais), and
+            // "less than" would then keep it from being sent until it had climbed back.
             if (map.Width * map.Height <= SeenArrayMax)
             {
                 var seen = _seenArray ??= new byte[map.Width * map.Height];
                 var i = x + y * map.Width;
-                if (seen[i] >= tile.UpdateCount || empty && seen[i] == 0)
+                if (seen[i] == tile.UpdateCount || empty && seen[i] == 0)
                     return;
                 seen[i] = tile.UpdateCount;
             }
@@ -257,7 +259,7 @@ namespace WorldServer.core.objects
             {
                 var hash = x << 16 | y;
                 var sent = _seenTiles.TryGetValue(hash, out var updateCount);
-                if (updateCount >= tile.UpdateCount || empty && !sent)
+                if (sent && updateCount == tile.UpdateCount || empty && !sent)
                     return;
                 _seenTiles[hash] = tile.UpdateCount;
             }

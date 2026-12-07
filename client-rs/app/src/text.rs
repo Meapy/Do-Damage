@@ -3,11 +3,20 @@
 //! its neighbour; the fill takes the text colour as a tint.
 
 use ab_glyph::{Font, FontArc, PxScale, ScaleFont};
-use bsk_render::{AtlasRect, Quad, Renderer, Tint};
+use bsk_render::{AtlasRect, Filter, Quad, Renderer, Tint};
 use std::collections::HashMap;
 
 /// Room around each glyph for its glow.
 const PAD: i32 = 3;
+
+/// The sizes glyphs are made at for smooth text (`draw_smooth`): each at most a quarter bigger
+/// than the one before, so text drawn at any size between is only ever shrunk a little.
+const SMOOTH_SIZES: [u32; 15] = [6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 40, 48, 56, 64, 80];
+
+/// The glyphs' size for smooth text at `size`: the first at least as big.
+fn smooth_size(size: f32) -> u32 {
+    SMOOTH_SIZES.iter().copied().find(|&s| s as f32 >= size).unwrap_or_else(|| size.ceil().max(1.0) as u32)
+}
 
 pub struct Fonts {
     regular: FontArc,
@@ -192,6 +201,47 @@ impl Text {
         let tint = Tint { mul: [r, gc, b, alpha], add: [0.0; 3] };
         for &(fill, _, gx, gy) in &placed {
             renderer.sprite(fill, Quad::rect(gx, gy, fill.w as f32, fill.h as f32), tint);
+        }
+    }
+
+    /// Width of a line drawn with `draw_smooth` at `size` (any size, not only whole pixels).
+    pub fn measure_smooth(&mut self, fonts: &Fonts, renderer: &mut Renderer, text: &str, size: f32, bold: bool) -> f32 {
+        let gs = smooth_size(size);
+        let k = size / gs as f32;
+        text.chars().map(|ch| self.glyph(fonts, renderer, Key { bold, size: gs, ch }).advance).sum::<f32>() * k
+    }
+
+    /// A line at any size and anywhere, not held to whole pixels: its glyphs made a little bigger
+    /// and drawn shrunk, smoothly (`Filter::Smooth`), so it can move and shrink a fraction of a
+    /// pixel at a time without jumping (the Duat's crawl, receding). Softer than `draw_ui`: for
+    /// text on the move. A soft shadow under light text, as `draw_ui`'s.
+    #[allow(clippy::too_many_arguments)]
+    pub fn draw_smooth(&mut self, fonts: &Fonts, renderer: &mut Renderer, text: &str, x: f32, y: f32, style: Style, alpha: f32) {
+        let alpha = alpha.clamp(0.0, 1.0);
+        let gs = smooth_size(style.size);
+        let k = style.size / gs as f32;
+        let font = fonts.font(style.bold);
+        let baseline = y + font.as_scaled(scale(font, gs as f32)).ascent() * k;
+        let mut placed = Vec::with_capacity(text.len());
+        let mut pen = x;
+        for ch in text.chars() {
+            let g = self.glyph(fonts, renderer, Key { bold: style.bold, size: gs, ch });
+            if let Some((fill, _, off)) = g.images {
+                placed.push((fill, pen + off[0] * k, baseline + off[1] * k));
+            }
+            pen += g.advance * k;
+        }
+        let [r, gc, b] = bsk_render::rgb_f32(style.color);
+        if 0.299 * r + 0.587 * gc + 0.114 * b > 0.45 {
+            let shadow = Tint { mul: [0.0, 0.0, 0.0, 0.55 * alpha], add: [0.0; 3] };
+            let drop = (style.size / 14.0).max(1.0);
+            for &(fill, gx, gy) in &placed {
+                renderer.sprite_filtered(fill, [0.0, 0.0, 1.0, 1.0], Quad::rect(gx, gy + drop, fill.w as f32 * k, fill.h as f32 * k), shadow, Filter::Smooth);
+            }
+        }
+        let tint = Tint { mul: [r, gc, b, alpha], add: [0.0; 3] };
+        for &(fill, gx, gy) in &placed {
+            renderer.sprite_filtered(fill, [0.0, 0.0, 1.0, 1.0], Quad::rect(gx, gy, fill.w as f32 * k, fill.h as f32 * k), tint, Filter::Smooth);
         }
     }
 

@@ -1075,43 +1075,115 @@ def ember_of_neheh(frame=0):
     return cv.img
 
 
-def _crystal(cv, ramp, x0, x1, w):
-    """A long crystal point first: a facet in light over one in shade, an edge of white between."""
-    top = poly_mask([(x0, 8), (x0 + 3, 8 - w), (x1 - 4, 8 - w), (x1, 8)])
-    bot = poly_mask([(x0, 8), (x0 + 3, 8 + w), (x1 - 4, 8 + w), (x1, 8)])
-    cv.shade(bot, ramp, grad=lambda x, y: 1)
-    cv.shade(top, ramp, grad=lambda x, y: 2 if y < 8 - w + 1 else 3)
-    line(cv, x0 + 1, 8, x1 - 1, 8, ramp[3])
-    return top | bot
+# his shots' lights (and the Hour Keeper's orb's), five tones each, root to heart: deeper and
+# less neon than the figures' ramps, his sun's gold at the hearts of his
+DJET_L = R("#0b2546", "#13508c", "#2490cc", "#5cc6f0", "#c4f0ff")
+NEHEH_L = R("#1a3606", "#3e7410", "#78b424", "#b4e04c", "#eefcb8")
+SUN_L = R("#6a3e08", "#b0700e", "#e8a824", "#ffd664", "#fff6d0")
+LAPIS_L = R("#0a1238", "#16245e", "#22388c", "#3654b8", "#6a8ee0")
+TWI_L = R("#1e0a3a", "#3c1670", "#6a2cae", "#a066e0", "#e8ccff")
+SILVER_L = R("#2a3448", "#4a5a78", "#7a90b0", "#b4c8e0", "#eef6ff")
+GOLD_L = R("#5a3a08", "#8e6214", "#c89428", "#ecc454", "#fff0b0")
+
+
+def _mask_of(cv):
+    return {(x, y) for y in range(cv.h) for x in range(cv.w) if cv.get(x, y)[3]}
+
+
+def _depth(m):
+    """How far in from the shape's edge each of its pixels is (0 on the edge)."""
+    depth, layer, k = {}, set(m), 0
+    while layer:
+        edge = {(x, y) for (x, y) in layer if any((x + dx, y + dy) not in layer for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+        for q in edge:
+            depth[q] = k
+        layer -= edge
+        k += 1
+    return depth
+
+
+def _comet(cv, ramp, hx, hr, tail, wave=0.0, fork=0.0, seed=0, heart=None):
+    """A fire flying head first (right): a round head at (hx, 8), radius hr, tapering back over
+    `tail` pixels, its tail weaving by `wave` and forking `fork` apart at its end into two licks.
+    Shaded from its edge in: the ramp's deep tones only at the rim, brighter inward, a white (or
+    `heart`) heart in its head."""
+    m = set()
+    for y in range(16):
+        for x in range(16):
+            px, py = x + .5, y + .5
+            dx = px - hx
+            if dx >= 0:
+                if math.hypot(dx * 1.2, py - 8) <= hr:
+                    m.add((x, y))
+                continue
+            t = -dx / tail
+            if t > 1:
+                continue
+            w = hr * (1 - t) ** 1.1
+            mid = 8 + math.sin(t * 4.4 + seed) * wave * t
+            for side in ((-1, 1) if fork else (0,)):
+                c = mid + side * fork * t ** 1.6
+                if abs(py - c) <= max(.55, w * (1 - .35 * (fork > 0) * t)):
+                    m.add((x, y))
+    depth = _depth(m)
+    for (x, y) in m:
+        d = depth[(x, y)]
+        lv = 1 if d == 0 else 2 if d == 1 else 3
+        if d == 0 and x + .5 < hx - tail * .6:
+            lv = 0
+        cv.px(x, y, ramp[lv])
+    for (x, y) in ell_mask(hx + .4, 8, hr * .5, hr * .4):
+        if (x, y) in m and depth[(x, y)] >= 1:
+            cv.px(x, y, ramp[4])
+    for (x, y) in ell_mask(hx + .6, 8, hr * .28, hr * .22):
+        cv.px(x, y, heart or WHITE)
+    return m
 
 
 def djet_shard():
-    """Djet, the time that stands still: a shard of cyan crystal, sharp and cold, its tip white."""
+    """Djet, the time that stands still: a long shard of ice-blue crystal, cut in four facets
+    (the upper ones catching the light), a white ridge down its middle, its tip white-hot with his
+    sun's gold; frost flaking off behind it."""
     cv = Canvas(16, 16)
-    m = _crystal(cv, CYAN, 1, 15.5, 2.6)
-    for x in (12, 13, 14):
+    tip, back, y0, y1 = 15.5, 1.5, 5.2, 10.8
+    upper = poly_mask([(back, 8), (back + 3, y0), (tip - 4, y0), (tip, 8)])
+    lower = poly_mask([(back, 8), (back + 3, y1), (tip - 4, y1), (tip, 8)])
+    for (x, y) in lower:
+        cv.px(x, y, DJET_L[1] if x < 8 else DJET_L[2])
+    for (x, y) in upper:
+        cv.px(x, y, DJET_L[3] if x < 9 else DJET_L[4] if y < 7 else DJET_L[3])
+    # the facets' edges and the ridge
+    for x in range(3, 15):
+        cv.px(x, 7.5, DJET_L[4])
+    for x in range(5, 12):
+        cv.px(x, 8.5, DJET_L[2])
+    cv.px(9, 5, DJET_L[4]); cv.px(9, 10, DJET_L[1])
+    # the tip: white, a fleck of gold
+    for x in (13, 14):
         cv.px(x, 7.5, WHITE)
-    cv.px(4, 6, CYAN[3]); cv.px(5, 6, WHITE)
-    _halo(cv, m, CYAN[2], 60)
+    cv.px(15, 7.5, SUN_L[4])
+    # frost behind it
+    for (x, y, a) in ((0, 7, 150), (1, 9, 190), (0, 10, 110)):
+        cv.px(x, y, DJET_L[3], a)
+    m = upper | lower
+    _halo(cv, m, DJET_L[2], 30)
     return cv.img
 
 
 def djet_waiting():
-    """A Djet shard hanging still, harmless until it moves: the shard dimmed and hollow, and ahead
-    of its tip an arrowhead of white light, pointing the way it will fly."""
+    """A Djet shard hanging still, harmless until it moves: the shard dim and hollow, its edges
+    still lit, and ahead of its tip an arrowhead of white light pointing the way it will fly."""
     cv = Canvas(16, 16)
-    m = _crystal(cv, CYAN, 0.5, 10.5, 2.2)
-    # hollow: its facets dimmed to a frame
-    inner = poly_mask([(2.5, 8), (4, 6.8), (7.5, 6.8), (9, 8), (7.5, 9.2), (4, 9.2)])
-    for (x, y) in inner & m:
-        cv.px(x, y, CYAN[0], 150)
-    # the arrowhead: two strokes meeting at the front
+    m = poly_mask([(.5, 8), (3, 5.6), (7.5, 5.6), (10.5, 8), (7.5, 10.4), (3, 10.4)])
+    inner = poly_mask([(2.5, 8), (3.8, 6.8), (7, 6.8), (8.6, 8), (7, 9.2), (3.8, 9.2)])
+    for (x, y) in m:
+        cv.px(x, y, DJET_L[0] if (x, y) in inner else DJET_L[3] if y < 8 else DJET_L[2])
     for k in range(4):
-        cv.px(11 + k, 4.5 + k, CYAN[3] if k < 2 else WHITE)
-        cv.px(11 + k, 11.5 - k, CYAN[3] if k < 2 else WHITE)
-    cv.px(15, 8, WHITE)
+        cv.px(11 + k, 4.5 + k, DJET_L[4] if k < 2 else WHITE)
+        cv.px(11 + k, 11.5 - k, DJET_L[4] if k < 2 else WHITE)
     cv.px(15, 7.5, WHITE)
-    _halo(cv, m | {(11 + k, 4 + k) for k in range(5)} | {(11 + k, 11 - k) for k in range(5)}, CYAN[2], 40)
+    cv.px(15, 8, WHITE)
+    _halo(cv, m, DJET_L[2], 30)
     return cv.img
 
 
@@ -1130,34 +1202,60 @@ def minute_hand():
     return cv.img
 
 
-def neheh_flame():
-    """Neheh, the time that comes round again: a lime flame flying head first, its tongues
-    streaming back, white at its heart (a flame drawn upright, turned to fly)."""
-    up = Canvas(16, 16)
-    flame(up, 8, 14.5, 14, 9, LIME, 0, seed=3)
-    for (x, y) in ell_mask(8, 11.5, 2.2, 2.2):
-        up.px(x, y, WHITE)
-    img = up.img.rotate(90)
+def hour_orb():
+    """The Hour Keeper's orbs: a small world of her orrery, silver-blue lit from the upper left,
+    girdled by a broad band of gold, tilted across its face."""
     cv = Canvas(16, 16)
-    cv.img.paste(img, (0, 0), img)
-    m = {(x, y) for y in range(16) for x in range(16) if img.getpixel((x, y))[3]}
-    _halo(cv, m, LIME[2], 50)
+    cx, cy, r = 8, 8, 5.6
+    ball = ell_mask(cx, cy, r, r)
+    for (x, y) in ball:
+        d = math.hypot(x + .5 - cx + 1.8, y + .5 - cy + 1.8)
+        cv.px(x, y, SILVER_L[4] if d < 1.8 else SILVER_L[3] if d < 3.8 else SILVER_L[2] if d < 6.2 else SILVER_L[1])
+    # its band: a tilted great circle's near half, two pixels broad
+    for k in range(60):
+        a = k * math.pi / 59
+        for lift in (0.0, 0.9):
+            bx, by = math.cos(a) * r, math.sin(a) * r * .36 + lift
+            x, y = cx + bx * .93 - by * .36, cy + bx * .36 + by * .93
+            if (int(x), int(y)) in ball:
+                cv.px(x, y, GOLD_L[4] if x < cx - 2 else GOLD_L[3] if x < cx + 2 else GOLD_L[2])
+    cv.px(cx - 2.5, cy - 2.8, WHITE)
+    _halo(cv, ball, SILVER_L[2], 30)
+    return cv.img
+
+
+def neheh_flame():
+    """Neheh, the time that comes round again: a green-gold flame flying head first, two tongues
+    streaming back and curling, its heart his sun's white gold."""
+    cv = Canvas(16, 16)
+    m = _comet(cv, NEHEH_L, 10.5, 4.4, 10.5, wave=1.2, fork=2.2, seed=0.6, heart=SUN_L[4])
+    _halo(cv, m, NEHEH_L[2], 30)
     return cv.img
 
 
 def kheperu_spiral():
-    """The Twinflame Orb: his two lights wound round each other, cyan and lime, a white sun at
-    their heart."""
+    """The Twinflame Orb: his sun with his two lights round it, Djet's blue crescent over it and
+    Neheh's green under, the sun's gold heart between them."""
     cv = Canvas(16, 16)
-    m = ell_mask(8, 8, 5.2, 5.2)
+    cx, cy, r = 8, 8, 5.6
+    m = ell_mask(cx, cy, r, r)
     for (x, y) in m:
-        a = math.atan2(y + .5 - 8, x + .5 - 8)
-        r = math.hypot(x + .5 - 8, y + .5 - 8)
-        s = math.sin(a + r * .9)
-        cv.px(x, y, (CYAN if s > 0 else LIME)[3 if r < 2.5 else 2 if r < 4.2 else 1])
-    for (x, y) in ell_mask(8, 8, 1.8, 1.8):
-        cv.px(x, y, WHITE)
-    _halo(cv, m, "#c8f8f0", 50)
+        px, py = x + .5 - cx, y + .5 - cy
+        d = math.hypot(px, py)
+        # the two lights wind round it: the boundary between them a slanted S
+        s = py - px * .55 + math.sin(math.atan2(py, px) * 2) * .6
+        ramp = DJET_L if s < 0 else NEHEH_L
+        lv = 2 if d > 4.6 else 3 if d > 3.6 else 4
+        if (px + py) < -3:
+            lv = min(4, lv + 1)
+        if (px + py) > 3.5:
+            lv = max(1, lv - 1)
+        cv.px(x, y, ramp[lv])
+    for (x, y) in ell_mask(cx, cy, 2.6, 2.6):
+        d = math.hypot(x + .5 - cx, y + .5 - cy)
+        cv.px(x, y, SUN_L[2] if d > 2.0 else SUN_L[3] if d > 1.2 else SUN_L[4])
+    cv.px(6, 6, WHITE)
+    _halo(cv, m, "#6a8a7a", 20)
     return cv.img
 
 
@@ -1171,6 +1269,35 @@ def _sba(cv, cx, cy, r, ramp, a0=-math.pi / 2):
     m = poly_mask(pts)
     cv.shade(m, ramp, grad=lambda x, y: 3 if (x - cx) + (y - cy) < -1 else 2)
     return m
+
+
+def unbound_flame():
+    """The finale's: both his flames let loose and braided together, a white-gold head and two
+    strands, blue and green, twisting round each other behind it."""
+    cv = Canvas(16, 16)
+    hx = 10.5
+    pts = []
+    for t100 in range(0, 101):
+        t = t100 / 100
+        x = hx - 1 - t * 9.8
+        for k, ramp in ((0, DJET_L), (1, NEHEH_L)):
+            ph = t * 6.8 + k * math.pi
+            y = 8 + math.sin(ph) * 2.3 * min(1, t * 2.2)
+            w = 1.9 * (1 - t) + .6
+            pts.append((math.cos(ph), x, y, w, ramp))
+    # the far strand first, the near over it
+    for (depth, x, y, w, ramp) in sorted(pts, key=lambda q: q[0]):
+        for (px, py) in ell_mask(x, y, w * .62, w * .62):
+            lit = 4 if depth > .3 and w > 1.4 else 3 if depth > -.3 else 2
+            cv.px(px, py, ramp[lit])
+    for (x, y) in ell_mask(hx + .5, 8, 3.7, 3.4):
+        d = math.hypot(x + .5 - hx - .5, y + .5 - 8)
+        cv.px(x, y, SUN_L[2] if d > 2.8 else SUN_L[3] if d > 1.8 else SUN_L[4])
+    for (x, y) in ell_mask(hx + 1.2, 7.4, 1.3, 1.1):
+        cv.px(x, y, WHITE)
+    m = _mask_of(cv)
+    _halo(cv, m, SUN_L[2], 30)
+    return cv.img
 
 
 def shot(kind):
@@ -1200,17 +1327,7 @@ def shot(kind):
         cv.px(9.5, 8, WHITE); cv.px(10, 8, GOLD_HI)
         _halo(cv, m, GOLD[3], 50)
     elif kind == "Unbound Flame":
-        # the finale's: both his flames let loose and twisted together, flying head first
-        head = ell_mask(10.5, 8, 4.6, 4.2)
-        tail_c = poly_mask([(0.5, 3), (7, 5), (8, 8), (3, 7.5)])
-        tail_l = poly_mask([(0.5, 13), (7, 11), (8, 8), (3, 8.5)])
-        cv.shade(tail_c, CYAN, grad=lambda x, y: 2)
-        cv.shade(tail_l, LIME, grad=lambda x, y: 2)
-        for (x, y) in head:
-            cv.px(x, y, (CYAN if y < 8 else LIME)[3 if math.hypot(x + .5 - 11, y + .5 - 8) < 2.8 else 2])
-        for (x, y) in ell_mask(11.5, 8, 2, 1.8):
-            cv.px(x, y, WHITE)
-        _halo(cv, head | tail_c | tail_l, "#c8f8f0", 60)
+        return unbound_flame()
     return cv.img
 
 
@@ -1277,40 +1394,39 @@ def mirror_shard():
 
 
 def lapis_bead():
-    """A bead of the Narrow Way's walls (Kheperu's third boss phase): lapis cut long, like the
-    beads of an old collar, a cyan light in its heart, banded with gold across its middle, falling
-    point first. Fired side by side, row after row, they make the walls of the way."""
+    """A bead of the Narrow Way's walls: lapis lazuli cut long, as an old collar's beads, its
+    blue flecked with pyrite's gold, capped in gold at both ends, falling point first. Fired side
+    by side, row after row, they make the walls of the way."""
     cv = Canvas(16, 16)
-    m = poly_mask([(1, 8), (4.5, 4.2), (11.5, 4.2), (15.5, 8), (11.5, 11.8), (4.5, 11.8)])
-    cv.shade(m, LAPIS, grad=lambda x, y: 3 if y < 6.5 else 2 if y < 9.5 else 1)
-    for (x, y) in ell_mask(9, 8, 3.2, 2):
-        cv.px(x, y, CYAN[2])
-    for (x, y) in ell_mask(9.5, 7.6, 1.6, 1):
-        cv.px(x, y, CYAN[3])
-    cv.px(10, 7, WHITE); cv.px(14, 8, CYAN[3])
-    for y in range(5, 12):
-        if (6, y) in m:
-            cv.px(6, y, GOLD[3] if y < 8 else GOLD[2])
-    _halo(cv, m, CYAN[2], 60)
+    body = ell_mask(8, 8, 6.2, 3.6)
+    cv.shade(body, LAPIS_L, grad=lambda x, y: 3 if y < 7 else 2 if y < 9 else 1)
+    for (x, y) in ((5, 7), (9, 9), (11, 6), (7, 10), (12, 8)):
+        if (x, y) in body:
+            cv.px(x, y, GOLD_L[4] if (x + y) % 2 else GOLD_L[3])
+    # the gold caps
+    for (x, y) in body:
+        if x <= 2 or x >= 13:
+            cv.px(x, y, GOLD_L[3] if y < 8 else GOLD_L[2])
+    for y in range(6, 11):
+        if (3, y) in body:
+            cv.px(3, y, GOLD_L[1])
+        if (12, y) in body:
+            cv.px(12, y, GOLD_L[1])
+    cv.px(6, 6, LAPIS_L[4]); cv.px(7, 6, WHITE)
+    cv.px(14, 8, GOLD_L[4])
+    _halo(cv, body, LAPIS_L[2], 30)
     return cv.img
 
 
 def twilight_wisp():
-    """A wisp of his twilight (the Narrow Way's wavy shots): violet fire flying head first, its
-    tail streaming back in his two colours, cyan above and lime below, white at its heart."""
-    up = Canvas(16, 16)
-    flame(up, 8, 15, 14, 8.5, VIOLET, 0, seed=7)
-    for (x, y) in ell_mask(8, 11.8, 2, 2):
-        up.px(x, y, WHITE)
-    img = up.img.rotate(90)
+    """A wisp of his twilight (the Narrow Way's wavy shots): violet fire flying head first, a
+    rose-white heart, its tongues' last licks his blue and green."""
     cv = Canvas(16, 16)
-    cv.img.paste(img, (0, 0), img)
-    m = {(x, y) for y in range(16) for x in range(16) if img.getpixel((x, y))[3]}
-    # the tail's last licks take his two colours
+    m = _comet(cv, TWI_L, 10.5, 4.0, 10.5, wave=1.6, fork=2.4, seed=2.4, heart="#fde8ff")
     for (x, y) in m:
-        if x <= 3:
-            cv.px(x, y, CYAN[3] if y < 8 else LIME[3])
-    _halo(cv, m, VIOLET[3], 60)
+        if x <= 2:
+            cv.px(x, y, DJET_L[3] if y < 8 else NEHEH_L[3])
+    _halo(cv, m, TWI_L[2], 30)
     return cv.img
 
 

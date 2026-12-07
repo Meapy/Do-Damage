@@ -854,6 +854,13 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   realm lines' objects). Health is set by `BossStats` with `solo` (60% for one player, 45% more a
   player after). World server and client (XML, sheets, music) deploy together; nothing in Redis.
   Its wiki pages and changelog wait for it to open, and more of its loot is still to come.
+  It repaints its arenas' squares hundreds of times a run, so a square's update count
+  (`WmapTile.UpdateCount`, a byte) now goes round past 255 to 1, and `Player.Update`,
+  `ReplayRecorder` and `SpectatorHub` resend a square when its count differs, not only when it
+  is higher: before, a square repainted past 255 was never sent again (in any world). The
+  opening crawl's text is drawn with `Ui::label_smooth` (`Filter::Smooth`: `sprite.wgsl` samples
+  between texels, within the glyph's own rectangle), so it glides and shrinks without stepping a
+  pixel at a time.
 
 - **Behaviour building blocks from Exalted Sanctum** (2026-12-06; `logic/behaviors/AimedLaser.cs`,
   `BombPattern.cs`, `ShootTurning.cs`, `OrbitSlots.cs`, `CornerHop.cs`, `HpRaise.cs`,

@@ -487,7 +487,7 @@ namespace WorldServer.core.spectate
                     var key = point.X << 16 | point.Y;
                     var known = s.Tiles.TryGetValue(key, out var count);
                     // the void is only sent over ground sent before (as Player.AddSightTile)
-                    if (known ? count >= tile.UpdateCount : tile.TileId == 0xFF)
+                    if (known ? count == tile.UpdateCount : tile.TileId == 0xFF)
                         continue;
                     s.Tiles[key] = tile.UpdateCount;
                     update.Tiles.Add(new TileData(point.X, point.Y, tile.TileId));

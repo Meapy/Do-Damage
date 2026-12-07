@@ -129,15 +129,16 @@ GROUNDS = {
     # the keepers' arenas
     "Duat Marble": ("0xD8D9E4", PLATFORM, True),
     "Duat Ember Ash": ("0x191C24", PLATFORM, True),
-    # the Starwright's marks (its trial, DuatKeepers.cs): green to hold, orange the next, and once
-    # held, molten star-metal, which burns
-    "Duat Forge Mark": ("0x249A30", TRIM, True),
-    "Duat Forge Next": ("0xB45E0C", TRIM, True),
-    "Duat Forged Ash": ("0xD24A10", dict(PLATFORM, MinDamage="110", MaxDamage="140"), True),
+    # the Starwright's castings (its trial, DuatKeepers.cs): pools of molten star-metal, cyan, gold
+    # and white (harmless: it's the forge round the one he keeps that bursts)
+    "Duat Forge Cyan": ("0x3EC8F0", TRIM, True),
+    "Duat Forge Gold": ("0xF2C14E", TRIM, True),
+    "Duat Forge White": ("0xDCE6F4", TRIM, True),
     # the Hall of Weighing glowing where the fire is coming, and the Lake of Fire it turns to, all
     # but its paths (the Weigher's trial)
     "Duat Lake Warning": ("0xE08A40", PLATFORM, True),
-    # the Starwright's hammer's cone, glowing before it comes down (harmless)
+    # the Forge red-hot: the Starwright's hammer's cone before it comes down, and round his pool
+    # before a casting bursts (harmless)
     "Duat Forge Hot": ("0xB4321E", TRIM, True),
     # the Hour Keeper's warnings: orange, red, and black (whoever is on it then is held a second)
     "Duat Hour Warn": ("0xE08A22", TRIM, True),
@@ -154,7 +155,8 @@ GROUNDS = {
     "Duat Void": ("0x050508", dict(PLATFORM, MinDamage="140", MaxDamage="170"), True),
     "Duat Dais Fire": ("0xD24A10", dict(PLATFORM, MinDamage="200", MaxDamage="240", Animate=("Wave", {"dx": "0.25", "dy": "0.25"})), True),
     "Duat Nebula Stone": ("0x0A2D36", PLATFORM, True),
-    "Duat Orrery Brass": ("0x8E5E20", PLATFORM, True),
+    # the Orrery: the night sky's blue, so the Hour Keeper's gold shots stand out on it
+    "Duat Orrery Night": ("0x151D38", PLATFORM, True),
     "Duat Weighing Floor": ("0xA8A396", PLATFORM, True),
     # Kheperu's show of force: the dais's slabs turning through his dark tones while he multiplies
     # (DuatMap.Swirl); never on the map
@@ -166,7 +168,7 @@ GROUNDS = {
     "Duat Chain Inlay": ("0x232733", PLATFORM, True),
     "Duat Scale Inlay": ("0x2C4690", PLATFORM, True),
     "Duat Mirror Inlay": ("0x7890A8", PLATFORM, True),
-    "Duat Hour Inlay": ("0xA57818", PLATFORM, True),
+    "Duat Hour Inlay": ("0x33476E", PLATFORM, True),
     # a keeper's arena once its trial is over: grey passed, red failed (DuatMap.Settle)
     "Duat Spent Stone": ("0x46484E", PLATFORM, True),
     "Duat Spent Inlay": ("0x5E6066", PLATFORM, True),
@@ -242,7 +244,7 @@ def objects(types, s8, s16, s32, c16, c32):
     shots += [(k, figures.shot(k)) for k in ("Wardlight", "Star Ember", "Hour Spark", "Unbound Flame")]
     shots += [("Gold Ray", figures.ray(figures.GOLD)), ("Turquoise Ray", figures.ray(figures.TURQ)), ("Mirror Shard", figures.mirror_shard())]
     shots += [("Seal Slam", figures.seal_slam()), ("Ammit Fang", figures.ammit_fang())]
-    shots += [("Djet Waiting", figures.djet_waiting()), ("Minute Hand", figures.minute_hand())]
+    shots += [("Djet Waiting", figures.djet_waiting()), ("Minute Hand", figures.minute_hand()), ("Hour Orb", figures.hour_orb())]
     shots += [("Lapis Bead", figures.lapis_bead()), ("Twilight Wisp", figures.twilight_wisp())]
     for name, img in shots:
         e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
@@ -287,7 +289,8 @@ def objects(types, s8, s16, s32, c16, c32):
     # (refreshed while it hangs; harmless, an arrow showing the way it will go); 4 a shard's first
     # leg, five tiles before it stops; 5 a lime flame, fast (spirals, and their way back); 6 the
     # Unbound flame (the Veil and the finale); 7 a great aimed shard; the Narrow Way (NarrowWay,
-    # Duat.cs): 8 a bead of its walls, falling in rows, 9 a wisp of twilight weaving down it, slowing
+    # Duat.cs): 8 a bead of its walls, falling in rows (through armour, and breaking it: everyone
+    # is Silenced there), 9 a wisp of twilight weaving down it, slowing
     # whoever it hits (11 and 12 weave tighter and slower, wider and faster), 10 the slow orbs of his rings while
     # it's laid; the Many Forms (ManyForms, DuatForms.cs): 13 and 14 the streams between his forms,
     # cyan and lime, 15 the slow orbs they fire in at the void (none of the Many Forms' shots
@@ -307,7 +310,7 @@ def objects(types, s8, s16, s32, c16, c32):
         foe(5, NEHEH, 180, 95, 2400, 110, effects=[("Sick", 1)]),
         foe(6, "Unbound Flame", 240, 50, 4200, 130, effects=[("Slowed", 1), ("Sick", 1)], trail=(T_BOTH, 0.8, 500), piercing=True),
         foe(7, DJET, 260, 75, 2600, 150, effects=[("Slowed", 2)], trail=(T_DJET, 0.8, 500), piercing=True),
-        foe(8, "Lapis Bead", 120, 45, 7600, 120),
+        foe(8, "Lapis Bead", 100, 45, 7600, 120, effects=[("Armor Broken", 1.5)], piercing=True),
         foe(9, "Twilight Wisp", 180, 55, 6400, 120, amplitude=2.2, frequency=4, effects=[("Slowed", 1.2)], trail=(T_WISP, 0.6, 400), piercing=True),
         foe(10, "Twinflame Orb", 170, 40, 4600, 110),
         foe(11, "Twilight Wisp", 180, 48, 7300, 120, amplitude=1.3, frequency=8, effects=[("Slowed", 1.2)], trail=(T_WISP, 0.6, 400), piercing=True),
@@ -394,24 +397,25 @@ def objects(types, s8, s16, s32, c16, c32):
         foe(3, "Mirror Shard", 170, 70, 1800, 110, boomerang=True, piercing=True),
     ])
     # the Hour Keeper: 0 and 1 its loops, each shot turning a whole circle in its life (4.5 s at 80
-    # degrees a second, five tiles round) and coming back into it, clockwise and back; 2 its aimed
+    # degrees a second, five tiles round) and coming back into it, clockwise and back, through
+    # armour; 2 its aimed
     # volleys, reaching thirteen tiles, so played back they start on its platform; 3 and 4 its
     # small loops (half the size, the other way round, and back); 5 its arms to the corners; 6 the
     # minute hand's needles; 7 the hour hand; 8 the ticks; 9 the pendulum; 10 the rings closing in
     # from the rim as an hour runs back (13.5 tiles in, to just short of it)
     character("The Hour Keeper", row32([figures.hour_keeper(f) for f in range(3)], figures.hour_keeper(3)), 140, hp=110000, defense=50,
               flags=boss_flags, shots=[
-        foe(0, "Hour Spark", 150, 70, 4500, turn=80),
-        foe(1, "Hour Spark", 150, 70, 4500, turn=-80),
-        foe(2, "Twinflame Orb", 180, 100, 1300, piercing=True),
+        foe(0, "Hour Spark", 150, 70, 4500, turn=80, piercing=True),
+        foe(1, "Hour Spark", 150, 70, 4500, turn=-80, piercing=True),
+        foe(2, "Hour Orb", 180, 100, 1300, piercing=True),
         foe(3, "Hour Spark", 140, 70, 2250, 85, turn=-160),
         foe(4, "Hour Spark", 140, 70, 2250, 85, turn=160),
         foe(5, "Hour Spark", 160, 60, 2600, 110),
         foe(6, "Minute Hand", 150, 75, 2100, 110),
-        foe(7, "Twinflame Orb", 190, 55, 2800, 140, piercing=True),
+        foe(7, "Hour Orb", 190, 55, 2800, 140, piercing=True),
         foe(8, "Hour Spark", 130, 40, 3800, 80),
         foe(9, "Hour Spark", 160, 85, 1700, 105),
-        foe(10, "Twinflame Orb", 150, 60, 2150, 110),
+        foe(10, "Hour Orb", 150, 60, 2150, 110),
     ])
     # the Starwright: 0 its embers' spiral (they curve), 1 the sparks its blooms burst into, 2 a
     # bloom's first four tiles, 3 the bellows' fire, 4 its hammer's waves (warned by a cone of hot
@@ -529,7 +533,7 @@ PLATFORMS = [
     ("The Broken Wall", (CX + 4, CY - 76), KEEP_R, 0, "Duat Marble"),
     ("The Hall of Weighing", (CX + 60, CY - 52), KEEP_R, 0, "Duat Weighing Floor"),
     ("The Nebula Shoals", (CX + 50, CY + 54), KEEP_R, 0, "Duat Nebula Stone"),
-    ("The Orrery", (CX - 48, CY + 58), KEEP_R, 0, "Duat Orrery Brass"),
+    ("The Orrery", (CX - 48, CY + 58), KEEP_R, 0, "Duat Orrery Night"),
     ("The Forge of Stars", (CX - 58, CY - 50), KEEP_R, 0, "Duat Ember Ash"),
     # where players arrive: held here, safe, while the opening crawl plays, then on up the way in
     # (or, once the fight has begun, sent on to wherever the others are: DuatConductor)
@@ -581,7 +585,7 @@ def pattern(name, dx, dy, r):
     if r <= 6:
         return "Duat Gold Band" if r - 2.3 <= d < r - 1.3 else None
     if name == "The Forge of Stars":
-        # the Forge all one iron, so the Starwright's marks stand out on it
+        # the Forge all one iron, so the Starwright's pools stand out on it
         return None
     band = "Duat Lapis Band" if name == "The Hall of Weighing" else "Duat Gold Band"
     return band if r - 2.6 <= d < r - 1.6 else None

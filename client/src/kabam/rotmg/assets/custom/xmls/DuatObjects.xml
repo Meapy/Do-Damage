@@ -98,18 +98,25 @@
 			<Index>0x0d</Index>
 		</Texture>
 	</Object>
-	<Object type="0x8F28" id="Lapis Bead">
+	<Object type="0x8F2D" id="Hour Orb">
 		<Class>Projectile</Class>
 		<Texture>
 			<File>duat16x16</File>
 			<Index>0x0e</Index>
 		</Texture>
 	</Object>
-	<Object type="0x8F29" id="Twilight Wisp">
+	<Object type="0x8F28" id="Lapis Bead">
 		<Class>Projectile</Class>
 		<Texture>
 			<File>duat16x16</File>
 			<Index>0x0f</Index>
+		</Texture>
+	</Object>
+	<Object type="0x8F29" id="Twilight Wisp">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>duat16x16</File>
+			<Index>0x10</Index>
 		</Texture>
 	</Object>
 	<Object type="0x8F03" id="Kheperu, the Many-Formed">
@@ -227,11 +234,13 @@
 		</Projectile>
 		<Projectile id="8">
 			<ObjectId>Lapis Bead</ObjectId>
-			<Damage>120</Damage>
+			<Damage>100</Damage>
 			<Speed>45</Speed>
 			<LifetimeMS>7600</LifetimeMS>
 			<Size>120</Size>
 			<MultiHit />
+			<ArmorPiercing />
+			<ConditionEffect duration="1.5">Armor Broken</ConditionEffect>
 		</Projectile>
 		<Projectile id="9">
 			<ObjectId>Twilight Wisp</ObjectId>
@@ -764,6 +773,7 @@
 			<LifetimeMS>4500</LifetimeMS>
 			<Size>100</Size>
 			<MultiHit />
+			<ArmorPiercing />
 			<TurnRate>80</TurnRate>
 		</Projectile>
 		<Projectile id="1">
@@ -773,10 +783,11 @@
 			<LifetimeMS>4500</LifetimeMS>
 			<Size>100</Size>
 			<MultiHit />
+			<ArmorPiercing />
 			<TurnRate>-80</TurnRate>
 		</Projectile>
 		<Projectile id="2">
-			<ObjectId>Twinflame Orb</ObjectId>
+			<ObjectId>Hour Orb</ObjectId>
 			<Damage>180</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>1300</LifetimeMS>
@@ -819,7 +830,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="7">
-			<ObjectId>Twinflame Orb</ObjectId>
+			<ObjectId>Hour Orb</ObjectId>
 			<Damage>190</Damage>
 			<Speed>55</Speed>
 			<LifetimeMS>2800</LifetimeMS>
@@ -844,7 +855,7 @@
 			<MultiHit />
 		</Projectile>
 		<Projectile id="10">
-			<ObjectId>Twinflame Orb</ObjectId>
+			<ObjectId>Hour Orb</ObjectId>
 			<Damage>150</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2150</LifetimeMS>
@@ -1008,21 +1019,9 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>duat8x8</File>
-			<Index>0xf5</Index>
+			<Index>0xf7</Index>
 		</Texture>
 		<Animation prob="1.0">
-			<Frame time="0.15">
-				<Texture>
-					<File>duat8x8</File>
-					<Index>0xf5</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.15">
-				<Texture>
-					<File>duat8x8</File>
-					<Index>0xf6</Index>
-				</Texture>
-			</Frame>
 			<Frame time="0.15">
 				<Texture>
 					<File>duat8x8</File>
@@ -1033,6 +1032,18 @@
 				<Texture>
 					<File>duat8x8</File>
 					<Index>0xf8</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.15">
+				<Texture>
+					<File>duat8x8</File>
+					<Index>0xf9</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.15">
+				<Texture>
+					<File>duat8x8</File>
+					<Index>0xfa</Index>
 				</Texture>
 			</Frame>
 		</Animation>

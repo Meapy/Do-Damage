@@ -644,8 +644,9 @@ namespace WorldServer.core.worlds
 
         /// <summary>Changes squares of the floors while players are here (the Duat's map built as
         /// the run gets there, DuatMap): each floor's ground set (0xFF: none), everyone here told
-        /// at once (FLOOR_TILES), and LAYERS from now on as they are now.</summary>
-        public void SetFloorTiles(IEnumerable<(int Level, int X, int Y, ushort Tile)> tiles)
+        /// at once (FLOOR_TILES), and LAYERS from now on as they are now. With `all`, everyone is
+        /// told every square given, changed or not (to be sure what they see is what's here).</summary>
+        public void SetFloorTiles(IEnumerable<(int Level, int X, int Y, ushort Tile)> tiles, bool all = false)
         {
             if (Levels == null)
                 return;
@@ -655,10 +656,13 @@ namespace WorldServer.core.worlds
                 if (level < 0 || level >= Levels.Count || !Map.Contains(x, y))
                     continue;
                 var tile = Levels[level][x, y];
-                if (tile.TileId == id)
+                if (tile.TileId != id)
+                {
+                    tile.TileId = id;
+                    tile.UpdateCount++;
+                }
+                else if (!all)
                     continue;
-                tile.TileId = id;
-                tile.UpdateCount++;
                 changed.Add(((byte)level, (short)x, (short)y, id));
             }
             if (changed.Count == 0)

@@ -117,6 +117,9 @@ pub enum Filter {
     Grey,
     /// `MoreColorUtil.redFilterMatrix`: cursed.
     Red,
+    /// No colour filter, but drawn smoothly (bilinear) rather than as pixel art: a sprite scaled
+    /// and placed between pixels, as text receding into the distance (`sprite.wgsl`).
+    Smooth,
 }
 
 /// A filter over the whole world (the AIR client's Stage3D post effects).
@@ -815,6 +818,7 @@ impl Renderer {
                 Filter::None => 0.0,
                 Filter::Grey => 1.0,
                 Filter::Red => 2.0,
+                Filter::Smooth => 3.0,
             }],
             page: (src.page as usize % GROUP) as u32,
         });
