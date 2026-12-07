@@ -545,6 +545,14 @@ namespace WorldServer.core.objects
                 return;
             }
 
+            // a dungeon still being tested: only admins go in, whatever brings them (a portal,
+            // /visit, /summon, /back, a party)
+            if (SealedDungeons.WhyAdminsOnly(world.IdName) is { } adminsOnly && !Client.Account.IsAdmin)
+            {
+                SendError(adminsOnly);
+                return;
+            }
+
             Client.Reconnect(new Reconnect()
             {
                 Host = "",

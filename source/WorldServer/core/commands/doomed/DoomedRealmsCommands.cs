@@ -268,6 +268,12 @@ namespace WorldServer.core.commands.doomed
                 target.TeleportPosition(time, player.X, player.Y, true, player.Z);
                 return true;
             }
+            // never a player into a dungeon still being tested (SealedDungeons.WhyAdminsOnly)
+            if (SealedDungeons.WhyAdminsOnly(player.World.IdName) is { } adminsOnly && !target.Client.Account.IsAdmin)
+            {
+                player.SendError($"{target.Name} can't be summoned here. {adminsOnly}");
+                return false;
+            }
             target.SendInfo($"You are being summoned by {player.Name}.");
             // even into an arena game that has started, or a Crucible whose climbs they've used up (free)
             player.World.Invite(target.Client.Account.AccountId, free: true);

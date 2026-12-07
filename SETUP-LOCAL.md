@@ -737,6 +737,22 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Duat, the Black Between: Part II, for admins to test** (2026-12-07; `tools/build_duat.py`
+  with `tools/duat/` (tiles, figures, music), `BehaviorDb.Duat.cs`, `logic/behaviors/Duat*.cs`,
+  `core/objects/DuatReflection.cs`, `Player.Unmade.cs`, `commands/admin/Command.Duat.cs`,
+  `core/worlds/SealedDungeons.cs`): Kheperu, the Many-Formed, and his five keepers, on a temple
+  hung over a river of stars that builds itself as the run goes. Not open to players: only admins
+  go in, by `/dungeon The Duat` or the portal `/spawn the duat portal` puts down (`SealedDungeons`
+  `AdminsOnly`: its portal, `/visit`, `/summon`, `/back`, a party join and a help call all turn
+  everyone else away, and `World.CanEnter` refuses them however they were sent). Remove its entry
+  there to open it. The numbers it holds: messages `FLOOR_TILES` 183 (its map built as the run
+  gets there, `World.SetFloorTiles`); `ShowEffect` 42 (the opening crawl); sky 12
+  (`voidsky::SKY_DUAT`; 11 is the Christmas Nexus); Crucible banner floor 11 and cues 47-63;
+  grounds 0x8E00-0x8E37 and objects 0x8F00-0x8F2C (`tools/duat/types.json`; 0x8E00-0x8E4F are the
+  realm lines' objects). Health is set by `BossStats` with `solo` (60% for one player, 45% more a
+  player after). World server and client (XML, sheets, music) deploy together; nothing in Redis.
+  Its wiki pages and changelog wait for it to open, and more of its loot is still to come.
+
 - **Behaviour building blocks from Exalted Sanctum** (2026-12-06; `logic/behaviors/AimedLaser.cs`,
   `BombPattern.cs`, `ShootTurning.cs`, `OrbitSlots.cs`, `CornerHop.cs`, `HpRaise.cs`,
   `EnemyShot.cs`): ported from [Exalted Sanctum](https://github.com/raymondbweaver/exalted-sanctum)

@@ -40,7 +40,9 @@ dotnet test source\Tests                                                        
   through the dungeon may meet none. Count them in a vault instead: `/spawn 10 <monster>`, then
   `/killall <new monster>` 3 s later reports how many came (it works only in your vault).
 - **The Duat** (`/dungeon The Duat`, or `/spawn the duat portal` anywhere, a vault say, as
-  `/spawn the black between portal` puts down the Black Between's; admins, inside it): `/duat`
+  `/spawn the black between portal` puts down the Black Between's) takes admins only
+  (`SealedDungeons.AdminsOnly`): a second test player must be made admin on the stack's Redis,
+  or its portal, `/visit` and `/summon` turn them away. Inside it, `/duat`
   shows the run; `/duat next
   <part of a keeper's name>` picks the next keeper, `skip` ends Kheperu's boss phase (from his
   first one on, about 22 s after his show of force begins; in his finale, to Dawn at 15%, then to

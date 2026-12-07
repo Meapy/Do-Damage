@@ -217,6 +217,9 @@ namespace WorldServer.core.worlds
         // player who dropped out mid-fight can be brought back
         public bool CanEnter(Client client)
         {
+            // a dungeon still being tested: only admins, however they were sent (SealedDungeons)
+            if (SealedDungeons.WhyAdminsOnly(IdName) != null && !client.Account.IsAdmin)
+                return false;
             var id = client.Account.AccountId;
             if ((!Begun || _comped.ContainsKey(id)) && _invited.TryGetValue(id, out var until))
             {

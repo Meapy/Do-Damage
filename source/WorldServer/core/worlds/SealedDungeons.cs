@@ -22,8 +22,22 @@ namespace WorldServer.core.worlds
             //     "Oryx's Elysium is sealed for now: Oryx the Ascended God is being reworked."),
         };
 
+        // Dungeons still being tested, for admins only by any way at all: /dungeon opens one
+        // (DungeonCommand) and an admin may put down its portal (/spawn), but everyone else is
+        // turned away at the portal, and from a /visit, /summon, /back or party join into one
+        // (Player.Reconnect, World.CanEnter). Remove an entry to let players in.
+        private static readonly (string Dungeon, string Why)[] AdminsOnly =
+        {
+            ("The Duat", "The Duat is still being tested: only admins can go in for now."),
+        };
+
+        // why only admins may go into `dungeon` (a world's IdName), or null
+        public static string WhyAdminsOnly(string dungeon) =>
+            AdminsOnly.FirstOrDefault(s => string.Equals(s.Dungeon, dungeon, StringComparison.OrdinalIgnoreCase)).Why;
+
         public static string WhyDungeon(string dungeon) =>
-            Sealed.FirstOrDefault(s => string.Equals(s.Dungeon, dungeon, StringComparison.OrdinalIgnoreCase)).Why;
+            Sealed.FirstOrDefault(s => string.Equals(s.Dungeon, dungeon, StringComparison.OrdinalIgnoreCase)).Why
+            ?? WhyAdminsOnly(dungeon);
 
         public static string WhyPortal(string portalId) =>
             Sealed.FirstOrDefault(s => string.Equals(s.Portal, portalId, StringComparison.OrdinalIgnoreCase)).Why;
