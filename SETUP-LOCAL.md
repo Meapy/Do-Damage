@@ -737,6 +737,19 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Christmas Oryx replaces Oryx 1 through December** (2026-12-08;
+  `OryxChain`, `World`, `Wmap`, `BehaviorDb.OryxChamber.cs`, `BehaviorDb.DoomedPets.cs`,
+  `Player.UseItem.cs`, `ActivateEffect.cs`, `DoomedRealms.xml` in both copies,
+  `ChristmasOryxTests.cs`): Oryx's Chamber swaps its boss to Oryx the Christmas God in December
+  (UTC), using the full Oryx 1 fight and still opening the Wine Cellar. The old weighted,
+  top-tier-heavy drops are replaced by Oryx 1-tier gear, stat potions, curated Christmas weapons
+  and ornaments, plus a 1% single-item roll from all equippable untiered gear; gear whose existing
+  drop rate is 0.5% or lower has half the selection weight. It also drops the soulbound Lil'
+  Christmas Oryx generator: its base chance is 3% until the first successful personal drop that
+  season, then 0.5% for the rest of December; the Huge pet it grants starts at level 30. On
+  1 January the usual Oryx 1 returns; existing characters and pet data are kept.
+  The world server, client and website; nobody is disconnected and no Redis migration is needed.
+
 - **Revive dead characters from the staff dashboard** (2026-12-08; `website/admin.html`,
   `website/admin.js`, `source/App/Controllers/AdminDashboardController.cs`,
   `source/Shared/database/Database.cs`, `source/Shared/database/character/CharacterRevival.cs`,

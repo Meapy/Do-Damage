@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System;
 
 namespace WorldServer.core.worlds
 {
@@ -10,6 +11,8 @@ namespace WorldServer.core.worlds
     public static class OryxChain
     {
         public const string LastBoss = "Oryx the Ascended God";
+        public const string ChristmasBoss = "Christmas Oryx";
+        public const string ChamberBoss = "Oryx the Mad God 1";
 
         public static readonly Dictionary<string, string> StageBoss = new Dictionary<string, string>
         {
@@ -23,5 +26,12 @@ namespace WorldServer.core.worlds
         };
 
         public static bool IsStage(World world) => world != null && StageBoss.ContainsKey(world.IdName);
+
+        public static string BossFor(string stage, DateTime utcNow)
+        {
+            if (stage == "Oryx's Chamber" && utcNow.Month == 12)
+                return ChristmasBoss;
+            return StageBoss.TryGetValue(stage, out var boss) ? boss : null;
+        }
     }
 }

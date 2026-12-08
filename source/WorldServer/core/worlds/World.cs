@@ -29,6 +29,9 @@ namespace WorldServer.core.worlds
         public const int TEST_ID = -4;
 
         private int NextEntityId;
+        private string _stageBossName;
+
+        public int? StageBossSeasonYear { get; private set; }
 
         public int Id { get; }
         public string IdName { get; set; }
@@ -937,7 +940,12 @@ namespace WorldServer.core.worlds
 
         protected void FromWorldMap(Stream dat)
         {
+            var now = DateTime.UtcNow;
+            _stageBossName = OryxChain.BossFor(IdName, now);
+            StageBossSeasonYear = _stageBossName == OryxChain.ChristmasBoss ? now.Year : null;
             NextEntityId += Map.Load(dat, NextEntityId);
+            if (_stageBossName == OryxChain.ChristmasBoss)
+                Map.ReplaceEntity(OryxChain.ChamberBoss, OryxChain.ChristmasBoss);
             InitMap();
         }
 
@@ -1123,7 +1131,8 @@ namespace WorldServer.core.worlds
         public void BossDied(Enemy boss)
         {
             QuestKills++;
-            if (OryxChain.StageBoss.TryGetValue(IdName, out var stageBoss) && boss.ObjectDesc.IdName == stageBoss)
+            var stageBoss = _stageBossName ?? OryxChain.BossFor(IdName, DateTime.UtcNow);
+            if (stageBoss != null && boss.ObjectDesc.IdName == stageBoss)
             {
                 StageBossDown = true;
                 if (stageBoss == OryxChain.LastBoss)

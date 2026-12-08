@@ -33,7 +33,12 @@ namespace WorldServer.logic.loot
                     lootDef.Item,
                     overrides.Probabilty >= 0 ? overrides.Probabilty : lootDef.Probabilty,
                     overrides.Threshold >= 0 ? overrides.Threshold : lootDef.Threshold, lootDef.Tier, lootDef.ItemType)
-                { OnePlayer = lootDef.OnePlayer });
+                {
+                    OnePlayer = lootDef.OnePlayer,
+                    RepeatProbability = lootDef.RepeatProbability,
+                    SeasonalKey = lootDef.SeasonalKey,
+                    UntieredPool = lootDef.UntieredPool
+                });
             }
         }
     }
@@ -45,6 +50,28 @@ namespace WorldServer.logic.loot
             // a closed dungeon's key doesn't drop (SealedDungeons)
             if (!core.worlds.SealedDungeons.IsSealedItem(item))
                 LootDefs.Add(new LootDef(item, probability, threshold));
+        }
+    }
+
+    public class SeasonalRepeatItemLoot : MobDrops
+    {
+        public SeasonalRepeatItemLoot(string item, string seasonalKey, double probability,
+            double repeatProbability, double threshold = 0)
+        {
+            if (!core.worlds.SealedDungeons.IsSealedItem(item))
+                LootDefs.Add(new LootDef(item, probability, threshold)
+                {
+                    SeasonalKey = seasonalKey,
+                    RepeatProbability = repeatProbability
+                });
+        }
+    }
+
+    public class UntieredItemPoolLoot : MobDrops
+    {
+        public UntieredItemPoolLoot(double probability = 1, double threshold = 0)
+        {
+            LootDefs.Add(new LootDef(null, probability, threshold) { UntieredPool = true });
         }
     }
 

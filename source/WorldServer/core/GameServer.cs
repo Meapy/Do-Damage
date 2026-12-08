@@ -126,6 +126,7 @@ namespace WorldServer.core
             Loot.Initialize(this);
             MobDrops.Initialize(this);
             BehaviorDb.Initialize();
+            Loot.InitializeUntieredPool(this);
             MerchantLists.Initialize(this);
             WorldManager.Initialize();
             InterServerManager.Initialize();

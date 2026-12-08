@@ -33,6 +33,8 @@ namespace Shared.resources
         public readonly int PetHp, PetHpMs, PetMp, PetMpMs;
         /// PermaPet: the damage a second its kit does on one enemy (at PetLevels' 100%).
         public readonly int PetDps;
+        /// PermaPet: grant the pet at its last level when the generator is used.
+        public readonly bool MaxPetLevel;
         public readonly bool NoStack;
         public readonly float Radius;
         public readonly float Range;
@@ -198,6 +200,7 @@ namespace Shared.resources
             MaxTargets = e.GetAttribute<int>("maxTargets");
             PetSize = e.GetAttribute<string>("petSize");
             PetDps = e.GetAttribute<int>("petDps");
+            MaxPetLevel = e.GetAttribute<bool>("maxPetLevel");
             PetHp = e.GetAttribute<int>("petHp");
             PetHpMs = e.GetAttribute<int>("petHpMs");
             PetMp = e.GetAttribute<int>("petMp");

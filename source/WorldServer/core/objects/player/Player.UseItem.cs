@@ -1920,6 +1920,8 @@ namespace WorldServer.core.objects
             PetXp = PetXpOf(PetId, _usedPetData);
             PetGrown = Math.Max(0, _usedPetData?.PetGrown ?? 0);
             PetTune = PetLevels.Untuned(_usedPetData?.PetTune) ? null : PetLevels.Tune(_usedPetData.PetTune);
+            if (eff.MaxPetLevel)
+                PetXp = PetLevels.XpAt(PetMaxLevel(PetId, PetGrown));
             _usedPetData = null;
             SpawnPetIfAttached(World);
             if (old != 0 && old != PetId)
