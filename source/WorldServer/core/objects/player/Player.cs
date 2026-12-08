@@ -344,9 +344,10 @@ namespace WorldServer.core.objects
             XPBoostTime = character.XPBoostTime;
             LDBoostTime = character.LDBoostTime;
 
-            // a skin the account owns (bought, or the Realm Pass's); else the class's own look
+            // a skin the account owns (bought, or the Realm Pass's; any, for an admin); else the
+            // class's own look
             var skinType = (ushort)character.Skin;
-            if (gameData.Skins.ContainsKey(skinType) && account.Skins.Contains(skinType))
+            if (gameData.Skins.ContainsKey(skinType) && account.OwnsSkin(skinType))
             {
                 Skin = character.Skin;
                 Size = gameData.Skins[skinType].Size;
@@ -462,6 +463,9 @@ namespace WorldServer.core.objects
             CurrencyType.Fame => CurrentFame,
             _ => 0,
         };
+
+        // the admin flag or rank 6 (DbAccount.IsAdmin): left out of the Herald's week and the staff dashboard
+        public bool IsAdmin => Client?.Account?.IsAdmin == true;
 
         public int GetMaxedStats()
         {
@@ -622,6 +626,7 @@ namespace WorldServer.core.objects
                 TickCombat();
                 RelicTick();
                 WardTick(ref time);
+                DuatTick(ref time);
                 ChiTick();
                 TributeTick();
                 FrenzyTick();

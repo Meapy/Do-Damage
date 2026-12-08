@@ -79,11 +79,23 @@ namespace Shared.database
             return IsAdmin(values[0], values[1]);
         }
 
-        private static bool IsAdmin(RedisValue admin, RedisValue rank)
+        /// <summary>Whether an account's "admin" and "rank" fields make it an admin.</summary>
+        public static bool IsAdmin(RedisValue admin, RedisValue rank)
         {
             byte[] flag = admin;
             return flag != null && flag.Length > 0 && flag[0] != 0 ||
                 int.TryParse(rank, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value >= (int)RankingType.Admin;
+        }
+
+        /// <summary>The admins among these accounts, read in one batch.</summary>
+        public static HashSet<int> AdminsAmong(IDatabase database, IEnumerable<int> accountIds)
+        {
+            var batch = database.CreateBatch();
+            var reads = accountIds.Where(id => id > 0).Distinct()
+                .Select(id => (Id: id, Values: batch.HashGetAsync($"account.{id}", new RedisValue[] { "admin", "rank" })))
+                .ToList();
+            batch.Execute();
+            return reads.Where(read => IsAdmin(read.Values.Result[0], read.Values.Result[1])).Select(read => read.Id).ToHashSet();
         }
 
         /// <summary>Every admin account's id, read in one batch.</summary>

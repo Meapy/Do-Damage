@@ -1950,11 +1950,18 @@
 "Carry the Feather and the Heart": "Porte la plume et le cœur",
 "Break the Mirror": "Brise le miroir",
 "Before the Hours Run Out": "Avant que les heures ne s'écoulent",
-"Hold the Marks": "Tiens les marques",
+"Keep Three Castings": "Garde trois coulées",
 "The Narrow Way": "La voie étroite",
 "Rebirth": "Renaissance",
 "Dawn": "Aube",
 "Unbound at Last": "Enfin déchaîné",
 "Failed": "Échecs",
-"Pet Impairment: {percent}%": "Familiers affaiblis : {percent} %"
+"Pet Impairment: {percent}%": "Familiers affaiblis : {percent} %",
+"Death fame": "Renommée à la mort",
+"Death fame: {n}": "Renommée à la mort : {n}",
+"What this character's death would give now": "Ce que rapporterait la mort de ce personnage maintenant",
+"Your fame": "Ta renommée",
+"Not earned yet": "Pas encore obtenus",
+"System": "Système",
+"Show in chat": "Afficher dans le chat"
 }

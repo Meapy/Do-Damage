@@ -105,7 +105,7 @@ namespace WorldServer.core.objects
                 if (entity is Player && (entity as Player).CanBeSeenBy(this))
                     continue;
 
-                if (entity is Player || _activeTiles.Contains((int)entity.X, (int)entity.Y))
+                if (entity is Player || StaysInSight((int)entity.X, (int)entity.Y))
                     continue;
 
                 drops.Add(entity.Id);
@@ -117,6 +117,22 @@ namespace WorldServer.core.objects
             if (staticDrops.Count != 0)
                 _ = _newStaticObjects.RemoveWhere(_ => staticDrops.Contains(_.ObjId));
         }
+
+        /// <summary>
+        /// Whether an object the client already has stays with it. Where nothing blocks sight,
+        /// while its tile is in sight. Where walls block sight, while it's within the sight's
+        /// circle at all: coming into sight still takes a line to it (GetNewObjects), but once
+        /// seen, an enemy, a loot bag or a portal doesn't vanish round a corner or behind a pillar,
+        /// where the client still shows the floor it saw.
+        /// </summary>
+        private bool StaysInSight(int x, int y)
+        {
+            if (World.Blocking == 0)
+                return _activeTiles.Contains(x, y);
+            return InSightCircle(x - _sightX, y - _sightY, SightRadius);
+        }
+
+        private static bool InSightCircle(int dx, int dy, int radius) => dx * dx + dy * dy <= radius * radius;
 
         public void HandleStatChanges(object entity, StatChangedEventArgs statChange)
         {
@@ -228,12 +244,14 @@ namespace WorldServer.core.objects
 
             // what the client has of the tile: an array for maps up to 1024 x 1024 (dungeons, the
             // Arena, the Nexus: an index instead of a hash), the dictionary for realms (2048 x 2048
-            // would be 4 MB a player)
+            // would be 4 MB a player). Sent again whenever its count differs from the one sent: the
+            // count goes round past 255 (a floor repainted all fight long, the Duat's dais), and
+            // "less than" would then keep it from being sent until it had climbed back.
             if (map.Width * map.Height <= SeenArrayMax)
             {
                 var seen = _seenArray ??= new byte[map.Width * map.Height];
                 var i = x + y * map.Width;
-                if (seen[i] >= tile.UpdateCount || empty && seen[i] == 0)
+                if (seen[i] == tile.UpdateCount || empty && seen[i] == 0)
                     return;
                 seen[i] = tile.UpdateCount;
             }
@@ -241,7 +259,7 @@ namespace WorldServer.core.objects
             {
                 var hash = x << 16 | y;
                 var sent = _seenTiles.TryGetValue(hash, out var updateCount);
-                if (updateCount >= tile.UpdateCount || empty && !sent)
+                if (sent && updateCount == tile.UpdateCount || empty && !sent)
                     return;
                 _seenTiles[hash] = tile.UpdateCount;
             }
@@ -533,12 +551,12 @@ namespace WorldServer.core.objects
         private static HashSet<IntPoint> Cache(int radius, bool circumferenceCheck)
         {
             var ret = new HashSet<IntPoint>();
-            var radiusSqr = radius * radius;
             var innerSqr = (radius - 2) * (radius - 2);
             for (var x = -radius; x <= radius; x++)
                 for (var y = -radius; y <= radius; y++)
                 {
-                    var flag = x * x + y * y <= radiusSqr;
+                    // the same circle StaysInSight keeps objects in
+                    var flag = InSightCircle(x, y, radius);
                     if (circumferenceCheck)
                         flag &= x * x + y * y > innerSqr;
                     if (flag)

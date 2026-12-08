@@ -81,6 +81,12 @@ namespace WorldServer.core.objects
                     x += (a * d - b * c) * desc.Magnitude;
                     y += (a * c + b * d) * desc.Magnitude;
                 }
+                else if (desc.TurnRate != 0)
+                {
+                    var (tx, ty) = desc.Turned(elapsedTicks, angle, speedMult);
+                    x += tx;
+                    y += ty;
+                }
                 else
                 {
                     if (desc.Boomerang)
@@ -93,7 +99,7 @@ namespace WorldServer.core.objects
                     y += dist * Math.Sin(angle);
                     if (desc.Amplitude != 0)
                     {
-                        var d = desc.Amplitude * Math.Sin(period + (double)elapsedTicks / desc.LifetimeMS * desc.Frequency * 2 * Math.PI);
+                        var d = desc.Amplitude * desc.Sway(period + (double)elapsedTicks / desc.LifetimeMS * desc.Frequency * 2 * Math.PI);
                         x += d * Math.Cos(angle + Math.PI / 2);
                         y += d * Math.Sin(angle + Math.PI / 2);
                     }
@@ -130,6 +136,12 @@ namespace WorldServer.core.objects
                     pX += (x * cos - y * sin) * desc.Magnitude;
                     pY += (x * sin + y * cos) * desc.Magnitude;
                 }
+                else if (desc.TurnRate != 0)
+                {
+                    var (tx, ty) = desc.Turned(elapsed, Angle, speedMult);
+                    pX += tx;
+                    pY += ty;
+                }
                 else
                 {
                     if (desc.Boomerang)
@@ -143,7 +155,7 @@ namespace WorldServer.core.objects
 
                     if (desc.Amplitude != 0.0)
                     {
-                        var deflection = desc.Amplitude * Math.Sin(phase + elapsed / desc.LifetimeMS * desc.Frequency * 2.0 * Math.PI);
+                        var deflection = desc.Amplitude * desc.Sway(phase + elapsed / desc.LifetimeMS * desc.Frequency * 2.0 * Math.PI);
                         pX += deflection * Math.Cos(Angle + Math.PI / 2.0);
                         pY += deflection * Math.Sin(Angle + Math.PI / 2.0);
                     }

@@ -19,6 +19,8 @@ namespace WorldServer.logic
                     )
                 ),
             new TierLoot(1, ItemType.Weapon, 0.2),
+            new TierLoot(0, ItemType.Weapon, 0.12),
+            new TierLoot(0, ItemType.Ring, 0.04),
             new ItemLoot("Health Potion", 0.03),
             new ItemLoot("Toucan Generator", 0.000375)
             )
@@ -33,6 +35,8 @@ namespace WorldServer.logic
                 new Reproduce("Piratess", densityMax: 5)
                 ),
             new TierLoot(1, ItemType.Armor, 0.2),
+            new TierLoot(0, ItemType.Ability, 0.12),
+            new TierLoot(0, ItemType.Ring, 0.04),
             new ItemLoot("Health Potion", 0.03),
             new ItemLoot("Mallard Generator", 0.000375)
             )
@@ -42,6 +46,8 @@ namespace WorldServer.logic
                 new Shoot(10, coolDown: 2000),
                 new Reproduce(densityMax: 5)
                 ),
+            new TierLoot(0, ItemType.Weapon, 0.05),
+            new TierLoot(0, ItemType.Ability, 0.05),
             new ItemLoot("Health Potion", 0.03),
             new ItemLoot("Magic Potion", 0.02)
             )
@@ -62,6 +68,9 @@ namespace WorldServer.logic
                 new Reproduce("Poison Scorpion", coolDown: 10000, densityMax: 10),
                 new Reproduce(densityMax: 2, densityRadius: 40)
                 ),
+            new TierLoot(0, ItemType.Ability, 0.1),
+            new TierLoot(0, ItemType.Ring, 0.06),
+            new TierLoot(1, ItemType.Ring, 0.04),
             new ItemLoot("Health Potion", 0.03),
             new ItemLoot("Magic Potion", 0.02)
             )
@@ -154,6 +163,9 @@ namespace WorldServer.logic
             new TierLoot(1, ItemType.Armor, 0.2),
             new TierLoot(2, ItemType.Weapon, 0.12),
             new TierLoot(2, ItemType.Armor, 0.12),
+            new TierLoot(1, ItemType.Ability, 0.2),
+            new TierLoot(1, ItemType.Ring, 0.1),
+            new TierLoot(2, ItemType.Ability, 0.08),
             new ItemLoot("Health Potion", 0.12),
             new ItemLoot("Magic Potion", 0.14)
             )

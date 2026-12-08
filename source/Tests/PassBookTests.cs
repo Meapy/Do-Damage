@@ -146,6 +146,29 @@ namespace Tests
             Assert.Equal(0, book.WornAura);
         }
 
+        // An admin's book (PassTracker): every cosmetic to wear, none added to what the account owns
+        [Fact]
+        public void AnAdminWearsEveryCosmeticWithoutOwningIt()
+        {
+            var book = Book(Launch);
+            book.OwnsAll = true;
+            var aura = Data.Auras[^1].Id;
+            var fx = Data.PetEffects[^1].Id;
+            Assert.True(book.WearAura(aura).Ok);
+            Assert.Equal(aura, book.WornAura);
+            Assert.True(book.WearColor(Data.Colors[^1].Id).Ok);
+            Assert.Equal(PassCode.PetFxWorn, book.WearPetEffect(fx).Code);
+            Assert.Equal(fx, book.WornPetEffect);
+            Assert.Empty(book.State.Auras);
+            Assert.Empty(book.State.PetEffects);
+            // what the data doesn't have stays refused
+            Assert.False(book.WearAura(250).Ok);
+            // no longer an admin: what they wore without owning it comes off
+            book.OwnsAll = false;
+            Assert.Equal(0, book.WornAura);
+            Assert.Equal(0, book.WornPetEffect);
+        }
+
         [Fact]
         public void PetEffectsOwnedOnceWornAtFirstThenFame()
         {

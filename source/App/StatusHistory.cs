@@ -39,15 +39,12 @@ namespace App
         private static long MinuteOf(DateTime utc) => new DateTimeOffset(utc).ToUnixTimeSeconds() / 60;
         private static string DayOf(DateTime utc) => utc.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 
-        // Players online and whether a public world server is up, right now.
+        // Players online (admins left out: CoreService.PlayersOnline) and whether a public world
+        // server is up, right now.
         public (bool Up, int Players) Current()
         {
-            var servers = _core.GetServerList().Where(_ => !_.AdminOnly).ToList();
-            var players = 0;
-            foreach (var s in servers)
-                if (s.UsageText.Contains('/') && int.TryParse(s.UsageText.Split('/')[0], out var n))
-                    players += n;
-            return (servers.Count > 0, players);
+            var servers = _core.PlayersOnline();
+            return (servers.Count > 0, servers.Sum(_ => _.Players));
         }
 
         private void Sample()

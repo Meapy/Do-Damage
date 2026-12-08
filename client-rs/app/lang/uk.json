@@ -1950,11 +1950,18 @@
 "Carry the Feather and the Heart": "Неси перо і серце",
 "Break the Mirror": "Розбий дзеркало",
 "Before the Hours Run Out": "Поки не спливли години",
-"Hold the Marks": "Утримай знаки",
+"Keep Three Castings": "Збережи три виливки",
 "The Narrow Way": "Вузький шлях",
 "Rebirth": "Відродження",
 "Dawn": "Світанок",
 "Unbound at Last": "Нарешті звільнений",
 "Failed": "Провалено",
-"Pet Impairment: {percent}%": "Улюбленці ослаблені: {percent}%"
+"Pet Impairment: {percent}%": "Улюбленці ослаблені: {percent}%",
+"Death fame": "Слава за смерть",
+"Death fame: {n}": "Слава за смерть: {n}",
+"What this character's death would give now": "Що дала б смерть цього персонажа зараз",
+"Your fame": "Ваша слава",
+"Not earned yet": "Ще не отримані",
+"System": "Система",
+"Show in chat": "Показувати в чаті"
 }

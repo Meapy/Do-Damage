@@ -87,35 +87,146 @@ LEGS = {"right": [".l...l..", "..lll..."], "down": [".l...l..", "..l.....", "...
 
 
 def scepter(head="c", rod="w", hand="s", top="c"):
-    """The scepter in each pose: `top` and `head` its finial, `rod` its shaft, `hand` the hand."""
+    """The scepter in each pose: `top` and `head` its finial, `rod` its shaft, `hand` the hand.
+    As the classes swing theirs (players.png's Warrior and Rogue): drawn back over the shoulder
+    (frame 4), then thrust out facing right, or swung down in front of him facing us and past his
+    side seen from behind (frame 5)."""
     return {
         "right": {
             "weapon": [(7, 0, top), (7, 1, head), (7, 2, rod), (7, 3, rod), (7, 4, hand), (7, 5, rod)],
-            "raise": [(7, 0, head), (7, 1, rod), (7, 2, rod), (7, 3, hand), (7, 4, rod)],
+            "raise": [(6, 0, top), (6, 1, head), (7, 2, rod), (7, 3, hand), (7, 4, rod)],
             "strike": [(6, 4, hand), (7, 4, rod), (8, 4, rod), (9, 4, rod), (10, 3, top), (10, 4, head),
                        (10, 5, top), (11, 4, top)],
+            "hand": hand,
         },
         "down": {
             "weapon": [(7, 1, top), (7, 2, head), (7, 3, rod), (7, 4, hand), (7, 5, rod)],
             "raise": [(7, 0, top), (7, 1, head), (7, 2, rod), (7, 3, hand), (7, 4, rod)],
-            "strike": [(7, 4, hand), (7, 5, rod), (7, 6, head), (7, 7, top), (6, 7, top)],
+            "strike": [(7, 3, rod), (7, 4, hand), (6, 5, rod), (5, 6, rod), (4, 7, head), (3, 7, top)],
+            "hand": hand,
         },
         "up": {
             "weapon": [(0, 1, top), (0, 2, head), (0, 3, rod), (0, 4, hand), (0, 5, rod)],
             "raise": [(0, 0, top), (0, 1, head), (0, 2, rod), (0, 3, hand), (0, 4, rod)],
-            "strike": [(0, 3, hand), (0, 2, rod), (0, 1, head), (0, 0, top), (1, 0, top)],
+            "strike": [(1, 4, rod), (1, 5, hand), (1, 6, rod), (0, 7, head), (1, 7, top)],
+            "hand": hand,
         },
     }
 
 
-def figure(name, look, colors, mask, right, down, up, weapon=None, legs=None):
+def _shift(weapon, dx, dy):
+    return [(x + dx, y + dy, ch) for x, y, ch in weapon]
+
+
+def _clear(body, cells):
+    """Whether the body leaves these cells empty (rows 0 to 6; the feet's row is the frame's)."""
+    return all(0 <= x < 8 and (y >= 7 or body[y][x] == ".") for x, y in cells)
+
+
+def _lift(grid, letters, cols):
+    """Wings beating: in these columns each pixel of these letters a row higher, where that's
+    empty or wing (else it stays), what they leave empty."""
+    for x in cols:
+        col = [grid[y][x] for y in range(7)]
+        new = ["." if c in letters else c for c in col]
+        for y, c in enumerate(col):
+            if c in letters:
+                if y > 0 and (col[y - 1] == "." or col[y - 1] in letters):
+                    new[y - 1] = c
+                else:
+                    new[y] = c
+        for y in range(7):
+            grid[y][x] = new[y]
+
+
+def animate(fig):
+    """The body's part in each frame, as the classes' own sprites move (players.png's Rogue and
+    Warrior): walking, the arms swing (a hand comes in, a shoulder turns away, the weapon held in a
+    column or dropped a row); attacking, the free arm swings with the blow and, facing right, the
+    feet step into it, so a figure shooting as it walks isn't left still but for its weapon. Each
+    move is made only where the figure has the parts for it (a hand of the weapon's colour at the
+    end of the arm, room for the weapon). A figure's `wings` (letters) beat: lifted a row at its
+    sides on a step and as it draws back, for the Vaelith, whose arms are mail and don't swing."""
+    wings = fig.get("wings", ())
+    sides = {"right": [0], "down": [0, 6], "up": [1, 7]}
+    for way in ("right", "down", "up"):
+        d = fig[way]
+        body, legs, hand = d["body"], d["legs"], d["hand"]
+        rest = d["weapon"]
+        g = lambda: [list(r) for r in body]  # noqa: E731
+        rows = lambda grid: ["".join(r) for r in grid]  # noqa: E731
+        drop = _shift(rest, 0, 1)
+        poses = {}
+        if way == "right":
+            inward = _shift(rest, -1, 0)
+            step = g()
+            # the back hand swings forward a column, its shoulder turned away
+            if step[5][0] == hand and step[5][1] == ".":
+                step[5][0], step[5][1], step[4][0] = ".", hand, "."
+            held = inward if _clear(body, [(x, y) for x, y, _ in inward if y < 4]) else drop
+            _lift(step, wings, sides[way])
+            poses[1] = {"body": rows(step), "legs": legs[1], "weapon": held}
+            # the attack: the front foot forward as he draws back, both feet into the thrust
+            feet = list(legs[0])
+            front = max(i for i, c in enumerate(feet) if c != ".")
+            if front + 1 < 8:
+                feet[front + 1], feet[front] = feet[front], "."
+            wind = "".join(feet)
+            lunge = wind[1:] + "." if wind[0] == "." else wind
+            # and the head leans back with the weapon, then into the blow, where there's room
+            back, blow = g(), g()
+            if all(back[y][0] == "." for y in range(4)):
+                for y in range(4):
+                    back[y] = back[y][1:] + ["."]
+            _lift(back, wings, sides[way])
+            poses[4] = {"body": rows(back), "legs": wind, "weapon": d["raise"]}
+            # the back hand comes up with the blow
+            if blow[5][0] == hand and blow[3][0] == ".":
+                blow[5][0], blow[3][0] = ".", hand
+            if all(blow[y][7] == "." for y in range(4)):
+                for y in range(4):
+                    blow[y] = ["."] + blow[y][:7]
+            poses[5] = {"body": rows(blow), "legs": lunge, "weapon": d["strike"]}
+        else:
+            # facing us the weapon is in the right hand at column 7 and the left hand at column 0;
+            # seen from behind, the other way round
+            near, far, side = (7, 0, -1) if way == "down" else (0, 7, 1)
+            inward = _shift(rest, side, 0)
+            one, two = g(), g()
+            # step one: the free arm swings back (its shoulder turned away), the weapon held in
+            if one[5][far] == hand and one[4][far] != ".":
+                one[4][far] = "."
+            held = inward if _clear(body, [(x, y) for x, y, _ in inward if y < 4]) else rest
+            poses[1] = {"body": rows(one), "legs": legs[1], "weapon": held}
+            # step two: both arms swing down a row, the weapon with them
+            inner = far - side
+            if two[5][far] == hand and two[5][inner] == "." and two[4][far] != ".":
+                two[5][far], two[5][inner], two[4][far] = two[4][far], hand, "."
+            shoulder = near + side
+            if two[4][shoulder] not in (".",) + tuple(wings) and two[5][shoulder] == ".":
+                two[5][shoulder], two[4][shoulder] = two[4][shoulder], "."
+            _lift(two, wings, sides[way])
+            poses[2] = {"body": rows(two), "legs": legs[2], "weapon": drop}
+            back = g()
+            _lift(back, wings, sides[way])
+            poses[4] = {"body": rows(back), "legs": legs[0], "weapon": d["raise"]}
+            blow = g()
+            # the free hand comes up with the blow
+            if blow[5][far] == hand and blow[4][far] != ".":
+                blow[4][far], blow[5][far] = hand, "."
+            poses[5] = {"body": rows(blow), "legs": legs[0], "weapon": d["strike"]}
+        d["poses"] = poses
+
+
+def figure(name, look, colors, mask, right, down, up, weapon=None, legs=None, wings=()):
     w = weapon or scepter()
     lg = legs or LEGS
     out = {"name": name, "look": look, "colors": dict(colors, s=colors.get("s", SKIN), g=0x000000),
-           "mask": mask}
+           "mask": mask, "wings": wings}
     for way, body in (("right", right), ("down", down), ("up", up)):
         assert len(body) == 7 and all(len(r) == 8 for r in body), (name, way, body)
         out[way] = dict(w[way], body=body, legs=lg[way])
+    animate(out)
     return out
 
 

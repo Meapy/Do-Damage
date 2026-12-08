@@ -208,6 +208,23 @@ namespace WorldServer.core.objects
             MineAssist = assists.Where(a => a.Item1 == this).Select(a => a.Item2).FirstOrDefault()
         };
 
+        // What a death now would pay (the Records' Death fame), as Database.Death sums it: the fame,
+        // the bonuses met and not, and the total, against the best fame of the account's
+        // characters before (read afresh, as a death reads it).
+        public void SendDeathFame()
+        {
+            var stats = FameCounter?.Stats;
+            if (stats == null || Client?.Account == null || Client.Character == null)
+                return;
+            var classStats = new Shared.database.character.DbClassStats(Client.Account);
+            var bestFames = classStats.AllKeys.Select(x => classStats[ushort.Parse(x)].BestFame).ToArray();
+            var equipped = Enumerable.Range(0, 4).Select(i => Inventory[i]?.ObjectType ?? (ushort)0xffff).ToArray();
+            var character = new Shared.CharacterModel { Id = Client.Character.CharId, Level = Level, Maxed = GetMaxedStats() };
+            var (total, lines) = stats.Expected(GameServer.Resources.GameData, character, Fame, equipped,
+                bestFames.Length > 0 ? bestFames.Max() : (int?)null);
+            Client.SendPacket(new DeathFame { BaseFame = Fame, Total = total, Lines = lines.ToArray() });
+        }
+
         // The fame records (FameStats.Write: an id byte and a count each), when they change.
         private void SendFameStats()
         {
@@ -237,7 +254,7 @@ namespace WorldServer.core.objects
                 Quests?.Event(new QuestEvent(QuestEvents.Level));
                 if (Level == 20)
                 {
-                    WorldServer.core.WeeklyStats.Count(DbWeeklyStats.CharactersLevel20);
+                    WorldServer.core.WeeklyStats.Count(this, DbWeeklyStats.CharactersLevel20);
                     Quests?.CheckClasses();
                 }
 

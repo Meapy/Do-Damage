@@ -23,7 +23,6 @@ SAND = ("#3c2e1e", "#5c4930", "#7e6847", "#a18a62", "#c0aa7e", "#dccb9e")
 # the ways' sandstone, in the night: greyer and darker than the hall's
 DUSK_SAND = ("#2a2420", "#3e352c", "#564a3c", "#6c5e4a", "#84745a", "#9c8a6c")
 MARBLE = ("#8e90a4", "#a8aabe", "#c2c4d4", "#d8d9e4", "#e8e8f0", "#f8f8fc")
-BRONZE = ("#2a1606", "#4a2c0e", "#6c4416", "#8e5e20", "#b47e34", "#e0aa52")
 IRON = ("#08090c", "#101218", "#191c24", "#232733", "#30364a")
 TEAL = ("#03141a", "#062026", "#0a2d36", "#103e4a", "#1a5664", "#2e7a8a")
 CYAN = ("#06303e", "#0d7590", "#27c6e4", "#a6f6ff")
@@ -327,23 +326,35 @@ def nebula(seed):
     return t
 
 
+# the Orrery's floor: plates of the night sky, deep blue with a star or two in them, so the Hour
+# Keeper's gold shots stand out on it (brass, as they are, they were lost on brass)
+ORRERY_NIGHT = ("#05070f", "#0a0e1e", "#10162c", "#151d38", "#1d2848", "#2a385e")
+
+
 def orrery(seed):
-    # the Orrery: plates of bronze, riveted at their corners, an arc engraved across some
-    t = slab(seed + 7, BRONZE, soft=True)
+    # the Orrery: plates of the night, riveted in silver at their corners, an orbit engraved
+    # across some, a star in others
+    t = slab(seed + 7, ORRERY_NIGHT, soft=True)
     for (x, y) in ((1, 1), (6, 1), (1, 6), (6, 6)):
-        t.set(x, y, BRONZE[5])
-        t.set(x + 1, y + 1, BRONZE[1])
+        t.set(x, y, SILVER[1])
+        t.set(x + 1, y + 1, ORRERY_NIGHT[0])
     if seed % 2 == 1:
         for k in range(2, 7):
-            t.set(k, int(3 + 2.2 * math.sin((k - 2) / 4 * math.pi)), BRONZE[1])
+            t.set(k, int(3 + 2.2 * math.sin((k - 2) / 4 * math.pi)), ORRERY_NIGHT[5])
+    else:
+        rnd = random.Random(seed + 19)
+        x, y = rnd.randint(2, 5), rnd.randint(2, 5)
+        t.set(x, y, SILVER[3])
+        t.set(x + 1, y, SILVER[1])
     return t
 
 
-# the Forge of Stars' floor: dark iron, all one colour, so the Starwright's marks stand out on it
+# the Forge of Stars' floor: dark iron, all one colour, so the Starwright's pools stand out on it
 FORGE_IRON = ("#121419", "#1a1d25", "#22262f", "#282c37", "#323745", "#3c4252")
-# its marks: green to hold, orange the next
-MARK_GREEN = ("#0a3410", "#16601e", "#249a30", "#46cc4e", "#9cf292", "#eaffe4")
-MARK_ORANGE = ("#3a1a04", "#723406", "#b45e0c", "#e8861c", "#ffbe5a", "#fff0c8")
+# his castings' star-metals: cyan, gold and white, molten
+METAL_CYAN = ("#04222e", "#0a4c64", "#1a86a8", "#3ec8f0", "#9ae8ff", "#ffffff")
+METAL_GOLD = ("#3e2606", "#7a5410", "#b88a1c", "#f2c14e", "#ffe08a", "#ffffff")
+METAL_WHITE = ("#4a5468", "#8894aa", "#b8c4d8", "#dce6f4", "#f4f8ff", "#ffffff")
 
 
 def forge(seed):
@@ -354,39 +365,22 @@ def forge(seed):
     return t
 
 
-def forge_mark(ramp):
-    """One of the Starwright's marks: a plate of star-glass glowing in its colour, framed bright,
-    a four-pointed star at its middle."""
+def star_metal(ramp):
+    """A pool of the Starwright's star-metal (his castings): molten, its currents running in its
+    colour, bright where they meet, and a star's glint in it here and there; each picture's
+    currents wrap round, so squares side by side run on into one pool."""
     def draw(seed):
-        rnd = random.Random(seed + 51)
-        t = Tile(ramp[2])
+        rnd = random.Random(seed + 53)
+        t = Tile(ramp[3])
+        ph = seed * 1.9
         for y in range(8):
             for x in range(8):
-                edge = min(x, y, 7 - x, 7 - y)
-                if edge == 0:
-                    c = ramp[4]
-                elif edge == 1:
-                    c = ramp[1]
-                else:
-                    c = ramp[3] if rnd.random() < .3 else ramp[2]
-                t.set(x, y, c)
-        stamp(t, ["..a..", ".aba.", "abcba", ".aba.", "..a.."], {"a": ramp[3], "b": ramp[4], "c": ramp[5]}, 2 - (seed % 2), 2 - (seed % 2))
+                v = (math.sin(2 * math.pi * (x + y) / 8 + ph) + 0.8 * math.sin(2 * math.pi * (x - 2 * y) / 8 - ph * 1.3))
+                t.set(x, y, ramp[2] if v < -1.0 else ramp[3] if v < 0.4 else ramp[4])
+        x, y = rnd.randint(1, 6), rnd.randint(1, 6)
+        stamp(t, [".a.", "aba", ".a."], {"a": ramp[4], "b": ramp[5]}, x - 1, y - 1)
         return t
     return draw
-
-
-def forged(seed):
-    # the Starwright's marks once forged: molten star-metal welling up through the plate (it burns)
-    rnd = random.Random(seed + 31)
-    t = Tile(LAVA[3])
-    for y in range(8):
-        for x in range(8):
-            v = math.sin((x + seed * 2) * 1.3) + math.cos((y - seed) * 1.1) + rnd.random() * 0.8
-            t.set(x, y, LAVA[5] if v > 1.6 else LAVA[4] if v > 0.8 else LAVA[3] if v > -0.4 else LAVA[2])
-    for k in range(8):
-        for (x, y) in ((k, 0), (k, 7), (0, k), (7, k)):
-            t.set(x, y, LAVA[1] if (x + y + seed) % 3 else LAVA[2])
-    return t
 
 
 LAVA = ("#2a0604", "#5a0e06", "#9a2008", "#d24a10", "#f08a20", "#ffd060")
@@ -429,8 +423,8 @@ def lake_of_fire(seed):
 
 
 def forge_hot(seed):
-    # the Forge's iron glowing red-hot in the hammer's cone, before it comes down (the
-    # Starwright's warning; it doesn't burn)
+    # the Forge's iron glowing red-hot: in the hammer's cone before it comes down, and all round
+    # his pool before a casting bursts (the Starwright's warnings; it doesn't burn)
     t = forge(seed)
     for y in range(8):
         for x in range(8):
@@ -449,8 +443,8 @@ HOUR_RED = ("#3e0606", "#6a0c0c", "#9e1616", "#cc2a20", "#f05a44", "#ffb0a0")
 
 
 def hour_glow(ramp):
-    """The Orrery's brass glowing in the colour: a plate lit from within, a ring of the hour round
-    its middle."""
+    """The Orrery's plates glowing in the colour: a plate lit from within, a ring of the hour
+    round its middle."""
     def draw(seed):
         t = orrery(seed)
         for y in range(8):
@@ -463,14 +457,15 @@ def hour_glow(ramp):
 
 
 def hour_dark(seed):
-    # a warning gone black: the brass burnt dark, a faint ring left in it
+    # a warning gone black: a hole in the night, darker than the plates round it, a ring of the
+    # hour's red still smouldering at its edge
     rnd = random.Random(seed + 29)
-    t = Tile("#07070a")
+    t = Tile("#020204")
     for y in range(8):
         for x in range(8):
-            t.set(x, y, rnd.choice(("#07070a", "#0a0a0e", "#0d0c12")))
+            t.set(x, y, rnd.choice(("#020204", "#040406", "#06050a")))
     for (x, y) in ((2, 1), (5, 1), (6, 3), (6, 4), (5, 6), (2, 6), (1, 4), (1, 3)):
-        t.set(x, y, "#2a2230")
+        t.set(x, y, HOUR_RED[2])
     return t
 
 
@@ -562,14 +557,18 @@ def mirror_inlay(seed):
     return t
 
 
+# the Orrery's clock face: steel-blue on the night, quiet, so the gold shots stay the brightest
+# thing on it
+HOUR_STEEL = ("#1e2a48", "#28385c", "#33476e", "#3e5480")
+
+
 def hour_inlay(seed):
-    # gold on the bronze: quieter than the sun's
     rnd = random.Random(seed)
-    t = Tile(GOLD[2])
+    t = Tile(HOUR_STEEL[2])
     for y in range(8):
         for x in range(8):
             r = rnd.random()
-            t.set(x, y, GOLD[2] if r < .55 else GOLD[3] if r < .75 else GOLD[1])
+            t.set(x, y, HOUR_STEEL[2] if r < .55 else HOUR_STEEL[3] if r < .75 else HOUR_STEEL[1])
     return t
 
 
@@ -611,11 +610,11 @@ FLOORS = {
     "Duat Marble": (marble, 8),
     "Duat Weighing Floor": (weighing, 6),
     "Duat Nebula Stone": (nebula, 4),
-    "Duat Orrery Brass": (orrery, 4),
+    "Duat Orrery Night": (orrery, 4),
     "Duat Ember Ash": (forge, 3),
-    "Duat Forged Ash": (forged, 3),
-    "Duat Forge Mark": (forge_mark(MARK_GREEN), 2),
-    "Duat Forge Next": (forge_mark(MARK_ORANGE), 2),
+    "Duat Forge Cyan": (star_metal(METAL_CYAN), 3),
+    "Duat Forge Gold": (star_metal(METAL_GOLD), 3),
+    "Duat Forge White": (star_metal(METAL_WHITE), 3),
     "Duat Lake Warning": (lake_warning, 4),
     "Duat Forge Hot": (forge_hot, 3),
     "Duat Hour Warn": (hour_glow(HOUR_WARN), 3),

@@ -79,21 +79,24 @@ namespace App.Controllers
             var db = _core.Database.Conn;
             var now = DateTime.UtcNow;
             var (counts, monsters) = DbWeeklyStats.Read(db, 8, now);
-            // admins' fame and gold are left out of the totals (not logged now; this takes out what was)
+            // Admins (the flag or rank 6) are left out of everything here, as their tests and
+            // commands would skew it: their fame and gold (not logged now; this takes out what was),
+            // dungeon clears, accounts, players online, gold orders and the weekly dungeon board.
+            // The world servers leave them out of the week's counts (WeeklyStats).
             var admins = AdminAnalytics.AdminAccounts(db);
             var status = _core.Status.Report();
-            var servers = _core.GetServerList()
-                .Where(server => !server.AdminOnly)
+            var servers = _core.PlayersOnline()
                 .Select(server => new
                 {
                     name = server.Name,
-                    players = UsagePart(server.UsageText, 0),
-                    capacity = UsagePart(server.UsageText, 1)
+                    players = server.Players,
+                    capacity = server.Capacity
                 }).ToArray();
 
             var week = QuestPeriods.WeekKey(now);
             var dungeonBoard = db.SortedSetRangeByRankWithScores(
-                DbChampions.WeekKey(week, ChampionTab.WeeklyDungeons), 0, 7, StackExchange.Redis.Order.Descending)
+                DbChampions.WeekKey(week, ChampionTab.WeeklyDungeons), 0, 7 + admins.Length, StackExchange.Redis.Order.Descending)
+                .Where(entry => !admins.Contains((int)entry.Element)).Take(8)
                 .Select(entry =>
                 {
                     var id = (int)entry.Element;
@@ -115,7 +118,7 @@ namespace App.Controllers
             return Ok(new
             {
                 generatedAt = now,
-                accountCount = Math.Max(0, _core.Database.TotalAccounts),
+                accountCount = Math.Max(0, _core.Database.TotalAccounts - admins.Length),
                 onlinePlayers = servers.Sum(server => server.players),
                 servers,
                 status,
@@ -135,7 +138,7 @@ namespace App.Controllers
                     dungeonLeaders = dungeonBoard
                 },
                 economy = EconomyPeriod(db, days, 0, now, admins),
-                popularDungeons = DungeonPeriod(db, days, 0, now),
+                popularDungeons = DungeonPeriod(db, days, 0, now, admins),
                 gold = GoldSummary(db, admins),
                 historyDays = days
             });
@@ -197,7 +200,7 @@ namespace App.Controllers
                 },
                 characters = alive,
                 economy = EconomyPeriod(db, 30, id, now, account.IsAdmin ? new[] { id } : null),
-                popularDungeons = DungeonPeriod(db, 30, id, now),
+                popularDungeons = DungeonPeriod(db, 30, id, now, null),
                 goldPurchases = purchases
             });
         }
@@ -256,12 +259,6 @@ namespace App.Controllers
         };
 
         private void NoStore() => Response.Headers["Cache-Control"] = "no-store";
-
-        private static int UsagePart(string usage, int index)
-        {
-            var parts = (usage ?? "").Split('/');
-            return parts.Length == 2 && int.TryParse(parts[index], out var value) ? value : 0;
-        }
 
         // leaveOut: admins, whose fame and gold aren't shown (for one player's view, that player when an admin)
         private object EconomyPeriod(StackExchange.Redis.IDatabase db, int days, int accountId, DateTime now, int[] leaveOut)
@@ -333,13 +330,23 @@ namespace App.Controllers
             return "Item 0x" + type.ToString("X4", CultureInfo.InvariantCulture);
         }
 
-        private static object DungeonPeriod(StackExchange.Redis.IDatabase db, int days, int accountId, DateTime now)
+        // leaveOut: admins, whose clears logged before they stopped being logged come off the server's totals
+        private static object DungeonPeriod(StackExchange.Redis.IDatabase db, int days, int accountId, DateTime now, int[] leaveOut)
         {
             var totals = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+            void Add(string name, long clears) => totals[name] = totals.TryGetValue(name, out var total) ? total + clears : clears;
             for (var offset = days - 1; offset >= 0; offset--)
-                foreach (var (name, clears) in AdminAnalytics.ReadDungeons(db, now.Date.AddDays(-offset), accountId, 100))
-                    totals[name] = totals.TryGetValue(name, out var total) ? total + clears : clears;
-            return totals.OrderByDescending(entry => entry.Value).Take(12)
+            {
+                var day = now.Date.AddDays(-offset);
+                foreach (var (name, clears) in AdminAnalytics.ReadDungeons(db, day, accountId, 100))
+                    Add(name, clears);
+                if (accountId <= 0 && leaveOut != null)
+                    foreach (var admin in leaveOut)
+                        foreach (var (name, clears) in AdminAnalytics.ReadDungeons(db, day, admin, 100))
+                            if (totals.ContainsKey(name))
+                                Add(name, -clears);
+            }
+            return totals.Where(entry => entry.Value > 0).OrderByDescending(entry => entry.Value).Take(12)
                 .Select(entry => new { name = entry.Key, clears = entry.Value }).ToArray();
         }
 
@@ -347,6 +354,24 @@ namespace App.Controllers
         {
             var sales = db.HashGetAll(GoldStore.SalesKey).ToDictionary(entry => entry.Name.ToString(), entry =>
                 long.TryParse(entry.Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) ? value : 0L);
+            // admins' own orders (tests) come off the totals as shown; the records stay as they are
+            void Less(string field, long by)
+            {
+                if (sales.TryGetValue(field, out var value))
+                    sales[field] = Math.Max(0, value - by);
+            }
+            foreach (var admin in admins)
+                foreach (var order in GoldStore.History(db, admin, GoldStore.HistoryLength))
+                {
+                    if (order.Status != GoldStore.Credited && order.Status != GoldStore.Refunded)
+                        continue;
+                    Less("gold", order.Gold);
+                    Less("orders", 1);
+                    if (decimal.TryParse(order.Price, NumberStyles.Number, CultureInfo.InvariantCulture, out var price))
+                        Less("cents." + order.Currency, (long)Math.Round(price * 100, MidpointRounding.AwayFromZero));
+                    if (order.Status == GoldStore.Refunded)
+                        Less("refunds", 1);
+                }
             var recent = GoldStore.Log(db, 50).Where(entry => !admins.Contains((int)ReadLong(entry, "account"))).Take(12).Select(entry =>
             {
                 var id = ReadLong(entry, "account");

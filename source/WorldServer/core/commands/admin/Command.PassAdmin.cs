@@ -11,7 +11,9 @@ namespace WorldServer.core.commands
     public abstract partial class Command
     {
         // Testing the Realm Pass on a test server: add XP, jump to a tier, make the pass Gilded
-        // without gold, start afresh. The season follows the quests' clock (/questadmin time).
+        // without gold, max it (every tier and Gilded), start afresh. The season follows the
+        // quests' clock (/questadmin time). An admin's pass stays off the Gilded role
+        // (DiscordLinks.IsGilded), and their book lets them wear every cosmetic (PassBook.OwnsAll).
         internal class PassAdminCommand : Command
         {
             public override RankingType RankRequirement => RankingType.Admin;
@@ -23,7 +25,7 @@ namespace WorldServer.core.commands
                 var parts = (args ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
                 if (pass == null || parts.Length == 0)
                 {
-                    player.SendInfo("Usage: /passadmin xp <n> | tier <n> | gilded | reset [all] | time <hours> | look <aura> [skin] | petfx <id>");
+                    player.SendInfo("Usage: /passadmin xp <n> | tier <n> | gilded | max | reset [all] | time <hours> | look <aura> [skin] | petfx <id>");
                     return true;
                 }
                 var book = pass.Book;
@@ -57,6 +59,22 @@ namespace WorldServer.core.commands
                             pass.SendData();
                         player.SendInfo("Your pass is Gilded (no gold taken).");
                         break;
+                    case "max":
+                    {
+                        // every tier reached and the pass Gilded, its rewards to claim in the pass window
+                        if (!book.Active)
+                            return false;
+                        var full = book.Data.Tiers * book.Data.XpPerTier;
+                        if (full > book.State.Xp)
+                            pass.Gain(PassSource.Staff, full - book.State.Xp);
+                        book.State.Xp = Math.Max(book.State.Xp, full);
+                        book.MarkGilded();
+                        pass.Save();
+                        if (pass.Subscribed)
+                            pass.SendData();
+                        player.SendInfo($"Your pass is maxed: tier {book.Tier}, Gilded (no gold taken). Claim its rewards in the pass window.");
+                        break;
+                    }
                     case "reset":
                         pass.ResetState(parts.Length > 1 && parts[1] == "all");
                         player.SendInfo("Your pass starts afresh" + (parts.Length > 1 && parts[1] == "all" ? ", cosmetics and all." : "; your auras, name colours and pet effects are kept."));

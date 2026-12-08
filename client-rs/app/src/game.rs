@@ -110,6 +110,10 @@ pub struct Game {
     /// card's pet page, and when that page last asked for it.
     pub pet_out: Option<bsk_proto::PetPen>,
     pub pet_asked: Option<i32>,
+    /// What our death would pay now (`DeathFame`), for the card's Records page and its Death
+    /// fame panel, and when it was last asked for.
+    pub death_fame: Option<bsk_proto::DeathFame>,
+    pub death_fame_asked: Option<i32>,
     /// Quests, daily rewards and achievements, for the quest log (`quests.rs`).
     pub quest_events: Vec<crate::quests::Event>,
     /// The Realm Pass, for its window and the HUD's button (`pass.rs`).
@@ -217,6 +221,9 @@ pub struct Game {
     pub counts: std::collections::BTreeMap<&'static str, u32>,
     /// Chat, oldest first (kept across worlds, as the AIR client's TextBox is).
     pub chat: Vec<crate::hud::ChatLine>,
+    /// When we last sent a command (a line starting `/`), ms: the server's lines that come in
+    /// the next `REPLY_MS` answer it, and show even while the chat hides the game's own lines.
+    asked_at: i32,
     /// A new version is ready: the next portal's Reconnect is kept in `held` for it, not
     /// followed (see `update.rs`).
     pub hold_reconnect: bool,
@@ -423,6 +430,8 @@ const TELEPORT_REFUSAL_MS: i32 = 3_000;
 
 /// How many chat lines to keep.
 const CHAT_KEEP: usize = 500;
+/// How long after a command the server's lines count as its answer, ms (`Game::asked_at`).
+const REPLY_MS: i32 = 3000;
 
 /// How long a community claim's chat lines wait for its answer before they go anyway (ms).
 const CLAIM_HOLD_MS: i32 = 5000;
@@ -488,6 +497,8 @@ impl Game {
             pet_pen: None,
             pet_out: None,
             pet_asked: None,
+            death_fame: None,
+            death_fame_asked: None,
             quest_events: Vec::new(),
             pass_events: Vec::new(),
             community_events: Vec::new(),
@@ -536,6 +547,7 @@ impl Game {
             last_invisible: i32::MIN / 2,
             counts: Default::default(),
             chat: Vec::new(),
+            asked_at: i32::MIN / 2,
             hold_reconnect: false,
             held: None,
             fallback_to_nexus: false,
@@ -890,6 +902,7 @@ impl Game {
                 self.set_quest_damage(d.object_id, None, hitters, (d.mine, 0), data);
             }
             ServerMessage::FameStats(f) => self.fame_stats = f.stats.iter().map(|s| (s.id, s.value)).collect(),
+            ServerMessage::DeathFame(d) => self.death_fame = Some(d.clone()),
             ServerMessage::QuestDamageFull(d) => {
                 let hitters = full_hitters(d);
                 let mine_assist = d.mine_assist.unwrap_or(0);
@@ -1408,6 +1421,7 @@ impl Game {
             stars,
             title: 0,
             at: now,
+            reply: matches!(name, "" | "&" | "*Help*" | "*Error*") && now.saturating_sub(self.asked_at) <= REPLY_MS,
         });
         if self.chat.len() > CHAT_KEEP {
             self.chat.drain(..self.chat.len() - CHAT_KEEP);
@@ -1419,6 +1433,9 @@ impl Game {
     /// see-through or back, to see what is under them.
     pub fn say(&mut self, text: &str) {
         let text = text.trim();
+        if text.starts_with('/') {
+            self.asked_at = self.now;
+        }
         if let Some(world) = self.world.as_mut().filter(|w| w.levels.is_some() && text.eq_ignore_ascii_case("/floors")) {
             world.see_through = !world.see_through;
             let line = if world.see_through { "The floors are see-through: you can see what is under them." } else { "The floors are solid again." };
@@ -1867,8 +1884,13 @@ impl Game {
         self.send(msg.into());
         if shoots {
             let last_move = self.session.last_move_time().unwrap_or(now);
+            let to_cursor = xml.has("ToCursor");
             let Some(world) = &mut self.world else { return };
-            for p in world.shoot_ability(now, item, angle, last_move, data) {
+            let mut shots = world.shoot_ability(now, item, angle, last_move, data);
+            if to_cursor {
+                world.land_at(&mut shots, x, y, data);
+            }
+            for p in shots {
                 let msg = PlayerShoot {
                     time: now,
                     bullet_id: p.bullet_id,
@@ -2182,6 +2204,11 @@ impl Game {
     /// Ask the Pen Keeper, or have him act (`PetPenActHandler.cs`).
     pub fn pet_pen(&mut self, action: u8, slot: u8) {
         self.send(bsk_proto::PetPenAct { action, slot }.into());
+    }
+
+    /// Ask what our death would pay now (the Records' Death fame), answered by `DeathFame`.
+    pub fn death_fame_ask(&mut self) {
+        self.send(bsk_proto::DeathFameAsk {}.into());
     }
 
     /// Ask for the vault window's contents (`VaultContentsHandler.cs`), or move an item for it.

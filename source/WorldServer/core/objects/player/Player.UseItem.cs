@@ -220,6 +220,14 @@ namespace WorldServer.core.objects
                 return;
             }
 
+            // the Duat's gear: not while its wall still stands or its ka rest, nor a Stabilizer for an
+            // anvil already stable (Player.DuatPowers.cs)
+            if (DuatRefusal(item, entity == this ? slot : -1, pos) is string duatWhy)
+            {
+                Refuse(duatWhy.Length > 0 ? duatWhy : null);
+                return;
+            }
+
             // a halo's forcefield, a censer's ward or a Vaelith's wings (their Invulnerable start) not again before
             // its cooldown is over, as the client waits it out; a little slack for the trip (other abilities'
             // cooldowns are still the client's alone)
@@ -419,6 +427,7 @@ namespace WorldServer.core.objects
                     }
 
                     Activate(clientTime, time, item, slot, pos, objId, useType);
+                    DuatConsumed(item);
                     return;
                 }
 
@@ -432,6 +441,8 @@ namespace WorldServer.core.objects
 
             if (canUse)
             {
+                // the health it was used at (the Seal of the Weighing's heart), before its heals
+                var hpBefore = Health;
                 Activate(clientTime, time, item, slot, pos, objId, useType);
 
                 if (item.SlotType == slotType || (Client.Account.Admin && slot == 1))
@@ -444,6 +455,7 @@ namespace WorldServer.core.objects
                         RealmAbility(item, pos, ref time);
                         BetweenAbility(pos, ref time);
                         CrucibleAbility(pos, ref time);
+                        DuatAbility(pos, hpBefore, ref time);
                     }
                 }
             }
@@ -1110,14 +1122,16 @@ namespace WorldServer.core.objects
             World.BroadcastIfVisible(shoots, ref target);
         }
 
+        // Removes the effect from allies near, or only those with checkExistingEffect. (It made a bit
+        // mask of that effect and cast it to an index, which came out Nothing, so with a check it
+        // never fired: no item uses it with one now, the Speedy-clearing lines of the Book of Geb,
+        // the Botany Book and Holy Water gone, so Speed is never taken.)
         private void AEClearConditionEffectAura(Item item, Position target, ActivateEffect eff)
         {
+            var condition = eff.CheckExistingEffect;
             this.AOE(eff.Range, true, player =>
             {
-                var condition = eff.CheckExistingEffect;
-                ConditionEffectIndex conditions = 0;
-                conditions |= (ConditionEffectIndex)(1 << (Byte)condition.Value);
-                if (!condition.HasValue || player.HasConditionEffect(conditions))
+                if (!condition.HasValue || player.HasConditionEffect(condition.Value))
                     player.RemoveCondition(eff.ConditionEffect.Value);
             });
         }
@@ -1125,12 +1139,7 @@ namespace WorldServer.core.objects
         private void AEClearConditionEffectSelf(Item item, Position target, ActivateEffect eff)
         {
             var condition = eff.CheckExistingEffect;
-            ConditionEffectIndex conditions = 0;
-
-            if (condition.HasValue)
-                conditions |= (ConditionEffectIndex)(1 << (Byte)condition.Value);
-
-            if (!condition.HasValue || HasConditionEffect(conditions))
+            if (!condition.HasValue || HasConditionEffect(condition.Value))
                 RemoveCondition(eff.ConditionEffect.Value);
         }
 

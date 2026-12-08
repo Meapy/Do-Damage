@@ -123,7 +123,7 @@ namespace WorldServer.logic.behaviors
         // - the Weigher of Stars: the scales, a beam across and a pan hanging from each end;
         // - the Mirror of the Ka: its line, north to south, and a ring of silvered glass;
         // - the Hour Keeper: a clock's face, its hours and two hands;
-        // - the Starwright: nothing, his floor all one iron so his marks stand out on it.
+        // - the Starwright: nothing, his floor all one iron so his pools stand out on it.
         private void Motif(string platform, string keeper)
         {
             if (!_pieces.TryGetValue(platform, out var squares) || keeper == "The Starwright")
@@ -347,7 +347,7 @@ namespace WorldServer.logic.behaviors
             "The Broken Wall" => 0xFFE8E8F0,
             "The Hall of Weighing" => DuatUtil.Gold,
             "The Nebula Shoals" => 0xFFC4D2E2,
-            "The Orrery" => 0xFFE8B848,
+            "The Orrery" => 0xFF8AA8E8,
             "The Forge of Stars" => DuatUtil.Cyan,
             DuatLayout.Dais => DuatUtil.Lime,
             _ => DuatUtil.Cyan,
@@ -422,7 +422,7 @@ namespace WorldServer.logic.behaviors
         }
 
         /// <summary>His end: every square of the dais (rim and all) as it was built, whatever a
-        /// phase left painted on it.</summary>
+        /// phase left painted on it, and sent to everyone whether it changed or not.</summary>
         public void ResetDais()
         {
             if (!_pieces.TryGetValue(DuatLayout.Dais, out var dais) || _world.Levels == null)
@@ -432,7 +432,7 @@ namespace WorldServer.logic.behaviors
                 if (l >= 0 && l < _world.Levels.Count && _world.Map.Contains(x, y) && _world.Levels[l][x, y] is { } tile
                     && tile.TileId != g && data.Tiles.TryGetValue(tile.TileId, out var now) && now.MaxDamage > 0)
                     _world.GroundPaintedOver(x, y, tile.TileId);
-            _world.SetFloorTiles(dais);
+            _world.SetFloorTiles(dais, all: true);
             foreach (var player in _world.Players.Values)
                 player.UpdateTiles();
         }

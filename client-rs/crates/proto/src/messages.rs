@@ -373,6 +373,9 @@ messages! {
         177 => DungeonGuide { object_type: u16, x: f32, y: f32, length: i32, points: List16<GuidePoint> },
         // The answer to ReplayKeys 255: this world keeps death replays, so say which keys we hold.
         184 => ReplayKeysWanted {},
+        // The answer to DeathFameAsk: what our death would pay now (the fame, the total, and every
+        // bonus with what it would add, met or not).
+        185 => DeathFame { base_fame: i32, total: i32, lines: List8<FameBonusLine> },
     }
 }
 
@@ -557,5 +560,8 @@ messages! {
         // world, offers them; only once the server answers (ReplayKeysWanted) is each change sent.
         // An older server doesn't know it (one unknown message per world, and no answer).
         184 => ReplayKeys { keys: u8 },
+        // Ask what our death would pay now (the Records' Death fame), answered by DeathFame. An
+        // older server ignores it.
+        185 => DeathFameAsk {},
     }
 }

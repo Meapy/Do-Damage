@@ -10,8 +10,9 @@ namespace WorldServer.logic
     // DuatKeepers.cs): Kheperu, the Many-Formed, in his own universe. The Duat Heart on his dais
     // runs the run (DuatConductor): his show of force, then five rounds of a boss phase on the dais
     // (one of his patterns, 16% of his health) and a keeper on its own platform, which is one of his
-    // trials: its own objective, three minutes (failed, everyone in the Duat is Unmade once more, a
-    // fifth off every stat, and the third failure cancels the run). His first boss phase is the
+    // trials: its own objective, against the clock (DuatConductor.TrialMsFor; failed, everyone
+    // in the Duat is Unmade once more, a fifth off every stat, and the third failure cancels the
+    // run). His first boss phase is the
     // Veil, fought in the shape he wore in the Black Between (the Mysterious One's), which falls
     // away after it; his second the Two Lights; his third the Narrow Way; his last, before the last
     // keeper, the Many Forms. After the last keeper, the Rebirth, and Dawn from 15%; at the end he
@@ -103,12 +104,13 @@ namespace WorldServer.logic
                     // fire from the pools' coming until the dais goes red-hot
                     new State("Lights",
                         new HpToSwitch("Rest"),
-                        new TwoLights(800, aim: 7, aimEvery: 3000),
+                        new TwoLights(400, aim: 7, aimEvery: 3000),
                         new TwinSpiral(200, 7)
                     ),
                     // the Narrow Way (NarrowWay): rings while they get ready; then the dais burns
                     // down to a way down its middle, he goes to its north end and fires its walls
-                    // down it, the way winding from side to side, and wisps weaving down it
+                    // down it, the way winding from side to side, and wisps weaving down it;
+                    // everyone Silenced
                     new State("Narrow",
                         new Taunt(true, "Let us see how well you follow.") { Bubble = false },
                         new HpToSwitch("Rest"),
@@ -154,8 +156,8 @@ namespace WorldServer.logic
                     ),
 
                     // ---- the finale, after the last keeper: the Rebirth (Rebirth, DuatRebirth.cs):
-                    // a fifth of his health back, his power escaping him, the chase and the rolled
-                    // sun by turns, everyone Silenced; from 15%, Dawn ----
+                    // a tenth of his health back, his power escaping him, the chase and the rolled
+                    // sun by turns; from 15%, Dawn ----
                     new State("Rebirth",
                         new HpLessTransition(0.03, "Ending"),
                         new Rebirth()
@@ -188,14 +190,20 @@ namespace WorldServer.logic
                             ),
                             new State("Last Form 3",
                                 new Taunt(true, "Come and find it.") { Bubble = false },
-                                new TimedTransition(2500, "Leaving")
+                                new TimedTransition(2500, "Unravelling")
                             )
                         ),
-                        new State("Leaving",
-                            new SetAltTexture(0),
-                            new ChangeSize(-40, 0),
-                            new Flash(0xFFFFFFFF, 0.2, 8),
-                            new TimedTransition(2500, "Gone")
+                        // his last form comes undone: the void in him swells, drawing the mist in
+                        // and splitting with light (the Rust client's look 109), then pops (110)
+                        new State("Unravelling",
+                            new RelicLook(109, 6, 2600, 0xFFB040FF, detail: 32),
+                            new ChangeSize(4, 300),
+                            new Flash(0xFFB040FF, 0.13, 20),
+                            new TimedTransition(2600, "Pop")
+                        ),
+                        new State("Pop",
+                            new RelicLook(110, 10, 2600, 0xFFFF5AD0, detail: 32, shake: true),
+                            new TimedTransition(150, "Gone")
                         ),
                         new State("Gone", new Suicide())
                     )
@@ -241,8 +249,8 @@ namespace WorldServer.logic
             )
 
             // ---- the five keepers: each one a trial (DuatKeepers.cs) ----
-            // the Warden of the Seal (the Broken Wall): its slams, aimed at the nearest and the
-            // furthest, must strike its circling wardstones four times before three of them miss
+            // the Warden of the Seal (the Broken Wall): its slams, each at one player it marks in
+            // gold, must strike its circling wardstones four times before three of them miss
             .Init("The Warden of the Seal", Keeper(
                 new BossStats(160000, 70, 1.0, DuatPerPlayer, solo: DuatSolo),
                 "THE SEAL... HOLDS... NO LONGER.",
@@ -264,7 +272,8 @@ namespace WorldServer.logic
                 new WeighingTrial()
             ))
             // the Mirror of the Ka (the Nebula Shoals): broken before the clock runs out, while what
-            // hits your reflection across its line hits you
+            // hits your reflection across its line hits you; now and then out of reach, firing only
+            // at the reflections
             .Init("The Mirror of the Ka", Keeper(
                 new BossStats(150000, 70, 1.0, DuatPerPlayer, solo: DuatSolo),
                 "You never knew yourself at all.",
@@ -272,7 +281,7 @@ namespace WorldServer.logic
                 new MirrorTrial()
             ))
             // the Hour Keeper (the Orrery): killed before its hours run out; its loops of shots turn
-            // round it like a flower's petals, and each hour plays the last one backwards
+            // round it like a flower's petals, and each hour runs the last one's kind backwards
             .Init("The Hour Keeper", Keeper(
                 new BossStats(110000, 50, 1.0, DuatPerPlayer, solo: DuatSolo),
                 "Your hours are spent.",
@@ -283,10 +292,11 @@ namespace WorldServer.logic
                 },
                 new HourTrial()
             ))
-            // the Starwright (the Forge of Stars): its marks held until they're forged into burning ash
+            // the Starwright (the Forge of Stars): its castings, four pools of star-metal poured three
+            // at a time; stand in the one it keeps, three times of four
             .Init("The Starwright", Keeper(
                 new BossStats(170000, 80, 1.0, DuatPerPlayer, solo: DuatSolo),
-                "Not one of you could hold a mark. Useless.",
+                "Not a casting worth the keeping. Useless.",
                 new IStateChildren[]
                 {
                     new Shoot(0, 8, 45, projectileIndex: 0, fixedAngle: 0, rotateAngle: 13, coolDown: 1000),

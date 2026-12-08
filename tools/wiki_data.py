@@ -974,6 +974,23 @@ def sealed_dungeons():
             re.findall(r'\(\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)"\s*\)', text)}
 
 
+def fame_bonuses():
+    """The death bonuses in the death screen's order (Shared/FameStats.cs): each a dict with its
+    name, what it asks, its share of the fame (0.1 for +10%) and the dungeons it asks to clear
+    (None for one that asks something else)."""
+    text = re.sub(r"//[^\n]*", "", _read(os.path.join(SRC, "Shared", "FameStats.cs")))
+    consts = {k: v for k, v in re.findall(r"(\w+)\s*=\s*(\d+)\s*[,;]", text)}
+    lists = {k: re.findall(r'"([^"]+)"', v) for k, v in
+             re.findall(r"string\[\]\s+(\w+)\s*=\s*\{([^}]*)\}", text)}
+    out = []
+    for name, desc, share, rest in re.findall(
+            r'new FameBonus\(\s*"([^"]+)",\s*\$?"([^"]+)",\s*([\d.]+),\s*([^\n]*)', text):
+        desc = re.sub(r"\{(\w+)\}", lambda m: consts.get(m.group(1), m.group(0)), desc)
+        first = rest.split(")")[0].split(",")[0].strip()
+        out.append({"name": name, "asks": desc, "share": float(share), "dungeons": lists.get(first)})
+    return out
+
+
 def sealed_items():
     return {i for _, i, _ in sealed_dungeons().values()}
 
@@ -1270,7 +1287,8 @@ RANKS = ["Regular", "Donator", "Supporter", "Sponsor", "Sandbox", "Moderator", "
 
 
 def commands():
-    """[(name, alias, rank)] of every chat command, the rank resolved through base classes."""
+    """[(name, alias, rank, path, listed)] of every chat command, the rank resolved through base
+    classes; `listed` False for one /commands leaves out (`ListAsCommand => false`)."""
     found = []
     bases = {}
     blocks = []
@@ -1293,8 +1311,9 @@ def commands():
         b = base
         while rank is None and b in bases:
             b, rank = bases[b][0], bases[b][1]
+        listed = not re.search(r'ListAsCommand\s*=>\s*false', body)
         found.append((name.group(1), alias.group(1) if alias else None, rank or "Regular",
-                      os.path.relpath(path, ROOT).replace(os.sep, "/")))
+                      os.path.relpath(path, ROOT).replace(os.sep, "/"), listed))
     return sorted(found)
 
 

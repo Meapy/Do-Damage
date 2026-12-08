@@ -136,10 +136,11 @@ pub fn draw(ui: &mut Ui, t: i32, (w, h): (f32, f32), now: i32, skippable: bool) 
             Line::Body(t) => (t, base, 0xD8F4FF),
             Line::Gap => continue,
         };
-        // sizes in whole pixels, so the text's pictures are reused as it shrinks
-        let px = (size * k).round().max(6.0);
-        let tw = ui.measure(text, px, true);
-        ui.label_alpha(text, w / 2.0 - tw / 2.0, sy, px, true, color, alpha);
+        // drawn smoothly at its own size, between pixels, so it glides and shrinks without
+        // jumping a pixel or a size at a time
+        let px = (size * k).max(6.0);
+        let tw = ui.measure_smooth(text, px, true);
+        ui.label_smooth(text, w / 2.0 - tw / 2.0, sy, px, true, color, alpha);
     }
 
     // that it can be skipped

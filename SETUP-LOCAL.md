@@ -717,7 +717,7 @@ The private operations dashboard is at `https://dodmg.com/admin.html`; it is not
 
 The Overview shows public-world health and uptime, player counts and capacity, the current week's server activity, popular dungeons, dungeon-clear leaderboard, gold-store totals and a redacted recent payment list. Economy shows the recorded fame/gold adjustments by day and source. Players looks up an exact in-game name and shows account balances, lifetime earned counters, living characters, recent tracked economy and dungeon activity, and gold-store purchase history. Admin-only Testing worlds are excluded from public health counts.
 
-Per-account economy adjustments and credited dungeon clears start collecting when this build is deployed. Those daily Redis records expire after 90 days; the dashboard does not invent earlier history. Fame and gold adjustments include the Marketplace, Realm Pass, Gold Store credits and refunds, shop purchases, and other tagged game rewards and spends. Paid gold orders also appear in the separate Gold Store totals. Admin accounts' fame and gold (the admin flag or rank 6) are not logged, and what was logged before is left out of the server-wide totals, item spending and recent payments; in a Marketplace sale only the admin's side is left out. The Gold Store's sales totals still count admins' paid orders. Current balances, existing lifetime account totals and the existing weekly activity counters remain available. The dashboard does not reveal PayPal addresses or payment identifiers.
+Per-account economy adjustments and credited dungeon clears start collecting when this build is deployed. Those daily Redis records expire after 90 days; the dashboard does not invent earlier history. Fame and gold adjustments include the Marketplace, Realm Pass, Gold Store credits and refunds, shop purchases, and other tagged game rewards and spends. Paid gold orders also appear in the separate Gold Store totals. Admin accounts (the admin flag or rank 6) are left out of everything it shows, as their tests and commands would skew it: their fame and gold are not logged, and what was logged before is left out of the server-wide totals, item spending and recent payments (in a Marketplace sale only the admin's side); their dungeon clears are not logged (`QuestTracker.DungeonCleared`) and those logged before come off Popular dungeons; the account count leaves them out, players online count only those who aren't admins (`CoreService.PlayersOnline`, from the world servers' shared player lists; the status history the website shows counts the same, while the server list players see still counts everyone), the weekly dungeon board skips them, and the Gold Store's totals as shown take off admins' own credited and refunded orders (their last 50; the records stay as they are). The world servers leave them out of the week's activity counters (`WeeklyStats.Count(player, ...)`: deaths, level 20s, characters made, potions, forging, pets, event credits; a kill, a realm event or a completed chain counts only with someone who isn't an admin near or in the world, a dungeon only with one credited, a failed chain only one a non-admin went into; the Herald's week shows the same counts). Current balances and existing lifetime account totals remain available. The dashboard does not reveal PayPal addresses or payment identifiers.
 
 Deploys the account server, world server, Rust client, browser gateway and website. No Redis migration is needed, and nobody is disconnected. The new daily analytics keys are `admin.economy.<yyyyMMdd>`, `admin.economy.<account>.<yyyyMMdd>`, `admin.dungeons.<yyyyMMdd>` and `admin.dungeons.<account>.<yyyyMMdd>`.
 
@@ -737,6 +737,233 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Death bonuses for dungeons, events and maxed stats** (2026-12-07; `Shared/FameStats.cs`,
+  `FameCounter.cs`, `DamageCounter.cs`, `Player.Leveling.cs` `SendDeathFame`,
+  `client-rs/app/src/hud.rs` `draw_death_fame`, `tools/wiki_data.py` `fame_bonuses`,
+  `tools/build_wiki.py` `gen_fame_bonuses`): Ancestor, Pacifist, Thirsty and Mundane are gone.
+  New, after Tunnel Rat: Spelunker (+10%), Pathfinder (+10%) and Conqueror (+15%) for every one
+  of the realm's lesser, greater and hardest dungeons past the classic ten; Elder Delver (+10%,
+  10 Elder clears, `ElderDungeonsCompleted`, stat id 28); Elder Tunnel Rat (+10%) and Elder
+  Conqueror (+15%) for the classic ten's Elder versions and every other Elder dungeon; Event
+  Hunter (+10%, 50 realm event bosses helped, counted as the quests count them,
+  `EventBossesHelped`, id 27); Maxed (+10%, all 8 stats, `CharacterModel.Maxed`, from the
+  character's base stats). The dungeon sets are lists in `FameStats` (the wiki's table reads
+  them); a character keeps which it has cleared as bits, ids 29 to 31, by each dungeon's place in
+  `FameStats.Tracked`, to which dungeons are only ever added (the classic ten go by their old
+  counts). The Records' Death fame adds how far along a bonus is ("(3/14)") and, for an unmet
+  set, a second line of the dungeons still to clear, which the client shows when hovered (an
+  older client shows both lines in the row). `FameStats.Read` passes over an id it doesn't know
+  whole, and reads by the stream's position (`PeekChar` read an id from 0x80 on as text and
+  threw). Dungeons and events count from this update on. World server, account server (the
+  death screen's bonuses) and client together; the server first, as an older server misreads the
+  new ids.
+
+- **`/commands` in groups, admins out of the staff dashboard** (2026-12-07;
+  `UnrankedCommands.cs` `HelpCommand`, `WeeklyStats.cs`, `Player.IsAdmin`,
+  `AdminDashboardController.cs`, `CoreService.PlayersOnline`, `StatusHistory.cs`,
+  `tools/wiki_data.py` `commands`): `/commands` lists everyone's commands, then those of the ranks
+  between (supporters, moderators), then for an admin the Admin-rank ones (`/passadmin`, `/spawn`
+  and the rest, which no list showed), a line each. `/deltatime`, `/imnotguest`, `/nothing` and
+  `/skipcrawl` (the client's) are `ListAsCommand => false`, and the wiki's command list follows
+  that flag. Admins are left out of the dashboard's and the Herald's numbers (Staff dashboard,
+  above). World server and account server.
+
+- **The King and the Vaelith move as they fight** (2026-12-07; `tools/draw_king.py` `animate`,
+  `tools/draw_vaelith.py`, `tools/draw_mechanic_skins.py` `paint_small`): their 8 by 8 frames
+  (the class and its four Armoire skins each) only ever moved the weapon, so walking showed only
+  their dark feet and shooting on the move froze the body. `animate` gives each frame a pose of
+  the whole figure, as the classic Warrior and Rogue move: on a step a hand swings in, a shoulder
+  turns away and the weapon is held in a column or dropped a row; attacking, the weapon is drawn
+  back over the shoulder and swung through (thrust facing right, cut across the front facing us,
+  past the side seen from behind, which fixes the King's north attack), the free hand swings with
+  it and, facing right, the feet step in and the head leans back and into the blow. A Vaelith's
+  wings (each figure's `wings` letters) beat on a step and the draw. `paint_small` takes the
+  poses as an opt-in `poses` key, so the Druid's, Bard's and Mechanic's sprites are unchanged. The
+  Apex Sovereign's north strike points down past her side (it was lost on her gold wing). Only
+  blocks 24 and 31 of the client's `doomed/images/players.png` (and its mask), the 8 by 8 skin
+  sheets and `VaelithSkins16x16.png` change. Client only.
+
+- **Imprint colours, corruption in the ring, icons in the Forge** (2026-12-07;
+  `client-rs/crates/data/src/imprint.rs`, `app/src/hud.rs` `draw_item_marks`, `draw_data_marks`,
+  `app/src/theme.rs` `split_ring`, `five_cuts`, `app/src/forge.rs`, `forge/imprints.rs`,
+  `collection.rs`, `glass.rs`, `screens.rs`, `tools/build_wiki.py`): Misc imprints are orange
+  (`#f7941d`, were purple). Corruption is a part of the slot's ring in purple (`hud::CORRUPTED`,
+  `#a040ff`), after the imprints' colours, so up to five parts (it was a black edge, unseen on the
+  dark slots); five parts meet at fixed points on the straight sides (`theme::FIVE_CUTS`), and a
+  gold line crosses the band at each. Every ring shows it: the inventory, the Enchanter and the
+  Cosmic Anvil, other players' cards and the Scrying Glass, trades, the character list, the
+  graveyard and the death summary (`hud::draw_imprint_marks`, which left it out, is gone). The Forge's
+  slot kinds and the Enchanter's "fits" are outline icons of an item of the kind (an Ascended one first),
+  as the Collection's (`forge::kind_outline`, `kind_item`, `kind_tip`). Client only.
+
+- **Death fame on the Records tab, and fame for Oryx chains** (2026-12-07; `Shared/FameStats.cs`
+  `Expected`, `FameCounter.cs`, `World.cs` `BossDied`, `Player.Leveling.cs` `SendDeathFame`,
+  `DeathFameHandler.cs`, `outgoing/DeathFame.cs`; `client-rs/app/src/hud.rs`, `game.rs`,
+  `main.rs`, `crates/proto`): message `DEATH_FAME` (185) both ways: the client asks while the
+  character card's Records tab shows (every 5 s, 2 s with the breakdown open) and the server
+  answers with the base fame, the total and every bonus (name, description, amount, earned),
+  worked out as a death works them out. New bonuses after Oryx Slayer: Chain Breaker (a chain
+  completed, +10%) and Bane of the Mad God (five, +10%), counted in `FameStats.ChainsCompleted`
+  (stat id 26) for everyone in the world when its stage boss is Oryx the Ascended God; characters
+  from before count from none. World server and client together; an older client never asks.
+
+- **Admins: every cosmetic, a maxed pass, and out of the lists** (2026-12-07;
+  `DbAccount.OwnsSkin`, `PassBook.OwnsAll`, `PassTracker.cs`, `Command.PassAdmin.cs`,
+  `DbSavedDeaths.cs`, `AdminAnalytics.AdminsAmong`, `Player.Death.cs`, `DiscordLinks.cs`): an
+  admin (the flag or rank 6) may wear every skin, aura, name colour and pet effect without owning
+  it (nothing is added to what they own). `/passadmin max` raises the pass to its last tier and
+  gilds it free. Admins' deaths cheated aren't saved to the Legends' Deaths Saved, and those saved
+  before are taken off the list when it's read (`deaths:saved:hidden` keeps the count right); an
+  admin's Gilded pass doesn't give the Discord Gilded role. Recent Deaths still list admins.
+  World server and account server.
+
+- **No item takes Speed** (2026-12-07; `EmbeddedData_EquipCXML.xml` and the client's `Equip.xml`,
+  `Player.UseItem.cs`): the Book of Geb, the Botany Book and Holy Water had a Speedy-clearing line
+  that a broken check kept from ever firing, though their tooltips showed it; the lines are gone
+  and the check (`checkExistingEffect`) fixed. Nothing else used it.
+
+- **The lowest tiers drop again** (2026-12-07; `BehaviorDb.PirateCave.cs`, `BehaviorDb.Shore.cs`,
+  `BehaviorDb.Lowland.cs`): the tier 0 ring (Ring of Minor Defense) dropped from nothing and the
+  T2 abilities and rings, the Spiral Shuriken and the Firebrand Staff were rare. The Pirate Cave
+  (and its Elder form) drops them; the shore's pirates, snakes and scorpions drop tier 0 gear, the
+  Bandits tier 1 and 2 abilities and tier 1 rings, and the lowland mages, the Sandsman King
+  and the Giant Crab tier 2 abilities and rings. The shore and lowland monsters are Realm 2's low
+  lands' too, so every tier 0 to 4 item drops in Realm 2. World server only.
+
+- **Objects stay in sight once seen, in dungeons** (2026-12-07;
+  `core/objects/player/Player.Update.cs`, `StaysInSight`): where walls block sight
+  (`VisibilityType` 1 and 2, nearly every dungeon), an enemy, loot bag or portal the client has is
+  kept while it's within the player's sight radius, rather than dropped as soon as no line reaches
+  its tile (the end of a wall, a corner or a pillar between): the client keeps the floor it saw,
+  so they seemed to vanish from a room still on screen. Coming into sight still takes a line to
+  the object, so unexplored rooms stay hidden. Worlds without line of sight (the realms, the
+  Nexus) are unchanged. World server only; nothing in Redis.
+
+- **The chat's Show in chat list** (2026-12-07; `client-rs/app/src/hud.rs` `ChatKind`,
+  `draw_show_button`, `draw_show_menu`; `options.rs` `chatHidden`; `game.rs` `asked_at`): a menu
+  button (three bars) at the chat box's right end, while typing, opens a list of the kinds of
+  line to show: the four channels (`channel_of`), Whispers (a recipient that's a player's name)
+  and System, the game's own lines in Local (named "", "&", `*Client*`, `*Help*`, `*Error*`,
+  `#...` or `@...`: notices, NPCs, bosses, the Support Bot). All shown to begin with; the kinds
+  unticked are saved as a bit mask, so one added later shows. A line among "", "&", `*Help*` and `*Error*` within 3 s of a
+  command we sent is its answer (`ChatLine::reply`) and shows whatever is hidden. The channel
+  tabs above the box still pick where a line goes. Client only.
+
+- **The vault's sea** (2026-12-07; `tools/build_vault.py` `SEA_MARGIN`, `pad`): the vault map has 24
+  squares of sea round the island (it had 2), so its shores show sea to a 1920-pixel-wide screen
+  at the furthest zoom, not the void. Only the map changed (`Vault Garden.jm`, 94x106);
+  `VaultWorld` finds its chests and spawn by region.
+
+- **The Black Between's gear, the owner's changes** (2026-12-07; `tools/build_black_between.py`
+  `ITEM_SPECS`, `Player.BetweenPowers.cs`, `Enemy.Bleed`, `BehaviorDb.BlackBetween.cs`
+  `FamilyGear`; the Rust client's `World::land_at`): the Trinity Trap's three stages do twice as
+  much (600, 600, 400 and a 900 bleed), +6 Dexterity. The Quiver of the Solar Cyclone: twice the
+  damage (arrow 680, burst 4,000, sunsparks 600), no `Cooldown`, `<PassesCover/>` on the arrow, and
+  `<ToCursor/>` on the item: the client cuts the arrow's flight to end at the cursor (`land_at`),
+  and `BetweenShot` takes where the ability was used (`_cycloneTarget`, set by `BetweenAbility`
+  just before the shot comes) and the first square that stops a shot (`StopsShot`, as
+  `TurretShots.Blocked`) to know where it comes down. The Prism's dusk bolts pierce armour, +8
+  Dexterity. The Cloak gives Invulnerable 1.5 s (an `<Activate>`; its cooldown is still 1.5 s). The
+  Vial: no ground marks before its splashes, the four round it 1.3 tiles out and the four more 2.2
+  out (were 3.5 and 6.5; each 3 across, so both rings cover the middle), and one throw's bleeds add
+  up (`Enemy.Bleed`'s `stack`: what the running bleed still owed is added when the new one has the
+  same stack; another throw's starts again). The six drop at 1 in 75 each (was 1 in 100). World
+  server and client (XML and the quiver's flight) deploy together; nothing in Redis.
+
+- **The Black Between's gear redrawn** (2026-12-07; `tools/black_between/items16.py`,
+  `tools/build_black_between.py`, the Rust client's `particles/between.rs`,
+  `Player.BetweenPowers.cs` `BetweenFx`): the six icons are 16x16 on `blackBetween16x16` and the
+  gear has its own shots (Cyclone Spark, Veil Bolt, Dawnblade; the bosses and pets keep Sunspark,
+  Dusk Bolt and Dawn Sword). Each power sends a `ShowEffect` Relic look (104 the quiver's burst,
+  105 the Trinity Trap by `ObjectType`: 3 its flight, 0 lightning, 4 a bolt on an enemy, 1 veil, 2
+  rift; 106 the cloak's landing, 107 the helm, 108 a Prism decoy's cast) before the plain throw,
+  bursts and lightning, which the new client then leaves out. Try them with the client's
+  `--effect 304` to `308`.
+
+- **Kheperu's end, undone into the void** (2026-12-07; `tools/duat/figures.py` `void_form`,
+  `tools/build_duat.py`, `BehaviorDb.Duat.cs`, `logic/behaviors/RelicLook.cs`, the Rust client's
+  `particles/between.rs`): his last form (AltTexture 2 on `duatChars32x32`, a scarab before) is
+  `figures.kheperu` drawn in the void's colours (`VOID_COLOURS`, swapped for the module's own
+  while it draws), with the eclipse's pink rim, a third eye, a galaxy over his apron and mist off
+  his edges. After "Come and find it." he no longer shrinks back into the scarab: `Unravelling`
+  (2.6 s) grows him to 300% and flashes him violet, `Pop` shakes the screen, then `Gone` as
+  before. Each sends a Relic look by `RelicLook` (new: a look on its host as the state starts,
+  `detail` its `ObjectType`, `shake` an Earthquake with it): 109 the swell (the void pooling under
+  him, his mist drawn in, cracks of light splitting out of him) and 110 the pop (a flash, rays, a
+  shell of the void, his mist thrown wide); their `ObjectType`, 32, is his sprite's width, for how
+  tall he stands. Older clients see the flash and the shake. Try them with `--effect 309` (both,
+  at his size) and `310`. World server and client deploy together; nothing in Redis.
+
+- **Kheperu's bow and dagger, the Duat's first whites** (2026-12-07; `tools/build_duat.py`
+  `whites`, `tools/duat/items16.py`, `ProjectileDesc.cs`, `ValidatedProjectile.cs`, the Rust
+  client's `data/src/object.rs` and `world/src/combat.rs`): their icons and shots are 16x16 on
+  `duat16x16`, drawn as big as 8x8 ones. The Bow of the Rolling Sun (slot 3) shoots as the Admin
+  Bow does: six arrows 6 degrees apart, `Amplitude` 0.27, speed 180 for 600 ms, `MultiHit` and
+  `PassesCover`, 100 each, rate 1.04, +8 Attack +10 Dexterity. Standing on the Training Dummy, a
+  maxed Archer does 9,070 a second with it (the Enthroned Bow 4,550 there). The Dagger of the Two
+  Eternities (slot 2) fires two shots from the same point (`ArcGap` 0, `VolleyProjectiles` 0,1:
+  the Fang of Djet and the Fang of Neheh), 165-195 each, rate 1.15, speed 140 for 400 ms (a tiered
+  dagger's 5.6 tiles), `Amplitude` 0.55, `Frequency` 2.5 and the new `<ZigZag/>`, +8 Attack +10
+  Dexterity. A maxed Rogue does about 6,000 a second with it (the Enthroned Dagger about 3,300,
+  the Corruption Cutter 4,000). `<ZigZag/>` makes a shot's sideways sway go in straight strokes
+  (a triangle wave) instead of a sine, `ProjectileDesc.Sway` on the server and the same in
+  `combat.rs`. The pair start on opposite sides, as a staff's do, so they cross and cross again
+  in sharp turns. Types 0x8F2E-0x8F32. The Duat's whites drop at 1 in 50 each (see below). World
+  server and client deploy together: an older client draws a `<ZigZag/>` shot as a wave, and the
+  server checks its hits along the zig-zag.
+
+- **The keepers' whites and the Essence Stabilizer, the rest of the Duat's drops** (2026-12-08;
+  `tools/build_duat.py` `ABILITIES`, `ability()` and `stabilizer()`, `tools/duat/items16.py`,
+  `Player.DuatPowers.cs` and `core/objects/DuatGear.cs` (new), `Duat.cs` `DuatLoot`,
+  `Corruption.cs`, `DbAccount.cs`, the Rust client's `particles/between.rs` and `view.rs`): each
+  player passing a keeper's trial has 1 in 50 at that keeper's white; from Kheperu, 1 in 50 each at
+  his bow and dagger, three or four Greater Potions (never of Life or Mana), five Unstable Essence
+  and, once to each account, the Essence Stabilizer. `DuatLoot.Give` takes a `Spoils` and drops
+  each kind of bag on its own (white, cyan, potions), side by side. What each white does past its
+  numbers is in `Player.DuatPowers.cs`, by its `<RelicPower>`; `DuatRefusal` turns a use away
+  (with a reason in chat), `DuatAbility` runs on a use:
+  - **Star of the Turning Hours** (the Hour Keeper's; a Ninja's star, 100 MP, 3 s): the keeper's
+    flower poured out where it's cast, staying there as you move: four streams of five Golden
+    Hours, 200 each through armour, speed 110 for 1.4 s, each turning 257 degrees a second
+    (`<TurnRate>`, now on a player's shot: `ProjectileDesc.Turned`, and `ValidatedProjectile`
+    checks hits along the circle; the Rust client already turned the Hour Keeper's). About 9,000 a
+    cast on the Training Dummy, where every spark hits.
+  - **Cannon of the Star-Forge** (the Starwright's; a Pirate's cannon, 110 MP): you're paralysed
+    0.5 s while its cone glows on the ground ahead, then four waves of Forge Sparks, 64 each
+    through armour, roll out 80 degrees wide, 11 and 10 by turns so each wave's are between the
+    last's: 5,124 a cast on the dummy for a maxed Pirate. The Realmforged Vile Spirit Cannon's
+    stats, with 60 health and mana to its 61.
+  - **Seal of the Weighing** (the Weigher's; a Paladin's seal, 100 MP): its Feather is the finest
+    seal's (Damaging, Speedy, +10 Wisdom and a 165 heal round you, as `<Activate>`s); used under
+    30% of your health with the heart ready, its Heart heals you to full and gives +20 Vitality and
+    +200 health, Damaging and Armored for 6 s, then rests 30 s. +10 Dexterity (the Seal of
+    Righteous Victory's +5) and its 60 health and mana.
+  - **Shield of the Broken Wall** (the Warden's; a Knight's shield, 100 MP): three squares of the
+    new Warden's Wall across the aim, the middle one 1.5 squares ahead, a whole square a step
+    straight across or on the diagonal, so they always join. `<Static/>` and
+    `<EnemyOccupySquare/>`: every client stops shots on it, monsters' and players', and players
+    walk through. It holds back 500 of monsters' damage (`WardenWall`; the `OtherHit` of a shot on
+    a `WallStone` counts once however many clients saw it) and stands 8 s; the shield refuses
+    until 3 s after it falls.
+  - **Scroll of the Ka** (the Mirror's; a Summoner's scroll, 0 MP, +30 health +90 MP +15
+    Wisdom): two Ka of the Mirror (`KaClone`, wearing the player's look as a reflection does) keep
+    close beside you and fire each weapon shot of yours at half its damage (`KaShoot`), at the
+    enemy your shot is going for (`KaTarget`: the nearest within 1.5 squares of its line). They
+    drink 10 MP a second and none regenerates while they're out (`CanRegenerateMana`); used again,
+    the scroll sends them back; at 0 MP they fade and it rests 8 s. A pet's mana heal still
+    counts: the test stack's Lil' Oryx (about 12 a second) keeps them out. The Rust client draws a
+    `<KaClone/>` object pale violet and see-through.
+  - **Essence Stabilizer**: used from the inventory, the account's Cosmic Anvil is stable for
+    good (`anvilStable`): `Corruption.Roll` takes each value up 2 times in 3 (3 in 4 below zero),
+    not 1 in 2 (0.6). `stabilizerDropped` keeps Kheperu from dropping another, used or not.
+  Their looks are `ShowEffect` Relic 111-117 (`relic::look::FORGE_CONE` to `ANVIL_STABLE`): the
+  cone heating and its waves, the heart beating over you, a wall square rising, struck (cracking)
+  and falling, a ka stepping out and back, the Stabilizer's orb and rings; `--effect 311`-`317`.
+  Types 0x8F33-0x8F3C (the ka, Golden Hour, Forge Spark, the five, the Stabilizer, the wall).
+  World server and client deploy together: an older client draws no looks and the ka as plain
+  copies of the player. Nobody is disconnected; accounts gain `anvilStable` and
+  `stabilizerDropped`, nothing to migrate.
+
 - **The Duat, the Black Between: Part II, for admins to test** (2026-12-07; `tools/build_duat.py`
   with `tools/duat/` (tiles, figures, music), `BehaviorDb.Duat.cs`, `logic/behaviors/Duat*.cs`,
   `core/objects/DuatReflection.cs`, `Player.Unmade.cs`, `commands/admin/Command.Duat.cs`,
@@ -752,6 +979,13 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   realm lines' objects). Health is set by `BossStats` with `solo` (60% for one player, 45% more a
   player after). World server and client (XML, sheets, music) deploy together; nothing in Redis.
   Its wiki pages and changelog wait for it to open, and more of its loot is still to come.
+  It repaints its arenas' squares hundreds of times a run, so a square's update count
+  (`WmapTile.UpdateCount`, a byte) now goes round past 255 to 1, and `Player.Update`,
+  `ReplayRecorder` and `SpectatorHub` resend a square when its count differs, not only when it
+  is higher: before, a square repainted past 255 was never sent again (in any world). The
+  opening crawl's text is drawn with `Ui::label_smooth` (`Filter::Smooth`: `sprite.wgsl` samples
+  between texels, within the glyph's own rectangle), so it glides and shrinks without stepping a
+  pixel at a time.
 
 - **Behaviour building blocks from Exalted Sanctum** (2026-12-06; `logic/behaviors/AimedLaser.cs`,
   `BombPattern.cs`, `ShootTurning.cs`, `OrbitSlots.cs`, `CornerHop.cs`, `HpRaise.cs`,

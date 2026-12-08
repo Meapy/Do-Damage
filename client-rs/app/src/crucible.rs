@@ -141,7 +141,7 @@ const CUES: [&str; 64] = [
     mark("Carry the Feather and the Heart"),
     mark("Break the Mirror"),
     mark("Before the Hours Run Out"),
-    mark("Hold the Marks"),
+    mark("Keep Three Castings"),
     mark("The Narrow Way"),
     mark("Rebirth"),
     mark("Dawn"),

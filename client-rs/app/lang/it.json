@@ -1950,11 +1950,18 @@
 "Carry the Feather and the Heart": "Porta la piuma e il cuore",
 "Break the Mirror": "Spezza lo specchio",
 "Before the Hours Run Out": "Prima che finiscano le ore",
-"Hold the Marks": "Tieni i segni",
+"Keep Three Castings": "Conserva tre colate",
 "The Narrow Way": "La via stretta",
 "Rebirth": "Rinascita",
 "Dawn": "Alba",
 "Unbound at Last": "Finalmente scatenato",
 "Failed": "Fallite",
-"Pet Impairment: {percent}%": "Famigli indeboliti: {percent}%"
+"Pet Impairment: {percent}%": "Famigli indeboliti: {percent}%",
+"Death fame": "Fama alla morte",
+"Death fame: {n}": "Fama alla morte: {n}",
+"What this character's death would give now": "Cosa darebbe ora la morte di questo personaggio",
+"Your fame": "La tua fama",
+"Not earned yet": "Non ancora ottenuti",
+"System": "Sistema",
+"Show in chat": "Mostra nella chat"
 }

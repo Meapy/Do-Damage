@@ -3,8 +3,8 @@
 //! Imprints, `imprints.rs`), every tab a click away from the other.
 //!
 //! Forge: the recipes (`ForgeData`), filtered by what they make (weapons, abilities, armor,
-//! rings and the rest, then by slot type), to untiered gear or each kind's highest tier, or by
-//! name, or to what can be made now; a result
+//! rings and the rest, then by slot type, each kind shown by its outline as the Collection shows
+//! them), to untiered gear or each kind's highest tier, or by name, or to what can be made now; a result
 //! several recipes make is listed once. Picking one shows its ingredients as sockets; the player
 //! puts in items from the inventory (forge shards come from the forge storage, and anything the
 //! inventory lacks from the account's vault chests, `ForgeVault`), forges, and watches the items go into the fire and the forged item come out. Shards: the forge storage (`ForgeShards`), the shards the account has
@@ -32,7 +32,7 @@ use crate::theme::{self, color, Kind};
 use bsk_data::GameData;
 use bsk_proto::{ForgePrice, ForgeRecipe, ForgeShard, ForgeStorageCost};
 use bsk_world::GameObj;
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use winit::keyboard::KeyCode;
 
 /// What the player asked of the forge.
@@ -123,6 +123,34 @@ const CATEGORIES: [(Category, &str); 6] = [
     (Category::Rings, mark("Rings")),
     (Category::Other, mark("Other")),
 ];
+
+/// An item's outline in one colour, centred on (cx, cy), sized for a chip `chip` high: how the
+/// Collection and the Forge show a kind of gear.
+pub(crate) fn kind_outline(ui: &mut Ui, item: u16, cx: f32, cy: f32, chip: f32, rgb: u32) {
+    let tint = bsk_render::Tint { mul: [0.0, 0.0, 0.0, 1.0], add: bsk_render::rgb_f32(rgb) };
+    ui.item_icon_tinted(item as i32, 80, cx, cy, chip * 0.7 / 34.0, tint);
+}
+
+/// A kind's name in a small box over the point (cx, top), while the mouse is on its outline.
+pub(crate) fn kind_tip(ui: &mut Ui, name: &str, cx: f32, top: f32, s: f32) {
+    let size = (12.0 * s).round().max(9.0);
+    let nw = ui.measure(name, size, true);
+    let tip = [cx - nw / 2.0 - 6.0 * s, top - 22.0 * s, nw + 12.0 * s, 20.0 * s];
+    theme::fill(ui.renderer, tip, 5.0 * s, color::CHIP, 0.96);
+    ui.label(name, tip[0] + 6.0 * s, tip[1] + 2.0 * s, size, true, color::TEXT);
+}
+
+/// A piece to draw a slot type's outline from: the Enthroned piece of it (the gear imprints go
+/// on), else the lowest tiered one; found once and kept in `cache`.
+pub(crate) fn kind_item(data: &GameData, cache: &mut HashMap<i32, Option<u16>>, slot: i32) -> Option<u16> {
+    *cache.entry(slot).or_insert_with(|| {
+        data.objects
+            .values()
+            .filter(|d| d.xml.has("Item") && d.xml.int("SlotType", -1) == slot)
+            .min_by_key(|d| (!d.xml.has("Ascended"), d.xml.int("Tier", 99), d.object_type))
+            .map(|d| d.object_type)
+    })
+}
 
 /// A slot type's name on its filter.
 pub(crate) fn slot_name(t: i32) -> &'static str {
@@ -262,6 +290,8 @@ pub struct Forge {
     rect: Option<[f32; 4]>,
     hits: Vec<(Hit, [f32; 4])>,
     hover_item: Option<i32>,
+    /// A piece to draw each slot type's outline from (`kind_item`), found once.
+    kind_items: HashMap<i32, Option<u16>>,
     /// The hovered socket is filled from the vault: the tooltip says so.
     hover_vault: bool,
     /// What the inventory held when last drawn, by slot (the clicks and sockets work on it).
@@ -466,21 +496,20 @@ impl Forge {
         self.row = 0;
     }
 
-    /// The slot types among the recipes of the chosen category, for its second row of filters.
-    fn slot_filters(&self, data: &GameData) -> Vec<i32> {
+    /// The slot types among the recipes of the chosen category, for its second row of filters,
+    /// each with the first recipe's result of it (its outline is the filter).
+    fn slot_filters(&self, data: &GameData) -> Vec<(i32, u16)> {
         if matches!(self.category, Category::All | Category::Other) {
             return Vec::new();
         }
-        let mut slots: Vec<i32> = self
-            .recipes
-            .iter()
-            .map(|r| self.category_of(data, r.result))
-            .filter(|(c, _)| *c == self.category)
-            .map(|(_, s)| s)
-            .collect::<HashSet<_>>()
-            .into_iter()
-            .collect();
-        slots.sort_by_key(|&s| slot_name(s));
+        let mut slots: Vec<(i32, u16)> = Vec::new();
+        for r in &self.recipes {
+            let (c, slot) = self.category_of(data, r.result);
+            if c == self.category && !slots.iter().any(|&(t, _)| t == slot) {
+                slots.push((slot, r.result));
+            }
+        }
+        slots.sort_by_key(|&(t, _)| slot_name(t));
         slots
     }
 
@@ -953,6 +982,19 @@ impl Forge {
         cy + h + gap
     }
 
+    /// A kind of gear (a slot type) as the Collection shows it: `item`'s outline in a chip, its
+    /// name over it while the mouse is on it.
+    #[allow(clippy::too_many_arguments)]
+    fn kind_chip(&mut self, ui: &mut Ui, r: [f32; 4], slot: i32, item: u16, on: bool, mouse: (f64, f64), s: f32, hit: Hit) {
+        let over = inside(r, mouse);
+        theme::fill(ui.renderer, r, 7.0 * s, if on { color::ACCENT } else if over { color::SECONDARY } else { color::CHIP }, 1.0);
+        kind_outline(ui, item, r[0] + r[2] / 2.0, r[1] + r[3] / 2.0, r[3], if on { color::ACCENT_TEXT } else { color::TEXT_DIM });
+        if over {
+            kind_tip(ui, slot_name(slot), r[0] + r[2] / 2.0, r[1], s);
+        }
+        self.hits.push((hit, r));
+    }
+
     fn draw_forge(&mut self, ui: &mut Ui, body: [f32; 4], s: f32, mouse: (f64, f64), now: i32) {
         let font = |size: f32| (size * s).round().max(9.0);
         let left = [body[0], body[1], 324.0 * s, body[3]];
@@ -980,9 +1022,22 @@ impl Forge {
         let mut y = self.chips(ui, left[0], fr[1] + fr[3] + 10.0 * s, left[0] + left[2], &cats, s, mouse);
         let slots = self.slot_filters(ui.data);
         if !slots.is_empty() {
-            let mut items = vec![(Hit::Slot(None), tr("Any").to_owned(), self.slot.is_none())];
-            items.extend(slots.iter().map(|&t| (Hit::Slot(Some(t)), slot_name(t).to_owned(), self.slot == Some(t))));
-            y = self.chips(ui, left[0], y, left[0] + left[2], &items, s, mouse);
+            // "Any", then each kind's outline (its name on hover), as the Collection shows them
+            let (h, gap, size) = (30.0 * s, 5.0 * s, (11.5 * s).round().max(9.0));
+            let aw = ui.measure(tr("Any"), size, true) + 15.0 * s;
+            let ar = [left[0], y, aw, h];
+            self.chip(ui, ar, tr("Any"), self.slot.is_none(), mouse, size);
+            self.hits.push((Hit::Slot(None), ar));
+            let mut x = left[0] + aw + gap;
+            for (t, item) in slots {
+                if x + h > left[0] + left[2] {
+                    x = left[0];
+                    y += h + gap;
+                }
+                self.kind_chip(ui, [x, y, h, h], t, item, self.slot == Some(t), mouse, s, Hit::Slot(Some(t)));
+                x += h + gap;
+            }
+            y += h + gap;
         }
         // The recipes, as many rows as fit above the paging.
         let cell = 54.0 * s;

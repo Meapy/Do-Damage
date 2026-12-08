@@ -201,6 +201,8 @@ struct App {
     chat_scroll: Option<usize>,
     /// Where the lines typed from now on go (the buttons above the chat box, `hud::ChatChannel`).
     chat_channel: hud::ChatChannel,
+    /// The list of kinds the chat shows is open (its menu button's; it closes with the box).
+    chat_menu: bool,
     /// The chat log kept from the last game, for the next (`Game::chat`).
     chat_log: Vec<hud::ChatLine>,
     /// Tab's place in the list of people we've whispered with (`TextBox.currentTeller_`).
@@ -826,7 +828,7 @@ fn apply_action(game: &mut Game, panel: &hud::Panel, action: hud::Action, now: i
         Action::Button(Button::VisitYes) => game.answer_visit(true),
         Action::Button(Button::VisitNo) => game.answer_visit(false),
         Action::Button(Button::Member(_)) => {}
-        Action::Button(Button::Page(_) | Button::Npc(_) | Button::Quests | Button::Pass | Button::Vault | Button::Zoom(_) | Button::CardTab(_) | Button::History | Button::HistoryBoss(_)) => {}
+        Action::Button(Button::Page(_) | Button::Npc(_) | Button::Quests | Button::Pass | Button::Vault | Button::Zoom(_) | Button::CardTab(_) | Button::DeathFame | Button::History | Button::HistoryBoss(_)) => {}
     }
     None
 }
@@ -1198,6 +1200,7 @@ impl App {
                 stars: c.stars,
                 title: c.title,
                 at: now - c.age,
+                reply: false,
             })
             .collect();
         match (r.game, &self.endpoint, &self.account) {
@@ -3021,6 +3024,7 @@ impl App {
                 arena_next: game.arena_next.as_ref(),
                 visit: game.visit.as_ref(),
                 crucible_ask: game.crucible_ask,
+                death_fame: game.death_fame.as_ref(),
                 fame: &game.fame_stats,
                 pet: game.pet_out.as_ref(),
             };
@@ -3402,6 +3406,17 @@ impl App {
             } else {
                 game.pet_asked = None;
             }
+            // the card's Records page: what a death would pay now, asked as it opens and every
+            // 5 s while it shows (every 2 s while its breakdown is open)
+            if self.hud.card_tab == hud::CARD_RECORDS {
+                let every = if self.hud.death_fame_open { 2_000 } else { 5_000 };
+                if game.death_fame_asked.is_none_or(|at| now - at >= every) {
+                    game.death_fame_asked = Some(now);
+                    game.death_fame_ask();
+                }
+            } else {
+                game.death_fame_asked = None;
+            }
             for act in std::mem::take(&mut self.keeper_acts) {
                 log::info!("keeper: {act:?}");
                 match act {
@@ -3603,6 +3618,13 @@ impl App {
                                 self.chat_send.push(format!("/visit {name}"))
                             }
                             hud::ChatClickTarget::Channel(channel) => self.chat_channel = *channel,
+                            hud::ChatClickTarget::ShowMenu => self.chat_menu = !self.chat_menu,
+                            hud::ChatClickTarget::Show(kind) => {
+                                self.settings.chat_hidden ^= kind.bit();
+                                self.chat_scroll = None;
+                                self.settings.save();
+                            }
+                            hud::ChatClickTarget::ShowList => {}
                             hud::ChatClickTarget::Player(name) => {
                                 let here = game.world.as_ref().and_then(|w| {
                                     w.objects.values().find(|o| {
@@ -3715,10 +3737,20 @@ impl App {
             }
             if let (Some((kind, last)), Some(world)) = (&mut self.effect_test, &game.world) {
                 // (the Necromantic items' looks, 101 and up, last longer: every 0.9 s; the Vial of
-                // Cascading Dusk's whole cascade, 243, every 4 s; a boss's arrival mark, 40, every
-                // 1.5 s)
+                // Cascading Dusk's whole cascade, 243, and the Trinity Trap's whole throw, 305,
+                // every 4 s; the Black Between's gear's other looks and a boss's arrival mark, 40,
+                // every 1.5 s; Kheperu's whole end, 309, every 6 s, and its pop, 310, every 3 s; the
+                // Duat's gear's, 311 to 317, each once through: the seal's heart every 6.5 s, the
+                // wall rising, struck and falling every 3.5 s, the others every 2.5 or 3 s)
                 let every = match *kind {
-                    243 => 4000,
+                    243 | 305 => 4000,
+                    304 | 306..=308 => 1500,
+                    309 => 6000,
+                    310 => 3000,
+                    312 => 6500,
+                    313..=315 => 3500,
+                    316 => 3000,
+                    311 | 317 => 2500,
                     40 => 1500,
                     101.. => 900,
                     _ => 500,
@@ -3925,6 +3957,7 @@ impl App {
                             arena_next: game.arena_next.as_ref(),
                             visit: game.visit.as_ref(),
                             crucible_ask: game.crucible_ask,
+                death_fame: game.death_fame.as_ref(),
                             fame: &game.fame_stats,
                             pet: game.pet_out.as_ref(),
                         };
@@ -3955,7 +3988,8 @@ impl App {
                 let me = game.world.as_ref().and_then(|w| w.player()).and_then(|p| p.name()).unwrap_or("").to_owned();
                 let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
                 prof::mark("pre-chat");
-                self.chat_clicks = hud::draw_chat(&mut ui, &lay, &game.chat, &me, self.chat_input.as_ref(), self.chat_channel, (self.mouse.0 as f32, self.mouse.1 as f32), self.chat_scroll, self.settings.chat_size, self.settings.chat_alpha, now);
+                self.chat_menu &= self.chat_input.is_some();
+                self.chat_clicks = hud::draw_chat(&mut ui, &lay, &game.chat, &me, self.chat_input.as_ref(), self.chat_channel, (self.settings.chat_hidden, self.chat_menu), (self.mouse.0 as f32, self.mouse.1 as f32), self.chat_scroll, self.settings.chat_size, self.settings.chat_alpha, now);
                 self.buy_gold = None;
                 if let Some(p) = game.world.as_ref().and_then(|w| w.player()) {
                     // The frame rate and the ping (L), under the gold and fame.
@@ -4038,6 +4072,7 @@ impl App {
                     arena_next: game.arena_next.as_ref(),
                     visit: game.visit.as_ref(),
                     crucible_ask: game.crucible_ask,
+                death_fame: game.death_fame.as_ref(),
                     fame: &game.fame_stats,
                     pet: game.pet_out.as_ref(),
                 };
@@ -4715,6 +4750,7 @@ fn main() {
         pressed: Vec::new(),
         chat_input: None,
         chat_channel: hud::ChatChannel::default(),
+        chat_menu: false,
         chat_history: ChatHistory::default(),
         chat_scroll: None,
         chat_log: Vec::new(),

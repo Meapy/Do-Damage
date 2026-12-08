@@ -29,6 +29,10 @@ a realm, and to the Nexus from one opened in the Nexus or in another dungeon.
 
 Some dungeons are laid out anew for every run, from the rooms of their map: small, medium or large.
 
+Dungeon walls hide what's behind them: rooms, and the monsters, loot bags and portals in them,
+show as you come into sight of them. Once you've seen one, it stays on screen while it's within
+your view, even when a wall, a corner or a pillar comes between you.
+
 With a Gilded [Realm Pass](realm-pass.html), a trail of small gold arrows in a dungeon leads you
 the shortest way to its boss, and a chip at the foot of the view counts the tiles left. It follows
 the boss as it moves and goes away once you're within 30 tiles of it or anyone has started

@@ -39,8 +39,23 @@ boss (Oryx and his chain, realm events, dungeon bosses) gives its whole experien
 to 50 fame: Oryx 2 gives about 15 fame. At level 20 the Arena and the Admin Arena give three
 quarters of the usual experience for a kill, so three quarters of the fame (levelling there is as
 fast as anywhere). When the character dies, its fame, plus bonuses (for your equipment, for
-beating your best with that class and so on), is added to your account. Account fame is what you
-spend in the Nexus Bazaar, the shops, the marketplace and on upgrades.
+beating your best with that class, for being there when Oryx the Ascended God falls and so on), is
+added to your account. Account fame is what you spend in the Nexus Bazaar, the shops, the
+marketplace and on upgrades.
+
+To see what a death would give now, open the **Records** tab of your character card (beside the
+HUD): its foot says **Death fame** and the total. Click it for the breakdown: your fame, each bonus
+earned so far and what it adds (each counts on the fame and the bonuses before it), then the bonuses
+not earned yet and what each needs, such as **Chain Breaker** (+10%) for being there when Oryx the
+Ascended God falls at the end of his chain, and **Bane of the Mad God** (+10% more) for five
+chains. Hover one for its description. A bonus that counts towards a goal says how far along you
+are (3/14), and hovering one that asks for a set of dungeons names those still to clear.
+
+Each bonus counts on your fame and the bonuses before it, in this order. A dungeon counts once
+you're credited with its clear (near one of its bosses when the last falls); the dungeons and
+realm event bosses only count from the 2026-12 update on.
+
+{{gen:fame_bonuses}}
 
 Each class has {{v:star_count}} **class quests**: having a character of that class reach
 {{v:stars}} fame. Fame counts while the character is alive, so you don't have to die to complete
@@ -390,7 +405,7 @@ when the death makes the all-time Legends.
 
 A death that doesn't happen is kept too. When an amulet that resurrects (or a ring's
 [Guardian Angel](imprints.html)) carries a character off from a killing blow, those last seconds
-are saved as a replay, and the Legends' **Deaths Saved** tab lists the server's latest 30: who,
+are saved as a replay, and the Legends' **Deaths Saved** tab lists the server's latest 30 (admins' left out): who,
 what would have killed them and where, the item that saved them, and the blow they lived through
 (its damage against the health they had left). Click one to watch it; it ends in gold, with what
 saved them. The tab also counts every death cheated on the server.

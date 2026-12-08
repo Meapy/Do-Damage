@@ -10,8 +10,8 @@ using WorldServer.networking.packets.outgoing;
 
 namespace WorldServer.logic.behaviors
 {
-    // The Rebirth (his finale, after the last keeper): he rises again, a fifth of his health back,
-    // and everyone on the dais is Silenced. Then, round and round, about eighteen seconds each:
+    // The Rebirth (his finale, after the last keeper): he rises again, a tenth of his health back.
+    // Then, round and round, about eighteen seconds each:
     // - his power escaping him: from where he stands in the middle, cracks run out across the dais,
     //   each square red, flashing twice, then cyan (it slows) or lime (it breaks armour) for a
     //   moment, hurting whoever is on it: spokes turning a little each time, or spiral arms; and
@@ -35,7 +35,7 @@ namespace WorldServer.logic.behaviors
     // Down to 15%, Dawn: he goes back to the middle; for three seconds all of the dais but a circle
     // of light round him flashes, the circle's edge marked, and nothing new is fired, so everyone
     // can come in, his flames closing in to circle just outside the light; then the dark takes the
-    // rest (it burns), the Silence lifts, and his cracks run out at their fastest, cyan and lime by
+    // rest (it burns), and his cracks run out at their fastest, cyan and lime by
     // turns, his flames firing in from the dark, down to the end (HpLessTransition beside it).
     // When it's over, every square he changed is put back. Past four minutes of it he loses
     // patience: everything comes a quarter sooner.
@@ -44,7 +44,7 @@ namespace WorldServer.logic.behaviors
         private enum Part { Words, Escape, Chase, Sun, Dawn }
 
         private const int WordsMs = 3000, PartMs = 18000, RageMs = 240000;
-        private const double Heal = 0.2, DawnAt = 0.15;
+        private const double Heal = 0.1, DawnAt = 0.15;
         private const string Red = "Duat Dais Danger", CyanTile = "Duat Light Cyan", LimeTile = "Duat Light Lime", Warning = "Duat Lake Warning";
         private const string VoidTile = "Duat Void", Scorch = "Duat Dais Fire", SunId = "Sun of Khepri";
         // a crack's square: red, dark, red, then his colour (when it hurts), then back
@@ -90,7 +90,7 @@ namespace WorldServer.logic.behaviors
         private class S
         {
             public Part Part = Part.Words;
-            public int Ms, Clock, SilenceCool, RingCool = 800, WaveCool = 600, Waves, Rings;
+            public int Ms, Clock, RingCool = 800, WaveCool = 600, Waves, Rings;
             public double Spin;
             public bool Raged, DawnLime;
             public int FanCool = 1500, EclipseCool = 1000, FallCool = 2500, Fans, DawnWarn = -1, DawnFlash;
@@ -164,11 +164,6 @@ namespace WorldServer.logic.behaviors
             {
                 s.Raged = true;
                 DuatUtil.Say(world, host, DuatUtil.Kheperu, "Enough. I have waited ages for you; I will not wait for this.");
-            }
-            if (s.Part != Part.Dawn && (s.SilenceCool -= dt) <= 0)
-            {
-                s.SilenceCool = 500;
-                DaisFloor.Silence(world, 1200);
             }
             // down to 15%: Dawn
             if (s.Part != Part.Dawn && s.Part != Part.Words && k.Health <= k.MaxHealth * DawnAt)
@@ -763,8 +758,6 @@ namespace WorldServer.logic.behaviors
                 return;
             s.DawnWarn = -1;
             s.Floor.Paint(host, Dark(), DaisFloor.Ground(host, VoidTile));
-            foreach (var p in DuatUtil.Living(world))
-                p.RemoveCondition(ConditionEffectIndex.Silenced);
             DuatUtil.Flash(host, 0xFFFFFFFF);
             DuatUtil.Blast(world, host, (int)LightR, DuatUtil.Gold);
             DuatUtil.Say(world, host, DuatUtil.Kheperu, "Dawn. All the light I have left, and you stand in it. Take what you can.");

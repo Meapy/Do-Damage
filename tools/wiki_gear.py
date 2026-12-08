@@ -421,7 +421,7 @@ class Gear:
             rof = float(wd._text(el, "RateOfFire") or 1)
             if weapon and abs(rof - 1) > 1e-6:
                 out.append("Rate of fire <b>%d%%</b>" % round(rof * 100))
-            flags = [w for tag, w in (("MultiHit", "hits several"), ("PassesCover", "through walls"),
+            flags = [w for tag, w in (("MultiHit", "hits several"), ("PassesCover", "past obstacles"),
                                       ("ArmorPiercing", "ignores defense")) if proj.find(tag) is not None]
             for c in proj.findall("ConditionEffect"):
                 flags.append("%s %ss" % ((c.text or "").strip(), num(c.get("duration"), "?")))

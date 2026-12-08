@@ -592,18 +592,30 @@ namespace WorldServer.logic.behaviors
     // every few seconds his hammer: he raises it (a warning at his feet, and the floor in a cone
     // out from him at someone glows red-hot), brings it down (the ground shakes) and four waves of
     // sparks roll out along the cone, each wave's sparks between the last one's: get out of the
-    // cone, or between the sparks. The objective:
-    // squares of its floor lit green; stand on one until it's held (1.8 s in all, from anyone, kept
-    // if you step off; a wedge fills over it meanwhile) and it's forged: it flashes, and a second
-    // later turns to molten star-metal, which burns. The next ones show orange while you work, so
-    // you can plan a way through the metal. Five rounds; with more players, more at once. All
-    // forged, it falls.
+    // cone, or between the sparks. The objective, his castings (as Kheperu's Two Lights): four
+    // times, three pools of star-metal are poured across the forge, cyan, gold and white, and he
+    // glows the colour of the one he'll keep, naming it in a word. He holds his fire (all but his
+    // embers) while everyone chooses; then the rest of the forge glows red-hot, and a moment later
+    // all of it but his pool bursts: whoever isn't standing in it takes CastDamage, through
+    // armour, and the casting is spoilt. Three castings kept and it falls; a second spoilt and the
+    // trial is lost.
     internal class ForgeTrial : KeeperTrial
     {
-        private const int Rounds = 5, HoldMs = 1800, CoolMs = 1000;
-        private const string MarkTile = "Duat Forge Mark", NextTile = "Duat Forge Next", AshTile = "Duat Forged Ash", HotTile = "Duat Forge Hot";
-
-        private class Tile { public int X, Y, Charge; public bool Done; }
+        private const int Castings = 4, Keep = 3, FirstCast = 6000, CastEvery = 13000;
+        // a casting: the pools come, he glows his colour every GlowMs; red-hot from HotAt; it
+        // bursts at BurstAt, and the floor is put back AfterMs later
+        private const int HotAt = 2200, BurstAt = 3800, AfterMs = 700, GlowMs = 400, CastDamage = 200;
+        // the pools: this big, this far out from him, at least this far round from each other
+        private const float PoolR = 2.6f, PoolFrom = 7.5f;
+        private const double PoolApart = 95 * Math.PI / 180;
+        private const string HotTile = "Duat Forge Hot";
+        // the star-metals: the ground of a pool, his glow, and the word he names it with
+        private static readonly (string Tile, uint Color, string Word)[] Metals =
+        {
+            ("Duat Forge Cyan", 0xFF3EC8F0, "Cold as the far stars."),
+            ("Duat Forge Gold", 0xFFF2C14E, "Bright as the sun's crown."),
+            ("Duat Forge White", 0xFFF4F8FF, "White as a star's heart."),
+        };
 
         // its shots: 0 the embers (they curve), 1 a bloom's sparks, 2 a bloom's ring, 3 the
         // bellows' fire, 4 the hammer's waves
@@ -615,109 +627,47 @@ namespace WorldServer.logic.behaviors
         private const float ConeReach = 14.5f;
         private const int ConeAfterMs = 500;
 
+        private class Pool { public float X, Y; public int Metal; public readonly HashSet<(int X, int Y)> Squares = new(); }
+
         private class S
         {
-            public List<Tile> Lit = new();
-            public List<Tile> Next = new();
-            public int Round, ChargeMs, Ms, BloomCool = 1200, SpiralCool, BellowsCool, HammerCool = 4000;
+            public int Ms, BloomCool = 1200, SpiralCool, BellowsCool, HammerCool = 4000;
             public double Spiral, Breath;
-            public readonly HashSet<(int, int)> Forged = new();
+            // the castings: when the next comes, how far into one (-1: none), how many kept and spoilt
+            public int CastCool = FirstCast, CastMs = -1, Cast, Kept, Spoilt, GlowCool;
+            public bool Hot;
+            public int Right;
+            public readonly List<Pool> Pools = new();
+            // what a casting painted, and what each square was, to put back after it
+            public readonly List<(int X, int Y, ushort Was)> Painted = new();
+            public readonly HashSet<(int X, int Y)> PaintedAt = new();
+            // until when (Ms) the hammer's cone may still be on the floor
+            public int HammerBusy;
+            public bool Done;
         }
-
-        // marks at once: one, two with four or more, three with seven or more
-        private static int Count(int players) => players >= 7 ? 3 : players >= 4 ? 2 : 1;
 
         protected override void OnStateEntry(Entity host, TickTime time, ref object state)
         {
-            var s = new S();
-            var n = Count(On(host).Count);
-            s.Lit = Pick(host, s, n, null);
-            s.Next = Pick(host, s, n, s.Lit);
-            Lay(host, s);
-            state = s;
-            DuatUtil.Say(host.World, host, "The Starwright", "Stand on my green marks while I strike. Every one you hold, I forge into the floor.");
-        }
-
-        // the marks to hold green, the next ones orange
-        private static void Lay(Entity host, S s)
-        {
-            var (mark, next) = (Ground(host, MarkTile), Ground(host, NextTile));
-            foreach (var t in s.Lit.Where(t => !t.Done))
-                Paint(host, t.X, t.Y, mark);
-            foreach (var t in s.Next)
-                Paint(host, t.X, t.Y, next);
-            Floor.Refresh(host);
-        }
-
-        // `k` squares for marks, well inside the platform, apart from each other, the forged ones
-        // and `avoid`
-        private static List<Tile> Pick(Entity host, S s, int k, List<Tile> avoid)
-        {
-            var p = P(host);
-            var world = host.World;
-            var chosen = new List<Tile>();
-            var taken = (avoid ?? new List<Tile>()).Select(t => (t.X, t.Y)).ToList();
-            for (var tries = 0; chosen.Count < k && tries < 400; tries++)
-            {
-                var a = Random.NextDouble() * Math.PI * 2;
-                var d = 3 + Random.NextDouble() * (p.R - 5);
-                var (x, y) = ((int)(p.X + Math.Cos(a) * d), (int)(p.Y + Math.Sin(a) * d));
-                if (s.Forged.Contains((x, y)) || !world.IsPassable(x + 0.5, y + 0.5))
-                    continue;
-                if (taken.Any(t => Math.Abs(t.X - x) + Math.Abs(t.Y - y) < 4))
-                    continue;
-                chosen.Add(new Tile { X = x, Y = y });
-                taken.Add((x, y));
-            }
-            return chosen;
+            state = new S();
+            DuatUtil.Say(host.World, host, "The Starwright", "I pour four castings. Stand in the metal I keep, and I keep you too. Three, and you may pass.");
         }
 
         protected override void TickCore(Entity host, TickTime time, ref object state)
         {
-            if (state is not S s || host.World == null)
+            if (state is not S s || host.World == null || s.Done)
                 return;
             var world = host.World;
-            var p = P(host);
             var dt = time.ElapsedMsDelta;
             var players = On(host);
-
-            foreach (var t in s.Lit.Where(t => !t.Done))
-            {
-                if (!players.Any(pl => (int)pl.X == t.X && (int)pl.Y == t.Y && DuatLayout.FloorOf(pl.Z) == p.Floor))
-                    continue;
-                t.Charge += dt;
-                if (t.Charge >= HoldMs)
-                {
-                    t.Done = true;
-                    Forge(host, s, t);
-                }
-            }
-            if (s.Lit.All(t => t.Done))
-            {
-                s.Round++;
-                foreach (var pl in players)
-                    pl.SendInfo($"Forged: {s.Round} of {Rounds}.");
-                if (s.Round >= Rounds)
-                {
-                    DuatUtil.Say(world, host, "The Starwright", "Good work. Better than mine. Go on.");
-                    Passed(host);
-                    return;
-                }
-                s.Lit = s.Next;
-                s.Next = s.Round + 1 < Rounds ? Pick(host, s, Count(players.Count), s.Lit) : new List<Tile>();
-                Lay(host, s);
-            }
-
-            // a mark begun: how far it has charged, often, so it fills as you watch
-            if ((s.ChargeMs -= dt) <= 0)
-            {
-                s.ChargeMs = 200;
-                foreach (var t in s.Lit.Where(t => !t.Done && t.Charge > 0))
-                    ChargeMark(host, t.X + 0.5f, t.Y + 0.5f, 0.8, 220, DuatUtil.Lime, (double)t.Charge / HoldMs);
-            }
-
             s.Ms += dt;
-            if (s.Ms / PatternMs % 2 == 0)
+
+            Casting(host, s, dt, players);
+            if (s.Done)
+                return;
+            // he holds his fire (but his embers) from the pools' coming until the forge goes red-hot
+            var hold = s.CastMs >= 0 && s.CastMs < HotAt;
+
+            if (!hold && s.Ms / PatternMs % 2 == 0)
             {
                 // the Forge Bloom: twelve sparks out four tiles, each bursting into three
                 if ((s.BloomCool -= dt) <= 0)
@@ -739,7 +689,7 @@ namespace WorldServer.logic.behaviors
                     });
                 }
             }
-            else if ((s.BellowsCool -= dt) <= 0 && players.Count > 0)
+            else if (!hold && (s.BellowsCool -= dt) <= 0 && players.Count > 0)
             {
                 // the Bellows: a fan of five swinging seventy degrees either side of the middle of
                 // them all, over three seconds
@@ -756,15 +706,22 @@ namespace WorldServer.logic.behaviors
                 s.Spiral += 0.21;
                 Strike.FireFrom(host, host.X, host.Y, Ember, s.Spiral, 2, Math.PI);
             }
-            // the hammer: raised, its cone glowing on the floor, then down along it
+            // the hammer: raised, its cone glowing on the floor, then down along it (never while a
+            // casting is on the floor, nor so near the next that its cone would still be there)
             if ((s.HammerCool -= dt) <= 0 && players.Count > 0)
             {
+                if (s.CastMs >= 0 || s.Cast < Castings && s.CastCool < RaiseMs + ConeAfterMs + 600)
+                {
+                    s.HammerCool = 1000;
+                    return;
+                }
                 s.HammerCool = HammerEvery;
+                s.HammerBusy = s.Ms + RaiseMs + ConeAfterMs + 200;
                 var target = players[Random.Next(players.Count)];
                 var a = Angle(host.X, host.Y, target.X, target.Y);
                 DuatUtil.Flash(host, DuatUtil.Lime);
                 Strike.Arrival(host, new Position(host.X, host.Y), RaiseMs, DuatUtil.Lime, 2.2);
-                var cone = Cone(host, s, a);
+                var cone = Cone(host, a);
                 world.StartNewTimer(RaiseMs, (w, tt) =>
                 {
                     if (host.World != w || host.CurrentState?.Name != "Trial")
@@ -783,20 +740,197 @@ namespace WorldServer.logic.behaviors
             }
         }
 
-        // the floor in the hammer's cone glows red-hot (but its marks, the next ones and the
-        // forged metal): the squares changed, and what each was
-        private static List<(int X, int Y, ushort Was)> Cone(Entity host, S s, double a)
+        // His castings: one every CastEvery (none while his hammer's cone is on the floor): the
+        // pools, his glow, the forge red-hot, the burst, the floor put back; three kept, it falls;
+        // two spoilt, the trial is lost.
+        private static void Casting(Entity host, S s, int dt, List<Player> players)
+        {
+            var world = host.World;
+            if (s.CastMs < 0)
+            {
+                if (s.Cast >= Castings || (s.CastCool -= dt) > 0 || s.Ms < s.HammerBusy || players.Count == 0)
+                    return;
+                Pour(host, s);
+                return;
+            }
+            s.CastMs += dt;
+            var metal = Metals[s.Pools[s.Right].Metal];
+            if ((s.GlowCool -= dt) <= 0 && s.CastMs < BurstAt)
+            {
+                s.GlowCool = GlowMs;
+                DuatUtil.Flash(host, metal.Color);
+            }
+            // the rest of the forge goes red-hot
+            if (!s.Hot && s.CastMs >= HotAt)
+            {
+                s.Hot = true;
+                var hot = Ground(host, HotTile);
+                var inPools = s.Pools.SelectMany(pl => pl.Squares).ToHashSet();
+                foreach (var (x, y) in Squares(host))
+                    if (!inPools.Contains((x, y)))
+                        PaintKept(host, s, x, y, hot);
+                Floor.Refresh(host);
+            }
+            if (s.CastMs >= BurstAt && s.CastMs - dt < BurstAt)
+                Ignite(host, s, players);
+            if (s.Done)
+                return;
+            if (s.CastMs >= BurstAt + AfterMs)
+            {
+                foreach (var (x, y, was) in s.Painted)
+                    Paint(host, x, y, was);
+                s.Painted.Clear();
+                s.PaintedAt.Clear();
+                s.Pools.Clear();
+                Floor.Refresh(host);
+                s.CastMs = -1;
+                s.CastCool = CastEvery - BurstAt - AfterMs;
+            }
+        }
+
+        // three pools across the forge, apart from each other, a metal each; he keeps one
+        private static void Pour(Entity host, S s)
+        {
+            var p = P(host);
+            s.CastMs = 0;
+            s.Hot = false;
+            s.GlowCool = 0;
+            s.Cast++;
+            var metals = Enumerable.Range(0, Metals.Length).OrderBy(_ => Random.Next()).ToList();
+            var angles = new List<double>();
+            for (var tries = 0; angles.Count < metals.Count && tries < 200; tries++)
+            {
+                var a = Random.NextDouble() * Math.PI * 2;
+                if (angles.All(o => Math.Abs(Math.IEEERemainder(a - o, Math.PI * 2)) >= PoolApart))
+                    angles.Add(a);
+            }
+            // (were the tries to run out, evenly round instead)
+            if (angles.Count < metals.Count)
+            {
+                var a0 = Random.NextDouble() * Math.PI * 2;
+                angles = metals.Select((_, k) => a0 + k * Math.PI * 2 / metals.Count).ToList();
+            }
+            for (var k = 0; k < metals.Count; k++)
+            {
+                var from = Math.Min(PoolFrom, p.R - PoolR - 2);
+                var pool = new Pool { X = host.X + (float)Math.Cos(angles[k]) * from, Y = host.Y + (float)Math.Sin(angles[k]) * from, Metal = metals[k] };
+                var ground = Ground(host, Metals[pool.Metal].Tile);
+                for (var y = (int)(pool.Y - PoolR); y <= (int)(pool.Y + PoolR); y++)
+                    for (var x = (int)(pool.X - PoolR); x <= (int)(pool.X + PoolR); x++)
+                        if ((x + 0.5f - pool.X) * (x + 0.5f - pool.X) + (y + 0.5f - pool.Y) * (y + 0.5f - pool.Y) <= PoolR * PoolR)
+                        {
+                            PaintKept(host, s, x, y, ground);
+                            pool.Squares.Add((x, y));
+                        }
+                s.Pools.Add(pool);
+            }
+            Floor.Refresh(host);
+            s.Right = Random.Next(s.Pools.Count);
+            var metal = Metals[s.Pools[s.Right].Metal];
+            DuatUtil.Blast(host.World, host, 3, metal.Color);
+            DuatUtil.Say(host.World, host, "The Starwright", metal.Word);
+            foreach (var pl in On(host))
+                pl.SendInfo($"Casting {s.Cast} of {Castings}: stand in the pool of the colour he glows.");
+        }
+
+        // all the forge but his pool bursts: whoever isn't in it is burnt, and the casting spoilt
+        private static void Ignite(Entity host, S s, List<Player> players)
+        {
+            var world = host.World;
+            var right = s.Pools[s.Right];
+            var color = Metals[right.Metal].Color;
+            world.BroadcastIfVisible(new ShowEffect { EffectType = EffectType.Earthquake, TargetObjectId = host.Id, Pos1 = new Position(0, 0), Pos2 = new Position(0, 0) }, host);
+            var p = P(host);
+            for (var k = 0; k < 26; k++)
+            {
+                var a = Random.NextDouble() * Math.PI * 2;
+                var d = Math.Sqrt(Random.NextDouble()) * (p.R - 1);
+                var (x, y) = (p.X + (float)(Math.Cos(a) * d), p.Y + (float)(Math.Sin(a) * d));
+                if ((x - right.X) * (x - right.X) + (y - right.Y) * (y - right.Y) < (PoolR + 1) * (PoolR + 1))
+                    continue;
+                Blast(world, host, x, y, 2.2f, 0xFFFF6A1A);
+            }
+            foreach (var pool in s.Pools)
+                Blast(world, host, pool.X, pool.Y, pool == right ? PoolR : PoolR + 1, Metals[pool.Metal].Color);
+            var burnt = 0;
+            foreach (var pl in players)
+            {
+                var (dx, dy) = (pl.X - right.X, pl.Y - right.Y);
+                if (dx * dx + dy * dy <= (PoolR + 0.3f) * (PoolR + 0.3f))
+                    continue;
+                burnt++;
+                DuatUtil.Hurt(pl, (int)(CastDamage * ((host as Enemy)?.DamageScale ?? 1)), host, pierce: true);
+            }
+            if (burnt == 0 && players.Count > 0)
+                s.Kept++;
+            else
+                s.Spoilt++;
+            var tally = $"Castings kept: {s.Kept} of {Keep}. Spoilt: {s.Spoilt} of {Castings - Keep + 1}.";
+            foreach (var pl in On(host))
+                pl.SendInfo((burnt == 0 ? "The casting holds. " : "The casting is spoilt. ") + tally);
+            if (s.Kept >= Keep)
+            {
+                s.Done = true;
+                DuatUtil.Say(world, host, "The Starwright", "Good work. Better than mine. Go on.");
+                Passed(host);
+            }
+            else if (s.Spoilt > Castings - Keep)
+            {
+                s.Done = true;
+                DuatUtil.Say(world, host, "The Starwright", "Spoilt. All of it. Useless.");
+                Lost(host);
+            }
+            else
+                DuatUtil.Say(world, host, "The Starwright", burnt == 0 ? "It holds." : "Spoilt. Again.");
+        }
+
+        private static void Blast(World world, Entity host, float x, float y, float r, uint color)
+        {
+            var at = new Position(x, y);
+            world.BroadcastIfVisible(new ShowEffect
+            {
+                EffectType = EffectType.BlastWave,
+                TargetObjectId = host.Id,
+                Pos1 = at,
+                Pos2 = new Position(r, 0),
+                Color = new ARGB(color),
+            }, ref at);
+        }
+
+        // a square painted for a casting, and what it was (once), to put back after
+        private static void PaintKept(Entity host, S s, int x, int y, ushort ground)
+        {
+            var map = host.World.Map;
+            if (!map.Contains(x, y))
+                return;
+            var was = map[x, y].TileId;
+            Paint(host, x, y, ground);
+            if (map[x, y].TileId == ground && was != ground && s.PaintedAt.Add((x, y)))
+                s.Painted.Add((x, y, was));
+        }
+
+        // the forge's squares, out to its rim
+        private static IEnumerable<(int X, int Y)> Squares(Entity host)
+        {
+            var p = P(host);
+            for (var y = (int)(p.Y - p.R); y <= (int)(p.Y + p.R); y++)
+                for (var x = (int)(p.X - p.R); x <= (int)(p.X + p.R); x++)
+                    if ((x + 0.5f - p.X) * (x + 0.5f - p.X) + (y + 0.5f - p.Y) * (y + 0.5f - p.Y) <= p.R * p.R)
+                        yield return (x, y);
+        }
+
+        // the floor in the hammer's cone glows red-hot: the squares changed, and what each was
+        private static List<(int X, int Y, ushort Was)> Cone(Entity host, double a)
         {
             var hot = Ground(host, HotTile);
             var map = host.World.Map;
-            var keep = s.Lit.Concat(s.Next).Select(t => (t.X, t.Y)).ToHashSet();
             var cone = new List<(int, int, ushort)>();
             for (var y = (int)(host.Y - ConeReach); y <= (int)(host.Y + ConeReach); y++)
                 for (var x = (int)(host.X - ConeReach); x <= (int)(host.X + ConeReach); x++)
                 {
                     var (dx, dy) = (x + 0.5f - host.X, y + 0.5f - host.Y);
                     var d = MathF.Sqrt(dx * dx + dy * dy);
-                    if (d < 1.2f || d > ConeReach || !map.Contains(x, y) || keep.Contains((x, y)) || s.Forged.Contains((x, y)))
+                    if (d < 1.2f || d > ConeReach || !map.Contains(x, y))
                         continue;
                     if (Math.Abs(Math.IEEERemainder(Math.Atan2(dy, dx) - a, Math.PI * 2)) > ConeHalf)
                         continue;
@@ -828,23 +962,6 @@ namespace WorldServer.logic.behaviors
                 });
             }
         }
-
-        // a held mark flashes, and a second later it's forged into molten star-metal (a red mark
-        // filling meanwhile: step off it)
-        private static void Forge(Entity host, S s, Tile t)
-        {
-            var (x, y) = (t.X + 0.5f, t.Y + 0.5f);
-            Mark(host, x, y, 0.8, 250, 0xFFFFFFFF);
-            Mark(host, x, y, 0.6, CoolMs, 0xFFE04A1A);
-            s.Forged.Add((t.X, t.Y));
-            host.World.StartNewTimer(CoolMs, (w, tt) =>
-            {
-                if (host.World != w || host.CurrentState?.Name != "Trial")
-                    return;
-                Paint(host, t.X, t.Y, Ground(host, AshTile));
-                Floor.Refresh(host);
-            });
-        }
     }
 
     // The Hour Keeper (the Orrery): kill it before its hours run out. Its hours come in turn, two
@@ -866,9 +983,9 @@ namespace WorldServer.logic.behaviors
     // first two hours a pendulum too, a fan swinging to and fro across the players. Brought down
     // to the next mark, it stops firing and can't be hurt until its last shot is gone, so it's
     // empty when the hour strikes. Then it is still for a second and time runs back: the next
-    // hour plays the last one backwards (the loops round the other way, from the start again if
-    // it runs out), while rings close in on it from the arena's rim, as the Gravity Well's do;
-    // then a new hour of the other kind forwards. Its last hour, from a fifth of its health until
+    // hour is the last one's kind run backwards (the flower's loops curling and turning the other
+    // way round, or the hands running back), while rings close in on it from the arena's rim, as
+    // the Gravity Well's do; then a new hour of the other kind forwards. Its last hour, from a fifth of its health until
     // it falls: the big flower and the minute hand at once, and the rings closing in. All the
     // while the floor warns: spots flash orange, then red, and go black, and whoever stands on one
     // then is paralysed for a second (in its last hour, more of them, more often).
@@ -908,22 +1025,17 @@ namespace WorldServer.logic.behaviors
         private const int Loop = 0, LoopBack = 1, Aimed = 2, Inner = 3, InnerBack = 4, Arm = 5, Minute = 6, HourHand = 7, Ticking = 8,
             Pendulum = 9, Closing = 10;
         private static readonly int[] FlowerShots = { Loop, Inner, Arm, Aimed, Pendulum }, HandShots = { Minute, HourHand, Ticking, Arm, Aimed, Pendulum },
-            BackShots = { Loop, LoopBack, Inner, InnerBack, Closing, Arm, Aimed };
-
-        private struct Shot { public int At, Index, Count; public float X, Y; public double A, Inc; }
+            FlowerBackShots = { LoopBack, InnerBack, Closing, Arm, Aimed }, HandBackShots = { Minute, HourHand, Ticking, Closing, Arm, Aimed };
 
         private class Spot { public int Ms, Shown = -1; public readonly List<(int X, int Y, ushort Was)> Squares = new(); }
 
         private class S
         {
             public bool Back, Striking, Hands, Winding, Last;
-            // Ms: into the hour (or its winding down, or its strike); HourLen: how long the last
-            // hour forwards ran; ReplayMs: how far into playing it back
-            public int Ms, Hours, Next, HourLen, ReplayMs, WindFor;
+            // Ms: into the hour (or its winding down, or its strike)
+            public int Ms, Hours, WindFor;
             public double Flower, Small, Cross, MinuteA, HourA, TickA, Axis, RingA;
             public int LoopCool, InnerCool, ArmCool = 600, AimCool = 900, MinuteCool, HourHandCool, TickCool, PendulumCool, SwingT, RingCool, SpotCool = 2000;
-            public List<Shot> Record = new();
-            public List<Shot> Replay = new();
             public readonly List<Spot> Spots = new();
             public readonly HashSet<(int X, int Y)> Taken = new();
         }
@@ -951,8 +1063,6 @@ namespace WorldServer.logic.behaviors
                     return;
                 s.Striking = false;
                 s.Ms = 0;
-                s.Next = 0;
-                s.ReplayMs = 0;
                 if (s.Hours >= Marks.Length)
                 {
                     // its last hour, until it falls
@@ -967,7 +1077,8 @@ namespace WorldServer.logic.behaviors
                 s.Back = !s.Back;
                 if (s.Back)
                 {
-                    s.Replay = Backwards(host, s.Record, s.HourLen);
+                    // the same hour run back: its patterns from where they stopped, the other way
+                    Cools(s);
                     s.RingCool = 0;
                 }
                 else
@@ -985,9 +1096,8 @@ namespace WorldServer.logic.behaviors
             if (!s.Winding && !s.Last && host is Enemy keeper && keeper.Health <= keeper.MaxHealth * Marks[s.Hours])
             {
                 s.Winding = true;
-                if (!s.Back)
-                    s.HourLen = s.Ms;
-                s.WindFor = (int)(s.Back ? BackShots : s.Hands ? HandShots : FlowerShots).Max(i => Life(host, i));
+                var shots = s.Back ? s.Hands ? HandBackShots : FlowerBackShots : s.Hands ? HandShots : FlowerShots;
+                s.WindFor = (int)shots.Max(i => Life(host, i));
                 s.Ms = 0;
             }
             if (s.Winding)
@@ -1022,14 +1132,18 @@ namespace WorldServer.logic.behaviors
                 DuatUtil.Say(host.World, host, "The Hour Keeper", s.Back ? "The hour strikes. Forwards again." : "The hour strikes. Time returns.");
         }
 
-        // a new hour forwards: nothing of the last one remembered, every pattern from its start
+        // a new hour forwards: every pattern from its start
         private static void Reset(Entity host, S s)
         {
-            s.Record.Clear();
+            Cools(s);
+            s.Axis = Towards(host, s.Axis);
+        }
+
+        private static void Cools(S s)
+        {
             s.LoopCool = s.InnerCool = s.MinuteCool = s.HourHandCool = s.TickCool = s.PendulumCool = s.SwingT = 0;
             s.ArmCool = 600;
             s.AimCool = 900;
-            s.Axis = Towards(host, s.Axis);
         }
 
         // no new shots until the hour strikes: it can't be hurt meanwhile (renewed every tick, so
@@ -1037,38 +1151,55 @@ namespace WorldServer.logic.behaviors
         private static void Quiet(Entity host) =>
             host.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, 400));
 
-        // The last hour (`length` long) backwards: each loop leaves where it ended when, played
-        // back, it would have, the other way round the same circle. (Straight shots aren't played
-        // back: the closing rings come in from the rim instead.)
-        private static List<Shot> Backwards(Entity host, List<Shot> record, int length) =>
-            record.Where(r => r.Index is Loop or LoopBack or Inner or InnerBack).Select(r => new Shot
-            {
-                At = Math.Max(0, length - r.At - (int)Life(host, r.Index)), X = r.X, Y = r.Y, A = r.A + Math.PI,
-                Index = r.Index switch { Loop => LoopBack, LoopBack => Loop, Inner => InnerBack, _ => Inner },
-                Count = r.Count, Inc = r.Inc,
-            }).OrderBy(r => r.At).ToList();
-
-        // an hour backwards: the loops played back (from the start again if it runs out before
-        // the hour strikes), the rings closing in from the rim, and the cross and the volleys
+        // An hour backwards: the last hour's kind run the other way. The flower's loops curl the
+        // other way round as they pour (each its forward twin's mirror image) and the streams turn
+        // back, the small flower's too; or the hands run back, the ticks with them. Rings close in
+        // from the rim meanwhile, and the cross and the volleys go on.
         private static void Backwards(Entity host, S s, int dt)
         {
-            s.ReplayMs += dt;
-            while (s.Next < s.Replay.Count && s.Replay[s.Next].At <= s.ReplayMs)
+            void Fire(int index, double a, int count = 1, double inc = 0) => Strike.FireFrom(host, host.X, host.Y, index, a, count, inc);
+            if (!s.Hands)
             {
-                var r = s.Replay[s.Next++];
-                Strike.FireFrom(host, r.X, r.Y, r.Index, r.A, r.Count, r.Inc);
+                s.Flower -= FlowerTurn * dt / 1000;
+                s.Small -= InnerTurn * dt / 1000;
+                if ((s.LoopCool -= dt) <= 0)
+                {
+                    s.LoopCool += LoopMs;
+                    Fire(LoopBack, s.Flower, 4, Math.PI / 2);
+                }
+                if ((s.InnerCool -= dt) <= 0)
+                {
+                    s.InnerCool += InnerMs;
+                    Fire(InnerBack, s.Small, 4, Math.PI / 2);
+                }
             }
-            if (s.Next >= s.Replay.Count && s.ReplayMs >= Math.Max(s.HourLen, 2000))
+            else
             {
-                s.ReplayMs = 0;
-                s.Next = 0;
+                s.MinuteA -= MinuteTurn * dt / 1000;
+                s.HourA -= HourTurn * dt / 1000;
+                if ((s.MinuteCool -= dt) <= 0)
+                {
+                    s.MinuteCool += MinuteMs;
+                    Fire(Minute, s.MinuteA, 2, Math.PI);
+                }
+                if ((s.HourHandCool -= dt) <= 0)
+                {
+                    s.HourHandCool += HourHandMs;
+                    Fire(HourHand, s.HourA);
+                }
+                if ((s.TickCool -= dt) <= 0)
+                {
+                    s.TickCool += TickMs;
+                    s.TickA -= Math.PI / 24;
+                    Fire(Ticking, s.TickA, 12, Math.PI / 6);
+                }
             }
             if ((s.RingCool -= dt) <= 0)
             {
                 s.RingCool += RingMs;
                 Closes(host, s);
             }
-            Through(host, s, dt, (index, a, count, inc) => Strike.FireFrom(host, host.X, host.Y, index, a, count, inc));
+            Through(host, s, dt, Fire);
         }
 
         // a ring closing in on it from the arena's rim, turned half a step from the last
@@ -1093,14 +1224,10 @@ namespace WorldServer.logic.behaviors
         }
 
         // an hour forwards, its kind's patterns; through both the cross and a volley at someone
-        // now and then (and in the first hours the pendulum); each shot remembered
+        // now and then (and in the first hours the pendulum)
         private static void Forwards(Entity host, S s, int dt)
         {
-            void Fire(int index, double a, int count = 1, double inc = 0)
-            {
-                Strike.FireFrom(host, host.X, host.Y, index, a, count, inc);
-                s.Record.Add(new Shot { At = s.Ms, X = host.X, Y = host.Y, A = a, Index = index, Count = count, Inc = inc });
-            }
+            void Fire(int index, double a, int count = 1, double inc = 0) => Strike.FireFrom(host, host.X, host.Y, index, a, count, inc);
             if (!s.Hands)
             {
                 s.Flower += FlowerTurn * dt / 1000;
@@ -1279,12 +1406,15 @@ namespace WorldServer.logic.behaviors
     // the Mirror's lands on the reflection, a shot or a strike, hurts its player, the hit shown
     // on both (the server follows the Mirror's shots to see what they hit, as a client tells it
     // only of its own player's hits). The trial: break the Mirror before the clock runs out,
-    // minding both sides at once. Two patterns in turn, nine seconds each:
+    // minding both sides at once. Three patterns in turn, nine seconds each:
     // - the Kaleidoscope: two spirals of shards and their mirror images, a butterfly opening
     //   over both sides; mirrored as it is, whoever dodges their own shard has their reflection
     //   dodge its twin;
     // - the Shatter: rings of shards with a gap, and rings of glass that fly out and come back;
-    // through both, volleys at the reflections (move to move them out of the way); and as it
+    // - the Ka Alone: it can't be hurt, and nothing comes at the players' side; all of it goes
+    //   at the reflections' side, more than ever (two sprays sweeping across each other, fans
+    //   with a gap, quicker volleys, glass raining there only): dodge with your ka alone;
+    // through all, volleys at the reflections (move to move them out of the way); and as it
     // breaks, more: from two thirds of its health, glass raining anywhere on the platform, both
     // sides at once (not mirrored: a spot clear for you may not be for your reflection); from a
     // third, faster, and strikes falling on someone and, apart, on someone's reflection.
@@ -1295,6 +1425,10 @@ namespace WorldServer.logic.behaviors
         // back (Boomerang)
         private const int RingShot = 0, Volley = 1, Kaleido = 2, Glass = 3;
         private const int PatternMs = 9000;
+        // the Ka Alone: its sprays sweep this far either side of straight across the reflections'
+        // side, over SweepMs; its fans this wide, with a gap of FanGap shots
+        private const double SweepHalf = 68 * Math.PI / 180, FanHalf = 75 * Math.PI / 180;
+        private const int SweepMs = 2600, SprayMs = 110, FanMs = 1100, FanShots = 15, FanGap = 3;
         // how near a shot must pass a reflection to hit it
         private const float HitR = 0.6f;
         // the line runs north to south through the middle; the two sides are west and east
@@ -1314,6 +1448,8 @@ namespace WorldServer.logic.behaviors
             public readonly List<Shot> Flying = new();
             public int Ms, Stage, MarkMs, RingCool = 1500, GlassCool = 900, KaleidoCool, VolleyCool = 1200, RainCool = 1500, StrikeCool = 2500;
             public double RingA, Spin;
+            // the Ka Alone: how far into it, when its next spray and fan come, and how often it's begun
+            public int KaMs = -1, SprayCool, FanCool, KaTimes;
         }
 
         // (x, y) mirrored across the line through the platform's middle
@@ -1394,7 +1530,13 @@ namespace WorldServer.logic.behaviors
             }
 
             var fast = s.Stage == 2;
-            if (s.Ms / PatternMs % 2 == 0)
+            var pattern = s.Ms / PatternMs % 3;
+            var alone = pattern == 2 && s.Side != 0;
+            if (!alone)
+                s.KaMs = -1;
+            if (alone)
+                KaAlone(host, s, dt);
+            else if (pattern == 0)
             {
                 // the Kaleidoscope: a spiral both ways round, and its mirror image across the line
                 if ((s.KaleidoCool -= dt) <= 0)
@@ -1434,24 +1576,29 @@ namespace WorldServer.logic.behaviors
             // a volley at someone's reflection: they have to move it out of the way
             if ((s.VolleyCool -= dt) <= 0 && s.Reflections.Count > 0)
             {
-                s.VolleyCool = fast ? 1000 : 1400;
+                s.VolleyCool = alone ? 800 : fast ? 1000 : 1400;
                 var r = s.Reflections.Values.ElementAt(Random.Next(s.Reflections.Count));
                 Shoot(host, s, host.X, host.Y, Volley, Angle(host.X, host.Y, r.X, r.Y), 3, 0.18);
             }
-            // glass raining anywhere on the platform, both sides at once
-            if (s.Stage >= 1 && (s.RainCool -= dt) <= 0)
+            // glass raining anywhere on the platform, both sides at once (in the Ka Alone, on the
+            // reflections' side only, and from the start)
+            if ((s.Stage >= 1 || alone) && (s.RainCool -= dt) <= 0)
             {
-                s.RainCool = s.Stage == 2 ? 600 : 800;
+                s.RainCool = alone ? 650 : s.Stage == 2 ? 600 : 800;
                 for (var i = 0; i < 4; i++)
                 {
                     var a = Random.NextDouble() * Math.PI * 2;
                     var d = 1.5 + Math.Sqrt(Random.NextDouble()) * (p.R - 2.5);
                     var (x, y) = (p.X + (float)(Math.Cos(a) * d), p.Y + (float)(Math.Sin(a) * d));
+                    if (alone && Across(p, x, y) * s.Side > -0.8f)
+                        (x, y) = Mirror(p, x, y);
+                    if (alone && Across(p, x, y) * s.Side > -0.8f)
+                        continue;
                     Telegraph(host, new Position(x, y), 1.5, 1200, 220, Silver, also: hit => StrikeReflections(host, s, hit, 1.5, 220));
                 }
             }
             // strikes near someone, and near someone's reflection, each on its own
-            if (s.Stage == 2 && (s.StrikeCool -= dt) <= 0 && players.Count > 0)
+            if (s.Stage == 2 && !alone && (s.StrikeCool -= dt) <= 0 && players.Count > 0)
             {
                 s.StrikeCool = 1500;
                 var target = players[Random.Next(players.Count)];
@@ -1463,6 +1610,49 @@ namespace WorldServer.logic.behaviors
                 }
                 foreach (var at in spots)
                     Telegraph(host, at, 1.6, 1300, 230, Silver, also: hit => StrikeReflections(host, s, hit, 1.6, 230));
+            }
+        }
+
+        // The Ka Alone: out of reach, and firing only across the line at the reflections: two sprays
+        // sweeping across each other over their side, and fans with a gap. Nothing it fires here
+        // turns back towards the players' side (all of it flies away from the line).
+        private static void KaAlone(Entity host, S s, int dt)
+        {
+            var world = host.World;
+            host.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, 400));
+            // straight across the line, away from the players: west when they're east
+            var away = s.Side > 0 ? Math.PI : 0;
+            if (s.KaMs < 0)
+            {
+                s.KaMs = 0;
+                s.SprayCool = 600;
+                s.FanCool = 900;
+                DuatUtil.Flash(host, Silver);
+                DuatUtil.Blast(world, host, 3, Silver);
+                DuatUtil.Say(world, host, "The Mirror of the Ka", s.KaTimes++ == 0
+                    ? "You cannot touch me now. Only your ka stands before me: keep it whole."
+                    : "Your ka, alone, again.");
+                foreach (var pl in On(host, 0.5f))
+                    pl.SendInfo("The Mirror can't be hurt: nothing comes at you, everything at your reflection. Move to keep your ka out of the way.");
+            }
+            s.KaMs += dt;
+            // two sprays, one sweeping each way, crossing over the middle of their side
+            if ((s.SprayCool -= dt) <= 0)
+            {
+                s.SprayCool += SprayMs;
+                var sweep = SweepHalf * Math.Sin(2 * Math.PI * s.KaMs / SweepMs);
+                Shoot(host, s, host.X, host.Y, Kaleido, away + sweep);
+                Shoot(host, s, host.X, host.Y, Kaleido, away - sweep);
+            }
+            // fans across their whole side, a gap somewhere in each
+            if ((s.FanCool -= dt) <= 0)
+            {
+                s.FanCool += FanMs;
+                var gap = Random.Next(1, FanShots - FanGap);
+                var inc = FanHalf * 2 / (FanShots - 1);
+                for (var k = 0; k < FanShots; k++)
+                    if (k < gap || k >= gap + FanGap)
+                        Shoot(host, s, host.X, host.Y, RingShot, away - FanHalf + k * inc);
             }
         }
 
@@ -1608,21 +1798,24 @@ namespace WorldServer.logic.behaviors
     // - the Chains: six chains of light (shots swaying side to side) turning slowly round it;
     // harder with every slam that strikes (volleys at everyone, then strikes from above, then
     // each wall doubled and the chains faster). The trial is its slam: every few seconds it
-    // gathers itself (a warning; its stones stop), then marks a line on the floor out from itself
-    // through the nearest player, and another through the furthest (one, for one player); three
-    // seconds later its staff comes down (the ground shakes) and a great wave of the seal's light
-    // runs down each line. A line whose wave touches a wardstone anywhere across its width stops
-    // there and breaks it (shown as it is marked: the line ends at the stone): a strike. One that
-    // meets none runs to the edge: a miss. Whoever the wave runs through is struck, so stand
-    // behind a stone, not in front of it; and the stones move on between slams, faster each time,
-    // turning back the other way after each, so stay with one. All four stones broken and the
-    // seal is broken; a third miss and the trial is lost.
+    // gathers itself (a warning; its stones stop) and chooses one player (someone else each time,
+    // where there's more than one), who flashes its gold as it does, and is told: get behind a
+    // stone. Then it marks a line on the floor out from itself through them; three seconds later
+    // its staff comes down (the ground shakes) and a great wave of the seal's light runs down the
+    // line. A line whose wave touches a wardstone anywhere across its width stops there and
+    // breaks it (shown as it is marked: the line ends at the stone): a strike. One that meets none
+    // runs to the edge: a miss. Whoever the wave runs through is struck, so stand behind a stone,
+    // not in front of it; and the stones move on between slams, faster each time, turning back
+    // the other way after each, so stay with one. All four stones broken and the seal is broken;
+    // a third miss and the trial is lost.
     internal class WardenTrial : KeeperTrial
     {
         // a stone's width, and how near the middle of a slam's line it may be and still be touched
         // by its wave (the wave's three shots 0.55 either side, each striking half a tile round)
         private const float AnchorR = 8f, StoneR = 0.85f, WaveReach = StoneR + 0.55f + 0.5f;
-        private const int Need = 4, Misses = 3, FirstSlam = 6000, SlamEvery = 7000, GatherMs = 1800, LineMs = 3000, PatternMs = 10000;
+        private const int Need = 4, Misses = 3, FirstSlam = 6000, SlamEvery = 7000, GatherMs = 2600, LineMs = 3000, PatternMs = 10000;
+        // how often the one it has chosen flashes its gold while it gathers
+        private const int ChosenFlashMs = 600;
         // its shots: 0 and 1 its hands; 2 a wall's light; 3 a volley's; 4 a chain's link; 5 the
         // slam's wave, as far as a wardstone; 6 the slam's wave, to the edge
         private const int WallShot = 2, VolleyShot = 3, ChainShot = 4, SlamShort = 5, SlamLong = 6;
@@ -1652,6 +1845,9 @@ namespace WorldServer.logic.behaviors
             public int Orbit = 1, Hands = 1, HandPause;
             public readonly List<Slam> Slams = new();
             public bool Done;
+            // the one its next slam is for, and the one its last was
+            public Player Chosen, Last;
+            public int ChosenFlash;
         }
 
         protected override void OnStateEntry(Entity host, TickTime time, ref object state)
@@ -1813,19 +2009,35 @@ namespace WorldServer.logic.behaviors
                         return;
                     s.Step = Step.Gathering;
                     s.StepMs = 0;
-                    DuatUtil.Say(world, host, "The Warden of the Seal", s.Hits + s.Missed == 0 ? "THE SEAL GATHERS. HIDE BEHIND HIS STONES, IF YOU DARE." : "THE SEAL GATHERS.");
+                    // the one it slams at: someone else than last time, where it can
+                    var others = players.Where(pl => pl != s.Last).ToList();
+                    s.Chosen = (others.Count > 0 ? others : players)[Random.Next(others.Count > 0 ? others.Count : players.Count)];
+                    s.ChosenFlash = 0;
+                    DuatUtil.Say(world, host, "The Warden of the Seal", s.Hits + s.Missed == 0
+                        ? $"THE SEAL GATHERS FOR YOU, {s.Chosen.Name.ToUpperInvariant()}. HIDE BEHIND HIS STONES, IF YOU DARE."
+                        : $"THE SEAL GATHERS. {s.Chosen.Name.ToUpperInvariant()}.");
+                    s.Chosen.SendInfo("The Warden's slam is for you: get behind a wardstone, out from it, before it marks its line.");
                     DuatUtil.Flash(host, DuatUtil.Gold);
                     Strike.Arrival(host, new Position(host.X, host.Y), GatherMs, DuatUtil.Gold, 2.2);
                     return;
 
                 case Step.Gathering:
+                    // the one it has chosen flashes its gold, as it does, with a word over them
+                    if (s.Chosen != null && (s.ChosenFlash -= dt) <= 0)
+                    {
+                        s.ChosenFlash = ChosenFlashMs;
+                        DuatUtil.Flash(s.Chosen, DuatUtil.Gold);
+                        if (s.StepMs == 0)
+                            world.BroadcastIfVisible(new Notification { ObjectId = s.Chosen.Id, Message = "Behind a stone!", Color = new ARGB(DuatUtil.Gold) }, s.Chosen);
+                    }
                     if ((s.StepMs += dt) < GatherMs || players.Count == 0)
                         return;
-                    // its lines: through the nearest and the furthest
-                    var near = players.OrderBy(pl => pl.DistTo(host)).First();
-                    var far = players.OrderBy(pl => pl.DistTo(host)).Last();
+                    // its line: through the one it chose (or, if they've gone, whoever is nearest)
+                    var target = s.Chosen != null && players.Contains(s.Chosen) ? s.Chosen : players.OrderBy(pl => pl.DistTo(host)).First();
+                    s.Last = target;
+                    s.Chosen = null;
                     s.Slams.Clear();
-                    foreach (var t in near == far ? new[] { near } : new[] { near, far })
+                    foreach (var t in new[] { target })
                     {
                         var a = Angle(host.X, host.Y, t.X, t.Y);
                         var slam = new Slam { A = a, Len = p.R - 0.5f };
@@ -1851,9 +2063,9 @@ namespace WorldServer.logic.behaviors
                 case Step.Marked:
                     if ((s.StepMs += dt) < LineMs)
                         return;
-                    // its staff comes down: the ground shakes, and the wave runs down each line,
+                    // its staff comes down: the ground shakes, and the wave runs down the line,
                     // to the stone it meets (which breaks) or to the edge (its shots, which
-                    // strike whoever they run through); each line a strike or a miss
+                    // strike whoever they run through): a strike or a miss
                     Quake(host);
                     DuatUtil.Blast(world, host, 4, DuatUtil.Gold);
                     var broken = new List<Anchor>();
@@ -1901,8 +2113,7 @@ namespace WorldServer.logic.behaviors
                         Lost(host);
                         return;
                     }
-                    var what = broken.Count == 2 ? "Two stones break." : struck && missed > 0 ? "A stone breaks, and a line misses."
-                        : struck ? "A stone breaks." : missed > 1 ? "Both lines miss." : "The slam misses.";
+                    var what = struck ? "A stone breaks." : "The slam misses.";
                     foreach (var pl in players)
                         pl.SendInfo($"{what} Struck: {s.Hits} of {Need}. Misses: {s.Missed} of {Misses}.");
                     if (struck)

@@ -51,6 +51,8 @@ const CARD_TAB_H: f32 = 20.0;
 pub const CARD_TABS: usize = 3;
 /// The card's pet tab (`HudState::card_tab`), whose page asks the server for the pet out.
 pub const CARD_PET: usize = 2;
+/// The card's Records tab, whose foot shows what a death would pay now (`draw_death_fame`).
+pub const CARD_RECORDS: usize = 1;
 const CARD_MIN_H: f32 = CARD_HEADER + CARD_TAB_H + 6.0 + 60.0 + 8.0;
 /// A slot, the space between slots, and a slot grid's padding (across, down).
 const SLOT: f32 = 40.0;
@@ -166,6 +168,22 @@ impl Layout {
         let (s, r) = (self.s, self.card_box());
         let y = CARD_HEADER + CARD_TAB_H + 6.0;
         [r[0] + 8.0 * s, r[1] + y * s, 184.0 * s, r[3] - (y + 8.0) * s]
+    }
+
+    /// The Records page's foot: what a death would pay now, a click opening its breakdown.
+    pub fn death_fame_button(&self) -> [f32; 4] {
+        let b = self.card_body();
+        let h = 18.0 * self.s;
+        [b[0], b[1] + b[3] - h, b[2], h]
+    }
+
+    /// The Death fame breakdown: left of the bar, from the card's top, as tall as the screen lets it.
+    pub fn death_fame_panel(&self) -> [f32; 4] {
+        let s = self.s;
+        let card = self.card_box();
+        let (w, h) = (330.0 * s, (560.0 * s).min(self.h - 16.0 * s));
+        let y = card[1].min(self.h - h - 8.0 * s).max(8.0 * s);
+        [(card[0] - w - 10.0 * s).round(), y.round(), w, h]
     }
 
     /// Where the gold and fame end on the right: beside the bar.
@@ -419,6 +437,18 @@ impl Ui<'_> {
 
     pub(crate) fn measure(&mut self, s: &str, size: f32, bold: bool) -> f32 {
         self.text.measure(self.fonts, self.renderer, s, Style { size, bold, color: 0 })
+    }
+
+    /// `measure` for `label_smooth`, at any size.
+    pub(crate) fn measure_smooth(&mut self, s: &str, size: f32, bold: bool) -> f32 {
+        self.text.measure_smooth(self.fonts, self.renderer, s, size, bold)
+    }
+
+    /// `label_alpha` at any size and anywhere, drawn smoothly so it can move and shrink a
+    /// fraction of a pixel at a time (`Text::draw_smooth`): text on the move.
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn label_smooth(&mut self, s: &str, x: f32, y: f32, size: f32, bold: bool, color: u32, alpha: f32) {
+        self.text.draw_smooth(self.fonts, self.renderer, s, x, y, Style { size, bold, color }, alpha);
     }
 
     /// Like `measure`, with emotes as pictures.
@@ -826,6 +856,8 @@ pub enum Page {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Button {
     Nexus,
+    /// The Records page's Death fame: open or close its breakdown.
+    DeathFame,
     /// Open the quest log.
     Quests,
     /// Open the Realm Pass.
@@ -924,6 +956,8 @@ pub struct Social<'a> {
     pub visit: Option<&'a crate::game::VisitAsk>,
     /// The Crucible Portal whose warning is up (`Game::crucible_ask`).
     pub crucible_ask: Option<i32>,
+    /// What our death would pay now (`Game::death_fame`), for the Records page.
+    pub death_fame: Option<&'a bsk_proto::DeathFame>,
 }
 
 /// A player's account id (`ACCOUNT_ID_STAT`), as the account lists hold it.
@@ -1133,6 +1167,8 @@ pub struct HudState {
     pub history_pick: Option<usize>,
     /// The character card's tab: 0 the stats, 1 the fame records, 2 the pet (`CARD_PET`).
     pub card_tab: usize,
+    /// The Records' Death fame breakdown is open (`draw_death_fame`).
+    pub death_fame_open: bool,
     /// What the interact area shows (its object's id) and since when (`see_interact`).
     interact_seen: Option<(i32, i32)>,
 }
@@ -1371,6 +1407,13 @@ impl Panel {
         for i in 0..CARD_TABS {
             panel.buttons.push((Button::CardTab(i), lay.card_tab(i)));
         }
+        if state.card_tab == CARD_RECORDS {
+            panel.buttons.push((Button::DeathFame, lay.death_fame_button()));
+            // the breakdown counts as the HUD's, so clicks on it never shoot
+            if state.death_fame_open {
+                panel.history.push(lay.death_fame_panel());
+            }
+        }
         // The minimap: zoom buttons in its corner, and the players on it.
         let mini = MiniView::new(lay, world, me, state.minimap_zoom);
         panel.minimap = Some(mini);
@@ -1590,6 +1633,11 @@ impl Panel {
             }
             Some(Button::CardTab(i)) => {
                 state.card_tab = i;
+                state.death_fame_open &= i == CARD_RECORDS;
+                return true;
+            }
+            Some(Button::DeathFame) => {
+                state.death_fame_open = !state.death_fame_open;
                 return true;
             }
             Some(Button::HistoryBoss(i)) => {
@@ -1722,6 +1770,9 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
     // The bars under it, and the character card under them.
     draw_bars(ui, lay, me, lay.bars_box());
     draw_card(ui, lay, me, state.card_tab, social, mouse);
+    if state.card_tab == CARD_RECORDS && state.death_fame_open {
+        draw_death_fame(ui, lay, social.death_fame, mouse);
+    }
 
     // The bar's foot, from the top: the Nexus button, the equipment, the tabs and potions, the
     // inventory, the interact area.
@@ -2006,7 +2057,21 @@ pub fn draw_card(ui: &mut Ui, lay: &Layout, me: &GameObj, tab: usize, social: &S
     let body = lay.card_body();
     match tab {
         0 => draw_stats(ui, lay, me, body),
-        1 => draw_records(ui, lay, social.fame, body, mouse),
+        1 => {
+            // the records, and under them what a death would pay now
+            let foot = lay.death_fame_button();
+            draw_records(ui, lay, social.fame, [body[0], body[1], body[2], body[3] - foot[3] - 4.0 * s], mouse);
+            let over = inside(foot, mouse);
+            theme::fill(ui.renderer, foot, foot[3] / 2.0, if over { color::SECONDARY } else { color::CHIP }, 1.0);
+            let label = match social.death_fame {
+                Some(f) => tf!("Death fame: {n}", n = group_digits(f.total)),
+                None => tr("Death fame").to_owned(),
+            };
+            let size = lay.font(10.5);
+            let room = foot[2] - 12.0 * s;
+            let w = ui.measure(&label, size, true).min(room);
+            ui.label_fit(&label, foot[0] + (foot[2] - w) / 2.0, foot[1] + (foot[3] - size * 1.22) / 2.0, room, size, true, color::GOLD);
+        }
         _ => draw_pet(ui, lay, social.pet, body),
     }
 }
@@ -2097,6 +2162,80 @@ pub fn draw_pet(ui: &mut Ui, lay: &Layout, pet: Option<&bsk_proto::PetPen>, r: [
         let value = forms.iter().find(|v| ui.measure(v, value_size, true) <= room).unwrap_or(&forms[forms.len() - 1]);
         let vw = ui.measure(value, value_size, true);
         ui.label(value, cx + col_w - 6.0 * s - vw, ty, value_size, true, color::TEXT);
+    }
+}
+
+/// The Records' Death fame (`Social::death_fame`): what a death now would pay, summed as the
+/// death screen will sum it. The total at the top, the character's fame, each bonus met with what
+/// it adds, then those not yet met with what they ask; the mouse over a met bonus shows what it
+/// asked. The rows shrink to fit the screen.
+pub fn draw_death_fame(ui: &mut Ui, lay: &Layout, fame: Option<&bsk_proto::DeathFame>, mouse: (f64, f64)) {
+    let s = lay.s;
+    let r = lay.death_fame_panel();
+    theme::panel(ui.renderer, r, s);
+    let (x0, w) = (r[0] + 14.0 * s, r[2] - 28.0 * s);
+    ui.label(tr("Death fame"), x0, r[1] + 10.0 * s, lay.font(16.0), true, color::TEXT);
+    ui.label_fit(tr("What this character's death would give now"), x0, r[1] + 32.0 * s, w, lay.font(10.5), false, color::TEXT_MUTED);
+    let Some(fame) = fame else {
+        ui.label(tr("Loading…"), x0, r[1] + 58.0 * s, lay.font(12.0), false, color::TEXT_DIM);
+        return;
+    };
+    let total = group_digits(fame.total);
+    let ts = lay.font(18.0);
+    let tw = ui.measure(&total, ts, true);
+    ui.label(&total, r[0] + r[2] - 14.0 * s - tw, r[1] + 9.0 * s, ts, true, color::GOLD);
+    let met: Vec<&bsk_proto::FameBonusLine> = fame.lines.iter().filter(|l| l.met).collect();
+    let unmet: Vec<&bsk_proto::FameBonusLine> = fame.lines.iter().filter(|l| !l.met).collect();
+    // the fame, the bonuses met, a heading, the rest
+    let top = r[1] + 54.0 * s;
+    let rows = 1 + met.len() + usize::from(!unmet.is_empty()) + unmet.len();
+    let row_h = ((r[1] + r[3] - 10.0 * s - top) / rows.max(1) as f32).min(18.0 * s);
+    let size = (row_h * 0.66).min(lay.font(12.0)).max(8.0);
+    let mut y = top;
+    let mut hover = None;
+    let row = |ui: &mut Ui, name: &str, name_c: u32, right: &str, right_c: u32, y: f32| {
+        let ty = y + (row_h - size * 1.22) / 2.0;
+        let rw = ui.measure(right, size, true);
+        ui.label_fit(name, x0, ty, w - rw - 10.0 * s, size, true, name_c);
+        ui.label(right, x0 + w - rw, ty, size, true, right_c);
+    };
+    row(ui, tr("Your fame"), color::TEXT, &group_digits(fame.base_fame), color::TEXT, y);
+    y += row_h;
+    for l in &met {
+        row(ui, &l.name, color::GOOD, &format!("+{}", group_digits(l.amount)), color::GOOD, y);
+        if inside([x0, y, w, row_h], mouse) {
+            hover = Some(*l);
+        }
+        y += row_h;
+    }
+    if !unmet.is_empty() {
+        theme::fill(ui.renderer, [x0, y + row_h / 2.0, w, s.max(1.0)], 0.0, color::BORDER, 0.8);
+        let head = tr("Not earned yet");
+        let hw = ui.measure(head, size, true);
+        theme::fill(ui.renderer, [x0 + (w - hw) / 2.0 - 6.0 * s, y, hw + 12.0 * s, row_h], 0.0, color::PANEL_BOTTOM, 1.0);
+        ui.label(head, x0 + (w - hw) / 2.0, y + (row_h - size * 1.22) / 2.0, size, true, color::TEXT_MUTED);
+        y += row_h;
+    }
+    for l in &unmet {
+        // its name, and what it asks beside it (its first line: a second, the dungeons still to
+        // clear, shows when hovered)
+        let ty = y + (row_h - size * 1.22) / 2.0;
+        let nw = ui.measure(&l.name, size, true).min(w * 0.45);
+        ui.label_fit(&l.name, x0, ty, nw, size, true, color::TEXT_DIM);
+        let asks = l.description.lines().next().unwrap_or("");
+        ui.label_fit(asks, x0 + nw + 8.0 * s, ty, w - nw - 8.0 * s, size * 0.92, false, color::TEXT_MUTED);
+        if inside([x0, y, w, row_h], mouse) {
+            hover = Some(*l);
+        }
+        y += row_h;
+    }
+    if let Some(l) = hover {
+        let mut lines = vec![Line::new(&l.name, 12.0, true, if l.met { color::GOOD } else { color::TEXT_DIM })];
+        // what it asks, then (for a set of dungeons) the ones still to clear
+        for (i, part) in l.description.lines().enumerate() {
+            lines.push(Line::new(part, 11.0, false, if i == 0 { color::TEXT } else { color::TEXT_MUTED }));
+        }
+        draw_tooltip(ui, lay, &lines, None, None, mouse);
     }
 }
 
@@ -2375,34 +2514,32 @@ fn draw_cooldown_ring(renderer: &mut Renderer, cx: f32, cy: f32, radius: f32, wi
     }
 }
 
-/// An item's imprints as a border round its slot `r`: each imprint it carries a band in its colour
-/// at the slot's edge, a thin gold line inside it, in the order Offensive (red), Defensive (green),
-/// Misc (purple), Apotheosis (light blue). One goes all the way round; two share it half and half,
-/// left and right; three take the top's two halves and the bottom; four a quarter each, red at the
-/// top left and light blue at the bottom right (`theme::part_of`). Gold lines part them. Nothing
-/// when it has none.
-pub(crate) fn draw_imprint_marks(ui: &mut Ui, imprints: [u32; 4], r: [f32; 4], s: f32) {
-    draw_item_marks(ui, imprints, false, r, s);
+/// The marks of an item from its slot's data (`ItemData` JSON): its imprints and its corruption.
+pub(crate) fn draw_data_marks(ui: &mut Ui, item_data: &str, r: [f32; 4], s: f32) {
+    let corrupted = bsk_data::imprint::corruption(item_data) != [0; 4];
+    draw_item_marks(ui, bsk_data::imprint::parse(item_data), corrupted, r, s);
 }
 
-/// The purple of corruption (the Cosmic Anvil) in words: its tooltip section and the anvil's.
+/// The purple of corruption (the Cosmic Anvil): its part of the slot's ring, its tooltip section
+/// and the anvil's.
 pub const CORRUPTED: u32 = 0xA040FF;
-/// The black that marks corrupted gear's slot: its edge's gold line turns this colour, and
-/// corrupted gear with no imprints has a band of it all round.
-pub const CORRUPTED_EDGE: u32 = 0x000000;
 
-/// `draw_imprint_marks`, for gear that may be corrupted: then its gold lines are black, good
-/// corruption or bad, and with no imprints a black band goes all round.
+/// An item's imprints and corruption as a border round its slot `r`: a band at the slot's edge in
+/// a colour for each it carries, a thin gold line inside it, in the order Offensive (red),
+/// Defensive (green), Misc (orange), Apotheosis (light blue) and corruption (purple, good or bad),
+/// so up to five. One goes all the way round; two share it half and half, left and right; three
+/// take the top's two halves and the bottom; four a quarter each, red at the top left and the last
+/// at the bottom right (`theme::part_of`); five a fifth each, clockwise from red at the upper left
+/// to purple on the left side (`theme::FIVE_CUTS`). Gold lines part them. Nothing when it has none.
 pub(crate) fn draw_item_marks(ui: &mut Ui, imprints: [u32; 4], corrupted: bool, r: [f32; 4], s: f32) {
     use bsk_data::imprint::Kind;
     let mut colours: Vec<(u32, f32)> = Kind::ALL.into_iter().filter(|&k| imprints[k as usize] != 0).map(|k| (k.color(), 1.0)).collect();
-    if colours.is_empty() {
-        if !corrupted {
-            return;
-        }
-        colours.push((CORRUPTED_EDGE, 0.85));
+    if corrupted {
+        colours.push((CORRUPTED, 1.0));
     }
-    let edge = if corrupted { CORRUPTED_EDGE } else { color::GOLD };
+    if colours.is_empty() {
+        return;
+    }
     let gold = s.round().max(1.0);
     let band = (2.0 * s).round().max(2.0);
     let all = band + gold;
@@ -2410,22 +2547,32 @@ pub(crate) fn draw_item_marks(ui: &mut Ui, imprints: [u32; 4], corrupted: bool, 
     let radius = (5.0 * s).max(all);
     // the colours at the edge, a gold line inside them, gold between them
     theme::split_ring(ui.renderer, r, radius, band, &colours);
-    theme::split_ring(ui.renderer, [r[0] + band, r[1] + band, r[2] - 2.0 * band, r[3] - 2.0 * band], radius - band, gold, &[(edge, 1.0)]);
-    let (cx, cy) = ((r[0] + r[2] / 2.0 - gold / 2.0).round(), (r[1] + r[3] / 2.0 - gold / 2.0).round());
-    let (top, bottom, left, right) = (
-        [cx, r[1], gold, band],
-        [cx, r[1] + r[3] - band, gold, band],
-        [r[0], cy, band, gold],
-        [r[0] + r[2] - band, cy, band, gold],
-    );
-    let lines: &[[f32; 4]] = match colours.len() {
-        1 => &[],
-        2 => &[top, bottom],
-        3 => &[top, left, right],
-        _ => &[top, bottom, left, right],
+    theme::split_ring(ui.renderer, [r[0] + band, r[1] + band, r[2] - 2.0 * band, r[3] - 2.0 * band], radius - band, gold, &[(color::GOLD, 1.0)]);
+    // a gold line across the band where two parts meet: upright on the top and bottom, flat on the sides
+    let across = |(p, flat): ([f32; 2], bool)| {
+        if flat {
+            let y = if p[1] < r[1] + r[3] / 2.0 { r[1] } else { r[1] + r[3] - band };
+            [(p[0] - gold / 2.0).round(), y, gold, band]
+        } else {
+            let x = if p[0] < r[0] + r[2] / 2.0 { r[0] } else { r[0] + r[2] - band };
+            [x, (p[1] - gold / 2.0).round(), band, gold]
+        }
     };
-    for &l in lines {
-        theme::fill(ui.renderer, l, 0.0, edge, 1.0);
+    let (top, bottom, left, right) = (
+        across(([r[0] + r[2] / 2.0, r[1]], true)),
+        across(([r[0] + r[2] / 2.0, r[1] + r[3]], true)),
+        across(([r[0], r[1] + r[3] / 2.0], false)),
+        across(([r[0] + r[2], r[1] + r[3] / 2.0], false)),
+    );
+    let lines: Vec<[f32; 4]> = match colours.len() {
+        1 => vec![],
+        2 => vec![top, bottom],
+        3 => vec![top, left, right],
+        4 => vec![top, bottom, left, right],
+        _ => theme::five_cuts(r).into_iter().map(across).collect(),
+    };
+    for l in lines {
+        theme::fill(ui.renderer, l, 0.0, color::GOLD, 1.0);
     }
 }
 
@@ -3258,7 +3405,7 @@ fn draw_player_card(ui: &mut Ui, lay: &Layout, p: &GameObj, pet: Option<&GameObj
         ui.slot_box(sr, if item > 0 { crate::screens::tier_edge(ui.data, item) } else { None }, false, s);
         if item > 0 {
             ui.item_icon(item, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s);
-            draw_imprint_marks(ui, slot_imprints(p, i), sr, s);
+            draw_item_marks(ui, slot_imprints(p, i), slot_corruption(p, i) != [0; 4], sr, s);
         }
     }
     let pet_slot = player_card_pet_slot(lay, p, r);
@@ -4293,7 +4440,7 @@ pub fn draw_windows(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, soc
                     let dim = !item.tradeable;
                     let imprints = bsk_data::imprint::parse(&item.item_data);
                     ui.item_icon(item.item, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s);
-                    draw_imprint_marks(ui, imprints, sr, s);
+                    draw_data_marks(ui, &item.item_data, sr, s);
                     if dim {
                         theme::fill(ui.renderer, sr, 5.0 * s, 0x000000, 0.5);
                     }
@@ -4802,6 +4949,9 @@ pub struct ChatLine {
     pub title: u8,
     /// When it arrived, ms.
     pub at: i32,
+    /// The game's answer to a command we'd just sent (`Game::add_chat`): shown even while the
+    /// chat hides `ChatKind::System`, so a command never seems to do nothing.
+    pub reply: bool,
 }
 
 /// `Text.title`: the speaker holds this season's Gilded Realm Pass.
@@ -5026,6 +5176,12 @@ pub enum ChatClickTarget {
     Visit(String),
     /// A channel button above the chat box: that channel for the lines typed from now on.
     Channel(ChatChannel),
+    /// The menu button at the box's right end: open or close the list of kinds to show.
+    ShowMenu,
+    /// A row of that list: show or hide that kind of line.
+    Show(ChatKind),
+    /// The rest of the list (taken, so a click there leaves the chat open).
+    ShowList,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -5041,7 +5197,7 @@ fn draw_chat_tabs(ui: &mut Ui, r: [f32; 4], channel: ChatChannel, mouse: (f32, f
     let accent = channel.colour();
     let radius = 6.0 * s;
     let b = s.max(1.0);
-    let tab_size = (size * 0.86).round().max(10.0);
+    let tab_size = (size * 0.95).round().max(12.0);
     let pad = 11.0 * s;
     let dot = (tab_size * 0.42).round().max(4.0);
     let tab_h = (tab_size * 1.85).round();
@@ -5068,8 +5224,9 @@ fn draw_chat_tabs(ui: &mut Ui, r: [f32; 4], channel: ChatChannel, mouse: (f32, f
         let body = [t[0], t[1] + lowered, t[2], t[3] - lowered + radius];
         let (top_rgb, bottom_rgb) = if hover { (theme::shade(color::PANEL_TOP, 0.08), color::PANEL_TOP) } else { (color::PANEL_TOP, color::PANEL_BOTTOM) };
         theme::frame(ui.renderer, body, radius, b, (if hover { color::BORDER_HI } else { color::BORDER }, 0.95), ((top_rgb, 0.9), (bottom_rgb, 0.92)));
-        let text = if hover { color::TEXT } else { color::TEXT_DIM };
-        draw_label(ui, c, t, lowered, (if hover { 1.0 } else { 0.7 }, text, false));
+        // bright and bold even while quiet, so every channel reads at a glance
+        let text = if hover { 0xFFFFFF } else { color::TEXT };
+        draw_label(ui, c, t, lowered, (1.0, text, true));
         clicks.push(ChatClick { target: ChatClickTarget::Channel(c), rect: [t[0], t[1], t[2], r[1] - t[1]] });
     }
     // the box, its edge and a soft glow in the channel's colour
@@ -5104,6 +5261,171 @@ pub fn channel_of(line: &ChatLine) -> ChatChannel {
     }
 }
 
+/// What a chat line is, for the list the box's menu button opens: a channel's (as `channel_of`
+/// has it), a whisper, or the game's own (`System`: the server's notices, NPCs and bosses, the
+/// Support Bot, help and errors). Each is a bit of `Settings::chat_hidden`, so all show to begin
+/// with, and a kind added later shows until it's unticked.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ChatKind {
+    All,
+    Local,
+    Guild,
+    Party,
+    Whispers,
+    System,
+}
+
+impl ChatKind {
+    /// The list's rows, in order.
+    pub const ALL: [ChatKind; 6] = [ChatKind::All, ChatKind::Local, ChatKind::Guild, ChatKind::Party, ChatKind::Whispers, ChatKind::System];
+    /// Every kind's bit.
+    pub const EVERY: u8 = 0b11_1111;
+
+    pub fn bit(self) -> u8 {
+        1 << self as u8
+    }
+
+    fn label(self) -> &'static str {
+        match self {
+            ChatKind::All => tr("All"),
+            ChatKind::Local => tr("Local"),
+            ChatKind::Guild => tr("Guild"),
+            ChatKind::Party => tr("Party"),
+            ChatKind::Whispers => tr("Whispers"),
+            ChatKind::System => tr("System"),
+        }
+    }
+
+    /// The colour its lines are drawn in, which fills its box in the list while it's shown.
+    fn colour(self) -> u32 {
+        match self {
+            ChatKind::All => ChatChannel::All.colour(),
+            ChatKind::Local => ChatChannel::Local.colour(),
+            ChatKind::Guild => ChatChannel::Guild.colour(),
+            ChatKind::Party => ChatChannel::Party.colour(),
+            ChatKind::Whispers => 0x00F0FF,
+            // the server's own yellow
+            ChatKind::System => 0xFFFF00,
+        }
+    }
+}
+
+/// Whether a line by `name` is the game's own rather than a player's: the server's notices (""
+/// and "&"), the client's, help and errors, and what NPCs and bosses say ("#Name", "@Name").
+pub fn is_system(name: &str) -> bool {
+    matches!(name, "" | "&" | "*Client*" | "*Help*" | "*Error*") || name.starts_with('#') || name.starts_with('@')
+}
+
+/// What kind of line it is: its channel's; a whisper (to us or from us, its recipient a
+/// player's name); or `System` for the game's own lines in Local.
+pub fn kind_of(line: &ChatLine) -> ChatKind {
+    match channel_of(line) {
+        ChatChannel::All => ChatKind::All,
+        ChatChannel::Guild => ChatKind::Guild,
+        ChatChannel::Party => ChatKind::Party,
+        ChatChannel::Local if !line.recipient.is_empty() && !line.recipient.starts_with('*') => ChatKind::Whispers,
+        ChatChannel::Local if is_system(&line.name) => ChatKind::System,
+        ChatChannel::Local => ChatKind::Local,
+    }
+}
+
+/// Whether the chat shows `line` while the kinds in `hidden` are unticked.
+pub fn chat_shows(line: &ChatLine, hidden: u8) -> bool {
+    line.reply || hidden & kind_of(line).bit() == 0
+}
+
+/// A straight stroke from `a` to `b`, `w` thick.
+fn stroke(ui: &mut Ui, a: [f32; 2], b: [f32; 2], w: f32, rgb: u32) {
+    let (dx, dy) = (b[0] - a[0], b[1] - a[1]);
+    let len = dx.hypot(dy).max(0.001);
+    let (nx, ny) = (-dy / len * w / 2.0, dx / len * w / 2.0);
+    let white = ui.renderer.white();
+    let c = bsk_render::rgb_f32(rgb);
+    let col = [[c[0], c[1], c[2], 1.0]; 3];
+    let p = [[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]];
+    ui.renderer.triangle_colors(white, [p[0], p[1], p[2]], [[0.5, 0.5]; 3], col);
+    ui.renderer.triangle_colors(white, [p[0], p[2], p[3]], [[0.5, 0.5]; 3], col);
+}
+
+/// A tick box `b` (square): while `on`, filled with `rgb` and ticked in dark ink; else dark, with
+/// a light edge so it reads as a box to tick.
+fn tick_box(ui: &mut Ui, b: [f32; 4], on: bool, rgb: u32, hover: bool, s: f32) {
+    let radius = (b[2] * 0.2).round().max(2.0);
+    let edge = (1.5 * s).max(1.0).round();
+    if on {
+        theme::frame(ui.renderer, b, radius, edge, (theme::shade(rgb, -0.35), 1.0), ((theme::shade(rgb, 0.1), 1.0), (rgb, 1.0)));
+        let k = b[2];
+        let (x, y) = (b[0], b[1]);
+        let w = (k * 0.15).max(2.0);
+        let mid = [x + k * 0.42, y + k * 0.72];
+        stroke(ui, [x + k * 0.2, y + k * 0.5], mid, w, 0x141020);
+        stroke(ui, [mid[0] - w * 0.3, mid[1] + w * 0.3], [x + k * 0.8, y + k * 0.26], w, 0x141020);
+    } else {
+        let line = if hover { color::TEXT } else { color::TEXT_DIM };
+        theme::frame(ui.renderer, b, radius, edge, (line, 1.0), ((color::FIELD, 1.0), (color::FIELD, 1.0)));
+    }
+}
+
+/// The menu button (three bars) at the right end of the chat box `r`, opening the list of kinds
+/// to show; its bars orange while some are hidden. Returns where it is.
+fn draw_show_button(ui: &mut Ui, r: [f32; 4], (hidden, open): (u8, bool), mouse: (f32, f32), clicks: &mut Vec<ChatClick>, s: f32) -> [f32; 4] {
+    let side = r[3] - 8.0 * s;
+    let b = [r[0] + r[2] - side - 4.0 * s, r[1] + 4.0 * s, side, side];
+    let hover = inside(b, (mouse.0 as f64, mouse.1 as f64));
+    let filtered = hidden & ChatKind::EVERY != 0;
+    let edge = if open || hover { color::BORDER_HI } else { color::BORDER };
+    let (top, bottom) = if hover || open { (theme::shade(color::PANEL_TOP, 0.08), color::PANEL_TOP) } else { (color::PANEL_TOP, color::PANEL_BOTTOM) };
+    theme::frame(ui.renderer, b, 5.0 * s, s.max(1.0), (edge, 0.95), ((top, 1.0), (bottom, 1.0)));
+    let rgb = if filtered { color::ACCENT_HI } else if hover || open { color::TEXT } else { color::TEXT_DIM };
+    let bar_w = (side * 0.52).round();
+    let bar_h = (side * 0.1).round().max(2.0);
+    let gap = (side * 0.18).round().max(3.0);
+    let x = (b[0] + (side - bar_w) / 2.0).round();
+    let y0 = (b[1] + side / 2.0 - bar_h / 2.0 - gap).round();
+    for i in 0..3 {
+        theme::fill(ui.renderer, [x, y0 + i as f32 * gap, bar_w, bar_h], bar_h / 2.0, rgb, 1.0);
+    }
+    clicks.push(ChatClick { target: ChatClickTarget::ShowMenu, rect: b });
+    b
+}
+
+/// The list the menu button opens, above it: "Show in chat", then a row for each kind, its box
+/// filled with the kind's colour while it's shown. Its clicks go first, before the chat's names
+/// it covers.
+fn draw_show_menu(ui: &mut Ui, button: [f32; 4], hidden: u8, mouse: (f32, f32), clicks: &mut Vec<ChatClick>, size: f32, s: f32) {
+    let text_size = size.round().max(13.0);
+    let title_size = (text_size * 0.85).round().max(11.0);
+    let rh = (text_size * 2.0).round();
+    let tick = (text_size * 1.15).round();
+    let pad = 10.0 * s;
+    let title = tr("Show in chat");
+    let title_w = ui.measure(title, title_size, true) - tick - 10.0 * s;
+    let widest = ChatKind::ALL.iter().map(|k| ui.measure(k.label(), text_size, true)).fold(title_w, f32::max);
+    let w = pad + tick + 10.0 * s + widest + pad + 6.0 * s;
+    let head = (title_size * 2.0).round();
+    let h = head + rh * ChatKind::ALL.len() as f32 + 6.0 * s;
+    let list = [button[0] + button[2] - w, button[1] - 6.0 * s - h, w, h];
+    theme::frame(ui.renderer, list, 7.0 * s, s.max(1.0), (color::BORDER_HI, 1.0), ((color::PANEL_TOP, 1.0), (color::PANEL_BOTTOM, 1.0)));
+    ui.label(title, list[0] + pad, list[1] + (head - title_size * 1.22) / 2.0 + 1.0 * s, title_size, true, color::TEXT_DIM);
+    ui.rect(list[0] + pad, list[1] + head - 1.0, list[2] - 2.0 * pad, s.max(1.0), color::BORDER_HI, 1.0);
+    let mut rows = Vec::new();
+    for (i, kind) in ChatKind::ALL.into_iter().enumerate() {
+        let row = [list[0] + 4.0 * s, list[1] + head + 2.0 * s + i as f32 * rh, list[2] - 8.0 * s, rh];
+        let hover = inside(row, (mouse.0 as f64, mouse.1 as f64));
+        if hover {
+            theme::fill(ui.renderer, row, 5.0 * s, 0xFFFFFF, 0.07);
+        }
+        let on = hidden & kind.bit() == 0;
+        let t = [(row[0] + pad - 4.0 * s).round(), (row[1] + (rh - tick) / 2.0).round(), tick, tick];
+        tick_box(ui, t, on, kind.colour(), hover, s);
+        let rgb = if on || hover { color::TEXT } else { color::TEXT_DIM };
+        ui.label(kind.label(), t[0] + tick + 10.0 * s, row[1] + (rh - text_size * 1.22) / 2.0, text_size, true, rgb);
+        rows.push(ChatClick { target: ChatClickTarget::Show(kind), rect: row });
+    }
+    rows.push(ChatClick { target: ChatClickTarget::ShowList, rect: list });
+    clicks.splice(0..0, rows);
+}
+
 /// How long a chat line stays up while the input is closed, ms.
 const CHAT_SHOW_MS: i32 = 30_000;
 
@@ -5118,7 +5440,9 @@ impl HudState {
 /// The chat box at the bottom left of the view: the newest lines (all of them, `scroll` rows
 /// back, after Page Up), wrapped to fit, and the line being typed, `chat_size` times its usual
 /// text, width and height (Options, Visuals), on a glass `chat_alpha` times its usual darkness.
-/// Returns clickable player names and help links.
+/// The kinds of line in `hidden` (`ChatKind` bits) are left out; while typing, the menu button
+/// at the box's right end picks them, its list open while `menu`. Returns clickable player
+/// names, help links, the channel tabs and the menu button and list.
 #[allow(clippy::too_many_arguments)]
 pub fn draw_chat(
     ui: &mut Ui,
@@ -5127,6 +5451,7 @@ pub fn draw_chat(
     me: &str,
     input: Option<&crate::textedit::LineEdit>,
     channel: ChatChannel,
+    (hidden, menu): (u8, bool),
     mouse: (f32, f32),
     scroll: Option<usize>,
     chat_size: f32,
@@ -5141,11 +5466,15 @@ pub fn draw_chat(
     let max_w = (lay.chat_right() - 2.0 * margin - 16.0 * s).min(620.0 * s * chat_size).max(120.0);
     let max_rows = ((lay.h * (0.4 * chat_size).min(0.6)) / line_h).floor().max(3.0) as usize;
     let mut bottom = lay.h - margin;
+    let mut button = None;
     if let Some(input) = input {
         let r = [margin, bottom - line_h - 12.0 * s, max_w + 16.0 * s, line_h + 12.0 * s];
         bottom = draw_chat_tabs(ui, r, channel, mouse, &mut clicks, size, s) - 6.0 * s;
-        draw_line_edit(ui, input, [r[0] + 10.0 * s, r[1], max_w - 2.0 * s, r[3]], size, tr("Say something, or /help"), now);
+        let b = draw_show_button(ui, r, (hidden, menu), mouse, &mut clicks, s);
+        draw_line_edit(ui, input, [r[0] + 10.0 * s, r[1], b[0] - r[0] - 18.0 * s, r[3]], size, tr("Say something, or /help"), now);
+        button = Some(b);
     }
+    let lines: Vec<&ChatLine> = lines.iter().filter(|l| chat_shows(l, hidden)).collect();
     // Wrap the newest lines into rows, newest at the bottom. A speaker's rank star leads the
     // line's first row.
     let classes = crate::stars::class_count(ui.data);
@@ -5178,6 +5507,9 @@ pub fn draw_chat(
     rows.drain(..skip);
     rows.truncate(max_rows);
     if rows.is_empty() {
+        if let Some(b) = button.filter(|_| menu) {
+            draw_show_menu(ui, b, hidden, mouse, &mut clicks, size, s);
+        }
         return clicks;
     }
     // A dark glass behind the lines, so they read over any ground.
@@ -5250,6 +5582,10 @@ pub fn draw_chat(
             }
             x += w;
         }
+    }
+    // the list last, over the lines it covers
+    if let Some(b) = button.filter(|_| menu) {
+        draw_show_menu(ui, b, hidden, mouse, &mut clicks, size, s);
     }
     clicks
 }
@@ -5819,7 +6155,7 @@ mod tests {
 
     #[test]
     fn glass_lines_are_marked_and_local() {
-        let line = |recipient: &str| ChatLine { name: "Seer".into(), recipient: recipient.into(), text: "nice dodge".into(), name_color: 0, text_color: 0, stars: 3, title: 0, at: 0 };
+        let line = |recipient: &str| ChatLine { name: "Seer".into(), recipient: recipient.into(), text: "nice dodge".into(), name_color: 0, text_color: 0, stars: 3, title: 0, at: 0, reply: false };
         let pieces = line("*Glass*").pieces("Me");
         assert_eq!(pieces[0].0, "[Scrying Glass] ");
         assert_eq!(pieces[1].0, "<Seer> ");
@@ -5829,6 +6165,35 @@ mod tests {
         assert_eq!(channel_of(&line("*Guild*")), ChatChannel::Guild);
         assert_eq!(channel_of(&line("*Party*")), ChatChannel::Party);
         assert_eq!(channel_of(&line("")), ChatChannel::Local);
+    }
+
+    #[test]
+    fn chat_kinds_and_what_shows() {
+        let line = |name: &str, recipient: &str| ChatLine { name: name.into(), recipient: recipient.into(), text: "hi".into(), name_color: 0, text_color: 0, stars: -1, title: 0, at: 0, reply: false };
+        // the game's own: the server's notices, help, errors, NPCs and bosses, the Support Bot
+        for name in ["", "&", "*Client*", "*Help*", "*Error*", "#The Warden of the Seal", "#Support Bot", "@Event"] {
+            assert_eq!(kind_of(&line(name, "")), ChatKind::System, "{name}");
+        }
+        // players and the Scrying Glass are Local, whispers (either way) their own, the channels
+        // theirs
+        assert_eq!(kind_of(&line("Bob", "")), ChatKind::Local);
+        assert_eq!(kind_of(&line("Bob", "Me")), ChatKind::Whispers);
+        assert_eq!(kind_of(&line("Me", "Bob")), ChatKind::Whispers);
+        assert_eq!(kind_of(&line("Bob", "*Glass*")), ChatKind::Local);
+        assert_eq!(kind_of(&line("Bob", "*All*")), ChatKind::All);
+        assert_eq!(kind_of(&line("Bob", "*Guild*")), ChatKind::Guild);
+        assert_eq!(kind_of(&line("", "*Party*")), ChatKind::Party);
+        // the bits are apart and make up EVERY
+        assert_eq!(ChatKind::ALL.iter().fold(0, |m, k| m | k.bit()), ChatKind::EVERY);
+        let no_system = ChatKind::System.bit();
+        assert!(chat_shows(&line("#Oryx", ""), 0));
+        assert!(!chat_shows(&line("#Oryx", ""), no_system));
+        assert!(chat_shows(&line("Bob", ""), no_system));
+        assert!(!chat_shows(&line("Bob", "*Guild*"), ChatKind::Guild.bit()));
+        assert!(!chat_shows(&line("Bob", "Me"), ChatKind::Whispers.bit()));
+        assert!(chat_shows(&line("Bob", "Me"), ChatKind::Local.bit()));
+        // an answer to our own command shows whatever is hidden
+        assert!(chat_shows(&ChatLine { reply: true, ..line("", "") }, no_system));
     }
 
     #[test]
@@ -5943,6 +6308,7 @@ mod tests {
             stars: -1,
             title: 0,
             at: 0,
+            reply: false,
         };
         assert_eq!(line("Bob", "").pieces("Me"), vec![("<Bob> ".into(), 0x00FF00, false), ("hi".into(), 0xFFFFFF, false)]);
         assert_eq!(line("", "").pieces("Me"), vec![("hi".into(), 0xFFFF00, false)]);
@@ -5967,6 +6333,7 @@ mod tests {
             stars: -1,
             title: 0,
             at: 0,
+            reply: false,
         };
         assert!(line
             .pieces("Me")
@@ -5980,7 +6347,7 @@ mod tests {
     #[test]
     fn portal_button_waits_for_its_panel() {
         let (locked, fame) = (Default::default(), HashMap::new());
-        let social = Social { trade: None, invite: None, locked: &locked, ignored: &locked, now: 0, history: &[], fame: &fame, pet: None, arena_votes: None, arena_next: None, visit: None, crucible_ask: None };
+        let social = Social { trade: None, invite: None, locked: &locked, ignored: &locked, now: 0, history: &[], fame: &fame, pet: None, arena_votes: None, arena_next: None, visit: None, crucible_ask: None , death_fame: None};
         let (lay, data, world) = (Layout::new(1920, 1080), GameData::default(), World::new(10, 10, "test", 1));
         let mut state = HudState::default();
         let mut panel = Panel::new(&lay, &world, &data, &state, &social);

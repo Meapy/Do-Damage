@@ -443,6 +443,9 @@ pub struct Settings {
     pub chat_size: f32,
     /// How dark the glass behind the chat is (0: none, 1: as it was).
     pub chat_alpha: f32,
+    /// The kinds of line the chat leaves out (`hud::ChatKind` bits; the list the chat box's menu
+    /// button opens): none to begin with.
+    pub chat_hidden: u8,
     /// The most frames a second (0: no limit).
     pub max_fps: u32,
     /// The window covers its monitor, with no border (desktop; `Fullscreen::Borderless`).
@@ -510,6 +513,7 @@ impl Default for Settings {
             zoom: 1.0,
             chat_size: 1.0,
             chat_alpha: 1.0,
+            chat_hidden: 0,
             unlock_fps: false,
             max_fps: 0,
             fullscreen: false,
@@ -623,7 +627,7 @@ impl Settings {
 ", self.bubbles);
         out += &format!("masterVolume={}\nsfxVolume={}\nmusicVolume={}\n", self.sound.master_volume, self.sound.sfx_volume, self.sound.music_volume);
         out += &format!("worldZoom={}\n", self.zoom);
-        out += &format!("chatSize={}\nchatBackground={}\n", self.chat_size, self.chat_alpha);
+        out += &format!("chatSize={}\nchatBackground={}\nchatHidden={}\n", self.chat_size, self.chat_alpha, self.chat_hidden);
         out += &format!("playerOpacity={}\npetOpacity={}\notherShotsOpacity={}\n", self.player_alpha, self.pet_alpha, self.others_shots);
         out += &format!("maxFps={}\n", self.max_fps);
         out += &format!("petShotLook={}\n", self.pet_shot_look.name());
@@ -718,6 +722,7 @@ impl Settings {
                 "worldZoom" => s.zoom = value.parse::<f32>().map_or(1.0, |z| z.clamp(ZOOM_MIN, ZOOM_MAX)),
                 "chatSize" => s.chat_size = value.parse::<f32>().map_or(1.0, |z| z.clamp(CHAT_MIN, CHAT_MAX)),
                 "chatBackground" => s.chat_alpha = value.parse::<f32>().ok().filter(|a| a.is_finite()).map_or(1.0, |a| a.clamp(0.0, 1.0)),
+                "chatHidden" => s.chat_hidden = value.parse::<u8>().map_or(0, |m| m & crate::hud::ChatKind::EVERY),
                 "maxFps" => s.max_fps = value.parse().unwrap_or(0),
                 "cameraAngle" => s.camera_angle = value.parse().ok().filter(|a: &f64| a.is_finite()),
                 "preferredServer" => s.preferred_server = value.to_owned(),
@@ -867,7 +872,7 @@ fn bubble_summary(mask: u8) -> String {
 }
 
 /// A small triangle pointing down (or up, `open`) at (cx, cy), `r` from its middle to a corner.
-fn caret(ui: &mut Ui, cx: f32, cy: f32, r: f32, open: bool) {
+pub(crate) fn caret(ui: &mut Ui, cx: f32, cy: f32, r: f32, open: bool) {
     let white = ui.renderer.white();
     let c = bsk_render::rgb_f32(color::TEXT_DIM);
     let col = [c[0], c[1], c[2], 1.0];
@@ -1079,6 +1084,7 @@ impl OptionsUi {
                         settings.others_shots = d.others_shots;
                         settings.chat_size = d.chat_size;
                         settings.chat_alpha = d.chat_alpha;
+                        settings.chat_hidden = d.chat_hidden;
                         settings.pet_alpha = d.pet_alpha;
                         settings.pet_shot_look = d.pet_shot_look;
                         settings.pings_from = d.pings_from;
@@ -1642,6 +1648,7 @@ mod tests {
         s.fullscreen = true;
         s.chat_size = 0.75;
         s.chat_alpha = 0.4;
+        s.chat_hidden = crate::hud::ChatKind::System.bit() | crate::hud::ChatKind::Whispers.bit();
         s.language = "de".into();
         s.pings_from = PingsFrom::Nobody;
         s.ping_sounds = false;

@@ -21,10 +21,14 @@ namespace WorldServer.logic
         public FameStats Stats { get; private set; }
 
         // A dungeon cleared (QuestTracker.DungeonCleared): every one counts for the records'
-        // Dungeons, and these also for the fame bonuses that ask for them.
+        // Dungeons, an Elder one for Elder Delver, and the classic ten (counted) and the ones the
+        // Tunnel Rat-like bonuses ask for (kept once: FameStats.MarkCleared) for those.
         public void CompleteDungeon(string name)
         {
             Stats.DungeonsCompleted++;
+            if (name.Contains("Elder"))
+                Stats.ElderDungeonsCompleted++;
+            Stats.MarkCleared(name);
             switch (name)
             {
                 case "Pirate Cave":
@@ -73,10 +77,16 @@ namespace WorldServer.logic
             }
         }
 
+        // An Oryx chain completed: Oryx the Ascended God fell with the player in his Elysium (World.BossDied).
+        public void CompleteChain() => Stats.ChainsCompleted++;
+
+        // A realm event's boss defeated near the player, as the quests count it (DamageCounter.Death).
+        public void EventBossHelped() => Stats.EventBossesHelped++;
+
         public void DrinkPot(int count = 1)
         {
             Stats.PotionsDrunk += count;
-            WorldServer.core.WeeklyStats.Count(Shared.database.leaderboard.DbWeeklyStats.Potions, count);
+            WorldServer.core.WeeklyStats.Count(Host, Shared.database.leaderboard.DbWeeklyStats.Potions, count);
         }
 
         public void Hit() => Stats.ShotsThatDamage++;

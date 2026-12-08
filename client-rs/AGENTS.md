@@ -109,7 +109,8 @@ python tools\testclient\iso_stack.py --slot 1 stop
   with no account 1 in the data (a fresh stack) it says so. Start a client only once the world
   server takes players: port 2052 (plus the slot) listens and its log (`build/iso<N>/ws/ws.out`)
   has `NexusGuide.OpenDungeon` (`RealmManager.Restore` or `opened again` don't always show).
-  Before that the account server lists no world servers and the client stops at the server list.
+  Before that the account server lists no world servers and the client stops at the server list,
+  and a client started the moment `start` returned has hung at sign-in: give it about 8 s.
 - Each `start --data-from` copies the data again: changes made to the test copy are lost.
 - A world server that dies at start with `SocketException (10048)` in `ws.out` found its port
   taken, sometimes by another program's outgoing connection (`netstat -ano` shows the port as a
@@ -139,7 +140,8 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 - `--wander <tiles>`: walk a circle, for load tests (accounts from `/account/register`).
 - `--fight`: play like a player (`bot/src/fight.rs`): circle the nearest enemy at weapon reach,
   shoot at the weapon's rate, use the ability, avoid hurting ground. `--class <name or 0x type>`
-  for a new character, `--view <tiles>` for its sight. It reads the game's XML from `assets/`
+  for a new character (by name only the first classes, the Bard and the Vaelith: give the others
+  by type, as `0xD24B` for the King, from its `<Object type>`), `--view <tiles>` for its sight. It reads the game's XML from `assets/`
   beside it, or the repository's.
 - `--enter "Wine Cellar Portal;;Oryx's Sanctuary Portal"`: take the first portal with each id,
   once each (with `/tq` and `/smite` it walks the Oryx chain).
@@ -179,13 +181,15 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--quests <tab>` | Open the quest log at `daily`, `weekly`, `monthly`, `login`, `achievements` or `customize` |
 | `--pass <tab>` | Open the Realm Pass at `rewards`, `earn`, `looks` or `pets` |
 | `--options <tab>` | Open Options at `controls`, `gameplay`, `graphics`, `visuals`, `crosshair`, `sound` or `language` |
-| `--effect <type>` | Show that `ShowEffect` type on you every half second (40: a boss's arrival mark, every 1.5 s; 101 and up: the Necromantic, Ascendant and Father looks, `relic::look`, 133 to 138 the ward's; 140 to 148: the halos' forcefields, tier 0 to 8; 2xx: look xx, for the looks from 39 on (281 to 303: the Realmforged items' powers, `particles/realm.rs`); 243 plays the Vial of Cascading Dusk's whole cascade) |
+| `--effect <type>` | Show that `ShowEffect` type on you every half second (40: a boss's arrival mark, every 1.5 s; 101 and up: the Necromantic, Ascendant and Father looks, `relic::look`, 133 to 138 the ward's; 140 to 148: the halos' forcefields, tier 0 to 8; 2xx: look xx, for the looks from 39 on (281 to 303: the Realmforged items' powers, `particles/realm.rs`; 304 to 308: the Black Between's gear, `particles/between.rs`, every 1.5 s; 309 and 310: Kheperu's end in the Duat, there too; 311 to 317: the Duat's gear, there too, each once through: 311 the cannon's cone, 312 the seal's heart, 313 to 315 a wall rising, struck and falling, 316 the ka stepping out and back, 317 the Stabilizer); 243 plays the Vial of Cascading Dusk's whole cascade and 305 the Trinity Trap's whole throw, every 4 s, 309 Kheperu's swell and pop every 6 s, 310 the pop every 3 s) |
 | `--type <text>` | Type into the first NPC prompt, the guild board, the forge's or vault's search, the Marketplace's price or the Scrying Glass's chat |
 | `--display-of <text>` | Open on the display that window is on (Windows only; by default Visual Studio Code's) |
 
 Runs with `--shot`, `--hold` or `--mouse-script` open without taking focus. A run without
 `--credentials` signs in with the owner's saved login (their email on screen): don't share those
-shots. `RUST_LOG=info,betterskillys=debug` logs every chat line (`chat <name>: <text>`), and the
+shots. Every run shares the owner's settings (`%APPDATA%\betterSkillys-rs\settings.txt`), and a
+setting a test changes (an Options switch, the chat's Show in chat list) is saved there for their own
+game: put the line back after the run (or delete it, for the default). `RUST_LOG=info,betterskillys=debug` logs every chat line (`chat <name>: <text>`), and the
 log's `sent: {...}` lines show each message sent.
 
 Example, the Arena (portal in the shrine's floor north-west of the spawn; monsters come 60 s in):
@@ -204,12 +208,18 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   change both, or take the others out of `alive.1` (The test copy's data, below).
 - **Abilities:** `--hold space:<ms>` doesn't always send it (3 of 7 runs with the same flags; never
   for a Mechanic's blueprint in the vault): check the log for `sent:` naming `UseItem`, and MP in
-  the shot, before reading anything into it; one run that sends it is enough. Even a sent
+  the shot, before reading anything into it; one run that sends it is enough. However long it's
+  held, it's one cast: for several, alternate `--hold space:100` with `--hold -:<ms>`. A refusal
+  with a reason comes back as a `chat *Error*: ...` line in the log. To use an inventory item,
+  put it in slot 2 and `--hold 2:100`: the owner's settings leave slot 1's key unbound. Even a sent
   `UseItem` may do nothing: the server keeps a halo's, ward's, wings' or turret's cooldown across
   an item swap (`_abilityReadyAt`) and refuses inside it without a word, so an ability equipped
   by a scripted double-click and cast in the same run can leave MP full. Test an ability's logic
   with a server unit test rather than spending runs on it (`RealmLinesTests` casts every
-  Realmforged form), and look at a power's effect with `--effect 2xx`. On the copied data
+  Realmforged form), and look at a power's effect with `--effect 2xx` (3xx for the Black
+  Between's and the Duat's). The ability's own data comes from the checkout the client runs in
+  (the log's `assets:` line): run a worktree's client from the worktree's root, or the main
+  checkout's XML has no such item and the slot shows empty. On the copied data
   Tester's character 2 already carries a Realmforged blueprint (Overclock, rank I).
 - **The Divine Forge's window** opens anywhere with `--npc Forge` (`Forge:realmforge` at that
   tab), but the server only forges for someone standing at it: add `--say "/forge"`. Tester has
@@ -219,15 +229,30 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   and pet kill what you `/spawn` in a vault within seconds (a Court boss inside 20 s), and the
   monsters crowd onto you. For a sprite's look, render the sheet with an outline instead (as
   `tools/ice_tomb/pixels.py`'s were checked); for a shot in game, take it a few seconds after the
-  last `/spawn`.
+  last `/spawn`. For a target that lasts, give it the health:
+  `/spawn {"spawns":[{"name":"Skull Shrine","hp":5000000}]}`.
 - **Your own shots:** the Nexus lets nobody shoot. Without `--aim`, `--hold f` sent no
   `PlayerShoot`; `--hold i:100` (autofire) with `--mouse` does. The `--hold` steps start at the
   first world joined, after `--shot-after`'s clock has started, so keep a leading `--hold -:<ms>`
   short (3000). Your Lil' Oryx pet fights the vault's dummy too (its grey blades fly from where
-  you stand, its hits count in `EnemyHit`), so neither shows that you fired. To hit the Training
-  Dummy with a sword: `--size 1280x720 --say "/vault" --mouse 320,530 --hold -:3000 --hold i:100`
-  (read its place off a first `--shot`; `/position` says where you stand).
-- **`/autoaim` toggles:** with `--aim auto` already on, saying it turns it off.
+  you stand, its hits count in `EnemyHit`), so neither shows that you fired. A test stack gives
+  every character a Lil' Oryx in each world (`TestStackStart`), so clearing `petId` doesn't take
+  it away. Its readings on the dummy repeat from run to run (20,057, 21,683, 17,888...): for a
+  weapon's damage a second, take a run without firing and subtract, or `--say "/removepet"` for
+  that run. The pet heals about 12 MP a second as well, enough to hide a drain on mana: take it
+  away to test one. Standing on the dummy every shot hits at once, so a shot's pattern (a flower,
+  a wave, a wall) shows only cast into the open, away from it. To hit the Training Dummy with
+  a sword: `--size 1280x720 --say "/vault" --mouse 320,530 --hold -:3000 --hold i:100` (read its
+  place off a first `--shot`; `/position` says where you stand). Standing on it, every shot hits:
+  `--say "/vault;;/tq Training Dummy" --aim auto --hold -:6000 --hold f:40000`.
+- **`/autoaim` toggles, and stays on for the account between runs:** a second run with
+  `--aim auto` turns it off, and `f` then fires nowhere near. Look for "Auto-aim on" in the log.
+  Restarting the stack turns it off again.
+  When the last run left it on, start `--say` with `/autoaim`: the flag's own turns it off, and
+  yours turns it back on.
+- **Health and mana for a test:** `/hp <n>` raises your most health without healing, so `/hp 9000`
+  puts a maxed character under 30%; `/mp <n>` lowers your most mana, but what you have is cut down
+  only at the next recalculation (an item moved in the inventory, a use).
 - **Teleports:** `/tq <id>` lands beside the object; teleporting onto ground no one can walk on is
   refused by the client without a word. A random-layout dungeon's rooms differ each run, so reach
   one with `/tq <an object in it>` (`Lake Heart`, `Chasm Heart`, a keeper) and expect "There is
@@ -287,7 +312,10 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
 - **Play another character:** take the others out of the living set and put them back after:
   `printf '\x01\x00\x00\x00' | redis-cli -p <port> -x srem alive.1` (`sadd` to put it back).
 - **Change class:** `hset char.1.<id> charType <type in decimal>`, then give it that class's gear
-  (`/gear` gives nothing at level 20, and the old weapon and ability are dropped). `items` is 28
+  (`/gear` gives nothing at level 20, and the old weapon and ability are dropped). It's also the
+  way to try another class's ability: an item written into a slot its class can't hold is moved
+  to the inventory when the character loads, and the client won't drag it back (even for an
+  admin, whom the server would let use it). `items` is 28
   little-endian ushorts (0xFFFF empty):
   `python -c "import sys,struct; sys.stdout.buffer.write(b''.join(struct.pack('<H', i & 0xffff) for i in [0x5810, 0x581b] + [-1] * 26))" | redis-cli -p <port> -x hset char.1.<id> items`.
 - **Wear a skin:** the server resets `skin` to 0 at sign-in unless the account owns it, so add it

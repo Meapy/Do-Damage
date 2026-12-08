@@ -43,11 +43,14 @@ namespace Shared.database.leaderboard
     }
 
     /// The server's latest saves, newest first, in the capped list `deaths:saved` (JSON entries),
-    /// with how many there have been ever (`deaths:saved:next`).
+    /// with how many there have been ever (`deaths:saved:next`, less the admins' taken off since,
+    /// `deaths:saved:hidden`). Admins' saves aren't recorded (Player.RecordSave), as their deaths
+    /// stay off the Legends; any from before are taken off the list when it's read.
     public static class DbSavedDeaths
     {
         private const string Key = "deaths:saved";
         private const string NextKey = "deaths:saved:next";
+        private const string HiddenKey = "deaths:saved:hidden";
 
         /// How many the list keeps; the client shows them all.
         public const int Max = 30;
@@ -55,11 +58,12 @@ namespace Shared.database.leaderboard
         /// A new save's number.
         public static long NextId(IDatabase db) => db.StringIncrement(NextKey);
 
-        /// How many saves there have been.
+        /// How many saves there have been (not counting admins').
         public static long Count(IDatabase db)
         {
             var v = db.StringGet(NextKey);
-            return v.IsNullOrEmpty ? 0 : (long)v;
+            var hidden = db.StringGet(HiddenKey);
+            return Math.Max(0, (v.IsNullOrEmpty ? 0 : (long)v) - (hidden.IsNullOrEmpty ? 0 : (long)hidden));
         }
 
         public static void Insert(IDatabase db, DbSavedDeath save)
@@ -72,13 +76,22 @@ namespace Shared.database.leaderboard
 
         public static DbSavedDeath[] Get(IDatabase db, int count)
         {
-            return db.ListRange(Key, 0, Math.Clamp(count, 1, Max) - 1)
+            var entries = db.ListRange(Key, 0, Max - 1)
                 .Select(e =>
                 {
-                    try { return JsonConvert.DeserializeObject<DbSavedDeath>(e); }
-                    catch (JsonException) { return null; }
+                    try { return (Raw: e, Save: JsonConvert.DeserializeObject<DbSavedDeath>(e)); }
+                    catch (JsonException) { return (Raw: e, Save: null); }
                 })
-                .Where(e => e != null)
+                .Where(e => e.Save != null)
+                .ToArray();
+            // an admin's save from before they were left out: off the list, and out of the count
+            var admins = AdminAnalytics.AdminsAmong(db, entries.Select(e => e.Save.AccountId));
+            foreach (var e in entries.Where(e => admins.Contains(e.Save.AccountId)))
+                if (db.ListRemove(Key, e.Raw, 1) > 0)
+                    db.StringIncrement(HiddenKey);
+            return entries.Where(e => !admins.Contains(e.Save.AccountId))
+                .Take(Math.Clamp(count, 1, Max))
+                .Select(e => e.Save)
                 .ToArray();
         }
     }

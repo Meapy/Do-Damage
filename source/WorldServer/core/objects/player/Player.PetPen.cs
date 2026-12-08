@@ -350,7 +350,7 @@ namespace WorldServer.core.objects
         private PetPenData Grown(int size, string paid)
         {
             PetGrown++;
-            WorldServer.core.WeeklyStats.Count(DbWeeklyStats.PetsGrown);
+            WorldServer.core.WeeklyStats.Count(this, DbWeeklyStats.PetsGrown);
             var next = PetLevels.Sizes[size + 1];
             SpawnPetIfAttached(World);
             if (Pet != null)
@@ -493,9 +493,9 @@ namespace WorldServer.core.objects
             var before = PetLevel;
             PetXp = Math.Min(PetXp + xp, PetLevels.XpAt(max));
             var after = PetLevel;
-            WorldServer.core.WeeklyStats.Count(DbWeeklyStats.PetFoodXp, xp);
+            WorldServer.core.WeeklyStats.Count(this, DbWeeklyStats.PetFoodXp, xp);
             if (after > before)
-                WorldServer.core.WeeklyStats.Count(DbWeeklyStats.PetLevels, after - before);
+                WorldServer.core.WeeklyStats.Count(this, DbWeeklyStats.PetLevels, after - before);
             var name = GameServer.Resources.GameData.ObjectDescs.TryGetValue((ushort)PetId, out var d) ? d.DisplayName : "Your pet";
             if (after > before)
             {

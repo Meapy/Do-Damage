@@ -22,7 +22,6 @@ namespace WorldServer.core.net.handlers
 
             client.Account.Reload("skins"); // get newest skin data
 
-            var ownedSkins = client.Account.Skins;
             var currentClass = player.ObjectType;
 
             var skinData = gameData.Skins;
@@ -47,7 +46,7 @@ namespace WorldServer.core.net.handlers
                 // The Armoire sells the skins the account lacks, as the character list does
                 // (/account/purchaseSkin): not the Realm Pass's, and only once the class has
                 // reached the skin's level. Older clients only ever send skins they own.
-                if (!ownedSkins.Contains(skinType) && !Buy(client, skinDesc))
+                if (!client.Account.OwnsSkin(skinType) && !Buy(client, skinDesc))
                     return;
 
                 skinSize = skinDesc.Size;

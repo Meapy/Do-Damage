@@ -302,7 +302,9 @@ impl Projectile {
             x += dist * self.angle.cos();
             y += dist * self.angle.sin();
             if desc.amplitude != 0.0 {
-                let deflection = desc.amplitude * (phase + elapsed / lifetime * desc.frequency * 2.0 * PI).sin();
+                let turn = phase + elapsed / lifetime * desc.frequency * 2.0 * PI;
+                // a sine, or with `ZigZag` a triangle wave through the same points
+                let deflection = desc.amplitude * if desc.zigzag { 2.0 / PI * turn.sin().asin() } else { turn.sin() };
                 x += deflection * (self.angle + PI / 2.0).cos();
                 y += deflection * (self.angle + PI / 2.0).sin();
             }
@@ -450,6 +452,25 @@ impl World {
             imprint::Shot::percent(realm::ability_percent(realm::temper(item_data)) * realm::form_shot_percent(form) / 100)
         });
         self.do_shoot_with(time, item_type, 0, angle, att_mult, last_move, data, tempered.as_ref())
+    }
+
+    /// Shots that come down where they were aimed (an ability with `<ToCursor/>`, the Quiver of
+    /// the Solar Cyclone's): each one's flight cut short to end at (`x`, `y`), as the server
+    /// bursts it there (`Player.BetweenShot`).
+    pub fn land_at(&mut self, shots: &mut [Projectile], x: f64, y: f64, data: &GameData) {
+        for s in shots.iter_mut() {
+            let Some(desc) = self.projectile_desc(s, data) else { continue };
+            let per_ms = desc.speed as f64 / 10000.0 * s.speed_mul;
+            if per_ms <= 0.0 {
+                continue;
+            }
+            let reach = (x - s.start_x).hypot(y - s.start_y);
+            let life = ((reach / per_ms).ceil() as i32).clamp(1, s.life.unwrap_or(desc.lifetime));
+            s.life = Some(life);
+            if let Some(p) = self.projectiles.iter_mut().find(|p| p.owner_id == s.owner_id && p.bullet_id == s.bullet_id) {
+                p.life = Some(life);
+            }
+        }
     }
 
     /// `Player.doShoot`: the item's projectiles fanned around `angle`, each rolling its damage.
@@ -744,6 +765,7 @@ mod tests {
             boomerang: false,
             amplitude: 0.0,
             frequency: 1.0,
+            zigzag: false,
             magnitude: 3.0,
             turn_rate: 0.0,
             trail: None,
@@ -816,6 +838,18 @@ mod tests {
         // At a quarter of the lifetime the sine peaks: one tile to the side.
         let p = proj(2, 0.0).position_at(&d, 250);
         assert!(close(p, (12.5, 11.0)), "{p:?}");
+    }
+
+    #[test]
+    fn a_zigzag_sways_in_straight_strokes() {
+        let d = ProjectileDesc { amplitude: 1.0, frequency: 1.0, zigzag: true, ..desc() };
+        // the same peak as the sine, a quarter of the way, but straight on either side of it:
+        // halfway up at an eighth (the sine would be at 0.71), down again by halfway
+        assert!(close(proj(2, 0.0).position_at(&d, 250), (12.5, 11.0)));
+        assert!(close(proj(2, 0.0).position_at(&d, 125), (11.25, 10.5)));
+        assert!(close(proj(2, 0.0).position_at(&d, 500), (15.0, 10.0)));
+        // the other of a pair sways the other way, so the two cross
+        assert!(close(proj(1, 0.0).position_at(&d, 125), (11.25, 9.5)));
     }
 
     #[test]

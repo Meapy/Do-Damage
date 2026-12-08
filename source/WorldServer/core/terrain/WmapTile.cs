@@ -55,7 +55,10 @@ namespace WorldServer.core.terrain
         public TileRegion Region { get => (TileRegion)D.Region; set => D.Region = (byte)value; }
         public TerrainType Terrain { get => (TerrainType)D.Terrain; set => D.Terrain = (byte)value; }
         public byte Elevation { get => D.Elevation; set => D.Elevation = value; }
-        public byte UpdateCount { get => D.UpdateCount; set => D.UpdateCount = value; }
+        // Counts the tile's changes, so each player (and replay, and spectator) is sent it again
+        // when theirs differs (Player.AddSightTile). A byte, so it goes round: past 255 to 1, as 0
+        // stands for never sent.
+        public byte UpdateCount { get => D.UpdateCount; set => D.UpdateCount = value == 0 ? (byte)1 : value; }
         public bool Spawned { get => D.Spawned; set => D.Spawned = value; }
 
         public bool Equals(WmapTile other) => _map == other._map && _index == other._index;

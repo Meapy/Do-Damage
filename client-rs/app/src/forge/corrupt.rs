@@ -183,7 +183,7 @@ impl Forge {
     }
 
     /// A slot's item's corruption and whether it's reversed, as the inventory shows it now.
-    fn corruption_of(&self, slot: u8) -> ([i32; 4], bool) {
+    pub(super) fn corruption_of(&self, slot: u8) -> ([i32; 4], bool) {
         self.gear_corruption.iter().find(|g| g.0 == slot).map_or(([0; 4], false), |g| (g.1, g.2))
     }
 }

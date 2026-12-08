@@ -32,6 +32,12 @@ dotnet test source\Tests                                                        
   death record, no replay). Set the character's health low on the copy
   (`redis-cli -p <port> hset char.1.<id> hp 1`) and send the bot to the Godlands
   (`--fight --say "/godlands"`): it dies within 30 s.
+- **Gear with imprints or corruption on a test stack:** no command makes it. With the character
+  offline, write its `datas` (a JSON list, one `ItemData` or `null` a slot:
+  `{"Imprints":[1,0,21,0],"Corruption":[2,0,0,0]}`, imprint ids by colour, Offensive, Defensive,
+  Misc, Apotheosis; corruption's damage, range, rate, stats) from a file with
+  `redis-cli -p <port> -x hset char.<account>.<char> datas < file`. The Enchanter picks only
+  Enthroned gear: a starter weapon shows its ring there but can't be picked.
 - **`/empower` where the boss's helpers still stand** runs its Elder fight as if it had just
   started: in the Elder Inner Sanctum the Empowered Esben takes the crosses' path, since the
   generator is there. Raise a boss in a `/vault` to see what its real revival does (Esben's Risen
@@ -48,7 +54,11 @@ dotnet test source\Tests                                                        
   first one on, about 22 s after his show of force begins; in his finale, to Dawn at 15%, then to
   his end), `phase <part of a state's name>` puts him in that boss phase now or makes it his next
   (`phase rebirth` starts his finale as after the last keeper, so the run's own end follows: the
-  Nexus portal, the anvil and the spoils come some 15 s after `skip` to 3%). Say it after his last
+  Nexus portal, the anvil and the spoils come some 24 s after `skip` to 3%, "Come and find it."
+  17 s after it, his swell 2.5 s after that and his pop 2.6 s later; with `/dungeon The Duat`,
+  `/god`, nine `/duat` lines, `/duat dais`, eight more, `phase rebirth`, three, `skip`, three and `skip`, "Come and find it."
+  comes about 100 s after the client starts, a second either way, so time a `--shot` of his end
+  from that run's log, and judge the looks themselves with `--effect 309`). Say it after his last
   show-of-force line ("You know this
   face...", about 24 s after his first): said during the show, the show's painted floor and
   copies stay on the dais. His attacks within a phase are picked at random, so to shoot one,
@@ -71,13 +81,18 @@ dotnet test source\Tests                                                        
   they've arrived (`DuatConductor.Send`). To get through a keeper's objective by command: `/tq <object>` moves you onto the Weigher's
   feather or heart (carrying it) and then onto the Weigher, and `/smite <radius> <damage>` takes
   a keeper's health down (the Weigher's Judgements, the Hour Keeper's hours; 0 while it can't be
-  hurt). `/tq` waits 10 s between uses: one sooner is refused ("Too soon to teleport again!")
+  hurt). Health is one player's share: the Hour Keeper alone has 66,000, so `/smite 12 17000`
+  takes it just past its 80% mark, and a bigger hit crosses two marks at once, cutting the hour
+  run back short. `/tq` waits 10 s between uses: one sooner is refused ("Too soon to teleport again!")
   though the command still says "Teleported to...", so put three `/duat` lines between them
   (`/duat keeper` has no wait). One keeper on its own is quicker: after the crawl, say
   `/duat show`, `/tppos` to its platform (Forge 42 50, Hall of Weighing 160 48, Nebula Shoals 150
   154, Orrery 52 158, Broken Wall 104 24) and `/spawn <keeper's name>`. It starts its trial once
   someone is on the platform (`KeeperAlone`), and puts its floor back when it dies or the
-  player leaves. Under `/god` nothing hurts you: the Mirror's hits on your reflection show
+  player leaves. With eight `/duat` lines before them, the spawn's first line comes some 33 s
+  after the client starts and the trial 1.5 s later: the Starwright's first casting 6 s into it
+  (red-hot 2.2 s after, bursting 1.6 s later), the Warden's first chosen player about 6 s in, the
+  Mirror's Ka Alone 18 s in (its third 9 s pattern, only while you stand off its line). Under `/god` nothing hurts you: the Mirror's hits on your reflection show
   numbers but take no health, so test those with `/god` said again after the spawn. The camera
   keeps the player low in the middle, so a reflection to their west is under the chat box:
   stand east of the line or use `--size 1920x1200`. Its banners (`DuatBanner`) show for 3 s, the
@@ -159,7 +174,9 @@ dotnet test source\Tests                                                        
   text as a fallback for older clients.
 - **Players:** partial classes in `core/objects/player/`. Sight is `Player.SightRadius`, 15 tiles
   by default, up to 40 when the client asks (message 88, `SetSightRadius`); enemies tick only in
-  active chunks near players.
+  active chunks near players. Where walls block sight (a world's `VisibilityType` 1, lines, or 2,
+  paths: nearly every dungeon), only the tiles in sight are sent and an object comes into sight
+  only on one of them, but once sent it stays while within the radius (`StaysInSight`).
 - **Worlds:** `core/worlds/WorldManager.cs` creates them (its default case asks
   `impl/doomed/DoomedWorlds.Create` first, for the minigames). Definitions are in
   `Shared/resources/xml` (`Worlds.xml`, `Dungeons.xml`, `custom/DoomedRealmsWorlds.xml`); maps are
