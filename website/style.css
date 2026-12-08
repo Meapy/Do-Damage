@@ -1335,6 +1335,9 @@ body.gold-celebrating { overflow: hidden; }
 .admin-player-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .admin-player-kpis .admin-kpi strong { font-size: 1rem; }
 .admin-character-panel { margin-top: 12px; }
+.admin-player-success { margin: 0 0 8px; color: var(--good); font-size: .84rem; }
+.admin-revive { padding: .55em .8em; font-size: .75rem; white-space: nowrap; }
+.admin-revive:disabled { opacity: .6; cursor: wait; }
 .admin-page .foot { margin-top: 0; }
 @media (max-width: 1050px) {
   .admin-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }

@@ -161,7 +161,7 @@ namespace App.Controllers
                 return NotFound(new { error = "That account no longer exists." });
 
             var alive = _core.Database.GetAliveCharacters(account).Select(charId => Character(account, charId)).Where(c => c != null).ToArray();
-            var dead = _core.Database.GetDeadCharacters(account).Count();
+            var dead = _core.Database.GetDeadCharacters(account).Select(charId => DeadCharacter(account, charId)).Where(c => c != null).ToArray();
             var now = DateTime.UtcNow;
             var db = _core.Database.Conn;
             var purchases = GoldStore.History(db, id).Select(order => new
@@ -196,13 +196,42 @@ namespace App.Controllers
                     gold = account.Credits,
                     lifetimeGoldEarned = account.TotalCredits,
                     livingCharacters = alive.Length,
-                    deadCharacters = dead
+                    deadCharacters = dead.Length
                 },
                 characters = alive,
+                deadCharacters = dead,
                 economy = EconomyPeriod(db, 30, id, now, account.IsAdmin ? new[] { id } : null),
                 popularDungeons = DungeonPeriod(db, 30, id, now, null),
                 goldPurchases = purchases
             });
+        }
+
+        [HttpPost("revive")]
+        public IActionResult Revive([FromForm] int accountId, [FromForm] int charId)
+        {
+            NoStore();
+            if (CurrentAdmin() == null)
+                return Unauthorized(new { error = "Admin sign-in required." });
+            if (accountId <= 0 || charId <= 0)
+                return BadRequest(new { error = "Choose a valid character." });
+
+            var account = _core.Database.GetAccount(accountId);
+            if (account == null)
+                return NotFound(new { error = "That account no longer exists." });
+
+            using (var accountLock = _core.Database.LockAccount(account))
+            {
+                if (!accountLock.HasLock)
+                    return Conflict(new { error = "That account is in use. The character was not changed." });
+
+                var character = _core.Database.LoadCharacter(account, charId);
+                if (character == null || !character.Dead)
+                    return Conflict(new { error = "That character is no longer dead. Refresh the player record." });
+                if (!_core.Database.ReviveCharacter(account, character))
+                    return Conflict(new { error = "The character could not be revived. Refresh the player record and try again." });
+            }
+
+            return Ok(new { ok = true });
         }
 
         private object Character(DbAccount account, int charId)
@@ -221,6 +250,23 @@ namespace App.Controllers
                 fame = character.Fame,
                 created = character.CreateTime,
                 lastSeen = character.LastSeen
+            };
+        }
+
+        private object DeadCharacter(DbAccount account, int charId)
+        {
+            var character = _core.Database.LoadCharacter(account.AccountId, charId);
+            if (character == null || character.IsNull || !character.Dead)
+                return null;
+            var className = _core.Resources.GameData.ObjectDescs.TryGetValue(character.ObjectType, out var desc)
+                ? desc.IdName
+                : character.ObjectType.ToString(CultureInfo.InvariantCulture);
+            return new
+            {
+                character.CharId,
+                @class = className,
+                character.Level,
+                fame = character.Fame
             };
         }
 
