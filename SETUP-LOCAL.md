@@ -740,8 +740,12 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **Christmas Oryx replaces Oryx 1 through December** (2026-12-08;
   `OryxChain`, `World`, `Wmap`, `BehaviorDb.OryxChamber.cs`, `BehaviorDb.DoomedPets.cs`,
   `Player.UseItem.cs`, `ActivateEffect.cs`, `DoomedRealms.xml` in both copies,
-  `ChristmasOryxTests.cs`): Oryx's Chamber swaps its boss to Oryx the Christmas God in December
-  (UTC), using the full Oryx 1 fight and still opening the Wine Cellar. The old weighted,
+  `ChristmasOryxTests.cs`, `tools/build_oryx_chamber_christmas.py`, and its generated
+  `Dungeons/Oryx's Chamber Christmas.jm`): Oryx's Chamber swaps its boss to Oryx the Christmas
+  God in December (UTC), using the full Oryx 1 fight and still opening the Wine Cellar. Its
+  December map is snowbound under a winter sky, with an icy arena ring and Nexus-style firs,
+  presents, snowmen, holly and candy canes kept to the outer paths; the boss is larger and the
+  pet model is follower-sized. The old weighted,
   top-tier-heavy drops are replaced by Oryx 1-tier gear, stat potions, curated Christmas weapons
   and ornaments, plus a 1% single-item roll from all equippable untiered gear; gear whose existing
   drop rate is 0.5% or lower has half the selection weight. It also drops the soulbound Lil'

@@ -960,7 +960,8 @@ namespace WorldServer.core.worlds
             {
                 map = MapEvents.EventMap(map, mapEvent);
                 MapEvent = mapEvent;
-                if (mapEvent == MapEvents.Christmas && Background == SKY_SUNSET)
+                if (mapEvent == MapEvents.Christmas &&
+                    (Background == SKY_SUNSET || IdName == "Oryx's Chamber"))
                     Background = SKY_WINTER;
             }
             var data = GameServer.Resources.GameData.GetWorldData(map);

@@ -53,6 +53,7 @@ namespace Tests
             Assert.Contains(AllStates(boss.Item1), s => s.Name == "Pre Hadouken");
             Assert.Equal(100000, data.ObjectDescs[bossType].MaxHP);
             Assert.Equal(35, data.ObjectDescs[bossType].Defense);
+            Assert.Equal(180, data.ObjectDescs[bossType].Size);
 
             var bossProjectiles = data.ObjectDescs[bossType].Projectiles;
             var chamberProjectileIds = Enumerable.Range(0, 10).Concat(Enumerable.Range(12, 8));
@@ -75,6 +76,8 @@ namespace Tests
             Assert.Equal(0.05, untieredPool.Threshold);
 
             var generator = data.Items[data.IdToObjectType["Lil' Christmas Oryx Generator"]];
+            var petType = data.IdToObjectType["Lil' Christmas Oryx"];
+            Assert.Equal(70, data.ObjectDescs[petType].Size);
             var effect = Assert.Single(generator.ActivateEffects);
             Assert.Equal(ActivateEffects.PermaPet, effect.Effect);
             Assert.True(effect.MaxPetLevel);
@@ -82,7 +85,16 @@ namespace Tests
             Assert.Equal("Huge", effect.PetSize);
             Assert.Equal(PetLevels.MaxLevel(effect.PetSize), PetLevels.LevelFor(
                 PetLevels.XpAt(PetLevels.MaxLevel(effect.PetSize)), PetLevels.MaxLevel(effect.PetSize)));
-            Assert.Contains(Db.Value.Definitions, d => d.Key == data.IdToObjectType["Lil' Christmas Oryx"]);
+            Assert.Contains(Db.Value.Definitions, d => d.Key == petType);
+        }
+
+        [Fact]
+        public void ChristmasOryxChamberHasASeasonalMap()
+        {
+            const string map = "Dungeons/Oryx's Chamber.jm";
+            var eventMap = MapEvents.EventMap(map, MapEvents.Christmas);
+            Assert.Equal("Dungeons/Oryx's Chamber Christmas.jm", eventMap);
+            Assert.NotNull(Res.Value.GameData.GetWorldData(eventMap));
         }
     }
 }

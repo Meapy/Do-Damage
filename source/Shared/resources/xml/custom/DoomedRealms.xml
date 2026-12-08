@@ -14362,8 +14362,8 @@
 		<MaxHitPoints>100000</MaxHitPoints>
 		<Defense>35</Defense>
 		<XpMult>0.35</XpMult>
-		<Size>150</Size>
-		<ShadowSize>300</ShadowSize>
+		<Size>180</Size>
+		<ShadowSize>360</ShadowSize>
 		<HitSound>monster/minion_of_oryx_hit</HitSound>
 		<DeathSound>monster/minion_of_oryx_death</DeathSound>
 		<Projectile id="0">
@@ -22573,7 +22573,7 @@
 			<LifetimeMS>3000</LifetimeMS>
 			<MultiHit />
 		</Projectile>
-		<Size>120</Size>
-		<ShadowSize>200</ShadowSize>
+		<Size>70</Size>
+		<ShadowSize>70</ShadowSize>
 	</Object>
 </Objects>
