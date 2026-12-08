@@ -25,9 +25,20 @@
 //!   popping (110), the void's mist, light and shards thrown across pos2.x. `object_type` is how
 //!   wide his sprite is in pixels (32), for how tall he stands.
 //!
-//! The colours are the gear's own (`tools/black_between/items16.py`): Aurel's gold, ivory and sky;
-//! Vesper's violets and magenta; their father's night and rift. Kheperu's void is his last form's
-//! mist and the pink rim of his eclipse.
+//! - 111 to 117, the Duat's gear (the server's `Player.DuatPowers.cs`): 111 the Cannon of the
+//!   Star-Forge's cone glowing red-hot on the ground ahead of its user (pos1) along `object_type`
+//!   (degrees) out to pos2.x while they brace for `duration` ms, then its four waves of sparks
+//!   rolling out along it; 112 the Seal of the Weighing's heart on its user for `duration` ms; 113
+//!   to 115 a square (pos1) of the Shield of the Broken Wall's wall rising, struck (`object_type`
+//!   the percent of the wall left) and gone (`object_type` 1 broken, 0 its time up); 116 one of
+//!   the Scroll of the Ka's clones stepping out (`object_type` 1) or going back (0); 117 the
+//!   Essence Stabilizer used, over its user's head.
+//!
+//! The colours are the gear's own (`tools/black_between/items16.py`, `tools/duat/items16.py`):
+//! Aurel's gold, ivory and sky; Vesper's violets and magenta; their father's night and rift.
+//! Kheperu's void is his last form's mist and the pink rim of his eclipse; the Duat's gear has the
+//! Star-Forge's embers, the Weigher's heart, the Warden's marble and turquoise ward, and the ka's
+//! violet.
 
 use super::relic::{hash, look, mix, DecalKind, Pen, GRAVITY};
 use super::{Motion, Particle, Particles};
@@ -62,6 +73,35 @@ const MIST_DEEP: u32 = 0x2E1058;
 const MIST: u32 = 0x5A24A0;
 const MIST_LIGHT: u32 = 0x9446E0;
 const MIST_HI: u32 = 0xD4A4FF;
+const FORGE_DEEP: u32 = 0x4A1006;
+const FORGE_RED: u32 = 0xC8321A;
+const EMBER: u32 = 0xFF8A2A;
+const EMBER_HI: u32 = 0xFFD080;
+const SMOKE: u32 = 0x3A3238;
+const HEART_DEEP: u32 = 0x7A0E1C;
+const HEART_RED: u32 = 0xE0343A;
+const HEART_HI: u32 = 0xFF9AA0;
+const MARBLE: u32 = 0xECE8DE;
+const MARBLE_SHADE: u32 = 0xB4AC9C;
+const WARD: u32 = 0x2AB8A8;
+const WARD_HI: u32 = 0xA0F4E8;
+const KA: u32 = 0xB48CFF;
+const KA_HI: u32 = 0xE8DCFF;
+const KA_DEEP: u32 = 0x4A2E86;
+
+/// The cannon's cone: half its width (the server's `ForgeWidth`), how fast its sparks fly (tiles a
+/// ms), its waves and how far apart they go (`ForgeWaves`, `ForgeWaveMs`), and how long it shows
+/// after it goes off.
+const FORGE_HALF: f64 = 40.0 * PI / 180.0;
+const FORGE_SPEED: f64 = 0.009;
+const FORGE_WAVES: i32 = 4;
+const FORGE_WAVE_MS: i32 = 160;
+const FORGE_AFTER: i32 = 1700;
+/// The heart's beat, ms, and how long it's seen over its user's head.
+const BEAT_MS: f64 = 900.0;
+const HEART_SHOWN: f64 = 1700.0;
+/// When the Stabilizer's essence is held still, ms in.
+const STABLE_HELD: i32 = 1150;
 
 /// How tall an 8-pixel sprite stands at size 100, tiles (drawn 5 times over, 50 pixels a tile).
 const TALL_8: f64 = 0.8;
@@ -99,6 +139,12 @@ pub(super) enum Kind {
     /// Kheperu's void swelling, then popping.
     Swell,
     Pop,
+    /// The Cannon of the Star-Forge's cone, its user bracing, then its waves.
+    Forge,
+    /// The Seal of the Weighing's heart, on its user.
+    Heart,
+    /// The Essence Stabilizer at work, over its user's head.
+    Stable,
 }
 
 /// A look as it's drawn: on the ground (`draw_between_ground`) and standing over it
@@ -116,6 +162,8 @@ pub(super) struct BetweenLook {
     r: f64,
     /// On the ground, radians.
     heading: f64,
+    /// How long before it goes off, ms (the cannon's brace).
+    lead: i32,
     /// The object it stays on (the Helm's wearer, Kheperu).
     follow: Option<i32>,
     /// How tall that object stands (Kheperu), tiles, and how wide its sprite is, pixels.
@@ -185,6 +233,26 @@ impl Particles {
         if which <= look::VEIL_CAST {
             self.dusk_on = Some((id, now));
         }
+        // the Duat's gear's looks that are only particles: the wall's squares, the ka
+        match which {
+            look::WALL_RISE => {
+                self.wall_rise(x, y, now);
+                return;
+            }
+            look::WALL_STRUCK => {
+                self.wall_struck(x, y, e.object_type, now);
+                return;
+            }
+            look::WALL_GONE => {
+                self.wall_gone(x, y, e.object_type == 1, now);
+                return;
+            }
+            look::KA_STEP => {
+                self.ka_step(x, y, e.object_type == 1, now);
+                return;
+            }
+            _ => {}
+        }
         let kind = match which {
             look::SOLAR => Kind::Solar,
             look::TRINITY => match e.object_type {
@@ -201,11 +269,14 @@ impl Particles {
             look::DAWN_CREST => Kind::Crest,
             look::VOID_SWELL => Kind::Swell,
             look::VOID_POP => Kind::Pop,
+            look::FORGE_CONE => Kind::Forge,
+            look::WEIGHING_HEART => Kind::Heart,
+            look::ANVIL_STABLE => Kind::Stable,
             _ => Kind::Cast,
         };
         let void = matches!(kind, Kind::Swell | Kind::Pop);
-        let r = (e.pos2.x as f64).clamp(0.3, if void { 14.0 } else { 8.0 });
-        let px = if e.object_type == 0 { 8.0 } else { e.object_type.clamp(8, 64) as f64 };
+        let r = (e.pos2.x as f64).clamp(0.3, if void || kind == Kind::Forge { 14.0 } else { 8.0 });
+        let px = if void && e.object_type != 0 { e.object_type.clamp(8, 64) as f64 } else { 8.0 };
         let tall = world.objects.get(&id).map_or(TALL_8 * px / 8.0, |o| tall_of(o, px));
         let ms = match kind {
             Kind::Flight => e.duration.clamp(200, 3000),
@@ -218,10 +289,15 @@ impl Particles {
             Kind::Cast => 480,
             Kind::Swell => e.duration.clamp(500, 6000),
             Kind::Pop => 2600,
+            Kind::Forge => e.duration.clamp(0, 2000) + FORGE_AFTER,
+            Kind::Heart => e.duration.clamp(1000, 10_000),
+            Kind::Stable => 1900,
         };
+        let lead = if kind == Kind::Forge { e.duration.clamp(0, 2000) } else { 0 };
         let from = on.unwrap_or((x - 1.0, y - 1.0));
-        // the Helm's swords rise from its wearer, wherever they go, and Kheperu's void is in him
-        let stays = matches!(kind, Kind::Crest | Kind::Swell);
+        // the Helm's swords rise from its wearer, wherever they go, Kheperu's void is in him, and
+        // the heart and the essence are on their user
+        let stays = matches!(kind, Kind::Crest | Kind::Swell | Kind::Heart | Kind::Stable);
         let (x, y) = if stays || kind == Kind::Pop { on.unwrap_or((x, y)) } else { (x, y) };
         let follow = (stays && on.is_some()).then_some(id);
         let heading = if void { 0.0 } else { (e.object_type as f64).to_radians() };
@@ -231,7 +307,7 @@ impl Particles {
             }
             let seed = (self.random() * u32::MAX as f64) as u64;
             let (z, level) = self.here;
-            self.betweens.push(BetweenLook { kind, start: now, ms, x, y, from, r, heading, follow, tall, px, z, level, dim: 1.0 - self.muting, seed });
+            self.betweens.push(BetweenLook { kind, start: now, ms, x, y, from, r, heading, lead, follow, tall, px, z, level, dim: 1.0 - self.muting, seed });
         }
         match kind {
             Kind::Solar => self.solar_burst(x, y, r, now),
@@ -244,6 +320,167 @@ impl Particles {
             Kind::Cast => self.veil_cast(x, y),
             Kind::Swell => self.void_swell(x, y, r, tall * HEART, ms),
             Kind::Pop => self.void_pop(x, y, r, tall * HEART, now),
+            Kind::Forge => self.forge_cone(x, y, r, heading, lead, now),
+            Kind::Heart => self.weighing_heart(id, x, y, tall, now),
+            Kind::Stable => self.anvil_stable(id, x, y, tall, now),
+        }
+    }
+
+    /// The cannon braced: embers lifting off its cone as it heats; then it goes off, a flash at
+    /// the muzzle, each wave's sparks thrown out along the cone, smoke rolling and a scorch, and a
+    /// kick of dust behind its user.
+    fn forge_cone(&mut self, x: f64, y: f64, reach: f64, heading: f64, lead: i32, now: i32) {
+        for i in 0..26 {
+            let a = heading + self.pm(FORGE_HALF * 0.9);
+            let d = 0.6 + (reach - 0.6) * self.random().powf(0.8);
+            let c = self.pick(&[EMBER, EMBER_HI, FORGE_RED, EMBER]);
+            let life = 500 + (self.random() * 300.0) as i32;
+            let mut p = Particle::new(x + d * a.cos(), y + d * a.sin(), 0.05, c, 70.0 + 40.0 * self.random(), life, Motion::Spark)
+                .moving(self.pm(0.2) / 1000.0, self.pm(0.2) / 1000.0, 0.0012 + 0.001 * self.random());
+            p.delay = (i as f64 / 26.0 * lead as f64 * 0.9) as i32;
+            self.add(p);
+        }
+        // the muzzle, a little ahead of its user
+        let (mx, my) = (x + 0.55 * heading.cos(), y + 0.55 * heading.sin());
+        for (size, c, life) in [(1100.0, EMBER, 220), (650.0, EMBER_HI, 160), (320.0, 0xFFFFFF, 110)] {
+            let mut p = Particle::new(mx, my, 0.45, c, size, life, Motion::Spark);
+            p.delay = lead;
+            self.add(p);
+        }
+        for k in 0..FORGE_WAVES {
+            for i in 0..8 {
+                let a = heading + self.pm(FORGE_HALF);
+                let s = (4.0 + 5.0 * self.random()) / 1000.0;
+                let c = self.pick(&[EMBER_HI, EMBER, 0xFFFFFF, EMBER]);
+                let life = 350 + (self.random() * 250.0) as i32;
+                let mut p = Particle::new(mx, my, 0.45, c, 75.0 + 35.0 * self.random(), life, Motion::Ballistic { g: GRAVITY * 0.5 })
+                    .moving(a.cos() * s, a.sin() * s, 0.0015 * self.random());
+                p.delay = lead + k * FORGE_WAVE_MS + i * 6;
+                p.fade = true;
+                self.add(p);
+            }
+        }
+        self.puffs(mx, my, 7, &[SMOKE, 0x5A4A44, 0x2A2428], 260.0, 0.8, 1.0, 1300, lead + 40);
+        self.decal(DecalKind::Scorch, mx, my, 0.8, FORGE_DEEP, now + lead, 1800, None);
+        let (bx, by) = (x - 0.45 * heading.cos(), y - 0.45 * heading.sin());
+        self.puffs(bx, by, 4, &[0x8A7A64, 0x6A5C4C], 180.0, 0.5, 0.3, 700, lead);
+    }
+
+    /// The heart weighing in: rings of its red racing out from its user, motes of it swirling up
+    /// round them, and a heal's white sparks rising.
+    fn weighing_heart(&mut self, id: i32, x: f64, y: f64, tall: f64, now: i32) {
+        self.decal(DecalKind::Ring, x, y, 2.4, HEART_RED, now, 520, Some(id));
+        self.decal(DecalKind::Ring, x, y, 1.4, HEART_HI, now + 90, 420, Some(id));
+        for i in 0..18 {
+            let angle = i as f64 * TAU / 18.0;
+            let c = if i % 3 == 0 { HEART_HI } else { HEART_RED };
+            let motion = Motion::Swirl { id, angle, speed: 0.14, rad: 0.7, out: -0.0003, rise: 0.0016 };
+            let mut p = Particle::new(x, y, 0.2, c, 95.0 + 40.0 * self.random(), 1100, motion);
+            p.delay = i * 20;
+            self.add(p);
+        }
+        for i in 0..10 {
+            let (ox, oy) = (self.pm(0.5), self.pm(0.5));
+            let mut p = Particle::new(x + ox, y + oy, tall * 0.3, 0xFFFFFF, 70.0, 800, Motion::Spark).moving(0.0, 0.0, 0.0018);
+            p.delay = 100 + i * 30;
+            self.add(p);
+        }
+    }
+
+    /// The essence held still: motes of the void drawn in to it over its user's head; as it's
+    /// held, a ring of gold and the stars on the floor, and sparks thrown off it.
+    fn anvil_stable(&mut self, id: i32, x: f64, y: f64, tall: f64, now: i32) {
+        let z = tall + 0.8;
+        for i in 0..24 {
+            let a = TAU * self.random();
+            let d = 1.4 + 0.8 * self.random();
+            let dz = self.pm(0.6);
+            let life = 600;
+            let c = self.pick(&[KA, KA_HI, MIST_HI, GOLD_HI]);
+            let mut p = Particle::new(x + d * a.cos(), y + d * a.sin(), z + dz, c, 70.0 + 40.0 * self.random(), life, Motion::Plain)
+                .moving(-d * a.cos() / life as f64, -d * a.sin() / life as f64, -dz / life as f64);
+            p.delay = i * 22;
+            self.add(p);
+        }
+        self.decal(DecalKind::Ring, x, y, 2.2, GOLD_HI, now + STABLE_HELD, 520, Some(id));
+        self.decal(DecalKind::Stars, x, y, 1.4, KA_HI, now + STABLE_HELD, 1400, Some(id));
+        for i in 0..12 {
+            let a = i as f64 * TAU / 12.0;
+            let mut p = Particle::new(x, y, z, if i % 2 == 0 { GOLD_HI } else { KA_HI }, 80.0, 500, Motion::Spark).moving(a.cos() * 0.0022, a.sin() * 0.0022, 0.0004);
+            p.delay = STABLE_HELD;
+            self.add(p);
+        }
+    }
+
+    /// A square of the Warden's wall rising: the floor cracking, marble dust kicked up and chips
+    /// thrown, the ward's light running up it.
+    fn wall_rise(&mut self, x: f64, y: f64, now: i32) {
+        self.decal(DecalKind::Cracks, x, y, 0.85, MARBLE_SHADE, now, 1400, None);
+        self.decal(DecalKind::Ring, x, y, 0.75, WARD_HI, now + 60, 320, None);
+        self.puffs(x, y, 5, &[MARBLE, MARBLE_SHADE, 0xD8D0C0], 200.0, 0.7, 0.6, 800, 0);
+        self.debris(x, y, 7, &[MARBLE, MARBLE_SHADE, GOLD], 55.0, 1.4, 4.0, 520, 0);
+        for i in 0..6 {
+            let (ox, oy) = (self.pm(0.4), self.pm(0.4));
+            let mut p = Particle::new(x + ox, y + oy, 0.1, if i % 2 == 0 { WARD_HI } else { WARD }, 75.0, 600, Motion::Spark).moving(0.0, 0.0, 0.0026);
+            p.delay = 80 + i * 25;
+            self.add(p);
+        }
+    }
+
+    /// A shot stopped on the wall: its ward flaring, sparks and chips of marble; redder as less of
+    /// it is left (`left`, percent).
+    fn wall_struck(&mut self, x: f64, y: f64, left: u16, now: i32) {
+        let c = mix(WARD_HI, 0xFF7A5A, 1.0 - left.min(100) as f64 / 100.0);
+        self.decal(DecalKind::Ring, x, y, 0.6, c, now, 220, None);
+        self.add(Particle::new(x, y, 0.6, c, 300.0, 110, Motion::Spark));
+        self.debris(x, y, 4, &[MARBLE, MARBLE_SHADE], 45.0, 1.2, 3.0, 400, 0);
+        for _ in 0..5 {
+            let a = TAU * self.random();
+            let s = (1.5 + 1.5 * self.random()) / 1000.0;
+            let mut p = Particle::new(x, y, 0.6, self.pick(&[c, 0xFFFFFF]), 60.0, 300, Motion::Ballistic { g: GRAVITY * 0.4 }).moving(a.cos() * s, a.sin() * s, 0.002);
+            p.fade = true;
+            self.add(p);
+        }
+    }
+
+    /// The wall gone: broken, its marble bursting apart, chunks thrown and its ward shattered; its
+    /// time up, crumbling into dust as its ward lifts away.
+    fn wall_gone(&mut self, x: f64, y: f64, broken: bool, now: i32) {
+        if broken {
+            self.decal(DecalKind::Ring, x, y, 1.1, WARD_HI, now, 360, None);
+            self.decal(DecalKind::Cracks, x, y, 0.9, MARBLE_SHADE, now, 1600, None);
+            self.debris(x, y, 14, &[MARBLE, MARBLE, MARBLE_SHADE, GOLD], 90.0, 2.4, 5.0, 750, 0);
+            self.debris(x, y, 8, &[WARD_HI, WARD, 0xFFFFFF], 60.0, 2.8, 4.0, 500, 0);
+            self.puffs(x, y, 6, &[MARBLE, MARBLE_SHADE, 0xD8D0C0], 240.0, 1.0, 0.7, 1000, 0);
+            return;
+        }
+        self.puffs(x, y, 7, &[MARBLE, MARBLE_SHADE, 0xD8D0C0], 220.0, 0.5, 0.25, 1100, 0);
+        self.debris(x, y, 6, &[MARBLE_SHADE, MARBLE], 45.0, 0.6, 1.0, 500, 0);
+        for i in 0..8 {
+            let (ox, oy) = (self.pm(0.4), self.pm(0.4));
+            let mut p = Particle::new(x + ox, y + oy, 0.3 + 0.5 * self.random(), if i % 2 == 0 { WARD_HI } else { WARD }, 70.0, 900, Motion::Plain).moving(0.0, 0.0, 0.0012);
+            p.delay = i * 40;
+            p.fade = true;
+            self.add(p);
+        }
+    }
+
+    /// One of the ka stepping out of its player (`out`), or going back: violet mist, a ring, and
+    /// motes of it circling up out of the floor; going back, the motes lift away.
+    fn ka_step(&mut self, x: f64, y: f64, out: bool, now: i32) {
+        self.decal(DecalKind::Ring, x, y, if out { 1.1 } else { 0.8 }, KA, now, 380, None);
+        self.puffs(x, y, 5, &[KA_DEEP, KA, 0x7A5AC0], 200.0, 0.5, 0.5, 900, 0);
+        for i in 0..14 {
+            let angle = i as f64 * TAU / 14.0;
+            let (out_by, rise) = if out { (-0.0002, 0.0012) } else { (0.0004, 0.0022) };
+            let motion = Motion::Soul { cx: x, cy: y, angle, speed: 0.16, rad: 0.45, out: out_by, rise };
+            let mut p = Particle::new(x, y, 0.15, if i % 3 == 0 { KA_HI } else { KA }, 80.0 + 30.0 * self.random(), 700, motion);
+            p.alpha = 0.0;
+            p.delay = i * 15;
+            self.add(p);
+        }
+        if out {
+            self.add(Particle::new(x, y, 0.5, KA_HI, 500.0, 150, Motion::Spark));
         }
     }
 
@@ -646,7 +883,93 @@ fn ground(pen: &mut Pen, l: &BetweenLook, now: i32) {
             pen.disc(spread * 0.58, VOID_DEEP, 0.35 * fade);
             pen.band(spread - 0.25, spread, MIST_LIGHT, 0.35 * fade);
         }
+        // the cannon's cone: while its user braces, heating from the muzzle out to its reach, the
+        // sparks' paths glowing along it; gone off, white-hot a moment and cooling, each wave's
+        // front rolling out along it with its sparks
+        Kind::Forge => {
+            let (a, half) = (l.heading, FORGE_HALF);
+            let lead = l.lead.max(1) as f64;
+            if el < lead {
+                let h = ease(el / lead);
+                let hf = h as f32;
+                let reach = l.r * (0.2 + 0.8 * h);
+                let throb = 0.85 + 0.15 * (el * 0.035).sin() as f32;
+                wedge_fade(pen, 0.35, reach, a, half, FORGE_DEEP, 0.5 * throb, 0.18 * throb);
+                wedge_fade(pen, 0.35, reach * 0.75, a, half * 0.85, FORGE_RED, 0.45 * hf * throb, 0.05);
+                wedge_fade(pen, 0.35, reach * 0.4, a, half * 0.6, EMBER, 0.5 * hf * throb, 0.0);
+                for i in 0..11 {
+                    let b = a - half + i as f64 * 2.0 * half / 10.0;
+                    pen.line((0.5 * b.cos(), 0.5 * b.sin()), (reach * b.cos(), reach * b.sin()), 0.05, EMBER, 0.45 * hf * throb);
+                }
+                for b in [a - half, a + half] {
+                    pen.line((0.35 * b.cos(), 0.35 * b.sin()), (reach * b.cos(), reach * b.sin()), 0.09, EMBER_HI, 0.75 * throb);
+                }
+                wedge(pen, reach - 0.14, reach, a, half, EMBER_HI, 0.75 * throb);
+            } else {
+                let s = el - lead;
+                let cool = (1.0 - s / FORGE_AFTER as f64).max(0.0) as f32;
+                let flash = (1.0 - s / 220.0).max(0.0) as f32;
+                wedge_fade(pen, 0.35, l.r, a, half, FORGE_DEEP, 0.4 * cool, 0.1 * cool);
+                wedge_fade(pen, 0.35, l.r * 0.55, a, half, EMBER_HI, 0.6 * flash, 0.0);
+                for k in 0..FORGE_WAVES {
+                    let sk = s - (k * FORGE_WAVE_MS) as f64;
+                    let d = 0.4 + FORGE_SPEED * sk;
+                    if sk < 0.0 || d > l.r {
+                        continue;
+                    }
+                    let f = (1.0 - d / l.r) as f32;
+                    wedge(pen, (d - 0.9).max(0.35), (d - 0.3).max(0.35), a, half, FORGE_RED, 0.35 * f);
+                    wedge(pen, (d - 0.3).max(0.35), d, a, half, EMBER_HI, 0.6 * f);
+                }
+            }
+        }
+        // the heart beating under its user, its red throbbing with it, fading at the end
+        Kind::Heart => {
+            let fade = (((l.ms as f64 - el) / 600.0).min(1.0) * ease(el / 150.0)) as f32;
+            let b = beat(el);
+            pen.disc(0.85 + 0.2 * b, HEART_DEEP, (0.16 + 0.16 * b as f32) * fade);
+            pen.band(0.8 + 0.45 * b, 0.9 + 0.45 * b, HEART_RED, 0.55 * b as f32 * fade);
+            pen.band(0.98, 1.04, HEART_HI, 0.25 * fade);
+        }
+        // a still violet glow under its user as the essence settles
+        Kind::Stable => {
+            let fade = (ease(t / 0.15) * (1.0 - ((t - 0.7).max(0.0) / 0.3))) as f32;
+            pen.disc(0.9, KA_DEEP, 0.22 * fade);
+            pen.band(0.84, 0.94, KA, 0.45 * fade);
+        }
     }
+}
+
+/// A slice of a ring on the floor, from `r0` to `r1` out, `half` radians each side of `a`.
+#[allow(clippy::too_many_arguments)]
+fn wedge(pen: &mut Pen, r0: f64, r1: f64, a: f64, half: f64, rgb: u32, alpha: f32) {
+    const N: usize = 16;
+    if r1 <= r0 {
+        return;
+    }
+    for i in 0..N {
+        let a0 = a - half + 2.0 * half * i as f64 / N as f64;
+        let a1 = a - half + 2.0 * half * (i + 1) as f64 / N as f64;
+        pen.quad([pen.at(r1, a0), pen.at(r1, a1), pen.at(r0, a1), pen.at(r0, a0)], rgb, alpha);
+    }
+}
+
+/// `wedge`, its alpha going from `inner` at `r0` to `outer` at `r1`.
+#[allow(clippy::too_many_arguments)]
+fn wedge_fade(pen: &mut Pen, r0: f64, r1: f64, a: f64, half: f64, rgb: u32, inner: f32, outer: f32) {
+    const STEPS: usize = 7;
+    for k in 0..STEPS {
+        let (f0, f1) = (k as f64 / STEPS as f64, (k + 1) as f64 / STEPS as f64);
+        let alpha = inner + (outer - inner) * ((f0 + f1) / 2.0) as f32;
+        wedge(pen, r0 + (r1 - r0) * f0, r0 + (r1 - r0) * f1, a, half, rgb, alpha);
+    }
+}
+
+/// The heart's beat `el` ms in: two thumps, lub-dub, each `BEAT_MS`; 0 to 1.
+fn beat(el: f64) -> f64 {
+    let p = el % BEAT_MS;
+    let thump = |at: f64| (-((p - at) / 55.0).powi(2)).exp();
+    (thump(40.0) + 0.65 * thump(250.0)).min(1.0)
 }
 
 /// How far the swell's rings have come in, `el` ms into it: once a second at first, quicker as it
@@ -1063,8 +1386,83 @@ fn air(sky: &mut Sky, l: &BetweenLook, now: i32) {
                 sky.glow(p, size, [MIST_DEEP, MIST, MIST_LIGHT, MIST][i as usize % 4], 0.9 * fade);
             }
         }
+        // the muzzle glowing hotter as its user braces, flaring as it goes off
+        Kind::Forge => {
+            let lead = l.lead as f64;
+            let c = sky.at(l.x + 0.55 * l.heading.cos(), l.y + 0.55 * l.heading.sin(), l.z + 0.45);
+            if el < lead {
+                let h = ease(el / lead.max(1.0));
+                sky.glow(c, 0.4 + 0.5 * h, EMBER, h as f32);
+                sky.disc(c, 0.08 + 0.08 * h, EMBER_HI, h as f32);
+            } else {
+                let flash = (1.0 - (el - lead) / 260.0).max(0.0);
+                if flash > 0.0 {
+                    sky.glow(c, 1.6 * flash, EMBER, flash as f32);
+                    let rot = sky.dir(l.x, l.y, l.z, l.heading);
+                    sky.spark(c, flash, rot, 0xFFFFFF, flash as f32);
+                }
+            }
+        }
+        // the heart rising over its user's head, beating, fading as it goes
+        Kind::Heart => {
+            if el < HEART_SHOWN {
+                let u = el / HEART_SHOWN;
+                let fade = (ease(u / 0.12) * (1.0 - ((u - 0.65).max(0.0) / 0.35))) as f32;
+                let size = 0.44 * (0.75 + 0.25 * ease(u / 0.2)) * (1.0 + 0.16 * beat(el));
+                // above the conditions' icons over its user's head (the heart's own among them)
+                let c = sky.at(l.x, l.y, l.z + l.tall + 1.15 + 0.3 * u);
+                sky.glow(c, size * 2.4, HEART_RED, fade);
+                heart(sky, c, size * 1.16, HEART_DEEP, fade);
+                heart(sky, c, size, HEART_RED, fade);
+                let shine = sky.off(c, -size * 0.24, -size * 0.12, 0.0);
+                sky.disc(shine, size * 0.1, HEART_HI, 0.85 * fade);
+            }
+        }
+        // the essence over its user's head: a violet orb, two gold rings round it wobbling wildly
+        // and settling still, a flash as it's held, then fading
+        Kind::Stable => {
+            let fade = (ease(t / 0.1) * (1.0 - ((t - 0.75).max(0.0) / 0.25))) as f32;
+            let settle = ease((el - 200.0) / (STABLE_HELD as f64 - 200.0));
+            let c = sky.at(l.x, l.y, l.z + l.tall + 0.8);
+            sky.glow(c, 1.05, KA, fade);
+            sky.disc(c, 0.27, KA_DEEP, fade);
+            sky.disc(c, 0.21, KA, fade);
+            let shine = sky.off(c, -0.07, -0.07, 0.0);
+            sky.disc(shine, 0.08, KA_HI, fade);
+            let wild = 1.0 - settle;
+            for k in 0..2 {
+                let side = if k == 0 { 1.0 } else { -1.0 };
+                let rot = side * 0.45 + wild * 0.9 * (el * 0.011 + k as f64 * 2.1).sin();
+                let squash = 0.32 + wild * 0.3 * (el * 0.017 + k as f64).cos();
+                let glint = el * 0.004 * side;
+                const N: usize = 28;
+                for i in 0..N {
+                    let (a0, a1) = (i as f64 * TAU / N as f64, (i + 1) as f64 * TAU / N as f64);
+                    let p0 = sky.off(c, 0.5 * a0.cos(), 0.5 * squash * a0.sin(), rot);
+                    let p1 = sky.off(c, 0.5 * a1.cos(), 0.5 * squash * a1.sin(), rot);
+                    let lit = 0.5 + 0.5 * (a0 + glint).cos();
+                    sky.line(p0, p1, 0.06, mix(GOLD, GOLD_HI, lit), fade);
+                }
+            }
+            let flash = (1.0 - ((el - STABLE_HELD as f64) / 260.0).abs()).max(0.0);
+            if flash > 0.0 {
+                sky.glow(c, 1.2, KA_HI, flash as f32);
+                sky.spark(c, 0.9 * flash, 0.3, 0xFFFFFF, flash as f32);
+            }
+        }
         Kind::Lightning | Kind::Rift => {}
     }
+}
+
+/// A heart `size` tiles across round `c`, upright on the screen.
+fn heart(sky: &mut Sky, c: [f32; 2], size: f64, rgb: u32, alpha: f32) {
+    let pts: Vec<(f64, f64)> = (0..28).map(|i| {
+        let t = i as f64 * TAU / 28.0;
+        let x = 16.0 * t.sin().powi(3);
+        let y = 13.0 * t.cos() - 5.0 * (2.0 * t).cos() - 2.0 * (3.0 * t).cos() - (4.0 * t).cos();
+        (x / 32.0 * size, -y / 32.0 * size)
+    }).collect();
+    sky.shape(c, &pts, 0.0, rgb, alpha);
 }
 
 /// The Trinity Trap in the air round `c`, `rad` tiles across, turning by `spin` and seen edge-on
@@ -1158,11 +1556,17 @@ fn sword(sky: &mut Sky, c: [f32; 2], rot: f64, len: f64, alpha: f32) {
 }
 
 impl Particles {
-    /// `--effect 304` to `310` (tests): each look on us or a few tiles to the right of us; 305
-    /// plays the Trinity Trap's whole throw, timed as the server's `TrinityTrap` has it, and 309
-    /// Kheperu's whole end, the swell and the pop, at his size.
+    /// `--effect 304` to `317` (tests): each look on us or a few tiles to the right of us; 305
+    /// plays the Trinity Trap's whole throw, timed as the server's `TrinityTrap` has it, 309
+    /// Kheperu's whole end, the swell and the pop, at his size, 313 to 315 a wall of three squares
+    /// rising to our right, struck, and broken (315: falling with its time up), and 316 both ka
+    /// stepping out beside us and going back.
     pub(super) fn test_between(&mut self, which: u8, world: &World, now: i32) {
         let Some(me) = world.player() else { return };
+        // the height and floor we stand at, as `relic` notes them for the looks it hands here (on
+        // stacked floors, the Nexus's, the looks would lie at another height)
+        let z = world.my_z();
+        self.here = (z, world.levels.as_ref().map_or(0, |l| ((z + 0.01) / l.height).floor().max(0.0) as u8));
         let (mx, my) = (me.x as f32, me.y as f32);
         let fx = |at: (f32, f32), r: f32, look: u8, color: u32, duration: i32, object_type: u16| ShowEffect {
             effect_type: 41,
@@ -1191,7 +1595,29 @@ impl Particles {
                 self.delayed.push((now + 2600, fx((mx, my), 10.0, look::VOID_POP, 0xFFFF5AD0, 2600, 32)));
             }
             look::VOID_POP => self.between_look(&fx((mx, my), 10.0, look::VOID_POP, 0xFFFF5AD0, 2600, 32), look::VOID_POP, world, now),
-            _ => self.between_look(&fx(there, 1.0, look::VEIL_CAST, 0xFFB040FF, 0, 180), look::VEIL_CAST, world, now),
+            look::VEIL_CAST => self.between_look(&fx(there, 1.0, look::VEIL_CAST, 0xFFB040FF, 0, 180), look::VEIL_CAST, world, now),
+            look::FORGE_CONE => self.between_look(&fx((mx, my), 9.9, look::FORGE_CONE, 0xFFFF8A2A, 500, 0), look::FORGE_CONE, world, now),
+            look::WEIGHING_HEART => self.between_look(&fx((mx, my), 3.0, look::WEIGHING_HEART, 0xFFE0343A, 6000, 0), look::WEIGHING_HEART, world, now),
+            look::WALL_RISE..=look::WALL_GONE => {
+                let squares = [(mx + 2.0, my - 1.0), (mx + 2.0, my), (mx + 2.0, my + 1.0)];
+                for s in squares {
+                    self.between_look(&fx(s, 0.5, look::WALL_RISE, 0xFF2AB8A8, 0, 0), look::WALL_RISE, world, now);
+                }
+                self.delayed.push((now + 800, fx(squares[1], 0.5, look::WALL_STRUCK, 0xFF2AB8A8, 0, 60)));
+                self.delayed.push((now + 1300, fx(squares[0], 0.5, look::WALL_STRUCK, 0xFF2AB8A8, 0, 20)));
+                for s in squares {
+                    self.delayed.push((now + 2000, fx(s, 0.5, look::WALL_GONE, 0xFF2AB8A8, 0, u16::from(which != look::WALL_GONE))));
+                }
+            }
+            look::KA_STEP => {
+                for side in [-1.0, 1.0] {
+                    let at = (mx, my + side * 0.95);
+                    self.between_look(&fx(at, 1.0, look::KA_STEP, 0xFFB48CFF, 0, 1), look::KA_STEP, world, now);
+                    self.delayed.push((now + 1800, fx(at, 1.0, look::KA_STEP, 0xFFB48CFF, 0, 0)));
+                }
+            }
+            look::ANVIL_STABLE => self.between_look(&fx((mx, my), 2.0, look::ANVIL_STABLE, 0xFFB48CFF, 0, 0), look::ANVIL_STABLE, world, now),
+            _ => {}
         }
     }
 }

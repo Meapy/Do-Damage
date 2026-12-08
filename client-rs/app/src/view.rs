@@ -1937,6 +1937,8 @@ fn is_ghost(scene: &Scene, obj: &GameObj, desc: &ObjectDesc) -> bool {
 
 /// A ghost's pale blue edge.
 const GHOST_GLOW: u32 = 0x9CB6FF;
+/// A ka clone's violet one.
+const KA_GLOW: u32 = 0xB48CFF;
 
 const EXPIRY_WARNING_MS: i32 = 2_000;
 const BAG_EXPIRY_WARNING_MS: i32 = 5_000;
@@ -1995,7 +1997,9 @@ fn draw_sprite_faded(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redr
     let glow_stat = if desc.player { Some(59) } else if desc.enemy { Some(115) } else { None };
     let glow = glow_stat.and_then(|s| obj.stat_int(s)).filter(|&g| g > 0 && g <= 0xFF_FFFF).unwrap_or(0) as u32;
     let ghost = is_ghost(scene, obj, desc);
-    let glow = if ghost { GHOST_GLOW } else { glow };
+    // one of the Scroll of the Ka's clones (`<KaClone/>`): a pale violet ghost of its player
+    let ka = !ghost && !desc.player && !desc.enemy && desc.xml.has("KaClone");
+    let glow = if ghost { GHOST_GLOW } else if ka { KA_GLOW } else { glow };
     let sprite = redrawer.get_glowing(scene.sprites, renderer, look.src, look.mirror, size, dye, glow)?;
     // The canvas's bottom centre stands on the object (raised by its z); sprites scale with the
     // map. On sinking ground (water) the sprite is drawn lower with its bottom cut off, unless it
@@ -2051,6 +2055,11 @@ fn draw_sprite_faded(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redr
         let flicker = 0.9 + 0.06 * (scene.time as f32 / 170.0 + phase).sin() + 0.04 * (scene.time as f32 / 61.0).sin();
         tint.mul = [0.72 * tint.mul[0], 0.86 * tint.mul[1], tint.mul[2], 0.58 * flicker];
         tint.add = [tint.add[0] + 0.10, tint.add[1] + 0.16, tint.add[2] + 0.30];
+    } else if ka {
+        // see-through and violet, a shimmer running through it
+        let shimmer = 0.92 + 0.08 * (scene.time as f32 / 140.0 + (obj.id % 89) as f32).sin();
+        tint.mul = [0.8 * tint.mul[0], 0.64 * tint.mul[1], tint.mul[2], 0.6 * shimmer];
+        tint.add = [tint.add[0] + 0.16, tint.add[1] + 0.06, tint.add[2] + 0.3];
     } else if desc.player {
         if let (Some(hp), Some(max)) = (obj.stat_int(1), obj.stat_int(0)) {
             if (hp as f32) < max as f32 * 0.2 {

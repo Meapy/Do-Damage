@@ -81,6 +81,12 @@ namespace WorldServer.core.objects
                     x += (a * d - b * c) * desc.Magnitude;
                     y += (a * c + b * d) * desc.Magnitude;
                 }
+                else if (desc.TurnRate != 0)
+                {
+                    var (tx, ty) = desc.Turned(elapsedTicks, angle, speedMult);
+                    x += tx;
+                    y += ty;
+                }
                 else
                 {
                     if (desc.Boomerang)
@@ -129,6 +135,12 @@ namespace WorldServer.core.objects
                     var cos = Math.Cos(Angle);
                     pX += (x * cos - y * sin) * desc.Magnitude;
                     pY += (x * sin + y * cos) * desc.Magnitude;
+                }
+                else if (desc.TurnRate != 0)
+                {
+                    var (tx, ty) = desc.Turned(elapsed, Angle, speedMult);
+                    pX += tx;
+                    pY += ty;
                 }
                 else
                 {

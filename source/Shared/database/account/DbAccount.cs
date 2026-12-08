@@ -49,6 +49,10 @@ namespace Shared.database.account
         public int NameFrom { get => GetValue<int>("nameFrom"); set => SetValue("nameFrom", value); }
         public int Size { get => GetValue<int>("size"); set => SetValue("size", value); }
         public bool Guest { get => GetValue<bool>("guest"); set => SetValue("guest", value); }
+        // the Cosmic Anvil made stable by an Essence Stabilizer (Corruption.Roll's `stable`), and
+        // whether Kheperu has dropped the account its one Stabilizer (DuatLoot)
+        public bool AnvilStable { get => GetValue<bool>("anvilStable"); set => SetValue("anvilStable", value); }
+        public bool StabilizerDropped { get => GetValue<bool>("stabilizerDropped"); set => SetValue("stabilizerDropped", value); }
         public int GuildFame { get => GetValue<int>("guildFame"); set => SetValue("guildFame", value); }
         public int GuildId { get => GetValue<int>("guildId"); set => SetValue("guildId", value); }
         public int GuildRank { get => GetValue<int>("guildRank"); set => SetValue("guildRank", value); }

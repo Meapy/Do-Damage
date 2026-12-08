@@ -51,7 +51,7 @@ namespace WorldServer.core.net.handlers
 
             var data = inv.Data[slot] ?? new ItemData();
             var before = Corruption.Of(data.Corruption);
-            var after = Corruption.Roll(before, Random.Shared);
+            var after = Corruption.Roll(before, Random.Shared, player.Client.Account.AnvilStable);
             data.Corruption = after.Any(v => v != 0) ? after : null;
             // a staff's shots may turn round: a tenth of the time, each corruption
             if (item.SlotType == Imprint.StaffSlot)

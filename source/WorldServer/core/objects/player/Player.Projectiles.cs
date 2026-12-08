@@ -94,7 +94,11 @@ namespace WorldServer.core.objects
             Replay.Forward(allyShoot);
             PlayerShootEffects(angle);
             if (slot == 0)
+            {
                 WispCaller();
+                // the Scroll of the Ka's clones fire it too (Player.DuatPowers.cs)
+                KaShoot(item, startingPosition, angle, projectileDesc, damage);
+            }
             else if (slot == 1)
             {
                 BetweenShot(item, startingPosition, angle, projectileDesc);
@@ -435,6 +439,9 @@ namespace WorldServer.core.objects
             var target = World.GetEntity(targetId);
             if (target != null)
             {
+                // a monster's shot stopped by a Shield of the Broken Wall's wall
+                if (target is WallStone stone && projectile.DamageType == DamageType.Player && !projectile.Disabled)
+                    stone.Owner.WallHit(stone, projectile);
                 projectile.Disabled = !projectileDesc.MultiHit;
                 //Console.WriteLine($"[OtherHit] {Name} -> (Entity) Success, Disabled Projectile");
                 return;

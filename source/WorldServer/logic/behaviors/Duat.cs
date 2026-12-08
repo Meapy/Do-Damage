@@ -262,45 +262,94 @@ namespace WorldServer.logic.behaviors
         }
     }
 
-    // The Duat's drops: Infernal Potions (never of Life or Mana), each one a chance (PotionChance),
-    // and whatever else is given (Kheperu's Unstable Essence, sure), each player's own bag.
+    // The Duat's drops, each player's own: Infernal Potions (never of Life or Mana), each one a
+    // chance (PotionChance); the white-bag gear, each 1 in 50 (WhiteChance: a keeper's own for its
+    // trial passed, Kheperu's bow and dagger from him); from Kheperu, his Unstable Essence, three or
+    // four Greater Potions (never of Life or Mana) and, once for each account, the Essence
+    // Stabilizer. Each kind of bag on its own (white, cyan, potions), eight to a bag.
     internal static class DuatLoot
     {
-        public const string Essence = "Unstable Essence";
-        public const double PotionChance = 0.5;
+        public const string Essence = "Unstable Essence", Stabilizer = Player.DuatStabilizer;
+        public const double PotionChance = 0.5, WhiteChance = 1 / 50.0;
 
         private static readonly string[] Potions =
         {
             "Infernal Potion of Attack", "Infernal Potion of Defense", "Infernal Potion of Speed",
             "Infernal Potion of Dexterity", "Infernal Potion of Vitality", "Infernal Potion of Wisdom",
         };
+        private static readonly string[] Greater =
+        {
+            "Greater Potion of Attack", "Greater Potion of Defense", "Greater Potion of Speed",
+            "Greater Potion of Dexterity", "Greater Potion of Vitality", "Greater Potion of Wisdom",
+        };
 
-        // up to `count` potions (each a PotionChance, each of a stat at random), and `also` (so
-        // many of an item), for everyone in the Duat, by (x, y); a bag holds eight
-        public static void Give(World world, float x, float y, float z, int count, params (string Id, int Count)[] also)
+        // each keeper's white (Player.DuatPowers.cs), and Kheperu's two
+        public static readonly Dictionary<string, string> KeeperWhite = new Dictionary<string, string>
+        {
+            ["The Warden of the Seal"] = "Shield of the Broken Wall",
+            ["The Weigher of Stars"] = "Seal of the Weighing",
+            ["The Mirror of the Ka"] = "Scroll of the Ka",
+            ["The Hour Keeper"] = "Star of the Turning Hours",
+            ["The Starwright"] = "Cannon of the Star-Forge",
+        };
+        public static readonly string[] KheperuWhites = { "Bow of the Rolling Sun", "Dagger of the Two Eternities" };
+
+        // what one Give drops for each player
+        public sealed class Spoils
+        {
+            // chances at an Infernal Potion (each PotionChance)
+            public int Potions;
+            // so many of an item, sure
+            public (string Id, int Count)[] Also = Array.Empty<(string, int)>();
+            // white-bag gear, each WhiteChance
+            public string[] Whites = Array.Empty<string>();
+            // three or four Greater Potions, and the account's Stabilizer if it's never had one
+            public bool Greater, Stabilizer;
+        }
+
+        // the spoils for everyone in the Duat, by (x, y)
+        public static void Give(World world, float x, float y, float z, Spoils spoils)
         {
             var data = world.GameServer.Resources.GameData;
+            Item Find(string id) => data.IdToObjectType.TryGetValue(id, out var t) && data.Items.TryGetValue(t, out var item) ? item : null;
             foreach (var p in DuatUtil.Living(world))
             {
                 var items = new List<Item>();
-                for (var i = 0; i < count; i++)
-                    if (Random.Shared.NextDouble() < PotionChance
-                        && data.IdToObjectType.TryGetValue(Potions[Random.Shared.Next(Potions.Length)], out var t) && data.Items.TryGetValue(t, out var item))
-                        items.Add(item);
-                foreach (var (id, n) in also)
-                    if (data.IdToObjectType.TryGetValue(id, out var t) && data.Items.TryGetValue(t, out var item))
-                        for (var i = 0; i < n; i++)
-                            items.Add(item);
-                if (items.Count > 8)
-                    items.RemoveRange(8, items.Count - 8);
-                if (items.Count == 0 || !data.IdToObjectType.TryGetValue(Loot.GetBagType(items, false), out var bag))
-                    continue;
-                var c = new Container(world.GameServer, bag, 120000, true) { BagOwners = new[] { p.AccountId } };
-                for (var i = 0; i < items.Count; i++)
-                    c.Inventory[i] = items[i];
-                c.Move(x + (float)(Random.Shared.NextDouble() - 0.5) * 2, y + (float)(Random.Shared.NextDouble() - 0.5));
-                c.Z = z;
-                world.EnterWorld(c);
+                for (var i = 0; i < spoils.Potions; i++)
+                    if (Random.Shared.NextDouble() < PotionChance)
+                        items.Add(Find(Potions[Random.Shared.Next(Potions.Length)]));
+                foreach (var (id, n) in spoils.Also)
+                    for (var i = 0; i < n; i++)
+                        items.Add(Find(id));
+                if (spoils.Greater)
+                    for (var i = Random.Shared.Next(3, 5); i > 0; i--)
+                        items.Add(Find(Greater[Random.Shared.Next(Greater.Length)]));
+                foreach (var id in spoils.Whites)
+                    if (Random.Shared.NextDouble() < WhiteChance)
+                        items.Add(Find(id));
+                var account = p.Client?.Account;
+                if (spoils.Stabilizer && account != null && !account.StabilizerDropped && !account.AnvilStable && Find(Stabilizer) is Item stabilizer)
+                {
+                    items.Add(stabilizer);
+                    account.StabilizerDropped = true;
+                    account.FlushAsync();
+                }
+                items.RemoveAll(i => i == null);
+                var dropped = 0;
+                foreach (var kind in items.GroupBy(i => i.BagType).OrderByDescending(g => g.Key))
+                    foreach (var bagful in kind.Chunk(8))
+                    {
+                        if (!data.IdToObjectType.TryGetValue(Loot.GetBagType(bagful, false), out var bag))
+                            continue;
+                        var c = new Container(world.GameServer, bag, 120000, true) { BagOwners = new[] { p.AccountId } };
+                        for (var i = 0; i < bagful.Length; i++)
+                            c.Inventory[i] = bagful[i];
+                        // side by side, a little scattered
+                        c.Move(x + (dropped - 1) * 0.9f + (float)(Random.Shared.NextDouble() - 0.5) * 0.6f, y + (float)(Random.Shared.NextDouble() - 0.5));
+                        c.Z = z;
+                        world.EnterWorld(c);
+                        dropped++;
+                    }
             }
         }
     }
@@ -596,9 +645,17 @@ namespace WorldServer.logic.behaviors
                         // the Unstable Essence he leaves (CorruptHandler finds it near)
                         world.CreateNewEntity("Nexus Portal", DuatLayout.CentreX, DuatLayout.CentreY - 6, DuatLayout.DaisHeight);
                         world.CreateNewEntity("Cosmic Anvil", DuatLayout.CentreX, DuatLayout.CentreY + 5, DuatLayout.DaisHeight);
-                        // his spoils: two chances at an Infernal Potion and five Unstable Essence
-                        // for everyone who saw him off
-                        DuatLoot.Give(world, DuatLayout.CentreX, DuatLayout.CentreY + 2, DuatLayout.DaisHeight, 2, (DuatLoot.Essence, 5));
+                        // his spoils for everyone who saw him off: two chances at an Infernal
+                        // Potion, five Unstable Essence, three or four Greater Potions, a chance at
+                        // his bow and his dagger, and an account's first time, its Stabilizer
+                        DuatLoot.Give(world, DuatLayout.CentreX, DuatLayout.CentreY + 2, DuatLayout.DaisHeight, new DuatLoot.Spoils
+                        {
+                            Potions = 2,
+                            Also = new[] { (DuatLoot.Essence, 5) },
+                            Whites = DuatLoot.KheperuWhites,
+                            Greater = true,
+                            Stabilizer = true,
+                        });
                         // it's over: the whole Duat is theirs to walk
                         OpenAll(duat);
                         Go(run, Phase.End);
@@ -752,11 +809,17 @@ namespace WorldServer.logic.behaviors
             if (passed)
             {
                 DuatUtil.Say(world, k, DuatUtil.Kheperu, "...So. You passed my keeper's trial. Come back to me.");
-                // its spoils: a chance at an Infernal Potion for everyone there
+                // its spoils for everyone there: a chance at an Infernal Potion, and at the
+                // keeper's own white
                 if (duat.Platform != null)
                 {
                     var at = DuatLayout.Platform(duat.Platform);
-                    DuatLoot.Give(world, at.X, at.Y + 1.5f, DuatLayout.Height(at.Floor), 1);
+                    var keeper = DuatLayout.Keepers.FirstOrDefault(kp => kp.Platform == duat.Platform).Keeper;
+                    DuatLoot.Give(world, at.X, at.Y + 1.5f, DuatLayout.Height(at.Floor), new DuatLoot.Spoils
+                    {
+                        Potions = 1,
+                        Whites = keeper != null && DuatLoot.KeeperWhite.TryGetValue(keeper, out var white) ? new[] { white } : Array.Empty<string>(),
+                    });
                 }
                 return;
             }

@@ -626,6 +626,7 @@ namespace WorldServer.core.objects
                 TickCombat();
                 RelicTick();
                 WardTick(ref time);
+                DuatTick(ref time);
                 ChiTick();
                 TributeTick();
                 FrenzyTick();

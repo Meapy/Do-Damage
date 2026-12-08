@@ -447,6 +447,10 @@ def objects(types, s8, s16, s32, c16, c32):
     frames = [figures.reflection(f) for f in range(3)]
     e = character("Reflection of the Ka", row32(frames, frames[1]), 100, enemy=False, flags=("StasisImmune", "Reflection"))
     sub(e, "ShadowSize", 0)
+    # the Scroll of the Ka's clones (Player.DuatPowers.cs, DuatGear.cs KaClone): a player's look,
+    # drawn pale and see-through by new clients (<KaClone/>)
+    e = character("Ka of the Mirror", row32(frames, frames[1]), 100, enemy=False, flags=("StasisImmune", "Reflection", "KaClone"))
+    sub(e, "ShadowSize", 0)
 
     # the bridges he hasn't opened: a shimmer across the way (scenery, BehaviorDb.Duat.cs puts them)
     e = ET.Element("Object", {"type": types.get("Duat Seal", OBJECT_TYPES), "id": "Duat Seal"})
@@ -530,8 +534,10 @@ def weapon(types, s16, name, slot, text, rof, shots, num=1, arc=0, stats=(), sou
     return e
 
 
-def mine(pid, obj, damage, speed, life, multi=False, cover=False, amplitude=None, frequency=None, zigzag=False):
-    """A player's shot: `damage` a number or (least, most)."""
+def mine(pid, obj, damage, speed, life, multi=False, cover=False, amplitude=None, frequency=None, zigzag=False, turn=None,
+         piercing=False):
+    """A player's shot: `damage` a number or (least, most); `turn` degrees a second it turns as it
+    flies (<TurnRate>, positive clockwise)."""
     p = ET.Element("Projectile", {"id": str(pid)})
     sub(p, "ObjectId", obj)
     lo, hi = damage if isinstance(damage, tuple) else (damage, damage)
@@ -544,6 +550,10 @@ def mine(pid, obj, damage, speed, life, multi=False, cover=False, amplitude=None
         sub(p, "Frequency", frequency)
     if zigzag:
         sub(p, "ZigZag")
+    if turn:
+        sub(p, "TurnRate", turn)
+    if piercing:
+        sub(p, "ArmorPiercing")
     if multi:
         sub(p, "MultiHit")
     if cover:
@@ -574,7 +584,108 @@ def whites(types, s16):
                              mine(1, "Fang of Neheh", (165, 195), 140, 400, amplitude=0.55, frequency=2.5, zigzag=True)],
                       num=2, arc=0, stats=[("ATT", 8), ("DEX", 10)], sound="weapon/fire_dagger",
                       extra=[("VolleyProjectiles", "0,1")]))
+    for name, spec in ABILITIES.items():
+        out.append(ability(types, s16, name, *spec))
+    out.append(stabilizer(types, s16))
+    # a square of the Shield of the Broken Wall's wall: shots stop on it, theirs and ours
+    # (<Static/> puts it on its square, <EnemyOccupySquare/> stops shots); players walk through
+    e = ET.Element("Object", {"type": types.get("Warden's Wall", OBJECT_TYPES), "id": "Warden's Wall"})
+    sub(e, "Class", "GameObject")
+    texture(e, SHEET16[0], s16.add(items16.OBJECTS["Warden's Wall"]()))
+    sub(e, "Static")
+    sub(e, "EnemyOccupySquare")
+    sub(e, "Size", 70)
+    sub(e, "ShadowSize", 0)
+    sub(e, "NoMiniMap")
+    out.append(e)
     return out
+
+
+# the keepers' whites (Player.DuatPowers.cs, by their <RelicPower>): name -> (slot, MP, cooldown s,
+# [(stat, amount)], power, description, [activates], [shots], [(tooltip label, text)])
+_SEAL_AURA = {"duration": 4.5, "range": 6.5, "target": "player", "center": "player", "useWisMod": "true"}
+ABILITIES = {
+    "Star of the Turning Hours": (25, 100, 3, [("VIT", 12), ("HP", 60), ("MP", 60)], "TurningHours",
+        "The Hour Keeper's star. Thrown, it pours out the keeper's flower where you stand: twenty sparks of "
+        "the hour in four streams, each looping out and back as the flower turns, 200 each through any "
+        "armour. The flower stays where it was cast.",
+        [], [mine(0, "Golden Hour", 200, 110, 1400, turn=257, piercing=True)],
+        [("Sparks", "20, in four streams"), ("Flower", "5 sqrs across, where it was cast")]),
+    "Cannon of the Star-Forge": (5005, 110, 0, [("VIT", 5), ("WIS", 5), ("DEX", 9), ("HP", 60), ("MP", 60)], "StarForge",
+        "The Starwright's hammer, cast as a cannon. You brace for half a second as its cone glows red-hot "
+        "on the ground ahead, then four waves of forge sparks roll out along it, each between the last "
+        "one's, 64 each through any armour: about 5,000 on a boss you stand on.",
+        [], [mine(0, "Forge Spark", 64, 90, 1100, piercing=True)],
+        [("Brace", "paralysed for 0.5 secs"), ("Waves", "4, of 11 and 10 sparks, 80\u00b0 wide")]),
+    "Seal of the Weighing": (12, 100, 0, [("DEX", 10), ("HP", 60), ("MP", 60)], "Weighing",
+        "The Weigher's seal. Its Feather lifts everyone near you: Damaging, Speedy, more Wisdom and a heal, "
+        "as the finest seals give. Used when you're under 30% of your health, its Heart weighs in as well: "
+        "you're healed to full, with more Vitality and health, Damaging and Armored for 6 s. Then the "
+        "heart rests for 30 s.",
+        [("GenericActivate", dict(_SEAL_AURA, effect="Damaging", color="0xf2c14e", visualEffect=0)),
+         ("GenericActivate", dict(_SEAL_AURA, effect="Speedy", color="0xeaeef6", visualEffect=0)),
+         ("StatBoostAura", {"stat": 27, "amount": 10, "duration": 4.5, "range": 6.5, "noStack": "true", "useWisMod": "true"}),
+         ("HealNova", {"range": 6.5, "amount": 165, "useWisMod": "true"})],
+        [], [("The heart", "under 30% health: healed to full, +20 VIT, +200 HP, Damaging and Armored for 6 secs; rests 30 secs")]),
+    "Shield of the Broken Wall": (5, 100, 0, [("DEF", 4), ("DEX", 4), ("HP", 80)], "BrokenWall",
+        "The Warden's wall, raised on a shield. A wall of Oryx's marble three squares across rises a square "
+        "in front of you, across your aim, and nothing shoots through it, theirs or yours. It holds back "
+        "500 damage and stands 8 s; the shield is ready again 3 s after it falls.",
+        [], [], [("Wall", "3 sqrs across, holds back 500 damage"), ("Stands", "8 secs; ready 3 secs after it falls")]),
+    "Scroll of the Ka": (128, 0, 0, [("HP", 30), ("MP", 90), ("WIS", 15)], "Ka",
+        "Having given up all hope of summons, he cloned himself. Two of your ka step out beside you and keep "
+        "close, walking where you walk and firing what you fire, at half the damage. They drink 10 mana a "
+        "second, and none comes back to you while they're out; use the scroll again to send them back. When "
+        "your mana runs dry they fade, and the scroll rests for 8 s.",
+        [], [], [("Clones", "2, at half your damage"), ("Mana", "10 a second while they're out, none regained"),
+                 ("Rest", "8 secs when your mana runs dry")]),
+}
+
+
+def ability(types, s16, name, slot, mp, cooldown, stats, power, text, activates, shots, tooltip):
+    e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
+    sub(e, "Class", "Equipment")
+    sub(e, "Item")
+    texture(e, SHEET16[0], s16.add(items16.ICONS[name]()))
+    sub(e, "SlotType", slot)
+    sub(e, "Description", text)
+    for stat, amount in stats:
+        sub(e, "ActivateOnEquip", "IncrementStat", stat=bbb.STAT[stat], amount=amount)
+    sub(e, "Usable")
+    sub(e, "MpCost", mp)
+    if cooldown:
+        sub(e, "Cooldown", cooldown)
+    for effect, attrs in activates:
+        sub(e, "Activate", effect, **attrs)
+    if tooltip:
+        extra = sub(e, "ExtraTooltipData")
+        for label, value in tooltip:
+            sub(extra, "EffectInfo", name=label, description=value)
+    for p in shots:
+        e.append(p)
+    sub(e, "RelicPower", power)
+    sub(e, "BagType", 6)
+    sub(e, "FameBonus", 6)
+    return e
+
+
+def stabilizer(types, s16):
+    """The Essence Stabilizer: Kheperu's once to each account (Duat.cs DuatLoot); used, the account's
+    Cosmic Anvil is stable for good (Player.DuatPowers.cs DuatConsumed)."""
+    name = "Essence Stabilizer"
+    e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
+    sub(e, "Class", "Equipment")
+    sub(e, "Item")
+    texture(e, SHEET16[0], s16.add(items16.ICONS[name]()))
+    sub(e, "SlotType", 10)
+    sub(e, "Description", "Kheperu's essence, held still at last. Use it and your account's Cosmic Anvil is stable for "
+                          "good: each value a corruption moves goes up two times in three (one in two before; three in "
+                          "four from below nothing). Kheperu leaves one for each account.")
+    sub(e, "Usable")
+    sub(e, "Consumable")
+    sub(e, "Soulbound")
+    sub(e, "BagType", 6)
+    return e
 
 
 # ------------------------------------------------------------------------------------------------

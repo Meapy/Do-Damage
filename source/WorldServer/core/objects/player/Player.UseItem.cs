@@ -220,6 +220,14 @@ namespace WorldServer.core.objects
                 return;
             }
 
+            // the Duat's gear: not while its wall still stands or its ka rest, nor a Stabilizer for an
+            // anvil already stable (Player.DuatPowers.cs)
+            if (DuatRefusal(item, entity == this ? slot : -1, pos) is string duatWhy)
+            {
+                Refuse(duatWhy.Length > 0 ? duatWhy : null);
+                return;
+            }
+
             // a halo's forcefield, a censer's ward or a Vaelith's wings (their Invulnerable start) not again before
             // its cooldown is over, as the client waits it out; a little slack for the trip (other abilities'
             // cooldowns are still the client's alone)
@@ -419,6 +427,7 @@ namespace WorldServer.core.objects
                     }
 
                     Activate(clientTime, time, item, slot, pos, objId, useType);
+                    DuatConsumed(item);
                     return;
                 }
 
@@ -432,6 +441,8 @@ namespace WorldServer.core.objects
 
             if (canUse)
             {
+                // the health it was used at (the Seal of the Weighing's heart), before its heals
+                var hpBefore = Health;
                 Activate(clientTime, time, item, slot, pos, objId, useType);
 
                 if (item.SlotType == slotType || (Client.Account.Admin && slot == 1))
@@ -444,6 +455,7 @@ namespace WorldServer.core.objects
                         RealmAbility(item, pos, ref time);
                         BetweenAbility(pos, ref time);
                         CrucibleAbility(pos, ref time);
+                        DuatAbility(pos, hpBefore, ref time);
                     }
                 }
             }

@@ -248,7 +248,18 @@ pub mod look {
     /// Kheperu's end in the Duat (`between.rs` too): his last form swelling, then popping.
     pub const VOID_SWELL: u8 = 109;
     pub const VOID_POP: u8 = 110;
-    pub const LAST: u8 = 110;
+    /// The Duat's gear (`between.rs` too, the server's `Player.DuatPowers.cs`): the Cannon of the
+    /// Star-Forge's cone, the Seal of the Weighing's heart, a square of the Shield of the Broken
+    /// Wall's wall rising, struck and gone, one of the Scroll of the Ka's clones stepping out or
+    /// back, and the Essence Stabilizer used.
+    pub const FORGE_CONE: u8 = 111;
+    pub const WEIGHING_HEART: u8 = 112;
+    pub const WALL_RISE: u8 = 113;
+    pub const WALL_STRUCK: u8 = 114;
+    pub const WALL_GONE: u8 = 115;
+    pub const KA_STEP: u8 = 116;
+    pub const ANVIL_STABLE: u8 = 117;
+    pub const LAST: u8 = 117;
 }
 
 /// Falling, tiles a millisecond each millisecond (12 tiles a second each second).
@@ -917,8 +928,8 @@ impl Particles {
             self.realm_look(e, look, world, now);
             return;
         }
-        // and the Black Between's gear, and Kheperu's end
-        if (look::SOLAR..=look::VOID_POP).contains(&look) {
+        // and the Black Between's gear, Kheperu's end and the Duat's gear
+        if (look::SOLAR..=look::ANVIL_STABLE).contains(&look) {
             self.between_look(e, look, world, now);
             return;
         }
@@ -2316,7 +2327,7 @@ impl Particles {
                 self.test_realm(which, world, now);
                 return;
             }
-            look::SOLAR..=look::VOID_POP => {
+            look::SOLAR..=look::ANVIL_STABLE => {
                 self.test_between(which, world, now);
                 return;
             }

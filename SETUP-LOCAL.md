@@ -912,6 +912,58 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   server and client deploy together: an older client draws a `<ZigZag/>` shot as a wave, and the
   server checks its hits along the zig-zag.
 
+- **The keepers' whites and the Essence Stabilizer, the rest of the Duat's drops** (2026-12-08;
+  `tools/build_duat.py` `ABILITIES`, `ability()` and `stabilizer()`, `tools/duat/items16.py`,
+  `Player.DuatPowers.cs` and `core/objects/DuatGear.cs` (new), `Duat.cs` `DuatLoot`,
+  `Corruption.cs`, `DbAccount.cs`, the Rust client's `particles/between.rs` and `view.rs`): each
+  player passing a keeper's trial has 1 in 50 at that keeper's white; from Kheperu, 1 in 50 each at
+  his bow and dagger, three or four Greater Potions (never of Life or Mana), five Unstable Essence
+  and, once to each account, the Essence Stabilizer. `DuatLoot.Give` takes a `Spoils` and drops
+  each kind of bag on its own (white, cyan, potions), side by side. What each white does past its
+  numbers is in `Player.DuatPowers.cs`, by its `<RelicPower>`; `DuatRefusal` turns a use away
+  (with a reason in chat), `DuatAbility` runs on a use:
+  - **Star of the Turning Hours** (the Hour Keeper's; a Ninja's star, 100 MP, 3 s): the keeper's
+    flower poured out where it's cast, staying there as you move: four streams of five Golden
+    Hours, 200 each through armour, speed 110 for 1.4 s, each turning 257 degrees a second
+    (`<TurnRate>`, now on a player's shot: `ProjectileDesc.Turned`, and `ValidatedProjectile`
+    checks hits along the circle; the Rust client already turned the Hour Keeper's). About 9,000 a
+    cast on the Training Dummy, where every spark hits.
+  - **Cannon of the Star-Forge** (the Starwright's; a Pirate's cannon, 110 MP): you're paralysed
+    0.5 s while its cone glows on the ground ahead, then four waves of Forge Sparks, 64 each
+    through armour, roll out 80 degrees wide, 11 and 10 by turns so each wave's are between the
+    last's: 5,124 a cast on the dummy for a maxed Pirate. The Realmforged Vile Spirit Cannon's
+    stats, with 60 health and mana to its 61.
+  - **Seal of the Weighing** (the Weigher's; a Paladin's seal, 100 MP): its Feather is the finest
+    seal's (Damaging, Speedy, +10 Wisdom and a 165 heal round you, as `<Activate>`s); used under
+    30% of your health with the heart ready, its Heart heals you to full and gives +20 Vitality and
+    +200 health, Damaging and Armored for 6 s, then rests 30 s. +10 Dexterity (the Seal of
+    Righteous Victory's +5) and its 60 health and mana.
+  - **Shield of the Broken Wall** (the Warden's; a Knight's shield, 100 MP): three squares of the
+    new Warden's Wall across the aim, the middle one 1.5 squares ahead, a whole square a step
+    straight across or on the diagonal, so they always join. `<Static/>` and
+    `<EnemyOccupySquare/>`: every client stops shots on it, monsters' and players', and players
+    walk through. It holds back 500 of monsters' damage (`WardenWall`; the `OtherHit` of a shot on
+    a `WallStone` counts once however many clients saw it) and stands 8 s; the shield refuses
+    until 3 s after it falls.
+  - **Scroll of the Ka** (the Mirror's; a Summoner's scroll, 0 MP, +30 health +90 MP +15
+    Wisdom): two Ka of the Mirror (`KaClone`, wearing the player's look as a reflection does) keep
+    close beside you and fire each weapon shot of yours at half its damage (`KaShoot`), at the
+    enemy your shot is going for (`KaTarget`: the nearest within 1.5 squares of its line). They
+    drink 10 MP a second and none regenerates while they're out (`CanRegenerateMana`); used again,
+    the scroll sends them back; at 0 MP they fade and it rests 8 s. A pet's mana heal still
+    counts: the test stack's Lil' Oryx (about 12 a second) keeps them out. The Rust client draws a
+    `<KaClone/>` object pale violet and see-through.
+  - **Essence Stabilizer**: used from the inventory, the account's Cosmic Anvil is stable for
+    good (`anvilStable`): `Corruption.Roll` takes each value up 2 times in 3 (3 in 4 below zero),
+    not 1 in 2 (0.6). `stabilizerDropped` keeps Kheperu from dropping another, used or not.
+  Their looks are `ShowEffect` Relic 111-117 (`relic::look::FORGE_CONE` to `ANVIL_STABLE`): the
+  cone heating and its waves, the heart beating over you, a wall square rising, struck (cracking)
+  and falling, a ka stepping out and back, the Stabilizer's orb and rings; `--effect 311`-`317`.
+  Types 0x8F33-0x8F3C (the ka, Golden Hour, Forge Spark, the five, the Stabilizer, the wall).
+  World server and client deploy together: an older client draws no looks and the ka as plain
+  copies of the player. Nobody is disconnected; accounts gain `anvilStable` and
+  `stabilizerDropped`, nothing to migrate.
+
 - **The Duat, the Black Between: Part II, for admins to test** (2026-12-07; `tools/build_duat.py`
   with `tools/duat/` (tiles, figures, music), `BehaviorDb.Duat.cs`, `logic/behaviors/Duat*.cs`,
   `core/objects/DuatReflection.cs`, `Player.Unmade.cs`, `commands/admin/Command.Duat.cs`,

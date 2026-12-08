@@ -8,13 +8,16 @@ namespace Shared.resources
     // range change by that many percent, rate of fire by twice as many; on any gear, every stat it
     // raises when worn by that much. Stored in ItemData.Corruption (damage, range, rate of fire,
     // stats); the Rust client's bsk_data::imprint mirrors it. A staff may also turn its shots round
-    // (ItemData.Unique = Reversed): a tenth of the time, each corruption.
+    // (ItemData.Unique = Reversed): a tenth of the time, each corruption. On an account whose anvil
+    // an Essence Stabilizer made stable (the Duat's), a value goes up 2 times in 3, and 3 in 4 from
+    // the red.
     public static class Corruption
     {
         public const int Damage = 0, Range = 1, RateOfFire = 2, Stats = 3;
         public const int Min = -6, Max = 6, Step = 3;
         // the chance a value goes up: even, and a tenth more for one in the red
         public const double Up = 0.5, UpFromRed = 0.6;
+        public const double StableUp = 2 / 3.0, StableUpFromRed = 0.75;
         public const int Reversed = 1;
         public const double ReversedChance = 0.1;
 
@@ -28,12 +31,12 @@ namespace Shared.resources
             return c;
         }
 
-        public static int[] Roll(int[] before, Random random)
+        public static int[] Roll(int[] before, Random random, bool stable = false)
         {
             var after = new int[4];
             for (var i = 0; i < 4; i++)
             {
-                var up = random.NextDouble() < (before[i] < 0 ? UpFromRed : Up);
+                var up = random.NextDouble() < (stable ? (before[i] < 0 ? StableUpFromRed : StableUp) : (before[i] < 0 ? UpFromRed : Up));
                 var by = random.Next(1, Step + 1);
                 after[i] = Math.Clamp(before[i] + (up ? by : -by), Min, Max);
             }
