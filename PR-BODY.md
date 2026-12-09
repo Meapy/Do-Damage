@@ -1,4 +1,4 @@
-Release 2.7.3: buy orders sold to from the vault and the Bard's songs heard. Deploys the world and account servers, client and website; nobody is disconnected.
+Release 2.7.3: buy orders sold to from the vault, an Equipable filter and the Bard's songs heard. Deploys the world and account servers, client and website; nobody is disconnected.
 
 ## For players
 
@@ -7,6 +7,7 @@ Release 2.7.3: buy orders sold to from the vault and the Bard's songs heard. Dep
 
 ### Marketplace
 - **Sell to buy orders from your vault:** the Wanted tab used to offer **Sell one** only for an item in your inventory, so filling a buy order for something in your vault meant leaving the Marketplace, fetching it and coming back. Now the tab looks in your vault too: an order you can fill from there shows **Sell one** with "yours is in your vault", and **Ones I can sell to** counts it. One in your inventory is still sold first. Like listing from the vault, it can't be done while you're in your vault.
+- **An Equipable filter:** the Browse tab has an **Equipable** chip beside the tiers: lit, it shows only weapons, abilities, armor and rings the character you're playing can wear (a Wizard sees staves and spells, not swords); click it again for everything. It follows the character you're on.
 
 ## Details
 
@@ -22,6 +23,11 @@ Release 2.7.3: buy orders sold to from the vault and the Bard's songs heard. Dep
 - **Deploying:** the account server (it serves the new `sfx/lute/` files) and the client; no message changes. Nobody is disconnected; no Redis data.
 - **Not done:** every lute sounds the same but that T6 and up ring a bell over their strum.
 
+### Equipable filter on the Browse tab
+- **What and why:** the owner asked for an "equipable" filter in the Marketplace, to find gear for the character being played without paging through every class's.
+- **How:** `market.rs` keeps the played class's first four `SlotTypes` (its equipment slots, `hud::class_slot_types`) and, with the new **Equipable** chip lit, lets through only listings whose item's `SlotType` is one of them (`equip_shown`); untyped items (potions, consumables) are hidden by it. The slot types are read each frame from the character, so changing character re-filters. New line "Equipable" in every language.
+- **Deploying:** client only, no message changes. Nobody is disconnected; no Redis data.
+
 ## Checks
 
 - `dotnet test source/Tests --filter Market`: 31 passed, with a new test that a vault chest changed since it was read refuses the sale and leaves the chest and order alone, and an unchanged one sells (chest emptied, seller paid less tax, item in the buyer's box).
@@ -29,3 +35,4 @@ Release 2.7.3: buy orders sold to from the vault and the Bard's songs heard. Dep
 - `dotnet build` of the world server.
 - `cargo test -p bsk-client` (lute and ballad), on the committed MP3s: every recording is there and starts within 2 ms; the harp pitched between its recordings (A4, B4, F#4, D3) is within 15 cents (autocorrelation); every cue renders, finite and under full scale; notes climb the chord and a streak makes them fuller; the beat waits for its lead; a note is judged against the nearest beat after the strum; only Perfect notes keep the streak. `cargo check --target wasm32-unknown-unknown` for the browser.
 - Measured the recordings' pitches (the glockenspiel sounds an octave over its file names) and the demo's loudness over time (`lute::tests::demo`): strum, beats and finales where expected. The owner listens to the demo. Not played in game: the press timing against a live server's judgement is untested by ear.
+- `cargo test -p bsk-client market i18n`: the Equipable chip toggles, shows only the class's slot types when lit and everything when not; every language has its line.

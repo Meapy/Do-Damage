@@ -19,6 +19,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Marketplace
 - **Sell to buy orders from your vault:** the Wanted tab now finds what buy orders want in your vault too, so you can sell it from there without fetching it first.
+- **An Equipable filter:** the Browse tab's **Equipable** chip shows only gear the character you're playing can wear.
 
 ## 2.7.2 (2026-12-09)
 
