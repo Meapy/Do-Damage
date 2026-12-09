@@ -139,12 +139,13 @@ namespace WorldServer.core.net.handlers.market
     // order for item type `id`, `qty` of them at `amount` each for `hours` in `currency` (0 gold,
     // 1 fame), 6 sells the item in inventory `slot` to order `id` (at the `amount` we saw), 7
     // cancels our order `id`, 8 asks for item type `id`'s last sales (answered by MARKET_PRICES),
-    // 9 (2.7.1) asks for auction `id`'s bids (answered by MARKET_BIDS).
+    // 9 (2.7.1) asks for auction `id`'s bids (answered by MARKET_BIDS), 10 (2.7.3) sells the item
+    // in vault chest `qty`'s `slot` to order `id` (at the `amount` we saw).
     public class MarketDealHandler : IMessageHandler
     {
         public override MessageId MessageId => MessageId.MARKET_DEAL;
 
-        public const byte Offer = 1, Withdraw = 2, Accept = 3, Decline = 4, Order = 5, Fill = 6, CancelOrder = 7, Prices = 8, Bids = 9;
+        public const byte Offer = 1, Withdraw = 2, Accept = 3, Decline = 4, Order = 5, Fill = 6, CancelOrder = 7, Prices = 8, Bids = 9, FillVault = 10;
 
         public override void Handle(Client client, NetworkReader rdr, ref TickTime time)
         {
@@ -179,6 +180,7 @@ namespace WorldServer.core.net.handlers.market
                 Decline => market.DropOffer(player, id, false),
                 Order => market.PostOrder(player, (ushort)id, amount, qty, hours, currency),
                 Fill => market.FillOrder(player, id, slot, amount),
+                FillVault => market.FillOrder(player, id, slot, amount, System.Math.Max(0, (int)qty)),
                 CancelOrder => market.CancelOrder(player, id),
                 _ => (false, "Unknown action.")
             };

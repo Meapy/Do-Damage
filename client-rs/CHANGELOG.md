@@ -12,7 +12,7 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
-## 2.7.3 (2026-12-09)
+## Unreleased
 
 ### The Duat
 - **The Black Between: Part II is open:** when the Mysterious One fades, his Rift on the north rim opens onto the Duat, a temple of lapis and gold hung over a river of stars, where Kheperu, the Many-Formed, waits. An opening crawl tells his story, then he fights from his dais in rounds of boss phases and between them sends you to his five keepers, each a trial on its own platform against the clock: the Weigher of Stars, the Starwright, the Hour Keeper, the Mirror of the Ka and the Warden of the Seal. Each failed trial leaves everyone Unmade, 20% off every stat for the rest of the run, and a third failure ends it. Pets do a tenth of their work there. Get through his Rebirth to win. One player faces 60% of his and his keepers' health, and each player after adds 45%.
@@ -25,6 +25,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Classes
 - **The Sharklord walks:** walking, he and his skins now move more than their feet, a hand swinging and a shoulder turning, the staff moving with them, and they lean into their blows as the King does. The Megalodon swings its arms as it walks, its trident bobbing and, facing right, its tail sweeping.
+
+### Marketplace
+- **Sell to buy orders from your vault:** the Wanted tab now finds what buy orders want in your vault too, so you can sell it from there without fetching it first.
 
 ### Items
 - **Every item's tooltip reads the same way:** its name, tier, kind and class (every kind named, the Katana, Shuriken and the newer classes' too); its numbers, blue where your stats, imprints or corruption change them, with ▲ or ▼ against what you wear; its keywords; its powers, each led by when it works (On Use, On Hit, When Hit, Passive...) and its chance or cooldown; On Equip; Details (hold Shift for all of them); and last its story and who drew it. Descriptions are only the item's story now, what it does having moved into its rows; times read in seconds or minutes and distances in tiles, and a bleed shows its damage. The wiki's gear cards show the same.

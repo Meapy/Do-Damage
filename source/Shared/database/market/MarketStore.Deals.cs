@@ -196,6 +196,27 @@ return {1, left}
         // the price (held since the order was posted) to the seller less the tax.
         private static readonly LuaScript FillOrderScript = LuaScript.Prepare(Lib + @"
 if redis.call('GET', @lockKey) ~= @token then return {-7} end
+" + FillOrderCheck + @"
+redis.call('HSET', @charKey, 'items', @items)
+redis.call('HSET', @charKey, 'datas', @datas)
+" + FillOrderSettle);
+
+        // The same from a vault chest (2.7.3), if it's still as it was read (expect*: the raw
+        // fields, '' for none): the chest written without the item.
+        private static readonly LuaScript FillOrderFromVaultScript = LuaScript.Prepare(Lib + @"
+local cur = redis.call('HGET', @vaultKey, @itemsField)
+if cur == false then cur = '' end
+if cur ~= @expectItems then return {-9} end
+cur = redis.call('HGET', @vaultKey, @datasField)
+if cur == false then cur = '' end
+if cur ~= @expectDatas then return {-9} end
+" + FillOrderCheck + @"
+redis.call('HSET', @vaultKey, @itemsField, @items)
+if @datas ~= '' then redis.call('HSET', @vaultKey, @datasField, @datas) end
+" + FillOrderSettle);
+
+        // Whether the order takes this item at this price now.
+        private const string FillOrderCheck = @"
 local j = redis.call('HGET', 'market.order', @orderId)
 if not j then return {-1} end
 local d = cjson.decode(j)
@@ -204,8 +225,10 @@ if d.itemType ~= tonumber(@itemType) then return {-10} end
 if tonumber(@price) > 0 and d.price ~= tonumber(@price) then return {-3, d.price} end
 local now = tonumber(@now)
 if d.endTime <= now then return {-4} end
-redis.call('HSET', @charKey, 'items', @items)
-redis.call('HSET', @charKey, 'datas', @datas)
+";
+
+        // One more of the order bought: the item to the buyer's box, the price to the seller.
+        private const string FillOrderSettle = @"
 d.filled = (d.filled or 0) + 1
 if d.filled >= d.qty then
   redis.call('HDEL', 'market.order', @orderId)
@@ -218,7 +241,7 @@ local o = {itemType = d.itemType, currency = d.currency, sellerId = tonumber(@se
 if @itemData ~= '' then o.itemData = @itemData end
 local net = settle(o, d.buyerId, d.buyerName, d.price, now, @day, @ttl, @tax, @goldTax, tonumber(@boxId), false, true, false)
 return {1, net, d.buyerId, d.qty - d.filled}
-");
+";
 
         // A buy order ended: by its buyer (byBuyer 1), or by the sweeper once its time is up (or
         // any, with force). What it didn't buy is paid back.
@@ -387,6 +410,44 @@ return n
                 ttl,
                 boxId = NextId()
             });
+            return Filled(r);
+        }
+
+        // Sells one of an order's items out of a vault chest: the chest (items, datas: its fields
+        // without the item, datas null to leave them) is written with the sale, if it's still as
+        // it was read (expect*: the raw fields, null for none).
+        public DealResult FillOrderFromVault(int sellerId, string sellerName, int orderId, ushort itemType, ItemData data, int expectedPrice,
+            string itemsField, string datasField, byte[] expectItems, byte[] expectDatas, byte[] items, byte[] datas,
+            int taxPercent, int goldTaxPercent, int now)
+        {
+            var (day, ttl) = Analytics();
+            var r = (RedisResult[])_db.ScriptEvaluate(FillOrderFromVaultScript, new
+            {
+                vaultKey = (RedisKey)("vault." + sellerId),
+                itemsField,
+                datasField,
+                expectItems = expectItems ?? Array.Empty<byte>(),
+                expectDatas = expectDatas ?? Array.Empty<byte>(),
+                items,
+                datas = datas ?? Array.Empty<byte>(),
+                orderId = orderId.ToString(),
+                sellerId = sellerId.ToString(),
+                sellerName,
+                itemType = (int)itemType,
+                itemData = data?.GetData() ?? "",
+                price = expectedPrice,
+                now,
+                tax = taxPercent,
+                goldTax = goldTaxPercent,
+                day,
+                ttl,
+                boxId = NextId()
+            });
+            return Filled(r);
+        }
+
+        private static DealResult Filled(RedisResult[] r)
+        {
             var d = new DealResult { Result = (Result)(int)r[0] };
             if (d.Result == Result.Ok)
             {
