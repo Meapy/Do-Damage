@@ -41,6 +41,8 @@ The window's **Browse** tab lists everything for sale:
 - **Filter** by kind (weapons, abilities, armor, rings, other) and by tier (UT, T12 and up, T8 to
   T11, T7 and below), and by sale: **Auctions** or **Fixed price** only (click the lit one again
   for both).
+- **Equipable** shows only gear the character you're playing can wear (its weapon, ability, armor
+  and ring); click it again for everything.
 - **Sort** by newest, cheapest, dearest, or ending soon.
 - Hover over an item for its full tooltip, imprints included.
 

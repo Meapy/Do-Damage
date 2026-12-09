@@ -1265,6 +1265,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (0xE280-0xE284, `BardSkins.xml`, sheets `BardSkins8x8`/`16x16` with dye masks, looks in
   `auras.rs`). `BardTests` checks the lutes, the judging, the Crescendo and the stat. World
   server and client ship together; an older client can't play notes. Redis: nothing.
+  The song is heard (2026-12-09; the Rust client's `lute.rs`): harp, glockenspiel and percussion
+  recordings from VSCO 2: Community Edition (CC0), trimmed by `tools/lute_samples.py` into
+  `resources/web/sfx/lute/` (the account server serves them), pitched to the song in the client;
+  the beat under our own Bard, notes heard as pressed, fuller with each Perfect note in a row.
 - **The newer Godlands gods** (2026-12-03; `logic/db/BehaviorDb.Godlands.cs`, drawn and written by
   `tools/build_realm2.py` with the realm events' monsters: `tools/realm2/art.py`, flag `o` for the
   group Gods, `OWN_SOUNDS`): five gods from the old myths in RealmManager's Mountains table, at

@@ -25,9 +25,11 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Classes
 - **The Sharklord walks:** walking, he and his skins now move more than their feet, a hand swinging and a shoulder turning, the staff moving with them, and they lean into their blows as the King does. The Megalodon swings its arms as it walks, its trident bobbing and, facing right, its tail sweeping.
+- **The Bard's songs make music:** the lute is heard now, played on a real recorded harp. A song strikes up with a sweep of the strings, and under your own Bard the beat plays to keep time by, a hand drum and the harp's bass, joined by a tambourine, the chord and shakes as the Crescendo climbs, and a cymbal rolling up into the next beat when the Finale is ready. Each note is heard the moment you press it and climbs the chord as the Crescendo does: a Perfect one rings out, a Good one is damped and a Miss slips flat with a dull knock. Perfect notes in a row (kept from one song to the next) sound fuller and fuller, with a harmony, a glockenspiel, flourishes and echoes, then a bell tree, and the Finale ends on the harp swept from bottom to top with a bass drum, cymbal and glockenspiel, grander still after a flawless song. Other Bards near you are heard more quietly. It all follows your sound effects setting.
 
 ### Marketplace
 - **Sell to buy orders from your vault:** the Wanted tab now finds what buy orders want in your vault too, so you can sell it from there without fetching it first.
+- **An Equipable filter:** the Browse tab's **Equipable** chip shows only gear the character you're playing can wear.
 
 ### Items
 - **Every item's tooltip reads the same way:** its name, tier, kind and class (every kind named, the Katana, Shuriken and the newer classes' too); its numbers, blue where your stats, imprints or corruption change them, with ▲ or ▼ against what you wear; its keywords; its powers, each led by when it works (On Use, On Hit, When Hit, Passive...) and its chance or cooldown; On Equip; Details (hold Shift for all of them); and last its story and who drew it. Descriptions are only the item's story now, what it does having moved into its rows; times read in seconds or minutes and distances in tiles, and a bleed shows its damage. The wiki's gear cards show the same.

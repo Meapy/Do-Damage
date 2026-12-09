@@ -228,6 +228,10 @@ pub struct Particles {
     stars: Vec<judgement::StarMark>,
     /// The Bards' songs (`ballad.rs`, looks 77 to 80): when each one's beats fall.
     songs: Vec<ballad::SongClock>,
+    /// The songs' sounds to play (`ballad.rs`, made by `lute.rs`); the game plays them.
+    pub cues: Vec<crate::lute::Cue>,
+    /// Each Bard's streak of Perfect notes, and our own notes heard before the server judged them.
+    bards: ballad::Band,
     /// The Monks' Chi as we last saw it, by player id (`chi.rs`).
     pub chi: crate::chi::ChiMemory,
     /// The Crucible's caches' charges in flight to their champions (`cache.rs`, look 59).
@@ -383,6 +387,7 @@ impl Particles {
         self.maws.clear();
         self.folds.clear();
         self.songs.clear();
+        self.cues.clear();
         self.stars.clear();
         self.shells.clear();
         self.realms.clear();
@@ -787,7 +792,7 @@ impl Particles {
         self.maw_update(now);
         self.between_update(world, now);
         self.judgement_update(now);
-        self.ballad_update(now);
+        self.ballad_update(world, now);
         self.cache_update(world, now);
         // the steps of everyone in a skin (only the Realm Pass's leave marks, `auras.rs`), and of
         // pets whose effect leaves a trail (`petfx.rs`)

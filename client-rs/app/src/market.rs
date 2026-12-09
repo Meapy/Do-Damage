@@ -191,6 +191,8 @@ enum Hit {
     Focus(Focus),
     Category(Category),
     Tier(Tier),
+    /// Show only what our class can wear; again, everything.
+    Equipable,
     /// Show only this kind of sale; again, both.
     Sale(Sale),
     Sort(Sort),
@@ -315,6 +317,9 @@ pub struct Market {
     unsupported: bool,
     category: Category,
     tier: Tier,
+    /// Only what our class can wear, and the slot types its equipment slots take.
+    equipable: bool,
+    equip_slots: Vec<i32>,
     sale: Sale,
     sort: Sort,
     kinds: HashMap<i32, Category>,
@@ -748,6 +753,11 @@ impl Market {
         }
     }
 
+    /// Whether the equipable filter lets an item of this slot type through.
+    fn equip_shown(&self, slot: i32) -> bool {
+        !self.equipable || (slot != 0 && self.equip_slots.contains(&slot))
+    }
+
     /// The listings that pass the search and filters, in order.
     fn refilter(&mut self, data: &GameData) {
         let q = self.query.trim().to_lowercase();
@@ -762,6 +772,9 @@ impl Market {
                     return false;
                 }
                 let slot = d.xml.int("SlotType", 0);
+                if !self.equip_shown(slot) {
+                    return false;
+                }
                 let cat = self.kinds.get(&slot).copied().unwrap_or(Category::Other);
                 if self.category != Category::All && cat != self.category {
                     return false;
@@ -829,6 +842,11 @@ impl Market {
             }
             Hit::Tier(t) => {
                 self.tier = t;
+                self.dirty = true;
+                self.row = 0;
+            }
+            Hit::Equipable => {
+                self.equipable = !self.equipable;
                 self.dirty = true;
                 self.row = 0;
             }
@@ -1165,6 +1183,14 @@ impl Market {
                 self.dirty = true;
             }
         }
+        // the equipable filter follows the character we play
+        if let Some(m) = me {
+            let slots: Vec<i32> = crate::hud::class_slot_types(ui.data.objects.get(&m.object_type)).into_iter().take(4).collect();
+            if slots != self.equip_slots {
+                self.equip_slots = slots;
+                self.dirty = self.dirty || self.equipable;
+            }
+        }
         if self.dirty {
             let data = ui.data;
             self.refilter(data);
@@ -1312,6 +1338,7 @@ impl Market {
         }
         let tiers: Vec<(Hit, &str, bool)> = TIERS.iter().map(|&(t, l)| (Hit::Tier(t), tr(l), t == self.tier)).collect();
         let x = self.chips(ui, b[0], b[1] + 42.0 * s, &tiers, s, mouse);
+        let x = self.chips(ui, x + 10.0 * s, b[1] + 42.0 * s, &[(Hit::Equipable, tr("Equipable"), self.equipable)], s, mouse);
         // the sort chips start after the label, however long it is in this language
         let sort_w = ui.measure(tr("Sort"), font(12.0), true);
         ui.label(tr("Sort"), x + 10.0 * s, b[1] + 46.0 * s, font(12.0), true, color::TEXT_MUTED);
@@ -2401,6 +2428,19 @@ mod tests {
         hit(&mut m, Hit::Bids(2));
         m.event(with_deals(answer(vec![listing(1, 500, 1, 9, "A")], 4, false), vec![fixed()]));
         assert!(m.bids_for.is_none());
+    }
+
+    #[test]
+    fn equipable_shows_only_what_our_class_wears_and_a_second_click_shows_everything() {
+        let mut m = Market { open: true, equip_slots: vec![1, 11, 6, 9], ..Default::default() };
+        assert!(m.equip_shown(3) && m.equip_shown(0));
+        hit(&mut m, Hit::Equipable);
+        assert!(m.equipable && m.dirty);
+        // a sword and the class's ring show; a dagger and untyped items (potions) don't
+        assert!(m.equip_shown(1) && m.equip_shown(9));
+        assert!(!m.equip_shown(2) && !m.equip_shown(0));
+        hit(&mut m, Hit::Equipable);
+        assert!(!m.equipable && m.equip_shown(2));
     }
 
     #[test]
