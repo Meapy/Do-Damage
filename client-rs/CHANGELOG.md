@@ -12,6 +12,11 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## Unreleased
+
+### Marketplace
+- **Sell to buy orders from your vault:** the Wanted tab now finds what buy orders want in your vault too, so you can sell it from there without fetching it first.
+
 ## 2.7.2 (2026-12-09)
 
 ### Classes

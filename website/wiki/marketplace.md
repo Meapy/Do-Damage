@@ -86,9 +86,11 @@ a seller can't take back an auction someone has bid on.
 ## Buy orders
 
 The **Wanted** tab lists what players want to buy: an item, how many and what they pay for each.
-If you have one in your inventory, click **Sell one**, then **Confirm**: it goes to the buyer,
-and the fame or gold to you, less the tax. **Ones I can sell to** shows only the orders you can
-fill.
+If you have one in your inventory or your vault, click **Sell one**, then **Confirm**: it goes to
+the buyer, and the fame or gold to you, less the tax. One in your inventory is sold first; an
+order you'd sell to from your vault says "yours is in your vault", and it can't be sold from there
+while you're in your vault (sell it from your inventory, or once you've left). **Ones I can sell
+to** shows only the orders you can fill.
 
 To post your own, find the item by name on the right (any item that can be traded), pick it, set
 the price for each (**Use it** puts in its average), how many (up to

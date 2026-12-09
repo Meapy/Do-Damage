@@ -354,6 +354,36 @@ namespace Tests
         }
 
         [Fact]
+        public void ABuyOrderIsFilledFromAVaultChestOnlyIfTheChestIsAsItWasRead()
+        {
+            Player(1, 1000);
+            Player(2, 0);
+            var o = Order(1, Sword, 200, 2);
+            _store.PostOrder(o, 10);
+            static byte[] Chest(params ushort[] items)
+            {
+                var bytes = new byte[items.Length * 2];
+                Buffer.BlockCopy(items, 0, bytes, 0, bytes.Length);
+                return bytes;
+            }
+            var before = Chest(Bow, Sword, Empty, Empty, Empty, Empty, Empty, Empty);
+            var after = Chest(Bow, Empty, Empty, Empty, Empty, Empty, Empty, Empty);
+            _db.HashSet("vault.2", "vault.0", before);
+
+            // the chest changed since it was read: refused, nothing sold
+            Assert.Equal(MarketStore.Result.VaultChanged, _store.FillOrderFromVault(2, "Seller2", o.Id, Sword, null, 200,
+                "vault.0", "vaultData.0", Chest(Sword), null, after, null, 5, 10, Now).Result);
+            Assert.Equal(before, (byte[])_db.HashGet("vault.2", "vault.0"));
+            Assert.Equal(0, _store.Orders().Single().Filled);
+
+            var r = _store.FillOrderFromVault(2, "Seller2", o.Id, Sword, null, 200, "vault.0", "vaultData.0", before, null, after, null, 5, 10, Now);
+            Assert.Equal((MarketStore.Result.Ok, 190, 1, 1), (r.Result, r.Net, r.Other, r.Remaining));
+            Assert.Equal(after, (byte[])_db.HashGet("vault.2", "vault.0"));
+            Assert.Equal(190, Fame(2));
+            Assert.Equal(Sword, _store.Box(1).Single().Item.ItemType);
+        }
+
+        [Fact]
         public void ABuyOrderFilledToTheEndGoesAndOneThatRunsOutPaysBack()
         {
             Player(1, 1000);

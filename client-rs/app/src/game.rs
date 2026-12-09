@@ -2153,7 +2153,9 @@ impl Game {
             Act::Order { item, price, qty, hours, gold } => {
                 bsk_proto::MarketDeal { action: 5, id: item as i32, amount: price, slot: 0, qty, hours, currency: if gold { 0 } else { 1 } }.into()
             }
-            Act::Fill(id, slot, price) => bsk_proto::MarketDeal { slot, ..deal(6, id, price) }.into(),
+            Act::Fill(id, crate::market::Pick::Inv(slot), price) => bsk_proto::MarketDeal { slot, ..deal(6, id, price) }.into(),
+            // 10 (2.7.3 servers): from vault chest `qty`'s slot
+            Act::Fill(id, crate::market::Pick::Vault(chest, slot), price) => bsk_proto::MarketDeal { slot, qty: chest as i16, ..deal(10, id, price) }.into(),
             Act::CancelOrder(id) => deal(7, id, 0).into(),
             Act::Prices(item) => deal(8, item as i32, 0).into(),
             Act::Bids(id) => deal(9, id, 0).into(),
