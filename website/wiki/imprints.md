@@ -109,6 +109,11 @@ worse. What changes, and how far, is for you to find out.
 Corrupted gear has a part of **purple** in its slot's ring, beside its imprints' colours (all round the
 edge when it has none), and its tooltip shows how it has changed.
 
+**At Christmas**, from 1 December to the end of the month, the anvil also corrupts **untiered gear**
+(UTs: weapons, abilities, armour and rings with no tier), whether or not you wear it. A UT corrupted
+then keeps its corruption afterwards, wherever it goes; only the anvil stops taking UTs on 1 January.
+Untiered gear never takes imprints.
+
 ## Every imprint
 
 {{gen:imprints}}

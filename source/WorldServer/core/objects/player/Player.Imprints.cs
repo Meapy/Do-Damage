@@ -61,12 +61,13 @@ namespace WorldServer.core.objects
         // The equipped items' imprinted stats, for BoostStatManager: (stat, amount) each.
         public IEnumerable<(StatDataType Stat, int Amount)> ImprintStats()
         {
-            // corrupted Enthroned gear: every stat it raises, by its corruption's stats value
+            // corrupted gear (Enthroned, or untiered corrupted in December): every stat it raises,
+            // by its corruption's stats value
             for (var slot = 0; slot < 4; slot++)
             {
                 var item = Inventory[slot];
                 var c = CorruptionAt(slot);
-                if (item == null || !item.Ascended || !Corruption.Any(c))
+                if (item == null || item.Realmforged || !Corruption.Any(c))
                     continue;
                 var by = Corruption.Of(c)[Corruption.Stats];
                 if (by == 0)

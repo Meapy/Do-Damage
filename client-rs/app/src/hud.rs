@@ -2580,7 +2580,8 @@ pub(crate) fn draw_item_marks(ui: &mut Ui, imprints: [u32; 4], corrupted: bool, 
 /// green and worse in red, and a staff's reversed shots. Nothing when it's not corrupted.
 pub fn corruption_lines(data: &GameData, item: i32, corruption: [i32; 4], reversed: bool) -> Vec<Line> {
     let mut lines = Vec::new();
-    if corruption == [0; 4] && !reversed || !data.objects.get(&(item as u16)).is_some_and(|d| d.xml.has("Ascended")) {
+    // any gear the anvil took (Enthroned, or untiered in December), never a Realmforged item
+    if corruption == [0; 4] && !reversed || !data.objects.get(&(item as u16)).is_some_and(|d| !d.xml.has("Realmforged")) {
         return lines;
     }
     lines.push(Line::gap());

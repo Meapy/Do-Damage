@@ -1,4 +1,6 @@
 using System;
+using System.IO;
+using System.Linq;
 using Shared.resources;
 using Xunit;
 
@@ -41,6 +43,45 @@ namespace Tests
             for (var n = 0; n < 2000; n++)
                 foreach (var stable in new[] { false, true })
                     Assert.All(Corruption.Roll(new[] { 6, -6, 5, -5 }, random, stable), v => Assert.InRange(v, Corruption.Min, Corruption.Max));
+        }
+
+        private static readonly Lazy<Resources> Res = new Lazy<Resources>(() =>
+            new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false));
+
+        private static Item ItemNamed(string id) => Res.Value.GameData.Items[Res.Value.GameData.IdToObjectType[id]];
+
+        // Untiered gear takes corruption at Christmas (December, as the Nexus is snowed in, or
+        // serverSettings.mapEvent "Christmas"), never tiered, Enthroned-only or Realmforged rules aside
+        [Fact]
+        public void UntieredGearOnlyAtChristmas()
+        {
+            Assert.False(Corruption.UntieredSeason("", new DateTime(2026, 11, 30, 23, 59, 59, DateTimeKind.Utc)));
+            Assert.True(Corruption.UntieredSeason("", new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc)));
+            Assert.True(Corruption.UntieredSeason("", new DateTime(2026, 12, 31, 23, 59, 59, DateTimeKind.Utc)));
+            Assert.False(Corruption.UntieredSeason("", new DateTime(2027, 1, 1, 0, 0, 0, DateTimeKind.Utc)));
+            Assert.False(Corruption.UntieredSeason(MapEvents.None, new DateTime(2026, 12, 6, 0, 0, 0, DateTimeKind.Utc)));
+            Assert.True(Corruption.UntieredSeason(MapEvents.Christmas, new DateTime(2026, 6, 6, 0, 0, 0, DateTimeKind.Utc)));
+
+            var doku = ItemNamed("Doku No Ken");
+            Assert.True(Corruption.UntieredGear(doku));
+            var items = Res.Value.GameData.Items.Values;
+            Assert.False(Corruption.UntieredGear(items.First(i => i.Tier >= 0 && i.SlotType == doku.SlotType)));
+            Assert.False(Corruption.UntieredGear(items.First(i => i.Ascended)));
+            Assert.False(Corruption.UntieredGear(items.First(i => i.Realmforged)));
+        }
+
+        // a corrupted untiered weapon's shots change as an Enthroned one's do; its imprints (it has none) don't count
+        [Fact]
+        public void ACorruptedUntieredWeaponShootsCorrupted()
+        {
+            var doku = ItemNamed("Doku No Ken");
+            var plain = ImprintShot.Of(new[] { 1, 0, 0, 0 }, doku, null);
+            Assert.Equal(100, plain.Damage(100));
+            Assert.Equal(100, plain.RangePercent);
+            var shot = ImprintShot.Of(new[] { 1, 0, 0, 0 }, doku, new[] { 5, -3, 2, 0 });
+            Assert.Equal(105, shot.Damage(100));
+            Assert.Equal(97, shot.RangePercent);
+            Assert.Equal(1.04f, shot.RateMult, 3);
         }
     }
 }

@@ -44,5 +44,16 @@ namespace Shared.resources
         }
 
         public static bool Any(int[] stored) => stored != null && Array.Exists(stored, v => v != 0);
+
+        // Untiered gear (no <Tier>, not Enthroned, Realmforged, an admin's or a consumable) takes
+        // corruption too while it's Christmas (MapEvents: December, as the Nexus is snowed in; or
+        // serverSettings.mapEvent "Christmas"). What it gets stays after December; only the anvil
+        // stops taking it. The Rust client's forge/corrupt.rs mirrors it.
+        public static bool UntieredGear(Item item) =>
+            item != null && item.Tier < 0 && !item.Ascended && !item.Realmforged && !item.Untradeable
+            && !item.Consumable && !item.TypeOfConsumable;
+
+        public static bool UntieredSeason(string configuredEvent, DateTime utcNow) =>
+            MapEvents.Current(configuredEvent, utcNow) == MapEvents.Christmas;
     }
 }
