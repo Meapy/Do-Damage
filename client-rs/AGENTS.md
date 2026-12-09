@@ -277,8 +277,9 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
 - **`--effect` repeats** every half second, so two or three overlap in a shot: judge how heavy an
   effect looks from a real cast (`--mouse` on the target, `--hold space:150`).
 - **The Bard's lute** (`lute.rs`) is made in the client, so hear it without a server or a client:
-  `LUTE_DEMO=<file.wav> cargo test -p bsk-client lute::tests::demo -- --ignored` writes three
-  songs (two flawless, the streak carrying over, then a sloppy one). `--effect 277` plays over
+  `LUTE_DEMO=<file.wav> cargo test -p bsk-client lute::tests::demo -- --ignored` (in
+  `client-rs`, with an absolute path: tests run in `client-rs/app`) writes three songs (two
+  flawless, the streak carrying over, then a sloppy one). `--effect 277` plays over
   itself every half second, so it can't be judged by ear.
 - **The Marketplace's tabs:** the copied data has no listings, offers or orders: put some into the
   stack's Redis first (`market`, `market.offer`, `market.order`, `market.prices`, `market.sales.<type>`
