@@ -43,7 +43,8 @@ fighting it. Options, Gameplay switches it off.
 > since every roll grows with your share of the damage. Difficulty is a rough guide from the
 > boss's health, alone: groups make bosses tougher, and some easy bosses have hard dungeons
 > before them. In the Elder dungeons and the Black Between each extra player adds half as much
-> health to a boss as elsewhere.
+> health to a boss as elsewhere. In the Duat one player faces 60% of the health listed, and each
+> one after adds 45%. Its whites are a flat 1 in 50 for everyone there.
 
 ## Candyland Hunting Grounds
 

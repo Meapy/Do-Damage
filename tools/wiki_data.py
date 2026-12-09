@@ -405,11 +405,39 @@ class Data:
                 out.append(("item", m.group(1), float(m.group(2))))
         if any(b["boss"] == monster for b in res["bosses"]):
             out.append(("item", res["relic"], res["relicChance"]))
+        out.extend(("item", i, c) for i, c in self.duat_spoils().get(monster, []))
         if _seen is None:  # once, for the monster asked about: pets at Loot.PetDropRate
             rate = self.pet_drop_rate()
             pets = self.pet_items()
             out = [(k, i, c * rate if k == "item" and i in pets and c is not None else c) for k, i, c in out]
         return out
+
+    def duat_spoils(self):
+        """{monster: [(item id, chance)]}: what the Duat hands out from its own code rather than a
+        loot table (Duat.cs DuatLoot): each keeper's white and Kheperu's two at WhiteChance, and
+        Kheperu's Unstable Essence and Essence Stabilizer (an account's first time) for sure."""
+        if not hasattr(self, "_duat_spoils"):
+            self._duat_spoils = {}
+            loot = os.path.join(SRC, "WorldServer", "logic", "behaviors", "Duat.cs")
+            db = os.path.join(SRC, "WorldServer", "logic", "db", "BehaviorDb.Duat.cs")
+            powers = os.path.join(SRC, "WorldServer", "core", "objects", "player", "Player.DuatPowers.cs")
+            if not all(os.path.exists(p) for p in (loot, db, powers)):
+                return self._duat_spoils
+            text = _read(loot)
+            m = re.search(r"WhiteChance\s*=\s*([0-9.]+)\s*(?:/\s*([0-9.]+))?", text)
+            white = float(m.group(1)) / (float(m.group(2)) if m.group(2) else 1) if m else None
+            keepers = re.search(r"KeeperWhite\s*=[^{]*\{(.*?)\};", text, re.S)
+            for keeper, item in re.findall(r'\["([^"]+)"\]\s*=\s*"([^"]+)"', keepers.group(1) if keepers else ""):
+                self._duat_spoils.setdefault(keeper, []).append((item, white))
+            kh = re.search(r'string\s+Kh\s*=\s*"([^"]+)"', _read(db))
+            if kh:
+                whites = re.search(r"KheperuWhites\s*=\s*\{([^}]*)\}", text)
+                lst = self._duat_spoils.setdefault(kh.group(1), [])
+                lst.extend((i, white) for i in re.findall(r'"([^"]+)"', whites.group(1) if whites else ""))
+                essence = re.search(r'Essence\s*=\s*"([^"]+)"', text)
+                stabilizer = re.search(r'DuatStabilizer\s*=\s*"([^"]+)"', _read(powers))
+                lst.extend((x.group(1), 1.0) for x in (essence, stabilizer) if x)
+        return self._duat_spoils
 
     def pet_items(self):
         """The items that give a pet (a PermaPet activate): their generators."""

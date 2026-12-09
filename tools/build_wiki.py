@@ -400,6 +400,7 @@ BOSS_OVERRIDE = {"Tomb of the Ancients": "Tomb Defender", "Elder Tomb of the Anc
                  "Lair of Shaitan": "md1 Head of Shaitan",
                  "Woodland Labyrinth": "Murderous Megamoth", "Magic Woods": "MW Fountain Spirit",
                  "Cave of A Thousand Treasures": "Golden Oryx Effigy", "The Black Between": "The Mysterious One",
+                 "The Duat": "Kheperu, the Many-Formed",
                  "Candyland Hunting Grounds": "Cupcake"}
 BOSS_PROPS = re.compile(r"Spawner|spawner|Wall|Sarcophagus|Present|Chest|Anchor|Gate|Tooky|Totem$")
 EQUIP_SLOTS = set(wd.SLOT_NAMES)
@@ -462,7 +463,19 @@ DUNGEON_FIGHT_NOTES = {
                          "rest of the group: each player has to dodge them. Once the fight starts the bridge falls "
                          "away into the void, all but the landing where players arrive (anyone on it is moved onto "
                          "the platform first): whoever comes late, through /help or the Rift, waits there safely "
-                         "but can't cross until the Mysterious One falls.",
+                         "but can't cross until the Mysterious One falls. When he fades, his Rift on the north rim "
+                         "opens onto the Duat.",
+    "The Duat": "The Black Between: Part II. Kheperu, the Many-Formed, fights from his dais in rounds of boss "
+                "phases (the Two Lights, the Narrow Way, one of his older shapes at random, the Many Forms), and "
+                "between them calls one of his five keepers, in a random order. Each keeper is a trial on its "
+                "own platform against the clock: the Weigher of Stars, the Starwright, the Hour Keeper, the "
+                "Mirror of the Ka and the Warden of the Seal. Each failed trial leaves everyone Unmade, 20% off "
+                "every stat for the rest of the run, and a third failure ends the run. Pets do a tenth of their "
+                "work here. After the last keeper comes his Rebirth. One player faces 60% of the health shown, "
+                "and each player after adds 45%. Each keeper beaten gives everyone there a chance at an "
+                "Infernal Potion and at its own white; Kheperu leaves Infernal and Greater Potions, five "
+                "Unstable Essence beside a Cosmic Anvil, the first time an Essence Stabilizer, and a chance at "
+                "his bow and dagger.",
 }
 
 
@@ -1070,7 +1083,9 @@ class Gen:
     def notable_loot(self, wid):
         items = []
         boss = self.boss(wid)[0]
-        for b in ([boss] if boss else []) + self.bosses_of(wid):
+        # the Duat's keepers come by its script, and their whites by its own code (DuatLoot)
+        scripted = list(self.d.duat_spoils()) if wid == "The Duat" else []
+        for b in ([boss] if boss else []) + self.bosses_of(wid) + scripted:
             for kind, oid, chance in self.d.drops(b):
                 if kind != "item":
                     continue

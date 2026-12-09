@@ -106,6 +106,11 @@ damage), and sometimes a third. Walk up to the anvil, open it, pick a piece of g
 you wear or carry and press **Corrupt**: the essence is used up and the piece changes, for better or
 worse. What changes, and how far, is for you to find out.
 
+[The Duat](dungeons.html), through the Rift the Mysterious One leaves behind him, ends with a Cosmic
+Anvil too, and Kheperu leaves **five Unstable Essence** for everyone there. The first time an account
+beats him he also leaves it an **Essence Stabilizer**: use it and that account's anvil is stable for
+good, so each value a corruption moves goes up two times in three rather than one in two.
+
 Corrupted gear has a part of **purple** in its slot's ring, beside its imprints' colours (all round the
 edge when it has none), and its tooltip shows how it has changed.
 

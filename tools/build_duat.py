@@ -488,8 +488,9 @@ def objects(types, s8, s16, s32, c16, c32):
     sub(e, "ShadowSize", 0)
     out.append(e)
 
-    # the way in, for admins to put down anywhere (`/spawn the duat portal`): the same gateway,
-    # open, no seal across it
+    # the way in: the Mysterious One leaves it on the Black Between's north rim when he fades
+    # (BehaviorDb.BlackBetween.cs), and admins can put it down anywhere (`/spawn the duat
+    # portal`): the same gateway, open, no seal across it
     e = ET.Element("Object", {"type": types.get("The Duat Portal", OBJECT_TYPES), "id": "The Duat Portal"})
     sub(e, "DisplayId", "The Duat")
     sub(e, "Class", "Portal")

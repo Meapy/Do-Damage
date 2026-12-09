@@ -693,7 +693,9 @@ def objects(types, s8, s16, s32, c8, c32):
     for name, spec in ITEM_SPECS.items():
         out.append(gear_item(types, s16, name, spec))
 
-    # the Rift once he's gone: a locked portal ("Part II: Coming Soon", BehaviorDb.BlackBetween.cs)
+    # the Rift once he's gone, a locked portal ("Part II: Coming Soon") until the Duat opened in
+    # 2.7.3: he leaves the Duat's portal there now (BehaviorDb.BlackBetween.cs). Kept so its type
+    # stays taken.
     e = ET.Element("Object", {"type": types.get("Rift of the Between: Part II", OBJECT_TYPES), "id": "Rift of the Between: Part II"})
     sub(e, "Class", "Portal")
     sub(e, "LockedPortal")

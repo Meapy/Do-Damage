@@ -28,7 +28,8 @@ namespace WorldServer.core.worlds
         // (Player.Reconnect, World.CanEnter). Remove an entry to let players in.
         private static readonly (string Dungeon, string Why)[] AdminsOnly =
         {
-            ("The Duat", "The Duat is still being tested: only admins can go in for now."),
+            // for example (the Duat was, until 2.7.3):
+            // ("The Duat", "The Duat is still being tested: only admins can go in for now."),
         };
 
         // why only admins may go into `dungeon` (a world's IdName), or null

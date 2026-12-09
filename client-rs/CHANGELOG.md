@@ -12,6 +12,12 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## 2.7.3 (2026-12-09)
+
+### The Duat
+- **The Black Between: Part II is open:** when the Mysterious One fades, his Rift on the north rim opens onto the Duat, a temple of lapis and gold hung over a river of stars, where Kheperu, the Many-Formed, waits. An opening crawl tells his story, then he fights from his dais in rounds of boss phases and between them sends you to his five keepers, each a trial on its own platform against the clock: the Weigher of Stars, the Starwright, the Hour Keeper, the Mirror of the Ka and the Warden of the Seal. Each failed trial leaves everyone Unmade, 20% off every stat for the rest of the run, and a third failure ends it. Pets do a tenth of their work there. Get through his Rebirth to win. One player faces 60% of his and his keepers' health, and each player after adds 45%.
+- **Its loot:** each keeper beaten gives everyone there a chance at an Infernal Potion and a 1 in 50 chance at its own white: the Seal of the Weighing (Paladin), the Cannon of the Star-Forge (Pirate), the Star of the Turning Hours (Ninja), the Scroll of the Ka (Summoner) and the Shield of the Broken Wall (Knight). Kheperu leaves Infernal and Greater Potions, five Unstable Essence beside a Cosmic Anvil and a 1 in 50 chance each at his Bow of the Rolling Sun and Dagger of the Two Eternities, and the first time an account beats him an Essence Stabilizer, which makes that account's Cosmic Anvil turn corruptions for the better more often, for good.
+
 ## 2.7.2 (2026-12-09)
 
 ### Classes
