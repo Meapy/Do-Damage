@@ -57,8 +57,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Mystery ST Shards join up:** drop one shard onto another to join them (a x3 onto a x3 makes a x6), up to x15, which you double-click for a Mystery ST Chest; what's past 15 stays behind. Before, shards never joined, so none could ever become a chest. The other counted tokens (Hearts, the fragments, the coupons) join the same way.
 
 ### Game
-- **The 25% XP and loot event is over:** the server-wide boost to experience and loot is gone; weekends' loot boost stays.
-- **Backpacks cost 1,000 fame** in the Nexus Bazaar (were 500).
+- **Backpacks cost 1,000 fame** in the Nexus Bazaar.
 - **Death fame on the Records tab:** your character card's Records tab shows what the character's death would give now; click it for the breakdown, each bonus earned and what it adds, and the ones not earned yet with what they need.
 - **Fame for Oryx chains:** being there when Oryx the Ascended God falls gives a death bonus, Chain Breaker (+10%), and five chains give Bane of the Mad God (+10% more).
 - **New death bonuses for dungeons, events and maxed stats:** Spelunker, Pathfinder and Conqueror (+10%, +10% and +15%) for clearing every one of the realm's lesser, greater and hardest dungeons past Tunnel Rat's ten, Elder Tunnel Rat and Elder Conqueror (+10% and +15%) for the ten classic dungeons' Elder versions and every other Elder dungeon, Elder Delver (+10%) for 10 Elder dungeons, Event Hunter (+10%) for helping defeat 50 realm event bosses and Maxed (+10%) for all 8 stats maxed. Ancestor, Pacifist, Thirsty and Mundane are gone. The Records' Death fame shows how far along each is, and hovering one that asks for dungeons names those still to clear. Dungeons and events count from this update on.
