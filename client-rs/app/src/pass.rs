@@ -1122,7 +1122,7 @@ impl Pass {
         ];
         if d.community_luck > 0 || d.community_rolls > 0 {
             perks.push((2, tr("Luckier community goal loot"), tr("A Gilded pass makes each stage's loot luckier, with an extra roll.").to_owned()));
-            perks.push((5, tr("Rally a community goal"), tr("Once a goal, make everyone's help with it count double until it ends, and share its top prize whatever your place.").to_owned()));
+            perks.push((5, tr("Rally a community goal"), tr("Once a week, make everyone's help with a goal count double until it ends, and share its top prize whatever your place.").to_owned()));
         }
         perks.push((6, tr("The way to the boss"), tr("In a dungeon, a trail of arrows leads you the shortest way to its boss.").to_owned()));
         // the title can be hidden (a server from 2.6.3 says whether it is)

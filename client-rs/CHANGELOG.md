@@ -35,6 +35,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Every item's tooltip reads the same way:** its name, tier, kind and class (every kind named, the Katana, Shuriken and the newer classes' too); its numbers, blue where your stats, imprints or corruption change them, with ▲ or ▼ against what you wear; its keywords; its powers, each led by when it works (On Use, On Hit, When Hit, Passive...) and its chance or cooldown; On Equip; Details (hold Shift for all of them); and last its story and who drew it. Descriptions are only the item's story now, what it does having moved into its rows; times read in seconds or minutes and distances in tiles, and a bleed shows its damage. The wiki's gear cards show the same.
 - **Poisons hit harder:** every poison's splash does 20% more and its poison 30% more, rounded to the nearest 10: the Assassin's poisons, tiered and untiered, the Tome of Poison, the Orb of the Time Capsule and the poisons the Alien Cores and the Virulent Venom throw when you're hit. The Vial of Cascading Dusk stays as it was.
 
+### Realm Pass
+- **One rally a week:** a Gilded pass rallies one community goal a week, as it was meant to, rather than every goal running: once you've rallied one, the others' Rally buttons grey out and say when your next comes (with the new week's goals).
+
 ### Fixes
 - **A ghost's death stays as it was paid:** waiting as a ghost at your grave no longer goes on earning fame, kills and quest progress from the fights around it, which then showed on the death's Legends page beside a total that didn't count them.
 

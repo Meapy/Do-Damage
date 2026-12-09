@@ -80,7 +80,7 @@ ends and gives, besides its track:
 - **The community goals' loot, boosted**: while your pass is Gilded, the loot of every
   [community goal](community-goals.html) tier you claim is rolled {{v:pass_luck}} Overdrive level
   luckier, and rolled {{v:pass_rolls}} more time.
-- **Rally a community goal**: once on each goal, press **Rally** in the Community Goals window.
+- **Rally a community goal**: once a week, on the goal you choose, press **Rally** in the Community Goals window.
   From then until the goal ends everyone's help with it counts
   **x{{v:pass_rally_mult}}**, in the total and in each helper's share, and the whole realm is told.
   The goal's card burns gold while it lasts. Rallying a goal that is already burning changes

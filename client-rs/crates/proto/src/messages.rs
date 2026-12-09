@@ -281,10 +281,12 @@ messages! {
         // loot's rarities, and the goals running or ended lately.
         // After the goals (a server before the Gilded rally leaves them out): whether we hold a
         // Gilded pass and can rally a goal, how long a rally lasts (minutes) and what it
-        // multiplies by, and each goal's rally.
+        // multiplies by, and each goal's rally. Then (a 2.7.2 server leaves it out) whether we
+        // have spent the week's one rally: the next comes at `week_ends_at`.
         129 => CommunityData {
             now: i32, week_ends_at: i32, tier_names: List8<String>, bonus_name: String, rarities: List8<String>, goals: List8<CommunityGoal>,
             can_rally: Option<bool>, rally_minutes: Option<u8>, rally_multiplier: Option<u8>, rallies: Option<List8<CommunityRally>>,
+            rally_spent: Option<bool>,
         },
         // A claim's answer (kind 0 paid, 1 refused) or a popup: a tier or Overdrive level the
         // server reached (2), a goal completed (3), the week's new goals (4), someone's rare loot

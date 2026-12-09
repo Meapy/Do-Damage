@@ -950,7 +950,9 @@ impl Community {
         ui.label(&when, tag_x, tag_y + 2.0 * s, font(12.0), true, color::TEXT_DIM);
         // the rally (Gilded): its button, or how long it burns; the text gives it room
         let mult = d.rally_multiplier.unwrap_or(2).max(2);
-        let can = d.can_rally.unwrap_or(false);
+        // one rally a week: once it's spent, no goal can have another till the new week
+        let spent = d.can_rally.unwrap_or(false) && d.rally_spent.unwrap_or(false);
+        let can = d.can_rally.unwrap_or(false) && !spent;
         let strip = if g.running && (rally_left.is_some() || d.can_rally.is_some()) { 176.0 * s } else { 0.0 };
         let text = crate::npc::fit(ui, &g.text, font(13.0), p[0] + p[2] - 20.0 * s - tx - strip - if strip > 0.0 { 10.0 * s } else { 0.0 });
         ui.label(&text, tx, p[1] + 70.0 * s, font(13.0), false, color::TEXT_DIM);
@@ -991,7 +993,13 @@ impl Community {
                 ui.button(pill, &tf!("Rally x{n}", n = mult), Kind::Primary, inside(pill, mouse), s * 0.9);
                 self.hits.push((Hit::Rally(g.key.clone()), pill));
                 if inside(pill, mouse) {
-                    self.hint = Some(tf!("Rally this goal: until it ends, everyone's help counts x{n}, and you share its top prize. Once a goal.", n = mult));
+                    self.hint = Some(tf!("Rally this goal: until it ends, everyone's help counts x{n}, and you share its top prize. One goal a week.", n = mult));
+                }
+            } else if spent {
+                // this week's rally went to another goal
+                note(ui, pill, &tf!("Rally x{n}", n = mult), color::TEXT_MUTED, s);
+                if inside(pill, mouse) {
+                    self.hint = Some(tf!("You have rallied a goal this week. Your next rally comes in {time}.", time = countdown(d.week_ends_at as i64 - self.server_now())));
                 }
             } else {
                 // not Gilded: shown, so it's known

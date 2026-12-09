@@ -688,6 +688,12 @@ fn rally_and_guide_match_server() {
     assert_eq!((d.can_rally, d.rally_minutes, d.rally_multiplier), (Some(true), Some(30), Some(2)));
     let r = &d.rallies.as_ref().unwrap()[0];
     assert_eq!((r.key.as_str(), r.ends_at, r.by.as_str(), r.mine, r.count), ("oryx@20261019", 1_800_001_800, "Tester", true, 3));
+    // a 2.7.2 server stops there; a newer one says whether the week's rally is spent
+    assert_eq!(d.rally_spent, None);
+    let mut spent = body.clone();
+    spent.push(1);
+    let ServerMessage::CommunityData(d) = ServerMessage::decode(129, &spent).unwrap() else { panic!() };
+    assert_eq!(d.rally_spent, Some(true));
     // a server before the rally stops after the goals
     let old = B::default().i32(1_800_000_000).i32(1_800_300_000).u8(0).utf("Overdrive").u8(0).u8(0).0;
     let ServerMessage::CommunityData(d) = ServerMessage::decode(129, &old).unwrap() else { panic!() };

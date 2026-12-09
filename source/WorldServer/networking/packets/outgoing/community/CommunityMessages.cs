@@ -82,6 +82,8 @@ namespace WorldServer.networking.packets.outgoing.community
         public byte RallyMinutes = 30;
         public byte RallyMultiplier = 2;
         public List<CommunityRallyInfo> Rallies = new List<CommunityRallyInfo>();
+        // we have spent the week's one rally (the next comes at WeekEndsAt)
+        public bool RallySpent;
 
         public override MessageId MessageId => MessageId.COMMUNITY_DATA;
 
@@ -147,6 +149,7 @@ namespace WorldServer.networking.packets.outgoing.community
                 wtr.Write(r.Mine);
                 wtr.Write(r.Count);
             }
+            wtr.Write(RallySpent);
         }
 
         private static void WriteTiers(NetworkWriter wtr, List<CommunityTierInfo> tiers)

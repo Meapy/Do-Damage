@@ -257,8 +257,8 @@ dotnet test source\Tests                                                        
   after every claim and purchase (before paying), every 30 s while it changes, and on leaving.
   Admins test with `/passadmin xp <n>`, `tier <n>`, `gilded`, `reset [all]`, `time <hours>`,
   `look <aura> [skin id]` and `petfx <id>`; the Rust client opens it with `--pass <tab>`.
-- **Gilded perks beyond the track:** rallying a community goal (`CommunityGoals.Rally`, Redis set
-  `community:<run>:rallied` and the run hash's `boostUntil`/`boostBy`) and the dungeon guide
+- **Gilded perks beyond the track:** rallying a community goal (`CommunityGoals.Rally`, one a week: Redis sets
+  `community:rallied:<week>` and `community:<run>:rallied`, and the run hash's `boostUntil`/`boostBy`) and the dungeon guide
   (`Player.Guide.cs`, `core/guide/GuidePath.cs`, `GuidePathTests`). Try them with `/passadmin
   gilded`, `/dungeon <name>` and the Rust client's `--npc CommunityGoals`.
 - **Commands** are in `core/commands/` (`admin/`, `player/`, `supporter/`, `doomed/`): nested

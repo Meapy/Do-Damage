@@ -1973,8 +1973,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `community.luck` Overdrive levels luckier and `community.rolls` more times
   (`CommunityGoals.cs`), and has two more perks (2026-11-21): **rallying** a community goal,
   and a **dungeon guide**. A rally (`COMMUNITY_BOOST` 175, `CommunityGoals.Rally`; `pass.json`'s
-  `community.rallyMultiplier`) is once per account and goal run: the account
-  goes into the Redis set `community:<run>:rallied` first, then a Lua script in the run's hash
+  `community.rallyMultiplier`) is once per account a community week (since 2.7.3; it was once per
+  goal run): the account goes into the week's Redis set `community:rallied:<week start yyyyMMdd>`
+  (15 days) and the run's `community:<run>:rallied` first (the client greys its Rally buttons
+  once the week's is spent: `CommunityData`'s last byte, `RallySpent`), then a Lua script in the run's hash
   (`community:<run>`) sets `boostUntil` to the run's end (the first rally's name in `boostBy`) and
   counts `boosts`; `CommunityGoals.Count` multiplies every contribution to a
   rallied run, in its total and in the helper's share, until then, and each refresh reads
