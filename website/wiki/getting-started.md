@@ -41,6 +41,11 @@ and fame.
 To register, choose a name, an email and a password of at least 6 characters. After 10 wrong
 passwords for one account, signing in to it is blocked for 15 minutes.
 
+**Remember me** (on the sign-in screen) keeps you signed in on that computer or browser without
+keeping your password there: it keeps a sign-in key for that device instead, which lasts as long
+as you play at least once every 90 days. Signing out ends it, and changing your password
+(character list, **Account**) ends every device's, so you sign in again everywhere.
+
 Once registered, **Link Discord** on the main menu links the account to your Discord account: a
 free Potion of Maxy the first time, and a new password from the Discord bot if you ever lose
 yours ([how](faq.html#why-link-my-discord)). It's optional.

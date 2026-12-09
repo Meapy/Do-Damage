@@ -1,4 +1,5 @@
-﻿using NLog;
+﻿using System;
+using NLog;
 using Shared;
 using Shared.database;
 using Shared.database.account;
@@ -20,15 +21,47 @@ namespace WorldServer.core.net.handlers
         public string MapJSON { get; set; }
         public string Password { get; set; }
 
+        // As the client sent them, until Open
+        private readonly string _sealedGuid;
+        private readonly string _sealedPassword;
+
         public HelloData(NetworkReader rdr)
         {
             BuildVersion = rdr.ReadUTF16();
             GameId = rdr.ReadInt32();
-            GUID = RSA.Instance.Decrypt(rdr.ReadUTF16());
-            Password = RSA.Instance.Decrypt(rdr.ReadUTF16());
+            _sealedGuid = rdr.ReadUTF16();
+            _sealedPassword = rdr.ReadUTF16();
             KeyTime = rdr.ReadInt32();
             Key = rdr.ReadBytes(rdr.ReadInt16());
             MapJSON = rdr.ReadUTF32();
+        }
+
+        /// <summary>
+        /// Opens the account name and password: sealed with the servers' key (HelloKey, from
+        /// /char/list), or by older clients with the legacy one (RSA.cs). False if either won't
+        /// open, which is answered as a wrong password, so a forged Hello learns nothing more.
+        /// </summary>
+        public bool Open(HelloKey key)
+        {
+            GUID = OpenField(key, _sealedGuid);
+            Password = OpenField(key, _sealedPassword);
+            return GUID != null && Password != null;
+        }
+
+        private static string OpenField(HelloKey key, string field)
+        {
+            if (string.IsNullOrEmpty(field))
+                return "";
+            if (HelloKey.IsSealed(field))
+                return key.Open(field);
+            try
+            {
+                return RSA.Instance.Decrypt(field);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
         }
     }
 
@@ -118,6 +151,12 @@ namespace WorldServer.core.net.handlers
 #endif
 
             var db = cManager.Database;
+            if (!helloData.Open(db.HelloKey))
+            {
+                client.SendFailure("Email or Password is incorrect.", FailureMessage.MessageWithDisconnect);
+                return null;
+            }
+
             var s1 = db.Verify(helloData.GUID, helloData.Password, out DbAccount acc);
 
             if (s1 == DbLoginStatus.AccountNotExists)

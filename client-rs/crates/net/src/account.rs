@@ -85,6 +85,9 @@ pub struct CharList {
     /// don't), and the Discord name this account is linked to, if any.
     pub discord_offered: bool,
     pub discord: Option<String>,
+    /// `<HelloKey>`: the servers' own key to seal Hello's login with (`login::seal`); empty from
+    /// older servers, which take the legacy key.
+    pub hello_key: String,
 }
 
 /// One `<News><Item>`. A dead character's links to its fame summary: `fame:<char id>`.
@@ -143,7 +146,12 @@ pub fn parse_char_list(xml: &str) -> Result<CharList, String> {
         return Err(format!("expected <Chars>, got <{}>", root.tag_name().name()));
     }
     let attr = |n: &str| root.attribute(n).and_then(parse_int).unwrap_or(0) as i32;
-    let mut list = CharList { next_char_id: attr("nextCharId"), max_num_chars: attr("maxNumChars"), ..Default::default() };
+    let mut list = CharList {
+        next_char_id: attr("nextCharId"),
+        max_num_chars: attr("maxNumChars"),
+        hello_key: child_text(root, "HelloKey").unwrap_or("").to_owned(),
+        ..Default::default()
+    };
     for c in root.children().filter(|c| c.has_tag_name("Char")) {
         let int = |n: &str| child_text(c, n).and_then(parse_int).unwrap_or(0);
         list.chars.push(CharSummary {
@@ -1055,9 +1063,12 @@ mod tests {
             <Char id="4"><ObjectType>0x0300</ObjectType><Level>1</Level></Char>
             <Servers><Server><Name>Localhost</Name><DNS>127.0.0.1</DNS><Port>2053</Port>
                 <Usage>0.5</Usage><AdminOnly>false</AdminOnly><UsageText>3/6</UsageText></Server></Servers>
+            <HelloKey>MIIBIjANBgkq</HelloKey>
         </Chars>"#;
         let list = parse_char_list(xml).unwrap();
         assert_eq!((list.next_char_id, list.max_num_chars), (5, 2));
+        assert_eq!(list.hello_key, "MIIBIjANBgkq");
+        assert_eq!(parse_char_list(r#"<Chars nextCharId="1" maxNumChars="1"/>"#).unwrap().hello_key, "", "an older server's");
         assert_eq!((list.chars[0].id, list.chars[0].object_type, list.chars[0].level, list.chars[0].dead), (3, 782, 20, false));
         assert_eq!(list.chars[0].stats, [670, 385, 75, 25, 50, 75, 40, 60]);
         assert_eq!(list.chars[0].last_seen, 1_793_750_400);

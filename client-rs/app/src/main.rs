@@ -237,8 +237,13 @@ struct App {
     /// The screens before the game.
     front: screens::Front,
     endpoint: Option<login::Endpoint>,
-    /// The signed-in account's email and password.
+    /// The signed-in account's email and password, or the sign-in token kept for it.
     account: Option<(String, String)>,
+    /// `account` holds a sign-in token (the remembered login's), not a password.
+    signed_in_with_token: bool,
+    /// "Remember me": the sign-in token asked for this sign-in (once), and the email it's for.
+    token_asked: bool,
+    token_request: Option<(String, Pending<bsk_net::http::Response>)>,
     /// Signed in from --credentials (a test): the remembered login is left as it is.
     test_login: bool,
     /// Signed in with this device's guest login (`login::guest_login`).
@@ -1099,11 +1104,11 @@ impl App {
                     self.test_login = true;
                     let stay = cfg!(not(target_arch = "wasm32")) && std::env::args().any(|a| a == "--stay");
                     self.sign_in(cfg!(not(target_arch = "wasm32")) && !stay);
-                } else if let Some((email, password)) = login::remembered() {
-                    self.front.set_field(screens::EMAIL, email);
-                    self.front.set_field(screens::PASSWORD, password);
+                } else if let Some((email, secret)) = login::remembered() {
+                    // the password field stays empty: what's kept is a sign-in token
+                    self.front.set_field(screens::EMAIL, email.clone());
                     self.front.show(screens::Screen::Home);
-                    self.sign_in_quietly();
+                    self.sign_in_quietly(email, secret);
                 } else if let Some((guid, password)) = login::guest_login() {
                     self.front.show(screens::Screen::Home);
                     self.sign_in_as_guest(guid, password, false);
@@ -1128,6 +1133,8 @@ impl App {
         let Some(endpoint) = &self.endpoint else { return };
         self.request = Some((Request::CharList { auto_play }, endpoint.char_list(&email, &password)));
         self.account = Some((email, password));
+        self.signed_in_with_token = false;
+        self.token_asked = false;
         self.guest = false;
         self.front.busy = "Signing in…".into();
         self.front.message = None;
@@ -1152,6 +1159,7 @@ impl App {
         let Some(endpoint) = &self.endpoint else { return };
         self.request = Some((Request::CharList { auto_play: false }, endpoint.char_list(&guid, &password)));
         self.account = Some((guid, password));
+        self.signed_in_with_token = false;
         self.guest = true;
         self.front.message = None;
         if busy {
@@ -1162,18 +1170,48 @@ impl App {
         }
     }
 
-    /// Check the remembered login while the main menu shows (Play then goes straight to the
-    /// characters).
-    fn sign_in_quietly(&mut self) {
-        let (email, password) = (self.front.fields[screens::EMAIL].text.trim().to_owned(), self.front.fields[screens::PASSWORD].text.clone());
+    /// Check the remembered login (its sign-in token, or a password an older version kept) while
+    /// the main menu shows (Play then goes straight to the characters).
+    fn sign_in_quietly(&mut self, email: String, secret: String) {
         let Some(endpoint) = &self.endpoint else { return };
-        if login::check_sign_in(&email, &password).is_some() {
+        if login::check_sign_in(&email, &secret).is_some() {
             return;
         }
-        self.request = Some((Request::CharList { auto_play: false }, endpoint.char_list(&email, &password)));
-        self.account = Some((email, password));
+        self.request = Some((Request::CharList { auto_play: false }, endpoint.char_list(&email, &secret)));
+        self.signed_in_with_token = login::is_token(&secret);
+        self.token_asked = false;
+        self.account = Some((email, secret));
         self.guest = false;
         self.front.signing_in = true;
+    }
+
+    /// "Remember me": keep this sign-in's token, or forget the kept login (`None`). A token kept
+    /// before is ended on the server too, so none is left behind valid.
+    fn keep_login(&mut self, login: Option<(&str, &str)>) {
+        if let (Some((email, old)), Some(endpoint)) = (login::remembered(), &self.endpoint) {
+            if login::is_token(&old) && login.is_none_or(|(_, token)| token != old) {
+                // its answer isn't waited for
+                let _ = endpoint.forget_token(&email, &old);
+            }
+        }
+        login::remember(login);
+    }
+
+    /// A sign-in token asked for "Remember me": kept once it comes, if it's still wanted.
+    fn advance_token(&mut self) {
+        let Some(response) = self.token_request.as_ref().and_then(|(_, p)| p.take()) else { return };
+        let Some((email, _)) = self.token_request.take() else { return };
+        match login::parse_token(response) {
+            Ok(token) => {
+                let wanted = self.front.remember && !self.guest && self.account.as_ref().is_some_and(|(e, _)| *e == email);
+                if wanted {
+                    self.keep_login(Some((&email, &token)));
+                } else if let Some(endpoint) = &self.endpoint {
+                    let _ = endpoint.forget_token(&email, &token);
+                }
+            }
+            Err(e) => log::warn!("no sign-in token to remember: {e}"),
+        }
     }
 
     /// Carry on where the version before left off (`--resume`): signed in, and through the
@@ -1184,7 +1222,11 @@ impl App {
         let now = self.now();
         if !r.email.is_empty() {
             self.front.set_field(screens::EMAIL, r.email.clone());
-            self.front.set_field(screens::PASSWORD, r.password.clone());
+            // a remembered login's token isn't one to show as the password
+            self.signed_in_with_token = login::is_token(&r.password);
+            if !self.signed_in_with_token {
+                self.front.set_field(screens::PASSWORD, r.password.clone());
+            }
             self.account = Some((r.email.clone(), r.password.clone()));
             // The remembered login is the old version's business: left as it is.
             self.test_login = true;
@@ -1210,8 +1252,9 @@ impl App {
                 let hello = HelloParams {
                     build_version: bsk_net::login::BUILD_VERSION.into(),
                     game_id: g.game_id,
-                    guid: bsk_net::login::encrypt(email),
-                    password: bsk_net::login::encrypt(password),
+                    // the version before's key from the servers (none from before 2.7.3: the legacy key)
+                    guid: bsk_net::login::seal(&r.hello_key, email),
+                    password: bsk_net::login::seal(&r.hello_key, password),
                     key_time: g.key_time,
                     key: g.key,
                 };
@@ -1353,6 +1396,7 @@ impl App {
             from_version: version::VERSION.into(),
             email,
             password,
+            hello_key: self.front.list.as_ref().map(|l| l.hello_key.clone()).unwrap_or_default(),
             game,
             window: update::WindowState {
                 x: position.x,
@@ -1582,7 +1626,11 @@ impl App {
         self.discord_code_at = None;
         self.front.set_field(screens::PASSWORD, String::new());
         self.front.message = None;
-        login::remember(None);
+        // the kept sign-in token is ended on the server too
+        self.keep_login(None);
+        self.signed_in_with_token = false;
+        self.token_asked = false;
+        self.token_request = None;
         self.front.show(screens::Screen::Home);
     }
 
@@ -1597,8 +1645,8 @@ impl App {
         let hello = HelloParams {
             build_version: bsk_net::login::BUILD_VERSION.into(),
             game_id: NEXUS_GAME_ID,
-            guid: bsk_net::login::encrypt(email),
-            password: bsk_net::login::encrypt(password),
+            guid: bsk_net::login::seal(&list.hello_key, email),
+            password: bsk_net::login::seal(&list.hello_key, password),
             key_time: -1,
             key: vec![],
         };
@@ -1922,6 +1970,7 @@ impl App {
     fn advance(&mut self) {
         self.advance_npcs();
         self.advance_replays();
+        self.advance_token();
         // a death's replay, read
         if let Some(response) = self.replay_request.as_ref().and_then(|p| p.take()) {
             self.replay_request = None;
@@ -1976,6 +2025,8 @@ impl App {
         let Some((kind, _)) = self.request.take() else { return };
         use screens::Screen;
         self.front.signing_in = false;
+        // the account server answered (rather than couldn't be reached)
+        let answered = response.is_ok();
         match kind {
             Request::CharList { auto_play } => match login::parse_char_list(response) {
                 // Older account servers answered an unknown email with a made-up guest list
@@ -1988,9 +2039,16 @@ impl App {
                     }
                 }
                 Ok(list) => {
-                    if let Some((email, password)) = &self.account {
-                        if !self.test_login && !self.guest {
-                            login::remember(self.front.remember.then_some((email.as_str(), password.as_str())));
+                    // "Remember me" keeps a sign-in token, never the password: one is asked for once
+                    // after signing in with the password (a remembered token is kept already).
+                    if let (Some((email, password)), false, false) = (self.account.clone(), self.test_login, self.guest) {
+                        if !self.front.remember {
+                            self.keep_login(None);
+                        } else if !self.signed_in_with_token && !self.token_asked {
+                            if let Some(endpoint) = &self.endpoint {
+                                self.token_request = Some((email.clone(), endpoint.token(&email, &password)));
+                                self.token_asked = true;
+                            }
                         }
                     }
                     // The server chosen last time (preferredServer), else the one showing.
@@ -2065,7 +2123,7 @@ impl App {
                         }
                     }
                 }
-                Err(e) => {
+                Err(mut e) => {
                     // A guest login the server no longer knows (its data was reset): forget it,
                     // and Play makes a new one.
                     if self.guest && self.front.list.is_none() {
@@ -2073,6 +2131,15 @@ impl App {
                         self.guest = false;
                     }
                     if self.front.list.is_none() {
+                        // A remembered login the server turned down (its token ended with a new
+                        // password, or ran out): forgotten, so the next start asks for the password.
+                        if answered && !self.test_login && !self.guest && self.account.is_some() && self.account == login::remembered() {
+                            login::remember(None);
+                            // nothing was typed, so no "wrong password"
+                            if login::is_wrong_login(&e) {
+                                e = tr("You've been signed out. Sign in again.").into();
+                            }
+                        }
                         self.account = None;
                         // A remembered login that failed behind the main menu says so there.
                         if self.front.screen != Screen::Home {
@@ -2118,8 +2185,16 @@ impl App {
                 Ok(()) => {
                     if let Some((email, password)) = &mut self.account {
                         *password = new.clone();
+                        self.signed_in_with_token = false;
+                        // The new password ended every sign-in token, the one kept here too: a
+                        // new one for it.
+                        let email = email.clone();
                         if login::remembered().is_some() {
-                            login::remember(Some((email, &new)));
+                            login::remember(None);
+                            if let Some(endpoint) = &self.endpoint {
+                                self.token_request = Some((email.clone(), endpoint.token(&email, &new)));
+                                self.token_asked = true;
+                            }
                         }
                     }
                     self.front.set_field(screens::PASSWORD, new);
@@ -4791,6 +4866,9 @@ fn main() {
         front: Default::default(),
         endpoint: None,
         account: None,
+        signed_in_with_token: false,
+        token_asked: false,
+        token_request: None,
         test_login: false,
         guest: false,
         request: None,

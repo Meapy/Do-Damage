@@ -8,6 +8,12 @@ using System.Text;
 
 namespace WorldServer.networking
 {
+    /// <summary>
+    /// The legacy Hello key, built into the AIR client and Rust clients before 2.7.3. Its private
+    /// half below has long been public (it was in this repository from the start), so it hides
+    /// nothing: it's kept only so those clients can still sign in. Newer clients seal Hello with
+    /// the servers' own key, kept in Redis (Shared/database/HelloKey.cs).
+    /// </summary>
     public class RSA
     {
         public static readonly RSA Instance = new RSA(

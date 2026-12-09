@@ -202,7 +202,11 @@ Runs with `--shot`, `--hold` or `--mouse-script` open without taking focus. A ru
 `--credentials` signs in with the owner's saved login (their email on screen): don't share those
 shots. Every run shares the owner's settings (`%APPDATA%\betterSkillys-rs\settings.txt`), and a
 setting a test changes (an Options switch, the chat's Show in chat list) is saved there for their own
-game: put the line back after the run (or delete it, for the default). `RUST_LOG=info,betterskillys=debug` logs every chat line (`chat <name>: <text>`), and the
+game: put the line back after the run (or delete it, for the default). To keep a run off both,
+set `APPDATA` to a scratch folder for it: settings and the saved login are then read and written
+under `<that folder>\betterSkillys-rs` (how "Remember me" is tested: write `login.txt` there,
+the email and a token or, as older versions kept it, the password, then run without
+`--credentials`). `RUST_LOG=info,betterskillys=debug` logs every chat line (`chat <name>: <text>`), and the
 log's `sent: {...}` lines show each message sent.
 
 Example, the Arena (portal in the shrine's floor north-west of the spawn; monsters come 60 s in):
@@ -370,8 +374,12 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
 - **Signing in:** the client opens on its main menu (`Screen::Home`). The account server is
   `--account <url>`, else `BSK_ACCOUNT`, else `http://127.0.0.1:8080`; an address ending in `/api`
   is a gateway, and the game then goes over `wss://<site>/ws`. `BSK_CA=<pem>` trusts a test CA
-  (SETUP-LOCAL.md, "Encrypted connections"). "Remember me" keeps the login in
-  `%APPDATA%\betterSkillys-rs\login.txt` (`~/.config/...`, or local storage in a browser).
+  (SETUP-LOCAL.md, "Encrypted connections"). "Remember me" keeps the email and a sign-in token
+  from `/account/token`, never the password, in `%APPDATA%\betterSkillys-rs\login.txt`
+  (`~/.config/...`, or local storage in a browser); a password an older version kept there is
+  swapped for a token at the next sign-in, and signing out ends the token (`/account/forgetToken`).
+  Hello seals the email and password (or token) with the key `/char/list` gives (`<HelloKey>`,
+  `bsk_net::login::seal`), else the legacy key, for older servers.
 - **Look:** the website's. `theme.rs` holds the shared style: use its `color::` names, not new hex
   values. `sky.rs` draws the screens' night sky and the game's name.
 - **Controls:** WASD move, Q/E turn, Z resets the view, mouse fires (I toggles autofire), Space

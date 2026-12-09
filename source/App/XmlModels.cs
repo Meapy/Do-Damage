@@ -656,7 +656,9 @@ namespace App
                     Long == null ? null : new XElement("Long", Long),
                     Account.Skins.Length > 0 ? new XElement("OwnedSkins", Account.Skins.ToCommaSepString()) : null,
                     core.ItemCostsXml,
-                    MaxLevelList.ToXml(core)
+                    MaxLevelList.ToXml(core),
+                    // what the client seals Hello's login with (HelloKey), once every world server opens it
+                    HelloKey.EveryServerOpens(core.ISManager.GetServerList()) ? new XElement("HelloKey", core.Database.HelloKey.PublicKey) : null
                 );
         }
     }
