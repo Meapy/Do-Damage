@@ -18,6 +18,12 @@
 //! turning, and the Crescendo as a scale climbing a staff over their head, glowing when the Finale is ready.
 //! Round our own Bard, the beat to play on: a ring closing in on the staff, meeting it as the beat
 //! falls (`next_beat`).
+//!
+//! And the song is heard (`lute.rs` makes the sounds, `Cue`s here): the strum as it strikes up,
+//! under our own Bard the beat (played a moment ahead from the song's clock, so it lands on it),
+//! each note as it's played, and the Finale. Our own notes are heard as the key goes down, judged
+//! here as the server will (`ballad_press`), and only put right if the server hears them otherwise;
+//! the streak of Perfect notes in a row (`Band`) fills them out.
 
 use super::relic::{look, mix, DecalKind, Pen, GRAVITY};
 use super::{Motion, Particle, Particles};
@@ -25,6 +31,8 @@ use crate::view::Camera;
 use bsk_proto::ShowEffect;
 use bsk_render::{Renderer, Tint};
 use bsk_world::World;
+use crate::lute::Cue;
+use std::collections::VecDeque;
 use std::f64::consts::PI;
 
 /// The lutes' colours by tier (the server's `Player.SongColors`).
@@ -39,6 +47,61 @@ const GOLD: u32 = 0xFFD86A;
 const GOLD_LIGHT: u32 = 0xFFF4C0;
 const SOUR: u32 = 0x8A8A96;
 const MAX_SONGS: usize = 32;
+/// How near a beat a note is Perfect, or Good, ms (`Player.PerfectMs`, `GoodMs`).
+const PERFECT_MS: i32 = 90;
+const GOOD_MS: i32 = 170;
+/// How far ahead of its beat the beat's sound is made, ms (it waits that long in it), and how
+/// late it may still start.
+const BEAT_LEAD: i32 = 40;
+const BEAT_LATE: i32 = 60;
+/// How long our own note heard ahead waits for the server's judgement, ms.
+const HEARD_MS: i32 = 1500;
+/// At most this many sounds wait to be played (a replay plays none).
+const MAX_CUES: usize = 16;
+
+/// Each Bard's streak of Perfect notes in a row, and our own notes heard before they're judged.
+#[derive(Default)]
+pub struct Band {
+    streaks: Vec<(i32, u32)>,
+    /// (when, the grade we heard it as).
+    heard: VecDeque<(i32, u8)>,
+    /// When we heard our own Finale ahead of the server's.
+    finale: Option<i32>,
+}
+
+impl Band {
+    fn streak(&self, id: i32) -> u32 {
+        self.streaks.iter().find(|s| s.0 == id).map_or(0, |s| s.1)
+    }
+
+    fn set(&mut self, id: i32, streak: u32) -> u32 {
+        match self.streaks.iter_mut().find(|s| s.0 == id) {
+            Some(s) => s.1 = streak,
+            None => {
+                if self.streaks.len() >= MAX_SONGS {
+                    self.streaks.remove(0);
+                }
+                self.streaks.push((id, streak));
+            }
+        }
+        streak
+    }
+
+    /// A note of `grade` by `id`: the streak after it (only Perfect notes keep it going).
+    fn judge(&mut self, id: i32, grade: u8) -> u32 {
+        let next = if grade == 2 { self.streak(id) + 1 } else { 0 };
+        self.set(id, next)
+    }
+}
+
+/// How a note `off` ms from its beat is judged (`Player.Judge`).
+pub fn judge(off: i32) -> u8 {
+    match off.abs() {
+        o if o <= PERFECT_MS => 2,
+        o if o <= GOOD_MS => 1,
+        _ => 0,
+    }
+}
 
 /// A song we've seen strike up: whose, when its beats fall and until when.
 #[derive(Clone, Copy, Debug)]
@@ -53,6 +116,11 @@ pub struct SongClock {
     pub start: i32,
     /// When the last beat pulsed, for the staff's flash.
     pub pulsed: i32,
+    /// How many beats it keeps.
+    pub beats: i32,
+    /// The last beat whose sound was made (ours), and the last we played a note on in time.
+    backed: i32,
+    noted: i32,
 }
 
 impl SongClock {
@@ -60,6 +128,21 @@ impl SongClock {
     pub fn next_beat(&self, now: i32) -> i32 {
         let since = (now - self.beat).max(0);
         self.beat + (since / BEAT_MS + 1) * BEAT_MS
+    }
+
+    /// Which beat of the song falls at `at`, about (0 the strum).
+    pub fn beat_at(&self, at: i32) -> i32 {
+        ((at - self.start) as f64 / BEAT_MS as f64).round() as i32
+    }
+
+    /// The beat nearest `now` that can be played on (the first is a beat after the strum).
+    fn nearest(&self, now: i32) -> i32 {
+        let b = self.next_beat(now - BEAT_MS / 2);
+        if b - self.start < BEAT_MS / 2 {
+            b + BEAT_MS
+        } else {
+            b
+        }
     }
 }
 
@@ -82,12 +165,18 @@ impl Particles {
         let id = e.target_object_id;
         let at = world.objects.get(&id).map_or((x, y), |o| (o.x, o.y));
         let r = (e.pos2.x as f64).clamp(0.5, 8.0);
+        let mine = world.me == Some(id);
         match which {
             look::SONG => {
                 self.songs.retain(|s| s.id != id);
                 if self.songs.len() < MAX_SONGS {
                     let ms = e.duration.clamp(BEAT_MS, 20_000);
-                    self.songs.push(SongClock { id, beat: now, until: now + ms + BEAT_MS / 2, radius: r, color, start: now, pulsed: now });
+                    let beats = ms / BEAT_MS;
+                    self.songs.push(SongClock { id, beat: now, until: now + ms + BEAT_MS / 2, radius: r, color, start: now, pulsed: now, beats, backed: now, noted: now });
+                }
+                if mine {
+                    self.bards.heard.clear();
+                    self.cue(Cue::Strum { tier, streak: self.bards.streak(id) });
                 }
                 self.strum(at, r, color, tier, now);
             }
@@ -106,6 +195,7 @@ impl Particles {
                 let crescendo = ((e.object_type >> 6) & 7) as i32;
                 let heading = (e.duration as f64).to_radians();
                 let reach = (e.pos2.x as f64).clamp(1.0, 12.0);
+                self.note_heard(id, mine, grade, crescendo, tier, now);
                 if grade == 0 {
                     self.sour(at, now);
                 } else {
@@ -114,8 +204,69 @@ impl Particles {
             }
             _ => {
                 self.songs.retain(|s| s.id != id);
+                if !(mine && self.bards.finale.take().is_some_and(|t| now - t < HEARD_MS)) {
+                    self.cue(Cue::Finale { streak: self.bards.streak(id), tier, other: !mine });
+                }
                 self.finale(at, r, color, tier, now);
             }
+        }
+    }
+
+    fn cue(&mut self, c: Cue) {
+        if self.cues.len() < MAX_CUES {
+            self.cues.push(c);
+        }
+    }
+
+    /// A note judged by the server: heard now, or (ours, heard as the key went down) put right
+    /// if the server heard it otherwise.
+    fn note_heard(&mut self, id: i32, mine: bool, grade: u8, crescendo: i32, tier: u8, now: i32) {
+        let beat = self.song(id).map_or(0, |s| s.beat_at(s.nearest(now)));
+        if mine {
+            while self.bards.heard.front().is_some_and(|h| now - h.0 > HEARD_MS) {
+                self.bards.heard.pop_front();
+            }
+            if let Some((_, heard)) = self.bards.heard.pop_front() {
+                if heard != grade {
+                    let streak = if grade == 2 { 1 } else { 0 };
+                    self.bards.set(id, streak);
+                    if grade == 0 {
+                        self.cue(Cue::Sour { beat });
+                    }
+                }
+                return;
+            }
+        }
+        let streak = self.bards.judge(id, grade);
+        self.cue(Cue::Note { beat, grade, step: crescendo, streak, tier, other: !mine });
+    }
+
+    /// Our own Bard plays a note: heard at once, judged against the song's clock as the server
+    /// will judge it (`Player.PlayNote`), and the Finale with it if it's due.
+    pub fn ballad_press(&mut self, world: &World, now: i32) {
+        let Some(me) = world.player() else { return };
+        let Some((tier, crescendo)) = me.stat_int(bsk_proto::stat::SONG).and_then(song_parts) else { return };
+        let id = me.id;
+        let Some(s) = self.songs.iter_mut().find(|s| s.id == id) else { return };
+        let target = s.nearest(now);
+        let grade = if target <= s.noted { 0 } else { judge(now - target) };
+        if grade > 0 {
+            s.noted = target;
+        }
+        let beat = s.beat_at(target);
+        let finale = grade > 0 && crescendo >= CRESCENDO_MAX;
+        if finale {
+            // no more beats after it
+            s.backed = i32::MAX;
+        }
+        let step = if grade == 0 { (crescendo - 1).max(0) } else { (crescendo + 1).min(CRESCENDO_MAX) };
+        let streak = self.bards.judge(id, grade);
+        self.bards.heard.push_back((now, grade));
+        let tier = tier as u8;
+        self.cue(Cue::Note { beat, grade, step, streak, tier, other: false });
+        if finale {
+            self.bards.finale = Some(now);
+            self.cue(Cue::Finale { streak, tier, other: false });
         }
     }
 
@@ -260,8 +411,19 @@ impl Particles {
         }
     }
 
-    pub(super) fn ballad_update(&mut self, now: i32) {
+    pub(super) fn ballad_update(&mut self, world: &World, now: i32) {
         self.songs.retain(|s| now < s.until);
+        // our own song's beat, made a moment ahead so it lands on the beat
+        let Some(me) = world.player() else { return };
+        let crescendo = me.stat_int(bsk_proto::stat::SONG).and_then(song_parts).map_or(0, |p| p.1);
+        let Some(s) = self.songs.iter_mut().find(|s| s.id == me.id) else { return };
+        let next = s.next_beat(now - BEAT_LATE);
+        let beat = s.beat_at(next);
+        if next - now > BEAT_LEAD || next <= s.backed.saturating_add(BEAT_MS / 2) || beat < 1 || beat > s.beats {
+            return;
+        }
+        s.backed = next;
+        self.cue(Cue::Beat { beat, crescendo, lead: (next - now).max(0) });
     }
 
     /// `--effect 277` to `280` (tests): a Nether Lute's song on us: from 277 the strum, its beats,
@@ -441,9 +603,27 @@ mod tests {
 
     #[test]
     fn the_next_beat_keeps_time() {
-        let c = SongClock { id: 1, beat: 1000, until: 9000, radius: 3.0, color: 0, start: 1000, pulsed: 1000 };
+        let c = SongClock { id: 1, beat: 1000, until: 9000, radius: 3.0, color: 0, start: 1000, pulsed: 1000, beats: 10, backed: 1000, noted: 1000 };
         assert_eq!(c.next_beat(1000), 1000 + BEAT_MS);
         assert_eq!(c.next_beat(1000 + BEAT_MS - 1), 1000 + BEAT_MS);
         assert_eq!(c.next_beat(1000 + BEAT_MS), 1000 + 2 * BEAT_MS);
+    }
+
+    #[test]
+    fn a_note_is_judged_against_the_nearest_beat_after_the_strum() {
+        let c = SongClock { id: 1, beat: 1000, until: 9000, radius: 3.0, color: 0, start: 1000, pulsed: 1000, beats: 10, backed: 1000, noted: 1000 };
+        // just after the strum: the first beat is the one to play on
+        assert_eq!(c.nearest(1100), 1000 + BEAT_MS);
+        assert_eq!(c.nearest(1000 + BEAT_MS + 300), 1000 + BEAT_MS);
+        assert_eq!(c.nearest(1000 + 2 * BEAT_MS - 300), 1000 + 2 * BEAT_MS);
+        assert_eq!(c.beat_at(1000 + 3 * BEAT_MS), 3);
+        assert_eq!((judge(-90), judge(91), judge(170), judge(171)), (2, 1, 1, 0));
+    }
+
+    #[test]
+    fn only_perfect_notes_keep_the_streak() {
+        let mut b = Band::default();
+        assert_eq!((b.judge(7, 2), b.judge(7, 2), b.judge(9, 2)), (1, 2, 1));
+        assert_eq!((b.judge(7, 1), b.judge(7, 2), b.judge(7, 0), b.streak(9)), (0, 1, 0, 1));
     }
 }

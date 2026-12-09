@@ -1836,6 +1836,10 @@ impl Game {
                 use_type: 1,
             };
             self.send(msg.into());
+            // heard at once, in time or not (`particles/ballad.rs`, `lute.rs`)
+            if let Some(world) = &self.world {
+                self.particles.ballad_press(world, now);
+            }
             return;
         }
         if now < self.next_ability {

@@ -180,6 +180,17 @@ built. Every lute sings, the untiered ones as a T7 does besides what they did be
 **Vaelith's Final Aria** ends its song in her aria (four verses, see [The Crucible](crucible.html)).
 So the Bard keeps time for the whole party: keep the beat and everyone's shots carry further and
 hit harder, and the Finale is yours to time for the moment it matters.
+
+**The song is heard, too.** The lute strums as the song strikes up, and while your own Bard plays,
+the **beat** sounds on every beat to play along to: a drum and a bass line, joined by a hi-hat,
+the chord strummed and shakers as the Crescendo climbs, and a swell rising into the next beat
+when the Finale is ready. Each **note** sounds as you press it, a step up the chord for each step
+of the Crescendo: a Perfect one rings out, a Good one is muted, a Miss jangles sour. **Perfect
+notes in a row** (kept from one song into the next, lost on a Good or a Miss) fill each note out:
+a harmony under it from the 2nd, a bell over it from the 3rd, a flourish and an echo from the
+5th, a held chord from the 8th. The **Finale** comes home on a rolled chord of every string and a
+cascade of bells, grander still when the whole song was Perfect. Other Bards' notes are heard
+more quietly; it all follows the sound effects setting in Options.
 The Bard is redrawn, a plumed cap with a long gold feather over chestnut hair, a doublet of blue
 slashed with gold, a lute slung on the back and a bow of yew. The Armoire sells four skins at 200
 gold, each its own figure (the Rose Minstrel, in rose with a white plume; the Harlequin, in a

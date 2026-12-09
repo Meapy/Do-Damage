@@ -176,6 +176,23 @@ impl Audio {
         self.waiting.push((path, volume, now));
     }
 
+    /// A sound made here rather than fetched (`lute.rs`): `make` gives it, mono at `rate`, only
+    /// if it will be heard. It plays in `voice`, limited as an effect's copies are.
+    pub fn play_made(&mut self, voice: &str, make: impl FnOnce() -> Vec<f32>, rate: u32, volume: f32, now: i32) {
+        let Some(effects) = &self.effects else { return };
+        if !self.settings.sfx || self.settings.effects() <= 0.0 {
+            return;
+        }
+        let samples = make();
+        if samples.is_empty() {
+            return;
+        }
+        let ms = (samples.len() as u64 * 1000 / rate as u64) as i32;
+        if self.voices.admit(voice, ms, now) {
+            effects.add(SamplesBuffer::new(1, rate, samples).amplify(volume * self.settings.effects()));
+        }
+    }
+
     /// `Music.load`: the music for this map ("" for none).
     pub fn music(&mut self, name: &str) {
         self.music_wanted = name.to_owned();

@@ -29,6 +29,7 @@ mod hud;
 mod i18n;
 mod islands;
 mod login;
+mod lute;
 mod forge;
 mod quests;
 mod market;
@@ -2211,6 +2212,10 @@ impl App {
             Phase::Playing(game) => {
                 for (name, volume, shot) in game.sounds.drain(..) {
                     audio.play(&name, volume, shot, now);
+                }
+                // the Bards' songs, made as they're played (`lute.rs`)
+                for cue in game.particles.cues.drain(..) {
+                    audio.play_made(cue.voice(), || cue.render(), crate::lute::RATE, cue.volume(), now);
                 }
                 for (kind, relation) in game.pings.arrived() {
                     if self.settings.ping_sounds && (relation == 3 || self.settings.pings_from.shows(relation)) {
