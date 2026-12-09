@@ -524,7 +524,13 @@ class Gear:
         if e == "Trap":
             return "a trap: %s damage%s%s" % (n("totalDamage"), within("radius"), cond)
         if e == "PoisonGrenade":
-            return "poison: %s damage over %ss%s" % (n("totalDamage"), n("duration", "3"), within("radius"))
+            # its splash where it lands (impactDamage), then its poison
+            parts = []
+            if wd._int(g("impactDamage")):
+                parts.append("%s on impact" % n("impactDamage"))
+            if wd._int(g("totalDamage")):
+                parts.append("%s damage over %ss" % (n("totalDamage"), n("duration", "3")))
+            return "poison: %s%s%s" % (" and ".join(parts) or "no damage", within("radius"), cond)
         if e == "StasisBlast":
             return "stasis for %ss" % n("duration")
         if e == "ArmorShred":

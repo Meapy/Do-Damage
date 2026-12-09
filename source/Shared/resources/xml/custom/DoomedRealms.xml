@@ -916,7 +916,7 @@
 		<BagType>4</BagType>
 		<FameBonus>6</FameBonus>
 		<MpCost>150</MpCost>
-		<Activate radius="7.5" totalDamage="2250" condEffect="Sick" condDuration="6" duration="8" throwRange="28">PoisonGrenade</Activate>
+		<Activate radius="7.5" totalDamage="2930" condEffect="Sick" condDuration="6" duration="8" throwRange="28">PoisonGrenade</Activate>
 	</Object>
 	<Object type="0xD036" id="Super Elixir">
 		<DisplayId>Super Elixir of Magic</DisplayId>
@@ -1068,7 +1068,7 @@
 		<MpCost>125</MpCost>
 		<Cooldown>2</Cooldown>
 		<Activate amount="2" duration="5" radius="3">ArmorShred</Activate>
-		<Activate radius="3" totalDamage="500" condEffect="Dazed" condDuration="5" duration="1">PoisonGrenade</Activate>
+		<Activate radius="3" totalDamage="650" condEffect="Dazed" condDuration="5" duration="1">PoisonGrenade</Activate>
 	</Object>
 	<Object type="0xD03D" id="Crossbow of Earthen Power">
 		<Class>Equipment</Class>
@@ -4580,7 +4580,7 @@
 		<BagType>4</BagType>
 		<FameBonus>6</FameBonus>
 		<MpCost>170</MpCost>
-		<Activate radius="5" totalDamage="1350" duration="3" throwRange="28">PoisonGrenade</Activate>
+		<Activate radius="5" totalDamage="1760" duration="3" throwRange="28">PoisonGrenade</Activate>
 	</Object>
 	<Object type="0xD0F6" id="Platinum Wand">
 		<Class>Equipment</Class>
@@ -4994,7 +4994,7 @@
 		<BagType>6</BagType>
 		<FameBonus>6</FameBonus>
 		<MpCost>250</MpCost>
-		<Activate radius="7.5" totalDamage="3000" condEffect="Curse" condDuration="6" duration="10" throwRange="28">PoisonGrenade</Activate>
+		<Activate radius="7.5" totalDamage="3900" condEffect="Curse" condDuration="6" duration="10" throwRange="28">PoisonGrenade</Activate>
 		<Activate amount="4" duration="12" radius="6">ArmorShred</Activate>
 		<Activate effect="Silenced" duration="2">ConditionEffectSelf</Activate>
 	</Object>
@@ -7378,7 +7378,7 @@
 			<Price>20</Price>
 		</Shop>
 		<MpCost>110</MpCost>
-		<Activate radius="5" totalDamage="1035" duration="4.5" impactDamage="230">PoisonGrenade</Activate>
+		<Activate radius="5" totalDamage="1350" duration="4.5" impactDamage="280">PoisonGrenade</Activate>
 	</Object>
 	<Object type="0xD185" id="Doomie Staff">
 		<DisplayId>Staff of Someone</DisplayId>
@@ -8348,7 +8348,7 @@
 		<BagType>4</BagType>
 		<FameBonus>5</FameBonus>
 		<MpCost>125</MpCost>
-		<Activate radius="6.875" totalDamage="1650" duration="8" throwRange="28">PoisonGrenade</Activate>
+		<Activate radius="6.875" totalDamage="2150" duration="8" throwRange="28">PoisonGrenade</Activate>
 	</Object>
 	<Object type="0xD1B0" id="Dagger of the Mallard King">
 		<Class>Equipment</Class>

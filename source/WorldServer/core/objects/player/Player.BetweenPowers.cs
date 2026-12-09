@@ -184,7 +184,7 @@ namespace WorldServer.core.objects
                     Throw(at, DuskShades[0]);
                     After(ThrowMs, (w, t) =>
                     {
-                        Splash(at, 2.5f, 1f, DuskShades[0], 0, ref t);
+                        Splash(at, 2.5f, DuskShades[0], 0, ref t);
                         foreach (var a in Ring(4))
                             DuskRun(at, Out(at, a, DuskRound), DuskShades[1], 500);
                     });
@@ -192,7 +192,7 @@ namespace WorldServer.core.objects
                     {
                         foreach (var a in Ring(4))
                         {
-                            Splash(Out(at, a, DuskRound), 3, 0.5f, DuskShades[1], 1, ref t);
+                            Splash(Out(at, a, DuskRound), 3, DuskShades[1], 1, ref t);
                             // each runs on to the two beyond it either side
                             foreach (var side in new[] { -MathF.PI / 4, MathF.PI / 4 })
                                 DuskRun(Out(at, a, DuskRound), Out(at, a + side, DuskBeyond), DuskShades[2], 500);
@@ -201,7 +201,7 @@ namespace WorldServer.core.objects
                     After(ThrowMs + 1000, (w, t) =>
                     {
                         foreach (var a in Ring(4, MathF.PI / 4))
-                            Splash(Out(at, a, DuskBeyond), 3, 0.25f, DuskShades[2], 2, ref t);
+                            Splash(Out(at, a, DuskBeyond), 3, DuskShades[2], 2, ref t);
                     });
                     break;
                 }
@@ -224,16 +224,21 @@ namespace WorldServer.core.objects
         // (each 3 across: both rings reach over the middle)
         private const float DuskRound = 1.3f, DuskBeyond = 2.2f;
 
-        // one splash of the Vial: 400 and a poison of 3,000 over 6 s at full strength, ticking on its
-        // own beside any other
-        private void Splash(Position at, float radius, float scale, uint color, int stage, ref TickTime time)
+        // what each stage of the Vial's splashes does where it lands, then its poison over 6 s: the
+        // first, the four round it at half, the four beyond at half again (to the nearest 10, as
+        // every poison's numbers)
+        private static readonly (int Impact, int Poison)[] DuskStrength = { (480, 3900), (240, 1950), (120, 980) };
+
+        // one splash of the Vial, its poison ticking on its own beside any other
+        private void Splash(Position at, float radius, uint color, int stage, ref TickTime time)
         {
+            var (impact, poison) = DuskStrength[stage];
             BetweenFx(DuskSplash, at, radius, color, 0, stage);
             Burst(at, radius, color);
             foreach (var e in EnemiesNear(at.X, at.Y, radius))
             {
-                RelicDamage(e, (int)(400 * scale), ref time, false);
-                PoisonEnemy(World, e, (int)(3000 * scale), 6000, radius, null);
+                RelicDamage(e, impact, ref time, false);
+                PoisonEnemy(World, e, poison, 6000, radius, null);
             }
         }
 

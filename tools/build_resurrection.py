@@ -506,6 +506,9 @@ def scale_item(item, k, extra, condition):
         for attr in STRENGTH_ATTRS:
             if a.get(attr) is not None:
                 a.set(attr, scaled(a.get(attr), k))
+                # a poison's damage, as every poison's: to the nearest 10
+                if a.text == "PoisonGrenade" and attr in ("impactDamage", "totalDamage"):
+                    a.set(attr, str(int(float(a.get(attr)) / 10 + 0.5) * 10))
         for attr in DURATION_ATTRS:
             if a.get(attr) is not None:
                 a.set(attr, scaled(a.get(attr), 1 + (k - 1) / 2))
