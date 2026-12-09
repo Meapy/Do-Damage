@@ -12,7 +12,7 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
-## Unreleased
+## 2.7.2 (2026-12-09)
 
 ### Classes
 - **The King and the Vaelith move as they fight:** walking, their arms swing and the scepter or sword moves with them (the Vaelith's wings beat), and their attacks draw back and swing through, the King leaning into the thrust, so shooting on the move no longer leaves them still but for the weapon. Facing north, the King's blow (and the Apex Sovereign's) now swings down past his side, as the other classes' do.
