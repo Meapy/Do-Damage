@@ -28,6 +28,7 @@ mod ground;
 mod hud;
 mod i18n;
 mod islands;
+mod itemtip;
 mod login;
 mod forge;
 mod quests;
@@ -4484,6 +4485,8 @@ impl ApplicationHandler<UserEvent> for App {
             WindowEvent::ModifiersChanged(m) => {
                 self.alt_held = m.state().alt_key();
                 self.shift_held = m.state().shift_key();
+                // a tooltip's Details show all of themselves while Shift is held
+                itemtip::set_details_held(self.shift_held);
                 // Cmd on a Mac edits text as Ctrl does elsewhere.
                 self.ctrl_held = m.state().control_key()
                     || (cfg!(any(target_arch = "wasm32", target_os = "macos")) && m.state().super_key());

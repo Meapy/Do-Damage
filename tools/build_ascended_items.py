@@ -238,17 +238,17 @@ SHARDS = [
     (0x5844, "Ascended", "Weapon"), (0x5845, "Ascended", "Ability"),
     (0x5846, "Ascended", "Armor"), (0x5847, "Ascended", "Accessory"),
 ]
-TURNS = " Every second volley is Oryx's Rift, which pierces and ignores defense."
-TURNS_AP = TURNS
+# a weapon's every second volley, told in its tooltip's Effects (client-rs itemtip.rs)
+RIFT_ROW = '<EffectInfo name="Every 2nd Shot" when="Oryx\'s Rift" description="Pierces and ignores Defense."/>'
 DESC = {
-    "Enthroned Sword": "The blade Oryx the Ascended God carried up the steps of his throne." + TURNS,
-    "Enthroned Dagger": "A knife from Oryx the Ascended God's own belt, never once drawn in mercy." + TURNS,
-    "Enthroned Bow": "The bow of Oryx the Ascended God's sky guard, strung with light." + TURNS_AP,
-    "Enthroned Wand": "A sceptre of Oryx the Ascended God's court, humming with judgement." + TURNS_AP,
-    "Enthroned Katana": "A blade folded in the Elysium for Oryx the Ascended God's champion." + TURNS_AP,
-    "Enthroned Dual Blades": "Twin blades of Oryx the Ascended God's executioners." + TURNS,
-    "Enthroned Fists": "Gauntlets of the Ascended God's honour guard, gold over silver." + TURNS_AP,
-    "Enthroned Staff": "The staff Oryx the Ascended God raised over his Elysium." + TURNS,
+    "Enthroned Sword": "The blade Oryx the Ascended God carried up the steps of his throne.",
+    "Enthroned Dagger": "A knife from Oryx the Ascended God's own belt, never once drawn in mercy.",
+    "Enthroned Bow": "The bow of Oryx the Ascended God's sky guard, strung with light.",
+    "Enthroned Wand": "A sceptre of Oryx the Ascended God's court, humming with judgement.",
+    "Enthroned Katana": "A blade folded in the Elysium for Oryx the Ascended God's champion.",
+    "Enthroned Dual Blades": "Twin blades of Oryx the Ascended God's executioners.",
+    "Enthroned Fists": "Gauntlets of the Ascended God's honour guard, gold over silver.",
+    "Enthroned Staff": "The staff Oryx the Ascended God raised over his Elysium.",
     "Enthroned Hide": "The hide Oryx the Ascended God wore over his armour, as hard as the sky.",
     "Enthroned Plate": "The plate of Oryx the Ascended God's last stand, purple steel under gold.",
     "Enthroned Robe": "Oryx the Ascended God's own robe.",
@@ -324,9 +324,10 @@ SHOT_SILVER = [(104, 112, 170), (188, 206, 246), (255, 255, 255)]
 SHOT_BLUE = [(40, 96, 176), (110, 200, 245), (196, 240, 255)]
 
 
-# what an Ascended item leaves out of the item it copies (a weapon's projectile is SHOTS')
+# what an Ascended item leaves out of the item it copies (a weapon's projectile is SHOTS'; the
+# source's own rows, as a T16 armour's drop location, aren't its)
 DROPPED = {"Texture", "Tier", "Description", "DisplayId", "Shop", "SlotType", "Class", "Item", "Soulbound", "BagType",
-           "FameBonus"}
+           "FameBonus", "ExtraTooltipData", "SpriteBy"}
 
 
 def sparkled(sheet, index):
@@ -451,8 +452,10 @@ def block(items):
             "\t\t</Texture>",
             f"\t\t<SlotType>{slot or src.findtext('SlotType')}</SlotType>",
             f"\t\t<Description>{esc(desc)}</Description>",
-            "\t\t<Ascended/>",
         ]
+        if name in SHOTS:
+            out += ["\t\t<ExtraTooltipData>", "\t\t\t" + RIFT_ROW, "\t\t</ExtraTooltipData>"]
+        out.append("\t\t<Ascended/>")
         if name in SHOTS:
             out.append("\t\t<AlternateProjectiles/>")
         for child in src:

@@ -421,43 +421,45 @@ ACTIVATE_ATTRS = {
     "Scroll of the Unwilling": {"objectId": "Unwilling Shade", "allyDamage": "100", "allyShots": "5", "allyMs": "900"},
 }
 
-# each item's power (Player.RelicPowers.cs): its id, and its name and what it does for the tooltip
+# each item's power (Player.RelicPowers.cs): its id, and its rows for the tooltip, each led by its
+# trigger, with the power's name and its chance or condition as `when` (client-rs itemtip.rs)
 POWERS = {
-    "Dreadstump's Drowned Cutlass": ("Broadside", "Broadside", "Every 6th hit, a cannonball bursts on the target for 1.5 times the hit to every enemy within 2 tiles"),
-    "Widowfang": ("Venom", "Widow's Venom", "Hits build venom on an enemy; the 5th bursts it for 650 damage, ignoring defense"),
-    "Quiver of the Feathered Serpent": ("SerpentsWind", "Serpent's Wind", "Using it gives +10 dexterity for 4 seconds"),
-    "Gorgon's Gaze": ("StoneGaze", "Stone Gaze", "Hits on an enemy above 75% health deal half as much again, ignoring defense"),
-    "Phylactery of the Ghost God": ("SoulHarvest", "Soul Harvest", "Kills store souls (5 at most); using it bursts them at the target for 90 damage each and heals you 40 each"),
-    "Prism of the Fallen Sprite": ("Phase", "Phase", "Using it makes you untouchable for 1 second and speedy for 2 (every 8 seconds at most)"),
-    "Archdemon's Soulfire Staff": ("Hellbrand", "Hellbrand", "Hits have a 15% chance to curse the enemy for 2 seconds: it takes more damage from everyone"),
-    "Sanguine Wand of Ruthven": ("Bloodthirst", "Bloodthirst", "Heals you 4% of the damage your shots deal, up to 40 health a second"),
-    "Masquerade Robe": ("Masquerade", "Masquerade", "When shot, a 20% chance to turn invisible and speedy for 2 seconds (every 10 seconds at most)"),
-    "Ring of the Drowned Captain": ("DavysBargain", "Davy's Bargain", "Below a quarter of your health, heals you half your health and makes you untouchable for 1.5 seconds (once a minute)"),
-    "Veridian Wyrmhide": ("ToxicScales", "Toxic Scales", "When shot, enemies within 3 tiles burn for 240 over 3 seconds (every 2 seconds at most)"),
-    "Azure Tempest Seal": ("Stormcall", "Stormcall", "Using it calls lightning on up to 4 enemies near the target, 350 damage each"),
-    "Wyrmfire Katana": ("Ignition", "Ignition", "Every 3rd hit sets the enemy alight, burning for half the hit over 2 seconds"),
-    "Obsidian Wyrmplate": ("ObsidianShell", "Obsidian Shell", "A shell that takes the whole of the next shot, back 8 seconds after it breaks"),
-    "Orb of the Drowned Tide": ("Undertow", "Undertow", "Using it slows enemies within 3.5 tiles of the target for 3 seconds (its armour shred does the rest)"),
-    "Bulwark of Bes": ("GuardiansOath", "Guardian's Oath", "Using it gives everyone within 5 tiles +10 defense for 4 seconds"),
-    "Tome of the Night Sky": ("Starlight", "Starlight", "Using it gives everyone within 6 tiles +8 attack for 4 seconds"),
-    "Crown of Geb": ("Earthshaker", "Earthshaker", "Using it shakes the earth: 400 damage to every enemy within 4 tiles"),
-    "Scepter of the Ivory Wyvern": ("WyvernsFury", "Wyvern's Fury", "Half a second after using it, a second storm strikes the 3 enemies nearest the target for 300 each"),
-    "Snare of the Bridge Sentinel": ("Blobomb", "Blobomb", "Using it also throws a Blobomb at the target: 2 seconds later it bursts for 700 damage to every enemy within 3 tiles"),
-    "Twilight Cataclysm": ("FireAndIce", "Fire and Ice", "Each cast takes its turn: fire burns the enemies within 3.5 tiles of the target for 450 over 3 seconds, then ice hits them for 250 and slows them for 3 seconds"),
-    "Shroud of the Forgotten King": ("Forgotten", "Forgotten", "Using it makes the Realm forget you: for 5 seconds your shots deal a fifth more, ignoring defense"),
-    "Bracer of the Elder Guardian": ("Bulwark", "Bulwark", "Below half your health, gives +12 defense for 5 seconds (every 20 seconds at most)"),
-    "The Eclipsed Gemstone": ("Eclipse", "Eclipse", "Each enemy you kill restores 15 mana"),
-    "The Remembered Crown": ("KingsWill", "King's Will", "Using your ability gives +8 attack for 3 seconds"),
-    "Seal of the Risen Colossus": ("MarblePillars", "Marble Pillars", "Using it raises four marble pillars round you for 5 seconds: each second every pillar strikes the enemies within 2.5 tiles of it for 150"),
-    "Skull of the Final Ritual": ("Pentagram", "Pentagram", "Using it draws a pentagram on the target: its five points burst one after another for 120 each to enemies within 3 tiles, then its heart erupts for 400, ignoring defense, and curses them for 3 seconds"),
-    "Bow of the Event Horizon": ("Singularity", "Singularity", "Every 10th hit opens a singularity on the enemy for 3 seconds: twice a second it deals 120, ignoring defense, to every enemy within 3 tiles and slows them"),
-    "Lodestone of the Halls": ("MarbleStance", "Marble Stance", "Standing still for 1.5 seconds turns you to marble: armored until you move"),
-    "Ring of the Blood Pact": ("BloodPact", "Blood Pact", "Below half your health, your shots deal 15% more, ignoring defense"),
-    "The Hollow Sourcestone": ("Entropy", "Entropy", "Every 5 seconds, breaks the armor of the enemy nearest you within 6 tiles for 2 seconds"),
-    "Halo of the Ghost Bride": ("Vow", "Eternal Vow", "A hit that would kill a player in its forcefield leaves them at 1 health, untouchable for 1.5 seconds (each player once every 45 seconds)"),
-    "The Gravekeeper's Censer": ("GraveFlames", "Grave Flames", "Using it lights three blue flames round you for 9 seconds: each rushes the nearest enemy within 5 tiles and bursts for 300, ignoring defense"),
-    "Pestilence of Skuld": ("Contagion", "Contagion", "An enemy that dies poisoned by it bursts into a new cloud where it fell, half as strong, which spreads in turn (3 times a throw)"),
-    "Scroll of the Unwilling": ("Unwilling", "The Unwilling", "Enemies that die within 4 tiles of your summons rise as Unwilling Thralls for 8 seconds (3 at most): frozen husks that fight for you and shatter into slowing ice when they fall apart"),
+    "Dreadstump's Drowned Cutlass": ("Broadside", [("On Hit", "Broadside \u00b7 every 6th hit", "A cannonball bursts on the target for 1.5 times the hit to every enemy within 2 tiles.")]),
+    "Widowfang": ("Venom", [("On Hit", "Widow's Venom \u00b7 every 5th hit", "Each hit builds venom on an enemy; the 5th bursts it for 650 damage, ignoring Defense.")]),
+    "Quiver of the Feathered Serpent": ("SerpentsWind", [("On Use", "Serpent's Wind", "+10 Dexterity for 4s.")]),
+    "Gorgon's Gaze": ("StoneGaze", [("On Hit", "Stone Gaze \u00b7 an enemy above 75% health", "Deals half as much again, ignoring Defense.")]),
+    "Phylactery of the Ghost God": ("SoulHarvest", [("On Kill", "Soul Harvest \u00b7 5 at most", "Stores a soul."),
+                                                     ("On Use", "Soul Harvest", "Bursts the stored souls at the target for 90 damage each, healing you 40 each.")]),
+    "Prism of the Fallen Sprite": ("Phase", [("On Use", "Phase \u00b7 8s cooldown", "Untouchable for 1s and Speedy for 2s.")]),
+    "Archdemon's Soulfire Staff": ("Hellbrand", [("On Hit", "Hellbrand \u00b7 15% chance", "Curses the enemy for 2s: it takes more damage from everyone.")]),
+    "Sanguine Wand of Ruthven": ("Bloodthirst", [("On Hit", "Bloodthirst \u00b7 up to 40 health a second", "Heals you 4% of the damage your shots deal.")]),
+    "Masquerade Robe": ("Masquerade", [("When Hit", "Masquerade \u00b7 20% chance \u00b7 10s cooldown", "Invisible and Speedy for 2s.")]),
+    "Ring of the Drowned Captain": ("DavysBargain", [("When Hit", "Davy's Bargain \u00b7 below a quarter of your health \u00b7 once a minute", "Heals you half your health, untouchable for 1.5s.")]),
+    "Veridian Wyrmhide": ("ToxicScales", [("When Hit", "Toxic Scales \u00b7 2s cooldown", "Enemies within 3 tiles burn for 240 over 3s.")]),
+    "Azure Tempest Seal": ("Stormcall", [("On Use", "Stormcall", "Calls lightning on up to 4 enemies near the target, 350 damage each.")]),
+    "Wyrmfire Katana": ("Ignition", [("On Hit", "Ignition \u00b7 every 3rd hit", "Sets the enemy alight, burning for half the hit over 2s.")]),
+    "Obsidian Wyrmplate": ("ObsidianShell", [("Passive", "Obsidian Shell \u00b7 back 8s after it breaks", "A shell takes the whole of the next shot.")]),
+    "Orb of the Drowned Tide": ("Undertow", [("On Use", "Undertow", "Enemies within 3.5 tiles of the target are Slowed for 3s, on top of its armor shred.")]),
+    "Bulwark of Bes": ("GuardiansOath", [("On Use", "Guardian's Oath", "Everyone within 5 tiles gets +10 Defense for 4s.")]),
+    "Tome of the Night Sky": ("Starlight", [("On Use", "Starlight", "Everyone within 6 tiles gets +8 Attack for 4s.")]),
+    "Crown of Geb": ("Earthshaker", [("On Use", "Earthshaker", "Shakes the earth: 400 damage to every enemy within 4 tiles.")]),
+    "Scepter of the Ivory Wyvern": ("WyvernsFury", [("On Use", "Wyvern's Fury \u00b7 0.5s after", "A second storm strikes the 3 enemies nearest the target for 300 each.")]),
+    "Snare of the Bridge Sentinel": ("Blobomb", [("On Use", "Blobomb", "Throws a Blobomb at the target as well: 2s later it bursts for 700 damage to every enemy within 3 tiles.")]),
+    "Twilight Cataclysm": ("FireAndIce", [("On Use", "Fire and Ice \u00b7 each cast in turn", "Fire burns the enemies within 3.5 tiles of the target for 450 over 3s, then ice hits them for 250 and Slows them for 3s.")]),
+    "Shroud of the Forgotten King": ("Forgotten", [("On Use", "Forgotten", "The Realm forgets you: for 5s your shots deal a fifth more, ignoring Defense.")]),
+    "Bracer of the Elder Guardian": ("Bulwark", [("When Hit", "Bulwark \u00b7 below half your health \u00b7 20s cooldown", "+12 Defense for 5s.")]),
+    "The Eclipsed Gemstone": ("Eclipse", [("On Kill", "Eclipse", "Restores 15 MP.")]),
+    "The Remembered Crown": ("KingsWill", [("On Ability Use", "King's Will", "+8 Attack for 3s.")]),
+    "Seal of the Risen Colossus": ("MarblePillars", [("On Use", "Marble Pillars", "Raises four marble pillars round you for 5s: each second every pillar strikes the enemies within 2.5 tiles of it for 150.")]),
+    "Skull of the Final Ritual": ("Pentagram", [("On Use", "Pentagram", "Draws a pentagram on the target: its five points burst one after another for 120 each to enemies within 3 tiles, then its heart erupts for 400, ignoring Defense, and Curses them for 3s.")]),
+    "Bow of the Event Horizon": ("Singularity", [("On Hit", "Singularity \u00b7 every 10th hit", "Opens a singularity on the enemy for 3s: twice a second it deals 120, ignoring Defense, to every enemy within 3 tiles and Slows them.")]),
+    "Lodestone of the Halls": ("MarbleStance", [("Passive", "Marble Stance \u00b7 standing still for 1.5s", "Turns you to marble: Armored until you move.")]),
+    "Ring of the Blood Pact": ("BloodPact", [("Passive", "Blood Pact \u00b7 below half your health", "Your shots deal 15% more, ignoring Defense.")]),
+    "The Hollow Sourcestone": ("Entropy", [("Passive", "Entropy \u00b7 every 5s", "Breaks the armor of the enemy nearest you within 6 tiles for 2s.")]),
+    "Halo of the Ghost Bride": ("Vow", [("Passive", "Eternal Vow \u00b7 each player once every 45s", "A hit that would kill a player in its forcefield leaves them at 1 health, untouchable for 1.5s.")]),
+    "The Gravekeeper's Censer": ("GraveFlames", [("On Use", "Grave Flames", "Lights three blue flames round you for 9s: each rushes the nearest enemy within 5 tiles and bursts for 300, ignoring Defense.")]),
+    "Pestilence of Skuld": ("Contagion", [("On Kill", "Contagion \u00b7 3 times a throw", "An enemy that dies poisoned by it bursts into a new cloud where it fell, half as strong, which spreads in turn.")]),
+    "Scroll of the Unwilling": ("Unwilling", [("Passive", "The Unwilling \u00b7 3 at most", "Enemies that die within 4 tiles of your summons rise as Unwilling Thralls for 8s: frozen husks that fight for you and shatter into slowing ice when they fall apart.")]),
 }
 # drops of one season only (a SeasonalThreshold), which the second roll leaves out
 SEASONAL = {"Ice Crown"}
@@ -571,18 +573,20 @@ def build_uts(objects, types, root, first_cell):
                 for old in p.findall("ParticleTrail"):
                     p.remove(old)
                 el(p, "ParticleTrail", TRAILS[name])
-        power, title, what = POWERS[name]
+        power, rows = POWERS[name]
         el(item, "RelicPower", power)
         info = item.find("ExtraTooltipData")
         if info is None:
             info = el(item, "ExtraTooltipData")
-        el(info, "EffectInfo", name=title, description=what)
         who = bare(name_of(objects[boss]))
         if name in ALSO_ELDER:
-            drop = " Dropped by the Elder %s, and more often by the Empowered one." % who
+            drop = "the Elder %s, and more often the Empowered one" % who
         else:
-            drop = (" Dropped by the Empowered " if empowered else " Dropped by the Elder ") + who + "."
-        el(item, "Description", desc + drop)
+            drop = ("the Empowered " if empowered else "the Elder ") + who
+        el(info, "EffectInfo", name="Drop location", description=drop)
+        for trigger, when, what in rows:
+            el(info, "EffectInfo", name=trigger, when=when, description=what)
+        el(item, "Description", desc.strip())
         el(item, "BagType", 6)
         el(item, "FameBonus", 7)
         el(item, "feedPower", 1200)
@@ -708,7 +712,7 @@ def build(objects, types):
                              "form: stronger, faster and richer in loot.")
     el(relic, "ExtraTooltipData")
     info = relic.find("ExtraTooltipData")
-    el(info, "EffectInfo", name="On use", description="Raises a fallen Elder boss in its Empowered form (within 3 tiles)")
+    el(info, "EffectInfo", name="On Use", description="Raises a fallen Elder boss in its Empowered form, within 3 tiles.")
     el(relic, "Sound", "use_key")
     el(relic, "Consumable")
     el(relic, "BagType", 9)

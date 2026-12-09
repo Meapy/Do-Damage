@@ -183,7 +183,7 @@
       </Texture>
       <SlotType>10</SlotType>
       <ExtraTooltipData>
-         <EffectInfo name="Cooldown" description="20 seconds"/>
+        <EffectInfo name="Cooldown" description="20s"/>
       </ExtraTooltipData>
       <Description>The Pets of Tomorrow in your very own pocket! Available to those who survived the great Pet Bug of March 2017.</Description>
       <Sound>use_potion</Sound>

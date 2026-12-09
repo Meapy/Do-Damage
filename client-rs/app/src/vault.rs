@@ -729,7 +729,6 @@ impl Vault {
         }
         if let Some((place, item, imprints)) = self.hover {
             let mut lines = crate::hud::item_tooltip_imprinted(ui.data, item, me, SlotKind::Shop, imprints);
-            lines.extend(crate::hud::imprint_lines(ui.data, item, imprints, me));
             if let Place::Chest(chest, _) = place {
                 lines.push(crate::hud::Line::gap());
                 lines.push(crate::hud::Line::new(&tf!("In {found}", found = self.name(chest)), 12.0, true, color::GOOD));

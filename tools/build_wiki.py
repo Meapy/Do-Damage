@@ -1242,10 +1242,9 @@ class Gen:
                 rows.append(("Its item", ": ".join([bits[0], ", ".join(bits[1:])]) if len(bits) > 1 else bits[0]))
                 if eq:
                     rows.append(("On equip", esc(eq)))
-                for info in ut["el"].iter("EffectInfo"):
-                    name, what = (info.get("name") or "").strip(), (info.get("description") or "").strip()
-                    if name and what and ut["el"].find("RelicPower") is not None:
-                        rows.append(("Power", "<strong>%s</strong>: %s" % (esc(name), esc(what))))
+                if ut["el"].find("RelicPower") is not None:
+                    for trigger, when, what in wiki_gear.tooltip_rows(ut["el"])["powers"]:
+                        rows.append(("Power", "<strong>%s</strong>: %s" % (esc(wiki_gear.power_head(trigger, when)), esc(what))))
             own = [(i, c) for i, c in b["loot"] if i != b.get("item")]
             ut_chance = next((c for i, c in b["loot"] if i == b.get("item")), None)
             # (a cloth's name is a client string, {textiles.Large_Rainbow_Cloth}: its id reads better)
@@ -1343,10 +1342,8 @@ class Gen:
             kind = wd.SLOT_NAMES.get(it["slot"], it["kind"])
             power = []
             if it["el"].find("RelicPower") is not None:
-                for info in it["el"].iter("EffectInfo"):
-                    n, what = (info.get("name") or "").strip(), (info.get("description") or "").strip()
-                    if n and what:
-                        power.append('<p class="nx-power"><span>%s</span>%s</p>' % (esc(n), esc(what)))
+                for trigger, when, what in wiki_gear.tooltip_rows(it["el"])["powers"]:
+                    power.append('<p class="nx-power"><span>%s</span>%s</p>' % (esc(wiki_gear.power_head(trigger, when)), esc(what)))
             base = ""
             if b.get("itemBase"):
                 base = '<p class="nx-base">Built on %s at <b>%s&times;</b> its strength</p>' % (

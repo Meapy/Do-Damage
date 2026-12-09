@@ -1284,7 +1284,7 @@
 			<Index>0x18</Index>
 		</Texture>
 		<SlotType>25</SlotType>
-		<Description>The Hour Keeper's star. Thrown, it pours out the keeper's flower where you stand: thirty sparks of the hour in six streams, each looping out and back as the flower turns, 200 each through any armour. The flower stays where it was cast.</Description>
+		<Description>The Hour Keeper's star, still keeping the hours.</Description>
 		<ActivateOnEquip stat="26" amount="12">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
@@ -1292,8 +1292,9 @@
 		<MpCost>100</MpCost>
 		<Cooldown>3</Cooldown>
 		<ExtraTooltipData>
-			<EffectInfo name="Sparks" description="30, in six streams" />
-			<EffectInfo name="Flower" description="5 sqrs across, where it was cast" />
+			<EffectInfo name="Sparks" description="30, in 6 streams" />
+			<EffectInfo name="Flower" description="5 tiles across, where it was cast" />
+			<EffectInfo name="On Use" when="Turning Hours" description="The keeper's flower opens where you stand, each stream of sparks looping out and back as it turns." />
 		</ExtraTooltipData>
 		<Projectile id="0">
 			<ObjectId>Golden Hour</ObjectId>
@@ -1316,7 +1317,7 @@
 			<Index>0x19</Index>
 		</Texture>
 		<SlotType>5005</SlotType>
-		<Description>The Starwright's hammer, cast as a cannon. You brace for half a second as its cone glows red-hot on the ground ahead, then four waves of forge sparks roll out along it, each between the last one's, 90 each through any armour: about 7,200 on a boss you stand on.</Description>
+		<Description>The Starwright's hammer, cast as a cannon.</Description>
 		<ActivateOnEquip stat="26" amount="5">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="27" amount="5">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="28" amount="9">IncrementStat</ActivateOnEquip>
@@ -1325,8 +1326,9 @@
 		<Usable />
 		<MpCost>110</MpCost>
 		<ExtraTooltipData>
-			<EffectInfo name="Brace" description="paralysed for 0.5 secs" />
+			<EffectInfo name="Brace" description="Paralyzed for 0.5s" />
 			<EffectInfo name="Waves" description="4, of 11 and 10 sparks, 80° wide" />
+			<EffectInfo name="On Use" when="Star-Forge" description="You brace as its cone glows red-hot on the ground ahead, then the waves of forge sparks roll out along it, each between the last one's: about 7,200 on a boss you stand on." />
 		</ExtraTooltipData>
 		<Projectile id="0">
 			<ObjectId>Forge Spark</ObjectId>
@@ -1348,7 +1350,7 @@
 			<Index>0x1a</Index>
 		</Texture>
 		<SlotType>12</SlotType>
-		<Description>The Weigher's seal. Its Feather lifts everyone near you: Damaging, Speedy, more Wisdom and a heal, as the finest seals give. Used when you're under 30% of your health, its Heart weighs in as well: you're healed to full, with more Vitality and health, Damaging and Armored for 6 s. Then the heart rests for 30 s.</Description>
+		<Description>The Weigher's seal: the Feather lifts, the Heart weighs.</Description>
 		<ActivateOnEquip stat="28" amount="10">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
@@ -1359,7 +1361,7 @@
 		<Activate stat="27" amount="10" duration="4.5" range="6.5" noStack="true" useWisMod="true">StatBoostAura</Activate>
 		<Activate range="6.5" amount="165" useWisMod="true">HealNova</Activate>
 		<ExtraTooltipData>
-			<EffectInfo name="The heart" description="under 30% health: healed to full, +20 VIT, +200 HP, Damaging and Armored for 6 secs; rests 30 secs" />
+			<EffectInfo name="On Use" when="The Heart · under 30% health · 30s cooldown" description="You're healed to full, with +20 Vitality and +200 HP, and Damaging and Armored for 6s." />
 		</ExtraTooltipData>
 		<RelicPower>Weighing</RelicPower>
 		<BagType>6</BagType>
@@ -1373,16 +1375,17 @@
 			<Index>0x1b</Index>
 		</Texture>
 		<SlotType>5</SlotType>
-		<Description>The Warden's wall, raised on a shield. A wall of Oryx's marble three squares across rises a square in front of you, across your aim, and nothing shoots through it, theirs or yours. It holds back 800 damage, with 40 defense against every shot, and stands 8 s. If it breaks, each of its squares hurls three slams of the seal down a straight line at the strongest enemy near it, 500 each through any armour. The shield is ready again 3 s after the wall falls.</Description>
+		<Description>The Warden's wall, raised on a shield.</Description>
 		<ActivateOnEquip stat="21" amount="4">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="28" amount="4">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="80">IncrementStat</ActivateOnEquip>
 		<Usable />
 		<MpCost>100</MpCost>
 		<ExtraTooltipData>
-			<EffectInfo name="Wall" description="3 sqrs across, holds back 800 damage, 40 defense" />
-			<EffectInfo name="Broken" description="each square fires 3 slams at the enemy with the most health" />
-			<EffectInfo name="Stands" description="8 secs; ready 3 secs after it falls" />
+			<EffectInfo name="Wall" description="3 tiles across, holds back 800 damage, 40 Defense" />
+			<EffectInfo name="Stands" description="8s; ready again 3s after it falls" />
+			<EffectInfo name="On Use" when="Broken Wall" description="A wall of Oryx's marble rises a tile in front of you, across your aim, and nothing shoots through it, theirs or yours." />
+			<EffectInfo name="On Use" when="Broken Wall · if it breaks" description="Each of its squares hurls 3 slams of the seal down a straight line at the enemy with the most health near it." />
 		</ExtraTooltipData>
 		<Projectile id="0">
 			<ObjectId>Seal Slam</ObjectId>
@@ -1404,7 +1407,7 @@
 			<Index>0x1c</Index>
 		</Texture>
 		<SlotType>128</SlotType>
-		<Description>Having given up all hope of summons, he cloned himself. Two of your ka step out beside you and keep close, walking where you walk and firing what you fire, at half the damage. They drink 10 mana a second, and while they're out nothing gives you mana back, not your pet nor a potion; use the scroll again to send them back. When your mana runs dry they fade, and the scroll rests for 8 s.</Description>
+		<Description>Having given up all hope of summons, he cloned himself.</Description>
 		<ActivateOnEquip stat="0" amount="30">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="90">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="27" amount="15">IncrementStat</ActivateOnEquip>
@@ -1412,8 +1415,9 @@
 		<MpCost>0</MpCost>
 		<ExtraTooltipData>
 			<EffectInfo name="Clones" description="2, at half your damage" />
-			<EffectInfo name="Mana" description="10 a second while they're out, none regained" />
-			<EffectInfo name="Rest" description="8 secs when your mana runs dry" />
+			<EffectInfo name="Mana" description="−10 MP a second while they're out, none regained" />
+			<EffectInfo name="Rest" description="8s when your mana runs dry" />
+			<EffectInfo name="On Use" when="Ka" description="Two of your ka step out beside you and keep close, walking where you walk and firing what you fire. Use it again to send them back; when your mana runs dry they fade." />
 		</ExtraTooltipData>
 		<RelicPower>Ka</RelicPower>
 		<BagType>6</BagType>

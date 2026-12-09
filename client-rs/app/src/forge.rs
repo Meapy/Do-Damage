@@ -158,24 +158,6 @@ pub(crate) fn slot_name(t: i32) -> &'static str {
         6 => tr("Leather"),
         7 => tr("Heavy"),
         9 => tr("Ring"),
-        24 => tr("Katana"),
-        25 => tr("Shuriken"),
-        // the Doomed Realms classes' slots, which the HUD's names leave as "Item"
-        27 => tr("Wakizashi"),
-        28 => tr("Lute"),
-        30 => tr("Pearl"),
-        32 => tr("Turret"),
-        36 => tr("Dual Blades"),
-        37 => tr("Jacket"),
-        126 => tr("Halo"),
-        128 => tr("Scroll"),
-        130 => tr("Fountain"),
-        132 => tr("Censer"),
-        134 => tr("Scepter"),
-        136 => tr("Wings"),
-        200 => tr("Fists"),
-        5000 => tr("Oceanic Spell"),
-        5005 => tr("Cannon"),
         _ => crate::hud::slot_type_name(t),
     }
 }
@@ -951,7 +933,6 @@ impl Forge {
                 lines.push(crate::hud::Line::gap());
                 lines.push(crate::hud::Line::new(&tf!("From your vault ({n} there)", n), 12.0, true, color::GOOD));
             }
-            lines.extend(crate::hud::imprint_lines(ui.data, item, self.hover_imprints, me));
             crate::hud::draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
         }
     }

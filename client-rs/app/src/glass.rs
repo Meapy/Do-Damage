@@ -786,8 +786,7 @@ impl Glass {
         self.draw_chat(ui, [r[0] + r[2] - pad - chat_w, top, chat_w, r[1] + r[3] - top - pad], s, game_chat, me, mouse, now);
 
         if let Some((item, imprints)) = hovered {
-            let mut lines = crate::hud::item_tooltip_imprinted(ui.data, item, me_obj, crate::hud::SlotKind::Shop, imprints);
-            lines.extend(crate::hud::imprint_lines(ui.data, item, imprints, me_obj));
+            let lines = crate::hud::item_tooltip_imprinted(ui.data, item, me_obj, crate::hud::SlotKind::Shop, imprints);
             crate::hud::draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
         }
     }

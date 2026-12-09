@@ -737,6 +737,22 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Every item's tooltip in one standard** (2026-12-09, 2.7.3; the Rust client's `itemtip.rs`,
+  `hud.rs` `slot_type_name`, `forge.rs`; every item XML in both copies; `tools/wiki_gear.py`,
+  `tools/build_wiki.py`, `website/style.css`; the content generators `build_ascended_items.py`,
+  `build_black_between.py`, `build_crucible.py`, `build_duat.py`, `build_realm_lines.py`,
+  `build_resurrection.py`): the tooltip lays out every item in nine parts, in order: name and
+  tag; numbers (blue where the reader's stats, imprints or corruption change them, ▲/▼ against
+  what's worn); keywords; MP cost and cooldown; powers, each led by its trigger (On Use, On Hit,
+  When Hit, On Kill, On Ability Use, While Held, When Released, Passive, "Every 2nd Shot");
+  On Equip; imprint and corruption bands; Details (short, all of it with Shift); flavour and the
+  footer (Soulbound, Untradeable, who uses it, how, Sprite by). The XML's `<Description>` is
+  flavour only; what it said of an item's workings is in its `<ExtraTooltipData>` (`EffectInfo`
+  with `name` a trigger and `when` its power's name, chance, condition or cooldown; rows; `Details`;
+  `<Keyword>`), sprite credits are `<SpriteBy>`, times read "3s" or "15 min" and distances
+  "N tiles". The format is in source/AGENTS.md, "Content". The wiki's gear cards show the same
+  rows, keywords and powers, and tag Oryx's top gear Enthroned as the game does. Client and
+  website only: the world server reads none of this text.
 - **A ghost earns nothing after its death** (2026-12-09, 2.7.3; `DamageCounter.Death`,
   `Client.Save`): a kill near a ghost at its grave no longer gives it experience, fame, assists,
   quest or quest book progress, and a ghost moving on doesn't save its dead character again (the

@@ -39,7 +39,7 @@ GROUPS = [
     ("set", "Set pieces (ST): future additions", "ST",
      "One piece of a set of four for one class: weapon, ability, armor and ring. None can be found for now."),
     ("legendary", "Legendary", "Legendary", "Rare untiered items with the gold slot edge."),
-    ("ascended", "Untiered (UT): Ascended", "Ascended",
+    ("ascended", "Untiered (UT): Enthroned", "Enthroned",
      "Oryx the Ascended God's own gear, with the red slot edge: nothing drops it, the Divine Forge makes it from his top tier and an Ascended shard."),
     ("ethereal", "Ethereal", "Ethereal", "Rare untiered items with the gold slot edge."),
     ("reward", "Reward items", "Reward", "Given by the staff as rewards: nothing drops or sells them."),
@@ -55,6 +55,57 @@ ALWAYS_SHOWN = {"Ring": REWORKED, "Dagger": REWORKED, "Bow": REWORKED, "Staff": 
 PLURAL = {"Staff": "Staves", "Dual Blades": "Dual Blades", "Shuriken": "Shuriken", "Wakizashi": "Wakizashi",
           "Leather armor": "Leather armor", "Heavy armor": "Heavy armor"}
 STAT = {0: "HP", 3: "MP", 20: "Att", 21: "Def", 22: "Spd", 26: "Vit", 27: "Wis", 28: "Dex"}
+# the words an item's power starts with (client-rs itemtip.rs TRIGGERS), and "Every 2nd Shot"
+TRIGGERS = ("On Use", "On Shoot", "On Hit", "When Hit", "On Kill", "On Ability Use", "While Held", "When Released",
+            "Passive")
+EVERY_NTH_SHOT = re.compile(r"^Every \d+(st|nd|rd|th) Shot$")
+
+
+def is_trigger(name):
+    return name in TRIGGERS or bool(EVERY_NTH_SHOT.match(name))
+
+
+def tooltip_rows(el):
+    """An item's own tooltip rows (its <ExtraTooltipData>), read as the client reads them:
+    {"rows": [(label, [values])], "keywords": [...], "powers": [(trigger, when, text)],
+    "details": [...]}. A row with no label is a sentence; one with no values a heading."""
+    out = {"rows": [], "keywords": [], "powers": [], "details": []}
+    extra = el.find("ExtraTooltipData")
+    if extra is None:
+        return out
+    last_was_row = False
+    for info in extra:
+        if info.tag == "Keyword":
+            k = (info.text or "").strip()
+            if k and k not in out["keywords"]:
+                out["keywords"].append(k)
+            continue
+        if info.tag != "EffectInfo":
+            continue
+        name = (info.get("name") or "").strip()
+        text = (info.get("description") or "").strip()
+        when = (info.get("when") or "").strip()
+        if is_trigger(name):
+            out["powers"].append((name, when, text))
+        elif name == "Details":
+            if text:
+                out["details"].append(text)
+        elif name and text:
+            out["rows"].append((name, [text]))
+            last_was_row = True
+        elif text and last_was_row:
+            out["rows"][-1][1].append(text)
+        elif text:
+            out["rows"].append(("", [text]))
+        elif name:
+            out["rows"].append((name, []))
+            last_was_row = False
+    return out
+
+
+def power_head(trigger, when):
+    """A power's lead: "On Hit · Dawn Blade · 10% chance"."""
+    return " \u00b7 ".join(x for x in (trigger, when) if x)
 STAT_ORDER = list(STAT.values())
 ICON = 48  # px: 8px tiles at 6x, 16px tiles at 3x
 SPECIAL_EDGE = "#FFC800"
@@ -467,13 +518,6 @@ class Gear:
             t = self.effect(a, share)
             if t and t not in out:
                 out.append(t)
-        # what a thrown helper does, as its tooltip says (the Cave Dweller Trap's sentry, the Trap of
-        # the Vile Spirit's ships)
-        if any((a.text or "").strip() == "ObjectToss" for a in it["el"].findall("Activate")):
-            for info in it["el"].iter("EffectInfo"):
-                name, desc = (info.get("name") or "").strip(), (info.get("description") or "").strip()
-                if name and desc and name not in ("Trap",):
-                    out.append("%s: %s" % (name, desc[0].lower() + desc[1:]))
         # a plane walk (a teleport that makes you invisible) waits until you've been seen for half a
         # second (Player.UseItem.cs, PlaneWalks); not an Empowered boss's item (the Planar Rift)
         acts = it["el"].findall("Activate")
@@ -658,25 +702,16 @@ class Gear:
             # Condemned taking CondemnedPercent (5%) more damage; each that dies gives everyone who hurt it (and the King) a stack of
             # Tribute, TributeDamage a shot past defense, up to TributeMax, fading one a second
             # TributeHoldMs after the last; the King's mana for the first TributeMpKills a decree
-            # the Ice Tomb's Edict: `condEffect`/`condDuration` on all it Condemns, and `spread`
-            # (SpreadDecree): a Condemned enemy that falls Condemns those round it
+            # the Ice Tomb's Edict: `condEffect`/`condDuration` on all it Condemns. Its Winter's Edict
+            # (`spread`) and the Elder Shatters' scepter's Royal Guard (`guard`) are told in the items'
+            # own rows (their <ExtraTooltipData>, tooltip_rows)
             slowed = (", and Slowed for %ss" % n("condDuration")) if g("condEffect") == "Slowed" and g("condDuration") else ""
-            spread = ("; Winter's Edict: each Condemned enemy that falls Condemns every enemy within %s tiles of it "
-                      "for the rest of the decree%s, and those spread it again when they fall"
-                      % (n("spread"), " (Slowed too)" if slowed else "")) if g("spread") else ""
-            # the Elder Shatters' scepter: `guard` (Player.RoyalGuard.cs, TomLeapReach, TomSlamDamage,
-            # TomSlamRadius, TomSlamBrokenMs)
-            guard = ("; the Royal Guard: every decree calls Tom and Jerry, the Forgotten King's two statues, to "
-                     "fight at your side until %ss after your last decree, both going for the Condemned first: Tom "
-                     "marches on them with rings of stone and bursts of fire, and leaps onto each seal that lands "
-                     "within 14 tiles of him (420 damage within 2.5 tiles, their armor broken for 3s); Jerry circles "
-                     "you, firing at them" % n("guard")) if g("guard") else ""
             return ("calls the royal seal down where you aim (up to %s tiles): %s damage within %s tiles, and the "
                     "enemies under it are Condemned for %ss, taking 5%% more damage from everyone%s; each "
                     "Condemned enemy that falls gives everyone who hurt it, and you, a stack of Tribute: +10 "
                     "damage on every shot, past defense, up to 10 stacks, fading one a second 10s after the "
-                    "last; the first three of each decree also restore %s MP to you%s"
-                    % (n("maxDistance", "9"), n("impactDamage"), n("radius"), n("duration"), slowed, n("tributeMp"), spread + guard))
+                    "last; the first three of each decree also restore %s MP to you"
+                    % (n("maxDistance", "9"), n("impactDamage"), n("radius"), n("duration"), slowed, n("tributeMp")))
         if e == "DeepMaw":
             # a Sharklord's oceanic spell (Player.Maw.cs): FinPathWidth, BiteDamage, FeedMax,
             # BiteFrenzyMax, FrenzyMax, FrenzySpeed/FrenzyDex, MegalodonPercent, MegalodonBleedPercent
@@ -741,18 +776,28 @@ class Gear:
         nums = self.numbers(it)
         if nums:
             rows.append('<p class="it-nums">%s</p>' % " <span class=\"sep\">&middot;</span> ".join(nums))
+        # its own rows, keywords, powers and details, in the tooltip's order (client-rs itemtip.rs)
+        tip = tooltip_rows(it["el"])
+        for label, values in tip["rows"]:
+            if not values:
+                rows.append('<p class="it-line it-head">%s</p>' % h.esc(label))
+            elif label:
+                rows.append('<p class="it-line"><span>%s</span> %s</p>' % (h.esc(label), "<br>".join(map(h.esc, values))))
+            else:
+                rows.append('<p class="it-line">%s</p>' % h.esc(values[0]))
+        if tip["keywords"]:
+            rows.append('<p class="it-kw">%s</p>' % "".join("<span>%s</span>" % h.esc(k) for k in tip["keywords"]))
         fx = self.effects(it)
         if fx:
             rows.append('<p class="it-line"><span>On use</span> %s</p>' % h.esc(fx[0].upper() + fx[1:]))
+        for trigger, when, what in tip["powers"]:
+            rows.append('<p class="it-line it-power"><span>%s</span>%s%s</p>' % (
+                h.esc(trigger), ' <em>%s</em>' % h.esc(when) if when else "", " " + h.esc(what) if what else ""))
         eq = self.on_equip(it)
         if eq:
             rows.append('<p class="it-line it-eq"><span>On equip</span> %s</p>' % h.esc(eq))
-        # an Empowered boss's item's power (<RelicPower>, named and told in its tooltip's EffectInfo)
-        if it["el"].find("RelicPower") is not None:
-            for info in it["el"].iter("EffectInfo"):
-                name, what = (info.get("name") or "").strip(), (info.get("description") or "").strip()
-                if name and what:
-                    rows.append('<p class="it-line"><span>%s</span> %s</p>' % (h.esc(name), h.esc(what)))
+        for what in tip["details"]:
+            rows.append('<p class="it-line it-detail">%s</p>' % h.esc(what))
         desc = it["desc"].strip()
         if desc:
             rows.append('<p class="it-desc">%s</p>' % h.esc(desc))
@@ -781,9 +826,12 @@ class Gear:
         nums = ", ".join(self.numbers(it)).replace("&ndash;", "-").replace("&times;", "x")
         if nums:
             bits.append(re.sub(r"<[^>]+>", "", nums))
-        for x in (self.effects(it), self.on_equip(it), it["desc"]):
+        tip = tooltip_rows(it["el"])
+        own = ["%s %s" % (label, " ".join(values)) for label, values in tip["rows"]] + tip["keywords"]
+        own += ["%s %s" % (power_head(t, w), what) for t, w, what in tip["powers"]]
+        for x in [self.effects(it)] + own + [self.on_equip(it), it["desc"]]:
             if x:
-                bits.append(x)
+                bits.append(x.strip())
         return re.sub(r"\s+", " ", ". ".join(bits)).strip()[:220]
 
     # --- lists --------------------------------------------------------------------------------
