@@ -607,16 +607,16 @@ def whites(types, s16):
 _SEAL_AURA = {"duration": 4.5, "range": 6.5, "target": "player", "center": "player", "useWisMod": "true"}
 ABILITIES = {
     "Star of the Turning Hours": (25, 100, 3, [("VIT", 12), ("HP", 60), ("MP", 60)], "TurningHours",
-        "The Hour Keeper's star. Thrown, it pours out the keeper's flower where you stand: twenty sparks of "
-        "the hour in four streams, each looping out and back as the flower turns, 200 each through any "
+        "The Hour Keeper's star. Thrown, it pours out the keeper's flower where you stand: thirty sparks of "
+        "the hour in six streams, each looping out and back as the flower turns, 200 each through any "
         "armour. The flower stays where it was cast.",
         [], [mine(0, "Golden Hour", 200, 110, 1400, turn=257, piercing=True)],
-        [("Sparks", "20, in four streams"), ("Flower", "5 sqrs across, where it was cast")]),
+        [("Sparks", "30, in six streams"), ("Flower", "5 sqrs across, where it was cast")]),
     "Cannon of the Star-Forge": (5005, 110, 0, [("VIT", 5), ("WIS", 5), ("DEX", 9), ("HP", 60), ("MP", 60)], "StarForge",
         "The Starwright's hammer, cast as a cannon. You brace for half a second as its cone glows red-hot "
         "on the ground ahead, then four waves of forge sparks roll out along it, each between the last "
-        "one's, 64 each through any armour: about 5,000 on a boss you stand on.",
-        [], [mine(0, "Forge Spark", 64, 90, 1100, piercing=True)],
+        "one's, 90 each through any armour: about 7,200 on a boss you stand on.",
+        [], [mine(0, "Forge Spark", 90, 90, 1100, piercing=True)],
         [("Brace", "paralysed for 0.5 secs"), ("Waves", "4, of 11 and 10 sparks, 80\u00b0 wide")]),
     "Seal of the Weighing": (12, 100, 0, [("DEX", 10), ("HP", 60), ("MP", 60)], "Weighing",
         "The Weigher's seal. Its Feather lifts everyone near you: Damaging, Speedy, more Wisdom and a heal, "
@@ -628,15 +628,23 @@ ABILITIES = {
          ("StatBoostAura", {"stat": 27, "amount": 10, "duration": 4.5, "range": 6.5, "noStack": "true", "useWisMod": "true"}),
          ("HealNova", {"range": 6.5, "amount": 165, "useWisMod": "true"})],
         [], [("The heart", "under 30% health: healed to full, +20 VIT, +200 HP, Damaging and Armored for 6 secs; rests 30 secs")]),
+    # broken, each square of its wall fires three of its shots down a line at the enemy with the
+    # most health near it (Player.DuatPowers.cs WallShatters)
     "Shield of the Broken Wall": (5, 100, 0, [("DEF", 4), ("DEX", 4), ("HP", 80)], "BrokenWall",
         "The Warden's wall, raised on a shield. A wall of Oryx's marble three squares across rises a square "
         "in front of you, across your aim, and nothing shoots through it, theirs or yours. It holds back "
-        "500 damage and stands 8 s; the shield is ready again 3 s after it falls.",
-        [], [], [("Wall", "3 sqrs across, holds back 500 damage"), ("Stands", "8 secs; ready 3 secs after it falls")]),
+        "800 damage, with 40 defense against every shot, and stands 8 s. If it breaks, each of its squares "
+        "hurls three slams of the seal down a straight line at the strongest enemy near it, 500 each "
+        "through any armour. The shield is ready again 3 s after the wall falls.",
+        [], [mine(0, "Seal Slam", 500, 140, 1100, piercing=True)],
+        [("Wall", "3 sqrs across, holds back 800 damage, 40 defense"),
+         ("Broken", "each square fires 3 slams at the enemy with the most health"),
+         ("Stands", "8 secs; ready 3 secs after it falls")]),
     "Scroll of the Ka": (128, 0, 0, [("HP", 30), ("MP", 90), ("WIS", 15)], "Ka",
         "Having given up all hope of summons, he cloned himself. Two of your ka step out beside you and keep "
         "close, walking where you walk and firing what you fire, at half the damage. They drink 10 mana a "
-        "second, and none comes back to you while they're out; use the scroll again to send them back. When "
+        "second, and while they're out nothing gives you mana back, not your pet nor a potion; use the "
+        "scroll again to send them back. When "
         "your mana runs dry they fade, and the scroll rests for 8 s.",
         [], [], [("Clones", "2, at half your damage"), ("Mana", "10 a second while they're out, none regained"),
                  ("Rest", "8 secs when your mana runs dry")]),

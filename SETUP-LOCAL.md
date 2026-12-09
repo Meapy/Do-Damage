@@ -737,6 +737,47 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Duat's whites retuned, the Vial's poison stacking, the Sharklord walking** (2026-12-09,
+  2.7.3; `tools/build_duat.py` `ABILITIES`, `Player.DuatPowers.cs`, `Player.cs` `Mana`,
+  `Player.UseItem.cs` `ActivateHealMp` and `HealDiscrete`, `HealPlayerMP.cs`, `PetHeal.cs`,
+  `Player.BetweenPowers.cs` `Splash`, `Enemy.cs` `Bleed`, `tools/build_black_between.py`,
+  `tools/draw_sharklord.py`, `tools/draw_pass_skins.py` `block`; regenerated: both copies of
+  `DuatObjects.xml` and `BlackBetweenObjects.xml`, the Sharklord's sheets in `custom/images`, block
+  20 of `doomed/images/players.png` and its mask):
+  - The Star of the Turning Hours pours `HourStreams` 6 streams of its 5 waves, 30 sparks (was 4,
+    20). The Cannon of the Star-Forge's Forge Sparks do 90 (were 64).
+  - The Shield of the Broken Wall's wall holds back 800 (`WallHolds`, was 500), each shot taking
+    off its damage less `WallDefense` 40, as a player's defense does (`WallHit`: never under a
+    tenth, all of it from a shot that pierces armour). Broken (not timed out), `WallShatters` finds
+    the enemy within 15 of its middle with the most health (not Invincible) and fires the shield's
+    new Projectile 0 (a Seal Slam, 500 through armour, speed 140 for 1.1 s, Attack and Wisdom as
+    an ability's) from half a square out of each square towards it, three volleys 120 ms apart,
+    each down its own straight line; only in the world the wall stood in, so a wall broken after
+    its owner left fires nothing.
+  - While the Scroll of the Ka's clones are out (`ManaHeld`), the `Mana` setter never raises mana
+    (`KaHoldsMana`), whatever sets it: pets, potions, heals, leveling. `ActivateHealMp`,
+    `HealDiscrete` and `HealPlayerMP` skip such a player rather than show a gain that isn't, and
+    `PetHeal` shows what it really gave (none). Before, a pet's mana heal kept the clones out for
+    good.
+  - The Vial of Cascading Dusk's splashes poison through `PoisonEnemy`, as every `PoisonGrenade`
+    does: each splash's poison its own timer and its own tick a second, so splashes and throws add
+    up. It was a pet's bleed (`Enemy.Bleed`): a throw's splashes added up through its `stack`
+    (gone), but the next throw started the bleed again and what the last still owed was lost. The
+    Vial no longer shows the Bleeding icon, as poisons show none. Pets' and other bleeds still
+    start again rather than stack.
+  - The Sharklord's 8 by 8 figures move as the King's do (`king.animate`, its `staff` poses naming
+    the hand): a hand swinging in and a shoulder turning as they walk, the staff held or dropped a
+    row, and leaning into their blows; before, only their feet moved. The Megalodon (16 by 16)
+    swings an arm a row each step, its trident bobbing, and its tail sweeps facing right (`walk`,
+    with `block`'s new `step_holds`: where the held weapon is on each step).
+  - The whites of the Black Between and the Duat are UTs on the wiki and in the Collection:
+    `wiki_data._load_behaviours` reads a loot chance given as a named `const double` (the Black
+    Between's `FamilyGear`), and `build_wiki.bosses_of` counts `duat_spoils` for the Duat; the
+    Collection (`collection.json`, rebuilt by `tools/build_collection.py`) gains them, and
+    whatever else the game gained since it was last built.
+  World server and client (the XML and the Sharklord's sheets) deploy together; an older client
+  shows the old tooltips and walk. Nobody is disconnected; nothing in Redis.
+
 - **Christmas Oryx replaces Oryx 1 through December** (2026-12-08;
   `OryxChain`, `World`, `Wmap`, `BehaviorDb.OryxChamber.cs`, `BehaviorDb.DoomedPets.cs`,
   `Player.UseItem.cs`, `ActivateEffect.cs`, `DoomedRealms.xml` in both copies,
@@ -892,8 +933,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   Dexterity. The Cloak gives Invulnerable 1.5 s (an `<Activate>`; its cooldown is still 1.5 s). The
   Vial: no ground marks before its splashes, the four round it 1.3 tiles out and the four more 2.2
   out (were 3.5 and 6.5; each 3 across, so both rings cover the middle), and one throw's bleeds add
-  up (`Enemy.Bleed`'s `stack`: what the running bleed still owed is added when the new one has the
-  same stack; another throw's starts again). The six drop at 1 in 75 each (was 1 in 100). World
+  up (`Enemy.Bleed`'s `stack`; since 2.7.3 each splash is a poison of its own, `PoisonEnemy`, and
+  throws add up too). The six drop at 1 in 75 each (was 1 in 100). World
   server and client (XML and the quiver's flight) deploy together; nothing in Redis.
 
 - **The Black Between's gear redrawn** (2026-12-07; `tools/black_between/items16.py`,
@@ -949,15 +990,15 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   numbers is in `Player.DuatPowers.cs`, by its `<RelicPower>`; `DuatRefusal` turns a use away
   (with a reason in chat), `DuatAbility` runs on a use:
   - **Star of the Turning Hours** (the Hour Keeper's; a Ninja's star, 100 MP, 3 s): the keeper's
-    flower poured out where it's cast, staying there as you move: four streams of five Golden
-    Hours, 200 each through armour, speed 110 for 1.4 s, each turning 257 degrees a second
+    flower poured out where it's cast, staying there as you move: six streams of five Golden
+    Hours (four before 2.7.3), 200 each through armour, speed 110 for 1.4 s, each turning 257 degrees a second
     (`<TurnRate>`, now on a player's shot: `ProjectileDesc.Turned`, and `ValidatedProjectile`
     checks hits along the circle; the Rust client already turned the Hour Keeper's). About 9,000 a
-    cast on the Training Dummy, where every spark hits.
+    cast on the Training Dummy with four streams, where every spark hits.
   - **Cannon of the Star-Forge** (the Starwright's; a Pirate's cannon, 110 MP): you're paralysed
-    0.5 s while its cone glows on the ground ahead, then four waves of Forge Sparks, 64 each
-    through armour, roll out 80 degrees wide, 11 and 10 by turns so each wave's are between the
-    last's: 5,124 a cast on the dummy for a maxed Pirate. The Realmforged Vile Spirit Cannon's
+    0.5 s while its cone glows on the ground ahead, then four waves of Forge Sparks, 90 each (64
+    before 2.7.3) through armour, roll out 80 degrees wide, 11 and 10 by turns so each wave's are between the
+    last's: 5,124 a cast on the dummy for a maxed Pirate at 64. The Realmforged Vile Spirit Cannon's
     stats, with 60 health and mana to its 61.
   - **Seal of the Weighing** (the Weigher's; a Paladin's seal, 100 MP): its Feather is the finest
     seal's (Damaging, Speedy, +10 Wisdom and a 165 heal round you, as `<Activate>`s); used under
@@ -968,16 +1009,17 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     new Warden's Wall across the aim, the middle one 1.5 squares ahead, a whole square a step
     straight across or on the diagonal, so they always join. `<Static/>` and
     `<EnemyOccupySquare/>`: every client stops shots on it, monsters' and players', and players
-    walk through. It holds back 500 of monsters' damage (`WardenWall`; the `OtherHit` of a shot on
-    a `WallStone` counts once however many clients saw it) and stands 8 s; the shield refuses
-    until 3 s after it falls.
+    walk through. It holds back 800 of monsters' damage, with 40 defense (500 and none before
+    2.7.3; `WardenWall`; the `OtherHit` of a shot on a `WallStone` counts once however many clients
+    saw it) and stands 8 s; broken, its squares fire on the strongest enemy near (`WallShatters`);
+    the shield refuses until 3 s after it falls.
   - **Scroll of the Ka** (the Mirror's; a Summoner's scroll, 0 MP, +30 health +90 MP +15
     Wisdom): two Ka of the Mirror (`KaClone`, wearing the player's look as a reflection does) keep
     close beside you and fire each weapon shot of yours at half its damage (`KaShoot`), at the
     enemy your shot is going for (`KaTarget`: the nearest within 1.5 squares of its line). They
-    drink 10 MP a second and none regenerates while they're out (`CanRegenerateMana`); used again,
-    the scroll sends them back; at 0 MP they fade and it rests 8 s. A pet's mana heal still
-    counts: the test stack's Lil' Oryx (about 12 a second) keeps them out. The Rust client draws a
+    drink 10 MP a second and none regenerates while they're out (`CanRegenerateMana`), nor comes
+    from anything else since 2.7.3 (`ManaHeld`); used again, the scroll sends them back; at 0 MP
+    they fade and it rests 8 s. The Rust client draws a
     `<KaClone/>` object pale violet and see-through.
   - **Essence Stabilizer**: used from the inventory, the account's Cosmic Anvil is stable for
     good (`anvilStable`): `Corruption.Roll` takes each value up 2 times in 3 (3 in 4 below zero),

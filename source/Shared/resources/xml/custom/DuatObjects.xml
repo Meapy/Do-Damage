@@ -1284,7 +1284,7 @@
 			<Index>0x18</Index>
 		</Texture>
 		<SlotType>25</SlotType>
-		<Description>The Hour Keeper's star. Thrown, it pours out the keeper's flower where you stand: twenty sparks of the hour in four streams, each looping out and back as the flower turns, 200 each through any armour. The flower stays where it was cast.</Description>
+		<Description>The Hour Keeper's star. Thrown, it pours out the keeper's flower where you stand: thirty sparks of the hour in six streams, each looping out and back as the flower turns, 200 each through any armour. The flower stays where it was cast.</Description>
 		<ActivateOnEquip stat="26" amount="12">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
@@ -1292,7 +1292,7 @@
 		<MpCost>100</MpCost>
 		<Cooldown>3</Cooldown>
 		<ExtraTooltipData>
-			<EffectInfo name="Sparks" description="20, in four streams" />
+			<EffectInfo name="Sparks" description="30, in six streams" />
 			<EffectInfo name="Flower" description="5 sqrs across, where it was cast" />
 		</ExtraTooltipData>
 		<Projectile id="0">
@@ -1316,7 +1316,7 @@
 			<Index>0x19</Index>
 		</Texture>
 		<SlotType>5005</SlotType>
-		<Description>The Starwright's hammer, cast as a cannon. You brace for half a second as its cone glows red-hot on the ground ahead, then four waves of forge sparks roll out along it, each between the last one's, 64 each through any armour: about 5,000 on a boss you stand on.</Description>
+		<Description>The Starwright's hammer, cast as a cannon. You brace for half a second as its cone glows red-hot on the ground ahead, then four waves of forge sparks roll out along it, each between the last one's, 90 each through any armour: about 7,200 on a boss you stand on.</Description>
 		<ActivateOnEquip stat="26" amount="5">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="27" amount="5">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="28" amount="9">IncrementStat</ActivateOnEquip>
@@ -1330,8 +1330,8 @@
 		</ExtraTooltipData>
 		<Projectile id="0">
 			<ObjectId>Forge Spark</ObjectId>
-			<MinDamage>64</MinDamage>
-			<MaxDamage>64</MaxDamage>
+			<MinDamage>90</MinDamage>
+			<MaxDamage>90</MaxDamage>
 			<Speed>90</Speed>
 			<LifetimeMS>1100</LifetimeMS>
 			<ArmorPiercing />
@@ -1373,16 +1373,25 @@
 			<Index>0x1b</Index>
 		</Texture>
 		<SlotType>5</SlotType>
-		<Description>The Warden's wall, raised on a shield. A wall of Oryx's marble three squares across rises a square in front of you, across your aim, and nothing shoots through it, theirs or yours. It holds back 500 damage and stands 8 s; the shield is ready again 3 s after it falls.</Description>
+		<Description>The Warden's wall, raised on a shield. A wall of Oryx's marble three squares across rises a square in front of you, across your aim, and nothing shoots through it, theirs or yours. It holds back 800 damage, with 40 defense against every shot, and stands 8 s. If it breaks, each of its squares hurls three slams of the seal down a straight line at the strongest enemy near it, 500 each through any armour. The shield is ready again 3 s after the wall falls.</Description>
 		<ActivateOnEquip stat="21" amount="4">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="28" amount="4">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="80">IncrementStat</ActivateOnEquip>
 		<Usable />
 		<MpCost>100</MpCost>
 		<ExtraTooltipData>
-			<EffectInfo name="Wall" description="3 sqrs across, holds back 500 damage" />
+			<EffectInfo name="Wall" description="3 sqrs across, holds back 800 damage, 40 defense" />
+			<EffectInfo name="Broken" description="each square fires 3 slams at the enemy with the most health" />
 			<EffectInfo name="Stands" description="8 secs; ready 3 secs after it falls" />
 		</ExtraTooltipData>
+		<Projectile id="0">
+			<ObjectId>Seal Slam</ObjectId>
+			<MinDamage>500</MinDamage>
+			<MaxDamage>500</MaxDamage>
+			<Speed>140</Speed>
+			<LifetimeMS>1100</LifetimeMS>
+			<ArmorPiercing />
+		</Projectile>
 		<RelicPower>BrokenWall</RelicPower>
 		<BagType>6</BagType>
 		<FameBonus>6</FameBonus>
@@ -1395,7 +1404,7 @@
 			<Index>0x1c</Index>
 		</Texture>
 		<SlotType>128</SlotType>
-		<Description>Having given up all hope of summons, he cloned himself. Two of your ka step out beside you and keep close, walking where you walk and firing what you fire, at half the damage. They drink 10 mana a second, and none comes back to you while they're out; use the scroll again to send them back. When your mana runs dry they fade, and the scroll rests for 8 s.</Description>
+		<Description>Having given up all hope of summons, he cloned himself. Two of your ka step out beside you and keep close, walking where you walk and firing what you fire, at half the damage. They drink 10 mana a second, and while they're out nothing gives you mana back, not your pet nor a potion; use the scroll again to send them back. When your mana runs dry they fade, and the scroll rests for 8 s.</Description>
 		<ActivateOnEquip stat="0" amount="30">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="90">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="27" amount="15">IncrementStat</ActivateOnEquip>

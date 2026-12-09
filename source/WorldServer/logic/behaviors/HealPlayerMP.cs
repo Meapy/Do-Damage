@@ -39,7 +39,7 @@ namespace WorldServer.logic.behaviors
                     var maxMp = entity.Stats[1];
                     var newMp = Math.Min(entity.Mana + _healAmount, maxMp);
 
-                    if (newMp != entity.Mana)
+                    if (newMp != entity.Mana && !entity.ManaHeld)
                     {
                         var n = newMp - entity.Mana;
 

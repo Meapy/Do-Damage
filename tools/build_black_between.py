@@ -412,7 +412,7 @@ ITEM_SPECS = {
     "Vial of Cascading Dusk": (18, 90, 0, [("ATT", 3), ("WIS", 3)], "CascadeDusk",
         _nb("Thrown, it splashes where it lands for 400, and 3,000 more over 6 s. The dusk spreads close "
             "round it, so all of it falls on what it lands on: four splashes for half that, then four more "
-            "for half again, each a shade darker, their poison adding up."),
+            "for half again, each a shade darker, their poison adding up, and another throw's on top of it."),
         [], [], {}),
 }
 

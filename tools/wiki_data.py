@@ -192,6 +192,14 @@ class Data:
             consts.update(re.findall(r'\bconst string (\w+)\s*=\s*"([^"]+)"\s*;', texts[path]))
         for path in paths:
             text = texts[path]
+            # a drop's chance named by a constant of the file (private const double FamilyGear =
+            # 1 / 75.0;, BehaviorDb.BlackBetween.cs): written in as its number
+            chances = {k: float(a) / (float(d) if d else 1) for k, a, d in re.findall(
+                r'\bconst double (\w+)\s*=\s*([0-9.]+)\s*(?:/\s*([0-9.]+))?\s*;', text)}
+            if chances:
+                text = re.sub(r'((?:ItemLoot|OnePlayerLoot)\(\s*(?:item:\s*)?"[^"]+"\s*,\s*(?:probability:\s*)?)([A-Za-z_]\w*)\b',
+                              lambda m: m.group(1) + repr(chances[m.group(2)]) if m.group(2) in chances else m.group(0),
+                              text)
             # a file's own loot lists (private static MobDrops[] CourtLoot() => new MobDrops[] {...}),
             # which its monsters call
             helpers = dict(re.findall(r'static MobDrops\[\]\s+(\w+)\(\)\s*=>\s*new MobDrops\[\]\s*\{(.*?)\};', text, re.S))

@@ -1050,6 +1050,10 @@ class Gen:
         for g in w["goals"]:
             if g not in found:
                 found.append(g)
+        # the Duat's script brings in Kheperu and his keepers, none of them on its map, and its own
+        # code gives their loot (DuatLoot)
+        if wid == "The Duat":
+            found += [m for m in self.d.duat_spoils() if m not in found]
         return found
 
     def boss(self, wid):
@@ -1083,9 +1087,7 @@ class Gen:
     def notable_loot(self, wid):
         items = []
         boss = self.boss(wid)[0]
-        # the Duat's keepers come by its script, and their whites by its own code (DuatLoot)
-        scripted = list(self.d.duat_spoils()) if wid == "The Duat" else []
-        for b in ([boss] if boss else []) + self.bosses_of(wid) + scripted:
+        for b in ([boss] if boss else []) + self.bosses_of(wid):
             for kind, oid, chance in self.d.drops(b):
                 if kind != "item":
                     continue

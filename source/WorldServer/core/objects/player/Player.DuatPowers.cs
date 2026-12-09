@@ -97,21 +97,22 @@ namespace WorldServer.core.objects
         // --- the Star of the Turning Hours ---
 
         // the Hour Keeper's flower poured out where the star was cast, staying there as you move:
-        // four streams of its golden loops, a wave every HourPourMs, each shot turning a whole circle
-        // in its life (<TurnRate>) and coming back, the streams turning clockwise as they pour; the
-        // first petal's tip towards where it was aimed (a shot turning clockwise circles to its right)
-        private const int HourWaves = 5, HourPourMs = 100;
+        // HourStreams streams of its golden loops, a wave every HourPourMs (thirty sparks), each shot
+        // turning a whole circle in its life (<TurnRate>) and coming back, the streams turning
+        // clockwise as they pour; the first petal's tip towards where it was aimed (a shot turning
+        // clockwise circles to its right)
+        private const int HourStreams = 6, HourWaves = 5, HourPourMs = 100;
         private const float HourTurn = 7 * MathF.PI / 180;
 
         private void TurningHours(Item item, Position aim)
         {
             var at = new Position(X, Y);
             var start = MathF.Atan2(aim.Y - Y, aim.X - X) - MathF.PI / 2;
-            DuatShoot(item, 0, at, Ring(4, start));
+            DuatShoot(item, 0, at, Ring(HourStreams, start));
             for (var w = 1; w < HourWaves; w++)
             {
                 var a = start + w * HourTurn;
-                After(w * HourPourMs, (world, t) => DuatShoot(item, 0, at, Ring(4, a)));
+                After(w * HourPourMs, (world, t) => DuatShoot(item, 0, at, Ring(HourStreams, a)));
             }
         }
 
@@ -119,8 +120,8 @@ namespace WorldServer.core.objects
 
         // the Starwright's hammer: you brace (paralysed) for ForgeBraceMs while its cone glows on
         // the ground where it's aimed; then four waves of sparks roll out along it, eighty degrees
-        // wide, each wave's between the last one's (42 sparks, about 5,000 on a boss you stand on
-        // for a maxed Pirate)
+        // wide, each wave's between the last one's (42 sparks of 90, about 7,200 on a boss you stand
+        // on for a maxed Pirate)
         private const int ForgeBraceMs = 500, ForgeWaveMs = 160, ForgeWaves = 4, ForgeSparks = 11;
         private const float ForgeWidth = 80 * MathF.PI / 180, ForgeReach = 9.9f;
 
@@ -186,8 +187,14 @@ namespace WorldServer.core.objects
 
         // a wall of Oryx's marble WallWidth squares across where it's aimed, a square in front of
         // you; nothing shoots through it, yours or theirs, and it holds back WallHolds of monsters'
-        // damage, falling after WallMs; the shield can raise another WallRestMs after it's gone
-        private const int WallHolds = 500, WallMs = 8000, WallRestMs = 3000;
+        // damage, each shot's less its WallDefense (as a player's defense takes it: never below a
+        // tenth, all of it from a shot that pierces armour), falling after WallMs; the shield can
+        // raise another WallRestMs after it's gone. Broken, each of its squares fires the shield's
+        // shot at the enemy with the most health near it, WallShards of them one after another
+        // down the same straight line
+        private const int WallHolds = 800, WallDefense = 40, WallMs = 8000, WallRestMs = 3000;
+        private const int WallShards = 3, WallShardMs = 120;
+        private const float WallTargetReach = 15;
         private const float WallAhead = 1.5f;
         private WardenWall _wall;
         private long _wallUntil, _wallReadyAt;
@@ -249,7 +256,8 @@ namespace WorldServer.core.objects
             var wall = stone.Wall;
             if (wall.Down || !wall.Stopped.Add((shot.ObjectId, shot.BulletId)))
                 return;
-            wall.Left -= shot.Damage;
+            var desc = shot.ProjectileDesc;
+            wall.Left -= desc != null && desc.ArmorPiercing ? shot.Damage : Math.Max(shot.Damage / 10, shot.Damage - WallDefense);
             if (wall.Left <= 0)
             {
                 WallGone(wall, true);
@@ -263,6 +271,8 @@ namespace WorldServer.core.objects
             if (wall.Down)
                 return;
             wall.Down = true;
+            // where it stood: shots on it are told by whoever sees them, so we may be gone by then
+            var stood = wall.Stones.Select(s => s.World).FirstOrDefault(w => w != null);
             foreach (var stone in wall.Stones)
                 if (stone.World != null)
                 {
@@ -271,14 +281,44 @@ namespace WorldServer.core.objects
                 }
             if (broken && wall == _wall)
                 _wallReadyAt = Now + WallRestMs;
+            if (broken && stood != null && stood == World)
+                WallShatters(wall);
+        }
+
+        // the broken wall's squares fire on the enemy with the most health near it, each down its own
+        // straight line, from half a square out (clients that still have the square stop a shot
+        // inside it), the first a moment after the squares are gone
+        private void WallShatters(WardenWall wall)
+        {
+            var item = Inventory[1];
+            if (World == null || item?.RelicPower != "BrokenWall" || item.Projectiles.Length == 0 || wall.Stones.Count == 0)
+                return;
+            var (mx, my) = (wall.Stones.Average(s => s.X), wall.Stones.Average(s => s.Y));
+            var target = EnemiesNear(mx, my, WallTargetReach)
+                .Where(e => !e.HasConditionEffect(ConditionEffectIndex.Invincible))
+                .OrderByDescending(e => e.Health).FirstOrDefault();
+            if (target == null)
+                return;
+            var lines = wall.Stones.Select(s =>
+            {
+                var a = MathF.Atan2(target.Y - s.Y, target.X - s.X);
+                return (From: new Position(s.X + MathF.Cos(a) * 0.5f, s.Y + MathF.Sin(a) * 0.5f), Angle: a);
+            }).ToList();
+            for (var n = 0; n < WallShards; n++)
+                After(WallShardMs * (n + 1), (w, t) =>
+                {
+                    foreach (var (from, angle) in lines)
+                        DuatShoot(item, 0, from, new[] { angle });
+                });
         }
 
         // --- the Scroll of the Ka ---
 
         // two of your ka step out beside you (KaClone), keeping close as you move and firing what
         // your weapon fires, at half its damage; they drink KaMpPerSecond of your mana a second, none
-        // coming back while they're out (CanRegenerateMana), and used again, the scroll sends them
-        // back. Out of mana, they fade and it rests KaRestMs
+        // coming back while they're out (CanRegenerateMana) and nothing else raising it either
+        // (KaHoldsMana, in the Mana setter: pets, potions, heals), and used again, the scroll sends
+        // them back. Out of mana, they fade and it rests KaRestMs
         private const int KaMpPerSecond = 10, KaRestMs = 8000;
         private readonly List<KaClone> _ka = new List<KaClone>();
         private long _kaReadyAt;
@@ -286,6 +326,18 @@ namespace WorldServer.core.objects
 
         // where the clones face: where we last shot
         public float KaFacing { get; private set; }
+
+        // the ka are out: nothing raises our mana (heals skip us rather than show what they don't give)
+        public bool ManaHeld => _ka.Count > 0;
+
+        // the mana to set: never more than we have while the ka are out
+        private int KaHoldsMana(int value)
+        {
+            if (!ManaHeld)
+                return value;
+            var now = _mp.GetValue();
+            return value > now ? now : value;
+        }
 
         private void ToggleKa()
         {

@@ -224,7 +224,8 @@ namespace WorldServer.core.objects
         public int Mana
         {
             get => _mp.GetValue();
-			set => _mp.SetValue(value);
+            // the Scroll of the Ka's clones drink it, and nothing raises it while they're out
+			set => _mp.SetValue(KaHoldsMana(value));
         }
 
         private StatTypeValue<bool> _nameChosen;
