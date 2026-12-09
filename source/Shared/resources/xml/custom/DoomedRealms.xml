@@ -14359,7 +14359,7 @@
 			<File>drRemote_draw_5918944999243776</File>
 			<Index>0</Index>
 		</AnimatedTexture>
-		<MaxHitPoints>100000</MaxHitPoints>
+		<MaxHitPoints>200000</MaxHitPoints>
 		<Defense>35</Defense>
 		<XpMult>0.35</XpMult>
 		<Size>180</Size>

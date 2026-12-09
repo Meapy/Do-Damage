@@ -342,7 +342,7 @@ namespace WorldServer.logic
             .Init("Christmas Oryx",
                 new State(new IStateChildren[]
                 {
-                    new BossStats(100000, 35, 1.0, 0.3),
+                    new BossStats(200000, 35, 1.0, 0.3),
                     new DropPortalOnDeath("Wine Cellar Portal", 1.0, timeout: 600, xAdjustment: 2),
                     new AnnounceOnDeath("{PL_LIST} defeated Oryx the Christmas God in his Chamber! The Wine Cellar lies open..."),
                     new State("Wait",

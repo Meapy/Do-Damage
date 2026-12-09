@@ -110,7 +110,7 @@ by name, each item marked with its chest's number (G for a gift chest). Type to 
 the window shows only what matches and says which chests hold it. A right-click marks an item's
 chest with a gold ring and its number.
 
-A **Backpack** (Nexus Bazaar, 500 fame) gives a character eight more inventory slots; <kbd>B</kbd>
+A **Backpack** (Nexus Bazaar, 1,000 fame) gives a character eight more inventory slots; <kbd>B</kbd>
 switches between them (and the side bar's Inventory and Backpack tabs, which work with the vault
 window open too; there <kbd>Ctrl</kbd>+<kbd>B</kbd>, as <kbd>B</kbd> types into its search). Like everything a character carries, it's lost when the character dies.
 

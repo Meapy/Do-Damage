@@ -51,7 +51,7 @@ namespace Tests
             var bossType = data.IdToObjectType[OryxChain.ChristmasBoss];
             var boss = Db.Value.Definitions[bossType];
             Assert.Contains(AllStates(boss.Item1), s => s.Name == "Pre Hadouken");
-            Assert.Equal(100000, data.ObjectDescs[bossType].MaxHP);
+            Assert.Equal(200000, data.ObjectDescs[bossType].MaxHP);
             Assert.Equal(35, data.ObjectDescs[bossType].Defense);
             Assert.Equal(180, data.ObjectDescs[bossType].Size);
 
