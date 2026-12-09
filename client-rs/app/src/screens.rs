@@ -1436,8 +1436,7 @@ impl Front {
             ui.slot_box(sr, edge, false, s);
             if item > 0 {
                 ui.item_icon(item, 80, sr[0] + side / 2.0, sr[1] + side / 2.0, s * 0.64);
-                let imprints = bsk_data::imprint::parse(c.item_datas.get(k).map_or("", String::as_str));
-                crate::hud::draw_imprint_marks(ui, imprints, sr, s);
+                crate::hud::draw_data_marks(ui, c.item_datas.get(k).map_or("", String::as_str), sr, s);
             }
         }
         // The class quest it's working on (`makeTagline`): its fame of the next one's.
@@ -1840,8 +1839,7 @@ impl Front {
                                 ui.slot_box(sr, if item > 0 { tier_edge(ui.data, item) } else { None }, false, s);
                                 if item > 0 {
                                     ui.item_icon(item, 80, sr[0] + side / 2.0, sr[1] + side / 2.0, s * 0.7);
-                                    let imprints = bsk_data::imprint::parse(l.item_datas.get(k).map_or("", String::as_str));
-                                    crate::hud::draw_imprint_marks(ui, imprints, sr, s);
+                                    crate::hud::draw_data_marks(ui, l.item_datas.get(k).map_or("", String::as_str), sr, s);
                                 }
                             }
                             ui.label(&fame, r[0] + r[2] - fw - 14.0 * s, r[1] + (r[3] - fs * 1.22) / 2.0, fs, true, color::ACCENT);
@@ -2385,8 +2383,7 @@ impl Front {
                     ui.slot_box(sr, if item > 0 { tier_edge(ui.data, item) } else { None }, false, s);
                     if item > 0 {
                         ui.item_icon(item, 80, sr[0] + side / 2.0, sr[1] + side / 2.0, s * 0.72);
-                        let imprints = bsk_data::imprint::parse(sum.item_datas.get(slot).map_or("", String::as_str));
-                        crate::hud::draw_imprint_marks(ui, imprints, sr, s);
+                        crate::hud::draw_data_marks(ui, sum.item_datas.get(slot).map_or("", String::as_str), sr, s);
                         if inside(sr, mouse) {
                             hovered = Some(item);
                         }
@@ -2798,12 +2795,12 @@ pub fn rank_tooltip(ui: &mut Ui, rank: i32, classes: i32, at: (f32, f32), s: f32
     let ly = y + 46.0 * s;
     theme::fill(ui.renderer, [x, ly - 4.0 * s, w - 20.0 * s, s.max(1.0)], 0.0, color::BORDER, 1.0);
     // LegendLine: a coloured star, the range, then a grey star.
-    // the same steps as `stars::color`: the most stars split into ninths, the last up to the most
+    // the same steps as `stars::color`: the most stars split into eighths, white only at the most
     let last = stars::COLORS.len() as i32 - 1;
     let ranges: Vec<(u32, String)> = (0..=last)
         .map(|i| {
             let (lo, hi) = (stars::step_start(i, classes), stars::step_start(i + 1, classes) - 1);
-            (stars::COLORS[i as usize], format!(": {lo} - {}", if i == last { hi + 1 } else { hi }))
+            (stars::COLORS[i as usize], if i == last { format!(": {lo}") } else { format!(": {lo} - {hi}") })
         })
         .collect();
     for (i, (c, text)) in ranges.iter().enumerate() {

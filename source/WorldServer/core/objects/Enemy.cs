@@ -255,6 +255,20 @@ namespace WorldServer.core.objects
             }
         }
 
+        // A part of another (Kheperu's forms in the Duat, behaviors/DuatForms.cs): what hurts it
+        // through Damage hurts that one instead, by this one's defence, and is shown where this one
+        // was hit; a player's shot takes this one's own health, which its behaviour hands on to the
+        // whole each tick (ManyForms.Share). Either way the hit counts on the whole's damage counter
+        // (one share of the loot, one record), and a part's death drops none of the whole's loot.
+        public Enemy PartOf { get; private set; }
+
+        public void MakePartOf(Enemy whole)
+        {
+            PartOf = whole;
+            if (whole != null)
+                DamageCounter = whole.DamageCounter;
+        }
+
         public int Damage(Player from, ref TickTime time, int dmg, bool noDef, bool itsPoison = false, params ConditionEffect[] effs)
         {
             // the Empowered Forgotten King can always be hurt: his Elder fight's hiding and crystal
@@ -269,11 +283,17 @@ namespace WorldServer.core.objects
                 var dmgd = StatsManager.DamageWithDefense(this, dmg, noDef, def);
 
                 var effDmg = dmgd;
+                var whole = PartOf != null && PartOf.World == World && !PartOf.Dead ? PartOf : null;
+                var hurt = whole ?? this;
 
-                if (effDmg > Health)
-                    effDmg = Health;
+                if (effDmg > hurt.Health)
+                    effDmg = hurt.Health;
 
-                if (open || !HasConditionEffect(ConditionEffectIndex.Invulnerable))
+                if (whole != null && (HasConditionEffect(ConditionEffectIndex.Invulnerable) || whole.HasConditionEffect(ConditionEffectIndex.Invulnerable)))
+                    effDmg = 0;
+                if (whole != null)
+                    whole.Health -= effDmg;
+                else if (open || !HasConditionEffect(ConditionEffectIndex.Invulnerable))
                     Health -= effDmg;
 
                 ApplyConditionEffect(effs);
@@ -282,20 +302,20 @@ namespace WorldServer.core.objects
                     TargetId = Id,
                     Effects = 0,
                     DamageAmount = effDmg,
-                    Kill = Health <= 0,
+                    Kill = whole == null && Health <= 0,
                     BulletId = 0,
                     ObjectId = from.Id,
                     Pierce = noDef          // the client shows damage that ignored defense in purple
                 }, this);
 
-                DamageCounter?.HitBy(from, effDmg);
+                hurt.DamageCounter?.HitBy(from, effDmg);
                 from?.EnterCombat();
-                if (Health <= 0)
-                    from?.RelicKill(this);
-                logic.doomed.DoomedRuntime.OnHit(this, from, time);
+                if (hurt.Health <= 0)
+                    from?.RelicKill(hurt);
+                logic.doomed.DoomedRuntime.OnHit(hurt, from, time);
 
-                if (Health <= 0 && World != null)
-                    Death(ref time);
+                if (hurt.Health <= 0 && hurt.World != null)
+                    hurt.Death(ref time);
 
                 return effDmg;
             }
@@ -307,15 +327,17 @@ namespace WorldServer.core.objects
 
         private sealed class BleedState
         {
-            public int Total, DurationMs, Elapsed, SinceHit, Dealt;
+            public int Total, DurationMs, Elapsed, SinceHit, Dealt, Stack;
         }
 
         // Pets' bleeds (PetStrike's, and pet projectiles with <Bleed>): total damage over durationMs,
         // ignoring defense, a share each second, credited to from like any hit (so it counts for
-        // loot). A bleed from the same player starts again rather than stacking. The Bleeding
+        // loot). A bleed from the same player starts again rather than stacking, unless both carry
+        // the same `stack` (not 0): then what the running one still owed is added to the new one's
+        // (the Vial of Cascading Dusk's nine splashes of one throw). The Bleeding
         // condition only shows it (its icon over the enemy): Tick doesn't drain health for it while
         // a bleed runs, as that drain credits no one.
-        public void Bleed(Player from, int total, int durationMs)
+        public void Bleed(Player from, int total, int durationMs, int stack = 0)
         {
             if (Dead || World == null || total <= 0)
                 return;
@@ -323,7 +345,9 @@ namespace WorldServer.core.objects
             var fresh = !_bleeds.TryGetValue(from.Id, out var b);
             if (fresh)
                 _bleeds[from.Id] = b = new BleedState();
-            b.Total = total;
+            var owed = !fresh && stack != 0 && b.Stack == stack ? Math.Max(0, b.Total - b.Dealt) : 0;
+            b.Total = total + owed;
+            b.Stack = stack;
             b.DurationMs = Math.Max(1, durationMs);
             b.Elapsed = b.SinceHit = b.Dealt = 0;
             ApplyConditionEffect(ConditionEffectIndex.Bleeding, b.DurationMs);
@@ -386,7 +410,9 @@ namespace WorldServer.core.objects
         {
             if (!Dead)
             {
-                DamageCounter.Death();
+                // a part's counter is its whole's (MakePartOf): only the whole's death settles it
+                if (DamageCounter.Host == this)
+                    DamageCounter.Death();
                 CurrentState?.OnDeath(this, ref time);
                 OnDeath?.Invoke(this, new BehaviorEventArgs(this, time));
                 if (GameServer.BehaviorDb.Definitions.TryGetValue(ObjectType, out var loot))

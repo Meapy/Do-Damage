@@ -1296,14 +1296,15 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     // islands (`<SkyUnder/>` models: their rocky undersides, the bridges' piers), back to front,
     // before any floor: everything else stands in front of them.
     let sky_under = |item: &Item| matches!(item, Item::Model { desc, .. } if desc.sky_under);
-    // The Black Between's void is the same: its starry sky, and rock hanging under the platform.
+    // The Black Between's void is the same: its starry sky, and rock hanging under the platform;
+    // and the Duat's (Part II), in its own colours.
     let islands = match world.background {
         crate::sunset::SKY_SUNSET => {
             ground.sky.draw(renderer, &cam, scene.time);
             Some(&crate::islands::SUNSET)
         }
         crate::voidsky::SKY_VOID => {
-            ground.void_sky.draw(renderer, &cam, scene.time);
+            ground.void_sky.draw(renderer, &cam, scene.time, &crate::voidsky::VOID);
             Some(&crate::islands::VOID)
         }
         crate::cruciblesky::SKY_CRUCIBLE => {
@@ -1314,12 +1315,21 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
             ground.aurora_sky.draw(renderer, &cam, scene.time);
             Some(&crate::islands::ICE)
         }
+        crate::aurorasky::SKY_WINTER => {
+            ground.aurora_sky.draw_winter(renderer, &cam, scene.time);
+            Some(&crate::islands::WINTER)
+        }
+        crate::voidsky::SKY_DUAT => {
+            ground.void_sky.draw(renderer, &cam, scene.time, &crate::voidsky::DUAT);
+            Some(&crate::islands::DUAT)
+        }
         _ => None,
     };
     if let Some(style) = islands {
-        // rock hangs below its floor, so it shows from further up the screen
-        let below = 14;
-        ground.undersides.draw(world, scene.data, scene.sprites, renderer, &cam, x0, x1, y0 - raise as i32 - below, y1 + raise as i32, style);
+        // rock hangs below its floor, so it shows from further up the screen (the Duat's keels
+        // further still)
+        let below = if style.temple.is_some() { 24 } else { 14 };
+        ground.undersides.draw(world, scene.data, scene.sprites, renderer, &cam, x0, x1, y0 - raise as i32 - below, y1 + raise as i32, style, scene.time);
     }
     for (_, item) in items.iter().filter(|(_, i)| sky_under(i)) {
         if let Item::Model { obj, desc, model } = item {
@@ -1503,6 +1513,8 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     scene.particles.draw(&cam, renderer);
     // the realm's signature items' powers: what stands or flies over them
     scene.particles.draw_realm_air(&cam, renderer);
+    // and the Black Between's gear's
+    scene.particles.draw_between_air(&cam, renderer);
     crate::prof::mark("v.particles");
     // the Realm Pass's auras and skins: what floats round their wearers
     for (_, item) in items.iter() {
@@ -1869,10 +1881,11 @@ fn fade(scene: &Scene, obj: &GameObj, desc: &ObjectDesc) -> f32 {
 
 /// A player lingering at their grave as a ghost (grave.rs): the server's `GHOST` stat, or us
 /// once we've risen.
-/// A player wearing a Realm Pass aura or skin (`auras.rs`), as it's drawn round them; none for a
-/// ghost, one faded out, or while particles are off.
+/// A player wearing a Realm Pass aura or skin (`auras.rs`), as it's drawn round them, or a
+/// player's reflection wearing theirs (`<Reflection/>`: the Duat's, DuatReflection.cs); none for
+/// a ghost, one faded out, or while particles are off.
 fn wearer(scene: &Scene, obj: &GameObj, desc: &ObjectDesc, me: Option<i32>, k: f32) -> Option<crate::auras::Wearer> {
-    if !desc.player || scene.particles.disabled || is_ghost(scene, obj, desc) {
+    if !(desc.player || desc.xml.has("Reflection")) || scene.particles.disabled || is_ghost(scene, obj, desc) {
         return None;
     }
     let aura = obj.stat_int(bsk_proto::stat::AURA).unwrap_or(0).clamp(0, 255) as u8;
@@ -1924,6 +1937,8 @@ fn is_ghost(scene: &Scene, obj: &GameObj, desc: &ObjectDesc) -> bool {
 
 /// A ghost's pale blue edge.
 const GHOST_GLOW: u32 = 0x9CB6FF;
+/// A ka clone's violet one.
+const KA_GLOW: u32 = 0xB48CFF;
 
 const EXPIRY_WARNING_MS: i32 = 2_000;
 const BAG_EXPIRY_WARNING_MS: i32 = 5_000;
@@ -1982,7 +1997,9 @@ fn draw_sprite_faded(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redr
     let glow_stat = if desc.player { Some(59) } else if desc.enemy { Some(115) } else { None };
     let glow = glow_stat.and_then(|s| obj.stat_int(s)).filter(|&g| g > 0 && g <= 0xFF_FFFF).unwrap_or(0) as u32;
     let ghost = is_ghost(scene, obj, desc);
-    let glow = if ghost { GHOST_GLOW } else { glow };
+    // one of the Scroll of the Ka's clones (`<KaClone/>`): a pale violet ghost of its player
+    let ka = !ghost && !desc.player && !desc.enemy && desc.xml.has("KaClone");
+    let glow = if ghost { GHOST_GLOW } else if ka { KA_GLOW } else { glow };
     let sprite = redrawer.get_glowing(scene.sprites, renderer, look.src, look.mirror, size, dye, glow)?;
     // The canvas's bottom centre stands on the object (raised by its z); sprites scale with the
     // map. On sinking ground (water) the sprite is drawn lower with its bottom cut off, unless it
@@ -2038,6 +2055,11 @@ fn draw_sprite_faded(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redr
         let flicker = 0.9 + 0.06 * (scene.time as f32 / 170.0 + phase).sin() + 0.04 * (scene.time as f32 / 61.0).sin();
         tint.mul = [0.72 * tint.mul[0], 0.86 * tint.mul[1], tint.mul[2], 0.58 * flicker];
         tint.add = [tint.add[0] + 0.10, tint.add[1] + 0.16, tint.add[2] + 0.30];
+    } else if ka {
+        // see-through and violet, a shimmer running through it
+        let shimmer = 0.92 + 0.08 * (scene.time as f32 / 140.0 + (obj.id % 89) as f32).sin();
+        tint.mul = [0.8 * tint.mul[0], 0.64 * tint.mul[1], tint.mul[2], 0.6 * shimmer];
+        tint.add = [tint.add[0] + 0.16, tint.add[1] + 0.06, tint.add[2] + 0.3];
     } else if desc.player {
         if let (Some(hp), Some(max)) = (obj.stat_int(1), obj.stat_int(0)) {
             if (hp as f32) < max as f32 * 0.2 {
@@ -2153,7 +2175,11 @@ fn draw_model(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &Obje
         if u[0] * v[1] - u[1] * v[0] < 0.0 {
             continue;
         }
-        let shade = if face.glow { 1.0 } else { shade_with(normal(world[i0], world[i1], world[il]), contrast) };
+        let shade = match face.twinkle {
+            Some(turn) => bsk_data::model::twinkle(turn, scene.time),
+            None if face.glow => 1.0,
+            None => shade_with(normal(world[i0], world[i1], world[il]), contrast),
+        };
         let (src, tint) = match (face.textured, texture) {
             (true, Some(t)) => (t, Tint { mul: [shade, shade, shade, alpha], add: [0.0; 3] }),
             _ => {

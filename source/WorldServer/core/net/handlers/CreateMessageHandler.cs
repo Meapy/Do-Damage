@@ -25,7 +25,7 @@ namespace WorldServer.core.net.handlers
                 return;
 
             var status = client.GameServer.Database.CreateCharacter(client.Account, classType, skinType, out DbChar character);
-            if (status == DbCreateStatus.OK)
+            if (status == DbCreateStatus.OK && !client.Account.IsAdmin)
                 WorldServer.core.WeeklyStats.Count(DbWeeklyStats.CharactersCreated);
 
             if (status == DbCreateStatus.ReachCharLimit)

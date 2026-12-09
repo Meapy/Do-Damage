@@ -1,6 +1,7 @@
 //! The Divine Workbench as the Cosmic Anvil, which the Mysterious One leaves in the Black Between:
 //! its one tab, Corrupt. The player's gear (equipped and in the inventory) on the left, the
-//! Enthroned pieces bright; on the right, the picked piece, its four corruption values (damage,
+//! Enthroned pieces bright (and in December the untiered ones, as the server has it:
+//! `Corruption.UntieredGear`, `CorruptHandler.Takes`); on the right, the picked piece, its four corruption values (damage,
 //! range, rate of fire, stats; each -6 to +6, rate of fire counted twice) as bars round a middle
 //! line, how far the last corruption moved each, and a button spending an Unstable Essence from
 //! the inventory to corrupt it again. The server rolls and checks everything (`CorruptHandler.cs`,
@@ -30,6 +31,23 @@ impl Forge {
         None
     }
 
+    /// Whether the anvil takes this item now: Enthroned gear always, untiered gear in December
+    /// (UTC, as the server's Christmas: the Nexus snowed in).
+    pub(super) fn corruptible(&self, data: &GameData, item: i32) -> bool {
+        self.imprintable(data, item) || christmas() && self.untiered_gear(data, item)
+    }
+
+    /// Gear with no tier that isn't Enthroned, Realmforged, an admin's or a consumable.
+    fn untiered_gear(&self, data: &GameData, item: i32) -> bool {
+        let (cat, _) = self.category_of(data, item as u16);
+        cat != super::Category::Other
+            && cat != super::Category::All
+            && data.objects.get(&(item as u16)).is_some_and(|d| {
+                let x = &d.xml;
+                x.text_of("Tier").is_none() && !["Ascended", "Realmforged", "Admin", "Consumable", "InvUse"].iter().any(|t| x.has(t))
+            })
+    }
+
     /// How many Unstable Essences the inventory holds.
     fn essences(&self, data: &GameData) -> usize {
         let Some(&t) = data.object_ids.get(ESSENCE) else { return 0 };
@@ -55,7 +73,7 @@ impl Forge {
         let font = |size: f32| (size * s).round().max(9.0);
         // the picked piece may have moved or gone
         if let Some(p) = self.cor_pick {
-            if !self.gear.iter().any(|g| g.0 == p && self.imprintable(ui.data, g.1)) {
+            if !self.gear.iter().any(|g| g.0 == p && self.corruptible(ui.data, g.1)) {
                 self.cor_pick = None;
             }
         }
@@ -79,7 +97,7 @@ impl Forge {
                 let sr = [left[0] + (n % cols) as f32 * (cell + gap), y + (n / cols) as f32 * (cell + gap), cell, cell];
                 let found = gear.iter().find(|g| g.0 == *slot).map(|g| (g.1, g.2));
                 let picked = self.cor_pick == Some(*slot);
-                let usable = found.is_some_and(|g| self.imprintable(ui.data, g.0));
+                let usable = found.is_some_and(|g| self.corruptible(ui.data, g.0));
                 let over = inside(sr, mouse);
                 let edge = if picked { Some(crate::hud::CORRUPTED) } else { found.and_then(|g| crate::screens::tier_edge(ui.data, g.0)) };
                 ui.slot_box(sr, edge, over && usable, s);
@@ -112,7 +130,14 @@ impl Forge {
                 ui.item_icon(t as i32, 80, x0 + 26.0 * s, y + 24.0 * s, s);
             }
             ui.label(tr("Cosmic Anvil"), x0 + 62.0 * s, y + 6.0 * s, font(17.0), true, color::TEXT);
-            ui.label(tr("Pick Enthroned gear on the left to corrupt it."), x0 + 62.0 * s, y + 30.0 * s, font(11.5), false, color::TEXT_MUTED);
+            let pick = if christmas() {
+                tr("Pick Enthroned or untiered gear on the left to corrupt it. Untiered gear only until the end of December.")
+            } else {
+                tr("Pick Enthroned gear on the left to corrupt it.")
+            };
+            for (k, l) in crate::npc::wrap(ui, pick, font(11.5), inner_w - 62.0 * s).iter().enumerate() {
+                ui.label(l, x0 + 62.0 * s, y + 30.0 * s + k as f32 * 15.0 * s, font(11.5), false, color::TEXT_MUTED);
+            }
             y += 80.0 * s;
             let rules = tr("No one knows quite what an Unstable Essence will do. Try one and see.");
             for (k, l) in crate::npc::wrap(ui, rules, font(12.0), inner_w).iter().enumerate() {
@@ -183,7 +208,14 @@ impl Forge {
     }
 
     /// A slot's item's corruption and whether it's reversed, as the inventory shows it now.
-    fn corruption_of(&self, slot: u8) -> ([i32; 4], bool) {
+    pub(super) fn corruption_of(&self, slot: u8) -> ([i32; 4], bool) {
         self.gear_corruption.iter().find(|g| g.0 == slot).map_or(([0; 4], false), |g| (g.1, g.2))
     }
+}
+
+/// Whether it's December (UTC) on this machine's clock: the anvil takes untiered gear then. The
+/// server decides (`Corruption.UntieredSeason`), so a wrong clock only dims the wrong slots.
+fn christmas() -> bool {
+    let ms = web_time::SystemTime::now().duration_since(web_time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as i64);
+    crate::npc::date_of(ms).get(5..7) == Some("12")
 }

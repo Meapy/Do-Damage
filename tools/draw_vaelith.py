@@ -83,24 +83,29 @@ FIRST_TYPE = 0xE260
 # back from behind. Skin is the classes' own (#ffc97a), eyes black, each material two tones.
 
 def sword(blade="b", edge="B", hilt="k", hand="s"):
-    """The sword in each pose: blade up, the guard and pommel in gold, the hand on the grip."""
+    """The sword in each pose: blade up, the guard and pommel in gold, the hand on the grip. Swung
+    as the Warrior swings his (players.png): drawn back over the shoulder (frame 4), then thrust
+    out facing right, or cut down across her front facing us and past her side seen from behind
+    (frame 5)."""
     return {
         "right": {
             "weapon": [(7, 0, blade), (7, 1, blade), (7, 2, blade), (7, 3, hilt), (7, 4, hand), (7, 5, hilt)],
-            "raise": [(7, 0, blade), (7, 1, blade), (7, 2, hilt), (7, 3, hand), (7, 4, hilt)],
+            "raise": [(6, 0, edge), (6, 1, blade), (7, 2, hilt), (7, 3, hand), (7, 4, hilt)],
             "strike": [(6, 4, hand), (7, 3, hilt), (7, 4, hilt), (7, 5, hilt), (8, 4, blade), (9, 4, blade),
                        (10, 4, blade), (11, 4, blade), (12, 4, edge)],
+            "hand": hand,
         },
         "down": {
             "weapon": [(7, 1, blade), (7, 2, blade), (7, 3, hilt), (7, 4, hand), (7, 5, hilt)],
             "raise": [(7, 0, blade), (7, 1, blade), (7, 2, hilt), (7, 3, hand), (7, 4, hilt)],
-            "strike": [(7, 3, hilt), (7, 4, hand), (6, 5, hilt), (7, 5, hilt), (7, 6, blade), (7, 7, edge)],
+            "strike": [(7, 3, hilt), (7, 4, hand), (6, 5, hilt), (5, 6, blade), (4, 7, edge)],
+            "hand": hand,
         },
         "up": {
             "weapon": [(0, 1, blade), (0, 2, blade), (0, 3, hilt), (0, 4, hand), (0, 5, hilt)],
             "raise": [(0, 0, blade), (0, 1, blade), (0, 2, hilt), (0, 3, hand), (0, 4, hilt)],
-            "strike": [(0, 5, hilt), (0, 4, hand), (0, 3, hilt), (1, 3, hilt), (0, 2, blade), (0, 1, blade),
-                       (0, 0, edge)],
+            "strike": [(1, 4, hilt), (1, 5, hand), (1, 6, hilt), (1, 7, blade), (0, 7, edge)],
+            "hand": hand,
         },
     }
 
@@ -108,8 +113,10 @@ def sword(blade="b", edge="B", hilt="k", hand="s"):
 LEGS = king.LEGS
 
 
-def figure(name, look, colors, mask, right, down, up, weapon=None, legs=None):
-    fig = king.figure(name, look, colors, mask, right, down, up, weapon=weapon or sword(), legs=legs or LEGS)
+def figure(name, look, colors, mask, right, down, up, weapon=None, legs=None, wings=("w", "W")):
+    """`wings`: the letters her wings are drawn in, beating as she walks and draws back her sword."""
+    fig = king.figure(name, look, colors, mask, right, down, up, weapon=weapon or sword(), legs=legs or LEGS,
+                      wings=wings)
     # eyes of their own colour where a figure gives them (king.figure paints them black)
     if "g" in colors:
         fig["colors"]["g"] = colors["g"]
@@ -210,6 +217,7 @@ RAVEN = figure(
      ".mMmcmMm",
      "..MmcmM.",
      "..mMmMm."],
+    wings=("m", "M"),
 )
 
 # The Storm Valkyrie: her wings are her helm's, white and swept back from a steel helm over white
@@ -242,6 +250,7 @@ STORM = figure(
      ".ccchccc",
      "..cchcc.",
      "..cCcCc."],
+    wings=(),
 )
 
 # The Hollow Seraph: what the Apex's last phase leaves. A broken violet halo over a deep hood with
@@ -276,6 +285,7 @@ VOID = figure(
      "..cCcCc."],
     legs={"right": ["..C.C...", "...CC..."], "down": ["..C..C..", "...C....", "....C..."],
           "up": ["...C..C.", "....C...", ".....C.."]},
+    wings=("w", "W", "x"),
 )
 
 SMALL = [DAWN, RAVEN, STORM, VOID]
@@ -395,7 +405,9 @@ APEX = {
         ],
         "hold": lance(1, 1, 9),
         "raise": lance(1, 0, 9),
-        "strike": [(1, 9, "p"), (1, 8, "p"), (1, 7, "p"), (1, 6, "p"), (1, 5, "o"), (1, 4, "x"), (1, 3, "y")],
+        # swung down past her side, as the classes' blows are seen from behind (over her wing it
+        # was lost in its gold)
+        "strike": [(1, 10, "p"), (1, 11, "p"), (1, 12, "p"), (1, 13, "o"), (1, 14, "x"), (1, 15, "y")],
         "steps": [
             [".....ccc.ccc....", ".....dd...dd...."],
             [".....ccc.ccc....", "......dd.dd....."],

@@ -44,11 +44,17 @@ RS_ONLY_SETS = [
     # the Ice Tomb's floors, walls, scenery and shots (tools/build_ice_tomb.py)
     ("iceTomb8x8", "kabam/rotmg/assets/custom/images/IceTomb8x8.png", 8, 8),
     ("iceTomb16x16", "kabam/rotmg/assets/custom/images/IceTomb16x16.png", 16, 16),
+    # the Duat's floors and temple, its shots, the trials' things and the sealed Rift (tools/build_duat.py)
+    ("duat8x8", "kabam/rotmg/assets/custom/images/Duat8x8.png", 8, 8),
+    ("duat16x16", "kabam/rotmg/assets/custom/images/Duat16x16.png", 16, 16),
+    ("duat32x32", "kabam/rotmg/assets/custom/images/Duat32x32.png", 32, 32),
     # the Divine Forge and the Enchanter, and the imprints' wisps and bolt (tools/draw_forge_sprite.py)
     ("customAssets32x32", "kabam/rotmg/assets/custom/images/CustomAssets32x32.png", 32, 32),
     ("imprintFx8x8", "kabam/rotmg/assets/custom/images/ImprintFx8x8.png", 8, 8),
     # the Tinkerer and the Chronicler, the quest NPCs (tools/draw_quest_npcs.py)
     ("questNpcs16x16", "kabam/rotmg/assets/custom/images/QuestNpcs16x16.png", 16, 16),
+    # the Elder Undead Lair's new traps (tools/draw_elder_heroic.py)
+    ("elderHeroicTraps8x8", "kabam/rotmg/assets/custom/images/ElderHeroicTraps8x8.png", 8, 8),
     # the Hall of Champions' monument and plinths (tools/draw_champions.py)
     ("champions32x32", "kabam/rotmg/assets/custom/images/Champions32x32.png", 32, 32),
     # Oryx's Inferno's burnt sanctuary tiles and portal (tools/build_hash_cellar.py)
@@ -135,6 +141,12 @@ RS_ONLY_SETS = [
     ("nexusIslands8x8", "kabam/rotmg/assets/custom/images/NexusIslands8x8.png", 8, 8),
     ("nexusIslands16x16", "kabam/rotmg/assets/custom/images/NexusIslands16x16.png", 16, 16),
     ("nexusIslandsModels128x128", "kabam/rotmg/assets/custom/images/NexusIslandsModels128x128.png", 128, 128),
+    # the Nexus islands at Christmas (tools/build_nexus_christmas.py)
+    ("nexusChristmas8x8", "kabam/rotmg/assets/custom/images/NexusChristmas8x8.png", 8, 8),
+    ("nexusChristmas16x16", "kabam/rotmg/assets/custom/images/NexusChristmas16x16.png", 16, 16),
+    ("nexusChristmas32x32", "kabam/rotmg/assets/custom/images/NexusChristmas32x32.png", 32, 32),
+    ("nexusChristmas48x48", "kabam/rotmg/assets/custom/images/NexusChristmas48x48.png", 48, 48),
+    ("nexusChristmasModels128x128", "kabam/rotmg/assets/custom/images/NexusChristmasModels128x128.png", 128, 128),
     # the Necromantic Relic, the soul bolt and wisp, the ritual's soul and the Wailing Soul
     # (tools/build_resurrection.py)
     ("resurrection8x8", "kabam/rotmg/assets/custom/images/Resurrection8x8.png", 8, 8),
@@ -142,6 +154,10 @@ RS_ONLY_SETS = [
 ]
 # (name, file, frame width, frame height, sheet width, sheet height, direction): characters
 RS_ONLY_CHARS = [
+    # the Elder Undead Lair's and Elder Abyss's heroic monsters, their statues and bone heaps
+    # (tools/draw_elder_heroic.py)
+    ("elderHeroicChars16", "kabam/rotmg/assets/custom/images/ElderHeroicChars16x16.png", 16, 16, 112, 16, "right"),
+    ("elderHeroicChars8", "kabam/rotmg/assets/custom/images/ElderHeroicChars8x8.png", 8, 8, 56, 8, "right"),
     # the Realm Pass's skins (tools/draw_pass_skins.py)
     ("passSkins16", "kabam/rotmg/assets/custom/images/PassSkins16x16.png", 16, 16, 112, 48, "right"),
     # the Mechanic's skins sold at the Armoire (tools/draw_mechanic_skins.py)
@@ -206,6 +222,9 @@ RS_ONLY_CHARS = [
     # the Ice Tomb's monsters, keepers and the Frozen Court (tools/build_ice_tomb.py)
     ("iceTombChars16x16", "kabam/rotmg/assets/custom/images/IceTombChars16x16.png", 16, 16, 112, 16, "right"),
     ("iceTombChars32x32", "kabam/rotmg/assets/custom/images/IceTombChars32x32.png", 32, 32, 224, 32, "right"),
+    # Kheperu, his copies, the keepers and the minions of the Duat (tools/build_duat.py)
+    ("duatChars16x16", "kabam/rotmg/assets/custom/images/DuatChars16x16.png", 16, 16, 112, 16, "right"),
+    ("duatChars32x32", "kabam/rotmg/assets/custom/images/DuatChars32x32.png", 32, 32, 224, 32, "right"),
 ]
 # (name, file): 3D models only the Rust client draws: the Nexus garden's houses, teahouse,
 # storehouse, pagoda, smithy, torii, railings and fences (tools/build_nexus_garden.py)
@@ -218,6 +237,7 @@ RS_ONLY_MODELS = [
     # the Nexus islands' bar (tools/build_nexus_islands.py)
     ("NI Bar", "kabam/rotmg/assets/custom/objects/nexusIslandsBar.obj"),
     ("NI Tower Cap", "kabam/rotmg/assets/custom/objects/nexusIslandsTowerCap.obj"),
+    ("NX Great Christmas Tree", "kabam/rotmg/assets/custom/objects/nexusChristmasGreatTree.obj"),
 ]
 # game data only the Rust client loads
 RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",
@@ -225,14 +245,18 @@ RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/Realm2Grounds.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusGardenGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusIslandsGrounds.xml",
+                      "kabam/rotmg/assets/custom/xmls/NexusChristmasGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/BlackBetweenGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/CrucibleGrounds.xml",
-                      "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml"]
+                      "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml",
+                      "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml"]
 RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
+                      "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
                       "kabam/rotmg/assets/custom/xmls/ElysiumObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/Realm2Objects.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusGardenObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusIslandsObjects.xml",
+                      "kabam/rotmg/assets/custom/xmls/NexusChristmasObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/Resurrection.xml",
                       "kabam/rotmg/assets/custom/xmls/BlackBetweenObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/CrucibleObjects.xml",
@@ -246,7 +270,9 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/BardSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/SharklordSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/VaelithSkins.xml",
-                      "kabam/rotmg/assets/custom/xmls/SummonerSkins.xml"]
+                      "kabam/rotmg/assets/custom/xmls/SummonerSkins.xml",
+                      "kabam/rotmg/assets/custom/xmls/DuatObjects.xml",
+                      "kabam/rotmg/assets/custom/xmls/PassSkins.xml"]
 ADD_EMOTE = re.compile(r'addEmote\("((?:[^"\\]|\\.)*)",\s*AssetLibrary\.getImageFromSet\("(\w+)",\s*(\d+)\)(?:,\s*([\d.]+))?')
 
 EMBED_VAR = re.compile(

@@ -23,7 +23,11 @@ namespace WorldServer.logic
                 .Init(E("Malphas Protector"),
                     new State(
                         new Shoot(radius: 5, count: 3, shootAngle: 5, projectileIndex: 0, predictive: 0.45, coolDown: Cd(1200)),
-                        new Orbit(speed: 3.2, radius: 9, acquireRange: 20, target: N("Archdemon Malphas"), speedVariance: 0, radiusVariance: 0, orbitClockwise: true)
+                        // the Elder Malphas's six keep evenly round him (or the Empowered form that
+                        // called them), as the heroic abyss's do; any other follows you
+                        elder
+                            ? new Prioritize(new OrbitSlots(0.7, 8, 6), new Follow(0.6, 10, 3), new Wander(0.3))
+                            : new Orbit(speed: 3.2, radius: 9, acquireRange: 20, target: N("Archdemon Malphas"), speedVariance: 0, radiusVariance: 0, orbitClockwise: true)
                         ),
                     new Threshold(0.01,
                         new ItemLoot(item: "Magic Potion", probability: 0.06),
@@ -65,6 +69,9 @@ namespace WorldServer.logic
                     new Threshold(0.5,
                         new ItemLoot("Mithril Armor", 0.01)
                         ), Elder("Demon of the Abyss"))
+                // the infernal abyss's demons in the Elder one (BehaviorDb.ElderHeroic.cs)
+                .Becomes(elder ? "Elder Demon of the Abyss" : null, (RedDemon, 0.3, 0))
+                .Init(elder ? RedDemon : null, ElderRedDemon(), Elder("Demon of the Abyss"))
                 .Init(E("Demon Warrior of the Abyss"),
                     new State(
                         new Prioritize(
@@ -91,6 +98,10 @@ namespace WorldServer.logic
                         new ItemLoot("Essence Tap Skull", 0.01),
                         new ItemLoot("Demonhunter Trap", 0.01)
                         ), Elder("Demon Mage of the Abyss"))
+                .Becomes(elder ? "Elder Demon Mage of the Abyss" : null, (Magus, 0.25, 0), (Sorceress, 0.2, 0))
+                .Init(elder ? Magus : null, ElderMagus(), Elder("Demon Mage of the Abyss"))
+                .Init(elder ? Sorceress : null, ElderSorceress(), Elder("Demon Mage of the Abyss"))
+                .Init(elder ? MalphasHound : null, ElderMalphasHound())
                 .Init(E("Brute of the Abyss"),
                     new State(
                         new Prioritize(
@@ -155,8 +166,9 @@ namespace WorldServer.logic
                         new ItemLoot("Health Potion", 0.1),
                         new ItemLoot("Magic Potion", 0.1)
                         ), Elder("Malphas Flamer"))
+                // the Elder one fights as the heroic abyss's (BehaviorDb.ElderHeroic.cs)
                 .Init(E("Archdemon Malphas"),
-                    new State(
+                    elder ? HeroicMalphas() : new State(
                         // the regular dungeon leads to its Elder version half the time
                         new DropPortalOnDeath("Elder Abyss Portal", elder ? 0 : 0.5, xAdjustment: 3),
                         new ScaleHP2(30),

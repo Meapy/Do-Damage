@@ -11,8 +11,10 @@ rem   Dev Test.bat client   client only
 rem   Dev Test.bat site     the website and wiki, at http://127.0.0.1:8000/wiki/
 rem
 rem Close your test client window first. The world server is stopped without saving, and the
-rem stack's data (the accounts and characters you made on it) is kept. On a fresh clone the
-rem stack starts empty: register an account in the client.
+rem stack's data (the accounts and characters you made on it) is kept. It is the main checkout's
+rem (build\iso1\redis there), also when this runs from a worktree, so the accounts and characters
+rem are the same whichever checkout you test. On a fresh clone the stack starts empty: register an
+rem account in the client.
 rem
 rem The Nexus is the floating islands (tools/build_nexus_islands.py). The garden it replaced is
 rem the world `oldnexus`, which `garden` opens with /dungeon once you're in the game, so the
@@ -51,7 +53,8 @@ rem --take-over: a stack another checkout or worktree left on this slot is stopp
 python tools\testclient\iso_stack.py --slot %SLOT% stop --take-over
 
 echo === Building and starting test servers
-python tools\testclient\iso_stack.py --slot %SLOT% start
+rem --main-data: the main checkout's accounts and characters, from a worktree too
+python tools\testclient\iso_stack.py --slot %SLOT% start --main-data
 if errorlevel 1 (
     echo.
     echo Server build or start failed, see above.

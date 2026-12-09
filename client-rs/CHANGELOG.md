@@ -12,6 +12,70 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## 2.7.2 (2026-12-09)
+
+### Classes
+- **The King and the Vaelith move as they fight:** walking, their arms swing and the scepter or sword moves with them (the Vaelith's wings beat), and their attacks draw back and swing through, the King leaning into the thrust, so shooting on the move no longer leaves them still but for the weapon. Facing north, the King's blow (and the Apex Sovereign's) now swings down past his side, as the other classes' do.
+- **Wisdom makes abilities hit harder:** every class's damaging ability gains up to 30% damage from Wisdom at the class's highest Wisdom (up to 37.5% with Wisdom past it), and abilities whose shots Attack already raises, such as quivers, shields and stars, gain half that. Each ability's tooltip shows your bonus.
+
+### The realm
+- **A realm's closing cache for fewer events too:** helping with three of its events still gives the full 5 Realmstone and 3 cores; one or two now give part of it (2 Realmstone and a core, or 3 and 2) rather than nothing. An event of several bosses counts once.
+- **Realmstone and cores used from loot bags by themselves:** a new option in Options, Gameplay, "Use Realmstone and cores from loot bags", puts the realm events' Realmstone and cores in a bag you stand on into your forge storage, as the stat potions option drinks potions. It's off unless you turn it on.
+- **Empowered events open Elder dungeons:** an Empowered event that leaves a dungeon's portal now opens its Elder form instead, where it has one: the Grand Sphinx the Elder Tomb, the Hermit God the Elder Ocean Trench, the Ghost Ship the Elder Davy Jones' Locker, the Lord of the Lost Lands the Elder Ice Cave, the Avatar the Elder Shatters and the Dragon Head the Lair of Elder Draconis.
+
+### The Crucible
+- **champion pets:** adjusted each champion's pet drops 
+
+### The Black Between
+- **The Mysterious One's phases swapped:** the Black Between now comes at 70%, over the whole platform, and the platform breaks at 40%, so the path no longer leaves you standing in the fire of the burnt edge and the fight ends on the smaller platform. The path also moves 10% slower.
+- **Unstable Essence comes in a cyan bag** now, not a white one.
+- **Untiered gear at the Cosmic Anvil for Christmas:** until the end of December the anvil corrupts untiered gear (UTs) as well as Enthroned gear. A UT corrupted now keeps its corruption after Christmas.
+- **The family's gear, stronger:** the Trinity Trap does twice the damage (lightning and veil 600 each, the rift 400 and a 900 bleed) and gives +6 Dexterity. The Quiver of the Solar Cyclone does twice the damage (a 4,000 burst, 600 sunsparks) with no cooldown, and its arrow comes down where you aim, or bursts on the first wall, flying through trees and the like. The Prism of the Dusk Veil's decoys' bolts go through armour, and it gives +8 Dexterity. The Cloak of the Planar Rift makes you invulnerable for 1.5 s. The Vial of Cascading Dusk's splashes fall close round where it lands, so all nine hit what you throw it at and their poison adds up; the circles that marked them before they fell are gone. Each drops more often: 1 in 75 (was 1 in 100).
+- **The family's gear redrawn:** the six pieces have new, finer icons, the quiver's arrow is drawn anew, and the gear's sparks, bolts and swords are its own now rather than the bosses'. Each power has a look of its own: Aurel's tornado bursting where the quiver's arrow comes down, the Trinity Trap flying and lying where it lands as its three stages come (lightning out of the sky, Vesper's veil rising round it, their father's rift torn in the floor), a rift opening where the Cloak lands you, the Helm's three swords rising from its crest, and Vesper's veil turning round the Prism's decoys as they cast.
+
+### The Elder Undead Lair and the Elder Abyss
+- **Elder Septavius and Elder Malphas fight anew:** Elder Septavius first sends his ghost heroes, then rises again and again behind spirit orbs that circle him, soul bombs, crosses and his Ghost summons; Elder Malphas grows with each phase, circling his arena with his protectors in a ring round him, then his hounds and lava bombs, and at the end dashes across it. The Elder Lair's traps light up before they go off. New in them: suits of Living Armor and heaps of bones that rise as you pass, the Spectral Skeleton (a miniboss throwing squares of bones), boomerang, silence, spiral and split traps, and in the Elder Abyss Malphas's hounds, Red Demons, Magi and Sorceresses. The regular dungeons are unchanged.
+
+### The Elder Lost Halls
+- **The Marble Colossus's loot reachable:** a Colossus killed quickly no longer leaves its marble cores and rocks behind, circling and shooting over its loot.
+
+### Realm Pass
+- **Hiding from the Scrying Glass is a Gilded perk:** `/glass off` now needs a Gilded pass, and keeps you off the glass only while your pass is Gilded; everyone else may be shown there.
+
+### The Nexus
+- **A Christmas Nexus all December:** the Nexus is snowed in until the end of the month: snow falls, the islands are frosted and the pond frozen under a winter night with northern lights, a full moon and the odd sleigh crossing it, the cherry trees are firs hung with lights and baubles, with presents, snowmen, candy canes and holly about, and the elder cherry is the Great Christmas Tree, ten tiles of snowy boughs with twinkling lights and a star. On 1 January the Nexus is itself again.
+
+### The Oryx chain
+- **Oryx the Christmas God takes Oryx 1's place through December:** fight the full Oryx 1 encounter in his winter regalia, then continue to the Wine Cellar as usual. He has twice Oryx 1's health (200,000). His Chamber is snowbound too, with falling snow, an icy arena ring and Christmas firs, presents, snowmen, holly and candy canes around the outer paths. Oryx is larger, and the Lil' Christmas Oryx companion is properly pet-sized. His holiday loot includes a 1% chance at one random untiered gear item, with the rarest items weighted half as much, and the Lil' Christmas Oryx generator: a 3% base chance the first time you get one that season, then 0.5% for the rest of December. It grants a level-30 Huge pet. Oryx 1 returns on 1 January.
+
+### Items
+- **The lowest tiers drop again:** the Pirate Cave drops the Ring of Minor Defense (no monster dropped it), tier 2 abilities and rings, and the Spiral Shuriken and Firebrand Staff more often; the shore's pirates, snakes and scorpions drop tier 0 gear, the Bandits tier 1 and 2 abilities, and the lowland mages, the Sandsman King and the Giant Crab tier 2 abilities and rings, in the realm and Realm 2's low lands alike.
+- **No item takes your Speed:** the Book of Geb's, the Botany Book's and Holy Water's tooltips said they removed Speedy, which they never did; the line is gone.
+- **Misc imprints are orange, and corruption shows in the ring:** Misc imprints are orange now, not purple, and corruption is a purple part of the slot's ring beside the imprints' colours (all of it with none), so a fully imprinted, corrupted piece shows five colours, where it had a black edge you could hardly see. It shows wherever gear does: your inventory, the Enchanter and the Cosmic Anvil, other players' gear, trades, the character list and the death screen.
+- **Icons in the Forge:** the Forge's kinds of weapon, ability, armor and ring are shown by their icons, as in the Collection, and so is the gear each imprint fits; hover one for its name.
+- **Tidier ability tooltips:** reaches and durations are rounded to two places (the Bard's Finale said 4.800000000000001 sqrs).
+- **Dreadstump's Drowned Cutlass weaker:** its Broadside cannonball, every 6th hit, now deals 1.5 times the hit rather than 3 times.
+- **Mystery ST Shards join up:** drop one shard onto another to join them (a x3 onto a x3 makes a x6), up to x15, which you double-click for a Mystery ST Chest; what's past 15 stays behind. Before, shards never joined, so none could ever become a chest. The other counted tokens (Hearts, the fragments, the coupons) join the same way.
+
+### Game
+- **Backpacks cost 1,000 fame** in the Nexus Bazaar.
+- **Death fame on the Records tab:** your character card's Records tab shows what the character's death would give now; click it for the breakdown, each bonus earned and what it adds, and the ones not earned yet with what they need.
+- **Fame for Oryx chains:** being there when Oryx the Ascended God falls gives a death bonus, Chain Breaker (+10%), and five chains give Bane of the Mad God (+10% more).
+- **New death bonuses for dungeons, events and maxed stats:** Spelunker, Pathfinder and Conqueror (+10%, +10% and +15%) for clearing every one of the realm's lesser, greater and hardest dungeons past Tunnel Rat's ten, Elder Tunnel Rat and Elder Conqueror (+10% and +15%) for the ten classic dungeons' Elder versions and every other Elder dungeon, Elder Delver (+10%) for 10 Elder dungeons, Event Hunter (+10%) for helping defeat 50 realm event bosses and Maxed (+10%) for all 8 stats maxed. Ancestor, Pacifist, Thirsty and Mundane are gone. The Records' Death fame shows how far along each is, and hovering one that asks for dungeons names those still to clear. Dungeons and events count from this update on.
+- **`/commands` in groups:** everyone's commands, then supporters' and, for admins, the admin commands, each on its own line; test tools are left out.
+- **Deaths Saved without admins:** the Legends' Deaths Saved no longer lists admins.
+- **The white rank star is for 150 stars:** your star only turns white when every class quest of every class is done (150 stars); the eight colours below it are spread evenly up to there.
+- **Death replays show the keys pressed:** in the corner of the picture, the way they walked, the mouse while they shot, the ability and the Nexus key light up as they were held, so you can see whether they tried to get out.
+- **Choose what the chat shows:** while you type, the menu button (three bars) at the right end of the chat box opens **Show in chat**: All, Local, Guild, Party, Whispers and System (the game's own lines: notices such as a dungeon opening, what NPCs and bosses say, the Support Bot, help). All are ticked; untick one to hide its lines, and it stays that way. The answer to a command you've just typed always shows. The tabs above the box, which still pick where you speak, are bigger and brighter.
+- **Open sea round your vault:** the vault's island lies in open sea now, so no black shows past its shores on a wide screen.
+- **Monsters and loot stay on screen round corners:** in a dungeon, a monster, loot bag or portal you've seen no longer vanishes when a wall, a corner or a pillar comes between you: it stays on screen, moving, while it's within your view. One you haven't seen yet still shows only once you can see it.
+
+### Fixes
+- **Character lists handle newer fame records:** signing in no longer gets stuck when a character has fame stats the account server doesn't recognize.
+- Groups were disconnected together ("An error occurred while processing data from your client") when a shot hit something near the edge of the map.
+- Monsters' turning shot patterns (spirals, wheels, rotating rings) no longer turn together for every monster of a kind or carry on where the last phase left off: each monster turns its own from the start of each phase, as the fight was written.
+- Monsters that wait for words (the Haunted Cemetery's "ready", the Master Rat's riddles, the Ocean Trench's prize) now go by what's said to each of them: words said earlier, or by a player in another dungeon, no longer set one off or cancel it.
+
 ## 2.7.1 (2026-12-04)
 
 ### The realm

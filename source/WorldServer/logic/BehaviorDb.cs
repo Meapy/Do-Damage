@@ -120,6 +120,16 @@ namespace WorldServer.logic
                 return this;
             }
 
+            // Some of the monster added above come as others, where the map put it (BecomeSome,
+            // first in its root state): (target, chance, at most so many in a world or 0)
+            public Ctor Becomes(string id, params (string target, double chance, int max)[] options)
+            {
+                if (id != null && InitDb.GameServer.Resources.GameData.IdToObjectType.TryGetValue(id, out var type)
+                    && InitDb.Definitions.TryGetValue(type, out var def))
+                    def.Item1.Behaviors.Insert(0, new behaviors.BecomeSome(options));
+                return this;
+            }
+
             public Ctor InitMany(string objTypeMin, string objTypeMax, Func<string, State> rootState, params MobDrops[] defs)
             {
                 XmlData dat = InitDb.GameServer.Resources.GameData;

@@ -99,6 +99,8 @@ ends and gives, besides its track:
   main menu, then `/link` in the Do Damage Discord), you wear the gold **Gilded** role there,
   shown apart in the member list. It comes within a few minutes of gilding your pass (at once
   with `/link` or `/account`) and goes when the season ends, or if you unlink.
+- **Out of the Scrying Glass**: `/glass off` keeps the [Scrying Glass](getting-started.html) in
+  the Nexus from showing you while your pass is Gilded; `/glass on` lets it show you again.
 - A gold crown of light when you buy it, which everyone around you sees.
 
 Gold comes from the [Gold Store](../gold.html), and the Gilded track pays some

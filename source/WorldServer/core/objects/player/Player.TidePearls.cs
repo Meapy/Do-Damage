@@ -91,7 +91,7 @@ namespace WorldServer.core.objects
             if (World == null)
                 return;
             foreach (var e in EnemiesNear(pearl.X, pearl.Y, PearlSplashRadius))
-                RelicDamage(e, pearl.Eff.ImpactDamage, ref time, false);
+                RelicDamage(e, AbilityDamage(pearl.Eff.ImpactDamage), ref time, false);
             // Nerissa's: the sea answers (Player.CruciblePowers.cs)
             if (pearl.Tier == TidePearl.NERISSA)
                 NerissaTide(new Position(pearl.X, pearl.Y), ref time);
@@ -106,7 +106,7 @@ namespace WorldServer.core.objects
                 return;
             foreach (var e in EnemiesNear(pearl.X, pearl.Y, pearl.Radius))
             {
-                RelicDamage(e, pearl.Eff.PulseDamage, ref time, true);
+                RelicDamage(e, AbilityDamage(pearl.Eff.PulseDamage), ref time, true);
                 if (!e.Dead)
                     e.ApplyConditionEffect(ConditionEffectIndex.Slowed, PearlSlowMs);
             }
@@ -156,7 +156,7 @@ namespace WorldServer.core.objects
             }, ref from);
 
             var struck = 0;
-            var damage = pearl.Eff.TotalDamage;
+            var damage = AbilityDamage(pearl.Eff.TotalDamage);
             foreach (var e in EnemiesNear(from.X + dx / 2, from.Y + dy / 2, len / 2 + PearlRecallWidth))
             {
                 // on its way (u: how far along, 0 the pool, 1 the Druid)?

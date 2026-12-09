@@ -124,6 +124,22 @@ namespace Tests
         }
 
         [Fact]
+        public void AnAdminsOrderIsNotLoggedInTheAnalytics()
+        {
+            _db.HashSet("account.7", "admin", new byte[] { 1 });
+            GoldStore.AddOrder(_db, Order, 7, Chest, "USD", Now);
+            Assert.Equal(GoldStore.CreditResult.Credited, GoldStore.Credit(_db, Order, "CAP1", "", Now, out var balance));
+            Assert.Equal(1140, balance);
+            Assert.Empty(AdminAnalytics.ReadEconomy(_db, Now));
+            Assert.Empty(AdminAnalytics.ReadEconomy(_db, Now, 7));
+
+            Assert.Equal(Order, GoldStore.TakeBack(_db, "CAP1", "refunded", Now, out var taken, out _));
+            Assert.Equal(1100, taken);
+            Assert.Equal(40, Gold());
+            Assert.Empty(AdminAnalytics.ReadEconomy(_db, Now));
+        }
+
+        [Fact]
         public void SessionsAndTheOrderLimit()
         {
             var token = GoldStore.NewSession(_db, 7);

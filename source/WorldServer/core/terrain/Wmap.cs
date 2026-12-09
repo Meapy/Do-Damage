@@ -137,6 +137,15 @@ namespace WorldServer.core.terrain
             }
         }
 
+        public void ReplaceEntity(string id, string replacement)
+        {
+            var sourceType = XmlData.IdToObjectType[id];
+            var replacementType = XmlData.IdToObjectType[replacement];
+            for (var i = 0; i < Entities.Length; i++)
+                if (Entities[i].Item2 == sourceType)
+                    Entities[i] = Tuple.Create(Entities[i].Item1, replacementType, Entities[i].Item3);
+        }
+
         // typically this method is used with setpieces. It's data is
         // copied to the supplied world at the said position. With keepUnset, the set piece's
         // Empty tiles leave the world's tile as it is, objects and all (Realm 2's event lands,

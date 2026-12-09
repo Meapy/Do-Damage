@@ -14,8 +14,10 @@
 //! The sky (`cruciblesky.rs`) takes the floor and the ascent from here (`sky_state`).
 //!
 //! The same banners show other fights outside the Crucible, as encounters of their own: a
-//! "floor" from `ENCOUNTER` on (the Ice Tomb's Frozen Court) has no climb tracker, its own
-//! kicker on the title card and its own colour.
+//! "floor" from `ENCOUNTER` on (the Ice Tomb's Frozen Court, the Duat) has no climb tracker, its
+//! own kicker on the title card and its own colour. The Duat adds its strike counter
+//! (`kind::TRIALS`): the keepers' trials failed, as boxes crossed out, at the bottom right of
+//! the world beside the interact area.
 
 use crate::hud::{object_icon, Layout, Ui};
 use crate::i18n::{mark, tf, tr};
@@ -34,6 +36,9 @@ pub mod kind {
     pub const VICTORY: u8 = 6;
     pub const STATUS: u8 = 7;
     pub const WAY: u8 = 8;
+    /// The Duat's trials (`CrucibleMessage.Trials`): `cue` how many failed, `seconds` how many
+    /// end the run, `champion` how much pets do there (percent, Pet Impairment).
+    pub const TRIALS: u8 = 9;
 }
 
 pub const FLOORS: u8 = 5;
@@ -61,15 +66,19 @@ const FLOOR_NAMES: [&str; 6] = [
 
 /// The first "floor" that is an encounter outside the Crucible (`CrucibleCues.IceTombFloor`).
 pub const ENCOUNTER: u8 = 10;
-/// Each encounter's name (its title card), kicker and colour, from `ENCOUNTER` on.
-const ENCOUNTERS: [(&str, &str, u32); 1] = [(mark("The Frozen Court"), mark("THE ICE TOMB"), 0x9FE8FF)];
+/// Each encounter's name (its title card), kicker and colour, from `ENCOUNTER` on (the server's
+/// `CrucibleCues.IceTombFloor`, `DuatFloor`).
+const ENCOUNTERS: [(&str, &str, u32); 2] = [
+    (mark("The Frozen Court"), mark("THE ICE TOMB"), 0x9FE8FF),
+    (mark("The Duat"), mark("THE BLACK BETWEEN · PART II"), 0xF2C14E),
+];
 
 fn encounter(floor: u8) -> Option<&'static (&'static str, &'static str, u32)> {
     floor.checked_sub(ENCOUNTER).and_then(|i| ENCOUNTERS.get(i as usize))
 }
 
 /// The champions' phases (`CrucibleCues` on the server): never renumbered.
-const CUES: [&str; 47] = [
+const CUES: [&str; 64] = [
     "",
     mark("Hammerfall"),
     mark("Lockdown"),
@@ -118,6 +127,24 @@ const CUES: [&str; 47] = [
     mark("Calving Glacier"),
     mark("Frozen Hours"),
     mark("Wolf Moon"),
+    // the Duat: Kheperu's boss phases, his veil falling, and each keeper's trial
+    mark("The Veil"),
+    mark("The Two Lights"),
+    mark("Twin Spiral"),
+    mark("The Two Flames"),
+    mark("Djet, the Stillness"),
+    mark("All My Shadows"),
+    mark("The Many Forms"),
+    mark("Unbound at Last"),
+    mark("The Veil Falls"),
+    mark("Break the Wardstones"),
+    mark("Carry the Feather and the Heart"),
+    mark("Break the Mirror"),
+    mark("Before the Hours Run Out"),
+    mark("Keep Three Castings"),
+    mark("The Narrow Way"),
+    mark("Rebirth"),
+    mark("Dawn"),
 ];
 
 pub fn floor_name(floor: u8) -> &'static str {
@@ -165,6 +192,17 @@ pub struct Climb {
     victory: Option<(i32, i32)>,
     /// When the climb's clock stopped (the victory), its seconds.
     stopped: Option<i32>,
+    /// The Duat's strike counter: trials failed, how many end the run, pets' percent, and when
+    /// the last one failed (its box crossed out then).
+    trials: Option<Trials>,
+}
+
+#[derive(Clone, Copy)]
+struct Trials {
+    failed: u8,
+    limit: u8,
+    pets: u8,
+    at: i32,
 }
 
 impl Climb {
@@ -219,6 +257,19 @@ impl Climb {
                 self.cleared_banner = None;
                 self.countdown = None;
             }
+            kind::TRIALS => {
+                if encounter(m.floor).is_some() {
+                    self.floor = m.floor;
+                }
+                // a new failure crosses its box out now; arriving, the ones already failed are
+                // simply there
+                let at = match self.trials {
+                    Some(t) if m.cue > t.failed => now,
+                    Some(t) => t.at,
+                    None => i32::MIN / 2,
+                };
+                self.trials = Some(Trials { failed: m.cue, limit: m.seconds.clamp(1, 9) as u8, pets: m.champion.min(255) as u8, at });
+            }
             kind::STATUS => {
                 self.floor = m.floor;
                 self.cleared = m.floor.saturating_sub(1);
@@ -272,6 +323,9 @@ impl Climb {
         }
         if let Some((secs, at)) = self.victory {
             draw_victory(ui, lay, secs, now - at);
+        }
+        if let Some(t) = self.trials {
+            draw_trials(ui, lay, t, now);
         }
     }
 
@@ -574,6 +628,78 @@ fn draw_cue(ui: &mut Ui, lay: &Layout, cue: u8, floor: u8, champion: u16, englis
     let ts = lay.font(24.0);
     centred(ui, &champ.to_uppercase(), cx, top + 5.0 * s, ks, true, glow, ta, w * 0.9);
     centred(ui, &cue_name(cue, english).to_uppercase(), cx, top + 5.0 * s + ks * 1.4, ts, true, color::TEXT, ta, w * 0.9);
+}
+
+/// How long a failed trial's box takes to be crossed out.
+const STRIKE_MS: i32 = 650;
+
+/// The Duat's strike counter, at the bottom right of the world, left of the interact area:
+/// "Failed" and a box for each trial that may fail, crossed out in red as they do (the last ends
+/// the run); under it, while pets are weaker there, Pet Impairment.
+fn draw_trials(ui: &mut Ui, lay: &Layout, t: Trials, now: i32) {
+    let s = lay.s;
+    let limit = t.limit.max(1);
+    let failed = t.failed.min(limit);
+    let ls = lay.font(12.0);
+    let label = tr("Failed");
+    let lw = ui.measure(label, ls, true);
+    let b = (22.0 * s).round();
+    let gap = (6.0 * s).round();
+    let pad = (9.0 * s).round();
+    let boxes = limit as f32 * b + (limit - 1) as f32 * gap;
+    let ps = lay.font(9.5);
+    let pets = (t.pets < 100).then(|| tf!("Pet Impairment: {percent}%", percent = t.pets));
+    let pw = pets.as_ref().map_or(0.0, |p| ui.measure(p, ps, false));
+    let w = (pad * 2.0 + lw + 10.0 * s + boxes).max(pad * 2.0 + pw);
+    let h = pad * 2.0 + b + if pets.is_some() { ps * 1.5 } else { 0.0 };
+    let ib = lay.interact_box();
+    let r = [(ib[0] - 10.0 * s - w).round(), (lay.h - 10.0 * s - h).round(), w.round(), h.round()];
+    // the latest failure: the panel flashes red as its box is crossed out
+    let age = now - t.at;
+    let flash = if (0..STRIKE_MS * 2).contains(&age) { 1.0 - age as f32 / (STRIKE_MS * 2) as f32 } else { 0.0 };
+    theme::fill(ui.renderer, r, 6.0 * s, 0x0B0814, 0.78);
+    if flash > 0.0 {
+        theme::fill(ui.renderer, r, 6.0 * s, 0xC42A1E, 0.35 * flash);
+    }
+    let line = if failed > 0 { 0xE0402C } else { floor_color(ENCOUNTER + 1) };
+    theme::fill(ui.renderer, [r[0] + 10.0 * s, r[1], r[2] - 20.0 * s, 2.0 * s], 1.0 * s, line, 0.9);
+    let by = r[1] + pad;
+    ui.label(label, r[0] + pad, (by + (b - ls * 1.2) / 2.0).round(), ls, true, if failed > 0 { 0xFF8A70 } else { color::TEXT });
+    let x0 = r[0] + pad + lw + 10.0 * s;
+    for i in 0..limit {
+        let bx = (x0 + i as f32 * (b + gap)).round();
+        theme::frame(ui.renderer, [bx, by, b, b], 3.0 * s, (1.5 * s).max(1.0), (0x6A5A80, 1.0), ((0x150F22, 0.95), (0x1C142C, 0.95)));
+        if i >= failed {
+            continue;
+        }
+        // crossed out: a red box and a white X, the newest stamped in from bigger
+        let k = if i + 1 == failed { ease_out(age as f32 / STRIKE_MS as f32) } else { 1.0 };
+        if k <= 0.0 {
+            continue;
+        }
+        theme::fill(ui.renderer, [bx + 2.0 * s, by + 2.0 * s, b - 4.0 * s, b - 4.0 * s], 2.0 * s, 0xA81E18, 0.95 * k);
+        let (cx, cy) = (bx + b / 2.0, by + b / 2.0);
+        let arm = b * 0.3 * (1.8 - 0.8 * k);
+        cross(ui, cx, cy, arm, (2.6 * s).max(1.5), 0xFFFFFF, k);
+    }
+    if let Some(p) = pets {
+        ui.label(&p, r[0] + pad, by + b + ps * 0.3, ps, false, 0xB8E07A);
+    }
+}
+
+/// An X of two bars `thick` wide, `arm` from (cx, cy) to each tip.
+fn cross(ui: &mut Ui, cx: f32, cy: f32, arm: f32, thick: f32, rgb: u32, a: f32) {
+    let white = ui.renderer.white();
+    let tint = bsk_render::Tint::color(rgb, a.clamp(0.0, 1.0));
+    let h = thick / 2.0 / std::f32::consts::SQRT_2;
+    for d in [1.0f32, -1.0] {
+        // the bar from (-arm, -arm·d) to (arm, arm·d), widened across itself
+        let (p0, p1) = ([cx - arm, cy - arm * d], [cx + arm, cy + arm * d]);
+        let (nx, ny) = (h * d, -h);
+        let q = [[p0[0] + nx, p0[1] + ny], [p1[0] + nx, p1[1] + ny], [p1[0] - nx, p1[1] - ny], [p0[0] - nx, p0[1] - ny]];
+        ui.renderer.triangle(white, [q[0], q[1], q[2]], [[0.5, 0.5]; 3], tint);
+        ui.renderer.triangle(white, [q[0], q[2], q[3]], [[0.5, 0.5]; 3], tint);
+    }
 }
 
 /// A floor cleared: rays behind the words, its time.

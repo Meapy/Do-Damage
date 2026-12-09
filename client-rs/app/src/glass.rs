@@ -109,6 +109,7 @@ impl Picture {
             ServerMessage::Update(u) => world.apply_update(u, data, now),
             ServerMessage::NewTick(t) => world.apply_new_tick(t, now),
             ServerMessage::Layers(l) => world.set_layers(l.height as f64, &l.tiles),
+            ServerMessage::FloorTiles(f) => world.patch_floors(&f.tiles),
             ServerMessage::Goto(g) => world.apply_goto(g.object_id, g.pos.x as f64, g.pos.y as f64, now, data),
             ServerMessage::EnemyShoot(e) => {
                 let Some(owner) = world.objects.get(&e.owner_id).filter(|o| !o.dead) else { return };
@@ -859,7 +860,7 @@ impl Glass {
             if item > 0 {
                 let imprints = crate::hud::slot_imprints(target, i);
                 ui.item_icon(item, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s);
-                crate::hud::draw_imprint_marks(ui, imprints, sr, s);
+                crate::hud::draw_item_marks(ui, imprints, crate::hud::slot_corruption(target, i) != [0; 4], sr, s);
                 if over {
                     hovered = Some((item, imprints));
                 }

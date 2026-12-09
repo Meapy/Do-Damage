@@ -98,6 +98,14 @@ event, and isn't sold or dropped then; if you have one, keep it for the next.
   His shields only **armour** him (his defense doubled), never make him invulnerable: you can
   always hurt him, and they drop for a second or so at a time during most of his attacks. Below 55% only the harder
   ones; below 6% his helpers burst, he heals a little, grows, and hunts you with his Assassins.
+  In December, **Oryx the Christmas God** takes his place with the same full fight and still opens
+  the Wine Cellar. His Chamber is snowbound too, under a winter sky with falling snow, a ring of
+  ice around the arena and Christmas firs, presents, snowmen, holly and candy canes along the outer
+  paths. Oryx is larger there; **Lil' Christmas Oryx** is drawn at companion size. His tuned holiday
+  rewards include the Oryxmas ornaments, Christmas weapons, a 1% roll for one random equippable
+  untiered item (items already dropping at 0.5% or lower have half the selection weight), and a
+  generator for that pet; its base chance is 3% until your first successful drop that season, then
+  0.5% for the rest of December. Using it gives a level-30 Huge pet. Oryx 1 returns on 1 January.
 - **Oryx 2** (Wine Cellar) throws six kinds of star, each at its own reach (the Blade only up
   close), and rings of fire bolts. Up to three Henchmen guard him, each with three of his four kinds
   of minion, back seven seconds after they die: the Bile leaves puddles that sicken and slow you,

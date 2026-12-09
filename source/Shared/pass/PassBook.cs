@@ -68,6 +68,13 @@ namespace Shared.pass
             State = state;
         }
 
+        // An admin's book (PassTracker): every aura, name colour and pet effect is theirs to wear,
+        // though none is added to what the account owns.
+        public bool OwnsAll { get; set; }
+        public bool OwnsAura(int id) => OwnsAll || State.Auras.Contains(id);
+        public bool OwnsColor(int id) => OwnsAll || State.Colors.Contains(id);
+        public bool OwnsPetEffect(int id) => OwnsAll || State.PetEffects.Contains(id);
+
         // Moves to the season running at `now`. When one has ended, what was reached and never
         // claimed comes back to be paid (caches rolled with `rng`): nobody loses a reward to the
         // calendar. Cosmetics stay; XP, claims and Gilded start afresh.
@@ -380,7 +387,7 @@ namespace Shared.pass
                 State.Aura = 0;
                 return new PassClaim { Ok = true, Code = PassCode.AuraOff, Message = "You wear no aura." };
             }
-            if (!State.Auras.Contains(id) || Data.Aura(id) == null)
+            if (!OwnsAura(id) || Data.Aura(id) == null)
                 return PassClaim.Fail(PassCode.NotOwned, "You don't have that aura.");
             State.Aura = id;
             return new PassClaim { Ok = true, Code = PassCode.AuraWorn, Count = id, Message = $"You wear {Data.Aura(id).Name}." };
@@ -393,7 +400,7 @@ namespace Shared.pass
                 State.Color = 0;
                 return new PassClaim { Ok = true, Code = PassCode.ColorOff, Message = "Your name has its usual colour again." };
             }
-            if (!State.Colors.Contains(id) || Data.Color(id) == null)
+            if (!OwnsColor(id) || Data.Color(id) == null)
                 return PassClaim.Fail(PassCode.NotOwned, "You don't have that name colour.");
             State.Color = id;
             return new PassClaim { Ok = true, Code = PassCode.ColorWorn, Count = id, Message = $"Your name shows in {Data.Color(id).Name}." };
@@ -406,7 +413,7 @@ namespace Shared.pass
                 State.PetEffect = 0;
                 return new PassClaim { Ok = true, Code = PassCode.PetFxOff, Message = "Your pet wears no effect." };
             }
-            if (!State.PetEffects.Contains(id) || Data.PetEffect(id) == null)
+            if (!OwnsPetEffect(id) || Data.PetEffect(id) == null)
                 return PassClaim.Fail(PassCode.NotOwned, "You don't have that pet effect.");
             State.PetEffect = id;
             return new PassClaim { Ok = true, Code = PassCode.PetFxWorn, Count = id, Message = $"Your pet wears {Data.PetEffect(id).Name}." };
@@ -427,9 +434,9 @@ namespace Shared.pass
         public (int Luck, int Rolls) CommunityBoost => Active && State.Gilded ? (Math.Max(0, Data.Community.Luck), Math.Max(0, Data.Community.Rolls)) : (0, 0);
 
         // The worn aura (0: none, or one the data no longer has).
-        public int WornAura => State.Aura > 0 && Data.Aura(State.Aura) != null && State.Auras.Contains(State.Aura) ? State.Aura : 0;
+        public int WornAura => State.Aura > 0 && Data.Aura(State.Aura) != null && OwnsAura(State.Aura) ? State.Aura : 0;
 
         // The worn pet effect (0: none, or one the data no longer has).
-        public int WornPetEffect => State.PetEffect > 0 && Data.PetEffect(State.PetEffect) != null && State.PetEffects.Contains(State.PetEffect) ? State.PetEffect : 0;
+        public int WornPetEffect => State.PetEffect > 0 && Data.PetEffect(State.PetEffect) != null && OwnsPetEffect(State.PetEffect) ? State.PetEffect : 0;
     }
 }

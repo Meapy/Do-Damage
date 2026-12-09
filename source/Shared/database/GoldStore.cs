@@ -357,11 +357,15 @@ namespace Shared.database
                 redis.call('PERSIST', KEYS[1])
                 redis.call('HINCRBY', account, 'totalCredits', gold)
                 local balance = redis.call('HINCRBY', account, 'credits', gold)
-                local analyticsAccount = 'admin.economy.' .. redis.call('HGET', KEYS[1], 'account') .. '.' .. ARGV[6]
-                redis.call('HINCRBY', KEYS[4], 'gold.earned.goldstore', gold)
-                redis.call('HINCRBY', analyticsAccount, 'gold.earned.goldstore', gold)
-                redis.call('EXPIRE', KEYS[4], ARGV[7])
-                redis.call('EXPIRE', analyticsAccount, ARGV[7])
+                -- an admin's gold (and rank 6, RankingType.Admin) isn't logged in the dashboard's analytics
+                local admin = ((redis.call('HGET', account, 'admin') or ''):byte(1) or 0) ~= 0 or (tonumber(redis.call('HGET', account, 'rank')) or 0) >= 6
+                if not admin then
+                    local analyticsAccount = 'admin.economy.' .. redis.call('HGET', KEYS[1], 'account') .. '.' .. ARGV[6]
+                    redis.call('HINCRBY', KEYS[4], 'gold.earned.goldstore', gold)
+                    redis.call('HINCRBY', analyticsAccount, 'gold.earned.goldstore', gold)
+                    redis.call('EXPIRE', KEYS[4], ARGV[7])
+                    redis.call('EXPIRE', analyticsAccount, ARGV[7])
+                end
                 local currency = redis.call('HGET', KEYS[1], 'currency')
                 local price = redis.call('HGET', KEYS[1], 'price')
                 redis.call('HINCRBY', KEYS[2], 'gold', gold)
@@ -406,8 +410,11 @@ namespace Shared.database
                 local gold = tonumber(redis.call('HGET', KEYS[1], 'gold'))
                 local have = tonumber(redis.call('HGET', account, 'credits') or '0')
                 local take = math.min(gold, math.max(have, 0))
+                local admin = ((redis.call('HGET', account, 'admin') or ''):byte(1) or 0) ~= 0 or (tonumber(redis.call('HGET', account, 'rank')) or 0) >= 6
                 if take > 0 then
                     redis.call('HINCRBY', account, 'credits', -take)
+                end
+                if take > 0 and not admin then
                     local analyticsAccount = 'admin.economy.' .. id .. '.' .. ARGV[6]
                     redis.call('HINCRBY', KEYS[4], 'gold.spent.goldstorerefund', take)
                     redis.call('HINCRBY', analyticsAccount, 'gold.spent.goldstorerefund', take)

@@ -1,5 +1,6 @@
 ﻿using StackExchange.Redis;
 using System;
+using System.Linq;
 using Shared;
 
 namespace Shared.database.account
@@ -11,6 +12,8 @@ namespace Shared.database.account
         public bool Admin { get => GetValue<bool>("admin"); set => SetValue("admin", value); }
         // an admin by the flag or by rank (the owner is rank 6 without the flag)
         public bool IsAdmin => Admin || Rank >= (int)RankingType.Admin;
+        // a skin it may wear: one it owns (bought, or the Realm Pass's), or any at all for an admin
+        public bool OwnsSkin(ushort type) => IsAdmin || (Skins?.Contains(type) ?? false);
         public int BanLiftTime { get => GetValue<int>("banLiftTime"); set => SetValue("banLiftTime", value); }
         public bool Banned { get => GetValue<bool>("banned"); set => SetValue("banned", value); }
         public int ColorChat { get => GetValue<int>("colorchat"); set => SetValue("colorchat", value); }
@@ -46,6 +49,10 @@ namespace Shared.database.account
         public int NameFrom { get => GetValue<int>("nameFrom"); set => SetValue("nameFrom", value); }
         public int Size { get => GetValue<int>("size"); set => SetValue("size", value); }
         public bool Guest { get => GetValue<bool>("guest"); set => SetValue("guest", value); }
+        // the Cosmic Anvil made stable by an Essence Stabilizer (Corruption.Roll's `stable`), and
+        // whether Kheperu has dropped the account its one Stabilizer (DuatLoot)
+        public bool AnvilStable { get => GetValue<bool>("anvilStable"); set => SetValue("anvilStable", value); }
+        public bool StabilizerDropped { get => GetValue<bool>("stabilizerDropped"); set => SetValue("stabilizerDropped", value); }
         public int GuildFame { get => GetValue<int>("guildFame"); set => SetValue("guildFame", value); }
         public int GuildId { get => GetValue<int>("guildId"); set => SetValue("guildId", value); }
         public int GuildRank { get => GetValue<int>("guildRank"); set => SetValue("guildRank", value); }

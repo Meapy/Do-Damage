@@ -3,7 +3,7 @@
 
 use crate::condition::{self, has};
 use crate::{World, LEVEL_REACH, NO_TILE};
-use bsk_data::{imprint, realm};
+use bsk_data::{imprint, realm, wisdom};
 use bsk_data::{GameData, ObjectClass, ProjectileDesc};
 use std::collections::HashSet;
 use std::f64::consts::PI;
@@ -29,6 +29,7 @@ const STAT_INVENTORY_DATA_1: u8 = 123;
 const STAT_ATTACK: u8 = 20;
 const STAT_DEFENSE: u8 = 21;
 const STAT_DEXTERITY: u8 = 28;
+const STAT_WISDOM: u8 = 27;
 
 #[derive(Debug, Clone)]
 pub struct Projectile {
@@ -219,6 +220,11 @@ pub fn stacked_shield(percents: impl IntoIterator<Item = i32>) -> i32 {
     p.iter().take(30).enumerate().map(|(i, &v)| v >> i).sum::<i32>().min(90)
 }
 
+/// How fast a shot turns (`TurnRate`), radians a millisecond.
+fn turn_per_ms(desc: &ProjectileDesc) -> f64 {
+    desc.turn_rate.to_radians() / 1000.0
+}
+
 impl Projectile {
     #[allow(clippy::too_many_arguments)]
     pub fn new(owner_id: i32, bullet_id: i32, container_type: u16, bullet_type: i32, angle: f64, start_time: i32, x: f64, y: f64, speed_mul: f64, damage: i32, damages_players: bool) -> Self {
@@ -246,12 +252,12 @@ impl Projectile {
         }
     }
 
-    /// The way it's moving `elapsed` ms after it was fired: its angle, unless its path bends
-    /// (`Wavy`, `Parametric`, `Boomerang` or an `Amplitude`), then the direction between where it
-    /// is a moment before and where it is.
+    /// The way it's moving `elapsed` ms after it was fired: its angle, turned by its `TurnRate`,
+    /// unless its path bends otherwise (`Wavy`, `Parametric`, `Boomerang` or an `Amplitude`), then
+    /// the direction between where it is a moment before and where it is.
     pub fn heading_at(&self, desc: &ProjectileDesc, elapsed: i32) -> f64 {
         if !(desc.wavy || desc.parametric || desc.boomerang || desc.amplitude != 0.0) {
-            return self.angle;
+            return if desc.turn_rate != 0.0 { bound_to_pi(self.angle + turn_per_ms(desc) * elapsed as f64) } else { self.angle };
         }
         let (a, b) = if elapsed >= 8 { (elapsed - 8, elapsed) } else { (elapsed, elapsed + 8) };
         let ((x0, y0), (x1, y1)) = (self.position_at(desc, a), self.position_at(desc, b));
@@ -279,6 +285,13 @@ impl Projectile {
             let (sin, cos) = self.angle.sin_cos();
             x += (px * cos - py * sin) * desc.magnitude;
             y += (px * sin + py * cos) * desc.magnitude;
+        } else if desc.turn_rate != 0.0 {
+            // round a circle of radius speed / turn, from its angle on
+            let w = turn_per_ms(desc);
+            let r = desc.speed as f64 / 10000.0 * self.speed_mul / w;
+            let (a0, a1) = (self.angle, self.angle + w * elapsed);
+            x += r * (a1.sin() - a0.sin());
+            y += r * (a0.cos() - a1.cos());
         } else {
             if desc.boomerang {
                 let halfway = lifetime * ((desc.speed as f64 * self.speed_mul) / 10000.0) / 2.0;
@@ -289,7 +302,9 @@ impl Projectile {
             x += dist * self.angle.cos();
             y += dist * self.angle.sin();
             if desc.amplitude != 0.0 {
-                let deflection = desc.amplitude * (phase + elapsed / lifetime * desc.frequency * 2.0 * PI).sin();
+                let turn = phase + elapsed / lifetime * desc.frequency * 2.0 * PI;
+                // a sine, or with `ZigZag` a triangle wave through the same points
+                let deflection = desc.amplitude * if desc.zigzag { 2.0 / PI * turn.sin().asin() } else { turn.sin() };
                 x += deflection * (self.angle + PI / 2.0).cos();
                 y += deflection * (self.angle + PI / 2.0).sin();
             }
@@ -353,10 +368,14 @@ impl World {
         let Some(weapon) = (weapon_type > 0).then(|| data.objects.get(&(weapon_type as u16))).flatten() else {
             return vec![];
         };
-        // imprints and corruption work on Enthroned gear only, as the server has it
-        let imprints = if weapon.xml.has("Ascended") {
-            let data = player.stat_str(STAT_INVENTORY_DATA_0).unwrap_or("");
-            let mut s = imprint::Shot::of(imprint::parse(data), weapon.xml.int("SlotType", 0), weapon.num_projectiles())
+        // imprints work on Enthroned gear only, corruption on any weapon but a Realmforged one
+        // (untiered ones take it in December), as the server has it (`ImprintShot.Of`)
+        let ascended = weapon.xml.has("Ascended");
+        let data0 = player.stat_str(STAT_INVENTORY_DATA_0).unwrap_or("");
+        let imprints = if ascended || !weapon.xml.has("Realmforged") && (imprint::corruption(data0) != [0; 4] || imprint::reversed(data0)) {
+            let data = data0;
+            let set = if ascended { imprint::parse(data) } else { [0; 4] };
+            let mut s = imprint::Shot::of(set, weapon.xml.int("SlotType", 0), weapon.num_projectiles())
                 .corrupted(imprint::corruption(data));
             s.reversed = imprint::reversed(data);
             s
@@ -423,10 +442,12 @@ impl World {
 
     /// The shots of an ability that has `<Activate>Shoot</Activate>` (`Player.useAltWeapon`):
     /// the item's projectiles. The AIR client leaves out the attack multiplier here, but the
-    /// server (`Player.PlayerShoot`) applies it to every shot, so we do too.
+    /// server (`Player.PlayerShoot`) applies it to every shot, so we do too, and half of
+    /// Wisdom's share in ability damage ([`wisdom::ability_mult`]) with it.
     pub fn shoot_ability(&mut self, time: i32, item_type: i32, angle: f64, last_move: i32, data: &GameData) -> Vec<Projectile> {
         let Some(player) = self.player() else { return vec![] };
-        let att_mult = self.attack_multiplier(player.stat_int(STAT_ATTACK).unwrap_or(0), player.conditions());
+        let wis_mult = wisdom::ability_mult_for(data, player.object_type, player.stat_int(STAT_WISDOM).unwrap_or(0), true);
+        let att_mult = self.attack_multiplier(player.stat_int(STAT_ATTACK).unwrap_or(0), player.conditions()) * wis_mult;
         // a tempered Realmforged ability's shots, less what its form takes for its power
         // (`Player.RealmAbilityShot`)
         let tempered = data.objects.get(&(item_type as u16)).filter(|d| d.xml.has("Realmforged")).map(|d| {
@@ -435,6 +456,25 @@ impl World {
             imprint::Shot::percent(realm::ability_percent(realm::temper(item_data)) * realm::form_shot_percent(form) / 100)
         });
         self.do_shoot_with(time, item_type, 0, angle, att_mult, last_move, data, tempered.as_ref())
+    }
+
+    /// Shots that come down where they were aimed (an ability with `<ToCursor/>`, the Quiver of
+    /// the Solar Cyclone's): each one's flight cut short to end at (`x`, `y`), as the server
+    /// bursts it there (`Player.BetweenShot`).
+    pub fn land_at(&mut self, shots: &mut [Projectile], x: f64, y: f64, data: &GameData) {
+        for s in shots.iter_mut() {
+            let Some(desc) = self.projectile_desc(s, data) else { continue };
+            let per_ms = desc.speed as f64 / 10000.0 * s.speed_mul;
+            if per_ms <= 0.0 {
+                continue;
+            }
+            let reach = (x - s.start_x).hypot(y - s.start_y);
+            let life = ((reach / per_ms).ceil() as i32).clamp(1, s.life.unwrap_or(desc.lifetime));
+            s.life = Some(life);
+            if let Some(p) = self.projectiles.iter_mut().find(|p| p.owner_id == s.owner_id && p.bullet_id == s.bullet_id) {
+                p.life = Some(life);
+            }
+        }
     }
 
     /// `Player.doShoot`: the item's projectiles fanned around `angle`, each rolling its damage.
@@ -548,6 +588,9 @@ impl World {
         p.heading = p.heading_at(desc, elapsed);
         p.x = x;
         p.y = y;
+        if desc.harmless {
+            return true;
+        }
         // Blocked by what stands on the square.
         if let Some(obstacle) = obstacle {
             if let Some(od) = data.objects.get(&obstacle.object_type) {
@@ -726,8 +769,11 @@ mod tests {
             boomerang: false,
             amplitude: 0.0,
             frequency: 1.0,
+            zigzag: false,
             magnitude: 3.0,
+            turn_rate: 0.0,
             trail: None,
+            harmless: false,
         }
     }
 
@@ -796,6 +842,39 @@ mod tests {
         // At a quarter of the lifetime the sine peaks: one tile to the side.
         let p = proj(2, 0.0).position_at(&d, 250);
         assert!(close(p, (12.5, 11.0)), "{p:?}");
+    }
+
+    #[test]
+    fn a_zigzag_sways_in_straight_strokes() {
+        let d = ProjectileDesc { amplitude: 1.0, frequency: 1.0, zigzag: true, ..desc() };
+        // the same peak as the sine, a quarter of the way, but straight on either side of it:
+        // halfway up at an eighth (the sine would be at 0.71), down again by halfway
+        assert!(close(proj(2, 0.0).position_at(&d, 250), (12.5, 11.0)));
+        assert!(close(proj(2, 0.0).position_at(&d, 125), (11.25, 10.5)));
+        assert!(close(proj(2, 0.0).position_at(&d, 500), (15.0, 10.0)));
+        // the other of a pair sways the other way, so the two cross
+        assert!(close(proj(1, 0.0).position_at(&d, 125), (11.25, 9.5)));
+    }
+
+    #[test]
+    fn a_turning_shot_goes_round_a_circle() {
+        // 0.01 tiles/ms turning 90 degrees a second: a quarter turn in 1000 ms, a circle of
+        // radius 10 / (π/2) round (10, 10 + r); the whole turn in 4 s brings it back
+        let d = ProjectileDesc { turn_rate: 90.0, lifetime: 4000, ..desc() };
+        let r = 10.0 / (PI / 2.0);
+        assert!(close(proj(1, 0.0).position_at(&d, 0), (10.0, 10.0)));
+        let p = proj(1, 0.0).position_at(&d, 1000);
+        assert!((p.0 - (10.0 + r)).abs() < 1e-9 && (p.1 - (10.0 + r)).abs() < 1e-9, "{p:?}");
+        let p = proj(1, 0.0).position_at(&d, 2000);
+        assert!((p.0 - 10.0).abs() < 1e-9 && (p.1 - (10.0 + 2.0 * r)).abs() < 1e-9, "{p:?}");
+        let p = proj(1, 0.0).position_at(&d, 4000);
+        assert!((p.0 - 10.0).abs() < 1e-9 && (p.1 - 10.0).abs() < 1e-9, "{p:?}");
+        // turning the other way, the mirror image; and it points the way it's going
+        let m = ProjectileDesc { turn_rate: -90.0, ..d.clone() };
+        let p = proj(1, 0.0).position_at(&m, 1000);
+        assert!((p.0 - (10.0 + r)).abs() < 1e-9 && (p.1 - (10.0 - r)).abs() < 1e-9, "{p:?}");
+        assert!((proj(1, 0.0).heading_at(&d, 1000) - PI / 2.0).abs() < 1e-9);
+        assert!((proj(1, 0.0).heading_at(&m, 1000) + PI / 2.0).abs() < 1e-9);
     }
 
     #[test]

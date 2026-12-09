@@ -39,15 +39,30 @@ boss (Oryx and his chain, realm events, dungeon bosses) gives its whole experien
 to 50 fame: Oryx 2 gives about 15 fame. At level 20 the Arena and the Admin Arena give three
 quarters of the usual experience for a kill, so three quarters of the fame (levelling there is as
 fast as anywhere). When the character dies, its fame, plus bonuses (for your equipment, for
-beating your best with that class and so on), is added to your account. Account fame is what you
-spend in the Nexus Bazaar, the shops, the marketplace and on upgrades.
+beating your best with that class, for being there when Oryx the Ascended God falls and so on), is
+added to your account. Account fame is what you spend in the Nexus Bazaar, the shops, the
+marketplace and on upgrades.
+
+To see what a death would give now, open the **Records** tab of your character card (beside the
+HUD): its foot says **Death fame** and the total. Click it for the breakdown: your fame, each bonus
+earned so far and what it adds (each counts on the fame and the bonuses before it), then the bonuses
+not earned yet and what each needs, such as **Chain Breaker** (+10%) for being there when Oryx the
+Ascended God falls at the end of his chain, and **Bane of the Mad God** (+10% more) for five
+chains. Hover one for its description. A bonus that counts towards a goal says how far along you
+are (3/14), and hovering one that asks for a set of dungeons names those still to clear.
+
+Each bonus counts on your fame and the bonuses before it, in this order. A dungeon counts once
+you're credited with its clear (near one of its bosses when the last falls); the dungeons and
+realm event bosses only count from the 2026-12 update on.
+
+{{gen:fame_bonuses}}
 
 Each class has {{v:star_count}} **class quests**: having a character of that class reach
 {{v:stars}} fame. Fame counts while the character is alive, so you don't have to die to complete
 them. Every class quest you complete is one **rank star**, so with {{v:class_count}} classes there
 are {{v:max_stars}} stars in all. Your star's colour moves through nine colours as you go:
-light blue, blue, violet, red, red-orange, orange, gold, pale yellow and, with every class quest
-done, white.
+light blue, blue, violet, red, red-orange, orange, gold and pale yellow, spread evenly up to the
+top, and white only when every class quest of every class is done ({{v:max_stars}} stars).
 
 - The character screen shows your rank (hover over it for the colours), each character's next
   class quest and how many of its 8 stats are maxed (a gold **8/8** when all are). Type to search
@@ -183,8 +198,11 @@ last), the statues' Twin Judgement (one half of the ground, then the other), the
 Lockdown (turning beams and blasts that lock on) and so on. The rest of an event's monsters (the
 Pentaract's towers, the other statue, the guardian bees, the moons) come Empowered too: stronger,
 without the souls. An Empowered event gives **double cores**, **three times the chance** of its
-Realmforged item, and every chance of its loot doubled as an Empowered boss's is. When its boss
-falls the souls go free. An event that was Empowered comes back so after a server update.
+Realmforged item, and every chance of its loot doubled as an Empowered boss's is. A dungeon
+portal it leaves opens the dungeon's **Elder** form where there is one: the Grand Sphinx's the
+Elder Tomb, the Hermit God's the Elder Ocean Trench, the Ghost Ship's the Elder Davy Jones'
+Locker, the Lord of the Lost Lands' the Elder Ice Cave, the Avatar's the Elder Shatters and the
+Dragon Head's the Lair of Elder Draconis. When its boss falls the souls go free. An event that was Empowered comes back so after a server update.
 
 Every event also has a **signature line**, a UT and a Realmforged item it drops, and gives
 the players who helped with it **Realmstone** and its own **core** in their own loot bags; used,
@@ -379,13 +397,15 @@ in Recent Deaths), **Watch replay** shows the character's last 20 seconds or so 
 Pause it, slow it down, step through it a second at a time or drag along its timeline. Every hit they
 took lands on them as its shot strikes, is marked on the timeline and listed beside the picture:
 what dealt it, its damage before and after defense, and the health left, with the killing blow outlined, so you can see exactly what
-killed you (and tell the staff if something looks wrong). **Download** saves the replay as a file
+killed you (and tell the staff if something looks wrong). In the corner of the picture are the keys
+they held: the four ways they walked, the mouse while they shot, the ability and the Nexus key, each
+lit while held (shown as your own keys; older replays have none). **Download** saves the replay as a file
 that plays again when you drop it on the game's window. Replays are kept for 30 days, and for good
 when the death makes the all-time Legends.
 
 A death that doesn't happen is kept too. When an amulet that resurrects (or a ring's
 [Guardian Angel](imprints.html)) carries a character off from a killing blow, those last seconds
-are saved as a replay, and the Legends' **Deaths Saved** tab lists the server's latest 30: who,
+are saved as a replay, and the Legends' **Deaths Saved** tab lists the server's latest 30 (admins' left out): who,
 what would have killed them and where, the item that saved them, and the blow they lived through
 (its damage against the health they had left). Click one to watch it; it ends in gold, with what
 saved them. The tab also counts every death cheated on the server.

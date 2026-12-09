@@ -26,6 +26,24 @@ const VISIBLE_BEFORE_INVISIBLE: i32 = 500;
 const MIN_VIEW_RADIUS: i32 = 15;
 const MAX_VIEW_RADIUS: i32 = 40;
 
+/// How often at most we tell the keys we hold (`Game::hold_keys`), and how long a tap of the
+/// ability or the Nexus key stays lit.
+const HELD_KEYS_GAP_MS: i32 = 40;
+const HELD_KEY_TAP_MS: i32 = 250;
+
+/// The keys we hold, as told for our death replay (`ReplayKeys`).
+#[derive(Default)]
+struct HeldKeys {
+    /// Our world keeps death replays: it answered our offer (`ReplayKeysWanted`).
+    wanted: bool,
+    /// What we last told, and when.
+    sent: u8,
+    sent_at: i32,
+    /// Until when a tap of the ability or the Nexus key stays lit.
+    ability_until: i32,
+    nexus_until: i32,
+}
+
 pub struct Game {
     socket: GameSocket,
     session: Session,
@@ -56,8 +74,14 @@ pub struct Game {
     /// the server last showed, and whether our world has said it knows it.
     pub guide_on: bool,
     pub guide: crate::guide::Guide,
+    /// The keys we hold, as told for our death replay (`hold_keys`).
+    held_keys: HeldKeys,
     /// When a white bag last landed near us (its flash round the view, `whitebag`).
     pub white_bag_at: Option<i32>,
+    /// When the Duat's opening crawl began, while it plays (`crawl`).
+    pub crawl: Option<i32>,
+    /// Whether the server lets us skip it (we've seen it in this Duat, or the fight has begun).
+    pub crawl_skip: bool,
     /// How many worlds we've entered (each `MapInfo`): a new one clears the windows' searches.
     pub maps_entered: u32,
     /// How many times we've changed worlds.
@@ -86,6 +110,10 @@ pub struct Game {
     /// card's pet page, and when that page last asked for it.
     pub pet_out: Option<bsk_proto::PetPen>,
     pub pet_asked: Option<i32>,
+    /// What our death would pay now (`DeathFame`), for the card's Records page and its Death
+    /// fame panel, and when it was last asked for.
+    pub death_fame: Option<bsk_proto::DeathFame>,
+    pub death_fame_asked: Option<i32>,
     /// Quests, daily rewards and achievements, for the quest log (`quests.rs`).
     pub quest_events: Vec<crate::quests::Event>,
     /// The Realm Pass, for its window and the HUD's button (`pass.rs`).
@@ -193,6 +221,9 @@ pub struct Game {
     pub counts: std::collections::BTreeMap<&'static str, u32>,
     /// Chat, oldest first (kept across worlds, as the AIR client's TextBox is).
     pub chat: Vec<crate::hud::ChatLine>,
+    /// When we last sent a command (a line starting `/`), ms: the server's lines that come in
+    /// the next `REPLY_MS` answer it, and show even while the chat hides the game's own lines.
+    asked_at: i32,
     /// A new version is ready: the next portal's Reconnect is kept in `held` for it, not
     /// followed (see `update.rs`).
     pub hold_reconnect: bool,
@@ -399,6 +430,8 @@ const TELEPORT_REFUSAL_MS: i32 = 3_000;
 
 /// How many chat lines to keep.
 const CHAT_KEEP: usize = 500;
+/// How long after a command the server's lines count as its answer, ms (`Game::asked_at`).
+const REPLY_MS: i32 = 3000;
 
 /// How long a community claim's chat lines wait for its answer before they go anyway (ms).
 const CLAIM_HOLD_MS: i32 = 5000;
@@ -442,7 +475,10 @@ impl Game {
             linger: true,
             guide_on: true,
             guide: crate::guide::Guide::default(),
+            held_keys: HeldKeys::default(),
             white_bag_at: None,
+            crawl: None,
+            crawl_skip: false,
             maps_entered: 0,
             reconnects: 0,
             camera_angle: DEFAULT_CAMERA_ANGLE,
@@ -461,6 +497,8 @@ impl Game {
             pet_pen: None,
             pet_out: None,
             pet_asked: None,
+            death_fame: None,
+            death_fame_asked: None,
             quest_events: Vec::new(),
             pass_events: Vec::new(),
             community_events: Vec::new(),
@@ -509,6 +547,7 @@ impl Game {
             last_invisible: i32::MIN / 2,
             counts: Default::default(),
             chat: Vec::new(),
+            asked_at: i32::MIN / 2,
             hold_reconnect: false,
             held: None,
             fallback_to_nexus: false,
@@ -751,6 +790,7 @@ impl Game {
                 self.quest = None;
                 self.guide.clear();
                 self.white_bag_at = None;
+                self.crawl = None;
                 self.map_key = (self.hello.game_id, info.name.clone(), info.width as i32, info.height as i32);
                 let mut world = World::new(info.width as i32, info.height as i32, &info.display_name, info.seed);
                 world.background = info.background;
@@ -813,6 +853,9 @@ impl Game {
                 self.socket.send(&bsk_proto::PingMark { kind: crate::pings::HELLO, x: 0.0, y: 0.0, z: 0.0, target_id: 0 }.into());
                 // we can stay at our grave as a ghost when we die
                 self.socket.send(&bsk_proto::Grave { action: 255 }.into());
+                // we can say which keys we hold, for a death replay (a world that keeps them answers)
+                self.held_keys = HeldKeys::default();
+                self.socket.send(&bsk_proto::ReplayKeys { keys: bsk_net::replay::keys::OFFER }.into());
                 // and show a Gilded pass's way to a dungeon's boss
                 if self.guide_on {
                     self.socket.send(&bsk_proto::GuideSubscribe { on: true }.into());
@@ -859,6 +902,7 @@ impl Game {
                 self.set_quest_damage(d.object_id, None, hitters, (d.mine, 0), data);
             }
             ServerMessage::FameStats(f) => self.fame_stats = f.stats.iter().map(|s| (s.id, s.value)).collect(),
+            ServerMessage::DeathFame(d) => self.death_fame = Some(d.clone()),
             ServerMessage::QuestDamageFull(d) => {
                 let hitters = full_hitters(d);
                 let mine_assist = d.mine_assist.unwrap_or(0);
@@ -1161,6 +1205,7 @@ impl Game {
                 log::info!("floors: {} squares above the map, {} tiles apart", l.tiles.len(), l.height);
                 world.set_layers(l.height as f64, &l.tiles)
             }
+            ServerMessage::FloorTiles(f) => world.patch_floors(&f.tiles),
             ServerMessage::EnemyShoot(e) => {
                 let Some(owner) = world.objects.get(&e.owner_id).filter(|o| !o.dead) else { return };
                 let container = owner.object_type;
@@ -1245,6 +1290,7 @@ impl Game {
                 _ => self.arena_banner = Some((r.clone(), now)),
             },
             ServerMessage::PingShow(p) => self.pings.show(p, now),
+            ServerMessage::ReplayKeysWanted(_) => self.held_keys.wanted = true,
             ServerMessage::SpectateInfo(_) | ServerMessage::SpectateFeed(_) | ServerMessage::SpectateStatus(_) | ServerMessage::SpectateChat(_) => {
                 self.glass_events.push(msg.clone())
             }
@@ -1282,6 +1328,11 @@ impl Game {
             }
             ServerMessage::Aoe(a) => self.particles.aoe(a.pos.x as f64, a.pos.y as f64, a.radius as f64, a.color),
             ServerMessage::ShowEffect(e) => {
+                // the Duat's opening crawl, on us
+                if e.effect_type == crate::crawl::EFFECT && Some(e.target_object_id) == world.me && self.crawl.is_none() {
+                    self.crawl = Some(now);
+                    self.crawl_skip = e.pos2.x >= 0.5;
+                }
                 // an Ascendant's forcefield (Forcefield.cs), or a Realmforged power's (look 85, its
                 // percent in `object_type` / 32): kept for our hits' numbers, however faint other
                 // players' effects are drawn
@@ -1370,6 +1421,7 @@ impl Game {
             stars,
             title: 0,
             at: now,
+            reply: matches!(name, "" | "&" | "*Help*" | "*Error*") && now.saturating_sub(self.asked_at) <= REPLY_MS,
         });
         if self.chat.len() > CHAT_KEEP {
             self.chat.drain(..self.chat.len() - CHAT_KEEP);
@@ -1381,6 +1433,9 @@ impl Game {
     /// see-through or back, to see what is under them.
     pub fn say(&mut self, text: &str) {
         let text = text.trim();
+        if text.starts_with('/') {
+            self.asked_at = self.now;
+        }
         if let Some(world) = self.world.as_mut().filter(|w| w.levels.is_some() && text.eq_ignore_ascii_case("/floors")) {
             world.see_through = !world.see_through;
             let line = if world.see_through { "The floors are see-through: you can see what is under them." } else { "The floors are solid again." };
@@ -1596,7 +1651,8 @@ impl Game {
             self.particles.impacts(world);
             self.particles.update(world, now, dt);
             let everywhere = crate::petals::map_strength(self.session.map.as_ref().map_or("", |m| m.name.as_str()));
-            self.petals.update(world, data, now, dt, everywhere);
+            let snow = world.background == crate::aurorasky::SKY_WINTER;
+            self.petals.update(world, data, now, dt, everywhere, snow);
         }
     }
 
@@ -1828,8 +1884,13 @@ impl Game {
         self.send(msg.into());
         if shoots {
             let last_move = self.session.last_move_time().unwrap_or(now);
+            let to_cursor = xml.has("ToCursor");
             let Some(world) = &mut self.world else { return };
-            for p in world.shoot_ability(now, item, angle, last_move, data) {
+            let mut shots = world.shoot_ability(now, item, angle, last_move, data);
+            if to_cursor {
+                world.land_at(&mut shots, x, y, data);
+            }
+            for p in shots {
                 let msg = PlayerShoot {
                     time: now,
                     bullet_id: p.bullet_id,
@@ -2145,6 +2206,11 @@ impl Game {
         self.send(bsk_proto::PetPenAct { action, slot }.into());
     }
 
+    /// Ask what our death would pay now (the Records' Death fame), answered by `DeathFame`.
+    pub fn death_fame_ask(&mut self) {
+        self.send(bsk_proto::DeathFameAsk {}.into());
+    }
+
     /// Ask for the vault window's contents (`VaultContentsHandler.cs`), or move an item for it.
     pub fn vault(&mut self, act: crate::vault::Act, now: i32) {
         match act {
@@ -2331,8 +2397,41 @@ impl Game {
             return;
         }
         if self.session.map.as_ref().is_some_and(|m| m.name != "Nexus") {
+            // the Nexus key, told before we go (a death on the way shows it)
+            let now = self.now;
+            self.held_keys.nexus_until = now + HELD_KEY_TAP_MS * 2;
+            let held = self.held_keys.sent | bsk_net::replay::keys::NEXUS;
+            self.tell_keys(held, now, true);
             self.socket.send(&Escape {}.into());
         }
+    }
+
+    /// What we hold now (`bsk_net::replay::keys` bits), each frame: told to a world that keeps
+    /// death replays at each change, at most every `HELD_KEYS_GAP_MS`. A press of the ability
+    /// or the Nexus key stays lit `HELD_KEY_TAP_MS` or so, so a tap is seen.
+    pub fn hold_keys(&mut self, held: u8, now: i32) {
+        use bsk_net::replay::keys;
+        let k = &mut self.held_keys;
+        let mut held = held & !keys::NEXUS;
+        if held & keys::ABILITY != 0 {
+            k.ability_until = now + HELD_KEY_TAP_MS;
+        } else if now < k.ability_until {
+            held |= keys::ABILITY;
+        }
+        if now < k.nexus_until {
+            held |= keys::NEXUS;
+        }
+        self.tell_keys(held, now, false);
+    }
+
+    fn tell_keys(&mut self, held: u8, now: i32, at_once: bool) {
+        let k = &self.held_keys;
+        if !k.wanted || self.dying.is_some() || self.grave.is_some() || held == k.sent || (!at_once && now - k.sent_at < HELD_KEYS_GAP_MS) {
+            return;
+        }
+        self.held_keys.sent = held;
+        self.held_keys.sent_at = now;
+        self.send(bsk_proto::ReplayKeys { keys: held }.into());
     }
 
     pub fn close(&mut self) {

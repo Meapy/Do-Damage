@@ -271,6 +271,20 @@ public enum MessageId : byte
     // tempered and re-formed at the Divine Forge, each answered by REALMFORGE_RESULT.
     REALMFORGE = 181,
     REALMFORGE_RESULT = 182,
+    // Squares of a world of stacked floors changed while players are in it (the Duat's map,
+    // built as the run gets there: World.SetFloorTiles), for the Rust client; anyone arriving
+    // later gets them in LAYERS.
+    FLOOR_TILES = 183,
+    // The keys held, for a death replay (the Rust client, core/replay/ReplayRecorder.cs): the
+    // client offers them once in each world (REPLAY_KEYS 255); a world that keeps death replays
+    // answers with REPLAY_KEYS (no body), and from then on the client says each change of what it
+    // holds (the bits of ReplayRecorder.Key*). An older server doesn't know it: one unknown
+    // message per world, and no answer, so nothing more is sent.
+    REPLAY_KEYS = 184,
+    // The Records' Death fame (Rust client): the client asks (no body) what its character's death
+    // would pay now, every few seconds while it shows, and the same id answers (DeathFame: the
+    // fame, the total and every bonus, met or not). An older server ignores the ask.
+    DEATH_FAME = 185,
     // The Crucible's climb (Rust client 2.6.4, CrucibleWorld.cs): lobby countdowns, ascents,
     // champions arriving, their phases, floors cleared and the victory, for its banners and sky.
     CRUCIBLE = 175,

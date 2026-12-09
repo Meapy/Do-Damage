@@ -20,7 +20,7 @@ take it: a character with all eight at their highest is maxed.
 
 The stats: **HP** and **MP** (health and magic), **Att** (damage), **Def** (takes damage off each
 hit), **Spd** (how fast you move), **Dex** (how fast you shoot), **Vit** (health regeneration) and
-**Wis** (magic regeneration).
+**Wis** (magic regeneration and ability damage).
 
 **Support classes** (the Priest's tomes, the Paladin's seals, the Warrior's helms, the
 Necromancer's skulls, the Mystic's cursing orbs, the Ascendant's halos, the Father's censers and
@@ -39,6 +39,17 @@ Blademaster's jacket reach 6 tiles at T0 and half a tile further every other tie
 (6.5 untiered), and wisdom from 50 up stretches that further, by half again at 75. Abilities that
 already reached further, such as many untiered seals and tomes, keep their range. Each item's
 card on its gear page gives its range.
+
+**Wisdom makes abilities hit harder.** Every ability that deals damage (a wizard's spell, an
+assassin's poison, a necromancer's skull, a sorcerer's scepter, a huntress's trap, the newer
+classes' abilities, summons and turrets too) gains up to **+30% damage** from wisdom, counted
+against your class's own highest wisdom: halfway there gives +15%, at the highest +30%, whatever
+that highest is, so every class gains the same when maxed. Wisdom past it from rings, armor and
+overcap potions adds more, up to **+37.5%** at a quarter past the highest. Ability shots that
+attack already makes stronger (archer quivers, knight shields, ninja stars) gain
+half: up to +15%, or +18.75% past the highest. The damage is set when you use the ability, so a
+poison, trap, summon or turret keeps it. An ability's tooltip shows what your wisdom adds
+(**Wisdom bonus**); the numbers on the gear pages are before it.
 
 **The sword classes: Frontline.** The Warrior, Knight, Paladin, Pirate and Vaelith fight a few tiles from
 what they're hitting, so they share a passive, **Frontline**:

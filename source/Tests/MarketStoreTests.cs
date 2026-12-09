@@ -246,6 +246,34 @@ namespace Tests
         }
 
         [Fact]
+        public void AnAdminsSalesAndSlotsAreNotInTheAnalytics()
+        {
+            var seller = Player(1, 50);
+            var buyer = Player(2, 1000);
+            _db.HashSet("account.2", "admin", new byte[] { 1 });
+            var l = List(seller, Sword, 200);
+            Assert.Equal(MarketStore.Result.Ok, _store.Buy(buyer, "Buyer", l.Id, Sword, 200, 5, 10, Inv(Sword), new ItemData[28], Now).Result);
+            Assert.Equal(800, Fame(2));
+            // the admin buyer's spend isn't logged; the seller's earnings are
+            var economy = AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date);
+            Assert.False(economy.ContainsKey("fame.spent.marketplace"));
+            Assert.Equal(190L, economy["fame.earned.marketplace"]);
+            Assert.Empty(AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date, 2));
+
+            // an admin by rank selling: nothing logged for them, and slots bought aren't either
+            _db.HashSet("account.2", "admin", new byte[] { 0 });
+            _db.HashSet("account.1", "rank", 6);
+            _db.HashSet("account.1", "fame", 5000);
+            var l2 = List(seller, Sword, 100);
+            Assert.Equal(MarketStore.Result.Ok, _store.Buy(buyer, "Buyer", l2.Id, Sword, 100, 5, 10, Inv(Sword), new ItemData[28], Now).Result);
+            Assert.Equal(MarketStore.Result.Ok, _store.BuySlot(1, 0, 2, 500).Result);
+            economy = AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date);
+            Assert.Equal(100L, economy["fame.spent.marketplace"]);
+            Assert.Equal(190L, economy["fame.earned.marketplace"]);
+            Assert.Equal(190L, AdminAnalytics.ReadEconomy(_db, DateTime.UtcNow.Date, 1)["fame.earned.marketplace"]);
+        }
+
+        [Fact]
         public void AListingInGoldMovesGoldLessItsOwnTaxAndLeavesFameAlone()
         {
             var seller = Player(1, 50);

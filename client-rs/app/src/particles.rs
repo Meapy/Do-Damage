@@ -23,6 +23,7 @@ pub(crate) mod decree;
 pub(crate) mod maw;
 pub(crate) mod judgement;
 pub(crate) mod ballad;
+mod between;
 mod flow;
 mod realm;
 mod tide;
@@ -197,8 +198,9 @@ pub struct Particles {
     /// The last ward cast (`relic`, look 33): its Father and when. The plain blast the server
     /// sends with it, for older clients, isn't drawn.
     ward_on: Option<(i32, i32)>,
-    /// The last Vial of Cascading Dusk look (`relic`, looks 43 to 45): its thrower and when. The
-    /// plain throw and bursts the server sends with them, for older clients, aren't drawn.
+    /// The last look of the Black Between's gear (`relic`, the Vial of Cascading Dusk's looks 43
+    /// to 45, and `between`, 104 to 108): its user and when. The plain throw, bursts and lightning
+    /// the server sends after them, for older clients, aren't drawn.
     dusk_on: Option<(i32, i32)>,
     /// The Father's wards on players, by player id (`relic`, looks 34 to 37), for the shell drawn
     /// round them (`ward.rs`).
@@ -206,6 +208,8 @@ pub struct Particles {
     /// The Crucible's ground as we last knew it, for what builds and falls round us
     /// (`relic::GroundWatch`, `crucible_ground`).
     crucible: relic::GroundWatch,
+    /// How far through the Duat's changed squares we are (`relic::FloorWatch`, `duat_ground`).
+    duat: relic::FloorWatch,
     /// The Mechanics' turrets standing (`turret.rs`, looks 54 to 57): their plates and links.
     turrets: Vec<turret::TurretLook>,
     /// The Druids' pearls lying in their pools (`tide.rs`, looks 61 to 65).
@@ -230,6 +234,8 @@ pub struct Particles {
     shells: Vec<cache::Shell>,
     /// The realm's signature items' powers (`realm.rs`, looks 81 to 103).
     realms: Vec<realm::RealmLook>,
+    /// The Black Between's gear at work (`between.rs`, looks 104 to 108).
+    betweens: Vec<between::BetweenLook>,
 }
 
 /// How a player's ward has looked of late: its censer's colour, when it was raised and last
@@ -254,8 +260,14 @@ struct GroundMark {
     start: i32,
     ms: i32,
     /// 0: a circle filling in; 1: the Mysterious One's rift opening out; 2: where a boss that
-    /// teleports is about to appear (pos2.y 0, 1 and -1).
+    /// teleports is about to appear; 3: a steady tint of colour, 4: a steady ring, neither filling
+    /// nor flashing (the Duat's halves, auras and marks on players, which older clients draw as
+    /// plain circles) (pos2.y 0, 1, -1, -2 and -3); 5: a steady ring with a wedge `part` of the
+    /// way round it filled, from the top clockwise (how far a mark held in the Duat has charged;
+    /// pos2.y -4 less the part, which older clients draw as a ring).
     style: u8,
+    /// A charge mark's part filled, 0 to 1.
+    part: f64,
     /// The height it lies at (ours when it came) and so its floor, on stacked floors: drawn with
     /// that floor's ground, not under a raised one.
     z: f64,
@@ -374,6 +386,7 @@ impl Particles {
         self.stars.clear();
         self.shells.clear();
         self.realms.clear();
+        self.betweens.clear();
         self.ward_on = None;
         self.dusk_on = None;
         self.jitter_since = None;
@@ -516,7 +529,7 @@ impl Particles {
         if e.effect_type == 5 && self.ward_on.is_some_and(|(id, at)| id == e.target_object_id && (0..500).contains(&(now - at))) {
             return;
         }
-        if matches!(e.effect_type, 4 | 8) && self.dusk_on.is_some_and(|(id, at)| id == e.target_object_id && (0..500).contains(&(now - at))) {
+        if matches!(e.effect_type, 4 | 8 | 11) && self.dusk_on.is_some_and(|(id, at)| id == e.target_object_id && (0..500).contains(&(now - at))) {
             return;
         }
         if e.effect_type == 10 {
@@ -684,10 +697,23 @@ impl Particles {
             // style (negative for a boss's arrival, which clients before it drew as a plain mark)
             40 => {
                 let radius = (p2.0).clamp(0.2, 20.0);
-                let style = if p2.1 >= 0.5 { 1 } else if p2.1 <= -0.5 { 2 } else { 0 };
+                let style = if p2.1 >= 0.5 {
+                    1
+                } else if p2.1 <= -3.5 {
+                    5
+                } else if p2.1 <= -2.5 {
+                    4
+                } else if p2.1 <= -1.5 {
+                    3
+                } else if p2.1 <= -0.5 {
+                    2
+                } else {
+                    0
+                };
                 let z = world.my_z();
                 let level = world.levels.as_ref().map_or(0, |l| ((z + 0.01) / l.height).floor().max(0.0) as u8);
-                self.marks.push(GroundMark { x: p1.0, y: p1.1, radius, color, start: now, ms: e.duration.clamp(1, 20_000), style, z, level });
+                let part = if style == 5 { (-p2.1 - 4.0).clamp(0.0, 1.0) } else { 0.0 };
+                self.marks.push(GroundMark { x: p1.0, y: p1.1, radius, color, start: now, ms: e.duration.clamp(1, 20_000), style, part, z, level });
             }
             // a Necromantic item's power at work (`relic`)
             41 => self.relic(e, world, now),
@@ -748,7 +774,7 @@ impl Particles {
     pub fn update(&mut self, world: &World, now: i32, dt: i32) {
         self.floor = world.my_z();
         self.now = now;
-        self.marks.retain(|m| now - m.start < m.ms + MARK_FLASH);
+        self.marks.retain(|m| now - m.start < m.ms + if m.style >= 3 { 0 } else { MARK_FLASH });
         for (_, e) in self.delayed.extract_if(.., |(at, _)| *at <= now).collect::<Vec<_>>() {
             self.relic(&e, world, now);
         }
@@ -759,6 +785,7 @@ impl Particles {
         self.realm_update(world, now);
         self.decree_update(now);
         self.maw_update(now);
+        self.between_update(world, now);
         self.judgement_update(now);
         self.ballad_update(now);
         self.cache_update(world, now);
@@ -1233,6 +1260,7 @@ impl Particles {
         self.draw_maws(cam, renderer, level);
         self.draw_stars(cam, renderer, level);
         self.draw_realm_ground(cam, renderer, level);
+        self.draw_between_ground(cam, renderer, level);
         for m in self.marks.iter().filter(|m| m.level == level) {
             let t = (self.now - m.start) as f64 / m.ms as f64;
             let fill = t.clamp(0.0, 1.0);
@@ -1245,6 +1273,32 @@ impl Particles {
                     renderer.triangle(renderer.white(), [centre, at(r, a0), at(r, a1)], [[0.5, 0.5]; 3], Tint::color(rgb, alpha));
                 }
             };
+            // the steady ones: a tint, or a ring, for as long as they last
+            if m.style == 3 {
+                disc(renderer, m.radius, m.color, 0.2);
+                continue;
+            }
+            if m.style == 5 {
+                // a faint disc, the wedge charged so far bright over it, and the ring
+                disc(renderer, m.radius, m.color, 0.16);
+                let n = (SIDES as f64 * m.part).ceil() as usize;
+                for i in 0..n {
+                    let a0 = -PI / 2.0 + 2.0 * PI * m.part * i as f64 / n as f64;
+                    let a1 = -PI / 2.0 + 2.0 * PI * m.part * (i + 1) as f64 / n as f64;
+                    renderer.triangle(renderer.white(), [centre, at(m.radius, a0), at(m.radius, a1)], [[0.5, 0.5]; 3], Tint::color(m.color, 0.6));
+                }
+            }
+            if m.style == 4 || m.style == 5 {
+                let inner = (m.radius - 0.14).max(0.0);
+                for i in 0..SIDES {
+                    let (a0, a1) = (2.0 * PI * i as f64 / SIDES as f64, 2.0 * PI * (i + 1) as f64 / SIDES as f64);
+                    let (o0, o1, i0, i1) = (at(m.radius, a0), at(m.radius, a1), at(inner, a0), at(inner, a1));
+                    let tint = Tint::color(m.color, 0.85);
+                    renderer.triangle(renderer.white(), [o0, o1, i1], [[0.5, 0.5]; 3], tint);
+                    renderer.triangle(renderer.white(), [o0, i1, i0], [[0.5, 0.5]; 3], tint);
+                }
+                continue;
+            }
             if flash {
                 let rgb = match m.style {
                     1 => 0xE0B0FF,
@@ -1518,12 +1572,14 @@ mod tests {
     fn arrival_marks_have_their_own_style() {
         let world = World::new(10, 10, "test", 1);
         let mut p = Particles::default();
-        for (y, style) in [(0.0, 0), (1.0, 1), (-1.0, 2)] {
+        for (y, style) in [(0.0, 0), (1.0, 1), (-1.0, 2), (-2.0, 3), (-3.0, 4), (-4.25, 5)] {
             let mut e = effect(40, 99, (5.0, 5.0), (1.2, y));
             e.duration = 800;
             p.show_effect(&e, &world, 1000);
             assert_eq!(p.marks.last().unwrap().style, style);
         }
+        // a charge mark carries how far it has charged
+        assert!((p.marks.last().unwrap().part - 0.25).abs() < 1e-6);
     }
 
     #[test]
@@ -1684,13 +1740,13 @@ mod tests {
             let mut e = effect(41, 99, (5.0, 5.0), (2.0, look as f32));
             e.duration = 1500;
             p.show_effect(&e, &world, 0);
-            assert!(!p.list.is_empty() || !p.decals.is_empty() || !p.auras.is_empty() || !p.turrets.is_empty() || !p.pools.is_empty() || !p.flows.is_empty() || !p.seals.is_empty() || !p.crowns.is_empty() || !p.maws.is_empty() || !p.realms.is_empty(), "look {look} shows nothing");
+            assert!(!p.list.is_empty() || !p.decals.is_empty() || !p.auras.is_empty() || !p.turrets.is_empty() || !p.pools.is_empty() || !p.flows.is_empty() || !p.seals.is_empty() || !p.crowns.is_empty() || !p.maws.is_empty() || !p.realms.is_empty() || !p.betweens.is_empty(), "look {look} shows nothing");
             let mut now = 0;
             while now < 12_000 {
                 now += 50;
                 p.update(&world, now, 50);
             }
-            assert!(p.list.is_empty() && p.decals.is_empty() && p.auras.is_empty() && p.turrets.is_empty() && p.pools.is_empty() && p.flows.is_empty() && p.seals.is_empty() && p.crowns.is_empty() && p.maws.is_empty() && p.realms.is_empty(), "look {look} stays");
+            assert!(p.list.is_empty() && p.decals.is_empty() && p.auras.is_empty() && p.turrets.is_empty() && p.pools.is_empty() && p.flows.is_empty() && p.seals.is_empty() && p.crowns.is_empty() && p.maws.is_empty() && p.realms.is_empty() && p.betweens.is_empty(), "look {look} stays");
         }
         // an unknown look does nothing, and particles off shows nothing
         p.show_effect(&effect(41, 99, (5.0, 5.0), (2.0, 250.0)), &world, 0);

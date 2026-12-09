@@ -30,7 +30,9 @@ namespace WorldServer.core.objects
         internal void ResetNewbiePeriod() => _newbiePeriod = 3000;
 
         private bool CanRegenerateHealth() => !(HasConditionEffect(ConditionEffectIndex.Bleeding) || HasConditionEffect(ConditionEffectIndex.Sick));
-        private bool CanRegenerateMana() => !(HasConditionEffect(ConditionEffectIndex.Quiet) || HasConditionEffect(ConditionEffectIndex.NinjaSpeedy));
+        // none while a ninja star is held, nor while the Scroll of the Ka's clones are out (they drink
+        // it, Player.DuatPowers.cs)
+        private bool CanRegenerateMana() => !(HasConditionEffect(ConditionEffectIndex.Quiet) || HasConditionEffect(ConditionEffectIndex.NinjaSpeedy) || _ka.Count > 0);
 
         private void HandleEffects(ref TickTime time)
         {

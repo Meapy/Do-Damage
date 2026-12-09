@@ -53,7 +53,10 @@ namespace WorldServer.logic.behaviors
                 var manager = host.GameServer;
                 var gameData = manager.Resources.GameData;
                 var timeoutTime = _timeout == null ? gameData.Portals[_target].Timeout : _timeout.Value;
-                var entity = Entity.Resolve(manager, _target);
+                // an Empowered event's monster opens the dungeon's Elder form, where it has one,
+                // open as long as the dungeon's own portal would be
+                var target = ElderPortals.Opens(host) ? ElderPortals.For(gameData, _target) : _target;
+                var entity = Entity.Resolve(manager, target);
                 // beside the boss, so its loot bags don't cover the portal; on the other side when
                 // that spot is a wall (a boss that chases players can die beside one)
                 var (x, y) = (host.X + xAdjustment, host.Y + yAdjustment);
@@ -64,20 +67,7 @@ namespace WorldServer.logic.behaviors
                     entity.Name = _name;
                 if (entity is Portal portal && _lockedHint != null)
                     portal.LockedHint = _lockedHint;
-                var expires = timeoutTime != 0 && owner.IsRealm;
-                if (expires)
-                    entity.SetLifetime(timeoutTime * 1000);
-                owner.EnterWorld(entity);
-
-                // in a dungeon the portals a monster drops (the realm portal, an Elder dungeon) stay
-                // open; only those in a realm close, or the realm would fill up with them
-                if (expires)
-                    owner.StartNewTimer(timeoutTime * 1000, (world, t) => //default portal close time * 1000
-                    {
-                        try { world.LeaveWorld(entity); }
-                        //couldn't remove portal, Owner became null. Should be fixed with RealmManager implementation
-                        catch { Console.WriteLine("Couldn't despawn portal."); }
-                    });
+                ElderPortals.Open(owner, entity, timeoutTime);
             }
         }
 

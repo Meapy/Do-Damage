@@ -18,6 +18,8 @@ From the south up:
 - the gift chests in two bamboo-fenced yards of tatami either side of the path;
 - under a torii, the chest garden: raked gravel, the chests in eight rows on stone pads either side
   of the path, lanterns down it and storehouses at its head.
+All round it, SEA_MARGIN squares of open sea (from 2026-12-07; it had two, and the void showed
+past them from the island's edges).
 """
 import os
 import random
@@ -43,6 +45,9 @@ CHEST_XS = list(range(7, 20, 2)) + list(range(27, 40, 2))
 GIFT_ROWS = (23 + D, 25 + D, 27 + D)
 GIFT_XS = list(range(5, 18, 2)) + list(range(29, 42, 2))
 PATH_X = (22, 24)                       # the path up the middle, from the deck to the storehouses
+# sea beyond the island's two squares, every side: more than half a wide screen at the furthest
+# zoom (1920 pixels, 50 a square at zoom 1, 0.9 the furthest), so from its shore only sea shows
+SEA_MARGIN = 24
 
 
 def build():
@@ -129,7 +134,20 @@ def build():
 
     gh.plant(g, rng, [(4, 4), (42, 4), (4, 27 + D), (42, 27 + D), (15, 42 + D), (31, 42 + D)])
     g.mark_open()
-    return g
+    return pad(g, SEA_MARGIN)
+
+
+def pad(g, m):
+    """The same map with `m` squares more sea all round."""
+    out = nx.Grid(g.w + 2 * m, g.h + 2 * m)
+    out.name = g.name
+    for y in range(g.h):
+        for x in range(g.w):
+            out.t[y + m][x + m] = g.t[y][x]
+    out.kept = {(x + m, y + m) for x, y in g.kept}
+    out.paths = out.kept
+    out.models = [(name, x + m, y + m) for name, x, y in g.models]
+    return out
 
 
 def check(g):
@@ -139,7 +157,7 @@ def check(g):
             if t["region"]:
                 regions[t["region"]] = regions.get(t["region"], 0) + 1
     assert regions == {"Spawn": 1, "Vault": VAULT_CHESTS, "Gifting Chest": GIFT_CHESTS}, regions
-    spawn = (SPAWN[0], SPAWN[1])
+    spawn = (SPAWN[0] + SEA_MARGIN, SPAWN[1] + SEA_MARGIN)
     tiles = [(x, y) for y in range(g.h) for x in range(g.w) if g[x, y]["region"] in ("Vault", "Gifting Chest")]
     npcs = gh.all_of(g, {"Potion Storage", "NG Armoire", "Guild Chronicle", "Guild Hall Portal", "Glowing Portal of Cowardice",
                          "Daily Quest Portal", "Training Dummy"})

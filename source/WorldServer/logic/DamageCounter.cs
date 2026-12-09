@@ -60,8 +60,9 @@ namespace WorldServer.logic
             var levelUpAssists = 0;
             // quests and achievements: everyone near counts the kill, as they share its experience
             var questKill = QuestTracker.KillCounts(enemy) ? QuestTracker.KillEvent(enemy) : (QuestEvent?)null;
-            // the Herald's week: the kill, which monster, and a realm event's boss
-            if (questKill.HasValue)
+            // the Herald's week: the kill, which monster, and a realm event's boss (not when only
+            // admins were near: their tests and commands would skew it)
+            if (questKill.HasValue && enemy.World.Players.Values.Any(p => !p.IsAdmin && p.SqDistTo(enemy) < World.CULL_RANGE * World.CULL_RANGE))
             {
                 WorldServer.core.WeeklyStats.Count(Shared.database.leaderboard.DbWeeklyStats.Kills);
                 WorldServer.core.WeeklyStats.Killed(enemy.ObjectType);
@@ -136,8 +137,9 @@ namespace WorldServer.logic
                     // records of who each event's kill is shared with
                     if (questKill.Value.RealmEvent)
                     {
+                        player.FameCounter?.EventBossHelped();
                         player.RealmChronicle(Shared.resources.RealmLines.ChronicleEvents);
-                        WorldServer.core.WeeklyStats.Count(Shared.database.leaderboard.DbWeeklyStats.EventCredits);
+                        WorldServer.core.WeeklyStats.Count(player, Shared.database.leaderboard.DbWeeklyStats.EventCredits);
                     }
                     else if (questKill.Value.God)
                         player.RealmChronicle(Shared.resources.RealmLines.ChronicleGods);

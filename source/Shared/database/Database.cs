@@ -290,12 +290,13 @@ namespace Shared.database
                 return DbCreateStatus.ReachCharLimit;
             }
 
-            // check skin requirements: one the account owns (bought, or the Realm Pass's), for this class
+            // check skin requirements: one the account owns (bought, or the Realm Pass's; any, for
+            // an admin), for this class
             if (skinType != 0)
             {
                 acc.Reload("skins");
                 if (!_resources.GameData.Skins.TryGetValue(skinType, out var skinDesc) ||
-                    !acc.Skins.Contains(skinType) ||
+                    !acc.OwnsSkin(skinType) ||
                     skinDesc.PlayerClassType != type)
                 {
                     character = null;
@@ -1104,6 +1105,9 @@ namespace Shared.database
             stats.FlushAsync(trans);
             return trans.Execute();
         }
+
+        public bool ReviveCharacter(DbAccount acc, DbChar character) =>
+            CharacterRevival.TryRevive(_db, acc, character, acc?.LockToken);
 
         public bool SetGuildBoard(DbGuild guild, string text)
         {

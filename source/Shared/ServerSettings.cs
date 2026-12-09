@@ -47,8 +47,10 @@ namespace Shared
         // away, "<host>:<port>" (the main server's, play.dodmg.com:2051). Empty: turned away.
         public string sendPlayersTo { get; set; } = "";
         public string version { get; set; } = "undefined";
-        // An event's maps, such as "Halloween": a world whose map is "<map>.jm" plays
-        // "<map> <mapEvent>.jm" instead where there is one (tools/build_nexus.py and the other map builders; none has event copies now). Empty: none.
+        // An event's maps, such as "Christmas": a world whose map is "<map>.jm" plays
+        // "<map> <mapEvent>.jm" instead where there is one (its floors too). Empty: the seasons'
+        // (Shared/resources/MapEvents.cs: Christmas all December, the Nexus islands snowed in,
+        // tools/build_nexus_christmas.py); "none": never.
         public string mapEvent { get; set; } = "";
         // The free guilds event: making a guild costs nothing until this moment, in UTC
         // ("2026-12-01T00:00:00Z"; Shared/database/guild/GuildPrice.cs). Empty: none.

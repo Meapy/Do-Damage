@@ -27,7 +27,8 @@ tier below, and the rest are special recipes.
 2. Stand by it: the bottom of your HUD says "The Divine Workbench: forge, sell or imprint". Press
    **Open**. The **Divine Workbench** opens at its **Forge** tab; its **Shards**, **Sell for fame**
    and **Imprints** tabs are the same window's (the Enchanter opens it at Imprints).
-3. Browse the recipes by what they make (weapons, abilities, armor, rings, the rest, then by kind),
+3. Browse the recipes by what they make (weapons, abilities, armor, rings, the rest, then by kind,
+   each kind shown by its icon as in the Collection: hover one for its name),
    narrow them to **UT** (untiered gear, the Ascended items first) or **Highest tier** (the top tier
    the forge makes of each kind), search for one, or turn on **Forge Ready Items** to see only what
    you can make with what you carry and what's in your vault.
@@ -100,7 +101,9 @@ that's yours alone. Most of the lines are for the classes that had the fewest UT
 Help with a realm event (deal or earn in assists half a percent of its boss's health) and its
 **Realmstone** and its own **core** (a Cube Fragment from the Cube God, a Lost Crystal from the Lord
 of the Lost Lands and so on) drop for you in your own loot bag, whoever lands the last blow. Use
-them (as you would a potion) to put them in your [forge storage](#forge-shards-and-the-forge-storage).
+them (as you would a potion) to put them in your [forge storage](#forge-shards-and-the-forge-storage),
+or turn on "Use Realmstone and cores from loot bags" in Options, Gameplay, and those in a bag you
+stand on go in by themselves.
 An event of several bosses shares them out between its kills. Only the events' own bosses drop
 them: not the Lucky Ent God or Lucky Djinn, nor the realm's other quest monsters.
 
@@ -110,7 +113,9 @@ them: not the Lucky Ent God or Lucky Djinn, nor the realm's other quest monsters
   on its bounty day), and three times the chance of its Realmforged item.
 - **The realm's cache:** be in a realm when it closes, having helped with three or more of its
   events, and you get 5 Realmstone and 3 cores of the events you helped with, straight into the
-  forge storage (you're on your way to Oryx's Castle).
+  forge storage (you're on your way to Oryx's Castle). Helping with fewer gives less: 2
+  Realmstone and a core for one event, 3 Realmstone and 2 cores for two. An event of several
+  bosses (the statues, the bees, the Pentaract) counts once.
 
 The Shards tab shows what you hold, and a click takes one out to trade.
 

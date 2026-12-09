@@ -8,6 +8,8 @@ namespace WorldServer.core.commands
         internal class DeltaTimeCommand : Command
         {
             public override string CommandName => "deltatime";
+            // a test tool: the tick timings in chat
+            public override bool ListAsCommand => false;
 
             protected override bool Process(Player player, TickTime time, string args)
             {

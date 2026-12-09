@@ -96,7 +96,7 @@
 		<ActivateOnEquip stat="28" amount="4">IncrementStat</ActivateOnEquip>
 		<RelicPower>Broadside</RelicPower>
 		<ExtraTooltipData>
-			<EffectInfo name="Broadside" description="Every 6th hit, a cannonball bursts on the target for 3 times the hit to every enemy within 2 tiles" />
+			<EffectInfo name="Broadside" description="Every 6th hit, a cannonball bursts on the target for 1.5 times the hit to every enemy within 2 tiles" />
 		</ExtraTooltipData>
 		<Description>The Pirate King's blade, hauled up from the deep with him. It still drips seawater, and it still cuts. Dropped by the Empowered Dreadstump the Pirate King.</Description>
 		<BagType>6</BagType>

@@ -38,7 +38,12 @@ namespace WorldServer.logic.behaviors
                 Console.WriteLine($"[{GetType().Name}] Invalid RenderSetPiece {jmMap}");
                 return;
             }
+            // an Empowered event's death set piece opens the Elder form of its dungeon (the Ghost
+            // Ship's Davy Jones' Locker)
+            var placedFrom = host.World.PendingCount;
             SetPieces.RenderFromData(host.World, pos, data);
+            if (ElderPortals.Opens(host))
+                ElderPortals.SwapPending(host.World, placedFrom);
 
             foreach (var player in host.World.Players.Values)
                 player.UpdateTiles();

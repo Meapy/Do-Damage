@@ -140,6 +140,16 @@ pub fn plain(data: &GameData, sprites: &Sprites, tile: u16, x: i32, y: i32) -> O
     texture_rect(sprites, &data.grounds.get(&tile)?.texture, bsk_data::ground::tile_hash(x, y))
 }
 
+/// Every picture a ground has, in its XML's order (one, unless it's a `<RandomTexture>`).
+pub fn pictures(data: &GameData, sprites: &Sprites, tile: u16) -> Vec<AtlasRect> {
+    let Some(g) = data.grounds.get(&tile) else { return Vec::new() };
+    let n = match &g.texture.main {
+        TextureRef::Random(choices) => choices.len().max(1),
+        _ => 1,
+    };
+    (0..n as i32).filter_map(|i| texture_rect(sprites, &g.texture, i)).collect()
+}
+
 /// What a ground shows on its sides where it drops, on stacked floors: its `<Face>` (stone under
 /// a floor's edge) and true, or its own texture and false.
 pub fn face(data: &GameData, sprites: &Sprites, tile: u16, x: i32, y: i32) -> Option<(AtlasRect, bool)> {
@@ -191,6 +201,8 @@ impl Ground {
         if self.log_seen == log.len() {
             return;
         }
+        // on every floor: a square of one changed mid-run (`World::patch_floors`) is logged as
+        // the map's are
         let w = world.width;
         for &i in &log[self.log_seen..] {
             let (x, y) = (i as i32 % w, i as i32 / w);
@@ -198,7 +210,9 @@ impl Ground {
                 for dx in -1..=1 {
                     let (nx, ny) = (x + dx, y + dy);
                     if nx >= 0 && ny >= 0 && nx < w && ny < world.height {
-                        self.squares[0][(nx + ny * w) as usize] = None;
+                        for floor in self.squares.iter_mut() {
+                            floor[(nx + ny * w) as usize] = None;
+                        }
                     }
                 }
             }

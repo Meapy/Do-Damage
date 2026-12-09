@@ -68,6 +68,17 @@ wire_struct! {
 }
 
 wire_struct! {
+    /// A line of what a death would pay now (`DeathFame`): a bonus, what it asks, what it would
+    /// add, and whether it's met.
+    pub struct FameBonusLine {
+        pub name: String,
+        pub description: String,
+        pub amount: i32,
+        pub met: bool,
+    }
+}
+
+wire_struct! {
     /// One of the character's fame records (`FameStats`): its id and count.
     pub struct FameStat {
         pub id: u8,

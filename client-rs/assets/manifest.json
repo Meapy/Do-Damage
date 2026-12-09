@@ -1316,6 +1316,24 @@
    "h": 16
   },
   {
+   "name": "duat8x8",
+   "file": "kabam/rotmg/assets/custom/images/Duat8x8.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "name": "duat16x16",
+   "file": "kabam/rotmg/assets/custom/images/Duat16x16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "duat32x32",
+   "file": "kabam/rotmg/assets/custom/images/Duat32x32.png",
+   "w": 32,
+   "h": 32
+  },
+  {
    "name": "customAssets32x32",
    "file": "kabam/rotmg/assets/custom/images/CustomAssets32x32.png",
    "w": 32,
@@ -1332,6 +1350,12 @@
    "file": "kabam/rotmg/assets/custom/images/QuestNpcs16x16.png",
    "w": 16,
    "h": 16
+  },
+  {
+   "name": "elderHeroicTraps8x8",
+   "file": "kabam/rotmg/assets/custom/images/ElderHeroicTraps8x8.png",
+   "w": 8,
+   "h": 8
   },
   {
    "name": "champions32x32",
@@ -1630,6 +1654,36 @@
   {
    "name": "nexusIslandsModels128x128",
    "file": "kabam/rotmg/assets/custom/images/NexusIslandsModels128x128.png",
+   "w": 128,
+   "h": 128
+  },
+  {
+   "name": "nexusChristmas8x8",
+   "file": "kabam/rotmg/assets/custom/images/NexusChristmas8x8.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "name": "nexusChristmas16x16",
+   "file": "kabam/rotmg/assets/custom/images/NexusChristmas16x16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "nexusChristmas32x32",
+   "file": "kabam/rotmg/assets/custom/images/NexusChristmas32x32.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "nexusChristmas48x48",
+   "file": "kabam/rotmg/assets/custom/images/NexusChristmas48x48.png",
+   "w": 48,
+   "h": 48
+  },
+  {
+   "name": "nexusChristmasModels128x128",
+   "file": "kabam/rotmg/assets/custom/images/NexusChristmasModels128x128.png",
    "w": 128,
    "h": 128
   },
@@ -3178,6 +3232,26 @@
    "dir": "down"
   },
   {
+   "name": "elderHeroicChars16",
+   "file": "kabam/rotmg/assets/custom/images/ElderHeroicChars16x16.png",
+   "mask": null,
+   "w": 16,
+   "h": 16,
+   "sheet_w": 112,
+   "sheet_h": 16,
+   "dir": "right"
+  },
+  {
+   "name": "elderHeroicChars8",
+   "file": "kabam/rotmg/assets/custom/images/ElderHeroicChars8x8.png",
+   "mask": null,
+   "w": 8,
+   "h": 8,
+   "sheet_w": 56,
+   "sheet_h": 8,
+   "dir": "right"
+  },
+  {
    "name": "passSkins16",
    "file": "kabam/rotmg/assets/custom/images/PassSkins16x16.png",
    "mask": null,
@@ -3506,6 +3580,26 @@
    "sheet_w": 224,
    "sheet_h": 32,
    "dir": "right"
+  },
+  {
+   "name": "duatChars16x16",
+   "file": "kabam/rotmg/assets/custom/images/DuatChars16x16.png",
+   "mask": null,
+   "w": 16,
+   "h": 16,
+   "sheet_w": 112,
+   "sheet_h": 16,
+   "dir": "right"
+  },
+  {
+   "name": "duatChars32x32",
+   "file": "kabam/rotmg/assets/custom/images/DuatChars32x32.png",
+   "mask": null,
+   "w": 32,
+   "h": 32,
+   "sheet_w": 224,
+   "sheet_h": 32,
+   "dir": "right"
   }
  ],
  "models": [
@@ -3796,6 +3890,10 @@
   {
    "name": "NI Tower Cap",
    "file": "kabam/rotmg/assets/custom/objects/nexusIslandsTowerCap.obj"
+  },
+  {
+   "name": "NX Great Christmas Tree",
+   "file": "kabam/rotmg/assets/custom/objects/nexusChristmasGreatTree.obj"
   }
  ],
  "particles": "kabam/rotmg/assets/prod/objects/particles.dat",
@@ -3835,9 +3933,11 @@
   "kabam/rotmg/assets/custom/xmls/Realm2Grounds.xml",
   "kabam/rotmg/assets/custom/xmls/NexusGardenGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/NexusIslandsGrounds.xml",
+  "kabam/rotmg/assets/custom/xmls/NexusChristmasGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/BlackBetweenGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/CrucibleGrounds.xml",
-  "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml"
+  "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml",
+  "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml"
  ],
  "object_xml": [
   "kabam/rotmg/assets/custom/xmls/CustomItems.xml",
@@ -3950,10 +4050,12 @@
   "kabam/rotmg/assets/prod/xmls/ancientRuinsObjects.xml",
   "kabam/rotmg/assets/prod/xmls/Skins.xml",
   "kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
+  "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
   "kabam/rotmg/assets/custom/xmls/ElysiumObjects.xml",
   "kabam/rotmg/assets/custom/xmls/Realm2Objects.xml",
   "kabam/rotmg/assets/custom/xmls/NexusGardenObjects.xml",
   "kabam/rotmg/assets/custom/xmls/NexusIslandsObjects.xml",
+  "kabam/rotmg/assets/custom/xmls/NexusChristmasObjects.xml",
   "kabam/rotmg/assets/custom/xmls/Resurrection.xml",
   "kabam/rotmg/assets/custom/xmls/BlackBetweenObjects.xml",
   "kabam/rotmg/assets/custom/xmls/CrucibleObjects.xml",
@@ -3967,7 +4069,9 @@
   "kabam/rotmg/assets/custom/xmls/BardSkins.xml",
   "kabam/rotmg/assets/custom/xmls/SharklordSkins.xml",
   "kabam/rotmg/assets/custom/xmls/VaelithSkins.xml",
-  "kabam/rotmg/assets/custom/xmls/SummonerSkins.xml"
+  "kabam/rotmg/assets/custom/xmls/SummonerSkins.xml",
+  "kabam/rotmg/assets/custom/xmls/DuatObjects.xml",
+  "kabam/rotmg/assets/custom/xmls/PassSkins.xml"
  ],
  "region_xml": [
   "kabam/rotmg/assets/prod/xmls/Regions.xml"

@@ -16,6 +16,7 @@ mod crosshair;
 mod crucible;
 mod aurorasky;
 mod cruciblesky;
+mod crawl;
 mod death;
 mod emotes;
 mod events;
@@ -200,6 +201,8 @@ struct App {
     chat_scroll: Option<usize>,
     /// Where the lines typed from now on go (the buttons above the chat box, `hud::ChatChannel`).
     chat_channel: hud::ChatChannel,
+    /// The list of kinds the chat shows is open (its menu button's; it closes with the box).
+    chat_menu: bool,
     /// The chat log kept from the last game, for the next (`Game::chat`).
     chat_log: Vec<hud::ChatLine>,
     /// Tab's place in the list of people we've whispered with (`TextBox.currentTeller_`).
@@ -311,7 +314,7 @@ struct App {
     /// The Realm Pass window, its XP pills and tier banner, and what it asked of the server.
     pass: pass::Pass,
     pass_acts: Vec<pass::Act>,
-    /// Options, Gameplay: what drinking from loot bags has done (`auto_drink`).
+    /// Options, Gameplay: what drinking or using from loot bags has done (`auto_drink`).
     auto_drunk: AutoDrink,
     /// The world (`Game::maps_entered`) the vault's search was typed in: a new one clears it.
     search_map: u32,
@@ -671,12 +674,14 @@ struct AutoDrink {
 /// The least time between two potions drunk from a bag (ms), so each one's message shows.
 const AUTO_DRINK_GAP_MS: i32 = 250;
 
-/// Options, Gameplay, "Drink stat potions from loot bags": the stat potions in the bag we stand on
-/// are drunk one after another, as a double-click on each would (a maxed stat's goes to the potion
-/// storage). Only plain stat potions and the Potion of Oryx (one of each): not a Potion of Max,
-/// which a player may keep for another character. Only loot bags (`<Loot/>`): never the vault's
-/// gift chest or chests, a gravestone or an arena chest.
-fn auto_drink(game: &mut Game, panel: &hud::Panel, now: i32, data: &GameData, state: &mut AutoDrink) {
+/// Options, Gameplay, "Drink stat potions from loot bags" (`potions`): the stat potions in the bag
+/// we stand on are drunk one after another, as a double-click on each would (a maxed stat's goes to
+/// the potion storage). Only plain stat potions and the Potion of Oryx (one of each): not a Potion
+/// of Max, which a player may keep for another character. "Use Realmstone and cores from loot bags"
+/// (`realm`): the realm events' materials (`<RealmMaterial/>`) in it are used the same way, into the
+/// forge storage. Only loot bags (`<Loot/>`): never the vault's gift chest or chests, a gravestone
+/// or an arena chest.
+fn auto_drink(game: &mut Game, panel: &hud::Panel, now: i32, data: &GameData, state: &mut AutoDrink, potions: bool, realm: bool) {
     let bag = panel
         .interact
         .as_ref()
@@ -688,10 +693,10 @@ fn auto_drink(game: &mut Game, panel: &hud::Panel, now: i32, data: &GameData, st
     if bag.is_none() || now.wrapping_sub(state.last) < AUTO_DRINK_GAP_MS {
         return;
     }
-    let next = panel
-        .slots
-        .iter()
-        .find(|s| s.kind == hud::SlotKind::Container && s.item > 0 && !state.tried.contains(&(s.index, s.item)) && plain_stat_potion(data, s.item));
+    let next = panel.slots.iter().find(|s| {
+        s.kind == hud::SlotKind::Container && s.item > 0 && !state.tried.contains(&(s.index, s.item))
+            && (potions && plain_stat_potion(data, s.item) || realm && realm_material(data, s.item))
+    });
     if let Some(s) = next {
         state.tried.insert((s.index, s.item));
         state.last = now;
@@ -719,6 +724,12 @@ fn plain_stat_potion(data: &GameData, item: i32) -> bool {
         && xml.has("Potion")
         && xml.has("Consumable")
         && acts.all(|a| a.text.trim() == "IncrementStat" && a.attr("storeAmount").is_none() && (1..=10).contains(&a.attr_int("amount", 0)))
+}
+
+/// A realm event's material `auto_drink` uses: Realmstone or an event's core, which go into the
+/// forge storage when used.
+fn realm_material(data: &GameData, item: i32) -> bool {
+    data.objects.get(&(item as u16)).is_some_and(|d| d.xml.has("RealmMaterial") && d.xml.has("Consumable"))
 }
 
 /// Carry out what the player did on the HUD (`ItemGridMediator`).
@@ -817,7 +828,7 @@ fn apply_action(game: &mut Game, panel: &hud::Panel, action: hud::Action, now: i
         Action::Button(Button::VisitYes) => game.answer_visit(true),
         Action::Button(Button::VisitNo) => game.answer_visit(false),
         Action::Button(Button::Member(_)) => {}
-        Action::Button(Button::Page(_) | Button::Npc(_) | Button::Quests | Button::Pass | Button::Vault | Button::Zoom(_) | Button::CardTab(_) | Button::History | Button::HistoryBoss(_)) => {}
+        Action::Button(Button::Page(_) | Button::Npc(_) | Button::Quests | Button::Pass | Button::Vault | Button::Zoom(_) | Button::CardTab(_) | Button::DeathFame | Button::History | Button::HistoryBoss(_)) => {}
     }
     None
 }
@@ -948,6 +959,20 @@ fn aim_arg() -> Option<f64> {
     }
     #[cfg(target_arch = "wasm32")]
     Some(0.0)
+}
+
+/// What we hold, as `bsk_net::replay::keys` bits: the way we walk (as the keys, or a scripted
+/// walk, push us), whether we shoot, and the ability.
+fn held_keys(walk: (f64, f64), shooting: bool, ability: bool) -> u8 {
+    use bsk_net::replay::keys;
+    const LEAN: f64 = 0.38;
+    let mut held = 0;
+    for (on, bit) in [(walk.1 < -LEAN, keys::UP), (walk.0 < -LEAN, keys::LEFT), (walk.1 > LEAN, keys::DOWN), (walk.0 > LEAN, keys::RIGHT), (shooting, keys::SHOOT), (ability, keys::ABILITY)] {
+        if on {
+            held |= bit;
+        }
+    }
+    held
 }
 
 /// For `--aim auto`: the world angle from the player to the nearest live enemy, if any.
@@ -1175,6 +1200,7 @@ impl App {
                 stars: c.stars,
                 title: c.title,
                 at: now - c.age,
+                reply: false,
             })
             .collect();
         match (r.game, &self.endpoint, &self.account) {
@@ -2258,6 +2284,16 @@ impl App {
         // Dying: a key (after a moment) skips to the end; it does nothing else.
         let now = self.now();
         if let Phase::Playing(game) = &mut self.phase {
+            // The Duat's opening crawl: Escape, Space or Enter skips it (when it may be
+            // skipped); nothing else meanwhile.
+            if let Some(at) = game.crawl {
+                if pressed && !repeat && crawl::can_skip(now - at, game.crawl_skip) && matches!(code, KeyCode::Escape | KeyCode::Space | KeyCode::Enter) {
+                    game.crawl = None;
+                    game.say(crawl::DONE);
+                }
+                self.keys.clear();
+                return;
+            }
             if let Some(d) = &mut game.dying {
                 if pressed && !repeat && d.skipped_at.is_none() && now - d.at >= game::DYING_SKIP_MS {
                     d.skipped_at = Some(now);
@@ -2544,6 +2580,13 @@ impl App {
         let now = self.now();
         let dt = (now - self.last_frame).clamp(0, 200);
         self.last_frame = now;
+        // the Duat's opening crawl, played out: tell the server, which sends us on
+        if let Phase::Playing(game) = &mut self.phase {
+            if game.crawl.is_some_and(|at| now - at >= crawl::CRAWL_MS) {
+                game.crawl = None;
+                game.say(crawl::DONE);
+            }
+        }
         prof::start();
         // Fullscreen changed in the options or by F11. The window keeps its windowed size and
         // place to go back to; `Resized` follows, which resizes the surface.
@@ -2818,6 +2861,7 @@ impl App {
                 self.sprite_editor.draw(&mut ui, w as f32, h as f32, mouse, now);
             }
             if let (screens::Screen::Replay, Some(v)) = (self.front.screen, self.replay.as_mut()) {
+                v.set_key_names(&self.settings);
                 v.draw(&mut ui, show, w as f32, h as f32, mouse);
             }
             self.options_ui.in_game = false;
@@ -2836,6 +2880,19 @@ impl App {
                 self.settings.save();
             }
             return;
+        }
+        // The Duat's opening crawl: a click skips it (when it may be skipped); the mouse does
+        // nothing else meanwhile.
+        if let Phase::Playing(game) = &mut self.phase {
+            if let Some(at) = game.crawl {
+                let clicked = self.clicks.drain(..).any(|(down, _)| down);
+                if clicked && crawl::can_skip(now - at, game.crawl_skip) {
+                    game.crawl = None;
+                    game.say(crawl::DONE);
+                }
+                self.mouse_down = false;
+                self.autofire = false;
+            }
         }
         // Dying: the mouse does nothing but skip to the end (after a moment); the windows close.
         if let Phase::Playing(game) = &mut self.phase {
@@ -2967,6 +3024,7 @@ impl App {
                 arena_next: game.arena_next.as_ref(),
                 visit: game.visit.as_ref(),
                 crucible_ask: game.crucible_ask,
+                death_fame: game.death_fame.as_ref(),
                 fame: &game.fame_stats,
                 pet: game.pet_out.as_ref(),
             };
@@ -3348,6 +3406,17 @@ impl App {
             } else {
                 game.pet_asked = None;
             }
+            // the card's Records page: what a death would pay now, asked as it opens and every
+            // 5 s while it shows (every 2 s while its breakdown is open)
+            if self.hud.card_tab == hud::CARD_RECORDS {
+                let every = if self.hud.death_fame_open { 2_000 } else { 5_000 };
+                if game.death_fame_asked.is_none_or(|at| now - at >= every) {
+                    game.death_fame_asked = Some(now);
+                    game.death_fame_ask();
+                }
+            } else {
+                game.death_fame_asked = None;
+            }
             for act in std::mem::take(&mut self.keeper_acts) {
                 log::info!("keeper: {act:?}");
                 match act {
@@ -3549,6 +3618,13 @@ impl App {
                                 self.chat_send.push(format!("/visit {name}"))
                             }
                             hud::ChatClickTarget::Channel(channel) => self.chat_channel = *channel,
+                            hud::ChatClickTarget::ShowMenu => self.chat_menu = !self.chat_menu,
+                            hud::ChatClickTarget::Show(kind) => {
+                                self.settings.chat_hidden ^= kind.bit();
+                                self.chat_scroll = None;
+                                self.settings.save();
+                            }
+                            hud::ChatClickTarget::ShowList => {}
                             hud::ChatClickTarget::Player(name) => {
                                 let here = game.world.as_ref().and_then(|w| {
                                     w.objects.values().find(|o| {
@@ -3614,9 +3690,9 @@ impl App {
                     self.mouse_down = down && !lay.on_panel(self.mouse.0, self.mouse.1);
                 }
             }
-            if self.settings.auto_drink {
+            if self.settings.auto_drink || self.settings.auto_realm {
                 if let Some(p) = &built {
-                    auto_drink(game, p, now, data, &mut self.auto_drunk);
+                    auto_drink(game, p, now, data, &mut self.auto_drunk, self.settings.auto_drink, self.settings.auto_realm);
                 }
             }
             panel = built;
@@ -3661,10 +3737,20 @@ impl App {
             }
             if let (Some((kind, last)), Some(world)) = (&mut self.effect_test, &game.world) {
                 // (the Necromantic items' looks, 101 and up, last longer: every 0.9 s; the Vial of
-                // Cascading Dusk's whole cascade, 243, every 4 s; a boss's arrival mark, 40, every
-                // 1.5 s)
+                // Cascading Dusk's whole cascade, 243, and the Trinity Trap's whole throw, 305,
+                // every 4 s; the Black Between's gear's other looks and a boss's arrival mark, 40,
+                // every 1.5 s; Kheperu's whole end, 309, every 6 s, and its pop, 310, every 3 s; the
+                // Duat's gear's, 311 to 317, each once through: the seal's heart every 6.5 s, the
+                // wall rising, struck and falling every 3.5 s, the others every 2.5 or 3 s)
                 let every = match *kind {
-                    243 => 4000,
+                    243 | 305 => 4000,
+                    304 | 306..=308 => 1500,
+                    309 => 6000,
+                    310 => 3000,
+                    312 => 6500,
+                    313..=315 => 3500,
+                    316 => 3000,
+                    311 | 317 => 2500,
                     40 => 1500,
                     101.. => 900,
                     _ => 500,
@@ -3680,6 +3766,7 @@ impl App {
                 game.particles.champion_auras(world, data, dt);
                 game.particles.cache_auras(world, data, dt);
                 game.particles.crucible_ground(world, data);
+                game.particles.duat_ground(world, data);
                 game.particles.trails(world, data, dt);
             }
             jitter = game.particles.jitter(now);
@@ -3870,6 +3957,7 @@ impl App {
                             arena_next: game.arena_next.as_ref(),
                             visit: game.visit.as_ref(),
                             crucible_ask: game.crucible_ask,
+                death_fame: game.death_fame.as_ref(),
                             fame: &game.fame_stats,
                             pet: game.pet_out.as_ref(),
                         };
@@ -3900,7 +3988,8 @@ impl App {
                 let me = game.world.as_ref().and_then(|w| w.player()).and_then(|p| p.name()).unwrap_or("").to_owned();
                 let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
                 prof::mark("pre-chat");
-                self.chat_clicks = hud::draw_chat(&mut ui, &lay, &game.chat, &me, self.chat_input.as_ref(), self.chat_channel, (self.mouse.0 as f32, self.mouse.1 as f32), self.chat_scroll, self.settings.chat_size, self.settings.chat_alpha, now);
+                self.chat_menu &= self.chat_input.is_some();
+                self.chat_clicks = hud::draw_chat(&mut ui, &lay, &game.chat, &me, self.chat_input.as_ref(), self.chat_channel, (self.settings.chat_hidden, self.chat_menu), (self.mouse.0 as f32, self.mouse.1 as f32), self.chat_scroll, self.settings.chat_size, self.settings.chat_alpha, now);
                 self.buy_gold = None;
                 if let Some(p) = game.world.as_ref().and_then(|w| w.player()) {
                     // The frame rate and the ping (L), under the gold and fame.
@@ -3946,6 +4035,8 @@ impl App {
                 (fire, ability_at, ability_release) = (None, None, None);
             }
             game.want_view_radius(far, now);
+            // what we hold, for our death replay
+            game.hold_keys(held_keys(keys, fire.is_some(), ability_down || ability_at.is_some()), now);
             if let Some(angle) = fire {
                 game.shoot(now, angle, data);
             }
@@ -3981,6 +4072,7 @@ impl App {
                     arena_next: game.arena_next.as_ref(),
                     visit: game.visit.as_ref(),
                     crucible_ask: game.crucible_ask,
+                death_fame: game.death_fame.as_ref(),
                     fame: &game.fame_stats,
                     pet: game.pet_out.as_ref(),
                 };
@@ -4071,6 +4163,11 @@ impl App {
             let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
             death::draw(&mut ui, d, lay.camera_point(self.settings.centered), (w as f32, h as f32), now);
         }
+        if let Phase::Playing(Game { crawl: Some(at), crawl_skip, .. }) = &self.phase {
+            let (w, h) = renderer.size();
+            let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
+            crawl::draw(&mut ui, now - at, (w as f32, h as f32), now, *crawl_skip);
+        }
         // Lingering at the grave: the banner (how we died, who we follow, Continue).
         self.grave_ui.buttons.clear();
         if let Phase::Playing(game @ Game { dying: None, grave: Some(_), .. }) = &self.phase {
@@ -4088,6 +4185,7 @@ impl App {
         if let (true, Some(v)) = (self.replay_over_game, self.replay.as_mut()) {
             let (w, h) = renderer.size();
             let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
+            v.set_key_names(&self.settings);
             v.draw(&mut ui, show, w as f32, h as f32, mouse);
         }
         if self.game_menu {
@@ -4652,6 +4750,7 @@ fn main() {
         pressed: Vec::new(),
         chat_input: None,
         chat_channel: hud::ChatChannel::default(),
+        chat_menu: false,
         chat_history: ChatHistory::default(),
         chat_scroll: None,
         chat_log: Vec::new(),
@@ -4779,6 +4878,25 @@ mod frame_cap_tests {
         assert_eq!(frame_cap(20, true), Some(20));
         assert_eq!(frame_cap(0, false), None);
         assert_eq!(frame_cap(144, false), Some(144));
+    }
+}
+
+#[cfg(test)]
+mod held_keys_tests {
+    use super::held_keys;
+    use bsk_net::replay::keys;
+
+    #[test]
+    fn says_the_ways_walked() {
+        assert_eq!(held_keys((0.0, 0.0), false, false), 0);
+        assert_eq!(held_keys((0.0, -1.0), true, false), keys::UP | keys::SHOOT);
+        assert_eq!(held_keys((1.0, 1.0), false, true), keys::RIGHT | keys::DOWN | keys::ABILITY);
+        // a scripted walk, a little left of straight up: up only
+        let a = -std::f64::consts::FRAC_PI_2 - 0.2;
+        assert_eq!(held_keys((a.cos(), a.sin()), false, false), keys::UP);
+        // and on the diagonal: both
+        let a = -3.0 * std::f64::consts::FRAC_PI_4;
+        assert_eq!(held_keys((a.cos(), a.sin()), false, false), keys::UP | keys::LEFT);
     }
 }
 

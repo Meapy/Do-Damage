@@ -29,6 +29,9 @@ namespace WorldServer.core.worlds
         public const int TEST_ID = -4;
 
         private int NextEntityId;
+        private string _stageBossName;
+
+        public int? StageBossSeasonYear { get; private set; }
 
         public int Id { get; }
         public string IdName { get; set; }
@@ -40,6 +43,15 @@ namespace WorldServer.core.worlds
         public bool IsRealm { get; set; }
         public bool AllowTeleport { get; protected set; }
         public byte Background { get; protected set; }
+        // The event whose copy of the map this world plays ("Christmas"; MapEvents), empty for
+        // the map as it is
+        public string MapEvent { get; private set; } = "";
+        // the map it was made from, before any event's copy (MapEventFor)
+        public string BaseMap { get; private set; }
+        // MapInfo's background for the islands' sunset sky (Worlds.xml), and the winter night
+        // the Rust client draws over them at Christmas (aurorasky.rs) instead
+        public const byte SKY_SUNSET = 7;
+        public const byte SKY_WINTER = 11;
         public byte Blocking { get; protected set; }
         public string Music { get; set; }
         public byte Difficulty { get; protected set; }
@@ -54,6 +66,9 @@ namespace WorldServer.core.worlds
         public double FameRate { get; protected set; } = 1;
         // the share of the usual experience, so fame, from kills at level 20 (FameRates): 0.75 in the arenas
         public double KillFameRate { get; protected set; } = 1;
+        // how much pets do here, their hits, healing and help all times this (Pet.Rated): 0.1 in
+        // the Duat, Kheperu's Pet Impairment (DuatConductor)
+        public float PetRate { get; set; } = 1;
         private long Lifetime { get; set; }
 
         public bool isWeekend { get; set; } = false;
@@ -78,6 +93,17 @@ namespace WorldServer.core.worlds
         private readonly List<Entity> EntitiesToAdd = new List<Entity>();
         // the map's objects between loading and the first tick, for a world's Init to adjust
         protected IReadOnlyList<Entity> PendingEntities => EntitiesToAdd;
+
+        /// <summary>How many entities wait to join at the next tick.</summary>
+        public int PendingCount => EntitiesToAdd.Count;
+
+        /// <summary>Swaps each entity waiting to join, from index <paramref name="from"/> on (those a set
+        /// piece just placed), for what <paramref name="replace"/> gives for it.</summary>
+        public void ReplacePending(int from, Func<Entity, Entity> replace)
+        {
+            for (var i = Math.Max(0, from); i < EntitiesToAdd.Count; i++)
+                EntitiesToAdd[i] = replace(EntitiesToAdd[i]) ?? EntitiesToAdd[i];
+        }
         private readonly List<Entity> EntitiesToRemove = new List<Entity>();
 
         private readonly List<WorldTimer> Timers = new List<WorldTimer>();
@@ -194,6 +220,9 @@ namespace WorldServer.core.worlds
         // player who dropped out mid-fight can be brought back
         public bool CanEnter(Client client)
         {
+            // a dungeon still being tested: only admins, however they were sent (SealedDungeons)
+            if (SealedDungeons.WhyAdminsOnly(IdName) != null && !client.Account.IsAdmin)
+                return false;
             var id = client.Account.AccountId;
             if ((!Begun || _comped.ContainsKey(id)) && _invited.TryGetValue(id, out var until))
             {
@@ -616,6 +645,41 @@ namespace WorldServer.core.worlds
             return new LayersMessage { Height = LevelHeight, Tiles = _layerTiles };
         }
 
+        /// <summary>Changes squares of the floors while players are here (the Duat's map built as
+        /// the run gets there, DuatMap): each floor's ground set (0xFF: none), everyone here told
+        /// at once (FLOOR_TILES), and LAYERS from now on as they are now. With `all`, everyone is
+        /// told every square given, changed or not (to be sure what they see is what's here).</summary>
+        public void SetFloorTiles(IEnumerable<(int Level, int X, int Y, ushort Tile)> tiles, bool all = false)
+        {
+            if (Levels == null)
+                return;
+            var changed = new List<(byte, short, short, ushort)>();
+            foreach (var (level, x, y, id) in tiles)
+            {
+                if (level < 0 || level >= Levels.Count || !Map.Contains(x, y))
+                    continue;
+                var tile = Levels[level][x, y];
+                if (tile.TileId != id)
+                {
+                    tile.TileId = id;
+                    tile.UpdateCount++;
+                }
+                else if (!all)
+                    continue;
+                changed.Add(((byte)level, (short)x, (short)y, id));
+            }
+            if (changed.Count == 0)
+                return;
+            _layerTiles = null;
+            const int Most = 6000;
+            for (var i = 0; i < changed.Count; i += Most)
+            {
+                var message = new FloorTilesMessage { Tiles = changed.GetRange(i, Math.Min(Most, changed.Count - i)) };
+                foreach (var player in Players.Values)
+                    player.Client?.SendPacket(message);
+            }
+        }
+
         /// <summary>The square (x, y) for something at height z: Map's, or on stacked floors the
         /// floor's at that height (none, Exists false, if there is no floor there).</summary>
         public WmapTile TileFor(int x, int y, float z)
@@ -768,11 +832,13 @@ namespace WorldServer.core.worlds
             }
             if (entity is Player player)
             {
-                Visited = true;
+                if (!player.IsAdmin)
+                    Visited = true;
                 if (player.Client?.Account is { } account)
                 {
                     NoteEntered(account.AccountId);
-                    WeeklyStats.Active(account.AccountId);
+                    if (!account.IsAdmin)
+                        WeeklyStats.Active(account.AccountId);
                 }
                 Players.TryAdd(entity.Id, player);
                 PlayersCollision.Insert(entity, entity.X, entity.Y);
@@ -874,21 +940,29 @@ namespace WorldServer.core.worlds
 
         protected void FromWorldMap(Stream dat)
         {
+            var now = DateTime.UtcNow;
+            _stageBossName = OryxChain.BossFor(IdName, now);
+            StageBossSeasonYear = _stageBossName == OryxChain.ChristmasBoss ? now.Year : null;
             NextEntityId += Map.Load(dat, NextEntityId);
+            if (_stageBossName == OryxChain.ChristmasBoss)
+                Map.ReplaceEntity(OryxChain.ChamberBoss, OryxChain.ChristmasBoss);
             InitMap();
         }
 
         public virtual bool LoadMapFromData(WorldResource worldResource)
         {
             var map = worldResource.MapJM[Random.Shared.Next(0, worldResource.MapJM.Count)];
-            var mapEvent = GameServer.Configuration.serverSettings.mapEvent;
-            // a world of floors has no event copies (the Nexus islands, for now)
             var stacked = worldResource.LevelHeight > 0 && map.EndsWith(".jm");
-            if (!string.IsNullOrEmpty(mapEvent) && map.EndsWith(".jm") && !stacked)
+            BaseMap = map;
+            // the event's copy, where there is one (its floors too: "<map> <event> 1.jm" and up)
+            var mapEvent = MapEventFor(map, DateTime.UtcNow);
+            if (mapEvent.Length > 0)
             {
-                var eventMap = $"{map[..^3]} {mapEvent}.jm";
-                if (GameServer.Resources.GameData.GetWorldData(eventMap) != null)
-                    map = eventMap;
+                map = MapEvents.EventMap(map, mapEvent);
+                MapEvent = mapEvent;
+                if (mapEvent == MapEvents.Christmas &&
+                    (Background == SKY_SUNSET || IdName == "Oryx's Chamber"))
+                    Background = SKY_WINTER;
             }
             var data = GameServer.Resources.GameData.GetWorldData(map);
             if (data == null)
@@ -905,6 +979,15 @@ namespace WorldServer.core.worlds
                 }
             }
             return true;
+        }
+
+        // The event whose copy of `map` would play at `utcNow` (MapEvents), empty if none or it
+        // has no copy
+        public string MapEventFor(string map, DateTime utcNow)
+        {
+            var mapEvent = MapEvents.Current(GameServer.Configuration.serverSettings.mapEvent, utcNow);
+            var eventMap = MapEvents.EventMap(map, mapEvent);
+            return eventMap != null && GameServer.Resources.GameData.GetWorldData(eventMap) != null ? mapEvent : "";
         }
 
         public virtual void Init()
@@ -1042,18 +1125,24 @@ namespace WorldServer.core.worlds
         public readonly Dictionary<string, int> Counts = new Dictionary<string, int>();
         public int StrongestBossHp { get; set; }
         private bool _clearCounted;
-        // for the Herald's week (WeeklyStats): a player came in, and an Oryx chain stage's boss fell
+        // for the Herald's week (WeeklyStats): a player (not an admin) came in, and an Oryx chain stage's boss fell
         public bool Visited { get; private set; }
         public bool StageBossDown { get; private set; }
 
         public void BossDied(Enemy boss)
         {
             QuestKills++;
-            if (OryxChain.StageBoss.TryGetValue(IdName, out var stageBoss) && boss.ObjectDesc.IdName == stageBoss)
+            var stageBoss = _stageBossName ?? OryxChain.BossFor(IdName, DateTime.UtcNow);
+            if (stageBoss != null && boss.ObjectDesc.IdName == stageBoss)
             {
                 StageBossDown = true;
                 if (stageBoss == OryxChain.LastBoss)
-                    WeeklyStats.Count(Shared.database.leaderboard.DbWeeklyStats.ChainsCompleted);
+                {
+                    if (Players.Values.Any(p => !p.IsAdmin))
+                        WeeklyStats.Count(Shared.database.leaderboard.DbWeeklyStats.ChainsCompleted);
+                    // the chain completed, for the death fame's Chain Breaker: everyone here when he fell
+                    ForeachPlayer(p => p.FameCounter?.CompleteChain());
+                }
             }
             if (IsRealm || InstanceType != WorldResourceInstanceType.Dungeon || IdName.Contains("Arena") || IdName.Contains("Zombies"))
                 return;

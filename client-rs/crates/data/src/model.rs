@@ -1,7 +1,9 @@
 //! 3D models (`Model3D.parseFromOBJ`): OBJ text with vertices, texture coordinates and faces.
 //! Faces whose material starts with "Solid" are filled with the object's colour instead of its
 //! texture; those whose material starts with "Glow" give off their own light, so they're drawn
-//! unshaded (lit windows and lanterns: the Nexus garden's models, tools/build_nexus_garden.py). Faces are kept in `ModelFace3D.compare` order (lowest first), which is the order
+//! unshaded (lit windows and lanterns: the Nexus garden's models, tools/build_nexus_garden.py),
+//! and "GlowTwinkle0" to "GlowTwinkle3" glow and twinkle, each in its own turn (the Great
+//! Christmas Tree's lights, tools/build_nexus_christmas.py). Faces are kept in `ModelFace3D.compare` order (lowest first), which is the order
 //! they're drawn in.
 
 #[derive(Debug, Clone, PartialEq)]
@@ -11,6 +13,16 @@ pub struct ModelFace {
     pub textured: bool,
     /// Lit from within: drawn at full brightness whatever way it faces.
     pub glow: bool,
+    /// A light that twinkles: its turn (0 to 3) in the twinkling, `twinkle`.
+    pub twinkle: Option<u8>,
+}
+
+/// How bright a twinkling light (`ModelFace::twinkle`) is at `time` (ms): each of the four turns
+/// brightens and dims in its own time, never quite out.
+pub fn twinkle(turn: u8, time: i32) -> f32 {
+    let t = (time.rem_euclid(3_600_000) as f32) / 1000.0;
+    let phase = t * 2.4 + turn as f32 * std::f32::consts::FRAC_PI_2 + (turn as f32 * 1.7).sin();
+    0.35 + 0.65 * (0.5 + 0.5 * phase.sin()).powf(1.5)
 }
 
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -72,7 +84,8 @@ impl Model {
             let indices = keys.iter().map(|k| key_index[k]).collect();
             let textured = mtl.as_ref().is_none_or(|m| !m.starts_with("Solid"));
             let glow = mtl.as_ref().is_some_and(|m| m.starts_with("Glow"));
-            model.faces.push(ModelFace { indices, textured, glow });
+            let twinkle = mtl.as_ref().and_then(|m| m.strip_prefix("GlowTwinkle")).and_then(|n| n.parse::<u8>().ok()).map(|n| n % 4);
+            model.faces.push(ModelFace { indices, textured, glow, twinkle });
         }
         // ModelFace3D.compare: by lowest z, then highest z. The sort is stable, as is
         // Array.sort for equal keys in practice.

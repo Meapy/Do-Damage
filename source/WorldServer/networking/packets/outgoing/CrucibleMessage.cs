@@ -15,8 +15,10 @@ namespace WorldServer.networking.packets.outgoing
         // time). Rest: no longer sent (the rest before an ascent, seconds left). Victory: the
         // Sovereign fell (seconds: the whole climb). Status: where the climb is, for whoever just
         // arrived (seconds: since it began). Way: the way up to `floor` is open (seconds: how far
-        // along it the leader is, 0 to 100).
-        public const byte Lobby = 0, Ascend = 1, Floor = 2, Cue = 3, Cleared = 4, Rest = 5, Victory = 6, Status = 7, Way = 8;
+        // along it the leader is, 0 to 100). Trials: the Duat's run (cue: the trials failed;
+        // seconds: how many end it; champion: how much pets do there, in percent), shown as a
+        // strike counter (older clients ignore it).
+        public const byte Lobby = 0, Ascend = 1, Floor = 2, Cue = 3, Cleared = 4, Rest = 5, Victory = 6, Status = 7, Way = 8, Trials = 9;
 
         public byte Kind { get; set; }
         public byte FloorNumber { get; set; }

@@ -136,6 +136,7 @@ namespace WorldServer.core.commands.doomed
     internal class NothingCommand : Command
     {
         public override string CommandName => "nothing";
+        public override bool ListAsCommand => false;
 
         protected override bool Process(Player player, TickTime time, string args)
         {
@@ -268,6 +269,12 @@ namespace WorldServer.core.commands.doomed
                 target.TeleportPosition(time, player.X, player.Y, true, player.Z);
                 return true;
             }
+            // never a player into a dungeon still being tested (SealedDungeons.WhyAdminsOnly)
+            if (SealedDungeons.WhyAdminsOnly(player.World.IdName) is { } adminsOnly && !target.Client.Account.IsAdmin)
+            {
+                player.SendError($"{target.Name} can't be summoned here. {adminsOnly}");
+                return false;
+            }
             target.SendInfo($"You are being summoned by {player.Name}.");
             // even into an arena game that has started, or a Crucible whose climbs they've used up (free)
             player.World.Invite(target.Client.Account.AccountId, free: true);
@@ -290,14 +297,18 @@ namespace WorldServer.core.commands.doomed
 
         protected override bool Process(Player player, TickTime time, string args)
         {
-            if (player.HasConditionEffect(ConditionEffectIndex.Invincible))
+            // on and off by its own flag, not by whether they're invincible just now (a timed
+            // invincibility read as god mode turned it off); while on, nothing takes it away
+            if (player.God)
             {
+                player.God = false;
                 player.RemoveCondition(ConditionEffectIndex.Invincible);
                 player.SendInfo("Godmode off.");
             }
             else
             {
                 player.ApplyPermanentConditionEffect(ConditionEffectIndex.Invincible);
+                player.God = true;
                 player.SendInfo("Godmode on.");
             }
             return true;
@@ -507,7 +518,7 @@ namespace WorldServer.core.commands.doomed
         public override string CommandName => "dungeon";
 
         // dungeons players can't reach yet, opened here to try them
-        private static readonly string[] Testing = { "The Black Between" };
+        private static readonly string[] Testing = { "The Black Between", "The Duat" };
 
         protected override bool Process(Player player, TickTime time, string args)
         {

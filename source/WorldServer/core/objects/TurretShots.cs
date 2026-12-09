@@ -22,7 +22,7 @@ namespace WorldServer.core.objects
         // the most followed at once in a world, so a bullet storm can't run away with a tick
         private const int MAX_SHOTS = 2000;
         // the background of a world in open air (the Rust client's BACKGROUND_OPEN_AIR)
-        private const byte OPEN_AIR = 9;
+        internal const byte OPEN_AIR = 9;
 
         private sealed class Shot
         {

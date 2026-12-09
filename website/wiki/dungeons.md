@@ -29,6 +29,10 @@ a realm, and to the Nexus from one opened in the Nexus or in another dungeon.
 
 Some dungeons are laid out anew for every run, from the rooms of their map: small, medium or large.
 
+Dungeon walls hide what's behind them: rooms, and the monsters, loot bags and portals in them,
+show as you come into sight of them. Once you've seen one, it stays on screen while it's within
+your view, even when a wall, a corner or a pillar comes between you.
+
 With a Gilded [Realm Pass](realm-pass.html), a trail of small gold arrows in a dungeon leads you
 the shortest way to its boss, and a chip at the foot of the view counts the tiles left. It follows
 the boss as it moves and goes away once you're within 30 tiles of it or anyone has started
@@ -317,6 +321,47 @@ The Elder Esben drops a Potion of Max Mana, better gear, the Elder Ice Cave Key 
 white bag, the Summoner's **Scroll of the Unwilling**. Raised again, below, he drops it far more
 often: it calls Esben's shade to fight for you, and every enemy that dies near your summons rises
 as a frozen thrall for a few seconds, then shatters into slowing ice.
+
+## The Elder Undead Lair and the Elder Abyss
+
+Half the time Septavius the Ghost God and Archdemon Malphas leave the portal to their Elder
+dungeon, and an Elder key opens one anywhere: the same dungeon, every monster in its Elder
+version, and a boss fight of its own.
+
+- **Elder Septavius the Ghost God** sleeps until you come close, then sends his nine ghost heroes
+  (an archer, two knights, a mage, a paladin, two rogues, two warriors): he can't be hurt until
+  they're gone. Then he rises, again at 80%, 65%, 45% and 25% health, glowing blue and safe for a
+  moment each time, and fights harder after each: four **spirit orbs** circle him and shoot with
+  him, soul bombs fall in rings round him (a blue circle fills where each will burst), and at 45%
+  he calls three Ghost Warriors, two Mages and two Rogues and can't be hurt until they fall. Below
+  25% he's armoured and follows you. When he dies his orbs fade.
+- **The Elder Lair's traps** light up before they go off: the burst traps fire two rings a moment
+  apart, the blast traps a short spiral. Some are new kinds: **boomerang traps** (eight shots
+  that come back), **silence traps** (ten bolts that silence you), **spiral traps** (two arms
+  turning for two seconds) and **split traps** (pairs either side of a pair, turning).
+- **Living Armor** stands in for some of the Lair's construct giants: a suit of armour until you
+  come within six tiles, when it rises and walks after you, slashing fans of three that arrive one
+  after another. Some of its skeletons lie as **heaps of bones** that rise the same way when you
+  step close.
+- **The Spectral Skeleton**, a miniboss, may lie in place of one of the Lair's skeleton kings: a
+  heap of glowing bones that rises when you come within nine tiles and throws squares of bones
+  that grow as they fly, one turned from the next, with a spiral round it. At half health it
+  shields for a moment and comes back faster. It can drop a Potion of Wisdom and the Doom Bow.
+- **Elder Archdemon Malphas** is armoured from the start, his six protectors spaced on one ring
+  round him. At 75%, 50% and 25% he flashes red, safe for a moment, and grows: at 75% he circles
+  his arena; at 50% he looses three **hounds** that run you down snapping fire, and throws rings
+  of lava bombs;
+  at 25% he throws lava at you, circles faster and dashes across the arena through its middle,
+  firing out of both sides.
+
+- **The Elder Abyss's demons** include three new ones in place of some of its demons and mages:
+  the **Red Demon**, keeping its distance behind fans of fireballs and slow drifting bolts, the
+  **Magus**, spraying little flames and then waves of great slow fire bolts, and the
+  **Sorceress**, standing her ground between blasts and a three-armed spiral. They drop what the
+  monsters they replace do.
+
+Their loot is as before. Raised again (below), the Empowered Septavius and Malphas fight the same
+way.
 
 ## Raising an Elder boss
 

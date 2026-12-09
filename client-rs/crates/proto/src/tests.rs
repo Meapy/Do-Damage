@@ -715,6 +715,19 @@ fn layers_match_server() {
 }
 
 #[test]
+fn floor_tiles_match_server() {
+    // FloorTilesMessage.Write: each square changed, as LayersMessage's
+    let body = B::default().i16(2).u8(2).i16(70).i16(88).i16(0x8e12u16 as i16).u8(0).i16(5).i16(6).i16(0xff).0;
+    let msg = ServerMessage::decode(183, &body).unwrap();
+    let ServerMessage::FloorTiles(f) = &msg else { panic!("expected ServerMessage::FloorTiles") };
+    assert_eq!(f.tiles[0], LayerTile { level: 2, x: 70, y: 88, tile_type: 0x8e12 });
+    assert_eq!(f.tiles[1], LayerTile { level: 0, x: 5, y: 6, tile_type: 0xff });
+    let mut w = wire::Writer::default();
+    msg.encode_body(&mut w);
+    assert_eq!(w.buf, body);
+}
+
+#[test]
 fn ping_messages_match_ping_handler() {
     // PingMarkHandler reads the kind, the position, the height and the object marked.
     let frame = ClientMessage::from(PingMark { kind: 1, x: 10.5, y: 20.25, z: 0.0, target_id: 99 }).to_frame();

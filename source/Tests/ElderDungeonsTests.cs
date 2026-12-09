@@ -442,10 +442,11 @@ namespace Tests
         }
 
         // Each of the three has a phase the regular one doesn't, entered from a state the regular
-        // one has too. The Colossus's and Malus' lead back into the fight; the Void Entity's is its
+        // one has too. The Colossus's and Malus' lead back into the fight (the Colossus's, burnt
+        // below 5% there, on to its death: its helpers went only from there); the Void Entity's is its
         // last.
         [Theory]
-        [InlineData("LH Marble Colossus", "Reckoning", "C-3")]
+        [InlineData("LH Marble Colossus", "Reckoning", "PR-D C-3")]
         [InlineData("LH Malus 2", "Pentagram", "Argus")]
         [InlineData("LH Void Entity", "Singularity", null)]
         public void TheElderLostHallsBossesHaveTheirOwnPhase(string boss, string phase, string next)
@@ -459,7 +460,7 @@ namespace Tests
             Assert.Contains(phase, All(elder).SelectMany(Targets));
             var state = All(elder).Single(s => s.Name == phase);
             Assert.Empty(state.States);
-            Assert.Equal(next == null ? Array.Empty<string>() : new[] { next }, Targets(state));
+            Assert.Equal(next == null ? Array.Empty<string>() : next.Split(' '), Targets(state));
             // the Empowered form fights as the Elder one does
             Assert.Same(elder, a.States[a.Data.IdToObjectType["Empowered Elder " + boss]]);
         }
@@ -571,6 +572,30 @@ namespace Tests
                 _out.WriteLine($"key: {i.ObjectId}: {string.Join(", ", i.ActivateEffects.Select(e => $"{e.Effect} {e.Id} {e.ObjectId} {e.DungeonName}"))}");
             foreach (var w in data.AllWorlds.Where(w => w.IdName.Contains("Elder")).OrderBy(w => w.IdName))
                 _out.WriteLine($"world: {w.IdName} teleport={w.AllowTeleport} maps={string.Join(",", w.MapJM)}");
+        }
+
+        // An Empowered realm event opens the Elder form of the dungeon it would open
+        // (ElderPortals): each pair names two real portals, both to worlds that exist.
+        [Fact]
+        public void EmpoweredEventsOpenElderDungeons()
+        {
+            var data = Data.Value.Data;
+            foreach (var (portal, elder) in WorldServer.core.worlds.ElderPortals.ElderOf)
+            {
+                Assert.True(data.IdToObjectType.TryGetValue(portal, out var type) && data.Portals.ContainsKey(type), $"no portal {portal}");
+                Assert.True(data.IdToObjectType.TryGetValue(elder, out var elderType) && data.Portals.ContainsKey(elderType), $"no portal {elder}");
+                Assert.Equal(elderType, WorldServer.core.worlds.ElderPortals.For(data, type));
+                var dungeon = data.Portals[elderType].DungeonName;
+                Assert.True(data.AllWorlds.Any(w => w.IdName == dungeon), $"{elder}: no world {dungeon}");
+            }
+            // every Elder dungeon's entrance has its regular one
+            foreach (var p in data.Portals.Values.Where(p => p.IdName.StartsWith("Elder ") && p.DungeonName != null
+                         && data.AllWorlds.Any(w => w.IdName == p.DungeonName) && !p.IdName.Contains("Gates") && !p.IdName.Contains("Graves")
+                         && !p.IdName.Contains("Final Rest") && !p.IdName.Contains("LH ") && !p.IdName.Contains("shtrs ") && !p.IdName.Contains("Inner Sanctum")))
+                Assert.Contains(p.IdName, WorldServer.core.worlds.ElderPortals.ElderOf.Values);
+            // a dungeon with no Elder form keeps its portal
+            var parasite = data.IdToObjectType["Parasite Chambers Portal"];
+            Assert.Equal(parasite, WorldServer.core.worlds.ElderPortals.For(data, parasite));
         }
 
         private sealed class Audit

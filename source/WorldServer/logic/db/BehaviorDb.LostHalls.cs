@@ -35,6 +35,13 @@ namespace WorldServer.logic
                     // the room is round, 31 tiles across and centred on where it rises: it can't
                     // follow anyone out through the doors, however it moves
                     new StayInRoom(12),
+                    // its rocks, pillars, cores and lasers go with it however it dies: "P-D" clears
+                    // them, but a Colossus killed outright in another phase (the Reckoning, 13
+                    // seconds open to damage) left its cores and rocks circling over its loot
+                    new DestroyOnDeath(N("LH Colossus Rock")),
+                    new DestroyOnDeath(N("LH Colossus Pillar")),
+                    new DestroyOnDeath(N("LH Marble Core")),
+                    new DestroyOnDeath(N("LH Marble Colossus Laser")),
                     new State("A-P",
                         new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable, true),
                         new SetAltTexture(1),
@@ -480,6 +487,8 @@ namespace WorldServer.logic
                         new Shoot(0, 4, 90, 8, fixedAngle: 0, rotateAngle: 7, coolDownOffset: 2500, coolDown: 200),
                         new Shoot(0, 4, 90, 18, fixedAngle: 45, rotateAngle: -11, coolDownOffset: 2500, coolDown: 500),
                         new Shoot(0, 10, 36, 3, fixedAngle: 0, rotateAngle: 18, coolDownOffset: 4000, coolDown: 3000),
+                        // a group that burns it down here goes straight on to its death
+                        new HpLessTransition(0.05, "PR-D"),
                         new TimedTransition(13000, "C-3")
                         ),
                     new State("C-3",

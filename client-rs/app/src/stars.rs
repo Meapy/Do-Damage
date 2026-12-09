@@ -1,6 +1,7 @@
 //! `FameUtil`: the rank stars. Each class has five class quests, one for each fame in `STARS`
 //! that its best character reached; an account's rank is all of them together, and the star's
-//! colour moves up one of nine steps for each ninth of the most stars there are, ending in white.
+//! colour moves up one of eight steps for each eighth of the most stars there are, and turns white
+//! only at the most (every class quest of every class).
 
 use bsk_render::{Renderer, Tint};
 
@@ -43,23 +44,31 @@ pub const STAFF: i32 = 1000;
 /// The grey of an uncoloured star (the tooltips' and the class quest line's).
 pub const GREY: u32 = 0xB3B3B3;
 
-/// The star's colour: the step for each ninth of `max_stars` reached (white only near the top);
-/// green for staff.
+/// The star's colour: the step for each eighth of `max_stars` reached, and white only at
+/// `max_stars` itself; green for staff.
 pub fn color(stars: i32, classes: i32) -> u32 {
     if stars >= STAFF {
         return 0x00FF50;
     }
     let steps = COLORS.len() as i32;
-    let step = (stars * steps / max_stars(classes).max(1)).clamp(0, steps - 1);
+    let max = max_stars(classes).max(1);
+    if stars >= max {
+        return COLORS[steps as usize - 1];
+    }
+    let step = (stars * (steps - 1) / max).clamp(0, steps - 2);
     COLORS[step as usize]
 }
 
 /// The fewest stars that show colour step `i` (the first is 0), so step `i` covers
-/// `step_start(i)` to `step_start(i + 1) - 1`, and the last runs up to `max_stars`.
+/// `step_start(i)` to `step_start(i + 1) - 1`; the last (white) is `max_stars` alone.
 pub fn step_start(i: i32, classes: i32) -> i32 {
     let (steps, max) = (COLORS.len() as i32, max_stars(classes).max(1));
-    // the smallest n with n * steps / max >= i
-    (i * max + steps - 1) / steps
+    if i >= steps {
+        return max + 1;
+    }
+    // the smallest n with n * (steps - 1) / max >= i; white starts at the most
+    let k = steps - 1;
+    if i >= k { max } else { (i * max + k - 1) / k }
 }
 
 /// `FameUtil.numStarsToIcon`: a star on a faint dark disc, centred on (x, y); `k` is 1 for
@@ -108,13 +117,14 @@ mod tests {
 
     #[test]
     fn colours() {
-        // 30 classes: 150 stars at most, a step every 16.7
+        // 30 classes: 150 stars at most, a step every 18.75, white only at 150
         assert_eq!(color(0, 30), 0x8A98DE);
-        assert_eq!(color(16, 30), 0x8A98DE);
-        assert_eq!(color(17, 30), 0x314DDB);
-        assert_eq!(color(100, 30), 0xFFD21F);
-        assert_eq!(color(133, 30), 0xFFF68F);
-        assert_eq!(color(134, 30), 0xFFFFFF);
+        assert_eq!(color(18, 30), 0x8A98DE);
+        assert_eq!(color(19, 30), 0x314DDB);
+        assert_eq!(color(100, 30), 0xF7931E);
+        assert_eq!(color(113, 30), 0xFFD21F);
+        assert_eq!(color(132, 30), 0xFFF68F);
+        assert_eq!(color(149, 30), 0xFFF68F);
         assert_eq!(color(150, 30), 0xFFFFFF);
         assert_eq!(color(STAFF, 30), 0x00FF50);
     }
@@ -124,14 +134,15 @@ mod tests {
         for classes in [14, 29, 30] {
             let steps = COLORS.len() as i32;
             assert_eq!(step_start(0, classes), 0);
-            assert_eq!(step_start(steps, classes), max_stars(classes));
+            assert_eq!(step_start(steps - 1, classes), max_stars(classes));
+            assert_eq!(step_start(steps, classes), max_stars(classes) + 1);
             for i in 1..steps {
                 let n = step_start(i, classes);
                 assert_eq!(color(n, classes), COLORS[i as usize]);
                 assert_eq!(color(n - 1, classes), COLORS[i as usize - 1]);
             }
         }
-        // 29 classes: 145 stars, white from 129
-        assert_eq!(step_start(8, 29), 129);
+        // 29 classes: 145 stars, white only at 145
+        assert_eq!(step_start(8, 29), 145);
     }
 }

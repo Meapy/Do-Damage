@@ -71,7 +71,7 @@ namespace WorldServer.core.commands.doomed
                         Forger = player.Name,
                     };
                     made = forged.ObjectType;
-                    WeeklyStats.Count(DbWeeklyStats.Realmforged);
+                    WeeklyStats.Count(player, DbWeeklyStats.Realmforged);
                     player.Stats.ReCalculateValues();
                     Log(player, $"forged {forged.ObjectId} ({line.FormNames[form]})");
                     return null;
@@ -110,7 +110,7 @@ namespace WorldServer.core.commands.doomed
                     tempered.ObjectId ??= item.ObjectId;
                     tempered.Temper = rank;
                     inv.Data[slot] = tempered;
-                    WeeklyStats.Count(DbWeeklyStats.Tempered);
+                    WeeklyStats.Count(player, DbWeeklyStats.Tempered);
                     player.Stats.ReCalculateValues();
                     Log(player, $"tempered {item.ObjectId} to rank {rank}");
                     return null;
@@ -164,20 +164,33 @@ namespace WorldServer.core.commands.doomed
             return line;
         }
 
-        // A realm closed: everyone still in it who helped with RealmLines.CacheEvents of its events
-        // gets its cache, Realmstone and cores of the events they helped with.
+        // A realm closed: everyone still in it who helped with its events gets its cache, by how
+        // many (RealmLines.CloseCache): Realmstone and cores of the events they helped with (for a
+        // starter event, one of the realm's lines at random).
         public static void CloseCaches(RealmWorld realm, Dictionary<int, List<string>> helped)
         {
             var rand = System.Random.Shared;
             foreach (var player in realm.Players.Values)
             {
-                if (player.Client?.Account == null || !helped.TryGetValue(player.AccountId, out var events) || events.Count < RealmLines.CacheEvents)
+                if (player.Client?.Account == null || !helped.TryGetValue(player.AccountId, out var kills))
                     continue;
-                var cores = events.Where(c => c != null).ToList();
-                ForgeStorage.Add(player, RealmLines.Realmstone, RealmLines.CacheStone);
-                for (var i = 0; i < RealmLines.CacheCores && cores.Count > 0; i++)
-                    ForgeStorage.Add(player, cores[rand.Next(cores.Count)], 1);
-                player.SendInfo($"The realm's cache: {RealmLines.CacheStone} Realmstone{(cores.Count > 0 ? $" and {RealmLines.CacheCores} cores" : "")} into your forge storage, for the {events.Count} events you helped with.");
+                var events = RealmLines.HelpedEvents(kills);
+                if (events.Count == 0)
+                    continue;
+                var (cores, stone) = RealmLines.CloseCache(events.Count);
+                var given = new Dictionary<string, int>();
+                void Give(string id)
+                {
+                    given.TryGetValue(id, out var n);
+                    given[id] = n + 1;
+                }
+                for (var i = 0; i < cores; i++)
+                    Give(events[rand.Next(events.Count)] ?? RealmLines.All[rand.Next(RealmLines.All.Length)].Core);
+                given[RealmLines.Realmstone] = stone;
+                foreach (var g in given)
+                    ForgeStorage.Add(player, g.Key, g.Value);
+                player.SendInfo($"The realm's cache: {stone} Realmstone and {cores} core{(cores == 1 ? "" : "s")} into your forge storage, for the {events.Count} event{(events.Count == 1 ? "" : "s")} you helped with.");
+                Log(player, $"close cache for {events.Count} events: {string.Join(", ", given.Select(g => $"{g.Value} {g.Key}"))}");
             }
         }
 

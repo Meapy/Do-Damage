@@ -32,10 +32,72 @@ dotnet test source\Tests                                                        
   death record, no replay). Set the character's health low on the copy
   (`redis-cli -p <port> hset char.1.<id> hp 1`) and send the bot to the Godlands
   (`--fight --say "/godlands"`): it dies within 30 s.
+- **Gear with imprints or corruption on a test stack:** no command makes it. With the character
+  offline, write its `datas` (a JSON list, one `ItemData` or `null` a slot:
+  `{"Imprints":[1,0,21,0],"Corruption":[2,0,0,0]}`, imprint ids by colour, Offensive, Defensive,
+  Misc, Apotheosis; corruption's damage, range, rate, stats) from a file with
+  `redis-cli -p <port> -x hset char.<account>.<char> datas < file`. The Enchanter picks only
+  Enthroned gear: a starter weapon shows its ring there but can't be picked.
 - **`/empower` where the boss's helpers still stand** runs its Elder fight as if it had just
   started: in the Elder Inner Sanctum the Empowered Esben takes the crosses' path, since the
   generator is there. Raise a boss in a `/vault` to see what its real revival does (Esben's Risen
   cycle).
+- **Monsters that turn into others (`BecomeSome`)** do it on their first tick, so a short walk
+  through the dungeon may meet none. Count them in a vault instead: `/spawn 10 <monster>`, then
+  `/killall <new monster>` 3 s later reports how many came (it works only in your vault).
+- **The Duat** (`/dungeon The Duat`, or `/spawn the duat portal` anywhere, a vault say, as
+  `/spawn the black between portal` puts down the Black Between's) takes admins only
+  (`SealedDungeons.AdminsOnly`): a second test player must be made admin on the stack's Redis,
+  or its portal, `/visit` and `/summon` turn them away. Inside it, `/duat`
+  shows the run; `/duat next
+  <part of a keeper's name>` picks the next keeper, `skip` ends Kheperu's boss phase (from his
+  first one on, about 22 s after his show of force begins; in his finale, to Dawn at 15%, then to
+  his end), `phase <part of a state's name>` puts him in that boss phase now or makes it his next
+  (`phase rebirth` starts his finale as after the last keeper, so the run's own end follows: the
+  Nexus portal, the anvil and the spoils come some 24 s after `skip` to 3%, "Come and find it."
+  17 s after it, his swell 2.5 s after that and his pop 2.6 s later; with `/dungeon The Duat`,
+  `/god`, nine `/duat` lines, `/duat dais`, eight more, `phase rebirth`, three, `skip`, three and `skip`, "Come and find it."
+  comes about 100 s after the client starts, a second either way, so time a `--shot` of his end
+  from that run's log, and judge the looks themselves with `--effect 309`). Say it after his last
+  show-of-force line ("You know this
+  face...", about 24 s after his first): said during the show, the show's painted floor and
+  copies stay on the dais. His attacks within a phase are picked at random, so to shoot one,
+  force it in a local build for that run and put it back. `keeper` and
+  `dais` move you (building what's on the way at once; `show` builds the whole map), `pass` and
+  `fail` end the keeper's trial. The opening crawl can't be skipped the first time in, so a
+  scripted run waits about 21 s after arriving (pad `--say` with `/duat` lines, 3 s each) before
+  it can do anything. After `/duat skip` in his first boss phase he unveils for about 4 s before
+  calling the keeper: two `/duat` lines before `/duat keeper`, or it says "No keeper yet". The
+  map builds only as someone walks it (a keeper's way and arena build themselves 10 s after he
+  calls it, and 10 s after it arrives with nobody there everyone is brought): `--walk-to` starts once every
+  `--say` line has gone, so say first (`/duat dais`, `/duat skip`), then walk. The ways wind and
+  there is no ground beside them, so a straight `--walk-to` stalls at the first bend: give it a
+  point every few squares along the way, from its squares in `DuatLayout.cs` (the way in starts at
+  the Antechamber, 96,182, by the Threshold, 108,146, to the dais, 100,100). Without `/god` the
+  test character dies in Kheperu's boss phase before reaching a keeper: to take a trial's hits,
+  say `/god` from the start and again after `/duat keeper` (it toggles). On this PC a client
+  answers a teleport before the server's next tick, so a check that reads where the server just
+  sent someone passes here and fails across the internet: leave them out of such checks until
+  they've arrived (`DuatConductor.Send`). To get through a keeper's objective by command: `/tq <object>` moves you onto the Weigher's
+  feather or heart (carrying it) and then onto the Weigher, and `/smite <radius> <damage>` takes
+  a keeper's health down (the Weigher's Judgements, the Hour Keeper's hours; 0 while it can't be
+  hurt). Health is one player's share: the Hour Keeper alone has 66,000, so `/smite 12 17000`
+  takes it just past its 80% mark, and a bigger hit crosses two marks at once, cutting the hour
+  run back short. `/tq` waits 10 s between uses: one sooner is refused ("Too soon to teleport again!")
+  though the command still says "Teleported to...", so put three `/duat` lines between them
+  (`/duat keeper` has no wait). One keeper on its own is quicker: after the crawl, say
+  `/duat show`, `/tppos` to its platform (Forge 42 50, Hall of Weighing 160 48, Nebula Shoals 150
+  154, Orrery 52 158, Broken Wall 104 24) and `/spawn <keeper's name>`. It starts its trial once
+  someone is on the platform (`KeeperAlone`), and puts its floor back when it dies or the
+  player leaves. With eight `/duat` lines before them, the spawn's first line comes some 33 s
+  after the client starts and the trial 1.5 s later: the Starwright's first casting 6 s into it
+  (red-hot 2.2 s after, bursting 1.6 s later), the Warden's first chosen player about 6 s in, the
+  Mirror's Ka Alone 18 s in (its third 9 s pattern, only while you stand off its line). Under `/god` nothing hurts you: the Mirror's hits on your reflection show
+  numbers but take no health, so test those with `/god` said again after the spawn. The camera
+  keeps the player low in the middle, so a reflection to their west is under the chat box:
+  stand east of the line or use `--size 1920x1200`. Its banners (`DuatBanner`) show for 3 s, the
+  title card 5 s, and scripted runs drift by a second or two: time a `--shot` for one from the
+  chat lines in an earlier run's log (the title comes with his first show-of-force line).
 - **Random layouts:** `IceTombTests` with `BSK_LAYOUT_DUMP=<folder>` writes six Ice Tomb layouts
   as JSON; `python tools/ice_tomb/draw_layout.py <out.png> <folder>/seed0.json` draws one with the
   real tiles, quicker than walking them in game.
@@ -112,7 +174,9 @@ dotnet test source\Tests                                                        
   text as a fallback for older clients.
 - **Players:** partial classes in `core/objects/player/`. Sight is `Player.SightRadius`, 15 tiles
   by default, up to 40 when the client asks (message 88, `SetSightRadius`); enemies tick only in
-  active chunks near players.
+  active chunks near players. Where walls block sight (a world's `VisibilityType` 1, lines, or 2,
+  paths: nearly every dungeon), only the tiles in sight are sent and an object comes into sight
+  only on one of them, but once sent it stays while within the radius (`StaysInSight`).
 - **Worlds:** `core/worlds/WorldManager.cs` creates them (its default case asks
   `impl/doomed/DoomedWorlds.Create` first, for the minigames). Definitions are in
   `Shared/resources/xml` (`Worlds.xml`, `Dungeons.xml`, `custom/DoomedRealmsWorlds.xml`); maps are
@@ -141,6 +205,12 @@ dotnet test source\Tests                                                        
   A monster's states share one list of names, the last of a name winning, with no warning: a
   helper that builds the same named states twice (a cycle reused in several phases) sends every
   copy's transitions into the last copy. Give such helpers a prefix (`ReaverCycle(turn, ...)`).
+  A player's shot takes an enemy's health in `Player.EnemyHit`, not through `Enemy.Damage`
+  (abilities, pets and the like go through `Damage`): anything that passes damage on or blocks
+  it has to handle both (as `ManyForms.Share` hands its forms' lost health to Kheperu each tick).
+  The Rust client fades only players under `Invisible`, so an invisible monster is still drawn
+  in full: to change how one looks for a while, give its object an `AltTexture` and set
+  `AltTextureIndex` (as Kheperu's lone sun does in `DuatForms.cs`).
 - **The second behaviour engine:** some monsters run on `logic/doomed/DoomedRuntime.cs` (its own
   composites, attacks, movement, spawning, events and loot), defined in
   `logic/doomed/DoomedMonsters.cs` and registered in `BehaviorDb.DoomedMonsters.cs` with
@@ -198,7 +268,9 @@ dotnet test source\Tests                                                        
   `resources/data/community_sprites.json`, written by `tools/community_sprites.py` only.
 - **Death replays** (`Shared/database/DeathReplays.cs`, recorded by `core/replay/ReplayRecorder.cs`):
   `replay.<account>.<char>`, gzipped, 30 days (no expiry for an all-time legend). Read one with
-  `/fame/replay` or the client's `--screen replay:<account>:<char>`.
+  `/fame/replay` or the client's `--screen replay:<account>:<char>`. A new kind of record goes
+  in as a new kind number (older clients pass unknown kinds over), not a new `Version`: the keys
+  held (`KindKeys`, from the client's `REPLAY_KEYS`) are kind 4.
 - **Gold store** (`Shared/database/GoldStore.cs`, `App/Controllers/GoldController.cs`):
   `gold.order.<id>` hashes (paid ones kept for good: they're the payment records),
   `gold.orders.<acc>`, `gold.capture.<id>`, `gold.sales`, `gold.log`, `gold.session.<token>`,

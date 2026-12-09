@@ -36,6 +36,13 @@ namespace WorldServer.core
 
         public static void Count(string stat, long n = 1) => Counts.AddOrUpdate(stat, n, (_, v) => v + n);
 
+        // A player's own doing: an admin's (commands, tests) would skew the week and the staff dashboard.
+        public static void Count(objects.Player player, string stat, long n = 1)
+        {
+            if (player?.IsAdmin != true)
+                Count(stat, n);
+        }
+
         public static void Killed(ushort type) => Kills.AddOrUpdate(type, 1, (_, v) => v + 1);
 
         public static void Active(int accountId)

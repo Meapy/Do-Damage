@@ -55,7 +55,7 @@ namespace WorldServer.logic.behaviors.doomed
             if (owner.HasConditionEffect(ConditionEffectIndex.Sick))
                 return;
 
-            var amount = PetLevels.Effective(raised?.Amount ?? Random.Next(_min, _max + 1));
+            var amount = Pet.Rated(host, PetLevels.Effective(raised?.Amount ?? Random.Next(_min, _max + 1)));
             int gained;
             if (_mana)
             {

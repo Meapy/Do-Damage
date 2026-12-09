@@ -168,14 +168,14 @@ namespace WorldServer.core.objects
                 RelicDamage(enemy, Math.Max(1, dmg * 15 / 100), ref time, true);
             switch (Power(0))
             {
-                // every sixth hit, a cannonball bursts on the target: three times the hit to all round it
+                // every sixth hit, a cannonball bursts on the target: one and a half times the hit to all round it
                 case "Broadside":
                     if (++_relicHits % 6 != 0)
                         break;
                     RelicEffect(enemy, EffectType.AreaBlast, 0xFFFFA040, new Position(2, 0));
                     RelicFx(Fx.Cannon, this, PosOf(enemy), 2, 0xFFFFA040);
                     foreach (var e in EnemiesNear(enemy.X, enemy.Y, 2))
-                        RelicDamage(e, dmg * 3, ref time, false);
+                        RelicDamage(e, Math.Max(1, dmg * 3 / 2), ref time, false);
                     break;
                 // venom builds on each enemy hit; at five it bursts, past its defense
                 case "Venom":

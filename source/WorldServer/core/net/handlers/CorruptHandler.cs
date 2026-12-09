@@ -13,8 +13,9 @@ namespace WorldServer.core.net.handlers
 {
     // The Cosmic Anvil (the Rust client's Divine Workbench, opened at the anvil the Mysterious One
     // leaves in the Black Between): an Unstable Essence from the inventory corrupts a piece of
-    // Enthroned gear in the inventory (ItemData.Corruption, Shared/resources/Corruption.cs). The
-    // answer carries how much each value moved and whether a staff's shots are reversed.
+    // Enthroned gear in the inventory (ItemData.Corruption, Shared/resources/Corruption.cs), and
+    // in December untiered gear too (Corruption.UntieredGear, UntieredSeason). The answer carries
+    // how much each value moved and whether a staff's shots are reversed.
     public class CorruptHandler : IMessageHandler
     {
         public const string AnvilClass = "CosmicAnvil";
@@ -34,6 +35,14 @@ namespace WorldServer.core.net.handlers
             client.SendPacket(result);
         }
 
+        private static bool Christmas(GameServer server, DateTime utcNow) =>
+            Corruption.UntieredSeason(server.Configuration.serverSettings.mapEvent, utcNow);
+
+        // Whether the anvil takes this item now: Enthroned gear always, untiered gear at Christmas.
+        public static bool Takes(GameServer server, Item item, DateTime utcNow) =>
+            ImprintHandler.Imprintable(server, item)
+            || Corruption.UntieredGear(item) && ImprintHandler.GearSlots(server).Contains(item.SlotType) && Christmas(server, utcNow);
+
         private static string Corrupt(Player player, int slot, CorruptResult result)
         {
             if (!DoomedEconomy.NearObject(player, AnvilClass))
@@ -43,15 +52,19 @@ namespace WorldServer.core.net.handlers
             if (slot < 0 || slot >= max)
                 return "That slot holds nothing.";
             var item = inv[slot];
-            if (!ImprintHandler.Imprintable(player.GameServer, item))
-                return "Only Enthroned gear can be corrupted.";
+            if (!Takes(player.GameServer, item, DateTime.UtcNow))
+                return Corruption.UntieredGear(item) && ImprintHandler.GearSlots(player.GameServer).Contains(item.SlotType)
+                    ? "Untiered gear can only be corrupted over Christmas, until the end of December."
+                    : Christmas(player.GameServer, DateTime.UtcNow)
+                        ? "Only Enthroned and untiered gear can be corrupted."
+                        : "Only Enthroned gear can be corrupted.";
             var essence = Enumerable.Range(4, max - 4).FirstOrDefault(i => inv[i]?.ObjectId == Essence, -1);
             if (essence < 0)
                 return "You need an Unstable Essence.";
 
             var data = inv.Data[slot] ?? new ItemData();
             var before = Corruption.Of(data.Corruption);
-            var after = Corruption.Roll(before, Random.Shared);
+            var after = Corruption.Roll(before, Random.Shared, player.Client.Account.AnvilStable);
             data.Corruption = after.Any(v => v != 0) ? after : null;
             // a staff's shots may turn round: a tenth of the time, each corruption
             if (item.SlotType == Imprint.StaffSlot)

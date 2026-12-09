@@ -103,7 +103,7 @@ jobs.
 | <kbd>R</kbd> | Back to the Nexus |
 | <kbd>J</kbd> | The quest log: quests, the daily reward and achievements |
 | <kbd>K</kbd> | In your vault: the vault window, every vault chest at once ([Items](items.html#your-vault)) |
-| <kbd>Enter</kbd> | Chat; <kbd>Tab</kbd> whispers, <kbd>G</kbd> guild chat, <kbd>P</kbd> party chat. The buttons above the chat box (All, Local, Guild, Party) pick where the lines you type go |
+| <kbd>Enter</kbd> | Chat; <kbd>Tab</kbd> whispers, <kbd>G</kbd> guild chat, <kbd>P</kbd> party chat. The buttons above the chat box (All, Local, Guild, Party) pick where the lines you type go; the menu button (three bars) at the box's right end opens **Show in chat**, a list of what the chat shows (All, Local, Guild, Party, Whispers and System, the game's own lines: notices, NPCs and bosses, the Support Bot, help): untick one to hide its lines, kept for next time. The answer to a command you've just typed shows anyway |
 | <kbd>L</kbd> | Show the frame rate and your ping |
 | <kbd>X</kbd> | Center the view on you |
 | <kbd>F11</kbd> or <kbd>Alt</kbd>+<kbd>Enter</kbd> | Borderless fullscreen, and back to a window |
@@ -127,8 +127,10 @@ Open **Options** with <kbd>O</kbd>, or from the <kbd>Esc</kbd> menu or the main 
   right mouse button.
 - **Gameplay:** "Drink stat potions from loot bags": while it's on, the stat potions in a bag you
   stand on are drunk by themselves, Potions of Oryx too (a maxed stat's go to your potion storage),
-  leaving Potions of Max for you to keep; only loot bags, never your vault's gift chest. It's off
-  unless you turn it on.
+  leaving Potions of Max for you to keep; only loot bags, never your vault's gift chest. "Use
+  Realmstone and cores from loot bags" does the same for the realm events' Realmstone and cores,
+  which go into your forge storage (one your storage has no room for stays in the bag). Both are
+  off unless you turn them on.
 - **Visuals**, in three parts:
   **World**: "Pets' shots" (every pet's, yours too: Normal, Subtle, the default, with smaller
   see-through shots, or Hidden), particles, shadows, health bars, damage numbers and the crosshair.
@@ -285,7 +287,7 @@ the stone water basins at its corners do. From there:
   when they're not among them), and **Ask to join** asks
   them to let you in where they are, as [`/visit`](commands.html) does, and into a realm too:
   if they say Yes you go straight there. Players in the Nexus, a vault or a guild hall
-  aren't shown, and `/glass off` keeps you out of it.
+  aren't shown, and with a Gilded [Realm Pass](realm-pass.html) `/glass off` keeps you out of it.
   The koi pond round the deck is shallow: wade across it, west, east or south, to the paths to
   the big bridges. Every ten minutes the Support Bot lets a flock of **XP ducks** onto the pond:
   shoot them for experience, and now and then a Health or Magic Potion. Frogs sit among the lily pads in the pond's north-east, and cherry
@@ -324,6 +326,8 @@ the stone water basins at its corners do. From there:
   [Hall of Champions](champions.html) stands round the cap room, with a telescope to look out
   over the sky, and on an overhang to the east the **Sky Bar**: every 20 seconds Barman Kenji
   throws a drink at his guests (15 seconds of Speedy, Hallucinating or Stasis, and a "PARTY!").
+
+**In December** the Nexus is snowed in for Christmas, until the end of the month: snow falls over islands frosted white under a winter night sky with northern lights, a full moon and now and then a sleigh crossing it, the koi pond is frozen, the cherry trees are firs hung with lights and baubles, presents, snowmen, candy canes and holly lie about, and in the forest's west the elder cherry is the **Great Christmas Tree**, ten tiles tall, its snowy boughs hung with baubles, tinsel and twinkling lights, a gold star on top and presents round its foot. Everything is where it always is; on 1 January the Nexus goes back to its sunset.
 
 Villagers walk between the islands and stop to chat, and bees drift over the flowers. On the
 islands you only talk to, and see the signs of, the people and things on your own floor, but the

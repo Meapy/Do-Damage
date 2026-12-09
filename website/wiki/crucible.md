@@ -307,7 +307,7 @@ Each item's page under [Gear](gear.html) has its numbers.
 
 ## The champions' pets
 
-Each champion also has a **1% chance** to drop a little copy of itself as a pet, in a white bag of
+Each champion also has a **0.5% chance** (1 in 200) to drop a little copy of itself as a pet, in a white bag of
 its own: Lil' Ferrogrim, Lil' Nerissa, Lil' Pyrrhax, Lil' Chronarch and Lil' Vaelith. Each fights
 as its champion does, with its shots in its patterns, and every 10 seconds it takes on its
 champion's last form (Iron Tempest, Maelstrom, Molten Core, Reversal, Unbound) and throws out its

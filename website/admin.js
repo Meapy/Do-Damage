@@ -362,9 +362,45 @@
       });
   });
 
+  el("player-dead-characters").addEventListener("click", function (event) {
+    var button = event.target.closest("button[data-revive-char]");
+    if (!button || button.disabled) return;
+    var accountId = button.dataset.accountId;
+    var charId = button.dataset.reviveChar;
+    if (!window.confirm(button.getAttribute("aria-label") + "? Its saved progress and equipment will be kept.")) return;
+
+    el("player-revive-error").hidden = true;
+    el("player-revive-success").hidden = true;
+    button.disabled = true;
+    var accountName = el("player-title").textContent;
+    var revived = false;
+    request("revive", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ accountId: accountId, charId: charId })
+    }).then(function () {
+      revived = true;
+      return request("player?name=" + encodeURIComponent(accountName));
+    }).then(function (data) {
+      renderPlayer(data);
+      el("player-revive-success").textContent = "Character revived.";
+      el("player-revive-success").hidden = false;
+    }).catch(function (error) {
+      if (/session ended|sign-in required/i.test(error.message)) return failSession(error.message);
+      el("player-revive-error").textContent = revived
+        ? "Character revived, but the player record could not be refreshed: " + error.message
+        : error.message;
+      el("player-revive-error").hidden = false;
+    }).then(function () {
+      button.disabled = false;
+    });
+  });
+
   function renderPlayer(data) {
     var account = data.account;
     el("player-result").hidden = false;
+    el("player-revive-error").hidden = true;
+    el("player-revive-success").hidden = true;
     setText("player-id", "#" + account.id);
     setText("player-title", account.name);
     setText("player-meta", (account.guest ? "Guest" : "Registered") + " · Rank " + account.rank + (account.guildId ? " · Guild " + account.guildId : "") + " · Joined " + date(account.created) + " · Last seen " + date(account.lastSeen));
@@ -396,6 +432,26 @@
       row(characters, [character.class, fmt(character.level), fmt(character.fame), date(character.created), date(character.lastSeen)]);
     });
     if (!characters.children.length) row(characters, ["No living characters", "—", "—", "—", "—"]);
+    var deadCharacters = el("player-dead-characters");
+    clear(deadCharacters);
+    (data.deadCharacters || []).forEach(function (character) {
+      var tr = document.createElement("tr");
+      [character.class, fmt(character.level), fmt(character.fame)].forEach(function (value) {
+        var td = document.createElement("td");
+        td.textContent = value == null || value === "" ? "—" : value;
+        tr.appendChild(td);
+      });
+      var action = document.createElement("td");
+      var revive = node("button", "btn btn-ghost admin-revive", "Revive");
+      revive.type = "button";
+      revive.dataset.accountId = String(account.id);
+      revive.dataset.reviveChar = String(character.charId);
+      revive.setAttribute("aria-label", "Revive " + character.class + " for " + account.name);
+      action.appendChild(revive);
+      tr.appendChild(action);
+      deadCharacters.appendChild(tr);
+    });
+    if (!deadCharacters.children.length) row(deadCharacters, ["No dead characters", "—", "—", "—"]);
     var purchases = el("player-purchases");
     clear(purchases);
     (data.goldPurchases || []).forEach(function (purchase) {

@@ -8107,7 +8107,6 @@
 		<Description>Blessed water that heals and purifies the user.</Description>
 		<Sound>use_potion</Sound>
 		<Activate amount="100">Heal</Activate>
-		<Activate effect="Speedy" checkExistingEffect="Hexed">ClearConditionEffectSelf</Activate>
 		<Activate>RemoveNegativeConditionsSelf</Activate>
 		<Consumable/>
 		<Potion/>
@@ -12275,7 +12274,6 @@
 		<Activate effect="Healing" duration="3" range="6.5" useWisMod="true">ConditionEffectAura</Activate>
 		<Activate effect="Speedy" duration="1.5" useWisMod="true">ConditionEffectSelf</Activate>
 		<Activate amount="90" range="6.5" useWisMod="true">HealNova</Activate>
-		<Activate range="7" effect="Speedy" checkExistingEffect="Hexed">ClearConditionEffectAura</Activate>
 		<Activate range="7">RemoveNegativeConditions</Activate>
 		<feedPower>800</feedPower>
 	</Object>
@@ -25639,7 +25637,6 @@
 		<FameBonus>7</FameBonus>
 		<MpCost>120</MpCost>
 		<Activate amount="200" range="6.5" useWisMod="true" color="0xf8a4d8">HealNova</Activate>
-		<Activate range="7" effect="Speedy" checkExistingEffect="Hexed">ClearConditionEffectAura</Activate>
 		<Activate range="7">RemoveNegativeConditions</Activate>
 		<feedPower>900</feedPower>
 		<Soulbound/>

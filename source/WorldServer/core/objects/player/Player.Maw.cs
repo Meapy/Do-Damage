@@ -167,7 +167,7 @@ namespace WorldServer.core.objects
                 _frenzyBloodHits = 0;
             }
             var radius = (eff.Radius > 0 ? eff.Radius : 3) * (megalodon ? MegalodonPercent / 100f : 1f);
-            var bite = eff.ImpactDamage * (megalodon ? MegalodonPercent : 100) / 100;
+            var bite = AbilityDamage(eff.ImpactDamage * (megalodon ? MegalodonPercent : 100) / 100);
             var (dx, dy) = (spot.X - from.X, spot.Y - from.Y);
             var len = MathF.Sqrt(dx * dx + dy * dy);
             var ms = FinMs(len);
@@ -191,7 +191,7 @@ namespace WorldServer.core.objects
                     if (!TidePearl.OnWay(from.X, from.Y, spot.X, spot.Y, e.X, e.Y, FinPathWidth, out var u))
                         continue;
                     var enemy = e;
-                    var damage = eff.TotalDamage;
+                    var damage = AbilityDamage(eff.TotalDamage);
                     After(Math.Max(1, (int)(u * ms)), (w, t) => RelicDamage(enemy, damage, ref t, false));
                 }
 

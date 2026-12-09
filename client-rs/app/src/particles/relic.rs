@@ -237,7 +237,29 @@ pub mod look {
     /// The Realmforge at work, and an event's materials flying to a player.
     pub const FORGE: u8 = 102;
     pub const LOOT: u8 = 103;
-    pub const LAST: u8 = 103;
+    /// The Black Between's gear (`between.rs`, the server's `Player.BetweenPowers.cs`): the Solar
+    /// Cyclone's burst, the Trinity Trap, the Planar Rift's step, the Dawn Blade's swords and a
+    /// Dusk Veil decoy's cast.
+    pub const SOLAR: u8 = 104;
+    pub const TRINITY: u8 = 105;
+    pub const RIFT_STEP: u8 = 106;
+    pub const DAWN_CREST: u8 = 107;
+    pub const VEIL_CAST: u8 = 108;
+    /// Kheperu's end in the Duat (`between.rs` too): his last form swelling, then popping.
+    pub const VOID_SWELL: u8 = 109;
+    pub const VOID_POP: u8 = 110;
+    /// The Duat's gear (`between.rs` too, the server's `Player.DuatPowers.cs`): the Cannon of the
+    /// Star-Forge's cone, the Seal of the Weighing's heart, a square of the Shield of the Broken
+    /// Wall's wall rising, struck and gone, one of the Scroll of the Ka's clones stepping out or
+    /// back, and the Essence Stabilizer used.
+    pub const FORGE_CONE: u8 = 111;
+    pub const WEIGHING_HEART: u8 = 112;
+    pub const WALL_RISE: u8 = 113;
+    pub const WALL_STRUCK: u8 = 114;
+    pub const WALL_GONE: u8 = 115;
+    pub const KA_STEP: u8 = 116;
+    pub const ANVIL_STABLE: u8 = 117;
+    pub const LAST: u8 = 117;
 }
 
 /// Falling, tiles a millisecond each millisecond (12 tiles a second each second).
@@ -904,6 +926,11 @@ impl Particles {
         // and the realm's signature items
         if (look::CUBES..=look::LOOT).contains(&look) {
             self.realm_look(e, look, world, now);
+            return;
+        }
+        // and the Black Between's gear, Kheperu's end and the Duat's gear
+        if (look::SOLAR..=look::ANVIL_STABLE).contains(&look) {
+            self.between_look(e, look, world, now);
             return;
         }
         // and the Crucible's caches
@@ -2300,6 +2327,10 @@ impl Particles {
                 self.test_realm(which, world, now);
                 return;
             }
+            look::SOLAR..=look::ANVIL_STABLE => {
+                self.test_between(which, world, now);
+                return;
+            }
             _ => return,
         };
         // (centred on us, where a shot can see it, but for what flies between us and somewhere else)
@@ -2955,6 +2986,17 @@ pub struct GroundWatch {
     at: (f64, f64),
 }
 
+/// The Duat's squares we've seen change (`World::floor_log`), for what's shown as its map is
+/// built round us (`duat_ground`).
+#[derive(Default)]
+pub struct FloorWatch {
+    world: u64,
+    seen: usize,
+    /// Since when changes are ours to see (arriving, a jump: not while the view settles).
+    settling: i32,
+    at: (f64, f64),
+}
+
 fn champion(id: &str) -> Option<Champion> {
     Some(match id {
         "Ferrogrim, the Iron Warden" => Champion::Ferrogrim,
@@ -3319,6 +3361,111 @@ impl Particles {
         }
     }
 
+    /// Every frame, in the Duat: its map built round us as the run gets there (`World::
+    /// patch_floors`). Ground that comes rises out of the dark on light streaming up into it, in
+    /// his two lights and the void's violet, now and then a ring of it; ground that goes falls
+    /// away in pieces; a slab turning to another (his show of force on the dais, an arena going
+    /// grey or red once its trial is over) gives off a wisp of its new colour now and then. Not
+    /// while the view settles after arriving or a jump.
+    pub fn duat_ground(&mut self, world: &World, data: &bsk_data::GameData) {
+        const NEAR: f64 = 16.0;
+        const MOST: usize = 40; // squares a frame given effects
+        if world.background != crate::voidsky::SKY_DUAT {
+            self.duat.world = 0;
+            return;
+        }
+        let Some(me) = world.player() else { return };
+        let (me_x, me_y) = (me.x, me.y);
+        let log = world.floor_log();
+        let now = self.now;
+        if self.duat.world != world.id() || self.duat.seen > log.len() {
+            self.duat = FloorWatch { world: world.id(), seen: log.len(), settling: now, at: (me_x, me_y) };
+            return;
+        }
+        if (me_x - self.duat.at.0).hypot(me_y - self.duat.at.1) > 4.0 {
+            self.duat.settling = now;
+        }
+        self.duat.at = (me_x, me_y);
+        let fresh = &log[self.duat.seen..];
+        self.duat.seen = log.len();
+        if now - self.duat.settling < 1200 || self.disabled {
+            return;
+        }
+        let w = world.width.max(1);
+        let near: Vec<_> = fresh
+            .iter()
+            .filter(|c| {
+                let (x, y) = ((c.index as i32 % w) as f64 + 0.5, (c.index as i32 / w) as f64 + 0.5);
+                (x - me_x).hypot(y - me_y) <= NEAR
+            })
+            .copied()
+            .collect();
+        let (floor, here) = (self.floor, self.here);
+        let height = world.levels.as_ref().map_or(0.0, |l| l.height);
+        let mut shown = 0;
+        for c in near {
+            if shown >= MOST {
+                break;
+            }
+            let (x, y) = ((c.index as i32 % w), (c.index as i32 / w));
+            let (cx, cy) = (x as f64 + 0.5, y as f64 + 0.5);
+            let z = world.surface(c.level, x, y, data).unwrap_or(c.level as f64 * height);
+            self.floor = z;
+            self.here = (z, c.level);
+            let color = |t: u16| data.grounds.get(&t).and_then(|g| g.color).unwrap_or(0x3A4658);
+            match (c.was == bsk_world::NO_TILE, c.now == bsk_world::NO_TILE) {
+                // built: light streaming up into it out of the dark below, a breath of its stone
+                (true, false) => {
+                    shown += 1;
+                    for _ in 0..2 {
+                        let col = self.pick(&[0x27C6E4, 0x97DE26, 0x9A6AE0, 0xA6F6FF]);
+                        let mut p = Particle::new(cx + self.pm(0.4), cy + self.pm(0.4), -1.8 - self.random(), col, 80.0 + 40.0 * self.random(), 700, Motion::Plain)
+                            .moving(0.0, 0.0, 0.0034 + 0.0015 * self.random());
+                        p.fade = true;
+                        self.add(p);
+                    }
+                    if self.random() < 0.25 {
+                        let c = color(c.now);
+                        self.puffs(cx, cy, 1, &[c, 0x27C6E4], 140.0, 0.5, 0.35, 700, 0);
+                    }
+                    if self.random() < 0.06 {
+                        let ring = self.pick(&[0x27C6E4, 0x97DE26]);
+                        self.decal(DecalKind::Ring, cx, cy, 1.1, ring, now, 520, None);
+                    }
+                }
+                // gone: pieces of it falling away into the dark
+                (false, true) => {
+                    shown += 1;
+                    let c = color(c.was);
+                    for k in 0..3 {
+                        let col = if k == 2 { self.pick(&[0x27C6E4, 0x97DE26]) } else { c };
+                        let size = if k == 2 { 60.0 } else { 110.0 + 80.0 * self.random() };
+                        let mut p = Particle::new(cx + self.pm(0.4), cy + self.pm(0.4), 0.0, col, size, 900 + (self.random() * 400.0) as i32, Motion::Rising { acc: -9.0 - 6.0 * self.random() })
+                            .moving(self.pm(0.0008), self.pm(0.0008), 0.0012 * self.random());
+                        p.fade = true;
+                        self.add(p);
+                    }
+                }
+                // turned to another: now and then a wisp of its new colour
+                (false, false) if self.random() < 0.08 => {
+                    shown += 1;
+                    let c = color(c.now);
+                    let bright = |c: u32| {
+                        let ch = |s: u32| ((((c >> s) & 255) as f64 * 2.4 + 30.0).min(255.0) as u32) << s;
+                        ch(16) | ch(8) | ch(0)
+                    };
+                    let mut p = Particle::new(cx + self.pm(0.4), cy + self.pm(0.4), 0.1, bright(c), 70.0 + 40.0 * self.random(), 650, Motion::Plain)
+                        .moving(0.0, 0.0, 0.0022 + 0.001 * self.random());
+                    p.fade = true;
+                    self.add(p);
+                }
+                _ => {}
+            }
+        }
+        self.floor = floor;
+        self.here = here;
+    }
+
     pub fn champion_cue(&mut self, cue: u8, champion: u16, world: &World, now: i32) {
         if self.disabled {
             return;
@@ -3383,6 +3530,30 @@ impl Particles {
                 self.decal(DecalKind::Cracks, x, y, 4.0, 0xDCF6FF, now, 2000, None);
                 self.debris(x, y, 36, &[0xDCF6FF, 0x8CC8EA, c, 0xFFFFFF], 120.0, 6.0, 6.0, 900, 0);
                 self.puffs(x, y, 12, &[0xE8F4FF, 0xBCD2EA], 240.0, 1.4, 1.0, 1300, 60);
+            }
+            // the Duat: Kheperu's phases and the keepers' trials: rings of his two lights (lime
+            // and cyan) and the gold of the hall, gold sand thrown up; his veil falling, a white
+            // flash; the Unbound, the dark opening; the Narrow Way's lapis; his Rebirth and its
+            // Dawn, a flash of the sun (no star on the floor: that's Vaelith's, below)
+            47..=63 => {
+                let c = match cue {
+                    48 | 50 => 0x97DE26,
+                    49 | 51 | 52 => 0x27C6E4,
+                    54 => 0xA828D8,
+                    55 => 0xFFFFFF,
+                    61 => 0x4A7CE0,
+                    63 => 0xFFF0C0,
+                    _ => 0xF2C14E,
+                };
+                self.decal(DecalKind::Ring, x, y, 6.5, c, now, 620, None);
+                self.decal(DecalKind::Ring, x, y, 3.5, if c == 0xF2C14E { 0x27C6E4 } else { 0xF2C14E }, now + 120, 460, None);
+                self.debris(x, y, 32, &[0xF2C14E, 0xC89A3A, c, 0xFFF0C0], 120.0, 6.0, 6.0, 900, 0);
+                if cue == 54 {
+                    self.decal(DecalKind::BlackHole, x, y, 2.5, c, now, 2000, Some(id));
+                }
+                if matches!(cue, 55 | 62 | 63) {
+                    self.add(Particle::new(x, y, 0.6, 0xFFFFFF, 1200.0, 200, Motion::Spark));
+                }
             }
             // Vaelith: the Sovereign's decree: his star drawn on the floor, a column of light; the
             // echoes each in their floor's colour; the Crucible breaking; the void unbound

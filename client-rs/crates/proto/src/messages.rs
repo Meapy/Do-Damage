@@ -266,6 +266,9 @@ messages! {
         179 => MarketPrices { item_type: u16, sales: List16<MarketSale> },
         // An auction's bids, newest first (after MarketDeal 9; 2.7.1 servers).
         180 => MarketBids { listing: i32, bids: List16<MarketBid> },
+        // Squares of the floors changed while we're here (the Duat's map built as the run gets
+        // there): each floor's square and its new ground (`NO_TILE`: none now), as `Layers`.
+        183 => FloorTiles { tiles: List16<LayerTile> },
         // How a Marketplace action went: what to tell the player, our fame now and (a newer
         // server) our gold.
         125 => MarketResult { ok: bool, message: String, fame: i32, gold: Option<i32> },
@@ -368,6 +371,11 @@ messages! {
         // boss, as the tiles along it (every second one) with the boss's type and place and how
         // many tiles the walk is. No points: the guide goes away.
         177 => DungeonGuide { object_type: u16, x: f32, y: f32, length: i32, points: List16<GuidePoint> },
+        // The answer to ReplayKeys 255: this world keeps death replays, so say which keys we hold.
+        184 => ReplayKeysWanted {},
+        // The answer to DeathFameAsk: what our death would pay now (the fame, the total, and every
+        // bonus with what it would add, met or not).
+        185 => DeathFame { base_fame: i32, total: i32, lines: List8<FameBonusLine> },
     }
 }
 
@@ -548,5 +556,12 @@ messages! {
         // 5 open the Wayfarer's Caches, 6 show (1) or hide (0) the Gilded chat title (from 2.6.3).
         // An older server doesn't know it.
         171 => PassAct { kind: u8, value: i32 },
+        // The keys we hold, for our death replay (`bsk_net::replay::keys` bits): 255, once in each
+        // world, offers them; only once the server answers (ReplayKeysWanted) is each change sent.
+        // An older server doesn't know it (one unknown message per world, and no answer).
+        184 => ReplayKeys { keys: u8 },
+        // Ask what our death would pay now (the Records' Death fame), answered by DeathFame. An
+        // older server ignores it.
+        185 => DeathFameAsk {},
     }
 }

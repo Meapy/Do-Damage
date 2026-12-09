@@ -20,8 +20,9 @@ namespace WorldServer.logic
             MobDrops ElderLoot(double threshold, params MobDrops[] drops) => new Threshold(threshold, elder ? drops : new MobDrops[0]);
 
             return db
+                // the Elder one fights as the heroic lair's (BehaviorDb.ElderHeroic.cs)
                 .Init(E("Septavius the Ghost God"),
-                    new State(
+                    elder ? HeroicSeptavius() : new State(
                         // the regular dungeon leads to its Elder version half the time
                         new DropPortalOnDeath("Elder Undead Lair Portal", elder ? 0 : 0.5, xAdjustment: 3),
                         new DropPortalOnDeath("Realm Portal", probability: 1.0, timeout: null),
@@ -100,6 +101,7 @@ namespace WorldServer.logic
                     new ItemLoot("Undead Lair Key", 0.009, 0, 0.03)
                     ), Elder("Septavius the Ghost God"),
                 ElderLoot(0.01, new ItemLoot("Elder Undead Lair Key", 0.009)))
+            .Init(elder ? SeptaviusOrb : null, SpiritOrb())
             // the map's Doomed Realms helper would drop a second portal when Septavius dies
             .Init(E("Septavius Summoner"), new State(new Decay(0)))
             .Init(E("Ghost Mage of Septavius"),
@@ -181,6 +183,11 @@ namespace WorldServer.logic
                     ),
                 new ItemLoot("Magic Potion", 0.05),
                 new ItemLoot("Health Potion", 0.05), Elder("Lair Skeleton"))
+            // the heroic lair's monsters in the Elder one (BehaviorDb.ElderHeroic.cs): some
+            // skeletons lie as bones that rise, some giants stand as armour that wakes, and one
+            // skeleton king may be the Spectral Skeleton
+            .Becomes(elder ? "Elder Lair Skeleton" : null, (LivingSkeleton, 0.35, 0))
+            .Init(elder ? LivingSkeleton : null, ElderLivingSkeleton(), Elder("Lair Skeleton"))
             .Init(E("Lair Skeleton King"),
                 new State(
                     new Shoot(10, 3, shootAngle: 10),
@@ -199,6 +206,13 @@ namespace WorldServer.logic
                     new TierLoot(3, ItemType.Ring, 0.1),
                     new TierLoot(3, ItemType.Ability, 0.1)
                     ), Elder("Lair Skeleton King"))
+            .Becomes(elder ? "Elder Lair Skeleton King" : null, (SpectralSkeleton, 0.35, 1))
+            .Init(elder ? SpectralSkeleton : null, ElderSpectralSkeleton(),
+                new ItemLoot("Potion of Wisdom", 0.5),
+                new ItemLoot("Doom Bow", 0.01),
+                new TierLoot(10, ItemType.Weapon, 0.1),
+                new TierLoot(10, ItemType.Armor, 0.1),
+                Elder("Lair Skeleton King"))
             .Init(E("Lair Skeleton Mage"),
                 new State(
                     new Shoot(10),
@@ -322,6 +336,8 @@ namespace WorldServer.logic
                     new TierLoot(3, ItemType.Ring, 0.1),
                     new TierLoot(3, ItemType.Ability, 0.1)
                     ), Elder("Lair Construct Giant"))
+            .Becomes(elder ? "Elder Lair Construct Giant" : null, (LivingArmor, 0.4, 0))
+            .Init(elder ? LivingArmor : null, ElderLivingArmor(), Elder("Lair Construct Giant"))
             .Init(E("Lair Construct Titan"),
                 new State(
                     new Prioritize(
@@ -426,7 +442,7 @@ namespace WorldServer.logic
                     new TierLoot(4, ItemType.Ability, 0.15)
                     ), Elder("Lair White Spectre"))
             .Init(E("Lair Burst Trap"),
-                new State(
+                elder ? HeroicTrap(false) : new State(
                     new State("FinnaBustANut",
                         new PlayerWithinTransition(3, "Aaa")
                         ),
@@ -434,15 +450,22 @@ namespace WorldServer.logic
                         new Shoot(8.4, count: 12, projectileIndex: 0),
                         new Suicide()
                         )), Elder("Lair Burst Trap"))
+            // the heroic lair's other traps, in the burst traps' places
+            .Becomes(elder ? "Elder Lair Burst Trap" : null, (BoomerangTrap, 0.25, 0), (SilenceTrap, 0.25, 0), (SplitTrap, 0.25, 0))
+            .Init(elder ? BoomerangTrap : null, BoomerangTrapFight())
+            .Init(elder ? SilenceTrap : null, SilenceTrapFight())
+            .Init(elder ? SplitTrap : null, SplitTrapFight())
+            .Init(elder ? SpiralTrap : null, SpiralTrapFight())
             .Init(E("Lair Blast Trap"),
-                new State(
+                elder ? HeroicTrap(true) : new State(
                     new State("FinnaBustANut",
                         new PlayerWithinTransition(3, "Aaa")
                         ),
                     new State("Aaa",
                         new Shoot(25, projectileIndex: 0, count: 12, coolDown: Cd(3000)),
                         new Suicide()
-                        )), Elder("Lair Blast Trap"));
+                        )), Elder("Lair Blast Trap"))
+            .Becomes(elder ? "Elder Lair Blast Trap" : null, (SpiralTrap, 0.4, 0));
         }
     }
 }

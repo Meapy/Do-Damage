@@ -80,7 +80,7 @@ namespace WorldServer.core.pass
         {
             _player = player;
             _account = player.Client.Account;
-            Book = new PassBook(Data(player.GameServer), PassState.FromJson(_account.Pass));
+            Book = new PassBook(Data(player.GameServer), PassState.FromJson(_account.Pass)) { OwnsAll = _account.IsAdmin };
             Refresh();
             _player.Aura = Book.WornAura;
             _player.PetEffect = Book.WornPetEffect;
@@ -247,7 +247,7 @@ namespace WorldServer.core.pass
                 state.PetEffects = old.PetEffects;
                 state.PetEffect = old.PetEffect;
             }
-            Book = new PassBook(Book.Data, state);
+            Book = new PassBook(Book.Data, state) { OwnsAll = _account.IsAdmin };
             Book.Refresh(QuestTracker.Now, _rng);
             _player.Aura = Book.WornAura;
             _player.PetEffect = Book.WornPetEffect;
@@ -603,13 +603,13 @@ namespace WorldServer.core.pass
             };
             msg.DungeonStep = xp.DungeonStep;
             foreach (var a in data.Auras)
-                msg.Auras.Add(new PassCosmeticInfo { Id = (byte)a.Id, Name = a.Name ?? "", Color = a.ColorValue, Owned = book.State.Auras.Contains(a.Id) });
+                msg.Auras.Add(new PassCosmeticInfo { Id = (byte)a.Id, Name = a.Name ?? "", Color = a.ColorValue, Owned = book.OwnsAura(a.Id) });
             msg.Aura = (byte)book.WornAura;
             foreach (var c in data.Colors)
-                msg.Colors.Add(new PassCosmeticInfo { Id = (byte)c.Id, Name = c.Name ?? "", Color = c.ColorValue, Owned = book.State.Colors.Contains(c.Id) });
+                msg.Colors.Add(new PassCosmeticInfo { Id = (byte)c.Id, Name = c.Name ?? "", Color = c.ColorValue, Owned = book.OwnsColor(c.Id) });
             msg.Color = (byte)(data.Color(book.State.Color) != null ? book.State.Color : 0);
             foreach (var c in data.PetEffects)
-                msg.PetEffects.Add(new PassCosmeticInfo { Id = (byte)c.Id, Name = c.Name ?? "", Color = c.ColorValue, Owned = book.State.PetEffects.Contains(c.Id) });
+                msg.PetEffects.Add(new PassCosmeticInfo { Id = (byte)c.Id, Name = c.Name ?? "", Color = c.ColorValue, Owned = book.OwnsPetEffect(c.Id) });
             msg.PetEffect = (byte)book.WornPetEffect;
             msg.CommunityLuck = (byte)Math.Max(0, data.Community.Luck);
             msg.CommunityRolls = (byte)Math.Max(0, data.Community.Rolls);

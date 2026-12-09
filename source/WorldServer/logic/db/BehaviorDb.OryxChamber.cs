@@ -211,13 +211,13 @@ namespace WorldServer.logic
 
         // Oryx's minions: circle and shoot; with Oryx gone they fall apart. They live 15 seconds.
         // Oryx 4's Infernal ones fire a quarter faster (`fire` scales their cooldowns).
-        private static State OryxMinion(double fire)
+        private static State OryxMinion(double fire, params string[] bosses)
         {
             int f(int ms) => (int)(ms * fire);
             return new State(
                 new Decay(15000),
                 new State("With Oryx",
-                    new EntitiesNotExistsTransition(40, "No Oryx", O1, O4),
+                    new EntitiesNotExistsTransition(40, "No Oryx", bosses),
                     new Shoot(8, 3, 12, 0, coolDown: f(800)),
                     new Shoot(8, 2, 180, 1, predictive: 0.35, coolDownOffset: f(400), coolDown: f(1000)),
                     new State("Roam", new Wander(0.6), new TimedTransition(3000, "Circle")),
@@ -339,6 +339,60 @@ namespace WorldServer.logic
                     new TierLoot(6, ItemType.Ring, 0.03)
                 )
             )
+            .Init("Christmas Oryx",
+                new State(new IStateChildren[]
+                {
+                    new BossStats(200000, 35, 1.0, 0.3),
+                    new DropPortalOnDeath("Wine Cellar Portal", 1.0, timeout: 600, xAdjustment: 2),
+                    new AnnounceOnDeath("{PL_LIST} defeated Oryx the Christmas God in his Chamber! The Wine Cellar lies open..."),
+                    new State("Wait",
+                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                        new PlayerWithinTransition(12, "Intro")
+                    ),
+                    new State("Intro",
+                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                        new Flash(0xFF389E13, 0.5, 5),
+                        new Taunt("Merry Christmas, mortals! Now face the full power of Oryx!"),
+                        new TimedTransition(3000, "Old Times")
+                    )
+                }.Concat(OryxFight(new OryxSpec())).ToArray()),
+                new Threshold(0.01,
+                    new ItemLoot("Potion of Attack", 1),
+                    new ItemLoot("Potion of Defense", 1),
+                    new ItemLoot("Potion of Life", 0.15)
+                ),
+                new Threshold(0.03,
+                    new ItemLoot("Potion of Dexterity", 0.45),
+                    new ItemLoot("Potion of Speed", 0.45),
+                    new ItemLoot("Potion of Vitality", 0.25),
+                    new ItemLoot("Potion of Wisdom", 0.25),
+                    new ItemLoot("Potion of Oryx", 0.5)
+                ),
+                new Threshold(0.05,
+                    new TierLoot(11, ItemType.Weapon, 0.12),
+                    new TierLoot(12, ItemType.Weapon, 0.06),
+                    new TierLoot(5, ItemType.Ability, 0.1),
+                    new TierLoot(6, ItemType.Ability, 0.03),
+                    new TierLoot(12, ItemType.Armor, 0.1),
+                    new TierLoot(13, ItemType.Armor, 0.04),
+                    new TierLoot(5, ItemType.Ring, 0.08),
+                    new TierLoot(6, ItemType.Ring, 0.03),
+                    new ItemLoot("Doom Bow", 0.008),
+                    new ItemLoot("Doom Dirk", 0.015),
+                    new ItemLoot("Oceanic Nova", 0.01),
+                    new ItemLoot("Flying Doom Daggers", 0.015),
+                    new ItemLoot("Candy Cane Sword", 0.02),
+                    new ItemLoot("The Snowball", 0.025),
+                    new ItemLoot("The Agressive Caroller", 0.02),
+                    new ItemLoot("Santa's Hat", 0.025),
+                    new ItemLoot("Oryxmas Ornament: Energized", 0.01),
+                    new ItemLoot("Oryxmas Ornament: Exposed", 0.01),
+                    new ItemLoot("Oryxmas Ornament: Weak", 0.01),
+                    new SeasonalRepeatItemLoot("Lil' Christmas Oryx Generator",
+                        "christmas-oryx-pet", 0.06, 0.01),
+                    new UntieredItemPoolLoot(0.01)
+                )
+            )
 
             // ---- his helpers ----
 
@@ -361,11 +415,11 @@ namespace WorldServer.logic
                     new State("Final", new State("Final Gone", new Suicide()))
                 )
             )
-            .Init("Minion of Oryx", OryxMinion(1.0),
+            .Init("Minion of Oryx", OryxMinion(1.0, O1, "Christmas Oryx"),
                 new TierLoot(7, ItemType.Weapon, 0.2),
                 new ItemLoot("Magic Potion", 0.03)
             )
-            .Init("Infernal Minion of Oryx", OryxMinion(0.75),
+            .Init("Infernal Minion of Oryx", OryxMinion(0.75, O1, O4),
                 new TierLoot(7, ItemType.Weapon, 0.2),
                 new ItemLoot("Magic Potion", 0.03)
             )
@@ -381,10 +435,10 @@ namespace WorldServer.logic
                     new Shoot(0, 10, 36, 0, fixedAngle: Auto(10, 36, 18), coolDownOffset: 1850, coolDown: 700)
                 )
             )
-            .Init("Guardian Element 1", new State(O1Guardian(0, O1)))
-            .Init("Guardian Element 2", new State(O1Guardian(90, O1)))
-            .Init("Guardian Element 3", new State(O1Guardian(180, O1)))
-            .Init("Guardian Element 4", new State(O1Guardian(270, O1)))
+            .Init("Guardian Element 1", new State(O1Guardian(0)))
+            .Init("Guardian Element 2", new State(O1Guardian(90)))
+            .Init("Guardian Element 3", new State(O1Guardian(180)))
+            .Init("Guardian Element 4", new State(O1Guardian(270)))
             .Init("Outer Guardian Element",
                 new State(
                     new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
@@ -762,7 +816,7 @@ namespace WorldServer.logic
         // Guardian Elements 1-4: circle Oryx 2 tiles out, shooting one way, then grow and spin fast
         // with rings, twice, and burst after about 32 seconds. Oryx 4's Infernal Elements do the same
         // round him, aiming their shots (angle null).
-        private static IStateChildren[] O1Guardian(double? angle, string oryx)
+        private static IStateChildren[] O1Guardian(double? angle, params string[] bosses)
         {
             Shoot Single(double turn) => angle == null
                 ? new Shoot(10, 1, projectileIndex: 0, predictive: 0.3, coolDown: 600)
@@ -770,39 +824,39 @@ namespace WorldServer.logic
             return new IStateChildren[]
             {
                 new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                new State("Setup", new Orbit(1, 2, 10, oryx, 0, 0), new TimedTransition(2000, "Attacking 1")),
+                new State("Setup", OryxOrbit(1, 2, 10, 0, 0, bosses), new TimedTransition(2000, "Attacking 1")),
                 new State("Attacking 1",
-                    new Orbit(1.5, 2, 10, oryx, 0, 0),
+                    OryxOrbit(1.5, 2, 10, 0, 0, bosses),
                     Single(0),
                     new TimedTransition(6000, "Shielding 1")
                 ),
                 new State("Shielding 1",
                     new ChangeSize(11, 230),
-                    new Orbit(5, 2, 10, oryx, 0, 0),
+                    OryxOrbit(5, 2, 10, 0, 0, bosses),
                     new Shoot(0, 5, 72, 0, fixedAngle: Auto(5, 72), coolDown: 1200),
                     new TimedTransition(5000, "Attacking 2")
                 ),
                 new State("Attacking 2",
                     new ChangeSize(-11, 130),
-                    new Orbit(1.5, 2, 10, oryx, 0, 0),
+                    OryxOrbit(1.5, 2, 10, 0, 0, bosses),
                     Single(45),
                     new TimedTransition(6000, "Shielding 2")
                 ),
                 new State("Shielding 2",
                     new ChangeSize(11, 230),
-                    new Orbit(5, 2, 10, oryx, 0, 0),
+                    OryxOrbit(5, 2, 10, 0, 0, bosses),
                     new Shoot(0, 5, 72, 0, fixedAngle: Auto(5, 72), coolDown: 1200),
                     new TimedTransition(5000, "Attacking 3")
                 ),
                 new State("Attacking 3",
                     new ChangeSize(-11, 130),
-                    new Orbit(1.5, 2, 10, oryx, 0, 0),
+                    OryxOrbit(1.5, 2, 10, 0, 0, bosses),
                     Single(0),
                     new TimedTransition(6000, "Kamikaze")
                 ),
                 new State("Kamikaze",
                     new Flash(0xFF00FF00, 0.2, 12),
-                    new Orbit(0.8, 4, 10, oryx, 0, 0),
+                    OryxOrbit(0.8, 4, 10, 0, 0, bosses),
                     new Shoot(0, 8, projectileIndex: 1, fixedAngle: 0, coolDownOffset: 2300, coolDown: 90000),
                     new TimedTransition(2500, "Gone")
                 ),
@@ -811,10 +865,14 @@ namespace WorldServer.logic
         }
 
         // circling whichever Oryx fights Oryx 1's fight nearby: Oryx 1, or Oryx 4 in his Inferno
-        private static IStateChildren OryxOrbit(double speed, double radius, double acquire, double speedVariance = 0, double radiusVariance = 0) =>
-            new Prioritize(
-                new Orbit(speed, radius, acquire, O1, speedVariance, radiusVariance),
-                new Orbit(speed, radius, acquire, O4, speedVariance, radiusVariance)
-            );
+        private static IStateChildren OryxOrbit(double speed, double radius, double acquire,
+            double speedVariance = 0, double radiusVariance = 0, params string[] bosses)
+        {
+            if (bosses.Length == 0)
+                bosses = new[] { O1, O4, "Christmas Oryx" };
+            return new Prioritize(bosses
+                .Select(boss => new Orbit(speed, radius, acquire, boss, speedVariance, radiusVariance))
+                .ToArray());
+        }
     }
 }

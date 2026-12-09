@@ -110,7 +110,7 @@ by name, each item marked with its chest's number (G for a gift chest). Type to 
 the window shows only what matches and says which chests hold it. A right-click marks an item's
 chest with a gold ring and its number.
 
-A **Backpack** (Nexus Bazaar, 500 fame) gives a character eight more inventory slots; <kbd>B</kbd>
+A **Backpack** (Nexus Bazaar, 1,000 fame) gives a character eight more inventory slots; <kbd>B</kbd>
 switches between them (and the side bar's Inventory and Backpack tabs, which work with the vault
 window open too; there <kbd>Ctrl</kbd>+<kbd>B</kbd>, as <kbd>B</kbd> types into its search). Like everything a character carries, it's lost when the character dies.
 
@@ -172,6 +172,10 @@ Using a **Mystery ST Crate** gives one of these, with these chances:
 {{gen:crate}}
 
 - The **Mystery ST Chest** gives any set (ST) piece.
+- **Mystery ST Shards** join: drop one onto another and they become one of their sum (a x3 onto a
+  x3 makes a x6), up to x15; what's past 15 stays where the dropped one was. Double-click a x15
+  to turn it into a Mystery ST Chest. Other tokens that show a count in their name (Hearts, the
+  fragments, the coupons) join the same way.
 - A **Mystery Key** opens a random dungeon's portal where you use it, as that dungeon's key would.
   Bronze opens the easy ones, Silver the middling ones, Gold the hardest, and now and then (10%)
   Oryx's Castle instead:

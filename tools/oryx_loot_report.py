@@ -1,6 +1,6 @@
 """What each stage of the Oryx chain drops, per player and kill, as the loot code rolls it.
 
-    python tools/oryx_loot_report.py [--event 0.25] [--weekend 0.3] [--ref main] [--compare] [--items]
+    python tools/oryx_loot_report.py [--event 0] [--weekend 0.3] [--ref main] [--compare] [--items]
 
 Reads the loot tables of the chain's bosses from the behaviour files and works out the expected
 drops of one player in a group of 1, 3 and 5 players who share the damage evenly. It follows
@@ -214,7 +214,7 @@ def items(boost, stages):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--event", type=float, default=0.25, help="serverSettings.lootEvent (live: 0.25)")
+    ap.add_argument("--event", type=float, default=0.0, help="serverSettings.lootEvent (live: 0 since 2026-12-09; was 0.25)")
     ap.add_argument("--weekend", type=float, default=0.0, help="serverSettings.wkndBoost on a weekend (live: 0.3)")
     ap.add_argument("--ref", help="read the behaviour files from this git commit instead of the working tree")
     ap.add_argument("--compare", action="store_true", help="add the bosses of other late dungeons")

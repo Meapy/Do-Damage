@@ -6,6 +6,7 @@ using System.Linq;
 using System.Numerics;
 using System.Text;
 using Pipelines.Sockets.Unofficial.Buffers;
+using StackExchange.Redis;
 using Shared;
 using Shared.database.character.inventory;
 using Shared.logger;
@@ -15,6 +16,7 @@ using WorldServer.core.objects;
 using WorldServer.core.objects.containers;
 using WorldServer.core.worlds;
 using WorldServer.core.worlds.impl;
+using WorldServer.logic.doomed;
 using WorldServer.networking.packets.outgoing;
 
 namespace WorldServer.logic.loot
@@ -66,6 +68,8 @@ namespace WorldServer.logic.loot
         // tier
         // item
         private static Dictionary<ItemType, Dictionary<int, List<Item>>> Items = new Dictionary<ItemType, Dictionary<int, List<Item>>>();
+        private static List<(Item Item, double Weight)> ChristmasUntieredItems;
+        private static readonly object ChristmasUntieredItemsLock = new object();
 
         // a pool's item, each as likely as the others but TierLoot.ExtraPoolItems at their weight
         private static Item Pick(List<Item> items)
@@ -139,6 +143,54 @@ namespace WorldServer.logic.loot
             //GetSlotTypes
 
             Items = Items.OrderBy(_ => _.Key).ToDictionary(_ => _.Key, _ => _.Value);
+        }
+
+        public static void InitializeUntieredPool(GameServer gameServer)
+        {
+            lock (ChristmasUntieredItemsLock)
+            {
+                var rareItems = new HashSet<string>();
+                foreach (var behavior in gameServer.BehaviorDb.Definitions.Values)
+                    if (behavior.Item2 != null)
+                        AddRareItems(behavior.Item2, rareItems);
+                foreach (var makeDrops in DoomedExtraLoot.Extra.Values)
+                    AddRareItems(makeDrops(), rareItems);
+                foreach (var (item, chance) in WinterBossDrops)
+                    if (chance > 0 && chance <= 0.005)
+                        rareItems.Add(item);
+
+                ChristmasUntieredItems = gameServer.Resources.GameData.Items.Values
+                    .Where(item => item.Tier < 0 && !item.TypeOfConsumable && !item.Untradeable
+                        && TierLoot.TryGetItemType(item.SlotType, out var itemType)
+                        && itemType != ItemType.Potion)
+                    .Select(item => (Item: item, Weight: rareItems.Contains(item.ObjectId) ? 0.5 : 1))
+                    .ToList();
+                if (ChristmasUntieredItems.Count == 0)
+                    throw new InvalidOperationException("Christmas Oryx's untiered loot pool is empty.");
+                Log.Info($"Christmas Oryx's UT pool: {ChristmasUntieredItems.Count} equippable untiered items.");
+            }
+        }
+
+        private static void AddRareItems(IEnumerable<MobDrops> drops, ISet<string> rareItems)
+        {
+            foreach (var drop in drops)
+            {
+                var definitions = new List<LootDef>();
+                drop.Populate(definitions);
+                foreach (var definition in definitions)
+                    if (definition.Item != null && definition.Probabilty > 0 && definition.Probabilty <= 0.005)
+                        rareItems.Add(definition.Item);
+            }
+        }
+
+        private static Item PickUntieredItem()
+        {
+            var totalWeight = ChristmasUntieredItems.Sum(entry => entry.Weight);
+            var selection = Random.Shared.NextDouble() * totalWeight;
+            foreach (var entry in ChristmasUntieredItems)
+                if ((selection -= entry.Weight) < 0)
+                    return entry.Item;
+            return ChristmasUntieredItems[^1].Item;
         }
         // What bosses drop in January and May besides their own loot (ExtraLootTables); seasonal, so
         // the forge never makes them (ForgeRecipes)
@@ -327,6 +379,10 @@ namespace WorldServer.logic.loot
                             if (items != null)
                                 item = Pick(items);
                         }
+                        else if (i.UntieredPool)
+                        {
+                            item = PickUntieredItem();
+                        }
                         else
                         {
                             if (!gameData.IdToObjectType.TryGetValue(i.Item, out var type))
@@ -344,15 +400,24 @@ namespace WorldServer.logic.loot
                         // a stat potion during an event (ServerEvents): its own chance and its amount
                         // multiplied, the boosts on top as for any drop; a Crucible white bag's chance too
                         var potion = ServerEvents.IsStatPotion(item.ObjectId);
-                        var own = potion ? i.Probabilty * potionChance
-                            : Shared.crucible.CrucibleRules.IsWhiteBag(item.ObjectId) ? i.Probabilty * crucibleWhite
-                            : i.Probabilty;
+                        var seasonalDropKey = i.SeasonalKey == null ? null : SeasonalDropKey(enemy, player, i);
+                        var itemChance = seasonalDropKey != null
+                            && player.Client.GameServer.Database.Conn.KeyExists(seasonalDropKey)
+                                ? i.RepeatProbability
+                                : i.Probabilty;
+                        var own = potion ? itemChance * potionChance
+                            : Shared.crucible.CrucibleRules.IsWhiteBag(item.ObjectId) ? itemChance * crucibleWhite
+                            : itemChance;
                         var forged = empoweredKill && item.Realmforged;
                         var probability = Chance(forged ? own * Shared.resources.RealmLines.EmpoweredForged : own,
                             forged ? totalBoost - enemy.LootBoost : totalBoost, rate * PetRate(enemy, i, worldRate));
 
                         if (c >= probability && !(lucky.TryGetValue(i, out var luckyOne) && luckyOne == player))
                             continue;
+
+                        if (seasonalDropKey != null)
+                            player.Client.GameServer.Database.Conn.StringSet(
+                                seasonalDropKey, 1, TimeSpan.FromDays(400), When.NotExists);
 
                         for (var n = potion ? potionAmount : 1; n > 0; n--)
                             drops.Add(item);
@@ -370,6 +435,12 @@ namespace WorldServer.logic.loot
                     ProcessSoulbound(enemy, priv.Value, enemy.GameServer, shares[priv.Key], priv.Key);
                 }
             }
+        }
+
+        private static string SeasonalDropKey(Enemy enemy, Player player, LootDef loot)
+        {
+            var seasonYear = enemy.World?.StageBossSeasonYear ?? DateTime.UtcNow.Year;
+            return $"seasonal-drop:{loot.SeasonalKey}:{seasonYear}:{player.AccountId}";
         }
 
         // every pet (an item with a PermaPet activate, its generator) drops at this much of the
@@ -517,6 +588,9 @@ namespace WorldServer.logic.loot
         public int Tier;
         public ItemType ItemType;
         public double OnePlayer;        // OnePlayerLoot: one player's sure chance
+        public double RepeatProbability = -1;
+        public string SeasonalKey;
+        public bool UntieredPool;
 
         public LootDef(string item, double probabilty, double threshold, int tier = -1, ItemType itemType = ItemType.None)
         {

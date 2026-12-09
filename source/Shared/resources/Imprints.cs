@@ -165,10 +165,15 @@ namespace Shared.resources
         public static readonly ImprintShot None = new ImprintShot(System.Array.Empty<int>(), 100, 0, false, false, 1);
 
         // and its corruption (Corruption.cs), after the imprints: damage by its percent, range by its
-        // percent, rate of fire by twice its percent
+        // percent, rate of fire by twice its percent. Imprints work on Enthroned gear only; corruption
+        // on any weapon the Cosmic Anvil took (untiered ones too, in December: CorruptHandler.Takes).
         public static ImprintShot Of(int[] imprints, Item weapon, int[] corruption = null)
         {
-            if (weapon == null || !weapon.Ascended || imprints == null && !Corruption.Any(corruption))
+            if (weapon == null || weapon.Realmforged)
+                return None;
+            if (!weapon.Ascended)
+                imprints = null;
+            if (imprints == null && !Corruption.Any(corruption))
                 return None;
             imprints ??= System.Array.Empty<int>();
             var damage = new List<int>();

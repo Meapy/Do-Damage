@@ -233,7 +233,7 @@ namespace WorldServer.core.objects
             InspireParty(song.Eff, BeatMs + 400, song.Crescendo);
             if (song.Eff.PulseDamage > 0)
                 foreach (var e in EnemiesNear(X, Y, radius))
-                    RelicDamage(e, song.Eff.PulseDamage, ref time, false);
+                    RelicDamage(e, AbilityDamage(song.Eff.PulseDamage), ref time, false);
         }
 
         // The players within the song's range Inspired for `ms`, their shots reaching as far as the
@@ -302,7 +302,7 @@ namespace WorldServer.core.objects
             if (grade == Grade.Miss)
                 return true;
 
-            NoteWave(from, aim, reach, NoteDamageFor(song.Eff.NoteDamage, grade));
+            NoteWave(from, aim, reach, AbilityDamage(NoteDamageFor(song.Eff.NoteDamage, grade)));
             Harmonize(song.Eff, song.Crescendo);
             // the reach rises with the note, not a beat later
             InspireParty(song.Eff, BeatMs + 400, song.Crescendo);
@@ -381,7 +381,7 @@ namespace WorldServer.core.objects
             foreach (var e in EnemiesNear(X, Y, radius))
             {
                 var enemy = e;
-                After(1, (w, t) => RelicDamage(enemy, eff.ImpactDamage, ref t, false));
+                After(1, (w, t) => RelicDamage(enemy, AbilityDamage(eff.ImpactDamage), ref t, false));
             }
             // Vaelith's Final Aria: the aria itself (Player.CruciblePowers.cs)
             if (song.Item.RelicPower == "FinalAria")
