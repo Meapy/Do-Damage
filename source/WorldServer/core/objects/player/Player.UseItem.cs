@@ -474,7 +474,7 @@ namespace WorldServer.core.objects
             {
                 var maxMp = player.Stats[1];
                 var newMp = Math.Min(maxMp, player.Mana + amount);
-                if (newMp == player.Mana)
+                if (newMp == player.Mana || player.ManaHeld)
                     return;
                 player.Mana = newMp;
                 return;
@@ -533,7 +533,7 @@ namespace WorldServer.core.objects
         {
             var maxMp = player.Stats[1];
             var newMp = Math.Min(maxMp, player.Mana + amount);
-            if (newMp == player.Mana)
+            if (newMp == player.Mana || player.ManaHeld)
                 return;
             player.HealedBy(from, newMp - player.Mana, maxMp);
 

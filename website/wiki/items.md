@@ -24,8 +24,19 @@ The edge of an item's slot in your inventory shows what it is:
 
 {{gen:tiers}}
 
-Hover over an item for its tooltip: what it does, its numbers, and how they compare with what
-you're wearing (better in green, worse in red).
+Hover over an item for its tooltip. Every item's reads the same way, from the top:
+
+- its name, then its tier, kind and class;
+- its numbers, in yellow, or blue where your stats, imprints or corruption change them, with a
+  green ▲ or a red ▼ where it's better or worse than what you're wearing;
+- its keywords ("Ignores Defense", "Stacks"), then its MP cost and cooldown;
+- its powers, each led by when it works (**On Use**, **On Hit**, **When Hit**, **On Kill**,
+  **Passive**...), then its name, chance or cooldown, and what it does;
+- **On Equip**: the stats it gives while worn; then its imprints and corruption;
+- **Details**: what went into its numbers (hold **Shift** for all of them);
+- last its story, whether it's Soulbound or Untradeable, who can use it, and who drew it.
+
+Times are in seconds ("3s") or minutes ("15 min") and distances in tiles.
 
 The [Gear](gear.html) pages list every weapon, ability, armor and ring in the game, by kind and
 by class, with their numbers and where they come from.

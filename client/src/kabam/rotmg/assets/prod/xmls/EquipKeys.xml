@@ -523,8 +523,7 @@
          <Index>0x0f</Index>
       </Texture>
       <SlotType>10</SlotType>
-      <Description>A key which opens a portal to The Machine. Accessing the rift to this hidden dimension may have severe consequences.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Lead: Toastrz\n Art: Aurum, Kith, Lily, Piggby,\n TLMaelstrom, Trensient, Wunderwafe
-      </Description>
+      <Description>A key which opens a portal to The Machine. Accessing the rift to this hidden dimension may have severe consequences.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Lead: Toastrz\n Art: Aurum, Kith, Lily, Piggby,\n TLMaelstrom, Trensient, Wunderwafe</Description>
       <Sound>use_key</Sound>
 
       <Track/>
@@ -964,7 +963,7 @@
          <Index>0x02</Index>
       </Texture>
       <SlotType>10</SlotType>
-      <Description>A key which opens an entrance to the Santa's Workshop. Craig, Intern of the Mad God stores an array of goodies in this festive building. This solo dungeon can be opened only in your vault! \n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n  Lead: Silex\n  Design: Lovens </Description>
+      <Description>A key which opens an entrance to the Santa's Workshop. Craig, Intern of the Mad God stores an array of goodies in this festive building. This solo dungeon can be opened only in your vault! \n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n  Lead: Silex\n  Design: Lovens</Description>
       <Sound>use_key</Sound>
       <Consumable/>
 
@@ -1087,8 +1086,7 @@
          <Index>0x6a</Index>
       </Texture>
       <SlotType>10</SlotType>
-      <Description>A key which opens an entrance to the Cursed Library. Once a great hub of knowledge, these forsaken archives now hold something far more sinister.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Lead: Toastrz\n Art: Beige, Piggby, Trensient, Aurum\n Special Thanks: Dappertron, Mrunibro,\n Kiddforce, Tuvior
-      </Description>
+      <Description>A key which opens an entrance to the Cursed Library. Once a great hub of knowledge, these forsaken archives now hold something far more sinister.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Lead: Toastrz\n Art: Beige, Piggby, Trensient, Aurum\n Special Thanks: Dappertron, Mrunibro,\n Kiddforce, Tuvior</Description>
       <Sound>use_key</Sound>
 
       <Track/>
@@ -1213,7 +1211,7 @@
       <SlotType>10</SlotType>
       <Description>A key which opens an entrance to the Fungal Cavern. This forgotten mine has been taken over by mushroom tribes over the years.\n\nKeys can only be used once you have 10 or more stars! \n\nDungeon credits:\n Art: Aurum, Trensient</Description>
       <ExtraTooltipData>
-         <EffectInfo name="Guild Key" description="This key can only be used in the Guild Hall. Once used, a chest with rewards will spawn for all players in the Guild Hall."/>
+        <EffectInfo name="On Use" description="Opens a chest of rewards for everyone in the Guild Hall. Only usable there."/>
       </ExtraTooltipData>
       <Sound>use_key</Sound>
 
@@ -1234,7 +1232,7 @@
       <SlotType>10</SlotType>
       <Description>A key which opens an entrance to the Tomb of the Ancients. Three of the realm's oldest gods lay dormant in this burial chamber, their powers contained by a series of rituals.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
-         <EffectInfo name="Guild Key" description="This key can only be used in the Guild Hall. Once used, a chest with rewards will spawn for all players in the Guild Hall."/>
+        <EffectInfo name="On Use" description="Opens a chest of rewards for everyone in the Guild Hall. Only usable there."/>
       </ExtraTooltipData>
       <Sound>use_key</Sound>
       <Consumable/>
@@ -1255,7 +1253,7 @@
       <SlotType>10</SlotType>
       <Description>A key which opens an entrance to The Nest. Home of the Killer Bee Queen and the pinnacle of insect evolution. \n\nKeys can only be used once you have 10 or more stars! \n\nDungeon credits:\n Lead: Mrunibro \n Art: Beige, Poshun, Dappertron,\n BLOODQWEN \n Special thanks: Krathan, Kiddforce, \n Atrapper</Description>
       <ExtraTooltipData>
-         <EffectInfo name="Guild Key" description="This key can only be used in the Guild Hall. Once used, a chest with rewards will spawn for all players in the Guild Hall."/>
+        <EffectInfo name="On Use" description="Opens a chest of rewards for everyone in the Guild Hall. Only usable there."/>
       </ExtraTooltipData>
       <Sound>use_key</Sound>
       <Consumable/>
@@ -1276,7 +1274,7 @@
       <SlotType>10</SlotType>
       <Description>A key which opens the portal to the Lair of Draconis. Oryx has personally bred these captive dragons to wield immensely powerful elemental capabilities.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Lead: Kiddforce\n Design: MMoas, Xaklor\n Art: Trensient, Aurum, Piggby,\n Wunderwafe\n Special Thanks: Atrapper, Toastrz,\n Mrunibro</Description>
       <ExtraTooltipData>
-         <EffectInfo name="Guild Key" description="This key can only be used in the Guild Hall. Once used, a chest with rewards will spawn for all players in the Guild Hall."/>
+        <EffectInfo name="On Use" description="Opens a chest of rewards for everyone in the Guild Hall. Only usable there."/>
       </ExtraTooltipData>
       <Sound>use_key</Sound>
       <Consumable/>
@@ -1297,7 +1295,7 @@
       <SlotType>10</SlotType>
       <Description>A key which opens an entrance to an Ocean Trench. Many sailors met their ends in these waters from the deceptive songs of mermaids.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
-         <EffectInfo name="Guild Key" description="This key can only be used in the Guild Hall. Once used, a chest with rewards will spawn for all players in the Guild Hall."/>
+        <EffectInfo name="On Use" description="Opens a chest of rewards for everyone in the Guild Hall. Only usable there."/>
       </ExtraTooltipData>
       <Sound>use_key</Sound>
       <Consumable/>
@@ -1318,7 +1316,7 @@
       <SlotType>10</SlotType>
       <Description>A key which opens a portal to the Haunted Cemetery. Some of the oldest and most legendary heroes in history were buried along this sequence of graves, their spirits protected by masters of the afterlife.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
-         <EffectInfo name="Guild Key" description="This key can only be used in the Guild Hall. Once used, a chest with rewards will spawn for all players in the Guild Hall."/>
+        <EffectInfo name="On Use" description="Opens a chest of rewards for everyone in the Guild Hall. Only usable there."/>
       </ExtraTooltipData>
       <Sound>use_key</Sound>
       <Consumable/>
@@ -1340,7 +1338,7 @@
       <SlotType>10</SlotType>
       <Description>A key which opens a passage to the Lost Halls. Forgotten for centuries, those long identical halls are said to house evil itself. All that is truly known is that hope, reason and purpose are no more within those walls.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n  Lead: Kiddforce\n  Design: Toastrz\n  Art: Poshun, Dappertron, Beige,\n  PostMorten, Lovens\n  Special Thanks: Mrunibro, Sues,\n  BLOODQWEN, Kingged</Description>
       <ExtraTooltipData>
-         <EffectInfo name="Guild Key" description="This key can only be used in the Guild Hall. Once used, a chest with rewards will spawn for all players in the Guild Hall."/>
+        <EffectInfo name="On Use" description="Opens a chest of rewards for everyone in the Guild Hall. Only usable there."/>
       </ExtraTooltipData>
       <Sound>use_key</Sound>
       <Consumable/>
@@ -1361,7 +1359,7 @@
       <SlotType>10</SlotType>
       <Description>A key which opens an entrance to The Shatters. The gloomy and abandoned ruins, enveloped by twilight, are now the shelter of the shadows.  Once a legendary kingdom, its walls are broken, its dwellers are forgotten.  No living souls have entered these grounds, no noble creatures have stepped into it.  The immense kingdom has fallen, its sentinels have turned to dust.  No one remembers its name, and no one will.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
-         <EffectInfo name="Guild Key" description="This key can only be used in the Guild Hall. Once used, a chest with rewards will spawn for all players in the Guild Hall."/>
+        <EffectInfo name="On Use" description="Opens a chest of rewards for everyone in the Guild Hall. Only usable there."/>
       </ExtraTooltipData>
       <Sound>use_key</Sound>
       <Consumable/>
@@ -1383,7 +1381,7 @@
       <SlotType>10</SlotType>
       <Description>A key which opens an entrance to the Mountain Temple. Steep, distant cliffs conceal a clan of demon-worshipping monks.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Art: Beige</Description>
       <ExtraTooltipData>
-         <EffectInfo name="Guild Key" description="This key can only be used in the Guild Hall. Once used, a chest with rewards will spawn for all players in the Guild Hall."/>
+        <EffectInfo name="On Use" description="Opens a chest of rewards for everyone in the Guild Hall. Only usable there."/>
       </ExtraTooltipData>
       <Sound>use_key</Sound>
       <Consumable/>
@@ -1405,7 +1403,7 @@
       <SlotType>10</SlotType>
       <Description>A key which opens a passage to the Secluded Thicket. The most remote region of the realm houses a tropical rainforest filled with vicious animals, fierce natives, and a deity said to command lightning itself.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n  Lead: Toastrz\n  Art: Dappertron, Piggby, Tero,\n  Wunderwafe\n  Special Thanks: Kiddforce, Mrunibro</Description>
       <ExtraTooltipData>
-         <EffectInfo name="Guild Key" description="This key can only be used in the Guild Hall. Once used, a chest with rewards will spawn for all players in the Guild Hall."/>
+        <EffectInfo name="On Use" description="Opens a chest of rewards for everyone in the Guild Hall. Only usable there."/>
       </ExtraTooltipData>
       <Sound>use_key</Sound>
 
@@ -1427,7 +1425,7 @@
       <SlotType>10</SlotType>
       <Description>A key which opens an entrance to the Parasite Chambers. Some of the realm's most foul and horrific creatures make their home in these chambers.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
-         <EffectInfo name="Guild Key" description="This key can only be used in the Guild Hall. Once used, a chest with rewards will spawn for all players in the Guild Hall."/>
+        <EffectInfo name="On Use" description="Opens a chest of rewards for everyone in the Guild Hall. Only usable there."/>
       </ExtraTooltipData>
       <Sound>use_key</Sound>
       <Consumable/>
@@ -1445,8 +1443,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x1f4</Index>
       </Texture>
+      <SpriteBy>Wawawa</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens an entrance to an Ocean Trench. Many sailors met their ends in these waters from the deceptive songs of mermaids.\n\nKeys can only be used once you have 10 or more stars!\n\nSprite Credits: Wawawa</Description>
+      <Description>A key which opens an entrance to an Ocean Trench. Many sailors met their ends in these waters from the deceptive songs of mermaids.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1466,8 +1465,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x1f5</Index>
       </Texture>
+      <SpriteBy>Wawawa</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens an entrance to The Crawling Depths.  Arachna's lone son made a den of his own to wage war on his mother.\n\nKeys can only be used once you have 10 or more stars!\n\nSprite Credits: Wawawa</Description>
+      <Description>A key which opens an entrance to The Crawling Depths.  Arachna's lone son made a den of his own to wage war on his mother.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1487,8 +1487,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x1f6</Index>
       </Texture>
+      <SpriteBy>Wawawa</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens an entrance to Deadwater Docks. In contrast to his rival, Dreadstump, Jon Bilgewater's crew made their hideout deeper inland at the belly of a peninsula. It still reeks of cheap rum, though.\n\nKeys can only be used once you have 10 or more stars!\n\nSprite Credits: Wawawa</Description>
+      <Description>A key which opens an entrance to Deadwater Docks. In contrast to his rival, Dreadstump, Jon Bilgewater's crew made their hideout deeper inland at the belly of a peninsula. It still reeks of cheap rum, though.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1508,8 +1509,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x1f7</Index>
       </Texture>
+      <SpriteBy>Wawawa</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens an entrance to the Woodland Labyrinth. An unprecedented metamorphosis of moths has taken form in the heart of the forest.\n\nKeys can only be used once you have 10 or more stars!\n\nSprite Credits: Wawawa</Description>
+      <Description>A key which opens an entrance to the Woodland Labyrinth. An unprecedented metamorphosis of moths has taken form in the heart of the forest.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1530,8 +1532,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x1f8</Index>
       </Texture>
+      <SpriteBy>Wawawa</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens an entrance to Ice Tomb.\n\nKeys can only be used once you have 10 or more stars!\n\nSprite Credits: Wawawa</Description>
+      <Description>A key which opens an entrance to Ice Tomb.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1551,8 +1554,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x1f9</Index>
       </Texture>
+      <SpriteBy>Wawawa and CrystalPX</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens a portal to the Haunted Cemetery. Some of the oldest and most legendary heroes in history were buried along this sequence of graves, their spirits protected by masters of the afterlife.\n\nKeys can only be used once you have 10 or more stars!\n\nSprite Credits: Wawawa and CrystalPX</Description>
+      <Description>A key which opens a portal to the Haunted Cemetery. Some of the oldest and most legendary heroes in history were buried along this sequence of graves, their spirits protected by masters of the afterlife.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1572,8 +1576,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x1fa</Index>
       </Texture>
+      <SpriteBy>Wawawa</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens an entrance to the Fungal Cavern. This forgotten mine has been taken over by mushroom tribes over the years.\n\nKeys can only be used once you have 10 or more stars! \n\nDungeon credits:\n Art: Aurum, Trensient\n\nSprite Credits: Wawawa</Description>
+      <Description>A key which opens an entrance to the Fungal Cavern. This forgotten mine has been taken over by mushroom tribes over the years.\n\nKeys can only be used once you have 10 or more stars! \n\nDungeon credits:\n Art: Aurum, Trensient</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1593,8 +1598,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x1fb</Index>
       </Texture>
+      <SpriteBy>Wawawa</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens a passage to the Ice Cave. Glaciers formed many eons ago became the residence of migrating yetis and a mysterious hermit of a man.\n\nKeys can only be used once you have 10 or more stars!\n\nSprite Credits: Wawawa</Description>
+      <Description>A key which opens a passage to the Ice Cave. Glaciers formed many eons ago became the residence of migrating yetis and a mysterious hermit of a man.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1615,8 +1621,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x1fc</Index>
       </Texture>
+      <SpriteBy>Wawawa</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens a passage to the Lost Halls. Forgotten for centuries, those long identical halls are said to house evil itself. All that is truly known is that hope, reason and purpose are no more within those walls.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n  Lead: Kiddforce\n  Design: Toastrz\n  Art: Poshun, Dappertron, Beige,\n  PostMorten, Lovens\n  Special Thanks: Mrunibro, Sues,\n  BLOODQWEN, Kingged\n\nSprite Credits: Wawawa</Description>
+      <Description>A key which opens a passage to the Lost Halls. Forgotten for centuries, those long identical halls are said to house evil itself. All that is truly known is that hope, reason and purpose are no more within those walls.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n  Lead: Kiddforce\n  Design: Toastrz\n  Art: Poshun, Dappertron, Beige,\n  PostMorten, Lovens\n  Special Thanks: Mrunibro, Sues,\n  BLOODQWEN, Kingged</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1636,8 +1643,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x1fd</Index>
       </Texture>
+      <SpriteBy>Lily</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens an entrance to the Tomb of the Ancients. Three of the realm's oldest gods lay dormant in this burial chamber, their powers contained by a series of rituals.\n\nKeys can only be used once you have 10 or more stars!\n\nSprite Credits: Lily</Description>
+      <Description>A key which opens an entrance to the Tomb of the Ancients. Three of the realm's oldest gods lay dormant in this burial chamber, their powers contained by a series of rituals.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1658,8 +1666,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x1fe</Index>
       </Texture>
+      <SpriteBy>Lily</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens an entrance to The Nest. Home of the Killer Bee Queen and the pinnacle of insect evolution. \n\nKeys can only be used once you have 10 or more stars! \n\nDungeon credits:\n Lead: Mrunibro \n Art: Beige, Poshun, Dappertron,\n BLOODQWEN \n Special thanks: Krathan, Kiddforce, \n Atrapper\n\nSprite Credits: Lily</Description>
+      <Description>A key which opens an entrance to The Nest. Home of the Killer Bee Queen and the pinnacle of insect evolution. \n\nKeys can only be used once you have 10 or more stars! \n\nDungeon credits:\n Lead: Mrunibro \n Art: Beige, Poshun, Dappertron,\n BLOODQWEN \n Special thanks: Krathan, Kiddforce, \n Atrapper</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1679,8 +1688,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x220</Index>
       </Texture>
+      <SpriteBy>Lily</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key that opens the way to Davy Jones' Locker.  No crew members bailed from Davy's ghost ship, trapping their souls in the vessel beneath the waves.\n\nKeys can only be used once you have 10 or more stars!\n\nSprite Credits: Lily</Description>
+      <Description>A key that opens the way to Davy Jones' Locker.  No crew members bailed from Davy's ghost ship, trapping their souls in the vessel beneath the waves.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1700,8 +1710,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x221</Index>
       </Texture>
+      <SpriteBy>Lily</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens an entrance to the Mountain Temple. Steep, distant cliffs conceal a clan of demon-worshipping monks.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Art: Beige\n\nSprite Credits: Lily</Description>
+      <Description>A key which opens an entrance to the Mountain Temple. Steep, distant cliffs conceal a clan of demon-worshipping monks.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Art: Beige</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1721,8 +1732,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x222</Index>
       </Texture>
+      <SpriteBy>Lily</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which generates a wormhole to Malogia, a planet with luscious red forests not unsimilar to our own.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Art: Phophull, Nmin, Aurum\n Special Thanks: ViciousTwo\n\nSprite Credits: Lily</Description>
+      <Description>A key which generates a wormhole to Malogia, a planet with luscious red forests not unsimilar to our own.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Art: Phophull, Nmin, Aurum\n Special Thanks: ViciousTwo</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1742,8 +1754,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x223</Index>
       </Texture>
+      <SpriteBy>Lily</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which generates a wormhole to Untaris, a fragmented planet where ice has consumed all but a few areas. \n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Art: Phophull, Aurum\n\nSprite Credits: Lily</Description>
+      <Description>A key which generates a wormhole to Untaris, a fragmented planet where ice has consumed all but a few areas. \n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Art: Phophull, Aurum</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1763,8 +1776,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x224</Index>
       </Texture>
+      <SpriteBy>Lily</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which generates a wormhole to Forax, a planet consumed by acid water leaving just a few livable isles. \n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Art: Thqdfthqdf, Artauris, Nmin,\n Aurum\n\nSprite Credits: Lily</Description>
+      <Description>A key which generates a wormhole to Forax, a planet consumed by acid water leaving just a few livable isles. \n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Art: Thqdfthqdf, Artauris, Nmin,\n Aurum</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1784,8 +1798,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x225</Index>
       </Texture>
+      <SpriteBy>Lily</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which generates a wormhole to Katalund, a planet coated in low flying clouds of unbreathable gas where only metallic, inorganic creatures can survive. \n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Art: Trensient, Thqdfthqdf, Nmin,\n Aurum\n\nSprite Credits: Lily</Description>
+      <Description>A key which generates a wormhole to Katalund, a planet coated in low flying clouds of unbreathable gas where only metallic, inorganic creatures can survive. \n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Art: Trensient, Thqdfthqdf, Nmin,\n Aurum</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1826,7 +1841,7 @@
       <SlotType>10</SlotType>
       <Description>A key which opens an entrance to an Abyss of Demons. Archdemon Malphas crafted his own fiery abode, which now torments the souls of the wicked.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
-         <EffectInfo name="Competition Key" description="This key can only be used in the Vault."/>
+        <EffectInfo name="" description="A competition key: only usable in the Vault."/>
       </ExtraTooltipData>
       <Sound>use_key</Sound>
       <Consumable/>
@@ -1843,8 +1858,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x237</Index>
       </Texture>
+      <SpriteBy>Lily</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens an entrance to a Snake Pit. Once a temple, these chambers are now overrun by the serpents of Medusa's sister.\n\nKeys can only be used once you have 10 or more stars!\n\nSprite Credits: Lily</Description>
+      <Description>A key which opens an entrance to a Snake Pit. Once a temple, these chambers are now overrun by the serpents of Medusa's sister.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1864,8 +1880,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x238</Index>
       </Texture>
+      <SpriteBy>Lily</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A molten key that links directly to the Lair of Shaitan. Oryx's unstable advisor dwells near the unbearably hot core of the realm.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Lead: Kingged\n Special Thanks: Toastrz, Tuvior, Artauris\n\nSprite Credits: Lily</Description>
+      <Description>A molten key that links directly to the Lair of Shaitan. Oryx's unstable advisor dwells near the unbearably hot core of the realm.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n Lead: Kingged\n Special Thanks: Toastrz, Tuvior, Artauris</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1885,8 +1902,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x239</Index>
       </Texture>
+      <SpriteBy>Lily</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens an entrance to the Puppet Master's Encore. The confines of this workshop are where the most powerful souls are bonded to puppets.\n\nKeys can only be used once you have 10 or more stars!\n\nSprite Credits: Lily</Description>
+      <Description>A key which opens an entrance to the Puppet Master's Encore. The confines of this workshop are where the most powerful souls are bonded to puppets.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1906,8 +1924,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23a</Index>
       </Texture>
+      <SpriteBy>Lily</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens a passage to the Cnidarian Reef. Oryx's Master of the Depths awaits mortals foolish enough to stumble upon its lair in the depths of the ocean.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n  Lead: Atrapper\n  Art: Phops\n  Special Thanks: Krathan, Kiddforce\n\nSprite Credits: Lily</Description>
+      <Description>A key which opens a passage to the Cnidarian Reef. Oryx's Master of the Depths awaits mortals foolish enough to stumble upon its lair in the depths of the ocean.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n  Lead: Atrapper\n  Art: Phops\n  Special Thanks: Krathan, Kiddforce</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1928,8 +1947,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23b</Index>
       </Texture>
+      <SpriteBy>Lily, Mizumi</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens a passage to the Secluded Thicket. The most remote region of the realm houses a tropical rainforest filled with vicious animals, fierce natives, and a deity said to command lightning itself.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n  Lead: Toastrz\n  Art: Dappertron, Piggby, Tero,\n  Wunderwafe\n  Special Thanks: Kiddforce, Mrunibro\n\nSprite Credits: Lily, Mizumi</Description>
+      <Description>A key which opens a passage to the Secluded Thicket. The most remote region of the realm houses a tropical rainforest filled with vicious animals, fierce natives, and a deity said to command lightning itself.\n\nKeys can only be used once you have 10 or more stars!\n\nDungeon credits:\n  Lead: Toastrz\n  Art: Dappertron, Piggby, Tero,\n  Wunderwafe\n  Special Thanks: Kiddforce, Mrunibro</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1949,8 +1969,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23c</Index>
       </Texture>
+      <SpriteBy>Lily</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A key which opens an entrance to The Shatters. The gloomy and abandoned ruins, enveloped by twilight, are now the shelter of the shadows.  Once a legendary kingdom, its walls are broken, its dwellers are forgotten.  No living souls have entered these grounds, no noble creatures have stepped into it.  The immense kingdom has fallen, its sentinels have turned to dust.  No one remembers its name, and no one will.\n\nKeys can only be used once you have 10 or more stars!\n\nSprite Credits: Lily</Description>
+      <Description>A key which opens an entrance to The Shatters. The gloomy and abandoned ruins, enveloped by twilight, are now the shelter of the shadows.  Once a legendary kingdom, its walls are broken, its dwellers are forgotten.  No living souls have entered these grounds, no noble creatures have stepped into it.  The immense kingdom has fallen, its sentinels have turned to dust.  No one remembers its name, and no one will.\n\nKeys can only be used once you have 10 or more stars!</Description>
       <ExtraTooltipData>
          <EffectInfo name="Enchanted Key" description="Once used, the owner will receive a Mystery ST Crate!"/>
       </ExtraTooltipData>
@@ -1988,7 +2009,7 @@
          <Index>0x35</Index>
       </Texture>
       <SlotType>10</SlotType>
-      <Description> Time to kill some people...</Description>
+      <Description>Time to kill some people...</Description>
       <Sound>use_key</Sound>
       <Consumable/>
 

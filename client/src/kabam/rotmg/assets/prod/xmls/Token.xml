@@ -11,8 +11,8 @@
       </Texture>
       <SlotType>10</SlotType>
       <ExtraTooltipData>
-         <EffectInfo name="Range" description="2.5"/>
-         <EffectInfo name="Stack limit" description="5"/>
+        <EffectInfo name="Range" description="2.5 tiles"/>
+        <EffectInfo name="Stack limit" description="5"/>
       </ExtraTooltipData>
       <Description>A key which opens the hidden entrance to an Heroic Undead Lair, Undead Lair Portal required.\n\nThis item can only be used once you have 10 or more stars!</Description>
       <Sound>use_key</Sound>
@@ -34,8 +34,8 @@
       </Texture>
       <SlotType>10</SlotType>
       <ExtraTooltipData>
-         <EffectInfo name="Range" description="2.5"/>
-         <EffectInfo name="Stack limit" description="5"/>
+        <EffectInfo name="Range" description="2.5 tiles"/>
+        <EffectInfo name="Stack limit" description="5"/>
       </ExtraTooltipData>
       <Description>A key which opens the hidden entrance to an Heroic Undead Lair, Undead Lair Portal required.\n\nThis item can only be used once you have 10 or more stars!</Description>
       <Sound>use_key</Sound>
@@ -58,8 +58,8 @@
       </Texture>
       <SlotType>10</SlotType>
       <ExtraTooltipData>
-         <EffectInfo name="Range" description="2.5"/>
-         <EffectInfo name="Stack limit" description="5"/>
+        <EffectInfo name="Range" description="2.5 tiles"/>
+        <EffectInfo name="Stack limit" description="5"/>
       </ExtraTooltipData>
       <Description>A key which opens the hidden entrance to an Heroic Undead Lair, Undead Lair Portal required.\n\nThis item can only be used once you have 10 or more stars!</Description>
       <Sound>use_key</Sound>
@@ -82,8 +82,8 @@
       </Texture>
       <SlotType>10</SlotType>
       <ExtraTooltipData>
-         <EffectInfo name="Range" description="2.5"/>
-         <EffectInfo name="Stack limit" description="5"/>
+        <EffectInfo name="Range" description="2.5 tiles"/>
+        <EffectInfo name="Stack limit" description="5"/>
       </ExtraTooltipData>
       <Description>A key which opens the hidden entrance to an Heroic Undead Lair, Undead Lair Portal required.\n\nThis item can only be used once you have 10 or more stars!</Description>
       <Sound>use_key</Sound>
@@ -106,8 +106,8 @@
       </Texture>
       <SlotType>10</SlotType>
       <ExtraTooltipData>
-         <EffectInfo name="Range" description="2.5"/>
-         <EffectInfo name="Stack limit" description="5"/>
+        <EffectInfo name="Range" description="2.5 tiles"/>
+        <EffectInfo name="Stack limit" description="5"/>
       </ExtraTooltipData>
       <Description>A key which opens the hidden entrance to an Heroic Undead Lair, Undead Lair Portal required.\n\nThis item can only be used once you have 10 or more stars!</Description>
       <Sound>use_key</Sound>
@@ -127,8 +127,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x9d</Index>
       </Texture>
+      <SpriteBy>Piggby</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.\n\nSprite Credits: Piggby</Description>
+      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.</Description>
       <Quantity>1</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -146,8 +147,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x9d</Index>
       </Texture>
+      <SpriteBy>Piggby</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.\n\nSprite Credits: Piggby</Description>
+      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.</Description>
       <Quantity>2</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -165,8 +167,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x9d</Index>
       </Texture>
+      <SpriteBy>Piggby</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.\n\nSprite Credits: Piggby</Description>
+      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.</Description>
       <Quantity>3</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -184,8 +187,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x9d</Index>
       </Texture>
+      <SpriteBy>Piggby</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.\n\nSprite Credits: Piggby</Description>
+      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.</Description>
       <Quantity>4</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -203,8 +207,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x9d</Index>
       </Texture>
+      <SpriteBy>Piggby</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.\n\nSprite Credits: Piggby</Description>
+      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.</Description>
       <Quantity>5</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -222,8 +227,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x9d</Index>
       </Texture>
+      <SpriteBy>Piggby</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.\n\nSprite Credits: Piggby</Description>
+      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.</Description>
       <Quantity>6</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -241,8 +247,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x9d</Index>
       </Texture>
+      <SpriteBy>Piggby</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.\n\nSprite Credits: Piggby</Description>
+      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.</Description>
       <Quantity>7</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -260,8 +267,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x9d</Index>
       </Texture>
+      <SpriteBy>Piggby</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.\n\nSprite Credits: Piggby</Description>
+      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.</Description>
       <Quantity>8</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -279,8 +287,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x9d</Index>
       </Texture>
+      <SpriteBy>Piggby</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.\n\nSprite Credits: Piggby</Description>
+      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.</Description>
       <Quantity>9</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -298,8 +307,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x9d</Index>
       </Texture>
+      <SpriteBy>Piggby</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.\n\nSprite Credits: Piggby</Description>
+      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.</Description>
       <Quantity>10</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -317,8 +327,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x9d</Index>
       </Texture>
+      <SpriteBy>Piggby</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.\n\nSprite Credits: Piggby</Description>
+      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.</Description>
       <Quantity>11</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -336,8 +347,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x9d</Index>
       </Texture>
+      <SpriteBy>Piggby</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.\n\nSprite Credits: Piggby</Description>
+      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.</Description>
       <Quantity>12</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -355,8 +367,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x9d</Index>
       </Texture>
+      <SpriteBy>Piggby</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.\n\nSprite Credits: Piggby</Description>
+      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.</Description>
       <Quantity>13</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -374,8 +387,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x9d</Index>
       </Texture>
+      <SpriteBy>Piggby</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.\n\nSprite Credits: Piggby</Description>
+      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.</Description>
       <Quantity>14</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -393,8 +407,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x9d</Index>
       </Texture>
+      <SpriteBy>Piggby</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.\n\nSprite Credits: Piggby</Description>
+      <Description>Drop Mystery ST Shards onto each other to join them. Fifteen make a Mystery ST Chest.</Description>
       <Quantity>15</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="" description="Double click to turn the shards into a Mystery ST Chest."/>
@@ -776,8 +791,9 @@
          <File>lofiObj3</File>
          <Index>0x5f3</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!</Description>
       <Quantity>1</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="10"/>
@@ -793,8 +809,9 @@
          <File>lofiObj3</File>
          <Index>0x5f3</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!</Description>
       <Quantity>2</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="10"/>
@@ -810,8 +827,9 @@
          <File>lofiObj3</File>
          <Index>0x5f3</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!</Description>
       <Quantity>3</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="10"/>
@@ -827,8 +845,9 @@
          <File>lofiObj3</File>
          <Index>0x5f3</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!</Description>
       <Quantity>4</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="10"/>
@@ -844,8 +863,9 @@
          <File>lofiObj3</File>
          <Index>0x5f3</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!</Description>
       <Quantity>5</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="10"/>
@@ -861,8 +881,9 @@
          <File>lofiObj3</File>
          <Index>0x5f3</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!</Description>
       <Quantity>6</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="10"/>
@@ -878,8 +899,9 @@
          <File>lofiObj3</File>
          <Index>0x5f3</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!</Description>
       <Quantity>7</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="10"/>
@@ -895,8 +917,9 @@
          <File>lofiObj3</File>
          <Index>0x5f3</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!</Description>
       <Quantity>8</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="10"/>
@@ -912,8 +935,9 @@
          <File>lofiObj3</File>
          <Index>0x5f3</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!</Description>
       <Quantity>9</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="10"/>
@@ -929,8 +953,9 @@
          <File>lofiObj3</File>
          <Index>0x5f3</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect 10 Hearts and use them to obtain a Love Letter... or share them with others!</Description>
       <Quantity>10</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="10"/>
@@ -949,8 +974,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>1</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -966,8 +992,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>2</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -983,8 +1010,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>3</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1000,8 +1028,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>4</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1017,8 +1046,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>5</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1034,8 +1064,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>6</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1051,8 +1082,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>7</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1068,8 +1100,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>8</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1085,8 +1118,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>9</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1102,8 +1136,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>10</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1119,8 +1154,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>11</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1136,8 +1172,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>12</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1153,8 +1190,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>13</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1170,8 +1208,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>14</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1187,8 +1226,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>15</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1204,8 +1244,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>16</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1221,8 +1262,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>17</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1238,8 +1280,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>18</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1255,8 +1298,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>19</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -1272,8 +1316,9 @@
          <File>lofiObj3</File>
          <Index>0x5f4</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Bring Love Letters to the Tinkerer and exchange them for exclusive rewards... or share them with others!</Description>
       <Quantity>20</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -4072,8 +4117,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>1</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4090,8 +4136,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>2</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4108,8 +4155,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>3</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4126,8 +4174,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>4</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4144,8 +4193,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>5</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4162,8 +4212,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>6</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4180,8 +4231,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>7</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4198,8 +4250,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>8</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4216,8 +4269,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>9</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4234,8 +4288,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>10</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4252,8 +4307,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>11</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4270,8 +4326,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>12</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4288,8 +4345,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>13</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4306,8 +4364,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>14</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4324,8 +4383,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>15</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4342,8 +4402,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>16</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4360,8 +4421,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>17</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4378,8 +4440,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>18</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4396,8 +4459,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>19</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4414,8 +4478,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>20</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4432,8 +4497,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>21</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4450,8 +4516,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>22</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4468,8 +4535,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>23</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4486,8 +4554,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>24</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -4504,8 +4573,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x13f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Metal Scraps and bring them to the Tinkerer for rewards.</Description>
       <Quantity>25</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -5282,8 +5352,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>1</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5300,8 +5371,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>2</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5318,8 +5390,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>3</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5336,8 +5409,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>4</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5354,8 +5428,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>5</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5372,8 +5447,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>6</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5390,8 +5466,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>7</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5408,8 +5485,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>8</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5426,8 +5504,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>9</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5444,8 +5523,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>10</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5462,8 +5542,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>11</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5480,8 +5561,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>12</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5498,8 +5580,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>13</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5516,8 +5599,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>14</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5534,8 +5618,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>15</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5552,8 +5637,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>16</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5570,8 +5656,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>17</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5588,8 +5675,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>18</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5606,8 +5694,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>19</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5624,8 +5713,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>20</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5642,8 +5732,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>21</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5660,8 +5751,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>22</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5678,8 +5770,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>23</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5696,8 +5789,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>24</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5714,8 +5808,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>25</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5732,8 +5827,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>26</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5750,8 +5846,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>27</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5768,8 +5865,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>28</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5786,8 +5884,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>29</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5804,8 +5903,9 @@
          <File>lofiObj3</File>
          <Index>0x5ca</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.\n\nSprite Credits: Trensient</Description>
+      <Description>A fragment of a fabled key designed for the Keyper's personal use. Collect 30 and use them to obtain Keyper's Crystal Key.</Description>
       <Quantity>30</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="30"/>
@@ -5825,8 +5925,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>1</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -5843,8 +5944,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>2</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -5861,8 +5963,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>3</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -5879,8 +5982,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>4</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -5897,8 +6001,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>5</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -5915,8 +6020,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>6</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -5933,8 +6039,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>7</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -5951,8 +6058,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>8</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -5969,8 +6077,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>9</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -5987,8 +6096,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>10</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -6005,8 +6115,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>11</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -6023,8 +6134,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>12</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -6041,8 +6153,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>13</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -6059,8 +6172,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>14</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -6077,8 +6191,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>15</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -6095,8 +6210,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>16</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -6113,8 +6229,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>17</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -6131,8 +6248,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>18</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -6149,8 +6267,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>19</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -6167,8 +6286,9 @@
          <File>lofiObj3</File>
          <Index>0x5cb</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.\n\nSprite Credits: Aurum</Description>
+      <Description>Collect Universal Fragments and Bring them to the Tinkerer for rewards.</Description>
       <Quantity>20</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="20"/>
@@ -6185,8 +6305,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>1</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6205,8 +6326,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>2</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6225,8 +6347,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>3</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6245,8 +6368,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>4</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6265,8 +6389,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>5</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6285,8 +6410,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>6</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6305,8 +6431,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>7</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6325,8 +6452,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>8</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6345,8 +6473,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>9</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6365,8 +6494,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>10</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6385,8 +6515,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>11</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6405,8 +6536,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>12</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6425,8 +6557,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>13</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6445,8 +6578,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>14</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6465,8 +6599,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>15</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6485,8 +6620,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>16</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6505,8 +6641,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>17</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6525,8 +6662,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>18</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6545,8 +6683,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>19</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6565,8 +6704,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>20</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6585,8 +6725,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>21</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6605,8 +6746,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>22</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6625,8 +6767,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>23</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6645,8 +6788,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>24</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6665,8 +6809,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15e</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.\n\nSprite Credits: Aurum</Description>
+      <Description>A chipped fragment from one of Oryx&#8217;s countless shattered breastplates, lost over years of battle. High ranking minions of the Mad God are gifted these shards as a badge of honor. Use them, or give them to the Pen Keeper in the Nexus: 25 raise a Medium pet to Large.</Description>
       <Quantity>25</Quantity>
       <Activate>MysteryDyes</Activate>
       <ExtraTooltipData>
@@ -6689,8 +6834,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>1</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6707,8 +6853,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>2</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6725,8 +6872,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>3</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6743,8 +6891,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>4</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6761,8 +6910,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>5</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6779,8 +6929,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>6</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6797,8 +6948,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>7</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6815,8 +6967,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>8</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6833,8 +6986,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>9</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6851,8 +7005,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>10</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6869,8 +7024,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>11</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6887,8 +7043,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>12</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6905,8 +7062,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>13</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6923,8 +7081,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>14</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6941,8 +7100,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>15</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6959,8 +7119,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>16</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6977,8 +7138,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>17</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -6995,8 +7157,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>18</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7013,8 +7176,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>19</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7031,8 +7195,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>20</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7049,8 +7214,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>21</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7067,8 +7233,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>22</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7085,8 +7252,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>23</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7103,8 +7271,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>24</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7121,8 +7290,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x186</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>25</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7139,8 +7309,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>1</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7157,8 +7328,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>2</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7175,8 +7347,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>3</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7193,8 +7366,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>4</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7211,8 +7385,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>5</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7229,8 +7404,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>6</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7247,8 +7423,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>7</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7265,8 +7442,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>8</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7283,8 +7461,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>9</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7301,8 +7480,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>10</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7319,8 +7499,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>11</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7337,8 +7518,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>12</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7355,8 +7537,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>13</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7373,8 +7556,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>14</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7391,8 +7575,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>15</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7409,8 +7594,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>16</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7427,8 +7613,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>17</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7445,8 +7632,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>18</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7463,8 +7651,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>19</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7481,8 +7670,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>20</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7499,8 +7689,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>21</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7517,8 +7708,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>22</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7535,8 +7727,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>23</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7553,8 +7746,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>24</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7571,8 +7765,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x187</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>25</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7589,8 +7784,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>1</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7607,8 +7803,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>2</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7625,8 +7822,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>3</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7643,8 +7841,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>4</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7661,8 +7860,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>5</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7679,8 +7879,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>6</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7697,8 +7898,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>7</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7715,8 +7917,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>8</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7733,8 +7936,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>9</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7751,8 +7955,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>10</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7769,8 +7974,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>11</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7787,8 +7993,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>12</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7805,8 +8012,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>13</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7823,8 +8031,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>14</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7841,8 +8050,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>15</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7859,8 +8069,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>16</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7877,8 +8088,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>17</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7895,8 +8107,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>18</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7913,8 +8126,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>19</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7931,8 +8145,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>20</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7949,8 +8164,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>21</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7967,8 +8183,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>22</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -7985,8 +8202,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>23</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -8003,8 +8221,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>24</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -8021,8 +8240,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x188</Index>
       </Texture>
+      <SpriteBy>Trensient</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!\n\nSprite Credits: Trensient</Description>
+      <Description>Collect stacks and bring them to the Tinkerer to complete his Quests!</Description>
       <Quantity>25</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="25"/>
@@ -8039,8 +8259,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>1</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8057,8 +8278,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>2</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8075,8 +8297,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>3</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8093,8 +8316,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>4</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8111,8 +8335,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>5</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8129,8 +8354,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>6</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8147,8 +8373,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>7</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8165,8 +8392,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>8</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8183,8 +8411,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>9</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8201,8 +8430,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>10</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8219,8 +8449,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>11</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8237,8 +8468,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>12</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8255,8 +8487,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>13</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8273,8 +8506,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>14</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8291,8 +8525,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>15</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8309,8 +8544,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>16</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8327,8 +8563,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>17</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8345,8 +8582,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>18</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8363,8 +8601,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>19</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8381,8 +8620,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>20</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8399,8 +8639,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>21</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8417,8 +8658,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>22</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8435,8 +8677,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>23</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8453,8 +8696,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>24</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8471,8 +8715,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>25</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8489,8 +8734,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>26</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8507,8 +8753,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>27</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8525,8 +8772,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>28</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8543,8 +8791,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>29</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8561,8 +8810,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>30</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8579,8 +8829,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>31</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8597,8 +8848,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>32</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8615,8 +8867,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>33</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8633,8 +8886,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>34</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="35"/>
@@ -8651,8 +8905,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x15f</Index>
       </Texture>
+      <SpriteBy>Aurum</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!\n\nSprite Credits: Aurum</Description>
+      <Description>A piece of debris taken from the ruins of Janus, the two-faced guardian of the Court of Oryx. Collect 35 to exchange for an armor from the Agents of Oryx series!</Description>
       <Quantity>35</Quantity>
       <Activate>MysteryDyes</Activate>
       <ExtraTooltipData>
@@ -8843,8 +9098,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x21f</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.</Description>
       <Quantity>1</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -8861,8 +9117,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x21f</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.</Description>
       <Quantity>2</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -8879,8 +9136,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x21f</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.</Description>
       <Quantity>3</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -8897,8 +9155,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x21f</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.</Description>
       <Quantity>4</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -8915,8 +9174,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x21f</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.</Description>
       <Quantity>5</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -8933,8 +9193,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x21f</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.</Description>
       <Quantity>6</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -8951,8 +9212,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x21f</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.</Description>
       <Quantity>7</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -8969,8 +9231,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x21f</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.</Description>
       <Quantity>8</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -8987,8 +9250,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x21f</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.</Description>
       <Quantity>9</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9005,8 +9269,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x21f</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.</Description>
       <Quantity>10</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9023,8 +9288,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x21f</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.</Description>
       <Quantity>11</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9041,8 +9307,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x21f</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.</Description>
       <Quantity>12</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9059,8 +9326,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x21f</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.</Description>
       <Quantity>13</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9077,8 +9345,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x21f</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.</Description>
       <Quantity>14</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9095,8 +9364,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x21f</Index>
       </Texture>
+      <SpriteBy>TLMaelstrom</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.\n\nSprite Credits: TLMaelstrom</Description>
+      <Description>Collect Patty Tokens and bring them to the Tinkerer for rewards.</Description>
       <Quantity>15</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9113,8 +9383,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23d</Index>
       </Texture>
+      <SpriteBy>Aurum, Geo</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!\n\nSprite Credits: Aurum, Geo</Description>
+      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!</Description>
       <Quantity>1</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9131,8 +9402,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23d</Index>
       </Texture>
+      <SpriteBy>Aurum, Geo</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!\n\nSprite Credits: Aurum, Geo</Description>
+      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!</Description>
       <Quantity>2</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9149,8 +9421,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23d</Index>
       </Texture>
+      <SpriteBy>Aurum, Geo</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!\n\nSprite Credits: Aurum, Geo</Description>
+      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!</Description>
       <Quantity>3</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9167,8 +9440,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23d</Index>
       </Texture>
+      <SpriteBy>Aurum, Geo</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!\n\nSprite Credits: Aurum, Geo</Description>
+      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!</Description>
       <Quantity>4</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9185,8 +9459,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23d</Index>
       </Texture>
+      <SpriteBy>Aurum, Geo</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!\n\nSprite Credits: Aurum, Geo</Description>
+      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!</Description>
       <Quantity>5</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9203,8 +9478,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23d</Index>
       </Texture>
+      <SpriteBy>Aurum, Geo</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!\n\nSprite Credits: Aurum, Geo</Description>
+      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!</Description>
       <Quantity>6</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9221,8 +9497,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23d</Index>
       </Texture>
+      <SpriteBy>Aurum, Geo</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!\n\nSprite Credits: Aurum, Geo</Description>
+      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!</Description>
       <Quantity>7</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9239,8 +9516,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23d</Index>
       </Texture>
+      <SpriteBy>Aurum, Geo</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!\n\nSprite Credits: Aurum, Geo</Description>
+      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!</Description>
       <Quantity>8</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9257,8 +9535,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23d</Index>
       </Texture>
+      <SpriteBy>Aurum, Geo</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!\n\nSprite Credits: Aurum, Geo</Description>
+      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!</Description>
       <Quantity>9</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9275,8 +9554,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23d</Index>
       </Texture>
+      <SpriteBy>Aurum, Geo</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!\n\nSprite Credits: Aurum, Geo</Description>
+      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!</Description>
       <Quantity>10</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9293,8 +9573,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23d</Index>
       </Texture>
+      <SpriteBy>Aurum, Geo</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!\n\nSprite Credits: Aurum, Geo</Description>
+      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!</Description>
       <Quantity>11</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9311,8 +9592,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23d</Index>
       </Texture>
+      <SpriteBy>Aurum, Geo</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!\n\nSprite Credits: Aurum, Geo</Description>
+      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!</Description>
       <Quantity>12</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9329,8 +9611,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23d</Index>
       </Texture>
+      <SpriteBy>Aurum, Geo</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!\n\nSprite Credits: Aurum, Geo</Description>
+      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!</Description>
       <Quantity>13</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9347,8 +9630,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23d</Index>
       </Texture>
+      <SpriteBy>Aurum, Geo</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!\n\nSprite Credits: Aurum, Geo</Description>
+      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!</Description>
       <Quantity>14</Quantity>
       <ExtraTooltipData>
          <EffectInfo name="Stack limit" description="15"/>
@@ -9365,8 +9649,9 @@
          <File>d2LofiObjEmbed</File>
          <Index>0x23d</Index>
       </Texture>
+      <SpriteBy>Aurum, Geo</SpriteBy>
       <SlotType>10</SlotType>
-      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!\n\nSprite Credits: Aurum, Geo</Description>
+      <Description>A strange object collected from the travels of Craig, Intern of the Mad God, in his mission to craft several mighty abilities for Oryx's use. Collect 15 to exchange for an ability from the Agents of Oryx series!</Description>
       <Quantity>15</Quantity>
       <Activate>MysteryDyes</Activate>
       <ExtraTooltipData>

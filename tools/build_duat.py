@@ -488,8 +488,9 @@ def objects(types, s8, s16, s32, c16, c32):
     sub(e, "ShadowSize", 0)
     out.append(e)
 
-    # the way in, for admins to put down anywhere (`/spawn the duat portal`): the same gateway,
-    # open, no seal across it
+    # the way in: the Mysterious One leaves it on the Black Between's north rim when he fades
+    # (BehaviorDb.BlackBetween.cs), and admins can put it down anywhere (`/spawn the duat
+    # portal`): the same gateway, open, no seal across it
     e = ET.Element("Object", {"type": types.get("The Duat Portal", OBJECT_TYPES), "id": "The Duat Portal"})
     sub(e, "DisplayId", "The Duat")
     sub(e, "Class", "Portal")
@@ -602,43 +603,47 @@ def whites(types, s16):
 
 
 # the keepers' whites (Player.DuatPowers.cs, by their <RelicPower>): name -> (slot, MP, cooldown s,
-# [(stat, amount)], power, description, [activates], [shots], [(tooltip label, text)])
+# [(stat, amount)], power, description, [activates], [shots], [tooltip rows]). A row is
+# (label, value), or (trigger, when, sentence) for a power (client-rs itemtip.rs reads them).
 _SEAL_AURA = {"duration": 4.5, "range": 6.5, "target": "player", "center": "player", "useWisMod": "true"}
 ABILITIES = {
     "Star of the Turning Hours": (25, 100, 3, [("VIT", 12), ("HP", 60), ("MP", 60)], "TurningHours",
-        "The Hour Keeper's star. Thrown, it pours out the keeper's flower where you stand: twenty sparks of "
-        "the hour in four streams, each looping out and back as the flower turns, 200 each through any "
-        "armour. The flower stays where it was cast.",
+        "The Hour Keeper's star, still keeping the hours.",
         [], [mine(0, "Golden Hour", 200, 110, 1400, turn=257, piercing=True)],
-        [("Sparks", "20, in four streams"), ("Flower", "5 sqrs across, where it was cast")]),
+        [("Sparks", "30, in 6 streams"), ("Flower", "5 tiles across, where it was cast"),
+         ("On Use", "Turning Hours", "The keeper's flower opens where you stand, each stream of sparks looping "
+          "out and back as it turns.")]),
     "Cannon of the Star-Forge": (5005, 110, 0, [("VIT", 5), ("WIS", 5), ("DEX", 9), ("HP", 60), ("MP", 60)], "StarForge",
-        "The Starwright's hammer, cast as a cannon. You brace for half a second as its cone glows red-hot "
-        "on the ground ahead, then four waves of forge sparks roll out along it, each between the last "
-        "one's, 64 each through any armour: about 5,000 on a boss you stand on.",
-        [], [mine(0, "Forge Spark", 64, 90, 1100, piercing=True)],
-        [("Brace", "paralysed for 0.5 secs"), ("Waves", "4, of 11 and 10 sparks, 80\u00b0 wide")]),
+        "The Starwright's hammer, cast as a cannon.",
+        [], [mine(0, "Forge Spark", 90, 90, 1100, piercing=True)],
+        [("Brace", "Paralyzed for 0.5s"), ("Waves", "4, of 11 and 10 sparks, 80\u00b0 wide"),
+         ("On Use", "Star-Forge", "You brace as its cone glows red-hot on the ground ahead, then the waves of "
+          "forge sparks roll out along it, each between the last one's: about 7,200 on a boss you stand on.")]),
     "Seal of the Weighing": (12, 100, 0, [("DEX", 10), ("HP", 60), ("MP", 60)], "Weighing",
-        "The Weigher's seal. Its Feather lifts everyone near you: Damaging, Speedy, more Wisdom and a heal, "
-        "as the finest seals give. Used when you're under 30% of your health, its Heart weighs in as well: "
-        "you're healed to full, with more Vitality and health, Damaging and Armored for 6 s. Then the "
-        "heart rests for 30 s.",
+        "The Weigher's seal: the Feather lifts, the Heart weighs.",
         [("GenericActivate", dict(_SEAL_AURA, effect="Damaging", color="0xf2c14e", visualEffect=0)),
          ("GenericActivate", dict(_SEAL_AURA, effect="Speedy", color="0xeaeef6", visualEffect=0)),
          ("StatBoostAura", {"stat": 27, "amount": 10, "duration": 4.5, "range": 6.5, "noStack": "true", "useWisMod": "true"}),
          ("HealNova", {"range": 6.5, "amount": 165, "useWisMod": "true"})],
-        [], [("The heart", "under 30% health: healed to full, +20 VIT, +200 HP, Damaging and Armored for 6 secs; rests 30 secs")]),
+        [], [("On Use", "The Heart \u00b7 under 30% health \u00b7 30s cooldown", "You're healed to full, with +20 "
+              "Vitality and +200 HP, and Damaging and Armored for 6s.")]),
+    # broken, each square of its wall fires three of its shots down a line at the enemy with the
+    # most health near it (Player.DuatPowers.cs WallShatters)
     "Shield of the Broken Wall": (5, 100, 0, [("DEF", 4), ("DEX", 4), ("HP", 80)], "BrokenWall",
-        "The Warden's wall, raised on a shield. A wall of Oryx's marble three squares across rises a square "
-        "in front of you, across your aim, and nothing shoots through it, theirs or yours. It holds back "
-        "500 damage and stands 8 s; the shield is ready again 3 s after it falls.",
-        [], [], [("Wall", "3 sqrs across, holds back 500 damage"), ("Stands", "8 secs; ready 3 secs after it falls")]),
+        "The Warden's wall, raised on a shield.",
+        [], [mine(0, "Seal Slam", 500, 140, 1100, piercing=True)],
+        [("Wall", "3 tiles across, holds back 800 damage, 40 Defense"),
+         ("Stands", "8s; ready again 3s after it falls"),
+         ("On Use", "Broken Wall", "A wall of Oryx's marble rises a tile in front of you, across your aim, and "
+          "nothing shoots through it, theirs or yours."),
+         ("On Use", "Broken Wall \u00b7 if it breaks", "Each of its squares hurls 3 slams of the seal down a "
+          "straight line at the enemy with the most health near it.")]),
     "Scroll of the Ka": (128, 0, 0, [("HP", 30), ("MP", 90), ("WIS", 15)], "Ka",
-        "Having given up all hope of summons, he cloned himself. Two of your ka step out beside you and keep "
-        "close, walking where you walk and firing what you fire, at half the damage. They drink 10 mana a "
-        "second, and none comes back to you while they're out; use the scroll again to send them back. When "
-        "your mana runs dry they fade, and the scroll rests for 8 s.",
-        [], [], [("Clones", "2, at half your damage"), ("Mana", "10 a second while they're out, none regained"),
-                 ("Rest", "8 secs when your mana runs dry")]),
+        "Having given up all hope of summons, he cloned himself.",
+        [], [], [("Clones", "2, at half your damage"), ("Mana", "\u221210 MP a second while they're out, none regained"),
+                 ("Rest", "8s when your mana runs dry"),
+                 ("On Use", "Ka", "Two of your ka step out beside you and keep close, walking where you walk and "
+                  "firing what you fire. Use it again to send them back; when your mana runs dry they fade.")]),
 }
 
 
@@ -659,8 +664,11 @@ def ability(types, s16, name, slot, mp, cooldown, stats, power, text, activates,
         sub(e, "Activate", effect, **attrs)
     if tooltip:
         extra = sub(e, "ExtraTooltipData")
-        for label, value in tooltip:
-            sub(extra, "EffectInfo", name=label, description=value)
+        for info in tooltip:
+            if len(info) == 3:
+                sub(extra, "EffectInfo", name=info[0], when=info[1], description=info[2])
+            else:
+                sub(extra, "EffectInfo", name=info[0], description=info[1])
     for p in shots:
         e.append(p)
     sub(e, "RelicPower", power)

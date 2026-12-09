@@ -634,7 +634,7 @@ impl PetPen {
             ui.label_fit(m, mx, my, w - (mx - x0), font(13.0), true, c);
         }
         if let Some((item, food, xp)) = hover {
-            let mut lines = crate::hud::item_tooltip_pet(ui.data, item, me, crate::hud::SlotKind::Shop, [0; 4], xp);
+            let mut lines = crate::hud::item_tooltip_pet(ui.data, item, me, crate::hud::SlotKind::Shop, xp);
             if food > 0 {
                 lines.push(Line::gap());
                 lines.push(Line::new(&tf!("Food for your pet: +{food}", food = group_digits(food)), 13.0, true, color::GOOD));

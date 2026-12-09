@@ -25,6 +25,12 @@ dotnet test source\Tests                                                        
   `--slot N` adds N, and in a worktree pass `--data-from <main checkout>\source\Redis\data` or it
   starts empty. Play with the Rust client's scripted flags or the bot (client-rs/AGENTS.md,
   "Testing against the servers"); `iso_stack.py stop` when done.
+- **Content generators** (`tools/build_*.py`, named in the first line of what they write) take no
+  arguments: `--help` runs them. Before changing one, rerun it as it is and check
+  `git diff --ignore-cr-at-eol` shows nothing, then restore the files it touched (it writes LF,
+  so git lists them changed). `build_resurrection.py` doesn't reproduce `Resurrection.xml` (hand
+  edits since, and it moves type codes in `resurrection.json`): patch the XML in place.
+  `build_realm_lines.py` stops at import (`draw_king.py`, `KeyError: 'hand'`).
 - **Slow tests:** an `Assert.True(cond, $"...")` message is built every time, even when the check
   passes (a map drawing in one made a 40-seed test take minutes a seed). Build such messages only
   on failure: `if (!cond) Assert.Fail(...)`.
@@ -46,9 +52,8 @@ dotnet test source\Tests                                                        
   through the dungeon may meet none. Count them in a vault instead: `/spawn 10 <monster>`, then
   `/killall <new monster>` 3 s later reports how many came (it works only in your vault).
 - **The Duat** (`/dungeon The Duat`, or `/spawn the duat portal` anywhere, a vault say, as
-  `/spawn the black between portal` puts down the Black Between's) takes admins only
-  (`SealedDungeons.AdminsOnly`): a second test player must be made admin on the stack's Redis,
-  or its portal, `/visit` and `/summon` turn them away. Inside it, `/duat`
+  `/spawn the black between portal` puts down the Black Between's; players come through the
+  portal the Mysterious One leaves when he fades). Inside it, `/duat`
   shows the run; `/duat next
   <part of a keeper's name>` picks the next keeper, `skip` ends Kheperu's boss phase (from his
   first one on, about 22 s after his show of force begins; in his finale, to Dawn at 15%, then to
@@ -198,6 +203,23 @@ dotnet test source\Tests                                                        
   shot named `Snowflake` clashed with a Permapets object): no test catches that. Two objects
   sharing a type code (two branches each taking the next free one) fail `TypeCodeTests`. Some
   tools keep type codes stable for what they write (`tools/<name>/types.json`).
+- **An item's text:** the Rust client lays out every tooltip in one order (the top comment of
+  `client-rs/app/src/itemtip.rs`), working out the numbers itself; the XML only adds to it.
+  `<Description>` is flavour alone, a sentence or two. What the item does beyond its numbers
+  goes in `<ExtraTooltipData>`:
+  - a power: `<EffectInfo name="On Hit" when="Its Name · 10% chance · 6s cooldown"
+    description="What it does."/>`, its name one of `itemtip.rs` `TRIGGERS` or "Every 2nd Shot";
+  - a row: any other name, then `description`; an `EffectInfo` with no name goes on in the row
+    above it;
+  - `name="Details"` for a line under Details, and `<Keyword>Ignores Defense</Keyword>` for a
+    keyword;
+  - `<SpriteBy>` names who drew it.
+
+  Write times as "3s" or "15 min", distances in tiles, and conditions as the game names them
+  (Slowed, Armor Broken). To see the result, `BSK_TIPS=<file> cargo test -p bsk-client --release
+  dumps_item_tooltips -- --ignored` (in `client-rs`) writes every item's tooltip as text
+  (`BSK_TIPS_ONLY="id;id"` for a few). The wiki's gear cards read the same rows
+  (`tools/wiki_gear.py` `tooltip_rows`).
 - **Behaviours:** `logic/db/BehaviorDb.<Area>.cs`, partial classes of `BehaviorDb`, built from
   `logic/behaviors/` and `logic/transitions/`. `ArenaSeason2Tests` fails if a monster the Arena's
   season 2 still fights (`ArenaSeason2.cs`) loses its behaviour, so when you rewrite a dungeon,

@@ -142,7 +142,14 @@ logs the server's ping and the gaps between NewTicks. Its flags:
   shoot at the weapon's rate, use the ability, avoid hurting ground. `--class <name or 0x type>`
   for a new character (by name only the first classes, the Bard and the Vaelith: give the others
   by type, as `0xD24B` for the King, from its `<Object type>`), `--view <tiles>` for its sight. It reads the game's XML from `assets/`
-  beside it, or the repository's.
+  beside it, or the repository's. It uses the ability it has equipped, and `/give` only drops a
+  Soulbound Loot Bag, which the bot doesn't open: to fight with a given item, write it into the
+  character's `items` in the stack's own Redis while it's offline (`HGET char.<account>.<char>
+  items`: two bytes a slot, little-endian, slot 1 the ability), then join with `--char <id>`. The
+  vault's Training Dummy (1,000,000 health, not Invincible) is an enemy too: the bot may fight it
+  rather than what you `/spawn`, and it has the most health of anything there. Every class gets
+  `ServerPlayerShoot`s, so their count at the end doesn't show a power's own shots: to see one
+  fire, put a temporary `Console.WriteLine` in it and read `build/iso<N>/ws/ws.out`.
 - `--enter "Wine Cellar Portal;;Oryx's Sanctuary Portal"`: take the first portal with each id,
   once each (with `/tq` and `/smite` it walks the Oryx chain).
 - `--vault "put <inv> <chest>;take <chest> <inv>;upgrade;buychest [gold];goto x y;wait <s>"`: vault
@@ -151,6 +158,12 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 - `--visit-answer yes|no|wait`: answer `/visit` requests, logging each.
 - `--ping "1;3"`: ping those kinds (0 look, 1 danger, 2 go, 3 loot, 4 help) and log every
   `PingShow`; `--ping ""` only listens.
+- `--death-fame`: ask for the Records' Death fame every 3 s in game and log it (base, total, the
+  bonuses met). `--linger`: stay at the grave as a ghost on dying (the bot says it can, as the
+  client does). A ghost's asks go unanswered (`GhostMessages`), so the last figure logged alive is
+  the one to compare with the death's `/char/fame` (`accountId`, `charId`). To die on cue, a second
+  admin bot in the same realm `/kill <name>`s it; `/killall` outside the vault needs the account's
+  `admin` flag (`HSET account.<id> admin 1`), not only rank 6.
 - `--shots`: log every enemy volley seen (monster, projectile id, count, spread, angle, damage):
   `/spawn` a monster in a `/vault` to check its behaviour. Thrown bombs and other ground blasts aren't shots: their
   bursts show only as `Aoe` in the message counts logged at the end.
@@ -261,7 +274,8 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   `/account/register` (`newGuid`, `newPassword`, `name`) for the bot. The account server allows
   5 new accounts an hour from one address, in memory: past that it answers "Too many new
   accounts" (an HTTP error, which a script may take for no answer), and restarting the stack
-  resets it. Edit a bot's character in Redis (`skin`, `petId`) only while it's offline, or its
+  resets it, as does registering from 127.0.0.1 with another address in `X-Forwarded-For` (counted
+  against that one, as the gateway's are). Edit a bot's character in Redis (`skin`, `petId`) only while it's offline, or its
   next save puts it back; a skin must also be in the account's `skins`
   (`HSET account.<id> skins "\x00\xe1"` through redis-cli's stdin for 0xE100). The glass's big
   view (`--npc ScryingGlass`) takes `--mouse-script` clicks only once it's open, about 5 s after
@@ -270,8 +284,9 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   arrive at (spawn it a step away, or test in the Nexus), and a pet can stand on you, in the vault
   too (Tester's Lil' Oryx, a black horned figure, covered a whole class sprite): step aside first
   (`--hold a:900` after the leading wait) so it trails beside you.
-- **A class Tester has no character of:** the copied data's two slots are full. On the test copy,
-  `/char/delete` one (`guid`, `password`, `charId`), then
+- **A class Tester has no character of:** the copied data's two slots are full ("Too many
+  characters"; a new account has two as well). On the test copy, raise them
+  (`HSET account.<id> maxCharSlot 20`) or `/char/delete` one (`guid`, `password`, `charId`), then
   `bsk-bot --char new --class <name or 0x type>`; `--credentials` then plays it if it comes first
   in `/char/list`.
 - **`--effect` repeats** every half second, so two or three overlap in a shot: judge how heavy an

@@ -825,6 +825,12 @@ body.lb-open { overflow: hidden; }
 .it-line > span { margin-right: 4px; font: 700 .6rem var(--pixel); color: var(--ember); letter-spacing: .08em; text-transform: uppercase; }
 .prose .it-eq { color: var(--good); }
 .prose .it-desc { color: var(--text-muted); font-style: italic; }
+/* an item's own rows (its tooltip's): a heading, its keywords, a power led by its trigger, a detail */
+.prose .it-head { font-weight: 600; color: var(--text); }
+.it-kw { display: flex; flex-wrap: wrap; gap: 4px; }
+.it-kw > span { padding: 0 6px; border: 1px solid var(--line-hi); font-size: .76rem; color: var(--text-dim); }
+.it-power > em { font-style: normal; color: var(--text-muted); }
+.prose .it-detail { font-size: .8rem; color: var(--text-muted); }
 .it-src { display: grid; gap: 2px; margin: 6px 0 0; font-size: .82rem; line-height: 1.4; }
 
 /* the Necromantic items (wiki, {{gen:raise-items}}): a showcase card each, the sprite large in a

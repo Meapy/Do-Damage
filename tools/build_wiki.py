@@ -400,6 +400,7 @@ BOSS_OVERRIDE = {"Tomb of the Ancients": "Tomb Defender", "Elder Tomb of the Anc
                  "Lair of Shaitan": "md1 Head of Shaitan",
                  "Woodland Labyrinth": "Murderous Megamoth", "Magic Woods": "MW Fountain Spirit",
                  "Cave of A Thousand Treasures": "Golden Oryx Effigy", "The Black Between": "The Mysterious One",
+                 "The Duat": "Kheperu, the Many-Formed",
                  "Candyland Hunting Grounds": "Cupcake"}
 BOSS_PROPS = re.compile(r"Spawner|spawner|Wall|Sarcophagus|Present|Chest|Anchor|Gate|Tooky|Totem$")
 EQUIP_SLOTS = set(wd.SLOT_NAMES)
@@ -462,7 +463,19 @@ DUNGEON_FIGHT_NOTES = {
                          "rest of the group: each player has to dodge them. Once the fight starts the bridge falls "
                          "away into the void, all but the landing where players arrive (anyone on it is moved onto "
                          "the platform first): whoever comes late, through /help or the Rift, waits there safely "
-                         "but can't cross until the Mysterious One falls.",
+                         "but can't cross until the Mysterious One falls. When he fades, his Rift on the north rim "
+                         "opens onto the Duat.",
+    "The Duat": "The Black Between: Part II. Kheperu, the Many-Formed, fights from his dais in rounds of boss "
+                "phases (the Two Lights, the Narrow Way, one of his older shapes at random, the Many Forms), and "
+                "between them calls one of his five keepers, in a random order. Each keeper is a trial on its "
+                "own platform against the clock: the Weigher of Stars, the Starwright, the Hour Keeper, the "
+                "Mirror of the Ka and the Warden of the Seal. Each failed trial leaves everyone Unmade, 20% off "
+                "every stat for the rest of the run, and a third failure ends the run. Pets do a tenth of their "
+                "work here. After the last keeper comes his Rebirth. One player faces 60% of the health shown, "
+                "and each player after adds 45%. Each keeper beaten gives everyone there a chance at an "
+                "Infernal Potion and at its own white; Kheperu leaves Infernal and Greater Potions, five "
+                "Unstable Essence beside a Cosmic Anvil, the first time an Essence Stabilizer, and a chance at "
+                "his bow and dagger.",
 }
 
 
@@ -1037,6 +1050,10 @@ class Gen:
         for g in w["goals"]:
             if g not in found:
                 found.append(g)
+        # the Duat's script brings in Kheperu and his keepers, none of them on its map, and its own
+        # code gives their loot (DuatLoot)
+        if wid == "The Duat":
+            found += [m for m in self.d.duat_spoils() if m not in found]
         return found
 
     def boss(self, wid):
@@ -1225,10 +1242,9 @@ class Gen:
                 rows.append(("Its item", ": ".join([bits[0], ", ".join(bits[1:])]) if len(bits) > 1 else bits[0]))
                 if eq:
                     rows.append(("On equip", esc(eq)))
-                for info in ut["el"].iter("EffectInfo"):
-                    name, what = (info.get("name") or "").strip(), (info.get("description") or "").strip()
-                    if name and what and ut["el"].find("RelicPower") is not None:
-                        rows.append(("Power", "<strong>%s</strong>: %s" % (esc(name), esc(what))))
+                if ut["el"].find("RelicPower") is not None:
+                    for trigger, when, what in wiki_gear.tooltip_rows(ut["el"])["powers"]:
+                        rows.append(("Power", "<strong>%s</strong>: %s" % (esc(wiki_gear.power_head(trigger, when)), esc(what))))
             own = [(i, c) for i, c in b["loot"] if i != b.get("item")]
             ut_chance = next((c for i, c in b["loot"] if i == b.get("item")), None)
             # (a cloth's name is a client string, {textiles.Large_Rainbow_Cloth}: its id reads better)
@@ -1326,10 +1342,8 @@ class Gen:
             kind = wd.SLOT_NAMES.get(it["slot"], it["kind"])
             power = []
             if it["el"].find("RelicPower") is not None:
-                for info in it["el"].iter("EffectInfo"):
-                    n, what = (info.get("name") or "").strip(), (info.get("description") or "").strip()
-                    if n and what:
-                        power.append('<p class="nx-power"><span>%s</span>%s</p>' % (esc(n), esc(what)))
+                for trigger, when, what in wiki_gear.tooltip_rows(it["el"])["powers"]:
+                    power.append('<p class="nx-power"><span>%s</span>%s</p>' % (esc(wiki_gear.power_head(trigger, when)), esc(what)))
             base = ""
             if b.get("itemBase"):
                 base = '<p class="nx-base">Built on %s at <b>%s&times;</b> its strength</p>' % (

@@ -59,9 +59,11 @@ namespace WorldServer.logic.behaviors.doomed
             int gained;
             if (_mana)
             {
-                var mp = Math.Min(owner.Mana + amount, owner.Stats[1]);
-                gained = mp - owner.Mana;
-                owner.Mana = mp;
+                // what it really gave: nothing while the Scroll of the Ka's clones are out (the
+                // Mana setter holds it)
+                var before = owner.Mana;
+                owner.Mana = Math.Min(owner.Mana + amount, owner.Stats[1]);
+                gained = owner.Mana - before;
             }
             else
             {

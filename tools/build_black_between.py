@@ -369,69 +369,74 @@ def projectile(types, sheet, name, img, file=SHEET8[0]):
 # name -> (slot type, MP cost, cooldown s, [(stat, amount)], relic power, description, [activates],
 # [projectiles], extra XML tags)
 STAT = {"HP": 0, "MP": 3, "ATT": 20, "DEF": 21, "SPD": 22, "DEX": 28, "VIT": 26, "WIS": 27}
-# a number and its unit stay on one line in the game's tooltips
-def _nb(text):
-    return re.sub(r"(\d) (s|tiles)\b", "\\1\u00a0\\2", text)
-
-
 ITEM_SPECS = {
     "Quiver of the Solar Cyclone": (15, 100, 0, [("ATT", 6), ("DEX", 4)], "SolarCyclone",
-        _nb("Aurel's Solar Cyclone, bound in a quiver. Its arrow is a whirling tornado that flies to where you "
-            "aim, through trees and all else but walls, throwing sunsparks to either side; where it comes "
-            "down, strikes an enemy or meets a wall, it bursts for 4,000 to everything round it and throws "
-            "eight sunsparks of 600 each."),
+        "Aurel's Solar Cyclone, bound in a quiver.",
         [("Shoot", {})],
         [shot(0, "Cyclone Arrow", 680, 90, 1600, 120, cover=True), shot(1, "Cyclone Spark", 600, 90, 900)],
         {"ToCursor": None}),
     "Trinity Trap": (20, 110, 0, [("ATT", 6), ("DEX", 6), ("HP", 25), ("MP", 25)], "TrinityTrap",
-        _nb("Thrown, it opens three times where it lands, each marked on the ground as it comes: Aurel's "
-            "lightning (600, paralysed for 2 s), Vesper's veil (600, slowed for 4 s) and their father's rift "
-            "(400, and 900 more as it bleeds them over 3 s)."),
+        "Thrown, it opens three times where it lands, each marked on the ground as it comes: Aurel's "
+        "lightning, Vesper's veil and their father's rift.",
         [], [], {}),
     "Helm of the Dawn Blade": (16, 90, 3, [("HP", 60), ("MP", 60), ("DEF", 7), ("ATT", 7)], "DawnHelm",
-        _nb("Berserk for everyone near you and speed for you, as the finest helms give. Aurel's three swords "
-            "rise from its crest and fly where you aim, 1,200 each, and every one that strikes heals you for "
-            "6% of the damage it does."),
+        "Aurel's three swords rise from its crest and fly where you aim.",
         [("ConditionEffectAura", {"effect": "Berserk", "duration": 6.5, "range": 7.5}),
          ("ConditionEffectSelf", {"effect": "Speedy", "duration": 6.5}), ("Shoot", {})],
         [shot(0, "Dawnblade", 1200, 140, 900, 120, multi=True)],
         {"NumProjectiles": 3, "ArcGap": 14}),
     "Prism of the Dusk Veil": (22, 85, 0, [("WIS", 8), ("DEX", 8), ("HP", 60), ("MP", 60)], "DuskVeil",
-        _nb("Vesper's veil, cut into a prism. Every decoy it leaves is one of her copies: while it lasts it "
-            "casts her three weaving dusk bolts at the nearest enemy, 320 each through any armour, once a "
-            "second."),
+        "Vesper's veil, cut into a prism.",
         [("Decoy", {"duration": 11, "speed": 1.3, "distance": 9}), ("Teleport", {"maxDistance": 13})],
         [shot(0, "Veil Bolt", 320, 95, 1600, amplitude=WAVE[0], frequency=WAVE[1], piercing=True)], {}),
     "Cloak of the Planar Rift": (13, 100, 1.5, [("SPD", 7), ("DEX", 7)], "PlanarRift",
-        _nb("A step through the Between of up to 13 tiles, unseen for a while after and untouchable for "
-            "1.5 s. Where you land, the ground bursts for 400 as when Aurel lands, ten sunsparks fly out (250 "
-            "each, through any armour) and you are armored for 2 s."),
+        "A step through the Between, and Aurel's landing where you come out.",
         [("ConditionEffectSelf", {"effect": "Invulnerable", "duration": 1.5}),
          ("ConditionEffectSelf", {"effect": "Invisible", "duration": 5.5}), ("Teleport", {"maxDistance": 13})],
         [shot(0, "Cyclone Spark", 250, 110, 700)], {}),
     "Vial of Cascading Dusk": (18, 90, 0, [("ATT", 3), ("WIS", 3)], "CascadeDusk",
-        _nb("Thrown, it splashes where it lands for 400, and 3,000 more over 6 s. The dusk spreads close "
-            "round it, so all of it falls on what it lands on: four splashes for half that, then four more "
-            "for half again, each a shade darker, their poison adding up."),
+        "Vesper's dusk, stoppered. It spreads close round where it lands, each splash a shade darker than "
+        "the last.",
         [], [], {}),
 }
 
 
 # the numbers in the tooltip (ExtraTooltipData) for gear whose ability shoots nothing: without a
 # projectile or an <Activate> with numbers, the client has no damage to show
+# Each row (name, description), or (trigger, when, description) for a power, as the client's
+# tooltip reads them (client-rs itemtip.rs); ("Keyword", text) is a keyword.
 TOOLTIPS = {
+    "Quiver of the Solar Cyclone": [
+        ("On Use", "Solar Cyclone", "Its arrow is a whirling tornado that flies to where you aim, through trees and "
+         "all but walls, throwing sunsparks to either side. Where it comes down, strikes an enemy or meets a wall, it "
+         "bursts for 4,000 to everything round it and throws eight sunsparks of 600 each."),
+    ],
     "Trinity Trap": [
-        ("Lightning", "600, paralysed for 2 secs"),
-        ("Veil", "600, slowed for 4 secs"),
-        ("Rift", "400 + 900 over 3 secs"),
-        ("Radius", "3.5 sqrs (rift 4)"),
+        ("Lightning", "600, Paralyzed for 2s"),
+        ("Veil", "600, Slowed for 4s"),
+        ("Rift", "400, then 900 over 3s"),
+        ("Radius", "3.5 tiles; the rift's 4"),
+    ],
+    "Helm of the Dawn Blade": [
+        ("On Hit", "Dawn Blade", "Each sword that strikes heals you for 6% of the damage it does."),
+    ],
+    "Prism of the Dusk Veil": [
+        ("On Use", "Dusk Veil", "Every decoy it leaves is one of Vesper's copies: while it lasts it casts her three "
+         "weaving dusk bolts at the nearest enemy once a second, 320 each, ignoring Defense."),
+    ],
+    "Cloak of the Planar Rift": [
+        ("On Use", "Planar Rift", "Where you land, the ground bursts for 400, ten sunsparks fly out, 250 each, "
+         "ignoring Defense, and you're Armored for 2s."),
     ],
     "Vial of Cascading Dusk": [
-        ("Splash", "400 + 3,000 over 6 secs"),
-        ("Radius", "2.5 sqrs"),
-        ("4 round it", "200 + 1,500 over 6 secs"),
-        ("4 more", "100 + 750 over 6 secs"),
-        ("", "Damage over time ignores defense"),
+        ("Splash", "400"),
+        ("Poison", "3,000 over 6s"),
+        ("Radius", "2.5 tiles"),
+        ("Then 4 more", "200 and 1,500 over 6s each"),
+        ("Then 4 more", "100 and 750 over 6s each"),
+        ("On one target", "1,600, then 12,000 over 6s"),
+        ("Keyword", "Poison ignores Defense"),
+        ("Keyword", "Stacks"),
     ],
 }
 
@@ -454,8 +459,13 @@ def gear_item(types, sheet, name, spec):
         sub(e, "Activate", effect, **attrs)
     if name in TOOLTIPS:
         extra_data = sub(e, "ExtraTooltipData")
-        for label, text in TOOLTIPS[name]:
-            sub(extra_data, "EffectInfo", name=label, description=text)
+        for row in TOOLTIPS[name]:
+            if row[0] == "Keyword":
+                sub(extra_data, "Keyword", row[1])
+            elif len(row) == 3:
+                sub(extra_data, "EffectInfo", name=row[0], when=row[1], description=row[2])
+            else:
+                sub(extra_data, "EffectInfo", name=row[0], description=row[1])
     for k, v in extra.items():
         sub(e, k, v)                    # None: an empty tag (the quiver's <ToCursor/>)
     for p in shots:
@@ -693,7 +703,9 @@ def objects(types, s8, s16, s32, c8, c32):
     for name, spec in ITEM_SPECS.items():
         out.append(gear_item(types, s16, name, spec))
 
-    # the Rift once he's gone: a locked portal ("Part II: Coming Soon", BehaviorDb.BlackBetween.cs)
+    # the Rift once he's gone, a locked portal ("Part II: Coming Soon") until the Duat opened in
+    # 2.7.3: he leaves the Duat's portal there now (BehaviorDb.BlackBetween.cs). Kept so its type
+    # stays taken.
     e = ET.Element("Object", {"type": types.get("Rift of the Between: Part II", OBJECT_TYPES), "id": "Rift of the Between: Part II"})
     sub(e, "Class", "Portal")
     sub(e, "LockedPortal")

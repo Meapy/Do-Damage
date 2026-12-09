@@ -3362,8 +3362,9 @@
 			<File>lofiObj3</File>
 			<Index>0x59e</Index>
 		</Texture>
+		<SpriteBy>MillSup</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Sprite Credits: MillSup\n\nUnlocks Sir Bagston Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Sir Bagston Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24836">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -4637,8 +4638,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>118</Index>
 		</AnimatedTexture>
+		<SpriteBy>Beige</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Celebrate the 2017 Lunar New Year Skin of the Rooster!\n\nSprite Credits: Beige\n\nUnlocks Fire Rooster Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Celebrate the 2017 Lunar New Year Skin of the Rooster!\n\nUnlocks Fire Rooster Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6591">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -4676,8 +4678,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>119</Index>
 		</AnimatedTexture>
+		<SpriteBy>Beige</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Lucky you! You've been blessed by luck for the entire year of 2017!\n\nSprite Credits: Beige\n\nUnlocks Rooster of Good Fortune Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Lucky you! You've been blessed by luck for the entire year of 2017!\n\nUnlocks Rooster of Good Fortune Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6594">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -4719,8 +4722,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>120</Index>
 		</AnimatedTexture>
+		<SpriteBy>Beige</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Smaller than his Western counterpart, but no less dangerous!\n\nSprite Credits: Beige\n\nUnlocks Mini Chinese Dragon Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Smaller than his Western counterpart, but no less dangerous!\n\nUnlocks Mini Chinese Dragon Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6597">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -4758,8 +4762,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>121</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nmin</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Don't eat me! Don't eat me!\n\nSprite Credits: Nmin\n\nUnlocks Gingerbread Man Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Don't eat me! Don't eat me!\n\nUnlocks Gingerbread Man Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6600">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -4797,8 +4802,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>122</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Little Polaris didn't want to become a boss like Papa Polaris.\n\nSprite Credits: Poshun\n\nUnlocks Mini Polaris Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Little Polaris didn't want to become a boss like Papa Polaris.\n\nUnlocks Mini Polaris Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6603">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -4882,9 +4888,10 @@
 			<File>petsDivine</File>
 			<Index>36</Index>
 		</AnimatedTexture>
+		<SpriteBy>Beige</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Light it up and get ready for the festivities!\n\nSprite Credits: Beige\n\nUnlocks Paper Lantern Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Light it up and get ready for the festivities!\n\nUnlocks Paper Lantern Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6609">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -4926,9 +4933,10 @@
 			<File>petsDivine</File>
 			<Index>37</Index>
 		</AnimatedTexture>
+		<SpriteBy>Beige</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Smaller than his Western counterpart, but no less dangerous!\n\nSprite Credits: Beige\n\nUnlocks Chinese Dragon Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Smaller than his Western counterpart, but no less dangerous!\n\nUnlocks Chinese Dragon Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6612">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5006,8 +5014,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>124</Index>
 		</AnimatedTexture>
+		<SpriteBy>Beige</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Boing Boing!\n\nSprite Credits: Beige\n\nUnlocks White Bounsheep Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Boing Boing!\n\nUnlocks White Bounsheep Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="10913">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5045,8 +5054,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>125</Index>
 		</AnimatedTexture>
+		<SpriteBy>Beige</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Boing Boing!\n\nSprite Credits: Beige\n\nUnlocks Grey Bounsheep Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Boing Boing!\n\nUnlocks Grey Bounsheep Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="10916">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5084,8 +5094,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>126</Index>
 		</AnimatedTexture>
+		<SpriteBy>Beige</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Boing Boing!\n\nSprite Credits: Beige\n\nUnlocks Brown Bounsheep Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Boing Boing!\n\nUnlocks Brown Bounsheep Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="10919">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5124,8 +5135,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>127</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Awe at its wondrous defense!\n\nSprite Credits: Poshun\n\nUnlocks Bes' Artifact Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Awe at its wondrous defense!\n\nUnlocks Bes' Artifact Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="10922">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5164,8 +5176,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>128</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>It shall destroy your foes from their soul to their flesh!\n\nSprite Credits: Poshun\n\nUnlocks Geb's Artifact Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>It shall destroy your foes from their soul to their flesh!\n\nUnlocks Geb's Artifact Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="10925">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5204,8 +5217,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>129</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>It shall make your foes' lethargic lives end much more swiftly!\n\nSprite Credits: Poshun\n\nUnlocks Nut's Artifact Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>It shall make your foes' lethargic lives end much more swiftly!\n\nUnlocks Nut's Artifact Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="10928">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5244,8 +5258,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>130</Index>
 		</AnimatedTexture>
+		<SpriteBy>Fishfishd</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>You hide like cowards... But you can&#8217;t deny its cuteness!\n\nSprite Credits: Fishfishd\n\nUnlocks Mini Sphinx Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>You hide like cowards... But you can&#8217;t deny its cuteness!\n\nUnlocks Mini Sphinx Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19140">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5284,8 +5299,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>131</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Call all your friends to help you pet this little steed!\n\nSprite Credits: Poshun\n\nUnlocks Mini Crystal Steed Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Call all your friends to help you pet this little steed!\n\nUnlocks Mini Crystal Steed Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19142">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5323,8 +5339,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>132</Index>
 		</AnimatedTexture>
+		<SpriteBy>Kingged</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>This little plant loves to chew on insects!\n\nSprite Credits: Kingged\n\nUnlocks Carnivorous Plant Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>This little plant loves to chew on insects!\n\nUnlocks Carnivorous Plant Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19144">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5401,8 +5418,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>134</Index>
 		</AnimatedTexture>
+		<SpriteBy>Beige</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Bueno pa' gozar, Mulata.\n\nSprite Credits: Beige\n\nUnlocks Mr Cactus Jr. Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Bueno pa' gozar, Mulata.\n\nUnlocks Mr Cactus Jr. Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19148">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5440,8 +5458,9 @@
 			<File>petsDivine</File>
 			<Index>38</Index>
 		</AnimatedTexture>
+		<SpriteBy>Beige</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>¡Oye Como Va, Mi ritmo!\n\nSprite Credits: Beige\n\nUnlocks Mr Cactus Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>¡Oye Como Va, Mi ritmo!\n\nUnlocks Mr Cactus Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19150">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5480,8 +5499,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>135</Index>
 		</AnimatedTexture>
+		<SpriteBy>Beige</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>The smallest and fastest Limon alive!\n\nSprite Credits: Beige\n\nUnlocks Mini Limon Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>The smallest and fastest Limon alive!\n\nUnlocks Mini Limon Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19383">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5564,8 +5584,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>136</Index>
 		</AnimatedTexture>
+		<SpriteBy>PoloKai</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Your very own angry Oryx Statue!\n\nSprite Credits: PoloKai\n\nUnlocks Mini Stone Oryx Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Your very own angry Oryx Statue!\n\nUnlocks Mini Stone Oryx Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19462">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5604,8 +5625,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>137</Index>
 		</AnimatedTexture>
+		<SpriteBy>Septr, Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Friendship is magic, especially when your friend is a tiny unicorn!\n\nSprite Credits: Septr, Lovens\n\nUnlocks Mini Gigacorn Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Friendship is magic, especially when your friend is a tiny unicorn!\n\nUnlocks Mini Gigacorn Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19465">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5644,8 +5666,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>138</Index>
 		</AnimatedTexture>
+		<SpriteBy>Septr, Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Warning: too much sweetness!\n\nSprite Credits: Septr, Lovens\n\nUnlocks Mini Creampuff Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Warning: too much sweetness!\n\nUnlocks Mini Creampuff Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19468">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5684,8 +5707,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>139</Index>
 		</AnimatedTexture>
+		<SpriteBy>Septr, Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Grants you one wish, but be careful with what you wish for!\n\nSprite Credits: Septr, Lovens\n\nUnlocks Mini Desire Troll Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Grants you one wish, but be careful with what you wish for!\n\nUnlocks Mini Desire Troll Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19471">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5724,8 +5748,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>140</Index>
 		</AnimatedTexture>
+		<SpriteBy>Septr, Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Your friendly fluffy neighbor.\n\nSprite Credits: Septr, Lovens\n\nUnlocks Mini Rototo Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Your friendly fluffy neighbor.\n\nUnlocks Mini Rototo Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19474">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5763,8 +5788,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>141</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Because snakes weren't terrifying enough without the ability to fly.\n\nSprite Credits: Poshun\n\nUnlocks Mini Flying Stheno Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Because snakes weren't terrifying enough without the ability to fly.\n\nUnlocks Mini Flying Stheno Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19477">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5802,8 +5828,9 @@
 			<File>petsDivine</File>
 			<Index>39</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Whoa, dude! Check out this MAD wave! Cowabunga!\n\nSprite Credits: Poshun\n\nUnlocks Surfing Bro Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Whoa, dude! Check out this MAD wave! Cowabunga!\n\nUnlocks Surfing Bro Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19480">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5841,8 +5868,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>142</Index>
 		</AnimatedTexture>
+		<SpriteBy>Bloodqwen, Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Aye, let's be miserable together!\n\nSprite Credits: Bloodqwen, Poshun\n\nUnlocks Mini Ghost King Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Aye, let's be miserable together!\n\nUnlocks Mini Ghost King Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19503">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5880,8 +5908,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>143</Index>
 		</AnimatedTexture>
+		<SpriteBy>Bloodqwen</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>I do not think. I'm doing my job. I'm your brain. I'm your pet.\n\nSprite Credits: Bloodqwen\n\nUnlocks Robo Brain Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>I do not think. I'm doing my job. I'm your brain. I'm your pet.\n\nUnlocks Robo Brain Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19506">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5919,8 +5948,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>144</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Orange is the best color for true Drake Masters.\n\nSprite Credits: Lovens\n\nUnlocks Baby Orange Drake Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Orange is the best color for true Drake Masters.\n\nUnlocks Baby Orange Drake Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19509">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5958,8 +5988,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>145</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Yellow Drakes hold the power of the sun, so strong that it can hurt.\n\nSprite Credits: Lovens\n\nUnlocks Baby Yellow Drake Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Yellow Drakes hold the power of the sun, so strong that it can hurt.\n\nUnlocks Baby Yellow Drake Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19512">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -5997,8 +6028,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>146</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>This majestic creature is ready to assist you in battle like in good old times.\n\nSprite Credits: Lovens\n\nUnlocks Baby White Drake Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>This majestic creature is ready to assist you in battle like in good old times.\n\nUnlocks Baby White Drake Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19515">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6036,8 +6068,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>147</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Once forgotten and lost in the ancient forests, Green Drakes returned to help players again.\n\nSprite Credits: Lovens\n\nUnlocks Baby Green Drake Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Once forgotten and lost in the ancient forests, Green Drakes returned to help players again.\n\nUnlocks Baby Green Drake Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19518">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6076,8 +6109,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>148</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>This cute manatee is ready to shoot your enemies with 10 billion guns!\n\nSprite Credits: Lovens\n\nUnlocks Baby Leviathan Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>This cute manatee is ready to shoot your enemies with 10 billion guns!\n\nUnlocks Baby Leviathan Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19521">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6115,8 +6149,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>149</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>His ancestors were the first pets who were able to paralyze enemies.\n\nSprite Credits: Lovens\n\nUnlocks Baby Blue Drake Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>His ancestors were the first pets who were able to paralyze enemies.\n\nUnlocks Baby Blue Drake Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19524">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6154,8 +6189,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>150</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Everyone knows that Purple Drakes are better than purple bags!\n\nSprite Credits: Lovens\n\nUnlocks Baby Purple Drake Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Everyone knows that Purple Drakes are better than purple bags!\n\nUnlocks Baby Purple Drake Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19527">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6193,8 +6229,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>151</Index>
 		</AnimatedTexture>
+		<SpriteBy>Spunjah, Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>HP Please!\n\nSprite Credits: Spunjah, Lovens\n\nUnlocks HP Pot Pet Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>HP Please!\n\nUnlocks HP Pot Pet Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19534">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6232,8 +6269,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>152</Index>
 		</AnimatedTexture>
+		<SpriteBy>Spunjah, Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>MP Please!\n\nSprite Credits: Spunjah, Lovens\n\nUnlocks MP Pot Pet Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>MP Please!\n\nUnlocks MP Pot Pet Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19537">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6271,8 +6309,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>153</Index>
 		</AnimatedTexture>
+		<SpriteBy>Kingged</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>By far the most evil thing you will ever encounter.\n\nSprite Credits: Kingged\n\nUnlocks Crowned Penguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>By far the most evil thing you will ever encounter.\n\nUnlocks Crowned Penguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19596">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6311,8 +6350,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>154</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Minions, minions! Get back to your corners! Middle, middle! Damage the boss!\n\nSprite Credits: Poshun\n\nUnlocks Mini Void Entity Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Minions, minions! Get back to your corners! Middle, middle! Damage the boss!\n\nUnlocks Mini Void Entity Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19599">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6350,8 +6390,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>155</Index>
 		</AnimatedTexture>
+		<SpriteBy>PoloKai</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>This little bot loves to slide around!\n\nSprite Credits: PoloKai\n\nUnlocks Hoverbot Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>This little bot loves to slide around!\n\nUnlocks Hoverbot Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19602">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6389,8 +6430,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>156</Index>
 		</AnimatedTexture>
+		<SpriteBy>WunderWafe</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>He seems a bit ruff around the edges, but don't worry his bark is worse than his bite!\n\nSprite Credits: WunderWafe\n\nUnlocks Zombie Dog Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>He seems a bit ruff around the edges, but don't worry his bark is worse than his bite!\n\nUnlocks Zombie Dog Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19605">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6428,8 +6470,9 @@
 			<File>petsDivine</File>
 			<Index>40</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>This whale be the biggest catch yet!\n\nSprite Credits: Poshun\n\nUnlocks Green Whale Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>This whale be the biggest catch yet!\n\nUnlocks Green Whale Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19608">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6467,8 +6510,9 @@
 			<File>petsDivine</File>
 			<Index>41</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Everyone hail to the Mad God's song!\n\nSprite Credits: Poshun\n\nUnlocks Pumpking's Head Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Everyone hail to the Mad God's song!\n\nUnlocks Pumpking's Head Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19611">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6506,8 +6550,9 @@
 			<File>petsDivine</File>
 			<Index>42</Index>
 		</AnimatedTexture>
+		<SpriteBy>Phops</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>His mane may be fluffy, but his tail stings like hell!\n\nSprite Credits: Phops\n\nUnlocks Manticore Skin of the Feline family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>His mane may be fluffy, but his tail stings like hell!\n\nUnlocks Manticore Skin of the Feline family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19626">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6545,8 +6590,9 @@
 			<File>petsDivine</File>
 			<Index>43</Index>
 		</AnimatedTexture>
+		<SpriteBy>Phops</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>When pigs fly! When pigs fly! Pigs already fly, what now?\n\nSprite Credits: Phops\n\nUnlocks Flying Pig Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>When pigs fly! When pigs fly! Pigs already fly, what now?\n\nUnlocks Flying Pig Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19629">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6584,8 +6630,9 @@
 			<File>petsDivine</File>
 			<Index>44</Index>
 		</AnimatedTexture>
+		<SpriteBy>Phops</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Two heads, twice as dangerous!\n\nSprite Credits: Phops\n\nUnlocks Double Viper Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Two heads, twice as dangerous!\n\nUnlocks Double Viper Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19632">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6623,8 +6670,9 @@
 			<File>petsDivine</File>
 			<Index>45</Index>
 		</AnimatedTexture>
+		<SpriteBy>Beige</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Legends say that staring into a hellhound's eyes three times or more will ensure a swift death.\n\nSprite Credits: Beige\n\nUnlocks Black Hellhound Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Legends say that staring into a hellhound's eyes three times or more will ensure a swift death.\n\nUnlocks Black Hellhound Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19635">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6662,8 +6710,9 @@
 			<File>petsDivine</File>
 			<Index>46</Index>
 		</AnimatedTexture>
+		<SpriteBy>Phops</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Okay, who let Craig in the Chimera Laboratory again? What even is that thing?\n\nSprite Credits: Phops\n\nUnlocks Deerigator Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Okay, who let Craig in the Chimera Laboratory again? What even is that thing?\n\nUnlocks Deerigator Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19638">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6740,8 +6789,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>158</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Ah, fresh meat for my pumpkin!\n\nSprite Credits: Lovens\n\nUnlocks Hungry Pumpkin Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Ah, fresh meat for my pumpkin!\n\nUnlocks Hungry Pumpkin Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19644">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6779,8 +6829,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>159</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Lil' Ghost's big brother.\n\nSprite Credits: Lovens\n\nUnlocks Evil Ghost Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Lil' Ghost's big brother.\n\nUnlocks Evil Ghost Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19647">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6818,8 +6869,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>160</Index>
 		</AnimatedTexture>
+		<SpriteBy>Gpc</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Are you lost? Boo!\n\nSprite Credits: Gpc\n\nUnlocks Spooky Boi Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Are you lost? Boo!\n\nUnlocks Spooky Boi Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19650">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6857,8 +6909,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>161</Index>
 		</AnimatedTexture>
+		<SpriteBy>Raikovm</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Your daily reminder about the most exciting moments of this game!\n\nSprite Credits: Raikovm\n\nUnlocks Walking Grave Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Your daily reminder about the most exciting moments of this game!\n\nUnlocks Walking Grave Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="19653">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6896,8 +6949,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>162</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Rolling around, to the godland ground! Got levels to reach, gotta follow my fame train!\n\nSprite Credits: Poshun\n\nUnlocks Autumn Hedgehog Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Rolling around, to the godland ground! Got levels to reach, gotta follow my fame train!\n\nUnlocks Autumn Hedgehog Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6054">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6938,8 +6992,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>163</Index>
 		</AnimatedTexture>
+		<SpriteBy>PoloKai</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Ghost Ship has entered your vault ...... in model size.\n\nSprite Credits: PoloKai\n\nUnlocks Mini Ghost Ship Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Ghost Ship has entered your vault ...... in model size.\n\nUnlocks Mini Ghost Ship Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6057">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -6979,8 +7034,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>164</Index>
 		</AnimatedTexture>
+		<SpriteBy>PoloKai</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>The latest product from the Nexus Model Shop, it'll look great in your vault!\n\nSprite Credits: PoloKai\n\nUnlocks Mini Model Ship Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>The latest product from the Nexus Model Shop, it'll look great in your vault!\n\nUnlocks Mini Model Ship Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6066">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7018,8 +7074,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>165</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>This humanoid mech, modeled after a priest, was once quite a popular product, back when healing fountains in the Nexus didn't exist.\n\nSprite Credits: Poshun\n\nUnlocks Healbot Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>This humanoid mech, modeled after a priest, was once quite a popular product, back when healing fountains in the Nexus didn't exist.\n\nUnlocks Healbot Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6069">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7064,8 +7121,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>166</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Sweet and deadly.\n\nSprite Credits: Lovens\n\nUnlocks Sugar Skull Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Sweet and deadly.\n\nUnlocks Sugar Skull Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6072">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7110,8 +7168,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>167</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>No estaba muerto, andaba de parranda.\n\nSprite Credits: Lovens\n\nUnlocks Señor Skeleton Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>No estaba muerto, andaba de parranda.\n\nUnlocks Señor Skeleton Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6081">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7156,8 +7215,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>168</Index>
 		</AnimatedTexture>
+		<SpriteBy>WunderWafe</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Cousin to the Flying Brain, he's got an eye on you!\n\nSprite Credits: WunderWafe\n\nUnlocks Flying Eyeball Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Cousin to the Flying Brain, he's got an eye on you!\n\nUnlocks Flying Eyeball Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6084">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7195,8 +7255,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>169</Index>
 		</AnimatedTexture>
+		<SpriteBy>UIPY</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>After decades of being used for misdeeds, crafting harmful potions and dangerous spells, the witches brought the cauldron to life.\n\nSprite Credits: UIPY\n\nUnlocks Mini Cauldron Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>After decades of being used for misdeeds, crafting harmful potions and dangerous spells, the witches brought the cauldron to life.\n\nUnlocks Mini Cauldron Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6087">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7234,8 +7295,9 @@
 			<File>petsDivine</File>
 			<Index>47</Index>
 		</AnimatedTexture>
+		<SpriteBy>Dappertron</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Nothing can beat this dead horse!\n\nSprite Credits: Dappertron\n\nUnlocks Doom's Steed Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Nothing can beat this dead horse!\n\nUnlocks Doom's Steed Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6096">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7273,8 +7335,9 @@
 			<File>petsDivine</File>
 			<Index>48</Index>
 		</AnimatedTexture>
+		<SpriteBy>Dappertron</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Never laugh at live dragons, especially if they're not.\n\nSprite Credits: Dappertron\n\nUnlocks Lichwyrm Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Never laugh at live dragons, especially if they're not.\n\nUnlocks Lichwyrm Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6099">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7312,8 +7375,9 @@
 			<File>petsDivine</File>
 			<Index>49</Index>
 		</AnimatedTexture>
+		<SpriteBy>UIPY</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>After decades of being used for misdeeds, crafting harmful potions and dangerous spells, the witches brought the cauldron to life.\n\nSprite Credits: UIPY\n\nUnlocks Cauldron Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>After decades of being used for misdeeds, crafting harmful potions and dangerous spells, the witches brought the cauldron to life.\n\nUnlocks Cauldron Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6102">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7351,8 +7415,9 @@
 			<File>petsDivine</File>
 			<Index>50</Index>
 		</AnimatedTexture>
+		<SpriteBy>Squzavvvv</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>"A hero is never truly happy until it is loved by a pet."\n\nSprite Credits: Squzavvvv\n\nUnlocks King Skin of the Toys Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>"A hero is never truly happy until it is loved by a pet."\n\nUnlocks King Skin of the Toys Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24603">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7390,8 +7455,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>170</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>How did this sea slurp manage to wear a hat, anyway?\n\nSprite Credits: Poshun\n\nUnlocks Festive Slurp Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>How did this sea slurp manage to wear a hat, anyway?\n\nUnlocks Festive Slurp Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24606">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7429,8 +7495,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>171</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>By far the cutest thing you will ever encounter.\n\nSprite Credits: Lovens\n\nUnlocks Holiday Penguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>By far the cutest thing you will ever encounter.\n\nUnlocks Holiday Penguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24610">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7468,8 +7535,9 @@
 			<File>petsDivine</File>
 			<Index>51</Index>
 		</AnimatedTexture>
+		<SpriteBy>WunderWafe</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>A young elk in its prime!\n\nSprite Credits: WunderWafe\n\nUnlocks Young Elk Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A young elk in its prime!\n\nUnlocks Young Elk Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24613">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7507,8 +7575,9 @@
 			<File>petsDivine</File>
 			<Index>52</Index>
 		</AnimatedTexture>
+		<SpriteBy>WunderWafe</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>You have been very, very naughty indeed...\n\nSprite Credits: WunderWafe\n\nUnlocks Krampus Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>You have been very, very naughty indeed...\n\nUnlocks Krampus Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24616">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7546,8 +7615,9 @@
 			<File>petsDivine</File>
 			<Index>53</Index>
 		</AnimatedTexture>
+		<SpriteBy>Ruandrs</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Whoooa?! A M-m-monster?!\n\nSprite Credits: Ruandrs\n\nUnlocks Egg Monster Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Whoooa?! A M-m-monster?!\n\nUnlocks Egg Monster Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24649">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7585,8 +7655,9 @@
 			<File>petsDivine</File>
 			<Index>54</Index>
 		</AnimatedTexture>
+		<SpriteBy>Dappertron</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Strut your stuff and shake your tail feathers!\n\nSprite Credits: Dappertron\n\nUnlocks Peacock Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Strut your stuff and shake your tail feathers!\n\nUnlocks Peacock Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24652">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7624,8 +7695,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>172</Index>
 		</AnimatedTexture>
+		<SpriteBy>PoloKai</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Looks like this Mini Bot found a way to improve its mobility!\n\nSprite Credits: PoloKai\n\nUnlocks Tricycle Bot Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Looks like this Mini Bot found a way to improve its mobility!\n\nUnlocks Tricycle Bot Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24655">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7663,8 +7735,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>173</Index>
 		</AnimatedTexture>
+		<SpriteBy>Ruandrs</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>This incredibly fast gnome really loves candy!\n\nSprite Credits: Ruandrs\n\nUnlocks Mini Candy Gnome Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>This incredibly fast gnome really loves candy!\n\nUnlocks Mini Candy Gnome Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24658">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7703,8 +7776,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>174</Index>
 		</AnimatedTexture>
+		<SpriteBy>Ruandrs</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>A small sample of a scary mummy!\n\nSprite Credits: Ruandrs\n\nUnlocks Lil' Mummy Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A small sample of a scary mummy!\n\nUnlocks Lil' Mummy Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24661">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7742,8 +7816,9 @@
 			<File>petsDivine</File>
 			<Index>55</Index>
 		</AnimatedTexture>
+		<SpriteBy>Phops</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>65 MYA. Never forget.\n\nSprite Credits: Phops\n\nUnlocks Parasaurolophus Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>65 MYA. Never forget.\n\nUnlocks Parasaurolophus Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24664">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7781,8 +7856,9 @@
 			<File>petsDivine</File>
 			<Index>56</Index>
 		</AnimatedTexture>
+		<SpriteBy>Phops</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>65 MYA. Never forget.\n\nSprite Credits: Phops\n\nUnlocks Lambeosaurus Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>65 MYA. Never forget.\n\nUnlocks Lambeosaurus Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24667">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7820,8 +7896,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>176</Index>
 		</AnimatedTexture>
+		<SpriteBy>Smoothos</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Anything for my queen.\n\nSprite Credits: Smoothos\n\nUnlocks Guiding Spirit Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Anything for my queen.\n\nUnlocks Guiding Spirit Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24690">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7859,8 +7936,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>177</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Love is the only force capable of transforming an enemy into a friend.\n\nSprite Credits: Lovens\n\nUnlocks Red Heart Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Love is the only force capable of transforming an enemy into a friend.\n\nUnlocks Red Heart Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24724">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7898,8 +7976,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>178</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Love is the only force capable of transforming an enemy into a friend.\n\nSprite Credits: Lovens\n\nUnlocks Pink Heart Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Love is the only force capable of transforming an enemy into a friend.\n\nUnlocks Pink Heart Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24727">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7937,8 +8016,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>179</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Trustful winged friend of many Greek gods. Even though he looks young, he can help you a lot!\n\nSprite Credits: Lovens\n\nUnlocks Mini Pegasus Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Trustful winged friend of many Greek gods. Even though he looks young, he can help you a lot!\n\nUnlocks Mini Pegasus Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24730">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -7976,8 +8056,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>180</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Never stop searching for your true love, even if you need to kiss a thousand frogs to find it!\n\nSprite Credits: Lovens\n\nUnlocks Prince Frog Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Never stop searching for your true love, even if you need to kiss a thousand frogs to find it!\n\nUnlocks Prince Frog Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="24733">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8015,8 +8096,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>181</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Goes without a tank, but can make you super tanky if you feed it properly!\n\nSprite Credits: Lovens\n\nUnlocks Goldfish Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Goes without a tank, but can make you super tanky if you feed it properly!\n\nUnlocks Goldfish Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="25094">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8054,8 +8136,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>182</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Treat this pet with special love and care, it can't stand a betrayal.\n\nSprite Credits: Lovens\n\nUnlocks Lovebird Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Treat this pet with special love and care, it can't stand a betrayal.\n\nUnlocks Lovebird Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="25088">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8095,7 +8178,7 @@
 			<Index>183</Index>
 		</AnimatedTexture>
 		<SlotType>10</SlotType>
-		<Description>\nUnlocks Rat Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Rat Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="25091">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8133,8 +8216,9 @@
 			<File>petsDivine</File>
 			<Index>57</Index>
 		</AnimatedTexture>
+		<SpriteBy>Phops</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>One flap of these wings can create a hurricane on the other side Skin of the world.\n\nSprite Credits: Phops\n\nUnlocks Giant Monarch Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>One flap of these wings can create a hurricane on the other side Skin of the world.\n\nUnlocks Giant Monarch Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="25097">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8172,8 +8256,9 @@
 			<File>petsDivine</File>
 			<Index>58</Index>
 		</AnimatedTexture>
+		<SpriteBy>Dappertron</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>There has never been a gooder boy in a thousand dynasties.\n\nSprite Credits: Dappertron\n\nUnlocks Zodiac Dog Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>There has never been a gooder boy in a thousand dynasties.\n\nUnlocks Zodiac Dog Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="25100">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8211,8 +8296,9 @@
 			<File>petsDivine</File>
 			<Index>59</Index>
 		</AnimatedTexture>
+		<SpriteBy>Santeripe</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>A giant plush dinosaur brought to life through nefarious rituals - also doubles as a beanbag chair!\n\nSprite Credits: Santeripe\n\nUnlocks Floomp Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A giant plush dinosaur brought to life through nefarious rituals - also doubles as a beanbag chair!\n\nUnlocks Floomp Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9163">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8250,8 +8336,9 @@
 			<File>petsDivine</File>
 			<Index>60</Index>
 		</AnimatedTexture>
+		<SpriteBy>Piggby</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>A mythical mammoth whose flame strikes fear into even the most stalwart armies - now, its will is your command.\n\nSprite Credits: Piggby\n\nUnlocks Vermilion Dragon Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A mythical mammoth whose flame strikes fear into even the most stalwart armies - now, its will is your command.\n\nUnlocks Vermilion Dragon Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9167">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8289,8 +8376,9 @@
 			<File>petsDivine</File>
 			<Index>61</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>A magical golden statue of Capricorn, brought to life with divine Ambrosia.\n\nSprite Credits: Lovens\n\nUnlocks Golden Capricorn Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A magical golden statue of Capricorn, brought to life with divine Ambrosia.\n\nUnlocks Golden Capricorn Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9171">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8328,8 +8416,9 @@
 			<File>petsDivine</File>
 			<Index>62</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>A magical golden statue of Sagittarius, brought to life with divine Ambrosia.\n\nSprite Credits: Lovens\n\nUnlocks Golden Sagittarius Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A magical golden statue of Sagittarius, brought to life with divine Ambrosia.\n\nUnlocks Golden Sagittarius Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9174">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8367,8 +8456,9 @@
 			<File>petsDivine</File>
 			<Index>63</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>A magical golden statue of Aquarius, brought to life with divine Ambrosia.\n\nSprite Credits: Lovens\n\nUnlocks Golden Aquarius Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A magical golden statue of Aquarius, brought to life with divine Ambrosia.\n\nUnlocks Golden Aquarius Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9177">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8406,8 +8496,9 @@
 			<File>petsDivine</File>
 			<Index>64</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>This mythical beast is enchanted to survive both on land and in the ocean and will follow you around wherever you go.\n\nSprite Credits: Lovens\n\nUnlocks Capricorn Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>This mythical beast is enchanted to survive both on land and in the ocean and will follow you around wherever you go.\n\nUnlocks Capricorn Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9180">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8445,8 +8536,9 @@
 			<File>petsDivine</File>
 			<Index>65</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>A traveller from places far beyond our imagination can reach, she can shoot that arrow so fast that it will reach the stars.\n\nSprite Credits: Lovens\n\nUnlocks Sagittarius Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A traveller from places far beyond our imagination can reach, she can shoot that arrow so fast that it will reach the stars.\n\nUnlocks Sagittarius Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9183">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8484,8 +8576,9 @@
 			<File>petsDivine</File>
 			<Index>66</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>If there's magic in this realm, it's contained in water.\n\nSprite Credits: Lovens\n\nUnlocks Aquarius Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>If there's magic in this realm, it's contained in water.\n\nUnlocks Aquarius Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9187">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8523,8 +8616,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>184</Index>
 		</AnimatedTexture>
+		<SpriteBy>Ruandrs</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>It just can't stop bouncing!\n\nSprite Credits: Ruandrs\n\nUnlocks Bouncing Slime Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>It just can't stop bouncing!\n\nUnlocks Bouncing Slime Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9190">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8562,8 +8656,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>185</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Catch it before it runs away!\n\nSprite Credits: Lovens\n\nUnlocks Mini Pot Of Gold Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Catch it before it runs away!\n\nUnlocks Mini Pot Of Gold Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9193">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8640,8 +8735,9 @@
 			<File>petsDivine</File>
 			<Index>67</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Unfortunately, he doesn't make cat noises while he blazes off into the stars.\n\nSprite Credits: Poshun\n\nUnlocks Rainbow Rocketeer Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unfortunately, he doesn't make cat noises while he blazes off into the stars.\n\nUnlocks Rainbow Rocketeer Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9199">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8679,8 +8775,9 @@
 			<File>petsDivine</File>
 			<Index>69</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Blue blue blue canary - tweet tweet tweet - the whole day long.\n\nSprite Credits: Lovens\n\nUnlocks Tuxedo Bird Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Blue blue blue canary - tweet tweet tweet - the whole day long.\n\nUnlocks Tuxedo Bird Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9252">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8718,8 +8815,9 @@
 			<File>petsDivine</File>
 			<Index>70</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>How many shrimps do you have to eat before you make your skin turn pink?\n\nSprite Credits: Lovens\n\nUnlocks Flamingo Skin of the Exotic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>How many shrimps do you have to eat before you make your skin turn pink?\n\nUnlocks Flamingo Skin of the Exotic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9255">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8757,8 +8855,9 @@
 			<File>petsDivine</File>
 			<Index>71</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>I was going to help you get loot, but you weren't heron time.\n\nSprite Credits: Lovens\n\nUnlocks Heron Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>I was going to help you get loot, but you weren't heron time.\n\nUnlocks Heron Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9258">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8796,8 +8895,9 @@
 			<File>petsDivine</File>
 			<Index>72</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Won't you pray to God for divine grace?\n\nSprite Credits: Nazoado\n\nUnlocks Angelic Drake Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Won't you pray to God for divine grace?\n\nUnlocks Angelic Drake Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9261">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8835,8 +8935,9 @@
 			<File>petsDivine</File>
 			<Index>73</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Why don't you trade with demons?\n\nSprite Credits: Nazoado\n\nUnlocks Demonic Drake Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Why don't you trade with demons?\n\nUnlocks Demonic Drake Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9264">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8874,8 +8975,9 @@
 			<File>petsDivine</File>
 			<Index>74</Index>
 		</AnimatedTexture>
+		<SpriteBy>Piggby</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>This vigilant guardian is powered by the stuff of stars, its blade ablaze with searing plasma.\n\nSprite Credits: Piggby\n\nUnlocks Fusion Golem Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>This vigilant guardian is powered by the stuff of stars, its blade ablaze with searing plasma.\n\nUnlocks Fusion Golem Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9267">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8913,8 +9015,9 @@
 			<File>petsDivine</File>
 			<Index>75</Index>
 		</AnimatedTexture>
+		<SpriteBy>Piggby</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>A docile creature that brings with it the light of a thousand suns.\n\nSprite Credits: Piggby\n\nUnlocks Vibrant Seadragon Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A docile creature that brings with it the light of a thousand suns.\n\nUnlocks Vibrant Seadragon Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9270">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8952,8 +9055,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>188</Index>
 		</AnimatedTexture>
+		<SpriteBy>Santeripe</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Coal-powered and a hundred times cooler than a regular spider.\n\nSprite Credits: Santeripe\n\nUnlocks Arthro-bot Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Coal-powered and a hundred times cooler than a regular spider.\n\nUnlocks Arthro-bot Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9273">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -8991,8 +9095,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>189</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>While not nearly as buff as the real Biff, he's just as protective of his precious colored eggs.\n\nSprite Credits: Nazoado\n\nUnlocks Mini Biff Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>While not nearly as buff as the real Biff, he's just as protective of his precious colored eggs.\n\nUnlocks Mini Biff Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9276">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9030,8 +9135,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>190</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Tame it early and it won't join the evil chicken army!\n\nSprite Credits: Lovens\n\nUnlocks Newborn Chick Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Tame it early and it won't join the evil chicken army!\n\nUnlocks Newborn Chick Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9279">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9069,8 +9175,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>191</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>¡Ay, caramba!\n\nSprite Credits: Lovens\n\nUnlocks Amazon Skin of the Exotic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>¡Ay, caramba!\n\nUnlocks Amazon Skin of the Exotic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9282">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9108,8 +9215,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>192</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>He just can't stop raven.\n\nSprite Credits: Lovens\n\nUnlocks Party Crow Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>He just can't stop raven.\n\nUnlocks Party Crow Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9285">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9147,8 +9255,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>193</Index>
 		</AnimatedTexture>
+		<SpriteBy>Santeripe</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>The Ambrosia it stores in its abdomen is used as fuel.\n\nSprite Credits: Santeripe\n\nUnlocks Honey-bot Ant Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>The Ambrosia it stores in its abdomen is used as fuel.\n\nUnlocks Honey-bot Ant Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9288">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9187,8 +9296,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>194</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>She is a great swimmer.\n\nSprite Credits: Poshun\n\nUnlocks Fountain Child Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>She is a great swimmer.\n\nUnlocks Fountain Child Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9291">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9226,8 +9336,9 @@
 			<File>petsDivine</File>
 			<Index>76</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>A distant relative Skin of the scorpion queens found on the shorelines.\n\nSprite Credits: Poshun\n\nUnlocks Desert Scorpion Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A distant relative Skin of the scorpion queens found on the shorelines.\n\nUnlocks Desert Scorpion Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9294">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9265,8 +9376,9 @@
 			<File>petsDivine</File>
 			<Index>77</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Giant centipedes share their territories with spider queens. Despite its impressive length, it&#8217;s a nimble navigator... And can be highly venomous.\n\nSprite Credits: Poshun\n\nUnlocks Giant Centipede Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Giant centipedes share their territories with spider queens. Despite its impressive length, it&#8217;s a nimble navigator... And can be highly venomous.\n\nUnlocks Giant Centipede Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9297">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9304,8 +9416,9 @@
 			<File>petsDivine</File>
 			<Index>78</Index>
 		</AnimatedTexture>
+		<SpriteBy>Poshun</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>A divine serpent that takes on a peaceful appearance with its beautiful silver scales and angelic wings. When threatened, its fangs are able to release a venom similar to that of a baneserpent.\n\nSprite Credits: Poshun\n\nUnlocks Silver Sky Serpent Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A divine serpent that takes on a peaceful appearance with its beautiful silver scales and angelic wings. When threatened, its fangs are able to release a venom similar to that of a baneserpent.\n\nUnlocks Silver Sky Serpent Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9300">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9343,8 +9456,9 @@
 			<File>petsDivine</File>
 			<Index>79</Index>
 		</AnimatedTexture>
+		<SpriteBy>Piggby</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Your very own portable lamp! Just watch out for its teeth.\n\nSprite Credits: Piggby\n\nUnlocks Twilight Angler Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Your very own portable lamp! Just watch out for its teeth.\n\nUnlocks Twilight Angler Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9305">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9382,8 +9496,9 @@
 			<File>petsDivine</File>
 			<Index>80</Index>
 		</AnimatedTexture>
+		<SpriteBy>Piggby</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Well, it looks like SOMEONE skipped leg day.\n\nSprite Credits: Piggby\n\nUnlocks Abyss Goliath Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Well, it looks like SOMEONE skipped leg day.\n\nUnlocks Abyss Goliath Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9308">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9422,8 +9537,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>195</Index>
 		</AnimatedTexture>
+		<SpriteBy>Santeripe</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Kawaii horror Skin of the deep.\n\nSprite Credits: Santeripe\n\nUnlocks Axolotl Skin of the Exotic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Kawaii horror Skin of the deep.\n\nUnlocks Axolotl Skin of the Exotic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="606">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9461,8 +9577,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>219</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Don't crush ladybugs, they grant you fortune!\n\nSprite Credits: Nazoado\n\nUnlocks Ladybug Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Don't crush ladybugs, they grant you fortune!\n\nUnlocks Ladybug Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="5886">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9500,8 +9617,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>220</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>One day a morpho, frolicking in the wind, came into my sight.\n\nSprite Credits: Nazoado\n\nUnlocks Morpho Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>One day a morpho, frolicking in the wind, came into my sight.\n\nUnlocks Morpho Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="28813">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9539,8 +9657,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>221</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Does it seem to have poison...?\n\nSprite Credits: Nazoado\n\nUnlocks Zebra Spider Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Does it seem to have poison...?\n\nUnlocks Zebra Spider Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="3686">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9579,8 +9698,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>222</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Well, somewhat I feel evil somethings into this larva...\n\nSprite Credits: Nazoado\n\nUnlocks Violet Larva Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Well, somewhat I feel evil somethings into this larva...\n\nUnlocks Violet Larva Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="3689">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9619,8 +9739,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>218</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>It munches leaves.\n\nSprite Credits: Nazoado\n\nUnlocks Verdant Larva Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>It munches leaves.\n\nUnlocks Verdant Larva Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="5883">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9658,8 +9779,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>198</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Platypus Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Platypus Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="3012">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9698,8 +9820,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>197</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Seal Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Seal Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="3597">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9737,8 +9860,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>199</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Warlus Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Warlus Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="3015">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9777,8 +9901,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>200</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Blue Jay Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Blue Jay Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="3515">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9816,8 +9941,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>201</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Vulture Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Vulture Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="3518">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9855,8 +9981,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>202</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Cockatoo Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Cockatoo Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="1900">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9894,8 +10021,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>203</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Brown Bulldog Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Brown Bulldog Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="8593">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9933,8 +10061,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>204</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks White Bulldog Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks White Bulldog Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="8596">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -9972,8 +10101,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>205</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Dingo Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Dingo Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="8599">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -10012,8 +10142,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>206</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Kiwi Skin of the Exotic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Kiwi Skin of the Exotic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="3660">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -10051,8 +10182,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>207</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Red Parrot Skin of the Exotic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Red Parrot Skin of the Exotic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="8662">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -10090,8 +10222,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>208</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Cow Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Cow Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6075">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -10129,8 +10262,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>209</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks White Duck Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks White Duck Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6078">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -10168,8 +10302,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>210</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Cheetah Skin of the Feline family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Cheetah Skin of the Feline family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="8709">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -10207,8 +10342,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>211</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Jaguar Skin of the Feline family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Jaguar Skin of the Feline family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="8712">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -10246,8 +10382,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>212</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Little Tiger Skin of the Feline family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Little Tiger Skin of the Feline family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6091">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -10286,8 +10423,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>213</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Worm Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Worm Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6094">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -10325,8 +10463,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>214</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Blue Butterfly Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Blue Butterfly Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="4091">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -10364,8 +10503,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>215</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Pink Butterfly Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Pink Butterfly Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="4094">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -10403,8 +10543,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>216</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Bear Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Bear Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6379">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -10442,8 +10583,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>217</Index>
 		</AnimatedTexture>
+		<SpriteBy>Uomo</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Uomo\n\nUnlocks Moose Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Moose Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6382">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -10481,8 +10623,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>196</Index>
 		</AnimatedTexture>
+		<SpriteBy>Santeripe</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>There's a pig in my boot!\n\nSprite Credits: Santeripe\n\nUnlocks Pigboot Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>There's a pig in my boot!\n\nUnlocks Pigboot Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="2382">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -10520,8 +10663,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>223</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Rolling rolling...\n\nSprite Credits: Nazoado\n\nUnlocks Pillbug Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Rolling rolling...\n\nUnlocks Pillbug Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="8389">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11047,8 +11191,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>226</Index>
 		</AnimatedTexture>
+		<SpriteBy>Tero</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Rook no further!\n\nSprite Credits: Tero\n\nUnlocks Golden Chess Piece Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Rook no further!\n\nUnlocks Golden Chess Piece Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="29351">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11087,9 +11232,10 @@
 			<File>petsDivine</File>
 			<Index>81</Index>
 		</AnimatedTexture>
+		<SpriteBy>Dappertron</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Yes that's right, ALL the way down.\n\nSprite Credits: Dappertron\n\nUnlocks World Turtles Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Yes that's right, ALL the way down.\n\nUnlocks World Turtles Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="25609">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11128,8 +11274,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>227</Index>
 		</AnimatedTexture>
+		<SpriteBy>Dappertron</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Surprisingly buoyant, all things considered.\n\nSprite Credits: Dappertron\n\nUnlocks Skelly Penguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Surprisingly buoyant, all things considered.\n\nUnlocks Skelly Penguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="14096">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11168,9 +11315,10 @@
 			<File>petsDivine</File>
 			<Index>82</Index>
 		</AnimatedTexture>
+		<SpriteBy>Dappertron</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>"Nature's" "perfect" predator.\n\nSprite Credits: Dappertron\n\nUnlocks Reticulated Longuin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>"Nature's" "perfect" predator.\n\nUnlocks Reticulated Longuin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="14099">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11209,9 +11357,10 @@
 			<File>petsDivine</File>
 			<Index>83</Index>
 		</AnimatedTexture>
+		<SpriteBy>Dappertron</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Gaze into the infinite pupil of space and time, and bear witness to my million trillion truths: a penguin did it.\n\nSprite Credits: Dappertron\n\nUnlocks Transcendent Penguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Gaze into the infinite pupil of space and time, and bear witness to my million trillion truths: a penguin did it.\n\nUnlocks Transcendent Penguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="14102">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11254,9 +11403,10 @@
 			<File>petsDivine</File>
 			<Index>84</Index>
 		</AnimatedTexture>
+		<SpriteBy>Dappertron</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Look to the skies, and behold a dream fulfilled.\n\nSprite Credits: Dappertron\n\nUnlocks Aeronautical Penguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Look to the skies, and behold a dream fulfilled.\n\nUnlocks Aeronautical Penguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="14105">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11295,9 +11445,10 @@
 			<File>petsDivine</File>
 			<Index>85</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>A strange slime which grows a violet flower on its head.\n\nSprite Credits: Nazoado\n\nUnlocks Sprout Slime Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A strange slime which grows a violet flower on its head.\n\nUnlocks Sprout Slime Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="29354">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11336,8 +11487,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>228</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Careful, it stings!\n\nSprite Credits: Lovens\n\nUnlocks Mini Medusa Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Careful, it stings!\n\nUnlocks Mini Medusa Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6705">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11376,8 +11528,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>229</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Were you asking for three wishes? Heal, magic heal and electric it is!\n\nSprite Credits: Lovens\n\nUnlocks Mini Djinn Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Were you asking for three wishes? Heal, magic heal and electric it is!\n\nUnlocks Mini Djinn Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6708">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11420,8 +11573,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>230</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Rumors say his real name is Septagon Jr.\n\nSprite Credits: Lovens\n\nUnlocks Mini Ghost God Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Rumors say his real name is Septagon Jr.\n\nUnlocks Mini Ghost God Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6711">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11464,8 +11618,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>231</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Two brains are better than one!\n\nSprite Credits: Lovens\n\nUnlocks Mini Flying Brain Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Two brains are better than one!\n\nUnlocks Mini Flying Brain Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6714">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11508,8 +11663,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>232</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Little brother is always watching you.\n\nSprite Credits: Lovens\n\nUnlocks Mini Beholder Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Little brother is always watching you.\n\nUnlocks Mini Beholder Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6717">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11552,8 +11708,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>233</Index>
 		</AnimatedTexture>
+		<SpriteBy>Beige, Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>I always knew all these sprite children were adopted!\n\nSprite Credits: Beige, Lovens\n\nUnlocks Mini Sprite God Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>I always knew all these sprite children were adopted!\n\nUnlocks Mini Sprite God Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6720">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11592,8 +11749,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>234</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Almost harmless, but likes to pretend being scary.\n\nSprite Credits: Lovens\n\nUnlocks Mini Ent God Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Almost harmless, but likes to pretend being scary.\n\nUnlocks Mini Ent God Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6723">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11632,8 +11790,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>235</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>He likes to play with Undead Lair Slimes when he meets them.\n\nSprite Credits: Lovens\n\nUnlocks Mini Slime God Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>He likes to play with Undead Lair Slimes when he meets them.\n\nUnlocks Mini Slime God Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6726">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11672,8 +11831,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>236</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>The naughtiest of all tiny gods!\n\nSprite Credits: Lovens\n\nUnlocks Mini White Demon Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>The naughtiest of all tiny gods!\n\nUnlocks Mini White Demon Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="6729">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11712,8 +11872,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>237</Index>
 		</AnimatedTexture>
+		<SpriteBy>BlueHunt</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Tasteful outlandish pet but rarely shield. Protection crystals and guardians not included.\n\nSprite Credits: BlueHunt\n\nUnlocks Mini Lord Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Tasteful outlandish pet but rarely shield. Protection crystals and guardians not included.\n\nUnlocks Mini Lord Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="23309">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11753,8 +11914,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>238</Index>
 		</AnimatedTexture>
+		<SpriteBy>Xers</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>This sentient tornado has somehow taken a liking to you. Caution: Do NOT let it into your bedroom.\n\nSprite Credits: Xers\n\nUnlocks Mini Tornado Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>This sentient tornado has somehow taken a liking to you. Caution: Do NOT let it into your bedroom.\n\nUnlocks Mini Tornado Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="23312">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11833,8 +11995,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>240</Index>
 		</AnimatedTexture>
+		<SpriteBy>Voltium</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>The sapphire dragon, as deadly as its predecessor.\n\nSprite Credits: Voltium\n\nUnlocks Mini Nikao Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>The sapphire dragon, as deadly as its predecessor.\n\nUnlocks Mini Nikao Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="23318">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -11873,8 +12036,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>241</Index>
 		</AnimatedTexture>
+		<SpriteBy>Wetx</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>I might be tiny, but I'm as deadly as they come!\n\nSprite Credits: Wetx\n\nUnlocks Lil' Davy Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>I might be tiny, but I'm as deadly as they come!\n\nUnlocks Lil' Davy Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="23321">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12003,8 +12167,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>242</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>You become responsible, forever, for what you have tamed.\n\nSprite Credits: Lovens\n\nUnlocks Little Fox Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>You become responsible, forever, for what you have tamed.\n\nUnlocks Little Fox Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9741">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12043,8 +12208,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>243</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lovens</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Comes with a free pint of beer!\n\nSprite Credits: Lovens\n\nUnlocks Mini Beer God Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Comes with a free pint of beer!\n\nUnlocks Mini Beer God Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9744">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12083,9 +12249,10 @@
 			<File>petsDivine</File>
 			<Index>88</Index>
 		</AnimatedTexture>
+		<SpriteBy>Piggby</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>A fossil of an extinct race of prehistoric predators, reanimated through means of metal and wires.\n\nSprite Credits: Piggby\n\nUnlocks Titanium Rex Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A fossil of an extinct race of prehistoric predators, reanimated through means of metal and wires.\n\nUnlocks Titanium Rex Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9747">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12124,9 +12291,10 @@
 			<File>petsDivine</File>
 			<Index>89</Index>
 		</AnimatedTexture>
+		<SpriteBy>Piggby</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>The red teddy bear of the east, ready to play with its new chewtoys: the minions of Oryx.\n\nSprite Credits: Piggby\n\nUnlocks Red Panda Skin of the Exotic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>The red teddy bear of the east, ready to play with its new chewtoys: the minions of Oryx.\n\nUnlocks Red Panda Skin of the Exotic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9750">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12165,9 +12333,10 @@
 			<File>petsDivine</File>
 			<Index>90</Index>
 		</AnimatedTexture>
+		<SpriteBy>Piggby</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>These primal behemoths of legend are believed to have shaped the mountains of Earth. They are known as harbingers of earthquakes, ancient as the Earth itself.\n\nSprite Credits: Piggby\n\nUnlocks Gargantua Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>These primal behemoths of legend are believed to have shaped the mountains of Earth. They are known as harbingers of earthquakes, ancient as the Earth itself.\n\nUnlocks Gargantua Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="9753">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12246,9 +12415,10 @@
 			<File>petsDivine</File>
 			<Index>91</Index>
 		</AnimatedTexture>
+		<SpriteBy>Trensient</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>An ancient being that quite enjoys the fall, hence retains an orange foliage year round in spirit of it all...\n\nSprite Credits: Trensient\n\nUnlocks Autumn Ent Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>An ancient being that quite enjoys the fall, hence retains an orange foliage year round in spirit of it all...\n\nUnlocks Autumn Ent Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="32515">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12287,9 +12457,10 @@
 			<File>petsDivine</File>
 			<Index>92</Index>
 		</AnimatedTexture>
+		<SpriteBy>Piggby</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Note: Anatomy not accurate to life.\n\nSprite Credits: Piggby\n\nUnlocks Ivory Narwhal Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Note: Anatomy not accurate to life.\n\nUnlocks Ivory Narwhal Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30059">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12328,9 +12499,10 @@
 			<File>petsDivine</File>
 			<Index>93</Index>
 		</AnimatedTexture>
+		<SpriteBy>Trensient</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>A brutish orc clad in a full suit of armor, it&#8217;s not advised to be on the other side of this creature&#8217;s fist.\n\nSprite Credits: Trensient\n\nUnlocks Armored Orc Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A brutish orc clad in a full suit of armor, it&#8217;s not advised to be on the other side of this creature&#8217;s fist.\n\nUnlocks Armored Orc Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30062">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12369,9 +12541,10 @@
 			<File>petsDivine</File>
 			<Index>94</Index>
 		</AnimatedTexture>
+		<SpriteBy>Dappertron</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>When I said I wanted a "clean sweep against Oryx," this isn't exactly what I had in mind.\n\nSprite Credits: Dappertron\n\nUnlocks Enchanted Broom Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>When I said I wanted a "clean sweep against Oryx," this isn't exactly what I had in mind.\n\nUnlocks Enchanted Broom Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30065">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12410,9 +12583,10 @@
 			<File>petsDivine</File>
 			<Index>95</Index>
 		</AnimatedTexture>
+		<SpriteBy>Piggby</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Once human, this insatiable creature is cursed with the gluttonous taboo of cannibalism. It endlessly lurks the wintry forest, hungering for the flesh of monsters.\n\nSprite Credits: Piggby\n\nUnlocks Hollow Wendigo Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Once human, this insatiable creature is cursed with the gluttonous taboo of cannibalism. It endlessly lurks the wintry forest, hungering for the flesh of monsters.\n\nUnlocks Hollow Wendigo Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30068">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12455,8 +12629,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>245</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Customize your pet with this orient bird costume!\n\nSprite Credits: Nazoado\n\nUnlocks Tree Sparrow Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Customize your pet with this orient bird costume!\n\nUnlocks Tree Sparrow Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30071">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12499,8 +12674,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>246</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Customize your pet with this cutie-eyed bird costume!\n\nSprite Credits: Nazoado\n\nUnlocks White Eyed Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Customize your pet with this cutie-eyed bird costume!\n\nUnlocks White Eyed Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30074">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12625,8 +12801,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>247</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Customize your pet with this bird costume! Let it fly like snow fairy!\n\nSprite Credits: Nazoado\n\nUnlocks Longtailed Tit Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Customize your pet with this bird costume! Let it fly like snow fairy!\n\nUnlocks Longtailed Tit Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30083">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12665,9 +12842,10 @@
 			<File>petsDivine</File>
 			<Index>98</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurum</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>It burns with the resolve of the fallen heroes of the nexus.\n\nSprite Credits: Aurum\n\nUnlocks Searing Soul Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>It burns with the resolve of the fallen heroes of the nexus.\n\nUnlocks Searing Soul Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30086">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12788,8 +12966,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>248</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>The bunny doesn't grant you wealth, but heals your mind.\n\nSprite Credits: Nazoado\n\nUnlocks Green Hat Bunny Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>The bunny doesn't grant you wealth, but heals your mind.\n\nUnlocks Green Hat Bunny Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30106">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12828,9 +13007,10 @@
 			<File>petsDivine</File>
 			<Index>101</Index>
 		</AnimatedTexture>
+		<SpriteBy>Dappertron</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Best known for its three r's: Reading, Writing, and Ripping apart books.\n\nSprite Credits: Dappertron\n\nUnlocks Cultured Bookwyrm Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Best known for its three r's: Reading, Writing, and Ripping apart books.\n\nUnlocks Cultured Bookwyrm Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30109">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12869,8 +13049,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>249</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurum</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>\nSprite Credits: Aurum\n\nUnlocks Mini Whale Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Unlocks Mini Whale Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30112">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12909,9 +13090,10 @@
 			<File>petsDivine</File>
 			<Index>102</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurum</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>A menacing, but well-meaning spirit seeking to guide you in battle.\n\nSprite Credits: Aurum\n\nUnlocks Champion Spirit Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A menacing, but well-meaning spirit seeking to guide you in battle.\n\nUnlocks Champion Spirit Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30115">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12950,9 +13132,10 @@
 			<File>petsDivine</File>
 			<Index>103</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurum</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>An enraged phantom that reluctantly aides whoever it is bound to.\n\nSprite Credits: Aurum\n\nUnlocks Vicious Phantom Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>An enraged phantom that reluctantly aides whoever it is bound to.\n\nUnlocks Vicious Phantom Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30118">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -12991,9 +13174,10 @@
 			<File>petsDivine</File>
 			<Index>104</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurum</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>All toasters toast toast!\n\nSprite Credits: Aurum\n\nUnlocks Toaster Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>All toasters toast toast!\n\nUnlocks Toaster Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30121">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13032,9 +13216,10 @@
 			<File>petsDivine</File>
 			<Index>105</Index>
 		</AnimatedTexture>
+		<SpriteBy>Trensient</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>During the era where mages experimented with polymorphy (the very magic that turns Oryx into a chicken annually), one of the spells backfired, transforming a nearby warrior into a duck. Even with the mental capacity of a goose, the former warrior still remains loyal to the Nexus.\n\nSprite Credits: Trensient\n\nUnlocks Warrior Duck Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>During the era where mages experimented with polymorphy (the very magic that turns Oryx into a chicken annually), one of the spells backfired, transforming a nearby warrior into a duck. Even with the mental capacity of a goose, the former warrior still remains loyal to the Nexus.\n\nUnlocks Warrior Duck Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30124">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13114,9 +13299,10 @@
 			<File>petsDivine</File>
 			<Index>107</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurum</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Few knew of the existence of this serpent. It was said to have burrowed its way to the caverns below, forever changed by the crystals within.\n\nSprite Credits: Aurum\n\nUnlocks Crystal Cobra Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Few knew of the existence of this serpent. It was said to have burrowed its way to the caverns below, forever changed by the crystals within.\n\nUnlocks Crystal Cobra Skin of the Reptile family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30130">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13155,9 +13341,10 @@
 			<File>petsDivine</File>
 			<Index>108</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurum</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>An old lantern said to harbor the lost souls of Daichi's followers.\n\nSprite Credits: Aurum\n\nUnlocks Possessed Lantern Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>An old lantern said to harbor the lost souls of Daichi's followers.\n\nUnlocks Possessed Lantern Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30133">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13196,9 +13383,10 @@
 			<File>petsDivine</File>
 			<Index>109</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurum</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>A mysterious vehicle recovered from the wild forests of Malogia.\n\nSprite Credits: Aurum\n\nUnlocks Malogian Saucer Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A mysterious vehicle recovered from the wild forests of Malogia.\n\nUnlocks Malogian Saucer Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30136">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13237,9 +13425,10 @@
 			<File>petsDivine</File>
 			<Index>110</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurum</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>A mysterious vehicle recovered from the frigid tundra of Untaris.\n\nSprite Credits: Aurum\n\nUnlocks Untarian Saucer Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A mysterious vehicle recovered from the frigid tundra of Untaris.\n\nUnlocks Untarian Saucer Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30139">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13278,9 +13467,10 @@
 			<File>petsDivine</File>
 			<Index>111</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurum</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>A mysterious vehicle recovered from the volatile rivers of Forax.\n\nSprite Credits: Aurum\n\nUnlocks Foraxian Saucer Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A mysterious vehicle recovered from the volatile rivers of Forax.\n\nUnlocks Foraxian Saucer Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30142">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13319,9 +13509,10 @@
 			<File>petsDivine</File>
 			<Index>112</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurum</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>A mysterious vehicle recovered from the dunes of Katalund.\n\nSprite Credits: Aurum\n\nUnlocks Katalonian Saucer Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A mysterious vehicle recovered from the dunes of Katalund.\n\nUnlocks Katalonian Saucer Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30145">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13360,9 +13551,10 @@
 			<File>petsDivine</File>
 			<Index>113</Index>
 		</AnimatedTexture>
+		<SpriteBy>Artauris</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Chill, dude!\n\nSprite Credits: Artauris\n\nUnlocks Chill Chickey Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Chill, dude!\n\nUnlocks Chill Chickey Skin of the Avian family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30148">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13401,8 +13593,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>250</Index>
 		</AnimatedTexture>
+		<SpriteBy>Santeripe</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Hailing from a land beyond the realm, this curious fellow is determined to become the best knight there ever was, is and will be.\n\nSprite Credits: Santeripe\n\nUnlocks Sir Wumple Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Hailing from a land beyond the realm, this curious fellow is determined to become the best knight there ever was, is and will be.\n\nUnlocks Sir Wumple Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30151">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13441,8 +13634,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>251</Index>
 		</AnimatedTexture>
+		<SpriteBy>Mizumi</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Known for its loyalty and fidelity, this good boy will always be waiting for your return. Such patience, much love.\n\nSprite Credits: Mizumi\n\nUnlocks Shiba Inu Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Known for its loyalty and fidelity, this good boy will always be waiting for your return. Such patience, much love.\n\nUnlocks Shiba Inu Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30154">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13481,9 +13675,10 @@
 			<File>petsDivine</File>
 			<Index>114</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurum</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>See you in last place.\n\nSprite Credits: Aurum\n\nUnlocks Blue Turtle Shell Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>See you in last place.\n\nUnlocks Blue Turtle Shell Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30157">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13522,8 +13717,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>252</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurum</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>It might not be as accurate as the others, but it gets the job done.\n\nSprite Credits: Aurum\n\nUnlocks Green Turtle Shell Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>It might not be as accurate as the others, but it gets the job done.\n\nUnlocks Green Turtle Shell Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30160">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13562,8 +13758,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>253</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurum</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Good luck avoiding this; you're going to need it!\n\nSprite Credits: Aurum\n\nUnlocks Red Turtle Shell Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Good luck avoiding this; you're going to need it!\n\nUnlocks Red Turtle Shell Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30163">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13602,9 +13799,10 @@
 			<File>petsDivine</File>
 			<Index>115</Index>
 		</AnimatedTexture>
+		<SpriteBy>Dappertron</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>All of the muscle of a war elephant, with none of the muscle!\n\nSprite Credits: Dappertron\n\nUnlocks Skelephant Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>All of the muscle of a war elephant, with none of the muscle!\n\nUnlocks Skelephant Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30166">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13643,9 +13841,10 @@
 			<File>petsDivine</File>
 			<Index>116</Index>
 		</AnimatedTexture>
+		<SpriteBy>Dappertron</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Care for a spot of something resembling tea?\n\nSprite Credits: Dappertron\n\nUnlocks Phantom Tea Set Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Care for a spot of something resembling tea?\n\nUnlocks Phantom Tea Set Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30169">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13684,9 +13883,10 @@
 			<File>petsDivine</File>
 			<Index>117</Index>
 		</AnimatedTexture>
+		<SpriteBy>Dappertron</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>AvERT yOUR atTenTiON TO thIS UNwARY wREtch. stArE deeP into iTS eYES, i beG YOU.\n\nSprite Credits: Dappertron\n\nUnlocks Fool's Penguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>AvERT yOUR atTenTiON TO thIS UNwARY wREtch. stArE deeP into iTS eYES, i beG YOU.\n\nUnlocks Fool's Penguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30172">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13725,9 +13925,10 @@
 			<File>petsDivine</File>
 			<Index>118</Index>
 		</AnimatedTexture>
+		<SpriteBy>Artauris</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>This time I will survive.\n\nSprite Credits: Artauris\n\nUnlocks Phantom Ghost Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>This time I will survive.\n\nUnlocks Phantom Ghost Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30175">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13766,8 +13967,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>254</Index>
 		</AnimatedTexture>
+		<SpriteBy>Artauris</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>%$#!==%.\n\nSprite Credits: Artauris\n\nUnlocks UFO Bot Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>%$#!==%.\n\nUnlocks UFO Bot Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30178">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13806,9 +14008,10 @@
 			<File>petsDivine</File>
 			<Index>119</Index>
 		</AnimatedTexture>
+		<SpriteBy>CrystalPX</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>I'll waddle back.\n\nSprite Credits: CrystalPX\n\nUnlocks Cyberpenguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>I'll waddle back.\n\nUnlocks Cyberpenguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30181">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13847,9 +14050,10 @@
 			<File>petsDivine</File>
 			<Index>120</Index>
 		</AnimatedTexture>
+		<SpriteBy>BLOODQWEN</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Pumpkins scream in the dead of night!\n\nSprite Credits: BLOODQWEN\n\nUnlocks Blue Flaming Pumpkin Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Pumpkins scream in the dead of night!\n\nUnlocks Blue Flaming Pumpkin Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30184">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13888,9 +14092,10 @@
 			<File>petsDivine</File>
 			<Index>121</Index>
 		</AnimatedTexture>
+		<SpriteBy>BLOODQWEN</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>If you're brave enough, I'll show you the right way, Realmer!\n\nSprite Credits: BLOODQWEN\n\nUnlocks Orange Flaming Pumpkin Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>If you're brave enough, I'll show you the right way, Realmer!\n\nUnlocks Orange Flaming Pumpkin Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30187">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13929,8 +14134,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>255</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lily</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>And they said penguins can't fly... look at me now, you fools!\n\nSprite Credits: Lily\n\nUnlocks Flying Penguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>And they said penguins can't fly... look at me now, you fools!\n\nUnlocks Flying Penguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30190">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -13969,9 +14175,10 @@
 			<File>petsDivine</File>
 			<Index>122</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>It would warm you up.\n\nSprite Credits: Nazoado\n\nUnlocks Fire Spirit Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>It would warm you up.\n\nUnlocks Fire Spirit Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30193">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14010,9 +14217,10 @@
 			<File>petsDivine</File>
 			<Index>123</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>How about this mud clump as a flower pot?\n\nSprite Credits: Nazoado\n\nUnlocks Earth Spirit Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>How about this mud clump as a flower pot?\n\nUnlocks Earth Spirit Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30196">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14051,9 +14259,10 @@
 			<File>petsDivine</File>
 			<Index>124</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>What a silly face and big mouth.\n\nSprite Credits: Nazoado\n\nUnlocks Water Spirit Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>What a silly face and big mouth.\n\nUnlocks Water Spirit Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30199">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14092,9 +14301,10 @@
 			<File>petsDivine</File>
 			<Index>125</Index>
 		</AnimatedTexture>
+		<SpriteBy>CrystalPX</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Into the mountains we go!\n\nSprite Credits: CrystalPX\n\nUnlocks Santa's Penguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Into the mountains we go!\n\nUnlocks Santa's Penguin Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30202">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14133,9 +14343,10 @@
 			<File>petsDivine</File>
 			<Index>127</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>This auroral sprite may grant you the brilliant future!\n\nSprite Credits: Nazoado\n\nUnlocks Auroral Sprite God Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>This auroral sprite may grant you the brilliant future!\n\nUnlocks Auroral Sprite God Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30208">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14174,9 +14385,10 @@
 			<File>petsDivine</File>
 			<Index>128</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurum</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>A legendary blade once belonging to a great hero. It has long since been corrupted by those using it for less than virtuous actions.\n\nSprite Credits: Aurum\n\nUnlocks Cursed Blade Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A legendary blade once belonging to a great hero. It has long since been corrupted by those using it for less than virtuous actions.\n\nUnlocks Cursed Blade Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30211">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14215,8 +14427,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>256</Index>
 		</AnimatedTexture>
+		<SpriteBy>Sturky</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Calling something a mini colossus is about as contradictory as a lava fissure surrounded by snow. What's really puzzling is that both of those exist.\n\nSprite Credits: Sturky\n\nUnlocks Mini Marble Colossus Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Calling something a mini colossus is about as contradictory as a lava fissure surrounded by snow. What's really puzzling is that both of those exist.\n\nUnlocks Mini Marble Colossus Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30214">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14255,9 +14468,10 @@
 			<File>petsDivine</File>
 			<Index>129</Index>
 		</AnimatedTexture>
+		<SpriteBy>Beige</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>This king of forest has a mild nature despite its gigantic physique. But it is said that no one stands a chance once it loses its temper.\n\nSprite Credits: Beige\n\nUnlocks Majestic Moose Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>This king of forest has a mild nature despite its gigantic physique. But it is said that no one stands a chance once it loses its temper.\n\nUnlocks Majestic Moose Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30217">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14296,9 +14510,10 @@
 			<File>petsDivine</File>
 			<Index>130</Index>
 		</AnimatedTexture>
+		<SpriteBy>CrystalPX</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Who the hell doesn't wear pants during winter?\n\nSprite Credits: CrystalPX\n\nUnlocks Winter Guide Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Who the hell doesn't wear pants during winter?\n\nUnlocks Winter Guide Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30220">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14337,9 +14552,10 @@
 			<File>petsDivine</File>
 			<Index>131</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Crackle, crackle.\n\nSprite Credits: Nazoado\n\nUnlocks Air Spirit Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Crackle, crackle.\n\nUnlocks Air Spirit Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30223">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14378,9 +14594,10 @@
 			<File>petsDivine</File>
 			<Index>132</Index>
 		</AnimatedTexture>
+		<SpriteBy>Xagomuleto</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>One of sneakiest creatures, the rat can also outsmart even the most cunning of beings, taking its rightful place at the top of the zodiac.\n\nSprite Credits: Xagomuleto\n\nUnlocks Zodiac Rat Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>One of sneakiest creatures, the rat can also outsmart even the most cunning of beings, taking its rightful place at the top of the zodiac.\n\nUnlocks Zodiac Rat Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30226">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14419,9 +14636,10 @@
 			<File>petsDivine</File>
 			<Index>133</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurum</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>A brilliant, enchanted blade that shines even during the darkest of times.\n\nSprite Credits: Aurum\n\nUnlocks Blessed Blade Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A brilliant, enchanted blade that shines even during the darkest of times.\n\nUnlocks Blessed Blade Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30229">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14460,8 +14678,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>257</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lily</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>Did you hear about that awesome snowman party at the beach? Well, it didn't last very long.\n\nSprite Credits: Lily\n\nUnlocks Suntanned Snowman Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Did you hear about that awesome snowman party at the beach? Well, it didn't last very long.\n\nUnlocks Suntanned Snowman Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30232">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14500,9 +14719,10 @@
 			<File>petsDivine</File>
 			<Index>134</Index>
 		</AnimatedTexture>
+		<SpriteBy>Lily</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Not to be confused with the Pet Wardrobe.\n\nSprite Credits: Lily\n\nUnlocks Pet Wardrobe Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Not to be confused with the Pet Wardrobe.\n\nUnlocks Pet Wardrobe Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30235">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14541,9 +14761,10 @@
 			<File>petsDivine</File>
 			<Index>135</Index>
 		</AnimatedTexture>
+		<SpriteBy>Kuro</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Its steampunk look mixed with futuristic weaponry agitates enemies.\n\nSprite Credits: Kuro\n\nUnlocks Compact Enforcer Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Its steampunk look mixed with futuristic weaponry agitates enemies.\n\nUnlocks Compact Enforcer Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30238">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14582,9 +14803,10 @@
 			<File>petsDivine</File>
 			<Index>136</Index>
 		</AnimatedTexture>
+		<SpriteBy>Tyii</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>A long, furry friend who likes walking.\n\nSprite Credits: Tyii\n\nUnlocks Ferret Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A long, furry friend who likes walking.\n\nUnlocks Ferret Skin of the Woodland family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30241">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14623,9 +14845,10 @@
 			<File>petsDivine</File>
 			<Index>137</Index>
 		</AnimatedTexture>
+		<SpriteBy>Pitsdusth</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Grub, a companion who loves helping and carrying your items.\n\nSprite Credits: Pitsdusth\n\nUnlocks Grub Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Grub, a companion who loves helping and carrying your items.\n\nUnlocks Grub Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30244">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14668,9 +14891,10 @@
 			<File>petsDivine</File>
 			<Index>138</Index>
 		</AnimatedTexture>
+		<SpriteBy>Deankill</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>A guardian looking over Realm protecting the fallen ones.\n\nSprite Credits: Deankill\n\nUnlocks Ascended Guardian Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A guardian looking over Realm protecting the fallen ones.\n\nUnlocks Ascended Guardian Skin of the Penguin family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30247">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14709,9 +14933,10 @@
 			<File>petsDivine</File>
 			<Index>139</Index>
 		</AnimatedTexture>
+		<SpriteBy>Barzona</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>You&#8217;ll never be lonely with a pirouetting, high-kicking ballerina music box!\n\nSprite Credits: Barzona\n\nUnlocks Music Box Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>You&#8217;ll never be lonely with a pirouetting, high-kicking ballerina music box!\n\nUnlocks Music Box Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30250">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14750,9 +14975,10 @@
 			<File>petsDivine</File>
 			<Index>140</Index>
 		</AnimatedTexture>
+		<SpriteBy>UltraUncle</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>These wretched hounds occasionally escape the Void to stalk powerful adventurers from the shadows, patiently awaiting the opportunity to rip their prey to shreds, and feed their souls to the Void Entity.\n\nSprite Credits: UltraUncle\n\nUnlocks Void Hound Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>These wretched hounds occasionally escape the Void to stalk powerful adventurers from the shadows, patiently awaiting the opportunity to rip their prey to shreds, and feed their souls to the Void Entity.\n\nUnlocks Void Hound Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30253">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14791,9 +15017,10 @@
 			<File>petsDivine</File>
 			<Index>141</Index>
 		</AnimatedTexture>
+		<SpriteBy>CrystalPX</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>This one isn't really like the others.\n\nSprite Credits: CrystalPX\n\nUnlocks Autumn Guide Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>This one isn't really like the others.\n\nUnlocks Autumn Guide Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30256">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14832,9 +15059,10 @@
 			<File>petsDivine</File>
 			<Index>142</Index>
 		</AnimatedTexture>
+		<SpriteBy>CrystalPX</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Damn phone boxes!\n\nSprite Credits: CrystalPX\n\nUnlocks Time Traveling Phonebox Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Damn phone boxes!\n\nUnlocks Time Traveling Phonebox Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30259">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14873,9 +15101,10 @@
 			<File>petsDivine</File>
 			<Index>143</Index>
 		</AnimatedTexture>
+		<SpriteBy>CrystalPX</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>I bringeth forth the summer.\n\nSprite Credits: CrystalPX\n\nUnlocks Summer Guide Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>I bringeth forth the summer.\n\nUnlocks Summer Guide Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30262">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14914,9 +15143,10 @@
 			<File>petsDivine</File>
 			<Index>144</Index>
 		</AnimatedTexture>
+		<SpriteBy>Aurusenth</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>The last guard of the old fortress of peace.\n\nSprite Credits: Aurusenth\n\nUnlocks Old Nexus Orc Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>The last guard of the old fortress of peace.\n\nUnlocks Old Nexus Orc Skin of the Humanoid family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30265">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14955,8 +15185,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>258</Index>
 		</AnimatedTexture>
+		<SpriteBy>Sturky</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>This little guy may not look it, but its got some of the best manufacturing you'll ever see! Though it's too bad the realm doesn't have any television stations.\n\nSprite Credits: Sturky\n\nUnlocks TV Buddy Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>This little guy may not look it, but its got some of the best manufacturing you'll ever see! Though it's too bad the realm doesn't have any television stations.\n\nUnlocks TV Buddy Skin of the ? ? ? ? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30268">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -14995,8 +15226,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>259</Index>
 		</AnimatedTexture>
+		<SpriteBy>Magycyan</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>A demon trapped inside a winged cat. Fits well together with the Apprentice Wizard.\n\nSprite Credits: Magycyan\n\nUnlocks Demon Cat Skin of the Feline family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>A demon trapped inside a winged cat. Fits well together with the Apprentice Wizard.\n\nUnlocks Demon Cat Skin of the Feline family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30271">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -15035,8 +15267,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>260</Index>
 		</AnimatedTexture>
+		<SpriteBy>Mizumi</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>The true master of the house.\n\nSprite Credits: Mizumi\n\nUnlocks House Cat Skin of the Feline family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>The true master of the house.\n\nUnlocks House Cat Skin of the Feline family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30274">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -15075,8 +15308,9 @@
 			<File>chars8x8rPets1</File>
 			<Index>261</Index>
 		</AnimatedTexture>
+		<SpriteBy>Zquidx</SpriteBy>
 		<SlotType>10</SlotType>
-		<Description>He'll stay by your side in even the heaviest of blizzards.\n\nSprite Credits: Zquidx\n\nUnlocks Husky Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>He'll stay by your side in even the heaviest of blizzards.\n\nUnlocks Husky Skin of the Canine family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30277">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -15115,9 +15349,10 @@
 			<File>petsDivine</File>
 			<Index>145</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>Searching for entities... ENEMIES DETECTED!\n\nSprite Credits: Nazoado\n\nUnlocks Floating Eye Bot Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>Searching for entities... ENEMIES DETECTED!\n\nUnlocks Floating Eye Bot Skin of the Automaton family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30280">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -15156,9 +15391,10 @@
 			<File>petsDivine</File>
 			<Index>146</Index>
 		</AnimatedTexture>
+		<SpriteBy>Zquidx</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>This elegant creature is rumoured to break the surface of the ocean once every 100 years, bringing hope to a captain lost at sea.\n\nSprite Credits: Zquidx\n\nUnlocks Enchanted Sea Turtle Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>This elegant creature is rumoured to break the surface of the ocean once every 100 years, bringing hope to a captain lost at sea.\n\nUnlocks Enchanted Sea Turtle Skin of the Aquatic family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30283">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>
@@ -15197,9 +15433,10 @@
 			<File>petsDivine</File>
 			<Index>147</Index>
 		</AnimatedTexture>
+		<SpriteBy>Nazoado</SpriteBy>
 		<ScaleValue>10</ScaleValue>
 		<SlotType>10</SlotType>
-		<Description>You found ground fissures? Maybe there's a dangerous string monster in the ground.\n\nSprite Credits: Nazoado\n\nUnlocks Giant Worm Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
+		<Description>You found ground fissures? Maybe there's a dangerous string monster in the ground.\n\nUnlocks Giant Worm Skin of the Insect family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
 		<Activate skinType="30286">UnlockPetSkin</Activate>
 		<Consumable/>
 		<Soulbound/>

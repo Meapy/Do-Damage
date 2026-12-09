@@ -737,6 +737,86 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Every item's tooltip in one standard** (2026-12-09, 2.7.3; the Rust client's `itemtip.rs`,
+  `hud.rs` `slot_type_name`, `forge.rs`; every item XML in both copies; `tools/wiki_gear.py`,
+  `tools/build_wiki.py`, `website/style.css`; the content generators `build_ascended_items.py`,
+  `build_black_between.py`, `build_crucible.py`, `build_duat.py`, `build_realm_lines.py`,
+  `build_resurrection.py`): the tooltip lays out every item in nine parts, in order: name and
+  tag; numbers (blue where the reader's stats, imprints or corruption change them, ▲/▼ against
+  what's worn); keywords; MP cost and cooldown; powers, each led by its trigger (On Use, On Hit,
+  When Hit, On Kill, On Ability Use, While Held, When Released, Passive, "Every 2nd Shot");
+  On Equip; imprint and corruption bands; Details (short, all of it with Shift); flavour and the
+  footer (Soulbound, Untradeable, who uses it, how, Sprite by). The XML's `<Description>` is
+  flavour only; what it said of an item's workings is in its `<ExtraTooltipData>` (`EffectInfo`
+  with `name` a trigger and `when` its power's name, chance, condition or cooldown; rows; `Details`;
+  `<Keyword>`), sprite credits are `<SpriteBy>`, times read "3s" or "15 min" and distances
+  "N tiles". The format is in source/AGENTS.md, "Content". The wiki's gear cards show the same
+  rows, keywords and powers, and tag Oryx's top gear Enthroned as the game does. Client and
+  website only: the world server reads none of this text.
+- **A ghost earns nothing after its death** (2026-12-09, 2.7.3; `DamageCounter.Death`,
+  `Client.Save`): a kill near a ghost at its grave no longer gives it experience, fame, assists,
+  quest or quest book progress, and a ghost moving on doesn't save its dead character again (the
+  death was saved and paid as it died). Before, the ghost's gains were written onto the dead
+  character, so its death's page in Legends showed more base fame and records than its paid total
+  counted. Not changed: Enemy and Slayer of the Gods count killing blows, and accuracy counts every
+  hit (abilities, piercing shots) against the player's own shots, so it passes 100%; see the 2.7.3
+  pull request.
+- **Poisons hit harder** (2026-12-09, 2.7.3; both copies of the prod equipment XML,
+  `DoomedRealms.xml` and `Resurrection.xml`, `tools/build_resurrection.py` `scale_item`,
+  `tools/wiki_gear.py`): every
+  `PoisonGrenade`, used (`<Activate>`) or thrown when hit (`<OnPlayerHitActivate>`), does
+  `impactDamage` × 1.2 and `totalDamage` × 1.3, each rounded half up to the nearest 10; durations
+  and radii as they were, so each second's tick is 30% more. That's the Assassin's poisons, the
+  Tome of Poison and the Orb of the Time Capsule (the same cloud), and the Alien Core: Corrosion's,
+  the Entropy Reactor's and the Virulent Venom's throws when hit (their hand-written tooltips
+  too). Not the Vial of Cascading Dusk (the owner's call): it stays at 400 and 3,000 over 6 s
+  where it lands, halved and halved again round it. The Pestilence of Skuld is `build_resurrection.py`'s Grimhydra × 1.3, its poison damage
+  now rounded the same way (700, 3,380); only its line was changed in the XML, since the
+  generator's full output also rewrites items edited by hand since it last ran (carry those into
+  the script before rerunning it). Not changed: the Blight Mother's spores, bleeds, a plague's
+  contagion (half its poison), and the Tyrant's Toxin's cluster bombs, which do no damage. The
+  wiki's gear pages show a poison's splash and condition.
+- **The Duat's whites retuned, the Vial's poison stacking, the Sharklord walking** (2026-12-09,
+  2.7.3; `tools/build_duat.py` `ABILITIES`, `Player.DuatPowers.cs`, `Player.cs` `Mana`,
+  `Player.UseItem.cs` `ActivateHealMp` and `HealDiscrete`, `HealPlayerMP.cs`, `PetHeal.cs`,
+  `Player.BetweenPowers.cs` `Splash`, `Enemy.cs` `Bleed`, `tools/build_black_between.py`,
+  `tools/draw_sharklord.py`, `tools/draw_pass_skins.py` `block`; regenerated: both copies of
+  `DuatObjects.xml` and `BlackBetweenObjects.xml`, the Sharklord's sheets in `custom/images`, block
+  20 of `doomed/images/players.png` and its mask):
+  - The Star of the Turning Hours pours `HourStreams` 6 streams of its 5 waves, 30 sparks (was 4,
+    20). The Cannon of the Star-Forge's Forge Sparks do 90 (were 64).
+  - The Shield of the Broken Wall's wall holds back 800 (`WallHolds`, was 500), each shot taking
+    off its damage less `WallDefense` 40, as a player's defense does (`WallHit`: never under a
+    tenth, all of it from a shot that pierces armour). Broken (not timed out), `WallShatters` finds
+    the enemy within 15 of its middle with the most health (not Invincible) and fires the shield's
+    new Projectile 0 (a Seal Slam, 500 through armour, speed 140 for 1.1 s, Attack and Wisdom as
+    an ability's) from half a square out of each square towards it, three volleys 120 ms apart,
+    each down its own straight line; only in the world the wall stood in, so a wall broken after
+    its owner left fires nothing.
+  - While the Scroll of the Ka's clones are out (`ManaHeld`), the `Mana` setter never raises mana
+    (`KaHoldsMana`), whatever sets it: pets, potions, heals, leveling. `ActivateHealMp`,
+    `HealDiscrete` and `HealPlayerMP` skip such a player rather than show a gain that isn't, and
+    `PetHeal` shows what it really gave (none). Before, a pet's mana heal kept the clones out for
+    good.
+  - The Vial of Cascading Dusk's splashes poison through `PoisonEnemy`, as every `PoisonGrenade`
+    does: each splash's poison its own timer and its own tick a second, so splashes and throws add
+    up. It was a pet's bleed (`Enemy.Bleed`): a throw's splashes added up through its `stack`
+    (gone), but the next throw started the bleed again and what the last still owed was lost. The
+    Vial no longer shows the Bleeding icon, as poisons show none. Pets' and other bleeds still
+    start again rather than stack.
+  - The Sharklord's 8 by 8 figures move as the King's do (`king.animate`, its `staff` poses naming
+    the hand): a hand swinging in and a shoulder turning as they walk, the staff held or dropped a
+    row, and leaning into their blows; before, only their feet moved. The Megalodon (16 by 16)
+    swings an arm a row each step, its trident bobbing, and its tail sweeps facing right (`walk`,
+    with `block`'s new `step_holds`: where the held weapon is on each step).
+  - The whites of the Black Between and the Duat are UTs on the wiki and in the Collection:
+    `wiki_data._load_behaviours` reads a loot chance given as a named `const double` (the Black
+    Between's `FamilyGear`), and `build_wiki.bosses_of` counts `duat_spoils` for the Duat; the
+    Collection (`collection.json`, rebuilt by `tools/build_collection.py`) gains them, and
+    whatever else the game gained since it was last built.
+  World server and client (the XML and the Sharklord's sheets) deploy together; an older client
+  shows the old tooltips and walk. Nobody is disconnected; nothing in Redis.
+
 - **Christmas Oryx replaces Oryx 1 through December** (2026-12-08;
   `OryxChain`, `World`, `Wmap`, `BehaviorDb.OryxChamber.cs`, `BehaviorDb.DoomedPets.cs`,
   `Player.UseItem.cs`, `ActivateEffect.cs`, `DoomedRealms.xml` in both copies,
@@ -892,8 +972,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   Dexterity. The Cloak gives Invulnerable 1.5 s (an `<Activate>`; its cooldown is still 1.5 s). The
   Vial: no ground marks before its splashes, the four round it 1.3 tiles out and the four more 2.2
   out (were 3.5 and 6.5; each 3 across, so both rings cover the middle), and one throw's bleeds add
-  up (`Enemy.Bleed`'s `stack`: what the running bleed still owed is added when the new one has the
-  same stack; another throw's starts again). The six drop at 1 in 75 each (was 1 in 100). World
+  up (`Enemy.Bleed`'s `stack`; since 2.7.3 each splash is a poison of its own, `PoisonEnemy`, and
+  throws add up too). The six drop at 1 in 75 each (was 1 in 100). World
   server and client (XML and the quiver's flight) deploy together; nothing in Redis.
 
 - **The Black Between's gear redrawn** (2026-12-07; `tools/black_between/items16.py`,
@@ -949,15 +1029,15 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   numbers is in `Player.DuatPowers.cs`, by its `<RelicPower>`; `DuatRefusal` turns a use away
   (with a reason in chat), `DuatAbility` runs on a use:
   - **Star of the Turning Hours** (the Hour Keeper's; a Ninja's star, 100 MP, 3 s): the keeper's
-    flower poured out where it's cast, staying there as you move: four streams of five Golden
-    Hours, 200 each through armour, speed 110 for 1.4 s, each turning 257 degrees a second
+    flower poured out where it's cast, staying there as you move: six streams of five Golden
+    Hours (four before 2.7.3), 200 each through armour, speed 110 for 1.4 s, each turning 257 degrees a second
     (`<TurnRate>`, now on a player's shot: `ProjectileDesc.Turned`, and `ValidatedProjectile`
     checks hits along the circle; the Rust client already turned the Hour Keeper's). About 9,000 a
-    cast on the Training Dummy, where every spark hits.
+    cast on the Training Dummy with four streams, where every spark hits.
   - **Cannon of the Star-Forge** (the Starwright's; a Pirate's cannon, 110 MP): you're paralysed
-    0.5 s while its cone glows on the ground ahead, then four waves of Forge Sparks, 64 each
-    through armour, roll out 80 degrees wide, 11 and 10 by turns so each wave's are between the
-    last's: 5,124 a cast on the dummy for a maxed Pirate. The Realmforged Vile Spirit Cannon's
+    0.5 s while its cone glows on the ground ahead, then four waves of Forge Sparks, 90 each (64
+    before 2.7.3) through armour, roll out 80 degrees wide, 11 and 10 by turns so each wave's are between the
+    last's: 5,124 a cast on the dummy for a maxed Pirate at 64. The Realmforged Vile Spirit Cannon's
     stats, with 60 health and mana to its 61.
   - **Seal of the Weighing** (the Weigher's; a Paladin's seal, 100 MP): its Feather is the finest
     seal's (Damaging, Speedy, +10 Wisdom and a 165 heal round you, as `<Activate>`s); used under
@@ -968,16 +1048,17 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     new Warden's Wall across the aim, the middle one 1.5 squares ahead, a whole square a step
     straight across or on the diagonal, so they always join. `<Static/>` and
     `<EnemyOccupySquare/>`: every client stops shots on it, monsters' and players', and players
-    walk through. It holds back 500 of monsters' damage (`WardenWall`; the `OtherHit` of a shot on
-    a `WallStone` counts once however many clients saw it) and stands 8 s; the shield refuses
-    until 3 s after it falls.
+    walk through. It holds back 800 of monsters' damage, with 40 defense (500 and none before
+    2.7.3; `WardenWall`; the `OtherHit` of a shot on a `WallStone` counts once however many clients
+    saw it) and stands 8 s; broken, its squares fire on the strongest enemy near (`WallShatters`);
+    the shield refuses until 3 s after it falls.
   - **Scroll of the Ka** (the Mirror's; a Summoner's scroll, 0 MP, +30 health +90 MP +15
     Wisdom): two Ka of the Mirror (`KaClone`, wearing the player's look as a reflection does) keep
     close beside you and fire each weapon shot of yours at half its damage (`KaShoot`), at the
     enemy your shot is going for (`KaTarget`: the nearest within 1.5 squares of its line). They
-    drink 10 MP a second and none regenerates while they're out (`CanRegenerateMana`); used again,
-    the scroll sends them back; at 0 MP they fade and it rests 8 s. A pet's mana heal still
-    counts: the test stack's Lil' Oryx (about 12 a second) keeps them out. The Rust client draws a
+    drink 10 MP a second and none regenerates while they're out (`CanRegenerateMana`), nor comes
+    from anything else since 2.7.3 (`ManaHeld`); used again, the scroll sends them back; at 0 MP
+    they fade and it rests 8 s. The Rust client draws a
     `<KaClone/>` object pale violet and see-through.
   - **Essence Stabilizer**: used from the inventory, the account's Cosmic Anvil is stable for
     good (`anvilStable`): `Corruption.Roll` takes each value up 2 times in 3 (3 in 4 below zero),
@@ -990,21 +1071,29 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   copies of the player. Nobody is disconnected; accounts gain `anvilStable` and
   `stabilizerDropped`, nothing to migrate.
 
-- **The Duat, the Black Between: Part II, for admins to test** (2026-12-07; `tools/build_duat.py`
+- **The Duat, the Black Between: Part II** (2026-12-07, open to players since 2.7.3;
+  `tools/build_duat.py`
   with `tools/duat/` (tiles, figures, music), `BehaviorDb.Duat.cs`, `logic/behaviors/Duat*.cs`,
   `core/objects/DuatReflection.cs`, `Player.Unmade.cs`, `commands/admin/Command.Duat.cs`,
   `core/worlds/SealedDungeons.cs`): Kheperu, the Many-Formed, and his five keepers, on a temple
-  hung over a river of stars that builds itself as the run goes. Not open to players: only admins
-  go in, by `/dungeon The Duat` or the portal `/spawn the duat portal` puts down (`SealedDungeons`
-  `AdminsOnly`: its portal, `/visit`, `/summon`, `/back`, a party join and a help call all turn
-  everyone else away, and `World.CanEnter` refuses them however they were sent). Remove its entry
-  there to open it. The numbers it holds: messages `FLOOR_TILES` 183 (its map built as the run
+  hung over a river of stars that builds itself as the run goes. The way in: when the Mysterious
+  One fades, he leaves `The Duat Portal` on the Black Between's north rim, where his Rift was
+  (`BehaviorDb.BlackBetween.cs`; it was the locked `Rift of the Between: Part II`, "Part II:
+  Coming Soon", whose object stays so its type stays taken). It stays open as long as the Black
+  Between does (`ElderPortals.Open` closes portals only in realms). Admins can still go in by
+  `/dungeon The Duat` or put down its portal with `/spawn the duat portal`. Until 2.7.3 only
+  admins went in (`SealedDungeons.AdminsOnly`, now empty: its portal, `/visit`, `/summon`,
+  `/back`, a party join and a help call turned everyone else away, and `World.CanEnter` refused
+  them however they were sent); an entry there closes a dungeon to all but admins again. The
+  numbers it holds: messages `FLOOR_TILES` 183 (its map built as the run
   gets there, `World.SetFloorTiles`); `ShowEffect` 42 (the opening crawl); sky 12
   (`voidsky::SKY_DUAT`; 11 is the Christmas Nexus); Crucible banner floor 11 and cues 47-63;
   grounds 0x8E00-0x8E37 and objects 0x8F00-0x8F2C (`tools/duat/types.json`; 0x8E00-0x8E4F are the
   realm lines' objects). Health is set by `BossStats` with `solo` (60% for one player, 45% more a
   player after). World server and client (XML, sheets, music) deploy together; nothing in Redis.
-  Its wiki pages and changelog wait for it to open, and more of its loot is still to come.
+  On the wiki it has its own card on the Dungeons page: `build_wiki.py` takes Kheperu as its
+  boss (`BOSS_OVERRIDE`) and its fight note, and `wiki_data.duat_spoils` reads `DuatLoot` (the
+  keepers' and Kheperu's whites, the Essence and the Stabilizer), as no loot table holds them.
   It repaints its arenas' squares hundreds of times a run, so a square's update count
   (`WmapTile.UpdateCount`, a byte) now goes round past 255 to 1, and `Player.Update`,
   `ReplayRecorder` and `SpectatorHub` resend a square when its count differs, not only when it

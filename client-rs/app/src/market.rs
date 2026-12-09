@@ -1295,7 +1295,6 @@ impl Market {
 
         if let Some((item, imprints, note)) = self.hover.clone() {
             let mut lines = crate::hud::item_tooltip_imprinted(ui.data, item, me, SlotKind::Shop, imprints);
-            lines.extend(crate::hud::imprint_lines(ui.data, item, imprints, me));
             if !note.is_empty() {
                 lines.push(crate::hud::Line::gap());
                 for part in note.split('\n') {

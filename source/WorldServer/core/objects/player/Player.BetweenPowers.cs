@@ -60,8 +60,6 @@ namespace WorldServer.core.objects
         private int _cycloneFlight;
         private bool _cycloneBurst;
         private Position? _cycloneTarget;
-        // the Vial's throws, each one's splashes bleeding together (Enemy.Bleed's stack)
-        private int _duskThrow;
 
         private void Mark(Position at, float radius, int ms, uint color, int style = 0) =>
             World?.BroadcastIfVisible(new ShowEffect
@@ -176,17 +174,17 @@ namespace WorldServer.core.objects
                 }
                 // the Vial, thrown: a splash, then four round it at half, then four more at half
                 // again, each a shade darker; all close enough round where it lands that what it
-                // lands on is in every splash, their bleeds adding up (one throw's, not the next's).
-                // No marks on the floor before them (the owner's call: the vial's own looks show it)
+                // lands on is in every splash, each splash's poison its own (PoisonEnemy, as every
+                // poison's), so they add up, this throw's and the last's. No marks on the floor
+                // before them (the owner's call: the vial's own looks show it)
                 case "CascadeDusk":
                 {
                     var at = pos;
-                    var stack = ++_duskThrow;
                     BetweenFx(DuskThrow, at, 2.5f, DuskShades[0], ThrowMs);
                     Throw(at, DuskShades[0]);
                     After(ThrowMs, (w, t) =>
                     {
-                        Splash(at, 2.5f, 1f, DuskShades[0], 0, stack, ref t);
+                        Splash(at, 2.5f, 1f, DuskShades[0], 0, ref t);
                         foreach (var a in Ring(4))
                             DuskRun(at, Out(at, a, DuskRound), DuskShades[1], 500);
                     });
@@ -194,7 +192,7 @@ namespace WorldServer.core.objects
                     {
                         foreach (var a in Ring(4))
                         {
-                            Splash(Out(at, a, DuskRound), 3, 0.5f, DuskShades[1], 1, stack, ref t);
+                            Splash(Out(at, a, DuskRound), 3, 0.5f, DuskShades[1], 1, ref t);
                             // each runs on to the two beyond it either side
                             foreach (var side in new[] { -MathF.PI / 4, MathF.PI / 4 })
                                 DuskRun(Out(at, a, DuskRound), Out(at, a + side, DuskBeyond), DuskShades[2], 500);
@@ -203,7 +201,7 @@ namespace WorldServer.core.objects
                     After(ThrowMs + 1000, (w, t) =>
                     {
                         foreach (var a in Ring(4, MathF.PI / 4))
-                            Splash(Out(at, a, DuskBeyond), 3, 0.25f, DuskShades[2], 2, stack, ref t);
+                            Splash(Out(at, a, DuskBeyond), 3, 0.25f, DuskShades[2], 2, ref t);
                     });
                     break;
                 }
@@ -226,15 +224,16 @@ namespace WorldServer.core.objects
         // (each 3 across: both rings reach over the middle)
         private const float DuskRound = 1.3f, DuskBeyond = 2.2f;
 
-        // one splash of the Vial: 400 and 3,000 over 6 s at full strength
-        private void Splash(Position at, float radius, float scale, uint color, int stage, int stack, ref TickTime time)
+        // one splash of the Vial: 400 and a poison of 3,000 over 6 s at full strength, ticking on its
+        // own beside any other
+        private void Splash(Position at, float radius, float scale, uint color, int stage, ref TickTime time)
         {
             BetweenFx(DuskSplash, at, radius, color, 0, stage);
             Burst(at, radius, color);
             foreach (var e in EnemiesNear(at.X, at.Y, radius))
             {
                 RelicDamage(e, (int)(400 * scale), ref time, false);
-                e.Bleed(this, (int)(3000 * scale), 6000, stack);
+                PoisonEnemy(World, e, (int)(3000 * scale), 6000, radius, null);
             }
         }
 

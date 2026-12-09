@@ -3,19 +3,19 @@ using Xunit;
 
 namespace Tests
 {
-    // Dungeons kept from players: the Duat is still being tested, so only admins go in (its portal
-    // refuses everyone else, as do /visit, /summon, /back and party joins into it); the Black
-    // Between, open through the Mysterious One, isn't held back; the special-event chambers stay
-    // sealed as before.
+    // Dungeons kept from players: the Black Between, open through the Mysterious One, and the Duat,
+    // open through his Rift once he falls (admins only until 2.7.3), aren't held back; the
+    // special-event chambers stay sealed as before.
     public class SealedDungeonsTests
     {
         [Fact]
-        public void TheDuatIsForAdminsOnly()
+        public void TheDuatIsOpen()
         {
-            Assert.NotNull(SealedDungeons.WhyAdminsOnly("The Duat"));
-            Assert.NotNull(SealedDungeons.WhyAdminsOnly("the duat"));
-            // its portal's dungeon is refused at the portal too (UsePortalHandler)
-            Assert.NotNull(SealedDungeons.WhyDungeon("The Duat"));
+            Assert.Null(SealedDungeons.WhyAdminsOnly("The Duat"));
+            Assert.Null(SealedDungeons.WhyAdminsOnly("the duat"));
+            // nor refused at its portal (UsePortalHandler)
+            Assert.Null(SealedDungeons.WhyDungeon("The Duat"));
+            Assert.Null(SealedDungeons.WhyPortal("The Duat Portal"));
         }
 
         [Fact]

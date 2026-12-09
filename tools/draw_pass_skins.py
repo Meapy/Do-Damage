@@ -476,7 +476,11 @@ def block(skin):
             put(g, parts)
             return shade(g)
 
-        frames = [draw(stand, d["hold"])] + [draw(stepped(stand, legs), d["hold"]) for legs in d["steps"]]
+        # a skin may hold its weapon differently on each step (`step_holds`, one parts list a
+        # step: the Megalodon's trident bobbing, tools/draw_sharklord.py); else as it stands
+        holds = d.get("step_holds") or [d["hold"]] * len(d["steps"])
+        frames = [draw(stand, d["hold"])] + [draw(stepped(stand, legs), hold)
+                                             for legs, hold in zip(d["steps"], holds)]
         # facing right the classes walk with the standing frame and the first step
         if way == "right":
             frames[2] = None

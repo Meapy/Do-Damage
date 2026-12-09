@@ -14,12 +14,29 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ## Unreleased
 
+### The Duat
+- **The Black Between: Part II is open:** when the Mysterious One fades, his Rift on the north rim opens onto the Duat, a temple of lapis and gold hung over a river of stars, where Kheperu, the Many-Formed, waits. An opening crawl tells his story, then he fights from his dais in rounds of boss phases and between them sends you to his five keepers, each a trial on its own platform against the clock: the Weigher of Stars, the Starwright, the Hour Keeper, the Mirror of the Ka and the Warden of the Seal. Each failed trial leaves everyone Unmade, 20% off every stat for the rest of the run, and a third failure ends it. Pets do a tenth of their work there. Get through his Rebirth to win. One player faces 60% of his and his keepers' health, and each player after adds 45%.
+- **Its loot:** each keeper beaten gives everyone there a chance at an Infernal Potion and a 1 in 50 chance at its own white: the Seal of the Weighing (Paladin), the Cannon of the Star-Forge (Pirate), the Star of the Turning Hours (Ninja), the Scroll of the Ka (Summoner) and the Shield of the Broken Wall (Knight). Kheperu leaves Infernal and Greater Potions, five Unstable Essence beside a Cosmic Anvil and a 1 in 50 chance each at his Bow of the Rolling Sun and Dagger of the Two Eternities, and the first time an account beats him an Essence Stabilizer, which makes that account's Cosmic Anvil turn corruptions for the better more often, for good.
+- **The keepers' whites, stronger:** the Star of the Turning Hours pours thirty sparks in six streams (was twenty in four), and the Cannon of the Star-Forge's sparks do 90 each (were 64). The Shield of the Broken Wall's wall holds back 800 damage (was 500), with 40 defense against every shot, and when it breaks each of its three squares hurls three slams of the seal in a straight line at the enemy near it with the most health, 500 each through any armour. While the Scroll of the Ka's clones are out, nothing gives you mana back, your pet and potions included.
+
+### The Black Between
+- **The Vial of Cascading Dusk's poison stacks:** each splash's poison now ticks on its own, as every other poison's does, so throwing the vial again adds to the poison already on an enemy rather than replacing what it still had to do.
+- **The family's and the Duat's whites are listed as untiered gear:** the wiki shows them among the UTs, with who drops them, not under future additions, and the Collection has them, the Black Between's six and the Duat's seven.
+
 ### Classes
+- **The Sharklord walks:** walking, he and his skins now move more than their feet, a hand swinging and a shoulder turning, the staff moving with them, and they lean into their blows as the King does. The Megalodon swings its arms as it walks, its trident bobbing and, facing right, its tail sweeping.
 - **The Bard's songs make music:** the lute is heard now, played on a real recorded harp. A song strikes up with a sweep of the strings, and under your own Bard the beat plays to keep time by, a hand drum and the harp's bass, joined by a tambourine, the chord and shakes as the Crescendo climbs, and a cymbal rolling up into the next beat when the Finale is ready. Each note is heard the moment you press it and climbs the chord as the Crescendo does: a Perfect one rings out, a Good one is damped and a Miss slips flat with a dull knock. Perfect notes in a row (kept from one song to the next) sound fuller and fuller, with a harmony, a glockenspiel, flourishes and echoes, then a bell tree, and the Finale ends on the harp swept from bottom to top with a bass drum, cymbal and glockenspiel, grander still after a flawless song. Other Bards near you are heard more quietly. It all follows your sound effects setting.
 
 ### Marketplace
 - **Sell to buy orders from your vault:** the Wanted tab now finds what buy orders want in your vault too, so you can sell it from there without fetching it first.
 - **An Equipable filter:** the Browse tab's **Equipable** chip shows only gear the character you're playing can wear.
+
+### Items
+- **Every item's tooltip reads the same way:** its name, tier, kind and class (every kind named, the Katana, Shuriken and the newer classes' too); its numbers, blue where your stats, imprints or corruption change them, with ▲ or ▼ against what you wear; its keywords; its powers, each led by when it works (On Use, On Hit, When Hit, Passive...) and its chance or cooldown; On Equip; Details (hold Shift for all of them); and last its story and who drew it. Descriptions are only the item's story now, what it does having moved into its rows; times read in seconds or minutes and distances in tiles, and a bleed shows its damage. The wiki's gear cards show the same.
+- **Poisons hit harder:** every poison's splash does 20% more and its poison 30% more, rounded to the nearest 10: the Assassin's poisons, tiered and untiered, the Tome of Poison, the Orb of the Time Capsule and the poisons the Alien Cores and the Virulent Venom throw when you're hit. The Vial of Cascading Dusk stays as it was.
+
+### Fixes
+- **A ghost's death stays as it was paid:** waiting as a ghost at your grave no longer goes on earning fame, kills and quest progress from the fights around it, which then showed on the death's Legends page beside a total that didn't count them.
 
 ## 2.7.2 (2026-12-09)
 

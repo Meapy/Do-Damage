@@ -115,7 +115,10 @@ namespace WorldServer.networking
                 return;
             }
 
-            Player.SaveToCharacter();
+            // a ghost's character was saved as it died (Player.Death), and its death paid on that:
+            // the tiles and minutes it watched for since don't go on its record
+            if (!Player.Ghost)
+                Player.SaveToCharacter();
             Player.Quests?.Store();
             Player.Pass?.Store();
             Player.ChampionCounter.Flush(GameServer.Database, acc.AccountId, wait: true);

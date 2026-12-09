@@ -27,9 +27,13 @@ the motes of light drifting off it, the Whale Shark's little pilot fish circling
 Megalodon's dark water churning under it, a great fin's shadow circling it and its eyes burning.
 
 The 8 by 8 figures are painted as the King's are (tools/draw_king.py, through tools/draw_druid.py
-`paint`), the 16 by 16 as the Realm Pass's skins are (tools/draw_pass_skins.py `block`, through
-tools/draw_monk.py `big_block`). Dyes: a figure's `mask` says which letters (8 by 8) or materials
-(16 by 16) are cloth: red the main dye, green the accent.
+`paint`), and move as his do (`king.animate`): walking, a hand swings in, a shoulder turns away
+and the staff is held in a column or dropped a row; attacking, the free hand swings with the blow
+and, facing right, the feet step in and the head leans back and into it. The 16 by 16 are painted
+as the Realm Pass's skins are (tools/draw_pass_skins.py `block`, through tools/draw_monk.py
+`big_block`); the Megalodon walks with its arms swinging a row and its trident bobbing (`walk`).
+Dyes: a figure's `mask` says which letters (8 by 8) or materials (16 by 16) are cloth: red the
+main dye, green the accent.
 
 The icons: the spells' teeth and jaws over a whirl of the water the shark rises from, in the
 colour its Maw is drawn in (the server's `Player.MawColors`): a single tooth growing from the
@@ -57,6 +61,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import draw_druid as druid  # noqa: E402
+import draw_king as king  # noqa: E402
 import draw_monk as monk  # noqa: E402
 import draw_pass_skins as passkins  # noqa: E402
 
@@ -88,22 +93,26 @@ LEGS = {"right": [".l...l..", "..lll..."], "down": [".l...l..", "..l.....", "...
 
 
 def staff(head="c", rod="w", hand="a", top="c"):
-    """The staff in each pose: `top` and `head` its crown, `rod` its shaft, `hand` the hand."""
+    """The staff in each pose: `top` and `head` its crown, `rod` its shaft, `hand` the hand (the
+    hide's colour: `king.animate` swings the free one, the end of the other arm)."""
     return {
         "right": {
             "weapon": [(7, 0, top), (7, 1, head), (7, 2, rod), (7, 3, rod), (7, 4, hand), (7, 5, rod)],
             "raise": [(7, 0, head), (7, 1, rod), (7, 2, rod), (7, 3, hand), (7, 4, rod)],
             "strike": [(6, 4, hand), (7, 4, rod), (8, 4, rod), (9, 4, rod), (10, 4, head), (11, 4, top)],
+            "hand": hand,
         },
         "down": {
             "weapon": [(7, 1, top), (7, 2, head), (7, 3, rod), (7, 4, hand), (7, 5, rod)],
             "raise": [(7, 0, top), (7, 1, head), (7, 2, rod), (7, 3, hand), (7, 4, rod)],
             "strike": [(7, 4, hand), (7, 5, rod), (7, 6, head), (7, 7, top)],
+            "hand": hand,
         },
         "up": {
             "weapon": [(0, 1, top), (0, 2, head), (0, 3, rod), (0, 4, hand), (0, 5, rod)],
             "raise": [(0, 0, top), (0, 1, head), (0, 2, rod), (0, 3, hand), (0, 4, rod)],
             "strike": [(0, 3, hand), (0, 2, rod), (0, 1, head), (0, 0, top)],
+            "hand": hand,
         },
     }
 
@@ -115,6 +124,8 @@ def figure(name, look, colors, mask, right, down, up, weapon=None, legs=None):
     for way, body in (("right", right), ("down", down), ("up", up)):
         assert len(body) == 7 and all(len(r) == 8 for r in body), (name, way, body)
         out[way] = dict(w[way], body=body, legs=lg[way])
+    # the whole figure moving as it walks and strikes, not only its feet (tools/draw_king.py)
+    king.animate(out)
     return out
 
 
@@ -404,6 +415,50 @@ MEGALODON = {
 for _way, _d in MEGALODON.items():
     assert len(_d["stand"]) == 16 and all(len(r) == 16 for r in _d["stand"]), (_way, [len(r) for r in _d["stand"]])
     assert all(len(r) == 16 for s in _d["steps"] for r in s), _way
+
+
+def _moved(rows, cols, top, bottom, dy):
+    """`rows` with what's in columns `cols`, rows `top` to `bottom`, moved `dy` rows (down when
+    positive), leaving its old place empty."""
+    g = [list(r) for r in rows]
+    part = [[rows[y][x] for x in cols] for y in range(top, bottom + 1)]
+    for y in range(top, bottom + 1):
+        for x in cols:
+            g[y][x] = "."
+    for i, y in enumerate(range(top, bottom + 1)):
+        for j, x in enumerate(cols):
+            if part[i][j] != ".":
+                g[y + dy][x] = part[i][j]
+    return ["".join(r) for r in g]
+
+
+# How the Megalodon walks, beyond its feet: on each step an arm swings down a row (the one away
+# from the trident first, then the trident's, the trident bobbing with it), and facing right its
+# tail sweeps up. Each move: (columns, top row, bottom row, rows moved), and whether the trident
+# drops a row. The steps become the figure's rows from WALK_FROM down, the feet the steps' own.
+WALK_FROM = 8
+WALK = {
+    # (facing right only the first step is drawn: the classes walk on it and the standing frame)
+    "right": [([0, 1, 2], 10, 12, -1, True), ([0, 1, 2], 10, 12, -1, True)],
+    "down": [([1, 2, 3], 9, 11, 1, False), ([14, 15], 9, 11, 1, True)],
+    "up": [([14, 15], 8, 10, 1, False), ([1, 2, 3], 8, 10, 1, True)],
+}
+
+
+def walk(look):
+    """The Megalodon with its arms, tail and trident moving on each step (`WALK`)."""
+    for way, moves in WALK.items():
+        d = look[way]
+        steps, holds = [], []
+        for (cols, top, bottom, dy, bob), legs in zip(moves, d["steps"]):
+            rows = _moved(passkins.stepped(d["stand"], legs), cols, top, bottom, dy)
+            steps.append(rows[WALK_FROM:])
+            holds.append([(x, y + 1, ch) for x, y, ch in d["hold"]] if bob else d["hold"])
+        d["steps"], d["step_holds"] = steps, holds
+    return look
+
+
+walk(MEGALODON)
 
 BIG = [(MEGALODON, MEGALODON_MATERIALS, MEGALODON_GLOWS, MEGALODON_MASK)]
 
