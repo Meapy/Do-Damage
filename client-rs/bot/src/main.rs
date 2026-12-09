@@ -78,6 +78,11 @@ struct Args {
     ping: Option<Vec<u8>>,
     /// `--shots`: log every enemy volley (who fired, projectile id, shots and spread).
     shots: bool,
+    /// `--death-fame`: ask what the character's death would pay now (the Records' Death fame)
+    /// every 3 s in game, and log each answer.
+    death_fame: bool,
+    /// `--linger`: stay at the grave as a ghost when the character dies (Grave 255 in each world).
+    linger: bool,
 }
 
 /// One of `--vault`'s moves.
@@ -111,7 +116,7 @@ fn parse_class(v: &str) -> Result<u16, String> {
 
 fn parse_args() -> Result<Args, String> {
     let mut args =
-        Args { account: String::new(), credentials: String::new(), seconds: 60, char_id: None, gateway: None, say: Vec::new(), wander: 0.0, fight: false, class: 0x030e, view: 15, enter: Vec::new(), arena_vote: Vec::new(), vault: Vec::new(), visit_answer: None, ping: None, shots: false };
+        Args { account: String::new(), credentials: String::new(), seconds: 60, char_id: None, gateway: None, say: Vec::new(), wander: 0.0, fight: false, class: 0x030e, view: 15, enter: Vec::new(), arena_vote: Vec::new(), vault: Vec::new(), visit_answer: None, ping: None, shots: false, death_fame: false, linger: false };
     let mut it = std::env::args().skip(1);
     while let Some(a) = it.next() {
         let mut value = || it.next().ok_or(format!("{a} needs a value"));
@@ -129,6 +134,8 @@ fn parse_args() -> Result<Args, String> {
             "--wander" => args.wander = value()?.parse().map_err(|e| format!("--wander: {e}"))?,
             "--fight" => args.fight = true,
             "--shots" => args.shots = true,
+            "--death-fame" => args.death_fame = true,
+            "--linger" => args.linger = true,
             "--class" => args.class = parse_class(&value()?)?,
             "--view" => args.view = value()?.parse().map_err(|e| format!("--view: {e}"))?,
             "--arena-vote" => {
@@ -271,6 +278,7 @@ fn run(args: Args) -> Result<(), String> {
     // --ping: the kinds still to send in this world, and when the next may go (once the server answered)
     let mut pings: Vec<u8> = Vec::new();
     let mut next_ping: Option<Instant> = None;
+    let mut next_death_fame: Option<Instant> = None;
 
     let result = loop {
         if Instant::now() >= deadline {
@@ -290,6 +298,10 @@ fn run(args: Args) -> Result<(), String> {
                 }
                 next_say = Some(Instant::now() + Duration::from_secs(3));
             }
+        }
+        if args.death_fame && session.position.is_some() && next_death_fame.is_none_or(|t| Instant::now() >= t) {
+            next_death_fame = Some(Instant::now() + Duration::from_secs(3));
+            socket.send(&bsk_proto::DeathFameAsk {}.into());
         }
         if next_ping.is_some_and(|t| Instant::now() >= t) {
             next_ping = None;
@@ -486,6 +498,11 @@ fn run(args: Args) -> Result<(), String> {
                     }
                     // what shows over a player or monster: heals ("+40"), "Lucky!" and the rest
                     ServerMessage::Notification(n) => log::info!("notification over {}: {}", n.object_id, n.text),
+                    ServerMessage::GraveInfo(g) => log::info!("lingering at the grave for {} ms", g.ms),
+                    ServerMessage::DeathFame(d) => {
+                        let met: Vec<String> = d.lines.iter().filter(|l| l.met).map(|l| format!("{} +{}", l.name, l.amount)).collect();
+                        log::info!("death fame: base {} total {} ({})", d.base_fame, d.total, met.join(", "));
+                    }
                     ServerMessage::VisitRequest(v) => {
                         let what = if v.summon == Some(true) { "summon" } else { "visit" };
                         log::info!("{what} request {} from {} into {} ({} s)", v.id, v.name, v.world, v.seconds);
@@ -541,6 +558,9 @@ fn run(args: Args) -> Result<(), String> {
                         if args.ping.is_some() {
                             (pings, next_ping) = (Vec::new(), None);
                             socket.send(&bsk_proto::PingMark { kind: 255, x: 0.0, y: 0.0, z: 0.0, target_id: 0 }.into());
+                        }
+                        if args.linger {
+                            socket.send(&bsk_proto::Grave { action: 255 }.into());
                         }
                         if args.fight {
                             fighter.joined(object_id);

@@ -737,6 +737,14 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **A ghost earns nothing after its death** (2026-12-09, 2.7.3; `DamageCounter.Death`,
+  `Client.Save`): a kill near a ghost at its grave no longer gives it experience, fame, assists,
+  quest or quest book progress, and a ghost moving on doesn't save its dead character again (the
+  death was saved and paid as it died). Before, the ghost's gains were written onto the dead
+  character, so its death's page in Legends showed more base fame and records than its paid total
+  counted. Not changed: Enemy and Slayer of the Gods count killing blows, and accuracy counts every
+  hit (abilities, piercing shots) against the player's own shots, so it passes 100%; see the 2.7.3
+  pull request.
 - **Poisons hit harder** (2026-12-09, 2.7.3; both copies of the prod equipment XML,
   `DoomedRealms.xml` and `Resurrection.xml`, `tools/build_resurrection.py` `scale_item`,
   `tools/wiki_gear.py`): every

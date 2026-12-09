@@ -29,6 +29,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Items
 - **Poisons hit harder:** every poison's splash does 20% more and its poison 30% more, rounded to the nearest 10: the Assassin's poisons, tiered and untiered, the Tome of Poison, the Orb of the Time Capsule and the poisons the Alien Cores and the Virulent Venom throw when you're hit. The Vial of Cascading Dusk stays as it was.
 
+### Fixes
+- **A ghost's death stays as it was paid:** waiting as a ghost at your grave no longer goes on earning fame, kills and quest progress from the fights around it, which then showed on the death's Legends page beside a total that didn't count them.
+
 ## 2.7.2 (2026-12-09)
 
 ### Classes

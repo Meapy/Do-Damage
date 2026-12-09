@@ -207,7 +207,8 @@ cold and grey around you. For up to **10 minutes** you can:
 - **ping** with the middle mouse button, to point things out to those still fighting.
 
 A ghost can't be hurt, isn't seen by enemies, and can't shoot, use items, pick up loot, trade,
-teleport or take portals. When you're ready, press **Continue** on the banner (or your Nexus key,
+teleport or take portals. Nothing counts for it either: no fame, kills or quest progress from the
+fights around it, since your death's fame was counted as you died. When you're ready, press **Continue** on the banner (or your Nexus key,
 R) for your death's fame summary. Your ghost also moves on when its time is up, or if its world
 closes. In Options, **Gameplay**, turn off "Stay as a ghost when you die" to go straight to the
 summary instead.

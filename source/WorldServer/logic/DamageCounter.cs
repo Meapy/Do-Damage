@@ -75,6 +75,10 @@ namespace WorldServer.logic
                 // player on its next tick (crediting them threw, and cut off whoever made the kill)
                 if (player.Client?.Account == null)
                     continue;
+                // a ghost at its grave (Player.Grave.cs): its death is paid, so a kill near it
+                // gives it no experience, fame, records or quest progress
+                if (player.Ghost)
+                    continue;
                 if (player.SqDistTo(enemy) >= World.CULL_RANGE * World.CULL_RANGE)
                     continue;
 
