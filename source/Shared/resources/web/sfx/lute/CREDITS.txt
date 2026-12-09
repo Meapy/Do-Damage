@@ -1,0 +1,2 @@
+The Bard's lute's samples are from VSCO 2: Community Edition by Versilian Studios
+(https://versilian-studios.com/vsco-community/), CC0 1.0, trimmed by tools/lute_samples.py.

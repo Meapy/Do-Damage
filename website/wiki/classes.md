@@ -181,16 +181,18 @@ built. Every lute sings, the untiered ones as a T7 does besides what they did be
 So the Bard keeps time for the whole party: keep the beat and everyone's shots carry further and
 hit harder, and the Finale is yours to time for the moment it matters.
 
-**The song is heard, too.** The lute strums as the song strikes up, and while your own Bard plays,
-the **beat** sounds on every beat to play along to: a drum and a bass line, joined by a hi-hat,
-the chord strummed and shakers as the Crescendo climbs, and a swell rising into the next beat
-when the Finale is ready. Each **note** sounds as you press it, a step up the chord for each step
-of the Crescendo: a Perfect one rings out, a Good one is muted, a Miss jangles sour. **Perfect
-notes in a row** (kept from one song into the next, lost on a Good or a Miss) fill each note out:
-a harmony under it from the 2nd, a bell over it from the 3rd, a flourish and an echo from the
-5th, a held chord from the 8th. The **Finale** comes home on a rolled chord of every string and a
-cascade of bells, grander still when the whole song was Perfect. Other Bards' notes are heard
-more quietly; it all follows the sound effects setting in Options.
+**The song is heard, too,** played on a recorded concert harp. The strings sweep as the song
+strikes up, and while your own Bard plays, the **beat** sounds on every beat to play along to: a
+hand drum and the harp's bass, joined by a tambourine, the chord and shakes as the Crescendo
+climbs, and a cymbal rolling up into the next beat when the Finale is ready. Each **note** sounds
+as you press it, a step up the chord for each step of the Crescendo: a Perfect one rings out, a
+Good one is damped, a Miss slips flat over a dull knock. **Perfect notes in a row** (kept from one
+song into the next, lost on a Good or a Miss) fill each note out: a harmony under it from the
+2nd, a glockenspiel over it from the 3rd, a flourish and an echo from the 5th, a bell tree from
+the 8th. The **Finale** sweeps the harp from bottom to top over a bass drum and cymbal, the
+glockenspiel climbing, grander still when the whole song was Perfect. Other Bards' notes are heard
+more quietly; it all follows the sound effects setting in Options. The instruments are from
+[VSCO 2: Community Edition](https://versilian-studios.com/vsco-community/) by Versilian Studios.
 The Bard is redrawn, a plumed cap with a long gold feather over chestnut hair, a doublet of blue
 slashed with gold, a lute slung on the back and a bow of yew. The Armoire sells four skins at 200
 gold, each its own figure (the Rose Minstrel, in rose with a white plume; the Harlequin, in a

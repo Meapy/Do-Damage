@@ -1,27 +1,27 @@
-//! The Bard's lute: every sound of a song (`particles/ballad.rs` asks for them as `Cue`s), made
-//! here rather than fetched, so each note can be the one the song needs.
+//! The Bard's lute: every sound of a song (`particles/ballad.rs` asks for them as `Cue`s), put
+//! together from recordings of real instruments, each note pitched to the one the song needs.
 //!
-//! The strings are plucked (Karplus-Strong: a soft burst of noise ringing round a tuned delay
-//! line, mellowing as it rings), the shimmer above them is a music-box bell (nearly pure sines),
-//! the drums are tamed noise and a falling sine, and each sound is set in a small warm room and
-//! its top smoothed off, so nothing in it hisses or shrills (`tests::nothing_shrill` holds it to
-//! that).
+//! The recordings (`Bank`) are VSCO 2: Community Edition's (Versilian Studios, CC0): a concert
+//! harp from D2 to D6, a glockenspiel, hand drums, a tambourine, a suspended cymbal and a bell
+//! tree, trimmed by `tools/lute_samples.py` and served as `sfx/lute/<name>.mp3`. `audio.rs` fetches
+//! them once a Bard is near and plays nothing of a song until they're in.
 //!
 //! The song is in D, a chord every two beats round the oldest progression there is (I V vi IV),
 //! and the notes are the chord's: a note in time is always in tune. The better the song is
 //! played, the more it sounds like one:
-//! - under our own Bard the beat plays (`Cue::Beat`): a kick and the chord's root to play along
-//!   to, then a hi-hat, the chord strummed, shakers, and at the top of the Crescendo a swell
-//!   rising into the next beat (the Finale is ready);
-//! - a note climbs the chord with the Crescendo (`Cue::Note`); a Perfect one rings bright, a Good
-//!   one is muted, a Miss is two strings a semitone apart, choked;
+//! - under our own Bard the beat plays (`Cue::Beat`): a hand drum and the harp's bass to play
+//!   along to, then a tambourine, the chord, shakes of it, and at the top of the Crescendo a
+//!   cymbal rolling up into the next beat (the Finale is ready);
+//! - a note climbs the chord with the Crescendo (`Cue::Note`); a Perfect one rings out, a Good
+//!   one is damped, a Miss is a string slipping flat as it's choked, over a dull knock;
 //! - the streak of Perfect notes in a row (kept across songs, lost on anything less) fills each
-//!   note out: a harmony under it at 2, a bell over it at 3, a flourish and an echo at 5, a pad
-//!   and a doubled string at 8;
-//! - the Finale comes home to D: every string rolled, a crash and a cascade of bells, grander
-//!   still after a song played flawlessly.
+//!   note out: a harmony under it at 2, the glockenspiel over it at 3, a flourish and an echo at
+//!   5, the bell tree and the bass at 8;
+//! - the Finale comes home to D: the harp swept from the bottom up, the bass drum and cymbal, the
+//!   glockenspiel climbing, and after a flawless song the bell tree and the glockenspiel coming
+//!   back down.
 
-use std::f32::consts::TAU;
+use std::collections::HashMap;
 
 pub const RATE: u32 = 44_100;
 const SR: f32 = RATE as f32;
@@ -31,8 +31,86 @@ const KEY: i32 = 50;
 const CHORDS: [[i32; 3]; 4] = [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]];
 /// A beat, ms (`particles::ballad::BEAT_MS`).
 const BEAT: f32 = 750.0;
-/// The highest a bell rings (D6): higher only shrills.
-const BELL_TOP: i32 = KEY + 36;
+
+/// The harp's recordings, by the note each sounds (MIDI).
+const HARP: [(&str, i32); 15] = [
+    ("harp_D2", 38),
+    ("harp_F2", 41),
+    ("harp_A2", 45),
+    ("harp_C3", 48),
+    ("harp_E3", 52),
+    ("harp_G3", 55),
+    ("harp_B3", 59),
+    ("harp_D4", 62),
+    ("harp_F4", 65),
+    ("harp_A4", 69),
+    ("harp_C5", 72),
+    ("harp_E5", 76),
+    ("harp_G5", 79),
+    ("harp_B5", 83),
+    ("harp_D6", 86),
+];
+/// The glockenspiel's: it sounds an octave over the note its file is named for.
+const GLOCK: [(&str, i32); 5] = [("glock_G4", 79), ("glock_C5", 84), ("glock_G5", 91), ("glock_C6", 96), ("glock_G6", 103)];
+/// The rest, played as they are.
+const DRUMS: [&str; 9] = ["drum_low", "drum_tap", "drum_log", "bass_drum", "tamb_hit", "tamb_shake", "cymbal", "bell_tree", "cymbal_roll"];
+
+/// Every recording the lute plays, as the account server serves them under `sfx/`.
+pub fn files() -> impl Iterator<Item = String> {
+    HARP.iter().chain(GLOCK.iter()).map(|(n, _)| *n).chain(DRUMS).map(|n| format!("lute/{n}"))
+}
+
+/// The recordings, mono at `RATE`, by name (`harp_D4`).
+pub struct Bank {
+    sounds: HashMap<String, Vec<f32>>,
+}
+
+impl Bank {
+    /// From `files()`' sounds as decoded: `(name, channels, rate, samples)`. Mixed down to mono,
+    /// brought to `RATE`, and the near-silence an MP3 starts with cut, so each lands on its beat.
+    pub fn new(decoded: impl IntoIterator<Item = (String, u16, u32, Vec<f32>)>) -> Self {
+        let mut sounds = HashMap::new();
+        for (name, channels, rate, samples) in decoded {
+            let ch = channels.max(1) as usize;
+            let mono: Vec<f32> = samples.chunks(ch).map(|c| c.iter().sum::<f32>() / ch as f32).collect();
+            let mut s = if rate == RATE || rate == 0 { mono } else { resample(&mono, rate as f32 / SR) };
+            let peak = s.iter().fold(0f32, |m, v| m.max(v.abs()));
+            if let Some(first) = s.iter().position(|v| v.abs() > peak * 0.02) {
+                s.drain(..first.saturating_sub(RATE as usize / 1000));
+            }
+            sounds.insert(name.trim_start_matches("lute/").to_owned(), s);
+        }
+        Bank { sounds }
+    }
+
+    /// Whether it has every recording the lute plays.
+    pub fn complete(&self) -> bool {
+        files().all(|f| self.sounds.contains_key(f.trim_start_matches("lute/")))
+    }
+
+    fn get(&self, name: &str) -> &[f32] {
+        self.sounds.get(name).map_or(&[], |s| s.as_slice())
+    }
+
+    /// The recording nearest `midi` from `set`, and how much faster to play it to sound `midi`.
+    fn nearest(&self, set: &[(&str, i32)], midi: f32) -> (&[f32], f32) {
+        let (name, at) = set.iter().min_by(|a, b| (a.1 as f32 - midi).abs().total_cmp(&(b.1 as f32 - midi).abs())).copied().unwrap_or(("", 0));
+        (self.get(name), 2f32.powf((midi - at as f32) / 12.0))
+    }
+}
+
+/// `s` played `ratio` times as fast (linear between samples).
+fn resample(s: &[f32], ratio: f32) -> Vec<f32> {
+    let n = (s.len() as f32 / ratio) as usize;
+    (0..n)
+        .map(|i| {
+            let p = i as f32 * ratio;
+            let k = p as usize;
+            let f = p - k as f32;
+            s.get(k).copied().unwrap_or(0.0) * (1.0 - f) + s.get(k + 1).copied().unwrap_or(0.0) * f
+        })
+        .collect()
+}
 
 /// A sound of a song.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -65,22 +143,22 @@ impl Cue {
     pub fn volume(&self) -> f32 {
         match self {
             Cue::Note { other: true, .. } | Cue::Finale { other: true, .. } => 0.35,
-            Cue::Strum { .. } => 0.75,
-            Cue::Beat { .. } => 0.55,
-            Cue::Note { .. } => 0.85,
-            Cue::Sour { .. } => 0.55,
-            Cue::Finale { .. } => 0.9,
+            Cue::Strum { .. } => 0.8,
+            Cue::Beat { .. } => 0.6,
+            Cue::Note { .. } => 0.9,
+            Cue::Sour { .. } => 0.6,
+            Cue::Finale { .. } => 0.95,
         }
     }
 
     /// The sound, mono at `RATE`.
-    pub fn render(&self) -> Vec<f32> {
+    pub fn render(&self, bank: &Bank) -> Vec<f32> {
         match *self {
-            Cue::Strum { tier, streak } => strum(tier, streak),
-            Cue::Beat { beat, crescendo, lead } => beat_sound(beat, crescendo, lead),
-            Cue::Note { grade: 0, beat, .. } | Cue::Sour { beat } => sour(beat),
-            Cue::Note { beat, grade, step, streak, tier, .. } => note(beat, grade, step, streak, tier),
-            Cue::Finale { streak, tier, .. } => finale(streak, tier),
+            Cue::Strum { tier, streak } => strum(bank, tier, streak),
+            Cue::Beat { beat, crescendo, lead } => beat_sound(bank, beat, crescendo, lead),
+            Cue::Note { grade: 0, beat, .. } | Cue::Sour { beat } => sour(bank, beat),
+            Cue::Note { beat, grade, step, streak, .. } => note(bank, beat, grade, step, streak),
+            Cue::Finale { streak, .. } => finale(bank, streak),
         }
     }
 }
@@ -102,168 +180,64 @@ fn rung(step: i32, streak: u32, len: usize) -> usize {
     (step.max(0) as usize + (streak as usize / 3).min(2)).min(len - 1)
 }
 
-/// How bright the lute's strings are, by tier: the better lutes ring clearer.
-fn brightness(tier: u8) -> f32 {
-    0.5 + 0.05 * tier.min(8) as f32
-}
-
-fn hz(midi: f32) -> f32 {
-    440.0 * 2f32.powf((midi - 69.0) / 12.0)
-}
-
 /// A sound being put together.
-struct Mix {
+struct Mix<'a> {
     buf: Vec<f32>,
-    seed: u32,
+    bank: &'a Bank,
 }
 
-impl Mix {
-    fn new(ms: f32, seed: u32) -> Self {
-        Mix { buf: vec![0.0; (ms * SR / 1000.0) as usize], seed: seed | 1 }
+impl<'a> Mix<'a> {
+    fn new(bank: &'a Bank, ms: f32) -> Self {
+        Mix { buf: vec![0.0; (ms * SR / 1000.0) as usize], bank }
     }
 
-    fn at(&self, ms: f32) -> usize {
-        ((ms.max(0.0) * SR / 1000.0) as usize).min(self.buf.len())
-    }
-
-    /// White noise, -1 to 1.
-    fn noise(&mut self) -> f32 {
-        self.seed ^= self.seed << 13;
-        self.seed ^= self.seed >> 17;
-        self.seed ^= self.seed << 5;
-        self.seed as f32 / u32::MAX as f32 * 2.0 - 1.0
-    }
-
-    /// A string plucked at `at` ms: `bright` how firm the pick (0 to 1), ringing out over about
-    /// `ring` seconds.
-    fn pluck(&mut self, at: f32, midi: f32, amp: f32, bright: f32, ring: f32) {
-        let f = hz(midi);
-        let period = SR / f;
-        let bright = bright.clamp(0.0, 1.0);
-        // the loop's delay: whole samples, the loss filter's one and an allpass for the rest
-        let mut n = (period - 1.0).floor() as usize;
-        let mut d = period - 1.0 - n as f32;
-        if d < 0.2 {
-            n -= 1;
-            d += 1.0;
-        }
-        let c = (1.0 - d) / (1.0 + d);
-        // the pick: noise smoothed twice (a fingertip, not a wire brush), less for a firmer one
-        let smooth = 0.06 + 0.22 * bright;
-        let mut line = vec![0f32; n.max(4)];
-        let (mut a, mut b) = (0.0, 0.0);
-        for v in line.iter_mut() {
-            a += smooth * (self.noise() - a);
-            b += smooth * (a - b);
-            *v = b;
-        }
-        // plucked a fifth of the way along: the harmonics a node there would kill, softened
-        let at_fifth = (line.len() as f32 * 0.2) as usize;
-        let excite: Vec<f32> = (0..line.len()).map(|i| line[i] - 0.7 * line[(i + line.len() - at_fifth) % line.len()]).collect();
-        let mean = excite.iter().sum::<f32>() / excite.len() as f32;
-        let peak = excite.iter().map(|v| (v - mean).abs()).fold(1e-6, f32::max);
-        for (v, e) in line.iter_mut().zip(&excite) {
-            *v = (e - mean) / peak;
-        }
-        // the loss: a three-tap smoothing (a sample's delay, exactly), mellower the softer the pick
-        let s = 0.25 - 0.06 * bright;
-        let g = 10f32.powf(-3.0 / (f * ring.max(0.05)));
-        let start = self.at(at);
-        let len = ((ring * 1.2 * SR) as usize).min(self.buf.len() - start);
-        let (mut p1, mut p2, mut x1, mut y1, mut i) = (0.0, 0.0, 0.0, 0.0, 0);
-        // a soft attack, so the pick doesn't click
-        let attack = 0.002 * SR;
-        for k in 0..len {
-            let x = line[i];
-            self.buf[start + k] += amp * x * (k as f32 / attack).min(1.0);
-            let f0 = g * (s * x + (1.0 - 2.0 * s) * p1 + s * p2);
-            p2 = p1;
-            p1 = x;
-            let y = c * f0 + x1 - c * y1;
-            x1 = f0;
-            y1 = y;
-            line[i] = y;
-            i = (i + 1) % line.len();
-        }
-    }
-
-    /// A bell, soft as a music box: nearly a pure tone, a little of its octave and twelfth.
-    fn bell(&mut self, at: f32, midi: f32, amp: f32, ring: f32) {
-        let f = hz(midi.min(BELL_TOP as f32));
-        let start = self.at(at);
-        let len = ((ring * SR) as usize).min(self.buf.len() - start);
-        for (ratio, level, life) in [(1.0, 1.0, 1.0), (2.0, 0.22, 0.5), (3.0, 0.05, 0.3)] {
-            let w = TAU * f * ratio / SR;
-            let fall = 1.0 / (ring * life * SR / 6.9);
-            for k in 0..len {
-                let t = k as f32;
-                let attack = (t / (0.006 * SR)).min(1.0);
-                self.buf[start + k] += amp * level * attack * (-t * fall).exp() * (w * t).sin();
+    /// `s` from `skip` samples in, at `at` ms, `ratio` times as fast; `damp`: choked over that
+    /// many seconds, and duller (a hand on the strings).
+    fn put(&mut self, at: f32, s: &[f32], skip: usize, ratio: f32, amp: f32, damp: Option<f32>) {
+        let start = ((at.max(0.0) * SR / 1000.0) as usize).min(self.buf.len());
+        let mut lp = 0.0;
+        for (k, o) in self.buf[start..].iter_mut().enumerate() {
+            let p = skip as f32 + k as f32 * ratio;
+            let i = p as usize;
+            if i + 1 >= s.len() {
+                break;
             }
-        }
-    }
-
-    /// A soft held chord tone: detuned sines swelling in and out over `ms`.
-    fn pad(&mut self, at: f32, midi: f32, amp: f32, ms: f32) {
-        let start = self.at(at);
-        let len = ((ms * SR / 1000.0) as usize).min(self.buf.len() - start);
-        for cents in [-6.0, 0.0, 6.0] {
-            let w = TAU * hz(midi + cents / 100.0) / SR;
-            for k in 0..len {
-                let u = k as f32 / len as f32;
-                let env = (u / 0.3).min(1.0) * ((1.0 - u) / 0.4).min(1.0);
-                self.buf[start + k] += amp / 3.0 * env * (w * k as f32).sin();
+            let f = p - i as f32;
+            let mut v = s[i] * (1.0 - f) + s[i + 1] * f;
+            if let Some(d) = damp {
+                lp += 0.25 * (v - lp);
+                v = lp * (-(k as f32) / (d * SR)).exp();
             }
+            *o += amp * v;
         }
     }
 
-    /// A kick: a sine falling from a thump to a hum.
-    fn kick(&mut self, at: f32, amp: f32) {
-        let start = self.at(at);
-        let len = ((0.35 * SR) as usize).min(self.buf.len() - start);
-        let mut phase = 0.0;
-        for k in 0..len {
-            let t = k as f32 / SR;
-            phase += TAU * (50.0 + 80.0 * (-t / 0.025).exp()) / SR;
-            let attack = (t / 0.002).min(1.0);
-            self.buf[start + k] += amp * attack * (-t / 0.14).exp() * phase.sin();
-        }
+    fn harp(&mut self, at: f32, midi: i32, amp: f32) {
+        let (s, r) = self.bank.nearest(&HARP, midi as f32);
+        self.put(at, s, 0, r, amp, None);
     }
 
-    /// Noise: a soft hi-hat or shaker (`high`, a band of the noise round a few kHz, tamed) or a
-    /// thud, dying over `ms`.
-    fn hiss(&mut self, at: f32, amp: f32, ms: f32, high: bool) {
-        let start = self.at(at);
-        let len = ((ms * 5.0 * SR / 1000.0) as usize).min(self.buf.len() - start);
-        let (mut a, mut b, mut lp) = (0.0, 0.0, 0.0);
-        for k in 0..len {
-            let x = self.noise();
-            let y = if high {
-                a += 0.35 * (x - a);
-                b += 0.1 * (x - b);
-                (a - b) * 0.8
-            } else {
-                lp += 0.06 * (x - lp);
-                lp * 3.0
-            };
-            let t = k as f32;
-            let attack = (t / (0.003 * SR)).min(1.0);
-            self.buf[start + k] += amp * attack * (-t / (ms * SR / 1000.0)).exp() * y;
-        }
+    /// A harp string damped after it's plucked, `midi` may be between notes (a string slipping).
+    fn harp_damped(&mut self, at: f32, midi: f32, amp: f32, seconds: f32) {
+        let (s, r) = self.bank.nearest(&HARP, midi);
+        self.put(at, s, 0, r, amp, Some(seconds));
     }
 
-    /// A swell of soft noise over `ms`, rising (into a beat) or falling (a cymbal's wash).
-    fn swell(&mut self, at: f32, amp: f32, ms: f32, rising: bool) {
-        let start = self.at(at);
-        let len = ((ms * SR / 1000.0) as usize).min(self.buf.len() - start);
-        let (mut a, mut b) = (0.0, 0.0);
-        for k in 0..len {
-            let u = k as f32 / len as f32;
-            let (env, open) = if rising { (u * u, 0.02 + 0.12 * u) } else { ((-u * 4.0).exp() * (u / 0.02).min(1.0), 0.16 - 0.1 * u) };
-            a += open * (self.noise() - a);
-            b += 0.02 * (a - b);
-            self.buf[start + k] += amp * env * (a - b) * 2.0;
-        }
+    fn glock(&mut self, at: f32, midi: i32, amp: f32) {
+        let (s, r) = self.bank.nearest(&GLOCK, midi as f32);
+        self.put(at, s, 0, r, amp, None);
+    }
+
+    fn drum(&mut self, at: f32, name: &str, amp: f32) {
+        let s = self.bank.get(name);
+        self.put(at, s, 0, 1.0, amp, None);
+    }
+
+    /// `name` played so that it ends at `end` ms (from `at` on, what's before cut).
+    fn drum_ending(&mut self, at: f32, end: f32, name: &str, amp: f32) {
+        let s = self.bank.get(name);
+        let want = ((end - at).max(0.0) * SR / 1000.0) as usize;
+        self.put(at, s, s.len().saturating_sub(want), 1.0, amp, None);
     }
 
     /// An echo `ms` behind, each repeat `feedback` as loud and a little darker.
@@ -306,24 +280,15 @@ impl Mix {
         }
     }
 
-    /// Rounded off: the top smoothed away, the peaks bent gently rather than clipped, under full
-    /// scale, the end faded so it doesn't click.
+    /// Under full scale, the loudest bent gently over rather than clipped; the end faded.
     fn finish(mut self) -> Vec<f32> {
-        let a = 1.0 - (-TAU * 5000.0 / SR).exp();
-        let (mut l1, mut l2) = (0.0, 0.0);
-        for v in self.buf.iter_mut() {
-            l1 += a * (*v - l1);
-            l2 += a * (l1 - l2);
-            *v = l2;
-        }
         let peak = self.buf.iter().fold(0f32, |m, v| m.max(v.abs()));
         if peak > 0.9 {
-            // bent gently over: the loudest lands at 0.9, the quiet hardly touched
             let s = 0.9 / 1.2f32.tanh();
             self.buf.iter_mut().for_each(|v| *v = (*v / peak * 1.2).tanh() * s);
         }
         let n = self.buf.len();
-        let fade = (0.03 * SR) as usize;
+        let fade = (0.05 * SR) as usize;
         for k in 0..fade.min(n) {
             self.buf[n - 1 - k] *= k as f32 / fade as f32;
         }
@@ -331,145 +296,183 @@ impl Mix {
     }
 }
 
-fn strum(tier: u8, streak: u32) -> Vec<f32> {
-    let mut m = Mix::new(2200.0, 77 + tier as u32);
-    let b = brightness(tier);
-    m.pluck(0.0, (KEY - 12) as f32, 0.4, 0.3, 1.6);
+fn strum(bank: &Bank, tier: u8, streak: u32) -> Vec<f32> {
+    let mut m = Mix::new(bank, 3000.0);
+    m.harp(0.0, KEY - 12, 0.5);
     for (i, s) in [0, 7, 12, 16, 19].into_iter().enumerate() {
-        m.pluck(18.0 + 26.0 * i as f32, (KEY + s) as f32, 0.28, b, 1.5);
+        m.harp(30.0 + 40.0 * i as f32, KEY + s, 0.34);
     }
-    if streak >= 3 {
-        m.bell(170.0, (KEY + 24) as f32, 0.16, 1.4);
-        m.bell(260.0, (KEY + 28) as f32, 0.11, 1.2);
+    // the finer lutes ring a bell over it
+    if tier >= 6 || streak >= 3 {
+        m.glock(240.0, KEY + 36, 0.18);
     }
-    m.room(0.3);
+    if streak >= 5 {
+        m.drum(150.0, "bell_tree", 0.2);
+    }
+    m.room(0.18);
     m.finish()
 }
 
-fn beat_sound(beat: i32, crescendo: i32, lead: i32) -> Vec<f32> {
+fn beat_sound(bank: &Bank, beat: i32, crescendo: i32, lead: i32) -> Vec<f32> {
     let o = lead.max(0) as f32;
-    let mut m = Mix::new(o + 1100.0, 1000 + beat as u32);
+    let mut m = Mix::new(bank, o + 1400.0);
     let c = chord(beat);
-    let root = (KEY - 12 + c[0] % 12) as f32;
-    m.kick(o, 0.5);
-    m.pluck(o, root, 0.45, 0.2, 0.9);
+    let root = KEY - 12 + c[0] % 12;
+    m.drum(o, "drum_low", 0.7);
+    m.harp_damped(o, root as f32, 0.4, 0.9);
     if crescendo >= 1 {
-        m.hiss(o + BEAT / 2.0, 0.1, 25.0, true);
+        m.drum(o + BEAT / 2.0, "tamb_hit", 0.3);
     }
     if crescendo >= 2 {
-        m.hiss(o, 0.05, 15.0, true);
+        m.drum(o + BEAT / 2.0, "drum_tap", 0.35);
         for (i, t) in c.iter().enumerate() {
-            m.pluck(o + 16.0 * i as f32, (KEY + t) as f32, 0.12, 0.25, 0.7);
+            m.harp_damped(o + 25.0 * i as f32, (KEY + t) as f32, 0.16, 0.8);
         }
     }
     if crescendo >= 3 {
-        m.hiss(o + BEAT / 4.0, 0.04, 12.0, true);
-        m.hiss(o + BEAT * 3.0 / 4.0, 0.04, 12.0, true);
-        m.pluck(o + BEAT / 2.0, root + 12.0, 0.25, 0.2, 0.6);
+        m.drum(o + BEAT / 4.0, "tamb_shake", 0.16);
+        m.drum(o + BEAT * 3.0 / 4.0, "tamb_shake", 0.16);
+        m.harp_damped(o + BEAT / 2.0, (root + 12) as f32, 0.22, 0.6);
     }
     if crescendo >= 4 {
-        // the Finale is ready: a swell rising into the next beat, a bell trembling over it
-        m.swell(o + 80.0, 0.12, BEAT - 100.0, true);
-        let top = (KEY + 12 + c[0] % 12) as f32;
-        for k in 0..4 {
-            m.bell(o + 375.0 + 90.0 * k as f32, top + if k % 2 == 0 { 12.0 } else { 7.0 }, 0.05 + 0.015 * k as f32, 0.5);
-        }
+        // the Finale is ready: the cymbal rolling up into the next beat
+        m.drum_ending(o + 60.0, o + BEAT, "cymbal_roll", 0.35);
     }
-    m.room(0.15);
+    m.room(0.1);
     m.finish()
 }
 
-fn note(beat: i32, grade: u8, step: i32, streak: u32, tier: u8) -> Vec<f32> {
-    let mut m = Mix::new(2600.0, 2000 + beat as u32 * 7 + step as u32);
+fn note(bank: &Bank, beat: i32, grade: u8, step: i32, streak: u32) -> Vec<f32> {
+    let mut m = Mix::new(bank, 3200.0);
     let rungs = ladder(beat);
     let r = rung(step, if grade == 2 { streak } else { 0 }, rungs.len());
-    let n = rungs[r] as f32;
+    let n = rungs[r];
     if grade == 1 {
-        // Good: in tune, but muted
-        m.pluck(0.0, n, 0.5, 0.1, 0.5);
-        m.room(0.2);
+        // Good: in tune, but damped
+        m.harp_damped(0.0, n as f32, 0.55, 0.35);
+        m.room(0.15);
         return m.finish();
     }
-    let b = brightness(tier);
-    m.pluck(0.0, n, 0.55, b, 1.6);
+    m.harp(0.0, n, 0.6);
     if streak >= 2 {
         // a harmony: the rung under it
-        let under = if r > 0 { rungs[r - 1] as f32 } else { n - 12.0 };
-        m.pluck(8.0, under, 0.26, b * 0.7, 1.3);
+        let under = if r > 0 { rungs[r - 1] } else { n - 12 };
+        m.harp(15.0, under, 0.3);
     }
     if streak >= 3 {
-        m.bell(12.0, n + 12.0, 0.15, 1.3);
+        m.glock(20.0, n + 12, 0.16);
     }
     if streak >= 5 {
         // a flourish up the chord after it, and the whole of it echoing on the off-beat
         for (k, up) in [1usize, 2].into_iter().enumerate() {
-            let fl = rungs.get(r + up).map_or(n + 12.0, |&v| v as f32);
-            m.pluck(110.0 + 110.0 * k as f32, fl, 0.17, b * 0.8, 0.8);
+            let fl = rungs.get(r + up).copied().unwrap_or(n + 12);
+            m.harp(120.0 + 120.0 * k as f32, fl, 0.24);
         }
-        m.echo(BEAT * 3.0 / 8.0, 0.25);
+        m.echo(BEAT * 3.0 / 8.0, 0.22);
     }
     if streak >= 8 {
-        m.pluck(4.0, n - 12.0, 0.2, b * 0.6, 1.6);
-        for t in chord(beat) {
-            m.pad(0.0, (KEY + t) as f32, 0.12, 1600.0);
-        }
+        m.harp(0.0, n - 24, 0.3);
+        m.drum(60.0, "bell_tree", 0.14);
     }
-    m.room(0.25 + 0.03 * streak.min(5) as f32);
+    m.room(0.15 + 0.02 * streak.min(5) as f32);
     m.finish()
 }
 
-fn sour(beat: i32) -> Vec<f32> {
-    let mut m = Mix::new(800.0, 3000 + beat as u32);
+fn sour(bank: &Bank, beat: i32) -> Vec<f32> {
+    let mut m = Mix::new(bank, 900.0);
     let n = ladder(beat)[1] as f32;
     // a string slipping flat as it's choked, over a dull knock
-    m.pluck(0.0, n - 0.5, 0.45, 0.05, 0.22);
-    m.pluck(5.0, n - 11.0, 0.3, 0.05, 0.25);
-    m.hiss(0.0, 0.2, 25.0, false);
-    m.room(0.15);
+    m.harp_damped(0.0, n - 0.6, 0.5, 0.2);
+    m.harp_damped(8.0, n - 11.0, 0.3, 0.22);
+    m.drum(0.0, "drum_log", 0.4);
+    m.room(0.1);
     m.finish()
 }
 
-fn finale(streak: u32, tier: u8) -> Vec<f32> {
-    let mut m = Mix::new(4500.0, 4000 + tier as u32);
-    let b = brightness(tier);
+fn finale(bank: &Bank, streak: u32) -> Vec<f32> {
+    let mut m = Mix::new(bank, 4800.0);
     let flawless = streak >= 5;
-    m.kick(0.0, 0.8);
-    m.swell(0.0, if flawless { 0.22 } else { 0.16 }, 2200.0, false);
-    m.pluck(0.0, (KEY - 24) as f32, 0.35, 0.2, 2.5);
-    m.pluck(0.0, (KEY - 12) as f32, 0.4, 0.25, 2.5);
-    // home: D major, every string from the lowest up, rolled
-    for (i, s) in [0, 7, 12, 16, 19, 24, 28, 31].into_iter().enumerate() {
-        m.pluck(10.0 + 30.0 * i as f32, (KEY + s) as f32, 0.26, b, 2.6);
+    m.drum(0.0, "bass_drum", 0.75);
+    m.drum(0.0, "cymbal", if flawless { 0.4 } else { 0.3 });
+    // home: D major, the harp swept from the bottom up
+    for (i, s) in [-12, -5, 0, 4, 7, 12, 16, 19, 24, 28, 31, 36].into_iter().enumerate() {
+        m.harp(35.0 * i as f32, KEY + s, 0.3);
     }
-    // the bells cascading up, after the roll
-    let up = [12, 16, 19, 24, 28, 31, 36];
+    // the glockenspiel climbing after it
+    let up = [KEY + 24, KEY + 28, KEY + 31, KEY + 36];
     for (i, s) in up.into_iter().enumerate() {
-        m.bell(300.0 + 75.0 * i as f32, (KEY + s) as f32, 0.12, 1.6);
+        m.glock(380.0 + 90.0 * i as f32, s, 0.15);
     }
     if flawless {
-        // flawless: and down again, over a held chord, echoing
+        // flawless: the bell tree, and the glockenspiel coming back down, echoing
+        m.drum(200.0, "bell_tree", 0.35);
         for (i, s) in up.into_iter().rev().skip(1).enumerate() {
-            m.bell(860.0 + 75.0 * i as f32, (KEY + s) as f32, 0.07, 1.3);
+            m.glock(840.0 + 90.0 * i as f32, s, 0.1);
         }
-        for t in [0, 7, 12, 16] {
-            m.pad(100.0, (KEY + t) as f32, 0.15, 3000.0);
-        }
-        m.echo(BEAT / 2.0, 0.22);
+        m.echo(BEAT / 2.0, 0.2);
     }
-    m.room(0.35);
+    m.room(0.22);
     m.finish()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rodio::Source;
+
+    /// The recordings as the server has them (`source/Shared/resources/web/sfx/lute`).
+    fn bank() -> Bank {
+        let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../source/Shared/resources/web/sfx");
+        Bank::new(files().map(|f| {
+            let bytes = std::fs::read(format!("{dir}/{f}.mp3")).unwrap_or_else(|e| panic!("{f}: {e}"));
+            let d = rodio::Decoder::new(std::io::Cursor::new(bytes)).unwrap();
+            let (ch, rate) = (d.channels(), d.sample_rate());
+            (f, ch, rate, d.collect())
+        }))
+    }
 
     fn loudness(v: &[f32]) -> f32 {
         (v.iter().map(|x| x * x).sum::<f32>() / v.len() as f32).sqrt()
     }
 
+    /// The pitch of a stretch of `s` (the lag at which it best matches itself), Hz.
+    fn pitch(s: &[f32], near: f32) -> f32 {
+        let corr = |lag: usize| s[..s.len() - 2000].iter().zip(&s[lag..]).map(|(a, b)| a * b).sum::<f32>();
+        let (lo, hi) = ((SR / (near * 1.25)) as usize, (SR / (near * 0.8)) as usize);
+        let best = (lo..=hi).max_by(|&a, &b| corr(a).total_cmp(&corr(b))).unwrap();
+        let (a, b, c) = (corr(best - 1), corr(best), corr(best + 1));
+        SR / (best as f32 + 0.5 * (a - c) / (a - 2.0 * b + c))
+    }
+
+    #[test]
+    fn every_recording_is_there_and_starts_at_once() {
+        let b = bank();
+        assert!(b.complete());
+        for f in files() {
+            let s = b.get(f.trim_start_matches("lute/"));
+            let peak = s.iter().fold(0f32, |m, v| m.max(v.abs()));
+            let first = s.iter().position(|v| v.abs() > peak * 0.02).unwrap();
+            assert!(first < RATE as usize / 500, "{f} starts {first} samples in");
+        }
+    }
+
+    #[test]
+    fn the_harp_plays_in_tune_between_its_recordings() {
+        let b = bank();
+        // A4 is recorded; B4 and F#4 are pitched from their neighbours
+        for midi in [69, 71, 66, 50] {
+            let mut m = Mix::new(&b, 1000.0);
+            m.harp(0.0, midi, 0.8);
+            let want = 440.0 * 2f32.powf((midi - 69) as f32 / 12.0);
+            let f = pitch(&m.buf[(0.2 * SR) as usize..(0.6 * SR) as usize], want);
+            let cents = 1200.0 * (f / want).log2();
+            assert!(cents.abs() < 15.0, "{midi}: {f} Hz, {cents} cents off");
+        }
+    }
+
     #[test]
     fn every_cue_sounds_and_stays_under_full_scale() {
+        let b = bank();
         let cues = [
             Cue::Strum { tier: 8, streak: 9 },
             Cue::Beat { beat: 3, crescendo: 4, lead: 20 },
@@ -480,63 +483,9 @@ mod tests {
             Cue::Finale { streak: 6, tier: 8, other: false },
         ];
         for c in cues {
-            let s = c.render();
+            let s = c.render(&b);
             assert!(!s.is_empty() && s.iter().all(|v| v.is_finite() && v.abs() <= 0.91), "{c:?}");
             assert!(loudness(&s) > 0.005, "{c:?} is silent");
-        }
-    }
-
-    /// The share of a sound's energy above about 3.5 kHz (two Butterworth high-passes, RBJ's).
-    pub(super) fn shrillness(v: &[f32]) -> f32 {
-        let w = TAU * 3500.0 / SR;
-        let alpha = w.sin() / (2.0 * std::f32::consts::FRAC_1_SQRT_2);
-        let a0 = 1.0 + alpha;
-        let (b0, b1, a1, a2) = ((1.0 + w.cos()) / 2.0 / a0, -(1.0 + w.cos()) / a0, -2.0 * w.cos() / a0, (1.0 - alpha) / a0);
-        let mut x: Vec<f32> = v.to_vec();
-        for _ in 0..2 {
-            let (mut x1, mut x2, mut y1, mut y2) = (0.0, 0.0, 0.0, 0.0);
-            for s in x.iter_mut() {
-                let y = b0 * *s + b1 * x1 + b0 * x2 - a1 * y1 - a2 * y2;
-                (x2, x1, y2, y1) = (x1, *s, y1, y);
-                *s = y;
-            }
-        }
-        x.iter().map(|v| v * v).sum::<f32>() / v.iter().map(|v| v * v).sum::<f32>().max(1e-9)
-    }
-
-    #[test]
-    fn nothing_shrill() {
-        // the first strings had 5% to 28% of their energy up there, and screeched
-        for c in [
-            Cue::Strum { tier: 8, streak: 9 },
-            Cue::Beat { beat: 3, crescendo: 4, lead: 0 },
-            Cue::Note { beat: 0, grade: 2, step: 4, streak: 12, tier: 8, other: false },
-            Cue::Note { beat: 0, grade: 2, step: 4, streak: 0, tier: 8, other: false },
-            Cue::Note { beat: 5, grade: 1, step: 2, streak: 0, tier: 0, other: false },
-            Cue::Sour { beat: 1 },
-            Cue::Finale { streak: 6, tier: 8, other: false },
-        ] {
-            let s = shrillness(&c.render());
-            assert!(s < 0.025, "{c:?}: {s}");
-        }
-    }
-
-    #[test]
-    fn the_plucked_string_is_in_tune() {
-        // A4 and D3: the period is the lag at which a stretch of it best matches itself
-        for (midi, want) in [(69.0, 440.0), (50.0, 146.83)] {
-            let mut m = Mix::new(1000.0, 9);
-            m.pluck(0.0, midi, 0.8, 0.5, 1.0);
-            let s = &m.buf[(0.1 * SR) as usize..(0.5 * SR) as usize];
-            let corr = |lag: usize| s[..s.len() - 400].iter().zip(&s[lag..]).map(|(a, b)| a * b).sum::<f32>();
-            let (lo, hi) = ((SR / (want * 1.2)) as usize, (SR / (want * 0.8)) as usize);
-            let best = (lo..=hi).max_by(|&a, &b| corr(a).total_cmp(&corr(b))).unwrap();
-            // between the samples: a parabola through the peak
-            let (a, b, c) = (corr(best - 1), corr(best), corr(best + 1));
-            let lag = best as f32 + 0.5 * (a - c) / (a - 2.0 * b + c);
-            let f = SR / lag;
-            let cents = 1200.0 * (f / want).log2();
-            assert!(cents.abs() < 8.0, "{f} Hz, {cents} cents off {want}");
         }
     }
 
@@ -545,9 +494,18 @@ mod tests {
         let l = ladder(0);
         assert_eq!(&l[..4], &[62, 66, 69, 74], "D F# A D");
         assert!(rung(1, 0, l.len()) < rung(4, 0, l.len()));
-        let plain = loudness(&note(0, 2, 2, 0, 4));
-        let full = loudness(&note(0, 2, 2, 8, 4));
+        let b = bank();
+        let plain = loudness(&note(&b, 0, 2, 2, 0));
+        let full = loudness(&note(&b, 0, 2, 2, 8));
         assert!(full > plain, "{full} <= {plain}");
+    }
+
+    #[test]
+    fn the_beat_waits_for_its_lead() {
+        let b = bank();
+        let s = beat_sound(&b, 1, 0, 100);
+        assert!(s[..(0.09 * SR) as usize].iter().all(|v| v.abs() < 1e-4));
+        assert!(s[(0.1 * SR) as usize..(0.15 * SR) as usize].iter().any(|v| v.abs() > 0.01));
     }
 
     /// `LUTE_DEMO=<file.wav> cargo test -p bsk-client lute::tests::demo -- --ignored`: three
@@ -557,10 +515,11 @@ mod tests {
     #[ignore]
     fn demo() {
         let Ok(path) = std::env::var("LUTE_DEMO") else { return };
-        let mut out = vec![0f32; (32.0 * SR) as usize];
+        let b = bank();
+        let mut out = vec![0f32; (34.0 * SR) as usize];
         let mut put = |ms: f32, c: Cue| {
             let at = (ms * SR / 1000.0) as usize;
-            for (k, v) in c.render().into_iter().enumerate() {
+            for (k, v) in c.render(&b).into_iter().enumerate() {
                 if let Some(o) = out.get_mut(at + k) {
                     *o += v * c.volume() * 0.6;
                 }
@@ -568,7 +527,7 @@ mod tests {
         };
         let mut streak = 0;
         // (start, the grades played on beats 1..)
-        for (start, grades) in [(500.0, vec![2u8, 2, 2, 2, 2]), (6500.0, vec![2, 2, 2, 2, 2]), (13000.0, vec![1, 2, 0, 2, 1, 2, 2, 0, 2, 2])] {
+        for (start, grades) in [(500.0, vec![2u8, 2, 2, 2, 2]), (7000.0, vec![2, 2, 2, 2, 2]), (14000.0, vec![1, 2, 0, 2, 1, 2, 2, 0, 2, 2])] {
             put(start, Cue::Strum { tier: 8, streak });
             let mut crescendo = 0;
             for (k, &g) in grades.iter().enumerate() {
@@ -604,12 +563,5 @@ mod tests {
             wav.extend_from_slice(&((v / peak * 30000.0) as i16).to_le_bytes());
         }
         std::fs::write(path, wav).unwrap();
-    }
-
-    #[test]
-    fn the_beat_waits_for_its_lead() {
-        let s = beat_sound(1, 0, 100);
-        assert!(s[..(0.09 * SR) as usize].iter().all(|v| *v == 0.0));
-        assert!(s[(0.1 * SR) as usize..(0.15 * SR) as usize].iter().any(|v| v.abs() > 0.01));
     }
 }

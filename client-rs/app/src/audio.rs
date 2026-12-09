@@ -113,6 +113,9 @@ pub struct Audio {
     /// Whether opening the output was tried (it isn't tried again after failing).
     tried: bool,
     music: Option<rodio::Sink>,
+    /// The Bard's lute's recordings, once in (`lute.rs`), and whether they've been asked for.
+    lute: Option<crate::lute::Bank>,
+    lute_wanted: bool,
     /// The music asked for, and the music playing.
     music_wanted: String,
     music_playing: String,
@@ -130,6 +133,8 @@ impl Audio {
             voices: Voices::default(),
             tried: false,
             music: None,
+            lute: None,
+            lute_wanted: false,
             music_wanted: String::new(),
             music_playing: String::new(),
             settings: SoundSettings::default(),
@@ -176,21 +181,56 @@ impl Audio {
         self.waiting.push((path, volume, now));
     }
 
-    /// A sound made here rather than fetched (`lute.rs`): `make` gives it, mono at `rate`, only
-    /// if it will be heard. It plays in `voice`, limited as an effect's copies are.
-    pub fn play_made(&mut self, voice: &str, make: impl FnOnce() -> Vec<f32>, rate: u32, volume: f32, now: i32) {
-        let Some(effects) = &self.effects else { return };
-        if !self.settings.sfx || self.settings.effects() <= 0.0 {
+    /// The Bard's lute's recordings (`lute.rs`) are wanted: a Bard is near. Fetched once.
+    pub fn want_lute(&mut self) {
+        if self.lute.is_some() || self.lute_wanted {
             return;
         }
-        let samples = make();
+        self.lute_wanted = true;
+        for f in crate::lute::files() {
+            self.fetch(&format!("sfx/{f}"));
+        }
+    }
+
+    /// A sound of a Bard's song, put together from the lute's recordings, once they're in.
+    pub fn play_lute(&mut self, cue: &crate::lute::Cue, now: i32) {
+        self.want_lute();
+        let (Some(effects), Some(bank)) = (&self.effects, &self.lute) else { return };
+        if !bank.complete() || !self.settings.sfx || self.settings.effects() <= 0.0 {
+            return;
+        }
+        let samples = cue.render(bank);
         if samples.is_empty() {
             return;
         }
-        let ms = (samples.len() as u64 * 1000 / rate as u64) as i32;
-        if self.voices.admit(voice, ms, now) {
-            effects.add(SamplesBuffer::new(1, rate, samples).amplify(volume * self.settings.effects()));
+        let ms = (samples.len() as u64 * 1000 / crate::lute::RATE as u64) as i32;
+        if self.voices.admit(cue.voice(), ms, now) {
+            effects.add(SamplesBuffer::new(1, crate::lute::RATE, samples).amplify(cue.volume() * self.settings.effects()));
         }
+    }
+
+    /// The lute's recordings into its bank once every one has arrived (none if one is missing:
+    /// an older server).
+    fn gather_lute(&mut self) {
+        if !self.lute_wanted || self.lute.is_some() {
+            return;
+        }
+        let paths: Vec<String> = crate::lute::files().map(|f| format!("sfx/{f}")).collect();
+        if paths.iter().any(|p| matches!(self.clips.get(p), Some(Clip::Missing))) {
+            log::debug!("sound: the lute's recordings aren't all on the server");
+            self.lute_wanted = false;
+            self.lute = Some(crate::lute::Bank::new([]));
+            return;
+        }
+        if !paths.iter().all(|p| matches!(self.clips.get(p), Some(Clip::Sound(..)))) {
+            return;
+        }
+        let decoded = paths.iter().filter_map(|p| match self.clips.get(p) {
+            Some(Clip::Sound(sound, _)) => Some((p.trim_start_matches("sfx/").to_owned(), sound.channels(), sound.sample_rate(), sound.clone().collect())),
+            _ => None,
+        });
+        self.lute = Some(crate::lute::Bank::new(decoded.collect::<Vec<_>>()));
+        log::debug!("sound: the lute's recordings are in");
     }
 
     /// `Music.load`: the music for this map ("" for none).
@@ -220,6 +260,7 @@ impl Audio {
                 }
             }
         }
+        self.gather_lute();
         let Some(effects) = &self.effects else { return };
         let volume = self.settings.effects();
         let (clips, voices) = (&self.clips, &mut self.voices);

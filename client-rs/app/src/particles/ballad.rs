@@ -270,6 +270,11 @@ impl Particles {
         }
     }
 
+    /// Whether any song we've seen is playing.
+    pub fn singing(&self) -> bool {
+        !self.songs.is_empty()
+    }
+
     /// The song of player `id`, if one we've seen is playing.
     pub fn song(&self, id: i32) -> Option<&SongClock> {
         self.songs.iter().find(|s| s.id == id)

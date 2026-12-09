@@ -212,6 +212,8 @@ pub struct Game {
     merchant_talk: std::collections::HashMap<i32, (i32, usize)>,
     /// When the ability (Space) can be used again (`Player.nextAltAttack_`).
     next_ability: i32,
+    /// Whether we're a Bard, or hear one's song: the lute's recordings are wanted (`lute.rs`).
+    bard: bool,
     /// When our Bard may play the next note of a song (`use_ability`).
     next_note: i32,
     /// When we were last invisible: a plane walk (a teleport that makes us invisible) waits until we've been seen
@@ -544,6 +546,7 @@ impl Game {
             merchant_talk: Default::default(),
             next_ability: 0,
             next_note: 0,
+            bard: false,
             last_invisible: i32::MIN / 2,
             counts: Default::default(),
             chat: Vec::new(),
@@ -1650,6 +1653,7 @@ impl Game {
         if let Some(world) = &mut self.world {
             self.particles.impacts(world);
             self.particles.update(world, now, dt);
+            self.bard = self.particles.singing() || world.player().is_some_and(|me| data.objects.get(&me.object_type).is_some_and(|d| d.id == "Bard"));
             let everywhere = crate::petals::map_strength(self.session.map.as_ref().map_or("", |m| m.name.as_str()));
             let snow = world.background == crate::aurorasky::SKY_WINTER;
             self.petals.update(world, data, now, dt, everywhere, snow);
@@ -1910,6 +1914,11 @@ impl Game {
     /// The remaining client-side ability cooldown, in milliseconds.
     pub fn ability_cooldown_remaining(&self, now: i32) -> i32 {
         self.next_ability.saturating_sub(now).max(0)
+    }
+
+    /// Whether the Bard's lute may be heard soon: we're a Bard, or a song plays near.
+    pub fn bard_near(&self) -> bool {
+        self.bard
     }
 
     /// Whether a held ability's key is down (`use_ability` started a `MultiPhase` one).
