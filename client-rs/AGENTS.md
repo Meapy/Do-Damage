@@ -142,7 +142,14 @@ logs the server's ping and the gaps between NewTicks. Its flags:
   shoot at the weapon's rate, use the ability, avoid hurting ground. `--class <name or 0x type>`
   for a new character (by name only the first classes, the Bard and the Vaelith: give the others
   by type, as `0xD24B` for the King, from its `<Object type>`), `--view <tiles>` for its sight. It reads the game's XML from `assets/`
-  beside it, or the repository's.
+  beside it, or the repository's. It uses the ability it has equipped, and `/give` only drops a
+  Soulbound Loot Bag, which the bot doesn't open: to fight with a given item, write it into the
+  character's `items` in the stack's own Redis while it's offline (`HGET char.<account>.<char>
+  items`: two bytes a slot, little-endian, slot 1 the ability), then join with `--char <id>`. The
+  vault's Training Dummy (1,000,000 health, not Invincible) is an enemy too: the bot may fight it
+  rather than what you `/spawn`, and it has the most health of anything there. Every class gets
+  `ServerPlayerShoot`s, so their count at the end doesn't show a power's own shots: to see one
+  fire, put a temporary `Console.WriteLine` in it and read `build/iso<N>/ws/ws.out`.
 - `--enter "Wine Cellar Portal;;Oryx's Sanctuary Portal"`: take the first portal with each id,
   once each (with `/tq` and `/smite` it walks the Oryx chain).
 - `--vault "put <inv> <chest>;take <chest> <inv>;upgrade;buychest [gold];goto x y;wait <s>"`: vault
