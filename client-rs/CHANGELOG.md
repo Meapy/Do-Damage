@@ -27,7 +27,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **The Sharklord walks:** walking, he and his skins now move more than their feet, a hand swinging and a shoulder turning, the staff moving with them, and they lean into their blows as the King does. The Megalodon swings its arms as it walks, its trident bobbing and, facing right, its tail sweeping.
 
 ### Items
-- **Poisons hit harder:** every poison's splash does 20% more and its poison 30% more, rounded to the nearest 10: the Assassin's poisons, tiered and untiered, the Tome of Poison, the Orb of the Time Capsule, the poisons the Alien Cores and the Virulent Venom throw when you're hit, and the Vial of Cascading Dusk (480 where it lands and 3,900 more over 6 seconds).
+- **Poisons hit harder:** every poison's splash does 20% more and its poison 30% more, rounded to the nearest 10: the Assassin's poisons, tiered and untiered, the Tome of Poison, the Orb of the Time Capsule and the poisons the Alien Cores and the Virulent Venom throw when you're hit. The Vial of Cascading Dusk stays as it was.
 
 ## 2.7.2 (2026-12-09)
 

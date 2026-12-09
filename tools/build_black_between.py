@@ -410,7 +410,7 @@ ITEM_SPECS = {
          ("ConditionEffectSelf", {"effect": "Invisible", "duration": 5.5}), ("Teleport", {"maxDistance": 13})],
         [shot(0, "Cyclone Spark", 250, 110, 700)], {}),
     "Vial of Cascading Dusk": (18, 90, 0, [("ATT", 3), ("WIS", 3)], "CascadeDusk",
-        _nb("Thrown, it splashes where it lands for 480, and 3,900 more over 6 s. The dusk spreads close "
+        _nb("Thrown, it splashes where it lands for 400, and 3,000 more over 6 s. The dusk spreads close "
             "round it, so all of it falls on what it lands on: four splashes for half that, then four more "
             "for half again, each a shade darker, their poison adding up, and another throw's on top of it."),
         [], [], {}),
@@ -427,10 +427,10 @@ TOOLTIPS = {
         ("Radius", "3.5 sqrs (rift 4)"),
     ],
     "Vial of Cascading Dusk": [
-        ("Splash", "480 + 3,900 over 6 secs"),
+        ("Splash", "400 + 3,000 over 6 secs"),
         ("Radius", "2.5 sqrs"),
-        ("4 round it", "240 + 1,950 over 6 secs"),
-        ("4 more", "120 + 980 over 6 secs"),
+        ("4 round it", "200 + 1,500 over 6 secs"),
+        ("4 more", "100 + 750 over 6 secs"),
         ("", "Damage over time ignores defense"),
     ],
 }
