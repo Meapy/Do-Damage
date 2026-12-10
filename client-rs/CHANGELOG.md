@@ -30,6 +30,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - Both fights are the same in their Elder dungeons, a quarter quicker.
 - **Candyland, remade:** its glades are laid out anew each visit in a peppermint forest, and they fill up again after you leave them. Killing a Unicorn, Wishing Troll, Big Creampuff, Rototo or Beefy Fairy may call its boss to the boss glade, where the gnome announces it. Every candy monster fights in a new way. With all five bosses beaten, the Cupcake takes the Portal of Cowardice's place at the start.
 
+### Realm events
+- **The Rock Dragon flies:** the Dragon Head lays out its body as you come near and flies at you in long curving lines, breathing fire; break its seven segments to hurt the head, then at half health its body grows back with eyes that fire out of its sides. Bats come from its ground's corners, and their spinning rocks slow you rather than confuse you.
+
 ### Classes
 - **The Sharklord walks:** walking, he and his skins now move more than their feet, a hand swinging and a shoulder turning, the staff moving with them, and they lean into their blows as the King does. The Megalodon swings its arms as it walks, its trident bobbing and, facing right, its tail sweeping.
 - **The Priest heals less:** every tome's heal, and the time its Healing lasts, is three quarters of what it was (the Tome of Sacred Thought heals 180, was 240, and gives Healing for 6 s, was 8).

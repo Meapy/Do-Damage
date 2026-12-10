@@ -1266,6 +1266,19 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   marks it `Dead`). No new art: the Coffin, Sunken Treasure, Helmet Head and Ghost Pirate Sr have
   sprites already, and the shelves reuse the Gothic Bookshelf's. World server and client (the
   shelves' XML); nothing for Redis.
+- **The Rock Dragon from Exalted Sanctum** (2026-12-10; `logic/behaviors/RockDragonFights.cs`,
+  `logic/db/BehaviorDb.RockDragon.cs`, `RealmManager.cs`, `Encounters.xml` and
+  `lairOfDraconisObjects.xml` in both copies): the realm's Dragon Head fights as Exalted
+  Sanctum's Rock Dragon (AGPL-3.0). It roams untouchable until a player is within 20 tiles, then
+  lays out Body Segments A to G and the Tail (`DragonBody`), each trailing the piece ahead
+  (`DragonTrail`) and pulsing its contact shot. The head flies (`DragonFlight`: 2.4 s lines
+  curving 75° a second, home beyond 14 tiles, 9 to 12.5 tiles a second as the body dies, fire
+  ahead every 0.4 s). With the body broken it fights in place; at half health it lays seven
+  `LOD Rock Dragon Body Eye`s (`DragonEyeSides`), then fights to the end. Bats come from its
+  ground's corners (`DragonBats`). Its health stays ours, half theirs, so the segments take half
+  of theirs (2,500 and 4,000) and scale with the players near as the head does. The bats'
+  spinners are theirs (80, Slowed 1.6 s). Oryx's lines for it are theirs. World server and
+  client (the XML); nothing for Redis.
 - **The Candyland Hunting Grounds from Exalted Sanctum** (2026-12-10;
   `core/worlds/impl/CandylandWorld.cs`, `WorldManager.cs`, `logic/behaviors/CandylandFights.cs`,
   `logic/db/BehaviorDb.Candyland.cs`, `Shared/terrain/CandylandLayout.cs`,

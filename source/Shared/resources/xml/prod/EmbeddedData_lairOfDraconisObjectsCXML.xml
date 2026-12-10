@@ -4446,7 +4446,7 @@
       </AltTexture>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
-      <MaxHitPoints>8000</MaxHitPoints>
+      <MaxHitPoints>4000</MaxHitPoints>
       <Defense>10</Defense>
       <Exp>0</Exp>
       <Size>120</Size>

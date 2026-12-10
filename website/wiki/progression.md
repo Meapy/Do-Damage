@@ -163,7 +163,7 @@ worth more loot than anything around it. They're the realm's main quests.
 
 {{gen:realm-events}}
 
-Three of them play differently from the rest:
+Some of them play differently from the rest:
 
 - **The Gilded Thief** counts its stolen hoard until someone comes near, then runs. It stays
   away from you, blinks off in a puff of smoke leaving a decoy that looks just like it (a gold ring
@@ -186,6 +186,13 @@ Three of them play differently from the rest:
   Sarcophagi** round it and is Armored until they are broken, each letting out one of its dead,
   and raises them again every 20 seconds or so. Below 30% it calls a whiteout and runs you down
   under falling hail. It always leaves the portal to the **Ice Tomb**.
+- **The Rock Dragon** (the Dragon Head) roams its tiled ground untouchable until you come within
+  20 tiles, then lays out a body of seven segments and flies at you in long curving lines,
+  breathing fire ahead of it, faster as its body falls. Each segment burns what it touches and
+  leaves a bomb when it dies. With the body broken the head grows and can be hurt; at half health
+  it lays a new body of seven eye segments that fire out of both sides, and once those fall it
+  fights to the end. Bats come from the ground's corners and burst beside you. It leaves the
+  portal to the **Lair of Draconis**, and half the time the Lair of Shaitan's.
 
 **Empowered events.** One event in twenty (more in a busy realm, up to one in eight) arrives
 **Empowered**, the realm's restless dead pouring into it. A banner tells the realm, and it shows

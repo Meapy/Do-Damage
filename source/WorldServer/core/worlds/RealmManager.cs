@@ -62,19 +62,14 @@ namespace WorldServer.core.worlds
                 },
                 NameOfDeath = "Lucky Ent God"
             }),
+            // Exalted Sanctum's Rock Dragon lines
             Tuple.Create("Dragon Head", new TauntData()
             {
-                Spawn = new string[] {
-                    ""
-                },
-                NumberOfEnemies = new string[] {
-                    ""
-                },
                 Final = new string[] {
-                    ""
-                },
-                Killed = new string[] {
-                    ""
+                    "My Rock Dragon will end your pathetic existence!",
+                    "Fools, no one can withstand the power of my Rock Dragon!",
+                    "The Rock Dragon will guard his post until the bitter end.",
+                    "The Rock Dragon will never let you enter the Lair of Draconis."
                 },
                 NameOfDeath = "Dragon Head"
             }),
@@ -408,6 +403,7 @@ namespace WorldServer.core.worlds
             { "Starborn Colossus", "A star streaks across the sky... and crashes into the realm!" },
             { "Blight Mother", "A creeping blight takes root in the realm! Cut it out before it spreads!" },
             { "Rime Herald", "Frost spreads across the realm: the Rime Herald has come to open the way to the Ice Tomb!" },
+            { "Dragon Head", "The Rock Dragon has been summoned. Beware my Rock Dragon: all who face him shall perish." },
         };
 
         // The parts of each event that are alive while it runs: the first is the one counted
@@ -440,7 +436,11 @@ namespace WorldServer.core.worlds
             "Cube God", "Pentaract Tower", "Lord of the Lost Lands", "Ghost Ship", "Grand Sphinx", "Hermit God",
             "Skull Shrine", "Garnet Statue", "Jade Statue", "Lucky Ent God", "Lucky Djinn", "Dragon Head",
             "shtrs Defense System", "EH Event Hive", "EH Blue Guardian Bee", "EH Yellow Guardian Bee", "EH Red Guardian Bee",
-            "LH Lost Sentry", "Gilded Thief", "Starborn Colossus", "Star Satellite", "Blight Mother", "Rime Herald"
+            "LH Lost Sentry", "Gilded Thief",
+            // the Rock Dragon's body, which must be broken before its head can be hurt
+            "Body Segment A", "Body Segment B", "Body Segment C", "Body Segment D", "Body Segment E", "Body Segment F",
+            "Body Segment G", "LOD Rock Dragon Body Eye",
+            "Starborn Colossus", "Star Satellite", "Blight Mother", "Rime Herald"
         };
 
         // Events too hard for a small group: they only come once the realm has had this many players.
