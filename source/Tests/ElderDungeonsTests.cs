@@ -440,7 +440,25 @@ namespace Tests
                 Assert.True(layout != null, $"seed {seed}: no layout");
                 var objs = Shared.terrain.DungeonGenerator.Import(layout).Cast<Shared.terrain.TerrainTile>()
                     .Select(t => t.TileObj).Where(o => !string.IsNullOrEmpty(o)).ToList();
+                // BSK_LAYOUT_DUMP=<folder>: the first layouts as JSON (each square's ground, object
+                // and region), to look at them without playing (a script draws them)
+                var dump = Environment.GetEnvironmentVariable("BSK_LAYOUT_DUMP");
+                if (!string.IsNullOrEmpty(dump) && seed < 6)
+                {
+                    var tiles = Shared.terrain.DungeonGenerator.Import(layout);
+                    int w = tiles.GetLength(0), h = tiles.GetLength(1);
+                    Directory.CreateDirectory(dump);
+                    var ground = Enumerable.Range(0, h).Select(y => Enumerable.Range(0, w).Select(x =>
+                        data.Tiles.TryGetValue(tiles[x, y].TileId, out var td) ? td.ObjectId : "").ToArray()).ToArray();
+                    var objects = Enumerable.Range(0, h).Select(y => Enumerable.Range(0, w).Select(x => tiles[x, y].TileObj ?? "").ToArray()).ToArray();
+                    var regions = Enumerable.Range(0, h).Select(y => Enumerable.Range(0, w).Select(x => tiles[x, y].Region.ToString()).ToArray()).ToArray();
+                    File.WriteAllText(Path.Combine(dump, $"{worldName}-{seed}.json"),
+                        System.Text.Json.JsonSerializer.Serialize(new { width = w, height = h, ground, objs = objects, regions }));
+                }
                 Assert.Single(objs.Where(o => o == prefix + "Lord Ruthven"));
+                // everything but the Coffin is reached from the spawn without breaking a shelf
+                foreach (var cut in Unreached(data, Shared.terrain.DungeonGenerator.Import(layout)))
+                    Assert.True(cut == prefix + "Coffin", $"seed {seed}: {cut} can't be reached");
                 var coffins = objs.Count(o => o == prefix + "Coffin");
                 if (coffins == 0)
                     continue;
@@ -450,6 +468,50 @@ namespace Tests
             }
             _out.WriteLine($"{worldName}: the Vault in {vaults} of 40 layouts");
             Assert.True(vaults > 0, "no layout took the Vault");
+        }
+
+        // the monsters a player can't walk up to from the spawn (doors and breakable walls stop them)
+        private static IEnumerable<string> Unreached(Shared.resources.XmlData data, Shared.terrain.TerrainTile[,] tiles)
+        {
+            int w = tiles.GetLength(0), h = tiles.GetLength(1);
+            bool Blocks(string id) => !string.IsNullOrEmpty(id) && data.IdToObjectType.TryGetValue(id, out var type)
+                && data.ObjectDescs.TryGetValue(type, out var od)
+                && (od.Class is "Wall" or "ConnectedWall" or "CaveWall" || od.FullOccupy || od.OccupySquare || od.EnemyOccupySquare);
+            bool Walk(int x, int y) => tiles[x, y].TileId != 0xFF && !(data.Tiles.TryGetValue(tiles[x, y].TileId, out var td) && td.NoWalk)
+                && !Blocks(tiles[x, y].TileObj);
+            var seen = new bool[w, h];
+            var queue = new Queue<(int x, int y)>();
+            for (var x = 0; x < w; x++)
+                for (var y = 0; y < h; y++)
+                    if (tiles[x, y].Region == TileRegion.Spawn)
+                    {
+                        seen[x, y] = true;
+                        queue.Enqueue((x, y));
+                    }
+            while (queue.Count > 0)
+            {
+                var (x, y) = queue.Dequeue();
+                foreach (var (a, b) in new[] { (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1) })
+                    if (a >= 0 && b >= 0 && a < w && b < h && !seen[a, b] && Walk(a, b))
+                    {
+                        seen[a, b] = true;
+                        queue.Enqueue((a, b));
+                    }
+            }
+            for (var x = 1; x < w - 1; x++)
+                for (var y = 1; y < h - 1; y++)
+                {
+                    var id = tiles[x, y].TileObj;
+                    if (string.IsNullOrEmpty(id) || Blocks(id) || !data.IdToObjectType.TryGetValue(id, out var type)
+                        || !data.ObjectDescs.TryGetValue(type, out var od) || !od.Enemy)
+                        continue;
+                    var near = false;
+                    for (var i = -1; i <= 1 && !near; i++)
+                        for (var j = -1; j <= 1 && !near; j++)
+                            near = seen[x + i, y + j];
+                    if (!near)
+                        yield return id;
+                }
         }
 
         // Davy Jones' lanterns start dark (players light them), and five spots may hold a

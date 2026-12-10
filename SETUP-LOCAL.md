@@ -1224,8 +1224,12 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   three bats at three quarters of its health; its loot is Holy Water, Attack and Dexterity
   potions, the Manor's whites at 0.5 to 1% and `BasicDrop` (the Elder Coffin 0.5% Potion of Max
   Attack), and Lord Ruthven keeps his. The shelves are in the worlds' `<RandomLayout keep=>`, or
-  the generator would cut the sealed closet out as wall; the Vault is a side room like the others,
-  in 27 of 40 layouts (`ElderDungeonsTests.ManorLayoutsKeepTheVaultWhole`). *The Locker:*
+  the generator would cut the sealed closet out as wall. The closet stands a row off the Vault's
+  walls, so a corridor joined on any side opens onto floor and the Vault can be walked round (a
+  layout may put it on the way to Ruthven). It turns up in 27 of 40 layouts;
+  `ElderDungeonsTests.ManorLayoutsKeepTheVaultWhole` checks 40 of each Manor's layouts: one
+  Ruthven, the whole closet, and every monster but the Coffin reached from the spawn without
+  breaking anything (`BSK_LAYOUT_DUMP=<folder>` writes the first six as JSON). *The Locker:*
   `DavyFight` replaces Davy Jones' states: hidden (Size 0, Invincible) until a player is within
   7, he rises (alt 4) and chases the nearest player at 6 tiles a second (alt 3) with fans of
   slashes. The map's eight lanterns start dark now (`Ghost Lanturn Off`, both maps): a dark one
@@ -1243,7 +1247,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   way and a Violent Spirit's once no player has been within 16 tiles for 5 s. Lost Souls (which
   can't be hurt) chase and burst in a ring beside a player; Ghost of Roger keeps up to six.
   Zombie Pirate Srs stand armoured (alt 1) until a player is within 2.3 tiles. Zombie Pirate Jrs,
-  rats and ghostfish fire as Exalted Sanctum's do. **Sunken Treasure** (it had no behaviour or
+  rats and ghostfish fire as Exalted Sanctum's do. A Violent Spirit the map had in the void
+  outside the hull at (55, 35), where nobody could reach it, now stands on the deck at (55, 38). **Sunken Treasure** (it had no behaviour or
   spot) stands on five floor spots of both maps, each kept with a 35% chance
   (`AppearsByChance`); below 37.5% it is armoured and spills up to twelve Lost Souls, and drops
   Wisdom and Attack potions, the Locker's whites at 0.6%, its gems and `BasicDrop`. The keys and

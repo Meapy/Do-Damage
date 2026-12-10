@@ -107,8 +107,11 @@ dotnet test source\Tests                                                        
   as JSON; `python tools/ice_tomb/draw_layout.py <out.png> <folder>/seed0.json` draws one with the
   real tiles, quicker than walking them in game. The generator counts any wall-class object as
   wall, so a room sealed by breakable ones (the Manor's Vault) is cut out with what's inside it
-  unless they're in the world's `<RandomLayout keep=>`: test that a layout still holds it
-  (`ElderDungeonsTests.ManorLayoutsKeepTheVaultWhole`).
+  unless they're in the world's `<RandomLayout keep=>`, and a corridor may be joined on any side
+  of the room, so leave floor between the breakable walls and the room's edge. Test that every
+  layout still holds the room and that every monster is reached from the spawn
+  (`ElderDungeonsTests.ManorLayoutsKeepTheVaultWhole`, its `Unreached`; with
+  `BSK_LAYOUT_DUMP=<folder>` it writes layouts as JSON, as `IceTombTests` does).
 - **Boss fights in the vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers, then
   `/smite <radius> <damage>` lines (the bot's `--say`, 3 s apart) to push it through its phases;
   `/killall <name>` (vault only) reports how many are left. A monster that has left its world

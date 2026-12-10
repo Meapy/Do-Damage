@@ -272,13 +272,16 @@ def build():
     rect(g, VAULT, SLABS)
     x0, y0, x1, y1 = VAULT
     cx = (x0 + x1) // 2
+    # a row of floor between the closet and the north wall, so that a random layout joining the
+    # Vault on that side opens onto floor, not onto the shelves, and it can be walked round
+    cy = y0 + 1
     for x in range(cx - 2, cx + 3):
-        g.place(x, y0, SECRET)
-        g.place(x, y0 + 4, SECRET)
-    for y in range(y0 + 1, y0 + 4):
+        g.place(x, cy, SECRET)
+        g.place(x, cy + 4, SECRET)
+    for y in range(cy + 1, cy + 4):
         g.place(cx - 2, y, SECRET)
         g.place(cx + 2, y, SECRET)
-    g.place(cx, y0 + 2, "Coffin")
+    g.place(cx, cy + 2, "Coffin")
     for sx in list(range(x0 + 1, cx - 1)) + list(range(cx + 2, x1)):
         g.place(sx, y1 - 2, SHELF)
     for x, y in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
