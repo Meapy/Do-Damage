@@ -84,7 +84,8 @@ changes; its shape does:
 ## 5. Later (not in the first build)
 
 - [ ] Account-wide cosmetics for Hard Mode milestones (dyes, name colour, Ironclad skins).
-- [ ] A Hard Mode tab in Legends, the Champions boards and the website.
+- [x] The Hall of Champions' Hard Mode Week board (`ChampionTab.HardModeWeek`): the week's top 10.
+- [ ] A Hard Mode tab in Legends and on the website.
 - [ ] Discord post for a Hard Mode death past a fame bar.
 
 ## 6. Shipping

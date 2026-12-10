@@ -1966,5 +1966,8 @@
 "Level {level} Hard Mode {class}": "Poziom {level}, {class} w Trybie Trudnym",
 "Sealed: it stays in the vault until the Hard Mode character that put it there dies.": "Zapieczętowany: zostaje w skarbcu do śmierci postaci w Trybie Trudnym, która go tam włożyła.",
 "One chest of vault space: 8 items": "Jedna skrzynia w skarbcu: 8 przedmiotów",
-"Weekly top 10: up to 100 gold": "Tygodniowe top 10: do 100 złota"
+"Weekly top 10: up to 100 gold": "Tygodniowe top 10: do 100 złota",
+"#{rank}  ·  {value}  ·  {gold} gold when the week ends": "#{rank}  ·  {value}  ·  {gold} złota na koniec tygodnia",
+"The top 10 Hard Mode characters are paid gold when the week ends: 100, 75, 75, 50, 50, 40, 30, 20, 10, 10.  ·  Ranked {ago}, again in {next}.": "10 najlepszych postaci w Trybie Trudnym dostaje złoto na koniec tygodnia: 100, 75, 75, 50, 50, 40, 30, 20, 10, 10.  ·  Ranking {ago}, znowu za {next}.",
+"Earn fame on a Hard Mode character this week: each character has its own place.": "Zdobądź sławę w tym tygodniu postacią w Trybie Trudnym: każda postać ma własne miejsce."
 }

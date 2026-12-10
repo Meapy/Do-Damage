@@ -1966,5 +1966,8 @@
 "Level {level} Hard Mode {class}": "Рівень {level}, хардкор, {class}",
 "Sealed: it stays in the vault until the Hard Mode character that put it there dies.": "Запечатано: лишається у сховищі, доки не помре хардкорний персонаж, що його туди поклав.",
 "One chest of vault space: 8 items": "Одна скриня у сховищі: 8 предметів",
-"Weekly top 10: up to 100 gold": "Топ-10 тижня: до 100 золота"
+"Weekly top 10: up to 100 gold": "Топ-10 тижня: до 100 золота",
+"#{rank}  ·  {value}  ·  {gold} gold when the week ends": "#{rank}  ·  {value}  ·  {gold} золота наприкінці тижня",
+"The top 10 Hard Mode characters are paid gold when the week ends: 100, 75, 75, 50, 50, 40, 30, 20, 10, 10.  ·  Ranked {ago}, again in {next}.": "10 найкращих персонажів Хардкору отримують золото наприкінці тижня: 100, 75, 75, 50, 50, 40, 30, 20, 10, 10.  ·  Рейтинг {ago}, знову через {next}.",
+"Earn fame on a Hard Mode character this week: each character has its own place.": "Заробляйте славу цього тижня персонажем Хардкору: у кожного персонажа своє місце."
 }

@@ -1966,5 +1966,8 @@
 "Level {level} Hard Mode {class}": "Stufe {level} Hardmodus-{class}",
 "Sealed: it stays in the vault until the Hard Mode character that put it there dies.": "Versiegelt: Es bleibt im Tresor, bis der Hardmodus-Charakter stirbt, der es hineingelegt hat.",
 "One chest of vault space: 8 items": "Eine Truhe Tresorplatz: 8 Gegenstände",
-"Weekly top 10: up to 100 gold": "Wöchentliche Top 10: bis zu 100 Gold"
+"Weekly top 10: up to 100 gold": "Wöchentliche Top 10: bis zu 100 Gold",
+"#{rank}  ·  {value}  ·  {gold} gold when the week ends": "#{rank}  ·  {value}  ·  {gold} Gold am Ende der Woche",
+"The top 10 Hard Mode characters are paid gold when the week ends: 100, 75, 75, 50, 50, 40, 30, 20, 10, 10.  ·  Ranked {ago}, again in {next}.": "Die 10 besten Hardmodus-Charaktere erhalten am Ende der Woche Gold: 100, 75, 75, 50, 50, 40, 30, 20, 10, 10.  ·  Gewertet {ago}, wieder in {next}.",
+"Earn fame on a Hard Mode character this week: each character has its own place.": "Verdiene diese Woche Ruhm mit einem Hardmodus-Charakter: Jeder Charakter hat seinen eigenen Platz."
 }

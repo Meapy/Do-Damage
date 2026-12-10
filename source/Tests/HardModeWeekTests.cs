@@ -1,4 +1,8 @@
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Shared.champions;
+using Shared.quests;
 using Shared.database.leaderboard;
 using StackExchange.Redis;
 using Xunit;
@@ -47,6 +51,36 @@ namespace Tests
 
             Assert.Equal((2L, 1100L), DbHardModeWeek.PlaceOf(_db, week, 11, 1));
             Assert.Null(DbHardModeWeek.PlaceOf(_db, week, 99, 1));
+        }
+
+        // The Hall of Champions' Hard Mode Week board: each character its own place, shown as
+        // itself under its account's name; a hidden account's left off.
+        [Fact]
+        public void TheHallRanksTheWeeksCharacters()
+        {
+            var quests = QuestData.Load(Path.Combine(System.AppContext.BaseDirectory, "resources", "data", "quests.json"));
+            var week = QuestPeriods.WeekKey(DbChampions.Now(0));
+            _db.StringSet("nextAccId", 3);
+            _db.HashSet("account.1", new HashEntry[] { new("name", "Ana"), new("lastSeen", "1") });
+            _db.HashSet("account.2", new HashEntry[] { new("name", "Bo"), new("lastSeen", "1") });
+            _db.HashSet("account.3", new HashEntry[] { new("name", "Hid"), new("lastSeen", "1"), new("hidden", new byte[] { 1 }) });
+            _db.HashSet("char.1.1", new HashEntry[] { new("charType", "782"), new("level", "20"), new("skin", "0") });
+            _db.HashSet("char.1.2", new HashEntry[] { new("charType", "775"), new("level", "12"), new("skin", "0") });
+            _db.HashSet("char.2.1", new HashEntry[] { new("charType", "784"), new("level", "20"), new("skin", "0") });
+            DbHardModeWeek.Add(_db, week, 1, 1, 500);
+            DbHardModeWeek.Add(_db, week, 1, 2, 300);
+            DbHardModeWeek.Add(_db, week, 2, 1, 400);
+            DbHardModeWeek.Add(_db, week, 3, 1, 900);
+            DbHardModeWeek.Add(_db, week - 1, 2, 1, 5000);
+
+            var board = new ChampionSweep(_db, quests).Run(0).Boards[(int)ChampionTab.HardModeWeek];
+
+            Assert.Equal(new[] { ("Ana", 500L, (ushort)782, 1), ("Bo", 400L, (ushort)784, 2), ("Ana", 300L, (ushort)775, 3) },
+                board.Select(r => (r.Name, r.Value, r.ObjectType, r.Rank)).ToArray());
+            Assert.Equal("#2 on Hard Mode Week: 75 gold when the week ends",
+                ChampionPlaces.None.With(ChampionTab.HardModeWeek, 2).Describe().Single());
+            var def = ChampionBoards.Of(ChampionTab.HardModeWeek);
+            Assert.Equal(new[] { "100 gold", "75 gold", "50 to 10 gold" }, Enumerable.Range(0, 3).Select(def.RewardText).ToArray());
         }
     }
 }

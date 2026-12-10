@@ -1966,5 +1966,8 @@
 "Level {level} Hard Mode {class}": "Seviye {level} Zor Mod {class}",
 "Sealed: it stays in the vault until the Hard Mode character that put it there dies.": "Mühürlü: onu koyan Zor Mod karakteri ölene dek kasada kalır.",
 "One chest of vault space: 8 items": "Bir sandıklık kasa yeri: 8 eşya",
-"Weekly top 10: up to 100 gold": "Haftalık ilk 10: 100 altına kadar"
+"Weekly top 10: up to 100 gold": "Haftalık ilk 10: 100 altına kadar",
+"#{rank}  ·  {value}  ·  {gold} gold when the week ends": "#{rank}  ·  {value}  ·  hafta bitince {gold} altın",
+"The top 10 Hard Mode characters are paid gold when the week ends: 100, 75, 75, 50, 50, 40, 30, 20, 10, 10.  ·  Ranked {ago}, again in {next}.": "En iyi 10 Zor Mod karakteri hafta bitince altın alır: 100, 75, 75, 50, 50, 40, 30, 20, 10, 10.  ·  Sıralandı {ago}, yeniden {next} sonra.",
+"Earn fame on a Hard Mode character this week: each character has its own place.": "Bu hafta bir Zor Mod karakteriyle şöhret kazan: her karakterin kendi yeri var."
 }

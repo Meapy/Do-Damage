@@ -12,7 +12,7 @@ namespace Shared.champions
     // everyone every few minutes (ChampionSweep) and writes who holds what into Redis
     // (DbChampions); the world servers read that and apply it (ChampionCache, Player.Champion).
     // This file is only the rules, so dotnet test source\Tests covers them.
-    public enum ChampionTab : byte { Fame = 0, Stars = 1, Achievements = 2, ArenaSolo = 3, ArenaGroup = 4, WeeklyFame = 5, WeeklyDungeons = 6, GuildLiving = 7, GuildDead = 8, AccountFame = 9, CrucibleSolo = 10, CrucibleGroup = 11 }
+    public enum ChampionTab : byte { Fame = 0, Stars = 1, Achievements = 2, ArenaSolo = 3, ArenaGroup = 4, WeeklyFame = 5, WeeklyDungeons = 6, GuildLiving = 7, GuildDead = 8, AccountFame = 9, CrucibleSolo = 10, CrucibleGroup = 11, HardModeWeek = 12 }
 
     public enum ChampionReward : byte
     {
@@ -23,6 +23,7 @@ namespace Shared.champions
         DungeonLoot,    // a loot boost in dungeons, anywhere but the realms (Value: a share)
         ArenaFame,      // more fame from the Arena's waves (Value: a share)
         CrucibleLoot,   // more loot from the Crucible's monsters (Value: a share), outside LootCap
+        Gold,           // gold paid once the week is over (DbHardModeWeek.Rewards by place), not held
     }
 
     public sealed class ChampionBoardDef
@@ -57,6 +58,7 @@ namespace Shared.champions
                 ChampionReward.DungeonLoot => $"+{Percent(v)} loot in dungeons",
                 ChampionReward.ArenaFame => $"+{Percent(v)} fame from Arena waves",
                 ChampionReward.CrucibleLoot => $"+{Percent(v)} loot in the Crucible",
+                ChampionReward.Gold => tier == 2 ? $"{Shared.database.leaderboard.DbHardModeWeek.Rewards[3]} to {Shared.database.leaderboard.DbHardModeWeek.Rewards[^1]} gold" : $"{v:0} gold",
                 _ => "",
             };
         }
@@ -158,6 +160,14 @@ namespace Shared.champions
                 Tab = ChampionTab.CrucibleGroup, Id = "crucibleGroup", Name = "Crucible Group", Unit = "floors",
                 Description = "Your group's best Crucible climb: the floors cleared, then the quicker climb. Those who fell on the way aren't on it.",
                 Reward = ChampionReward.CrucibleLoot, Values = new[] { 0.10, 0.06, 0.03 },
+            },
+            // the Hard Mode week (DbHardModeWeek): one place per character, not per account; its
+            // gold is paid by place when the week is over (ChampionsService), not held
+            new ChampionBoardDef
+            {
+                Tab = ChampionTab.HardModeWeek, Id = "hardModeWeek", Name = "Hard Mode Week", Weekly = true, Unit = "fame",
+                Description = "Base fame earned this week on a Hard Mode character, each character on its own. Paid in gold when the week ends.",
+                Reward = ChampionReward.Gold, Values = new double[] { 100, 75, 50 },
             },
         };
 
@@ -311,7 +321,9 @@ namespace Shared.champions
             {
                 var r = RankOn(b.Tab);
                 if (r > 0)
-                    yield return $"#{r} on {b.Name}: {b.RewardText(ChampionBoards.TierOf(r))}";
+                    yield return b.Reward == ChampionReward.Gold
+                        ? $"#{r} on {b.Name}: {Shared.database.leaderboard.DbHardModeWeek.Rewards[r - 1]} gold when the week ends"
+                        : $"#{r} on {b.Name}: {b.RewardText(ChampionBoards.TierOf(r))}";
             }
         }
 

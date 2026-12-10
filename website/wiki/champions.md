@@ -4,15 +4,15 @@ nav: 33
 section: Things to do
 sprite: crown
 eyebrow: The living's leaderboard
-summary: The Hall of Champions in the Nexus: twelve boards (fame, stars, achievements, the Arena and the Crucible solo and in groups, weekly fame and dungeons, guilds' living and dead fame, and account fame), how each is ranked, and the reward each board's top 10 hold while they stay there.
+summary: The Hall of Champions in the Nexus: thirteen boards (fame, stars, achievements, the Arena and the Crucible solo and in groups, weekly fame and dungeons, guilds' living and dead fame, account fame and the Hard Mode week), how each is ranked, and the reward each board's top 10 hold while they stay there.
 blurb: The leaderboards in the Nexus, and the rewards for the top 10.
 ---
 > **In short:**
-> - Twelve leaderboards in the Nexus, for the living: fame, stars, the Arena, the Crucible, guilds and more.
+> - Thirteen leaderboards in the Nexus, for the living: fame, stars, the Arena, the Crucible, guilds, Hard Mode and more.
 > - The **top 10** of each board get a reward, such as more loot, for as long as they hold the place.
 > - Type `/champions` to see the top three and your own places.
 
-The **Legends** remember the dead. The **Hall of Champions** honours the living: twelve boards, each
+The **Legends** remember the dead. The **Hall of Champions** honours the living: thirteen boards, each
 ranking every account (or guild) by one thing, and each giving its **top 10** a reward of its own while they
 hold the place. Lose the place and the reward goes; win it back and it returns.
 
@@ -46,6 +46,7 @@ The rewards come in three steps: **#1**, **#2-3** and **#4-10**.
 | **Account Fame** | the fame of all your living characters together | +3% loot | +2% loot | +1% loot |
 | **Crucible Solo** | your best [Crucible](crucible.html#the-leaderboard) climb alone: the floors cleared, then the quicker time (fall on the way and it isn't yours) | +10% loot in the Crucible | +6% | +3% |
 | **Crucible Group** | the best Crucible climbs with others: each place is a **whole group**, those who were there for its last floor and never fell | +10% loot in the Crucible | +6% | +3% |
+| **Hard Mode Week** | base fame earned this week on a [Hard Mode](hard-mode.html) character, **each character on its own** (a fallen one keeps its place) | 100 gold | 75 gold | 50 to 10 gold |
 
 - **Loot:** the boards' loot boosts add up to **at most +4%** (Fame's, Account Fame's, the guild boards'
   and, in a dungeon, Weekly Dungeons' together). The Legends' +1% and a guild hall's own (1% to 3%) come on top of that.
@@ -68,11 +69,13 @@ The rewards come in three steps: **#1**, **#2-3** and **#4-10**.
   the dead's fame), your own `/glow`, or none. Left on **Automatic**, your own glow shows first,
   then the Stars glow, then the Arena's hot pink, then the Legends' red. A choice whose place you lose falls back to the usual order and comes
   back with the place.
+- **Hard Mode Week** gives nothing while you hold a place: its gold is paid once, to the top 10
+  when the week ends (100, 75, 75, 50, 50, 40, 30, 20, 10 and 10). It has no statue.
 - `/boosts` lists every reward you hold.
 
 ## Weekly boards
 
-**Weekly Fame** and **Weekly Dungeons** start afresh every **Monday at midnight UTC**, as the weekly
+**Weekly Fame**, **Weekly Dungeons** and **Hard Mode Week** start afresh every **Monday at midnight UTC**, as the weekly
 quests do; the board shows how long is left. So a new player can top them in their first week.
 **Guild Dead** starts afresh every **1 January** at midnight UTC.
 

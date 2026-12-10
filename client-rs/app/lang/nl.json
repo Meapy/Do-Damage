@@ -1966,5 +1966,8 @@
 "Level {level} Hard Mode {class}": "Niveau {level} Harde Modus-{class}",
 "Sealed: it stays in the vault until the Hard Mode character that put it there dies.": "Verzegeld: het blijft in de kluis tot het Harde Modus-personage dat het erin legde sterft.",
 "One chest of vault space: 8 items": "Eén kist kluisruimte: 8 voorwerpen",
-"Weekly top 10: up to 100 gold": "Wekelijkse top 10: tot 100 goud"
+"Weekly top 10: up to 100 gold": "Wekelijkse top 10: tot 100 goud",
+"#{rank}  ·  {value}  ·  {gold} gold when the week ends": "#{rank}  ·  {value}  ·  {gold} goud aan het eind van de week",
+"The top 10 Hard Mode characters are paid gold when the week ends: 100, 75, 75, 50, 50, 40, 30, 20, 10, 10.  ·  Ranked {ago}, again in {next}.": "De beste 10 Harde Modus-personages krijgen goud aan het eind van de week: 100, 75, 75, 50, 50, 40, 30, 20, 10, 10.  ·  Gerangschikt {ago}, opnieuw over {next}.",
+"Earn fame on a Hard Mode character this week: each character has its own place.": "Verdien deze week roem met een Harde Modus-personage: elk personage heeft een eigen plek."
 }

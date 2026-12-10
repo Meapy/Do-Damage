@@ -91,5 +91,6 @@ accounts when the week ends:
 | 8th | 20 |
 | 9th and 10th | 10 |
 
-A character that dies during the week keeps its place. Type `/hardmode` to see this week's
-board, last week's winners, your own place and how much of your vault space is used.
+A character that dies during the week keeps its place. The **Hard Mode Week** board in the
+[Hall of Champions](champions.html) shows the top 10 with their characters, and `/hardmode` shows
+this week's board, last week's winners, your own place and how much of your vault space is used.

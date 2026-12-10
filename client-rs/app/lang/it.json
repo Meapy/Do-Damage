@@ -1966,5 +1966,8 @@
 "Level {level} Hard Mode {class}": "{class} in Modalità Difficile di livello {level}",
 "Sealed: it stays in the vault until the Hard Mode character that put it there dies.": "Sigillato: resta nel forziere finché non muore il personaggio in Modalità Difficile che ce l'ha messo.",
 "One chest of vault space: 8 items": "Un forziere di spazio: 8 oggetti",
-"Weekly top 10: up to 100 gold": "Top 10 settimanale: fino a 100 oro"
+"Weekly top 10: up to 100 gold": "Top 10 settimanale: fino a 100 oro",
+"#{rank}  ·  {value}  ·  {gold} gold when the week ends": "#{rank}  ·  {value}  ·  {gold} oro a fine settimana",
+"The top 10 Hard Mode characters are paid gold when the week ends: 100, 75, 75, 50, 50, 40, 30, 20, 10, 10.  ·  Ranked {ago}, again in {next}.": "I 10 migliori personaggi in Modalità Difficile ricevono oro a fine settimana: 100, 75, 75, 50, 50, 40, 30, 20, 10, 10.  ·  Classificato {ago}, di nuovo tra {next}.",
+"Earn fame on a Hard Mode character this week: each character has its own place.": "Guadagna fama questa settimana con un personaggio in Modalità Difficile: ogni personaggio ha il suo posto."
 }
