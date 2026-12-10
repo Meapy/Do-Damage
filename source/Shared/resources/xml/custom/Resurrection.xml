@@ -946,7 +946,7 @@
 		<Sound>spell/major_heal</Sound>
 		<Usable />
 		<MpCost>95</MpCost>
-		<Cooldown>4</Cooldown>
+		<Cooldown>2</Cooldown>
 		<Activate range="6.5" amount="212" duration="9" useWisMod="true" radius="3" totalDamage="500">Ward</Activate>
 		<ActivateOnEquip stat="0" amount="75">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="75">IncrementStat</ActivateOnEquip>

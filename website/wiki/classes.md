@@ -263,7 +263,7 @@ the HP bar and as a shell of steel plates round the player, that takes the damag
 (after defense) before health does. It lasts until it's spent, when it breaks, or until its time
 is up. Wisdom adds to it as it does to a tome's heal. A new ward over one still up stacks on it
 at half strength: two wards of 170 give 255, three 297 (the strongest counts in full, each other at
-half the one before), never less than the new ward alone, and it lasts as long as the newest; a censer can be swung once every 4 seconds. Damage over time,
+half the one before), never less than the new ward alone, and it lasts as long as the newest; a censer can be swung once every 2 seconds. Damage over time,
 such as bleeding, goes straight through it. When a ward from the Censer of the Last Rite breaks,
 its shards burst out and hit every enemy within 3 tiles for 400.
 
