@@ -1,11 +1,11 @@
 """The Bard's lute's samples (client-rs/app/src/lute.rs plays them, pitched to the song).
 
 Recorded instruments from VSCO 2: Community Edition by Versilian Studios (CC0, public domain;
-they ask for credit, which the wiki and source/Shared/resources/web/sfx/lute/CREDITS.txt give):
+they ask for credit, which the wiki and client-rs/app/sounds/lute/CREDITS.txt give):
 a concert harp from D2 to D6, a glockenspiel, hand drums, a tambourine, a suspended cymbal and a
 bell tree. Each is downloaded at a pinned commit (cached in build/vsco/), turned mono, its silence
 before the sound cut, evened out in loudness, cut to length with a fade, and written as a small MP3
-to source/Shared/resources/web/sfx/lute/, which the account server serves as /sfx/lute/<name>.mp3.
+to client-rs/app/sounds/lute/, built into the client (so they play whatever the server has).
 
     python tools/lute_samples.py
 
@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMMIT = "440300901dfe9275fd84e0b7763af1f8443ae62e"
 BASE = f"https://raw.githubusercontent.com/sgossner/VSCO-2-CE/{COMMIT}/"
 CACHE = os.path.join(ROOT, "build", "vsco")
-OUT = os.path.join(ROOT, "source", "Shared", "resources", "web", "sfx", "lute")
+OUT = os.path.join(ROOT, "client-rs", "app", "sounds", "lute")
 RATE = 44100
 
 # (name served, file in VSCO-2-CE, seconds kept, loudness: the peak it's scaled to)

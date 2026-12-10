@@ -116,6 +116,8 @@ pub struct Audio {
     /// The Bard's lute's recordings, once in (`lute.rs`), and whether they've been asked for.
     lute: Option<crate::lute::Bank>,
     lute_wanted: bool,
+    /// The recordings decoded so far, before the bank is made.
+    lute_decoded: Vec<(String, u16, u32, Vec<f32>)>,
     /// The music asked for, and the music playing.
     music_wanted: String,
     music_playing: String,
@@ -135,6 +137,7 @@ impl Audio {
             music: None,
             lute: None,
             lute_wanted: false,
+            lute_decoded: Vec::new(),
             music_wanted: String::new(),
             music_playing: String::new(),
             settings: SoundSettings::default(),
@@ -181,15 +184,10 @@ impl Audio {
         self.waiting.push((path, volume, now));
     }
 
-    /// The Bard's lute's recordings (`lute.rs`) are wanted: a Bard is near. Fetched once.
+    /// The Bard's lute's recordings (`lute.rs`) are wanted: a Bard is near. Decoded from the
+    /// client's own copies, one a frame (`gather_lute`), so the game doesn't stall.
     pub fn want_lute(&mut self) {
-        if self.lute.is_some() || self.lute_wanted {
-            return;
-        }
         self.lute_wanted = true;
-        for f in crate::lute::files() {
-            self.fetch(&format!("sfx/{f}"));
-        }
     }
 
     /// A sound of a Bard's song, put together from the lute's recordings, once they're in.
@@ -205,32 +203,28 @@ impl Audio {
         }
         let ms = (samples.len() as u64 * 1000 / crate::lute::RATE as u64) as i32;
         if self.voices.admit(cue.voice(), ms, now) {
+            log::debug!("sound: lute {cue:?}");
             effects.add(SamplesBuffer::new(1, crate::lute::RATE, samples).amplify(cue.volume() * self.settings.effects()));
         }
     }
 
-    /// The lute's recordings into its bank once every one has arrived (none if one is missing:
-    /// an older server).
+    /// The next of the lute's recordings decoded, and the bank made once they all are.
     fn gather_lute(&mut self) {
         if !self.lute_wanted || self.lute.is_some() {
             return;
         }
-        let paths: Vec<String> = crate::lute::files().map(|f| format!("sfx/{f}")).collect();
-        if paths.iter().any(|p| matches!(self.clips.get(p), Some(Clip::Missing))) {
-            log::debug!("sound: the lute's recordings aren't all on the server");
-            self.lute_wanted = false;
-            self.lute = Some(crate::lute::Bank::new([]));
-            return;
+        let next = self.lute_decoded.len();
+        match crate::lute::decode(next) {
+            Some(d) => self.lute_decoded.push(d),
+            None if next < crate::lute::RECORDINGS.len() => {
+                log::warn!("sound: the lute's {} doesn't decode", crate::lute::RECORDINGS[next].0);
+                self.lute = Some(crate::lute::Bank::new([]));
+            }
+            None => {
+                self.lute = Some(crate::lute::Bank::new(std::mem::take(&mut self.lute_decoded)));
+                log::debug!("sound: the lute's recordings are in");
+            }
         }
-        if !paths.iter().all(|p| matches!(self.clips.get(p), Some(Clip::Sound(..)))) {
-            return;
-        }
-        let decoded = paths.iter().filter_map(|p| match self.clips.get(p) {
-            Some(Clip::Sound(sound, _)) => Some((p.trim_start_matches("sfx/").to_owned(), sound.channels(), sound.sample_rate(), sound.clone().collect())),
-            _ => None,
-        });
-        self.lute = Some(crate::lute::Bank::new(decoded.collect::<Vec<_>>()));
-        log::debug!("sound: the lute's recordings are in");
     }
 
     /// `Music.load`: the music for this map ("" for none).

@@ -298,13 +298,16 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
 - **`--effect` repeats** every half second, so two or three overlap in a shot: judge how heavy an
   effect looks from a real cast (`--mouse` on the target, `--hold space:150`).
 - **The Bard's lute** (`lute.rs`) is put together in the client from recordings
-  (`tools/lute_samples.py` writes them to `source/Shared/resources/web/sfx/lute/`), so hear it
-  without a server or a client:
+  built into it (`tools/lute_samples.py` writes them to `app/sounds/lute/`), so hear it without a
+  server or a client:
   `LUTE_DEMO=<file.wav> cargo test -p bsk-client lute::tests::demo -- --ignored` (in
   `client-rs`, with an absolute path: tests run in `client-rs/app`) writes three songs (two
   flawless, the streak carrying over, then a sloppy one) from the committed MP3s. `--effect 277`
   plays over itself every half second, so it can't be judged by ear. A sample library's file
   names may not be the pitch it sounds (VSCO's glockenspiel sounds an octave higher): measure.
+  A sound a change adds belongs in the client too: a pull request's Testing build signs in at the
+  live account server, which serves only the released `sfx/` (the lute was silent there when its
+  recordings were served).
 - **The Marketplace's tabs:** the copied data has no listings, offers or orders: put some into the
   stack's Redis first (`market`, `market.offer`, `market.order`, `market.prices`, `market.sales.<type>`
   as `MarketStore.Deals.cs` describes, then `incr market.version`), from Python with `redis-cli` as a

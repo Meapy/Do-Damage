@@ -3,8 +3,9 @@
 //!
 //! The recordings (`Bank`) are VSCO 2: Community Edition's (Versilian Studios, CC0): a concert
 //! harp from D2 to D6, a glockenspiel, hand drums, a tambourine, a suspended cymbal and a bell
-//! tree, trimmed by `tools/lute_samples.py` and served as `sfx/lute/<name>.mp3`. `audio.rs` fetches
-//! them once a Bard is near and plays nothing of a song until they're in.
+//! tree, trimmed by `tools/lute_samples.py` into `app/sounds/lute/` and built into the client
+//! (`RECORDINGS`), so they play on any server. `audio.rs` decodes them, one a frame, once a Bard is
+//! near, and plays nothing of a song until they're all in.
 //!
 //! The song is in D, a chord every two beats round the oldest progression there is (I V vi IV),
 //! and the notes are the chord's: a note in time is always in tune. The better the song is
@@ -55,9 +56,31 @@ const GLOCK: [(&str, i32); 5] = [("glock_G4", 79), ("glock_C5", 84), ("glock_G5"
 /// The rest, played as they are.
 const DRUMS: [&str; 9] = ["drum_low", "drum_tap", "drum_log", "bass_drum", "tamb_hit", "tamb_shake", "cymbal", "bell_tree", "cymbal_roll"];
 
-/// Every recording the lute plays, as the account server serves them under `sfx/`.
-pub fn files() -> impl Iterator<Item = String> {
-    HARP.iter().chain(GLOCK.iter()).map(|(n, _)| *n).chain(DRUMS).map(|n| format!("lute/{n}"))
+/// Every recording the lute plays, by name.
+pub fn files() -> impl Iterator<Item = &'static str> {
+    HARP.iter().chain(GLOCK.iter()).map(|(n, _)| *n).chain(DRUMS)
+}
+
+macro_rules! recordings {
+    ($($name:literal),* $(,)?) => {
+        [$(($name, include_bytes!(concat!("../sounds/lute/", $name, ".mp3")) as &[u8])),*]
+    };
+}
+
+/// The recordings themselves, MP3s built into the client (`files()` names each; a test checks).
+pub const RECORDINGS: [(&str, &[u8]); 29] = recordings!(
+    "harp_D2", "harp_F2", "harp_A2", "harp_C3", "harp_E3", "harp_G3", "harp_B3", "harp_D4", "harp_F4", "harp_A4", "harp_C5", "harp_E5",
+    "harp_G5", "harp_B5", "harp_D6", "glock_G4", "glock_C5", "glock_G5", "glock_C6", "glock_G6", "drum_low", "drum_tap", "drum_log",
+    "bass_drum", "tamb_hit", "tamb_shake", "cymbal", "bell_tree", "cymbal_roll",
+);
+
+/// Recording `i` of `RECORDINGS` decoded: `(name, channels, rate, samples)`, for `Bank::new`.
+pub fn decode(i: usize) -> Option<(String, u16, u32, Vec<f32>)> {
+    use rodio::Source;
+    let (name, bytes) = RECORDINGS.get(i)?;
+    let d = rodio::Decoder::new(std::io::Cursor::new(*bytes)).ok()?;
+    let (channels, rate) = (d.channels(), d.sample_rate());
+    Some((name.to_string(), channels, rate, d.collect()))
 }
 
 /// The recordings, mono at `RATE`, by name (`harp_D4`).
@@ -78,14 +101,14 @@ impl Bank {
             if let Some(first) = s.iter().position(|v| v.abs() > peak * 0.02) {
                 s.drain(..first.saturating_sub(RATE as usize / 1000));
             }
-            sounds.insert(name.trim_start_matches("lute/").to_owned(), s);
+            sounds.insert(name, s);
         }
         Bank { sounds }
     }
 
     /// Whether it has every recording the lute plays.
     pub fn complete(&self) -> bool {
-        files().all(|f| self.sounds.contains_key(f.trim_start_matches("lute/")))
+        files().all(|f| self.sounds.contains_key(f))
     }
 
     fn get(&self, name: &str) -> &[f32] {
@@ -418,17 +441,16 @@ fn finale(bank: &Bank, streak: u32) -> Vec<f32> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rodio::Source;
 
-    /// The recordings as the server has them (`source/Shared/resources/web/sfx/lute`).
+    /// The recordings built into the client, decoded as `audio.rs` does.
     fn bank() -> Bank {
-        let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../source/Shared/resources/web/sfx");
-        Bank::new(files().map(|f| {
-            let bytes = std::fs::read(format!("{dir}/{f}.mp3")).unwrap_or_else(|e| panic!("{f}: {e}"));
-            let d = rodio::Decoder::new(std::io::Cursor::new(bytes)).unwrap();
-            let (ch, rate) = (d.channels(), d.sample_rate());
-            (f, ch, rate, d.collect())
-        }))
+        Bank::new((0..RECORDINGS.len()).map(|i| decode(i).unwrap_or_else(|| panic!("{} doesn't decode", RECORDINGS[i].0))))
+    }
+
+    #[test]
+    fn every_recording_named_is_built_in() {
+        let built: Vec<&str> = RECORDINGS.iter().map(|r| r.0).collect();
+        assert_eq!(files().collect::<Vec<_>>(), built);
     }
 
     fn loudness(v: &[f32]) -> f32 {
@@ -449,7 +471,7 @@ mod tests {
         let b = bank();
         assert!(b.complete());
         for f in files() {
-            let s = b.get(f.trim_start_matches("lute/"));
+            let s = b.get(f);
             let peak = s.iter().fold(0f32, |m, v| m.max(v.abs()));
             let first = s.iter().position(|v| v.abs() > peak * 0.02).unwrap();
             assert!(first < RATE as usize / 500, "{f} starts {first} samples in");
