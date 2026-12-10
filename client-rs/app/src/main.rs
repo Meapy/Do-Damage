@@ -1507,7 +1507,7 @@ impl App {
                 self.front.show(Screen::Busy);
             }
             Action::Play(id) => self.play(Join::Load { char_id: id }),
-            Action::Create(class, skin) => self.play(Join::Create { class_type: class, skin_type: skin }),
+            Action::Create(class, skin, hard) => self.play(Join::Create { class_type: class, skin_type: skin, hard }),
             Action::BuySlot(gold) => {
                 let (Some(endpoint), Some((email, password))) = (&self.endpoint, &self.account) else { return };
                 self.request = Some((Request::BuySlot, endpoint.buy_slot(email, password, gold)));
@@ -2119,7 +2119,7 @@ impl App {
                         match (auto_play, first) {
                             (true, Some(id)) => self.play(Join::Load { char_id: id }),
                             // A test account with no one living: a new Wizard.
-                            (true, None) => self.play(Join::Create { class_type: 0x030e, skin_type: 0 }),
+                            (true, None) => self.play(Join::Create { class_type: 0x030e, skin_type: 0, hard: false }),
                             _ => {}
                         }
                     }

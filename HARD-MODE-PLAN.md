@@ -15,36 +15,43 @@ Tick a box when it is built and tested.
 
 ## 1. Server core
 
-- [ ] `DbChar.HardMode` (`"hard"`), chosen at creation, never changed.
-- [ ] CREATE message: an optional flags byte after the skin (bit 0: Hard Mode); older clients
+- [x] `DbChar.HardMode` (`"hard"`), chosen at creation, never changed.
+- [x] CREATE message: an optional flags byte after the skin (bit 0: Hard Mode); older clients
       send none and make normal characters. `Database.CreateCharacter(..., hard)`.
-- [ ] One place for the rules and their texts: `WorldServer/core/HardMode.cs`.
-- [ ] Trading refused with a Hard Mode character on either side (`RequestTradeHandler`,
+- [x] One place for the rules and their texts: `WorldServer/core/HardModeRules.cs` (numbers in `Shared/resources/HardMode.cs`).
+- [x] Trading refused with a Hard Mode character on either side (`RequestTradeHandler`,
       `AcceptTradeMessageHandler`, `ChangeTradeHandler`).
-- [ ] Marketplace refused: offers, auctions, buy orders, buying and selling (`handlers/market/*`),
+- [x] Marketplace refused: offers, auctions, buy orders, buying and selling (`handlers/market/*`),
       market stalls.
-- [ ] Shops refused: merchants, the Gold Store and anything bought (`BuyMessageHandler`).
-- [ ] Bags: a bag can be tied to one character (`Container.BagChar`). A Hard Mode character's
+- [x] Shops refused: merchants, the Gold Store and anything bought (`BuyMessageHandler`).
+- [x] Bags: a bag can be tied to one character (`Container.BagChar`). A Hard Mode character's
       loot bags and the bags it drops are tied to it; it takes from and puts into those only.
       No character but it takes from them.
-- [ ] Storage: nothing taken out of the vault chests, the vault window, gift chests, the Nexus
+- [x] Storage: nothing taken out of the vault chests, the vault window, gift chests, the Nexus
       vault chests, the guild vault or the special chest. Putting in: its own vault chests only.
-- [ ] Sealing: an item a Hard Mode character puts in the vault is sealed to it
+- [x] Sealing: an item a Hard Mode character puts in the vault is sealed to it
       (`ItemData.Sealed = charId`). No character takes a sealed item out while that character
       lives; once it dies the seal is gone (checked on taking, so nothing scans Redis).
-- [ ] Potion storage: putting potions in only; taking out, drinking from it and "max" refused.
+- [x] Potion storage: putting potions in only; taking out, drinking from it and "max" refused.
 
 ## 2. Stakes and rewards
 
-- [ ] Fame at death x1.5: a "Hard Mode" bonus line after the others (`FameStats`), shown on the
+- [x] One chest of vault space: at most 8 items sealed to a Hard Mode character at once
+  (`HardMode.VaultSpace`, `HardModeRules.SealedCount`); `/hardmode` shows how many.
+- [x] The weekly top 10: the Hard Mode characters that earn the most base fame in the champions'
+  week (`DbHardModeWeek`, `hardmode:week:<week>`) are paid 100, 75, 75, 50, 50, 40, 30, 20, 10, 10
+  fame (10th place given 10 too) by the account server's `ChampionsService`, once
+  (`hardmode:paid:<week>`); `/hardmode` shows the board and last week's winners.
+
+- [x] Fame at death x1.5: a "Hard Mode" bonus line after the others (`FameStats`), shown on the
       death screen and in the death-fame preview.
-- [ ] White bags twice as likely: an item that drops in a white bag (`BagType == 6`) has its own
+- [x] White bags twice as likely: an item that drops in a white bag (`BagType == 6`) has its own
       chance doubled before boosts (`Loots.cs`), Crucible white bags too.
-- [ ] Pets at half strength: `Pet.Hit`, `Pet.Rated`, `Pet.RatedMs` scaled by the owner's rate.
-- [ ] Death is final: resurrection items don't save a Hard Mode character.
-- [ ] Death spin one tier higher (`Player.DeathSpin`).
-- [ ] A Hard Mode death is announced in the server's chat.
-- [ ] `DbDeath`, `DbRecentDeath` carry the Hard Mode flag.
+- [x] Pets at half strength: `Pet.Hit`, `Pet.Rated`, `Pet.RatedMs` scaled by the owner's rate.
+- [x] Death is final: resurrection items don't save a Hard Mode character.
+- [x] Death spin one tier higher (`Player.DeathSpin`).
+- [x] A Hard Mode death is announced in the server's chat.
+- [x] `DbDeath`, `DbRecentDeath` carry the Hard Mode flag.
 
 ## 3. Hard Mode marks (the star)
 
@@ -60,19 +67,19 @@ changes; its shape does:
 | Every class at 8k | the rim notched into a crown ring |
 | Every class at 20k | a slow sheen running along its edges, in its own colour |
 
-- [ ] Marks counted on the server; a player stat (`HardMarks`) so others see the star.
-- [ ] `ChatMsg` carries the marks, so the star in chat matches.
-- [ ] The account XML: `<HardBest>` per class, `<HardMode/>` per character.
+- [x] Marks counted on the server; a player stat (`HardMarks`) so others see the star.
+- [ ] (later) `ChatMsg` carries the marks, so the star in chat matches.
+- [x] The account XML: `<HardBest>` per class, `<HardMode/>` per character.
 
 ## 4. Client (client-rs)
 
-- [ ] Protocol: `Create { .., hard }`, the `HardMarks` stat, the character list's new fields.
-- [ ] Class page: a Normal / Hard Mode switch above Create, the rules panel, a crimson
+- [x] Protocol: `Create { .., hard }`, the `HardMarks` stat, the character list's new fields.
+- [x] Class page: a Normal / Hard Mode switch above Create, the rules panel, a crimson
       "Create Hard Mode <class>" and a confirmation.
-- [ ] Character list: a crimson frame and skull on Hard Mode cards; a Hard Mode filter.
-- [ ] In game: a Hard Mode badge on the HUD; sealed items marked in the vault and their tooltip.
-- [ ] Stars: the four shapes in `stars.rs`; the tooltip's marks line; the class page's next mark.
-- [ ] Every new text in every `lang/*.json`.
+- [x] Character list: a crimson frame and skull on Hard Mode cards; a Hard Mode filter.
+- [x] In game: a Hard Mode badge on the HUD; sealed items marked in the vault and their tooltip.
+- [x] Stars: the four shapes in `stars.rs`; the tooltip's marks line; the class page's next mark.
+- [x] Every new text in every `lang/*.json`.
 
 ## 5. Later (not in the first build)
 
@@ -82,7 +89,7 @@ changes; its shape does:
 
 ## 6. Shipping
 
-- [ ] Tests: `source/Tests/HardModeTests.cs`, client tests for the protocol and the marks.
-- [ ] Server and client builds; one run on an isolated stack.
-- [ ] `client-rs/CHANGELOG.md`, `website/wiki/hard-mode.md`, PR-BODY.md.
+- [x] Tests: `source/Tests/HardModeTests.cs`, client tests for the protocol and the marks.
+- [x] Server and client builds; one run on an isolated stack.
+- [x] `client-rs/CHANGELOG.md`, `website/wiki/hard-mode.md`, PR-BODY.md.
 - Both sides redeploy. Old clients keep working (no Hard Mode creation, plain star).

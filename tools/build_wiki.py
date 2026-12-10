@@ -72,6 +72,7 @@ COMMAND_HELP = {
     "realm2": "Into Realm 2, the one its Nexus portal leads to, from anywhere. See <a href=\"realm-2.html\">Realm 2</a>.",
     "godlands": "To the Godlands, the realm's richest and most dangerous part. Works from anywhere: outside a realm it takes you to the busiest one first.",
     "vault": "To your vault.",
+    "hardmode": "The Hard Mode week: this week's ten most active Hard Mode characters and what each place pays, last week's winners, your place and your vault space. See <a href=\"hard-mode.html\">Hard Mode</a>.",
     "guildhall": "To your guild's hall, from anywhere (or <code>/ghall</code>). See <a href=\"guilds.html\">Guilds</a>.",
     "guildinfo": "Your guild at a glance: its hall, guild fame, places on the guild boards, vault and the next hall (or <code>/ginfo</code>).",
     "guildvault": "The guild vault's log: who put in or took out what, the newest first: <code>/gvault [count]</code>.",

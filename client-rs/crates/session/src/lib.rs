@@ -28,7 +28,8 @@ pub enum Phase {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Join {
     Load { char_id: i32 },
-    Create { class_type: u16, skin_type: u16 },
+    /// `hard`: a Hard Mode character (self-found, death final).
+    Create { class_type: u16, skin_type: u16, hard: bool },
 }
 
 /// What the game layer may care about, beyond the acks the session sends itself.
@@ -109,7 +110,7 @@ impl Session {
                 if self.phase == Phase::Handshake {
                     out.push(match self.join {
                         Join::Load { char_id } => Load { char_id }.into(),
-                        Join::Create { class_type, skin_type } => Create { class_type, skin_type }.into(),
+                        Join::Create { class_type, skin_type, hard } => Create { class_type, skin_type, flags: hard as u8 }.into(),
                     });
                     self.phase = Phase::Joining;
                 }

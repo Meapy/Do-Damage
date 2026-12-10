@@ -1873,7 +1873,8 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
                 let mut x = br[0] + 3.0 * s;
                 if let Some(stars) = p.and_then(|p| p.stat_int(30)).filter(|&n| n >= 0) {
                     let k = size / 15.0;
-                    crate::stars::icon(ui.renderer, x + 8.0 * k, cy, k, crate::stars::color(stars, classes));
+                    let hard = crate::stars::hard_parts(p.and_then(|p| p.stat_int(bsk_proto::stat::HARD_MODE)).unwrap_or(0)).1;
+                    crate::stars::icon_hard(ui.renderer, x + 8.0 * k, cy, k, crate::stars::color(stars, classes), hard);
                     x += 17.0 * k;
                 }
                 let class = p.and_then(|p| ui.data.objects.get(&p.object_type)).map(|d| d.display_id.clone());
@@ -2538,6 +2539,24 @@ fn draw_cooldown_ring(renderer: &mut Renderer, cx: f32, cy: f32, radius: f32, wi
 pub(crate) fn draw_data_marks(ui: &mut Ui, item_data: &str, r: [f32; 4], s: f32) {
     let corrupted = bsk_data::imprint::corruption(item_data) != [0; 4];
     draw_item_marks(ui, bsk_data::imprint::parse(item_data), corrupted, r, s);
+    if bsk_data::realm::sealed(item_data) {
+        draw_seal(ui, r, s);
+    }
+}
+
+/// A Hard Mode seal (`bsk_data::realm::sealed`): a small red padlock in the slot's top right.
+fn draw_seal(ui: &mut Ui, r: [f32; 4], s: f32) {
+    let red = crate::screens::HARD_RED;
+    let (w, h) = ((8.0 * s).round().max(6.0), (6.0 * s).round().max(5.0));
+    let (x, y) = (r[0] + r[2] - w - 2.0 * s, r[1] + 2.0 * s + 4.0 * s);
+    let bar = (1.5 * s).round().max(1.0);
+    // the shackle: two posts and a bar over the body
+    theme::fill(ui.renderer, [x + 1.5 * s, y - 4.0 * s, bar, 4.0 * s], 0.0, red, 1.0);
+    theme::fill(ui.renderer, [x + w - 1.5 * s - bar, y - 4.0 * s, bar, 4.0 * s], 0.0, red, 1.0);
+    theme::fill(ui.renderer, [x + 1.5 * s, y - 4.0 * s, w - 3.0 * s, bar], 0.0, red, 1.0);
+    // the body and its keyhole
+    theme::fill(ui.renderer, [x, y, w, h], 1.5 * s, red, 1.0);
+    theme::fill(ui.renderer, [x + w / 2.0 - bar / 2.0, y + 1.5 * s, bar, h - 3.0 * s], 0.0, 0x1A0D0E, 1.0);
 }
 
 /// The purple of corruption (the Cosmic Anvil): its part of the slot's ring, its tooltip section
@@ -3353,12 +3372,19 @@ fn draw_player_card(ui: &mut Ui, lay: &Layout, p: &GameObj, pet: Option<&GameObj
         let size = lay.font(13.0);
         let tw = ui.measure(&t, size, true);
         let sx = r[0] + w - pad - 8.0 * s;
-        crate::stars::icon(ui.renderer, sx, y + 9.0 * s, s, crate::stars::color(stars, crate::stars::class_count(ui.data)));
+        let hard = crate::stars::hard_parts(p.stat_int(bsk_proto::stat::HARD_MODE).unwrap_or(0)).1;
+        crate::stars::icon_hard(ui.renderer, sx, y + 9.0 * s, s, crate::stars::color(stars, crate::stars::class_count(ui.data)), hard);
         ui.label(&t, sx - 12.0 * s - tw, y + 1.0 * s, size, true, crate::stars::GREY);
     }
     let class = ui.data.objects.get(&p.object_type).map_or("", |d| d.display_id.as_str()).to_owned();
-    let info = tf!("Level {level} {class}", level = stat(stat::LEVEL), class);
-    ui.label_fit(&info, x, y + 20.0 * s, r[0] + w - pad - x, lay.font(11.5), false, color::TEXT_DIM);
+    // a Hard Mode character says so, in Hard Mode's red
+    let hard = crate::stars::hard_parts(stat(bsk_proto::stat::HARD_MODE)).0;
+    let info = if hard {
+        tf!("Level {level} Hard Mode {class}", level = stat(stat::LEVEL), class)
+    } else {
+        tf!("Level {level} {class}", level = stat(stat::LEVEL), class)
+    };
+    ui.label_fit(&info, x, y + 20.0 * s, r[0] + w - pad - x, lay.font(11.5), false, if hard { crate::screens::HARD_RED } else { color::TEXT_DIM });
     let mut by = y + 36.0 * s;
     let x = x0;
     if let Some(guild) = p.stat_str(62).filter(|_| has_guild(p)) {

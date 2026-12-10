@@ -84,6 +84,139 @@ pub fn icon(renderer: &mut Renderer, x: f32, y: f32, k: f32, rgb: u32) {
     crate::theme::star(renderer, x, y, 6.5 * k, rgb);
 }
 
+/// Hard Mode marks (the server's `Shared.resources.HardMode.Marks`): five a class, on the best base
+/// fame a Hard Mode character of the class reached, ten times the class quests'.
+pub const HARD_MARKS: [i32; 5] = [200, 1500, 4000, 8000, 20000];
+
+/// The Hard Mode marks a class's best Hard Mode base fame gives.
+pub fn hard_marks_for(best: i32) -> i32 {
+    HARD_MARKS.iter().take_while(|&&f| best >= f).count() as i32
+}
+
+/// The base fame of a class's next Hard Mode mark, if one is left.
+pub fn next_hard_mark(best: i32) -> Option<i32> {
+    HARD_MARKS.iter().copied().find(|&f| f > best)
+}
+
+/// The star's Hard Mode stage, as the server works it out (`HardMode.Account`): 0 none; 1 a mark
+/// anywhere (the iron rim); 2 a class with all five (the spikes); 3 every class at 8,000 (the
+/// crown); 4 every class at 20,000 (the sheen). With the account's marks.
+pub fn hard_stage(bests: impl IntoIterator<Item = i32>, classes: i32) -> (i32, u8) {
+    let bests: Vec<i32> = bests.into_iter().collect();
+    let marks = bests.iter().map(|&b| hard_marks_for(b)).sum();
+    let at = |f: i32| bests.iter().filter(|&&b| b >= f).count() as i32;
+    let mut stage = 0;
+    if marks > 0 {
+        stage = 1;
+    }
+    if at(HARD_MARKS[4]) > 0 {
+        stage = 2;
+    }
+    if classes > 0 && at(HARD_MARKS[3]) >= classes {
+        stage = 3;
+    }
+    if classes > 0 && at(HARD_MARKS[4]) >= classes {
+        stage = 4;
+    }
+    (marks, stage)
+}
+
+/// The account's marks and stage, from its character list.
+pub fn account_hard(list: &bsk_net::account::CharList, classes: i32) -> (i32, u8) {
+    hard_stage(list.hard_best.values().copied(), classes)
+}
+
+/// A player's `HardMode` stat (the server's `HardMode.StatValue`): whether the character is Hard
+/// Mode, the account's star stage and its marks.
+pub fn hard_parts(stat: i32) -> (bool, u8, i32) {
+    (stat & 1 != 0, ((stat >> 1) & 7) as u8, stat >> 4)
+}
+
+/// The stage's name, for the star's tooltip.
+pub fn hard_stage_name(stage: u8) -> Option<&'static str> {
+    use crate::i18n::tr;
+    match stage {
+        1 => Some(tr("Iron-rimmed")),
+        2 => Some(tr("Ironclad")),
+        3 => Some(tr("Iron-crowned")),
+        4 => Some(tr("Unbroken")),
+        _ => None,
+    }
+}
+
+// the iron the rim, spikes and crown are drawn in, and its light edge; never the star's colour
+const IRON: u32 = 0x3B4048;
+const IRON_LIGHT: u32 = 0xA7B0BC;
+
+/// A ring between radii r0 and r1 round (x, y).
+fn ring(renderer: &mut Renderer, x: f32, y: f32, r0: f32, r1: f32, tint: Tint) {
+    let white = renderer.white();
+    const N: i32 = 24;
+    for i in 0..N {
+        let (a0, a1) = (i as f32 / N as f32 * std::f32::consts::TAU, (i + 1) as f32 / N as f32 * std::f32::consts::TAU);
+        let p = |r: f32, a: f32| [x + r * a.cos(), y + r * a.sin()];
+        renderer.triangle(white, [p(r0, a0), p(r1, a0), p(r1, a1)], [[0.5, 0.5]; 3], tint);
+        renderer.triangle(white, [p(r0, a0), p(r1, a1), p(r0, a1)], [[0.5, 0.5]; 3], tint);
+    }
+}
+
+/// Five points between the star's, from radius `from` out to `to`, `half` wide at the base.
+fn points(renderer: &mut Renderer, x: f32, y: f32, from: f32, to: f32, half: f32, offset: f32, tint: Tint) {
+    let white = renderer.white();
+    for i in 0..5 {
+        let a = -std::f32::consts::FRAC_PI_2 + offset + i as f32 * std::f32::consts::TAU / 5.0;
+        let (c, s) = (a.cos(), a.sin());
+        let base = |side: f32| [x + from * c - side * half * s, y + from * s + side * half * c];
+        renderer.triangle(white, [base(-1.0), base(1.0), [x + to * c, y + to * s]], [[0.5, 0.5]; 3], tint);
+    }
+}
+
+/// `icon` with the Hard Mode stage's shape (`hard_stage`): the star keeps its colour; the rim,
+/// the spikes and the crown are iron round it, and at the last stage light runs round its edges.
+pub fn icon_hard(renderer: &mut Renderer, x: f32, y: f32, k: f32, rgb: u32, stage: u8) {
+    if stage == 0 {
+        return icon(renderer, x, y, k, rgb);
+    }
+    let r = 8.0 * k;
+    let half_turn = std::f32::consts::PI / 5.0;
+    // the spikes first, behind the disc: between the star's points, out past the rim
+    if stage >= 2 {
+        points(renderer, x, y, r * 0.6, r + 3.2 * k, 1.6 * k, half_turn, Tint::color(IRON, 1.0));
+        points(renderer, x, y, r * 0.6, r + 2.6 * k, 0.7 * k, half_turn, Tint::color(IRON_LIGHT, 0.9));
+    }
+    // the crown: short teeth over each of the star's points
+    if stage >= 3 {
+        points(renderer, x, y, r * 0.8, r + 1.9 * k, 1.3 * k, 0.0, Tint::color(IRON, 1.0));
+        points(renderer, x, y, r * 0.8, r + 1.5 * k, 0.5 * k, 0.0, Tint::color(IRON_LIGHT, 0.8));
+    }
+    icon(renderer, x, y, k, rgb);
+    // the rim: iron round the disc, a lighter line on it
+    ring(renderer, x, y, r - 1.1 * k, r + 0.6 * k, Tint::color(IRON, 1.0));
+    ring(renderer, x, y, r - 0.4 * k, r, Tint::color(IRON_LIGHT, if stage >= 3 { 0.9 } else { 0.55 }));
+    // the sheen: a light running round the star's edges, in white over its own colour
+    if stage >= 4 {
+        thread_local!(static START: web_time::Instant = web_time::Instant::now());
+        let t = START.with(|s| s.elapsed().as_secs_f32());
+        let white = renderer.white();
+        let outer = 6.5 * k;
+        let inner = outer * 0.4;
+        let point = |i: i32| {
+            let a = -std::f32::consts::FRAC_PI_2 + i as f32 * std::f32::consts::PI / 5.0;
+            let rr = if i % 2 == 0 { outer } else { inner };
+            [x + rr * a.cos(), y + rr * a.sin()]
+        };
+        // one edge after another, two seconds round, each fading as the light moves on
+        let pos = (t * 5.0) % 10.0;
+        for i in 0..10 {
+            let d = (pos - i as f32).rem_euclid(10.0);
+            let a = (1.0 - d / 2.5).max(0.0) * 0.6;
+            if a > 0.0 {
+                renderer.triangle(white, [[x, y], point(i), point(i + 1)], [[0.5, 0.5]; 3], Tint::color(0xFFFFFF, a));
+            }
+        }
+    }
+}
+
 /// `CharacterBox.getStars`: a class's five class quests in a row from (x, cy), the `done`
 /// ones light and the rest dark.
 pub fn row(renderer: &mut Renderer, x: f32, cy: f32, k: f32, done: i32) {
@@ -113,6 +246,21 @@ mod tests {
         assert_eq!(next_star_fame(150, 30), Some(400));
         assert_eq!(next_star_fame(10, 900), Some(2000));
         assert_eq!(next_star_fame(2000, 0), None);
+    }
+
+    #[test]
+    fn hard_marks_and_stages() {
+        assert_eq!(hard_marks_for(199), 0);
+        assert_eq!(hard_marks_for(20000), 5);
+        assert_eq!(next_hard_mark(4000), Some(8000));
+        assert_eq!(next_hard_mark(20000), None);
+        assert_eq!(hard_stage([], 3), (0, 0));
+        assert_eq!(hard_stage([200], 3), (1, 1));
+        assert_eq!(hard_stage([20000], 3), (5, 2));
+        assert_eq!(hard_stage([8000, 8000, 9000], 3), (12, 3));
+        assert_eq!(hard_stage([20000, 20000, 25000], 3), (15, 4));
+        // the server's stat: Hard Mode, stage 2, 23 marks
+        assert_eq!(hard_parts(1 | 2 << 1 | 23 << 4), (true, 2, 23));
     }
 
     #[test]

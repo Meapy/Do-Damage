@@ -384,7 +384,9 @@ messages! {
 messages! {
     /// Messages from the client to the world server.
     pub enum ClientMessage {
-        2 => Create { class_type: u16, skin_type: u16 },
+        // flags: bit 0, a Hard Mode character (the server's HardModeRules); an older server
+        // reads none of it
+        2 => Create { class_type: u16, skin_type: u16, flags: u8 },
         3 => PlayerShoot { time: i32, bullet_id: i32, container_type: i32, starting_pos: WorldPos, angle: f32 },
         4 => Move { tick_id: i32, time: i32, new_position: WorldPos, records: List16<MoveRecord> },
         5 => PlayerText { text: String },

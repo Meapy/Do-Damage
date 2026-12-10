@@ -41,6 +41,7 @@ namespace WorldServer.core.objects
 
             if (newFame == Fame)
                 return;
+            var delta0 = newFame - Fame;
 
             var Stats = FameCounter.ClassStats[ObjectType];
             var newGoal = GetFameGoal(Stats.BestFame > newFame ? Stats.BestFame : newFame);
@@ -78,6 +79,9 @@ namespace WorldServer.core.objects
             // a Hard Mode mark reached: the star may change shape
             if (IsHardMode)
             {
+                // the Hard Mode week's board (DbHardModeWeek): the fame it earned
+                if (delta0 > 0 && !Client.Account.Admin)
+                    DbHardModeWeek.Add(GameServer.Database.Conn, champions.ChampionCache.Week, AccountId, Client.Character.CharId, delta0);
                 var hard = GetHardModeStat(out var classMarks);
                 if (hard != HardModeStat)
                 {

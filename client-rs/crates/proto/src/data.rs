@@ -719,6 +719,9 @@ pub mod stat {
     /// A Bard's song while it plays: 1 + the Crescendo + 8 x the lute's tier (the server's
     /// `Player.Ballad.cs`; `particles/ballad.rs` draws it).
     pub const SONG: u8 = 233;
+    /// Hard Mode: bit 0 the character is Hard Mode, bits 1-3 its account's star stage, the rest
+    /// its Hard Mode marks (the server's `HardMode.StatValue`; `stars::hard_parts`).
+    pub const HARD_MODE: u8 = 234;
     pub const fn equipment_cooldown(slot: u8) -> u8 {
         EQUIPMENT_COOLDOWN_BASE + slot
     }

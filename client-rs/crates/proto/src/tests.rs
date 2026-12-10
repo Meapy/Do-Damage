@@ -242,7 +242,7 @@ fn bad_frame_length_is_an_error() {
 #[test]
 fn every_client_message_round_trips() {
     let msgs: Vec<ClientMessage> = vec![
-        Create { class_type: 782, skin_type: 0 }.into(),
+        Create { class_type: 782, skin_type: 0, flags: 1 }.into(),
         PlayerShoot { time: 1, bullet_id: 2, container_type: 3, starting_pos: WorldPos { x: 1.0, y: 2.0 }, angle: 0.5 }
             .into(),
         InvSwap {

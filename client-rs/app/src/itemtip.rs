@@ -694,6 +694,11 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
     t.bands.extend(imprint_lines(data, item, st.imprints, st.owner));
     t.bands.extend(corruption_lines(data, item, st.corruption, st.reversed));
     t.bands.extend(realm_lines(data, item, st.data, st.bond));
+    // Sealed by a Hard Mode character
+    if bsk_data::realm::sealed(st.data) {
+        t.bands.push(Line::gap());
+        t.bands.push(Line::new(tr("Sealed: it stays in the vault until the Hard Mode character that put it there dies."), 12.0, false, crate::screens::HARD_RED));
+    }
 
     // 9. Flavour, then binding, who uses it and how.
     if let Some(d) = xml.lines_of("Description") {

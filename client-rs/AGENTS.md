@@ -153,7 +153,9 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 - `--enter "Wine Cellar Portal;;Oryx's Sanctuary Portal"`: take the first portal with each id,
   once each (with `/tq` and `/smite` it walks the Oryx chain).
 - `--vault "put <inv> <chest>;take <chest> <inv>;upgrade;buychest [gold];goto x y;wait <s>"`: vault
-  moves in turn.
+  moves in turn. In the vault (`--say "/vault"`, with `MSYS_NO_PATHCONV=1` from Git Bash) its
+  chests are out of sight of the spawn (47, 75): start with `wait 5;goto 47 62;goto 47 50;goto 47 40`
+  or no move ever runs. `--hard` with `--char new` makes the new character Hard Mode.
 - `--arena-vote "5;0"`: vote at each Arena break (1-5 a combine pick, 0 Next) and log `ArenaVotes`.
 - `--visit-answer yes|no|wait`: answer `/visit` requests, logging each.
 - `--ping "1;3"`: ping those kinds (0 look, 1 danger, 2 go, 3 loot, 4 help) and log every

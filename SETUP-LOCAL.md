@@ -743,6 +743,25 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Hard Mode characters** (2026-12-10, 2.7.3; `HARD-MODE-PLAN.md`; `Shared/resources/HardMode.cs`,
+  `WorldServer/core/HardModeRules.cs`, `DbHardModeWeek.cs`, `Command.HardMode.cs`, client-rs
+  `stars.rs` and the class page in `screens.rs`):
+  - `DbChar.HardMode` (`hard`), set at creation by CREATE's optional flags byte (bit 0). Trading,
+    the Marketplace (`Marketplace.Refusal`) and buying items (`BuyMessageHandler`, but vault chests
+    and guild upgrades) are refused; it takes only from bags tied to it (`Container.BagChar`: its
+    loot, Duat bags and what it drops) and nothing out of storage (`CanTakeFrom`, `InvSwapHandler`,
+    `InvDropHandler`, `UseItem`, potion storage).
+  - What it puts in its own vault chests is sealed (`ItemData.Sealed` = its id), 8 at most
+    (`HardMode.VaultSpace`); nobody takes a sealed item out while that id is in `alive.<account>`,
+    and the seal comes off as it leaves storage.
+  - Fame at death x1.5 (`FameStats`' last line), white-bag items' own chance x2 (`Loots`), pets at
+    half (`Pet.RateOf`), no resurrection, the death spin a tier up, a server-wide death notice.
+  - Marks: `DbClassStatsEntry.HardBest` (base fame), counted live; the account's marks and the
+    star's stage go out as stat 234 (`HardMode.StatValue`) and the char list's `<HardBest>`.
+  - The weekly top 10 (`hardmode:week:<week>`, the champions' week and clock), paid once by the
+    account server's `ChampionsService` (`hardmode:paid:<week>`) 100, 75, 75, 50, 50, 40, 30, 20,
+    10, 10 fame; winners kept in `hardmode:winners:<week>` for `/hardmode`.
+
 - **The Duat's keepers and Kheperu retuned; no health potion spent while Sick** (2026-12-10, 2.7.3;
   `tools/build_duat.py`, `DuatKeepers.cs`, `DuatMap.cs` `Motif`, `Duat.cs` `NarrowWay`,
   `DuatForms.cs` `ManyForms`, `DuatRebirth.cs`, `BehaviorDb.Duat.cs`, `Player.UseItem.cs`

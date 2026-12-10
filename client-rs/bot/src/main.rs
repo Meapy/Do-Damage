@@ -83,6 +83,8 @@ struct Args {
     death_fame: bool,
     /// `--linger`: stay at the grave as a ghost when the character dies (Grave 255 in each world).
     linger: bool,
+    /// `--hard`: the new character (no `--char`) is a Hard Mode one.
+    hard: bool,
 }
 
 /// One of `--vault`'s moves.
@@ -116,7 +118,7 @@ fn parse_class(v: &str) -> Result<u16, String> {
 
 fn parse_args() -> Result<Args, String> {
     let mut args =
-        Args { account: String::new(), credentials: String::new(), seconds: 60, char_id: None, gateway: None, say: Vec::new(), wander: 0.0, fight: false, class: 0x030e, view: 15, enter: Vec::new(), arena_vote: Vec::new(), vault: Vec::new(), visit_answer: None, ping: None, shots: false, death_fame: false, linger: false };
+        Args { account: String::new(), credentials: String::new(), seconds: 60, char_id: None, gateway: None, say: Vec::new(), wander: 0.0, fight: false, class: 0x030e, view: 15, enter: Vec::new(), arena_vote: Vec::new(), vault: Vec::new(), visit_answer: None, ping: None, shots: false, death_fame: false, linger: false, hard: false };
     let mut it = std::env::args().skip(1);
     while let Some(a) = it.next() {
         let mut value = || it.next().ok_or(format!("{a} needs a value"));
@@ -133,6 +135,7 @@ fn parse_args() -> Result<Args, String> {
             "--say" => args.say = value()?.split(";;").map(|l| l.trim().to_owned()).filter(|l| !l.is_empty()).collect(),
             "--wander" => args.wander = value()?.parse().map_err(|e| format!("--wander: {e}"))?,
             "--fight" => args.fight = true,
+            "--hard" => args.hard = true,
             "--shots" => args.shots = true,
             "--death-fame" => args.death_fame = true,
             "--linger" => args.linger = true,
@@ -219,7 +222,7 @@ fn run(args: Args) -> Result<(), String> {
     let mut char_id = ch.map(|c| c.id);
     let join = |char_id: Option<i32>| match char_id {
         Some(char_id) => Join::Load { char_id },
-        None => Join::Create { class_type: args.class, skin_type: 0 },
+        None => Join::Create { class_type: args.class, skin_type: 0, hard: args.hard },
     };
 
     // Through the gateway the same way the desktop client goes (wss with BSK_CA, as in its tests).

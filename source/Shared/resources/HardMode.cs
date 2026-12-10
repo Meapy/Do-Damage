@@ -17,6 +17,9 @@ namespace Shared.resources
         // what a Hard Mode character's pet does, of what it would (Pet.Hit, Pet.Rated, Pet.RatedMs)
         public const float PetRate = 0.5f;
 
+        // the items a Hard Mode character may have sealed in the vault at once: one chest's worth
+        public const int VaultSpace = 8;
+
         // the base fame on a Hard Mode character for each of a class's five Hard Mode marks: ten
         // times the class quests' (20, 150, 400, 800, 2000)
         public static readonly int[] Marks = { 200, 1500, 4000, 8000, 20000 };

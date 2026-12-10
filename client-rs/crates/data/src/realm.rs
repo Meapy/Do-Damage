@@ -37,6 +37,12 @@ fn int_of(data: &str, key: &str) -> Option<i32> {
     rest[..end].parse().ok()
 }
 
+/// Sealed in the vault by a Hard Mode character (the server's `ItemData.Sealed`): nobody takes it
+/// out until that character dies.
+pub fn sealed(data: &str) -> bool {
+    int_of(data, "Sealed").is_some()
+}
+
 /// The form chosen at the Realmforge: 0 or 1.
 pub fn form(data: &str) -> usize {
     usize::from(int_of(data, "Form") == Some(1))

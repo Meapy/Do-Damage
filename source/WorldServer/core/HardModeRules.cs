@@ -22,6 +22,21 @@ namespace WorldServer.core
         public const string Sealed = "Sealed by a Hard Mode character: it's freed when that character dies.";
         public const string NotYours = "That bag belongs to a Hard Mode character.";
         public const string NoRevive = "Hard Mode: nothing saves this character from death.";
+        public static readonly string VaultFull = $"Hard Mode: this character's vault space is full ({Shared.resources.HardMode.VaultSpace} items).";
+
+        // the items sealed to this character in its vault's chests
+        public static int SealedCount(Player player)
+        {
+            if (player.World is not VaultWorld v)
+                return 0;
+            var id = player.Client.Character.CharId;
+            var n = 0;
+            foreach (var chest in v.VaultChests)
+                for (var i = 0; i < chest.Inventory.Length; i++)
+                    if (chest.Inventory[i] != null && chest.Inventory.Data[i]?.Sealed == id)
+                        n++;
+            return n;
+        }
 
         // a bag only this character may touch, or no such tie (0)
         public static int BagCharFor(Player player) => player.IsHardMode ? player.Client.Character.CharId : 0;
@@ -130,6 +145,9 @@ namespace WorldServer.core
                 sealInto = true;
             else if (ownFrom && itemTo != null)
                 sealInto = true;
+            // one chest's worth of the vault: HardMode.VaultSpace items sealed at once
+            if (sealInto && SealedCount(player) >= Shared.resources.HardMode.VaultSpace)
+                return VaultFull;
             return null;
         }
 
