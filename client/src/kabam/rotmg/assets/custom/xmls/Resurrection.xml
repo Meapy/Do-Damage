@@ -643,8 +643,8 @@
 		<Sound>spell/major_heal</Sound>
 		<Usable />
 		<MpCost>95</MpCost>
-		<Activate effect="Healing" duration="9" range="7" useWisMod="true">ConditionEffectAura</Activate>
-		<Activate range="7" amount="312" useWisMod="true">HealNova</Activate>
+		<Activate effect="Healing" duration="6.75" range="7" useWisMod="true">ConditionEffectAura</Activate>
+		<Activate range="7" amount="234" useWisMod="true">HealNova</Activate>
 		<Activate effect="Speedy" duration="2.53" useWisMod="true">ConditionEffectSelf</Activate>
 		<Activate stat="20" amount="3" duration="5" noStack="true">StatBoostSelf</Activate>
 		<Activate stat="28" amount="3" duration="5" noStack="true">StatBoostSelf</Activate>

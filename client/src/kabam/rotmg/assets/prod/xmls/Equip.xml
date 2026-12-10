@@ -5070,7 +5070,7 @@
 		<Usable/>
 		<BagType>1</BagType>
 		<MpCost>50</MpCost>
-		<Activate range="5" amount="70" useWisMod="true">HealNova</Activate>
+		<Activate range="5" amount="52" useWisMod="true">HealNova</Activate>
 		<feedPower>5</feedPower>
 		<DropTradable/>
 	</Object>
@@ -5088,7 +5088,7 @@
 		<Usable/>
 		<BagType>1</BagType>
 		<MpCost>55</MpCost>
-		<Activate range="5" amount="90" useWisMod="true">HealNova</Activate>
+		<Activate range="5" amount="68" useWisMod="true">HealNova</Activate>
 		<ActivateOnEquip stat="26" amount="1">IncrementStat</ActivateOnEquip>
 		<feedPower>10</feedPower>
 		<DropTradable/>
@@ -5107,8 +5107,8 @@
 		<Usable/>
 		<BagType>1</BagType>
 		<MpCost>65</MpCost>
-		<Activate effect="Healing" duration="3" range="5.5" useWisMod="true">ConditionEffectAura</Activate>
-		<Activate range="5.5" amount="140" useWisMod="true">HealNova</Activate>
+		<Activate effect="Healing" duration="2.25" range="5.5" useWisMod="true">ConditionEffectAura</Activate>
+		<Activate range="5.5" amount="105" useWisMod="true">HealNova</Activate>
 		<ActivateOnEquip stat="26" amount="2">IncrementStat</ActivateOnEquip>
 		<feedPower>20</feedPower>
 		<DropTradable/>
@@ -5128,8 +5128,8 @@
 		<BagType>2</BagType>
 		<FameBonus>1</FameBonus>
 		<MpCost>70</MpCost>
-		<Activate effect="Healing" duration="4" range="5.5" useWisMod="true">ConditionEffectAura</Activate>
-		<Activate range="5.5" amount="160" useWisMod="true">HealNova</Activate>
+		<Activate effect="Healing" duration="3" range="5.5" useWisMod="true">ConditionEffectAura</Activate>
+		<Activate range="5.5" amount="120" useWisMod="true">HealNova</Activate>
 		<ActivateOnEquip stat="26" amount="3">IncrementStat</ActivateOnEquip>
 		<feedPower>45</feedPower>
 		<DropTradable/>
@@ -5149,8 +5149,8 @@
 		<BagType>2</BagType>
 		<FameBonus>2</FameBonus>
 		<MpCost>75</MpCost>
-		<Activate effect="Healing" duration="4.5" range="6" useWisMod="true">ConditionEffectAura</Activate>
-		<Activate range="6" amount="180" useWisMod="true">HealNova</Activate>
+		<Activate effect="Healing" duration="3.375" range="6" useWisMod="true">ConditionEffectAura</Activate>
+		<Activate range="6" amount="135" useWisMod="true">HealNova</Activate>
 		<ActivateOnEquip stat="26" amount="4">IncrementStat</ActivateOnEquip>
 		<feedPower>90</feedPower>
 		<DropTradable/>
@@ -5170,8 +5170,8 @@
 		<BagType>4</BagType>
 		<FameBonus>3</FameBonus>
 		<MpCost>80</MpCost>
-		<Activate effect="Healing" duration="5" range="6" useWisMod="true">ConditionEffectAura</Activate>
-		<Activate range="6" amount="200" useWisMod="true">HealNova</Activate>
+		<Activate effect="Healing" duration="3.75" range="6" useWisMod="true">ConditionEffectAura</Activate>
+		<Activate range="6" amount="150" useWisMod="true">HealNova</Activate>
 		<Activate stat="20" amount="2" duration="4" noStack="true">StatBoostSelf</Activate>
 		<Activate stat="28" amount="2" duration="4" noStack="true">StatBoostSelf</Activate>
 		<ActivateOnEquip stat="26" amount="5">IncrementStat</ActivateOnEquip>
@@ -5192,8 +5192,8 @@
 		<BagType>4</BagType>
 		<FameBonus>4</FameBonus>
 		<MpCost>85</MpCost>
-		<Activate effect="Healing" duration="6" range="6.5" useWisMod="true">ConditionEffectAura</Activate>
-		<Activate range="6.5" amount="200" useWisMod="true">HealNova</Activate>
+		<Activate effect="Healing" duration="4.5" range="6.5" useWisMod="true">ConditionEffectAura</Activate>
+		<Activate range="6.5" amount="150" useWisMod="true">HealNova</Activate>
 		<Activate effect="Speedy" duration="1.5" useWisMod="true">ConditionEffectSelf</Activate>
 		<Activate stat="20" amount="2" duration="4" noStack="true">StatBoostSelf</Activate>
 		<Activate stat="28" amount="2" duration="4" noStack="true">StatBoostSelf</Activate>
@@ -8034,9 +8034,9 @@
 		<BagType>6</BagType>
 		<FameBonus>6</FameBonus>
 		<MpCost>120</MpCost>
-		<Activate amount="200" range="6.5" useWisMod="true">HealNova</Activate>
+		<Activate amount="150" range="6.5" useWisMod="true">HealNova</Activate>
 		<Activate effect="Armored" duration="4" useWisMod="true">ConditionEffectSelf</Activate>
-		<Activate effect="Healing" duration="6" range="6.5" useWisMod="true">ConditionEffectAura</Activate>
+		<Activate effect="Healing" duration="4.5" range="6.5" useWisMod="true">ConditionEffectAura</Activate>
 		<feedPower>1250</feedPower>
 		<Soulbound/>
 	</Object>
@@ -8056,7 +8056,7 @@
 		<BagType>6</BagType>
 		<FameBonus>6</FameBonus>
 		<MpCost>120</MpCost>
-		<Activate amount="200" range="6.5" useWisMod="true">HealNova</Activate>
+		<Activate amount="150" range="6.5" useWisMod="true">HealNova</Activate>
 		<Activate range="7">RemoveNegativeConditions</Activate>
 		<feedPower>950</feedPower>
 		<Soulbound/>
@@ -12270,9 +12270,9 @@
 		<BagType>8</BagType>
 		<FameBonus>4</FameBonus>
 		<MpCost>120</MpCost>
-		<Activate effect="Healing" duration="3" range="6.5" useWisMod="true">ConditionEffectAura</Activate>
+		<Activate effect="Healing" duration="2.25" range="6.5" useWisMod="true">ConditionEffectAura</Activate>
 		<Activate effect="Speedy" duration="1.5" useWisMod="true">ConditionEffectSelf</Activate>
-		<Activate amount="90" range="6.5" useWisMod="true">HealNova</Activate>
+		<Activate amount="68" range="6.5" useWisMod="true">HealNova</Activate>
 		<Activate range="7">RemoveNegativeConditions</Activate>
 		<feedPower>800</feedPower>
 	</Object>
@@ -13882,7 +13882,7 @@
 		<BagType>6</BagType>
 		<FameBonus>6</FameBonus>
 		<MpCost>120</MpCost>
-		<Activate amount="200" range="6.5" useWisMod="true">HealNova</Activate>
+		<Activate amount="150" range="6.5" useWisMod="true">HealNova</Activate>
 		<Activate effect="Armored" duration="4" useWisMod="true">ConditionEffectSelf</Activate>
 		<feedPower>1250</feedPower>
 		<Soulbound/>
@@ -16587,7 +16587,7 @@
 		<BagType>6</BagType>
 		<FameBonus>6</FameBonus>
 		<MpCost>95</MpCost>
-		<Activate amount="120" damage="400" range="6.5" useWisMod="true" color="0xE28A8A">HealNova</Activate>
+		<Activate amount="90" damage="400" range="6.5" useWisMod="true" color="0xE28A8A">HealNova</Activate>
 		<feedPower>750</feedPower>
 		<Soulbound/>
 	</Object>
@@ -16873,8 +16873,8 @@
 		<BagType>4</BagType>
 		<FameBonus>4</FameBonus>
 		<MpCost>85</MpCost>
-		<Activate effect="Healing" duration="6" range="6.5" useWisMod="true">ConditionEffectAura</Activate>
-		<Activate range="6.5" amount="200" useWisMod="true">HealNova</Activate>
+		<Activate effect="Healing" duration="4.5" range="6.5" useWisMod="true">ConditionEffectAura</Activate>
+		<Activate range="6.5" amount="150" useWisMod="true">HealNova</Activate>
 		<Activate effect="Speedy" duration="1.5" useWisMod="true">ConditionEffectSelf</Activate>
 		<ActivateOnEquip stat="26" amount="6">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="20">IncrementStat</ActivateOnEquip>
@@ -20114,7 +20114,7 @@
 		<BagType>6</BagType>
 		<FameBonus>6</FameBonus>
 		<MpCost>120</MpCost>
-		<Activate amount="135" range="6.5" useWisMod="true">HealNova</Activate>
+		<Activate amount="101" range="6.5" useWisMod="true">HealNova</Activate>
 		<Activate stat="28" amount="15" duration="3.5">StatBoostSelf</Activate>
 		<feedPower>950</feedPower>
 		<Soulbound/>
@@ -21339,7 +21339,7 @@
 		<BagType>6</BagType>
 		<FameBonus>5</FameBonus>
 		<MpCost>100</MpCost>
-		<Activate amount="160" range="6.5" useWisMod="true">HealNova</Activate>
+		<Activate amount="120" range="6.5" useWisMod="true">HealNova</Activate>
 		<Activate duration="4" effect="Curse" useWisMod="false">ConditionEffectSelf</Activate>
 		<Activate center="player" color="0x8B0000" duration="4" effect="Curse" range="5" target="enemy">GenericActivate</Activate>
 		<feedPower>700</feedPower>
@@ -24120,7 +24120,7 @@
 		<Activate amount="20" duration="3" stat="20">StatBoostSelf</Activate>
 		<Activate amount="-5" duration="3" stat="21">StatBoostSelf</Activate>
 		<OnPlayerHitActivate cooldown="0" duration="2" effect="Drunk" damageThreshold="50" proc="0.01">ConditionEffectSelf</OnPlayerHitActivate>
-		<Activate amount="100" range="6.5" useWisMod="true">HealNova</Activate>
+		<Activate amount="75" range="6.5" useWisMod="true">HealNova</Activate>
 		<feedPower>1200</feedPower>
 		<Soulbound/>
 	</Object>
@@ -25729,7 +25729,7 @@
 		<BagType>6</BagType>
 		<FameBonus>7</FameBonus>
 		<MpCost>120</MpCost>
-		<Activate amount="200" range="6.5" useWisMod="true" color="0xf8a4d8">HealNova</Activate>
+		<Activate amount="150" range="6.5" useWisMod="true" color="0xf8a4d8">HealNova</Activate>
 		<Activate range="7">RemoveNegativeConditions</Activate>
 		<feedPower>900</feedPower>
 		<Soulbound/>
@@ -26437,8 +26437,8 @@
 		<ActivateOnEquip stat="26" amount="7">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="40">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="40">IncrementStat</ActivateOnEquip>
-		<Activate effect="Healing" duration="7" range="6.5" useWisMod="true">ConditionEffectAura</Activate>
-		<Activate range="6.5" amount="220" useWisMod="true">HealNova</Activate>
+		<Activate effect="Healing" duration="5.25" range="6.5" useWisMod="true">ConditionEffectAura</Activate>
+		<Activate range="6.5" amount="165" useWisMod="true">HealNova</Activate>
 		<Activate effect="Speedy" duration="2.2" useWisMod="true">ConditionEffectSelf</Activate>
 		<Activate stat="20" amount="2" duration="4" noStack="true">StatBoostSelf</Activate>
 		<Activate stat="28" amount="2" duration="4" noStack="true">StatBoostSelf</Activate>
@@ -26836,8 +26836,8 @@
 		<ActivateOnEquip stat="26" amount="8">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
-		<Activate effect="Healing" duration="8" range="7" useWisMod="true">ConditionEffectAura</Activate>
-		<Activate range="7" amount="240" useWisMod="true">HealNova</Activate>
+		<Activate effect="Healing" duration="6" range="7" useWisMod="true">ConditionEffectAura</Activate>
+		<Activate range="7" amount="180" useWisMod="true">HealNova</Activate>
 		<Activate effect="Speedy" duration="2.2" useWisMod="true">ConditionEffectSelf</Activate>
 		<Activate stat="20" amount="2" duration="4" noStack="true">StatBoostSelf</Activate>
 		<Activate stat="28" amount="2" duration="4" noStack="true">StatBoostSelf</Activate>
@@ -27830,7 +27830,7 @@
 		</Texture>
 		<Item/>
 		<Usable/>
-		<Activate duration="4" effect="Healing" range="6.5" useWisMod="true">ConditionEffectAura</Activate>
+		<Activate duration="3" effect="Healing" range="6.5" useWisMod="true">ConditionEffectAura</Activate>
 		<OnPlayerAbilityActivate proc="1" hpRequired="400" objectId="AoOTomeHelperTwo" cooldown="4">Pet</OnPlayerAbilityActivate>
 		<OnPlayerAbilityActivate proc="1" hpMinThreshold="400" objectId="AoOTomeHelper" cooldown="4">Pet</OnPlayerAbilityActivate>
 		<ExtraTooltipData>
@@ -28291,7 +28291,7 @@
 		<ActivateOnEquip stat="26" amount="6">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
 		<Activate objectId="Chaotic Scripture Effect" throwTime="0">ObjectToss</Activate>
-		<Activate range="7" amount="150">HealNova</Activate>
+		<Activate range="7" amount="112">HealNova</Activate>
 		<Usable/>
 		<BagType>6</BagType>
 		<FameBonus>7</FameBonus>

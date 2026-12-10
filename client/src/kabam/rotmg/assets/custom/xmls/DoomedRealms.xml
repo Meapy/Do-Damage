@@ -563,7 +563,7 @@
 		<BagType>4</BagType>
 		<FameBonus>5</FameBonus>
 		<MpCost>90</MpCost>
-		<Activate range="9" amount="350">HealNova</Activate>
+		<Activate range="9" amount="262">HealNova</Activate>
 	</Object>
 	<Object type="0xD026" id="Helm of the Holy Warrior">
 		<Class>Equipment</Class>
@@ -824,7 +824,7 @@
 		<BagType>4</BagType>
 		<FameBonus>6</FameBonus>
 		<MpCost>95</MpCost>
-		<Activate range="10" amount="400">HealNova</Activate>
+		<Activate range="10" amount="300">HealNova</Activate>
 	</Object>
 	<Object type="0xD032" id="Helm of the Leviathan General">
 		<Class>Equipment</Class>
@@ -7340,7 +7340,7 @@
 			<Price>20</Price>
 		</Shop>
 		<MpCost>150</MpCost>
-		<Activate amount="300" range="8">HealNova</Activate>
+		<Activate amount="225" range="8">HealNova</Activate>
 		<Activate effect="Invisible" duration="3">ConditionEffectSelf</Activate>
 	</Object>
 	<Object type="0xD183" id="Tome of Speed">
@@ -7363,7 +7363,7 @@
 			<Price>20</Price>
 		</Shop>
 		<MpCost>110</MpCost>
-		<Activate amount="250" range="7">HealNova</Activate>
+		<Activate amount="188" range="7">HealNova</Activate>
 		<Activate effect="Speedy" duration="4.5">ConditionEffectSelf</Activate>
 	</Object>
 	<Object type="0xD184" id="Tome of Poison">

@@ -813,6 +813,13 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   the script before rerunning it). Not changed: the Blight Mother's spores, bleeds, a plague's
   contagion (half its poison), and the Tyrant's Toxin's cluster bombs, which do no damage. The
   wiki's gear pages show a poison's splash and condition.
+- **The Priest heals a quarter less** (2026-12-10, 2.7.3; both copies of the prod equipment XML,
+  `DoomedRealms.xml` and `Resurrection.xml`): every tome's (slot type 4) `HealNova` `amount` and
+  `ConditionEffectAura` Healing `duration` × 0.75, the amounts rounded half to even. The Healing
+  condition's rate is shared with seals, pets and the Nexus, so the tomes give it for less time
+  rather than it mending slower. The Tome of the Night Sky was changed by hand in
+  `Resurrection.xml`; `build_resurrection.py` derives it from the Tome of Sacred Thought, so a
+  rerun keeps its heal (234) and gives its Healing 6.9 s rather than 6.75.
 - **The Duat's whites retuned, the Vial's poison stacking, the Sharklord walking** (2026-12-09,
   2.7.3; `tools/build_duat.py` `ABILITIES`, `Player.DuatPowers.cs`, `Player.cs` `Mana`,
   `Player.UseItem.cs` `ActivateHealMp` and `HealDiscrete`, `HealPlayerMP.cs`, `PetHeal.cs`,
