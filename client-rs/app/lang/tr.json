@@ -1559,7 +1559,6 @@
 "Level {max}: {value}": "Seviye {max}: {value}",
 "Nothing in your inventory for him: pets eat gear, potions, treats and other pets' stones.": "Envanterinde ona göre bir şey yok: evciller ekipman, iksir, ikram ve başka evcillerin taşlarını yer.",
 "Pets won't eat this.": "Evciller bunu yemez.",
-"Pick something to feed your pet, or a pet stone to put that pet in.": "Evcilini beslemek için bir şey ya da o evcili çıkarmak için bir evcil taşı seç.",
 "Put a pet in to feed it.": "Beslemek için bir evcil çıkar.",
 "Put this pet in": "Bu evcili çıkar",
 "Restores MP": "MP yeniler",
@@ -1935,5 +1934,10 @@
 "{v}s": "{v} sn",
 "{v} min": "{v} dk",
 "×{m} damage": "×{m} hasar",
-"Bleed": "Kanama"
+"Bleed": "Kanama",
+"Pick things to feed your pet, as many as you like, or a pet stone to put that pet in.": "Evcil hayvanını beslemek için istediğin kadar şey seç ya da o hayvanı çıkarmak için bir evcil hayvan taşı seç.",
+"Feed your pet? Click Confirm.": "Evcil hayvanın beslensin mi? Onayla'ya tıkla.",
+"Feed your pet for {fame} fame? Click Confirm.": "Evcil hayvanın {fame} şöhrete beslensin mi? Onayla'ya tıkla.",
+"{n} thing picked|{n} things picked": "{n} şey seçildi",
+"Pets won't eat {name}: pick it again to leave it out.": "Evciller {name} yemez: çıkarmak için tekrar seç."
 }

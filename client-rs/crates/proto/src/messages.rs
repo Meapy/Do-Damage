@@ -530,8 +530,10 @@ messages! {
         // The Pen Keeper: 0 asks, 1 takes the pet back, 2 puts in the pet of the generator in
         // inventory slot `slot`, 3 raises it Small to Medium (a Superburger), 4 gives him the
         // inventory's Shards of the Mad God (he keeps them for the account), 5 raises it Medium to
-        // Large with 25 of them. Answered by PetPen.
-        138 => PetPenAct { action: u8, slot: u8 },
+        // Large with 25 of them; `petpen.rs` lists the rest. 15 (from 2.7.3) feeds several slots
+        // at once: `slot` is how many, and `slots` them, a byte each (empty for every other act).
+        // Answered by PetPen.
+        138 => PetPenAct { action: u8, slot: u8, slots: Rest },
         // Ask for NexusPlaces, in the Nexus (an older server doesn't know it).
         140 => NexusPlacesRequest {},
         // Corrupt the Enthroned item in this inventory slot with an Unstable Essence, by the Cosmic

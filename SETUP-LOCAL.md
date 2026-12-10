@@ -1803,7 +1803,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (`ItemData.PetXp`); pets raised before levels were turned into food once
   (`PetLevels.MigratedXp`). Every stone's healing is its own, written by `tools/pet_healing.py`
   (rerun it after adding a pet stone; the boss pets get theirs from `boss_pets.py`), with MP about
-  half of HP. The client works out the same numbers for its window and tooltips: change
+  half of HP. His window feeds several things picked together (act 15, `Player.FeedMany`, from
+  2.7.3), only after a second click on Confirm; treats in the mix cost no fame. The client works out the same numbers for its window and tooltips: change
   `PetLevels.cs`, `PetFood.cs` and `petlevels.rs` together (`PetLevelsTests` and the client's tests
   check both). On top of the level, every pet (sized or not) does `PetLevels.EffectivePercent`,
   90%, of its damage (`Pet.Hit`), its heals and its bleeds (`PetLevels.Effective`); the Pen

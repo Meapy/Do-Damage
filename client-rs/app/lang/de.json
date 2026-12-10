@@ -1559,7 +1559,6 @@
 "Level {max}: {value}": "Stufe {max}: {value}",
 "Nothing in your inventory for him: pets eat gear, potions, treats and other pets' stones.": "Nichts im Inventar für ihn: Haustiere fressen Ausrüstung, Tränke, Leckereien und Steine anderer Haustiere.",
 "Pets won't eat this.": "Das frisst kein Haustier.",
-"Pick something to feed your pet, or a pet stone to put that pet in.": "Wähle etwas zum Füttern oder einen Haustierstein, um dieses Haustier einzusetzen.",
 "Put a pet in to feed it.": "Setze ein Haustier ein, um es zu füttern.",
 "Put this pet in": "Dieses Haustier einsetzen",
 "Restores MP": "Stellt MP her",
@@ -1935,5 +1934,10 @@
 "{v}s": "{v} Sek.",
 "{v} min": "{v} Min.",
 "×{m} damage": "×{m} Schaden",
-"Bleed": "Blutung"
+"Bleed": "Blutung",
+"Pick things to feed your pet, as many as you like, or a pet stone to put that pet in.": "Wähle beliebig viel zum Füttern oder einen Haustierstein, um dieses Haustier einzusetzen.",
+"Feed your pet? Click Confirm.": "Dein Haustier füttern? Klicke auf „Bestätigen“.",
+"Feed your pet for {fame} fame? Click Confirm.": "Dein Haustier für {fame} Ruhm füttern? Klicke auf „Bestätigen“.",
+"{n} thing picked|{n} things picked": "{n} Sache gewählt|{n} Sachen gewählt",
+"Pets won't eat {name}: pick it again to leave it out.": "{name} frisst kein Haustier: Wähle es erneut, um es wegzulassen."
 }

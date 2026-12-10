@@ -325,7 +325,9 @@ fn collection_and_pet_pen_match_their_handlers() {
     let ServerMessage::PetPen(p) = ServerMessage::decode(139, &body).unwrap() else { panic!() };
     let g = p.grow.unwrap();
     assert_eq!((g.pet_size, g.fame, g.gold), (1, 3000, 200));
-    assert_eq!(ClientMessage::from(PetPenAct { action: 2, slot: 5 }).to_frame(), B::default().u8(2).u8(5).frame(138));
+    assert_eq!(ClientMessage::from(PetPenAct { action: 2, slot: 5, slots: Rest::default() }).to_frame(), B::default().u8(2).u8(5).frame(138));
+    // 15 feeds several slots: their count, then each slot
+    assert_eq!(ClientMessage::from(PetPenAct { action: 15, slot: 3, slots: Rest(vec![4, 9, 12]) }).to_frame(), B::default().u8(15).u8(3).u8(4).u8(9).u8(12).frame(138));
     // NexusPlacesMessage.Write: a short count of places (name, kind, x, y, icon).
     let body = B::default().i16(1).utf("Divine Forge").u8(0).f32(164.5).f32(94.5).i16(0x497a).0;
     let ServerMessage::NexusPlaces(n) = ServerMessage::decode(141, &body).unwrap() else { panic!() };

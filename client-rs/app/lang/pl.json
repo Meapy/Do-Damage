@@ -1559,7 +1559,6 @@
 "Level {max}: {value}": "Poziom {max}: {value}",
 "Nothing in your inventory for him: pets eat gear, potions, treats and other pets' stones.": "Nic dla niego w ekwipunku: zwierzaki jedzą wyposażenie, mikstury, przysmaki i kamienie innych zwierzaków.",
 "Pets won't eat this.": "Zwierzaki tego nie jedzą.",
-"Pick something to feed your pet, or a pet stone to put that pet in.": "Wybierz coś, by nakarmić zwierzaka, albo kamień zwierzaka, by go wypuścić.",
 "Put a pet in to feed it.": "Wypuść zwierzaka, by go nakarmić.",
 "Put this pet in": "Wypuść tego zwierzaka",
 "Restores MP": "Przywraca PM",
@@ -1935,5 +1934,10 @@
 "{v}s": "{v} s",
 "{v} min": "{v} min",
 "×{m} damage": "×{m} obrażeń",
-"Bleed": "Krwawienie"
+"Bleed": "Krwawienie",
+"Pick things to feed your pet, as many as you like, or a pet stone to put that pet in.": "Wybierz dowolnie wiele rzeczy do nakarmienia zwierzaka albo kamień zwierzaka, by go wypuścić.",
+"Feed your pet? Click Confirm.": "Nakarmić zwierzaka? Kliknij Potwierdź.",
+"Feed your pet for {fame} fame? Click Confirm.": "Nakarmić zwierzaka za {fame} sławy? Kliknij Potwierdź.",
+"{n} thing picked|{n} things picked": "Wybrano {n} rzecz|Wybrano {n} rzeczy|Wybrano {n} rzeczy",
+"Pets won't eat {name}: pick it again to leave it out.": "Zwierzaki nie jedzą: {name}. Wybierz to ponownie, by pominąć."
 }

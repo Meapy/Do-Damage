@@ -1559,7 +1559,6 @@
 "Level {max}: {value}": "Уровень {max}: {value}",
 "Nothing in your inventory for him: pets eat gear, potions, treats and other pets' stones.": "В инвентаре нет ничего для него: питомцы едят снаряжение, зелья, лакомства и камни других питомцев.",
 "Pets won't eat this.": "Питомцы такое не едят.",
-"Pick something to feed your pet, or a pet stone to put that pet in.": "Выберите, чем покормить питомца, или камень питомца, чтобы выпустить его.",
 "Put a pet in to feed it.": "Выпустите питомца, чтобы покормить его.",
 "Put this pet in": "Выпустить этого питомца",
 "Restores MP": "Восстанавливает ОМ",
@@ -1935,5 +1934,10 @@
 "{v}s": "{v} с",
 "{v} min": "{v} мин",
 "×{m} damage": "×{m} урона",
-"Bleed": "Кровотечение"
+"Bleed": "Кровотечение",
+"Pick things to feed your pet, as many as you like, or a pet stone to put that pet in.": "Выберите сколько угодно еды для питомца или камень питомца, чтобы выпустить его.",
+"Feed your pet? Click Confirm.": "Покормить питомца? Нажмите «Подтвердить».",
+"Feed your pet for {fame} fame? Click Confirm.": "Покормить питомца за {fame} славы? Нажмите «Подтвердить».",
+"{n} thing picked|{n} things picked": "Выбран {n} предмет|Выбрано {n} предмета|Выбрано {n} предметов",
+"Pets won't eat {name}: pick it again to leave it out.": "Питомцы не едят «{name}»: выберите снова, чтобы убрать."
 }

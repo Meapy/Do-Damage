@@ -1559,7 +1559,6 @@
 "Level {max}: {value}": "Nível {max}: {value}",
 "Nothing in your inventory for him: pets eat gear, potions, treats and other pets' stones.": "Nada no inventário para ele: mascotes comem equipamento, poções, petiscos e pedras de outros mascotes.",
 "Pets won't eat this.": "Mascotes não comem isso.",
-"Pick something to feed your pet, or a pet stone to put that pet in.": "Escolha algo para alimentar seu mascote, ou uma pedra de mascote para colocar esse mascote.",
 "Put a pet in to feed it.": "Coloque um mascote para alimentá-lo.",
 "Put this pet in": "Colocar este mascote",
 "Restores MP": "Restaura PM",
@@ -1935,5 +1934,10 @@
 "{v}s": "{v} s",
 "{v} min": "{v} min",
 "×{m} damage": "×{m} de dano",
-"Bleed": "Sangramento"
+"Bleed": "Sangramento",
+"Pick things to feed your pet, as many as you like, or a pet stone to put that pet in.": "Escolha quantas coisas quiser para alimentar seu mascote, ou uma pedra de mascote para colocar esse mascote.",
+"Feed your pet? Click Confirm.": "Alimentar seu mascote? Clique em Confirmar.",
+"Feed your pet for {fame} fame? Click Confirm.": "Alimentar seu mascote por {fame} de fama? Clique em Confirmar.",
+"{n} thing picked|{n} things picked": "{n} coisa escolhida|{n} coisas escolhidas",
+"Pets won't eat {name}: pick it again to leave it out.": "Mascotes não comem {name}: escolha de novo para deixar de fora."
 }

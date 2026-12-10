@@ -1559,7 +1559,6 @@
 "Level {max}: {value}": "Niveau {max} : {value}",
 "Nothing in your inventory for him: pets eat gear, potions, treats and other pets' stones.": "Rien pour lui dans ton inventaire : les familiers mangent l’équipement, les potions, les friandises et les pierres d’autres familiers.",
 "Pets won't eat this.": "Les familiers ne mangent pas ça.",
-"Pick something to feed your pet, or a pet stone to put that pet in.": "Choisis de quoi nourrir ton familier, ou une pierre de familier pour placer ce familier.",
 "Put a pet in to feed it.": "Place un familier pour le nourrir.",
 "Put this pet in": "Placer ce familier",
 "Restores MP": "Rend PM",
@@ -1935,5 +1934,10 @@
 "{v}s": "{v} s",
 "{v} min": "{v} min",
 "×{m} damage": "×{m} dégâts",
-"Bleed": "Saignement"
+"Bleed": "Saignement",
+"Pick things to feed your pet, as many as you like, or a pet stone to put that pet in.": "Choisis autant de choses que tu veux pour nourrir ton familier, ou une pierre de familier pour le faire sortir.",
+"Feed your pet? Click Confirm.": "Nourrir ton familier ? Clique sur Confirmer.",
+"Feed your pet for {fame} fame? Click Confirm.": "Nourrir ton familier pour {fame} de gloire ? Clique sur Confirmer.",
+"{n} thing picked|{n} things picked": "{n} objet choisi|{n} objets choisis",
+"Pets won't eat {name}: pick it again to leave it out.": "Les familiers ne mangent pas {name} : choisis-le à nouveau pour le retirer."
 }

@@ -1559,7 +1559,6 @@
 "Level {max}: {value}": "Рівень {max}: {value}",
 "Nothing in your inventory for him: pets eat gear, potions, treats and other pets' stones.": "В інвентарі нічого для нього: улюбленці їдять спорядження, зілля, ласощі та камені інших улюбленців.",
 "Pets won't eat this.": "Улюбленці таке не їдять.",
-"Pick something to feed your pet, or a pet stone to put that pet in.": "Виберіть, чим нагодувати улюбленця, або камінь улюбленця, щоб випустити його.",
 "Put a pet in to feed it.": "Випустіть улюбленця, щоб нагодувати його.",
 "Put this pet in": "Випустити цього улюбленця",
 "Restores MP": "Відновлює ОМ",
@@ -1935,5 +1934,10 @@
 "{v}s": "{v} с",
 "{v} min": "{v} хв",
 "×{m} damage": "×{m} шкоди",
-"Bleed": "Кровотеча"
+"Bleed": "Кровотеча",
+"Pick things to feed your pet, as many as you like, or a pet stone to put that pet in.": "Виберіть скільки завгодно їжі для улюбленця або камінь улюбленця, щоб випустити його.",
+"Feed your pet? Click Confirm.": "Нагодувати улюбленця? Натисніть «Підтвердити».",
+"Feed your pet for {fame} fame? Click Confirm.": "Нагодувати улюбленця за {fame} слави? Натисніть «Підтвердити».",
+"{n} thing picked|{n} things picked": "Вибрано {n} предмет|Вибрано {n} предмети|Вибрано {n} предметів",
+"Pets won't eat {name}: pick it again to leave it out.": "Улюбленці не їдять «{name}»: виберіть знову, щоб прибрати."
 }
