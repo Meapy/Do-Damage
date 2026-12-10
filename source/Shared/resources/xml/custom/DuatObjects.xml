@@ -141,7 +141,7 @@
 		<HitSound>monster/mysterious_hit</HitSound>
 		<DeathSound>monster/mysterious_death</DeathSound>
 		<Size>110</Size>
-		<MaxHitPoints>720000</MaxHitPoints>
+		<MaxHitPoints>792000</MaxHitPoints>
 		<Defense>120</Defense>
 		<Quest />
 		<ShowName />
@@ -367,6 +367,14 @@
 			<ArmorPiercing />
 			<ParticleTrail intensity="0.8" lifetimeMS="400">0xD8FFF4</ParticleTrail>
 		</Projectile>
+		<Projectile id="22">
+			<ObjectId>Neheh Flame</ObjectId>
+			<Damage>180</Damage>
+			<Speed>95</Speed>
+			<LifetimeMS>2400</LifetimeMS>
+			<Size>110</Size>
+			<MultiHit />
+		</Projectile>
 		<Level>20</Level>
 		<AltTexture id="3">
 			<AnimatedTexture>
@@ -392,7 +400,7 @@
 		<HitSound>monster/mysterious_hit</HitSound>
 		<DeathSound>monster/mysterious_death</DeathSound>
 		<Size>105</Size>
-		<MaxHitPoints>720000</MaxHitPoints>
+		<MaxHitPoints>792000</MaxHitPoints>
 		<Defense>120</Defense>
 		<StasisImmune />
 		<NoMiniMap />
@@ -559,7 +567,7 @@
 			<ObjectId>Gold Ray</ObjectId>
 			<Damage>150</Damage>
 			<Speed>100</Speed>
-			<LifetimeMS>1100</LifetimeMS>
+			<LifetimeMS>1550</LifetimeMS>
 			<Size>120</Size>
 			<MultiHit />
 		</Projectile>
@@ -567,7 +575,7 @@
 			<ObjectId>Turquoise Ray</ObjectId>
 			<Damage>150</Damage>
 			<Speed>100</Speed>
-			<LifetimeMS>1100</LifetimeMS>
+			<LifetimeMS>1550</LifetimeMS>
 			<Size>120</Size>
 			<MultiHit />
 		</Projectile>
@@ -700,7 +708,7 @@
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
 		<Size>130</Size>
-		<MaxHitPoints>150000</MaxHitPoints>
+		<MaxHitPoints>262500</MaxHitPoints>
 		<Defense>70</Defense>
 		<Quest />
 		<ShowName />
@@ -712,7 +720,7 @@
 		<DazedImmune />
 		<Projectile id="0">
 			<ObjectId>Mirror Shard</ObjectId>
-			<Damage>170</Damage>
+			<Damage>128</Damage>
 			<Speed>50</Speed>
 			<LifetimeMS>2800</LifetimeMS>
 			<Size>100</Size>
@@ -720,7 +728,7 @@
 		</Projectile>
 		<Projectile id="1">
 			<ObjectId>Mirror Shard</ObjectId>
-			<Damage>190</Damage>
+			<Damage>143</Damage>
 			<Speed>85</Speed>
 			<LifetimeMS>1700</LifetimeMS>
 			<Size>120</Size>
@@ -729,7 +737,7 @@
 		</Projectile>
 		<Projectile id="2">
 			<ObjectId>Mirror Shard</ObjectId>
-			<Damage>115</Damage>
+			<Damage>86</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2600</LifetimeMS>
 			<Size>90</Size>
@@ -737,7 +745,7 @@
 		</Projectile>
 		<Projectile id="3">
 			<ObjectId>Mirror Shard</ObjectId>
-			<Damage>170</Damage>
+			<Damage>128</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>1800</LifetimeMS>
 			<Size>110</Size>
@@ -756,7 +764,7 @@
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
 		<Size>140</Size>
-		<MaxHitPoints>110000</MaxHitPoints>
+		<MaxHitPoints>120000</MaxHitPoints>
 		<Defense>50</Defense>
 		<Quest />
 		<ShowName />
@@ -788,30 +796,12 @@
 		</Projectile>
 		<Projectile id="2">
 			<ObjectId>Hour Orb</ObjectId>
-			<Damage>180</Damage>
+			<Damage>153</Damage>
 			<Speed>100</Speed>
 			<LifetimeMS>1300</LifetimeMS>
 			<Size>100</Size>
 			<MultiHit />
 			<ArmorPiercing />
-		</Projectile>
-		<Projectile id="3">
-			<ObjectId>Hour Spark</ObjectId>
-			<Damage>140</Damage>
-			<Speed>70</Speed>
-			<LifetimeMS>2250</LifetimeMS>
-			<Size>85</Size>
-			<MultiHit />
-			<TurnRate>-160</TurnRate>
-		</Projectile>
-		<Projectile id="4">
-			<ObjectId>Hour Spark</ObjectId>
-			<Damage>140</Damage>
-			<Speed>70</Speed>
-			<LifetimeMS>2250</LifetimeMS>
-			<Size>85</Size>
-			<MultiHit />
-			<TurnRate>160</TurnRate>
 		</Projectile>
 		<Projectile id="5">
 			<ObjectId>Hour Spark</ObjectId>
@@ -848,7 +838,7 @@
 		</Projectile>
 		<Projectile id="9">
 			<ObjectId>Hour Spark</ObjectId>
-			<Damage>160</Damage>
+			<Damage>136</Damage>
 			<Speed>85</Speed>
 			<LifetimeMS>1700</LifetimeMS>
 			<Size>105</Size>
@@ -858,7 +848,7 @@
 			<ObjectId>Hour Orb</ObjectId>
 			<Damage>150</Damage>
 			<Speed>60</Speed>
-			<LifetimeMS>2150</LifetimeMS>
+			<LifetimeMS>1650</LifetimeMS>
 			<Size>110</Size>
 			<MultiHit />
 		</Projectile>
@@ -885,7 +875,7 @@
 		<DazedImmune />
 		<Projectile id="0">
 			<ObjectId>Star Ember</ObjectId>
-			<Damage>160</Damage>
+			<Damage>176</Damage>
 			<Speed>45</Speed>
 			<LifetimeMS>4000</LifetimeMS>
 			<Size>100</Size>
@@ -894,7 +884,7 @@
 		</Projectile>
 		<Projectile id="1">
 			<ObjectId>Star Ember</ObjectId>
-			<Damage>170</Damage>
+			<Damage>187</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>1500</LifetimeMS>
 			<Size>100</Size>
@@ -903,7 +893,7 @@
 		</Projectile>
 		<Projectile id="2">
 			<ObjectId>Star Ember</ObjectId>
-			<Damage>180</Damage>
+			<Damage>198</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>660</LifetimeMS>
 			<Size>100</Size>
@@ -911,7 +901,7 @@
 		</Projectile>
 		<Projectile id="3">
 			<ObjectId>Star Ember</ObjectId>
-			<Damage>150</Damage>
+			<Damage>165</Damage>
 			<Speed>95</Speed>
 			<LifetimeMS>1500</LifetimeMS>
 			<Size>90</Size>
@@ -919,7 +909,7 @@
 		</Projectile>
 		<Projectile id="4">
 			<ObjectId>Star Ember</ObjectId>
-			<Damage>270</Damage>
+			<Damage>297</Damage>
 			<Speed>70</Speed>
 			<LifetimeMS>2100</LifetimeMS>
 			<Size>120</Size>

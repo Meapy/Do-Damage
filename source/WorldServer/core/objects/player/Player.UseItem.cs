@@ -220,6 +220,14 @@ namespace WorldServer.core.objects
                 return;
             }
 
+            // a potion that only heals isn't spent while Sick, when it would heal nothing (AEHeal);
+            // one that does more (Holy Water's cure, a brew's buff) still works for the rest
+            if (HasConditionEffect(ConditionEffectIndex.Sick) && OnlyHeals(item))
+            {
+                Refuse("You can't heal while Sick.");
+                return;
+            }
+
             // the Duat's gear: not while its wall still stands or its ka rest, nor a Stabilizer for an
             // anvil already stable (Player.DuatPowers.cs)
             if (DuatRefusal(item, entity == this ? slot : -1, pos) is string duatWhy)
@@ -464,6 +472,10 @@ namespace WorldServer.core.objects
                 Client.SendPacket(new InvResult() { Result = 1 });
             }
         }
+
+        // a consumable whose every effect heals its user's health: a health potion, an elixir, a cake
+        public static bool OnlyHeals(Item item) =>
+            item.Consumable && item.ActivateEffects.Length > 0 && item.ActivateEffects.All(e => e.Effect == ActivateEffects.Heal);
 
         public static void HealDiscrete(Player player, int amount, bool magic)
         {

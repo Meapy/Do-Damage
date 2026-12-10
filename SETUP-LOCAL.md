@@ -743,6 +743,21 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Duat's keepers and Kheperu retuned; no health potion spent while Sick** (2026-12-10, 2.7.3;
+  `tools/build_duat.py`, `DuatKeepers.cs`, `DuatMap.cs` `Motif`, `Duat.cs` `NarrowWay`,
+  `DuatForms.cs` `ManyForms`, `DuatRebirth.cs`, `BehaviorDb.Duat.cs`, `Player.UseItem.cs`
+  `OnlyHeals`; regenerated: both copies of `DuatObjects.xml`, `The Duat.jm`, `DuatLayout.cs`):
+  - The Hour Keeper: aimed volleys 153 every 2.4 s, the pendulum 136 every 0.3 s, no inner loop
+    (projectiles 3 and 4 gone); the Orrery's radius `ORRERY_R` 12, its clock inlay measured in from
+    the rim; `Swap` reverses every turn (`S.Dir`) 8 to 12 s apart outside its strikes,
+    after a silver flash; 120,000 health.
+  - The Mirror 25% softer (128, 143, 86, 128; the rain 165, the strikes 173) with 262,500 health;
+    the Starwright 10% harder; the Warden's rays live 1550 ms, to its rim.
+  - Kheperu 792,000 (`KHEPERU_HP`, his forms too); Invulnerable in the Narrow Way until `Step.Way`;
+    the Many Forms open with the Crossfire, `Guard` keeping him and his forms Invulnerable until its
+    streams fly or a form falls; Dawn's fans are projectile 22, 5 without Sick.
+  - `Player.UseItem` refuses a consumable whose every effect is `Heal` while Sick ("You can't heal
+    while Sick."), leaving it where it was.
 - **No password kept by "Remember me", and Hello's own key** (2026-12-09, 2.7.3; reported by a
   player: the Hello key's private half was in the repository, and the client kept the password in
   plain text). `Shared/database/LoginTokens.cs`: `/account/token` gives a sign-in token
