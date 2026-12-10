@@ -1259,6 +1259,39 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   marks it `Dead`). No new art: the Coffin, Sunken Treasure, Helmet Head and Ghost Pirate Sr have
   sprites already, and the shelves reuse the Gothic Bookshelf's. World server and client (the
   shelves' XML); nothing for Redis.
+- **The Candyland Hunting Grounds from Exalted Sanctum** (2026-12-10;
+  `core/worlds/impl/CandylandWorld.cs`, `WorldManager.cs`, `logic/behaviors/CandylandFights.cs`,
+  `logic/db/BehaviorDb.Candyland.cs`, `Shared/terrain/CandylandLayout.cs`,
+  `rooms/CandylandRooms.cs`, `RoomLayouts.cs` (`ToTiles(crop: false)`), `Dungeons.xml`,
+  `EmbeddedData_CandyLandCXML.xml` and the client's `CandyLand.xml`; `MarkWorldOnDeath` and
+  `World.Marks` removed): Exalted Sanctum's Candyland (AGPL-3.0), world, layout and monsters. Its
+  world is a class of its own now. *Layout:* nine glades (its `CandylandPrefabs`) joined door to
+  door, each turned and mirrored as it fits: a side glade off the spawn's south door, the Pond,
+  Wafer and Small glades in a chain to the Hub, the Boss glade and a side glade off the Hub, and a
+  third beyond the Boss glade. Round them are a ring of peppermint trees and a forest of big ones
+  (256 by 256; 60 attempts, then every glade where it was drawn). The Portal of Cowardice stands
+  on the spawn, and the .jm map is only for a failure. *World:* each glade but the spawn's and the
+  boss's starts with a group on each of its spots: Unicorns 17, Spilled Icecream 13 (three), Big
+  Creampuff 12, Hard Candy 11 (four), Rototo 10, Beefy Fairy 9, Gumball Machine 6 and Wishing
+  Trolls 3 (two), by weight. 20 s after it last had a player in it, with one within 50 tiles, a
+  glade gets a group on a spot no one can see, swapping out its oldest unseen group (never a
+  Gumball Machine) when it has one more group than spots. A kin's death (`CandylandKill`) brings
+  its boss 11 times in 28, one of each kind waiting at a time. The gnome (`Candyland Boss
+  Spawner`, now only a speaker) says the boss's taunt, and the boss comes to the Boss glade, at
+  once if the last has just died, else after up to 4 s. It is Invulnerable for 6.2 s from the
+  call (`CandyArrival`). With all five kinds killed, the gnome taunts 6.8 s later, and 2.8 s after
+  that the Cupcake replaces the Portal of Cowardice. Its death says "You're no fun!..." and opens
+  a Realm Portal there (`World.BossDied` adds none). The world logs its seed, calls, the Cupcake
+  and its end. *Monsters:* each takes Exalted Sanctum's tree (`CandyWobble`: aimed shots with a
+  normal spread; `CandyArms`: the Cupcake's three arms; `CandyKeepOne`: the Spoiled Creampuff
+  keeps a Big Creampuff; `CandyRun`: random stretches in 200 ms ticks; its blasts as `Grenade`),
+  with its speeds turned into ours. Walking is (5.55 x + 0.74) / 5 and charging and orbiting
+  5.55 x + 0.74, as our `Follow`, `Wander` and `StayBack` move five times their speed a second,
+  and `Charge` and `Orbit` their speed. Our health (a third over theirs for the bosses) and loot
+  stay. The Big Creampuff's Small Creampuffs come by `Spawn`, as our `Reproduce` waits for
+  players to leave. *XML:* the Swoll Fairy's sparkles as theirs: 45 speed, 4.4 s on the
+  boomerang, Unstable rather than Confused; the old 44 s was a typo. Fairies' stars are Unstable,
+  and the Cupcake's shots are happy magic. World server and client (the XML); nothing for Redis.
 - **The Manor and Davy Jones' Locker laid out anew each visit** (2026-12-10;
   `Shared/terrain/RoomLayouts.cs`, `ManorLayout.cs`, `LockerLayout.cs`, `rooms/RoomPrefab.cs`,
   `rooms/ManorRooms.cs`, `rooms/LockerRooms.cs`, `RandomLayoutDesc.cs`, `DungeonGenerator.cs`,

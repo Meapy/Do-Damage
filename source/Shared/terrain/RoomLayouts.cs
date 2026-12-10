@@ -68,8 +68,9 @@ namespace Shared.terrain
             return ToTiles(data, grid);
         }
 
-        // the squares in use, with a margin of empty ones round them
-        private static TerrainTile[,] ToTiles(XmlData data, Grid g)
+        // the squares in use, with a margin of empty ones round them (or, with crop false, the
+        // whole grid, so its squares keep their places: the Candyland's world needs them)
+        public static TerrainTile[,] ToTiles(XmlData data, Grid g, bool crop = true)
         {
             int x0 = g.W, y0 = g.H, x1 = -1, y1 = -1;
             for (var x = 0; x < g.W; x++)
@@ -81,7 +82,9 @@ namespace Shared.terrain
                         x1 = Math.Max(x1, x);
                         y1 = Math.Max(y1, y);
                     }
-            const int margin = 4;
+            var margin = 4;
+            if (!crop)
+                (x0, y0, x1, y1, margin) = (0, 0, g.W - 1, g.H - 1, 0);
             var w = x1 - x0 + 1 + 2 * margin;
             var h = y1 - y0 + 1 + 2 * margin;
             var spawn = new HashSet<(int, int)>(g.Spawn);

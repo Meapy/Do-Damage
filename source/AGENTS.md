@@ -116,6 +116,12 @@ dotnet test source\Tests                                                        
   `BSK_LAYOUT_DUMP=<folder>` it writes the first six as JSON. Their Elder copies of grounds and
   walls come from `tools/make_elder.py` (`ROOM_SOURCES`), which can move sprites on the Elder
   sheet: the Elder breakable shelves in `ManorVault.xml` name theirs by hand, so check them after.
+- **Porting Exalted Sanctum's behaviours:** its speeds aren't ours. It moves 5.55 x + 0.74 tiles
+  a second for every movement; our `Follow`, `Wander`, `StayBack` and `Protect` move 5 x, and
+  `Charge` and `Orbit` x. Their `Reproduce` spawns with players near, ours doesn't (use `Spawn`).
+  The Candyland (`CandylandWorld`) logs `[Candyland <id>]` lines (seed, each boss it calls, the
+  Cupcake, the end). `/dungeon Candyland` then `/killall Unicorn` and the other kin call bosses
+  quickly. Some of its glades' spots are in the shallow ponds (Candy Water is walkable).
 - **Boss fights in the vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers, then
   `/smite <radius> <damage>` lines (the bot's `--say`, 3 s apart) to push it through its phases;
   `/killall <name>` (vault only) reports how many are left. A monster that has left its world

@@ -129,6 +129,10 @@ class Data:
             o = self._by_lower.get(oid.lower())
         return o["name"] if o else oid
 
+    # worlds laid out anew by a world class of their own rather than <RandomLayout>
+    # (source/WorldServer/core/worlds/impl/CandylandWorld.cs)
+    GENERATED_WORLDS = {"Candyland Hunting Grounds"}
+
     def _load_worlds(self):
         for fn in ("Dungeons.xml", os.path.join("custom", "DoomedRealmsWorlds.xml")):
             root = ET.parse(os.path.join(XML, fn)).getroot()
@@ -139,7 +143,7 @@ class Data:
                     "id": wid,
                     "file": fn,
                     "map": _text(el, "MapJM") or _text(el, "Map"),
-                    "random": rl is not None,
+                    "random": rl is not None or wid in self.GENERATED_WORLDS,
                     "goals": [g.text for g in rl.findall("Goal")] if rl is not None else [],
                     "dungeon": el.find("Dungeon") is not None,
                     "name": _text(el, "DisplayName") or wid,

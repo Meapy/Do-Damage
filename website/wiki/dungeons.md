@@ -48,12 +48,16 @@ fighting it. Options, Gameplay switches it off.
 
 ## Candyland Hunting Grounds
 
-Each room starts with six Candy Creatures. Clear them and leave the room for a boss to appear;
-the next wave waits until that boss is defeated and you return. The bosses are Gigacorn, the
-Desire Troll, the Spoiled Creampuff, MegaRototo and the Swoll Fairy, and each drops its own stat
-potions and, rarely, a piece of the Swoll Paladin set. Once all five kinds have fallen, the
-**Cupcake** wakes in the starting room: the dungeon isn't done, and its Realm Portal doesn't open,
-until it's beaten too.
+Its glades are laid out anew every visit, joined through a forest of peppermint trees, with
+butterflies flitting about. Candy creatures stand in groups in every glade, and a glade you've
+left fills up again after a while. Killing a Unicorn, a Wishing Troll, a Big Creampuff, a Rototo
+or a Beefy Fairy may bring its big kin to the boss glade: the Gigacorn, the Desire Troll, the
+Spoiled Creampuff, the MegaRototo or the Swoll Fairy. The gnome there announces each, and it can't
+be hurt for its first six seconds; bosses come one at a time, the next once the last has fallen.
+Each drops its own stat potions and, rarely, a piece of the Swoll Paladin set. Once all five kinds
+have fallen, the **Cupcake** comes to the starting glade in place of the Portal of Cowardice. It
+stands still, then follows you unhurt for a while, then fights, throwing three arms of happy
+magic. The dungeon isn't done, and its Realm Portal doesn't open, until the Cupcake is beaten.
 
 ## Magic Woods
 
