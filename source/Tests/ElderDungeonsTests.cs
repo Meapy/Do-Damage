@@ -421,6 +421,52 @@ namespace Tests
             }
         }
 
+        // The Manor is laid out anew each visit: every layout builds with Lord Ruthven, and when it
+        // takes the Vault its Coffin comes walled in by all sixteen shelves that break.
+        [Theory]
+        [InlineData("Manor of the Immortals", "")]
+        [InlineData("Elder Manor", "Elder ")]
+        public void ManorLayoutsKeepTheVaultWhole(string worldName, string prefix)
+        {
+            var data = Data.Value.Data;
+            var world = data.GetWorld(worldName);
+            Assert.NotNull(world.RandomLayout);
+            var map = world.MapJM[0];
+            var source = data.GetWorldData(map);
+            var vaults = 0;
+            for (var seed = 0; seed < 40; seed++)
+            {
+                var layout = Shared.terrain.DungeonGenerator.Generate(data, map, source, world.RandomLayout, new Random(seed));
+                Assert.True(layout != null, $"seed {seed}: no layout");
+                var objs = Shared.terrain.DungeonGenerator.Import(layout).Cast<Shared.terrain.TerrainTile>()
+                    .Select(t => t.TileObj).Where(o => !string.IsNullOrEmpty(o)).ToList();
+                Assert.Single(objs.Where(o => o == prefix + "Lord Ruthven"));
+                var coffins = objs.Count(o => o == prefix + "Coffin");
+                if (coffins == 0)
+                    continue;
+                vaults++;
+                Assert.Equal(1, coffins);
+                Assert.Equal(16, objs.Count(o => o == prefix + "Gothic Bookshelf Destructible"));
+            }
+            _out.WriteLine($"{worldName}: the Vault in {vaults} of 40 layouts");
+            Assert.True(vaults > 0, "no layout took the Vault");
+        }
+
+        // Davy Jones' lanterns start dark (players light them), and five spots may hold a
+        // Sunken Treasure, in both versions.
+        [Theory]
+        [InlineData("Davy Jones' Locker", "")]
+        [InlineData("Elder Davy Jones' Locker", "Elder ")]
+        public void LockerLanternsStartDark(string worldName, string prefix)
+        {
+            var data = Data.Value.Data;
+            var tiles = Shared.terrain.DungeonGenerator.Import(data.GetWorldData(data.GetWorld(worldName).MapJM[0]));
+            var objs = tiles.Cast<Shared.terrain.TerrainTile>().Select(t => t.TileObj).Where(o => !string.IsNullOrEmpty(o)).ToList();
+            Assert.Equal(8, objs.Count(o => o == prefix + "Ghost Lanturn Off"));
+            Assert.DoesNotContain(objs, o => o.EndsWith("Ghost Lanturn On"));
+            Assert.Equal(5, objs.Count(o => o == "Sunken Treasure"));
+        }
+
         // Raised by a Necromantic Relic, each of the three drops its Elder loot again and an item
         // of its own, and each of the six items has its power.
         [Theory]

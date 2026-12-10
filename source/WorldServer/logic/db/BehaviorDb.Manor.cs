@@ -24,47 +24,6 @@ namespace WorldServer.logic
             MobDrops Elder(string id) => ElderDrops(id, elder);
             MobDrops ElderLoot(double threshold, params MobDrops[] drops) => new Threshold(threshold, elder ? drops : new MobDrops[0]);
 
-            // one of Lord Ruthven's phases: daggers while he stalks the nearest player, then rings of
-            // shots from the middle of his hall while he can't be hurt, then a few seconds as a swarm
-            // of bats that sends out swarmers; each phase throws more daggers, waits less between
-            // rings and sends more swarmers. Below nextHp he moves on to the next phase (the last
-            // has none).
-            State Phase(string p, int daggers, int ringCd, string next = null, double nextHp = 0)
-            {
-                var phase = new List<IStateChildren>
-                {
-                    new State(p + " Daggers",
-                        new SetAltTexture(0),
-                        new Prioritize(
-                            new Follow(0.6, 12, 4),
-                            new Wander(0.3)
-                            ),
-                        new Shoot(12, count: daggers, shootAngle: 10, projectileIndex: 0, predictive: 0.4, coolDown: Cd(900)),
-                        new Shoot(12, count: 1, projectileIndex: 2, coolDown: Cd(2600), coolDownOffset: 1300),
-                        new TimedTransition(7000, p + " Rings")
-                        ),
-                    new State(p + " Rings",
-                        new SetAltTexture(2),
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new ReturnToSpawn(1.2),
-                        new Shoot(15, count: 20, projectileIndex: 1, coolDown: Cd(ringCd)),
-                        new Shoot(15, count: 20, projectileIndex: 1, angleOffset: 9, coolDown: Cd(ringCd), coolDownOffset: Cd(ringCd) / 2),
-                        new TimedTransition(4000, p + " Bats")
-                        ),
-                    new State(p + " Bats",
-                        new SetAltTexture(1),
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                        new Spawn(N("Vampire Bat"), maxChildren: 5, initialSpawn: 1),
-                        new Spawn(N("Vampire Bat Swarmer 1"), maxChildren: daggers / 2 + 1, initialSpawn: 0, coolDown: Cd(1000)),
-                        new Wander(0.8),
-                        new TimedTransition(5000, p + " Daggers")
-                        )
-                };
-                if (next != null)
-                    phase.Insert(0, new HpLessTransition(nextHp, next));
-                return new State(p, phase.ToArray());
-            }
-
             return db
             .Init(E("Lord Ruthven"),
                 new State(
@@ -73,28 +32,8 @@ namespace WorldServer.logic
                     new DropPortalOnDeath("Realm Portal", probability: 1.0, timeout: null, yAdjustment: 3),
                     // the regular dungeon leads to its Elder version half the time
                     new DropPortalOnDeath("Elder Manor Portal", elder ? 0 : 0.5, xAdjustment: 3),
-                    new State("Asleep",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new PlayerWithinTransition(8, "Wake")
-                        ),
-                    new State("Wake",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new SetAltTexture(2),
-                        new Taunt("Who dares wake me? Your blood will do."),
-                        new TimedTransition(2000, "Thirst")
-                        ),
-                    Phase("Thirst", 3, 1600, "Hunger", 0.6),
-                    // the later phases begin with a pair of Lil Feratus
-                    new State("Hunger",
-                        new Taunt("You only feed my hunger!"),
-                        new Spawn(N("Lil Feratu"), maxChildren: 2, initialSpawn: 1),
-                        Phase("Hunger Phase", 5, 1200, "Frenzy", 0.25)
-                        ),
-                    new State("Frenzy",
-                        new Taunt("Enough! I will drain you all!"),
-                        new Spawn(N("Lil Feratu"), maxChildren: 2, initialSpawn: 1),
-                        Phase("Frenzy Phase", 7, 900)
-                        )
+                    // corners, coffins and circling (ManorFights.cs)
+                    new RuthvenFight(N("Coffin Creature"), N("Vampire Bat"), N("Vampire Bat Swarmer 1"), elder ? 0.75 : 1)
                     ),
                 new Threshold(0.01,
                     new ItemLoot("Nightmare Generator", elder ? 0.04 : 0.02),
@@ -121,16 +60,19 @@ namespace WorldServer.logic
                 ElderLoot(0.01,
                     new ItemLoot("Potion of Max Attack", 0.005)
                     ), Elder("Coffin"))
-            // the bats round Lord Ruthven while he is a swarm
+            // the bats in Lord Ruthven's wake as he flies
             .Init(E("Vampire Bat"),
                 new State(
-                    new Orbit(1.6, 2.5, 12, N("Lord Ruthven"), speedVariance: 0.3, radiusVariance: 0.5),
+                    new Orbit(1.6, 1.5, 12, N("Lord Ruthven"), speedVariance: 0.3, radiusVariance: 0.5),
                     new Shoot(1.5, count: 1, coolDown: Cd(500)),
-                    new Decay(5000)
+                    new Decay(2500)
                     ))
             .Init(E("Hellhound"),
                 new State(
-                    new Follow(1.25, 8, 1, coolDown: Cd(275)),
+                    new Prioritize(
+                        new Charge(2, 9, coolDown: Cd(4000)),
+                        new Follow(1.25, 8, 1, coolDown: Cd(275))
+                        ),
                     new Shoot(10, count: 5, shootAngle: 7, coolDown: Cd(2000))
                     ),
                 new ItemLoot("Magic Potion", 0.05),
@@ -186,15 +128,27 @@ namespace WorldServer.logic
                     new ItemLoot("Steel Helm", 0.05),
                     new ItemLoot("Ring of Paramount Defense", 0.03)
                     ), Elder("Nosferatu"))
+            // far from players it turns, firing one way after another, then crosses; near, it
+            // bursts at them; its empty helmet carries on when it falls
             .Init(E("Armor Guard"),
                 new State(
+                    new TransformOnDeath(N("Helmet Head")),
                     new Prioritize(
-                        new StayCloseToSpawn(0.3, 4),
+                        new StayCloseToSpawn(0.35, 4),
                         new Wander(0.2)
                         ),
-                    new TossObject(N("RockBomb"), 7, coolDown: Cd(3000)),
-                    new Shoot(10, count: 1, projectileIndex: 0, predictive: 0.7, coolDown: Cd(1000)),
-                    new Shoot(10, count: 1, projectileIndex: 1, coolDown: Cd(750))
+                    new TossObject(N("RockBomb"), 8, coolDown: Cd(8000), coolDownOffset: 4000),
+                    GuardSpin(),
+                    new State("near",
+                        new NoPlayerWithinTransition(10, "spin 0"),
+                        new State("burst",
+                            new Shoot(10, 2, 10, projectileIndex: 1, coolDown: Cd(200)),
+                            new TimedTransition(800, "rest")
+                            ),
+                        new State("rest",
+                            new TimedTransition(2000, "burst")
+                            )
+                        )
                     ),
                 new ItemLoot("Magic Potion", 0.05),
                 new Threshold(0.5,
@@ -205,16 +159,48 @@ namespace WorldServer.logic
                     ), Elder("Armor Guard"))
             .Init(E("Coffin Creature"),
                 new State(
-                    // its Lil Feratus stay inside until a player comes near
+                    new CoffinLid(),
+                    new TransformOnDeath(N("Vampire Bat Swarmer"), 3, 4),
                     new State("Shut",
+                        new RuthvensCoffinTransition("Ruthven's"),
                         new PlayerWithinTransition(7, "Open")
                         ),
+                    // its Lil Feratus stay inside until a player comes near
                     new State("Open",
-                        new Spawn(N("Lil Feratu"), initialSpawn: 1, maxChildren: 2, coolDown: Cd(2250)),
-                        new Shoot(10, count: 1, projectileIndex: 0, coolDown: Cd(700))
-                        )
+                        new Spawn(N("Lil Feratu"), initialSpawn: 1, maxChildren: 2, coolDown: Cd(2250))
+                        ),
+                    new State("Ruthven's")
                     ),
                 new ItemLoot("Magic Potion", 0.05), Elder("Coffin Creature"))
+            // an Armor Guard's helmet, hunting on alone with blasts round itself
+            .Init(E("Helmet Head"),
+                new State(
+                    new Prioritize(
+                        new Follow(0.8, 10, 0),
+                        new Wander(0.3)
+                        ),
+                    new Pulse(1.4, elder ? 45 : 30, Cd(400), 15)
+                    ),
+                new ItemLoot("Health Potion", 0.05))
+            // the Manor's hidden treasure, walled in by shelves that break (tools/build_manor.py)
+            .Init(E("Coffin"),
+                new State(
+                    new CoffinOpen(N("Nosferatu"), N("Vampire Bat Swarmer"), 2)
+                    ),
+                new Threshold(0.025,
+                    new ItemLoot("Holy Water", 1),
+                    new ItemLoot("Potion of Attack", 0.5),
+                    new ItemLoot("Potion of Dexterity", 0.3),
+                    new ItemLoot("St. Abraham's Wand", 0.01),
+                    new ItemLoot("Tome of Purification", 0.01),
+                    new ItemLoot("Bone Dagger", 0.01),
+                    new ItemLoot("Chasuble of Holy Light", 0.005),
+                    new ItemLoot("Ring of Divine Faith", 0.005)
+                    ),
+                new Threshold(0.025,
+                    LootTemplates.BasicDrop()
+                    ),
+                ElderLoot(0.025, new ItemLoot("Potion of Max Attack", 0.005)))
             .Init(E("RockBomb"),
                 new State(
                     new State("BOUTTOEXPLODE",
@@ -225,6 +211,23 @@ namespace WorldServer.logic
                         new Suicide()
                         )
                     ), Elder("RockBomb"));
+        }
+
+        // an Armor Guard's turn while no player is near: eleven shots each a quarter turn on, four
+        // crosses each an eighth on, a rest
+        private static State GuardSpin()
+        {
+            var states = new List<IStateChildren> { new PlayerWithinTransition(10, "near") };
+            for (var i = 0; i < 11; i++)
+                states.Add(new State("spin " + i,
+                    new Shoot(15, projectileIndex: 1, fixedAngle: i % 4 * 90, coolDown: 999999),
+                    new TimedTransition(600, i < 10 ? "spin " + (i + 1) : "cross 0")));
+            for (var i = 0; i < 4; i++)
+                states.Add(new State("cross " + i,
+                    new Shoot(15, 2, 180, projectileIndex: 0, fixedAngle: 180 + 45 * i, coolDown: 999999),
+                    new TimedTransition(600, i < 3 ? "cross " + (i + 1) : "spin rest")));
+            states.Add(new State("spin rest", new TimedTransition(2000, "spin 0")));
+            return new State("far", states.ToArray());
         }
     }
 }

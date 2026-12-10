@@ -1,0 +1,64 @@
+<!-- The Manor of the Immortals' hidden vault (tools/build_manor.py): shelves like the Manor's own
+     that break, walling in the Coffin. Keep the server's and the client's copy the same. -->
+<Objects>
+	<Object type="0xD390" id="Gothic Bookshelf Destructible">
+		<DisplayId>Gothic Bookshelf</DisplayId>
+		<Class>Wall</Class>
+		<RandomTexture>
+			<Texture>
+				<File>lofiEnvironment3</File>
+				<Index>0xb4</Index>
+			</Texture>
+			<Texture>
+				<File>lofiEnvironment3</File>
+				<Index>0xb5</Index>
+			</Texture>
+		</RandomTexture>
+		<Top>
+			<Texture>
+				<File>lofiEnvironment3</File>
+				<Index>0xb6</Index>
+			</Texture>
+		</Top>
+		<HitSound>monster/stone_walls_hit</HitSound>
+		<DeathSound>monster/stone_walls_death</DeathSound>
+		<MaxHitPoints>3000</MaxHitPoints>
+		<Static/>
+		<FullOccupy/>
+		<OccupySquare/>
+		<EnemyOccupySquare/>
+		<BlocksSight/>
+		<Enemy/>
+		<Exp>0</Exp>
+	</Object>
+	<Object type="0xD391" id="Elder Gothic Bookshelf Destructible">
+		<DisplayId>Elder Gothic Bookshelf</DisplayId>
+		<Class>Wall</Class>
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x38f</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x390</Index>
+			</Texture>
+		</RandomTexture>
+		<Top>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x391</Index>
+			</Texture>
+		</Top>
+		<HitSound>monster/stone_walls_hit</HitSound>
+		<DeathSound>monster/stone_walls_death</DeathSound>
+		<MaxHitPoints>4500</MaxHitPoints>
+		<Static/>
+		<FullOccupy/>
+		<OccupySquare/>
+		<EnemyOccupySquare/>
+		<BlocksSight/>
+		<Enemy/>
+		<Exp>0</Exp>
+	</Object>
+</Objects>

@@ -152,7 +152,7 @@
 		<Height>87</Height>
 		<MapJM>Doomed/Elder Manor.jm</MapJM>
 		<VisibilityType>1</VisibilityType>
-		<RandomLayout corridor="3" passage="4">
+		<RandomLayout corridor="3" passage="4" keep="Elder Gothic Bookshelf Destructible">
 			<Goal>Elder Lord Ruthven</Goal>
 		</RandomLayout>
 		<Dungeon/>

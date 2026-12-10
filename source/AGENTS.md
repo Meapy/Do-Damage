@@ -105,7 +105,15 @@ dotnet test source\Tests                                                        
   chat lines in an earlier run's log (the title comes with his first show-of-force line).
 - **Random layouts:** `IceTombTests` with `BSK_LAYOUT_DUMP=<folder>` writes six Ice Tomb layouts
   as JSON; `python tools/ice_tomb/draw_layout.py <out.png> <folder>/seed0.json` draws one with the
-  real tiles, quicker than walking them in game.
+  real tiles, quicker than walking them in game. The generator counts any wall-class object as
+  wall, so a room sealed by breakable ones (the Manor's Vault) is cut out with what's inside it
+  unless they're in the world's `<RandomLayout keep=>`: test that a layout still holds it
+  (`ElderDungeonsTests.ManorLayoutsKeepTheVaultWhole`).
+- **Boss fights in the vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers, then
+  `/smite <radius> <damage>` lines (the bot's `--say`, 3 s apart) to push it through its phases;
+  `/killall <name>` (vault only) reports how many are left. A monster that has left its world
+  keeps its `World`: `LeaveWorld` only marks it `Dead`, so a check that something is gone must
+  read `Dead` too (`FightShots.Gone`), or a phase waiting on it never ends.
 - **Logs:** `build/live/<slot>/logs/wServer/<date>/info.txt` and `error.txt` (`build/iso<N>/` on a
   test stack), `App/bin/Debug/net8.0/logs/app/`; on the VPS
   `/opt/bsk/build/live/<slot>/logs/wServer/`, `/opt/bsk/app/logs/` and `journalctl -u bsk-world` /

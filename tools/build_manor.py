@@ -13,7 +13,9 @@ north:
   - the Kennels (east), Hellhounds;
 - the Crypt, coffins of big tiles with Coffin Creatures, Nosferatu and bats, and a door to each
   side:
-  - the Chapel (west), a rug cross before a row of pillars, Nosferatu and Lesser Bald Vampires;
+  - the Chapel (west), a rug cross before a row of pillars, Nosferatu and Lesser Bald Vampires,
+    and north of it the Vault, a shelved room where shelves that break (Gothic Bookshelf
+    Destructible, ManorVault.xml) wall in the Coffin, the Manor's hidden treasure;
   - the Dining Hall (east), candles down a long rug, Hellhounds and Lil Feratus;
 - Lord Ruthven's hall, as it was (its windows, pillars and rug), entered from the south.
 
@@ -45,6 +47,7 @@ PILLAR = "Gothic Pillar"
 SHELF = "Gothic Bookshelf"
 PORTRAIT = "Gothic Portrait"
 CANDLE = "Gothic Candelabra"
+SECRET = "Gothic Bookshelf Destructible"
 
 # Lord Ruthven's hall, the old map: . slabs, = rug, a arch, w window, p pillar, b bookshelf,
 # r portrait, c candelabra on slabs, P a pillar on big tile, D/d/L/l/R/E the window lights (on
@@ -94,6 +97,7 @@ KENNELS = (W - 15, 55, W - 2, 71)
 FOYER = (CX - 6, 76, CX + 6, 84)
 CHAPEL = (3, 37, 18, 50)
 DINING = (W - 19, 37, W - 4, 50)
+VAULT = (3, 20, 13, 29)
 
 
 class Grid:
@@ -186,6 +190,7 @@ def build():
     rect(g, (GALLERY[2] + 1, 62, KENNELS[0] - 1, 64), SLABS)
     rect(g, (CHAPEL[2] + 1, 43, CRYPT[0] - 1, 45), SLABS)
     rect(g, (CRYPT[2] + 1, 43, DINING[0] - 1, 45), SLABS)
+    rect(g, (7, VAULT[3] + 1, 9, CHAPEL[1] - 1), SLABS)
 
     # --- the Crypt: big tiles, coffins of pillars in two rows ----------------------------------
     rect(g, CRYPT, BIG)
@@ -262,6 +267,25 @@ def build():
     for x, y in ((x0 + 6, y0 + 4), (x1 - 5, y1 - 3)):
         g.place(x, y, "Lil Feratu")
 
+    # --- the Vault: shelves on every wall and in two rows, and a closet of shelves that break
+    # round the Coffin; two Lesser Bald Vampires keep it -------------------------------------
+    rect(g, VAULT, SLABS)
+    x0, y0, x1, y1 = VAULT
+    cx = (x0 + x1) // 2
+    for x in range(cx - 2, cx + 3):
+        g.place(x, y0, SECRET)
+        g.place(x, y0 + 4, SECRET)
+    for y in range(y0 + 1, y0 + 4):
+        g.place(cx - 2, y, SECRET)
+        g.place(cx + 2, y, SECRET)
+    g.place(cx, y0 + 2, "Coffin")
+    for sx in list(range(x0 + 1, cx - 1)) + list(range(cx + 2, x1)):
+        g.place(sx, y1 - 2, SHELF)
+    for x, y in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
+        g.place(x, y, CANDLE)
+    for x, y in ((x0 + 1, y0 + 5), (x1 - 1, y0 + 5)):
+        g.place(x, y, "Lesser Bald Vampire")
+
     # --- the Foyer: where players arrive -------------------------------------------------------
     rect(g, FOYER, lambda x, y: RUG if abs(x - CX) <= 1 else SLABS)
     x0, y0, x1, y1 = FOYER
@@ -278,6 +302,7 @@ def build():
     dress_wall(g, CRYPT, PORTRAIT, every=5, sides="ew")
     dress_wall(g, CHAPEL, "Gothic Window 1", every=4, sides="n")
     dress_wall(g, DINING, PORTRAIT, every=3, sides="ns")
+    dress_wall(g, VAULT, SHELF, every=1, sides="nwe")
     return g
 
 
@@ -311,7 +336,8 @@ def preview(g):
     , big tile, B Lord Ruthven, and the monsters' first letters in lower case."""
     marks = {ARCH: "#", PILLAR: "o", CANDLE: "c", "Lord Ruthven": "B", "Coffin Creature": "k",
              "Nosferatu": "n", "Vampire Bat Swarmer": "v", "Lesser Bald Vampire": "l",
-             "Lil Feratu": "f", "Armor Guard": "g", "Hellhound": "h"}
+             "Lil Feratu": "f", "Armor Guard": "g", "Hellhound": "h", "Coffin": "C", SECRET: "x",
+             SHELF: "b"}
     for y in range(H):
         row = ""
         for x in range(W):
