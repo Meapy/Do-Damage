@@ -20,11 +20,15 @@ namespace WorldServer.core.net.handlers
         {
             var classType = rdr.ReadUInt16();
             var skinType = rdr.ReadUInt16();
+            // flags, from a newer client: bit 0, a Hard Mode character (HardModeRules); an older
+            // client sends none and makes an ordinary one
+            var flags = rdr.BaseStream.Length - rdr.BaseStream.Position >= 1 ? rdr.ReadByte() : 0;
+            var hardMode = (flags & 1) != 0;
 
             if (client.State != ProtocolState.Handshaked)
                 return;
 
-            var status = client.GameServer.Database.CreateCharacter(client.Account, classType, skinType, out DbChar character);
+            var status = client.GameServer.Database.CreateCharacter(client.Account, classType, skinType, out DbChar character, hardMode);
             if (status == DbCreateStatus.OK && !client.Account.IsAdmin)
                 WorldServer.core.WeeklyStats.Count(DbWeeklyStats.CharactersCreated);
 

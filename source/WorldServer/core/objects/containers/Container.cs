@@ -20,6 +20,9 @@ namespace WorldServer.core.objects.containers
         public Container(GameServer manager, ushort id) : base(manager, id, null, false, false, false) => Initialize(null);
 
         public int[] BagOwners { get; set; }
+        // a bag tied to one Hard Mode character (its id; 0 for none): only it takes from it, and it
+        // takes from no other (HardModeRules)
+        public int BagChar { get; set; }
         public RInventory DbLink { get; private set; }
         public Inventory Inventory { get; private set; }
         public int[] SlotTypes { get; private set; }

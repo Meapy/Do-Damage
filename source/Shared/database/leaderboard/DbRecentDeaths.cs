@@ -22,6 +22,8 @@ namespace Shared.database.leaderboard
         public int Time { get; set; }
         /// The world the character died in.
         public string World { get; set; }
+        /// A Hard Mode character.
+        public bool HardMode { get; set; }
     }
 
     /// The server's latest deaths, newest first, in the capped list `deaths:recent` (JSON entries).

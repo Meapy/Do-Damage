@@ -46,6 +46,8 @@ namespace Shared.database.character
         public int Tex1 { get => GetValue<int>("tex1"); set => SetValue("tex1", value); }
         public int Tex2 { get => GetValue<int>("tex2"); set => SetValue("tex2", value); }
         public int XPBoostTime { get => GetValue<int>("xpBoost"); set => SetValue("xpBoost", value); }
+        // Hard Mode (Shared.resources.HardMode): chosen at creation, never changed
+        public bool HardMode { get => GetValue<bool>("hard"); set => SetValue("hard", value); }
         public bool CompletedTrialOfSouls { get => GetValue<bool>("completedTrialOfSouls"); set => SetValue("completedTrialOfSouls", value); }
 
         public DbChar(DbAccount account, int charId, bool isAsync = false)

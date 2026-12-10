@@ -112,6 +112,15 @@ namespace WorldServer.core.objects
                 return;
             }
 
+            // Hard Mode: only what's its own, and a sealed item stays put while its character lives
+            if (!HardModeRules.MayUseFrom(this, entity, slot, out var hardWhy))
+            {
+                entity.ForceUpdate(slot);
+                SendError(hardWhy);
+                Client.SendPacket(new InvResult() { Result = 1 });
+                return;
+            }
+
             var container = entity as IContainer;
             if (this.DistTo(entity) > 3)
             {

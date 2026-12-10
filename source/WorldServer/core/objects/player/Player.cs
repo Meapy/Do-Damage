@@ -259,6 +259,18 @@ namespace WorldServer.core.objects
 			set => _stars.SetValue(value);
         }
 
+        // Hard Mode (HardModeRules, Shared.resources.HardMode): this character's, chosen at creation
+        public bool IsHardMode => Client?.Character?.HardMode ?? false;
+
+        // StatDataType.HardMode, sent to everyone: this character Hard Mode, and the account's star
+        // stage and marks (HardMode.StatValue; Player.Leveling.cs keeps it)
+        private StatTypeValue<int> _hardMode;
+        public int HardModeStat
+        {
+            get => _hardMode.GetValue();
+            set => _hardMode.SetValue(value);
+        }
+
         private StatTypeValue<int> _texture1;
         public int Texture1
         {
@@ -312,6 +324,7 @@ namespace WorldServer.core.objects
             _fame = new StatTypeValue<int>(this, StatDataType.Fame, character.Fame, true);
             _fameGoal = new StatTypeValue<int>(this, StatDataType.FameGoal, 0, true);
             _stars = new StatTypeValue<int>(this, StatDataType.Stars, 0);
+            _hardMode = new StatTypeValue<int>(this, StatDataType.HardMode, 0);
             _guild = new StatTypeValue<string>(this, StatDataType.GuildName, "");
             _guildRank = new StatTypeValue<int>(this, StatDataType.GuildRank, -1);
             _credits = new StatTypeValue<int>(this, StatDataType.Credits, account.Credits, true);
@@ -491,6 +504,7 @@ namespace WorldServer.core.objects
 
             // Standardowe pobranie gwiazdek z postępów konta
             Stars = GetStars();
+            HardModeStat = GetHardModeStat(out _);
 
             // staff show a green star: a rank above anyone's (the client's stars::STAFF)
             if (Client.Account.IsAdmin)
@@ -761,6 +775,7 @@ namespace WorldServer.core.objects
             stats[StatDataType.Fame] = Fame;
             stats[StatDataType.FameGoal] = FameGoal;
             stats[StatDataType.Stars] = Stars;
+            stats[StatDataType.HardMode] = HardModeStat;
             stats[StatDataType.GuildName] = Guild;
             stats[StatDataType.GuildRank] = GuildRank;
             stats[StatDataType.NameChosen] = (Client.Account?.NameChosen ?? NameChosen) ? 1 : 0;

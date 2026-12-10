@@ -254,6 +254,9 @@ namespace WorldServer.core.objects
         private (int Tier, int Rarity, Item Prize, string Reel)? RollDeathSpin(Random rand, int baseFame)
         {
             var tier = DeathSpinTier(baseFame);
+            // Hard Mode: one tier better, and a spin at any fame
+            if (IsHardMode)
+                tier = Math.Min(tier + 1, DeathSpinTiers.Length - 1);
             if (tier < 0)
                 return null;
 

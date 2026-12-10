@@ -26,6 +26,13 @@ namespace WorldServer.core.net.handlers
                 return;
             }
 
+            // Hard Mode: potions go into storage, never out of it
+            if (player.IsHardMode && action >= 1 && action <= 3)
+            {
+                player.SendError(HardModeRules.NoStorage);
+                return;
+            }
+
             switch (action)
             {
                 case 0: // add

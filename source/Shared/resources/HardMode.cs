@@ -1,0 +1,49 @@
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Shared.resources
+{
+    // Hard Mode characters (HARD-MODE-PLAN.md): chosen at creation, self-found, death final. What
+    // they gain and the marks they earn, in one place for the world server, the account server and
+    // the tests. The rules that refuse things are WorldServer/core/HardModeRules.cs.
+    public static class HardMode
+    {
+        // fame at death, after every other bonus (FameStats: the "Hard Mode" line)
+        public const double FameMultiplier = 1.5;
+
+        // an item that drops in a white bag: its own chance times this, before the boosts (Loots)
+        public const double WhiteBagMultiplier = 2;
+
+        // what a Hard Mode character's pet does, of what it would (Pet.Hit, Pet.Rated, Pet.RatedMs)
+        public const float PetRate = 0.5f;
+
+        // the base fame on a Hard Mode character for each of a class's five Hard Mode marks: ten
+        // times the class quests' (20, 150, 400, 800, 2000)
+        public static readonly int[] Marks = { 200, 1500, 4000, 8000, 20000 };
+
+        public static int MarksFor(int hardBest) => Marks.Count(m => hardBest >= m);
+
+        // The star's look, never its colour (client-rs stars.rs):
+        //   0 none; 1 a mark anywhere: an iron rim; 2 a class with all five (20,000): spikes;
+        //   3 every class at 8,000 or more: a crown ring; 4 every class at 20,000: a sheen.
+        public const int StageMax = 4;
+
+        // classes: how many classes there are to play (not the admin-only ones); hardBests: each
+        // class's best Hard Mode base fame (classes with none may be left out)
+        public static (int Marks, int Stage) Account(IEnumerable<int> hardBests, int classes)
+        {
+            var bests = hardBests.ToList();
+            var marks = bests.Sum(MarksFor);
+            var stage = 0;
+            if (marks > 0) stage = 1;
+            if (bests.Any(b => b >= Marks[4])) stage = 2;
+            if (classes > 0 && bests.Count(b => b >= Marks[3]) >= classes) stage = 3;
+            if (classes > 0 && bests.Count(b => b >= Marks[4]) >= classes) stage = 4;
+            return (marks, stage);
+        }
+
+        // The player stat (StatDataType.HardMode): bit 0 this character is Hard Mode, bits 1-3 the
+        // account's star stage, the rest the account's marks.
+        public static int StatValue(bool hard, int stage, int marks) => (hard ? 1 : 0) | (stage << 1) | (marks << 4);
+    }
+}

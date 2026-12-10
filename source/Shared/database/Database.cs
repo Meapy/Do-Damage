@@ -298,7 +298,7 @@ namespace Shared.database
                 _db.HashSet($"guild.{i}", "guildLootBoost", 0);
         }
 
-        public DbCreateStatus CreateCharacter(DbAccount acc, ushort type, ushort skinType, out DbChar character)
+        public DbCreateStatus CreateCharacter(DbAccount acc, ushort type, ushort skinType, out DbChar character, bool hardMode = false)
         {
             if (_db.SetLength("alive." + acc.AccountId) >= acc.MaxCharSlot)
             {
@@ -356,6 +356,7 @@ namespace Shared.database
                 Tex1 = 0,
                 Tex2 = 0,
                 Skin = skinType,
+                HardMode = hardMode,
                 PetId = 0,
                 FameStats = new byte[0],
                 CreateTime = DateTime.Now,
@@ -482,6 +483,7 @@ namespace Shared.database
                 TotalFame = finalFame,
                 Killer = killer,
                 FirstBorn = firstBorn,
+                HardMode = character.HardMode,
                 DeathTime = DateTime.UtcNow
             };
             fill?.Invoke(death);
@@ -519,7 +521,8 @@ namespace Shared.database
                 TotalFame = finalFame,
                 Killer = killer,
                 Time = DateTime.UtcNow.ToUnixTimestamp(),
-                World = world
+                World = world,
+                HardMode = character.HardMode
             });
         }
 

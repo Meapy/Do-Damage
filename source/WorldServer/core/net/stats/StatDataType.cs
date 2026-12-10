@@ -172,6 +172,10 @@
         // silent (Player.Ballad.cs), sent to everyone: the Rust client draws the song round them and
         // the beat for its own (particles/ballad.rs), and plays notes for the Bard's ability then
         Song = 233,
+        // Hard Mode (Shared.resources.HardMode.StatValue), sent to everyone: bit 0 the character is
+        // Hard Mode, bits 1-3 its account's star stage, the rest its Hard Mode marks; the Rust client
+        // draws the star's shape from it (stars.rs) and the badge; an older client ignores it.
+        HardMode = 234,
         None = 255
     }
 }

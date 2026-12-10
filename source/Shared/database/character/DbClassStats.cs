@@ -8,6 +8,9 @@ namespace Shared.database.character
     {
         public int BestFame;
         public int BestLevel;
+        // the best base fame of a Hard Mode character of the class, alive or dead (its marks:
+        // Shared.resources.HardMode.Marks)
+        public int HardBest;
     }
 
     public class DbClassStats : RedisObject
@@ -55,7 +58,8 @@ namespace Shared.database.character
                 SetValue(field, JsonConvert.SerializeObject(new DbClassStatsEntry()
                 {
                     BestLevel = character.Level,
-                    BestFame = finalFame
+                    BestFame = finalFame,
+                    HardBest = character.HardMode ? character.Fame : 0
                 }));
             else
             {
@@ -66,6 +70,9 @@ namespace Shared.database.character
 
                 if (finalFame > entry.BestFame)
                     entry.BestFame = finalFame;
+
+                if (character.HardMode && character.Fame > entry.HardBest)
+                    entry.HardBest = character.Fame;
 
                 SetValue(field, JsonConvert.SerializeObject(entry));
             }

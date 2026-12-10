@@ -46,6 +46,9 @@ namespace WorldServer.core.net.handlers
                 return false;
             if (container.BagOwners.Length > 0 && !container.BagOwners.Contains(player.AccountId))
                 return false;
+            // Hard Mode: its own bags only, and a bag tied to one is its alone (HardModeRules)
+            if (!HardModeRules.MayOpen(player, container, out _))
+                return false;
             // the guild vault: members and up (GuildHallWorld.MayTake)
             if (GuildHallWorld.IsVaultChest(container) && !((GuildHallWorld)container.World).MayTake(player))
                 return false;

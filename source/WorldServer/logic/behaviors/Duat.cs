@@ -341,7 +341,7 @@ namespace WorldServer.logic.behaviors
                     {
                         if (!data.IdToObjectType.TryGetValue(Loot.GetBagType(bagful, false), out var bag))
                             continue;
-                        var c = new Container(world.GameServer, bag, 120000, true) { BagOwners = new[] { p.AccountId } };
+                        var c = new Container(world.GameServer, bag, 120000, true) { BagOwners = new[] { p.AccountId }, BagChar = WorldServer.core.HardModeRules.BagCharFor(p) };
                         for (var i = 0; i < bagful.Length; i++)
                             c.Inventory[i] = bagful[i];
                         // side by side, a little scattered

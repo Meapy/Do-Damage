@@ -1,0 +1,95 @@
+using System.Linq;
+using Newtonsoft.Json;
+using Shared;
+using Shared.database.character;
+using Shared.database.character.inventory;
+using Shared.resources;
+using WorldServer.core;
+using Xunit;
+
+namespace Tests
+{
+    // Hard Mode characters (HARD-MODE-PLAN.md): the marks and the star's stages, the fame line, the
+    // seal on vault items and the class stats that keep a class's best Hard Mode fame.
+    public class HardModeTests
+    {
+        [Fact]
+        public void MarksAreTenTimesTheClassQuests()
+        {
+            Assert.Equal(new[] { 200, 1500, 4000, 8000, 20000 }, HardMode.Marks);
+            Assert.Equal(0, HardMode.MarksFor(199));
+            Assert.Equal(1, HardMode.MarksFor(200));
+            Assert.Equal(4, HardMode.MarksFor(19999));
+            Assert.Equal(5, HardMode.MarksFor(20000));
+            Assert.Equal(5, HardMode.MarksFor(1000000));
+        }
+
+        [Fact]
+        public void TheStarChangesShapeByStage()
+        {
+            const int classes = 3;
+            Assert.Equal((0, 0), HardMode.Account(new int[0], classes));
+            Assert.Equal((0, 0), HardMode.Account(new[] { 150, 0 }, classes));
+            // a mark anywhere: the rim
+            Assert.Equal((1, 1), HardMode.Account(new[] { 200 }, classes));
+            // a class at 20,000: the spikes
+            Assert.Equal((5, 2), HardMode.Account(new[] { 20000 }, classes));
+            // every class at 8,000: the crown, even with none at 20,000
+            Assert.Equal((12, 3), HardMode.Account(new[] { 8000, 8000, 9000 }, classes));
+            // every class at 20,000: the sheen
+            Assert.Equal((15, 4), HardMode.Account(new[] { 20000, 25000, 20000 }, classes));
+            // not every class yet: still the spikes
+            Assert.Equal(2, HardMode.Account(new[] { 20000, 20000 }, classes).Stage);
+        }
+
+        [Fact]
+        public void TheStatCarriesTheCharacterStageAndMarks()
+        {
+            var v = HardMode.StatValue(true, 2, 23);
+            Assert.Equal(1, v & 1);
+            Assert.Equal(2, (v >> 1) & 7);
+            Assert.Equal(23, v >> 4);
+            Assert.Equal(0, HardMode.StatValue(false, 0, 0));
+        }
+
+        [Fact]
+        public void FameIsHalfAgainLastOfAll()
+        {
+            Assert.Equal(500, FameStats.HardModeBonus(1000));
+            Assert.Equal(0, FameStats.HardModeBonus(1));
+        }
+
+        [Fact]
+        public void TheSealIsSavedAndTakenOff()
+        {
+            var data = new ItemData { Stack = 3, MaxStack = 10, Sealed = 7 };
+            var back = ItemData.CreateData(data.GetData());
+            Assert.Equal(7, back.Sealed);
+
+            var unsealed = HardModeRules.Unseal(back);
+            Assert.Null(unsealed.Sealed);
+            Assert.Equal(3, unsealed.Stack);
+            // the original is left as it was (data may be shared)
+            Assert.Equal(7, back.Sealed);
+
+            // a seal and nothing else: no data at all once it's off
+            Assert.Null(HardModeRules.Unseal(new ItemData { Sealed = 7 }));
+            // nothing sealed: the same data back
+            var plain = new ItemData { Stack = 1 };
+            Assert.Same(plain, HardModeRules.Unseal(plain));
+            Assert.Null(HardModeRules.Unseal(null));
+            // an unsealed item's data says nothing of a seal
+            Assert.DoesNotContain("Sealed", plain.GetData());
+        }
+
+        [Fact]
+        public void ClassStatsKeepTheBestHardModeFame()
+        {
+            var entry = JsonConvert.DeserializeObject<DbClassStatsEntry>("{\"BestFame\":40,\"BestLevel\":20}");
+            Assert.Equal(0, entry.HardBest);
+            entry.HardBest = 4500;
+            var back = JsonConvert.DeserializeObject<DbClassStatsEntry>(JsonConvert.SerializeObject(entry));
+            Assert.Equal(4500, back.HardBest);
+        }
+    }
+}

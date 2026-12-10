@@ -16,6 +16,17 @@ namespace WorldServer.core.objects
             var maxed = GetMaxedStats();
             var deathMessage = $"{Name} ({maxed}/8, {Client.Character.Fame}) has been killed by {killer}!";
 
+            // a Hard Mode death: the whole server hears of it once it was worth anything
+            if (IsHardMode && (Level >= 20 || Client.Character.Fame >= Shared.resources.HardMode.Marks[0]))
+            {
+                var cls = GameServer.Resources.GameData.ObjectDescs.TryGetValue(ObjectType, out var desc)
+                    ? desc.DisplayName ?? desc.IdName : "character";
+                var hardMessage = $"{Name}'s Hard Mode {cls} ({maxed}/8, {Client.Character.Fame}) has fallen to {killer}!";
+                foreach (var world in GameServer.WorldManager.GetWorlds())
+                    world.ForeachPlayer(_ => _.DeathNotif(hardMessage));
+                return;
+            }
+
             if (maxed >= 6 || Fame >= 1000)
             {
                 var worlds = GameServer.WorldManager.GetWorlds();
@@ -201,6 +212,12 @@ namespace WorldServer.core.objects
         private bool TryResurrect(out Item saver, out bool angel)
         {
             angel = false;
+            // Hard Mode: death is final, and what would have saved it is kept
+            if (IsHardMode)
+            {
+                saver = null;
+                return false;
+            }
             for (int slot = 0; slot < 4; slot++)
             {
                 var item = Inventory[slot];

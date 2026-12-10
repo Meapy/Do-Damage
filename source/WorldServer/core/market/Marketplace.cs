@@ -195,6 +195,8 @@ namespace WorldServer.core.market
                 return "The Marketplace is in the Nexus: /market takes you to it.";
             if (acc.Guest)
                 return "Register an account to trade on the Marketplace.";
+            if (player.IsHardMode)
+                return HardModeRules.NoMarket;
             if (!acc.NameChosen)
                 return "Choose a name before trading on the Marketplace.";
             if (player.TradeTarget != null)

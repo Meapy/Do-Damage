@@ -1,0 +1,154 @@
+using System;
+using Shared.database.character.inventory;
+using WorldServer.core.objects;
+using WorldServer.core.objects.containers;
+using WorldServer.core.worlds.impl;
+
+namespace WorldServer.core
+{
+    // What a Hard Mode character may not do, and why (HARD-MODE-PLAN.md; what it gains is
+    // Shared.resources.HardMode). Self-found: nothing from another player, nothing out of any vault,
+    // no public bag; its own loot bags and the bags it drops are tied to it (Container.BagChar).
+    // Anything it puts in its vault is sealed to it (ItemData.Sealed) until it dies.
+    public static class HardModeRules
+    {
+        public const string NoTrade = "Hard Mode: this character can't trade.";
+        public const string TheyNoTrade = "Hard Mode characters can't trade.";
+        public const string NoMarket = "Hard Mode: this character can't use the Marketplace.";
+        public const string NoShop = "Hard Mode: this character can't buy items.";
+        public const string NoTake = "Hard Mode: items can't leave the vault for this character.";
+        public const string NoBag = "Hard Mode: this character uses only the bags it found or dropped.";
+        public const string NoStorage = "Hard Mode: this character can put things in, not take them out.";
+        public const string Sealed = "Sealed by a Hard Mode character: it's freed when that character dies.";
+        public const string NotYours = "That bag belongs to a Hard Mode character.";
+        public const string NoRevive = "Hard Mode: nothing saves this character from death.";
+
+        // a bag only this character may touch, or no such tie (0)
+        public static int BagCharFor(Player player) => player.IsHardMode ? player.Client.Character.CharId : 0;
+
+        // the account's own vault chests in its vault (VaultWorld), the only storage a Hard Mode
+        // character puts things in
+        public static bool IsOwnVaultChest(Player player, Entity e) =>
+            e is Container c && player.World is VaultWorld v && v.AccountId == player.AccountId && v.VaultChests.Contains(c);
+
+        // any storage: vault chests (own or the Nexus's), gift chests, the special chest, the guild
+        // vault; not a loot bag, nor the player
+        public static bool IsStorage(Entity e) =>
+            e is Container c && (c.DbLink != null || c is GiftChest || c is SpecialChest || c.ObjectType == 0x504);
+
+        // May this player take from this container (or use what's in it)? A bag tied to a Hard Mode
+        // character is that character's alone; a Hard Mode character takes only from its own bags.
+        // putting: a swap, where a Hard Mode character may reach its own vault chests to put things
+        // in (CheckSwap refuses the taking).
+        public static bool MayOpen(Player player, Entity e, out string why, bool putting = false)
+        {
+            why = null;
+            if (e == player || e is not Container c)
+                return true;
+            if (c.BagChar != 0 && c.BagChar != player.Client.Character.CharId)
+            {
+                why = NotYours;
+                return false;
+            }
+            if (!player.IsHardMode)
+                return true;
+            if (putting && IsOwnVaultChest(player, c))
+                return true;
+            if (IsStorage(c))
+            {
+                why = NoTake;
+                return false;
+            }
+            if (c.BagChar != player.Client.Character.CharId)
+            {
+                why = NoBag;
+                return false;
+            }
+            return true;
+        }
+
+        // May this player use the item in this slot of this container (UseItem)? As taking it.
+        public static bool MayUseFrom(Player player, Entity e, int slot, out string why)
+        {
+            if (e == player)
+            {
+                why = null;
+                return true;
+            }
+            if (!MayOpen(player, e, out why))
+                return false;
+            if (IsStorage(e) && e is IContainer store && slot >= 0 && slot < store.Inventory.Length &&
+                SealHolds(player, store.Inventory.Data[slot]))
+            {
+                why = Sealed;
+                return false;
+            }
+            return true;
+        }
+
+        // Can the item in this slot of storage leave it? Not while the Hard Mode character that
+        // sealed it lives.
+        public static bool SealHolds(Player player, ItemData data)
+        {
+            if (data?.Sealed is not int charId)
+                return false;
+            var acc = player.Client?.Account;
+            if (acc == null)
+                return true;
+            return player.GameServer.Database.Conn.SetContains("alive." + acc.AccountId, BitConverter.GetBytes(charId));
+        }
+
+        // An item swap (InvSwapHandler) between from and to. Returns why it's refused, or null.
+        // Sets seal when the item going into a vault chest is to be sealed to the player.
+        public static string CheckSwap(Player player, Entity from, Entity to, int slotFrom, int slotTo, out bool sealInto)
+        {
+            sealInto = false;
+            var conFrom = (IContainer)from;
+            var conTo = (IContainer)to;
+            var itemFrom = conFrom.Inventory[slotFrom];
+            var itemTo = conTo.Inventory[slotTo];
+
+            if (!MayOpen(player, from, out var why, true) || !MayOpen(player, to, out why, true))
+                return why;
+
+            // a sealed item leaving storage for anywhere but storage
+            if (IsStorage(from) && !IsStorage(to) && itemFrom != null && SealHolds(player, conFrom.Inventory.Data[slotFrom]))
+                return Sealed;
+            if (IsStorage(to) && !IsStorage(from) && itemTo != null && SealHolds(player, conTo.Inventory.Data[slotTo]))
+                return Sealed;
+
+            if (!player.IsHardMode)
+                return null;
+
+            var ownFrom = IsOwnVaultChest(player, from);
+            var ownTo = IsOwnVaultChest(player, to);
+            if (ownFrom && ownTo)
+                return null; // moving things round the vault
+            if (ownFrom && itemFrom != null || ownTo && itemTo != null)
+                return NoTake;
+            if (ownTo && itemFrom != null)
+                sealInto = true;
+            else if (ownFrom && itemTo != null)
+                sealInto = true;
+            return null;
+        }
+
+        // The data an item has once sealed to the player (a copy: data may be shared).
+        public static ItemData Seal(Player player, ItemData data)
+        {
+            var sealedData = data == null ? new ItemData() : ItemData.CreateData(data.GetData());
+            sealedData.Sealed = player.Client.Character.CharId;
+            return sealedData;
+        }
+
+        // The data an item has once it has left storage: no seal (an empty one is none at all).
+        public static ItemData Unseal(ItemData data)
+        {
+            if (data?.Sealed == null)
+                return data;
+            var copy = ItemData.CreateData(data.GetData());
+            copy.Sealed = null;
+            return copy.GetData() == new ItemData().GetData() ? null : copy;
+        }
+    }
+}

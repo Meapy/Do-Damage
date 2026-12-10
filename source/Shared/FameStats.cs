@@ -334,7 +334,7 @@ namespace Shared
         /// Born. `equipped`: the first four items worn (0xffff for none); `bestFame`: the best fame
         /// of any of the account's characters before (null with none).
         /// </summary>
-        public (int Total, List<FameBonusLine> Lines) Expected(XmlData data, CharacterModel character, int baseFame, IEnumerable<ushort> equipped, int? bestFame)
+        public (int Total, List<FameBonusLine> Lines) Expected(XmlData data, CharacterModel character, int baseFame, IEnumerable<ushort> equipped, int? bestFame, bool hardMode = false)
         {
             var lines = new List<FameBonusLine>();
             var f = 0;
@@ -355,8 +355,20 @@ namespace Shared
             var bornVal = firstBorn ? (int)((baseFame + f) * 0.1) : 0;
             f += bornVal;
             lines.Add(new FameBonusLine { Name = "First Born", Description = "Best fame of any of your previous incarnations", Amount = bornVal, Met = firstBorn });
+
+            if (hardMode)
+            {
+                var hardVal = HardModeBonus(baseFame + f);
+                f += hardVal;
+                lines.Add(new FameBonusLine { Name = HardModeName, Description = HardModeDescription, Amount = hardVal, Met = true });
+            }
             return (baseFame + f, lines);
         }
+
+        // Hard Mode: half again of the fame and every bonus before it, last of all
+        public const string HardModeName = "Hard Mode";
+        public const string HardModeDescription = "Self-found, and death is final";
+        public static int HardModeBonus(int fame) => (int)(fame * (resources.HardMode.FameMultiplier - 1));
 
         public int CalculateTotal(XmlData data, DbChar character, DbClassStats stats, out bool firstBorn)
         {
@@ -382,6 +394,9 @@ namespace Shared
             }
             else firstBorn = false;
 
+            if (character.HardMode)
+                f += HardModeBonus(character.Fame + f);
+
             return character.Fame + f;
         }
 
@@ -400,6 +415,9 @@ namespace Shared
 
             //First born
             if (firstBorn) f += (int)((character.Fame + f) * 0.1);
+
+            if (character.HardMode)
+                f += HardModeBonus(character.Fame + f);
 
             return character.Fame + f;
         }
@@ -436,8 +454,13 @@ namespace Shared
             {
                 var val = (int)((character.Fame + f) * 0.1);
 
+                f += val;
+
                 yield return Tuple.Create("First Born", "Best fame of any of your previous incarnations", val);
             }
+
+            if (character.HardMode)
+                yield return Tuple.Create(HardModeName, HardModeDescription, HardModeBonus(character.Fame + f));
         }
 
         public byte[] Write()

@@ -39,6 +39,14 @@ namespace WorldServer.core.net.handlers
             if (tradeTarget == null)
                 return;
 
+            // Hard Mode trades nothing (RequestTrade refuses it first)
+            if (player.IsHardMode || tradeTarget.IsHardMode)
+            {
+                player.SendError(player.IsHardMode ? HardModeRules.NoTrade : HardModeRules.TheyNoTrade);
+                player.CancelTrade();
+                return;
+            }
+
             player.TradeOffers = player.CleanTradeOffer(myOffer, out _);
             if (tradeTarget.TradeOffers.SequenceEqual(yourOffer))
             {
