@@ -393,10 +393,11 @@ fn guild_register_price(world: &bsk_world::World, data: &bsk_data::GameData) -> 
 }
 
 /// What the Collection's and the Pen Keeper's windows ask of the server.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone)]
 enum KeeperAct {
     Collection,
     PetPen(u8, u8),
+    PetFeed(Vec<u8>),
     /// The Scrying Glass's big view.
     Glass,
 }
@@ -3468,8 +3469,10 @@ impl App {
                     if !down {
                         continue;
                     }
-                    if let Some((act, slot)) = self.pet_pen.click(pos) {
-                        self.keeper_acts.push(KeeperAct::PetPen(act, slot));
+                    match self.pet_pen.click(pos) {
+                        Some(petpen::Send::Act(act, slot)) => self.keeper_acts.push(KeeperAct::PetPen(act, slot)),
+                        Some(petpen::Send::Feed(slots)) => self.keeper_acts.push(KeeperAct::PetFeed(slots)),
+                        None => {}
                     }
                 }
                 self.mouse_down = false;
@@ -3506,6 +3509,7 @@ impl App {
                 match act {
                     KeeperAct::Collection => game.collection_request(),
                     KeeperAct::PetPen(action, slot) => game.pet_pen(action, slot),
+                    KeeperAct::PetFeed(slots) => game.pet_feed(slots),
                     KeeperAct::Glass => self.glass.show(),
                 }
             }

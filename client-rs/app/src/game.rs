@@ -2218,7 +2218,12 @@ impl Game {
 
     /// Ask the Pen Keeper, or have him act (`PetPenActHandler.cs`).
     pub fn pet_pen(&mut self, action: u8, slot: u8) {
-        self.send(bsk_proto::PetPenAct { action, slot }.into());
+        self.send(bsk_proto::PetPenAct { action, slot, slots: bsk_proto::Rest::default() }.into());
+    }
+
+    /// Feed the pet everything in these inventory slots at once (`petpen::FEED_MANY`).
+    pub fn pet_feed(&mut self, slots: Vec<u8>) {
+        self.send(bsk_proto::PetPenAct { action: crate::petpen::FEED_MANY, slot: slots.len() as u8, slots: bsk_proto::Rest(slots) }.into());
     }
 
     /// Ask what our death would pay now (the Records' Death fame), answered by `DeathFame`.

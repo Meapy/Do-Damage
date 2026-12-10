@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using Shared;
 using WorldServer.core.worlds;
 using WorldServer.core.worlds.impl;
+using WorldServer.core.objects;
 using WorldServer.networking;
 
 namespace WorldServer.core.net.handlers
@@ -15,6 +17,14 @@ namespace WorldServer.core.net.handlers
         {
             var action = rdr.ReadByte();
             var slot = rdr.ReadByte();
+            // 15 (since 2.7.3) feeds several slots at once: `slot` of them follow, a byte each
+            List<int> slots = null;
+            if (action == Player.FeedManyAct)
+            {
+                slots = new List<int>();
+                for (var i = 0; i < slot; i++)
+                    slots.Add(rdr.ReadByte());
+            }
             var player = client.Player;
             if (player?.World == null)
                 return;
@@ -23,7 +33,7 @@ namespace WorldServer.core.net.handlers
                 client.SendPacket(player.PetPenState(false, "Only the Pen Keeper in the Nexus does that."));
                 return;
             }
-            client.SendPacket(player.PetPenAct(action, slot));
+            client.SendPacket(slots != null ? player.FeedMany(slots) : player.PetPenAct(action, slot));
         }
     }
 }

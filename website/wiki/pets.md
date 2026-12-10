@@ -48,8 +48,9 @@ level, the food to its next level, and what it does now and at its last level. A
 game, the **Pet** tab on your character card (beside Stats and Records) shows your pet out: its
 size and level, the food to its next level, and the damage and healing it does now. Talk to him to:
 
-- **Feed your pet**: pick anything in your inventory or backpack and he says how much food it is
-  and what level it takes your pet to, then feed it (a whole stack at once). Pets eat:
+- **Feed your pet**: pick anything in your inventory or backpack, or as many things as you like,
+  and he says how much food it comes to, what level it takes your pet to and the fame it costs;
+  then click **Feed** and **Confirm** to feed it all (a whole stack each). Pets eat:
   - **treats**: a Superburger 1,500, an Ambrosia 5,000, a Shard of the Mad God 200, and the
     [Realm Pass](realm-pass.html)'s pet food, which costs **no fame** to feed: a Pet Biscuit 750,
     a Hearty Pet Stew 2,500 and a Royal Pet Feast 7,500;

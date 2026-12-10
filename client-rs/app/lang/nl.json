@@ -1559,7 +1559,6 @@
 "Level {max}: {value}": "Level {max}: {value}",
 "Nothing in your inventory for him: pets eat gear, potions, treats and other pets' stones.": "Niets in je inventaris voor hem: huisdieren eten uitrusting, drankjes, lekkernijen en stenen van andere huisdieren.",
 "Pets won't eat this.": "Huisdieren eten dit niet.",
-"Pick something to feed your pet, or a pet stone to put that pet in.": "Kies iets om je huisdier te voeren, of een huisdiersteen om dat huisdier te plaatsen.",
 "Put a pet in to feed it.": "Plaats een huisdier om het te voeren.",
 "Put this pet in": "Dit huisdier plaatsen",
 "Restores MP": "Herstelt MP",
@@ -1935,5 +1934,10 @@
 "{v}s": "{v} sec",
 "{v} min": "{v} min",
 "×{m} damage": "×{m} schade",
-"Bleed": "Bloeding"
+"Bleed": "Bloeding",
+"Pick things to feed your pet, as many as you like, or a pet stone to put that pet in.": "Kies zoveel als je wilt om je huisdier te voeren, of een huisdiersteen om dat huisdier in te zetten.",
+"Feed your pet? Click Confirm.": "Je huisdier voeren? Klik op Bevestigen.",
+"Feed your pet for {fame} fame? Click Confirm.": "Je huisdier voeren voor {fame} roem? Klik op Bevestigen.",
+"{n} thing picked|{n} things picked": "{n} ding gekozen|{n} dingen gekozen",
+"Pets won't eat {name}: pick it again to leave it out.": "Huisdieren eten geen {name}: kies het nog eens om het weg te laten."
 }

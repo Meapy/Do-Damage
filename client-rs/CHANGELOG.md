@@ -41,6 +41,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Signing in
 - **"Remember me" no longer keeps your password:** it keeps a sign-in key for that computer or browser instead, which lasts as long as you play at least once every 90 days, and a password kept by an older version is swapped for one the next time you start the game. Signing out ends that device's key, and changing your password ends them all, so you sign in again everywhere. When you join the game, your email and password are now sealed with the servers' own key, not one anyone could look up.
 
+### Pets
+- **Feed several things at once:** in the Pen Keeper's window, pick as many things as you like and feed them all together, the window saying what they come to and for how much fame. Feed now asks first: a second click, on **Confirm**, feeds.
+
 ### Fixes
 - **A ghost's death stays as it was paid:** waiting as a ghost at your grave no longer goes on earning fame, kills and quest progress from the fights around it, which then showed on the death's Legends page beside a total that didn't count them.
 
