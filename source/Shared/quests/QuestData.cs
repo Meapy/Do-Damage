@@ -32,10 +32,11 @@ namespace Shared.quests
         public const string Temper = "temper";          // a Realmforged item tempered a rank (Value: the rank)
         public const string RealmMaterial = "realmMaterial"; // realm materials put in the forge storage (Amount, Name)
         public const string EmpoweredKill = "empoweredKill"; // helped defeat an Empowered realm event's boss (Name)
+        public const string HardMarks = "hardMarks";    // the account's Hard Mode marks (Value; HardMode.MarksFor)
 
         public static readonly string[] All =
             { Kill, Dungeon, RealmClosed, ArenaWave, Potion, Fame, Level, Forge, WhiteBag, Trade, Login, Quest, Classes, MaxedStats,
-              Realmforge, Temper, RealmMaterial, EmpoweredKill };
+              Realmforge, Temper, RealmMaterial, EmpoweredKill, HardMarks };
     }
 
     // One thing that happened: a type, how much it adds, a value for "max" counters, and what it
@@ -47,6 +48,8 @@ namespace Shared.quests
         public int Value;
         public string Name;
         public bool God, Boss, Oryx, Cube, RealmEvent, Elder, Group;
+        // done on a Hard Mode character (QuestTracker.Event sets it)
+        public bool HardMode;
         public int Difficulty;
         // one thing several players share (a kill, a dungeon cleared, a realm closed), the same in
         // each of their events, so a community goal counts it once (0: each player's own)
@@ -86,12 +89,15 @@ namespace Shared.quests
         public bool Group { get; set; }
         public int MinDifficulty { get; set; }
         public string[] Names { get; set; }
+        // only on a Hard Mode character; a quest with it is drawn only for an account that plays
+        // Hard Mode (QuestBook.HardMode)
+        public bool HardMode { get; set; }
 
         public bool Matches(in QuestEvent e)
         {
             if (God && !e.God || Boss && !e.Boss || Oryx && !e.Oryx || Cube && !e.Cube)
                 return false;
-            if (RealmEvent && !e.RealmEvent || Elder && !e.Elder || Group && !e.Group)
+            if (RealmEvent && !e.RealmEvent || Elder && !e.Elder || Group && !e.Group || HardMode && !e.HardMode)
                 return false;
             if (e.Difficulty < MinDifficulty)
                 return false;
@@ -121,6 +127,7 @@ namespace Shared.quests
 
         [JsonIgnore] public QuestPeriod PeriodKind { get; set; }
         [JsonIgnore] public bool IsMax => Mode == "max";
+        [JsonIgnore] public bool ForHardMode => Filter?.HardMode == true;
         public string Describe() => QuestData.Fill(Text, Goal);
 
         public bool Counts(in QuestEvent e) => e.Type == Event && (Filter == null || Filter.Matches(e));

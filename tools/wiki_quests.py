@@ -48,6 +48,8 @@ class Quests:
             if q.get("period", "daily") != period:
                 continue
             note = ' <span class="dim">(drawn less often)</span>' if q.get("weight", 1) < 1 else ""
+            if (q.get("filter") or {}).get("hardMode"):
+                note = ' <span class="dim">(Hard Mode players only)</span>'
             rows.append("<tr><td><b>%s</b>%s</td><td>%s</td><td>%s</td></tr>"
                         % (esc(q["title"]), note, esc(fill(q["text"], q["goal"])), self.rewards(q.get("rewards", []))))
         return ('<div class="table-wrap"><table><thead><tr><th>Quest</th><th>What to do</th><th>Reward</th></tr></thead>'

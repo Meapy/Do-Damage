@@ -53,6 +53,10 @@ They reset at **midnight UTC**: daily quests every day, weekly ones on Monday, m
 2. When a quest's bar fills, its card glows gold: press **Claim**.
 3. Claim all of a period's quests and its **bonus** unlocks: claim that too.
 
+Quests marked **Hard Mode players only** count only what a [Hard Mode](hard-mode.html) character
+does, and are drawn only for an account that plays Hard Mode (one with a Hard Mode mark, or while
+you play a Hard Mode character), at most one a period.
+
 Don't like a quest? Each period gives you **{{v:quests_swaps}} swap**: press **Swap** on a quest you
 haven't finished to trade it for another. A finished quest you don't claim before the reset is
 lost, so claim as you go.

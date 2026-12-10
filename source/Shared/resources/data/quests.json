@@ -29,6 +29,8 @@
     { "id": "d_arena", "period": "daily", "group": "arena", "title": "Crowd Pleaser", "text": "Clear {n} Arena waves.", "event": "arenaWave", "goal": 5, "rewards": [ { "fame": 125 } ] },
     { "id": "d_levels", "period": "daily", "group": "levels", "weight": 0.6, "title": "Fresh Blood", "text": "Gain {n} character levels.", "event": "level", "goal": 10, "rewards": [ { "fame": 100 } ] },
     { "id": "d_cubes", "period": "daily", "group": "kill", "weight": 0.6, "title": "Cube Crusher", "text": "Defeat {n} cube monsters.", "event": "kill", "filter": { "cube": true }, "goal": 15, "rewards": [ { "fame": 125 } ] },
+    { "id": "d_hm_fame", "period": "daily", "group": "hardmode", "weight": 0.8, "title": "Iron Errand", "text": "Earn {n} fame on a Hard Mode character.", "event": "fame", "filter": { "hardMode": true }, "goal": 100, "rewards": [ { "fame": 200 } ] },
+    { "id": "d_hm_dungeons", "period": "daily", "group": "hardmode", "weight": 0.7, "title": "The Hard Way Down", "text": "Clear {n} dungeon{s} on a Hard Mode character.", "event": "dungeon", "filter": { "hardMode": true }, "goal": 2, "rewards": [ { "fame": 200 } ] },
 
     { "id": "w_monsters", "period": "weekly", "group": "kill", "title": "Scourge of the Realm", "text": "Defeat {n} monsters in realms or dungeons.", "event": "kill", "goal": 3000, "rewards": [ { "fame": 400 } ] },
     { "id": "w_gods", "period": "weekly", "group": "gods", "title": "Twilight of the Gods", "text": "Defeat {n} gods.", "event": "kill", "filter": { "god": true }, "goal": 300, "rewards": [ { "fame": 450 }, { "item": "Potion of Attack" } ] },
@@ -43,6 +45,9 @@
     { "id": "w_fame", "period": "weekly", "group": "fame", "title": "Renowned", "text": "Earn {n} fame on your characters.", "event": "fame", "goal": 1500, "rewards": [ { "fame": 400 } ] },
     { "id": "w_arena", "period": "weekly", "group": "arena", "title": "Gladiator", "text": "Reach wave {n} in the Arena.", "event": "arenaWave", "mode": "max", "goal": 15, "rewards": [ { "fame": 500 }, { "item": "Potion of Attack" } ] },
     { "id": "w_forge", "period": "weekly", "group": "forge", "weight": 0.7, "title": "Smith's Apprentice", "text": "Forge {n} item{s} at the Divine Forge.", "event": "forge", "goal": 3, "rewards": [ { "fame": 400 } ] },
+    { "id": "w_hm_fame", "period": "weekly", "group": "hardmode", "weight": 0.6, "title": "Iron Resolve", "text": "Earn {n} fame on a Hard Mode character.", "event": "fame", "filter": { "hardMode": true }, "goal": 1000, "rewards": [ { "fame": 600 }, { "item": "Potion of Defense" } ] },
+    { "id": "w_hm_gods", "period": "weekly", "group": "hardmode", "weight": 0.5, "title": "Gods Fear Iron", "text": "Defeat {n} gods on a Hard Mode character.", "event": "kill", "filter": { "god": true, "hardMode": true }, "goal": 200, "rewards": [ { "fame": 600 }, { "item": "Potion of Attack" } ] },
+    { "id": "w_hm_bosses", "period": "weekly", "group": "hardmode", "weight": 0.5, "title": "Lone Hunter", "text": "Help defeat {n} bosses on a Hard Mode character.", "event": "kill", "filter": { "boss": true, "hardMode": true }, "goal": 15, "rewards": [ { "fame": 600 }, { "item": "Potion of Speed" } ] },
 
     { "id": "m_dungeons", "period": "monthly", "group": "dungeons", "title": "Master of the Depths", "text": "Clear {n} dungeon{s}.", "event": "dungeon", "goal": 50, "rewards": [ { "fame": 1500 }, { "item": "Tomb of the Ancients Key" } ] },
     { "id": "m_elder", "period": "monthly", "group": "hard", "title": "Elder Hunter", "text": "Clear {n} Elder dungeon{s}.", "event": "dungeon", "filter": { "elder": true }, "goal": 8, "rewards": [ { "fame": 1750 }, { "item": "Potion of Life" } ] },
@@ -52,7 +57,9 @@
     { "id": "m_signature", "period": "monthly", "group": "realmforge", "title": "Signature Smith", "text": "Forge a signature UT or a Realmforged item at the Realmforge, {n} time{s}.", "event": "realmforge", "goal": 1, "rewards": [ { "fame": 1500 }, { "item": "Lucky Clover" } ] },
     { "id": "m_fame", "period": "monthly", "group": "fame", "title": "Living Legend", "text": "Earn {n} fame on your characters.", "event": "fame", "goal": 6000, "rewards": [ { "fame": 1500 } ] },
     { "id": "m_arena", "period": "monthly", "group": "arena", "title": "Hero of the Arena", "text": "Reach wave {n} in the Arena.", "event": "arenaWave", "mode": "max", "goal": 25, "rewards": [ { "fame": 1750 }, { "item": "Lucky Clover" } ] },
-    { "id": "m_bosses", "period": "monthly", "group": "bosses", "title": "Trophy Wall", "text": "Help defeat {n} bosses.", "event": "kill", "filter": { "boss": true }, "goal": 150, "rewards": [ { "fame": 1500 }, { "item": "Potion of Defense" } ] }
+    { "id": "m_bosses", "period": "monthly", "group": "bosses", "title": "Trophy Wall", "text": "Help defeat {n} bosses.", "event": "kill", "filter": { "boss": true }, "goal": 150, "rewards": [ { "fame": 1500 }, { "item": "Potion of Defense" } ] },
+    { "id": "m_hm_fame", "period": "monthly", "group": "hardmode", "weight": 0.8, "title": "Unbroken Will", "text": "Earn {n} fame on a Hard Mode character.", "event": "fame", "filter": { "hardMode": true }, "goal": 5000, "rewards": [ { "fame": 2000 }, { "item": "Potion of Life" } ] },
+    { "id": "m_hm_oryx", "period": "monthly", "group": "hardmode", "weight": 0.6, "title": "Iron Before the Mad God", "text": "Help defeat Oryx the Mad God {n} time{s} on a Hard Mode character.", "event": "kill", "filter": { "oryx": true, "hardMode": true }, "goal": 2, "rewards": [ { "fame": 2250 }, { "item": "Lucky Clover" } ] }
   ],
   "login": [
     [ { "fame": 50 } ],
@@ -116,7 +123,14 @@
     { "id": "quests", "category": "Collection", "title": "Quest Taker", "text": "Complete {n} quests.", "event": "quest", "tiers": [ 10, 50, 200, 1000 ] },
     { "id": "realmstores", "category": "Collection", "title": "Realm Hoarder", "text": "Put {n} Realmstone or cores in your forge storage.", "event": "realmMaterial", "tiers": [ 100, 1000, 5000, 20000 ] },
     { "id": "realmforged", "category": "Collection", "title": "Realmforger", "text": "Forge at the Realmforge {n} time{s}.", "event": "realmforge", "tiers": [ 1, 5, 20, 50 ] },
-    { "id": "tempered", "category": "Collection", "title": "Tempered Steel", "text": "Temper a Realmforged item to rank {n}.", "event": "temper", "mode": "max", "tiers": [ 1, 3, 4, 5 ] }
+    { "id": "tempered", "category": "Collection", "title": "Tempered Steel", "text": "Temper a Realmforged item to rank {n}.", "event": "temper", "mode": "max", "tiers": [ 1, 3, 4, 5 ] },
+    { "id": "hm_marks", "category": "Hard Mode", "title": "Iron Will", "text": "Earn {n} Hard Mode mark{s}.", "event": "hardMarks", "mode": "max", "tiers": [ 1, 15, 50, 150 ] },
+    { "id": "hm_fame", "category": "Hard Mode", "title": "Self-Made", "text": "Earn {n} fame on Hard Mode characters.", "event": "fame", "filter": { "hardMode": true }, "tiers": [ 2000, 20000, 100000, 500000 ] },
+    { "id": "hm_levels", "category": "Hard Mode", "title": "No Second Chances", "text": "Gain {n} levels on Hard Mode characters.", "event": "level", "filter": { "hardMode": true }, "tiers": [ 20, 100, 400, 1000 ] },
+    { "id": "hm_dungeons", "category": "Hard Mode", "title": "Lone Delver", "text": "Clear {n} dungeon{s} on Hard Mode characters.", "event": "dungeon", "filter": { "hardMode": true }, "tiers": [ 10, 100, 500, 2000 ] },
+    { "id": "hm_gods", "category": "Hard Mode", "title": "Iron Godslayer", "text": "Defeat {n} gods on Hard Mode characters.", "event": "kill", "filter": { "god": true, "hardMode": true }, "tiers": [ 100, 1000, 5000, 20000 ] },
+    { "id": "hm_oryx", "category": "Hard Mode", "title": "The Mad God's Equal", "text": "Help defeat Oryx the Mad God {n} time{s} on Hard Mode characters.", "event": "kill", "filter": { "oryx": true, "hardMode": true }, "tiers": [ 1, 10, 50, 200 ] },
+    { "id": "hm_whitebags", "category": "Hard Mode", "title": "Hard-Won Treasure", "text": "Get {n} white bag drop{s} on Hard Mode characters.", "event": "whiteBag", "filter": { "hardMode": true }, "tiers": [ 1, 10, 50, 200 ] }
   ],
   "tierPoints": [ 10, 20, 40, 80 ],
   "tierRewards": [

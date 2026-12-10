@@ -76,6 +76,40 @@ Marks never change your star's colour. They change its shape, for everyone to se
 | Every class at 8,000 | the rim becomes an iron crown |
 | Every class at 20,000 | a light runs round its edges: **Unbroken** |
 
+## Quests and achievements
+
+Once you play Hard Mode (you hold a Hard Mode mark, or you're on a Hard Mode character when the
+quests reset), the [quest log](quests.html) can draw you a **Hard Mode quest**, at most one a day,
+a week and a month. Each counts only what a Hard Mode character does, and pays more than its
+ordinary match:
+
+| Quest | When | What to do | Reward |
+|---|---|---|---|
+| Iron Errand | daily | earn 100 fame on a Hard Mode character | 200 fame |
+| The Hard Way Down | daily | clear 2 dungeons on a Hard Mode character | 200 fame |
+| Iron Resolve | weekly | earn 1,000 fame on a Hard Mode character | 600 fame, Potion of Defense |
+| Gods Fear Iron | weekly | defeat 200 gods on a Hard Mode character | 600 fame, Potion of Attack |
+| Lone Hunter | weekly | help defeat 15 bosses on a Hard Mode character | 600 fame, Potion of Speed |
+| Unbroken Will | monthly | earn 5,000 fame on a Hard Mode character | 2,000 fame, Potion of Life |
+| Iron Before the Mad God | monthly | help defeat Oryx twice on a Hard Mode character | 2,250 fame, Lucky Clover |
+
+Fame goes to your account and items to the gift chest in your vault, as every quest's do, so a Hard
+Mode character stays self-found: the potions are for your other characters.
+
+The **Hard Mode** achievements count all your Hard Mode characters together, for good:
+
+| Achievement | What counts | Bronze / Silver / Gold / Ember |
+|---|---|---|
+| Iron Will | Hard Mode marks | 1 / 15 / 50 / 150 |
+| Self-Made | fame on Hard Mode characters | 2,000 / 20,000 / 100,000 / 500,000 |
+| No Second Chances | levels gained on Hard Mode characters | 20 / 100 / 400 / 1,000 |
+| Lone Delver | dungeons cleared on Hard Mode characters | 10 / 100 / 500 / 2,000 |
+| Iron Godslayer | gods defeated on Hard Mode characters | 100 / 1,000 / 5,000 / 20,000 |
+| The Mad God's Equal | Oryx defeats on Hard Mode characters | 1 / 10 / 50 / 200 |
+| Hard-Won Treasure | white bag drops on Hard Mode characters | 1 / 10 / 50 / 200 |
+
+Everything a Hard Mode character does still counts for the ordinary quests and achievements too.
+
 ## The weekly top 10
 
 Each week the **10 Hard Mode characters that earn the most fame** are paid **gold** to their

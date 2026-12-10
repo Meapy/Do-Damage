@@ -16,6 +16,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Hard Mode
 - **Hard Mode characters:** pick Hard Mode on a class's page when you make a character. It finds everything itself: no trading, no Marketplace, no shops, only the bags it finds or drops, and nothing out of any vault. It can keep 8 items in your vault, sealed until it dies; its pet does half as much, and its death is final. In return its fame at death counts 1.5 times, white bags drop for it twice as often, its death spin is a tier better, and the 10 Hard Mode characters that earn the most fame each week are paid 10 to 100 gold. The Hall of Champions has a Hard Mode Week board for them, and `/hardmode` shows it too.
+- **Hard Mode quests and achievements:** once you play Hard Mode, the quest log can draw you a Hard Mode quest, at most one a day, a week and a month, counting only what a Hard Mode character does and paying more than its ordinary match (up to 2,250 fame and a Lucky Clover). Seven Hard Mode achievements count your Hard Mode characters' marks, fame, levels, dungeons, gods, Oryx kills and white bags.
 - **Hard Mode marks:** five a class, at 200 to 20,000 base fame on a Hard Mode character. They change your star's shape, never its colour: an iron rim, the Ironclad spikes once a class has all five, an iron crown, then a light running round its edges.
 
 ### The Duat

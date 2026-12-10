@@ -78,6 +78,8 @@ namespace WorldServer.core.quests
             _player = player;
             var acc = _account = player.Client.Account;
             Book = new QuestBook(Data(player.GameServer), QuestState.FromJson(acc.Progress), acc.AccountId);
+            var hardMarks = player.GetHardModeStat(out _) >> 4;
+            Book.HardMode = player.IsHardMode || hardMarks > 0;
             if (!Book.State.Seeded)
                 Seed();
             if (Book.Refresh(Now))
@@ -91,6 +93,8 @@ namespace WorldServer.core.quests
             }
             // what the character already has counts (a maxed character, classes at 20)
             Event(new QuestEvent(QuestEvents.MaxedStats) { Value = player.GetMaxedStats() });
+            if (hardMarks > 0)
+                Event(new QuestEvent(QuestEvents.HardMarks) { Value = hardMarks });
             CheckClasses();
         }
 
@@ -160,6 +164,7 @@ namespace WorldServer.core.quests
         {
             if (Off)
                 return;
+            e.HardMode = _player.IsHardMode;
             _player.ChampionCounter.Count(e);
             community.CommunityGoals.Count(_player, e);
             _player.Pass?.Event(e);
@@ -238,7 +243,7 @@ namespace WorldServer.core.quests
         // Staff testing (/questadmin reset): everything afresh, achievements not seeded again.
         public void ResetState()
         {
-            Book = new QuestBook(Book.Data, new QuestState { Seeded = true }, _account.AccountId);
+            Book = new QuestBook(Book.Data, new QuestState { Seeded = true }, _account.AccountId) { HardMode = Book.HardMode };
             Book.Refresh(Now);
             _pending.Clear();
             Save();

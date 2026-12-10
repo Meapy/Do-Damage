@@ -762,6 +762,9 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     account server's `ChampionsService` (`hardmode:paid:<week>`) 100, 75, 75, 50, 50, 40, 30, 20,
     10, 10 gold; winners kept in `hardmode:winners:<week>` for `/hardmode`. The Hall of Champions'
     13th board, `HardModeWeek` (`ChampionSweep.HardModeWeek`), ranks the same set per character.
+  - Quests and achievements: a `hardMode` filter in `quests.json` (`QuestEvent.HardMode`, from
+    `QuestTracker.Event`), the `hardMarks` event; a quest with the filter is drawn only when
+    `QuestBook.HardMode` (a mark, or a Hard Mode character at the reset).
 
 - **The Duat's keepers and Kheperu retuned; no health potion spent while Sick** (2026-12-10, 2.7.3;
   `tools/build_duat.py`, `DuatKeepers.cs`, `DuatMap.cs` `Motif`, `Duat.cs` `NarrowWay`,

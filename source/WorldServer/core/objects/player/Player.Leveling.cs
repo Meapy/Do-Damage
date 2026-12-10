@@ -92,6 +92,8 @@ namespace WorldServer.core.objects
                             Color = new ARGB(0xFFC1272D),
                             Message = classMarks >= HardMode.Marks.Length ? "Ironclad!" : "Hard Mode Mark!"
                         }, this);
+                    if (hard >> 4 > HardModeStat >> 4)
+                        Quests?.Event(new QuestEvent(QuestEvents.HardMarks) { Value = hard >> 4 });
                     HardModeStat = hard;
                 }
             }
