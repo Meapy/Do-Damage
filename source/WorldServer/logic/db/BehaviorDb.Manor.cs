@@ -15,7 +15,7 @@ namespace WorldServer.logic
         private _ Manor = () => ManorBehaviours(Behav(), false);
         private _ ElderManor = () => ManorBehaviours(Behav(), true);
 
-        // the regular and the Elder version (BehaviorDb.Elder.cs). The map is tools/build_manor.py's.
+        // the regular and the Elder version (BehaviorDb.Elder.cs). The layout is terrain/ManorLayout.cs's.
         private static Ctor ManorBehaviours(Ctor db, bool elder)
         {
             string N(string id) => ElderOr(id, elder);
@@ -201,6 +201,22 @@ namespace WorldServer.logic
                     LootTemplates.BasicDrop()
                     ),
                 ElderLoot(0.025, new ItemLoot("Potion of Max Attack", 0.005)))
+            // in a closet of breakable shelves, one time in six (terrain/ManorLayout.cs)
+            .Init(E("Coffin Deux"),
+                new State(
+                    new CoffinOpen(N("Nosferatu"), N("Vampire Bat Swarmer"), 1)
+                    ),
+                new Threshold(0.025,
+                    new ItemLoot("Holy Water", 0.5),
+                    new ItemLoot("Potion of Attack", 0.25),
+                    new ItemLoot("Potion of Dexterity", 0.15),
+                    new ItemLoot("St. Abraham's Wand", 0.005),
+                    new ItemLoot("Tome of Purification", 0.005),
+                    new ItemLoot("Bone Dagger", 0.005)
+                    ),
+                new Threshold(0.025,
+                    LootTemplates.BasicDrop()
+                    ))
             .Init(E("RockBomb"),
                 new State(
                     new State("BOUTTOEXPLODE",

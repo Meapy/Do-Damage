@@ -537,24 +537,6 @@ namespace WorldServer.logic.behaviors
         }
     }
 
-    // only some of the map's spots keep theirs: on its first tick the monster stays with this
-    // chance, else it goes quietly (no loot)
-    internal class AppearsByChance : Behavior
-    {
-        private readonly double chance;
-
-        public AppearsByChance(double chance) => this.chance = chance;
-
-        protected override void TickCore(Entity host, TickTime time, ref object state)
-        {
-            if (state != null)
-                return;
-            state = true;
-            if (Random.NextDouble() >= chance)
-                host.World?.LeaveWorld(host);
-        }
-    }
-
     // below `share` of the health of the nearest of `ids` within 80 tiles
     internal class OtherHpLessTransition : Transition
     {

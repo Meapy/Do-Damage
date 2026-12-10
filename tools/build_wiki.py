@@ -430,10 +430,14 @@ MANOR_NOTE = ("Lord Ruthven wakes as you come near and throws four coffins out r
               "hurt only once he has landed, between his volleys of daggers. At half health he flies to the "
               "middle: his coffins open and can be hurt while he can't, and with them broken he circles the "
               "middle, open to hurt again. Armor Guards turn as they shoot, and leave their Helmet Head to "
-              "hunt on when they fall. In about two runs in three the Vault lies north of the Chapel: break "
-              "the shelves round the Coffin for its treasure, though at three quarters of its health it lets "
-              "out Nosferatu and bats.")
-LOCKER_NOTE = ("Davy Jones hides in his cabin until you come near, then chases the nearest player, slashing. He "
+              "hunt on when they fall. The Manor is laid out anew each visit: a run of rooms north to his "
+              "hall, with branches off it. In about a third of runs breakable shelves in a room's north wall "
+              "hide a treasure room with a Coffin, which at three quarters of its health lets out Nosferatu "
+              "and bats; closets of breakable shelves hide a Nosferatu or, now and then, a Coffin Deux.")
+LOCKER_NOTE = ("The ship is laid out anew each visit: wide halls with cabins off them behind coloured doors. "
+               "The Purple Key lies in the cabin you start in; each key opens the doors of its colour, behind "
+               "which lies the next, and Davy Jones waits behind the yellow ones. "
+               "Davy Jones hides in his cabin until you come near, then chases the nearest player, slashing. He "
                "can be hurt only with all eight lanterns round his cabin lit: bring a dark lantern below a "
                "tenth of its health to light it (it mends itself), and a lit one goes dark again after 23 "
                "seconds while any other is still dark. While lanterns are lit he walks, and Ghost Pirate Srs "

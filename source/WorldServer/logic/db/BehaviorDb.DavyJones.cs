@@ -297,11 +297,10 @@ namespace WorldServer.logic
                     new StayCloseToSpawn(0.45, 5),
                     new Shoot(6.2, count: 6, shootAngle: 60, coolDown: Cd(1200))
                     ), Elder("School of Ghostfish"))
-            // the Locker's hidden riches: a few of its spots hold one each visit; low on health it
-            // spills lost souls
+            // the Locker's hidden riches: about one room in seven holds one (terrain/LockerLayout.cs);
+            // low on health it spills lost souls
             .Init(E("Sunken Treasure"),
                 new State(
-                    new AppearsByChance(0.35),
                     new State("whole",
                         new Flash(0xFF6075A0, 2, 1),
                         new HpLessTransition(0.375, "spill")

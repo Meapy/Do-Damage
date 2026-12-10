@@ -106,12 +106,16 @@ dotnet test source\Tests                                                        
 - **Random layouts:** `IceTombTests` with `BSK_LAYOUT_DUMP=<folder>` writes six Ice Tomb layouts
   as JSON; `python tools/ice_tomb/draw_layout.py <out.png> <folder>/seed0.json` draws one with the
   real tiles, quicker than walking them in game. The generator counts any wall-class object as
-  wall, so a room sealed by breakable ones (the Manor's Vault) is cut out with what's inside it
-  unless they're in the world's `<RandomLayout keep=>`, and a corridor may be joined on any side
-  of the room, so leave floor between the breakable walls and the room's edge. Test that every
-  layout still holds the room and that every monster is reached from the spawn
-  (`ElderDungeonsTests.ManorLayoutsKeepTheVaultWhole`, its `Unreached`; with
-  `BSK_LAYOUT_DUMP=<folder>` it writes layouts as JSON, as `IceTombTests` does).
+  wall, so a room sealed by breakable ones is cut out with what's inside it unless they're in the
+  world's `<RandomLayout keep=>`, and a corridor may be joined on any side of the room, so leave
+  floor between the breakable walls and the room's edge. The Manor and the Locker have generators
+  of their own (`<RandomLayout generator="Manor"|"Locker" elder="1">`, `terrain/ManorLayout.cs`,
+  `LockerLayout.cs`, rooms in `terrain/rooms/`): `ElderDungeonsTests.GeneratedLayoutsAreWhole`
+  builds 40 of each and floods from the spawn (`Unreached`, with what to walk through: breakable
+  shelves, the doors of the keys already reached, barrels, which break). With
+  `BSK_LAYOUT_DUMP=<folder>` it writes the first six as JSON. Their Elder copies of grounds and
+  walls come from `tools/make_elder.py` (`ROOM_SOURCES`), which can move sprites on the Elder
+  sheet: the Elder breakable shelves in `ManorVault.xml` name theirs by hand, so check them after.
 - **Boss fights in the vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers, then
   `/smite <radius> <damage>` lines (the bot's `--say`, 3 s apart) to push it through its phases;
   `/killall <name>` (vault only) reports how many are left. A monster that has left its world

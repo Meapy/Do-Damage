@@ -98,6 +98,7 @@
 		<Width>153</Width>
 		<Height>118</Height>
 		<MapJM>Doomed/Elder Davy Jones' Locker.jm</MapJM>
+		<RandomLayout generator="Locker" elder="1"/>
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>
@@ -152,9 +153,7 @@
 		<Height>87</Height>
 		<MapJM>Doomed/Elder Manor.jm</MapJM>
 		<VisibilityType>1</VisibilityType>
-		<RandomLayout corridor="3" passage="4" keep="Elder Gothic Bookshelf Destructible">
-			<Goal>Elder Lord Ruthven</Goal>
-		</RandomLayout>
+		<RandomLayout generator="Manor" elder="1"/>
 		<Dungeon/>
 	</World>
 	<World id="Elder Ocean Trench">

@@ -1,5 +1,7 @@
-<!-- The Manor of the Immortals' hidden vault (tools/build_manor.py): shelves like the Manor's own
-     that break, walling in the Coffin. Keep the server's and the client's copy the same. -->
+<!-- The Manor of the Immortals' breakable shelves (terrain/ManorLayout.cs): like the Manor's own,
+     they wall in its treasure room and its closets. Keep the server's and the client's copy the same.
+     The Elder shelves use the Elder Gothic Bookshelf's sprites in ElderObjects.xml: tools/make_elder.py
+     can move them on its sheet, so check them after running it. -->
 <Objects>
 	<Object type="0xD390" id="Gothic Bookshelf Destructible">
 		<DisplayId>Gothic Bookshelf</DisplayId>
@@ -37,17 +39,17 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x38f</Index>
+				<Index>0x3ac</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x390</Index>
+				<Index>0x3ad</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x391</Index>
+				<Index>0x3ae</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -60,5 +62,39 @@
 		<BlocksSight/>
 		<Enemy/>
 		<Exp>0</Exp>
+	</Object>
+	<!-- the closets of breakable shelves in some of the Manor's rooms (terrain/ManorLayout.cs) hold a
+	     Nosferatu, or one time in six this smaller coffin, letting out one Nosferatu -->
+	<Object type="0xD392" id="Coffin Deux">
+		<DisplayId>Coffin</DisplayId>
+		<Enemy/>
+		<Class>Character</Class>
+		<Texture>
+			<File>lofiObjBig</File>
+			<Index>0x22</Index>
+		</Texture>
+		<HitSound>monster/wooden_walls_hit</HitSound>
+		<DeathSound>monster/stone_walls_death</DeathSound>
+		<MaxHitPoints>10000</MaxHitPoints>
+		<Defense>25</Defense>
+		<Size>100</Size>
+		<ShadowSize>70</ShadowSize>
+		<TrackLoot/>
+	</Object>
+	<Object type="0xD393" id="Elder Coffin Deux">
+		<DisplayId>Elder Coffin</DisplayId>
+		<Enemy/>
+		<Class>Character</Class>
+		<Texture>
+			<File>drLofiObjBig</File>
+			<Index>0x22</Index>
+		</Texture>
+		<HitSound>monster/wooden_walls_hit</HitSound>
+		<DeathSound>monster/stone_walls_death</DeathSound>
+		<MaxHitPoints>20000</MaxHitPoints>
+		<Defense>35</Defense>
+		<Size>100</Size>
+		<ShadowSize>70</ShadowSize>
+		<XpBonus>2</XpBonus>
 	</Object>
 </Objects>

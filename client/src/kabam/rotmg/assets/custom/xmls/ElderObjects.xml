@@ -2227,12 +2227,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x150</Index>
+			<Index>0x151</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x151</Index>
+				<Index>0x152</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -2247,12 +2247,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x152</Index>
+			<Index>0x153</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x151</Index>
+				<Index>0x152</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -2268,17 +2268,17 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x153</Index>
+				<Index>0x154</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x154</Index>
+				<Index>0x155</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x155</Index>
+				<Index>0x156</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -2294,17 +2294,17 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x156</Index>
+				<Index>0x157</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x157</Index>
+				<Index>0x158</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x158</Index>
+				<Index>0x159</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -2319,12 +2319,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x159</Index>
+			<Index>0x15a</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x155</Index>
+				<Index>0x156</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -2339,12 +2339,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x15a</Index>
+			<Index>0x15b</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x155</Index>
+				<Index>0x156</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -2359,12 +2359,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x15b</Index>
+			<Index>0x15c</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x155</Index>
+				<Index>0x156</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -2380,13 +2380,13 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x15c</Index>
+				<Index>0x15d</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x155</Index>
+				<Index>0x156</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -2401,12 +2401,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x15d</Index>
+			<Index>0x15e</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x155</Index>
+				<Index>0x156</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -2509,6 +2509,37 @@
 		<ShadowColor>0xfec937a</ShadowColor>
 		<XpBonus>2</XpBonus>
 	</Object>
+	<Object type="0xF149" id="Elder Ghost Pirate Sr">
+		<Class>Character</Class>
+		<Enemy />
+		<AnimatedTexture>
+			<File>chars16x16rEncounters</File>
+			<Index>31</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>chars16x16rEncounters</File>
+				<Index>32</Index>
+			</AnimatedTexture>
+			<Effect particle="SwirlingMist" cooldown="0.2">XMLEffect</Effect>
+		</AltTexture>
+		<NoMiniMap />
+		<Exp>0</Exp>
+		<Size>0</Size>
+		<MaxHitPoints>3400</MaxHitPoints>
+		<Defense>25</Defense>
+		<HitSound>monster/ghosts_death</HitSound>
+		<DeathSound>monster/flaming_skulls_hit</DeathSound>
+		<Projectile id="0">
+			<ObjectId>Ghost Sr Slash</ObjectId>
+			<Speed>60</Speed>
+			<Damage>104</Damage>
+			<LifetimeMS>1700</LifetimeMS>
+			<Size>100</Size>
+		</Projectile>
+		<DisplayId>Elder Ghost Pirate Sr</DisplayId>
+		<XpBonus>2</XpBonus>
+	</Object>
 	<Object type="0xF017" id="Elder GhostShip Barrel">
 		<Class>GameObject</Class>
 		<RandomTexture>
@@ -2532,13 +2563,28 @@
 		<DisplayId>Elder GhostShip Barrel</DisplayId>
 		<XpBonus>2</XpBonus>
 	</Object>
+	<Object type="0xF14A" id="Elder Sunken Treasure">
+		<Class>Character</Class>
+		<Enemy />
+		<KeepDamageRecord />
+		<TrackLoot />
+		<HitSound>monster/wooden_walls_hit</HitSound>
+		<DeathSound>monster/ghosts_death</DeathSound>
+		<Texture>
+			<File>d3LofiObjBigEmbed</File>
+			<Index>0x02</Index>
+		</Texture>
+		<MaxHitPoints>24000</MaxHitPoints>
+		<Defense>40</Defense>
+		<Size>100</Size>
+		<Exp>1000</Exp>
+		<StasisImmune />
+		<DisplayId>Elder Sunken Treasure</DisplayId>
+		<XpBonus>2</XpBonus>
+	</Object>
 	<Object type="0xF035" id="Elder Dragon Wall Blue">
 		<Class>Wall</Class>
 		<RandomTexture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x1c7</Index>
-			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x1c8</Index>
@@ -2549,17 +2595,21 @@
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x1c9</Index>
+				<Index>0x1ca</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x1c9</Index>
+				<Index>0x1ca</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x1ca</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x1ca</Index>
+				<Index>0x1cb</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -2574,12 +2624,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x1cb</Index>
+			<Index>0x1cc</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x1cc</Index>
+				<Index>0x1cd</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -2595,10 +2645,6 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x1cd</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
 				<Index>0x1ce</Index>
 			</Texture>
 			<Texture>
@@ -2607,17 +2653,21 @@
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x1cf</Index>
+				<Index>0x1d0</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x1cf</Index>
+				<Index>0x1d0</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x1d0</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x1d0</Index>
+				<Index>0x1d1</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -2633,10 +2683,6 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x1d1</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
 				<Index>0x1d2</Index>
 			</Texture>
 			<Texture>
@@ -2645,17 +2691,21 @@
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x1d3</Index>
+				<Index>0x1d4</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x1d3</Index>
+				<Index>0x1d4</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x1d4</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x1d4</Index>
+				<Index>0x1d5</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -2671,10 +2721,6 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x1d5</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
 				<Index>0x1d6</Index>
 			</Texture>
 			<Texture>
@@ -2683,17 +2729,21 @@
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x1d7</Index>
+				<Index>0x1d8</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x1d7</Index>
+				<Index>0x1d8</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x1d8</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x1d8</Index>
+				<Index>0x1d9</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -7524,17 +7574,17 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x38c</Index>
+				<Index>0x3a9</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x38d</Index>
+				<Index>0x3aa</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x38e</Index>
+				<Index>0x3ab</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -7550,19 +7600,79 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x38f</Index>
+				<Index>0x3ac</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x390</Index>
+				<Index>0x3ad</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x391</Index>
+				<Index>0x3ae</Index>
 			</Texture>
 		</Top>
+		<Static />
+		<FullOccupy />
+		<OccupySquare />
+		<EnemyOccupySquare />
+		<BlocksSight />
+	</Object>
+	<Object type="0xF14B" id="Elder Gothic Bricks">
+		<Class>Wall</Class>
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x3af</Index>
+		</Texture>
+		<Top>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x3ab</Index>
+			</Texture>
+		</Top>
+		<HitSound>monster/stone_walls_hit</HitSound>
+		<DeathSound>monster/stone_walls_death</DeathSound>
+		<Static />
+		<FullOccupy />
+		<OccupySquare />
+		<EnemyOccupySquare />
+		<BlocksSight />
+	</Object>
+	<Object type="0xF14C" id="Elder Gothic Landscape Lf">
+		<Class>Wall</Class>
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x3b0</Index>
+		</Texture>
+		<Top>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x3ab</Index>
+			</Texture>
+		</Top>
+		<HitSound>monster/stone_walls_hit</HitSound>
+		<DeathSound>monster/stone_walls_death</DeathSound>
+		<Static />
+		<FullOccupy />
+		<OccupySquare />
+		<EnemyOccupySquare />
+		<BlocksSight />
+	</Object>
+	<Object type="0xF14D" id="Elder Gothic Landscape Rt">
+		<Class>Wall</Class>
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x3b1</Index>
+		</Texture>
+		<Top>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x3ab</Index>
+			</Texture>
+		</Top>
+		<HitSound>monster/stone_walls_hit</HitSound>
+		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Static />
 		<FullOccupy />
 		<OccupySquare />
@@ -7574,17 +7684,17 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x392</Index>
+				<Index>0x3b2</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x393</Index>
+				<Index>0x3b3</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x394</Index>
+				<Index>0x3b4</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -7600,17 +7710,17 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x395</Index>
+				<Index>0x3b5</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x396</Index>
+				<Index>0x3b6</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x38e</Index>
+				<Index>0x3ab</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -7625,37 +7735,37 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x397</Index>
+			<Index>0x3b7</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x38e</Index>
+				<Index>0x3ab</Index>
 			</Texture>
 		</Top>
 		<Animation sync="true" prob="1" period="5.5">
 			<Frame time="4">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x397</Index>
+					<Index>0x3b7</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x398</Index>
+					<Index>0x3b8</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x397</Index>
+					<Index>0x3b7</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.4">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x398</Index>
+					<Index>0x3b8</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -7667,16 +7777,64 @@
 		<EnemyOccupySquare />
 		<BlocksSight />
 	</Object>
+	<Object type="0xF14E" id="Elder Helmet Head">
+		<Enemy />
+		<Class>Character</Class>
+		<Texture>
+			<File>lofiObj2</File>
+			<Index>0x4e</Index>
+		</Texture>
+		<Animation prob="1" period="0">
+			<Frame time="0.1">
+				<Texture>
+					<File>lofiObj2</File>
+					<Index>0x4e</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>lofiObj2</File>
+					<Index>0x4f</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.2">
+				<Texture>
+					<File>lofiObj2</File>
+					<Index>0x5a</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>lofiObj2</File>
+					<Index>0x5b</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>lofiObj2</File>
+					<Index>0x5c</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<HitSound>monster/wooden_walls_hit</HitSound>
+		<DeathSound>monster/stone_walls_death</DeathSound>
+		<MaxHitPoints>700</MaxHitPoints>
+		<Defense>40</Defense>
+		<Size>80</Size>
+		<ShadowSize>60</ShadowSize>
+		<DisplayId>Elder Helmet Head</DisplayId>
+		<XpBonus>2</XpBonus>
+	</Object>
 	<Object type="0xF01D" id="Elder Ocean Wall">
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3d1</Index>
+			<Index>0x3f1</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3d2</Index>
+				<Index>0x3f2</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -7691,12 +7849,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3d3</Index>
+			<Index>0x3f3</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3d2</Index>
+				<Index>0x3f2</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -7726,7 +7884,7 @@
 		<Class>CaveWall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3e9</Index>
+			<Index>0x409</Index>
 		</Texture>
 		<ShadowSize>0</ShadowSize>
 		<Static />
@@ -7741,29 +7899,29 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x4ee</Index>
+				<Index>0x50e</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x4ef</Index>
+				<Index>0x50f</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x4f0</Index>
+				<Index>0x510</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x4f1</Index>
+				<Index>0x511</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x4f2</Index>
+				<Index>0x512</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x4f3</Index>
+				<Index>0x513</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -7778,12 +7936,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4f4</Index>
+			<Index>0x514</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x4f5</Index>
+				<Index>0x515</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -7798,25 +7956,25 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4f6</Index>
+			<Index>0x516</Index>
 		</Texture>
 		<Animation prob="0.5" period=".6">
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x4f6</Index>
+					<Index>0x516</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x4f7</Index>
+					<Index>0x517</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x4f8</Index>
+					<Index>0x518</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -7824,19 +7982,19 @@
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x4f7</Index>
+					<Index>0x517</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x4f9</Index>
+					<Index>0x519</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x4fa</Index>
+					<Index>0x51a</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -7844,32 +8002,32 @@
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x4f8</Index>
+					<Index>0x518</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x4fb</Index>
+					<Index>0x51b</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x4fa</Index>
+					<Index>0x51a</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x4f9</Index>
+					<Index>0x519</Index>
 				</Texture>
 			</Frame>
 		</Animation>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x4fc</Index>
+				<Index>0x51c</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -7909,12 +8067,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4fd</Index>
+			<Index>0x51d</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x4fe</Index>
+				<Index>0x51e</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -7933,21 +8091,21 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x4ff</Index>
+				<Index>0x51f</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x500</Index>
+				<Index>0x520</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x501</Index>
+				<Index>0x521</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x502</Index>
+				<Index>0x522</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -8030,25 +8188,25 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x503</Index>
+				<Index>0x523</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x504</Index>
+				<Index>0x524</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x505</Index>
+				<Index>0x525</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x506</Index>
+				<Index>0x526</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x507</Index>
+				<Index>0x527</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -8064,25 +8222,25 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x503</Index>
+				<Index>0x523</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x504</Index>
+				<Index>0x524</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x505</Index>
+				<Index>0x525</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x506</Index>
+				<Index>0x526</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x507</Index>
+				<Index>0x527</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -9744,45 +9902,25 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x539</Index>
+			<Index>0x559</Index>
 		</Texture>
 		<Animation prob="0.5" period=".6">
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x539</Index>
+					<Index>0x559</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x53a</Index>
+					<Index>0x55a</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x53b</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Animation prob="0.5" period=".6">
-			<Frame time="0.2">
-				<Texture>
-					<File>elderAssets8x8</File>
-					<Index>0x53c</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>elderAssets8x8</File>
-					<Index>0x53b</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>elderAssets8x8</File>
-					<Index>0x53a</Index>
+					<Index>0x55b</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -9790,19 +9928,39 @@
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x53d</Index>
+					<Index>0x55c</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x539</Index>
+					<Index>0x55b</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x53b</Index>
+					<Index>0x55a</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Animation prob="0.5" period=".6">
+			<Frame time="0.2">
+				<Texture>
+					<File>elderAssets8x8</File>
+					<Index>0x55d</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.2">
+				<Texture>
+					<File>elderAssets8x8</File>
+					<Index>0x559</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.2">
+				<Texture>
+					<File>elderAssets8x8</File>
+					<Index>0x55b</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -9825,51 +9983,51 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x53e</Index>
+				<Index>0x55e</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x53f</Index>
+				<Index>0x55f</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x540</Index>
+				<Index>0x560</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x541</Index>
+				<Index>0x561</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x542</Index>
+				<Index>0x562</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x543</Index>
+				<Index>0x563</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x544</Index>
+				<Index>0x564</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x545</Index>
+				<Index>0x565</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x546</Index>
+				<Index>0x566</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x547</Index>
+				<Index>0x567</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x548</Index>
+				<Index>0x568</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x549</Index>
+				<Index>0x569</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
@@ -9891,19 +10049,19 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x54a</Index>
+				<Index>0x56a</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x54b</Index>
+				<Index>0x56b</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x54c</Index>
+				<Index>0x56c</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x54d</Index>
+				<Index>0x56d</Index>
 			</Texture>
 		</RandomTexture>
 		<Top>
@@ -9924,12 +10082,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x54e</Index>
+			<Index>0x56e</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x54f</Index>
+				<Index>0x56f</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -9947,7 +10105,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x550</Index>
+			<Index>0x570</Index>
 		</Texture>
 		<DrawOnGround />
 	</Object>
@@ -10112,144 +10270,144 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x590</Index>
+				<Index>0x5b0</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x591</Index>
+				<Index>0x5b1</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x592</Index>
+				<Index>0x5b2</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x593</Index>
+				<Index>0x5b3</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x594</Index>
+				<Index>0x5b4</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x595</Index>
+				<Index>0x5b5</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x596</Index>
+				<Index>0x5b6</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x597</Index>
+				<Index>0x5b7</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x598</Index>
+				<Index>0x5b8</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x599</Index>
+				<Index>0x5b9</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x59a</Index>
+				<Index>0x5ba</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x59b</Index>
+				<Index>0x5bb</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x59c</Index>
+				<Index>0x5bc</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x59d</Index>
+				<Index>0x5bd</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x59e</Index>
+				<Index>0x5be</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x59f</Index>
+				<Index>0x5bf</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x5a0</Index>
+				<Index>0x5c0</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x5a1</Index>
+				<Index>0x5c1</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x5a2</Index>
+				<Index>0x5c2</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x5a3</Index>
+				<Index>0x5c3</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x5a4</Index>
+				<Index>0x5c4</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x5a5</Index>
+				<Index>0x5c5</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x5a6</Index>
+				<Index>0x5c6</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x5a7</Index>
+				<Index>0x5c7</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x5a8</Index>
+				<Index>0x5c8</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x5a9</Index>
+				<Index>0x5c9</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x5aa</Index>
+				<Index>0x5ca</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x5ab</Index>
+				<Index>0x5cb</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x5ac</Index>
+				<Index>0x5cc</Index>
 			</Texture>
 		</RandomTexture>
 		<DotTexture>
 			<File>elderAssets8x8</File>
-			<Index>0x5ad</Index>
+			<Index>0x5cd</Index>
 		</DotTexture>
 		<ShortLineTexture>
 			<File>elderAssets8x8</File>
-			<Index>0x5ae</Index>
+			<Index>0x5ce</Index>
 		</ShortLineTexture>
 		<LTexture>
 			<File>elderAssets8x8</File>
-			<Index>0x5af</Index>
+			<Index>0x5cf</Index>
 		</LTexture>
 		<LineTexture>
 			<File>elderAssets8x8</File>
-			<Index>0x5b0</Index>
+			<Index>0x5d0</Index>
 		</LineTexture>
 		<TTexture>
 			<File>elderAssets8x8</File>
-			<Index>0x5b1</Index>
+			<Index>0x5d1</Index>
 		</TTexture>
 		<CrossTexture>
 			<File>elderAssets8x8</File>
-			<Index>0x5b2</Index>
+			<Index>0x5d2</Index>
 		</CrossTexture>
 		<Static />
 		<FullOccupy />
@@ -10263,12 +10421,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x5c8</Index>
+			<Index>0x5e8</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x4f3</Index>
+				<Index>0x513</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -10283,45 +10441,25 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x5c9</Index>
+			<Index>0x5e9</Index>
 		</Texture>
 		<Animation prob="0.5" period=".6">
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x5ca</Index>
+					<Index>0x5ea</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x5cb</Index>
+					<Index>0x5eb</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x5cc</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Animation prob="0.5" period=".6">
-			<Frame time="0.2">
-				<Texture>
-					<File>elderAssets8x8</File>
-					<Index>0x5cd</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>elderAssets8x8</File>
-					<Index>0x5ce</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>elderAssets8x8</File>
-					<Index>0x5cf</Index>
+					<Index>0x5ec</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -10329,26 +10467,46 @@
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x5cc</Index>
+					<Index>0x5ed</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x5cd</Index>
+					<Index>0x5ee</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>elderAssets8x8</File>
-					<Index>0x5ca</Index>
+					<Index>0x5ef</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Animation prob="0.5" period=".6">
+			<Frame time="0.2">
+				<Texture>
+					<File>elderAssets8x8</File>
+					<Index>0x5ec</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.2">
+				<Texture>
+					<File>elderAssets8x8</File>
+					<Index>0x5ed</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.2">
+				<Texture>
+					<File>elderAssets8x8</File>
+					<Index>0x5ea</Index>
 				</Texture>
 			</Frame>
 		</Animation>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x4f3</Index>
+				<Index>0x513</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>

@@ -40,9 +40,18 @@ namespace Shared.resources
         public readonly double Winding;
         // each room may be laid mirrored, left to right and top to bottom (<RandomLayout mirror="1">)
         public readonly bool Mirror;
+        // a dungeon laid out from its own rooms rather than cut from its map (<RandomLayout
+        // generator="Manor">, terrain/RoomLayouts.cs), its Elder version with elder="1"; the map is
+        // then only used when that fails
+        public readonly string Generator;
+        public readonly bool Elder;
 
         public RandomLayoutDesc(XElement e)
         {
+            Generator = e.GetAttribute("generator", "");
+            if (Generator.Length == 0)
+                Generator = null;
+            Elder = e.GetAttribute("elder", 0) != 0;
             Keep = Split(e.GetAttribute("keep", ""));
             Entrance = Split(e.GetAttribute("entrance", ""));
             Margin = e.GetAttribute("margin", 4);

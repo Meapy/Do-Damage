@@ -1223,7 +1223,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   since it stopped being Ruthven's death: `CoffinOpen` lets out two Nosferatu and six waves of
   three bats at three quarters of its health; its loot is Holy Water, Attack and Dexterity
   potions, the Manor's whites at 0.5 to 1% and `BasicDrop` (the Elder Coffin 0.5% Potion of Max
-  Attack), and Lord Ruthven keeps his. The shelves are in the worlds' `<RandomLayout keep=>`, or
+  Attack), and Lord Ruthven keeps his. (The layouts are generated since, below; what follows
+  was the fixed map's, now only used should generation fail.) The shelves are in the worlds' `<RandomLayout keep=>`, or
   the generator would cut the sealed closet out as wall. The closet stands a row off the Vault's
   walls, so a corridor joined on any side opens onto floor and the Vault can be walked round (a
   layout may put it on the way to Ruthven). It turns up in 27 of 40 layouts;
@@ -1258,6 +1259,35 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   marks it `Dead`). No new art: the Coffin, Sunken Treasure, Helmet Head and Ghost Pirate Sr have
   sprites already, and the shelves reuse the Gothic Bookshelf's. World server and client (the
   shelves' XML); nothing for Redis.
+- **The Manor and Davy Jones' Locker laid out anew each visit** (2026-12-10;
+  `Shared/terrain/RoomLayouts.cs`, `ManorLayout.cs`, `LockerLayout.cs`, `rooms/RoomPrefab.cs`,
+  `rooms/ManorRooms.cs`, `rooms/LockerRooms.cs`, `RandomLayoutDesc.cs`, `DungeonGenerator.cs`,
+  `Dungeons.xml`, `DoomedRealmsWorlds.xml`, `custom/ManorVault.xml` (both copies, 0xD392 and
+  0xD393), `BehaviorDb.Manor.cs`, `BehaviorDb.DavyJones.cs`, `LockerFights.cs`,
+  `tools/make_elder.py` (regenerated `ElderGrounds.xml`, `ElderObjects.xml`, `ElderAssets8x8.png`,
+  `tools/elder/types.json`, the manifest)): Exalted Sanctum's room-by-room generators (AGPL-3.0)
+  and its prefab rooms, ported to C#. `<RandomLayout generator="Manor"|"Locker">` (`elder="1"`
+  for the Elder worlds) has `DungeonGenerator.Generate` hand over to `RoomLayouts.Generate`,
+  which builds the layout by name, turns it Elder (each ground and object with an Elder version
+  takes it, then braziers and lit floors as `make_elder.py`'s `place_braziers`) and crops it; the
+  .jm maps stay as the fallback. *The Manor:* from the spawn room a route of 8 or 9 rooms runs
+  north to Ruthven's (Boss1), with branches of 3, 2 and 4 rooms off its first three, a fork a
+  third of the time and, a third of the time, the treasure room (a Coffin and three Lesser Bald
+  Vampires) behind four breakable shelves in a room's north wall; closets of breakable shelves
+  hold a Nosferatu or, one in six, the new **Coffin Deux** (the Coffin's look, 10,000 health,
+  `CoffinOpen` with one Nosferatu, half the Coffin's loot; Elder 20,000). Rooms are drawn by how
+  seldom they've been seen and each gets one of its sets of monsters. *The Locker:* halls 8
+  wide in stripes, a tree over a 4 by 4 grid, with rooms docked on straight walls by a two-square
+  door: the boss room (yellow doors), the start room (purple; the spawn and the Purple Key) and
+  15 or 16 others in purple, green, red and yellow; each key lies in a room of the colour before
+  it, a Sunken Treasure in a room without a key four times in 27 (so `AppearsByChance` is gone),
+  the walls are dressed and hall monsters spread, none near the start. Our keys open their
+  colour's doors within 200 tiles, so they need no change; the doors stay regular in the Elder
+  Locker. The Elder versions now have Elder copies of every ground and wall the rooms use
+  (Gothic Floor Slabs, Gothic Bricks, Black Water and others; 22 grounds and 6 objects new, no
+  type changed, sprites on the Elder sheet moved, so the Elder shelves' indices in
+  `ManorVault.xml` were moved with them). `ElderDungeonsTests.GeneratedLayoutsAreWhole` replaces
+  the map tests. World server and client (the XML and the Elder sheet); nothing for Redis.
 
 - **Untiered gear at the Cosmic Anvil for Christmas** (2026-12-09; `Shared/resources/Corruption.cs`, `CorruptHandler.cs`, `Imprints.cs`, `Player.Imprints.cs`; the Rust client's `forge/corrupt.rs`, `hud.rs`, `combat.rs`): while it's Christmas (`Corruption.UntieredSeason`: `MapEvents.Current` is `Christmas`, so all December in UTC, or `serverSettings.mapEvent` `Christmas`; `none` turns it off), the Cosmic Anvil also takes untiered gear (`Corruption.UntieredGear`: no `<Tier>`, not Enthroned, Realmforged, `Untradeable` (admin and OP items) or consumable, in a weapon, ability, armour or ring slot; `CorruptHandler.Takes`). Out of season the anvil refuses one with a message saying it's for Christmas. Corruption works on any gear but Realmforged now, not only Enthroned (`ImprintShot.Of` drops a non-Enthroned weapon's imprints but keeps its corruption, `Player.ImprintStats`, the client's tooltip and `combat.rs`), so a UT corrupted in December keeps it for good, through trades and the Marketplace, as `ItemData` travels with it. The client brightens UTs at the anvil by its own clock's month (UTC); the server decides.
 - **The Christmas Nexus** (2026-12-06; `tools/build_nexus_christmas.py`, `tools/nexus_garden/christmas.py`, `Shared/resources/MapEvents.cs`, the Rust client's `aurorasky.rs`, `petals.rs`, `islands.rs`): through December the Nexus loads `Exalt/Nexus Islands Christmas.jm` and its floors, a copy of the islands written by `build_nexus_christmas.py` (run by `build_nexus_islands.py` after the islands, so it follows every change to them): grass to snow, the pond to ice, every other ground and the garden's objects frosted or snowcapped (`NX ...`), the trees firs (some lit), the flowers and pond life gone for drifts, presents, snowmen, holly and candy canes by the paths, and the elder cherry the Great Christmas Tree, a model (`nexusChristmasGreatTree.obj`, ten whorls of snowy boughs over a scalloped skirt, baubles, tinsel, lights and a star) with blockers `GREAT_TREE_BLOCKS` round it. Grounds 0xD400 up, objects 0xD500 up (`tools/nexus_garden/christmas_types.json`). *Server:* `MapEvents.Current` picks the event: `serverSettings.mapEvent` when set (`none` turns events off), else by the month in UTC (`MapEvents.Seasons`: `Christmas` in December); `World.MapEventFor` loads the event's copy where one exists, stacked floors too, and a sunset sky (7) becomes the winter one (`SKY_WINTER`, 11). Behind the world proxy, `GameServer` checks once a minute whether the Nexus's event is still the month's and, when not, asks for one rolling restart (`restart.request`), which kicks nobody; so the Nexus turns Christmas on 1 December and back on 1 January by itself. Without the proxy it changes at the next restart. In the Christmas Nexus a player arriving is greeted with where to find the tree. `wServer.json`'s `mapEvent` is empty now (it said `Halloween`, which has no maps left, and would have overridden the month). *Client:* background 11 is a winter night (`aurorasky::draw_winter`: deep blue bands, the aurora's curtains higher, a moon, a sleigh crossing every 75 s), the islands' undersides in `islands::WINTER`, snow falling everywhere instead of petals (`petals.rs`'s snow mode), and model faces with a `GlowTwinkle0`-`3` material twinkle (`bsk_data::model::twinkle`). A client before this one shows no sky behind the Christmas Nexus (it doesn't know background 11) until it updates. Checked on an isolated stack: the winter sky, snow, the frosted islands, the frozen pond, the greeting and the tree.

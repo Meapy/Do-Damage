@@ -215,9 +215,7 @@
 		<Width>256</Width>
 		<Height>256</Height>
 		<MapJM>Dungeons/Manor of the Immortals.jm</MapJM>
-		<RandomLayout passage="4" corridor="3" keep="Gothic Bookshelf Destructible">
-			<Goal>Lord Ruthven</Goal>
-		</RandomLayout>
+		<RandomLayout generator="Manor"/>
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>
@@ -236,6 +234,7 @@
 		<Width>256</Width>
 		<Height>256</Height>
 		<MapJM>Dungeons/Davy Jones' Locker.jm</MapJM>
+		<RandomLayout generator="Locker"/>
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>

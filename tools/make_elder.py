@@ -115,6 +115,14 @@ SCRIPTED_DUNGEONS = {"ElderShatters", "ElderLostHalls", "ElderCultistHideout", "
                      "ElderCemeteryGates", "ElderCemeteryGraves", "ElderCemeteryFinalBattle"}
 # where the Elder maps go, under source/Shared/resources/worlds
 MAPS_DIR = "Doomed"
+# Dungeons laid out anew from their own rooms (source/Shared/terrain, <RandomLayout generator=>):
+# the Elder copies cover every ground and object their rooms and generator name, not only the
+# fixed map's (which is only used should the generator fail)
+ROOM_SOURCES = {
+    "ElderManor": ("rooms/ManorRooms.cs", "ManorLayout.cs"),
+    "ElderDavy": ("rooms/LockerRooms.cs", "LockerLayout.cs"),
+}
+TERRAIN = os.path.join(ROOT, "source", "Shared", "terrain")
 
 ELDER_HP = 2.0
 # Elder bosses whose health isn't twice the regular one's: the Void Entity's long fight (four
@@ -229,6 +237,21 @@ def map_ids(path):
     grounds = {e["ground"] for e in j["dict"] if e.get("ground")}
     objects = {o["id"] for e in j["dict"] for o in e.get("objs") or []}
     return grounds, objects
+
+
+def room_ids(cls, grounds, objects):
+    """The grounds and objects a generated dungeon's rooms and generator name ("ground|object"
+    cells, and names on their own)."""
+    gs, os_ = set(), set()
+    for f in ROOM_SOURCES.get(cls, ()):
+        for s in re.findall(r'"([^"\n]*)"', open(os.path.join(TERRAIN, f), encoding="utf-8-sig").read()):
+            for part in s.split("|"):
+                part = re.sub(r"@.*$", "", part)
+                if part in grounds:
+                    gs.add(part)
+                elif part in objects:
+                    os_.add(part)
+    return gs, os_
 
 
 def behaviour_ids(name):
@@ -419,6 +442,8 @@ def build():
     by_lower = {k.lower(): v for k, v in objects.items()}
     for cls, (path, behaviours) in sorted(DUNGEONS.items()):
         map_grounds, map_objects = map_ids(path)
+        room_grounds, room_objects = room_ids(cls, grounds, objects)
+        map_grounds, map_objects = map_grounds | room_grounds, map_objects | room_objects
         for gid in sorted(map_grounds):
             if gid == "Empty" or gid.startswith("Elder "):
                 continue
