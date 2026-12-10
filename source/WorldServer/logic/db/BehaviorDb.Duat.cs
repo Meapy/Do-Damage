@@ -41,7 +41,7 @@ namespace WorldServer.logic
             // ---- Kheperu, the Many-Formed ----
             .Init(Kh,
                 new State(
-                    new BossStats(720000, 120, 1.0, DuatPerPlayer, solo: DuatSolo),
+                    new BossStats(792000, 120, 1.0, DuatPerPlayer, solo: DuatSolo),
                     // he comes as he was in the Black Between: the Mysterious One (alt texture 3)
                     new State("Dormant",
                         new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
@@ -275,20 +275,21 @@ namespace WorldServer.logic
             // hits your reflection across its line hits you; now and then out of reach, firing only
             // at the reflections
             .Init("The Mirror of the Ka", Keeper(
-                new BossStats(150000, 70, 1.0, DuatPerPlayer, solo: DuatSolo),
+                new BossStats(262500, 70, 1.0, DuatPerPlayer, solo: DuatSolo),
                 "You never knew yourself at all.",
                 new IStateChildren[] { new Shoot(0, 10, 36, projectileIndex: 0, fixedAngle: 0, rotateAngle: 9, coolDown: 1000) },
                 new MirrorTrial()
             ))
-            // the Hour Keeper (the Orrery): killed before its hours run out; its loops of shots turn
-            // round it like a flower's petals, and each hour runs the last one's kind backwards
+            // the Hour Keeper (the Orrery, smaller than the other arenas): killed before its hours run
+            // out; its loops of shots turn round it like a flower's petals, turning back now and then,
+            // and each hour runs the last one's kind backwards
             .Init("The Hour Keeper", Keeper(
-                new BossStats(110000, 50, 1.0, DuatPerPlayer, solo: DuatSolo),
+                new BossStats(120000, 50, 1.0, DuatPerPlayer, solo: DuatSolo),
                 "Your hours are spent.",
                 new IStateChildren[]
                 {
                     new Shoot(0, 4, 90, projectileIndex: 0, fixedAngle: 0, rotateAngle: 3, coolDown: 150),
-                    new Shoot(14, 1, projectileIndex: 2, coolDown: 1500),
+                    new Shoot(14, 1, projectileIndex: 2, coolDown: 2400),
                 },
                 new HourTrial()
             ))

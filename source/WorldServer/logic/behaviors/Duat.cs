@@ -1367,9 +1367,9 @@ namespace WorldServer.logic.behaviors
     // Wisps of twilight weave down it too, to dodge within it: one to three at a time, every second
     // or so, each from anywhere across the way, a little off straight down, and weaving tight and
     // slow, wide and fast, or between. Everyone on the dais is Silenced all through, and the
-    // beads break armour. Until he's down to the round's mark (HpToSwitch beside it); before the
-    // way is laid he can't be brought more than halfway there. When it ends the floor comes back
-    // as it was and he returns to the middle.
+    // beads break armour. Until he's down to the round's mark (HpToSwitch beside it); until the
+    // way is laid he can't be hurt, so it lasts as long however hard he's hit before. When it ends
+    // the floor comes back as it was and he returns to the middle.
     internal class NarrowWay : Behavior
     {
         private enum Step { Ready, Closing, Way }
@@ -1403,7 +1403,6 @@ namespace WorldServer.logic.behaviors
             public Step Step;
             public int Ms, RingCool = 600, AimCool = 1500, RowCool, WispCool = WispFirst, FlashCool, Rings, Band = -1, Burnt, SilenceCool;
             public bool Lit;
-            public double Floor;                // the health he can't be brought below before the way is laid
             public float GapX, GapTo, Swing;
             public readonly Dictionary<(int X, int Y), ushort> Before = new();
             public readonly List<List<(int X, int Y)>> Squares = new();     // each band's
@@ -1411,14 +1410,9 @@ namespace WorldServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, TickTime time, ref object state)
         {
-            var s = new S();
-            if (host is Enemy e && host.World != null)
-            {
-                var until = DuatRun.Of(host.World).Until;
-                var now = e.Health / (double)e.MaxHealth;
-                s.Floor = e.MaxHealth * (until + Math.Max(0, now - until) / 2);
-            }
-            state = s;
+            state = new S();
+            if (host.World != null)
+                host.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, 300));
         }
 
         protected override void OnStateExit(Entity host, TickTime time, ref object state)
@@ -1456,8 +1450,8 @@ namespace WorldServer.logic.behaviors
             var world = host.World;
             var dt = time.ElapsedMsDelta;
             var dais = DuatLayout.Platform(DuatLayout.Dais);
-            // he can't be brought too far down before the way is laid
-            if (s.Step != Step.Way && e.Health <= s.Floor)
+            // he can't be hurt until the way is laid (Open)
+            if (s.Step != Step.Way)
                 e.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, 300));
             // everyone on the dais Silenced: no healing or teleporting out of the way's walls
             if ((s.SilenceCool -= dt) <= 0)

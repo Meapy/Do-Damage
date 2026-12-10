@@ -122,13 +122,17 @@ namespace WorldServer.logic.behaviors
         // - the Warden of the Seal: a ring of chain round its wardstones, and one round it;
         // - the Weigher of Stars: the scales, a beam across and a pan hanging from each end;
         // - the Mirror of the Ka: its line, north to south, and a ring of silvered glass;
-        // - the Hour Keeper: a clock's face, its hours and two hands;
+        // - the Hour Keeper: a clock's face, its hours and two hands, measured in from the rim (its
+        //   arena is smaller than the others);
         // - the Starwright: nothing, his floor all one iron so his pools stand out on it.
         private void Motif(string platform, string keeper)
         {
             if (!_pieces.TryGetValue(platform, out var squares) || keeper == "The Starwright")
                 return;
             var p = DuatLayout.Platform(platform);
+            // the clock: its face's ring, its hours' marks (from, to, and their middle) and its hands
+            var (face, hoursIn, hoursOut, hoursAt) = (p.R - 4.8f, p.R - 7.4f, p.R - 5.8f, p.R - 6.6f);
+            var hourHand = hoursIn * 5.2f / 7.6f;
             var (name, inlaid) = keeper switch
             {
                 "The Warden of the Seal" => ("Duat Chain Inlay", (Func<float, float, float, bool>)((dx, dy, d) =>
@@ -140,10 +144,10 @@ namespace WorldServer.logic.behaviors
                 "The Mirror of the Ka" => ("Duat Mirror Inlay", (dx, dy, d) =>
                     MathF.Abs(dx) < 0.6f || d is >= 10.2f and < 11.2f),
                 _ => ("Duat Hour Inlay", (dx, dy, d) =>
-                    d is >= 10.2f and < 11.2f
-                    || d is >= 7.6f and < 9.2f && Near(Hour(dx, dy), 0.16f)
-                    || d < 5.2f && Hand(dx, dy, -Math.PI / 2 + Math.PI / 3, 0.6f)   // the hour hand
-                    || d < 7.6f && Hand(dx, dy, -Math.PI / 2 - Math.PI / 6, 0.6f)), // the minute hand
+                    d >= face && d < face + 1
+                    || d >= hoursIn && d < hoursOut && Near(Hour(dx, dy), 0.16f, hoursAt)
+                    || d < hourHand && Hand(dx, dy, -Math.PI / 2 + Math.PI / 3, 0.6f)   // the hour hand
+                    || d < hoursIn && Hand(dx, dy, -Math.PI / 2 - Math.PI / 6, 0.6f)),  // the minute hand
             };
             var tile = _tile(name);
             var inlay = new HashSet<(int, int)>();
@@ -168,7 +172,7 @@ namespace WorldServer.logic.behaviors
             }
             // how far round the clock (0..12) a square is, from twelve
             static double Hour(float dx, float dy) => ((Math.Atan2(dy, dx) + Math.PI / 2) / (Math.PI * 2) * 12 + 12) % 12;
-            static bool Near(double hour, float by) => Math.Abs(hour - Math.Round(hour)) * Math.PI * 2 / 12 * 8.4 < 0.6 + by;
+            static bool Near(double hour, float by, float at) => Math.Abs(hour - Math.Round(hour)) * Math.PI * 2 / 12 * at < 0.6 + by;
             static bool Hand(float dx, float dy, double angle, float half)
             {
                 var (ux, uy) = ((float)Math.Cos(angle), (float)Math.Sin(angle));

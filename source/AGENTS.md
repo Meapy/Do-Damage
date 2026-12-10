@@ -86,7 +86,7 @@ dotnet test source\Tests                                                        
   they've arrived (`DuatConductor.Send`). To get through a keeper's objective by command: `/tq <object>` moves you onto the Weigher's
   feather or heart (carrying it) and then onto the Weigher, and `/smite <radius> <damage>` takes
   a keeper's health down (the Weigher's Judgements, the Hour Keeper's hours; 0 while it can't be
-  hurt). Health is one player's share: the Hour Keeper alone has 66,000, so `/smite 12 17000`
+  hurt). Health is one player's share: the Hour Keeper alone has 72,000, so `/smite 12 15000`
   takes it just past its 80% mark, and a bigger hit crosses two marks at once, cutting the hour
   run back short. `/tq` waits 10 s between uses: one sooner is refused ("Too soon to teleport again!")
   though the command still says "Teleported to...", so put three `/duat` lines between them

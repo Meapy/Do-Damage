@@ -134,6 +134,8 @@ namespace WorldServer.logic.behaviors
     //   the forms all glow one of them, and the petals of the other flash red and go to void for
     //   three seconds (as in the Two Lights: stand on the colour he glows);
     // - Pull, now and then: all four fire slow fans in at the void, staggered.
+    // His first attack is always the Crossfire, and until its streams fly he and his forms can't
+    // be hurt (the forms walk out of him together, so a shot or a blast there struck all four).
     // A third of the way down to the round's mark the forms circle faster and keep up their rings
     // through his attacks; two thirds down, faster again, and both pairs fire Crossfire. Now and
     // then a light shows in the ring: standing in it heals. When it ends the forms slide into the
@@ -171,6 +173,8 @@ namespace WorldServer.logic.behaviors
         private class S
         {
             public int Ms, SilenceCool, GlowCool, SprayCool = 1200, ReverseCool = ReverseMax, Reversing = -1;
+            // whether his forms have fired at each other yet (until then nothing hurts him: Guard)
+            public bool Opened;
             public int Gap = 2500, AtkMs, LightCool = 9000, LightLeft = -1, LightTick, Sprays;
             public double A = Math.PI / 4, Start;
             public int Dir = 1;
@@ -213,6 +217,7 @@ namespace WorldServer.logic.behaviors
             }
             // he splits: four forms walk out of him to their circle, and what's left of him fades
             k.ApplyPermanentConditionEffect(ConditionEffectIndex.Invincible);
+            k.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, GuardMs));
             k.AltTextureIndex = LoneSun;
             DuatUtil.Flash(k, 0xFFFFFFFF);
             DuatUtil.Blast(world, k, 6, 0xFFFFFFFF);
@@ -224,7 +229,29 @@ namespace WorldServer.logic.behaviors
                 f.MakePartOf(k);
                 s.Forms.Add(f);
             }
+            Guard(k, s);
             Share(k, s);
+        }
+
+        // Out of reach, he and his forms, until the forms first fire at each other (renewed every
+        // tick until then), or for good should a form be missing (the Crossfire needs all four)
+        private const int GuardMs = 300;
+
+        private static void Guard(Enemy k, S s)
+        {
+            if (s.Opened)
+                return;
+            if (s.Atk == Attack.Crossfire && s.AtkMs >= CrossWarnMs || s.Split && s.Forms.Count < 4)
+            {
+                s.Opened = true;
+                k.RemoveCondition(ConditionEffectIndex.Invulnerable);
+                foreach (var f in s.Forms)
+                    f.RemoveCondition(ConditionEffectIndex.Invulnerable);
+                return;
+            }
+            k.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, GuardMs));
+            foreach (var f in s.Forms)
+                f.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, GuardMs));
         }
 
         // One health bar: whatever the forms have lost since the last tick (to shots, pets, bleeds,
@@ -299,6 +326,7 @@ namespace WorldServer.logic.behaviors
             var dt = time.ElapsedMsDelta;
             s.Ms += dt;
             s.Forms.RemoveAll(f => f.World != world);
+            Guard(k, s);
             Share(k, s);
             if ((s.SilenceCool -= dt) <= 0)
             {
@@ -448,7 +476,8 @@ namespace WorldServer.logic.behaviors
             if (s.Last != Attack.Pull && Random.Next(4) == 0)
                 options.Add(Attack.Pull);
             options.RemoveAll(a => a == s.Last && a != Attack.Crossfire);
-            s.Atk = options[Random.Next(options.Count)];
+            // the first, always the Crossfire (Guard)
+            s.Atk = s.Opened ? options[Random.Next(options.Count)] : Attack.Crossfire;
             s.AtkMs = 0;
             s.Pair = Random.Next(2);
             s.CollapseRed = s.CollapseVoid = false;
