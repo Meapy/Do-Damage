@@ -2620,8 +2620,8 @@ pub(crate) fn draw_item_marks(ui: &mut Ui, imprints: [u32; 4], corrupted: bool, 
 /// when it's not corrupted.
 pub fn corruption_lines(data: &GameData, item: i32, corruption: [i32; 4], reversed: bool) -> Vec<Line> {
     let mut lines = Vec::new();
-    // any gear the anvil took (Enthroned, or untiered in December), never a Realmforged item
-    if corruption == [0; 4] && !reversed || !data.objects.get(&(item as u16)).is_some_and(|d| !d.xml.has("Realmforged")) {
+    // any gear the anvil took (Enthroned, or untiered and Realmforged in December)
+    if corruption == [0; 4] && !reversed || !data.objects.contains_key(&(item as u16)) {
         return lines;
     }
     lines.push(Line::gap());

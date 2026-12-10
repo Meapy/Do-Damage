@@ -368,8 +368,8 @@ impl World {
         let Some(weapon) = (weapon_type > 0).then(|| data.objects.get(&(weapon_type as u16))).flatten() else {
             return vec![];
         };
-        // imprints work on Enthroned gear only, corruption on any weapon but a Realmforged one
-        // (untiered ones take it in December), as the server has it (`ImprintShot.Of`)
+        // imprints work on Enthroned gear only, corruption on any weapon (untiered and Realmforged
+        // ones take it in December), as the server has it (`ImprintShot.Of`, `Corrupted`)
         let ascended = weapon.xml.has("Ascended");
         let data0 = player.stat_str(STAT_INVENTORY_DATA_0).unwrap_or("");
         let imprints = if ascended || !weapon.xml.has("Realmforged") && (imprint::corruption(data0) != [0; 4] || imprint::reversed(data0)) {
@@ -389,7 +389,10 @@ impl World {
                 (Some("Tesseract"), Some(p)) if realm::awakened(temper) => p.speed * p.lifetime / 1000 + 5,
                 _ => 0,
             };
-            imprint::Shot::realm(temper, self.realm_bond, reach, form == Some("Lion's Pounce"))
+            let mut s = imprint::Shot::realm(temper, self.realm_bond, reach, form == Some("Lion's Pounce"))
+                .corrupted(imprint::corruption(data));
+            s.reversed = imprint::reversed(data);
+            s
         } else {
             imprint::Shot::default()
         };

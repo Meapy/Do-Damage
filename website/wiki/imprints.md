@@ -115,9 +115,11 @@ Corrupted gear has a part of **purple** in its slot's ring, beside its imprints'
 edge when it has none), and its tooltip shows how it has changed.
 
 **At Christmas**, from 1 December to the end of the month, the anvil also corrupts **untiered gear**
-(UTs: weapons, abilities, armour and rings with no tier), whether or not you wear it. A UT corrupted
-then keeps its corruption afterwards, wherever it goes; only the anvil stops taking UTs on 1 January.
-Untiered gear never takes imprints.
+(UTs: weapons, abilities, armour and rings with no tier) and **Realmforged** items, whether or not you
+wear them. A Realmforged weapon's corruption works on top of its temper and the Realm Bond, and a
+Realmforged item keeps it when you temper it or change its form; forging a Realmforged item from a
+corrupted UT starts it fresh. What a piece gets then stays afterwards, wherever it goes; only the anvil
+stops taking UTs and Realmforged items on 1 January. Neither takes imprints.
 
 ## Every imprint
 

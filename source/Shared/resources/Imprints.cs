@@ -166,7 +166,8 @@ namespace Shared.resources
 
         // and its corruption (Corruption.cs), after the imprints: damage by its percent, range by its
         // percent, rate of fire by twice its percent. Imprints work on Enthroned gear only; corruption
-        // on any weapon the Cosmic Anvil took (untiered ones too, in December: CorruptHandler.Takes).
+        // on any weapon the Cosmic Anvil took (untiered ones too, in December: CorruptHandler.Takes;
+        // a Realmforged one's through Realm and Corrupted).
         public static ImprintShot Of(int[] imprints, Item weapon, int[] corruption = null)
         {
             if (weapon == null || weapon.Realmforged)
@@ -228,6 +229,19 @@ namespace Shared.resources
                 rangeTenths = (int)(p.Speed * p.LifetimeMS / 1000) + extraTenths;
             }
             return new ImprintShot(RealmLines.WeaponDamagePercents(temper, bond), 100, rangeTenths, false, false, 1);
+        }
+
+        // these shots with a corruption on top (Corruption.cs): damage by its percent, range by its
+        // percent, rate of fire by twice its percent (a corrupted Realmforged weapon's, after its
+        // temper and the Realm Bond)
+        public ImprintShot Corrupted(int[] corruption)
+        {
+            if (!Corruption.Any(corruption))
+                return this;
+            var c = Corruption.Of(corruption);
+            var damage = c[Corruption.Damage] != 0 ? DamagePercents.Append(100 + c[Corruption.Damage]).ToArray() : DamagePercents;
+            return new ImprintShot(damage, RangePercent * (100 + c[Corruption.Range]) / 100, RangeTenths, NoPierce, Gathered,
+                RateMult * (1 + 2 * c[Corruption.RateOfFire] / 100f));
         }
 
         // an ability's own shots at `percent` of their damage (a tempered Realmforged ability)

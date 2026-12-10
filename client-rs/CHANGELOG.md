@@ -27,6 +27,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### The Black Between
 - **The Vial of Cascading Dusk's poison stacks:** each splash's poison now ticks on its own, as every other poison's does, so throwing the vial again adds to the poison already on an enemy rather than replacing what it still had to do.
 - **The family's and the Duat's whites are listed as untiered gear:** the wiki shows them among the UTs, with who drops them, not under future additions, and the Collection has them, the Black Between's six and the Duat's seven.
+- **Realmforged items at the Cosmic Anvil for Christmas:** until the end of December the anvil corrupts Realmforged items too, as it does UTs. A Realmforged weapon's corruption adds to its temper and the Realm Bond, and stays after Christmas.
 
 ### Dungeons
 - **The Manor of the Immortals, finished:** Lord Ruthven throws four coffins round his hall and flies unseen from corner to corner, open to hurt only once he lands; at half health his coffins open while he can't be hurt, and with them broken he circles the middle. Armor Guards turn as they shoot and leave their helmets to hunt on, and the Manor is laid out anew each visit, rooms and branches on the way to his hall: in about a third of runs breakable shelves in a room's north wall hide a treasure room with a Coffin (Nosferatu and bats inside), and closets of shelves hide a Nosferatu or a smaller Coffin Deux.
