@@ -329,9 +329,15 @@ and the old one keeps what doesn't need speed:
   ```
 
   Without `BSK_CA` the client refuses the test certificate ("UnknownIssuer"), as it should.
-- **The RSA key** that encrypts the password in the Hello (`source/WorldServer/networking/RSA.cs`)
-  is the well-known upstream pair, so it hides nothing from anyone who looks it up. Over wss it
-  doesn't matter (TLS covers the Hello); it was left as it is so old clients keep working.
+- **The Hello key:** since 2.7.3 the Hello's email and password are sealed with a key the
+  servers make for themselves (RSA 2048, OAEP), kept in Redis as `helloKey` and never in git;
+  `/char/list` hands its public half to clients. Older clients use the legacy key in
+  `source/WorldServer/networking/RSA.cs`, the well-known upstream pair that hides nothing, and the
+  world server still opens those. Over wss it matters less (TLS covers the Hello), but the
+  gateway's hop to another world server (`other_worlds`, plain TCP) and desktop clients built
+  without `/api` aren't covered by TLS. The account server's port 8080 and the world server's
+  2051 are still open to the internet for older clients, which send the password there
+  unencrypted: close them once none are left.
 
 **Updating:** merge the release into `main`; GitHub deploys it (see "Deploying from GitHub").
 From this PC, as a fallback: `python deploy\deploy.py`. It replaces only what changed, and nobody
@@ -737,6 +743,22 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **No password kept by "Remember me", and Hello's own key** (2026-12-09, 2.7.3; reported by a
+  player: the Hello key's private half was in the repository, and the client kept the password in
+  plain text). `Shared/database/LoginTokens.cs`: `/account/token` gives a sign-in token
+  (`bsk1.` and 32 random bytes) for the password, which the client keeps in its place; Redis keeps
+  only its SHA-256 (`loginTokens.<account>`, 90 days from its last use, 20 an account), and
+  `Database.Verify` takes it wherever it takes the password except `changePassword` and
+  `/account/token` (`allowToken`). `Database.ChangePassword` (the client, a guest registering,
+  the Discord bot's `/resetpassword`) ends all of an account's tokens; `/account/forgetToken`
+  ends one (signing out). The client swaps a password an older version kept for a token at the
+  next sign-in, forgets a kept login the server turns down ("You've been signed out"), and keeps
+  the guest login (`guest.txt`) as before, its password being a random one of the server's.
+  `Shared/database/HelloKey.cs`: the servers make an RSA 2048 key once into Redis (`helloKey`),
+  `/char/list` gives its public half (`<HelloKey>`) once every world server running reports
+  `ServerInfo.helloKey` (a rolling deploy's old slot holds it back), and the client seals Hello's email and
+  password with it (OAEP SHA-256, marked `k2:`); the world server still opens the legacy key's
+  (`RSA.cs`) for older clients, and answers any Hello that won't open as a wrong password.
 - **Every item's tooltip in one standard** (2026-12-09, 2.7.3; the Rust client's `itemtip.rs`,
   `hud.rs` `slot_type_name`, `forge.rs`; every item XML in both copies; `tools/wiki_gear.py`,
   `tools/build_wiki.py`, `website/style.css`; the content generators `build_ascended_items.py`,

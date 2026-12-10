@@ -74,6 +74,10 @@ namespace WorldServer.core
             Resources = new Resources(Configuration.serverSettings.resourceFolder, true, true);
             DamageEvent = new DamageEvent(Configuration.serverSettings, Resources.GameData);
             Database = new Database(Resources, Configuration);
+            // read (or made) now rather than at the first Hello; the account server hands it out
+            // once every world server says it opens Hellos sealed with it
+            _ = Database.HelloKey;
+            Configuration.serverInfo.helloKey = true;
             Marketplace = new core.market.Marketplace(this);
             GoldNews = new GoldNews(this);
             MarketSweeper = new MarketSweeper(Marketplace);

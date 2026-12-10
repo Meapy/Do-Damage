@@ -245,9 +245,12 @@ fn remove_old(dir: &Path) {
 pub struct Resume {
     /// The version handing over.
     pub from_version: String,
-    /// The signed-in account (empty: none).
+    /// The signed-in account (empty: none), with its password or sign-in token.
     pub email: String,
     pub password: String,
+    /// The servers' key for Hello (`CharList::hello_key`); none from versions before 2.7.3.
+    #[serde(default)]
+    pub hello_key: String,
     /// In the game: the world to go into.
     pub game: Option<ResumeGame>,
     pub window: WindowState,

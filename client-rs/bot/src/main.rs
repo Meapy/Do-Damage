@@ -227,7 +227,9 @@ fn run(args: Args) -> Result<(), String> {
     let mut socket = GameSocket::connect(&target);
     let started = Instant::now();
     let now = || started.elapsed().as_millis() as i32;
-    let (guid, password) = (login::encrypt(&email), login::encrypt(&password));
+    // sealed with the servers' key from the character list (the legacy key from an older server)
+    log::info!("Hello sealed with {}", if list.hello_key.is_empty() { "the legacy key" } else { "the servers' key" });
+    let (guid, password) = (login::seal(&list.hello_key, &email), login::seal(&list.hello_key, &password));
     let hello = |game_id: i32, key_time: i32, key: Vec<u8>| HelloParams {
         build_version: login::BUILD_VERSION.into(),
         game_id,

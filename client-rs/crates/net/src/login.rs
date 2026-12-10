@@ -1,40 +1,64 @@
-//! Hello carries the account name and password RSA-encrypted (PKCS#1 v1.5) and base64-encoded,
-//! with the public half of the key in the world server's `networking/RSA.cs`
-//! (`Parameters.RSA_PUBLIC_KEY` in the AIR client).
+//! Hello carries the account name and password sealed for the world server, base64-encoded.
+//!
+//! - A server that gives its own key in `/char/list` (`<HelloKey>`: RSA 2048, base64 DER
+//!   SubjectPublicKeyInfo, kept by the servers in Redis and never in the repository) gets them
+//!   sealed with it, RSA-OAEP with SHA-256, marked `k2:` (the server's `Shared/database/HelloKey.cs`).
+//! - Otherwise the legacy key below (PKCS#1 v1.5; `Parameters.RSA_PUBLIC_KEY` in the AIR client,
+//!   its private half the world server's `networking/RSA.cs`). That private half has long been
+//!   public, so it hides nothing: only the connection's own encryption (the gateway's wss) does.
 
 use base64::Engine;
 use rsa::pkcs8::DecodePublicKey;
-use rsa::{Pkcs1v15Encrypt, RsaPublicKey};
+use rsa::{Oaep, Pkcs1v15Encrypt, RsaPublicKey};
 
-const PUBLIC_KEY: &str = "-----BEGIN PUBLIC KEY-----
+const LEGACY_KEY: &str = "-----BEGIN PUBLIC KEY-----
 MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDTa2VXtjKzQ8HO2hCRuXZPhezl
 0HcWdO0QxUhz1b+N5xJIXjvPGYpawLnJHgVgjcTI4dqDW9sthI3hEActKdKV6Zm/
 dpPMuCvgEXq1ajOcr8WEX+pDji5kr9ELH0iZjjlvgfzUiOBI6q4ba3SRYiAJFgOo
 e1TCC1sDk+rDZEPcMwIDAQAB
 -----END PUBLIC KEY-----";
 
+/// What marks a field sealed with the server's own key.
+const SEALED: &str = "k2:";
+
 /// The `GAME_VERSION` the world server expects in Hello (`Parameters.as`).
 pub const BUILD_VERSION: &str = "1.0.0";
 
-/// Encrypt for Hello. An empty string stays empty, as the server expects.
-pub fn encrypt(text: &str) -> String {
+/// Seal for Hello: with the server's key (`hello_key`, `CharList::hello_key`) when it gave one,
+/// else the legacy key. An empty string stays empty, as the server expects.
+pub fn seal(hello_key: &str, text: &str) -> String {
     if text.is_empty() {
         return String::new();
     }
-    let key = RsaPublicKey::from_public_key_pem(PUBLIC_KEY).expect("built-in key parses");
+    let b64 = base64::engine::general_purpose::STANDARD;
+    let server_key = b64
+        .decode(hello_key.trim())
+        .ok()
+        .and_then(|der| RsaPublicKey::from_public_key_der(&der).ok());
+    if let Some(key) = server_key {
+        match key.encrypt(&mut rand::thread_rng(), Oaep::new::<sha2::Sha256>(), text.as_bytes()) {
+            Ok(data) => return format!("{SEALED}{}", b64.encode(data)),
+            Err(e) => log::warn!("sealing for Hello with the server's key: {e}; using the legacy key"),
+        }
+    } else if !hello_key.is_empty() {
+        log::warn!("the server's Hello key doesn't read; using the legacy key");
+    }
+    let key = RsaPublicKey::from_public_key_pem(LEGACY_KEY).expect("built-in key parses");
     let data = key
         .encrypt(&mut rand::thread_rng(), Pkcs1v15Encrypt, text.as_bytes())
         .expect("account names and passwords fit one RSA block");
-    base64::engine::general_purpose::STANDARD.encode(data)
+    b64.encode(data)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use rsa::pkcs1::DecodeRsaPrivateKey;
+    use rsa::pkcs8::EncodePublicKey;
 
-    /// The private key from the world server's RSA.cs, to check our output decrypts there.
-    const SERVER_KEY: &str = "-----BEGIN RSA PRIVATE KEY-----
+    /// The legacy key's private half, public long since (the world server's RSA.cs), to check
+    /// that what older servers expect still opens there.
+    const LEGACY_PRIVATE: &str = "-----BEGIN RSA PRIVATE KEY-----
 MIICXgIBAAKBgQDTa2VXtjKzQ8HO2hCRuXZPhezl0HcWdO0QxUhz1b+N5xJIXjvP
 GYpawLnJHgVgjcTI4dqDW9sthI3hEActKdKV6Zm/dpPMuCvgEXq1ajOcr8WEX+pD
 ji5kr9ELH0iZjjlvgfzUiOBI6q4ba3SRYiAJFgOoe1TCC1sDk+rDZEPcMwIDAQAB
@@ -51,11 +75,30 @@ aaLMuU/Y0INAj0MidC1vxVhS69+ceUK9WDxuAGULPYDYNw==
 -----END RSA PRIVATE KEY-----";
 
     #[test]
-    fn server_key_decrypts_it() {
-        let private = rsa::RsaPrivateKey::from_pkcs1_pem(SERVER_KEY).unwrap();
-        let sealed = base64::engine::general_purpose::STANDARD.decode(encrypt("someone@example.com")).unwrap();
-        let opened = private.decrypt(Pkcs1v15Encrypt, &sealed).unwrap();
-        assert_eq!(opened, b"someone@example.com");
-        assert_eq!(encrypt(""), "");
+    fn without_a_server_key_the_legacy_key() {
+        let private = rsa::RsaPrivateKey::from_pkcs1_pem(LEGACY_PRIVATE).unwrap();
+        for given in ["", "not a key"] {
+            let sealed = seal(given, "someone@example.com");
+            assert!(!sealed.starts_with(SEALED));
+            let opened = private.decrypt(Pkcs1v15Encrypt, &base64::engine::general_purpose::STANDARD.decode(sealed).unwrap()).unwrap();
+            assert_eq!(opened, b"someone@example.com");
+        }
+        assert_eq!(seal("", ""), "");
+    }
+
+    #[test]
+    fn with_the_server_key_only_it_opens() {
+        // as the server makes it (RSA 2048) and gives it (base64 DER SubjectPublicKeyInfo)
+        let private = rsa::RsaPrivateKey::new(&mut rand::thread_rng(), 2048).unwrap();
+        let given = base64::engine::general_purpose::STANDARD.encode(private.to_public_key().to_public_key_der().unwrap().as_bytes());
+        let sealed = seal(&given, "bsk1.a-token");
+        let data = base64::engine::general_purpose::STANDARD.decode(sealed.strip_prefix(SEALED).expect("marked")).unwrap();
+        assert_eq!(private.decrypt(Oaep::new::<sha2::Sha256>(), &data).unwrap(), b"bsk1.a-token");
+        // not with the legacy key's padding, nor by anyone else
+        assert!(private.decrypt(Pkcs1v15Encrypt, &data).is_err());
+        let legacy = rsa::RsaPrivateKey::from_pkcs1_pem(LEGACY_PRIVATE).unwrap();
+        assert!(legacy.decrypt(Oaep::new::<sha2::Sha256>(), &data).is_err());
+        assert_ne!(seal(&given, "bsk1.a-token"), seal(&given, "bsk1.a-token"));
+        assert_eq!(seal(&given, ""), "");
     }
 }

@@ -280,6 +280,12 @@ dotnet test source\Tests                                                        
   (account 1) is the throwaway test account, used on the isolated copy.
 - **Keep these key names**, they hold live data: the Arena leaderboard `doomed.arenaLeaderboard`,
   `/gear` claims `doomed.gearClaimed`.
+- **Signing in:** `logins` maps upper-case emails to the account id and password hash (PBKDF2);
+  `loginFails.<EMAIL>` counts wrong passwords (15 minutes). "Remember me" tokens
+  (`Shared/database/LoginTokens.cs`) are `loginTokens.<account>` hashes, each token's SHA-256 to
+  its last use (90 days); a password change deletes the account's. `helloKey` is the private key
+  Hellos are sealed with (`HelloKey.cs`, made by the first server to start): never in git, and
+  don't delete it while servers run (clients hold its public half from `/char/list`).
 - **Discord links** (`Shared/database/DiscordLinks.cs`): the account's `discordId`, `discordName`,
   `discordReward`, the hash `discord.accounts` and the sets `discord.rewarded` and
   `discord.unlinked`; only the account server writes them, straight to Redis.

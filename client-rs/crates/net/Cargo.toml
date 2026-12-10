@@ -14,6 +14,8 @@ log.workspace = true
 rand = "0.8"
 roxmltree = "0.20"
 rsa = { version = "0.9", features = ["pem"] }
+# OAEP's hash, sealing Hello with the server's own key (`login.rs`)
+sha2 = "0.10"
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 # The account server over http(s), the game over wss through the gateway, with one rustls setup.

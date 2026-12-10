@@ -5,7 +5,7 @@
 //!   which forwards the bytes to the world server: always in a browser, and on the desktop when
 //!   the account server is a site's `/api` (wss, through its Caddy). Otherwise TCP straight to the
 //!   world server.
-//! - [`login::encrypt`]: the RSA encryption Hello needs for the account name and password.
+//! - [`login::seal`]: the RSA encryption Hello needs for the account name and password.
 //!
 //! Nothing here blocks: requests and sockets are polled once per frame.
 
