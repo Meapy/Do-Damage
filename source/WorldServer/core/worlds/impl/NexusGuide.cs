@@ -14,7 +14,9 @@ namespace WorldServer.core.worlds.impl
     // on the pond round the spawn's island, a new wave only once every duck of the last one has
     // been shot down. The bot is Doomed Realms' pet, its pet behaviour cleared so it stands still;
     // the ducks (`NG XP Duck`, tools/build_nexus_garden.py) have the testing objects' XP Gift's
-    // numbers: 600 HP, no attacks, the usual kill experience. Halfway between the
+    // numbers: 600 HP, no attacks, the usual kill experience. At Christmas the pond is frozen
+    // (MapEvents, tools/build_nexus_christmas.py): the ducks waddle on its ice instead, in Santa
+    // hats (`NX XP Duck`, the same numbers). Halfway between the
     // gift checks, every ten minutes too, it opens a portal to a random dungeon south of the
     // spawn, which stays until the next one replaces it or its dungeon is cleared. Players inside
     // stay: a dungeon lives while it has players, whatever happens to its portal.
@@ -23,6 +25,9 @@ namespace WorldServer.core.worlds.impl
         private const string BOT = "Support Bot";
         // the XP gifts: ducks swimming in the pond round the spawn's island (tools/build_nexus_garden.py)
         private const string GIFT = "NG XP Duck";
+        // at Christmas, on the frozen pond (`ICE`, tools/build_nexus_christmas.py)
+        private const string CHRISTMAS_GIFT = "NX XP Duck";
+        private const string ICE = "NX Ice";
         private const string NAME = "#Support Bot";
         private const int GIFT_COUNT = 100;
         private const float GIFT_INTERVAL = 300f;   // seconds
@@ -238,9 +243,13 @@ namespace WorldServer.core.worlds.impl
         }
 
         // GIFT_COUNT ducks, each on its own open tile of the pond (no object on it) round the island,
-        // on the spawn's floor
+        // on the spawn's floor: its water, or at Christmas its ice
         private void SpawnGifts()
         {
+            var christmas = _world.MapEvent == MapEvents.Christmas;
+            var data = _world.GameServer.Resources.GameData;
+            var gift = christmas && data.IdToObjectType.ContainsKey(CHRISTMAS_GIFT) ? CHRISTMAS_GIFT : GIFT;
+            var ice = christmas && data.IdToTileType.TryGetValue(ICE, out var iceType) ? iceType : (ushort)0xFFFF;
             var tiles = new List<(int X, int Y)>();
             var map = _world.Levels?[_pondLevel] ?? _world.Map;
             var (cx, cy) = _centre;
@@ -252,16 +261,16 @@ namespace WorldServer.core.worlds.impl
                         continue;
                     if (((int)_botSpot.X == x && (int)_botSpot.Y == y) || ((int)_portalSpot.X == x && (int)_portalSpot.Y == y))
                         continue;
-                    var desc = _world.GameServer.Resources.GameData.Tiles[map[x, y].TileId];
-                    if (!desc.NoWalk && desc.Sink)
+                    var desc = data.Tiles[map[x, y].TileId];
+                    if (!desc.NoWalk && (desc.Sink || map[x, y].TileId == ice))
                         tiles.Add((x, y));
                 }
             var z = _world.Levels == null ? (float?)null : _pondLevel * _world.LevelHeight;
             foreach (var (x, y) in tiles.OrderBy(_ => Random.Shared.Next()).Take(GIFT_COUNT))
             {
-                var gift = _world.CreateNewEntity(GIFT, x + 0.5f, y + 0.5f, z);
-                if (gift != null)
-                    _gifts.Add(gift);
+                var duck = _world.CreateNewEntity(gift, x + 0.5f, y + 0.5f, z);
+                if (duck != null)
+                    _gifts.Add(duck);
             }
             if (_gifts.Count > 0)
                 SayNear($"{_gifts.Count} XP ducks on the pond! Shoot them for experience.");

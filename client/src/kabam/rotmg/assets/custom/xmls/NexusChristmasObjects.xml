@@ -268,6 +268,49 @@
 		<ShadowSize>0</ShadowSize>
 		<Static />
 	</Object>
+	<Object type="0xD51E" id="NX XP Duck">
+		<DisplayId>XP Duck</DisplayId>
+		<Group>Evaluators</Group>
+		<Enemy />
+		<Class>Character</Class>
+		<Texture>
+			<File>nexusChristmas8x8</File>
+			<Index>0xeb</Index>
+		</Texture>
+		<Animation prob="1.0" period="1.2" periodJitter="1.0">
+			<Frame time="0.25">
+				<Texture>
+					<File>nexusChristmas8x8</File>
+					<Index>0xeb</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.25">
+				<Texture>
+					<File>nexusChristmas8x8</File>
+					<Index>0xec</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.25">
+				<Texture>
+					<File>nexusChristmas8x8</File>
+					<Index>0xed</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>nexusChristmas8x8</File>
+					<Index>0xeb</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<HitSound>monster/chicken_hit</HitSound>
+		<DeathSound>monster/chicken_death</DeathSound>
+		<MaxHitPoints>600</MaxHitPoints>
+		<Size>90</Size>
+		<Defense>0</Defense>
+		<Exp>4200</Exp>
+		<NoMiniMap />
+	</Object>
 	<Object type="0xD50C" id="NX Snowy Black Pine">
 		<Class>GameObject</Class>
 		<RandomTexture>
@@ -539,19 +582,19 @@
 		<RandomTexture>
 			<Texture>
 				<File>nexusChristmas8x8</File>
-				<Index>0xeb</Index>
-			</Texture>
-			<Texture>
-				<File>nexusChristmas8x8</File>
-				<Index>0xec</Index>
-			</Texture>
-			<Texture>
-				<File>nexusChristmas8x8</File>
-				<Index>0xed</Index>
-			</Texture>
-			<Texture>
-				<File>nexusChristmas8x8</File>
 				<Index>0xee</Index>
+			</Texture>
+			<Texture>
+				<File>nexusChristmas8x8</File>
+				<Index>0xef</Index>
+			</Texture>
+			<Texture>
+				<File>nexusChristmas8x8</File>
+				<Index>0xf0</Index>
+			</Texture>
+			<Texture>
+				<File>nexusChristmas8x8</File>
+				<Index>0xf1</Index>
 			</Texture>
 		</RandomTexture>
 		<Size>100</Size>
@@ -562,7 +605,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>nexusChristmas8x8</File>
-			<Index>0xef</Index>
+			<Index>0xf2</Index>
 		</Texture>
 		<Size>100</Size>
 		<ShadowSize>60</ShadowSize>

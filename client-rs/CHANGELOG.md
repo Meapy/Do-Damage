@@ -63,6 +63,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Fixes
 - **A ghost's death stays as it was paid:** waiting as a ghost at your grave no longer goes on earning fame, kills and quest progress from the fights around it, which then showed on the death's Legends page beside a total that didn't count them.
+- **The XP ducks are back in the Christmas Nexus:** the pond froze over and the ducks went with it; now they waddle on the ice in Santa hats and red scarves, with the same experience and potions.
 - **No health potion wasted while Sick:** drinking a potion that only heals while you're Sick, when it would heal nothing, is refused and leaves the potion where it was; potions that do more, such as Holy Water, still work.
 
 ## 2.7.2 (2026-12-09)

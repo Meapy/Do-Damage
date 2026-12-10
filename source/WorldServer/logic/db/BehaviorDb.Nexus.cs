@@ -14,6 +14,12 @@ namespace WorldServer.logic
                 new State(),
                 new ItemLoot("Health Potion", 0.25),
                 new ItemLoot("Magic Potion", 0.25)
+            )
+            // and at Christmas, in Santa hats on the frozen pond (tools/build_nexus_christmas.py)
+            .Init("NX XP Duck",
+                new State(),
+                new ItemLoot("Health Potion", 0.25),
+                new ItemLoot("Magic Potion", 0.25)
             );
     }
 }

@@ -23,6 +23,7 @@ only what it looks like changes:
   model as the garden's buildings are, `GREAT_TREE_BLOCKS` round its trunk), the azaleas holly; the summer's flowers, petals, lilies and frogs gone, drifts of snow instead;
 - snow settled on the rest of the garden's scenery (`snowy`: lanterns, pines, bamboo, boulders,
   benches, banners, the Arena's dummies and racks, the bar's stools and the telescope);
+- the XP ducks in Santa hats and scarves, waddling on the frozen pond (`DUCK`);
 - presents, snowmen, holly and candy canes about the islands (`scatter`), candy canes along the
   paths, and two grand lit firs either side of the spawn's south path (`GRAND_FIRS`).
 The Rust client draws a winter night over it (MapInfo's background `SKY_WINTER` while the
@@ -80,6 +81,9 @@ MODELS = {GREAT_TREE: (X.great_tree_model, "nexusChristmasGreatTree.obj", 0.16)}
 GREAT_TREE_BLOCKS = 3.4
 PRESENT, PRESENTS, SNOWMAN, CANDY_CANE, HOLLY, DRIFT = (
     "NX Present", "NX Present Pile", "NX Snowman", "NX Candy Cane", "NX Holly", "NX Snow Drift")
+# the XP ducks at Christmas (NexusGuide puts them on the frozen pond while this map plays): the
+# garden's duck (`NG XP Duck`) in a Santa hat and scarf, with its numbers
+DUCK = "NX XP Duck"
 # objects that turn into others: a list to pick from, None for nothing
 TREES = {
     bi.SAKURA: [FIR, FIR, LIT_FIR, LIT_FIR_2],
@@ -255,6 +259,16 @@ def build_art(used_grounds):
     scenery(CANDY_CANE, 16, [X.candy_cane(1)], "Candy Cane", shadow=30)
     scenery(HOLLY, 16, [X.holly(k) for k in (1, 2, 3)], "Holly")
     scenery(DRIFT, 8, [X.snow_drift(k) for k in (1, 2, 3)], "Snow", block=False, plain=True)
+
+    # the XP duck: the garden's (its numbers, sounds and animation), its pictures the Christmas one's
+    o = copy.deepcopy(source_objects()[garden.DUCK])
+    o.set("id", DUCK)
+    o.set("type", types.get("objects", DUCK))
+    cells = [sheets[8].add(X.xp_duck(f)) for f in range(3)]
+    for tex, cell in zip(o.iter("Texture"), cells[:1] + cells + cells[:1]):
+        tex.find("File").text = SHEETS[8][0]
+        tex.find("Index").text = "0x%02x" % cell
+    object_xml.append(o)
 
     # the garden's scenery with snow on it: the same object, its pictures snowcapped
     pictures = source_sheets()
