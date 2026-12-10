@@ -21,16 +21,16 @@ namespace WorldServer.core.commands
             {
                 var db = player.GameServer.Database;
                 var week = ChampionCache.Week;
-                player.SendInfo("Hard Mode week: the 10 Hard Mode characters that earn the most fame this week are paid fame when it ends (100, 75, 75, 50, 50, 40, 30, 20, 10, 10).");
+                player.SendInfo("Hard Mode week: the 10 Hard Mode characters that earn the most fame this week are paid gold when it ends (100, 75, 75, 50, 50, 40, 30, 20, 10, 10).");
                 var top = DbHardModeWeek.Top(db.Conn, week);
                 if (top.Count == 0)
                     player.SendInfo("   No Hard Mode character has earned fame this week yet.");
                 for (var i = 0; i < top.Count; i++)
-                    player.SendInfo($"   {i + 1}. {Describe(player, top[i].AccountId, top[i].CharId)}: {top[i].Fame:N0} fame (pays {DbHardModeWeek.Rewards[i]})");
+                    player.SendInfo($"   {i + 1}. {Describe(player, top[i].AccountId, top[i].CharId)}: {top[i].Fame:N0} fame (pays {DbHardModeWeek.Rewards[i]} gold)");
 
                 var last = DbHardModeWeek.PaidWinners(db.Conn, week - 1);
                 if (last.Count > 0)
-                    player.SendInfo("Last week: " + string.Join(", ", last.Select((w, i) => $"{i + 1}. {Describe(player, w.AccountId, w.CharId)} (+{w.Reward})")));
+                    player.SendInfo("Last week: " + string.Join(", ", last.Select((w, i) => $"{i + 1}. {Describe(player, w.AccountId, w.CharId)} (+{w.Reward} gold)")));
 
                 if (player.IsHardMode)
                 {

@@ -11,7 +11,7 @@ blurb: A character that finds everything itself and can't come back, for more fa
 > - Pick **Hard Mode** on a class's page when you make a character. It can never be changed.
 > - **Self-found:** no trading, no Marketplace, no shops, no public bags, nothing out of any vault.
 > - **Death is final:** nothing resurrects it, and its pet does half as much.
-> - In return: **fame at death x1.5**, **white bags twice as likely**, a better death spin, **Hard Mode marks** that change your star, and the **weekly top 10** paid up to 100 fame.
+> - In return: **fame at death x1.5**, **white bags twice as likely**, a better death spin, **Hard Mode marks** that change your star, and the **weekly top 10** paid up to 100 gold.
 
 A **Hard Mode** character plays the game alone with what it finds. Everything it wears it looted,
 forged or dropped itself; nothing comes to it from another player or from your other characters.
@@ -78,10 +78,10 @@ Marks never change your star's colour. They change its shape, for everyone to se
 
 ## The weekly top 10
 
-Each week the **10 Hard Mode characters that earn the most fame** are paid fame to their accounts
-when the week ends:
+Each week the **10 Hard Mode characters that earn the most fame** are paid **gold** to their
+accounts when the week ends:
 
-| Place | Fame |
+| Place | Gold |
 |---|---|
 | 1st | 100 |
 | 2nd and 3rd | 75 |

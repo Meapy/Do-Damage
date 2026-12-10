@@ -15,7 +15,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ## Unreleased
 
 ### Hard Mode
-- **Hard Mode characters:** pick Hard Mode on a class's page when you make a character. It finds everything itself: no trading, no Marketplace, no shops, only the bags it finds or drops, and nothing out of any vault. It can keep 8 items in your vault, sealed until it dies; its pet does half as much, and its death is final. In return its fame at death counts 1.5 times, white bags drop for it twice as often, its death spin is a tier better, and the 10 Hard Mode characters that earn the most fame each week are paid 10 to 100 fame. `/hardmode` shows the week's board.
+- **Hard Mode characters:** pick Hard Mode on a class's page when you make a character. It finds everything itself: no trading, no Marketplace, no shops, only the bags it finds or drops, and nothing out of any vault. It can keep 8 items in your vault, sealed until it dies; its pet does half as much, and its death is final. In return its fame at death counts 1.5 times, white bags drop for it twice as often, its death spin is a tier better, and the 10 Hard Mode characters that earn the most fame each week are paid 10 to 100 gold. `/hardmode` shows the week's board.
 - **Hard Mode marks:** five a class, at 200 to 20,000 base fame on a Hard Mode character. They change your star's shape, never its colour: an iron rim, the Ironclad spikes once a class has all five, an iron crown, then a light running round its edges.
 
 ### The Duat

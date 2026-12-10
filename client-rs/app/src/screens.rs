@@ -2942,7 +2942,7 @@ fn hard_rules(ui: &mut Ui, r: [f32; 4], s: f32, best: i32, class: &str) {
         tr("Fame at death x1.5"),
         tr("White bags twice as likely"),
         tr("A better death spin"),
-        tr("Weekly top 10: up to 100 fame"),
+        tr("Weekly top 10: up to 100 gold"),
         tr("Hard Mode marks: an iron star"),
     ];
     let dot = |ui: &mut Ui, cx: f32, cy: f32, good: bool| {

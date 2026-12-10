@@ -6,7 +6,7 @@ using Xunit;
 namespace Tests
 {
     // The Hard Mode week (DbHardModeWeek): the ten Hard Mode characters that earned the most fame
-    // are paid 100, 75, 75, 50, 50, 40, 30, 20, 10, 10, once.
+    // are paid 100, 75, 75, 50, 50, 40, 30, 20, 10, 10 gold, once.
     public class HardModeWeekTests : IClassFixture<MarketRedis>
     {
         private readonly IDatabase _db;

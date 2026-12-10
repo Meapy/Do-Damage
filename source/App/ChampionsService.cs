@@ -49,7 +49,7 @@ namespace App
             {
                 var week = QuestPeriods.WeekKey(DbChampions.Now(DbChampions.ReadClockHours(db))) - 1;
                 foreach (var w in Shared.database.leaderboard.DbHardModeWeek.Pay(_core.Database, week))
-                    Log.Info($"Hard Mode week {week}: account {w.AccountId} (character {w.CharId}, {w.Fame} fame) paid {w.Reward} fame");
+                    Log.Info($"Hard Mode week {week}: account {w.AccountId} (character {w.CharId}, {w.Fame} fame) paid {w.Reward} gold");
             }
             catch (Exception e)
             {

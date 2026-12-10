@@ -760,7 +760,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     star's stage go out as stat 234 (`HardMode.StatValue`) and the char list's `<HardBest>`.
   - The weekly top 10 (`hardmode:week:<week>`, the champions' week and clock), paid once by the
     account server's `ChampionsService` (`hardmode:paid:<week>`) 100, 75, 75, 50, 50, 40, 30, 20,
-    10, 10 fame; winners kept in `hardmode:winners:<week>` for `/hardmode`.
+    10, 10 gold; winners kept in `hardmode:winners:<week>` for `/hardmode`.
 
 - **The Duat's keepers and Kheperu retuned; no health potion spent while Sick** (2026-12-10, 2.7.3;
   `tools/build_duat.py`, `DuatKeepers.cs`, `DuatMap.cs` `Motif`, `Duat.cs` `NarrowWay`,

@@ -40,7 +40,7 @@ Tick a box when it is built and tested.
   (`HardMode.VaultSpace`, `HardModeRules.SealedCount`); `/hardmode` shows how many.
 - [x] The weekly top 10: the Hard Mode characters that earn the most base fame in the champions'
   week (`DbHardModeWeek`, `hardmode:week:<week>`) are paid 100, 75, 75, 50, 50, 40, 30, 20, 10, 10
-  fame (10th place given 10 too) by the account server's `ChampionsService`, once
+  gold (10th place given 10 too) by the account server's `ChampionsService`, once
   (`hardmode:paid:<week>`); `/hardmode` shows the board and last week's winners.
 
 - [x] Fame at death x1.5: a "Hard Mode" bonus line after the others (`FameStats`), shown on the
