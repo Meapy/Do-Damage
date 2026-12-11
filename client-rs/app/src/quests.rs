@@ -863,7 +863,9 @@ impl Quests {
             return;
         }
         let s = lay.s;
-        let w = 380.0 * s;
+        // beside the compact bar, in the world left of the minimap and the gold, never over them
+        let room = if lay.compact { lay.credits_right() - 130.0 * s } else { lay.view_w() };
+        let w = (380.0 * s).min(room - 16.0 * s);
         let h = 58.0 * s;
         let mut y = 70.0 * s;
         let toasts: Vec<(u8, String, String, i32)> = self.toasts.iter().map(|t| (t.kind, t.title.clone(), t.text.clone(), t.since)).collect();
@@ -871,7 +873,7 @@ impl Quests {
             let age = now - since;
             let fade = (age as f32 / TOAST_FADE as f32).min(((TOAST_MS - age) as f32 / TOAST_FADE as f32).max(0.0)).clamp(0.0, 1.0);
             let slide = (1.0 - fade) * -14.0 * s;
-            let r = [((lay.view_w() - w) / 2.0).round(), (y + slide).round(), w, h];
+            let r = [((room - w) / 2.0).round(), (y + slide).round(), w, h];
             theme::shadow(ui.renderer, r, 9.0 * s, 10.0 * s, 0.4 * fade);
             let accent = match kind {
                 NOTICE_ACHIEVEMENT | NOTICE_RANK => color::GOLD,

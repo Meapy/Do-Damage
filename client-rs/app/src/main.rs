@@ -396,6 +396,8 @@ struct App {
     /// The camera's turn by the minimap since the last frame (radians), and a double tap there.
     touch_turn: f64,
     touch_turn_reset: bool,
+    /// The screen the menus' page was last scrolled on (another starts at the top).
+    page_screen: Option<screens::Screen>,
     /// The longest the ability's cooldown has been since it was last ready (its pie's whole).
     ability_cd_max: i32,
     /// The renderer draws at this share of the window's pixels (phones: `render_scale`); the
@@ -3216,6 +3218,23 @@ impl App {
             let mut actions = Vec::new();
             // The Sprite Editor takes the keys and the mouse while it shows.
             let editing = self.front.screen == screens::Screen::Sprites;
+            // A phone: the screens are laid out on a page taller than the screen, so their text
+            // reads at about 10 CSS pixels, and a finger scrolls it (`hud::page`); not the Sprite
+            // Editor's canvas or a replay, which have their own drags.
+            let (rw, rh) = renderer.size();
+            let px = touch_px(&self.window, self.input_k);
+            if self.page_screen != Some(self.front.screen) {
+                self.page_screen = Some(self.front.screen);
+                hud::page::reset();
+            }
+            let paged = self.touch.on
+                && !editing
+                && self.front.screen != screens::Screen::Replay
+                && rh as f32 / px < hud::COMPACT_BELOW
+                && rh < rw;
+            let sheet_h = if paged { (rh as f32).max(720.0 * 0.75 * px).min(rh as f32 * 1.6) } else { rh as f32 };
+            let pan = if paged && !self.options_ui.open && !self.changelog.open { hud::page::sheet(sheet_h, rh as f32) } else if paged { hud::page::pan().min(sheet_h - rh as f32) } else { 0.0 };
+            let page_pos = |p: (f64, f64)| (p.0, p.1 + pan as f64);
             // a saved replay file: played over whatever screen this is
             if let Some(path) = self.replay_open.take() {
                 match std::fs::read(&path).map_err(|e| e.to_string()).and_then(bsk_net::replay::read_file) {
@@ -3252,7 +3271,7 @@ impl App {
             }
             for (down, pos) in std::mem::take(&mut self.clicks) {
                 if !down {
-                    self.front.release(pos);
+                    self.front.release(page_pos(pos));
                     self.sprite_editor.release();
                     if let Some(v) = &mut self.replay {
                         v.release();
@@ -3271,11 +3290,11 @@ impl App {
                 } else if let (true, Some(v)) = (watching, self.replay.as_mut()) {
                     v.click(pos, data);
                 } else {
-                    actions.extend(self.front.click(pos));
+                    actions.extend(self.front.click(page_pos(pos)));
                 }
             }
             self.options_ui.drag(mouse, &mut self.settings);
-            self.front.drag(mouse);
+            self.front.drag(page_pos(mouse));
             if editing {
                 self.sprite_editor.drag(mouse);
                 self.front.clicked |= std::mem::take(&mut self.sprite_editor.clicked);
@@ -3298,7 +3317,11 @@ impl App {
             renderer.begin();
             let (w, h) = renderer.size();
             let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
-            self.front.draw(&mut ui, w as f32, h as f32, mouse, now);
+            ui.renderer.set_offset([0.0, -pan]);
+            textedit::boxes::set_offset(-pan);
+            self.front.draw(&mut ui, w as f32, sheet_h, page_pos(mouse), now);
+            ui.renderer.set_offset([0.0, 0.0]);
+            textedit::boxes::set_offset(0.0);
             if self.front.screen == screens::Screen::Sprites {
                 self.sprite_editor.draw(&mut ui, w as f32, h as f32, mouse, now);
             }
@@ -5291,6 +5314,7 @@ fn main() {
         touch_ability_at: None,
         touch_turn: 0.0,
         touch_turn_reset: false,
+        page_screen: None,
         ability_cd_max: 0,
         input_k: 1.0,
     };

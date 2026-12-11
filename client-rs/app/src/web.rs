@@ -294,6 +294,11 @@ pub fn keyboard(touch: bool, boxes: Vec<crate::textedit::boxes::TextBox>) {
         let active = web_sys::window().and_then(|w| w.document()).and_then(|d| d.active_element()).is_some_and(|a| a == **input);
         let boxes = if touch { boxes } else { Vec::new() };
         let typing = boxes.iter().position(|b| b.typing);
+        // typing just ended (a chat line sent, a prompt answered): the keyboard goes with it,
+        // whatever was tapped to open it
+        if kb.typing && typing.is_none() {
+            kb.tap = None;
+        }
         let tap = kb.tap;
         let bound = typing.or_else(|| tap.and_then(|t| boxes.iter().position(|b| inside(b.rect, t))));
         let was_typing = kb.typing;

@@ -40,6 +40,7 @@ touch. Hold your phone sideways.
 | Top buttons | The menu, chat, ping and fullscreen (Android) |
 | **Ping**, then tap a spot | Ping it for your party and guild; hold for the ping wheel |
 | Drag across the minimap | Turn the view; tap the minimap twice to turn it back |
+| **+** and **−** under the minimap | Zoom the minimap |
 
 Options has a **Touch** tab: when the controls show, their size and opacity, shooting where you
 touch instead of with a stick, **aim assist** (shots find an enemy near your aim), left-handed

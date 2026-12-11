@@ -58,6 +58,10 @@ fresh worktree's first release build takes about 5 minutes.
   sideways is about 844x390 CSS pixels: on a 125% display `--size 1319x610` gives that (a
   1055x488 window), and `--fingers` positions are in that window's pixels. A minimap drag saves
   the turned view in the owner's settings: copy `settings.txt` first and put it back after.
+  A synthetic `pointermove` needs `button: -1` (else winit takes it for a button press) and
+  `coalescedEvents: [itself]` (winit reads only the coalesced list where the browser has one), or
+  the finger never moves. The front screens can't be tried by `--fingers`: a test window in the
+  background gets about one frame there, so the script never runs; use the browser.
 - **Window title** is "Do Damage", never "betterSkillys" (the AIR client's). Settings and the
   saved login stay in `betterSkillys-rs` folders.
 
@@ -416,7 +420,8 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
   sideways drag turns the view and a double tap turns it back; after Ping the next finger is the
   middle button. Windows size themselves with `Layout::window` (or `hud::page::fit`): by touch
   they keep their text readable and scroll like a page when taller than the screen, so a new
-  window should too. It's on while
+  window should too. The front screens are drawn on a taller sheet (`hud::page::sheet`) moved by
+  `Renderer::set_offset` and `textedit::boxes::set_offset`, the fingers moved to match. It's on while
   `Settings::touch_mode` says (Automatic: from the first touch until a mouse moves; a phone
   starts on). The fire angle by touch goes through aim assist (`touch::assist`), never the
   mouse's. Text boxes register with `textedit::boxes` as they're drawn, so the phone's keyboard

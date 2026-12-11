@@ -10,7 +10,7 @@ use winit::keyboard::KeyCode;
 /// The text boxes drawn each frame, for a phone's keyboard (`web.rs` `keyboard`): it opens over
 /// the one being typed in, or the one tapped.
 pub mod boxes {
-    use std::cell::RefCell;
+    use std::cell::{Cell, RefCell};
 
     #[derive(Clone, Debug, PartialEq)]
     pub struct TextBox {
@@ -26,10 +26,19 @@ pub mod boxes {
     thread_local! {
         static SHOWN: RefCell<Vec<TextBox>> = const { RefCell::new(Vec::new()) };
         static LAST: RefCell<Vec<TextBox>> = const { RefCell::new(Vec::new()) };
+        static OFFSET: Cell<f32> = const { Cell::new(0.0) };
+    }
+
+    /// Boxes drawn from now on are this far down the screen from where they're laid out (a
+    /// screen scrolled as a page on a phone, as `Renderer::set_offset`).
+    pub fn set_offset(dy: f32) {
+        OFFSET.with(|o| o.set(dy));
     }
 
     /// A text box drawn this frame.
     pub fn shown(rect: [f32; 4], text: &str, password: bool, typing: bool) {
+        let dy = OFFSET.with(|o| o.get());
+        let rect = [rect[0], rect[1] + dy, rect[2], rect[3]];
         SHOWN.with(|s| s.borrow_mut().push(TextBox { rect, text: text.to_owned(), password, typing }));
     }
 

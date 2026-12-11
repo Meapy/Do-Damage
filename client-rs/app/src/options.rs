@@ -1425,7 +1425,7 @@ impl OptionsUi {
             Tab::Controls => tr("Click a key, then press the new one. Backspace clears it."),
             Tab::Crosshair => tr("Pick a colour under the grid, then click or drag on it. Click a square of that colour to empty it."),
             Tab::Gameplay => tr("Stat potions are drunk from the bag you stand on; a maxed stat's go to your potion storage."),
-            Tab::Touch => tr("Drag the ability button to place it. Tap the bars to see your character."),
+            Tab::Touch => tr("Drag the ability button to place it, and the minimap to turn the view. Tap the bars to see your character."),
             _ => tr("Changes apply at once."),
         };
         ui.label_fit(hint, r[0] + 22.0 * s, r[1] + r[3] - 80.0 * s, r[2] - 44.0 * s, font(12.0), false, color::TEXT_MUTED);

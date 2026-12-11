@@ -90,6 +90,11 @@ pub mod page {
         with(|p| p.read_s)
     }
 
+    /// Back to the top (another screen shown).
+    pub fn reset() {
+        with(|p| p.pan = 0.0);
+    }
+
     /// How far the windows are scrolled, and could be (the last frame's).
     pub fn pan() -> f32 {
         with(|p| p.pan)
@@ -147,6 +152,19 @@ pub mod page {
         (s, r)
     }
 
+    /// A whole screen laid out `sheet_h` tall on a screen `h` tall (the menus on a phone): it
+    /// scrolls as a window taller than the screen does. Gives how far it's scrolled.
+    pub fn sheet(sheet_h: f32, h: f32) -> f32 {
+        let room = (sheet_h - h).max(0.0);
+        with(|p| {
+            if room > p.room {
+                p.room = room;
+                p.rect = Some([0.0, 0.0, 0.0, sheet_h]);
+            }
+            p.pan.min(room)
+        })
+    }
+
     /// The scroll bar down the screen's right edge, while a window is taller than the screen.
     pub fn draw_bar(ui: &mut super::Ui, w: f32, h: f32, px: f32) {
         let (room, pan) = with(|p| (p.room, p.pan));
@@ -161,6 +179,10 @@ pub mod page {
         crate::theme::fill(ui.renderer, [track[0], y, bw, thumb_h], bw / 2.0, crate::theme::color::ACCENT, 0.85);
     }
 }
+
+/// Tiles from top to bottom on a phone at World zoom 100% (a 1080p monitor shows 21.6, but on a
+/// screen a third as tall those are too small to read; 1440p's 50-pixel tiles showed under 10).
+const PHONE_TILES_TALL: f64 = 16.0;
 
 /// The compact bar's design height: the bars, then its foot.
 const COMPACT_H: f32 = BARS_H + GAP + NEXUS_UP + GAP;
@@ -446,6 +468,11 @@ impl Layout {
     /// the AIR client does), times the player's zoom; only very tall windows (over 1440
     /// pixels, like 4K) draw it bigger, so it doesn't turn tiny.
     pub fn map_scale(&self, zoom: f32) -> f64 {
+        // a phone (the compact bar): a set share of the screen's height, whatever its pixel
+        // density, so as much of the world shows on every phone
+        if self.compact {
+            return self.h as f64 / PHONE_TILES_TALL * zoom as f64;
+        }
         50.0 * zoom as f64 * (self.h as f64 / 1440.0).max(1.0)
     }
 
@@ -1625,10 +1652,17 @@ impl Panel {
         let mini = MiniView::new(lay, world, me, state.minimap_zoom);
         panel.minimap = Some(mini);
         let mb = lay.minimap_box();
-        // in its top right corner (bigger beside the compact bar, for fingers)
-        let zs = if lay.compact { s * 0.85 } else { s };
-        panel.buttons.push((Button::Zoom(-1), [mb[0] + mb[2] - 29.0 * zs, mb[1] + 11.0 * zs, 18.0 * zs, 18.0 * zs]));
-        panel.buttons.push((Button::Zoom(1), [mb[0] + mb[2] - 29.0 * zs, mb[1] + 31.0 * zs, 18.0 * zs, 18.0 * zs]));
+        // in its top right corner; beside the compact bar, under it and big enough for a finger
+        // (the map itself turns the view by touch)
+        if lay.compact {
+            let (side, gap) = ((28.0 * s).round(), (6.0 * s).round());
+            let y = mb[1] + mb[3] + gap;
+            panel.buttons.push((Button::Zoom(-1), [mb[0] + mb[2] - 2.0 * side - gap, y, side, side]));
+            panel.buttons.push((Button::Zoom(1), [mb[0] + mb[2] - side, y, side, side]));
+        } else {
+            panel.buttons.push((Button::Zoom(-1), [mb[0] + mb[2] - 29.0 * s, mb[1] + 11.0 * s, 18.0 * s, 18.0 * s]));
+            panel.buttons.push((Button::Zoom(1), [mb[0] + mb[2] - 29.0 * s, mb[1] + 31.0 * s, 18.0 * s, 18.0 * s]));
+        }
         for o in world.objects.values() {
             if o.id == me.id || !data.objects.get(&o.object_type).is_some_and(|d| d.player) {
                 continue;
@@ -1755,12 +1789,17 @@ impl Panel {
 
     /// The HUD's boxes over the world: the bar's, and the lists and windows it shows.
     pub fn hud_rects(&self, lay: &Layout) -> Vec<[f32; 4]> {
-        lay.hud_boxes().chain(self.history.iter().copied()).collect()
+        lay.hud_boxes().chain(self.history.iter().copied()).chain(self.zoom_rects()).collect()
+    }
+
+    /// The minimap's zoom buttons (under it, beside the compact bar, off the panel).
+    fn zoom_rects(&self) -> impl Iterator<Item = [f32; 4]> + '_ {
+        self.buttons.iter().filter(|(b, _)| matches!(b, Button::Zoom(_))).map(|(_, r)| *r)
     }
 
     /// Whether a screen point is on the HUD (not the world).
     pub fn on_hud(&self, lay: &Layout, pos: (f64, f64)) -> bool {
-        lay.on_panel(pos.0, pos.1) || self.history.iter().any(|r| inside(*r, pos))
+        lay.on_panel(pos.0, pos.1) || self.history.iter().any(|r| inside(*r, pos)) || self.zoom_rects().any(|r| inside(r, pos))
     }
 
     pub fn slot_at(&self, pos: (f64, f64)) -> Option<Slot> {
@@ -1988,7 +2027,7 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
         let over = usable && inside(*r, mouse);
         theme::fill(ui.renderer, *r, 4.0 * s, if over { color::CHIP_HI } else { color::CHIP }, if usable { 0.9 } else { 0.45 });
         let label = if *d < 0 { "+" } else { "-" };
-        let size = lay.font(13.0);
+        let size = lay.font(if lay.compact { 20.0 } else { 13.0 });
         let w = ui.measure(label, size, true);
         ui.label(label, r[0] + (r[2] - w) / 2.0, r[1] + (r[3] - size * 1.22) / 2.0, size, true, if usable { color::TEXT } else { color::TEXT_MUTED });
     }
@@ -5178,6 +5217,12 @@ pub fn draw_credits(ui: &mut Ui, lay: &Layout, me: &GameObj, show_rank: bool, fp
     let right_edge = lay.credits_right();
     let w = inner + 2.0 * pad;
     let r = [right_edge - w, lay.minimap_box()[1], w, 0.0];
+    // over the world beside the compact bar: on a dark backing, readable on snow and sand
+    if lay.compact {
+        let rows = 2 + rank.is_some() as usize + fps.is_some() as usize;
+        let back = [r[0], r[1], w, 8.0 * s + row_h * rows as f32];
+        theme::fill(ui.renderer, back, 8.0 * s, 0x05030A, 0.6);
+    }
     let right = right_edge - pad;
     let icon_x = right - 12.0 * s;
     let text_mid = ui.digit_middle(size, true);
