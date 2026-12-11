@@ -49,6 +49,8 @@ Tick a box when it is built and tested.
       chance doubled before boosts (`Loots.cs`), Crucible white bags too.
 - [x] Pets at half strength: `Pet.Hit`, `Pet.Rated`, `Pet.RatedMs` scaled by the owner's rate.
 - [x] Death is final: resurrection items don't save a Hard Mode character.
+- [x] No way home: the Crucible and the Battle Arena kill a Hard Mode character for good
+      (`HardModeRules.DiesIn`), with a warning on arrival.
 - [x] Death spin one tier higher (`Player.DeathSpin`).
 - [x] A Hard Mode death is announced in the server's chat.
 - [x] `DbDeath`, `DbRecentDeath` carry the Hard Mode flag.

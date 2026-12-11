@@ -22,6 +22,14 @@ namespace WorldServer.core
         public const string Sealed = "Sealed by a Hard Mode character: it's freed when that character dies.";
         public const string NotYours = "That bag belongs to a Hard Mode character.";
         public const string NoRevive = "Hard Mode: nothing saves this character from death.";
+        public const string DiesHere = "Hard Mode: you aren't sent home if you fall here. A death in this fight is final.";
+
+        // The fights that send the defeated back to the Nexus (World.DefeatToNexus) but kill a Hard
+        // Mode character for good: the Crucible and the Battle Arena. Staff's Admin Arena (an event)
+        // still sends it home.
+        public static bool DiesIn(worlds.World world) =>
+            world.DefeatToNexus && (world is worlds.impl.crucible.CrucibleWorld || world is worlds.impl.doomed.DoomedBattleArena);
+
         public static readonly string VaultFull = $"Hard Mode: this character's vault space is full ({Shared.resources.HardMode.VaultSpace} items).";
 
         // the items sealed to this character in its vault's chests

@@ -797,6 +797,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     new class); the server has the same (`HardMode.Metal`) for the wardrobe, `/hardmode dye`,
     which sets the character's Tex1/Tex2 to the metal's solid dyes (`HardMode.MetalDyes`). Chat
     carries the speaker's stat 234: `Text.HardMarks` (trailing) and `ChatMsg.Hard` across servers.
+  - The Crucible and the Battle Arena (`HardModeRules.DiesIn`) don't send a Hard Mode character
+    home when it falls (`Player.HandleDefeat`): it dies as anywhere else; it's warned on arrival.
   - Legends' Hard Mode board: `legends:hard:byFame` (all time, the top 20, `DbLegend.Hard`),
     added to with every Hard Mode death; it makes no account a legend and keeps no replay. The
     website's Hall of Iron reads the top 10 as JSON from `GET /fame/hard`. Discord: #hall-of-iron

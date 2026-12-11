@@ -3010,7 +3010,7 @@ fn hard_rules(ui: &mut Ui, r: [f32; 4], s: f32, best: i32, class: &str) {
         tr("What it puts in the vault is sealed until it dies"),
         tr("One chest of vault space: 8 items"),
         tr("Pets do half as much"),
-        tr("Death is final: nothing resurrects it"),
+        tr("Death is final, in the Arena and Crucible too"),
     ];
     let gains = [
         tr("Fame at death x1.5"),

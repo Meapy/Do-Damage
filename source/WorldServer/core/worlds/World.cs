@@ -834,6 +834,9 @@ namespace WorldServer.core.worlds
             {
                 if (!player.IsAdmin)
                     Visited = true;
+                // a Hard Mode character is told, as it arrives, that this fight won't send it home
+                if (player.IsHardMode && HardModeRules.DiesIn(this))
+                    player.SendError(HardModeRules.DiesHere);
                 if (player.Client?.Account is { } account)
                 {
                     NoteEntered(account.AccountId);

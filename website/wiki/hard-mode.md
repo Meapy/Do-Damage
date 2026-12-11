@@ -23,6 +23,7 @@ changed. Its card has a red edge, and the **Hard Mode** filter on the character 
 | Eight vault slots | It may keep 8 items in your vault, **sealed** with a red padlock: nobody takes them out while it lives. When it dies, they're free for your other characters |
 | Pets at half | Its pet's shots, heals and help are half as strong |
 | Death is final | Resurrection amulets and Guardian Angel don't save it (and aren't used up) |
+| No way home | The Crucible and the Arena send other characters back to the Nexus when they fall. A Hard Mode character dies there for good (no Gilded save either), and is warned as it arrives |
 
 ## What it earns
 

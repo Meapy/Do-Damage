@@ -180,6 +180,14 @@ namespace WorldServer.core.objects
         {
             if (!World.DefeatToNexus)
                 return false;
+            // Hard Mode: the Crucible and the Battle Arena kill it for good, as anywhere else (no
+            // trip home, no Gilded save); only staff's Admin Arena still sends it home
+            if (IsHardMode && HardModeRules.DiesIn(World))
+            {
+                if (World is worlds.impl.crucible.CrucibleWorld fell)
+                    fell.Fell(this); // off the climb's place on the leaderboard
+                return false;
+            }
             // the Gilded Realm Pass saves its holder once a game in the Arena: back on their feet, not sent out
             if (World is worlds.impl.doomed.DoomedBattleArena && !_arenaSaved && Pass != null && Pass.IsGilded)
             {
