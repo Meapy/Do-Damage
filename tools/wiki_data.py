@@ -753,7 +753,8 @@ class Data:
         for listname, shop in (("StatPotions", "Stat Potions"), ("Consumables", "Consumables"),
                                ("Specials", "Specials")):
             m = re.search(listname + r'\s*=\s*new List<ISellableItem>\s*\{(.*?)\};', text, re.S)
-            for name, price in re.findall(r'ShopItem\("([^"]+)",\s*(\d+)\)', m.group(1) if m else ""):
+            # a price may be followed by more arguments (`pinned: true`, the Backpack's own stall)
+            for name, price in re.findall(r'ShopItem\("([^"]+)",\s*(\d+)\s*[,)]', m.group(1) if m else ""):
                 out[name] = (int(price), shop)
         # the Doomed keys share the regular keys' pavilion; the Elder keys are gold (elder_keys)
         for arr, shop in (("DungeonKeyPrices", "Dungeon Keys"), ("DoomedKeyPrices", "Dungeon Keys")):

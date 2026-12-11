@@ -158,6 +158,10 @@ namespace WorldServer.core.objects.vendors
             Count = Random.Shared.Next(5, 15);
             RankRequired = data.RankRequired;
 
+            // a pinned item's stall stays up for good, so a random discount would never end
+            if (data.Pinned != null)
+                return;
+
             if (sellableItem.ItemId == 0x7021 || sellableItem.ItemId == 0x7019 || sellableItem.ItemId == 0x7018 || sellableItem.ItemId == 0x7017 || sellableItem.ItemId == 0x7016)
                 return;
 
@@ -186,15 +190,19 @@ namespace WorldServer.core.objects.vendors
             AliveTime += dt;
             OneMinuteTime += dt;
 
+            // a pinned item's stall (the Backpack's) keeps it: no time running out, no selling out
+            var pinned = MerchantData?.Pinned != null;
+
             if (IsNew && AliveTime > 15.0f)
             {
                 // a shop with more items than stalls shows each for a few minutes, so its stalls
                 // go through them all often (the Nexus has fewer stalls since 2.3.3)
-                MinsLeft = MerchantData?.Rotates == true ? Random.Shared.Next(3, 7) : Random.Shared.Next(10, 30);
+                // a pinned one shows no time left (the client speaks up at 5 minutes or less, and int.MaxValue is "New!")
+                MinsLeft = pinned ? 999 : MerchantData?.Rotates == true ? Random.Shared.Next(3, 7) : Random.Shared.Next(10, 30);
                 IsNew = false;
             }
 
-            if (OneMinuteTime >= 60.0f)
+            if (OneMinuteTime >= 60.0f && !pinned)
             {
                 MinsLeft--;
                 OneMinuteTime = 0.0f;
@@ -277,7 +285,7 @@ namespace WorldServer.core.objects.vendors
 
             var success = !t2.IsCanceled && t2.Result;
             TransactionItemComplete(player, invTrans, success);
-            if (success)
+            if (success && MerchantData?.Pinned == null)
                 Count--;
             BeingPurchased = false;
         }

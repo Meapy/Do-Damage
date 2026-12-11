@@ -50,6 +50,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **An Equipable filter:** the Browse tab's **Equipable** chip shows only gear the character you're playing can wear.
 
 ### Items
+- **The Backpack is always on sale:** it took turns with the other specials in the Nexus's Specials shop, so it was often nowhere to be found. Now one of the shop's stalls always has it, at the same 1,000 fame; the other two stalls take turns with the rest.
 - **Every item's tooltip reads the same way:** its name, tier, kind and class (every kind named, the Katana, Shuriken and the newer classes' too); its numbers, blue where your stats, imprints or corruption change them, with ▲ or ▼ against what you wear; its keywords; its powers, each led by when it works (On Use, On Hit, When Hit, Passive...) and its chance or cooldown; On Equip; Details (hold Shift for all of them); and last its story and who drew it. Descriptions are only the item's story now, what it does having moved into its rows; times read in seconds or minutes and distances in tiles, and a bleed shows its damage. The wiki's gear cards show the same.
 - **Poisons hit harder:** every poison's splash does 20% more and its poison 30% more, rounded to the nearest 10: the Assassin's poisons, tiered and untiered, the Tome of Poison, the Orb of the Time Capsule and the poisons the Alien Cores and the Virulent Venom throw when you're hit. The Vial of Cascading Dusk stays as it was.
 
