@@ -7,20 +7,24 @@ using System.Text;
 using System.Text.Json;
 using Shared.resources;
 using WorldServer.core.worlds.impl;
+using WorldServer.logic.behaviors;
 using Xunit;
 
 namespace Tests
 {
-    // The Arena's Season 3 stages (ArenaStages, ArenaStager) on its floating ring (Arena Sky.jm).
-    // BSK_STAGE_DUMP=<folder> writes each stage as text (.: floor, *: accent, ~: lava, w: deep
-    // water, s: shallows, i: ice, P: pillar, space: sky), quicker to look at than a run in game.
+    // The Arena's Season 3 stages (ArenaStages, ArenaStager) on its ring (Arena Sky.jm), each
+    // checked over many draws (seeds). BSK_STAGE_DUMP=<folder> writes three draws of each stage as
+    // text (.: floor, *: accent, ~: lava, w: deep water, s: shallows, i: ice, o: pool, P: pillar),
+    // quicker to look at than a run in game.
     public class ArenaSeason3Tests
     {
+        private const int Draws = 24;
+
         private static readonly Lazy<XmlData> Data = new(() =>
             new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false).GameData);
 
         // the ring's floor in the map, as offsets from its middle: what joins the middle within
-        // ArenaStages.OwnRadius (DoomedBattleArena.MakeMorph); and the terrace's ground beyond
+        // ArenaStages.OwnRadius (DoomedBattleArena.MakeMorph)
         private static readonly Lazy<HashSet<(int, int)>> RingFloor = new(() =>
         {
             var path = Path.Combine(AppContext.BaseDirectory, "resources", "worlds", "Dungeons", "Arena Sky.jm");
@@ -47,98 +51,90 @@ namespace Tests
                         todo.Enqueue(q);
                     }
             }
-            Terrace = q => GroundAt(mx + q.Item1, my + q.Item2) != null;
             return owned;
         });
 
-        private static Func<(int, int), bool> Terrace;
-
-        private static bool Walkable(XmlData data, Dictionary<(int, int), WorldServer.logic.behaviors.ArenaForms.Look> layout, (int, int) k, bool hurtingToo = false)
+        private static bool Walkable(XmlData data, Dictionary<(int, int), ArenaForms.Look> layout, (int, int) k)
         {
             if (!layout.TryGetValue(k, out var look) || look.Obj != null)
                 return false;
             var tile = data.Tiles[data.IdToTileType[look.Ground]];
-            return !tile.NoWalk && (hurtingToo || !tile.Damaging);
+            return !tile.NoWalk && !tile.Damaging;
         }
 
         public static IEnumerable<object[]> Stages => ArenaStages.All.Select(s => new object[] { s });
 
-        [Theory]
-        [MemberData(nameof(Stages))]
-        public void NothingOpensToTheSky(ArenaStage stage)
-        {
-            var layout = ArenaStages.Layout(stage);
-            var holes = RingFloor.Value.Where(k => !layout.ContainsKey(k)).ToList();
-            Assert.True(holes.Count == 0, $"{stage}: {holes.Count} squares left to the sky, as {holes.FirstOrDefault()}");
-        }
+        private static IEnumerable<(int Seed, Dictionary<(int, int), ArenaForms.Look> Layout)> DrawsOf(ArenaStage stage) =>
+            Enumerable.Range(0, Draws).Select(seed => (seed * 7919 + 13, ArenaStages.Layout(stage, seed * 7919 + 13)));
 
         [Theory]
         [MemberData(nameof(Stages))]
-        public void ItsGroundsAndPillarsAreInTheGame(ArenaStage stage)
+        public void EveryDrawIsSound(ArenaStage stage)
         {
             var data = Data.Value;
-            foreach (var look in ArenaStages.Layout(stage).Values)
-            {
-                Assert.True(data.IdToTileType.ContainsKey(look.Ground), $"{stage}: no ground {look.Ground}");
-                if (look.Obj != null)
-                    Assert.True(data.IdToObjectType.ContainsKey(look.Obj), $"{stage}: no object {look.Obj}");
-            }
-        }
-
-        [Theory]
-        [MemberData(nameof(Stages))]
-        public void ItKeepsTheDaisAndWhatStandsOnIt(ArenaStage stage)
-        {
-            var data = Data.Value;
-            var layout = ArenaStages.Layout(stage);
-            for (var dy = -6; dy <= 6; dy++)
-                for (var dx = -6; dx <= 6; dx++)
-                    if (Math.Sqrt(dx * dx + dy * dy) <= ArenaStages.DaisRadius && !Walkable(data, layout, (dx, dy)))
-                        Assert.Fail($"{stage}: the dais's square {dx},{dy} isn't plain floor");
-            // the chests (ArenaPools.ChestOffset south of the middle, a square either side)
-            Assert.True(Walkable(data, layout, (-1, ArenaPools.ChestOffset)) && Walkable(data, layout, (1, ArenaPools.ChestOffset)));
-        }
-
-        [Theory]
-        [MemberData(nameof(Stages))]
-        public void ItLiesOnTheRingsFloorAndLeavesRoomToFight(ArenaStage stage)
-        {
-            var data = Data.Value;
-            var layout = ArenaStages.Layout(stage);
             var ring = RingFloor.Value;
-            var outside = layout.Keys.Where(k => !ring.Contains(k)).ToList();
-            if (outside.Count > 0)
-                Assert.Fail($"{stage}: {outside.Count} squares off the ring's floor, as {outside[0]}");
-            // monsters spawn within 22 of the middle (DoomedBattleArena.SpawnRadius) on floor that doesn't hurt
-            var spawnable = layout.Keys.Count(k => k.Item1 * k.Item1 + k.Item2 * k.Item2 <= 22 * 22 && Walkable(data, layout, k));
-            Assert.True(spawnable >= 250, $"{stage}: only {spawnable} squares to spawn on");
-            // the Oryxes beside the middle (BesideMiddle, 8 squares out) stand on floor within 2 of it
-            foreach (var (sx, sy) in new[] { (-8, 0), (8, 0), (0, -8), (0, 8) })
-                Assert.True(layout.Keys.Any(k => Math.Abs(k.Item1 - sx) <= 2 && Math.Abs(k.Item2 - sy) <= 2 && Walkable(data, layout, k)),
-                    $"{stage}: no floor near {sx},{sy}");
+            foreach (var (seed, layout) in DrawsOf(stage))
+            {
+                // every ground and object is in the game
+                foreach (var look in layout.Values)
+                {
+                    if (!data.IdToTileType.ContainsKey(look.Ground))
+                        Assert.Fail($"{stage}:{seed}: no ground {look.Ground}");
+                    if (look.Obj != null && !data.IdToObjectType.ContainsKey(look.Obj))
+                        Assert.Fail($"{stage}:{seed}: no object {look.Obj}");
+                }
+                // on the ring's floor, all of it, nothing left to the sky
+                var outside = layout.Keys.FirstOrDefault(k => !ring.Contains(k), (99, 99));
+                if (outside != (99, 99))
+                    Assert.Fail($"{stage}:{seed}: {outside} is off the ring's floor");
+                var hole = ring.FirstOrDefault(k => !layout.ContainsKey(k), (99, 99));
+                if (hole != (99, 99))
+                    Assert.Fail($"{stage}:{seed}: {hole} is left to the sky");
+                // the dais solid and bare, the chests' squares on it
+                for (var dy = -6; dy <= 6; dy++)
+                    for (var dx = -6; dx <= 6; dx++)
+                        if (Math.Sqrt(dx * dx + dy * dy) <= ArenaStages.DaisRadius && !Walkable(data, layout, (dx, dy)))
+                            Assert.Fail($"{stage}:{seed}: the dais's square {dx},{dy} isn't plain floor");
+                if (!Walkable(data, layout, (-1, ArenaPools.ChestOffset)) || !Walkable(data, layout, (1, ArenaPools.ChestOffset)))
+                    Assert.Fail($"{stage}:{seed}: the chests have no floor");
+                // room to fight: monsters spawn within 22 of the middle (DoomedBattleArena.SpawnRadius)
+                var spawnable = layout.Keys.Count(k => k.Item1 * k.Item1 + k.Item2 * k.Item2 <= 22 * 22 && Walkable(data, layout, k));
+                if (spawnable < 250)
+                    Assert.Fail($"{stage}:{seed}: only {spawnable} squares to spawn on");
+                // the Oryxes beside the middle (BesideMiddle, 8 squares out) stand on floor within 2 of it
+                foreach (var (sx, sy) in new[] { (-8, 0), (8, 0), (0, -8), (0, 8) })
+                    if (!layout.Keys.Any(k => Math.Abs(k.Item1 - sx) <= 2 && Math.Abs(k.Item2 - sy) <= 2 && Walkable(data, layout, k)))
+                        Assert.Fail($"{stage}:{seed}: no floor near {sx},{sy}");
+            }
         }
+
+        // how far out the stage's floor reaches (the lava aside)
+        private static double Reach(Dictionary<(int, int), ArenaForms.Look> layout) =>
+            layout.Where(kv => kv.Value.Ground != ArenaStages.Fill).Max(kv => Math.Sqrt(kv.Key.Item1 * kv.Key.Item1 + kv.Key.Item2 * kv.Key.Item2));
 
         [Theory]
         [MemberData(nameof(Stages))]
-        public void ItsCausewaysMeetTheGateways(ArenaStage stage)
+        public void NoTwoDrawsAlike(ArenaStage stage)
         {
-            var layout = ArenaStages.Layout(stage);
-            _ = RingFloor.Value;
-            var edge = (int)ArenaStages.OwnRadius;
-            foreach (var (ux, uy) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
-            {
-                Assert.True(Walkable(Data.Value, layout, (ux * edge, uy * edge)), $"{stage}: no causeway out to the gateway at {ux * edge},{uy * edge}");
-                Assert.True(Terrace((ux * (edge + 1), uy * (edge + 1))), $"the map has no way on past {ux * edge},{uy * edge}");
-            }
+            var shapes = DrawsOf(stage).Take(8)
+                .Select(d => string.Join(";", d.Layout.OrderBy(kv => kv.Key).Select(kv => kv.Value.Ground + kv.Value.Obj)))
+                .Distinct().Count();
+            Assert.True(shapes == 8, $"{stage}: only {shapes} of 8 draws differ");
         }
 
         [Fact]
         public void StagesComeInDifferentSizes()
         {
-            // how far out each stage's own shape reaches (its causeways and the lava aside)
-            var sizes = ArenaStages.All.Select(s => ArenaStages.Layout(s).Where(kv => kv.Value.Ground != ArenaStages.Fill && (Math.Abs(kv.Key.Item1) > ArenaStages.CausewayHalf && Math.Abs(kv.Key.Item2) > ArenaStages.CausewayHalf))
-                .Max(kv => Math.Sqrt(kv.Key.Item1 * kv.Key.Item1 + kv.Key.Item2 * kv.Key.Item2))).ToList();
+            var sizes = ArenaStages.All.Select(s => DrawsOf(s).Take(4).Average(d => Reach(d.Layout))).ToList();
             Assert.True(sizes.Max() - sizes.Min() >= 8, string.Join(", ", sizes));
+        }
+
+        [Fact]
+        public void EachTierHasSevenStages()
+        {
+            foreach (var tier in new[] { 1, 2, 3 })
+                Assert.Equal(7, ArenaStages.All.Count(s => ArenaStages.Tier(s) == tier));
+            Assert.All(ArenaStages.All, s => Assert.False(string.IsNullOrEmpty(ArenaStages.Title(s)) || string.IsNullOrEmpty(ArenaStages.Hint(s))));
         }
 
         [Fact]
@@ -149,6 +145,7 @@ namespace Tests
                 var stager = new ArenaStager(new Random(seed));
                 Assert.Equal(ArenaStage.ProvingGround, stager.ForWave(1));
                 Assert.Equal(ArenaStage.ProvingGround, stager.ForWave(10));
+                Assert.Null(stager.Form(0));
                 var stages = Enumerable.Range(0, 12).Select(stager.Stage).ToList();
                 for (var i = 1; i < stages.Count; i++)
                 {
@@ -159,12 +156,17 @@ namespace Tests
                         Assert.Fail($"seed {seed}: waves {first}+ drew {stages[i]} (tier {tier})");
                     if (stages[i] == stages[i - 1])
                         Assert.Fail($"seed {seed}: {stages[i]} twice running at waves {first}");
+                    Assert.NotNull(ArenaStages.LayoutOf(stager.Form(i)));
+                    Assert.NotEmpty(ArenaStages.LayoutOf(stager.Form(i)));
                 }
-                // waves 11 to 30 are two of tier 1's three, never the same twice
                 Assert.NotEqual(stages[1], stages[2]);
                 Assert.Equal(stages[1], stager.ForWave(11));
                 Assert.Equal(stages[1], stager.ForWave(20));
                 Assert.Equal(stages[2], stager.ForWave(21));
+                // an admin's pick is drawn anew each time
+                var before = stager.Form(3);
+                stager.Set(3, stager.Stage(3));
+                Assert.NotEqual(before, stager.Form(3));
             }
         }
 
@@ -175,6 +177,7 @@ namespace Tests
             Assert.Equal(ArenaStage.MoltenCross, ArenaStages.Parse("MoltenCross"));
             Assert.Equal(ArenaStage.ProvingGround, ArenaStages.Parse("The Proving Ground"));
             Assert.Equal(ArenaStage.ShatteredCrown, ArenaStages.Parse("crown"));
+            Assert.Equal(ArenaStage.Archipelago, ArenaStages.Parse("archipelago"));
             Assert.Null(ArenaStages.Parse("nothing"));
         }
 
@@ -188,21 +191,24 @@ namespace Tests
             var data = Data.Value;
             foreach (var stage in ArenaStages.All)
             {
-                var layout = ArenaStages.Layout(stage);
                 var sb = new StringBuilder();
-                var r = ArenaStages.MorphReach;
-                for (var dy = -r; dy <= r; dy++)
+                foreach (var (seed, layout) in DrawsOf(stage).Take(3))
                 {
-                    for (var dx = -r; dx <= r; dx++)
+                    sb.AppendLine($"== {stage}:{seed}");
+                    var r = ArenaStages.MorphReach;
+                    for (var dy = -r; dy <= r; dy++)
                     {
-                        if (!layout.TryGetValue((dx, dy), out var look)) { sb.Append(' '); continue; }
-                        var tile = data.Tiles[data.IdToTileType[look.Ground]];
-                        sb.Append(look.Obj != null ? 'P' : look.Ground.Contains("Lava") ? '~' : look.Ground == "Deep Tide" ? 'w'
-                            : look.Ground.Contains("Shallows") ? 's' : look.Ground.Contains("Ice") ? 'i'
-                            : look.Ground.Contains("Sigil") || look.Ground.Contains("Numeral") || look.Ground.Contains("Inlay") || look.Ground == "Cooling Slag" || look.Ground == "Coral Isle" ? '*'
-                            : tile.Damaging ? '!' : '.');
+                        for (var dx = -r; dx <= r; dx++)
+                        {
+                            if (!layout.TryGetValue((dx, dy), out var look)) { sb.Append(' '); continue; }
+                            var g = look.Ground;
+                            sb.Append(look.Obj != null ? 'P' : g == ArenaStages.Fill || g.Contains("Lava") || g == "Molten Grate" ? '~'
+                                : g == "Deep Tide" ? 'w' : g == "Deep Pool" ? 'o' : g.Contains("Shallows") ? 's' : g.Contains("Ice") ? 'i'
+                                : g.Contains("Sigil") || g.Contains("Numeral") || g.Contains("Inlay") || g == "Cooling Slag" || g == "Coral Isle" ? '*'
+                                : '.');
+                        }
+                        sb.AppendLine();
                     }
-                    sb.AppendLine();
                 }
                 File.WriteAllText(Path.Combine(folder, stage + ".txt"), sb.ToString());
             }

@@ -47,7 +47,7 @@ const REACH: f64 = 30.5;
 
 /// The sky round each stage (`ArenaStage`, 0 the Proving Ground): top, horizon, embers, cloud,
 /// stars.
-pub const PALETTES: [Palette; 10] = [
+pub const PALETTES: [Palette; 22] = [
     Palette { top: 0x1A1424, low: 0x6A3A2A, ember: 0xFFC070, cloud: 0x5A3E48, stars: 0.3 },
     Palette { top: 0x2A3A6A, low: 0xE8B890, ember: 0xFFF0C0, cloud: 0xF0D0C0, stars: 0.0 },
     Palette { top: 0x141030, low: 0x4A3870, ember: 0xE0C8FF, cloud: 0x3A3060, stars: 0.6 },
@@ -57,7 +57,18 @@ pub const PALETTES: [Palette; 10] = [
     Palette { top: 0x08142E, low: 0x3A6A9A, ember: 0xDFF6FF, cloud: 0x8AB0D0, stars: 0.7 },
     Palette { top: 0x05041A, low: 0x1E1A48, ember: 0xF2D282, cloud: 0x231E44, stars: 1.0 },
     Palette { top: 0x12040E, low: 0x5A1020, ember: 0xFF6A3A, cloud: 0x3A1020, stars: 0.2 },
-    Palette { top: 0x1E1810, low: 0x8A6A2A, ember: 0xFFE8A0, cloud: 0x5A4A30, stars: 0.1 },
+    Palette { top: 0x1E1810, low: 0x8A6A2A, ember: 0xFFE8A0, cloud: 0x5A4A30, stars: 0.1 },    Palette { top: 0x0C1030, low: 0x3A4A80, ember: 0xE8F0FF, cloud: 0x2A3460, stars: 0.9 },
+    Palette { top: 0x2A2040, low: 0xC08A5A, ember: 0xFFE0B0, cloud: 0x8A6A60, stars: 0.1 },
+    Palette { top: 0x0A0820, low: 0x3A2A6A, ember: 0xB8A8FF, cloud: 0x2A2050, stars: 0.8 },
+    Palette { top: 0x1A2A3A, low: 0x6A8A7A, ember: 0xF0E0A0, cloud: 0x4A6A60, stars: 0.1 },
+    Palette { top: 0x1A0604, low: 0x9A3A10, ember: 0xFFC040, cloud: 0x5A2010, stars: 0.0 },
+    Palette { top: 0x14080A, low: 0x6A2A1A, ember: 0xFF8A4A, cloud: 0x3A1A18, stars: 0.1 },
+    Palette { top: 0x0A1A14, low: 0x2A4A30, ember: 0xB0F0A0, cloud: 0x2A3A2A, stars: 0.2 },
+    Palette { top: 0x0A1A30, low: 0x5A8AB0, ember: 0xE8FAFF, cloud: 0xA0C0D8, stars: 0.4 },
+    Palette { top: 0x06021A, low: 0x401A60, ember: 0xFFB0F0, cloud: 0x2A1048, stars: 1.0 },
+    Palette { top: 0x100A1A, low: 0x5A4A6A, ember: 0xF0F0FF, cloud: 0x3A3048, stars: 0.6 },
+    Palette { top: 0x1A0A10, low: 0x6A2A3A, ember: 0xFFA0A0, cloud: 0x4A2030, stars: 0.3 },
+    Palette { top: 0x082030, low: 0x2A7090, ember: 0xC0FFF0, cloud: 0x4A90A8, stars: 0.2 },
 ];
 
 /// Each stage's colour: its runes, its light, its title.
@@ -72,6 +83,18 @@ pub fn stage_color(stage: u8) -> u32 {
         7 => 0xF2D282,
         8 => 0xFF5A3A,
         9 => 0xFFD860,
+        10 => 0xD8E4FF,
+        11 => 0xF0C890,
+        12 => 0xB8A0FF,
+        13 => 0x9AE0C0,
+        14 => 0xFF9A30,
+        15 => 0xFF7A50,
+        16 => 0x9AE08A,
+        17 => 0xA8E0FF,
+        18 => 0xFF9AE8,
+        19 => 0xF0F0FF,
+        20 => 0xFF8A9A,
+        21 => 0x6AE0F0,
         _ => 0xFFC070,
     }
 }
@@ -89,6 +112,18 @@ pub fn stage_name(stage: u8, english: &str) -> String {
         7 => tr("The Narrow Halo").to_owned(),
         8 => tr("The Serpent Coil").to_owned(),
         9 => tr("The Shattered Crown").to_owned(),
+        10 => tr("The Twin Moons").to_owned(),
+        11 => tr("The Colonnade").to_owned(),
+        12 => tr("The Orbits").to_owned(),
+        13 => tr("The Courtyard").to_owned(),
+        14 => tr("The Lava Rivers").to_owned(),
+        15 => tr("The Ember Steps").to_owned(),
+        16 => tr("The Marsh").to_owned(),
+        17 => tr("The Glacier Maze").to_owned(),
+        18 => tr("The Galaxy").to_owned(),
+        19 => tr("The Needle").to_owned(),
+        20 => tr("The Broken Rim").to_owned(),
+        21 => tr("The Archipelago").to_owned(),
         _ => english.to_owned(),
     }
 }
@@ -99,12 +134,24 @@ pub fn stage_hint(stage: u8) -> &'static str {
         1 => tr("The ring breaks into isles."),
         2 => tr("Four roads and a ring to run."),
         3 => tr("Pillars rise in petals."),
-        4 => tr("Lava splits the ring in four."),
+        4 => tr("Lava splits the ring."),
         5 => tr("The deep water slows and stings."),
         6 => tr("The ice won't let you stop."),
         7 => tr("Only a thin halo remains."),
         8 => tr("One long road, lava beside it."),
         9 => tr("Small isles, the narrowest bridges."),
+        10 => tr("Great moons, and roads between them."),
+        11 => tr("Rows of columns to fight between."),
+        12 => tr("Rings within rings, the roads turned."),
+        13 => tr("Deep pools to go round, not through."),
+        14 => tr("Rivers of lava wind across the floor."),
+        15 => tr("Stone steps over burning seams."),
+        16 => tr("Deep water lies in pools all round."),
+        17 => tr("Ice and walls: mind your slide."),
+        18 => tr("Arms curl out from the middle."),
+        19 => tr("Thin roads and nothing else."),
+        20 => tr("A broken ring, a long way round."),
+        21 => tr("Scattered isles on narrow paths."),
         _ => "",
     }
 }

@@ -35,8 +35,10 @@ dotnet test source\Tests                                                        
   passes (a map drawing in one made a 40-seed test take minutes a seed). Build such messages only
   on failure: `if (!cond) Assert.Fail(...)`.
 - **Floor shapes** (the Arena's stages, `ArenaStages`): `BSK_STAGE_DUMP=<folder> dotnet test Tests
-  --filter ArenaSeason3` writes each stage as text (`.` floor, `~` lava, `P` pillar...): read it
-  before a run in game, which shows only what's on screen.
+  --filter ArenaSeason3` writes three draws of each stage as text (`.` floor, `~` lava, `P`
+  pillar...): read it before a run in game, which shows only what's on screen. Every draw is
+  turned, sized and counted by its seed, so a shape fine in one draw can break in another: the
+  tests check 24 draws of each, and a failure names the `<stage>:<seed>` to dump.
 - **A real death on a test stack:** a `/spawn`ed monster's kill is a "got rekt" (a gravestone, no
   death record, no replay). Set the character's health low on the copy
   (`redis-cli -p <port> hset char.1.<id> hp 1`) and send the bot to the Godlands

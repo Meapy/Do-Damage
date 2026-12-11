@@ -23,8 +23,9 @@ Decisions taken (the owner can still change them):
 4. **No moving floors:** the layout changes only every 10 waves and holds still in between.
 5. The season is called **The Shifting Ring** (`ArenaSeasons` number 3).
 6. **Stages come in different sizes** (18 to 29.5 tiles out), and **nothing inside the walls
-   opens to the sky:** what a stage leaves is the moat's lava, and causeways of its floor join it
-   to the gateways.
+   opens to the sky:** what a stage leaves is the moat's lava, which runs on into the moat.
+7. **It never goes stale:** 21 stages, seven to a tier, and no two draws of one alike: each draw
+   is turned, mirrored, sized and counted afresh from a seed of its own.
 
 Tick a box when it's built and tested.
 
@@ -39,8 +40,8 @@ Tick a box when it's built and tested.
 - [ ] Check in game that the gates still close properly (`FindGates` floods the inside from the
       middle, the walls and gateways bounding it), that players left outside are still moved in,
       and that nobody can be stranded in the forest.
-- [x] Looked at with the client (`--shot`): one island, the Bloom in the moat's lava with its
-      causeways out to the gateways.
+- [x] Looked at with the client (`--shot`): one island, the Bloom and the Galaxy in the moat's
+      lava.
 
 ## 2. The floor engine (shared with the Crucible)
 
@@ -61,8 +62,14 @@ A stage is a form the ring's inner floor takes: every square within 30.5 tiles o
 was ground in the map (`ArenaStages.Owned`); the moat beyond, the walls and the gateways never
 change. Each stage has a size of its own (`ArenaStages.Size`, 18 to 29.5). **Nothing opens to the
 sky:** what a stage leaves, between its shapes and round it, is the moat's lava (`Crystal Lava`,
-`ArenaStages.Fill`), and a causeway of the stage's floor (5 wide) on each axis joins it to the
-gateways.
+`ArenaStages.Fill`), running on into the moat; players crossing to the floor are brought in by
+`MoveInside` while the gates are shut, as before.
+**Every draw is a variant** (`ArenaStages.Variant`, from the seed `ArenaStager` gives each stage
+it draws): turned (by quarters for the stages laid on a grid, else freely) and mirrored, sized
+±10% round the stage's size, its counts drawn (isles, petals, moons, arms, rivers, rings and
+gaps), and its stone drawn from the stage's palettes (`Stones`), the hurting ground `Forge Lava`
+or `Molten Grate`. The form FloorMorph runs is `<stage>:<seed>`; `/arenatest stage` draws anew
+each time.
 Every stage keeps a **solid dais of radius 6 in the middle with nothing standing on it**: the
 chests (4 south), the Oryxes (the middle, and 8 tiles to each side) and the Empowered bosses
 (3 north) always have floor.
@@ -72,8 +79,6 @@ the drawing), driven by `DoomedBattleArena`.
 
 ### The stages, by tier
 
-| Stage | Tier | The floor | How it plays |
-|---|---|---|---|
 | Stage | Tier | Size | The floor | How it plays |
 |---|---|---|---|---|
 | **The Proving Ground** | start | to the walls | The ring as the map has it (waves 1–10) | The baseline |
@@ -86,13 +91,25 @@ the drawing), driven by `DoomedBattleArena`.
 | **The Narrow Halo** | 3 | 19.6 | The dais, a ring path 3 wide at radius 17–19.6, four bridges 3 wide joining them; the rest lava | Very little floor, nowhere to back off to |
 | **The Serpent Coil** | 3 | 28 | One path 4 wide coiling out from the dais, lava (`Forge Lava`) along its inner edge | A long, narrow fight with hurting ground beside it |
 | **The Shattered Crown** | 3 | 25.5 | The dais and eight small isles (radius 3.2) in two rings (12 and 22), joined by paths 1–2 wide through the lava | The hardest footing: small islands, narrow bridges |
+| **The Twin Moons** | 1 | 28 | Two or three great round moons (radius 7–8.5) at the rim, roads 5 wide from the dais | Big rooms joined by lanes |
+| **The Colonnade** | 1 | 24 | The whole floor, a grid of pillars 4–6 apart | Fighting between columns, cover everywhere |
+| **The Orbits** | 1 | 27 | Two or three rings 3 wide, each joined to the one inside by 3–4 spokes, every level turned its own way | Loops to kite round, the way in shifting at each level |
+| **The Courtyard** | 1 | 26 | A square court with four deep pools (`Deep Pool`, unwalkable) round the dais, braziers at the corners | Lanes between the pools |
+| **The Lava Rivers** | 2 | 28 | The whole floor, two or three winding rivers of lava 3 wide, plates across | Hurting ground that winds |
+| **The Ember Steps** | 2 | 22 | A grid of stone blocks 4–5 across, lava in the seams | Every step between blocks hurts |
+| **The Marsh** | 2 | 27 | Pools of `Deep Tide` (slowing) in blobs from noise, shallows round them | Slowed wherever you stray |
+| **The Glacier Maze** | 2 | 25 | Ice, with three rings of walls (pillars), each with 3–4 gaps | Sliding through a maze |
+| **The Galaxy** | 3 | 27 | Three to five arms curling out from the dais, about 3.6 wide | Narrow curving lanes |
+| **The Needle** | 3 | 26 | Three to six roads 3 wide out to small platforms at the rim | Thin roads and nothing else |
+| **The Broken Rim** | 3 | 23.5 | A rim 4 wide broken by 3–5 gaps, reached by 2–3 spokes | A long way round |
+| **The Archipelago** | 3 | 27 | Up to 15 isles (radius 2.3–3.5) scattered at random, joined in a tree by paths 2 wide | Small footing, a new map each time |
 
 **No floor moves during a fight:** a stage's layout is set as the shift ends and holds still
 until the next shift, ten waves later (`FloorMorph` is run with no moving forms).
 
-Each uses the Crucible's floor tiles for its theme (Apex for the Isles and the Crown, Orrery for
-the Crossroads and the Halo, Bastion for the Bloom, Foundry for the Molten Cross and the Coil,
-Sanctum for the Tidal Ring). No new art is needed for the floors.
+Each draws its stone from the Crucible's floor tiles that suit it (`ArenaStages.Stones`: Apex,
+Orrery, Bastion, Foundry, Sanctum, Threshold, Unbound), with their obstacles (obelisks, pylons,
+pillars, braziers) for pillars. No new art is needed for the floors.
 
 ### Drawing them: random, harder as the waves go up
 
@@ -241,8 +258,9 @@ Numbers are a first guess, to tune in testing.
 
 - [x] `Tests/ArenaSeason3Tests.cs`, for every stage: the dais is solid with nothing on it; it lies
       on the ring's floor and is big enough to spawn on (at least 250 squares within 22 tiles);
-      its causeways meet the terrace on every axis; the Oryx spots and the chests' squares are
-      floor; the stages' sizes differ. `BSK_STAGE_DUMP=<folder>` writes each as text.
+      the Oryx spots and the chests' squares are floor; nothing opens to the sky; all over 24
+      draws of each stage. No two of 8 draws alike; seven stages a tier; the stages' sizes
+      differ. `BSK_STAGE_DUMP=<folder>` writes three draws of each as text.
 - [x] The drawing: a stage every tenth wave, from its tier's pool, no repeats before its pool is
       through. (A combined fight crossing a tenth wave shifts once: checked by reading, not tested.)
 - [ ] Pickups: never on hurting ground or the dais; powers run out and don't outlast the Arena;

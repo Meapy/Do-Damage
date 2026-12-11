@@ -369,6 +369,7 @@ namespace WorldServer.core.worlds.impl.doomed
         private ArenaStage _stage = ArenaStage.ProvingGround;
         // a shift on its way: the stage coming, when its floor starts to change and when it's done
         private ArenaStage? _shiftTo;
+        private string _shiftForm; // the draw it shifts into (ArenaStages.FormName)
         private long _shiftChangeAt, _shiftDoneAt;
         private int _floorVersion;
         // A shift: the call (the rim lights, the column of light rises), then the floor's change
@@ -434,13 +435,14 @@ namespace WorldServer.core.worlds.impl.doomed
         // the seconds a shift on its way still needs
         private int ShiftSecondsLeft => _shiftTo == null ? 0 : (int)Math.Ceiling(Math.Max(0, _shiftDoneAt - _time.TotalElapsedMs) / 1000.0);
 
-        // the ring starts turning into `stage`: everyone safe through it, told what comes
-        private void BeginShift(ArenaStage stage)
+        // the ring starts turning into `stage`, drawn as `form`: everyone safe through it, told what comes
+        private void BeginShift(ArenaStage stage, string form)
         {
             if (_morph == null)
                 return;
             var now = _time.TotalElapsedMs;
             _shiftTo = stage;
+            _shiftForm = form;
             _shiftChangeAt = now + ShiftCallMs;
             _shiftDoneAt = _shiftChangeAt + _morph.ChangeMs + ShiftTitleMs;
             var safe = (int)(_shiftDoneAt - now) + 1000;
@@ -487,7 +489,7 @@ namespace WorldServer.core.worlds.impl.doomed
             if (_shiftTo != null && now >= _shiftChangeAt)
             {
                 _stage = _shiftTo.Value;
-                _morphForm = ArenaStages.FormName(_stage);
+                _morphForm = _shiftForm;
                 if (now >= _shiftDoneAt)
                     _shiftTo = null;
             }
@@ -507,6 +509,7 @@ namespace WorldServer.core.worlds.impl.doomed
             _morph.Restore();
             _stage = ArenaStage.ProvingGround;
             _shiftTo = null;
+            _shiftForm = null;
             _morphForm = null;
             _stager = new ArenaStager();
             _floorVersion = _morph.Version;
@@ -519,8 +522,9 @@ namespace WorldServer.core.worlds.impl.doomed
             if (_morph == null || _started && !_counting)
                 return false;
             _tested = true;
-            _stager.Set(ArenaStages.IndexOf(Math.Max(1, NextWave)), stage);
-            BeginShift(stage);
+            var index = ArenaStages.IndexOf(Math.Max(1, NextWave));
+            _stager.Set(index, stage);
+            BeginShift(stage, _stager.Form(index));
             return true;
         }
 
@@ -1312,9 +1316,10 @@ namespace WorldServer.core.worlds.impl.doomed
                 }
                 var ms = 6000;
                 // a new ten of waves: the ring shifts into its stage
-                var stage = _stager.ForWave(Wave);
-                if (stage != Stage)
-                    BeginShift(stage);
+                var index = ArenaStages.IndexOf(Wave);
+                var form = _stager.Form(index);
+                if (form != (_shiftTo != null ? _shiftForm : _morphForm))
+                    BeginShift(_stager.Stage(index), form);
                 foreach (var p in Players.Values)
                 {
                     p.ApplyConditionEffect(ConditionEffectIndex.Invulnerable, ms);
