@@ -121,6 +121,8 @@ namespace WorldServer.logic
 
                 // at level 20 experience only makes fame, so a world's KillFameRate (the arenas) cuts it
                 playerXp = FameRates.Experience(playerXp, player.Level, enemy.World?.KillFameRate ?? 1);
+                // the Arena's Golden Idol: twice over (Player.ArenaPowers.cs)
+                playerXp *= (float)player.ArenaKillFame;
 
                 if (enemy.GivesNoXp)
                     playerXp = 0;

@@ -98,6 +98,8 @@ namespace WorldServer.core.objects
                 WispCaller();
                 // the Scroll of the Ka's clones fire it too (Player.DuatPowers.cs)
                 KaShoot(item, startingPosition, angle, projectileDesc, damage);
+                // the Arena's Mirror Shard's ghost too (Player.ArenaPowers.cs)
+                ArenaMirrorShoot(item, startingPosition, angle, projectileDesc, damage);
             }
             else if (slot == 1)
             {
@@ -189,6 +191,7 @@ namespace WorldServer.core.objects
             }
             // the Vaelith's wings catch the shot whole, to throw it back (Invulnerable or not)
             WingsCatch(projectile.Damage, World.GetEntity(objectId), projectile.StartX, projectile.StartY);
+            dmg = ArenaTaken(dmg);
             dmg = RelicAbsorb(dmg);
             dmg = RealmAbsorb(dmg);
             dmg = ShieldedDamage(dmg);
@@ -312,6 +315,7 @@ namespace WorldServer.core.objects
                     ImprintHit(entity, dmg, entity.Health <= 0, ref tickTime);
                     RelicHit(entity, dmg, entity.Health <= 0, ref tickTime);
                     RealmHit(entity, dmg, entity.Health <= 0, ref tickTime);
+                    ArenaHit(entity, dmg, entity.Health <= 0, ref tickTime);
                     ChiHit(bulletId);
                     if (bloodied)
                         FrenzyBloodHit(bulletId);

@@ -362,6 +362,11 @@ namespace WorldServer.logic.loot
                 if (player.World is WorldServer.core.worlds.impl.crucible.CrucibleWorld)
                     boosts += player.Champion.CrucibleLoot;
                 var totalBoost = 1 + (boosts + dmgBoost + enemyBoost);
+                // the Arena's Golden Idol: this player's loot as in a Golden wave, in full
+                var full = player.ArenaFullLoot;
+                var myRate = full ? 1 : rate;
+                var myShare = full ? 1 : share;
+                var myWorldRate = full ? 1 : worldRate;
 
                 var gameData = enemy.GameServer.Resources.GameData;
 
@@ -413,7 +418,7 @@ namespace WorldServer.logic.loot
                             own *= Shared.resources.HardMode.WhiteBagMultiplier;
                         var forged = empoweredKill && item.Realmforged;
                         var probability = Chance(forged ? own * Shared.resources.RealmLines.EmpoweredForged : own,
-                            forged ? totalBoost - enemy.LootBoost : totalBoost, rate * PetRate(enemy, i, worldRate));
+                            forged ? totalBoost - enemy.LootBoost : totalBoost, myRate * PetRate(enemy, i, myWorldRate));
 
                         if (c >= probability && !(lucky.TryGetValue(i, out var luckyOne) && luckyOne == player))
                             continue;
@@ -427,7 +432,7 @@ namespace WorldServer.logic.loot
                     }
                 }
 
-                privDrops[player] = share < 1 ? KeepShare(drops, share) : drops;
+                privDrops[player] = myShare < 1 ? KeepShare(drops, myShare) : drops;
                 shares[player] = dmgBoost;
             }
 

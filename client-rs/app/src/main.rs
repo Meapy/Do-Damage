@@ -15,6 +15,7 @@ mod connected;
 mod crosshair;
 mod crucible;
 mod arena;
+mod arenapowers;
 mod aurorasky;
 mod cruciblesky;
 mod crawl;
@@ -3997,6 +3998,8 @@ impl App {
                         game.petals.draw(&camera, renderer, now);
                         // the Arena's ring shifting (arena.rs): its runes, its light, its wave
                         game.arena_ring.draw_world(&camera, renderer, now);
+                        // and its pickups and powers (arenapowers.rs)
+                        game.arena_powers.draw_world(world, &camera, renderer, now);
                         // The world through a filter (Map.getFilterIndex): paused, else blind, else
                         // drunk (a swaying blur).
                         let dying = game.dying.as_ref().map(|d| d.elapsed(now));
@@ -4114,6 +4117,9 @@ impl App {
                 }
                 // the ring's new stage: its title card
                 game.arena_ring.draw(&mut ui, &lay, now);
+                if let Some(world) = game.world.as_ref() {
+                    game.arena_powers.draw(&mut ui, &lay, world, now);
+                }
                 // the Crucible's tracker and its moments (crucible.rs)
                 if let Some(climb) = &game.crucible {
                     climb.draw(&mut ui, &lay, now);

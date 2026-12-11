@@ -113,6 +113,8 @@ RS_ONLY_SETS = [
     ("uiIcons16x16", "kabam/rotmg/assets/custom/images/UiIcons16x16.png", 16, 16),
     # the Realm Pass's pet food and Growth Tonic (tools/draw_pet_treats.py)
     ("petTreats8x8", "kabam/rotmg/assets/custom/images/PetTreats8x8.png", 8, 8),
+    # the Arena's pickups (tools/draw_arena_pickups.py)
+    ("arenaPickups8x8", "kabam/rotmg/assets/custom/images/ArenaPickups8x8.png", 8, 8),
     # the Infernal potions, which take a stat past its maximum (tools/build_infernal_potions.py)
     ("infernalPotions8x8", "kabam/rotmg/assets/custom/images/InfernalPotions8x8.png", 8, 8),
     # Oryx 4's red-shaded daggers, Oryx 5's Ascended gems, and his weapons' shots and helpers

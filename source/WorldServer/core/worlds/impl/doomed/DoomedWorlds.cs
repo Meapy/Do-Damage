@@ -298,7 +298,7 @@ namespace WorldServer.core.worlds.impl.doomed
     // Two Arena Chests stand inside the ring (ArenaChest): anyone in the Arena can leave items in
     // them for the others, and they don't go the way loot bags do. When the Arena closes (everyone
     // has left), what's still in them is lost.
-    public sealed class DoomedBattleArena : DoomedMinigame
+    public sealed partial class DoomedBattleArena : DoomedMinigame
     {
         private bool _started, _counting;
         private readonly List<string> _participants = new List<string>();
@@ -952,6 +952,7 @@ namespace WorldServer.core.worlds.impl.doomed
             _untouchableMs.Clear();
 
             _golden = rounds.Any(r => r.Twist == ArenaTwist.Golden);
+            StartPickups(rounds);
             LootRate = _golden ? 1 : ArenaPools.LootRate;
 
             foreach (var r in rounds)
@@ -1016,6 +1017,7 @@ namespace WorldServer.core.worlds.impl.doomed
                 e.ClasifyEnemyJson(round.Format == ArenaFormat.Horde && round.Twist == ArenaTwist.Elite ? "epic" : "rare");
             if (round.Twist == ArenaTwist.Frenzy)
                 e.ApplyConditionEffect(ConditionEffectIndex.Speedy, -1);
+            WatchDrop(e, boss);
             var defense = round.Twist == ArenaTwist.Ironclad ? IroncladDefense : 0;
             if (cap > 0 || defense > 0)
                 _tuned[e] = (cap, defense, 0);
@@ -1240,6 +1242,7 @@ namespace WorldServer.core.worlds.impl.doomed
             {
                 if (_participants.Count > 0)
                     Finish();
+                ClearPickups();
                 ResetStage();
                 return;
             }
@@ -1273,6 +1276,10 @@ namespace WorldServer.core.worlds.impl.doomed
 
             if (wasOpen && !VotingOpen)
                 SendVotes(); // the votes have closed: the panel goes
+
+            // the pickups: put down while a fight runs, taken or fading any time (DoomedBattleArena.Pickups.cs)
+            if (_started)
+                TickPickups(!_counting);
 
             if (!_started || _counting)
                 return;

@@ -445,6 +445,7 @@ namespace WorldServer.core.objects
             dmg = GameServer.DamageEvent.Apply(src, dmg);
             var raw = dmg;
             dmg = (int)Stats.GetDefenseDamage(dmg, pierce);
+            dmg = ArenaTaken(dmg);
             dmg = ShieldedDamage(dmg);
             dmg = FrontlineDamage(dmg);
             dmg = WingsGuard(dmg);
@@ -642,6 +643,7 @@ namespace WorldServer.core.objects
                 RelicTick();
                 WardTick(ref time);
                 DuatTick(ref time);
+                ArenaPowersTick(ref time);
                 ChiTick();
                 TributeTick();
                 FrenzyTick();

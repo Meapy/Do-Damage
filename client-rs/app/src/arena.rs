@@ -369,7 +369,7 @@ impl Ring {
 }
 
 /// A cheap number from 0 to 1 for `i`, the same every frame.
-fn hash(i: u32) -> f32 {
+pub(crate) fn hash(i: u32) -> f32 {
     let mut x = i.wrapping_mul(0x9E37_79B9) ^ 0x85EB_CA6B;
     x ^= x >> 15;
     x = x.wrapping_mul(0x2C1B_3C6D);
@@ -378,7 +378,7 @@ fn hash(i: u32) -> f32 {
 }
 
 /// A soft round light at (x, y).
-fn glow(r: &mut Renderer, x: f32, y: f32, rad: f32, rgb: u32, a: f32) {
+pub(crate) fn glow(r: &mut Renderer, x: f32, y: f32, rad: f32, rgb: u32, a: f32) {
     if a <= 0.005 {
         return;
     }
@@ -393,7 +393,7 @@ fn glow(r: &mut Renderer, x: f32, y: f32, rad: f32, rgb: u32, a: f32) {
 }
 
 /// A band from p0 to p1, `width` across.
-fn line(r: &mut Renderer, p0: [f32; 2], p1: [f32; 2], width: f32, rgb: u32, a: f32) {
+pub(crate) fn line(r: &mut Renderer, p0: [f32; 2], p1: [f32; 2], width: f32, rgb: u32, a: f32) {
     if a <= 0.005 {
         return;
     }
@@ -409,7 +409,7 @@ fn line(r: &mut Renderer, p0: [f32; 2], p1: [f32; 2], width: f32, rgb: u32, a: f
 
 /// A column of light up from (x, base), `w` across, fading as it goes up out of the view and to
 /// its sides.
-fn beam(r: &mut Renderer, x: f32, base: f32, w: f32, rgb: u32, a: f32) {
+pub(crate) fn beam(r: &mut Renderer, x: f32, base: f32, w: f32, rgb: u32, a: f32) {
     if a <= 0.005 {
         return;
     }

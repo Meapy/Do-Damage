@@ -177,44 +177,56 @@ Numbers are a first guess, to tune in testing.
 
 ### When and where they appear
 
-- [ ] During fights only: the first 8 s into a fight, then one every 20–30 s.
-- [ ] On the stage's main floor, at least 6 tiles from every player, never on hurting or sliding
+- [x] During fights only: the first 8 s into a fight, then one every 20–30 s.
+- [x] On the stage's main floor, at least 6 tiles from every player, never on hurting or sliding
       ground, never on the dais.
-- [ ] At most 2 + (players ÷ 2) on the floor at once.
-- [ ] A pickup fades after 20 s, blinking through its last 5.
-- [ ] Bosses drop one 1 time in 4; elite (rare, epic) monsters 1 in 15.
-- [ ] Rarity by wave: common only before 11; rare from 11, cursed from 21, **legendary from 21**,
+- [x] At most 2 + (players ÷ 2) on the floor at once.
+- [x] A pickup fades after 20 s, blinking through its last 5.
+- [x] Bosses drop one 1 time in 4; elite (rare, epic) monsters 1 in 15.
+- [x] Rarity by wave: common only before 11; rare from 11, cursed from 21, **legendary from 21**,
       more of the better ones the further the run goes.
-- [ ] Every showdown opens with one legendary in the middle of the floor.
-- [ ] Each stage leans to its own: the Molten Cross gives more Ember Hearts, the Tidal Ring and the
+- [x] Every showdown opens with one legendary in the middle of the floor.
+- [x] Each stage leans to its own: the Molten Cross gives more Ember Hearts, the Tidal Ring and the
       Frostglass more Frost Crowns, the Isles and the Shattered Crown more Quicksilver.
 - [ ] Two new twists: **Overflow** (a pickup every 8 s) and **Drought** (none, and the wave pays
-      half again the fame). Both from wave 11.
+      half again the fame). Both from wave 11. **Not done:** they change the Season 2 planner
+      (`ArenaPlanner`), which Season 3 doesn't otherwise touch; still to decide.
+- [x] Each stage leans further than the plan said: every one of the 21 has a power it gives three
+      times as often (`ArenaPickups.Leans`).
 
 ### How it's built (server)
 
-- [ ] `core/objects/ArenaPickup.cs`: a static object like `ArenaChest`. Each tick the Arena checks
-      players within 0.8 tiles of each pickup; the first in takes it (ties go to whoever has fewer
-      powers running).
-- [ ] New objects in a new `ArenaObjects.xml` (both copies), types from `0xC701`: one per pickup,
-      with its sprite.
-- [ ] `core/objects/player/Player.ArenaPowers.cs`: the powers running and their timers, cleared on
+- [x] As built: the rules (rarity, weights, leans, times, words) in `worlds/impl/ArenaPickups.cs`;
+      the pickups on the floor in `doomed/DoomedBattleArena.Pickups.cs` (plain static objects, no
+      class of their own). Each tick the Arena checks players within 0.8 tiles of each pickup; the
+      first in takes it (ties go to whoever has fewer powers running, then the nearest).
+- [x] The objects in `CustomObjects.xml` (both copies), `Arena Pickup <name>`, types `0xC701` to
+      `0xC70E` (`0xC700` + the power, which the client counts on).
+- [x] `core/objects/player/Player.ArenaPowers.cs`: the powers running and their timers, cleared on
       leaving the Arena. Hooks where damage happens: `Player.EnemyHit` (the player's shots) and
       `Enemy.Damage` (everything else) for Stormcaller, Vampiric Fang, Frost Crown, Gambler's
       Skull and Phantom Veil's triple hit; the player's own damage taken for Gambler's Skull and
       Aegis Altar. Existing conditions where they fit: Berserk, Speedy, Invisible, Armored.
-- [ ] Mirror Shard reuses the Mechanic's turret code (`Player.Turrets.cs`) with the player's
-      weapon and look. Chrono Hourglass slows monsters' movement only (bullets are worked out by
+      As built: players' shots never reach `Enemy.Damage`, so the hits are counted in
+      `Player.EnemyHit`'s weapon branch (`ArenaHit`), and Stormcaller counts **hits**, not shots.
+      Damage taken goes through `ArenaTaken` in both `PlayerHit` and `Player.Damage`. Titan's
+      Blood's +25 defence is Armored instead. Golden Idol: kill fame ×2 (`DamageCounter`) and
+      full loot (`Loots`); Overcharge: no mana and no cooldown (`MpCostOf`, `UseItem`).
+- [x] Mirror Shard: as built it reuses the Ka of the Mirror (`DuatGear.cs`, a copy of the player
+      that walks beside them and fires their weapon at half damage), not the Mechanic's turrets. Chrono Hourglass slows monsters' movement only (bullets are worked out by
       the client, so slowing them would be a much bigger change).
-- [ ] A new message, `ARENA_POWER` (id in `MessageIds.cs`, kept in step with the client): a
-      player's id, the power, its time left and the pickup's position, sent to everyone in the
-      Arena when someone takes one and when one ends. Older clients ignore it.
-- [ ] Admin test commands: `/arenatest pickup <name>` (one at your feet) and
+- [x] No new message: as built the server sends `ShowEffect` relic looks the particles leave alone
+      (118 a power starting or ending on a player, 119 one taken, 120 a bolt, 121 one put down;
+      the object type carries the power, the duration its time). Older clients ignore them. The
+      rest reuse looks that exist: Starfall the Meteor Mortar's blasts, the Chrono Hourglass the
+      Hours' clock, the Aegis Altar the forcefield dome (look 32, its 50 % shield, so the client's
+      damage prediction already halves hits inside).
+- [x] Admin test commands: `/arenatest pickup <name>` (one at your feet) and
       `/arenatest power <name>` (given to you).
 
 ### Pickup sprites
 
-- [ ] Fourteen 8×8 sprites in the house style, drawn by a new `tools/draw_arena_pickups.py`, with a
+- [x] Fourteen 8×8 sprites in the house style, drawn by a new `tools/draw_arena_pickups.py`, with a
       `--shot` of each in the ring.
 
 ## 5. The client (Rust)
@@ -236,9 +248,11 @@ Numbers are a first guess, to tune in testing.
 - [x] The title card.
 - [ ] The stage named in the Arena box under the wave and time (`hud.rs` `draw_arena`), with the
       next stage named in the vote panel's preview before a shift.
-- [ ] Pickups: their beam and glow, a burst as one is taken, an aura per power on the character
-      (`app/src/particles/arenapowers.rs`), a row of power icons with timers on the HUD, and the
-      same over other players' heads.
+- [x] Pickups: their beam and glow, a burst as one is taken, an aura per power on the character
+      (`app/src/arenapowers.rs`), a row of power icons with timers along the bottom, a banner with
+      the power's rarity, name and words, and marks over other players' heads. The client's
+      damage prediction doubles hits under the Gambler's Skull, and the ability key skips the cost
+      and the wait under Overcharge.
 - [x] Every line players read through `tr` / `tf!`, in every `app/lang/*.json` (the stages so far).
 
 ## 6. The season itself
@@ -263,11 +277,12 @@ Numbers are a first guess, to tune in testing.
       differ. `BSK_STAGE_DUMP=<folder>` writes three draws of each as text.
 - [x] The drawing: a stage every tenth wave, from its tier's pool, no repeats before its pool is
       through. (A combined fight crossing a tenth wave shifts once: checked by reading, not tested.)
-- [ ] Pickups: never on hurting ground or the dais; powers run out and don't outlast the Arena;
-      one major power at a time.
+- [x] Pickups (`ArenaPickupsTests`): every power's object and words; rarity by wave; stages'
+      leans; one major power at a time; never on hurting, sinking or icy ground. (Powers running
+      out and ending outside the Arena: by reading and in game, not tested.)
 - [x] `CrucibleTests` and the Crucible's fights unchanged by the engine moving.
 - [x] `/arenatest stage <name>` shifts the ring to a stage at once (and `/arenatest stages`); still to come: `/arenatest pickup` and
-      `/arenatest power` as above.
+      `/arenatest power` as above (done).
 - [ ] One run on an isolated stack with the Rust client's scripted flags: a `--shot` of the
       floating ring, of each stage and of a shift halfway through, and a pickup taken.
 - [ ] Testing pitfalls found on the way go in source/AGENTS.md and client-rs/AGENTS.md.

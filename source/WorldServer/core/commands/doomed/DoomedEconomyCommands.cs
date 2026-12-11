@@ -508,8 +508,26 @@ namespace WorldServer.core.commands.doomed
                     DoomedEconomy.SendLines(player, $"Stages (now {ArenaStages.Title(arena.Stage)}):",
                         arena.PlannedStages(8).Select(s => $"Waves {s.Wave}-{s.Wave + 9}: {ArenaStages.Title(s.Stage)} (tier {ArenaStages.Tier(s.Stage)})"));
                     return true;
+                case "pickup":
+                case "power":
+                {
+                    var power = ArenaPickups.Parse(rest);
+                    if (power == null)
+                    {
+                        player.SendError("Powers: " + Player.ArenaPowerNames + ".");
+                        return false;
+                    }
+                    if (parts[0].Equals("power", StringComparison.OrdinalIgnoreCase))
+                        player.GainArenaPower(power.Value, new WorldServer.core.structures.Position(player.X, player.Y));
+                    else if (!arena.TestPickup(player, power.Value))
+                    {
+                        player.SendError("No good ground for it nearby.");
+                        return false;
+                    }
+                    return true;
+                }
                 default:
-                    player.SendError("Usage: /arenatest wave <n> | empowered [boss] | probe [seconds] [text] | plan [from] [to] | stage <name> | stages");
+                    player.SendError("Usage: /arenatest wave <n> | empowered [boss] | probe [seconds] [text] | plan [from] [to] | stage <name> | stages | pickup <name> | power <name>");
                     return false;
             }
         }

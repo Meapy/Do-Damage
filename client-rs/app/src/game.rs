@@ -158,6 +158,8 @@ pub struct Game {
     pub crucible: Option<crate::crucible::Climb>,
     /// The Arena's stage and a shift on its way (Season 3, `arena.rs`).
     pub arena_ring: crate::arena::Ring,
+    /// The Arena's pickups and powers (Season 3, `arenapowers.rs`).
+    pub arena_powers: crate::arenapowers::Powers,
     pub arena_next: Option<bsk_proto::ArenaRound>,
     pub arena_banner: Option<(bsk_proto::ArenaRound, i32)>,
     /// Staff's `/autoaim`: shots go at the nearest enemy. Only the server turns it on, with a line
@@ -522,6 +524,7 @@ impl Game {
             arena_banner: None,
             crucible: None,
             arena_ring: Default::default(),
+            arena_powers: Default::default(),
             auto_aim: false,
             show_displays: false,
             particles: Default::default(),
@@ -815,6 +818,7 @@ impl Game {
                 self.arena_next = None;
                 self.crucible = None;
                 self.arena_ring = Default::default();
+                self.arena_powers = Default::default();
                 self.arena_banner = None;
                 self.pings.clear();
                 self.show_displays = info.show_displays;
@@ -1347,6 +1351,10 @@ impl Game {
                 // percent in `object_type` / 32): kept for our hits' numbers, however faint other
                 // players' effects are drawn
                 let look = e.pos2.y.round() as i32;
+                // the Arena's pickups and powers (`arenapowers.rs`): not the particles'
+                if self.arena_powers.on_effect(e, world, now) {
+                    return;
+                }
                 if e.effect_type == 41 && (look == 30 || look == 32 || look == 85) {
                     let id = e.target_object_id;
                     self.forcefields.retain(|f| f.0 != id);
@@ -1550,6 +1558,9 @@ impl Game {
         let Some(world) = &mut self.world else { return };
         // standing in Ascendants' forcefields: their percentages off each hit, stacked at half each
         self.forcefields.retain(|f| now < f.4);
+        // the Arena's powers' time, and our Gambler's Skull: twice every hit (`Player.ArenaTaken`)
+        self.arena_powers.tidy(world, now);
+        let gambling = self.arena_powers.gambling(world, now);
         let shield = world.player().map_or(0, |p| {
             bsk_world::combat::stacked_shield(self.forcefields.iter().filter(|f| (p.x - f.1).hypot(p.y - f.2) <= f.3).map(|f| f.5))
         });
@@ -1566,6 +1577,7 @@ impl Game {
         // a Vaelith's folded wings take their share off after that (`particles/judgement.rs`)
         let guard = world.player().and_then(|p| p.stat_int(bsk_proto::stat::WINGS)).map_or(0, |w| crate::particles::judgement::wings_parts(w).2);
         let taken = |damage: i32| {
+            let damage = if gambling && damage > 0 { damage * 2 } else { damage };
             let d = bsk_world::combat::shielded(damage, shield);
             let d = if front { bsk_world::combat::frontline(d) } else { d };
             bsk_world::combat::shielded(d, guard)
@@ -1824,7 +1836,11 @@ impl Game {
         let id = me.id;
         let Some(xml) = data.objects.get(&(item as u16)).map(|d| &d.xml) else { return };
         // a tempered Realmforged ability costs a mana point less a rank (`RealmLines.MpCost`)
-        let cost = if xml.has("Realmforged") {
+        // (nothing under the Arena's Overcharge, `arenapowers.rs`)
+        let overcharged = self.world.as_ref().is_some_and(|w| self.arena_powers.overcharged(w, now));
+        let cost = if overcharged {
+            0
+        } else if xml.has("Realmforged") {
             bsk_data::realm::mp_cost(xml.int("MpCost", 0), bsk_data::realm::temper(me.stat_str(123).unwrap_or("")))
         } else {
             xml.int("MpCost", 0)
@@ -1854,7 +1870,7 @@ impl Game {
             }
             return;
         }
-        if now < self.next_ability {
+        if now < self.next_ability && !overcharged {
             return;
         }
         // Player.useAltWeapon: an error, or not enough mana.

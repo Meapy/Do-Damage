@@ -253,7 +253,7 @@ namespace WorldServer.core.objects
                 || e.Effect == ActivateEffects.BuildTower && IsMechanicTurret(e)))
             {
                 var now = Environment.TickCount64;
-                if (now < _abilityReadyAt - AbilityCooldownSlackMs)
+                if (now < _abilityReadyAt - AbilityCooldownSlackMs && !Overcharged)
                 {
                     Refuse(null);
                     return;
