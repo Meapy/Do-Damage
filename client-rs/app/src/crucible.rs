@@ -457,19 +457,19 @@ fn lines(ui: &mut Ui, text: &str, size: f32, max_w: f32) -> Vec<String> {
     rows
 }
 
-fn diamond(ui: &mut Ui, x: f32, y: f32, r: f32, rgb: u32, a: f32) {
+pub(crate) fn diamond(ui: &mut Ui, x: f32, y: f32, r: f32, rgb: u32, a: f32) {
     let white = ui.renderer.white();
     let tint = bsk_render::Tint::color(rgb, a.clamp(0.0, 1.0));
     ui.renderer.triangle(white, [[x, y - r], [x + r, y], [x, y + r]], [[0.5, 0.5]; 3], tint);
     ui.renderer.triangle(white, [[x, y - r], [x, y + r], [x - r, y]], [[0.5, 0.5]; 3], tint);
 }
 
-fn ease_out(t: f32) -> f32 {
+pub(crate) fn ease_out(t: f32) -> f32 {
     1.0 - (1.0 - t.clamp(0.0, 1.0)).powi(3)
 }
 
 /// In over `fade_in`, out over `fade_out` at the end of `life`.
-fn fade(age: i32, life: i32, fade_in: i32, fade_out: i32) -> f32 {
+pub(crate) fn fade(age: i32, life: i32, fade_in: i32, fade_out: i32) -> f32 {
     if age < 0 || age >= life {
         0.0
     } else if age < fade_in {
@@ -481,7 +481,7 @@ fn fade(age: i32, life: i32, fade_in: i32, fade_out: i32) -> f32 {
     }
 }
 
-fn centred(ui: &mut Ui, text: &str, cx: f32, y: f32, size: f32, bold: bool, rgb: u32, a: f32, max_w: f32) {
+pub(crate) fn centred(ui: &mut Ui, text: &str, cx: f32, y: f32, size: f32, bold: bool, rgb: u32, a: f32, max_w: f32) {
     let text = crate::npc::fit(ui, text, size, max_w);
     let w = ui.measure(&text, size, bold);
     // a dark copy under it, so it reads over anything

@@ -156,6 +156,8 @@ pub struct Game {
     pub arena_fight: Option<bsk_proto::ArenaRound>,
     /// The Crucible's climb, once its first message comes in this world (`crucible.rs`).
     pub crucible: Option<crate::crucible::Climb>,
+    /// The Arena's stage and a shift on its way (Season 3, `arena.rs`).
+    pub arena_ring: crate::arena::Ring,
     pub arena_next: Option<bsk_proto::ArenaRound>,
     pub arena_banner: Option<(bsk_proto::ArenaRound, i32)>,
     /// Staff's `/autoaim`: shots go at the nearest enemy. Only the server turns it on, with a line
@@ -519,6 +521,7 @@ impl Game {
             arena_next: None,
             arena_banner: None,
             crucible: None,
+            arena_ring: Default::default(),
             auto_aim: false,
             show_displays: false,
             particles: Default::default(),
@@ -811,6 +814,7 @@ impl Game {
                 self.arena_fight = None;
                 self.arena_next = None;
                 self.crucible = None;
+                self.arena_ring = Default::default();
                 self.arena_banner = None;
                 self.pings.clear();
                 self.show_displays = info.show_displays;
@@ -1290,6 +1294,8 @@ impl Game {
                     self.arena_fight = Some(r.clone());
                     self.arena_banner = Some((r.clone(), now));
                 }
+                // the ring shifts to a new stage, or the stage it stands in now (Season 3)
+                crate::arena::kind::SHIFT | crate::arena::kind::STAGE => self.arena_ring.on_message(r, now),
                 // an Empowered boss rises, a boss rush's next boss: a banner of its own
                 _ => self.arena_banner = Some((r.clone(), now)),
             },

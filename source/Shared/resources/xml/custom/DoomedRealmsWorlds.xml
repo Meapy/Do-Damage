@@ -7,10 +7,14 @@
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>
+	<!-- the Arena's ring, walls, moat and forest as one island in the sky (tools/build_arena_sky.py),
+	     its floor changing shape and size every ten waves (ArenaStages); the Rust client's arena sky
+	     (arena.rs SKY_ARENA) and the island's underside -->
 	<World id="Arena">
-		<Width>124</Width>
-		<Height>127</Height>
-		<MapJM>Dungeons/Admin Arena.jm</MapJM>
+		<Width>132</Width>
+		<Height>135</Height>
+		<MapJM>Dungeons/Arena Sky.jm</MapJM>
+		<Background>13</Background>
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>

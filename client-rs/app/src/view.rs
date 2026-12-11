@@ -1311,6 +1311,10 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
             ground.crucible_sky.draw(renderer, &cam, scene.time);
             Some(&crate::islands::CRUCIBLE)
         }
+        crate::arena::SKY_ARENA => {
+            ground.crucible_sky.draw_with(renderer, &cam, scene.time, &crate::arena::PALETTES);
+            Some(&crate::islands::ARENA)
+        }
         crate::aurorasky::SKY_AURORA => {
             ground.aurora_sky.draw(renderer, &cam, scene.time);
             Some(&crate::islands::ICE)

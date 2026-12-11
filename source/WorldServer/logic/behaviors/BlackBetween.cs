@@ -358,11 +358,13 @@ namespace WorldServer.logic.behaviors
         }
 
         // players work out the tiles under them again only when they step onto another one
-        public static void Refresh(Entity host)
+        public static void Refresh(Entity host) => Refresh(host.World);
+
+        public static void Refresh(World world)
         {
-            if (host.World == null)
+            if (world == null)
                 return;
-            foreach (var player in host.World.Players.Values)
+            foreach (var player in world.Players.Values)
                 player.UpdateTiles();
         }
     }

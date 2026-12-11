@@ -250,6 +250,10 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   `tools/ice_tomb/pixels.py`'s were checked); for a shot in game, take it a few seconds after the
   last `/spawn`. For a target that lasts, give it the health:
   `/spawn {"spawns":[{"name":"Skull Shrine","hp":5000000}]}`.
+- **The Arena's stages:** `--say "/arena;;/god;;/arenatest stage <name>"` (an admin, before the
+  game starts) shifts the ring about 10 s after the client starts; the shift takes 6.5 s, so
+  `--shot-after 18` catches the title card and 30 the stage formed. Players arrive in the forest
+  outside the walls: add `--walk-to 62.5,66.5` to see the middle.
 - **Your own shots:** the Nexus lets nobody shoot. Without `--aim`, `--hold f` sent no
   `PlayerShoot`; `--hold i:100` (autofire) with `--mouse` does. The `--hold` steps start at the
   first world joined, after `--shot-after`'s clock has started, so keep a leading `--hold -:<ms>`

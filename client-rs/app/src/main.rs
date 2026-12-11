@@ -14,6 +14,7 @@ mod goldsale;
 mod connected;
 mod crosshair;
 mod crucible;
+mod arena;
 mod aurorasky;
 mod cruciblesky;
 mod crawl;
@@ -3859,6 +3860,8 @@ impl App {
                 game.particles.trails(world, data, dt);
             }
             jitter = game.particles.jitter(now);
+            let rumble = game.arena_ring.jitter(now);
+            jitter = (jitter.0 + rumble.0, jitter.1 + rumble.1);
             if let Some(d) = &game.dying {
                 let (x, y) = death::shake(d, now);
                 jitter = (jitter.0 + x, jitter.1 + y);
@@ -3985,9 +3988,15 @@ impl App {
                         });
                         let scene = view::Scene { sprites, data, world, camera, time: now, floaters: &game.floaters, bubbles: &game.bubbles, particles: &game.particles, show, hallucinating, roof, me_alpha, inset: None, glass: Some(&glass_draw), ignored: Some(&game.ignored) };
                         prof::mark("pre-world");
-                        ground.crucible_sky.state = game.crucible.as_ref().map(|c| c.sky(now)).unwrap_or((0, None, 0.0));
+                        ground.crucible_sky.state = if world.background == arena::SKY_ARENA {
+                            game.arena_ring.sky(now)
+                        } else {
+                            game.crucible.as_ref().map(|c| c.sky(now)).unwrap_or((0, None, 0.0))
+                        };
                         view::draw(&scene, renderer, redrawer, ground, fonts, text);
                         game.petals.draw(&camera, renderer, now);
+                        // the Arena's ring shifting (arena.rs): its runes, its light, its wave
+                        game.arena_ring.draw_world(&camera, renderer, now);
                         // The world through a filter (Map.getFilterIndex): paused, else blind, else
                         // drunk (a swaying blur).
                         let dying = game.dying.as_ref().map(|d| d.elapsed(now));
@@ -4103,6 +4112,8 @@ impl App {
                 if let Some(banner) = &game.arena_banner {
                     hud::draw_arena_banner(&mut ui, &lay, banner, now);
                 }
+                // the ring's new stage: its title card
+                game.arena_ring.draw(&mut ui, &lay, now);
                 // the Crucible's tracker and its moments (crucible.rs)
                 if let Some(climb) = &game.crucible {
                     climb.draw(&mut ui, &lay, now);
