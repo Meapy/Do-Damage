@@ -219,7 +219,7 @@ namespace App.Controllers
                 return;
             }
             LastComment[acc.AccountId] = now;
-            _core.Logger.Info($"<{acc.Name}-{acc.AccountId}> commented on replay {replay}: {line}");
+            _core.Logger.Info($"<{acc.Name}-{acc.AccountId}> commented on replay {replay}: {line}".ForLog());
             Response.CreateXml(CommentsXml(replay).ToString());
         }
 
