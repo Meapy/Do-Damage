@@ -1741,7 +1741,8 @@ mod tests {
     fn relic_looks_show_then_go() {
         let world = World::new(10, 10, "test", 1);
         let mut p = Particles::default();
-        for look in 1..=relic::look::LAST {
+        // (118 to 121: the Arena's pickups, drawn by `arenapowers.rs`, not here)
+        for look in (1..=relic::look::LAST).filter(|l| !(118..=121).contains(l)) {
             let mut e = effect(41, 99, (5.0, 5.0), (2.0, look as f32));
             e.duration = 1500;
             p.show_effect(&e, &world, 0);

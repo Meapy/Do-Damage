@@ -436,7 +436,7 @@ POWERS = {
     "Masquerade Robe": ("Masquerade", [("When Hit", "Masquerade \u00b7 20% chance \u00b7 10s cooldown", "Invisible and Speedy for 2s.")]),
     "Ring of the Drowned Captain": ("DavysBargain", [("When Hit", "Davy's Bargain \u00b7 below a quarter of your health \u00b7 once a minute", "Heals you half your health, untouchable for 1.5s.")]),
     "Veridian Wyrmhide": ("ToxicScales", [("When Hit", "Toxic Scales \u00b7 2s cooldown", "Enemies within 3 tiles burn for 240 over 3s.")]),
-    "Azure Tempest Seal": ("Stormcall", [("On Use", "Stormcall", "Calls lightning on up to 4 enemies near the target, 350 damage each.")]),
+    "Azure Tempest Seal": ("Stormcall", [("On Use", "Stormcall", "Strikes the 4 enemies nearest the target for 400, then holds a storm over it for 4s: every half second a bolt hits an enemy in it for 160 and leaps to 2 more for 80, all ignoring Defense. It ends in a thunderclap, 450 to every enemy within 4 tiles. Used again, the storm moves.")]),
     "Wyrmfire Katana": ("Ignition", [("On Hit", "Ignition \u00b7 every 3rd hit", "Sets the enemy alight, burning for half the hit over 2s.")]),
     "Obsidian Wyrmplate": ("ObsidianShell", [("Passive", "Obsidian Shell \u00b7 back 8s after it breaks", "A shell takes the whole of the next shot.")]),
     "Orb of the Drowned Tide": ("Undertow", [("On Use", "Undertow", "Enemies within 3.5 tiles of the target are Slowed for 3s, on top of its armor shred.")]),

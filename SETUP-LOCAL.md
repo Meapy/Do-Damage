@@ -2508,6 +2508,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   fire shots of their own (types 0x8C55-0x8C5E, sprite cells 64-73 of `Resurrection8x8.png`,
   drawn from shapes by `build_resurrection.py`; `--shots` writes only those into the files as
   they are), each with a trail of its colour. `--effect 101`-`128` shows each look on you.
+  The Azure Tempest Seal's Stormcall was reworked on 2026-12-11 (`Player.RelicPowers.cs`
+  `Stormcall`, `Storm*`): a salvo of 400 on the 4 enemies nearest the target, then a storm (4 tiles,
+  4 s) with a bolt every 0.5 s on the enemy in it struck least (160, leaping to 2 more for 80, all
+  through defense) and a closing thunderclap (450); a recast moves the storm. Its looks are 122 to
+  124 (storm, arc, thunderclap; 118 to 121 are the Arena's), `--effect 322`-`324`.
 
 - **The Chaotic Scripture's Chaos Beam** (2026-11-13; server `AllyAOE` `fx`,
   `BehaviorDb.Allies.cs`; client `particles/relic.rs` look 29 `CHAOS`, decal `Rift`): the beam

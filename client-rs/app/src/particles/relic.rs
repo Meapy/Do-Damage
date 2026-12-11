@@ -259,7 +259,14 @@ pub mod look {
     pub const WALL_GONE: u8 = 115;
     pub const KA_STEP: u8 = 116;
     pub const ANVIL_STABLE: u8 = 117;
-    pub const LAST: u8 = 117;
+    /// The Azure Tempest Seal's storm (the server's Stormcall): the storm over its target (ms),
+    /// lightning leaping on from one enemy to the next (from pos1 to the target object) and the
+    /// thunderclap that ends it.
+    /// (118 to 121 are the Arena's pickups, `arenapowers.rs`, which takes them first.)
+    pub const TEMPEST: u8 = 122;
+    pub const ARC: u8 = 123;
+    pub const THUNDERCLAP: u8 = 124;
+    pub const LAST: u8 = 124;
 }
 
 /// Falling, tiles a millisecond each millisecond (12 tiles a second each second).
@@ -304,6 +311,9 @@ pub(super) enum DecalKind {
     /// The Father's rite under him as he swings his censer: rings of grey steel, eight shield
     /// plates turning round a square and the marks of the hours, in his censer's colour.
     WardSigil,
+    /// The Azure Tempest Seal's storm: the cloud's dark shadow, lit in flickers by the lightning
+    /// inside it, and broken rings of wind turning round its edge.
+    Storm,
 }
 
 /// A picture on the ground: `DecalKind` at x, y, out to `radius`, from `start` for `ms`
@@ -346,6 +356,7 @@ pub(super) struct Aura {
 fn period(look: u8) -> i32 {
     match look {
         look::PHASE | look::SINGULARITY => 22,
+        look::TEMPEST => 28,
         look::FORCEFIELD => 26,
         look::SERPENT_WIND | look::UNDERTOW | look::FORGOTTEN => 32,
         look::DAVY | look::IGNITION | look::PENTAGRAM => 45,
@@ -374,6 +385,9 @@ pub(super) fn mix(a: u32, b: u32, t: f64) -> u32 {
 const DUSK_DEEP: u32 = 0x1A0A30;
 const DUSK_MID: u32 = 0x5A2A9A;
 const DUSK_PINK: u32 = 0xFF8AD8;
+
+/// The Azure Tempest Seal's thunderheads: slate blues, dark to light.
+const STORM_CLOUD: [u32; 4] = [0x1C2638, 0x26324A, 0x34445E, 0x4A5C7A];
 
 /// The grey of the Father's ward: its shadow, its steel, its light and its shine.
 pub(crate) const WARD_GREYS: [u32; 4] = [0x6A7078, 0xA8AEB8, 0xD0D4DA, 0xF0F2F6];
@@ -555,6 +569,38 @@ impl Particles {
         // the strike: a white heart, sparks skittering off
         self.add(Particle::new(x, y, 0.3, 0xFFFFFF, 420.0 * k, 160, Motion::Spark));
         self.debris(x, y, 10, &[0xFFFFFF, color], 90.0 * k, 4.0, 3.0, 400, 0);
+    }
+
+    /// Lightning leaping from `from` to `to`, `z` tiles off the floor and bowing up between them:
+    /// a jagged line, white at its heart in a coloured glow, a spark or two spitting off it and a
+    /// flash where it lands; `delay` ms from now.
+    pub(super) fn arc(&mut self, from: (f64, f64), to: (f64, f64), z: f64, color: u32, k: f64, delay: i32) {
+        let (dx, dy) = (to.0 - from.0, to.1 - from.1);
+        let len = dx.hypot(dy).max(0.01);
+        let (nx, ny) = (-dy / len, dx / len);
+        let n = ((len * 7.0) as usize).clamp(6, 60);
+        let mut jag = 0.0;
+        for i in 0..=n {
+            let t = i as f64 / n as f64;
+            let bow = (PI * t).sin();
+            jag = (jag + self.pm(0.22)).clamp(-0.45, 0.45);
+            let (px, py) = (from.0 + dx * t + nx * jag * bow, from.1 + dy * t + ny * jag * bow);
+            let pz = z + 0.5 * bow * k;
+            for (c, size, life) in [(color, 230.0 * k, 260), (0xFFFFFF, 110.0 * k, 190)] {
+                let mut p = Particle::new(px, py, pz, c, size, life, Motion::Spark);
+                p.delay = delay + (t * 40.0) as i32;
+                self.add(p);
+            }
+            if self.random() < 0.12 {
+                let mut p = Particle::new(px, py, pz, self.pick(&[0xFFFFFF, color]), 70.0 * k, 260, Motion::Spark)
+                    .moving(self.pm(3.0) / 1000.0, self.pm(3.0) / 1000.0, self.random() * 2.0 / 1000.0);
+                p.delay = delay + (t * 40.0) as i32;
+                self.add(p);
+            }
+        }
+        let mut flash = Particle::new(to.0, to.1, z, 0xFFFFFF, 380.0 * k, 140, Motion::Spark);
+        flash.delay = delay + 40;
+        self.add(flash);
     }
 
     /// The Chaos Beam slamming down onto (x, y): a column of violet light round a white-hot core,
@@ -1603,6 +1649,81 @@ impl Particles {
                 self.decal(DecalKind::BlackHole, x, y, r, color, now, ms.max(800), None);
                 self.aura(look, id, x, y, r, color, now, ms.max(800), false);
             }
+            // the Azure Tempest Seal: a storm gathers over the target: thunderheads roll in high
+            // up and wheel round, the wind whips a ring of spray round the floor, and under it rain
+            // falls and the cloud flickers (an aura) until the thunderclap
+            look::TEMPEST => {
+                let ms = ms.max(800);
+                // the same player's storm called again: the old one is gone (the server moves it)
+                let old: Vec<(f64, f64)> = self.auras.iter().filter(|a| a.look == look::TEMPEST && a.id == id).map(|a| (a.x, a.y)).collect();
+                self.auras.retain(|a| !(a.look == look::TEMPEST && a.id == id));
+                self.decals.retain(|d| !(d.kind == DecalKind::Storm && old.iter().any(|o| (o.0 - d.x).abs() < 0.01 && (o.1 - d.y).abs() < 0.01)));
+                self.decal(DecalKind::Storm, x, y, r, color, now, ms + 250, None);
+                self.decal(DecalKind::Ring, x, y, r, mix(color, 0xFFFFFF, 0.5), now, 420, None);
+                for i in 0..26 {
+                    let angle = i as f64 * 2.0 * PI / 26.0 + self.pm(0.1);
+                    let c = self.pick(&STORM_CLOUD);
+                    let c = if i % 5 == 0 { mix(color, 0x1C2638, 0.55) } else { c };
+                    let motion = Motion::Soul { cx: x, cy: y, angle, speed: 0.02, rad: r * 1.4, out: -r * 0.8 / 900.0, rise: 0.0 };
+                    let mut p = Particle::new(x, y, 2.6 + 0.6 * self.random(), c, 200.0 + 90.0 * self.random(), 900, motion);
+                    p.alpha = 0.0;
+                    p.dim = 0.6;
+                    p.delay = i * 6;
+                    self.add(p);
+                }
+                for i in 0..22 {
+                    let angle = 2.0 * PI * self.random();
+                    let c = self.pick(&[color, 0xB8D8FF, 0xFFFFFF, 0x6A7C98]);
+                    let motion = Motion::Soul { cx: x, cy: y, angle, speed: 0.16, rad: r * (0.7 + 0.3 * self.random()), out: -0.0006, rise: 0.0012 };
+                    let mut p = Particle::new(x, y, 0.15, c, 90.0 + 50.0 * self.random(), 700, motion);
+                    p.alpha = 0.0;
+                    p.delay = i * 10;
+                    self.add(p);
+                }
+                self.aura(look, id, x, y, r, color, now, ms, false);
+            }
+            // a bolt leaping on to the next enemy, which flashes white
+            look::ARC => {
+                let to = on.unwrap_or((x + r, y));
+                self.arc((x, y), to, 0.6, color, 1.0, 0);
+                if world.objects.contains_key(&id) {
+                    self.flashes.insert(id, super::Flash { start: now, color: 0xFFFFFF, period: 110, repeats: 2 });
+                }
+            }
+            // the storm breaks: a great bolt and three more round it, a white flash, a double
+            // shockwave, lightning racing out over the floor to the storm's edge, the ground
+            // scorched and the cloud torn apart
+            look::THUNDERCLAP => {
+                self.sky_bolt(x, y, color, 2.2);
+                for k in 0..3 {
+                    let a = k as f64 * 2.0 * PI / 3.0 + self.pm(0.4);
+                    let d = r * (0.35 + 0.25 * self.random());
+                    self.sky_bolt(x + d * a.cos(), y + d * a.sin(), color, 1.3);
+                }
+                for (size, c, life) in [(1000.0, color, 220), (600.0, 0xFFFFFF, 160), (300.0, 0xFFFFFF, 110)] {
+                    self.add(Particle::new(x, y, 0.4, c, size, life, Motion::Spark));
+                }
+                self.decal(DecalKind::Ring, x, y, r * 1.15, color, now, 480, None);
+                self.decal(DecalKind::Ring, x, y, r * 0.8, 0xFFFFFF, now + 90, 380, None);
+                self.decal(DecalKind::Scorch, x, y, r * 0.55, 0x4A70C0, now, 1400, None);
+                for i in 0..9 {
+                    let a = i as f64 * 2.0 * PI / 9.0 + self.pm(0.25);
+                    let d = r * (0.8 + 0.25 * self.random());
+                    self.arc((x, y), (x + d * a.cos(), y + d * a.sin()), 0.15, color, 0.8, 30 + i * 12);
+                }
+                self.debris(x, y, 30, &[0xFFFFFF, color, 0xB8D8FF, 0x2A3850], 110.0, 6.0, 6.0, 800, 0);
+                // the cloud overhead, blown apart
+                for i in 0..20 {
+                    let a = i as f64 * 2.0 * PI / 20.0 + self.pm(0.15);
+                    let s = 0.003 + 0.002 * self.random();
+                    let c = self.pick(&STORM_CLOUD);
+                    let mut p = Particle::new(x + 0.6 * a.cos(), y + 0.6 * a.sin(), 2.6 + 0.6 * self.random(), c, 240.0, 700, Motion::Plain).moving(a.cos() * s, a.sin() * s, 0.0);
+                    p.fade = true;
+                    p.opacity = 0.6;
+                    p.grow = 0.15;
+                    self.add(p);
+                }
+            }
             // the Chaotic Scripture's Chaos Beam: the beam slams down, a shockwave races out to
             // the blast's edge, and a rift stays torn open a moment, chaos crackling off it
             look::CHAOS => {
@@ -2165,6 +2286,42 @@ impl Particles {
                 }
                 self.field_drift(a, st, fading);
             }
+            // under the Azure Tempest Seal's storm: thunderheads wheeling slowly overhead, rain
+            // slanting down out of them and splashing, and now and then the cloud lit from inside
+            look::TEMPEST => {
+                if self.random() < 0.4 {
+                    let (ang, d) = (2.0 * PI * self.random(), a.radius * self.random().sqrt());
+                    let c = self.pick(&STORM_CLOUD);
+                    let motion = Motion::Soul { cx: x, cy: y, angle: ang, speed: 0.012, rad: d, out: 0.0, rise: 0.0 };
+                    let mut p = Particle::new(x, y, 2.6 + 0.6 * self.random(), c, 180.0 + 100.0 * self.random(), 1100, motion);
+                    p.alpha = 0.0;
+                    p.dim = 0.55;
+                    self.add(p);
+                }
+                let rain = mix(a.color, 0xFFFFFF, 0.55);
+                for _ in 0..2 {
+                    let (ang, d) = (2.0 * PI * self.random(), a.radius * self.random().sqrt());
+                    let (px, py) = (x + d * ang.cos(), y + d * ang.sin());
+                    const FALL: f64 = 0.02;
+                    let z0 = 2.6 + 0.5 * self.random();
+                    let life = (z0 / FALL) as i32;
+                    // a streak: three drops one above another, falling together
+                    for k in 0..3 {
+                        let mut p = Particle::new(px - 0.25 + k as f64 * 0.02, py - 0.25, z0 + k as f64 * 0.12, rain, 42.0, life, Motion::Plain).moving(0.25 / life as f64, 0.25 / life as f64, -FALL);
+                        p.alpha = 0.55 - k as f32 * 0.12;
+                        self.add(p);
+                    }
+                    let mut splash = Particle::new(px, py, 0.05, rain, 70.0, 160, Motion::Spark).moving(0.0, 0.0, 0.0008);
+                    splash.delay = life;
+                    self.add(splash);
+                }
+                if self.random() < 0.035 * left.max(0.3) {
+                    let (ang, d) = (2.0 * PI * self.random(), a.radius * 0.7 * self.random().sqrt());
+                    let mut p = Particle::new(x + d * ang.cos(), y + d * ang.sin(), 2.9, mix(a.color, 0xFFFFFF, 0.6), 420.0, 110, Motion::Spark);
+                    p.alpha = 0.5;
+                    self.add(p);
+                }
+            }
             // light pulled round and down into the black hole
             look::SINGULARITY => {
                 let angle = 2.0 * PI * self.random();
@@ -2295,6 +2452,9 @@ impl Particles {
             look::BASTION => (3.5, 0xFFFF9A2A, 0, true),
             look::TIDE => (5.5, 0xFF46C2B4, 0, true),
             look::HOURS => (6.0, 0xFF4AF0FF, 1600, true),
+            look::TEMPEST => (4.0, 0xFF60A0FF, 4000, false),
+            look::ARC => (1.0, 0xFF60A0FF, 0, false),
+            look::THUNDERCLAP => (4.0, 0xFF60A0FF, 0, false),
             look::TURRET_THROW | look::TURRET_BUILD | look::TURRET_SEEN | look::TURRET_BLAST => {
                 self.test_turret(which, world, now);
                 return;
@@ -2334,12 +2494,23 @@ impl Particles {
             _ => return,
         };
         // (centred on us, where a shot can see it, but for what flies between us and somewhere else)
-        let flies = matches!(which, look::SOUL_GATHER | look::SOUL_RELEASE | look::BLOOD | look::GRAVE_FLAME | look::DUSK_THROW);
+        let flies = matches!(which, look::SOUL_GATHER | look::SOUL_RELEASE | look::BLOOD | look::GRAVE_FLAME | look::DUSK_THROW | look::ARC);
         let pos1 = if mine || !flies { bsk_proto::WorldPos { x: mx, y: my } } else { bsk_proto::WorldPos { x: mx + 2.5, y: my } };
         // (a grave-flame flies from us)
         let source_id = (which == look::GRAVE_FLAME).then_some(me.id);
         let e = ShowEffect { effect_type: 41, target_object_id: me.id, pos1, pos2: bsk_proto::WorldPos { x: r, y: which as f32 }, color, duration: ms, object_type: 0, source_id };
         self.relic(&e, world, now);
+        // the storm: the bolts, arcs and thunderclap the server sends with it
+        if which == look::TEMPEST {
+            let fx = |dx: f32, dy: f32, r: f32, which: u8| ShowEffect { pos1: bsk_proto::WorldPos { x: mx + dx, y: my + dy }, pos2: bsk_proto::WorldPos { x: r, y: which as f32 }, duration: 0, ..e };
+            for i in 0..8 {
+                let a = i as f32 * 2.4;
+                let (dx, dy) = (2.5 * a.cos(), 2.5 * a.sin());
+                self.delayed.push((now + 500 * (i + 1), fx(dx, dy, 1.2, look::SKY_BOLT)));
+                self.delayed.push((now + 500 * (i + 1) + 60, fx(dx, dy, 1.0, look::ARC)));
+            }
+            self.delayed.push((now + 4000, fx(0.0, 0.0, 4.0, look::THUNDERCLAP)));
+        }
         // the pentagram's heart erupts as it fills, as the server has it
         if which == look::PENTAGRAM {
             let e = ShowEffect { pos2: bsk_proto::WorldPos { x: 3.0, y: look::ERUPTION as f32 }, ..e };
@@ -2622,6 +2793,28 @@ fn draw_decal(pen: &mut Pen, d: &Decal, t: f64, now: i32) {
             if t > 0.8 {
                 let heat = ((t - 0.8) / 0.2) as f32;
                 pen.disc(r * 0.5, d.color, 0.45 * heat * a);
+            }
+        }
+        DecalKind::Storm => {
+            let a = envelope(t, 0.06, 0.08);
+            let rr = r * (0.55 + 0.45 * (t / 0.06).min(1.0));
+            // the cloud's shadow, deepest under its heart
+            pen.disc(rr, 0x0A1020, 0.3 * a);
+            pen.disc(rr * 0.6, 0x050914, 0.2 * a);
+            // lit now and then by the lightning in the cloud, a quick glare dying away
+            let beat = secs * 6.0;
+            if hash(d.seed, beat.floor() as u64) > 0.7 {
+                let glare = (1.0 - beat.fract()).powi(2) as f32;
+                pen.disc(rr, mix(d.color, 0xFFFFFF, 0.45), 0.2 * glare * a);
+            }
+            // its edge, and broken rings of wind turning round it, the inner one the other way
+            pen.band(rr - 0.05, rr, mix(d.color, 0xFFFFFF, 0.4), 0.4 * a);
+            for (ring, spin, n, w) in [(rr - 0.12, secs * 2.4, 14, 0.1), (rr * 0.66, -secs * 3.2, 10, 0.07)] {
+                for i in 0..n {
+                    let a0 = spin + i as f64 * 2.0 * PI / n as f64;
+                    let a1 = a0 + 0.55 * PI / n as f64;
+                    pen.quad([pen.at(ring, a0), pen.at(ring, a1), pen.at(ring - w, a1), pen.at(ring - w, a0)], d.color, 0.55 * a);
+                }
             }
         }
         DecalKind::BlackHole => {

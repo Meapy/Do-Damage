@@ -94,6 +94,11 @@ namespace WorldServer.core.objects
             ThrallShatter = 73, // the Scroll of the Unwilling: a thrall shattering into ice
             // 74-76: the Vaelith's wings folding, opening and their lances, sent by Player.Judgement.cs
             // 77-80: the Bard's song starting, its beats, its notes and its Finale, sent by Player.Ballad.cs
+            // 81-117: the realm's, the Black Between's and the Duat's gear, sent elsewhere; 118-121:
+            // the Arena's pickups (Player.ArenaPowers.cs)
+            Tempest = 122,      // Azure Tempest Seal: the storm over its target (ms)
+            Arc = 123,          // Azure Tempest Seal: a bolt leaping on to the next enemy (pos: from)
+            Thunderclap = 124,  // Azure Tempest Seal: the storm breaking
         }
 
         // the Ghost Bride's halo's forcefield (Forcefield.cs): pale, its petals drifting (relic.rs)
@@ -427,14 +432,8 @@ namespace WorldServer.core.objects
                     RelicNote("Phased", 0xFF80FFFF);
                     RelicFx(Fx.Phase, this, Here, 1, 0xFF80FFFF, 1000);
                     break;
-                // the storm strikes up to four enemies round the target
                 case "Stormcall":
-                    foreach (var e in EnemiesNear(pos.X, pos.Y, 6).OrderBy(e => e.DistTo(pos.X, pos.Y)).Take(4))
-                    {
-                        World.BroadcastIfVisible(new ShowEffect { EffectType = EffectType.Lightning, TargetObjectId = Id, Pos1 = new Position(e.X, e.Y), Pos2 = new Position(90, 0), Color = new ARGB(0xFF60A0FF) }, this);
-                        RelicFx(Fx.SkyBolt, e, PosOf(e), 1, 0xFF60A0FF);
-                        RelicDamage(e, 350, ref time, false);
-                    }
+                    Stormcall(pos, ref time);
                     break;
                 // the undertow drags at everything round the target: slowed (its armour is the orb's
                 // ArmorShred's, as the other orbs', not broken)
@@ -715,6 +714,65 @@ namespace WorldServer.core.objects
                     RelicEffect(this, EffectType.Lightning, OmniHalo, p, new Position(1.2f, 0));
                     if (!target.Dead && target.World == w)
                         RelicDamage(target, JudgementDamage, ref t, true);
+                });
+            }
+        }
+
+        // The Azure Tempest Seal's Stormcall: lightning at once on the StormSalvo enemies nearest
+        // the target, then a storm over it for StormMs: every StormEveryMs a bolt on an enemy in it
+        // (the one struck least, so a crowd shares them and a boss takes them all) that leaps on to
+        // up to StormArcs more within StormArcRange, and at its end a thunderclap on everything in
+        // it. The bolts pass defense; the clap doesn't. Used again, the storm moves to the new
+        // target (the old one ends without its clap), so it never stacks.
+        public const int StormMs = 4000, StormEveryMs = 500, StormSalvo = 4, StormSalvoDamage = 400,
+            StormBoltDamage = 160, StormArcDamage = 80, StormArcs = 2, StormClapDamage = 450;
+        public const float StormRadius = 4, StormArcRange = 3;
+        private const uint StormBlue = 0xFF60A0FF;
+        private int _storm;
+
+        private static bool Hittable(Enemy e) =>
+            !e.HasConditionEffect(ConditionEffectIndex.Invincible) && !e.HasConditionEffect(ConditionEffectIndex.Invulnerable);
+
+        private void Stormcall(Position at, ref TickTime time)
+        {
+            var storm = ++_storm;
+            RelicFx(Fx.Tempest, this, at, StormRadius, StormBlue, StormMs);
+            RelicNote("Tempest", 0xFF9CC8FF);
+            foreach (var e in EnemiesNear(at.X, at.Y, StormRadius + 2).Where(Hittable).OrderBy(e => e.DistTo(at.X, at.Y)).Take(StormSalvo))
+            {
+                // (the plain lightning from the seal, for clients before the storm's looks)
+                World.BroadcastIfVisible(new ShowEffect { EffectType = EffectType.Lightning, TargetObjectId = Id, Pos1 = PosOf(e), Pos2 = new Position(90, 0), Color = new ARGB(StormBlue) }, this);
+                RelicFx(Fx.SkyBolt, e, PosOf(e), 1.4f, StormBlue);
+                RelicDamage(e, StormSalvoDamage, ref time, true);
+            }
+            var struck = new Dictionary<int, int>();
+            for (var n = 1; n * StormEveryMs <= StormMs; n++)
+            {
+                var last = n * StormEveryMs == StormMs;
+                World.StartNewTimer(n * StormEveryMs, (w, t) =>
+                {
+                    if (World != w || _storm != storm)
+                        return;
+                    var inStorm = EnemiesNear(at.X, at.Y, StormRadius).Where(Hittable).ToList();
+                    var target = inStorm.OrderBy(e => struck.GetValueOrDefault(e.Id)).ThenBy(_ => Random.Shared.Next()).FirstOrDefault();
+                    if (target != null)
+                    {
+                        struck[target.Id] = struck.GetValueOrDefault(target.Id) + 1;
+                        RelicFx(Fx.SkyBolt, target, PosOf(target), 1.2f, StormBlue);
+                        RelicDamage(target, StormBoltDamage, ref t, true);
+                        foreach (var e in EnemiesNear(target.X, target.Y, StormArcRange).Where(e => e != target && Hittable(e))
+                            .OrderBy(e => e.DistTo(target)).Take(StormArcs))
+                        {
+                            RelicFx(Fx.Arc, e, PosOf(target), 1, StormBlue);
+                            RelicDamage(e, StormArcDamage, ref t, true);
+                        }
+                    }
+                    if (!last)
+                        return;
+                    Burst(at, StormRadius, StormBlue);
+                    RelicFx(Fx.Thunderclap, this, at, StormRadius, StormBlue);
+                    foreach (var e in EnemiesNear(at.X, at.Y, StormRadius))
+                        RelicDamage(e, StormClapDamage, ref t, false);
                 });
             }
         }

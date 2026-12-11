@@ -482,7 +482,7 @@
 		<RelicPower>Stormcall</RelicPower>
 		<ExtraTooltipData>
 			<EffectInfo name="Drop location" description="the Empowered Nikao the Azure Dragon" />
-			<EffectInfo name="On Use" when="Stormcall" description="Calls lightning on up to 4 enemies near the target, 350 damage each." />
+			<EffectInfo name="On Use" when="Stormcall" description="Strikes the 4 enemies nearest the target for 400, then holds a storm over it for 4s: every half second a bolt hits an enemy in it for 160 and leaps to 2 more for 80, all ignoring Defense. It ends in a thunderclap, 450 to every enemy within 4 tiles. Used again, the storm moves." />
 		</ExtraTooltipData>
 		<Description>Nikao's storm, sealed in sapphire. Raise it and the sky answers.</Description>
 		<BagType>6</BagType>
