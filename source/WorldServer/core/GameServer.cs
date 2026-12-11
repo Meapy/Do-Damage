@@ -141,8 +141,11 @@ namespace WorldServer.core
             GoldNews.Init();
             core.worlds.impl.crucible.CrucibleAccess.Listen(this);
             WeeklyStats.Start(Database.Conn);
-            // the Arena season this server plays has begun, if it hadn't (its leaderboard's dates)
-            Shared.database.leaderboard.ArenaSeasons.Begin(Database.Conn);
+            // the Arena season this server plays has begun, if it hadn't (its leaderboard's dates);
+            // not by an admin-only server (Testing, on the live Redis), which runs each pull
+            // request's code before it's released, so a new season starts when it goes live
+            if (!Configuration.serverInfo.adminOnly)
+                Shared.database.leaderboard.ArenaSeasons.Begin(Database.Conn);
             community.CommunityGoals.Start(this);
             ConnectionListener.Initialize();
             MarketSweeper.Start();

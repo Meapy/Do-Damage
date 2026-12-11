@@ -1119,7 +1119,9 @@ namespace WorldServer.core.worlds.impl.doomed
         // a game's end: its run on the season's leaderboard, and a new best announced
         private void Finish()
         {
-            if (_tested)
+            // an admin's test, or an admin-only server (Testing, playing a season not yet begun):
+            // nothing on the leaderboards
+            if (_tested || GameServer.Configuration.serverInfo.adminOnly)
             {
                 _participants.Clear();
                 return;
@@ -1127,7 +1129,8 @@ namespace WorldServer.core.worlds.impl.doomed
             var db = GameServer.Database.Conn;
             var season = ArenaSeasons.Current;
             var seconds = (int)(DateTime.UtcNow - _firstWave).TotalSeconds;
-            var fell = _lastRound;
+            // the round it ended in, and on which of the ring's stages
+            var fell = _lastRound == "" ? "" : $"{_lastRound} ({ArenaStages.Title(Stage)})";
             var solo = _participants.Count == 1;
             var best = Wave >= 10 && DbArenaRuns.RankOf(db, season, Wave, seconds, solo) == 0;
             DbArenaRuns.Add(db, season, Wave, seconds, IdName, _participants, _empoweredSlain, fell);

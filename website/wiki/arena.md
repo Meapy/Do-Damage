@@ -21,12 +21,56 @@ countdown ends plays the same game. `/arenas` lists the games running.
   Rush** of three bosses in a row. Every tenth wave is a **Showdown**, such as the Godlands' four
   gods at once.
 - From wave 6 a round may have a **twist**: Elite bosses, a Swarm, Ironclad monsters, a Bounty of
-  double fame and more.
+  double fame and more. From wave 11 also an **Overflow** (a pickup every 8 seconds) or a
+  **Drought** (no pickups, and half again the fame).
 - Between waves, vote **Next wave** to start sooner (or type **GO**), or vote to **combine** the next
   waves into one fight.
 
+### Season 3: the Shifting Ring
+
+The Arena floats in the sky. Waves 1 to 10 are fought on the **Proving Ground**, the old ring. Then
+in the break before every eleventh wave (11, 21, 31 and on) the floor inside the walls breaks up
+and builds itself again as a new **stage**, named on screen with what to watch out for. No stage
+comes twice until its tier has all been played, and each is laid out afresh every time.
+
+| Waves | Stages |
+|---|---|
+| 11 to 30 | the Shattered Isles, the Crossroads, the Bloom, the Twin Moons, the Colonnade, the Orbits, the Courtyard |
+| 31 to 50 | the Molten Cross, the Tidal Ring, the Frostglass, the Lava Rivers, the Ember Steps, the Marsh, the Glacier Maze |
+| 51 to 70 | the Narrow Halo, the Serpent Coil, the Shattered Crown, the Galaxy, the Needle, the Broken Rim, the Archipelago |
+| 71 on | the last two tiers together |
+
+### Pickups
+
+During a fight a **pickup** appears in a column of light: 8 seconds in, then every 20 to 30
+seconds, never close to anyone. Bosses drop one 1 time in 4, elite monsters 1 in 15, and every
+Showdown opens with a legendary one in the middle. A pickup fades after 20 seconds (it blinks
+for the last 5). Walk over it and its power is yours for a while: your powers show along the
+bottom of the screen with their time left. You can hold only one rare, cursed or legendary power
+at a time; a new one replaces it. Each stage favours a power of its own.
+
+| Power | Rarity | Lasts | What it does |
+|---|---|---|---|
+| Ember Heart | Common | 12 s | Berserk, and a trail of fire behind you that burns monsters |
+| Stormcaller | Common | 12 s | Every fourth hit sends chain lightning to the three nearest monsters |
+| Quicksilver | Common | 10 s | Speedy, and nothing slows or paralyzes you |
+| Vampiric Fang | Common | 12 s | Heals you for 4% of the damage you deal |
+| Frost Crown | Common | 12 s | Your hits slow what they hit |
+| Titan's Blood | Rare | 12 s | Half again your size, Armored, monsters you touch knocked back |
+| Phantom Veil | Rare | 6 s | Invisible; your next hit after it ends deals triple |
+| Mirror Shard | Rare | 15 s | A copy of you fights beside you, at half damage |
+| Overcharge | Rare | 10 s | Your ability costs no mana and has no cooldown |
+| Golden Idol | Rare | 20 s | Double fame from kills, and full loot |
+| Gambler's Skull | Cursed | 15 s | You deal double damage, and take double damage |
+| Aegis Altar | Legendary | 10 s | A dome where you stand: everyone inside takes half damage |
+| Chrono Hourglass | Legendary | 8 s | Every monster in the ring is slowed |
+| Starfall | Legendary | 10 s | Meteors fall on the monsters round you |
+
+Before wave 11 only common pickups appear; rare ones from wave 11; cursed and legendary ones
+from wave 21, more often the further the run goes.
+
 **What's at stake:** nothing. Fall in the Arena and you're sent back to the Nexus with your
-character and gear, so loot is halved there. Fame comes after every wave. The best runs of the season go on the Arena leaderboards, solo and
+character and gear, so loot is halved there. Fame comes after every wave. The best runs of the season (Season 3, the Shifting Ring) go on the Arena leaderboards, solo and
 group, in the [Hall of Champions](champions.html).
 
 ## The Crucible

@@ -4256,6 +4256,19 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   crystals), the Marble Colossus (his rocks never die, so both Lost Halls) and Elder Malus
   (untouchable while his lieutenants are away); NM Green Dragon God Deux waits for Malphas Deux's
   death, so it only comes in the Battle for the Nexus Showdown.
+- **Arena Season 3, the Shifting Ring** (2026-12; plan and as-built notes in
+  `ARENA-SEASON-3-PLAN.md`): the Arena's map is `Arena Sky.jm` (`tools/build_arena_sky.py`),
+  the old ring as an island in the sky (background 13). Every tenth wave, in the break before
+  waves 11, 21, 31..., the floor inside the walls changes into a stage (`ArenaStages`: 21 in
+  three tiers of seven, `PoolFor` by wave, each draw a seeded variant, form `"<stage>:<seed>"`),
+  run by `FloorMorph` (the Crucible's floor engine, shared); `ArenaRoundMessage` kinds 5 (Shift)
+  and 6 (Stage) tell the Rust client (`arena.rs`: sky, runes, light, shockwave, title card).
+  Pickups (`ArenaPickups.cs`, `DoomedBattleArena.Pickups.cs`, objects `Arena Pickup <name>`
+  0xC701 to 0xC70E, art from `tools/draw_arena_pickups.py`) give fourteen powers
+  (`Player.ArenaPowers.cs`), told to the client with `ShowEffect` relic looks 118 to 121
+  (`arenapowers.rs`). Twists 8 (Overflow) and 9 (Drought) join `ArenaTwist` from wave 11.
+  `ArenaSeasons` Season 3 is `doomed.arenaLeaderboard.s3`; an admin-only world server neither
+  begins a season nor records Arena runs. `/arenatest stage|stages|pickup|power` for admins.
 - **The Arena keeps its fights in the ring** (2026-11-20; `DoomedBattleArena` in
   `DoomedWorlds.cs`, `World.MonsterMayStand`, `Entity.ValidateAndMove`, `MoveTo`,
   `BehaviorDb.HauntedCemeteryGraves.cs`, `Dungeons/Admin Arena.jm`): while the gates are shut a

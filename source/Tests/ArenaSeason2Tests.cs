@@ -206,7 +206,8 @@ namespace Tests
         {
             Assert.Equal("doomed.arenaLeaderboard", ArenaSeasons.Get(1).Key);
             Assert.Equal(DbArenaRuns.Key, ArenaSeasons.Get(1).Key);
-            Assert.Equal(2, ArenaSeasons.Current.Number);
+            Assert.Equal(3, ArenaSeasons.Current.Number);
+            Assert.Equal(ArenaSeasons.All.Length, ArenaSeasons.All.Select(s => s.Key).Distinct().Count());
             Assert.NotEqual(ArenaSeasons.Get(1).Key, ArenaSeasons.Current.Key);
             Assert.Equal(1, ArenaSeasons.Parse("1").Number);
             Assert.Equal(ArenaSeasons.Current, ArenaSeasons.Parse(null));

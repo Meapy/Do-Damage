@@ -258,16 +258,18 @@ Numbers are a first guess, to tune in testing.
 
 ## 6. The season itself
 
-- [ ] `ArenaSeasons`: `(3, "The Shifting Ring", "doomed.arenaLeaderboard.s3")`. Seasons 1 and 2
+- [x] `ArenaSeasons`: `(3, "The Shifting Ring", "doomed.arenaLeaderboard.s3")`. Seasons 1 and 2
       stay on the leaderboards. The season starts the first time a server with it starts
-      (`StartsKey`), so it's switched on only when everything above ships.
-- [ ] Runs record the stage they fell on (beside the round's title, `DbArenaRuns`), shown on the
+      (`StartsKey`), so it's switched on only when everything above ships. An admin-only world
+      server (Testing, on the live Redis) neither begins a season nor records runs, so a pull
+      request's run there can't start it early.
+- [x] Runs record the stage they fell on (beside the round's title, `DbArenaRuns`), shown on the
       leaderboard.
 - [ ] Arena firsts (`ArenaFirsts`): the first to reach each tier of stages (waves 31 and 51),
       and the first to clear a stage of each tier without anyone dying.
 - [ ] Quests and the Realm Pass: a `ArenaPickup` quest event (count of pickups taken), for a
       daily quest and an achievement, numbers in `quests.json`.
-- [ ] Crucible access stays as it is (`CrucibleAccess.Reached`, from the wave reached).
+- [x] Crucible access stays as it is (`CrucibleAccess.Reached`, from the wave reached).
 
 ## 7. Testing
 

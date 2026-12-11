@@ -30,6 +30,8 @@ namespace Shared.database.leaderboard
         {
             new ArenaSeason(1, "The Mad God's Trial", "doomed.arenaLeaderboard"),
             new ArenaSeason(2, "Rise of the Fallen", "doomed.arenaLeaderboard.s2"),
+            // the ring in the sky: a new stage every tenth wave, pickups and their powers
+            new ArenaSeason(3, "The Shifting Ring", "doomed.arenaLeaderboard.s3"),
         };
 
         /// The season being played.
