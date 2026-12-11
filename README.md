@@ -260,6 +260,8 @@ What's finished and what's still to do, upstream's work and this repository's to
 ## Credits
 
 - **Runes:** made betterSkillys.
+- **Javorious:** the wiki: its guides and look, the page for every dungeon, and the fights and ways
+  through read from the game's behaviours and maps (`tools/wiki_site.py`, `tools/wiki_behave.py`).
 - **Slendergo:** created TK-Reborn, which betterSkillys is based on, and helped update the XMLs to
   RotMG 1.0.4.0, among other things.
 - **Zolmex:** animated emotes, wis-mod, and many GitHub repositories that went into betterSkillys.

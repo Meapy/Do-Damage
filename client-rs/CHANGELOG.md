@@ -66,6 +66,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Pets
 - **Feed several things at once:** in the Pen Keeper's window, pick as many things as you like and feed them all together, the window saying what they come to and for how much fame. Feed now asks first: a second click, on **Confirm**, feeds.
 
+### Website
+- **A new, simpler wiki:** getting started, how to play, the classes and Hard Mode; the endgame (the Godlands, realm events, the Oryx chain and raising Elder bosses); a page for every dungeon with the way through it, its boss's fight phase by phase, what each enemy does and its loot; every boss from the easiest to Oryx; the realm's enemies land by land; every weapon, ability, armor and ring you can find; and everything in the Nexus: crafting, the Marketplace, quests and community goals, the Realm Pass, the Arena and the Crucible, every pet with its stats when you point at it, guilds, the Hall of Champions, your vault and the shops. All with the game's own sprites.
+
 ### Fixes
 - **A ghost's death stays as it was paid:** waiting as a ghost at your grave no longer goes on earning fame, kills and quest progress from the fights around it, which then showed on the death's Legends page beside a total that didn't count them.
 - **The XP ducks are back in the Christmas Nexus:** the pond froze over and the ducks went with it; now they waddle on the ice in Santa hats and red scarves, with the same experience and potions.

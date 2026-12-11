@@ -1,0 +1,62 @@
+---
+title: Your vault and the shops
+nav: 31
+section: The Nexus
+icon: Vault Portal
+summary: Your vault in Do Damage: vault chests, gift chests, potion storage, the Collection, plus the shops, keys, skins and gold.
+blurb: Where your items stay safe, and where to spend your fame.
+---
+## Your vault
+
+Your vault is your own island: `/vault`, or the Vault portal on the spawn island. What's in a
+vault chest is **safe when a character dies**, so keep your best things here.
+
+- **Vault chests** hold eight items each. A new account has {{v:vault_chests}}. Walk up to a closed
+  chest to buy another for {{v:vault_chest_price}} fame or {{v:vault_gold}} gold.
+- **Gift chests** are where rewards arrive: quests, community goals, the Realm Pass. You can only
+  take items out.
+- **Potion storage** keeps spare stat potions, {{v:storage_base}} of each to start. Its window lets
+  you drink just enough to max a stat, so nothing is wasted.
+- **The Collection** is a golden trophy showing every piece of gear in the game, lit up once your
+  account has had it.
+- **A Training Dummy** tells you your damage a second when you shoot it.
+
+Press <kbd>K</kbd> in your vault to open every chest at once, search them and sort them.
+
+## The shops
+
+The **Nexus Bazaar** on the market island sells for fame: stat potions, dungeon keys, consumables,
+pet generators, clothing and more. Its stalls take turns through what each shop has. `/shop`
+opens the shops from anywhere.
+
+- **Keys** open their dungeon right where you use them: no need to find its portal.
+- **Elder keys** open the Elder dungeons and cost gold.
+- A **Backpack** gives a character eight more inventory slots, for 1,000 fame in the Specials shop.
+  Press <kbd>B</kbd> to switch.
+
+The Divine Forge buys items you don't need for fame: see [Crafting](crafting.html#selling-for-fame).
+
+## Your account
+
+A guest's login lives only in that browser or on that computer; **Register** on the character
+screen makes it a full account that you can sign in to anywhere. **Remember me** on the sign-in
+screen keeps you signed in on that device without keeping your password there, for as long as
+you play once every 90 days. Changing your password (character list, **Account**) signs every
+device out.
+
+## Skins and looks
+
+The **Armoire** on the spawn island sells skins for your class, for gold. A skin is yours for the
+whole account, for every character of that class. The **Name Changer** changes your name: the first
+time is free, after that it costs {{v:name_change}} fame.
+
+## Character slots
+
+A new account has {{v:char_slots}} character slots. More cost {{v:slot_cost}} or {{v:slot_gold}}
+gold on the character screen.
+
+## Gold
+
+Gold is the game's second money, bought in the Gold Store on the website. It buys skins, Elder
+keys, extra slots and chests, and the Gilded [Realm Pass](realm-pass.html). Everything else is
+fame.
