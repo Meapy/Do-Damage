@@ -630,6 +630,7 @@ The game's Discord server is https://discord.gg/YTYWTFDRCD (since 2026-11-21; th
 - posts each release to #updates when it goes live: the version's changelog sections, a link to the changelog page, and a ping of the **Updates** role, which members turn on or off with `/updates`;
 - keeps one message in #server-status up to date (players online, the 24-hour peak and 7 days' uptime, from `/api/app/status`, or the server list if that isn't there);
 - posts every new Marketplace listing to #marketplace (who, what, the price and how long), as the game's chat announces it too ("Marketplace listings" below);
+- posts every Hard Mode character that dies with 1,500 base fame or more (`HardMode.DiscordFame`; not staff's) to #hall-of-iron: the world server adds it to the Redis list `hardmode.deaths` (the last 50, ids from `hardmode.deaths.id`), the bot asks `discord/hardDeaths` every 30 seconds for those after the last it posted (`hard_after` in its state file; on its first start it only notes the newest). The channel is `DISCORD_HARDMODE_CHANNEL`, or else the channel named hall-of-iron, which `setup_server.py --apply` makes (read-only) and writes the id of;
 - answers `/status`, `/online`, `/wiki <term>` (the wiki's own search index, with links) and `/play`;
 - links members' Discord accounts to their game accounts (`/link`, `/account`, `/resetpassword`, `/unlink`; "Linked accounts" below).
 
@@ -767,8 +768,13 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     `QuestBook.HardMode` (a mark, or a Hard Mode character at the reset).
   - The star's metal is worked out by the client from the marks (`stars::metal_for`: 0, 10, 30,
     60 and 100% of every mark there is, so platinum needs every class finished and moves up with a
-    new class). Chat carries the speaker's stat 234: `Text.HardMarks` (trailing) and
-    `ChatMsg.Hard` across servers.
+    new class); the server has the same (`HardMode.Metal`) for the wardrobe, `/hardmode dye`,
+    which sets the character's Tex1/Tex2 to the metal's solid dyes (`HardMode.MetalDyes`). Chat
+    carries the speaker's stat 234: `Text.HardMarks` (trailing) and `ChatMsg.Hard` across servers.
+  - Legends' Hard Mode board: `legends:hard:byFame` (all time, the top 20, `DbLegend.Hard`),
+    added to with every Hard Mode death; it makes no account a legend and keeps no replay. The
+    website's Hall of Iron reads the top 10 as JSON from `GET /fame/hard`. Discord: #hall-of-iron
+    (the Discord section).
 
 - **The Duat's keepers and Kheperu retuned; no health potion spent while Sick** (2026-12-10, 2.7.3;
   `tools/build_duat.py`, `DuatKeepers.cs`, `DuatMap.cs` `Motif`, `Duat.cs` `NarrowWay`,

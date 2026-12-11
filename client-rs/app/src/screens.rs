@@ -155,14 +155,22 @@ pub fn shown_chars<'a>(data: &bsk_data::GameData, chars: &'a [CharSummary], sear
     out
 }
 
-/// The legends' time spans: (id for the server, label). The last two aren't time spans of
-/// `/fame/list`: "recent" is the server's latest deaths (`/fame/recent`), "saved" its latest
-/// deaths saved by an amulet or a ring's Guardian Angel (`/fame/saved`).
-pub const TIMESPANS: [(&str, &str); 5] =
-    [("week", mark("This week")), ("month", mark("This month")), ("all", mark("All time")), ("recent", mark("Recent Deaths")), ("saved", mark("Deaths Saved"))];
-/// The Recent Deaths and Deaths Saved tabs' places in `TIMESPANS`.
-pub const RECENT: usize = 3;
-pub const SAVED: usize = 4;
+/// The legends' time spans: (id for the server, label). "hard" is Hard Mode's legends of all time
+/// (`/fame/list`'s Hard Mode board). The last two aren't time spans of `/fame/list`: "recent" is
+/// the server's latest deaths (`/fame/recent`), "saved" its latest deaths saved by an amulet or a
+/// ring's Guardian Angel (`/fame/saved`).
+pub const TIMESPANS: [(&str, &str); 6] = [
+    ("week", mark("This week")),
+    ("month", mark("This month")),
+    ("all", mark("All time")),
+    ("hard", mark("Hard Mode")),
+    ("recent", mark("Recent Deaths")),
+    ("saved", mark("Deaths Saved")),
+];
+/// The Hard Mode, Recent Deaths and Deaths Saved tabs' places in `TIMESPANS`.
+pub const HARD: usize = 3;
+pub const RECENT: usize = 4;
+pub const SAVED: usize = 5;
 /// What a death saved is drawn in: the gold of a holy light.
 pub const SAVED_GOLD: u32 = 0xFFD86A;
 
@@ -1834,11 +1842,20 @@ impl Front {
             let r = [x0 + i as f32 * (pw + 10.0 * s), pad + 46.0 * s, pw, 30.0 * s];
             let on = i == self.timespan;
             let over = inside(r, mouse);
-            theme::fill(ui.renderer, r, r[3] / 2.0, if on { color::ACCENT } else if over { color::SECONDARY } else { color::CHIP }, 0.95);
+            // Hard Mode's tab in its red, with a spiked star before its name
+            let hard = i == HARD;
+            let fill = if on { if hard { HARD_RED } else { color::ACCENT } } else if over { color::SECONDARY } else { color::CHIP };
+            theme::fill(ui.renderer, r, r[3] / 2.0, fill, 0.95);
             let size = (14.0 * s).round();
             let label = tr(label);
             let lw = ui.measure(label, size, true);
-            ui.label(label, r[0] + (r[2] - lw) / 2.0, r[1] + (r[3] - size * 1.22) / 2.0, size, true, if on { color::ACCENT_TEXT } else { color::TEXT_DIM });
+            let star_w = if hard { 16.0 * s } else { 0.0 };
+            let lx = r[0] + (r[2] - lw - star_w) / 2.0 + star_w;
+            if hard {
+                stars::icon_hard(ui.renderer, lx - 9.0 * s, r[1] + r[3] / 2.0, s * 0.7, if on { 0xFFFFFF } else { stars::GREY }, stars::HardLook::iron(2));
+            }
+            let text = if on { if hard { 0xFFFFFF } else { color::ACCENT_TEXT } } else if hard { HARD_RED } else { color::TEXT_DIM };
+            ui.label_fit(label, lx, r[1] + (r[3] - size * 1.22) / 2.0, r[2] - (lx - r[0]) - 4.0 * s, size, true, text);
             self.targets.push((Target::Timespan(i), r));
         }
         let list_r = [(w - 760.0 * s).max(16.0) / 2.0, pad + 92.0 * s, (760.0 * s).min(w - 32.0), h - pad * 2.0 - 160.0 * s];
@@ -1867,6 +1884,8 @@ impl Front {
                     tr("No one has been saved yet. An amulet that resurrects keeps you alive!")
                 } else if deaths {
                     tr("No one has died yet.")
+                } else if self.timespan == HARD {
+                    tr("No Hard Mode legends yet. Be the first!")
                 } else {
                     tr("No legends yet. Be the first!")
                 };
@@ -2877,7 +2896,8 @@ pub fn rank_tooltip(ui: &mut Ui, rank: i32, classes: i32, hard: (i32, u8), at: (
     let small = (11.5 * s).round();
     let line_h = 20.0 * s;
     let ladder_h = 46.0 * s;
-    let (w, h) = (260.0 * s, 62.0 * s + line_h * stars::COLORS.len() as f32 + 58.0 * s + ladder_h);
+    let wardrobe_h = 20.0 * s;
+    let (w, h) = (260.0 * s, 62.0 * s + line_h * stars::COLORS.len() as f32 + 58.0 * s + ladder_h + wardrobe_h);
     let (sw, sh) = ui.renderer.size();
     let r = [at.0.min(sw as f32 - w - 4.0).max(0.0), at.1.min(sh as f32 - h - 4.0).max(0.0), w, h];
     theme::shadow(ui.renderer, r, 8.0 * s, 12.0 * s, 0.5);
@@ -2966,6 +2986,9 @@ pub fn rank_tooltip(ui: &mut Ui, rank: i32, classes: i32, hard: (i32, u8), at: (
         let nw = ui.measure(&n, label, false);
         ui.label(&n, cx - nw / 2.0, ky + 24.0 * s + label * 1.15, label, false, if reached { HARD_RED } else { color::TEXT_MUTED });
     }
+    // the wardrobe: every metal reached dyes any of your characters
+    let wy = ky + ladder_h + 2.0 * s;
+    ui.label_fit(tr("/hardmode dye: wear the metals you've reached"), x, text_y(wy + 6.0 * s, small), inner, small, false, color::TEXT_DIM);
 }
 
 /// Hard Mode's colour, for its badge, frames and lines (never the star's).

@@ -92,6 +92,13 @@ With 30 classes that's 15, 45, 90 and 150 marks. Platinum needs every class fini
 when a class is added, as the white star does. The rank tooltip on the character list shows the
 metals, the marks each needs and the one you have.
 
+### The wardrobe
+
+Every metal you reach is a dye for **all** your characters, Hard Mode or not: `/hardmode dye <metal>`
+dyes the character you're on, its clothing in the metal and its accessory in the metal's shine
+(add `clothing` or `accessory` to dye only one). `/hardmode dye` lists the metals you have and what
+the next needs. It's a look, not an item, so a Hard Mode character can wear it too.
+
 ## Quests and achievements
 
 Once you play Hard Mode (you hold a Hard Mode mark, or you're on a Hard Mode character when the
@@ -125,6 +132,14 @@ The **Hard Mode** achievements count all your Hard Mode characters together, for
 | Hard-Won Treasure | white bag drops on Hard Mode characters | 1 / 10 / 50 / 200 |
 
 Everything a Hard Mode character does still counts for the ordinary quests and achievements too.
+
+## Legends and the Hall of Iron
+
+When a Hard Mode character dies, its fame at death also goes on the **Hard Mode** tab of
+**Legends** (on the character list): the 20 greatest Hard Mode deaths of all time, with their gear.
+The website's home page shows the top 10 as the **Hall of Iron**, and the Discord's
+**#hall-of-iron** posts every Hard Mode character that falls with **1,500 base fame** or more (its
+class's second mark): who, which class, its level, stats, fame, marks and what killed it.
 
 ## The weekly top 10
 

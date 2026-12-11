@@ -24,6 +24,24 @@ namespace Tests
             Assert.Equal(5, HardMode.MarksFor(1000000));
         }
 
+        // The outline's metal, as client-rs stars.rs works it out (hard_metals): with 30 classes,
+        // bronze at 15 marks, silver 45, gold 90, platinum only at all 150, moved up by a new class;
+        // the wardrobe's dyes are solid colours.
+        [Fact]
+        public void TheMetalClimbsToPlatinumAtEveryMark()
+        {
+            Assert.Equal(0, HardMode.Metal(0, 30));
+            Assert.Equal(1, HardMode.Metal(14, 30));
+            Assert.Equal(2, HardMode.Metal(15, 30));
+            Assert.Equal(3, HardMode.Metal(45, 30));
+            Assert.Equal(4, HardMode.Metal(149, 30));
+            Assert.Equal(5, HardMode.Metal(150, 30));
+            Assert.Equal(4, HardMode.Metal(150, 31));
+            Assert.Equal(150, HardMode.MetalMarks(5, 30));
+            Assert.Equal(0x01D4A021, HardMode.SolidDye(HardMode.MetalDyes[3].Body));
+            Assert.Equal(HardMode.MetalNames.Length, HardMode.MetalDyes.Length);
+        }
+
         [Fact]
         public void TheStarChangesShapeByStage()
         {

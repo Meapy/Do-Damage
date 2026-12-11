@@ -506,7 +506,7 @@ namespace Shared.database
             }
 
             if (!acc.Admin)
-                DbLegend.Insert(_db, acc.AccountId, character.CharId, finalFame);
+                DbLegend.Insert(_db, acc.AccountId, character.CharId, finalFame, character.HardMode);
 
             DbRecentDeaths.Insert(_db, new DbRecentDeath
             {

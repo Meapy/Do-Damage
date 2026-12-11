@@ -53,6 +53,41 @@ namespace Tests
             Assert.Null(DbHardModeWeek.PlaceOf(_db, week, 99, 1));
         }
 
+        // #hall-of-iron's feed: ids in order, the newest 50 kept, read after an id oldest first.
+        [Fact]
+        public void HardModeDeathsFeedDiscordInOrder()
+        {
+            Assert.Equal(0, DbHardModeDeaths.Newest(_db));
+            for (var i = 1; i <= 55; i++)
+                DbHardModeDeaths.Record(_db, new HardModeDeath { Name = "P" + i, Class = "Wizard", Fame = 1500 + i, Marks = 2 });
+            Assert.Equal(55, DbHardModeDeaths.Newest(_db));
+            var after = DbHardModeDeaths.After(_db, 52);
+            Assert.Equal(new[] { 53, 54, 55 }, after.Select(d => d.Id).ToArray());
+            Assert.Equal("P53", after[0].Name);
+            // only the last 50 are kept
+            Assert.Equal(50, DbHardModeDeaths.After(_db, 0).Count);
+            Assert.Equal(1500, Shared.resources.HardMode.DiscordFame);
+        }
+
+        // The Legends' Hard Mode board: only Hard Mode deaths, by fame, alongside the time spans
+        // every death goes on.
+        [Fact]
+        public void HardModeDeathsMakeTheirOwnLegends()
+        {
+            DbLegend.Insert(_db, 1, 1, 5000, hard: true);
+            DbLegend.Insert(_db, 2, 1, 9000);
+            DbLegend.Insert(_db, 3, 1, 7000, hard: true);
+            // the inserts are fire-and-forget: wait for them
+            for (var i = 0; i < 50 && _db.SortedSetLength("legends:all:byFame") < 3; i++)
+                System.Threading.Thread.Sleep(20);
+            System.Threading.Thread.Sleep(50);
+
+            var hard = DbLegend.Get(_db, DbLegend.Hard);
+            Assert.Equal(new[] { 3, 1 }, hard.Select(e => e.AccId).ToArray());
+            Assert.Equal(new[] { 2, 3, 1 }, DbLegend.Get(_db, "all").Select(e => e.AccId).ToArray());
+            Assert.Empty(DbLegend.Get(_db, "nonsense"));
+        }
+
         // The Hall of Champions' Hard Mode Week board: each character its own place, shown as
         // itself under its account's name; a hidden account's left off.
         [Fact]

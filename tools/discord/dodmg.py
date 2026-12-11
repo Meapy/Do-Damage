@@ -401,6 +401,45 @@ def market_messages(listings, site=SITE):
     return out
 
 
+HARD_COLOUR = 0xE0434B  # Hard Mode's red (the client's HARD_RED)
+# a class's Hard Mode marks, as the stars round the death post's title
+HARD_MARK_NAMES = ["no Hard Mode mark", "1 Hard Mode mark", "2 Hard Mode marks", "3 Hard Mode marks",
+                   "4 Hard Mode marks", "all five Hard Mode marks: Ironclad"]
+
+
+def hard_deaths(answer):
+    """The deaths in the account server's discord/hardDeaths answer: [{id, name, cls, level, fame,
+    maxed, killer, marks, time}], oldest first, and the newest id (Last)."""
+    try:
+        deaths = json.loads((answer or {}).get("Deaths") or "[]")
+    except ValueError:
+        deaths = []
+    try:
+        last = int((answer or {}).get("Last") or 0)
+    except ValueError:
+        last = 0
+    return deaths, last
+
+
+def hard_death_message(d, site=SITE):
+    """One Hard Mode death as #hall-of-iron posts it: an embed in Hard Mode's red."""
+    fame = int(d.get("fame") or 0)
+    marks = max(0, min(5, int(d.get("marks") or 0)))
+    # (a title isn't markdown: the names go in as they are)
+    embed = {
+        "title": "%s %s's Hard Mode %s has fallen" % ("\u2726" * marks or "\u2727", d.get("name", "?"), d.get("cls") or "character"),
+        "description": "Level **%d**, **%d/8**, **%s** base fame: %s.\nSlain by **%s**. A Hard Mode death is final." % (
+            int(d.get("level") or 0), int(d.get("maxed") or 0), "{:,}".format(fame), HARD_MARK_NAMES[marks],
+            _md(d.get("killer") or "something")),
+        "color": HARD_COLOUR,
+        "footer": {"text": "The Hall of Iron \u00b7 Hard Mode legends at %s" % site.split("//")[-1]},
+    }
+    ts = _iso(d.get("time"))
+    if ts:
+        embed["timestamp"] = ts
+    return {"embeds": [embed]}
+
+
 def _iso(t):
     import datetime
     try:

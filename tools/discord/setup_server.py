@@ -69,6 +69,7 @@ LAYOUT = [
         ("updates", TEXT, "Every game update, posted by the bot when it's out. /updates to get pinged.", True, None),
         ("server-status", TEXT, "Is the game up? Players online, kept up to date by the bot.", True, None),
         ("marketplace", TEXT, "Every new Marketplace listing and its price, posted by the bot as it's listed in game.", True, None),
+        ("hall-of-iron", TEXT, "Hard Mode characters that fell with 1,500 base fame or more, posted by the bot. Their deaths are final.", True, None),
     ]),
     ("GETTING STARTED", [
         ("getting-started", TEXT, "How to start playing: browser or download, your account, /gear, the wiki.", True, "getting-started.md"),
@@ -282,6 +283,7 @@ def main():
         write_env(args.env, {"DISCORD_GUILD_ID": g, "DISCORD_UPDATES_CHANNEL": ids["updates"],
                              "DISCORD_STATUS_CHANNEL": ids["server-status"],
                              "DISCORD_MARKET_CHANNEL": ids["marketplace"],
+                             "DISCORD_HARDMODE_CHANNEL": ids["hall-of-iron"],
                              "DISCORD_UPDATES_ROLE": role_ids["Updates"],
                              "DISCORD_VERIFIED_ROLE": role_ids["Verified"],
                              "DISCORD_GILDED_ROLE": role_ids["Gilded"],

@@ -26,6 +26,10 @@ namespace Shared.resources
 
         public static int MarksFor(int hardBest) => Marks.Count(m => hardBest >= m);
 
+        // a Hard Mode death with this much base fame or more is posted in Discord's #hall-of-iron
+        // (DbHardModeDeaths): the class's second mark
+        public static int DiscordFame => Marks[1];
+
         // The star's look, never its colour (client-rs stars.rs):
         //   0 none; 1 a mark anywhere: an iron rim; 2 a class with all five (20,000): spikes;
         //   3 every class at 8,000 or more: a crown ring; 4 every class at 20,000: a sheen.
@@ -44,6 +48,44 @@ namespace Shared.resources
             if (classes > 0 && bests.Count(b => b >= Marks[4]) >= classes) stage = 4;
             return (marks, stage);
         }
+
+        // The outline's metal (client-rs stars.rs, METALS: keep in step): 1 Iron .. 5 Platinum, by
+        // the account's marks as a share of every mark there is (classes x 5), in percent; 0 none.
+        // Platinum needs every mark of every class.
+        public static readonly string[] MetalNames = { "Iron", "Bronze", "Silver", "Gold", "Platinum" };
+        public static readonly int[] MetalPercents = { 0, 10, 30, 60, 100 };
+
+        public static int MetalMarks(int metal, int classes)
+        {
+            var most = System.Math.Max(1, classes) * Marks.Length;
+            var pct = MetalPercents[System.Math.Clamp(metal, 1, 5) - 1];
+            return System.Math.Max(1, (most * pct + 99) / 100);
+        }
+
+        public static int Metal(int marks, int classes)
+        {
+            if (marks <= 0)
+                return 0;
+            var metal = 1;
+            for (var m = 2; m <= MetalNames.Length; m++)
+                if (marks >= MetalMarks(m, classes))
+                    metal = m;
+            return metal;
+        }
+
+        // The Hard Mode wardrobe (/hardmode dye): each metal reached dyes any of the account's
+        // characters, its clothing in the metal's body and its accessory in its light edge (solid
+        // dyes, 0x01RRGGBB, as the dye items' Tex1 and Tex2).
+        public static readonly (int Body, int Light)[] MetalDyes =
+        {
+            (0x3B4048, 0xA7B0BC), // iron
+            (0x9A5F2E, 0xF0B070), // bronze
+            (0xA9B2BC, 0xF4F8FC), // silver
+            (0xD4A021, 0xFFEC8A), // gold
+            (0xD2DEE6, 0xFFFFFF), // platinum
+        };
+
+        public static int SolidDye(int rgb) => 0x01000000 | (rgb & 0xFFFFFF);
 
         // The player stat (StatDataType.HardMode): bit 0 this character is Hard Mode, bits 1-3 the
         // account's star stage, the rest the account's marks.

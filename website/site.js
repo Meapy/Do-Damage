@@ -103,6 +103,31 @@
     }, 60000);
   }
 
+  // --- The Hall of Iron: Hard Mode's legends, from the game's account server -----------------
+  var iron = document.getElementById("iron");
+  if (iron) {
+    fetch("api/fame/hard", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (list) {
+        if (!list || !list.length) return;
+        var ol = document.getElementById("iron-list");
+        ol.textContent = "";
+        list.forEach(function (e, i) {
+          var li = document.createElement("li");
+          var cells = [["iron-rank", "#" + (i + 1)], ["iron-name", e.name], ["iron-class", "Level " + e.level + " " + e.cls], ["iron-fame", Number(e.fame).toLocaleString("en") + " fame"]];
+          cells.forEach(function (c) {
+            var span = document.createElement("span");
+            span.className = c[0];
+            span.textContent = c[1];
+            li.appendChild(span);
+          });
+          ol.appendChild(li);
+        });
+        iron.hidden = false;
+      })
+      .catch(function () { /* no list: the hall stays hidden */ });
+  }
+
   // --- Downloads: the visitor's system first --------------------------------------------------
   var ua = navigator.userAgent;
   var os = /Windows/i.test(ua) ? "windows" : /Mac OS X|Macintosh/i.test(ua) ? "macos" : /Linux|X11/i.test(ua) && !/Android/i.test(ua) ? "linux" : "";

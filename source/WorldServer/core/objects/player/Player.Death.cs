@@ -24,6 +24,19 @@ namespace WorldServer.core.objects
                 var hardMessage = $"{Name}'s Hard Mode {cls} ({maxed}/8, {Client.Character.Fame}) has fallen to {killer}!";
                 foreach (var world in GameServer.WorldManager.GetWorlds())
                     world.ForeachPlayer(_ => _.DeathNotif(hardMessage));
+                // and Discord, past the bar (not staff's)
+                if (Client.Character.Fame >= Shared.resources.HardMode.DiscordFame && !Client.Account.Admin)
+                    Shared.database.leaderboard.DbHardModeDeaths.Record(GameServer.Database.Conn, new Shared.database.leaderboard.HardModeDeath
+                    {
+                        Name = Name,
+                        Class = cls,
+                        Level = Level,
+                        Fame = Client.Character.Fame,
+                        Maxed = maxed,
+                        Killer = killer,
+                        Marks = Shared.resources.HardMode.MarksFor(Client.Character.Fame),
+                        Time = Shared.Utils.ToUnixTimestamp(System.DateTime.UtcNow)
+                    });
                 return;
             }
 

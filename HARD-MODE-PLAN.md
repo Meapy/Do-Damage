@@ -85,11 +85,12 @@ changes; its shape does:
 
 ## 5. Later (not in the first build)
 
-- [ ] Account-wide cosmetics for Hard Mode milestones (dyes, name colour, Ironclad skins).
+- [x] Account-wide cosmetics for Hard Mode milestones: the wardrobe, each metal reached a dye for
+      every character (`/hardmode dye`). (Ironclad skins left for art the owner picks.)
 - [x] The Hall of Champions' Hard Mode Week board (`ChampionTab.HardModeWeek`): the week's top 10.
-- [ ] A Hard Mode tab in Legends and on the website.
+- [x] A Hard Mode tab in Legends (`legends:hard:byFame`) and the website's Hall of Iron (`/fame/hard`).
 - [x] Hard Mode quests (one a period, for accounts that play it) and a Hard Mode achievement category.
-- [ ] Discord post for a Hard Mode death past a fame bar.
+- [x] Discord post for a Hard Mode death past a fame bar: #hall-of-iron, 1,500 base fame.
 
 ## 6. Shipping
 

@@ -28,6 +28,11 @@ namespace Shared.database.leaderboard
             { "all", TimeSpan.MaxValue }
         };
 
+        // Hard Mode's legends (the Legends screen's Hard Mode tab, the website's Hall of Iron): the
+        // Hard Mode characters with the most fame at death, of all time. They don't make an
+        // account a legend ("legend") or keep a replay: the time spans above do that.
+        public const string Hard = "hard";
+
         public static void Clean(IDatabase db)
         {
             foreach (var span in TimeSpans)
@@ -44,6 +49,8 @@ namespace Shared.database.leaderboard
                 trans.SortedSetRemoveAsync($"legends:{span.Key}:byTimeOfDeath", outdated, CommandFlags.FireAndForget);
                 trans.ExecuteAsync(CommandFlags.FireAndForget);
             }
+
+            db.SortedSetRemoveRangeByRankAsync($"legends:{Hard}:byFame", 0, -_max - 1, CommandFlags.FireAndForget);
 
             db.KeyDeleteAsync("legend", CommandFlags.FireAndForget);
 
@@ -70,7 +77,7 @@ namespace Shared.database.leaderboard
 
         public static DbLegendEntry[] Get(IDatabase db, string timeSpan)
         {
-            if (!TimeSpans.ContainsKey(timeSpan))
+            if (!TimeSpans.ContainsKey(timeSpan) && timeSpan != Hard)
                 return new DbLegendEntry[0];
 
             var listings = db.SortedSetRangeByRank($"legends:{timeSpan}:byFame", 0, _max - 1, Order.Descending);
@@ -78,7 +85,7 @@ namespace Shared.database.leaderboard
             return listings.Select(e => new DbLegendEntry(BitConverter.ToInt32(e, 0), BitConverter.ToInt32(e, 4))).ToArray();
         }
 
-        public static void Insert(IDatabase db, int accId, int chrId, int totalFame)
+        public static void Insert(IDatabase db, int accId, int chrId, int totalFame, bool hard = false)
         {
             var buff = new byte[8];
 
@@ -86,6 +93,9 @@ namespace Shared.database.leaderboard
             Buffer.BlockCopy(BitConverter.GetBytes(chrId), 0, buff, 4, 4);
 
             var trans = db.CreateTransaction();
+
+            if (hard)
+                trans.SortedSetAddAsync($"legends:{Hard}:byFame", buff, totalFame, CommandFlags.FireAndForget);
 
             foreach (var span in TimeSpans)
             {
