@@ -177,21 +177,31 @@ traffic are encrypted (see "Encrypted connections" below). Older desktop clients
   `/api/app/serverList` on an account server without it),
   the downloads, the controls and the two newest versions from `client-rs/CHANGELOG.md`, plus a
   full changelog page. The game's name on it is `site_name` in the VPS config.
-- **Wiki** (`/wiki/`, `tools/build_wiki.py`, run by `build_site.py`): guides for players in
-  `website/wiki/*.md`, with sections generated from the game's data by `tools/wiki_data.py` (the
-  dungeon list from `Dungeons.xml`, the portals, keys and behaviours' drops; the classes and what
-  `/gear` gives each; the player commands; the Oryx chain and incantations; Bazaar prices; pets;
-  realm events) and numbers from the code (`{{v:...}}`: account limits, `/gear` limits, the
-  Support Bot's timers). Rebuild the site after a content change and the wiki follows. A new
-  player command needs its words in `COMMAND_HELP` (the build names any that lack them); a boss a
-  script spawns, which its dungeon's map doesn't place, goes in `BOSS_OVERRIDE`.
-  The **gear pages** (`tools/wiki_gear.py`) list every weapon, ability, armor and ring in the XML:
-  `wiki/gear/<kind>.html` per kind of item, grouped tiered / UT / ST / Legendary / Ascended /
-  Ethereal / admin / test as the client colours their slots, and `wiki/classes/<class>.html` per
-  class, a tab each for its weapon, ability, armor and ring lists. Item sprites are crops of the
-  client's sheets (`client/src`, found through `client-rs/assets/manifest.json`), copied into
-  `wiki/sheets/` with a class each in `wiki/icons.css`. The Pets guide's lists (generators,
-  summon items, the pet yard's pets, drawn with their skins' sprites) come from the same module.
+- **Wiki** (`/wiki/`, `tools/wiki_site.py`, run by `build_site.py`; `python tools/build_wiki.py
+  --out <folder>` builds it alone): 21 guides for players in `website/wiki/*.md` (front matter:
+  `title`, `nav` order, `section` of the sidebar, `icon` an object id drawn as its sprite,
+  `summary`), in its own look (`website/wiki/wiki.css`, `wiki.js`), and pages generated from the
+  game's data. The data comes from `tools/build_wiki.py` (`Gen`, `{{v:...}}` numbers from the code,
+  `DUNGEON_FIGHT_NOTES`, `BOSS_OVERRIDE`, `COMMAND_HELP`), `tools/wiki_data.py` (the XML,
+  `Dungeons.xml`, behaviours' drops), `tools/wiki_gear.py` (items, pets) and `tools/wiki_quests.py`;
+  `wiki_site.py` lays it out: `wiki/dungeons/<dungeon>.html` (getting in, the way through, the
+  boss's fight, other bosses, every enemy, loot), the Bosses and Enemies lists,
+  `wiki/equipment/<kind>.html` per kind of item, the Nexus's places and the pets with their stats
+  on hover. A guide takes `{{gen:<name>}}` (`GEN` in `wiki_site.py`) and `{{v:...}}`.
+  **Fights and routes** (`tools/wiki_behave.py`) are read from the behaviours: it parses each
+  monster's `.Init` block in `source/WorldServer/logic/db` (helper methods, `ElderOr` and the rest
+  as the server resolves them), groups its states into phases by their transitions (timed ones
+  are one phase, health, hits, deaths and distance start the next) and words each phase's
+  shooting, moves, invulnerability and summons, with the shots' damage and effects from the XML.
+  A boss whose fight lives in its own C# class (`RuthvenFight`, the Duat's keepers) reads as
+  nothing: write it in `DUNGEON_FIGHT_NOTES`. The way through walks the dungeon's map
+  (`.jm`) from its spawn tiles round the walls and lists each kind of monster where it is first
+  met, by its distance from the boss. Item and monster sprites are crops of the client's sheets
+  (`client/src`, found through `client-rs/assets/manifest.json`), copied into `wiki/sheets/` and
+  named in `wiki/sprites.css`. Links to the old wiki's pages (`OLD_PAGES`) go to the new ones. Rebuild the
+  site after a content change and the wiki follows. A new player command needs its words in
+  `COMMAND_HELP` (the build names any that lack them); a boss a script spawns, which its dungeon's
+  map doesn't place, goes in `BOSS_OVERRIDE`.
 - **Screenshots:** the gallery's and the wiki's pictures are in `website/screenshots/`
   (`<name>.webp` at 1600x900 or the client's 1280x720, `<name>-small.webp` at 640x360). Take new
   ones with the Rust client's `--shot` on an isolated stack, with `--credentials` and a test
@@ -744,6 +754,22 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The wiki remade** (2026-12-11; `tools/wiki_site.py`, `tools/wiki_behave.py` (new),
+  `website/wiki/`): a smaller, plainer wiki in its own look. 21 guides in four sections (Start
+  here, Dungeons and enemies, Equipment, The Nexus) replace the old 26; the old pages' facts went
+  into them and the pages themselves (Progression, Endgame, Items, Gear, Gear statistics, Loot
+  Simulation, Imprints, Forge, Crucible, Community goals, Realm 2, the Necromantic Relic, FAQ) are
+  gone, their links sent on (`OLD_PAGES`). New: a page per dungeon with the way through it from
+  its map, its boss's fight phase by phase and what each enemy does (read from the behaviours), a
+  Bosses list by health, the realm's Enemies land by land, Equipment by kind, an Endgame guide
+  (the Godlands, realm events, the Oryx chain, the Necromantic Relic and the Empowered bosses'
+  items, `gen_empowered_items`), and the Nexus (each place and keeper with its sprite, the vault
+  and shops, crafting with every imprint, the Marketplace, quests, the Realm Pass, the Arena and
+  the Crucible, pets with their stats on hover, guilds, the Hall of Champions, commands).
+  `old_links` also sends the old dungeon list's `dungeons.html#d-<id>` anchors to the dungeon
+  pages. `wiki_quests.py`: achievement headings' ids have no spaces ("Hard Mode"
+  made `ach-hard mode`). `wiki_balance.py`, `wiki_loot.py` and `wiki_community.py` built the old
+  pages and are no longer called. Website only.
 - **Hard Mode characters** (2026-12-10, 2.7.3; `HARD-MODE-PLAN.md`; `Shared/resources/HardMode.cs`,
   `WorldServer/core/HardModeRules.cs`, `DbHardModeWeek.cs`, `Command.HardMode.cs`, client-rs
   `stars.rs` and the class page in `screens.rs`):

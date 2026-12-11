@@ -1,0 +1,20 @@
+---
+title: Enemies
+nav: 12
+section: Dungeons and enemies
+icon: Medusa
+summary: The realm's monsters in Do Damage, land by land from the shore to the Godlands, and the realm events.
+blurb: What lives in the realm, from the shore to the Godlands.
+---
+The realm gets harder the further you go from the shore. **HP** is health, **DEF** is taken off each
+of your hits, and **Hits for** is the damage of its shots before your defense. Each dungeon's own
+enemies are on [its page](dungeons.html).
+
+{{gen:realm}}
+
+## Realm events
+
+Events appear in the realm and are announced to everyone. Each brings a land of its own, with its
+own monsters. Beat enough of them and the realm closes.
+
+{{gen:events}}

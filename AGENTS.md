@@ -88,10 +88,11 @@ copies under the live process names (`redis-server.exe`, `App.exe`, `WorldServer
   plain words for players, in its `### ` group, summed up with what's there rather than a line per
   detail. Publishing renames the section to the version, so hold back lines that aren't live yet.
 - **Wiki:** a finished change players can notice also updates `website/wiki/` in the same commit.
-  Much is generated from the game's data (`tools/build_wiki.py`, `tools/wiki_*.py`): build it
+  Much is generated from the game's data (`tools/wiki_site.py`, `tools/build_wiki.py`, `tools/wiki_*.py`;
+  bosses' fights from their behaviours, `tools/wiki_behave.py`): build it
   (`python tools/build_wiki.py --out <scratch folder>`), read the pages the change touches, fix the
   generator when it misses the change, and edit the hand-written guides (`website/wiki/*.md`).
-  Measured tables (Gear statistics) stay as measured; add a note when one goes out of date.
+  A boss whose fight is in its own C# class needs its words in `DUNGEON_FIGHT_NOTES`.
 - **Languages:** the Rust client's text goes through `tr` / `tf!` / `tn!` with a translation in
   every `client-rs/app/lang/*.json`, in the same commit (client-rs/AGENTS.md, "Languages").
 - **Game content is edited in place.** Items, monsters, worlds and behaviours are in the

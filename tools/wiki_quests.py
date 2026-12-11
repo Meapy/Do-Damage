@@ -90,7 +90,7 @@ class Quests:
                 rows.append("<tr><td><b>%s</b></td><td>%s</td><td>%s</td></tr>"
                             % (esc(a["title"]), esc(a["text"].replace("{n}", "N").replace("{s}", "s").replace("{es}", "es")), goals))
             out.append('<h3 id="ach-%s">%s</h3><div class="table-wrap"><table><thead><tr><th>Achievement</th><th>What counts</th>'
-                       "<th>%s</th></tr></thead><tbody>%s</tbody></table></div>" % (esc(cat.lower()), esc(cat), " / ".join(names), "".join(rows)))
+                       "<th>%s</th></tr></thead><tbody>%s</tbody></table></div>" % (esc(cat.lower().replace(" ", "-")), esc(cat), " / ".join(names), "".join(rows)))
         return "".join(out)
 
     def tiers(self):

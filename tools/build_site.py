@@ -17,7 +17,7 @@ status, the downloads and the newest changes, the full changelog page and the wi
   palette.js is the Ctrl+K search over the wiki's index. The small pixel icons are drawn by
   site.js; the screenshots are WebP files taken with the Rust client's --shot on a test stack:
   <name>.webp at 1600x900 and <name>-small.webp at 640x360.
-- website/wiki/ is the wiki's guides, which tools/build_wiki.py builds into wiki/ with the
+- website/wiki/ is the wiki's guides, which tools/wiki_site.py builds into wiki/ with the
   sections it generates from the game's data (see its docstring).
 - For search engines: {{URL}} is the site's address (--url); every page gets a canonical link and
   og:url to its address there, and sitemap.xml (every page) and robots.txt are written beside them.
@@ -32,7 +32,7 @@ import os
 import re
 import shutil
 
-import build_wiki
+import wiki_site
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "website")
@@ -177,11 +177,11 @@ def main():
         "CHANGELOG_ALL": releases_html(rel),
     }
     # the wiki first: it reads the game's data, and gives the home page its counts
-    values.update(build_wiki.build(out, values))
+    values.update(wiki_site.build(out, values))
     for name in os.listdir(SRC):
         src = os.path.join(SRC, name)
         if name == "wiki":
-            continue  # build_wiki below
+            continue  # wiki_site above
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(out, name))
         elif name.endswith(".html"):

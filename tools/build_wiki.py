@@ -1,4 +1,5 @@
-"""Builds the website's wiki (website/wiki/) into <site>/wiki: one page per guide, in the site's look,
+"""The wiki's data and Markdown, which tools/wiki_site.py builds the wiki with (this file's own build() made
+the old wiki, and running it builds the new one). The old wiki: one page per guide, in the site's look,
 with a sidebar, links between the pages and a search over all of them.
 
     python tools/build_wiki.py [--out build/site]      # tools/build_site.py runs it too
@@ -1965,10 +1966,9 @@ def build(out_root, values=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", default=os.path.join(ROOT, "build", "site"))
-    args = ap.parse_args()
-    build(os.path.abspath(args.out), {"NAME": "Do Damage", "BUILD": "dev", "VERSION": ""})
+    # the wiki is built by tools/wiki_site.py now, from this file's data (Gen) and Markdown
+    import wiki_site
+    wiki_site.main()
 
 
 if __name__ == "__main__":
