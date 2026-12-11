@@ -42,6 +42,126 @@ pub struct Layout {
     pub card_open: bool,
 }
 
+/// Windows on a phone: drawn big enough to read rather than shrunk to fit, and scrolled like a
+/// page when that's taller than the screen (a finger dragged up or down scrolls the window, then
+/// the list under it). Off (`read_s` 0) unless touch play is on, so desktop windows fit as ever.
+pub mod page {
+    use std::cell::Cell;
+
+    #[derive(Clone, Copy, Default)]
+    struct Page {
+        /// The smallest scale a window's text can be read at, renderer pixels a design unit.
+        read_s: f32,
+        /// How far the windows are scrolled up, pixels.
+        pan: f32,
+        /// How far they can be: this frame's (so far), and the last's.
+        room: f32,
+        room_last: f32,
+        /// The tallest window this frame, for the scroll bar.
+        rect: Option<[f32; 4]>,
+    }
+
+    thread_local! {
+        static PAGE: Cell<Page> = Cell::new(Page::default());
+    }
+
+    fn with<T>(f: impl FnOnce(&mut Page) -> T) -> T {
+        PAGE.with(|c| {
+            let mut p = c.get();
+            let out = f(&mut p);
+            c.set(p);
+            out
+        })
+    }
+
+    /// A frame begins: `read_s` the scale text must keep (0: windows fit the screen). A window
+    /// gone, the scroll goes back to the top.
+    pub fn begin(read_s: f32) {
+        with(|p| {
+            p.read_s = read_s;
+            p.room_last = p.room;
+            p.room = 0.0;
+            p.rect = None;
+            p.pan = p.pan.clamp(0.0, p.room_last);
+        });
+    }
+
+    pub fn read_s() -> f32 {
+        with(|p| p.read_s)
+    }
+
+    /// How far the windows are scrolled, and could be (the last frame's).
+    pub fn pan() -> f32 {
+        with(|p| p.pan)
+    }
+    pub fn room() -> f32 {
+        with(|p| p.room_last)
+    }
+
+    /// A finger moved `dy` pixels down over a window: the part of it the page scrolled by.
+    pub fn scroll(dy: f32) -> f32 {
+        with(|p| {
+            let before = p.pan;
+            p.pan = (p.pan - dy).clamp(0.0, p.room_last);
+            before - p.pan
+        })
+    }
+
+    /// Scroll so the rows `top`..`bottom` (pixels, as drawn) show on a screen `h` tall.
+    pub fn reveal(top: f32, bottom: f32, h: f32) {
+        with(|p| {
+            if p.room_last <= 0.0 {
+                return;
+            }
+            let margin = h * 0.04;
+            if bottom > h - margin {
+                p.pan = (p.pan + bottom - (h - margin)).min(p.room_last);
+            } else if top < margin {
+                p.pan = (p.pan - (margin - top)).max(0.0);
+            }
+        });
+    }
+
+    /// Where a window of the design size (`dw`, `dh`) goes on a screen `w` by `h`, and its scale:
+    /// at `fit` (what fits), unless that's too small to read, then as big as reads (no wider
+    /// than the screen), scrolled.
+    pub fn fit(w: f32, h: f32, dw: f32, dh: f32, fit: f32) -> (f32, [f32; 4]) {
+        let read = read_s();
+        if read <= fit {
+            return (fit, [((w - dw * fit) / 2.0).round(), ((h - dh * fit) / 2.0).round(), dw * fit, dh * fit]);
+        }
+        let s = read.min(w * 0.98 / dw).max(fit);
+        let (ww, wh) = (dw * s, dh * s);
+        let top = (h * 0.02).round();
+        let room = (wh + 2.0 * top - h).max(0.0);
+        let y = if room > 0.0 { top - pan().min(room) } else { (h - wh) / 2.0 };
+        let r = [((w - ww) / 2.0).round(), y.round(), ww, wh];
+        if room > 0.0 {
+            with(|p| {
+                if room > p.room {
+                    p.room = room;
+                    p.rect = Some(r);
+                }
+            });
+        }
+        (s, r)
+    }
+
+    /// The scroll bar down the screen's right edge, while a window is taller than the screen.
+    pub fn draw_bar(ui: &mut super::Ui, w: f32, h: f32, px: f32) {
+        let (room, pan) = with(|p| (p.room, p.pan));
+        if room <= 0.0 {
+            return;
+        }
+        let (bw, pad) = (4.0 * px, 3.0 * px);
+        let track = [w - bw - pad, pad, bw, h - 2.0 * pad];
+        let thumb_h = (track[3] * h / (h + room)).max(24.0 * px);
+        let y = track[1] + (track[3] - thumb_h) * (pan / room).clamp(0.0, 1.0);
+        crate::theme::fill(ui.renderer, track, bw / 2.0, 0x000000, 0.35);
+        crate::theme::fill(ui.renderer, [track[0], y, bw, thumb_h], bw / 2.0, crate::theme::color::ACCENT, 0.85);
+    }
+}
+
 /// The compact bar's design height: the bars, then its foot.
 const COMPACT_H: f32 = BARS_H + GAP + NEXUS_UP + GAP;
 /// A screen shorter than this (CSS pixels), played by touch, gets the compact bar.
@@ -143,6 +263,14 @@ impl Layout {
         } else {
             self.s
         }
+    }
+
+    /// A window of the design size (`dw`, `dh`): its scale and place, fitted to `fill` of the
+    /// view and centred, never bigger than the HUD's scale; on a phone, big enough to read and
+    /// scrolled when that's taller than the screen (`page`).
+    pub fn window(&self, dw: f32, dh: f32, fill: f32) -> (f32, [f32; 4]) {
+        let fit = self.s * (self.view_w() * fill / (dw * self.s)).min(self.h * fill / (dh * self.s)).min(1.0);
+        page::fit(self.view_w(), self.h, dw, dh, fit)
     }
 
     /// Width of the world's part of the window: all of it, under the HUD.
@@ -5552,6 +5680,34 @@ pub(crate) fn wrap(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_window_on_a_phone_reads_and_scrolls() {
+        // fitted as ever without a reading size
+        page::begin(0.0);
+        let (s, r) = page::fit(1688.0, 780.0, 960.0, 640.0, 1.0);
+        assert_eq!((s, r[1]), (1.0, 70.0));
+        // a phone: drawn at the reading size, from near the top, and it scrolls
+        page::begin(1.6);
+        let (s, r) = page::fit(1688.0, 780.0, 960.0, 640.0, 1.1);
+        assert_eq!(s, 1.6);
+        assert_eq!(r[1], 16.0);
+        page::begin(1.6);
+        assert!((page::room() - (1024.0 + 32.0 - 780.0)).abs() < 0.01);
+        assert_eq!(page::scroll(-100.0), -100.0, "a finger up scrolls the window down");
+        let (_, r) = page::fit(1688.0, 780.0, 960.0, 640.0, 1.1);
+        assert_eq!(r[1], -84.0);
+        // past the end, the rest is the list's
+        assert!(page::scroll(-1000.0) > -200.0);
+        // no wider than the screen
+        let (s, _) = page::fit(900.0, 780.0, 960.0, 640.0, 0.5);
+        assert!(s * 960.0 <= 900.0);
+        // the window closed: back to the top
+        page::begin(1.6);
+        page::begin(1.6);
+        assert_eq!((page::pan(), page::room()), (0.0, 0.0));
+        page::begin(0.0);
+    }
 
     #[test]
     fn ignore_asks_for_a_second_click() {

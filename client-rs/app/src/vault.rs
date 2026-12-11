@@ -575,8 +575,7 @@ impl Vault {
         // as tall as the chests need (two across), up to 600
         let need = self.items.len().div_ceil(2).max(1) as f32;
         let (dw, dh) = (820.0, (154.0 + need * 96.0).clamp(300.0, 600.0));
-        let s = lay.s * (lay.view_w() * 0.96 / (dw * lay.s)).min(lay.h * 0.96 / (dh * lay.s)).min(1.0);
-        let r = [((lay.view_w() - dw * s) / 2.0).round(), ((lay.h - dh * s) / 2.0).round(), dw * s, dh * s];
+        let (s, r) = lay.window(dw, dh, 0.96);
         self.rect = Some(r);
         theme::panel(ui.renderer, r, s);
         let font = |size: f32| (size * s).round().max(9.0);

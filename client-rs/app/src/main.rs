@@ -393,6 +393,9 @@ struct App {
     touch_test: bool,
     /// Where the last ability cast by touch went (world x, y, angle), for a held one's release.
     touch_ability_at: Option<(f64, f64, f64)>,
+    /// The camera's turn by the minimap since the last frame (radians), and a double tap there.
+    touch_turn: f64,
+    touch_turn_reset: bool,
     /// The longest the ability's cooldown has been since it was last ready (its pie's whole).
     ability_cd_max: i32,
     /// The renderer draws at this share of the window's pixels (phones: `render_scale`); the
@@ -2471,6 +2474,9 @@ impl App {
         }
         let Some((w, h)) = self.loaded.as_ref().map(|l| l.renderer.size()) else { return };
         let px = touch_px(&self.window, self.input_k);
+        // by touch, windows keep their text at 10 CSS pixels or more, scrolling when taller
+        // than the screen
+        hud::page::begin(if self.touch.on { 0.8 * px } else { 0.0 });
         let lay = layout_for((w, h), self.touch.on, px, self.hud.card_open);
         // a phone held upright plays nothing (`draw_turn_sideways`)
         if self.touch_portrait() {
@@ -2493,15 +2499,27 @@ impl App {
             aim_stick: self.settings.aim_stick,
             fullscreen: touch::page::can_fullscreen(),
             size: self.settings.touch_size,
+            minimap: controls.then(|| lay.minimap_box()),
         };
         let out = self.touch.update(now, ctx);
         if let (Some(m), false) = (out.mouse, self.mouse_fixed) {
             self.mouse = m;
         }
         self.clicks.extend(out.clicks);
-        if out.wheel != 0.0 {
-            self.wheel_lines(out.wheel);
+        // a window taller than the screen scrolls first, then the list under the finger
+        let mut wheel = out.wheel;
+        if out.drag_y != 0.0 && hud::page::room() > 0.0 {
+            let taken = hud::page::scroll(out.drag_y as f32);
+            if (taken - out.drag_y as f32).abs() < 1.0 {
+                wheel = 0.0;
+            }
         }
+        if wheel != 0.0 {
+            self.wheel_lines(wheel);
+        }
+        self.touch_turn += out.turn;
+        self.touch_turn_reset |= out.turn_reset;
+        self.pings.events.extend(out.ping);
         for (control, down) in out.controls {
             if down {
                 self.touch_control(control);
@@ -2537,6 +2555,8 @@ impl App {
                 self.keys.clear();
             }
             touch::Control::Fullscreen => touch::page::toggle_fullscreen(),
+            // armed in `Touch` itself: the next finger pings
+            touch::Control::Ping => {}
         }
     }
 
@@ -3072,7 +3092,10 @@ impl App {
             keys = stick;
         }
         let rotate = if self.settings.rotation { self.held(&rot_r) as i32 as f64 - self.held(&rot_l) as i32 as f64 } else { 0.0 };
-        let reset_angle = self.held(&reset);
+        let reset_angle = self.held(&reset) || std::mem::take(&mut self.touch_turn_reset);
+        // the minimap dragged sideways (touch), when the view may turn
+        let touch_turn = if self.settings.rotation { std::mem::take(&mut self.touch_turn) } else { 0.0 };
+        self.touch_turn = 0.0;
         let bag_preview = self.chat_input.is_none() && self.held(&bound(options::Bind::BagPreview, None));
 
         // Scripted walking (--walk-to), then the --hold script.
@@ -4158,11 +4181,12 @@ impl App {
             if reset_angle {
                 game.camera_angle = game::RESET_CAMERA_ANGLE;
             }
+            game.camera_angle += touch_turn;
             game.update(now, dt, keys, rotate, data);
             game.pings.tick(game.world.as_ref(), now);
             prof::mark("update");
             // Keep the camera's turn once it stops turning (cameraAngle).
-            if rotate == 0.0 && self.settings.camera_angle != Some(game.camera_angle) {
+            if rotate == 0.0 && !self.touch.turning() && self.settings.camera_angle != Some(game.camera_angle) {
                 self.settings.camera_angle = Some(game.camera_angle);
                 self.settings.save();
             }
@@ -4721,8 +4745,12 @@ impl App {
             Phase::Menu => String::new(),
             Phase::Playing(game) => game.status.clone(),
         };
-        // the phone's keyboard follows the text boxes drawn
+        // the phone's keyboard follows the text boxes drawn, and a window taller than the
+        // screen scrolls to the one being typed in
         let boxes = textedit::boxes::end_frame();
+        if let (true, Some(b), Some(h)) = (self.touch.on, boxes.iter().find(|b| b.typing), self.loaded.as_ref().map(|l| l.renderer.size().1)) {
+            hud::page::reveal(b.rect[1], b.rect[1] + b.rect[3], h as f32);
+        }
         #[cfg(target_arch = "wasm32")]
         web::keyboard(self.touch.on, boxes);
         #[cfg(not(target_arch = "wasm32"))]
@@ -4730,10 +4758,15 @@ impl App {
         let portrait = self.touch_portrait();
         let px = touch_px(&self.window, self.input_k);
         let Some(loaded) = self.loaded.as_mut() else { return };
-        if portrait {
+        if self.touch.on {
             let Loaded { renderer, sprites, data, redrawer, fonts, text, .. } = &mut **loaded;
+            let (w, h) = renderer.size();
             let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
-            touch::draw_turn_sideways(&mut ui, px, now);
+            if portrait {
+                touch::draw_turn_sideways(&mut ui, px, now);
+            } else {
+                hud::page::draw_bar(&mut ui, w as f32, h as f32, px);
+            }
         }
         let renderer = &mut loaded.renderer;
         if let Some((_, after)) = &self.shot {
@@ -5256,6 +5289,8 @@ fn main() {
         touch_binds: Vec::new(),
         touch_test: std::env::args().any(|a| a == "--touch"),
         touch_ability_at: None,
+        touch_turn: 0.0,
+        touch_turn_reset: false,
         ability_cd_max: 0,
         input_k: 1.0,
     };

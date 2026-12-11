@@ -94,7 +94,8 @@ impl ChangelogUi {
         if !self.open {
             return;
         }
-        let s = crate::screens::scale(w, h);
+        // on a phone, its text big enough to read (the list scrolls)
+        let s = crate::screens::scale(w, h).max(crate::hud::page::read_s() * 0.9);
         ui.rect(0.0, 0.0, w, h, 0x000000, 0.55);
         let pw = (640.0 * s).min(w - 32.0);
         let ph = (h - 80.0 * s).min(760.0 * s).max(200.0);

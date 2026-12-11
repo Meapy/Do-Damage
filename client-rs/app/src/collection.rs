@@ -179,8 +179,7 @@ impl Collection {
         }
         self.tick(now);
         let (dw, dh) = (860.0, 600.0);
-        let s = lay.s * (lay.view_w() * 0.96 / (dw * lay.s)).min(lay.h * 0.96 / (dh * lay.s)).min(1.0);
-        let r = [((lay.view_w() - dw * s) / 2.0).round(), ((lay.h - dh * s) / 2.0).round(), dw * s, dh * s];
+        let (s, r) = lay.window(dw, dh, 0.96);
         self.rect = Some(r);
         theme::panel(ui.renderer, r, s);
         let font = |size: f32| (size * s).round().max(9.0);

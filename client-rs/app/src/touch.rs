@@ -9,7 +9,13 @@
 //! - **aiming**: the right part of the world. As a stick (the default), the shots go the way it's
 //!   pushed; or, `Settings::aim_stick` off, they go where the finger is.
 //! - **a button**: the ability (tap to use it ahead; drag from it to place it, lift to cast),
-//!   the potions, autofire and the top row (menu, chat, fullscreen).
+//!   the potions, autofire and the top row (menu, chat, ping, fullscreen).
+//! - **the minimap**: dragged sideways it turns the camera; tapped twice, it turns it back.
+//! - **a ping**: after the ping button, the next finger is the middle mouse button: a tap pings
+//!   what's under it, held it opens the ping wheel (`pings.rs`).
+//!
+//! While a window is open and taller than the screen (`hud::page`), a finger dragged up or down
+//! scrolls the window first, then the list under it.
 //!
 //! Sizes are in CSS pixels times `px` (the renderer's pixels per CSS pixel), so the controls are
 //! as big under a finger on any screen. Nothing here draws or acts unless touch play is on
@@ -53,6 +59,7 @@ pub enum Control {
     Autofire,
     Menu,
     Chat,
+    Ping,
     Fullscreen,
 }
 
@@ -67,6 +74,10 @@ enum Role {
     Stick,
     Aim,
     Button(Control),
+    /// On the minimap: a tap there clicks; dragged sideways (true), it turns the camera.
+    Turn(bool),
+    /// After the ping button: the middle mouse button.
+    Ping,
     /// A second finger for the interface, or one on the portrait screen: nothing.
     Ignored,
 }
@@ -81,6 +92,19 @@ struct Finger {
     at: i32,
     /// It has gone further than a tap may.
     moved: bool,
+    /// Where it was across at the last move (turning the camera by the minimap).
+    last_x: f64,
+}
+
+impl Finger {
+    fn new(id: u64, role: Role, start: (f64, f64), pos: (f64, f64), at: i32) -> Self {
+        Finger { id, role, start, pos, at, moved: false, last_x: pos.0 }
+    }
+
+    /// Where the finger was across before this move.
+    fn pos_before_turn(&self) -> f64 {
+        self.last_x
+    }
 }
 
 /// A finger's change, as winit gives it.
@@ -111,6 +135,8 @@ pub struct Ctx {
     pub fullscreen: bool,
     /// How big the controls are drawn (1 as designed).
     pub size: f32,
+    /// The minimap, where a finger turns the camera.
+    pub minimap: Option<[f32; 4]>,
 }
 
 impl Ctx {
@@ -129,6 +155,14 @@ pub struct Out {
     pub clicks: Vec<(bool, (f64, f64))>,
     /// Lines to scroll (up positive, as the mouse wheel).
     pub wheel: f32,
+    /// How far a scrolling finger moved down, in renderer pixels (a window taller than the screen
+    /// scrolls with it before its list does).
+    pub drag_y: f64,
+    /// The camera's turn (radians), and whether it goes back to the start.
+    pub turn: f64,
+    pub turn_reset: bool,
+    /// The middle button's presses (true) and releases, and where (pings).
+    pub ping: Vec<(bool, (f64, f64))>,
     /// Buttons pressed (true) or let go.
     pub controls: Vec<(Control, bool)>,
 }
@@ -158,6 +192,10 @@ pub struct Touch {
     park: bool,
     /// The aim finger's start counts its own deadzone only once it has moved.
     pub firing: bool,
+    /// The ping button was tapped: the next finger pings.
+    pub ping_armed: bool,
+    /// When the minimap was last tapped (a second tap soon after turns the camera back).
+    mini_tap: Option<i32>,
 }
 
 fn dist(a: (f64, f64), b: (f64, f64)) -> f64 {
@@ -196,6 +234,11 @@ impl Touch {
         !self.fingers.is_empty()
     }
 
+    /// A finger is turning the camera on the minimap.
+    pub fn turning(&self) -> bool {
+        self.fingers.iter().any(|f| f.role == Role::Turn(true))
+    }
+
     /// Where the buttons go, for this frame's size and hand.
     pub fn layout(ctx: &Ctx) -> Vec<(Control, [f32; 4])> {
         let d = |v: f32| ctx.d(v);
@@ -219,7 +262,7 @@ impl Touch {
             (Control::Autofire, circle(flip(fx), fy, d(SMALL_R * 0.86))),
         ];
         // the top row, in the middle of the world's top edge
-        let mut top = vec![Control::Menu, Control::Chat];
+        let mut top = vec![Control::Menu, Control::Chat, Control::Ping];
         if ctx.fullscreen {
             top.push(Control::Fullscreen);
         }
@@ -243,6 +286,12 @@ impl Touch {
         }
         if let Some((c, _)) = self.buttons.iter().find(|(_, r)| on_circle(*r, pos)) {
             return Role::Button(*c);
+        }
+        if self.ping_armed {
+            return Role::Ping;
+        }
+        if ctx.minimap.is_some_and(|r| inside(r, pos)) && !has(Role::Turn(false)) && !has(Role::Turn(true)) {
+            return Role::Turn(false);
         }
         if self.hud.iter().any(|r| inside(*r, pos)) || pos.0 as f32 >= ctx.view_w {
             return ui();
@@ -287,7 +336,7 @@ impl Touch {
                             out.mouse = Some(pos);
                             if !ctx.scrollable {
                                 out.clicks.push((true, pos));
-                                self.fingers.push(Finger { id, role: Role::Press, start, pos, at: now, moved: false });
+                                self.fingers.push(Finger::new(id, Role::Press, start, pos, now));
                                 continue;
                             }
                         }
@@ -296,7 +345,11 @@ impl Touch {
                             let r = ctx.d(STICK_R) as f64;
                             start = (pos.0.clamp(r, ctx.view_w as f64 - r), pos.1.clamp(r, ctx.h as f64 - r));
                         }
-                        Role::Aim => {}
+                        Role::Aim | Role::Turn(_) => {}
+                        Role::Ping => {
+                            out.ping.push((true, pos));
+                            out.mouse = Some(pos);
+                        }
                         Role::Button(c) => {
                             // the potions drink at once; the others act as the finger lifts
                             if matches!(c, Control::Health | Control::Magic) {
@@ -306,7 +359,7 @@ impl Touch {
                         }
                         _ => {}
                     }
-                    self.fingers.push(Finger { id, role, start, pos, at: now, moved: false });
+                    self.fingers.push(Finger::new(id, role, start, pos, now));
                 }
                 Phase::Move => {
                     let Some(f) = self.fingers.iter_mut().find(|f| f.id == id) else { continue };
@@ -326,11 +379,23 @@ impl Touch {
                                 out.mouse = Some(pos);
                             }
                         }
-                        Role::Press => out.mouse = Some(pos),
+                        Role::Press | Role::Ping => out.mouse = Some(pos),
+                        Role::Turn(_) => {
+                            // a minimap's width across is a quarter turn
+                            let dx = pos.0 - f.pos_before_turn();
+                            if f.moved {
+                                f.role = Role::Turn(true);
+                            }
+                            if let (Role::Turn(true), Some(r)) = (f.role, ctx.minimap) {
+                                out.turn += dx / (r[2].max(1.0) as f64) * std::f64::consts::FRAC_PI_2;
+                            }
+                            f.last_x = pos.0;
+                        }
                         Role::Scroll(_) => {
                             // a row about every 36 CSS pixels, the list following the finger
                             let row = 36.0 * ctx.px as f64;
                             let lines = (pos.1 - f.start.1) / row;
+                            out.drag_y += pos.1 - f.start.1;
                             f.start = pos;
                             if let Role::Scroll(acc) = &mut f.role {
                                 *acc += lines;
@@ -370,6 +435,25 @@ impl Touch {
                             self.park = true;
                         }
                         Role::Scroll(_) => self.park = true,
+                        Role::Ping => {
+                            out.ping.push((false, pos));
+                            out.mouse = Some(pos);
+                            self.ping_armed = false;
+                            self.park = true;
+                        }
+                        Role::Turn(false) if lifted => {
+                            // a tap: a click there (the zoom buttons), and twice turns back
+                            out.clicks.push((true, f.start));
+                            out.clicks.push((false, f.start));
+                            out.mouse = Some(f.start);
+                            self.park = true;
+                            if self.mini_tap.is_some_and(|t| now - t < 350) {
+                                out.turn_reset = true;
+                                self.mini_tap = None;
+                            } else {
+                                self.mini_tap = Some(now);
+                            }
+                        }
                         Role::Aim => {
                             if !ctx.aim_stick || f.moved {
                                 self.last_aim = self.aim_of(&f, &ctx).or(self.last_aim);
@@ -384,6 +468,9 @@ impl Touch {
                         Role::Button(c) if lifted && !matches!(c, Control::Health | Control::Magic) => {
                             // only if it's let go on the button
                             if self.buttons.iter().any(|(b, r)| *b == c && on_circle(*r, pos)) {
+                                if c == Control::Ping {
+                                    self.ping_armed = !self.ping_armed;
+                                }
                                 out.controls.push((c, true));
                                 out.controls.push((c, false));
                             }
@@ -457,6 +544,7 @@ impl Touch {
         self.fingers.clear();
         self.events.clear();
         self.firing = false;
+        self.ping_armed = false;
     }
 
     /// Draw the controls. `state` is what they show.
@@ -529,6 +617,7 @@ impl Touch {
             let (cx, cy, rad) = (r[0] + r[2] / 2.0, r[1] + r[3] / 2.0, r[2] / 2.0);
             let on = match c {
                 Control::Autofire => state.autofire,
+                Control::Ping => held || self.ping_armed,
                 _ => held,
             };
             // a dark glass disc, ringed, lit while held or on
@@ -568,6 +657,9 @@ impl Touch {
                     }
                 }
                 Control::Chat => {
+                    // a text box to the page, so the phone's keyboard opens in the tap itself
+                    // (an iPhone opens it no other way), ready for the chat box it opens
+                    crate::textedit::boxes::shown(*r, "", false, false);
                     // a speech balloon
                     let (w, h) = (rad * 1.05, rad * 0.72);
                     let b = [cx - w / 2.0, cy - h / 2.0 - rad * 0.08, w, h];
@@ -579,6 +671,9 @@ impl Touch {
                         let dot = d(2.0);
                         theme::fill(ui.renderer, circle(b[0] + w * (0.28 + i as f32 * 0.22), b[1] + h / 2.0, dot), dot, color::PANEL_TOP, a);
                     }
+                }
+                Control::Ping => {
+                    crate::pings::icon(ui, crate::pings::LOOK, cx, cy, rad * 0.62, if on { color::ACCENT_HI } else { color::TEXT }, a);
                 }
                 Control::Fullscreen => {
                     let (h, th) = (rad * 0.42, d(2.4).max(1.0));
@@ -729,7 +824,69 @@ mod tests {
     use super::*;
 
     fn ctx(controls: bool, scrollable: bool) -> Ctx {
-        Ctx { controls, scrollable, h: 800.0, view_w: 1200.0, px: 2.0, left_handed: false, aim_stick: true, fullscreen: false, size: 1.0 }
+        Ctx { controls, scrollable, h: 800.0, view_w: 1200.0, px: 2.0, left_handed: false, aim_stick: true, fullscreen: false, size: 1.0, minimap: None }
+    }
+
+    fn centre(c: Control, ctx: &Ctx) -> (f64, f64) {
+        let r = Touch::layout(ctx).into_iter().find(|(b, _)| *b == c).unwrap().1;
+        ((r[0] + r[2] / 2.0) as f64, (r[1] + r[3] / 2.0) as f64)
+    }
+
+    #[test]
+    fn the_ping_button_makes_the_next_finger_ping() {
+        let mut t = Touch::default();
+        let c = ctx(true, false);
+        let at = centre(Control::Ping, &c);
+        t.update(0, c);
+        t.event(1, Phase::Down, at);
+        t.event(1, Phase::Up, at);
+        t.update(10, c);
+        assert!(t.ping_armed);
+        // the next finger, even where the aim would be, is the middle button
+        t.event(2, Phase::Down, (900.0, 500.0));
+        let out = t.update(20, c);
+        assert_eq!(out.ping, vec![(true, (900.0, 500.0))]);
+        assert_eq!(t.fire_angle(), None);
+        t.event(2, Phase::Up, (930.0, 480.0));
+        let out = t.update(30, c);
+        assert_eq!(out.ping, vec![(false, (930.0, 480.0))]);
+        assert!(!t.ping_armed, "one ping a press");
+    }
+
+    #[test]
+    fn the_minimap_turns_the_camera_and_twice_tapped_turns_it_back() {
+        let mut t = Touch::default();
+        let c = Ctx { minimap: Some([700.0, 20.0, 200.0, 200.0]), ..ctx(true, false) };
+        t.event(1, Phase::Down, (750.0, 100.0));
+        t.update(0, c);
+        t.event(1, Phase::Move, (850.0, 100.0));
+        let out = t.update(10, c);
+        assert!(out.clicks.is_empty());
+        assert!((out.turn - std::f64::consts::FRAC_PI_4).abs() < 1e-9, "half the map across, an eighth of a turn");
+        assert!(t.turning());
+        t.event(1, Phase::Up, (850.0, 100.0));
+        let out = t.update(20, c);
+        assert!(out.clicks.is_empty() && !out.turn_reset);
+        // two taps: clicks (its zoom buttons), then back to the start
+        for (i, at) in [(2, 100), (3, 300)] {
+            t.event(i, Phase::Down, (760.0, 60.0));
+            t.event(i, Phase::Up, (760.0, 60.0));
+            let out = t.update(at, c);
+            assert_eq!(out.clicks.len(), 2);
+            assert_eq!(out.turn_reset, i == 3);
+        }
+    }
+
+    #[test]
+    fn a_scrolling_finger_says_how_far_it_moved() {
+        let mut t = Touch::default();
+        t.event(1, Phase::Down, (100.0, 300.0));
+        t.update(0, ctx(false, true));
+        t.event(1, Phase::Move, (100.0, 340.0));
+        t.update(10, ctx(false, true));
+        t.event(1, Phase::Move, (100.0, 370.0));
+        let out = t.update(20, ctx(false, true));
+        assert_eq!(out.drag_y, 30.0);
     }
 
     #[test]

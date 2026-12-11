@@ -577,7 +577,6 @@ impl Npcs {
             self.rect = None;
             return;
         };
-        let s = lay.s;
         let (w, h) = match window {
             Window::Skins { confirm: Some(_), .. } => (380.0, 290.0),
             Window::Skins { skins, .. } => (520.0, 120.0 + 112.0 * skins.len().div_ceil(SKIN_COLUMNS).max(1) as f32),
@@ -607,11 +606,8 @@ impl Npcs {
             // count cards, then the weekly leaders
             Window::Weekly { .. } => (600.0, 74.0 + 28.0 + ((WEEK_CARDS.len() + 2) / 3) as f32 * 72.0 + 10.0 + 116.0),
         };
-        // Never bigger than the view.
-        let k = (lay.view_w() * 0.94 / (w * s)).min(lay.h * 0.94 / (h * s)).min(1.0);
-        let s = s * k;
-        let (w, h) = (w * s, h * s);
-        let r = [((lay.view_w() - w) / 2.0).round(), ((lay.h - h) / 2.0).round(), w, h];
+        // Fitted to the view (on a phone, big enough to read and scrolled: `hud::page`).
+        let (s, r) = lay.window(w, h, 0.94);
         self.rect = Some(r);
         theme::panel(ui.renderer, r, s);
         let font = |size: f32| (size * s).round().max(9.0);

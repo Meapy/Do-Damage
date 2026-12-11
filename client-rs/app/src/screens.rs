@@ -3082,9 +3082,8 @@ pub enum MenuChoice {
 
 /// Draw the in-game menu; returns the buttons for clicks.
 pub fn draw_game_menu(ui: &mut Ui, w: f32, h: f32, mouse: (f64, f64)) -> Vec<(MenuChoice, [f32; 4])> {
-    let s = scale(w, h);
     ui.rect(0.0, 0.0, w, h, 0x000000, 0.5);
-    let r = [(w - 320.0 * s) / 2.0, (h - 528.0 * s) / 2.0, 320.0 * s, 528.0 * s];
+    let (s, r) = crate::hud::page::fit(w, h, 320.0, 528.0, scale(w, h));
     theme::panel(ui.renderer, r, s);
     let size = (22.0 * s).round();
     let tw = ui.measure(tr("Paused"), size, true);

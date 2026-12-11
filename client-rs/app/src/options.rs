@@ -1283,9 +1283,9 @@ impl OptionsUi {
         let own_row = tabs.iter().map(|(_, l)| (ui.measure(l, 11.0, true) + 16.0).max(60.0)).sum::<f32>() > beside;
         let below = if own_row { 40.0 } else { 0.0 };
         let (dw, dh) = (620.0, 176.0 + rows * 30.0 + below);
-        let s = (lay.s * (w * 0.94 / (dw * lay.s)).min(h * 0.94 / (dh * lay.s)).min(1.0)).max(0.4);
+        let fit = (lay.s * (w * 0.94 / (dw * lay.s)).min(h * 0.94 / (dh * lay.s)).min(1.0)).max(0.4);
         ui.rect(0.0, 0.0, w, h, 0x000000, 0.45);
-        let r = [((w - dw * s) / 2.0).round(), ((h - dh * s) / 2.0).round(), dw * s, dh * s];
+        let (s, r) = crate::hud::page::fit(w, h, dw, dh, fit);
         self.rect = Some(r);
         theme::panel(ui.renderer, r, s);
         let font = |size: f32| (size * s).round().max(9.0);
