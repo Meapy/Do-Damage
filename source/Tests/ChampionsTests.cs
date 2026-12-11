@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Shared.champions;
+using Shared.database.leaderboard;
 using Shared.pass;
 using Shared.quests;
 using Shared.resources;
@@ -230,14 +231,38 @@ namespace Tests
         public void ArenaFirstsGlowHotPink()
         {
             const int own = 0x00FF00, champ = ChampionBoards.Silver;
-            Assert.Equal(LookChoice.ArenaGlow, LookChoice.Glow(LookChoice.GlowArena, own, champ, true, true));
+            var one = new[] { 1 };
+            Assert.Equal(0xFF69B4, LookChoice.ArenaGlow);
+            Assert.Equal(LookChoice.ArenaGlow, LookChoice.Glow(LookChoice.GlowArena, own, champ, true, one));
             // automatic: their own and a champion's first, then the Arena's over the Legends'
-            Assert.Equal(own, LookChoice.Glow(LookChoice.GlowAuto, own, champ, true, true));
-            Assert.Equal(champ, LookChoice.Glow(LookChoice.GlowAuto, 0, champ, true, true));
-            Assert.Equal(LookChoice.ArenaGlow, LookChoice.Glow(LookChoice.GlowAuto, 0, 0, true, true));
+            Assert.Equal(own, LookChoice.Glow(LookChoice.GlowAuto, own, champ, true, one));
+            Assert.Equal(champ, LookChoice.Glow(LookChoice.GlowAuto, 0, champ, true, one));
+            Assert.Equal(LookChoice.ArenaGlow, LookChoice.Glow(LookChoice.GlowAuto, 0, 0, true, one));
             // not a #1: the usual order
-            Assert.Equal(LookChoice.LegendGlow, LookChoice.Glow(LookChoice.GlowArena, 0, 0, true, false));
+            Assert.Equal(LookChoice.LegendGlow, LookChoice.Glow(LookChoice.GlowArena, 0, 0, true, null));
             Assert.Equal(LookChoice.GlowArena, LookChoice.GlowNamed("arena"));
+        }
+
+        [Fact]
+        public void EachEndedArenaSeasonHasItsGlow()
+        {
+            var colours = new System.Collections.Generic.HashSet<int> { LookChoice.LegendGlow, ChampionBoards.Gold };
+            foreach (var s in ArenaFirsts.Ended)
+            {
+                Assert.NotEqual(0, ArenaFirsts.Glow(s.Number));
+                Assert.True(colours.Add(ArenaFirsts.Glow(s.Number)), $"Season {s.Number}'s glow is taken");
+                Assert.Equal(LookChoice.GlowArenaOf(s.Number), LookChoice.GlowNamed(s.Number == 1 ? "arena" : "arena" + s.Number));
+                Assert.Equal(s.Number, LookChoice.ArenaSeasonOf(LookChoice.GlowArenaOf(s.Number)));
+            }
+            Assert.Contains(ArenaFirsts.Ended, s => s.Number == 2);
+            // Season 2's own glow, chosen; one not held falls back to the usual order
+            var both = new[] { 1, 2 };
+            Assert.Equal(ArenaFirsts.Glow(2), LookChoice.Glow(LookChoice.GlowArenaOf(2), 0x00FF00, 0, true, both));
+            Assert.Equal(ArenaFirsts.Glow(1), LookChoice.Glow(LookChoice.GlowArenaOf(1), 0, 0, true, both));
+            Assert.Equal(ArenaFirsts.Glow(1), LookChoice.Glow(LookChoice.GlowArenaOf(2), 0, 0, true, new[] { 1 }));
+            // automatic: the newest season's they hold
+            Assert.Equal(ArenaFirsts.Glow(2), LookChoice.Glow(LookChoice.GlowAuto, 0, 0, true, both));
+            Assert.Equal(-1, LookChoice.GlowNamed("arenax"));
         }
     }
 }

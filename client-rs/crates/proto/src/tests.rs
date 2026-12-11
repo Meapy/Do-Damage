@@ -495,6 +495,12 @@ fn quest_messages_match_quest_handlers() {
     let b = b.u8(1);
     let ServerMessage::QuestsData(d) = ServerMessage::decode(104, &b.0).unwrap() else { panic!() };
     assert_eq!(d.arena_first, Some(true));
+    assert_eq!(d.arena_glows, None);
+    // then every ended season's glow: season, colour, held
+    let b = b.u8(2).u8(1).i32(0xFF69B4).u8(1).u8(2).i32(0x40F0FF).u8(0);
+    let ServerMessage::QuestsData(d) = ServerMessage::decode(104, &b.0).unwrap() else { panic!() };
+    let glows = d.arena_glows.as_ref().unwrap();
+    assert_eq!((glows.len(), glows[1].season, glows[1].color, glows[1].held, glows[0].held), (2, 2, 0x40F0FF, false, true));
     assert_eq!((d.now, d.rank, d.points, d.color_rank), (1_800_000_000, 1, 120, 255));
     assert_eq!((d.ranks[0].name.as_str(), d.ranks[0].color), ("Adventurer", 0xCD8A4E));
     assert_eq!((d.periods[0].rerolls_left, d.periods[0].bonus[0].item), (1, 0x0c69));

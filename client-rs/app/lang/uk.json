@@ -1090,8 +1090,6 @@
 "From a character on the Legends board, the dead's fame.": "За персонажа в таблиці легенд — славу полеглих.",
 "Picked for you: your own glow first, then the Hall of Champions', then the Legends'.": "Обирається за вас: спершу ваше власне сяйво, потім Зали чемпіонів, потім легенд.",
 "Picked for you: your own glow first, then the Hall of Champions', then the Arena's, then the Legends'.": "Обирається за вас: спершу ваше власне сяйво, потім Зали чемпіонів, потім Арени, потім легенд.",
-"Arena": "Арена",
-"For the players who came first in Arena Season 1, solo or in a group.": "Для гравців, які посіли перше місце в 1-му сезоні Арени, самостійно чи в групі.",
 "Look here": "Дивись сюди",
 "Danger": "Небезпека",
 "Go here": "Йдемо сюди",
@@ -2055,5 +2053,7 @@
 "Overflow": "Достаток",
 "Drought": "Посуха",
 "A pickup every 8 seconds": "Знахідка кожні 8 секунд",
-"No pickups, and half again the fame": "Жодних знахідок, зате в півтора раза більше слави"
+"No pickups, and half again the fame": "Жодних знахідок, зате в півтора раза більше слави",
+"Arena Season {n}": "Арена, сезон {n}",
+"For the players who came first in Arena Season {n}, solo or in a group.": "Для гравців, які посіли перше місце в {n}-му сезоні Арени, самі чи в групі."
 }

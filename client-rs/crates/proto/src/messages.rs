@@ -204,7 +204,7 @@ messages! {
             periods: List8<QuestPeriodInfo>, quests: List8<QuestInfo>, login_day: u8, login_ready: bool,
             login_streak: i32, login_total: i32, login_next_at: i32, login_days: List8<LoginDayInfo>,
             achievements: List8<AchievementInfo>, gifts: Option<List8<QuestGiftInfo>>,
-            looks: Option<QuestLooks>, arena_first: Option<bool>,
+            looks: Option<QuestLooks>, arena_first: Option<bool>, arena_glows: Option<List8<ArenaGlowInfo>>,
         },
         // The answer to QuestClaim.
         106 => QuestResult { success: bool, message: String },

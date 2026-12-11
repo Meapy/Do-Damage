@@ -1090,8 +1090,6 @@
 "From a character on the Legends board, the dead's fame.": "Por un personaje en la tabla de Leyendas, la fama de los caídos.",
 "Picked for you: your own glow first, then the Hall of Champions', then the Legends'.": "Elegida por ti: primero tu propia aura, luego la del Salón de los Campeones y luego la de las Leyendas.",
 "Picked for you: your own glow first, then the Hall of Champions', then the Arena's, then the Legends'.": "Elegida por ti: primero tu propia aura, luego la del Salón de los Campeones, luego la de la Arena y luego la de las Leyendas.",
-"Arena": "Arena",
-"For the players who came first in Arena Season 1, solo or in a group.": "Para quienes quedaron primeros en la Temporada 1 de la Arena, en solitario o en grupo.",
 "Look here": "Mira aquí",
 "Danger": "Peligro",
 "Go here": "Ve aquí",
@@ -2055,5 +2053,7 @@
 "Overflow": "Abundancia",
 "Drought": "Sequía",
 "A pickup every 8 seconds": "Un objeto cada 8 segundos",
-"No pickups, and half again the fame": "Sin objetos, y la mitad más de fama"
+"No pickups, and half again the fame": "Sin objetos, y la mitad más de fama",
+"Arena Season {n}": "Arena temporada {n}",
+"For the players who came first in Arena Season {n}, solo or in a group.": "Para quienes quedaron primeros en la temporada {n} de la Arena, en solitario o en grupo."
 }

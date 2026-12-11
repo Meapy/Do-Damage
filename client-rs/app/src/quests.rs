@@ -30,8 +30,26 @@ pub const COLOR: u8 = 5;
 pub const CLAIM_GIFT: u8 = 6;
 pub const GLOW: u8 = 7;
 
-/// The glow sources, by their number in `QuestLooks::glow_from` (`LookChoice.GlowNamed`).
+/// The glow sources, by their number in `QuestLooks::glow_from` (`LookChoice.GlowNamed`); from 5
+/// on each ended Arena season's, `arena` Season 1's, then `arena2`, `arena3`...
 const GLOW_NAMES: [&str; 6] = ["auto", "champion", "legend", "own", "none", "arena"];
+
+fn glow_name(k: u8) -> Option<String> {
+    match k {
+        0..=5 => GLOW_NAMES.get(k as usize).map(|n| (*n).to_owned()),
+        _ => Some(format!("arena{}", k - 4)),
+    }
+}
+
+/// The Arena seasons' glows to show: the server's list, or (an older server) Season 1's pink when
+/// it says whether we came first in it; none when it says neither.
+fn arena_glows(d: &bsk_proto::QuestsData) -> Vec<(u8, u32, bool)> {
+    match (&d.arena_glows, d.arena_first) {
+        (Some(g), _) => g.iter().map(|g| (g.season, g.color as u32, g.held)).collect(),
+        (None, Some(first)) => vec![(1, ARENA_PINK, first)],
+        (None, None) => Vec::new(),
+    }
+}
 /// The Hall of Champions' gold, the Legends' red and the Arena's hot pink (`ChampionBoards.Gold`,
 /// `LookChoice`).
 const CHAMPION_GOLD: u32 = 0xFFD24A;
@@ -406,7 +424,7 @@ impl Quests {
             Hit::Achievement(i) => return d.and_then(|d| d.achievements.get(i)).map(|a| Act::Claim(CLAIM_ACHIEVEMENT, a.id.clone())),
             Hit::Color(rank) => return Some(Act::Claim(COLOR, rank.to_string())),
             Hit::ChampionColor => return Some(Act::Claim(COLOR, "champion".into())),
-            Hit::Glow(k) => return GLOW_NAMES.get(k as usize).map(|n| Act::Claim(GLOW, (*n).into())),
+            Hit::Glow(k) => return glow_name(k).map(|n| Act::Claim(GLOW, n)),
             Hit::Category(c) => {
                 self.category = c;
                 self.row = 0;
@@ -1063,10 +1081,10 @@ pub(crate) fn medal(ui: &mut Ui, (cx, cy): (f32, f32), rad: f32, rgb: u32, claim
 /// A name colour to pick: its colour (or the default's "A"), edged when chosen, locked when not
 /// reached.
 /// The glow the server picks when the player leaves it to it (`LookChoice.Glow`, automatic):
-/// their own, then a champion's, then the Arena's (`arena`: they came first in an ended
-/// season), then a legend's.
-fn auto_glow(l: &bsk_proto::QuestLooks, arena: bool) -> u32 {
-    [l.own_glow as u32, l.champion_glow as u32, if arena { ARENA_PINK } else { 0 }, if l.legend { LEGEND_RED } else { 0 }]
+/// their own, then a champion's, then the Arena's (`arena`: the newest ended season's colour
+/// they came first in, 0 for none), then a legend's.
+fn auto_glow(l: &bsk_proto::QuestLooks, arena: u32) -> u32 {
+    [l.own_glow as u32, l.champion_glow as u32, arena, if l.legend { LEGEND_RED } else { 0 }]
         .into_iter()
         .find(|&c| c != 0)
         .unwrap_or(0)
@@ -1158,27 +1176,30 @@ impl Quests {
             note(ui, tr("This server can't change your glow yet."), y);
             return;
         };
-        let arena = d.arena_first.unwrap_or(false);
-        let auto = auto_glow(&l, arena);
-        let mut cards: Vec<(u8, &str, Option<u32>, bool)> = vec![
-            (0, tr("Automatic"), (auto != 0).then_some(auto), false),
-            (1, tr("Hall of Champions"), Some(if l.champion_glow != 0 { l.champion_glow as u32 } else { CHAMPION_GOLD }), l.champion_glow == 0),
-            (2, tr("Legends"), Some(LEGEND_RED), !l.legend),
+        let seasons = arena_glows(&d);
+        let newest = seasons.iter().filter(|g| g.2).max_by_key(|g| g.0).map(|g| g.1).unwrap_or(0);
+        let auto = auto_glow(&l, newest);
+        let mut cards: Vec<(u8, String, Option<u32>, bool)> = vec![
+            (0, tr("Automatic").to_owned(), (auto != 0).then_some(auto), false),
+            (1, tr("Hall of Champions").to_owned(), Some(if l.champion_glow != 0 { l.champion_glow as u32 } else { CHAMPION_GOLD }), l.champion_glow == 0),
+            (2, tr("Legends").to_owned(), Some(LEGEND_RED), !l.legend),
         ];
-        // a server that doesn't say leaves the card out: it couldn't be chosen there
-        if d.arena_first.is_some() {
-            cards.push((5, tr("Arena"), Some(ARENA_PINK), !arena));
+        // an Arena season's glow for each that has ended (a server that doesn't say leaves them
+        // out: they couldn't be chosen there)
+        for &(season, rgb, held) in &seasons {
+            cards.push((4 + season, tf!("Arena Season {n}", n = season), Some(rgb), !held));
         }
         if l.own_glow != 0 {
-            cards.push((3, tr("Your own"), Some(l.own_glow as u32), false));
+            cards.push((3, tr("Your own").to_owned(), Some(l.own_glow as u32), false));
         }
-        cards.push((4, tr("None"), None, false));
+        cards.push((4, tr("None").to_owned(), None, false));
         let gap = 10.0 * s;
         let n = cards.len() as f32;
         let cw = ((body[2] - gap * (n - 1.0)) / n).min(130.0 * s);
         let ch = 88.0 * s;
         let mut hovered = None;
-        for (i, &(k, label, rgb, locked_)) in cards.iter().enumerate() {
+        for (i, (k, label, rgb, locked_)) in cards.iter().enumerate() {
+            let (k, label, rgb, locked_) = (*k, label.as_str(), *rgb, *locked_);
             let cr = [body[0] + i as f32 * (cw + gap), y, cw, ch];
             let hover = inside(cr, mouse);
             if hover {
@@ -1215,15 +1236,15 @@ impl Quests {
         }
         y += ch + 12.0 * s;
         let hint = match hovered.unwrap_or(l.glow_from) {
-            0 if d.arena_first.is_some() => tr("Picked for you: your own glow first, then the Hall of Champions', then the Arena's, then the Legends'."),
-            0 => tr("Picked for you: your own glow first, then the Hall of Champions', then the Legends'."),
-            1 => tr("From a place in the top 10 of the Stars board in the Hall of Champions."),
-            2 => tr("From a character on the Legends board, the dead's fame."),
-            3 => tr("The colour you set with /glow."),
-            5 => tr("For the players who came first in Arena Season 1, solo or in a group."),
-            _ => tr("No glow at all."),
+            0 if !seasons.is_empty() => tr("Picked for you: your own glow first, then the Hall of Champions', then the Arena's, then the Legends'.").to_owned(),
+            0 => tr("Picked for you: your own glow first, then the Hall of Champions', then the Legends'.").to_owned(),
+            1 => tr("From a place in the top 10 of the Stars board in the Hall of Champions.").to_owned(),
+            2 => tr("From a character on the Legends board, the dead's fame.").to_owned(),
+            3 => tr("The colour you set with /glow.").to_owned(),
+            k @ 5.. => tf!("For the players who came first in Arena Season {n}, solo or in a group.", n = k - 4),
+            _ => tr("No glow at all.").to_owned(),
         };
-        note(ui, hint, y);
+        note(ui, &hint, y);
     }
 }
 
@@ -1288,6 +1309,7 @@ mod tests {
             gifts: None,
             looks: None,
             arena_first: None,
+            arena_glows: None,
         }
     }
 
@@ -1354,14 +1376,22 @@ mod tests {
         q.show(Some(Tab::Achievements));
         assert!(!q.customize);
         let l = bsk_proto::QuestLooks { champion_glow: 0xD3DEEA, legend: true, ..Default::default() };
-        assert_eq!(auto_glow(&l, true), 0xD3DEEA);
-        assert_eq!(auto_glow(&bsk_proto::QuestLooks { own_glow: 0x00FF00, ..l }, true), 0x00FF00);
-        assert_eq!(auto_glow(&bsk_proto::QuestLooks { champion_glow: 0, ..l }, false), LEGEND_RED);
-        // the Arena's #1s: hot pink over the Legends' red
-        assert_eq!(auto_glow(&bsk_proto::QuestLooks { champion_glow: 0, ..l }, true), ARENA_PINK);
+        assert_eq!(auto_glow(&l, ARENA_PINK), 0xD3DEEA);
+        assert_eq!(auto_glow(&bsk_proto::QuestLooks { own_glow: 0x00FF00, ..l }, ARENA_PINK), 0x00FF00);
+        assert_eq!(auto_glow(&bsk_proto::QuestLooks { champion_glow: 0, ..l }, 0), LEGEND_RED);
+        // the Arena's #1s: their season's colour over the Legends' red
+        assert_eq!(auto_glow(&bsk_proto::QuestLooks { champion_glow: 0, ..l }, ARENA_PINK), ARENA_PINK);
         q.show_named("customize");
-        q.hits = vec![(Hit::Glow(5), [0.0, 0.0, 10.0, 10.0])];
+        q.hits = vec![(Hit::Glow(5), [0.0, 0.0, 10.0, 10.0]), (Hit::Glow(6), [20.0, 0.0, 10.0, 10.0])];
         assert_eq!(q.click((5.0, 5.0)), Some(Act::Claim(GLOW, "arena".into())));
+        assert_eq!(q.click((25.0, 5.0)), Some(Act::Claim(GLOW, "arena2".into())));
+        // the seasons' glows: the server's list, else Season 1's from an older server
+        let mut d = data();
+        assert!(arena_glows(&d).is_empty());
+        d.arena_first = Some(true);
+        assert_eq!(arena_glows(&d), vec![(1, ARENA_PINK, true)]);
+        d.arena_glows = Some(vec![bsk_proto::ArenaGlowInfo { season: 1, color: ARENA_PINK as i32, held: false }, bsk_proto::ArenaGlowInfo { season: 2, color: 0x40F0FF, held: true }].into());
+        assert_eq!(arena_glows(&d), vec![(1, ARENA_PINK, false), (2, 0x40F0FF, true)]);
     }
 
     #[test]

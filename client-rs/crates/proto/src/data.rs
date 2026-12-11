@@ -499,6 +499,17 @@ wire_struct! {
 }
 
 wire_struct! {
+    /// An ended Arena season's glow (`QuestsData`, after `arena_first`): its number, its colour,
+    /// and whether the account came first in it (its glow source is 4 + the season).
+    #[derive(Copy, Eq)]
+    pub struct ArenaGlowInfo {
+        pub season: u8,
+        pub color: i32,
+        pub held: bool,
+    }
+}
+
+wire_struct! {
     /// The Customize window's choices (`QuestsData`, last): the chat name colour and glow the
     /// Hall of Champions gives now (0: no place), whether the account is a legend (the red
     /// glow), the player's own glow (`/glow`, 0: none), and the sources chosen

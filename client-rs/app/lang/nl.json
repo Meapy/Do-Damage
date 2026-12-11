@@ -1090,8 +1090,6 @@
 "From a character on the Legends board, the dead's fame.": "Van een personage op het Legendes-bord, de roem van de doden.",
 "Picked for you: your own glow first, then the Hall of Champions', then the Legends'.": "Voor je gekozen: eerst je eigen gloed, dan die van de Hal der Kampioenen, dan die van de Legendes.",
 "Picked for you: your own glow first, then the Hall of Champions', then the Arena's, then the Legends'.": "Voor je gekozen: eerst je eigen gloed, dan die van de Hal der Kampioenen, dan die van de Arena, dan die van de Legendes.",
-"Arena": "Arena",
-"For the players who came first in Arena Season 1, solo or in a group.": "Voor de spelers die eerste werden in Arena-seizoen 1, solo of in een groep.",
 "Look here": "Kijk hier",
 "Danger": "Gevaar",
 "Go here": "Ga hierheen",
@@ -2055,5 +2053,7 @@
 "Overflow": "Overvloed",
 "Drought": "Droogte",
 "A pickup every 8 seconds": "Elke 8 seconden een vondst",
-"No pickups, and half again the fame": "Geen vondsten, en de helft meer roem"
+"No pickups, and half again the fame": "Geen vondsten, en de helft meer roem",
+"Arena Season {n}": "Arena seizoen {n}",
+"For the players who came first in Arena Season {n}, solo or in a group.": "Voor wie eerste werd in Arena-seizoen {n}, solo of in een groep."
 }

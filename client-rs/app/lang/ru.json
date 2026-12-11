@@ -1090,8 +1090,6 @@
 "From a character on the Legends board, the dead's fame.": "За персонажа в таблице легенд — славу павших.",
 "Picked for you: your own glow first, then the Hall of Champions', then the Legends'.": "Выбирается за вас: сначала ваше собственное свечение, затем Зала чемпионов, затем легенд.",
 "Picked for you: your own glow first, then the Hall of Champions', then the Arena's, then the Legends'.": "Выбирается за вас: сначала ваше собственное свечение, затем Зала чемпионов, затем Арены, затем легенд.",
-"Arena": "Арена",
-"For the players who came first in Arena Season 1, solo or in a group.": "Для игроков, занявших первое место в 1-м сезоне Арены, в одиночку или в группе.",
 "Look here": "Смотри сюда",
 "Danger": "Опасность",
 "Go here": "Идём сюда",
@@ -2055,5 +2053,7 @@
 "Overflow": "Изобилие",
 "Drought": "Засуха",
 "A pickup every 8 seconds": "Находка каждые 8 секунд",
-"No pickups, and half again the fame": "Никаких находок, зато в полтора раза больше славы"
+"No pickups, and half again the fame": "Никаких находок, зато в полтора раза больше славы",
+"Arena Season {n}": "Арена, сезон {n}",
+"For the players who came first in Arena Season {n}, solo or in a group.": "Для игроков, занявших первое место в {n}-м сезоне Арены, в одиночку или в группе."
 }

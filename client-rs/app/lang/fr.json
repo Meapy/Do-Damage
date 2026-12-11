@@ -1090,8 +1090,6 @@
 "From a character on the Legends board, the dead's fame.": "Grâce à un personnage au classement des Légendes, la gloire des morts.",
 "Picked for you: your own glow first, then the Hall of Champions', then the Legends'.": "Choisie pour vous : d’abord votre propre aura, puis celle du Panthéon des champions, puis celle des Légendes.",
 "Picked for you: your own glow first, then the Hall of Champions', then the Arena's, then the Legends'.": "Choisie pour vous : d’abord votre propre aura, puis celle du Panthéon des champions, puis celle de l’Arène, puis celle des Légendes.",
-"Arena": "Arène",
-"For the players who came first in Arena Season 1, solo or in a group.": "Pour les joueurs arrivés premiers lors de la saison 1 de l’Arène, en solo ou en groupe.",
 "Look here": "Regardez ici",
 "Danger": "Danger",
 "Go here": "Par ici",
@@ -2055,5 +2053,7 @@
 "Overflow": "Profusion",
 "Drought": "Sécheresse",
 "A pickup every 8 seconds": "Un bonus toutes les 8 secondes",
-"No pickups, and half again the fame": "Aucun bonus, mais moitié plus de gloire"
+"No pickups, and half again the fame": "Aucun bonus, mais moitié plus de gloire",
+"Arena Season {n}": "Arène saison {n}",
+"For the players who came first in Arena Season {n}, solo or in a group.": "Pour les joueurs arrivés premiers à la saison {n} de l'Arène, en solo ou en groupe."
 }

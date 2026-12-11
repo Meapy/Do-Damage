@@ -73,6 +73,10 @@ from wave 21, more often the further the run goes.
 character and gear, so loot is halved there. Fame comes after every wave. The best runs of the season (Season 3, the Shifting Ring) go on the Arena leaderboards, solo and
 group, in the [Hall of Champions](champions.html).
 
+**Season glows:** when a season ends, everyone in its #1 solo run and its #1 group run may glow
+in that season's colour for good, picked under Glow in the Customize window: Season 1's hot pink,
+Season 2's ghostly cyan, and a new colour for each season after.
+
 ## The Crucible
 
 A tower of five floors, each with one champion and no waves: up to four of you climb together.

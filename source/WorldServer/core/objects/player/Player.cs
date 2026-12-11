@@ -162,8 +162,9 @@ namespace WorldServer.core.objects
         // the account has a character on a Legends board, as of entering this world: the legend
         // glow and its loot boost (LootBoosts.Legend)
         public bool IsLegend { get; private set; }
-        // in the #1 solo or group run of an ended Arena season (ArenaFirsts): the hot pink glow
-        public bool IsArenaFirst { get; private set; }
+        // the ended Arena seasons whose #1 solo or group run they were in (ArenaFirsts): each
+        // season's glow
+        public int[] ArenaFirstSeasons { get; private set; } = System.Array.Empty<int>();
 
         // the Realm Pass aura worn (StatDataType.Aura; PassTracker sets it)
         private StatTypeValue<int> _aura;
@@ -397,9 +398,9 @@ namespace WorldServer.core.objects
                 UpdateGlow();
             });
 
-            _ = Task.Run(() => ArenaFirsts.Holds(GameServer.Database, AccountId)).ContinueWith(t =>
+            _ = Task.Run(() => ArenaFirsts.Held(GameServer.Database, AccountId)).ContinueWith(t =>
             {
-                IsArenaFirst = t.IsCompletedSuccessfully && t.Result;
+                ArenaFirstSeasons = t.IsCompletedSuccessfully ? t.Result : System.Array.Empty<int>();
                 UpdateGlow();
             });
 
