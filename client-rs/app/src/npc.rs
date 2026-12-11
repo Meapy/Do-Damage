@@ -720,6 +720,7 @@ impl Npcs {
                 ui.label(&hint, body[0], body[1], font(12.0), false, color::TEXT_DIM);
                 let fr = [body[0], body[1] + 30.0 * s, body[2], 40.0 * s];
                 ui.field_box(fr, true, s);
+                crate::textedit::boxes::shown(fr, input, false, true);
                 let fs = font(16.0);
                 ui.label(input, fr[0] + 12.0 * s, fr[1] + (fr[3] - fs * 1.22) / 2.0, fs, false, color::TEXT);
                 if (now / 500) % 2 == 0 && !busy {
@@ -768,6 +769,9 @@ impl Npcs {
                         for line in lines.iter().skip(skip).take(room) {
                             ui.label(line, box_r[0] + 12.0 * s, y, ts, false, color::TEXT);
                             y += line_h;
+                        }
+                        if let Some(e) = edit {
+                            crate::textedit::boxes::shown(box_r, e, false, true);
                         }
                         if edit.is_some() && (now / 500) % 2 == 0 {
                             let last = lines.last().map_or("", String::as_str);

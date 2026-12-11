@@ -983,6 +983,7 @@ impl Forge {
         // The search and the filters.
         let fr = [left[0], left[1], left[2], 32.0 * s];
         ui.field_box(fr, true, s);
+        crate::textedit::boxes::shown(fr, &self.query, false, false);
         let fs = font(14.0);
         let ty = fr[1] + (fr[3] - fs * 1.22) / 2.0;
         if self.query.is_empty() {

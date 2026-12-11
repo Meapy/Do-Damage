@@ -2055,5 +2055,19 @@
 "A pickup every 8 seconds": "Her 8 saniyede bir ganimet",
 "No pickups, and half again the fame": "Ganimet yok, ama bir buçuk kat şöhret",
 "Arena Season {n}": "Arena {n}. sezon",
-"For the players who came first in Arena Season {n}, solo or in a group.": "Arena {n}. sezonda tek başına ya da grupla birinci olan oyuncular için."
+"For the players who came first in Arena Season {n}, solo or in a group.": "Arena {n}. sezonda tek başına ya da grupla birinci olan oyuncular için.",
+"Aim with a stick (off: shoot where you touch)": "Çubukla nişan al (kapalı: dokunduğun yere ateş et)",
+"Aim assist: shots find an enemy near your aim": "Nişan yardımı: atışlar nişanına yakın bir düşmanı bulur",
+"Left-handed: move on the right, aim on the left": "Solak: sağda yürü, solda nişan al",
+"Vibrate on button presses (Android)": "Düğmelere basınca titret (Android)",
+"Never": "Asla",
+"When the screen is touched": "Ekrana dokunulunca",
+"Always": "Her zaman",
+"Touch": "Dokunmatik",
+"Touch controls": "Dokunmatik kontroller",
+"Button size": "Düğme boyutu",
+"Button opacity": "Düğme opaklığı",
+"Drag the ability button to place it. Tap the bars to see your character.": "Yeteneği yerleştirmek için yetenek düğmesini sürükle. Karakterini görmek için çubuklara dokun.",
+"Turn your phone sideways to play": "Oynamak için telefonunu yan çevir",
+"Auto": "Oto"
 }

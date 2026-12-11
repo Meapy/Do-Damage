@@ -925,6 +925,7 @@ impl Glass {
             Tab::Game(_) | Tab::Replays => tr("Say something, or /help"),
         };
         crate::hud::draw_line_edit(ui, &self.input, inner, size, placeholder, now);
+        crate::textedit::boxes::shown(field, &self.input.text, false, false);
 
         // the lines, wrapped to the column, newest first until the column and those scrolled
         // past are filled

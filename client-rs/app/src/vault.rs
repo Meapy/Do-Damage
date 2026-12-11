@@ -611,6 +611,7 @@ impl Vault {
         let body = [r[0] + 22.0 * s, r[1] + 62.0 * s, r[2] - 44.0 * s, r[3] - 84.0 * s];
         let fr = [body[0], body[1], 300.0 * s, 32.0 * s];
         ui.field_box(fr, true, s);
+        crate::textedit::boxes::shown(fr, &self.query, false, false);
         let fs = font(14.0);
         let ty = fr[1] + (fr[3] - fs * 1.22) / 2.0;
         if self.query.is_empty() {

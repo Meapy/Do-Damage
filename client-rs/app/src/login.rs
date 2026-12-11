@@ -497,10 +497,10 @@ pub fn startup() -> Result<Startup, String> {
         match a.as_str() {
             "--account" => account = it.next(),
             // Read by main: sign in with --credentials but stay on the character list.
-            "--stay" | "--bench" | "--resume" | "--no-update" => {}
+            "--stay" | "--bench" | "--resume" | "--no-update" | "--touch" => {}
             "--credentials" => credentials = it.next(),
             // Read by main (screenshots, scripted input).
-            "--shot" | "--shot-after" | "--look" | "--hold" | "--walk-to" | "--aim" | "--say" | "--type" | "--npc" | "--chat" | "--quests" | "--pass" | "--champions" | "--effect" | "--size" | "--mouse" | "--mouse-script" | "--screen" => {
+            "--shot" | "--shot-after" | "--look" | "--hold" | "--walk-to" | "--aim" | "--say" | "--type" | "--npc" | "--chat" | "--quests" | "--pass" | "--champions" | "--effect" | "--size" | "--mouse" | "--mouse-script" | "--fingers" | "--screen" => {
                 it.next();
             }
             // Read by i18n (the language for this run).

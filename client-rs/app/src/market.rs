@@ -1118,6 +1118,7 @@ impl Market {
 
     fn field(ui: &mut Ui, r: [f32; 4], text: &str, placeholder: &str, focused: bool, s: f32, now: i32) {
         ui.field_box(r, focused, s);
+        crate::textedit::boxes::shown(r, text, false, false);
         let fs = (14.0 * s).round();
         let ty = r[1] + (r[3] - fs * 1.22) / 2.0;
         if text.is_empty() && !focused {

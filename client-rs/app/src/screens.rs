@@ -990,6 +990,7 @@ impl Front {
         let focused = self.focus == i;
         ui.field_box(r, focused, s);
         let field = &self.fields[i];
+        crate::textedit::boxes::shown(r, &field.text, Self::field_is_secret(i), false);
         let ty = r[1] + (r[3] - fsize * 1.22) / 2.0;
         let (left, room) = (r[0] + 12.0 * s, width - 24.0 * s);
         // the search is always being typed in: its placeholder shows while it's empty, the cursor

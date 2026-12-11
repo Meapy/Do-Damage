@@ -2055,5 +2055,19 @@
 "A pickup every 8 seconds": "Elke 8 seconden een vondst",
 "No pickups, and half again the fame": "Geen vondsten, en de helft meer roem",
 "Arena Season {n}": "Arena seizoen {n}",
-"For the players who came first in Arena Season {n}, solo or in a group.": "Voor wie eerste werd in Arena-seizoen {n}, solo of in een groep."
+"For the players who came first in Arena Season {n}, solo or in a group.": "Voor wie eerste werd in Arena-seizoen {n}, solo of in een groep.",
+"Aim with a stick (off: shoot where you touch)": "Richten met een stick (uit: schiet waar je aanraakt)",
+"Aim assist: shots find an enemy near your aim": "Richthulp: schoten vinden een vijand dicht bij je richting",
+"Left-handed: move on the right, aim on the left": "Linkshandig: rechts lopen, links richten",
+"Vibrate on button presses (Android)": "Trillen bij knopdrukken (Android)",
+"Never": "Nooit",
+"When the screen is touched": "Als het scherm wordt aangeraakt",
+"Always": "Altijd",
+"Touch": "Touch",
+"Touch controls": "Touchbediening",
+"Button size": "Knopgrootte",
+"Button opacity": "Knopdekking",
+"Drag the ability button to place it. Tap the bars to see your character.": "Sleep de vermogensknop om hem te plaatsen. Tik op de balken om je personage te zien.",
+"Turn your phone sideways to play": "Draai je telefoon op zijn kant om te spelen",
+"Auto": "Auto"
 }

@@ -7,6 +7,46 @@
 
 use winit::keyboard::KeyCode;
 
+/// The text boxes drawn each frame, for a phone's keyboard (`web.rs` `keyboard`): it opens over
+/// the one being typed in, or the one tapped.
+pub mod boxes {
+    use std::cell::RefCell;
+
+    #[derive(Clone, Debug, PartialEq)]
+    pub struct TextBox {
+        /// Where it is on the screen (renderer pixels).
+        pub rect: [f32; 4],
+        pub text: String,
+        pub password: bool,
+        /// It takes the keys now (the chat being typed, an NPC asking a name): the keyboard
+        /// opens for it by itself; the others open it when tapped.
+        pub typing: bool,
+    }
+
+    thread_local! {
+        static SHOWN: RefCell<Vec<TextBox>> = const { RefCell::new(Vec::new()) };
+        static LAST: RefCell<Vec<TextBox>> = const { RefCell::new(Vec::new()) };
+    }
+
+    /// A text box drawn this frame.
+    pub fn shown(rect: [f32; 4], text: &str, password: bool, typing: bool) {
+        SHOWN.with(|s| s.borrow_mut().push(TextBox { rect, text: text.to_owned(), password, typing }));
+    }
+
+    /// The frame's text boxes, kept as the last frame's.
+    pub fn end_frame() -> Vec<TextBox> {
+        let boxes = SHOWN.with(|s| std::mem::take(&mut *s.borrow_mut()));
+        LAST.with(|l| *l.borrow_mut() = boxes.clone());
+        boxes
+    }
+
+    /// Whether a point was on a text box last frame.
+    pub fn on_box(pos: (f64, f64)) -> bool {
+        let (x, y) = (pos.0 as f32, pos.1 as f32);
+        LAST.with(|l| l.borrow().iter().any(|b| x >= b.rect[0] && y >= b.rect[1] && x < b.rect[0] + b.rect[2] && y < b.rect[1] + b.rect[3]))
+    }
+}
+
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct LineEdit {
     pub text: String,

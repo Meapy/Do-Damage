@@ -2055,5 +2055,19 @@
 "A pickup every 8 seconds": "Znajdźka co 8 sekund",
 "No pickups, and half again the fame": "Żadnych znajdziek, za to o połowę więcej sławy",
 "Arena Season {n}": "Arena sezon {n}",
-"For the players who came first in Arena Season {n}, solo or in a group.": "Dla graczy, którzy zajęli pierwsze miejsce w sezonie {n} Areny, solo lub w grupie."
+"For the players who came first in Arena Season {n}, solo or in a group.": "Dla graczy, którzy zajęli pierwsze miejsce w sezonie {n} Areny, solo lub w grupie.",
+"Aim with a stick (off: shoot where you touch)": "Celuj gałką (wyłączone: strzelaj tam, gdzie dotkniesz)",
+"Aim assist: shots find an enemy near your aim": "Wspomaganie celowania: strzały trafiają wroga blisko celu",
+"Left-handed: move on the right, aim on the left": "Leworęczny: ruch po prawej, celowanie po lewej",
+"Vibrate on button presses (Android)": "Wibruj przy naciśnięciu przycisków (Android)",
+"Never": "Nigdy",
+"When the screen is touched": "Gdy ekran zostanie dotknięty",
+"Always": "Zawsze",
+"Touch": "Dotyk",
+"Touch controls": "Sterowanie dotykowe",
+"Button size": "Rozmiar przycisków",
+"Button opacity": "Krycie przycisków",
+"Drag the ability button to place it. Tap the bars to see your character.": "Przeciągnij przycisk umiejętności, by ją umieścić. Dotknij pasków, by zobaczyć postać.",
+"Turn your phone sideways to play": "Obróć telefon poziomo, aby grać",
+"Auto": "Auto"
 }

@@ -23,6 +23,27 @@ blurb: The controls, your stats, loot, potions, and what's at stake.
 
 Every key can be changed in Options (<kbd>O</kbd>).
 
+### On a phone or tablet
+
+Open [play.dodmg.com](https://play.dodmg.com/play/) in your phone's or tablet's browser and play by
+touch. Hold your phone sideways.
+
+| Touch | What it does |
+|---|---|
+| Thumb on the left of the world | A stick appears under it: move |
+| Drag on the right of the world | Aim and shoot the way you drag. **Auto** keeps shooting the last way |
+| Ability button (bottom right) | Tap to use your ability ahead of you; drag it to place it, and let go to cast |
+| Potion buttons | Drink a health or magic potion |
+| Tap an item | Click it; tap twice to equip it. Hold it to see its tooltip, then drag it |
+| Drag a list up or down | Scroll it |
+| Tap the bars (phone) | Show your character's stats |
+| Top buttons | The menu, chat, and fullscreen (Android) |
+
+Options has a **Touch** tab: when the controls show, their size and opacity, shooting where you
+touch instead of with a stick, **aim assist** (shots find an enemy near your aim), left-handed
+controls and vibration. On an iPhone or iPad, tap **Share**, then **Add to Home Screen**, to play
+fullscreen: the game then opens like an app.
+
 ## Your stats
 
 | Stat | What it does |

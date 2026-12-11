@@ -14,6 +14,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ## Unreleased
 
+### Phones and tablets
+- **Play in your phone's or tablet's browser:** open play.dodmg.com, hold the phone sideways and play by touch. A move stick appears under your left thumb; drag on the right to aim and shoot (or shoot where you touch), with aim assist nudging shots onto an enemy near your aim; round buttons for your ability (tap to use it ahead, or drag it to place it), your potions with their counts, autofire, the menu, chat and fullscreen. On a phone the bar on the right holds your bars, gear, potions and inventory at fingertip size, the minimap sits beside it, and tapping the bars shows your character. Tapping works as a click, holding an item shows its tooltip and drags it, dragging a list scrolls it, and text boxes bring up the phone's keyboard. Added to the home screen, the game opens fullscreen like an app. Options has a Touch tab for when the controls show, their size and opacity, aiming, aim assist, left-handed controls and vibration.
+
 ### Arena
 - **Season 3, The Shifting Ring:** the Arena is an island in the sky now, its walls, moat and forest kept. Every tenth wave the floor inside the walls breaks up and builds itself again as a new stage, with runes, a column of light and a shockwave, its own sky and a title card: 21 stages, from the Shattered Isles and the Twin Moons to the Molten Cross, the Frostglass and the Galaxy, harder ones as the waves go up, and never the same stage laid out the same way twice. Season 2's leaderboard is kept as it ended, and runs now note the stage they fell on.
 - **Season 2's champions glow ghostly cyan:** everyone in Season 2's #1 solo run and #1 group run can now pick a ghostly cyan glow in the Customize window, theirs for good, as Season 1's #1s have hot pink. Each Arena season's #1s will get a colour of their own when it ends, and anyone who came first in more than one can pick between them.

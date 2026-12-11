@@ -2055,5 +2055,19 @@
 "A pickup every 8 seconds": "Знахідка кожні 8 секунд",
 "No pickups, and half again the fame": "Жодних знахідок, зате в півтора раза більше слави",
 "Arena Season {n}": "Арена, сезон {n}",
-"For the players who came first in Arena Season {n}, solo or in a group.": "Для гравців, які посіли перше місце в {n}-му сезоні Арени, самі чи в групі."
+"For the players who came first in Arena Season {n}, solo or in a group.": "Для гравців, які посіли перше місце в {n}-му сезоні Арени, самі чи в групі.",
+"Aim with a stick (off: shoot where you touch)": "Цілитися стиком (вимк.: стріляти туди, куди торкнулися)",
+"Aim assist: shots find an enemy near your aim": "Допомога в прицілюванні: постріли знаходять ворога поруч із прицілом",
+"Left-handed: move on the right, aim on the left": "Шульга: рух праворуч, приціл ліворуч",
+"Vibrate on button presses (Android)": "Вібрація під час натискання кнопок (Android)",
+"Never": "Ніколи",
+"When the screen is touched": "Коли торкаються екрана",
+"Always": "Завжди",
+"Touch": "Сенсор",
+"Touch controls": "Сенсорне керування",
+"Button size": "Розмір кнопок",
+"Button opacity": "Непрозорість кнопок",
+"Drag the ability button to place it. Tap the bars to see your character.": "Перетягніть кнопку здібності, щоб вказати місце. Торкніться смуг, щоб побачити персонажа.",
+"Turn your phone sideways to play": "Поверніть телефон горизонтально, щоб грати",
+"Auto": "Авто"
 }

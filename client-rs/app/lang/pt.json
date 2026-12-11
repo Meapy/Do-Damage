@@ -2055,5 +2055,19 @@
 "A pickup every 8 seconds": "Um bônus a cada 8 segundos",
 "No pickups, and half again the fame": "Nenhum bônus, e metade a mais de fama",
 "Arena Season {n}": "Arena temporada {n}",
-"For the players who came first in Arena Season {n}, solo or in a group.": "Para os jogadores que ficaram em primeiro na temporada {n} da Arena, sozinhos ou em grupo."
+"For the players who came first in Arena Season {n}, solo or in a group.": "Para os jogadores que ficaram em primeiro na temporada {n} da Arena, sozinhos ou em grupo.",
+"Aim with a stick (off: shoot where you touch)": "Mirar com um analógico (desligado: atira onde você toca)",
+"Aim assist: shots find an enemy near your aim": "Assistência de mira: os tiros acham um inimigo perto da sua mira",
+"Left-handed: move on the right, aim on the left": "Canhoto: mover à direita, mirar à esquerda",
+"Vibrate on button presses (Android)": "Vibrar ao tocar nos botões (Android)",
+"Never": "Nunca",
+"When the screen is touched": "Quando a tela é tocada",
+"Always": "Sempre",
+"Touch": "Toque",
+"Touch controls": "Controles de toque",
+"Button size": "Tamanho dos botões",
+"Button opacity": "Opacidade dos botões",
+"Drag the ability button to place it. Tap the bars to see your character.": "Arraste o botão da habilidade para posicioná-la. Toque nas barras para ver seu personagem.",
+"Turn your phone sideways to play": "Vire o celular de lado para jogar",
+"Auto": "Auto"
 }

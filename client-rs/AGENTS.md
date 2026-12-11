@@ -51,6 +51,10 @@ fresh worktree's first release build takes about 5 minutes.
   Control first) and `ClipboardEvent`s on the canvas; the built-in browser pane leaves `code`
   empty for some keys, draws about two frames a second in the background (wait a second between
   steps on the sign-in screens) and can't go fullscreen.
+- **Touch in the browser:** the pane's `resize_window` mobile preset reports a touch phone, but its
+  clicks still arrive as the mouse (which turns Automatic touch play off). To try touch, dispatch
+  `PointerEvent`s with `pointerType: "touch"` (`pointerdown`, `pointermove`, `pointerup`, a
+  `pointerId` each) on the canvas, or play by `--touch --fingers` on the desktop.
 - **Window title** is "Do Damage", never "betterSkillys" (the AIR client's). Settings and the
   saved login stay in `betterSkillys-rs` folders.
 
@@ -182,6 +186,8 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--bench` | No vsync or frame cap, and every 2 s the frame rate, CPU time by section and draw calls in the log (measure a release build) |
 | `--shot <png> --shot-after <seconds>` | Save one frame, then quit |
 | `--size WxH` | Open the window at this size (physical pixels) |
+| `--touch` | Play by touch: the touch controls, the phone layout (a window under 560 pixels tall at 100% scaling), the Touch tab, the window's touches as fingers |
+| `--fingers "down@ms:id:x,y;move@ms:id:x,y;up@ms:id:x,y"` | With `--touch`: fingers on the screen, timed as `--mouse-script` is |
 | `--look off\|glow\|vivid\|all` | The glow and colours for this run, whatever the options say |
 | `--lang <code>` | Use that language for this run |
 | `--walk-to x,y[;x,y...]` | Walk to world positions in turn |
@@ -195,7 +201,7 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--chat <channel>[:text]` | Open the chat box on `all`, `local`, `guild` or `party`, with the text typed in |
 | `--quests <tab>` | Open the quest log at `daily`, `weekly`, `monthly`, `login`, `achievements` or `customize` |
 | `--pass <tab>` | Open the Realm Pass at `rewards`, `earn`, `looks` or `pets` |
-| `--options <tab>` | Open Options at `controls`, `gameplay`, `graphics`, `visuals`, `crosshair`, `sound` or `language` |
+| `--options <tab>` | Open Options at `controls`, `gameplay`, `graphics`, `visuals`, `crosshair`, `sound`, `touch` or `language` |
 | `--effect <type>` | Show that `ShowEffect` type on you every half second (40: a boss's arrival mark, every 1.5 s; 101 and up: the Necromantic, Ascendant and Father looks, `relic::look`, 133 to 138 the ward's; 140 to 148: the halos' forcefields, tier 0 to 8; 2xx: look xx, for the looks from 39 on (281 to 303: the Realmforged items' powers, `particles/realm.rs`; 304 to 308: the Black Between's gear, `particles/between.rs`, every 1.5 s; 309 and 310: Kheperu's end in the Duat, there too; 311 to 317: the Duat's gear, there too, each once through: 311 the cannon's cone, 312 the seal's heart, 313 to 315 a wall rising, struck and falling, 316 the ka stepping out and back, 317 the Stabilizer; 322 to 324: the Azure Tempest Seal's storm, an arc and its thunderclap, 322 the whole storm every 5 s); 243 plays the Vial of Cascading Dusk's whole cascade and 305 the Trinity Trap's whole throw, every 4 s, 309 Kheperu's swell and pop every 6 s, 310 the pop every 3 s) |
 | `--type <text>` | Type into the first NPC prompt, the guild board, the forge's or vault's search, the Marketplace's price or the Scrying Glass's chat |
 | `--display-of <text>` | Open on the display that window is on (Windows only; by default Visual Studio Code's) |
@@ -399,9 +405,22 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
   Double-click equips or takes from a bag, shift-click uses, Ctrl+click moves to the other page,
   Ctrl+right-click breaks an item down. F11 or Alt+Enter toggles fullscreen (kept as
   `fullscreen=1`).
+- **Touch** (`touch.rs`; phones and tablets in the browser): each finger gets an owner as it
+  lands, kept until it lifts: the interface (the mouse: a tap clicks, held still for
+  `HOLD_MS` it presses, dragged up or down where a list scrolls it scrolls, through
+  `wheel_lines`), the move stick (low in the left of the world), the aim (the right of the world)
+  or a button (ability, potions, autofire, menu, chat, fullscreen). It's on while
+  `Settings::touch_mode` says (Automatic: from the first touch until a mouse moves; a phone
+  starts on). The fire angle by touch goes through aim assist (`touch::assist`), never the
+  mouse's. Text boxes register with `textedit::boxes` as they're drawn, so the phone's keyboard
+  (`web.rs`, a hidden input) opens over them: call `boxes::shown` for a new one. A phone draws at
+  most twice its CSS pixels (`web::render_scale`, `App::input_k`).
 - **HUD:** `hud::Layout` works everything out from the window size each frame: the world fills the
   window and the HUD is one bar down the right (minimap, bars, character card at the top; interact
-  area, inventory, potions, equipment and the Nexus button at the foot). The pieces (`group`,
+  area, inventory, potions, equipment and the Nexus button at the foot). Played by touch on a
+  screen under 560 CSS pixels tall (`Layout::for_touch`, `compact`) the bar is the bars and its
+  foot, bigger; the minimap sits beside it at `mini_s`, and the card opens over the world when the
+  bars are tapped (`HudState::card_open`). The pieces (`group`,
   `hud_box`, `grid_slot`, `status_bar`, `draw_card`...) take a rectangle, so they can go anywhere.
 - **Swap-out row:** held back. The server keeps slots 20-23 for it (stats 144-147,
   `hud::SWAP_FIRST`, `InventoryConstants`); the client doesn't show them yet.

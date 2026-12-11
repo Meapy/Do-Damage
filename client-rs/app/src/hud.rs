@@ -34,7 +34,18 @@ pub struct Layout {
     pub h: f32,
     /// HUD units (the AIR client's pixels) to screen pixels.
     pub s: f32,
+    /// A phone played by touch (`for_touch`): the bar holds the bars and its foot (equipment,
+    /// potions, inventory, interact area) big enough for fingers; the minimap sits beside it,
+    /// smaller, and the character card opens over the world when the bars are tapped.
+    pub compact: bool,
+    /// The compact bar's card is open (`HudState::card_open`).
+    pub card_open: bool,
 }
+
+/// The compact bar's design height: the bars, then its foot.
+const COMPACT_H: f32 = BARS_H + GAP + NEXUS_UP + GAP;
+/// A screen shorter than this (CSS pixels), played by touch, gets the compact bar.
+pub const COMPACT_BELOW: f32 = 560.0;
 
 /// The HUD's design height: the bar's parts, top and bottom, fit in it.
 const HUD_H: f32 = 780.0;
@@ -111,7 +122,27 @@ impl Layout {
         let (w, h) = (w.max(1) as f32, h.max(1) as f32);
         // The bar's parts fit the height, and the bar takes at most 30% of the width.
         let s = (h / HUD_H).min(w * 0.3 / COL_W).clamp(0.45, 4.0);
-        Layout { w, h, s }
+        Layout { w, h, s, compact: false, card_open: false }
+    }
+
+    /// For touch play, `px` renderer pixels a CSS pixel: a phone's short screen gets the compact
+    /// bar, its slots near a fingertip's size.
+    pub fn for_touch(w: u32, h: u32, px: f32) -> Self {
+        let mut l = Layout::new(w, h);
+        if l.h / px.max(0.1) < COMPACT_BELOW {
+            l.compact = true;
+            l.s = (l.h / COMPACT_H).min(l.w * 0.3 / COL_W).clamp(0.45, 4.0);
+        }
+        l
+    }
+
+    /// The minimap's scale: the bar's, or smaller beside the compact bar.
+    pub fn mini_s(&self) -> f32 {
+        if self.compact {
+            self.s * 0.6
+        } else {
+            self.s
+        }
     }
 
     /// Width of the world's part of the window: all of it, under the HUD.
@@ -142,19 +173,32 @@ impl Layout {
         [self.col_x() + x * s, (self.h - up * s).round(), w * s, h * s]
     }
 
-    /// The minimap's box, square in the top right corner.
+    /// The minimap's box, square in the top right corner (beside the compact bar).
     pub fn minimap_box(&self) -> [f32; 4] {
+        if self.compact {
+            let side = (MAP_BOX * self.mini_s()).round();
+            return [self.col_x() - side - (GAP * self.s).round(), (GAP * self.s).round(), side, side];
+        }
         self.col(0.0, 0.0, COL_W, MAP_BOX)
     }
 
-    /// The experience, HP and MP bars' box, under the minimap.
+    /// The experience, HP and MP bars' box, under the minimap (the compact bar's top).
     pub fn bars_box(&self) -> [f32; 4] {
+        if self.compact {
+            return self.col(0.0, 0.0, COL_W, BARS_H);
+        }
         self.col(0.0, MAP_BOX, COL_W, BARS_H)
     }
 
     /// The character card: all of the bar between the bars and the Nexus button (at least its
     /// header, tabs and a few rows).
     pub fn card_box(&self) -> [f32; 4] {
+        if self.compact {
+            // over the world beside the bar, from the top
+            let (s, gap) = (self.s, (GAP * self.s).round());
+            let h = (self.h - 2.0 * gap).min(430.0 * s);
+            return [self.col_x() - (COL_W * s).round() - gap, gap, COL_W * s, h];
+        }
         let top = self.col(0.0, MAP_BOX + BARS_H + GAP, COL_W, 0.0);
         let bottom = self.nexus_button()[1] - GAP * self.s;
         [top[0], top[1], top[2], (bottom - top[1]).max(CARD_MIN_H * self.s)]
@@ -191,6 +235,9 @@ impl Layout {
 
     /// Where the gold and fame end on the right: beside the bar.
     pub fn credits_right(&self) -> f32 {
+        if self.compact {
+            return self.minimap_box()[0] - (GAP * self.s).round();
+        }
         self.col_x()
     }
 
@@ -260,9 +307,11 @@ impl Layout {
         self.col_x()
     }
 
-    /// The HUD's boxes: the bar.
-    fn hud_boxes(&self) -> impl Iterator<Item = [f32; 4]> {
-        std::iter::once(self.column())
+    /// The HUD's boxes: the bar (and beside the compact one the minimap, and the card open).
+    pub fn hud_boxes(&self) -> impl Iterator<Item = [f32; 4]> {
+        let beside = self.compact.then(|| self.minimap_box());
+        let card = (self.compact && self.card_open).then(|| self.card_box());
+        std::iter::once(self.column()).chain(beside).chain(card)
     }
 
     /// Pixels per tile: the AIR client's 50, so a bigger window shows more of the world (as
@@ -901,6 +950,8 @@ pub enum Button {
     Zoom(i32),
     /// The card's tab: 0 the stats, 1 the fame records.
     CardTab(usize),
+    /// The compact bar's bars: open or close the character card.
+    Card,
     /// Open or close the boss history; show (or hide) who hit one of its bosses.
     History,
     HistoryBoss(usize),
@@ -1189,6 +1240,8 @@ pub struct HudState {
     pub card_tab: usize,
     /// The Records' Death fame breakdown is open (`draw_death_fame`).
     pub death_fame_open: bool,
+    /// The compact bar's character card is open (`Layout::compact`).
+    pub card_open: bool,
     /// What the interact area shows (its object's id) and since when (`see_interact`).
     interact_seen: Option<(i32, i32)>,
 }
@@ -1238,15 +1291,16 @@ pub struct MiniView {
 impl MiniView {
     pub fn new(lay: &Layout, world: &World, me: &GameObj, zoom_index: usize) -> Self {
         let r = lay.minimap_box();
-        let inset = (MAP_BOX - MINIMAP_SIDE) / 2.0 * lay.s;
+        let ms = lay.mini_s();
+        let inset = (MAP_BOX - MINIMAP_SIDE) / 2.0 * ms;
         let (x0, y0) = (r[0] + inset, r[1] + inset);
-        let side = MINIMAP_SIDE * lay.s;
+        let side = MINIMAP_SIDE * ms;
         let levels = minimap_levels(world);
         let level = levels[zoom_index.min(levels.len() - 1)];
         // Keep the map's edge from leaving a gap: the view stops at the map's sides.
         let span = (MINIMAP_SIDE / level) as f64;
         let clamp = |c: f64, size: i32| if size as f64 <= span { size as f64 / 2.0 } else { c.clamp(span / 2.0, size as f64 - span / 2.0) };
-        MiniView { rect: [x0, y0, side, side], zoom: level * lay.s, cx: clamp(me.x, world.width), cy: clamp(me.y, world.height) }
+        MiniView { rect: [x0, y0, side, side], zoom: level * ms, cx: clamp(me.x, world.width), cy: clamp(me.y, world.height) }
     }
 
     pub fn to_map(self, x: f64, y: f64) -> (f32, f32) {
@@ -1424,10 +1478,15 @@ impl Panel {
             panel.buttons.push((Button::VisitYes, vl.yes));
             panel.buttons.push((Button::VisitNo, vl.no));
         }
-        for i in 0..CARD_TABS {
+        let card_shown = !lay.compact || state.card_open;
+        if lay.compact {
+            // the bars open and close the card
+            panel.buttons.push((Button::Card, lay.bars_box()));
+        }
+        for i in (0..CARD_TABS).filter(|_| card_shown) {
             panel.buttons.push((Button::CardTab(i), lay.card_tab(i)));
         }
-        if state.card_tab == CARD_RECORDS {
+        if state.card_tab == CARD_RECORDS && card_shown {
             panel.buttons.push((Button::DeathFame, lay.death_fame_button()));
             // the breakdown counts as the HUD's, so clicks on it never shoot
             if state.death_fame_open {
@@ -1438,8 +1497,10 @@ impl Panel {
         let mini = MiniView::new(lay, world, me, state.minimap_zoom);
         panel.minimap = Some(mini);
         let mb = lay.minimap_box();
-        panel.buttons.push((Button::Zoom(-1), within(mb, s, 171.0, 11.0, 18.0, 18.0)));
-        panel.buttons.push((Button::Zoom(1), within(mb, s, 171.0, 31.0, 18.0, 18.0)));
+        // in its top right corner (bigger beside the compact bar, for fingers)
+        let zs = if lay.compact { s * 0.85 } else { s };
+        panel.buttons.push((Button::Zoom(-1), [mb[0] + mb[2] - 29.0 * zs, mb[1] + 11.0 * zs, 18.0 * zs, 18.0 * zs]));
+        panel.buttons.push((Button::Zoom(1), [mb[0] + mb[2] - 29.0 * zs, mb[1] + 31.0 * zs, 18.0 * zs, 18.0 * zs]));
         for o in world.objects.values() {
             if o.id == me.id || !data.objects.get(&o.object_type).is_some_and(|d| d.player) {
                 continue;
@@ -1564,6 +1625,11 @@ impl Panel {
             .collect()
     }
 
+    /// The HUD's boxes over the world: the bar's, and the lists and windows it shows.
+    pub fn hud_rects(&self, lay: &Layout) -> Vec<[f32; 4]> {
+        lay.hud_boxes().chain(self.history.iter().copied()).collect()
+    }
+
     /// Whether a screen point is on the HUD (not the world).
     pub fn on_hud(&self, lay: &Layout, pos: (f64, f64)) -> bool {
         lay.on_panel(pos.0, pos.1) || self.history.iter().any(|r| inside(*r, pos))
@@ -1649,6 +1715,10 @@ impl Panel {
         match self.button_at(pos) {
             Some(Button::History) => {
                 state.history_open = !state.history_open;
+                return true;
+            }
+            Some(Button::Card) => {
+                state.card_open = !state.card_open;
                 return true;
             }
             Some(Button::CardTab(i)) => {
@@ -1760,8 +1830,16 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
     // The bar down the right, one piece, its sections divided.
     let mb = lay.minimap_box();
     group(ui, &[lay.column()], s);
-    let (div_x, div_w) = (mb[0] + 8.0 * s, mb[2] - 16.0 * s);
-    divider(ui, div_x, lay.card_box()[1] - GAP * s / 2.0, div_w, 0.0, s);
+    let col = lay.column();
+    let (div_x, div_w) = (col[0] + 8.0 * s, col[2] - 16.0 * s);
+    if lay.compact {
+        // the minimap in its own box beside the bar; the bars above the bar's foot
+        group(ui, &[mb], s);
+        let bars = lay.bars_box();
+        divider(ui, div_x, bars[1] + bars[3] + GAP * s / 2.0, div_w, 0.0, s);
+    } else {
+        divider(ui, div_x, lay.card_box()[1] - GAP * s / 2.0, div_w, 0.0, s);
+    }
     let mini = panel.minimap.unwrap_or_else(|| MiniView::new(lay, world, me, state.minimap_zoom));
     draw_minimap(ui, lay, world, colors, &mini);
     // A square map in the corner, edged where it meets the screen's middle.
@@ -1789,8 +1867,14 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
 
     // The bars under it, and the character card under them.
     draw_bars(ui, lay, me, lay.bars_box());
-    draw_card(ui, lay, me, state.card_tab, social, mouse);
-    if state.card_tab == CARD_RECORDS && state.death_fame_open {
+    let card_shown = !lay.compact || state.card_open;
+    if lay.compact && state.card_open {
+        group(ui, &[lay.card_box()], s);
+    }
+    if card_shown {
+        draw_card(ui, lay, me, state.card_tab, social, mouse);
+    }
+    if card_shown && state.card_tab == CARD_RECORDS && state.death_fame_open {
         draw_death_fame(ui, lay, social.death_fame, mouse);
     }
 
@@ -4819,6 +4903,7 @@ pub fn draw_chat(
         bottom = draw_chat_tabs(ui, r, channel, mouse, &mut clicks, size, s) - 6.0 * s;
         let b = draw_show_button(ui, r, (hidden, menu), mouse, &mut clicks, s);
         draw_line_edit(ui, input, [r[0] + 10.0 * s, r[1], b[0] - r[0] - 18.0 * s, r[3]], size, tr("Say something, or /help"), now);
+        crate::textedit::boxes::shown([r[0], r[1], b[0] - r[0], r[3]], &input.text, false, true);
         button = Some(b);
     }
     let lines: Vec<&ChatLine> = lines.iter().filter(|l| chat_shows(l, hidden)).collect();
