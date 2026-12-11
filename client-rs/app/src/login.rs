@@ -628,8 +628,9 @@ pub fn remembered() -> Option<(String, String)> {
     let text = store::load("login")?;
     let mut lines = text.lines();
     let email = lines.next()?.to_owned();
-    let password = lines.next().unwrap_or("").to_owned();
-    (!email.is_empty()).then_some((email, password))
+    // A login kept without its secret is no login: nothing to sign in with.
+    let secret = lines.next().filter(|s| !s.is_empty())?.to_owned();
+    (!email.is_empty()).then_some((email, secret))
 }
 
 /// Keep this email and sign-in token for next time, or forget the login (`None`). Only ever a
