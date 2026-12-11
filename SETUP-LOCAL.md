@@ -765,6 +765,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   - Quests and achievements: a `hardMode` filter in `quests.json` (`QuestEvent.HardMode`, from
     `QuestTracker.Event`), the `hardMarks` event; a quest with the filter is drawn only when
     `QuestBook.HardMode` (a mark, or a Hard Mode character at the reset).
+  - The star's metal is worked out by the client from the marks (`stars::metal_for`: 0, 10, 30,
+    60 and 100% of every mark there is, so platinum needs every class finished and moves up with a
+    new class). Chat carries the speaker's stat 234: `Text.HardMarks` (trailing) and
+    `ChatMsg.Hard` across servers.
 
 - **The Duat's keepers and Kheperu retuned; no health potion spent while Sick** (2026-12-10, 2.7.3;
   `tools/build_duat.py`, `DuatKeepers.cs`, `DuatMap.cs` `Motif`, `Duat.cs` `NarrowWay`,

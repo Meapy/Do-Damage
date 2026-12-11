@@ -1244,6 +1244,7 @@ impl App {
                 text_color: c.text_color,
                 stars: c.stars,
                 title: c.title,
+                hard: 0,
                 at: now - c.age,
                 reply: false,
             })

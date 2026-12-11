@@ -79,6 +79,7 @@ namespace WorldServer.core.miscfile
                 Instance = GameServer.InstanceId,
                 ObjectId = src.Id,
                 Stars = src.Stars,
+                Hard = src.HardModeStat,
                 From = src.Client.Account.AccountId,
                 To = src.Client.Account.GuildId,
                 Text = text
@@ -99,6 +100,7 @@ namespace WorldServer.core.miscfile
                 Instance = GameServer.InstanceId,
                 ObjectId = src.Id,
                 Stars = src.Stars,
+                Hard = src.HardModeStat,
                 From = src.Client.Account.AccountId,
                 Text = text
             });
@@ -126,6 +128,7 @@ namespace WorldServer.core.miscfile
                 Instance = GameServer.InstanceId,
                 ObjectId = src.Id,
                 Stars = src.Stars,
+                Hard = src.HardModeStat,
                 From = src.Client.Account.AccountId,
                 Text = src.World.GetDisplayName()
             });
@@ -197,6 +200,7 @@ namespace WorldServer.core.miscfile
                 Instance = GameServer.InstanceId,
                 ObjectId = src.Id,
                 Stars = src.Stars,
+                Hard = src.HardModeStat,
                 From = src.Client.Account.AccountId,
                 To = src.Client.Account.PartyId,
                 Text = text,
@@ -249,6 +253,7 @@ namespace WorldServer.core.miscfile
                 Name = $"{nameTag}{player.Name}",
                 ObjectId = player.Id,
                 NumStars = player.Stars,
+                HardMarks = player.HardModeStat,
                 BubbleTime = 5,
                 Recipient = "",
                 Txt = text,
@@ -322,6 +327,7 @@ namespace WorldServer.core.miscfile
                 Instance = GameServer.InstanceId,
                 ObjectId = src.Id,
                 Stars = src.Stars,
+                Hard = src.HardModeStat,
                 From = src.Client.Account.AccountId,
                 To = id,
                 Text = text,
@@ -402,7 +408,8 @@ namespace WorldServer.core.miscfile
                                 e.Content.Admin,
                                 from,
                                 to,
-                                e.Content.Text
+                                e.Content.Text,
+                                e.Content.Hard
                             );
                     }
                     break;
@@ -428,7 +435,7 @@ namespace WorldServer.core.miscfile
                                 && client.Account != null
                                 && !client.Account.IgnoreList.Contains(e.Content.From));
                         foreach (var client in clients)
-                            client.Player.HelpCallReceived(from, e.Content.Stars, e.Content.Text);
+                            client.Player.HelpCallReceived(from, e.Content.Stars, e.Content.Text, e.Content.Hard);
                     }
                     break;
 
@@ -443,7 +450,7 @@ namespace WorldServer.core.miscfile
                                 && client.Account != null
                                 && !client.Account.IgnoreList.Contains(e.Content.From));
                         foreach (var client in clients)
-                            client.Player.AllReceived(e.Content.Stars, from, e.Content.Text);
+                            client.Player.AllReceived(e.Content.Stars, from, e.Content.Text, e.Content.Hard);
                     }
                     break;
 
@@ -476,7 +483,8 @@ namespace WorldServer.core.miscfile
                                     : -1,
                                 e.Content.Stars,
                                 from,
-                                e.Content.Text
+                                e.Content.Text,
+                                e.Content.Hard
                             );
                     }
                     break;
@@ -499,7 +507,8 @@ namespace WorldServer.core.miscfile
                                     : -1,
                                 e.Content.Stars,
                                 from,
-                                e.Content.Text
+                                e.Content.Text,
+                                e.Content.Hard
                             );
                     }
                     break;

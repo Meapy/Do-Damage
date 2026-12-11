@@ -132,32 +132,119 @@ pub fn hard_parts(stat: i32) -> (bool, u8, i32) {
     (stat & 1 != 0, ((stat >> 1) & 7) as u8, stat >> 4)
 }
 
+/// The metals of the Hard Mode outline, lowest first: the share of every mark there is
+/// (`classes` times five) that each needs, in percent. Iron needs any mark at all; platinum every
+/// mark of every class, so it moves up when a class is added (as the white star does).
+pub const METALS: [(&str, i32); 5] = [("Iron", 0), ("Bronze", 10), ("Silver", 30), ("Gold", 60), ("Platinum", 100)];
+
+/// The marks a metal (1 Iron .. 5 Platinum) needs, with `classes` classes.
+pub fn metal_marks(metal: u8, classes: i32) -> i32 {
+    let most = classes.max(1) * HARD_MARKS.len() as i32;
+    let pct = METALS[(metal.clamp(1, 5) - 1) as usize].1;
+    ((most * pct + 99) / 100).max(1)
+}
+
+/// The outline's metal for the account's marks: 0 none, 1 Iron, 2 Bronze, 3 Silver, 4 Gold,
+/// 5 Platinum.
+pub fn metal_for(marks: i32, classes: i32) -> u8 {
+    if marks <= 0 {
+        return 0;
+    }
+    (1..=METALS.len() as u8).filter(|&m| marks >= metal_marks(m, classes)).max().unwrap_or(1)
+}
+
+/// The metal's name, for the tooltips.
+pub fn metal_name(metal: u8) -> &'static str {
+    use crate::i18n::tr;
+    match metal {
+        1 => tr("Iron"),
+        2 => tr("Bronze"),
+        3 => tr("Silver"),
+        4 => tr("Gold"),
+        5 => tr("Platinum"),
+        _ => "",
+    }
+}
+
+/// How a Hard Mode star looks: its shape (`hard_stage`) and the metal it's drawn in
+/// (`metal_for`). The star's own colour is never part of it.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct HardLook {
+    pub stage: u8,
+    pub metal: u8,
+}
+
+impl HardLook {
+    pub const NONE: HardLook = HardLook { stage: 0, metal: 0 };
+
+    /// The look the account's marks and stage give.
+    pub fn new(marks: i32, stage: u8, classes: i32) -> Self {
+        if stage == 0 {
+            return Self::NONE;
+        }
+        HardLook { stage, metal: metal_for(marks, classes).max(1) }
+    }
+
+    /// From a player's `HardMode` stat.
+    pub fn from_stat(stat: i32, classes: i32) -> Self {
+        let (_, stage, marks) = hard_parts(stat);
+        Self::new(marks, stage, classes)
+    }
+
+    /// An iron star of a stage, for badges and buttons.
+    pub const fn iron(stage: u8) -> Self {
+        HardLook { stage, metal: 1 }
+    }
+}
+
 /// The stage's name, for the star's tooltip.
 pub fn hard_stage_name(stage: u8) -> Option<&'static str> {
     use crate::i18n::tr;
     match stage {
-        1 => Some(tr("Iron-rimmed")),
-        2 => Some(tr("Ironclad")),
-        3 => Some(tr("Iron-crowned")),
+        1 => Some(tr("Rimmed")),
+        2 => Some(tr("Spiked")),
+        3 => Some(tr("Crowned")),
         4 => Some(tr("Unbroken")),
         _ => None,
     }
 }
 
-// the iron the rim, spikes and crown are drawn in, and its light edge; never the star's colour
-const IRON: u32 = 0x3B4048;
-const IRON_LIGHT: u32 = 0xA7B0BC;
+/// A metal's three tones: its shadow, its body and its light edge.
+fn metal_tones(metal: u8) -> (u32, u32, u32) {
+    match metal {
+        2 => (0x3E2312, 0x9A5F2E, 0xF0B070),  // bronze
+        3 => (0x4A5058, 0xA9B2BC, 0xF4F8FC),  // silver
+        4 => (0x5A3C06, 0xD4A021, 0xFFEC8A),  // gold
+        5 => (0x56646E, 0xD2DEE6, 0xFFFFFF),  // platinum
+        _ => (0x24282E, 0x3B4048, 0xA7B0BC),  // iron
+    }
+}
+
+// platinum's cold glow
+const PLATINUM_GLOW: u32 = 0xBFE6FF;
+
+fn seconds() -> f32 {
+    thread_local!(static START: web_time::Instant = web_time::Instant::now());
+    START.with(|s| s.elapsed().as_secs_f32())
+}
+
+/// A ring between radii r0 and r1 round (x, y), each of its pieces tinted by `tint(angle)`
+/// (angle from the top, clockwise, 0..1 of a turn); None leaves a piece out.
+fn ring_by(renderer: &mut Renderer, x: f32, y: f32, r0: f32, r1: f32, tint: impl Fn(f32) -> Option<Tint>) {
+    let white = renderer.white();
+    const N: i32 = 40;
+    for i in 0..N {
+        let Some(t) = tint((i as f32 + 0.5) / N as f32) else { continue };
+        let (a0, a1) = (i as f32 / N as f32 * std::f32::consts::TAU, (i + 1) as f32 / N as f32 * std::f32::consts::TAU);
+        let p = |r: f32, a: f32| [x + r * (a - std::f32::consts::FRAC_PI_2).cos(), y + r * (a - std::f32::consts::FRAC_PI_2).sin()];
+        renderer.triangle(white, [p(r0, a0), p(r1, a0), p(r1, a1)], [[0.5, 0.5]; 3], t);
+        renderer.triangle(white, [p(r0, a0), p(r1, a1), p(r0, a1)], [[0.5, 0.5]; 3], t);
+    }
+}
 
 /// A ring between radii r0 and r1 round (x, y).
 fn ring(renderer: &mut Renderer, x: f32, y: f32, r0: f32, r1: f32, tint: Tint) {
-    let white = renderer.white();
-    const N: i32 = 24;
-    for i in 0..N {
-        let (a0, a1) = (i as f32 / N as f32 * std::f32::consts::TAU, (i + 1) as f32 / N as f32 * std::f32::consts::TAU);
-        let p = |r: f32, a: f32| [x + r * a.cos(), y + r * a.sin()];
-        renderer.triangle(white, [p(r0, a0), p(r1, a0), p(r1, a1)], [[0.5, 0.5]; 3], tint);
-        renderer.triangle(white, [p(r0, a0), p(r1, a1), p(r0, a1)], [[0.5, 0.5]; 3], tint);
-    }
+    ring_by(renderer, x, y, r0, r1, |_| Some(tint));
 }
 
 /// Five points between the star's, from radius `from` out to `to`, `half` wide at the base.
@@ -171,32 +258,109 @@ fn points(renderer: &mut Renderer, x: f32, y: f32, from: f32, to: f32, half: f32
     }
 }
 
-/// `icon` with the Hard Mode stage's shape (`hard_stage`): the star keeps its colour; the rim,
-/// the spikes and the crown are iron round it, and at the last stage light runs round its edges.
-pub fn icon_hard(renderer: &mut Renderer, x: f32, y: f32, k: f32, rgb: u32, stage: u8) {
-    if stage == 0 {
+/// A small four-pointed twinkle at (x, y), `r` long.
+fn twinkle(renderer: &mut Renderer, x: f32, y: f32, r: f32, tint: Tint) {
+    let white = renderer.white();
+    let w = r * 0.22;
+    for [dx, dy] in [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]] {
+        let tip = [x + dx * r, y + dy * r];
+        renderer.triangle(white, [[x - dy * w, y + dx * w], [x + dy * w, y - dx * w], tip], [[0.5, 0.5]; 3], tint);
+    }
+}
+
+/// A round dot of radius `r` at (x, y).
+fn dot(renderer: &mut Renderer, x: f32, y: f32, r: f32, tint: Tint) {
+    let white = renderer.white();
+    for i in 0..10 {
+        let (a0, a1) = (i as f32 / 10.0 * std::f32::consts::TAU, (i + 1) as f32 / 10.0 * std::f32::consts::TAU);
+        renderer.triangle(white, [[x, y], [x + r * a0.cos(), y + r * a0.sin()], [x + r * a1.cos(), y + r * a1.sin()]], [[0.5, 0.5]; 3], tint);
+    }
+}
+
+/// `icon` with a Hard Mode look: the star keeps its colour; round it, in the outline's metal, the
+/// rim (any mark), the spikes (a class with all five), the crown (every class at 8,000) and at the
+/// last stage light running round the star's edges. The metal climbs with the account's marks,
+/// iron to platinum: bronze bevels the rim, silver adds a glint that sweeps round it, gold rivets
+/// between the star's points, platinum a cold halo, a shimmer and twinkles on the spikes.
+pub fn icon_hard(renderer: &mut Renderer, x: f32, y: f32, k: f32, rgb: u32, look: HardLook) {
+    if look.stage == 0 {
         return icon(renderer, x, y, k, rgb);
     }
+    let metal = look.metal.max(1);
+    let (dark, body, light) = metal_tones(metal);
     let r = 8.0 * k;
     let half_turn = std::f32::consts::PI / 5.0;
+    let t = if metal >= 3 || look.stage >= 4 { seconds() } else { 0.0 };
+    // platinum: a soft cold halo behind everything, breathing
+    if metal >= 5 {
+        let breath = 0.5 + 0.5 * (t * 2.2).sin();
+        ring(renderer, x, y, r + 0.4 * k, r + 3.6 * k, Tint::color(PLATINUM_GLOW, 0.10 + 0.10 * breath));
+        ring(renderer, x, y, r + 0.4 * k, r + 2.0 * k, Tint::color(PLATINUM_GLOW, 0.12 + 0.12 * breath));
+    }
     // the spikes first, behind the disc: between the star's points, out past the rim
-    if stage >= 2 {
-        points(renderer, x, y, r * 0.6, r + 3.2 * k, 1.6 * k, half_turn, Tint::color(IRON, 1.0));
-        points(renderer, x, y, r * 0.6, r + 2.6 * k, 0.7 * k, half_turn, Tint::color(IRON_LIGHT, 0.9));
+    if look.stage >= 2 {
+        points(renderer, x, y, r - 1.0 * k, r + 3.4 * k, 1.7 * k, half_turn, Tint::color(dark, 1.0));
+        points(renderer, x, y, r - 1.0 * k, r + 3.0 * k, 1.2 * k, half_turn, Tint::color(body, 1.0));
+        points(renderer, x, y, r - 1.0 * k, r + 2.6 * k, 0.5 * k, half_turn, Tint::color(light, 0.9));
     }
     // the crown: short teeth over each of the star's points
-    if stage >= 3 {
-        points(renderer, x, y, r * 0.8, r + 1.9 * k, 1.3 * k, 0.0, Tint::color(IRON, 1.0));
-        points(renderer, x, y, r * 0.8, r + 1.5 * k, 0.5 * k, 0.0, Tint::color(IRON_LIGHT, 0.8));
+    if look.stage >= 3 {
+        points(renderer, x, y, r - 1.0 * k, r + 2.1 * k, 1.4 * k, 0.0, Tint::color(dark, 1.0));
+        points(renderer, x, y, r - 1.0 * k, r + 1.8 * k, 1.0 * k, 0.0, Tint::color(body, 1.0));
+        points(renderer, x, y, r - 1.0 * k, r + 1.5 * k, 0.4 * k, 0.0, Tint::color(light, 0.85));
     }
     icon(renderer, x, y, k, rgb);
-    // the rim: iron round the disc, a lighter line on it
-    ring(renderer, x, y, r - 1.1 * k, r + 0.6 * k, Tint::color(IRON, 1.0));
-    ring(renderer, x, y, r - 0.4 * k, r, Tint::color(IRON_LIGHT, if stage >= 3 { 0.9 } else { 0.55 }));
+    // the rim: the metal round the disc, shadow outside, light on it; from bronze up it's
+    // bevelled, lit from the top left and shaded at the bottom right
+    ring(renderer, x, y, r - 1.2 * k, r + 0.8 * k, Tint::color(dark, 1.0));
+    if metal >= 2 {
+        ring_by(renderer, x, y, r - 0.9 * k, r + 0.5 * k, |a| {
+            // 0 at the bottom right, 1 at the top left
+            let lit = 0.5 + 0.5 * ((a - 0.875) * std::f32::consts::TAU).cos();
+            Some(Tint::color(body, 0.55 + 0.45 * lit))
+        });
+        ring_by(renderer, x, y, r - 0.35 * k, r + 0.05 * k, |a| {
+            let lit = 0.5 + 0.5 * ((a - 0.875) * std::f32::consts::TAU).cos();
+            Some(Tint::color(light, 0.25 + 0.7 * lit))
+        });
+    } else {
+        ring(renderer, x, y, r - 0.9 * k, r + 0.5 * k, Tint::color(body, 1.0));
+        ring(renderer, x, y, r - 0.4 * k, r, Tint::color(light, if look.stage >= 3 { 0.9 } else { 0.55 }));
+    }
+    // gold and platinum: five rivets on the rim, between the star's points
+    if metal >= 4 {
+        for i in 0..5 {
+            let a = -std::f32::consts::FRAC_PI_2 + half_turn + i as f32 * std::f32::consts::TAU / 5.0;
+            let (rx, ry) = (x + (r - 0.2 * k) * a.cos(), y + (r - 0.2 * k) * a.sin());
+            dot(renderer, rx, ry, 0.95 * k, Tint::color(dark, 1.0));
+            dot(renderer, rx - 0.15 * k, ry - 0.15 * k, 0.6 * k, Tint::color(light, 1.0));
+        }
+    }
+    // silver up: a glint sweeping round the rim, every few seconds (platinum: always, faster)
+    if metal >= 3 {
+        let (period, len) = if metal >= 5 { (2.4, 0.22) } else { (4.0, 0.12) };
+        let head = (t / period).fract() * if metal >= 5 { 1.0 } else { 2.0 };
+        if head <= 1.0 {
+            ring_by(renderer, x, y, r - 0.8 * k, r + 0.6 * k, |a| {
+                let d = (head - a).rem_euclid(1.0);
+                (d < len).then(|| Tint::color(0xFFFFFF, (1.0 - d / len) * 0.85))
+            });
+        }
+    }
+    // platinum: twinkles coming and going on the spikes' tips (on the rim without spikes)
+    if metal >= 5 {
+        let reach = if look.stage >= 2 { r + 3.0 * k } else { r + 0.6 * k };
+        for i in 0..5 {
+            let phase = ((t * 0.7 + i as f32 * 0.37) % 1.0) * 2.0;
+            if phase < 1.0 {
+                let a = -std::f32::consts::FRAC_PI_2 + half_turn + i as f32 * std::f32::consts::TAU / 5.0;
+                let grow = (phase * std::f32::consts::PI).sin();
+                twinkle(renderer, x + reach * a.cos(), y + reach * a.sin(), 2.3 * k * grow, Tint::color(0xFFFFFF, 0.95 * grow));
+            }
+        }
+    }
     // the sheen: a light running round the star's edges, in white over its own colour
-    if stage >= 4 {
-        thread_local!(static START: web_time::Instant = web_time::Instant::now());
-        let t = START.with(|s| s.elapsed().as_secs_f32());
+    if look.stage >= 4 {
         let white = renderer.white();
         let outer = 6.5 * k;
         let inner = outer * 0.4;
@@ -261,6 +425,25 @@ mod tests {
         assert_eq!(hard_stage([20000, 20000, 25000], 3), (15, 4));
         // the server's stat: Hard Mode, stage 2, 23 marks
         assert_eq!(hard_parts(1 | 2 << 1 | 23 << 4), (true, 2, 23));
+    }
+
+    #[test]
+    fn hard_metals() {
+        // 30 classes: 150 marks; bronze at 15, silver 45, gold 90, platinum all 150
+        assert_eq!(metal_for(0, 30), 0);
+        assert_eq!(metal_for(1, 30), 1);
+        assert_eq!(metal_for(14, 30), 1);
+        assert_eq!(metal_for(15, 30), 2);
+        assert_eq!(metal_for(45, 30), 3);
+        assert_eq!(metal_for(90, 30), 4);
+        assert_eq!(metal_for(149, 30), 4);
+        assert_eq!(metal_for(150, 30), 5);
+        assert_eq!(metal_marks(5, 30), 150);
+        // a new class moves platinum up
+        assert_eq!(metal_for(150, 31), 4);
+        // a star with a stage has a metal; one without has neither
+        assert_eq!(HardLook::new(0, 0, 30), HardLook::NONE);
+        assert_eq!(HardLook::from_stat(1 | 3 << 1 | 100 << 4, 30), HardLook { stage: 3, metal: 4 });
     }
 
     #[test]

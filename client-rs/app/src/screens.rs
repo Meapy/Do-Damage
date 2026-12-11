@@ -1224,9 +1224,10 @@ impl Front {
         let v = rank.to_string();
         ui.label(&v, rx, 42.0 * s, size, true, color::TEXT);
         let vw = ui.measure(&v, size, true);
-        let (_, hard_stage) = stars::account_hard(&list, classes);
-        stars::icon_hard(ui.renderer, rx + vw + 11.0 * s, 42.0 * s + size * 0.55, s, stars::color(rank, classes), hard_stage);
-        let rank_r = [x, 38.0 * s, rx + vw + 20.0 * s - x, size * 1.6];
+        let (hard_marks, hard_stage) = stars::account_hard(&list, classes);
+        let look = stars::HardLook::new(hard_marks, hard_stage, classes);
+        stars::icon_hard(ui.renderer, rx + vw + 15.0 * s, 42.0 * s + size * 0.55, s, stars::color(rank, classes), look);
+        let rank_r = [x, 38.0 * s, rx + vw + 26.0 * s - x, size * 1.6];
         // Fame and gold (`CreditDisplay`), one above the other, right-aligned in the corner.
         let money = (16.0 * s).round();
         let mut money_w: f32 = 0.0;
@@ -1437,7 +1438,7 @@ impl Front {
             let pw = ui.measure(t, ps, true) + 26.0 * s;
             let pill = [pill_x, r[1] + 11.0 * s, pw, ps * 1.45];
             theme::fill(ui.renderer, pill, pill[3] / 2.0, HARD_RED, 0.95);
-            stars::icon_hard(ui.renderer, pill[0] + 9.0 * s, pill[1] + pill[3] / 2.0, s * 0.55, 0xFFFFFF, 2);
+            stars::icon_hard(ui.renderer, pill[0] + 9.0 * s, pill[1] + pill[3] / 2.0, s * 0.55, 0xFFFFFF, stars::HardLook::iron(2));
             ui.label(t, pill[0] + 18.0 * s, pill[1] + (pill[3] - ps * 1.22) / 2.0, ps, true, 0xFFFFFF);
             pill_x += pw + 6.0 * s;
         }
@@ -1482,7 +1483,7 @@ impl Front {
                 Some(next) => tf!("Hard Mode mark: {fame} of {next} Fame", fame = c.fame, next),
                 None => tr("Every Hard Mode mark: Ironclad").to_owned(),
             };
-            stars::icon_hard(ui.renderer, tx + 7.0 * s, qy + size * 0.6, s * 0.75, stars::GREY, 1);
+            stars::icon_hard(ui.renderer, tx + 7.0 * s, qy + size * 0.6, s * 0.75, stars::GREY, stars::HardLook::iron(1));
             ui.label(&quest, tx + 18.0 * s, qy, size, false, HARD_RED);
         } else {
             let quest = match stars::next_star_fame(best, c.fame) {
@@ -1809,7 +1810,7 @@ impl Front {
             if hard {
                 // a small spiked star before Hard Mode
                 lx += 9.0 * s;
-                stars::icon_hard(ui.renderer, lx - 11.0 * s, hr[1] + hr[3] / 2.0, s * 0.8, stars::GREY, 2);
+                stars::icon_hard(ui.renderer, lx - 11.0 * s, hr[1] + hr[3] / 2.0, s * 0.8, stars::GREY, stars::HardLook::iron(2));
             }
             let text = if on { if hard { 0xFFFFFF } else { color::ACCENT_TEXT } } else { color::TEXT_DIM };
             ui.label(label, lx, hr[1] + (hr[3] - size * 1.22) / 2.0, size, true, text);
@@ -2869,52 +2870,102 @@ fn spinner(ui: &mut Ui, cx: f32, cy: f32, radius: f32, now: i32, s: f32) {
 
 /// `RankToolTip`: the stars earned, how to earn more, and which colour each range of stars
 /// shows, in a box with its top left at `at` (kept inside the window); then the account's Hard
-/// Mode marks and the star's shape for them (`hard`: marks, stage).
+/// Mode marks, the star's shape for them and the metal ladder of its outline (`hard`: marks,
+/// stage). Everything on a row is centred on the row's middle, and the numbers sit in columns.
 pub fn rank_tooltip(ui: &mut Ui, rank: i32, classes: i32, hard: (i32, u8), at: (f32, f32), s: f32) {
     let size = (13.0 * s).round();
+    let small = (11.5 * s).round();
     let line_h = 20.0 * s;
-    let (w, h) = (250.0 * s, 64.0 * s + line_h * stars::COLORS.len() as f32 + 56.0 * s);
+    let ladder_h = 46.0 * s;
+    let (w, h) = (260.0 * s, 62.0 * s + line_h * stars::COLORS.len() as f32 + 58.0 * s + ladder_h);
     let (sw, sh) = ui.renderer.size();
     let r = [at.0.min(sw as f32 - w - 4.0).max(0.0), at.1.min(sh as f32 - h - 4.0).max(0.0), w, h];
     theme::shadow(ui.renderer, r, 8.0 * s, 12.0 * s, 0.5);
     theme::frame(ui.renderer, r, 8.0 * s, s.max(1.0), (color::BORDER_HI, 0.9), ((color::PANEL_TOP, 0.97), (color::PANEL_BOTTOM, 0.98)));
-    let (x, y) = (r[0] + 10.0 * s, r[1] + 8.0 * s);
+    let (x, y) = (r[0] + 12.0 * s, r[1] + 10.0 * s);
+    let inner = w - 24.0 * s;
+    // a label whose letters are centred on `mid` (the font's capitals sit at 0.6 of its size)
+    let text_y = |mid: f32, size: f32| mid - size * 0.56;
     let earned = tf!("You have earned {rank}", rank);
-    ui.label(&earned, x, y, size, true, stars::GREY);
+    let mid = y + 9.0 * s;
+    ui.label(&earned, x, text_y(mid, size), size, true, stars::GREY);
     let ew = ui.measure(&earned, size, true);
-    theme::star(ui.renderer, x + ew + 10.0 * s, y + size * 0.62, 6.5 * s, stars::GREY);
-    ui.label(tr("You can earn more by completing Class Quests."), x, y + 22.0 * s, (11.5 * s).round(), false, color::TEXT_DIM);
-    let ly = y + 46.0 * s;
-    theme::fill(ui.renderer, [x, ly - 4.0 * s, w - 20.0 * s, s.max(1.0)], 0.0, color::BORDER, 1.0);
-    // LegendLine: a coloured star, the range, then a grey star.
+    theme::star(ui.renderer, x + ew + 11.0 * s, mid, 6.5 * s, stars::GREY);
+    ui.label_fit(tr("You can earn more by completing Class Quests."), x, text_y(y + 29.0 * s, small), inner, small, false, color::TEXT_DIM);
+    let ly = y + 44.0 * s;
+    theme::fill(ui.renderer, [x, ly, inner, s.max(1.0)], 0.0, color::BORDER, 1.0);
+    // LegendLine: a coloured star, then the range in columns: from (right-aligned), a dash, to
+    // (right-aligned), then a grey star in one column for every row
     // the same steps as `stars::color`: the most stars split into eighths, white only at the most
     let last = stars::COLORS.len() as i32 - 1;
-    let ranges: Vec<(u32, String)> = (0..=last)
+    let ranges: Vec<(u32, String, Option<String>)> = (0..=last)
         .map(|i| {
             let (lo, hi) = (stars::step_start(i, classes), stars::step_start(i + 1, classes) - 1);
-            (stars::COLORS[i as usize], if i == last { format!(": {lo}") } else { format!(": {lo} - {hi}") })
+            (stars::COLORS[i as usize], lo.to_string(), (i != last).then(|| hi.to_string()))
         })
         .collect();
-    for (i, (c, text)) in ranges.iter().enumerate() {
-        let ry = ly + 4.0 * s + i as f32 * line_h;
-        theme::star(ui.renderer, x + 7.0 * s, ry + size * 0.62, 6.5 * s, *c);
-        ui.label(text, x + 15.0 * s, ry, size, true, stars::GREY);
-        let tw = ui.measure(text, size, true);
-        theme::star(ui.renderer, x + 24.0 * s + tw, ry + size * 0.62, 6.5 * s, stars::GREY);
+    let num_w = ranges.iter().flat_map(|(_, lo, hi)| [Some(lo), hi.as_ref()]).flatten().map(|t| ui.measure(t, size, true)).fold(0.0, f32::max);
+    let dash_w = ui.measure("-", size, true);
+    let lo_right = x + 22.0 * s + num_w;
+    let dash_x = lo_right + 6.0 * s;
+    let hi_right = dash_x + dash_w + 6.0 * s + num_w;
+    let grey_x = hi_right + 14.0 * s;
+    for (i, (c, lo, hi)) in ranges.iter().enumerate() {
+        let mid = ly + 6.0 * s + line_h * (i as f32 + 0.5);
+        theme::star(ui.renderer, x + 7.0 * s, mid, 6.5 * s, *c);
+        let ty = text_y(mid, size);
+        let lw = ui.measure(lo, size, true);
+        ui.label(lo, lo_right - lw, ty, size, true, stars::GREY);
+        if let Some(hi) = hi {
+            ui.label("-", dash_x, ty, size, true, stars::GREY);
+            let hw = ui.measure(hi, size, true);
+            ui.label(hi, hi_right - hw, ty, size, true, stars::GREY);
+        }
+        theme::star(ui.renderer, grey_x, mid, 6.5 * s, stars::GREY);
     }
-    // Hard Mode marks: how many, and the shape they give the star
-    let hy = ly + 8.0 * s + line_h * stars::COLORS.len() as f32;
-    theme::fill(ui.renderer, [x, hy - 4.0 * s, w - 20.0 * s, s.max(1.0)], 0.0, color::BORDER, 1.0);
+    // Hard Mode marks: how many, the shape they give the star and its outline's metal
+    let hy = ly + 12.0 * s + line_h * stars::COLORS.len() as f32;
+    theme::fill(ui.renderer, [x, hy, inner, s.max(1.0)], 0.0, color::BORDER, 1.0);
     let (marks, stage) = hard;
     let most = classes * stars::HARD_MARKS.len() as i32;
-    stars::icon_hard(ui.renderer, x + 8.0 * s, hy + size * 0.7, s, stars::GREY, stage.max(1));
+    let look = stars::HardLook::new(marks, stage, classes);
+    let metal = look.metal;
+    let mid = hy + 18.0 * s;
+    stars::icon_hard(ui.renderer, x + 9.0 * s, mid, s, stars::GREY, if stage > 0 { look } else { stars::HardLook::iron(1) });
     let line = tf!("Hard Mode marks: {marks} / {most}", marks, most);
-    ui.label(&line, x + 22.0 * s, hy + 2.0 * s, size, true, HARD_RED);
+    ui.label_fit(&line, x + 26.0 * s, text_y(mid, size), inner - 26.0 * s, size, true, HARD_RED);
     let sub = match stars::hard_stage_name(stage) {
-        Some(name) => tf!("Your star: {name}", name),
+        Some(shape) => tf!("Your star: {metal}, {shape}", metal = stars::metal_name(metal), shape),
         None => tr("Earned by Hard Mode characters' base fame").to_owned(),
     };
-    ui.label_fit(&sub, x + 22.0 * s, hy + 22.0 * s, w - 42.0 * s, (11.5 * s).round(), false, color::TEXT_DIM);
+    ui.label_fit(&sub, x + 26.0 * s, text_y(mid + 19.0 * s, small), inner - 26.0 * s, small, false, color::TEXT_DIM);
+    // the metal ladder: iron to platinum, each in its metal, with the marks it needs; the ones
+    // reached lit, the next marked, the rest dim
+    let ky = hy + 44.0 * s;
+    let col = inner / stars::METALS.len() as f32;
+    let label = (10.5 * s).round();
+    for m in 1..=stars::METALS.len() as u8 {
+        let cx = x + col * (m as f32 - 0.5);
+        let reached = metal >= m;
+        let next = metal + 1 == m;
+        if reached && metal == m {
+            theme::fill(ui.renderer, [cx - col / 2.0 + 2.0 * s, ky - 2.0 * s, col - 4.0 * s, ladder_h - 4.0 * s], 5.0 * s, 0xFFFFFF, 0.07);
+        }
+        let star_c = if reached { stars::GREY } else { 0x4A4A55 };
+        stars::icon_hard(ui.renderer, cx, ky + 11.0 * s, s * 0.9, star_c, stars::HardLook { stage: 1, metal: m });
+        if !reached {
+            // dim the metal it hasn't reached
+            theme::fill(ui.renderer, [cx - 11.0 * s, ky, 22.0 * s, 22.0 * s], 11.0 * s, color::PANEL_BOTTOM, if next { 0.35 } else { 0.6 });
+        }
+        let need = stars::metal_marks(m, classes);
+        let t = stars::metal_name(m);
+        let tc = if reached { color::TEXT } else if next { color::TEXT_DIM } else { color::TEXT_MUTED };
+        let tw = ui.measure(t, label, reached);
+        ui.label(t, cx - tw / 2.0, ky + 24.0 * s, label, reached, tc);
+        let n = need.to_string();
+        let nw = ui.measure(&n, label, false);
+        ui.label(&n, cx - nw / 2.0, ky + 24.0 * s + label * 1.15, label, false, if reached { HARD_RED } else { color::TEXT_MUTED });
+    }
 }
 
 /// Hard Mode's colour, for its badge, frames and lines (never the star's).
@@ -2943,7 +2994,7 @@ fn hard_rules(ui: &mut Ui, r: [f32; 4], s: f32, best: i32, class: &str) {
         tr("White bags twice as likely"),
         tr("A better death spin"),
         tr("Weekly top 10: up to 100 gold"),
-        tr("Hard Mode marks: an iron star"),
+        tr("Hard Mode marks: an iron to platinum star"),
     ];
     let dot = |ui: &mut Ui, cx: f32, cy: f32, good: bool| {
         let d = 5.0 * s;
@@ -2965,7 +3016,7 @@ fn hard_rules(ui: &mut Ui, r: [f32; 4], s: f32, best: i32, class: &str) {
     let marks = stars::hard_marks_for(best);
     for i in 0..stars::HARD_MARKS.len() as i32 {
         let c = if i < marks { 0xCCCCCC } else { 0x333333 };
-        stars::icon_hard(ui.renderer, x + col + 9.0 * s + i as f32 * 20.0 * s, my + 9.0 * s, s * 0.85, c, if i < marks { 1 } else { 0 });
+        stars::icon_hard(ui.renderer, x + col + 9.0 * s + i as f32 * 20.0 * s, my + 9.0 * s, s * 0.85, c, if i < marks { stars::HardLook::iron(1) } else { stars::HardLook::NONE });
     }
     let next = match stars::next_hard_mark(best) {
         Some(next) => tf!("Next mark: {next} base fame on a Hard Mode {class}", next, class),

@@ -68,7 +68,9 @@ changes; its shape does:
 | Every class at 20k | a slow sheen running along its edges, in its own colour |
 
 - [x] Marks counted on the server; a player stat (`HardMarks`) so others see the star.
-- [ ] (later) `ChatMsg` carries the marks, so the star in chat matches.
+- [x] `Text` and `ChatMsg` carry the marks, so the star in chat matches.
+- [x] The outline's metal climbs with the account's marks: iron, bronze (10%), silver (30%),
+      gold (60%), platinum (every mark of every class), each with its own effects.
 - [x] The account XML: `<HardBest>` per class, `<HardMode/>` per character.
 
 ## 4. Client (client-rs)

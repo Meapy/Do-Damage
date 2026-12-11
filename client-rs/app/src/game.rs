@@ -1055,6 +1055,7 @@ impl Game {
                 self.add_chat(&t.name, &t.recipient, &t.text, t.name_color, t.text_color, t.num_stars, now);
                 if let Some(line) = self.chat.last_mut() {
                     line.title = t.title.unwrap_or(0);
+                    line.hard = t.hard.unwrap_or(0);
                 }
             }
             // GameServerConnection.onText: a balloon over the speaker, coloured by who it is.
@@ -1423,6 +1424,7 @@ impl Game {
             text_color,
             stars,
             title: 0,
+            hard: 0,
             at: now,
             reply: matches!(name, "" | "&" | "*Help*" | "*Error*") && now.saturating_sub(self.asked_at) <= REPLY_MS,
         });

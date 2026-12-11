@@ -1873,7 +1873,7 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
                 let mut x = br[0] + 3.0 * s;
                 if let Some(stars) = p.and_then(|p| p.stat_int(30)).filter(|&n| n >= 0) {
                     let k = size / 15.0;
-                    let hard = crate::stars::hard_parts(p.and_then(|p| p.stat_int(bsk_proto::stat::HARD_MODE)).unwrap_or(0)).1;
+                    let hard = crate::stars::HardLook::from_stat(p.and_then(|p| p.stat_int(bsk_proto::stat::HARD_MODE)).unwrap_or(0), classes);
                     crate::stars::icon_hard(ui.renderer, x + 8.0 * k, cy, k, crate::stars::color(stars, classes), hard);
                     x += 17.0 * k;
                 }
@@ -3372,8 +3372,9 @@ fn draw_player_card(ui: &mut Ui, lay: &Layout, p: &GameObj, pet: Option<&GameObj
         let size = lay.font(13.0);
         let tw = ui.measure(&t, size, true);
         let sx = r[0] + w - pad - 8.0 * s;
-        let hard = crate::stars::hard_parts(p.stat_int(bsk_proto::stat::HARD_MODE).unwrap_or(0)).1;
-        crate::stars::icon_hard(ui.renderer, sx, y + 9.0 * s, s, crate::stars::color(stars, crate::stars::class_count(ui.data)), hard);
+        let classes = crate::stars::class_count(ui.data);
+        let hard = crate::stars::HardLook::from_stat(p.stat_int(bsk_proto::stat::HARD_MODE).unwrap_or(0), classes);
+        crate::stars::icon_hard(ui.renderer, sx, y + 9.0 * s, s, crate::stars::color(stars, classes), hard);
         ui.label(&t, sx - 12.0 * s - tw, y + 1.0 * s, size, true, crate::stars::GREY);
     }
     let class = ui.data.objects.get(&p.object_type).map_or("", |d| d.display_id.as_str()).to_owned();
@@ -4291,6 +4292,8 @@ pub struct ChatLine {
     pub stars: i32,
     /// The speaker's title (`Text.title`): `TITLE_GILDED`, or 0 for none.
     pub title: u8,
+    /// The speaker's Hard Mode stat (`stars::HardLook::from_stat`), 0 for a plain star.
+    pub hard: i32,
     /// When it arrived, ms.
     pub at: i32,
     /// The game's answer to a command we'd just sent (`Game::add_chat`): shown even while the
@@ -4449,7 +4452,7 @@ const HELP_CALL_SUFFIX: &str = "click here to join and help.";
 
 /// A wrapped chat row: the rank star leading it (a line's first row only), its pieces and the
 /// player a help link visits.
-type ChatRow = (Option<i32>, Vec<(String, u32, bool)>, Option<String>);
+type ChatRow = (Option<(i32, crate::stars::HardLook)>, Vec<(String, u32, bool)>, Option<String>);
 
 /// Where a line you type goes: this world (`Local`, as plain text always has), every player
 /// (`All`), your guild or your party. Picked with the buttons above the chat box, or by typing
@@ -4831,7 +4834,7 @@ pub fn draw_chat(
         if input.is_none() && scroll.is_none() && now - line.at > CHAT_SHOW_MS {
             break;
         }
-        let star = (line.stars >= 0).then_some(line.stars);
+        let star = (line.stars >= 0).then_some((line.stars, crate::stars::HardLook::from_stat(line.hard, classes)));
         let wrapped = wrap(ui, &line.pieces(me), size, max_w, if star.is_some() { star_w } else { 0.0 });
         let help_target = line.is_help_call().then(|| line.name.clone());
         for (i, row) in wrapped.into_iter().enumerate().rev() {
@@ -4894,8 +4897,8 @@ pub fn draw_chat(
     for (i, (star, row, help_target)) in rows.iter().enumerate() {
         let y = bottom - 5.0 * s - line_h * (i as f32 + 1.0);
         let mut x = margin + 8.0 * s + bar_w;
-        if let Some(stars) = *star {
-            crate::stars::icon(ui.renderer, x + 8.0 * star_k, y + line_h / 2.0, star_k, crate::stars::color(stars, classes));
+        if let Some((stars, hard)) = *star {
+            crate::stars::icon_hard(ui.renderer, x + 8.0 * star_k, y + line_h / 2.0, star_k, crate::stars::color(stars, classes), hard);
             x += star_w;
         }
         for (piece, c, help_link) in row {
@@ -5499,7 +5502,7 @@ mod tests {
 
     #[test]
     fn glass_lines_are_marked_and_local() {
-        let line = |recipient: &str| ChatLine { name: "Seer".into(), recipient: recipient.into(), text: "nice dodge".into(), name_color: 0, text_color: 0, stars: 3, title: 0, at: 0, reply: false };
+        let line = |recipient: &str| ChatLine { name: "Seer".into(), recipient: recipient.into(), text: "nice dodge".into(), name_color: 0, text_color: 0, stars: 3, title: 0, hard: 0, at: 0, reply: false };
         let pieces = line("*Glass*").pieces("Me");
         assert_eq!(pieces[0].0, "[Scrying Glass] ");
         assert_eq!(pieces[1].0, "<Seer> ");
@@ -5513,7 +5516,7 @@ mod tests {
 
     #[test]
     fn chat_kinds_and_what_shows() {
-        let line = |name: &str, recipient: &str| ChatLine { name: name.into(), recipient: recipient.into(), text: "hi".into(), name_color: 0, text_color: 0, stars: -1, title: 0, at: 0, reply: false };
+        let line = |name: &str, recipient: &str| ChatLine { name: name.into(), recipient: recipient.into(), text: "hi".into(), name_color: 0, text_color: 0, stars: -1, title: 0, hard: 0, at: 0, reply: false };
         // the game's own: the server's notices, help, errors, NPCs and bosses, the Support Bot
         for name in ["", "&", "*Client*", "*Help*", "*Error*", "#The Warden of the Seal", "#Support Bot", "@Event"] {
             assert_eq!(kind_of(&line(name, "")), ChatKind::System, "{name}");
@@ -5651,6 +5654,7 @@ mod tests {
             text_color: 0,
             stars: -1,
             title: 0,
+            hard: 0,
             at: 0,
             reply: false,
         };
@@ -5676,6 +5680,7 @@ mod tests {
             text_color: 0,
             stars: -1,
             title: 0,
+            hard: 0,
             at: 0,
             reply: false,
         };

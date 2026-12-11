@@ -67,14 +67,30 @@ earns them as it goes, not only when it dies, and once earned they stay. Its car
 mark, and the rank tooltip on the character list counts all of yours. Its fame still counts for the
 ordinary Class Quests too.
 
-Marks never change your star's colour. They change its shape, for everyone to see:
+Marks never change your star's colour. They change its shape and the metal round it, for everyone
+to see: over your head, on your player card, in the party list and next to your name in chat.
 
 | You have | Your star |
 |---|---|
-| Any mark | an iron rim round it |
-| All five marks of a class (20,000 base fame) | five iron spikes between its points: **Ironclad** |
-| Every class at 8,000 | the rim becomes an iron crown |
+| Any mark | a rim round it |
+| All five marks of a class (20,000 base fame) | five spikes between its points: **Ironclad** |
+| Every class at 8,000 | a crown over its points |
 | Every class at 20,000 | a light runs round its edges: **Unbroken** |
+
+The rim, spikes and crown are drawn in a metal that climbs with all your marks, as a share of every
+mark there is (five for each class):
+
+| Your marks | The metal |
+|---|---|
+| Any | **Iron**, dark and plain |
+| 10% | **Bronze**, bevelled and lit from the top left |
+| 30% | **Silver**, with a glint sweeping round the rim |
+| 60% | **Gold**, with five rivets between the star's points |
+| Every mark of every class | **Platinum**, with a cold halo, a shimmer round the rim and twinkles on its spikes |
+
+With 30 classes that's 15, 45, 90 and 150 marks. Platinum needs every class finished, so it moves up
+when a class is added, as the white star does. The rank tooltip on the character list shows the
+metals, the marks each needs and the one you have.
 
 ## Quests and achievements
 

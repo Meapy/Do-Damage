@@ -193,40 +193,44 @@ namespace WorldServer.core.objects
             NameColor = 0xff2f00
         });
 
-        internal void GuildReceived(int objId, int stars, string from, string text) => Client.SendPacket(new Text()
+        internal void GuildReceived(int objId, int stars, string from, string text, int hard = 0) => Client.SendPacket(new Text()
         {
             ObjectId = objId,
             BubbleTime = 10,
             NumStars = stars,
+            HardMarks = hard,
             Name = from,
             Recipient = "*Guild*",
             Txt = text
         });
 
-        internal void AllReceived(int stars, string from, string text) => Client.SendPacket(new Text()
+        internal void AllReceived(int stars, string from, string text, int hard = 0) => Client.SendPacket(new Text()
         {
             ObjectId = -1,
             BubbleTime = 0,
             NumStars = stars,
+            HardMarks = hard,
             Name = from,
             Recipient = "*All*",
             Txt = text
         });
 
-        internal void HelpCallReceived(string from, int stars, string place) => Client.SendPacket(new Text()
+        internal void HelpCallReceived(string from, int stars, string place, int hard = 0) => Client.SendPacket(new Text()
         {
             ObjectId = -1,
             BubbleTime = 0,
             NumStars = stars,
+            HardMarks = hard,
             Name = from,
             Txt = $"is requesting help in {place}. Accept the call or /visit them, or click here to join and help."
         });
 
-        internal void PartyReceived(int objId, int stars, string from, string text) => Client.SendPacket(new Text()
+        internal void PartyReceived(int objId, int stars, string from, string text, int hard = 0) => Client.SendPacket(new Text()
         {
             ObjectId = objId,
             BubbleTime = 10,
             NumStars = stars,
+            HardMarks = hard,
             Name = from,
             Recipient = "*Party*",
             Txt = text
@@ -272,11 +276,12 @@ namespace WorldServer.core.objects
             NameColor = 0xF1C40F
         });
 
-        internal void TellReceived(int objId, int stars, int admin, string from, string to, string text) => Client.SendPacket(new Text()
+        internal void TellReceived(int objId, int stars, int admin, string from, string to, string text, int hard = 0) => Client.SendPacket(new Text()
         {
             ObjectId = objId,
             BubbleTime = 10,
             NumStars = stars,
+            HardMarks = hard,
             Name = from,
             Recipient = to,
             Txt = text
