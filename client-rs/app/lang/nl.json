@@ -2051,5 +2051,9 @@
 "COMMON": "GEWOON",
 "RARE": "ZELDZAAM",
 "CURSED": "VERVLOEKT",
-"LEGENDARY": "LEGENDARISCH"
+"LEGENDARY": "LEGENDARISCH",
+"Overflow": "Overvloed",
+"Drought": "Droogte",
+"A pickup every 8 seconds": "Elke 8 seconden een vondst",
+"No pickups, and half again the fame": "Geen vondsten, en de helft meer roem"
 }

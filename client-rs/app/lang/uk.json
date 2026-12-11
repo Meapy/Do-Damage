@@ -2051,5 +2051,9 @@
 "COMMON": "ЗВИЧАЙНИЙ",
 "RARE": "РІДКІСНИЙ",
 "CURSED": "ПРОКЛЯТИЙ",
-"LEGENDARY": "ЛЕГЕНДАРНИЙ"
+"LEGENDARY": "ЛЕГЕНДАРНИЙ",
+"Overflow": "Достаток",
+"Drought": "Посуха",
+"A pickup every 8 seconds": "Знахідка кожні 8 секунд",
+"No pickups, and half again the fame": "Жодних знахідок, зате в півтора раза більше слави"
 }

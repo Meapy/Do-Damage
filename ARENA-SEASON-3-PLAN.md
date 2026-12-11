@@ -188,9 +188,10 @@ Numbers are a first guess, to tune in testing.
 - [x] Every showdown opens with one legendary in the middle of the floor.
 - [x] Each stage leans to its own: the Molten Cross gives more Ember Hearts, the Tidal Ring and the
       Frostglass more Frost Crowns, the Isles and the Shattered Crown more Quicksilver.
-- [ ] Two new twists: **Overflow** (a pickup every 8 s) and **Drought** (none, and the wave pays
-      half again the fame). Both from wave 11. **Not done:** they change the Season 2 planner
-      (`ArenaPlanner`), which Season 3 doesn't otherwise touch; still to decide.
+- [x] Two new twists: **Overflow** (a pickup every 8 s, two more allowed on the floor) and
+      **Drought** (none, what's on the floor gone, and the wave pays half again the fame). Both
+      from wave 11 (`ArenaPlanner.PickTwist`, twists 8 and 9); no Drought in a showdown, which
+      keeps its legendary. A combined fight with both overflows.
 - [x] Each stage leans further than the plan said: every one of the 21 has a power it gives three
       times as often (`ArenaPickups.Leans`).
 

@@ -5124,6 +5124,8 @@ pub fn arena_twist_name(twist: u8) -> &'static str {
         5 => tr("Bounty"),
         6 => tr("Blessing"),
         7 => tr("Golden"),
+        8 => tr("Overflow"),
+        9 => tr("Drought"),
         _ => "",
     }
 }
@@ -5138,13 +5140,15 @@ pub fn arena_twist_help(twist: u8) -> &'static str {
         5 => tr("This wave pays twice the fame"),
         6 => tr("You hit harder and faster for 20 seconds"),
         7 => tr("This wave's loot isn't halved"),
+        8 => tr("A pickup every 8 seconds"),
+        9 => tr("No pickups, and half again the fame"),
         _ => "",
     }
 }
 
 /// A twist's colour: ember for the monsters' own, green for the players' gifts.
 fn arena_twist_color(twist: u8) -> u32 {
-    if matches!(twist, 5..=7) { color::GOOD } else { color::ACCENT_HI }
+    if matches!(twist, 5..=9) { color::GOOD } else { color::ACCENT_HI }
 }
 
 /// A round's title with its shape and twist after it: "The Snake Pit  ·  Boss Rush  ·  Elite".

@@ -37,10 +37,22 @@ namespace WorldServer.core.worlds.impl.doomed
 
         private long PickupNow => _time.TotalElapsedMs;
 
+        // the fight's pickup twist: Overflow (one every OverflowGapMs) or Drought (none); a combined
+        // fight with both overflows
+        private bool _overflow, _drought;
+
         // a fight begins: its first pickup soon; a Showdown's legendary in the middle at once
         private void StartPickups(IEnumerable<ArenaRound> rounds)
         {
-            _nextPickupAt = PickupNow + ArenaPickups.FirstMs;
+            _overflow = rounds.Any(r => r.Twist == ArenaTwist.Overflow);
+            _drought = !_overflow && rounds.Any(r => r.Twist == ArenaTwist.Drought);
+            _nextPickupAt = PickupNow + (_overflow ? ArenaPickups.OverflowGapMs / 2 : ArenaPickups.FirstMs);
+            if (_drought)
+            {
+                // a dry wave: what's on the floor goes too
+                ClearPickups();
+                return;
+            }
             if (rounds.Any(r => r.Format == ArenaFormat.Showdown))
             {
                 var power = ArenaPickups.Pick(Wave, Stage, _pickupRng, PickupRarity.Legendary);
@@ -64,14 +76,15 @@ namespace WorldServer.core.worlds.impl.doomed
                 if (!e.Dead && e.World == this)
                     continue;
                 _dropWatch.Remove(e);
-                if (fighting && _pickupRng.Next(boss ? ArenaPickups.BossOneIn : ArenaPickups.EliteOneIn) == 0)
+                if (fighting && !_drought && _pickupRng.Next(boss ? ArenaPickups.BossOneIn : ArenaPickups.EliteOneIn) == 0)
                     PutPickup(ArenaPickups.Pick(Wave, Stage, _pickupRng), e.X, e.Y, near: true);
             }
             // the next one due
-            if (fighting && now >= _nextPickupAt)
+            if (fighting && !_drought && now >= _nextPickupAt)
             {
-                _nextPickupAt = now + ArenaPickups.NextGapMs(_pickupRng);
-                if (_pickups.Count < ArenaPickups.MaxOnFloor(Players.Count) && FreeSpot() is { } spot)
+                _nextPickupAt = now + (_overflow ? ArenaPickups.OverflowGapMs : ArenaPickups.NextGapMs(_pickupRng));
+                var most = ArenaPickups.MaxOnFloor(Players.Count) + (_overflow ? ArenaPickups.OverflowMore : 0);
+                if (_pickups.Count < most && FreeSpot() is { } spot)
                     PutPickup(ArenaPickups.Pick(Wave, Stage, _pickupRng), spot.X + 0.5f, spot.Y + 0.5f, near: false);
             }
             // taken, or faded

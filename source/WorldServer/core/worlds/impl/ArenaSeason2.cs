@@ -45,6 +45,10 @@ namespace WorldServer.core.worlds.impl
         Blessing = 6,
         // the wave's loot isn't halved
         Golden = 7,
+        // (Season 3's pickups, ArenaPickups) a pickup every OverflowGapMs
+        Overflow = 8,
+        // no pickups at all, and the wave pays half again the fame
+        Drought = 9,
     }
 
     public sealed class ArenaEncounter
@@ -164,6 +168,8 @@ namespace WorldServer.core.worlds.impl
         // ---- twists ----
         public const int TwistFromWave = 6;
         public const int BlessingMs = 20000;
+        // the pickups' twists, Overflow and Drought: not before this wave
+        public const int PickupTwistsFromWave = 11;
 
         public static double TwistChance(int wave) =>
             wave < TwistFromWave ? 0 : wave >= 40 ? 1 : Math.Min(0.6, 0.2 + 0.012 * (wave - TwistFromWave));
@@ -430,6 +436,14 @@ namespace WorldServer.core.worlds.impl
                 twists.Remove(ArenaTwist.Swarm);
             if (format == ArenaFormat.Horde)
                 twists.Remove(ArenaTwist.Swarm);
+            // the pickups' twists only once pickups can be rare; a showdown keeps its legendary
+            if (wave < ArenaSeason2.PickupTwistsFromWave)
+            {
+                twists.Remove(ArenaTwist.Overflow);
+                twists.Remove(ArenaTwist.Drought);
+            }
+            if (format == ArenaFormat.Showdown)
+                twists.Remove(ArenaTwist.Drought);
             return twists[_rng.Next(twists.Count)];
         }
 

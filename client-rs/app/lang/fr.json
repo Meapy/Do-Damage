@@ -2051,5 +2051,9 @@
 "COMMON": "COMMUN",
 "RARE": "RARE",
 "CURSED": "MAUDIT",
-"LEGENDARY": "LÉGENDAIRE"
+"LEGENDARY": "LÉGENDAIRE",
+"Overflow": "Profusion",
+"Drought": "Sécheresse",
+"A pickup every 8 seconds": "Un bonus toutes les 8 secondes",
+"No pickups, and half again the fame": "Aucun bonus, mais moitié plus de gloire"
 }

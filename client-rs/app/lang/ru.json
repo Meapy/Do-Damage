@@ -2051,5 +2051,9 @@
 "COMMON": "ОБЫЧНЫЙ",
 "RARE": "РЕДКИЙ",
 "CURSED": "ПРОКЛЯТЫЙ",
-"LEGENDARY": "ЛЕГЕНДАРНЫЙ"
+"LEGENDARY": "ЛЕГЕНДАРНЫЙ",
+"Overflow": "Изобилие",
+"Drought": "Засуха",
+"A pickup every 8 seconds": "Находка каждые 8 секунд",
+"No pickups, and half again the fame": "Никаких находок, зато в полтора раза больше славы"
 }

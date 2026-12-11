@@ -2051,5 +2051,9 @@
 "COMMON": "SIRADAN",
 "RARE": "NADİR",
 "CURSED": "LANETLİ",
-"LEGENDARY": "EFSANEVİ"
+"LEGENDARY": "EFSANEVİ",
+"Overflow": "Bolluk",
+"Drought": "Kuraklık",
+"A pickup every 8 seconds": "Her 8 saniyede bir ganimet",
+"No pickups, and half again the fame": "Ganimet yok, ama bir buçuk kat şöhret"
 }

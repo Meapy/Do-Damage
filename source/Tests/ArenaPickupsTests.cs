@@ -77,6 +77,22 @@ namespace Tests
         }
 
         [Fact]
+        public void ThePickupTwistsComeFromWaveEleven()
+        {
+            var seen = new System.Collections.Generic.HashSet<ArenaTwist>();
+            for (var seed = 0; seed < 20; seed++)
+            {
+                var planner = new ArenaPlanner(new Random(seed));
+                for (var wave = 1; wave <= 80; wave++)
+                    seen.Add(planner.Round(wave).Twist);
+            }
+            Assert.Contains(ArenaTwist.Overflow, seen);
+            Assert.Contains(ArenaTwist.Drought, seen);
+            Assert.Equal("Overflow", WorldServer.core.worlds.impl.doomed.DoomedBattleArena.TwistName(ArenaTwist.Overflow));
+            Assert.Equal("Drought", WorldServer.core.worlds.impl.doomed.DoomedBattleArena.TwistName(ArenaTwist.Drought));
+        }
+
+        [Fact]
         public void PickupsLieOnlyOnGoodGround()
         {
             var tiles = Data.Value.Tiles.Values;

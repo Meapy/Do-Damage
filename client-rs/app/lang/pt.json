@@ -2051,5 +2051,9 @@
 "COMMON": "COMUM",
 "RARE": "RARO",
 "CURSED": "AMALDIÇOADO",
-"LEGENDARY": "LENDÁRIO"
+"LEGENDARY": "LENDÁRIO",
+"Overflow": "Fartura",
+"Drought": "Seca",
+"A pickup every 8 seconds": "Um bônus a cada 8 segundos",
+"No pickups, and half again the fame": "Nenhum bônus, e metade a mais de fama"
 }

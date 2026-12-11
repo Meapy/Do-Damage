@@ -206,6 +206,12 @@ namespace WorldServer.core.worlds.impl
         // the wait before the next pickup in a fight
         public static int NextGapMs(Random rng) => rng.Next(EveryMinMs, EveryMaxMs + 1);
 
+        // the Overflow twist: one every 8 s, and room for two more on the floor
+        public const int OverflowGapMs = 8000;
+        public const int OverflowMore = 2;
+        // the Drought twist: the wave's fame pot, half again
+        public const double DroughtFame = 1.5;
+
         // ground a pickup may lie on: walkable, not hurting, not slowing or sinking, not ice
         public static bool GoodGround(Shared.resources.TileDesc t) =>
             t != null && !t.NoWalk && !t.Damaging && !t.Sink && !t.Sinking && (t.Speed <= 0 || t.Speed >= 1)

@@ -2051,5 +2051,9 @@
 "COMMON": "COMÚN",
 "RARE": "RARO",
 "CURSED": "MALDITO",
-"LEGENDARY": "LEGENDARIO"
+"LEGENDARY": "LEGENDARIO",
+"Overflow": "Abundancia",
+"Drought": "Sequía",
+"A pickup every 8 seconds": "Un objeto cada 8 segundos",
+"No pickups, and half again the fame": "Sin objetos, y la mitad más de fama"
 }

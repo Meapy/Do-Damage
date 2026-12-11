@@ -2051,5 +2051,9 @@
 "COMMON": "GEWÖHNLICH",
 "RARE": "SELTEN",
 "CURSED": "VERFLUCHT",
-"LEGENDARY": "LEGENDÄR"
+"LEGENDARY": "LEGENDÄR",
+"Overflow": "Überfluss",
+"Drought": "Dürre",
+"A pickup every 8 seconds": "Alle 8 Sekunden ein Fund",
+"No pickups, and half again the fame": "Keine Funde, dafür anderthalbfacher Ruhm"
 }

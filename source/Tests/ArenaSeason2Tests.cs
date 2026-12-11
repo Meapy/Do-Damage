@@ -118,6 +118,11 @@ namespace Tests
                     Assert.Equal(ArenaTwist.None, r.Twist);
                 if (wave >= 40)
                     Assert.NotEqual(ArenaTwist.None, r.Twist);
+                // the pickups' twists (Season 3): not before pickups can be rare, no Drought in a showdown
+                if (wave < ArenaSeason2.PickupTwistsFromWave)
+                    Assert.True(r.Twist is not (ArenaTwist.Overflow or ArenaTwist.Drought), $"wave {wave}: {r.Twist}");
+                if (r.Format == ArenaFormat.Showdown)
+                    Assert.NotEqual(ArenaTwist.Drought, r.Twist);
                 // a horde has no boss, a boss rush brings three one after another, any other round a boss at least
                 switch (r.Format)
                 {

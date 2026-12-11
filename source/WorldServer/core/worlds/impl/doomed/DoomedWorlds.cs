@@ -912,6 +912,8 @@ namespace WorldServer.core.worlds.impl.doomed
             ArenaTwist.Bounty => "Bounty",
             ArenaTwist.Blessing => "Blessing",
             ArenaTwist.Golden => "Golden",
+            ArenaTwist.Overflow => "Overflow",
+            ArenaTwist.Drought => "Drought",
             _ => "",
         };
 
@@ -1305,13 +1307,15 @@ namespace WorldServer.core.worlds.impl.doomed
                 }
                 Wave++;
                 // each wave's fame pot, as one by one: after a combined fight, the waves it took in
-                // too; a Bounty wave's twice over
+                // too; a Bounty wave's twice over, a Drought's half again
                 var pot = 0;
                 for (; _paidWave < Wave; _paidWave++)
                 {
                     var wavePot = ArenaPools.WavePot(_paidWave + 1, Players.Count, FameRate);
                     if (_paidWave >= 1 && _planner.Round(_paidWave).Twist == ArenaTwist.Bounty)
                         wavePot *= 2;
+                    if (_paidWave >= 1 && _planner.Round(_paidWave).Twist == ArenaTwist.Drought)
+                        wavePot = (int)Math.Round(wavePot * ArenaPickups.DroughtFame);
                     pot += wavePot;
                 }
                 foreach (var p in Players.Values)
