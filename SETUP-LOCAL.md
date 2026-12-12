@@ -2006,7 +2006,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   feeds it, to its size's last level (Tiny 10 to Oryx 30); damage 60% to 120% of its kit's,
   healing up to 160%, drawn up to a quarter bigger. Food: treats, gear (untiered by its bag's
   rarity, Ascended highest), potions, shards and other pets' generators (`PetFood`). Feeding costs
-  fame (`PetLevels.FameCost`: 3 per 100 food at level 1, 15% more a level), and the account's pen
+  fame (`PetLevels.FameCost`: 6 per 100 food at level 1, 15% more a level; 3 before 2.7.4), and the account's pen
   (`DbAccount.PenSize`) feeds only the sizes bought, Tiny free, then for fame or gold
   (`PetLevels.PenPrice`). The pet's food lives on the character (`petXp`) or its generator's data
   (`ItemData.PetXp`); pets raised before levels were turned into food once

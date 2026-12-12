@@ -227,10 +227,10 @@ pub fn effective_dps(dps: f32, level: i32, max: i32, base_max: i32) -> i32 {
     ((dps * damage_scale(level, max, base_max) * EFFECTIVENESS) as f64).round_ties_even() as i32
 }
 
-const FAME_PER_FOOD: f64 = 0.03;
+const FAME_PER_FOOD: f64 = 0.06;
 const FAME_GROWTH: f64 = 0.15;
 
-/// The fame `food` costs a pet that has eaten `xp`: 3 for each 100 food it eats at level 1, 15%
+/// The fame `food` costs a pet that has eaten `xp`: 6 for each 100 food it eats at level 1, 15%
 /// more at each level after, only what it eats (none past its last level), rounded up.
 pub fn fame_cost(xp: i32, food: i32, max: i32) -> i32 {
     if max <= 1 || food <= 0 {
@@ -443,13 +443,13 @@ mod tests {
 
     #[test]
     fn feeding_costs_more_fame_as_the_pet_grows() {
-        assert_eq!(fame_cost(0, 30, 30), 1);
+        assert_eq!(fame_cost(0, 30, 30), 2);
         assert_eq!(fame_cost(0, 1500, 1), 0);
         assert_eq!(fame_cost(xp_at(30), 5000, 30), 0);
-        assert!((45..=75).contains(&fame_cost(0, 1500, 30)));
-        assert!((210..=270).contains(&fame_cost(xp_at(28), 1500, 30)));
-        assert!((170..=200).contains(&fame_cost(0, i32::MAX / 2, 10)));
-        assert!((6600..=7000).contains(&fame_cost(0, i32::MAX / 2, 30)));
+        assert!((90..=150).contains(&fame_cost(0, 1500, 30)));
+        assert!((420..=540).contains(&fame_cost(xp_at(28), 1500, 30)));
+        assert!((340..=400).contains(&fame_cost(0, i32::MAX / 2, 10)));
+        assert!((13200..=14000).contains(&fame_cost(0, i32::MAX / 2, 30)));
     }
 
     #[test]

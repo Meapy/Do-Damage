@@ -17,7 +17,8 @@ the Arena island. Talk to him to:
 
 - **Feed your pet** anything you carry: treats, gear, potions or other pets' generators. Pick as many
   as you like and he says how much food it comes to and the level it takes your pet to. Feeding
-  costs a little fame, more as your pet gets stronger.
+  costs fame: 6 for each 100 food at level 1, and more as your pet gets stronger. Pet Biscuits, Hearty
+  Pet Stews and Royal Pet Feasts cost none.
 - **Grow your pet** to the next size once it's at its size's last level. A bigger pet goes to higher
   levels and hits harder.
 - **Grow your pen** to feed bigger pets. Every pen feeds Tiny pets; each bigger size is bought once.

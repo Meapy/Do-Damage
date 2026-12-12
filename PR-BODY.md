@@ -19,6 +19,9 @@ Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land 
 ### Hard Mode
 - **More Necromantic Relics:** Elder bosses drop them 1.5 times as often for Hard Mode characters, before their loot boosts. The class page's list of what Hard Mode gains says so.
 
+### Pets
+- **Feeding costs twice the fame:** the Pen Keeper now asks 6 fame for each 100 food at level 1 (was 3), still rising as your pet levels. Feeding a pet from level 1 to its last comes to about 370 fame for a Tiny one and 13,640 for a Huge one. Pet Biscuits, Hearty Pet Stews and Royal Pet Feasts still cost none, and growing a pet or the pen costs what it did.
+
 ## Details
 
 ### The Arena's Season 3 roster, the Ringborn and the curve
@@ -55,6 +58,12 @@ The relic drops in an ethereal bag, so Hard Mode's doubled white bags never cove
 - **Files:** `HardMode.cs`, `HardModeRules.cs`, `Loots.cs`, `HardModeTests.cs`; `screens.rs` and the ten language files (the class page's line); `website/wiki/hard-mode.md`.
 - **Deploys:** world server, and a client release for the class page's line. Nobody is disconnected; no Redis change.
 
+### Feeding pets costs twice the fame
+`PetLevels.FamePerFood` is 0.06 (was 0.03); the 15% more a level is unchanged, and so are the prices of growing a pet and the pen.
+
+- **Files:** `PetLevels.cs` and the client's copy in `petlevels.rs`, with both sides' tests; `website/wiki/pets.md`, `SETUP-LOCAL.md`, `client-rs/CHANGELOG.md`.
+- **Deploys:** world server and a client release together: an older client's Pen Keeper window shows the old, lower cost, while the server takes the new one. Nobody is disconnected; no Redis change.
+
 ## Checks
 
 - **The Arena:** `dotnet test source/Tests` passes, with `ArenaRoundsTests` checking that every monster has a behaviour, that boss health and numbers rise with the waves, and that Axiom comes at waves 50 and 100 and nowhere else. `tools/check_shoot_projectiles.py`: no mismatches. The client's 188 tests pass and the wiki builds.
@@ -63,3 +72,4 @@ The relic drops in an ethereal bag, so Hard Mode's doubled white bags never cove
 - Phone play: the freeze and the misplaced presses were reproduced on the released client with an emulated iPhone (headless Edge, real touch events, the calls iPhones lack removed), and are gone on the new one. On an isolated stack: a play-through on an emulated iPhone and a slowed Android (ability, potions, ping, menu, chat, vault, card, quest log, three fingers at once, turning the phone), all 30 classes' abilities tapped, dragged and held, and a fight in the Godlands, with no frame lost. The client's 190 tests pass. Not tried on a real iPhone.
 - Necromantic Relics: `HardModeTests.WhiteBagsAndRelicsDropMoreOften` checks the relic's 1.5, a white bag's 2 and no change for another ethereal item; `dotnet test source/Tests` (784) and `cargo test -p bsk-client` (190) pass. Not farmed in game.
 - `dotnet test source/Tests`: 783 passed; `tools/build_wiki.py` builds. Not tried in game: a new Sharklord's starting gear.
+- Pet feeding: `dotnet test source/Tests` (784) and the client's `petlevels` tests pass with the doubled numbers on both sides, and the wiki builds. Not fed in game.

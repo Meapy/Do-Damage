@@ -17,6 +17,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Hard Mode
 - **More Necromantic Relics:** Elder bosses drop them 1.5 times as often for Hard Mode characters.
 
+### Pets
+- **Feeding costs twice the fame:** the Pen Keeper now asks 6 fame for each 100 food at level 1 (was 3), still rising as your pet levels. Pet Biscuits, Hearty Pet Stews and Royal Pet Feasts still cost none.
+
 ### Phones and tablets
 - **No more freezing on iPhones and iPads:** pressing your ability, a potion or any other round button could stop the game for good. It doesn't any more.
 - **Presses land where you tap from the start:** you no longer have to turn the phone upright and back first. The first tap on Chat opens it, and signing in by touch types into the box you tapped.
