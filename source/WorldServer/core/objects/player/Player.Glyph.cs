@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Shared.resources;
 using WorldServer.core.net.datas;
 using WorldServer.core.net.stats;
@@ -25,6 +26,17 @@ namespace WorldServer.core.objects
     // ten a second, so a line passing within GlyphReach of itself counts as crossed. A teleport or
     // another world breaks it.
     //
+    // The untiered quills (0x5835-0x5838) change how it's drawn, by attributes:
+    //  - glyphs, step, more (the Plumed Serpent's, from Mixcoatl): a line of more glyphs, each
+    //    adding `more` seconds to it and hitting `step` percent harder; the last is the Grand Glyph.
+    //  - lineDamage (the Devil's Signature, from the Elder Abyss's Malphas): the ground walked burns
+    //    for CinderMs, glyph or no glyph, hurting what stands on it every GlyphPulseMs.
+    //  - pulseDamage, linger (Nevermore, from the Ghost of Skuld): a closed glyph stays `linger`
+    //    seconds as a pool of ink, hurting and Slowing what's in it every GlyphPulseMs.
+    //  - amount, range (the Last Archivist's, from Avalon): a closed glyph heals everyone within
+    //    `range` of its middle, those standing in it twice as much.
+    //  - look: which of QuillColors and the client's looks it has.
+    //
     // While drawing, the stat (StatDataType.Glyph, GlyphStat) goes to everyone: the Rust client
     // draws the line itself, from where it saw the Adept walk (particles/glyph.rs). A closed glyph
     // is a Relic look: LOOK_GLYPH (pos1 where the line crossed, Duration how much line it took, in
@@ -34,6 +46,7 @@ namespace WorldServer.core.objects
     {
         public const int QuillSlotType = 138;
         public const int LOOK_GLYPH = 125, LOOK_GLYPH_FADE = 126;
+        // the tiered quills'; an untiered one may say otherwise (ActivateEffect.Glyphs, StepPercent)
         public const int GlyphMax = 3;
         public const int GlyphStepPercent = 30, GlyphKnotPercent = 60;
         public const float GlyphMinLine = 7, GlyphMinArea = 1.5f;
@@ -45,12 +58,18 @@ namespace WorldServer.core.objects
         public const float GlyphLeap = 8;
         // the glyph flares this long before it strikes
         public const int GlyphStrikeMs = 120;
+        // how often burning ground and ink hurt, how near burning ground an enemy is on it, and how
+        // long the ground burns
+        public const int GlyphPulseMs = 500, CinderMs = 3000;
+        public const float CinderReach = 0.6f;
 
-        // the quills' colours by tier; glyph.rs knows them too
+        // the quills' colours: T0 to T8, then the untiered ones' looks (9 the Plumed Serpent's, 10 the
+        // Devil's Signature, 11 Nevermore, 12 the Last Archivist's); glyph.rs knows them too
         public static readonly uint[] QuillColors =
         {
             0xFFC8D8FF, 0xFF8FE0C8, 0xFFFFB870, 0xFF70C8FF, 0xFFC890FF,
             0xFFFF80B0, 0xFF70FFD0, 0xFFFFD860, 0xFFB8A0FF,
+            0xFF38E070, 0xFFFF4A28, 0xFF8068E0, 0xFFFFF0C8,
         };
 
         // The line of light as it's drawn: the points walked, oldest first, at most Reach long.
@@ -216,30 +235,56 @@ namespace WorldServer.core.objects
             return turns != 0;
         }
 
-        // What the `closed`-th glyph of a cast does (1 to GlyphMax), in percent of the quill's
-        // damage; 0 a line tied off.
-        public static int GlyphPercent(int closed) =>
-            closed <= 0 ? GlyphKnotPercent : 100 + GlyphStepPercent * (Math.Min(closed, GlyphMax) - 1);
+        // What the `closed`-th glyph of a cast does (from 1), in percent of the quill's damage; 0 a
+        // line tied off.
+        public static int GlyphPercent(int closed, int step = GlyphStepPercent) =>
+            closed <= 0 ? GlyphKnotPercent : 100 + step * (closed - 1);
 
-        // The stat while drawing: 1 + 2 x the glyphs closed + 8 x the tier + 256 x how long the
-        // line may be, in tiles.
-        public static int GlyphStat(int closed, int tier, float reach) =>
-            1 + 2 * Math.Clamp(closed, 0, GlyphMax) + 8 * Math.Clamp(tier, 0, 15) + 256 * (int)MathF.Round(reach);
+        // The stat while drawing, in bits: 0 set, 1-3 the glyphs closed, 4-7 the quill's look (its
+        // tier), 8-15 how long the line may be in tiles, 16 whether the next is the Grand Glyph,
+        // 17-24 the time left as it was sent, in tenths of a second.
+        public static int GlyphStat(int closed, int look, float reach, bool grandNext, long left) =>
+            1 | Math.Clamp(closed, 0, 7) << 1 | Math.Clamp(look, 0, 15) << 4 | Math.Clamp((int)MathF.Round(reach), 0, 255) << 8
+            | (grandNext ? 1 << 16 : 0) | (int)Math.Clamp(left / 100, 0, 255) << 17;
 
-        // The look's ObjectType: the tier + 16 x which glyph it was (0 a line tied off).
-        public static ushort GlyphLookCode(int tier, int closed) =>
-            (ushort)(Math.Clamp(tier, 0, 15) + 16 * Math.Clamp(closed, 0, GlyphMax));
+        // The look's ObjectType: the quill's look + 16 x which glyph it was (0 a line tied off) + 128
+        // for the Grand Glyph.
+        public static ushort GlyphLookCode(int look, int closed, bool grand) =>
+            (ushort)(Math.Clamp(look, 0, 15) | Math.Clamp(closed, 0, 7) << 4 | (grand ? 128 : 0));
+
+        // ground an Adept's line set burning, from one Move to the next
+        public readonly struct Cinder
+        {
+            public readonly (float X, float Y) A, B;
+            public readonly long Until;
+
+            public Cinder((float X, float Y) a, (float X, float Y) b, long until)
+            {
+                (A, B, Until) = (a, b, until);
+            }
+
+            public bool Burns(float x, float y) => Dist((x, y), Nearest((x, y), A, B)) <= CinderReach;
+        }
 
         private sealed class Drawing
         {
             public World World;
             public GlyphLine Line;
-            public int Damage, Tier, Closed;
+            public int Damage, Look, Closed, Most, Step, More;
+            public int LineDamage, PulseDamage, Linger, Heal;
+            public float HealRange;
             public uint Color;
             public long Until;
+
+            public int Stat => GlyphStat(Closed, Look, Line.Reach, Closed == Most - 1, Until - Now);
         }
 
         private Drawing _drawing;
+        // the ground still burning behind a Devil's Signature, what it does and when it next does
+        private readonly List<Cinder> _cinders = new List<Cinder>();
+        private World _cinderWorld;
+        private int _cinderDamage;
+        private long _cinderNext;
         private StatTypeValue<int> _glyph;
         // the line being drawn (GlyphStat; 0 none)
         public int Glyph
@@ -259,8 +304,8 @@ namespace WorldServer.core.objects
                 Mana = Math.Min(Mana + item.MpCost, Stats[1]);
                 return;
             }
-            // an untiered quill looks as grand as the last tier
-            var tier = item.Tier < 0 ? QuillColors.Length - 1 : Math.Clamp(item.Tier, 0, QuillColors.Length - 1);
+            // (an untiered quill with no look of its own has the last tier's)
+            var look = Math.Clamp(eff.Look >= 0 ? eff.Look : item.Tier >= 0 ? item.Tier : 8, 0, QuillColors.Length - 1);
             var ms = eff.DurationMS > 0 ? eff.DurationMS : 4000;
             var reach = eff.MaximumDistance > 0 ? eff.MaximumDistance : 16;
             _drawing = new Drawing
@@ -268,12 +313,20 @@ namespace WorldServer.core.objects
                 World = world,
                 Line = new GlyphLine(X, Y, reach),
                 Damage = AbilityDamage(eff.ImpactDamage),
-                Tier = tier,
-                Color = QuillColors[tier],
+                Look = look,
+                Most = Math.Clamp(eff.Glyphs, 1, 7),
+                Step = eff.StepPercent,
+                More = eff.MoreMS,
+                LineDamage = AbilityDamage(eff.LineDamage),
+                PulseDamage = AbilityDamage(eff.PulseDamage),
+                Linger = eff.LingerMS,
+                Heal = eff.Amount,
+                HealRange = eff.Range,
+                Color = QuillColors[look],
                 Until = Now + ms,
             };
             ApplyConditionEffect(ConditionEffectIndex.Speedy, ms);
-            Glyph = GlyphStat(0, tier, reach);
+            Glyph = _drawing.Stat;
         }
 
         // the Adept's Move put them here
@@ -288,15 +341,29 @@ namespace WorldServer.core.objects
                 BreakGlyph();
                 return;
             }
+            if (d.LineDamage > 0 && Dist(d.Line.Points[^1], (X, Y)) > 0.05f)
+            {
+                if (_cinderWorld != World)
+                    _cinders.Clear();
+                (_cinderWorld, _cinderDamage) = (World, d.LineDamage);
+                _cinders.Add(new Cinder(d.Line.Points[^1], (X, Y), Now + CinderMs));
+            }
             var loop = d.Line.Walk(X, Y);
             if (loop == null)
                 return;
             d.Closed++;
             CloseGlyph(d, loop, d.Closed);
-            if (d.Closed >= GlyphMax)
+            if (d.Closed >= d.Most)
+            {
                 EndGlyph();
-            else
-                Glyph = GlyphStat(d.Closed, d.Tier, d.Line.Reach);
+                return;
+            }
+            if (d.More > 0)
+            {
+                d.Until += d.More;
+                ApplyConditionEffect(ConditionEffectIndex.Speedy, (int)(d.Until - Now));
+            }
+            Glyph = d.Stat;
         }
 
         private void EndGlyph()
@@ -305,9 +372,11 @@ namespace WorldServer.core.objects
             Glyph = 0;
         }
 
-        // Every tick: the line ends when its time is up, tied off if no glyph was closed.
-        private void GlyphTick()
+        // Every tick: the line ends when its time is up, tied off if no glyph was closed; and the
+        // ground it set burning burns.
+        private void GlyphTick(ref TickTime time)
         {
+            CinderTick(ref time);
             var d = _drawing;
             if (d == null)
                 return;
@@ -326,6 +395,29 @@ namespace WorldServer.core.objects
             EndGlyph();
         }
 
+        private void CinderTick(ref TickTime time)
+        {
+            if (_cinders.Count == 0)
+                return;
+            if (World != _cinderWorld || Dead)
+            {
+                _cinders.Clear();
+                return;
+            }
+            if (Now < _cinderNext)
+                return;
+            _cinderNext = Now + GlyphPulseMs;
+            _cinders.RemoveAll(c => c.Until < Now);
+            if (_cinders.Count == 0)
+                return;
+            var (cx, cy, reach) = (_cinders.Average(c => c.B.X), _cinders.Average(c => c.B.Y), 0f);
+            foreach (var c in _cinders)
+                reach = Math.Max(reach, Math.Max(Dist((cx, cy), c.A), Dist((cx, cy), c.B)));
+            foreach (var e in EnemiesNear(cx, cy, reach + CinderReach))
+                if (_cinders.Exists(c => c.Burns(e.X, e.Y)))
+                    RelicDamage(e, _cinderDamage, ref time, false);
+        }
+
         // a teleport: the line is broken where they left
         private void BreakGlyph()
         {
@@ -337,12 +429,15 @@ namespace WorldServer.core.objects
             EndGlyph();
         }
 
-        // A glyph closed (`closed` which one of the cast, 0 a line tied off): everything in it struck.
+        // A glyph closed (`closed` which one of the cast, 0 a line tied off): everything in it struck, and
+        // whatever else the quill's glyphs do.
         private void CloseGlyph(Drawing d, List<(float X, float Y)> loop, int closed)
         {
             // where it crossed is the loop's first point; a line tied off ends where the Adept is
             GlyphLook(d, LOOK_GLYPH, closed > 0 ? loop[0] : loop[^1], MathF.Sqrt(GlyphArea(loop) / MathF.PI), GlyphLength(loop, closed > 0), closed);
-            var damage = d.Damage * GlyphPercent(closed) / 100;
+            var percent = GlyphPercent(closed, d.Step);
+            var damage = d.Damage * percent / 100;
+            var grand = closed >= d.Most;
             var (cx, cy, reach) = (0f, 0f, 0f);
             foreach (var p in loop)
                 (cx, cy) = (cx + p.X / loop.Count, cy + p.Y / loop.Count);
@@ -359,10 +454,31 @@ namespace WorldServer.core.objects
                     if (enemy.Dead || enemy.World == null)
                         return;
                     enemy.ApplyConditionEffect(ConditionEffectIndex.Slowed, GlyphSlowMs);
-                    if (closed >= GlyphMax)
+                    if (grand)
                         enemy.ApplyConditionEffect(ConditionEffectIndex.ArmorBroken, GlyphBreakMs);
                     RelicDamage(enemy, damage, ref t, false);
                 });
+            }
+            // a pool of ink left where it was
+            if (d.PulseDamage > 0)
+                for (var at = GlyphPulseMs; at <= d.Linger; at += GlyphPulseMs)
+                    After(GlyphStrikeMs + at, (w, t) =>
+                    {
+                        foreach (var e in EnemiesNear(cx, cy, reach + GlyphEdge))
+                            if (GlyphHolds(loop, e.X, e.Y))
+                            {
+                                e.ApplyConditionEffect(ConditionEffectIndex.Slowed, GlyphPulseMs + 300);
+                                RelicDamage(e, d.PulseDamage * percent / 100, ref t, false);
+                            }
+                    });
+            // everyone near healed, those in it twice as much (the Adept too: they've just
+            // crossed its edge, which GlyphHolds counts as in)
+            if (d.Heal > 0)
+            {
+                foreach (var p in d.World.Players.Values)
+                    if (!p.Dead && p.DistTo(cx, cy) <= d.HealRange)
+                        ActivateHealHp(p, d.Heal * percent / 100 * (GlyphHolds(loop, p.X, p.Y) ? 2 : 1), false, this);
+                HealTurrets(cx, cy, d.HealRange, d.Heal * percent / 100);
             }
         }
 
@@ -377,7 +493,7 @@ namespace WorldServer.core.objects
                 Pos2 = new Position(radius, look),
                 Color = new ARGB(d.Color),
                 Duration = (int)MathF.Round(line * 100),
-                ObjectType = GlyphLookCode(d.Tier, closed),
+                ObjectType = GlyphLookCode(d.Look, closed, closed >= d.Most),
                 SourceId = Id,
             }, ref pos);
         }

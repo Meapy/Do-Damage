@@ -650,7 +650,7 @@ namespace WorldServer.core.objects
                 TributeTick();
                 FrenzyTick();
                 FoldTick(ref time);
-                GlyphTick();
+                GlyphTick(ref time);
                 SongTick(ref time);
                 LastBreath();
                 UpdateStatTones();

@@ -149,6 +149,9 @@ pub enum Cue {
     Sour { beat: i32 },
     /// The Finale, `streak` Perfect notes in a row leading to it.
     Finale { streak: u32, tier: u8, other: bool },
+    /// An Adept's glyph closing, the `closed`-th of their line (0 a line tied off): the harp the
+    /// song is played on does for the quill's light too.
+    Glyph { closed: i32, grand: bool, other: bool },
 }
 
 impl Cue {
@@ -160,6 +163,8 @@ impl Cue {
             Cue::Note { other: true, .. } | Cue::Finale { other: true, .. } => "lute/other",
             Cue::Note { .. } | Cue::Sour { .. } => "lute/note",
             Cue::Finale { .. } => "lute/finale",
+            Cue::Glyph { other: true, .. } => "glyph/other",
+            Cue::Glyph { .. } => "glyph",
         }
     }
 
@@ -171,6 +176,8 @@ impl Cue {
             Cue::Note { .. } => 0.9,
             Cue::Sour { .. } => 0.6,
             Cue::Finale { .. } => 0.95,
+            Cue::Glyph { other: true, .. } => 0.25,
+            Cue::Glyph { .. } => 0.7,
         }
     }
 
@@ -182,6 +189,7 @@ impl Cue {
             Cue::Note { grade: 0, beat, .. } | Cue::Sour { beat } => sour(bank, beat),
             Cue::Note { beat, grade, step, streak, .. } => note(bank, beat, grade, step, streak),
             Cue::Finale { streak, .. } => finale(bank, streak),
+            Cue::Glyph { closed, grand, .. } => glyph(bank, closed, grand),
         }
     }
 }
@@ -438,6 +446,31 @@ fn finale(bank: &Bank, streak: u32) -> Vec<f32> {
     m.finish()
 }
 
+/// A glyph closing: a quick run up the harp, a step higher for each one of the line, the
+/// glockenspiel on its last note; the Grand Glyph's runs on to the top, over a drum and the bell tree.
+fn glyph(bank: &Bank, closed: i32, grand: bool) -> Vec<f32> {
+    // D major with no fourth or seventh: any of it sounds well over any music
+    const STEPS: [i32; 14] = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31];
+    let mut m = Mix::new(bank, if grand { 3400.0 } else { 1900.0 });
+    let from = closed.clamp(0, 6) as usize;
+    let notes = if grand { 8 } else if closed == 0 { 2 } else { 3 };
+    for i in 0..notes {
+        let step = STEPS[(from + i * if grand { 1 } else { 2 }).min(STEPS.len() - 1)];
+        let at = 45.0 * i as f32;
+        m.harp(at, KEY + 12 + step, 0.4);
+        if i + 1 == notes && closed > 0 {
+            m.glock(at, KEY + 24 + step % 12, if grand { 0.2 } else { 0.13 });
+        }
+    }
+    if grand {
+        m.harp(0.0, KEY - 12, 0.4);
+        m.drum(0.0, "bass_drum", 0.5);
+        m.drum(120.0, "bell_tree", 0.25);
+    }
+    m.room(0.18);
+    m.finish()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -503,6 +536,9 @@ mod tests {
             Cue::Note { beat: 5, grade: 0, step: 0, streak: 0, tier: 0, other: false },
             Cue::Sour { beat: 1 },
             Cue::Finale { streak: 6, tier: 8, other: false },
+            Cue::Glyph { closed: 0, grand: false, other: false },
+            Cue::Glyph { closed: 4, grand: false, other: false },
+            Cue::Glyph { closed: 5, grand: true, other: false },
         ];
         for c in cues {
             let s = c.render(&b);

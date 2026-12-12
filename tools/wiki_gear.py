@@ -666,13 +666,15 @@ class Gear:
                     % (n("maxDistance", "6"), n("totalDamage"), n("impactDamage"), n("radius"), n("amount"), n("range")))
         if e == "DrawGlyph":
             # an Adept's quill (Player.Glyph.cs): GlyphMax, GlyphStepPercent, GlyphKnotPercent,
-            # GlyphMinLine, GlyphSlowMs and GlyphBreakMs
+            # GlyphMinLine, GlyphSlowMs and GlyphBreakMs; an untiered one's twist is its EffectInfo
+            count = int(n("glyphs", "3"))
             return ("leaves a line of light where you run for %ss, its last %s tiles, and makes you Speedy. Cross your "
                     "own line, with at least 7 tiles of it in the loop, and it closes into a glyph: %s damage to every "
-                    "enemy inside, Slowed for 1.5s. Up to three glyphs in one line, each hitting 30%% harder than the "
-                    "first; the third is the Grand Glyph, which leaves its enemies Armor Broken for 3s. If you close "
+                    "enemy inside, Slowed for 1.5s. Up to %s glyphs in one line, each hitting %s%% harder than the "
+                    "first; the %s is the Grand Glyph, which leaves its enemies Armor Broken for 3s. If you close "
                     "none in time, the line ties itself off for 60%% of the damage. Teleporting breaks it"
-                    % (n("duration"), n("maxDistance"), n("impactDamage")))
+                    % (n("duration"), n("maxDistance"), n("impactDamage"), {3: "three", 5: "five"}.get(count, count),
+                       n("step", "30"), {3: "third", 5: "fifth"}.get(count, "last")))
         if e == "Judgement":
             # a Vaelith's wings (Player.Judgement.cs): folded `duration`, Invulnerable the first
             # `invuln`, then `guardPercent` off each hit (after Frontline); every blow caught (up to

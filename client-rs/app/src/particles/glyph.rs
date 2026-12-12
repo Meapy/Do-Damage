@@ -1,32 +1,44 @@
 //! The Adept's glyphs (the server's `Player.Glyph.cs`): the line of light they draw as they run, and
 //! the glyphs its loops close into.
 //!
-//! The line isn't sent: while a player has the `GLYPH` stat (1 + 2 x the glyphs closed + 8 x the
-//! quill's tier + 256 x how long the line may be) each frame's position is another point of it
-//! (`glyph_walk`), the oldest dropped past its length. It's drawn on the ground, thin and fading at
-//! its far end, brighter with each glyph closed, with a heart of gold once the next is the Grand
-//! Glyph. It matters to whoever draws it, so our own shows even with particles off.
+//! The line isn't sent: while a player has the `GLYPH` stat (`GlyphStat`) each frame's position is
+//! another point of it (`Line::walk`), the oldest dropped past its length. It's drawn on the ground,
+//! thin and fading at its far end, brighter with each glyph closed, with a heart of gold once the
+//! next is the Grand Glyph. Our own has a ring round our feet too, running down with its time. It
+//! matters to whoever draws it, so our own shows even with particles off.
 //!
 //! `ShowEffect` 41 looks 125 and 126 (`relic::look`), the Adept in `target_object_id`:
 //!
 //! - 125, a glyph closed: `pos1` where the line crossed, `duration` how much line it took in
-//!   hundredths of a tile, `pos2.x` the radius of a circle of its size, `object_type` the tier + 16 x
-//!   which glyph of the cast it was (0 a line tied off when its time ran out, 3 the Grand Glyph).
-//!   The loop is found again in the line we drew (`find_loop`); one we didn't see drawn is a circle.
-//!   It fills with light, a star drawn inside it corner to corner (five points, seven, then nine with
-//!   a second border of gold), then flares as it strikes `STRIKE_MS` later, and fades.
+//!   hundredths of a tile, `pos2.x` the radius of a circle of its size, `object_type` the quill's look
+//!   + 16 x which glyph of the cast it was (0 a line tied off when its time ran out) + 128 for the
+//!   Grand Glyph. The loop is found again in the line we drew (`find_loop`); one we didn't see drawn
+//!   is a circle. It fills with light, a star drawn inside it corner to corner (five points, seven,
+//!   then nine; the Grand Glyph's with a second border of gold), then flares as it strikes
+//!   `STRIKE_MS` later, and fades. Each chimes, a step higher than the last (`lute.rs`).
 //! - 126, the line ended with nothing in it: it fades (as it does when the stat goes).
+//!
+//! The untiered quills' looks: the Plumed Serpent's throws feathers (`SERPENT`), the ground the
+//! Devil's Signature runs over burns (`DEVIL`, `Cinder`, from our own line of it), Nevermore's glyphs
+//! stay as pools of ink (`RAVEN`) and the Last Archivist's send up motes that heal (`ARCHIVIST`).
 
 use super::relic::{look, mix, DecalKind, Pen};
 use super::{Motion, Particle, Particles};
+use crate::lute::Cue;
 use crate::view::Camera;
 use bsk_proto::ShowEffect;
 use bsk_render::Renderer;
 use bsk_world::World;
 use std::f64::consts::TAU;
 
-/// The quills' colours by tier (the server's `Player.QuillColors`).
-pub const COLORS: [u32; 9] = [0xC8D8FF, 0x8FE0C8, 0xFFB870, 0x70C8FF, 0xC890FF, 0xFF80B0, 0x70FFD0, 0xFFD860, 0xB8A0FF];
+/// The quills' colours: T0 to T8, then the untiered ones' looks (the server's `Player.QuillColors`).
+pub const COLORS: [u32; 13] = [
+    0xC8D8FF, 0x8FE0C8, 0xFFB870, 0x70C8FF, 0xC890FF, 0xFF80B0, 0x70FFD0, 0xFFD860, 0xB8A0FF, 0x38E070, 0xFF4A28, 0x8068E0, 0xFFF0C8,
+];
+const SERPENT: usize = 9;
+const DEVIL: usize = 10;
+const RAVEN: usize = 11;
+const ARCHIVIST: usize = 12;
 /// The glyphs a cast can close, what each one after the first adds and what a line tied off does,
 /// percent (the server's `GlyphMax`, `GlyphStepPercent`, `GlyphKnotPercent`).
 pub const MOST: i32 = 3;
@@ -37,6 +49,15 @@ const STRIKE_MS: i32 = 120;
 const GLYPH_MS: i32 = 900;
 const GRAND_MS: i32 = 1500;
 const FADE_MS: i32 = 350;
+/// How long the Devil's Signature's ground burns (the server's `CinderMs`), and Nevermore's ink
+/// stays (its `linger`) and hurts (`GlyphPulseMs`).
+const CINDER_MS: i32 = 3000;
+const INK_MS: i32 = 3000;
+const PULSE_MS: i32 = 500;
+/// How far apart the fires are, tiles, and how often each throws up a flame.
+const CINDER_GAP: f64 = 0.4;
+const FLAME_MS: i32 = 220;
+const MAX_CINDERS: usize = 400;
 const GOLD: u32 = 0xFFD860;
 /// How far a point of the line is from the one before, at least, tiles.
 const SPACING: f64 = 0.12;
@@ -48,9 +69,33 @@ const MAX_LOOKS: usize = 24;
 
 type Pt = (f64, f64);
 
-/// What the `GLYPH` stat holds: the glyphs closed, the tier and how long the line may be.
-pub fn glyph_parts(stat: i32) -> Option<(i32, usize, f64)> {
-    (stat & 1 == 1).then(|| ((stat >> 1) & 3, ((stat >> 3) & 15).min(8) as usize, (stat >> 8) as f64))
+/// What the `GLYPH` stat holds (the server's `Player.GlyphStat`): the glyphs closed, the quill's look
+/// (its tier, or an untiered one's), how long the line may be, whether the next glyph is the Grand
+/// Glyph, and the time left as it was sent.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct GlyphStat {
+    closed: i32,
+    look: usize,
+    reach: f64,
+    grand_next: bool,
+    left: i32,
+}
+
+impl GlyphStat {
+    fn read(stat: i32) -> Option<Self> {
+        (stat & 1 == 1).then(|| GlyphStat {
+            closed: (stat >> 1) & 7,
+            look: ((stat >> 4) & 15) as usize % COLORS.len(),
+            reach: ((stat >> 8) & 255) as f64,
+            grand_next: stat & (1 << 16) != 0,
+            left: ((stat >> 17) & 255) * 100,
+        })
+    }
+
+    fn of(obj: &bsk_world::GameObj) -> Option<(i32, Self)> {
+        let stat = obj.stat_int(bsk_proto::stat::GLYPH)?;
+        Some((stat, Self::read(stat)?))
+    }
 }
 
 /// A line being drawn, or one that's done and fading (`ended`).
@@ -58,9 +103,11 @@ pub fn glyph_parts(stat: i32) -> Option<(i32, usize, f64)> {
 pub(super) struct Line {
     id: i32,
     points: Vec<Pt>,
-    closed: i32,
-    tier: usize,
-    reach: f64,
+    /// The stat as it last was, and when it came and its time runs out.
+    stat: i32,
+    s: GlyphStat,
+    since: i32,
+    until: i32,
     z: f64,
     level: u8,
     dim: f32,
@@ -74,8 +121,30 @@ pub(super) struct GlyphLook {
     shape: Vec<Pt>,
     centre: Pt,
     color: u32,
+    look: usize,
     closed: i32,
+    grand: bool,
     start: i32,
+    z: f64,
+    level: u8,
+    dim: f32,
+}
+
+impl GlyphLook {
+    /// How long it's on the ground: the light, then Nevermore's ink.
+    fn ms(&self) -> i32 {
+        let light = if self.grand { GRAND_MS } else { GLYPH_MS };
+        if self.look == RAVEN { light.max(STRIKE_MS + INK_MS) } else { light }
+    }
+}
+
+/// A fire on the ground behind a Devil's Signature.
+#[derive(Clone, Debug)]
+pub(super) struct Cinder {
+    id: i32,
+    at: Pt,
+    start: i32,
+    flame: i32,
     z: f64,
     level: u8,
     dim: f32,
@@ -141,7 +210,7 @@ impl Particles {
     /// Everyone's lines a frame on: each Adept drawing walks theirs to where they are now.
     pub(super) fn glyph_update(&mut self, world: &World, now: i32) {
         for obj in world.objects.values() {
-            let Some((closed, tier, reach)) = obj.stat_int(bsk_proto::stat::GLYPH).and_then(glyph_parts) else { continue };
+            let Some((stat, s)) = GlyphStat::of(obj) else { continue };
             let mine = Some(obj.id) == world.me;
             let z = obj.z;
             let level = world.levels.as_ref().map_or(0, |l| ((z + 0.01) / l.height).floor().max(0.0) as u8);
@@ -150,21 +219,37 @@ impl Particles {
             let line = match self.lines.iter().position(|l| l.id == obj.id && l.ended.is_none()) {
                 Some(i) => &mut self.lines[i],
                 None => {
-                    self.lines.push(Line { id: obj.id, points: vec![here], closed, tier, reach, z, level, dim, ended: None });
+                    self.lines.push(Line { id: obj.id, points: vec![here], stat, s, since: now, until: now + s.left, z, level, dim, ended: None });
                     continue;
                 }
             };
-            (line.closed, line.tier, line.reach, line.z, line.level, line.dim) = (closed, tier, reach, z, level, dim);
+            if line.stat != stat {
+                (line.stat, line.s, line.since, line.until) = (stat, s, now, now + s.left);
+            }
+            (line.z, line.level, line.dim) = (z, level, dim);
             line.walk(here);
+            if s.look == DEVIL && self.cinders.len() < MAX_CINDERS && self.cinders.iter().rev().find(|c| c.id == obj.id).is_none_or(|c| dist(c.at, here) >= CINDER_GAP) {
+                self.cinders.push(Cinder { id: obj.id, at: here, start: now, flame: now, z, level, dim });
+            }
         }
         for l in self.lines.iter_mut().filter(|l| l.ended.is_none()) {
-            let drawing = world.objects.get(&l.id).and_then(|o| o.stat_int(bsk_proto::stat::GLYPH)).is_some_and(|s| s & 1 == 1);
-            if !drawing {
+            if world.objects.get(&l.id).and_then(GlyphStat::of).is_none() {
                 l.ended = Some(now);
             }
         }
         self.lines.retain(|l| l.ended.is_none_or(|t| now < t + FADE_MS));
-        self.glyphs.retain(|g| now < g.start + if g.closed >= MOST { GRAND_MS } else { GLYPH_MS });
+        self.glyphs.retain(|g| now < g.start + g.ms());
+        self.cinders.retain(|c| now < c.start + CINDER_MS);
+        // the fires' flames
+        let due: Vec<(Pt, f32)> = self.cinders.iter_mut().filter(|c| now >= c.flame).map(|c| {
+            c.flame = now + FLAME_MS;
+            (c.at, c.dim)
+        }).collect();
+        for ((x, y), dim) in due {
+            self.muting = 1.0 - dim;
+            self.flames(x, y, 0.22, 1, &[0xFF4A28, 0xFF8A30, 0xFFC040], 120.0, 1.6, 420, FLAME_MS);
+        }
+        self.muting = 0.0;
     }
 
     /// Looks 125 and 126 (`relic` hands them here).
@@ -179,7 +264,9 @@ impl Particles {
             }
             return;
         }
-        let closed = ((e.object_type >> 4) & 3) as i32;
+        let closed = ((e.object_type >> 4) & 7) as i32;
+        let grand = e.object_type & 128 != 0;
+        let quill = (e.object_type & 15) as usize % COLORS.len();
         let color = e.color & 0xFF_FFFF;
         let size = (e.pos2.x as f64).clamp(0.5, 6.0);
         let mut shape = Vec::new();
@@ -203,13 +290,15 @@ impl Particles {
         if self.glyphs.len() >= MAX_LOOKS {
             self.glyphs.remove(0);
         }
-        self.glyphs.push(GlyphLook { mine, shape, centre, color, closed, start: now, z, level, dim });
-        self.glyph_burst(&rim, centre, size, color, closed, now);
+        self.glyphs.push(GlyphLook { mine, shape, centre, color, look: quill, closed, grand, start: now, z, level, dim });
+        self.cue(Cue::Glyph { closed, grand, other: !mine });
+        self.glyph_burst(&rim, centre, size, color, quill, grand, now);
     }
 
-    /// The glyph striking: sparks off its rim, light rising out of it, and the Grand Glyph's ring.
-    fn glyph_burst(&mut self, rim: &[Pt], centre: Pt, size: f64, color: u32, closed: i32, now: i32) {
-        let grand = closed >= MOST;
+    /// The glyph striking: sparks off its rim, light rising out of it, what the untiered quills'
+    /// throw up, and the Grand Glyph's ring.
+    #[allow(clippy::too_many_arguments)]
+    fn glyph_burst(&mut self, rim: &[Pt], centre: Pt, size: f64, color: u32, quill: usize, grand: bool, now: i32) {
         let light = mix(color, 0xFFFFFF, 0.5);
         for (i, p) in rim.iter().enumerate() {
             let c = if grand && i % 2 == 0 { GOLD } else if i % 3 == 0 { 0xFFFFFF } else { light };
@@ -229,6 +318,14 @@ impl Particles {
             p.delay = STRIKE_MS;
             self.add(p);
         }
+        match quill {
+            SERPENT => self.debris(centre.0, centre.1, 10, &[0x58F088, 0xFF6048, 0xFFD850], 110.0, size * 1.2, 5.0, 800, STRIKE_MS),
+            DEVIL => self.flames(centre.0, centre.1, size * 0.8, 16, &[0xFF4A28, 0xFF8A30, 0xFFC040], 170.0, 2.6, 520, 200),
+            RAVEN => self.debris(centre.0, centre.1, 12, &[0x1E1A30, 0x4A4470, 0x8068E0], 110.0, size * 1.2, 4.0, 700, STRIKE_MS),
+            // the healing going up where they stand
+            ARCHIVIST => self.flames(centre.0, centre.1, size, 18, &[0xFFF6DC, 0xFF9CB0, 0x9CFFB0], 100.0, 1.5, 1000, 450),
+            _ => {}
+        }
         if grand {
             self.decal(DecalKind::Ring, centre.0, centre.1, size * 1.5, GOLD, now + STRIKE_MS, 420, None);
             self.decal(DecalKind::Ring, centre.0, centre.1, size * 1.1, light, now + STRIKE_MS + 70, 380, None);
@@ -239,6 +336,15 @@ impl Particles {
     /// The lines and the glyphs on floor `level` (0 the map), on the ground.
     pub(super) fn draw_glyphs(&self, cam: &Camera, renderer: &mut Renderer, level: u8) {
         let now = self.now;
+        for c in self.cinders.iter().filter(|c| c.level == level && (!self.disabled || c.dim >= 1.0)) {
+            let t = (now - c.start) as f64;
+            let fade = (t / 150.0).min((CINDER_MS as f64 - t) / 500.0).clamp(0.0, 1.0) as f32;
+            let flick = 0.8 + 0.2 * (now as f64 * 0.013 + c.at.0 * 7.0 + c.at.1 * 5.0).sin();
+            let mut pen = Pen { cam, renderer: &mut *renderer, x: c.at.0, y: c.at.1, z: c.z, dim: c.dim };
+            pen.disc(0.5, 0xFF4A28, 0.16 * fade);
+            pen.disc(0.27 * flick, 0xFF6A20, 0.5 * fade);
+            pen.disc(0.12 * flick, 0xFFD060, 0.8 * fade);
+        }
         for g in self.glyphs.iter().filter(|g| g.level == level && (g.mine || !self.disabled)) {
             let mut pen = Pen { cam, renderer: &mut *renderer, x: g.centre.0, y: g.centre.1, z: g.z, dim: g.dim };
             draw_glyph(&mut pen, g, now);
@@ -248,43 +354,52 @@ impl Particles {
             let Some(&head) = l.points.last() else { continue };
             let mut pen = Pen { cam, renderer: &mut *renderer, x: head.0, y: head.1, z: l.z, dim: l.dim * left };
             draw_line(&mut pen, l, now);
+            // the time our own has left, round our feet
+            if l.ended.is_none() && l.dim >= 1.0 && l.until > now {
+                let full = (l.until - l.since).max(1) as f64;
+                draw_time(&mut pen, (l.until - now) as f64 / full, if l.s.grand_next { GOLD } else { COLORS[l.s.look] });
+            }
         }
     }
 
-    /// `--effect 325` and `326` (tests): a Quill of the First Word's line run round us and its Grand
-    /// Glyph; 326 a first glyph.
+    /// `--effect 325` and `326` (tests): a line run round us and its Grand Glyph, the Quill of the
+    /// First Word's and each untiered quill's by turns, 3.5 s each; 326 a first glyph.
     pub(super) fn test_glyph(&mut self, which: u8, world: &World, now: i32) {
         let Some(me) = world.player() else { return };
-        let closed = if which == look::GLYPH { 3 } else { 1 };
+        let grand = which == look::GLYPH;
+        let closed = if grand { 3 } else { 1 };
+        let quill = 8 + (now / 3500).rem_euclid(5) as usize;
+        // one at a time: it comes every half second
+        if self.glyphs.iter().any(|g| now - g.start < 3400) {
+            return;
+        }
         let points: Vec<Pt> = (0..=80)
             .map(|i| i as f64 / 80.0 * TAU)
             .map(|a| (me.x + (2.6 + 0.35 * (3.0 * a).sin()) * a.cos(), me.y + (2.6 + 0.35 * (3.0 * a).sin()) * a.sin()))
             .collect();
         let (len, at) = (length(&points), points[0]);
         let (z, level) = self.here;
-        self.lines.push(Line { id: me.id, points, closed: closed - 1, tier: 8, reach: 24.0, z, level, dim: 1.0, ended: Some(now) });
+        let s = GlyphStat { closed: closed - 1, look: quill, reach: 24.0, grand_next: grand, left: 0 };
+        self.lines.push(Line { id: me.id, points, stat: 0, s, since: now, until: now, z, level, dim: 1.0, ended: Some(now) });
         let e = ShowEffect {
             effect_type: 41,
             target_object_id: me.id,
             pos1: bsk_proto::WorldPos { x: at.0 as f32, y: at.1 as f32 },
             pos2: bsk_proto::WorldPos { x: 2.6, y: look::GLYPH as f32 },
-            color: 0xFF00_0000 | COLORS[8],
+            color: 0xFF00_0000 | COLORS[quill],
             duration: (len * 100.0) as i32,
-            object_type: 8 + 16 * closed as u16,
+            object_type: quill as u16 + 16 * closed as u16 + if grand { 128 } else { 0 },
             source_id: Some(me.id),
         };
         self.relic(&e, world, now);
     }
 }
 
-/// The star in a cast's `closed`th glyph: its points, and how many on each stroke goes. Always an
-/// odd number of points, drawn in one unbroken stroke.
+/// The star in a cast's `closed`th glyph: its points (five, two more for each glyph up to eleven),
+/// and how many on each stroke goes. Always an odd number, drawn in one unbroken stroke.
 fn star(closed: i32) -> (usize, usize) {
-    match closed {
-        ..=1 => (5, 2),
-        2 => (7, 3),
-        _ => (9, 4),
-    }
+    let n = 3 + 2 * closed.clamp(1, 4) as usize;
+    (n, n / 2)
 }
 
 impl Line {
@@ -296,7 +411,7 @@ impl Line {
         if step >= SPACING {
             self.points.push(to);
         }
-        let mut over = length(&self.points) - self.reach - SLACK;
+        let mut over = length(&self.points) - self.s.reach - SLACK;
         let mut gone = 0;
         while over > 0.0 && gone + 2 < self.points.len() {
             over -= dist(self.points[gone], self.points[gone + 1]);
@@ -328,11 +443,23 @@ fn ribbon(pen: &mut Pen, line: &[Pt], closed: bool, w: impl Fn(usize) -> f64, rg
     }
 }
 
-/// The line as it's drawn: a glow, a ribbon of the quill's colour with a white heart (gold once the
-/// next is the Grand Glyph), thin and faint at its far end, little strokes of writing along it, and
+/// What's left of our line's time: an arc round our feet, running down.
+fn draw_time(pen: &mut Pen, left: f64, rgb: u32) {
+    const SIDES: usize = 36;
+    let at = |i: usize| (i as f64 / SIDES as f64 - 0.25) * TAU;
+    let n = (left.clamp(0.0, 1.0) * SIDES as f64).ceil() as usize;
+    for i in 0..SIDES {
+        let (a, b) = (at(i), at(i + 1));
+        let (w, alpha) = if i < n { (0.07, 0.9) } else { (0.04, 0.2) };
+        pen.line((0.62 * a.cos(), 0.62 * a.sin()), (0.62 * b.cos(), 0.62 * b.sin()), w, rgb, alpha);
+    }
+}
+
+/// The line as it's drawn: a glow, a ribbon of the quill's colour with a white heart (black for
+/// Nevermore's ink, gold once the next is the Grand Glyph), thin and faint at its far end, little strokes of writing along it, and
 /// the nib's light at its head.
 fn draw_line(pen: &mut Pen, l: &Line, now: i32) {
-    let color = COLORS[l.tier];
+    let color = COLORS[l.s.look];
     let total = length(&l.points);
     let mut along = Vec::with_capacity(l.points.len());
     let mut walked = 0.0;
@@ -341,15 +468,20 @@ fn draw_line(pen: &mut Pen, l: &Line, now: i32) {
         along.push(walked);
     }
     // the far end going: the last of it as the line reaches its full length
-    let fade_len = (l.reach * 0.25).max(1.0);
-    let gone = (total - l.reach).max(0.0);
+    let fade_len = (l.s.reach * 0.25).max(1.0);
+    let gone = (total - l.s.reach).max(0.0);
     let live = |i: usize| ((along[i] - gone) / fade_len).clamp(0.0, 1.0).max(if gone > 0.0 { 0.0 } else { 0.35 });
-    let grand = l.closed >= MOST - 1;
-    let k = 1.0 + 0.2 * l.closed as f64;
+    let heart = match l.s.look {
+        _ if l.s.grand_next => GOLD,
+        RAVEN => 0x1A1028,
+        DEVIL => 0xFFD060,
+        _ => 0xFFFFFF,
+    };
+    let k = 1.0 + 0.2 * l.s.closed.min(3) as f64;
     let shimmer = |i: usize| 0.85 + 0.15 * (now as f64 * 0.012 - along[i] * 2.2).sin();
     ribbon(pen, &l.points, false, |i| 0.6 * k * live(i), color, |i| 0.2 * live(i) as f32);
     ribbon(pen, &l.points, false, |i| 0.24 * k * live(i), color, |i| (0.75 * live(i) * shimmer(i)) as f32);
-    ribbon(pen, &l.points, false, |i| 0.09 * k * live(i), if grand { GOLD } else { 0xFFFFFF }, |i| (0.95 * live(i)) as f32);
+    ribbon(pen, &l.points, false, |i| 0.09 * k * live(i), heart, |i| (0.95 * live(i)) as f32);
     // writing beside it: a stroke each tile or so, to either side in turn
     let mut next = 0.6;
     let mut odd = false;
@@ -371,14 +503,14 @@ fn draw_line(pen: &mut Pen, l: &Line, now: i32) {
     if l.ended.is_none() {
         let beat = 0.5 + 0.5 * (now as f64 * 0.02).sin();
         pen.disc(0.34 + 0.06 * beat, color, 0.25);
-        pen.disc(0.14, if grand { GOLD } else { 0xFFFFFF }, 0.8);
+        pen.disc(0.14, heart, 0.8);
     }
 }
 
 /// A glyph: its border, the star drawn inside it corner to corner, light filling it as it strikes.
 fn draw_glyph(pen: &mut Pen, g: &GlyphLook, now: i32) {
     let t = (now - g.start) as f64;
-    let grand = g.closed >= MOST;
+    let grand = g.grand;
     let life = if grand { GRAND_MS } else { GLYPH_MS } as f64;
     let fade = (1.0 - t / life).clamp(0.0, 1.0).powf(0.8) as f32;
     // a line tied off is fainter
@@ -387,6 +519,19 @@ fn draw_glyph(pen: &mut Pen, g: &GlyphLook, now: i32) {
     let light = mix(g.color, 0xFFFFFF, 0.5);
     let rim = around(&g.shape, 40);
     let off = |p: Pt| (p.0 - g.centre.0, p.1 - g.centre.1);
+    if g.look == RAVEN && t >= STRIKE_MS as f64 {
+        // the ink it leaves: black, its edge and a ripple violet with each of its pulses
+        let wet = t - STRIKE_MS as f64;
+        let a = (wet / 120.0).min((INK_MS as f64 - wet) / 400.0).clamp(0.0, 1.0) as f32;
+        let beat = 1.0 - (wet % PULSE_MS as f64) / PULSE_MS as f64;
+        for i in 0..rim.len() {
+            let (p, q) = (off(rim[i]), off(rim[(i + 1) % rim.len()]));
+            pen.tri([pen.pt(0.0, 0.0), pen.pt(p.0, p.1), pen.pt(q.0, q.1)], 0x120C1E, 0.62 * a);
+            let k = 1.0 - beat;
+            pen.line((p.0 * k, p.1 * k), (q.0 * k, q.1 * k), 0.07, 0x8068E0, 0.5 * beat as f32 * a);
+        }
+        ribbon(pen, &rim, true, |_| 0.16, 0x8068E0, |_| (0.35 + 0.35 * beat as f32) * a);
+    }
     for i in 0..rim.len() {
         let (a, b) = (off(rim[i]), off(rim[(i + 1) % rim.len()]));
         let tri = [pen.pt(0.0, 0.0), pen.pt(a.0, a.1), pen.pt(b.0, b.1)];
@@ -426,9 +571,10 @@ mod tests {
 
     #[test]
     fn the_stat_holds_the_line() {
-        // the server's Player.GlyphStat(2, 8, 24)
-        assert_eq!(glyph_parts(1 + 2 * 2 + 8 * 8 + 256 * 24), Some((2, 8, 24.0)));
-        assert_eq!(glyph_parts(0), None);
+        // the server's Player.GlyphStat(2, 8, 24, true, 3500)
+        let want = GlyphStat { closed: 2, look: 8, reach: 24.0, grand_next: true, left: 3500 };
+        assert_eq!(GlyphStat::read(1 + 2 * 2 + 16 * 8 + 256 * 24 + 65536 + 131072 * 35), Some(want));
+        assert_eq!(GlyphStat::read(0), None);
     }
 
     #[test]
@@ -448,7 +594,8 @@ mod tests {
 
     #[test]
     fn the_line_keeps_its_length() {
-        let mut l = Line { id: 1, points: vec![(0.0, 0.0)], closed: 0, tier: 0, reach: 16.0, z: 0.0, level: 0, dim: 1.0, ended: None };
+        let s = GlyphStat { closed: 0, look: 0, reach: 16.0, grand_next: false, left: 4000 };
+        let mut l = Line { id: 1, points: vec![(0.0, 0.0)], stat: 1, s, since: 0, until: 4000, z: 0.0, level: 0, dim: 1.0, ended: None };
         for i in 1..300 {
             l.walk((i as f64 * 0.15, 0.0));
         }
@@ -461,7 +608,7 @@ mod tests {
 
     #[test]
     fn stars_are_one_stroke_of_odd_points() {
-        for closed in 0..=MOST {
+        for closed in 0..=7 {
             let (n, skip) = star(closed);
             assert!(n % 2 == 1 && skip == n / 2, "glyph {closed}: {n} points, {skip} on");
         }

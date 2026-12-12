@@ -1379,6 +1379,8 @@ impl Game {
                             _ => (crate::i18n::tr("Miss"), 0xA0A0A8),
                         },
                         80 => (crate::i18n::tr("Finale!"), 0xFFC850),
+                        // our own Adept's third glyph (`particles/glyph.rs`)
+                        125 if e.object_type & 128 != 0 => (crate::i18n::tr("Grand Glyph!"), 0xFFC850),
                         _ => ("", 0),
                     };
                     if !text.is_empty() {
@@ -1673,7 +1675,7 @@ impl Game {
         if let Some(world) = &mut self.world {
             self.particles.impacts(world);
             self.particles.update(world, now, dt);
-            self.bard = self.particles.singing() || world.player().is_some_and(|me| data.objects.get(&me.object_type).is_some_and(|d| d.id == "Bard"));
+            self.bard = self.particles.singing() || world.player().is_some_and(|me| data.objects.get(&me.object_type).is_some_and(|d| d.id == "Bard" || d.id == "Adept"));
             let everywhere = crate::petals::map_strength(self.session.map.as_ref().map_or("", |m| m.name.as_str()));
             let snow = world.background == crate::aurorasky::SKY_WINTER;
             self.petals.update(world, data, now, dt, everywhere, snow);
@@ -1940,7 +1942,8 @@ impl Game {
         self.next_ability.saturating_sub(now).max(0)
     }
 
-    /// Whether the Bard's lute may be heard soon: we're a Bard, or a song plays near.
+    /// Whether the Bard's lute may be heard soon: we're a Bard (or an Adept, whose glyphs chime on its
+    /// harp), or a song plays near.
     pub fn bard_near(&self) -> bool {
         self.bard
     }

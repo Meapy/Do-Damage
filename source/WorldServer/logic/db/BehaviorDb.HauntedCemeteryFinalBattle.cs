@@ -374,6 +374,7 @@ namespace WorldServer.logic
                     new ItemLoot("Plague Poison", elder ? 0.05 : 0.025),
                     new ItemLoot("Amulet of Resurrection", elder ? 0.004 : 0.002),
                     new ItemLoot("Soul's Guidance", elder ? 0.012 : 0.008),
+                    new ItemLoot("Nevermore", elder ? 0.006 : 0.004),
                     new ItemLoot("Cemetery Key", 0.008)
                     ),
                 ElderLoot(0.03,

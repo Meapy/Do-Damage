@@ -55,7 +55,6 @@ namespace Tests
                     Assert.True(eff.ImpactDamage > before.ImpactDamage && eff.MaximumDistance > before.MaximumDistance, q.ObjectId);
                 before = eff;
             }
-            Assert.Equal(9, Player.QuillColors.Length);
         }
 
         // round an enemy once: one glyph, with the enemy in it and one outside not, at any pace
@@ -135,10 +134,48 @@ namespace Tests
         [Fact]
         public void EachGlyphHitsHarder()
         {
-            Assert.Equal(new[] { 60, 100, 130, 160 }, Enumerable.Range(0, 4).Select(Player.GlyphPercent));
+            Assert.Equal(new[] { 60, 100, 130, 160 }, Enumerable.Range(0, 4).Select(i => Player.GlyphPercent(i)));
             // the Rust client reads both (particles/glyph.rs)
-            Assert.Equal(1 + 2 * 2 + 8 * 8 + 256 * 24, Player.GlyphStat(2, 8, 24));
-            Assert.Equal(8 + 16 * 3, Player.GlyphLookCode(8, 3));
+            Assert.Equal(1 + 2 * 2 + 16 * 8 + 256 * 24 + 65536 + 131072 * 35, Player.GlyphStat(2, 8, 24, true, 3500));
+            Assert.Equal(12 + 16 * 4, Player.GlyphLookCode(12, 4, false));
+            Assert.Equal(8 + 16 * 3 + 128, Player.GlyphLookCode(8, 3, true));
+        }
+
+        // the untiered quills: each with a twist no other has, a look of its own, its cooldown longer
+        // than its line can last, and what it can do in a cast beside the last tier's
+        [Fact]
+        public void EveryUntieredQuillHasItsOwnTwist()
+        {
+            var quills = Data.Value.Items.Values.Where(i => i.SlotType == Player.QuillSlotType && i.Tier < 0).ToList();
+            Assert.Equal(4, quills.Count);
+            var looks = new HashSet<int>();
+            var twists = new HashSet<string>();
+            foreach (var q in quills)
+            {
+                var eff = Assert.Single(q.ActivateEffects);
+                Assert.Equal(ActivateEffects.DrawGlyph, eff.Effect);
+                Assert.Equal(6, q.BagType);
+                Assert.InRange(eff.Look, 9, Player.QuillColors.Length - 1);
+                Assert.True(looks.Add(eff.Look), q.ObjectId);
+                Assert.True(q.Cooldown * 1000 >= eff.DurationMS + eff.MoreMS * (eff.Glyphs - 1), q.ObjectId);
+                var twist = (eff.Glyphs > 3 ? "glyphs" : "") + (eff.LineDamage > 0 ? "fire" : "") + (eff.PulseDamage > 0 ? "ink" : "") + (eff.Amount > 0 ? "heal" : "");
+                Assert.True(twist.Length > 0 && twists.Add(twist), q.ObjectId);
+                // every glyph with the enemy in it, and all the fire or ink it can stand in
+                var cast = Enumerable.Range(1, eff.Glyphs).Sum(i => Player.GlyphPercent(i, eff.StepPercent)) / 100f
+                    * (eff.ImpactDamage + eff.PulseDamage * (eff.LingerMS / Player.GlyphPulseMs)) + eff.LineDamage * (Player.CinderMs / Player.GlyphPulseMs);
+                Assert.InRange(cast / q.Cooldown, 250, 410);   // the Quill of the First Word's is 364
+            }
+            Assert.Equal(9 + quills.Count, Player.QuillColors.Length);
+        }
+
+        // burning ground holds what's on it, not what's beside it
+        [Fact]
+        public void CindersBurnWhatStandsOnThem()
+        {
+            var cinder = new Player.Cinder((0, 0), (2, 0), 1000);
+            Assert.True(cinder.Burns(1, 0.5f));
+            Assert.True(cinder.Burns(2.4f, 0));
+            Assert.False(cinder.Burns(1, 0.8f));
         }
 
         // an Adept from before the quills gets the quill of their spell's tier; nobody else does

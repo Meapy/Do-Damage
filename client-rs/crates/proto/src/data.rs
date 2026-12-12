@@ -747,8 +747,8 @@ pub mod stat {
     /// Hard Mode: bit 0 the character is Hard Mode, bits 1-3 its account's star stage, the rest
     /// its Hard Mode marks (the server's `HardMode.StatValue`; `stars::hard_parts`).
     pub const HARD_MODE: u8 = 234;
-    /// The line an Adept is drawing: 1 + 2 x the glyphs closed + 8 x the quill's tier + 256 x how
-    /// long it may be in tiles (the server's `Player.Glyph.cs`; `particles/glyph.rs` draws it).
+    /// The line an Adept is drawing: the glyphs closed, the quill's look, how long it may be and the
+    /// time left (the server's `Player.GlyphStat`; `particles/glyph.rs` reads and draws it).
     pub const GLYPH: u8 = 235;
     pub const fn equipment_cooldown(slot: u8) -> u8 {
         EQUIPMENT_COOLDOWN_BASE + slot

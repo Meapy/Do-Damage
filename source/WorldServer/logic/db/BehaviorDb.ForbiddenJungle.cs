@@ -286,7 +286,8 @@ namespace WorldServer.logic
                     new ItemLoot("Staff of the Crystal Serpent", 0.01),
                     new ItemLoot("Cracked Crystal Skull", 0.01),
                     new ItemLoot("Robe of the Tlatoani", 0.01),
-                    new ItemLoot("Crystal Bone Ring", 0.01)
+                    new ItemLoot("Crystal Bone Ring", 0.01),
+                    new ItemLoot("Quill of the Plumed Serpent", elder ? 0.006 : 0.003)
                     ), Elder("Mixcoatl the Masked God"),
                 // the Elder dungeon's Potion of Max
                 ElderLoot(0.01,

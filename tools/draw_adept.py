@@ -364,7 +364,7 @@ FEATHER = [
     ".....aaaaarbbb..",
     ".....aaaarbbb...",
     "....aaaarbbbb...",
-    "....aaarb.bb....",
+    "....aaarbbb.....",
     "....aarbbb......",
     "....arbb........",
     "....r...........",
@@ -408,6 +408,100 @@ def icon(tier):
     return img
 
 
+# The untiered quills, in the cells after T8's (the looks 9 to 12 of Player.QuillColors), each its own
+# feather. Their letters: 'a' 'A' the lit vane by the tip and by the root, 'b' 'B' the shaded one, 'r'
+# the spine, 'm' 'M' the ferrule, 'n' the nib, 'k' 'K' what it writes, 'g' a trim.
+UNTIERED = [
+    # the Plumed Serpent's: a long crest feather that coils as it goes, green falling to red
+    (["..........aaaa..",
+      "........aaaagaa.",
+      ".......aaarrbba.",
+      "......aagrbbb.b.",
+      "......aarbgb....",
+      ".....aaarbb.....",
+      ".....gaarbb.....",
+      "......AArBg.....",
+      ".......AArBB....",
+      "......AAgrBB....",
+      ".....AArrBB.....",
+      "....AArBBg......",
+      "...mr.BB........",
+      "..mM........k...",
+      ".nM..k...kk..k..",
+      "n..kk.kkk...k..."],
+     {"a": 0x58F088, "b": 0x189850, "A": 0xFF6048, "B": 0xA81C30, "r": 0xE8FFC0, "g": 0xFFD850, "m": 0xFFE070, "M": 0xB47820,
+      "n": 0xFFFFE0, "k": 0x38E070}),
+    # the Devil's Signature: a tattered wing feather, black run through with embers
+    (["............g...",
+      "..........aaag..",
+      ".........aaar.g.",
+      ".......aa.arb...",
+      "......aaaarbb...",
+      "......aagrbb....",
+      ".....aa.arbbg...",
+      "....AAAArbb.....",
+      "....AAgrBB......",
+      "...AA.ArB.g.....",
+      "....AArBB.......",
+      "....ArB.........",
+      "...m..g...k.....",
+      "..mM.....kKk....",
+      ".nM...k.kKKk.k..",
+      "n..k.kKkKKKkKk.."],
+     {"a": 0x6A2430, "b": 0x34101C, "A": 0x8A2C28, "B": 0x4A1418, "r": 0xFF7030, "g": 0xFFB040, "m": 0xD8A030, "M": 0x7A4A18,
+      "n": 0xFFE8A0, "k": 0xFF4A28, "K": 0xFFC040}),
+    # Nevermore: a raven's flight feather, black with a violet sheen, over a pool of ink
+    ([".............aa.",
+      "...........aaaa.",
+      ".........aaaarb.",
+      "........gaaarbb.",
+      ".......aaaarbbb.",
+      "......gaaarbbb..",
+      ".....aaaarbbbb..",
+      ".....gaarbbbb...",
+      "....AAArBBBB....",
+      "....AArBBBB.....",
+      "....ArBBB.......",
+      "....rBB.........",
+      "...m............",
+      "..mM...kkkkk....",
+      ".nM..kkKKkkkkk..",
+      "nkkkkkkkkkkkk..."],
+     {"a": 0x4A4470, "b": 0x1E1A30, "A": 0x3A3458, "B": 0x161222, "r": 0x8A80C0, "g": 0x8068E0, "m": 0xB8C0D8, "M": 0x606880,
+      "n": 0xE0D8FF, "k": 0x241C3C, "K": 0x8068E0}),
+    # the Last Archivist's: a swan's, cream and gold, with a small heart of its own
+    (["..............a.",
+      "...........aaaa.",
+      ".........aaaaar.",
+      "..kk.kk.aaaaarb.",
+      ".kKkkkkaaaaarbb.",
+      ".kkkkkaaaaarbbg.",
+      "..kkkaaaaarbbg..",
+      "...kaaaaarbbg...",
+      "....AAAArBBg....",
+      "....AAArBBg.....",
+      "....AArBg.......",
+      "....Arg.........",
+      "...m............",
+      "..mM............",
+      ".nM..g..g..g....",
+      "n..gg.gg.gg.g..."],
+     {"a": 0xFFFFFF, "b": 0xE0D4C0, "A": 0xFFF6DC, "B": 0xD0BE9C, "r": 0xFFE9A8, "g": 0xFFC850, "m": 0xFFE070, "M": 0xB47820,
+      "n": 0xFFFFFF, "k": 0xFF7890, "K": 0xFFD0D8}),
+]
+for _rows, _ in UNTIERED:
+    assert len(_rows) == ICON and all(len(_r) == ICON for _r in _rows), [len(_r) for _r in _rows]
+
+
+def untiered_icon(rows, tones):
+    img = Image.new("RGBA", (ICON, ICON), (0, 0, 0, 0))
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                img.putpixel((x, y), monk.hexc(tones[ch]) + (255,))
+    return img
+
+
 def put_block(path, block):
     """The Adept's block in a player sheet, replacing what was there."""
     sheet = Image.open(path).convert("RGBA")
@@ -432,9 +526,11 @@ def main():
     big_mask = monk.big_block(CARTOGRAPHER, STAR_MATERIALS, STAR_GLOWS, STAR_MASK, mask=True)
     big.save(OUT_16)
     big_mask.save(OUT_16_MASK)
-    icons = Image.new("RGBA", (ICON * 9, ICON), (0, 0, 0, 0))
+    icons = Image.new("RGBA", (ICON * (9 + len(UNTIERED)), ICON), (0, 0, 0, 0))
     for t in range(9):
         icons.paste(icon(t), (t * ICON, 0))
+    for i, (rows, tones) in enumerate(UNTIERED):
+        icons.paste(untiered_icon(rows, tones), ((9 + i) * ICON, 0))
     icons.save(OUT_ICONS)
     root = ET.Element("Objects")
     for i, (name, gold, sheet, index, size) in enumerate(SKINS):
@@ -456,7 +552,7 @@ def main():
     for path in OUT_XML:
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
-    print(f"Adept, {len(SKINS)} skins and 9 quills")
+    print(f"Adept, {len(SKINS)} skins and {9 + len(UNTIERED)} quills")
     if "--preview" in sys.argv:
         root_, ext = os.path.splitext(sys.argv[sys.argv.index("--preview") + 1])
         for name, sheet, mask, scale in (

@@ -299,7 +299,7 @@ namespace WorldServer.logic
                         new ItemLoot(item: "Potion of Vitality", probability: 1),
                         new ItemLoot(item: "Potion of Defense", probability: 1)
                     ), Elder("Archdemon Malphas"),
-                    ElderLoot(0.01, new ItemLoot("Elder Abyss Key", 0.01)));
+                    ElderLoot(0.01, new ItemLoot("Elder Abyss Key", 0.01), new ItemLoot("The Devil's Signature", 0.006)));
         }
 
         private _ AbyssIdol = () => AbyssIdolBehaviours(Behav(), false);

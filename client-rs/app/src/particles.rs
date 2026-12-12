@@ -230,6 +230,8 @@ pub struct Particles {
     /// The Adepts' lines of light and the glyphs they closed (`glyph.rs`, looks 125 and 126).
     lines: Vec<glyph::Line>,
     glyphs: Vec<glyph::GlyphLook>,
+    /// The ground a Devil's Signature set burning.
+    cinders: Vec<glyph::Cinder>,
     /// The Bards' songs (`ballad.rs`, looks 77 to 80): when each one's beats fall.
     songs: Vec<ballad::SongClock>,
     /// The songs' sounds to play (`ballad.rs`, made by `lute.rs`); the game plays them.
@@ -393,6 +395,9 @@ impl Particles {
         self.songs.clear();
         self.cues.clear();
         self.stars.clear();
+        self.lines.clear();
+        self.glyphs.clear();
+        self.cinders.clear();
         self.shells.clear();
         self.realms.clear();
         self.betweens.clear();

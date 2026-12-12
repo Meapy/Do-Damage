@@ -127,6 +127,16 @@ namespace Shared.resources
         public readonly int NoteDamage;
         public readonly int Harmony;
 
+        // an Adept's quill (Player.Glyph.cs), the untiered ones': how many glyphs a line closes (3), how
+        // much harder each hits (30%), the time each adds to the line, what the line burns for as it
+        // lies there, how long a closed glyph stays on the ground, and whose look it has (its tier's)
+        public readonly int Glyphs;
+        public readonly int StepPercent;
+        public readonly int MoreMS;
+        public readonly int LineDamage;
+        public readonly int LingerMS;
+        public readonly int Look;
+
         public ActivateEffect(XElement e)
         {
             try
@@ -235,6 +245,12 @@ namespace Shared.resources
             ReflectPercent = e.GetAttribute<int>("reflectPercent");
             NoteDamage = e.GetAttribute<int>("noteDamage");
             Harmony = e.GetAttribute<int>("harmony");
+            Glyphs = e.GetAttribute<int>("glyphs", 3);
+            StepPercent = e.GetAttribute<int>("step", 30);
+            MoreMS = (int)(e.GetAttribute<float>("more") * 1000);
+            LineDamage = e.GetAttribute<int>("lineDamage");
+            LingerMS = (int)(e.GetAttribute<float>("linger") * 1000);
+            Look = e.GetAttribute<int>("look", -1);
 
             if (e.Attribute("totalDamage") != null)
                 TotalDamage = Utils.FromString(e.Attribute("totalDamage").Value);
@@ -294,9 +310,9 @@ namespace Shared.resources
                 var f = typeof(ActivateEffect).GetField(name);
                 f.SetValue(copy, (int)f.GetValue(this) * percent / 100);
             }
-            // a ward's, a forcefield's or a fountain's, a pearl's and a song's heal or shield
+            // a ward's, a forcefield's or a fountain's, a pearl's, a song's and a glyph's heal or shield
             if (Effect == ActivateEffects.Ward || Effect == ActivateEffects.Forcefield || Effect == ActivateEffects.FlowStrike
-                || Effect == ActivateEffects.TidePearl || Effect == ActivateEffects.Ballad)
+                || Effect == ActivateEffects.TidePearl || Effect == ActivateEffects.Ballad || Effect == ActivateEffects.DrawGlyph)
                 typeof(ActivateEffect).GetField(nameof(Amount)).SetValue(copy, Amount * percent / 100);
             return copy;
         }
@@ -312,7 +328,7 @@ namespace Shared.resources
         private static readonly string[] ScaledFields =
         {
             nameof(ImpactDamage), nameof(TotalDamage), nameof(PulseDamage), nameof(PulseHeal), nameof(LanceDamage),
-            nameof(NoteDamage),
+            nameof(NoteDamage), nameof(LineDamage),
         };
     }
 }

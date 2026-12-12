@@ -766,11 +766,20 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   in time: the line ties back to its start for 60%. A teleport or changing world breaks it.
   `GlyphArea` is never more than the loop's bounding box and `GlyphHolds` counts windings, so
   spinning on the spot closes nothing.
-  Stat 235 (`Glyph`: 1 + 2 x glyphs closed + 8 x tier + 256 x reach) shows the line to everyone;
+  *Untiered quills* (0x5835-0x5838, same place) change how it's drawn by attributes of `DrawGlyph`
+  (listed in `Player.Glyph.cs`): the Quill of the Plumed Serpent (Mixcoatl 0.3%, Elder 0.6%; five
+  glyphs of +15%, each adding 0.8 s, 9 s cooldown), The Devil's Signature (Elder Malphas 0.6%; the
+  ground walked burns 3 s for 90 every 0.5 s), Nevermore (the Ghost of Skuld 0.4%, Elder 0.6%;
+  glyphs stay 3 s as ink, 50 every 0.5 s and Slowed) and the Quill of the Last Archivist (Avalon
+  the Archivist 0.5%; a glyph heals 70 within 6 tiles, twice that inside it). `AdeptTests` keeps
+  what a perfect cast of each does per second near the Quill of the First Word's.
+  Stat 235 (`Glyph`, packed by `Player.GlyphStat`: glyphs closed, the quill's look, reach, whether
+  the next is the Grand Glyph, time left) shows the line to everyone;
   its points aren't sent: each client draws it from where it saw the Adept walk, and finds the loop
   again from look 125's crossing point and length (126: the line ended with nothing in it). The
-  stars drawn in the glyphs have 5, 7 and 9 points: odd ones only, the owner's call.
-  `--effect 325` and `326` show the Grand Glyph and a first one. *Adepts from before:*
+  stars drawn in the glyphs have 5, 7, 9 or 11 points: odd ones only, the owner's call. Glyphs chime
+  on the Bard's recorded harp (`lute.rs`, `Cue::Glyph`). `--effect 325` and `326` show the Grand
+  Glyph and a first one, the untiered quills' by turns. *Adepts from before:*
   `QuillForSpell` (`Player.Inventory.cs`) swaps an equipped spell for the quill of its tier (an
   untiered one's: T6) on loading, the spell going to the first free slot with its imprints; with no
   free slot it waits for a later load. Sprites: the class's block in the doomed `players.png`

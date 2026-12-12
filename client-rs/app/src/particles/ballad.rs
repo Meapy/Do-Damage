@@ -212,7 +212,7 @@ impl Particles {
         }
     }
 
-    fn cue(&mut self, c: Cue) {
+    pub(super) fn cue(&mut self, c: Cue) {
         if self.cues.len() < MAX_CUES {
             self.cues.push(c);
         }

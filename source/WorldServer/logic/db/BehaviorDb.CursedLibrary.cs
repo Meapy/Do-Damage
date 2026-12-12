@@ -137,7 +137,8 @@ namespace WorldServer.logic
                 new ItemLoot("Potion of Attack", 1),
                 new ItemLoot("Potion of Wisdom", 0.5),
                 new ItemLoot("Mark of the Archivist", 0.02),
-                new ItemLoot("Scholar's Seal", 0.01)
+                new ItemLoot("Scholar's Seal", 0.01),
+                new ItemLoot("Quill of the Last Archivist", 0.005)
                 )
             );
 
