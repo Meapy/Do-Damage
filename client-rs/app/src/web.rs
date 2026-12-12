@@ -8,7 +8,7 @@
 //! fullscreen and buzzing, and the phone's keyboard, which only opens for a page's own input: a
 //! hidden one over the text box being typed in, its changes handed to the game as keys.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use wasm_bindgen::closure::Closure;
 use wasm_bindgen::JsCast;
 
@@ -132,11 +132,17 @@ pub fn toggle_fullscreen() {
     later.forget();
 }
 
-/// A short buzz, where the phone has one (Android).
+/// A short buzz, where the phone has one (Android). Looked up rather than called through
+/// `web_sys`: an iPhone's browsers have no `navigator.vibrate`, and the exception from calling it
+/// ends the frame it's in, and with it every frame after.
 pub fn vibrate(ms: u32) {
-    if let Some(w) = web_sys::window() {
-        let _ = w.navigator().vibrate_with_duration(ms);
-    }
+    let buzz = || -> Option<()> {
+        let navigator = web_sys::window()?.navigator();
+        let vibrate = js_sys::Reflect::get(&navigator, &"vibrate".into()).ok()?.dyn_into::<js_sys::Function>().ok()?;
+        vibrate.call1(&navigator, &ms.into()).ok()?;
+        Some(())
+    };
+    let _ = buzz();
 }
 
 /// What the phone's keyboard typed, for the game's keys.
@@ -165,6 +171,8 @@ struct Keyboard {
 
 thread_local! {
     static KEYBOARD: RefCell<Keyboard> = RefCell::new(Keyboard::default());
+    // `take_focus` is moving the focus right now.
+    static TAKING_FOCUS: Cell<bool> = const { Cell::new(false) };
 }
 
 /// What `a` became in `b`: characters deleted from `a`'s end, then the text added.
@@ -257,12 +265,27 @@ fn keyboard_listen(window: &web_sys::Window) {
                 input.set_value(&b.text);
             }
             kb.value = b.text.clone();
-            let _ = input.focus();
+            take_focus(&input);
         });
     });
     let _ = window.add_event_listener_with_callback_and_bool("pointerup", on_up.as_ref().unchecked_ref(), true);
     on_up.forget();
     KEYBOARD.with(|k| k.borrow_mut().input = Some(input));
+}
+
+/// Give the hidden input the focus, for the phone's keyboard.
+fn take_focus(input: &web_sys::HtmlInputElement) {
+    TAKING_FOCUS.with(|t| t.set(true));
+    let _ = input.focus();
+    TAKING_FOCUS.with(|t| t.set(false));
+}
+
+/// Whether the canvas lost the focus only to the keyboard's input: the game is still being
+/// played, its fingers still down. The canvas's blur comes inside `take_focus`, with nothing
+/// focused yet (so `KEYBOARD` is borrowed, and isn't asked), or after the frame that called it.
+pub fn keyboard_took_focus() -> bool {
+    TAKING_FOCUS.with(|t| t.get())
+        || web_sys::window().and_then(|w| w.document()).and_then(|d| d.active_element()).is_some_and(|a| a.tag_name().eq_ignore_ascii_case("input"))
 }
 
 /// Put the input over a text box, as a password's or not.
@@ -321,7 +344,7 @@ pub fn keyboard(touch: bool, boxes: Vec<crate::textedit::boxes::TextBox>) {
         // a box just opened for typing: the keyboard with it (where a browser allows it outside
         // a touch; an iPhone opens it when the box is tapped)
         if !active && b.typing && !was_typing {
-            let _ = input.focus();
+            take_focus(&input);
         }
     });
 }

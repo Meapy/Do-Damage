@@ -176,6 +176,10 @@
         // Hard Mode, bits 1-3 its account's star stage, the rest its Hard Mode marks; the Rust client
         // draws the star's shape from it (stars.rs) and the badge; an older client ignores it.
         HardMode = 234,
+        // the line an Adept is drawing (Player.GlyphStat: the glyphs closed, the quill's look, how long
+        // the line may be, the time left), 0 when not, sent to everyone: the Rust client draws the
+        // line behind them (particles/glyph.rs); an older client ignores it
+        Glyph = 235,
         None = 255
     }
 }

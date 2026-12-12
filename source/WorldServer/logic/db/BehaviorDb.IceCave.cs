@@ -71,7 +71,7 @@ namespace WorldServer.logic
                       new Shoot(8.4, count: 1, projectileIndex: 3, coolDown: 1250),
                        new Spawn(N("Snow Bat"), 1, 4, coolDown: 10000)
                         )),
-               new ItemLoot("Snowy Owl Generator", 0.03)
+               new ItemLoot("Snowy Owl Generator", 0.015)
             )
             // its sonar: a turning ring of six spinners every 1.6 s and one at the nearest player
             // (it fired six spinners that never moved every 25 ms, each lasting 5 s: a carpet of
@@ -509,13 +509,13 @@ namespace WorldServer.logic
                     LootTemplates.StrongerDrop()
                     ),
                 new Threshold(0.005,
-                    new ItemLoot("Zombie Penguin Generator", 0.03),
-                    new ItemLoot("Staff of Esben", 0.02),
+                    new ItemLoot("Zombie Penguin Generator", 0.015),
+                    new ItemLoot("Staff of Esben", 0.01),
                     new ItemLoot("Frosty's Walking Stick", 0.005),
                     new ItemLoot("Winter's Breath Wand", 0.005),
-                    new ItemLoot("Skullish Remains of Esben", 0.016),
-                    new ItemLoot("Esben's Wedding Ring", 0.016),
-                    new ItemLoot("Esben's Shaman Attire", 0.016),
+                    new ItemLoot("Skullish Remains of Esben", 0.008),
+                    new ItemLoot("Esben's Wedding Ring", 0.008),
+                    new ItemLoot("Esben's Shaman Attire", 0.008),
                     new ItemLoot("An Icicle", 0.004),
                     new ItemLoot("Potion of Mana", 1)
                 ),
@@ -532,7 +532,7 @@ namespace WorldServer.logic
                     new TierLoot(6, ItemType.Ability, .1),
                     new TierLoot(6, ItemType.Ring, .1)
                     ),
-            new ItemLoot("Lil' Esben Generator", 0.02))
+            new ItemLoot("Lil' Esben Generator", 0.01))
         .Init(E("ic boss purifier"),
             new State(
                 new State(":P",

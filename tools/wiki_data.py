@@ -35,7 +35,7 @@ SLOT_NAMES[RING] = "Ring"
 OWN_IN_DOOMED = {"Sphinx Leather Armor", "Armor of the Pyramid", "Robe of the Nile"}
 # the Doomed Realms slot types, named as the clients name them (ItemConstants)
 SLOT_NAMES.update({27: "Wakizashi", 28: "Lute", 30: "Pearl", 32: "Turret", 36: "Dual Blades", 37: "Jacket",
-                   126: "Halo", 128: "Summon Scroll", 130: "Fountain", 132: "Censer", 134: "Scepter", 136: "Wings", 200: "Martial Art",
+                   126: "Halo", 128: "Summon Scroll", 130: "Fountain", 132: "Censer", 134: "Scepter", 136: "Wings", 138: "Quill", 200: "Martial Art",
                    5000: "Oceanic Spell", 5005: "Cannon"})
 
 STATS = {0: "Max HP", 3: "Max MP", 20: "Attack", 21: "Defense", 22: "Speed", 26: "Vitality", 27: "Wisdom",
@@ -278,6 +278,10 @@ class Data:
         if not hasattr(self, "_resurrection"):
             path = os.path.join(ROOT, "source", "Shared", "resources", "data", "resurrection.json")
             self._resurrection = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"bosses": []}
+            # its own loot at what it drops at: pets at Loot.PetDropRate
+            pets, rate = self.pet_items(), self.pet_drop_rate()
+            for b in self._resurrection["bosses"]:
+                b["loot"] = [(i, c * rate if i in pets else c) for i, c in b["loot"]]
             # the Empowered form's numbers (core/resurrection/Empowered.cs): DefenseBonusMax, MaxSouls,
             # and EmpoweredHealth's Curve, (Elder health, times) points on a log scale
             emp = os.path.join(ROOT, "source", "WorldServer", "core", "resurrection", "Empowered.cs")
@@ -359,7 +363,7 @@ class Data:
         res = self.resurrection()
         for b in res["bosses"]:
             if monster == b["empowered"]:
-                # the Elder boss's drops as a whole (its pets at Loot.PetDropRate), then its own
+                # the Elder boss's drops as a whole, then its own: both at what they really drop at
                 own = [x for x in self.drops(b["boss"]) if x[0] != "portal" and x[1] != res["relic"]]
                 return own + [("item", i, c) for i, c in b["loot"]]
         out = []

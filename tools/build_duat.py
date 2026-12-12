@@ -512,7 +512,7 @@ def objects(types, s8, s16, s32, c16, c32):
 
 
 # ------------------------------------------------------------------------------------------------
-# the Duat's whites: each 1 in 50 for whoever helped beat what drops it (Duat.cs DuatLoot), in a
+# the Duat's whites: each 1 in 100 for whoever helped beat what drops it (Duat.cs DuatLoot), in a
 # white bag; their icons and shots 16x16 (duat/items16.py)
 
 def weapon(types, s16, name, slot, text, rof, shots, num=1, arc=0, stats=(), sound=None, extra=()):

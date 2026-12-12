@@ -235,9 +235,9 @@ namespace WorldServer.logic
                     )
                 ),
                 new Threshold(0.01,
-                    new ItemLoot("Bottled Medusozoan", 0.03),
+                    new ItemLoot("Bottled Medusozoan", 0.015),
                     new ItemLoot("Mask of Cnidaria", 0.03),
-                    new ItemLoot("Cnidaria Rod", 0.06),
+                    new ItemLoot("Cnidaria Rod", 0.03),
                     new ItemLoot("Large Blue Wave Cloth", 0.5),
                     new ItemLoot("Small Blue Wave Cloth", 0.5),
                     new ItemLoot("Yellow Clothing Dye", 0.5),
@@ -258,7 +258,7 @@ namespace WorldServer.logic
                     new TierLoot(11, ItemType.Armor, 0.08),
                     new TierLoot(5, ItemType.Ring, 0.1)
                 ),
-                new ItemLoot("Jelly Generator", 0.03)
+                new ItemLoot("Jelly Generator", 0.015)
             )
             .Init("CR Blue Cnidarian", Cnidarian(), new ItemLoot("Potion of Defense", 0.04))
             .Init("CR Green Cnidarian", Cnidarian(), new ItemLoot("Potion of Attack", 0.04))

@@ -15,6 +15,8 @@
 //! 3 s after the last. `--wander` walks the bot round a circle of that radius about where it
 //! joined each world, so several bots keep parts of a realm awake for load tests. `!browse` asks for the
 //! Marketplace's listings and `!buy <id>` buys one, as its window does (both logged).
+//! `!forge <item type> [slots]` forges that item with those inventory slots (`!forge 0xc3b 4,5`; none:
+//! everything from the account's storages), and `!shop <item type>` buys it from a shop's stall in view.
 //!
 //! `--fight` plays as a player does (`fight.rs`): it circles the nearest enemy, shoots it and
 //! uses its ability, with the client's game logic and the game's XML (the client's assets,
@@ -94,6 +96,13 @@ enum VaultMove {
     Put(u8, u8),
     /// chest slot, inventory slot
     Take(u8, u8),
+    /// the same with the vault's first Hard Mode chest
+    HardPut(u8, u8),
+    HardTake(u8, u8),
+    /// one of our own slots to another (254 and 255 are the potion stacks)
+    Swap(u8, u8),
+    /// move an empty chest (its number, from 0) to the Hard Mode section (1) or back (0)
+    MoveChest(u8, u8),
     Upgrade,
     /// a closed vault chest, with gold (0) or fame (1)
     BuyChest(u8),
@@ -108,6 +117,14 @@ const CLASSES: &[(&str, u16)] = &[
     ("mystic", 0x0323), ("trickster", 0x0324), ("sorcerer", 0x0325), ("ninja", 0x0326),
     ("bard", 0x031c), ("vaelith", 0x5719),
 ];
+
+/// A shop stall's item (`StatDataType.MerchandiseType`).
+const MERCHANDISE_TYPE: u8 = 34;
+
+/// An item type, in hex (`0xc6c`) or not.
+fn item_type(v: &str) -> Option<u16> {
+    v.strip_prefix("0x").map_or_else(|| v.parse().ok(), |h| u16::from_str_radix(h, 16).ok())
+}
 
 fn parse_class(v: &str) -> Result<u16, String> {
     if let Some(hex) = v.strip_prefix("0x") {
@@ -151,6 +168,10 @@ fn parse_args() -> Result<Args, String> {
                     args.vault.push(match p[0] {
                         "put" => VaultMove::Put(n(1)?, n(2)?),
                         "take" => VaultMove::Take(n(1)?, n(2)?),
+                        "hardput" => VaultMove::HardPut(n(1)?, n(2)?),
+                        "hardtake" => VaultMove::HardTake(n(1)?, n(2)?),
+                        "swap" => VaultMove::Swap(n(1)?, n(2)?),
+                        "movechest" => VaultMove::MoveChest(n(1)?, n(2)?),
                         "upgrade" => VaultMove::Upgrade,
                         "buychest" => VaultMove::BuyChest(if p.get(1) == Some(&"gold") { 0 } else { 1 }),
                         "goto" => VaultMove::Goto(n(1)? as f32 + 0.5, n(2)? as f32 + 0.5),
@@ -260,6 +281,8 @@ fn run(args: Args) -> Result<(), String> {
     let mut reconnects = 0;
     // --say: the lines still to send and when the next may go; --wander: since when it walks
     let mut say = args.say.iter();
+    // `!shop`: what each shop stall seen sells, by its object id
+    let mut stalls: std::collections::HashMap<i32, i32> = Default::default();
     let mut next_say: Option<Instant> = None;
     let mut circle: Option<Instant> = None;
     let mut last_step = Instant::now();
@@ -280,6 +303,7 @@ fn run(args: Args) -> Result<(), String> {
     // the vault's closed chests (0x0505), to buy the nearest
     let mut closed: Vec<(i32, WorldPos)> = Vec::new();
     let mut vault_at: Option<Instant> = None;
+    let mut hard_chest: Option<(i32, WorldPos)> = None;
     // --ping: the kinds still to send in this world, and when the next may go (once the server answered)
     let mut pings: Vec<u8> = Vec::new();
     let mut next_ping: Option<Instant> = None;
@@ -298,6 +322,18 @@ fn run(args: Args) -> Result<(), String> {
                     socket.send(&bsk_proto::MarketBrowse { version: -1, gold: Some(1), tax_totals: Some(1), deals: Some(1) }.into());
                 } else if let Some(id) = line.strip_prefix("!buy ").and_then(|v| v.trim().parse().ok()) {
                     socket.send(&bsk_proto::MarketAct { action: 1, id, price: 0 }.into());
+                } else if let Some(v) = line.strip_prefix("!forge ") {
+                    let mut p = v.split_whitespace();
+                    let slots = p.clone().nth(1).unwrap_or("").split(',').filter_map(|s| s.parse().ok()).collect::<Vec<u8>>();
+                    match p.next().and_then(item_type) {
+                        Some(result) => socket.send(&bsk_proto::Forge { result, slots: bsk_proto::List8(slots) }.into()),
+                        None => log::warn!("!forge: no item type in {v}"),
+                    }
+                } else if let Some(v) = line.strip_prefix("!shop ") {
+                    match item_type(v.trim()).and_then(|t| stalls.iter().find(|s| *s.1 == t as i32)) {
+                        Some((&object_id, _)) => socket.send(&bsk_proto::Buy { object_id, currency: None }.into()),
+                        None => log::warn!("!shop: no stall in view sells {v}, only {:x?}", stalls.values()),
+                    }
                 } else {
                     socket.send(&PlayerText { text: line.clone() }.into());
                 }
@@ -339,6 +375,8 @@ fn run(args: Args) -> Result<(), String> {
                 let d = |a: WorldPos| (a.x - p.x).powi(2) + (a.y - p.y).powi(2);
                 closed.iter().min_by(|a, b| d(a.1).total_cmp(&d(b.1))).map(|&(id, at)| (id, WorldPos { x: at.x, y: at.y + 0.8 }))
             }),
+            Some(VaultMove::HardPut(..) | VaultMove::HardTake(..)) => hard_chest.map(|(id, at)| (id, WorldPos { x: at.x, y: at.y + 0.8 })),
+            Some(VaultMove::MoveChest(..) | VaultMove::Swap(..)) => session.position.map(|p| (0, p)),
             Some(&VaultMove::Goto(x, y)) => Some((0, WorldPos { x, y })),
             Some(VaultMove::Wait(_)) => Some((0, WorldPos { x: -1.0, y: -1.0 })),
             _ => chest.map(|(id, at)| (id, WorldPos { x: at.x, y: at.y + 0.8 })),
@@ -367,8 +405,17 @@ fn run(args: Args) -> Result<(), String> {
                             socket.send(&bsk_proto::Buy { object_id: target, currency: Some(currency) }.into());
                             closed.retain(|&(id, _)| id != target);
                         }
-                        VaultMove::Put(a, b) | VaultMove::Take(a, b) => {
-                            let put = matches!(mv, VaultMove::Put(..));
+                        VaultMove::MoveChest(chest, hard) => {
+                            log::info!("vault: chest {chest} to {}", if hard != 0 { "Hard Mode" } else { "the garden" });
+                            socket.send(&bsk_proto::VaultChestMove { chest: chest as u16, hard: hard != 0 }.into());
+                        }
+                        VaultMove::Swap(a, b) => {
+                            log::info!("vault: slot {a} to {b}");
+                            let slot = |slot_id| bsk_proto::SlotObject { object_id: me, slot_id, object_type: 0 };
+                            socket.send(&bsk_proto::InvSwap { time: now(), position: p, slot_object1: slot(a), slot_object2: slot(b) }.into());
+                        }
+                        VaultMove::Put(a, b) | VaultMove::Take(a, b) | VaultMove::HardPut(a, b) | VaultMove::HardTake(a, b) => {
+                            let put = matches!(mv, VaultMove::Put(..) | VaultMove::HardPut(..));
                             let mine = bsk_proto::SlotObject { object_id: me, slot_id: if put { a } else { b }, object_type: 0 };
                             let theirs = bsk_proto::SlotObject { object_id: target, slot_id: if put { b } else { a }, object_type: 0 };
                             let (from, to) = if put { (mine, theirs) } else { (theirs, mine) };
@@ -456,7 +503,16 @@ fn run(args: Args) -> Result<(), String> {
                             let stat = |id: u8| o.status.stats.iter().find(|s| s.id == id).map(|s| format!("{:?}", s.value));
                             log::info!("closed chest {}: fame price {:?}, gold price {:?}", o.status.object_id, stat(36), stat(221));
                         }
+                        for o in u.new_objs.iter() {
+                            if let Some(bsk_proto::StatValue::Int(t)) = o.status.stats.iter().find(|s| s.id == MERCHANDISE_TYPE).map(|s| &s.value) {
+                                stalls.insert(o.status.object_id, *t);
+                            }
+                        }
                         // the guild vault's first chest: the top one, then the left (GuildHallWorld's order)
+                        if let Some(o) = u.new_objs.iter().find(|o| o.object_type == 0x0513) {
+                            log::info!("Hard Mode chest {} at ({}, {})", o.status.object_id, o.status.pos.x, o.status.pos.y);
+                            hard_chest.get_or_insert((o.status.object_id, o.status.pos));
+                        }
                         for o in u.new_objs.iter().filter(|o| o.object_type == 0x0504) {
                             let key = |p: WorldPos| (p.y as i32, p.x as i32);
                             if chest.is_none_or(|(_, at)| key(o.status.pos) < key(at)) {
@@ -487,8 +543,18 @@ fn run(args: Args) -> Result<(), String> {
                             s.owner_id, s.bullet_type, inc.to_degrees(), s.angle.to_degrees(), s.damage
                         );
                     }
+                    ServerMessage::VaultContents(v) => {
+                        for (i, c) in v.chests.iter().enumerate() {
+                            let hard = v.hard.as_ref().is_some_and(|h| h[i]);
+                            log::info!("vault: chest {i} at ({}, {}){}: {:?}", c.x, c.y, if hard { " Hard Mode" } else if c.gift { " gift" } else { "" }, v.items.iter().filter(|g| g.chest as usize == i).map(|g| (g.slot, g.item)).collect::<Vec<_>>());
+                        }
+                        for s in v.seals.iter().flat_map(|s| s.iter()) {
+                            log::info!("vault: sealed {s:?}");
+                        }
+                    }
                     ServerMessage::InvResult(r) => log::info!("vault: InvResult {}", r.result),
                     ServerMessage::BuyResult(r) => log::info!("vault: BuyResult {} {}", r.result, r.result_string),
+                    ServerMessage::ForgeResult(r) => log::info!("forge: {} 0x{:x} for {} fame {}", r.success, r.item, r.fame, r.message),
                     ServerMessage::MarketResult(r) => log::info!("market: {} {} (fame {}, gold {:?})", r.ok, r.message, r.fame, r.gold),
                     ServerMessage::MarketListings(m) => {
                         let currencies = m.listing_currencies.as_ref().map(|c| c.0.clone()).unwrap_or_default();

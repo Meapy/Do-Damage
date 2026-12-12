@@ -91,6 +91,8 @@ namespace Shared.database.account
         public int TotalFame { get => GetValue<int>("totalFame"); set => SetValue("totalFame", value); }
         public string UUID { get => GetValue<string>("uuid"); set => SetValue("uuid", value); }
         public int VaultCount { get => GetValue<int>("vaultCount"); set => SetValue("vaultCount", value); }
+        // the vault chests (by number) in its Hard Mode section (WorldServer HardVault)
+        public int[] HardVaults { get => GetValue<int[]>("hardVaults") ?? new int[0]; set => SetValue("hardVaults", value); }
         public int[] StoredPotions { get => GetValue<int[]>("storedPotions"); set => SetValue("storedPotions", value); }
         // each upgrade (500 fame) holds 50 more of every potion
         public int PotionStorageLevel { get => GetValue<int>("potionStorageLevel"); set => SetValue("potionStorageLevel", value); }

@@ -295,7 +295,7 @@ SOUNDS = {
 }
 
 # the bosses' pets (tools/boss_pets.py): name -> (boss, [forms], spec); behaviours beside the
-# bosses' in BehaviorDb.IceTomb.cs (change the numbers in both). Each boss drops its own, 1 in 100.
+# bosses' in BehaviorDb.IceTomb.cs (change the numbers in both). Each boss drops its own, 1 in 200.
 # Damage a second, as boss_pets.py counts it:
 PETS = {
     # glacial lances that break armour, iron shard fans, his slam on the enemy and round it, and

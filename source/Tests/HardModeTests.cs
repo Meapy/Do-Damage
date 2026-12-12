@@ -1,10 +1,13 @@
 using System.Linq;
+using System.Runtime.CompilerServices;
 using Newtonsoft.Json;
 using Shared;
 using Shared.database.character;
 using Shared.database.character.inventory;
 using Shared.resources;
 using WorldServer.core;
+using WorldServer.core.objects;
+using WorldServer.core.objects.inventory;
 using Xunit;
 
 namespace Tests
@@ -22,6 +25,17 @@ namespace Tests
             Assert.Equal(4, HardMode.MarksFor(19999));
             Assert.Equal(5, HardMode.MarksFor(20000));
             Assert.Equal(5, HardMode.MarksFor(1000000));
+        }
+
+        // What drops more often for it: white bags twice, the Necromantic Relic 1.5 times, nothing else
+        [Fact]
+        public void WhiteBagsAndRelicsDropMoreOften()
+        {
+            Item Drop(string id, int bag) => new Item(0x8C00, System.Xml.Linq.XElement.Parse(
+                $"<Object type=\"0x8C00\" id=\"{id}\"><Class>Equipment</Class><Item /><SlotType>10</SlotType><BagType>{bag}</BagType></Object>"));
+            Assert.Equal(1.5, HardModeRules.DropRate(Drop("Necromantic Relic", 9)));
+            Assert.Equal(2, HardModeRules.DropRate(Drop("A white bag's item", 6)));
+            Assert.Equal(1, HardModeRules.DropRate(Drop("Another ethereal", 9)));
         }
 
         // The outline's metal, as client-rs stars.rs works it out (hard_metals): with 30 classes,
@@ -98,6 +112,21 @@ namespace Tests
             Assert.Null(HardModeRules.Unseal(null));
             // an unsealed item's data says nothing of a seal
             Assert.DoesNotContain("Sealed", plain.GetData());
+        }
+
+        // The potion stacks are slots 254 and 255, past the inventory's 28: a swap with one is
+        // allowed, not an exception (2.7.3 threw on every potion dragged onto or out of them).
+        [Theory]
+        [InlineData(4, 254)]
+        [InlineData(4, 255)]
+        [InlineData(254, 5)]
+        [InlineData(255, 5)]
+        public void ThePotionStacksAreNotInventorySlots(int from, int to)
+        {
+            var player = (Player)RuntimeHelpers.GetUninitializedObject(typeof(Player));
+            typeof(Player).GetProperty(nameof(Player.Inventory)).SetValue(player, new Inventory(null));
+            Assert.Null(HardModeRules.CheckSwap(player, player, player, from, to, out var seal));
+            Assert.False(seal);
         }
 
         [Fact]

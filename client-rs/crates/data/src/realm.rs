@@ -43,6 +43,14 @@ pub fn sealed(data: &str) -> bool {
     int_of(data, "Sealed").is_some()
 }
 
+/// Who sealed it (`ItemData.SealedBy`): the Hard Mode character's class, level and base fame, and
+/// whether it lived when the vault last opened.
+pub fn sealed_by(data: &str) -> Option<(u16, i32, i32, bool)> {
+    let rest = field(data, "SealedBy")?.strip_prefix('[')?;
+    let v: Vec<i32> = rest[..rest.find(']')?].split(',').filter_map(|n| n.trim().parse().ok()).collect();
+    (v.len() >= 4).then(|| (v[0] as u16, v[1], v[2], v[3] != 0))
+}
+
 /// The form chosen at the Realmforge: 0 or 1.
 pub fn form(data: &str) -> usize {
     usize::from(int_of(data, "Form") == Some(1))
@@ -154,6 +162,9 @@ mod tests {
         let bare = r#"{"ObjectId":"Realmforged Dirk of Cronus","Stack":0,"MaxStack":0}"#;
         assert_eq!((form(bare), temper(bare), forger(bare), chronicle(bare)), (0, 0, None, [0; 3]));
         assert_eq!(temper(r#"{"Temper":9}"#), MAX_TEMPER);
+        let held = r#"{"ObjectId":"Dirk","Sealed":7,"SealedBy":[782,20,1234,1]}"#;
+        assert_eq!((sealed(held), sealed_by(held)), (true, Some((782, 20, 1234, true))));
+        assert_eq!((sealed(r#"{"Sealed":7}"#), sealed_by(r#"{"Sealed":7}"#), sealed(bare)), (true, None, false));
     }
 
     #[test]

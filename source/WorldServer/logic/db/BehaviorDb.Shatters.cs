@@ -415,10 +415,10 @@ namespace WorldServer.logic
                     )
                 ),
             new Threshold(0.03,
-                    new ItemLoot("Bracer of the Guardian", elder ? 0.02 : 0.01)
+                    new ItemLoot("Bracer of the Guardian", elder ? 0.01 : 0.005)
                     ),
                 ElderLoot(0.03,
-                    new ItemLoot("Bracer of the Elder Guardian", 0.01),
+                    new ItemLoot("Bracer of the Elder Guardian", 0.005),
                     new ItemLoot("Potion of Max Defense", 0.025),
                     new ItemLoot("Elder Shatters Key", 0.01)
                     ),
@@ -667,7 +667,7 @@ namespace WorldServer.logic
                     new ItemLoot("The Twilight Gemstone", elder ? 0.005 : 0.0025)
                     ),
                 ElderLoot(0.03,
-                    new ItemLoot("The Eclipsed Gemstone", 0.01),
+                    new ItemLoot("The Eclipsed Gemstone", 0.005),
                     new ItemLoot("Potion of Max Mana", 0.025),
                     new ItemLoot("Elder Shatters Key", 0.01)
                     ),
@@ -2458,7 +2458,7 @@ namespace WorldServer.logic
                     new Suicide()
                    )
                 ),
-            new ItemLoot("Lil' Forgotten King Generator", elder ? 0.04 : 0.02),
+            new ItemLoot("Lil' Forgotten King Generator", elder ? 0.02 : 0.01),
             new Threshold(0.03,
                     new ItemLoot("The Forgotten Crown", elder ? 0.003 : 0.0015)
                     ),
@@ -2466,10 +2466,10 @@ namespace WorldServer.logic
                     new ItemLoot("Ice Crown", elder ? 0.003 : 0.0015)
                     ),
                 ElderLoot(0.03,
-                    new ItemLoot("The Remembered Crown", 0.01),
+                    new ItemLoot("The Remembered Crown", 0.005),
                     // the King's white bag: the Royal Guard answers its holder (Player.RoyalGuard.cs)
                     new ItemLoot("The Unforgotten Scepter", 0.004),
-                    new ItemLoot("Potion of Max Life", 0.025),
+                    new ItemLoot("Potion of Max Life", 0.0125),
                     new ItemLoot("Elder Shatters Key", 0.02)
                     ),
                 ElderLoot(0.0001,

@@ -168,6 +168,20 @@ wire_struct! {
 }
 
 wire_struct! {
+    /// An item in the vault a Hard Mode character sealed (`VaultContents`): its chest and slot,
+    /// and that character's class (0 when the server doesn't know), level, base fame and whether
+    /// it lives, when the item is locked.
+    pub struct VaultSeal {
+        pub chest: u16,
+        pub slot: u8,
+        pub class: u16,
+        pub level: i32,
+        pub fame: i32,
+        pub alive: bool,
+    }
+}
+
+wire_struct! {
     /// A vault or gift chest (`VaultContents`): its object id and where it stands, in our own
     /// vault (-1 for all three elsewhere), and whether it's a gift chest.
     pub struct VaultChest {
@@ -733,6 +747,9 @@ pub mod stat {
     /// Hard Mode: bit 0 the character is Hard Mode, bits 1-3 its account's star stage, the rest
     /// its Hard Mode marks (the server's `HardMode.StatValue`; `stars::hard_parts`).
     pub const HARD_MODE: u8 = 234;
+    /// The line an Adept is drawing: the glyphs closed, the quill's look, how long it may be and the
+    /// time left (the server's `Player.GlyphStat`; `particles/glyph.rs` reads and draws it).
+    pub const GLYPH: u8 = 235;
     pub const fn equipment_cooldown(slot: u8) -> u8 {
         EQUIPMENT_COOLDOWN_BASE + slot
     }

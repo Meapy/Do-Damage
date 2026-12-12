@@ -45,9 +45,9 @@ namespace WorldServer.logic
         // chest's chances (the tomb is longer and its three harder than the old chest's were).
         private static MobDrops IceTombTreasure() =>
             new Threshold(.01,
-                new ItemLoot("Ring of the Northern Light", 0.01),
-                new ItemLoot("Enchanted Ice Shard", 0.01),
-                new ItemLoot("Frimarra", 0.01),
+                new ItemLoot("Ring of the Northern Light", 0.005),
+                new ItemLoot("Enchanted Ice Shard", 0.005),
+                new ItemLoot("Frimarra", 0.005),
                 new ItemLoot("Freezing Quiver", 0.0025),
                 new ItemLoot("Arctic Bow", 0.0025),
                 new ItemLoot("Bow of Eternal Frost", 0.0025),
@@ -623,7 +623,7 @@ namespace WorldServer.logic
                     new TransformOnDeath("Kaldrun's Shade")
                 ),
                 IceTombTreasure(),
-                new Threshold(0.01, new ItemLoot("Lil' Kaldrun Generator", 0.02))
+                new Threshold(0.01, new ItemLoot("Lil' Kaldrun Generator", 0.01))
             )
             // Ysolde, the Aurora Oracle (Nut): she circles the Heart the other way, outside the
             // others, weaving ribbons of the aurora (the violet ones quiet you), rings of sparks, slow
@@ -698,7 +698,7 @@ namespace WorldServer.logic
                     new TransformOnDeath("Ysolde's Shade")
                 ),
                 IceTombTreasure(),
-                new Threshold(0.01, new ItemLoot("Lil' Ysolde Generator", 0.02))
+                new Threshold(0.01, new ItemLoot("Lil' Ysolde Generator", 0.01))
             )
             // Hrimgar, the Frost Reaver (Geb): he circles the Heart, axes thrown to bleed you and
             // fangs, then leaps on someone and bursts a ring of hailstones where he lands; at 75%
@@ -757,7 +757,7 @@ namespace WorldServer.logic
                     new TransformOnDeath("Hrimgar's Shade")
                 ),
                 IceTombTreasure(),
-                new Threshold(0.01, new ItemLoot("Lil' Hrimgar Generator", 0.02))
+                new Threshold(0.01, new ItemLoot("Lil' Hrimgar Generator", 0.01))
             )
             // a fallen one's shade: it lingers, circling the hall, a slow ring of frozen souls, until
             // the Court is gone

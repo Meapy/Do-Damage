@@ -464,13 +464,13 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Defense", 0.3),
                     new ItemLoot("Potion of Speed", 0.3),
                     new ItemLoot("Potion of Dexterity", 0.3),
-                    new ItemLoot("Doom Dirk", 0.02),
-                    new ItemLoot("Flying Doom Daggers", 0.02),
-                    new ItemLoot("Tome of Noble Assault", 0.02),
+                    new ItemLoot("Doom Dirk", 0.01),
+                    new ItemLoot("Flying Doom Daggers", 0.01),
+                    new ItemLoot("Tome of Noble Assault", 0.01),
                     new ItemLoot("Sword of Dark Enchantment", 0.004),
                     // his gems, as often as Oryx 4's Infernal ones
-                    new ItemLoot("Ascended Gem of Adoration", 0.012),
-                    new ItemLoot("Ascended Gem of Tenderness", 0.012),
+                    new ItemLoot("Ascended Gem of Adoration", 0.006),
+                    new ItemLoot("Ascended Gem of Tenderness", 0.006),
                     new ItemLoot("Staff of Heavens", 0.004),
                     new ItemLoot("Eternal Sword", 0.001),
                     // his Lil' Oryx, in a white bag (each Oryx drops his own)

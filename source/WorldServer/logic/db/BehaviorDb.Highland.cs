@@ -256,7 +256,7 @@ namespace WorldServer.logic
                 new TierLoot(9, ItemType.Armor, 0.04),
                 new TierLoot(3, ItemType.Ring, 0.15),
                 new TierLoot(3, ItemType.Ability, 0.15),
-                new ItemLoot("Mighty Stein", 0.05),
+                new ItemLoot("Mighty Stein", 0.025),
                 new ItemLoot("Mini Beer God Pet Stone", 0.02)
                 ),
             new ItemLoot("Beer Slurp Generator", 0.01)

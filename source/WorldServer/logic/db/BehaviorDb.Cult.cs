@@ -492,7 +492,7 @@ namespace WorldServer.logic
                     new ItemLoot("Bloodshed Ring", elder ? 0.006 : 0.003)
                     ),
                 ElderLoot(0.02,
-                    new ItemLoot("Ring of the Blood Pact", 0.01),
+                    new ItemLoot("Ring of the Blood Pact", 0.005),
                     new ItemLoot("Potion of Max Attack", 0.025),
                     new ItemLoot("Elder Lost Halls Key", 0.01),
                     new TierLoot(14, ItemType.Weapon, 0.1),

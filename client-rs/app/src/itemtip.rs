@@ -697,7 +697,16 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
     // Sealed by a Hard Mode character
     if bsk_data::realm::sealed(st.data) {
         t.bands.push(Line::gap());
-        t.bands.push(Line::new(tr("Sealed: it stays in the vault until the Hard Mode character that put it there dies."), 12.0, false, crate::screens::HARD_RED));
+        let by = bsk_data::realm::sealed_by(st.data).and_then(|b| Some((data.objects.get(&b.0)?.display_id.as_str(), b.1, b.2, b.3)));
+        let (text, tint) = match by {
+            Some((class, _, _, false)) => (tf!("Put here by your Hard Mode {class}, who has died: it's free to take.", class), color::GOOD),
+            Some((class, level, fame, true)) => {
+                let fame = crate::npc::thousands(fame as i64);
+                (tf!("Locked by your Hard Mode {class} (level {level}, {fame} fame): it stays in the vault until that character dies.", class, level, fame), crate::screens::HARD_RED)
+            }
+            None => (tr("Sealed: it stays in the vault until the Hard Mode character that put it there dies.").to_owned(), crate::screens::HARD_RED),
+        };
+        t.bands.push(Line::new(&text, 12.0, false, tint));
     }
 
     // 9. Flavour, then binding, who uses it and how.
@@ -1065,6 +1074,19 @@ pub(crate) fn activate_rows(a: &Element, share: f64, dmg: f64, wis: Option<i32>)
                 Row { label: tr("Lances").to_owned(), value: tf!("{n} lances, {damage} damage each, up to {range}", n = a.attr_int("blades", 3), damage = lance, range = tiles(num_of("maxDistance"))), changed: c1, base: b1 },
                 row(tr("Thrown back"), tf!("Every shot your wings catch flies back at whoever fired it, {p}% of its damage", p = a.attr_int("reflectPercent", 0))),
                 Row { label: tr("Burst").to_owned(), value: tf!("{n} damage within {range}", n = burst, range = tiles(num_of("radius"))), changed: c2, base: b2 },
+            ]
+        }
+        // an Adept's quill (the server's `Player.Glyph.cs`)
+        "DrawGlyph" => {
+            // (an untiered one's own power is told in its ExtraTooltipData)
+            use crate::particles::glyph::{KNOT_PERCENT, MOST, STEP_PERCENT};
+            let (glyph, c, b) = hurt("impactDamage");
+            vec![
+                row(tr("Draws"), tf!("a line of light where you run for {time}, its last {range}; you're Speedy", time = secs(num_of("duration")), range = tiles(num_of("maxDistance")))),
+                Row { label: tr("Glyph").to_owned(), value: tf!("Cross your line to close it: {n} damage to every enemy inside, Slowed", n = glyph), changed: c, base: b },
+                row("", tf!("Up to {n} in one line, each hitting {p}% harder than the first", n = a.attr_int("glyphs", MOST), p = a.attr_int("step", STEP_PERCENT))),
+                row(tr("Grand Glyph"), tr("The last of them leaves its enemies Armor Broken").to_owned()),
+                row("", tf!("With no glyph closed in time, the line ties itself off for {p}% damage", p = KNOT_PERCENT)),
             ]
         }
         // a Bard's lute (the server's `Player.Ballad.cs`: `BeatMs`, `NoteMp`, `CrescendoMax`)

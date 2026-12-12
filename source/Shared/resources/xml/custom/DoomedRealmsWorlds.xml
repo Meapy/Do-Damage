@@ -139,6 +139,7 @@
 		<Width>28</Width>
 		<Height>28</Height>
 		<MapJM>Doomed/Elder Jungle.jm</MapJM>
+		<RandomLayout generator="Jungle" elder="1"/>
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>

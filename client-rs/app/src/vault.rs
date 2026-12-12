@@ -13,6 +13,10 @@
 //! shown but not taken until a gift chest is emptied (the server then fills it with them). The items can also be laid out as one grid sorted
 //! by type, tier or name, each marked with its chest's number. A right-click marks an item's chest
 //! in the world (`draw_marker`).
+//!
+//! The Hard Mode chests (`HardVault.cs`) are a section of their own after the others, in red (first
+//! for a Hard Mode character, whose items go only there). An empty chest's button moves it to the
+//! other section; the chest then stands in the other court, and the marker shows where.
 
 use crate::forge::Category;
 use crate::hud::{Layout, SlotKind, Ui};
@@ -30,6 +34,8 @@ pub enum Act {
     Request,
     /// Swap two slots, each (object id, slot, item).
     Swap((i32, u8, i32), (i32, u8, i32)),
+    /// Move an empty chest (its number) to the Hard Mode section (true) or back.
+    Move(u16, bool),
 }
 
 /// A slot the window shows: a chest's (chest, slot) or an inventory slot.
@@ -61,6 +67,8 @@ enum Hit {
     Down,
     Sort(Sort),
     Slot(Place),
+    /// An empty chest's button: to the other section.
+    Move(usize),
     /// The sorted grid's space around its items: a drop there goes into the first free chest slot.
     Grid,
 }
@@ -97,7 +105,12 @@ struct Chest {
     id: i32,
     pos: Option<(f64, f64)>,
     gift: bool,
+    /// In the Hard Mode section.
+    hard: bool,
 }
+
+/// Who sealed an item (`VaultSeal`): class, level, base fame, and whether they live.
+type Seal = (u16, i32, i32, bool);
 
 /// The vault window.
 #[derive(Default)]
@@ -106,6 +119,14 @@ pub struct Vault {
     chests: Vec<Chest>,
     /// Each chest's slots: the item and its imprints.
     items: Vec<[Option<(i32, [u32; 4])>; SLOTS]>,
+    /// The items Hard Mode characters sealed, by chest and slot.
+    seals: HashMap<(usize, usize), Seal>,
+    /// Whether the server has a Hard Mode section (an older one doesn't say), and whether we play
+    /// a Hard Mode character.
+    sections: bool,
+    hard: bool,
+    /// The chest being moved to the other section, until the answer.
+    moving: Option<usize>,
     loaded: bool,
     /// When we last asked, while no answer has come.
     asked: Option<i32>,
@@ -180,7 +201,12 @@ impl Vault {
     pub fn contents(&mut self, v: VaultContents, data: &bsk_data::GameData) {
         self.asked = None;
         self.loaded = true;
-        self.chests = v.chests.iter().map(|c| Chest { id: c.id, pos: (c.id >= 0).then_some((c.x as f64, c.y as f64)), gift: c.gift }).collect();
+        self.chests = v.chests.iter().map(|c| Chest { id: c.id, pos: (c.id >= 0).then_some((c.x as f64, c.y as f64)), gift: c.gift, hard: false }).collect();
+        self.sections = v.hard.is_some();
+        for (c, &hard) in self.chests.iter_mut().zip(v.hard.iter().flat_map(|h| h.iter())) {
+            c.hard = hard;
+        }
+        self.seals = v.seals.iter().flat_map(|s| s.iter()).map(|s| ((s.chest as usize, s.slot as usize), (s.class, s.level, s.fame, s.alive))).collect();
         self.items = vec![[None; SLOTS]; self.chests.len()];
         for g in v.items.iter() {
             if let Some(slot) = self.items.get_mut(g.chest as usize).and_then(|c| c.get_mut(g.slot as usize)) {
@@ -188,6 +214,10 @@ impl Vault {
             }
         }
         log::info!("vault: {} chests, {} items", self.chests.len(), v.items.len());
+        // a chest just moved: where it stands now
+        if let Some((chest, (x, y))) = self.moving.take().and_then(|c| Some((c, self.chests.get(c)?.pos?))) {
+            self.marker = Some(Marker { chest, x, y, since: self.now, map: self.map.clone() });
+        }
         let row = self.row;
         self.filter(data);
         // a refresh after a move keeps the place
@@ -218,6 +248,65 @@ impl Vault {
             .collect();
         self.dirty = true;
         self.row = 0;
+    }
+
+    /// Which section a chest shows in: 0 ours to fill, 1 the other, 2 the gifts. A Hard Mode
+    /// character's own are the Hard Mode chests.
+    fn section(&self, c: usize) -> usize {
+        match self.chests[c] {
+            Chest { gift: true, .. } => 2,
+            Chest { hard, .. } => usize::from(hard != self.hard),
+        }
+    }
+
+    /// The chests shown laid out `cols` across, each section from a new row (`None`: a space).
+    fn grid(&self, cols: usize) -> Vec<Option<usize>> {
+        let mut grid: Vec<Option<usize>> = Vec::new();
+        for section in 0..3 {
+            if self.sections && self.chests.iter().any(|c| c.hard) {
+                grid.resize(grid.len().next_multiple_of(cols), None);
+            }
+            grid.extend(self.shown.iter().filter(|&&c| self.section(c) == section).map(|&c| Some(c)));
+        }
+        while grid.last() == Some(&None) {
+            grid.pop();
+        }
+        grid
+    }
+
+    fn in_hard(&self, p: Place) -> bool {
+        matches!(p, Place::Chest(c, _) if self.chests.get(c).is_some_and(|c| c.hard))
+    }
+
+    /// Why the server won't move the item in `from` to `to` (HardModeRules.CheckSwap), or None.
+    fn held(&self, from: Place, to: Place) -> Option<&'static str> {
+        if !self.sections || self.at(from).is_none_or(|(_, item)| item < 0) {
+            return None;
+        }
+        let (a, b) = (self.in_hard(from), self.in_hard(to));
+        let vault = |p: Place| matches!(p, Place::Chest(..)) && !self.gift(p);
+        let locked = matches!(from, Place::Chest(c, s) if self.seals.get(&(c, s)).is_some_and(|s| s.3));
+        if self.hard && vault(from) && !(vault(to) && a == b) {
+            Some(tr("Hard Mode: what's in the vault stays there."))
+        } else if self.hard && vault(to) && !b {
+            Some(tr("Hard Mode: this character's items go in the Hard Mode chests."))
+        } else if locked && a != b {
+            Some(tr("Sealed: it stays in the vault until the Hard Mode character that put it there dies."))
+        } else if b && !a && !self.hard {
+            Some(tr("Only a Hard Mode character's items go in the Hard Mode chests."))
+        } else {
+            None
+        }
+    }
+
+    /// Whether this chest can move to the other section: an empty one of ours, and not the Hard
+    /// Mode section's last.
+    fn can_move(&self, c: usize) -> bool {
+        self.sections
+            && self.chests[c].pos.is_some()
+            && !self.chests[c].gift
+            && self.items[c].iter().all(Option::is_none)
+            && (!self.chests[c].hard || self.chests.iter().filter(|c| c.hard).count() > 1)
     }
 
     /// The sorted grid's items: those matching the search, in the chosen order, the chest and
@@ -288,8 +377,10 @@ impl Vault {
             tf!("Waiting gifts {n}", n = c - first + 1)
         } else if c >= vault {
             tf!("Gift chest {n}", n = c - vault + 1)
+        } else if self.chests[c].hard {
+            tf!("Hard Mode chest {n}", n = self.number(c))
         } else {
-            tf!("Chest {n}", n = c + 1)
+            tf!("Chest {n}", n = self.number(c))
         }
     }
 
@@ -302,9 +393,16 @@ impl Vault {
             format!("W{}", c - first + 1)
         } else if c >= vault {
             format!("G{}", c - vault + 1)
+        } else if self.chests[c].hard {
+            format!("H{}", self.number(c))
         } else {
-            (c + 1).to_string()
+            self.number(c).to_string()
         }
+    }
+
+    /// A vault chest's number in its section, from 1.
+    fn number(&self, c: usize) -> usize {
+        self.chests[..=c].iter().filter(|o| o.hard == self.chests[c].hard).count()
     }
 
     fn waiting_place(&self, p: Place) -> bool {
@@ -328,7 +426,16 @@ impl Vault {
             self.message = Some(tr("Gift chests only give: take their items into an empty inventory slot.").into());
             return Vec::new();
         }
+        if let Some(why) = self.held(a, b).or_else(|| self.held(b, a)) {
+            self.message = Some(why.into());
+            return Vec::new();
+        }
         self.message = None;
+        for p in [a, b] {
+            if let Place::Chest(c, s) = p {
+                self.seals.remove(&(c, s)); // until the answer
+            }
+        }
         // the window's own copy of the chests (the inventory comes from the player's stats)
         let take = |v: &mut Self, p: Place| match p {
             Place::Chest(c, s) => v.items[c][s].take(),
@@ -364,10 +471,10 @@ impl Vault {
             }
             Place::Inv(_) => {
                 let free = (0..self.items.len())
-                    .filter(|&c| !self.chests[c].gift)
+                    .filter(|&c| !self.chests[c].gift && (!self.sections || self.chests[c].hard == self.hard))
                     .find_map(|c| self.items[c].iter().position(Option::is_none).map(|s| Place::Chest(c, s)));
                 if free.is_none() {
-                    self.message = Some(tr("Your vault is full.").into());
+                    self.message = Some(if self.sections && self.hard { tr("Your Hard Mode chests are full.") } else { tr("Your vault is full.") }.into());
                 }
                 free
             }
@@ -404,6 +511,11 @@ impl Vault {
                 if self.movable() && self.at(p).is_some_and(|(_, item)| item >= 0) {
                     self.press = Some((p, pos));
                 }
+            }
+            Some(Hit::Move(c)) => {
+                self.message = None;
+                self.moving = Some(c);
+                return vec![Act::Move(c as u16, !self.chests[c].hard)];
             }
             Some(Hit::Sort(k)) => {
                 self.sort = k;
@@ -473,6 +585,7 @@ impl Vault {
         self.inventory.clear();
         let Some(me) = me else { return };
         self.me = me.id;
+        self.hard = crate::stars::hard_parts(me.stat_int(bsk_proto::stat::HARD_MODE).unwrap_or(0)).0;
         self.backpack = me.stat_int(crate::hud::stat::HAS_BACKPACK).unwrap_or(0) != 0;
         for slot in 4..if self.backpack { 20 } else { 12 } {
             let item = me.stat_int(crate::hud::slot_stat(slot)).unwrap_or(-1);
@@ -482,16 +595,27 @@ impl Vault {
         }
     }
 
-    /// A card: its title and count over a row of eight slots, each `Place` from `place`.
-    #[allow(clippy::too_many_arguments)]
-    fn card(&mut self, ui: &mut Ui, cr: [f32; 4], title: &str, title_color: u32, slots: [Option<(i32, [u32; 4])>; SLOTS], place: impl Fn(usize) -> Place, s: f32) {
+    /// A chest's card: its name and count over a row of its eight slots, an empty one with the
+    /// button that moves it to the other section.
+    fn card(&mut self, ui: &mut Ui, cr: [f32; 4], c: usize, title_color: u32, s: f32) {
+        let (title, slots, place) = (self.name(c), self.items[c], |k| Place::Chest(c, k));
         let font = |size: f32| (size * s).round().max(9.0);
         let (cell, gap, pad, label_h) = (40.0 * s, 4.0 * s, 8.0 * s, 20.0 * s);
-        theme::frame(ui.renderer, cr, 8.0 * s, s.max(1.0), (color::BORDER, 1.0), ((color::INSET_TOP, 1.0), (color::INSET_BOTTOM, 1.0)));
-        ui.label(title, cr[0] + pad, cr[1] + pad - 2.0 * s, font(12.5), true, title_color);
+        theme::frame(ui.renderer, cr, 8.0 * s, s.max(1.0), (if self.chests[c].hard { crate::screens::HARD_RED } else { color::BORDER }, 1.0), ((color::INSET_TOP, 1.0), (color::INSET_BOTTOM, 1.0)));
+        ui.label(&title, cr[0] + pad, cr[1] + pad - 2.0 * s, font(12.5), true, title_color);
         let count = format!("{}/{SLOTS}", slots.iter().flatten().count());
         let cw = ui.measure(&count, font(11.5), false);
         ui.label(&count, cr[0] + cr[2] - pad - cw, cr[1] + pad - 1.0 * s, font(11.5), false, color::TEXT_MUTED);
+        if self.can_move(c) {
+            let label = if self.chests[c].hard { tr("Move to the garden") } else { tr("Make it Hard Mode") };
+            let bs = font(10.5);
+            let w = ui.measure(label, bs, true) + 14.0 * s;
+            let br = [cr[0] + cr[2] - pad - cw - 8.0 * s - w, cr[1] + pad - 4.0 * s, w, 19.0 * s];
+            let over = inside(br, self.mouse);
+            theme::fill(ui.renderer, br, br[3] / 2.0, if over { color::SECONDARY } else { color::CHIP }, 1.0);
+            ui.label(label, br[0] + 7.0 * s, br[1] + (br[3] - bs * 1.22) / 2.0, bs, true, if over { color::TEXT } else { color::TEXT_DIM });
+            self.hits.push((Hit::Move(c), br));
+        }
         let dragging = self.press.filter(|(_, start)| (self.mouse.0 - start.0).hypot(self.mouse.1 - start.1) > DRAG_PX).map(|(p, _)| p);
         for (k, slot) in slots.iter().enumerate() {
             let p = place(k);
@@ -511,6 +635,9 @@ impl Vault {
                     ui.item_icon(item, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s);
                     if !self.matches(ui.data, item) {
                         theme::fill(ui.renderer, sr, 6.0 * s, color::BACKGROUND, 0.7);
+                    }
+                    if self.seals.get(&(c, k)).is_some_and(|s| s.3) {
+                        crate::hud::draw_seal(ui, sr, s);
                     }
                 }
                 if over && dragging.is_none() {
@@ -541,6 +668,9 @@ impl Vault {
             ui.slot_box(sr, edge, over, s);
             if dragging != Some(p) {
                 ui.item_icon(item, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s);
+                if self.seals.get(&(c, k)).is_some_and(|s| s.3) {
+                    crate::hud::draw_seal(ui, sr, s);
+                }
             }
             // the chest's number, on a dark tab in the corner
             let t = self.badge(c);
@@ -573,7 +703,7 @@ impl Vault {
             self.sort_items(ui.data);
         }
         // as tall as the chests need (two across), up to 600
-        let need = self.items.len().div_ceil(2).max(1) as f32;
+        let need = self.grid(2).len().div_ceil(2).max(1) as f32;
         let (dw, dh) = (820.0, (154.0 + need * 96.0).clamp(300.0, 600.0));
         let (s, r) = lay.window(dw, dh, 0.96);
         self.rect = Some(r);
@@ -655,11 +785,13 @@ impl Vault {
         let marked = self.marker.as_ref().map(|m| m.chest);
         let right = gx + self.cols as f32 * (card_w + cgap) - cgap;
         if self.sort == Sort::Chest {
-            self.total_rows = self.shown.len().div_ceil(self.cols);
-            for (n, &c) in self.shown.clone().iter().skip(self.row * self.cols).take(self.cols * self.rows).enumerate() {
+            let grid = self.grid(self.cols);
+            self.total_rows = grid.len().div_ceil(self.cols);
+            for (n, &c) in grid.iter().skip(self.row * self.cols).take(self.cols * self.rows).enumerate() {
+                let Some(c) = c else { continue };
                 let cr = [gx + (n % self.cols) as f32 * (card_w + cgap), gy + (n / self.cols) as f32 * (card_h + rgap), card_w, card_h];
-                let title_color = if marked == Some(c) || self.chests[c].gift { color::GOLD } else { color::TEXT };
-                self.card(ui, cr, &self.name(c), title_color, self.items[c], |k| Place::Chest(c, k), s);
+                let title_color = if marked == Some(c) || self.chests[c].gift { color::GOLD } else if self.chests[c].hard { crate::screens::HARD_RED } else { color::TEXT };
+                self.card(ui, cr, c, title_color, s);
             }
         } else {
             self.draw_sorted(ui, [gx, gy, right - gx, by - 8.0 * s - gy], s);
@@ -728,7 +860,13 @@ impl Vault {
             }
         }
         if let Some((place, item, imprints)) = self.hover {
-            let mut lines = crate::hud::item_tooltip_imprinted(ui.data, item, me, SlotKind::Shop, imprints);
+            let seal = match place {
+                Place::Chest(c, k) => self.seals.get(&(c, k)).copied(),
+                Place::Inv(_) => None,
+            };
+            let seal = seal.map_or(String::new(), |(class, level, fame, alive)| format!(r#"{{"Sealed":0,"SealedBy":[{class},{level},{fame},{}]}}"#, i32::from(alive)));
+            let state = crate::hud::ItemState { imprints, owner: me, data: &seal, ..Default::default() };
+            let mut lines = crate::hud::item_tooltip_with(ui.data, item, me, SlotKind::Shop, &state);
             if let Place::Chest(chest, _) = place {
                 lines.push(crate::hud::Line::gap());
                 lines.push(crate::hud::Line::new(&tf!("In {found}", found = self.name(chest)), 12.0, true, color::GOOD));
@@ -736,6 +874,8 @@ impl Vault {
                     lines.push(crate::hud::Line::new(tr("These gifts wait for room: empty a gift chest to bring them out."), 12.0, false, color::TEXT_DIM));
                 } else if self.movable() && self.gift(place) {
                     lines.push(crate::hud::Line::new(tr("Click: to your inventory"), 12.0, false, color::TEXT_DIM));
+                } else if self.movable() && self.held(place, Place::Inv(4)).is_some() {
+                    lines.push(crate::hud::Line::new(tr("Right-click: mark the chest"), 12.0, false, color::TEXT_DIM));
                 } else if self.movable() {
                     lines.push(crate::hud::Line::new(tr("Click: to your inventory · Right-click: mark the chest"), 12.0, false, color::TEXT_DIM));
                 }
@@ -749,8 +889,12 @@ impl Vault {
 
     /// The marked chest in the world: a gold ring at its foot and its number over it, until the
     /// player reaches it, leaves the map or the time runs out. Off the screen, its number waits at
-    /// the edge of the view (`view`: its width and height) with dots pointing the way.
+    /// the edge of the view (`view`: its width, short of
+    /// the HUD's bar, and its height) with dots pointing the way.
     pub fn draw_marker(&mut self, ui: &mut Ui, world: &World, cam: &crate::view::Camera, view: (f32, f32)) {
+        if let Some(m) = self.marker.as_mut().filter(|_| self.open) {
+            m.since = self.now; // its time starts once the window is out of the way
+        }
         let Some(m) = &self.marker else { return };
         let reached = world.player().is_some_and(|me| (me.x - m.x).hypot(me.y - m.y) < REACHED);
         if m.map != self.map || self.now - m.since > MARK_MS || reached {
@@ -774,10 +918,11 @@ impl Vault {
             let bob = (t * 4.0).sin() * 3.0 * k;
             [(px - w / 2.0).round(), (py - 44.0 * k - h + bob).round(), w.round(), h.round()]
         } else {
-            // where the line from the middle of the view to the chest leaves it
-            let (cx, cy) = (view.0 / 2.0, view.1 / 2.0);
+            // where the line from us to the chest leaves the view
+            let [cx, cy] = world.player().map_or([view.0 / 2.0, view.1 / 2.0], |me| cam.to_screen(me.x, me.y, 0.0));
             let (dx, dy) = (px - cx, py - cy);
-            let reach = ((cx - margin - w / 2.0) / dx.abs().max(1e-3)).min((cy - margin - h) / dy.abs().max(1e-3));
+            let room = |d: f32, at: f32, size: f32, edge: f32| (if d > 0.0 { size - at } else { at } - edge).max(0.0) / d.abs().max(1e-3);
+            let reach = room(dx, cx, view.0, margin + w / 2.0).min(room(dy, cy, view.1, margin + h));
             let (ex, ey) = (cx + dx * reach, cy + dy * reach);
             let len = dx.hypot(dy).max(1e-3);
             for n in 0..3 {
@@ -802,4 +947,53 @@ fn clip(ui: &mut Ui, text: &str, size: f32, width: f32) -> String {
         t.pop();
     }
     format!("{t}...")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Chest 0 holds an ordinary item, 1 (Hard Mode) a locked and a freed one, 2 is empty.
+    fn vault(hard: bool) -> Vault {
+        let chest = |id, hard| Chest { id, pos: Some((id as f64, 0.0)), gift: false, hard };
+        let mut v = Vault { chests: vec![chest(1, false), chest(2, true), chest(3, false)], items: vec![[None; SLOTS]; 3], sections: true, hard, me: 9, ..Vault::default() };
+        v.items[0][0] = Some((100, [0; 4]));
+        v.items[1][0] = Some((101, [0; 4]));
+        v.items[1][1] = Some((102, [0; 4]));
+        v.seals = HashMap::from([((1, 0), (782, 20, 50, true)), ((1, 1), (782, 20, 50, false))]);
+        v.inventory = vec![(4, 103, [0; 4])];
+        v.shown = vec![0, 1, 2];
+        v
+    }
+
+    #[test]
+    fn each_section_takes_its_own() {
+        let moved = |hard, a, b| !vault(hard).swap(a, b).is_empty();
+        let (inv, free) = (Place::Inv(4), Place::Inv(5));
+        // an ordinary character: not into the Hard Mode chests, and nothing locked out of them
+        assert!(!moved(false, inv, Place::Chest(1, 5)) && moved(false, inv, Place::Chest(2, 0)));
+        assert!(!moved(false, Place::Chest(1, 0), free) && moved(false, Place::Chest(1, 1), free));
+        assert!(moved(false, Place::Chest(1, 1), Place::Chest(2, 0)) && !moved(false, Place::Chest(1, 0), Place::Chest(2, 0)));
+        assert!(moved(false, Place::Chest(1, 0), Place::Chest(1, 7)));
+        // a Hard Mode one: only into them, and nothing out
+        assert!(moved(true, inv, Place::Chest(1, 5)) && !moved(true, inv, Place::Chest(2, 0)));
+        assert!(!moved(true, Place::Chest(0, 0), free) && !moved(true, Place::Chest(1, 1), free));
+        // a click sends an item to the right one
+        assert_eq!(vault(true).send_across(inv)[0], Act::Swap((9, 4, 103), (2, 2, -1)));
+        assert_eq!(vault(false).send_across(inv)[0], Act::Swap((9, 4, 103), (1, 1, -1)));
+    }
+
+    #[test]
+    fn the_sections_and_their_empty_chests() {
+        let mut v = vault(false);
+        assert_eq!(v.grid(2), [Some(0), Some(2), Some(1)]);
+        assert_eq!(vault(true).grid(2), [Some(1), None, Some(0), Some(2)]);
+        assert_eq!((v.badge(0), v.badge(1), v.badge(2)), ("1".into(), "H1".into(), "2".into()));
+        assert_eq!([v.can_move(0), v.can_move(1), v.can_move(2)], [false, false, true]);
+        v.chests[2].hard = true;
+        assert!(v.can_move(2));
+        // an older server has no sections
+        v.sections = false;
+        assert!(!v.can_move(2) && v.held(Place::Inv(4), Place::Chest(1, 5)).is_none());
+    }
 }

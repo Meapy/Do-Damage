@@ -263,14 +263,14 @@ namespace WorldServer.logic.behaviors
     }
 
     // The Duat's drops, each player's own: Infernal Potions (never of Life or Mana), each one a
-    // chance (PotionChance); the white-bag gear, each 1 in 50 (WhiteChance: a keeper's own for its
+    // chance (PotionChance); the white-bag gear, each 1 in 100 (WhiteChance: a keeper's own for its
     // trial passed, Kheperu's bow and dagger from him); from Kheperu, his Unstable Essence, three or
     // four Greater Potions (never of Life or Mana) and, once for each account, the Essence
     // Stabilizer. Each kind of bag on its own (white, cyan, potions), eight to a bag.
     internal static class DuatLoot
     {
         public const string Essence = "Unstable Essence", Stabilizer = Player.DuatStabilizer;
-        public const double PotionChance = 0.5, WhiteChance = 1 / 50.0;
+        public const double PotionChance = 0.5, WhiteChance = 1 / 100.0;
 
         private static readonly string[] Potions =
         {

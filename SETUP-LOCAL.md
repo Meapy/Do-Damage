@@ -754,6 +754,59 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Adept reworked: the arcane quill** (2026-12-12, 2.7.4; `Player.Glyph.cs`,
+  `tools/draw_adept.py`, the Rust client's `particles/glyph.rs`): the Adept (0xD251) had a Wizard's
+  spells. Slots now: dagger (2), quill (138, new), leather (6), ring (9). The quills (0x582C-0x5834,
+  T0-T8, both `CustomItems.xml` copies between "the Adept's quills" comments; slot 138 is in
+  `MobDrops.AbilityT`) cast `DrawGlyph` (`duration`, `impactDamage`, `maxDistance` the line's
+  longest) on a 6 s `<Cooldown>` the server holds them to: Speedy, and a line where the Adept walks
+  (`GlyphMove`, from each Move). Crossing it with `GlyphMinLine` (7) tiles or more in the loop
+  closes a glyph, striking every enemy inside for `impactDamage` (the second +30%, the third +60%)
+  and Slowing it; the third (the Grand Glyph) Armor Breaks for 3 s and ends the line. None closed
+  in time: the line ties back to its start for 60%. A teleport or changing world breaks it.
+  `GlyphArea` is never more than the loop's bounding box and `GlyphHolds` counts windings, so
+  spinning on the spot closes nothing.
+  *Untiered quills* (0x5835-0x5838, same place) change how it's drawn by attributes of `DrawGlyph`
+  (listed in `Player.Glyph.cs`): the Quill of the Plumed Serpent (Mixcoatl 0.3%, Elder 0.6%; five
+  glyphs of +15%, each adding 0.8 s, 9 s cooldown), The Devil's Signature (Elder Malphas 0.6%; the
+  ground walked burns 3 s for 90 every 0.5 s), Nevermore (the Ghost of Skuld 0.4%, Elder 0.6%;
+  glyphs stay 3 s as ink, 50 every 0.5 s and Slowed) and the Quill of the Last Archivist (Avalon
+  the Archivist 0.5%; a glyph heals 70 within 6 tiles, twice that inside it). `AdeptTests` keeps
+  what a perfect cast of each does per second near the Quill of the First Word's.
+  Stat 235 (`Glyph`, packed by `Player.GlyphStat`: glyphs closed, the quill's look, reach, whether
+  the next is the Grand Glyph, time left) shows the line to everyone;
+  its points aren't sent: each client draws it from where it saw the Adept walk, and finds the loop
+  again from look 125's crossing point and length (126: the line ended with nothing in it). The
+  stars drawn in the glyphs have 5, 7, 9 or 11 points: odd ones only, the owner's call. Glyphs chime
+  on the Bard's recorded harp (`lute.rs`, `Cue::Glyph`). `--effect 325` and `326` show the Grand
+  Glyph and a first one, the untiered quills' by turns. *Adepts from before:*
+  `QuillForSpell` (`Player.Inventory.cs`) swaps an equipped spell for the quill of its tier (an
+  untiered one's: T6) on loading, the spell going to the first free slot with its imprints; with no
+  free slot it waits for a later load. Sprites: the class's block in the doomed `players.png`
+  (index 29), `AdeptQuills16x16.png`, and five skins (0xE205-0xE209, `AdeptSkins.xml`), all from
+  `draw_adept.py`. World and account servers and client together.
+- **Empowered bosses' Potions of Max and keys** (2026-12-12, 2.7.4; `resurrection.json`,
+  `tools/build_resurrection.py` `MAX_POTION`, `MAX_POTIONS`, `KEY_MOST`): the second roll gives a stat's
+  Potion of Max 10% (5% each where a boss drops two), Mana's 7.5% and Life's 5%; it was 20-25% for most,
+  as it hadn't followed the Elder bosses' own halving of 2026-11-19. Its keys are as likely as from the
+  Elder boss, 2% at most (they were twice that, Stheno's and Limon's 20%). The first roll, the Elder
+  boss's own drops, is as it was. World server only.
+- **White bags at half the chance** (2026-12-12, 2.7.4; the drops in `BehaviorDb.*.cs`,
+  `DoomedMonsters.cs` and `DoomedExtraLoot.cs`, `resurrection.json`, `DuatLoot.WhiteChance`): every
+  named item that drops in a white bag (`BagType` 6, pets too) at 1% or more has half the chance, each
+  written in its own drop; those under 1% are as they were. Seven Elder drops the halving left level
+  with the regular version's have 1.5 times its chance (the Void Entity's Bow of the Void, Quiver of the
+  Shadows, Armor of Nil and Sourcestone 0.9%, Skuld's Soul's Guidance 1.2%, the Great Coil Snake and
+  Sea Slurp pets 0.75%). A pet counts by its chance after
+  `Loots.PetDropRate`. Tier drops and Christmas Oryx's untiered pool aren't touched (each item of
+  theirs is under 1%), nor are the death spin and community rewards. Older notes here give the chances
+  from before. The Empowered bosses' second rolls are pinned in `tools/build_resurrection.py`
+  (`WHITE_CHANCES`, `UT_CHANCE`), whose other numbers no longer match `resurrection.json`: check what a
+  rerun changes.
+- **Pirates open the Pirate Cave** (2026-12-12, 2.7.4; `BehaviorDb.Shore.cs`): the beach's Pirate
+  and Piratess leave its portal 3% of the time, in both realms. Before, only the Gelatinous
+  Cubes, some lowland monsters (1%) and four Realm 2 quest monsters (30%) did. World server only.
+
 - **The wiki remade** (2026-12-11; `tools/wiki_site.py`, `tools/wiki_behave.py` (new),
   `website/wiki/`): a smaller, plainer wiki in its own look. 21 guides in four sections (Start
   here, Dungeons and enemies, Equipment, The Nexus) replace the old 26; the old pages' facts went
@@ -774,15 +827,26 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `WorldServer/core/HardModeRules.cs`, `DbHardModeWeek.cs`, `Command.HardMode.cs`, client-rs
   `stars.rs` and the class page in `screens.rs`):
   - `DbChar.HardMode` (`hard`), set at creation by CREATE's optional flags byte (bit 0). Trading,
-    the Marketplace (`Marketplace.Refusal`) and buying items (`BuyMessageHandler`, but vault chests
-    and guild upgrades) are refused; it takes only from bags tied to it (`Container.BagChar`: its
+    the Marketplace (`Marketplace.Refusal`) and buying items (`HardModeRules.MayBuy`: but vault chests,
+    guild upgrades and the Backpack) are refused; it takes only from bags tied to it (`Container.BagChar`: its
     loot, Duat bags and what it drops) and nothing out of storage (`CanTakeFrom`, `InvSwapHandler`,
     `InvDropHandler`, `UseItem`, potion storage).
   - What it puts in its own vault chests is sealed (`ItemData.Sealed` = its id), 8 at most
     (`HardMode.VaultSpace`); nobody takes a sealed item out while that id is in `alive.<account>`,
-    and the seal comes off as it leaves storage.
-  - Fame at death x1.5 (`FameStats`' last line), white-bag items' own chance x2 (`Loots`), pets at
-    half (`Pet.RateOf`), no resurrection, the death spin a tier up, a server-wide death notice.
+    and the seal comes off as it leaves storage. The forge (`ForgeVault.Usable`) and the
+    Marketplace (`FromVault`) leave them too.
+  - Those chests are the vault's Hard Mode section (`HardVault.cs`; `DbAccount.HardVaults`, their
+    numbers): `Hard Mode Vault Chest` (0x0513) in the court east of the garden (the map's 28
+    `Hard Vault` tiles). `HardVault.Arrange` moves sealed items there as the vault opens, the first
+    chest is free (`VaultWorld.OnPlayerEntered`), and an empty chest changes sides from the vault
+    window (message 186, `VaultWorld.MoveChest`). `ItemData.SealedBy` (class, level, fame, alive)
+    is for the tooltip.
+  - It forges and imprints with its inventory alone: nothing of the vault (`ForgeVault.Read`), the
+    forge storage (`ForgeStorage.Usable`) or the potion storage. The Realmforge's materials are
+    only in the forge storage, so that still works.
+  - Fame at death x1.5 (`FameStats`' last line), white-bag items' own chance x2 and the
+    Necromantic Relic's x1.5 (`HardModeRules.DropRate`, in `Loots`), pets at half (`Pet.RateOf`), no
+    resurrection, the death spin a tier up, a server-wide death notice.
   - Marks: `DbClassStatsEntry.HardBest` (base fame), counted live; the account's marks and the
     star's stage go out as stat 234 (`HardMode.StatValue`) and the char list's `<HardBest>`.
   - The weekly top 10 (`hardmode:week:<week>`, the champions' week and clock), paid once by the
@@ -1119,7 +1183,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   the Corruption Cutter 4,000). `<ZigZag/>` makes a shot's sideways sway go in straight strokes
   (a triangle wave) instead of a sine, `ProjectileDesc.Sway` on the server and the same in
   `combat.rs`. The pair start on opposite sides, as a staff's do, so they cross and cross again
-  in sharp turns. Types 0x8F2E-0x8F32. The Duat's whites drop at 1 in 50 each (see below). World
+  in sharp turns. Types 0x8F2E-0x8F32. The Duat's whites drop at 1 in 100 each (1 in 50 until 2.7.4) (see below). World
   server and client deploy together: an older client draws a `<ZigZag/>` shot as a wave, and the
   server checks its hits along the zig-zag.
 
@@ -1340,6 +1404,43 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   of theirs (2,500 and 4,000) and scale with the players near as the head does. The bats'
   spinners are theirs (80, Slowed 1.6 s). Oryx's lines for it are theirs. World server and
   client (the XML); nothing for Redis.
+- **The Secluded Thicket from Exalted Sanctum** (2026-12-12;
+  `core/worlds/impl/SecludedThicketWorld.cs`, `WorldManager.cs`, `ArenaRounds.cs`,
+  `logic/behaviors/ThicketFights.cs`, `logic/db/BehaviorDb.SecludedThicket.cs`,
+  `Dungeons/Secluded Thicket.jm`, `EmbeddedData_secludedThicketObjectsCXML.xml` and the client's
+  `secludedThicketObjects.xml`; `SecludedThicketTests`): its map and three fights (AGPL-3.0), over
+  the monsters and art already here, health and shots ours. The map is the same each visit.
+  *World:* a class of its own: Tezcacoatl (64,96), El Dorado (64,69) and Xolotl (64,36), a door
+  between each (shut while the fight is on, players in the doorway put inside, open again when
+  nobody is inside, then shut 12 s later), the wall masks (placed from `Masks`, as the map holds
+  none), El Dorado's floor marks, the flood round Xolotl, and four Lightning Totems once El Dorado
+  falls. *Tezcacoatl:* eight phases ordering six Adult Basilisks, unhurt until they go to his web's
+  points at a quarter of his health. Without him (the Arena) they fight in "loose". The Arena
+  starts him at "wake". *El Dorado:* a tribesman at 80, 60 and 40%, in random order, whose masks
+  shoot from then on. *Xolotl:* lightning crosshairs (`LightningCrosshair`) kill him in a "huff"
+  state (their names must start so) by sending him to "struck"; until then his last phase only
+  repeats. *Loot:* split between the three, Potion of Life certain, the realm portal from Xolotl
+  only. The Storm Generator's swirl lost its Stasis (pets only in the original; our clients don't
+  read `target`). The Thicket Brazier is decoration now. World server and client (the XML);
+  nothing for Redis.
+- **The Forbidden Jungle from Exalted Sanctum** (2026-12-12; `Shared/terrain/JungleLayout.cs`,
+  `rooms/JungleRooms.cs`, `RoomLayouts.cs`, `logic/db/BehaviorDb.ForbiddenJungle.cs`,
+  `BehaviorDb.SecludedThicket.cs`, `BehaviorDb.OryxDoomed.cs`, `Dungeons.xml`,
+  `DoomedRealmsWorlds.xml`, `tools/make_elder.py` and what it writes, `custom/ManorVault.xml`): its
+  layout, monsters and boss (AGPL-3.0), for the Elder Jungle too. *Layout:* the spawn's clearing
+  near the middle of a 256 by 256 map, nine more in a chain, Mixcoatl's, and five side ones, each
+  turned over at random and joined by a trail four wide at any angle (`generator="Jungle"`). A belt
+  of trees and solid plants 15 deep goes round; plants marked `Jungle Plant Solid` break. Its
+  `Hallway Dirt` is our `Dirt` (the same art). Both `.jm` maps hold a sample layout, for a failure
+  and for the wiki. *Monsters:* Basilisk and Baby (moved here from the Thicket's file, whose brood
+  they also are), Jungle Fire (no longer Invincible), Jungle Totem (`KeepMinions`, five spirits),
+  Totem Spirit and the Mask men, with its speeds turned into ours. *Mixcoatl:* asleep until hit,
+  Dance (4 s, Invulnerable, totems call spirits), Fight (10.3 s of wheels or fireballs), Rally at
+  half health (4 s, totems' walls), Charge. He orders the Boss Totems (`Order`), throws out four if
+  none stand within 15 tiles, and they go when no Mixcoatl is within 40. Ours stay: his health,
+  `ScaleHP2`, portals, Dexterity, his Mark and the Elder drops, and the Mask Shaman's
+  Hallucinating (theirs is Hexed). World server and client (the Elder XML and sheet); nothing for
+  Redis.
 - **The Candyland Hunting Grounds from Exalted Sanctum** (2026-12-10;
   `core/worlds/impl/CandylandWorld.cs`, `WorldManager.cs`, `logic/behaviors/CandylandFights.cs`,
   `logic/db/BehaviorDb.Candyland.cs`, `Shared/terrain/CandylandLayout.cs`,
@@ -2005,7 +2106,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   feeds it, to its size's last level (Tiny 10 to Oryx 30); damage 60% to 120% of its kit's,
   healing up to 160%, drawn up to a quarter bigger. Food: treats, gear (untiered by its bag's
   rarity, Ascended highest), potions, shards and other pets' generators (`PetFood`). Feeding costs
-  fame (`PetLevels.FameCost`: 3 per 100 food at level 1, 15% more a level), and the account's pen
+  fame (`PetLevels.FameCost`: 6 per 100 food at level 1, 15% more a level; 3 before 2.7.4), and the account's pen
   (`DbAccount.PenSize`) feeds only the sizes bought, Tiny free, then for fame or gold
   (`PetLevels.PenPrice`). The pet's food lives on the character (`petXp`) or its generator's data
   (`ItemData.PetXp`); pets raised before levels were turned into food once
@@ -3242,7 +3343,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (`GuildHallWorld.Announce`'s `hall`). `/boosts`, `/ginfo`, the upgrade's line and the guild window
   (`<Buffs>`, `<NextBuffs>`) show them. *Halls:* the four `Guild Hall 1-4`
   maps are drawn by `build_guild_halls.py`, since 2026-10-31 as gardens from the Nexus garden's
-  parts (until then in the castle look), each its own shape (an octagon, a cross, a six-pointed
+  parts (until then in the castle look), each its own shape (an octagon, a cross, a
   hexagon, a long hall with a round head), with 2/4/6/8 Vault Chests in a bamboo-fenced yard, the
   board (`NG Guild Board`, class GuildBoard) and chronicle on a dais before the teahouse, the portals
   by the spawn, a training yard from 2 (Training Dummies; `DisableShooting` is off in the halls so
@@ -3586,6 +3687,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **A world server crash on a disconnect, and staying down after it** (2026-11-18, Europe 2 down from 23:58 to 00:02): `Client.Reset`, on the socket thread, cleared the player's set of objects in sight (`CleanupPlayerUpdate`) while the world thread was still ticking that player and adding to it; "Collection was modified" escaped the socket callback and ended the process, unsaved. The cleanup now runs on the world's thread (`World.Post`), both socket callbacks (`NetworkHandler.cs`) log and disconnect the one client on any exception, and `ConnectionListener.Disconnect` still returns the client to the pool if its reset fails. The world proxy only ever replaced a world server for deploys and scheduled restarts, so nobody could play until it was restarted by hand; it now starts a new one (`rolling_restart.py up --no-build`) when the active one's process has been gone for 5 s, at most once per 5 minutes.
 - **Allies' Suicide** (`logic/behaviors/Suicide.cs`): an ally's effect that is a GameObject (the Ghostly Prism's bomb, the Chaotic Scripture's beam and the others in `BehaviorDb.Allies.cs`) threw "Use Decay instead" every tick and stayed in the world until it closed (11,357 logged with their stack traces on the VPS on 2026-10-24). It now leaves the world, as `Decay` does; enemies still die.
 - **Browser keys and clipboard** (client-rs `web.rs`, `textedit.rs` `clipboard`): winit cancels every key press on the canvas, which kept the page's paste, copy and cut events from ever firing, so Ctrl+V did nothing in the browser. A capture-phase keydown listener on the window now hands a few keys back to the browser (it replaces that event's `preventDefault` before winit's canvas listener calls it): Ctrl or Cmd with C, X, V, Insert, R, T, N, W, L, Tab, Page Up/Down and the zoom keys, Ctrl+Shift+I/J, Shift+Insert and Shift+Delete, and F5 and F12 unless a control is bound to them (`Settings::note_keys`). The game still gets them all. Copy and cut fill the page's copy or cut event (the sign-in screens copy at the key, as they take keys a frame later: `Front::copyable`), with `navigator.clipboard.writeText` when none comes (Safari); paste takes the paste event, with `readText` when none comes. Cmd counts as Ctrl for text editing in the browser and on macOS. Ships with a client release.
+- **Phone fixes** (client-rs `web.rs`, `App::fit_renderer`, `hud::Layout::card_over`, `touch::Ctx::card`): `navigator.vibrate`, missing on iPhones and iPads, is looked up before it's called, since the exception ended the frame it was thrown in and the browser never asked for another: every round button buzzes, so the ability froze the game. The renderer's size and the fingers' scale are only set together; loading used to set the size alone, so presses landed beside the buttons until the phone was turned. The phone's keyboard taking the focus no longer drops the finger that opened it. An open character card moves the round buttons beside it and hides the minimap's marks and the gold and fame under it. In the vault during a Realm Pass season the Quests and Realm Pass buttons share their space evenly (the Quests button was 12 of the bar's 200 units wide). Ships with a client release.
 - **Browser downloads** (2026-11-08; `tools/build_client_rs.py --web`, `client-rs/web/index.html`, `bsk-assets` `source.rs`, the gateway, `bsk-publish brotli`): every `?v=` was the version and commit, so each release made every browser download the whole game again (about 7.8 MB). Each file is now asked for by a hash of its contents: the module's, the wasm's and the manifest's are written into the page, each asset's into the built manifest's `versions`, so an update downloads the wasm and what changed. The build writes brotli copies (`.br`, level 11) beside the gzip ones, which the gateway prefers (the wasm 2.67 MB to 1.86 MB; a first visit 7.8 MB to 6.2 MB), and compresses the 3D models (`.obj`) too. The page preloads the module and the wasm together, and hands the browser's own response to the game (the loading bar counts a copy), so the browser keeps the compiled module between visits. Sounds and music, which the gateway passes on from the account server and which had no caching at all, are kept a day and then revalidated (ETag/Last-Modified and the browser's `If-None-Match`/`If-Modified-Since` are passed through, a 304 when unchanged). Old pages work with a new gateway and the other way round.
 - **Oryx's Elysium's teasers** (`tools/build_elysium.py`, `BehaviorDb.Elysium.cs`): the guardians are gone. West, the Oasis's islet holds the `Ascended Totem` (a static object painted by the script on `Elysium32x32.png`: Oryx's staff on a plinth, for the Ascended items). East, the Pyramid's square is gone: its land is round and uneven (`void_edge`, a few slow waves round a circle) and all `LH Void Platform` floor (the Lost Halls' walkable void; `VOID`), seeping `VOID_LEAK` tiles out over the roads round it (thinning by a hash); its obelisks stand round it and two Host posts moved in, with the `Elysian Void Entity` on it: the Lost Halls Void Entity's XML under its own id (`VOID_ENTITY`; quest and boss flags stripped, 50,000 health), `Guardian()` (no attacks, its three Trees of Doom on death) and no loot table, so it drops nothing (seasonal boss drops only come with a loot table). `ElysiumGatekeepers` is the Trees of Doom and the Void Entity: nine trees now.
 - **Oryx 5 weapons pass**: the Sword of Dark Enchantment shoots `Dark Enchantment Slash` and the Elysian Staff `Elysian Bolt` (`CustomProj.xml`; sprites by `tools/draw_oryx_uts.py`, the bolt on `OryxUts16x16.png`, `oryxUts16x16`). Each has an `<OnPlayerShootActivate ...>Pet</OnPlayerShootActivate>` (which adds XML before the BagType; the generated XML patched to match) summoning a helper (`CustomObjects.xml`, `BehaviorDb.Allies.cs`): the sword's `Dark Enchantment Orb` (proc 0.15, cooldown 2 s; `AllyFollow`, `AllyZap` 220-280 every 0.5 s within 5, 4 s: about +20% on a Warrior at 75 Attack and 50 Dexterity, who does about 3,570 a second against 50 defense) and the staff's `Elysian Halo` (Oryx 5's Halo Orb sprite; proc 0.1, cooldown 6 s; the new `AllyOrbit` 2 tiles at 120 degrees a second, `AllyShoot` two Holy Orbs 8 degrees apart every second for 120-150, 5 s). The Enthroned Staff is the Enthroned Spear, forged from the Elysian Staff (`ForgeRecipes.AscendedFrom`, read by `wiki_data.forge_recipes`), and every Enthroned item is copied without its numbers (`build_ascended_items.VALUELESS`: damage 0-0, no stats, ability effects or costs). The Rust client's window and taskbar icons are the website's favicon (`tools/draw_client_icon.py` writes `client-rs/app/icons/icon-32.png` and `icon-256.png`; `main.rs` `window_icon`, the taskbar one with `with_taskbar_icon` on Windows).
@@ -3786,7 +3888,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   - **Cursed Library** (`BehaviorDb.CursedLibrary.cs`): behaviours for every placed monster; the Eyes of the Edified heal the monsters around them. Avalon the Archivist fights in three phases, wakes the Book Bombs around her desk and tosses candles that spin slowing cyclones. She drops Mark of the Archivist, Scholar's Seal and the exit portal. The Skull Shrine has a 25% chance to drop the Cursed Library portal. Optional event: walking up to one of the four Corruption Triggers summons the Corruption Phantom when none is loose (each trigger fires once); it calls its four wisps at half health and drops Skull of Corrupted Souls.
   - **Fungal Cavern** (`BehaviorDb.FungalCavern.cs`): behaviours for every placed monster; the Mushroom Alchemists heal nearby mushrooms and the loose Red Worm segments act as turrets. The map has no Crystal Worm Mother (she belongs to the Crystal Cavern, which has no map here), so the Mushroom Berserker is the final fight: it drops the Mushroom Tribes set (Tome, Sporous Spray Spell, Fungal Breastplate, Cave Dweller Trap) and the exit portal. The Pentaract has a 25% chance to drop the Fungal Cavern portal.
   - **Parasite Chambers** (`BehaviorDb.ParasiteChambers.cs`): behaviours for every placed monster and hazard (Pulsating Obstacles, Pterasite nests); the rooms are walled off by destructible pD Blockades. The colonies and the boss have defense in the thousands, so they apply ArmorBroken to themselves when they're meant to take damage: Swarm Colonies always, the Nightmare Colony (`pD Boss`) in 8-second exposed windows between 12-second shielded ones, and for good below 30% HP. Its support under the wall fires while it fights. The Infested Chest in the treasure room can be broken once its Blood Slurps are dead. The boss drops the parasite set (`pD Tome`, `pD Scepter`, `pD Spell`, `pD Armor`) and the exit portal. The Cube God has a 25% chance to drop the Parasite Chambers portal.
-  - **Secluded Thicket** (`BehaviorDb.SecludedThicket.cs`): the map had no spawn point and no boss, so it now has a Spawn region at the south end and Tezcacoatl the Great Basilisk in the lightning arena to the north. The two Adult Basilisks guard the south clearing; once they die, the braziers open the El Dorado temple's brick doorways (paths through the forest also lead around it). Tezcacoatl fights in three phases, summons basilisks, and drops Tezcacoatl's Tail, Mask of Lightning, Lightning in a Bottle, Staff of the Crystal Serpent, Cracked Crystal Skull and the exit portal. Mixcoatl (Forbidden Jungle) now drops an exit portal and has a 50% chance to drop the Secluded Thicket portal.
+  - **Secluded Thicket** (`BehaviorDb.SecludedThicket.cs`; replaced 2026-12-12, above): the map had no spawn point and no boss, so it now has a Spawn region at the south end and Tezcacoatl the Great Basilisk in the lightning arena to the north. The two Adult Basilisks guard the south clearing; once they die, the braziers open the El Dorado temple's brick doorways (paths through the forest also lead around it). Tezcacoatl fights in three phases, summons basilisks, and drops Tezcacoatl's Tail, Mask of Lightning, Lightning in a Bottle, Staff of the Crystal Serpent, Cracked Crystal Skull and the exit portal. Mixcoatl (Forbidden Jungle) now drops an exit portal and has a 50% chance to drop the Secluded Thicket portal.
   - **Idle monsters given behaviours:** Oryx's Castle's Pets of Oryx (chase and bite) and Living Floors (silence and weaken players who stand near), Wine Cellar's Purple Goo puddles, the second Wizard Puppet in the Puppet Master's Theatre, the Shatters' "S" Glassier Archmages (same as the regular ones) and the Deadwater Docks Macaw.
   - **Tomb of the Ancients** (`BehaviorDb.Tomb.cs`): players start beside the dormant Bes, Nut and Geb statues; five sarcophagi around the tomb are guarded by Beam Priests and Priestesses. Each sarcophagus opens once its own guards (within 15 tiles) are dead, and the statues wake once all five are destroyed. Before, a sarcophagus waited for every priest in the map, the statues woke as soon as the sarcophagi opened (without destroying them), the priests had nothing to orbit, the boss anchor died at once (dropping the exit portal at the start), and the artifacts orbited the wrong bosses. Each boss now summons its own three artifacts (Bes the Pyramid, Nut the Sphinx, Geb the Nile ones), which die with it. The boss fights themselves are the existing port.
   - **Ice Cave / Inner Sanctum** (`BehaviorDb.IceCave.cs`): the Inner Sanctum portal never appeared, because the Ice Cave's `ic boss spawner live` is a game object and can't die (its `Suicide` threw and `TransformOnDeath` never ran); it now spawns the portal itself once every Big Yeti and Snow Bat Mama is dead, then removes itself. Big Yetis throw their boulders (they only followed before). Esben checked for his crosses and shielded kings in the same tick he ordered them, before they existed, so he skipped those phases; he now waits 2 s for them.
@@ -3817,7 +3919,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **/godlands from anywhere:** outside a realm it sends the player to the busiest realm that isn't full and, once they're in, to a random free Godlands tile (`GodlandsCommand.PendingArrivals`, checked in `RealmWorld.UpdateLogic`, good for a minute). Before, it only worked inside a realm.
 - **Arena defeats** (`Player.Death`, `World.DefeatToNexus`): in a world with `<DefeatToNexus/>` in its XML (or `DefeatToNexus = true` in its class), a lethal hit (shot, contact, ground, `/kill`) sends the player to the Nexus at full HP and MP with a chat line ("You were defeated in the arena..."), the way the test world and resurrecting items do: the character, its gear and fame stay, and there's no grave, death record, Legends or Recent Deaths entry, fame bonus or announcement. It comes before a Resurrect item, which isn't used up. On for the betterSkillys arena (`/arena`, `Worlds.xml`), the Admin Arena (`Dungeons.xml`, an empty room for admin-run fights) and Doomed Realms' Battle Arena and Free Battle Arena (`DoomedBattleArena`, whose world XML is generated). Leaving this way is the same as leaving the arena any other way: the waves go on for the others, the wave reached still goes on `/leaderboard` once everyone has left, and the arena resets when it empties. The flag belongs to the world, so a portal opened inside an arena leads to an ordinary world. Not on for Battle for the Nexus (a boss dungeon with loot) or the Zombies minigames.
 - **Tiered weapon rebalance** (item XML, both copies): "post tier N" below means the tiers above N. The top weapon tiers give stats, +2 a tier from T11 (T14: +8) and +2 a tier from T12 (T14: +6): Swords Def and Att, Daggers Dex and Att, Bows Dex and Att, Wands Att and Dex, Katanas Def and Att, Staves Def only, Dual Blades Def and Spd, the Monk's fists Att and Spd. Ranges (speed × `LifetimeMS` ÷ 10000, exact): Swords 4 from T13 (100 × 400), Daggers 6 (150 × 400), Bows 7.2 (160 × 450), Katanas 5.25 (150 × 350); every Wand 8 (200 × 400, was 180 × 500 = 9), every Dual Blades 5 (200 × 250) and the fists 5 (125 × 400). Speeds went up where the old one couldn't give the range in whole milliseconds (7.99, 6.01 and the like). Wands and Katanas do 10% more damage on every tier (rounded to whole numbers). Multi-shot bows' `ArcGap` is 10% narrower (8 to 7.2; the Double Bow, which used the default 11.25, gets 10.125). Rage Claw Blades (T9) fire at the normal rate (was 1.5x) for 105-168 damage (was 115-170), between T8 and T10. New in `CustomItems.xml` (both copies), 0x5800-0x5810: T13 Sovereign Blades and T14 Eclipse Blades (+5% damage a tier over Master Blades, Soulbound like the other T13/T14s), and the Monk's fists T0-T14 (Cloth Hand Wraps to Fists of the Eternal Master), whose damage follows the staves' curve from T12 = 140-200 (the T12 Dual Blades), range 5, with the Fists of Broken Bones sprite. The tier drops pick them up by slot and tier (`TierLoot`). Fists of Broken Bones, a boss drop that sat at T1 (so T1 tier drops could give a T14-strength weapon), is untiered. The items in the base weapon slots (Oryx Tooth Sword and the like) are unchanged.
-- **Tiered abilities** (`DoomedRealms.xml` and `CustomItems.xml`, both copies): every class's ability has one item at each tier from T0 to T8, all in the tier drops. The Doomed Realms copies in the betterSkillys classes' ability slots (a second T7 and T8 of every ability, a second T6 Quiver, the Samurai's slashes beside the Wakizashis at T0-T6, Sword Shield at T10, Skull of the Twizted at T9, the test item Class Test at "T53") never dropped, since the tier drops leave Doomed Realms items out of those slots, and are now untiered, as are Oceanic Curse (T9, no source) and Oceanic Nova (T10, still dropped by Oryx the Christmas God). The items stay in the data, as someone may hold one. Power of the Fountains, the Monk's only ability, moves from T1 to T7 (its 350 heal is a T7's). New in `CustomItems.xml`, 0x5811-0x5823: Halo of the Seraphim (T7) and Halo of the Archangel (T8) for the Ascendant, Scroll of the Mad God (T8, Oryx for 120 s) for the Summoner, the Monk's fountains T0-T6 and T8 (heal and range scaled from Power of the Fountains by the Tome's curve, teleport 10-21 tiles, the Tome's MP) and the Sharklord's oceanic spells T0-T6 and T8 (Ripple to Tsunami, damage scaled from Tidal Wave by the Spell's curve). The newer classes' tiered abilities use the betterSkillys abilities' bags by tier (brown T0-T2, pink T3-T4, purple T5-T6, Soulbound T7-T8), in the XML as well as at runtime (`Loots.Initialize`). The Sharklord still starts with Tidal Wave (T7).
+- **Tiered abilities** (`DoomedRealms.xml` and `CustomItems.xml`, both copies): every class's ability has one item at each tier from T0 to T8, all in the tier drops. The Doomed Realms copies in the betterSkillys classes' ability slots (a second T7 and T8 of every ability, a second T6 Quiver, the Samurai's slashes beside the Wakizashis at T0-T6, Sword Shield at T10, Skull of the Twizted at T9, the test item Class Test at "T53") never dropped, since the tier drops leave Doomed Realms items out of those slots, and are now untiered, as are Oceanic Curse (T9, no source) and Oceanic Nova (T10, still dropped by Oryx the Christmas God). The items stay in the data, as someone may hold one. Power of the Fountains, the Monk's only ability, moves from T1 to T7 (its 350 heal is a T7's). New in `CustomItems.xml`, 0x5811-0x5823: Halo of the Seraphim (T7) and Halo of the Archangel (T8) for the Ascendant, Scroll of the Mad God (T8, Oryx for 120 s) for the Summoner, the Monk's fountains T0-T6 and T8 (heal and range scaled from Power of the Fountains by the Tome's curve, teleport 10-21 tiles, the Tome's MP) and the Sharklord's oceanic spells T0-T6 and T8 (Ripple to Tsunami, damage scaled from Tidal Wave by the Spell's curve). The newer classes' tiered abilities use the betterSkillys abilities' bags by tier (brown T0-T2, pink T3-T4, purple T5-T6, Soulbound T7-T8), in the XML as well as at runtime (`Loots.Initialize`). A new Sharklord starts with the Ripple (T0, the Reef Tooth), as the other classes start with their first tier; it started with Tidal Wave (T7) before.
 - **Tiered ability balance** (prod item XML, both copies; `ActivateEffect.NoStack`, `Player.AEStatBoostAura`): damage changes are rounded to the nearest 5. Quivers do 10% more, and T5-T8 shoot 3 arrows 7.2° apart (the tiered bows' arc). Tomes T5-T8 also give the caster +2 Att and +2 Dex for 4 s. Helms lose their `<Cooldown>` (it was the buff's duration plus 1 s), so a helm can be used again at once and refreshes Berserk and Speedy (`AddCondition` sets the duration). Shields do 10% less. Seals T7 and T8 also give the caster +2 and +4 Spd for 4.5 s. Poisons do 15% more (impact and poison). Skulls do 15% more and give +2/+4/+6/+8 Att at T5-T8. Mantlecrusher Trap (T8) gives +7 Att (was 5, below T7's 6). Prisms T7 and T8 make the caster Damaging and Armored for 4 and 6 s. Scepters do 20% more at T0-T5 and 35% more at T6-T8 (`decrDamage` scaled too, though `AELightning` doesn't use it). Shurikens shoot their star (`Shoot`) for 40-150 MP (+10 a tier, +20 from T6), with the same damage and sprites: they used `ShurikenAbility`'s hold-and-release (`MultiPhase`, `MpEndCost`), which the Rust client doesn't send, so a tap only left the Ninja Speedy for good and threw nothing. Lutes T7 and T8 also gave the caster +5 and +10 Dex while their Def boost lasted (gone since the Bard's Ballad, 2026-12-03). The new self boosts are `noStack`, so using the item again refreshes them. `noStack` was read as a child element, never as the attribute the XML has, so it was always off: a seal used again while its HP boost lasted added half of it again on top (`ActivateBoost`'s stack); now it refreshes the boost, and `AEStatBoostAura` honours `noStack` as `AEStatBoostSelf` already did. Only seals (and BardST1) set it.
 - **Gear statistics on the wiki** (`website/wiki/gear-statistics.md`, `tools/wiki_balance.py`): every tiered item by kind with the change from the tier below, each class's damage a second with each weapon tier and the same tier of its armor (its highest Att and Dex plus the weapon's and the armor's bonuses, against 50 defense, every shot hitting, from `StatsManager`'s formulas: rolls are `MinDamage` to `MaxDamage - 1`), and each class's effective health with each armor tier, T1-T15 (highest HP and Def plus the armor's, against hits of 100 and 200: health × hit ÷ max(15% of the hit, hit - Def)), and a class totals table at the top tier (T14 weapon, T15 armor: DPS, EHP against 100, each divided by the weapon's range, and each as a percentage below the best class). The wiki's sidebar groups pages (`group:` and `parent:` in a page's front matter, `build_wiki.py`): Getting started has Commands, Getting stronger and The Oryx chain under it; Characters opens on Classes, with Items, Gear, Gear statistics and Pets under it. Sub-pages show while one of their group is showing.
 - **Oryx's Elysium open** (2026-10-24): its entry in `SealedDungeons` is gone, so the incantation works, the Bazaar sells it and Oryx 4's hint and announcement name it again. The last placeholders got their fights (`tools/build_elysium.py` `VOID_ENTITY` and `GUARDIANS` now carry shots; `BehaviorDb.Elysium.cs`): the `Elysian Void Entity` (60,000 health, 25% more per extra player) shoots the Lost Halls' void sprites, aimed darkening bullets and a wavering ring, then a spinning ring of unstable wheels, then aimed silencing shuriken and a slow ring of shockwaves, all three at once below 50%, and drops potions, T14/T15 gear, T6 abilities and rings and the Ascended shards (3%) for everyone who did 3% of its damage; the `Ascended Warden`s (25% more health per extra player) fire two gold missiles at the nearest player and a turning cross of slowing halos once one is within 14 tiles, and drop `ElysianLoot`. Oryx 5 still leaves a Nexus Portal, not a Realm Portal: the chain ends there. Needs a client release (the two objects' projectiles are in `ElysiumObjects.xml`) as well as a world server deploy.
@@ -3857,7 +3959,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   stars). `--effect 140` to `148` shows tier 0 to 8 on yourself. The nine halos' sprites are
   drawn by `tools/draw_halos.py` (`AscendantHalos16x16.png`, `ascendantHalos16x16`, a cell a
   tier; the T6 to T8 halos shared one sprite before). The dome's heart is a ring of six hex cells
-  turning (2026-11-18; it was a six-pointed star).
+  turning (2026-11-18).
 - **The Father's ward** (2026-11-18; `WorldServer/core/objects/player/Player.Ward.cs`, the nine
   censers in both `CustomItems.xml` copies, the Father in both `DoomedRealms.xml` copies): the
   Father's ability slot is a new slot type, 132 (Censer), in place of the Priest's tomes: the Tin,
@@ -4232,7 +4334,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   Rust client's leaderboard window has a chip per season (an older server sends none: no chips),
   a line with the season's name and dates, and Season 2's Empowered count and where a run fell;
   the trophy's sign says "SEASON n RECORD".
-- **Arena Season 2's rounds** (2026-11-18; `core/worlds/impl/ArenaSeason2.cs` (`ArenaSeason2`,
+- **Arena Season 2's rounds** (2026-11-18; the roster and the numbers have been Season 3's since 2.7.4, below; `core/worlds/impl/ArenaRounds.cs` (`ArenaRounds`,
   `ArenaPlanner`, `ArenaRound`, `ArenaFormat`, `ArenaTwist`), `DoomedBattleArena` in
   `DoomedWorlds.cs`, `ArenaPools` (Season 1's stages removed), `BossResurrection.InfoFor`,
   `ArenaRoundMessage` (ARENA_ROUND 170); Rust client `hud.rs` (`draw_arena_round`,
@@ -4261,9 +4363,9 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `/arenatest probe [seconds] [text | #k/n]` (a game changed by these isn't recorded), which fights every boss of the season in the ring in
   turn, striking each and what it spawns for 2.5% of its health every half second, and logs how
   long each took, its longest untouchable stretch and anything left (`ArenaProbe`;
-  `ArenaSeason2Tests` checks every name has a behaviour). Every encounter passed the probe on an
+  `ArenaRoundsTests` checks every name has a behaviour). Every encounter passed the probe on an
   isolated stack. Sleeping bosses are woken into their dungeon's state as they spawn
-  (`ArenaSeason2.Wakes`: the Garden Statues, the Cult's lieutenants), and leftovers that never die
+  (`ArenaRounds.Wakes`: the Cult's lieutenants), and leftovers that never die
   are taken away (`IsLeftover`: the dragons' corpses, the Lost Sentry's spectre). Left out: the
   Mountain Temple (Daichi moves to fixed spots of his own map), the Forgotten King (his timer and
   crystals), the Marble Colossus (his rocks never die, so both Lost Halls) and Elder Malus
@@ -4282,6 +4384,23 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (`arenapowers.rs`). Twists 8 (Overflow) and 9 (Drought) join `ArenaTwist` from wave 11.
   `ArenaSeasons` Season 3 is `doomed.arenaLeaderboard.s3`; an admin-only world server neither
   begins a season nor records Arena runs. `/arenatest stage|stages|pickup|power` for admins.
+- **Arena Season 3's own bosses and a steeper climb** (2026-12-12; `ArenaRounds.cs`, which was
+  `ArenaSeason2.cs`; `BehaviorDb.Ringborn.cs`; `tools/build_arena_bosses.py`): six bosses made for
+  the ring, the Ringborn (types 0xC740 to 0xC74B with their five kinds of helpers, XML
+  `RingbornObjects.xml`, sheets `RingbornChars8x8/16x16.png`, all written by the tool): Zephyrine,
+  Magmaw, the Ringwright, the Eclipse Twins (Solenne and Umbra, who fight apart when only one
+  comes) and Axiom, the Showdown of every fiftieth wave (`CrownShowdown`, `IsCrown`), who stands in
+  the middle as an Oryx does. About 20 of Season 2's encounters went and bosses already in the game
+  but new to the Arena came in their place. The curve: tiers from waves 1, 5, 10, 17, 25 and 35;
+  `HealthCap` runs smoothly from 22k at wave 1 to 415k at 45, then 3.5% more a wave; a boss has at
+  least `FloorShare` (half) of its cap, raised once on its third tick (`Tune`), never an Oryx;
+  `BossCount` bosses come at once (two from wave 5, three from 17, four from 35; one more in a
+  Clash or a Showdown, two more in a Boss Rush's line, and Axiom alone), `ArenaPlanner.FillBosses`
+  adding them from the round's encounter, then its tier, with at most one Oryx; up to 45 monsters
+  a wave (`MinionCount`); twists from wave 5 and always from 35; waves combine two
+  at most from wave 25 (`ArenaPools.CombineBeforeWave`, also in the client's vote box and Realm
+  Pass page). Left out because they need their own maps: the Beekeeper, the King Bee, the Puppet
+  Master's encore, the Son of Arachna, Daichi, the Duat's keepers and the Crucible's champions.
 - **The Arena keeps its fights in the ring** (2026-11-20; `DoomedBattleArena` in
   `DoomedWorlds.cs`, `World.MonsterMayStand`, `Entity.ValidateAndMove`, `MoveTo`,
   `BehaviorDb.HauntedCemeteryGraves.cs`, `Dungeons/Admin Arena.jm`): while the gates are shut a
@@ -4393,7 +4512,8 @@ XML in step.
 - **Classes:** Mechanic, Ascendant, Summoner, Druid, Sharklord, Blademaster, King, Palemaster,
   Father, Adept, Monk, Pirate and Snowman, and the Vaelith (its own XML in
   `EmbeddedData_PlayersCXML.xml`, its wings in `CustomItems.xml`, its ability `Player.Judgement.cs`,
-  its sprites `tools/draw_vaelith.py`). The Bard is an original class, but its Ballad is
+  its sprites `tools/draw_vaelith.py`). The Adept's quills are in `CustomItems.xml`, their ability
+  `Player.Glyph.cs` and the class's sprites `tools/draw_adept.py`. The Bard is an original class, but its Ballad is
   `Player.Ballad.cs` and its sprite, skins and lutes' icons `tools/draw_bard.py`. Pirate and Snowman have the ids "Pirate (Doomed)" and
   "Snowman (Doomed)" (the plain names are monsters) and show as Pirate and Snowman. Their abilities
   are in `Player.UseItem.Doomed.cs` (PearlAbility, Summon, Forcefield, SamuraiAbility,

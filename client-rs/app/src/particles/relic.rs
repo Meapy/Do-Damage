@@ -266,7 +266,12 @@ pub mod look {
     pub const TEMPEST: u8 = 122;
     pub const ARC: u8 = 123;
     pub const THUNDERCLAP: u8 = 124;
-    pub const LAST: u8 = 124;
+    /// An Adept's glyphs (`Player.Glyph.cs`; drawn by `glyph.rs`): one closed where their line crossed
+    /// itself (pos1), `duration` hundredths of a tile of line, pos2.x its size, `object_type` the
+    /// quill's tier + 16 x which of the cast; and a line ending with nothing in it.
+    pub const GLYPH: u8 = 125;
+    pub const GLYPH_FADE: u8 = 126;
+    pub const LAST: u8 = 126;
 }
 
 /// Falling, tiles a millisecond each millisecond (12 tiles a second each second).
@@ -962,6 +967,11 @@ impl Particles {
         // and the Vaelith's Descent
         if (look::FOLD..=look::LANCES).contains(&look) {
             self.judgement_look(e, look, world, now);
+            return;
+        }
+        // and the Adept's glyphs
+        if matches!(look, look::GLYPH | look::GLYPH_FADE) {
+            self.glyph_look(e, look, world, now);
             return;
         }
         // and the Bard's Ballad
@@ -2477,6 +2487,10 @@ impl Particles {
             }
             look::FOLD..=look::LANCES => {
                 self.test_judgement(which, world, now);
+                return;
+            }
+            look::GLYPH | look::GLYPH_FADE => {
+                self.test_glyph(which, world, now);
                 return;
             }
             look::SONG..=look::FINALE => {

@@ -39,11 +39,11 @@ namespace Tests
         public void OnlyTwoWavesAtOnceInTheOryxStage()
         {
             Assert.Equal(5, ArenaPools.MaxCombineAt(1));
-            Assert.Equal(5, ArenaPools.MaxCombineAt(25));
-            Assert.Equal(3, ArenaPools.MaxCombineAt(27));
-            Assert.Equal(2, ArenaPools.MaxCombineAt(28));
-            Assert.Equal(2, ArenaPools.MaxCombineAt(29));
-            Assert.Equal(2, ArenaPools.MaxCombineAt(30));
+            Assert.Equal(5, ArenaPools.MaxCombineAt(20));
+            Assert.Equal(3, ArenaPools.MaxCombineAt(22));
+            Assert.Equal(2, ArenaPools.MaxCombineAt(23));
+            Assert.Equal(2, ArenaPools.MaxCombineAt(24));
+            Assert.Equal(2, ArenaPools.MaxCombineAt(25));
             Assert.Equal(2, ArenaPools.MaxCombineAt(40));
         }
 

@@ -219,8 +219,10 @@ messages! {
         112 => ImprintVault { items: List16<VaultGear> },
         // Everything in the account's vault chests and then its gift chests (after
         // VaultContentsRequest): each chest's object id and where it stands (-1 unless we're in
-        // our vault) and whether it's a gift chest, then each item by chest and slot.
-        115 => VaultContents { chests: List16<VaultChest>, items: List16<VaultGear> },
+        // our vault) and whether it's a gift chest, then each item by chest and slot; a newer server
+        // adds whether each chest is in the Hard Mode section, and the items a Hard Mode character
+        // sealed.
+        115 => VaultContents { chests: List16<VaultChest>, items: List16<VaultGear>, hard: Option<List16<bool>>, seals: Option<List16<VaultSeal>> },
         // A realm's events, for clients that asked (RealmEventsSubscribe), whenever they change:
         // how many are defeated and how many close it, the one our quest arrow follows (0: the
         // nearest), and the running events, side quests and waystones.
@@ -472,6 +474,9 @@ messages! {
         113 => ImprintVaultApply { chest: u16, slot: u8, imprint: u8 },
         // The vault window: ask for VaultContents (an older server doesn't know it).
         114 => VaultContentsRequest {},
+        // The vault window: move an empty chest to the Hard Mode section or back. Only sent once
+        // VaultContents named the section, so never to a server without it.
+        186 => VaultChestMove { chest: u16, hard: bool },
         // Ask for RealmEvents in this world (an older server ignores it, and none come).
         116 => RealmEventsSubscribe {},
         // The event our quest arrow should follow (an object id from RealmEvents), 0 for the

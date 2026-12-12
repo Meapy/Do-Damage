@@ -8,9 +8,9 @@ namespace Shared.terrain
 {
     // Dungeons laid out room by room from their own rooms (<RandomLayout generator="Manor">), as
     // Exalted Sanctum builds them, rather than cut from a hand-made map (DungeonGenerator): the
-    // Manor of the Immortals (ManorLayout) and Davy Jones' Locker (LockerLayout). With elder="1"
-    // every ground, wall and monster with an Elder version takes it, and braziers light the rooms,
-    // as tools/make_elder.py does for the Elder dungeons' maps.
+    // Manor of the Immortals (ManorLayout), Davy Jones' Locker (LockerLayout) and the Forbidden
+    // Jungle (JungleLayout). With elder="1" every ground, wall and monster with an Elder version takes
+    // it, and braziers light the rooms, as tools/make_elder.py does for the Elder dungeons' maps.
     public static class RoomLayouts
     {
         private static readonly Logger Log = LogManager.GetCurrentClassLogger();
@@ -33,7 +33,7 @@ namespace Shared.terrain
             public bool In(int x, int y) => x >= 0 && y >= 0 && x < W && y < H;
         }
 
-        public static bool Known(string generator) => generator is "Manor" or "Locker";
+        public static bool Known(string generator) => generator is "Manor" or "Locker" or "Jungle";
 
         // a new map for the world, in the converted maps' format, or null to use the fixed map
         public static byte[] Generate(XmlData data, RandomLayoutDesc desc, Random rand)
@@ -56,6 +56,7 @@ namespace Shared.terrain
             {
                 "Manor" => ManorLayout.Generate(seed),
                 "Locker" => LockerLayout.Generate(seed),
+                "Jungle" => JungleLayout.Generate(seed),
                 _ => null
             };
             if (grid == null)
@@ -147,7 +148,7 @@ namespace Shared.terrain
 
         private static bool IsWall(XmlData data, string obj) =>
             obj != null && data.IdToObjectType.TryGetValue(obj, out var type) && data.ObjectDescs.TryGetValue(type, out var od)
-            && od.Class is "Wall" or "ConnectedWall" or "CaveWall";
+            && od.Class is "Wall" or "ConnectedWall" or "CaveWall" || JungleLayout.IsThicket(obj);
 
         // a brazier by the walls of every room (in its corners first, then along its walls), lighting
         // the floor round it (tools/make_elder.py, place_braziers)
@@ -163,7 +164,7 @@ namespace Shared.terrain
             for (var y = 0; y < g.H; y++)
                 for (var x = 0; x < g.W; x++)
                 {
-                    if (!Floor(x, y))
+                    if (!Floor(x, y) || JungleLayout.IsForest(g.Ground[x, y]))
                         continue;
                     bool n = WallRun(x, y - 1), s = WallRun(x, y + 1), e = WallRun(x + 1, y), w = WallRun(x - 1, y);
                     var sides = (n ? 1 : 0) + (s ? 1 : 0) + (e ? 1 : 0) + (w ? 1 : 0);

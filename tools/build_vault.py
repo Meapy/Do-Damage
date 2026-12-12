@@ -6,7 +6,7 @@ Writes `Exalt/Vault Garden.jm` (Worlds.xml's Vault). Built from the Nexus garden
 (tools/build_nexus.py's grid and preview, build_guild_halls.py's fenced yards and planting).
 `VaultWorld` places the chests on the region tiles nearest the spawn first, so only their number
 matters: 120 `Vault` tiles (as many chests as any account can have; 60 until 2026-11-19, when the
-garden grew 12 rows north) and 42 `Gifting Chest` ones (26 until 2026-11-22, when the
+garden grew 12 rows north), 28 `Hard Vault` ones (the Hard Mode section's chests: HardVault.cs) and 42 `Gifting Chest` ones (26 until 2026-11-22, when the
 gift yards took a third row).
 In the Rust client blossom falls all over the vault (`petals::map_strength`).
 
@@ -18,6 +18,8 @@ From the south up:
 - the gift chests in two bamboo-fenced yards of tatami either side of the path;
 - under a torii, the chest garden: raked gravel, the chests in eight rows on stone pads either side
   of the path, lanterns down it and storehouses at its head.
+- east of the garden, through a gate in its fence: the Hard Mode court, its chests on iron-dark
+  pads round a path (2026-12-12).
 All round it, SEA_MARGIN squares of open sea (from 2026-12-07; it had two, and the void showed
 past them from the island's edges).
 """
@@ -29,25 +31,31 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_guild_halls as gh  # noqa: E402
 import build_nexus as nx  # noqa: E402
 import jm_maps as cm  # noqa: E402
-from build_nexus import SEA, SAND, GRASS, PATH, SLAB, GRAVEL, TATAMI, DECK, BEAM, LANTERN, PAPER, PAPER_L, YOUNG, GREAT  # noqa: E402
+from build_nexus import SEA, SAND, GRASS, PATH, SLAB, GRAVEL, COBBLE, TATAMI, DECK, BEAM, LANTERN, PAPER, PAPER_L, YOUNG, GREAT  # noqa: E402
 
 # how far everything below the chest garden sits further south than when it had four rows
 D = 12
-SIZE = (46, 46 + D)
+SIZE = (46 + 25, 46 + D)
 # the island, clockwise: a broad garden of chests and a narrow court below it
-OUTLINE = [(5, 2), (41, 2), (44, 5), (44, 28 + D), (38, 34 + D), (32, 34 + D), (32, 44 + D), (14, 44 + D),
+OUTLINE = [(5, 2), (41, 2), (44, 5), (44, 17), (69, 17), (69, 38), (44, 38), (44, 28 + D), (38, 34 + D), (32, 34 + D), (32, 44 + D), (14, 44 + D),
            (14, 34 + D), (8, 34 + D), (2, 28 + D), (2, 5)]
 SPAWN = (23, 39 + D)
 VAULT_CHESTS = 120
 GIFT_CHESTS = 42
 CHEST_ROWS = tuple(range(6, 28, 3))
 CHEST_XS = list(range(7, 20, 2)) + list(range(27, 40, 2))
+# the Hard Mode court: its fence (x0, y0, x1, y1), the row of the path to it, and its chests
+HARD_COURT = (46, 19, 66, 36)
+HARD_PATH = 30
+HARD_ROWS = (21, 24, 27, 33)
+HARD_XS = list(range(50, 63, 2))
 GIFT_ROWS = (23 + D, 25 + D, 27 + D)
 GIFT_XS = list(range(5, 18, 2)) + list(range(29, 42, 2))
 PATH_X = (22, 24)                       # the path up the middle, from the deck to the storehouses
 # sea beyond the island's two squares, every side: more than half a wide screen at the furthest
 # zoom (1920 pixels, 50 a square at zoom 1, 0.9 the furthest), so from its shore only sea shows
 SEA_MARGIN = 24
+HARD_FLOOR = COBBLE
 
 
 def build():
@@ -122,15 +130,27 @@ def build():
         g.place(sx + 2, y, PAPER_L, slot=nx.FLAME)
     for x in (4, 42):
         for y in range(7, 20 + D, 6):
-            g.place(x, y, LANTERN, slot=nx.ACCENT)
+            if (x, y) != (42, HARD_PATH + 1):      # on the path to the Hard Mode court
+                g.place(x, y, LANTERN, slot=nx.ACCENT)
     for x in (4, 42):
         for y in range(10, 20 + D, 6):
             g.place(x, y, YOUNG)
     g.model("NG Storehouse", 12, 4, ground=SLAB)
     g.model("NG Storehouse", 34, 4, ground=SLAB)
-    for x in (8, 38):
-        if g.empty(x, 20 + D):
-            g.place(x, 20 + D, GREAT)
+    g.place(8, 20 + D, GREAT)
+
+    # the Hard Mode court, its gate at the end of a path across the garden's foot
+    x0, y0, x1, y1 = HARD_COURT
+    gh.yard(g, x0, y0, x1, y1, HARD_FLOOR, door=(x0, HARD_PATH))
+    g.rect(PATH_X[1], HARD_PATH - 1, x0, HARD_PATH + 1, PATH)
+    g.rect(x0 + 1, HARD_PATH - 1, x1 - 1, HARD_PATH + 1, PATH)
+    for y in HARD_ROWS:
+        for x in HARD_XS:
+            g.put(x, y, SLAB, region="Hard Vault", keep=True)
+    for dy, lamp in ((-2, PAPER), (2, PAPER)):
+        g.place(x0 + 1, HARD_PATH + dy, lamp, slot=nx.FLAME)
+    for x, y in ((x0 + 1, y0 + 1), (x1 - 1, y0 + 1), (x0 + 1, y1 - 1), (x1 - 1, y1 - 1)):
+        g.place(x, y, LANTERN, slot=nx.ACCENT)
 
     gh.plant(g, rng, [(4, 4), (42, 4), (4, 27 + D), (42, 27 + D), (15, 42 + D), (31, 42 + D)])
     g.mark_open()
@@ -156,9 +176,10 @@ def check(g):
         for t in row:
             if t["region"]:
                 regions[t["region"]] = regions.get(t["region"], 0) + 1
-    assert regions == {"Spawn": 1, "Vault": VAULT_CHESTS, "Gifting Chest": GIFT_CHESTS}, regions
+    assert regions == {"Spawn": 1, "Vault": VAULT_CHESTS, "Hard Vault": len(HARD_ROWS) * len(HARD_XS),
+                       "Gifting Chest": GIFT_CHESTS}, regions
     spawn = (SPAWN[0] + SEA_MARGIN, SPAWN[1] + SEA_MARGIN)
-    tiles = [(x, y) for y in range(g.h) for x in range(g.w) if g[x, y]["region"] in ("Vault", "Gifting Chest")]
+    tiles = [(x, y) for y in range(g.h) for x in range(g.w) if g[x, y]["region"] in ("Vault", "Hard Vault", "Gifting Chest")]
     npcs = gh.all_of(g, {"Potion Storage", "NG Armoire", "Guild Chronicle", "Guild Hall Portal", "Glowing Portal of Cowardice",
                          "Daily Quest Portal", "Training Dummy"})
     assert len(npcs) == 6, npcs

@@ -36,8 +36,10 @@ namespace WorldServer.core
             MaxPlayerCount = GameServer.Configuration.serverSettings.maxPlayers;
         }
 
-        public Client FindClient(int accountId) => Clients.Keys.SingleOrDefault(_ => _.Account.AccountId == accountId);
-        public Client FindClient(string name) => Clients.Keys.SingleOrDefault(_ => string.Equals(_.Account.Name, name, StringComparison.InvariantCultureIgnoreCase));
+        // the account's client: the one in a world, when an older connection hasn't gone yet
+        public Client FindClient(int accountId) => Best(_ => _.Account?.AccountId == accountId);
+        public Client FindClient(string name) => Best(_ => string.Equals(_.Account?.Name, name, StringComparison.InvariantCultureIgnoreCase));
+        private Client Best(Func<Client, bool> which) => Clients.Keys.Where(which).MaxBy(_ => _.Player?.World != null);
 
         public void AddConnection(ConnectionInfo connectionInfo)
         {

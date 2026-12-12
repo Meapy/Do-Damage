@@ -379,10 +379,10 @@ namespace WorldServer.logic
                     new Suicide()
                     )
                 ),
-            new ItemLoot("Lil' Puppet Master Generator", 0.02),
+            new ItemLoot("Lil' Puppet Master Generator", 0.01),
             new Threshold(0.01,
-                new ItemLoot("Harlequin Armor", 0.01),
-                new ItemLoot("Prism of Dancing Swords", 0.01)
+                new ItemLoot("Harlequin Armor", 0.005),
+                new ItemLoot("Prism of Dancing Swords", 0.005)
                 ),
             new Threshold(.005,
                 LootTemplates.BasicDrop()

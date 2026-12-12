@@ -403,7 +403,7 @@ BOSS_OVERRIDE = {"Tomb of the Ancients": "Tomb Defender", "Elder Tomb of the Anc
                  "Woodland Labyrinth": "Murderous Megamoth", "Magic Woods": "MW Fountain Spirit",
                  "Cave of A Thousand Treasures": "Golden Oryx Effigy", "The Black Between": "The Mysterious One",
                  "The Duat": "Kheperu, the Many-Formed",
-                 "Candyland Hunting Grounds": "Cupcake"}
+                 "Candyland Hunting Grounds": "Cupcake", "Secluded Thicket": "Xolotl the Lightning God"}
 BOSS_PROPS = re.compile(r"Spawner|spawner|Wall|Sarcophagus|Present|Chest|Anchor|Gate|Tooky|Totem$")
 EQUIP_SLOTS = set(wd.SLOT_NAMES)
 ORYX_CHAIN = ["Oryx's Castle", "Oryx's Chamber", "Chicken Chamber", "Wine Cellar", "Oryx's Sanctuary",
@@ -436,6 +436,26 @@ MANOR_NOTE = ("Lord Ruthven wakes as you come near and throws four coffins out r
               "hall, with branches off it. In about a third of runs breakable shelves in a room's north wall "
               "hide a treasure room with a Coffin, which at three quarters of its health lets out Nosferatu "
               "and bats; closets of breakable shelves hide a Nosferatu or, now and then, a Coffin Deux.")
+JUNGLE_NOTE = ("Mixcoatl sleeps among four Boss Totems until someone strikes him. He dances where he slept, unhurt, "
+               "while each totem calls Totem Spirits, then fights for ten seconds before the next dance: a wheel of "
+               "eight triple shots, one way after another, or six fireballs thrown at you. At half health he rallies, "
+               "unhurt again, with rings of shots round him and walls of fire from all four totems, then comes after "
+               "you with rings and wheels while the walls keep coming, further apart. The totems can't be hurt, and "
+               "fall when he does. The jungle is laid out anew each visit: a winding trail of clearings to his, with "
+               "five more off it. The Mask tribe dances round its fires, which throw fireballs and heal it, as the "
+               "shamans do. A Jungle Totem keeps calling spirits until it's broken. Basilisks keep their distance "
+               "and their babies stay by them. The bright plants can be cut down.")
+THICKET_NOTE = ("Three bosses, one behind another, each behind a door that shuts while the fight is on. Tezcacoatl wakes "
+                "as you come near. At nine tenths of his health he calls three Adult Basilisks and at three quarters "
+                "three more, which can't be hurt and circle him or hunt you as his fight goes on. At a quarter they go "
+                "to the six points of his web, and he can't be hurt until all six are dead. El Dorado, a golden idol, "
+                "can't be hurt while one of his tribesmen fights for him: one comes at 80%, 60% and 40% of his health, "
+                "in any order, and when it falls its masks in the walls start to shoot. Between them he marks the "
+                "floor: be off the marked part when it goes off. Xolotl the Lightning God stands among four Lightning "
+                "Totems. Lightning follows crosshairs on the ground; at a tenth of his health he can't be hurt until "
+                "the totems are broken, and then not at all. Live through his storm for twenty seconds, close to him, "
+                "and when he stops to catch his breath (huffing, flashing blue) lead a crosshair onto him: his own "
+                "lightning is what kills him. The way out opens when he falls.")
 LOCKER_NOTE = ("The ship is laid out anew each visit: wide halls with cabins off them behind coloured doors. "
                "The Purple Key lies in the cabin you start in; each key opens the doors of its colour, behind "
                "which lies the next, and Davy Jones waits behind the yellow ones. "
@@ -456,6 +476,9 @@ DUNGEON_FIGHT_NOTES = {
     "Manor of the Immortals": MANOR_NOTE,
     "Elder Manor": MANOR_NOTE,
     "Davy Jones' Locker": LOCKER_NOTE,
+    "Forbidden Jungle": JUNGLE_NOTE,
+    "Elder Jungle": JUNGLE_NOTE,
+    "Secluded Thicket": THICKET_NOTE,
     "Elder Davy Jones' Locker": LOCKER_NOTE,
     "Elder Lost Halls": "Late in his second life, below two fifths of it, the Elder Marble Colossus goes back to "
                         "the heart of his hall for his Reckoning: wheels of marble turning one way round him, "
@@ -1340,8 +1363,8 @@ class Gen:
                 parts.append("you may climb the Crucible %s as often (%d climbs a day, or %d with a Gilded Realm Pass; "
                              "<code>/crucible status</code> counts them)" % (times(x), x, 2 * x))
             if w > 1:
-                parts.append("each champion's white bag drops %s as often (%s instead of 1%%, before your loot boosts)"
-                             % (times(w), pct(min(1, 0.01 * w))))
+                parts.append("each champion's white bag drops %s as often (%s instead of 0.5%%, before your loot boosts)"
+                             % (times(w), pct(min(1, 0.005 * w))))
             text = " and ".join(parts)
             notes.append('<div class="note"><p><strong>Event: %s.</strong> %s%s %s. <code>/boosts</code> in the game '
                          'shows it while it runs.</p></div>'

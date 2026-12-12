@@ -159,8 +159,8 @@ namespace WorldServer.logic
                     new ItemLoot("Tomb of the Ancients Key", 0.01, 0, 0.03)
                     ),
                 new Threshold(0.02,
-                    new ItemLoot("Bes Generator", elder ? 0.04 : 0.02),
-                    new ItemLoot("Pyramid Artifact Generator", elder ? 0.06 : 0.03),
+                    new ItemLoot("Bes Generator", elder ? 0.02 : 0.01),
+                    new ItemLoot("Pyramid Artifact Generator", elder ? 0.03 : 0.015),
                     new ItemLoot("Ring of the Pyramid", 0.009),
                     new ItemLoot("Tome of Holy Protection", 0.009)
                     ),
@@ -294,7 +294,7 @@ namespace WorldServer.logic
                     new ItemLoot("Enchanted Ice Shard", 0.009)
                     ),
                 new Threshold(0.01,
-                    new ItemLoot("Nut Generator", elder ? 0.04 : 0.02),
+                    new ItemLoot("Nut Generator", elder ? 0.02 : 0.01),
                     // a Potion of Mana from each of the three (mana potions were hard to come by;
                     // the Elder Tomb adds half again)
                     new ItemLoot("Potion of Mana", 1),
@@ -506,7 +506,7 @@ namespace WorldServer.logic
                     new ItemLoot("Ring of the Northern Light", 0.009)
                     ),
                 new Threshold(0.01,
-                    new ItemLoot("Geb Generator", elder ? 0.04 : 0.02),
+                    new ItemLoot("Geb Generator", elder ? 0.02 : 0.01),
                     new ItemLoot("Tomb of the Ancients Key", 0.01, 0, 0.03),
                     // a Potion of Mana from each of the three (mana potions were hard to come by;
                     // the Elder Tomb adds half again)
@@ -741,7 +741,7 @@ namespace WorldServer.logic
                     ),
                 new ItemLoot("Magic Potion", 0.002),
                 new ItemLoot("Health Potion", 0.15),
-                new ItemLoot("Mask of Anubis", 0.01),
+                new ItemLoot("Mask of Anubis", 0.005),
                 new Threshold(0.32,
                     new ItemLoot("Tincture of Mana", 0.15),
                     new ItemLoot("Tincture of Dexterity", 0.15),

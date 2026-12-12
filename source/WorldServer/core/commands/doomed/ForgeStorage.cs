@@ -35,6 +35,10 @@ namespace WorldServer.core.commands.doomed
             return counts;
         }
 
+        // What a recipe or an imprint may take of it: none of it for a Hard Mode character, which
+        // works with what it carries (the Realmforge's materials, kept only here, go by Counts)
+        public static int[] Usable(Player player) => player.IsHardMode ? new int[Shards.Length] : Counts(player);
+
         private static void Save(Player player, int[] counts)
         {
             var acc = player.Client.Account;
@@ -104,6 +108,8 @@ namespace WorldServer.core.commands.doomed
             var data = player.GameServer.Resources.GameData;
             if (!data.Items.TryGetValue(type, out var item) || Index(item.ObjectId) is var i && i < 0)
                 return "That isn't a forge shard or a realm material.";
+            if (player.IsHardMode)
+                return HardModeRules.NoForge;
             var counts = Counts(player);
             if (counts[i] <= 0)
                 return $"You have no {item.ObjectId} in your forge storage.";

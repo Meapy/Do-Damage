@@ -270,13 +270,13 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Dexterity", 0.65),
                     new ItemLoot("Potion of Vitality", 0.65),
                     new ItemLoot("Potion of Wisdom", 0.65),
-                    new ItemLoot("Doom Dirk", 0.012),
-                    new ItemLoot("Flying Doom Daggers", 0.012),
-                    new ItemLoot("Tome of Noble Assault", 0.012),
-                    new ItemLoot("Gem of Adoration", 0.012),
-                    new ItemLoot("Gem of Tenderness", 0.012),
-                    new ItemLoot("Corruption Cutter", 0.012),
-                    new ItemLoot("Cloak of Bloody Surprises", 0.012),
+                    new ItemLoot("Doom Dirk", 0.006),
+                    new ItemLoot("Flying Doom Daggers", 0.006),
+                    new ItemLoot("Tome of Noble Assault", 0.006),
+                    new ItemLoot("Gem of Adoration", 0.006),
+                    new ItemLoot("Gem of Tenderness", 0.006),
+                    new ItemLoot("Corruption Cutter", 0.006),
+                    new ItemLoot("Cloak of Bloody Surprises", 0.006),
                     new ItemLoot("Doom Poison", 0.003),
                     // the Elysium Incantation that opens his locked portal, as Oryx 3's Inferno one
                     new OnePlayerLoot("Doomed Cellar Incantation", 0.5, 0.01),
@@ -348,15 +348,6 @@ namespace WorldServer.logic
                 new State(
                     new BossStats(3000, 10, 1.0, 0.25),
                     new HealEntity(30, "Oryx the Ascended God", 900, 2000)
-                )
-            )
-            // a fireball for anyone who stands right beside one, mild enough that walking past is safe
-            // (they lined the old Oryx 4 dungeon's path)
-            .Init("Jungle Fire",
-                new State(
-                    new BossStats(400, 80, 2.0, 0),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                    new Shoot(2.5, projectileIndex: 1, coolDown: new Cooldown(3000, 1000))
                 )
             );
 

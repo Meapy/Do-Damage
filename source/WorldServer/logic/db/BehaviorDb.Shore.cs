@@ -16,7 +16,8 @@ namespace WorldServer.logic
                 new OrderedBehavior(
                     new NewFollow(range: 1, speed: 0.85f),
                     new NewWander(0.4f)
-                    )
+                    ),
+                new DropPortalOnDeath("Pirate Cave Portal", .03)
                 ),
             new TierLoot(1, ItemType.Weapon, 0.2),
             new TierLoot(0, ItemType.Weapon, 0.12),
@@ -32,7 +33,8 @@ namespace WorldServer.logic
                     ),
                 new Shoot(3, coolDown: 2500),
                 new Reproduce("Pirate", densityMax: 5),
-                new Reproduce("Piratess", densityMax: 5)
+                new Reproduce("Piratess", densityMax: 5),
+                new DropPortalOnDeath("Pirate Cave Portal", .03)
                 ),
             new TierLoot(1, ItemType.Armor, 0.2),
             new TierLoot(0, ItemType.Ability, 0.12),

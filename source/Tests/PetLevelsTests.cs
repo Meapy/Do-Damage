@@ -75,7 +75,7 @@ namespace Tests
         public void FeedingCostsMoreFameAsThePetGrows()
         {
             // 3 for each 100 food at level 1, 15% more a level after
-            Assert.Equal(1, PetLevels.FameCost(0, 30, 30));
+            Assert.Equal(2, PetLevels.FameCost(0, 30, 30));
             // an unsized pet doesn't grow, so isn't fed
             Assert.Equal(0, PetLevels.FameCost(0, 1500, 1));
             Assert.Equal(0, PetLevels.FameCost(PetLevels.XpAt(30), 5000, 30));
@@ -83,11 +83,11 @@ namespace Tests
             // a Superburger near the top costs several times what it does at the start
             var early = PetLevels.FameCost(0, 1500, 30);
             var late = PetLevels.FameCost(PetLevels.XpAt(28), 1500, 30);
-            Assert.InRange(early, 45, 75);
-            Assert.InRange(late, 210, 270);
-            // the whole climb, not absurd: about 185 fame for a Tiny pet, 6,820 for a Huge one
-            Assert.InRange(PetLevels.FameCost(0, int.MaxValue / 2, 10), 170, 200);
-            Assert.InRange(PetLevels.FameCost(0, int.MaxValue / 2, 30), 6600, 7000);
+            Assert.InRange(early, 90, 150);
+            Assert.InRange(late, 420, 540);
+            // the whole climb, not absurd: about 370 fame for a Tiny pet, 13,640 for a Huge one
+            Assert.InRange(PetLevels.FameCost(0, int.MaxValue / 2, 10), 340, 400);
+            Assert.InRange(PetLevels.FameCost(0, int.MaxValue / 2, 30), 13200, 14000);
             // in one feed or many, about the same
             var many = 0;
             for (var xp = 0; xp < PetLevels.XpAt(20); xp += 1500)

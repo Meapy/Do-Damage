@@ -60,11 +60,11 @@ namespace WorldServer.logic
                     )
                 ),
                 new Threshold(0.1,
-                    new ItemLoot("Sunshine Shiv", 0.02),
-                    new ItemLoot("Spicy Wand of Spice", 0.02),
-                    new ItemLoot("Doctor Swordsworth", 0.02),
-                    new ItemLoot("KoalaPOW", 0.02),
-                    new ItemLoot("Robobow", 0.02)
+                    new ItemLoot("Sunshine Shiv", 0.01),
+                    new ItemLoot("Spicy Wand of Spice", 0.01),
+                    new ItemLoot("Doctor Swordsworth", 0.01),
+                    new ItemLoot("KoalaPOW", 0.01),
+                    new ItemLoot("Robobow", 0.01)
                 )
               )
             .Init("NM Green Dragon God Deux",
@@ -210,11 +210,11 @@ namespace WorldServer.logic
                     ))
                 ),
                 new Threshold(0.1,
-                    new ItemLoot("Sunshine Shiv", 0.02),
-                    new ItemLoot("Spicy Wand of Spice", 0.02),
-                    new ItemLoot("Doctor Swordsworth", 0.02),
-                    new ItemLoot("KoalaPOW", 0.02),
-                    new ItemLoot("Robobow", 0.02)
+                    new ItemLoot("Sunshine Shiv", 0.01),
+                    new ItemLoot("Spicy Wand of Spice", 0.01),
+                    new ItemLoot("Doctor Swordsworth", 0.01),
+                    new ItemLoot("KoalaPOW", 0.01),
+                    new ItemLoot("Robobow", 0.01)
                 )
               )
                .Init("Archdemon Malphas Deux",
@@ -316,11 +316,11 @@ namespace WorldServer.logic
                         )
                     ),
                  new Threshold(1.0,
-                    new ItemLoot("Sunshine Shiv", 0.02),
-                    new ItemLoot("Spicy Wand of Spice", 0.02),
-                    new ItemLoot("Doctor Swordsworth", 0.02),
-                    new ItemLoot("KoalaPOW", 0.02),
-                    new ItemLoot("Robobow", 0.02)
+                    new ItemLoot("Sunshine Shiv", 0.01),
+                    new ItemLoot("Spicy Wand of Spice", 0.01),
+                    new ItemLoot("Doctor Swordsworth", 0.01),
+                    new ItemLoot("KoalaPOW", 0.01),
+                    new ItemLoot("Robobow", 0.01)
                     )
             )
             .Init("Murderous Megamoth Deux",
@@ -335,11 +335,11 @@ namespace WorldServer.logic
                      )
                  ),
                 new Threshold(0.01,
-                    new ItemLoot("Sunshine Shiv", 0.02),
-                    new ItemLoot("Spicy Wand of Spice", 0.02),
-                    new ItemLoot("Doctor Swordsworth", 0.02),
-                    new ItemLoot("KoalaPOW", 0.02),
-                    new ItemLoot("Robobow", 0.02)
+                    new ItemLoot("Sunshine Shiv", 0.01),
+                    new ItemLoot("Spicy Wand of Spice", 0.01),
+                    new ItemLoot("Doctor Swordsworth", 0.01),
+                    new ItemLoot("KoalaPOW", 0.01),
+                    new ItemLoot("Robobow", 0.01)
                         )
             );
     }

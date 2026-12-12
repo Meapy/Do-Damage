@@ -100,6 +100,8 @@
         Crucible_Portal,
         // the Crucible's ways up between its floors (tools/build_crucible.py), taken away until the
         // climb gets to them (CrucibleWorld)
-        Crucible_Way
+        Crucible_Way,
+        // the vault's Hard Mode court: where its chests stand (VaultWorld, HardVault)
+        Hard_Vault
     }
 }

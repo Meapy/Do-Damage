@@ -50,6 +50,7 @@
         FlowStrike,
         RoyalDecree,
         Judgement,
+        DrawGlyph,
         Ballad,
         DeepMaw,
         MonsterToss,

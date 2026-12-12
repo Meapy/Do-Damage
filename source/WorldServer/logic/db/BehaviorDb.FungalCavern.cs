@@ -489,7 +489,7 @@ namespace WorldServer.logic
                 new ItemLoot("Cave Dweller Trap", 0.008),
                 new ItemLoot("Fungal Breastplate", 0.008),
                 new ItemLoot("Ring of Decades", 0.008),
-                new ItemLoot("Shroom Generator", 0.03),
+                new ItemLoot("Shroom Generator", 0.015),
                 new ItemLoot("Fungal Cavern Key", 0.1, 0, 0.03),
                 new TierLoot(12, ItemType.Weapon, 0.15),
                 new TierLoot(13, ItemType.Weapon, 0.06),

@@ -1,7 +1,9 @@
 using System;
 using Shared.database.character.inventory;
+using Shared.resources;
 using WorldServer.core.objects;
 using WorldServer.core.objects.containers;
+using WorldServer.core.objects.inventory;
 using WorldServer.core.worlds.impl;
 
 namespace WorldServer.core
@@ -15,11 +17,14 @@ namespace WorldServer.core
         public const string NoTrade = "Hard Mode: this character can't trade.";
         public const string TheyNoTrade = "Hard Mode characters can't trade.";
         public const string NoMarket = "Hard Mode: this character can't use the Marketplace.";
-        public const string NoShop = "Hard Mode: this character can't buy items.";
+        public const string NoShop = "Hard Mode: the only item this character can buy is a Backpack.";
+        public const string NoForge = "Hard Mode: this character forges and imprints only with what it carries.";
         public const string NoTake = "Hard Mode: items can't leave the vault for this character.";
         public const string NoBag = "Hard Mode: this character uses only the bags it found or dropped.";
         public const string NoStorage = "Hard Mode: this character can put things in, not take them out.";
         public const string Sealed = "Sealed by a Hard Mode character: it's freed when that character dies.";
+        public const string OwnChest = "Hard Mode: this character's items go in the Hard Mode chests, in the court east of your vault.";
+        public const string NotHardChest = "Hard Mode chests hold only what your Hard Mode characters put in them.";
         public const string NotYours = "That bag belongs to a Hard Mode character.";
         public const string NoRevive = "Hard Mode: nothing saves this character from death.";
         public const string DiesHere = "Hard Mode: you aren't sent home if you fall here. A death in this fight is final.";
@@ -29,6 +34,19 @@ namespace WorldServer.core
         // still sends it home.
         public static bool DiesIn(worlds.World world) =>
             world.DefeatToNexus && (world is worlds.impl.crucible.CrucibleWorld || world is worlds.impl.doomed.DoomedBattleArena);
+
+        // What a Hard Mode character may buy: vault chests, the guild's upgrades, and of items only
+        // the Backpack (the Bazaar's; a player's market stall is the Marketplace's)
+        public static bool MayBuy(objects.vendors.SellableObject sold, Shared.resources.XmlData data) =>
+            sold is objects.vendors.ClosedVaultChest || sold is objects.vendors.GuildMerchant
+            || sold is objects.vendors.NexusMerchant m && data.Items.TryGetValue((ushort)m.Type, out var item) && item.ObjectId == "Backpack";
+
+        // What a Hard Mode character's own chance of an item is multiplied by, before the boosts
+        // (Loots): more for a white bag's item and for the Necromantic Relic (an ethereal bag's)
+        public static double DropRate(Shared.resources.Item item) =>
+            item.BagType == 6 ? Shared.resources.HardMode.WhiteBagMultiplier
+            : item.ObjectId == resurrection.BossResurrection.RelicId ? Shared.resources.HardMode.RelicMultiplier
+            : 1;
 
         public static readonly string VaultFull = $"Hard Mode: this character's vault space is full ({Shared.resources.HardMode.VaultSpace} items).";
 
@@ -53,6 +71,9 @@ namespace WorldServer.core
         // character puts things in
         public static bool IsOwnVaultChest(Player player, Entity e) =>
             e is Container c && player.World is VaultWorld v && v.AccountId == player.AccountId && v.VaultChests.Contains(c);
+
+        // one of those in the vault's Hard Mode section
+        public static bool IsHardChest(Entity e) => e is Container c && c.ObjectType == HardVault.ChestType;
 
         // any storage: vault chests (own or the Nexus's), gift chests, the special chest, the guild
         // vault; not a loot bag, nor the player
@@ -121,6 +142,11 @@ namespace WorldServer.core
             return player.GameServer.Database.Conn.SetContains("alive." + acc.AccountId, BitConverter.GetBytes(charId));
         }
 
+        // The item in a slot a swap names, or null for one outside the inventory: the health and
+        // magic potion stacks are slots 254 and 255 (Player.PotionStacks).
+        public static Item ItemIn(Inventory inventory, int slot) =>
+            slot >= 0 && slot < inventory.Length ? inventory[slot] : null;
+
         // An item swap (InvSwapHandler) between from and to. Returns why it's refused, or null.
         // Sets seal when the item going into a vault chest is to be sealed to the player.
         public static string CheckSwap(Player player, Entity from, Entity to, int slotFrom, int slotTo, out bool sealInto)
@@ -128,8 +154,8 @@ namespace WorldServer.core
             sealInto = false;
             var conFrom = (IContainer)from;
             var conTo = (IContainer)to;
-            var itemFrom = conFrom.Inventory[slotFrom];
-            var itemTo = conTo.Inventory[slotTo];
+            var itemFrom = ItemIn(conFrom.Inventory, slotFrom);
+            var itemTo = ItemIn(conTo.Inventory, slotTo);
 
             if (!MayOpen(player, from, out var why, true) || !MayOpen(player, to, out why, true))
                 return why;
@@ -140,13 +166,29 @@ namespace WorldServer.core
             if (IsStorage(to) && !IsStorage(from) && itemTo != null && SealHolds(player, conTo.Inventory.Data[slotTo]))
                 return Sealed;
 
+            // between the vault's sections: what a living character sealed stays in the Hard Mode
+            // chests, and only a Hard Mode character's things go into them
+            var hardFrom = IsHardChest(from);
+            var hardTo = IsHardChest(to);
+            if (hardFrom != hardTo)
+            {
+                if (hardFrom && itemFrom != null && SealHolds(player, conFrom.Inventory.Data[slotFrom])
+                    || hardTo && itemTo != null && SealHolds(player, conTo.Inventory.Data[slotTo]))
+                    return player.IsHardMode ? NoTake : Sealed;
+                var (other, into) = hardTo ? (from, itemFrom) : (to, itemTo);
+                if (into != null && !(player.IsHardMode && other == player))
+                    return NotHardChest;
+            }
+
             if (!player.IsHardMode)
                 return null;
 
             var ownFrom = IsOwnVaultChest(player, from);
             var ownTo = IsOwnVaultChest(player, to);
             if (ownFrom && ownTo)
-                return null; // moving things round the vault
+                return hardFrom == hardTo ? null : NoTake; // moving things round a section
+            if (ownTo && !hardTo && itemFrom != null || ownFrom && !hardFrom && itemTo != null)
+                return OwnChest;
             if (ownFrom && itemFrom != null || ownTo && itemTo != null)
                 return NoTake;
             if (ownTo && itemFrom != null)
@@ -164,6 +206,7 @@ namespace WorldServer.core
         {
             var sealedData = data == null ? new ItemData() : ItemData.CreateData(data.GetData());
             sealedData.Sealed = player.Client.Character.CharId;
+            sealedData.SealedBy = new[] { (int)player.ObjectType, player.Level, player.Fame, 1 };
             return sealedData;
         }
 
@@ -174,6 +217,7 @@ namespace WorldServer.core
                 return data;
             var copy = ItemData.CreateData(data.GetData());
             copy.Sealed = null;
+            copy.SealedBy = null;
             return copy.GetData() == new ItemData().GetData() ? null : copy;
         }
     }

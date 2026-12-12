@@ -185,6 +185,7 @@
 		<Width>256</Width>
 		<Height>256</Height>
 		<MapJM>Dungeons/Forbidden Jungle.jm</MapJM>
+		<RandomLayout generator="Jungle"/>
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>

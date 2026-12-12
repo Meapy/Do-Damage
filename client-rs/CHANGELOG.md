@@ -12,6 +12,57 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## 2.7.4 (2026-12-12)
+
+### Game
+- **Potions stack by hand again:** dragging a Health or Magic Potion onto its stack, or one back out into your inventory, works again. Since 2.7.3 it gave an error and disconnected you.
+- **New characters on the Testing server:** making one there now takes you to Europe 2 and makes it, instead of "Failed to load character".
+- **Aurel stays in the Black Between:** his Solar Cyclone no longer sometimes flies off the platform and out of the map.
+
+### Realms
+- **Pirates lead to the Pirate Cave:** the Pirates and Piratesses on the beaches now open a Pirate Cave portal 3% of the time.
+
+### Dungeons
+- **The Forbidden Jungle, finished:** it was one clearing; now a winding trail of clearings, laid out anew each visit, leads through the Mask tribe and its fires, basilisks and spirit-calling totems to Mixcoatl. He sleeps until struck, dances unhurt while his totems call spirits, and from half health their walls of fire close in as he chases you.
+- **Its loot:** Mixcoatl now also drops weapons, armor, Pollen Powder and four untiered items (the Staff of the Crystal Serpent, Cracked Crystal Skull, Robe of the Tlatoani and Crystal Bone Ring), and his tribe has small drops of its own. The Elder Jungle has all of it, its monsters attacking a third more often.
+- **The Secluded Thicket, finished:** three bosses now, one behind another. Tezcacoatl calls up six Adult Basilisks and can't be hurt while they hold his web; El Dorado sends his three tribesmen after you while the masks in the walls shoot and the floor turns on you; and Xolotl, the Lightning God, waits at the end. Last of all nothing hurts him but his own lightning: when he's out of breath, lead it onto him.
+- **The Thicket's loot is split between them:** the Cracked Crystal Skull comes from El Dorado, the Mask of Lightning, Lightning in a Bottle and a sure Potion of Life from Xolotl, the rest from Tezcacoatl. The way out opens when Xolotl falls.
+
+### Empowered bosses
+- **Fewer Potions of Max and keys:** raised Elder bosses' bonus loot now has a 10% chance of a Potion of Max (5% each from bosses with two, 7.5% for Mana, 5% for Life), where most had 20% or more, and half the chance of a key, the Snake Pit's and Sprite World's down from 20% to 2%.
+
+### Hard Mode
+- **More Necromantic Relics:** Elder bosses drop them 1.5 times as often for Hard Mode characters.
+- **The forge takes only what you carry:** a Hard Mode character no longer forges or imprints with items and shards from your vault, forge storage or potion storage. The Realmforge still uses the materials in your forge storage.
+- **Sealed means sealed:** your other characters can no longer forge with items a living Hard Mode character sealed in your vault.
+- **Backpacks for Hard Mode:** a Hard Mode character can buy the Backpack in the Specials shop.
+- **A vault court of its own:** what your Hard Mode characters put in the vault now goes in Hard Mode chests, in a new court east of your vault, and everything they already had there has been moved in. The first chest is free, and an empty chest can move between the court and the garden with its button in the vault window; a marker shows where it went.
+- **Locked by whom:** a locked item says which of your Hard Mode characters holds it, with its level and fame.
+- **No selling sealed items:** the Marketplace no longer sells what a living Hard Mode character sealed in your vault.
+
+### Pets
+- **Feeding costs twice the fame:** the Pen Keeper now asks 6 fame for each 100 food at level 1 (was 3), still rising as your pet levels. Pet Biscuits, Hearty Pet Stews and Royal Pet Feasts still cost none.
+
+### Phones and tablets
+- **No more freezing on iPhones and iPads:** pressing your ability, a potion or any other round button could stop the game for good. It doesn't any more.
+- **Presses land where you tap from the start:** you no longer have to turn the phone upright and back first. The first tap on Chat opens it, and signing in by touch types into the box you tapped.
+- **Nothing drawn over your stats:** with the character card open, the round buttons move beside it. In the vault the Quests button is full size again, on computers too.
+
+### Classes
+- **The Adept, remade:** Adepts now fight with an arcane quill. Use it and you run faster for 4 seconds, a line of light behind you; cross your own line and it closes into a glyph that hits every enemy inside and Slows them. You can close up to three in one go, each stronger, and the third, the **Grand Glyph**, breaks their armor too.
+- **Four untiered quills,** each with a trick of its own:
+  - **Quill of the Plumed Serpent** (Mixcoatl): five glyphs in one line instead of three.
+  - **The Devil's Signature** (Elder Malphas): the ground you run over burns.
+  - **Nevermore** (the Ghost of Skuld): glyphs stay as pools of ink that hurt and Slow.
+  - **Quill of the Last Archivist** (Avalon the Archivist): glyphs heal you and allies near them.
+- **Quills and looks:** nine tiered quills, from the Goose Quill to the Quill of the First Word, drop where other abilities do. A ring round your feet shows how long your line has left, and each glyph chimes as it closes. The Adept is redrawn, with five new skins at the Armoire. Adepts you already have get a quill of their spell's tier, and the spell goes to their inventory (Adepts can't use spells any more).
+- **The Sharklord starts at the bottom:** a new Sharklord now starts with the Reef Tooth (tier 0) instead of the Jaws of the Abyss (tier 7). Sharklords you already have keep what they hold.
+
+### Arena
+- **Season 3 has bosses of its own, the Ringborn:** Zephyrine, the Gale Dancer dashes across the ring with a wall of feathers behind her; Magmaw, the Moat Dweller bursts the floor with lava and bares its throat to breathe fire; the Ringwright marches walls of stone at you while his obelisks stand; and Solenne and Umbra, the Eclipse Twins, should fall together, as the one left takes the other's light. At wave 50 waits **Axiom, the Shifting Crown**, who fights as the ring's stages do.
+- **New rounds:** some 20 of Season 2's rounds are gone, and bosses the Arena never had take their place, among them Loki, Chronos, Raijin, Apollo and Fenrir, Botany Bella, the Frozen Court's old guard, the Blight Mother and the Starborn Colossus. The Showdowns have changed too: the Old Myths at wave 10, and the Long Winter and Wind, Fire and Stone further on.
+- **A steeper climb:** harder dungeons come sooner (Oryx from wave 25, the legends from 35), more bosses fight you at once (two from wave 5, three from 17, four from 35, and one more in a Clash or a Showdown) with more monsters round them, bosses gain health every wave rather than in steps, weak ones are brought up to the wave they come in, and twists come more often. At most two waves can be combined from wave 25, not 30.
+
 ## 2.7.3 (2026-12-12)
 
 ### Phones and tablets

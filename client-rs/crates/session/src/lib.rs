@@ -32,6 +32,15 @@ pub enum Join {
     Create { class_type: u16, skin_type: u16, hard: bool },
 }
 
+impl Join {
+    /// How to join the server a Reconnect leads to. `char_id` is our character's once we've
+    /// joined, or -1: a new character sent on before it was made (Testing sends everyone but
+    /// admins to the main server at Hello) is still to be made there.
+    pub fn again(self, char_id: i32) -> Join {
+        if char_id < 0 { self } else { Join::Load { char_id } }
+    }
+}
+
 /// What the game layer may care about, beyond the acks the session sends itself.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Event {
@@ -210,6 +219,16 @@ mod tests {
         let ev = s.handle(&CreateSuccess { object_id: 55, char_id: 3 }.into(), 20, &mut out);
         assert_eq!(ev, Some(Event::Joined { object_id: 55, char_id: 3 }));
         assert_eq!(s.phase, Phase::InGame);
+    }
+
+    // Testing sends players to the main server before their new character is made: it's made there
+    #[test]
+    fn a_new_character_sent_on_before_it_was_made_is_made_there() {
+        let create = Join::Create { class_type: 0x30e, skin_type: 0, hard: true };
+        assert_eq!(create.again(-1), create);
+        // once it's made, every Reconnect loads it
+        assert_eq!(create.again(7), Join::Load { char_id: 7 });
+        assert_eq!(Join::Load { char_id: 3 }.again(3), Join::Load { char_id: 3 });
     }
 
     #[test]

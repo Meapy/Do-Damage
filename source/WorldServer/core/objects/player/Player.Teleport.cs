@@ -111,6 +111,7 @@ namespace WorldServer.core.objects
                 FameCounter.Teleport();
             }
 
+            BreakGlyph();
             // on stacked floors, onto the ground there: kept until the client's Move gets there
             // (HeightHandler), as the client may not know that floor's squares yet. Our height goes to
             // the client even when it hasn't changed: after a Goto it takes the server's (World.apply_goto)

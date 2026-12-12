@@ -12,6 +12,12 @@ namespace WorldServer.networking.packets.outgoing
         public (int Id, float X, float Y, bool Gift)[] Chests { get; set; }
         public (ushort Chest, byte Slot, ushort Item, int[] Imprints)[] Items { get; set; }
 
+        // Then, for a newer client, whether each of the chests above is in the Hard Mode section
+        // (HardVault), and the items a Hard Mode character sealed: chest, slot and who (the
+        // character's class, level, base fame and whether it lives: ItemData.SealedBy).
+        public bool[] Hard { get; set; }
+        public (ushort Chest, byte Slot, int[] By)[] Seals { get; set; }
+
         public override MessageId MessageId => MessageId.VAULT_CONTENTS;
 
         public override void Write(NetworkWriter wtr)
@@ -32,6 +38,20 @@ namespace WorldServer.networking.packets.outgoing
                 wtr.Write(item);
                 for (var i = 0; i < 3; i++)
                     wtr.Write((byte)(imprints != null && i < imprints.Length ? imprints[i] : 0));
+            }
+            wtr.Write((short)Hard.Length);
+            foreach (var hard in Hard)
+                wtr.Write(hard);
+            wtr.Write((short)Seals.Length);
+            foreach (var (chest, slot, by) in Seals)
+            {
+                int Of(int i) => by != null && i < by.Length ? by[i] : 0;
+                wtr.Write(chest);
+                wtr.Write(slot);
+                wtr.Write((ushort)Of(0));
+                wtr.Write(Of(1));
+                wtr.Write(Of(2));
+                wtr.Write(by == null || Of(3) != 0);
             }
         }
     }

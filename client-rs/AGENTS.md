@@ -62,6 +62,14 @@ fresh worktree's first release build takes about 5 minutes.
   `coalescedEvents: [itself]` (winit reads only the coalesced list where the browser has one), or
   the finger never moves. The front screens can't be tried by `--fingers`: a test window in the
   background gets about one frame there, so the script never runs; use the browser.
+- **A whole phone, emulated:** drive a headless Edge over the DevTools protocol (Node has
+  `WebSocket`; `--user-data-dir` must be a full path): `Emulation.setDeviceMetricsOverride`
+  (844x390, scale 3, mobile), `setTouchEmulationEnabled`, `Input.dispatchTouchEvent` for real
+  fingers. It isn't Safari: for an iPhone, delete `navigator.vibrate` and the fullscreen API
+  before the page loads. Delete `ResizeObserverEntry.prototype.devicePixelContentBoxSize` too, or
+  the emulated scale never reaches winit. `touchEnd` lifts the points it lists, not the rest.
+  Count animation frames after each step: an exception thrown in a frame stops the game for good
+  with the picture still up, so a screenshot alone looks fine.
 - **Window title** is "Do Damage", never "betterSkillys" (the AIR client's). Settings and the
   saved login stay in `betterSkillys-rs` folders.
 
@@ -163,10 +171,13 @@ logs the server's ping and the gaps between NewTicks. Its flags:
   fire, put a temporary `Console.WriteLine` in it and read `build/iso<N>/ws/ws.out`.
 - `--enter "Wine Cellar Portal;;Oryx's Sanctuary Portal"`: take the first portal with each id,
   once each (with `/tq` and `/smite` it walks the Oryx chain).
-- `--vault "put <inv> <chest>;take <chest> <inv>;upgrade;buychest [gold];goto x y;wait <s>"`: vault
+- `--vault "put <inv> <chest>;take <chest> <inv>;hardput <inv> <chest>;hardtake <chest> <inv>;movechest <number from 0> <1 Hard Mode, 0 garden>;swap <inv> <inv>;upgrade;buychest [gold];goto x y;wait <s>"`: vault
   moves in turn. In the vault (`--say "/vault"`, with `MSYS_NO_PATHCONV=1` from Git Bash) its
   chests are out of sight of the spawn (47, 75): start with `wait 5;goto 47 62;goto 47 50;goto 47 40`
-  or no move ever runs. `--hard` with `--char new` makes the new character Hard Mode.
+  or no move ever runs, and for `hardput` and `hardtake` (the vault's first Hard Mode chest, in the
+  court to the east) `goto 47 62;goto 47 54;goto 72 54`. `--hard` with `--char new` makes the new character Hard Mode.
+  `swap` works in any world, between your own slots (254 and 255 are the health and magic potion
+  stacks: `swap 4 254`); each move logs the server's `InvResult` (0 done, 1 refused).
 - `--arena-vote "5;0"`: vote at each Arena break (1-5 a combine pick, 0 Next) and log `ArenaVotes`.
 - `--visit-answer yes|no|wait`: answer `/visit` requests, logging each.
 - `--ping "1;3"`: ping those kinds (0 look, 1 danger, 2 go, 3 loot, 4 help) and log every
@@ -263,6 +274,11 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   `tools/ice_tomb/pixels.py`'s were checked); for a shot in game, take it a few seconds after the
   last `/spawn`. For a target that lasts, give it the health:
   `/spawn {"spawns":[{"name":"Skull Shrine","hp":5000000}]}`.
+- **The Arena's fights:** `--say "/arena;;/god;;/arenatest probe 70 <names, split by commas>"`
+  with the bot, then read `ArenaProbe:` in `build/iso<N>/ws/logs` (about 25 s a boss). A boss whose
+  helpers heal themselves can time out with only those left, as the probe's strikes are weak. For one
+  wave, `/arenatest wave <n>;;GO`: the bot stands by the gate, out of sight of the middle, so
+  `--shots` misses a boss there; the client's `--shot` after 48 s shows it.
 - **The Arena's stages:** `--say "/arena;;/god;;/arenatest stage <name>"` (an admin, before the
   game starts) shifts the ring about 10 s after the client starts; the shift takes 6.5 s, so
   `--shot-after 18` catches the title card and 30 the stage formed. Players arrive in the forest
@@ -426,13 +442,18 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
   starts on). The fire angle by touch goes through aim assist (`touch::assist`), never the
   mouse's. Text boxes register with `textedit::boxes` as they're drawn, so the phone's keyboard
   (`web.rs`, a hidden input) opens over them: call `boxes::shown` for a new one. A phone draws at
-  most twice its CSS pixels (`web::render_scale`, `App::input_k`).
+  most twice its CSS pixels (`web::render_scale`, `App::input_k`); size the renderer only through
+  `App::fit_renderer`, which sets both, or fingers land beside what's drawn. Browser calls some
+  phones lack (`navigator.vibrate`, fullscreen) are looked up with `js_sys::Reflect`, never called
+  through `web_sys`: a missing one throws out of the frame and the game stops. Opening the phone's
+  keyboard blurs the canvas, which must not drop the fingers (`web::keyboard_took_focus`).
 - **HUD:** `hud::Layout` works everything out from the window size each frame: the world fills the
   window and the HUD is one bar down the right (minimap, bars, character card at the top; interact
   area, inventory, potions, equipment and the Nexus button at the foot). Played by touch on a
   screen under 560 CSS pixels tall (`Layout::for_touch`, `compact`) the bar is the bars and its
   foot, bigger; the minimap sits beside it at `mini_s`, and the card opens over the world when the
-  bars are tapped (`HudState::card_open`). The pieces (`group`,
+  bars are tapped (`HudState::card_open`), over the minimap and the counts, the touch buttons
+  moved beside it (`Layout::card_over`). The pieces (`group`,
   `hud_box`, `grid_slot`, `status_bar`, `draw_card`...) take a rectangle, so they can go anywhere.
 - **Swap-out row:** held back. The server keeps slots 20-23 for it (stats 144-147,
   `hud::SWAP_FIRST`, `InventoryConstants`); the client doesn't show them yet.

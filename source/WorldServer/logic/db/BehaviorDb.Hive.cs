@@ -74,7 +74,7 @@ namespace WorldServer.logic
             new Threshold(0.05,
                 LootTemplates.MountainDrop()
                 ),
-            new ItemLoot("Bee Generator", 0.03)
+            new ItemLoot("Bee Generator", 0.015)
             )
         // the bees in the rooms
         .Init("TH Fat Bees",

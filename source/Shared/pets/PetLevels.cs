@@ -25,9 +25,9 @@ namespace Shared.pets
     // steps either way on each (TuneScale).
     // On top of that, every pet, levelled or not, does EffectivePercent (90%) of that
     // damage, healing and bleeding (since 2.6.4).
-    // Feeding costs fame, more the stronger the pet is: 3 for each 100 food it eats at level 1,
-    // 15% more at each level after (FameCost). From level 1 to its last that's about 185 fame for a
-    // Tiny pet, 690 Small, 1,780 Medium, 3,710 Large and 6,820 Huge.
+    // Feeding costs fame, more the stronger the pet is: 6 for each 100 food it eats at level 1,
+    // 15% more at each level after (FameCost). From level 1 to its last that's about 370 fame for a
+    // Tiny pet, 1,380 Small, 3,560 Medium, 7,420 Large and 13,640 Huge.
     // The Rust client works the same numbers out for its tooltips (client-rs/app/src/petlevels.rs):
     // change both together.
     public static class PetLevels
@@ -202,7 +202,7 @@ namespace Shared.pets
         /// TuneScale).</summary>
         public static int Heal(int amount, int level, int max, int baseMax = 0, float tune = 1) => (int)Math.Round(amount * HealScale(level, max, baseMax) * tune);
 
-        public const double FamePerFood = 0.03, FameGrowth = 0.15;
+        public const double FamePerFood = 0.06, FameGrowth = 0.15;
 
         /// <summary>The fame `food` costs a pet that has eaten `xp`, as it climbs: each bit of food
         /// at the level the pet is at as it eats it, only what it eats (none past its last

@@ -17,7 +17,8 @@ the Arena island. Talk to him to:
 
 - **Feed your pet** anything you carry: treats, gear, potions or other pets' generators. Pick as many
   as you like and he says how much food it comes to and the level it takes your pet to. Feeding
-  costs a little fame, more as your pet gets stronger.
+  costs fame: 6 for each 100 food at level 1, and more as your pet gets stronger. Pet Biscuits, Hearty
+  Pet Stews and Royal Pet Feasts cost none.
 - **Grow your pet** to the next size once it's at its size's last level. A bigger pet goes to higher
   levels and hits harder.
 - **Grow your pen** to feed bigger pets. Every pen feeds Tiny pets; each bigger size is bought once.
@@ -34,8 +35,8 @@ the Arena island. Talk to him to:
 
 Pets drop in white bags from the monster they belong with, and some are sold in the Nexus Bazaar or
 come from the [Realm Pass](realm-pass.html). The biggest are the Lil' Oryxes and the boss pets: the
-Black Between's three bosses and the Frozen Court drop theirs 1 time in 100, the
-[Crucible](arena.html#the-crucible)'s champions 1 in 200. Point at a pet below for its numbers.
+Black Between's three bosses, the Frozen Court and the
+[Crucible](arena.html#the-crucible)'s champions drop theirs 1 time in 200. Point at a pet below for its numbers.
 
 ## Every pet
 

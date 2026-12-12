@@ -154,7 +154,7 @@ namespace WorldServer.logic
                     new ItemLoot("Realmforged Heart of the Hive", 0.0002)
                     ),
                 new Threshold(0.01,
-                    new ItemLoot("EH Blue Quiver", 0.012),
+                    new ItemLoot("EH Blue Quiver", 0.006),
                     new ItemLoot("EH Blue Bee Armor", 0.02)
                     ),
                 new Threshold(.005,
@@ -250,7 +250,7 @@ namespace WorldServer.logic
                     new ItemLoot("Realmforged Heart of the Hive", 0.0002)
                     ),
                 new Threshold(0.01,
-                    new ItemLoot("EH Yellow Quiver", 0.012),
+                    new ItemLoot("EH Yellow Quiver", 0.006),
                     new ItemLoot("EH Yellow Bee Armor", 0.02)
                     ),
                 new Threshold(.005,
@@ -347,7 +347,7 @@ namespace WorldServer.logic
                     new ItemLoot("Realmforged Heart of the Hive", 0.0002)
                     ),
                 new Threshold(0.01,
-                    new ItemLoot("EH Red Quiver", 0.012),
+                    new ItemLoot("EH Red Quiver", 0.006),
                     new ItemLoot("EH Red Bee Armor", 0.02)
                     ),
                 new Threshold(.005,

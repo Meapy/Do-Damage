@@ -112,10 +112,10 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Max Dexterity", 0.03),
                     new ItemLoot("Lightning Bow", 0.02),
                     // what Doomed Realms' Black Dragon God dropped in the old Elder lair
-                    new ItemLoot("Celestial Blade", 0.01),
-                    new ItemLoot("Ray Katana", 0.04),
-                    new ItemLoot("Doku No Ken", 0.04),
-                    new ItemLoot("Midnight Star", 0.04)
+                    new ItemLoot("Celestial Blade", 0.005),
+                    new ItemLoot("Ray Katana", 0.02),
+                    new ItemLoot("Doku No Ken", 0.02),
+                    new ItemLoot("Midnight Star", 0.02)
                     )];
 
             MobDrops[] GreenLoot() => [.. Common(),

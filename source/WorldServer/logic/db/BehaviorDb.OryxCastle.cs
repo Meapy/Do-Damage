@@ -159,7 +159,7 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Wisdom", 0.4),
                     new ItemLoot("Potion of Vitality", 0.3),
                     new ItemLoot("Oryx Chicken Chamber Key", 0.03),
-                    new ItemLoot("Spiteful Scutum", 0.01)
+                    new ItemLoot("Spiteful Scutum", 0.005)
                 ),
                 new Threshold(.005,
                     new TierLoot(10, ItemType.Weapon, 0.06),

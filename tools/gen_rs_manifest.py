@@ -33,6 +33,8 @@ EMOTES = "kabam/rotmg/emotes/Emotes.as"
 EMOTES_XML = "kabam/rotmg/assets/custom/xmls/EmotesXML.xml"
 # (name, file, cell width, cell height): sheets the AIR client doesn't register
 RS_ONLY_SETS = [
+    # the vault's Hard Mode chest (tools/draw_hard_vault.py)
+    ("hardVault8x8", "kabam/rotmg/assets/custom/images/HardVault8x8.png", 8, 8),
     # the Black Between's floor, shots, walls of light, rift and planted sword (tools/build_black_between.py)
     ("blackBetween8x8", "kabam/rotmg/assets/custom/images/BlackBetween8x8.png", 8, 8),
     ("blackBetween16x16", "kabam/rotmg/assets/custom/images/BlackBetween16x16.png", 16, 16),
@@ -106,6 +108,8 @@ RS_ONLY_SETS = [
     ("sharklordMaws16x16", "kabam/rotmg/assets/custom/images/SharklordMaws16x16.png", 16, 16),
     # the Vaelith's wings, the Sovereign's Descent's icons by tier (tools/draw_vaelith.py)
     ("vaelithWings16x16", "kabam/rotmg/assets/custom/images/VaelithWings16x16.png", 16, 16),
+    # the Adept's quills, their glyphs' icons by tier (tools/draw_adept.py)
+    ("adeptQuills16x16", "kabam/rotmg/assets/custom/images/AdeptQuills16x16.png", 16, 16),
     # sprites players drew in the Sprite Editor and admins approved (tools/community_sprites.py)
     ("communitySprites8x8", "kabam/rotmg/assets/custom/images/CommunitySprites8x8.png", 8, 8),
     ("communitySprites16x16", "kabam/rotmg/assets/custom/images/CommunitySprites16x16.png", 16, 16),
@@ -175,6 +179,11 @@ RS_ONLY_CHARS = [
      "kabam/rotmg/assets/custom/images/MonkSkinsMask8x8.png"),
     ("monkSkins16", "kabam/rotmg/assets/custom/images/MonkSkins16x16.png", 16, 16, 112, 48, "right",
      "kabam/rotmg/assets/custom/images/MonkSkinsMask16x16.png"),
+    # the Adept's skins sold at the Armoire, with their dye masks (tools/draw_adept.py)
+    ("adeptSkins8", "kabam/rotmg/assets/custom/images/AdeptSkins8x8.png", 8, 8, 56, 24, "right",
+     "kabam/rotmg/assets/custom/images/AdeptSkinsMask8x8.png"),
+    ("adeptSkins16", "kabam/rotmg/assets/custom/images/AdeptSkins16x16.png", 16, 16, 112, 48, "right",
+     "kabam/rotmg/assets/custom/images/AdeptSkinsMask16x16.png"),
     # the King's skins sold at the Armoire, with their dye masks (tools/draw_king.py)
     ("kingSkins8", "kabam/rotmg/assets/custom/images/KingSkins8x8.png", 8, 8, 56, 24, "right",
      "kabam/rotmg/assets/custom/images/KingSkinsMask8x8.png"),
@@ -227,6 +236,9 @@ RS_ONLY_CHARS = [
     # Kheperu, his copies, the keepers and the minions of the Duat (tools/build_duat.py)
     ("duatChars16x16", "kabam/rotmg/assets/custom/images/DuatChars16x16.png", 16, 16, 112, 16, "right"),
     ("duatChars32x32", "kabam/rotmg/assets/custom/images/DuatChars32x32.png", 32, 32, 224, 32, "right"),
+    # the Ringborn, the Arena's own bosses and their minions (tools/build_arena_bosses.py)
+    ("ringbornChars8x8", "kabam/rotmg/assets/custom/images/RingbornChars8x8.png", 8, 8, 56, 8, "right"),
+    ("ringbornChars16x16", "kabam/rotmg/assets/custom/images/RingbornChars16x16.png", 16, 16, 112, 16, "right"),
 ]
 # (name, file): 3D models only the Rust client draws: the Nexus garden's houses, teahouse,
 # storehouse, pagoda, smithy, torii, railings and fences (tools/build_nexus_garden.py)
@@ -269,12 +281,14 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/DruidSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/MonkSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/MonkStrikes.xml",
+                      "kabam/rotmg/assets/custom/xmls/AdeptSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/KingSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/BardSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/SharklordSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/VaelithSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/SummonerSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/DuatObjects.xml",
+                      "kabam/rotmg/assets/custom/xmls/RingbornObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/PassSkins.xml"]
 ADD_EMOTE = re.compile(r'addEmote\("((?:[^"\\]|\\.)*)",\s*AssetLibrary\.getImageFromSet\("(\w+)",\s*(\d+)\)(?:,\s*([\d.]+))?')
 

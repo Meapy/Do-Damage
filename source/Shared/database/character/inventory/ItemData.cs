@@ -55,6 +55,11 @@ namespace Shared.database.character.inventory
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public int? Sealed { get; set; }
 
+        // who sealed it, for its tooltip: the character's class, level and base fame, and whether it
+        // lives (1 or 0); brought up to date each time the vault opens (WorldServer HardVault)
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public int[] SealedBy { get; set; }
+
         // an item of many doses with no next one (the super elixirs): the doses it has left, counted
         // down as it's used (Player.UseItem.cs); left out while it's full
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]

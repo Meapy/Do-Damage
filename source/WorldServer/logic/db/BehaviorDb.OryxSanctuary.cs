@@ -237,7 +237,7 @@ namespace WorldServer.logic
                     // the Inferno Incantation that opens his locked portal: half the time one of
                     // the players is sure of it, and everyone else has a small chance as well
                     new OnePlayerLoot("Hash Cellar Incantation", 0.5, 0.01),
-                    new ItemLoot("Oryx's Escutcheon", 0.025),
+                    new ItemLoot("Oryx's Escutcheon", 0.0125),
                     new ItemLoot("Tome of Noble Assault", 0.004),
                     new ItemLoot("Battalion Banner", 0.004),
                     new ItemLoot("Chancellor's Cranium", 0.004),
@@ -245,7 +245,7 @@ namespace WorldServer.logic
                     new ItemLoot("Divine Coronation", 0.004),
                     new ItemLoot("Exalted God's Horn", 0.004),
                     new ItemLoot("Avarice", 0.004),
-                    new ItemLoot("Superior", 0.01),
+                    new ItemLoot("Superior", 0.005),
                     new ItemLoot("Lumiaire", 0.004),
                     new ItemLoot("Divinity", 0.004),
                     new ItemLoot("Chaotic Scripture", 0.004),

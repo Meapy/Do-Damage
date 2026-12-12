@@ -87,9 +87,9 @@ namespace WorldServer.logic
                             )
                     ),
                 new Threshold(0.01,
-                    new ItemLoot("Septavius Generator", elder ? 0.04 : 0.02),
-                    new ItemLoot("Kythal the Necromancer Generator", elder ? 0.06 : 0.03),
-                    new ItemLoot("Skeletal Guardian Generator", elder ? 0.06 : 0.03),
+                    new ItemLoot("Septavius Generator", elder ? 0.02 : 0.01),
+                    new ItemLoot("Kythal the Necromancer Generator", elder ? 0.03 : 0.015),
+                    new ItemLoot("Skeletal Guardian Generator", elder ? 0.03 : 0.015),
                     new TierLoot(11, ItemType.Weapon, 0.07),
                     new TierLoot(11, ItemType.Armor, 0.07),
                     new TierLoot(4, ItemType.Ring, 0.1),
@@ -97,7 +97,7 @@ namespace WorldServer.logic
                     new TierLoot(4, ItemType.Ability, 0.1),
                     new TierLoot(5, ItemType.Ability, 0.07),
                     new ItemLoot("Potion of Wisdom", 1),
-                    new ItemLoot("Doom Bow", 0.02),
+                    new ItemLoot("Doom Bow", 0.01),
                     new ItemLoot("Undead Lair Key", 0.009, 0, 0.03)
                     ), Elder("Septavius the Ghost God"),
                 ElderLoot(0.01, new ItemLoot("Elder Undead Lair Key", 0.009)))
@@ -209,7 +209,7 @@ namespace WorldServer.logic
             .Becomes(elder ? "Elder Lair Skeleton King" : null, (SpectralSkeleton, 0.35, 1))
             .Init(elder ? SpectralSkeleton : null, ElderSpectralSkeleton(),
                 new ItemLoot("Potion of Wisdom", 0.5),
-                new ItemLoot("Doom Bow", 0.01),
+                new ItemLoot("Doom Bow", 0.005),
                 new TierLoot(10, ItemType.Weapon, 0.1),
                 new TierLoot(10, ItemType.Armor, 0.1),
                 Elder("Lair Skeleton King"))

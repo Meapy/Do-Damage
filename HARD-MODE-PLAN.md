@@ -7,7 +7,8 @@ bags drop twice as often, and it earns **Hard Mode marks** that change how the r
 Decisions taken (the owner can still change them):
 
 1. 1.5x applies to **fame at death** (a "Hard Mode" line at the end of the fame bonuses).
-2. **No shops**: a Hard Mode character buys no items, consumables included.
+2. **No shops**: a Hard Mode character buys no items, consumables included; the Backpack is the
+   one exception (2026-12-12).
 3. **No "abandon Hard Mode"**: the mode can't be dropped once chosen.
 4. The name is **Hard Mode** everywhere players read it.
 
@@ -32,10 +33,16 @@ Tick a box when it is built and tested.
 - [x] Sealing: an item a Hard Mode character puts in the vault is sealed to it
       (`ItemData.Sealed = charId`). No character takes a sealed item out while that character
       lives; once it dies the seal is gone (checked on taking, so nothing scans Redis).
+- [x] The forge and the Enchanter: what it carries only, nothing of the vault, forge storage or
+      potion storage (the Realmforge's materials aside); sealed items are safe from other characters'
+      forging too.
 - [x] Potion storage: putting potions in only; taking out, drinking from it and "max" refused.
 
 ## 2. Stakes and rewards
 
+- [x] A section of its own in the vault: its chests stand in their own court, hold only what Hard
+      Mode characters put in, and an empty one moves in or out (`HardVault.cs`). Locked items say
+      which character locked them.
 - [x] One chest of vault space: at most 8 items sealed to a Hard Mode character at once
   (`HardMode.VaultSpace`, `HardModeRules.SealedCount`); `/hardmode` shows how many.
 - [x] The weekly top 10: the Hard Mode characters that earn the most base fame in the champions'
@@ -47,6 +54,7 @@ Tick a box when it is built and tested.
       death screen and in the death-fame preview.
 - [x] White bags twice as likely: an item that drops in a white bag (`BagType == 6`) has its own
       chance doubled before boosts (`Loots.cs`), Crucible white bags too.
+- [x] Necromantic Relics 1.5 times as likely (`HardMode.RelicMultiplier`, `HardModeRules.DropRate`).
 - [x] Pets at half strength: `Pet.Hit`, `Pet.Rated`, `Pet.RatedMs` scaled by the owner's rate.
 - [x] Death is final: resurrection items don't save a Hard Mode character.
 - [x] No way home: the Crucible and the Battle Arena kill a Hard Mode character for good

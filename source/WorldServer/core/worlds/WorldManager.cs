@@ -236,6 +236,9 @@ namespace WorldServer.core.worlds
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == CandylandWorld.Name:
                     world = new CandylandWorld(GameServer, nextId, worldResource, parent);
                     break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName == SecludedThicketWorld.Name:
+                    world = new SecludedThicketWorld(GameServer, nextId, worldResource, parent);
+                    break;
                 default:
                     // ported Doomed Realms minigames and shop
                     world = impl.doomed.DoomedWorlds.Create(GameServer, nextId, worldResource, parent)

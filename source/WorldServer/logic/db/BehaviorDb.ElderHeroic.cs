@@ -9,7 +9,7 @@ namespace WorldServer.logic
     // Sanctum's Heroic Undead Lair and Infernal Abyss, AGPL-3.0), on top of what they did: phases
     // that open behind a shield, helpers that guard or circle them, and a last stand. The regular
     // dungeons keep their own fights (BehaviorDb.UndeadLair.cs, BehaviorDb.Abyss.cs build both).
-    // The Empowered forms (core/resurrection) take these too, and the Arena's season 2 fights them.
+    // The Empowered forms (core/resurrection) take these too, and the Arena's rounds fight them.
     partial class BehaviorDb
     {
         internal const string SeptaviusOrb = "Spirit Orb of Septavius";

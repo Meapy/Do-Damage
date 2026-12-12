@@ -134,6 +134,33 @@ namespace Tests
             }
         }
 
+        // The Secluded Thicket's fights run on states one monster puts another in: each is there, and
+        // none shares its name with another of the same monster (the last would take its place).
+        [Fact]
+        public void ThicketOrdersNameStatesThatAreThere()
+        {
+            var data = Db.Value.GameServer.Resources.GameData;
+            var bosses = new[] { "Tezcacoatl the Great Basilisk", "El Dorado", "Xolotl the Lightning God", "Bird Tribesman", "Insect Tribesman",
+                "Demon Tribesman", "Lightning Totem", "Adult Basilisk", "Adult Basilisk 6" };
+            List<string> Names(ushort type) => AllStates(Db.Value.Definitions[type].Item1).Where(s => s.Name != "").Select(s => s.Name).ToList();
+            var orders = 0;
+            foreach (var id in bosses)
+            {
+                var type = data.IdToObjectType[id];
+                var names = Names(type);
+                Assert.Equal(names.Count, names.Distinct().Count());
+                foreach (var o in AllStates(Db.Value.Definitions[type].Item1).SelectMany(s => s.Behaviors).Where(b => b.GetType().Name == "Order"))
+                {
+                    orders++;
+                    Assert.Contains(Field<string>(o, "_targetStateName"), Names(Field<ushort>(o, "_children")));
+                }
+            }
+            Assert.True(orders > 40);
+            Assert.Contains("struck", Names(data.IdToObjectType["Xolotl the Lightning God"]));
+            foreach (var (id, state) in WorldServer.core.worlds.impl.ArenaRounds.Wakes)
+                Assert.Contains(state, Names(data.IdToObjectType[id]));
+        }
+
         // One Shoot is shared by every monster of a kind, so what changes as it fires (the cooldown,
         // how far rotateAngle has turned) lives in the monster's state storage. A field that changes
         // would turn every monster's pattern together and carry it from one phase into the next.
