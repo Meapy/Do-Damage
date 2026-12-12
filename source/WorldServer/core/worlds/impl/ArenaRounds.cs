@@ -355,6 +355,8 @@ namespace WorldServer.core.worlds.impl
             ["Elder LH Gaius"] = "Awake",
             ["Elder LH Basaran"] = "Awake",
             ["Elder LH Dirge"] = "Awake",
+            // (Tezcacoatl waits ten seconds in his clearing before he stirs)
+            ["Tezcacoatl the Great Basilisk"] = "wake",
         };
 
         // What a boss leaves behind that its dungeon keeps for good (the dragons' corpses mark

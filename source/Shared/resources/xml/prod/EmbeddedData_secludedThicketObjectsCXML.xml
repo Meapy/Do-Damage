@@ -2491,7 +2491,6 @@
          <Amplitude>2</Amplitude>
          <Frequency>2</Frequency>
          <ConditionEffect duration="3">Silenced</ConditionEffect>
-         <ConditionEffect duration="3" target="1">Stasis</ConditionEffect>
       </Projectile>
       <Projectile id="4">
          <ObjectId>Storm Swirl</ObjectId>

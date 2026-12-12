@@ -1,4 +1,4 @@
-Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land right from the start; the Arena's Season 3 gets its own bosses, new rounds and a steeper climb; the Forbidden Jungle is finished; and a new Sharklord starts with the tier 0 Reef Tooth. Deploys the world and account servers, client, website and Discord bot; nobody is disconnected.
+Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land right from the start; the Arena's Season 3 gets its own bosses, new rounds and a steeper climb; the Forbidden Jungle and the Secluded Thicket are finished; and a new Sharklord starts with the tier 0 Reef Tooth. Deploys the world and account servers, client, website and Discord bot; nobody is disconnected.
 
 ## For players
 
@@ -6,6 +6,8 @@ Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land 
 - **The Forbidden Jungle and the Elder Jungle, finished:** the dungeon was Mixcoatl's clearing alone. Now a winding trail of ten clearings, with five more off it, leads to him, different each visit. The Mask tribe dances round fires that heal it, basilisks keep their distance with their babies by them, and Jungle Totems call spirits until they're broken.
 - **Mixcoatl's own fight:** he sleeps among his four totems until struck, dances unhurt while they call spirits, and fights with wheels of shots and runs of fireballs. From half health the totems raise walls of fire and he comes after you.
 - **Loot:** Mixcoatl also drops tier 5 and 6 weapons, tier 4 and 5 armor, Pollen Powder (20%) and the Staff of the Crystal Serpent, Cracked Crystal Skull, Robe of the Tlatoani and Crystal Bone Ring (1% each). The tribe, totems and basilisks drop Pollen Powder, Magic Potions or Basilisk Hide Armor now and then.
+- **The Secluded Thicket, finished:** three bosses, each behind a door that shuts while you fight. Tezcacoatl calls up six Adult Basilisks, who at the end have to be killed at the points of his web before he can be hurt again. El Dorado sends his bird, insect and demon tribesmen in any order; when one falls, its masks in the walls start to shoot, and he marks parts of the floor that are about to go off. Xolotl, the Lightning God, has four totems and lightning that follows you; at the very end only that lightning can kill him, led onto him while he catches his breath.
+- **The Thicket's loot:** split between the three. Tezcacoatl: his Tail, the Doomed Nature Generator, Staff of the Crystal Serpent and Basilisk Hide Armor. El Dorado: the Cracked Crystal Skull. Xolotl: a Potion of Life, the Mask of Lightning and Lightning in a Bottle, and the way out.
 
 ### Arena
 - **The Ringborn, Season 3's own bosses:** Zephyrine, the Gale Dancer; Magmaw, the Moat Dweller; the Ringwright; Solenne and Umbra, the Eclipse Twins; and at wave 50 Axiom, the Shifting Crown, who fights as the ring's stages do.
@@ -36,11 +38,22 @@ Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land 
 Layout, monsters and boss from Exalted Sanctum (AGPL-3.0, as this repository), in the art the game already had.
 
 - **Layout:** `JungleLayout` (`<RandomLayout generator="Jungle"/>`, `elder="1"`) joins `JungleRooms`' 47 clearings by trails four wide: the spawn, nine on the way, Mixcoatl's and five side ones, inside a belt of trees 15 deep. The two `.jm` maps, which were the boss's clearing alone, are now a sample layout each: what the server falls back on and the wiki reads.
-- **Monsters:** one builder for both versions in `BehaviorDb.ForbiddenJungle.cs`. The Jungle Totem had no behaviour; the Mask men and Totem Spirit had generated ones. **The Secluded Thicket's Basilisks and Babies are the same monsters, so Tezcacoatl's brood fights this way too**: from a distance, with more shots.
+- **Monsters:** one builder for both versions in `BehaviorDb.ForbiddenJungle.cs`. The Jungle Totem had no behaviour; the Mask men and Totem Spirit had generated ones. The Secluded Thicket's Basilisks are the same monsters, which the Arena sends in beside Tezcacoatl, so they fight this way there too.
 - **Mixcoatl:** health (4,200, Elder 8,400), portals, the Dexterity potion, his Mark and the Elder drops are unchanged. The totems are ordered by him and fall with him, so one raised by a Necromantic Relic or met in the Arena brings his own.
 - **Left out:** Exalted Sanctum's Hexed on the shaman's star (ours stays Hallucinating) and the items the game doesn't have.
 - **Files:** `JungleLayout.cs`, `rooms/JungleRooms.cs`, `RoomLayouts.cs`, `BehaviorDb.ForbiddenJungle.cs`, `BehaviorDb.SecludedThicket.cs`, `BehaviorDb.OryxDoomed.cs` (the old Jungle Fire), `Dungeons.xml`, `DoomedRealmsWorlds.xml`, both maps; `tools/make_elder.py` regenerated `ElderGrounds.xml`, `ElderObjects.xml` (eight new Elder monsters, 0xF14F to 0xF156) and `ElderAssets8x8.png`, which moved the Elder shelves' sprites in `ManorVault.xml`; `tools/build_wiki.py`.
 - **Deploys:** world server and a client release together: an older client doesn't know the new Elder monsters and ground. Nobody is disconnected; no Redis change.
+
+### The Secluded Thicket
+Map and all three fights from Exalted Sanctum (AGPL-3.0). The game had every monster, shot and sprite already, but only Tezcacoatl fought, simply, and El Dorado and Xolotl never appeared.
+
+- **Map:** theirs, 128 by 128, the same each visit as in the original game. `SecludedThicketWorld` runs the doors (shut a moment after a boss wakes, with anyone in the doorway brought inside, and open again when nobody's left inside), the masks in the walls, the floor's marks and floods, and the totems once El Dorado has fallen.
+- **Fights:** `BehaviorDb.SecludedThicket.cs` with its pieces in `ThicketFights.cs`. Health is ours (100,000, 120,000 and 120,000 before scaling), and the shots too.
+- **The Arena:** Tezcacoatl, met there, starts at "wake" (`ArenaRounds.Wakes`), and Adult Basilisks without him fight on their own and can be hurt, so a round can't get stuck.
+- **Loot change:** Tezcacoatl alone dropped everything at the same rates, and the portal out. Now each boss has its part (For players), the Potion of Life is certain (was half the time) and only Xolotl opens the way out. The Adult Basilisks drop nothing.
+- **Left out:** their sound cues, which our server doesn't send, and the Stasis on the Storm Generator's swirl, which is meant for pets alone: no client here tells the difference, so it would have frozen players.
+- **Files:** those above, `WorldManager.cs`, `ArenaRounds.cs`, `Secluded Thicket.jm`, both copies of the Thicket's objects XML, `SecludedThicketTests.cs`, `BehaviorStatesTests.cs`, `tools/build_wiki.py`.
+- **Deploys:** world server and a client release (the XML). Nobody is disconnected; no Redis change.
 
 ### The Arena's Season 3 roster, the Ringborn and the curve
 Season 3 shipped with Season 2's encounters. It now has its own: `ArenaSeason2.cs` is `ArenaRounds.cs`, with about 20 encounters retired, bosses from elsewhere in the game added, and six new bosses with five kinds of helpers (0xC740 to 0xC74B).
@@ -91,6 +104,7 @@ The beach's Pirate and Piratess have a `DropPortalOnDeath` of the Pirate Cave at
 ## Checks
 
 - **The Forbidden Jungle:** `ElderDungeonsTests.GeneratedLayoutsAreWhole` builds 40 regular and 40 Elder layouts, each with one Mixcoatl, four Boss Totems and every monster within reach. `dotnet test source/Tests` (786) passes and `tools/check_shoot_projectiles.py` finds no mismatches. On an isolated stack Mixcoatl slept, woke, danced, rallied and died, his totems and portal with him. Not tried in game: the Elder Jungle, the fires' and totems' walls by eye, and the Thicket with its new basilisks.
+- **The Secluded Thicket:** `SecludedThicketTests` walks the map: each boss is reached only through the door before it. `ThicketOrdersNameStatesThatAreThere` checks the states the fights order. `dotnet test source/Tests` (788) passes, no projectile mismatches. On an isolated stack an admin bot, unhurt, went through all three fights: every phase, the six basilisks, all three tribesmen with their masks, the doors shutting and opening, the totems, the storm, and Xolotl killed by his own lightning. Not tried: the fights as a player who can be hurt, with a group, or Tezcacoatl in the Arena, so how hard they are is still to be seen.
 
 - **The Arena:** `dotnet test source/Tests` passes, with `ArenaRoundsTests` checking that every monster has a behaviour, that boss health and numbers rise with the waves, and that Axiom comes at waves 50 and 100 and nowhere else. `tools/check_shoot_projectiles.py`: no mismatches. The client's 188 tests pass and the wiki builds.
 - On an isolated stack `/arenatest probe` fought every new boss and those new to the Arena: each died in the ring, none went outside it. The Aurora Matron's wisps outlasted the probe's small strikes (in a real fight stragglers fade after 15 s). A wave 50 game ran with the bot and the client: Axiom in the middle. Waves 19 and 45 with the fuller rounds kept the server at its 100 ms tick with one player in the ring.

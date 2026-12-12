@@ -20,6 +20,8 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Dungeons
 - **The Forbidden Jungle, finished:** it was one clearing; now a winding trail of clearings, laid out anew each visit, leads through the Mask tribe and its fires, basilisks and spirit-calling totems to Mixcoatl. He sleeps until struck, dances unhurt while his totems call spirits, and from half health their walls of fire close in as he chases you.
 - **Its loot:** Mixcoatl now also drops weapons, armor, Pollen Powder and four untiered items (the Staff of the Crystal Serpent, Cracked Crystal Skull, Robe of the Tlatoani and Crystal Bone Ring), and his tribe has small drops of its own. The Elder Jungle has all of it, its monsters attacking a third more often.
+- **The Secluded Thicket, finished:** three bosses now, one behind another. Tezcacoatl calls up six Adult Basilisks and can't be hurt while they hold his web; El Dorado sends his three tribesmen after you while the masks in the walls shoot and the floor turns on you; and Xolotl, the Lightning God, waits at the end. Last of all nothing hurts him but his own lightning: when he's out of breath, lead it onto him.
+- **The Thicket's loot is split between them:** the Cracked Crystal Skull comes from El Dorado, the Mask of Lightning, Lightning in a Bottle and a sure Potion of Life from Xolotl, the rest from Tezcacoatl. The way out opens when Xolotl falls.
 
 ### Hard Mode
 - **More Necromantic Relics:** Elder bosses drop them 1.5 times as often for Hard Mode characters.

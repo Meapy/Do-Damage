@@ -403,7 +403,7 @@ BOSS_OVERRIDE = {"Tomb of the Ancients": "Tomb Defender", "Elder Tomb of the Anc
                  "Woodland Labyrinth": "Murderous Megamoth", "Magic Woods": "MW Fountain Spirit",
                  "Cave of A Thousand Treasures": "Golden Oryx Effigy", "The Black Between": "The Mysterious One",
                  "The Duat": "Kheperu, the Many-Formed",
-                 "Candyland Hunting Grounds": "Cupcake"}
+                 "Candyland Hunting Grounds": "Cupcake", "Secluded Thicket": "Xolotl the Lightning God"}
 BOSS_PROPS = re.compile(r"Spawner|spawner|Wall|Sarcophagus|Present|Chest|Anchor|Gate|Tooky|Totem$")
 EQUIP_SLOTS = set(wd.SLOT_NAMES)
 ORYX_CHAIN = ["Oryx's Castle", "Oryx's Chamber", "Chicken Chamber", "Wine Cellar", "Oryx's Sanctuary",
@@ -445,6 +445,17 @@ JUNGLE_NOTE = ("Mixcoatl sleeps among four Boss Totems until someone strikes him
                "five more off it. The Mask tribe dances round its fires, which throw fireballs and heal it, as the "
                "shamans do. A Jungle Totem keeps calling spirits until it's broken. Basilisks keep their distance "
                "and their babies stay by them. The bright plants can be cut down.")
+THICKET_NOTE = ("Three bosses, one behind another, each behind a door that shuts while the fight is on. Tezcacoatl wakes "
+                "as you come near. At nine tenths of his health he calls three Adult Basilisks and at three quarters "
+                "three more, which can't be hurt and circle him or hunt you as his fight goes on. At a quarter they go "
+                "to the six points of his web, and he can't be hurt until all six are dead. El Dorado, a golden idol, "
+                "can't be hurt while one of his tribesmen fights for him: one comes at 80%, 60% and 40% of his health, "
+                "in any order, and when it falls its masks in the walls start to shoot. Between them he marks the "
+                "floor: be off the marked part when it goes off. Xolotl the Lightning God stands among four Lightning "
+                "Totems. Lightning follows crosshairs on the ground; at a tenth of his health he can't be hurt until "
+                "the totems are broken, and then not at all. Live through his storm for twenty seconds, close to him, "
+                "and when he stops to catch his breath (huffing, flashing blue) lead a crosshair onto him: his own "
+                "lightning is what kills him. The way out opens when he falls.")
 LOCKER_NOTE = ("The ship is laid out anew each visit: wide halls with cabins off them behind coloured doors. "
                "The Purple Key lies in the cabin you start in; each key opens the doors of its colour, behind "
                "which lies the next, and Davy Jones waits behind the yellow ones. "
@@ -467,6 +478,7 @@ DUNGEON_FIGHT_NOTES = {
     "Davy Jones' Locker": LOCKER_NOTE,
     "Forbidden Jungle": JUNGLE_NOTE,
     "Elder Jungle": JUNGLE_NOTE,
+    "Secluded Thicket": THICKET_NOTE,
     "Elder Davy Jones' Locker": LOCKER_NOTE,
     "Elder Lost Halls": "Late in his second life, below two fifths of it, the Elder Marble Colossus goes back to "
                         "the heart of his hall for his Reckoning: wheels of marble turning one way round him, "
