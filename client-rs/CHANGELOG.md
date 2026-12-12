@@ -14,6 +14,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ## Unreleased
 
+### Realms
+- **Pirates lead to the Pirate Cave:** the Pirates and Piratesses on the beaches now open a Pirate Cave portal 3% of the time.
+
 ### Hard Mode
 - **More Necromantic Relics:** Elder bosses drop them 1.5 times as often for Hard Mode characters.
 

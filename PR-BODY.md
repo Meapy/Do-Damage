@@ -22,6 +22,9 @@ Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land 
 ### Pets
 - **Feeding costs twice the fame:** the Pen Keeper now asks 6 fame for each 100 food at level 1 (was 3), still rising as your pet levels. Feeding a pet from level 1 to its last comes to about 370 fame for a Tiny one and 13,640 for a Huge one. Pet Biscuits, Hearty Pet Stews and Royal Pet Feasts still cost none, and growing a pet or the pen costs what it did.
 
+### Realms
+- **Pirates lead to the Pirate Cave:** Pirates and Piratesses on the beaches now open a Pirate Cave portal 3% of the time. Until now they never did: it came from a few other shore and lowland monsters (1%) and four of Realm 2's quest monsters (30%), which still open it.
+
 ## Details
 
 ### The Arena's Season 3 roster, the Ringborn and the curve
@@ -64,6 +67,12 @@ The relic drops in an ethereal bag, so Hard Mode's doubled white bags never cove
 - **Files:** `PetLevels.cs` and the client's copy in `petlevels.rs`, with both sides' tests; `website/wiki/pets.md`, `SETUP-LOCAL.md`, `client-rs/CHANGELOG.md`.
 - **Deploys:** world server and a client release together: an older client's Pen Keeper window shows the old, lower cost, while the server takes the new one. Nobody is disconnected; no Redis change.
 
+### Pirate Caves from pirates
+The beach's Pirate and Piratess have a `DropPortalOnDeath` of the Pirate Cave at 3%, in both realms (Realm 2's beaches use the same monsters).
+
+- **Files:** `BehaviorDb.Shore.cs`; `SETUP-LOCAL.md`, `client-rs/CHANGELOG.md`. The wiki's page is generated from the behaviours.
+- **Deploys:** world server only. Nobody is disconnected; no Redis change.
+
 ## Checks
 
 - **The Arena:** `dotnet test source/Tests` passes, with `ArenaRoundsTests` checking that every monster has a behaviour, that boss health and numbers rise with the waves, and that Axiom comes at waves 50 and 100 and nowhere else. `tools/check_shoot_projectiles.py`: no mismatches. The client's 188 tests pass and the wiki builds.
@@ -73,3 +82,4 @@ The relic drops in an ethereal bag, so Hard Mode's doubled white bags never cove
 - Necromantic Relics: `HardModeTests.WhiteBagsAndRelicsDropMoreOften` checks the relic's 1.5, a white bag's 2 and no change for another ethereal item; `dotnet test source/Tests` (784) and `cargo test -p bsk-client` (190) pass. Not farmed in game.
 - `dotnet test source/Tests`: 783 passed; `tools/build_wiki.py` builds. Not tried in game: a new Sharklord's starting gear.
 - Pet feeding: `dotnet test source/Tests` (784) and the client's `petlevels` tests pass with the doubled numbers on both sides, and the wiki builds. Not fed in game.
+- Pirate Caves from pirates: `dotnet test source/Tests` (784) passes, and the wiki builds with the Pirate and Piratess on the Pirate Cave's page. Not farmed in game.

@@ -754,6 +754,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Pirates open the Pirate Cave** (2026-12-12, 2.7.4; `BehaviorDb.Shore.cs`): the beach's Pirate
+  and Piratess leave its portal 3% of the time, in both realms. Before, only the Gelatinous
+  Cubes, some lowland monsters (1%) and four Realm 2 quest monsters (30%) did. World server only.
+
 - **The wiki remade** (2026-12-11; `tools/wiki_site.py`, `tools/wiki_behave.py` (new),
   `website/wiki/`): a smaller, plainer wiki in its own look. 21 guides in four sections (Start
   here, Dungeons and enemies, Equipment, The Nexus) replace the old 26; the old pages' facts went
