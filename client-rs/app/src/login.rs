@@ -67,6 +67,16 @@ impl Endpoint {
         http::post_form(&format!("{}/account/purchaseSkin", self.account), &[("guid", email), ("password", password), ("skinType", &t)])
     }
 
+    /// `/account/token`: a sign-in token for this password, which "Remember me" keeps in its place.
+    pub fn token(&self, email: &str, password: &str) -> Pending<http::Response> {
+        http::post_form(&format!("{}/account/token", self.account), &[("guid", email), ("password", password)])
+    }
+
+    /// `/account/forgetToken`: end a kept sign-in token (signing out, or no longer remembering).
+    pub fn forget_token(&self, email: &str, token: &str) -> Pending<http::Response> {
+        http::post_form(&format!("{}/account/forgetToken", self.account), &[("guid", email), ("password", token)])
+    }
+
     /// `/account/changePassword`.
     pub fn change_password(&self, email: &str, password: &str, new_password: &str) -> Pending<http::Response> {
         http::post_form(
@@ -282,6 +292,11 @@ pub fn explain(e: &str) -> String {
     text.to_owned()
 }
 
+/// Whether `explain`'s text says the password (or a kept sign-in token) was turned down.
+pub fn is_wrong_login(text: &str) -> bool {
+    text == tr("Wrong password. Check it and try again.") || text == tr("Wrong email or password.")
+}
+
 /// Open a web address in the player's browser (a new tab, in a browser).
 pub fn open_link(url: &str) {
     #[cfg(target_arch = "wasm32")]
@@ -302,6 +317,32 @@ pub fn open_link(url: &str) {
         if let Err(e) = command.arg(url).spawn() {
             log::warn!("opening {url}: {e}");
         }
+    }
+}
+
+/// What a sign-in token starts with (the server's `LoginTokens.Prefix`), and its length.
+const TOKEN_PREFIX: &str = "bsk1.";
+const TOKEN_LEN: usize = TOKEN_PREFIX.len() + 43;
+
+/// Whether a kept login's secret is a sign-in token rather than a password (as versions before
+/// 2.7.3 kept it).
+pub fn is_token(secret: &str) -> bool {
+    secret.len() == TOKEN_LEN
+        && secret.starts_with(TOKEN_PREFIX)
+        && secret[TOKEN_PREFIX.len()..].bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+}
+
+/// `/account/token`'s answer (`<Token>bsk1....</Token>`).
+pub fn parse_token(response: http::Response) -> Result<String, String> {
+    let xml = reached(response)?;
+    if let Some(e) = account::error_text(&xml) {
+        return Err(explain(&e));
+    }
+    let token = xml.trim().strip_prefix("<Token>").and_then(|t| t.strip_suffix("</Token>")).map(str::trim).unwrap_or("");
+    if is_token(token) {
+        Ok(token.to_owned())
+    } else {
+        Err(format!("no sign-in token in {xml:?}"))
     }
 }
 
@@ -420,6 +461,19 @@ mod tests {
     }
 
     #[test]
+    fn sign_in_tokens() {
+        let token = format!("bsk1.{}", "Ab-_9".repeat(8) + "xyz");
+        assert!(is_token(&token));
+        assert_eq!(parse_token(Ok(format!("<Token>{token}</Token>"))), Ok(token.clone()));
+        assert_eq!(parse_token(Ok("<Error>Email or Password is incorrect</Error>".into())), Err("Wrong email or password.".into()));
+        assert!(parse_token(Ok("<Success/>".into())).is_err());
+        // a password, even one that starts the same way, isn't one
+        for not in ["hunter22", "bsk1.short", "", &format!("bsk1.{}", "a b".repeat(15)[..43].to_owned())] {
+            assert!(!is_token(not), "{not}");
+        }
+    }
+
+    #[test]
     fn guest_answer() {
         let ok = Ok("<Guest><GUID>guest-ab</GUID><Password>pw</Password><Name>Darq</Name></Guest>".to_owned());
         assert_eq!(parse_guest(ok), Ok(("guest-ab".into(), "pw".into())));
@@ -443,10 +497,10 @@ pub fn startup() -> Result<Startup, String> {
         match a.as_str() {
             "--account" => account = it.next(),
             // Read by main: sign in with --credentials but stay on the character list.
-            "--stay" | "--bench" | "--resume" | "--no-update" => {}
+            "--stay" | "--bench" | "--resume" | "--no-update" | "--touch" => {}
             "--credentials" => credentials = it.next(),
             // Read by main (screenshots, scripted input).
-            "--shot" | "--shot-after" | "--look" | "--hold" | "--walk-to" | "--aim" | "--say" | "--type" | "--npc" | "--chat" | "--quests" | "--pass" | "--champions" | "--effect" | "--size" | "--mouse" | "--mouse-script" | "--screen" => {
+            "--shot" | "--shot-after" | "--look" | "--hold" | "--walk-to" | "--aim" | "--say" | "--type" | "--npc" | "--chat" | "--quests" | "--pass" | "--champions" | "--effect" | "--size" | "--mouse" | "--mouse-script" | "--fingers" | "--screen" => {
                 it.next();
             }
             // Read by i18n (the language for this run).
@@ -568,17 +622,21 @@ pub mod store {
     }
 }
 
-/// The remembered (email, password), if any.
+/// The remembered login: the email and the sign-in token kept for it (or the password itself, as
+/// versions before 2.7.3 kept it, which the next sign-in swaps for a token).
 pub fn remembered() -> Option<(String, String)> {
     let text = store::load("login")?;
     let mut lines = text.lines();
     let email = lines.next()?.to_owned();
-    let password = lines.next().unwrap_or("").to_owned();
-    (!email.is_empty()).then_some((email, password))
+    // A login kept without its secret is no login: nothing to sign in with.
+    let secret = lines.next().filter(|s| !s.is_empty())?.to_owned();
+    (!email.is_empty()).then_some((email, secret))
 }
 
-/// Keep this login for next time, or forget it (`None`).
+/// Keep this email and sign-in token for next time, or forget the login (`None`). Only ever a
+/// token (`/account/token`): the password itself is never written down.
 pub fn remember(login: Option<(&str, &str)>) {
+    debug_assert!(login.is_none_or(|(_, token)| is_token(token)), "only a sign-in token is kept");
     match login {
         Some((email, password)) => store::save("login", Some(&format!("{email}\n{password}\n"))),
         None => store::save("login", None),

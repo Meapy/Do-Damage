@@ -133,7 +133,7 @@ wire_struct! {
     /// One round of an Arena fight (`ArenaRound`): its wave, its title (the encounter's name,
     /// as the server has it), its shape (0 standard, 1 horde, 2 clash, 3 boss rush, 4 showdown,
     /// 5 throwback) and twist (0 none, 1 elite, 2 swarm, 3 ironclad, 4 frenzy, 5 bounty, 6
-    /// blessing, 7 golden), and its bosses' object types.
+    /// blessing, 7 golden, 8 overflow, 9 drought), and its bosses' object types.
     pub struct ArenaRoundInfo {
         pub wave: i32,
         pub title: String,
@@ -499,6 +499,17 @@ wire_struct! {
 }
 
 wire_struct! {
+    /// An ended Arena season's glow (`QuestsData`, after `arena_first`): its number, its colour,
+    /// and whether the account came first in it (its glow source is 4 + the season).
+    #[derive(Copy, Eq)]
+    pub struct ArenaGlowInfo {
+        pub season: u8,
+        pub color: i32,
+        pub held: bool,
+    }
+}
+
+wire_struct! {
     /// The Customize window's choices (`QuestsData`, last): the chat name colour and glow the
     /// Hall of Champions gives now (0: no place), whether the account is a legend (the red
     /// glow), the player's own glow (`/glow`, 0: none), and the sources chosen
@@ -719,6 +730,9 @@ pub mod stat {
     /// A Bard's song while it plays: 1 + the Crescendo + 8 x the lute's tier (the server's
     /// `Player.Ballad.cs`; `particles/ballad.rs` draws it).
     pub const SONG: u8 = 233;
+    /// Hard Mode: bit 0 the character is Hard Mode, bits 1-3 its account's star stage, the rest
+    /// its Hard Mode marks (the server's `HardMode.StatValue`; `stars::hard_parts`).
+    pub const HARD_MODE: u8 = 234;
     pub const fn equipment_cooldown(slot: u8) -> u8 {
         EQUIPMENT_COOLDOWN_BASE + slot
     }

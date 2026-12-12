@@ -7,10 +7,14 @@ namespace WorldServer.networking.packets.outgoing
     // boss rising in it (one entry: its name and type); 3 a boss rush's next boss (likewise). Then
     // the season, the fight's first and last wave, and each round: its wave, its title (the
     // encounter's name), its shape (ArenaFormat) and twist (ArenaTwist), and its bosses' types.
+    // Season 3's stages (ArenaStages): 5 the ring begins to shift into a stage, 6 the stage now (to
+    // someone who just came); one entry, its first wave, title, the stage (as the shape) and its
+    // tier (as the twist), no bosses; the message's waves the stage's ten. Older clients show these
+    // as a banner.
     public sealed class ArenaRoundMessage : OutgoingMessage
     {
         // EmpoweredEvent: a realm event came Empowered (RealmManager.Empowered.cs), its title and a monster of it
-        public const byte Next = 0, Begins = 1, EmpoweredRises = 2, NextChallenger = 3, EmpoweredEvent = 4;
+        public const byte Next = 0, Begins = 1, EmpoweredRises = 2, NextChallenger = 3, EmpoweredEvent = 4, Shift = 5, Stage = 6;
 
         public byte Kind { get; set; }
         public byte Season { get; set; }

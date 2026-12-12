@@ -54,9 +54,9 @@ namespace WorldServer.core.net.handlers
             var item = inv[slot];
             if (!Takes(player.GameServer, item, DateTime.UtcNow))
                 return Corruption.UntieredGear(item) && ImprintHandler.GearSlots(player.GameServer).Contains(item.SlotType)
-                    ? "Untiered gear can only be corrupted over Christmas, until the end of December."
+                    ? (item.Realmforged ? "Realmforged items" : "Untiered gear") + " can only be corrupted over Christmas, until the end of December."
                     : Christmas(player.GameServer, DateTime.UtcNow)
-                        ? "Only Enthroned and untiered gear can be corrupted."
+                        ? "Only Enthroned, untiered and Realmforged gear can be corrupted."
                         : "Only Enthroned gear can be corrupted.";
             var essence = Enumerable.Range(4, max - 4).FirstOrDefault(i => inv[i]?.ObjectId == Essence, -1);
             if (essence < 0)

@@ -14030,8 +14030,7 @@
          <Index>0x433</Index>
       </Texture>
       <SlotType>10</SlotType>
-      <Description>
-A dubious candy that specially made by a certain witch. Contains strange ingredients, witchcraft and unleashes its power to those who consume.</Description>
+      <Description>A dubious candy that specially made by a certain witch. Contains strange ingredients, witchcraft and unleashes its power to those who consume.</Description>
       <Sound>use_potion</Sound>
       <Activate amount="50">Heal</Activate>
       <Activate amount="50">Magic</Activate>

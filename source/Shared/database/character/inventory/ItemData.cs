@@ -50,6 +50,11 @@ namespace Shared.database.character.inventory
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public int? Unique { get; set; }
 
+        // put in the vault by a Hard Mode character: its character id. No character takes it out
+        // while that one lives (WorldServer HardModeRules); the seal goes when it's taken after.
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public int? Sealed { get; set; }
+
         // an item of many doses with no next one (the super elixirs): the doses it has left, counted
         // down as it's used (Player.UseItem.cs); left out while it's full
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]

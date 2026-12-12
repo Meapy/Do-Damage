@@ -44,6 +44,8 @@ namespace Shared.terrain
         // a new map in the same format as the converted .jm files, or null to use the fixed map
         public static byte[] Generate(XmlData data, string mapName, byte[] mapData, RandomLayoutDesc desc, Random rand)
         {
+            if (desc.Generator != null)
+                return RoomLayouts.Generate(data, desc, rand);
             try
             {
                 var source = Sources.GetOrAdd(mapName, _ => Analyse(data, Import(mapData), desc, mapName));

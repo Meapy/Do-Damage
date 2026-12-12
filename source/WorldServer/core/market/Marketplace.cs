@@ -195,6 +195,8 @@ namespace WorldServer.core.market
                 return "The Marketplace is in the Nexus: /market takes you to it.";
             if (acc.Guest)
                 return "Register an account to trade on the Marketplace.";
+            if (player.IsHardMode)
+                return HardModeRules.NoMarket;
             if (!acc.NameChosen)
                 return "Choose a name before trading on the Marketplace.";
             if (player.TradeTarget != null)
@@ -376,44 +378,20 @@ namespace WorldServer.core.market
             if (refusal != null)
                 return (false, refusal);
             var acc = player.Client.Account;
-            if (chest < 0 || chest >= acc.VaultCount || slot < 0 || slot >= 8)
-                return (false, "Pick an item from your vault.");
-            if (_server.WorldManager.GetWorlds().Any(w => w is VaultWorld v && v.AccountId == player.AccountId && v.Players.Count > 0))
-                return (false, "Your vault is open: list from it once you've left it.");
-
-            var db = _server.Database.Conn;
-            var key = "vault." + acc.AccountId;
-            string itemsField = "vault." + chest, datasField = "vaultData." + chest;
-            var raw = db.HashGet(key, new RedisValue[] { itemsField, datasField });
-            if (raw[0].IsNull)
-                return (false, "There's no item there.");
-            var bytes = (byte[])raw[0];
-            var types = new ushort[bytes.Length / 2];
-            Buffer.BlockCopy(bytes, 0, types, 0, types.Length * 2);
-            if (slot >= types.Length || types[slot] == 0xffff)
-                return (false, "There's no item there.");
-            var datas = raw[1].IsNull ? null : Newtonsoft.Json.JsonConvert.DeserializeObject<ItemData[]>((string)raw[1]);
-            var item = ItemOf(types[slot]);
-            var data = datas != null && slot < datas.Length ? datas[slot] : null;
+            var (v, refused) = FromVault(player, chest, slot, "list");
+            if (refused != null)
+                return (false, refused);
+            var item = v.Item;
+            var data = v.Data;
             var why = CantList(item);
             if (why != null)
                 return (false, why);
-
-            types[slot] = 0xffff;
-            var newBytes = new byte[bytes.Length];
-            Buffer.BlockCopy(types, 0, newBytes, 0, newBytes.Length);
-            byte[] newDatas = null;
-            if (datas != null && slot < datas.Length)
-            {
-                datas[slot] = null;
-                newDatas = System.Text.Encoding.UTF8.GetBytes(Newtonsoft.Json.JsonConvert.SerializeObject(datas));
-            }
             var now = Now;
             var listing = NewListing(player, item, data, price, now, hours, currency, auction, buyout, noOffers);
             MarketStore.Result r;
             try
             {
-                r = Store.ListFromVault(acc.AccountId, itemsField, datasField, bytes, raw[1].IsNull ? null : (byte[])raw[1], newBytes, newDatas, listing, Limit(acc), now);
+                r = Store.ListFromVault(acc.AccountId, v.ItemsField, v.DatasField, v.Items, v.Datas, v.NewItems, v.NewDatas, listing, Limit(acc), now);
             }
             catch (RedisException e)
             {
@@ -426,6 +404,63 @@ namespace WorldServer.core.market
             Announce(player, listing, item, hours, now);
             StaticLogger.Instance.Info($"Marketplace: <{player.Name} {acc.AccountId}> listed {item.ObjectId} from vault chest {chest} for {price} {Unit(currency)} ({listing.Id}, {hours} h{(auction ? $", auction, buy now {buyout}" : "")})");
             return (true, Listed(listing, item.DisplayName, " from your vault"));
+        }
+
+        // A vault chest's item as Redis holds it, and the chest's fields as they were (Items,
+        // Datas: null for none) and as they'd be without it (NewDatas null: leave them).
+        private sealed class VaultItem
+        {
+            public Item Item;
+            public ItemData Data;
+            public string ItemsField, DatasField;
+            public byte[] Items, Datas, NewItems, NewDatas;
+        }
+
+        // Reads a vault chest's slot for selling it (`doing`: "list" or "sell", for the refusal):
+        // not while its owner is in the vault, whose world holds the chests.
+        private (VaultItem Item, string Refusal) FromVault(Player player, int chest, int slot, string doing)
+        {
+            var acc = player.Client.Account;
+            if (chest < 0 || chest >= acc.VaultCount || slot < 0 || slot >= 8)
+                return (null, "Pick an item from your vault.");
+            if (_server.WorldManager.GetWorlds().Any(w => w is VaultWorld v && v.AccountId == player.AccountId && v.Players.Count > 0))
+                return (null, $"Your vault is open: {doing} from it once you've left it.");
+
+            var db = _server.Database.Conn;
+            var key = "vault." + acc.AccountId;
+            string itemsField = "vault." + chest, datasField = "vaultData." + chest;
+            var raw = db.HashGet(key, new RedisValue[] { itemsField, datasField });
+            if (raw[0].IsNull)
+                return (null, "There's no item there.");
+            var bytes = (byte[])raw[0];
+            var types = new ushort[bytes.Length / 2];
+            Buffer.BlockCopy(bytes, 0, types, 0, types.Length * 2);
+            if (slot >= types.Length || types[slot] == 0xffff)
+                return (null, "There's no item there.");
+            var datas = raw[1].IsNull ? null : Newtonsoft.Json.JsonConvert.DeserializeObject<ItemData[]>((string)raw[1]);
+            var item = ItemOf(types[slot]);
+            var data = datas != null && slot < datas.Length ? datas[slot] : null;
+
+            types[slot] = 0xffff;
+            var newBytes = new byte[bytes.Length];
+            Buffer.BlockCopy(types, 0, newBytes, 0, newBytes.Length);
+            byte[] newDatas = null;
+            if (datas != null && slot < datas.Length)
+            {
+                datas[slot] = null;
+                newDatas = System.Text.Encoding.UTF8.GetBytes(Newtonsoft.Json.JsonConvert.SerializeObject(datas));
+            }
+            return (new VaultItem
+            {
+                Item = item,
+                Data = data,
+                ItemsField = itemsField,
+                DatasField = datasField,
+                Items = bytes,
+                Datas = raw[1].IsNull ? null : (byte[])raw[1],
+                NewItems = newBytes,
+                NewDatas = newDatas
+            }, null);
         }
 
         // A new listing, told to everyone: a Marketplace line in every world server's chat, and the

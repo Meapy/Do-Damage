@@ -174,7 +174,8 @@ namespace WorldServer.core.objects
         /// last level) to the next size, for fame and for gold, 13 grows it with the Growth Tonic in
         /// `slot` (since 2.6.6), 14 tunes a Huge pet at its last level, moving a step from stat
         /// `slot` / 3 to stat `slot` % 3 (0 damage, 1 HP, 2 MP; since 2.6.7). From before levels: 3
-        /// and 5 (raise for a Superburger, an Ambrosia) feed it the first of those.</summary>
+        /// and 5 (raise for a Superburger, an Ambrosia) feed it the first of those. 15 (FeedMany, since
+        /// 2.7.3) feeds several slots, read by PetPenActHandler.</summary>
         public PetPenData PetPenAct(int action, int slot)
         {
             switch (action)
@@ -418,13 +419,27 @@ namespace WorldServer.core.objects
         /// <summary>Feeds the pet out the item in inventory slot `slot` (its whole stack).</summary>
         private PetPenData Feed(int slot) => FeedSlots(new List<int> { slot });
 
+        /// <summary>PetPenAct's 15 (since 2.7.3): feeds the pet out everything in these inventory
+        /// slots at once, picked together in his window and confirmed there.</summary>
+        public const int FeedManyAct = 15;
+
+        public PetPenData FeedMany(List<int> slots)
+        {
+            slots = slots.Distinct().ToList();
+            if (slots.Count == 0)
+                return PetPenState(false, "Pick something from your inventory to feed it.");
+            return FeedSlots(slots);
+        }
+
         private PetPenData FeedSlots(List<int> slots)
         {
             var check = CanFeed();
             if (check != null)
                 return PetPenState(false, check);
             var xp = 0;
-            string what = null;
+            // the food that costs fame: the Realm Pass's treats cost none, and are counted last
+            var paid = 0;
+            string what;
             // what it all comes to first, then the fame, then it's eaten
             foreach (var slot in slots)
             {
@@ -434,10 +449,16 @@ namespace WorldServer.core.objects
                 if (value <= 0)
                     return PetPenState(false, $"Pets won't eat {Inventory[slot].DisplayName}.");
                 xp += value;
-                what = slots.Count == 1 ? Inventory[slot].DisplayName : $"{slots.Count} stacks of shards";
+                if (!PetFood.Free(Inventory[slot]))
+                    paid += value;
             }
-            // the Realm Pass's treats are fed without fame
-            var unpaid = slots.All(slot => PetFood.Free(Inventory[slot])) ? null : Unpaid(xp);
+            if (slots.Count == 1)
+                what = Inventory[slots[0]].DisplayName;
+            else if (slots.All(s => Inventory[s].ObjectId?.StartsWith(PetFood.ShardPrefix) == true))
+                what = $"{slots.Count} stacks of shards";
+            else
+                what = $"{slots.Count} things";
+            var unpaid = paid > 0 ? Unpaid(paid) : null;
             if (unpaid != null)
                 return PetPenState(false, unpaid);
             foreach (var slot in slots)

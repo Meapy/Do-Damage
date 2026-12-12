@@ -204,25 +204,25 @@
 		<Projectile id="0">
 			<ObjectId>Magic Sparkle</ObjectId>
 			<Damage>90</Damage>
-			<Speed>35</Speed>
+			<Speed>45</Speed>
 			<LifetimeMS>3400</LifetimeMS>
-			<Size>140</Size>
+			<Size>120</Size>
 			<Amplitude>0.4</Amplitude>
 			<Frequency>0.2</Frequency>
 			<MultiHit/>
-            <ConditionEffect duration="2">Confused</ConditionEffect>
+            <ConditionEffect duration="2">Unstable</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
 			<ObjectId>Magic Sparkle</ObjectId>
 			<Damage>90</Damage>
 			<Speed>35</Speed>
-			<LifetimeMS>44000</LifetimeMS>
-			<Size>140</Size>
+			<LifetimeMS>4400</LifetimeMS>
+			<Size>150</Size>
 			<Amplitude>0.4</Amplitude>
 			<Frequency>0.2</Frequency>
 			<MultiHit/>
 			<Boomerang/>
-            <ConditionEffect duration="2">Confused</ConditionEffect>
+            <ConditionEffect duration="2">Unstable</ConditionEffect>
 		</Projectile>
         
         
@@ -343,22 +343,22 @@
 
 		<!-- the final boss, once every other Candyland boss has fallen (RealmEye, Cupcake) -->
 		<Projectile id="0">
-			<ObjectId>Pink Star</ObjectId>
+			<ObjectId>happy magic</ObjectId>
 			<Damage>100</Damage>
 			<Speed>25</Speed>
 			<LifetimeMS>10000</LifetimeMS>
-			<Size>90</Size>
+			<Size>120</Size>
 			<ArmorPiercing/>
 			<MultiHit/>
 			<PassesCover/>
 			<ConditionEffect duration="3">Hexed</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Pink Star</ObjectId>
+			<ObjectId>happy magic</ObjectId>
 			<Damage>100</Damage>
 			<Speed>30</Speed>
 			<LifetimeMS>10000</LifetimeMS>
-			<Size>110</Size>
+			<Size>100</Size>
 			<ArmorPiercing/>
 			<MultiHit/>
 			<PassesCover/>
@@ -492,7 +492,7 @@
 			<LifetimeMS>1000</LifetimeMS>
 			<Size>80</Size>
 			<MultiHit/>
-            <ConditionEffect duration="0.6">Confused</ConditionEffect>
+            <ConditionEffect duration="0.6">Unstable</ConditionEffect>
 		</Projectile>
         
         

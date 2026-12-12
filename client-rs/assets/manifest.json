@@ -1550,6 +1550,12 @@
    "h": 8
   },
   {
+   "name": "arenaPickups8x8",
+   "file": "kabam/rotmg/assets/custom/images/ArenaPickups8x8.png",
+   "w": 8,
+   "h": 8
+  },
+  {
    "name": "infernalPotions8x8",
    "file": "kabam/rotmg/assets/custom/images/InfernalPotions8x8.png",
    "w": 8,
@@ -4051,6 +4057,7 @@
   "kabam/rotmg/assets/prod/xmls/Skins.xml",
   "kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
   "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
+  "kabam/rotmg/assets/custom/xmls/ManorVault.xml",
   "kabam/rotmg/assets/custom/xmls/ElysiumObjects.xml",
   "kabam/rotmg/assets/custom/xmls/Realm2Objects.xml",
   "kabam/rotmg/assets/custom/xmls/NexusGardenObjects.xml",

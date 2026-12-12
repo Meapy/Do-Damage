@@ -214,6 +214,8 @@ namespace App
         public ushort ObjectType { get; private set; }
         public int BestLevel { get; private set; }
         public int BestFame { get; private set; }
+        // the best base fame of a Hard Mode character of the class (its marks: HardMode.Marks)
+        public int HardBest { get; private set; }
 
         public static ClassStatsEntry FromDb(ushort objType, DbClassStatsEntry entry)
         {
@@ -221,7 +223,8 @@ namespace App
             {
                 ObjectType = objType,
                 BestLevel = entry.BestLevel,
-                BestFame = entry.BestFame
+                BestFame = entry.BestFame,
+                HardBest = entry.HardBest
             };
         }
 
@@ -231,7 +234,8 @@ namespace App
                 new XElement("ClassStats",
                     new XAttribute("objectType", ObjectType.To4Hex()),
                     new XElement("BestLevel", BestLevel),
-                    new XElement("BestFame", BestFame)
+                    new XElement("BestFame", BestFame),
+                    new XElement("HardBest", HardBest)
                 );
         }
     }
@@ -434,6 +438,8 @@ namespace App
         public int MagicStackCount { get; private set; }
         public bool Dead { get; private set; }
         public bool HasBackpack { get; private set; }
+        // a Hard Mode character (Shared.resources.HardMode)
+        public bool HardMode { get; private set; }
         // when it was last saved in a world, Unix seconds (0: never): the character list's
         // "Recently played" order
         public long LastSeen { get; private set; }
@@ -467,6 +473,7 @@ namespace App
                 MagicStackCount = character.MagicStackCount,
                 Dead = dead,
                 HasBackpack = character.HasBackpack,
+                HardMode = character.HardMode,
                 LastSeen = character.LastSeen <= new DateTime(1971, 1, 1) ? 0
                     : new DateTimeOffset(character.LastSeen.ToUniversalTime()).ToUnixTimeSeconds()
             };
@@ -509,7 +516,8 @@ namespace App
                     new XElement("MagicStackCount", MagicStackCount),
                     new XElement("Dead", Dead),
                     new XElement("HasBackpack", HasBackpack ? "1" : "0"),
-                    new XElement("LastSeen", LastSeen)
+                    new XElement("LastSeen", LastSeen),
+                    new XElement("HardMode", HardMode ? "1" : "0")
                 );
         }
     }
@@ -656,7 +664,9 @@ namespace App
                     Long == null ? null : new XElement("Long", Long),
                     Account.Skins.Length > 0 ? new XElement("OwnedSkins", Account.Skins.ToCommaSepString()) : null,
                     core.ItemCostsXml,
-                    MaxLevelList.ToXml(core)
+                    MaxLevelList.ToXml(core),
+                    // what the client seals Hello's login with (HelloKey), once every world server opens it
+                    HelloKey.EveryServerOpens(core.ISManager.GetServerList()) ? new XElement("HelloKey", core.Database.HelloKey.PublicKey) : null
                 );
         }
     }

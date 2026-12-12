@@ -111,6 +111,20 @@ namespace Shared.database
 
         public IDatabase Conn => _db;
 
+        private HelloKey _helloKey;
+
+        /// <summary>The key Hellos are sealed with (made in Redis by the first server to ask).</summary>
+        public HelloKey HelloKey
+        {
+            get
+            {
+                if (_helloKey == null)
+                    lock (this)
+                        _helloKey ??= HelloKey.Load(_db);
+                return _helloKey;
+            }
+        }
+
         public int TotalAccounts => (int)_db.StringGet("nextAccId") - 1;
 
         public bool AccountLockExists(int accId) => _db.KeyExists($"lock:{accId}");
@@ -265,11 +279,13 @@ namespace Shared.database
             return true;
         }
 
+        /// <summary>A new password, which also ends every sign-in token the account had (LoginTokens).</summary>
         public void ChangePassword(string uuid, string password)
         {
             var login = new DbLoginInfo(_db, uuid);
             login.HashedPassword = GetHashedPassword(password);
             login.Flush();
+            LoginTokens.ForgetAll(_db, login.AccountId);
         }
 
         public void CleanLegends() => DbLegend.Clean(_db);
@@ -282,7 +298,7 @@ namespace Shared.database
                 _db.HashSet($"guild.{i}", "guildLootBoost", 0);
         }
 
-        public DbCreateStatus CreateCharacter(DbAccount acc, ushort type, ushort skinType, out DbChar character)
+        public DbCreateStatus CreateCharacter(DbAccount acc, ushort type, ushort skinType, out DbChar character, bool hardMode = false)
         {
             if (_db.SetLength("alive." + acc.AccountId) >= acc.MaxCharSlot)
             {
@@ -340,6 +356,7 @@ namespace Shared.database
                 Tex1 = 0,
                 Tex2 = 0,
                 Skin = skinType,
+                HardMode = hardMode,
                 PetId = 0,
                 FameStats = new byte[0],
                 CreateTime = DateTime.Now,
@@ -466,6 +483,7 @@ namespace Shared.database
                 TotalFame = finalFame,
                 Killer = killer,
                 FirstBorn = firstBorn,
+                HardMode = character.HardMode,
                 DeathTime = DateTime.UtcNow
             };
             fill?.Invoke(death);
@@ -488,7 +506,7 @@ namespace Shared.database
             }
 
             if (!acc.Admin)
-                DbLegend.Insert(_db, acc.AccountId, character.CharId, finalFame);
+                DbLegend.Insert(_db, acc.AccountId, character.CharId, finalFame, character.HardMode);
 
             DbRecentDeaths.Insert(_db, new DbRecentDeath
             {
@@ -503,7 +521,8 @@ namespace Shared.database
                 TotalFame = finalFame,
                 Killer = killer,
                 Time = DateTime.UtcNow.ToUnixTimestamp(),
-                World = world
+                World = world,
+                HardMode = character.HardMode
             });
         }
 
@@ -1357,7 +1376,11 @@ namespace Shared.database
             return task;
         }
 
-        public DbLoginStatus Verify(string uuid, string password, out DbAccount acc)
+        /// <summary>Checks a login: the password, or a sign-in token kept in its place (LoginTokens).</summary>
+        public DbLoginStatus Verify(string uuid, string password, out DbAccount acc) => Verify(uuid, password, true, out acc);
+
+        /// <param name="allowToken">Whether a sign-in token does for the password: not to change the password or make a token.</param>
+        public DbLoginStatus Verify(string uuid, string password, bool allowToken, out DbAccount acc)
         {
             acc = null;
             if (string.IsNullOrWhiteSpace(uuid))
@@ -1377,7 +1400,12 @@ namespace Shared.database
             if ((int?)_db.StringGet(failKey) >= MAX_LOGIN_FAILS)
                 return DbLoginStatus.TooManyAttempts;
 
-            if (!CheckPassword(password ?? "", info.HashedPassword, out var outdated))
+            // A token is quick to check (one hash, one lookup) and passwords slow by design, so the
+            // world server's Hellos from a remembered login cost next to nothing. A password that
+            // happens to look like a token is still checked as a password.
+            var outdated = false;
+            var byToken = allowToken && LoginTokens.Check(_db, info.AccountId, password, DateTime.UtcNow);
+            if (!byToken && !CheckPassword(password ?? "", info.HashedPassword, out outdated))
             {
                 var fails = _db.StringIncrement(failKey);
                 if (fails == 1)

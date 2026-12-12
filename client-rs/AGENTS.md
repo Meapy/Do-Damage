@@ -51,6 +51,17 @@ fresh worktree's first release build takes about 5 minutes.
   Control first) and `ClipboardEvent`s on the canvas; the built-in browser pane leaves `code`
   empty for some keys, draws about two frames a second in the background (wait a second between
   steps on the sign-in screens) and can't go fullscreen.
+- **Touch in the browser:** the pane's `resize_window` mobile preset reports a touch phone, but its
+  clicks still arrive as the mouse (which turns Automatic touch play off). To try touch, dispatch
+  `PointerEvent`s with `pointerType: "touch"` (`pointerdown`, `pointermove`, `pointerup`, a
+  `pointerId` each) on the canvas, or play by `--touch --fingers` on the desktop. A phone held
+  sideways is about 844x390 CSS pixels: on a 125% display `--size 1319x610` gives that (a
+  1055x488 window), and `--fingers` positions are in that window's pixels. A minimap drag saves
+  the turned view in the owner's settings: copy `settings.txt` first and put it back after.
+  A synthetic `pointermove` needs `button: -1` (else winit takes it for a button press) and
+  `coalescedEvents: [itself]` (winit reads only the coalesced list where the browser has one), or
+  the finger never moves. The front screens can't be tried by `--fingers`: a test window in the
+  background gets about one frame there, so the script never runs; use the browser.
 - **Window title** is "Do Damage", never "betterSkillys" (the AIR client's). Settings and the
   saved login stay in `betterSkillys-rs` folders.
 
@@ -142,15 +153,30 @@ logs the server's ping and the gaps between NewTicks. Its flags:
   shoot at the weapon's rate, use the ability, avoid hurting ground. `--class <name or 0x type>`
   for a new character (by name only the first classes, the Bard and the Vaelith: give the others
   by type, as `0xD24B` for the King, from its `<Object type>`), `--view <tiles>` for its sight. It reads the game's XML from `assets/`
-  beside it, or the repository's.
+  beside it, or the repository's. It uses the ability it has equipped, and `/give` only drops a
+  Soulbound Loot Bag, which the bot doesn't open: to fight with a given item, write it into the
+  character's `items` in the stack's own Redis while it's offline (`HGET char.<account>.<char>
+  items`: two bytes a slot, little-endian, slot 1 the ability), then join with `--char <id>`. The
+  vault's Training Dummy (1,000,000 health, not Invincible) is an enemy too: the bot may fight it
+  rather than what you `/spawn`, and it has the most health of anything there. Every class gets
+  `ServerPlayerShoot`s, so their count at the end doesn't show a power's own shots: to see one
+  fire, put a temporary `Console.WriteLine` in it and read `build/iso<N>/ws/ws.out`.
 - `--enter "Wine Cellar Portal;;Oryx's Sanctuary Portal"`: take the first portal with each id,
   once each (with `/tq` and `/smite` it walks the Oryx chain).
 - `--vault "put <inv> <chest>;take <chest> <inv>;upgrade;buychest [gold];goto x y;wait <s>"`: vault
-  moves in turn.
+  moves in turn. In the vault (`--say "/vault"`, with `MSYS_NO_PATHCONV=1` from Git Bash) its
+  chests are out of sight of the spawn (47, 75): start with `wait 5;goto 47 62;goto 47 50;goto 47 40`
+  or no move ever runs. `--hard` with `--char new` makes the new character Hard Mode.
 - `--arena-vote "5;0"`: vote at each Arena break (1-5 a combine pick, 0 Next) and log `ArenaVotes`.
 - `--visit-answer yes|no|wait`: answer `/visit` requests, logging each.
 - `--ping "1;3"`: ping those kinds (0 look, 1 danger, 2 go, 3 loot, 4 help) and log every
   `PingShow`; `--ping ""` only listens.
+- `--death-fame`: ask for the Records' Death fame every 3 s in game and log it (base, total, the
+  bonuses met). `--linger`: stay at the grave as a ghost on dying (the bot says it can, as the
+  client does). A ghost's asks go unanswered (`GhostMessages`), so the last figure logged alive is
+  the one to compare with the death's `/char/fame` (`accountId`, `charId`). To die on cue, a second
+  admin bot in the same realm `/kill <name>`s it; `/killall` outside the vault needs the account's
+  `admin` flag (`HSET account.<id> admin 1`), not only rank 6.
 - `--shots`: log every enemy volley seen (monster, projectile id, count, spread, angle, damage):
   `/spawn` a monster in a `/vault` to check its behaviour. Thrown bombs and other ground blasts aren't shots: their
   bursts show only as `Aoe` in the message counts logged at the end.
@@ -167,6 +193,8 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--bench` | No vsync or frame cap, and every 2 s the frame rate, CPU time by section and draw calls in the log (measure a release build) |
 | `--shot <png> --shot-after <seconds>` | Save one frame, then quit |
 | `--size WxH` | Open the window at this size (physical pixels) |
+| `--touch` | Play by touch: the touch controls, the phone layout (a window under 560 pixels tall at 100% scaling), the Touch tab, the window's touches as fingers |
+| `--fingers "down@ms:id:x,y;move@ms:id:x,y;up@ms:id:x,y"` | With `--touch`: fingers on the screen, timed as `--mouse-script` is |
 | `--look off\|glow\|vivid\|all` | The glow and colours for this run, whatever the options say |
 | `--lang <code>` | Use that language for this run |
 | `--walk-to x,y[;x,y...]` | Walk to world positions in turn |
@@ -180,8 +208,8 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--chat <channel>[:text]` | Open the chat box on `all`, `local`, `guild` or `party`, with the text typed in |
 | `--quests <tab>` | Open the quest log at `daily`, `weekly`, `monthly`, `login`, `achievements` or `customize` |
 | `--pass <tab>` | Open the Realm Pass at `rewards`, `earn`, `looks` or `pets` |
-| `--options <tab>` | Open Options at `controls`, `gameplay`, `graphics`, `visuals`, `crosshair`, `sound` or `language` |
-| `--effect <type>` | Show that `ShowEffect` type on you every half second (40: a boss's arrival mark, every 1.5 s; 101 and up: the Necromantic, Ascendant and Father looks, `relic::look`, 133 to 138 the ward's; 140 to 148: the halos' forcefields, tier 0 to 8; 2xx: look xx, for the looks from 39 on (281 to 303: the Realmforged items' powers, `particles/realm.rs`; 304 to 308: the Black Between's gear, `particles/between.rs`, every 1.5 s; 309 and 310: Kheperu's end in the Duat, there too; 311 to 317: the Duat's gear, there too, each once through: 311 the cannon's cone, 312 the seal's heart, 313 to 315 a wall rising, struck and falling, 316 the ka stepping out and back, 317 the Stabilizer); 243 plays the Vial of Cascading Dusk's whole cascade and 305 the Trinity Trap's whole throw, every 4 s, 309 Kheperu's swell and pop every 6 s, 310 the pop every 3 s) |
+| `--options <tab>` | Open Options at `controls`, `gameplay`, `graphics`, `visuals`, `crosshair`, `sound`, `touch` or `language` |
+| `--effect <type>` | Show that `ShowEffect` type on you every half second (40: a boss's arrival mark, every 1.5 s; 101 and up: the Necromantic, Ascendant and Father looks, `relic::look`, 133 to 138 the ward's; 140 to 148: the halos' forcefields, tier 0 to 8; 2xx: look xx, for the looks from 39 on (281 to 303: the Realmforged items' powers, `particles/realm.rs`; 304 to 308: the Black Between's gear, `particles/between.rs`, every 1.5 s; 309 and 310: Kheperu's end in the Duat, there too; 311 to 317: the Duat's gear, there too, each once through: 311 the cannon's cone, 312 the seal's heart, 313 to 315 a wall rising, struck and falling, 316 the ka stepping out and back, 317 the Stabilizer; 322 to 324: the Azure Tempest Seal's storm, an arc and its thunderclap, 322 the whole storm every 5 s); 243 plays the Vial of Cascading Dusk's whole cascade and 305 the Trinity Trap's whole throw, every 4 s, 309 Kheperu's swell and pop every 6 s, 310 the pop every 3 s) |
 | `--type <text>` | Type into the first NPC prompt, the guild board, the forge's or vault's search, the Marketplace's price or the Scrying Glass's chat |
 | `--display-of <text>` | Open on the display that window is on (Windows only; by default Visual Studio Code's) |
 
@@ -189,7 +217,11 @@ Runs with `--shot`, `--hold` or `--mouse-script` open without taking focus. A ru
 `--credentials` signs in with the owner's saved login (their email on screen): don't share those
 shots. Every run shares the owner's settings (`%APPDATA%\betterSkillys-rs\settings.txt`), and a
 setting a test changes (an Options switch, the chat's Show in chat list) is saved there for their own
-game: put the line back after the run (or delete it, for the default). `RUST_LOG=info,betterskillys=debug` logs every chat line (`chat <name>: <text>`), and the
+game: put the line back after the run (or delete it, for the default). To keep a run off both,
+set `APPDATA` to a scratch folder for it: settings and the saved login are then read and written
+under `<that folder>\betterSkillys-rs` (how "Remember me" is tested: write `login.txt` there,
+the email and a token or, as older versions kept it, the password, then run without
+`--credentials`). `RUST_LOG=info,betterskillys=debug` logs every chat line (`chat <name>: <text>`), and the
 log's `sent: {...}` lines show each message sent.
 
 Example, the Arena (portal in the shrine's floor north-west of the spawn; monsters come 60 s in):
@@ -231,6 +263,10 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   `tools/ice_tomb/pixels.py`'s were checked); for a shot in game, take it a few seconds after the
   last `/spawn`. For a target that lasts, give it the health:
   `/spawn {"spawns":[{"name":"Skull Shrine","hp":5000000}]}`.
+- **The Arena's stages:** `--say "/arena;;/god;;/arenatest stage <name>"` (an admin, before the
+  game starts) shifts the ring about 10 s after the client starts; the shift takes 6.5 s, so
+  `--shot-after 18` catches the title card and 30 the stage formed. Players arrive in the forest
+  outside the walls: add `--walk-to 62.5,66.5` to see the middle.
 - **Your own shots:** the Nexus lets nobody shoot. Without `--aim`, `--hold f` sent no
   `PlayerShoot`; `--hold i:100` (autofire) with `--mouse` does. The `--hold` steps start at the
   first world joined, after `--shot-after`'s clock has started, so keep a leading `--hold -:<ms>`
@@ -261,7 +297,8 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   `/account/register` (`newGuid`, `newPassword`, `name`) for the bot. The account server allows
   5 new accounts an hour from one address, in memory: past that it answers "Too many new
   accounts" (an HTTP error, which a script may take for no answer), and restarting the stack
-  resets it. Edit a bot's character in Redis (`skin`, `petId`) only while it's offline, or its
+  resets it, as does registering from 127.0.0.1 with another address in `X-Forwarded-For` (counted
+  against that one, as the gateway's are). Edit a bot's character in Redis (`skin`, `petId`) only while it's offline, or its
   next save puts it back; a skin must also be in the account's `skins`
   (`HSET account.<id> skins "\x00\xe1"` through redis-cli's stdin for 0xE100). The glass's big
   view (`--npc ScryingGlass`) takes `--mouse-script` clicks only once it's open, about 5 s after
@@ -270,12 +307,24 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   arrive at (spawn it a step away, or test in the Nexus), and a pet can stand on you, in the vault
   too (Tester's Lil' Oryx, a black horned figure, covered a whole class sprite): step aside first
   (`--hold a:900` after the leading wait) so it trails beside you.
-- **A class Tester has no character of:** the copied data's two slots are full. On the test copy,
-  `/char/delete` one (`guid`, `password`, `charId`), then
+- **A class Tester has no character of:** the copied data's two slots are full ("Too many
+  characters"; a new account has two as well). On the test copy, raise them
+  (`HSET account.<id> maxCharSlot 20`) or `/char/delete` one (`guid`, `password`, `charId`), then
   `bsk-bot --char new --class <name or 0x type>`; `--credentials` then plays it if it comes first
   in `/char/list`.
 - **`--effect` repeats** every half second, so two or three overlap in a shot: judge how heavy an
   effect looks from a real cast (`--mouse` on the target, `--hold space:150`).
+- **The Bard's lute** (`lute.rs`) is put together in the client from recordings
+  built into it (`tools/lute_samples.py` writes them to `app/sounds/lute/`), so hear it without a
+  server or a client:
+  `LUTE_DEMO=<file.wav> cargo test -p bsk-client lute::tests::demo -- --ignored` (in
+  `client-rs`, with an absolute path: tests run in `client-rs/app`) writes three songs (two
+  flawless, the streak carrying over, then a sloppy one) from the committed MP3s. `--effect 277`
+  plays over itself every half second, so it can't be judged by ear. A sample library's file
+  names may not be the pitch it sounds (VSCO's glockenspiel sounds an octave higher): measure.
+  A sound a change adds belongs in the client too: a pull request's Testing build signs in at the
+  live account server, which serves only the released `sfx/` (the lute was silent there when its
+  recordings were served).
 - **The Marketplace's tabs:** the copied data has no listings, offers or orders: put some into the
   stack's Redis first (`market`, `market.offer`, `market.order`, `market.prices`, `market.sales.<type>`
   as `MarketStore.Deals.cs` describes, then `incr market.version`), from Python with `redis-cli` as a
@@ -347,8 +396,12 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
 - **Signing in:** the client opens on its main menu (`Screen::Home`). The account server is
   `--account <url>`, else `BSK_ACCOUNT`, else `http://127.0.0.1:8080`; an address ending in `/api`
   is a gateway, and the game then goes over `wss://<site>/ws`. `BSK_CA=<pem>` trusts a test CA
-  (SETUP-LOCAL.md, "Encrypted connections"). "Remember me" keeps the login in
-  `%APPDATA%\betterSkillys-rs\login.txt` (`~/.config/...`, or local storage in a browser).
+  (SETUP-LOCAL.md, "Encrypted connections"). "Remember me" keeps the email and a sign-in token
+  from `/account/token`, never the password, in `%APPDATA%\betterSkillys-rs\login.txt`
+  (`~/.config/...`, or local storage in a browser); a password an older version kept there is
+  swapped for a token at the next sign-in, and signing out ends the token (`/account/forgetToken`).
+  Hello seals the email and password (or token) with the key `/char/list` gives (`<HelloKey>`,
+  `bsk_net::login::seal`), else the legacy key, for older servers.
 - **Look:** the website's. `theme.rs` holds the shared style: use its `color::` names, not new hex
   values. `sky.rs` draws the screens' night sky and the game's name.
 - **Controls:** WASD move, Q/E turn, Z resets the view, mouse fires (I toggles autofire), Space
@@ -359,9 +412,27 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
   Double-click equips or takes from a bag, shift-click uses, Ctrl+click moves to the other page,
   Ctrl+right-click breaks an item down. F11 or Alt+Enter toggles fullscreen (kept as
   `fullscreen=1`).
+- **Touch** (`touch.rs`; phones and tablets in the browser): each finger gets an owner as it
+  lands, kept until it lifts: the interface (the mouse: a tap clicks, held still for
+  `HOLD_MS` it presses, dragged up or down where a list scrolls it scrolls, through
+  `wheel_lines`), the move stick (low in the left of the world), the aim (the right of the world)
+  or a button (ability, potions, autofire, menu, chat, ping, fullscreen); on the minimap a
+  sideways drag turns the view and a double tap turns it back; after Ping the next finger is the
+  middle button. Windows size themselves with `Layout::window` (or `hud::page::fit`): by touch
+  they keep their text readable and scroll like a page when taller than the screen, so a new
+  window should too. The front screens are drawn on a taller sheet (`hud::page::sheet`) moved by
+  `Renderer::set_offset` and `textedit::boxes::set_offset`, the fingers moved to match. It's on while
+  `Settings::touch_mode` says (Automatic: from the first touch until a mouse moves; a phone
+  starts on). The fire angle by touch goes through aim assist (`touch::assist`), never the
+  mouse's. Text boxes register with `textedit::boxes` as they're drawn, so the phone's keyboard
+  (`web.rs`, a hidden input) opens over them: call `boxes::shown` for a new one. A phone draws at
+  most twice its CSS pixels (`web::render_scale`, `App::input_k`).
 - **HUD:** `hud::Layout` works everything out from the window size each frame: the world fills the
   window and the HUD is one bar down the right (minimap, bars, character card at the top; interact
-  area, inventory, potions, equipment and the Nexus button at the foot). The pieces (`group`,
+  area, inventory, potions, equipment and the Nexus button at the foot). Played by touch on a
+  screen under 560 CSS pixels tall (`Layout::for_touch`, `compact`) the bar is the bars and its
+  foot, bigger; the minimap sits beside it at `mini_s`, and the card opens over the world when the
+  bars are tapped (`HudState::card_open`). The pieces (`group`,
   `hud_box`, `grid_slot`, `status_bar`, `draw_card`...) take a rectangle, so they can go anywhere.
 - **Swap-out row:** held back. The server keeps slots 20-23 for it (stats 144-147,
   `hud::SWAP_FIRST`, `InventoryConstants`); the client doesn't show them yet.

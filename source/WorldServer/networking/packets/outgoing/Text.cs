@@ -17,6 +17,10 @@ namespace WorldServer.networking.packets.outgoing
         // (the Gilded Realm Pass of this season: the Rust client shows "[Gilded]" before the name)
         public byte Title { get; set; }
 
+        // the speaker's Hard Mode stat (HardMode.StatValue: the star's shape), after the title;
+        // older clients leave it unread
+        public int HardMarks { get; set; }
+
         public const byte TitleGilded = 1;
 
         public override MessageId MessageId => MessageId.TEXT;
@@ -33,6 +37,7 @@ namespace WorldServer.networking.packets.outgoing
             wtr.Write(NameColor);
             wtr.Write(TextColor);
             wtr.Write(Title);
+            wtr.Write(HardMarks);
         }
     }
 }

@@ -57,6 +57,9 @@ namespace Shared.quests
         public readonly QuestState State;
         // the account's id: each account draws its own quests
         private readonly int _seed;
+        // the account plays Hard Mode (a mark, or playing a Hard Mode character): its Hard Mode
+        // quests can be drawn; for any other account they never are
+        public bool HardMode { get; set; }
 
         public QuestBook(QuestData data, QuestState state, int seed)
         {
@@ -101,7 +104,7 @@ namespace Shared.quests
         private List<QuestSlot> Draw(QuestPeriod p, int key, int count, HashSet<string> ids, HashSet<string> groups, int salt)
         {
             var rng = new Random(Mix(_seed, (int)p, key, salt));
-            var pool = Data.Pool(p).Where(q => !ids.Contains(q.Id) && !groups.Contains(GroupOf(q)) && q.Weight > 0).ToList();
+            var pool = Data.Pool(p).Where(q => !ids.Contains(q.Id) && !groups.Contains(GroupOf(q)) && q.Weight > 0 && (HardMode || !q.ForHardMode)).ToList();
             var drawn = new List<QuestSlot>();
             while (drawn.Count < count && pool.Count > 0)
             {

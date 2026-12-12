@@ -158,6 +158,24 @@ namespace App.Controllers
                 new XElement("Listings", Newtonsoft.Json.JsonConvert.SerializeObject(listings))).ToString());
         }
 
+        /// <summary>
+        /// Hard Mode deaths for #hall-of-iron (hardmode.deaths, written by the world servers), as
+        /// discord/market gives listings: those after `after`, oldest first, as JSON in Deaths, and
+        /// the newest id in Last; with after -1, Last only.
+        /// </summary>
+        [HttpPost("hardDeaths")]
+        public void HardDeaths([FromForm] string secret, [FromForm] string discordId, [FromForm] int after)
+        {
+            if (!FromBot(secret, ref discordId))
+                return;
+            var db = _core.Database.Conn;
+            var deaths = after < 0 ? new System.Collections.Generic.List<Shared.database.leaderboard.HardModeDeath>()
+                : Shared.database.leaderboard.DbHardModeDeaths.After(db, after);
+            Response.CreateXml(new XElement("HardDeaths",
+                new XElement("Last", deaths.Count > 0 ? deaths[^1].Id : System.Math.Max(after, Shared.database.leaderboard.DbHardModeDeaths.Newest(db))),
+                new XElement("Deaths", Newtonsoft.Json.JsonConvert.SerializeObject(deaths))).ToString());
+        }
+
         [HttpPost("account")]
         public void AccountOf([FromForm] string secret, [FromForm] string discordId)
         {

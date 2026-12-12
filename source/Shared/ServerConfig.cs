@@ -40,6 +40,9 @@ namespace Shared
         // A world server that takes /visit and /summon from the other world servers (Channel.Visit):
         // set at start-up, so it reads false from a server older than that.
         public bool crossVisits { get; set; } = false;
+        // A world server that opens Hellos sealed with the servers' own key (HelloKey): set at
+        // start-up, so it reads false from a server older than that.
+        public bool helloKey { get; set; } = false;
 
         public bool IsJustStarted() => players == 0 && maxPlayers == 0;
     }

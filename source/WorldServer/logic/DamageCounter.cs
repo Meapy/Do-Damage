@@ -75,6 +75,10 @@ namespace WorldServer.logic
                 // player on its next tick (crediting them threw, and cut off whoever made the kill)
                 if (player.Client?.Account == null)
                     continue;
+                // a ghost at its grave (Player.Grave.cs): its death is paid, so a kill near it
+                // gives it no experience, fame, records or quest progress
+                if (player.Ghost)
+                    continue;
                 if (player.SqDistTo(enemy) >= World.CULL_RANGE * World.CULL_RANGE)
                     continue;
 
@@ -117,6 +121,8 @@ namespace WorldServer.logic
 
                 // at level 20 experience only makes fame, so a world's KillFameRate (the arenas) cuts it
                 playerXp = FameRates.Experience(playerXp, player.Level, enemy.World?.KillFameRate ?? 1);
+                // the Arena's Golden Idol: twice over (Player.ArenaPowers.cs)
+                playerXp *= (float)player.ArenaKillFame;
 
                 if (enemy.GivesNoXp)
                     playerXp = 0;

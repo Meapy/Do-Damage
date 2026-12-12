@@ -150,10 +150,48 @@ namespace App.Controllers
 
         private static bool IsValidPassword(string password) => password != null && password.Length >= 6;
 
+        /// <summary>
+        /// A sign-in token for "Remember me" (LoginTokens), for the password: the client keeps it
+        /// in place of the password. A token can't make another.
+        /// </summary>
+        [HttpPost("token")]
+        public void Token([FromForm] string guid, [FromForm] string password)
+        {
+            var status = _core.Database.Verify(guid, password, false, out var acc);
+            if (status != DbLoginStatus.OK)
+            {
+                Response.CreateError(status.GetInfo());
+                return;
+            }
+            var token = LoginTokens.Issue(_core.Database.Conn, acc.AccountId, DateTime.UtcNow);
+            Response.CreateXml(new XElement("Token", token).ToString());
+        }
+
+        /// <summary>Ends a sign-in token: the client signing out, or no longer remembering the login.</summary>
+        [HttpPost("forgetToken")]
+        public void ForgetToken([FromForm] string guid, [FromForm] string password)
+        {
+            if (!LoginTokens.LooksLikeToken(password))
+            {
+                Response.CreateError("Not a sign-in token");
+                return;
+            }
+            var status = _core.Database.Verify(guid, password, out var acc);
+            if (status != DbLoginStatus.OK)
+            {
+                Response.CreateError(status.GetInfo());
+                return;
+            }
+            LoginTokens.Forget(_core.Database.Conn, acc.AccountId, password);
+            Response.CreateSuccess();
+        }
+
+        // The password itself, never a sign-in token: a token found on someone's computer mustn't
+        // be enough to lock its owner out.
         [HttpPost("changePassword")]
         public void ChangePassword([FromForm] string guid, [FromForm] string password, [FromForm] string newPassword)
         {
-            var status = _core.Database.Verify(guid, password, out var acc);
+            var status = _core.Database.Verify(guid, password, false, out var acc);
             if (status == DbLoginStatus.OK)
             {
                 if (!IsValidPassword(newPassword))

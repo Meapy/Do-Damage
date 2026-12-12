@@ -418,7 +418,8 @@ namespace WorldServer.core.commands.doomed
     // at that wave), /arenatest empowered [boss] (the next fight brings an Empowered boss),
     // /arenatest probe [seconds] [text] (before the game starts: each boss of the season, or those
     // whose id holds the text (or one of several, split by commas), or "#k/n" the k-th of n shares, fought in turn in the ring: ArenaProbe), /arenatest plan [from] [to]
-    // (the rounds planned for those waves).
+    // (the rounds planned for those waves), /arenatest stage <name> (the ring shifts into that stage
+    // now, between waves), /arenatest stages (the stages drawn for the waves to come).
     internal class ArenaTestCommand : Command
     {
         public override RankingType RankRequirement => RankingType.Admin;
@@ -487,8 +488,46 @@ namespace WorldServer.core.commands.doomed
                     }));
                     return true;
                 }
+                case "stage":
+                {
+                    var stage = ArenaStages.Parse(rest);
+                    if (stage == null)
+                    {
+                        player.SendError("Stages: " + string.Join(", ", Enum.GetValues<ArenaStage>().Select(ArenaStages.Title)) + ".");
+                        return false;
+                    }
+                    if (!arena.ForceStage(stage.Value))
+                    {
+                        player.SendError("Only before the game or between waves.");
+                        return false;
+                    }
+                    player.SendInfo($"The ring shifts into {ArenaStages.Title(stage.Value)}.");
+                    return true;
+                }
+                case "stages":
+                    DoomedEconomy.SendLines(player, $"Stages (now {ArenaStages.Title(arena.Stage)}):",
+                        arena.PlannedStages(8).Select(s => $"Waves {s.Wave}-{s.Wave + 9}: {ArenaStages.Title(s.Stage)} (tier {ArenaStages.Tier(s.Stage)})"));
+                    return true;
+                case "pickup":
+                case "power":
+                {
+                    var power = ArenaPickups.Parse(rest);
+                    if (power == null)
+                    {
+                        player.SendError("Powers: " + Player.ArenaPowerNames + ".");
+                        return false;
+                    }
+                    if (parts[0].Equals("power", StringComparison.OrdinalIgnoreCase))
+                        player.GainArenaPower(power.Value, new WorldServer.core.structures.Position(player.X, player.Y));
+                    else if (!arena.TestPickup(player, power.Value))
+                    {
+                        player.SendError("No good ground for it nearby.");
+                        return false;
+                    }
+                    return true;
+                }
                 default:
-                    player.SendError("Usage: /arenatest wave <n> | empowered [boss] | probe [seconds] [text] | plan [from] [to]");
+                    player.SendError("Usage: /arenatest wave <n> | empowered [boss] | probe [seconds] [text] | plan [from] [to] | stage <name> | stages | pickup <name> | power <name>");
                     return false;
             }
         }

@@ -78,6 +78,8 @@ namespace WorldServer.core.quests
             _player = player;
             var acc = _account = player.Client.Account;
             Book = new QuestBook(Data(player.GameServer), QuestState.FromJson(acc.Progress), acc.AccountId);
+            var hardMarks = player.GetHardModeStat(out _) >> 4;
+            Book.HardMode = player.IsHardMode || hardMarks > 0;
             if (!Book.State.Seeded)
                 Seed();
             if (Book.Refresh(Now))
@@ -91,6 +93,8 @@ namespace WorldServer.core.quests
             }
             // what the character already has counts (a maxed character, classes at 20)
             Event(new QuestEvent(QuestEvents.MaxedStats) { Value = player.GetMaxedStats() });
+            if (hardMarks > 0)
+                Event(new QuestEvent(QuestEvents.HardMarks) { Value = hardMarks });
             CheckClasses();
         }
 
@@ -160,6 +164,7 @@ namespace WorldServer.core.quests
         {
             if (Off)
                 return;
+            e.HardMode = _player.IsHardMode;
             _player.ChampionCounter.Count(e);
             community.CommunityGoals.Count(_player, e);
             _player.Pass?.Event(e);
@@ -238,7 +243,7 @@ namespace WorldServer.core.quests
         // Staff testing (/questadmin reset): everything afresh, achievements not seeded again.
         public void ResetState()
         {
-            Book = new QuestBook(Book.Data, new QuestState { Seeded = true }, _account.AccountId);
+            Book = new QuestBook(Book.Data, new QuestState { Seeded = true }, _account.AccountId) { HardMode = Book.HardMode };
             Book.Refresh(Now);
             _pending.Clear();
             Save();
@@ -363,8 +368,11 @@ namespace WorldServer.core.quests
                 return ClaimResult.Fail("Reach the top 10 of the Stars board in the Hall of Champions first.");
             if (from == LookChoice.GlowLegend && !_player.IsLegend)
                 return ClaimResult.Fail("Get a character onto the Legends board first.");
-            if (from == LookChoice.GlowArena && !_player.IsArenaFirst)
-                return ClaimResult.Fail("Only the players who came first in Arena Season 1, solo or in a group, glow hot pink.");
+            var season = LookChoice.ArenaSeasonOf(from);
+            if (season != 0 && System.Array.IndexOf(_player.ArenaFirstSeasons, season) < 0)
+                return ClaimResult.Fail(Shared.database.leaderboard.ArenaFirsts.Glow(season) == 0
+                    ? "No such glow."
+                    : $"Only the players who came first in Arena Season {season}, solo or in a group, glow {Shared.database.leaderboard.ArenaFirsts.GlowName(season)}.");
             if (from == LookChoice.GlowOwn && _account.GlowColor == 0)
                 return ClaimResult.Fail("You have no glow of your own.");
             _account.GlowFrom = from;
@@ -372,7 +380,7 @@ namespace WorldServer.core.quests
             {
                 LookChoice.GlowChampion => "You glow in your Hall of Champions colour.",
                 LookChoice.GlowLegend => "You glow in the Legends' red.",
-                LookChoice.GlowArena => "You glow in the Arena champions' hot pink.",
+                _ when season != 0 => $"You glow in Arena Season {season}'s {Shared.database.leaderboard.ArenaFirsts.GlowName(season)}.",
                 LookChoice.GlowOwn => "You glow in your own colour.",
                 LookChoice.GlowNone => "You don't glow any more.",
                 _ => "Your glow is picked for you again.",
@@ -513,7 +521,11 @@ namespace WorldServer.core.quests
             msg.OwnGlow = _account.GlowColor;
             msg.NameFrom = (byte)_account.NameFrom;
             msg.GlowFrom = (byte)_account.GlowFrom;
-            msg.ArenaFirst = _player.IsArenaFirst;
+            msg.ArenaFirst = System.Array.IndexOf(_player.ArenaFirstSeasons, 1) >= 0;
+            msg.ArenaGlows = Shared.database.leaderboard.ArenaFirsts.Ended
+                .Where(s => Shared.database.leaderboard.ArenaFirsts.Glow(s.Number) != 0)
+                .Select(s => ((byte)s.Number, Shared.database.leaderboard.ArenaFirsts.Glow(s.Number), System.Array.IndexOf(_player.ArenaFirstSeasons, s.Number) >= 0))
+                .ToList();
             _player.Client.SendPacket(msg);
         }
 

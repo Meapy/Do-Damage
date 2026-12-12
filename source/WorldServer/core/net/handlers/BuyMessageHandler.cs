@@ -24,6 +24,12 @@ namespace WorldServer.core.net.handlers
                 return;
 
             var obj = player.World.GetEntity(objectId) as SellableObject;
+            // Hard Mode buys no items: vault chests and the guild's upgrades only
+            if (obj != null && player.IsHardMode && !(obj is ClosedVaultChest || obj is GuildMerchant))
+            {
+                player.Client.SendPacket(new BuyResultMessage { Result = 1, ResultString = HardModeRules.NoShop });
+                return;
+            }
             if (currency >= 0)
                 obj?.Buy(player, (Shared.resources.CurrencyType)currency);
             else

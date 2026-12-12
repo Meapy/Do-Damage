@@ -12,6 +12,7 @@ using WorldServer.core.objects.vendors;
 using WorldServer.core.resurrection;
 using WorldServer.core.structures;
 using WorldServer.core.terrain;
+using WorldServer.logic.behaviors;
 using WorldServer.logic.doomed;
 using WorldServer.networking;
 using WorldServer.networking.packets.outgoing;
@@ -297,7 +298,7 @@ namespace WorldServer.core.worlds.impl.doomed
     // Two Arena Chests stand inside the ring (ArenaChest): anyone in the Arena can leave items in
     // them for the others, and they don't go the way loot bags do. When the Arena closes (everyone
     // has left), what's still in them is lost.
-    public sealed class DoomedBattleArena : DoomedMinigame
+    public sealed partial class DoomedBattleArena : DoomedMinigame
     {
         private bool _started, _counting;
         private readonly List<string> _participants = new List<string>();
@@ -361,6 +362,22 @@ namespace WorldServer.core.worlds.impl.doomed
         private string _lastRound = "";
         private HashSet<string> _fightNames = new HashSet<string>();
 
+        // ---- Season 3's stages (ArenaStages): the floor's shape, a new one every tenth wave ----
+        private ArenaStager _stager = new ArenaStager();
+        private FloorMorph _morph;
+        private string _morphForm;
+        private ArenaStage _stage = ArenaStage.ProvingGround;
+        // a shift on its way: the stage coming, when its floor starts to change and when it's done
+        private ArenaStage? _shiftTo;
+        private string _shiftForm; // the draw it shifts into (ArenaStages.FormName)
+        private long _shiftChangeAt, _shiftDoneAt;
+        private int _floorVersion;
+        // A shift: the call (the rim lights, the column of light rises), then the floor's change
+        // (FloorMorph: its cracks, then the wave out from the middle), then the stage's title. The
+        // Rust client times its effects from these (arena.rs): change both together.
+        public const int ShiftCallMs = 2500, ShiftWarnMs = 1600, ShiftSpreadMs = 2400, ShiftTitleMs = 1500;
+        public ArenaStage Stage => _shiftTo ?? _stage;
+
         public const int IroncladDefense = 12;
 
         public DoomedBattleArena(GameServer gameServer, int id, WorldResource resource, World parent)
@@ -382,6 +399,140 @@ namespace WorldServer.core.worlds.impl.doomed
             base.Init();
             FindGates(); // the doors come off before anyone arrives
             PlaceChests();
+            MakeMorph();
+        }
+
+        // The floor the stages change: the ring's floor within ArenaStages.OwnRadius of the middle
+        // that joins the middle; the moat beyond, the walls and the gateways stay.
+        private void MakeMorph()
+        {
+            var reach = ArenaStages.MorphReach;
+            var tiles = GameServer.Resources.GameData.Tiles;
+            bool Ground(int dx, int dy)
+            {
+                var (x, y) = (_middle.X + dx, _middle.Y + dy);
+                return Map.Contains(x, y) && tiles.TryGetValue(Map[x, y].TileId, out var d) && !d.NoWalk;
+            }
+            var owned = new HashSet<(int, int)>();
+            if (Ground(0, 0))
+                owned.Add((0, 0));
+            var todo = new Queue<(int, int)>(owned);
+            while (todo.Count > 0)
+            {
+                var (x, y) = todo.Dequeue();
+                foreach (var q in new[] { (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1) })
+                    if (ArenaStages.Owned(q.Item1, q.Item2) && !owned.Contains(q) && Ground(q.Item1, q.Item2))
+                    {
+                        owned.Add(q);
+                        todo.Enqueue(q);
+                    }
+            }
+            _morph = new FloorMorph(this, new Position(_middle.X, _middle.Y), reach, (form, _) => ArenaStages.LayoutOf(form), _ => false,
+                spreadMs: ShiftSpreadMs, warnMs: ShiftWarnMs, damage: 0, moveFoes: true, owns: (dx, dy) => owned.Contains((dx, dy)));
+            _floorVersion = _morph.Version;
+        }
+
+        // the seconds a shift on its way still needs
+        private int ShiftSecondsLeft => _shiftTo == null ? 0 : (int)Math.Ceiling(Math.Max(0, _shiftDoneAt - _time.TotalElapsedMs) / 1000.0);
+
+        // the ring starts turning into `stage`, drawn as `form`: everyone safe through it, told what comes
+        private void BeginShift(ArenaStage stage, string form)
+        {
+            if (_morph == null)
+                return;
+            var now = _time.TotalElapsedMs;
+            _shiftTo = stage;
+            _shiftForm = form;
+            _shiftChangeAt = now + ShiftCallMs;
+            _shiftDoneAt = _shiftChangeAt + _morph.ChangeMs + ShiftTitleMs;
+            var safe = (int)(_shiftDoneAt - now) + 1000;
+            foreach (var p in Players.Values)
+                p.ApplyConditionEffect(ConditionEffectIndex.Invulnerable, safe);
+            var title = ArenaStages.Title(stage);
+            if (stage == ArenaStage.ProvingGround)
+                NotifyAll(0xFFFFD04A, "The ring returns to the Proving Ground!");
+            else
+            {
+                NotifyAll(0xFFFFD04A, "The ring shifts!");
+                foreach (var p in Players.Values)
+                    p.SendInfo($"The ring shifts: {title}. {ArenaStages.Hint(stage)}");
+            }
+            SendStage(ArenaRoundMessage.Shift);
+        }
+
+        // ARENA_ROUND for the stage: a shift beginning, or the stage now (to someone who just came)
+        private void SendStage(byte kind, Player only = null)
+        {
+            var stage = Stage;
+            var index = ArenaStages.IndexOf(Math.Max(1, NextWave));
+            var first = ArenaStages.FirstWave(index);
+            var message = new ArenaRoundMessage
+            {
+                Kind = kind,
+                Season = (byte)ArenaSeasons.Current.Number,
+                Wave = first,
+                LastWave = first + 9,
+                Rounds = new[] { (first, ArenaStages.Title(stage), (byte)stage, (byte)ArenaStages.Tier(stage), Array.Empty<ushort>()) },
+            };
+            var to = only != null ? new[] { only } : Players.Values.Where(p => _voteSubscribers.Contains(p.Id)).ToArray();
+            foreach (var p in to)
+                p.Client?.SendPacket(message);
+        }
+
+        // each tick: the floor on its way to the stage, and the ring's inside worked out again
+        // whenever it changed
+        private void TickStage(TickTime time)
+        {
+            if (_morph == null)
+                return;
+            var now = _time.TotalElapsedMs;
+            if (_shiftTo != null && now >= _shiftChangeAt)
+            {
+                _stage = _shiftTo.Value;
+                _morphForm = _shiftForm;
+                if (now >= _shiftDoneAt)
+                    _shiftTo = null;
+            }
+            _morph.Tick(time, _morphForm);
+            if (_morph.Version != _floorVersion)
+            {
+                _floorVersion = _morph.Version;
+                ComputeInside();
+            }
+        }
+
+        // the game over: the floor as the map has it, and stages drawn anew for the next
+        private void ResetStage()
+        {
+            if (_morph == null || _stage == ArenaStage.ProvingGround && _shiftTo == null)
+                return;
+            _morph.Restore();
+            _stage = ArenaStage.ProvingGround;
+            _shiftTo = null;
+            _shiftForm = null;
+            _morphForm = null;
+            _stager = new ArenaStager();
+            _floorVersion = _morph.Version;
+            ComputeInside();
+        }
+
+        // /arenatest stage: the ring turns into this stage now (not in a fight)
+        public bool ForceStage(ArenaStage stage)
+        {
+            if (_morph == null || _started && !_counting)
+                return false;
+            _tested = true;
+            var index = ArenaStages.IndexOf(Math.Max(1, NextWave));
+            _stager.Set(index, stage);
+            BeginShift(stage, _stager.Form(index));
+            return true;
+        }
+
+        // the stages drawn for the next `count` tens of waves (/arenatest stages)
+        public IEnumerable<(int Wave, ArenaStage Stage)> PlannedStages(int count)
+        {
+            var from = ArenaStages.IndexOf(Math.Max(1, NextWave));
+            return Enumerable.Range(from, count).Select(i => (ArenaStages.FirstWave(i), _stager.Stage(i)));
         }
 
         // the Arena Chests: on the floor nearest a few tiles south of the middle, two tiles apart
@@ -447,6 +598,8 @@ namespace WorldServer.core.worlds.impl.doomed
                 SendVotes(player);
                 if (_started && !_counting && Wave > 0)
                     player.Client?.SendPacket(RoundMessage(ArenaRoundMessage.Begins, _fightFrom, Wave));
+                if (Stage != ArenaStage.ProvingGround)
+                    SendStage(ArenaRoundMessage.Stage, player);
                 return;
             }
             if (!VotingOpen || !Players.ContainsKey(player.Id))
@@ -471,7 +624,7 @@ namespace WorldServer.core.worlds.impl.doomed
         {
             if (!VotingOpen || CountdownCut || _nextVotes.Count(Players.ContainsKey) < NextNeeded)
                 return;
-            if (CutCountdown(3))
+            if (CutCountdown(Math.Max(3, ShiftSecondsLeft)))
                 NotifyAll(0xffff00ff, Players.Count == 1 ? "Next wave!" : "Voted: next wave!");
         }
 
@@ -620,7 +773,15 @@ namespace WorldServer.core.worlds.impl.doomed
             _middle = doors.Count == 0
                 ? new IntPoint(Map.Width / 2, Map.Height / 2)
                 : new IntPoint((int)doors.Average(d => d.At.X), (int)doors.Average(d => d.At.Y));
+            ComputeInside();
+            SetGates(false); // the doors were found shut (in the map); the inside, with them shut
+        }
 
+        // the inside of the ring as the floor is now (from the middle, gateways shut), and the floor
+        // monsters spawn on: inside, walkable, not hurting
+        private void ComputeInside()
+        {
+            var gates = _gates.ToHashSet();
             _inside = new HashSet<IntPoint> { _middle };
             var todo = new Queue<IntPoint>();
             todo.Enqueue(_middle);
@@ -640,7 +801,6 @@ namespace WorldServer.core.worlds.impl.doomed
             _floor = _inside.Where(p => !tiles[Map[p.X, p.Y].TileId].Damaging && IsPassable(p.X, p.Y, true)).ToList();
             if (_floor.Count == 0)
                 _floor.Add(_middle);
-            SetGates(false); // the doors were found shut (in the map); the inside, with them shut
         }
 
         private void SetGates(bool closed)
@@ -752,6 +912,8 @@ namespace WorldServer.core.worlds.impl.doomed
             ArenaTwist.Bounty => "Bounty",
             ArenaTwist.Blessing => "Blessing",
             ArenaTwist.Golden => "Golden",
+            ArenaTwist.Overflow => "Overflow",
+            ArenaTwist.Drought => "Drought",
             _ => "",
         };
 
@@ -792,6 +954,7 @@ namespace WorldServer.core.worlds.impl.doomed
             _untouchableMs.Clear();
 
             _golden = rounds.Any(r => r.Twist == ArenaTwist.Golden);
+            StartPickups(rounds);
             LootRate = _golden ? 1 : ArenaPools.LootRate;
 
             foreach (var r in rounds)
@@ -856,6 +1019,7 @@ namespace WorldServer.core.worlds.impl.doomed
                 e.ClasifyEnemyJson(round.Format == ArenaFormat.Horde && round.Twist == ArenaTwist.Elite ? "epic" : "rare");
             if (round.Twist == ArenaTwist.Frenzy)
                 e.ApplyConditionEffect(ConditionEffectIndex.Speedy, -1);
+            WatchDrop(e, boss);
             var defense = round.Twist == ArenaTwist.Ironclad ? IroncladDefense : 0;
             if (cap > 0 || defense > 0)
                 _tuned[e] = (cap, defense, 0);
@@ -955,7 +1119,9 @@ namespace WorldServer.core.worlds.impl.doomed
         // a game's end: its run on the season's leaderboard, and a new best announced
         private void Finish()
         {
-            if (_tested)
+            // an admin's test, or an admin-only server (Testing, playing a season not yet begun):
+            // nothing on the leaderboards
+            if (_tested || GameServer.Configuration.serverInfo.adminOnly)
             {
                 _participants.Clear();
                 return;
@@ -963,7 +1129,8 @@ namespace WorldServer.core.worlds.impl.doomed
             var db = GameServer.Database.Conn;
             var season = ArenaSeasons.Current;
             var seconds = (int)(DateTime.UtcNow - _firstWave).TotalSeconds;
-            var fell = _lastRound;
+            // the round it ended in, and on which of the ring's stages
+            var fell = _lastRound == "" ? "" : $"{_lastRound} ({ArenaStages.Title(Stage)})";
             var solo = _participants.Count == 1;
             var best = Wave >= 10 && DbArenaRuns.RankOf(db, season, Wave, seconds, solo) == 0;
             DbArenaRuns.Add(db, season, Wave, seconds, IdName, _participants, _empoweredSlain, fell);
@@ -1063,6 +1230,7 @@ namespace WorldServer.core.worlds.impl.doomed
             FindGates();
             var wasOpen = VotingOpen;
             base.UpdateLogic(ref time);
+            TickStage(time);
             PruneVotes();
             ClearLeftovers();
             if (_probe != null)
@@ -1079,6 +1247,8 @@ namespace WorldServer.core.worlds.impl.doomed
             {
                 if (_participants.Count > 0)
                     Finish();
+                ClearPickups();
+                ResetStage();
                 return;
             }
 
@@ -1112,6 +1282,10 @@ namespace WorldServer.core.worlds.impl.doomed
             if (wasOpen && !VotingOpen)
                 SendVotes(); // the votes have closed: the panel goes
 
+            // the pickups: put down while a fight runs, taken or fading any time (DoomedBattleArena.Pickups.cs)
+            if (_started)
+                TickPickups(!_counting);
+
             if (!_started || _counting)
                 return;
 
@@ -1136,13 +1310,15 @@ namespace WorldServer.core.worlds.impl.doomed
                 }
                 Wave++;
                 // each wave's fame pot, as one by one: after a combined fight, the waves it took in
-                // too; a Bounty wave's twice over
+                // too; a Bounty wave's twice over, a Drought's half again
                 var pot = 0;
                 for (; _paidWave < Wave; _paidWave++)
                 {
                     var wavePot = ArenaPools.WavePot(_paidWave + 1, Players.Count, FameRate);
                     if (_paidWave >= 1 && _planner.Round(_paidWave).Twist == ArenaTwist.Bounty)
                         wavePot *= 2;
+                    if (_paidWave >= 1 && _planner.Round(_paidWave).Twist == ArenaTwist.Drought)
+                        wavePot = (int)Math.Round(wavePot * ArenaPickups.DroughtFame);
                     pot += wavePot;
                 }
                 foreach (var p in Players.Values)
@@ -1153,6 +1329,11 @@ namespace WorldServer.core.worlds.impl.doomed
                     DoomedWorlds.Notify(p, 0xFFFF6600, "+" + mine + " Fame");
                 }
                 var ms = 6000;
+                // a new ten of waves: the ring shifts into its stage
+                var index = ArenaStages.IndexOf(Wave);
+                var form = _stager.Form(index);
+                if (form != (_shiftTo != null ? _shiftForm : _morphForm))
+                    BeginShift(_stager.Stage(index), form);
                 foreach (var p in Players.Values)
                 {
                     p.ApplyConditionEffect(ConditionEffectIndex.Invulnerable, ms);
@@ -1162,7 +1343,7 @@ namespace WorldServer.core.worlds.impl.doomed
                 }
                 _counting = true;
                 _nextVotes.Clear();
-                var gap = _skipFirstGap ? 3 : ArenaPools.WaveGapSeconds(Wave);
+                var gap = Math.Max(_skipFirstGap ? 3 : ArenaPools.WaveGapSeconds(Wave), ShiftSecondsLeft + 1);
                 _skipFirstGap = false;
                 Countdown(gap, s => NotifyAll(0xffff00ff, (s == gap ? "Wave " + Wave + " - " : "") + s + " Second" + (s == 1 ? "" : "s")), () =>
                 {

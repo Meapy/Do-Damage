@@ -242,7 +242,7 @@ fn bad_frame_length_is_an_error() {
 #[test]
 fn every_client_message_round_trips() {
     let msgs: Vec<ClientMessage> = vec![
-        Create { class_type: 782, skin_type: 0 }.into(),
+        Create { class_type: 782, skin_type: 0, flags: 1 }.into(),
         PlayerShoot { time: 1, bullet_id: 2, container_type: 3, starting_pos: WorldPos { x: 1.0, y: 2.0 }, angle: 0.5 }
             .into(),
         InvSwap {
@@ -325,7 +325,9 @@ fn collection_and_pet_pen_match_their_handlers() {
     let ServerMessage::PetPen(p) = ServerMessage::decode(139, &body).unwrap() else { panic!() };
     let g = p.grow.unwrap();
     assert_eq!((g.pet_size, g.fame, g.gold), (1, 3000, 200));
-    assert_eq!(ClientMessage::from(PetPenAct { action: 2, slot: 5 }).to_frame(), B::default().u8(2).u8(5).frame(138));
+    assert_eq!(ClientMessage::from(PetPenAct { action: 2, slot: 5, slots: Rest::default() }).to_frame(), B::default().u8(2).u8(5).frame(138));
+    // 15 feeds several slots: their count, then each slot
+    assert_eq!(ClientMessage::from(PetPenAct { action: 15, slot: 3, slots: Rest(vec![4, 9, 12]) }).to_frame(), B::default().u8(15).u8(3).u8(4).u8(9).u8(12).frame(138));
     // NexusPlacesMessage.Write: a short count of places (name, kind, x, y, icon).
     let body = B::default().i16(1).utf("Divine Forge").u8(0).f32(164.5).f32(94.5).i16(0x497a).0;
     let ServerMessage::NexusPlaces(n) = ServerMessage::decode(141, &body).unwrap() else { panic!() };
@@ -493,6 +495,12 @@ fn quest_messages_match_quest_handlers() {
     let b = b.u8(1);
     let ServerMessage::QuestsData(d) = ServerMessage::decode(104, &b.0).unwrap() else { panic!() };
     assert_eq!(d.arena_first, Some(true));
+    assert_eq!(d.arena_glows, None);
+    // then every ended season's glow: season, colour, held
+    let b = b.u8(2).u8(1).i32(0xFF69B4).u8(1).u8(2).i32(0x40F0FF).u8(0);
+    let ServerMessage::QuestsData(d) = ServerMessage::decode(104, &b.0).unwrap() else { panic!() };
+    let glows = d.arena_glows.as_ref().unwrap();
+    assert_eq!((glows.len(), glows[1].season, glows[1].color, glows[1].held, glows[0].held), (2, 2, 0x40F0FF, false, true));
     assert_eq!((d.now, d.rank, d.points, d.color_rank), (1_800_000_000, 1, 120, 255));
     assert_eq!((d.ranks[0].name.as_str(), d.ranks[0].color), ("Adventurer", 0xCD8A4E));
     assert_eq!((d.periods[0].rerolls_left, d.periods[0].bonus[0].item), (1, 0x0c69));
@@ -688,6 +696,12 @@ fn rally_and_guide_match_server() {
     assert_eq!((d.can_rally, d.rally_minutes, d.rally_multiplier), (Some(true), Some(30), Some(2)));
     let r = &d.rallies.as_ref().unwrap()[0];
     assert_eq!((r.key.as_str(), r.ends_at, r.by.as_str(), r.mine, r.count), ("oryx@20261019", 1_800_001_800, "Tester", true, 3));
+    // a 2.7.2 server stops there; a newer one says whether the week's rally is spent
+    assert_eq!(d.rally_spent, None);
+    let mut spent = body.clone();
+    spent.push(1);
+    let ServerMessage::CommunityData(d) = ServerMessage::decode(129, &spent).unwrap() else { panic!() };
+    assert_eq!(d.rally_spent, Some(true));
     // a server before the rally stops after the goals
     let old = B::default().i32(1_800_000_000).i32(1_800_300_000).u8(0).utf("Overdrive").u8(0).u8(0).0;
     let ServerMessage::CommunityData(d) = ServerMessage::decode(129, &old).unwrap() else { panic!() };

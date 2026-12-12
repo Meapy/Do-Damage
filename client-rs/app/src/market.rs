@@ -6,7 +6,7 @@
 //!   tier, sorted by newest, price or time left; an item's tooltip on hover; Buy asks once more
 //!   before it buys. With a 2.6.12 server: an offer below the price on any listing, bids on
 //!   auctions (and Buy now at their buy-now price), and each item's average sale price.
-//! - Wanted: everyone's buy orders, each sold to from the inventory in two clicks, and a form to
+//! - Wanted: everyone's buy orders, each sold to from the inventory (else the vault) in two clicks, and a form to
 //!   post one (any tradeable item, found by name, so many at a price each, paid up front).
 //! - Sell: pick an item from the inventory or the vault, set a price (or an auction's starting
 //!   bid and buy-now price) and how long it lasts (1, 3 or 7 days); the window shows what you get
@@ -63,8 +63,8 @@ pub enum Act {
     Decline(i32),
     /// Post a buy order: so many of an item at a price each, for so long.
     Order { item: u16, price: i32, qty: i16, hours: i32, gold: bool },
-    /// Sell this inventory slot's item to a buy order, at the price we saw.
-    Fill(i32, u8, i32),
+    /// Sell this inventory slot's (or vault chest slot's) item to a buy order, at the price we saw.
+    Fill(i32, Pick, i32),
     CancelOrder(i32),
     /// An item's last sales (`MarketPrices`).
     Prices(u16),
@@ -158,7 +158,7 @@ const FOUND: usize = 8;
 
 /// An item that can be listed: an inventory slot, or a vault chest's slot.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Pick {
+pub enum Pick {
     Inv(u8),
     Vault(i32, u8),
 }
@@ -191,6 +191,8 @@ enum Hit {
     Focus(Focus),
     Category(Category),
     Tier(Tier),
+    /// Show only what our class can wear; again, everything.
+    Equipable,
     /// Show only this kind of sale; again, both.
     Sale(Sale),
     Sort(Sort),
@@ -225,8 +227,8 @@ enum Hit {
     OrderDays(u8),
     OrderCurrency(bool),
     PostOrder,
-    /// Sell to a buy order from this inventory slot; cancel our own.
-    Fill(i32, u8),
+    /// Sell to a buy order from this inventory or vault slot; cancel our own.
+    Fill(i32, Pick),
     CancelOrder(i32),
     /// Show only the buy orders we can sell to.
     Fillable,
@@ -315,6 +317,9 @@ pub struct Market {
     unsupported: bool,
     category: Category,
     tier: Tier,
+    /// Only what our class can wear, and the slot types its equipment slots take.
+    equipable: bool,
+    equip_slots: Vec<i32>,
     sale: Sale,
     sort: Sort,
     kinds: HashMap<i32, Category>,
@@ -522,7 +527,12 @@ impl Market {
             return Vec::new();
         }
         if std::mem::take(&mut self.fresh) {
-            return self.ask(now, false);
+            let mut acts = self.ask(now, false);
+            if self.uses_vault() {
+                self.vault_asked = true;
+                acts.push(Act::Vault);
+            }
+            return acts;
         }
         if self.waiting && now - self.asked > NO_ANSWER {
             self.waiting = false;
@@ -554,6 +564,12 @@ impl Market {
     /// Whether `--type` goes in now: into the price, once on the Sell tab.
     pub fn takes_typing(&self) -> bool {
         self.loaded && self.tab == Tab::Sell
+    }
+
+    /// Whether the tab shown sells from the vault: the Sell tab set to it, or the Wanted tab
+    /// (a buy order is sold to from the inventory, else the vault).
+    fn uses_vault(&self) -> bool {
+        (self.tab == Tab::Sell && self.from_vault) || (self.tab == Tab::Wanted && self.deals)
     }
 
     /// Whether the window wants the vault's contents (selling from the vault).
@@ -650,7 +666,7 @@ impl Market {
                     if matches!(self.focus, Focus::Offer | Focus::Buyout) {
                         self.focus = self.default_focus();
                     }
-                    if self.from_vault {
+                    if self.uses_vault() {
                         self.vault_asked = true;
                         let mut acts = self.ask(self.now, true);
                         acts.push(Act::Vault);
@@ -737,6 +753,11 @@ impl Market {
         }
     }
 
+    /// Whether the equipable filter lets an item of this slot type through.
+    fn equip_shown(&self, slot: i32) -> bool {
+        !self.equipable || (slot != 0 && self.equip_slots.contains(&slot))
+    }
+
     /// The listings that pass the search and filters, in order.
     fn refilter(&mut self, data: &GameData) {
         let q = self.query.trim().to_lowercase();
@@ -751,6 +772,9 @@ impl Market {
                     return false;
                 }
                 let slot = d.xml.int("SlotType", 0);
+                if !self.equip_shown(slot) {
+                    return false;
+                }
                 let cat = self.kinds.get(&slot).copied().unwrap_or(Category::Other);
                 if self.category != Category::All && cat != self.category {
                     return false;
@@ -804,7 +828,7 @@ impl Market {
                 self.offering = None;
                 self.bids_for = None;
                 self.focus = self.default_focus();
-                if t == Tab::Sell && self.from_vault {
+                if self.uses_vault() {
                     self.vault_asked = true;
                     return vec![Act::Vault];
                 }
@@ -818,6 +842,11 @@ impl Market {
             }
             Hit::Tier(t) => {
                 self.tier = t;
+                self.dirty = true;
+                self.row = 0;
+            }
+            Hit::Equipable => {
+                self.equipable = !self.equipable;
                 self.dirty = true;
                 self.row = 0;
             }
@@ -970,11 +999,11 @@ impl Market {
                 }
                 return vec![Act::Order { item, price, qty: self.order_qty.max(1) as i16, hours: self.order_days as i32 * 24, gold: self.order_gold }];
             }
-            Hit::Fill(id, slot) => {
+            Hit::Fill(id, from) => {
                 let Some(o) = self.orders.iter().find(|o| o.id == id) else { return Vec::new() };
                 let price = o.price;
                 if self.confirmed(Confirm::Fill(id)) {
-                    return vec![Act::Fill(id, slot, price)];
+                    return vec![Act::Fill(id, from, price)];
                 }
             }
             Hit::CancelOrder(id) => return vec![Act::CancelOrder(id)],
@@ -1089,6 +1118,7 @@ impl Market {
 
     fn field(ui: &mut Ui, r: [f32; 4], text: &str, placeholder: &str, focused: bool, s: f32, now: i32) {
         ui.field_box(r, focused, s);
+        crate::textedit::boxes::shown(r, text, false, false);
         let fs = (14.0 * s).round();
         let ty = r[1] + (r[3] - fs * 1.22) / 2.0;
         if text.is_empty() && !focused {
@@ -1154,14 +1184,21 @@ impl Market {
                 self.dirty = true;
             }
         }
+        // the equipable filter follows the character we play
+        if let Some(m) = me {
+            let slots: Vec<i32> = crate::hud::class_slot_types(ui.data.objects.get(&m.object_type)).into_iter().take(4).collect();
+            if slots != self.equip_slots {
+                self.equip_slots = slots;
+                self.dirty = self.dirty || self.equipable;
+            }
+        }
         if self.dirty {
             let data = ui.data;
             self.refilter(data);
         }
         self.want_sales = None;
         let (dw, dh) = (960.0, 640.0);
-        let s = lay.s * (lay.view_w() * 0.96 / (dw * lay.s)).min(lay.h * 0.96 / (dh * lay.s)).min(1.0);
-        let r = [((lay.view_w() - dw * s) / 2.0).round(), ((lay.h - dh * s) / 2.0).round(), dw * s, dh * s];
+        let (s, r) = lay.window(dw, dh, 0.96);
         self.rect = Some(r);
         theme::panel(ui.renderer, r, s);
         let font = |size: f32| (size * s).round().max(9.0);
@@ -1258,7 +1295,6 @@ impl Market {
 
         if let Some((item, imprints, note)) = self.hover.clone() {
             let mut lines = crate::hud::item_tooltip_imprinted(ui.data, item, me, SlotKind::Shop, imprints);
-            lines.extend(crate::hud::imprint_lines(ui.data, item, imprints, me));
             if !note.is_empty() {
                 lines.push(crate::hud::Line::gap());
                 for part in note.split('\n') {
@@ -1302,6 +1338,7 @@ impl Market {
         }
         let tiers: Vec<(Hit, &str, bool)> = TIERS.iter().map(|&(t, l)| (Hit::Tier(t), tr(l), t == self.tier)).collect();
         let x = self.chips(ui, b[0], b[1] + 42.0 * s, &tiers, s, mouse);
+        let x = self.chips(ui, x + 10.0 * s, b[1] + 42.0 * s, &[(Hit::Equipable, tr("Equipable"), self.equipable)], s, mouse);
         // the sort chips start after the label, however long it is in this language
         let sort_w = ui.measure(tr("Sort"), font(12.0), true);
         ui.label(tr("Sort"), x + 10.0 * s, b[1] + 46.0 * s, font(12.0), true, color::TEXT_MUTED);
@@ -1636,6 +1673,15 @@ impl Market {
         }
     }
 
+    /// Where we'd sell a buy order's item from: the first inventory slot holding one, else the
+    /// first vault slot.
+    fn fill_from(&self, inv: &[(u8, i32)], item: i32) -> Option<Pick> {
+        inv.iter()
+            .find(|&&(_, i)| i == item)
+            .map(|&(slot, _)| Pick::Inv(slot))
+            .or_else(|| self.vault.iter().find(|v| v.2 == item).map(|v| Pick::Vault(v.0, v.1)))
+    }
+
     /// The inventory slots holding each item type (4-19), for selling to buy orders.
     fn inventory(me: Option<&GameObj>) -> Vec<(u8, i32)> {
         let Some(me) = me else { return Vec::new() };
@@ -1649,8 +1695,8 @@ impl Market {
         let inv = Self::inventory(me);
         let left_w = b[2] * 0.58;
         // The buy orders.
-        let fillable = |o: &MarketOrder| inv.iter().find(|&&(_, i)| i == o.item_type as i32).map(|&(slot, _)| slot);
-        let orders: Vec<(MarketOrder, Option<u8>)> = self
+        let fillable = |o: &MarketOrder| self.fill_from(&inv, o.item_type as i32);
+        let orders: Vec<(MarketOrder, Option<Pick>)> = self
             .orders
             .iter()
             .filter(|o| !self.fillable_only || (fillable(o).is_some() && !self.is_me(&o.buyer)))
@@ -1682,7 +1728,10 @@ impl Market {
             let text_w = rr[2] - (tx - rr[0]) - 230.0 * s;
             let wanted = (o.qty - o.filled).max(0);
             ui.label_fit(&name_of(ui.data, o.item_type as i32), tx, rr[1] + 6.0 * s, text_w, font(14.0), true, color::TEXT);
-            let sub = tn!(wanted, "{buyer} wants {n} more · {time} left|{buyer} wants {n} more · {time} left", buyer = o.buyer, time = left(o.end as i64 - snow));
+            let mut sub = tn!(wanted, "{buyer} wants {n} more · {time} left|{buyer} wants {n} more · {time} left", buyer = o.buyer, time = left(o.end as i64 - snow));
+            if matches!(slot, Some(Pick::Vault(..))) && !self.is_me(&o.buyer) {
+                sub = format!("{sub} · {}", tr("yours is in your vault"));
+            }
             ui.label_fit(&sub, tx, rr[1] + 26.0 * s, text_w, font(12.0), false, color::TEXT_MUTED);
             let price = amount(o.price, gold);
             let pw = ui.measure(&price, font(15.0), true);
@@ -2382,6 +2431,19 @@ mod tests {
     }
 
     #[test]
+    fn equipable_shows_only_what_our_class_wears_and_a_second_click_shows_everything() {
+        let mut m = Market { open: true, equip_slots: vec![1, 11, 6, 9], ..Default::default() };
+        assert!(m.equip_shown(3) && m.equip_shown(0));
+        hit(&mut m, Hit::Equipable);
+        assert!(m.equipable && m.dirty);
+        // a sword and the class's ring show; a dagger and untyped items (potions) don't
+        assert!(m.equip_shown(1) && m.equip_shown(9));
+        assert!(!m.equip_shown(2) && !m.equip_shown(0));
+        hit(&mut m, Hit::Equipable);
+        assert!(!m.equipable && m.equip_shown(2));
+    }
+
+    #[test]
     fn browse_shows_only_auctions_or_only_fixed_prices_and_a_second_click_shows_both() {
         let mut m = Market { open: true, ..Default::default() };
         let auction = MarketAuction { auction: true, buyout: 0, top_bid: 0, top_bidder: String::new(), bids: 0, offers: false };
@@ -2469,8 +2531,15 @@ mod tests {
         hit(&mut m, Hit::OrderCurrency(true));
         assert_eq!(hit(&mut m, Hit::PostOrder), vec![Act::Order { item: 0x0a02, price: 250, qty: 5, hours: 72, gold: true }]);
         // selling to an order: at its price, the second click
-        assert!(hit(&mut m, Hit::Fill(7, 6)).is_empty());
-        assert_eq!(hit(&mut m, Hit::Fill(7, 6)), vec![Act::Fill(7, 6, 300)]);
+        assert!(hit(&mut m, Hit::Fill(7, Pick::Inv(6))).is_empty());
+        assert_eq!(hit(&mut m, Hit::Fill(7, Pick::Inv(6))), vec![Act::Fill(7, Pick::Inv(6), 300)]);
+        // or from the vault, when the inventory has none
+        assert!(m.fill_from(&[(5, 0x0a02)], 0x0a01).is_none());
+        m.vault = vec![(2, 3, 0x0a01, [0; 4])];
+        assert_eq!(m.fill_from(&[(5, 0x0a02)], 0x0a01), Some(Pick::Vault(2, 3)));
+        assert_eq!(m.fill_from(&[(5, 0x0a01)], 0x0a01), Some(Pick::Inv(5)));
+        hit(&mut m, Hit::Fill(7, Pick::Vault(2, 3)));
+        assert_eq!(hit(&mut m, Hit::Fill(7, Pick::Vault(2, 3))), vec![Act::Fill(7, Pick::Vault(2, 3), 300)]);
         assert!(hit(&mut m, Hit::Accept(9)).is_empty());
         assert_eq!(hit(&mut m, Hit::Accept(9)), vec![Act::Accept(9, 450)]);
         assert_eq!(hit(&mut m, Hit::Decline(9)), vec![Act::Decline(9)]);

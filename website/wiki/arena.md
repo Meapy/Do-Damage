@@ -1,0 +1,104 @@
+---
+title: The Arena and the Crucible
+nav: 36
+section: The Nexus
+icon: Battle Arena Portal
+summary: The Do Damage Arena, waves of bosses from every dungeon that get harder until everyone falls, and the Crucible, a five-floor boss tower.
+blurb: Endless waves of bosses, and a five-floor boss tower.
+---
+## The Arena
+
+Waves of bosses and their monsters, harder each time, until everyone has fallen. Walk into the sand
+pit in the Nexus's shrine of realm portals, or type `/arena`. Everyone who goes in before the
+countdown ends plays the same game. `/arenas` lists the games running.
+
+**How it goes:**
+
+- Each wave is a **round** taken from a dungeon or a corner of the realm: its boss and its monsters.
+  The early waves are realm bosses; by wave 30 you're fighting Oryx 2 and 3, and from wave 40 Oryx 4
+  and the Ascended God.
+- A round can come in another shape: a **Horde** of monsters, a **Clash** of two dungeons, a **Boss
+  Rush** of three bosses in a row. Every tenth wave is a **Showdown**, such as the Godlands' four
+  gods at once.
+- From wave 6 a round may have a **twist**: Elite bosses, a Swarm, Ironclad monsters, a Bounty of
+  double fame and more. From wave 11 also an **Overflow** (a pickup every 8 seconds) or a
+  **Drought** (no pickups, and half again the fame).
+- Between waves, vote **Next wave** to start sooner (or type **GO**), or vote to **combine** the next
+  waves into one fight.
+
+### Season 3: the Shifting Ring
+
+The Arena floats in the sky. Waves 1 to 10 are fought on the **Proving Ground**, the old ring. Then
+in the break before every eleventh wave (11, 21, 31 and on) the floor inside the walls breaks up
+and builds itself again as a new **stage**, named on screen with what to watch out for. No stage
+comes twice until its tier has all been played, and each is laid out afresh every time.
+
+| Waves | Stages |
+|---|---|
+| 11 to 30 | the Shattered Isles, the Crossroads, the Bloom, the Twin Moons, the Colonnade, the Orbits, the Courtyard |
+| 31 to 50 | the Molten Cross, the Tidal Ring, the Frostglass, the Lava Rivers, the Ember Steps, the Marsh, the Glacier Maze |
+| 51 to 70 | the Narrow Halo, the Serpent Coil, the Shattered Crown, the Galaxy, the Needle, the Broken Rim, the Archipelago |
+| 71 on | the last two tiers together |
+
+### Pickups
+
+During a fight a **pickup** appears in a column of light: 8 seconds in, then every 20 to 30
+seconds, never close to anyone. Bosses drop one 1 time in 4, elite monsters 1 in 15, and every
+Showdown opens with a legendary one in the middle. A pickup fades after 20 seconds (it blinks
+for the last 5). Walk over it and its power is yours for a while: your powers show along the
+bottom of the screen with their time left. You can hold only one rare, cursed or legendary power
+at a time; a new one replaces it. Each stage favours a power of its own.
+
+| Power | Rarity | Lasts | What it does |
+|---|---|---|---|
+| Ember Heart | Common | 12 s | Berserk, and a trail of fire behind you that burns monsters |
+| Stormcaller | Common | 12 s | Every fourth hit sends chain lightning to the three nearest monsters |
+| Quicksilver | Common | 10 s | Speedy, and nothing slows or paralyzes you |
+| Vampiric Fang | Common | 12 s | Heals you for 4% of the damage you deal |
+| Frost Crown | Common | 12 s | Your hits slow what they hit |
+| Titan's Blood | Rare | 12 s | Half again your size, Armored, monsters you touch knocked back |
+| Phantom Veil | Rare | 6 s | Invisible; your next hit after it ends deals triple |
+| Mirror Shard | Rare | 15 s | A copy of you fights beside you, at half damage |
+| Overcharge | Rare | 10 s | Your ability costs no mana and has no cooldown |
+| Golden Idol | Rare | 20 s | Double fame from kills, and full loot |
+| Gambler's Skull | Cursed | 15 s | You deal double damage, and take double damage |
+| Aegis Altar | Legendary | 10 s | A dome where you stand: everyone inside takes half damage |
+| Chrono Hourglass | Legendary | 8 s | Every monster in the ring is slowed |
+| Starfall | Legendary | 10 s | Meteors fall on the monsters round you |
+
+Before wave 11 only common pickups appear; rare ones from wave 11; cursed and legendary ones
+from wave 21, more often the further the run goes.
+
+**What's at stake:** nothing. Fall in the Arena and you're sent back to the Nexus with your
+character and gear, so loot is halved there. Fame comes after every wave. The best runs of the season (Season 3, the Shifting Ring) go on the Arena leaderboards, solo and
+group, in the [Hall of Champions](champions.html).
+
+**Season glows:** when a season ends, everyone in its #1 solo run and its #1 group run may glow
+in that season's colour for good, picked under Glow in the Customize window: Season 1's hot pink,
+Season 2's ghostly cyan, and a new colour for each season after.
+
+## The Crucible
+
+A tower of five floors, each with one champion and no waves: up to four of you climb together.
+
+- **Who:** anyone who has reached **wave 50 of the Arena**, or has a Gilded [Realm Pass](realm-pass.html).
+- **How often:** one climb a day, two with the Gilded pass. A new day starts at midnight UTC.
+- **Where:** the portal across Realm 2's vortex from the Arena pit, or `/crucible`.
+  `/crucible status` says whether you can go and how many climbs you have left.
+
+The climb starts a minute after the first player arrives, or sooner if someone says **GO**. After
+that, nobody else can join. Each extra player only adds about a sixth to a champion's health, so
+bring friends.
+
+| Floor | Champion |
+|---|---|
+| I. The Iron Bastion | Ferrogrim, the Iron Warden |
+| II. The Drowned Sanctum | Nerissa, the Tidecaller |
+| III. The Ember Foundry | Pyrrhax, the Forge Tyrant |
+| IV. The Clockwork Orrery | Chronarch, the Hour Thief |
+| V. The Apex | Vaelith, the Crucible Sovereign |
+
+Each champion fights in phases, called out on screen. Beat one and you're healed, then the path to
+the next floor builds itself out of the sky. Fall and you're sent back to the Nexus, alive, but your
+climb is over. The champions drop white bags and pets of their own (1 in 200),
+and the best climbs go on the Crucible leaderboards.

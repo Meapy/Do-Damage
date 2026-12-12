@@ -76,6 +76,8 @@ pub enum CharFilter {
     All,
     Maxed,
     NotMaxed,
+    /// Hard Mode characters only.
+    Hard,
 }
 
 /// The order of the character list.
@@ -140,6 +142,7 @@ pub fn shown_chars<'a>(data: &bsk_data::GameData, chars: &'a [CharSummary], sear
             CharFilter::All => true,
             CharFilter::Maxed => maxed(c) == 8,
             CharFilter::NotMaxed => maxed(c) < 8,
+            CharFilter::Hard => c.hard_mode,
         })
         .collect();
     match sort {
@@ -152,14 +155,22 @@ pub fn shown_chars<'a>(data: &bsk_data::GameData, chars: &'a [CharSummary], sear
     out
 }
 
-/// The legends' time spans: (id for the server, label). The last two aren't time spans of
-/// `/fame/list`: "recent" is the server's latest deaths (`/fame/recent`), "saved" its latest
-/// deaths saved by an amulet or a ring's Guardian Angel (`/fame/saved`).
-pub const TIMESPANS: [(&str, &str); 5] =
-    [("week", mark("This week")), ("month", mark("This month")), ("all", mark("All time")), ("recent", mark("Recent Deaths")), ("saved", mark("Deaths Saved"))];
-/// The Recent Deaths and Deaths Saved tabs' places in `TIMESPANS`.
-pub const RECENT: usize = 3;
-pub const SAVED: usize = 4;
+/// The legends' time spans: (id for the server, label). "hard" is Hard Mode's legends of all time
+/// (`/fame/list`'s Hard Mode board). The last two aren't time spans of `/fame/list`: "recent" is
+/// the server's latest deaths (`/fame/recent`), "saved" its latest deaths saved by an amulet or a
+/// ring's Guardian Angel (`/fame/saved`).
+pub const TIMESPANS: [(&str, &str); 6] = [
+    ("week", mark("This week")),
+    ("month", mark("This month")),
+    ("all", mark("All time")),
+    ("hard", mark("Hard Mode")),
+    ("recent", mark("Recent Deaths")),
+    ("saved", mark("Deaths Saved")),
+];
+/// The Hard Mode, Recent Deaths and Deaths Saved tabs' places in `TIMESPANS`.
+pub const HARD: usize = 3;
+pub const RECENT: usize = 4;
+pub const SAVED: usize = 5;
 /// What a death saved is drawn in: the gold of a holy light.
 pub const SAVED_GOLD: u32 = 0xFFD86A;
 
@@ -184,6 +195,8 @@ enum Confirm {
     BuySkin(u16),
     /// Unlink the account from its Discord account.
     Unlink,
+    /// Make a Hard Mode character of this class.
+    Hard(u16),
 }
 
 /// What can be clicked.
@@ -206,6 +219,8 @@ enum Target {
     Skin(u16),
     /// A free skin the account hasn't taken yet: taken at a click.
     FreeSkin(u16),
+    /// The class page's switch: Hard Mode (true) or not.
+    Mode(bool),
     Create,
     BuySlot,
     ToLegends,
@@ -259,8 +274,8 @@ pub enum Action {
     SignIn,
     Register,
     Play(i32),
-    /// Make a character of this class, with this skin (0 for none).
-    Create(u16, u16),
+    /// Make a character of this class, with this skin (0 for none); Hard Mode or not.
+    Create(u16, u16, bool),
     Delete(i32),
     Logout,
     /// Buy a character slot, with gold (true) or fame.
@@ -317,6 +332,8 @@ pub struct Front {
     confirm: Option<Confirm>,
     /// The skin picked on a class's page (0: the class's own look).
     pub skin: u16,
+    /// Hard Mode picked on a class's page.
+    pub hard: bool,
     /// The legends shown, and which time span.
     pub legends: Option<Vec<Legend>>,
     pub timespan: usize,
@@ -398,6 +415,7 @@ impl Default for Front {
             server: 0,
             confirm: None,
             skin: 0,
+            hard: false,
             legends: None,
             timespan: 0,
             recent: None,
@@ -772,6 +790,7 @@ impl Front {
             Target::NewChar => self.show(Screen::NewChar),
             Target::Class(t) => {
                 self.skin = 0;
+                self.hard = false;
                 self.show(Screen::Class(t));
             }
             Target::Skin(t) => {
@@ -783,9 +802,14 @@ impl Front {
                 }
             }
             Target::FreeSkin(t) => return Some(Action::BuySkin(t)),
+            Target::Mode(hard) => self.hard = hard,
             Target::Create => {
                 if let Screen::Class(class) = self.screen {
-                    return Some(Action::Create(class, self.skin));
+                    if self.hard {
+                        self.confirm = Some(Confirm::Hard(class));
+                    } else {
+                        return Some(Action::Create(class, self.skin, false));
+                    }
                 }
             }
             Target::BuySlot => self.confirm = Some(Confirm::BuySlot),
@@ -861,6 +885,7 @@ impl Front {
             Confirm::BuySlot => Some(Action::BuySlot(false)),
             Confirm::BuySkin(t) => Some(Action::BuySkin(t)),
             Confirm::Unlink => Some(Action::DiscordUnlink),
+            Confirm::Hard(class) => Some(Action::Create(class, self.skin, true)),
         }
     }
 
@@ -965,6 +990,7 @@ impl Front {
         let focused = self.focus == i;
         ui.field_box(r, focused, s);
         let field = &self.fields[i];
+        crate::textedit::boxes::shown(r, &field.text, Self::field_is_secret(i), false);
         let ty = r[1] + (r[3] - fsize * 1.22) / 2.0;
         let (left, room) = (r[0] + 12.0 * s, width - 24.0 * s);
         // the search is always being typed in: its placeholder shows while it's empty, the cursor
@@ -1207,8 +1233,10 @@ impl Front {
         let v = rank.to_string();
         ui.label(&v, rx, 42.0 * s, size, true, color::TEXT);
         let vw = ui.measure(&v, size, true);
-        stars::icon(ui.renderer, rx + vw + 11.0 * s, 42.0 * s + size * 0.55, s, stars::color(rank, classes));
-        let rank_r = [x, 38.0 * s, rx + vw + 20.0 * s - x, size * 1.6];
+        let (hard_marks, hard_stage) = stars::account_hard(&list, classes);
+        let look = stars::HardLook::new(hard_marks, hard_stage, classes);
+        stars::icon_hard(ui.renderer, rx + vw + 15.0 * s, 42.0 * s + size * 0.55, s, stars::color(rank, classes), look);
+        let rank_r = [x, 38.0 * s, rx + vw + 26.0 * s - x, size * 1.6];
         // Fame and gold (`CreditDisplay`), one above the other, right-aligned in the corner.
         let money = (16.0 * s).round();
         let mut money_w: f32 = 0.0;
@@ -1259,7 +1287,7 @@ impl Front {
         let tools_w = fit.min(list.chars.len() + 1).max(1) as f32 * (cw + gap) - gap;
         let tools_x = (w - tools_w) / 2.0;
         let chip_s = (13.0 * s).round().max(9.0);
-        let filters = [(CharFilter::All, tr("chars::All")), (CharFilter::Maxed, "8/8"), (CharFilter::NotMaxed, tr("Not 8/8"))];
+        let filters = [(CharFilter::All, tr("chars::All")), (CharFilter::Maxed, "8/8"), (CharFilter::NotMaxed, tr("Not 8/8")), (CharFilter::Hard, tr("Hard Mode"))];
         let chip_w = |ui: &mut Ui, t: &str| ui.measure(t, chip_s, true) + 22.0 * s;
         let sort_label = tf!("Sort: {order}", order = self.char_sort.label());
         let chips_w = filters.iter().map(|(_, t)| chip_w(ui, t) + 6.0 * s).sum::<f32>() + 12.0 * s + chip_w(ui, &sort_label);
@@ -1384,7 +1412,8 @@ impl Front {
         let hw = ui.measure(hint, hs, false);
         ui.label(hint, (w - hw) / 2.0, h - hs * 2.2, hs, false, color::TEXT_MUTED);
         if inside(rank_r, mouse) && self.confirm.is_none() {
-            rank_tooltip(ui, rank, classes, (rank_r[0], rank_r[1] + rank_r[3] + 6.0 * s), s);
+            let hard = stars::account_hard(&list, classes);
+            rank_tooltip(ui, rank, classes, hard, (rank_r[0], rank_r[1] + rank_r[3] + 6.0 * s), s);
         }
     }
 
@@ -1393,8 +1422,10 @@ impl Front {
         let over = inside(r, mouse) && self.confirm.is_none();
         let r = if over { [r[0], r[1] - 2.0 * s, r[2], r[3]] } else { r };
         theme::shadow(ui.renderer, r, 10.0 * s, if over { 16.0 * s } else { 9.0 * s }, if over { 0.55 } else { 0.4 });
-        let edge = if over { color::ACCENT } else { color::BORDER_HI };
-        theme::frame(ui.renderer, r, 10.0 * s, s.max(1.0), (edge, 1.0), ((color::PANEL_TOP, 0.95), (color::PANEL_BOTTOM, 0.97)));
+        // a Hard Mode character: a red edge, darker red within
+        let edge = if c.hard_mode { HARD_RED } else if over { color::ACCENT } else { color::BORDER_HI };
+        let fill = if c.hard_mode { ((0x2A1618, 0.96), (0x1A0E10, 0.97)) } else { ((color::PANEL_TOP, 0.95), (color::PANEL_BOTTOM, 0.97)) };
+        theme::frame(ui.renderer, r, 10.0 * s, if c.hard_mode && over { (2.0 * s).max(1.5) } else { s.max(1.0) }, (edge, 1.0), fill);
         self.targets.push((Target::Char(c.id), r));
         // The portrait in a dark well.
         let well = [r[0] + 10.0 * s, r[1] + 10.0 * s, r[3] - 20.0 * s, r[3] - 20.0 * s];
@@ -1408,12 +1439,24 @@ impl Front {
         let name = class.map_or(tr("Unknown"), |d| d.display_id.as_str());
         let ns = (18.0 * s).round();
         ui.label(name, tx, r[1] + 9.0 * s, ns, true, color::TEXT);
+        let mut pill_x = tx + ui.measure(name, ns, true) + 8.0 * s;
+        // Hard Mode: a red pill with a spiked star
+        if c.hard_mode {
+            let t = tr("Hard Mode");
+            let ps = (11.0 * s).round().max(8.0);
+            let pw = ui.measure(t, ps, true) + 26.0 * s;
+            let pill = [pill_x, r[1] + 11.0 * s, pw, ps * 1.45];
+            theme::fill(ui.renderer, pill, pill[3] / 2.0, HARD_RED, 0.95);
+            stars::icon_hard(ui.renderer, pill[0] + 9.0 * s, pill[1] + pill[3] / 2.0, s * 0.55, 0xFFFFFF, stars::HardLook::iron(2));
+            ui.label(t, pill[0] + 18.0 * s, pill[1] + (pill[3] - ps * 1.22) / 2.0, ps, true, 0xFFFFFF);
+            pill_x += pw + 6.0 * s;
+        }
         // how many of its 8 stats are at the maximum: a gold pill at 8/8
         if let Some(n) = maxed_stats(ui.data, c) {
             let t = format!("{n}/8");
             let ps = (11.0 * s).round().max(8.0);
             let pw = ui.measure(&t, ps, true) + 12.0 * s;
-            let pill = [tx + ui.measure(name, ns, true) + 8.0 * s, r[1] + 11.0 * s, pw, ps * 1.45];
+            let pill = [pill_x, r[1] + 11.0 * s, pw, ps * 1.45];
             let full = n == 8;
             theme::fill(ui.renderer, pill, pill[3] / 2.0, if full { color::GOLD } else { color::CHIP }, if full { 0.95 } else { 1.0 });
             ui.label(&t, pill[0] + 6.0 * s, pill[1] + (pill[3] - ps * 1.22) / 2.0, ps, true, if full { 0x2A1A08 } else { color::TEXT_DIM });
@@ -1442,12 +1485,23 @@ impl Front {
         // The class quest it's working on (`makeTagline`): its fame of the next one's.
         let size = (12.0 * s).round();
         let qy = r[1] + r[3] - 24.0 * s;
-        let quest = match stars::next_star_fame(best, c.fame) {
-            Some(next) => tf!("Class Quest: {fame} of {next} Fame", fame = c.fame, next),
-            None => tr("Class Quests completed").to_owned(),
-        };
-        theme::star(ui.renderer, tx + 7.0 * s, qy + size * 0.6, 7.0 * s, stars::GREY);
-        ui.label(&quest, tx + 18.0 * s, qy, size, false, stars::GREY);
+        if c.hard_mode {
+            // a Hard Mode character works on its class's Hard Mode marks
+            let hard_best = self.list.as_ref().and_then(|l| l.hard_best.get(&c.object_type).copied()).unwrap_or(0).max(c.fame);
+            let quest = match stars::next_hard_mark(hard_best) {
+                Some(next) => tf!("Hard Mode mark: {fame} of {next} Fame", fame = c.fame, next),
+                None => tr("Every Hard Mode mark: Ironclad").to_owned(),
+            };
+            stars::icon_hard(ui.renderer, tx + 7.0 * s, qy + size * 0.6, s * 0.75, stars::GREY, stars::HardLook::iron(1));
+            ui.label(&quest, tx + 18.0 * s, qy, size, false, HARD_RED);
+        } else {
+            let quest = match stars::next_star_fame(best, c.fame) {
+                Some(next) => tf!("Class Quest: {fame} of {next} Fame", fame = c.fame, next),
+                None => tr("Class Quests completed").to_owned(),
+            };
+            theme::star(ui.renderer, tx + 7.0 * s, qy + size * 0.6, 7.0 * s, stars::GREY);
+            ui.label(&quest, tx + 18.0 * s, qy, size, false, stars::GREY);
+        }
         // Delete, top right, only under the mouse.
         let d = [r[0] + r[2] - 30.0 * s, r[1] + 6.0 * s, 24.0 * s, 24.0 * s];
         if over || inside(d, mouse) {
@@ -1559,6 +1613,12 @@ impl Front {
                 tr("Unlink"),
                 Kind::Danger,
             ),
+            Confirm::Hard(class) => (
+                tf!("Create a Hard Mode {class}?", class = ui.data.objects.get(&class).map_or(tr("character"), |d| d.display_id.as_str())),
+                tr("Its death is final, and it can never stop being Hard Mode.").to_owned(),
+                tr("Create"),
+                Kind::Danger,
+            ),
         };
         // Only the dialog's buttons answer while it's up.
         self.targets.clear();
@@ -1635,7 +1695,7 @@ impl Front {
         let text_h: f32 = text.iter().map(|l| if l.is_some() { size * 1.3 } else { size * 0.5 }).sum();
         // The portrait's well, square, smaller when the text needs the room above Create.
         let goal_h = if next_goal.is_some() { 18.0 * s } else { 0.0 };
-        let room = left[1] + left[3] - 70.0 * s - (left[1] + 64.0 * s + 42.0 * s + 40.0 * s + goal_h + 12.0 * s) - text_h;
+        let room = left[1] + left[3] - 70.0 * s - 46.0 * s - (left[1] + 64.0 * s + 42.0 * s + 40.0 * s + goal_h + 12.0 * s) - text_h;
         let side = room.clamp(110.0 * s, left[2] - 44.0 * s);
         let well = [left[0] + 22.0 * s + (left[2] - 44.0 * s - side) / 2.0, left[1] + 64.0 * s, side, side];
         theme::rounded(ui.renderer, well, 10.0 * s, (color::FIELD, 0.9), (color::INSET_TOP, 0.9));
@@ -1666,7 +1726,16 @@ impl Front {
                 None => y += size * 0.5,
             }
         }
-        self.button(ui, Target::Create, [left[0] + 22.0 * s, left[1] + left[3] - 62.0 * s, left[2] - 44.0 * s, 44.0 * s], tr("Create character"), Kind::Primary, s, mouse);
+        // Normal or Hard Mode, then Create
+        let sw_r = [left[0] + 22.0 * s, left[1] + left[3] - 108.0 * s, left[2] - 44.0 * s, 36.0 * s];
+        self.mode_switch(ui, sw_r, s, mouse);
+        let create_r = [left[0] + 22.0 * s, left[1] + left[3] - 62.0 * s, left[2] - 44.0 * s, 44.0 * s];
+        if self.hard {
+            let label = tf!("Create Hard Mode {class}", class = desc.display_id);
+            self.button(ui, Target::Create, create_r, &label, Kind::Danger, s, mouse);
+        } else {
+            self.button(ui, Target::Create, create_r, tr("Create character"), Kind::Primary, s, mouse);
+        }
 
         // The skins: the class's own look, then each skin.
         let x0 = left[0] + left[2] + 24.0 * s;
@@ -1694,7 +1763,9 @@ impl Front {
             let buyable = !k.owned && k.needs_level.is_none() && !k.pass;
             entries.push((k.desc.object_type, k.desc, k.owned, note, k.cost, buyable));
         }
-        let max_rows = (((left[3] - 40.0 * s) / (th_ + gap)).floor() as usize).max(1);
+        // Hard Mode's rules take the bottom of the skins' side
+        let rules_h = if self.hard { 200.0 * s } else { 0.0 };
+        let max_rows = (((left[3] - 40.0 * s - rules_h) / (th_ + gap)).floor() as usize).max(1);
         for (i, (t, d, owned, note, cost, buyable)) in entries.iter().take(cols * max_rows).enumerate() {
             let buyable = *buyable;
             let r = [x0 + (i % cols) as f32 * (tw_ + gap), left[1] + 40.0 * s + (i / cols) as f32 * (th_ + gap), tw_, th_];
@@ -1722,8 +1793,38 @@ impl Front {
                 self.targets.push((if buyable && *cost <= 0 { Target::FreeSkin(*t) } else { Target::Skin(*t) }, r));
             }
         }
+        if self.hard {
+            let rr = [x0, left[1] + left[3] - rules_h + 10.0 * s, (w - x0 - pad).min(620.0 * s), rules_h - 10.0 * s];
+            hard_rules(ui, rr, s, list.hard_best.get(&class).copied().unwrap_or(0), &desc.display_id);
+        }
         self.button(ui, Target::Back, [x0, h - 70.0 * s, 120.0 * s, 40.0 * s], tr("Back"), Kind::Secondary, s, mouse);
         self.message_line(ui, w / 2.0, h - 26.0 * s, w * 0.8, s);
+    }
+
+    /// The class page's switch: Normal or Hard Mode, two halves of one pill.
+    fn mode_switch(&mut self, ui: &mut Ui, r: [f32; 4], s: f32, mouse: (f64, f64)) {
+        theme::fill(ui.renderer, r, r[3] / 2.0, color::CHIP, 0.95);
+        let half = r[2] / 2.0;
+        for (i, (hard, label)) in [(false, tr("Normal")), (true, tr("Hard Mode"))].into_iter().enumerate() {
+            let hr = [r[0] + i as f32 * half + 3.0 * s, r[1] + 3.0 * s, half - 6.0 * s, r[3] - 6.0 * s];
+            let on = self.hard == hard;
+            let over = inside(hr, mouse) && self.confirm.is_none();
+            let fill = if on { if hard { HARD_RED } else { color::ACCENT } } else { color::SECONDARY };
+            if on || over {
+                theme::fill(ui.renderer, hr, hr[3] / 2.0, fill, 1.0);
+            }
+            let size = (14.0 * s).round();
+            let lw = ui.measure(label, size, true);
+            let mut lx = hr[0] + (hr[2] - lw) / 2.0;
+            if hard {
+                // a small spiked star before Hard Mode
+                lx += 9.0 * s;
+                stars::icon_hard(ui.renderer, lx - 11.0 * s, hr[1] + hr[3] / 2.0, s * 0.8, stars::GREY, stars::HardLook::iron(2));
+            }
+            let text = if on { if hard { 0xFFFFFF } else { color::ACCENT_TEXT } } else { color::TEXT_DIM };
+            ui.label(label, lx, hr[1] + (hr[3] - size * 1.22) / 2.0, size, true, text);
+            self.targets.push((Target::Mode(hard), hr));
+        }
     }
 
     /// The legends: the most famous characters this week, month or ever; or the server's latest
@@ -1742,11 +1843,20 @@ impl Front {
             let r = [x0 + i as f32 * (pw + 10.0 * s), pad + 46.0 * s, pw, 30.0 * s];
             let on = i == self.timespan;
             let over = inside(r, mouse);
-            theme::fill(ui.renderer, r, r[3] / 2.0, if on { color::ACCENT } else if over { color::SECONDARY } else { color::CHIP }, 0.95);
+            // Hard Mode's tab in its red, with a spiked star before its name
+            let hard = i == HARD;
+            let fill = if on { if hard { HARD_RED } else { color::ACCENT } } else if over { color::SECONDARY } else { color::CHIP };
+            theme::fill(ui.renderer, r, r[3] / 2.0, fill, 0.95);
             let size = (14.0 * s).round();
             let label = tr(label);
             let lw = ui.measure(label, size, true);
-            ui.label(label, r[0] + (r[2] - lw) / 2.0, r[1] + (r[3] - size * 1.22) / 2.0, size, true, if on { color::ACCENT_TEXT } else { color::TEXT_DIM });
+            let star_w = if hard { 16.0 * s } else { 0.0 };
+            let lx = r[0] + (r[2] - lw - star_w) / 2.0 + star_w;
+            if hard {
+                stars::icon_hard(ui.renderer, lx - 9.0 * s, r[1] + r[3] / 2.0, s * 0.7, if on { 0xFFFFFF } else { stars::GREY }, stars::HardLook::iron(2));
+            }
+            let text = if on { if hard { 0xFFFFFF } else { color::ACCENT_TEXT } } else if hard { HARD_RED } else { color::TEXT_DIM };
+            ui.label_fit(label, lx, r[1] + (r[3] - size * 1.22) / 2.0, r[2] - (lx - r[0]) - 4.0 * s, size, true, text);
             self.targets.push((Target::Timespan(i), r));
         }
         let list_r = [(w - 760.0 * s).max(16.0) / 2.0, pad + 92.0 * s, (760.0 * s).min(w - 32.0), h - pad * 2.0 - 160.0 * s];
@@ -1775,6 +1885,8 @@ impl Front {
                     tr("No one has been saved yet. An amulet that resurrects keeps you alive!")
                 } else if deaths {
                     tr("No one has died yet.")
+                } else if self.timespan == HARD {
+                    tr("No Hard Mode legends yet. Be the first!")
                 } else {
                     tr("No legends yet. Be the first!")
                 };
@@ -2777,39 +2889,164 @@ fn spinner(ui: &mut Ui, cx: f32, cy: f32, radius: f32, now: i32, s: f32) {
 }
 
 /// `RankToolTip`: the stars earned, how to earn more, and which colour each range of stars
-/// shows, in a box with its top left at `at` (kept inside the window).
-pub fn rank_tooltip(ui: &mut Ui, rank: i32, classes: i32, at: (f32, f32), s: f32) {
+/// shows, in a box with its top left at `at` (kept inside the window); then the account's Hard
+/// Mode marks, the star's shape for them and the metal ladder of its outline (`hard`: marks,
+/// stage). Everything on a row is centred on the row's middle, and the numbers sit in columns.
+pub fn rank_tooltip(ui: &mut Ui, rank: i32, classes: i32, hard: (i32, u8), at: (f32, f32), s: f32) {
     let size = (13.0 * s).round();
+    let small = (11.5 * s).round();
     let line_h = 20.0 * s;
-    let (w, h) = (250.0 * s, 64.0 * s + line_h * stars::COLORS.len() as f32);
+    let ladder_h = 46.0 * s;
+    let wardrobe_h = 20.0 * s;
+    let (w, h) = (260.0 * s, 62.0 * s + line_h * stars::COLORS.len() as f32 + 58.0 * s + ladder_h + wardrobe_h);
     let (sw, sh) = ui.renderer.size();
     let r = [at.0.min(sw as f32 - w - 4.0).max(0.0), at.1.min(sh as f32 - h - 4.0).max(0.0), w, h];
     theme::shadow(ui.renderer, r, 8.0 * s, 12.0 * s, 0.5);
     theme::frame(ui.renderer, r, 8.0 * s, s.max(1.0), (color::BORDER_HI, 0.9), ((color::PANEL_TOP, 0.97), (color::PANEL_BOTTOM, 0.98)));
-    let (x, y) = (r[0] + 10.0 * s, r[1] + 8.0 * s);
+    let (x, y) = (r[0] + 12.0 * s, r[1] + 10.0 * s);
+    let inner = w - 24.0 * s;
+    // a label whose letters are centred on `mid` (the font's capitals sit at 0.6 of its size)
+    let text_y = |mid: f32, size: f32| mid - size * 0.56;
     let earned = tf!("You have earned {rank}", rank);
-    ui.label(&earned, x, y, size, true, stars::GREY);
+    let mid = y + 9.0 * s;
+    ui.label(&earned, x, text_y(mid, size), size, true, stars::GREY);
     let ew = ui.measure(&earned, size, true);
-    theme::star(ui.renderer, x + ew + 10.0 * s, y + size * 0.62, 6.5 * s, stars::GREY);
-    ui.label(tr("You can earn more by completing Class Quests."), x, y + 22.0 * s, (11.5 * s).round(), false, color::TEXT_DIM);
-    let ly = y + 46.0 * s;
-    theme::fill(ui.renderer, [x, ly - 4.0 * s, w - 20.0 * s, s.max(1.0)], 0.0, color::BORDER, 1.0);
-    // LegendLine: a coloured star, the range, then a grey star.
+    theme::star(ui.renderer, x + ew + 11.0 * s, mid, 6.5 * s, stars::GREY);
+    ui.label_fit(tr("You can earn more by completing Class Quests."), x, text_y(y + 29.0 * s, small), inner, small, false, color::TEXT_DIM);
+    let ly = y + 44.0 * s;
+    theme::fill(ui.renderer, [x, ly, inner, s.max(1.0)], 0.0, color::BORDER, 1.0);
+    // LegendLine: a coloured star, then the range in columns: from (right-aligned), a dash, to
+    // (right-aligned), then a grey star in one column for every row
     // the same steps as `stars::color`: the most stars split into eighths, white only at the most
     let last = stars::COLORS.len() as i32 - 1;
-    let ranges: Vec<(u32, String)> = (0..=last)
+    let ranges: Vec<(u32, String, Option<String>)> = (0..=last)
         .map(|i| {
             let (lo, hi) = (stars::step_start(i, classes), stars::step_start(i + 1, classes) - 1);
-            (stars::COLORS[i as usize], if i == last { format!(": {lo}") } else { format!(": {lo} - {hi}") })
+            (stars::COLORS[i as usize], lo.to_string(), (i != last).then(|| hi.to_string()))
         })
         .collect();
-    for (i, (c, text)) in ranges.iter().enumerate() {
-        let ry = ly + 4.0 * s + i as f32 * line_h;
-        theme::star(ui.renderer, x + 7.0 * s, ry + size * 0.62, 6.5 * s, *c);
-        ui.label(text, x + 15.0 * s, ry, size, true, stars::GREY);
-        let tw = ui.measure(text, size, true);
-        theme::star(ui.renderer, x + 24.0 * s + tw, ry + size * 0.62, 6.5 * s, stars::GREY);
+    let num_w = ranges.iter().flat_map(|(_, lo, hi)| [Some(lo), hi.as_ref()]).flatten().map(|t| ui.measure(t, size, true)).fold(0.0, f32::max);
+    let dash_w = ui.measure("-", size, true);
+    let lo_right = x + 22.0 * s + num_w;
+    let dash_x = lo_right + 6.0 * s;
+    let hi_right = dash_x + dash_w + 6.0 * s + num_w;
+    let grey_x = hi_right + 14.0 * s;
+    for (i, (c, lo, hi)) in ranges.iter().enumerate() {
+        let mid = ly + 6.0 * s + line_h * (i as f32 + 0.5);
+        theme::star(ui.renderer, x + 7.0 * s, mid, 6.5 * s, *c);
+        let ty = text_y(mid, size);
+        let lw = ui.measure(lo, size, true);
+        ui.label(lo, lo_right - lw, ty, size, true, stars::GREY);
+        if let Some(hi) = hi {
+            ui.label("-", dash_x, ty, size, true, stars::GREY);
+            let hw = ui.measure(hi, size, true);
+            ui.label(hi, hi_right - hw, ty, size, true, stars::GREY);
+        }
+        theme::star(ui.renderer, grey_x, mid, 6.5 * s, stars::GREY);
     }
+    // Hard Mode marks: how many, the shape they give the star and its outline's metal
+    let hy = ly + 12.0 * s + line_h * stars::COLORS.len() as f32;
+    theme::fill(ui.renderer, [x, hy, inner, s.max(1.0)], 0.0, color::BORDER, 1.0);
+    let (marks, stage) = hard;
+    let most = classes * stars::HARD_MARKS.len() as i32;
+    let look = stars::HardLook::new(marks, stage, classes);
+    let metal = look.metal;
+    let mid = hy + 18.0 * s;
+    stars::icon_hard(ui.renderer, x + 9.0 * s, mid, s, stars::GREY, if stage > 0 { look } else { stars::HardLook::iron(1) });
+    let line = tf!("Hard Mode marks: {marks} / {most}", marks, most);
+    ui.label_fit(&line, x + 26.0 * s, text_y(mid, size), inner - 26.0 * s, size, true, HARD_RED);
+    let sub = match stars::hard_stage_name(stage) {
+        Some(shape) => tf!("Your star: {metal}, {shape}", metal = stars::metal_name(metal), shape),
+        None => tr("Earned by Hard Mode characters' base fame").to_owned(),
+    };
+    ui.label_fit(&sub, x + 26.0 * s, text_y(mid + 19.0 * s, small), inner - 26.0 * s, small, false, color::TEXT_DIM);
+    // the metal ladder: iron to platinum, each in its metal, with the marks it needs; the ones
+    // reached lit, the next marked, the rest dim
+    let ky = hy + 44.0 * s;
+    let col = inner / stars::METALS.len() as f32;
+    let label = (10.5 * s).round();
+    for m in 1..=stars::METALS.len() as u8 {
+        let cx = x + col * (m as f32 - 0.5);
+        let reached = metal >= m;
+        let next = metal + 1 == m;
+        if reached && metal == m {
+            theme::fill(ui.renderer, [cx - col / 2.0 + 2.0 * s, ky - 2.0 * s, col - 4.0 * s, ladder_h - 4.0 * s], 5.0 * s, 0xFFFFFF, 0.07);
+        }
+        let star_c = if reached { stars::GREY } else { 0x4A4A55 };
+        stars::icon_hard(ui.renderer, cx, ky + 11.0 * s, s * 0.9, star_c, stars::HardLook { stage: 1, metal: m });
+        if !reached {
+            // dim the metal it hasn't reached
+            theme::fill(ui.renderer, [cx - 11.0 * s, ky, 22.0 * s, 22.0 * s], 11.0 * s, color::PANEL_BOTTOM, if next { 0.35 } else { 0.6 });
+        }
+        let need = stars::metal_marks(m, classes);
+        let t = stars::metal_name(m);
+        let tc = if reached { color::TEXT } else if next { color::TEXT_DIM } else { color::TEXT_MUTED };
+        let tw = ui.measure(t, label, reached);
+        ui.label(t, cx - tw / 2.0, ky + 24.0 * s, label, reached, tc);
+        let n = need.to_string();
+        let nw = ui.measure(&n, label, false);
+        ui.label(&n, cx - nw / 2.0, ky + 24.0 * s + label * 1.15, label, false, if reached { HARD_RED } else { color::TEXT_MUTED });
+    }
+    // the wardrobe: every metal reached dyes any of your characters
+    let wy = ky + ladder_h + 2.0 * s;
+    ui.label_fit(tr("/hardmode dye: wear the metals you've reached"), x, text_y(wy + 6.0 * s, small), inner, small, false, color::TEXT_DIM);
+}
+
+/// Hard Mode's colour, for its badge, frames and lines (never the star's).
+pub const HARD_RED: u32 = 0xE0434B;
+
+/// What Hard Mode means, on the class page when it's picked: what the character gives up, what it
+/// gains, and the class's Hard Mode marks so far (`best`: its best Hard Mode base fame).
+fn hard_rules(ui: &mut Ui, r: [f32; 4], s: f32, best: i32, class: &str) {
+    theme::frame(ui.renderer, r, 8.0 * s, s.max(1.0), (HARD_RED, 0.9), ((0x2A1416, 0.96), (0x1A0D0E, 0.97)));
+    let size = (13.0 * s).round();
+    let line_h = size * 1.45;
+    let (x, y) = (r[0] + 14.0 * s, r[1] + 10.0 * s);
+    ui.label(tr("Hard Mode"), x, y, (17.0 * s).round(), true, HARD_RED);
+    let col = (r[2] - 28.0 * s) / 2.0;
+    let gives = [
+        tr("Self-found: no trading, no Marketplace, no shops"),
+        tr("Only the bags it finds or drops"),
+        tr("Nothing comes out of the vault"),
+        tr("What it puts in the vault is sealed until it dies"),
+        tr("One chest of vault space: 8 items"),
+        tr("Pets do half as much"),
+        tr("Death is final, in the Arena and Crucible too"),
+    ];
+    let gains = [
+        tr("Fame at death x1.5"),
+        tr("White bags twice as likely"),
+        tr("A better death spin"),
+        tr("Weekly top 10: up to 100 gold"),
+        tr("Hard Mode marks: an iron to platinum star"),
+    ];
+    let dot = |ui: &mut Ui, cx: f32, cy: f32, good: bool| {
+        let d = 5.0 * s;
+        theme::fill(ui.renderer, [cx - d / 2.0, cy - d / 2.0, d, d], d / 2.0, if good { 0x5EB531 } else { HARD_RED }, 1.0);
+    };
+    let ty = y + 28.0 * s;
+    for (i, line) in gives.iter().enumerate() {
+        let ly = ty + i as f32 * line_h;
+        dot(ui, x + 3.0 * s, ly + size * 0.62, false);
+        ui.label_fit(line, x + 12.0 * s, ly, col - 16.0 * s, size, false, color::TEXT);
+    }
+    for (i, line) in gains.iter().enumerate() {
+        let ly = ty + i as f32 * line_h;
+        dot(ui, x + col + 3.0 * s, ly + size * 0.62, true);
+        ui.label_fit(line, x + col + 12.0 * s, ly, col - 16.0 * s, size, false, 0xB8E07A);
+    }
+    // the class's marks, and the next
+    let my = ty + gains.len() as f32 * line_h + 6.0 * s;
+    let marks = stars::hard_marks_for(best);
+    for i in 0..stars::HARD_MARKS.len() as i32 {
+        let c = if i < marks { 0xCCCCCC } else { 0x333333 };
+        stars::icon_hard(ui.renderer, x + col + 9.0 * s + i as f32 * 20.0 * s, my + 9.0 * s, s * 0.85, c, if i < marks { stars::HardLook::iron(1) } else { stars::HardLook::NONE });
+    }
+    let next = match stars::next_hard_mark(best) {
+        Some(next) => tf!("Next mark: {next} base fame on a Hard Mode {class}", next, class),
+        None => tr("Every Hard Mode mark: Ironclad").to_owned(),
+    };
+    ui.label_fit(&next, x + col, my + 22.0 * s, col - 4.0 * s, (11.5 * s).round(), false, color::TEXT_DIM);
 }
 
 /// A class's standing frame, dyed, centred at (cx, cy).
@@ -2845,9 +3082,8 @@ pub enum MenuChoice {
 
 /// Draw the in-game menu; returns the buttons for clicks.
 pub fn draw_game_menu(ui: &mut Ui, w: f32, h: f32, mouse: (f64, f64)) -> Vec<(MenuChoice, [f32; 4])> {
-    let s = scale(w, h);
     ui.rect(0.0, 0.0, w, h, 0x000000, 0.5);
-    let r = [(w - 320.0 * s) / 2.0, (h - 528.0 * s) / 2.0, 320.0 * s, 528.0 * s];
+    let (s, r) = crate::hud::page::fit(w, h, 320.0, 528.0, scale(w, h));
     theme::panel(ui.renderer, r, s);
     let size = (22.0 * s).round();
     let tw = ui.measure(tr("Paused"), size, true);
@@ -2902,7 +3138,7 @@ mod tests {
         let maxed = [700, 300, 75, 25, 50, 75, 40, 60];
         let char = |id: i32, t: u16, fame: i32, seen: i64, stats: [i32; 8]| CharSummary {
             id, object_type: t, level: 20, dead: false, exp: 0, fame, equipment: vec![], item_datas: vec![], tex1: 0, tex2: 0,
-            skin: 0, stats, last_seen: seen,
+            skin: 0, stats, last_seen: seen, hard_mode: false,
         };
         let chars = vec![
             char(1, 0x30e, 19, 100, [700, 300, 75, 25, 50, 75, 40, 59]),

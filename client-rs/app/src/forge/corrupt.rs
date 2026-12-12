@@ -1,6 +1,6 @@
 //! The Divine Workbench as the Cosmic Anvil, which the Mysterious One leaves in the Black Between:
 //! its one tab, Corrupt. The player's gear (equipped and in the inventory) on the left, the
-//! Enthroned pieces bright (and in December the untiered ones, as the server has it:
+//! Enthroned pieces bright (and in December the untiered and Realmforged ones, as the server has it:
 //! `Corruption.UntieredGear`, `CorruptHandler.Takes`); on the right, the picked piece, its four corruption values (damage,
 //! range, rate of fire, stats; each -6 to +6, rate of fire counted twice) as bars round a middle
 //! line, how far the last corruption moved each, and a button spending an Unstable Essence from
@@ -37,14 +37,14 @@ impl Forge {
         self.imprintable(data, item) || christmas() && self.untiered_gear(data, item)
     }
 
-    /// Gear with no tier that isn't Enthroned, Realmforged, an admin's or a consumable.
+    /// Gear with no tier that isn't Enthroned, an admin's or a consumable (Realmforged items count).
     fn untiered_gear(&self, data: &GameData, item: i32) -> bool {
         let (cat, _) = self.category_of(data, item as u16);
         cat != super::Category::Other
             && cat != super::Category::All
             && data.objects.get(&(item as u16)).is_some_and(|d| {
                 let x = &d.xml;
-                x.text_of("Tier").is_none() && !["Ascended", "Realmforged", "Admin", "Consumable", "InvUse"].iter().any(|t| x.has(t))
+                x.text_of("Tier").is_none() && !["Ascended", "Admin", "Consumable", "InvUse"].iter().any(|t| x.has(t))
             })
     }
 
@@ -131,7 +131,7 @@ impl Forge {
             }
             ui.label(tr("Cosmic Anvil"), x0 + 62.0 * s, y + 6.0 * s, font(17.0), true, color::TEXT);
             let pick = if christmas() {
-                tr("Pick Enthroned or untiered gear on the left to corrupt it. Untiered gear only until the end of December.")
+                tr("Pick Enthroned, untiered or Realmforged gear on the left to corrupt it. Untiered and Realmforged gear only until the end of December.")
             } else {
                 tr("Pick Enthroned gear on the left to corrupt it.")
             };

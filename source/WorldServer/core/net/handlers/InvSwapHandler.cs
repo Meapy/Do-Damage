@@ -65,6 +65,18 @@ namespace WorldServer.core.net.handlers
             var conFrom = (IContainer)from;
             var conTo = (IContainer)to;
 
+            // Hard Mode: its own bags only, nothing out of storage, and a sealed item stays in it
+            // while its Hard Mode character lives (HardModeRules)
+            var hardWhy = HardModeRules.CheckSwap(player, from, to, slotFrom, slotTo, out var sealInto);
+            if (hardWhy != null)
+            {
+                player.SendError(hardWhy);
+                from.ForceUpdate(slotFrom);
+                to.ForceUpdate(slotTo);
+                player.Client.SendPacket(new InvResult() { Result = 1 });
+                return;
+            }
+
             // the Nexus's shared vault chests: guests put items in but don't take them out
             var nexusFrom = NexusWorld.IsVaultChest(from);
             var nexusTo = NexusWorld.IsVaultChest(to);
@@ -197,7 +209,7 @@ namespace WorldServer.core.net.handlers
             }
 
             // a counted token dropped onto another of its kind (Mystery ST Shards): they join
-            if (vaultFrom == null && vaultTo == null && JoinTokens(player, from, to, slotFrom, slotTo))
+            if (vaultFrom == null && vaultTo == null && !sealInto && JoinTokens(player, from, to, slotFrom, slotTo))
                 return;
 
             var conDataFromTrans = conFrom.Inventory.CreateDataTransaction();
@@ -239,6 +251,21 @@ namespace WorldServer.core.net.handlers
                     from?.InvokeStatChange((StatDataType)((int)StatDataType.InventoryData0 + slotFrom), dataFrom?.GetData() ?? "{}");
                 }
             }
+
+            // Hard Mode: what it puts in its vault is sealed to it; what leaves storage has no seal
+            var storageFrom = HardModeRules.IsStorage(from);
+            var storageTo = HardModeRules.IsStorage(to);
+            if (sealInto)
+            {
+                if (HardModeRules.IsOwnVaultChest(player, to))
+                    conDataToTrans[slotTo] = HardModeRules.Seal(player, conDataToTrans[slotTo]);
+                else
+                    conDataFromTrans[slotFrom] = HardModeRules.Seal(player, conDataFromTrans[slotFrom]);
+            }
+            if (storageFrom && !storageTo)
+                conDataToTrans[slotTo] = HardModeRules.Unseal(conDataToTrans[slotTo]);
+            if (storageTo && !storageFrom)
+                conDataFromTrans[slotFrom] = HardModeRules.Unseal(conDataFromTrans[slotFrom]);
 
             if (!Inventory.DatExecute(conDataFromTrans, conDataToTrans))
             {
@@ -443,7 +470,8 @@ namespace WorldServer.core.net.handlers
         {
             var bag = new Container(player.GameServer, SOULBOUND_LOOT_BAG_TYPE, 60000, true)
             {
-                BagOwners = new[] { player.AccountId }
+                BagOwners = new[] { player.AccountId },
+                BagChar = HardModeRules.BagCharFor(player)
             };
             bag.Inventory[0] = container.Inventory[slotId];
             bag.Inventory.Data[0] = container.Inventory.Data[slotId];

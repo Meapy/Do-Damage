@@ -489,48 +489,41 @@ WHITES = {
         stats=[(0, 60), (3, 60), (21, 6), (28, 4)],
         activate=[("BuildTower", dict(objectId="Bastion Turret", duration=20, range=8, amount=3, totalDamage=600,
                                       radius=4, allyDamage=100, allyShots=3, allyMs=700, hp=1100))],
-        description="Ferrogrim's own sentinel, folded down for a Mechanic to throw. It fires three iron shards at a "
-                    "time, and every 3 seconds it slams the ground: the enemies round it are struck and their armor "
-                    "broken, and allies beside it are Armored while it holds. It wears down over time, and when its health runs out it blows apart.",
-        info=[("Slam", "every 3 secs: 380 to 3.5 sqrs, armor broken for 2 secs; allies within it Armored")]),
+        description="Ferrogrim's own sentinel, folded down for a Mechanic to throw.",
+        info=[("Slam", "every 3s: 380 within 3.5 tiles, Armor Broken for 2s; allies within it Armored")]),
     "Nerissa's Tidepearl": dict(
         slot=30, sound="spell/fire_spray", mp=100, cooldown=0, power="Tidepearl",
         stats=[(0, 60), (3, 60), (26, 8), (27, 4)],
         activate=[("TidePearl", dict(range=8, radius=3.5, duration=5, impactDamage=420, pulseDamage=130,
                                      pulseHeal=22, totalDamage=650, amount=260, pearls=3))],
-        description="A pearl of the Drowned Sanctum's sea. Thrown, it lies in Nerissa's own tide pool, and where it "
-                    "lands the sea answers: three waves roll out from it, each striking your enemies and washing "
-                    "over your allies. Called home, it brings the tide with it.",
-        info=[("Tide", "3 waves where it lands, 0.45 secs apart, to 5.5 sqrs: 220 to enemies, heals allies 60")]),
+        description="A pearl of the Drowned Sanctum's sea. Where it lands, the sea answers.",
+        info=[("Tide", "3 waves where it lands, 0.45s apart, within 5.5 tiles: 220 to enemies, 60 healed to allies")]),
     "Pyrrhax's Meteor Mortar": dict(
         slot=5005, sound="weapon/cannon_shot", mp=120, cooldown=0, power="MeteorMortar",
         stats=[(0, 60), (3, 60), (20, 4), (28, 6)],
         activate=[],
-        description="The Forge Tyrant's mortar. Its shell arcs to where you aim and bursts in a crater of slag, and "
-                    "the sky follows it down: four meteors fall round the crater, while the slag burns on in it.",
-        info=[("Shell", "to 9 sqrs: 750 to 3 sqrs, paralyzed for 1.5 secs"),
-              ("Meteors", "4 round it, each 280 to 1.6 sqrs"),
-              ("Slag", "90 every 0.5 secs to 2.5 sqrs, for 3 secs")]),
+        description="The Forge Tyrant's mortar. Where its shell lands, the sky follows it down.",
+        info=[("Shell", "up to 9 tiles: 750 within 3 tiles, Paralyzed for 1.5s"),
+              ("Meteors", "4 round its crater, 280 each within 1.6 tiles"),
+              ("Slag", "90 every 0.5s within 2.5 tiles, for 3s")]),
     "Chronarch's Coat of Stolen Hours": dict(
         slot=37, sound="spell/fire_nova", mp=110, cooldown=0, power="StolenHours",
         stats=[(0, 60), (3, 60), (26, 4), (22, 4)],
         activate=[("ConditionEffectAura", dict(effect="Armored", duration=5, range=8)),
                   ("ConditionEffectSelf", dict(effect="Damaging", duration=5)),
                   ("StatBoostSelf", dict(stat=20, amount=10, duration=6))],
-        description="The Hour Thief's coat, its clock still running. Time stops round you: your enemies slow, you "
-                    "quicken, and the clock's hand sweeps twice round you, cutting all it passes.",
-        info=[("Stolen Hours", "enemies within 6 sqrs slowed and you Speedy for 3 secs"),
-              ("Clock Hand", "2 sweeps of 0.8 secs, 320 to each enemy within 6 sqrs a sweep")]),
+        description="The Hour Thief's coat, its clock still running.",
+        info=[("Stolen Hours", "enemies within 6 tiles Slowed, and you Speedy, for 3s"),
+              ("Clock Hand", "2 sweeps of 0.8s, 320 to each enemy within 6 tiles a sweep")]),
     "Vaelith's Final Aria": dict(
         slot=28, sound="spell/major_heal", mp=100, cooldown=0.5, power="FinalAria",
         stats=[(0, 60), (3, 60), (20, 5), (28, 5)],
         activate=[("Ballad", dict(duration=8.25, range=8, radius=3.5, pulseDamage=200, noteDamage=480,
                                   maxDistance=8, harmony=3, impactDamage=0, amount=220, condDuration=3))],
-        description="The Sovereign's own lute, strung with the light of the Apex. Its song keeps time as a lute's "
-                    "does, and its finale is her aria: four verses, each a wider ring of light from you, harder than "
-                    "the last, and the last a great one that breaks armor and drives allies into a fury.",
-        info=[("Finale", "the aria: 4 verses, every 0.6 secs, following you: 250 to 6 sqrs, 320 to 7, 400 to 8"),
-              ("Last Verse", "700 to 9 sqrs, armor broken for 3 secs; allies within 9 sqrs berserk for 3 secs")]),
+        description="The Sovereign's own lute, strung with the light of the Apex.",
+        info=[("On Use", "Final Aria \u00b7 its finale", "Her aria, in rings of light from you: 4 verses 0.6s apart, "
+               "following you, 250 within 6 tiles, 320 within 7, 400 within 8; the last 700 within 9 tiles, Armor "
+               "Broken for 3s, and allies within 9 tiles Berserk for 3s.")]),
 }
 
 # the white bags' allies: the turret (Ferrogrim's sentinel: a Mechanic's turret, Turret.cs, its
@@ -662,9 +655,13 @@ def objects(types, s8, s16, s32, c16, c32):
         texture(e, SHEET8[0], s8.add(small.item_icon(name)))
         sub(e, "SlotType", w["slot"])
         sub(e, "Description", w["description"])
+        # each row (name, description), or (trigger, when, description) for a power (client-rs itemtip.rs)
         extra = sub(e, "ExtraTooltipData")
-        for k, v in w["info"]:
-            sub(extra, "EffectInfo", name=k, description=v)
+        for info in w["info"]:
+            if len(info) == 3:
+                sub(extra, "EffectInfo", name=info[0], when=info[1], description=info[2])
+            else:
+                sub(extra, "EffectInfo", name=info[0], description=info[1])
         sub(e, "Sound", w["sound"])
         sub(e, "Usable")
         for text, attrs in w["activate"]:

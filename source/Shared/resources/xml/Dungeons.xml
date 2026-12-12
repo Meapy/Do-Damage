@@ -129,11 +129,9 @@
 	<World id="Candyland Hunting Grounds">
 		<Width>256</Width>
 		<Height>256</Height>
+		<!-- only should its layout fail: CandylandWorld lays its glades out anew each visit
+		     (Shared/terrain/CandylandLayout.cs) and runs it -->
 		<MapJM>Dungeons/Candyland Hunting Grounds.jm</MapJM>
-		<!-- its glades joined anew each visit (RealmEye: procedurally generated) -->
-		<RandomLayout passage="4" corridor="3">
-			<Goal>Gigacorn</Goal>
-		</RandomLayout>
 		<Dungeon/>
 	</World>
 	<World id="Haunted Cemetery">
@@ -215,9 +213,7 @@
 		<Width>256</Width>
 		<Height>256</Height>
 		<MapJM>Dungeons/Manor of the Immortals.jm</MapJM>
-		<RandomLayout passage="4" corridor="3">
-			<Goal>Lord Ruthven</Goal>
-		</RandomLayout>
+		<RandomLayout generator="Manor"/>
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>
@@ -236,6 +232,7 @@
 		<Width>256</Width>
 		<Height>256</Height>
 		<MapJM>Dungeons/Davy Jones' Locker.jm</MapJM>
+		<RandomLayout generator="Locker"/>
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>

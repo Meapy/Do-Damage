@@ -41,6 +41,22 @@ namespace App
             _timer = new Timer(_ => Tick(), null, Check, Check);
         }
 
+        // Last week's ten most active Hard Mode characters, paid once (DbHardModeWeek.Pay), on the
+        // champions' clock (an admin's /champions clock moves it for a test)
+        private void PayHardModeWeek(StackExchange.Redis.IDatabase db)
+        {
+            try
+            {
+                var week = QuestPeriods.WeekKey(DbChampions.Now(DbChampions.ReadClockHours(db))) - 1;
+                foreach (var w in Shared.database.leaderboard.DbHardModeWeek.Pay(_core.Database, week))
+                    Log.Info($"Hard Mode week {week}: account {w.AccountId} (character {w.CharId}, {w.Fame} fame) paid {w.Reward} gold");
+            }
+            catch (Exception e)
+            {
+                Log.Error($"Hard Mode week: paying failed: {e}");
+            }
+        }
+
         private void Tick()
         {
             if (Interlocked.Exchange(ref _running, 1) == 1)
@@ -48,6 +64,7 @@ namespace App
             try
             {
                 var db = _core.Database.Conn;
+                PayHardModeWeek(db);
                 var asked = db.KeyDelete(DbChampions.Refresh);
                 if (!asked && DateTime.UtcNow < _next)
                     return;

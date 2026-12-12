@@ -327,17 +327,15 @@ namespace WorldServer.core.objects
 
         private sealed class BleedState
         {
-            public int Total, DurationMs, Elapsed, SinceHit, Dealt, Stack;
+            public int Total, DurationMs, Elapsed, SinceHit, Dealt;
         }
 
         // Pets' bleeds (PetStrike's, and pet projectiles with <Bleed>): total damage over durationMs,
         // ignoring defense, a share each second, credited to from like any hit (so it counts for
-        // loot). A bleed from the same player starts again rather than stacking, unless both carry
-        // the same `stack` (not 0): then what the running one still owed is added to the new one's
-        // (the Vial of Cascading Dusk's nine splashes of one throw). The Bleeding
-        // condition only shows it (its icon over the enemy): Tick doesn't drain health for it while
-        // a bleed runs, as that drain credits no one.
-        public void Bleed(Player from, int total, int durationMs, int stack = 0)
+        // loot). A bleed from the same player starts again rather than stacking (poisons stack:
+        // Player.PoisonEnemy). The Bleeding condition only shows it (its icon over the enemy): Tick
+        // doesn't drain health for it while a bleed runs, as that drain credits no one.
+        public void Bleed(Player from, int total, int durationMs)
         {
             if (Dead || World == null || total <= 0)
                 return;
@@ -345,9 +343,7 @@ namespace WorldServer.core.objects
             var fresh = !_bleeds.TryGetValue(from.Id, out var b);
             if (fresh)
                 _bleeds[from.Id] = b = new BleedState();
-            var owed = !fresh && stack != 0 && b.Stack == stack ? Math.Max(0, b.Total - b.Dealt) : 0;
-            b.Total = total + owed;
-            b.Stack = stack;
+            b.Total = total;
             b.DurationMs = Math.Max(1, durationMs);
             b.Elapsed = b.SinceHit = b.Dealt = 0;
             ApplyConditionEffect(ConditionEffectIndex.Bleeding, b.DurationMs);

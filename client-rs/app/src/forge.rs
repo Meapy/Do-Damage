@@ -158,24 +158,6 @@ pub(crate) fn slot_name(t: i32) -> &'static str {
         6 => tr("Leather"),
         7 => tr("Heavy"),
         9 => tr("Ring"),
-        24 => tr("Katana"),
-        25 => tr("Shuriken"),
-        // the Doomed Realms classes' slots, which the HUD's names leave as "Item"
-        27 => tr("Wakizashi"),
-        28 => tr("Lute"),
-        30 => tr("Pearl"),
-        32 => tr("Turret"),
-        36 => tr("Dual Blades"),
-        37 => tr("Jacket"),
-        126 => tr("Halo"),
-        128 => tr("Scroll"),
-        130 => tr("Fountain"),
-        132 => tr("Censer"),
-        134 => tr("Scepter"),
-        136 => tr("Wings"),
-        200 => tr("Fists"),
-        5000 => tr("Oceanic Spell"),
-        5005 => tr("Cannon"),
         _ => crate::hud::slot_type_name(t),
     }
 }
@@ -888,8 +870,7 @@ impl Forge {
         self.look(me);
         self.advance();
         let (dw, dh) = (860.0, 580.0);
-        let s = lay.s * (lay.view_w() * 0.96 / (dw * lay.s)).min(lay.h * 0.96 / (dh * lay.s)).min(1.0);
-        let r = [((lay.view_w() - dw * s) / 2.0).round(), ((lay.h - dh * s) / 2.0).round(), dw * s, dh * s];
+        let (s, r) = lay.window(dw, dh, 0.96);
         self.rect = Some(r);
         theme::panel(ui.renderer, r, s);
         let font = |size: f32| (size * s).round().max(9.0);
@@ -951,7 +932,6 @@ impl Forge {
                 lines.push(crate::hud::Line::gap());
                 lines.push(crate::hud::Line::new(&tf!("From your vault ({n} there)", n), 12.0, true, color::GOOD));
             }
-            lines.extend(crate::hud::imprint_lines(ui.data, item, self.hover_imprints, me));
             crate::hud::draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
         }
     }
@@ -1002,6 +982,7 @@ impl Forge {
         // The search and the filters.
         let fr = [left[0], left[1], left[2], 32.0 * s];
         ui.field_box(fr, true, s);
+        crate::textedit::boxes::shown(fr, &self.query, false, false);
         let fs = font(14.0);
         let ty = fr[1] + (fr[3] - fs * 1.22) / 2.0;
         if self.query.is_empty() {

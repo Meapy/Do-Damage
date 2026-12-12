@@ -23,6 +23,12 @@ What it does:
   (DiscordController, discord/market; the world servers keep the last 100 in Redis, market.feed).
   On its first start it only notes the newest, so old listings aren't posted. The channel is
   DISCORD_MARKET_CHANNEL, or else the server's channel named marketplace (setup_server.py makes it).
+- #hall-of-iron: every Hard Mode character that dies with HardMode.DiscordFame base fame (1,500) or
+  more, once, in Hard Mode's red. Every 30 seconds it asks the account server for the deaths
+  after the last it posted (discord/hardDeaths; the world servers keep the last 50 in Redis,
+  hardmode.deaths); on its first start it only notes the newest. The channel is
+  DISCORD_HARDMODE_CHANNEL, or else the server's channel named hall-of-iron (setup_server.py
+  makes it).
 - Slash commands: /status, /online, /wiki <term>, /play, and /updates (the Updates role on or off).
 - Linked game accounts: /link <code> (the code from the game's main menu, Link Discord), then
   /account, /resetpassword (a new password, shown to that member only) and /unlink. All answered
@@ -47,6 +53,8 @@ Settings (KEY=value lines in the --env file, or the environment):
     DISCORD_STATUS_CHANNEL   #server-status' id (the live status message); empty: none
     DISCORD_MARKET_CHANNEL   #marketplace's id (new listings); empty: the channel named marketplace,
                              if there is one
+    DISCORD_HARDMODE_CHANNEL #hall-of-iron's id (Hard Mode deaths); empty: the channel named
+                             hall-of-iron, if there is one
     DISCORD_UPDATES_ROLE     the Updates role's id (pinged on releases, and /updates); empty: none
     DISCORD_VERIFIED_ROLE    the Verified role's id (members with a linked game account); empty: none,
                              and nicknames are left alone
@@ -73,6 +81,7 @@ RELEASE_CHECK = 60
 UNLINK_CHECK = 60
 STATUS_REFRESH = 120
 MARKET_CHECK = 30
+HARDMODE_CHECK = 30
 GILDED_CHECK = 300
 # every this many checks, every Gilded member is looked at again, not just the new ones (one who
 # left the server and came back, or had the role taken by hand)
@@ -91,6 +100,7 @@ def settings(path):
         "updates": num("DISCORD_UPDATES_CHANNEL"),
         "status": num("DISCORD_STATUS_CHANNEL"),
         "market": num("DISCORD_MARKET_CHANNEL"),
+        "hardmode": num("DISCORD_HARDMODE_CHANNEL"),
         "role": num("DISCORD_UPDATES_ROLE"),
         "verified": num("DISCORD_VERIFIED_ROLE"),
         "gilded": num("DISCORD_GILDED_ROLE"),
@@ -205,6 +215,10 @@ def dry_run(cfg, version):
                {"id": 7, "kind": "won", "item": "Staff of the Cosmic Whole", "price": 12000, "seller": "Tester", "buyer": "Some_one", "currency": "gold", "time": 1763165000}]
     for msg in dodmg.market_messages(made_up[:1]) + dodmg.market_messages(made_up):
         print(json.dumps(msg, indent=1, ensure_ascii=False))
+    print("=== #hall-of-iron (made-up deaths) ===")
+    for d in [{"id": 1, "name": "Tester", "cls": "Wizard", "level": 20, "fame": 4210, "maxed": 6, "killer": "Oryx the Mad God", "marks": 3, "time": 1763165000},
+              {"id": 2, "name": "Some_one", "cls": "Knight", "level": 20, "fame": 21544, "maxed": 8, "killer": "Kheperu", "marks": 5, "time": 1763165100}]:
+        print(json.dumps(dodmg.hard_death_message(d, cfg["site"]), indent=1, ensure_ascii=False))
     print("=== /link (no code) ===")
     print(dodmg.LINK_HOW)
     print("=== /link, /account, /resetpassword (made-up answers) ===")
@@ -584,6 +598,45 @@ def run(cfg):
                 print("market: %r" % e, flush=True)
             await asyncio.sleep(MARKET_CHECK)
 
+    async def hardmode_channel():
+        if cfg["hardmode"]:
+            return client.get_channel(cfg["hardmode"]) or await client.fetch_channel(cfg["hardmode"])
+        server = client.get_guild(cfg["guild"]) if cfg["guild"] else None
+        return next((c for c in (server.text_channels if server else [])
+                     if "".join(ch for ch in c.name.lower() if ch.isalnum()) == "hallofiron"), None)
+
+    async def hardmode_loop():
+        """Hard Mode deaths into #hall-of-iron, each once (state: hard_after, the last death id
+        posted)."""
+        channel = None
+        while True:
+            try:
+                channel = channel or await hardmode_channel()
+                after = state.data.get("hard_after")
+                answer, error = await asyncio.to_thread(accounts, "hardDeaths", 0, after=-1 if after is None else after)
+                if error:
+                    if error != "unreachable":
+                        print("hall of iron: %s" % error, flush=True)
+                else:
+                    deaths, last = dodmg.hard_deaths(answer)
+                    if after is None:
+                        print("hall of iron: first start, deaths up to %d count as posted" % last, flush=True)
+                        deaths = []
+                    elif channel is None:
+                        deaths = []  # no channel: nothing to post, but don't pile them up
+                    for d in deaths:
+                        msg = dodmg.hard_death_message(d, site)
+                        await channel.send(embed=discord.Embed.from_dict(msg["embeds"][0]),
+                                           allowed_mentions=discord.AllowedMentions.none())
+                    if deaths:
+                        print("hall of iron: posted %d death(s)" % len(deaths), flush=True)
+                    if last != after:
+                        state.data["hard_after"] = last
+                        state.save()
+            except Exception as e:
+                print("hall of iron: %r" % e, flush=True)
+            await asyncio.sleep(HARDMODE_CHECK)
+
     started = {"done": False}
 
     @client.event
@@ -603,6 +656,8 @@ def run(cfg):
             asyncio.create_task(market_loop())
         if cfg["guild"] and cfg["link_secret"]:
             asyncio.create_task(gilded_loop())
+        if (cfg["hardmode"] or cfg["guild"]) and cfg["link_secret"]:
+            asyncio.create_task(hardmode_loop())
 
     client.run(cfg["token"], log_handler=None)
 

@@ -24,6 +24,9 @@ use bsk_render::{Quad, Renderer, Tint};
 use bsk_world::{GameObj, World};
 use std::collections::HashMap;
 
+pub use crate::itemtip::{item_tooltip, item_tooltip_imprinted, item_tooltip_pet, item_tooltip_with, ItemState};
+use crate::itemtip::{DOWN, UP};
+
 /// Where things go for one window size.
 #[derive(Clone, Copy, Debug)]
 pub struct Layout {
@@ -31,7 +34,160 @@ pub struct Layout {
     pub h: f32,
     /// HUD units (the AIR client's pixels) to screen pixels.
     pub s: f32,
+    /// A phone played by touch (`for_touch`): the bar holds the bars and its foot (equipment,
+    /// potions, inventory, interact area) big enough for fingers; the minimap sits beside it,
+    /// smaller, and the character card opens over the world when the bars are tapped.
+    pub compact: bool,
+    /// The compact bar's card is open (`HudState::card_open`).
+    pub card_open: bool,
 }
+
+/// Windows on a phone: drawn big enough to read rather than shrunk to fit, and scrolled like a
+/// page when that's taller than the screen (a finger dragged up or down scrolls the window, then
+/// the list under it). Off (`read_s` 0) unless touch play is on, so desktop windows fit as ever.
+pub mod page {
+    use std::cell::Cell;
+
+    #[derive(Clone, Copy, Default)]
+    struct Page {
+        /// The smallest scale a window's text can be read at, renderer pixels a design unit.
+        read_s: f32,
+        /// How far the windows are scrolled up, pixels.
+        pan: f32,
+        /// How far they can be: this frame's (so far), and the last's.
+        room: f32,
+        room_last: f32,
+        /// The tallest window this frame, for the scroll bar.
+        rect: Option<[f32; 4]>,
+    }
+
+    thread_local! {
+        static PAGE: Cell<Page> = Cell::new(Page::default());
+    }
+
+    fn with<T>(f: impl FnOnce(&mut Page) -> T) -> T {
+        PAGE.with(|c| {
+            let mut p = c.get();
+            let out = f(&mut p);
+            c.set(p);
+            out
+        })
+    }
+
+    /// A frame begins: `read_s` the scale text must keep (0: windows fit the screen). A window
+    /// gone, the scroll goes back to the top.
+    pub fn begin(read_s: f32) {
+        with(|p| {
+            p.read_s = read_s;
+            p.room_last = p.room;
+            p.room = 0.0;
+            p.rect = None;
+            p.pan = p.pan.clamp(0.0, p.room_last);
+        });
+    }
+
+    pub fn read_s() -> f32 {
+        with(|p| p.read_s)
+    }
+
+    /// Back to the top (another screen shown).
+    pub fn reset() {
+        with(|p| p.pan = 0.0);
+    }
+
+    /// How far the windows are scrolled, and could be (the last frame's).
+    pub fn pan() -> f32 {
+        with(|p| p.pan)
+    }
+    pub fn room() -> f32 {
+        with(|p| p.room_last)
+    }
+
+    /// A finger moved `dy` pixels down over a window: the part of it the page scrolled by.
+    pub fn scroll(dy: f32) -> f32 {
+        with(|p| {
+            let before = p.pan;
+            p.pan = (p.pan - dy).clamp(0.0, p.room_last);
+            before - p.pan
+        })
+    }
+
+    /// Scroll so the rows `top`..`bottom` (pixels, as drawn) show on a screen `h` tall.
+    pub fn reveal(top: f32, bottom: f32, h: f32) {
+        with(|p| {
+            if p.room_last <= 0.0 {
+                return;
+            }
+            let margin = h * 0.04;
+            if bottom > h - margin {
+                p.pan = (p.pan + bottom - (h - margin)).min(p.room_last);
+            } else if top < margin {
+                p.pan = (p.pan - (margin - top)).max(0.0);
+            }
+        });
+    }
+
+    /// Where a window of the design size (`dw`, `dh`) goes on a screen `w` by `h`, and its scale:
+    /// at `fit` (what fits), unless that's too small to read, then as big as reads (no wider
+    /// than the screen), scrolled.
+    pub fn fit(w: f32, h: f32, dw: f32, dh: f32, fit: f32) -> (f32, [f32; 4]) {
+        let read = read_s();
+        if read <= fit {
+            return (fit, [((w - dw * fit) / 2.0).round(), ((h - dh * fit) / 2.0).round(), dw * fit, dh * fit]);
+        }
+        let s = read.min(w * 0.98 / dw).max(fit);
+        let (ww, wh) = (dw * s, dh * s);
+        let top = (h * 0.02).round();
+        let room = (wh + 2.0 * top - h).max(0.0);
+        let y = if room > 0.0 { top - pan().min(room) } else { (h - wh) / 2.0 };
+        let r = [((w - ww) / 2.0).round(), y.round(), ww, wh];
+        if room > 0.0 {
+            with(|p| {
+                if room > p.room {
+                    p.room = room;
+                    p.rect = Some(r);
+                }
+            });
+        }
+        (s, r)
+    }
+
+    /// A whole screen laid out `sheet_h` tall on a screen `h` tall (the menus on a phone): it
+    /// scrolls as a window taller than the screen does. Gives how far it's scrolled.
+    pub fn sheet(sheet_h: f32, h: f32) -> f32 {
+        let room = (sheet_h - h).max(0.0);
+        with(|p| {
+            if room > p.room {
+                p.room = room;
+                p.rect = Some([0.0, 0.0, 0.0, sheet_h]);
+            }
+            p.pan.min(room)
+        })
+    }
+
+    /// The scroll bar down the screen's right edge, while a window is taller than the screen.
+    pub fn draw_bar(ui: &mut super::Ui, w: f32, h: f32, px: f32) {
+        let (room, pan) = with(|p| (p.room, p.pan));
+        if room <= 0.0 {
+            return;
+        }
+        let (bw, pad) = (4.0 * px, 3.0 * px);
+        let track = [w - bw - pad, pad, bw, h - 2.0 * pad];
+        let thumb_h = (track[3] * h / (h + room)).max(24.0 * px);
+        let y = track[1] + (track[3] - thumb_h) * (pan / room).clamp(0.0, 1.0);
+        crate::theme::fill(ui.renderer, track, bw / 2.0, 0x000000, 0.35);
+        crate::theme::fill(ui.renderer, [track[0], y, bw, thumb_h], bw / 2.0, crate::theme::color::ACCENT, 0.85);
+    }
+}
+
+/// Tiles from top to bottom on a phone at World zoom 100% (a 1080p monitor shows 21.6, but on a
+/// screen a third as tall those are too small to read; 1440p's 50-pixel tiles showed under 10).
+const PHONE_TILES_TALL: f64 = 16.0;
+
+/// The compact bar's design height: the bars, then its foot.
+const COMPACT_H: f32 = BARS_H + GAP + NEXUS_UP + GAP;
+/// A screen shorter than this (CSS pixels), played by touch, gets the compact bar.
+pub const COMPACT_BELOW: f32 = 560.0;
 
 /// The HUD's design height: the bar's parts, top and bottom, fit in it.
 const HUD_H: f32 = 780.0;
@@ -108,7 +264,35 @@ impl Layout {
         let (w, h) = (w.max(1) as f32, h.max(1) as f32);
         // The bar's parts fit the height, and the bar takes at most 30% of the width.
         let s = (h / HUD_H).min(w * 0.3 / COL_W).clamp(0.45, 4.0);
-        Layout { w, h, s }
+        Layout { w, h, s, compact: false, card_open: false }
+    }
+
+    /// For touch play, `px` renderer pixels a CSS pixel: a phone's short screen gets the compact
+    /// bar, its slots near a fingertip's size.
+    pub fn for_touch(w: u32, h: u32, px: f32) -> Self {
+        let mut l = Layout::new(w, h);
+        if l.h / px.max(0.1) < COMPACT_BELOW {
+            l.compact = true;
+            l.s = (l.h / COMPACT_H).min(l.w * 0.3 / COL_W).clamp(0.45, 4.0);
+        }
+        l
+    }
+
+    /// The minimap's scale: the bar's, or smaller beside the compact bar.
+    pub fn mini_s(&self) -> f32 {
+        if self.compact {
+            self.s * 0.6
+        } else {
+            self.s
+        }
+    }
+
+    /// A window of the design size (`dw`, `dh`): its scale and place, fitted to `fill` of the
+    /// view and centred, never bigger than the HUD's scale; on a phone, big enough to read and
+    /// scrolled when that's taller than the screen (`page`).
+    pub fn window(&self, dw: f32, dh: f32, fill: f32) -> (f32, [f32; 4]) {
+        let fit = self.s * (self.view_w() * fill / (dw * self.s)).min(self.h * fill / (dh * self.s)).min(1.0);
+        page::fit(self.view_w(), self.h, dw, dh, fit)
     }
 
     /// Width of the world's part of the window: all of it, under the HUD.
@@ -139,19 +323,32 @@ impl Layout {
         [self.col_x() + x * s, (self.h - up * s).round(), w * s, h * s]
     }
 
-    /// The minimap's box, square in the top right corner.
+    /// The minimap's box, square in the top right corner (beside the compact bar).
     pub fn minimap_box(&self) -> [f32; 4] {
+        if self.compact {
+            let side = (MAP_BOX * self.mini_s()).round();
+            return [self.col_x() - side - (GAP * self.s).round(), (GAP * self.s).round(), side, side];
+        }
         self.col(0.0, 0.0, COL_W, MAP_BOX)
     }
 
-    /// The experience, HP and MP bars' box, under the minimap.
+    /// The experience, HP and MP bars' box, under the minimap (the compact bar's top).
     pub fn bars_box(&self) -> [f32; 4] {
+        if self.compact {
+            return self.col(0.0, 0.0, COL_W, BARS_H);
+        }
         self.col(0.0, MAP_BOX, COL_W, BARS_H)
     }
 
     /// The character card: all of the bar between the bars and the Nexus button (at least its
     /// header, tabs and a few rows).
     pub fn card_box(&self) -> [f32; 4] {
+        if self.compact {
+            // over the world beside the bar, from the top
+            let (s, gap) = (self.s, (GAP * self.s).round());
+            let h = (self.h - 2.0 * gap).min(430.0 * s);
+            return [self.col_x() - (COL_W * s).round() - gap, gap, COL_W * s, h];
+        }
         let top = self.col(0.0, MAP_BOX + BARS_H + GAP, COL_W, 0.0);
         let bottom = self.nexus_button()[1] - GAP * self.s;
         [top[0], top[1], top[2], (bottom - top[1]).max(CARD_MIN_H * self.s)]
@@ -188,6 +385,9 @@ impl Layout {
 
     /// Where the gold and fame end on the right: beside the bar.
     pub fn credits_right(&self) -> f32 {
+        if self.compact {
+            return self.minimap_box()[0] - (GAP * self.s).round();
+        }
         self.col_x()
     }
 
@@ -257,15 +457,22 @@ impl Layout {
         self.col_x()
     }
 
-    /// The HUD's boxes: the bar.
-    fn hud_boxes(&self) -> impl Iterator<Item = [f32; 4]> {
-        std::iter::once(self.column())
+    /// The HUD's boxes: the bar (and beside the compact one the minimap, and the card open).
+    pub fn hud_boxes(&self) -> impl Iterator<Item = [f32; 4]> {
+        let beside = self.compact.then(|| self.minimap_box());
+        let card = (self.compact && self.card_open).then(|| self.card_box());
+        std::iter::once(self.column()).chain(beside).chain(card)
     }
 
     /// Pixels per tile: the AIR client's 50, so a bigger window shows more of the world (as
     /// the AIR client does), times the player's zoom; only very tall windows (over 1440
     /// pixels, like 4K) draw it bigger, so it doesn't turn tiny.
     pub fn map_scale(&self, zoom: f32) -> f64 {
+        // a phone (the compact bar): a set share of the screen's height, whatever its pixel
+        // density, so as much of the world shows on every phone
+        if self.compact {
+            return self.h as f64 / PHONE_TILES_TALL * zoom as f64;
+        }
         50.0 * zoom as f64 * (self.h as f64 / 1440.0).max(1.0)
     }
 
@@ -787,7 +994,24 @@ pub fn slot_type_name(t: i32) -> &'static str {
         21 => tr("Orb"),
         22 => tr("Prism"),
         23 => tr("Scepter"),
-        24 => tr("Shuriken"),
+        24 => tr("Katana"),
+        25 => tr("Shuriken"),
+        // the newer classes' slots
+        27 => tr("Wakizashi"),
+        28 => tr("Lute"),
+        30 => tr("Pearl"),
+        32 => tr("Turret"),
+        36 => tr("Dual Blades"),
+        37 => tr("Jacket"),
+        126 => tr("Halo"),
+        128 => tr("Scroll"),
+        130 => tr("Fountain"),
+        132 => tr("Censer"),
+        134 => tr("Scepter"),
+        136 => tr("Wings"),
+        200 => tr("Fists"),
+        5000 => tr("Oceanic Spell"),
+        5005 => tr("Cannon"),
         _ => tr("Item"),
     }
 }
@@ -881,6 +1105,8 @@ pub enum Button {
     Zoom(i32),
     /// The card's tab: 0 the stats, 1 the fame records.
     CardTab(usize),
+    /// The compact bar's bars: open or close the character card.
+    Card,
     /// Open or close the boss history; show (or hide) who hit one of its bosses.
     History,
     HistoryBoss(usize),
@@ -1169,6 +1395,8 @@ pub struct HudState {
     pub card_tab: usize,
     /// The Records' Death fame breakdown is open (`draw_death_fame`).
     pub death_fame_open: bool,
+    /// The compact bar's character card is open (`Layout::compact`).
+    pub card_open: bool,
     /// What the interact area shows (its object's id) and since when (`see_interact`).
     interact_seen: Option<(i32, i32)>,
 }
@@ -1218,15 +1446,16 @@ pub struct MiniView {
 impl MiniView {
     pub fn new(lay: &Layout, world: &World, me: &GameObj, zoom_index: usize) -> Self {
         let r = lay.minimap_box();
-        let inset = (MAP_BOX - MINIMAP_SIDE) / 2.0 * lay.s;
+        let ms = lay.mini_s();
+        let inset = (MAP_BOX - MINIMAP_SIDE) / 2.0 * ms;
         let (x0, y0) = (r[0] + inset, r[1] + inset);
-        let side = MINIMAP_SIDE * lay.s;
+        let side = MINIMAP_SIDE * ms;
         let levels = minimap_levels(world);
         let level = levels[zoom_index.min(levels.len() - 1)];
         // Keep the map's edge from leaving a gap: the view stops at the map's sides.
         let span = (MINIMAP_SIDE / level) as f64;
         let clamp = |c: f64, size: i32| if size as f64 <= span { size as f64 / 2.0 } else { c.clamp(span / 2.0, size as f64 - span / 2.0) };
-        MiniView { rect: [x0, y0, side, side], zoom: level * lay.s, cx: clamp(me.x, world.width), cy: clamp(me.y, world.height) }
+        MiniView { rect: [x0, y0, side, side], zoom: level * ms, cx: clamp(me.x, world.width), cy: clamp(me.y, world.height) }
     }
 
     pub fn to_map(self, x: f64, y: f64) -> (f32, f32) {
@@ -1404,10 +1633,15 @@ impl Panel {
             panel.buttons.push((Button::VisitYes, vl.yes));
             panel.buttons.push((Button::VisitNo, vl.no));
         }
-        for i in 0..CARD_TABS {
+        let card_shown = !lay.compact || state.card_open;
+        if lay.compact {
+            // the bars open and close the card
+            panel.buttons.push((Button::Card, lay.bars_box()));
+        }
+        for i in (0..CARD_TABS).filter(|_| card_shown) {
             panel.buttons.push((Button::CardTab(i), lay.card_tab(i)));
         }
-        if state.card_tab == CARD_RECORDS {
+        if state.card_tab == CARD_RECORDS && card_shown {
             panel.buttons.push((Button::DeathFame, lay.death_fame_button()));
             // the breakdown counts as the HUD's, so clicks on it never shoot
             if state.death_fame_open {
@@ -1418,8 +1652,17 @@ impl Panel {
         let mini = MiniView::new(lay, world, me, state.minimap_zoom);
         panel.minimap = Some(mini);
         let mb = lay.minimap_box();
-        panel.buttons.push((Button::Zoom(-1), within(mb, s, 171.0, 11.0, 18.0, 18.0)));
-        panel.buttons.push((Button::Zoom(1), within(mb, s, 171.0, 31.0, 18.0, 18.0)));
+        // in its top right corner; beside the compact bar, under it and big enough for a finger
+        // (the map itself turns the view by touch)
+        if lay.compact {
+            let (side, gap) = ((28.0 * s).round(), (6.0 * s).round());
+            let y = mb[1] + mb[3] + gap;
+            panel.buttons.push((Button::Zoom(-1), [mb[0] + mb[2] - 2.0 * side - gap, y, side, side]));
+            panel.buttons.push((Button::Zoom(1), [mb[0] + mb[2] - side, y, side, side]));
+        } else {
+            panel.buttons.push((Button::Zoom(-1), [mb[0] + mb[2] - 29.0 * s, mb[1] + 11.0 * s, 18.0 * s, 18.0 * s]));
+            panel.buttons.push((Button::Zoom(1), [mb[0] + mb[2] - 29.0 * s, mb[1] + 31.0 * s, 18.0 * s, 18.0 * s]));
+        }
         for o in world.objects.values() {
             if o.id == me.id || !data.objects.get(&o.object_type).is_some_and(|d| d.player) {
                 continue;
@@ -1544,9 +1787,19 @@ impl Panel {
             .collect()
     }
 
+    /// The HUD's boxes over the world: the bar's, and the lists and windows it shows.
+    pub fn hud_rects(&self, lay: &Layout) -> Vec<[f32; 4]> {
+        lay.hud_boxes().chain(self.history.iter().copied()).chain(self.zoom_rects()).collect()
+    }
+
+    /// The minimap's zoom buttons (under it, beside the compact bar, off the panel).
+    fn zoom_rects(&self) -> impl Iterator<Item = [f32; 4]> + '_ {
+        self.buttons.iter().filter(|(b, _)| matches!(b, Button::Zoom(_))).map(|(_, r)| *r)
+    }
+
     /// Whether a screen point is on the HUD (not the world).
     pub fn on_hud(&self, lay: &Layout, pos: (f64, f64)) -> bool {
-        lay.on_panel(pos.0, pos.1) || self.history.iter().any(|r| inside(*r, pos))
+        lay.on_panel(pos.0, pos.1) || self.history.iter().any(|r| inside(*r, pos)) || self.zoom_rects().any(|r| inside(r, pos))
     }
 
     pub fn slot_at(&self, pos: (f64, f64)) -> Option<Slot> {
@@ -1629,6 +1882,10 @@ impl Panel {
         match self.button_at(pos) {
             Some(Button::History) => {
                 state.history_open = !state.history_open;
+                return true;
+            }
+            Some(Button::Card) => {
+                state.card_open = !state.card_open;
                 return true;
             }
             Some(Button::CardTab(i)) => {
@@ -1740,8 +1997,16 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
     // The bar down the right, one piece, its sections divided.
     let mb = lay.minimap_box();
     group(ui, &[lay.column()], s);
-    let (div_x, div_w) = (mb[0] + 8.0 * s, mb[2] - 16.0 * s);
-    divider(ui, div_x, lay.card_box()[1] - GAP * s / 2.0, div_w, 0.0, s);
+    let col = lay.column();
+    let (div_x, div_w) = (col[0] + 8.0 * s, col[2] - 16.0 * s);
+    if lay.compact {
+        // the minimap in its own box beside the bar; the bars above the bar's foot
+        group(ui, &[mb], s);
+        let bars = lay.bars_box();
+        divider(ui, div_x, bars[1] + bars[3] + GAP * s / 2.0, div_w, 0.0, s);
+    } else {
+        divider(ui, div_x, lay.card_box()[1] - GAP * s / 2.0, div_w, 0.0, s);
+    }
     let mini = panel.minimap.unwrap_or_else(|| MiniView::new(lay, world, me, state.minimap_zoom));
     draw_minimap(ui, lay, world, colors, &mini);
     // A square map in the corner, edged where it meets the screen's middle.
@@ -1762,15 +2027,21 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
         let over = usable && inside(*r, mouse);
         theme::fill(ui.renderer, *r, 4.0 * s, if over { color::CHIP_HI } else { color::CHIP }, if usable { 0.9 } else { 0.45 });
         let label = if *d < 0 { "+" } else { "-" };
-        let size = lay.font(13.0);
+        let size = lay.font(if lay.compact { 20.0 } else { 13.0 });
         let w = ui.measure(label, size, true);
         ui.label(label, r[0] + (r[2] - w) / 2.0, r[1] + (r[3] - size * 1.22) / 2.0, size, true, if usable { color::TEXT } else { color::TEXT_MUTED });
     }
 
     // The bars under it, and the character card under them.
     draw_bars(ui, lay, me, lay.bars_box());
-    draw_card(ui, lay, me, state.card_tab, social, mouse);
-    if state.card_tab == CARD_RECORDS && state.death_fame_open {
+    let card_shown = !lay.compact || state.card_open;
+    if lay.compact && state.card_open {
+        group(ui, &[lay.card_box()], s);
+    }
+    if card_shown {
+        draw_card(ui, lay, me, state.card_tab, social, mouse);
+    }
+    if card_shown && state.card_tab == CARD_RECORDS && state.death_fame_open {
         draw_death_fame(ui, lay, social.death_fame, mouse);
     }
 
@@ -1853,7 +2124,8 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
                 let mut x = br[0] + 3.0 * s;
                 if let Some(stars) = p.and_then(|p| p.stat_int(30)).filter(|&n| n >= 0) {
                     let k = size / 15.0;
-                    crate::stars::icon(ui.renderer, x + 8.0 * k, cy, k, crate::stars::color(stars, classes));
+                    let hard = crate::stars::HardLook::from_stat(p.and_then(|p| p.stat_int(bsk_proto::stat::HARD_MODE)).unwrap_or(0), classes);
+                    crate::stars::icon_hard(ui.renderer, x + 8.0 * k, cy, k, crate::stars::color(stars, classes), hard);
                     x += 17.0 * k;
                 }
                 let class = p.and_then(|p| ui.data.objects.get(&p.object_type)).map(|d| d.display_id.clone());
@@ -2518,6 +2790,24 @@ fn draw_cooldown_ring(renderer: &mut Renderer, cx: f32, cy: f32, radius: f32, wi
 pub(crate) fn draw_data_marks(ui: &mut Ui, item_data: &str, r: [f32; 4], s: f32) {
     let corrupted = bsk_data::imprint::corruption(item_data) != [0; 4];
     draw_item_marks(ui, bsk_data::imprint::parse(item_data), corrupted, r, s);
+    if bsk_data::realm::sealed(item_data) {
+        draw_seal(ui, r, s);
+    }
+}
+
+/// A Hard Mode seal (`bsk_data::realm::sealed`): a small red padlock in the slot's top right.
+fn draw_seal(ui: &mut Ui, r: [f32; 4], s: f32) {
+    let red = crate::screens::HARD_RED;
+    let (w, h) = ((8.0 * s).round().max(6.0), (6.0 * s).round().max(5.0));
+    let (x, y) = (r[0] + r[2] - w - 2.0 * s, r[1] + 2.0 * s + 4.0 * s);
+    let bar = (1.5 * s).round().max(1.0);
+    // the shackle: two posts and a bar over the body
+    theme::fill(ui.renderer, [x + 1.5 * s, y - 4.0 * s, bar, 4.0 * s], 0.0, red, 1.0);
+    theme::fill(ui.renderer, [x + w - 1.5 * s - bar, y - 4.0 * s, bar, 4.0 * s], 0.0, red, 1.0);
+    theme::fill(ui.renderer, [x + 1.5 * s, y - 4.0 * s, w - 3.0 * s, bar], 0.0, red, 1.0);
+    // the body and its keyhole
+    theme::fill(ui.renderer, [x, y, w, h], 1.5 * s, red, 1.0);
+    theme::fill(ui.renderer, [x + w / 2.0 - bar / 2.0, y + 1.5 * s, bar, h - 3.0 * s], 0.0, 0x1A0D0E, 1.0);
 }
 
 /// The purple of corruption (the Cosmic Anvil): its part of the slot's ring, its tooltip section
@@ -2577,11 +2867,12 @@ pub(crate) fn draw_item_marks(ui: &mut Ui, imprints: [u32; 4], corrupted: bool, 
 }
 
 /// The Corruption section of an item's tooltip (the Cosmic Anvil): each value it moved, better in
-/// green and worse in red, and a staff's reversed shots. Nothing when it's not corrupted.
+/// green and worse in red, and a staff's reversed shots (the numbers above count it in). Nothing
+/// when it's not corrupted.
 pub fn corruption_lines(data: &GameData, item: i32, corruption: [i32; 4], reversed: bool) -> Vec<Line> {
     let mut lines = Vec::new();
-    // any gear the anvil took (Enthroned, or untiered in December), never a Realmforged item
-    if corruption == [0; 4] && !reversed || !data.objects.get(&(item as u16)).is_some_and(|d| !d.xml.has("Realmforged")) {
+    // any gear the anvil took (Enthroned, or untiered and Realmforged in December)
+    if corruption == [0; 4] && !reversed || !data.objects.contains_key(&(item as u16)) {
         return lines;
     }
     lines.push(Line::gap());
@@ -2592,11 +2883,20 @@ pub fn corruption_lines(data: &GameData, item: i32, corruption: [i32; 4], revers
         (tr("Rate of Fire"), corruption[2] * 2, "%"),
         (tr("Stats"), corruption[3], ""),
     ];
+    // already counted in the numbers above: here only what it moved
+    let mut pieces = Vec::new();
     for (label, value, unit) in rows {
         if value != 0 {
             let colour = if value > 0 { color::GOOD } else { color::DANGER };
-            lines.push(Line::stat(label, &format!("{value:+}{unit}"), colour));
+            if !pieces.is_empty() {
+                pieces.push(("   ".to_owned(), ATTR));
+            }
+            pieces.push((format!("{label} "), ATTR));
+            pieces.push((format!("{value:+}{unit}"), colour));
         }
+    }
+    if !pieces.is_empty() {
+        lines.push(Line::of(pieces, 12.0, false));
     }
     if reversed {
         lines.push(Line::new(tr("Reversed: its shots fly from the end of their range back to you."), 11.0, true, CORRUPTED));
@@ -2668,9 +2968,9 @@ pub(crate) fn imprint_border(s: f32) -> f32 {
     (2.0 * s).round().max(2.0) + s.round().max(1.0)
 }
 
-/// The Imprints section at the foot of an item's tooltip: a bar with its title, each imprint's
-/// name in its colour and what it does, then a bar with what they change on the item (its numbers
-/// before and after). Imprints only work on Enthroned gear.
+/// The Imprints section of an item's tooltip: a bar with its title, each imprint's name in its
+/// colour and what it does, then a bar with what they change beyond its shots' numbers (which the
+/// tooltip counts them in). Imprints only work on Enthroned gear.
 pub fn imprint_lines(data: &GameData, item: i32, imprints: [u32; 4], me: Option<&GameObj>) -> Vec<Line> {
     use bsk_data::imprint::{self, Kind};
     let mut lines = Vec::new();
@@ -2701,39 +3001,11 @@ pub fn imprint_lines(data: &GameData, item: i32, imprints: [u32; 4], me: Option<
     if lines.is_empty() {
         return lines;
     }
-    // what they change: the weapon's shots, and the stats
+    // what they change beyond the shots' numbers (counted in above): the stats
     let mut diff: Vec<Line> = Vec::new();
-    let arrow = |label: &str, before: String, after: String| Line {
-        pieces: vec![(format!("{label}: "), ATTR), (before, color::TEXT_DIM), ("  ->  ".to_owned(), ATTR), (after, color::GOOD)],
-        size: 12.0,
-        bold: false,
-        centred: false,
-        band: None,
-    };
     let shot = imprint::Shot::of(fitting, slot_type, desc.num_projectiles());
-    if let Some(p) = desc.projectiles.get(&0) {
-        if !shot.damage_percents.is_empty() {
-            diff.push(arrow(
-                tr("Damage"),
-                format!("{} - {}", p.min_damage, p.max_damage),
-                format!("{} - {}", shot.damage(p.min_damage), shot.damage(p.max_damage)),
-            ));
-        }
-        let life = shot.lifetime(p.speed, p.lifetime);
-        if life != p.lifetime {
-            let range = |l: i32| format!("{}", (p.speed as f64 * l as f64 / 10000.0 * 100.0).round() / 100.0);
-            diff.push(arrow(tr("Range"), range(p.lifetime), range(life)));
-        }
-        if shot.num_projectiles(desc.num_projectiles()) != desc.num_projectiles() {
-            diff.push(arrow(tr("Shots"), desc.num_projectiles().to_string(), "1".to_owned()));
-        }
-        if shot.rate_mult != 1.0 {
-            let rof = desc.rate_of_fire();
-            diff.push(arrow(tr("Rate of Fire"), format!("{:.0}%", rof * 100.0), format!("{:.0}%", rof * shot.rate_mult * 100.0)));
-        }
-        if shot.no_pierce {
-            diff.push(Line::new(tr("Shots no longer pierce"), 12.0, false, color::DANGER));
-        }
+    if shot.no_pierce && desc.projectiles.contains_key(&0) {
+        diff.push(Line::new(tr("Shots no longer pierce"), 12.0, false, color::DANGER));
     }
     // the stats they add, by stat id, in the order they're first added
     let mut added: Vec<(i32, i32)> = Vec::new();
@@ -3127,9 +3399,9 @@ pub fn draw_overlay(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, sta
                 let slot = (0..4u8).find(|&i| inside(slots[i as usize], mouse));
                 let item = slot.map_or(-1, |i| p.stat_int(slot_stat(i)).unwrap_or(-1));
                 if let (Some(i), true) = (slot, item > 0) {
-                    let imprints = slot_imprints(p, i);
-                    let mut lines = item_tooltip_imprinted(ui.data, item, world.player(), SlotKind::Shop, imprints);
-                    lines.extend(imprint_lines(ui.data, item, imprints, None));
+                    // (another's imprints: no Apotheosis share of our stats)
+                    let state = ItemState { imprints: slot_imprints(p, i), ..Default::default() };
+                    let lines = item_tooltip_with(ui.data, item, world.player(), SlotKind::Shop, &state);
                     draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
                 } else if inside(player_card_pet_slot(lay, p, r), mouse) {
                     match stone {
@@ -3206,17 +3478,18 @@ pub fn draw_overlay(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, sta
     let Some(slot) = panel.slot_at(mouse) else { return };
     let me = world.player();
     let lines = if slot.item > 0 {
-        let xp = me.filter(|m| m.id == slot.owner).map_or((0, 0, [0; 3]), |m| pet_xp(ui.data, m, slot.index, slot.item));
-        let mut lines = item_tooltip_pet(ui.data, slot.item, me, slot.kind, slot.imprints, xp);
-        let corrupted = corruption_lines(ui.data, slot.item, slot.corruption, slot.reversed);
-        if let Some(n) = slot.doses {
-            set_doses(&mut lines, n);
-        }
-        lines.extend(imprint_lines(ui.data, slot.item, slot.imprints, me.filter(|m| m.id == slot.owner)));
-        lines.extend(corrupted);
-        let item_data = world.objects.get(&slot.owner).and_then(|o| o.stat_str(slot_data_stat(slot.index))).unwrap_or("");
-        lines.extend(realm_lines(ui.data, slot.item, item_data, world.realm_bond));
-        lines
+        let mine = me.filter(|m| m.id == slot.owner);
+        let state = ItemState {
+            imprints: slot.imprints,
+            corruption: slot.corruption,
+            reversed: slot.reversed,
+            data: world.objects.get(&slot.owner).and_then(|o| o.stat_str(slot_data_stat(slot.index))).unwrap_or(""),
+            bond: world.realm_bond,
+            pet: mine.map_or((0, 0, [0; 3]), |m| pet_xp(ui.data, m, slot.index, slot.item)),
+            doses: slot.doses,
+            owner: mine,
+        };
+        item_tooltip_with(ui.data, slot.item, me, slot.kind, &state)
     } else {
         let text = match slot.kind {
             SlotKind::Equip(t) => tf!("Empty {slot} Slot", slot = slot_type_name(t)),
@@ -3350,12 +3623,20 @@ fn draw_player_card(ui: &mut Ui, lay: &Layout, p: &GameObj, pet: Option<&GameObj
         let size = lay.font(13.0);
         let tw = ui.measure(&t, size, true);
         let sx = r[0] + w - pad - 8.0 * s;
-        crate::stars::icon(ui.renderer, sx, y + 9.0 * s, s, crate::stars::color(stars, crate::stars::class_count(ui.data)));
+        let classes = crate::stars::class_count(ui.data);
+        let hard = crate::stars::HardLook::from_stat(p.stat_int(bsk_proto::stat::HARD_MODE).unwrap_or(0), classes);
+        crate::stars::icon_hard(ui.renderer, sx, y + 9.0 * s, s, crate::stars::color(stars, classes), hard);
         ui.label(&t, sx - 12.0 * s - tw, y + 1.0 * s, size, true, crate::stars::GREY);
     }
     let class = ui.data.objects.get(&p.object_type).map_or("", |d| d.display_id.as_str()).to_owned();
-    let info = tf!("Level {level} {class}", level = stat(stat::LEVEL), class);
-    ui.label_fit(&info, x, y + 20.0 * s, r[0] + w - pad - x, lay.font(11.5), false, color::TEXT_DIM);
+    // a Hard Mode character says so, in Hard Mode's red
+    let hard = crate::stars::hard_parts(stat(bsk_proto::stat::HARD_MODE)).0;
+    let info = if hard {
+        tf!("Level {level} Hard Mode {class}", level = stat(stat::LEVEL), class)
+    } else {
+        tf!("Level {level} {class}", level = stat(stat::LEVEL), class)
+    };
+    ui.label_fit(&info, x, y + 20.0 * s, r[0] + w - pad - x, lay.font(11.5), false, if hard { crate::screens::HARD_RED } else { color::TEXT_DIM });
     let mut by = y + 36.0 * s;
     let x = x0;
     if let Some(guild) = p.stat_str(62).filter(|_| has_guild(p)) {
@@ -3417,67 +3698,64 @@ fn draw_player_card(ui: &mut Ui, lay: &Layout, p: &GameObj, pet: Option<&GameObj
     stone
 }
 
-/// One line of a tooltip: one or more pieces, each in its colour.
+/// How a tooltip line is laid out.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub enum LineKind {
+    /// Its pieces one after another, wrapped to the box.
+    #[default]
+    Plain,
+    /// The first piece a label in its column, the rest its value beside it, wrapped there.
+    Column,
+    /// Each piece a keyword in a little frame.
+    Chips,
+    /// Its pieces in four columns across the box (On Equip's stats).
+    Cells,
+    /// A thin line across the box, between the tooltip's parts.
+    Rule,
+}
+
+/// One line of a tooltip: one or more pieces, each in its colour. A piece starting with
+/// `itemtip::UP` or `DOWN` has a ▲ or ▼ drawn before its text.
 pub struct Line {
-    pieces: Vec<(String, u32)>,
-    size: f32,
-    bold: bool,
+    pub(crate) pieces: Vec<(String, u32)>,
+    pub(crate) size: f32,
+    pub(crate) bold: bool,
+    /// Its first piece bold (an item's tag, a power's trigger).
+    pub(crate) lead_bold: bool,
     /// Centred across the box rather than from its left.
-    centred: bool,
+    pub(crate) centred: bool,
     /// A bar of this colour across the box behind it (the Imprints section's title and sum).
-    band: Option<u32>,
+    pub(crate) band: Option<u32>,
+    pub(crate) kind: LineKind,
 }
 
 impl Line {
     pub(crate) fn new(text: &str, size: f32, bold: bool, color: u32) -> Self {
-        Line { pieces: vec![(text.to_owned(), color)], size, bold, centred: false, band: None }
+        Line::of(vec![(text.to_owned(), color)], size, bold)
     }
 
-    /// "Label: value", the label in the attribute grey and the value in its own colour.
-    fn stat(label: &str, value: &str, color: u32) -> Self {
-        Line { pieces: vec![(format!("{label}: "), ATTR), (value.to_owned(), color)], size: 13.0, bold: false, centred: false, band: None }
+    pub(crate) fn of(pieces: Vec<(String, u32)>, size: f32, bold: bool) -> Self {
+        Line { pieces, size, bold, lead_bold: false, centred: false, band: None, kind: LineKind::Plain }
     }
 
     /// A little space between the tooltip's parts.
     pub(crate) fn gap() -> Self {
         Line::new("", 5.0, false, ATTR)
     }
-}
 
-/// The tooltip's Doses line showing the `left` an item has rather than the full count.
-fn set_doses(lines: &mut [Line], left: i32) {
-    let label = format!("{}: ", tr("Doses"));
-    if let Some(l) = lines.iter_mut().find(|l| l.pieces.len() == 2 && l.pieces[0].0 == label) {
-        l.pieces[1].0 = left.to_string();
+    /// A thin line between the tooltip's parts.
+    pub(crate) fn rule() -> Self {
+        Line { kind: LineKind::Rule, ..Line::gap() }
     }
 }
 
-const TOOLTIP_W: f32 = 230.0;
-/// A stat's name; its value (unless compared); the description; an ability's name.
+const TOOLTIP_W: f32 = 270.0;
+/// Where a row's value starts (`LineKind::Column`), from the box's left.
+const TOOLTIP_COLUMN: f32 = 88.0;
+/// A stat's name; its value; an item's flavour.
 const ATTR: u32 = 0xB3B3B3;
 const VALUE: u32 = 0xFFFF8F;
 const DESCRIPTION: u32 = 0xA9A3C2;
-const ABILITY: u32 = 0xFFFFFF;
-
-fn tier_tag(xml: &bsk_data::xml::Element) -> Option<(String, u32)> {
-    let hidden = ["Consumable", "NoTierTag", "Treasure", "PetFood"];
-    if hidden.iter().any(|t| xml.has(t)) {
-        return None;
-    }
-    let color = [("Admin", 0xFC65D0), ("Ethereal", 0xF61D1D), ("Ascended", 0xFF5A5F), ("Legendary", 0xFFC800)]
-        .iter()
-        .find(|(t, _)| xml.has(t))
-        .map(|(_, c)| *c);
-    if let Some(tier) = xml.text_of("Tier") {
-        Some((format!("T{}", tier.trim()), color.unwrap_or(0xFFFFFF)))
-    } else if xml.attr("setType").is_some() {
-        Some(("ST".into(), color.unwrap_or(0xF2FF00)))
-    } else if xml.has("Ascended") {
-        Some(("UT · Ascended".into(), 0xFF5A5F))
-    } else {
-        Some(("UT".into(), color.unwrap_or(0xE22BC9)))
-    }
-}
 
 /// The stat ids (`ActivateOnEquip`'s) of the stats by index, as the server counts them: HP, MP,
 /// Attack, Defense, Speed, Dexterity, Vitality, Wisdom.
@@ -3497,788 +3775,6 @@ pub(crate) fn stat_name(id: i32) -> &'static str {
     }
 }
 
-/// `EquipmentToolTip`, the parts that matter: title and tier, description, weapon numbers,
-/// ability costs, stat bonuses, and how to use it.
-/// What an item's tooltip compares with another's (`EquipmentToolTip`'s comparisons).
-#[derive(Default)]
-struct ItemNumbers {
-    /// An item was there to compare with.
-    present: bool,
-    shots: Option<f64>,
-    damage: Option<f64>,
-    range: Option<f64>,
-    rate_of_fire: Option<f64>,
-    mp_cost: Option<f64>,
-    cooldown: Option<f64>,
-    fame_bonus: Option<f64>,
-    boosts: Vec<(i32, i32)>,
-}
-
-fn item_numbers(desc: &ObjectDesc) -> ItemNumbers {
-    let xml = &desc.xml;
-    let mut n = ItemNumbers { present: true, ..Default::default() };
-    if let Some(p) = desc.projectiles.get(&0) {
-        n.shots = Some(desc.num_projectiles() as f64);
-        n.damage = Some((p.min_damage + p.max_damage) as f64 / 2.0);
-        n.range = Some(p.speed as f64 * p.lifetime as f64 / 10000.0);
-        n.rate_of_fire = Some(desc.rate_of_fire());
-    }
-    if xml.has("Usable") {
-        n.mp_cost = xml.text_of("MpCost").and_then(|c| c.trim().parse().ok());
-        n.cooldown = Some(xml.number("Cooldown", 0.5));
-    }
-    n.fame_bonus = xml.text_of("FameBonus").and_then(|f| f.trim().parse().ok());
-    n.boosts = xml
-        .children_named("ActivateOnEquip")
-        .filter(|a| a.text.trim() == "IncrementStat")
-        .map(|b| (b.attr_int("stat", -1), b.attr_int("amount", 0)))
-        .collect();
-    n
-}
-
-/// Better than what's worn: green; worse: red; the same, or nothing to compare: plain.
-const BETTER: u32 = 0x00FF00;
-const WORSE: u32 = 0xFF0000;
-
-fn compare(mine: Option<f64>, worn: Option<f64>, higher_is_better: bool) -> u32 {
-    match (mine, worn) {
-        (Some(a), Some(b)) if (a - b).abs() > 1e-9 => {
-            if (a > b) == higher_is_better {
-                BETTER
-            } else {
-                WORSE
-            }
-        }
-        _ => VALUE,
-    }
-}
-
-/// What this item is compared with: `None` when there's nothing to compare (it's the one worn,
-/// the same item is worn, or we can't wear it); otherwise the item worn in the slot it would go
-/// in, `Some(None)` for an empty slot.
-fn worn_for(data: &GameData, item: i32, me: Option<&GameObj>, kind: SlotKind) -> Option<Option<i32>> {
-    if matches!(kind, SlotKind::Equip(_)) {
-        return None;
-    }
-    let me = me?;
-    let slot_type = data.objects.get(&(item as u16))?.xml.int("SlotType", 0);
-    let types = class_slot_types(data.objects.get(&me.object_type));
-    let i = types.iter().take(4).position(|&t| t == slot_type && t != 0)?;
-    match me.stat_int(slot_stat(i as u8)).filter(|&w| w > 0) {
-        Some(w) if w == item => None,
-        worn => Some(worn),
-    }
-}
-
-/// An `<Activate>` for the tooltip: its name, then its numbers as (label, value), damage first.
-/// A row with no label is a sentence. `share`: how far a tome's own buffs reach (`tome_share_range`).
-fn activate_rows(a: &bsk_data::xml::Element, share: f64) -> (String, Vec<(String, String)>) {
-    let effect = a.text.trim();
-    let num = |k: &str| a.attr_number(k, 0.0);
-    let has = |k: &str| a.attr(k).is_some();
-    let text = |k: &str| a.attr(k).unwrap_or("").to_owned();
-    let area = || if has("radius") { num("radius") } else { num("range") };
-    // Rounded to two places: a product such as `radius * 1.6` would show as 4.800000000000001.
-    let round = |v: f64| (v * 100.0).round() / 100.0;
-    let secs = |v: f64| tf!("{v} secs", v = round(v));
-    let sqrs = |v: f64| tf!("{v} sqrs", v = round(v));
-    let row = |l: &str, v: String| (l.to_owned(), v);
-    let (name, mut rows): (&str, Vec<(String, String)>) = match effect {
-        // Poison ignores defense (the server's `PoisonEnemy`).
-        "PoisonGrenade" => {
-            let mut r = Vec::new();
-            if num("impactDamage") > 0.0 {
-                r.push(row(tr("Impact damage"), num("impactDamage").to_string()));
-            }
-            if num("totalDamage") > 0.0 {
-                r.push(row(tr("Poison damage"), tf!("{damage} over {time}", damage = num("totalDamage"), time = secs(num("duration")))));
-            }
-            r.push(row(tr("Radius"), sqrs(num("radius"))));
-            r.push(row("", tr("Ignores defense").into()));
-            (tr("Poison"), r)
-        }
-        "VampireBlast" => (
-            tr("Vampire Blast"),
-            vec![row(tr("Damage"), num("totalDamage").to_string()), row(tr("Radius"), sqrs(num("radius"))), row("", tr("Heals you and allies nearby").into())],
-        ),
-        "Trap" => (
-            tr("Trap"),
-            vec![
-                row(tr("Damage"), num("totalDamage").to_string()),
-                row(tr("Radius"), sqrs(num("radius"))),
-                row(tr("Inflicts"), tf!("{effect} for {time}", effect = a.attr("condEffect").unwrap_or("Slowed"), time = secs(if has("condDuration") { num("condDuration") } else { 5.0 }))),
-            ],
-        ),
-        "Lightning" => {
-            let mut r = vec![row(tr("Damage"), num("totalDamage").to_string()), row(tr("Targets"), tf!("up to {n}", n = num("maxTargets")))];
-            if num("decrDamage") > 0.0 {
-                r.push(row(tr("Each next target"), tf!("{n} less", n = num("decrDamage"))));
-            }
-            (tr("Lightning"), r)
-        }
-        "SamuraiAbility" | "DazeBlast" | "TomeDamage" => (tr("Blast"), vec![row(tr("Damage"), num("totalDamage").to_string()), row(tr("Radius"), sqrs(area()))]),
-        // a Mechanic's turret (the server's `Turret.cs`: it has allyMs) or an ally of its own
-        "BuildTower" => {
-            let mut r = ally_shot_rows(a).unwrap_or_default();
-            if num("allyMs") > 0.0 {
-                let every = (num("allyMs") * 100.0 / TURRET_OVERCLOCK_PERCENT / 10.0).round() / 100.0;
-                r.push(row(tr("Overclocked"), tf!("every {n} secs within {range} of you", n = every, range = sqrs(TURRET_LINK_RANGE))));
-                if num("totalDamage") > 0.0 {
-                    r.push(row(tr("Self-destructs"), tf!("{n} damage within {range}", n = num("totalDamage"), range = sqrs(num("radius")))));
-                }
-                r.push(row(tr("Falloff"), tf!("full damage within {near}, half at its farthest", near = sqrs(bsk_world::combat::TURRET_FALLOFF_NEAR))));
-                r.push(row(tr("Built"), tf!("where you aim, up to {range} away", range = sqrs(if has("range") { num("range") } else { 8.0 }))));
-                // its health wears down over its duration (the server's `Turret.cs`)
-                r.push(row(tr("HP"), tf!("{n}, wearing down over {time}", n = turret_hp(a), time = secs(num("duration")))));
-                r.push(row("", tr("Allies' heals and buffs reach it").to_owned()));
-                r.push(row("", tf!("Up to {n} out at once", n = if has("amount") { num("amount") } else { 3.0 })));
-            } else {
-                r.push(row(tr("Builds"), text("objectId")));
-                r.push(row(tr("Lasts"), secs(num("duration"))));
-            }
-            (tr("Turret"), r)
-        }
-        // a Druid's pearl (the server's `TidePearl.cs`, `Player.TidePearls.cs`)
-        "TidePearl" => {
-            let mut r = vec![
-                row(tr("Thrown"), tf!("where you aim, up to {range} away", range = sqrs(if has("range") { num("range") } else { 8.0 }))),
-                row(tr("Splash"), tf!("{n} damage within {range}", n = num("impactDamage"), range = sqrs(PEARL_SPLASH))),
-                row(tr("Pool"), tf!("{range} for {time}", range = sqrs(num("radius")), time = secs(num("duration")))),
-                row(tr("Each pulse"), tf!("{n} damage, slowing, every {time}", n = num("pulseDamage"), time = secs(PEARL_PULSE_SECS))),
-                row("", tr("Ignores defense").to_owned()),
-            ];
-            if num("pulseHeal") > 0.0 {
-                r.push(row(tr("Mends allies"), tf!("{n} HP each pulse", n = num("pulseHeal"))));
-            }
-            r.push(row(tr("Recalled"), tf!("{n} damage to each enemy on its way home", n = num("totalDamage"))));
-            r.push(row(tr("Heals"), tf!("{n} HP when it's back, +{p}% for each enemy it struck (up to double)", n = num("amount"), p = PEARL_STRUCK_PERCENT)));
-            r.push(row("", tf!("Up to {n} out at once", n = if has("pearls") { num("pearls") } else { 1.0 })));
-            r.push(row("", tr("One more thrown calls the oldest home").to_owned()));
-            (tr("Pearl"), r)
-        }
-        // a Monk's fountain (the server's `Player.Flow.cs`)
-        "FlowStrike" => {
-            let r = vec![
-                row(tr("Flows"), tf!("where you aim, up to {range} away", range = sqrs(num("maxDistance")))),
-                row(tr("On the way"), tf!("{n} damage to each enemy you pass", n = num("totalDamage"))),
-                row(tr("Burst"), tf!("{n} damage within {range}", n = num("impactDamage"), range = sqrs(num("radius")))),
-                row(tr("Heals"), tf!("{n} HP to you and allies within {range}", n = num("amount"), range = sqrs(num("range")))),
-                row(tr("Chi"), tf!("+{p}% burst and heal for each Chi spent", p = CHI_PERCENT)),
-                row("", tr("Every third punch that lands builds a Chi, up to five").to_owned()),
-                row("", tr("All five spent: enemies Armor Broken, you Berserk").to_owned()),
-                // (the server's `FlowGuardMs` and `ChiEcho`)
-                row("", tr("Untouchable while you flow").to_owned()),
-                row("", tr("Each enemy you pass gives back a Chi, up to two").to_owned()),
-            ];
-            (tr("Flowing Strike"), r)
-        }
-        // a King's scepter (the server's `Player.Decree.cs`: `TributeMax`, `TributeHoldMs`,
-        // `TributeMpKills`)
-        "RoyalDecree" => {
-            let r = vec![
-                row(tr("Seal"), tf!("where you aim, up to {range} away", range = sqrs(num("maxDistance")))),
-                row(tr("Burst"), tf!("{n} damage within {range}", n = num("impactDamage"), range = sqrs(num("radius")))),
-                row(tr("Condemned"), tf!("{time}, taking 5% more damage from everyone", time = secs(num("duration")))),
-                row(tr("Tribute"), tf!("+{n} damage a shot, ignoring defense, to all who bring one down", n = bsk_proto::stat::TRIBUTE_DAMAGE)),
-                row("", tf!("Stacks up to {n}, fading {time} after the last", n = 10, time = secs(10.0))),
-                row(tr("Mana"), tf!("{n} MP from each of the first {k} to fall", n = num("tributeMp"), k = 3)),
-            ];
-            (tr("Royal Decree"), r)
-        }
-        // a Sharklord's oceanic spell (the server's `Player.Maw.cs`: `FeedMax`, `FrenzyMax`,
-        // `FrenzySpeed`, `FrenzyBloodHits`, `MegalodonPercent`)
-        // a Vaelith's wings (the server's `Player.Judgement.cs`: the blows caught thrown back)
-        "Judgement" => {
-            let r = vec![
-                row(tr("Guard"), tf!("{time} folded in your wings: nothing hurts you for {first}, then every hit takes {p}% less", time = secs(num("duration")), first = secs(num("invuln")), p = a.attr_int("guardPercent", 0))),
-                row(tr("Lances"), tf!("{n} lances, {damage} damage each, up to {range}", n = a.attr_int("blades", 3), damage = num("lanceDamage"), range = sqrs(num("maxDistance")))),
-                row(tr("Thrown back"), tf!("Every shot your wings catch flies back at whoever fired it, {p}% of its damage", p = a.attr_int("reflectPercent", 0))),
-                row(tr("Burst"), tf!("{n} damage within {range}", n = num("impactDamage"), range = sqrs(num("radius")))),
-            ];
-            (tr("Wings of Judgement"), r)
-        }
-        // a Bard's lute (the server's `Player.Ballad.cs`: `BeatMs`, `NoteMp`, `CrescendoMax`)
-        "Ballad" => {
-            let beats = (num("duration") * 1000.0 / crate::particles::ballad::BEAT_MS as f64).floor().max(1.0) as i32;
-            let r = vec![
-                row(tr("Song"), tf!("{n} beats: allies within {party} Inspired, their shots flying {p}% further; a pulse of {damage} damage within {range} on each", n = beats, party = sqrs(num("range")), p = 25, damage = num("pulseDamage"), range = sqrs(num("radius")))),
-                row(tr("Notes"), tf!("Use it again on the beat ({mp} MP): {damage} damage where you aim, up to {range}", mp = crate::particles::ballad::NOTE_MP, damage = num("noteDamage"), range = sqrs(num("maxDistance")))),
-                row(tr("Crescendo"), tf!("Each note in time a step, up to {max}: allies' shots fly {p}% further a step, and +{n} Attack and Dexterity; a miss loses one", max = crate::particles::ballad::CRESCENDO_MAX, p = 5, n = a.attr_int("harmony", 1))),
-                row(tr("Finale"), tf!("In time at the top: {n} damage within {range}; allies healed {heal}, Berserk and at full reach for {time}", n = num("impactDamage"), range = sqrs(num("radius") * 1.6), heal = num("amount"), time = secs(num("condDuration")))),
-            ];
-            (tr("Ballad"), r)
-        }
-        "DeepMaw" => {
-            let r = vec![
-                row(tr("Fin"), tf!("where you aim, up to {range} away", range = sqrs(num("maxDistance")))),
-                row(tr("On the way"), tf!("{n} damage to each enemy in its way", n = num("totalDamage"))),
-                row(tr("Bite"), tf!("{n} damage within {range}", n = num("impactDamage"), range = sqrs(num("radius")))),
-                row("", tr("Twice as much to the Bloodied (under half health)").to_owned()),
-                row(tr("Feeds"), tf!("{n} HP for each enemy bitten, up to {k}", n = num("amount"), k = 3)),
-                row(tr("Frenzy"), tf!("+{n} Speed and Dexterity a stack, up to {k}", n = 4, k = crate::particles::maw::FRENZY_MAX)),
-                row("", tr("Bites, kills and every fourth shot on the Bloodied add stacks").to_owned()),
-                row("", tr("At full Frenzy it's a Megalodon: half again as big, and its bite bleeds").to_owned()),
-                row("", tf!("Your shots do {p}% more to the Bloodied", p = bsk_proto::stat::BLOODIED_PERCENT)),
-            ];
-            (tr("Maw of the Deep"), r)
-        }
-        "Summon" => {
-            let mut r = vec![row(tr("Summons"), tf!("{effect} for {time}", effect = text("objectId"), time = secs(num("duration"))))];
-            r.extend(ally_shot_rows(a).unwrap_or_default());
-            r.push(row("", tf!("Up to {n} out at once", n = MAX_SUMMONS)));
-            (tr("Summon"), r)
-        }
-        "Heal" => (tr("Heal"), vec![row(tr("Heals"), tf!("{n} HP", n = num("amount")))]),
-        "Magic" => (tr("Magic"), vec![row(tr("Restores"), tf!("{n} MP", n = num("amount")))]),
-        "HealNova" => (tr("Heal"), vec![row(tr("Heals"), tf!("{n} HP", n = num("amount"))), row(tr("Range"), tf!("you and allies within {range}", range = sqrs(num("range"))))]),
-        "MagicNova" => (tr("Magic"), vec![row(tr("Restores"), tf!("{n} MP", n = num("amount"))), row(tr("Range"), tf!("you and allies within {range}", range = sqrs(num("range"))))]),
-        "Ward" => {
-            let mut rows = vec![
-                row(tr("Ward"), tf!("{n} HP", n = num("amount"))),
-                row(tr("Range"), tf!("you and allies within {range}", range = sqrs(num("range")))),
-                row(tr("Lasts"), secs(num("duration"))),
-            ];
-            if has("totalDamage") {
-                rows.push(row(tr("When broken"), tf!("{n} damage within {range}", n = num("totalDamage"), range = sqrs(num("radius")))));
-            }
-            (tr("Ward"), rows)
-        }
-        "Forcefield" => (tr("Forcefield"), vec![row(tr("Damage taken"), tf!("-{n}%", n = num("amount"))), row(tr("Range"), sqrs(num("range"))), row(tr("Lasts"), secs(num("duration")))]),
-        "StasisBlast" => (tr("Stasis"), vec![row(tr("Radius"), sqrs(if has("radius") { num("radius") } else { 3.0 })), row(tr("Lasts"), secs(num("duration")))]),
-        "ArmorShred" => (
-            tr("Shred"),
-            vec![
-                row(tr("Armor"), tf!("-{n}% to enemies", n = num("amount"))),
-                row(tr("Radius"), sqrs(if has("radius") { num("radius") } else { 3.0 })),
-                row(tr("Lasts"), secs(num("duration"))),
-            ],
-        ),
-        "StatBoostSelf" => {
-            let mut r = vec![row(tr("Gives"), format!("{:+} {}", num("amount"), stat_name(a.attr_int("stat", -1))))];
-            if share > 0.0 && num("amount") > 0.0 {
-                r.push(row(tr("Range"), tf!("you and allies within {range}", range = sqrs(share))));
-            }
-            r.push(row(tr("Lasts"), secs(num("duration"))));
-            (tr("Boost"), r)
-        }
-        "StatBoostAura" => (
-            tr("Boost"),
-            vec![
-                row(tr("Gives"), format!("+{} {}", num("amount"), stat_name(a.attr_int("stat", -1)))),
-                row(tr("Range"), tf!("you and allies within {range}", range = sqrs(num("range")))),
-                row(tr("Lasts"), secs(num("duration"))),
-            ],
-        ),
-        "ConditionEffectSelf" => {
-            // A tome's Speedy is Swift (the server's `SelfCondition`): half Speedy's speed boost.
-            let swift = share > 0.0 && a.attr("effect") == Some("Speedy");
-            let mut r = vec![row(tr("Gives"), if swift { "Swift".to_owned() } else { text("effect") })];
-            if share > 0.0 && !NEGATIVE_EFFECTS.contains(&a.attr("effect").unwrap_or("")) {
-                r.push(row(tr("Range"), tf!("you and allies within {range}", range = sqrs(share))));
-            }
-            r.push(row(tr("Lasts"), secs(num("duration"))));
-            if swift {
-                r.push(row("", tr("Swift: half the speed boost of Speedy").into()));
-            }
-            (tr("Effect"), r)
-        }
-        "ConditionEffectAura" => (
-            tr("Effect"),
-            vec![row(tr("Gives"), text("effect")), row(tr("Range"), tf!("you and allies within {range}", range = sqrs(num("range")))), row(tr("Lasts"), secs(num("duration")))],
-        ),
-        "GenericActivate" => {
-            let gives = if a.attr("target") == Some("enemy") { tf!("{effect} to enemies", effect = text("effect")) } else { tf!("{effect} to allies", effect = text("effect")) };
-            (tr("Effect"), vec![row(tr("Gives"), gives), row(tr("Range"), sqrs(num("range"))), row(tr("Lasts"), secs(num("duration")))])
-        }
-        "Teleport" => (tr("Teleport"), vec![row(tr("Distance"), tf!("up to {n}", n = sqrs(num("maxDistance"))))]),
-        "Decoy" | "MultiDecoy" => (tr("Decoy"), vec![row(tr("Lasts"), secs(num("duration")))]),
-        _ => ("", vec![row("", activate_detail(a))]),
-    };
-    if !rows.is_empty() && !name.is_empty() {
-        if let (Some(cond), false) = (a.attr("condEffect"), effect == "Trap") {
-            rows.push(row(tr("Inflicts"), tf!("{effect} for {time}", effect = cond, time = secs(num("condDuration")))));
-        }
-        if a.attr("useWisMod") == Some("true") {
-            rows.push(row("", tr("Raised by Wisdom").into()));
-        }
-    }
-    (name.to_owned(), rows)
-}
-
-/// The bad conditions (the server's `Player.NegativeEffs`): a tome keeps these on its user.
-const NEGATIVE_EFFECTS: [&str; 16] = [
-    "Slowed", "Paralyzed", "Weak", "Stunned", "Confused", "Blind", "Quiet", "ArmorBroken", "Bleeding", "Dazed", "Sick", "Drunk",
-    "Hallucinating", "Hexed", "Curse", "Unstable",
-];
-
-/// How far a tome's own buffs (ConditionEffectSelf, StatBoostSelf) reach the players around its
-/// user: its widest heal or aura, as the server's `TomeShareRange`. 0 for anything but a tome.
-fn tome_share_range(xml: &bsk_data::xml::Element) -> f64 {
-    if xml.int("SlotType", 0) != 4 {
-        return 0.0;
-    }
-    xml.children_named("Activate")
-        .filter(|a| matches!(a.text.trim(), "HealNova" | "ConditionEffectAura" | "ClearConditionEffectAura" | "RemoveNegativeConditions"))
-        .map(|a| a.attr_number("range", 0.0))
-        .fold(0.0, f64::max)
-}
-
-/// How many summons a Summoner keeps out at once (the server's `Player.MaxSummons`).
-const MAX_SUMMONS: u32 = 6;
-
-/// How near a Mechanic overclocks their turret, and how much more often it fires then (the
-/// server's `Turret.LINK_RANGE` and `OVERCLOCK_PERCENT`).
-const TURRET_LINK_RANGE: f64 = 7.0;
-const TURRET_OVERCLOCK_PERCENT: f64 = 150.0;
-
-/// A Druid's pearl: its splash's reach, how often its pool pulses, and how much more it heals
-/// for each enemy it struck coming home (the server's `PearlSplashRadius`, `TidePearl.PULSE_MS`
-/// and `PearlStruckPercent`).
-const PEARL_SPLASH: f64 = 2.0;
-const PEARL_PULSE_SECS: f64 = 0.5;
-const PEARL_STRUCK_PERCENT: i32 = 20;
-
-/// How much more a Monk's burst does and heals for each Chi spent (the server's `ChiPercent`).
-const CHI_PERCENT: i32 = 20;
-
-/// A Mechanic's turret's health, its blueprint's `hp` (the server's `Turret.DEFAULT_HP` without).
-fn turret_hp(a: &bsk_data::xml::Element) -> f64 {
-    a.attr_number("hp", 600.0)
-}
-
-/// A summon's or turret's shots, which the port writes on the item's activate (allyDamage a shot,
-/// "min-max" if it varies; allyShots a volley; allyMs between volleys): the damage of a shot and
-/// how often, then on one enemy a second, before its defense.
-fn ally_shot_rows(a: &bsk_data::xml::Element) -> Option<Vec<(String, String)>> {
-    let damage = a.attr("allyDamage")?;
-    let shots = a.attr_number("allyShots", 1.0);
-    let ms = a.attr_number("allyMs", 0.0);
-    if ms <= 0.0 {
-        return None;
-    }
-    let mean = match damage.split_once('-') {
-        Some((lo, hi)) => (lo.trim().parse::<f64>().ok()? + hi.trim().parse::<f64>().ok()?) / 2.0,
-        None => damage.trim().parse::<f64>().ok()?,
-    };
-    let volley = if shots > 1.0 { format!("{damage} x{shots}") } else { damage.to_owned() };
-    Some(vec![
-        (tr("Damage").to_owned(), tf!("{volley} every {n} secs", volley, n = ms / 1000.0)),
-        (tr("Per second").to_owned(), format!("{:.0}", mean * shots * 1000.0 / ms)),
-    ])
-}
-
-pub fn item_tooltip(data: &GameData, item: i32, me: Option<&GameObj>, kind: SlotKind) -> Vec<Line> {
-    item_tooltip_imprinted(data, item, me, kind, [0; 4])
-}
-
-/// `item_tooltip` for an item carrying these imprints: its shots' numbers (damage, shots, range,
-/// rate of fire) are the imprinted ones, in the imprints' green.
-pub fn item_tooltip_imprinted(data: &GameData, item: i32, me: Option<&GameObj>, kind: SlotKind, imprints: [u32; 4]) -> Vec<Line> {
-    item_tooltip_pet(data, item, me, kind, imprints, (0, 0, [0; 3]))
-}
-
-/// `item_tooltip_imprinted` for a pet stone holding `xp` of food, its pet grown `grown` sizes and
-/// tuned `tune` (`pet_xp`): its pet's size and level, and its damage and healing at that level and
-/// at its last (`petlevels`), in green once it's grown.
-pub fn item_tooltip_pet(data: &GameData, item: i32, me: Option<&GameObj>, kind: SlotKind, imprints: [u32; 4], (xp, grown, tune): PetStone) -> Vec<Line> {
-    let Some(desc) = data.objects.get(&(item as u16)) else { return vec![Line::new(tr("Unknown item"), 14.0, true, 0xFFFFFF)] };
-    let xml = &desc.xml;
-    let mut out = Vec::new();
-    // Compared with what's worn in its slot.
-    let mine = item_numbers(desc);
-    let worn = match worn_for(data, item, me, kind) {
-        // Nothing to compare: no colours for better or worse.
-        None => ItemNumbers::default(),
-        // An empty slot: the bonuses compare with none.
-        Some(None) => ItemNumbers { present: true, ..Default::default() },
-        Some(Some(w)) => data.objects.get(&(w as u16)).map(item_numbers).unwrap_or_default(),
-    };
-    let title_color = [("Admin", 0xFF8BDE), ("Ethereal", 0xFF5A5A), ("Ascended", 0xFF8A8E), ("Legendary", 0xFFE066)]
-        .iter()
-        .find(|(t, _)| xml.has(t))
-        .map_or(0xFFFFFF, |(_, c)| *c);
-    out.push(Line::new(&desc.display_id, 16.0, true, title_color));
-    if let Some((tag, color)) = tier_tag(xml) {
-        out.push(Line::new(&tag, 14.0, true, color));
-    }
-    if let Some(d) = xml.lines_of("Description") {
-        // One line each, an empty one between paragraphs.
-        for l in d.lines() {
-            out.push(Line::new(l.trim(), if l.trim().is_empty() { 6.0 } else { 13.0 }, false, DESCRIPTION));
-        }
-    }
-    // The item's own notes on what it does (ExtraTooltipData): "name: description", a name alone as
-    // a heading, or a description alone. Many items tell their effects only here.
-    if let Some(extra) = xml.child("ExtraTooltipData") {
-        let infos: Vec<_> = extra.children_named("EffectInfo").collect();
-        if !infos.is_empty() {
-            out.push(Line::gap());
-        }
-        for info in infos {
-            let name = info.attr("name").unwrap_or("").trim();
-            let text = info.attr("description").unwrap_or("").trim();
-            match (name.is_empty(), text.is_empty()) {
-                (false, false) => out.push(Line::stat(name, text, VALUE)),
-                (false, true) => out.push(Line::new(name, 13.0, true, ABILITY)),
-                (true, false) => out.push(Line::new(text, 13.0, false, VALUE)),
-                (true, true) => {}
-            }
-        }
-    }
-    // What using it does, under the description: each ability's name, then its numbers, damage
-    // first.
-    for a in xml.children_named("Activate") {
-        let effect = a.text.trim();
-        if effect == "PermaPet" {
-            // The port writes the pet's damage on one enemy and its healing here.
-            out.push(Line::gap());
-            out.push(Line::new(tr("Permanent pet"), 13.0, true, ABILITY));
-            // its level (sized pets only): what it does now, and at its last level
-            let size = crate::petlevels::grown_size(a.attr("petSize"), grown);
-            let max = crate::petlevels::max_level(size);
-            // its stone's own last level: a grown pet stays at 100% until it's Oryx-sized
-            let base_max = crate::petlevels::max_level(a.attr("petSize"));
-            let level = crate::petlevels::level_for(xp, max);
-            // its tuning counts only once it's Huge and at its last level (and would at its last)
-            let tuned = |level: i32, stat: usize| if crate::petlevels::can_tune(size, level) { crate::petlevels::tune_scale(tune, stat) } else { 1.0 };
-            let up_to = |now: String, last: String| if level < max { tf!("{now}, up to {last}", now, last) } else { now };
-            if let Some(size) = size {
-                out.push(Line::stat(&format!("    {}", tr("Size")), pet_size_name(size), if grown > 0 { color::GOOD } else { VALUE }));
-            }
-            let grown = if level > 1 { color::GOOD } else { VALUE };
-            if max > 1 {
-                let text = if level < max { tf!("{level} of {max}", level, max) } else { tf!("{level}, its last", level) };
-                out.push(Line::stat(&format!("    {}", tr("Level")), &text, grown));
-            }
-            if let Some(dps) = a.attr("petDps") {
-                let text = match dps.parse::<i32>() {
-                    Ok(d) => {
-                        // what it really does (every pet 90% of its level's; an Oryx's or a boss's
-                        // kit at least `HUGE_FLOOR`), as tuned
-                        let kit = d as f32 * crate::petlevels::floor(a.attr("petSize"), d);
-                        let at = |level: i32| crate::petlevels::effective_dps(kit * tuned(level, 0), level, max, base_max);
-                        let (now, last) = (at(level), at(max));
-                        up_to(tf!("{dps} per second", dps = group_digits(now)), group_digits(last))
-                    }
-                    Err(_) => tf!("{dps} per second", dps),
-                };
-                out.push(Line::stat(&format!("    {}", tr("Damage")), &text, grown));
-            }
-            for (stat, key, verb, what) in [(1, "petHp", tr("Heals"), tr("HP")), (2, "petMp", tr("Restores"), tr("MP"))] {
-                let Some(amount) = a.attr(key).and_then(|v| v.parse::<i32>().ok()).filter(|&v| v > 0) else { continue };
-                let secs = a.attr_number(&format!("{key}Ms"), 0.0) / 1000.0;
-                let heal = |level| crate::petlevels::effective(crate::petlevels::heal(amount, level, max, base_max, tuned(level, stat)));
-                let text = tf!("{amount} {what} every {secs}s", amount = heal(level), what, secs);
-                out.push(Line::stat(&format!("    {verb}"), &up_to(text, heal(max).to_string()), grown));
-            }
-            // What else it does (its abilities, and what its hits do), "; " between.
-            if let Some(effects) = a.attr("petEffects") {
-                for effect in effects.split("; ").filter(|e| !e.is_empty()) {
-                    // a bleed ("Bleeds 83 over 3s") as the pet really does it
-                    let effect = match effect.strip_prefix("Bleeds ").and_then(|rest| rest.split_once(' ')) {
-                        Some((n, rest)) => match n.parse::<i32>() {
-                            Ok(n) => format!("Bleeds {} {rest}", crate::petlevels::effective(n)),
-                            Err(_) => effect.to_string(),
-                        },
-                        None => effect.to_string(),
-                    };
-                    out.push(Line::stat(&format!("    {}", tr("Also")), &effect, VALUE));
-                }
-            }
-            continue;
-        }
-        // Bullet and shot activations some items mark as not for the tooltip.
-        if a.attr("ignoreOnTooltip") == Some("true") {
-            continue;
-        }
-        // A helper it throws or summons ("Throws a Genesis Spell Portal 1") says nothing when the
-        // item's own notes (ExtraTooltipData, above) tell what it does.
-        if matches!(effect, "ObjectToss" | "Pet" | "Create") && xml.child("ExtraTooltipData").is_some() {
-            continue;
-        }
-        let (name, rows) = activate_rows(a, tome_share_range(xml));
-        out.push(Line::gap());
-        if !name.is_empty() {
-            out.push(Line::new(&name, 13.0, true, ABILITY));
-        }
-        for (label, value) in rows {
-            if label.is_empty() {
-                out.push(Line::new(&if name.is_empty() { value } else { format!("    {value}") }, 13.0, false, VALUE));
-            } else {
-                out.push(Line::stat(&format!("    {label}"), &value, VALUE));
-            }
-        }
-    }
-    out.push(Line::gap());
-    let mut attr = |label: &str, value: String, color: u32| out.push(Line::stat(label, &value, color));
-    if let Some(p) = desc.projectiles.get(&0) {
-        // the imprints (Enthroned gear only): what they change shows in green
-        let shot = if xml.has("Ascended") {
-            bsk_data::imprint::Shot::of(imprints, xml.int("SlotType", 0), desc.num_projectiles())
-        } else {
-            bsk_data::imprint::Shot::default()
-        };
-        let pick = |changed: bool, c: u32| if changed { color::GOOD } else { c };
-        let (lo, hi) = (shot.damage(p.min_damage), shot.damage(p.max_damage));
-        let dmg = if lo == hi { lo.to_string() } else { format!("{lo} - {hi}") };
-        attr(tr("Damage"), dmg, pick(lo != p.min_damage || hi != p.max_damage, compare(mine.damage, worn.damage, true)));
-        let shots = shot.num_projectiles(desc.num_projectiles());
-        attr(tr("Shots"), shots.to_string(), pick(shots != desc.num_projectiles(), compare(mine.shots, worn.shots, true)));
-        let life = shot.lifetime(p.speed, p.lifetime);
-        let range = p.speed as f64 * life as f64 / 10000.0;
-        attr(tr("Range"), format!("{}", (range * 100.0).round() / 100.0), pick(life != p.lifetime, compare(mine.range, worn.range, true)));
-        if [1, 2, 3, 8, 17, 24, 36, 200].contains(&xml.int("SlotType", 0)) {
-            let rof = desc.rate_of_fire() * shot.rate_mult;
-            attr(tr("Rate of Fire"), format!("{:.0}%", rof * 100.0), pick(shot.rate_mult != 1.0, compare(mine.rate_of_fire, worn.rate_of_fire, true)));
-        }
-        for e in &p.effects {
-            attr(tr("Shot effect"), e.clone(), VALUE);
-        }
-        if p.armor_piercing {
-            attr(tr("Shot effect"), tr("Ignores defense").to_owned(), crate::view::PIERCED_COLOR);
-        }
-    }
-    if xml.has("Usable") {
-        if let Some(cost) = xml.text_of("MpCost") {
-            attr(tr("MP Cost"), cost.trim().to_owned(), compare(mine.mp_cost, worn.mp_cost, false));
-        }
-        attr(tr("Cooldown"), tf!("{v} secs", v = xml.number("Cooldown", 0.5)), compare(mine.cooldown, worn.cooldown, false));
-        // what our Wisdom adds to its damage (bsk_data::wisdom), on an ability our class uses
-        if let Some(me) = me {
-            let class = data.objects.get(&me.object_type);
-            let ability_slot = class.and_then(|c| c.xml.text_of("SlotTypes")).and_then(|s| s.split(',').nth(1)).and_then(|s| s.trim().parse::<i32>().ok());
-            let half = xml.children_named("Activate").filter_map(bsk_data::wisdom::scaling).min_by_key(|&h| h);
-            if let (Some(half), true) = (half, ability_slot.is_some_and(|s| s == xml.int("SlotType", 0))) {
-                let mult = bsk_data::wisdom::ability_mult(me.stat_int(stat::WISDOM).unwrap_or(0), bsk_data::wisdom::class_max(class), half);
-                let pct = ((mult - 1.0) * 100.0).round() as i32;
-                attr(tr("Wisdom bonus"), tf!("+{pct}% damage", pct), if pct > 0 { color::GOOD } else { VALUE });
-            }
-        }
-    }
-    if let Some(doses) = xml.text_of("Doses") {
-        attr(tr("Doses"), doses.trim().to_owned(), VALUE);
-    }
-    if let Some(fame) = xml.text_of("FameBonus") {
-        attr(tr("Fame Bonus"), format!("{}%", fame.trim()), compare(mine.fame_bonus, worn.present.then(|| worn.fame_bonus.unwrap_or(0.0)), true));
-    }
-    // The stat bonuses: compared with what the worn item gives (green better, red worse); with
-    // nothing to compare (it's the one worn), all plain. Bonuses the worn item has and this one
-    // lacks are listed as lost.
-    let comparing = worn.present;
-    let total = |boosts: &[(i32, i32)], stat: i32| boosts.iter().filter(|b| b.0 == stat).map(|b| b.1).sum::<i32>();
-    let mut stats: Vec<i32> = Vec::new();
-    for &(stat, _) in mine.boosts.iter().chain(if comparing { worn.boosts.iter() } else { [].iter() }) {
-        if !stats.contains(&stat) {
-            stats.push(stat);
-        }
-    }
-    if !stats.is_empty() {
-        out.push(Line::new(tr("On Equip:"), 13.0, false, ATTR));
-        for stat in stats {
-            let (amount, other) = (total(&mine.boosts, stat), total(&worn.boosts, stat));
-            let color = if !comparing {
-                VALUE
-            } else {
-                match amount.cmp(&other) {
-                    std::cmp::Ordering::Greater => BETTER,
-                    std::cmp::Ordering::Less => WORSE,
-                    std::cmp::Ordering::Equal => VALUE,
-                }
-            };
-            let pieces = if amount == 0 {
-                // Only the worn item gives it: what equipping this would lose.
-                vec![(format!("    {:+} ", -other), color), (stat_name(stat).to_owned(), ATTR), (tr(" (lost)").to_owned(), color)]
-            } else if comparing && amount != other {
-                vec![(format!("    {amount:+} "), color), (stat_name(stat).to_owned(), ATTR), (format!(" ({:+})", amount - other), color)]
-            } else {
-                vec![(format!("    {amount:+} "), color), (stat_name(stat).to_owned(), ATTR)]
-            };
-            out.push(Line { pieces, size: 13.0, bold: false, centred: false, band: None });
-        }
-    }
-    // Restrictions.
-    let mut note = |t: &str, c: u32| out.push(Line::new(t, 13.0, false, c));
-    if xml.has("Consumable") {
-        note(tr("Consumed with use"), ATTR);
-    }
-    if kind == SlotKind::Shop {
-        // Nothing to do with it until it's bought.
-    } else if xml.has("Usable") && matches!(kind, SlotKind::Equip(_)) {
-        note(tr("Press [Space] in the world to use"), 0xFFFFFF);
-    } else if xml.has("Consumable") || xml.has("InvUse") {
-        note(tr("Double-click or shift-click to use"), 0xFFFFFF);
-    } else if kind == SlotKind::Container {
-        note(tr("Double-click to take"), ATTR);
-    } else if !matches!(kind, SlotKind::Equip(_)) && xml.has("SlotType") && xml.int("SlotType", 0) != 10 {
-        note(tr("Double-click to equip"), ATTR);
-    }
-    if desc.untradeable() {
-        note(tr("Untradeable"), ATTR);
-    }
-    // taken out of the game's drops (<Unobtainable/> in the item XML)
-    if xml.has("Unobtainable") {
-        note(tr("Unobtainable: nothing drops it any more"), ATTR);
-    }
-    // Who can equip it: the classes with its slot type among their four equipment slots (10 is
-    // potions and other inventory items).
-    let slot_type = xml.int("SlotType", 0);
-    let users: Vec<&ObjectDesc> = if slot_type > 0 && slot_type != 10 {
-        data.classes.iter().filter_map(|t| data.objects.get(t)).filter(|c| class_slot_types(Some(c)).iter().take(4).any(|&s| s == slot_type)).collect()
-    } else {
-        Vec::new()
-    };
-    if !users.is_empty() {
-        if users.len() == data.classes.len() {
-            note(tr("Usable by every class"), ATTR);
-        } else {
-            let names: Vec<&str> = users.iter().map(|c| c.display_id.as_str()).collect();
-            note(&tf!("Usable by {classes}", classes = names.join(", ")), ATTR);
-        }
-        if let Some(me) = me {
-            // (an admin-only class, which holds anything, isn't listed)
-            if data.classes.contains(&me.object_type) && !users.iter().any(|c| c.object_type == me.object_type) {
-                let class = data.objects.get(&me.object_type).map_or(tr("you"), |c| c.display_id.as_str());
-                note(&tf!("Not usable by {class}", class), 0xFC8642);
-            }
-        }
-    }
-    // A sprite a player drew in the Sprite Editor: who to thank (tools/community_sprites.py)
-    if let Some(by) = xml.text_of("SpriteBy").map(str::trim).filter(|b| !b.is_empty()) {
-        out.push(Line::gap());
-        out.push(Line::new(&tf!("Sprite by {name}", name = by), 12.0, false, theme::color::GOLD));
-    }
-    out
-}
-
-/// What an `<Activate>` does, in words, with its numbers (`EquipmentToolTip`'s effect lines). Every
-/// ability the items use is covered; anything else shows its name with spaces.
-fn activate_detail(a: &bsk_data::xml::Element) -> String {
-    let effect = a.text.trim();
-    let num = |k: &str| a.attr_number(k, 0.0);
-    let has = |k: &str| a.attr(k).is_some();
-    let text = |k: &str| a.attr(k).unwrap_or("").to_owned();
-    // Most abilities have a radius in "radius", some in "range".
-    let area = || if has("radius") { num("radius") } else { num("range") };
-    let mut s = match effect {
-        "Heal" => tf!("Heals {n} HP", n = num("amount")),
-        "Magic" => tf!("Restores {n} MP", n = num("amount")),
-        "HealNova" => tf!("Heals {n} HP to you and allies within {range} sqrs", n = num("amount"), range = num("range")),
-        "MagicNova" => tf!("Restores {n} MP to you and allies within {range} sqrs", n = num("amount"), range = num("range")),
-        "IncrementStat" => {
-            let mut s = tf!("Permanently +{n} {stat}", n = a.attr_int("amount", 0), stat = stat_name(a.attr_int("stat", -1)));
-            // what it stores when the stat is already maxed, when that isn't the whole amount
-            // Life and Mana count storeAmount in HP/MP: the server stores a fifth of it as potions
-            let store = a.attr_int("storeAmount", 0);
-            let store = if matches!(a.attr_int("stat", -1), 0 | 3) { store / 5 } else { store };
-            if store > 0 {
-                s += &tf!(" (+{store} to potion storage when maxed)", store);
-            }
-            s
-        }
-        "OvercapStat" => tf!("+{n} {stat} past its maximum, once maxed (up to 5 of these)", n = a.attr_int("amount", 0), stat = stat_name(a.attr_int("stat", -1))),
-        // Poison ignores defense (the server's `PoisonEnemy`).
-        "PoisonGrenade" => {
-            let mut s = tf!("Poison: {damage} damage over {time} secs, within {range} sqrs", damage = num("totalDamage"), time = num("duration"), range = num("radius"));
-            if num("impactDamage") > 0.0 {
-                s += &tf!(", plus {n} on impact", n = num("impactDamage"));
-            }
-            s
-        }
-        "VampireBlast" => tf!("Steals {n} HP from each enemy within {range} sqrs, healing you and allies nearby", n = num("totalDamage"), range = num("radius")),
-        "Trap" => tf!(
-            "Trap: {damage} damage within {range} sqrs, and {effect} for {time} secs",
-            damage = num("totalDamage"),
-            range = num("radius"),
-            effect = a.attr("condEffect").unwrap_or("Slowed"),
-            time = if has("condDuration") { num("condDuration") } else { 5.0 }
-        ),
-        "Lightning" => {
-            let mut s = tf!("Lightning: {damage} damage, to up to {n} enemies", damage = num("totalDamage"), n = num("maxTargets"));
-            if num("decrDamage") > 0.0 {
-                s += &tf!(", {n} less for each after the first", n = num("decrDamage"));
-            }
-            s
-        }
-        "StasisBlast" => tf!("Puts enemies within {range} sqrs in stasis for {time} secs", range = if has("radius") { num("radius") } else { 3.0 }, time = num("duration")),
-        "ArmorShred" => tf!(
-            "Takes {n}% off the armor of enemies within {range} sqrs for {time} secs",
-            n = num("amount"),
-            range = if has("radius") { num("radius") } else { 3.0 },
-            time = num("duration")
-        ),
-        "Decoy" | "MultiDecoy" => tf!("A decoy that draws enemies for {time} secs", time = num("duration")),
-        "Teleport" => tf!("Teleports you up to {range} sqrs", range = num("maxDistance")),
-        "StatBoostSelf" => tf!("+{n} {stat} for {time} secs", n = num("amount"), stat = stat_name(a.attr_int("stat", -1)), time = num("duration")),
-        "StatBoostAura" => tf!(
-            "+{n} {stat} to you and allies within {range} sqrs for {time} secs",
-            n = num("amount"),
-            stat = stat_name(a.attr_int("stat", -1)),
-            range = num("range"),
-            time = num("duration")
-        ),
-        "ConditionEffectSelf" => tf!("{effect} for {time} secs", effect = text("effect"), time = num("duration")),
-        "ConditionEffectAura" => tf!("{effect} to you and allies within {range} sqrs for {time} secs", effect = text("effect"), range = num("range"), time = num("duration")),
-        "GenericActivate" => {
-            let (effect, range, time) = (text("effect"), num("range"), num("duration"));
-            if a.attr("target") == Some("enemy") {
-                tf!("{effect} to enemies within {range} sqrs for {time} secs", effect, range, time)
-            } else {
-                tf!("{effect} to allies within {range} sqrs for {time} secs", effect, range, time)
-            }
-        }
-        "Ward" => tf!("A ward of {n} HP over you and allies within {range} sqrs, for {time} secs", n = num("amount"), range = num("range"), time = num("duration")),
-        "Forcefield" => tf!("You and allies within {range} sqrs take {n}% less damage, for {time} secs", n = num("amount"), range = num("range"), time = num("duration")),
-        "BulletNova" => tf!("Fires a ring of {n} shots", n = if has("numShots") { num("numShots") } else { 20.0 }),
-        "BulletCreate" => tf!("Fires {n} shots", n = num("numShots")),
-        "Shoot" => tr("Fires its shots").to_owned(),
-        "SamuraiAbility" | "DazeBlast" | "TomeDamage" => tf!("{damage} damage within {range} sqrs", damage = num("totalDamage"), range = area()),
-        "ObjectToss" => tf!("Throws a {object}", object = text("objectId")),
-        "MonsterToss" => tf!("Throws a {object} to fight for you", object = text("objectId")),
-        "Summon" => tf!("Summons a {object} for {time} secs", object = text("objectId"), time = num("duration")),
-        "BuildTower" if has("allyMs") => tf!("Builds a turret where you aim, with {hp} HP", hp = turret_hp(a)),
-        "BuildTower" => tf!("Builds a {object} for {time} secs", object = text("objectId"), time = num("duration")),
-        "TidePearl" => tr("Throws a pearl that lies in a tide pool, then rushes back to you").to_owned(),
-        "FlowStrike" => tr("Flows through your enemies and bursts like a fountain where you land").to_owned(),
-        "DeepMaw" => tr("Sends a shark to bite where you aim, feeding you and working you into a Frenzy").to_owned(),
-        "RoyalDecree" => tr("Condemns the enemies where you aim: those who bring them down hit harder").to_owned(),
-        "Ballad" => tr("Strikes up a song that sends your allies' shots further: play it again on the beat to build a Crescendo and end in a Finale").to_owned(),
-        "Judgement" => tr("Folds your wings round you and catches every shot that strikes them, throwing them back when they open").to_owned(),
-        "Pet" => tf!("Summons the pet {object}", object = text("objectId")),
-        "RemoveNegativeConditions" => tf!("Removes negative conditions from allies within {range} sqrs", range = num("range")),
-        "RemoveNegativeConditionsSelf" => tr("Removes your negative conditions").to_owned(),
-        "ClearConditionEffectAura" => tf!("Removes {effect} from allies within {range} sqrs", effect = text("effect"), range = num("range")),
-        "ClearConditionEffectSelf" => tf!("Removes {effect}", effect = text("effect")),
-        "Fame" => tf!("+{n} fame", n = num("amount")),
-        "Gold" => tf!("+{n} gold", n = num("amount")),
-        "CreatePortal" | "Create" => tf!("Opens {object}", object = text("id")),
-        "Exchange" => tf!("Gives you a {object}", object = text("id")),
-        "MysteryDyes" => tr("Gives you one of the items listed").to_owned(),
-        "Backpack" => tr("Gives you a backpack").to_owned(),
-        "UnlockSkin" => tr("Unlocks a skin").to_owned(),
-        "UnlockPetSkin" => tr("Unlocks a pet skin").to_owned(),
-        _ => {
-            // "VampireBlast" -> "Vampire Blast"
-            let mut words = String::new();
-            for (i, c) in effect.chars().enumerate() {
-                if i > 0 && c.is_uppercase() {
-                    words.push(' ');
-                }
-                words.push(c);
-            }
-            words
-        }
-    };
-    if let (Some(cond), false) = (a.attr("condEffect"), effect == "Trap") {
-        s += &tf!(", and {effect} for {time} secs", effect = cond, time = num("condDuration"));
-    }
-    if a.attr("useWisMod") == Some("true") {
-        s += tr(" (raised by Wisdom)");
-    }
-    s
-}
-
-/// A tooltip box beside the mouse, kept inside the window: the item's icon and title on top,
-/// then the lines wrapped to the box.
 /// A button's hint by the mouse: its name and its key in a key cap, on one line, as the interact
 /// button shows them ("Quest log [J]"); the key cap left out when nothing is bound.
 fn draw_key_hint(ui: &mut Ui, lay: &Layout, label: &str, key: &str, mouse: (f64, f64)) {
@@ -4310,34 +3806,100 @@ fn draw_key_hint(ui: &mut Ui, lay: &Layout, label: &str, key: &str, mouse: (f64,
     }
 }
 
+/// A tooltip box beside the mouse, kept inside the window: the item's icon and title on top, then
+/// the lines laid out by their kinds (`LineKind`) and wrapped to the box.
 pub(crate) fn draw_tooltip(ui: &mut Ui, lay: &Layout, lines: &[Line], icon: Option<i32>, accent: Option<u32>, mouse: (f64, f64)) {
     let s = lay.s;
     let w = TOOLTIP_W * s;
     let pad = 10.0 * s;
     let inner = w - 2.0 * pad;
     let icon_w = if icon.is_some() { 44.0 * s } else { 0.0 };
-    // Wrap every line; the first ones (title, tier) sit beside the icon.
-    // Each wrapped row: its coloured pieces, size, bold, and where it sits.
-    type Row = (Vec<(String, u32)>, f32, bool, f32, bool, Option<u32>);
-    let mut rows: Vec<Row> = Vec::new();
+    // What to draw, from the box's inner top left: text (x, y, size, bold), a keyword's frame, a
+    // rule between parts, a band behind a line.
+    enum Mark {
+        Text(String, u32, f32, f32, f32, bool),
+        Chip([f32; 4]),
+        Rule(f32),
+        Band([f32; 4], u32),
+    }
+    let mut marks: Vec<Mark> = Vec::new();
     let mut y: f32 = 0.0;
     for (i, line) in lines.iter().enumerate() {
         let size = lay.font(line.size);
+        let lh = size * 1.25;
+        // the first lines (title, tag) sit beside the icon
         let indent = if i < 2 { icon_w } else { 0.0 };
         if i == 2 {
             y = y.max(icon_w) + 4.0 * s;
         }
-        // `wrap` measures regular text: bold is wider, so leave it some room.
-        let room = (inner - indent) * if line.bold { 0.9 } else { 1.0 };
-        let pieces: Vec<_> = line
-            .pieces
-            .iter()
-            .map(|(piece, color)| (piece.clone(), *color, false))
-            .collect();
-        for part in wrap(ui, &pieces, size, room, 0.0) {
-            let part = part.into_iter().map(|(piece, color, _)| (piece, color)).collect();
-            rows.push((part, size, line.bold, y, line.centred, line.band));
-            y += size * 1.25;
+        match line.kind {
+            LineKind::Rule => {
+                marks.push(Mark::Rule(y + 4.0 * s));
+                y += 9.0 * s;
+            }
+            LineKind::Chips => {
+                let (padx, gap, h) = (5.0 * s, 4.0 * s, lh + 3.0 * s);
+                let mut x = 0.0;
+                for (text, c) in &line.pieces {
+                    let cw = piece_width(ui, text, size, true) + 2.0 * padx;
+                    if x > 0.0 && x + cw > inner {
+                        x = 0.0;
+                        y += h + gap;
+                    }
+                    marks.push(Mark::Chip([x, y, cw, h]));
+                    marks.push(Mark::Text(text.clone(), *c, x + padx, y + 1.5 * s, size, true));
+                    x += cw + gap;
+                }
+                y += h + gap;
+            }
+            LineKind::Cells => {
+                let cw = inner / 4.0;
+                for (k, (text, c)) in line.pieces.iter().enumerate() {
+                    marks.push(Mark::Text(text.clone(), *c, (k % 4) as f32 * cw, y, size, line.bold));
+                }
+                y += lh;
+            }
+            LineKind::Plain | LineKind::Column => {
+                let column = line.kind == LineKind::Column && !line.pieces.is_empty();
+                let start = if column {
+                    let (label, c) = &line.pieces[0];
+                    marks.push(Mark::Text(label.clone(), *c, 0.0, y, size, line.bold));
+                    (TOOLTIP_COLUMN * s).max(ui.measure(label, size, line.bold) + 8.0 * s)
+                } else {
+                    indent
+                };
+                // its words, each with its width (a piece with an arrow kept whole)
+                let mut words: Vec<(String, u32, bool, f32)> = Vec::new();
+                for (k, (piece, c)) in line.pieces.iter().enumerate().skip(usize::from(column)) {
+                    let bold = line.bold || line.lead_bold && k == 0;
+                    let parts: Vec<&str> = if piece.trim_start().starts_with([UP, DOWN]) { vec![piece.as_str()] } else { piece.split_inclusive(' ').collect() };
+                    for part in parts {
+                        words.push((part.to_owned(), *c, bold, piece_width(ui, part, size, bold)));
+                    }
+                }
+                let mut rows: Vec<Vec<(String, u32, bool, f32)>> = vec![Vec::new()];
+                let mut x = start;
+                for word in words {
+                    if x + word.3 > inner && x > start {
+                        rows.push(Vec::new());
+                        x = start;
+                    }
+                    x += word.3;
+                    rows.last_mut().unwrap().push(word);
+                }
+                for row in rows {
+                    if let Some(c) = line.band {
+                        marks.push(Mark::Band([3.0 * s - pad, y - 2.0 * s, w - 6.0 * s, lh + 2.0 * s], c));
+                    }
+                    let rw: f32 = row.iter().map(|w| w.3).sum();
+                    let mut x = start + if line.centred { ((inner - start - rw) / 2.0).max(0.0) } else { 0.0 };
+                    for (text, c, bold, ww) in row {
+                        marks.push(Mark::Text(text, c, x, y, size, bold));
+                        x += ww;
+                    }
+                    y += lh;
+                }
+            }
         }
     }
     let h = y.max(icon_w) + 2.0 * pad;
@@ -4359,23 +3921,57 @@ pub(crate) fn draw_tooltip(ui: &mut Ui, lay: &Layout, lines: &[Line], icon: Opti
     if let Some(item) = icon {
         ui.item_icon(item, 60, x0 + pad + icon_w / 2.0 - 2.0 * s, y0 + pad + icon_w / 2.0 - 2.0 * s, s * 0.9);
     }
-    for (i, (pieces, size, bold, ry, centred, band)) in rows.iter().enumerate() {
-        if let Some(c) = band {
-            let br = [x0 + 3.0 * s, y0 + pad + ry - 2.0 * s, w - 6.0 * s, size * 1.25 + 2.0 * s];
-            theme::fill(ui.renderer, br, 3.0 * s, *c, 0.22);
-            theme::fill(ui.renderer, [br[0], br[1], br[2], s.max(1.0)], 0.0, *c, 0.7);
-        }
-        let indent = if i < 2 && icon.is_some() && *ry < icon_w { icon_w } else { 0.0 };
-        let mut x = x0 + pad + indent;
-        if *centred {
-            let rw: f32 = pieces.iter().map(|(text, _)| ui.measure(text, *size, *bold)).sum();
-            x += ((inner - indent - rw) / 2.0).max(0.0);
-        }
-        for (text, color) in pieces {
-            ui.label(text, x, y0 + pad + ry, *size, *bold, *color);
-            x += ui.measure(text, *size, *bold);
+    let (ox, oy) = (x0 + pad, y0 + pad);
+    for m in &marks {
+        match *m {
+            Mark::Band(b, c) => {
+                let br = [ox + b[0], oy + b[1], b[2], b[3]];
+                theme::fill(ui.renderer, br, 3.0 * s, c, 0.22);
+                theme::fill(ui.renderer, [br[0], br[1], br[2], s.max(1.0)], 0.0, c, 0.7);
+            }
+            Mark::Chip(c) => {
+                let cr = [ox + c[0], oy + c[1], c[2], c[3]];
+                theme::frame(ui.renderer, cr, 3.0 * s, s.max(1.0), (color::CHIP_HI, 0.95), ((color::CHIP, 0.7), (color::CHIP, 0.7)));
+            }
+            Mark::Rule(ry) => theme::fill(ui.renderer, [ox, oy + ry, inner, s.max(1.0)], 0.0, color::BORDER_HI, 0.8),
+            Mark::Text(..) => {}
         }
     }
+    for m in marks {
+        if let Mark::Text(text, c, x, y, size, bold) = m {
+            draw_piece(ui, &text, ox + x, oy + y, size, bold, c);
+        }
+    }
+}
+
+/// How wide a ▲ or ▼ is drawn beside a number.
+fn arrow_width(size: f32) -> f32 {
+    size * 0.62
+}
+
+/// A tooltip piece's width, its arrow included.
+fn piece_width(ui: &mut Ui, text: &str, size: f32, bold: bool) -> f32 {
+    let rest = text.trim_start();
+    match rest.chars().next() {
+        Some(c @ (UP | DOWN)) => ui.measure(&text[..text.len() - rest.len()], size, bold) + arrow_width(size) + ui.measure(&rest[c.len_utf8()..], size, bold),
+        _ => ui.measure(text, size, bold),
+    }
+}
+
+/// A tooltip piece: its text, with the ▲ or ▼ it starts with drawn, as the font has neither.
+fn draw_piece(ui: &mut Ui, text: &str, x: f32, y: f32, size: f32, bold: bool, color: u32) {
+    let rest = text.trim_start();
+    let Some(c @ (UP | DOWN)) = rest.chars().next() else {
+        ui.label(text, x, y, size, bold, color);
+        return;
+    };
+    let x = x + ui.measure(&text[..text.len() - rest.len()], size, bold);
+    let (half, h, top) = (size * 0.25, size * 0.42, y + size * 0.36);
+    let cx = x + arrow_width(size) / 2.0 - size * 0.04;
+    let pts = if c == UP { [[cx, top], [cx + half, top + h], [cx - half, top + h]] } else { [[cx - half, top], [cx + half, top], [cx, top + h]] };
+    let white = ui.renderer.white();
+    ui.renderer.triangle(white, pts, [[0.5, 0.5]; 3], Tint::color(color, 1.0));
+    ui.label(&rest[c.len_utf8()..], x + arrow_width(size), y, size, bold, color);
 }
 
 /// The most slots a side of the trade shows: equipment, inventory and backpack.
@@ -4466,8 +4062,7 @@ pub fn draw_windows(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, soc
             }
         }
         if let Some((item, imprints)) = hovered {
-            let mut lines = item_tooltip_imprinted(ui.data, item, world.player(), SlotKind::Shop, imprints);
-            lines.extend(imprint_lines(ui.data, item, imprints, world.player()));
+            let lines = item_tooltip_imprinted(ui.data, item, world.player(), SlotKind::Shop, imprints);
             draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
         }
     }
@@ -4948,6 +4543,8 @@ pub struct ChatLine {
     pub stars: i32,
     /// The speaker's title (`Text.title`): `TITLE_GILDED`, or 0 for none.
     pub title: u8,
+    /// The speaker's Hard Mode stat (`stars::HardLook::from_stat`), 0 for a plain star.
+    pub hard: i32,
     /// When it arrived, ms.
     pub at: i32,
     /// The game's answer to a command we'd just sent (`Game::add_chat`): shown even while the
@@ -5106,7 +4703,7 @@ const HELP_CALL_SUFFIX: &str = "click here to join and help.";
 
 /// A wrapped chat row: the rank star leading it (a line's first row only), its pieces and the
 /// player a help link visits.
-type ChatRow = (Option<i32>, Vec<(String, u32, bool)>, Option<String>);
+type ChatRow = (Option<(i32, crate::stars::HardLook)>, Vec<(String, u32, bool)>, Option<String>);
 
 /// Where a line you type goes: this world (`Local`, as plain text always has), every player
 /// (`All`), your guild or your party. Picked with the buttons above the chat box, or by typing
@@ -5473,6 +5070,7 @@ pub fn draw_chat(
         bottom = draw_chat_tabs(ui, r, channel, mouse, &mut clicks, size, s) - 6.0 * s;
         let b = draw_show_button(ui, r, (hidden, menu), mouse, &mut clicks, s);
         draw_line_edit(ui, input, [r[0] + 10.0 * s, r[1], b[0] - r[0] - 18.0 * s, r[3]], size, tr("Say something, or /help"), now);
+        crate::textedit::boxes::shown([r[0], r[1], b[0] - r[0], r[3]], &input.text, false, true);
         button = Some(b);
     }
     let lines: Vec<&ChatLine> = lines.iter().filter(|l| chat_shows(l, hidden)).collect();
@@ -5488,7 +5086,7 @@ pub fn draw_chat(
         if input.is_none() && scroll.is_none() && now - line.at > CHAT_SHOW_MS {
             break;
         }
-        let star = (line.stars >= 0).then_some(line.stars);
+        let star = (line.stars >= 0).then_some((line.stars, crate::stars::HardLook::from_stat(line.hard, classes)));
         let wrapped = wrap(ui, &line.pieces(me), size, max_w, if star.is_some() { star_w } else { 0.0 });
         let help_target = line.is_help_call().then(|| line.name.clone());
         for (i, row) in wrapped.into_iter().enumerate().rev() {
@@ -5551,8 +5149,8 @@ pub fn draw_chat(
     for (i, (star, row, help_target)) in rows.iter().enumerate() {
         let y = bottom - 5.0 * s - line_h * (i as f32 + 1.0);
         let mut x = margin + 8.0 * s + bar_w;
-        if let Some(stars) = *star {
-            crate::stars::icon(ui.renderer, x + 8.0 * star_k, y + line_h / 2.0, star_k, crate::stars::color(stars, classes));
+        if let Some((stars, hard)) = *star {
+            crate::stars::icon_hard(ui.renderer, x + 8.0 * star_k, y + line_h / 2.0, star_k, crate::stars::color(stars, classes), hard);
             x += star_w;
         }
         for (piece, c, help_link) in row {
@@ -5619,6 +5217,12 @@ pub fn draw_credits(ui: &mut Ui, lay: &Layout, me: &GameObj, show_rank: bool, fp
     let right_edge = lay.credits_right();
     let w = inner + 2.0 * pad;
     let r = [right_edge - w, lay.minimap_box()[1], w, 0.0];
+    // over the world beside the compact bar: on a dark backing, readable on snow and sand
+    if lay.compact {
+        let rows = 2 + rank.is_some() as usize + fps.is_some() as usize;
+        let back = [r[0], r[1], w, 8.0 * s + row_h * rows as f32];
+        theme::fill(ui.renderer, back, 8.0 * s, 0x05030A, 0.6);
+    }
     let right = right_edge - pad;
     let icon_x = right - 12.0 * s;
     let text_mid = ui.digit_middle(size, true);
@@ -5778,6 +5382,8 @@ pub fn arena_twist_name(twist: u8) -> &'static str {
         5 => tr("Bounty"),
         6 => tr("Blessing"),
         7 => tr("Golden"),
+        8 => tr("Overflow"),
+        9 => tr("Drought"),
         _ => "",
     }
 }
@@ -5792,13 +5398,15 @@ pub fn arena_twist_help(twist: u8) -> &'static str {
         5 => tr("This wave pays twice the fame"),
         6 => tr("You hit harder and faster for 20 seconds"),
         7 => tr("This wave's loot isn't halved"),
+        8 => tr("A pickup every 8 seconds"),
+        9 => tr("No pickups, and half again the fame"),
         _ => "",
     }
 }
 
 /// A twist's colour: ember for the monsters' own, green for the players' gifts.
 fn arena_twist_color(twist: u8) -> u32 {
-    if matches!(twist, 5..=7) { color::GOOD } else { color::ACCENT_HI }
+    if matches!(twist, 5..=9) { color::GOOD } else { color::ACCENT_HI }
 }
 
 /// A round's title with its shape and twist after it: "The Snake Pit  ·  Boss Rush  ·  Elite".
@@ -6119,6 +5727,34 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_window_on_a_phone_reads_and_scrolls() {
+        // fitted as ever without a reading size
+        page::begin(0.0);
+        let (s, r) = page::fit(1688.0, 780.0, 960.0, 640.0, 1.0);
+        assert_eq!((s, r[1]), (1.0, 70.0));
+        // a phone: drawn at the reading size, from near the top, and it scrolls
+        page::begin(1.6);
+        let (s, r) = page::fit(1688.0, 780.0, 960.0, 640.0, 1.1);
+        assert_eq!(s, 1.6);
+        assert_eq!(r[1], 16.0);
+        page::begin(1.6);
+        assert!((page::room() - (1024.0 + 32.0 - 780.0)).abs() < 0.01);
+        assert_eq!(page::scroll(-100.0), -100.0, "a finger up scrolls the window down");
+        let (_, r) = page::fit(1688.0, 780.0, 960.0, 640.0, 1.1);
+        assert_eq!(r[1], -84.0);
+        // past the end, the rest is the list's
+        assert!(page::scroll(-1000.0) > -200.0);
+        // no wider than the screen
+        let (s, _) = page::fit(900.0, 780.0, 960.0, 640.0, 0.5);
+        assert!(s * 960.0 <= 900.0);
+        // the window closed: back to the top
+        page::begin(1.6);
+        page::begin(1.6);
+        assert_eq!((page::pan(), page::room()), (0.0, 0.0));
+        page::begin(0.0);
+    }
+
+    #[test]
     fn ignore_asks_for_a_second_click() {
         let lay = Layout::new(1920, 1080);
         let menu = |opt: MenuOpt| Panel {
@@ -6156,7 +5792,7 @@ mod tests {
 
     #[test]
     fn glass_lines_are_marked_and_local() {
-        let line = |recipient: &str| ChatLine { name: "Seer".into(), recipient: recipient.into(), text: "nice dodge".into(), name_color: 0, text_color: 0, stars: 3, title: 0, at: 0, reply: false };
+        let line = |recipient: &str| ChatLine { name: "Seer".into(), recipient: recipient.into(), text: "nice dodge".into(), name_color: 0, text_color: 0, stars: 3, title: 0, hard: 0, at: 0, reply: false };
         let pieces = line("*Glass*").pieces("Me");
         assert_eq!(pieces[0].0, "[Scrying Glass] ");
         assert_eq!(pieces[1].0, "<Seer> ");
@@ -6170,7 +5806,7 @@ mod tests {
 
     #[test]
     fn chat_kinds_and_what_shows() {
-        let line = |name: &str, recipient: &str| ChatLine { name: name.into(), recipient: recipient.into(), text: "hi".into(), name_color: 0, text_color: 0, stars: -1, title: 0, at: 0, reply: false };
+        let line = |name: &str, recipient: &str| ChatLine { name: name.into(), recipient: recipient.into(), text: "hi".into(), name_color: 0, text_color: 0, stars: -1, title: 0, hard: 0, at: 0, reply: false };
         // the game's own: the server's notices, help, errors, NPCs and bosses, the Support Bot
         for name in ["", "&", "*Client*", "*Help*", "*Error*", "#The Warden of the Seal", "#Support Bot", "@Event"] {
             assert_eq!(kind_of(&line(name, "")), ChatKind::System, "{name}");
@@ -6308,6 +5944,7 @@ mod tests {
             text_color: 0,
             stars: -1,
             title: 0,
+            hard: 0,
             at: 0,
             reply: false,
         };
@@ -6333,6 +5970,7 @@ mod tests {
             text_color: 0,
             stars: -1,
             title: 0,
+            hard: 0,
             at: 0,
             reply: false,
         };
@@ -6389,41 +6027,5 @@ mod tests {
         assert_eq!(cooldown_label(5_001), "6");
         assert_eq!(cooldown_label(999), "0.9");
         assert_eq!(cooldown_label(850), "0.9");
-    }
-
-    #[test]
-    fn tome_buffs_show_their_reach() {
-        use bsk_data::xml::Element;
-        let el = |name: &str, text: &str, attrs: &[(&str, &str)], children: Vec<Element>| Element {
-            name: name.into(),
-            attrs: attrs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(),
-            text: text.into(),
-            children,
-        };
-        let act = |text: &str, attrs: &[(&str, &str)]| el("Activate", text, attrs, vec![]);
-        let tome = |slot: &str| {
-            el(
-                "Object",
-                "",
-                &[],
-                vec![
-                    el("SlotType", slot, &[], vec![]),
-                    act("HealNova", &[("amount", "200"), ("range", "5")]),
-                    act("ConditionEffectAura", &[("effect", "Healing"), ("range", "6"), ("duration", "6")]),
-                ],
-            )
-        };
-        assert_eq!(tome_share_range(&tome("4")), 6.0);
-        assert_eq!(tome_share_range(&tome("11")), 0.0);
-        let has_range = |a: &Element, share: f64| activate_rows(a, share).1.iter().any(|(l, _)| l == tr("Range"));
-        assert!(has_range(&act("ConditionEffectSelf", &[("effect", "Speedy"), ("duration", "1.5")]), 6.0));
-        assert!(has_range(&act("StatBoostSelf", &[("stat", "20"), ("amount", "2"), ("duration", "4")]), 6.0));
-        assert!(!has_range(&act("ConditionEffectSelf", &[("effect", "Curse"), ("duration", "4")]), 6.0));
-        assert!(!has_range(&act("StatBoostSelf", &[("stat", "21"), ("amount", "-5"), ("duration", "3")]), 6.0));
-        assert!(!has_range(&act("ConditionEffectSelf", &[("effect", "Speedy"), ("duration", "1.5")]), 0.0));
-        // A tome's Speedy is Swift; anything else's stays Speedy.
-        let gives = |share: f64| activate_rows(&act("ConditionEffectSelf", &[("effect", "Speedy"), ("duration", "1.5")]), share).1[0].1.clone();
-        assert_eq!(gives(6.0), "Swift");
-        assert_eq!(gives(0.0), "Speedy");
     }
 }

@@ -21,6 +21,7 @@ namespace Shared.database.character
         public string Killer { get => GetValue<string>("killer"); set => SetValue("killer", value); }
         public int Level { get => GetValue<int>("level"); set => SetValue("level", value); }
         public ushort ObjectType { get => GetValue<ushort>("objType"); set => SetValue("objType", value); }
+        public bool HardMode { get => GetValue<bool>("hard"); set => SetValue("hard", value); }
         public int TotalFame { get => GetValue<int>("totalFame"); set => SetValue("totalFame", value); }
 
         // The death spin (Player.DeathSpin.cs): the fame tier spun at, the prize's rarity and item

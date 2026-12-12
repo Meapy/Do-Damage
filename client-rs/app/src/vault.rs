@@ -575,8 +575,7 @@ impl Vault {
         // as tall as the chests need (two across), up to 600
         let need = self.items.len().div_ceil(2).max(1) as f32;
         let (dw, dh) = (820.0, (154.0 + need * 96.0).clamp(300.0, 600.0));
-        let s = lay.s * (lay.view_w() * 0.96 / (dw * lay.s)).min(lay.h * 0.96 / (dh * lay.s)).min(1.0);
-        let r = [((lay.view_w() - dw * s) / 2.0).round(), ((lay.h - dh * s) / 2.0).round(), dw * s, dh * s];
+        let (s, r) = lay.window(dw, dh, 0.96);
         self.rect = Some(r);
         theme::panel(ui.renderer, r, s);
         let font = |size: f32| (size * s).round().max(9.0);
@@ -611,6 +610,7 @@ impl Vault {
         let body = [r[0] + 22.0 * s, r[1] + 62.0 * s, r[2] - 44.0 * s, r[3] - 84.0 * s];
         let fr = [body[0], body[1], 300.0 * s, 32.0 * s];
         ui.field_box(fr, true, s);
+        crate::textedit::boxes::shown(fr, &self.query, false, false);
         let fs = font(14.0);
         let ty = fr[1] + (fr[3] - fs * 1.22) / 2.0;
         if self.query.is_empty() {
@@ -729,7 +729,6 @@ impl Vault {
         }
         if let Some((place, item, imprints)) = self.hover {
             let mut lines = crate::hud::item_tooltip_imprinted(ui.data, item, me, SlotKind::Shop, imprints);
-            lines.extend(crate::hud::imprint_lines(ui.data, item, imprints, me));
             if let Place::Chest(chest, _) = place {
                 lines.push(crate::hud::Line::gap());
                 lines.push(crate::hud::Line::new(&tf!("In {found}", found = self.name(chest)), 12.0, true, color::GOOD));

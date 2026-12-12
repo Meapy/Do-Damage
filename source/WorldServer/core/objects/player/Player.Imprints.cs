@@ -42,9 +42,10 @@ namespace WorldServer.core.objects
             return 0;
         }
 
-        // (a Realmforged weapon's are its temper and the Realm Bond's: Player.Realmforged.cs)
+        // (a Realmforged weapon's are its temper and the Realm Bond's: Player.Realmforged.cs, and
+        // its corruption on top)
         public ImprintShot WeaponImprints => Inventory[0]?.Realmforged == true
-            ? RealmWeaponShot
+            ? RealmWeaponShot.Corrupted(CorruptionAt(0))
             : ImprintShot.Of(ImprintsAt(0), Inventory[0], CorruptionAt(0));
 
         // the corruption of the item in this slot (Corruption.cs), or null
@@ -61,13 +62,13 @@ namespace WorldServer.core.objects
         // The equipped items' imprinted stats, for BoostStatManager: (stat, amount) each.
         public IEnumerable<(StatDataType Stat, int Amount)> ImprintStats()
         {
-            // corrupted gear (Enthroned, or untiered corrupted in December): every stat it raises,
-            // by its corruption's stats value
+            // corrupted gear (Enthroned, or untiered or Realmforged corrupted in December): every
+            // stat it raises, by its corruption's stats value
             for (var slot = 0; slot < 4; slot++)
             {
                 var item = Inventory[slot];
                 var c = CorruptionAt(slot);
-                if (item == null || item.Realmforged || !Corruption.Any(c))
+                if (item == null || !Corruption.Any(c))
                     continue;
                 var by = Corruption.Of(c)[Corruption.Stats];
                 if (by == 0)

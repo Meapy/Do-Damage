@@ -249,6 +249,8 @@ pub struct Renderer {
     screen_filter: Option<ScreenFilter>,
     /// What's drawn now is cut to this rectangle (`set_clip`).
     clip: Option<[u32; 4]>,
+    /// Added to every point drawn from now on (`set_offset`): a page scrolled on a phone.
+    offset: [f32; 2],
 }
 
 impl Renderer {
@@ -566,6 +568,7 @@ impl Renderer {
             glow_split: None,
             screen_filter: None,
             clip: None,
+            offset: [0.0, 0.0],
         };
         let white = image::RgbaImage::from_pixel(4, 4, image::Rgba([255; 4]));
         renderer.white = renderer.add_image(&white).expect("4×4 fits").sub(1, 1, 2, 2);
@@ -691,13 +694,22 @@ impl Renderer {
         self.glow_split = None;
         self.screen_filter = None;
         self.clip = None;
+        self.offset = [0.0, 0.0];
+    }
+
+    /// Move everything drawn from now on by (dx, dy) pixels, clips too (`[0, 0]` to stop): a
+    /// screen laid out taller than the window, scrolled.
+    pub fn set_offset(&mut self, offset: [f32; 2]) {
+        self.offset = offset;
     }
 
     /// Cut what's drawn from now on to a rectangle of the window (x, y, w, h in pixels), or
     /// draw everywhere again (`None`): a picture inside a frame (the Nexus's Scrying Glass).
     pub fn set_clip(&mut self, rect: Option<[f32; 4]>) {
         let (w, h) = (self.config.width as f32, self.config.height as f32);
+        let [ox, oy] = self.offset;
         self.clip = rect.map(|[x, y, rw, rh]| {
+            let (x, y) = (x + ox, y + oy);
             let (x0, y0) = (x.clamp(0.0, w).floor(), y.clamp(0.0, h).floor());
             let (x1, y1) = ((x + rw).clamp(0.0, w).ceil(), (y + rh).clamp(0.0, h).ceil());
             [x0 as u32, y0 as u32, (x1 - x0).max(0.0) as u32, (y1 - y0).max(0.0) as u32]
@@ -707,7 +719,7 @@ impl Renderer {
     /// The rectangle drawing is cut to now, else the whole window.
     pub fn clip_rect(&self) -> [f32; 4] {
         match self.clip {
-            Some([x, y, w, h]) => [x as f32, y as f32, w as f32, h as f32],
+            Some([x, y, w, h]) => [x as f32 - self.offset[0], y as f32 - self.offset[1], w as f32, h as f32],
             None => [0.0, 0.0, self.config.width as f32, self.config.height as f32],
         }
     }
@@ -783,8 +795,9 @@ impl Renderer {
         let inv = 1.0 / self.atlas.size as f32;
         let rect = [src.x as f32 * inv, src.y as f32 * inv, src.w as f32 * inv, src.h as f32 * inv];
         let start = self.tri_vertices.len() as u32;
+        let [ox, oy] = self.offset;
         for ((p, uv), mul) in pts.iter().zip(uvs).zip(muls) {
-            self.tri_vertices.push(TriVertex { pos: *p, uv, rect, mul, wrap: if wrap { 1.0 } else { 0.0 }, page: (src.page as usize % GROUP) as u32 });
+            self.tri_vertices.push(TriVertex { pos: [p[0] + ox, p[1] + oy], uv, rect, mul, wrap: if wrap { 1.0 } else { 0.0 }, page: (src.page as usize % GROUP) as u32 });
         }
         self.extend_run(Kind::Triangles, src.page, start, start + 3);
     }
@@ -811,7 +824,7 @@ impl Renderer {
         ];
         self.instances.push(Instance {
             axes: [dst.x_axis[0], dst.x_axis[1], dst.y_axis[0], dst.y_axis[1]],
-            origin: dst.origin,
+            origin: [dst.origin[0] + self.offset[0], dst.origin[1] + self.offset[1]],
             uv,
             mul: tint.mul,
             add: [tint.add[0], tint.add[1], tint.add[2], match filter {

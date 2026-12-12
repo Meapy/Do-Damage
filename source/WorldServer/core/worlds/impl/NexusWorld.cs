@@ -24,6 +24,8 @@ namespace WorldServer.core.worlds.impl
         public int RankRequired;
         // the shop has more items than stalls, so its stalls take turns quickly (NexusMerchant)
         public bool Rotates;
+        // the item this stall always sells (ShopItem.Pinned), or null for one that takes turns
+        public ISellableItem Pinned;
     }
 
     // a world whose merchants go back to it when they sell out or time out
@@ -115,13 +117,22 @@ namespace WorldServer.core.worlds.impl
             foreach (var shop in MerchantLists.Shops)
             {
                 var stalls = RegionTiles(shop.Key);
-                foreach (var (at, z) in stalls)
+                // a pinned item (the Backpack) has a stall of its own, the shop's first ones, and
+                // leaves the items the other stalls take turns with
+                var stock = Stock(shop.Key);
+                var pinned = MerchantLists.Stock.TryGetValue(shop.Key, out var all)
+                    ? all.Where(i => i is ShopItem { Pinned: true }).Take(stalls.Count).ToList()
+                    : new List<ISellableItem>();
+                foreach (var item in pinned)
+                    stock.Remove(item);
+                for (var i = 0; i < stalls.Count; i++)
                     _inactiveStorePoints.Add(new MerchantData()
                     {
                         TileRegion = shop.Key,
-                        Position = at,
-                        Z = z,
-                        Rotates = Stock(shop.Key).Count > stalls.Count
+                        Position = stalls[i].Point,
+                        Z = stalls[i].Z,
+                        Rotates = stock.Count > stalls.Count - pinned.Count,
+                        Pinned = i < pinned.Count ? pinned[i] : null
                     });
             }
 
@@ -219,7 +230,7 @@ namespace WorldServer.core.worlds.impl
             {
                 // every item of this shop is out on another stall: try again when one comes back
                 var items = Stock(merchantData.TileRegion);
-                if (items.Count == 0)
+                if (merchantData.Pinned == null && items.Count == 0)
                 {
                     merchantData.TimeToSpawn = 10.0f;
                     return;
@@ -236,9 +247,10 @@ namespace WorldServer.core.worlds.impl
                 merchantData.CurrencyType = data.Item2;
                 merchantData.RankRequired = data.Item3;
 
-                merchantData.SellableItem = Random.Shared.NextLength(items);
+                merchantData.SellableItem = merchantData.Pinned ?? Random.Shared.NextLength(items);
                 merchantData.NewMerchant.SetData(merchantData);
-                _ = items.Remove(merchantData.SellableItem);
+                if (merchantData.Pinned == null)
+                    _ = items.Remove(merchantData.SellableItem);
 
                 EnterWorld(merchantData.NewMerchant);
                 _activeStorePoints.Add(merchantData);
@@ -262,7 +274,8 @@ namespace WorldServer.core.worlds.impl
         public void ReturnMerchant(MerchantData merchantData)
         {
             merchantData.TimeToSpawn = 10.0f;
-            Stock(merchantData.TileRegion).Add(merchantData.SellableItem);
+            if (merchantData.Pinned == null)
+                Stock(merchantData.TileRegion).Add(merchantData.SellableItem);
             LeaveWorld(merchantData.NewMerchant);
             merchantData.NewMerchant = null;
             _inactiveStorePoints.Add(merchantData);

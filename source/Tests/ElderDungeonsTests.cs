@@ -421,6 +421,132 @@ namespace Tests
             }
         }
 
+        // The Manor and the Locker are laid out anew each visit from their own rooms
+        // (terrain/ManorLayout.cs, LockerLayout.cs). Every layout builds, names only objects and
+        // grounds the game has, holds its boss once, and lets players reach every monster: in the
+        // Manor without breaking a shelf, but for what the shelves wall in; in the Locker each key
+        // with the keys before it (purple, in the start room, opens the purple doors, and so on;
+        // barrels break),
+        // and Davy Jones with all four. The Elder versions hold the Elder monsters and braziers.
+        [Theory]
+        [InlineData("Manor", false)]
+        [InlineData("Manor", true)]
+        [InlineData("Locker", false)]
+        [InlineData("Locker", true)]
+        public void GeneratedLayoutsAreWhole(string generator, bool elder)
+        {
+            var data = Data.Value.Data;
+            var prefix = elder ? "Elder " : "";
+            var dump = Environment.GetEnvironmentVariable("BSK_LAYOUT_DUMP");
+            int treasures = 0, coffins = 0, sunken = 0;
+            for (var seed = 0; seed < 40; seed++)
+            {
+                var grid = generator == "Manor" ? Shared.terrain.ManorLayout.Generate(seed) : Shared.terrain.LockerLayout.Generate(seed);
+                Assert.True(grid != null, $"seed {seed}: no layout");
+                for (var x = 0; x < grid.W; x++)
+                    for (var y = 0; y < grid.H; y++)
+                    {
+                        var g = grid.Ground[x, y];
+                        var o = grid.Object[x, y];
+                        Assert.True(g == null || data.IdToTileType.ContainsKey(g), $"no ground {g}");
+                        Assert.True(o == null || data.IdToObjectType.ContainsKey(o), $"no object {o}");
+                    }
+                var tiles = Shared.terrain.RoomLayouts.Tiles(data, generator, elder, seed);
+                var objs = tiles.Cast<Shared.terrain.TerrainTile>().Select(t => t.TileObj).Where(o => !string.IsNullOrEmpty(o)).ToList();
+                // BSK_LAYOUT_DUMP=<folder>: the first layouts as JSON (each square's ground, object
+                // and region), to look at them without playing
+                if (!string.IsNullOrEmpty(dump) && seed < 6)
+                {
+                    int w = tiles.GetLength(0), h = tiles.GetLength(1);
+                    Directory.CreateDirectory(dump);
+                    var ground = Enumerable.Range(0, h).Select(y => Enumerable.Range(0, w).Select(x =>
+                        data.Tiles.TryGetValue(tiles[x, y].TileId, out var td) ? td.ObjectId : "").ToArray()).ToArray();
+                    var objects = Enumerable.Range(0, h).Select(y => Enumerable.Range(0, w).Select(x => tiles[x, y].TileObj ?? "").ToArray()).ToArray();
+                    var regions = Enumerable.Range(0, h).Select(y => Enumerable.Range(0, w).Select(x => tiles[x, y].Region.ToString()).ToArray()).ToArray();
+                    File.WriteAllText(Path.Combine(dump, $"{prefix}{generator}-{seed}.json"),
+                        System.Text.Json.JsonSerializer.Serialize(new { width = w, height = h, ground, objs = objects, regions }));
+                }
+                if (elder)
+                    Assert.Contains("Elder Brazier", objs);
+                if (generator == "Manor")
+                {
+                    Assert.Single(objs.Where(o => o == prefix + "Lord Ruthven"));
+                    Assert.DoesNotContain(Unreached(data, tiles, _ => false), id => id == prefix + "Lord Ruthven");
+                    Assert.Empty(Unreached(data, tiles, id => id.EndsWith("Bookshelf Destructible")));
+                    if (objs.Contains(prefix + "Coffin"))
+                        treasures++;
+                    coffins += objs.Count(o => o == prefix + "Coffin Deux");
+                }
+                else
+                {
+                    Assert.Single(objs.Where(o => o == prefix + "Davy Jones"));
+                    Assert.Equal(8, objs.Count(o => o == prefix + "Ghost Lanturn Off"));
+                    sunken += objs.Count(o => o == "Sunken Treasure" || o == "Elder Sunken Treasure");
+                    var colours = new[] { "Purple", "Green", "Red", "Yellow" };
+                    for (var k = 0; k <= 4; k++)
+                    {
+                        // the doors the keys before this one opened (and the barrels, which break)
+                        var open = colours.Take(k).Select(c => $"GhostShip {c}Door").ToArray();
+                        var cut = Unreached(data, tiles, id => open.Any(id.StartsWith) || id.EndsWith("GhostShip Barrel")).ToList();
+                        var wanted = k < 4 ? prefix + colours[k] + " Key" : prefix + "Davy Jones";
+                        Assert.Single(objs.Where(o => o == wanted));
+                        Assert.True(!cut.Contains(wanted), $"seed {seed}: {wanted} out of reach with {k} keys");
+                        if (k == 4)
+                            Assert.Empty(cut);
+                    }
+                }
+            }
+            _out.WriteLine($"{prefix}{generator}: {treasures} treasure rooms, {coffins} Coffin Deux, {sunken} Sunken Treasures in 40 layouts");
+            if (generator == "Manor")
+                Assert.InRange(treasures, 4, 30);
+            else
+                Assert.True(sunken > 0, "no Sunken Treasure in 40 layouts");
+        }
+
+        // the monsters and keys a player can't walk up to from the spawn; objects `open` names are walked through
+        private static IEnumerable<string> Unreached(Shared.resources.XmlData data, Shared.terrain.TerrainTile[,] tiles, Func<string, bool> open)
+        {
+            int w = tiles.GetLength(0), h = tiles.GetLength(1);
+            bool Blocks(string id) => !string.IsNullOrEmpty(id) && data.IdToObjectType.TryGetValue(id, out var type)
+                && data.ObjectDescs.TryGetValue(type, out var od)
+                && (od.Class is "Wall" or "ConnectedWall" or "CaveWall" || od.FullOccupy || od.OccupySquare || od.EnemyOccupySquare);
+            bool Walk(int x, int y) => tiles[x, y].TileId != 0xFF && !(data.Tiles.TryGetValue(tiles[x, y].TileId, out var td) && td.NoWalk)
+                && (!Blocks(tiles[x, y].TileObj) || open(tiles[x, y].TileObj));
+            var seen = new bool[w, h];
+            var queue = new Queue<(int x, int y)>();
+            for (var x = 0; x < w; x++)
+                for (var y = 0; y < h; y++)
+                    if (tiles[x, y].Region == TileRegion.Spawn)
+                    {
+                        seen[x, y] = true;
+                        queue.Enqueue((x, y));
+                    }
+            while (queue.Count > 0)
+            {
+                var (x, y) = queue.Dequeue();
+                foreach (var (a, b) in new[] { (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1) })
+                    if (a >= 0 && b >= 0 && a < w && b < h && !seen[a, b] && Walk(a, b))
+                    {
+                        seen[a, b] = true;
+                        queue.Enqueue((a, b));
+                    }
+            }
+            for (var x = 1; x < w - 1; x++)
+                for (var y = 1; y < h - 1; y++)
+                {
+                    var id = tiles[x, y].TileObj;
+                    if (string.IsNullOrEmpty(id) || Blocks(id) || !data.IdToObjectType.TryGetValue(id, out var type)
+                        || !data.ObjectDescs.TryGetValue(type, out var od) || !(od.Enemy || id.EndsWith(" Key")))
+                        continue;
+                    var near = false;
+                    for (var i = -1; i <= 1 && !near; i++)
+                        for (var j = -1; j <= 1 && !near; j++)
+                            near = seen[x + i, y + j];
+                    if (!near)
+                        yield return id;
+                }
+        }
+
         // Raised by a Necromantic Relic, each of the three drops its Elder loot again and an item
         // of its own, and each of the six items has its power.
         [Theory]

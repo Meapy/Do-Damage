@@ -63,7 +63,8 @@ namespace WorldServer.core.objects.vendors
             new ShopItem("XP Booster", 100),
             new ShopItem("XP Booster 1 hr", 60),
             new ShopItem("Loot Drop Potion", 150),
-            new ShopItem("Backpack", 1000),
+            // always on its own stall, not taking turns with the rest
+            new ShopItem("Backpack", 1000, pinned: true),
             new ShopItem("Mystery Dye (Clothing)", 15),
             new ShopItem("Mystery Dye (Accessory)", 10)
         };

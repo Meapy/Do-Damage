@@ -550,8 +550,7 @@ impl Pass {
             return;
         }
         let (dw, dh) = (940.0, 620.0);
-        let s = lay.s * (lay.view_w() * 0.96 / (dw * lay.s)).min(lay.h * 0.96 / (dh * lay.s)).min(1.0);
-        let r = [((lay.view_w() - dw * s) / 2.0).round(), ((lay.h - dh * s) / 2.0).round(), dw * s, dh * s];
+        let (s, r) = lay.window(dw, dh, 0.96);
         self.rect = Some(r);
         theme::panel(ui.renderer, r, s);
         let font = |size: f32| (size * s).round().max(9.0);
@@ -1122,7 +1121,7 @@ impl Pass {
         ];
         if d.community_luck > 0 || d.community_rolls > 0 {
             perks.push((2, tr("Luckier community goal loot"), tr("A Gilded pass makes each stage's loot luckier, with an extra roll.").to_owned()));
-            perks.push((5, tr("Rally a community goal"), tr("Once a goal, make everyone's help with it count double until it ends, and share its top prize whatever your place.").to_owned()));
+            perks.push((5, tr("Rally a community goal"), tr("Once a week, make everyone's help with a goal count double until it ends, and share its top prize whatever your place.").to_owned()));
         }
         perks.push((6, tr("The way to the boss"), tr("In a dungeon, a trail of arrows leads you the shortest way to its boss.").to_owned()));
         // the title can be hidden (a server from 2.6.3 says whether it is)

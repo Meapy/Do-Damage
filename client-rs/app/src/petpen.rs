@@ -1,8 +1,9 @@
 //! The Pen Keeper's window (the world server's `Player.PetPen.cs`), at the pet pen east of the
 //! Arena court. Every pet hatches at level 1 and grows as he feeds it, up to its size's last level
 //! (`petlevels`): the window shows the pet out, its level and the food to its next, what it does
-//! now and at its last level, and what in the inventory it would eat and what for. Pick an item and
-//! feed it, or pick a pet stone and put that pet in (the pet out goes back into its stone, with its
+//! now and at its last level, and what in the inventory it would eat and what for. Pick items (as
+//! many as you like, from 2.7.3) and feed them, Feed asking first and a second click on Confirm
+//! feeding, or pick a pet stone and put that pet in (the pet out goes back into its stone, with its
 //! food). He keeps the account's Shards of the Mad God (given in his window, or used anywhere),
 //! feeds them to the pet, or trades 25 of them for an Ambrosia. Feeding costs fame, more as the pet
 //! grows (`petlevels::fame_cost`): the window says what before you feed. He feeds only pets of the
@@ -18,7 +19,7 @@
 //! as it is (`PetPen`).
 
 use crate::hud::{group_digits, Layout, Line, Ui};
-use crate::i18n::{tf, tr};
+use crate::i18n::{tf, tn, tr};
 use crate::petlevels;
 use crate::theme::{self, color, Kind};
 use bsk_world::GameObj;
@@ -45,6 +46,15 @@ pub const TONIC: u8 = 13;
 /// Tune a Huge pet at its last level: a step from stat `slot / 3` to stat `slot % 3` (0 damage,
 /// 1 HP, 2 MP; from 2.6.7).
 pub const TUNE: u8 = 14;
+/// Feed the pet several slots at once, sent with the slots (`Game::pet_feed`; from 2.7.3).
+pub const FEED_MANY: u8 = 15;
+
+/// What a click sends: an act with one slot, or the slots to feed at once.
+#[derive(Debug, PartialEq)]
+pub enum Send {
+    Act(u8, u8),
+    Feed(Vec<u8>),
+}
 
 const SHARD: &str = "Shard of the Mad God x";
 
@@ -57,6 +67,8 @@ enum Hit {
     TuneUp(usize),
     /// A tuning step (`TUNE`'s slot): the first click asks, the second pays.
     TuneStep(u8),
+    /// Feed what's picked: the first click asks, the second (Confirm) feeds.
+    Feed,
 }
 
 /// The Pen Keeper's window.
@@ -66,8 +78,10 @@ pub struct PetPen {
     state: Option<bsk_proto::PetPen>,
     /// What the last act came to: the server's words, whether it worked, and whether the pet grew.
     message: Option<(String, bool, bool)>,
-    /// The inventory slot picked, and its item then.
-    picked: Option<(u8, i32)>,
+    /// The inventory slots picked, in the order picked, and their items then.
+    picked: Vec<(u8, i32)>,
+    /// Feed clicked once for these picks, waiting for Confirm; a change of picks asks afresh.
+    feed_armed: Option<Vec<(u8, i32)>>,
     /// The pet out's stone (its type, and its stone's), found once.
     stone: Option<(u16, i32)>,
     /// The stat picked to make stronger by tuning (0 damage, 1 HP, 2 MP).
@@ -114,7 +128,8 @@ impl PetPen {
     pub fn show(&mut self) -> u8 {
         self.open = true;
         self.message = None;
-        self.picked = None;
+        self.picked.clear();
+        self.feed_armed = None;
         self.tune_armed = None;
         ASK
     }
@@ -132,18 +147,29 @@ impl PetPen {
         }
         if p.ok && !p.message.is_empty() {
             // what was picked was used (fed, or put in)
-            self.picked = None;
+            self.picked.clear();
         }
         self.state = Some(p);
-        // a step is asked for afresh after each answer
+        // a step, and a feed, are asked for afresh after each answer
         self.tune_armed = None;
+        self.feed_armed = None;
     }
 
-    /// A press of the left button: an act to send (with an inventory slot), if any.
-    pub fn click(&mut self, pos: (f64, f64)) -> Option<(u8, u8)> {
+    /// A press of the left button: what to send, if anything.
+    pub fn click(&mut self, pos: (f64, f64)) -> Option<Send> {
         match self.hits.iter().find(|(_, r)| inside(*r, pos)).map(|(h, _)| *h) {
             Some(Hit::Close) => self.open = false,
-            Some(Hit::Act(a, slot)) => return Some((a, slot)),
+            Some(Hit::Act(a, slot)) => return Some(Send::Act(a, slot)),
+            Some(Hit::Feed) => {
+                if self.feed_armed.as_ref() != Some(&self.picked) {
+                    self.feed_armed = Some(self.picked.clone());
+                    return None;
+                }
+                self.feed_armed = None;
+                let slots: Vec<u8> = self.picked.iter().map(|&(s, _)| s).collect();
+                // one slot as before 2.7.3, so an older server still feeds it
+                return Some(if let [slot] = slots[..] { Send::Act(FEED, slot) } else { Send::Feed(slots) });
+            }
             Some(Hit::TuneUp(k)) => {
                 self.tune_up = if self.tune_up == Some(k) { None } else { Some(k) };
                 self.tune_armed = None;
@@ -151,16 +177,19 @@ impl PetPen {
             Some(Hit::TuneStep(slot)) => {
                 if self.tune_armed == Some(slot) {
                     self.tune_armed = None;
-                    return Some((TUNE, slot));
+                    return Some(Send::Act(TUNE, slot));
                 }
                 self.tune_armed = Some(slot);
             }
             Some(Hit::Pick(slot)) => {
-                self.picked = match self.picked {
-                    Some((s, _)) if s == slot => None,
-                    // its item is filled in as it's drawn
-                    _ => Some((slot, 0)),
-                };
+                // picked again, it's let go; its item is filled in as it's drawn
+                match self.picked.iter().position(|&(s, _)| s == slot) {
+                    Some(k) => {
+                        self.picked.remove(k);
+                    }
+                    None => self.picked.push((slot, 0)),
+                }
+                self.feed_armed = None;
             }
             None => {
                 if self.rect.is_some_and(|r| !inside(r, pos)) {
@@ -210,8 +239,7 @@ impl PetPen {
         }
         let tune_h = if tune.is_some() { 44.0 } else { 0.0 };
         let (dw, dh) = (600.0, 694.0 + tune_h);
-        let s = lay.s * (lay.view_w() * 0.96 / (dw * lay.s)).min(lay.h * 0.96 / (dh * lay.s)).min(1.0);
-        let r = [((lay.view_w() - dw * s) / 2.0).round(), ((lay.h - dh * s) / 2.0).round(), dw * s, dh * s];
+        let (s, r) = lay.window(dw, dh, 0.96);
         self.rect = Some(r);
         theme::panel(ui.renderer, r, s);
         let font = |size: f32| (size * s).round().max(9.0);
@@ -443,8 +471,11 @@ impl PetPen {
             }
         }
         foods.sort_by_key(|f| (f.stone, !f.tonic, -f.food, f.slot));
-        // what was picked is still there, or nothing is
-        self.picked = self.picked.and_then(|(slot, _)| foods.iter().find(|f| f.slot == slot).map(|f| (slot, f.item)));
+        // what was picked is still there, or it's let go
+        self.picked = self.picked.iter().filter_map(|&(slot, _)| foods.iter().find(|f| f.slot == slot).map(|f| (slot, f.item))).collect();
+        if self.feed_armed.as_ref().is_some_and(|a| *a != self.picked) {
+            self.feed_armed = None;
+        }
 
         let header = if feedable { tr("Feed your pet, or put in another:") } else { tr("Your pet stones and food:") };
         ui.label(header, x0, y, font(13.0), true, color::TEXT_DIM);
@@ -459,7 +490,7 @@ impl PetPen {
         for (k, f) in foods.iter().enumerate().take(cols * 2) {
             let sr = [x0 + (k % cols) as f32 * (cell + gap), y + (k / cols) as f32 * (cell + gap), cell, cell];
             let over = inside(sr, mouse);
-            let picked = self.picked.is_some_and(|(slot, _)| slot == f.slot);
+            let picked = self.picked.iter().any(|&(slot, _)| slot == f.slot);
             if picked {
                 theme::fill(ui.renderer, [sr[0] - 3.0 * s, sr[1] - 3.0 * s, sr[2] + 6.0 * s, sr[3] + 6.0 * s], 8.0 * s, color::GOLD, 0.85);
             }
@@ -481,24 +512,60 @@ impl PetPen {
         }
         y += grid_h + 10.0 * s;
 
-        // what was picked, and what it would do
+        // what was picked, and what it would do: one thing, or several fed together
+        let chosen: Vec<&Food> = self.picked.iter().filter_map(|&(slot, _)| foods.iter().find(|f| f.slot == slot)).collect();
+        let armed = self.feed_armed.is_some();
         let bar = [x0, y, w, 50.0 * s];
-        theme::frame(ui.renderer, bar, 8.0 * s, s.max(1.0), (if self.picked.is_some() { color::GOLD } else { color::BORDER }, 1.0), ((color::INSET_TOP, 1.0), (color::INSET_BOTTOM, 1.0)));
+        theme::frame(ui.renderer, bar, 8.0 * s, s.max(1.0), (if armed { color::DANGER } else if chosen.is_empty() { color::BORDER } else { color::GOLD }, 1.0), ((color::INSET_TOP, 1.0), (color::INSET_BOTTOM, 1.0)));
         let bh = 32.0 * s;
         let by = bar[1] + (bar[3] - bh) / 2.0;
-        match self.picked.and_then(|(slot, _)| foods.iter().find(|f| f.slot == slot)) {
-            Some(f) => {
+        // the food in it all, and the fame for the food that costs it (the Realm Pass's treats
+        // cost none, and the server counts them after the rest)
+        let food: i32 = chosen.iter().map(|f| f.food).sum();
+        let price = cost(chosen.iter().filter(|f| !f.free).map(|f| f.food).sum());
+        let inedible = chosen.iter().find(|f| f.food <= 0).map(|f| f.item);
+        // what it comes to: the food, the level it reaches and the fame
+        let gain = |l: bsk_proto::PetLevel| {
+            let last = petlevels::xp_at(l.max_level as i32);
+            let after = petlevels::level_for((l.xp + food).min(last), l.max_level as i32);
+            let gain = if l.xp + food > last {
+                tf!("+{food} food, to its last level ({spare} to spare)", food = group_digits(food), spare = group_digits(l.xp + food - last))
+            } else if after > l.level as i32 {
+                tf!("+{food} food, up to level {after}", food = group_digits(food), after)
+            } else {
+                tf!("+{food} food", food = group_digits(food))
+            };
+            let line = if price == 0 { tf!("{gain}, without fame", gain) } else { tf!("{gain} for {fame} fame", gain, fame = group_digits(price)) };
+            (line, if price > fame { color::DANGER } else if l.xp + food > last { color::GOLD } else { color::GOOD })
+        };
+        let can_feed = feedable && !chosen.is_empty() && inedible.is_none() && price <= fame;
+        let feed_w = 96.0 * s;
+        let feed_r = [bar[0] + bar[2] - 10.0 * s - feed_w, by, feed_w, bh];
+        // Feed asks first: its second click, on Confirm, feeds
+        let feed_button = |ui: &mut Ui, hits: &mut Vec<(Hit, [f32; 4])>| {
+            if armed && can_feed {
+                ui.button(feed_r, tr("Confirm"), Kind::Danger, inside(feed_r, mouse), s * 0.75);
+            } else {
+                ui.button(feed_r, tr("Feed"), if can_feed { Kind::Primary } else { Kind::Secondary }, can_feed && inside(feed_r, mouse), s * 0.75);
+            }
+            if can_feed {
+                hits.push((Hit::Feed, feed_r));
+            }
+        };
+        let confirm = || if price == 0 { tr("Feed your pet? Click Confirm.").to_owned() } else { tf!("Feed your pet for {fame} fame? Click Confirm.", fame = group_digits(price)) };
+        match chosen[..] {
+            [] => {
+                let hint = if foods.is_empty() { tr("Bring him something to feed your pet.") } else { tr("Pick things to feed your pet, as many as you like, or a pet stone to put that pet in.") };
+                ui.label_fit(hint, bar[0] + 16.0 * s, bar[1] + (bar[3] - font(12.5) * 1.22) / 2.0, bar[2] - 32.0 * s, font(12.5), false, color::TEXT_MUTED);
+            }
+            [f] => {
                 ui.item_icon(f.item, 60, bar[0] + 26.0 * s, bar[1] + bar[3] / 2.0, s);
-                let feed_w = 96.0 * s;
                 let put_w = if f.stone { 120.0 * s } else { 0.0 };
-                let feed_r = [bar[0] + bar[2] - 10.0 * s - feed_w, by, feed_w, bh];
                 let put_r = [feed_r[0] - 8.0 * s - put_w, by, put_w, bh];
                 let tx = bar[0] + 50.0 * s;
                 let tw = (if f.stone { put_r[0] } else { feed_r[0] }) - 10.0 * s - tx;
                 let name = ui.data.objects.get(&(f.item as u16)).map_or(String::new(), |d| d.display_id.clone());
                 ui.label_fit(&name, tx, bar[1] + 7.0 * s, tw, font(13.0), true, color::TEXT);
-                // the Realm Pass's treats cost no fame
-                let price = if f.free { 0 } else { cost(f.food) };
                 let what = match level {
                     _ if f.tonic => match pet_size {
                         _ if pet == 0 => (tr("Put a pet in first.").to_owned(), color::TEXT_MUTED),
@@ -507,19 +574,8 @@ impl PetPen {
                         Some(_) if grow.is_none() => (tr("Feed your pet to its last level first.").to_owned(), color::TEXT_MUTED),
                         Some(i) => (tf!("Grows your pet to a {size} pet, for free.", size = size_name(petlevels::SIZES[i + 1])), color::GOLD),
                     },
-                    Some(l) if feedable && f.food > 0 => {
-                        let last = petlevels::xp_at(l.max_level as i32);
-                        let after = petlevels::level_for((l.xp + f.food).min(last), l.max_level as i32);
-                        let gain = if l.xp + f.food > last {
-                            tf!("+{food} food, to its last level ({spare} to spare)", food = group_digits(f.food), spare = group_digits(l.xp + f.food - last))
-                        } else if after > l.level as i32 {
-                            tf!("+{food} food, up to level {after}", food = group_digits(f.food), after)
-                        } else {
-                            tf!("+{food} food", food = group_digits(f.food))
-                        };
-                        let line = if f.free { tf!("{gain}, without fame", gain) } else { tf!("{gain} for {fame} fame", gain, fame = group_digits(price)) };
-                        (line, if price > fame { color::DANGER } else if l.xp + f.food > last { color::GOLD } else { color::GOOD })
-                    }
+                    _ if armed && can_feed => (confirm(), color::DANGER),
+                    Some(l) if feedable && f.food > 0 => gain(l),
                     _ if f.food == 0 => (tr("Pets won't eat this.").to_owned(), color::TEXT_MUTED),
                     _ if pet == 0 => (tr("Put a pet in to feed it.").to_owned(), color::TEXT_MUTED),
                     _ if growing => (tr("Grow your pen to feed this pet.").to_owned(), color::TEXT_MUTED),
@@ -533,20 +589,35 @@ impl PetPen {
                         self.hits.push((Hit::Act(TONIC, f.slot), feed_r));
                     }
                 } else {
-                    let can_feed = feedable && f.food > 0 && price <= fame;
-                    ui.button(feed_r, tr("Feed"), if can_feed { Kind::Primary } else { Kind::Secondary }, can_feed && inside(feed_r, mouse), s * 0.75);
-                    if can_feed {
-                        self.hits.push((Hit::Act(FEED, f.slot), feed_r));
-                    }
+                    feed_button(ui, &mut self.hits);
                 }
                 if f.stone {
                     ui.button(put_r, tr("Put this pet in"), Kind::Secondary, inside(put_r, mouse), s * 0.72);
                     self.hits.push((Hit::Act(PUT_IN, f.slot), put_r));
                 }
             }
-            None => {
-                let hint = if foods.is_empty() { tr("Bring him something to feed your pet.") } else { tr("Pick something to feed your pet, or a pet stone to put that pet in.") };
-                ui.label_fit(hint, bar[0] + 16.0 * s, bar[1] + (bar[3] - font(12.5) * 1.22) / 2.0, bar[2] - 32.0 * s, font(12.5), false, color::TEXT_MUTED);
+            _ => {
+                // several: the first three icons overlapping, how many, and what they come to
+                let shown = chosen.len().min(3);
+                for (k, f) in chosen.iter().take(shown).enumerate().rev() {
+                    ui.item_icon(f.item, 60, bar[0] + 26.0 * s + k as f32 * 10.0 * s, bar[1] + bar[3] / 2.0, s);
+                }
+                let tx = bar[0] + 50.0 * s + (shown - 1) as f32 * 10.0 * s;
+                let tw = feed_r[0] - 10.0 * s - tx;
+                ui.label_fit(&tn!(chosen.len() as i64, "{n} thing picked|{n} things picked"), tx, bar[1] + 7.0 * s, tw, font(13.0), true, color::TEXT);
+                let what = match level {
+                    _ if armed && can_feed => (confirm(), color::DANGER),
+                    _ if inedible.is_some() => {
+                        let name = inedible.and_then(|item| ui.data.objects.get(&(item as u16))).map_or(String::new(), |d| d.display_id.clone());
+                        (tf!("Pets won't eat {name}: pick it again to leave it out.", name), color::DANGER)
+                    }
+                    Some(l) if feedable => gain(l),
+                    _ if pet == 0 => (tr("Put a pet in to feed it.").to_owned(), color::TEXT_MUTED),
+                    _ if growing => (tr("Grow your pen to feed this pet.").to_owned(), color::TEXT_MUTED),
+                    _ => (tr("Your pet doesn't need more food.").to_owned(), color::TEXT_MUTED),
+                };
+                ui.label_fit(&what.0, tx, bar[1] + 27.0 * s, tw, font(12.0), false, what.1);
+                feed_button(ui, &mut self.hits);
             }
         }
         y += bar[3] + 12.0 * s;
@@ -634,7 +705,7 @@ impl PetPen {
             ui.label_fit(m, mx, my, w - (mx - x0), font(13.0), true, c);
         }
         if let Some((item, food, xp)) = hover {
-            let mut lines = crate::hud::item_tooltip_pet(ui.data, item, me, crate::hud::SlotKind::Shop, [0; 4], xp);
+            let mut lines = crate::hud::item_tooltip_pet(ui.data, item, me, crate::hud::SlotKind::Shop, xp);
             if food > 0 {
                 lines.push(Line::gap());
                 lines.push(Line::new(&tf!("Food for your pet: +{food}", food = group_digits(food)), 13.0, true, color::GOOD));
@@ -644,5 +715,48 @@ impl PetPen {
             }
             crate::hud::draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A window with a slot box for each of `slots` (10 wide, from x 0) and the Feed button at x 500,
+    /// as `draw` leaves them.
+    fn pen(slots: &[u8]) -> PetPen {
+        let mut p = PetPen { open: true, ..Default::default() };
+        for (k, &slot) in slots.iter().enumerate() {
+            p.hits.push((Hit::Pick(slot), [k as f32 * 10.0, 0.0, 10.0, 10.0]));
+        }
+        p.hits.push((Hit::Feed, [500.0, 0.0, 10.0, 10.0]));
+        p
+    }
+
+    #[test]
+    fn several_picks_feed_together_after_confirm() {
+        let mut p = pen(&[4, 7, 9]);
+        assert_eq!(p.click((5.0, 5.0)), None);
+        assert_eq!(p.click((25.0, 5.0)), None);
+        // the first click on Feed only asks
+        assert_eq!(p.click((505.0, 5.0)), None);
+        assert!(p.feed_armed.is_some());
+        assert_eq!(p.click((505.0, 5.0)), Some(Send::Feed(vec![4, 9])));
+        assert!(p.feed_armed.is_none());
+    }
+
+    #[test]
+    fn a_change_of_picks_asks_again() {
+        let mut p = pen(&[4, 7, 9]);
+        p.click((5.0, 5.0));
+        p.click((505.0, 5.0));
+        // picking another after Feed takes the question back
+        p.click((15.0, 5.0));
+        assert!(p.feed_armed.is_none());
+        assert_eq!(p.click((505.0, 5.0)), None);
+        // and picking one again lets it go
+        p.click((15.0, 5.0));
+        assert_eq!(p.click((505.0, 5.0)), None);
+        assert_eq!(p.click((505.0, 5.0)), Some(Send::Act(FEED, 4)));
     }
 }

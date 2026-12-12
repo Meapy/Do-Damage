@@ -340,11 +340,11 @@
       </Projectile>
       <Projectile id="3">
          <ObjectId>Sonic Bat Spinner Rock</ObjectId>
-         <Damage>40</Damage>
+         <Damage>80</Damage>
          <Speed>50</Speed>
          <Size>100</Size>
          <LifetimeMS>2000</LifetimeMS>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
+         <ConditionEffect duration="1.6">Slowed</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x5e79" id="Body Segment Bomb">
@@ -611,7 +611,7 @@
       </Animation>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
-      <MaxHitPoints>1000</MaxHitPoints>
+      <MaxHitPoints>2500</MaxHitPoints>
       <Defense>10</Defense>
       <Exp>0</Exp>
       <Size>100</Size>
@@ -663,7 +663,7 @@
       </Animation>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
-      <MaxHitPoints>1000</MaxHitPoints>
+      <MaxHitPoints>2500</MaxHitPoints>
       <Defense>10</Defense>
       <Exp>0</Exp>
       <Size>100</Size>
@@ -715,7 +715,7 @@
       </Animation>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
-      <MaxHitPoints>1000</MaxHitPoints>
+      <MaxHitPoints>2500</MaxHitPoints>
       <Defense>10</Defense>
       <Exp>0</Exp>
       <Size>100</Size>
@@ -767,7 +767,7 @@
       </Animation>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
-      <MaxHitPoints>1000</MaxHitPoints>
+      <MaxHitPoints>2500</MaxHitPoints>
       <Defense>10</Defense>
       <Exp>0</Exp>
       <Size>100</Size>
@@ -819,7 +819,7 @@
       </Animation>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
-      <MaxHitPoints>1000</MaxHitPoints>
+      <MaxHitPoints>2500</MaxHitPoints>
       <Defense>10</Defense>
       <Exp>0</Exp>
       <Size>100</Size>
@@ -871,7 +871,7 @@
       </Animation>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
-      <MaxHitPoints>1000</MaxHitPoints>
+      <MaxHitPoints>2500</MaxHitPoints>
       <Defense>10</Defense>
       <Exp>0</Exp>
       <Size>100</Size>
@@ -923,7 +923,7 @@
       </Animation>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
-      <MaxHitPoints>1000</MaxHitPoints>
+      <MaxHitPoints>2500</MaxHitPoints>
       <Defense>10</Defense>
       <Exp>0</Exp>
       <Size>100</Size>

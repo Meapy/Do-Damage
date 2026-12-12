@@ -48,6 +48,8 @@ class Quests:
             if q.get("period", "daily") != period:
                 continue
             note = ' <span class="dim">(drawn less often)</span>' if q.get("weight", 1) < 1 else ""
+            if (q.get("filter") or {}).get("hardMode"):
+                note = ' <span class="dim">(Hard Mode players only)</span>'
             rows.append("<tr><td><b>%s</b>%s</td><td>%s</td><td>%s</td></tr>"
                         % (esc(q["title"]), note, esc(fill(q["text"], q["goal"])), self.rewards(q.get("rewards", []))))
         return ('<div class="table-wrap"><table><thead><tr><th>Quest</th><th>What to do</th><th>Reward</th></tr></thead>'
@@ -88,7 +90,7 @@ class Quests:
                 rows.append("<tr><td><b>%s</b></td><td>%s</td><td>%s</td></tr>"
                             % (esc(a["title"]), esc(a["text"].replace("{n}", "N").replace("{s}", "s").replace("{es}", "es")), goals))
             out.append('<h3 id="ach-%s">%s</h3><div class="table-wrap"><table><thead><tr><th>Achievement</th><th>What counts</th>'
-                       "<th>%s</th></tr></thead><tbody>%s</tbody></table></div>" % (esc(cat.lower()), esc(cat), " / ".join(names), "".join(rows)))
+                       "<th>%s</th></tr></thead><tbody>%s</tbody></table></div>" % (esc(cat.lower().replace(" ", "-")), esc(cat), " / ".join(names), "".join(rows)))
         return "".join(out)
 
     def tiers(self):

@@ -228,6 +228,10 @@ pub struct Particles {
     stars: Vec<judgement::StarMark>,
     /// The Bards' songs (`ballad.rs`, looks 77 to 80): when each one's beats fall.
     songs: Vec<ballad::SongClock>,
+    /// The songs' sounds to play (`ballad.rs`, made by `lute.rs`); the game plays them.
+    pub cues: Vec<crate::lute::Cue>,
+    /// Each Bard's streak of Perfect notes, and our own notes heard before the server judged them.
+    bards: ballad::Band,
     /// The Monks' Chi as we last saw it, by player id (`chi.rs`).
     pub chi: crate::chi::ChiMemory,
     /// The Crucible's caches' charges in flight to their champions (`cache.rs`, look 59).
@@ -383,6 +387,7 @@ impl Particles {
         self.maws.clear();
         self.folds.clear();
         self.songs.clear();
+        self.cues.clear();
         self.stars.clear();
         self.shells.clear();
         self.realms.clear();
@@ -787,7 +792,7 @@ impl Particles {
         self.maw_update(now);
         self.between_update(world, now);
         self.judgement_update(now);
-        self.ballad_update(now);
+        self.ballad_update(world, now);
         self.cache_update(world, now);
         // the steps of everyone in a skin (only the Realm Pass's leave marks, `auras.rs`), and of
         // pets whose effect leaves a trail (`petfx.rs`)
@@ -1736,7 +1741,8 @@ mod tests {
     fn relic_looks_show_then_go() {
         let world = World::new(10, 10, "test", 1);
         let mut p = Particles::default();
-        for look in 1..=relic::look::LAST {
+        // (118 to 121: the Arena's pickups, drawn by `arenapowers.rs`, not here)
+        for look in (1..=relic::look::LAST).filter(|l| !(118..=121).contains(l)) {
             let mut e = effect(41, 99, (5.0, 5.0), (2.0, look as f32));
             e.duration = 1500;
             p.show_effect(&e, &world, 0);

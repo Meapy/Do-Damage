@@ -102,6 +102,9 @@ messages! {
             text: String, clean_text: String, name_color: i32, text_color: i32,
             // The speaker's title (1: the Gilded Realm Pass); older servers leave it out.
             title: Option<u8>,
+            // The speaker's Hard Mode stat (`stat::HARD_MODE`: the star's shape); older servers
+            // leave it out.
+            hard: Option<i32>,
         },
         7 => ServerPlayerShoot {
             bullet_id: i32, owner_id: i32, container_type: i32, starting_pos: WorldPos, angle: f32, damage: i32,
@@ -201,7 +204,7 @@ messages! {
             periods: List8<QuestPeriodInfo>, quests: List8<QuestInfo>, login_day: u8, login_ready: bool,
             login_streak: i32, login_total: i32, login_next_at: i32, login_days: List8<LoginDayInfo>,
             achievements: List8<AchievementInfo>, gifts: Option<List8<QuestGiftInfo>>,
-            looks: Option<QuestLooks>, arena_first: Option<bool>,
+            looks: Option<QuestLooks>, arena_first: Option<bool>, arena_glows: Option<List8<ArenaGlowInfo>>,
         },
         // The answer to QuestClaim.
         106 => QuestResult { success: bool, message: String },
@@ -281,10 +284,12 @@ messages! {
         // loot's rarities, and the goals running or ended lately.
         // After the goals (a server before the Gilded rally leaves them out): whether we hold a
         // Gilded pass and can rally a goal, how long a rally lasts (minutes) and what it
-        // multiplies by, and each goal's rally.
+        // multiplies by, and each goal's rally. Then (a 2.7.2 server leaves it out) whether we
+        // have spent the week's one rally: the next comes at `week_ends_at`.
         129 => CommunityData {
             now: i32, week_ends_at: i32, tier_names: List8<String>, bonus_name: String, rarities: List8<String>, goals: List8<CommunityGoal>,
             can_rally: Option<bool>, rally_minutes: Option<u8>, rally_multiplier: Option<u8>, rallies: Option<List8<CommunityRally>>,
+            rally_spent: Option<bool>,
         },
         // A claim's answer (kind 0 paid, 1 refused) or a popup: a tier or Overdrive level the
         // server reached (2), a goal completed (3), the week's new goals (4), someone's rare loot
@@ -382,7 +387,9 @@ messages! {
 messages! {
     /// Messages from the client to the world server.
     pub enum ClientMessage {
-        2 => Create { class_type: u16, skin_type: u16 },
+        // flags: bit 0, a Hard Mode character (the server's HardModeRules); an older server
+        // reads none of it
+        2 => Create { class_type: u16, skin_type: u16, flags: u8 },
         3 => PlayerShoot { time: i32, bullet_id: i32, container_type: i32, starting_pos: WorldPos, angle: f32 },
         4 => Move { tick_id: i32, time: i32, new_position: WorldPos, records: List16<MoveRecord> },
         5 => PlayerText { text: String },
@@ -528,8 +535,10 @@ messages! {
         // The Pen Keeper: 0 asks, 1 takes the pet back, 2 puts in the pet of the generator in
         // inventory slot `slot`, 3 raises it Small to Medium (a Superburger), 4 gives him the
         // inventory's Shards of the Mad God (he keeps them for the account), 5 raises it Medium to
-        // Large with 25 of them. Answered by PetPen.
-        138 => PetPenAct { action: u8, slot: u8 },
+        // Large with 25 of them; `petpen.rs` lists the rest. 15 (from 2.7.3) feeds several slots
+        // at once: `slot` is how many, and `slots` them, a byte each (empty for every other act).
+        // Answered by PetPen.
+        138 => PetPenAct { action: u8, slot: u8, slots: Rest },
         // Ask for NexusPlaces, in the Nexus (an older server doesn't know it).
         140 => NexusPlacesRequest {},
         // Corrupt the Enthroned item in this inventory slot with an Unstable Essence, by the Cosmic

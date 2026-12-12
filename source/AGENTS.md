@@ -25,9 +25,20 @@ dotnet test source\Tests                                                        
   `--slot N` adds N, and in a worktree pass `--data-from <main checkout>\source\Redis\data` or it
   starts empty. Play with the Rust client's scripted flags or the bot (client-rs/AGENTS.md,
   "Testing against the servers"); `iso_stack.py stop` when done.
+- **Content generators** (`tools/build_*.py`, named in the first line of what they write) take no
+  arguments: `--help` runs them. Before changing one, rerun it as it is and check
+  `git diff --ignore-cr-at-eol` shows nothing, then restore the files it touched (it writes LF,
+  so git lists them changed). `build_resurrection.py` doesn't reproduce `Resurrection.xml` (hand
+  edits since, and it moves type codes in `resurrection.json`): patch the XML in place.
+  `build_realm_lines.py` stops at import (`draw_king.py`, `KeyError: 'hand'`).
 - **Slow tests:** an `Assert.True(cond, $"...")` message is built every time, even when the check
   passes (a map drawing in one made a 40-seed test take minutes a seed). Build such messages only
   on failure: `if (!cond) Assert.Fail(...)`.
+- **Floor shapes** (the Arena's stages, `ArenaStages`): `BSK_STAGE_DUMP=<folder> dotnet test Tests
+  --filter ArenaSeason3` writes three draws of each stage as text (`.` floor, `~` lava, `P`
+  pillar...): read it before a run in game, which shows only what's on screen. Every draw is
+  turned, sized and counted by its seed, so a shape fine in one draw can break in another: the
+  tests check 24 draws of each, and a failure names the `<stage>:<seed>` to dump.
 - **A real death on a test stack:** a `/spawn`ed monster's kill is a "got rekt" (a gravestone, no
   death record, no replay). Set the character's health low on the copy
   (`redis-cli -p <port> hset char.1.<id> hp 1`) and send the bot to the Godlands
@@ -46,9 +57,8 @@ dotnet test source\Tests                                                        
   through the dungeon may meet none. Count them in a vault instead: `/spawn 10 <monster>`, then
   `/killall <new monster>` 3 s later reports how many came (it works only in your vault).
 - **The Duat** (`/dungeon The Duat`, or `/spawn the duat portal` anywhere, a vault say, as
-  `/spawn the black between portal` puts down the Black Between's) takes admins only
-  (`SealedDungeons.AdminsOnly`): a second test player must be made admin on the stack's Redis,
-  or its portal, `/visit` and `/summon` turn them away. Inside it, `/duat`
+  `/spawn the black between portal` puts down the Black Between's; players come through the
+  portal the Mysterious One leaves when he fades). Inside it, `/duat`
   shows the run; `/duat next
   <part of a keeper's name>` picks the next keeper, `skip` ends Kheperu's boss phase (from his
   first one on, about 22 s after his show of force begins; in his finale, to Dawn at 15%, then to
@@ -81,7 +91,7 @@ dotnet test source\Tests                                                        
   they've arrived (`DuatConductor.Send`). To get through a keeper's objective by command: `/tq <object>` moves you onto the Weigher's
   feather or heart (carrying it) and then onto the Weigher, and `/smite <radius> <damage>` takes
   a keeper's health down (the Weigher's Judgements, the Hour Keeper's hours; 0 while it can't be
-  hurt). Health is one player's share: the Hour Keeper alone has 66,000, so `/smite 12 17000`
+  hurt). Health is one player's share: the Hour Keeper alone has 72,000, so `/smite 12 15000`
   takes it just past its 80% mark, and a bigger hit crosses two marks at once, cutting the hour
   run back short. `/tq` waits 10 s between uses: one sooner is refused ("Too soon to teleport again!")
   though the command still says "Teleported to...", so put three `/duat` lines between them
@@ -100,7 +110,28 @@ dotnet test source\Tests                                                        
   chat lines in an earlier run's log (the title comes with his first show-of-force line).
 - **Random layouts:** `IceTombTests` with `BSK_LAYOUT_DUMP=<folder>` writes six Ice Tomb layouts
   as JSON; `python tools/ice_tomb/draw_layout.py <out.png> <folder>/seed0.json` draws one with the
-  real tiles, quicker than walking them in game.
+  real tiles, quicker than walking them in game. The generator counts any wall-class object as
+  wall, so a room sealed by breakable ones is cut out with what's inside it unless they're in the
+  world's `<RandomLayout keep=>`, and a corridor may be joined on any side of the room, so leave
+  floor between the breakable walls and the room's edge. The Manor and the Locker have generators
+  of their own (`<RandomLayout generator="Manor"|"Locker" elder="1">`, `terrain/ManorLayout.cs`,
+  `LockerLayout.cs`, rooms in `terrain/rooms/`): `ElderDungeonsTests.GeneratedLayoutsAreWhole`
+  builds 40 of each and floods from the spawn (`Unreached`, with what to walk through: breakable
+  shelves, the doors of the keys already reached, barrels, which break). With
+  `BSK_LAYOUT_DUMP=<folder>` it writes the first six as JSON. Their Elder copies of grounds and
+  walls come from `tools/make_elder.py` (`ROOM_SOURCES`), which can move sprites on the Elder
+  sheet: the Elder breakable shelves in `ManorVault.xml` name theirs by hand, so check them after.
+- **Porting Exalted Sanctum's behaviours:** its speeds aren't ours. It moves 5.55 x + 0.74 tiles
+  a second for every movement; our `Follow`, `Wander`, `StayBack` and `Protect` move 5 x, and
+  `Charge` and `Orbit` x. Their `Reproduce` spawns with players near, ours doesn't (use `Spawn`).
+  The Candyland (`CandylandWorld`) logs `[Candyland <id>]` lines (seed, each boss it calls, the
+  Cupcake, the end). `/dungeon Candyland` then `/killall Unicorn` and the other kin call bosses
+  quickly. Some of its glades' spots are in the shallow ponds (Candy Water is walkable).
+- **Boss fights in the vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers, then
+  `/smite <radius> <damage>` lines (the bot's `--say`, 3 s apart) to push it through its phases;
+  `/killall <name>` (vault only) reports how many are left. A monster that has left its world
+  keeps its `World`: `LeaveWorld` only marks it `Dead`, so a check that something is gone must
+  read `Dead` too (`FightShots.Gone`), or a phase waiting on it never ends.
 - **Logs:** `build/live/<slot>/logs/wServer/<date>/info.txt` and `error.txt` (`build/iso<N>/` on a
   test stack), `App/bin/Debug/net8.0/logs/app/`; on the VPS
   `/opt/bsk/build/live/<slot>/logs/wServer/`, `/opt/bsk/app/logs/` and `journalctl -u bsk-world` /
@@ -198,6 +229,23 @@ dotnet test source\Tests                                                        
   shot named `Snowflake` clashed with a Permapets object): no test catches that. Two objects
   sharing a type code (two branches each taking the next free one) fail `TypeCodeTests`. Some
   tools keep type codes stable for what they write (`tools/<name>/types.json`).
+- **An item's text:** the Rust client lays out every tooltip in one order (the top comment of
+  `client-rs/app/src/itemtip.rs`), working out the numbers itself; the XML only adds to it.
+  `<Description>` is flavour alone, a sentence or two. What the item does beyond its numbers
+  goes in `<ExtraTooltipData>`:
+  - a power: `<EffectInfo name="On Hit" when="Its Name · 10% chance · 6s cooldown"
+    description="What it does."/>`, its name one of `itemtip.rs` `TRIGGERS` or "Every 2nd Shot";
+  - a row: any other name, then `description`; an `EffectInfo` with no name goes on in the row
+    above it;
+  - `name="Details"` for a line under Details, and `<Keyword>Ignores Defense</Keyword>` for a
+    keyword;
+  - `<SpriteBy>` names who drew it.
+
+  Write times as "3s" or "15 min", distances in tiles, and conditions as the game names them
+  (Slowed, Armor Broken). To see the result, `BSK_TIPS=<file> cargo test -p bsk-client --release
+  dumps_item_tooltips -- --ignored` (in `client-rs`) writes every item's tooltip as text
+  (`BSK_TIPS_ONLY="id;id"` for a few). The wiki's gear cards read the same rows
+  (`tools/wiki_gear.py` `tooltip_rows`).
 - **Behaviours:** `logic/db/BehaviorDb.<Area>.cs`, partial classes of `BehaviorDb`, built from
   `logic/behaviors/` and `logic/transitions/`. `ArenaSeason2Tests` fails if a monster the Arena's
   season 2 still fights (`ArenaSeason2.cs`) loses its behaviour, so when you rewrite a dungeon,
@@ -235,8 +283,8 @@ dotnet test source\Tests                                                        
   after every claim and purchase (before paying), every 30 s while it changes, and on leaving.
   Admins test with `/passadmin xp <n>`, `tier <n>`, `gilded`, `reset [all]`, `time <hours>`,
   `look <aura> [skin id]` and `petfx <id>`; the Rust client opens it with `--pass <tab>`.
-- **Gilded perks beyond the track:** rallying a community goal (`CommunityGoals.Rally`, Redis set
-  `community:<run>:rallied` and the run hash's `boostUntil`/`boostBy`) and the dungeon guide
+- **Gilded perks beyond the track:** rallying a community goal (`CommunityGoals.Rally`, one a week: Redis sets
+  `community:rallied:<week>` and `community:<run>:rallied`, and the run hash's `boostUntil`/`boostBy`) and the dungeon guide
   (`Player.Guide.cs`, `core/guide/GuidePath.cs`, `GuidePathTests`). Try them with `/passadmin
   gilded`, `/dungeon <name>` and the Rust client's `--npc CommunityGoals`.
 - **Commands** are in `core/commands/` (`admin/`, `player/`, `supporter/`, `doomed/`): nested
@@ -258,6 +306,12 @@ dotnet test source\Tests                                                        
   (account 1) is the throwaway test account, used on the isolated copy.
 - **Keep these key names**, they hold live data: the Arena leaderboard `doomed.arenaLeaderboard`,
   `/gear` claims `doomed.gearClaimed`.
+- **Signing in:** `logins` maps upper-case emails to the account id and password hash (PBKDF2);
+  `loginFails.<EMAIL>` counts wrong passwords (15 minutes). "Remember me" tokens
+  (`Shared/database/LoginTokens.cs`) are `loginTokens.<account>` hashes, each token's SHA-256 to
+  its last use (90 days); a password change deletes the account's. `helloKey` is the private key
+  Hellos are sealed with (`HelloKey.cs`, made by the first server to start): never in git, and
+  don't delete it while servers run (clients hold its public half from `/char/list`).
 - **Discord links** (`Shared/database/DiscordLinks.cs`): the account's `discordId`, `discordName`,
   `discordReward`, the hash `discord.accounts` and the sets `discord.rewarded` and
   `discord.unlinked`; only the account server writes them, straight to Redis.

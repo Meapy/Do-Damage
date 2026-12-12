@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Shared.database.leaderboard;
 using Shared.quests;
@@ -40,6 +41,7 @@ namespace WorldServer.core.objects
 
             if (newFame == Fame)
                 return;
+            var delta0 = newFame - Fame;
 
             var Stats = FameCounter.ClassStats[ObjectType];
             var newGoal = GetFameGoal(Stats.BestFame > newFame ? Stats.BestFame : newFame);
@@ -73,6 +75,28 @@ namespace WorldServer.core.objects
                 Quests?.Event(new QuestEvent(QuestEvents.Fame, newFame - Fame));
             Fame = newFame;
             FameGoal = newGoal;
+
+            // a Hard Mode mark reached: the star may change shape
+            if (IsHardMode)
+            {
+                // the Hard Mode week's board (DbHardModeWeek): the fame it earned
+                if (delta0 > 0 && !Client.Account.Admin)
+                    DbHardModeWeek.Add(GameServer.Database.Conn, champions.ChampionCache.Week, AccountId, Client.Character.CharId, delta0);
+                var hard = GetHardModeStat(out var classMarks);
+                if (hard != HardModeStat)
+                {
+                    if (hard >> 4 > HardModeStat >> 4)
+                        World.BroadcastIfVisible(new Notification()
+                        {
+                            ObjectId = Id,
+                            Color = new ARGB(0xFFC1272D),
+                            Message = classMarks >= HardMode.Marks.Length ? "Ironclad!" : "Hard Mode Mark!"
+                        }, this);
+                    if (hard >> 4 > HardModeStat >> 4)
+                        Quests?.Event(new QuestEvent(QuestEvents.HardMarks) { Value = hard >> 4 });
+                    HardModeStat = hard;
+                }
+            }
         }
 
         public bool EnemyKilled(Enemy enemy, int exp, bool killer)
@@ -96,6 +120,37 @@ namespace WorldServer.core.objects
             }
 
             return CheckLevelUp();
+        }
+
+        // StatDataType.HardMode: this character Hard Mode, the account's marks and star stage, from
+        // each class's best Hard Mode base fame (this character's live fame for its own class).
+        // classMarks: the marks this character's class has.
+        public int GetHardModeStat(out int classMarks)
+        {
+            var bests = new List<int>();
+            classMarks = 0;
+            var counted = false;
+            foreach (var i in FameCounter.ClassStats.AllKeys)
+            {
+                var type = ushort.Parse(i);
+                var best = FameCounter.ClassStats[type].HardBest;
+                if (type == ObjectType && IsHardMode)
+                {
+                    best = Math.Max(best, Fame);
+                    counted = true;
+                }
+                if (type == ObjectType)
+                    classMarks = HardMode.MarksFor(best);
+                bests.Add(best);
+            }
+            if (!counted && IsHardMode)
+            {
+                bests.Add(Fame);
+                classMarks = HardMode.MarksFor(Fame);
+            }
+            var classes = GameServer.Resources.GameData.Classes.Values.Count(c => !c.AdminOnly);
+            var (marks, stage) = HardMode.Account(bests, classes);
+            return HardMode.StatValue(IsHardMode, stage, marks);
         }
 
         public int GetStars()
@@ -221,7 +276,7 @@ namespace WorldServer.core.objects
             var equipped = Enumerable.Range(0, 4).Select(i => Inventory[i]?.ObjectType ?? (ushort)0xffff).ToArray();
             var character = new Shared.CharacterModel { Id = Client.Character.CharId, Level = Level, Maxed = GetMaxedStats() };
             var (total, lines) = stats.Expected(GameServer.Resources.GameData, character, Fame, equipped,
-                bestFames.Length > 0 ? bestFames.Max() : (int?)null);
+                bestFames.Length > 0 ? bestFames.Max() : (int?)null, IsHardMode);
             Client.SendPacket(new DeathFame { BaseFame = Fame, Total = total, Lines = lines.ToArray() });
         }
 

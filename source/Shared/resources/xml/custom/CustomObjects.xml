@@ -456,6 +456,163 @@
 		<ShadowSize>60</ShadowSize>
 		<Description>Shared by everyone in this Arena. Items stay until someone takes them, but anything left here is lost when everyone leaves the Arena. No soulbound items.</Description>
 	</Object>
+	<!-- the Arena's pickups (Season 3: ArenaPickups.cs, DoomedBattleArena.Pickups.cs), one for each
+	     power, in ArenaPower's order; art from tools/draw_arena_pickups.py. The Rust client draws
+	     their light and glow (arenapowers.rs) -->
+	<Object type="0xC701" id="Arena Pickup Ember Heart">
+		<Class>GameObject</Class>
+		<DisplayId>Ember Heart</DisplayId>
+		<Static/>
+		<Texture>
+			<File>arenaPickups8x8</File>
+			<Index>0x00</Index>
+		</Texture>
+		<Size>110</Size>
+		<ShadowSize>50</ShadowSize>
+	</Object>
+	<Object type="0xC702" id="Arena Pickup Stormcaller">
+		<Class>GameObject</Class>
+		<DisplayId>Stormcaller</DisplayId>
+		<Static/>
+		<Texture>
+			<File>arenaPickups8x8</File>
+			<Index>0x01</Index>
+		</Texture>
+		<Size>110</Size>
+		<ShadowSize>50</ShadowSize>
+	</Object>
+	<Object type="0xC703" id="Arena Pickup Quicksilver">
+		<Class>GameObject</Class>
+		<DisplayId>Quicksilver</DisplayId>
+		<Static/>
+		<Texture>
+			<File>arenaPickups8x8</File>
+			<Index>0x02</Index>
+		</Texture>
+		<Size>110</Size>
+		<ShadowSize>50</ShadowSize>
+	</Object>
+	<Object type="0xC704" id="Arena Pickup Vampiric Fang">
+		<Class>GameObject</Class>
+		<DisplayId>Vampiric Fang</DisplayId>
+		<Static/>
+		<Texture>
+			<File>arenaPickups8x8</File>
+			<Index>0x03</Index>
+		</Texture>
+		<Size>110</Size>
+		<ShadowSize>50</ShadowSize>
+	</Object>
+	<Object type="0xC705" id="Arena Pickup Frost Crown">
+		<Class>GameObject</Class>
+		<DisplayId>Frost Crown</DisplayId>
+		<Static/>
+		<Texture>
+			<File>arenaPickups8x8</File>
+			<Index>0x04</Index>
+		</Texture>
+		<Size>110</Size>
+		<ShadowSize>50</ShadowSize>
+	</Object>
+	<Object type="0xC706" id="Arena Pickup Titan's Blood">
+		<Class>GameObject</Class>
+		<DisplayId>Titan's Blood</DisplayId>
+		<Static/>
+		<Texture>
+			<File>arenaPickups8x8</File>
+			<Index>0x05</Index>
+		</Texture>
+		<Size>110</Size>
+		<ShadowSize>50</ShadowSize>
+	</Object>
+	<Object type="0xC707" id="Arena Pickup Phantom Veil">
+		<Class>GameObject</Class>
+		<DisplayId>Phantom Veil</DisplayId>
+		<Static/>
+		<Texture>
+			<File>arenaPickups8x8</File>
+			<Index>0x06</Index>
+		</Texture>
+		<Size>110</Size>
+		<ShadowSize>50</ShadowSize>
+	</Object>
+	<Object type="0xC708" id="Arena Pickup Mirror Shard">
+		<Class>GameObject</Class>
+		<DisplayId>Mirror Shard</DisplayId>
+		<Static/>
+		<Texture>
+			<File>arenaPickups8x8</File>
+			<Index>0x07</Index>
+		</Texture>
+		<Size>110</Size>
+		<ShadowSize>50</ShadowSize>
+	</Object>
+	<Object type="0xC709" id="Arena Pickup Overcharge">
+		<Class>GameObject</Class>
+		<DisplayId>Overcharge</DisplayId>
+		<Static/>
+		<Texture>
+			<File>arenaPickups8x8</File>
+			<Index>0x08</Index>
+		</Texture>
+		<Size>110</Size>
+		<ShadowSize>50</ShadowSize>
+	</Object>
+	<Object type="0xC70A" id="Arena Pickup Golden Idol">
+		<Class>GameObject</Class>
+		<DisplayId>Golden Idol</DisplayId>
+		<Static/>
+		<Texture>
+			<File>arenaPickups8x8</File>
+			<Index>0x09</Index>
+		</Texture>
+		<Size>110</Size>
+		<ShadowSize>50</ShadowSize>
+	</Object>
+	<Object type="0xC70B" id="Arena Pickup Gambler's Skull">
+		<Class>GameObject</Class>
+		<DisplayId>Gambler's Skull</DisplayId>
+		<Static/>
+		<Texture>
+			<File>arenaPickups8x8</File>
+			<Index>0x0a</Index>
+		</Texture>
+		<Size>110</Size>
+		<ShadowSize>50</ShadowSize>
+	</Object>
+	<Object type="0xC70C" id="Arena Pickup Aegis Altar">
+		<Class>GameObject</Class>
+		<DisplayId>Aegis Altar</DisplayId>
+		<Static/>
+		<Texture>
+			<File>arenaPickups8x8</File>
+			<Index>0x0b</Index>
+		</Texture>
+		<Size>110</Size>
+		<ShadowSize>50</ShadowSize>
+	</Object>
+	<Object type="0xC70D" id="Arena Pickup Chrono Hourglass">
+		<Class>GameObject</Class>
+		<DisplayId>Chrono Hourglass</DisplayId>
+		<Static/>
+		<Texture>
+			<File>arenaPickups8x8</File>
+			<Index>0x0c</Index>
+		</Texture>
+		<Size>110</Size>
+		<ShadowSize>50</ShadowSize>
+	</Object>
+	<Object type="0xC70E" id="Arena Pickup Starfall">
+		<Class>GameObject</Class>
+		<DisplayId>Starfall</DisplayId>
+		<Static/>
+		<Texture>
+			<File>arenaPickups8x8</File>
+			<Index>0x0d</Index>
+		</Texture>
+		<Size>110</Size>
+		<ShadowSize>50</ShadowSize>
+	</Object>
 	<!-- the Hall of Champions in the Nexus, on the road south of the spawn
 	     (tools/build_nexus.py): the monument opens the living's leaderboard in the Rust client
 	     (ChampionsController.cs, Shared/champions), and each statue's plinth carries one board's

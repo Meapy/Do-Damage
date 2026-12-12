@@ -230,6 +230,10 @@ pub enum Toggle {
     OthersDamage,
     Linger,
     DungeonGuide,
+    AimStick,
+    AimAssist,
+    TouchLeft,
+    TouchVibrate,
 }
 
 /// The Visuals tab's switches: what's shown in the world, under "World"...
@@ -309,6 +313,55 @@ const GRAPHICS: [(Toggle, &str); 8] = [
     (Toggle::UnlockFps, mark("Unlock frame rate (no vsync)")),
     (Toggle::Fullscreen, mark("Borderless fullscreen (F11)")),
 ];
+
+/// Playing by touch (touch.rs).
+const TOUCH: [(Toggle, &str); 4] = [
+    (Toggle::AimStick, mark("Aim with a stick (off: shoot where you touch)")),
+    (Toggle::AimAssist, mark("Aim assist: shots find an enemy near your aim")),
+    (Toggle::TouchLeft, mark("Left-handed: move on the right, aim on the left")),
+    (Toggle::TouchVibrate, mark("Vibrate on button presses (Android)")),
+];
+
+/// Touch play (touch.rs): on once the screen is touched and off when a mouse moves, always, or
+/// never.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum TouchMode {
+    Off,
+    #[default]
+    Auto,
+    On,
+}
+
+impl TouchMode {
+    /// In the slider's order, left to right.
+    const ALL: [TouchMode; 3] = [TouchMode::Off, TouchMode::Auto, TouchMode::On];
+
+    fn name(self) -> &'static str {
+        match self {
+            TouchMode::Off => "off",
+            TouchMode::Auto => "auto",
+            TouchMode::On => "on",
+        }
+    }
+
+    /// As the slider shows it.
+    fn label(self) -> &'static str {
+        match self {
+            TouchMode::Off => tr("Never"),
+            TouchMode::Auto => tr("When the screen is touched"),
+            TouchMode::On => tr("Always"),
+        }
+    }
+
+    fn from_name(name: &str) -> Option<Self> {
+        TouchMode::ALL.into_iter().find(|m| m.name().eq_ignore_ascii_case(name))
+    }
+}
+
+/// The touch controls' size range (`Settings::touch_size`) and the least opacity.
+pub const TOUCH_SIZE_MIN: f32 = 0.75;
+pub const TOUCH_SIZE_MAX: f32 = 1.4;
+pub const TOUCH_ALPHA_MIN: f32 = 0.25;
 
 /// How the game plays for you.
 const GAMEPLAY: [(Toggle, &str); 4] = [
@@ -466,6 +519,15 @@ pub struct Settings {
     pub seen_version: String,
     /// The language picked in Options (`i18n::LANGUAGES`' code), or the system's when empty.
     pub language: String,
+    /// Touch play (touch.rs): when the controls show, and how they work.
+    pub touch_mode: TouchMode,
+    pub aim_stick: bool,
+    pub aim_assist: bool,
+    pub touch_left: bool,
+    pub touch_vibrate: bool,
+    /// The touch controls' size (1 as designed) and opacity (0 to 1).
+    pub touch_size: f32,
+    pub touch_alpha: f32,
     /// Lines this version doesn't know (from a newer or older one), kept as they were, and
     /// keys it couldn't read, kept as written.
     extra: Vec<String>,
@@ -525,6 +587,13 @@ impl Default for Settings {
             preferred_server: String::new(),
             seen_version: String::new(),
             language: String::new(),
+            touch_mode: TouchMode::Auto,
+            aim_stick: true,
+            aim_assist: true,
+            touch_left: false,
+            touch_vibrate: true,
+            touch_size: 1.0,
+            touch_alpha: 0.8,
             extra: Vec::new(),
             raw_keys: vec![None; BINDS.len()],
         }
@@ -582,6 +651,10 @@ impl Settings {
             Toggle::Linger => &mut self.linger,
             Toggle::DungeonGuide => &mut self.dungeon_guide,
             Toggle::OthersDamage => &mut self.others_damage,
+            Toggle::AimStick => &mut self.aim_stick,
+            Toggle::AimAssist => &mut self.aim_assist,
+            Toggle::TouchLeft => &mut self.touch_left,
+            Toggle::TouchVibrate => &mut self.touch_vibrate,
         }
     }
 
@@ -623,6 +696,10 @@ impl Settings {
         flag("lingerAtGrave", self.linger);
         flag("dungeonGuide", self.dungeon_guide);
         flag("othersDamageNumbers", self.others_damage);
+        flag("touchAimStick", self.aim_stick);
+        flag("touchAimAssist", self.aim_assist);
+        flag("touchLeftHanded", self.touch_left);
+        flag("touchVibrate", self.touch_vibrate);
         out += &format!("speechBalloons={}
 ", self.bubbles);
         out += &format!("masterVolume={}\nsfxVolume={}\nmusicVolume={}\n", self.sound.master_volume, self.sound.sfx_volume, self.sound.music_volume);
@@ -632,6 +709,7 @@ impl Settings {
         out += &format!("maxFps={}\n", self.max_fps);
         out += &format!("petShotLook={}\n", self.pet_shot_look.name());
         out += &format!("pingsFrom={}\n", self.pings_from.name());
+        out += &format!("touchControls={}\ntouchSize={}\ntouchOpacity={}\n", self.touch_mode.name(), self.touch_size, self.touch_alpha);
         let look = &self.crosshair_look;
         out += &format!("crosshairStyle={}\ncrosshairColour={}\ncrosshairSize={}\n", look.style.name(), look.colour, look.size);
         out += &format!("crosshairCustom={}\n", look.custom_text());
@@ -716,6 +794,13 @@ impl Settings {
                 "lingerAtGrave" => s.linger = on,
                 "dungeonGuide" => s.dungeon_guide = on,
                 "pingsFrom" => s.pings_from = PingsFrom::from_name(value).unwrap_or_default(),
+                "touchControls" => s.touch_mode = TouchMode::from_name(value).unwrap_or_default(),
+                "touchAimStick" => s.aim_stick = on,
+                "touchAimAssist" => s.aim_assist = on,
+                "touchLeftHanded" => s.touch_left = on,
+                "touchVibrate" => s.touch_vibrate = on,
+                "touchSize" => s.touch_size = value.parse::<f32>().ok().filter(|z| z.is_finite()).map_or(1.0, |z| z.clamp(TOUCH_SIZE_MIN, TOUCH_SIZE_MAX)),
+                "touchOpacity" => s.touch_alpha = value.parse::<f32>().ok().filter(|a| a.is_finite()).map_or(0.8, |a| a.clamp(TOUCH_ALPHA_MIN, 1.0)),
                 "masterVolume" => s.sound.master_volume = vol().unwrap_or(s.sound.master_volume),
                 "sfxVolume" => s.sound.sfx_volume = vol().unwrap_or(s.sound.sfx_volume),
                 "musicVolume" => s.sound.music_volume = vol().unwrap_or(s.sound.music_volume),
@@ -771,12 +856,16 @@ pub enum Tab {
     Visuals,
     Crosshair,
     Sound,
+    Touch,
     Language,
 }
 
-/// A slider on the Graphics, Visuals or Sound tab.
+/// A slider on the Graphics, Visuals, Sound or Touch tab.
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Slider {
+    TouchMode,
+    TouchSize,
+    TouchAlpha,
     Master,
     Sfx,
     Music,
@@ -898,8 +987,16 @@ fn set_slider(slider: Slider, track: [f32; 4], x: f64, settings: &mut Settings) 
         Slider::ChatSize => settings.chat_size = CHAT_MIN + v * (CHAT_MAX - CHAT_MIN),
         Slider::ChatAlpha => settings.chat_alpha = v,
         Slider::Pings => settings.pings_from = PingsFrom::ALL[(f * (PingsFrom::ALL.len() - 1) as f32).round() as usize],
+        Slider::TouchMode => settings.touch_mode = TouchMode::ALL[(f * (TouchMode::ALL.len() - 1) as f32).round() as usize],
+        Slider::TouchSize => settings.touch_size = TOUCH_SIZE_MIN + v * (TOUCH_SIZE_MAX - TOUCH_SIZE_MIN),
+        Slider::TouchAlpha => settings.touch_alpha = TOUCH_ALPHA_MIN + v * (1.0 - TOUCH_ALPHA_MIN),
         Slider::CrosshairSize => settings.crosshair_look.size = crosshair::SIZE_MIN + v * (crosshair::SIZE_MAX - crosshair::SIZE_MIN),
     }
+}
+
+/// Whether Options shows the Touch tab: in the browser, or a --touch test.
+fn touch_tab() -> bool {
+    cfg!(target_arch = "wasm32") || std::env::args().any(|a| a == "--touch")
 }
 
 /// A round colour swatch (`pair`: its colour and its middle's), ringed when picked.
@@ -974,7 +1071,7 @@ impl OptionsUi {
     /// `graphics`, `visuals`, `crosshair`, `sound`, `language`) from the start.
     pub fn opened_at(tab: Option<String>) -> Self {
         let mut ui = OptionsUi::default();
-        let tabs = [Tab::Controls, Tab::Gameplay, Tab::Graphics, Tab::Visuals, Tab::Crosshair, Tab::Sound, Tab::Language];
+        let tabs = [Tab::Controls, Tab::Gameplay, Tab::Graphics, Tab::Visuals, Tab::Crosshair, Tab::Sound, Tab::Touch, Tab::Language];
         if let Some(t) = tab.and_then(|name| tabs.into_iter().find(|t| format!("{t:?}").eq_ignore_ascii_case(&name))) {
             ui.tab = t;
             ui.show();
@@ -1094,6 +1191,14 @@ impl OptionsUi {
                         settings.sound = d.sound;
                         settings.ping_sounds = d.ping_sounds;
                     }
+                    Tab::Touch => {
+                        for (t, _) in TOUCH {
+                            *settings.toggle(t) = *d.clone().toggle(t);
+                        }
+                        settings.touch_mode = d.touch_mode;
+                        settings.touch_size = d.touch_size;
+                        settings.touch_alpha = d.touch_alpha;
+                    }
                     // The player's own drawing stays.
                     Tab::Crosshair => settings.crosshair_look = Look { custom: settings.crosshair_look.custom, ..d.crosshair_look },
                     Tab::Language => settings.language.clear(),
@@ -1166,16 +1271,21 @@ impl OptionsUi {
         let (w, h) = (lay.w, lay.h);
         let rows = BINDS.len().div_ceil(2) as f32;
         let title = tr("Options");
-        let tabs = [(Tab::Controls, tr("Controls")), (Tab::Gameplay, tr("Gameplay")), (Tab::Graphics, tr("Graphics")), (Tab::Visuals, tr("Visuals")), (Tab::Crosshair, tr("Crosshair")), (Tab::Sound, tr("Sound")), (Tab::Language, tr("Language"))];
+        let mut tabs = vec![(Tab::Controls, tr("Controls")), (Tab::Gameplay, tr("Gameplay")), (Tab::Graphics, tr("Graphics")), (Tab::Visuals, tr("Visuals")), (Tab::Crosshair, tr("Crosshair")), (Tab::Sound, tr("Sound"))];
+        // Touch, where a screen may be touched: the browser (or a --touch test)
+        if touch_tab() {
+            tabs.push((Tab::Touch, tr("Touch")));
+        }
+        tabs.push((Tab::Language, tr("Language")));
         // The tabs sit beside the title where they fit at a readable size (as the window is drawn
         // at its full size), else on a row of their own under it, the window that much taller.
         let beside = 620.0 - 44.0 - (ui.measure(title, 22.0, true) + 24.0).max(128.0) - 8.0 * (tabs.len() - 1) as f32;
         let own_row = tabs.iter().map(|(_, l)| (ui.measure(l, 11.0, true) + 16.0).max(60.0)).sum::<f32>() > beside;
         let below = if own_row { 40.0 } else { 0.0 };
         let (dw, dh) = (620.0, 176.0 + rows * 30.0 + below);
-        let s = (lay.s * (w * 0.94 / (dw * lay.s)).min(h * 0.94 / (dh * lay.s)).min(1.0)).max(0.4);
+        let fit = (lay.s * (w * 0.94 / (dw * lay.s)).min(h * 0.94 / (dh * lay.s)).min(1.0)).max(0.4);
         ui.rect(0.0, 0.0, w, h, 0x000000, 0.45);
-        let r = [((w - dw * s) / 2.0).round(), ((h - dh * s) / 2.0).round(), dw * s, dh * s];
+        let (s, r) = crate::hud::page::fit(w, h, dw, dh, fit);
         self.rect = Some(r);
         theme::panel(ui.renderer, r, s);
         let font = |size: f32| (size * s).round().max(9.0);
@@ -1188,7 +1298,7 @@ impl OptionsUi {
         // Narrower pills first, then smaller type.
         let mut pad = 14.0 * s;
         let mut ts = font(13.0);
-        let widths = |ui: &mut Ui, ts: f32, pad: f32| tabs.map(|(_, l)| (ui.measure(l, ts, true) + 2.0 * pad).max(60.0 * s));
+        let widths = |ui: &mut Ui, ts: f32, pad: f32| tabs.iter().map(|(_, l)| (ui.measure(l, ts, true) + 2.0 * pad).max(60.0 * s)).collect::<Vec<f32>>();
         let mut ws = widths(ui, ts, pad);
         while ws.iter().sum::<f32>() > room && ts > 8.0 {
             if pad > 8.0 * s {
@@ -1260,9 +1370,10 @@ impl OptionsUi {
             }
             Tab::Crosshair => self.draw_crosshair_tab(ui, lay, body, s, settings, mouse),
             Tab::Visuals => self.draw_visuals_tab(ui, body, s, settings, mouse),
-            Tab::Graphics | Tab::Sound | Tab::Gameplay => {
+            Tab::Graphics | Tab::Sound | Tab::Gameplay | Tab::Touch => {
                 let list: Vec<(Toggle, &str)> = match self.tab {
                     Tab::Gameplay => GAMEPLAY.to_vec(),
+                    Tab::Touch => TOUCH.to_vec(),
                     Tab::Graphics => GRAPHICS
                         .into_iter()
                         .filter(|(t, _)| !cfg!(target_arch = "wasm32") || !matches!(t, Toggle::Fullscreen | Toggle::Hdr))
@@ -1288,6 +1399,17 @@ impl OptionsUi {
                         let fps = if settings.max_fps == 0 { tr("No limit").to_owned() } else { settings.max_fps.to_string() };
                         vec![(Slider::Zoom, tr("World zoom"), v, pct(settings.zoom)), (Slider::MaxFps, tr("Max frame rate"), fv, fps)]
                     }
+                    Tab::Touch => {
+                        let i = TouchMode::ALL.iter().position(|&m| m == settings.touch_mode).unwrap_or(1);
+                        let mv = i as f32 / (TouchMode::ALL.len() - 1) as f32;
+                        let sv = (settings.touch_size - TOUCH_SIZE_MIN) / (TOUCH_SIZE_MAX - TOUCH_SIZE_MIN);
+                        let av = (settings.touch_alpha - TOUCH_ALPHA_MIN) / (1.0 - TOUCH_ALPHA_MIN);
+                        vec![
+                            (Slider::TouchMode, tr("Touch controls"), mv, settings.touch_mode.label().to_owned()),
+                            (Slider::TouchSize, tr("Button size"), sv, pct(settings.touch_size)),
+                            (Slider::TouchAlpha, tr("Button opacity"), av, pct(settings.touch_alpha)),
+                        ]
+                    }
                     _ => Vec::new(),
                 };
                 for (slider, label, v, value) in sliders {
@@ -1303,6 +1425,7 @@ impl OptionsUi {
             Tab::Controls => tr("Click a key, then press the new one. Backspace clears it."),
             Tab::Crosshair => tr("Pick a colour under the grid, then click or drag on it. Click a square of that colour to empty it."),
             Tab::Gameplay => tr("Stat potions are drunk from the bag you stand on; a maxed stat's go to your potion storage."),
+            Tab::Touch => tr("Drag the ability button to place it, and the minimap to turn the view. Tap the bars to see your character."),
             _ => tr("Changes apply at once."),
         };
         ui.label_fit(hint, r[0] + 22.0 * s, r[1] + r[3] - 80.0 * s, r[2] - 44.0 * s, font(12.0), false, color::TEXT_MUTED);

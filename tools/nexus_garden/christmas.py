@@ -16,7 +16,7 @@ Palette and pixel rules as the garden's (nexus_garden.px): ramps dark to light, 
 left, dithered, no pure black."""
 import math
 
-from .px import canvas, dither, get, hash2, hexc as C, mix, put, sphere_light, tile
+from .px import canvas, dither, get, hash2, hexc as C, mix, picture, put, sphere_light, tile
 from .sprites import BARK, edge
 
 # --- palettes ------------------------------------------------------------------------------------
@@ -413,6 +413,30 @@ def holly(seed):
             if get(img, x + dx, y + dy)[3]:
                 put(img, x + dx, y + dy, RED[3] if (dx, dy) == (0, 0) else RED[2])
     return snowcap(img, seed)
+
+
+def xp_duck(frame):
+    """The XP duck at Christmas, 8 by 8: the garden's mallard (extras.duck) in a Santa hat and a red
+    scarf, waddling on the frozen pond, its orange feet showing on the ice. Frame 0 stands, 1 steps
+    (the other foot, the hat's bobble swung), 2 pecks at the ice."""
+    pal = {"g": C("#1e6a3a"), "w": SNOW[5], "b": C("#8a6a4a"), "B": C("#b48a5e"),
+           "y": C("#f2b030"), "k": C("#1a1418"), "W": C("#d8d0c4"),
+           "r": RED[2], "R": RED[1], "s": SNOW[4], "o": CARROT[1]}
+    rows = [
+        "...wrr..",
+        "....ss..",
+        "....gkyy",
+        "...Rrg..",
+        ".BbbbB..",
+        "bBBbbWb.",
+        ".bbbbb..",
+        "..o..o..",
+    ]
+    if frame == 1:
+        rows = ["....rrw.", "....ss..", "....gkyy", "...Rrg..", ".BbbbB..", "bBBbbWb.", ".bbbbb..", "...o.o.."]
+    if frame == 2:
+        rows = ["........", "...wrr..", "....ss..", "....gk..", ".BbbRryy", "bBBbbWb.", ".bbbbb..", "..o..o.."]
+    return picture(rows, pal, 8, 8)
 
 
 def snow_drift(seed):

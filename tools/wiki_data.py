@@ -129,6 +129,10 @@ class Data:
             o = self._by_lower.get(oid.lower())
         return o["name"] if o else oid
 
+    # worlds laid out anew by a world class of their own rather than <RandomLayout>
+    # (source/WorldServer/core/worlds/impl/CandylandWorld.cs)
+    GENERATED_WORLDS = {"Candyland Hunting Grounds"}
+
     def _load_worlds(self):
         for fn in ("Dungeons.xml", os.path.join("custom", "DoomedRealmsWorlds.xml")):
             root = ET.parse(os.path.join(XML, fn)).getroot()
@@ -139,7 +143,7 @@ class Data:
                     "id": wid,
                     "file": fn,
                     "map": _text(el, "MapJM") or _text(el, "Map"),
-                    "random": rl is not None,
+                    "random": rl is not None or wid in self.GENERATED_WORLDS,
                     "goals": [g.text for g in rl.findall("Goal")] if rl is not None else [],
                     "dungeon": el.find("Dungeon") is not None,
                     "name": _text(el, "DisplayName") or wid,
@@ -192,6 +196,14 @@ class Data:
             consts.update(re.findall(r'\bconst string (\w+)\s*=\s*"([^"]+)"\s*;', texts[path]))
         for path in paths:
             text = texts[path]
+            # a drop's chance named by a constant of the file (private const double FamilyGear =
+            # 1 / 75.0;, BehaviorDb.BlackBetween.cs): written in as its number
+            chances = {k: float(a) / (float(d) if d else 1) for k, a, d in re.findall(
+                r'\bconst double (\w+)\s*=\s*([0-9.]+)\s*(?:/\s*([0-9.]+))?\s*;', text)}
+            if chances:
+                text = re.sub(r'((?:ItemLoot|OnePlayerLoot)\(\s*(?:item:\s*)?"[^"]+"\s*,\s*(?:probability:\s*)?)([A-Za-z_]\w*)\b',
+                              lambda m: m.group(1) + repr(chances[m.group(2)]) if m.group(2) in chances else m.group(0),
+                              text)
             # a file's own loot lists (private static MobDrops[] CourtLoot() => new MobDrops[] {...}),
             # which its monsters call
             helpers = dict(re.findall(r'static MobDrops\[\]\s+(\w+)\(\)\s*=>\s*new MobDrops\[\]\s*\{(.*?)\};', text, re.S))
@@ -405,11 +417,39 @@ class Data:
                 out.append(("item", m.group(1), float(m.group(2))))
         if any(b["boss"] == monster for b in res["bosses"]):
             out.append(("item", res["relic"], res["relicChance"]))
+        out.extend(("item", i, c) for i, c in self.duat_spoils().get(monster, []))
         if _seen is None:  # once, for the monster asked about: pets at Loot.PetDropRate
             rate = self.pet_drop_rate()
             pets = self.pet_items()
             out = [(k, i, c * rate if k == "item" and i in pets and c is not None else c) for k, i, c in out]
         return out
+
+    def duat_spoils(self):
+        """{monster: [(item id, chance)]}: what the Duat hands out from its own code rather than a
+        loot table (Duat.cs DuatLoot): each keeper's white and Kheperu's two at WhiteChance, and
+        Kheperu's Unstable Essence and Essence Stabilizer (an account's first time) for sure."""
+        if not hasattr(self, "_duat_spoils"):
+            self._duat_spoils = {}
+            loot = os.path.join(SRC, "WorldServer", "logic", "behaviors", "Duat.cs")
+            db = os.path.join(SRC, "WorldServer", "logic", "db", "BehaviorDb.Duat.cs")
+            powers = os.path.join(SRC, "WorldServer", "core", "objects", "player", "Player.DuatPowers.cs")
+            if not all(os.path.exists(p) for p in (loot, db, powers)):
+                return self._duat_spoils
+            text = _read(loot)
+            m = re.search(r"WhiteChance\s*=\s*([0-9.]+)\s*(?:/\s*([0-9.]+))?", text)
+            white = float(m.group(1)) / (float(m.group(2)) if m.group(2) else 1) if m else None
+            keepers = re.search(r"KeeperWhite\s*=[^{]*\{(.*?)\};", text, re.S)
+            for keeper, item in re.findall(r'\["([^"]+)"\]\s*=\s*"([^"]+)"', keepers.group(1) if keepers else ""):
+                self._duat_spoils.setdefault(keeper, []).append((item, white))
+            kh = re.search(r'string\s+Kh\s*=\s*"([^"]+)"', _read(db))
+            if kh:
+                whites = re.search(r"KheperuWhites\s*=\s*\{([^}]*)\}", text)
+                lst = self._duat_spoils.setdefault(kh.group(1), [])
+                lst.extend((i, white) for i in re.findall(r'"([^"]+)"', whites.group(1) if whites else ""))
+                essence = re.search(r'Essence\s*=\s*"([^"]+)"', text)
+                stabilizer = re.search(r'DuatStabilizer\s*=\s*"([^"]+)"', _read(powers))
+                lst.extend((x.group(1), 1.0) for x in (essence, stabilizer) if x)
+        return self._duat_spoils
 
     def pet_items(self):
         """The items that give a pet (a PermaPet activate): their generators."""
@@ -713,7 +753,8 @@ class Data:
         for listname, shop in (("StatPotions", "Stat Potions"), ("Consumables", "Consumables"),
                                ("Specials", "Specials")):
             m = re.search(listname + r'\s*=\s*new List<ISellableItem>\s*\{(.*?)\};', text, re.S)
-            for name, price in re.findall(r'ShopItem\("([^"]+)",\s*(\d+)\)', m.group(1) if m else ""):
+            # a price may be followed by more arguments (`pinned: true`, the Backpack's own stall)
+            for name, price in re.findall(r'ShopItem\("([^"]+)",\s*(\d+)\s*[,)]', m.group(1) if m else ""):
                 out[name] = (int(price), shop)
         # the Doomed keys share the regular keys' pavilion; the Elder keys are gold (elder_keys)
         for arr, shop in (("DungeonKeyPrices", "Dungeon Keys"), ("DoomedKeyPrices", "Dungeon Keys")):

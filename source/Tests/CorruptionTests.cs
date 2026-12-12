@@ -51,7 +51,7 @@ namespace Tests
         private static Item ItemNamed(string id) => Res.Value.GameData.Items[Res.Value.GameData.IdToObjectType[id]];
 
         // Untiered gear takes corruption at Christmas (December, as the Nexus is snowed in, or
-        // serverSettings.mapEvent "Christmas"), never tiered, Enthroned-only or Realmforged rules aside
+        // serverSettings.mapEvent "Christmas"), Realmforged items among it; never tiered gear
         [Fact]
         public void UntieredGearOnlyAtChristmas()
         {
@@ -67,7 +67,7 @@ namespace Tests
             var items = Res.Value.GameData.Items.Values;
             Assert.False(Corruption.UntieredGear(items.First(i => i.Tier >= 0 && i.SlotType == doku.SlotType)));
             Assert.False(Corruption.UntieredGear(items.First(i => i.Ascended)));
-            Assert.False(Corruption.UntieredGear(items.First(i => i.Realmforged)));
+            Assert.True(Corruption.UntieredGear(items.First(i => i.Realmforged)));
         }
 
         // a corrupted untiered weapon's shots change as an Enthroned one's do; its imprints (it has none) don't count
@@ -82,6 +82,19 @@ namespace Tests
             Assert.Equal(105, shot.Damage(100));
             Assert.Equal(97, shot.RangePercent);
             Assert.Equal(1.04f, shot.RateMult, 3);
+        }
+
+        // a corrupted Realmforged weapon: its corruption on top of its temper and the Realm Bond
+        [Fact]
+        public void ACorruptedRealmforgedWeaponShootsCorrupted()
+        {
+            var weapon = Res.Value.GameData.Items.Values.First(i => i.Realmforged && i.Projectiles != null && i.Projectiles.Length > 0);
+            var realm = ImprintShot.Realm(weapon, 0, false);
+            var shot = realm.Corrupted(new[] { 5, -3, 2, 0 });
+            Assert.Equal(realm.Damage(1000) * 105 / 100, shot.Damage(1000));
+            Assert.Equal(97, shot.RangePercent);
+            Assert.Equal(realm.RateMult * 1.04f, shot.RateMult, 3);
+            Assert.Equal(realm.Damage(1000), realm.Corrupted(null).Damage(1000));
         }
     }
 }

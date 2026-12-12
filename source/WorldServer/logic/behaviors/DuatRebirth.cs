@@ -36,7 +36,8 @@ namespace WorldServer.logic.behaviors
     // of light round him flashes, the circle's edge marked, and nothing new is fired, so everyone
     // can come in, his flames closing in to circle just outside the light; then the dark takes the
     // rest (it burns), and his cracks run out at their fastest, cyan and lime by
-    // turns, his flames firing in from the dark, down to the end (HpLessTransition beside it).
+    // turns, his flames firing in from the dark, down to the end (HpLessTransition beside it);
+    // nothing he fires then sickens.
     // When it's over, every square he changed is put back. Past four minutes of it he loses
     // patience: everything comes a quarter sooner.
     internal class Rebirth : Behavior
@@ -73,8 +74,9 @@ namespace WorldServer.logic.behaviors
         // arrow), 4 a shard's first leg (five tiles), 16 the flare going on at a player, 17 the slow
         // rings, 18 and 19 the landing's rings, 20 the shots falling in, 21 the burst
         private const int Waiting = 3, FirstLeg = 4, Flare = 16, RingShot = 17, Land1 = 18, Land2 = 19, Inward = 20, Burst = 21;
-        // 5 the fans' fast flames, 10 the slow ring's orbs
-        private const int FanShot = 5, EclipseShot = 10;
+        // 5 the fans' fast flames (22 at Dawn, the same but not sickening: no one there can step
+        // out of reach to heal), 10 the slow ring's orbs
+        private const int FanShot = 5, DawnFanShot = 22, EclipseShot = 10;
         private const float FirstLegTiles = 4.98f;
         private const int FirstLegMs = 830, WaitingMs = 700;
         // his flames: round the rim RimIn inside its edge, at Dawn DawnOut outside the light,
@@ -812,7 +814,7 @@ namespace WorldServer.logic.behaviors
                 s.FanCool = Cool(s, dawn ? DawnFanEvery : FanEvery);
                 var p = on[s.Fans++ % on.Count];
                 // centred on them (Fire spreads the fan either side of the angle)
-                Strike.Fire(host, FanShot, Math.Atan2(p.Y - host.Y, p.X - host.X), FanShots, 12 * Math.PI / 180);
+                Strike.Fire(host, dawn ? DawnFanShot : FanShot, Math.Atan2(p.Y - host.Y, p.X - host.X), FanShots, 12 * Math.PI / 180);
             }
             if ((s.EclipseCool -= dt) <= 0)
             {

@@ -362,6 +362,11 @@ namespace WorldServer.logic.loot
                 if (player.World is WorldServer.core.worlds.impl.crucible.CrucibleWorld)
                     boosts += player.Champion.CrucibleLoot;
                 var totalBoost = 1 + (boosts + dmgBoost + enemyBoost);
+                // the Arena's Golden Idol: this player's loot as in a Golden wave, in full
+                var full = player.ArenaFullLoot;
+                var myRate = full ? 1 : rate;
+                var myShare = full ? 1 : share;
+                var myWorldRate = full ? 1 : worldRate;
 
                 var gameData = enemy.GameServer.Resources.GameData;
 
@@ -408,9 +413,12 @@ namespace WorldServer.logic.loot
                         var own = potion ? itemChance * potionChance
                             : Shared.crucible.CrucibleRules.IsWhiteBag(item.ObjectId) ? itemChance * crucibleWhite
                             : itemChance;
+                        // Hard Mode: a white bag's item twice as likely
+                        if (item.BagType == 6 && player.IsHardMode)
+                            own *= Shared.resources.HardMode.WhiteBagMultiplier;
                         var forged = empoweredKill && item.Realmforged;
                         var probability = Chance(forged ? own * Shared.resources.RealmLines.EmpoweredForged : own,
-                            forged ? totalBoost - enemy.LootBoost : totalBoost, rate * PetRate(enemy, i, worldRate));
+                            forged ? totalBoost - enemy.LootBoost : totalBoost, myRate * PetRate(enemy, i, myWorldRate));
 
                         if (c >= probability && !(lucky.TryGetValue(i, out var luckyOne) && luckyOne == player))
                             continue;
@@ -424,7 +432,7 @@ namespace WorldServer.logic.loot
                     }
                 }
 
-                privDrops[player] = share < 1 ? KeepShare(drops, share) : drops;
+                privDrops[player] = myShare < 1 ? KeepShare(drops, myShare) : drops;
                 shares[player] = dmgBoost;
             }
 
@@ -522,6 +530,8 @@ namespace WorldServer.logic.loot
             var idx = 0;
 
             var boosted = owners.Length == 1 && player.LDBoostTime > 0;
+            // a Hard Mode character's loot: its alone (HardModeRules)
+            var bagChar = owners.Length == 1 && player != null ? HardModeRules.BagCharFor(player) : 0;
             var bag = GetBagType(loots, boosted);
 
             if (!enemy.GameServer.Resources.GameData.IdToObjectType.TryGetValue(bag, out var bagType))
@@ -549,17 +559,17 @@ namespace WorldServer.logic.loot
 
                 if (idx == 8)
                 {
-                    DropBag(enemy, owners.Select(x => x.AccountId).ToArray(), bagType, items, boosted);
+                    DropBag(enemy, owners.Select(x => x.AccountId).ToArray(), bagType, items, boosted, bagChar);
                     items = new Item[8];
                     idx = 0;
                 }
             }
 
             if (idx > 0)
-                DropBag(enemy, owners.Select(x => x.AccountId).ToArray(), bagType, items, boosted);
+                DropBag(enemy, owners.Select(x => x.AccountId).ToArray(), bagType, items, boosted, bagChar);
         }
 
-        private static void DropBag(Enemy enemy, int[] owners, ushort bagType, Item[] items, bool boosted)
+        private static void DropBag(Enemy enemy, int[] owners, ushort bagType, Item[] items, bool boosted, int bagChar = 0)
         {
             var container = new Container(enemy.GameServer, bagType, 120000, true);
             for (int j = 0; j < 8; j++)
@@ -574,6 +584,7 @@ namespace WorldServer.logic.loot
             }
 
             container.BagOwners = owners;
+            container.BagChar = bagChar;
             container.Move(enemy.X + (float)((Random.Shared.NextDouble() * 2 - 1) * 0.5), enemy.Y + (float)((Random.Shared.NextDouble() * 2 - 1) * 0.5));
             container.Z = enemy.Z;
             enemy.World.EnterWorld(container);

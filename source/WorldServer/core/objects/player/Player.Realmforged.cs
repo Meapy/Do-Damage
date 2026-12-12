@@ -150,7 +150,9 @@ namespace WorldServer.core.objects
         public bool RealmPierces(bool desc) => desc && RealmPower(0) != "LionsPounce";
 
         // a tempered ability's mana cost
+        // (nothing while the Arena's Overcharge lasts, Player.ArenaPowers.cs)
         private int MpCostOf(Item item, int slot) =>
+            slot == 1 && Overcharged ? 0 :
             slot == 1 && item.Realmforged && Inventory[1] == item && Realm(1) is { } r ? RealmLines.MpCost(item.MpCost, r.Temper) : item.MpCost;
 
         // The ability's effects as this one does them: tempered, and as its form changes them.

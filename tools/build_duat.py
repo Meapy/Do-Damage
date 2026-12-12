@@ -234,6 +234,8 @@ def foe(pid, obj, damage, speed, life, size=100, trail=None, turn=None, boomeran
 
 
 DJET, NEHEH = "Djet Shard", "Neheh Flame"
+# his health, and his forms' (the behaviours' BossStats say the same, BehaviorDb.Duat.cs)
+KHEPERU_HP = 792000
 # the sparks his moving shots leave behind them (<ParticleTrail>)
 T_DJET, T_NEHEH, T_BOTH, T_WISP = "0x5AE0FF", "0xB4F040", "0xD8FFF4", "0xA46AE0"
 
@@ -296,13 +298,14 @@ def objects(types, s8, s16, s32, c16, c32):
     # cyan and lime, 15 the slow orbs they fire in at the void (none of the Many Forms' shots
     # pierce armour: everyone is Silenced); the Rebirth (Rebirth, DuatRebirth.cs): 16 a flare going
     # on at a player (after its first leg, 4, and hanging, 3), 17 his slow rings, 18 and 19 the
-    # rings he lands in, 20 the shots falling in at the sun, 21 its burst. His third look (alt texture 3) is the Mysterious
-    # One's, the shape he wore in the Black Between: his first boss phase.
+    # rings he lands in, 20 the shots falling in at the sun, 21 its burst, 22 the fans' flames at Dawn
+    # (as 5, but not sickening: there's nowhere to go but the light). His third look (alt texture 3) is the
+    # Mysterious One's, the shape he wore in the Black Between: his first boss phase.
     k_frames = [figures.kheperu(f) for f in range(3)]
     # his second look (alt texture 1) cracking, his third (2) his last form, undone into the void
     k_alts = [c32.add([figures.cracking(0), figures.cracking(1)], figures.cracking(1)),
               c32.add([figures.void_form(f) for f in range(3)], figures.void_form(1, cast=True))]
-    character("Kheperu, the Many-Formed", row32(k_frames, figures.kheperu(1, cast=True)), 110, hp=720000, defense=120,
+    character("Kheperu, the Many-Formed", row32(k_frames, figures.kheperu(1, cast=True)), 110, hp=KHEPERU_HP, defense=120,
               flags=boss_flags + ("God", "NoArticle"), sound="mysterious", alts=k_alts, shots=[
         foe(0, "Twinflame Orb", 190, 55, 3200, 110),
         foe(1, DJET, 210, 60, 3000, 110, effects=[("Slowed", 1.5)], trail=(T_DJET, 0.5, 350), piercing=True),
@@ -326,6 +329,7 @@ def objects(types, s8, s16, s32, c16, c32):
         foe(19, DJET, 220, 50, 3400, 120, piercing=True),
         foe(20, "Unbound Flame", 200, 45, 2900, 120),
         foe(21, "Unbound Flame", 240, 60, 3200, 130, trail=(T_BOTH, 0.8, 400), piercing=True),
+        foe(22, NEHEH, 180, 95, 2400, 110),
     ])
     sub(out[-1], "Level", 20)
     veil = sub(out[-1], "AltTexture", id=3)
@@ -337,7 +341,7 @@ def objects(types, s8, s16, s32, c16, c32):
 
     # his forms in the Many Forms: himself four times over, circling the dais; what hurts one hurts
     # him (the server's Enemy.PartOf), so they're as hard to hurt as he is
-    character("Form of the Many-Formed", row32(k_frames, figures.kheperu(1, cast=True)), 105, hp=720000, defense=120,
+    character("Form of the Many-Formed", row32(k_frames, figures.kheperu(1, cast=True)), 105, hp=KHEPERU_HP, defense=120,
               flags=helper_flags + ("StunImmune", "ParalyzeImmune", "PetrifyImmune", "SlowedImmune", "DazedImmune"),
               display="Kheperu, the Many-Formed", sound="mysterious")
     # the sun he rolls in the Rebirth: rolling across the dais on its own, untouchable
@@ -364,13 +368,15 @@ def objects(types, s8, s16, s32, c16, c32):
     ])
 
     # the five keepers, each one a trial (DuatKeepers.cs); their shots in the trials' order
-    # the Warden: 0 and 1 its two hands, gold and turquoise (fired close, they make a beam); 2 its
-    # walls of light, with gaps; 3 its volleys at everyone; 4 its chains' links, swaying; 5 and 6
-    # its slam's wave, three side by side, as far as a wardstone (eight tiles) or to the edge
+    # the Warden: 0 and 1 its two hands, gold and turquoise (fired close, they make a beam, out to
+    # the edge of its arena from its middle); 2 its walls of light, with gaps; 3 its volleys at
+    # everyone; 4 its chains' links, swaying; 5 and 6 its slam's wave, three side by side, as far as
+    # a wardstone (eight tiles) or to the edge
+    ray_ms = int((KEEP_R + 0.5) * 100)
     character("The Warden of the Seal", row32([figures.warden(f) for f in range(3)], figures.warden(3)), 130, hp=160000, defense=70,
               flags=boss_flags, shots=[
-        foe(0, "Gold Ray", 150, 100, 1100, 120),
-        foe(1, "Turquoise Ray", 150, 100, 1100, 120),
+        foe(0, "Gold Ray", 150, 100, ray_ms, 120),
+        foe(1, "Turquoise Ray", 150, 100, ray_ms, 120),
         foe(2, "Wardlight", 160, 40, 3000, effects=[("Slowed", 1)]),
         foe(3, "Wardlight", 170, 80, 1800, 110, piercing=True),
         foe(4, "Wardlight", 150, 55, 2600, 100, amplitude=0.6, frequency=2),
@@ -391,44 +397,42 @@ def objects(types, s8, s16, s32, c16, c32):
     # the Mirror of the Ka: 0 its rings of shards, 1 its volleys at the reflections, 2 its
     # kaleidoscope's shards, 3 its glass that comes back (its trial follows them all to see which
     # reflections they hit)
-    character("The Mirror of the Ka", row32([figures.mirror_ka(f) for f in range(3)], figures.mirror_ka(3, flash=True)), 130, hp=150000,
+    character("The Mirror of the Ka", row32([figures.mirror_ka(f) for f in range(3)], figures.mirror_ka(3, flash=True)), 130, hp=262500,
               defense=70, flags=boss_flags, shots=[
-        foe(0, "Mirror Shard", 170, 50, 2800),
-        foe(1, "Mirror Shard", 190, 85, 1700, 120, piercing=True),
-        foe(2, "Mirror Shard", 115, 60, 2600, 90),
-        foe(3, "Mirror Shard", 170, 70, 1800, 110, boomerang=True, piercing=True),
+        foe(0, "Mirror Shard", 128, 50, 2800),
+        foe(1, "Mirror Shard", 143, 85, 1700, 120, piercing=True),
+        foe(2, "Mirror Shard", 86, 60, 2600, 90),
+        foe(3, "Mirror Shard", 128, 70, 1800, 110, boomerang=True, piercing=True),
     ])
     # the Hour Keeper: 0 and 1 its loops, each shot turning a whole circle in its life (4.5 s at 80
     # degrees a second, five tiles round) and coming back into it, clockwise and back, through
-    # armour; 2 its aimed
-    # volleys, reaching thirteen tiles, so played back they start on its platform; 3 and 4 its
-    # small loops (half the size, the other way round, and back); 5 its arms to the corners; 6 the
-    # minute hand's needles; 7 the hour hand; 8 the ticks; 9 the pendulum; 10 the rings closing in
-    # from the rim as an hour runs back (13.5 tiles in, to just short of it)
-    character("The Hour Keeper", row32([figures.hour_keeper(f) for f in range(3)], figures.hour_keeper(3)), 140, hp=110000, defense=50,
+    # armour; 2 its aimed volleys, reaching thirteen tiles (just past its arena's rim); (3 and 4,
+    # its small loops, are gone); 5 its arms to the corners; 6 the minute hand's needles; 7 the
+    # hour hand; 8 the ticks; 9 the pendulum; 10 the rings closing in from the rim as an hour runs
+    # back (from 1.5 tiles inside it, to just short of the keeper)
+    closing_ms = int((ORRERY_R - 1.5 - 0.6) / 6 * 1000)
+    character("The Hour Keeper", row32([figures.hour_keeper(f) for f in range(3)], figures.hour_keeper(3)), 140, hp=120000, defense=50,
               flags=boss_flags, shots=[
         foe(0, "Hour Spark", 150, 70, 4500, turn=80, piercing=True),
         foe(1, "Hour Spark", 150, 70, 4500, turn=-80, piercing=True),
-        foe(2, "Hour Orb", 180, 100, 1300, piercing=True),
-        foe(3, "Hour Spark", 140, 70, 2250, 85, turn=-160),
-        foe(4, "Hour Spark", 140, 70, 2250, 85, turn=160),
+        foe(2, "Hour Orb", 153, 100, 1300, piercing=True),
         foe(5, "Hour Spark", 160, 60, 2600, 110),
         foe(6, "Minute Hand", 150, 75, 2100, 110),
         foe(7, "Hour Orb", 190, 55, 2800, 140, piercing=True),
         foe(8, "Hour Spark", 130, 40, 3800, 80),
-        foe(9, "Hour Spark", 160, 85, 1700, 105),
-        foe(10, "Hour Orb", 150, 60, 2150, 110),
+        foe(9, "Hour Spark", 136, 85, 1700, 105),
+        foe(10, "Hour Orb", 150, 60, closing_ms, 110),
     ])
     # the Starwright: 0 its embers' spiral (they curve), 1 the sparks its blooms burst into, 2 a
     # bloom's first four tiles, 3 the bellows' fire, 4 its hammer's waves (warned by a cone of hot
     # floor, so they hit hard, through armour)
     character("The Starwright", row32([figures.starwright(f) for f in range(3)], figures.starwright(1, strike=True)), 140, hp=170000, defense=80,
               flags=boss_flags, shots=[
-        foe(0, "Star Ember", 160, 45, 4000, turn=30),
-        foe(1, "Star Ember", 170, 70, 1500, effects=[("Sick", 1)]),
-        foe(2, "Star Ember", 180, 60, 660),
-        foe(3, "Star Ember", 150, 95, 1500, 90),
-        foe(4, "Star Ember", 270, 70, 2100, 120, piercing=True),
+        foe(0, "Star Ember", 176, 45, 4000, turn=30),
+        foe(1, "Star Ember", 187, 70, 1500, effects=[("Sick", 1)]),
+        foe(2, "Star Ember", 198, 60, 660),
+        foe(3, "Star Ember", 165, 95, 1500, 90),
+        foe(4, "Star Ember", 297, 70, 2100, 120, piercing=True),
     ])
 
     # Ember of Neheh: a minion of the bridges and the keepers
@@ -488,8 +492,9 @@ def objects(types, s8, s16, s32, c16, c32):
     sub(e, "ShadowSize", 0)
     out.append(e)
 
-    # the way in, for admins to put down anywhere (`/spawn the duat portal`): the same gateway,
-    # open, no seal across it
+    # the way in: the Mysterious One leaves it on the Black Between's north rim when he fades
+    # (BehaviorDb.BlackBetween.cs), and admins can put it down anywhere (`/spawn the duat
+    # portal`): the same gateway, open, no seal across it
     e = ET.Element("Object", {"type": types.get("The Duat Portal", OBJECT_TYPES), "id": "The Duat Portal"})
     sub(e, "DisplayId", "The Duat")
     sub(e, "Class", "Portal")
@@ -602,43 +607,47 @@ def whites(types, s16):
 
 
 # the keepers' whites (Player.DuatPowers.cs, by their <RelicPower>): name -> (slot, MP, cooldown s,
-# [(stat, amount)], power, description, [activates], [shots], [(tooltip label, text)])
+# [(stat, amount)], power, description, [activates], [shots], [tooltip rows]). A row is
+# (label, value), or (trigger, when, sentence) for a power (client-rs itemtip.rs reads them).
 _SEAL_AURA = {"duration": 4.5, "range": 6.5, "target": "player", "center": "player", "useWisMod": "true"}
 ABILITIES = {
     "Star of the Turning Hours": (25, 100, 3, [("VIT", 12), ("HP", 60), ("MP", 60)], "TurningHours",
-        "The Hour Keeper's star. Thrown, it pours out the keeper's flower where you stand: twenty sparks of "
-        "the hour in four streams, each looping out and back as the flower turns, 200 each through any "
-        "armour. The flower stays where it was cast.",
+        "The Hour Keeper's star, still keeping the hours.",
         [], [mine(0, "Golden Hour", 200, 110, 1400, turn=257, piercing=True)],
-        [("Sparks", "20, in four streams"), ("Flower", "5 sqrs across, where it was cast")]),
+        [("Sparks", "30, in 6 streams"), ("Flower", "5 tiles across, where it was cast"),
+         ("On Use", "Turning Hours", "The keeper's flower opens where you stand, each stream of sparks looping "
+          "out and back as it turns.")]),
     "Cannon of the Star-Forge": (5005, 110, 0, [("VIT", 5), ("WIS", 5), ("DEX", 9), ("HP", 60), ("MP", 60)], "StarForge",
-        "The Starwright's hammer, cast as a cannon. You brace for half a second as its cone glows red-hot "
-        "on the ground ahead, then four waves of forge sparks roll out along it, each between the last "
-        "one's, 64 each through any armour: about 5,000 on a boss you stand on.",
-        [], [mine(0, "Forge Spark", 64, 90, 1100, piercing=True)],
-        [("Brace", "paralysed for 0.5 secs"), ("Waves", "4, of 11 and 10 sparks, 80\u00b0 wide")]),
+        "The Starwright's hammer, cast as a cannon.",
+        [], [mine(0, "Forge Spark", 90, 90, 1100, piercing=True)],
+        [("Brace", "Paralyzed for 0.5s"), ("Waves", "4, of 11 and 10 sparks, 80\u00b0 wide"),
+         ("On Use", "Star-Forge", "You brace as its cone glows red-hot on the ground ahead, then the waves of "
+          "forge sparks roll out along it, each between the last one's: about 7,200 on a boss you stand on.")]),
     "Seal of the Weighing": (12, 100, 0, [("DEX", 10), ("HP", 60), ("MP", 60)], "Weighing",
-        "The Weigher's seal. Its Feather lifts everyone near you: Damaging, Speedy, more Wisdom and a heal, "
-        "as the finest seals give. Used when you're under 30% of your health, its Heart weighs in as well: "
-        "you're healed to full, with more Vitality and health, Damaging and Armored for 6 s. Then the "
-        "heart rests for 30 s.",
+        "The Weigher's seal: the Feather lifts, the Heart weighs.",
         [("GenericActivate", dict(_SEAL_AURA, effect="Damaging", color="0xf2c14e", visualEffect=0)),
          ("GenericActivate", dict(_SEAL_AURA, effect="Speedy", color="0xeaeef6", visualEffect=0)),
          ("StatBoostAura", {"stat": 27, "amount": 10, "duration": 4.5, "range": 6.5, "noStack": "true", "useWisMod": "true"}),
          ("HealNova", {"range": 6.5, "amount": 165, "useWisMod": "true"})],
-        [], [("The heart", "under 30% health: healed to full, +20 VIT, +200 HP, Damaging and Armored for 6 secs; rests 30 secs")]),
+        [], [("On Use", "The Heart \u00b7 under 30% health \u00b7 30s cooldown", "You're healed to full, with +20 "
+              "Vitality and +200 HP, and Damaging and Armored for 6s.")]),
+    # broken, each square of its wall fires three of its shots down a line at the enemy with the
+    # most health near it (Player.DuatPowers.cs WallShatters)
     "Shield of the Broken Wall": (5, 100, 0, [("DEF", 4), ("DEX", 4), ("HP", 80)], "BrokenWall",
-        "The Warden's wall, raised on a shield. A wall of Oryx's marble three squares across rises a square "
-        "in front of you, across your aim, and nothing shoots through it, theirs or yours. It holds back "
-        "500 damage and stands 8 s; the shield is ready again 3 s after it falls.",
-        [], [], [("Wall", "3 sqrs across, holds back 500 damage"), ("Stands", "8 secs; ready 3 secs after it falls")]),
+        "The Warden's wall, raised on a shield.",
+        [], [mine(0, "Seal Slam", 500, 140, 1100, piercing=True)],
+        [("Wall", "3 tiles across, holds back 800 damage, 40 Defense"),
+         ("Stands", "8s; ready again 3s after it falls"),
+         ("On Use", "Broken Wall", "A wall of Oryx's marble rises a tile in front of you, across your aim, and "
+          "nothing shoots through it, theirs or yours."),
+         ("On Use", "Broken Wall \u00b7 if it breaks", "Each of its squares hurls 3 slams of the seal down a "
+          "straight line at the enemy with the most health near it.")]),
     "Scroll of the Ka": (128, 0, 0, [("HP", 30), ("MP", 90), ("WIS", 15)], "Ka",
-        "Having given up all hope of summons, he cloned himself. Two of your ka step out beside you and keep "
-        "close, walking where you walk and firing what you fire, at half the damage. They drink 10 mana a "
-        "second, and none comes back to you while they're out; use the scroll again to send them back. When "
-        "your mana runs dry they fade, and the scroll rests for 8 s.",
-        [], [], [("Clones", "2, at half your damage"), ("Mana", "10 a second while they're out, none regained"),
-                 ("Rest", "8 secs when your mana runs dry")]),
+        "Having given up all hope of summons, he cloned himself.",
+        [], [], [("Clones", "2, at half your damage"), ("Mana", "\u221210 MP a second while they're out, none regained"),
+                 ("Rest", "8s when your mana runs dry"),
+                 ("On Use", "Ka", "Two of your ka step out beside you and keep close, walking where you walk and "
+                  "firing what you fire. Use it again to send them back; when your mana runs dry they fade.")]),
 }
 
 
@@ -659,8 +668,11 @@ def ability(types, s16, name, slot, mp, cooldown, stats, power, text, activates,
         sub(e, "Activate", effect, **attrs)
     if tooltip:
         extra = sub(e, "ExtraTooltipData")
-        for label, value in tooltip:
-            sub(extra, "EffectInfo", name=label, description=value)
+        for info in tooltip:
+            if len(info) == 3:
+                sub(extra, "EffectInfo", name=info[0], when=info[1], description=info[2])
+            else:
+                sub(extra, "EffectInfo", name=info[0], description=info[1])
     for p in shots:
         e.append(p)
     sub(e, "RelicPower", power)
@@ -695,6 +707,7 @@ W, H = 200, 200
 CX, CY = 100, 100                   # the dais's centre
 HUB_R = 17.0                        # the dais: where he is fought, 35 squares across
 KEEP_R = 15.0                       # the keepers' arenas
+ORRERY_R = 12.0                     # but the Hour Keeper's, so its flower (ten tiles across) fills it
 SPAWN_R = 2.6
 WAY_R = 1.75                        # a way is about 3.5 squares wide
 
@@ -721,7 +734,7 @@ PLATFORMS = [
     ("The Broken Wall", (CX + 4, CY - 76), KEEP_R, 0, "Duat Marble"),
     ("The Hall of Weighing", (CX + 60, CY - 52), KEEP_R, 0, "Duat Weighing Floor"),
     ("The Nebula Shoals", (CX + 50, CY + 54), KEEP_R, 0, "Duat Nebula Stone"),
-    ("The Orrery", (CX - 48, CY + 58), KEEP_R, 0, "Duat Orrery Night"),
+    ("The Orrery", (CX - 48, CY + 58), ORRERY_R, 0, "Duat Orrery Night"),
     ("The Forge of Stars", (CX - 58, CY - 50), KEEP_R, 0, "Duat Ember Ash"),
     # where players arrive: held here, safe, while the opening crawl plays, then on up the way in
     # (or, once the fight has begun, sent on to wherever the others are: DuatConductor)

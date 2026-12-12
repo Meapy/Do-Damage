@@ -705,20 +705,9 @@ namespace WorldServer.logic.behaviors
 
     // A floor changing shape through its champion's fight (BehaviorDb.Crucible.cs: on each Heart's
     // "Fight" state, ArenaForms has the shapes): each of the Heart's states has a form of its own,
-    // and as the Heart moves into one, the floor turns into it in a wave out from the middle over
-    // `spreadMs`: all the ground that will go cracks at once, then falls into the sky in that wave
-    // (`warnMs` after the cracks for the middle, `warnMs` + `spreadMs` for the rim), ground that
-    // stays takes the form's stone, ground that comes rises out of it, and pillars rise and fall with
-    // their squares. Once formed, a moving form (ArenaForms.Moves) keeps turning until the next, in
-    // steps rather than all the while, so the floor holds still between them: every `beatMs` it
-    // moves on as far as it has turned since, what goes cracking `warnMs` before and what comes
-    // rising as it does. `reach` is at design size (ArenaForms.Grow).
-    // Whoever stands where the ground falls, or is left cut off from the rest of the floor
-    // once it has formed (on a shard drifting off it, say), is thrown onto the nearest ground that is
-    // part of it (`damage`), never under a pillar; with `moveFoes` monsters are set back on it too. Squares a hazard painter
-    // has (SweepingArms, TideSweep...) are simply changed: it leaves a square another has changed,
-    // and an object something else raised (Rampart's grates) is left standing. When the fight ends,
-    // the floor goes back as the map has it.
+    // and as the Heart moves into one, the floor turns into it round the Heart's spawn point
+    // (FloorMorph does the changing; `reach` is at design size, ArenaForms.Grow). When the fight
+    // ends, the floor goes back as the map has it.
     internal class ArenaForm : Behavior
     {
         private readonly int _reach, _spreadMs, _warnMs, _damage, _beatMs;
@@ -731,314 +720,30 @@ namespace WorldServer.logic.behaviors
             _warnMs = warnMs;
             _damage = damage;
             _moveFoes = moveFoes;
-            _beatMs = Math.Max(beatMs, warnMs + 500);
+            _beatMs = beatMs;
         }
-
-        private sealed class S
-        {
-            public string Form = "";
-            public int Now, Began;
-            public Dictionary<(int, int), (ushort G, ushort O)> Map0;
-            public Dictionary<(int, int), (ushort G, ushort O, bool Decor)> Shown;
-            public readonly Dictionary<(int, int), (int At, int CrackAt, ushort G, ushort O, bool Crack, ushort WasO)> Pending = new();
-            // the form's layout worked out
-            public (string Form, int Ms, Dictionary<(int, int), ArenaForms.Look> Layout) Last;
-            // the step a moving form was last set to
-            public int Moved;
-        }
-
-        private static ushort Ground(Entity host, string id) =>
-            id != null && host.GameServer.Resources.GameData.IdToTileType.TryGetValue(id, out var t) ? t : (ushort)0;
-
-        private static ushort Obj(Entity host, string id) =>
-            id != null && host.GameServer.Resources.GameData.IdToObjectType.TryGetValue(id, out var t) ? t : (ushort)0;
 
         protected override void OnStateEntry(Entity host, TickTime time, ref object state)
         {
-            var map = host.World?.Map;
-            if (map == null || host.SpawnPoint == null)
+            if (host.World?.Map == null || host.SpawnPoint == null)
                 return;
-            var c = host.SpawnPoint.Value;
-            var s = new S { Map0 = new(), Shown = new() };
-            for (var dy = -_reach; dy <= _reach; dy++)
-                for (var dx = -_reach; dx <= _reach; dx++)
-                {
-                    var (x, y) = ((int)c.X + dx, (int)c.Y + dy);
-                    if (!map.Contains(x, y))
-                        continue;
-                    var t = map[x, y];
-                    s.Map0[(dx, dy)] = (t.TileId, t.ObjType);
-                    s.Shown[(dx, dy)] = (t.TileId, t.ObjType, false);
-                }
-            state = s;
+            var reach = _reach;
+            state = new FloorMorph(host.World, host.SpawnPoint.Value, reach,
+                (form, ms) => ArenaForms.Layout(form, ms, reach, out _), ArenaForms.Moves,
+                _spreadMs, _warnMs, _damage, _moveFoes, _beatMs);
         }
 
         protected override void TickCore(Entity host, TickTime time, ref object state)
         {
-            if (state is not S s || host.World == null)
-                return;
-            s.Now += time.ElapsedMsDelta;
-            var sky = Ground(host, "Empty");
-            var form = ArenaForms.FormOf(host);
-            if (form != s.Form)
-            {
-                // a new form: the change spreads out from the middle
-                s.Form = form;
-                s.Began = s.Now;
-                foreach (var key in s.Map0.Keys)
-                {
-                    var (g, o, decor) = Target(host, s, key);
-                    var r = Math.Sqrt(key.Item1 * key.Item1 + key.Item2 * key.Item2);
-                    Schedule(s, key, g, o, decor, s.Now + _warnMs + (int)(Math.Min(1, r / _reach) * _spreadMs), s.Now, sky);
-                }
-                s.Moved = 0;
-            }
-            else if (ArenaForms.Moves(form))
-            {
-                // formed, it keeps turning in steps: `_warnMs` before each, it is set to where it
-                // will be then, so what goes cracks that long before it falls and what comes rises
-                // with the step
-                var formed = s.Began + _spreadMs + _warnMs;
-                var beat = (s.Now - formed + _warnMs) / _beatMs;
-                if (s.Now - formed + _warnMs >= _beatMs && beat != s.Moved)
-                {
-                    s.Moved = beat;
-                    var at = formed + beat * _beatMs;
-                    foreach (var key in s.Map0.Keys)
-                    {
-                        var (g, o, decor) = Target(host, s, key, beat * _beatMs);
-                        Schedule(s, key, g, o, decor, at, at - _warnMs, sky);
-                    }
-                }
-            }
-            Apply(host, s, time, sky);
-        }
-
-        private Dictionary<(int, int), ArenaForms.Look> Layout(S s, int ms)
-        {
-            if (s.Last.Layout == null || s.Last.Form != s.Form || s.Last.Ms != ms)
-                s.Last = (s.Form, ms, ArenaForms.Layout(s.Form, ms, _reach, out _));
-            return s.Last.Layout;
-        }
-
-        private (ushort G, ushort O, bool Decor) Target(Entity host, S s, (int, int) key, int ms = 0)
-        {
-            if (s.Form == null)
-            {
-                var m = s.Map0[key];
-                return (m.G, m.O, false);
-            }
-            var look = Layout(s, ms).TryGetValue(key, out var l) ? l : default;
-            return (look.Ground == null ? Ground(host, "Empty") : Ground(host, look.Ground), Obj(host, look.Obj), look.Decor);
-        }
-
-        // `at` the square becomes (g, o); going to the sky, it cracks from `crackAt`
-        private static void Schedule(S s, (int, int) key, ushort g, ushort o, bool decor, int at, int crackAt, ushort sky)
-        {
-            var shown = s.Shown[key];
-            if (shown.G == g && shown.O == o)
-            {
-                // already so, or on its way to it (a moving form asks again every step)
-                s.Shown[key] = (g, o, decor);
-                return;
-            }
-            var falls = g == sky && shown.G != sky;
-            var wasO = s.Pending.TryGetValue(key, out var p) ? p.WasO : shown.O;
-            s.Pending[key] = (at, crackAt, g, o, falls, wasO);
-            s.Shown[key] = (g, o, decor);
-        }
-
-        private void Apply(Entity host, S s, TickTime time, ushort sky)
-        {
-            var world = host.World;
-            var map = world.Map;
-            var data = host.GameServer.Resources.GameData;
-            var c = host.SpawnPoint.Value;
-            var crack = Ground(host, "Crumbling Floor");
-            var changed = false;
-            foreach (var (key, p) in s.Pending.ToList())
-            {
-                var (x, y) = ((int)c.X + key.Item1, (int)c.Y + key.Item2);
-                var t = map[x, y];
-                if (p.Crack && s.Now >= p.CrackAt && s.Now < p.At)
-                {
-                    if (t.TileId != crack && t.TileId != sky)
-                    {
-                        t.TileId = crack;
-                        t.UpdateCount++;
-                        changed = true;
-                    }
-                    continue;
-                }
-                if (s.Now < p.At)
-                    continue;
-                s.Pending.Remove(key);
-                if (t.TileId != p.G)
-                {
-                    t.TileId = p.G;
-                    t.UpdateCount++;
-                    changed = true;
-                }
-                // an object this form (or the map) put here comes and goes with it; another's stays
-                // unless its square falls away
-                if (t.ObjType != p.O && (t.ObjType == p.WasO || t.ObjType == 0 || p.G == sky))
-                {
-                    if (p.O == 0)
-                        t.ObjType = 0; // its id stays, so the clients are told it's gone
-                    else
-                    {
-                        t.ObjType = p.O;
-                        t.ObjDesc = data.ObjectDescs[p.O];
-                        t.ObjId = world.GetNextEntityId();
-                    }
-                    t.UpdateCount++;
-                    changed = true;
-                }
-            }
-            if (changed)
-                Floor.Refresh(host);
-
-            // whoever stands where it fell, or (once the form has formed) anywhere cut off from the rest
-            // of it, a shard floating off or a corner left behind: thrown onto the nearest ground that
-            // is part of it
-            var main = MainFloor(s, map, c, sky, crack);
-            var settled = s.Now - s.Began > _warnMs + _spreadMs + 400;
-            foreach (var p in world.Players.Values.ToList())
-            {
-                var to = Landing(s, map, c, main, settled, (int)p.X, (int)p.Y, sky, crack);
-                if (to != null)
-                {
-                    p.TeleportPosition(time, to.Value, true);
-                    Strike.Land(world, host, to.Value, 0.6, _damage, 0xFFFFD04A);
-                    continue;
-                }
-                // their own square stays, but the sky came in on two sides of the corner of it they
-                // stand in: the clients let nobody step from there (Player.isValidPosition), so they
-                // are set in its middle, from where they can walk on
-                if (s.Shown.ContainsKey(((int)p.X - (int)c.X, (int)p.Y - (int)c.Y)) && Cornered(map, p.X, p.Y, sky))
-                    p.TeleportPosition(time, new Position((int)p.X + 0.5f, (int)p.Y + 0.5f), true);
-            }
-            if (!_moveFoes)
-                return;
-            foreach (var e in world.Enemies.Values.ToList())
-            {
-                if (e == host || e.Dead)
-                    continue;
-                var to = Landing(s, map, c, main, settled, (int)e.X, (int)e.Y, sky, crack);
-                if (to != null)
-                    e.Move(to.Value.X, to.Value.Y);
-            }
-        }
-
-        // the clients' Player.isValidPosition for where (x, y) already is: whether the squares beside
-        // the quarter of its square it's in (the sky, a FullOccupy object) would stop it there
-        internal static bool Cornered(Wmap map, float x, float y, ushort sky)
-        {
-            bool Full(float fx, float fy)
-            {
-                var (sx, sy) = ((int)fx, (int)fy);
-                if (fx < 0 || fy < 0 || !map.Contains(sx, sy))
-                    return true;
-                var t = map[sx, sy];
-                return t.TileId == sky || t.TileId == 0xFF || t.ObjType != 0 && t.ObjDesc != null && t.ObjDesc.FullOccupy;
-            }
-            var (xf, yf) = (x - (int)x, y - (int)y);
-            if (xf < 0.5f)
-                return Full(x - 1, y) || yf < 0.5f && (Full(x, y - 1) || Full(x - 1, y - 1)) || yf > 0.5f && (Full(x, y + 1) || Full(x - 1, y + 1));
-            if (xf > 0.5f)
-                return Full(x + 1, y) || yf < 0.5f && (Full(x, y - 1) || Full(x + 1, y - 1)) || yf > 0.5f && (Full(x, y + 1) || Full(x + 1, y + 1));
-            return yf < 0.5f && Full(x, y - 1) || yf > 0.5f && Full(x, y + 1);
-        }
-
-        private static bool Blocked(WmapTile t) =>
-            t.ObjType != 0 && t.ObjDesc != null && (t.ObjDesc.FullOccupy || t.ObjDesc.OccupySquare);
-
-        // the ground that can be walked to from the middle as the floor is now: not the sky, not a
-        // piece only to be looked at, not under a pillar
-        private static HashSet<(int, int)> MainFloor(S s, Wmap map, Position c, ushort sky, ushort crack)
-        {
-            bool Stands((int, int) k)
-            {
-                if (!s.Shown.TryGetValue(k, out var v) || v.Decor && !s.Pending.ContainsKey(k))
-                    return false;
-                var t = map[(int)c.X + k.Item1, (int)c.Y + k.Item2];
-                return t.TileId != sky && !Blocked(t);
-            }
-            var main = new HashSet<(int, int)>();
-            (int, int)? start = null;
-            var bestD = int.MaxValue;
-            foreach (var k in s.Shown.Keys)
-            {
-                var d = k.Item1 * k.Item1 + k.Item2 * k.Item2;
-                if (d < bestD && Stands(k) && map[(int)c.X + k.Item1, (int)c.Y + k.Item2].TileId != crack)
-                    (bestD, start) = (d, k);
-            }
-            if (start == null)
-                return main;
-            main.Add(start.Value);
-            var todo = new Queue<(int, int)>(main);
-            while (todo.Count > 0)
-            {
-                var (x, y) = todo.Dequeue();
-                foreach (var q in new[] { (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1) })
-                    if (!main.Contains(q) && Stands(q))
-                    {
-                        main.Add(q);
-                        todo.Enqueue(q);
-                    }
-            }
-            return main;
-        }
-
-        // for someone at (x, y): if it's sky, or cut off from the main floor once the form has
-        // formed, the middle of the nearest square of the main floor that stays
-        private static Position? Landing(S s, Wmap map, Position c, HashSet<(int, int)> main, bool settled, int x, int y, ushort sky, ushort crack)
-        {
-            var key = (x - (int)c.X, y - (int)c.Y);
-            if (!s.Shown.ContainsKey(key) || !map.Contains(x, y))
-                return null;
-            if (map[x, y].TileId != sky && (!settled || main.Contains(key) || main.Count == 0))
-                return null;
-            (int, int)? best = null;
-            var bestD = double.MaxValue;
-            foreach (var k in main)
-            {
-                if (s.Pending.ContainsKey(k) || map[(int)c.X + k.Item1, (int)c.Y + k.Item2].TileId == crack)
-                    continue;
-                var d = (k.Item1 - key.Item1) * (k.Item1 - key.Item1) + (k.Item2 - key.Item2) * (k.Item2 - key.Item2);
-                if (d < bestD)
-                    (bestD, best) = (d, k);
-            }
-            return best == null ? null : new Position((int)c.X + best.Value.Item1 + 0.5f, (int)c.Y + best.Value.Item2 + 0.5f);
+            if (state is FloorMorph morph && host.World != null)
+                morph.Tick(time, ArenaForms.FormOf(host), host);
         }
 
         protected override void OnStateExit(Entity host, TickTime time, ref object state)
         {
             // the fight over: the floor as the map has it
-            if (state is S s && host.World != null)
-            {
-                var map = host.World.Map;
-                var data = host.GameServer.Resources.GameData;
-                var c = host.SpawnPoint.Value;
-                foreach (var ((dx, dy), (g, o)) in s.Map0)
-                {
-                    var t = map[(int)c.X + dx, (int)c.Y + dy];
-                    if (t.TileId == g && t.ObjType == o)
-                        continue;
-                    t.TileId = g;
-                    if (t.ObjType != o)
-                    {
-                        t.ObjType = o;
-                        if (o != 0)
-                        {
-                            t.ObjDesc = data.ObjectDescs[o];
-                            t.ObjId = host.World.GetNextEntityId();
-                        }
-                    }
-                    t.UpdateCount++;
-                }
-                Floor.Refresh(host);
-            }
+            if (state is FloorMorph morph && host.World != null)
+                morph.Restore();
             state = null;
         }
     }

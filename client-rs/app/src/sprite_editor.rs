@@ -910,6 +910,7 @@ impl SpriteEditor {
             Field::Hex => &self.hex,
             Field::Reason => &self.reason,
         };
+        crate::textedit::boxes::shown(r, &e.text, false, false);
         if focused {
             hud::draw_line_edit(ui, e, inner, size, placeholder, now);
         } else {

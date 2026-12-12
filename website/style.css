@@ -255,6 +255,29 @@ code { font: .86em var(--pixel); padding: .1em .35em; background: var(--surface)
 .lede { max-width: 36em; margin-bottom: 52px; font-size: 1.12rem; color: var(--text-dim); }
 .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
 .sec-head h2 { margin: 0; }
+
+/* The Hall of Iron: Hard Mode's legends (index.html, site.js) */
+.iron { margin-top: 72px; padding: 28px 28px 22px; border: 1px solid rgba(224, 67, 75, .45); border-radius: 14px; background: linear-gradient(180deg, rgba(224, 67, 75, .08), rgba(224, 67, 75, .02)); }
+.iron .sec-head { margin-bottom: 10px; }
+.iron h3 { margin: 0; color: #ff6b72; }
+.iron-lede { margin: 0 0 18px; color: var(--text-dim); max-width: 40em; }
+.iron-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.iron-list li { display: grid; grid-template-columns: 2.2em 1fr auto auto; align-items: center; gap: 14px; padding: 8px 12px; border-radius: 8px; background: rgba(255, 255, 255, .03); font-variant-numeric: tabular-nums; }
+.iron-list li:nth-child(1) { background: rgba(229, 228, 226, .10); }
+.iron-list li:nth-child(2) { background: rgba(255, 210, 31, .08); }
+.iron-list li:nth-child(3) { background: rgba(169, 178, 188, .08); }
+.iron-rank { font: 500 .8rem var(--pixel); color: var(--text-muted); text-align: right; }
+.iron-list li:nth-child(1) .iron-rank { color: #e5e4e2; }
+.iron-list li:nth-child(2) .iron-rank { color: var(--gold); }
+.iron-list li:nth-child(3) .iron-rank { color: #c0c8d0; }
+.iron-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iron-class { color: var(--text-dim); font-size: .92rem; }
+.iron-fame { color: var(--gold); font-weight: 700; text-align: right; min-width: 6em; }
+@media (max-width: 560px) {
+  .iron { padding: 20px 14px 16px; }
+  .iron-list li { grid-template-columns: 2em 1fr auto; }
+  .iron-class { display: none; }
+}
 .link-arrow { font: 500 .78rem var(--pixel); letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); }
 .link-arrow::after { content: " \2192"; }
 .link-arrow:hover { color: var(--text); }
@@ -825,6 +848,12 @@ body.lb-open { overflow: hidden; }
 .it-line > span { margin-right: 4px; font: 700 .6rem var(--pixel); color: var(--ember); letter-spacing: .08em; text-transform: uppercase; }
 .prose .it-eq { color: var(--good); }
 .prose .it-desc { color: var(--text-muted); font-style: italic; }
+/* an item's own rows (its tooltip's): a heading, its keywords, a power led by its trigger, a detail */
+.prose .it-head { font-weight: 600; color: var(--text); }
+.it-kw { display: flex; flex-wrap: wrap; gap: 4px; }
+.it-kw > span { padding: 0 6px; border: 1px solid var(--line-hi); font-size: .76rem; color: var(--text-dim); }
+.it-power > em { font-style: normal; color: var(--text-muted); }
+.prose .it-detail { font-size: .8rem; color: var(--text-muted); }
 .it-src { display: grid; gap: 2px; margin: 6px 0 0; font-size: .82rem; line-height: 1.4; }
 
 /* the Necromantic items (wiki, {{gen:raise-items}}): a showcase card each, the sprite large in a

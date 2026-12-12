@@ -856,6 +856,7 @@ impl Viewer {
             ui.field_box(field, self.typing(), s);
             let inner = [field[0] + 8.0 * s, field[1], field[2] - 16.0 * s, field[3]];
             crate::hud::draw_line_edit(ui, &self.input, inner, size, tr("Say something about it…"), if self.typing() { crate::screens::ui_time() } else { 530 });
+            crate::textedit::boxes::shown(field, &self.input.text, false, self.typing());
             self.hits.push((Hit::Field, field));
             let post = [field[0] + field[2] + 6.0 * s, field_y, post_w, fh];
             let ready = !self.input.text.trim().is_empty() && !self.posting;

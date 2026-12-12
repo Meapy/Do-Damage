@@ -32,7 +32,7 @@
       <Admin/>
       <Description>A horn claimed from Oryx's iconic helmet. To hold this in one's hand is a monumental insult to the Mad God's ego.</Description>
       <ExtraTooltipData>
-         <EffectInfo name="Mad God's Hubris" description="Gain +10 dexterity while attacking if your health is BELOW 90% Max HP"/>
+        <EffectInfo name="On Shoot" when="Mad God's Hubris · below 90% health" description="+10 Dexterity."/>
       </ExtraTooltipData>
       <ActivateOnEquip amount="140" stat="0">IncrementStat</ActivateOnEquip>
       <ActivateOnEquip amount="5" stat="21">IncrementStat</ActivateOnEquip>

@@ -1311,6 +1311,10 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
             ground.crucible_sky.draw(renderer, &cam, scene.time);
             Some(&crate::islands::CRUCIBLE)
         }
+        crate::arena::SKY_ARENA => {
+            ground.crucible_sky.draw_with(renderer, &cam, scene.time, &crate::arena::PALETTES);
+            Some(&crate::islands::ARENA)
+        }
         crate::aurorasky::SKY_AURORA => {
             ground.aurora_sky.draw(renderer, &cam, scene.time);
             Some(&crate::islands::ICE)
@@ -1839,7 +1843,8 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         let w = text.measure(fonts, renderer, name, style);
         let left = px - (w + 20.0 * k) / 2.0;
         let classes = *classes.get_or_insert_with(|| crate::stars::class_count(scene.data));
-        crate::stars::icon(renderer, left + 10.0 * k, py + 12.0 * k, k, crate::stars::color(obj.stat_int(30).unwrap_or(0), classes));
+        let hard = crate::stars::HardLook::from_stat(obj.stat_int(bsk_proto::stat::HARD_MODE).unwrap_or(0), classes);
+        crate::stars::icon_hard(renderer, left + 10.0 * k, py + 12.0 * k, k, crate::stars::color(obj.stat_int(30).unwrap_or(0), classes), hard);
         text.draw_centered(fonts, renderer, name, left + 20.0 * k + w / 2.0, py, style);
     }
     crate::prof::mark("v.text");

@@ -34,6 +34,28 @@ namespace App.Controllers
             Response.CreateXml(list.ToXml().ToString());
         }
 
+        /// Hard Mode's legends for the website's Hall of Iron, as JSON: the top 10 Hard Mode deaths by
+        /// fame, each with the player's name, the class and the fame. Anyone may read it, as anyone
+        /// may read the Legends screen.
+        [HttpGet("hard")]
+        public IActionResult Hard()
+        {
+            var data = _core.Resources.GameData;
+            var list = _core.Database.GetLegendsBoard(DbLegend.Hard)
+                .Where(c => c.Account != null && !c.Account.Hidden)
+                .Take(10)
+                .Select(c => new
+                {
+                    name = c.Account.Name,
+                    cls = data.ObjectTypeToId.TryGetValue(c.ObjectType, out var id) ? id : "",
+                    fame = new DbDeath(c.Account, c.CharId).TotalFame,
+                    level = c.Level
+                })
+                .ToArray();
+            Response.Headers["Cache-Control"] = "public, max-age=60";
+            return new JsonResult(list);
+        }
+
         /// A death's replay (Shared/database/DeathReplays.cs), base64 of the world server's gzipped
         /// recording, for the client's replay viewer; anyone may watch one, as anyone may read a
         /// death's summary (/char/fame). With `saved`, a death saved's instead (/fame/saved).
@@ -197,7 +219,7 @@ namespace App.Controllers
                 return;
             }
             LastComment[acc.AccountId] = now;
-            _core.Logger.Info($"<{acc.Name}-{acc.AccountId}> commented on replay {replay}: {line}");
+            _core.Logger.Info($"<account> commented on replay {replay}: {line}".ForLog());
             Response.CreateXml(CommentsXml(replay).ToString());
         }
 

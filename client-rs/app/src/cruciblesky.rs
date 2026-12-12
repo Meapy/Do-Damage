@@ -18,12 +18,12 @@ pub const SKY_CRUCIBLE: u8 = bsk_world::BACKGROUND_OPEN_AIR;
 
 /// Each floor's sky (0 the Threshold): top, horizon, embers, cloud, stars (how many show).
 #[derive(Clone, Copy)]
-struct Palette {
-    top: u32,
-    low: u32,
-    ember: u32,
-    cloud: u32,
-    stars: f32,
+pub struct Palette {
+    pub top: u32,
+    pub low: u32,
+    pub ember: u32,
+    pub cloud: u32,
+    pub stars: f32,
 }
 
 const PALETTES: [Palette; 6] = [
@@ -95,6 +95,12 @@ impl CrucibleSky {
     }
 
     pub fn draw(&mut self, renderer: &mut Renderer, cam: &Camera, time: i32) {
+        self.draw_with(renderer, cam, time, &PALETTES);
+    }
+
+    /// The same sky in another set of colours, by `state`'s index into them (the Arena's
+    /// stages, `arena::PALETTES`).
+    pub fn draw_with(&mut self, renderer: &mut Renderer, cam: &Camera, time: i32, palettes: &[Palette]) {
         let (w, h) = renderer.size();
         let cell = ((cam.scale / TILE_PX * 5.0).round() as u32).clamp(2, 12);
         if self.built != (w, h, cell) {
@@ -103,7 +109,7 @@ impl CrucibleSky {
         let px = cell as f32;
         let (cw, ch) = (w as f32 / px, h as f32 / px);
         let (floor, ascent, drift) = self.state;
-        let at = |f: u8| PALETTES[(f as usize).min(PALETTES.len() - 1)];
+        let at = |f: u8| palettes[(f as usize).min(palettes.len() - 1)];
         // in an ascent: the next floor's colours come in through its middle, and everything
         // streams down past us, fastest at its height
         let (pal, rush) = match ascent {

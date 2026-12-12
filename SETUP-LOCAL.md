@@ -177,21 +177,31 @@ traffic are encrypted (see "Encrypted connections" below). Older desktop clients
   `/api/app/serverList` on an account server without it),
   the downloads, the controls and the two newest versions from `client-rs/CHANGELOG.md`, plus a
   full changelog page. The game's name on it is `site_name` in the VPS config.
-- **Wiki** (`/wiki/`, `tools/build_wiki.py`, run by `build_site.py`): guides for players in
-  `website/wiki/*.md`, with sections generated from the game's data by `tools/wiki_data.py` (the
-  dungeon list from `Dungeons.xml`, the portals, keys and behaviours' drops; the classes and what
-  `/gear` gives each; the player commands; the Oryx chain and incantations; Bazaar prices; pets;
-  realm events) and numbers from the code (`{{v:...}}`: account limits, `/gear` limits, the
-  Support Bot's timers). Rebuild the site after a content change and the wiki follows. A new
-  player command needs its words in `COMMAND_HELP` (the build names any that lack them); a boss a
-  script spawns, which its dungeon's map doesn't place, goes in `BOSS_OVERRIDE`.
-  The **gear pages** (`tools/wiki_gear.py`) list every weapon, ability, armor and ring in the XML:
-  `wiki/gear/<kind>.html` per kind of item, grouped tiered / UT / ST / Legendary / Ascended /
-  Ethereal / admin / test as the client colours their slots, and `wiki/classes/<class>.html` per
-  class, a tab each for its weapon, ability, armor and ring lists. Item sprites are crops of the
-  client's sheets (`client/src`, found through `client-rs/assets/manifest.json`), copied into
-  `wiki/sheets/` with a class each in `wiki/icons.css`. The Pets guide's lists (generators,
-  summon items, the pet yard's pets, drawn with their skins' sprites) come from the same module.
+- **Wiki** (`/wiki/`, `tools/wiki_site.py`, run by `build_site.py`; `python tools/build_wiki.py
+  --out <folder>` builds it alone): 21 guides for players in `website/wiki/*.md` (front matter:
+  `title`, `nav` order, `section` of the sidebar, `icon` an object id drawn as its sprite,
+  `summary`), in its own look (`website/wiki/wiki.css`, `wiki.js`), and pages generated from the
+  game's data. The data comes from `tools/build_wiki.py` (`Gen`, `{{v:...}}` numbers from the code,
+  `DUNGEON_FIGHT_NOTES`, `BOSS_OVERRIDE`, `COMMAND_HELP`), `tools/wiki_data.py` (the XML,
+  `Dungeons.xml`, behaviours' drops), `tools/wiki_gear.py` (items, pets) and `tools/wiki_quests.py`;
+  `wiki_site.py` lays it out: `wiki/dungeons/<dungeon>.html` (getting in, the way through, the
+  boss's fight, other bosses, every enemy, loot), the Bosses and Enemies lists,
+  `wiki/equipment/<kind>.html` per kind of item, the Nexus's places and the pets with their stats
+  on hover. A guide takes `{{gen:<name>}}` (`GEN` in `wiki_site.py`) and `{{v:...}}`.
+  **Fights and routes** (`tools/wiki_behave.py`) are read from the behaviours: it parses each
+  monster's `.Init` block in `source/WorldServer/logic/db` (helper methods, `ElderOr` and the rest
+  as the server resolves them), groups its states into phases by their transitions (timed ones
+  are one phase, health, hits, deaths and distance start the next) and words each phase's
+  shooting, moves, invulnerability and summons, with the shots' damage and effects from the XML.
+  A boss whose fight lives in its own C# class (`RuthvenFight`, the Duat's keepers) reads as
+  nothing: write it in `DUNGEON_FIGHT_NOTES`. The way through walks the dungeon's map
+  (`.jm`) from its spawn tiles round the walls and lists each kind of monster where it is first
+  met, by its distance from the boss. Item and monster sprites are crops of the client's sheets
+  (`client/src`, found through `client-rs/assets/manifest.json`), copied into `wiki/sheets/` and
+  named in `wiki/sprites.css`. Links to the old wiki's pages (`OLD_PAGES`) go to the new ones. Rebuild the
+  site after a content change and the wiki follows. A new player command needs its words in
+  `COMMAND_HELP` (the build names any that lack them); a boss a script spawns, which its dungeon's
+  map doesn't place, goes in `BOSS_OVERRIDE`.
 - **Screenshots:** the gallery's and the wiki's pictures are in `website/screenshots/`
   (`<name>.webp` at 1600x900 or the client's 1280x720, `<name>-small.webp` at 640x360). Take new
   ones with the Rust client's `--shot` on an isolated stack, with `--credentials` and a test
@@ -329,9 +339,15 @@ and the old one keeps what doesn't need speed:
   ```
 
   Without `BSK_CA` the client refuses the test certificate ("UnknownIssuer"), as it should.
-- **The RSA key** that encrypts the password in the Hello (`source/WorldServer/networking/RSA.cs`)
-  is the well-known upstream pair, so it hides nothing from anyone who looks it up. Over wss it
-  doesn't matter (TLS covers the Hello); it was left as it is so old clients keep working.
+- **The Hello key:** since 2.7.3 the Hello's email and password are sealed with a key the
+  servers make for themselves (RSA 2048, OAEP), kept in Redis as `helloKey` and never in git;
+  `/char/list` hands its public half to clients. Older clients use the legacy key in
+  `source/WorldServer/networking/RSA.cs`, the well-known upstream pair that hides nothing, and the
+  world server still opens those. Over wss it matters less (TLS covers the Hello), but the
+  gateway's hop to another world server (`other_worlds`, plain TCP) and desktop clients built
+  without `/api` aren't covered by TLS. The account server's port 8080 and the world server's
+  2051 are still open to the internet for older clients, which send the password there
+  unencrypted: close them once none are left.
 
 **Updating:** merge the release into `main`; GitHub deploys it (see "Deploying from GitHub").
 From this PC, as a fallback: `python deploy\deploy.py`. It replaces only what changed, and nobody
@@ -624,6 +640,7 @@ The game's Discord server is https://discord.gg/YTYWTFDRCD (since 2026-11-21; th
 - posts each release to #updates when it goes live: the version's changelog sections, a link to the changelog page, and a ping of the **Updates** role, which members turn on or off with `/updates`;
 - keeps one message in #server-status up to date (players online, the 24-hour peak and 7 days' uptime, from `/api/app/status`, or the server list if that isn't there);
 - posts every new Marketplace listing to #marketplace (who, what, the price and how long), as the game's chat announces it too ("Marketplace listings" below);
+- posts every Hard Mode character that dies with 1,500 base fame or more (`HardMode.DiscordFame`; not staff's) to #hall-of-iron: the world server adds it to the Redis list `hardmode.deaths` (the last 50, ids from `hardmode.deaths.id`), the bot asks `discord/hardDeaths` every 30 seconds for those after the last it posted (`hard_after` in its state file; on its first start it only notes the newest). The channel is `DISCORD_HARDMODE_CHANNEL`, or else the channel named hall-of-iron, which `setup_server.py --apply` makes (read-only) and writes the id of;
 - answers `/status`, `/online`, `/wiki <term>` (the wiki's own search index, with links) and `/play`;
 - links members' Discord accounts to their game accounts (`/link`, `/account`, `/resetpassword`, `/unlink`; "Linked accounts" below).
 
@@ -736,6 +753,174 @@ Each commit's message lists the original changes and says which range of the ful
 The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main` any more: bring in a later change of theirs by hand (`git cherry-pick` or a copy), not with `git merge`.
 
 ## Changes from upstream
+
+- **The wiki remade** (2026-12-11; `tools/wiki_site.py`, `tools/wiki_behave.py` (new),
+  `website/wiki/`): a smaller, plainer wiki in its own look. 21 guides in four sections (Start
+  here, Dungeons and enemies, Equipment, The Nexus) replace the old 26; the old pages' facts went
+  into them and the pages themselves (Progression, Endgame, Items, Gear, Gear statistics, Loot
+  Simulation, Imprints, Forge, Crucible, Community goals, Realm 2, the Necromantic Relic, FAQ) are
+  gone, their links sent on (`OLD_PAGES`). New: a page per dungeon with the way through it from
+  its map, its boss's fight phase by phase and what each enemy does (read from the behaviours), a
+  Bosses list by health, the realm's Enemies land by land, Equipment by kind, an Endgame guide
+  (the Godlands, realm events, the Oryx chain, the Necromantic Relic and the Empowered bosses'
+  items, `gen_empowered_items`), and the Nexus (each place and keeper with its sprite, the vault
+  and shops, crafting with every imprint, the Marketplace, quests, the Realm Pass, the Arena and
+  the Crucible, pets with their stats on hover, guilds, the Hall of Champions, commands).
+  `old_links` also sends the old dungeon list's `dungeons.html#d-<id>` anchors to the dungeon
+  pages. `wiki_quests.py`: achievement headings' ids have no spaces ("Hard Mode"
+  made `ach-hard mode`). `wiki_balance.py`, `wiki_loot.py` and `wiki_community.py` built the old
+  pages and are no longer called. Website only.
+- **Hard Mode characters** (2026-12-10, 2.7.3; `HARD-MODE-PLAN.md`; `Shared/resources/HardMode.cs`,
+  `WorldServer/core/HardModeRules.cs`, `DbHardModeWeek.cs`, `Command.HardMode.cs`, client-rs
+  `stars.rs` and the class page in `screens.rs`):
+  - `DbChar.HardMode` (`hard`), set at creation by CREATE's optional flags byte (bit 0). Trading,
+    the Marketplace (`Marketplace.Refusal`) and buying items (`BuyMessageHandler`, but vault chests
+    and guild upgrades) are refused; it takes only from bags tied to it (`Container.BagChar`: its
+    loot, Duat bags and what it drops) and nothing out of storage (`CanTakeFrom`, `InvSwapHandler`,
+    `InvDropHandler`, `UseItem`, potion storage).
+  - What it puts in its own vault chests is sealed (`ItemData.Sealed` = its id), 8 at most
+    (`HardMode.VaultSpace`); nobody takes a sealed item out while that id is in `alive.<account>`,
+    and the seal comes off as it leaves storage.
+  - Fame at death x1.5 (`FameStats`' last line), white-bag items' own chance x2 (`Loots`), pets at
+    half (`Pet.RateOf`), no resurrection, the death spin a tier up, a server-wide death notice.
+  - Marks: `DbClassStatsEntry.HardBest` (base fame), counted live; the account's marks and the
+    star's stage go out as stat 234 (`HardMode.StatValue`) and the char list's `<HardBest>`.
+  - The weekly top 10 (`hardmode:week:<week>`, the champions' week and clock), paid once by the
+    account server's `ChampionsService` (`hardmode:paid:<week>`) 100, 75, 75, 50, 50, 40, 30, 20,
+    10, 10 gold; winners kept in `hardmode:winners:<week>` for `/hardmode`. The Hall of Champions'
+    13th board, `HardModeWeek` (`ChampionSweep.HardModeWeek`), ranks the same set per character.
+  - Quests and achievements: a `hardMode` filter in `quests.json` (`QuestEvent.HardMode`, from
+    `QuestTracker.Event`), the `hardMarks` event; a quest with the filter is drawn only when
+    `QuestBook.HardMode` (a mark, or a Hard Mode character at the reset).
+  - The star's metal is worked out by the client from the marks (`stars::metal_for`: 0, 10, 30,
+    60 and 100% of every mark there is, so platinum needs every class finished and moves up with a
+    new class); the server has the same (`HardMode.Metal`) for the wardrobe, `/hardmode dye`,
+    which sets the character's Tex1/Tex2 to the metal's solid dyes (`HardMode.MetalDyes`). Chat
+    carries the speaker's stat 234: `Text.HardMarks` (trailing) and `ChatMsg.Hard` across servers.
+  - The Crucible and the Battle Arena (`HardModeRules.DiesIn`) don't send a Hard Mode character
+    home when it falls (`Player.HandleDefeat`): it dies as anywhere else; it's warned on arrival.
+  - Legends' Hard Mode board: `legends:hard:byFame` (all time, the top 20, `DbLegend.Hard`),
+    added to with every Hard Mode death; it makes no account a legend and keeps no replay. The
+    website's Hall of Iron reads the top 10 as JSON from `GET /fame/hard`. Discord: #hall-of-iron
+    (the Discord section).
+
+- **The Duat's keepers and Kheperu retuned; no health potion spent while Sick** (2026-12-10, 2.7.3;
+  `tools/build_duat.py`, `DuatKeepers.cs`, `DuatMap.cs` `Motif`, `Duat.cs` `NarrowWay`,
+  `DuatForms.cs` `ManyForms`, `DuatRebirth.cs`, `BehaviorDb.Duat.cs`, `Player.UseItem.cs`
+  `OnlyHeals`; regenerated: both copies of `DuatObjects.xml`, `The Duat.jm`, `DuatLayout.cs`):
+  - The Hour Keeper: aimed volleys 153 every 2.4 s, the pendulum 136 every 0.3 s, no inner loop
+    (projectiles 3 and 4 gone); the Orrery's radius `ORRERY_R` 12, its clock inlay measured in from
+    the rim; `Swap` reverses every turn (`S.Dir`) 8 to 12 s apart outside its strikes,
+    after a silver flash; 120,000 health.
+  - The Mirror 25% softer (128, 143, 86, 128; the rain 165, the strikes 173) with 262,500 health;
+    the Starwright 10% harder; the Warden's rays live 1550 ms, to its rim.
+  - Kheperu 792,000 (`KHEPERU_HP`, his forms too); Invulnerable in the Narrow Way until `Step.Way`;
+    the Many Forms open with the Crossfire, `Guard` keeping him and his forms Invulnerable until its
+    streams fly or a form falls; Dawn's fans are projectile 22, 5 without Sick.
+  - `Player.UseItem` refuses a consumable whose every effect is `Heal` while Sick ("You can't heal
+    while Sick."), leaving it where it was.
+- **No password kept by "Remember me", and Hello's own key** (2026-12-09, 2.7.3; reported by a
+  player: the Hello key's private half was in the repository, and the client kept the password in
+  plain text). `Shared/database/LoginTokens.cs`: `/account/token` gives a sign-in token
+  (`bsk1.` and 32 random bytes) for the password, which the client keeps in its place; Redis keeps
+  only its SHA-256 (`loginTokens.<account>`, 90 days from its last use, 20 an account), and
+  `Database.Verify` takes it wherever it takes the password except `changePassword` and
+  `/account/token` (`allowToken`). `Database.ChangePassword` (the client, a guest registering,
+  the Discord bot's `/resetpassword`) ends all of an account's tokens; `/account/forgetToken`
+  ends one (signing out). The client swaps a password an older version kept for a token at the
+  next sign-in, forgets a kept login the server turns down ("You've been signed out"), and keeps
+  the guest login (`guest.txt`) as before, its password being a random one of the server's.
+  `Shared/database/HelloKey.cs`: the servers make an RSA 2048 key once into Redis (`helloKey`),
+  `/char/list` gives its public half (`<HelloKey>`) once every world server running reports
+  `ServerInfo.helloKey` (a rolling deploy's old slot holds it back), and the client seals Hello's email and
+  password with it (OAEP SHA-256, marked `k2:`); the world server still opens the legacy key's
+  (`RSA.cs`) for older clients, and answers any Hello that won't open as a wrong password.
+- **Every item's tooltip in one standard** (2026-12-09, 2.7.3; the Rust client's `itemtip.rs`,
+  `hud.rs` `slot_type_name`, `forge.rs`; every item XML in both copies; `tools/wiki_gear.py`,
+  `tools/build_wiki.py`, `website/style.css`; the content generators `build_ascended_items.py`,
+  `build_black_between.py`, `build_crucible.py`, `build_duat.py`, `build_realm_lines.py`,
+  `build_resurrection.py`): the tooltip lays out every item in nine parts, in order: name and
+  tag; numbers (blue where the reader's stats, imprints or corruption change them, ▲/▼ against
+  what's worn); keywords; MP cost and cooldown; powers, each led by its trigger (On Use, On Hit,
+  When Hit, On Kill, On Ability Use, While Held, When Released, Passive, "Every 2nd Shot");
+  On Equip; imprint and corruption bands; Details (short, all of it with Shift); flavour and the
+  footer (Soulbound, Untradeable, who uses it, how, Sprite by). The XML's `<Description>` is
+  flavour only; what it said of an item's workings is in its `<ExtraTooltipData>` (`EffectInfo`
+  with `name` a trigger and `when` its power's name, chance, condition or cooldown; rows; `Details`;
+  `<Keyword>`), sprite credits are `<SpriteBy>`, times read "3s" or "15 min" and distances
+  "N tiles". The format is in source/AGENTS.md, "Content". The wiki's gear cards show the same
+  rows, keywords and powers, and tag Oryx's top gear Enthroned as the game does. Client and
+  website only: the world server reads none of this text.
+- **A ghost earns nothing after its death** (2026-12-09, 2.7.3; `DamageCounter.Death`,
+  `Client.Save`): a kill near a ghost at its grave no longer gives it experience, fame, assists,
+  quest or quest book progress, and a ghost moving on doesn't save its dead character again (the
+  death was saved and paid as it died). Before, the ghost's gains were written onto the dead
+  character, so its death's page in Legends showed more base fame and records than its paid total
+  counted. Not changed: Enemy and Slayer of the Gods count killing blows, and accuracy counts every
+  hit (abilities, piercing shots) against the player's own shots, so it passes 100%; see the 2.7.3
+  pull request.
+- **Poisons hit harder** (2026-12-09, 2.7.3; both copies of the prod equipment XML,
+  `DoomedRealms.xml` and `Resurrection.xml`, `tools/build_resurrection.py` `scale_item`,
+  `tools/wiki_gear.py`): every
+  `PoisonGrenade`, used (`<Activate>`) or thrown when hit (`<OnPlayerHitActivate>`), does
+  `impactDamage` × 1.2 and `totalDamage` × 1.3, each rounded half up to the nearest 10; durations
+  and radii as they were, so each second's tick is 30% more. That's the Assassin's poisons, the
+  Tome of Poison and the Orb of the Time Capsule (the same cloud), and the Alien Core: Corrosion's,
+  the Entropy Reactor's and the Virulent Venom's throws when hit (their hand-written tooltips
+  too). Not the Vial of Cascading Dusk (the owner's call): it stays at 400 and 3,000 over 6 s
+  where it lands, halved and halved again round it. The Pestilence of Skuld is `build_resurrection.py`'s Grimhydra × 1.3, its poison damage
+  now rounded the same way (700, 3,380); only its line was changed in the XML, since the
+  generator's full output also rewrites items edited by hand since it last ran (carry those into
+  the script before rerunning it). Not changed: the Blight Mother's spores, bleeds, a plague's
+  contagion (half its poison), and the Tyrant's Toxin's cluster bombs, which do no damage. The
+  wiki's gear pages show a poison's splash and condition.
+- **The Priest heals a quarter less** (2026-12-10, 2.7.3; both copies of the prod equipment XML,
+  `DoomedRealms.xml` and `Resurrection.xml`): every tome's (slot type 4) `HealNova` `amount` and
+  `ConditionEffectAura` Healing `duration` × 0.75, the amounts rounded half to even. The Healing
+  condition's rate is shared with seals, pets and the Nexus, so the tomes give it for less time
+  rather than it mending slower. The Tome of the Night Sky was changed by hand in
+  `Resurrection.xml`; `build_resurrection.py` derives it from the Tome of Sacred Thought, so a
+  rerun keeps its heal (234) and gives its Healing 6.9 s rather than 6.75.
+- **The Duat's whites retuned, the Vial's poison stacking, the Sharklord walking** (2026-12-09,
+  2.7.3; `tools/build_duat.py` `ABILITIES`, `Player.DuatPowers.cs`, `Player.cs` `Mana`,
+  `Player.UseItem.cs` `ActivateHealMp` and `HealDiscrete`, `HealPlayerMP.cs`, `PetHeal.cs`,
+  `Player.BetweenPowers.cs` `Splash`, `Enemy.cs` `Bleed`, `tools/build_black_between.py`,
+  `tools/draw_sharklord.py`, `tools/draw_pass_skins.py` `block`; regenerated: both copies of
+  `DuatObjects.xml` and `BlackBetweenObjects.xml`, the Sharklord's sheets in `custom/images`, block
+  20 of `doomed/images/players.png` and its mask):
+  - The Star of the Turning Hours pours `HourStreams` 6 streams of its 5 waves, 30 sparks (was 4,
+    20). The Cannon of the Star-Forge's Forge Sparks do 90 (were 64).
+  - The Shield of the Broken Wall's wall holds back 800 (`WallHolds`, was 500), each shot taking
+    off its damage less `WallDefense` 40, as a player's defense does (`WallHit`: never under a
+    tenth, all of it from a shot that pierces armour). Broken (not timed out), `WallShatters` finds
+    the enemy within 15 of its middle with the most health (not Invincible) and fires the shield's
+    new Projectile 0 (a Seal Slam, 500 through armour, speed 140 for 1.1 s, Attack and Wisdom as
+    an ability's) from half a square out of each square towards it, three volleys 120 ms apart,
+    each down its own straight line; only in the world the wall stood in, so a wall broken after
+    its owner left fires nothing.
+  - While the Scroll of the Ka's clones are out (`ManaHeld`), the `Mana` setter never raises mana
+    (`KaHoldsMana`), whatever sets it: pets, potions, heals, leveling. `ActivateHealMp`,
+    `HealDiscrete` and `HealPlayerMP` skip such a player rather than show a gain that isn't, and
+    `PetHeal` shows what it really gave (none). Before, a pet's mana heal kept the clones out for
+    good.
+  - The Vial of Cascading Dusk's splashes poison through `PoisonEnemy`, as every `PoisonGrenade`
+    does: each splash's poison its own timer and its own tick a second, so splashes and throws add
+    up. It was a pet's bleed (`Enemy.Bleed`): a throw's splashes added up through its `stack`
+    (gone), but the next throw started the bleed again and what the last still owed was lost. The
+    Vial no longer shows the Bleeding icon, as poisons show none. Pets' and other bleeds still
+    start again rather than stack.
+  - The Sharklord's 8 by 8 figures move as the King's do (`king.animate`, its `staff` poses naming
+    the hand): a hand swinging in and a shoulder turning as they walk, the staff held or dropped a
+    row, and leaning into their blows; before, only their feet moved. The Megalodon (16 by 16)
+    swings an arm a row each step, its trident bobbing, and its tail sweeps facing right (`walk`,
+    with `block`'s new `step_holds`: where the held weapon is on each step).
+  - The whites of the Black Between and the Duat are UTs on the wiki and in the Collection:
+    `wiki_data._load_behaviours` reads a loot chance given as a named `const double` (the Black
+    Between's `FamilyGear`), and `build_wiki.bosses_of` counts `duat_spoils` for the Duat; the
+    Collection (`collection.json`, rebuilt by `tools/build_collection.py`) gains them, and
+    whatever else the game gained since it was last built.
+  World server and client (the XML and the Sharklord's sheets) deploy together; an older client
+  shows the old tooltips and walk. Nobody is disconnected; nothing in Redis.
 
 - **Christmas Oryx replaces Oryx 1 through December** (2026-12-08;
   `OryxChain`, `World`, `Wmap`, `BehaviorDb.OryxChamber.cs`, `BehaviorDb.DoomedPets.cs`,
@@ -892,8 +1077,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   Dexterity. The Cloak gives Invulnerable 1.5 s (an `<Activate>`; its cooldown is still 1.5 s). The
   Vial: no ground marks before its splashes, the four round it 1.3 tiles out and the four more 2.2
   out (were 3.5 and 6.5; each 3 across, so both rings cover the middle), and one throw's bleeds add
-  up (`Enemy.Bleed`'s `stack`: what the running bleed still owed is added when the new one has the
-  same stack; another throw's starts again). The six drop at 1 in 75 each (was 1 in 100). World
+  up (`Enemy.Bleed`'s `stack`; since 2.7.3 each splash is a poison of its own, `PoisonEnemy`, and
+  throws add up too). The six drop at 1 in 75 each (was 1 in 100). World
   server and client (XML and the quiver's flight) deploy together; nothing in Redis.
 
 - **The Black Between's gear redrawn** (2026-12-07; `tools/black_between/items16.py`,
@@ -949,15 +1134,15 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   numbers is in `Player.DuatPowers.cs`, by its `<RelicPower>`; `DuatRefusal` turns a use away
   (with a reason in chat), `DuatAbility` runs on a use:
   - **Star of the Turning Hours** (the Hour Keeper's; a Ninja's star, 100 MP, 3 s): the keeper's
-    flower poured out where it's cast, staying there as you move: four streams of five Golden
-    Hours, 200 each through armour, speed 110 for 1.4 s, each turning 257 degrees a second
+    flower poured out where it's cast, staying there as you move: six streams of five Golden
+    Hours (four before 2.7.3), 200 each through armour, speed 110 for 1.4 s, each turning 257 degrees a second
     (`<TurnRate>`, now on a player's shot: `ProjectileDesc.Turned`, and `ValidatedProjectile`
     checks hits along the circle; the Rust client already turned the Hour Keeper's). About 9,000 a
-    cast on the Training Dummy, where every spark hits.
+    cast on the Training Dummy with four streams, where every spark hits.
   - **Cannon of the Star-Forge** (the Starwright's; a Pirate's cannon, 110 MP): you're paralysed
-    0.5 s while its cone glows on the ground ahead, then four waves of Forge Sparks, 64 each
-    through armour, roll out 80 degrees wide, 11 and 10 by turns so each wave's are between the
-    last's: 5,124 a cast on the dummy for a maxed Pirate. The Realmforged Vile Spirit Cannon's
+    0.5 s while its cone glows on the ground ahead, then four waves of Forge Sparks, 90 each (64
+    before 2.7.3) through armour, roll out 80 degrees wide, 11 and 10 by turns so each wave's are between the
+    last's: 5,124 a cast on the dummy for a maxed Pirate at 64. The Realmforged Vile Spirit Cannon's
     stats, with 60 health and mana to its 61.
   - **Seal of the Weighing** (the Weigher's; a Paladin's seal, 100 MP): its Feather is the finest
     seal's (Damaging, Speedy, +10 Wisdom and a 165 heal round you, as `<Activate>`s); used under
@@ -968,16 +1153,17 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     new Warden's Wall across the aim, the middle one 1.5 squares ahead, a whole square a step
     straight across or on the diagonal, so they always join. `<Static/>` and
     `<EnemyOccupySquare/>`: every client stops shots on it, monsters' and players', and players
-    walk through. It holds back 500 of monsters' damage (`WardenWall`; the `OtherHit` of a shot on
-    a `WallStone` counts once however many clients saw it) and stands 8 s; the shield refuses
-    until 3 s after it falls.
+    walk through. It holds back 800 of monsters' damage, with 40 defense (500 and none before
+    2.7.3; `WardenWall`; the `OtherHit` of a shot on a `WallStone` counts once however many clients
+    saw it) and stands 8 s; broken, its squares fire on the strongest enemy near (`WallShatters`);
+    the shield refuses until 3 s after it falls.
   - **Scroll of the Ka** (the Mirror's; a Summoner's scroll, 0 MP, +30 health +90 MP +15
     Wisdom): two Ka of the Mirror (`KaClone`, wearing the player's look as a reflection does) keep
     close beside you and fire each weapon shot of yours at half its damage (`KaShoot`), at the
     enemy your shot is going for (`KaTarget`: the nearest within 1.5 squares of its line). They
-    drink 10 MP a second and none regenerates while they're out (`CanRegenerateMana`); used again,
-    the scroll sends them back; at 0 MP they fade and it rests 8 s. A pet's mana heal still
-    counts: the test stack's Lil' Oryx (about 12 a second) keeps them out. The Rust client draws a
+    drink 10 MP a second and none regenerates while they're out (`CanRegenerateMana`), nor comes
+    from anything else since 2.7.3 (`ManaHeld`); used again, the scroll sends them back; at 0 MP
+    they fade and it rests 8 s. The Rust client draws a
     `<KaClone/>` object pale violet and see-through.
   - **Essence Stabilizer**: used from the inventory, the account's Cosmic Anvil is stable for
     good (`anvilStable`): `Corruption.Roll` takes each value up 2 times in 3 (3 in 4 below zero),
@@ -990,21 +1176,29 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   copies of the player. Nobody is disconnected; accounts gain `anvilStable` and
   `stabilizerDropped`, nothing to migrate.
 
-- **The Duat, the Black Between: Part II, for admins to test** (2026-12-07; `tools/build_duat.py`
+- **The Duat, the Black Between: Part II** (2026-12-07, open to players since 2.7.3;
+  `tools/build_duat.py`
   with `tools/duat/` (tiles, figures, music), `BehaviorDb.Duat.cs`, `logic/behaviors/Duat*.cs`,
   `core/objects/DuatReflection.cs`, `Player.Unmade.cs`, `commands/admin/Command.Duat.cs`,
   `core/worlds/SealedDungeons.cs`): Kheperu, the Many-Formed, and his five keepers, on a temple
-  hung over a river of stars that builds itself as the run goes. Not open to players: only admins
-  go in, by `/dungeon The Duat` or the portal `/spawn the duat portal` puts down (`SealedDungeons`
-  `AdminsOnly`: its portal, `/visit`, `/summon`, `/back`, a party join and a help call all turn
-  everyone else away, and `World.CanEnter` refuses them however they were sent). Remove its entry
-  there to open it. The numbers it holds: messages `FLOOR_TILES` 183 (its map built as the run
+  hung over a river of stars that builds itself as the run goes. The way in: when the Mysterious
+  One fades, he leaves `The Duat Portal` on the Black Between's north rim, where his Rift was
+  (`BehaviorDb.BlackBetween.cs`; it was the locked `Rift of the Between: Part II`, "Part II:
+  Coming Soon", whose object stays so its type stays taken). It stays open as long as the Black
+  Between does (`ElderPortals.Open` closes portals only in realms). Admins can still go in by
+  `/dungeon The Duat` or put down its portal with `/spawn the duat portal`. Until 2.7.3 only
+  admins went in (`SealedDungeons.AdminsOnly`, now empty: its portal, `/visit`, `/summon`,
+  `/back`, a party join and a help call turned everyone else away, and `World.CanEnter` refused
+  them however they were sent); an entry there closes a dungeon to all but admins again. The
+  numbers it holds: messages `FLOOR_TILES` 183 (its map built as the run
   gets there, `World.SetFloorTiles`); `ShowEffect` 42 (the opening crawl); sky 12
   (`voidsky::SKY_DUAT`; 11 is the Christmas Nexus); Crucible banner floor 11 and cues 47-63;
   grounds 0x8E00-0x8E37 and objects 0x8F00-0x8F2C (`tools/duat/types.json`; 0x8E00-0x8E4F are the
   realm lines' objects). Health is set by `BossStats` with `solo` (60% for one player, 45% more a
   player after). World server and client (XML, sheets, music) deploy together; nothing in Redis.
-  Its wiki pages and changelog wait for it to open, and more of its loot is still to come.
+  On the wiki it has its own card on the Dungeons page: `build_wiki.py` takes Kheperu as its
+  boss (`BOSS_OVERRIDE`) and its fight note, and `wiki_data.duat_spoils` reads `DuatLoot` (the
+  keepers' and Kheperu's whites, the Essence and the Stabilizer), as no loot table holds them.
   It repaints its arenas' squares hundreds of times a run, so a square's update count
   (`WmapTile.UpdateCount`, a byte) now goes round past 255 to 1, and `Player.Update`,
   `ReplayRecorder` and `SpectatorHub` resend a square when its count differs, not only when it
@@ -1070,8 +1264,148 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   whose line matched in the monster's state storage (it was a field, shared by every monster of
   a kind), cleared by any other line and once it fires.
 
+- **The Manor and Davy Jones' Locker from Exalted Sanctum** (2026-12-10;
+  `logic/behaviors/ManorFights.cs`, `LockerFights.cs`, `logic/db/BehaviorDb.Manor.cs`,
+  `BehaviorDb.DavyJones.cs`, `tools/build_manor.py`, `custom/ManorVault.xml` (both copies, 0xD390
+  and 0xD391), the four maps, `Dungeons.xml`, `DoomedRealmsWorlds.xml`): Exalted Sanctum's
+  fights for both dungeons, regular and Elder (the Elder ones a quarter quicker, `pace` 0.75; the
+  Empowered forms share the Elder trees), written as behaviours of their own rather than state
+  trees, as Exalted Sanctum has them. *The Manor:* `RuthvenFight` replaces Lord Ruthven's three
+  phases: woken (9.5 tiles) he throws four Coffin Creatures 8.5 tiles out north, east, south and
+  west of his rug's middle (taken as half a tile south-west of where he stands; the vault and
+  other maps put him elsewhere and the coffins land where they may), then rings 20 Ruthven Shots
+  and flies unseen (alt 1, Invincible, Vampire Bats left in his wake every 0.2 s, now gone after
+  2.5 s) to a corner 6 tiles out; 3.2 s after leaving he can be hurt, throws seven volleys of
+  daggers in four shapes and flies on. At half health he flies to the middle (three Vampire Bat
+  Swarmer 1s), his coffins arm (aimed shots) and then open (hurtable) while he is Invulnerable;
+  with them broken he circles the middle (4.5 tiles) and can be hurt again. At 3% he goes
+  Invulnerable, flies to the middle, says so and dies 2 s later with five swarmers (the portals
+  and loot as before). `CoffinLid` gives every Coffin Creature its star of five shots every 2 s;
+  his are ruled by him (`RuthvensCoffinTransition` keeps their Lil Feratus in), the map's still
+  open on a player. Coffin Creatures leave three or four bats. Armor Guards turn (eleven shots a
+  quarter turn apart, four crosses, a rest) while no player is within 10 and burst when one is,
+  and leave their Helmet Head (`Pulse`: 30 a blast round itself every 0.4 s, 45 Elder), which had
+  no behaviour. Hellhounds charge. The map gains the **Vault** north of the Chapel: shelves on
+  its walls and in two rows, and a closet of 16 `Gothic Bookshelf Destructible` (3,000 health,
+  looks like the Gothic Bookshelf; Elder 4,500) round the **Coffin**, which had no behaviour
+  since it stopped being Ruthven's death: `CoffinOpen` lets out two Nosferatu and six waves of
+  three bats at three quarters of its health; its loot is Holy Water, Attack and Dexterity
+  potions, the Manor's whites at 0.5 to 1% and `BasicDrop` (the Elder Coffin 0.5% Potion of Max
+  Attack), and Lord Ruthven keeps his. (The layouts are generated since, below; what follows
+  was the fixed map's, now only used should generation fail.) The shelves are in the worlds' `<RandomLayout keep=>`, or
+  the generator would cut the sealed closet out as wall. The closet stands a row off the Vault's
+  walls, so a corridor joined on any side opens onto floor and the Vault can be walked round (a
+  layout may put it on the way to Ruthven). It turns up in 27 of 40 layouts;
+  `ElderDungeonsTests.ManorLayoutsKeepTheVaultWhole` checks 40 of each Manor's layouts: one
+  Ruthven, the whole closet, and every monster but the Coffin reached from the spawn without
+  breaking anything (`BSK_LAYOUT_DUMP=<folder>` writes the first six as JSON). *The Locker:*
+  `DavyFight` replaces Davy Jones' states: hidden (Size 0, Invincible) until a player is within
+  7, he rises (alt 4) and chases the nearest player at 6 tiles a second (alt 3) with fans of
+  slashes. The map's eight lanterns start dark now (`Ghost Lanturn Off`, both maps): a dark one
+  mends 80 health every 0.4 s (`LanternMend`, 110 Elder) and lights below a tenth (killed outright,
+  it lights too); a lit one goes dark after 23.2 s while any within 30 tiles is still dark. With
+  any lit he walks (2.75 a second, alt 2), firing more as his health falls (a spinner below 75%,
+  doubled fans below 50%), and keeps four Ghost Pirate Srs, one every 2 s, rising out of the deck
+  in his cabin 4.5 to 8.5 s later (`PirateRise`; they had no behaviour; below Davy's half health
+  they fire three); with every lantern by him lit they go, he breathes (alts 5 and 6) for 2.4 s and
+  can be hurt down to the next quarter of his health or for 10 s, then puts every lantern out,
+  each with a ring of six Lanturn Blasts, and chases again. Four windows kill him. Lil' Ghost
+  Pirates lie hidden and wake at random while a player is within 6 tiles (about 5% a second,
+  `SleeperWake`, rising in mist, `SmokeRise`); Violent Spirits stand at once; either, killed,
+  leaves one hidden copy (`ComesBack`; a copy leaves none), a Lil' Ghost Pirate's waking the same
+  way and a Violent Spirit's once no player has been within 16 tiles for 5 s. Lost Souls (which
+  can't be hurt) chase and burst in a ring beside a player; Ghost of Roger keeps up to six.
+  Zombie Pirate Srs stand armoured (alt 1) until a player is within 2.3 tiles. Zombie Pirate Jrs,
+  rats and ghostfish fire as Exalted Sanctum's do. A Violent Spirit the map had in the void
+  outside the hull at (55, 35), where nobody could reach it, now stands on the deck at (55, 38). **Sunken Treasure** (it had no behaviour or
+  spot) stands on five floor spots of both maps, each kept with a 35% chance
+  (`AppearsByChance`); below 37.5% it is armoured and spills up to twelve Lost Souls, and drops
+  Wisdom and Attack potions, the Locker's whites at 0.6%, its gems and `BasicDrop`. The keys and
+  doors are ours as before (Exalted Sanctum generates the ship). Shared: `FightShots` (aimed and
+  ring shots by a monster's own projectile, as `EnemyShot`), and a pitfall now in
+  source/AGENTS.md: a monster that has left its world still has its `World` (`LeaveWorld` only
+  marks it `Dead`). No new art: the Coffin, Sunken Treasure, Helmet Head and Ghost Pirate Sr have
+  sprites already, and the shelves reuse the Gothic Bookshelf's. World server and client (the
+  shelves' XML); nothing for Redis.
+- **The Rock Dragon from Exalted Sanctum** (2026-12-10; `logic/behaviors/RockDragonFights.cs`,
+  `logic/db/BehaviorDb.RockDragon.cs`, `RealmManager.cs`, `Encounters.xml` and
+  `lairOfDraconisObjects.xml` in both copies): the realm's Dragon Head fights as Exalted
+  Sanctum's Rock Dragon (AGPL-3.0). It roams untouchable until a player is within 20 tiles, then
+  lays out Body Segments A to G and the Tail (`DragonBody`), each trailing the piece ahead
+  (`DragonTrail`) and pulsing its contact shot. The head flies (`DragonFlight`: 2.4 s lines
+  curving 75° a second, home beyond 14 tiles, 9 to 12.5 tiles a second as the body dies, fire
+  ahead every 0.4 s). With the body broken it fights in place; at half health it lays seven
+  `LOD Rock Dragon Body Eye`s (`DragonEyeSides`), then fights to the end. Bats come from its
+  ground's corners (`DragonBats`). Its health stays ours, half theirs, so the segments take half
+  of theirs (2,500 and 4,000) and scale with the players near as the head does. The bats'
+  spinners are theirs (80, Slowed 1.6 s). Oryx's lines for it are theirs. World server and
+  client (the XML); nothing for Redis.
+- **The Candyland Hunting Grounds from Exalted Sanctum** (2026-12-10;
+  `core/worlds/impl/CandylandWorld.cs`, `WorldManager.cs`, `logic/behaviors/CandylandFights.cs`,
+  `logic/db/BehaviorDb.Candyland.cs`, `Shared/terrain/CandylandLayout.cs`,
+  `rooms/CandylandRooms.cs`, `RoomLayouts.cs` (`ToTiles(crop: false)`), `Dungeons.xml`,
+  `EmbeddedData_CandyLandCXML.xml` and the client's `CandyLand.xml`; `MarkWorldOnDeath` and
+  `World.Marks` removed): Exalted Sanctum's Candyland (AGPL-3.0), world, layout and monsters. Its
+  world is a class of its own now. *Layout:* nine glades (its `CandylandPrefabs`) joined door to
+  door, each turned and mirrored as it fits: a side glade off the spawn's south door, the Pond,
+  Wafer and Small glades in a chain to the Hub, the Boss glade and a side glade off the Hub, and a
+  third beyond the Boss glade. Round them are a ring of peppermint trees and a forest of big ones
+  (256 by 256; 60 attempts, then every glade where it was drawn). The Portal of Cowardice stands
+  on the spawn, and the .jm map is only for a failure. *World:* each glade but the spawn's and the
+  boss's starts with a group on each of its spots: Unicorns 17, Spilled Icecream 13 (three), Big
+  Creampuff 12, Hard Candy 11 (four), Rototo 10, Beefy Fairy 9, Gumball Machine 6 and Wishing
+  Trolls 3 (two), by weight. 20 s after it last had a player in it, with one within 50 tiles, a
+  glade gets a group on a spot no one can see, swapping out its oldest unseen group (never a
+  Gumball Machine) when it has one more group than spots. A kin's death (`CandylandKill`) brings
+  its boss 11 times in 28, one of each kind waiting at a time. The gnome (`Candyland Boss
+  Spawner`, now only a speaker) says the boss's taunt, and the boss comes to the Boss glade, at
+  once if the last has just died, else after up to 4 s. It is Invulnerable for 6.2 s from the
+  call (`CandyArrival`). With all five kinds killed, the gnome taunts 6.8 s later, and 2.8 s after
+  that the Cupcake replaces the Portal of Cowardice. Its death says "You're no fun!..." and opens
+  a Realm Portal there (`World.BossDied` adds none). The world logs its seed, calls, the Cupcake
+  and its end. *Monsters:* each takes Exalted Sanctum's tree (`CandyWobble`: aimed shots with a
+  normal spread; `CandyArms`: the Cupcake's three arms; `CandyKeepOne`: the Spoiled Creampuff
+  keeps a Big Creampuff; `CandyRun`: random stretches in 200 ms ticks; its blasts as `Grenade`),
+  with its speeds turned into ours. Walking is (5.55 x + 0.74) / 5 and charging and orbiting
+  5.55 x + 0.74, as our `Follow`, `Wander` and `StayBack` move five times their speed a second,
+  and `Charge` and `Orbit` their speed. Our health (a third over theirs for the bosses) and loot
+  stay. The Big Creampuff's Small Creampuffs come by `Spawn`, as our `Reproduce` waits for
+  players to leave. *XML:* the Swoll Fairy's sparkles as theirs: 45 speed, 4.4 s on the
+  boomerang, Unstable rather than Confused; the old 44 s was a typo. Fairies' stars are Unstable,
+  and the Cupcake's shots are happy magic. World server and client (the XML); nothing for Redis.
+- **The Manor and Davy Jones' Locker laid out anew each visit** (2026-12-10;
+  `Shared/terrain/RoomLayouts.cs`, `ManorLayout.cs`, `LockerLayout.cs`, `rooms/RoomPrefab.cs`,
+  `rooms/ManorRooms.cs`, `rooms/LockerRooms.cs`, `RandomLayoutDesc.cs`, `DungeonGenerator.cs`,
+  `Dungeons.xml`, `DoomedRealmsWorlds.xml`, `custom/ManorVault.xml` (both copies, 0xD392 and
+  0xD393), `BehaviorDb.Manor.cs`, `BehaviorDb.DavyJones.cs`, `LockerFights.cs`,
+  `tools/make_elder.py` (regenerated `ElderGrounds.xml`, `ElderObjects.xml`, `ElderAssets8x8.png`,
+  `tools/elder/types.json`, the manifest)): Exalted Sanctum's room-by-room generators (AGPL-3.0)
+  and its prefab rooms, ported to C#. `<RandomLayout generator="Manor"|"Locker">` (`elder="1"`
+  for the Elder worlds) has `DungeonGenerator.Generate` hand over to `RoomLayouts.Generate`,
+  which builds the layout by name, turns it Elder (each ground and object with an Elder version
+  takes it, then braziers and lit floors as `make_elder.py`'s `place_braziers`) and crops it; the
+  .jm maps stay as the fallback. *The Manor:* from the spawn room a route of 8 or 9 rooms runs
+  north to Ruthven's (Boss1), with branches of 3, 2 and 4 rooms off its first three, a fork a
+  third of the time and, a third of the time, the treasure room (a Coffin and three Lesser Bald
+  Vampires) behind four breakable shelves in a room's north wall; closets of breakable shelves
+  hold a Nosferatu or, one in six, the new **Coffin Deux** (the Coffin's look, 10,000 health,
+  `CoffinOpen` with one Nosferatu, half the Coffin's loot; Elder 20,000). Rooms are drawn by how
+  seldom they've been seen and each gets one of its sets of monsters. *The Locker:* halls 8
+  wide in stripes, a tree over a 4 by 4 grid, with rooms docked on straight walls by a two-square
+  door: the boss room (yellow doors), the start room (purple; the spawn and the Purple Key) and
+  15 or 16 others in purple, green, red and yellow; each key lies in a room of the colour before
+  it, a Sunken Treasure in a room without a key four times in 27 (so `AppearsByChance` is gone),
+  the walls are dressed and hall monsters spread, none near the start. Our keys open their
+  colour's doors within 200 tiles, so they need no change; the doors stay regular in the Elder
+  Locker. The Elder versions now have Elder copies of every ground and wall the rooms use
+  (Gothic Floor Slabs, Gothic Bricks, Black Water and others; 22 grounds and 6 objects new, no
+  type changed, sprites on the Elder sheet moved, so the Elder shelves' indices in
+  `ManorVault.xml` were moved with them). `ElderDungeonsTests.GeneratedLayoutsAreWhole` replaces
+  the map tests. World server and client (the XML and the Elder sheet); nothing for Redis.
+
+- **Realmforged items at the Cosmic Anvil for Christmas** (2026-12-10; the same files as the untiered gear below, and `ImprintShot.Corrupted`): `Corruption.UntieredGear` counts Realmforged items (`Untradeable` only as Realmforged), so the anvil takes them in December too. `Player.WeaponImprints` gives a Realmforged weapon its Realm shot with its corruption on top (`ImprintShot.Corrupted`; the client's `combat.rs` likewise, reversed staffs too), and `Player.ImprintStats` counts a corrupted Realmforged item's stats. The Realmforge's tempering and form switch copy the `ItemData`, corruption with it; forging from a UT starts new data.
 - **Untiered gear at the Cosmic Anvil for Christmas** (2026-12-09; `Shared/resources/Corruption.cs`, `CorruptHandler.cs`, `Imprints.cs`, `Player.Imprints.cs`; the Rust client's `forge/corrupt.rs`, `hud.rs`, `combat.rs`): while it's Christmas (`Corruption.UntieredSeason`: `MapEvents.Current` is `Christmas`, so all December in UTC, or `serverSettings.mapEvent` `Christmas`; `none` turns it off), the Cosmic Anvil also takes untiered gear (`Corruption.UntieredGear`: no `<Tier>`, not Enthroned, Realmforged, `Untradeable` (admin and OP items) or consumable, in a weapon, ability, armour or ring slot; `CorruptHandler.Takes`). Out of season the anvil refuses one with a message saying it's for Christmas. Corruption works on any gear but Realmforged now, not only Enthroned (`ImprintShot.Of` drops a non-Enthroned weapon's imprints but keeps its corruption, `Player.ImprintStats`, the client's tooltip and `combat.rs`), so a UT corrupted in December keeps it for good, through trades and the Marketplace, as `ItemData` travels with it. The client brightens UTs at the anvil by its own clock's month (UTC); the server decides.
-- **The Christmas Nexus** (2026-12-06; `tools/build_nexus_christmas.py`, `tools/nexus_garden/christmas.py`, `Shared/resources/MapEvents.cs`, the Rust client's `aurorasky.rs`, `petals.rs`, `islands.rs`): through December the Nexus loads `Exalt/Nexus Islands Christmas.jm` and its floors, a copy of the islands written by `build_nexus_christmas.py` (run by `build_nexus_islands.py` after the islands, so it follows every change to them): grass to snow, the pond to ice, every other ground and the garden's objects frosted or snowcapped (`NX ...`), the trees firs (some lit), the flowers and pond life gone for drifts, presents, snowmen, holly and candy canes by the paths, and the elder cherry the Great Christmas Tree, a model (`nexusChristmasGreatTree.obj`, ten whorls of snowy boughs over a scalloped skirt, baubles, tinsel, lights and a star) with blockers `GREAT_TREE_BLOCKS` round it. Grounds 0xD400 up, objects 0xD500 up (`tools/nexus_garden/christmas_types.json`). *Server:* `MapEvents.Current` picks the event: `serverSettings.mapEvent` when set (`none` turns events off), else by the month in UTC (`MapEvents.Seasons`: `Christmas` in December); `World.MapEventFor` loads the event's copy where one exists, stacked floors too, and a sunset sky (7) becomes the winter one (`SKY_WINTER`, 11). Behind the world proxy, `GameServer` checks once a minute whether the Nexus's event is still the month's and, when not, asks for one rolling restart (`restart.request`), which kicks nobody; so the Nexus turns Christmas on 1 December and back on 1 January by itself. Without the proxy it changes at the next restart. In the Christmas Nexus a player arriving is greeted with where to find the tree. `wServer.json`'s `mapEvent` is empty now (it said `Halloween`, which has no maps left, and would have overridden the month). *Client:* background 11 is a winter night (`aurorasky::draw_winter`: deep blue bands, the aurora's curtains higher, a moon, a sleigh crossing every 75 s), the islands' undersides in `islands::WINTER`, snow falling everywhere instead of petals (`petals.rs`'s snow mode), and model faces with a `GlowTwinkle0`-`3` material twinkle (`bsk_data::model::twinkle`). A client before this one shows no sky behind the Christmas Nexus (it doesn't know background 11) until it updates. Checked on an isolated stack: the winter sky, snow, the frosted islands, the frozen pond, the greeting and the tree.
+- **The Christmas Nexus** (2026-12-06; `tools/build_nexus_christmas.py`, `tools/nexus_garden/christmas.py`, `Shared/resources/MapEvents.cs`, the Rust client's `aurorasky.rs`, `petals.rs`, `islands.rs`): through December the Nexus loads `Exalt/Nexus Islands Christmas.jm` and its floors, a copy of the islands written by `build_nexus_christmas.py` (run by `build_nexus_islands.py` after the islands, so it follows every change to them): grass to snow, the pond to ice, every other ground and the garden's objects frosted or snowcapped (`NX ...`), the trees firs (some lit), the flowers and pond life gone for drifts, presents, snowmen, holly and candy canes by the paths, and the elder cherry the Great Christmas Tree, a model (`nexusChristmasGreatTree.obj`, ten whorls of snowy boughs over a scalloped skirt, baubles, tinsel, lights and a star) with blockers `GREAT_TREE_BLOCKS` round it. Grounds 0xD400 up, objects 0xD500 up (`tools/nexus_garden/christmas_types.json`). *Server:* `MapEvents.Current` picks the event: `serverSettings.mapEvent` when set (`none` turns events off), else by the month in UTC (`MapEvents.Seasons`: `Christmas` in December); `World.MapEventFor` loads the event's copy where one exists, stacked floors too, and a sunset sky (7) becomes the winter one (`SKY_WINTER`, 11). Behind the world proxy, `GameServer` checks once a minute whether the Nexus's event is still the month's and, when not, asks for one rolling restart (`restart.request`), which kicks nobody; so the Nexus turns Christmas on 1 December and back on 1 January by itself. Without the proxy it changes at the next restart. In the Christmas Nexus a player arriving is greeted with where to find the tree. The Support Bot's XP ducks (`NexusGuide.SpawnGifts`) go on the frozen pond's `NX Ice` while the event is on, as `NX XP Duck` (the garden's duck with its numbers and loot, `BehaviorDb.Nexus.cs`, drawn in a Santa hat and scarf with its feet on the ice, `christmas.xp_duck`); until 2026-12-10 none came, the pond having no water (`Sink`) left. `wServer.json`'s `mapEvent` is empty now (it said `Halloween`, which has no maps left, and would have overridden the month). *Client:* background 11 is a winter night (`aurorasky::draw_winter`: deep blue bands, the aurora's curtains higher, a moon, a sleigh crossing every 75 s), the islands' undersides in `islands::WINTER`, snow falling everywhere instead of petals (`petals.rs`'s snow mode), and model faces with a `GlowTwinkle0`-`3` material twinkle (`bsk_data::model::twinkle`). A client before this one shows no sky behind the Christmas Nexus (it doesn't know background 11) until it updates. Checked on an isolated stack: the winter sky, snow, the frosted islands, the frozen pond, the greeting and the tree.
 
 - **Wisdom in ability damage** (2026-12-06; `Player.WisDamage.cs`, the Rust client's
   `bsk_data::wisdom`): every damaging ability's damage is multiplied, when it's used, by
@@ -1176,6 +1510,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (0xE280-0xE284, `BardSkins.xml`, sheets `BardSkins8x8`/`16x16` with dye masks, looks in
   `auras.rs`). `BardTests` checks the lutes, the judging, the Crescendo and the stat. World
   server and client ship together; an older client can't play notes. Redis: nothing.
+  The song is heard (2026-12-09; the Rust client's `lute.rs`): harp, glockenspiel and percussion
+  recordings from VSCO 2: Community Edition (CC0), trimmed by `tools/lute_samples.py` into
+  `client-rs/app/sounds/lute/`, built into the client and pitched to the song there;
+  the beat under our own Bard, notes heard as pressed, fuller with each Perfect note in a row.
 - **The newer Godlands gods** (2026-12-03; `logic/db/BehaviorDb.Godlands.cs`, drawn and written by
   `tools/build_realm2.py` with the realm events' monsters: `tools/realm2/art.py`, flag `o` for the
   group Gods, `OWN_SOUNDS`): five gods from the old myths in RealmManager's Mountains table, at
@@ -1673,7 +2011,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (`ItemData.PetXp`); pets raised before levels were turned into food once
   (`PetLevels.MigratedXp`). Every stone's healing is its own, written by `tools/pet_healing.py`
   (rerun it after adding a pet stone; the boss pets get theirs from `boss_pets.py`), with MP about
-  half of HP. The client works out the same numbers for its window and tooltips: change
+  half of HP. His window feeds several things picked together (act 15, `Player.FeedMany`, from
+  2.7.3), only after a second click on Confirm; treats in the mix cost no fame. The client works out the same numbers for its window and tooltips: change
   `PetLevels.cs`, `PetFood.cs` and `petlevels.rs` together (`PetLevelsTests` and the client's tests
   check both). On top of the level, every pet (sized or not) does `PetLevels.EffectivePercent`,
   90%, of its damage (`Pet.Hit`), its heals and its bleeds (`PetLevels.Effective`); the Pen
@@ -1880,8 +2219,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `community.luck` Overdrive levels luckier and `community.rolls` more times
   (`CommunityGoals.cs`), and has two more perks (2026-11-21): **rallying** a community goal,
   and a **dungeon guide**. A rally (`COMMUNITY_BOOST` 175, `CommunityGoals.Rally`; `pass.json`'s
-  `community.rallyMultiplier`) is once per account and goal run: the account
-  goes into the Redis set `community:<run>:rallied` first, then a Lua script in the run's hash
+  `community.rallyMultiplier`) is once per account a community week (since 2.7.3; it was once per
+  goal run): the account goes into the week's Redis set `community:rallied:<week start yyyyMMdd>`
+  (15 days) and the run's `community:<run>:rallied` first (the client greys its Rally buttons
+  once the week's is spent: `CommunityData`'s last byte, `RallySpent`), then a Lua script in the run's hash
   (`community:<run>`) sets `boostUntil` to the run's end (the first rally's name in `boostBy`) and
   counts `boosts`; `CommunityGoals.Count` multiplies every contribution to a
   rallied run, in its total and in the helper's share, until then, and each refresh reads
@@ -2167,6 +2508,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   fire shots of their own (types 0x8C55-0x8C5E, sprite cells 64-73 of `Resurrection8x8.png`,
   drawn from shapes by `build_resurrection.py`; `--shots` writes only those into the files as
   they are), each with a trail of its colour. `--effect 101`-`128` shows each look on you.
+  The Azure Tempest Seal's Stormcall was reworked on 2026-12-11 (`Player.RelicPowers.cs`
+  `Stormcall`, `Storm*`): a salvo of 400 on the 4 enemies nearest the target, then a storm (4 tiles,
+  4 s) with a bolt every 0.5 s on the enemy in it struck least (160, leaping to 2 more for 80, all
+  through defense) and a closing thunderclap (450); a recast moves the storm. Its looks are 122 to
+  124 (storm, arc, thunderclap; 118 to 121 are the Arena's), `--effect 322`-`324`.
 
 - **The Chaotic Scripture's Chaos Beam** (2026-11-13; server `AllyAOE` `fx`,
   `BehaviorDb.Allies.cs`; client `particles/relic.rs` look 29 `CHAOS`, decal `Rift`): the beam
@@ -3168,6 +3514,14 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **Quests, daily login rewards and achievements** (`Shared/quests/`, `resources/data/quests.json`, `WorldServer/core/quests/`, `client-rs/app/src/quests.rs`): all tuned in `quests.json` (its `_about` says how). Each account draws 3 daily, 3 weekly and 3 monthly quests from the pool (resets at UTC midnight, Monday, the 1st; one swap a period; a bonus for claiming a period's all), has a 28-day login reward track that moves on only when claimed, and 22 achievements in 4 tiers with points, ranks (Wanderer to Mythic) and chat name colours (`DbAccount.ColorNameChat`). The state is one JSON field, `progress`, on `account.<id>`, saved on every claim (before paying), every 30 s while it changes and on leaving; achievements start from the account's characters' old kills, god and Oryx kills, fame and levels (`QuestTracker.Seed`, once). Hooks: kills near you (`DamageCounter.Death`; not in the Nexus, vaults, minigames including the Arena, nor `Spawned` or XP-less monsters), dungeon clears (`World.BossDied`, once per instance, for players in it near a boss when it died; difficulty from the strongest boss's `MaxHP`, as the wiki rates it), realm closes (`RealmManager.CountingEvents`), Arena waves, stat potions that raise a stat (stored ones don't, as storage gives them back), base fame, levels, forging, white bags and trades that move an item. Rewards: fame to the account, items to the inventory or the vault's gift chest. Messages 103-108 (`QUESTS_REQUEST` ... `QUEST_PROGRESS`) are sent only to a client that asked, so the AIR client and older Rust clients are unaffected (they get chat lines for completions instead). The Tinkerer and the Chronicler (`QuestGivers.cs`, sprites by `tools/draw_quest_npcs.py` in `QuestNpcs16x16.png`, objects 0x497b and 0x497c in both `CustomObjects.xml`) stand either side of the spawn and greet players with what waits. `/quests` lists it all in chat; `/questadmin` (admins, test servers) moves the quests' clock, counts events, finishes quests or starts afresh. Unit tests: `dotnet test source\Tests` (outside the solution). The wiki's Quests page comes from the data (`tools/wiki_quests.py`).
 - **Gifts in the quest log** (2026-10-27; `quests.json` `gifts`, `QuestBook.ClaimGift`, `QuestTracker.CLAIM_GIFT` = 6, `client-rs/app/src/quests.rs`): a gift is a reward every account can claim once between two UTC days (`from`, `until`, both included), kept by id in the quest state's `gifts` list. The Rust client shows each open gift as a banner on the Daily Rewards tab, counts it in the tab's badge and pops up once a session while one waits. Gifts go at the end of `QUESTS_DATA`, which older clients stop reading before, so they keep working (they only see a higher waiting count from the NPCs). The first is a Lil' Oryx Generator, until 2026-11-27.
 - **Customize** (2026-11-05; `Shared/champions/LookChoice.cs`, `QuestTracker.ChooseColor` / `ChooseGlow` and `GLOW` = 7, `DbAccount.NameFrom` / `GlowFrom`, `Player.UpdateGlow` / `UpdateNameColor`, `client-rs/app/src/quests.rs` `draw_customize`): the Escape menu's Customize window picks where the chat name colour and the glow come from, and the quest log's Achievements tab no longer has the name colours. The name: `nameFrom` 0 (the default) is the Achievements board's colour while the place is held, else the rank colour chosen (`ColorNameChat`); 1 always the chosen one. `COLOR` takes `champion` as well as a rank (a rank sets 1). The glow: `glowFrom` 0 automatic (own `/glow`, Stars board, Legends' red, as before), 1 Stars board, 2 Legends, 3 own, 4 none; a source the player no longer has falls back to automatic. `QuestsData` ends with the choices (`QuestLooks`: champion colour and glow, legend, own glow, the two sources), after the gifts, so older clients stop before them; an older client still sends `COLOR <rank>`, which picks the rank colour over a champion's. Client and world server ship together. `--quests customize` opens the window in tests.
+- **Every ended Arena season's glow** (2026-12; `ArenaFirsts.Ended`, `Glow`, `Held`;
+  `LookChoice.GlowArenaOf`, `ArenaSeasonOf`; `QuestsData.ArenaGlows`; Rust client `ArenaGlowInfo`,
+  `quests.rs` `arena_glows`): the hot pink below became one colour a season. Every season but the
+  current one has #1s who may glow in its colour (Season 1 hot pink, 2 ghostly cyan 0x40F0FF, 3
+  twilight violet 0x9D6BFF once it ends; a test makes each ended season have one of its own):
+  glow source 4 + season, claim `arena` (Season 1) or `arena<n>`. Automatic takes the newest held.
+  `QuestsData` appends a byte count and per ended season its number, colour and whether it's held.
+  A new season: add its colour to `ArenaFirsts.Glow` and `GlowName` before the season after it ships.
 - **The Arena's hot pink glow** (2026-11-20; `Shared/database/leaderboard/ArenaFirsts.cs`, `LookChoice.GlowArena` = 5 / `ArenaGlow` = 0xFF69B4, `Player.IsArenaFirst`, `QuestsData.ArenaFirst`, `client-rs/app/src/quests.rs` `ARENA_PINK`): everyone in the #1 solo run and the #1 group run of Arena Season 1 (`ArenaFirsts.Seasons`; the best of each in `doomed.arenaLeaderboard`) may glow hot pink for good. A run keeps player names, so each world server resolves them to accounts (`names` hash) the first time a player enters and keeps the set; an account renamed since keeps it only if its old name maps to it. `glowFrom` 5 is the Arena; Automatic puts it after the Stars board's glow and before the Legends' red. `QuestsData` ends with an `ArenaFirst` byte after the looks (older clients stop before it; the Rust client reads `arena_first: Option<bool>` and shows the Arena card only when it's sent). Client and world server ship together.
 - **Lil' Oryxes** (2026-10-27; the five Oryxes' loot in `BehaviorDb.Oryx.cs`, `OryxSanctuary.cs`, `OryxDoomed.cs` and `Elysium.cs`, `Player.UseItem.cs`): the Lil' Oryx Generator was an admin item (`<Admin/>`, untradeable) in the donor shop (20 gold), its pet healing 200 HP and MP every 0.8 s and shooting Oryx 2's shots (2,800 a second). Now each Oryx has a Lil' Oryx: Doomed Realms' (`Lil' Oryx (Doomed)`, already drawn like Oryx 1) is Oryx 1's, and copies of it and its generator are `Lil' Wine Cellar Oryx`, `Lil' Celestial Oryx`, `Lil' Infernal Oryx` and `Lil' Ascended Oryx` (new types), each drawn as its Oryx, its generator his Lil' Oryx head in that Oryx's colours (`tools/draw_oryx_uts.py` `LIL_ORYX_HEADS`, cells 6-10 of `oryxUts8x8`) (Oryx 2's sprite isn't animated, so the override can change the texture's kind). Each shoots its Oryx's projectiles (without their condition effects) in four of his volleys, aimed (seven for Oryx 2's, as before), with the damage scaled (`scale_damage`) so the pet does `PET_DPS` on one enemy: 1,000, 1,500, 2,000, 2,500, 3,000 along the chain. All heal their owner only, 60 HP and MP every 1.5 s (size Oryx). Each Oryx drops his own generator at 1% in his 3% damage `Threshold` with his other rare drops (so the Arena's halved chances apply to Oryx 2-5); they're white-bag, soulbound loot (a private bag), tradeable, and not sold. The generators were already `<Consumable/>` (used up on use, a permanent pet in `PetId`); using one whose pet is already yours is now refused without spending it, as is a generator whose pet doesn't exist. Using another Lil' Oryx replaces the pet, as any generator does.
 - **Lair of Draconis** (`BehaviorDb.Draconis.cs`, `Dungeons.xml`, `worlds/Dungeons/Lair of Draconis.jm`, both copies of `LairOfDraconis.xml`; `BehaviorDb.RockDragon.cs`): the dungeon is open. Its map (Gummy's, 119 by 119) was in upstream until 2025 and taken out unused: it was saved little-endian, which the loader can't read, and placed objects nothing defines ("NM ... Opener"). It is back, read correctly and written big-endian, with each corridor's opener swapped for its `NM <colour> Open Wall`, the souls moved to the altar room's four doorways, and the stray Lava Trigger and Ivory Opener taken out. The behaviours are rewritten round the map. The altar greets you; each dragon's soul (Nikao blue, Pyyr red, Limoz green, Feargus black) sends whoever steps on it (within 1 tile) into its dragon's room. The dragon wakes when you come near and fights in its old phases, with these fixes: orbits round spawners the map doesn't place became wandering; Pyyr's lava bombs leave a lava pool for 6 s where they land, instead of ordering a trigger in the map's corner; Pyyr's and Limoz's waits for their hatchlings and shields time out, so a missing one can't leave them invulnerable; Limoz calls 3 hatchlings every 6 s (was 5, refilled at once, endlessly). At 5% it turns into its loot balloon (10,000 health, 10 defense; was 45,000 and 35), and popping that leaves the dead dragon and clears its corridor of rubble (`RemoveTileObject` by name: Ice Cave Wall, Iron Brick, Jungle Temple Walls, Blue Wall). When all four are dead the altar tosses the Ivory Wyvern Portal and, in the regular lair, drops the Elder lair's portal half the time. Before, the altar opened the Ivory Wyvern at once, because the dragon spawners it waited for weren't on the map. The Rock Dragon drops the lair's portal (and the Lair of Shaitan's half the time; Shaitan's Key still opens Shaitan), and the Draconis Key opens it (the Nexus Bazaar's key stalls, `MerchantLists.DungeonKeyPrices`, 300 fame like Shaitan's Key; `/shop keys` still sells it for 50); before, the key made a portal to a world that didn't exist. Monster changes: the minions' health (Nikao's shards 3,000, Pyyr's hatchlings 2,500, Limoz's 3,000, Feargus's shards 4,000; were 5,000 or 7,000), Feargus's two 200-damage shots 150 and Pyyr's 150 one 120, and Nikao gives experience (975, as Pyyr and Limoz). Each balloon drops its stat potions (Nikao Wisdom, Pyyr Vitality and Attack, Limoz Speed and Defense, Feargus Dexterity), the StrongerDrop tiers, its dye cloths, a Draconis Key (1%) and its relic (1%: the Doomed Realms forge materials `<colour> Dragon Gods Helm` or `Black Dragon Gods Blade`, whose recipe makes the Elder Draconis Key). The set pieces stay out.
@@ -3357,7 +3711,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **Missing projectiles:** 358 `Shoot` behaviours named a projectile index that their monster's XML doesn't define, so `Shoot` logged "Doesnt have projectile" and the attack never fired. Each now uses the projectile it most plausibly meant: the Forgotten King's tentacle spirals 4 → 0 (White Bullet, otherwise only in its death burst), the rage rings of Oryx 2 and Oryx Deux 7/8 → 13/14 (the Quiet and Weak spinners), Cyclops God's blade attack 4 → 10 (Blade), the NM Blue Dragon God 4 → 6 (the Red Spinning Fireball it never used), Stheno's spiral 2 → 1 (the blinding bullet), the Red Guardian Bee 4 → 3 (its Ball; the other guardian bees' 4 is a second Ball), Archdemon Malphas and Malphas Deux in their small phase 1 → 0 (fast small bullet), the Royal Cnidarian's rings 0 → 2 (Bubble Wave), F.E.R.A.L.'s spray 0 → 2 (Psychic Attack), and the Wishing Troll, Epic Larva and small Cnidarians to the only projectile each has. `python tools/check_shoot_projectiles.py` lists any such call; it attributes each `Shoot` to the `.Init` it is in, or to every `.Init` that calls its helper method.
 - **Nexus Bazaar** (`Exalt/Nexus New Auru.jm`, built by `tools/build_nexus_bazaar.py`): the big sand island south of the town, with the class memorial, couldn't be reached, because the town's dock ended at Dark Water Flowing. A bridge now continues the dock to the island, a road with lanterns leads to the memorial plaza, and nine market pavilions stand around it, with palm trees and beach umbrellas on the open sand. Only stores 5 and 6 (pet generators, large cloths) had stalls on this map, and the other shop lists were empty. Every bazaar shop sells for fame (players have no way to earn gold); prices match the Doomed Realms `/shop` where both sell an item (`MerchantLists.cs`):
   - Dungeon Keys (Store 11): the regular key of each of the 43 dungeons that has a world, 30 to 1500 fame (three times the old prices), and the Doomed keys too, with the Hash and Doomed Cellar incantations kept at 500 and 1000 fame (`DoomedKeyPrices`). Elder Keys (Store 12): every Elder dungeon's key, for gold only (`ElderKeyPrices`, "Elder keys for gold" in Changes from upstream); before, Store 12 sold the Elder and Doomed keys for fame. The Christmas Key isn't sold anywhere since 2026-10-24. Keys players hold still open Christmas Oryx's Chamber; nothing drops it. Enchanted Keys (Store 4): 18 keys that also turn into a Mystery ST Crate, at twice the key plus 250. Guild, test and reusable keys aren't sold.
-  - Stat Potions (Store 1): the eight stat potions, 150 fame (Life and Mana 300). Consumables (Store 2): health and magic potions, tinctures, effusions and drake eggs. Specials (Store 3): XP Boosters, the Loot Drop Potion, Backpack (1,000 fame since 2026-12-09; 500 before) and mystery dyes; Vault Chest and Char Slot Unlockers aren't sold in the Nexus Bazaar. More vault chests cost 500 fame in the vault; character slots cost 1,000 fame on the character screen. Small cloths, clothing dyes and accessory dyes (Stores 7 to 9) rotate through their stalls as the town's large cloths do.
+  - Stat Potions (Store 1): the eight stat potions, 150 fame (Life and Mana 300). Consumables (Store 2): health and magic potions, tinctures, effusions and drake eggs. Specials (Store 3): XP Boosters, the Loot Drop Potion, Backpack (1,000 fame since 2026-12-09; 500 before) and mystery dyes; the Backpack always has the first of its three stalls (`ShopItem.Pinned`, `NexusWorld.Init`: a pinned item keeps a stall that never times out, sells out or is discounted, and leaves the other stalls' rotation) since 2026-12-11; Vault Chest and Char Slot Unlockers aren't sold in the Nexus Bazaar. More vault chests cost 500 fame in the vault; character slots cost 1,000 fame on the character screen. Small cloths, clothing dyes and accessory dyes (Stores 7 to 9) rotate through their stalls as the town's large cloths do.
   - Merchant fixes: a stall whose shop had every item out on other stalls was dropped for good (`NexusWorld.SendOutMerchant`); it now waits and tries again. A shop item missing from the game data is removed at start-up instead of becoming a merchant with an invalid item.
 - **Nexus fountains:** the four fountains in the nexus's water basins were the frozen winter kind, which give off nothing. They are now the White Fountain, with its spray, and standing within 3.5 tiles of one gives the Healing condition (`NexusWorld.HealByFountains`, renewed every half second). The map change and the healing take effect when the world server restarts.
 - **Client updates** (account server): `/client/` serves the published Rust client (`serverSettings.clientFolder` in `server.json`, else the nearest `dist/client` above the server) for players' clients to update from. The release lists are never cached; the files, named by their content's hash, are cached for good. It's there once the account server restarts with this, and `dist/client` exists when it starts (`Run Server.bat` publishes before starting the servers).
@@ -3539,7 +3893,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **Half loot in the arenas** (`World.LootRate`, `<LootRate>` in the world XML, default 1; `Loot.Handle`): the Arena (`DoomedBattleArena` sets `ArenaPools.LootRate`, 0.5, as its XML is generated) and the Admin Arena (`<LootRate>0.5</LootRate>`, Dungeons.xml), where defeats send players to the Nexus, give half the loot. A boss (`ArenaPools.LootHalvesItems`: any wave boss in `ArenaPools.Stages`, the Oryxes, or anything with `<HealthBarBoss/>`) rolls its drops at their usual chances, then each player's bag and the public bag keep that share of the items, rounded up and picked at random (`Loot.KeepShare`), so whoever would get loot still does. Any other monster rolls each drop, public and soulbound, at `min(1, chance x boosts) x rate` (`Loot.Chance`), so a sure drop is a 50% chance and the weekend, Loot Drop Potion, event, damage and rare-monster boosts still multiply as elsewhere. Oryx 3, 4 and 5 (`ArenaPools.HalfChanceBosses`, `BossChanceRate`) get both: each drop at the rate, then that share of what dropped, about a quarter of the items (Oryx 3: 3.0 vs 11.1 items a kill, Admin Arena vs Pirate Cave, 240 kills). Wave fame, experience and the leaderboard are unchanged. Measured on an isolated stack (one player, the same boosts): Medusa 0.96 vs 1.93 items a kill (Admin Arena vs Pirate Cave, 2,200 kills) and 0.98 vs 2.04 (600); Stheno 2.43 vs 4.47 items a kill, loot on every kill in both (800). Before this, only Oryx 3, 4 and 5 in the Arena were halved, by chance. Pets (an item with a `PermaPet` activate, its generator) drop at `ArenaPools.PetRate` (0.5) of that chance again (`Loot.PetRate`, on the soulbound and `OnePlayer` rolls; 2026-11-05). Wave fame and kill experience were cut later (next line).
 - **Less fame in the arenas** (`Shared.resources.FameRates`): two rates in the world XML, default 1, both set for the Arena (`ArenaPools`, in code) and the Admin Arena (Dungeons.xml): `<FameRate>` 0.5 for fame paid out (`World.FameRate`) and `<KillFameRate>` 0.75 for kill experience at level 20 (`World.KillFameRate`). The fame after each Arena wave (`DoomedBattleArena`, ten times the wave, halved in a group) is that share, rounded half up (`FameRates.Fame`): wave 1 pays 5 alone, 3 in a group. A kill's experience at level 20 (`DamageCounter`, `FameRates.Experience`), where it only makes base fame (experience / 1000, `Player.CalculateFame`), is the KillFameRate share, so base fame and the death bonuses, all shares of it (`FameStats`), are cut with it; below 20 it's unchanged, so levelling isn't slowed (at most the 18 fame of levels 1-20 comes at the full rate). The death bonuses' conditions (god kill share, Oryx Slayer, quests completed) still count Arena kills: they're thresholds, not amounts. Quest and achievement rewards for Arena waves (quests.json) are unchanged. Measured on an isolated stack, level 20, same event boost: Lizard God 112 XP a kill in the Vault, 84 in the Admin Arena, its Night Elves 35/37/30/27/22 vs 26/28/22/20/16; Arena waves 1-3 alone pay 30 fame (60 before).
 - **The forge takes from the vault** (`core/commands/doomed/ForgeVault.cs`; `DoomedEconomy.FindRecipe` and `Forge`; message `FORGE_VAULT`, 102, `ForgeVaultItems`): what a recipe needs beyond the slots sent comes from the forge storage (shards) and then from the account's own vault chests (`vault.<accountId>`, fields `vault.<i>`/`vaultData.<i>`; the Nexus's shared `nexusChests` never), read straight from Redis and written in one transaction conditioned on every chest it changes being as read (`HashEqual`/`HashNotExists`), before the inventory, shards or fame move: a change in between refuses the forging with nothing used. A vault whose owner is in it (a `VaultWorld` for the account with a player in it, which saves its chests whole on any change) isn't touched. Stacked items (`ItemData.Stack` > 1) aren't taken; items with no data go first. `FORGE` may now send no slots; the forged item takes the first slot sent, else the first free inventory slot (4-11, or 19 with a backpack), else the first empty vault slot, else it's refused. The server sends the vault's counts after `FORGE_DATA_REQUEST` and each forging that read it; the Rust client's sockets fill from it after the inventory (socket value 254, client side only, labelled "vault" with the count), and `can_make` counts it. An older client ignores the message and works as before. Ships with a client release (the world server alone works with older clients, which just don't show vault ingredients).
-- **Manor of the Immortals and the Elder Manor** (`tools/build_manor.py`, `BehaviorDb.Manor.cs`, `<RandomLayout>` in Dungeons.xml): the map was Lord Ruthven's hall alone, with the spawn a few tiles from him, and his behaviour was marked unfinished. The new map keeps the hall as it was and adds, before it, the Foyer (spawn), the Gallery (Lesser Bald Vampires, Lil Feratus), the Library (Armor Guards), the Kennels (Hellhounds), the Crypt (Coffin Creatures, Nosferatu, bats), the Chapel (Nosferatu, Lesser Bald Vampires) and the Dining Hall (Hellhounds, Lil Feratus), in the gothic grounds and walls that already had Elder versions; the random layout joins 2, 4 or all 6 side rooms in a new order each visit, with the hall at the end of a branch. Lord Ruthven sleeps (invulnerable) until a player is within 8 tiles, then cycles daggers while he stalks (7 s), rings of Ruthven Shots from his spot while invulnerable (4 s) and a bat form (invisible, Invincible, 5 s) with Vampire Bats orbiting him and Vampire Bat Swarmer 1s chasing players (they decay after 15 s); at 60% and 25% he throws more daggers, fires the rings more often and lets out two Lil Feratus. He drops the Realm Portal and turns into his Coffin (`TransformOnDeath`), which is invulnerable for 3 s, then lets out bats at 75% and bats and two Nosferatu at 40%, and drops the loot and the 50% Elder Manor portal. The portal had to move to Ruthven: `World.BossDied` opens a Realm Portal when the last quest monster dies without one, and the Coffin is no quest. Loot: the Coffin has the Manor's untiered items (St. Abraham's Wand, Tome of Purification and Bone Dagger 2% each, Chasuble of Holy Light and Ring of Divine Faith 0.8%; Ruthven's own table had them at 0.3% to 5%, and nothing ever made the Coffin, whose table had 1% to 8%), a Potion of Attack, half a Dexterity and Holy Water, and `BasicDrop` as the Puppet Master's chest; Ruthven keeps Dexterity, Holy Water and the Manor Key (he no longer drops a Wisdom potion or gear himself). The Elder Coffin adds a Potion of Max Attack at 1%, as the Elder Tomb's bosses drop Max Life, besides the Doomed Realms Elder drops. Other fixes: the Vampire Bat Swarmer's bite fired every tick from 10 tiles (an invisible shot at the bat; now within 1.5 tiles, every 0.5 s); the Nosferatu's six-shot cross overlapped (four at 90 degrees, close in) and it now closes in; the Rock Bomb's ring aimed at a player it might not have (fixed angles); Armor Guards stay by their spot; Coffin Creatures keep their Lil Feratus in until a player comes within 7 tiles; Ring of Paramount Defense from the Nosferatu 3% (was 9%). `Reproduce` only spawns with no player near (it refills realms), so it isn't used in fights. Tested on the isolated stack with the Rust client, both versions: the layout, every phase of the fight (pushed through with `/smite`, which showed the invulnerable stretches), the Coffin's spawns, the portal and the loot bags. World server only (maps and behaviours); the client needs nothing.
+- **Manor of the Immortals and the Elder Manor** (`tools/build_manor.py`, `BehaviorDb.Manor.cs`, `<RandomLayout>` in Dungeons.xml): the map was Lord Ruthven's hall alone, with the spawn a few tiles from him, and his behaviour was marked unfinished. The new map keeps the hall as it was and adds, before it, the Foyer (spawn), the Gallery (Lesser Bald Vampires, Lil Feratus), the Library (Armor Guards), the Kennels (Hellhounds), the Crypt (Coffin Creatures, Nosferatu, bats), the Chapel (Nosferatu, Lesser Bald Vampires) and the Dining Hall (Hellhounds, Lil Feratus), in the gothic grounds and walls that already had Elder versions; the random layout joins 2, 4 or all 6 side rooms in a new order each visit, with the hall at the end of a branch. Lord Ruthven sleeps (invulnerable) until a player is within 8 tiles, then cycles daggers while he stalks (7 s), rings of Ruthven Shots from his spot while invulnerable (4 s) and a bat form (invisible, Invincible, 5 s) with Vampire Bats orbiting him and Vampire Bat Swarmer 1s chasing players (they decay after 15 s); at 60% and 25% he throws more daggers, fires the rings more often and lets out two Lil Feratus. He drops the Realm Portal and turns into his Coffin (`TransformOnDeath`), which is invulnerable for 3 s, then lets out bats at 75% and bats and two Nosferatu at 40%, and drops the loot and the 50% Elder Manor portal. The portal had to move to Ruthven: `World.BossDied` opens a Realm Portal when the last quest monster dies without one, and the Coffin is no quest. Loot: the Coffin has the Manor's untiered items (St. Abraham's Wand, Tome of Purification and Bone Dagger 2% each, Chasuble of Holy Light and Ring of Divine Faith 0.8%; Ruthven's own table had them at 0.3% to 5%, and nothing ever made the Coffin, whose table had 1% to 8%), a Potion of Attack, half a Dexterity and Holy Water, and `BasicDrop` as the Puppet Master's chest; Ruthven keeps Dexterity, Holy Water and the Manor Key (he no longer drops a Wisdom potion or gear himself). The Elder Coffin adds a Potion of Max Attack at 1%, as the Elder Tomb's bosses drop Max Life, besides the Doomed Realms Elder drops. Other fixes: the Vampire Bat Swarmer's bite fired every tick from 10 tiles (an invisible shot at the bat; now within 1.5 tiles, every 0.5 s); the Nosferatu's six-shot cross overlapped (four at 90 degrees, close in) and it now closes in; the Rock Bomb's ring aimed at a player it might not have (fixed angles); Armor Guards stay by their spot; Coffin Creatures keep their Lil Feratus in until a player comes within 7 tiles; Ring of Paramount Defense from the Nosferatu 3% (was 9%). `Reproduce` only spawns with no player near (it refills realms), so it isn't used in fights. Tested on the isolated stack with the Rust client, both versions: the layout, every phase of the fight (pushed through with `/smite`, which showed the invulnerable stretches), the Coffin's spawns, the portal and the loot bags. World server only (maps and behaviours); the client needs nothing. Lord Ruthven's fight and the Coffin changed again on 2026-12-10 ("The Manor and Davy Jones' Locker from Exalted Sanctum").
 - **Ordered phase changes run their exits** (`Entity.SwitchTo`, `Entity.TickState`): a state's exit behaviours (a `ConditionEffectBehavior` taking its effect off, `GroundTransform` putting the ground back and so on) ran only when the monster's own transition fired. When another monster switched it (`Order`, `OrderOnce`), the old state was never left, so an effect it had set stayed on for good: Shaitan's hands kept the Invincible of their waiting state and could never be hurt. The entity now remembers the state it last entered (`_enteredState`), and its next tick leaves it up to the state shared with the new one, then enters the new one, whoever made the switch. Exits run one tick later than before (100 ms), at the start of the tick that enters the new state.
 - **Lair of Shaitan on Aurusenth's map** (`worlds/Dungeons/Lair of Shaitan.jm`, `BehaviorDb.Shaitan.cs`, `Dungeons.xml`, both copies of `Portals.xml`): the dungeon's map is Aurusenth's "Lair of Shaitan New Auru" (64 by 64: a rock island in lava, the head over the lava at 32.5, 33.5, the hands at 28 and 36, 32), which was in the Aurusenth merge as a test world nothing opened. The old map was an 18 by 12 room. Added to Aurusenth's map: the three `md1 Governor`s that spawn the Creepy Hands (28, 34; 32, 34; 36, 34) and the `md1 LeftHandSmash` that spawns the loot balloon (31, 36). The head's `MoveTo` points, absolute map positions, moved with it (37.5, 32.5 and 27.5, 36, were 13.5, 8.5 and 3.5, 5). The Lava Makers no longer lay Earth Light when they go (their first state's exit puts back the ground they covered). The loot balloon is spawned with `spawnedByBehav: false` (a behaviour's minions drop no loot, `Loot.Handle`, so it had dropped nothing) and drops the Realm Portal, as the Shatters' chests do; the head's, which died in the lava, is gone. The Skull of Endless Torment is a 1% roll above 1% of the damage (was certain). The "Lair of Shaitan New Auru" world is gone; its portal object (0x5709) opens the Lair of Shaitan. Tested on an isolated stack with `/smite`: both hand phases, the head's 80, 60, 40 and 20% phases, its death, the balloon's loot and the portal.
 - **Avatar of the Forgotten King's arena** (`ShtrsDefenseSystem.cs`, `worlds/Setpieces/Shtrs Defense System.jm`, `RealmManager` events, `ISetPiece.RenderSetPiece`, `BehaviorDb.Avatar.cs`): the Avatar (`shtrs Defense System`) fights in Aurusenth's arena set piece (32 by 32), which every realm gets once and the realm event now places too (it was `null`, so the event Avatar came alone). The Avatar's `PlaceMap(spawn.jm)` and `PlaceMapAtDeath(death.jm)` are gone: the first laid a plain 31 by 25 floor over the arena with four more Killer Pillars beside the arena's own, and the Pillars phase waited for all eight; the second laid it again at its death. The eight blobomb makers its "Blobs, attack!" phase orders are in the arena map now, where `spawn.jm` put them. Map set pieces (this and Kage Kami) were drawn centred on the corner of the square kept for them (`Wmap.ProjectOntoWorld` centres, callers pass the corner); `ISetPiece.RenderSetPiece` now passes the square's middle. `ShtrsDefenseSystem` reads the map from `GetWorldData` like Kage Kami (it read the file itself, with a floor-only fallback, and claimed a 60-tile square). Tablet of the King's Avatar 0.5% (was 5%; the other realm event untiered items are 0.3 to 0.4%). State names with slurs in them are renamed. Tested on an isolated stack with `/setpiece` and `/smite`: every phase, the blobombs, the pillars, its loot and The Shatters portal.
@@ -3915,6 +4269,19 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   crystals), the Marble Colossus (his rocks never die, so both Lost Halls) and Elder Malus
   (untouchable while his lieutenants are away); NM Green Dragon God Deux waits for Malphas Deux's
   death, so it only comes in the Battle for the Nexus Showdown.
+- **Arena Season 3, the Shifting Ring** (2026-12; plan and as-built notes in
+  `ARENA-SEASON-3-PLAN.md`): the Arena's map is `Arena Sky.jm` (`tools/build_arena_sky.py`),
+  the old ring as an island in the sky (background 13). Every tenth wave, in the break before
+  waves 11, 21, 31..., the floor inside the walls changes into a stage (`ArenaStages`: 21 in
+  three tiers of seven, `PoolFor` by wave, each draw a seeded variant, form `"<stage>:<seed>"`),
+  run by `FloorMorph` (the Crucible's floor engine, shared); `ArenaRoundMessage` kinds 5 (Shift)
+  and 6 (Stage) tell the Rust client (`arena.rs`: sky, runes, light, shockwave, title card).
+  Pickups (`ArenaPickups.cs`, `DoomedBattleArena.Pickups.cs`, objects `Arena Pickup <name>`
+  0xC701 to 0xC70E, art from `tools/draw_arena_pickups.py`) give fourteen powers
+  (`Player.ArenaPowers.cs`), told to the client with `ShowEffect` relic looks 118 to 121
+  (`arenapowers.rs`). Twists 8 (Overflow) and 9 (Drought) join `ArenaTwist` from wave 11.
+  `ArenaSeasons` Season 3 is `doomed.arenaLeaderboard.s3`; an admin-only world server neither
+  begins a season nor records Arena runs. `/arenatest stage|stages|pickup|power` for admins.
 - **The Arena keeps its fights in the ring** (2026-11-20; `DoomedBattleArena` in
   `DoomedWorlds.cs`, `World.MonsterMayStand`, `Entity.ValidateAndMove`, `MoveTo`,
   `BehaviorDb.HauntedCemeteryGraves.cs`, `Dungeons/Admin Arena.jm`): while the gates are shut a

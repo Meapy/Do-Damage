@@ -1,4 +1,5 @@
-"""Builds the website's wiki (website/wiki/) into <site>/wiki: one page per guide, in the site's look,
+"""The wiki's data and Markdown, which tools/wiki_site.py builds the wiki with (this file's own build() made
+the old wiki, and running it builds the new one). The old wiki: one page per guide, in the site's look,
 with a sidebar, links between the pages and a search over all of them.
 
     python tools/build_wiki.py [--out build/site]      # tools/build_site.py runs it too
@@ -72,6 +73,7 @@ COMMAND_HELP = {
     "realm2": "Into Realm 2, the one its Nexus portal leads to, from anywhere. See <a href=\"realm-2.html\">Realm 2</a>.",
     "godlands": "To the Godlands, the realm's richest and most dangerous part. Works from anywhere: outside a realm it takes you to the busiest one first.",
     "vault": "To your vault.",
+    "hardmode": "The Hard Mode week: this week's ten most active Hard Mode characters and what each place pays, last week's winners, your place and your vault space. <code>/hardmode dye &lt;metal&gt; [clothing|accessory|both]</code> dyes the character you're on in a metal your Hard Mode marks have reached (<code>/hardmode dye</code> lists them). See <a href=\"hard-mode.html\">Hard Mode</a>.",
     "guildhall": "To your guild's hall, from anywhere (or <code>/ghall</code>). See <a href=\"guilds.html\">Guilds</a>.",
     "guildinfo": "Your guild at a glance: its hall, guild fame, places on the guild boards, vault and the next hall (or <code>/ginfo</code>).",
     "guildvault": "The guild vault's log: who put in or took out what, the newest first: <code>/gvault [count]</code>.",
@@ -400,6 +402,7 @@ BOSS_OVERRIDE = {"Tomb of the Ancients": "Tomb Defender", "Elder Tomb of the Anc
                  "Lair of Shaitan": "md1 Head of Shaitan",
                  "Woodland Labyrinth": "Murderous Megamoth", "Magic Woods": "MW Fountain Spirit",
                  "Cave of A Thousand Treasures": "Golden Oryx Effigy", "The Black Between": "The Mysterious One",
+                 "The Duat": "Kheperu, the Many-Formed",
                  "Candyland Hunting Grounds": "Cupcake"}
 BOSS_PROPS = re.compile(r"Spawner|spawner|Wall|Sarcophagus|Present|Chest|Anchor|Gate|Tooky|Totem$")
 EQUIP_SLOTS = set(wd.SLOT_NAMES)
@@ -424,8 +427,36 @@ OPENS_FROM = {
 }
 
 
+MANOR_NOTE = ("Lord Ruthven wakes as you come near and throws four coffins out round his rug. He flies unseen "
+              "from corner to corner of it, a ring of shots as he leaves each and bats in his wake, and can be "
+              "hurt only once he has landed, between his volleys of daggers. At half health he flies to the "
+              "middle: his coffins open and can be hurt while he can't, and with them broken he circles the "
+              "middle, open to hurt again. Armor Guards turn as they shoot, and leave their Helmet Head to "
+              "hunt on when they fall. The Manor is laid out anew each visit: a run of rooms north to his "
+              "hall, with branches off it. In about a third of runs breakable shelves in a room's north wall "
+              "hide a treasure room with a Coffin, which at three quarters of its health lets out Nosferatu "
+              "and bats; closets of breakable shelves hide a Nosferatu or, now and then, a Coffin Deux.")
+LOCKER_NOTE = ("The ship is laid out anew each visit: wide halls with cabins off them behind coloured doors. "
+               "The Purple Key lies in the cabin you start in; each key opens the doors of its colour, behind "
+               "which lies the next, and Davy Jones waits behind the yellow ones. "
+               "Davy Jones hides in his cabin until you come near, then chases the nearest player, slashing. He "
+               "can be hurt only with all eight lanterns round his cabin lit: bring a dark lantern below a "
+               "tenth of its health to light it (it mends itself), and a lit one goes dark again after 23 "
+               "seconds while any other is still dark. While lanterns are lit he walks, and Ghost Pirate Srs "
+               "rise out of the deck to fight for him. With all eight lit his pirates vanish, he breathes, and "
+               "then he can be hurt for a quarter of his health or ten seconds before he puts the lanterns out, "
+               "each with a ring of blasts. Lil' Ghost Pirates hide all over the ship and rise at random as you "
+               "pass, Violent Spirits come back once where they fell has been quiet a while, and Zombie Pirate "
+               "Srs stand armoured until you step close. Some rooms hold a Sunken Treasure, which spills lost "
+               "souls when it's low.")
+
+
 # what's particular about a dungeon's fight (a row of its card on the Dungeons page)
 DUNGEON_FIGHT_NOTES = {
+    "Manor of the Immortals": MANOR_NOTE,
+    "Elder Manor": MANOR_NOTE,
+    "Davy Jones' Locker": LOCKER_NOTE,
+    "Elder Davy Jones' Locker": LOCKER_NOTE,
     "Elder Lost Halls": "Late in his second life, below two fifths of it, the Elder Marble Colossus goes back to "
                         "the heart of his hall for his Reckoning: wheels of marble turning one way round him, "
                         "spikes the other, slow bullets rolling out between them. Walk with the wheels, between "
@@ -462,7 +493,19 @@ DUNGEON_FIGHT_NOTES = {
                          "rest of the group: each player has to dodge them. Once the fight starts the bridge falls "
                          "away into the void, all but the landing where players arrive (anyone on it is moved onto "
                          "the platform first): whoever comes late, through /help or the Rift, waits there safely "
-                         "but can't cross until the Mysterious One falls.",
+                         "but can't cross until the Mysterious One falls. When he fades, his Rift on the north rim "
+                         "opens onto the Duat.",
+    "The Duat": "The Black Between: Part II. Kheperu, the Many-Formed, fights from his dais in rounds of boss "
+                "phases (the Two Lights, the Narrow Way, one of his older shapes at random, the Many Forms), and "
+                "between them calls one of his five keepers, in a random order. Each keeper is a trial on its "
+                "own platform against the clock: the Weigher of Stars, the Starwright, the Hour Keeper, the "
+                "Mirror of the Ka and the Warden of the Seal. Each failed trial leaves everyone Unmade, 20% off "
+                "every stat for the rest of the run, and a third failure ends the run. Pets do a tenth of their "
+                "work here. After the last keeper comes his Rebirth. One player faces 60% of the health shown, "
+                "and each player after adds 45%. Each keeper beaten gives everyone there a chance at an "
+                "Infernal Potion and at its own white; Kheperu leaves Infernal and Greater Potions, five "
+                "Unstable Essence beside a Cosmic Anvil, the first time an Essence Stabilizer, and a chance at "
+                "his bow and dagger.",
 }
 
 
@@ -1037,6 +1080,10 @@ class Gen:
         for g in w["goals"]:
             if g not in found:
                 found.append(g)
+        # the Duat's script brings in Kheperu and his keepers, none of them on its map, and its own
+        # code gives their loot (DuatLoot)
+        if wid == "The Duat":
+            found += [m for m in self.d.duat_spoils() if m not in found]
         return found
 
     def boss(self, wid):
@@ -1225,10 +1272,9 @@ class Gen:
                 rows.append(("Its item", ": ".join([bits[0], ", ".join(bits[1:])]) if len(bits) > 1 else bits[0]))
                 if eq:
                     rows.append(("On equip", esc(eq)))
-                for info in ut["el"].iter("EffectInfo"):
-                    name, what = (info.get("name") or "").strip(), (info.get("description") or "").strip()
-                    if name and what and ut["el"].find("RelicPower") is not None:
-                        rows.append(("Power", "<strong>%s</strong>: %s" % (esc(name), esc(what))))
+                if ut["el"].find("RelicPower") is not None:
+                    for trigger, when, what in wiki_gear.tooltip_rows(ut["el"])["powers"]:
+                        rows.append(("Power", "<strong>%s</strong>: %s" % (esc(wiki_gear.power_head(trigger, when)), esc(what))))
             own = [(i, c) for i, c in b["loot"] if i != b.get("item")]
             ut_chance = next((c for i, c in b["loot"] if i == b.get("item")), None)
             # (a cloth's name is a client string, {textiles.Large_Rainbow_Cloth}: its id reads better)
@@ -1326,10 +1372,8 @@ class Gen:
             kind = wd.SLOT_NAMES.get(it["slot"], it["kind"])
             power = []
             if it["el"].find("RelicPower") is not None:
-                for info in it["el"].iter("EffectInfo"):
-                    n, what = (info.get("name") or "").strip(), (info.get("description") or "").strip()
-                    if n and what:
-                        power.append('<p class="nx-power"><span>%s</span>%s</p>' % (esc(n), esc(what)))
+                for trigger, when, what in wiki_gear.tooltip_rows(it["el"])["powers"]:
+                    power.append('<p class="nx-power"><span>%s</span>%s</p>' % (esc(wiki_gear.power_head(trigger, when)), esc(what)))
             base = ""
             if b.get("itemBase"):
                 base = '<p class="nx-base">Built on %s at <b>%s&times;</b> its strength</p>' % (
@@ -1922,10 +1966,9 @@ def build(out_root, values=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", default=os.path.join(ROOT, "build", "site"))
-    args = ap.parse_args()
-    build(os.path.abspath(args.out), {"NAME": "Do Damage", "BUILD": "dev", "VERSION": ""})
+    # the wiki is built by tools/wiki_site.py now, from this file's data (Gen) and Markdown
+    import wiki_site
+    wiki_site.main()
 
 
 if __name__ == "__main__":

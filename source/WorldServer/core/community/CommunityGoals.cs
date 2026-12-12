@@ -142,6 +142,16 @@ namespace WorldServer.core.community
         private static string ClaimedKey(string run) => $"community:{run}:claimed";
         // the accounts that rallied the run (each may once)
         private static string RalliedKey(string run) => $"community:{run}:rallied";
+        // the accounts that have spent the community week's one rally (Rally), by the week's start
+        private static string RalliedWeekKey(DateTime now) => $"community:rallied:{CommunityData.WeekStart(now):yyyyMMdd}";
+
+        // Whether the account has spent this community week's rally (false if Redis can't say:
+        // Rally asks again before it counts).
+        private static bool RalliedThisWeek(int account, DateTime now)
+        {
+            try { return _db.SetContains(RalliedWeekKey(now), account); }
+            catch { return false; }
+        }
         private static string WeekKey(DateTime week) => $"community:week:{week:yyyyMMdd}";
         private static string EarlyKey(DateTime week) => $"community:week:{week:yyyyMMdd}:early";
         private static TimeSpan WeekKeptFor => TimeSpan.FromDays(7 * (Data.ClaimWeeks + 6));
@@ -765,17 +775,20 @@ namespace WorldServer.core.community
                 });
             }
             msg.CanRally = player.Pass?.IsGilded == true;
+            // the week's one rally spent (newer clients; older ones hear it when they try)
+            msg.RallySpent = msg.CanRally && !client.Account.Guest && RalliedThisWeek(player.AccountId, now);
             // minutes a rally lasts: none, it burns until the run ends (older clients read it)
             msg.RallyMinutes = 0;
             msg.RallyMultiplier = (byte)Math.Clamp(RallyMultiplier, 2, 255);
             client.SendPacket(msg);
         }
 
-        // A Gilded Realm Pass holder rallies a running goal, once a run: until the run ends
+        // A Gilded Realm Pass holder rallies one running goal a community week: until the run ends
         // everyone's contributions to it count RallyMultiplier times (Count), and the one who
         // rallied shares the goal's top prize whatever their place (Claimable). Another rally of
-        // a run already burning changes nothing but that. Recorded in Redis before it counts, so an account
-        // rallies a run once whichever server it asks.
+        // a run already burning changes nothing but that. Recorded in Redis before it counts
+        // (the week's set, then the run's), so an account rallies once a week whichever server
+        // it asks.
         public static void Rally(Player player, string key)
         {
             var client = player.Client;
@@ -813,13 +826,31 @@ namespace WorldServer.core.community
                 return;
             }
             var multiplier = RallyMultiplier;
+            var week = RalliedWeekKey(now);
             try
             {
-                if (!_db.SetAdd(RalliedKey(rs.Run.Key), player.AccountId))
+                // the week's one rally, taken first: two goals asked at once can't both have it
+                if (!_db.SetAdd(week, player.AccountId))
                 {
-                    Answer(false, "You have rallied this goal already.");
+                    Answer(false, "You have rallied a goal this week already: your next rally comes with the new week.");
                     SendData(player);
                     return;
+                }
+                _db.KeyExpire(week, TimeSpan.FromDays(15));
+                try
+                {
+                    if (!_db.SetAdd(RalliedKey(rs.Run.Key), player.AccountId))
+                    {
+                        _db.SetRemove(week, player.AccountId);
+                        Answer(false, "You have rallied this goal already.");
+                        SendData(player);
+                        return;
+                    }
+                }
+                catch
+                {
+                    _db.SetRemove(week, player.AccountId);
+                    throw;
                 }
                 _db.KeyExpire(RalliedKey(rs.Run.Key), KeepFor(rs.Run));
                 try
@@ -838,6 +869,7 @@ namespace WorldServer.core.community
                 {
                     // nothing was rallied: the account may try again
                     _db.SetRemove(RalliedKey(rs.Run.Key), player.AccountId);
+                    _db.SetRemove(week, player.AccountId);
                     throw;
                 }
             }

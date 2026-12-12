@@ -970,9 +970,8 @@ namespace WorldServer.logic.behaviors
     // - the Hour of the Flower: four loops of shots pouring out of it, each shot turning a whole
     //   circle in its life and coming back into it (TurnRate, tools/build_duat.py), the four
     //   streams turning round it clockwise as they pour: a flower of four petals ten tiles across
-    //   turning over the floor; inside it a second flower, half its size, turning the other way,
-    //   its petals cutting through the big ones' near halves. Safe: between the big petals,
-    //   halfway out, and past their tips, for whoever turns with them;
+    //   turning over the floor, the Orrery only a little wider (tools/build_duat.py ORRERY_R).
+    //   Safe: between the petals, halfway out, and past their tips, for whoever turns with them;
     // - the Hour of the Hands: a clock's hands of shots turning round it, the minute hand (two
     //   streams of needles, opposite) quick and the hour hand (a thick one) slow, so the minute
     //   hand comes round past the hour hand, and every second a tick, a ring of twelve slow
@@ -986,14 +985,19 @@ namespace WorldServer.logic.behaviors
     // hour is the last one's kind run backwards (the flower's loops curling and turning the other
     // way round, or the hands running back), while rings close in on it from the arena's rim, as
     // the Gravity Well's do; then a new hour of the other kind forwards. Its last hour, from a fifth of its health until
-    // it falls: the big flower and the minute hand at once, and the rings closing in. All the
-    // while the floor warns: spots flash orange, then red, and go black, and whoever stands on one
+    // it falls: the flower and the minute hand at once, and the rings closing in. Every eight to
+    // twelve seconds between its strikes it flashes silver, and a moment later everything turning
+    // round it (the flower, the hands, the cross) turns back the other way (Swap): turn with it. All
+    // the while the floor warns: spots flash orange, then red, and go black, and whoever stands on one
     // then is paralysed for a second (in its last hour, more of them, more often).
     internal class HourTrial : KeeperTrial
     {
         // a volley of the loops every tick (0.7 tiles apart, too close to slip between), of the
-        // small loops every other, of the arms every 0.35 s (two tiles apart)
-        private const int StrikeMs = 1000, LoopMs = 100, InnerMs = 200, ArmMs = 350, AimMs = 1500;
+        // arms every 0.35 s (two tiles apart), at someone every 2.4 s
+        private const int StrikeMs = 1000, LoopMs = 100, ArmMs = 350, AimMs = 2400;
+        // now and then everything turning round it turns back: every SwapMin to SwapMax, warned
+        // SwapWarnMs before
+        private const int SwapMin = 8000, SwapMax = 12000, SwapWarnMs = 800;
         // the hours strike as it's brought down to these (fractions of its health); below the
         // last comes its last hour, until it falls
         private static readonly double[] Marks = { 0.8, 0.6, 0.4, 0.2 };
@@ -1001,7 +1005,7 @@ namespace WorldServer.logic.behaviors
         private const int MinuteMs = 120, HourHandMs = 170, TickMs = 1000;
         // the pendulum (its first hours, both kinds): a fan of three every PendulumMs, swinging
         // either side of the way to the players and back over SwingMs
-        private const int PendulumMs = 200, SwingMs = 2400, PendulumHours = 4;
+        private const int PendulumMs = 300, SwingMs = 2400, PendulumHours = 4;
         private const double Swing = 60 * Math.PI / 180;
         // the rings closing in as an hour runs back: RingShots from the rim, every RingMs, each
         // ring turned half a step from the last
@@ -1015,17 +1019,16 @@ namespace WorldServer.logic.behaviors
         private const int SpotsMs = 4500, SpotCount = 5, RedAt = 900, FlashMs = 350, BlackAt = 2700, ClearAt = 4200, ParalyzeMs = 1000;
         private const string WarnTile = "Duat Hour Warn", RedTile = "Duat Hour Red", BlackTile = "Duat Hour Dark";
         private static readonly (int X, int Y)[] Cross = { (0, 0), (1, 0), (-1, 0), (0, 1), (0, -1) };
-        // how fast the flowers, the hands and the cross turn, radians a second: the big flower
-        // clockwise, the small one and the cross the other way; both hands clockwise
-        private const double FlowerTurn = 22 * Math.PI / 180, InnerTurn = -40 * Math.PI / 180, ArmTurn = -16 * Math.PI / 180;
+        // how fast the flower, the hands and the cross turn, radians a second: the flower
+        // clockwise, the cross the other way; both hands clockwise (all of them the other way
+        // round while it has turned them back, Swap)
+        private const double FlowerTurn = 22 * Math.PI / 180, ArmTurn = -16 * Math.PI / 180;
         private const double MinuteTurn = 48 * Math.PI / 180, HourTurn = 14 * Math.PI / 180;
-        // its shots: a loop's turning clockwise, and back; an aimed one; a small loop's turning
-        // the other way, and back; an arm's; the minute hand's; the hour hand's; a tick's; the
-        // pendulum's; a closing ring's (from the rim to it)
-        private const int Loop = 0, LoopBack = 1, Aimed = 2, Inner = 3, InnerBack = 4, Arm = 5, Minute = 6, HourHand = 7, Ticking = 8,
-            Pendulum = 9, Closing = 10;
-        private static readonly int[] FlowerShots = { Loop, Inner, Arm, Aimed, Pendulum }, HandShots = { Minute, HourHand, Ticking, Arm, Aimed, Pendulum },
-            FlowerBackShots = { LoopBack, InnerBack, Closing, Arm, Aimed }, HandBackShots = { Minute, HourHand, Ticking, Closing, Arm, Aimed };
+        // its shots: a loop's turning clockwise, and back; an aimed one; an arm's; the minute
+        // hand's; the hour hand's; a tick's; the pendulum's; a closing ring's (from the rim to it)
+        private const int Loop = 0, LoopBack = 1, Aimed = 2, Arm = 5, Minute = 6, HourHand = 7, Ticking = 8, Pendulum = 9, Closing = 10;
+        private static readonly int[] FlowerShots = { Loop, Arm, Aimed, Pendulum }, HandShots = { Minute, HourHand, Ticking, Arm, Aimed, Pendulum },
+            FlowerBackShots = { LoopBack, Closing, Arm, Aimed }, HandBackShots = { Minute, HourHand, Ticking, Closing, Arm, Aimed };
 
         private class Spot { public int Ms, Shown = -1; public readonly List<(int X, int Y, ushort Was)> Squares = new(); }
 
@@ -1034,8 +1037,11 @@ namespace WorldServer.logic.behaviors
             public bool Back, Striking, Hands, Winding, Last;
             // Ms: into the hour (or its winding down, or its strike)
             public int Ms, Hours, WindFor;
-            public double Flower, Small, Cross, MinuteA, HourA, TickA, Axis, RingA;
-            public int LoopCool, InnerCool, ArmCool = 600, AimCool = 900, MinuteCool, HourHandCool, TickCool, PendulumCool, SwingT, RingCool, SpotCool = 2000;
+            public double Flower, Cross, MinuteA, HourA, TickA, Axis, RingA;
+            public int LoopCool, ArmCool = 600, AimCool = 900, MinuteCool, HourHandCool, TickCool, PendulumCool, SwingT, RingCool, SpotCool = 2000;
+            // which way round everything turns (-1: turned back, Swap), when it next turns back,
+            // and how long until it does once warned (-1: not warned)
+            public int Dir = 1, SwapCool, SwapWarn = -1;
             public readonly List<Spot> Spots = new();
             public readonly HashSet<(int X, int Y)> Taken = new();
         }
@@ -1043,7 +1049,7 @@ namespace WorldServer.logic.behaviors
         protected override void OnStateEntry(Entity host, TickTime time, ref object state)
         {
             var f = Random.NextDouble() * Math.PI * 2;
-            state = new S { Flower = f, Small = f + Math.PI / 4, Cross = f + Math.PI / 4, MinuteA = f, HourA = f + Math.PI * 0.6, Axis = f };
+            state = new S { Flower = f, Cross = f + Math.PI / 4, MinuteA = f, HourA = f + Math.PI * 0.6, Axis = f, SwapCool = Random.Next(SwapMin, SwapMax + 1) };
             DuatUtil.Say(host.World, host, "The Hour Keeper", "Turn with my hours, or be cut by them. Every hour you take from me strikes, and time runs back.");
         }
 
@@ -1111,6 +1117,7 @@ namespace WorldServer.logic.behaviors
                 return;
             }
 
+            Swap(host, s, dt);
             if (s.Last)
                 Last(host, s, dt);
             else if (!s.Back)
@@ -1119,12 +1126,16 @@ namespace WorldServer.logic.behaviors
                 Backwards(host, s, dt);
         }
 
-        // the hour strikes: still for a second, out of reach
+        // the hour strikes: still for a second, out of reach (and what it had turned back turns
+        // the right way round again)
         private static void Strikes(Entity host, S s)
         {
             s.Striking = true;
             s.Ms = 0;
             s.Hours++;
+            s.Dir = 1;
+            s.SwapWarn = -1;
+            s.SwapCool = Random.Next(SwapMin, SwapMax + 1);
             host.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, StrikeMs));
             DuatUtil.Flash(host, DuatUtil.Gold);
             DuatUtil.Blast(host.World, host, 4, DuatUtil.Gold);
@@ -1141,7 +1152,7 @@ namespace WorldServer.logic.behaviors
 
         private static void Cools(S s)
         {
-            s.LoopCool = s.InnerCool = s.MinuteCool = s.HourHandCool = s.TickCool = s.PendulumCool = s.SwingT = 0;
+            s.LoopCool = s.MinuteCool = s.HourHandCool = s.TickCool = s.PendulumCool = s.SwingT = 0;
             s.ArmCool = 600;
             s.AimCool = 900;
         }
@@ -1151,32 +1162,44 @@ namespace WorldServer.logic.behaviors
         private static void Quiet(Entity host) =>
             host.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, 400));
 
+        // Now and then, between its strikes, everything turning round it turns back the other way:
+        // first it flashes silver, so whoever turns with it can turn too.
+        private static void Swap(Entity host, S s, int dt)
+        {
+            if (s.SwapWarn >= 0)
+            {
+                if ((s.SwapWarn -= dt) < 0)
+                    s.Dir = -s.Dir;
+                return;
+            }
+            if ((s.SwapCool -= dt) > 0)
+                return;
+            s.SwapCool = Random.Next(SwapMin, SwapMax + 1);
+            s.SwapWarn = SwapWarnMs;
+            DuatUtil.Flash(host, Silver);
+            DuatUtil.Blast(host.World, host, 3, Silver);
+        }
+
         // An hour backwards: the last hour's kind run the other way. The flower's loops curl the
         // other way round as they pour (each its forward twin's mirror image) and the streams turn
-        // back, the small flower's too; or the hands run back, the ticks with them. Rings close in
-        // from the rim meanwhile, and the cross and the volleys go on.
+        // back; or the hands run back, the ticks with them. Rings close in from the rim meanwhile,
+        // and the cross and the volleys go on.
         private static void Backwards(Entity host, S s, int dt)
         {
             void Fire(int index, double a, int count = 1, double inc = 0) => Strike.FireFrom(host, host.X, host.Y, index, a, count, inc);
             if (!s.Hands)
             {
-                s.Flower -= FlowerTurn * dt / 1000;
-                s.Small -= InnerTurn * dt / 1000;
+                s.Flower -= s.Dir * FlowerTurn * dt / 1000;
                 if ((s.LoopCool -= dt) <= 0)
                 {
                     s.LoopCool += LoopMs;
                     Fire(LoopBack, s.Flower, 4, Math.PI / 2);
                 }
-                if ((s.InnerCool -= dt) <= 0)
-                {
-                    s.InnerCool += InnerMs;
-                    Fire(InnerBack, s.Small, 4, Math.PI / 2);
-                }
             }
             else
             {
-                s.MinuteA -= MinuteTurn * dt / 1000;
-                s.HourA -= HourTurn * dt / 1000;
+                s.MinuteA -= s.Dir * MinuteTurn * dt / 1000;
+                s.HourA -= s.Dir * HourTurn * dt / 1000;
                 if ((s.MinuteCool -= dt) <= 0)
                 {
                     s.MinuteCool += MinuteMs;
@@ -1190,7 +1213,7 @@ namespace WorldServer.logic.behaviors
                 if ((s.TickCool -= dt) <= 0)
                 {
                     s.TickCool += TickMs;
-                    s.TickA -= Math.PI / 24;
+                    s.TickA -= s.Dir * Math.PI / 24;
                     Fire(Ticking, s.TickA, 12, Math.PI / 6);
                 }
             }
@@ -1230,23 +1253,17 @@ namespace WorldServer.logic.behaviors
             void Fire(int index, double a, int count = 1, double inc = 0) => Strike.FireFrom(host, host.X, host.Y, index, a, count, inc);
             if (!s.Hands)
             {
-                s.Flower += FlowerTurn * dt / 1000;
-                s.Small += InnerTurn * dt / 1000;
+                s.Flower += s.Dir * FlowerTurn * dt / 1000;
                 if ((s.LoopCool -= dt) <= 0)
                 {
                     s.LoopCool += LoopMs;
                     Fire(Loop, s.Flower, 4, Math.PI / 2);
                 }
-                if ((s.InnerCool -= dt) <= 0)
-                {
-                    s.InnerCool += InnerMs;
-                    Fire(Inner, s.Small, 4, Math.PI / 2);
-                }
             }
             else
             {
-                s.MinuteA += MinuteTurn * dt / 1000;
-                s.HourA += HourTurn * dt / 1000;
+                s.MinuteA += s.Dir * MinuteTurn * dt / 1000;
+                s.HourA += s.Dir * HourTurn * dt / 1000;
                 if ((s.MinuteCool -= dt) <= 0)
                 {
                     s.MinuteCool += MinuteMs;
@@ -1260,7 +1277,7 @@ namespace WorldServer.logic.behaviors
                 if ((s.TickCool -= dt) <= 0)
                 {
                     s.TickCool += TickMs;
-                    s.TickA += Math.PI / 24;
+                    s.TickA += s.Dir * Math.PI / 24;
                     Fire(Ticking, s.TickA, 12, Math.PI / 6);
                 }
             }
@@ -1284,7 +1301,7 @@ namespace WorldServer.logic.behaviors
         // through every hour: the cross of arms turning, and now and then a volley at someone
         private static void Through(Entity host, S s, int dt, Action<int, double, int, double> fire)
         {
-            s.Cross += ArmTurn * dt / 1000;
+            s.Cross += s.Dir * ArmTurn * dt / 1000;
             if ((s.ArmCool -= dt) <= 0)
             {
                 s.ArmCool += ArmMs;
@@ -1302,14 +1319,14 @@ namespace WorldServer.logic.behaviors
             }
         }
 
-        // its last hour: the big flower and the minute hand at once, the minute hand slower and
-        // its needles further apart, rings closing in from the rim, volleys at someone, and the
-        // floor warning in more places (Spots)
+        // its last hour: the flower and the minute hand at once, the minute hand slower and its
+        // needles further apart, rings closing in from the rim, volleys at someone, and the floor
+        // warning in more places (Spots)
         private static void Last(Entity host, S s, int dt)
         {
             void Fire(int index, double a, int count = 1, double inc = 0) => Strike.FireFrom(host, host.X, host.Y, index, a, count, inc);
-            s.Flower += FlowerTurn * dt / 1000;
-            s.MinuteA += MinuteTurn * 0.75 * dt / 1000;
+            s.Flower += s.Dir * FlowerTurn * dt / 1000;
+            s.MinuteA += s.Dir * MinuteTurn * 0.75 * dt / 1000;
             if ((s.LoopCool -= dt) <= 0)
             {
                 s.LoopCool += LoopMs;
@@ -1594,7 +1611,7 @@ namespace WorldServer.logic.behaviors
                         (x, y) = Mirror(p, x, y);
                     if (alone && Across(p, x, y) * s.Side > -0.8f)
                         continue;
-                    Telegraph(host, new Position(x, y), 1.5, 1200, 220, Silver, also: hit => StrikeReflections(host, s, hit, 1.5, 220));
+                    Telegraph(host, new Position(x, y), 1.5, 1200, 165, Silver, also: hit => StrikeReflections(host, s, hit, 1.5, 165));
                 }
             }
             // strikes near someone, and near someone's reflection, each on its own
@@ -1609,7 +1626,7 @@ namespace WorldServer.logic.behaviors
                     spots.Add(Near(r.X, r.Y));
                 }
                 foreach (var at in spots)
-                    Telegraph(host, at, 1.6, 1300, 230, Silver, also: hit => StrikeReflections(host, s, hit, 1.6, 230));
+                    Telegraph(host, at, 1.6, 1300, 173, Silver, also: hit => StrikeReflections(host, s, hit, 1.6, 173));
             }
         }
 

@@ -7,10 +7,14 @@
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>
+	<!-- the Arena's ring, walls, moat and forest as one island in the sky (tools/build_arena_sky.py),
+	     its floor changing shape and size every ten waves (ArenaStages); the Rust client's arena sky
+	     (arena.rs SKY_ARENA) and the island's underside -->
 	<World id="Arena">
-		<Width>124</Width>
-		<Height>127</Height>
-		<MapJM>Dungeons/Admin Arena.jm</MapJM>
+		<Width>132</Width>
+		<Height>135</Height>
+		<MapJM>Dungeons/Arena Sky.jm</MapJM>
+		<Background>13</Background>
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>
@@ -98,6 +102,7 @@
 		<Width>153</Width>
 		<Height>118</Height>
 		<MapJM>Doomed/Elder Davy Jones' Locker.jm</MapJM>
+		<RandomLayout generator="Locker" elder="1"/>
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>
@@ -152,9 +157,7 @@
 		<Height>87</Height>
 		<MapJM>Doomed/Elder Manor.jm</MapJM>
 		<VisibilityType>1</VisibilityType>
-		<RandomLayout corridor="3" passage="4">
-			<Goal>Elder Lord Ruthven</Goal>
-		</RandomLayout>
+		<RandomLayout generator="Manor" elder="1"/>
 		<Dungeon/>
 	</World>
 	<World id="Elder Ocean Trench">

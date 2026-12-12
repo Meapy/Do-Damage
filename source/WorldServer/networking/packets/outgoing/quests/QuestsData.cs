@@ -111,9 +111,12 @@ namespace WorldServer.networking.packets.outgoing.quests
         public int OwnGlow;
         public byte NameFrom;
         public byte GlowFrom;
-        // after them (older clients stop before it): whether the account came first in an ended
-        // Arena season, solo or in a group (the hot pink glow, Shared.database.leaderboard.ArenaFirsts)
+        // after them (older clients stop before it): whether the account came first in Arena
+        // Season 1, solo or in a group (the hot pink glow, Shared.database.leaderboard.ArenaFirsts)
         public bool ArenaFirst;
+        // after it (older clients stop before it): every ended season's glow, its colour, and
+        // whether the account came first in it (glow source LookChoice.GlowArenaOf(season))
+        public List<(byte Season, int Color, bool Held)> ArenaGlows = new List<(byte, int, bool)>();
 
         public override MessageId MessageId => MessageId.QUESTS_DATA;
 
@@ -194,6 +197,13 @@ namespace WorldServer.networking.packets.outgoing.quests
             wtr.Write(NameFrom);
             wtr.Write(GlowFrom);
             wtr.Write(ArenaFirst);
+            wtr.Write((byte)ArenaGlows.Count);
+            foreach (var (season, color, held) in ArenaGlows)
+            {
+                wtr.Write(season);
+                wtr.Write(color);
+                wtr.Write(held);
+            }
         }
     }
 }

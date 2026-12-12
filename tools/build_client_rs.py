@@ -201,6 +201,9 @@ def build_web(release, out, account=None, key=None):
                 .replace("BSK_WASM_BYTES", str(wasm_bytes)).replace("BSK_ASSET_BYTES", str(asset_bytes)))
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
+    # added to a phone's home screen: the app's name, look and icon
+    shutil.copy2(os.path.join(CRATE, "web", "manifest.webmanifest"), os.path.join(out, "manifest.webmanifest"))
+    shutil.copy2(os.path.join(CRATE, "app", "icons", "icon-256.png"), os.path.join(out, "icon-256.png"))
     n = gzip_files(out)
     print(f"{n} files gzipped beside themselves, for the gateway to send compressed")
     print(publish_tool("brotli", "--dir", os.path.abspath(out), "--ext", ",".join(GZIP_TYPES)))

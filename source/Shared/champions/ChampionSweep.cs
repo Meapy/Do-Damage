@@ -88,10 +88,31 @@ namespace Shared.champions
             foreach (var tab in new[] { ChampionTab.WeeklyFame, ChampionTab.WeeklyDungeons })
                 boards[(int)tab] = Rank(_db.SortedSetRangeByRankWithScores(DbChampions.WeekKey(week, tab), 0, -1, Order.Descending)
                     .Select(e => ((int)e.Element, (long)e.Score, 0L)).Where(e => live.ContainsKey(e.Item1)));
+            boards[(int)ChampionTab.HardModeWeek] = ChampionBoards.Rank(HardModeWeek(live, week));
             return new ChampionStandings(DateTime.UtcNow, weekNow, boards);
 
             List<ChampionRanked> Rank(IEnumerable<(int Id, long Value, long Tiebreak)> values) =>
                 ChampionBoards.Rank(values.Select(v => Entry(live, v.Id, v.Value, v.Tiebreak)));
+        }
+
+        // The Hard Mode week's characters (DbHardModeWeek), each its own place, shown as itself (a
+        // fallen one too: it keeps its place). The account's name; the higher id breaks a tie last.
+        private IEnumerable<ChampionRanked> HardModeWeek(Dictionary<int, Account> live, int week)
+        {
+            var top = DbHardModeWeek.Top(_db, week, int.MaxValue).Where(t => live.ContainsKey(t.AccountId)).ToList();
+            var batch = _db.CreateBatch();
+            var looks = top.Select(t => batch.HashGetAsync($"char.{t.AccountId}.{t.CharId}", CharFields)).ToList();
+            batch.Execute();
+            Task.WaitAll(looks.ToArray<Task>());
+            for (var i = 0; i < top.Count; i++)
+            {
+                var c = looks[i].Result;
+                yield return new ChampionRanked
+                {
+                    AccountId = top[i].AccountId, Name = live[top[i].AccountId].Name, Value = top[i].Fame, Tiebreak = -top[i].CharId,
+                    ObjectType = (ushort)Num(c[0]), Skin = (int)Num(c[2]), Tex1 = (int)Num(c[3]), Tex2 = (int)Num(c[4]), Level = (int)Num(c[5]),
+                };
+            }
         }
 
         private static ChampionRanked Entry(Dictionary<int, Account> live, int id, long value, long tiebreak)

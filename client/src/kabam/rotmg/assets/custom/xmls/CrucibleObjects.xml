@@ -1280,9 +1280,9 @@
 			<Index>0x63</Index>
 		</Texture>
 		<SlotType>32</SlotType>
-		<Description>Ferrogrim's own sentinel, folded down for a Mechanic to throw. It fires three iron shards at a time, and every 3 seconds it slams the ground: the enemies round it are struck and their armor broken, and allies beside it are Armored while it holds. It wears down over time, and when its health runs out it blows apart.</Description>
+		<Description>Ferrogrim's own sentinel, folded down for a Mechanic to throw.</Description>
 		<ExtraTooltipData>
-			<EffectInfo name="Slam" description="every 3 secs: 380 to 3.5 sqrs, armor broken for 2 secs; allies within it Armored" />
+			<EffectInfo name="Slam" description="every 3s: 380 within 3.5 tiles, Armor Broken for 2s; allies within it Armored" />
 		</ExtraTooltipData>
 		<Sound>spell/light_heal</Sound>
 		<Usable />
@@ -1306,9 +1306,9 @@
 			<Index>0x64</Index>
 		</Texture>
 		<SlotType>30</SlotType>
-		<Description>A pearl of the Drowned Sanctum's sea. Thrown, it lies in Nerissa's own tide pool, and where it lands the sea answers: three waves roll out from it, each striking your enemies and washing over your allies. Called home, it brings the tide with it.</Description>
+		<Description>A pearl of the Drowned Sanctum's sea. Where it lands, the sea answers.</Description>
 		<ExtraTooltipData>
-			<EffectInfo name="Tide" description="3 waves where it lands, 0.45 secs apart, to 5.5 sqrs: 220 to enemies, heals allies 60" />
+			<EffectInfo name="Tide" description="3 waves where it lands, 0.45s apart, within 5.5 tiles: 220 to enemies, 60 healed to allies" />
 		</ExtraTooltipData>
 		<Sound>spell/fire_spray</Sound>
 		<Usable />
@@ -1331,11 +1331,11 @@
 			<Index>0x65</Index>
 		</Texture>
 		<SlotType>5005</SlotType>
-		<Description>The Forge Tyrant's mortar. Its shell arcs to where you aim and bursts in a crater of slag, and the sky follows it down: four meteors fall round the crater, while the slag burns on in it.</Description>
+		<Description>The Forge Tyrant's mortar. Where its shell lands, the sky follows it down.</Description>
 		<ExtraTooltipData>
-			<EffectInfo name="Shell" description="to 9 sqrs: 750 to 3 sqrs, paralyzed for 1.5 secs" />
-			<EffectInfo name="Meteors" description="4 round it, each 280 to 1.6 sqrs" />
-			<EffectInfo name="Slag" description="90 every 0.5 secs to 2.5 sqrs, for 3 secs" />
+			<EffectInfo name="Shell" description="up to 9 tiles: 750 within 3 tiles, Paralyzed for 1.5s" />
+			<EffectInfo name="Meteors" description="4 round its crater, 280 each within 1.6 tiles" />
+			<EffectInfo name="Slag" description="90 every 0.5s within 2.5 tiles, for 3s" />
 		</ExtraTooltipData>
 		<Sound>weapon/cannon_shot</Sound>
 		<Usable />
@@ -1357,10 +1357,10 @@
 			<Index>0x66</Index>
 		</Texture>
 		<SlotType>37</SlotType>
-		<Description>The Hour Thief's coat, its clock still running. Time stops round you: your enemies slow, you quicken, and the clock's hand sweeps twice round you, cutting all it passes.</Description>
+		<Description>The Hour Thief's coat, its clock still running.</Description>
 		<ExtraTooltipData>
-			<EffectInfo name="Stolen Hours" description="enemies within 6 sqrs slowed and you Speedy for 3 secs" />
-			<EffectInfo name="Clock Hand" description="2 sweeps of 0.8 secs, 320 to each enemy within 6 sqrs a sweep" />
+			<EffectInfo name="Stolen Hours" description="enemies within 6 tiles Slowed, and you Speedy, for 3s" />
+			<EffectInfo name="Clock Hand" description="2 sweeps of 0.8s, 320 to each enemy within 6 tiles a sweep" />
 		</ExtraTooltipData>
 		<Sound>spell/fire_nova</Sound>
 		<Usable />
@@ -1381,14 +1381,14 @@
 		<Class>Equipment</Class>
 		<Item />
 		<Texture>
-			<File>crucible8x8</File>
-			<Index>0x67</Index>
+			<File>communitySprites8x8</File>
+			<Index>0x8</Index>
 		</Texture>
+		<SpriteBy>pooflinger</SpriteBy>
 		<SlotType>28</SlotType>
-		<Description>The Sovereign's own lute, strung with the light of the Apex. Its song keeps time as a lute's does, and its finale is her aria: four verses, each a wider ring of light from you, harder than the last, and the last a great one that breaks armor and drives allies into a fury.</Description>
+		<Description>The Sovereign's own lute, strung with the light of the Apex.</Description>
 		<ExtraTooltipData>
-			<EffectInfo name="Finale" description="the aria: 4 verses, every 0.6 secs, following you: 250 to 6 sqrs, 320 to 7, 400 to 8" />
-			<EffectInfo name="Last Verse" description="700 to 9 sqrs, armor broken for 3 secs; allies within 9 sqrs berserk for 3 secs" />
+			<EffectInfo name="On Use" when="Final Aria · its finale" description="Her aria, in rings of light from you: 4 verses 0.6s apart, following you, 250 within 6 tiles, 320 within 7, 400 within 8; the last 700 within 9 tiles, Armor Broken for 3s, and allies within 9 tiles Berserk for 3s." />
 		</ExtraTooltipData>
 		<Sound>spell/major_heal</Sound>
 		<Usable />

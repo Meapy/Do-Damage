@@ -162,8 +162,9 @@ namespace WorldServer.core.objects
         // the account has a character on a Legends board, as of entering this world: the legend
         // glow and its loot boost (LootBoosts.Legend)
         public bool IsLegend { get; private set; }
-        // in the #1 solo or group run of an ended Arena season (ArenaFirsts): the hot pink glow
-        public bool IsArenaFirst { get; private set; }
+        // the ended Arena seasons whose #1 solo or group run they were in (ArenaFirsts): each
+        // season's glow
+        public int[] ArenaFirstSeasons { get; private set; } = System.Array.Empty<int>();
 
         // the Realm Pass aura worn (StatDataType.Aura; PassTracker sets it)
         private StatTypeValue<int> _aura;
@@ -224,7 +225,8 @@ namespace WorldServer.core.objects
         public int Mana
         {
             get => _mp.GetValue();
-			set => _mp.SetValue(value);
+            // the Scroll of the Ka's clones drink it, and nothing raises it while they're out
+			set => _mp.SetValue(KaHoldsMana(value));
         }
 
         private StatTypeValue<bool> _nameChosen;
@@ -256,6 +258,18 @@ namespace WorldServer.core.objects
         {
             get => _stars.GetValue();
 			set => _stars.SetValue(value);
+        }
+
+        // Hard Mode (HardModeRules, Shared.resources.HardMode): this character's, chosen at creation
+        public bool IsHardMode => Client?.Character?.HardMode ?? false;
+
+        // StatDataType.HardMode, sent to everyone: this character Hard Mode, and the account's star
+        // stage and marks (HardMode.StatValue; Player.Leveling.cs keeps it)
+        private StatTypeValue<int> _hardMode;
+        public int HardModeStat
+        {
+            get => _hardMode.GetValue();
+            set => _hardMode.SetValue(value);
         }
 
         private StatTypeValue<int> _texture1;
@@ -311,6 +325,7 @@ namespace WorldServer.core.objects
             _fame = new StatTypeValue<int>(this, StatDataType.Fame, character.Fame, true);
             _fameGoal = new StatTypeValue<int>(this, StatDataType.FameGoal, 0, true);
             _stars = new StatTypeValue<int>(this, StatDataType.Stars, 0);
+            _hardMode = new StatTypeValue<int>(this, StatDataType.HardMode, 0);
             _guild = new StatTypeValue<string>(this, StatDataType.GuildName, "");
             _guildRank = new StatTypeValue<int>(this, StatDataType.GuildRank, -1);
             _credits = new StatTypeValue<int>(this, StatDataType.Credits, account.Credits, true);
@@ -383,9 +398,9 @@ namespace WorldServer.core.objects
                 UpdateGlow();
             });
 
-            _ = Task.Run(() => ArenaFirsts.Holds(GameServer.Database, AccountId)).ContinueWith(t =>
+            _ = Task.Run(() => ArenaFirsts.Held(GameServer.Database, AccountId)).ContinueWith(t =>
             {
-                IsArenaFirst = t.IsCompletedSuccessfully && t.Result;
+                ArenaFirstSeasons = t.IsCompletedSuccessfully ? t.Result : System.Array.Empty<int>();
                 UpdateGlow();
             });
 
@@ -431,6 +446,7 @@ namespace WorldServer.core.objects
             dmg = GameServer.DamageEvent.Apply(src, dmg);
             var raw = dmg;
             dmg = (int)Stats.GetDefenseDamage(dmg, pierce);
+            dmg = ArenaTaken(dmg);
             dmg = ShieldedDamage(dmg);
             dmg = FrontlineDamage(dmg);
             dmg = WingsGuard(dmg);
@@ -490,6 +506,7 @@ namespace WorldServer.core.objects
 
             // Standardowe pobranie gwiazdek z postępów konta
             Stars = GetStars();
+            HardModeStat = GetHardModeStat(out _);
 
             // staff show a green star: a rank above anyone's (the client's stars::STAFF)
             if (Client.Account.IsAdmin)
@@ -627,6 +644,7 @@ namespace WorldServer.core.objects
                 RelicTick();
                 WardTick(ref time);
                 DuatTick(ref time);
+                ArenaPowersTick(ref time);
                 ChiTick();
                 TributeTick();
                 FrenzyTick();
@@ -760,6 +778,7 @@ namespace WorldServer.core.objects
             stats[StatDataType.Fame] = Fame;
             stats[StatDataType.FameGoal] = FameGoal;
             stats[StatDataType.Stars] = Stars;
+            stats[StatDataType.HardMode] = HardModeStat;
             stats[StatDataType.GuildName] = Guild;
             stats[StatDataType.GuildRank] = GuildRank;
             stats[StatDataType.NameChosen] = (Client.Account?.NameChosen ?? NameChosen) ? 1 : 0;

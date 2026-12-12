@@ -563,7 +563,7 @@
 		<BagType>4</BagType>
 		<FameBonus>5</FameBonus>
 		<MpCost>90</MpCost>
-		<Activate range="9" amount="350">HealNova</Activate>
+		<Activate range="9" amount="262">HealNova</Activate>
 	</Object>
 	<Object type="0xD026" id="Helm of the Holy Warrior">
 		<Class>Equipment</Class>
@@ -626,7 +626,7 @@
 			<Index>0x97</Index>
 		</Texture>
 		<SlotType>21</SlotType>
-		<Description>A devilish orb that traps your foes in the 1940s for 9 seconds!</Description>
+		<Description>A devilish orb that traps your foes in the 1940s!</Description>
 		<ActivateOnEquip stat="26" amount="3">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="27" amount="3">IncrementStat</ActivateOnEquip>
 		<Usable />
@@ -824,7 +824,7 @@
 		<BagType>4</BagType>
 		<FameBonus>6</FameBonus>
 		<MpCost>95</MpCost>
-		<Activate range="10" amount="400">HealNova</Activate>
+		<Activate range="10" amount="300">HealNova</Activate>
 	</Object>
 	<Object type="0xD032" id="Helm of the Leviathan General">
 		<Class>Equipment</Class>
@@ -916,7 +916,7 @@
 		<BagType>4</BagType>
 		<FameBonus>6</FameBonus>
 		<MpCost>150</MpCost>
-		<Activate radius="7.5" totalDamage="2250" condEffect="Sick" condDuration="6" duration="8" throwRange="28">PoisonGrenade</Activate>
+		<Activate radius="7.5" totalDamage="2930" condEffect="Sick" condDuration="6" duration="8" throwRange="28">PoisonGrenade</Activate>
 	</Object>
 	<Object type="0xD036" id="Super Elixir">
 		<DisplayId>Super Elixir of Magic</DisplayId>
@@ -990,7 +990,7 @@
 		<Activate effect="Invisible" duration="3">ConditionEffectSelf</Activate>
 		<Cooldown>3.5</Cooldown>
 		<ExtraTooltipData>
-			<EffectInfo name="" description="Only usable once you&apos;ve been visible for 0.5 secs"/>
+			<EffectInfo name="" description="Only usable once you've been visible for 0.5s"/>
 		</ExtraTooltipData>
 	</Object>
 	<Object type="0xD039" id="Scepter of Vorv">
@@ -1068,7 +1068,7 @@
 		<MpCost>125</MpCost>
 		<Cooldown>2</Cooldown>
 		<Activate amount="2" duration="5" radius="3">ArmorShred</Activate>
-		<Activate radius="3" totalDamage="500" condEffect="Dazed" condDuration="5" duration="1">PoisonGrenade</Activate>
+		<Activate radius="3" totalDamage="650" condEffect="Dazed" condDuration="5" duration="1">PoisonGrenade</Activate>
 	</Object>
 	<Object type="0xD03D" id="Crossbow of Earthen Power">
 		<Class>Equipment</Class>
@@ -1078,9 +1078,7 @@
 			<Index>0x113</Index>
 		</Texture>
 		<SlotType>3</SlotType>
-		<Description>
-      A crossbow built from the ground that Oryx walked on.
-    </Description>
+		<Description>A crossbow built from the ground that Oryx walked on.</Description>
 		<RateOfFire>1</RateOfFire>
 		<Sound>weapon/golden_bow</Sound>
 		<Projectile>
@@ -4580,7 +4578,7 @@
 		<BagType>4</BagType>
 		<FameBonus>6</FameBonus>
 		<MpCost>170</MpCost>
-		<Activate radius="5" totalDamage="1350" duration="3" throwRange="28">PoisonGrenade</Activate>
+		<Activate radius="5" totalDamage="1760" duration="3" throwRange="28">PoisonGrenade</Activate>
 	</Object>
 	<Object type="0xD0F6" id="Platinum Wand">
 		<Class>Equipment</Class>
@@ -4615,7 +4613,7 @@
 			<Index>0x80</Index>
 		</Texture>
 		<SlotType>1</SlotType>
-		<Description>Forged for the Frozen Court from platinum that never warms. Its slash cleaves through every foe in its path, flanked by two shards of rime that slow whatever they strike.</Description>
+		<Description>Forged for the Frozen Court from platinum that never warms.</Description>
 		<RateOfFire>1</RateOfFire>
 		<Sound>weapon/glass_sword</Sound>
 		<Projectile>
@@ -4637,7 +4635,7 @@
 			<ParticleTrail intensity="0.05" lifetimeMS="75">0xDEFFF7</ParticleTrail>
 		</Projectile>
 		<ExtraTooltipData>
-			<EffectInfo name="Rime Shards" description="Two frost shards flank each slash for 35-50 each, slowing what they hit for 1.5 seconds" />
+			<EffectInfo name="On Shoot" when="Rime Shards" description="Two frost shards flank each slash for 35–50 each, Slowing what they hit for 1.5s."/>
 		</ExtraTooltipData>
 		<BagType>6</BagType>
 		<FameBonus>5</FameBonus>
@@ -4675,7 +4673,7 @@
 		</Texture>
 		<ScaleValue>3</ScaleValue>
 		<SlotType>1</SlotType>
-		<Description>A fatal sword enchanted with the black magic of the dark mages. Its strikes now and then tear loose a small dark orb that zaps whatever is near.</Description>
+		<Description>A fatal sword enchanted with the black magic of the dark mages.</Description>
 		<RateOfFire>1.33</RateOfFire>
 		<Sound>weapon/glass_sword</Sound>
 		<Projectile>
@@ -4689,7 +4687,7 @@
 		<Secret />
 		<OnPlayerShootActivate cooldown="2" objectId="Dark Enchantment Orb" proc="0.15">Pet</OnPlayerShootActivate>
 		<ExtraTooltipData>
-			<EffectInfo name="Dark Orb" description="Each shot: a 15% chance (at most every 2 seconds) of a dark orb that zaps the nearest enemy for 220-280 every 0.5 seconds for 4 seconds" />
+			<EffectInfo name="On Shoot" when="Dark Orb · 15% chance · 2s cooldown" description="A dark orb zaps the nearest enemy for 220–280 every 0.5s for 4s."/>
 		</ExtraTooltipData>
 		<BagType>6</BagType>
 		<ActivateOnEquip stat="26" amount="10">IncrementStat</ActivateOnEquip>
@@ -4876,7 +4874,10 @@
 		<SlotType>6</SlotType>
 		<Soulbound />
 		<Tier>16</Tier>
-		<Description>Leather cut from the open sky over Oryx's Elysium, light as a cloud and as hard to strike. Oryx the Ascended God drops it, and the Divine Forge makes it from a T15 leather armour and an Ascended Armor Shard.</Description>
+		<Description>Leather cut from the open sky over Oryx's Elysium, light as a cloud and as hard to strike.</Description>
+		<ExtraTooltipData>
+			<EffectInfo name="Drop location" description="Oryx the Ascended God; or the Divine Forge, from a T15 leather armor and an Ascended Armor Shard"/>
+		</ExtraTooltipData>
 		<ActivateOnEquip stat="21" amount="24">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="28" amount="8">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="22" amount="5">IncrementStat</ActivateOnEquip>
@@ -4894,7 +4895,10 @@
 		<SlotType>7</SlotType>
 		<Soulbound />
 		<Tier>16</Tier>
-		<Description>Plate forged for the Ascended God's own guard, purple steel trimmed in gold. Oryx the Ascended God drops it, and the Divine Forge makes it from a T15 heavy armour and an Ascended Armor Shard.</Description>
+		<Description>Plate forged for the Ascended God's own guard, purple steel trimmed in gold.</Description>
+		<ExtraTooltipData>
+			<EffectInfo name="Drop location" description="Oryx the Ascended God; or the Divine Forge, from a T15 heavy armor and an Ascended Armor Shard"/>
+		</ExtraTooltipData>
 		<ActivateOnEquip stat="21" amount="31">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="0" amount="85">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="26" amount="9">IncrementStat</ActivateOnEquip>
@@ -4912,7 +4916,10 @@
 		<SlotType>14</SlotType>
 		<Soulbound />
 		<Tier>16</Tier>
-		<Description>Woven for the priests of Oryx's last temple, it hums with the light of the Elysium. Oryx the Ascended God drops it, and the Divine Forge makes it from a T15 robe and an Ascended Armor Shard.</Description>
+		<Description>Woven for the priests of Oryx's last temple, it hums with the light of the Elysium.</Description>
+		<ExtraTooltipData>
+			<EffectInfo name="Drop location" description="Oryx the Ascended God; or the Divine Forge, from a T15 robe and an Ascended Armor Shard"/>
+		</ExtraTooltipData>
 		<ActivateOnEquip stat="20" amount="7">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="21" amount="19">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="27" amount="9">IncrementStat</ActivateOnEquip>
@@ -4994,7 +5001,7 @@
 		<BagType>6</BagType>
 		<FameBonus>6</FameBonus>
 		<MpCost>250</MpCost>
-		<Activate radius="7.5" totalDamage="3000" condEffect="Curse" condDuration="6" duration="10" throwRange="28">PoisonGrenade</Activate>
+		<Activate radius="7.5" totalDamage="3900" condEffect="Curse" condDuration="6" duration="10" throwRange="28">PoisonGrenade</Activate>
 		<Activate amount="4" duration="12" radius="6">ArmorShred</Activate>
 		<Activate effect="Silenced" duration="2">ConditionEffectSelf</Activate>
 	</Object>
@@ -5269,7 +5276,7 @@
 		</Texture>
 		<Tier>7</Tier>
 		<SlotType>5000</SlotType>
-		<Description>Jaws dragged up from where no light reaches. What rises with them has never been seen whole. The Maw of the Deep: a fin cuts through the ground to where you aim, striking all in its way, and a shark bursts up there and bites everything near, twice as hard on the Bloodied (under half their health). You feed on each one bitten, and every bite works you into a Frenzy. With a full Frenzy, the shark that rises is a Megalodon.</Description>
+		<Description>Jaws dragged up from where no light reaches. What rises with them has never been seen whole.</Description>
 		<Activate maxDistance="8" radius="3.25" totalDamage="340" impactDamage="590" amount="50">DeepMaw</Activate>
 		<Sound>spell/magic_nova</Sound>
 		<ActivateOnEquip stat="26" amount="3">IncrementStat</ActivateOnEquip>
@@ -7333,7 +7340,7 @@
 			<Price>20</Price>
 		</Shop>
 		<MpCost>150</MpCost>
-		<Activate amount="300" range="8">HealNova</Activate>
+		<Activate amount="225" range="8">HealNova</Activate>
 		<Activate effect="Invisible" duration="3">ConditionEffectSelf</Activate>
 	</Object>
 	<Object type="0xD183" id="Tome of Speed">
@@ -7356,7 +7363,7 @@
 			<Price>20</Price>
 		</Shop>
 		<MpCost>110</MpCost>
-		<Activate amount="250" range="7">HealNova</Activate>
+		<Activate amount="188" range="7">HealNova</Activate>
 		<Activate effect="Speedy" duration="4.5">ConditionEffectSelf</Activate>
 	</Object>
 	<Object type="0xD184" id="Tome of Poison">
@@ -7378,7 +7385,7 @@
 			<Price>20</Price>
 		</Shop>
 		<MpCost>110</MpCost>
-		<Activate radius="5" totalDamage="1035" duration="4.5" impactDamage="230">PoisonGrenade</Activate>
+		<Activate radius="5" totalDamage="1350" duration="4.5" impactDamage="280">PoisonGrenade</Activate>
 	</Object>
 	<Object type="0xD185" id="Doomie Staff">
 		<DisplayId>Staff of Someone</DisplayId>
@@ -8320,7 +8327,7 @@
 		</Texture>
 		<SlotType>130</SlotType>
 		<Tier>7</Tier>
-		<Description>The Nexus fountains' water, flowing through your fists. Flow to where you aim, striking all in your way, and burst like a fountain where you land, healing your friends. Every Chi your punches have built makes the burst stronger.</Description>
+		<Description>The Nexus fountains' water, flowing through your fists.</Description>
 		<Sound>spell/major_heal</Sound>
 		<ActivateOnEquip stat="26" amount="3">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="27" amount="3">IncrementStat</ActivateOnEquip>
@@ -8348,7 +8355,7 @@
 		<BagType>4</BagType>
 		<FameBonus>5</FameBonus>
 		<MpCost>125</MpCost>
-		<Activate radius="6.875" totalDamage="1650" duration="8" throwRange="28">PoisonGrenade</Activate>
+		<Activate radius="6.875" totalDamage="2150" duration="8" throwRange="28">PoisonGrenade</Activate>
 	</Object>
 	<Object type="0xD1B0" id="Dagger of the Mallard King">
 		<Class>Equipment</Class>
@@ -8381,9 +8388,10 @@
 		<Class>Equipment</Class>
 		<Item />
 		<Texture>
-			<File>drRedLootBag</File>
-			<Index>0x02</Index>
+			<File>communitySprites8x8</File>
+			<Index>0xb</Index>
 		</Texture>
+		<SpriteBy>pooflinger</SpriteBy>
 		<SlotType>17</SlotType>
 		<Description>A staff made from the wood of the Elder Tree, embued with the essence of nature.</Description>
 		<RateOfFire>1</RateOfFire>
@@ -9118,7 +9126,7 @@
 			<Index>0x142</Index>
 		</Texture>
 		<SlotType>17</SlotType>
-		<Description>Raised over Oryx&apos;s Elysium in his last stand, it fires the holy bolts of the Ascended God, two weaving about a third that flies straight, all ignoring defense, and now and then calls one of his halos to circle its bearer.</Description>
+		<Description>Raised over Oryx's Elysium in his last stand, it fires the holy bolts of the Ascended God.</Description>
 		<RateOfFire>0.5075</RateOfFire>
 		<Sound>weapon/wand_of_death</Sound>
 		<Projectile>
@@ -9143,7 +9151,7 @@
 		</Projectile>
 		<OnPlayerShootActivate cooldown="6" objectId="Elysian Halo" proc="0.1">Pet</OnPlayerShootActivate>
 		<ExtraTooltipData>
-			<EffectInfo name="Halo" description="Each shot: a 10% chance (at most every 6 seconds) of a halo that circles you for 5 seconds, firing two Holy Orbs at the nearest enemy every second for 120-150 each" />
+			<EffectInfo name="On Shoot" when="Halo · 10% chance · 6s cooldown" description="A halo circles you for 5s, firing two Holy Orbs at the nearest enemy every second for 120–150 each."/>
 		</ExtraTooltipData>
 		<BagType>6</BagType>
 		<FameBonus>5</FameBonus>
@@ -10139,9 +10147,10 @@
 		<Class>Equipment</Class>
 		<Item />
 		<Texture>
-			<File>drLofiObj5</File>
-			<Index>0x17e</Index>
+			<File>communitySprites8x8</File>
+			<Index>0xd</Index>
 		</Texture>
+		<SpriteBy>Trenchant</SpriteBy>
 		<SlotType>6</SlotType>
 		<Description>Light armor crafted from the hard-as-steel leafy sclaes of a Elder Leaf Dragon.</Description>
 		<ActivateOnEquip stat="21" amount="24">IncrementStat</ActivateOnEquip>

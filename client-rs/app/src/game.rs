@@ -156,6 +156,10 @@ pub struct Game {
     pub arena_fight: Option<bsk_proto::ArenaRound>,
     /// The Crucible's climb, once its first message comes in this world (`crucible.rs`).
     pub crucible: Option<crate::crucible::Climb>,
+    /// The Arena's stage and a shift on its way (Season 3, `arena.rs`).
+    pub arena_ring: crate::arena::Ring,
+    /// The Arena's pickups and powers (Season 3, `arenapowers.rs`).
+    pub arena_powers: crate::arenapowers::Powers,
     pub arena_next: Option<bsk_proto::ArenaRound>,
     pub arena_banner: Option<(bsk_proto::ArenaRound, i32)>,
     /// Staff's `/autoaim`: shots go at the nearest enemy. Only the server turns it on, with a line
@@ -212,6 +216,8 @@ pub struct Game {
     merchant_talk: std::collections::HashMap<i32, (i32, usize)>,
     /// When the ability (Space) can be used again (`Player.nextAltAttack_`).
     next_ability: i32,
+    /// Whether we're a Bard, or hear one's song: the lute's recordings are wanted (`lute.rs`).
+    bard: bool,
     /// When our Bard may play the next note of a song (`use_ability`).
     next_note: i32,
     /// When we were last invisible: a plane walk (a teleport that makes us invisible) waits until we've been seen
@@ -517,6 +523,8 @@ impl Game {
             arena_next: None,
             arena_banner: None,
             crucible: None,
+            arena_ring: Default::default(),
+            arena_powers: Default::default(),
             auto_aim: false,
             show_displays: false,
             particles: Default::default(),
@@ -544,6 +552,7 @@ impl Game {
             merchant_talk: Default::default(),
             next_ability: 0,
             next_note: 0,
+            bard: false,
             last_invisible: i32::MIN / 2,
             counts: Default::default(),
             chat: Vec::new(),
@@ -808,6 +817,8 @@ impl Game {
                 self.arena_fight = None;
                 self.arena_next = None;
                 self.crucible = None;
+                self.arena_ring = Default::default();
+                self.arena_powers = Default::default();
                 self.arena_banner = None;
                 self.pings.clear();
                 self.show_displays = info.show_displays;
@@ -1052,6 +1063,7 @@ impl Game {
                 self.add_chat(&t.name, &t.recipient, &t.text, t.name_color, t.text_color, t.num_stars, now);
                 if let Some(line) = self.chat.last_mut() {
                     line.title = t.title.unwrap_or(0);
+                    line.hard = t.hard.unwrap_or(0);
                 }
             }
             // GameServerConnection.onText: a balloon over the speaker, coloured by who it is.
@@ -1286,6 +1298,8 @@ impl Game {
                     self.arena_fight = Some(r.clone());
                     self.arena_banner = Some((r.clone(), now));
                 }
+                // the ring shifts to a new stage, or the stage it stands in now (Season 3)
+                crate::arena::kind::SHIFT | crate::arena::kind::STAGE => self.arena_ring.on_message(r, now),
                 // an Empowered boss rises, a boss rush's next boss: a banner of its own
                 _ => self.arena_banner = Some((r.clone(), now)),
             },
@@ -1337,6 +1351,10 @@ impl Game {
                 // percent in `object_type` / 32): kept for our hits' numbers, however faint other
                 // players' effects are drawn
                 let look = e.pos2.y.round() as i32;
+                // the Arena's pickups and powers (`arenapowers.rs`): not the particles'
+                if self.arena_powers.on_effect(e, world, now) {
+                    return;
+                }
                 if e.effect_type == 41 && (look == 30 || look == 32 || look == 85) {
                     let id = e.target_object_id;
                     self.forcefields.retain(|f| f.0 != id);
@@ -1420,6 +1438,7 @@ impl Game {
             text_color,
             stars,
             title: 0,
+            hard: 0,
             at: now,
             reply: matches!(name, "" | "&" | "*Help*" | "*Error*") && now.saturating_sub(self.asked_at) <= REPLY_MS,
         });
@@ -1539,6 +1558,9 @@ impl Game {
         let Some(world) = &mut self.world else { return };
         // standing in Ascendants' forcefields: their percentages off each hit, stacked at half each
         self.forcefields.retain(|f| now < f.4);
+        // the Arena's powers' time, and our Gambler's Skull: twice every hit (`Player.ArenaTaken`)
+        self.arena_powers.tidy(world, now);
+        let gambling = self.arena_powers.gambling(world, now);
         let shield = world.player().map_or(0, |p| {
             bsk_world::combat::stacked_shield(self.forcefields.iter().filter(|f| (p.x - f.1).hypot(p.y - f.2) <= f.3).map(|f| f.5))
         });
@@ -1555,6 +1577,7 @@ impl Game {
         // a Vaelith's folded wings take their share off after that (`particles/judgement.rs`)
         let guard = world.player().and_then(|p| p.stat_int(bsk_proto::stat::WINGS)).map_or(0, |w| crate::particles::judgement::wings_parts(w).2);
         let taken = |damage: i32| {
+            let damage = if gambling && damage > 0 { damage * 2 } else { damage };
             let d = bsk_world::combat::shielded(damage, shield);
             let d = if front { bsk_world::combat::frontline(d) } else { d };
             bsk_world::combat::shielded(d, guard)
@@ -1650,6 +1673,7 @@ impl Game {
         if let Some(world) = &mut self.world {
             self.particles.impacts(world);
             self.particles.update(world, now, dt);
+            self.bard = self.particles.singing() || world.player().is_some_and(|me| data.objects.get(&me.object_type).is_some_and(|d| d.id == "Bard"));
             let everywhere = crate::petals::map_strength(self.session.map.as_ref().map_or("", |m| m.name.as_str()));
             let snow = world.background == crate::aurorasky::SKY_WINTER;
             self.petals.update(world, data, now, dt, everywhere, snow);
@@ -1812,7 +1836,11 @@ impl Game {
         let id = me.id;
         let Some(xml) = data.objects.get(&(item as u16)).map(|d| &d.xml) else { return };
         // a tempered Realmforged ability costs a mana point less a rank (`RealmLines.MpCost`)
-        let cost = if xml.has("Realmforged") {
+        // (nothing under the Arena's Overcharge, `arenapowers.rs`)
+        let overcharged = self.world.as_ref().is_some_and(|w| self.arena_powers.overcharged(w, now));
+        let cost = if overcharged {
+            0
+        } else if xml.has("Realmforged") {
             bsk_data::realm::mp_cost(xml.int("MpCost", 0), bsk_data::realm::temper(me.stat_str(123).unwrap_or("")))
         } else {
             xml.int("MpCost", 0)
@@ -1836,9 +1864,13 @@ impl Game {
                 use_type: 1,
             };
             self.send(msg.into());
+            // heard at once, in time or not (`particles/ballad.rs`, `lute.rs`)
+            if let Some(world) = &self.world {
+                self.particles.ballad_press(world, now);
+            }
             return;
         }
-        if now < self.next_ability {
+        if now < self.next_ability && !overcharged {
             return;
         }
         // Player.useAltWeapon: an error, or not enough mana.
@@ -1906,6 +1938,11 @@ impl Game {
     /// The remaining client-side ability cooldown, in milliseconds.
     pub fn ability_cooldown_remaining(&self, now: i32) -> i32 {
         self.next_ability.saturating_sub(now).max(0)
+    }
+
+    /// Whether the Bard's lute may be heard soon: we're a Bard, or a song plays near.
+    pub fn bard_near(&self) -> bool {
+        self.bard
     }
 
     /// Whether a held ability's key is down (`use_ability` started a `MultiPhase` one).
@@ -2153,7 +2190,9 @@ impl Game {
             Act::Order { item, price, qty, hours, gold } => {
                 bsk_proto::MarketDeal { action: 5, id: item as i32, amount: price, slot: 0, qty, hours, currency: if gold { 0 } else { 1 } }.into()
             }
-            Act::Fill(id, slot, price) => bsk_proto::MarketDeal { slot, ..deal(6, id, price) }.into(),
+            Act::Fill(id, crate::market::Pick::Inv(slot), price) => bsk_proto::MarketDeal { slot, ..deal(6, id, price) }.into(),
+            // 10 (2.7.3 servers): from vault chest `qty`'s slot
+            Act::Fill(id, crate::market::Pick::Vault(chest, slot), price) => bsk_proto::MarketDeal { slot, qty: chest as i16, ..deal(10, id, price) }.into(),
             Act::CancelOrder(id) => deal(7, id, 0).into(),
             Act::Prices(item) => deal(8, item as i32, 0).into(),
             Act::Bids(id) => deal(9, id, 0).into(),
@@ -2203,7 +2242,12 @@ impl Game {
 
     /// Ask the Pen Keeper, or have him act (`PetPenActHandler.cs`).
     pub fn pet_pen(&mut self, action: u8, slot: u8) {
-        self.send(bsk_proto::PetPenAct { action, slot }.into());
+        self.send(bsk_proto::PetPenAct { action, slot, slots: bsk_proto::Rest::default() }.into());
+    }
+
+    /// Feed the pet everything in these inventory slots at once (`petpen::FEED_MANY`).
+    pub fn pet_feed(&mut self, slots: Vec<u8>) {
+        self.send(bsk_proto::PetPenAct { action: crate::petpen::FEED_MANY, slot: slots.len() as u8, slots: bsk_proto::Rest(slots) }.into());
     }
 
     /// Ask what our death would pay now (the Records' Death fame), answered by `DeathFame`.

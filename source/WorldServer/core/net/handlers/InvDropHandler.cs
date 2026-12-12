@@ -81,6 +81,18 @@ namespace WorldServer.core.net.handlers
             var item = con.Inventory[slot.SlotId];
             var data = con.Inventory.Data[slot.SlotId];
 
+            // Hard Mode: nothing leaves storage for it, and a sealed item stays while its character
+            // lives (HardModeRules)
+            if (con is Entity store && HardModeRules.IsStorage(store) &&
+                (player.IsHardMode || HardModeRules.SealHolds(player, data)))
+            {
+                player.SendError(player.IsHardMode ? HardModeRules.NoTake : HardModeRules.Sealed);
+                player.Client.SendPacket(new InvResult() { Result = 1 });
+                return;
+            }
+            if (con is Entity dropStore && HardModeRules.IsStorage(dropStore))
+                data = HardModeRules.Unseal(data);
+
             if (con is GiftChest)
             {
                 var trans = player.GameServer.Database.Conn.CreateTransaction();
@@ -95,11 +107,13 @@ namespace WorldServer.core.net.handlers
             }
 
             // admin and OP items, and Oryx 5's own gear (the Enthroned items): in a bag only its owner sees
-            var isSoulbound = item.Untradeable || item.Ascended;
+            // ... and everything a Hard Mode character drops, in a bag it alone takes from
+            var isSoulbound = item.Untradeable || item.Ascended || player.IsHardMode;
             var container = new Container(player.GameServer, isSoulbound ? soulBag : normBag, 60000, true);
 
             if (isSoulbound) //TODOS LOS ITEMS SE DROPEAN EN SOULBOUND BAG
                 container.BagOwners = [player.AccountId];
+            container.BagChar = HardModeRules.BagCharFor(player);
 
             // init container
             container.Inventory[0] = item;

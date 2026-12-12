@@ -1,0 +1,65 @@
+---
+title: Hard Mode
+nav: 4
+section: Start here
+icon: Iron Sentinel
+summary: Hard Mode characters in Do Damage: self-found, nothing out of the vault, death final. What they give up, what they earn, the marks they put on your star and the weekly top 10.
+---
+A **Hard Mode** character plays with what it finds. Nothing comes to it from other players or from
+your other characters, and when it dies it's gone for good. In return its fame is worth more, and
+its star shows what it did.
+
+Switch **Normal** to **Hard Mode** above **Create** when you make a character. It can never be
+changed. Its card has a red edge, and the **Hard Mode** filter on the character list shows only them.
+
+## The rules
+
+| Rule | What it means |
+|---|---|
+| No trading | It can't trade, and nobody can trade with it |
+| No Marketplace, no shops | It can browse, not buy. Vault chests and guild hall upgrades are the exception |
+| Its own bags only | It takes only from bags its own kills dropped or it dropped itself. What it drops goes into a bag only it can open |
+| Nothing out of storage | Nothing comes out of your vault, gift chest, potion storage or the guild vault. Potions can still go **in** to potion storage |
+| Eight vault slots | It may keep 8 items in your vault, **sealed** with a red padlock: nobody takes them out while it lives. When it dies, they're free for your other characters |
+| Pets at half | Its pet's shots, heals and help are half as strong |
+| Death is final | Resurrection amulets and Guardian Angel don't save it (and aren't used up) |
+| No way home | The Crucible and the Arena send other characters back to the Nexus when they fall. A Hard Mode character dies there for good (no Gilded save either), and is warned as it arrives |
+
+## What it earns
+
+- **Fame at death x1.5**, the last line on the death screen.
+- **White bags twice as likely:** every white-bag item has double its chance, before your loot boosts.
+- **A better [death spin](how-to-play.html#the-death-spin):** a tier higher, at any fame.
+- **A death worth hearing about:** at level 20, or with 200 fame, it's announced to the server.
+
+## Marks and your star
+
+Each class has five **marks**, earned at **200, 1,500, 4,000, 8,000 and 20,000** base fame on a
+Hard Mode character of that class, as it goes, and kept when it dies. Marks never change your
+star's colour. They change its shape, for everyone to see:
+
+| You have | Your star |
+|---|---|
+| Any mark | a rim round it |
+| All five marks of a class | five spikes between its points: **Ironclad** |
+| Every class at 8,000 | a crown over its points |
+| Every class at 20,000 | a light running round its edges: **Unbroken** |
+
+The rim, spikes and crown are drawn in a metal that climbs with your share of every mark there is:
+**Iron**, then **Bronze** at 10%, **Silver** at 30%, **Gold** at 60% and **Platinum** with every
+mark of every class. Every metal you reach is a dye for **any** of your characters:
+`/hardmode dye <metal>` (add `clothing` or `accessory` to dye only one); `/hardmode dye` lists
+the metals you have and what the next needs.
+
+## Quests, boards and legends
+
+- The [quest log](quests.html) draws an account that plays Hard Mode one **Hard Mode quest** a day,
+  a week and a month, paying more than the ordinary ones, and the **Hard Mode** achievements count
+  all your Hard Mode characters together.
+- **The weekly top 10:** the ten Hard Mode characters that earn the most fame in a week are paid
+  gold when it ends (100, 75, 75, 50, 50, 40, 30, 20, 10 and 10). A character that dies keeps its
+  place. The **Hard Mode Week** board in the [Hall of Champions](champions.html) shows them, and
+  `/hardmode` shows this week's board, last week's winners, your place and your vault slots used.
+- **Legends:** a dead Hard Mode character's fame goes on the **Hard Mode** tab of Legends. The
+  website's home page shows the top 10 as the **Hall of Iron**, and the Discord's **#hall-of-iron**
+  posts every Hard Mode character that falls with 1,500 base fame or more.

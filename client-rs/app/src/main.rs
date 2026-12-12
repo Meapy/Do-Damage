@@ -14,6 +14,8 @@ mod goldsale;
 mod connected;
 mod crosshair;
 mod crucible;
+mod arena;
+mod arenapowers;
 mod aurorasky;
 mod cruciblesky;
 mod crawl;
@@ -28,7 +30,9 @@ mod ground;
 mod hud;
 mod i18n;
 mod islands;
+mod itemtip;
 mod login;
+mod lute;
 mod forge;
 mod quests;
 mod market;
@@ -57,6 +61,7 @@ mod voidsky;
 mod text;
 mod textedit;
 mod theme;
+mod touch;
 #[cfg(not(target_arch = "wasm32"))]
 mod update;
 mod vault;
@@ -226,6 +231,8 @@ struct App {
     mouse_fixed: bool,
     /// `--mouse-script` (tests): (ms after joining, down/up/move, where), oldest first.
     mouse_script: Vec<(i32, MouseStep, (f64, f64))>,
+    /// `--fingers` (tests): (ms after joining, the change, which finger, where), oldest first.
+    finger_script: Vec<(i32, touch::Phase, u64, (f64, f64))>,
     map_colors: hud::MapColors,
     hud: hud::HudState,
     /// The pointer is hidden for the crosshair.
@@ -235,8 +242,13 @@ struct App {
     /// The screens before the game.
     front: screens::Front,
     endpoint: Option<login::Endpoint>,
-    /// The signed-in account's email and password.
+    /// The signed-in account's email and password, or the sign-in token kept for it.
     account: Option<(String, String)>,
+    /// `account` holds a sign-in token (the remembered login's), not a password.
+    signed_in_with_token: bool,
+    /// "Remember me": the sign-in token asked for this sign-in (once), and the email it's for.
+    token_asked: bool,
+    token_request: Option<(String, Pending<bsk_net::http::Response>)>,
     /// Signed in from --credentials (a test): the remembered login is left as it is.
     test_login: bool,
     /// Signed in with this device's guest login (`login::guest_login`).
@@ -371,6 +383,26 @@ struct App {
     /// from F11 puts it in the other.
     #[cfg(not(target_arch = "wasm32"))]
     fullscreen_applied: Option<bool>,
+    /// Playing by touch: the fingers, the controls and the phone layout (`touch.rs`).
+    touch: touch::Touch,
+    /// The touch controls are up this frame (in a world, nothing open over it).
+    touch_controls: bool,
+    /// Binds the touch buttons pressed since the last frame.
+    touch_binds: Vec<options::Bind>,
+    /// `--touch` (desktop tests): play by touch, the window's touches taken as fingers.
+    touch_test: bool,
+    /// Where the last ability cast by touch went (world x, y, angle), for a held one's release.
+    touch_ability_at: Option<(f64, f64, f64)>,
+    /// The camera's turn by the minimap since the last frame (radians), and a double tap there.
+    touch_turn: f64,
+    touch_turn_reset: bool,
+    /// The screen the menus' page was last scrolled on (another starts at the top).
+    page_screen: Option<screens::Screen>,
+    /// The longest the ability's cooldown has been since it was last ready (its pie's whole).
+    ability_cd_max: i32,
+    /// The renderer draws at this share of the window's pixels (phones: `render_scale`); the
+    /// mouse and fingers are scaled to it.
+    input_k: f64,
 }
 
 /// Open the window of the NPC we stand by. True for the character changer: back to the
@@ -386,10 +418,11 @@ fn guild_register_price(world: &bsk_world::World, data: &bsk_data::GameData) -> 
 }
 
 /// What the Collection's and the Pen Keeper's windows ask of the server.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone)]
 enum KeeperAct {
     Collection,
     PetPen(u8, u8),
+    PetFeed(Vec<u8>),
     /// The Scrying Glass's big view.
     Glass,
 }
@@ -828,7 +861,7 @@ fn apply_action(game: &mut Game, panel: &hud::Panel, action: hud::Action, now: i
         Action::Button(Button::VisitYes) => game.answer_visit(true),
         Action::Button(Button::VisitNo) => game.answer_visit(false),
         Action::Button(Button::Member(_)) => {}
-        Action::Button(Button::Page(_) | Button::Npc(_) | Button::Quests | Button::Pass | Button::Vault | Button::Zoom(_) | Button::CardTab(_) | Button::DeathFame | Button::History | Button::HistoryBoss(_)) => {}
+        Action::Button(Button::Page(_) | Button::Npc(_) | Button::Quests | Button::Pass | Button::Vault | Button::Zoom(_) | Button::CardTab(_) | Button::Card | Button::DeathFame | Button::History | Button::HistoryBoss(_)) => {}
     }
     None
 }
@@ -872,6 +905,36 @@ fn mouse_script_arg() -> Vec<(i32, MouseStep, (f64, f64))> {
                     _ => return None,
                 };
                 Some((ms.parse().ok()?, kind, (x.parse().ok()?, y.parse().ok()?)))
+            })
+            .collect();
+        steps.sort_by_key(|s| s.0);
+        steps
+    }
+    #[cfg(target_arch = "wasm32")]
+    Vec::new()
+}
+
+/// `--fingers "down@ms:id:x,y;move@ms:id:x,y;up@ms:id:x,y"` (desktop tests, with `--touch`):
+/// fingers on the screen, timed as `--mouse-script` is, in window pixels.
+fn finger_script_arg() -> Vec<(i32, touch::Phase, u64, (f64, f64))> {
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let args: Vec<String> = std::env::args().collect();
+        let Some(script) = args.iter().position(|a| a == "--fingers").and_then(|i| args.get(i + 1)) else { return Vec::new() };
+        let mut steps: Vec<_> = script
+            .split(';')
+            .filter_map(|step| {
+                let (kind, rest) = step.trim().split_once('@')?;
+                let mut parts = rest.splitn(3, ':');
+                let (ms, id, pos) = (parts.next()?, parts.next()?, parts.next()?);
+                let (x, y) = pos.split_once(',')?;
+                let phase = match kind {
+                    "down" => touch::Phase::Down,
+                    "move" => touch::Phase::Move,
+                    "up" => touch::Phase::Up,
+                    _ => return None,
+                };
+                Some((ms.parse().ok()?, phase, id.parse().ok()?, (x.parse().ok()?, y.parse().ok()?)))
             })
             .collect();
         steps.sort_by_key(|s| s.0);
@@ -987,6 +1050,44 @@ fn nearest_enemy_angle(world: &bsk_world::World, data: &bsk_data::GameData) -> O
         .map(|(dx, dy)| dy.atan2(dx))
 }
 
+/// The HUD's layout for the renderer's size: the compact bar on a phone played by touch.
+fn layout_for((w, h): (u32, u32), touch: bool, px: f32, card_open: bool) -> hud::Layout {
+    let mut lay = if touch { hud::Layout::for_touch(w, h, px) } else { hud::Layout::new(w, h) };
+    lay.card_open = card_open;
+    lay
+}
+
+/// Renderer pixels a CSS pixel (a window's pixels a logical pixel, times the drawing's share).
+fn touch_px(window: &Option<Arc<Window>>, input_k: f64) -> f32 {
+    (window.as_ref().map_or(1.0, |w| w.scale_factor()) * input_k) as f32
+}
+
+/// Where an ability used by touch goes, in the world (x, y, angle): where it was dragged to
+/// (`dragged`, on the screen); else ahead along the aim held; with aim assist, at the nearest
+/// enemy in reach; else ahead the way we last aimed, or up the screen. `aims`: the aim held now,
+/// and the last (screen radians).
+fn touch_ability_at(world: &bsk_world::World, data: &bsk_data::GameData, camera: &view::Camera, camera_angle: f64, dragged: Option<(f64, f64)>, aims: (Option<f64>, Option<f64>), assist: bool) -> (f64, f64, f64) {
+    if let Some((sx, sy)) = dragged {
+        let (x, y) = camera.to_world(sx, sy);
+        return (x, y, camera_angle + (sy - camera.cy).atan2(sx - camera.cx));
+    }
+    let Some(me) = world.player() else { return (0.0, 0.0, 0.0) };
+    let ahead = |screen: f64| {
+        let a = camera_angle + screen;
+        let d = touch::REACH_TILES * 0.6;
+        (me.x + a.cos() * d, me.y + a.sin() * d, a)
+    };
+    if let Some(a) = aims.0 {
+        return ahead(a);
+    }
+    if assist {
+        if let Some((x, y)) = touch::nearest_enemy(world, data, touch::REACH_TILES) {
+            return (x, y, (y - me.y).atan2(x - me.x));
+        }
+    }
+    ahead(aims.1.unwrap_or(-std::f64::consts::FRAC_PI_2))
+}
+
 /// `--hold <key>:<ms>` (repeatable): keys to hold one after another once in the game, for
 /// testing movement without touching the window (desktop).
 fn hold_args() -> Vec<(KeyCode, i32)> {
@@ -1097,11 +1198,11 @@ impl App {
                     self.test_login = true;
                     let stay = cfg!(not(target_arch = "wasm32")) && std::env::args().any(|a| a == "--stay");
                     self.sign_in(cfg!(not(target_arch = "wasm32")) && !stay);
-                } else if let Some((email, password)) = login::remembered() {
-                    self.front.set_field(screens::EMAIL, email);
-                    self.front.set_field(screens::PASSWORD, password);
+                } else if let Some((email, secret)) = login::remembered() {
+                    // the password field stays empty: what's kept is a sign-in token
+                    self.front.set_field(screens::EMAIL, email.clone());
                     self.front.show(screens::Screen::Home);
-                    self.sign_in_quietly();
+                    self.sign_in_quietly(email, secret);
                 } else if let Some((guid, password)) = login::guest_login() {
                     self.front.show(screens::Screen::Home);
                     self.sign_in_as_guest(guid, password, false);
@@ -1126,6 +1227,8 @@ impl App {
         let Some(endpoint) = &self.endpoint else { return };
         self.request = Some((Request::CharList { auto_play }, endpoint.char_list(&email, &password)));
         self.account = Some((email, password));
+        self.signed_in_with_token = false;
+        self.token_asked = false;
         self.guest = false;
         self.front.busy = "Signing in…".into();
         self.front.message = None;
@@ -1150,6 +1253,7 @@ impl App {
         let Some(endpoint) = &self.endpoint else { return };
         self.request = Some((Request::CharList { auto_play: false }, endpoint.char_list(&guid, &password)));
         self.account = Some((guid, password));
+        self.signed_in_with_token = false;
         self.guest = true;
         self.front.message = None;
         if busy {
@@ -1160,18 +1264,48 @@ impl App {
         }
     }
 
-    /// Check the remembered login while the main menu shows (Play then goes straight to the
-    /// characters).
-    fn sign_in_quietly(&mut self) {
-        let (email, password) = (self.front.fields[screens::EMAIL].text.trim().to_owned(), self.front.fields[screens::PASSWORD].text.clone());
+    /// Check the remembered login (its sign-in token, or a password an older version kept) while
+    /// the main menu shows (Play then goes straight to the characters).
+    fn sign_in_quietly(&mut self, email: String, secret: String) {
         let Some(endpoint) = &self.endpoint else { return };
-        if login::check_sign_in(&email, &password).is_some() {
+        if login::check_sign_in(&email, &secret).is_some() {
             return;
         }
-        self.request = Some((Request::CharList { auto_play: false }, endpoint.char_list(&email, &password)));
-        self.account = Some((email, password));
+        self.request = Some((Request::CharList { auto_play: false }, endpoint.char_list(&email, &secret)));
+        self.signed_in_with_token = login::is_token(&secret);
+        self.token_asked = false;
+        self.account = Some((email, secret));
         self.guest = false;
         self.front.signing_in = true;
+    }
+
+    /// "Remember me": keep this sign-in's token, or forget the kept login (`None`). A token kept
+    /// before is ended on the server too, so none is left behind valid.
+    fn keep_login(&mut self, login: Option<(&str, &str)>) {
+        if let (Some((email, old)), Some(endpoint)) = (login::remembered(), &self.endpoint) {
+            if login::is_token(&old) && login.is_none_or(|(_, token)| token != old) {
+                // its answer isn't waited for
+                let _ = endpoint.forget_token(&email, &old);
+            }
+        }
+        login::remember(login);
+    }
+
+    /// A sign-in token asked for "Remember me": kept once it comes, if it's still wanted.
+    fn advance_token(&mut self) {
+        let Some(response) = self.token_request.as_ref().and_then(|(_, p)| p.take()) else { return };
+        let Some((email, _)) = self.token_request.take() else { return };
+        match login::parse_token(response) {
+            Ok(token) => {
+                let wanted = self.front.remember && !self.guest && self.account.as_ref().is_some_and(|(e, _)| *e == email);
+                if wanted {
+                    self.keep_login(Some((&email, &token)));
+                } else if let Some(endpoint) = &self.endpoint {
+                    let _ = endpoint.forget_token(&email, &token);
+                }
+            }
+            Err(e) => log::warn!("no sign-in token to remember: {e}"),
+        }
     }
 
     /// Carry on where the version before left off (`--resume`): signed in, and through the
@@ -1182,7 +1316,11 @@ impl App {
         let now = self.now();
         if !r.email.is_empty() {
             self.front.set_field(screens::EMAIL, r.email.clone());
-            self.front.set_field(screens::PASSWORD, r.password.clone());
+            // a remembered login's token isn't one to show as the password
+            self.signed_in_with_token = login::is_token(&r.password);
+            if !self.signed_in_with_token {
+                self.front.set_field(screens::PASSWORD, r.password.clone());
+            }
             self.account = Some((r.email.clone(), r.password.clone()));
             // The remembered login is the old version's business: left as it is.
             self.test_login = true;
@@ -1199,6 +1337,7 @@ impl App {
                 text_color: c.text_color,
                 stars: c.stars,
                 title: c.title,
+                hard: 0,
                 at: now - c.age,
                 reply: false,
             })
@@ -1208,8 +1347,9 @@ impl App {
                 let hello = HelloParams {
                     build_version: bsk_net::login::BUILD_VERSION.into(),
                     game_id: g.game_id,
-                    guid: bsk_net::login::encrypt(email),
-                    password: bsk_net::login::encrypt(password),
+                    // the version before's key from the servers (none from before 2.7.3: the legacy key)
+                    guid: bsk_net::login::seal(&r.hello_key, email),
+                    password: bsk_net::login::seal(&r.hello_key, password),
                     key_time: g.key_time,
                     key: g.key,
                 };
@@ -1351,6 +1491,7 @@ impl App {
             from_version: version::VERSION.into(),
             email,
             password,
+            hello_key: self.front.list.as_ref().map(|l| l.hello_key.clone()).unwrap_or_default(),
             game,
             window: update::WindowState {
                 x: position.x,
@@ -1460,7 +1601,7 @@ impl App {
                 self.front.show(Screen::Busy);
             }
             Action::Play(id) => self.play(Join::Load { char_id: id }),
-            Action::Create(class, skin) => self.play(Join::Create { class_type: class, skin_type: skin }),
+            Action::Create(class, skin, hard) => self.play(Join::Create { class_type: class, skin_type: skin, hard }),
             Action::BuySlot(gold) => {
                 let (Some(endpoint), Some((email, password))) = (&self.endpoint, &self.account) else { return };
                 self.request = Some((Request::BuySlot, endpoint.buy_slot(email, password, gold)));
@@ -1580,7 +1721,11 @@ impl App {
         self.discord_code_at = None;
         self.front.set_field(screens::PASSWORD, String::new());
         self.front.message = None;
-        login::remember(None);
+        // the kept sign-in token is ended on the server too
+        self.keep_login(None);
+        self.signed_in_with_token = false;
+        self.token_asked = false;
+        self.token_request = None;
         self.front.show(screens::Screen::Home);
     }
 
@@ -1595,8 +1740,8 @@ impl App {
         let hello = HelloParams {
             build_version: bsk_net::login::BUILD_VERSION.into(),
             game_id: NEXUS_GAME_ID,
-            guid: bsk_net::login::encrypt(email),
-            password: bsk_net::login::encrypt(password),
+            guid: bsk_net::login::seal(&list.hello_key, email),
+            password: bsk_net::login::seal(&list.hello_key, password),
             key_time: -1,
             key: vec![],
         };
@@ -1920,6 +2065,7 @@ impl App {
     fn advance(&mut self) {
         self.advance_npcs();
         self.advance_replays();
+        self.advance_token();
         // a death's replay, read
         if let Some(response) = self.replay_request.as_ref().and_then(|p| p.take()) {
             self.replay_request = None;
@@ -1974,6 +2120,8 @@ impl App {
         let Some((kind, _)) = self.request.take() else { return };
         use screens::Screen;
         self.front.signing_in = false;
+        // the account server answered (rather than couldn't be reached)
+        let answered = response.is_ok();
         match kind {
             Request::CharList { auto_play } => match login::parse_char_list(response) {
                 // Older account servers answered an unknown email with a made-up guest list
@@ -1986,9 +2134,16 @@ impl App {
                     }
                 }
                 Ok(list) => {
-                    if let Some((email, password)) = &self.account {
-                        if !self.test_login && !self.guest {
-                            login::remember(self.front.remember.then_some((email.as_str(), password.as_str())));
+                    // "Remember me" keeps a sign-in token, never the password: one is asked for once
+                    // after signing in with the password (a remembered token is kept already).
+                    if let (Some((email, password)), false, false) = (self.account.clone(), self.test_login, self.guest) {
+                        if !self.front.remember {
+                            self.keep_login(None);
+                        } else if !self.signed_in_with_token && !self.token_asked {
+                            if let Some(endpoint) = &self.endpoint {
+                                self.token_request = Some((email.clone(), endpoint.token(&email, &password)));
+                                self.token_asked = true;
+                            }
                         }
                     }
                     // The server chosen last time (preferredServer), else the one showing.
@@ -2058,12 +2213,12 @@ impl App {
                         match (auto_play, first) {
                             (true, Some(id)) => self.play(Join::Load { char_id: id }),
                             // A test account with no one living: a new Wizard.
-                            (true, None) => self.play(Join::Create { class_type: 0x030e, skin_type: 0 }),
+                            (true, None) => self.play(Join::Create { class_type: 0x030e, skin_type: 0, hard: false }),
                             _ => {}
                         }
                     }
                 }
-                Err(e) => {
+                Err(mut e) => {
                     // A guest login the server no longer knows (its data was reset): forget it,
                     // and Play makes a new one.
                     if self.guest && self.front.list.is_none() {
@@ -2071,6 +2226,15 @@ impl App {
                         self.guest = false;
                     }
                     if self.front.list.is_none() {
+                        // A remembered login the server turned down (its token ended with a new
+                        // password, or ran out): forgotten, so the next start asks for the password.
+                        if answered && !self.test_login && !self.guest && self.account.is_some() && self.account == login::remembered() {
+                            login::remember(None);
+                            // nothing was typed, so no "wrong password"
+                            if login::is_wrong_login(&e) {
+                                e = tr("You've been signed out. Sign in again.").into();
+                            }
+                        }
                         self.account = None;
                         // A remembered login that failed behind the main menu says so there.
                         if self.front.screen != Screen::Home {
@@ -2116,8 +2280,16 @@ impl App {
                 Ok(()) => {
                     if let Some((email, password)) = &mut self.account {
                         *password = new.clone();
+                        self.signed_in_with_token = false;
+                        // The new password ended every sign-in token, the one kept here too: a
+                        // new one for it.
+                        let email = email.clone();
                         if login::remembered().is_some() {
-                            login::remember(Some((email, &new)));
+                            login::remember(None);
+                            if let Some(endpoint) = &self.endpoint {
+                                self.token_request = Some((email.clone(), endpoint.token(&email, &new)));
+                                self.token_asked = true;
+                            }
                         }
                     }
                     self.front.set_field(screens::PASSWORD, new);
@@ -2212,6 +2384,13 @@ impl App {
                 for (name, volume, shot) in game.sounds.drain(..) {
                     audio.play(&name, volume, shot, now);
                 }
+                // the Bards' songs, made as they're played (`lute.rs`)
+                if game.bard_near() {
+                    audio.want_lute();
+                }
+                for cue in game.particles.cues.drain(..) {
+                    audio.play_lute(&cue, now);
+                }
                 for (kind, relation) in game.pings.arrived() {
                     if self.settings.ping_sounds && (relation == 3 || self.settings.pings_from.shows(relation)) {
                         audio.play(pings::sound(kind), if relation == 3 { 0.6 } else { 0.8 }, false, now);
@@ -2249,6 +2428,257 @@ impl App {
     /// Page Up: show the whole recent chat, then older pages; Page Down comes back.
     /// A key pressed or let go (or a mouse button bound like one: `options::MOUSE_KEYS`), with
     /// the text it types: to the window open, the chat line, or the game.
+    /// Whether touch play is on: the controls, the phone layout (Options, Touch).
+    fn touch_on(&self) -> bool {
+        match self.settings.touch_mode {
+            options::TouchMode::Auto => self.touch.seen,
+            options::TouchMode::On => true,
+            options::TouchMode::Off => false,
+        }
+    }
+
+    /// Something is open over the world (a window, a menu, the chat box being typed in).
+    fn over_world(&self) -> bool {
+        self.game_menu
+            || self.options_ui.open
+            || self.changelog.open
+            || self.market.open
+            || self.forge.open
+            || self.vault.open
+            || self.glass.open
+            || self.quests.open
+            || self.pass.open
+            || self.community.open
+            || self.collection.open
+            || self.pet_pen.open
+            || self.npcs.window.is_some()
+            || self.chat_input.is_some()
+            || self.replay_over_game
+            || self.hud.drag.is_some()
+    }
+
+    /// Touch play this frame: on or off, the controls up or not, and what the fingers did since
+    /// the last frame (clicks, scrolling, the buttons).
+    fn touch_frame(&mut self, now: i32) {
+        self.touch.on = self.touch_on();
+        // what the phone's keyboard typed, as keys (F24 carrying the text: no control has it)
+        #[cfg(target_arch = "wasm32")]
+        for typed in web::take_typed() {
+            let (code, text, times) = match typed {
+                web::Typed::Text(t) => (KeyCode::F24, Some(t), 1),
+                web::Typed::Back(n) => (KeyCode::Backspace, None, n),
+                web::Typed::Enter => (KeyCode::Enter, None, 1),
+            };
+            for _ in 0..times {
+                self.key_input(code, true, false, text.clone());
+                self.key_input(code, false, false, None);
+            }
+        }
+        let Some((w, h)) = self.loaded.as_ref().map(|l| l.renderer.size()) else { return };
+        let px = touch_px(&self.window, self.input_k);
+        // by touch, windows keep their text at 10 CSS pixels or more, scrolling when taller
+        // than the screen
+        hud::page::begin(if self.touch.on { 0.8 * px } else { 0.0 });
+        let lay = layout_for((w, h), self.touch.on, px, self.hud.card_open);
+        // a phone held upright plays nothing (`draw_turn_sideways`)
+        if self.touch_portrait() {
+            self.touch.clear();
+            self.touch_controls = false;
+            return;
+        }
+        let in_world = matches!(&self.phase, Phase::Playing(g) if g.world.as_ref().is_some_and(|w| w.player().is_some()) && g.dying.is_none() && g.crawl.is_none() && g.grave.is_none());
+        let controls = self.touch.on && in_world && !self.over_world();
+        self.touch_controls = controls;
+        // lists scroll under a finger everywhere but the free world and the Sprite Editor's canvas
+        let painting = matches!(self.phase, Phase::Menu) && self.front.screen == screens::Screen::Sprites;
+        let ctx = touch::Ctx {
+            controls,
+            scrollable: !controls && !painting,
+            h: h as f32,
+            view_w: lay.column()[0],
+            px,
+            left_handed: self.settings.touch_left,
+            aim_stick: self.settings.aim_stick,
+            fullscreen: touch::page::can_fullscreen(),
+            size: self.settings.touch_size,
+            minimap: controls.then(|| lay.minimap_box()),
+        };
+        let out = self.touch.update(now, ctx);
+        if let (Some(m), false) = (out.mouse, self.mouse_fixed) {
+            self.mouse = m;
+        }
+        self.clicks.extend(out.clicks);
+        // a window taller than the screen scrolls first, then the list under the finger
+        let mut wheel = out.wheel;
+        if out.drag_y != 0.0 && hud::page::room() > 0.0 {
+            let taken = hud::page::scroll(out.drag_y as f32);
+            if (taken - out.drag_y as f32).abs() < 1.0 {
+                wheel = 0.0;
+            }
+        }
+        if wheel != 0.0 {
+            self.wheel_lines(wheel);
+        }
+        self.touch_turn += out.turn;
+        self.touch_turn_reset |= out.turn_reset;
+        self.pings.events.extend(out.ping);
+        for (control, down) in out.controls {
+            if down {
+                self.touch_control(control);
+            }
+        }
+    }
+
+    /// A phone (touch play, a screen under 700 CSS pixels across) held upright.
+    fn touch_portrait(&self) -> bool {
+        let Some((w, h)) = self.loaded.as_ref().map(|l| l.renderer.size()) else { return false };
+        let px = touch_px(&self.window, self.input_k);
+        self.touch.on && h > w && (w as f32 / px) < 700.0
+    }
+
+    /// A touch button pressed.
+    fn touch_control(&mut self, control: touch::Control) {
+        if self.settings.touch_vibrate {
+            touch::page::vibrate(12);
+        }
+        use options::Bind;
+        match control {
+            touch::Control::Ability => self.touch_binds.push(Bind::Ability),
+            touch::Control::Health => self.touch_binds.push(Bind::HealthPotion),
+            touch::Control::Magic => self.touch_binds.push(Bind::MagicPotion),
+            touch::Control::Autofire => self.autofire = !self.autofire,
+            touch::Control::Menu => {
+                self.game_menu = !self.game_menu;
+                self.keys.clear();
+            }
+            touch::Control::Chat => {
+                self.chat_history.reset_navigation();
+                self.chat_input = Some(chat_line(String::new()));
+                self.keys.clear();
+            }
+            touch::Control::Fullscreen => touch::page::toggle_fullscreen(),
+            // armed in `Touch` itself: the next finger pings
+            touch::Control::Ping => {}
+        }
+    }
+
+    /// The mouse wheel, or a finger scrolling a list: `lines` notches up (positive) or down.
+    fn wheel_lines(&mut self, lines: f32) {
+        match () {
+            // The wheel zooms the minimap, a level a notch, when no window is open.
+            _ if self.changelog.open => {
+                self.changelog.wheel(lines.round() as i32);
+            }
+            // On the character list it scrolls the characters.
+            _ if matches!(self.phase, Phase::Menu) => {
+                self.wheel += lines;
+                let notches = self.wheel.trunc();
+                self.wheel -= notches;
+                if self.front.screen == screens::Screen::Sprites {
+                    self.sprite_editor.wheel(notches as i32);
+                } else if let (screens::Screen::Replay, Some(v)) = (self.front.screen, self.replay.as_mut()) {
+                    // up shows earlier hits
+                    v.wheel(notches as i32);
+                } else {
+                    self.front.wheel(notches as i32);
+                }
+            }
+            _ if self.pass.open && matches!(self.phase, Phase::Playing(_)) => {
+                // The track moves a tier a notch.
+                self.wheel += lines;
+                let notches = self.wheel.trunc();
+                self.wheel -= notches;
+                self.pass.scroll(-notches as i32);
+            }
+            _ if self.quests.open && matches!(self.phase, Phase::Playing(_)) => {
+                // The achievements scroll a row a notch.
+                self.wheel += lines;
+                let notches = self.wheel.trunc();
+                self.wheel -= notches;
+                self.quests.scroll(-notches as i32);
+            }
+            _ if self.market.open && matches!(self.phase, Phase::Playing(_)) => {
+                // The market's lists scroll a row a notch.
+                self.wheel += lines;
+                let notches = self.wheel.trunc();
+                self.wheel -= notches;
+                self.market.scroll(-notches as i32);
+            }
+            _ if self.collection.open && matches!(self.phase, Phase::Playing(_)) => {
+                // the Collection scrolls a row a notch
+                self.wheel += lines;
+                let notches = self.wheel.trunc();
+                self.wheel -= notches;
+                self.collection.scroll(-notches as i32);
+            }
+            _ if self.replay_over_game && matches!(self.phase, Phase::Playing(_)) => {
+                self.wheel += lines;
+                let notches = self.wheel.trunc();
+                self.wheel -= notches;
+                if let Some(v) = self.replay.as_mut() {
+                    v.wheel(notches as i32);
+                }
+            }
+            _ if self.glass.open && matches!(self.phase, Phase::Playing(_)) => {
+                // the watchers' chat scrolls a row a notch
+                self.wheel += lines;
+                let notches = self.wheel.trunc();
+                self.wheel -= notches;
+                self.glass.scroll(notches as i32, self.mouse);
+            }
+            _ if self.vault.open && matches!(self.phase, Phase::Playing(_)) => {
+                // The vault's chests scroll a row a notch.
+                self.wheel += lines;
+                let notches = self.wheel.trunc();
+                self.wheel -= notches;
+                self.vault.scroll(-notches as i32);
+            }
+            _
+                if matches!(&self.phase, Phase::Playing(g) if g.realm_events.is_some()) && self.events_under_mouse() =>
+            {
+                // the realm's events list scrolls a row a notch
+                self.wheel += lines;
+                let notches = self.wheel.trunc();
+                self.wheel -= notches;
+                if let Phase::Playing(game) = &self.phase {
+                    self.events.wheel(game.realm_events.as_ref(), self.mouse, notches as i32);
+                }
+            }
+            _
+                if (self.chat_input.is_some() || self.chat_scroll.is_some()) && matches!(self.phase, Phase::Playing(_)) =>
+            {
+                // three rows a notch through the chat's history
+                self.wheel += lines;
+                let notches = self.wheel.trunc() as i64;
+                self.wheel -= notches as f32;
+                let at = self.chat_scroll.unwrap_or(0) as i64 + notches * 3;
+                self.chat_scroll = if at <= 0 && self.chat_input.is_some() { Some(0) } else if at <= 0 { None } else { Some(at as usize) };
+            }
+            _ if self.forge.open && matches!(self.phase, Phase::Playing(_)) => {
+                // The forge's recipes scroll a row a notch.
+                self.wheel += lines;
+                let notches = self.wheel.trunc();
+                self.wheel -= notches;
+                self.forge.scroll(-notches as i32);
+            }
+            _ => {
+                let free = matches!(self.phase, Phase::Playing(_))
+                    && !(self.game_menu || self.options_ui.open || self.market.open || self.npcs.window.is_some());
+                if free {
+                    self.wheel += lines;
+                    while self.wheel >= 1.0 {
+                        self.wheel -= 1.0;
+                        self.hud.minimap_zoom = self.hud.minimap_zoom.saturating_sub(1);
+                    }
+                    while self.wheel <= -1.0 {
+                        self.wheel += 1.0;
+                        self.hud.minimap_zoom += 1;
+                    }
+                }
+            }
+        }
+    }
+
     fn key_input(&mut self, code: KeyCode, pressed: bool, repeat: bool, text: Option<String>) {
         if let Some(a) = &mut self.audio {
             a.wake();
@@ -2580,6 +3010,7 @@ impl App {
         let now = self.now();
         let dt = (now - self.last_frame).clamp(0, 200);
         self.last_frame = now;
+        self.touch_frame(now);
         // the Duat's opening crawl, played out: tell the server, which sends us on
         if let Phase::Playing(game) = &mut self.phase {
             if game.crawl.is_some_and(|at| now - at >= crawl::CRAWL_MS) {
@@ -2659,8 +3090,14 @@ impl App {
         if self.held(&down) {
             keys.1 += 1.0;
         }
+        if let (true, Some(stick)) = (self.touch.on, self.touch.walk()) {
+            keys = stick;
+        }
         let rotate = if self.settings.rotation { self.held(&rot_r) as i32 as f64 - self.held(&rot_l) as i32 as f64 } else { 0.0 };
-        let reset_angle = self.held(&reset);
+        let reset_angle = self.held(&reset) || std::mem::take(&mut self.touch_turn_reset);
+        // the minimap dragged sideways (touch), when the view may turn
+        let touch_turn = if self.settings.rotation { std::mem::take(&mut self.touch_turn) } else { 0.0 };
+        self.touch_turn = 0.0;
         let bag_preview = self.chat_input.is_none() && self.held(&bound(options::Bind::BagPreview, None));
 
         // Scripted walking (--walk-to), then the --hold script.
@@ -2682,20 +3119,27 @@ impl App {
         }
         // A mouse script can also start on the character list, the main menu or a class's page (tests of the screens).
         if self.holds_from.is_none()
-            && !self.mouse_script.is_empty()
+            && !(self.mouse_script.is_empty() && self.finger_script.is_empty())
             && matches!(self.phase, Phase::Menu)
             && matches!(self.front.screen, screens::Screen::Chars | screens::Screen::Home | screens::Screen::Class(_))
         {
             self.holds_from = Some(now);
         }
-        if self.holds_from.is_none() && !(self.holds.is_empty() && self.mouse_script.is_empty()) && self.walk_to.is_none() {
+        if self.holds_from.is_none() && !(self.holds.is_empty() && self.mouse_script.is_empty() && self.finger_script.is_empty()) && self.walk_to.is_none() {
             if let Phase::Playing(game) = &self.phase {
                 if game.world.as_ref().is_some_and(|w| w.player().is_some()) {
                     self.holds_from = Some(now);
                 }
             }
         }
-        // Scripted mouse steps that are due.
+        // Scripted fingers and mouse steps that are due.
+        if let Some(from) = self.holds_from {
+            while self.finger_script.first().is_some_and(|s| now - from >= s.0) {
+                let (_, phase, id, pos) = self.finger_script.remove(0);
+                self.touch.seen = true;
+                self.touch.event(id, phase, pos);
+            }
+        }
         if let Some(from) = self.holds_from {
             while self.mouse_script.first().is_some_and(|s| now - from >= s.0) {
                 let (_, step, pos) = self.mouse_script.remove(0);
@@ -2751,7 +3195,7 @@ impl App {
             }
             self.frame_start = Instant::now();
         }
-        let lay = hud::Layout::new(renderer.size().0, renderer.size().1);
+        let lay = layout_for(renderer.size(), self.touch.on, touch_px(&self.window, self.input_k), self.hud.card_open);
         let mut ability = false;
         let mut panel = None;
         let mut to_chars = false;
@@ -2774,6 +3218,23 @@ impl App {
             let mut actions = Vec::new();
             // The Sprite Editor takes the keys and the mouse while it shows.
             let editing = self.front.screen == screens::Screen::Sprites;
+            // A phone: the screens are laid out on a page taller than the screen, so their text
+            // reads at about 10 CSS pixels, and a finger scrolls it (`hud::page`); not the Sprite
+            // Editor's canvas or a replay, which have their own drags.
+            let (rw, rh) = renderer.size();
+            let px = touch_px(&self.window, self.input_k);
+            if self.page_screen != Some(self.front.screen) {
+                self.page_screen = Some(self.front.screen);
+                hud::page::reset();
+            }
+            let paged = self.touch.on
+                && !editing
+                && self.front.screen != screens::Screen::Replay
+                && rh as f32 / px < hud::COMPACT_BELOW
+                && rh < rw;
+            let sheet_h = if paged { (rh as f32).max(720.0 * 0.75 * px).min(rh as f32 * 1.6) } else { rh as f32 };
+            let pan = if paged && !self.options_ui.open && !self.changelog.open { hud::page::sheet(sheet_h, rh as f32) } else if paged { hud::page::pan().min(sheet_h - rh as f32) } else { 0.0 };
+            let page_pos = |p: (f64, f64)| (p.0, p.1 + pan as f64);
             // a saved replay file: played over whatever screen this is
             if let Some(path) = self.replay_open.take() {
                 match std::fs::read(&path).map_err(|e| e.to_string()).and_then(bsk_net::replay::read_file) {
@@ -2810,7 +3271,7 @@ impl App {
             }
             for (down, pos) in std::mem::take(&mut self.clicks) {
                 if !down {
-                    self.front.release(pos);
+                    self.front.release(page_pos(pos));
                     self.sprite_editor.release();
                     if let Some(v) = &mut self.replay {
                         v.release();
@@ -2829,11 +3290,11 @@ impl App {
                 } else if let (true, Some(v)) = (watching, self.replay.as_mut()) {
                     v.click(pos, data);
                 } else {
-                    actions.extend(self.front.click(pos));
+                    actions.extend(self.front.click(page_pos(pos)));
                 }
             }
             self.options_ui.drag(mouse, &mut self.settings);
-            self.front.drag(mouse);
+            self.front.drag(page_pos(mouse));
             if editing {
                 self.sprite_editor.drag(mouse);
                 self.front.clicked |= std::mem::take(&mut self.sprite_editor.clicked);
@@ -2856,7 +3317,11 @@ impl App {
             renderer.begin();
             let (w, h) = renderer.size();
             let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
-            self.front.draw(&mut ui, w as f32, h as f32, mouse, now);
+            ui.renderer.set_offset([0.0, -pan]);
+            textedit::boxes::set_offset(-pan);
+            self.front.draw(&mut ui, w as f32, sheet_h, page_pos(mouse), now);
+            ui.renderer.set_offset([0.0, 0.0]);
+            textedit::boxes::set_offset(0.0);
             if self.front.screen == screens::Screen::Sprites {
                 self.sprite_editor.draw(&mut ui, w as f32, h as f32, mouse, now);
             }
@@ -3032,14 +3497,20 @@ impl App {
             self.hud.see_interact(built.as_ref().and_then(|p| p.interact.as_ref()).map(|t| t.id), now);
             let mut actions = Vec::new();
             use options::Bind;
-            for key in pressed {
-                // The bound key, or a few fixed extras (numpad 0, + and -).
-                let bind = self.settings.bind_of(key).or(match key {
-                    KeyCode::Numpad0 => Some(Bind::Interact),
-                    KeyCode::NumpadAdd => Some(Bind::ZoomIn),
-                    KeyCode::NumpadSubtract => Some(Bind::ZoomOut),
-                    _ => None,
-                });
+            // The bound keys, or a few fixed extras (numpad 0, + and -), then the touch buttons'.
+            let binds: Vec<Option<Bind>> = pressed
+                .iter()
+                .map(|&key| {
+                    self.settings.bind_of(key).or(match key {
+                        KeyCode::Numpad0 => Some(Bind::Interact),
+                        KeyCode::NumpadAdd => Some(Bind::ZoomIn),
+                        KeyCode::NumpadSubtract => Some(Bind::ZoomOut),
+                        _ => None,
+                    })
+                })
+                .chain(std::mem::take(&mut self.touch_binds).into_iter().map(Some))
+                .collect();
+            for bind in binds {
                 match bind {
                     // Interact with what the interact area shows (enter the portal, buy from the
                     // shop): not a portal under the bag it shows instead.
@@ -3179,7 +3650,9 @@ impl App {
                             && y < click.rect[1] + click.rect[3]
                     })
                 };
-                if self.clicks.iter().any(|&(down, pos)| down && !on_click(pos)) {
+                // (by touch, not a tap on the box itself, which brings the keyboard back)
+                let on_box = |pos| self.touch.on && textedit::boxes::on_box(pos);
+                if self.clicks.iter().any(|&(down, pos)| down && !on_click(pos) && !on_box(pos)) {
                     self.chat_input = None;
                     self.chat_history.reset_navigation();
                     self.clicks.clear();
@@ -3384,8 +3857,10 @@ impl App {
                     if !down {
                         continue;
                     }
-                    if let Some((act, slot)) = self.pet_pen.click(pos) {
-                        self.keeper_acts.push(KeeperAct::PetPen(act, slot));
+                    match self.pet_pen.click(pos) {
+                        Some(petpen::Send::Act(act, slot)) => self.keeper_acts.push(KeeperAct::PetPen(act, slot)),
+                        Some(petpen::Send::Feed(slots)) => self.keeper_acts.push(KeeperAct::PetFeed(slots)),
+                        None => {}
                     }
                 }
                 self.mouse_down = false;
@@ -3422,6 +3897,7 @@ impl App {
                 match act {
                     KeeperAct::Collection => game.collection_request(),
                     KeeperAct::PetPen(action, slot) => game.pet_pen(action, slot),
+                    KeeperAct::PetFeed(slots) => game.pet_feed(slots),
                     KeeperAct::Glass => self.glass.show(),
                 }
             }
@@ -3695,6 +4171,7 @@ impl App {
                     auto_drink(game, p, now, data, &mut self.auto_drunk, self.settings.auto_drink, self.settings.auto_realm);
                 }
             }
+            self.touch.hud = built.as_ref().map(|p| p.hud_rects(&lay)).unwrap_or_else(|| lay.hud_boxes().collect());
             panel = built;
             if let Some(world) = &game.world {
                 self.hud.minimap_zoom = self.hud.minimap_zoom.min(hud::minimap_levels(world).len() - 1);
@@ -3727,11 +4204,12 @@ impl App {
             if reset_angle {
                 game.camera_angle = game::RESET_CAMERA_ANGLE;
             }
+            game.camera_angle += touch_turn;
             game.update(now, dt, keys, rotate, data);
             game.pings.tick(game.world.as_ref(), now);
             prof::mark("update");
             // Keep the camera's turn once it stops turning (cameraAngle).
-            if rotate == 0.0 && self.settings.camera_angle != Some(game.camera_angle) {
+            if rotate == 0.0 && !self.touch.turning() && self.settings.camera_angle != Some(game.camera_angle) {
                 self.settings.camera_angle = Some(game.camera_angle);
                 self.settings.save();
             }
@@ -3741,7 +4219,8 @@ impl App {
                 // every 4 s; the Black Between's gear's other looks and a boss's arrival mark, 40,
                 // every 1.5 s; Kheperu's whole end, 309, every 6 s, and its pop, 310, every 3 s; the
                 // Duat's gear's, 311 to 317, each once through: the seal's heart every 6.5 s, the
-                // wall rising, struck and falling every 3.5 s, the others every 2.5 or 3 s)
+                // wall rising, struck and falling every 3.5 s, the others every 2.5 or 3 s; the
+                // Azure Tempest Seal's whole storm, 322, every 5 s, its arc and clap every 1.5 s)
                 let every = match *kind {
                     243 | 305 => 4000,
                     304 | 306..=308 => 1500,
@@ -3751,6 +4230,8 @@ impl App {
                     313..=315 => 3500,
                     316 => 3000,
                     311 | 317 => 2500,
+                    322 => 5000,
+                    323 | 324 => 1500,
                     40 => 1500,
                     101.. => 900,
                     _ => 500,
@@ -3770,6 +4251,8 @@ impl App {
                 game.particles.trails(world, data, dt);
             }
             jitter = game.particles.jitter(now);
+            let rumble = game.arena_ring.jitter(now);
+            jitter = (jitter.0 + rumble.0, jitter.1 + rumble.1);
             if let Some(d) = &game.dying {
                 let (x, y) = death::shake(d, now);
                 jitter = (jitter.0 + x, jitter.1 + y);
@@ -3778,7 +4261,15 @@ impl App {
             prof::mark("effects");
         }
 
+        if self.touch.on {
+            // fingers fire by the aim, never as the mouse
+            self.mouse_down = false;
+        }
         let wants_fire = (self.mouse_down && self.hud.drag.is_none()) || wants_fire_scripted;
+        let touch_on = self.touch.on;
+        let touch_aim = if touch_on { self.touch.fire_angle().or(self.touch.last_aim.filter(|_| self.autofire)) } else { None };
+        let touch_cast = if touch_on { self.touch.ability_target.take() } else { None };
+        let assist = self.settings.aim_assist;
         // Over the HUD's boxes (and the interact area while it shows), not the world.
         let on_hud = |pos: (f64, f64)| panel.as_ref().map_or(lay.on_panel(pos.0, pos.1), |p| p.on_hud(&lay, pos));
         renderer.begin();
@@ -3841,6 +4332,23 @@ impl App {
                                 _ => auto.or(Some(game.camera_angle + (mouse.1 - camera.cy).atan2(mouse.0 - camera.cx))),
                             };
                         }
+                        // By touch: the aim stick's way (autofire keeps the last), nudged onto an
+                        // enemy close to it with aim assist; autofire with nothing aimed yet takes
+                        // the nearest with aim assist.
+                        if touch_on {
+                            self.touch.player = (camera.cx, camera.cy);
+                            self.touch.tile_px = scale;
+                            if !scripted_fire {
+                                fire = match touch_aim {
+                                    Some(a) => {
+                                        let a = game.camera_angle + a;
+                                        Some(if assist { touch::assist(world, data, a, touch::ASSIST_CONE, touch::ASSIST_RANGE).unwrap_or(a) } else { a })
+                                    }
+                                    None if self.autofire && assist => nearest_enemy_angle(world, data),
+                                    None => None,
+                                };
+                            }
+                        }
                         let conditions = world.player().map_or([0, 0], |p| p.conditions());
                         let has = |e| bsk_world::condition::has(conditions, e);
                         // Unstable (MapUserInput): shots and abilities go anywhere.
@@ -3861,10 +4369,21 @@ impl App {
                             let (x, y) = camera.to_world(mx, my);
                             let angle = game.camera_angle + (my - camera.cy).atan2(mx - camera.cx);
                             ability_at = Some((x, y, angle));
+                            // by touch: where it was dragged to, else ahead of the aim (at the
+                            // nearest enemy with aim assist)
+                            if touch_on && !unstable {
+                                let aims = (self.touch.fire_angle(), self.touch.last_aim);
+                                let at = touch_ability_at(world, data, &camera, game.camera_angle, touch_cast.flatten(), aims, assist);
+                                ability_at = Some(at);
+                                self.touch_ability_at = Some(at);
+                            }
                         }
                         if game.ability_held() && !ability_down {
                             let (x, y) = camera.to_world(mouse.0, mouse.1);
                             ability_release = Some((x, y, game.camera_angle + (mouse.1 - camera.cy).atan2(mouse.0 - camera.cx)));
+                            if let (true, Some(at)) = (touch_on, self.touch_ability_at) {
+                                ability_release = Some(at);
+                            }
                         }
                         // The middle button: a ping, or the ping wheel.
                         if !self.pings.events.is_empty() {
@@ -3896,9 +4415,17 @@ impl App {
                         });
                         let scene = view::Scene { sprites, data, world, camera, time: now, floaters: &game.floaters, bubbles: &game.bubbles, particles: &game.particles, show, hallucinating, roof, me_alpha, inset: None, glass: Some(&glass_draw), ignored: Some(&game.ignored) };
                         prof::mark("pre-world");
-                        ground.crucible_sky.state = game.crucible.as_ref().map(|c| c.sky(now)).unwrap_or((0, None, 0.0));
+                        ground.crucible_sky.state = if world.background == arena::SKY_ARENA {
+                            game.arena_ring.sky(now)
+                        } else {
+                            game.crucible.as_ref().map(|c| c.sky(now)).unwrap_or((0, None, 0.0))
+                        };
                         view::draw(&scene, renderer, redrawer, ground, fonts, text);
                         game.petals.draw(&camera, renderer, now);
+                        // the Arena's ring shifting (arena.rs): its runes, its light, its wave
+                        game.arena_ring.draw_world(&camera, renderer, now);
+                        // and its pickups and powers (arenapowers.rs)
+                        game.arena_powers.draw_world(world, &camera, renderer, now);
                         // The world through a filter (Map.getFilterIndex): paused, else blind, else
                         // drunk (a swaying blur).
                         let dying = game.dying.as_ref().map(|d| d.elapsed(now));
@@ -3977,10 +4504,10 @@ impl App {
                         prof::mark("pre-panel");
                         hud::draw_panel(&mut ui, &lay, world, &mut self.map_colors, p, &self.hud, &social, mouse, game.ability_cooldown_remaining(now));
                         if let Some(mini) = p.minimap() {
-                            events::draw_minimap_marks(&mut ui, lay.s, &mini, game.realm_events.as_ref(), mouse);
-                            events::draw_nexus_places(&mut ui, lay.s, &mini, &game.nexus_places, mouse);
+                            events::draw_minimap_marks(&mut ui, lay.mini_s(), &mini, game.realm_events.as_ref(), mouse);
+                            events::draw_nexus_places(&mut ui, lay.mini_s(), &mini, &game.nexus_places, mouse);
                             hud::draw_minimap_top(&mut ui, &lay, world, game.camera_angle, &mini, game.quest);
-                            game.pings.draw_minimap(&mut ui, &mini, lay.s, self.settings.pings_from, now);
+                            game.pings.draw_minimap(&mut ui, &mini, lay.mini_s(), self.settings.pings_from, now);
                         }
                         prof::mark("panel");
                     }
@@ -4014,12 +4541,37 @@ impl App {
                 if let Some(banner) = &game.arena_banner {
                     hud::draw_arena_banner(&mut ui, &lay, banner, now);
                 }
+                // the ring's new stage: its title card
+                game.arena_ring.draw(&mut ui, &lay, now);
+                if let Some(world) = game.world.as_ref() {
+                    game.arena_powers.draw(&mut ui, &lay, world, now);
+                }
                 // the Crucible's tracker and its moments (crucible.rs)
                 if let Some(climb) = &game.crucible {
                     climb.draw(&mut ui, &lay, now);
                 }
                 if let Some(visit) = &game.visit {
                     hud::draw_visit(&mut ui, &lay, visit, now, mouse);
+                }
+                if self.touch_controls {
+                    if let Some(me) = game.world.as_ref().and_then(|w| w.player()) {
+                        let left = game.ability_cooldown_remaining(now);
+                        if left <= 0 || left > self.ability_cd_max {
+                            self.ability_cd_max = left;
+                        }
+                        let stat = |id: u8| me.stat_int(id).unwrap_or(0);
+                        let shown = touch::Shown {
+                            alpha: self.settings.touch_alpha,
+                            autofire: self.autofire,
+                            ability_item: stat(hud::stat::INVENTORY_0 + 1),
+                            cooldown: if self.ability_cd_max > 0 { left as f32 / self.ability_cd_max as f32 } else { 0.0 },
+                            potions: [
+                                (hud::POTIONS[0].0, stat(hud::stat::HEALTH_POTION_STACK)),
+                                (hud::POTIONS[1].0, stat(hud::stat::MAGIC_POTION_STACK)),
+                            ],
+                        };
+                        self.touch.draw(&mut ui, &shown);
+                    }
                 }
                 if game.crucible_ask.is_some() {
                     crate::crucible::draw_ask(&mut ui, &lay, mouse);
@@ -4216,7 +4768,29 @@ impl App {
             Phase::Menu => String::new(),
             Phase::Playing(game) => game.status.clone(),
         };
+        // the phone's keyboard follows the text boxes drawn, and a window taller than the
+        // screen scrolls to the one being typed in
+        let boxes = textedit::boxes::end_frame();
+        if let (true, Some(b), Some(h)) = (self.touch.on, boxes.iter().find(|b| b.typing), self.loaded.as_ref().map(|l| l.renderer.size().1)) {
+            hud::page::reveal(b.rect[1], b.rect[1] + b.rect[3], h as f32);
+        }
+        #[cfg(target_arch = "wasm32")]
+        web::keyboard(self.touch.on, boxes);
+        #[cfg(not(target_arch = "wasm32"))]
+        drop(boxes);
+        let portrait = self.touch_portrait();
+        let px = touch_px(&self.window, self.input_k);
         let Some(loaded) = self.loaded.as_mut() else { return };
+        if self.touch.on {
+            let Loaded { renderer, sprites, data, redrawer, fonts, text, .. } = &mut **loaded;
+            let (w, h) = renderer.size();
+            let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
+            if portrait {
+                touch::draw_turn_sideways(&mut ui, px, now);
+            } else {
+                hud::page::draw_bar(&mut ui, w as f32, h as f32, px);
+            }
+        }
         let renderer = &mut loaded.renderer;
         if let Some((_, after)) = &self.shot {
             if now as f32 >= after * 1000.0 && !renderer.capture_next_frame() {
@@ -4316,7 +4890,7 @@ fn hide_pointer(window: &Option<Arc<Window>>, hidden: &mut bool, hide: bool, pla
 fn test_display(event_loop: &ActiveEventLoop) -> Option<winit::monitor::MonitorHandle> {
     let args: Vec<String> = std::env::args().collect();
     let wanted = args.iter().position(|a| a == "--display-of").and_then(|i| args.get(i + 1)).cloned();
-    let scripted = args.iter().any(|a| matches!(a.as_str(), "--shot" | "--hold" | "--mouse-script"));
+    let scripted = args.iter().any(|a| matches!(a.as_str(), "--shot" | "--hold" | "--mouse-script" | "--fingers"));
     if wanted.is_none() && !scripted {
         return None;
     }
@@ -4388,7 +4962,7 @@ impl ApplicationHandler<UserEvent> for App {
             )
             .with_window_icon(window_icon(false))
             // A scripted test run opens behind the window in use, so it doesn't take the keyboard.
-            .with_active(!args.iter().any(|a| matches!(a.as_str(), "--shot" | "--hold" | "--mouse-script")))
+            .with_active(!args.iter().any(|a| matches!(a.as_str(), "--shot" | "--hold" | "--mouse-script" | "--fingers")))
         };
         // ...and on the display the person works on (`test_display`), in its middle.
         #[cfg(not(target_arch = "wasm32"))]
@@ -4477,13 +5051,19 @@ impl ApplicationHandler<UserEvent> for App {
                 event_loop.exit();
             }
             WindowEvent::Resized(size) => {
+                // A phone draws at most twice its CSS pixels (`touch::page::render_scale`): its
+                // three or more a pixel cost much and show little.
+                self.input_k = touch::page::render_scale(self.window.as_ref().map_or(1.0, |w| w.scale_factor()));
                 if let Some(loaded) = &mut self.loaded {
-                    loaded.renderer.resize(size.width, size.height);
+                    let k = self.input_k;
+                    loaded.renderer.resize(((size.width as f64 * k).round() as u32).max(1), ((size.height as f64 * k).round() as u32).max(1));
                 }
             }
             WindowEvent::ModifiersChanged(m) => {
                 self.alt_held = m.state().alt_key();
                 self.shift_held = m.state().shift_key();
+                // a tooltip's Details show all of themselves while Shift is held
+                itemtip::set_details_held(self.shift_held);
                 // Cmd on a Mac edits text as Ctrl does elsewhere.
                 self.ctrl_held = m.state().control_key()
                     || (cfg!(any(target_arch = "wasm32", target_os = "macos")) && m.state().super_key());
@@ -4496,174 +5076,43 @@ impl ApplicationHandler<UserEvent> for App {
             WindowEvent::Focused(false) => {
                 self.keys.clear();
                 self.mouse_down = false;
+                self.touch.clear();
+            }
+            // Fingers: in the browser, or the desktop's with --touch (a touchscreen's touches
+            // otherwise come as the mouse, as Windows makes them).
+            WindowEvent::Touch(t) if cfg!(target_arch = "wasm32") || self.touch_test => {
+                if let Some(a) = &mut self.audio {
+                    a.wake();
+                }
+                self.touch.seen = true;
+                let phase = match t.phase {
+                    winit::event::TouchPhase::Started => touch::Phase::Down,
+                    winit::event::TouchPhase::Moved => touch::Phase::Move,
+                    winit::event::TouchPhase::Ended => touch::Phase::Up,
+                    winit::event::TouchPhase::Cancelled => touch::Phase::Cancel,
+                };
+                let k = self.input_k;
+                self.touch.event(t.id, phase, (t.location.x * k, t.location.y * k));
             }
             // A --mouse test position stays put whatever the real cursor does.
-            WindowEvent::CursorMoved { position, .. } if !self.mouse_fixed => self.mouse = (position.x, position.y),
-            // The mouse wheel zooms the minimap, a level a notch, when no window is open.
-            WindowEvent::MouseWheel { delta, .. } if self.changelog.open => {
-                let lines = match delta {
-                    winit::event::MouseScrollDelta::LineDelta(_, y) => y,
-                    winit::event::MouseScrollDelta::PixelDelta(p) => (p.y / 40.0) as f32,
-                };
-                self.changelog.wheel(lines.round() as i32);
-            }
-            // On the character list it scrolls the characters.
-            // a saved death replay dropped on the window, out of the game: it plays
-            WindowEvent::DroppedFile(path) if matches!(self.phase, Phase::Menu) => self.replay_open = Some(path),
-            WindowEvent::MouseWheel { delta, .. } if matches!(self.phase, Phase::Menu) => {
-                let lines = match delta {
-                    winit::event::MouseScrollDelta::LineDelta(_, y) => y,
-                    winit::event::MouseScrollDelta::PixelDelta(p) => (p.y / 40.0) as f32,
-                };
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                if self.front.screen == screens::Screen::Sprites {
-                    self.sprite_editor.wheel(notches as i32);
-                } else if let (screens::Screen::Replay, Some(v)) = (self.front.screen, self.replay.as_mut()) {
-                    // up shows earlier hits
-                    v.wheel(notches as i32);
-                } else {
-                    self.front.wheel(notches as i32);
+            WindowEvent::CursorMoved { position, .. } if !self.mouse_fixed => {
+                let k = self.input_k;
+                let at = (position.x * k, position.y * k);
+                // a real mouse moving puts touch play away (Options, Touch: Automatic)
+                if !self.touch_test && !self.touch.busy() && (at.0 - self.mouse.0).hypot(at.1 - self.mouse.1) > 2.0 {
+                    self.touch.seen = false;
                 }
-            }
-            WindowEvent::MouseWheel { delta, .. } if self.pass.open && matches!(self.phase, Phase::Playing(_)) => {
-                // The track moves a tier a notch.
-                let lines = match delta {
-                    winit::event::MouseScrollDelta::LineDelta(_, y) => y,
-                    winit::event::MouseScrollDelta::PixelDelta(p) => (p.y / 40.0) as f32,
-                };
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                self.pass.scroll(-notches as i32);
-            }
-            WindowEvent::MouseWheel { delta, .. } if self.quests.open && matches!(self.phase, Phase::Playing(_)) => {
-                // The achievements scroll a row a notch.
-                let lines = match delta {
-                    winit::event::MouseScrollDelta::LineDelta(_, y) => y,
-                    winit::event::MouseScrollDelta::PixelDelta(p) => (p.y / 40.0) as f32,
-                };
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                self.quests.scroll(-notches as i32);
-            }
-            WindowEvent::MouseWheel { delta, .. } if self.market.open && matches!(self.phase, Phase::Playing(_)) => {
-                // The market's lists scroll a row a notch.
-                let lines = match delta {
-                    winit::event::MouseScrollDelta::LineDelta(_, y) => y,
-                    winit::event::MouseScrollDelta::PixelDelta(p) => (p.y / 40.0) as f32,
-                };
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                self.market.scroll(-notches as i32);
-            }
-            WindowEvent::MouseWheel { delta, .. } if self.collection.open && matches!(self.phase, Phase::Playing(_)) => {
-                // the Collection scrolls a row a notch
-                let lines = match delta {
-                    winit::event::MouseScrollDelta::LineDelta(_, y) => y,
-                    winit::event::MouseScrollDelta::PixelDelta(p) => (p.y / 40.0) as f32,
-                };
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                self.collection.scroll(-notches as i32);
-            }
-            WindowEvent::MouseWheel { delta, .. } if self.replay_over_game && matches!(self.phase, Phase::Playing(_)) => {
-                let lines = match delta {
-                    winit::event::MouseScrollDelta::LineDelta(_, y) => y,
-                    winit::event::MouseScrollDelta::PixelDelta(p) => (p.y / 40.0) as f32,
-                };
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                if let Some(v) = self.replay.as_mut() {
-                    v.wheel(notches as i32);
-                }
-            }
-            WindowEvent::MouseWheel { delta, .. } if self.glass.open && matches!(self.phase, Phase::Playing(_)) => {
-                // the watchers' chat scrolls a row a notch
-                let lines = match delta {
-                    winit::event::MouseScrollDelta::LineDelta(_, y) => y,
-                    winit::event::MouseScrollDelta::PixelDelta(p) => (p.y / 40.0) as f32,
-                };
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                self.glass.scroll(notches as i32, self.mouse);
-            }
-            WindowEvent::MouseWheel { delta, .. } if self.vault.open && matches!(self.phase, Phase::Playing(_)) => {
-                // The vault's chests scroll a row a notch.
-                let lines = match delta {
-                    winit::event::MouseScrollDelta::LineDelta(_, y) => y,
-                    winit::event::MouseScrollDelta::PixelDelta(p) => (p.y / 40.0) as f32,
-                };
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                self.vault.scroll(-notches as i32);
-            }
-            WindowEvent::MouseWheel { delta, .. }
-                if matches!(&self.phase, Phase::Playing(g) if g.realm_events.is_some()) && self.events_under_mouse() =>
-            {
-                // the realm's events list scrolls a row a notch
-                let lines = match delta {
-                    winit::event::MouseScrollDelta::LineDelta(_, y) => y,
-                    winit::event::MouseScrollDelta::PixelDelta(p) => (p.y / 40.0) as f32,
-                };
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                if let Phase::Playing(game) = &self.phase {
-                    self.events.wheel(game.realm_events.as_ref(), self.mouse, notches as i32);
-                }
-            }
-            WindowEvent::MouseWheel { delta, .. }
-                if (self.chat_input.is_some() || self.chat_scroll.is_some()) && matches!(self.phase, Phase::Playing(_)) =>
-            {
-                // three rows a notch through the chat's history
-                let lines = match delta {
-                    winit::event::MouseScrollDelta::LineDelta(_, y) => y,
-                    winit::event::MouseScrollDelta::PixelDelta(p) => (p.y / 40.0) as f32,
-                };
-                self.wheel += lines;
-                let notches = self.wheel.trunc() as i64;
-                self.wheel -= notches as f32;
-                let at = self.chat_scroll.unwrap_or(0) as i64 + notches * 3;
-                self.chat_scroll = if at <= 0 && self.chat_input.is_some() { Some(0) } else if at <= 0 { None } else { Some(at as usize) };
-            }
-            WindowEvent::MouseWheel { delta, .. } if self.forge.open && matches!(self.phase, Phase::Playing(_)) => {
-                // The forge's recipes scroll a row a notch.
-                let lines = match delta {
-                    winit::event::MouseScrollDelta::LineDelta(_, y) => y,
-                    winit::event::MouseScrollDelta::PixelDelta(p) => (p.y / 40.0) as f32,
-                };
-                self.wheel += lines;
-                let notches = self.wheel.trunc();
-                self.wheel -= notches;
-                self.forge.scroll(-notches as i32);
+                self.mouse = at;
             }
             WindowEvent::MouseWheel { delta, .. } => {
-                let free = matches!(self.phase, Phase::Playing(_))
-                    && !(self.game_menu || self.options_ui.open || self.market.open || self.npcs.window.is_some());
-                if free {
-                    let lines = match delta {
-                        winit::event::MouseScrollDelta::LineDelta(_, y) => y,
-                        winit::event::MouseScrollDelta::PixelDelta(p) => (p.y / 40.0) as f32,
-                    };
-                    self.wheel += lines;
-                    while self.wheel >= 1.0 {
-                        self.wheel -= 1.0;
-                        self.hud.minimap_zoom = self.hud.minimap_zoom.saturating_sub(1);
-                    }
-                    while self.wheel <= -1.0 {
-                        self.wheel += 1.0;
-                        self.hud.minimap_zoom += 1;
-                    }
-                }
+                let lines = match delta {
+                    winit::event::MouseScrollDelta::LineDelta(_, y) => y,
+                    winit::event::MouseScrollDelta::PixelDelta(p) => (p.y / 40.0) as f32,
+                };
+                self.wheel_lines(lines);
             }
+            // a saved death replay dropped on the window, out of the game: it plays
+            WindowEvent::DroppedFile(path) if matches!(self.phase, Phase::Menu) => self.replay_open = Some(path),
             WindowEvent::MouseInput { .. } if self.mouse_fixed => {}
             WindowEvent::MouseInput { state, button: winit::event::MouseButton::Right, .. } => {
                 self.right_button(state == ElementState::Pressed, self.mouse);
@@ -4774,12 +5223,16 @@ fn main() {
         mouse: mouse_arg().unwrap_or((0.0, 0.0)),
         mouse_fixed: mouse_arg().is_some() || !mouse_script_arg().is_empty(),
         mouse_script: mouse_script_arg(),
+        finger_script: finger_script_arg(),
         mouse_down: false,
         autofire: false,
         script_aim: aim_arg(),
         front: Default::default(),
         endpoint: None,
         account: None,
+        signed_in_with_token: false,
+        token_asked: false,
+        token_request: None,
         test_login: false,
         guest: false,
         request: None,
@@ -4854,6 +5307,16 @@ fn main() {
         show_window: None,
         #[cfg(not(target_arch = "wasm32"))]
         fullscreen_applied: None,
+        touch: touch::Touch::new(touch::page::coarse_pointer() || std::env::args().any(|a| a == "--touch")),
+        touch_controls: false,
+        touch_binds: Vec::new(),
+        touch_test: std::env::args().any(|a| a == "--touch"),
+        touch_ability_at: None,
+        touch_turn: 0.0,
+        touch_turn_reset: false,
+        page_screen: None,
+        ability_cd_max: 0,
+        input_k: 1.0,
     };
     #[cfg(not(target_arch = "wasm32"))]
     {

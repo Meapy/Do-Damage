@@ -63,6 +63,12 @@ namespace WorldServer.core.objects
                 return;
             }
 
+            if (IsHardMode)
+            {
+                SendError(HardModeRules.NoTrade);
+                return;
+            }
+
             GameServer.Database.ReloadAccount(Client.Account);
 
             var acc = Client.Account;
@@ -96,6 +102,12 @@ namespace WorldServer.core.objects
             if (target == this)
             {
                 SendError("You can't trade with yourself!");
+                return;
+            }
+
+            if (target.IsHardMode)
+            {
+                SendError(HardModeRules.TheyNoTrade);
                 return;
             }
 

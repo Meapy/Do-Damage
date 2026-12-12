@@ -18,7 +18,7 @@ namespace WorldServer.core.market
     //   one by BidStepPercent and is held; the one outbid has theirs back. When it ends the top bid
     //   wins; a bid in its last SnipeSeconds pushes the end out.
     // - Buy orders: a player asks for up to MaxOrderQty of an item at a price each, paying it all
-    //   up front; anyone with one sells it to them from their inventory, and it waits in the
+    //   up front; anyone with one sells it to them from their inventory or vault, and it waits in the
     //   buyer's box. What isn't bought comes back when the order ends or is cancelled.
     // - Prices: every sale is recorded; the window shows an item's last sales and their average.
     public sealed partial class Marketplace
@@ -266,8 +266,9 @@ namespace WorldServer.core.market
                 : $"Posted a buy order for {qty} {item.DisplayName} at {Amount(price, currency)} each: {Amount((int)total, currency)} is held until they sell.");
         }
 
-        // Sells the item in this inventory slot to a buy order (expected: the price the window showed).
-        public (bool Ok, string Message) FillOrder(Player player, int orderId, int slot, int expected)
+        // Sells the item in this inventory slot to a buy order (expected: the price the window
+        // showed); with a vault chest (2.7.3), the item in that chest's slot.
+        public (bool Ok, string Message) FillOrder(Player player, int orderId, int slot, int expected, int chest = -1)
         {
             var refusal = Refusal(player);
             if (refusal != null)
@@ -277,6 +278,8 @@ namespace WorldServer.core.market
                 return (false, "That buy order has ended.");
             if (order.BuyerId == player.AccountId)
                 return (false, "That's your own buy order.");
+            if (chest >= 0)
+                return FillFromVault(player, order, chest, slot, expected);
             if (!Slots(player).Contains(slot) || player.Inventory[slot]?.ObjectType != order.ItemType)
             {
                 // the first slot holding one
@@ -290,7 +293,6 @@ namespace WorldServer.core.market
             if (why != null)
                 return (false, why);
             var (items, datas) = WithSlot(player, slot, null, null);
-            var currency = order.Currency == 0 ? CurrencyType.Gold : CurrencyType.Fame;
             MarketStore.DealResult r;
             try
             {
@@ -308,11 +310,50 @@ namespace WorldServer.core.market
             if (r.Result != MarketStore.Result.Ok)
                 return (false, r.Result == MarketStore.Result.Gone ? "That buy order has ended." : Describe(r.Result));
             SetSlot(player, slot, null, null);
+            return Sold(player, order, item, r, "");
+        }
+
+        // Sells a vault chest's item to a buy order, from Redis (as listing from the vault does).
+        private (bool Ok, string Message) FillFromVault(Player player, MarketOrder order, int chest, int slot, int expected)
+        {
+            var (v, refused) = FromVault(player, chest, slot, "sell");
+            if (refused != null)
+                return (false, refused);
+            if (v.Item?.ObjectType != order.ItemType)
+                return (false, $"That isn't {Name(order.ItemType)}: look again.");
+            var why = CantList(v.Item);
+            if (why != null)
+                return (false, why);
+            MarketStore.DealResult r;
+            try
+            {
+                r = Store.FillOrderFromVault(player.AccountId, player.Name, order.Id, v.Item.ObjectType, v.Data, expected,
+                    v.ItemsField, v.DatasField, v.Items, v.Datas, v.NewItems, v.NewDatas, TaxPercent, GoldTaxPercent, Now);
+            }
+            catch (RedisException e)
+            {
+                StaticLogger.Instance.Error($"Marketplace: filling an order from the vault failed: {e.Message}");
+                return (false, "The Marketplace didn't answer: nothing was sold. Try again.");
+            }
+            Changed();
+            if (r.Result == MarketStore.Result.PriceChanged)
+                return (false, "That buy order changed: look again.");
+            if (r.Result != MarketStore.Result.Ok)
+                return (false, r.Result == MarketStore.Result.Gone ? "That buy order has ended." : Describe(r.Result));
+            return Sold(player, order, v.Item, r, $" from vault chest {chest}");
+        }
+
+        // A buy order filled: the seller's fame or gold, the buyer told, the sale announced.
+        private (bool Ok, string Message) Sold(Player player, MarketOrder order, Item item, MarketStore.DealResult r, string from)
+        {
+            var currency = order.Currency == 0 ? CurrencyType.Gold : CurrencyType.Fame;
             RefreshFame(player);
             Notify(r.Other);
             AnnounceSale(order.BuyerId, order.BuyerName, HiddenAccount(order.BuyerId), player.Name, item.DisplayName, order.Price, currency);
-            StaticLogger.Instance.Info($"Marketplace: <{player.Name} {player.AccountId}> sold {item.ObjectId} to <{order.BuyerName} {order.BuyerId}>'s order {orderId} for {order.Price} {Unit(currency)}");
-            return (true, $"Sold {item.DisplayName} to {order.BuyerName} for {Amount(order.Price, currency)}: you got {r.Net:N0} after the {Tax(currency)}% tax.");
+            StaticLogger.Instance.Info($"Marketplace: <{player.Name} {player.AccountId}> sold {item.ObjectId}{from} to <{order.BuyerName} {order.BuyerId}>'s order {order.Id} for {order.Price} {Unit(currency)}");
+            return (true, from == ""
+                ? $"Sold {item.DisplayName} to {order.BuyerName} for {Amount(order.Price, currency)}: you got {r.Net:N0} after the {Tax(currency)}% tax."
+                : $"Sold {item.DisplayName} from your vault to {order.BuyerName} for {Amount(order.Price, currency)}: you got {r.Net:N0} after the {Tax(currency)}% tax.");
         }
 
         public (bool Ok, string Message) CancelOrder(Player player, int orderId)

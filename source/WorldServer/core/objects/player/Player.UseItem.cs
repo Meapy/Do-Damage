@@ -112,6 +112,15 @@ namespace WorldServer.core.objects
                 return;
             }
 
+            // Hard Mode: only what's its own, and a sealed item stays put while its character lives
+            if (!HardModeRules.MayUseFrom(this, entity, slot, out var hardWhy))
+            {
+                entity.ForceUpdate(slot);
+                SendError(hardWhy);
+                Client.SendPacket(new InvResult() { Result = 1 });
+                return;
+            }
+
             var container = entity as IContainer;
             if (this.DistTo(entity) > 3)
             {
@@ -220,6 +229,14 @@ namespace WorldServer.core.objects
                 return;
             }
 
+            // a potion that only heals isn't spent while Sick, when it would heal nothing (AEHeal);
+            // one that does more (Holy Water's cure, a brew's buff) still works for the rest
+            if (HasConditionEffect(ConditionEffectIndex.Sick) && OnlyHeals(item))
+            {
+                Refuse("You can't heal while Sick.");
+                return;
+            }
+
             // the Duat's gear: not while its wall still stands or its ka rest, nor a Stabilizer for an
             // anvil already stable (Player.DuatPowers.cs)
             if (DuatRefusal(item, entity == this ? slot : -1, pos) is string duatWhy)
@@ -236,7 +253,7 @@ namespace WorldServer.core.objects
                 || e.Effect == ActivateEffects.BuildTower && IsMechanicTurret(e)))
             {
                 var now = Environment.TickCount64;
-                if (now < _abilityReadyAt - AbilityCooldownSlackMs)
+                if (now < _abilityReadyAt - AbilityCooldownSlackMs && !Overcharged)
                 {
                     Refuse(null);
                     return;
@@ -465,6 +482,10 @@ namespace WorldServer.core.objects
             }
         }
 
+        // a consumable whose every effect heals its user's health: a health potion, an elixir, a cake
+        public static bool OnlyHeals(Item item) =>
+            item.Consumable && item.ActivateEffects.Length > 0 && item.ActivateEffects.All(e => e.Effect == ActivateEffects.Heal);
+
         public static void HealDiscrete(Player player, int amount, bool magic)
         {
             if (amount <= 0)
@@ -474,7 +495,7 @@ namespace WorldServer.core.objects
             {
                 var maxMp = player.Stats[1];
                 var newMp = Math.Min(maxMp, player.Mana + amount);
-                if (newMp == player.Mana)
+                if (newMp == player.Mana || player.ManaHeld)
                     return;
                 player.Mana = newMp;
                 return;
@@ -533,7 +554,7 @@ namespace WorldServer.core.objects
         {
             var maxMp = player.Stats[1];
             var newMp = Math.Min(maxMp, player.Mana + amount);
-            if (newMp == player.Mana)
+            if (newMp == player.Mana || player.ManaHeld)
                 return;
             player.HealedBy(from, newMp - player.Mana, maxMp);
 

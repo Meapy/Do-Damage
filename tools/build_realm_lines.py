@@ -532,7 +532,7 @@ def block(items, at):
             slot, body = int(src.findtext("SlotType")), ability(src, line.get("forged_set", []), True)
         forms = [f'\t\t<RealmForm name="{esc(f)}" awakened="{esc(a)}">{esc(d)}</RealmForm>' for f, d, a in line["forms"]]
         out += item_lines(CODE_FORGED + n, line["forged"], at, slot,
-                          line["forged_desc"] + " Realmforged: it can't be traded.", body,
+                          line["forged_desc"], body,
                           [mark, "\t\t<Realmforged/>"] + forms
                           + ["\t\t<BagType>6</BagType>", f"\t\t<FameBonus>{FAME_FORGED}</FameBonus>", "\t\t<Soulbound/>"])
     code = CODE_OBJECTS

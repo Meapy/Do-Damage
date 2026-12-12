@@ -118,6 +118,11 @@ namespace Tests
                     Assert.Equal(ArenaTwist.None, r.Twist);
                 if (wave >= 40)
                     Assert.NotEqual(ArenaTwist.None, r.Twist);
+                // the pickups' twists (Season 3): not before pickups can be rare, no Drought in a showdown
+                if (wave < ArenaSeason2.PickupTwistsFromWave)
+                    Assert.True(r.Twist is not (ArenaTwist.Overflow or ArenaTwist.Drought), $"wave {wave}: {r.Twist}");
+                if (r.Format == ArenaFormat.Showdown)
+                    Assert.NotEqual(ArenaTwist.Drought, r.Twist);
                 // a horde has no boss, a boss rush brings three one after another, any other round a boss at least
                 switch (r.Format)
                 {
@@ -201,7 +206,8 @@ namespace Tests
         {
             Assert.Equal("doomed.arenaLeaderboard", ArenaSeasons.Get(1).Key);
             Assert.Equal(DbArenaRuns.Key, ArenaSeasons.Get(1).Key);
-            Assert.Equal(2, ArenaSeasons.Current.Number);
+            Assert.Equal(3, ArenaSeasons.Current.Number);
+            Assert.Equal(ArenaSeasons.All.Length, ArenaSeasons.All.Select(s => s.Key).Distinct().Count());
             Assert.NotEqual(ArenaSeasons.Get(1).Key, ArenaSeasons.Current.Key);
             Assert.Equal(1, ArenaSeasons.Parse("1").Number);
             Assert.Equal(ArenaSeasons.Current, ArenaSeasons.Parse(null));

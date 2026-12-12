@@ -786,8 +786,7 @@ impl Glass {
         self.draw_chat(ui, [r[0] + r[2] - pad - chat_w, top, chat_w, r[1] + r[3] - top - pad], s, game_chat, me, mouse, now);
 
         if let Some((item, imprints)) = hovered {
-            let mut lines = crate::hud::item_tooltip_imprinted(ui.data, item, me_obj, crate::hud::SlotKind::Shop, imprints);
-            lines.extend(crate::hud::imprint_lines(ui.data, item, imprints, me_obj));
+            let lines = crate::hud::item_tooltip_imprinted(ui.data, item, me_obj, crate::hud::SlotKind::Shop, imprints);
             crate::hud::draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
         }
     }
@@ -926,6 +925,7 @@ impl Glass {
             Tab::Game(_) | Tab::Replays => tr("Say something, or /help"),
         };
         crate::hud::draw_line_edit(ui, &self.input, inner, size, placeholder, now);
+        crate::textedit::boxes::shown(field, &self.input.text, false, false);
 
         // the lines, wrapped to the column, newest first until the column and those scrolled
         // past are filled

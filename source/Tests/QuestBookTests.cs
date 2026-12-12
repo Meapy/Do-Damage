@@ -40,6 +40,56 @@ namespace Tests
             Assert.True(Data.Ranks.Last().Points <= Data.Achievements.Count * Data.TierPoints.Sum(), "the top rank can be reached");
         }
 
+        // Hard Mode quests count only what's done on a Hard Mode character, and are drawn only for
+        // an account that plays Hard Mode; the achievements count the same way, marks as a best.
+        [Fact]
+        public void HardModeQuestsAndAchievements()
+        {
+            var hard = Data.Quests.Where(q => q.ForHardMode).ToList();
+            Assert.Equal(7, hard.Count);
+            Assert.All(hard, q => Assert.Equal("hardmode", q.Group));
+            Assert.Equal(7, Data.Achievements.Count(a => a.Category == "Hard Mode"));
+
+            // never drawn for an account without Hard Mode, in a year of days, weeks and months
+            for (var account = 1; account <= 40; account++)
+            {
+                var plain = NewBook(account);
+                var hm = new QuestBook(Data, new QuestState(), account) { HardMode = true };
+                for (var day = 0; day < 365; day += 3)
+                {
+                    plain.Refresh(Wed.AddDays(day));
+                    hm.Refresh(Wed.AddDays(day));
+                    Assert.DoesNotContain(plain.Current(), c => c.Def.ForHardMode);
+                    // at most one Hard Mode quest a period
+                    foreach (var p in new[] { QuestPeriod.Daily, QuestPeriod.Weekly, QuestPeriod.Monthly })
+                        Assert.True(hm.Current().Count(c => c.Period == p && c.Def.ForHardMode) <= 1);
+                }
+            }
+            var drawn = new HashSet<string>();
+            for (var account = 1; account <= 200; account++)
+            {
+                var hm = new QuestBook(Data, new QuestState(), account) { HardMode = true };
+                hm.Refresh(Wed);
+                drawn.UnionWith(hm.Current().Where(c => c.Def.ForHardMode).Select(c => c.Def.Id));
+            }
+            Assert.Contains("d_hm_fame", drawn);
+            Assert.Contains("w_hm_fame", drawn);
+            Assert.Contains("m_hm_fame", drawn);
+
+            // fame on an ordinary character doesn't count; on a Hard Mode one it does
+            var book = WithDaily("d_hm_fame", "d_fame");
+            book.Apply(new QuestEvent(QuestEvents.Fame, 60), new List<QuestNotice>());
+            Assert.Equal(0, book.Current().First(c => c.Def.Id == "d_hm_fame").Slot.Progress);
+            book.Apply(new QuestEvent(QuestEvents.Fame, 60) { HardMode = true }, new List<QuestNotice>());
+            Assert.Equal(60, book.Current().First(c => c.Def.Id == "d_hm_fame").Slot.Progress);
+            Assert.Equal(120, book.Current().First(c => c.Def.Id == "d_fame").Slot.Progress);
+
+            // marks: the best so far, not a sum
+            book.Apply(new QuestEvent(QuestEvents.HardMarks) { Value = 7 }, new List<QuestNotice>());
+            book.Apply(new QuestEvent(QuestEvents.HardMarks) { Value = 3 }, new List<QuestNotice>());
+            Assert.Equal(7, book.AchievementOf("hm_marks").Progress);
+        }
+
         [Fact]
         public void PeriodsResetAtUtcMidnightMondayAndTheFirst()
         {

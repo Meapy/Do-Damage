@@ -20,6 +20,9 @@ pub const GOLD: u32 = 0xFFD24A;
 pub const SILVER: u32 = 0xD3DEEA;
 pub const BRONZE: u32 = 0xE0965A;
 
+/// The Hard Mode Week board's gold by place, paid when the week ends (`DbHardModeWeek.Rewards`).
+const HARD_MODE_GOLD: [i32; 10] = [100, 75, 75, 50, 50, 40, 30, 20, 10, 10];
+
 /// Places that hold a reward, and that the board lists (`ChampionBoards.Places`).
 pub const PLACES: i32 = 10;
 
@@ -301,7 +304,13 @@ pub fn draw(ui: &mut Ui, view: &View, r: [f32; 4], s: f32, me: &str, guild: &str
         Some((rank, value)) if rank <= PLACES => {
             let tier = if rank == 1 { 0 } else if rank <= 3 { 1 } else { 2 };
             let reward = board.rewards.get(tier).map_or("", |r| r.2.as_str());
-            (tf!("#{rank}  ·  {value}  ·  {reward}: yours while you hold the place", rank, value = value_text(board, value), reward), color::GOOD)
+            if board.id == "hardModeWeek" {
+                // paid by place once the week is over (DbHardModeWeek.Rewards), not held
+                let gold = HARD_MODE_GOLD.get(rank as usize - 1).copied().unwrap_or(0);
+                (tf!("#{rank}  ·  {value}  ·  {gold} gold when the week ends", rank, value = value_text(board, value), gold), color::GOOD)
+            } else {
+                (tf!("#{rank}  ·  {value}  ·  {reward}: yours while you hold the place", rank, value = value_text(board, value), reward), color::GOOD)
+            }
         }
         Some((rank, value)) => {
             let goal = entry(PLACES).map(|e| tf!(" Reach {value} for a reward.", value = value_text(board, e.value + 1))).unwrap_or_default();
@@ -313,12 +322,20 @@ pub fn draw(ui: &mut Ui, view: &View, r: [f32; 4], s: f32, me: &str, guild: &str
     ui.label(&text, tx, by, bs, true, c);
 
     // the small print
-    let foot = tf!(
+    let foot = if board.id == "hardModeWeek" {
+        tf!(
+            "The top 10 Hard Mode characters are paid gold when the week ends: 100, 75, 75, 50, 50, 40, 30, 20, 10, 10.  ·  Ranked {ago}, again in {next}.",
+            ago = ago(server_now - data.updated),
+            next = crate::quests::countdown(data.next - server_now)
+        )
+    } else {
+        tf!(
         "Rewards last while you hold the place. Board loot boosts add up to at most +{cap}%, the Legends' +1% on top.  ·  Ranked {ago}, again in {next}.",
         cap = (data.loot_cap * 100.0).round(),
         ago = ago(server_now - data.updated),
         next = crate::quests::countdown(data.next - server_now)
-    );
+    )
+    };
     let fs = font(11.0);
     let foot = crate::npc::fit(ui, &foot, fs, w);
     ui.label(&foot, x0, r[1] + r[3] - 26.0 * s, fs, false, color::TEXT_MUTED);
@@ -337,6 +354,7 @@ fn hint(board: &ChampionBoard) -> &'static str {
         "crucibleGroup" => tr("Climb the Crucible (/crucible) with others, and don't fall before the last floor you clear."),
         "weeklyFame" => tr("Earn fame this week: anything counts."),
         "weeklyDungeons" => tr("Clear dungeons this week: be near a boss when the last one falls."),
+        "hardModeWeek" => tr("Earn fame on a Hard Mode character this week: each character has its own place."),
         "guildLiving" => tr("Join a guild (or make one at the Guild Register): the living fame of members who played in the last two weeks counts."),
         "guildDead" => tr("Join a guild: every character that dies in it this year adds its fame here."),
         _ => "",

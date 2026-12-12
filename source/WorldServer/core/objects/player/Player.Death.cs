@@ -16,6 +16,30 @@ namespace WorldServer.core.objects
             var maxed = GetMaxedStats();
             var deathMessage = $"{Name} ({maxed}/8, {Client.Character.Fame}) has been killed by {killer}!";
 
+            // a Hard Mode death: the whole server hears of it once it was worth anything
+            if (IsHardMode && (Level >= 20 || Client.Character.Fame >= Shared.resources.HardMode.Marks[0]))
+            {
+                var cls = GameServer.Resources.GameData.ObjectDescs.TryGetValue(ObjectType, out var desc)
+                    ? desc.DisplayName ?? desc.IdName : "character";
+                var hardMessage = $"{Name}'s Hard Mode {cls} ({maxed}/8, {Client.Character.Fame}) has fallen to {killer}!";
+                foreach (var world in GameServer.WorldManager.GetWorlds())
+                    world.ForeachPlayer(_ => _.DeathNotif(hardMessage));
+                // and Discord, past the bar (not staff's)
+                if (Client.Character.Fame >= Shared.resources.HardMode.DiscordFame && !Client.Account.Admin)
+                    Shared.database.leaderboard.DbHardModeDeaths.Record(GameServer.Database.Conn, new Shared.database.leaderboard.HardModeDeath
+                    {
+                        Name = Name,
+                        Class = cls,
+                        Level = Level,
+                        Fame = Client.Character.Fame,
+                        Maxed = maxed,
+                        Killer = killer,
+                        Marks = Shared.resources.HardMode.MarksFor(Client.Character.Fame),
+                        Time = Shared.Utils.ToUnixTimestamp(System.DateTime.UtcNow)
+                    });
+                return;
+            }
+
             if (maxed >= 6 || Fame >= 1000)
             {
                 var worlds = GameServer.WorldManager.GetWorlds();
@@ -156,6 +180,14 @@ namespace WorldServer.core.objects
         {
             if (!World.DefeatToNexus)
                 return false;
+            // Hard Mode: the Crucible and the Battle Arena kill it for good, as anywhere else (no
+            // trip home, no Gilded save); only staff's Admin Arena still sends it home
+            if (IsHardMode && HardModeRules.DiesIn(World))
+            {
+                if (World is worlds.impl.crucible.CrucibleWorld fell)
+                    fell.Fell(this); // off the climb's place on the leaderboard
+                return false;
+            }
             // the Gilded Realm Pass saves its holder once a game in the Arena: back on their feet, not sent out
             if (World is worlds.impl.doomed.DoomedBattleArena && !_arenaSaved && Pass != null && Pass.IsGilded)
             {
@@ -201,6 +233,12 @@ namespace WorldServer.core.objects
         private bool TryResurrect(out Item saver, out bool angel)
         {
             angel = false;
+            // Hard Mode: death is final, and what would have saved it is kept
+            if (IsHardMode)
+            {
+                saver = null;
+                return false;
+            }
             for (int slot = 0; slot < 4; slot++)
             {
                 var item = Inventory[slot];
