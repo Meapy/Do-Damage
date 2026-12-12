@@ -1625,10 +1625,16 @@ impl Front {
         ui.rect(0.0, 0.0, w, h, 0x000000, 0.55);
         let tsize = (20.0 * s).round();
         let width = (ui.measure(&title, tsize, true) + 52.0 * s).max(440.0 * s).min(w - 32.0);
-        let r = [(w - width) / 2.0, (h - 170.0 * s) / 2.0, width, 170.0 * s];
+        let dsize = (14.0 * s).round();
+        let lines = crate::npc::wrap(ui, &detail, dsize, width - 52.0 * s);
+        let line = 19.0 * s;
+        let height = 170.0 * s + (lines.len().max(2) - 2) as f32 * line;
+        let r = [(w - width) / 2.0, (h - height) / 2.0, width, height];
         theme::panel(ui.renderer, r, s);
         ui.label(&title, r[0] + 26.0 * s, r[1] + 24.0 * s, tsize, true, color::TEXT);
-        ui.label(&detail, r[0] + 26.0 * s, r[1] + 58.0 * s, (14.0 * s).round(), false, color::TEXT_DIM);
+        for (i, l) in lines.iter().enumerate() {
+            ui.label(l, r[0] + 26.0 * s, r[1] + 56.0 * s + i as f32 * line, dsize, false, color::TEXT_DIM);
+        }
         let by = r[1] + r[3] - 62.0 * s;
         if confirm == Confirm::BuySlot && list.next_slot_currency == 1 && list.next_slot_gold > 0 {
             // a character slot: for fame (doubling) or for gold, each button its price
@@ -3088,10 +3094,13 @@ pub fn draw_game_menu(ui: &mut Ui, w: f32, h: f32, mouse: (f64, f64)) -> Vec<(Me
     let size = (22.0 * s).round();
     let tw = ui.measure(tr("Paused"), size, true);
     ui.label(tr("Paused"), r[0] + (r[2] - tw) / 2.0, r[1] + 20.0 * s, size, true, color::TEXT);
-    let hint = tr("Esc to close");
-    let hs = (12.0 * s).round();
-    let hw = ui.measure(hint, hs, false);
-    ui.label(hint, r[0] + (r[2] - hw) / 2.0, r[1] + 50.0 * s, hs, false, color::TEXT_MUTED);
+    // (by touch there's no Esc to press)
+    if crate::hud::page::read_s() == 0.0 {
+        let hint = tr("Esc to close");
+        let hs = (12.0 * s).round();
+        let hw = ui.measure(hint, hs, false);
+        ui.label(hint, r[0] + (r[2] - hw) / 2.0, r[1] + 50.0 * s, hs, false, color::TEXT_MUTED);
+    }
     let mut out = Vec::new();
     for (i, (choice, label, kind)) in [
         (MenuChoice::Resume, tr("Back to the game"), Kind::Primary),

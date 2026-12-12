@@ -1392,9 +1392,7 @@ impl App {
             self.settings.save();
         }
         let size = window.inner_size();
-        if let Some(loaded) = &mut self.loaded {
-            loaded.renderer.resize(size.width, size.height);
-        }
+        self.fit_renderer(size);
         self.frame();
         window.set_visible(true);
         window.focus_window();
@@ -2425,6 +2423,18 @@ impl App {
         }
     }
 
+    /// Draw for a window of `size` pixels. A phone draws at most twice its CSS pixels
+    /// (`touch::page::render_scale`): its three or more a pixel cost much and show little. The
+    /// mouse and fingers are scaled by the same share (`input_k`), so the two are only ever set
+    /// together, here: otherwise presses land beside what's drawn.
+    fn fit_renderer(&mut self, size: winit::dpi::PhysicalSize<u32>) {
+        self.input_k = touch::page::render_scale(self.window.as_ref().map_or(1.0, |w| w.scale_factor()));
+        let k = self.input_k;
+        if let Some(loaded) = &mut self.loaded {
+            loaded.renderer.resize(((size.width as f64 * k).round() as u32).max(1), ((size.height as f64 * k).round() as u32).max(1));
+        }
+    }
+
     /// Page Up: show the whole recent chat, then older pages; Page Down comes back.
     /// A key pressed or let go (or a mouse button bound like one: `options::MOUSE_KEYS`), with
     /// the text it types: to the window open, the chat line, or the game.
@@ -2501,7 +2511,8 @@ impl App {
             aim_stick: self.settings.aim_stick,
             fullscreen: touch::page::can_fullscreen(),
             size: self.settings.touch_size,
-            minimap: controls.then(|| lay.minimap_box()),
+            minimap: (controls && lay.card_over().is_none()).then(|| lay.minimap_box()),
+            card: lay.card_over(),
         };
         let out = self.touch.update(now, ctx);
         if let (Some(m), false) = (out.mouse, self.mouse_fixed) {
@@ -4518,7 +4529,8 @@ impl App {
                 self.chat_menu &= self.chat_input.is_some();
                 self.chat_clicks = hud::draw_chat(&mut ui, &lay, &game.chat, &me, self.chat_input.as_ref(), self.chat_channel, (self.settings.chat_hidden, self.chat_menu), (self.mouse.0 as f32, self.mouse.1 as f32), self.chat_scroll, self.settings.chat_size, self.settings.chat_alpha, now);
                 self.buy_gold = None;
-                if let Some(p) = game.world.as_ref().and_then(|w| w.player()) {
+                // (a phone's open card covers where they stand)
+                if let Some(p) = game.world.as_ref().and_then(|w| w.player()).filter(|_| lay.card_over().is_none()) {
                     // The frame rate and the ping (L), under the gold and fame.
                     let fps = self.settings.show_fps.then(|| match game.ping {
                         Some(ms) => format!("{:.0} fps  ·  {ms} ms", self.fps_shown),
@@ -5028,8 +5040,8 @@ impl ApplicationHandler<UserEvent> for App {
                 }
                 if let Some(window) = &self.window {
                     let size = window.inner_size();
-                    self.loaded.as_mut().unwrap().renderer.resize(size.width, size.height);
                     window.request_redraw();
+                    self.fit_renderer(size);
                 }
                 self.start();
                 #[cfg(not(target_arch = "wasm32"))]
@@ -5051,13 +5063,7 @@ impl ApplicationHandler<UserEvent> for App {
                 event_loop.exit();
             }
             WindowEvent::Resized(size) => {
-                // A phone draws at most twice its CSS pixels (`touch::page::render_scale`): its
-                // three or more a pixel cost much and show little.
-                self.input_k = touch::page::render_scale(self.window.as_ref().map_or(1.0, |w| w.scale_factor()));
-                if let Some(loaded) = &mut self.loaded {
-                    let k = self.input_k;
-                    loaded.renderer.resize(((size.width as f64 * k).round() as u32).max(1), ((size.height as f64 * k).round() as u32).max(1));
-                }
+                self.fit_renderer(size);
             }
             WindowEvent::ModifiersChanged(m) => {
                 self.alt_held = m.state().alt_key();
@@ -5076,7 +5082,11 @@ impl ApplicationHandler<UserEvent> for App {
             WindowEvent::Focused(false) => {
                 self.keys.clear();
                 self.mouse_down = false;
-                self.touch.clear();
+                // a finger lifted on a text box opens the phone's keyboard, which takes the focus
+                // before the game has seen the finger lift
+                if !touch::page::keyboard_took_focus() {
+                    self.touch.clear();
+                }
             }
             // Fingers: in the browser, or the desktop's with --touch (a touchscreen's touches
             // otherwise come as the mouse, as Windows makes them).

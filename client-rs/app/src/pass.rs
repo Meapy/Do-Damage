@@ -1572,18 +1572,22 @@ impl Pass {
 /// The HUD button's face: the tier in a ring that fills towards the next, gold once Gilded.
 pub fn hud_crest(ui: &mut Ui, r: [f32; 4], p: &HudPass, s: f32) {
     let rad = r[3] / 2.0 - 3.0 * s;
-    let (cx, cy) = (r[0] + 6.0 * s + rad, r[1] + r[3] / 2.0);
+    // the vault's row has no room beside the ring: the tier goes in it, in the star's place
+    let narrow = r[2] < 50.0 * s;
+    let (cx, cy) = (r[0] + if narrow { r[2] / 2.0 } else { 6.0 * s + rad }, r[1] + r[3] / 2.0);
     let c = if p.gilded { GILD } else { p.accent };
     disc(ui.renderer, cx, cy, rad, 0x000000, 0.35);
     ring(ui.renderer, cx, cy, rad, (2.5 * s).max(1.5), 0x000000, 0.4);
     if p.frac > 0.0 {
         arc(ui.renderer, cx, cy, rad - (2.5 * s).max(1.5), rad, -PI / 2.0, -PI / 2.0 + TAU * p.frac, c, 1.0);
     }
-    theme::star(ui.renderer, cx, cy + 0.6 * s, rad * 0.55, c);
+    if !narrow {
+        theme::star(ui.renderer, cx, cy + 0.6 * s, rad * 0.55, c);
+    }
     let t = p.tier.to_string();
-    let ts = (14.0 * s).round().max(9.0);
+    let ts = (if narrow { 11.0 } else { 14.0 } * s).round().max(9.0);
     let tw = ui.measure(&t, ts, true);
-    let x = cx + rad + ((r[0] + r[2]) - (cx + rad) - tw) / 2.0;
+    let x = if narrow { cx - tw / 2.0 } else { cx + rad + ((r[0] + r[2]) - (cx + rad) - tw) / 2.0 };
     ui.label(&t, x, (cy - ui.digit_middle(ts, true)).round(), ts, true, if p.gilded { GILD_LIGHT } else { color::TEXT });
 }
 

@@ -354,6 +354,12 @@ impl Layout {
         [top[0], top[1], top[2], (bottom - top[1]).max(CARD_MIN_H * self.s)]
     }
 
+    /// The card opened over the world beside the compact bar, covering the minimap and the
+    /// counts there.
+    pub fn card_over(&self) -> Option<[f32; 4]> {
+        (self.compact && self.card_open).then(|| self.card_box())
+    }
+
     /// The card's tab `i` (0 the stats, 1 the records, 2 the pet), three across its page.
     pub fn card_tab(&self, i: usize) -> [f32; 4] {
         let w = (184.0 - 2.0 * 4.0) / CARD_TABS as f32;
@@ -396,18 +402,27 @@ impl Layout {
         self.col_up(GRID_X, NEXUS_UP, NEXUS_W, BURGER)
     }
 
-    /// The quest log's button, beside the Nexus button.
     /// The Quests button, beside the Nexus button; narrower in the vault, where the vault
     /// window's button takes the row's end.
     pub fn quests_button(&self, vault: bool, pass: bool) -> [f32; 4] {
-        let w = GRID8.0 - NEXUS_W - SLOT_GAP - if vault { VAULT_W + SLOT_GAP } else { 0.0 } - if pass { PASS_W + SLOT_GAP } else { 0.0 };
+        let w = GRID8.0 - NEXUS_W - SLOT_GAP - if vault { VAULT_W + SLOT_GAP } else { 0.0 } - if pass { Self::pass_w(vault) + SLOT_GAP } else { 0.0 };
         self.col_up(GRID_X + NEXUS_W + SLOT_GAP, NEXUS_UP, w, BURGER)
+    }
+
+    /// The Realm Pass button's width: in the vault, where the row holds four, half of what the
+    /// Nexus and vault buttons leave, so the Quests button stays big enough to press.
+    fn pass_w(vault: bool) -> f32 {
+        if vault {
+            (GRID8.0 - NEXUS_W - VAULT_W - 3.0 * SLOT_GAP) / 2.0
+        } else {
+            PASS_W
+        }
     }
 
     /// The Realm Pass's button, at the right of the Quests button (while a season runs).
     pub fn pass_button(&self, vault: bool) -> [f32; 4] {
         let right = GRID8.0 - if vault { VAULT_W + SLOT_GAP } else { 0.0 };
-        self.col_up(GRID_X + right - PASS_W, NEXUS_UP, PASS_W, BURGER)
+        self.col_up(GRID_X + right - Self::pass_w(vault), NEXUS_UP, Self::pass_w(vault), BURGER)
     }
 
     /// The vault window's button, at the right end of the Nexus button's row (in the vault).
@@ -460,8 +475,7 @@ impl Layout {
     /// The HUD's boxes: the bar (and beside the compact one the minimap, and the card open).
     pub fn hud_boxes(&self) -> impl Iterator<Item = [f32; 4]> {
         let beside = self.compact.then(|| self.minimap_box());
-        let card = (self.compact && self.card_open).then(|| self.card_box());
-        std::iter::once(self.column()).chain(beside).chain(card)
+        std::iter::once(self.column()).chain(beside).chain(self.card_over())
     }
 
     /// Pixels per tile: the AIR client's 50, so a bigger window shows more of the world (as
@@ -1650,11 +1664,14 @@ impl Panel {
         }
         // The minimap: zoom buttons in its corner, and the players on it.
         let mini = MiniView::new(lay, world, me, state.minimap_zoom);
-        panel.minimap = Some(mini);
+        // (a phone's open card covers it, and its buttons)
+        let covered = lay.card_over().is_some();
+        panel.minimap = (!covered).then_some(mini);
         let mb = lay.minimap_box();
         // in its top right corner; beside the compact bar, under it and big enough for a finger
         // (the map itself turns the view by touch)
-        if lay.compact {
+        if covered {
+        } else if lay.compact {
             let (side, gap) = ((28.0 * s).round(), (6.0 * s).round());
             let y = mb[1] + mb[3] + gap;
             panel.buttons.push((Button::Zoom(-1), [mb[0] + mb[2] - 2.0 * side - gap, y, side, side]));
@@ -1663,7 +1680,7 @@ impl Panel {
             panel.buttons.push((Button::Zoom(-1), [mb[0] + mb[2] - 29.0 * s, mb[1] + 11.0 * s, 18.0 * s, 18.0 * s]));
             panel.buttons.push((Button::Zoom(1), [mb[0] + mb[2] - 29.0 * s, mb[1] + 31.0 * s, 18.0 * s, 18.0 * s]));
         }
-        for o in world.objects.values() {
+        for o in world.objects.values().filter(|_| !covered) {
             if o.id == me.id || !data.objects.get(&o.object_type).is_some_and(|d| d.player) {
                 continue;
             }
@@ -5914,6 +5931,20 @@ mod tests {
             assert!(l.column()[0] >= 0.0, "{w}×{h}: the bar is off the window");
             assert!(l.credits_right() > 0.0);
             assert_eq!(l.view_w(), w as f32);
+        }
+    }
+
+    /// Every button of the Nexus button's row is big enough to press and clear of the next, in
+    /// the vault and during a Realm Pass season too.
+    #[test]
+    fn the_nexus_row_shares_its_space() {
+        let l = Layout::new(1920, 1080);
+        for (vault, pass) in [(false, false), (false, true), (true, false), (true, true)] {
+            let mut row = vec![l.nexus_button(), l.quests_button(vault, pass)];
+            row.extend(pass.then(|| l.pass_button(vault)));
+            row.extend(vault.then(|| l.vault_button()));
+            assert!(row.iter().all(|r| r[2] >= 36.0 * l.s), "vault {vault}, pass {pass}: {row:?}");
+            assert!(row.windows(2).all(|w| w[0][0] + w[0][2] < w[1][0] + 0.5), "vault {vault}, pass {pass}: {row:?}");
         }
     }
 

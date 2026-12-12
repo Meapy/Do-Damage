@@ -1,4 +1,4 @@
-Release 2.7.4: the Arena's Season 3 gets its own bosses, new rounds and a steeper climb, and a new Sharklord starts with the tier 0 Reef Tooth. Deploys the world and account servers, client, website and Discord bot; nobody is disconnected.
+Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land right from the start; the Arena's Season 3 gets its own bosses, new rounds and a steeper climb; and a new Sharklord starts with the tier 0 Reef Tooth. Deploys the world and account servers, client, website and Discord bot; nobody is disconnected.
 
 ## For players
 
@@ -6,6 +6,12 @@ Release 2.7.4: the Arena's Season 3 gets its own bosses, new rounds and a steepe
 - **The Ringborn, Season 3's own bosses:** Zephyrine, the Gale Dancer; Magmaw, the Moat Dweller; the Ringwright; Solenne and Umbra, the Eclipse Twins; and at wave 50 Axiom, the Shifting Crown, who fights as the ring's stages do.
 - **New rounds:** some 20 of Season 2's rounds are gone. In their place come bosses the Arena never had: Loki, Chronos, Raijin, Apollo and Fenrir, Botany Bella, the Fountain Spirit, the crystal beasts, the Aurora Matron, Frostfang Alpha and Rime Colossus, the Rime Herald, the Blight Mother, the Starborn Colossus and more. Three new Showdowns: the Old Myths (wave 10), the Long Winter, and Wind, Fire and Stone.
 - **A steeper climb:** harder dungeons come sooner, with Oryx from wave 25 and the legends from wave 35. Bosses gain health every wave, weak ones are brought up to the wave they come in, and after wave 10 monsters hit harder (a quarter more at wave 30, half more at wave 50). Twists come from wave 5 and in every round from wave 35, and at most two waves combine from wave 25.
+
+### Phones and tablets
+- **No more freezing on iPhones and iPads:** pressing the ability, a potion or any other round button could stop the game for good, the picture still up. It doesn't any more.
+- **Presses land where you tap from the start:** until the phone was turned upright and back, the game was laid out for a bigger screen than the fingers were read on. The first tap on Chat now opens it, and signing in by touch types into the box that was tapped (a password could land in the Email box, readable).
+- **Nothing drawn over your stats:** with the character card open, the ability, potion and Auto buttons move beside it, and the gold, fame and minimap under it stay hidden. In the vault the Quests button is full size again during a Realm Pass season, on computers too.
+- **Smaller things:** the question asked before buying a character slot fits its box, and the menu no longer says "Esc to close" by touch.
 
 ### Classes
 - **The Sharklord starts at the bottom:** a new Sharklord now starts with the Reef Tooth (tier 0) instead of the Jaws of the Abyss (tier 7). Sharklords you already have keep what they hold.
@@ -22,6 +28,16 @@ Season 3 shipped with Season 2's encounters. It now has its own: `ArenaSeason2.c
 - **Redis:** no change. Season 3's leaderboard goes on, so runs from before this release were made on the easier curve; clearing it is the owner's call.
 - **Knock-on effects:** the Crucible's door (wave 50) and the quests and achievements for reaching a wave are harder to get, as the waves are. Their numbers weren't changed.
 
+### Phone play on iPhones, and presses until the phone was turned
+Touch play shipped in 2.7.3 and froze on iPhones and iPads at the first round button pressed.
+
+- **The freeze:** each of those buttons buzzes, and `web_sys`' `vibrate_with_duration` throws where the browser has no `navigator.vibrate`. The exception left `App::frame` before the next frame was asked for, so the game loop ended. It's looked up with `js_sys::Reflect` now, and errors are ignored.
+- **Presses off until turned:** a phone draws at most twice its CSS pixels, and fingers are scaled to match. Loading resized the renderer to the full size without the scale; only a resize set both. `App::fit_renderer` is now the one place that sets them.
+- **Text boxes:** the phone's keyboard (a hidden input) blurs the canvas, and the blur dropped the finger before the game had seen it lift. `web::keyboard_took_focus` tells that blur from leaving the page.
+- **Layout:** `Layout::card_over` and `touch::Ctx::card` keep the touch buttons, counts and minimap marks off the open card; `Layout::pass_w` shares the vault's button row evenly; `draw_confirm` wraps its text.
+- **Files:** `client-rs/app/src/` `web.rs`, `main.rs`, `touch.rs`, `hud.rs`, `pass.rs`, `screens.rs`; `client-rs/AGENTS.md` (how to test an emulated phone), `client-rs/CHANGELOG.md`, `SETUP-LOCAL.md`. The wiki's phone section still holds.
+- **Deploys:** a client release (browser and desktop). Nobody is disconnected; no server change, no Redis change.
+
 ### The Sharklord's starting spell
 A new Sharklord's ability is now `Ripple` (0x581c, the Reef Tooth, T0) instead of `Tidal Wave` (0xD115, T7), which was left from before the class had a spell at every tier.
 
@@ -34,4 +50,5 @@ A new Sharklord's ability is now `Ripple` (0x581c, the Reef Tooth, T0) instead o
 - **The Arena:** `dotnet test source/Tests` passes, with `ArenaRoundsTests` checking that every monster has a behaviour, that health and damage rise wave by wave, and that Axiom comes at waves 50 and 100 and nowhere else. `tools/check_shoot_projectiles.py`: no mismatches. The client's 188 tests pass and the wiki builds.
 - On an isolated stack `/arenatest probe` fought every new boss and those new to the Arena: each died in the ring, none went outside it. The Aurora Matron's wisps outlasted the probe's small strikes (in a real fight stragglers fade after 15 s). A wave 50 game ran with the bot and the client: Axiom in the middle, its monsters' shots at one and a half times their own damage.
 - Not tried: a whole run by real players, so how hard the curve feels is still to be seen.
+- Phone play: the freeze and the misplaced presses were reproduced on the released client with an emulated iPhone (headless Edge, real touch events, the calls iPhones lack removed), and are gone on the new one. On an isolated stack: a play-through on an emulated iPhone and a slowed Android (ability, potions, ping, menu, chat, vault, card, quest log, three fingers at once, turning the phone), all 30 classes' abilities tapped, dragged and held, and a fight in the Godlands, with no frame lost. The client's 190 tests pass. Not tried on a real iPhone.
 - `dotnet test source/Tests`: 783 passed; `tools/build_wiki.py` builds. Not tried in game: a new Sharklord's starting gear.

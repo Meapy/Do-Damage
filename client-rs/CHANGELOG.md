@@ -14,6 +14,11 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ## Unreleased
 
+### Phones and tablets
+- **No more freezing on iPhones and iPads:** pressing your ability, a potion or any other round button could stop the game for good. It doesn't any more.
+- **Presses land where you tap from the start:** you no longer have to turn the phone upright and back first. The first tap on Chat opens it, and signing in by touch types into the box you tapped.
+- **Nothing drawn over your stats:** with the character card open, the round buttons move beside it. In the vault the Quests button is full size again, on computers too.
+
 ### Classes
 - **The Sharklord starts at the bottom:** a new Sharklord now starts with the Reef Tooth (tier 0) instead of the Jaws of the Abyss (tier 7). Sharklords you already have keep what they hold.
 

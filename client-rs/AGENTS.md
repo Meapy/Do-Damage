@@ -62,6 +62,14 @@ fresh worktree's first release build takes about 5 minutes.
   `coalescedEvents: [itself]` (winit reads only the coalesced list where the browser has one), or
   the finger never moves. The front screens can't be tried by `--fingers`: a test window in the
   background gets about one frame there, so the script never runs; use the browser.
+- **A whole phone, emulated:** drive a headless Edge over the DevTools protocol (Node has
+  `WebSocket`; `--user-data-dir` must be a full path): `Emulation.setDeviceMetricsOverride`
+  (844x390, scale 3, mobile), `setTouchEmulationEnabled`, `Input.dispatchTouchEvent` for real
+  fingers. It isn't Safari: for an iPhone, delete `navigator.vibrate` and the fullscreen API
+  before the page loads. Delete `ResizeObserverEntry.prototype.devicePixelContentBoxSize` too, or
+  the emulated scale never reaches winit. `touchEnd` lifts the points it lists, not the rest.
+  Count animation frames after each step: an exception thrown in a frame stops the game for good
+  with the picture still up, so a screenshot alone looks fine.
 - **Window title** is "Do Damage", never "betterSkillys" (the AIR client's). Settings and the
   saved login stay in `betterSkillys-rs` folders.
 
@@ -431,13 +439,18 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
   starts on). The fire angle by touch goes through aim assist (`touch::assist`), never the
   mouse's. Text boxes register with `textedit::boxes` as they're drawn, so the phone's keyboard
   (`web.rs`, a hidden input) opens over them: call `boxes::shown` for a new one. A phone draws at
-  most twice its CSS pixels (`web::render_scale`, `App::input_k`).
+  most twice its CSS pixels (`web::render_scale`, `App::input_k`); size the renderer only through
+  `App::fit_renderer`, which sets both, or fingers land beside what's drawn. Browser calls some
+  phones lack (`navigator.vibrate`, fullscreen) are looked up with `js_sys::Reflect`, never called
+  through `web_sys`: a missing one throws out of the frame and the game stops. Opening the phone's
+  keyboard blurs the canvas, which must not drop the fingers (`web::keyboard_took_focus`).
 - **HUD:** `hud::Layout` works everything out from the window size each frame: the world fills the
   window and the HUD is one bar down the right (minimap, bars, character card at the top; interact
   area, inventory, potions, equipment and the Nexus button at the foot). Played by touch on a
   screen under 560 CSS pixels tall (`Layout::for_touch`, `compact`) the bar is the bars and its
   foot, bigger; the minimap sits beside it at `mini_s`, and the card opens over the world when the
-  bars are tapped (`HudState::card_open`). The pieces (`group`,
+  bars are tapped (`HudState::card_open`), over the minimap and the counts, the touch buttons
+  moved beside it (`Layout::card_over`). The pieces (`group`,
   `hud_box`, `grid_slot`, `status_bar`, `draw_card`...) take a rectangle, so they can go anywhere.
 - **Swap-out row:** held back. The server keeps slots 20-23 for it (stats 144-147,
   `hud::SWAP_FIRST`, `InventoryConstants`); the client doesn't show them yet.

@@ -137,6 +137,8 @@ pub struct Ctx {
     pub size: f32,
     /// The minimap, where a finger turns the camera.
     pub minimap: Option<[f32; 4]>,
+    /// The character card open over the world beside the bar: the buttons keep clear of it.
+    pub card: Option<[f32; 4]>,
 }
 
 impl Ctx {
@@ -246,7 +248,10 @@ impl Touch {
         // the ability in the corner of the world by the HUD's bar, the potions and autofire
         // round it on the screen's side
         let flip = |x: f32| if ctx.left_handed { ctx.view_w - x } else { x };
-        let (ax, ay) = (ctx.view_w - margin - d(ABILITY_R) - d(8.0), ctx.h - margin - d(ABILITY_R) - d(10.0));
+        // the world's right edge, or the open card's left (left-handed, they're across from it)
+        let right = ctx.card.map_or(ctx.view_w, |r| r[0]);
+        let corner = if ctx.left_handed { ctx.view_w } else { right };
+        let (ax, ay) = (corner - margin - d(ABILITY_R) - d(8.0), ctx.h - margin - d(ABILITY_R) - d(10.0));
         let ring = d(ABILITY_R + SMALL_R + 10.0);
         let around = |deg: f32| {
             let a = deg.to_radians();
@@ -261,7 +266,7 @@ impl Touch {
             (Control::Magic, circle(flip(mx), my, d(SMALL_R))),
             (Control::Autofire, circle(flip(fx), fy, d(SMALL_R * 0.86))),
         ];
-        // the top row, in the middle of the world's top edge
+        // the top row, in the middle of the world's top edge (or as far left as the card needs)
         let mut top = vec![Control::Menu, Control::Chat, Control::Ping];
         if ctx.fullscreen {
             top.push(Control::Fullscreen);
@@ -269,7 +274,7 @@ impl Touch {
         let gap = d(10.0);
         let r = d(TOP_R);
         let width = top.len() as f32 * 2.0 * r + (top.len() - 1) as f32 * gap;
-        let mut x = (ctx.view_w - width) / 2.0 + r;
+        let mut x = ((ctx.view_w - width) / 2.0).min(right - margin - width) + r;
         for c in top {
             out.push((c, circle(x, d(8.0) + r, r)));
             x += 2.0 * r + gap;
@@ -694,7 +699,7 @@ impl Touch {
 /// The page around the game: in the browser `web.rs`, elsewhere nothing.
 pub mod page {
     #[cfg(target_arch = "wasm32")]
-    pub use crate::web::{can_fullscreen, coarse_pointer, render_scale, toggle_fullscreen, vibrate};
+    pub use crate::web::{can_fullscreen, coarse_pointer, keyboard_took_focus, render_scale, toggle_fullscreen, vibrate};
 
     /// The screen is mainly touched (a phone or tablet).
     #[cfg(not(target_arch = "wasm32"))]
@@ -716,6 +721,12 @@ pub mod page {
 
     #[cfg(not(target_arch = "wasm32"))]
     pub fn toggle_fullscreen() {}
+
+    /// Whether the game lost the focus only to the phone's keyboard.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn keyboard_took_focus() -> bool {
+        false
+    }
 
     /// A short buzz (Android).
     #[cfg(not(target_arch = "wasm32"))]
@@ -824,12 +835,23 @@ mod tests {
     use super::*;
 
     fn ctx(controls: bool, scrollable: bool) -> Ctx {
-        Ctx { controls, scrollable, h: 800.0, view_w: 1200.0, px: 2.0, left_handed: false, aim_stick: true, fullscreen: false, size: 1.0, minimap: None }
+        Ctx { controls, scrollable, h: 800.0, view_w: 1200.0, px: 2.0, left_handed: false, aim_stick: true, fullscreen: false, size: 1.0, minimap: None, card: None }
     }
 
     fn centre(c: Control, ctx: &Ctx) -> (f64, f64) {
         let r = Touch::layout(ctx).into_iter().find(|(b, _)| *b == c).unwrap().1;
         ((r[0] + r[2] / 2.0) as f64, (r[1] + r[3] / 2.0) as f64)
+    }
+
+    #[test]
+    fn the_buttons_keep_clear_of_the_open_card() {
+        let card = [800.0, 8.0, 390.0, 780.0];
+        for left_handed in [false, true] {
+            let c = Ctx { card: Some(card), left_handed, fullscreen: true, ..ctx(true, false) };
+            for (b, r) in Touch::layout(&c) {
+                assert!(r[0] >= 0.0 && r[0] + r[2] <= card[0], "{b:?} at {r:?}, left-handed {left_handed}");
+            }
+        }
     }
 
     #[test]
