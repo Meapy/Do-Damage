@@ -106,7 +106,7 @@ The beach's Pirate and Piratess have a `DropPortalOnDeath` of the Pirate Cave at
 - **Deploys:** world server only. Nobody is disconnected; no Redis change.
 
 ### White bag chances
-Each item that drops in a white bag at 1% or more (a pet's chance after `PetDropRate`) has half the chance, written in its own drop; those under 1%, tier drops and the untiered pool are unchanged.
+Each item that drops in a white bag at 1% or more (a pet's chance after `PetDropRate`) has half the chance, written in its own drop; those under 1%, tier drops and the untiered pool are unchanged. Seven Elder drops the halving left level with the regular version's have 1.5 times its chance instead: the Void Entity's four (0.9%), Soul's Guidance (1.2%) and the Great Coil Snake and Sea Slurp pets (0.75%).
 
 - **Files:** the drops in `BehaviorDb.*.cs`, `DoomedMonsters.cs`, `DoomedExtraLoot.cs`, `Duat.cs` and `resurrection.json` (edited in place; `tools/build_resurrection.py` pins the same numbers); `ChristmasOryxTests.cs`, `ElderDungeonsTests.cs`; `tools/wiki_data.py` (an Empowered boss's pets now show their real chance), `tools/build_wiki.py`, `website/wiki/pets.md`, `SETUP-LOCAL.md`.
 - **Deploys:** world server and website. Nobody is disconnected; no Redis change.
@@ -135,4 +135,4 @@ The Adept was a Wizard with a dagger: same spells, no mechanic of its own.
 - `dotnet test source/Tests`: 783 passed; `tools/build_wiki.py` builds. Not tried in game: a new Sharklord's starting gear.
 - Pet feeding: `dotnet test source/Tests` (784) and the client's `petlevels` tests pass with the doubled numbers on both sides, and the wiki builds. Not fed in game.
 - Pirate Caves from pirates: `dotnet test source/Tests` (784) passes, and the wiki builds with the Pirate and Piratess on the Pirate Cave's page. Not farmed in game.
-- White bag chances: every monster's drops as the server loads them, compared before and after: 488 halved, 7,359 unchanged, nothing else. `dotnet test source/Tests` passes (803) and the wiki builds. Not farmed in game.
+- White bag chances: every monster's drops as the server loads them, compared before and after: 488 halved (13 of them, the seven Elder drops and their Empowered copies, then raised), 7,359 unchanged. `dotnet test source/Tests` passes (803) and the wiki builds. Not farmed in game.

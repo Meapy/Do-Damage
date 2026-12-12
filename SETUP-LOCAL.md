@@ -779,7 +779,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **White bags at half the chance** (2026-12-12, 2.7.4; the drops in `BehaviorDb.*.cs`,
   `DoomedMonsters.cs` and `DoomedExtraLoot.cs`, `resurrection.json`, `DuatLoot.WhiteChance`): every
   named item that drops in a white bag (`BagType` 6, pets too) at 1% or more has half the chance, each
-  written in its own drop; those under 1% are as they were. A pet counts by its chance after
+  written in its own drop; those under 1% are as they were. Seven Elder drops the halving left level
+  with the regular version's have 1.5 times its chance (the Void Entity's Bow of the Void, Quiver of the
+  Shadows, Armor of Nil and Sourcestone 0.9%, Skuld's Soul's Guidance 1.2%, the Great Coil Snake and
+  Sea Slurp pets 0.75%). A pet counts by its chance after
   `Loots.PetDropRate`. Tier drops and Christmas Oryx's untiered pool aren't touched (each item of
   theirs is under 1%), nor are the death spin and community rewards. Older notes here give the chances
   from before. The Empowered bosses' second rolls are pinned in `tools/build_resurrection.py`

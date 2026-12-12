@@ -474,6 +474,8 @@ WHITE_CHANCES = {
     "Breastplate of New Life": 0.008, "Marble Seal": 0.008, "Staff of Unholy Sacrifice": 0.006,
     "Skull of Corrupted Souls": 0.006, "Ritual Robe": 0.006, "Bloodshed Ring": 0.006,
     "Omnipotence Ring": 0.006, "Resurrected Warrior's Armor": 0.008,
+    "Bow of the Void": 0.012, "Quiver of the Shadows": 0.012, "Armor of Nil": 0.012, "Sourcestone": 0.012,
+    "Soul's Guidance": 0.016, "Great Coil Snake Generator": 0.01,
     ("Elder Tomb Defender", "Potion of Max Life"): 0.05, ("Elder Tomb Support", "Potion of Max Life"): 0.05,
     ("Elder Tomb Attacker", "Potion of Max Life"): 0.05,
 }

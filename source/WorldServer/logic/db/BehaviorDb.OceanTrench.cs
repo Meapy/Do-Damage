@@ -429,7 +429,7 @@ namespace WorldServer.logic
                         new Shoot(8, 6, projectileIndex: 1, fixedAngle: 2, coolDown: Cd(750)),
                         new TimedTransition(1500, "Shoot and Move")
                         )
-                    ), new ItemLoot("Sea Slurp Generator", elder ? 0.01 : 0.01), Elder("Grey Sea Slurp"));
+                    ), new ItemLoot("Sea Slurp Generator", elder ? 0.015 : 0.01), Elder("Grey Sea Slurp"));
         }
         //.Init("Ocean Vent", new State(new RestoresBreathBehavior()));
     }
