@@ -410,6 +410,10 @@ namespace WorldServer.logic.loot
                             && player.Client.GameServer.Database.Conn.KeyExists(seasonalDropKey)
                                 ? i.RepeatProbability
                                 : i.Probabilty;
+                        // named items only: a pool's chance is shared by its items, each under 1%
+                        // already (the T16 armours, the untiered pool), or far from white (T15)
+                        if (i.Item != null && item.BagType == 6)
+                            itemChance = WhiteBagChance(itemChance, PetRate(enemy, i, 1));
                         var own = potion ? itemChance * potionChance
                             : Shared.crucible.CrucibleRules.IsWhiteBag(item.ObjectId) ? itemChance * crucibleWhite
                             : itemChance;
@@ -454,6 +458,17 @@ namespace WorldServer.logic.loot
         // every pet (an item with a PermaPet activate, its generator) drops at this much of the
         // chance its monster's loot gives it, wherever it drops (tools/wiki_data.py reads this)
         public const double PetDropRate = 0.5;
+
+        // an item that drops in a white bag at WhiteBagCut or more (a pet's chance after PetDropRate)
+        // drops at WhiteBagRate of that; a rarer one, or a sure drop, at what's written
+        // (tools/wiki_data.py reads both)
+        public const double WhiteBagRate = 0.5, WhiteBagCut = 0.01;
+
+        public static double WhiteBagChance(double written, double petRate = 1)
+        {
+            var chance = written * petRate;
+            return chance >= WhiteBagCut - 1e-9 && chance < 1 ? written * WhiteBagRate : written;
+        }
 
         // a pet's generator drops at PetDropRate of its written chance, and under a LootRate (the
         // arenas) at ArenaPools.PetRate of that again; 1 for anything else

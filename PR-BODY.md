@@ -101,6 +101,12 @@ The beach's Pirate and Piratess have a `DropPortalOnDeath` of the Pirate Cave at
 - **Files:** `BehaviorDb.Shore.cs`; `SETUP-LOCAL.md`, `client-rs/CHANGELOG.md`. The wiki's page is generated from the behaviours.
 - **Deploys:** world server only. Nobody is disconnected; no Redis change.
 
+### White bag chances
+An item that drops in a white bag at 1% or more (a pet's chance after `PetDropRate`) drops half as often; those under 1%, sure drops, tier drops and the untiered pool are unchanged. One rule in `Loot.WhiteBagChance`, judged before boosts, Hard Mode and events, and used for the Duat's whites too.
+
+- **Files:** `Loots.cs`, `Duat.cs`, `HardModeTests.cs`; `tools/wiki_data.py`, `tools/build_wiki.py` (the wiki shows the real chances; an Empowered boss's pets now show theirs too), `website/wiki/pets.md`, `SETUP-LOCAL.md`. Left out of the changelog and the players' part on purpose.
+- **Deploys:** world server and website. Nobody is disconnected; no Redis change.
+
 ## Checks
 
 - **The Forbidden Jungle:** `ElderDungeonsTests.GeneratedLayoutsAreWhole` builds 40 regular and 40 Elder layouts, each with one Mixcoatl, four Boss Totems and every monster within reach. `dotnet test source/Tests` (786) passes and `tools/check_shoot_projectiles.py` finds no mismatches. On an isolated stack Mixcoatl slept, woke, danced, rallied and died, his totems and portal with him. Not tried in game: the Elder Jungle, the fires' and totems' walls by eye, and the Thicket with its new basilisks.
@@ -114,3 +120,4 @@ The beach's Pirate and Piratess have a `DropPortalOnDeath` of the Pirate Cave at
 - `dotnet test source/Tests`: 783 passed; `tools/build_wiki.py` builds. Not tried in game: a new Sharklord's starting gear.
 - Pet feeding: `dotnet test source/Tests` (784) and the client's `petlevels` tests pass with the doubled numbers on both sides, and the wiki builds. Not fed in game.
 - Pirate Caves from pirates: `dotnet test source/Tests` (784) passes, and the wiki builds with the Pirate and Piratess on the Pirate Cave's page. Not farmed in game.
+- White bag chances: `HardModeTests.WhiteBagsOfOnePercentOrMoreAreHalved` checks the rule and `dotnet test source/Tests` (795) passes; the wiki builds with the new chances. Not farmed in game.

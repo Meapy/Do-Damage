@@ -263,7 +263,8 @@ namespace WorldServer.logic.behaviors
     }
 
     // The Duat's drops, each player's own: Infernal Potions (never of Life or Mana), each one a
-    // chance (PotionChance); the white-bag gear, each 1 in 50 (WhiteChance: a keeper's own for its
+    // chance (PotionChance); the white-bag gear, each at WhiteChance, which
+    // Loot.WhiteBagChance halves to 1 in 100 (a keeper's own for its
     // trial passed, Kheperu's bow and dagger from him); from Kheperu, his Unstable Essence, three or
     // four Greater Potions (never of Life or Mana) and, once for each account, the Essence
     // Stabilizer. Each kind of bag on its own (white, cyan, potions), eight to a bag.
@@ -325,7 +326,7 @@ namespace WorldServer.logic.behaviors
                     for (var i = Random.Shared.Next(3, 5); i > 0; i--)
                         items.Add(Find(Greater[Random.Shared.Next(Greater.Length)]));
                 foreach (var id in spoils.Whites)
-                    if (Random.Shared.NextDouble() < WhiteChance)
+                    if (Random.Shared.NextDouble() < Loot.WhiteBagChance(WhiteChance))
                         items.Add(Find(id));
                 var account = p.Client?.Account;
                 if (spoils.Stabilizer && account != null && !account.StabilizerDropped && !account.AnvilStable && Find(Stabilizer) is Item stabilizer)

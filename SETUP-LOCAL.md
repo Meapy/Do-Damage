@@ -754,6 +754,13 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **White bags at half the chance** (2026-12-12, 2.7.4; `Loot.WhiteBagChance`, `WhiteBagRate`,
+  `WhiteBagCut`; `DuatLoot.Give`): a named item that drops in a white bag (`BagType` 6, pets too) at
+  1% or more drops at half the chance written for it in the behaviours; one under 1%, and a sure
+  drop, as written. The 1% is judged before boosts, Hard Mode and events, a pet's after
+  `PetDropRate`. Tier drops and Christmas Oryx's untiered pool aren't touched (each item of theirs is
+  under 1%), nor are the death spin and community rewards, which aren't drops. Chances given
+  elsewhere in this file are the written ones; the wiki shows the real ones (`Data.white_chance`).
 - **Pirates open the Pirate Cave** (2026-12-12, 2.7.4; `BehaviorDb.Shore.cs`): the beach's Pirate
   and Piratess leave its portal 3% of the time, in both realms. Before, only the Gelatinous
   Cubes, some lowland monsters (1%) and four Realm 2 quest monsters (30%) did. World server only.

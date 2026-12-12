@@ -5,6 +5,7 @@ using Shared.database.character;
 using Shared.database.character.inventory;
 using Shared.resources;
 using WorldServer.core;
+using WorldServer.logic.loot;
 using Xunit;
 
 namespace Tests
@@ -34,6 +35,19 @@ namespace Tests
             Assert.Equal(2, HardModeRules.DropRate(Drop("A white bag's item", 6)));
             Assert.Equal(1, HardModeRules.DropRate(Drop("Another ethereal", 9)));
         }
+
+        // Every white bag's item at 1% or more drops half as often; rarer ones and sure drops don't
+        // change, and a pet is judged by its chance after PetDropRate
+        [Theory]
+        [InlineData(0.01, 1, 0.005)]
+        [InlineData(0.03, 1, 0.015)]
+        [InlineData(0.0075, 1, 0.0075)]
+        [InlineData(0.004, 1, 0.004)]
+        [InlineData(1, 1, 1)]
+        [InlineData(0.02, Loot.PetDropRate, 0.01)]
+        [InlineData(0.01, Loot.PetDropRate, 0.01)]
+        public void WhiteBagsOfOnePercentOrMoreAreHalved(double written, double petRate, double chance) =>
+            Assert.Equal(chance, Loot.WhiteBagChance(written, petRate), 6);
 
         // The outline's metal, as client-rs stars.rs works it out (hard_metals): with 30 classes,
         // bronze at 15 marks, silver 45, gold 90, platinum only at all 150, moved up by a new class;

@@ -1363,8 +1363,8 @@ class Gen:
                 parts.append("you may climb the Crucible %s as often (%d climbs a day, or %d with a Gilded Realm Pass; "
                              "<code>/crucible status</code> counts them)" % (times(x), x, 2 * x))
             if w > 1:
-                parts.append("each champion's white bag drops %s as often (%s instead of 1%%, before your loot boosts)"
-                             % (times(w), pct(min(1, 0.01 * w))))
+                parts.append("each champion's white bag drops %s as often (%s instead of 0.5%%, before your loot boosts)"
+                             % (times(w), pct(min(1, 0.005 * w))))
             text = " and ".join(parts)
             notes.append('<div class="note"><p><strong>Event: %s.</strong> %s%s %s. <code>/boosts</code> in the game '
                          'shows it while it runs.</p></div>'

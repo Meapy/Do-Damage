@@ -35,8 +35,8 @@ the Arena island. Talk to him to:
 
 Pets drop in white bags from the monster they belong with, and some are sold in the Nexus Bazaar or
 come from the [Realm Pass](realm-pass.html). The biggest are the Lil' Oryxes and the boss pets: the
-Black Between's three bosses and the Frozen Court drop theirs 1 time in 100, the
-[Crucible](arena.html#the-crucible)'s champions 1 in 200. Point at a pet below for its numbers.
+Black Between's three bosses, the Frozen Court and the
+[Crucible](arena.html#the-crucible)'s champions drop theirs 1 time in 200. Point at a pet below for its numbers.
 
 ## Every pet
 
