@@ -51,6 +51,8 @@ pub struct Game {
     /// What Hello needs again on a reconnect.
     hello: HelloParams,
     pub char_id: i32,
+    /// How we joined first: a Reconnect before a new character is made makes it there instead.
+    join: Join,
     pub world: Option<World>,
     /// What to show while there's no world yet, or why the game ended.
     pub status: String,
@@ -472,6 +474,7 @@ impl Game {
             target,
             hello,
             char_id,
+            join,
             world: None,
             ended: false,
             socket_done: false,
@@ -581,7 +584,7 @@ impl Game {
         self.hello.key = r.key.0.clone();
         self.refused = false;
         self.socket = GameSocket::connect(&self.target);
-        let (session, first) = Session::start(clone_hello(&self.hello), Join::Load { char_id: self.char_id });
+        let (session, first) = Session::start(clone_hello(&self.hello), self.join.again(self.char_id));
         self.session = session;
         self.socket.send(&first);
         self.remember_map();
@@ -892,7 +895,8 @@ impl Game {
                 self.status = description;
             }
             Some(Event::Reconnect(r)) => {
-                if self.hold_reconnect {
+                // (a character not made yet has no id for the new version to load)
+                if self.hold_reconnect && self.char_id >= 0 {
                     // Kept for the new version, which goes through the portal instead.
                     self.socket.close();
                     self.world = None;

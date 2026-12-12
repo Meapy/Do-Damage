@@ -15,7 +15,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ## Unreleased
 
 ### Game
-- **Potions stack by hand again:** dragging a Health or Magic Potion onto its stack, or one back out into your inventory, works again. Since 2.7.3 it gave an error.
+- **Potions stack by hand again:** dragging a Health or Magic Potion onto its stack, or one back out into your inventory, works again. Since 2.7.3 it gave an error and disconnected you.
+- **New characters on the Testing server:** making one there now takes you to Europe 2 and makes it, instead of "Failed to load character".
+- **Aurel stays in the Black Between:** his Solar Cyclone no longer sometimes flies off the platform and out of the map.
 
 ### Realms
 - **Pirates lead to the Pirate Cave:** the Pirates and Piratesses on the beaches now open a Pirate Cave portal 3% of the time.

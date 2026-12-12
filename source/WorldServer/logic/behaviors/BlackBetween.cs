@@ -629,7 +629,6 @@ namespace WorldServer.logic.behaviors
             public Phase Phase;
             public int Left;
             public int Pass;
-            public float Dx, Dy;
             public float EndX, EndY;
             public int Fire;
             public double Spin;
@@ -650,6 +649,11 @@ namespace WorldServer.logic.behaviors
 
         // the hosts whose dashes are all done (CycloneDoneTransition takes them out)
         internal static readonly System.Collections.Concurrent.ConcurrentDictionary<int, bool> Finished = new();
+
+        // whether the host is at its dashes, which nothing else should move it off
+        internal static bool Running(Entity host) => host.StateStorage.Values.Any(s => s is Run r && r.Phase != Phase.Done);
+
+        protected override void OnStateExit(Entity host, TickTime time, ref object state) => state = null;
 
         protected override void OnStateEntry(Entity host, TickTime time, ref object state)
         {
@@ -730,13 +734,17 @@ namespace WorldServer.logic.behaviors
                         r.Pass++;
                     }
                     else
-                        host.Move(host.X + r.Dx * step, host.Y + r.Dy * step);
+                    {
+                        // toward the end, not just along the line: off it (his leap landing as the
+                        // Cyclone began), he passed the end and flew on off the map
+                        host.Move(host.X + (float)((r.EndX - host.X) / remain * step), host.Y + (float)((r.EndY - host.Y) / remain * step));
+                    }
                     // the twin as far along its line as he is along his
                     var twin = r.Twin?.World == host.World ? r.Twin : null;
                     if (twin != null)
                     {
                         var total = Math.Sqrt((r.EndX - r.StartX) * (r.EndX - r.StartX) + (r.EndY - r.StartY) * (r.EndY - r.StartY));
-                        var done = total < 0.01 ? 1 : 1 - Math.Sqrt((r.EndX - host.X) * (r.EndX - host.X) + (r.EndY - host.Y) * (r.EndY - host.Y)) / total;
+                        var done = total < 0.01 ? 1 : Math.Clamp(1 - Math.Sqrt((r.EndX - host.X) * (r.EndX - host.X) + (r.EndY - host.Y) * (r.EndY - host.Y)) / total, 0, 1);
                         twin.Move(r.TwinStartX + (float)((r.TwinEndX - r.TwinStartX) * done), r.TwinStartY + (float)((r.TwinEndY - r.TwinStartY) * done));
                     }
                     r.Fire -= time.ElapsedMsDelta;
@@ -807,8 +815,6 @@ namespace WorldServer.logic.behaviors
             var (t0, t1) = (-b - Math.Sqrt(disc), -b + Math.Sqrt(disc));
             if (t1 - t0 < 3)
                 return false;
-            r.Dx = (float)dx;
-            r.Dy = (float)dy;
             r.StartX = (float)(target.X + dx * t0);
             r.StartY = (float)(target.Y + dy * t0);
             r.EndX = (float)(target.X + dx * t1);
@@ -1258,7 +1264,8 @@ namespace WorldServer.logic.behaviors
                 Strike.Land(world, owner, at, _radius, _damage, 0xFFFFD24A, ConditionEffectIndex.ArmorBroken, 3000);
                 Strike.Fire(who, who == owner ? _projectile : 0, 0, _ring, 2 * Math.PI / _ring);
             }
-            if (Strike.Walkable(who, at.X, at.Y))
+            // the blast alone once his Cyclone has begun
+            if (!CycloneDash.Running(who) && Strike.Walkable(who, at.X, at.Y))
                 Strike.Glide(who, at, 200, Land);
             else
                 Land();

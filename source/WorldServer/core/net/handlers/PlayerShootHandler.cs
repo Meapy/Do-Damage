@@ -53,6 +53,14 @@ namespace WorldServer.core.net.handlers
                 return;
             }
 
+            // an item that shoots nothing here: a client from before the item changed. Its shot is
+            // passed over, and its bullet ids stay in step
+            if (item.Projectiles.Length == 0)
+            {
+                player.GetNextBulletId();
+                return;
+            }
+
             // every weapon shot the client sends counts toward its volleys, taken or not, as the
             // client counts every one it fires
             if (slot == 0)
