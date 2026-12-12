@@ -1,10 +1,13 @@
 using System.Linq;
+using System.Runtime.CompilerServices;
 using Newtonsoft.Json;
 using Shared;
 using Shared.database.character;
 using Shared.database.character.inventory;
 using Shared.resources;
 using WorldServer.core;
+using WorldServer.core.objects;
+using WorldServer.core.objects.inventory;
 using Xunit;
 
 namespace Tests
@@ -109,6 +112,21 @@ namespace Tests
             Assert.Null(HardModeRules.Unseal(null));
             // an unsealed item's data says nothing of a seal
             Assert.DoesNotContain("Sealed", plain.GetData());
+        }
+
+        // The potion stacks are slots 254 and 255, past the inventory's 28: a swap with one is
+        // allowed, not an exception (2.7.3 threw on every potion dragged onto or out of them).
+        [Theory]
+        [InlineData(4, 254)]
+        [InlineData(4, 255)]
+        [InlineData(254, 5)]
+        [InlineData(255, 5)]
+        public void ThePotionStacksAreNotInventorySlots(int from, int to)
+        {
+            var player = (Player)RuntimeHelpers.GetUninitializedObject(typeof(Player));
+            typeof(Player).GetProperty(nameof(Player.Inventory)).SetValue(player, new Inventory(null));
+            Assert.Null(HardModeRules.CheckSwap(player, player, player, from, to, out var seal));
+            Assert.False(seal);
         }
 
         [Fact]

@@ -1,7 +1,9 @@
 using System;
 using Shared.database.character.inventory;
+using Shared.resources;
 using WorldServer.core.objects;
 using WorldServer.core.objects.containers;
+using WorldServer.core.objects.inventory;
 using WorldServer.core.worlds.impl;
 
 namespace WorldServer.core
@@ -140,6 +142,11 @@ namespace WorldServer.core
             return player.GameServer.Database.Conn.SetContains("alive." + acc.AccountId, BitConverter.GetBytes(charId));
         }
 
+        // The item in a slot a swap names, or null for one outside the inventory: the health and
+        // magic potion stacks are slots 254 and 255 (Player.PotionStacks).
+        public static Item ItemIn(Inventory inventory, int slot) =>
+            slot >= 0 && slot < inventory.Length ? inventory[slot] : null;
+
         // An item swap (InvSwapHandler) between from and to. Returns why it's refused, or null.
         // Sets seal when the item going into a vault chest is to be sealed to the player.
         public static string CheckSwap(Player player, Entity from, Entity to, int slotFrom, int slotTo, out bool sealInto)
@@ -147,8 +154,8 @@ namespace WorldServer.core
             sealInto = false;
             var conFrom = (IContainer)from;
             var conTo = (IContainer)to;
-            var itemFrom = conFrom.Inventory[slotFrom];
-            var itemTo = conTo.Inventory[slotTo];
+            var itemFrom = ItemIn(conFrom.Inventory, slotFrom);
+            var itemTo = ItemIn(conTo.Inventory, slotTo);
 
             if (!MayOpen(player, from, out var why, true) || !MayOpen(player, to, out why, true))
                 return why;

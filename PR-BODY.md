@@ -51,7 +51,16 @@ Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land 
 ### Realms
 - **Pirates lead to the Pirate Cave:** Pirates and Piratesses on the beaches now open a Pirate Cave portal 3% of the time. Until now they never did: it came from a few other shore and lowland monsters (1%) and four of Realm 2's quest monsters (30%), which still open it.
 
+### Game
+- **Potions stack by hand again:** dragging a Health or Magic Potion from your inventory, a bag or the vault onto its stack works again, and so does dragging one back out into an empty slot. Since 2.7.3 both gave an error and did nothing. Walking over potions and drinking them always worked.
+
 ## Details
+
+### Potions dragged onto or out of their stacks
+- Why: 2.7.3's `HardModeRules.CheckSwap` read the item in both slots of every swap before the potion stacks were looked at. The stacks are slots 254 and 255 and the inventory has 28, so each such swap threw `IndexOutOfRangeException` for every character, Hard Mode or not. It now reads them with `ItemIn`, which gives nothing for a slot outside the inventory.
+- `InvSwapHandler` also answers a potion the stack won't take (full, or the wrong kind) itself, rather than going on to swap with slot 254: an admin's swap, which skips the slot checks, threw there too.
+- Files: `source/WorldServer/core/HardModeRules.cs`, `core/net/handlers/InvSwapHandler.cs`, `source/Tests/HardModeTests.cs`; `client-rs/bot` has a `swap` move to test it.
+- Redeploys: the world server. No client change, nobody disconnected, no Redis data changed.
 
 ### The Forbidden Jungle and the Elder Jungle
 Layout, monsters and boss from Exalted Sanctum (AGPL-3.0, as this repository), in the art the game already had.
@@ -170,6 +179,7 @@ The Empowered form's second roll still had the Potions of Max at their chances f
 ## Checks
 
 - **The Adept:** `dotnet test source/Tests` (809) and `cargo test -p bsk-client` (198) pass, among them loops, spinning on the spot, the three glyphs, the line tied off and the spell swap. On an isolated stack an Adept from before loaded with its tier 8 spell in the inventory and a tier 8 quill in its place, then ran loops in the vault: the line, the glyphs and the Grand Glyph drew. Each untiered quill was then cast there against a training dummy: the fire, the ink, the longer line and the healing quill's glyphs drew and hit. Not tried: the chime by ear, healing a hurt ally, in a real fight or with a group, another player's line by eye, and the Adept in the browser client.
+- **Potion stacks:** `HardModeTests.ThePotionStacksAreNotInventorySlots` fails with the exception without the fix and passes with it; `dotnet test source/Tests` (813) passes. On an isolated stack the bot put two Health Potions and a Magic Potion onto their stacks, was refused an eleventh Health Potion and took one back out, and the counts and inventory were saved right. Not tried: dragging with the mouse in the client, whose code didn't change.
 - **The Forbidden Jungle:** `ElderDungeonsTests.GeneratedLayoutsAreWhole` builds 40 regular and 40 Elder layouts, each with one Mixcoatl, four Boss Totems and every monster within reach. `dotnet test source/Tests` (786) passes and `tools/check_shoot_projectiles.py` finds no mismatches. On an isolated stack Mixcoatl slept, woke, danced, rallied and died, his totems and portal with him. Not tried in game: the Elder Jungle, the fires' and totems' walls by eye, and the Thicket with its new basilisks.
 - **The Secluded Thicket:** `SecludedThicketTests` walks the map: each boss is reached only through the door before it. `ThicketOrdersNameStatesThatAreThere` checks the states the fights order. `dotnet test source/Tests` (788) passes, no projectile mismatches. On an isolated stack an admin bot, unhurt, went through all three fights: every phase, the six basilisks, all three tribesmen with their masks, the doors shutting and opening, the totems, the storm, and Xolotl killed by his own lightning. Not tried: the fights as a player who can be hurt, with a group, or Tezcacoatl in the Arena, so how hard they are is still to be seen.
 

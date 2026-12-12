@@ -99,6 +99,8 @@ enum VaultMove {
     /// the same with the vault's first Hard Mode chest
     HardPut(u8, u8),
     HardTake(u8, u8),
+    /// one of our own slots to another (254 and 255 are the potion stacks)
+    Swap(u8, u8),
     /// move an empty chest (its number, from 0) to the Hard Mode section (1) or back (0)
     MoveChest(u8, u8),
     Upgrade,
@@ -168,6 +170,7 @@ fn parse_args() -> Result<Args, String> {
                         "take" => VaultMove::Take(n(1)?, n(2)?),
                         "hardput" => VaultMove::HardPut(n(1)?, n(2)?),
                         "hardtake" => VaultMove::HardTake(n(1)?, n(2)?),
+                        "swap" => VaultMove::Swap(n(1)?, n(2)?),
                         "movechest" => VaultMove::MoveChest(n(1)?, n(2)?),
                         "upgrade" => VaultMove::Upgrade,
                         "buychest" => VaultMove::BuyChest(if p.get(1) == Some(&"gold") { 0 } else { 1 }),
@@ -373,7 +376,7 @@ fn run(args: Args) -> Result<(), String> {
                 closed.iter().min_by(|a, b| d(a.1).total_cmp(&d(b.1))).map(|&(id, at)| (id, WorldPos { x: at.x, y: at.y + 0.8 }))
             }),
             Some(VaultMove::HardPut(..) | VaultMove::HardTake(..)) => hard_chest.map(|(id, at)| (id, WorldPos { x: at.x, y: at.y + 0.8 })),
-            Some(VaultMove::MoveChest(..)) => session.position.map(|p| (0, p)),
+            Some(VaultMove::MoveChest(..) | VaultMove::Swap(..)) => session.position.map(|p| (0, p)),
             Some(&VaultMove::Goto(x, y)) => Some((0, WorldPos { x, y })),
             Some(VaultMove::Wait(_)) => Some((0, WorldPos { x: -1.0, y: -1.0 })),
             _ => chest.map(|(id, at)| (id, WorldPos { x: at.x, y: at.y + 0.8 })),
@@ -405,6 +408,11 @@ fn run(args: Args) -> Result<(), String> {
                         VaultMove::MoveChest(chest, hard) => {
                             log::info!("vault: chest {chest} to {}", if hard != 0 { "Hard Mode" } else { "the garden" });
                             socket.send(&bsk_proto::VaultChestMove { chest: chest as u16, hard: hard != 0 }.into());
+                        }
+                        VaultMove::Swap(a, b) => {
+                            log::info!("vault: slot {a} to {b}");
+                            let slot = |slot_id| bsk_proto::SlotObject { object_id: me, slot_id, object_type: 0 };
+                            socket.send(&bsk_proto::InvSwap { time: now(), position: p, slot_object1: slot(a), slot_object2: slot(b) }.into());
                         }
                         VaultMove::Put(a, b) | VaultMove::Take(a, b) | VaultMove::HardPut(a, b) | VaultMove::HardTake(a, b) => {
                             let put = matches!(mv, VaultMove::Put(..) | VaultMove::HardPut(..));

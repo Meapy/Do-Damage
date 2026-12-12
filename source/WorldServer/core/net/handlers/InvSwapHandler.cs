@@ -132,6 +132,12 @@ namespace WorldServer.core.net.handlers
                             player.Client.SendPacket(new InvResult() { Result = 0 });
                             return;
                         }
+
+                        // full, or not its potion: the stack isn't an inventory slot to swap with
+                        from.ForceUpdate(slotFrom);
+                        player.InvokeStatChange(stack == player.HealthPotionStack ? StatDataType.HealthStackCount : StatDataType.MagicStackCount, stack.Count);
+                        player.Client.SendPacket(new InvResult() { Result = 1 });
+                        return;
                     }
             }
 
