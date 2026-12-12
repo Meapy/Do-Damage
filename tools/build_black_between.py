@@ -314,7 +314,7 @@ HELPERS = {
 
 # the bosses' pets (tools/boss_pets.py), each a little copy that fights as its boss does (its
 # behaviour beside the boss's in BehaviorDb.BlackBetween.cs; change the numbers in both): name ->
-# (boss, [boss forms it takes on], spec). Each boss drops its own, 1 in 100.
+# (boss, [boss forms it takes on], spec). Each boss drops its own, 1 in 200.
 ORB_SLOW = ("Slowed", 1.5)
 PETS = {
     # her weaving dusk volleys, her bowing ring of umbral orbs turning as it goes (slowing), and

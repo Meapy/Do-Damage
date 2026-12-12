@@ -41,7 +41,7 @@ namespace WorldServer.logic
         private const int CausewayPad = 38;
         private const double CausewayMouth = 14;
         // the chance of each of the family's white-bag gear, for each player
-        private const double FamilyGear = 1 / 75.0;
+        private const double FamilyGear = 1 / 150.0;
         private const uint Gold = 0xFFFFD24A;
         private const uint Violet = 0xFFB040FF;
 
@@ -287,9 +287,9 @@ namespace WorldServer.logic
                     )
                     )
                 ),
-                // her pet, 1 in 100 (written twice that: Loots.PetDropRate halves every pet)
+                // her pet, 1 in 200 (written twice that: Loots.PetDropRate halves every pet)
                 new Threshold(0.01,
-                    new ItemLoot("Lil' Vesper Generator", 0.02)
+                    new ItemLoot("Lil' Vesper Generator", 0.01)
                 )
             )
             .Init("Vesper's Veil Copy",
@@ -433,9 +433,9 @@ namespace WorldServer.logic
                         )
                     )
                 ),
-                // his pet, 1 in 100 (written twice that: Loots.PetDropRate halves every pet)
+                // his pet, 1 in 200 (written twice that: Loots.PetDropRate halves every pet)
                 new Threshold(0.01,
-                    new ItemLoot("Lil' Aurel Generator", 0.02)
+                    new ItemLoot("Lil' Aurel Generator", 0.01)
                 )
             )
 
@@ -674,7 +674,7 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Mana", 0.7),
                     new ItemLoot("Potion of Life", 0.7),
                     new ItemLoot("Potion of Mana", 0.7),
-                    new ItemLoot("Potion of Max Life", 0.0125),
+                    new ItemLoot("Potion of Max Life", 0.00625),
                     new ItemLoot("Potion of Max Mana", 0.0125),
                     new ItemLoot("Potion of Max Attack", 0.0125),
                     new ItemLoot("Potion of Max Defense", 0.0125),
@@ -682,15 +682,15 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Max Dexterity", 0.0125),
                     new ItemLoot("Potion of Max Vitality", 0.0125),
                     new ItemLoot("Potion of Max Wisdom", 0.0125),
-                    // the family's gear, white bags: one in 75 each (one in 100 until 2026-12-07)
+                    // the family's gear, white bags: one in 150 each (one in 75 until 2026-12-12)
                     new ItemLoot("Quiver of the Solar Cyclone", FamilyGear),
                     new ItemLoot("Trinity Trap", FamilyGear),
                     new ItemLoot("Helm of the Dawn Blade", FamilyGear),
                     new ItemLoot("Prism of the Dusk Veil", FamilyGear),
                     new ItemLoot("Cloak of the Planar Rift", FamilyGear),
                     new ItemLoot("Vial of Cascading Dusk", FamilyGear),
-                    // his pet, 1 in 100 (written twice that: Loots.PetDropRate halves every pet)
-                    new ItemLoot("Lil' Mysterious One Generator", 0.02)
+                    // his pet, 1 in 200 (written twice that: Loots.PetDropRate halves every pet)
+                    new ItemLoot("Lil' Mysterious One Generator", 0.01)
                 )
             )
 
@@ -751,7 +751,7 @@ namespace WorldServer.logic
                 )
             )
 
-            // ---- the family's pets: each boss drops a little copy of itself (1 in 100), which fights
+            // ---- the family's pets: each boss drops a little copy of itself (1 in 200), which fights
             // as the boss does. Their shots, and the numbers in their generators' tooltips (damage a
             // second, healing, what else they do), are tools/build_black_between.py's PETS: change
             // both together ----

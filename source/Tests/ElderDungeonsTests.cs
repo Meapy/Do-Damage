@@ -367,7 +367,7 @@ namespace Tests
             Assert.True(a.Defined.Contains(data.IdToObjectType["Unwilling Thrall"]));
             Assert.Contains(a.Loot["Elder ic Esben the Unwilling"], d => d.Item == "Scroll of the Unwilling");
             Assert.DoesNotContain(a.Loot["ic Esben the Unwilling"], d => d.Item == "Scroll of the Unwilling");
-            Assert.Contains(a.Loot["Empowered Elder ic Esben the Unwilling"], d => d.Item == "Scroll of the Unwilling" && d.Probabilty >= 0.03);
+            Assert.Contains(a.Loot["Empowered Elder ic Esben the Unwilling"], d => d.Item == "Scroll of the Unwilling" && d.Probabilty >= 0.015);
         }
 
         // The Snow Bat's sonar spinners fly out and vanish (they stood still for 5 s, a carpet of

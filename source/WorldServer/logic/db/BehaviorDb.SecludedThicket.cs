@@ -37,9 +37,9 @@ namespace WorldServer.logic
         .Init("Tezcacoatl the Great Basilisk",
             Tezcacoatl(),
             new Threshold(0.01,
-                new ItemLoot("Doomed Nature Generator", 0.02),
+                new ItemLoot("Doomed Nature Generator", 0.01),
                 new ItemLoot("Potion of Defense", 1),
-                new ItemLoot("Tezcacoatl's Tail", 0.05),
+                new ItemLoot("Tezcacoatl's Tail", 0.025),
                 new ItemLoot("Basilisk Hide Armor", 0.1),
                 new ItemLoot("Staff of the Crystal Serpent", 0.02)
                 )
@@ -92,7 +92,7 @@ namespace WorldServer.logic
                 new ItemLoot("Potion of Defense", 1),
                 new ItemLoot("Potion of Life", 1),
                 new ItemLoot("Mask of Lightning", 0.005),
-                new ItemLoot("Lightning in a Bottle", 0.02)
+                new ItemLoot("Lightning in a Bottle", 0.01)
                 )
             )
         .Init("Lightning Totem", LightningTotem())

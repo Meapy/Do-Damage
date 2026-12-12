@@ -776,13 +776,15 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   free slot it waits for a later load. Sprites: the class's block in the doomed `players.png`
   (index 29), `AdeptQuills16x16.png`, and five skins (0xE205-0xE209, `AdeptSkins.xml`), all from
   `draw_adept.py`. World and account servers and client together.
-- **White bags at half the chance** (2026-12-12, 2.7.4; `Loot.WhiteBagChance`, `WhiteBagRate`,
-  `WhiteBagCut`; `DuatLoot.Give`): a named item that drops in a white bag (`BagType` 6, pets too) at
-  1% or more drops at half the chance written for it in the behaviours; one under 1%, and a sure
-  drop, as written. The 1% is judged before boosts, Hard Mode and events, a pet's after
-  `PetDropRate`. Tier drops and Christmas Oryx's untiered pool aren't touched (each item of theirs is
-  under 1%), nor are the death spin and community rewards, which aren't drops. Chances given
-  elsewhere in this file are the written ones; the wiki shows the real ones (`Data.white_chance`).
+- **White bags at half the chance** (2026-12-12, 2.7.4; the drops in `BehaviorDb.*.cs`,
+  `DoomedMonsters.cs` and `DoomedExtraLoot.cs`, `resurrection.json`, `DuatLoot.WhiteChance`): every
+  named item that drops in a white bag (`BagType` 6, pets too) at 1% or more has half the chance, each
+  written in its own drop; those under 1% are as they were. A pet counts by its chance after
+  `Loots.PetDropRate`. Tier drops and Christmas Oryx's untiered pool aren't touched (each item of
+  theirs is under 1%), nor are the death spin and community rewards. Older notes here give the chances
+  from before. The Empowered bosses' second rolls are pinned in `tools/build_resurrection.py`
+  (`WHITE_CHANCES`, `UT_CHANCE`), whose other numbers no longer match `resurrection.json`: check what a
+  rerun changes.
 - **Pirates open the Pirate Cave** (2026-12-12, 2.7.4; `BehaviorDb.Shore.cs`): the beach's Pirate
   and Piratess leave its portal 3% of the time, in both realms. Before, only the Gelatinous
   Cubes, some lowland monsters (1%) and four Realm 2 quest monsters (30%) did. World server only.
@@ -1153,7 +1155,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   the Corruption Cutter 4,000). `<ZigZag/>` makes a shot's sideways sway go in straight strokes
   (a triangle wave) instead of a sine, `ProjectileDesc.Sway` on the server and the same in
   `combat.rs`. The pair start on opposite sides, as a staff's do, so they cross and cross again
-  in sharp turns. Types 0x8F2E-0x8F32. The Duat's whites drop at 1 in 50 each (see below). World
+  in sharp turns. Types 0x8F2E-0x8F32. The Duat's whites drop at 1 in 100 each (1 in 50 until 2.7.4) (see below). World
   server and client deploy together: an older client draws a `<ZigZag/>` shot as a wave, and the
   server checks its hits along the zig-zag.
 

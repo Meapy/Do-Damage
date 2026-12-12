@@ -65,11 +65,11 @@ namespace Tests
             foreach (var drop in boss.Item2)
                 drop.Populate(drops);
             var petDrop = Assert.Single(drops.Where(d => d.Item == "Lil' Christmas Oryx Generator"));
-            Assert.Equal(0.06, petDrop.Probabilty);
+            Assert.Equal(0.03, petDrop.Probabilty);
             Assert.Equal(0.01, petDrop.RepeatProbability);
             Assert.Equal("christmas-oryx-pet", petDrop.SeasonalKey);
             Assert.Equal(0.05, petDrop.Threshold);
-            Assert.Equal(0.03, petDrop.Probabilty * Loot.PetDropRate);
+            Assert.Equal(0.015, petDrop.Probabilty * Loot.PetDropRate);
             Assert.Equal(0.005, petDrop.RepeatProbability * Loot.PetDropRate);
             var untieredPool = Assert.Single(drops.Where(d => d.UntieredPool));
             Assert.Equal(0.01, untieredPool.Probabilty);

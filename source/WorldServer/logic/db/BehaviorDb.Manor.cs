@@ -36,8 +36,8 @@ namespace WorldServer.logic
                     new RuthvenFight(N("Coffin Creature"), N("Vampire Bat"), N("Vampire Bat Swarmer 1"), elder ? 0.75 : 1)
                     ),
                 new Threshold(0.01,
-                    new ItemLoot("Nightmare Generator", elder ? 0.04 : 0.02),
-                    new ItemLoot("Zenco Generator", elder ? 0.06 : 0.03),
+                    new ItemLoot("Nightmare Generator", elder ? 0.02 : 0.01),
+                    new ItemLoot("Zenco Generator", elder ? 0.03 : 0.015),
                     new ItemLoot("Potion of Dexterity", 0.5),
                     new ItemLoot("Holy Water", 0.5),
                     new ItemLoot("Manor Key", 0.01, 0, 0.03)
@@ -48,7 +48,7 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Dexterity", 0.5),
                     new ItemLoot("Holy Water", 0.5),
                     new ItemLoot("St. Abraham's Wand", 0.02),
-                    new ItemLoot("Tome of Purification", 0.02),
+                    new ItemLoot("Tome of Purification", 0.01),
                     new ItemLoot("Bone Dagger", 0.02),
                     new ItemLoot("Chasuble of Holy Light", 0.008),
                     new ItemLoot("Ring of Divine Faith", 0.008)
@@ -192,7 +192,7 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Attack", 0.5),
                     new ItemLoot("Potion of Dexterity", 0.3),
                     new ItemLoot("St. Abraham's Wand", 0.01),
-                    new ItemLoot("Tome of Purification", 0.01),
+                    new ItemLoot("Tome of Purification", 0.005),
                     new ItemLoot("Bone Dagger", 0.01),
                     new ItemLoot("Chasuble of Holy Light", 0.005),
                     new ItemLoot("Ring of Divine Faith", 0.005)

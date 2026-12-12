@@ -36,10 +36,10 @@ namespace WorldServer.logic
                     new DavyFight(N("Ghost Lanturn On"), N("Ghost Lanturn Off"), N("Ghost Pirate Sr"), elder ? 0.75 : 1)
                     ),
                 new Threshold(0.03,
-                    new ItemLoot("Spirit Dagger", 0.012),
+                    new ItemLoot("Spirit Dagger", 0.006),
                     new ItemLoot("Spectral Cloth Armor", 0.01),
                     new ItemLoot("Captain's Ring", 0.01),
-                    new ItemLoot("Ghostly Prism", 0.02)
+                    new ItemLoot("Ghostly Prism", 0.01)
                     ),
                 new Threshold(0.005,
                     LootTemplates.BasicDrop()
@@ -47,7 +47,7 @@ namespace WorldServer.logic
                 new Threshold(0.005,
                     new ItemLoot("Potion of Wisdom", 1),
                     new ItemLoot("Potion of Attack", 1),
-                    new ItemLoot("Lil' Davy Jones Generator", elder ? 0.04 : 0.02),
+                    new ItemLoot("Lil' Davy Jones Generator", elder ? 0.02 : 0.01),
                     new ItemLoot("Davy's Key", 0.009, 0, 0.03),
                     new ItemLoot("Ruby Gemstone", 0.02),
                     new ItemLoot("Golden Chalice", 0.025),

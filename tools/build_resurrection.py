@@ -463,7 +463,20 @@ POWERS = {
 }
 # drops of one season only (a SeasonalThreshold), which the second roll leaves out
 SEASONAL = {"Ice Crown"}
-UT_CHANCE = 0.03            # each player past the threshold, before the boosts
+UT_CHANCE = 0.015           # each player past the threshold, before the boosts
+# white bag items whose second roll is set by hand, not twice the Elder boss's chance (their rolls
+# were halved on 2026-12-12 where they were 1% or more; the Elder boss's own, under 1%, weren't)
+WHITE_CHANCES = {
+    "Wand of the Bulwark": 0.005, "Coral Venom Trap": 0.005, "Coral Medallion": 0.0075,
+    "Frimarra": 0.009, "Ring of the Pyramid": 0.009, "Tome of Holy Protection": 0.009, "Jade Beetle": 0.009,
+    "Enchanted Ice Shard": 0.009, "Ring of the Sphinx": 0.009, "Ring of the Northern Light": 0.009,
+    "Ring of the Nile": 0.009, "The Twilight Gemstone": 0.005, "Sword of the Colossus": 0.008,
+    "Breastplate of New Life": 0.008, "Marble Seal": 0.008, "Staff of Unholy Sacrifice": 0.006,
+    "Skull of Corrupted Souls": 0.006, "Ritual Robe": 0.006, "Bloodshed Ring": 0.006,
+    "Omnipotence Ring": 0.006, "Resurrected Warrior's Armor": 0.008,
+    ("Elder Tomb Defender", "Potion of Max Life"): 0.05, ("Elder Tomb Support", "Potion of Max Life"): 0.05,
+    ("Elder Tomb Attacker", "Potion of Max Life"): 0.05,
+}
 # attributes of an ability's effects that are its strength (times k); durations grow by half as much
 STRENGTH_ATTRS = ("amount", "totalDamage", "impactDamage", "heal", "damage", "healAmount", "decrDamage", "wisDamageBase")
 DURATION_ATTRS = ("duration", "durationMS")
@@ -837,7 +850,10 @@ def build(objects, types):
         for kind, item, chance in data.drops(boss_id):
             if kind != "item" or not chance or item == RELIC or item in SEASONAL or item == uts.get(boss_id) or any(item == i for i, _ in loot):
                 continue
-            if item.startswith("Potion of Max "):
+            white = WHITE_CHANCES.get((boss_id, item), WHITE_CHANCES.get(item))
+            if white is not None:
+                loot.append((item, white))
+            elif item.startswith("Potion of Max "):
                 loot.append((item, round(min(0.25, max(0.10, chance * 4)), 4)))
             else:
                 loot.append((item, round(min(chance * 2, chance + 0.1, 1.0), 4)))

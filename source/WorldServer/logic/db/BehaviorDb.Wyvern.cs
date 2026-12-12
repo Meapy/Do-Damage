@@ -274,7 +274,7 @@ namespace WorldServer.logic
                     new TierLoot(14, ItemType.Armor, 0.06),
                     new TierLoot(6, ItemType.Ability, 0.08),
                     new TierLoot(6, ItemType.Ring, 0.08),
-                    new ItemLoot("Potion of Max Life", 0.025),
+                    new ItemLoot("Potion of Max Life", 0.0125),
                     new ItemLoot("Potion of Max Mana", 0.025),
                     new ItemLoot("Robe of Silk Water", 0.015),
                     new ItemLoot("Momento of the Fire Dragon", 0.015),

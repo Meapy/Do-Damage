@@ -108,8 +108,8 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Speed", 0.45),
                     new ItemLoot("Potion of Vitality", 0.25),
                     new ItemLoot("Potion of Wisdom", 0.25),
-                    new ItemLoot("Chicken Leg of Doom", 0.05),
-                    new ItemLoot("Apocalypse Feather", 0.015)
+                    new ItemLoot("Chicken Leg of Doom", 0.025),
+                    new ItemLoot("Apocalypse Feather", 0.0075)
                 ),
                 // 5% of the damage: the gear
                 new Threshold(0.05,

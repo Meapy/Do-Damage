@@ -1,6 +1,6 @@
 """The boss pets of the hardest dungeons, written into each dungeon's objects by its build script
 (tools/build_black_between.py, tools/build_crucible.py): a little copy of each boss that follows
-its owner and fights as the boss does, and its generator, which the boss drops (1 in 100 once
+its owner and fights as the boss does, and its generator, which the boss drops (1 in 200 once
 Loots.PetDropRate halves it).
 
 A pet is drawn with its boss's own row of the dungeon's character sheet, and its alternate forms

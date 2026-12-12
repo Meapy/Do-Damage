@@ -142,7 +142,7 @@ namespace WorldServer.logic
                     ),
                 new Threshold(0.01,
                     new ItemLoot("Drake Generator", 0.01),
-                    new ItemLoot("Ray Katana", .01)
+                    new ItemLoot("Ray Katana", .005)
                 )
             )
             .Init("Body Segment A", DragonSegment(false))

@@ -278,10 +278,10 @@ class Data:
         if not hasattr(self, "_resurrection"):
             path = os.path.join(ROOT, "source", "Shared", "resources", "data", "resurrection.json")
             self._resurrection = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"bosses": []}
-            # its own loot at what it drops at: pets at Loot.PetDropRate, white bags at WhiteBagRate
+            # its own loot at what it drops at: pets at Loot.PetDropRate
             pets, rate = self.pet_items(), self.pet_drop_rate()
             for b in self._resurrection["bosses"]:
-                b["loot"] = [(i, self.white_chance(i, c * rate if i in pets else c)) for i, c in b["loot"]]
+                b["loot"] = [(i, c * rate if i in pets else c) for i, c in b["loot"]]
             # the Empowered form's numbers (core/resurrection/Empowered.cs): DefenseBonusMax, MaxSouls,
             # and EmpoweredHealth's Curve, (Elder health, times) points on a log scale
             emp = os.path.join(ROOT, "source", "WorldServer", "core", "resurrection", "Empowered.cs")
@@ -425,8 +425,7 @@ class Data:
         if _seen is None:  # once, for the monster asked about: pets at Loot.PetDropRate
             rate = self.pet_drop_rate()
             pets = self.pet_items()
-            out = [(k, i, self.white_chance(i, c * rate if i in pets else c) if k == "item" and c is not None else c)
-                   for k, i, c in out]
+            out = [(k, i, c * rate if k == "item" and i in pets and c is not None else c) for k, i, c in out]
         return out
 
     def duat_spoils(self):
@@ -470,17 +469,6 @@ class Data:
                 m = re.search(r'PetDropRate\s*=\s*([0-9.]+)', f.read())
             self._pet_drop_rate = float(m.group(1)) if m else 1.0
         return self._pet_drop_rate
-
-    def white_chance(self, item, chance):
-        """Loot.WhiteBagChance (Loots.cs): an item in a white bag at WhiteBagCut or more, short of a
-        sure drop, drops at WhiteBagRate of that."""
-        if not hasattr(self, "_white_rate"):
-            m = re.search(r'WhiteBagRate\s*=\s*([0-9.]+)\s*,\s*WhiteBagCut\s*=\s*([0-9.]+)',
-                          _read(os.path.join(LOGIC, "loot", "Loots.cs")))
-            self._white_rate = (float(m.group(1)), float(m.group(2))) if m else (1.0, 1.0)
-        rate, cut = self._white_rate
-        white = self.objects.get(item, {}).get("bag") == 6
-        return chance * rate if white and cut - 1e-9 <= chance < 1 else chance
 
     def map_portals(self, path):
         """The portals a set piece (a .jm under resources/worlds) holds."""

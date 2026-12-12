@@ -151,15 +151,15 @@ namespace WorldServer.logic
                 // the end of the Lost Halls' chain (hall, vial, Void): its own items at twice
                 // Malus' chances, and the Omnipotence Ring, the rarest of them
                 new Threshold(0.02,
-                    new ItemLoot("Bow of the Void", elder ? 0.012 : 0.006),
-                    new ItemLoot("Quiver of the Shadows", elder ? 0.012 : 0.006),
-                    new ItemLoot("Armor of Nil", elder ? 0.012 : 0.006),
-                    new ItemLoot("Sourcestone", elder ? 0.012 : 0.006),
+                    new ItemLoot("Bow of the Void", elder ? 0.006 : 0.006),
+                    new ItemLoot("Quiver of the Shadows", elder ? 0.006 : 0.006),
+                    new ItemLoot("Armor of Nil", elder ? 0.006 : 0.006),
+                    new ItemLoot("Sourcestone", elder ? 0.006 : 0.006),
                     new ItemLoot("Omnipotence Ring", elder ? 0.006 : 0.003)
                     ),
                 ElderLoot(0.02,
-                    new ItemLoot("The Hollow Sourcestone", 0.015),
-                    new ItemLoot("Potion of Max Life", 0.05),
+                    new ItemLoot("The Hollow Sourcestone", 0.0075),
+                    new ItemLoot("Potion of Max Life", 0.025),
                     new ItemLoot("Elder Lost Halls Key", 0.02),
                     new TierLoot(14, ItemType.Weapon, 0.1),
                     new TierLoot(15, ItemType.Armor, 0.05),

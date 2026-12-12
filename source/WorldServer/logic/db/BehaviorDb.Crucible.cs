@@ -238,7 +238,7 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Attack", 0.5),
                     new ItemLoot("Greater Potion of Life", 0.15),
                     new ItemLoot("Ascended Armor Shard", 0.06),
-                    new ItemLoot("Ferrogrim's Bastion Turret", 0.01), // the white bag (Player.CruciblePowers.cs)
+                    new ItemLoot("Ferrogrim's Bastion Turret", 0.005), // the white bag (Player.CruciblePowers.cs)
                     // its pet, 1 in 200 (written twice that: Loots.PetDropRate halves every pet)
                     new ItemLoot("Lil' Ferrogrim Generator", 0.01)
                 )
@@ -415,7 +415,7 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Speed", 0.5),
                     new ItemLoot("Greater Potion of Mana", 0.15),
                     new ItemLoot("Ascended Accessory Shard", 0.06),
-                    new ItemLoot("Nerissa's Tidepearl", 0.01), // the white bag (Player.CruciblePowers.cs)
+                    new ItemLoot("Nerissa's Tidepearl", 0.005), // the white bag (Player.CruciblePowers.cs)
                     // its pet, 1 in 200 (written twice that: Loots.PetDropRate halves every pet)
                     new ItemLoot("Lil' Nerissa Generator", 0.01)
                 )
@@ -575,7 +575,7 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Defense", 0.5),
                     new ItemLoot("Greater Potion of Life", 0.2),
                     new ItemLoot("Ascended Weapon Shard", 0.06),
-                    new ItemLoot("Pyrrhax's Meteor Mortar", 0.01), // the white bag (Player.CruciblePowers.cs)
+                    new ItemLoot("Pyrrhax's Meteor Mortar", 0.005), // the white bag (Player.CruciblePowers.cs)
                     // its pet, 1 in 200 (written twice that: Loots.PetDropRate halves every pet)
                     new ItemLoot("Lil' Pyrrhax Generator", 0.01)
                 )
@@ -744,7 +744,7 @@ namespace WorldServer.logic
                     new ItemLoot("Greater Potion of Life", 0.2),
                     new ItemLoot("Greater Potion of Mana", 0.2),
                     new ItemLoot("Ascended Ability Shard", 0.06),
-                    new ItemLoot("Chronarch's Coat of Stolen Hours", 0.01), // the white bag (Player.CruciblePowers.cs)
+                    new ItemLoot("Chronarch's Coat of Stolen Hours", 0.005), // the white bag (Player.CruciblePowers.cs)
                     // its pet, 1 in 200 (written twice that: Loots.PetDropRate halves every pet)
                     new ItemLoot("Lil' Chronarch Generator", 0.01)
                 )
@@ -936,7 +936,7 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Wisdom", 1),
                     new ItemLoot("Potion of Oryx", 0.25),
                     new ItemLoot("Potion of Power", 0.05),
-                    new ItemLoot("Vaelith's Final Aria", 0.01), // the white bag: the Sovereign's lute (Player.CruciblePowers.cs)
+                    new ItemLoot("Vaelith's Final Aria", 0.005), // the white bag: the Sovereign's lute (Player.CruciblePowers.cs)
                     new ItemLoot("Ascended Weapon Shard", 0.15),
                     new ItemLoot("Ascended Ability Shard", 0.15),
                     new ItemLoot("Ascended Armor Shard", 0.15),
@@ -952,7 +952,7 @@ namespace WorldServer.logic
             .Init("Echo of Chronarch", EchoGhost(2800))
 
             // ================================================================================
-            // The champions' pets: each champion drops a little copy of itself (1 in 100), which
+            // The champions' pets: each champion drops a little copy of itself (1 in 200), which
             // fights as the champion does and, every 10 s, takes on the champion's last form for 4 s
             // and throws out its spiral. Their shots, and the numbers in their generators' tooltips
             // (damage a second, healing, what else they do), are tools/build_crucible.py's PETS:

@@ -38,8 +38,8 @@ namespace WorldServer.logic
                 new Threshold(0.01,
                     new ItemLoot("Coral Juice", 0.3),
                     new ItemLoot("Potion of Mana", 0.04),
-                    new ItemLoot("Coral Bow", 0.02),
-                    new ItemLoot("Coral Venom Trap", 0.02),
+                    new ItemLoot("Coral Bow", 0.01),
+                    new ItemLoot("Coral Venom Trap", 0.01),
                     new ItemLoot("Coral Silk Armor", 0.04),
                     new ItemLoot("Coral Ring", 0.04)
                     ), Elder("Coral Gift"))
@@ -258,7 +258,7 @@ namespace WorldServer.logic
                         )
                     ),
                 new Threshold(0.01,
-                    new ItemLoot("Coral Bow", 0.02),
+                    new ItemLoot("Coral Bow", 0.01),
                     new ItemLoot("Coral Venom Trap", 0.005),
                     new ItemLoot("Coral Silk Armor", 0.01),
                     new ItemLoot("Coral Ring", 0.01),
@@ -269,10 +269,10 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Wisdom", 0.5)
                     ),
                 new Threshold(.005,
-                    new ItemLoot("Lil' Thessal Generator", elder ? 0.04 : 0.02),
-                    new ItemLoot("Sea Mare Generator", elder ? 0.06 : 0.03),
-                    new ItemLoot("Shark Generator", elder ? 0.06 : 0.03),
-                    new ItemLoot("Sea Horse Generator", elder ? 0.06 : 0.03)
+                    new ItemLoot("Lil' Thessal Generator", elder ? 0.02 : 0.01),
+                    new ItemLoot("Sea Mare Generator", elder ? 0.03 : 0.015),
+                    new ItemLoot("Shark Generator", elder ? 0.03 : 0.015),
+                    new ItemLoot("Sea Horse Generator", elder ? 0.03 : 0.015)
                     ),
                 new Threshold(.005,
                     LootTemplates.BasicDrop()
@@ -429,7 +429,7 @@ namespace WorldServer.logic
                         new Shoot(8, 6, projectileIndex: 1, fixedAngle: 2, coolDown: Cd(750)),
                         new TimedTransition(1500, "Shoot and Move")
                         )
-                    ), new ItemLoot("Sea Slurp Generator", elder ? 0.02 : 0.01), Elder("Grey Sea Slurp"));
+                    ), new ItemLoot("Sea Slurp Generator", elder ? 0.01 : 0.01), Elder("Grey Sea Slurp"));
         }
         //.Init("Ocean Vent", new State(new RestoresBreathBehavior()));
     }

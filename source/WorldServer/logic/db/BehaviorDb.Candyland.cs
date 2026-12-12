@@ -91,12 +91,12 @@ namespace WorldServer.logic
                     LootTemplates.BasicDrop()
                     ),
                 new Threshold(.005,
-                    new ItemLoot("Cookie Generator", 0.02)
+                    new ItemLoot("Cookie Generator", 0.01)
                     ),
                 new Threshold(.005,
                     LootTemplates.BasicPots()
                     ),
-                new ItemLoot("Gummy Bear Generator", 0.02)
+                new ItemLoot("Gummy Bear Generator", 0.01)
             )
             .Init("Spoiled Creampuff",
                 CandyBoss(
@@ -114,12 +114,12 @@ namespace WorldServer.logic
                     LootTemplates.BasicDrop()
                     ),
                 new Threshold(.005,
-                    new ItemLoot("Cookie Generator", 0.02)
+                    new ItemLoot("Cookie Generator", 0.01)
                     ),
                 new Threshold(.005,
                     LootTemplates.BasicPots()
                     ),
-                new ItemLoot("Gummy Bear Generator", 0.02)
+                new ItemLoot("Gummy Bear Generator", 0.01)
             )
             .Init("Desire Troll",
                 CandyBoss(
@@ -138,12 +138,12 @@ namespace WorldServer.logic
                     LootTemplates.BasicDrop()
                     ),
                 new Threshold(.005,
-                    new ItemLoot("Cookie Generator", 0.02)
+                    new ItemLoot("Cookie Generator", 0.01)
                     ),
                 new Threshold(.005,
                     LootTemplates.BasicPots()
                     ),
-                new ItemLoot("Gummy Bear Generator", 0.02)
+                new ItemLoot("Gummy Bear Generator", 0.01)
             )
 
         .Init("Wishing Troll",
@@ -193,13 +193,13 @@ namespace WorldServer.logic
                     LootTemplates.BasicDrop()
                     ),
                 new Threshold(.005,
-                    new ItemLoot("Cookie Generator", 0.02)
+                    new ItemLoot("Cookie Generator", 0.01)
                     ),
                 new Threshold(.005,
                     LootTemplates.BasicPots()
                     ),
                 new ItemLoot("Valentine Generator", 0.005),
-                new ItemLoot("Gummy Bear Generator", 0.02)
+                new ItemLoot("Gummy Bear Generator", 0.01)
             )
         .Init("Unicorn",
              new State(
@@ -244,12 +244,12 @@ namespace WorldServer.logic
                     LootTemplates.BasicDrop()
                     ),
                 new Threshold(.005,
-                    new ItemLoot("Cookie Generator", 0.02)
+                    new ItemLoot("Cookie Generator", 0.01)
                     ),
                 new Threshold(.005,
                     LootTemplates.BasicPots()
                     ),
-                new ItemLoot("Gummy Bear Generator", 0.02)
+                new ItemLoot("Gummy Bear Generator", 0.01)
             )
             .Init("Candyland Spawner",
                 new State(
@@ -439,7 +439,7 @@ namespace WorldServer.logic
                     new ItemLoot("Potion of Defense", 1),
                     new ItemLoot("Potion of Attack", 1),
                     new ItemLoot("Potion of Wisdom", 1),
-                    new ItemLoot("Candy-Coated Armor", 0.03),
+                    new ItemLoot("Candy-Coated Armor", 0.015),
                     new ItemLoot("Candy Ring", 0.03),
                     new ItemLoot("Legacy Pixie-Enchanted Sword", 0.02),
                     new ItemLoot("Legacy Seal of the Enchanted Forest", 0.02),
@@ -478,7 +478,7 @@ namespace WorldServer.logic
         {
             var loot = new System.Collections.Generic.List<MobDrops>
             {
-                new ItemLoot("Candy-Coated Armor", 0.01),
+                new ItemLoot("Candy-Coated Armor", 0.005),
                 new ItemLoot("Candy Ring", 0.01),
                 new ItemLoot("Legacy Ring of Pure Wishes", 0.01),
                 new ItemLoot("Rock Candy", 0.15),

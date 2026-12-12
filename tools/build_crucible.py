@@ -346,7 +346,7 @@ CHAMPIONS = {
 # the champions' pets (tools/boss_pets.py), each a little copy that fights as its champion does,
 # taking on the champion's last form for its signature spiral (4 s in every 10), as the champion
 # does for its last phase (its behaviour beside the champion's in BehaviorDb.Crucible.cs; change
-# the numbers in both): name -> (champion, [forms it takes on], spec). Each drops its own, 1 in 100.
+# the numbers in both): name -> (champion, [forms it takes on], spec). Each drops its own, 1 in 200.
 PETS = {
     # shard fans, his armour-breaking hammer wave, iron rings, Hammerfall on the enemy and round it,
     # and the Iron Tempest's spiral of hammer waves:

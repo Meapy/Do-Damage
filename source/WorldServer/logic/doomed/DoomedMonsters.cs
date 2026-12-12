@@ -290,7 +290,7 @@ namespace WorldServer.logic.doomed
                         Tuple.Create(0.25, (ILoot) MpPotionLoot.Instance)
                         ),
                     Tuple.Create(100, new LootDef(0, 1, 0, 8,
-                        Tuple.Create(0.05, (ILoot) new ItemLoot("Quiver of Thunder")),
+                        Tuple.Create(0.025, (ILoot) new ItemLoot("Quiver of Thunder")),
                         Tuple.Create(0.06, (ILoot) new ItemLoot("Tincture of Dexterity")),
                         Tuple.Create(0.06, (ILoot) new ItemLoot("Tincture of Life")),
                         Tuple.Create(0.08, (ILoot) new ItemLoot("Green Drake Egg")),
@@ -370,7 +370,7 @@ namespace WorldServer.logic.doomed
                             Tuple.Create(0.2, (ILoot)new StatPotionLoot(StatPotion.Vit)),
                             Tuple.Create(0.2, (ILoot)new StatPotionLoot(StatPotion.Def)),
 
-                            Tuple.Create(0.3, (ILoot)new ItemLoot("Chicken Leg of Doom"))
+                            Tuple.Create(0.15, (ILoot)new ItemLoot("Chicken Leg of Doom"))
                     ))));
 
         // April Fools Egg
@@ -501,11 +501,11 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 2, 0, 2,
-                        Tuple.Create(0.01, (ILoot) new ItemLoot("Celestial Blade")),
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("Ray Katana")),
+                        Tuple.Create(0.005, (ILoot) new ItemLoot("Celestial Blade")),
+                            Tuple.Create(0.05, (ILoot)new ItemLoot("Ray Katana")),
                             Tuple.Create(0.01, (ILoot)new ItemLoot("Black Dragon Gods Blade")),
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("Doku No Ken")),
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("Midnight Star")),
+                            Tuple.Create(0.05, (ILoot)new ItemLoot("Doku No Ken")),
+                            Tuple.Create(0.05, (ILoot)new ItemLoot("Midnight Star")),
                             Tuple.Create(0.05, (ILoot)new ItemLoot("Scroll of Zeal")),
                             Tuple.Create(0.05, (ILoot)new ItemLoot("Magical Powder")),
                             Tuple.Create(0.05, (ILoot)new ItemLoot("Phoenix Feather")),
@@ -577,7 +577,7 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 2, 0, 2,
-                        Tuple.Create(0.05, (ILoot) new ItemLoot("Water Dragon Silk Robe")),
+                        Tuple.Create(0.025, (ILoot) new ItemLoot("Water Dragon Silk Robe")),
                             Tuple.Create(0.05, (ILoot)new ItemLoot("Scroll of Zeal")),
                             Tuple.Create(0.01, (ILoot)new ItemLoot("Blue Dragon Gods Helm")),
                             Tuple.Create(0.05, (ILoot)new ItemLoot("Magical Powder")),
@@ -773,18 +773,18 @@ namespace WorldServer.logic.doomed
                                                                    },
             new LootBehavior(LootDef.Empty,
                         Tuple.Create(100, new LootDef(10, 15, 12, 18,
-                            Tuple.Create(0.05, (ILoot)new ItemLoot("Doom Bow")),
+                            Tuple.Create(0.025, (ILoot)new ItemLoot("Doom Bow")),
                             Tuple.Create(0.2, (ILoot)new TierLoot(8, ItemType.Ability)),
                             Tuple.Create(0.2, (ILoot)new TierLoot(15, ItemType.Armor)),
                             Tuple.Create(0.2, (ILoot)new TierLoot(14, ItemType.Weapon)),
-                            Tuple.Create(0.2, (ILoot)new ItemLoot("Doom Dirk")),
+                            Tuple.Create(0.1, (ILoot)new ItemLoot("Doom Dirk")),
                             Tuple.Create(0.9, (ILoot)new ItemLoot("Potion of Oryx")),
                             Tuple.Create(0.1, (ILoot)new ItemLoot("Oceanic Nova")),
-                            Tuple.Create(0.05, (ILoot)new ItemLoot("Great Coil Snake Generator")),
+                            Tuple.Create(0.025, (ILoot)new ItemLoot("Great Coil Snake Generator")),
                             Tuple.Create(0.05, (ILoot)new ItemLoot("Lil' Oryx 3 Generator")),
             
             
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("Flying Doom Daggers")),
+                            Tuple.Create(0.05, (ILoot)new ItemLoot("Flying Doom Daggers")),
                            Tuple.Create(0.3, (ILoot)new ItemLoot("Candy Cane Sword")),
                            Tuple.Create(0.3, (ILoot)new ItemLoot("The Snowball")),
                            Tuple.Create(0.05, (ILoot)new ItemLoot("Santa's Hat")),
@@ -1075,7 +1075,7 @@ namespace WorldServer.logic.doomed
                         Tuple.Create(0.05, (ILoot)new ItemLoot("Cloak of the Phantom")),
                         Tuple.Create(0.05, (ILoot)new ItemLoot("Cloak of Forgotten Souls")),
                         Tuple.Create(0.03, (ILoot)new ItemLoot("Wand of Evil Power")),
-                        Tuple.Create(0.03, (ILoot)new ItemLoot("Malphas Generator")),
+                        Tuple.Create(0.015, (ILoot)new ItemLoot("Malphas Generator")),
                         Tuple.Create(0.03, (ILoot)new ItemLoot("Raw Power")),
                         Tuple.Create(0.03, (ILoot)new ItemLoot("Fire Gem")),
                         Tuple.Create(0.03, (ILoot)new ItemLoot("Shattered Skull")),
@@ -1840,13 +1840,13 @@ namespace WorldServer.logic.doomed
                 },
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 5, 0, 10,
-                        Tuple.Create(0.01, (ILoot) new ItemLoot("Spirit Dagger")),
+                        Tuple.Create(0.005, (ILoot) new ItemLoot("Spirit Dagger")),
                         Tuple.Create(0.01, (ILoot) new ItemLoot("Spectral Cloth Armor")),
                      Tuple.Create(0.1, (ILoot)new ItemLoot("Large Purple Bones Cloth")),
                             Tuple.Create(0.1, (ILoot)new ItemLoot("Small Purple Bones Cloth")),
-                            Tuple.Create(0.03, (ILoot)new ItemLoot("Pirate King's Cutlass")),
+                            Tuple.Create(0.015, (ILoot)new ItemLoot("Pirate King's Cutlass")),
                       
-                        Tuple.Create(0.01, (ILoot) new ItemLoot("Ghostly Prism")),
+                        Tuple.Create(0.005, (ILoot) new ItemLoot("Ghostly Prism")),
                         Tuple.Create(0.99, (ILoot) new ItemLoot("Potion of Wisdom")),
                         Tuple.Create(0.01, (ILoot) new ItemLoot("Captain's Ring"))
                         ))
@@ -3470,7 +3470,7 @@ namespace WorldServer.logic.doomed
                     },
             new LootBehavior(LootDef.Empty,
                         Tuple.Create(100, new LootDef(0, 2, 0, 2,
-                            Tuple.Create(0.08, (ILoot)new ItemLoot("Tome of Purification")),
+                            Tuple.Create(0.04, (ILoot)new ItemLoot("Tome of Purification")),
                             Tuple.Create(0.5, (ILoot)new ItemLoot("Holy Water")),
                             Tuple.Create(0.4, (ILoot)new ItemLoot("Broken Glass Sword")),
                             Tuple.Create(0.1, (ILoot)new ItemLoot("St. Abraham's Wand")),
@@ -5120,7 +5120,7 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(LootDef.Empty, 
                     Tuple.Create(100, new LootDef(0, 2, 0, 2,
-                        Tuple.Create(0.05, (ILoot)new ItemLoot("Potion of Max Life")),
+                        Tuple.Create(0.025, (ILoot)new ItemLoot("Potion of Max Life")),
                           Tuple.Create(0.01, (ILoot)new ItemLoot("Raw Hope")),
                             Tuple.Create(0.01, (ILoot)new ItemLoot("Large Egyptian Cloth")),
                             Tuple.Create(0.01, (ILoot)new ItemLoot("Small Egyptian Cloth"))
@@ -5224,9 +5224,9 @@ namespace WorldServer.logic.doomed
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 5, 0, 8,
                         Tuple.Create(0.05, (ILoot)new ItemLoot("Crusader's Lost Relic")),
-                           Tuple.Create(0.05, (ILoot)new ItemLoot("Potion of Max Life")),
+                           Tuple.Create(0.025, (ILoot)new ItemLoot("Potion of Max Life")),
                         Tuple.Create(0.01, (ILoot)new ItemLoot("Angel's Hope")),
-                            Tuple.Create(0.03, (ILoot)new ItemLoot("Pyramid Artifact Generator")),
+                            Tuple.Create(0.015, (ILoot)new ItemLoot("Pyramid Artifact Generator")),
                             Tuple.Create(0.5, (ILoot)new ItemLoot("Large Egyptian Cloth")),
                             Tuple.Create(0.5, (ILoot)new ItemLoot("Small Egyptian Cloth"))
                         ))));
@@ -5300,7 +5300,7 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 2, 0, 2,
-                        Tuple.Create(0.05, (ILoot) new ItemLoot("Potion of Max Life")),
+                        Tuple.Create(0.025, (ILoot) new ItemLoot("Potion of Max Life")),
                                                 Tuple.Create(0.01, (ILoot)new ItemLoot("Wings of Natural Bloodlust")),
                             Tuple.Create(0.5, (ILoot)new ItemLoot("Large Egyptian Cloth")),
                             Tuple.Create(0.5, (ILoot)new ItemLoot("Small Egyptian Cloth"))
@@ -6128,8 +6128,8 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 2, 0, 2,
-                        Tuple.Create(0.05, (ILoot) new ItemLoot("Leaf Dragon Hide Armor")),
-                            Tuple.Create(0.06, (ILoot)new ItemLoot("Leaf Bow")),
+                        Tuple.Create(0.025, (ILoot) new ItemLoot("Leaf Dragon Hide Armor")),
+                            Tuple.Create(0.03, (ILoot)new ItemLoot("Leaf Bow")),
                             Tuple.Create(0.01, (ILoot)new ItemLoot("Green Dragon Gods Helm")),
                             Tuple.Create(0.05, (ILoot)new ItemLoot("Scroll of Zeal")),
                             Tuple.Create(0.05, (ILoot)new ItemLoot("Magical Powder")),
@@ -6395,7 +6395,7 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(LootDef.Empty,
                         Tuple.Create(100, new LootDef(0, 1, 0, 8,
-                            Tuple.Create(0.01, (ILoot)new ItemLoot("Sword of Dark Enchantment"))
+                            Tuple.Create(0.005, (ILoot)new ItemLoot("Sword of Dark Enchantment"))
                 ))));
 
         // Large Ghost
@@ -6621,7 +6621,7 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(LootDef.Empty,
                             Tuple.Create(100, new LootDef(0, 3, 0, 8,
-                                Tuple.Create(0.02, (ILoot) new ItemLoot("Orb of Conflict")),
+                                Tuple.Create(0.01, (ILoot) new ItemLoot("Orb of Conflict")),
                                 Tuple.Create(0.01, (ILoot) new TierLoot(11, ItemType.Weapon)),
                                 Tuple.Create(0.01, (ILoot) new TierLoot(11, ItemType.Armor)),
                                 Tuple.Create(0.01, (ILoot) new TierLoot(5, ItemType.Ring)),
@@ -7246,24 +7246,24 @@ namespace WorldServer.logic.doomed
                 },
             new LootBehavior(LootDef.Empty,
                             Tuple.Create(100, new LootDef(5, 6, 5, 22,
-                           Tuple.Create(0.05, (ILoot)new ItemLoot("Doom Bow")),
+                           Tuple.Create(0.025, (ILoot)new ItemLoot("Doom Bow")),
                             Tuple.Create(0.029, (ILoot)new TierLoot(8, ItemType.Ability)),
                             Tuple.Create(0.029, (ILoot)new TierLoot(15, ItemType.Armor)),
                             Tuple.Create(0.029, (ILoot)new TierLoot(14, ItemType.Weapon)),
-                            Tuple.Create(0.2, (ILoot)new ItemLoot("Tornado Generator")),
+                            Tuple.Create(0.1, (ILoot)new ItemLoot("Tornado Generator")),
                             Tuple.Create(0.1, (ILoot)new ItemLoot("Rain Bow")),
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("Gyarados Generator")),
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("Doom Dirk")),
-                            Tuple.Create(0.2, (ILoot)new ItemLoot("Platinum Wand")),
+                            Tuple.Create(0.05, (ILoot)new ItemLoot("Gyarados Generator")),
+                            Tuple.Create(0.05, (ILoot)new ItemLoot("Doom Dirk")),
+                            Tuple.Create(0.1, (ILoot)new ItemLoot("Platinum Wand")),
                             Tuple.Create(0.2, (ILoot)new ItemLoot("Large Black Striped Cloth")),
                             Tuple.Create(0.2, (ILoot)new ItemLoot("Small Black Striped Cloth")),
-                            Tuple.Create(0.01, (ILoot)new ItemLoot("Doom Poison")),
-                            Tuple.Create(0.2, (ILoot)new ItemLoot("Shark Generator")),
+                            Tuple.Create(0.005, (ILoot)new ItemLoot("Doom Poison")),
+                            Tuple.Create(0.1, (ILoot)new ItemLoot("Shark Generator")),
                             Tuple.Create(0.5, (ILoot)new ItemLoot("Potion of Oryx")),
                             Tuple.Create(0.1, (ILoot)new ItemLoot("XP Booster")),
-                            Tuple.Create(0.3, (ILoot)new ItemLoot("Strike Amulet")),
+                            Tuple.Create(0.15, (ILoot)new ItemLoot("Strike Amulet")),
                             Tuple.Create(0.4, (ILoot)new ItemLoot("Transformation Potion")),
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("Flying Doom Daggers")),
+                            Tuple.Create(0.05, (ILoot)new ItemLoot("Flying Doom Daggers")),
                             Tuple.Create(0.4, (ILoot)new ItemLoot("Large Oryx Cloth")),
                             Tuple.Create(0.4, (ILoot)new ItemLoot("Small Oryx Cloth"))
                                 ))));
@@ -7349,20 +7349,20 @@ namespace WorldServer.logic.doomed
                 },
             new LootBehavior(LootDef.Empty,
                         Tuple.Create(100, new LootDef(5, 9, 6, 25,
-                            Tuple.Create(0.05, (ILoot)new ItemLoot("Doom Bow")),
+                            Tuple.Create(0.025, (ILoot)new ItemLoot("Doom Bow")),
                             Tuple.Create(0.2, (ILoot)new TierLoot(8, ItemType.Ability)),
                             Tuple.Create(0.2, (ILoot)new TierLoot(9, ItemType.Ability)),
                             Tuple.Create(0.2, (ILoot)new TierLoot(15, ItemType.Armor)),
                             Tuple.Create(0.2, (ILoot)new TierLoot(14, ItemType.Weapon)),
-                            Tuple.Create(0.2, (ILoot)new ItemLoot("Doom Dirk")),
+                            Tuple.Create(0.1, (ILoot)new ItemLoot("Doom Dirk")),
                             Tuple.Create(0.9, (ILoot)new ItemLoot("Potion of Oryx")),
                             Tuple.Create(0.1, (ILoot)new ItemLoot("Oceanic Nova")),
                             Tuple.Create(0.09, (ILoot)new ItemLoot("Potion of Power")),
-                            Tuple.Create(0.05, (ILoot)new ItemLoot("Great Coil Snake Generator")),
+                            Tuple.Create(0.025, (ILoot)new ItemLoot("Great Coil Snake Generator")),
                             Tuple.Create(0.05, (ILoot)new ItemLoot("Lil' Oryx 3 Generator")),
             
             
-                            Tuple.Create(0.1, (ILoot)new ItemLoot("Flying Doom Daggers"))
+                            Tuple.Create(0.05, (ILoot)new ItemLoot("Flying Doom Daggers"))
                 ))));
 
         // Paper Golem
@@ -8030,7 +8030,7 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(LootDef.Empty,
                         Tuple.Create(100, new LootDef(0, 5, 0, 8,
-                            Tuple.Create(0.05, (ILoot)new ItemLoot("America Armor")),
+                            Tuple.Create(0.025, (ILoot)new ItemLoot("America Armor")),
 
                             Tuple.Create(0.5, (ILoot)new StatPotionLoot(StatPotion.Att)),
                             Tuple.Create(0.5, (ILoot)new StatPotionLoot(StatPotion.Wis)),
@@ -8384,7 +8384,7 @@ namespace WorldServer.logic.doomed
             null,
             new LootBehavior(LootDef.Empty,
                     Tuple.Create(100, new LootDef(0, 5, 0, 10,
-                        Tuple.Create(0.01, (ILoot) new ItemLoot("Spirit Dagger"))
+                        Tuple.Create(0.005, (ILoot) new ItemLoot("Spirit Dagger"))
                         ))
                     ));
     }

@@ -33,11 +33,11 @@
     ],
     [
      "Monkey Generator",
-     0.06
+     0.03
     ],
     [
      "Dreadstump's Drowned Cutlass",
-     0.03
+     0.015
     ]
    ],
    "item": "Dreadstump's Drowned Cutlass",
@@ -86,7 +86,7 @@
     ],
     [
      "Widowfang",
-     0.03
+     0.015
     ]
    ],
    "item": "Widowfang",
@@ -127,7 +127,7 @@
     ],
     [
      "Quiver of the Feathered Serpent",
-     0.03
+     0.015
     ]
    ],
    "item": "Quiver of the Feathered Serpent",
@@ -152,7 +152,7 @@
     ],
     [
      "Wand of the Bulwark",
-     0.01
+     0.005
     ],
     [
      "Snake Skin Armor",
@@ -172,11 +172,11 @@
     ],
     [
      "Stheno Generator",
-     0.04
+     0.02
     ],
     [
      "Great Coil Snake Generator",
-     0.02
+     0.01
     ],
     [
      "Potion of Max Speed",
@@ -184,7 +184,7 @@
     ],
     [
      "Gorgon's Gaze",
-     0.03
+     0.015
     ]
    ],
    "item": "Gorgon's Gaze",
@@ -205,7 +205,7 @@
     ],
     [
      "Doom Bow",
-     0.04
+     0.02
     ],
     [
      "Undead Lair Key",
@@ -217,15 +217,15 @@
     ],
     [
      "Septavius Generator",
-     0.04
+     0.02
     ],
     [
      "Kythal the Necromancer Generator",
-     0.06
+     0.03
     ],
     [
      "Skeletal Guardian Generator",
-     0.06
+     0.03
     ],
     [
      "Seal of the Fallen Angel",
@@ -245,7 +245,7 @@
     ],
     [
      "Phylactery of the Ghost God",
-     0.03
+     0.015
     ]
    ],
    "item": "Phylactery of the Ghost God",
@@ -278,15 +278,15 @@
     ],
     [
      "Cloak of the Planewalker",
-     0.04
+     0.02
     ],
     [
      "Staff of Extreme Prejudice",
-     0.1
+     0.05
     ],
     [
      "Spirit Staff",
-     0.04
+     0.02
     ],
     [
      "Elder Sprite World Key",
@@ -294,11 +294,11 @@
     ],
     [
      "Limon Generator",
-     0.04
+     0.02
     ],
     [
      "Twilight Generator",
-     0.06
+     0.03
     ],
     [
      "Staff of Tainted Light",
@@ -330,7 +330,7 @@
     ],
     [
      "Prism of the Fallen Sprite",
-     0.03
+     0.015
     ]
    ],
    "item": "Prism of the Fallen Sprite",
@@ -347,7 +347,7 @@
    "loot": [
     [
      "Demon Blade",
-     0.04
+     0.02
     ],
     [
      "Potion of Vitality",
@@ -363,11 +363,11 @@
     ],
     [
      "Malphas Generator",
-     0.04
+     0.02
     ],
     [
      "Cerberus Skull Generator",
-     0.06
+     0.03
     ],
     [
      "Potion of Max Defense",
@@ -391,11 +391,11 @@
     ],
     [
      "Skull of Endless Torment",
-     0.02
+     0.01
     ],
     [
      "Archdemon's Soulfire Staff",
-     0.03
+     0.015
     ]
    ],
    "item": "Archdemon's Soulfire Staff",
@@ -436,7 +436,7 @@
     ],
     [
      "Tome of Purification",
-     0.04
+     0.02
     ],
     [
      "Bone Dagger",
@@ -456,11 +456,11 @@
     ],
     [
      "Nightmare Generator",
-     0.04
+     0.02
     ],
     [
      "Zenco Generator",
-     0.06
+     0.03
     ],
     [
      "Broken Glass Sword",
@@ -476,7 +476,7 @@
     ],
     [
      "Sanguine Wand of Ruthven",
-     0.03
+     0.015
     ]
    ],
    "item": "Sanguine Wand of Ruthven",
@@ -509,11 +509,11 @@
     ],
     [
      "Aceaku's Pet Generator",
-     0.06
+     0.03
     ],
     [
      "Beach Ball Generator",
-     0.06
+     0.03
     ],
     [
      "Blue Paradise",
@@ -533,7 +533,7 @@
     ],
     [
      "Masquerade Robe",
-     0.03
+     0.015
     ]
    ],
    "item": "Masquerade Robe",
@@ -550,7 +550,7 @@
    "loot": [
     [
      "Spirit Dagger",
-     0.024
+     0.012
     ],
     [
      "Spectral Cloth Armor",
@@ -562,7 +562,7 @@
     ],
     [
      "Ghostly Prism",
-     0.04
+     0.02
     ],
     [
      "Potion of Wisdom",
@@ -598,7 +598,7 @@
     ],
     [
      "Lil' Davy Jones Generator",
-     0.04
+     0.02
     ],
     [
      "Large Purple Bones Cloth",
@@ -610,11 +610,11 @@
     ],
     [
      "Pirate King's Cutlass",
-     0.06
+     0.03
     ],
     [
      "Ring of the Drowned Captain",
-     0.03
+     0.015
     ]
    ],
    "item": "Ring of the Drowned Captain",
@@ -667,7 +667,7 @@
     ],
     [
      "Veridian Wyrmhide",
-     0.03
+     0.015
     ]
    ],
    "item": "Veridian Wyrmhide",
@@ -716,7 +716,7 @@
     ],
     [
      "Azure Tempest Seal",
-     0.03
+     0.015
     ]
    ],
    "item": "Azure Tempest Seal",
@@ -769,7 +769,7 @@
     ],
     [
      "Wyrmfire Katana",
-     0.03
+     0.015
     ]
    ],
    "item": "Wyrmfire Katana",
@@ -810,19 +810,19 @@
     ],
     [
      "Celestial Blade",
-     0.02
+     0.01
     ],
     [
      "Ray Katana",
-     0.08
+     0.04
     ],
     [
      "Doku No Ken",
-     0.08
+     0.04
     ],
     [
      "Midnight Star",
-     0.08
+     0.04
     ],
     [
      "Draconis Key",
@@ -834,7 +834,7 @@
     ],
     [
      "Obsidian Wyrmplate",
-     0.03
+     0.015
     ]
    ],
    "item": "Obsidian Wyrmplate",
@@ -851,11 +851,11 @@
    "loot": [
     [
      "Coral Bow",
-     0.04
+     0.02
     ],
     [
      "Coral Venom Trap",
-     0.01
+     0.005
     ],
     [
      "Coral Silk Armor",
@@ -883,19 +883,19 @@
     ],
     [
      "Lil' Thessal Generator",
-     0.04
+     0.02
     ],
     [
      "Sea Mare Generator",
-     0.06
+     0.03
     ],
     [
      "Shark Generator",
-     0.06
+     0.03
     ],
     [
      "Sea Horse Generator",
-     0.06
+     0.03
     ],
     [
      "Potion of Max Mana",
@@ -923,11 +923,11 @@
     ],
     [
      "Coral Medallion",
-     0.015
+     0.0075
     ],
     [
      "Orb of the Drowned Tide",
-     0.03
+     0.015
     ]
    ],
    "item": "Orb of the Drowned Tide",
@@ -944,7 +944,7 @@
    "loot": [
     [
      "Frimarra",
-     0.018
+     0.009
     ],
     [
      "Potion of Life",
@@ -960,19 +960,19 @@
     ],
     [
      "Ring of the Pyramid",
-     0.018
+     0.009
     ],
     [
      "Tome of Holy Protection",
-     0.018
+     0.009
     ],
     [
      "Jade Beetle",
-     0.018
+     0.009
     ],
     [
      "Potion of Max Life",
-     0.1
+     0.05
     ],
     [
      "Angel's Hope",
@@ -988,15 +988,15 @@
     ],
     [
      "Bes Generator",
-     0.04
+     0.02
     ],
     [
      "Pyramid Artifact Generator",
-     0.06
+     0.03
     ],
     [
      "Bulwark of Bes",
-     0.03
+     0.015
     ]
    ],
    "item": "Bulwark of Bes",
@@ -1013,7 +1013,7 @@
    "loot": [
     [
      "Enchanted Ice Shard",
-     0.018
+     0.009
     ],
     [
      "Potion of Mana",
@@ -1029,15 +1029,15 @@
     ],
     [
      "Ring of the Sphinx",
-     0.018
+     0.009
     ],
     [
      "Jade Beetle",
-     0.018
+     0.009
     ],
     [
      "Potion of Max Life",
-     0.1
+     0.05
     ],
     [
      "Wings of Natural Bloodlust",
@@ -1053,11 +1053,11 @@
     ],
     [
      "Nut Generator",
-     0.04
+     0.02
     ],
     [
      "Tome of the Night Sky",
-     0.03
+     0.015
     ]
    ],
    "item": "Tome of the Night Sky",
@@ -1074,7 +1074,7 @@
    "loot": [
     [
      "Ring of the Northern Light",
-     0.018
+     0.009
     ],
     [
      "Tomb of the Ancients Key",
@@ -1090,15 +1090,15 @@
     ],
     [
      "Ring of the Nile",
-     0.018
+     0.009
     ],
     [
      "Jade Beetle",
-     0.018
+     0.009
     ],
     [
      "Potion of Max Life",
-     0.1
+     0.05
     ],
     [
      "Raw Hope",
@@ -1114,11 +1114,11 @@
     ],
     [
      "Geb Generator",
-     0.04
+     0.02
     ],
     [
      "Crown of Geb",
-     0.03
+     0.015
     ]
    ],
    "item": "Crown of Geb",
@@ -1143,7 +1143,7 @@
     ],
     [
      "Potion of Max Life",
-     0.2
+     0.1
     ],
     [
      "Potion of Max Mana",
@@ -1171,7 +1171,7 @@
     ],
     [
      "Scepter of the Ivory Wyvern",
-     0.03
+     0.015
     ]
    ],
    "item": "Scepter of the Ivory Wyvern",
@@ -1188,7 +1188,7 @@
    "loot": [
     [
      "Bracer of the Elder Guardian",
-     0.02
+     0.01
     ],
     [
      "Potion of Max Defense",
@@ -1212,11 +1212,11 @@
     ],
     [
      "Bracer of the Guardian",
-     0.04
+     0.02
     ],
     [
      "Snare of the Bridge Sentinel",
-     0.03
+     0.015
     ]
    ],
    "item": "Snare of the Bridge Sentinel",
@@ -1233,7 +1233,7 @@
    "loot": [
     [
      "The Eclipsed Gemstone",
-     0.02
+     0.01
     ],
     [
      "Potion of Max Mana",
@@ -1253,11 +1253,11 @@
     ],
     [
      "The Twilight Gemstone",
-     0.01
+     0.005
     ],
     [
      "Twilight Cataclysm",
-     0.03
+     0.015
     ]
    ],
    "item": "Twilight Cataclysm",
@@ -1274,11 +1274,11 @@
    "loot": [
     [
      "The Remembered Crown",
-     0.02
+     0.01
     ],
     [
      "Potion of Max Life",
-     0.2
+     0.1
     ],
     [
      "Elder Shatters Key",
@@ -1294,7 +1294,7 @@
     ],
     [
      "Lil' Forgotten King Generator",
-     0.04
+     0.02
     ],
     [
      "The Forgotten Crown",
@@ -1302,7 +1302,7 @@
     ],
     [
      "Shroud of the Forgotten King",
-     0.03
+     0.015
     ]
    ],
    "item": "Shroud of the Forgotten King",
@@ -1355,11 +1355,11 @@
     ],
     [
      "Magical Lodestone",
-     0.03
+     0.015
     ],
     [
      "Lodestone of the Halls",
-     0.02
+     0.01
     ],
     [
      "Potion of Max Defense",
@@ -1371,23 +1371,23 @@
     ],
     [
      "Angel Generator",
-     0.02
+     0.01
     ],
     [
      "Sword of the Colossus",
-     0.016
+     0.008
     ],
     [
      "Breastplate of New Life",
-     0.016
+     0.008
     ],
     [
      "Marble Seal",
-     0.016
+     0.008
     ],
     [
      "Seal of the Risen Colossus",
-     0.03
+     0.015
     ]
    ],
    "item": "Seal of the Risen Colossus",
@@ -1424,7 +1424,7 @@
     ],
     [
      "Ring of the Blood Pact",
-     0.02
+     0.01
     ],
     [
      "Potion of Max Attack",
@@ -1436,23 +1436,23 @@
     ],
     [
      "Staff of Unholy Sacrifice",
-     0.012
+     0.006
     ],
     [
      "Skull of Corrupted Souls",
-     0.012
+     0.006
     ],
     [
      "Ritual Robe",
-     0.012
+     0.006
     ],
     [
      "Bloodshed Ring",
-     0.012
+     0.006
     ],
     [
      "Skull of the Final Ritual",
-     0.03
+     0.015
     ]
    ],
    "item": "Skull of the Final Ritual",
@@ -1493,11 +1493,11 @@
     ],
     [
      "The Hollow Sourcestone",
-     0.03
+     0.015
     ],
     [
      "Potion of Max Life",
-     0.2
+     0.1
     ],
     [
      "Elder Lost Halls Key",
@@ -1505,27 +1505,27 @@
     ],
     [
      "Bow of the Void",
-     0.024
-    ],
-    [
-     "Quiver of the Shadows",
-     0.024
-    ],
-    [
-     "Armor of Nil",
-     0.024
-    ],
-    [
-     "Sourcestone",
-     0.024
-    ],
-    [
-     "Omnipotence Ring",
      0.012
     ],
     [
+     "Quiver of the Shadows",
+     0.012
+    ],
+    [
+     "Armor of Nil",
+     0.012
+    ],
+    [
+     "Sourcestone",
+     0.012
+    ],
+    [
+     "Omnipotence Ring",
+     0.006
+    ],
+    [
      "Bow of the Event Horizon",
-     0.03
+     0.015
     ]
    ],
    "item": "Bow of the Event Horizon",
@@ -1558,7 +1558,7 @@
     ],
     [
      "Halo of the Ghost Bride",
-     0.03
+     0.015
     ]
    ],
    "item": "Halo of the Ghost Bride",
@@ -1591,7 +1591,7 @@
     ],
     [
      "The Gravekeeper's Censer",
-     0.03
+     0.015
     ]
    ],
    "item": "The Gravekeeper's Censer",
@@ -1608,15 +1608,15 @@
    "loot": [
     [
      "Reaper Generator",
-     0.03
+     0.015
     ],
     [
      "Pumpkin Head Generator",
-     0.03
+     0.015
     ],
     [
      "Pumpkman Generator",
-     0.03
+     0.015
     ],
     [
      "Potion of Vitality",
@@ -1628,7 +1628,7 @@
     ],
     [
      "Resurrected Warrior's Armor",
-     0.016
+     0.008
     ],
     [
      "Cemetery Key",
@@ -1644,7 +1644,7 @@
     ],
     [
      "Plague Poison",
-     0.2
+     0.1
     ],
     [
      "Amulet of Resurrection",
@@ -1652,11 +1652,11 @@
     ],
     [
      "Soul's Guidance",
-     0.032
+     0.016
     ],
     [
      "Pestilence of Skuld",
-     0.03
+     0.015
     ]
    ],
    "item": "Pestilence of Skuld",
@@ -1673,11 +1673,11 @@
    "loot": [
     [
      "Zombie Penguin Generator",
-     0.03
+     0.015
     ],
     [
      "Staff of Esben",
-     0.04
+     0.02
     ],
     [
      "Frosty's Walking Stick",
@@ -1689,15 +1689,15 @@
     ],
     [
      "Skullish Remains of Esben",
-     0.032
+     0.016
     ],
     [
      "Esben's Wedding Ring",
-     0.032
+     0.016
     ],
     [
      "Esben's Shaman Attire",
-     0.032
+     0.016
     ],
     [
      "An Icicle",
@@ -1717,11 +1717,11 @@
     ],
     [
      "Lil' Esben Generator",
-     0.02
+     0.01
     ],
     [
      "Scroll of the Unwilling",
-     0.03
+     0.015
     ]
    ],
    "item": "Scroll of the Unwilling",
