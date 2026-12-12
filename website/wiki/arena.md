@@ -18,7 +18,7 @@ countdown ends plays the same game. `/arenas` lists the games running.
   The early waves are realm bosses; from wave 25 you're fighting Oryx 2 and 3, and from wave 35 Oryx 4
   and the Ascended God.
 - A round can come in another shape: a **Horde** of monsters, a **Clash** of two dungeons, a **Boss
-  Rush** of three bosses in a row. Every tenth wave is a **Showdown**, such as the Old
+  Rush** of four or more bosses in a row. Every tenth wave is a **Showdown**, such as the Old
   Myths at wave 10: Loki, Chronos, Raijin and Fenrir at once.
 - From wave 5 a round may have a **twist**: Elite bosses, a Swarm, Ironclad monsters, a Bounty of
   double fame and more; from wave 35 every round has one. From wave 11 also an **Overflow** (a pickup every 8 seconds) or a
@@ -28,9 +28,9 @@ countdown ends plays the same game. `/arenas` lists the games running.
   [Realm Pass](realm-pass.html)).
 
 **How it gets harder:** the rounds come from harder places at waves 5, 10, 17, 25 and 35. Bosses have
-more health every wave, and one from an easy dungeon is brought up to the wave it comes in. After wave
-10 everything that monsters throw at you hurts more: a quarter more at wave 30, half more at wave 50,
-up to three quarters more at wave 70.
+more health every wave, and one from an easy dungeon is brought up to the wave it comes in. More of
+them come at once, too: two from wave 5, three from wave 17 and four from wave 35, with one more in a
+Clash or a Showdown, and the crowd of monsters round them grows with the waves.
 
 ### Season 3: the Shifting Ring
 

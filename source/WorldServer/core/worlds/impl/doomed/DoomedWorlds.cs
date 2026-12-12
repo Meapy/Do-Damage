@@ -278,8 +278,8 @@ namespace WorldServer.core.worlds.impl.doomed
     // a boss rush that brings its bosses one after another, a throwback's Legendary boss, a
     // showdown every tenth wave) and maybe with a twist (elite bosses, a swarm, armoured or hasted
     // monsters, double fame, a blessing, full loot). Bosses have at most the wave's health
-    // (ArenaRounds.HealthCap) and at least a share of it, their shots hit harder as the waves go up
-    // (EnemyDamageRate), and from wave 12 an Empowered Elder boss (BossResurrection) may rise
+    // (ArenaRounds.HealthCap) and at least a share of it, more of them come at once as the waves go up
+    // (ArenaRounds.BossCount), and from wave 12 an Empowered Elder boss (BossResurrection) may rise
     // in the middle of a fight, for fame of its own and a count on the leaderboard.
     //
     // Between waves (and in the minute before the first) the players vote (Vote, the Rust client's
@@ -394,9 +394,6 @@ namespace WorldServer.core.worlds.impl.doomed
         public override bool Joinable => !_started && _probe == null;
         public IEnumerable<string> PlayerNames => Players.Values.Select(p => p.Name);
         public int EmpoweredSlain => _empoweredSlain;
-
-        // the monsters hit harder as the waves go up
-        public override double EnemyDamageRate => ArenaRounds.DamageRate(Wave);
 
         public override void Init()
         {

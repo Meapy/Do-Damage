@@ -21,7 +21,7 @@ namespace WorldServer.core.worlds.impl
         Horde = 1,
         // two encounters at once, each with its boss
         Clash = 2,
-        // three bosses of the tier, one after another
+        // bosses of the tier one after another, four or more as the waves go up
         BossRush = 3,
         // every tenth wave: a fight of its own
         Showdown = 4,
@@ -112,7 +112,7 @@ namespace WorldServer.core.worlds.impl
         // CapGrowth more for every wave, on top of each other.
         private static readonly (int Wave, double Health)[] Caps =
         {
-            (1, 20_000), (5, 34_000), (10, 54_000), (17, 100_000), (25, 165_000), (35, 260_000), (45, 370_000),
+            (1, 22_000), (5, 38_000), (10, 60_000), (17, 112_000), (25, 185_000), (35, 290_000), (45, 415_000),
         };
         private const double CapGrowth = 1.035;
 
@@ -131,20 +131,18 @@ namespace WorldServer.core.worlds.impl
         // to the wave it comes in
         public const double FloorShare = 0.5;
 
-        // What the monsters' shots and blasts deal, as a share of their own: the same until
-        // DamageFromWave, then a little more each wave (DoomedBattleArena.EnemyDamageRate).
-        public const int DamageFromWave = 10;
-        public const double MaxDamageRate = 1.75;
-        public static double DamageRate(int wave) =>
-            Math.Clamp(1 + 0.0125 * (wave - DamageFromWave), 1, MaxDamageRate);
+        // How many bosses a round brings at least, all at once: more as the waves go up, rather than
+        // monsters that hit harder. A Clash and a Showdown bring one more (not Axiom's), and a Boss
+        // Rush two more, one after another. ArenaPlanner.FillBosses finds them.
+        public static int BossCount(int wave) => wave < 5 ? 1 : wave < 17 ? 2 : wave < 35 ? 3 : 4;
 
         // each boss of a round that brings several has a share of the cap
         public static double CapShare(int bosses) => bosses <= 1 ? 1 : bosses == 2 ? 0.75 : 0.6;
 
-        // a wave's monsters: a little over half the wave, half the players, at most MaxMinions
-        public const int MaxMinions = 30;
+        // a wave's monsters: nine tenths of the wave, half the players and four more, at most MaxMinions
+        public const int MaxMinions = 45;
         public static int MinionCount(int wave, int players, double scale) =>
-            Math.Clamp((int)Math.Ceiling((wave * 1.2 + players) / 2.0 * scale), 0, MaxMinions);
+            Math.Clamp((int)Math.Ceiling((4 + wave * 0.9 + players / 2.0) * scale), 0, MaxMinions);
 
         // a quarter of a round's monsters come from the whole tier rather than its own encounter
         public const double TierMinionShare = 0.25;
@@ -441,6 +439,21 @@ namespace WorldServer.core.worlds.impl
             return e.Bosses.OrderBy(_ => _rng.Next()).Take(n).ToArray();
         }
 
+        // Brings a round's bosses up to `count`: first the rest of its own encounter's, then others
+        // of that tier. Never the same one twice, nor a second Oryx (they share the middle).
+        private void FillBosses(List<string> bosses, ArenaEncounter own, int tier, int count)
+        {
+            var more = (own?.Bosses ?? Array.Empty<string>()).OrderBy(_ => _rng.Next())
+                .Concat(ArenaRounds.OfTier(tier).SelectMany(e => e.Bosses).OrderBy(_ => _rng.Next()));
+            foreach (var b in more)
+            {
+                if (bosses.Count >= count)
+                    return;
+                if (!bosses.Contains(b) && !(ArenaPools.IsOryx(b) && bosses.Any(ArenaPools.IsOryx)))
+                    bosses.Add(b);
+            }
+        }
+
         private ArenaFormat PickFormat(int wave, int tier, ArenaRound before)
         {
             if (ArenaRounds.IsShowdown(wave))
@@ -499,6 +512,8 @@ namespace WorldServer.core.worlds.impl
                     var s = Showdown(wave, tier);
                     round.Title = s.Name;
                     round.Bosses.AddRange(PickBosses(s));
+                    if (!ArenaRounds.IsCrown(wave))
+                        FillBosses(round.Bosses, null, tier, ArenaRounds.BossCount(wave) + 1);
                     round.MinionPool = s.Minions;
                     round.MinionScale = 0.5;
                     break;
@@ -523,6 +538,7 @@ namespace WorldServer.core.worlds.impl
                     round.Bosses.Add(first);
                     var bosses = PickBosses(b);
                     round.Bosses.Add(bosses.FirstOrDefault(x => !(ArenaPools.IsOryx(x) && ArenaPools.IsOryx(first))) ?? bosses[0]);
+                    FillBosses(round.Bosses, null, tier, ArenaRounds.BossCount(wave) + 1);
                     round.MinionPool = a.Minions.Concat(b.Minions).Distinct().ToArray();
                     round.MinionScale = 0.75;
                     break;
@@ -531,14 +547,16 @@ namespace WorldServer.core.worlds.impl
                 {
                     var seen = new HashSet<string>();
                     var titles = new List<string>();
-                    for (var i = 0; i < 3; i++)
+                    for (var i = 0; i < ArenaRounds.BossCount(wave) + 2; i++)
                     {
                         var e = Deal(tier);
                         var boss = PickBosses(e).FirstOrDefault(b => !seen.Contains(b));
                         if (boss == null)
                             continue;
                         seen.Add(boss);
-                        titles.Add(e.Name);
+                        // the title names the first three
+                        if (titles.Count < 3)
+                            titles.Add(e.Name);
                         round.Relay.Add(boss);
                     }
                     round.Title = string.Join(", ", titles);
@@ -550,6 +568,7 @@ namespace WorldServer.core.worlds.impl
                     var e = Deal(Math.Max(1, tier - 2));
                     round.Title = e.Name;
                     round.Bosses.AddRange(PickBosses(e));
+                    FillBosses(round.Bosses, e, e.Tier, ArenaRounds.BossCount(wave));
                     round.MinionPool = e.Minions;
                     round.MinionScale = 1.5;
                     round.Legendary = true;
@@ -561,6 +580,7 @@ namespace WorldServer.core.worlds.impl
                     var e = Deal(tier);
                     round.Title = e.Name;
                     round.Bosses.AddRange(PickBosses(e));
+                    FillBosses(round.Bosses, e, tier, ArenaRounds.BossCount(wave));
                     round.MinionPool = e.Minions;
                     break;
                 }

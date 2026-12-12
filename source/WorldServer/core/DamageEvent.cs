@@ -49,15 +49,7 @@ namespace WorldServer.core
 
         // The damage this enemy deals while the event is on: one it names, or anything their
         // behaviours brought in (Entity.DamageEventSummon); not the same monsters placed by the map.
-        // Event or not, a monster's damage is also what its world makes of it (World.EnemyDamageRate).
-        public int Apply(Entity host, int damage)
-        {
-            if (host == null)
-                return damage;
-            var rate = host.DamageEventSummon || Names(host.ObjectType) ? Multiplier : 1;
-            if (host is Enemy && host.World != null)
-                rate *= host.World.EnemyDamageRate;
-            return rate == 1 ? damage : (int)Math.Round(damage * rate);
-        }
+        public int Apply(Entity host, int damage) =>
+            host != null && (host.DamageEventSummon || Names(host.ObjectType)) ? (int)Math.Round(damage * Multiplier) : damage;
     }
 }

@@ -5382,7 +5382,7 @@ pub fn arena_format_help(format: u8) -> &'static str {
     match format {
         1 => tr("No boss, but three times the monsters"),
         2 => tr("Two dungeons at once, each with its boss"),
-        3 => tr("Three bosses, one after another"),
+        3 => tr("Several bosses, one after another"),
         4 => tr("A fight of its own, every tenth wave"),
         5 => tr("An old foe returns, Legendary"),
         _ => "",

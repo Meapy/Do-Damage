@@ -88,10 +88,7 @@ namespace Tests
             var caps = Enumerable.Range(1, 80).Select(ArenaRounds.HealthCap).ToList();
             for (var i = 1; i < caps.Count; i++)
                 Assert.InRange(caps[i] / (double)caps[i - 1], 1.001, 1.2); // every wave more, none a leap
-            Assert.Equal(1, ArenaRounds.DamageRate(1));
-            Assert.Equal(1, ArenaRounds.DamageRate(ArenaRounds.DamageFromWave));
-            Assert.Equal(1.25, ArenaRounds.DamageRate(30), 3);
-            Assert.Equal(ArenaRounds.MaxDamageRate, ArenaRounds.DamageRate(500));
+            Assert.Equal(new[] { 1, 2, 2, 3, 3, 4 }, new[] { 1, 5, 16, 17, 34, 35 }.Select(ArenaRounds.BossCount));
             Assert.Equal(0, ArenaRounds.EmpoweredChance(11));
             Assert.InRange(ArenaRounds.EmpoweredChance(12), 0.01, 0.05);
             Assert.InRange(ArenaRounds.EmpoweredChance(90), 0.05, 0.08);
@@ -138,19 +135,22 @@ namespace Tests
                         break;
                     case ArenaFormat.BossRush:
                         Assert.Empty(r.Bosses);
-                        Assert.InRange(r.Relay.Count, 2, 3);
+                        Assert.InRange(r.Relay.Count, 3, ArenaRounds.BossCount(wave) + 2);
                         Assert.Equal(r.Relay.Count, r.Relay.Distinct().Count());
                         Assert.Empty(planner.Minions(r, 3));
                         break;
                     case ArenaFormat.Clash:
-                        Assert.Equal(2, r.Bosses.Count);
+                        Assert.Equal(ArenaRounds.BossCount(wave) + 1, r.Bosses.Count);
                         Assert.False(r.Bosses.All(ArenaPools.IsOryx));
                         break;
                     default:
-                        Assert.NotEmpty(r.Bosses);
+                        // as many as the wave brings, one more in a Showdown; Axiom comes alone
+                        Assert.True(r.Bosses.Count >= (ArenaRounds.IsCrown(wave) ? 1
+                            : ArenaRounds.BossCount(wave) + (r.Format == ArenaFormat.Showdown ? 1 : 0)), $"wave {wave}: {r.Bosses.Count}");
                         break;
                 }
                 Assert.True(r.Bosses.Count(ArenaPools.IsOryx) <= 1);
+                Assert.Equal(r.Bosses.Count, r.Bosses.Distinct().Count());
                 Assert.InRange(planner.Minions(r, 8).Length, 0, ArenaRounds.MaxMinions);
                 before = r;
             }

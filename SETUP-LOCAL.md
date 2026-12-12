@@ -4291,11 +4291,12 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   comes) and Axiom, the Showdown of every fiftieth wave (`CrownShowdown`, `IsCrown`), who stands in
   the middle as an Oryx does. About 20 of Season 2's encounters went and bosses already in the game
   but new to the Arena came in their place. The curve: tiers from waves 1, 5, 10, 17, 25 and 35;
-  `HealthCap` runs smoothly from 20k at wave 1 to 370k at 45, then 3.5% more a wave; a boss has at
+  `HealthCap` runs smoothly from 22k at wave 1 to 415k at 45, then 3.5% more a wave; a boss has at
   least `FloorShare` (half) of its cap, raised once on its third tick (`Tune`), never an Oryx;
-  `DamageRate` adds 1.25% a wave to what monsters deal from wave 10, at most 75%
-  (`World.EnemyDamageRate`, which `DamageEvent.Apply` puts on every enemy's shot, bomb and blast,
-  so players are shown what they take); twists from wave 5 and always from 35; waves combine two
+  `BossCount` bosses come at once (two from wave 5, three from 17, four from 35; one more in a
+  Clash or a Showdown, two more in a Boss Rush's line, and Axiom alone), `ArenaPlanner.FillBosses`
+  adding them from the round's encounter, then its tier, with at most one Oryx; up to 45 monsters
+  a wave (`MinionCount`); twists from wave 5 and always from 35; waves combine two
   at most from wave 25 (`ArenaPools.CombineBeforeWave`, also in the client's vote box and Realm
   Pass page). Left out because they need their own maps: the Beekeeper, the King Bee, the Puppet
   Master's encore, the Son of Arachna, Daichi, the Duat's keepers and the Crucible's champions.
