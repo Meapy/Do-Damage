@@ -4072,9 +4072,10 @@
 		<Class>Equipment</Class>
 		<Item/>
 		<Texture>
-			<File>realmLines16x16</File>
-			<Index>0x0c</Index>
+			<File>communitySprites8x8</File>
+			<Index>0x9</Index>
 		</Texture>
+		<SpriteBy>pooflinger</SpriteBy>
 		<SlotType>28</SlotType>
 		<Description>Strung with the Rime Herald's frost. Its song carries further than any other lute's.</Description>
 		<RealmLine event="Rime Herald" core="Rime Crystal" ut="Rimesong Lute" forged="Realmforged Rimesong Lute"/>
@@ -4094,9 +4095,10 @@
 		<Class>Equipment</Class>
 		<Item/>
 		<Texture>
-			<File>realmLines16x16</File>
-			<Index>0x0d</Index>
+			<File>communitySprites8x8</File>
+			<Index>0xa</Index>
 		</Texture>
+		<SpriteBy>pooflinger</SpriteBy>
 		<SlotType>28</SlotType>
 		<Description>The Rimesong Lute, reforged in the realm's stone. Its song is cold and clear.</Description>
 		<RealmLine event="Rime Herald" core="Rime Crystal" ut="Rimesong Lute" forged="Realmforged Rimesong Lute"/>

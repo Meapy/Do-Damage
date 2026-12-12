@@ -560,9 +560,10 @@
       <Class>Equipment</Class>
       <Item/>
       <Texture>
-         <File>d3LofiObjEmbed</File>
-         <Index>0xe0</Index>
+         <File>communitySprites8x8</File>
+         <Index>0xc</Index>
       </Texture>
+      <SpriteBy>Baki</SpriteBy>
       <SlotType>1</SlotType>
       <Admin/>
       <Description>The sacred blade of the Cult of Admin. Not to be trifled with.</Description>

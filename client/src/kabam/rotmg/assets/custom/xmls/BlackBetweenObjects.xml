@@ -861,9 +861,10 @@
 		<Class>Equipment</Class>
 		<Item />
 		<Texture>
-			<File>blackBetween16x16</File>
-			<Index>0x11</Index>
+			<File>communitySprites16x16</File>
+			<Index>0x1</Index>
 		</Texture>
+		<SpriteBy>Trenchant</SpriteBy>
 		<SlotType>15</SlotType>
 		<Description>Aurel's Solar Cyclone, bound in a quiver.</Description>
 		<ActivateOnEquip stat="20" amount="6">IncrementStat</ActivateOnEquip>
@@ -923,9 +924,10 @@
 		<Class>Equipment</Class>
 		<Item />
 		<Texture>
-			<File>blackBetween16x16</File>
-			<Index>0x13</Index>
+			<File>communitySprites16x16</File>
+			<Index>0x0</Index>
 		</Texture>
+		<SpriteBy>Burned</SpriteBy>
 		<SlotType>16</SlotType>
 		<Description>Aurel's three swords rise from its crest and fly where you aim.</Description>
 		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
