@@ -665,6 +665,7 @@
 "Sold for {price} fame.": "Für {price} Ruhm verkauft.",
 "Sold {name} to {buyer} for {price} fame: you got {net}": "{name} an {buyer} für {price} Ruhm verkauft: du bekommst {net}",
 "Solo": "Solo",
+"Hard Mode: only what this character carries can be used.": "Hardmodus: nur was dieser Charakter bei sich trägt, zählt.",
 "Some ingredients aren't in your inventory, forge storage or vault.": "Manche Zutaten sind weder im Inventar noch im Schmiedelager oder Tresor.",
 "Something went wrong. Try again.": "Etwas ist schiefgelaufen. Versuch es noch einmal.",
 "Sort": "Sortieren",

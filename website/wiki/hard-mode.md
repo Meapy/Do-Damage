@@ -17,9 +17,10 @@ changed. Its card has a red edge, and the **Hard Mode** filter on the character 
 | Rule | What it means |
 |---|---|
 | No trading | It can't trade, and nobody can trade with it |
-| No Marketplace, no shops | It can browse, not buy. Vault chests and guild hall upgrades are the exception |
+| No Marketplace, no shops | It can browse, not buy. Backpacks, vault chests and guild hall upgrades are the exceptions |
 | Its own bags only | It takes only from bags its own kills dropped or it dropped itself. What it drops goes into a bag only it can open |
 | Nothing out of storage | Nothing comes out of your vault, gift chest, potion storage or the guild vault. Potions can still go **in** to potion storage |
+| It forges with what it carries | The Divine Forge and the Enchanter take nothing from your vault, forge storage or potion storage for it, so keep its shards in its inventory: one you use goes into storage for good. The Realmforge still works from your forge storage |
 | Eight vault slots | It may keep 8 items in your vault, **sealed** with a red padlock: nobody takes them out while it lives. When it dies, they're free for your other characters |
 | Pets at half | Its pet's shots, heals and help are half as strong |
 | Death is final | Resurrection amulets and Guardian Angel don't save it (and aren't used up) |

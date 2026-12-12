@@ -25,6 +25,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Hard Mode
 - **More Necromantic Relics:** Elder bosses drop them 1.5 times as often for Hard Mode characters.
+- **The forge takes only what you carry:** a Hard Mode character no longer forges or imprints with items and shards from your vault, forge storage or potion storage. The Realmforge still uses the materials in your forge storage.
+- **Sealed means sealed:** your other characters can no longer forge with items a living Hard Mode character sealed in your vault.
+- **Backpacks for Hard Mode:** a Hard Mode character can buy the Backpack in the Specials shop.
 
 ### Pets
 - **Feeding costs twice the fame:** the Pen Keeper now asks 6 fame for each 100 food at level 1 (was 3), still rising as your pet levels. Pet Biscuits, Hearty Pet Stews and Royal Pet Feasts still cost none.

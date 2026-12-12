@@ -665,6 +665,7 @@
 "Sold for {price} fame.": "Verkocht voor {price} roem.",
 "Sold {name} to {buyer} for {price} fame: you got {net}": "{name} verkocht aan {buyer} voor {price} roem: je krijgt {net}",
 "Solo": "Solo",
+"Hard Mode: only what this character carries can be used.": "Harde Modus: alleen wat dit personage bij zich draagt telt.",
 "Some ingredients aren't in your inventory, forge storage or vault.": "Sommige ingrediënten zitten niet in je inventaris, smidse-opslag of kluis.",
 "Something went wrong. Try again.": "Er ging iets mis. Probeer het opnieuw.",
 "Sort": "Sorteren",

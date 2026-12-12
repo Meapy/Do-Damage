@@ -15,7 +15,8 @@ namespace WorldServer.core
         public const string NoTrade = "Hard Mode: this character can't trade.";
         public const string TheyNoTrade = "Hard Mode characters can't trade.";
         public const string NoMarket = "Hard Mode: this character can't use the Marketplace.";
-        public const string NoShop = "Hard Mode: this character can't buy items.";
+        public const string NoShop = "Hard Mode: the only item this character can buy is a Backpack.";
+        public const string NoForge = "Hard Mode: this character forges and imprints only with what it carries.";
         public const string NoTake = "Hard Mode: items can't leave the vault for this character.";
         public const string NoBag = "Hard Mode: this character uses only the bags it found or dropped.";
         public const string NoStorage = "Hard Mode: this character can put things in, not take them out.";
@@ -29,6 +30,12 @@ namespace WorldServer.core
         // still sends it home.
         public static bool DiesIn(worlds.World world) =>
             world.DefeatToNexus && (world is worlds.impl.crucible.CrucibleWorld || world is worlds.impl.doomed.DoomedBattleArena);
+
+        // What a Hard Mode character may buy: vault chests, the guild's upgrades, and of items only
+        // the Backpack (the Bazaar's; a player's market stall is the Marketplace's)
+        public static bool MayBuy(objects.vendors.SellableObject sold, Shared.resources.XmlData data) =>
+            sold is objects.vendors.ClosedVaultChest || sold is objects.vendors.GuildMerchant
+            || sold is objects.vendors.NexusMerchant m && data.Items.TryGetValue((ushort)m.Type, out var item) && item.ObjectId == "Backpack";
 
         // What a Hard Mode character's own chance of an item is multiplied by, before the boosts
         // (Loots): more for a white bag's item and for the Necromantic Relic (an ethereal bag's)

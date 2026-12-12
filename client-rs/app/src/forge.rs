@@ -15,6 +15,9 @@
 //! inventory slots it uses (the server takes the rest from the forge storage, then the vault). The
 //! forged item takes the first ingredient's inventory slot; with none, a free one, or the vault.
 //!
+//! A Hard Mode character forges and imprints only with what it carries: for it the window counts
+//! nothing of the forge storage's shards, the potion storage or the vault (`hard`).
+//!
 //! Imprints: puts imprints on gear (`ImprintHandlers.cs`), or with no gear picked lists them all.
 //!
 //! Corrupt: the window as the Cosmic Anvil, its one tab (`corrupt.rs`, `CorruptHandler.cs`).
@@ -280,6 +283,8 @@ pub struct Forge {
     inventory: Vec<(u8, i32)>,
     fame: i32,
     backpack: bool,
+    /// The character is a Hard Mode one: only what it carries counts.
+    hard: bool,
     now: i32,
     /// The Imprints tab's data (the shards, the vault's Enthroned gear) was asked for since the
     /// window opened.
@@ -370,19 +375,29 @@ impl Forge {
         (self.kinds.get(&slot).copied().unwrap_or(Category::Other), slot)
     }
 
-    /// How many of this shard the forge storage holds (0 for anything else).
+    /// How many of this shard or realm material the forge storage holds (0 for anything else).
     fn stored(&self, item: u16) -> i32 {
         self.shards.iter().find(|&&(t, _)| t == item).map_or(0, |&(_, n)| n)
     }
 
-    /// How many of this item the vault holds.
+    /// How many of this shard a recipe or an imprint can take from the forge storage.
+    fn usable(&self, item: u16) -> i32 {
+        if self.hard { 0 } else { self.stored(item) }
+    }
+
+    /// How many of this item the forge can take from the vault.
     fn vaulted(&self, item: u16) -> i32 {
-        self.vault.get(&item).copied().unwrap_or(0)
+        if self.hard { 0 } else { self.vault.get(&item).copied().unwrap_or(0) }
+    }
+
+    /// What to say when an ingredient isn't there.
+    fn lacks(&self, text: &'static str) -> String {
+        if self.hard { tr("Hard Mode: only what this character carries can be used.") } else { text }.into()
     }
 
     /// The stat potions a recipe takes from the potion storage, how many, and whether it holds them.
     fn storage_cost(&self, result: u16) -> Option<(u16, i32, bool)> {
-        self.storage_costs.get(&result).map(|&(potion, n)| (potion, n, self.potions.get(&potion).copied().unwrap_or(0) >= n))
+        self.storage_costs.get(&result).map(|&(potion, n)| (potion, n, !self.hard && self.potions.get(&potion).copied().unwrap_or(0) >= n))
     }
 
     /// Whether the inventory, the forge storage and the vault hold all of a recipe's ingredients
@@ -392,8 +407,7 @@ impl Forge {
             return false;
         }
         let mut have: Vec<i32> = self.inventory.iter().map(|&(_, t)| t).collect();
-        let mut stored = self.shards.clone();
-        let mut vault = self.vault.clone();
+        let (mut stored, mut vault) = if self.hard { Default::default() } else { (self.shards.clone(), self.vault.clone()) };
         r.items.iter().all(|&i| match have.iter().position(|&t| t == i as i32) {
             Some(k) => {
                 have.swap_remove(k);
@@ -520,7 +534,7 @@ impl Forge {
         let used: Vec<u8> = self.sockets.iter().flatten().copied().collect();
         let using = |from: u8| self.sockets.iter().enumerate().filter(|&(j, s)| *s == Some(from) && r.items[j] == r.items[k]).count() as i32;
         // a shard comes from the forge storage while it has one not in use
-        let found = if self.stored(r.items[k]) > using(STORAGE) {
+        let found = if self.usable(r.items[k]) > using(STORAGE) {
             Some(STORAGE)
         } else if let Some(&(s, _)) = self.inventory.iter().find(|&&(s, t)| t == want && !used.contains(&s)) {
             Some(s)
@@ -677,7 +691,7 @@ impl Forge {
                     if self.sockets[k].is_some() {
                         self.sockets[k] = None;
                     } else if !self.insert(k) {
-                        self.message = Some((tr("You have none of those in your inventory, forge storage or vault.").into(), true));
+                        self.message = Some((self.lacks(tr("You have none of those in your inventory, forge storage or vault.")), true));
                     }
                 }
             }
@@ -689,7 +703,7 @@ impl Forge {
                             missing |= !self.insert(k);
                         }
                     }
-                    self.message = missing.then(|| (tr("Some ingredients aren't in your inventory, forge storage or vault.").into(), true));
+                    self.message = missing.then(|| (self.lacks(tr("Some ingredients aren't in your inventory, forge storage or vault.")), true));
                 }
             }
             Hit::Forge => {
@@ -730,7 +744,9 @@ impl Forge {
                 }
             }
             Hit::Withdraw(item) => {
-                if self.stored(item) <= 0 {
+                if self.hard {
+                    self.message = Some((self.lacks(""), true));
+                } else if self.stored(item) <= 0 {
                     self.message = Some((tr("None of those in your forge storage.").into(), true));
                 } else {
                     self.message = None;
@@ -784,6 +800,7 @@ impl Forge {
         self.inventory.clear();
         let Some(me) = me else { return };
         self.backpack = me.stat_int(crate::hud::stat::HAS_BACKPACK).unwrap_or(0) != 0;
+        self.hard = me.stat_int(bsk_proto::stat::HARD_MODE).unwrap_or(0) & 1 != 0;
         for slot in 4..if self.backpack { 20 } else { 12 } {
             let item = me.stat_int(crate::hud::slot_stat(slot)).unwrap_or(-1);
             if item > 0 {
@@ -813,12 +830,12 @@ impl Forge {
                         Some(STORAGE) => {
                             let n = from_storage.entry(r.items[k]).or_insert(0);
                             *n += 1;
-                            *n > self.shards.iter().find(|&&(t, _)| t == r.items[k]).map_or(0, |&(_, c)| c)
+                            self.hard || *n > self.shards.iter().find(|&&(t, _)| t == r.items[k]).map_or(0, |&(_, c)| c)
                         }
                         Some(VAULT) => {
                             let n = from_vault.entry(r.items[k]).or_insert(0);
                             *n += 1;
-                            *n > self.vault.get(&r.items[k]).copied().unwrap_or(0)
+                            self.hard || *n > self.vault.get(&r.items[k]).copied().unwrap_or(0)
                         }
                         Some(slot) => !self.inventory.contains(&(slot, r.items[k] as i32)),
                         None => false,
@@ -1153,7 +1170,7 @@ impl Forge {
         for (k, &item) in rec.items.iter().enumerate() {
             let cr = [sx + k as f32 * (cell + gap), sy, cell, cell];
             let inserted = self.sockets.get(k).copied().flatten();
-            let have = inserted.is_some() || self.inventory.iter().any(|&(_, t)| t == item as i32) || self.stored(item) > 0 || self.vaulted(item) > 0;
+            let have = inserted.is_some() || self.inventory.iter().any(|&(_, t)| t == item as i32) || self.usable(item) > 0 || self.vaulted(item) > 0;
             let edge = if inserted.is_some() { Some(color::GOLD) } else if have { crate::screens::tier_edge(ui.data, item as i32) } else { Some(color::DANGER) };
             // Once forged, the sockets stand empty: their items went into the fire.
             if done.is_some() {
@@ -1179,7 +1196,7 @@ impl Forge {
                         theme::fill(ui.renderer, cr, 5.0 * s, 0x000000, if have { 0.35 } else { 0.6 });
                     }
                     // a shard: how many the forge storage holds
-                    if self.shards.iter().any(|&(t, _)| t == item) {
+                    if !self.hard && self.shards.iter().any(|&(t, _)| t == item) {
                         let t = self.stored(item).to_string();
                         let fs = font(11.0);
                         let w = ui.measure(&t, fs, true);
@@ -1263,7 +1280,11 @@ impl Forge {
     fn draw_shards(&mut self, ui: &mut Ui, body: [f32; 4], s: f32, mouse: (f64, f64)) {
         let font = |size: f32| (size * s).round().max(9.0);
         ui.label(tr("Forge storage"), body[0], body[1], font(14.0), true, color::TEXT_DIM);
-        let help = tr("Shards you use go here, and the forge takes a recipe's shards from here. Click a shard to take one out.");
+        let help = if self.hard {
+            tr("Hard Mode: only what this character carries can be used.")
+        } else {
+            tr("Shards you use go here, and the forge takes a recipe's shards from here. Click a shard to take one out.")
+        };
         ui.label(help, body[0], body[1] + 22.0 * s, font(12.0), false, color::TEXT_MUTED);
         if self.shards.is_empty() {
             ui.label(tr("This server has no forge storage yet."), body[0], body[1] + 60.0 * s, font(13.0), false, color::TEXT_MUTED);
@@ -1525,6 +1546,26 @@ mod tests {
         f.inventory.clear();
         f.pick(0);
         assert!(f.insert(0) && !f.insert(1));
+    }
+
+    #[test]
+    fn a_hard_mode_character_forges_with_what_it_carries() {
+        let mut f = Forge { recipes: vec![recipe(9, &[5, 7])], hard: true, ..Default::default() };
+        f.inventory = vec![(4, 5)];
+        f.shards = vec![(7, 1)];
+        f.vault = [(5, 1), (7, 2)].into_iter().collect();
+        f.potions = [(20, 200)].into_iter().collect();
+        assert!(!f.can_make(&f.recipes[0].clone()));
+        f.pick(0);
+        assert!(f.insert(0) && !f.insert(1));
+        f.inventory.push((5, 7));
+        assert!(f.can_make(&f.recipes[0].clone()) && f.insert(1));
+        assert_eq!(f.sockets, vec![Some(4), Some(5)]);
+        // an Infernal potion's stat potions are in the potion storage alone
+        f.storage_costs = [(9, (20, 100))].into_iter().collect();
+        assert!(!f.can_make(&f.recipes[0].clone()));
+        f.hard = false;
+        assert!(f.can_make(&f.recipes[0].clone()));
     }
 
     #[test]

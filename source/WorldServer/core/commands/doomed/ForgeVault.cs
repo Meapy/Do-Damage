@@ -43,8 +43,11 @@ namespace WorldServer.core.commands.doomed
             _key = "vault." + player.AccountId;
         }
 
-        // The vault as it is now, or null when its owner is in it (or it has no chests).
-        public static ForgeVault Read(Player player)
+        // The vault as it is now, to take from or change, or null when its owner is in it (or it has
+        // no chests), and for a Hard Mode character, which uses nothing of the vault's.
+        public static ForgeVault Read(Player player) => player.IsHardMode ? null : Find(player);
+
+        private static ForgeVault Find(Player player)
         {
             var acc = player.Client.Account;
             if (acc.VaultCount <= 0 || player.GameServer.WorldManager.GetWorlds()
@@ -85,8 +88,21 @@ namespace WorldServer.core.commands.doomed
 
         private ItemData Data(Chest c, int slot) => c.Datas != null && slot < c.Datas.Length ? c.Datas[slot] : null;
 
-        // An item the forge can take: not a stack of several.
-        private bool Usable(Chest c, int slot) => c.Items[slot] != Empty && (Data(c, slot)?.Stack ?? 0) <= 1;
+        // An item the forge can take: not a stack of several, nor one a living Hard Mode character
+        // sealed (HardModeRules.SealHolds).
+        private bool Usable(Chest c, int slot) => c.Items[slot] != Empty && (Data(c, slot)?.Stack ?? 0) <= 1 && !Held(Data(c, slot));
+
+        // each sealing character's answer is asked for once
+        private readonly Dictionary<int, bool> _held = new Dictionary<int, bool>();
+
+        private bool Held(ItemData data)
+        {
+            if (data?.Sealed is not int charId)
+                return false;
+            if (!_held.TryGetValue(charId, out var held))
+                _held[charId] = held = HardModeRules.SealHolds(_player, data);
+            return held;
+        }
 
         // How many of each item type the forge can take, by type.
         public Dictionary<ushort, int> Counts()
@@ -195,9 +211,11 @@ namespace WorldServer.core.commands.doomed
         }
 
         // What the vault holds, to the forge window (FORGE_VAULT): nothing while its owner is in it.
+        // A Hard Mode character's too: the client asks once for all the account's characters, and
+        // knows itself which of them can't use it.
         public static void Send(Player player, ForgeVault vault = null)
         {
-            vault ??= Read(player);
+            vault ??= Find(player);
             var counts = vault?.Counts() ?? new Dictionary<ushort, int>();
             player.Client.SendPacket(new ForgeVaultItems() { Items = counts.Select(c => (c.Key, c.Value)).ToArray() });
         }

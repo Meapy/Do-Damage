@@ -69,7 +69,7 @@ impl Forge {
     /// How many shards that pay for an imprint of this colour the storage and the inventory hold.
     fn shards_for(&self, data: &GameData, kind: Kind) -> (i32, i32) {
         let types: Vec<u16> = kind.shards().iter().filter_map(|id| data.object_ids.get(*id).copied()).collect();
-        let stored = types.iter().map(|&t| self.stored(t)).sum();
+        let stored = types.iter().map(|&t| self.usable(t)).sum();
         let held = self.inventory.iter().filter(|(_, t)| types.contains(&(*t as u16))).count() as i32;
         (stored, held)
     }
@@ -206,9 +206,10 @@ impl Forge {
         // the vault: its Enthroned gear only, as many rows as fit
         ui.label(tr("Vault"), left[0], y, font(13.0), true, color::TEXT_DIM);
         y += 20.0 * s;
-        let vault = self.vault_gear.clone();
+        let vault = if self.hard { Vec::new() } else { self.vault_gear.clone() };
         if vault.is_empty() {
-            ui.label(tr("No Enthroned gear in your vault."), left[0], y, font(11.5), false, color::TEXT_MUTED);
+            let none = if self.hard { tr("Hard Mode: only what this character carries can be used.") } else { tr("No Enthroned gear in your vault.") };
+            ui.label_fit(none, left[0], y, left[2], font(11.5), false, color::TEXT_MUTED);
         }
         let vcols = 5;
         let vcell = 46.0 * s;

@@ -7,7 +7,8 @@ bags drop twice as often, and it earns **Hard Mode marks** that change how the r
 Decisions taken (the owner can still change them):
 
 1. 1.5x applies to **fame at death** (a "Hard Mode" line at the end of the fame bonuses).
-2. **No shops**: a Hard Mode character buys no items, consumables included.
+2. **No shops**: a Hard Mode character buys no items, consumables included; the Backpack is the
+   one exception (2026-12-12).
 3. **No "abandon Hard Mode"**: the mode can't be dropped once chosen.
 4. The name is **Hard Mode** everywhere players read it.
 
@@ -32,6 +33,9 @@ Tick a box when it is built and tested.
 - [x] Sealing: an item a Hard Mode character puts in the vault is sealed to it
       (`ItemData.Sealed = charId`). No character takes a sealed item out while that character
       lives; once it dies the seal is gone (checked on taking, so nothing scans Redis).
+- [x] The forge and the Enchanter: what it carries only, nothing of the vault, forge storage or
+      potion storage (the Realmforge's materials aside); sealed items are safe from other characters'
+      forging too.
 - [x] Potion storage: putting potions in only; taking out, drinking from it and "max" refused.
 
 ## 2. Stakes and rewards

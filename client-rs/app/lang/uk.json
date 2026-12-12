@@ -665,6 +665,7 @@
 "Sold for {price} fame.": "Продано за {price} слави.",
 "Sold {name} to {buyer} for {price} fame: you got {net}": "Продано: {name} гравцеві {buyer} за {price} слави, вам — {net}",
 "Solo": "Соло",
+"Hard Mode: only what this character carries can be used.": "Хардкор: годиться лише те, що персонаж має при собі.",
 "Some ingredients aren't in your inventory, forge storage or vault.": "Частини інгредієнтів немає ні в інвентарі, ні в запасах кузні, ні у сховищі.",
 "Something went wrong. Try again.": "Щось пішло не так. Спробуйте ще раз.",
 "Sort": "Сортування",

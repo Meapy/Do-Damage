@@ -29,6 +29,9 @@ Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land 
 
 ### Hard Mode
 - **More Necromantic Relics:** Elder bosses drop them 1.5 times as often for Hard Mode characters, before their loot boosts. The class page's list of what Hard Mode gains says so.
+- **The forge takes only what it carries:** a Hard Mode character forges and imprints with what's in its inventory alone, not with your vault, forge storage or potion storage. The Realmforge still uses the materials in your forge storage.
+- **Sealed means sealed:** your other characters can't forge with items a living Hard Mode character sealed in your vault.
+- **Backpacks:** a Hard Mode character can buy the Backpack in the Specials shop.
 
 ### Pets
 - **Feeding costs twice the fame:** the Pen Keeper now asks 6 fame for each 100 food at level 1 (was 3), still rising as your pet levels. Feeding a pet from level 1 to its last comes to about 370 fame for a Tiny one and 13,640 for a Huge one. Pet Biscuits, Hearty Pet Stews and Royal Pet Feasts still cost none, and growing a pet or the pen costs what it did.
@@ -93,6 +96,16 @@ The relic drops in an ethereal bag, so Hard Mode's doubled white bags never cove
 - **Files:** `HardMode.cs`, `HardModeRules.cs`, `Loots.cs`, `HardModeTests.cs`; `screens.rs` and the ten language files (the class page's line); `website/wiki/hard-mode.md`.
 - **Deploys:** world server, and a client release for the class page's line. Nobody is disconnected; no Redis change.
 
+### Hard Mode: the forge, the seals and the Backpack
+The Divine Forge took a recipe's missing ingredients from the account's vault and storages, so a Hard Mode character could use other characters' items.
+
+- **Forging and imprinting:** `ForgeVault.Read` is null for a Hard Mode character and `ForgeStorage.Usable` empty, so recipes and imprints take its inventory alone; taking shards out of the forge storage is refused, and so are Infernal potions (their 100 stat potions come out of the potion storage). The Realmforge is unchanged: its materials exist only in the forge storage.
+- **Seals:** the forge took sealed items out of the vault for the account's other characters, and an imprint on a sealed item dropped its seal. `ForgeVault.Usable` now leaves an item a living character sealed alone, and `WithImprint` keeps the seal.
+- **The Backpack:** `HardModeRules.MayBuy`: vault chests, guild upgrades and the Bazaar's Backpack.
+- **The client** counts only the inventory for a Hard Mode character (`forge.rs`, `hard`), in ten languages. An older client still shows the storages' counts and is refused with the reason.
+- **Files:** `HardModeRules.cs`, `ForgeVault.cs`, `ForgeStorage.cs`, `DoomedEconomyCommands.cs`, `ImprintHandlers.cs`, `BuyMessageHandler.cs`; `forge.rs`, `forge/imprints.rs`, the language files; the test bot (`!forge`, `!shop`).
+- **Deploys:** world server, and a client release. Nobody is disconnected; no Redis change.
+
 ### Feeding pets costs twice the fame
 `PetLevels.FamePerFood` is 0.06 (was 0.03); the 15% more a level is unchanged, and so are the prices of growing a pet and the pen.
 
@@ -131,6 +144,7 @@ The Adept was a Wizard with a dagger: same spells, no mechanic of its own.
 - On an isolated stack `/arenatest probe` fought every new boss and those new to the Arena: each died in the ring, none went outside it. The Aurora Matron's wisps outlasted the probe's small strikes (in a real fight stragglers fade after 15 s). A wave 50 game ran with the bot and the client: Axiom in the middle. Waves 19 and 45 with the fuller rounds kept the server at its 100 ms tick with one player in the ring.
 - Not tried: a whole run by real players, so how hard the curve feels is still to be seen.
 - Phone play: the freeze and the misplaced presses were reproduced on the released client with an emulated iPhone (headless Edge, real touch events, the calls iPhones lack removed), and are gone on the new one. On an isolated stack: a play-through on an emulated iPhone and a slowed Android (ability, potions, ping, menu, chat, vault, card, quest log, three fingers at once, turning the phone), all 30 classes' abilities tapped, dragged and held, and a fight in the Godlands, with no frame lost. The client's 190 tests pass. Not tried on a real iPhone.
+- Hard Mode forging, on an isolated stack with the bot: an ordinary character was refused two orbs a living Hard Mode character had sealed in the vault, and forged with them once the seal's owner wasn't alive; a Hard Mode character with one orb carried and two in the vault was refused, and with two carried forged, the vault untouched. It bought the Backpack and was refused two other items of the shop. The window seen in the client. Not tried: imprinting.
 - Necromantic Relics: `HardModeTests.WhiteBagsAndRelicsDropMoreOften` checks the relic's 1.5, a white bag's 2 and no change for another ethereal item; `dotnet test source/Tests` (784) and `cargo test -p bsk-client` (190) pass. Not farmed in game.
 - `dotnet test source/Tests`: 783 passed; `tools/build_wiki.py` builds. Not tried in game: a new Sharklord's starting gear.
 - Pet feeding: `dotnet test source/Tests` (784) and the client's `petlevels` tests pass with the doubled numbers on both sides, and the wiki builds. Not fed in game.

@@ -98,7 +98,7 @@ namespace WorldServer.core.net.handlers
                     return $"{item.DisplayName} already carries {imprint.Name} with those stats.";
             }
             if ((error = Pay(player, imprint, slot)) != null)
-                return error;
+                return player.IsHardMode ? $"{error} {HardModeRules.NoForge}" : error;
             player.Inventory.Data[slot] = WithImprint(item, player.Inventory.Data[slot], imprint, value);
             player.Stats.ReCalculateValues();
             player.SendInfo($"{item.DisplayName} now carries {imprint.Name}.");
@@ -108,6 +108,8 @@ namespace WorldServer.core.net.handlers
         // Imprints the item in a vault chest's slot. Returns what went wrong, or null.
         public static string ApplyVault(Player player, int chest, int slot, byte id)
         {
+            if (player.IsHardMode)
+                return HardModeRules.NoForge;
             var vault = ForgeVault.Read(player);
             if (vault == null)
                 return "Your vault can't be reached from here while you're in it.";
@@ -159,7 +161,7 @@ namespace WorldServer.core.net.handlers
             var cost = Imprint.Shards(imprint.Kind);
             var left = imprint.Cost;
             var stored = new Dictionary<string, int>();
-            var counts = ForgeStorage.Counts(player);
+            var counts = ForgeStorage.Usable(player);
             foreach (var s in cost)
             {
                 var i = ForgeStorage.Index(s);
@@ -223,7 +225,9 @@ namespace WorldServer.core.net.handlers
                 PetUpgrade = data?.PetUpgrade,
                 Corruption = data?.Corruption,
                 Unique = data?.Unique,
-                Doses = data?.Doses
+                Doses = data?.Doses,
+                // in the vault: still its Hard Mode character's
+                Sealed = data?.Sealed
             };
         }
 

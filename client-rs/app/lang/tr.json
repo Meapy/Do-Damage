@@ -665,6 +665,7 @@
 "Sold for {price} fame.": "{price} şöhrete satıldı.",
 "Sold {name} to {buyer} for {price} fame: you got {net}": "{name}, {buyer} oyuncusuna {price} şöhrete satıldı: eline geçen {net}",
 "Solo": "Tek",
+"Hard Mode: only what this character carries can be used.": "Zor Mod: yalnızca bu karakterin üzerindekiler kullanılabilir.",
 "Some ingredients aren't in your inventory, forge storage or vault.": "Bazı malzemeler envanterinde, demirhane deposunda ya da kasanda yok.",
 "Something went wrong. Try again.": "Bir şeyler ters gitti. Tekrar dene.",
 "Sort": "Sırala",

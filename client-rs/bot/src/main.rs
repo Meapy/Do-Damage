@@ -15,6 +15,8 @@
 //! 3 s after the last. `--wander` walks the bot round a circle of that radius about where it
 //! joined each world, so several bots keep parts of a realm awake for load tests. `!browse` asks for the
 //! Marketplace's listings and `!buy <id>` buys one, as its window does (both logged).
+//! `!forge <item type> [slots]` forges that item with those inventory slots (`!forge 0xc3b 4,5`; none:
+//! everything from the account's storages), and `!shop <item type>` buys it from a shop's stall in view.
 //!
 //! `--fight` plays as a player does (`fight.rs`): it circles the nearest enemy, shoots it and
 //! uses its ability, with the client's game logic and the game's XML (the client's assets,
@@ -108,6 +110,14 @@ const CLASSES: &[(&str, u16)] = &[
     ("mystic", 0x0323), ("trickster", 0x0324), ("sorcerer", 0x0325), ("ninja", 0x0326),
     ("bard", 0x031c), ("vaelith", 0x5719),
 ];
+
+/// A shop stall's item (`StatDataType.MerchandiseType`).
+const MERCHANDISE_TYPE: u8 = 34;
+
+/// An item type, in hex (`0xc6c`) or not.
+fn item_type(v: &str) -> Option<u16> {
+    v.strip_prefix("0x").map_or_else(|| v.parse().ok(), |h| u16::from_str_radix(h, 16).ok())
+}
 
 fn parse_class(v: &str) -> Result<u16, String> {
     if let Some(hex) = v.strip_prefix("0x") {
@@ -260,6 +270,8 @@ fn run(args: Args) -> Result<(), String> {
     let mut reconnects = 0;
     // --say: the lines still to send and when the next may go; --wander: since when it walks
     let mut say = args.say.iter();
+    // `!shop`: what each shop stall seen sells, by its object id
+    let mut stalls: std::collections::HashMap<i32, i32> = Default::default();
     let mut next_say: Option<Instant> = None;
     let mut circle: Option<Instant> = None;
     let mut last_step = Instant::now();
@@ -298,6 +310,18 @@ fn run(args: Args) -> Result<(), String> {
                     socket.send(&bsk_proto::MarketBrowse { version: -1, gold: Some(1), tax_totals: Some(1), deals: Some(1) }.into());
                 } else if let Some(id) = line.strip_prefix("!buy ").and_then(|v| v.trim().parse().ok()) {
                     socket.send(&bsk_proto::MarketAct { action: 1, id, price: 0 }.into());
+                } else if let Some(v) = line.strip_prefix("!forge ") {
+                    let mut p = v.split_whitespace();
+                    let slots = p.clone().nth(1).unwrap_or("").split(',').filter_map(|s| s.parse().ok()).collect::<Vec<u8>>();
+                    match p.next().and_then(item_type) {
+                        Some(result) => socket.send(&bsk_proto::Forge { result, slots: bsk_proto::List8(slots) }.into()),
+                        None => log::warn!("!forge: no item type in {v}"),
+                    }
+                } else if let Some(v) = line.strip_prefix("!shop ") {
+                    match item_type(v.trim()).and_then(|t| stalls.iter().find(|s| *s.1 == t as i32)) {
+                        Some((&object_id, _)) => socket.send(&bsk_proto::Buy { object_id, currency: None }.into()),
+                        None => log::warn!("!shop: no stall in view sells {v}, only {:x?}", stalls.values()),
+                    }
                 } else {
                     socket.send(&PlayerText { text: line.clone() }.into());
                 }
@@ -456,6 +480,11 @@ fn run(args: Args) -> Result<(), String> {
                             let stat = |id: u8| o.status.stats.iter().find(|s| s.id == id).map(|s| format!("{:?}", s.value));
                             log::info!("closed chest {}: fame price {:?}, gold price {:?}", o.status.object_id, stat(36), stat(221));
                         }
+                        for o in u.new_objs.iter() {
+                            if let Some(bsk_proto::StatValue::Int(t)) = o.status.stats.iter().find(|s| s.id == MERCHANDISE_TYPE).map(|s| &s.value) {
+                                stalls.insert(o.status.object_id, *t);
+                            }
+                        }
                         // the guild vault's first chest: the top one, then the left (GuildHallWorld's order)
                         for o in u.new_objs.iter().filter(|o| o.object_type == 0x0504) {
                             let key = |p: WorldPos| (p.y as i32, p.x as i32);
@@ -489,6 +518,7 @@ fn run(args: Args) -> Result<(), String> {
                     }
                     ServerMessage::InvResult(r) => log::info!("vault: InvResult {}", r.result),
                     ServerMessage::BuyResult(r) => log::info!("vault: BuyResult {} {}", r.result, r.result_string),
+                    ServerMessage::ForgeResult(r) => log::info!("forge: {} 0x{:x} for {} fame {}", r.success, r.item, r.fame, r.message),
                     ServerMessage::MarketResult(r) => log::info!("market: {} {} (fame {}, gold {:?})", r.ok, r.message, r.fame, r.gold),
                     ServerMessage::MarketListings(m) => {
                         let currencies = m.listing_currencies.as_ref().map(|c| c.0.clone()).unwrap_or_default();

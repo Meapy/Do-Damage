@@ -812,13 +812,16 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `WorldServer/core/HardModeRules.cs`, `DbHardModeWeek.cs`, `Command.HardMode.cs`, client-rs
   `stars.rs` and the class page in `screens.rs`):
   - `DbChar.HardMode` (`hard`), set at creation by CREATE's optional flags byte (bit 0). Trading,
-    the Marketplace (`Marketplace.Refusal`) and buying items (`BuyMessageHandler`, but vault chests
-    and guild upgrades) are refused; it takes only from bags tied to it (`Container.BagChar`: its
+    the Marketplace (`Marketplace.Refusal`) and buying items (`HardModeRules.MayBuy`: but vault chests,
+    guild upgrades and the Backpack) are refused; it takes only from bags tied to it (`Container.BagChar`: its
     loot, Duat bags and what it drops) and nothing out of storage (`CanTakeFrom`, `InvSwapHandler`,
     `InvDropHandler`, `UseItem`, potion storage).
   - What it puts in its own vault chests is sealed (`ItemData.Sealed` = its id), 8 at most
     (`HardMode.VaultSpace`); nobody takes a sealed item out while that id is in `alive.<account>`,
-    and the seal comes off as it leaves storage.
+    and the seal comes off as it leaves storage. The forge (`ForgeVault.Usable`) leaves them too.
+  - It forges and imprints with its inventory alone: nothing of the vault (`ForgeVault.Read`), the
+    forge storage (`ForgeStorage.Usable`) or the potion storage. The Realmforge's materials are
+    only in the forge storage, so that still works.
   - Fame at death x1.5 (`FameStats`' last line), white-bag items' own chance x2 and the
     Necromantic Relic's x1.5 (`HardModeRules.DropRate`, in `Loots`), pets at half (`Pet.RateOf`), no
     resurrection, the death spin a tier up, a server-wide death notice.

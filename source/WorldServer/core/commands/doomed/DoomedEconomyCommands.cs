@@ -79,11 +79,12 @@ namespace WorldServer.core.commands.doomed
         // The recipe making `result` from these items (each ingredient used once), and where the
         // ingredients they leave out come from: forge shards from the forge storage first, then
         // anything from the vault (read once, into `vault`, when a recipe needs it). A client that
-        // doesn't know the storage or the vault can still forge with what it holds.
+        // doesn't know the storage or the vault can still forge with what it holds. A Hard Mode
+        // character's come from neither (ForgeStorage.Usable, ForgeVault.Read).
         public static ((string Result, int Fame, bool Advanced, string[] Items) Recipe, ForgeSources From)? FindRecipe(
             Player player, string[] items, string result, ref ForgeVault vault, ref bool vaultRead)
         {
-            var stored = ForgeStorage.Counts(player);
+            var stored = ForgeStorage.Usable(player);
             foreach (var r in ForgeRecipes.All(player.GameServer))
             {
                 if (r.Result != result || r.Items.Length < items.Length || r.Advanced)
@@ -136,7 +137,7 @@ namespace WorldServer.core.commands.doomed
             var vaultRead = false;
             var found = FindRecipe(player, slots.Select(s => inv[s].ObjectId).ToArray(), result, ref vault, ref vaultRead);
             if (found == null)
-                return vaultRead && vault == null
+                return player.IsHardMode ? HardModeRules.NoForge : vaultRead && vault == null
                     ? "You're missing some ingredients (your vault can't be used while you're in it)."
                     : "You don't have all the ingredients, in your inventory, forge storage or vault.";
             var (recipe, from) = found.Value;
@@ -146,6 +147,8 @@ namespace WorldServer.core.commands.doomed
                 return "Not enough fame to forge these items!";
             // an Infernal potion also takes its stat's potions from the potion storage
             var potionStat = ForgeRecipes.StoragePotionStat(result);
+            if (potionStat != null && player.IsHardMode)
+                return HardModeRules.NoForge;
             var stored = player.Client.Account.StoredPotions;
             if (potionStat is int ps && (stored == null || ps >= stored.Length || stored[ps] < ForgeRecipes.InfernalPotionCost))
                 return $"This needs {ForgeRecipes.InfernalPotionCost} {ForgeRecipes.StatPotions[ps]} in your potion storage "
