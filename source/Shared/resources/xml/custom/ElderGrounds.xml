@@ -4099,59 +4099,360 @@
 			<Index>0x259</Index>
 		</Texture>
 	</Ground>
-	<Ground type="0xE8CC" id="Elder Dirt">
+	<Ground type="0xE9B4" id="Elder Dark Cobblestone">
 		<Texture>
 			<File>elderAssets8x8</File>
 			<Index>0x25c</Index>
+		</Texture>
+	</Ground>
+	<Ground type="0xE9B5" id="Elder Dark Cobblestone Lit 1">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x25d</Index>
+		</Texture>
+	</Ground>
+	<Ground type="0xE9B6" id="Elder Dark Cobblestone Lit 2">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x25e</Index>
+		</Texture>
+	</Ground>
+	<Ground type="0xE9B7" id="Elder Dark Cobblestone Lit 3">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x25f</Index>
+		</Texture>
+	</Ground>
+	<Ground type="0xE9B8" id="Elder Dark Cobblestone Lit 4">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x260</Index>
+		</Texture>
+	</Ground>
+	<Ground type="0xE9B9" id="Elder Dark Cobblestone Lit 5">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x261</Index>
+		</Texture>
+	</Ground>
+	<Ground type="0xE9BA" id="Elder Dark Cobblestone Lit 6">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x262</Index>
+		</Texture>
+	</Ground>
+	<Ground type="0xE8CC" id="Elder Dirt">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x263</Index>
 		</Texture>
 		<RandomOffset />
 	</Ground>
 	<Ground type="0xE8CD" id="Elder Dirt Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x25d</Index>
+			<Index>0x264</Index>
 		</Texture>
 		<RandomOffset />
 	</Ground>
 	<Ground type="0xE8CE" id="Elder Dirt Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x25e</Index>
+			<Index>0x265</Index>
 		</Texture>
 		<RandomOffset />
 	</Ground>
 	<Ground type="0xE8CF" id="Elder Dirt Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x25f</Index>
+			<Index>0x266</Index>
 		</Texture>
 		<RandomOffset />
 	</Ground>
 	<Ground type="0xE8D0" id="Elder Dirt Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x260</Index>
+			<Index>0x267</Index>
 		</Texture>
 		<RandomOffset />
 	</Ground>
 	<Ground type="0xE8D1" id="Elder Dirt Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x261</Index>
+			<Index>0x268</Index>
 		</Texture>
 		<RandomOffset />
 	</Ground>
 	<Ground type="0xE8D2" id="Elder Dirt Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x262</Index>
+			<Index>0x269</Index>
 		</Texture>
+		<RandomOffset />
+	</Ground>
+	<Ground type="0xEB49" id="Elder Spider Dirt Hole">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x26a</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x26b</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x26c</Index>
+			</Texture>
+		</Corner>
+	</Ground>
+	<Ground type="0xEB4A" id="Elder Spider Dirt Hole Lit 1">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x26d</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x26e</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x26f</Index>
+			</Texture>
+		</Corner>
+	</Ground>
+	<Ground type="0xEB4B" id="Elder Spider Dirt Hole Lit 2">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x270</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x271</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x272</Index>
+			</Texture>
+		</Corner>
+	</Ground>
+	<Ground type="0xEB4C" id="Elder Spider Dirt Hole Lit 3">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x273</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x274</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x275</Index>
+			</Texture>
+		</Corner>
+	</Ground>
+	<Ground type="0xEB4D" id="Elder Spider Dirt Hole Lit 4">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x276</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x277</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x278</Index>
+			</Texture>
+		</Corner>
+	</Ground>
+	<Ground type="0xEB4E" id="Elder Spider Dirt Hole Lit 5">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x279</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x27a</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x27b</Index>
+			</Texture>
+		</Corner>
+	</Ground>
+	<Ground type="0xEB4F" id="Elder Spider Dirt Hole Lit 6">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x27c</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x27d</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x27e</Index>
+			</Texture>
+		</Corner>
+	</Ground>
+	<Ground type="0xE9D0" id="Elder SpiderDirt">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x263</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x26b</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x26c</Index>
+			</Texture>
+		</Corner>
+		<RandomOffset />
+	</Ground>
+	<Ground type="0xE9D1" id="Elder SpiderDirt Lit 1">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x264</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x26e</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x26f</Index>
+			</Texture>
+		</Corner>
+		<RandomOffset />
+	</Ground>
+	<Ground type="0xE9D2" id="Elder SpiderDirt Lit 2">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x265</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x271</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x272</Index>
+			</Texture>
+		</Corner>
+		<RandomOffset />
+	</Ground>
+	<Ground type="0xE9D3" id="Elder SpiderDirt Lit 3">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x266</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x274</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x275</Index>
+			</Texture>
+		</Corner>
+		<RandomOffset />
+	</Ground>
+	<Ground type="0xE9D4" id="Elder SpiderDirt Lit 4">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x267</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x277</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x278</Index>
+			</Texture>
+		</Corner>
+		<RandomOffset />
+	</Ground>
+	<Ground type="0xE9D5" id="Elder SpiderDirt Lit 5">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x268</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x27a</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x27b</Index>
+			</Texture>
+		</Corner>
+		<RandomOffset />
+	</Ground>
+	<Ground type="0xE9D6" id="Elder SpiderDirt Lit 6">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x269</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x27d</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x27e</Index>
+			</Texture>
+		</Corner>
 		<RandomOffset />
 	</Ground>
 	<Ground type="0xE8D3" id="Elder Undergrowth">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x263</Index>
+			<Index>0x27f</Index>
 		</Texture>
 		<BlendPriority>8</BlendPriority>
 		<RandomOffset />
@@ -4159,7 +4460,7 @@
 	<Ground type="0xE8D4" id="Elder Undergrowth Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x264</Index>
+			<Index>0x280</Index>
 		</Texture>
 		<BlendPriority>8</BlendPriority>
 		<RandomOffset />
@@ -4167,7 +4468,7 @@
 	<Ground type="0xE8D5" id="Elder Undergrowth Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x265</Index>
+			<Index>0x281</Index>
 		</Texture>
 		<BlendPriority>8</BlendPriority>
 		<RandomOffset />
@@ -4175,7 +4476,7 @@
 	<Ground type="0xE8D6" id="Elder Undergrowth Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x266</Index>
+			<Index>0x282</Index>
 		</Texture>
 		<BlendPriority>8</BlendPriority>
 		<RandomOffset />
@@ -4183,7 +4484,7 @@
 	<Ground type="0xE8D7" id="Elder Undergrowth Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x267</Index>
+			<Index>0x283</Index>
 		</Texture>
 		<BlendPriority>8</BlendPriority>
 		<RandomOffset />
@@ -4191,7 +4492,7 @@
 	<Ground type="0xE8D8" id="Elder Undergrowth Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x268</Index>
+			<Index>0x284</Index>
 		</Texture>
 		<BlendPriority>8</BlendPriority>
 		<RandomOffset />
@@ -4199,133 +4500,13 @@
 	<Ground type="0xE8D9" id="Elder Undergrowth Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x269</Index>
+			<Index>0x285</Index>
 		</Texture>
 		<BlendPriority>8</BlendPriority>
 		<RandomOffset />
 	</Ground>
 	<Ground type="0xEA4F" id="Elder LH Gem Tile">
 		<RandomTexture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x26a</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x26b</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x26c</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x26d</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x26e</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x26f</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x270</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x271</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x272</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x273</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x274</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x275</Index>
-			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA50" id="Elder LH Gem Tile Lit 1">
-		<RandomTexture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x276</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x277</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x278</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x279</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x27a</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x27b</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x27c</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x27d</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x27e</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x27f</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x280</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x281</Index>
-			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA51" id="Elder LH Gem Tile Lit 2">
-		<RandomTexture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x282</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x283</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x284</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x285</Index>
-			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x286</Index>
@@ -4358,10 +4539,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x28d</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA52" id="Elder LH Gem Tile Lit 3">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x28e</Index>
@@ -4378,6 +4555,10 @@
 				<File>elderAssets8x8</File>
 				<Index>0x291</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA50" id="Elder LH Gem Tile Lit 1">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x292</Index>
@@ -4410,10 +4591,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x299</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA53" id="Elder LH Gem Tile Lit 4">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x29a</Index>
@@ -4430,6 +4607,10 @@
 				<File>elderAssets8x8</File>
 				<Index>0x29d</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA51" id="Elder LH Gem Tile Lit 2">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x29e</Index>
@@ -4462,10 +4643,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x2a5</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA54" id="Elder LH Gem Tile Lit 5">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x2a6</Index>
@@ -4482,6 +4659,10 @@
 				<File>elderAssets8x8</File>
 				<Index>0x2a9</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA52" id="Elder LH Gem Tile Lit 3">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x2aa</Index>
@@ -4514,10 +4695,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x2b1</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA55" id="Elder LH Gem Tile Lit 6">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x2b2</Index>
@@ -4534,6 +4711,10 @@
 				<File>elderAssets8x8</File>
 				<Index>0x2b5</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA53" id="Elder LH Gem Tile Lit 4">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x2b6</Index>
@@ -4566,10 +4747,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x2bd</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA56" id="Elder LH Hall Tile">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x2be</Index>
@@ -4578,10 +4755,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x2bf</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA57" id="Elder LH Hall Tile Lit 1">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x2c0</Index>
@@ -4592,7 +4765,7 @@
 			</Texture>
 		</RandomTexture>
 	</Ground>
-	<Ground type="0xEA58" id="Elder LH Hall Tile Lit 2">
+	<Ground type="0xEA54" id="Elder LH Gem Tile Lit 5">
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
@@ -4602,10 +4775,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x2c3</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA59" id="Elder LH Hall Tile Lit 3">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x2c4</Index>
@@ -4614,10 +4783,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x2c5</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA5A" id="Elder LH Hall Tile Lit 4">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x2c6</Index>
@@ -4626,10 +4791,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x2c7</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA5B" id="Elder LH Hall Tile Lit 5">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x2c8</Index>
@@ -4638,10 +4799,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x2c9</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA5C" id="Elder LH Hall Tile Lit 6">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x2ca</Index>
@@ -4650,12 +4807,156 @@
 				<File>elderAssets8x8</File>
 				<Index>0x2cb</Index>
 			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2cc</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2cd</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA55" id="Elder LH Gem Tile Lit 6">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2ce</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2cf</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2d0</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2d1</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2d2</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2d3</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2d4</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2d5</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2d6</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2d7</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2d8</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2d9</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA56" id="Elder LH Hall Tile">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2da</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2db</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA57" id="Elder LH Hall Tile Lit 1">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2dc</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2dd</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA58" id="Elder LH Hall Tile Lit 2">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2de</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2df</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA59" id="Elder LH Hall Tile Lit 3">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2e0</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2e1</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA5A" id="Elder LH Hall Tile Lit 4">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2e2</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2e3</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA5B" id="Elder LH Hall Tile Lit 5">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2e4</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2e5</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA5C" id="Elder LH Hall Tile Lit 6">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2e6</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2e7</Index>
+			</Texture>
 		</RandomTexture>
 	</Ground>
 	<Ground type="0xEA5D" id="Elder LH Hole Tile">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x2cc</Index>
+			<Index>0x2e8</Index>
 		</Texture>
 		<NoWalk />
 	</Ground>
@@ -4663,63 +4964,63 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2cd</Index>
+				<Index>0x2e9</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2cd</Index>
+				<Index>0x2e9</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2cd</Index>
+				<Index>0x2e9</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2cd</Index>
+				<Index>0x2e9</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2ce</Index>
+				<Index>0x2ea</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2ce</Index>
+				<Index>0x2ea</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2ce</Index>
+				<Index>0x2ea</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2cf</Index>
+				<Index>0x2eb</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2d0</Index>
+				<Index>0x2ec</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2d1</Index>
+				<Index>0x2ed</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2d2</Index>
+				<Index>0x2ee</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2d3</Index>
+				<Index>0x2ef</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2d4</Index>
+				<Index>0x2f0</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2d5</Index>
+				<Index>0x2f1</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2d6</Index>
+				<Index>0x2f2</Index>
 			</Texture>
 		</RandomTexture>
 	</Ground>
@@ -4727,63 +5028,63 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2d7</Index>
+				<Index>0x2f3</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2d7</Index>
+				<Index>0x2f3</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2d7</Index>
+				<Index>0x2f3</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2d7</Index>
+				<Index>0x2f3</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2d8</Index>
+				<Index>0x2f4</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2d8</Index>
+				<Index>0x2f4</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2d8</Index>
+				<Index>0x2f4</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2d9</Index>
+				<Index>0x2f5</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2da</Index>
+				<Index>0x2f6</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2db</Index>
+				<Index>0x2f7</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2dc</Index>
+				<Index>0x2f8</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2dd</Index>
+				<Index>0x2f9</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2de</Index>
+				<Index>0x2fa</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2df</Index>
+				<Index>0x2fb</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2e0</Index>
+				<Index>0x2fc</Index>
 			</Texture>
 		</RandomTexture>
 	</Ground>
@@ -4791,63 +5092,63 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2e1</Index>
+				<Index>0x2fd</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2e1</Index>
+				<Index>0x2fd</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2e1</Index>
+				<Index>0x2fd</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2e1</Index>
+				<Index>0x2fd</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2e2</Index>
+				<Index>0x2fe</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2e2</Index>
+				<Index>0x2fe</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2e2</Index>
+				<Index>0x2fe</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2e3</Index>
+				<Index>0x2ff</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2e4</Index>
+				<Index>0x300</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2e5</Index>
+				<Index>0x301</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2e6</Index>
+				<Index>0x302</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2e7</Index>
+				<Index>0x303</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2e8</Index>
+				<Index>0x304</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2e9</Index>
+				<Index>0x305</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2ea</Index>
+				<Index>0x306</Index>
 			</Texture>
 		</RandomTexture>
 	</Ground>
@@ -4855,183 +5156,15 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2eb</Index>
+				<Index>0x307</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2eb</Index>
+				<Index>0x307</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2eb</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2eb</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ec</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ec</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ec</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ed</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ee</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ef</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f0</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f1</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f2</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f3</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f4</Index>
-			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA62" id="Elder LH Main Tile Lit 4">
-		<RandomTexture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f5</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f5</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f5</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f5</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f6</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f6</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f6</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f7</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f8</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f9</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2fa</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2fb</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2fc</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2fd</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2fe</Index>
-			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA63" id="Elder LH Main Tile Lit 5">
-		<RandomTexture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ff</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ff</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ff</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ff</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x300</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x300</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x300</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x301</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x302</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x303</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x304</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x305</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x306</Index>
+				<Index>0x307</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
@@ -5041,33 +5174,17 @@
 				<File>elderAssets8x8</File>
 				<Index>0x308</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA64" id="Elder LH Main Tile Lit 6">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x309</Index>
+				<Index>0x308</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x308</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x309</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x309</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x309</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x30a</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x30a</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
@@ -5097,6 +5214,22 @@
 				<File>elderAssets8x8</File>
 				<Index>0x310</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA62" id="Elder LH Main Tile Lit 4">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x311</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x311</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x311</Index>
+			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x311</Index>
@@ -5105,525 +5238,525 @@
 				<File>elderAssets8x8</File>
 				<Index>0x312</Index>
 			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x312</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x312</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x313</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x314</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x315</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x316</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x317</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x318</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x319</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31a</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA63" id="Elder LH Main Tile Lit 5">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31b</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31b</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31b</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31b</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31c</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31c</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31c</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31d</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31e</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31f</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x320</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x321</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x322</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x323</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x324</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA64" id="Elder LH Main Tile Lit 6">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x325</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x325</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x325</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x325</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x326</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x326</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x326</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x327</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x328</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x329</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x32a</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x32b</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x32c</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x32d</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x32e</Index>
+			</Texture>
 		</RandomTexture>
 	</Ground>
 	<Ground type="0xEA65" id="Elder LH Main Tile B">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x313</Index>
+			<Index>0x32f</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA66" id="Elder LH Main Tile B Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x314</Index>
+			<Index>0x330</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA67" id="Elder LH Main Tile B Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x315</Index>
+			<Index>0x331</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA68" id="Elder LH Main Tile B Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x316</Index>
+			<Index>0x332</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA69" id="Elder LH Main Tile B Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x317</Index>
+			<Index>0x333</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA6A" id="Elder LH Main Tile B Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x318</Index>
+			<Index>0x334</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA6B" id="Elder LH Main Tile B Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x319</Index>
+			<Index>0x335</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA6C" id="Elder LH Main Tile BL">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x31a</Index>
+			<Index>0x336</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA6D" id="Elder LH Main Tile BL Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x31b</Index>
+			<Index>0x337</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA6E" id="Elder LH Main Tile BL Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x31c</Index>
+			<Index>0x338</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA6F" id="Elder LH Main Tile BL Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x31d</Index>
+			<Index>0x339</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA70" id="Elder LH Main Tile BL Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x31e</Index>
+			<Index>0x33a</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA71" id="Elder LH Main Tile BL Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x31f</Index>
+			<Index>0x33b</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA72" id="Elder LH Main Tile BL Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x320</Index>
+			<Index>0x33c</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA73" id="Elder LH Main Tile BR">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x321</Index>
+			<Index>0x33d</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA74" id="Elder LH Main Tile BR Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x322</Index>
+			<Index>0x33e</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA75" id="Elder LH Main Tile BR Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x323</Index>
+			<Index>0x33f</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA76" id="Elder LH Main Tile BR Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x324</Index>
+			<Index>0x340</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA77" id="Elder LH Main Tile BR Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x325</Index>
+			<Index>0x341</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA78" id="Elder LH Main Tile BR Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x326</Index>
+			<Index>0x342</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA79" id="Elder LH Main Tile BR Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x327</Index>
+			<Index>0x343</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA7A" id="Elder LH Main Tile L">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x328</Index>
+			<Index>0x344</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA7B" id="Elder LH Main Tile L Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x329</Index>
+			<Index>0x345</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA7C" id="Elder LH Main Tile L Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x32a</Index>
+			<Index>0x346</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA7D" id="Elder LH Main Tile L Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x32b</Index>
+			<Index>0x347</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA7E" id="Elder LH Main Tile L Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x32c</Index>
+			<Index>0x348</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA7F" id="Elder LH Main Tile L Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x32d</Index>
+			<Index>0x349</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA80" id="Elder LH Main Tile L Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x32e</Index>
+			<Index>0x34a</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA81" id="Elder LH Main Tile R">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x32f</Index>
+			<Index>0x34b</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA82" id="Elder LH Main Tile R Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x330</Index>
+			<Index>0x34c</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA83" id="Elder LH Main Tile R Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x331</Index>
+			<Index>0x34d</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA84" id="Elder LH Main Tile R Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x332</Index>
+			<Index>0x34e</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA85" id="Elder LH Main Tile R Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x333</Index>
+			<Index>0x34f</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA86" id="Elder LH Main Tile R Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x334</Index>
+			<Index>0x350</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA87" id="Elder LH Main Tile R Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x335</Index>
+			<Index>0x351</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA88" id="Elder LH Main Tile U">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x336</Index>
+			<Index>0x352</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA89" id="Elder LH Main Tile U Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x337</Index>
+			<Index>0x353</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA8A" id="Elder LH Main Tile U Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x338</Index>
+			<Index>0x354</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA8B" id="Elder LH Main Tile U Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x339</Index>
+			<Index>0x355</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA8C" id="Elder LH Main Tile U Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x33a</Index>
+			<Index>0x356</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA8D" id="Elder LH Main Tile U Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x33b</Index>
+			<Index>0x357</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA8E" id="Elder LH Main Tile U Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x33c</Index>
+			<Index>0x358</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA8F" id="Elder LH Main Tile UL">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x33d</Index>
+			<Index>0x359</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA90" id="Elder LH Main Tile UL Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x33e</Index>
+			<Index>0x35a</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA91" id="Elder LH Main Tile UL Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x33f</Index>
+			<Index>0x35b</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA92" id="Elder LH Main Tile UL Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x340</Index>
+			<Index>0x35c</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA93" id="Elder LH Main Tile UL Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x341</Index>
+			<Index>0x35d</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA94" id="Elder LH Main Tile UL Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x342</Index>
+			<Index>0x35e</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA95" id="Elder LH Main Tile UL Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x343</Index>
+			<Index>0x35f</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA96" id="Elder LH Main Tile UR">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x344</Index>
+			<Index>0x360</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA97" id="Elder LH Main Tile UR Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x345</Index>
+			<Index>0x361</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA98" id="Elder LH Main Tile UR Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x346</Index>
+			<Index>0x362</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA99" id="Elder LH Main Tile UR Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x347</Index>
+			<Index>0x363</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA9A" id="Elder LH Main Tile UR Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x348</Index>
+			<Index>0x364</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA9B" id="Elder LH Main Tile UR Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x349</Index>
+			<Index>0x365</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA9C" id="Elder LH Main Tile UR Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x34a</Index>
+			<Index>0x366</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA9D" id="Elder LH Titan Tile">
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2cd</Index>
+				<Index>0x2e9</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2cd</Index>
+				<Index>0x2e9</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2cd</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2cd</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ce</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ce</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ce</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2cf</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2d0</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2d1</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2d2</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2d3</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2d4</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2d5</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2d6</Index>
-			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA9E" id="Elder LH Titan Tile Lit 1">
-		<RandomTexture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2d7</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2d7</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2d7</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2d7</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2d8</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2d8</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2d8</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2d9</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2da</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2db</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2dc</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2dd</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2de</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2df</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2e0</Index>
-			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEA9F" id="Elder LH Titan Tile Lit 2">
-		<RandomTexture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2e1</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2e1</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2e1</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2e1</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2e2</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2e2</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2e2</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2e3</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2e4</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2e5</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2e6</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2e7</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2e8</Index>
+				<Index>0x2e9</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
@@ -5633,33 +5766,17 @@
 				<File>elderAssets8x8</File>
 				<Index>0x2ea</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEAA0" id="Elder LH Titan Tile Lit 3">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2eb</Index>
+				<Index>0x2ea</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2ea</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x2eb</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2eb</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2eb</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ec</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ec</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
@@ -5689,6 +5806,22 @@
 				<File>elderAssets8x8</File>
 				<Index>0x2f2</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA9E" id="Elder LH Titan Tile Lit 1">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2f3</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2f3</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2f3</Index>
+			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x2f3</Index>
@@ -5697,33 +5830,17 @@
 				<File>elderAssets8x8</File>
 				<Index>0x2f4</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEAA1" id="Elder LH Titan Tile Lit 4">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2f5</Index>
+				<Index>0x2f4</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2f4</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x2f5</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f5</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f5</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f6</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2f6</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
@@ -5753,6 +5870,22 @@
 				<File>elderAssets8x8</File>
 				<Index>0x2fc</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEA9F" id="Elder LH Titan Tile Lit 2">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2fd</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2fd</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2fd</Index>
+			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x2fd</Index>
@@ -5761,33 +5894,17 @@
 				<File>elderAssets8x8</File>
 				<Index>0x2fe</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEAA2" id="Elder LH Titan Tile Lit 5">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x2ff</Index>
+				<Index>0x2fe</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x2fe</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x2ff</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ff</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x2ff</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x300</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x300</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
@@ -5817,6 +5934,22 @@
 				<File>elderAssets8x8</File>
 				<Index>0x306</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEAA0" id="Elder LH Titan Tile Lit 3">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x307</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x307</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x307</Index>
+			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x307</Index>
@@ -5825,33 +5958,17 @@
 				<File>elderAssets8x8</File>
 				<Index>0x308</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xEAA3" id="Elder LH Titan Tile Lit 6">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x309</Index>
+				<Index>0x308</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x308</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x309</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x309</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x309</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x30a</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x30a</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
@@ -5881,6 +5998,22 @@
 				<File>elderAssets8x8</File>
 				<Index>0x310</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEAA1" id="Elder LH Titan Tile Lit 4">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x311</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x311</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x311</Index>
+			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x311</Index>
@@ -5889,12 +6022,180 @@
 				<File>elderAssets8x8</File>
 				<Index>0x312</Index>
 			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x312</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x312</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x313</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x314</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x315</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x316</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x317</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x318</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x319</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31a</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEAA2" id="Elder LH Titan Tile Lit 5">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31b</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31b</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31b</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31b</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31c</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31c</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31c</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31d</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31e</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x31f</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x320</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x321</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x322</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x323</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x324</Index>
+			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xEAA3" id="Elder LH Titan Tile Lit 6">
+		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x325</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x325</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x325</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x325</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x326</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x326</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x326</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x327</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x328</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x329</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x32a</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x32b</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x32c</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x32d</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x32e</Index>
+			</Texture>
 		</RandomTexture>
 	</Ground>
 	<Ground type="0xEAA4" id="Elder LH Water Tile">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x34b</Index>
+			<Index>0x367</Index>
 		</Texture>
 		<Animate dx=".5" dy=".5">Flow</Animate>
 		<BlendPriority>1</BlendPriority>
@@ -5904,7 +6205,7 @@
 	<Ground type="0xEAA5" id="Elder LH Water Tile Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x34c</Index>
+			<Index>0x368</Index>
 		</Texture>
 		<Animate dx=".5" dy=".5">Flow</Animate>
 		<BlendPriority>1</BlendPriority>
@@ -5914,7 +6215,7 @@
 	<Ground type="0xEAA6" id="Elder LH Water Tile Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x34d</Index>
+			<Index>0x369</Index>
 		</Texture>
 		<Animate dx=".5" dy=".5">Flow</Animate>
 		<BlendPriority>1</BlendPriority>
@@ -5924,7 +6225,7 @@
 	<Ground type="0xEAA7" id="Elder LH Water Tile Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x34e</Index>
+			<Index>0x36a</Index>
 		</Texture>
 		<Animate dx=".5" dy=".5">Flow</Animate>
 		<BlendPriority>1</BlendPriority>
@@ -5934,7 +6235,7 @@
 	<Ground type="0xEAA8" id="Elder LH Water Tile Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x34f</Index>
+			<Index>0x36b</Index>
 		</Texture>
 		<Animate dx=".5" dy=".5">Flow</Animate>
 		<BlendPriority>1</BlendPriority>
@@ -5944,7 +6245,7 @@
 	<Ground type="0xEAA9" id="Elder LH Water Tile Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x350</Index>
+			<Index>0x36c</Index>
 		</Texture>
 		<Animate dx=".5" dy=".5">Flow</Animate>
 		<BlendPriority>1</BlendPriority>
@@ -5954,7 +6255,7 @@
 	<Ground type="0xEAAA" id="Elder LH Water Tile Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x351</Index>
+			<Index>0x36d</Index>
 		</Texture>
 		<Animate dx=".5" dy=".5">Flow</Animate>
 		<BlendPriority>1</BlendPriority>
@@ -5964,7 +6265,7 @@
 	<Ground type="0xEB33" id="Elder Black Water">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x354</Index>
+			<Index>0x370</Index>
 		</Texture>
 		<Animate dx=".5" dy=".5">Wave</Animate>
 		<NoWalk />
@@ -5973,7 +6274,7 @@
 	<Ground type="0xEB34" id="Elder Black Water Light">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x355</Index>
+			<Index>0x371</Index>
 		</Texture>
 		<Animate dx="0.5" dy="0.5">Wave</Animate>
 		<Sink />
@@ -5983,7 +6284,7 @@
 	<Ground type="0xEB35" id="Elder Black Water Light Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x356</Index>
+			<Index>0x372</Index>
 		</Texture>
 		<Animate dx="0.5" dy="0.5">Wave</Animate>
 		<Sink />
@@ -5993,7 +6294,7 @@
 	<Ground type="0xEB36" id="Elder Black Water Light Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x357</Index>
+			<Index>0x373</Index>
 		</Texture>
 		<Animate dx="0.5" dy="0.5">Wave</Animate>
 		<Sink />
@@ -6003,7 +6304,7 @@
 	<Ground type="0xEB37" id="Elder Black Water Light Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x358</Index>
+			<Index>0x374</Index>
 		</Texture>
 		<Animate dx="0.5" dy="0.5">Wave</Animate>
 		<Sink />
@@ -6013,7 +6314,7 @@
 	<Ground type="0xEB38" id="Elder Black Water Light Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x359</Index>
+			<Index>0x375</Index>
 		</Texture>
 		<Animate dx="0.5" dy="0.5">Wave</Animate>
 		<Sink />
@@ -6023,7 +6324,7 @@
 	<Ground type="0xEB39" id="Elder Black Water Light Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x35a</Index>
+			<Index>0x376</Index>
 		</Texture>
 		<Animate dx="0.5" dy="0.5">Wave</Animate>
 		<Sink />
@@ -6033,7 +6334,7 @@
 	<Ground type="0xEB3A" id="Elder Black Water Light Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x35b</Index>
+			<Index>0x377</Index>
 		</Texture>
 		<Animate dx="0.5" dy="0.5">Wave</Animate>
 		<Sink />
@@ -6043,252 +6344,252 @@
 	<Ground type="0xE8DA" id="Elder Gothic Big Tile">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x35c</Index>
+			<Index>0x378</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x35d</Index>
+				<Index>0x26b</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x35e</Index>
+				<Index>0x26c</Index>
 			</Texture>
 		</Corner>
 	</Ground>
 	<Ground type="0xE8DB" id="Elder Gothic Big Tile Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x35f</Index>
+			<Index>0x379</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x360</Index>
+				<Index>0x26e</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x361</Index>
+				<Index>0x26f</Index>
 			</Texture>
 		</Corner>
 	</Ground>
 	<Ground type="0xE8DC" id="Elder Gothic Big Tile Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x362</Index>
+			<Index>0x37a</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x363</Index>
+				<Index>0x271</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x364</Index>
+				<Index>0x272</Index>
 			</Texture>
 		</Corner>
 	</Ground>
 	<Ground type="0xE8DD" id="Elder Gothic Big Tile Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x365</Index>
+			<Index>0x37b</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x366</Index>
+				<Index>0x274</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x367</Index>
+				<Index>0x275</Index>
 			</Texture>
 		</Corner>
 	</Ground>
 	<Ground type="0xE8DE" id="Elder Gothic Big Tile Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x368</Index>
+			<Index>0x37c</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x369</Index>
+				<Index>0x277</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x36a</Index>
+				<Index>0x278</Index>
 			</Texture>
 		</Corner>
 	</Ground>
 	<Ground type="0xE8DF" id="Elder Gothic Big Tile Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x36b</Index>
+			<Index>0x37d</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x36c</Index>
+				<Index>0x27a</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x36d</Index>
+				<Index>0x27b</Index>
 			</Texture>
 		</Corner>
 	</Ground>
 	<Ground type="0xE8E0" id="Elder Gothic Big Tile Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x36e</Index>
+			<Index>0x37e</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x36f</Index>
+				<Index>0x27d</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x370</Index>
+				<Index>0x27e</Index>
 			</Texture>
 		</Corner>
 	</Ground>
 	<Ground type="0xEB3B" id="Elder Gothic Floor Slabs">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x371</Index>
+			<Index>0x37f</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x35d</Index>
+				<Index>0x26b</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x35e</Index>
+				<Index>0x26c</Index>
 			</Texture>
 		</Corner>
 	</Ground>
 	<Ground type="0xEB3C" id="Elder Gothic Floor Slabs Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x372</Index>
+			<Index>0x380</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x360</Index>
+				<Index>0x26e</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x361</Index>
+				<Index>0x26f</Index>
 			</Texture>
 		</Corner>
 	</Ground>
 	<Ground type="0xEB3D" id="Elder Gothic Floor Slabs Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x373</Index>
+			<Index>0x381</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x363</Index>
+				<Index>0x271</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x364</Index>
+				<Index>0x272</Index>
 			</Texture>
 		</Corner>
 	</Ground>
 	<Ground type="0xEB3E" id="Elder Gothic Floor Slabs Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x374</Index>
+			<Index>0x382</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x366</Index>
+				<Index>0x274</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x367</Index>
+				<Index>0x275</Index>
 			</Texture>
 		</Corner>
 	</Ground>
 	<Ground type="0xEB3F" id="Elder Gothic Floor Slabs Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x375</Index>
+			<Index>0x383</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x369</Index>
+				<Index>0x277</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x36a</Index>
+				<Index>0x278</Index>
 			</Texture>
 		</Corner>
 	</Ground>
 	<Ground type="0xEB40" id="Elder Gothic Floor Slabs Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x376</Index>
+			<Index>0x384</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x36c</Index>
+				<Index>0x27a</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x36d</Index>
+				<Index>0x27b</Index>
 			</Texture>
 		</Corner>
 	</Ground>
 	<Ground type="0xEB41" id="Elder Gothic Floor Slabs Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x377</Index>
+			<Index>0x385</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x36f</Index>
+				<Index>0x27d</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x370</Index>
+				<Index>0x27e</Index>
 			</Texture>
 		</Corner>
 	</Ground>
@@ -6296,23 +6597,23 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x378</Index>
+				<Index>0x386</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x379</Index>
+				<Index>0x387</Index>
 			</Texture>
 		</RandomTexture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x35d</Index>
+				<Index>0x26b</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x35e</Index>
+				<Index>0x26c</Index>
 			</Texture>
 		</Corner>
 	</Ground>
@@ -6320,23 +6621,23 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x37a</Index>
+				<Index>0x388</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x37b</Index>
+				<Index>0x389</Index>
 			</Texture>
 		</RandomTexture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x360</Index>
+				<Index>0x26e</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x361</Index>
+				<Index>0x26f</Index>
 			</Texture>
 		</Corner>
 	</Ground>
@@ -6344,23 +6645,23 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x37c</Index>
+				<Index>0x38a</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x37d</Index>
+				<Index>0x38b</Index>
 			</Texture>
 		</RandomTexture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x363</Index>
+				<Index>0x271</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x364</Index>
+				<Index>0x272</Index>
 			</Texture>
 		</Corner>
 	</Ground>
@@ -6368,23 +6669,23 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x37e</Index>
+				<Index>0x38c</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x37f</Index>
+				<Index>0x38d</Index>
 			</Texture>
 		</RandomTexture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x366</Index>
+				<Index>0x274</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x367</Index>
+				<Index>0x275</Index>
 			</Texture>
 		</Corner>
 	</Ground>
@@ -6392,23 +6693,23 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x380</Index>
+				<Index>0x38e</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x381</Index>
+				<Index>0x38f</Index>
 			</Texture>
 		</RandomTexture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x369</Index>
+				<Index>0x277</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x36a</Index>
+				<Index>0x278</Index>
 			</Texture>
 		</Corner>
 	</Ground>
@@ -6416,23 +6717,23 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x382</Index>
+				<Index>0x390</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x383</Index>
+				<Index>0x391</Index>
 			</Texture>
 		</RandomTexture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x36c</Index>
+				<Index>0x27a</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x36d</Index>
+				<Index>0x27b</Index>
 			</Texture>
 		</Corner>
 	</Ground>
@@ -6440,204 +6741,45 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x384</Index>
+				<Index>0x392</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x385</Index>
+				<Index>0x393</Index>
 			</Texture>
 		</RandomTexture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x36f</Index>
+				<Index>0x27d</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x370</Index>
+				<Index>0x27e</Index>
 			</Texture>
 		</Corner>
 	</Ground>
 	<Ground type="0xE8E1" id="Elder Gothic Floor Slabs 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x386</Index>
+			<Index>0x394</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x35d</Index>
+				<Index>0x26b</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x35e</Index>
+				<Index>0x26c</Index>
 			</Texture>
 		</Corner>
 	</Ground>
 	<Ground type="0xE8E2" id="Elder Gothic Floor Slabs 3 Lit 1">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x387</Index>
-		</Texture>
-		<Edge>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x360</Index>
-			</Texture>
-		</Edge>
-		<Corner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x361</Index>
-			</Texture>
-		</Corner>
-	</Ground>
-	<Ground type="0xE8E3" id="Elder Gothic Floor Slabs 3 Lit 2">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x388</Index>
-		</Texture>
-		<Edge>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x363</Index>
-			</Texture>
-		</Edge>
-		<Corner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x364</Index>
-			</Texture>
-		</Corner>
-	</Ground>
-	<Ground type="0xE8E4" id="Elder Gothic Floor Slabs 3 Lit 3">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x389</Index>
-		</Texture>
-		<Edge>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x366</Index>
-			</Texture>
-		</Edge>
-		<Corner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x367</Index>
-			</Texture>
-		</Corner>
-	</Ground>
-	<Ground type="0xE8E5" id="Elder Gothic Floor Slabs 3 Lit 4">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x38a</Index>
-		</Texture>
-		<Edge>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x369</Index>
-			</Texture>
-		</Edge>
-		<Corner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x36a</Index>
-			</Texture>
-		</Corner>
-	</Ground>
-	<Ground type="0xE8E6" id="Elder Gothic Floor Slabs 3 Lit 5">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x38b</Index>
-		</Texture>
-		<Edge>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x36c</Index>
-			</Texture>
-		</Edge>
-		<Corner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x36d</Index>
-			</Texture>
-		</Corner>
-	</Ground>
-	<Ground type="0xE8E7" id="Elder Gothic Floor Slabs 3 Lit 6">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x38c</Index>
-		</Texture>
-		<Edge>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x36f</Index>
-			</Texture>
-		</Edge>
-		<Corner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x370</Index>
-			</Texture>
-		</Corner>
-	</Ground>
-	<Ground type="0xE8E8" id="Elder Gothic Rug">
-		<SameTypeEdgeMode />
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x38d</Index>
-		</Texture>
-		<Edge>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x38e</Index>
-			</Texture>
-		</Edge>
-		<InnerCorner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x38f</Index>
-			</Texture>
-		</InnerCorner>
-		<Corner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x390</Index>
-			</Texture>
-		</Corner>
-	</Ground>
-	<Ground type="0xE8E9" id="Elder Gothic Rug Lit 1">
-		<SameTypeEdgeMode />
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x391</Index>
-		</Texture>
-		<Edge>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x392</Index>
-			</Texture>
-		</Edge>
-		<InnerCorner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x393</Index>
-			</Texture>
-		</InnerCorner>
-		<Corner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x394</Index>
-			</Texture>
-		</Corner>
-	</Ground>
-	<Ground type="0xE8EA" id="Elder Gothic Rug Lit 2">
-		<SameTypeEdgeMode />
 		<Texture>
 			<File>elderAssets8x8</File>
 			<Index>0x395</Index>
@@ -6645,24 +6787,71 @@
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x396</Index>
+				<Index>0x26e</Index>
 			</Texture>
 		</Edge>
-		<InnerCorner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x397</Index>
-			</Texture>
-		</InnerCorner>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x398</Index>
+				<Index>0x26f</Index>
 			</Texture>
 		</Corner>
 	</Ground>
-	<Ground type="0xE8EB" id="Elder Gothic Rug Lit 3">
-		<SameTypeEdgeMode />
+	<Ground type="0xE8E3" id="Elder Gothic Floor Slabs 3 Lit 2">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x396</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x271</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x272</Index>
+			</Texture>
+		</Corner>
+	</Ground>
+	<Ground type="0xE8E4" id="Elder Gothic Floor Slabs 3 Lit 3">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x397</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x274</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x275</Index>
+			</Texture>
+		</Corner>
+	</Ground>
+	<Ground type="0xE8E5" id="Elder Gothic Floor Slabs 3 Lit 4">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x398</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x277</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x278</Index>
+			</Texture>
+		</Corner>
+	</Ground>
+	<Ground type="0xE8E6" id="Elder Gothic Floor Slabs 3 Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
 			<Index>0x399</Index>
@@ -6670,19 +6859,131 @@
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x39a</Index>
+				<Index>0x27a</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x27b</Index>
+			</Texture>
+		</Corner>
+	</Ground>
+	<Ground type="0xE8E7" id="Elder Gothic Floor Slabs 3 Lit 6">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x39a</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x27d</Index>
+			</Texture>
+		</Edge>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x27e</Index>
+			</Texture>
+		</Corner>
+	</Ground>
+	<Ground type="0xE8E8" id="Elder Gothic Rug">
+		<SameTypeEdgeMode />
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x39b</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x39c</Index>
 			</Texture>
 		</Edge>
 		<InnerCorner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x39b</Index>
+				<Index>0x39d</Index>
 			</Texture>
 		</InnerCorner>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x39c</Index>
+				<Index>0x39e</Index>
+			</Texture>
+		</Corner>
+	</Ground>
+	<Ground type="0xE8E9" id="Elder Gothic Rug Lit 1">
+		<SameTypeEdgeMode />
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x39f</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x3a0</Index>
+			</Texture>
+		</Edge>
+		<InnerCorner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x3a1</Index>
+			</Texture>
+		</InnerCorner>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x3a2</Index>
+			</Texture>
+		</Corner>
+	</Ground>
+	<Ground type="0xE8EA" id="Elder Gothic Rug Lit 2">
+		<SameTypeEdgeMode />
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x3a3</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x3a4</Index>
+			</Texture>
+		</Edge>
+		<InnerCorner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x3a5</Index>
+			</Texture>
+		</InnerCorner>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x3a6</Index>
+			</Texture>
+		</Corner>
+	</Ground>
+	<Ground type="0xE8EB" id="Elder Gothic Rug Lit 3">
+		<SameTypeEdgeMode />
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x3a7</Index>
+		</Texture>
+		<Edge>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x3a8</Index>
+			</Texture>
+		</Edge>
+		<InnerCorner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x3a9</Index>
+			</Texture>
+		</InnerCorner>
+		<Corner>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x3aa</Index>
 			</Texture>
 		</Corner>
 	</Ground>
@@ -6690,24 +6991,24 @@
 		<SameTypeEdgeMode />
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x39d</Index>
+			<Index>0x3ab</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x39e</Index>
+				<Index>0x3ac</Index>
 			</Texture>
 		</Edge>
 		<InnerCorner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x39f</Index>
+				<Index>0x3ad</Index>
 			</Texture>
 		</InnerCorner>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3a0</Index>
+				<Index>0x3ae</Index>
 			</Texture>
 		</Corner>
 	</Ground>
@@ -6715,24 +7016,24 @@
 		<SameTypeEdgeMode />
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3a1</Index>
+			<Index>0x3af</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3a2</Index>
+				<Index>0x3b0</Index>
 			</Texture>
 		</Edge>
 		<InnerCorner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3a3</Index>
+				<Index>0x3b1</Index>
 			</Texture>
 		</InnerCorner>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3a4</Index>
+				<Index>0x3b2</Index>
 			</Texture>
 		</Corner>
 	</Ground>
@@ -6740,24 +7041,24 @@
 		<SameTypeEdgeMode />
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3a5</Index>
+			<Index>0x3b3</Index>
 		</Texture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3a6</Index>
+				<Index>0x3b4</Index>
 			</Texture>
 		</Edge>
 		<InnerCorner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3a7</Index>
+				<Index>0x3b5</Index>
 			</Texture>
 		</InnerCorner>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3a8</Index>
+				<Index>0x3b6</Index>
 			</Texture>
 		</Corner>
 	</Ground>
@@ -6765,47 +7066,47 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3b9</Index>
+				<Index>0x3c7</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3b9</Index>
+				<Index>0x3c7</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3ba</Index>
+				<Index>0x3c8</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3bb</Index>
+				<Index>0x3c9</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3bc</Index>
+				<Index>0x3ca</Index>
 			</Texture>
 		</RandomTexture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3bd</Index>
+				<Index>0x3cb</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3be</Index>
+				<Index>0x3cc</Index>
 			</Texture>
 		</Corner>
 		<InnerCorner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3bf</Index>
+				<Index>0x3cd</Index>
 			</Texture>
 		</InnerCorner>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3c0</Index>
+				<Index>0x3ce</Index>
 			</Texture>
 		</Top>
 		<TopAnimate dx=".2" dy=".2">Wave</TopAnimate>
@@ -6816,47 +7117,47 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3c1</Index>
+				<Index>0x3cf</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3c1</Index>
+				<Index>0x3cf</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3c2</Index>
+				<Index>0x3d0</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3c3</Index>
+				<Index>0x3d1</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3c4</Index>
+				<Index>0x3d2</Index>
 			</Texture>
 		</RandomTexture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3c5</Index>
+				<Index>0x3d3</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3c6</Index>
+				<Index>0x3d4</Index>
 			</Texture>
 		</Corner>
 		<InnerCorner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3c7</Index>
+				<Index>0x3d5</Index>
 			</Texture>
 		</InnerCorner>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3c8</Index>
+				<Index>0x3d6</Index>
 			</Texture>
 		</Top>
 		<TopAnimate dx=".2" dy=".2">Wave</TopAnimate>
@@ -6867,47 +7168,47 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3c9</Index>
+				<Index>0x3d7</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3c9</Index>
+				<Index>0x3d7</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3ca</Index>
+				<Index>0x3d8</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3cb</Index>
+				<Index>0x3d9</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3cc</Index>
+				<Index>0x3da</Index>
 			</Texture>
 		</RandomTexture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3cd</Index>
+				<Index>0x3db</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3ce</Index>
+				<Index>0x3dc</Index>
 			</Texture>
 		</Corner>
 		<InnerCorner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3cf</Index>
+				<Index>0x3dd</Index>
 			</Texture>
 		</InnerCorner>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3d0</Index>
+				<Index>0x3de</Index>
 			</Texture>
 		</Top>
 		<TopAnimate dx=".2" dy=".2">Wave</TopAnimate>
@@ -6918,47 +7219,47 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3d1</Index>
+				<Index>0x3df</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3d1</Index>
+				<Index>0x3df</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3d2</Index>
+				<Index>0x3e0</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3d3</Index>
+				<Index>0x3e1</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3d4</Index>
+				<Index>0x3e2</Index>
 			</Texture>
 		</RandomTexture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3d5</Index>
+				<Index>0x3e3</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3d6</Index>
+				<Index>0x3e4</Index>
 			</Texture>
 		</Corner>
 		<InnerCorner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3d7</Index>
+				<Index>0x3e5</Index>
 			</Texture>
 		</InnerCorner>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3d8</Index>
+				<Index>0x3e6</Index>
 			</Texture>
 		</Top>
 		<TopAnimate dx=".2" dy=".2">Wave</TopAnimate>
@@ -6969,47 +7270,47 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3d9</Index>
+				<Index>0x3e7</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3d9</Index>
+				<Index>0x3e7</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3da</Index>
+				<Index>0x3e8</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3db</Index>
+				<Index>0x3e9</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3dc</Index>
+				<Index>0x3ea</Index>
 			</Texture>
 		</RandomTexture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3dd</Index>
+				<Index>0x3eb</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3de</Index>
+				<Index>0x3ec</Index>
 			</Texture>
 		</Corner>
 		<InnerCorner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3df</Index>
+				<Index>0x3ed</Index>
 			</Texture>
 		</InnerCorner>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3e0</Index>
+				<Index>0x3ee</Index>
 			</Texture>
 		</Top>
 		<TopAnimate dx=".2" dy=".2">Wave</TopAnimate>
@@ -7020,47 +7321,47 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3e1</Index>
+				<Index>0x3ef</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3e1</Index>
+				<Index>0x3ef</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3e2</Index>
+				<Index>0x3f0</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3e3</Index>
+				<Index>0x3f1</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3e4</Index>
+				<Index>0x3f2</Index>
 			</Texture>
 		</RandomTexture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3e5</Index>
+				<Index>0x3f3</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3e6</Index>
+				<Index>0x3f4</Index>
 			</Texture>
 		</Corner>
 		<InnerCorner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3e7</Index>
+				<Index>0x3f5</Index>
 			</Texture>
 		</InnerCorner>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3e8</Index>
+				<Index>0x3f6</Index>
 			</Texture>
 		</Top>
 		<TopAnimate dx=".2" dy=".2">Wave</TopAnimate>
@@ -7071,47 +7372,47 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3e9</Index>
+				<Index>0x3f7</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3e9</Index>
+				<Index>0x3f7</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3ea</Index>
+				<Index>0x3f8</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3eb</Index>
+				<Index>0x3f9</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3ec</Index>
+				<Index>0x3fa</Index>
 			</Texture>
 		</RandomTexture>
 		<Edge>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3ed</Index>
+				<Index>0x3fb</Index>
 			</Texture>
 		</Edge>
 		<Corner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3ee</Index>
+				<Index>0x3fc</Index>
 			</Texture>
 		</Corner>
 		<InnerCorner>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3ef</Index>
+				<Index>0x3fd</Index>
 			</Texture>
 		</InnerCorner>
 		<Top>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x3f0</Index>
+				<Index>0x3fe</Index>
 			</Texture>
 		</Top>
 		<TopAnimate dx=".2" dy=".2">Wave</TopAnimate>
@@ -7121,105 +7422,105 @@
 	<Ground type="0xE823" id="Elder Brown Lines">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3f4</Index>
+			<Index>0x402</Index>
 		</Texture>
 		<BlendPriority>14</BlendPriority>
 	</Ground>
 	<Ground type="0xE824" id="Elder Brown Lines Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3f5</Index>
+			<Index>0x403</Index>
 		</Texture>
 		<BlendPriority>14</BlendPriority>
 	</Ground>
 	<Ground type="0xE825" id="Elder Brown Lines Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3f6</Index>
+			<Index>0x404</Index>
 		</Texture>
 		<BlendPriority>14</BlendPriority>
 	</Ground>
 	<Ground type="0xE826" id="Elder Brown Lines Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3f7</Index>
+			<Index>0x405</Index>
 		</Texture>
 		<BlendPriority>14</BlendPriority>
 	</Ground>
 	<Ground type="0xE827" id="Elder Brown Lines Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3f8</Index>
+			<Index>0x406</Index>
 		</Texture>
 		<BlendPriority>14</BlendPriority>
 	</Ground>
 	<Ground type="0xE828" id="Elder Brown Lines Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3f9</Index>
+			<Index>0x407</Index>
 		</Texture>
 		<BlendPriority>14</BlendPriority>
 	</Ground>
 	<Ground type="0xE829" id="Elder Brown Lines Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3fa</Index>
+			<Index>0x408</Index>
 		</Texture>
 		<BlendPriority>14</BlendPriority>
 	</Ground>
 	<Ground type="0xE831" id="Elder Light Sand">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3fb</Index>
+			<Index>0x409</Index>
 		</Texture>
 		<BlendPriority>2</BlendPriority>
 	</Ground>
 	<Ground type="0xE832" id="Elder Light Sand Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3fc</Index>
+			<Index>0x40a</Index>
 		</Texture>
 		<BlendPriority>2</BlendPriority>
 	</Ground>
 	<Ground type="0xE833" id="Elder Light Sand Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3fd</Index>
+			<Index>0x40b</Index>
 		</Texture>
 		<BlendPriority>2</BlendPriority>
 	</Ground>
 	<Ground type="0xE834" id="Elder Light Sand Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3fe</Index>
+			<Index>0x40c</Index>
 		</Texture>
 		<BlendPriority>2</BlendPriority>
 	</Ground>
 	<Ground type="0xE835" id="Elder Light Sand Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x3ff</Index>
+			<Index>0x40d</Index>
 		</Texture>
 		<BlendPriority>2</BlendPriority>
 	</Ground>
 	<Ground type="0xE836" id="Elder Light Sand Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x400</Index>
+			<Index>0x40e</Index>
 		</Texture>
 		<BlendPriority>2</BlendPriority>
 	</Ground>
 	<Ground type="0xE837" id="Elder Light Sand Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x401</Index>
+			<Index>0x40f</Index>
 		</Texture>
 		<BlendPriority>2</BlendPriority>
 	</Ground>
 	<Ground type="0xE838" id="Elder Shallow Water">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x402</Index>
+			<Index>0x410</Index>
 		</Texture>
 		<BlendPriority>14</BlendPriority>
 		<Sink />
@@ -7228,7 +7529,7 @@
 	<Ground type="0xE839" id="Elder Shallow Water Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x403</Index>
+			<Index>0x411</Index>
 		</Texture>
 		<BlendPriority>14</BlendPriority>
 		<Sink />
@@ -7237,7 +7538,7 @@
 	<Ground type="0xE83A" id="Elder Shallow Water Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x404</Index>
+			<Index>0x412</Index>
 		</Texture>
 		<BlendPriority>14</BlendPriority>
 		<Sink />
@@ -7246,7 +7547,7 @@
 	<Ground type="0xE83B" id="Elder Shallow Water Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x405</Index>
+			<Index>0x413</Index>
 		</Texture>
 		<BlendPriority>14</BlendPriority>
 		<Sink />
@@ -7255,7 +7556,7 @@
 	<Ground type="0xE83C" id="Elder Shallow Water Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x406</Index>
+			<Index>0x414</Index>
 		</Texture>
 		<BlendPriority>14</BlendPriority>
 		<Sink />
@@ -7264,7 +7565,7 @@
 	<Ground type="0xE83D" id="Elder Shallow Water Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x407</Index>
+			<Index>0x415</Index>
 		</Texture>
 		<BlendPriority>14</BlendPriority>
 		<Sink />
@@ -7273,7 +7574,7 @@
 	<Ground type="0xE83E" id="Elder Shallow Water Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x408</Index>
+			<Index>0x416</Index>
 		</Texture>
 		<BlendPriority>14</BlendPriority>
 		<Sink />
@@ -7282,133 +7583,91 @@
 	<Ground type="0xE9A6" id="Elder Arena Dirt">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x40a</Index>
+			<Index>0x418</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9A7" id="Elder Arena Dirt Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x40b</Index>
+			<Index>0x419</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9A8" id="Elder Arena Dirt Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x40c</Index>
+			<Index>0x41a</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9A9" id="Elder Arena Dirt Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x40d</Index>
+			<Index>0x41b</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9AA" id="Elder Arena Dirt Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x40e</Index>
+			<Index>0x41c</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9AB" id="Elder Arena Dirt Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x40f</Index>
+			<Index>0x41d</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9AC" id="Elder Arena Dirt Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x410</Index>
+			<Index>0x41e</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9AD" id="Elder Castle Stone Floor Tile">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x411</Index>
+			<Index>0x41f</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9AE" id="Elder Castle Stone Floor Tile Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x412</Index>
+			<Index>0x420</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9AF" id="Elder Castle Stone Floor Tile Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x413</Index>
+			<Index>0x421</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9B0" id="Elder Castle Stone Floor Tile Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x414</Index>
+			<Index>0x422</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9B1" id="Elder Castle Stone Floor Tile Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x415</Index>
+			<Index>0x423</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9B2" id="Elder Castle Stone Floor Tile Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x416</Index>
+			<Index>0x424</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9B3" id="Elder Castle Stone Floor Tile Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x417</Index>
-		</Texture>
-	</Ground>
-	<Ground type="0xE9B4" id="Elder Dark Cobblestone">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x418</Index>
-		</Texture>
-	</Ground>
-	<Ground type="0xE9B5" id="Elder Dark Cobblestone Lit 1">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x419</Index>
-		</Texture>
-	</Ground>
-	<Ground type="0xE9B6" id="Elder Dark Cobblestone Lit 2">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x41a</Index>
-		</Texture>
-	</Ground>
-	<Ground type="0xE9B7" id="Elder Dark Cobblestone Lit 3">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x41b</Index>
-		</Texture>
-	</Ground>
-	<Ground type="0xE9B8" id="Elder Dark Cobblestone Lit 4">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x41c</Index>
-		</Texture>
-	</Ground>
-	<Ground type="0xE9B9" id="Elder Dark Cobblestone Lit 5">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x41d</Index>
-		</Texture>
-	</Ground>
-	<Ground type="0xE9BA" id="Elder Dark Cobblestone Lit 6">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x41e</Index>
+			<Index>0x425</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9BB" id="Elder Dark Grass">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x41f</Index>
+			<Index>0x426</Index>
 		</Texture>
 		<BlendPriority>7</BlendPriority>
 		<RandomOffset />
@@ -7416,7 +7675,7 @@
 	<Ground type="0xE9BC" id="Elder Dark Grass Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x420</Index>
+			<Index>0x427</Index>
 		</Texture>
 		<BlendPriority>7</BlendPriority>
 		<RandomOffset />
@@ -7424,7 +7683,7 @@
 	<Ground type="0xE9BD" id="Elder Dark Grass Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x421</Index>
+			<Index>0x428</Index>
 		</Texture>
 		<BlendPriority>7</BlendPriority>
 		<RandomOffset />
@@ -7432,7 +7691,7 @@
 	<Ground type="0xE9BE" id="Elder Dark Grass Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x422</Index>
+			<Index>0x429</Index>
 		</Texture>
 		<BlendPriority>7</BlendPriority>
 		<RandomOffset />
@@ -7440,7 +7699,7 @@
 	<Ground type="0xE9BF" id="Elder Dark Grass Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x423</Index>
+			<Index>0x42a</Index>
 		</Texture>
 		<BlendPriority>7</BlendPriority>
 		<RandomOffset />
@@ -7448,7 +7707,7 @@
 	<Ground type="0xE9C0" id="Elder Dark Grass Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x424</Index>
+			<Index>0x42b</Index>
 		</Texture>
 		<BlendPriority>7</BlendPriority>
 		<RandomOffset />
@@ -7456,7 +7715,7 @@
 	<Ground type="0xE9C1" id="Elder Dark Grass Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x425</Index>
+			<Index>0x42c</Index>
 		</Texture>
 		<BlendPriority>7</BlendPriority>
 		<RandomOffset />
@@ -7464,96 +7723,96 @@
 	<Ground type="0xE807" id="Elder Gold Tile">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x426</Index>
+			<Index>0x42d</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE808" id="Elder Gold Tile Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x427</Index>
+			<Index>0x42e</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE809" id="Elder Gold Tile Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x428</Index>
+			<Index>0x42f</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE80A" id="Elder Gold Tile Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x429</Index>
+			<Index>0x430</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE80B" id="Elder Gold Tile Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x42a</Index>
+			<Index>0x431</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE80C" id="Elder Gold Tile Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x42b</Index>
+			<Index>0x432</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE80D" id="Elder Gold Tile Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x42c</Index>
+			<Index>0x433</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9C2" id="Elder Green BigSmall Squares">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x42d</Index>
+			<Index>0x434</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9C3" id="Elder Green BigSmall Squares Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x42e</Index>
+			<Index>0x435</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9C4" id="Elder Green BigSmall Squares Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x42f</Index>
+			<Index>0x436</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9C5" id="Elder Green BigSmall Squares Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x430</Index>
+			<Index>0x437</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9C6" id="Elder Green BigSmall Squares Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x431</Index>
+			<Index>0x438</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9C7" id="Elder Green BigSmall Squares Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x432</Index>
+			<Index>0x439</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9C8" id="Elder Green BigSmall Squares Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x433</Index>
+			<Index>0x43a</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9C9" id="Elder Oryx Room">
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x434</Index>
+				<Index>0x43b</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x435</Index>
+				<Index>0x43c</Index>
 			</Texture>
 		</RandomTexture>
 	</Ground>
@@ -7561,11 +7820,11 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x436</Index>
+				<Index>0x43d</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x437</Index>
+				<Index>0x43e</Index>
 			</Texture>
 		</RandomTexture>
 	</Ground>
@@ -7573,11 +7832,11 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x438</Index>
+				<Index>0x43f</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x439</Index>
+				<Index>0x440</Index>
 			</Texture>
 		</RandomTexture>
 	</Ground>
@@ -7585,189 +7844,16 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x43a</Index>
+				<Index>0x441</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x43b</Index>
+				<Index>0x442</Index>
 			</Texture>
 		</RandomTexture>
 	</Ground>
 	<Ground type="0xE9CD" id="Elder Oryx Room Lit 4">
 		<RandomTexture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x43c</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x43d</Index>
-			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xE9CE" id="Elder Oryx Room Lit 5">
-		<RandomTexture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x43e</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x43f</Index>
-			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xE9CF" id="Elder Oryx Room Lit 6">
-		<RandomTexture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x440</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x441</Index>
-			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xE9D0" id="Elder SpiderDirt">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x25c</Index>
-		</Texture>
-		<Edge>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x35d</Index>
-			</Texture>
-		</Edge>
-		<Corner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x35e</Index>
-			</Texture>
-		</Corner>
-		<RandomOffset />
-	</Ground>
-	<Ground type="0xE9D1" id="Elder SpiderDirt Lit 1">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x25d</Index>
-		</Texture>
-		<Edge>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x360</Index>
-			</Texture>
-		</Edge>
-		<Corner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x361</Index>
-			</Texture>
-		</Corner>
-		<RandomOffset />
-	</Ground>
-	<Ground type="0xE9D2" id="Elder SpiderDirt Lit 2">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x25e</Index>
-		</Texture>
-		<Edge>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x363</Index>
-			</Texture>
-		</Edge>
-		<Corner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x364</Index>
-			</Texture>
-		</Corner>
-		<RandomOffset />
-	</Ground>
-	<Ground type="0xE9D3" id="Elder SpiderDirt Lit 3">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x25f</Index>
-		</Texture>
-		<Edge>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x366</Index>
-			</Texture>
-		</Edge>
-		<Corner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x367</Index>
-			</Texture>
-		</Corner>
-		<RandomOffset />
-	</Ground>
-	<Ground type="0xE9D4" id="Elder SpiderDirt Lit 4">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x260</Index>
-		</Texture>
-		<Edge>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x369</Index>
-			</Texture>
-		</Edge>
-		<Corner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x36a</Index>
-			</Texture>
-		</Corner>
-		<RandomOffset />
-	</Ground>
-	<Ground type="0xE9D5" id="Elder SpiderDirt Lit 5">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x261</Index>
-		</Texture>
-		<Edge>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x36c</Index>
-			</Texture>
-		</Edge>
-		<Corner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x36d</Index>
-			</Texture>
-		</Corner>
-		<RandomOffset />
-	</Ground>
-	<Ground type="0xE9D6" id="Elder SpiderDirt Lit 6">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x262</Index>
-		</Texture>
-		<Edge>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x36f</Index>
-			</Texture>
-		</Edge>
-		<Corner>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x370</Index>
-			</Texture>
-		</Corner>
-		<RandomOffset />
-	</Ground>
-	<Ground type="0xE9D7" id="Elder Tutorial Wood Floor">
-		<RandomTexture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x442</Index>
-			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x443</Index>
@@ -7778,7 +7864,7 @@
 			</Texture>
 		</RandomTexture>
 	</Ground>
-	<Ground type="0xE9D8" id="Elder Tutorial Wood Floor Lit 1">
+	<Ground type="0xE9CE" id="Elder Oryx Room Lit 5">
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
@@ -7788,18 +7874,22 @@
 				<File>elderAssets8x8</File>
 				<Index>0x446</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xE9CF" id="Elder Oryx Room Lit 6">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x447</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xE9D9" id="Elder Tutorial Wood Floor Lit 2">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x448</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xE9D7" id="Elder Tutorial Wood Floor">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x449</Index>
@@ -7808,14 +7898,14 @@
 				<File>elderAssets8x8</File>
 				<Index>0x44a</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xE9DA" id="Elder Tutorial Wood Floor Lit 3">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x44b</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xE9D8" id="Elder Tutorial Wood Floor Lit 1">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x44c</Index>
@@ -7824,14 +7914,14 @@
 				<File>elderAssets8x8</File>
 				<Index>0x44d</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xE9DB" id="Elder Tutorial Wood Floor Lit 4">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x44e</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xE9D9" id="Elder Tutorial Wood Floor Lit 2">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x44f</Index>
@@ -7840,14 +7930,14 @@
 				<File>elderAssets8x8</File>
 				<Index>0x450</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xE9DC" id="Elder Tutorial Wood Floor Lit 5">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x451</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xE9DA" id="Elder Tutorial Wood Floor Lit 3">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x452</Index>
@@ -7856,14 +7946,14 @@
 				<File>elderAssets8x8</File>
 				<Index>0x453</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xE9DD" id="Elder Tutorial Wood Floor Lit 6">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x454</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xE9DB" id="Elder Tutorial Wood Floor Lit 4">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x455</Index>
@@ -7872,14 +7962,14 @@
 				<File>elderAssets8x8</File>
 				<Index>0x456</Index>
 			</Texture>
-		</RandomTexture>
-	</Ground>
-	<Ground type="0xE9DE" id="Elder shtrs Bridge">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x457</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xE9DC" id="Elder Tutorial Wood Floor Lit 5">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x458</Index>
@@ -7892,15 +7982,14 @@
 				<File>elderAssets8x8</File>
 				<Index>0x45a</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xE9DD" id="Elder Tutorial Wood Floor Lit 6">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x45b</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9DF" id="Elder shtrs Bridge Lit 1">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x45c</Index>
@@ -7909,6 +7998,10 @@
 				<File>elderAssets8x8</File>
 				<Index>0x45d</Index>
 			</Texture>
+		</RandomTexture>
+	</Ground>
+	<Ground type="0xE9DE" id="Elder shtrs Bridge">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x45e</Index>
@@ -7921,11 +8014,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x460</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9E0" id="Elder shtrs Bridge Lit 2">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x461</Index>
@@ -7934,6 +8022,11 @@
 				<File>elderAssets8x8</File>
 				<Index>0x462</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9DF" id="Elder shtrs Bridge Lit 1">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x463</Index>
@@ -7946,11 +8039,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x465</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9E1" id="Elder shtrs Bridge Lit 3">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x466</Index>
@@ -7959,6 +8047,11 @@
 				<File>elderAssets8x8</File>
 				<Index>0x467</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9E0" id="Elder shtrs Bridge Lit 2">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x468</Index>
@@ -7971,11 +8064,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x46a</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9E2" id="Elder shtrs Bridge Lit 4">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x46b</Index>
@@ -7984,6 +8072,11 @@
 				<File>elderAssets8x8</File>
 				<Index>0x46c</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9E1" id="Elder shtrs Bridge Lit 3">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x46d</Index>
@@ -7996,11 +8089,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x46f</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9E3" id="Elder shtrs Bridge Lit 5">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x470</Index>
@@ -8009,6 +8097,11 @@
 				<File>elderAssets8x8</File>
 				<Index>0x471</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9E2" id="Elder shtrs Bridge Lit 4">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x472</Index>
@@ -8021,11 +8114,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x474</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9E4" id="Elder shtrs Bridge Lit 6">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x475</Index>
@@ -8034,6 +8122,11 @@
 				<File>elderAssets8x8</File>
 				<Index>0x476</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9E3" id="Elder shtrs Bridge Lit 5">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x477</Index>
@@ -8046,11 +8139,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x479</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9E5" id="Elder shtrs Disaster Floor">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x47a</Index>
@@ -8059,6 +8147,11 @@
 				<File>elderAssets8x8</File>
 				<Index>0x47b</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9E4" id="Elder shtrs Bridge Lit 6">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x47c</Index>
@@ -8067,11 +8160,6 @@
 				<File>elderAssets8x8</File>
 				<Index>0x47d</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9E6" id="Elder shtrs Disaster Floor Lit 1">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x47e</Index>
@@ -8084,15 +8172,15 @@
 				<File>elderAssets8x8</File>
 				<Index>0x480</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9E5" id="Elder shtrs Disaster Floor">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x481</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9E7" id="Elder shtrs Disaster Floor Lit 2">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x482</Index>
@@ -8105,15 +8193,15 @@
 				<File>elderAssets8x8</File>
 				<Index>0x484</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9E6" id="Elder shtrs Disaster Floor Lit 1">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x485</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9E8" id="Elder shtrs Disaster Floor Lit 3">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x486</Index>
@@ -8126,15 +8214,15 @@
 				<File>elderAssets8x8</File>
 				<Index>0x488</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9E7" id="Elder shtrs Disaster Floor Lit 2">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x489</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9E9" id="Elder shtrs Disaster Floor Lit 4">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x48a</Index>
@@ -8147,15 +8235,15 @@
 				<File>elderAssets8x8</File>
 				<Index>0x48c</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9E8" id="Elder shtrs Disaster Floor Lit 3">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x48d</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9EA" id="Elder shtrs Disaster Floor Lit 5">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x48e</Index>
@@ -8168,15 +8256,15 @@
 				<File>elderAssets8x8</File>
 				<Index>0x490</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9E9" id="Elder shtrs Disaster Floor Lit 4">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x491</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9EB" id="Elder shtrs Disaster Floor Lit 6">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x492</Index>
@@ -8189,25 +8277,19 @@
 				<File>elderAssets8x8</File>
 				<Index>0x494</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9EA" id="Elder shtrs Disaster Floor Lit 5">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x495</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9EC" id="Elder shtrs Pure Evil">
-		<Texture>
-			<File>elderAssets8x8</File>
-			<Index>0x496</Index>
-		</Texture>
-		<Animate dx=".35">Flow</Animate>
-		<RandomOffset />
-		<NoWalk />
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9ED" id="Elder shtrs Shattered Floor">
-		<RandomTexture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x496</Index>
+			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x497</Index>
@@ -8216,6 +8298,11 @@
 				<File>elderAssets8x8</File>
 				<Index>0x498</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9EB" id="Elder shtrs Disaster Floor Lit 6">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x499</Index>
@@ -8232,19 +8319,25 @@
 				<File>elderAssets8x8</File>
 				<Index>0x49c</Index>
 			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x49d</Index>
-			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9EC" id="Elder shtrs Pure Evil">
+		<Texture>
+			<File>elderAssets8x8</File>
+			<Index>0x49d</Index>
+		</Texture>
+		<Animate dx=".35">Flow</Animate>
+		<RandomOffset />
+		<NoWalk />
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9ED" id="Elder shtrs Shattered Floor">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x49e</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9EE" id="Elder shtrs Shattered Floor Lit 1">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x49f</Index>
@@ -8273,15 +8366,15 @@
 				<File>elderAssets8x8</File>
 				<Index>0x4a5</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9EE" id="Elder shtrs Shattered Floor Lit 1">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x4a6</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9EF" id="Elder shtrs Shattered Floor Lit 2">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x4a7</Index>
@@ -8310,15 +8403,15 @@
 				<File>elderAssets8x8</File>
 				<Index>0x4ad</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9EF" id="Elder shtrs Shattered Floor Lit 2">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x4ae</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9F0" id="Elder shtrs Shattered Floor Lit 3">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x4af</Index>
@@ -8347,15 +8440,15 @@
 				<File>elderAssets8x8</File>
 				<Index>0x4b5</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9F0" id="Elder shtrs Shattered Floor Lit 3">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x4b6</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9F1" id="Elder shtrs Shattered Floor Lit 4">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x4b7</Index>
@@ -8384,15 +8477,15 @@
 				<File>elderAssets8x8</File>
 				<Index>0x4bd</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9F1" id="Elder shtrs Shattered Floor Lit 4">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x4be</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9F2" id="Elder shtrs Shattered Floor Lit 5">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x4bf</Index>
@@ -8421,15 +8514,15 @@
 				<File>elderAssets8x8</File>
 				<Index>0x4c5</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9F2" id="Elder shtrs Shattered Floor Lit 5">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x4c6</Index>
 			</Texture>
-		</RandomTexture>
-		<BlendPriority>1</BlendPriority>
-	</Ground>
-	<Ground type="0xE9F3" id="Elder shtrs Shattered Floor Lit 6">
-		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x4c7</Index>
@@ -8458,9 +8551,42 @@
 				<File>elderAssets8x8</File>
 				<Index>0x4cd</Index>
 			</Texture>
+		</RandomTexture>
+		<BlendPriority>1</BlendPriority>
+	</Ground>
+	<Ground type="0xE9F3" id="Elder shtrs Shattered Floor Lit 6">
+		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
 				<Index>0x4ce</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x4cf</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x4d0</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x4d1</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x4d2</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x4d3</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x4d4</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
+				<Index>0x4d5</Index>
 			</Texture>
 		</RandomTexture>
 		<BlendPriority>1</BlendPriority>
@@ -8468,611 +8594,611 @@
 	<Ground type="0xE9F4" id="Elder shtrs broken stair 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4cf</Index>
+			<Index>0x4d6</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9F5" id="Elder shtrs broken stair 1 Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4d0</Index>
+			<Index>0x4d7</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9F6" id="Elder shtrs broken stair 1 Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4d1</Index>
+			<Index>0x4d8</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9F7" id="Elder shtrs broken stair 1 Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4d2</Index>
+			<Index>0x4d9</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9F8" id="Elder shtrs broken stair 1 Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4d3</Index>
+			<Index>0x4da</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9F9" id="Elder shtrs broken stair 1 Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4d4</Index>
+			<Index>0x4db</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9FA" id="Elder shtrs broken stair 1 Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4d5</Index>
+			<Index>0x4dc</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9FB" id="Elder shtrs broken stair 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4d6</Index>
+			<Index>0x4dd</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9FC" id="Elder shtrs broken stair 2 Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4d7</Index>
+			<Index>0x4de</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9FD" id="Elder shtrs broken stair 2 Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4d8</Index>
+			<Index>0x4df</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9FE" id="Elder shtrs broken stair 2 Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4d9</Index>
+			<Index>0x4e0</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE9FF" id="Elder shtrs broken stair 2 Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4da</Index>
+			<Index>0x4e1</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA00" id="Elder shtrs broken stair 2 Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4db</Index>
+			<Index>0x4e2</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA01" id="Elder shtrs broken stair 2 Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4dc</Index>
+			<Index>0x4e3</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA02" id="Elder shtrs broken stair 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4dd</Index>
+			<Index>0x4e4</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA03" id="Elder shtrs broken stair 3 Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4de</Index>
+			<Index>0x4e5</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA04" id="Elder shtrs broken stair 3 Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4df</Index>
+			<Index>0x4e6</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA05" id="Elder shtrs broken stair 3 Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4e0</Index>
+			<Index>0x4e7</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA06" id="Elder shtrs broken stair 3 Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4e1</Index>
+			<Index>0x4e8</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA07" id="Elder shtrs broken stair 3 Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4e2</Index>
+			<Index>0x4e9</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA08" id="Elder shtrs broken stair 3 Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4e3</Index>
+			<Index>0x4ea</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA09" id="Elder shtrs broken stair 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4e4</Index>
+			<Index>0x4eb</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA0A" id="Elder shtrs broken stair 4 Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4e5</Index>
+			<Index>0x4ec</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA0B" id="Elder shtrs broken stair 4 Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4e6</Index>
+			<Index>0x4ed</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA0C" id="Elder shtrs broken stair 4 Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4e7</Index>
+			<Index>0x4ee</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA0D" id="Elder shtrs broken stair 4 Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4e8</Index>
+			<Index>0x4ef</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA0E" id="Elder shtrs broken stair 4 Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4e9</Index>
+			<Index>0x4f0</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA0F" id="Elder shtrs broken stair 4 Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4ea</Index>
+			<Index>0x4f1</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA10" id="Elder shtrs broken stair 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4eb</Index>
+			<Index>0x4f2</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA11" id="Elder shtrs broken stair 5 Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4ec</Index>
+			<Index>0x4f3</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA12" id="Elder shtrs broken stair 5 Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4ed</Index>
+			<Index>0x4f4</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA13" id="Elder shtrs broken stair 5 Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4ee</Index>
+			<Index>0x4f5</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA14" id="Elder shtrs broken stair 5 Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4ef</Index>
+			<Index>0x4f6</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA15" id="Elder shtrs broken stair 5 Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4f0</Index>
+			<Index>0x4f7</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA16" id="Elder shtrs broken stair 5 Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4f1</Index>
+			<Index>0x4f8</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA17" id="Elder shtrs broken stair 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4f2</Index>
+			<Index>0x4f9</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA18" id="Elder shtrs broken stair 6 Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4f3</Index>
+			<Index>0x4fa</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA19" id="Elder shtrs broken stair 6 Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4f4</Index>
+			<Index>0x4fb</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA1A" id="Elder shtrs broken stair 6 Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4f5</Index>
+			<Index>0x4fc</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA1B" id="Elder shtrs broken stair 6 Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4f6</Index>
+			<Index>0x4fd</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA1C" id="Elder shtrs broken stair 6 Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4f7</Index>
+			<Index>0x4fe</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA1D" id="Elder shtrs broken stair 6 Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4f8</Index>
+			<Index>0x4ff</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA1E" id="Elder shtrs broken stair 7">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4f9</Index>
+			<Index>0x500</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA1F" id="Elder shtrs broken stair 7 Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4fa</Index>
+			<Index>0x501</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA20" id="Elder shtrs broken stair 7 Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4fb</Index>
+			<Index>0x502</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA21" id="Elder shtrs broken stair 7 Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4fc</Index>
+			<Index>0x503</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA22" id="Elder shtrs broken stair 7 Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4fd</Index>
+			<Index>0x504</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA23" id="Elder shtrs broken stair 7 Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4fe</Index>
+			<Index>0x505</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA24" id="Elder shtrs broken stair 7 Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x4ff</Index>
+			<Index>0x506</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA25" id="Elder shtrs broken stair 8">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x500</Index>
+			<Index>0x507</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA26" id="Elder shtrs broken stair 8 Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x501</Index>
+			<Index>0x508</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA27" id="Elder shtrs broken stair 8 Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x502</Index>
+			<Index>0x509</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA28" id="Elder shtrs broken stair 8 Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x503</Index>
+			<Index>0x50a</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA29" id="Elder shtrs broken stair 8 Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x504</Index>
+			<Index>0x50b</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA2A" id="Elder shtrs broken stair 8 Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x505</Index>
+			<Index>0x50c</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA2B" id="Elder shtrs broken stair 8 Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x506</Index>
+			<Index>0x50d</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA2C" id="Elder shtrs broken stair 9">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x507</Index>
+			<Index>0x50e</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA2D" id="Elder shtrs broken stair 9 Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x508</Index>
+			<Index>0x50f</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA2E" id="Elder shtrs broken stair 9 Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x509</Index>
+			<Index>0x510</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA2F" id="Elder shtrs broken stair 9 Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x50a</Index>
+			<Index>0x511</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA30" id="Elder shtrs broken stair 9 Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x50b</Index>
+			<Index>0x512</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA31" id="Elder shtrs broken stair 9 Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x50c</Index>
+			<Index>0x513</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xEA32" id="Elder shtrs broken stair 9 Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x50d</Index>
+			<Index>0x514</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE8F6" id="Elder Brown Closed">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x528</Index>
+			<Index>0x52f</Index>
 		</Texture>
 		<Color>0x815027</Color>
 	</Ground>
 	<Ground type="0xE8F7" id="Elder Brown Closed Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x529</Index>
+			<Index>0x530</Index>
 		</Texture>
 		<Color>0x815027</Color>
 	</Ground>
 	<Ground type="0xE8F8" id="Elder Brown Closed Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x52a</Index>
+			<Index>0x531</Index>
 		</Texture>
 		<Color>0x815027</Color>
 	</Ground>
 	<Ground type="0xE8F9" id="Elder Brown Closed Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x52b</Index>
+			<Index>0x532</Index>
 		</Texture>
 		<Color>0x815027</Color>
 	</Ground>
 	<Ground type="0xE8FA" id="Elder Brown Closed Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x52c</Index>
+			<Index>0x533</Index>
 		</Texture>
 		<Color>0x815027</Color>
 	</Ground>
 	<Ground type="0xE8FB" id="Elder Brown Closed Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x52d</Index>
+			<Index>0x534</Index>
 		</Texture>
 		<Color>0x815027</Color>
 	</Ground>
 	<Ground type="0xE8FC" id="Elder Brown Closed Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x52e</Index>
+			<Index>0x535</Index>
 		</Texture>
 		<Color>0x815027</Color>
 	</Ground>
 	<Ground type="0xE8FD" id="Elder Brown Closed Broken 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x52f</Index>
+			<Index>0x536</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE8FE" id="Elder Brown Closed Broken 1 Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x530</Index>
+			<Index>0x537</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE8FF" id="Elder Brown Closed Broken 1 Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x531</Index>
+			<Index>0x538</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE900" id="Elder Brown Closed Broken 1 Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x532</Index>
+			<Index>0x539</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE901" id="Elder Brown Closed Broken 1 Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x533</Index>
+			<Index>0x53a</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE902" id="Elder Brown Closed Broken 1 Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x534</Index>
+			<Index>0x53b</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE903" id="Elder Brown Closed Broken 1 Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x535</Index>
+			<Index>0x53c</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE904" id="Elder Brown Closed Broken 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x536</Index>
+			<Index>0x53d</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE905" id="Elder Brown Closed Broken 2 Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x537</Index>
+			<Index>0x53e</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE906" id="Elder Brown Closed Broken 2 Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x538</Index>
+			<Index>0x53f</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE907" id="Elder Brown Closed Broken 2 Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x539</Index>
+			<Index>0x540</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE908" id="Elder Brown Closed Broken 2 Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x53a</Index>
+			<Index>0x541</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE909" id="Elder Brown Closed Broken 2 Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x53b</Index>
+			<Index>0x542</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE90A" id="Elder Brown Closed Broken 2 Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x53c</Index>
+			<Index>0x543</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE90B" id="Elder Brown Quad">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x53d</Index>
+			<Index>0x544</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE90C" id="Elder Brown Quad Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x53e</Index>
+			<Index>0x545</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE90D" id="Elder Brown Quad Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x53f</Index>
+			<Index>0x546</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE90E" id="Elder Brown Quad Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x540</Index>
+			<Index>0x547</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE90F" id="Elder Brown Quad Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x541</Index>
+			<Index>0x548</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE910" id="Elder Brown Quad Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x542</Index>
+			<Index>0x549</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE911" id="Elder Brown Quad Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x543</Index>
+			<Index>0x54a</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE912" id="Elder Metal Plate Stripes">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x544</Index>
+			<Index>0x54b</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE913" id="Elder Metal Plate Stripes Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x545</Index>
+			<Index>0x54c</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE914" id="Elder Metal Plate Stripes Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x546</Index>
+			<Index>0x54d</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE915" id="Elder Metal Plate Stripes Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x547</Index>
+			<Index>0x54e</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE916" id="Elder Metal Plate Stripes Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x548</Index>
+			<Index>0x54f</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE917" id="Elder Metal Plate Stripes Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x549</Index>
+			<Index>0x550</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE918" id="Elder Metal Plate Stripes Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x54a</Index>
+			<Index>0x551</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE919" id="Elder Metal Plates">
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
+				<Index>0x552</Index>
+			</Texture>
+			<Texture>
+				<File>elderAssets8x8</File>
 				<Index>0x54b</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x544</Index>
-			</Texture>
-			<Texture>
-				<File>elderAssets8x8</File>
-				<Index>0x54c</Index>
+				<Index>0x553</Index>
 			</Texture>
 		</RandomTexture>
 	</Ground>
@@ -9080,15 +9206,15 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x54d</Index>
+				<Index>0x554</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x545</Index>
+				<Index>0x54c</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x54e</Index>
+				<Index>0x555</Index>
 			</Texture>
 		</RandomTexture>
 	</Ground>
@@ -9096,15 +9222,15 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x54f</Index>
+				<Index>0x556</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x546</Index>
+				<Index>0x54d</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x550</Index>
+				<Index>0x557</Index>
 			</Texture>
 		</RandomTexture>
 	</Ground>
@@ -9112,15 +9238,15 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x551</Index>
+				<Index>0x558</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x547</Index>
+				<Index>0x54e</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x552</Index>
+				<Index>0x559</Index>
 			</Texture>
 		</RandomTexture>
 	</Ground>
@@ -9128,15 +9254,15 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x553</Index>
+				<Index>0x55a</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x548</Index>
+				<Index>0x54f</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x554</Index>
+				<Index>0x55b</Index>
 			</Texture>
 		</RandomTexture>
 	</Ground>
@@ -9144,15 +9270,15 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x555</Index>
+				<Index>0x55c</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x549</Index>
+				<Index>0x550</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x556</Index>
+				<Index>0x55d</Index>
 			</Texture>
 		</RandomTexture>
 	</Ground>
@@ -9160,58 +9286,58 @@
 		<RandomTexture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x557</Index>
+				<Index>0x55e</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x54a</Index>
+				<Index>0x551</Index>
 			</Texture>
 			<Texture>
 				<File>elderAssets8x8</File>
-				<Index>0x558</Index>
+				<Index>0x55f</Index>
 			</Texture>
 		</RandomTexture>
 	</Ground>
 	<Ground type="0xE920" id="Elder Dirt Hole">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x571</Index>
+			<Index>0x26a</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE921" id="Elder Dirt Hole Lit 1">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x572</Index>
+			<Index>0x26d</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE922" id="Elder Dirt Hole Lit 2">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x573</Index>
+			<Index>0x270</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE923" id="Elder Dirt Hole Lit 3">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x574</Index>
+			<Index>0x273</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE924" id="Elder Dirt Hole Lit 4">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x575</Index>
+			<Index>0x276</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE925" id="Elder Dirt Hole Lit 5">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x576</Index>
+			<Index>0x279</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE926" id="Elder Dirt Hole Lit 6">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x577</Index>
+			<Index>0x27c</Index>
 		</Texture>
 	</Ground>
 	<Ground type="0xE927" id="Elder Blue Alpha Square">
@@ -9903,7 +10029,7 @@
 	<Ground type="0xEAAB" id="Elder LH Void Landmark E">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x496</Index>
+			<Index>0x49d</Index>
 		</Texture>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
@@ -10001,7 +10127,7 @@
 	<Ground type="0xEAB2" id="Elder LH Void Landmark N">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x496</Index>
+			<Index>0x49d</Index>
 		</Texture>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
@@ -10099,7 +10225,7 @@
 	<Ground type="0xEAB9" id="Elder LH Void Landmark S">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x496</Index>
+			<Index>0x49d</Index>
 		</Texture>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
@@ -10197,7 +10323,7 @@
 	<Ground type="0xEAC0" id="Elder LH Void Landmark Stop">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x496</Index>
+			<Index>0x49d</Index>
 		</Texture>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
@@ -10295,7 +10421,7 @@
 	<Ground type="0xEAC7" id="Elder LH Void Landmark W">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x496</Index>
+			<Index>0x49d</Index>
 		</Texture>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>75</MinDamage>
@@ -10876,7 +11002,7 @@
 	<Ground type="0xEAD5" id="Elder LH Void Pure Evil Deep">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x496</Index>
+			<Index>0x49d</Index>
 		</Texture>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>90</MinDamage>
@@ -10974,7 +11100,7 @@
 	<Ground type="0xEADC" id="Elder LH Void Pure Evil Depths">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x496</Index>
+			<Index>0x49d</Index>
 		</Texture>
 		<DisplayId>Pure Evil</DisplayId>
 		<MinDamage>115</MinDamage>
@@ -11072,7 +11198,7 @@
 	<Ground type="0xEAE3" id="Elder Pure Evil">
 		<Texture>
 			<File>elderAssets8x8</File>
-			<Index>0x496</Index>
+			<Index>0x49d</Index>
 		</Texture>
 		<MinDamage>75</MinDamage>
 		<MaxDamage>75</MaxDamage>

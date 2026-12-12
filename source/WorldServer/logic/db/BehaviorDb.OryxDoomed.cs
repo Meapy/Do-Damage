@@ -349,15 +349,6 @@ namespace WorldServer.logic
                     new BossStats(3000, 10, 1.0, 0.25),
                     new HealEntity(30, "Oryx the Ascended God", 900, 2000)
                 )
-            )
-            // a fireball for anyone who stands right beside one, mild enough that walking past is safe
-            // (they lined the old Oryx 4 dungeon's path)
-            .Init("Jungle Fire",
-                new State(
-                    new BossStats(400, 80, 2.0, 0),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                    new Shoot(2.5, projectileIndex: 1, coolDown: new Cooldown(3000, 1000))
-                )
             );
 
     }

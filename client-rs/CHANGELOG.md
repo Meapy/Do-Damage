@@ -17,6 +17,10 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Realms
 - **Pirates lead to the Pirate Cave:** the Pirates and Piratesses on the beaches now open a Pirate Cave portal 3% of the time.
 
+### Dungeons
+- **The Forbidden Jungle, finished:** it was one clearing; now a winding trail of clearings, laid out anew each visit, leads through the Mask tribe and its fires, basilisks and spirit-calling totems to Mixcoatl. He sleeps until struck, dances unhurt while his totems call spirits, and from half health their walls of fire close in as he chases you.
+- **Its loot:** Mixcoatl now also drops weapons, armor, Pollen Powder and four untiered items (the Staff of the Crystal Serpent, Cracked Crystal Skull, Robe of the Tlatoani and Crystal Bone Ring), and his tribe has small drops of its own. The Elder Jungle has all of it, its monsters attacking a third more often.
+
 ### Hard Mode
 - **More Necromantic Relics:** Elder bosses drop them 1.5 times as often for Hard Mode characters.
 

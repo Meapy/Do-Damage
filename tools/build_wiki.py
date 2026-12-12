@@ -436,6 +436,15 @@ MANOR_NOTE = ("Lord Ruthven wakes as you come near and throws four coffins out r
               "hall, with branches off it. In about a third of runs breakable shelves in a room's north wall "
               "hide a treasure room with a Coffin, which at three quarters of its health lets out Nosferatu "
               "and bats; closets of breakable shelves hide a Nosferatu or, now and then, a Coffin Deux.")
+JUNGLE_NOTE = ("Mixcoatl sleeps among four Boss Totems until someone strikes him. He dances where he slept, unhurt, "
+               "while each totem calls Totem Spirits, then fights for ten seconds before the next dance: a wheel of "
+               "eight triple shots, one way after another, or six fireballs thrown at you. At half health he rallies, "
+               "unhurt again, with rings of shots round him and walls of fire from all four totems, then comes after "
+               "you with rings and wheels while the walls keep coming, further apart. The totems can't be hurt, and "
+               "fall when he does. The jungle is laid out anew each visit: a winding trail of clearings to his, with "
+               "five more off it. The Mask tribe dances round its fires, which throw fireballs and heal it, as the "
+               "shamans do. A Jungle Totem keeps calling spirits until it's broken. Basilisks keep their distance "
+               "and their babies stay by them. The bright plants can be cut down.")
 LOCKER_NOTE = ("The ship is laid out anew each visit: wide halls with cabins off them behind coloured doors. "
                "The Purple Key lies in the cabin you start in; each key opens the doors of its colour, behind "
                "which lies the next, and Davy Jones waits behind the yellow ones. "
@@ -456,6 +465,8 @@ DUNGEON_FIGHT_NOTES = {
     "Manor of the Immortals": MANOR_NOTE,
     "Elder Manor": MANOR_NOTE,
     "Davy Jones' Locker": LOCKER_NOTE,
+    "Forbidden Jungle": JUNGLE_NOTE,
+    "Elder Jungle": JUNGLE_NOTE,
     "Elder Davy Jones' Locker": LOCKER_NOTE,
     "Elder Lost Halls": "Late in his second life, below two fifths of it, the Elder Marble Colossus goes back to "
                         "the heart of his hall for his Reckoning: wheels of marble turning one way round him, "

@@ -1345,6 +1345,24 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   of theirs (2,500 and 4,000) and scale with the players near as the head does. The bats'
   spinners are theirs (80, Slowed 1.6 s). Oryx's lines for it are theirs. World server and
   client (the XML); nothing for Redis.
+- **The Forbidden Jungle from Exalted Sanctum** (2026-12-12; `Shared/terrain/JungleLayout.cs`,
+  `rooms/JungleRooms.cs`, `RoomLayouts.cs`, `logic/db/BehaviorDb.ForbiddenJungle.cs`,
+  `BehaviorDb.SecludedThicket.cs`, `BehaviorDb.OryxDoomed.cs`, `Dungeons.xml`,
+  `DoomedRealmsWorlds.xml`, `tools/make_elder.py` and what it writes, `custom/ManorVault.xml`): its
+  layout, monsters and boss (AGPL-3.0), for the Elder Jungle too. *Layout:* the spawn's clearing
+  near the middle of a 256 by 256 map, nine more in a chain, Mixcoatl's, and five side ones, each
+  turned over at random and joined by a trail four wide at any angle (`generator="Jungle"`). A belt
+  of trees and solid plants 15 deep goes round; plants marked `Jungle Plant Solid` break. Its
+  `Hallway Dirt` is our `Dirt` (the same art). Both `.jm` maps hold a sample layout, for a failure
+  and for the wiki. *Monsters:* Basilisk and Baby (moved here from the Thicket's file, whose brood
+  they also are), Jungle Fire (no longer Invincible), Jungle Totem (`KeepMinions`, five spirits),
+  Totem Spirit and the Mask men, with its speeds turned into ours. *Mixcoatl:* asleep until hit,
+  Dance (4 s, Invulnerable, totems call spirits), Fight (10.3 s of wheels or fireballs), Rally at
+  half health (4 s, totems' walls), Charge. He orders the Boss Totems (`Order`), throws out four if
+  none stand within 15 tiles, and they go when no Mixcoatl is within 40. Ours stay: his health,
+  `ScaleHP2`, portals, Dexterity, his Mark and the Elder drops, and the Mask Shaman's
+  Hallucinating (theirs is Hexed). World server and client (the Elder XML and sheet); nothing for
+  Redis.
 - **The Candyland Hunting Grounds from Exalted Sanctum** (2026-12-10;
   `core/worlds/impl/CandylandWorld.cs`, `WorldManager.cs`, `logic/behaviors/CandylandFights.cs`,
   `logic/db/BehaviorDb.Candyland.cs`, `Shared/terrain/CandylandLayout.cs`,

@@ -24,22 +24,7 @@ namespace WorldServer.logic
                 new ItemLoot("Basilisk Hide Armor", 0.05)
                 )
             )
-        // Tezcacoatl's brood (Forbidden Jungle objects)
-        .Init("Basilisk",
-            new State(
-                new Follow(0.7, 9, 2),
-                new Wander(0.3),
-                new Shoot(6, count: 1, projectileIndex: 0, coolDown: 1000),
-                new Shoot(5, count: 3, shootAngle: 20, projectileIndex: 1, coolDown: 2000)
-                )
-            )
-        .Init("Basilisk Baby",
-            new State(
-                new Follow(0.9, 8, 1),
-                new Wander(0.4),
-                new Shoot(5, count: 1, projectileIndex: 0, coolDown: 800)
-                )
-            )
+        // (Tezcacoatl's brood, the Basilisk and its Baby, are in BehaviorDb.ForbiddenJungle.cs)
         // the braziers at the temple's south door open both of its brick doorways
         .Init("Thicket Brazier",
             new State(

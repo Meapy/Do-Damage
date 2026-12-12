@@ -116,11 +116,14 @@ dotnet test source\Tests                                                        
   floor between the breakable walls and the room's edge. The Manor and the Locker have generators
   of their own (`<RandomLayout generator="Manor"|"Locker" elder="1">`, `terrain/ManorLayout.cs`,
   `LockerLayout.cs`, rooms in `terrain/rooms/`): `ElderDungeonsTests.GeneratedLayoutsAreWhole`
-  builds 40 of each and floods from the spawn (`Unreached`, with what to walk through: breakable
+  builds 40 of each (and of the Jungle, `generator="Jungle"`, `JungleLayout.cs`) and floods from the spawn (`Unreached`, with what to walk through: breakable
   shelves, the doors of the keys already reached, barrels, which break). With
   `BSK_LAYOUT_DUMP=<folder>` it writes the first six as JSON. Their Elder copies of grounds and
   walls come from `tools/make_elder.py` (`ROOM_SOURCES`), which can move sprites on the Elder
-  sheet: the Elder breakable shelves in `ManorVault.xml` name theirs by hand, so check them after.
+  sheet: the Elder breakable shelves in `ManorVault.xml` name theirs by hand, so check them after
+  (compare the old sheet's sprites with the new one's). The wiki reads a generated dungeon's
+  monsters from its fixed `.jm`, so keep a sample layout there, and finds a behaviour by the string
+  in `.Init(E("..."))`: a local constant there hides the monster's fight and loot.
 - **Porting Exalted Sanctum's behaviours:** its speeds aren't ours. It moves 5.55 x + 0.74 tiles
   a second for every movement; our `Follow`, `Wander`, `StayBack` and `Protect` move 5 x, and
   `Charge` and `Orbit` x. Their `Reproduce` spawns with players near, ours doesn't (use `Spawn`).

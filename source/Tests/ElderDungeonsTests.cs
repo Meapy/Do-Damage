@@ -421,27 +421,34 @@ namespace Tests
             }
         }
 
-        // The Manor and the Locker are laid out anew each visit from their own rooms
-        // (terrain/ManorLayout.cs, LockerLayout.cs). Every layout builds, names only objects and
+        // The Manor, the Locker and the Jungle are laid out anew each visit from their own rooms
+        // (terrain/ManorLayout.cs, LockerLayout.cs, JungleLayout.cs). Every layout builds, names only objects and
         // grounds the game has, holds its boss once, and lets players reach every monster: in the
         // Manor without breaking a shelf, but for what the shelves wall in; in the Locker each key
         // with the keys before it (purple, in the start room, opens the purple doors, and so on;
         // barrels break),
-        // and Davy Jones with all four. The Elder versions hold the Elder monsters and braziers.
+        // and Davy Jones with all four; in the Jungle past its plants, which break. The Elder versions hold the Elder monsters and braziers.
         [Theory]
         [InlineData("Manor", false)]
         [InlineData("Manor", true)]
         [InlineData("Locker", false)]
         [InlineData("Locker", true)]
+        [InlineData("Jungle", false)]
+        [InlineData("Jungle", true)]
         public void GeneratedLayoutsAreWhole(string generator, bool elder)
         {
             var data = Data.Value.Data;
             var prefix = elder ? "Elder " : "";
             var dump = Environment.GetEnvironmentVariable("BSK_LAYOUT_DUMP");
-            int treasures = 0, coffins = 0, sunken = 0;
+            int treasures = 0, coffins = 0, sunken = 0, tribe = 0;
             for (var seed = 0; seed < 40; seed++)
             {
-                var grid = generator == "Manor" ? Shared.terrain.ManorLayout.Generate(seed) : Shared.terrain.LockerLayout.Generate(seed);
+                var grid = generator switch
+                {
+                    "Manor" => Shared.terrain.ManorLayout.Generate(seed),
+                    "Locker" => Shared.terrain.LockerLayout.Generate(seed),
+                    _ => Shared.terrain.JungleLayout.Generate(seed)
+                };
                 Assert.True(grid != null, $"seed {seed}: no layout");
                 for (var x = 0; x < grid.W; x++)
                     for (var y = 0; y < grid.H; y++)
@@ -477,6 +484,13 @@ namespace Tests
                         treasures++;
                     coffins += objs.Count(o => o == prefix + "Coffin Deux");
                 }
+                else if (generator == "Jungle")
+                {
+                    Assert.Single(objs.Where(o => o == prefix + "Mixcoatl the Masked God"));
+                    Assert.Equal(4, objs.Count(o => o == prefix + "Boss Totem"));
+                    Assert.Empty(Unreached(data, tiles, id => id.EndsWith("Jungle Plant Solid")));
+                    tribe += objs.Count(o => o.StartsWith(prefix + "Mask ") || o.StartsWith(prefix + "Basilisk"));
+                }
                 else
                 {
                     Assert.Single(objs.Where(o => o == prefix + "Davy Jones"));
@@ -496,9 +510,11 @@ namespace Tests
                     }
                 }
             }
-            _out.WriteLine($"{prefix}{generator}: {treasures} treasure rooms, {coffins} Coffin Deux, {sunken} Sunken Treasures in 40 layouts");
+            _out.WriteLine($"{prefix}{generator}: {treasures} treasure rooms, {coffins} Coffin Deux, {sunken} Sunken Treasures, {tribe} Mask men and Basilisks in 40 layouts");
             if (generator == "Manor")
                 Assert.InRange(treasures, 4, 30);
+            else if (generator == "Jungle")
+                Assert.InRange(tribe, 40 * 25, 40 * 150);
             else
                 Assert.True(sunken > 0, "no Sunken Treasure in 40 layouts");
         }

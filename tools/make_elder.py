@@ -121,6 +121,7 @@ MAPS_DIR = "Doomed"
 ROOM_SOURCES = {
     "ElderManor": ("rooms/ManorRooms.cs", "ManorLayout.cs"),
     "ElderDavy": ("rooms/LockerRooms.cs", "LockerLayout.cs"),
+    "ElderJungle": ("rooms/JungleRooms.cs", "JungleLayout.cs"),
 }
 TERRAIN = os.path.join(ROOT, "source", "Shared", "terrain")
 
