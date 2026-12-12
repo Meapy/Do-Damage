@@ -1023,6 +1023,7 @@ pub fn slot_type_name(t: i32) -> &'static str {
         132 => tr("Censer"),
         134 => tr("Scepter"),
         136 => tr("Wings"),
+        138 => tr("Quill"),
         200 => tr("Fists"),
         5000 => tr("Oceanic Spell"),
         5005 => tr("Cannon"),

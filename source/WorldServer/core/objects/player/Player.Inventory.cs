@@ -17,7 +17,10 @@ namespace WorldServer.core.objects
             character.Datas ??= new ItemData[28];
             var items = Utils.ResizeArray(character.Items.Select(_ => (_ == 0xffff || !gameData.Items.ContainsKey(_)) ? null : gameData.Items[_]).ToArray(), 28);
             var datas = Utils.ResizeArray(Client.Character.Datas, 28);
+            var ability = items[1];
             MoveMisfits(gameData.Classes[ObjectType].SlotTypes, items, datas, character.HasBackpack);
+            if (items[1] == null)
+                items[1] = QuillForSpell(gameData, gameData.Classes[ObjectType].SlotTypes, ability);
             Inventory = new Inventory(this, items, datas);
             Inventory.InventoryChanged += (sender, e) =>
             {
@@ -28,6 +31,17 @@ namespace WorldServer.core.objects
             // the swap-out row takes what its equipment slot takes
             for (var i = 0; i < InventoryConstants.NUM_SWAP_SLOTS; i++)
                 SlotTypes[InventoryConstants.SWAP_FIRST + i] = SlotTypes[i];
+        }
+
+        // An Adept from before the quills (Player.Glyph.cs), whose spell MoveMisfits just took out of
+        // the ability slot: the quill of its tier in its place, T6's for an untiered spell; null for
+        // anything else. Spells can't go back in the slot, so it happens once a character.
+        public static Item QuillForSpell(XmlData gameData, int[] classSlots, Item spell)
+        {
+            if (spell == null || spell.SlotType != 11 || classSlots == null || classSlots[1] != QuillSlotType)
+                return null;
+            var tier = spell.Tier < 0 ? 6 : System.Math.Min(spell.Tier, 8);
+            return gameData.Items.Values.FirstOrDefault(i => i.SlotType == QuillSlotType && i.Tier == tier);
         }
 
         // An item in an equipment slot (or the swap-out row) its class no longer takes, as a Father's

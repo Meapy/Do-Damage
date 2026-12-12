@@ -11914,7 +11914,7 @@
 	</Object>
 	<Object type="0xD251" id="Adept">
 		<Class>Player</Class>
-		<Description>The adept relies on his speed and magic to deal damage.</Description>
+		<Description>The Adept draws magic with their feet. Their quill leaves a line of light wherever they run, and where the line crosses itself it closes into a glyph that strikes everything inside. Three in one breath make a Grand Glyph.</Description>
 		<AnimatedTexture>
 			<File>drPlayers</File>
 			<Index>29</Index>
@@ -11923,8 +11923,8 @@
 		<DeathSound>player/rogue_death</DeathSound>
 		<Player />
 		<BloodProb>1.0</BloodProb>
-		<SlotTypes>2, 11, 6, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
-		<Equipment>0xa14, 0xa2e, -1, -1, 0xa22, -1, -1, -1, -1, -1, -1, -1</Equipment>
+		<SlotTypes>2, 138, 6, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+		<Equipment>0xa14, 0x582C, -1, -1, 0xa22, -1, -1, -1, -1, -1, -1, -1</Equipment>
 		<MaxHitPoints max="720">150</MaxHitPoints>
 		<MaxMagicPoints max="252">100</MaxMagicPoints>
 		<Attack max="60">10</Attack>

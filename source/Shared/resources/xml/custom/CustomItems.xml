@@ -2956,6 +2956,197 @@
 		<Soulbound/>
 	</Object>
 	<!-- END the Vaelith's wings -->
+	<!-- BEGIN the Adept's quills (Player.Glyph.cs; icons tools/draw_adept.py) -->
+	<Object type="0x582C" id="Goose Quill">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>adeptQuills16x16</File>
+			<Index>0</Index>
+		</Texture>
+		<SlotType>138</SlotType>
+		<Tier>0</Tier>
+		<Description>Plucked this morning. The goose has not forgiven you.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate duration="4" impactDamage="160" maxDistance="16">DrawGlyph</Activate>
+		<Usable/>
+		<BagType>1</BagType>
+		<MpCost>50</MpCost>
+		<Cooldown>6</Cooldown>
+		<feedPower>5</feedPower>
+		<DropTradable/>
+	</Object>
+	<Object type="0x582D" id="Reed Quill">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>adeptQuills16x16</File>
+			<Index>1</Index>
+		</Texture>
+		<SlotType>138</SlotType>
+		<Tier>1</Tier>
+		<Description>Cut where the marsh lights dance. The ink remembers the way they went.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate duration="4" impactDamage="200" maxDistance="17">DrawGlyph</Activate>
+		<Usable/>
+		<BagType>1</BagType>
+		<MpCost>55</MpCost>
+		<Cooldown>6</Cooldown>
+		<feedPower>15</feedPower>
+		<DropTradable/>
+	</Object>
+	<Object type="0x582E" id="Amber Quill">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>adeptQuills16x16</File>
+			<Index>2</Index>
+		</Texture>
+		<SlotType>138</SlotType>
+		<Tier>2</Tier>
+		<Description>Dipped in sunlight gone thick. What it draws stays warm a while.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate duration="4" impactDamage="240" maxDistance="18">DrawGlyph</Activate>
+		<Usable/>
+		<BagType>1</BagType>
+		<MpCost>60</MpCost>
+		<Cooldown>6</Cooldown>
+		<feedPower>30</feedPower>
+		<DropTradable/>
+	</Object>
+	<Object type="0x582F" id="Kingfisher Quill">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>adeptQuills16x16</File>
+			<Index>3</Index>
+		</Texture>
+		<SlotType>138</SlotType>
+		<Tier>3</Tier>
+		<Description>Blue, quick and gone before the ripple. It suits you.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate duration="4" impactDamage="285" maxDistance="19">DrawGlyph</Activate>
+		<Usable/>
+		<BagType>2</BagType>
+		<FameBonus>1</FameBonus>
+		<MpCost>65</MpCost>
+		<Cooldown>6</Cooldown>
+		<feedPower>50</feedPower>
+		<DropTradable/>
+	</Object>
+	<Object type="0x5830" id="Runebound Quill">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>adeptQuills16x16</File>
+			<Index>4</Index>
+		</Texture>
+		<SlotType>138</SlotType>
+		<Tier>4</Tier>
+		<Description>Every letter it has ever written is still in there, waiting its turn.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate duration="4" impactDamage="330" maxDistance="20">DrawGlyph</Activate>
+		<Usable/>
+		<BagType>2</BagType>
+		<FameBonus>2</FameBonus>
+		<MpCost>75</MpCost>
+		<Cooldown>6</Cooldown>
+		<feedPower>90</feedPower>
+		<DropTradable/>
+	</Object>
+	<Object type="0x5831" id="Quill of the Red Archive">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>adeptQuills16x16</File>
+			<Index>5</Index>
+		</Texture>
+		<SlotType>138</SlotType>
+		<Tier>5</Tier>
+		<Description>The Archive burned. Its last scribe went on writing.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate duration="4" impactDamage="380" maxDistance="21">DrawGlyph</Activate>
+		<Usable/>
+		<BagType>4</BagType>
+		<FameBonus>3</FameBonus>
+		<MpCost>80</MpCost>
+		<Cooldown>6</Cooldown>
+		<feedPower>185</feedPower>
+		<DropTradable/>
+	</Object>
+	<Object type="0x5832" id="Quill of the Ley Walker">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>adeptQuills16x16</File>
+			<Index>6</Index>
+		</Texture>
+		<SlotType>138</SlotType>
+		<Tier>6</Tier>
+		<Description>The old roads of magic run under the new ones. This one can feel them.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate duration="4" impactDamage="435" maxDistance="22">DrawGlyph</Activate>
+		<ActivateOnEquip stat="22" amount="2">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="2">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="20">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="20">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<BagType>4</BagType>
+		<FameBonus>4</FameBonus>
+		<MpCost>90</MpCost>
+		<Cooldown>6</Cooldown>
+		<feedPower>380</feedPower>
+		<DropTradable/>
+	</Object>
+	<Object type="0x5833" id="Quill of the Golden Ratio">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>adeptQuills16x16</File>
+			<Index>7</Index>
+		</Texture>
+		<SlotType>138</SlotType>
+		<Tier>7</Tier>
+		<Description>Its curves close by themselves, if you trust them.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate duration="4" impactDamage="495" maxDistance="23">DrawGlyph</Activate>
+		<ActivateOnEquip stat="22" amount="3">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="3">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="40">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="40">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<BagType>9</BagType>
+		<FameBonus>5</FameBonus>
+		<MpCost>100</MpCost>
+		<Cooldown>6</Cooldown>
+		<feedPower>600</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x5834" id="Quill of the First Word">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>adeptQuills16x16</File>
+			<Index>8</Index>
+		</Texture>
+		<SlotType>138</SlotType>
+		<Tier>8</Tier>
+		<Description>Something was written before the world was. This wrote it.</Description>
+		<Sound>spell/magic_nova</Sound>
+		<Activate duration="4" impactDamage="560" maxDistance="24">DrawGlyph</Activate>
+		<ActivateOnEquip stat="22" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<BagType>9</BagType>
+		<FameBonus>6</FameBonus>
+		<MpCost>110</MpCost>
+		<Cooldown>6</Cooldown>
+		<feedPower>855</feedPower>
+		<Soulbound/>
+	</Object>
+	<!-- END the Adept's quills -->
 	<!-- The Frozen Court's white bags (the Ice Tomb, BehaviorDb.IceTomb.cs IceTombTreasure): the
 	     King's Edict (Player.Decree.cs: spread, condEffect) and the Sharklord's Rimejaw
 	     (Player.Maw.cs: frostbite, condEffect); icons drawn by tools/build_ice_tomb.py

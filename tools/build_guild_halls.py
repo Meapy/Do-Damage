@@ -7,8 +7,8 @@ A guild starts in the first and its leaders buy the next with guild fame at the 
 (Shared/database/guild/GuildHalls.cs has the prices and what each level adds; keep the two in
 step). Every hall is built from the Nexus garden's parts (tools/build_nexus.py and
 build_nexus_garden.py: its grounds, scenery and 3D models): an island of cherry-strewn grass in
-a deep sea nobody can walk on, each in its own shape (`outline`: an octagon, a cross, a six-pointed
-star and a long hall with a round head), black pines where its points are.
+a deep sea nobody can walk on, each in its own shape (`outline`: an octagon, a cross, a
+hexagon and a long hall with a round head), black pines where its points are.
 
 From the south up, every hall has:
 - the spawn (the `Spawn` region) on a deck of pink-stained planks, the Nexus Portal and the Vault

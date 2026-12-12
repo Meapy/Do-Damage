@@ -1,4 +1,4 @@
-Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land right from the start; the Arena's Season 3 gets its own bosses, new rounds and a steeper climb; the Forbidden Jungle and the Secluded Thicket are finished; and a new Sharklord starts with the tier 0 Reef Tooth. Deploys the world and account servers, client, website and Discord bot; nobody is disconnected.
+Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land right from the start; the Arena's Season 3 gets its own bosses, new rounds and a steeper climb; the Forbidden Jungle and the Secluded Thicket are finished; the Adept is remade around an arcane quill; and a new Sharklord starts with the tier 0 Reef Tooth. Deploys the world and account servers, client, website and Discord bot; nobody is disconnected.
 
 ## For players
 
@@ -21,6 +21,10 @@ Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land 
 - **Smaller things:** the question asked before buying a character slot fits its box, and the menu no longer says "Esc to close" by touch.
 
 ### Classes
+- **The Adept, remade:** Adepts had a Wizard's spells; now they have an ability of their own, the arcane quill. A cast makes you Speedy for 4 seconds and leaves a line of light where you run. Cross your own line and the loop closes into a glyph: every enemy inside is hit and Slowed. Up to three glyphs in one line, at 100%, 130% and 160% of the quill's damage; the third, the Grand Glyph, also leaves them Armor Broken for 3 seconds. If you close none in time, the line ties itself off for 60%. Teleporting breaks it.
+- **Nine quills,** tier 0 (Goose Quill, 160 damage) to 8 (Quill of the First Word, 560), dropping where other abilities of their tier do.
+- **A new look and five skins:** Ink Scholar, Crimson Archivist, Ley Wanderer and Moonlit Scribe for 200 gold, and Star Cartographer for 800.
+- **Adepts you already have** get a quill of their equipped spell's tier (tier 6 for an untiered spell). The spell moves to their inventory, but Adepts can't use spells any more. With a full inventory the swap waits until there's room.
 - **The Sharklord starts at the bottom:** a new Sharklord now starts with the Reef Tooth (tier 0) instead of the Jaws of the Abyss (tier 7). Sharklords you already have keep what they hold.
 
 ### Hard Mode
@@ -107,8 +111,19 @@ An item that drops in a white bag at 1% or more (a pet's chance after `PetDropRa
 - **Files:** `Loots.cs`, `Duat.cs`, `HardModeTests.cs`; `tools/wiki_data.py`, `tools/build_wiki.py` (the wiki shows the real chances; an Empowered boss's pets now show theirs too), `website/wiki/pets.md`, `SETUP-LOCAL.md`. Left out of the changelog and the players' part on purpose.
 - **Deploys:** world server and website. Nobody is disconnected; no Redis change.
 
+### The Adept's quill
+The Adept was a Wizard with a dagger: same spells, no mechanic of its own.
+
+- **How it works:** `Player.Glyph.cs` walks a line from the player's accepted moves and looks for a crossing. New ability slot type 138, `DrawGlyph` activate, stat 235, relic looks 125 and 126. The client draws the line from the positions it has rather than being sent its points (`particles/glyph.rs`).
+- **Balance:** a perfect tier 8 cast (all three glyphs) deals about 2,180 before Wisdom on a 6 s cooldown for 110 MP, with the enemy inside every loop; a tier 8 poison deals about 3,140 and a tier 8 star 1,300. One glyph (560) is near the King's decree (680). The dagger, leather armor and highest stats are unchanged.
+- **Old characters:** `QuillForSpell` in `Player.Inventory.cs`, on loading. The spell keeps its imprints.
+- **Files:** server as above with `ActivateEffects.cs`, `StatDataType.cs`, `MoveHandler.cs`, `Player*.cs`, `MobDrops.cs`, `AdeptTests.cs`; both `CustomItems.xml`, `DoomedRealms.xml` and `AdeptSkins.xml` copies; `tools/draw_adept.py` (sheets and skins XML), `tools/gen_rs_manifest.py` (regenerated `manifest.json`); client `glyph.rs`, `relic.rs`, `itemtip.rs`, `hud.rs`, `wisdom.rs`, `data.rs`, every `lang/*.json`; `tools/wiki_data.py`, `tools/wiki_gear.py`.
+- **Deploys:** world and account servers and a client release together: an older client has no sprites for the quills and shows no line. Nobody is disconnected.
+- **Redis:** characters change as they load, as above; nothing to run.
+
 ## Checks
 
+- **The Adept:** `dotnet test source/Tests` (803) and `cargo test -p bsk-client` (195) pass, among them loops, spinning on the spot, the three glyphs, the line tied off and the spell swap. On an isolated stack an Adept from before loaded with its tier 8 spell in the inventory and a tier 8 quill in its place, then ran loops in the vault: the line, the glyphs and the Grand Glyph drew. Not tried: in a real fight or with a group, another player's line by eye, and the Adept in the browser client.
 - **The Forbidden Jungle:** `ElderDungeonsTests.GeneratedLayoutsAreWhole` builds 40 regular and 40 Elder layouts, each with one Mixcoatl, four Boss Totems and every monster within reach. `dotnet test source/Tests` (786) passes and `tools/check_shoot_projectiles.py` finds no mismatches. On an isolated stack Mixcoatl slept, woke, danced, rallied and died, his totems and portal with him. Not tried in game: the Elder Jungle, the fires' and totems' walls by eye, and the Thicket with its new basilisks.
 - **The Secluded Thicket:** `SecludedThicketTests` walks the map: each boss is reached only through the door before it. `ThicketOrdersNameStatesThatAreThere` checks the states the fights order. `dotnet test source/Tests` (788) passes, no projectile mismatches. On an isolated stack an admin bot, unhurt, went through all three fights: every phase, the six basilisks, all three tribesmen with their masks, the doors shutting and opening, the totems, the storm, and Xolotl killed by his own lightning. Not tried: the fights as a player who can be hurt, with a group, or Tezcacoatl in the Arena, so how hard they are is still to be seen.
 

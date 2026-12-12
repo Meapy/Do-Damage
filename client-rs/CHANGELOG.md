@@ -35,6 +35,8 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Nothing drawn over your stats:** with the character card open, the round buttons move beside it. In the vault the Quests button is full size again, on computers too.
 
 ### Classes
+- **The Adept, remade:** Adepts now fight with an arcane quill. Use it and you run faster for 4 seconds, a line of light behind you; cross your own line and it closes into a glyph that hits every enemy inside and Slows them. You can close up to three in one go, each stronger, and the third, the **Grand Glyph**, breaks their armor too.
+- **Quills and looks:** nine quills, from the Goose Quill to the Quill of the First Word, drop where other abilities do. The Adept is redrawn, with five new skins at the Armoire. Adepts you already have get a quill of their spell's tier, and the spell goes to their inventory (Adepts can't use spells any more).
 - **The Sharklord starts at the bottom:** a new Sharklord now starts with the Reef Tooth (tier 0) instead of the Jaws of the Abyss (tier 7). Sharklords you already have keep what they hold.
 
 ### Arena

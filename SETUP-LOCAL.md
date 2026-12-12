@@ -754,6 +754,28 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Adept reworked: the arcane quill** (2026-12-12, 2.7.4; `Player.Glyph.cs`,
+  `tools/draw_adept.py`, the Rust client's `particles/glyph.rs`): the Adept (0xD251) had a Wizard's
+  spells. Slots now: dagger (2), quill (138, new), leather (6), ring (9). The quills (0x582C-0x5834,
+  T0-T8, both `CustomItems.xml` copies between "the Adept's quills" comments; slot 138 is in
+  `MobDrops.AbilityT`) cast `DrawGlyph` (`duration`, `impactDamage`, `maxDistance` the line's
+  longest) on a 6 s `<Cooldown>` the server holds them to: Speedy, and a line where the Adept walks
+  (`GlyphMove`, from each Move). Crossing it with `GlyphMinLine` (7) tiles or more in the loop
+  closes a glyph, striking every enemy inside for `impactDamage` (the second +30%, the third +60%)
+  and Slowing it; the third (the Grand Glyph) Armor Breaks for 3 s and ends the line. None closed
+  in time: the line ties back to its start for 60%. A teleport or changing world breaks it.
+  `GlyphArea` is never more than the loop's bounding box and `GlyphHolds` counts windings, so
+  spinning on the spot closes nothing.
+  Stat 235 (`Glyph`: 1 + 2 x glyphs closed + 8 x tier + 256 x reach) shows the line to everyone;
+  its points aren't sent: each client draws it from where it saw the Adept walk, and finds the loop
+  again from look 125's crossing point and length (126: the line ended with nothing in it). The
+  stars drawn in the glyphs have 5, 7 and 9 points: odd ones only, the owner's call.
+  `--effect 325` and `326` show the Grand Glyph and a first one. *Adepts from before:*
+  `QuillForSpell` (`Player.Inventory.cs`) swaps an equipped spell for the quill of its tier (an
+  untiered one's: T6) on loading, the spell going to the first free slot with its imprints; with no
+  free slot it waits for a later load. Sprites: the class's block in the doomed `players.png`
+  (index 29), `AdeptQuills16x16.png`, and five skins (0xE205-0xE209, `AdeptSkins.xml`), all from
+  `draw_adept.py`. World and account servers and client together.
 - **White bags at half the chance** (2026-12-12, 2.7.4; `Loot.WhiteBagChance`, `WhiteBagRate`,
   `WhiteBagCut`; `DuatLoot.Give`): a named item that drops in a white bag (`BagType` 6, pets too) at
   1% or more drops at half the chance written for it in the behaviours; one under 1%, and a sure
@@ -3291,7 +3313,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (`GuildHallWorld.Announce`'s `hall`). `/boosts`, `/ginfo`, the upgrade's line and the guild window
   (`<Buffs>`, `<NextBuffs>`) show them. *Halls:* the four `Guild Hall 1-4`
   maps are drawn by `build_guild_halls.py`, since 2026-10-31 as gardens from the Nexus garden's
-  parts (until then in the castle look), each its own shape (an octagon, a cross, a six-pointed
+  parts (until then in the castle look), each its own shape (an octagon, a cross, a
   hexagon, a long hall with a round head), with 2/4/6/8 Vault Chests in a bamboo-fenced yard, the
   board (`NG Guild Board`, class GuildBoard) and chronicle on a dais before the teahouse, the portals
   by the spawn, a training yard from 2 (Training Dummies; `DisableShooting` is off in the halls so
@@ -3907,7 +3929,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   stars). `--effect 140` to `148` shows tier 0 to 8 on yourself. The nine halos' sprites are
   drawn by `tools/draw_halos.py` (`AscendantHalos16x16.png`, `ascendantHalos16x16`, a cell a
   tier; the T6 to T8 halos shared one sprite before). The dome's heart is a ring of six hex cells
-  turning (2026-11-18; it was a six-pointed star).
+  turning (2026-11-18).
 - **The Father's ward** (2026-11-18; `WorldServer/core/objects/player/Player.Ward.cs`, the nine
   censers in both `CustomItems.xml` copies, the Father in both `DoomedRealms.xml` copies): the
   Father's ability slot is a new slot type, 132 (Censer), in place of the Priest's tomes: the Tin,
@@ -4460,7 +4482,8 @@ XML in step.
 - **Classes:** Mechanic, Ascendant, Summoner, Druid, Sharklord, Blademaster, King, Palemaster,
   Father, Adept, Monk, Pirate and Snowman, and the Vaelith (its own XML in
   `EmbeddedData_PlayersCXML.xml`, its wings in `CustomItems.xml`, its ability `Player.Judgement.cs`,
-  its sprites `tools/draw_vaelith.py`). The Bard is an original class, but its Ballad is
+  its sprites `tools/draw_vaelith.py`). The Adept's quills are in `CustomItems.xml`, their ability
+  `Player.Glyph.cs` and the class's sprites `tools/draw_adept.py`. The Bard is an original class, but its Ballad is
   `Player.Ballad.cs` and its sprite, skins and lutes' icons `tools/draw_bard.py`. Pirate and Snowman have the ids "Pirate (Doomed)" and
   "Snowman (Doomed)" (the plain names are monsters) and show as Pirate and Snowman. Their abilities
   are in `Player.UseItem.Doomed.cs` (PearlAbility, Summon, Forcefield, SamuraiAbility,

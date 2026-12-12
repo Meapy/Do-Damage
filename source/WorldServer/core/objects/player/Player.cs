@@ -351,6 +351,7 @@ namespace WorldServer.core.objects
             _tribute = new StatTypeValue<int>(this, StatDataType.Tribute, 0);
             _frenzy = new StatTypeValue<int>(this, StatDataType.Frenzy, 0);
             _wings = new StatTypeValue<int>(this, StatDataType.Wings, 0);
+            _glyph = new StatTypeValue<int>(this, StatDataType.Glyph, 0);
             _songStat = new StatTypeValue<int>(this, StatDataType.Song, 0);
 
             Name = account.Name;
@@ -649,6 +650,7 @@ namespace WorldServer.core.objects
                 TributeTick();
                 FrenzyTick();
                 FoldTick(ref time);
+                GlyphTick();
                 SongTick(ref time);
                 LastBreath();
                 UpdateStatTones();
@@ -815,6 +817,8 @@ namespace WorldServer.core.objects
                 stats[StatDataType.Frenzy] = Frenzy;
             if (Wings != 0)
                 stats[StatDataType.Wings] = Wings;
+            if (Glyph != 0)
+                stats[StatDataType.Glyph] = Glyph;
             if (SongStat != 0)
                 stats[StatDataType.Song] = SongStat;
             stats[StatDataType.InventoryData0] = Inventory.Data[0]?.GetData() ?? "{}";

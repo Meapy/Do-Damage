@@ -1,0 +1,478 @@
+//! The Adept's glyphs (the server's `Player.Glyph.cs`): the line of light they draw as they run, and
+//! the glyphs its loops close into.
+//!
+//! The line isn't sent: while a player has the `GLYPH` stat (1 + 2 x the glyphs closed + 8 x the
+//! quill's tier + 256 x how long the line may be) each frame's position is another point of it
+//! (`glyph_walk`), the oldest dropped past its length. It's drawn on the ground, thin and fading at
+//! its far end, brighter with each glyph closed, with a heart of gold once the next is the Grand
+//! Glyph. It matters to whoever draws it, so our own shows even with particles off.
+//!
+//! `ShowEffect` 41 looks 125 and 126 (`relic::look`), the Adept in `target_object_id`:
+//!
+//! - 125, a glyph closed: `pos1` where the line crossed, `duration` how much line it took in
+//!   hundredths of a tile, `pos2.x` the radius of a circle of its size, `object_type` the tier + 16 x
+//!   which glyph of the cast it was (0 a line tied off when its time ran out, 3 the Grand Glyph).
+//!   The loop is found again in the line we drew (`find_loop`); one we didn't see drawn is a circle.
+//!   It fills with light, a star drawn inside it corner to corner (five points, seven, then nine with
+//!   a second border of gold), then flares as it strikes `STRIKE_MS` later, and fades.
+//! - 126, the line ended with nothing in it: it fades (as it does when the stat goes).
+
+use super::relic::{look, mix, DecalKind, Pen};
+use super::{Motion, Particle, Particles};
+use crate::view::Camera;
+use bsk_proto::ShowEffect;
+use bsk_render::Renderer;
+use bsk_world::World;
+use std::f64::consts::TAU;
+
+/// The quills' colours by tier (the server's `Player.QuillColors`).
+pub const COLORS: [u32; 9] = [0xC8D8FF, 0x8FE0C8, 0xFFB870, 0x70C8FF, 0xC890FF, 0xFF80B0, 0x70FFD0, 0xFFD860, 0xB8A0FF];
+/// The glyphs a cast can close, what each one after the first adds and what a line tied off does,
+/// percent (the server's `GlyphMax`, `GlyphStepPercent`, `GlyphKnotPercent`).
+pub const MOST: i32 = 3;
+pub const STEP_PERCENT: i32 = 30;
+pub const KNOT_PERCENT: i32 = 60;
+/// How long a glyph flares before it strikes (the server's `GlyphStrikeMs`).
+const STRIKE_MS: i32 = 120;
+const GLYPH_MS: i32 = 900;
+const GRAND_MS: i32 = 1500;
+const FADE_MS: i32 = 350;
+const GOLD: u32 = 0xFFD860;
+/// How far a point of the line is from the one before, at least, tiles.
+const SPACING: f64 = 0.12;
+/// Further than this in a frame is a jump, not a step.
+const JUMP: f64 = 4.0;
+/// Our own steps are drawn before the server has them, so the line is kept a little longer.
+const SLACK: f64 = 2.0;
+const MAX_LOOKS: usize = 24;
+
+type Pt = (f64, f64);
+
+/// What the `GLYPH` stat holds: the glyphs closed, the tier and how long the line may be.
+pub fn glyph_parts(stat: i32) -> Option<(i32, usize, f64)> {
+    (stat & 1 == 1).then(|| ((stat >> 1) & 3, ((stat >> 3) & 15).min(8) as usize, (stat >> 8) as f64))
+}
+
+/// A line being drawn, or one that's done and fading (`ended`).
+#[derive(Clone, Debug)]
+pub(super) struct Line {
+    id: i32,
+    points: Vec<Pt>,
+    closed: i32,
+    tier: usize,
+    reach: f64,
+    z: f64,
+    level: u8,
+    dim: f32,
+    ended: Option<i32>,
+}
+
+/// A glyph on the ground.
+#[derive(Clone, Debug)]
+pub(super) struct GlyphLook {
+    mine: bool,
+    shape: Vec<Pt>,
+    centre: Pt,
+    color: u32,
+    closed: i32,
+    start: i32,
+    z: f64,
+    level: u8,
+    dim: f32,
+}
+
+fn dist(a: Pt, b: Pt) -> f64 {
+    (a.0 - b.0).hypot(a.1 - b.1)
+}
+
+fn length(line: &[Pt]) -> f64 {
+    line.windows(2).map(|w| dist(w[0], w[1])).sum()
+}
+
+/// The loop the server closed, in the line as we drew it: from a point near `at` (where it crossed),
+/// along about `len` tiles, back to another near it; their places in the line. A line tied off
+/// (`knot`) ends near `at` and isn't back at its start. None if we have no such stretch.
+fn find_loop(line: &[Pt], at: Pt, len: f64, knot: bool) -> Option<(usize, usize)> {
+    let mut along = vec![0.0; line.len()];
+    for i in 1..line.len() {
+        along[i] = along[i - 1] + dist(line[i - 1], line[i]);
+    }
+    let mut best = None;
+    let mut least = if knot { 3.0 } else { 3.5 };
+    for j in (1..line.len()).rev() {
+        let end = dist(line[j], at);
+        if end > 1.6 {
+            continue;
+        }
+        for i in (0..j).rev() {
+            let walked = along[j] - along[i];
+            if walked > len + 2.0 {
+                break;
+            }
+            let start = if knot { 0.0 } else { dist(line[i], at) };
+            let off = end + start + (walked - len).abs() * 0.6;
+            if off < least {
+                (best, least) = (Some((i, j)), off);
+            }
+        }
+    }
+    best
+}
+
+/// `n` points evenly spaced along the closed `shape`, the first at its start.
+fn around(shape: &[Pt], n: usize) -> Vec<Pt> {
+    let mut closed = shape.to_vec();
+    closed.push(shape[0]);
+    let step = length(&closed) / n as f64;
+    let (mut out, mut walked, mut next) = (Vec::with_capacity(n), 0.0, 0.0);
+    for w in closed.windows(2) {
+        let d = dist(w[0], w[1]);
+        while out.len() < n && next <= walked + d {
+            let t = if d > 1e-9 { (next - walked) / d } else { 0.0 };
+            out.push((w[0].0 + (w[1].0 - w[0].0) * t, w[0].1 + (w[1].1 - w[0].1) * t));
+            next += step;
+        }
+        walked += d;
+    }
+    out
+}
+
+impl Particles {
+    /// Everyone's lines a frame on: each Adept drawing walks theirs to where they are now.
+    pub(super) fn glyph_update(&mut self, world: &World, now: i32) {
+        for obj in world.objects.values() {
+            let Some((closed, tier, reach)) = obj.stat_int(bsk_proto::stat::GLYPH).and_then(glyph_parts) else { continue };
+            let mine = Some(obj.id) == world.me;
+            let z = obj.z;
+            let level = world.levels.as_ref().map_or(0, |l| ((z + 0.01) / l.height).floor().max(0.0) as u8);
+            let dim = if mine { 1.0 } else { self.others };
+            let here = (obj.x, obj.y);
+            let line = match self.lines.iter().position(|l| l.id == obj.id && l.ended.is_none()) {
+                Some(i) => &mut self.lines[i],
+                None => {
+                    self.lines.push(Line { id: obj.id, points: vec![here], closed, tier, reach, z, level, dim, ended: None });
+                    continue;
+                }
+            };
+            (line.closed, line.tier, line.reach, line.z, line.level, line.dim) = (closed, tier, reach, z, level, dim);
+            line.walk(here);
+        }
+        for l in self.lines.iter_mut().filter(|l| l.ended.is_none()) {
+            let drawing = world.objects.get(&l.id).and_then(|o| o.stat_int(bsk_proto::stat::GLYPH)).is_some_and(|s| s & 1 == 1);
+            if !drawing {
+                l.ended = Some(now);
+            }
+        }
+        self.lines.retain(|l| l.ended.is_none_or(|t| now < t + FADE_MS));
+        self.glyphs.retain(|g| now < g.start + if g.closed >= MOST { GRAND_MS } else { GLYPH_MS });
+    }
+
+    /// Looks 125 and 126 (`relic` hands them here).
+    pub(super) fn glyph_look(&mut self, e: &ShowEffect, which: u8, world: &World, now: i32) {
+        let id = e.target_object_id;
+        let at = (e.pos1.x as f64, e.pos1.y as f64);
+        // the newest line of theirs: the stat may have gone already, with the last glyph's message
+        let line = self.lines.iter().rposition(|l| l.id == id);
+        if which == look::GLYPH_FADE {
+            if let Some(i) = line {
+                self.lines[i].ended.get_or_insert(now);
+            }
+            return;
+        }
+        let closed = ((e.object_type >> 4) & 3) as i32;
+        let color = e.color & 0xFF_FFFF;
+        let size = (e.pos2.x as f64).clamp(0.5, 6.0);
+        let mut shape = Vec::new();
+        if let Some(i) = line {
+            let l = &mut self.lines[i];
+            if let Some((from, to)) = find_loop(&l.points, at, e.duration as f64 / 100.0, closed == 0) {
+                shape = l.points[from..=to].to_vec();
+                // what's left of the line starts where it crossed
+                l.points.drain(..to);
+            }
+        }
+        if shape.len() < 3 {
+            let centre = world.objects.get(&id).map_or(at, |o| (o.x, o.y));
+            shape = (0..24).map(|i| i as f64 / 24.0 * TAU).map(|a| (centre.0 + size * a.cos(), centre.1 + size * a.sin())).collect();
+        }
+        let mine = Some(id) == world.me;
+        let dim = 1.0 - self.muting;
+        let (z, level) = self.here;
+        let rim = around(&shape, 24);
+        let centre = (rim.iter().map(|p| p.0).sum::<f64>() / rim.len() as f64, rim.iter().map(|p| p.1).sum::<f64>() / rim.len() as f64);
+        if self.glyphs.len() >= MAX_LOOKS {
+            self.glyphs.remove(0);
+        }
+        self.glyphs.push(GlyphLook { mine, shape, centre, color, closed, start: now, z, level, dim });
+        self.glyph_burst(&rim, centre, size, color, closed, now);
+    }
+
+    /// The glyph striking: sparks off its rim, light rising out of it, and the Grand Glyph's ring.
+    fn glyph_burst(&mut self, rim: &[Pt], centre: Pt, size: f64, color: u32, closed: i32, now: i32) {
+        let grand = closed >= MOST;
+        let light = mix(color, 0xFFFFFF, 0.5);
+        for (i, p) in rim.iter().enumerate() {
+            let c = if grand && i % 2 == 0 { GOLD } else if i % 3 == 0 { 0xFFFFFF } else { light };
+            let rise = 0.0016 + 0.0016 * self.random();
+            let mut s = Particle::new(p.0, p.1, 0.1, c, 110.0, 420 + (self.random() * 260.0) as i32, Motion::Spark).moving(
+                (centre.0 - p.0) * 0.0005,
+                (centre.1 - p.1) * 0.0005,
+                if grand { rise * 1.5 } else { rise },
+            );
+            s.delay = STRIKE_MS;
+            s.fade = true;
+            self.add(s);
+        }
+        // the light at its middle
+        for (s, c, life) in [(700.0, color, 220), (380.0, 0xFFFFFF, 130)] {
+            let mut p = Particle::new(centre.0, centre.1, 0.4, c, s * if grand { 1.5 } else { 1.0 }, life, Motion::Spark);
+            p.delay = STRIKE_MS;
+            self.add(p);
+        }
+        if grand {
+            self.decal(DecalKind::Ring, centre.0, centre.1, size * 1.5, GOLD, now + STRIKE_MS, 420, None);
+            self.decal(DecalKind::Ring, centre.0, centre.1, size * 1.1, light, now + STRIKE_MS + 70, 380, None);
+            self.debris(centre.0, centre.1, 14, &[GOLD, light, color], 80.0, size, 6.0, 700, STRIKE_MS);
+        }
+    }
+
+    /// The lines and the glyphs on floor `level` (0 the map), on the ground.
+    pub(super) fn draw_glyphs(&self, cam: &Camera, renderer: &mut Renderer, level: u8) {
+        let now = self.now;
+        for g in self.glyphs.iter().filter(|g| g.level == level && (g.mine || !self.disabled)) {
+            let mut pen = Pen { cam, renderer: &mut *renderer, x: g.centre.0, y: g.centre.1, z: g.z, dim: g.dim };
+            draw_glyph(&mut pen, g, now);
+        }
+        for l in self.lines.iter().filter(|l| l.level == level && (!self.disabled || l.dim >= 1.0)) {
+            let left = l.ended.map_or(1.0, |t| 1.0 - (now - t) as f32 / FADE_MS as f32).clamp(0.0, 1.0);
+            let Some(&head) = l.points.last() else { continue };
+            let mut pen = Pen { cam, renderer: &mut *renderer, x: head.0, y: head.1, z: l.z, dim: l.dim * left };
+            draw_line(&mut pen, l, now);
+        }
+    }
+
+    /// `--effect 325` and `326` (tests): a Quill of the First Word's line run round us and its Grand
+    /// Glyph; 326 a first glyph.
+    pub(super) fn test_glyph(&mut self, which: u8, world: &World, now: i32) {
+        let Some(me) = world.player() else { return };
+        let closed = if which == look::GLYPH { 3 } else { 1 };
+        let points: Vec<Pt> = (0..=80)
+            .map(|i| i as f64 / 80.0 * TAU)
+            .map(|a| (me.x + (2.6 + 0.35 * (3.0 * a).sin()) * a.cos(), me.y + (2.6 + 0.35 * (3.0 * a).sin()) * a.sin()))
+            .collect();
+        let (len, at) = (length(&points), points[0]);
+        let (z, level) = self.here;
+        self.lines.push(Line { id: me.id, points, closed: closed - 1, tier: 8, reach: 24.0, z, level, dim: 1.0, ended: Some(now) });
+        let e = ShowEffect {
+            effect_type: 41,
+            target_object_id: me.id,
+            pos1: bsk_proto::WorldPos { x: at.0 as f32, y: at.1 as f32 },
+            pos2: bsk_proto::WorldPos { x: 2.6, y: look::GLYPH as f32 },
+            color: 0xFF00_0000 | COLORS[8],
+            duration: (len * 100.0) as i32,
+            object_type: 8 + 16 * closed as u16,
+            source_id: Some(me.id),
+        };
+        self.relic(&e, world, now);
+    }
+}
+
+/// The star in a cast's `closed`th glyph: its points, and how many on each stroke goes. Always an
+/// odd number of points, drawn in one unbroken stroke.
+fn star(closed: i32) -> (usize, usize) {
+    match closed {
+        ..=1 => (5, 2),
+        2 => (7, 3),
+        _ => (9, 4),
+    }
+}
+
+impl Line {
+    fn walk(&mut self, to: Pt) {
+        let step = self.points.last().map_or(f64::MAX, |&p| dist(p, to));
+        if step > JUMP {
+            self.points.clear();
+        }
+        if step >= SPACING {
+            self.points.push(to);
+        }
+        let mut over = length(&self.points) - self.reach - SLACK;
+        let mut gone = 0;
+        while over > 0.0 && gone + 2 < self.points.len() {
+            over -= dist(self.points[gone], self.points[gone + 1]);
+            gone += 1;
+        }
+        self.points.drain(..gone);
+    }
+}
+
+/// A band `w(i)` wide along `line` (world tiles), each piece as strong as `alpha(i)`; its pieces
+/// meet at the corners, so see-through light has no seams.
+fn ribbon(pen: &mut Pen, line: &[Pt], closed: bool, w: impl Fn(usize) -> f64, rgb: u32, alpha: impl Fn(usize) -> f32) {
+    let n = line.len();
+    if n < 2 {
+        return;
+    }
+    let side = |i: usize| -> (Pt, Pt) {
+        let (a, b) = if closed { (line[(i + n - 1) % n], line[(i + 1) % n]) } else { (line[i.saturating_sub(1)], line[(i + 1).min(n - 1)]) };
+        let d = dist(a, b).max(1e-6);
+        let (nx, ny) = (-(b.1 - a.1) / d * w(i) / 2.0, (b.0 - a.0) / d * w(i) / 2.0);
+        ((line[i].0 + nx, line[i].1 + ny), (line[i].0 - nx, line[i].1 - ny))
+    };
+    for i in 0..if closed { n } else { n - 1 } {
+        let j = (i + 1) % n;
+        let ((l0, r0), (l1, r1)) = (side(i), side(j));
+        let at = |p: Pt| pen.pt(p.0 - pen.x, p.1 - pen.y);
+        let q = [at(l0), at(l1), at(r1), at(r0)];
+        pen.quad(q, rgb, alpha(i));
+    }
+}
+
+/// The line as it's drawn: a glow, a ribbon of the quill's colour with a white heart (gold once the
+/// next is the Grand Glyph), thin and faint at its far end, little strokes of writing along it, and
+/// the nib's light at its head.
+fn draw_line(pen: &mut Pen, l: &Line, now: i32) {
+    let color = COLORS[l.tier];
+    let total = length(&l.points);
+    let mut along = Vec::with_capacity(l.points.len());
+    let mut walked = 0.0;
+    for (i, p) in l.points.iter().enumerate() {
+        walked += if i == 0 { 0.0 } else { dist(l.points[i - 1], *p) };
+        along.push(walked);
+    }
+    // the far end going: the last of it as the line reaches its full length
+    let fade_len = (l.reach * 0.25).max(1.0);
+    let gone = (total - l.reach).max(0.0);
+    let live = |i: usize| ((along[i] - gone) / fade_len).clamp(0.0, 1.0).max(if gone > 0.0 { 0.0 } else { 0.35 });
+    let grand = l.closed >= MOST - 1;
+    let k = 1.0 + 0.2 * l.closed as f64;
+    let shimmer = |i: usize| 0.85 + 0.15 * (now as f64 * 0.012 - along[i] * 2.2).sin();
+    ribbon(pen, &l.points, false, |i| 0.6 * k * live(i), color, |i| 0.2 * live(i) as f32);
+    ribbon(pen, &l.points, false, |i| 0.24 * k * live(i), color, |i| (0.75 * live(i) * shimmer(i)) as f32);
+    ribbon(pen, &l.points, false, |i| 0.09 * k * live(i), if grand { GOLD } else { 0xFFFFFF }, |i| (0.95 * live(i)) as f32);
+    // writing beside it: a stroke each tile or so, to either side in turn
+    let mut next = 0.6;
+    let mut odd = false;
+    for i in 1..l.points.len() {
+        if along[i] < next {
+            continue;
+        }
+        next = along[i] + 0.9;
+        odd = !odd;
+        let (a, b) = (l.points[i - 1], l.points[i]);
+        let d = dist(a, b).max(1e-6);
+        let s = if odd { 1.0 } else { -1.0 };
+        let (nx, ny) = (-(b.1 - a.1) / d * s, (b.0 - a.0) / d * s);
+        let (ox, oy) = (b.0 - pen.x, b.1 - pen.y);
+        let alpha = 0.6 * live(i) as f32;
+        pen.line((ox + nx * 0.22, oy + ny * 0.22), (ox + nx * 0.42, oy + ny * 0.42), 0.07, color, alpha);
+        pen.line((ox + nx * 0.42, oy + ny * 0.42), (ox + nx * 0.42 + ny * 0.16, oy + ny * 0.42 - nx * 0.16), 0.07, color, alpha);
+    }
+    if l.ended.is_none() {
+        let beat = 0.5 + 0.5 * (now as f64 * 0.02).sin();
+        pen.disc(0.34 + 0.06 * beat, color, 0.25);
+        pen.disc(0.14, if grand { GOLD } else { 0xFFFFFF }, 0.8);
+    }
+}
+
+/// A glyph: its border, the star drawn inside it corner to corner, light filling it as it strikes.
+fn draw_glyph(pen: &mut Pen, g: &GlyphLook, now: i32) {
+    let t = (now - g.start) as f64;
+    let grand = g.closed >= MOST;
+    let life = if grand { GRAND_MS } else { GLYPH_MS } as f64;
+    let fade = (1.0 - t / life).clamp(0.0, 1.0).powf(0.8) as f32;
+    // a line tied off is fainter
+    let strong = if g.closed == 0 { 0.6 } else { 1.0 } * fade;
+    let flare = if t < STRIKE_MS as f64 { 0.4 * t / STRIKE_MS as f64 } else { (1.0 - (t - STRIKE_MS as f64) / 260.0).max(0.0) } as f32;
+    let light = mix(g.color, 0xFFFFFF, 0.5);
+    let rim = around(&g.shape, 40);
+    let off = |p: Pt| (p.0 - g.centre.0, p.1 - g.centre.1);
+    for i in 0..rim.len() {
+        let (a, b) = (off(rim[i]), off(rim[(i + 1) % rim.len()]));
+        let tri = [pen.pt(0.0, 0.0), pen.pt(a.0, a.1), pen.pt(b.0, b.1)];
+        pen.tri(tri, g.color, 0.16 * strong + 0.3 * flare * strong);
+        pen.tri(tri, 0xFFFFFF, 0.35 * flare * strong);
+    }
+    let edge = if grand { GOLD } else { g.color };
+    ribbon(pen, &rim, true, |_| 0.5, edge, |_| 0.2 * strong);
+    ribbon(pen, &rim, true, |_| 0.18, edge, |_| 0.85 * strong);
+    ribbon(pen, &rim, true, |_| 0.07, 0xFFFFFF, |_| 0.9 * strong);
+    // the star: its points on the border, each stroke drawn in turn as the glyph flares
+    let (n, skip) = star(g.closed);
+    let corners = around(&g.shape, n);
+    let drawn = (t / (STRIKE_MS as f64 * 1.5)).clamp(0.0, 1.0);
+    for i in 0..n {
+        let (a, b) = (off(corners[i]), off(corners[(i + skip) % n]));
+        let b = (a.0 + (b.0 - a.0) * drawn, a.1 + (b.1 - a.1) * drawn);
+        pen.line(a, b, 0.2, g.color, 0.25 * strong);
+        pen.line(a, b, 0.08, light, 0.8 * strong);
+        pen.disc_at(a.0, a.1, 0.16, if grand { GOLD } else { light }, 0.9 * strong);
+    }
+    if grand {
+        // a second border inside the first
+        let inner: Vec<Pt> = rim.iter().map(|&p| off(p)).map(|p| (g.centre.0 + p.0 * 0.82, g.centre.1 + p.1 * 0.82)).collect();
+        ribbon(pen, &inner, true, |_| 0.08, GOLD, |_| 0.7 * strong);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn circle(r: f64, turns: f64, step: f64) -> Vec<Pt> {
+        let n = (turns * TAU * r / step) as usize;
+        (0..=n).map(|i| i as f64 * step / r).map(|a| (r * a.cos(), r * a.sin())).collect()
+    }
+
+    #[test]
+    fn the_stat_holds_the_line() {
+        // the server's Player.GlyphStat(2, 8, 24)
+        assert_eq!(glyph_parts(1 + 2 * 2 + 8 * 8 + 256 * 24), Some((2, 8, 24.0)));
+        assert_eq!(glyph_parts(0), None);
+    }
+
+    #[test]
+    fn the_loop_is_found_in_our_line() {
+        // a run up, a lap closed at (2, 0), and on past it: ahead of the server, as our own line is
+        let mut line: Vec<Pt> = (0..20).map(|i| (2.0, -4.0 + i as f64 * 0.2)).collect();
+        line.extend(circle(2.0, 1.1, 0.2));
+        let (i, j) = find_loop(&line, (2.0, 0.1), 2.0 * TAU, false).expect("a loop");
+        assert!(dist(line[i], line[j]) < 1.0, "{:?} {:?}", line[i], line[j]);
+        assert!((length(&line[i..=j]) - 2.0 * TAU).abs() < 1.5);
+        assert_eq!(find_loop(&line[..20], (2.0, 0.1), 2.0 * TAU, false), None, "only the run up");
+        // tied off: all but the run on
+        let half = circle(3.0, 0.6, 0.2);
+        let (i, j) = find_loop(&half, *half.last().unwrap(), length(&half), true).expect("a knot");
+        assert!(i < 3 && j > half.len() - 4);
+    }
+
+    #[test]
+    fn the_line_keeps_its_length() {
+        let mut l = Line { id: 1, points: vec![(0.0, 0.0)], closed: 0, tier: 0, reach: 16.0, z: 0.0, level: 0, dim: 1.0, ended: None };
+        for i in 1..300 {
+            l.walk((i as f64 * 0.15, 0.0));
+        }
+        assert!(length(&l.points) <= 16.0 + SLACK + 0.01);
+        assert!(length(&l.points) > 16.0);
+        // a teleport starts it again
+        l.walk((200.0, 0.0));
+        assert_eq!(l.points.len(), 1);
+    }
+
+    #[test]
+    fn stars_are_one_stroke_of_odd_points() {
+        for closed in 0..=MOST {
+            let (n, skip) = star(closed);
+            assert!(n % 2 == 1 && skip == n / 2, "glyph {closed}: {n} points, {skip} on");
+        }
+    }
+
+    #[test]
+    fn a_star_has_its_points_spread_round() {
+        let shape = circle(2.0, 0.99, 0.1);
+        let five = around(&shape, 5);
+        assert_eq!(five.len(), 5);
+        let side = dist(five[0], five[1]);
+        assert!(five.windows(2).all(|w| (dist(w[0], w[1]) - side).abs() < 0.2));
+    }
+}

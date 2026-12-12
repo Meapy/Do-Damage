@@ -106,6 +106,8 @@ RS_ONLY_SETS = [
     ("sharklordMaws16x16", "kabam/rotmg/assets/custom/images/SharklordMaws16x16.png", 16, 16),
     # the Vaelith's wings, the Sovereign's Descent's icons by tier (tools/draw_vaelith.py)
     ("vaelithWings16x16", "kabam/rotmg/assets/custom/images/VaelithWings16x16.png", 16, 16),
+    # the Adept's quills, their glyphs' icons by tier (tools/draw_adept.py)
+    ("adeptQuills16x16", "kabam/rotmg/assets/custom/images/AdeptQuills16x16.png", 16, 16),
     # sprites players drew in the Sprite Editor and admins approved (tools/community_sprites.py)
     ("communitySprites8x8", "kabam/rotmg/assets/custom/images/CommunitySprites8x8.png", 8, 8),
     ("communitySprites16x16", "kabam/rotmg/assets/custom/images/CommunitySprites16x16.png", 16, 16),
@@ -175,6 +177,11 @@ RS_ONLY_CHARS = [
      "kabam/rotmg/assets/custom/images/MonkSkinsMask8x8.png"),
     ("monkSkins16", "kabam/rotmg/assets/custom/images/MonkSkins16x16.png", 16, 16, 112, 48, "right",
      "kabam/rotmg/assets/custom/images/MonkSkinsMask16x16.png"),
+    # the Adept's skins sold at the Armoire, with their dye masks (tools/draw_adept.py)
+    ("adeptSkins8", "kabam/rotmg/assets/custom/images/AdeptSkins8x8.png", 8, 8, 56, 24, "right",
+     "kabam/rotmg/assets/custom/images/AdeptSkinsMask8x8.png"),
+    ("adeptSkins16", "kabam/rotmg/assets/custom/images/AdeptSkins16x16.png", 16, 16, 112, 48, "right",
+     "kabam/rotmg/assets/custom/images/AdeptSkinsMask16x16.png"),
     # the King's skins sold at the Armoire, with their dye masks (tools/draw_king.py)
     ("kingSkins8", "kabam/rotmg/assets/custom/images/KingSkins8x8.png", 8, 8, 56, 24, "right",
      "kabam/rotmg/assets/custom/images/KingSkinsMask8x8.png"),
@@ -272,6 +279,7 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/DruidSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/MonkSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/MonkStrikes.xml",
+                      "kabam/rotmg/assets/custom/xmls/AdeptSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/KingSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/BardSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/SharklordSkins.xml",

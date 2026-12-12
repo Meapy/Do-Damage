@@ -21,6 +21,7 @@ pub(crate) mod relic;
 pub(crate) mod turret;
 pub(crate) mod decree;
 pub(crate) mod maw;
+pub(crate) mod glyph;
 pub(crate) mod judgement;
 pub(crate) mod ballad;
 mod between;
@@ -226,6 +227,9 @@ pub struct Particles {
     /// began to fold, and the stars where they opened.
     folds: Vec<judgement::FoldLook>,
     stars: Vec<judgement::StarMark>,
+    /// The Adepts' lines of light and the glyphs they closed (`glyph.rs`, looks 125 and 126).
+    lines: Vec<glyph::Line>,
+    glyphs: Vec<glyph::GlyphLook>,
     /// The Bards' songs (`ballad.rs`, looks 77 to 80): when each one's beats fall.
     songs: Vec<ballad::SongClock>,
     /// The songs' sounds to play (`ballad.rs`, made by `lute.rs`); the game plays them.
@@ -792,6 +796,7 @@ impl Particles {
         self.maw_update(now);
         self.between_update(world, now);
         self.judgement_update(now);
+        self.glyph_update(world, now);
         self.ballad_update(world, now);
         self.cache_update(world, now);
         // the steps of everyone in a skin (only the Realm Pass's leave marks, `auras.rs`), and of
@@ -1264,6 +1269,7 @@ impl Particles {
         self.draw_seals(cam, renderer, level);
         self.draw_maws(cam, renderer, level);
         self.draw_stars(cam, renderer, level);
+        self.draw_glyphs(cam, renderer, level);
         self.draw_realm_ground(cam, renderer, level);
         self.draw_between_ground(cam, renderer, level);
         for m in self.marks.iter().filter(|m| m.level == level) {
@@ -1741,8 +1747,8 @@ mod tests {
     fn relic_looks_show_then_go() {
         let world = World::new(10, 10, "test", 1);
         let mut p = Particles::default();
-        // (118 to 121: the Arena's pickups, drawn by `arenapowers.rs`, not here)
-        for look in (1..=relic::look::LAST).filter(|l| !(118..=121).contains(l)) {
+        // (118 to 121: the Arena's pickups, drawn by `arenapowers.rs`, not here; 126 only fades a line)
+        for look in (1..=relic::look::LAST).filter(|l| !(118..=121).contains(l) && *l != relic::look::GLYPH_FADE) {
             let mut e = effect(41, 99, (5.0, 5.0), (2.0, look as f32));
             e.duration = 1500;
             p.show_effect(&e, &world, 0);

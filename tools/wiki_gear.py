@@ -664,6 +664,15 @@ class Gear:
                     "for each Chi spent (every third punch that lands builds one, up to five); with all five, the "
                     "enemies are Armor Broken for 3s and you go Berserk for 4s; you can't be hurt while you flow, and each enemy struck on the way gives back a Chi, up to two"
                     % (n("maxDistance", "6"), n("totalDamage"), n("impactDamage"), n("radius"), n("amount"), n("range")))
+        if e == "DrawGlyph":
+            # an Adept's quill (Player.Glyph.cs): GlyphMax, GlyphStepPercent, GlyphKnotPercent,
+            # GlyphMinLine, GlyphSlowMs and GlyphBreakMs
+            return ("leaves a line of light where you run for %ss, its last %s tiles, and makes you Speedy. Cross your "
+                    "own line, with at least 7 tiles of it in the loop, and it closes into a glyph: %s damage to every "
+                    "enemy inside, Slowed for 1.5s. Up to three glyphs in one line, each hitting 30%% harder than the "
+                    "first; the third is the Grand Glyph, which leaves its enemies Armor Broken for 3s. If you close "
+                    "none in time, the line ties itself off for 60%% of the damage. Teleporting breaks it"
+                    % (n("duration"), n("maxDistance"), n("impactDamage")))
         if e == "Judgement":
             # a Vaelith's wings (Player.Judgement.cs): folded `duration`, Invulnerable the first
             # `invuln`, then `guardPercent` off each hit (after Frontline); every blow caught (up to

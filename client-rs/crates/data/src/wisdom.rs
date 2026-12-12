@@ -32,7 +32,7 @@ pub fn scaling(a: &crate::xml::Element) -> Option<bool> {
     match a.text.trim() {
         "Shoot" => Some(true),
         "BulletNova" | "BulletCreate" | "PoisonGrenade" | "VampireBlast" | "Lightning" | "Trap" | "TomeDamage"
-        | "SamuraiAbility" | "FlowStrike" | "Judgement" | "DeepMaw" | "RoyalDecree" | "Ballad" | "TidePearl"
+        | "SamuraiAbility" | "FlowStrike" | "Judgement" | "DrawGlyph" | "DeepMaw" | "RoyalDecree" | "Ballad" | "TidePearl"
         | "Summon" | "BuildTower" => Some(false),
         // the Trickster's decoy that bursts, the Father's Last Rite
         "Decoy" if has("numShots") => Some(false),

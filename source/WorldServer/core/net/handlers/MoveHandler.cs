@@ -113,6 +113,7 @@ namespace WorldServer.core.net.handlers
                 //}
 
                 player.Move(newX, newY);
+                player.GlyphMove();
                 player.MovedForAfk();
                 player.UpdateTilesIfMoved();
             }

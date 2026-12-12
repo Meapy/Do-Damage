@@ -1067,6 +1067,18 @@ pub(crate) fn activate_rows(a: &Element, share: f64, dmg: f64, wis: Option<i32>)
                 Row { label: tr("Burst").to_owned(), value: tf!("{n} damage within {range}", n = burst, range = tiles(num_of("radius"))), changed: c2, base: b2 },
             ]
         }
+        // an Adept's quill (the server's `Player.Glyph.cs`)
+        "DrawGlyph" => {
+            use crate::particles::glyph::{KNOT_PERCENT, MOST, STEP_PERCENT};
+            let (glyph, c, b) = hurt("impactDamage");
+            vec![
+                row(tr("Draws"), tf!("a line of light where you run for {time}, its last {range}; you're Speedy", time = secs(num_of("duration")), range = tiles(num_of("maxDistance")))),
+                Row { label: tr("Glyph").to_owned(), value: tf!("Cross your line to close it: {n} damage to every enemy inside, Slowed", n = glyph), changed: c, base: b },
+                row("", tf!("Up to {n} in one line, each hitting {p}% harder than the first", n = MOST, p = STEP_PERCENT)),
+                row(tr("Grand Glyph"), tr("The third leaves its enemies Armor Broken").to_owned()),
+                row("", tf!("With no glyph closed in time, the line ties itself off for {p}% damage", p = KNOT_PERCENT)),
+            ]
+        }
         // a Bard's lute (the server's `Player.Ballad.cs`: `BeatMs`, `NoteMp`, `CrescendoMax`)
         "Ballad" => {
             let beats = (num_of("duration") * 1000.0 / crate::particles::ballad::BEAT_MS as f64).floor().max(1.0) as i32;
