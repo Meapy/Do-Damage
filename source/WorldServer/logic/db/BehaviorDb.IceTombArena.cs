@@ -8,8 +8,8 @@ namespace WorldServer.logic
     partial class BehaviorDb
     {
         // The old Ice Tomb's three guardians, their statues and artifacts: the tomb itself is now the
-        // Frozen Court (BehaviorDb.IceTomb.cs), but the Arena's season 2 still fights these three
-        // (ArenaSeason2.cs, "The Ice Tomb").
+        // Frozen Court (BehaviorDb.IceTomb.cs), but the Arena still fights these three
+        // (ArenaRounds.cs, "The Ice Tomb").
         private _ IceTombArena = () => Behav()
             .Init("Aqua Artifact 1",
                 new State(

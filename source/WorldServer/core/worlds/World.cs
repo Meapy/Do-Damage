@@ -186,6 +186,10 @@ namespace WorldServer.core.worlds
         // (but an admin's /summon, CanEnter)
         public virtual bool Begun => false;
 
+        // what the monsters' shots and blasts deal here, as a share of their own (DamageEvent.Apply):
+        // the Arena's hit harder as the waves go up
+        public virtual double EnemyDamageRate => 1;
+
         // every account that has had a character here (or been let in by a player's /visit), so
         // /visit never takes anyone back into an instance they've already been in
         private readonly ConcurrentDictionary<int, byte> _beenIn = new ConcurrentDictionary<int, byte>();

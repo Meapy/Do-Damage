@@ -4232,7 +4232,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   Rust client's leaderboard window has a chip per season (an older server sends none: no chips),
   a line with the season's name and dates, and Season 2's Empowered count and where a run fell;
   the trophy's sign says "SEASON n RECORD".
-- **Arena Season 2's rounds** (2026-11-18; `core/worlds/impl/ArenaSeason2.cs` (`ArenaSeason2`,
+- **Arena Season 2's rounds** (2026-11-18; the roster and the numbers have been Season 3's since 2.7.4, below; `core/worlds/impl/ArenaRounds.cs` (`ArenaRounds`,
   `ArenaPlanner`, `ArenaRound`, `ArenaFormat`, `ArenaTwist`), `DoomedBattleArena` in
   `DoomedWorlds.cs`, `ArenaPools` (Season 1's stages removed), `BossResurrection.InfoFor`,
   `ArenaRoundMessage` (ARENA_ROUND 170); Rust client `hud.rs` (`draw_arena_round`,
@@ -4261,9 +4261,9 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `/arenatest probe [seconds] [text | #k/n]` (a game changed by these isn't recorded), which fights every boss of the season in the ring in
   turn, striking each and what it spawns for 2.5% of its health every half second, and logs how
   long each took, its longest untouchable stretch and anything left (`ArenaProbe`;
-  `ArenaSeason2Tests` checks every name has a behaviour). Every encounter passed the probe on an
+  `ArenaRoundsTests` checks every name has a behaviour). Every encounter passed the probe on an
   isolated stack. Sleeping bosses are woken into their dungeon's state as they spawn
-  (`ArenaSeason2.Wakes`: the Garden Statues, the Cult's lieutenants), and leftovers that never die
+  (`ArenaRounds.Wakes`: the Cult's lieutenants), and leftovers that never die
   are taken away (`IsLeftover`: the dragons' corpses, the Lost Sentry's spectre). Left out: the
   Mountain Temple (Daichi moves to fixed spots of his own map), the Forgotten King (his timer and
   crystals), the Marble Colossus (his rocks never die, so both Lost Halls) and Elder Malus
@@ -4282,6 +4282,22 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (`arenapowers.rs`). Twists 8 (Overflow) and 9 (Drought) join `ArenaTwist` from wave 11.
   `ArenaSeasons` Season 3 is `doomed.arenaLeaderboard.s3`; an admin-only world server neither
   begins a season nor records Arena runs. `/arenatest stage|stages|pickup|power` for admins.
+- **Arena Season 3's own bosses and a steeper climb** (2026-12-12; `ArenaRounds.cs`, which was
+  `ArenaSeason2.cs`; `BehaviorDb.Ringborn.cs`; `tools/build_arena_bosses.py`): six bosses made for
+  the ring, the Ringborn (types 0xC740 to 0xC74B with their five kinds of helpers, XML
+  `RingbornObjects.xml`, sheets `RingbornChars8x8/16x16.png`, all written by the tool): Zephyrine,
+  Magmaw, the Ringwright, the Eclipse Twins (Solenne and Umbra, who fight apart when only one
+  comes) and Axiom, the Showdown of every fiftieth wave (`CrownShowdown`, `IsCrown`), who stands in
+  the middle as an Oryx does. About 20 of Season 2's encounters went and bosses already in the game
+  but new to the Arena came in their place. The curve: tiers from waves 1, 5, 10, 17, 25 and 35;
+  `HealthCap` runs smoothly from 20k at wave 1 to 370k at 45, then 3.5% more a wave; a boss has at
+  least `FloorShare` (half) of its cap, raised once on its third tick (`Tune`), never an Oryx;
+  `DamageRate` adds 1.25% a wave to what monsters deal from wave 10, at most 75%
+  (`World.EnemyDamageRate`, which `DamageEvent.Apply` puts on every enemy's shot, bomb and blast,
+  so players are shown what they take); twists from wave 5 and always from 35; waves combine two
+  at most from wave 25 (`ArenaPools.CombineBeforeWave`, also in the client's vote box and Realm
+  Pass page). Left out because they need their own maps: the Beekeeper, the King Bee, the Puppet
+  Master's encore, the Son of Arachna, Daichi, the Duat's keepers and the Crucible's champions.
 - **The Arena keeps its fights in the ring** (2026-11-20; `DoomedBattleArena` in
   `DoomedWorlds.cs`, `World.MonsterMayStand`, `Entity.ValidateAndMove`, `MoveTo`,
   `BehaviorDb.HauntedCemeteryGraves.cs`, `Dungeons/Admin Arena.jm`): while the gates are shut a

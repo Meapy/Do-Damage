@@ -2,7 +2,7 @@ using Shared;
 
 namespace WorldServer.networking.packets.outgoing
 {
-    // The Arena's rounds (Season 2, ArenaSeason2), for clients that asked for its votes (ARENA_VOTE
+    // The Arena's rounds (Season 2, ArenaRounds), for clients that asked for its votes (ARENA_VOTE
     // 255). Kind: 0 the next fight, while the votes are open; 1 a fight beginning; 2 an Empowered
     // boss rising in it (one entry: its name and type); 3 a boss rush's next boss (likewise). Then
     // the season, the fight's first and last wave, and each round: its wave, its title (the

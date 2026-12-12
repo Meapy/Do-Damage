@@ -5580,7 +5580,7 @@ pub fn draw_arena_votes(ui: &mut Ui, lay: &Layout, v: &bsk_proto::ArenaVotes, ne
     let note = if v.voters.len() > 1 {
         tf!("A combine needs {needed} of {all} players", needed = v.combine_needed, all = v.voters.len())
     } else if v.max_combine == 2 && v.next_wave >= 28 {
-        tr("From wave 30, at most two waves at a time").to_owned()
+        tr("From wave 25, at most two waves at a time").to_owned()
     } else {
         String::new()
     };

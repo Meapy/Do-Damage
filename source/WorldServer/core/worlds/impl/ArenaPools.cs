@@ -9,7 +9,7 @@ namespace WorldServer.core.worlds.impl
 {
     // The Arena's rules (DoomedBattleArena) that don't change from season to season: its loot and
     // fame, the breaks and votes between waves, and the Oryxes. What each wave spawns is the
-    // season's (ArenaSeason2; Season 1's stages are in the history). Nothing a wave spawns may stay
+    // season's (ArenaRounds; Season 1's stages are in the history). Nothing a wave spawns may stay
     // invulnerable for long, since a wave ends when its monsters are dead. The Oryxes (OryxBosses)
     // have arena versions of their own: lower health, a wake of OryxWakeMs, then only their first
     // phase (ArenaTransition in their behaviours).
@@ -41,7 +41,7 @@ namespace WorldServer.core.worlds.impl
 
         // the waves' bosses and the Oryxes, which keep their drop chances but drop fewer items
         private static readonly HashSet<string> WaveBosses =
-            ArenaSeason2.AllBosses.Concat(OryxBosses).ToHashSet();
+            ArenaRounds.AllBosses.Concat(OryxBosses).ToHashSet();
 
         // A boss (a wave's boss, an Oryx, or anything with a boss health bar, for the Admin Arena's
         // spawns) under a LootRate rolls its drops as anywhere else, then keeps that share of the
@@ -77,7 +77,7 @@ namespace WorldServer.core.worlds.impl
         // CombineBeforeWave, and from there (Oryx's stage) at most LateCombine (+2). A player with
         // the Gilded pass may pick MaxCombine at any wave (their own pick: the others' stay capped)
         public const int MaxCombine = 5;
-        public const int CombineBeforeWave = 30;
+        public const int CombineBeforeWave = 25;
         public const int LateCombine = 2;
 
         public static int MaxCombineAt(int wave) => Math.Clamp(CombineBeforeWave - wave, LateCombine, MaxCombine);

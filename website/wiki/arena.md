@@ -15,16 +15,22 @@ countdown ends plays the same game. `/arenas` lists the games running.
 **How it goes:**
 
 - Each wave is a **round** taken from a dungeon or a corner of the realm: its boss and its monsters.
-  The early waves are realm bosses; by wave 30 you're fighting Oryx 2 and 3, and from wave 40 Oryx 4
+  The early waves are realm bosses; from wave 25 you're fighting Oryx 2 and 3, and from wave 35 Oryx 4
   and the Ascended God.
 - A round can come in another shape: a **Horde** of monsters, a **Clash** of two dungeons, a **Boss
-  Rush** of three bosses in a row. Every tenth wave is a **Showdown**, such as the Godlands' four
-  gods at once.
-- From wave 6 a round may have a **twist**: Elite bosses, a Swarm, Ironclad monsters, a Bounty of
-  double fame and more. From wave 11 also an **Overflow** (a pickup every 8 seconds) or a
+  Rush** of three bosses in a row. Every tenth wave is a **Showdown**, such as the Old
+  Myths at wave 10: Loki, Chronos, Raijin and Fenrir at once.
+- From wave 5 a round may have a **twist**: Elite bosses, a Swarm, Ironclad monsters, a Bounty of
+  double fame and more; from wave 35 every round has one. From wave 11 also an **Overflow** (a pickup every 8 seconds) or a
   **Drought** (no pickups, and half again the fame).
 - Between waves, vote **Next wave** to start sooner (or type **GO**), or vote to **combine** the next
-  waves into one fight.
+  waves into one fight: up to five, or two from wave 25 (five at any wave with a Gilded
+  [Realm Pass](realm-pass.html)).
+
+**How it gets harder:** the rounds come from harder places at waves 5, 10, 17, 25 and 35. Bosses have
+more health every wave, and one from an easy dungeon is brought up to the wave it comes in. After wave
+10 everything that monsters throw at you hurts more: a quarter more at wave 30, half more at wave 50,
+up to three quarters more at wave 70.
 
 ### Season 3: the Shifting Ring
 
@@ -39,6 +45,19 @@ comes twice until its tier has all been played, and each is laid out afresh ever
 | 31 to 50 | the Molten Cross, the Tidal Ring, the Frostglass, the Lava Rivers, the Ember Steps, the Marsh, the Glacier Maze |
 | 51 to 70 | the Narrow Halo, the Serpent Coil, the Shattered Crown, the Galaxy, the Needle, the Broken Rim, the Archipelago |
 | 71 on | the last two tiers together |
+
+### The Ringborn
+
+Bosses of the Arena's own, new in Season 3. They come among the other rounds, and three of them
+together in the **Wind, Fire and Stone** Showdown.
+
+| Boss | From | The fight |
+|---|---|---|
+| Zephyrine, the Gale Dancer | Wave 10 | Circles you behind a turning wheel of wind with one gap in it, then dashes across the ring three times. After the third dash she stands out of breath: hit her then. Below 40% health the wheel turns faster. |
+| Magmaw, the Moat Dweller | Wave 10 | Shut in its shell it's hard to hurt and bursts the floor in rings of lava. When it opens wide to breathe fire, its throat is bare. |
+| The Ringwright | Wave 17 | Walls of stone march across the ring, each with one gap. He is armored while any of his four obelisks stands: break them and he is exposed. |
+| Solenne, the Last Dawn and Umbra, the First Night | Wave 25 | The Eclipse Twins. When one falls the other takes its light and fights with both, so bring them down together. |
+| Axiom, the Shifting Crown | Wave 50 | The Showdown at wave 50, and every fiftieth wave after. It fights as the ring's stages do: turning bridges of light, a sweeping cross of fire, closing rings of ice with one way through, and last all of them at once. |
 
 ### Pickups
 

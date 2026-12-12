@@ -247,8 +247,8 @@ dotnet test source\Tests                                                        
   (`BSK_TIPS_ONLY="id;id"` for a few). The wiki's gear cards read the same rows
   (`tools/wiki_gear.py` `tooltip_rows`).
 - **Behaviours:** `logic/db/BehaviorDb.<Area>.cs`, partial classes of `BehaviorDb`, built from
-  `logic/behaviors/` and `logic/transitions/`. `ArenaSeason2Tests` fails if a monster the Arena's
-  season 2 still fights (`ArenaSeason2.cs`) loses its behaviour, so when you rewrite a dungeon,
+  `logic/behaviors/` and `logic/transitions/`. `ArenaRoundsTests` fails if a monster the Arena's
+  rounds bring (`ArenaRounds.cs`) loses its behaviour, so when you rewrite a dungeon,
   keep those in a file of their own (as `BehaviorDb.IceTombArena.cs` keeps the old Ice Tomb trio).
   A monster's states share one list of names, the last of a name winning, with no warning: a
   helper that builds the same named states twice (a cycle reused in several phases) sends every

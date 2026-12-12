@@ -263,6 +263,11 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   `tools/ice_tomb/pixels.py`'s were checked); for a shot in game, take it a few seconds after the
   last `/spawn`. For a target that lasts, give it the health:
   `/spawn {"spawns":[{"name":"Skull Shrine","hp":5000000}]}`.
+- **The Arena's fights:** `--say "/arena;;/god;;/arenatest probe 70 <names, split by commas>"`
+  with the bot, then read `ArenaProbe:` in `build/iso<N>/ws/logs` (about 25 s a boss). A boss whose
+  helpers heal themselves can time out with only those left, as the probe's strikes are weak. For one
+  wave, `/arenatest wave <n>;;GO`: the bot stands by the gate, out of sight of the middle, so
+  `--shots` misses a boss there; the client's `--shot` after 48 s shows it.
 - **The Arena's stages:** `--say "/arena;;/god;;/arenatest stage <name>"` (an admin, before the
   game starts) shifts the ring about 10 s after the client starts; the shift takes 6.5 s, so
   `--shot-after 18` catches the title card and 30 the stage formed. Players arrive in the forest

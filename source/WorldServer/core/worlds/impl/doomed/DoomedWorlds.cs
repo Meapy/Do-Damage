@@ -273,12 +273,13 @@ namespace WorldServer.core.worlds.impl.doomed
     // The Arena (Doomed Realms' Battle Arena): waves of monsters and bosses until everyone is
     // defeated, fame after every wave; the wave reached goes on the season's leaderboard.
     //
-    // Each wave is a round of the season (ArenaSeason2, planned by an ArenaPlanner): an
+    // Each wave is a round of the season (ArenaRounds, planned by an ArenaPlanner): an
     // encounter's bosses and monsters, in one of several shapes (a horde, a clash of two dungeons,
     // a boss rush that brings its bosses one after another, a throwback's Legendary boss, a
     // showdown every tenth wave) and maybe with a twist (elite bosses, a swarm, armoured or hasted
-    // monsters, double fame, a blessing, full loot). Bosses have at most the tier's health
-    // (ArenaSeason2.HealthCap), and from wave 12 an Empowered Elder boss (BossResurrection) may rise
+    // monsters, double fame, a blessing, full loot). Bosses have at most the wave's health
+    // (ArenaRounds.HealthCap) and at least a share of it, their shots hit harder as the waves go up
+    // (EnemyDamageRate), and from wave 12 an Empowered Elder boss (BossResurrection) may rise
     // in the middle of a fight, for fame of its own and a count on the leaderboard.
     //
     // Between waves (and in the minute before the first) the players vote (Vote, the Rust client's
@@ -333,7 +334,7 @@ namespace WorldServer.core.worlds.impl.doomed
         private int _paidWave;
         private bool _skipFirstGap;
 
-        // ---- Season 2's rounds ----
+        // ---- the rounds ----
         private readonly ArenaPlanner _planner = new ArenaPlanner();
         // a boss rush's bosses still to come, the one fighting, and the wait before the next
         private readonly Queue<(string Name, ArenaRound Round)> _relay = new Queue<(string, ArenaRound)>();
@@ -346,8 +347,8 @@ namespace WorldServer.core.worlds.impl.doomed
         private Enemy _empowered;
         private int _lastEmpoweredWave = -100;
         private int _empoweredSlain;
-        // the bosses' health caps and the twists' defense, kept up while they live
-        private readonly Dictionary<Enemy, (int Cap, int Defense, int Ticks)> _tuned = new Dictionary<Enemy, (int, int, int)>();
+        // the bosses' health caps and floors and the twists' defense, kept up while they live
+        private readonly Dictionary<Enemy, (int Cap, int Floor, int Defense, int Ticks)> _tuned = new Dictionary<Enemy, (int, int, int, int)>();
         // the Golden twist's full loot until the fight ends
         private bool _golden;
         // the admins' tests (/arenatest): the next fight's wave and an Empowered boss to force
@@ -393,6 +394,9 @@ namespace WorldServer.core.worlds.impl.doomed
         public override bool Joinable => !_started && _probe == null;
         public IEnumerable<string> PlayerNames => Players.Values.Select(p => p.Name);
         public int EmpoweredSlain => _empoweredSlain;
+
+        // the monsters hit harder as the waves go up
+        public override double EnemyDamageRate => ArenaRounds.DamageRate(Wave);
 
         public override void Init()
         {
@@ -933,8 +937,8 @@ namespace WorldServer.core.worlds.impl.doomed
                 p.ApplyConditionEffect(ConditionEffectIndex.Invulnerable, ArenaPools.StartInvulnerableMs(bosses));
                 if (rounds.Any(r => r.Twist == ArenaTwist.Blessing))
                 {
-                    p.ApplyConditionEffect(ConditionEffectIndex.Damaging, ArenaSeason2.BlessingMs);
-                    p.ApplyConditionEffect(ConditionEffectIndex.Berserk, ArenaSeason2.BlessingMs);
+                    p.ApplyConditionEffect(ConditionEffectIndex.Damaging, ArenaRounds.BlessingMs);
+                    p.ApplyConditionEffect(ConditionEffectIndex.Berserk, ArenaRounds.BlessingMs);
                 }
             }
             foreach (var p in Players.Values)
@@ -962,7 +966,7 @@ namespace WorldServer.core.worlds.impl.doomed
                 foreach (var name in _planner.Minions(r, Players.Count))
                     SpawnMonster(name, r, false, 1);
                 foreach (var name in r.Bosses)
-                    SpawnMonster(name, r, true, ArenaSeason2.CapShare(r.Bosses.Count));
+                    SpawnMonster(name, r, true, ArenaRounds.CapShare(r.Bosses.Count));
                 foreach (var name in r.Relay)
                     _relay.Enqueue((name, r));
             }
@@ -975,7 +979,7 @@ namespace WorldServer.core.worlds.impl.doomed
             _forceEmpowered = null;
             if (_empoweredNext != null)
             {
-                _empoweredAt = _time.TotalElapsedMs + ArenaSeason2.EmpoweredDelayMs;
+                _empoweredAt = _time.TotalElapsedMs + ArenaRounds.EmpoweredDelayMs;
                 _lastEmpoweredWave = Wave;
                 NotifyAll(0xFFFF4FD8, "The souls stir...");
             }
@@ -986,9 +990,9 @@ namespace WorldServer.core.worlds.impl.doomed
         {
             var oryx = ArenaPools.IsOryx(name);
             // an Oryx stands in the middle; another one while the first lives (a +2 fight from
-            // wave 30, or a gilded +5) takes a spot to the side, so they don't share it
+            // wave 25, or a gilded +5) takes a spot to the side, so they don't share it
             var crowded = oryx && _middleOryx != null && !_middleOryx.Dead && _middleOryx.World == this;
-            var (x, y) = !oryx ? SpawnSpot() : crowded ? BesideMiddle() : Middle;
+            var (x, y) = name == ArenaRounds.Crown ? Middle : !oryx ? SpawnSpot() : crowded ? BesideMiddle() : Middle;
             if (Spawn(name, x, y) is not Enemy e)
                 return null;
             if (oryx && !crowded)
@@ -996,7 +1000,7 @@ namespace WorldServer.core.worlds.impl.doomed
             else if (crowded)
                 _besideOryxes.Add(e);
             Wake(e);
-            var cap = 0;
+            var (cap, floor) = (0, 0);
             if (boss)
             {
                 var scale = 1.0;
@@ -1012,7 +1016,10 @@ namespace WorldServer.core.worlds.impl.doomed
                 }
                 // an Oryx's arena version keeps the health it has
                 if (!oryx)
+                {
                     cap = (int)(round.HealthCap * capShare * scale);
+                    floor = (int)(round.HealthCap * capShare * ArenaRounds.FloorShare);
+                }
             }
             else if (round.Twist == ArenaTwist.Elite && _planner.NextRandom(3) == 0
                 || round.Format == ArenaFormat.Horde && _planner.NextRandom(5) == 0)
@@ -1022,13 +1029,13 @@ namespace WorldServer.core.worlds.impl.doomed
             WatchDrop(e, boss);
             var defense = round.Twist == ArenaTwist.Ironclad ? IroncladDefense : 0;
             if (cap > 0 || defense > 0)
-                _tuned[e] = (cap, defense, 0);
+                _tuned[e] = (cap, floor, defense, 0);
             return e;
         }
 
         // Keeps each boss under its cap (at the same share of its health, so its phases come as
-        // ever), whatever its behaviour sets; the Ironclad defense goes on once its behaviour has
-        // started (which may set its defense).
+        // ever), whatever its behaviour sets; once its behaviour has started (which may set its
+        // health and defense) it's brought up to its floor and the Ironclad defense goes on.
         private void Tune()
         {
             foreach (var e in _tuned.Keys.ToList())
@@ -1038,16 +1045,19 @@ namespace WorldServer.core.worlds.impl.doomed
                     _tuned.Remove(e);
                     continue;
                 }
-                var (cap, defense, ticks) = _tuned[e];
-                if (cap > 0 && e.MaxHealth > cap)
+                var (cap, floor, defense, ticks) = _tuned[e];
+                var health = ticks == 2 ? Math.Max(floor, e.MaxHealth) : e.MaxHealth;
+                if (cap > 0)
+                    health = Math.Min(cap, health);
+                if (health != e.MaxHealth)
                 {
                     var share = Math.Clamp(e.Health / (double)Math.Max(1, e.MaxHealth), 0, 1);
-                    e.MaxHealth = cap;
-                    e.Health = Math.Max(1, (int)Math.Round(cap * share));
+                    e.MaxHealth = health;
+                    e.Health = Math.Max(1, (int)Math.Round(health * share));
                 }
                 if (defense > 0 && ticks == 2)
                     e.Defense += defense;
-                _tuned[e] = (cap, defense, ticks + 1);
+                _tuned[e] = (cap, floor, defense, ticks + 1);
             }
         }
 
@@ -1103,7 +1113,7 @@ namespace WorldServer.core.worlds.impl.doomed
                 var name = Empowered.DisplayName(_empowered);
                 _empowered = null;
                 _empoweredSlain++;
-                var fame = FameRates.Fame(ArenaSeason2.EmpoweredFame, FameRate);
+                var fame = FameRates.Fame(ArenaRounds.EmpoweredFame, FameRate);
                 foreach (var p in Players.Values)
                 {
                     DoomedWorlds.GiveFame(p, fame);
@@ -1185,17 +1195,17 @@ namespace WorldServer.core.worlds.impl.doomed
 
         public Entity SpawnForProbe(string name)
         {
-            var (x, y) = ArenaPools.IsOryx(name) ? Middle : (Middle.X + 4, Middle.Y);
+            var (x, y) = ArenaPools.IsOryx(name) || name == ArenaRounds.Crown ? Middle : (Middle.X + 4, Middle.Y);
             var e = Spawn(name, x, y);
             if (e != null)
                 Wake(e);
             return e;
         }
 
-        // a monster its dungeon would order awake, woken (ArenaSeason2.Wakes)
+        // a monster its dungeon would order awake, woken (ArenaRounds.Wakes)
         private void Wake(Entity e)
         {
-            if (!ArenaSeason2.Wakes.TryGetValue(e.ObjectDesc.IdName, out var name)
+            if (!ArenaRounds.Wakes.TryGetValue(e.ObjectDesc.IdName, out var name)
                 || !GameServer.BehaviorDb.Definitions.TryGetValue(e.ObjectType, out var def))
                 return;
             var state = FindState(def.Item1, name);
@@ -1215,10 +1225,10 @@ namespace WorldServer.core.worlds.impl.doomed
 
         public IEnumerable<Enemy> ProbeHostiles => Hostiles;
 
-        // what bosses leave for good in their dungeons, taken away (ArenaSeason2.IsLeftover)
+        // what bosses leave for good in their dungeons, taken away (ArenaRounds.IsLeftover)
         private void ClearLeftovers()
         {
-            foreach (var e in Hostiles.Where(e => ArenaSeason2.IsLeftover(e.ObjectDesc.IdName)).ToList())
+            foreach (var e in Hostiles.Where(e => ArenaRounds.IsLeftover(e.ObjectDesc.IdName)).ToList())
                 LeaveWorld(e);
         }
 

@@ -4,7 +4,8 @@ using System.Linq;
 
 namespace WorldServer.core.worlds.impl
 {
-    // Season 2 of the Arena ("Rise of the Fallen", Shared ArenaSeasons): every wave is a round
+    // The Arena's rounds, since Season 2; the encounters, the showdowns and the numbers are Season 3's
+    // ("The Shifting Ring", Shared ArenaSeasons; Season 2's are in the history). Every wave is a round
     // planned by an ArenaPlanner from the encounters below. An encounter is a dungeon or a corner of
     // the realm: its boss or bosses and its own monsters. The waves fall into tiers that get harder;
     // each tier deals its encounters from a shuffled pile, so none comes twice before the rest have
@@ -12,7 +13,7 @@ namespace WorldServer.core.worlds.impl
     // a boss rush, old foes back as Legendary ones, a showdown every tenth wave) and a twist
     // (ArenaTwist), and from wave EmpoweredFromWave an Empowered Elder boss may rise in the middle of
     // a fight (EmpoweredChance). Every name must be a monster with a behaviour that can be killed in
-    // the ring (ArenaSeason2Tests, and the admin's /arenaprobe, which fights each one there).
+    // the ring (ArenaRoundsTests, and the admin's /arenaprobe, which fights each one there).
     public enum ArenaFormat : byte
     {
         Standard = 0,
@@ -92,11 +93,10 @@ namespace WorldServer.core.worlds.impl
         public IEnumerable<string> AllBosses => Bosses.Concat(Relay);
     }
 
-    public static class ArenaSeason2
+    public static class ArenaRounds
     {
-        // ---- the tiers: the first wave of each, and how much health a boss may have in it ----
-        public static readonly int[] TierFrom = { 1, 6, 12, 20, 30, 40 };
-        private static readonly int[] TierCap = { 18_000, 35_000, 60_000, 110_000, 170_000, 260_000 };
+        // ---- the tiers: the first wave of each ----
+        public static readonly int[] TierFrom = { 1, 5, 10, 17, 25, 35 };
 
         public static int TierOf(int wave)
         {
@@ -107,22 +107,44 @@ namespace WorldServer.core.worlds.impl
             return Math.Max(1, t);
         }
 
-        // From wave 40 a boss may have 3% more health for every wave past it.
+        // How much health a boss may have at a wave: these, and between two of them a little more
+        // each wave (by the same share), so no wave is a step up from the one before; past the last,
+        // CapGrowth more for every wave, on top of each other.
+        private static readonly (int Wave, double Health)[] Caps =
+        {
+            (1, 20_000), (5, 34_000), (10, 54_000), (17, 100_000), (25, 165_000), (35, 260_000), (45, 370_000),
+        };
+        private const double CapGrowth = 1.035;
+
         public static int HealthCap(int wave)
         {
-            var cap = (double)TierCap[TierOf(wave) - 1];
-            if (wave > 40)
-                cap *= 1 + 0.03 * (wave - 40);
-            return (int)Math.Min(int.MaxValue / 4, cap);
+            wave = Math.Max(1, wave);
+            var last = Caps[^1];
+            if (wave >= last.Wave)
+                return (int)Math.Min(int.MaxValue / 4, last.Health * Math.Pow(CapGrowth, wave - last.Wave));
+            var i = Array.FindLastIndex(Caps, c => wave >= c.Wave);
+            var (from, to) = (Caps[i], Caps[i + 1]);
+            return (int)(from.Health * Math.Pow(to.Health / from.Health, (wave - from.Wave) / (double)(to.Wave - from.Wave)));
         }
+
+        // and the least it has: this share of the cap, so a boss from an easy dungeon still stands up
+        // to the wave it comes in
+        public const double FloorShare = 0.5;
+
+        // What the monsters' shots and blasts deal, as a share of their own: the same until
+        // DamageFromWave, then a little more each wave (DoomedBattleArena.EnemyDamageRate).
+        public const int DamageFromWave = 10;
+        public const double MaxDamageRate = 1.75;
+        public static double DamageRate(int wave) =>
+            Math.Clamp(1 + 0.0125 * (wave - DamageFromWave), 1, MaxDamageRate);
 
         // each boss of a round that brings several has a share of the cap
         public static double CapShare(int bosses) => bosses <= 1 ? 1 : bosses == 2 ? 0.75 : 0.6;
 
-        // a wave's monsters: as Season 1's, (wave + players) / 2 rounded up, at most MaxMinions
-        public const int MaxMinions = 26;
+        // a wave's monsters: a little over half the wave, half the players, at most MaxMinions
+        public const int MaxMinions = 30;
         public static int MinionCount(int wave, int players, double scale) =>
-            Math.Clamp((int)Math.Ceiling((wave + players) / 2.0 * scale), 0, MaxMinions);
+            Math.Clamp((int)Math.Ceiling((wave * 1.2 + players) / 2.0 * scale), 0, MaxMinions);
 
         // a quarter of a round's monsters come from the whole tier rather than its own encounter
         public const double TierMinionShare = 0.25;
@@ -166,13 +188,15 @@ namespace WorldServer.core.worlds.impl
         public static string[] EmpoweredFor(int tier) => EmpoweredPool.Where(e => e.Tier <= tier).Select(e => e.Boss).ToArray();
 
         // ---- twists ----
-        public const int TwistFromWave = 6;
+        public const int TwistFromWave = 5;
+        // every wave from here has one
+        public const int AlwaysTwistFromWave = 35;
         public const int BlessingMs = 20000;
         // the pickups' twists, Overflow and Drought: not before this wave
         public const int PickupTwistsFromWave = 11;
 
         public static double TwistChance(int wave) =>
-            wave < TwistFromWave ? 0 : wave >= 40 ? 1 : Math.Min(0.6, 0.2 + 0.012 * (wave - TwistFromWave));
+            wave < TwistFromWave ? 0 : wave >= AlwaysTwistFromWave ? 1 : Math.Min(0.75, 0.25 + 0.02 * (wave - TwistFromWave));
 
         // ---- monster pools shared by several encounters ----
         private static readonly string[] Realm =
@@ -198,6 +222,12 @@ namespace WorldServer.core.worlds.impl
         private static readonly string[] ShattersGuard =
             { "shtrs Stone Knight", "shtrs Stone Mage", "shtrs Fire Mage", "shtrs Ice Mage", "shtrs Lava Souls" };
 
+        private static readonly string[] Barrow =
+            { "R2 Barrow Mummy", "R2 Frostfang Wolf", "R2 Rime Wraith", "R2 Ice Mite" };
+        // the Ringborn's own (BehaviorDb.Ringborn.cs)
+        private static readonly string[] RingGuard =
+            { "Ring Mason", "Moat Crawler", "Dusk Acolyte" };
+
         private static ArenaEncounter E(string name, int tier, string[] bosses, string[] minions, int pick = 1) =>
             new ArenaEncounter(name, tier, bosses, minions, pick);
 
@@ -205,10 +235,6 @@ namespace WorldServer.core.worlds.impl
         public static readonly ArenaEncounter[] Encounters =
         {
             // 1: the realm
-            E("The Lich's Crypt", 1, ["Actual Lich"], ["Undead Dwarf King", "Night Elf King", "Ogre King", "Minotaur"]),
-            E("The Ancient Grove", 1, ["Actual Ent Ancient"], ["Horned Drake", "Lizard God", "Urgle", "Flayer God"]),
-            E("The Sunken Oasis", 1, ["Oasis Giant"], ["Lizard God", "Minotaur", "Urgle", "Horned Drake"]),
-            E("The Deathmage's Circle", 1, ["Deathmage"], ["Flayer God", "Undead Dwarf King", "Night Elf King", "Ogre King"]),
             E("The Prism Expanse", 1, ["R2 Tesseract", "R2 Hypercube Warden"], ["R2 Cubelet", "R2 Prism Sentinel", "R2 Shard Walker", "R2 Cube Overseer"]),
             E("The Watching Eye", 1, ["R2 Eye of the Pentagram", "R2 Elder Watcher"], ["R2 Floating Eye", "R2 Eye Swarmer", "R2 Gazer", "R2 Watcher Stalk"]),
             E("The Forsaken Ruins", 1, ["R2 Sentry Captain", "R2 Forgotten Warlord"], ["R2 Lost Sentry", "R2 Forsaken Archer", "R2 Wailing Wraith", "R2 Ruin Golem"]),
@@ -217,6 +243,7 @@ namespace WorldServer.core.worlds.impl
             E("The Sun Tomb", 1, ["R2 Tomb Sentinel", "R2 Sand Scourge"], ["R2 Scarab", "R2 Tomb Mummy", "R2 Jackal Guard", "R2 Sun Obelisk"]),
             E("The Bone Shrine", 1, ["R2 Shrine Keeper", "R2 Marrow Fiend"], ["R2 Bone Flayer", "R2 Skull Wisp", "R2 Blood Imp", "R2 Shrine Cultist"]),
             E("The Oni Gate", 1, ["R2 Oni Warlord", "R2 Jade Golem"], ["R2 Komainu", "R2 Oni Mask", "R2 Kitsune Spirit", "R2 Lantern Wisp"]),
+            E("The Frozen Barrow", 1, ["R2 Barrow Colossus", "R2 Frostfang Packmother"], Barrow),
 
             // 2: the Godlands and the first dungeons
             E("The Godlands", 2, ["Red Demon", "Phoenix Lord", "Actual Ghost King", "Cyclops God"], Godlands),
@@ -227,33 +254,30 @@ namespace WorldServer.core.worlds.impl
             E("The Falling Star", 2, ["R2 Star Prism", "R2 Comet Wraith"], ["R2 Star Mote", "R2 Astral Sentinel", "R2 Meteorling", "R2 Void Watcher"]),
             E("The Rotting Glade", 2, ["R2 Mycelial Horror", "R2 Rotcap Elder"], ["R2 Spore Puff", "R2 Rot Shambler", "R2 Shroom Brute", "R2 Blight Webspinner"]),
             E("The Snake Pit", 2, ["Stheno the Snake Queen"], ["Greater Pit Snake", "Greater Pit Viper", "Yellow Python", "Brown Python", "Fire Python", "Snakepit Guard"]),
-            E("The Undead Lair", 2, ["Septavius the Ghost God"], ["Lair Ghost Archer", "Lair Skeleton King", "Lair Mummy Pharaoh", "Lair Construct Titan", "Lair Reaper", "Lair Vampire King"]),
-            E("The Abyss of Demons", 2, ["Archdemon Malphas"], ["Brute Warrior of the Abyss", "Demon Mage of the Abyss", "Demon Warrior of the Abyss", "Brute of the Abyss", "Malphas Protector"]),
             E("Candyland", 2, ["Gigacorn", "MegaRototo", "Desire Troll", "Swoll Fairy", "Spoiled Creampuff"], ["Candy Gnome", "Big Creampuff", "Rototo", "Unicorn", "Beefy Fairy", "Hard Candy"]),
             E("The Toxic Sewers", 2, ["DS Gulpord the Slime God"], ["DS Goblin Brute", "DS Goblin Knight", "DS Goblin Sorcerer", "DS Alligator", "DS Yellow Slime", "DS Brown Slime"]),
-            E("The Mad Lab", 2, ["Dr Terrible"], ["Mini Bot", "Rampage Cyborg", "Escaped Experiment", "Crusher Abomination", "Enforcer Bot 3000"]),
             E("The Ancient Ruins", 2, ["Ruins Boss Golem"], ["Ruins Elemental", "Ruins Scorpion", "Ruins Vulture", "Ruins Warrior", "Ruins Knight", "Ruins Monolith"]),
-            E("The Lucky Spirits", 2, ["Lucky Djinn", "Lucky Ent God"], Godlands, pick: 0),
-            E("The Cube", 2, ["Cube God"], ["Djinn", "Beholder", "Flying Brain", "Slime God"]),
+            E("The Old Myths", 2, ["Trickster Loki", "Chronos", "Raijin", "Apollo", "Fenrir"], Godlands),
+            E("The Magic Woods", 2, ["MW Fountain Spirit"], ["Sprite God", "Ent God", "R2 Pollen Sprite", "R2 Kitsune Spirit"]),
+            E("Belladonna's Garden", 2, ["vlntns Botany Bella"], ["R2 Pollen Sprite", "R2 Honey Slime", "R2 Spore Puff", "R2 Blight Webspinner"]),
 
             // 3: dungeons
             E("The Manor of the Immortals", 3, ["Lord Ruthven"], ["Nosferatu", "Lesser Bald Vampire", "Lil Feratu", "Hellhound", "Armor Guard", "Coffin Creature"]),
             E("The Woodland Labyrinth", 3, ["Murderous Megamoth", "Epic Mama Megamoth", "Epic Larva"], ["Woodland Goblin", "Woodland Goblin Mage", "Woodland Mini Megamoth", "Mini Larva", "Wooland Armor Squirrel"]),
             E("The Deadwater Docks", 3, ["Jon Bilgewater the Pirate King"], ["Deadwater Docks Lieutenant", "Deadwater Docks Veteran", "Deadwater Docks Admiral", "Deadwater Docks Brawler", "Deadwater Docks Captain", "Deadwater Docks Parrot"]),
-            E("The Cave of a Thousand Treasures", 3, ["Golden Oryx Effigy"], ["Treasure Plunderer", "Treasure Robber", "Treasure Rat", "Treasure Oryx Defender", "Treasure Enemy"]),
-            E("The Ice Cave", 3, ["ic Esben the Unwilling"], ["Big Yeti", "Mini Yeti", "Snow Bat Mama", "ic shielded king"]),
             E("The Cursed Library", 3, ["Library Avalon the Archivist"], ["Library Deholder", "Library Eye of the Edified", "Library Lips of the Lost", "Library Hand of the Helpless", "Library Headless Specter", "Library Soulless Scholar"]),
             E("The Haunted Graves", 3, ["Arena Grave Caretaker"], ["Arena Risen Brawler", "Arena Risen Warrior", "Arena Risen Mage", "Arena Risen Archer"]),
-            E("Skuld's Crypt", 3, ["Ghost of Skuld"], ["Zombie Hulk", "Classic Ghost", "Werewolf"]),
             E("The Sphinx's Court", 3, ["Grand Sphinx"], ["Horrid Reaper", "Jackal Warrior", "Jackal Veteran", "Lion Archer"]),
-            E("The Beach Bash", 3, ["Masked Party God"], Godlands),
             E("The Ocean Trench", 3, ["Thessal the Mermaid Goddess"], ["Fishman", "Sea Mare", "Giant Squid", "Sea Horse", "Fishman Warrior"]),
             E("The Secluded Thicket", 3, ["Tezcacoatl the Great Basilisk"], ["Adult Basilisk 3", "Adult Basilisk 6", "Basilisk"]),
             E("The Puppet Theatre", 3, ["The Puppet Master"], ["Puppet Knight", "Paladin Puppet", "Warrior Puppet", "Puppet Wizard", "Puppet Priest", "Assassin Puppet"]),
-            E("The Garden Statues", 3, ["Garnet Statue", "Jade Statue"], Godlands, pick: 0),
-            E("The Highland Brewery", 3, ["Beer God"], ["Ogre King", "Minotaur", "Horned Drake"]),
             E("The Lair of Draconis", 3, ["NM Red Dragon God", "NM Black Dragon God", "NM Blue Dragon God", "NM Green Dragon God"], ["NM Red Dragon Minion", "NM Black Dragon Minion", "NM Blue Dragon Minion", "NM Green Dragon Minion"]),
-            E("The Ghost Ship", 3, ["Ghost Ship"], ["Vengeful Spirit", "Beach Spectre", "Ghost of Roger", "Zombie Pirate Sr"]),
+            E("The Gale Dancer", 3, ["Zephyrine, the Gale Dancer"], ["Djinn", "Sprite God", "White Demon"]),
+            E("The Moat Dweller", 3, ["Magmaw, the Moat Dweller"], ["Moat Crawler", "R2 Magma Salamander", "R2 Ember Wyrm"]),
+            E("The Frozen Vigil", 3, ["Aurora Matron", "Frostfang Alpha", "Rime Colossus"], ["Rimebound Mummy", "Frost Wraith", "Glacial Scarab", "Icicle Gargoyle"]),
+            E("The Crystal Cavern", 3, ["Crystallised Fish", "Crystallised Lizard", "Crystallised Monstrosity"], ["R2 Prism Sentinel", "R2 Shard Walker", "R2 Cube Overseer"]),
+            E("The Corrupted Shelves", 3, ["Library Corruption Phantom"], ["Library Deholder", "Library Eye of the Edified", "Library Headless Specter", "Library Soulless Scholar"]),
+            E("The Horror in the Lab", 3, ["Horrific Creation"], ["Rampage Cyborg", "Escaped Experiment", "Crusher Abomination", "Enforcer Bot 3000"]),
 
             // 4: harder dungeons and the Elder dungeons
             E("The Tomb of the Ancients", 4, ["Tomb Defender", "Tomb Support", "Tomb Attacker"], ["Jackal Warrior", "Jackal Veteran", "Jackal Assassin", "Jackal Lord", "Lion Archer", "Bloated Mummy", "Beam Priestess"]),
@@ -261,16 +285,17 @@ namespace WorldServer.core.worlds.impl
             E("The Elder Undead Lair", 4, ["Elder Septavius the Ghost God"], ["Elder Lair Construct Titan", "Elder Lair Reaper", "Lair Ghost Archer", "Lair Skeleton King"]),
             E("The Elder Abyss", 4, ["Elder Archdemon Malphas"], ["Elder Malphas Protector", "Demon Mage of the Abyss", "Brute Warrior of the Abyss"]),
             E("The Elder Manor", 4, ["Elder Lord Ruthven"], ["Elder Nosferatu", "Elder Coffin Creature", "Elder Armor Guard"]),
-            E("The Elder Jungle", 4, ["Elder Mixcoatl the Masked God"], ["Elder Great Coil Snake", "Elder Native Sprite God", "Elder Native White Demon"]),
-            E("The Elder Beach", 4, ["Elder Masked Party God"], ["Elder Native Sprite God", "Elder Native White Demon"]),
             E("The Ice Tomb", 4, ["Ice Tomb Defender", "Ice Tomb Support", "Ice Tomb Attacker"], ["Ice Golem", "Big Yeti", "Snow Bat Mama"]),
             E("Oryx's Castle", 4, ["Oryx Stone Guardian Left", "Oryx Stone Guardian Right"], OryxGuard, pick: 0),
-            E("The Crystal Prison", 4, ["Crystal Prisoner"], ["Crystal Prisoner Steed", "Oryx Knight", "Oryx Eye Warrior"]),
             E("The Lost Lands", 4, ["Lord of the Lost Lands"], ["Oryx Brute", "Henchman of Oryx", "Oryx Insect Commander"]),
             E("The Elder Cemetery", 4, ["Elder Arena Ghost Bride", "Elder Arena Grave Caretaker"], ["Elder Arena Risen Brawler", "Elder Arena Risen Warrior", "Elder Arena Risen Mage", "Elder Arena Risen Archer", "Elder Werewolf"]),
             E("The Parasite Chambers", 4, ["pD Boss"], ["pD Stalker", "pD Walker", "pD Maw", "pD Painling", "pD Blood Slurp"]),
             E("The Elder Dragons", 4, ["Elder NM Red Dragon God", "Elder NM Black Dragon God", "Elder NM Blue Dragon God"], ["Elder NM Red Dragon Minion", "Elder NM Black Dragon Minion", "Elder NM Blue Dragon Minion"]),
             E("The Cult's Lieutenants", 4, ["LH Argus", "LH Gaius", "LH Basaran", "LH Dirge"], Cultists),
+            E("The Ringwright's Yard", 4, ["The Ringwright"], ["Ring Mason", "R2 Ruin Golem", "R2 Stone Gargoyle"]),
+            E("The Frozen March", 4, ["Rime Herald"], ["Herald's Dead", "Frozen Revenant", "Glacier Golem", "R2 Barrow Mummy"]),
+            E("The Blight", 4, ["Blight Mother"], ["Sporeling", "R2 Rot Shambler", "R2 Shroom Brute", "R2 Blight Webspinner"]),
+            E("The Starborn Crater", 4, ["Starborn Colossus"], ["R2 Astral Sentinel", "R2 Void Watcher", "R2 Meteorling", "R2 Star Mote"]),
 
             // 5: Oryx and the end of the realm
             E("Oryx the Mad God", 5, ["Oryx the Mad God 2"], OryxCourt),
@@ -283,8 +308,7 @@ namespace WorldServer.core.worlds.impl
             E("The Elder Tomb", 5, ["Elder Tomb Defender", "Elder Tomb Support", "Elder Tomb Attacker"], ElderTombGuard),
             E("The Cnidarian Reef", 5, ["CR Royal Cnidarian"], ["CR Blue Cnidarian", "CR Green Cnidarian", "CR Pink Cnidarian", "CR Gold Cnidarian"]),
             E("The Lost Sentry", 5, ["LH Lost Sentry"], ["Elder LH Oryx Admiral", "Elder LH Oryx Armorbearer", "Elder LH Oryx Swordsman"]),
-            E("The Elder Graveyard", 5, ["Elder Ghost of Skuld"], ["Elder Zombie Hulk", "Elder Werewolf", "Elder Classic Ghost"]),
-            E("The Doorwarden", 5, ["md Janus the Doorwarden"], OryxGuard),
+            E("The Eclipse", 5, ["Solenne, the Last Dawn", "Umbra, the First Night"], ["Dusk Acolyte"], pick: 0),
 
             // 6: legends
             E("The Hash Cellar", 6, ["Oryx the Mad God 4"], InfernalCourt),
@@ -295,25 +319,36 @@ namespace WorldServer.core.worlds.impl
             E("The Elder Triumvirate", 6, ["Elder Stheno the Snake Queen", "Elder Septavius the Ghost God", "Elder Archdemon Malphas"], ["Elder Snakepit Guard", "Elder Lair Construct Titan", "Elder Lair Reaper", "Elder Malphas Protector"], pick: 0),
             E("Limoz's Lair", 6, ["Elder NM Green Dragon God"], ["Elder NM Green Dragon Minion", "Elder NM Red Dragon Minion"]),
             E("The Ivory Wyvern", 6, ["Elder lod Ivory Wyvern"], ["Elder lod Red Soul Flame", "Elder lod Blue Soul Flame", "Elder lod Green Soul Flame", "Elder lod Black Soul Flame"]),
+            E("The Ring's Own", 6, ["Zephyrine, the Gale Dancer", "Magmaw, the Moat Dweller", "The Ringwright"], RingGuard, pick: 2),
         };
 
-        // ---- showdowns: every tenth wave, by tier (the 50th and later take turns) ----
+        // ---- showdowns: every tenth wave, by tier (from the 40th the legends' take turns) ----
         public static readonly ArenaEncounter[] Showdowns =
         {
-            E("Showdown: The Gods of the Godlands", 2, ["Red Demon", "Phoenix Lord", "Actual Ghost King", "Cyclops God"], Godlands, pick: 0),
+            E("Showdown: The Old Myths", 3, ["Trickster Loki", "Chronos", "Raijin", "Fenrir"], Godlands, pick: 0),
             E("Showdown: The Ancients Awaken", 4, ["Tomb Defender", "Tomb Support", "Tomb Attacker"], ["Jackal Lord", "Beam Priestess", "Lion Archer"], pick: 0),
+            E("Showdown: The Long Winter", 4, ["Rime Herald", "Aurora Matron", "Frostfang Alpha"], ["Frozen Revenant", "Glacier Golem", "Icicle Gargoyle"], pick: 0),
             E("Showdown: The Battle for the Nexus", 5, ["Oryx the Mad God Deux", "NM Green Dragon God Deux", "Archdemon Malphas Deux", "Murderous Megamoth Deux"], OryxGuard, pick: 0),
+            E("Showdown: Wind, Fire and Stone", 5, ["Zephyrine, the Gale Dancer", "Magmaw, the Moat Dweller", "The Ringwright"], RingGuard, pick: 0),
             E("Showdown: The Mad God's Court", 6, ["Oryx the Mad God 3", "Oryx the Mad God 4", "Oryx the Ascended God"], OryxCourt.Concat(InfernalCourt).ToArray()),
             E("Showdown: The Elder Cult", 6, ["Elder LH Argus", "Elder LH Gaius", "Elder LH Basaran", "Elder LH Dirge", "Elder LH Molek"], ElderCultists, pick: 3),
             E("Showdown: The Elder Ancients", 6, ["Elder Tomb Defender", "Elder Tomb Support", "Elder Tomb Attacker"], ElderTombGuard, pick: 0),
         };
 
-        // Monsters that wait in their dungeon until another orders them awake (the Garden Statues'
-        // altar, Malus for his lieutenants): the Arena wakes them into this state as they spawn.
+        // The season's last word: Axiom, at wave 50 and every fiftieth after. It comes in no other
+        // round, and stands in the ring's middle.
+        public const string Crown = "Axiom, the Shifting Crown";
+        public const int CrownEvery = 50;
+        public static readonly ArenaEncounter CrownShowdown = E("Showdown: The Shifting Crown", 6, [Crown], RingGuard);
+
+        public static bool IsCrown(int wave) => wave > 0 && wave % CrownEvery == 0;
+
+        private static IEnumerable<ArenaEncounter> Everything => Encounters.Concat(Showdowns).Append(CrownShowdown);
+
+        // Monsters that wait in their dungeon until another orders them awake (Malus's
+        // lieutenants): the Arena wakes them into this state as they spawn.
         public static readonly Dictionary<string, string> Wakes = new Dictionary<string, string>
         {
-            ["Garnet Statue"] = "Activate",
-            ["Jade Statue"] = "Activate",
             ["LH Argus"] = "Awake",
             ["LH Gaius"] = "Awake",
             ["LH Basaran"] = "Awake",
@@ -336,15 +371,15 @@ namespace WorldServer.core.worlds.impl
 
         public static ArenaEncounter[] OfTier(int tier) => Encounters.Where(e => e.Tier == tier).ToArray();
 
-        // every monster Season 2 can spawn, for the tests and /arenaprobe
+        // every monster the season can spawn, for the tests and /arenaprobe
         public static IEnumerable<string> AllBosses =>
-            Encounters.Concat(Showdowns).SelectMany(e => e.Bosses).Concat(EmpoweredPool.Select(e => e.Boss)).Distinct();
+            Everything.SelectMany(e => e.Bosses).Concat(EmpoweredPool.Select(e => e.Boss)).Distinct();
 
         public static IEnumerable<string> AllMonsters =>
-            Encounters.Concat(Showdowns).SelectMany(e => e.Bosses.Concat(e.Minions)).Distinct();
+            Everything.SelectMany(e => e.Bosses.Concat(e.Minions)).Distinct();
     }
 
-    // Plans an Arena's Season 2 rounds, one wave at a time and in order, so the break before a fight
+    // Plans an Arena's rounds, one wave at a time and in order, so the break before a fight
     // can show what it will be. Each tier deals its encounters from a shuffled pile (no repeats until
     // the pile is through), and no round takes the same shape or twist as the one before.
     public sealed class ArenaPlanner
@@ -372,10 +407,10 @@ namespace WorldServer.core.worlds.impl
 
         private ArenaEncounter Deal(int tier)
         {
-            tier = Math.Clamp(tier, 1, ArenaSeason2.TierFrom.Length);
+            tier = Math.Clamp(tier, 1, ArenaRounds.TierFrom.Length);
             if (!_piles.TryGetValue(tier, out var pile) || pile.Count == 0)
             {
-                var all = ArenaSeason2.OfTier(tier).OrderBy(_ => _rng.Next()).ToList();
+                var all = ArenaRounds.OfTier(tier).OrderBy(_ => _rng.Next()).ToList();
                 // the new pile doesn't start with the one just fought
                 if (all.Count > 1 && all[0].Name == _lastEncounter)
                     (all[0], all[^1]) = (all[^1], all[0]);
@@ -386,14 +421,16 @@ namespace WorldServer.core.worlds.impl
             return e;
         }
 
-        private ArenaEncounter Showdown(int tier)
+        private ArenaEncounter Showdown(int wave, int tier)
         {
-            // the tier's own; from the 50th, the legends' in turn
-            var own = ArenaSeason2.Showdowns.Where(s => s.Tier == tier).ToList();
+            if (ArenaRounds.IsCrown(wave))
+                return ArenaRounds.CrownShowdown;
+            // the tier's own; the legends' in turn
+            var own = ArenaRounds.Showdowns.Where(s => s.Tier == tier).ToList();
             if (tier < 6 && own.Count > 0)
                 return own[_rng.Next(own.Count)];
             if (_showdowns.Count == 0)
-                foreach (var s in ArenaSeason2.Showdowns.Where(s => s.Tier >= 6).OrderBy(_ => _rng.Next()))
+                foreach (var s in ArenaRounds.Showdowns.Where(s => s.Tier >= 6).OrderBy(_ => _rng.Next()))
                     _showdowns.Enqueue(s);
             return _showdowns.Dequeue();
         }
@@ -406,13 +443,15 @@ namespace WorldServer.core.worlds.impl
 
         private ArenaFormat PickFormat(int wave, int tier, ArenaRound before)
         {
-            if (ArenaSeason2.IsShowdown(wave))
+            if (ArenaRounds.IsShowdown(wave))
                 return ArenaFormat.Showdown;
             var odds = tier switch
             {
                 1 => new[] { (ArenaFormat.Standard, 85), (ArenaFormat.Horde, 15) },
                 2 => new[] { (ArenaFormat.Standard, 62), (ArenaFormat.Horde, 14), (ArenaFormat.Clash, 14), (ArenaFormat.Throwback, 10) },
-                _ => new[] { (ArenaFormat.Standard, 48), (ArenaFormat.Horde, 12), (ArenaFormat.Clash, 15), (ArenaFormat.BossRush, 14), (ArenaFormat.Throwback, 11) },
+                3 or 4 => new[] { (ArenaFormat.Standard, 46), (ArenaFormat.Horde, 12), (ArenaFormat.Clash, 17), (ArenaFormat.BossRush, 14), (ArenaFormat.Throwback, 11) },
+                // from Oryx on, more rounds with more than one boss
+                _ => new[] { (ArenaFormat.Standard, 34), (ArenaFormat.Horde, 12), (ArenaFormat.Clash, 24), (ArenaFormat.BossRush, 20), (ArenaFormat.Throwback, 10) },
             };
             // a different shape from the one before (a standard round may follow one)
             var choices = odds.Where(o => o.Item1 == ArenaFormat.Standard || before == null || o.Item1 != before.Format).ToArray();
@@ -428,7 +467,7 @@ namespace WorldServer.core.worlds.impl
 
         private ArenaTwist PickTwist(int wave, ArenaFormat format, ArenaRound before)
         {
-            if (_rng.NextDouble() >= ArenaSeason2.TwistChance(wave))
+            if (_rng.NextDouble() >= ArenaRounds.TwistChance(wave))
                 return ArenaTwist.None;
             var twists = Enum.GetValues<ArenaTwist>().Where(t => t != ArenaTwist.None && t != before?.Twist).ToList();
             // a boss rush has no monsters to swarm, a horde no bosses to make elite
@@ -437,7 +476,7 @@ namespace WorldServer.core.worlds.impl
             if (format == ArenaFormat.Horde)
                 twists.Remove(ArenaTwist.Swarm);
             // the pickups' twists only once pickups can be rare; a showdown keeps its legendary
-            if (wave < ArenaSeason2.PickupTwistsFromWave)
+            if (wave < ArenaRounds.PickupTwistsFromWave)
             {
                 twists.Remove(ArenaTwist.Overflow);
                 twists.Remove(ArenaTwist.Drought);
@@ -449,15 +488,15 @@ namespace WorldServer.core.worlds.impl
 
         private ArenaRound Plan(int wave, ArenaRound before)
         {
-            var tier = ArenaSeason2.TierOf(wave);
-            var round = new ArenaRound { Wave = wave, Tier = tier, HealthCap = ArenaSeason2.HealthCap(wave) };
+            var tier = ArenaRounds.TierOf(wave);
+            var round = new ArenaRound { Wave = wave, Tier = tier, HealthCap = ArenaRounds.HealthCap(wave) };
             round.Format = PickFormat(wave, tier, before);
-            round.TierPool = ArenaSeason2.OfTier(tier).SelectMany(e => e.Minions).Distinct().ToArray();
+            round.TierPool = ArenaRounds.OfTier(tier).SelectMany(e => e.Minions).Distinct().ToArray();
             switch (round.Format)
             {
                 case ArenaFormat.Showdown:
                 {
-                    var s = Showdown(tier);
+                    var s = Showdown(wave, tier);
                     round.Title = s.Name;
                     round.Bosses.AddRange(PickBosses(s));
                     round.MinionPool = s.Minions;
@@ -534,11 +573,11 @@ namespace WorldServer.core.worlds.impl
         public string[] Minions(ArenaRound round, int players)
         {
             var scale = round.MinionScale * (round.Twist == ArenaTwist.Swarm ? 2 : 1);
-            var count = round.MinionPool.Length == 0 ? 0 : ArenaSeason2.MinionCount(round.Wave, players, scale);
+            var count = round.MinionPool.Length == 0 ? 0 : ArenaRounds.MinionCount(round.Wave, players, scale);
             var names = new string[count];
             for (var i = 0; i < count; i++)
             {
-                var pool = round.TierPool.Length > 0 && _rng.NextDouble() < ArenaSeason2.TierMinionShare ? round.TierPool : round.MinionPool;
+                var pool = round.TierPool.Length > 0 && _rng.NextDouble() < ArenaRounds.TierMinionShare ? round.TierPool : round.MinionPool;
                 names[i] = pool[_rng.Next(pool.Length)];
             }
             return names;
@@ -547,11 +586,11 @@ namespace WorldServer.core.worlds.impl
         // whether an Empowered boss rises in the fight that starts with this wave, and which; null for none
         public string Empowered(int wave, int lastEmpoweredWave)
         {
-            if (ArenaSeason2.IsShowdown(wave) || wave - lastEmpoweredWave < ArenaSeason2.EmpoweredGap)
+            if (ArenaRounds.IsShowdown(wave) || wave - lastEmpoweredWave < ArenaRounds.EmpoweredGap)
                 return null;
-            if (_rng.NextDouble() >= ArenaSeason2.EmpoweredChance(wave))
+            if (_rng.NextDouble() >= ArenaRounds.EmpoweredChance(wave))
                 return null;
-            var pool = ArenaSeason2.EmpoweredFor(ArenaSeason2.TierOf(wave));
+            var pool = ArenaRounds.EmpoweredFor(ArenaRounds.TierOf(wave));
             return pool.Length == 0 ? null : pool[_rng.Next(pool.Length)];
         }
 

@@ -17,6 +17,11 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Classes
 - **The Sharklord starts at the bottom:** a new Sharklord now starts with the Reef Tooth (tier 0) instead of the Jaws of the Abyss (tier 7). Sharklords you already have keep what they hold.
 
+### Arena
+- **Season 3 has bosses of its own, the Ringborn:** Zephyrine, the Gale Dancer dashes across the ring with a wall of feathers behind her; Magmaw, the Moat Dweller bursts the floor with lava and bares its throat to breathe fire; the Ringwright marches walls of stone at you while his obelisks stand; and Solenne and Umbra, the Eclipse Twins, should fall together, as the one left takes the other's light. At wave 50 waits **Axiom, the Shifting Crown**, who fights as the ring's stages do.
+- **New rounds:** some 20 of Season 2's rounds are gone, and bosses the Arena never had take their place, among them Loki, Chronos, Raijin, Apollo and Fenrir, Botany Bella, the Frozen Court's old guard, the Blight Mother and the Starborn Colossus. The Showdowns have changed too: the Old Myths at wave 10, and the Long Winter and Wind, Fire and Stone further on.
+- **A steeper climb:** harder dungeons come sooner (Oryx from wave 25, the legends from 35), bosses gain health every wave rather than in steps, weak ones are brought up to the wave they come in, monsters hit harder after wave 10 (a quarter more at wave 30, half more at wave 50), and twists come more often. At most two waves can be combined from wave 25, not 30.
+
 ## 2.7.3 (2026-12-12)
 
 ### Phones and tablets

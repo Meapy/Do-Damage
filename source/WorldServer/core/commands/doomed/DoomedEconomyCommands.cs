@@ -446,7 +446,7 @@ namespace WorldServer.core.commands.doomed
                     return true;
                 case "empowered":
                 {
-                    var pool = ArenaSeason2.EmpoweredPool.Select(e => e.Boss).ToArray();
+                    var pool = ArenaRounds.EmpoweredPool.Select(e => e.Boss).ToArray();
                     var boss = rest.Length == 0 ? pool[Random.Shared.Next(pool.Length)]
                         : pool.FirstOrDefault(b => b.Contains(rest, StringComparison.OrdinalIgnoreCase)) ?? rest;
                     if (!arena.ForceEmpowered(boss))
@@ -469,7 +469,7 @@ namespace WorldServer.core.commands.doomed
                     var filter = words.Length > 0 && int.TryParse(words[0], out _) ? (words.Length > 1 ? words[1] : "") : rest;
                     // "#2/4": the second quarter of them, for several admins probing at once
                     var part = System.Text.RegularExpressions.Regex.Match(filter, @"^#(\d+)/(\d+)$");
-                    var bosses = ArenaSeason2.AllBosses.Where((b, i) => part.Success
+                    var bosses = ArenaRounds.AllBosses.Where((b, i) => part.Success
                         ? i % int.Parse(part.Groups[2].Value) == int.Parse(part.Groups[1].Value) - 1
                         : filter.Length == 0 || filter.Split(',').Any(f => b.Contains(f.Trim(), StringComparison.OrdinalIgnoreCase))).ToList();
                     arena.StartProbe(player, bosses, seconds);

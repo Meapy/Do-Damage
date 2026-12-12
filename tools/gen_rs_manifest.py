@@ -227,6 +227,9 @@ RS_ONLY_CHARS = [
     # Kheperu, his copies, the keepers and the minions of the Duat (tools/build_duat.py)
     ("duatChars16x16", "kabam/rotmg/assets/custom/images/DuatChars16x16.png", 16, 16, 112, 16, "right"),
     ("duatChars32x32", "kabam/rotmg/assets/custom/images/DuatChars32x32.png", 32, 32, 224, 32, "right"),
+    # the Ringborn, the Arena's own bosses and their minions (tools/build_arena_bosses.py)
+    ("ringbornChars8x8", "kabam/rotmg/assets/custom/images/RingbornChars8x8.png", 8, 8, 56, 8, "right"),
+    ("ringbornChars16x16", "kabam/rotmg/assets/custom/images/RingbornChars16x16.png", 16, 16, 112, 16, "right"),
 ]
 # (name, file): 3D models only the Rust client draws: the Nexus garden's houses, teahouse,
 # storehouse, pagoda, smithy, torii, railings and fences (tools/build_nexus_garden.py)
@@ -275,6 +278,7 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/VaelithSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/SummonerSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/DuatObjects.xml",
+                      "kabam/rotmg/assets/custom/xmls/RingbornObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/PassSkins.xml"]
 ADD_EMOTE = re.compile(r'addEmote\("((?:[^"\\]|\\.)*)",\s*AssetLibrary\.getImageFromSet\("(\w+)",\s*(\d+)\)(?:,\s*([\d.]+))?')
 

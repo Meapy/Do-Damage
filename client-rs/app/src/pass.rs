@@ -1117,7 +1117,7 @@ impl Pass {
         let mut perks: Vec<(u8, &str, String)> = vec![
             (0, tr("Twice the trips"), trips),
             (1, tr("A second chance in the Arena"), tr("Once a game, a defeat in the Arena puts you back on your feet instead of sending you out.").to_owned()),
-            (1, tr("Five waves at a time"), tr("In the Arena, pick +5 to combine five waves into one fight at any wave, past wave 30 too.").to_owned()),
+            (1, tr("Five waves at a time"), tr("In the Arena, pick +5 to combine five waves into one fight at any wave, past wave 25 too.").to_owned()),
         ];
         if d.community_luck > 0 || d.community_rolls > 0 {
             perks.push((2, tr("Luckier community goal loot"), tr("A Gilded pass makes each stage's loot luckier, with an extra roll.").to_owned()));

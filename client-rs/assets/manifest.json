@@ -3606,6 +3606,26 @@
    "sheet_w": 224,
    "sheet_h": 32,
    "dir": "right"
+  },
+  {
+   "name": "ringbornChars8x8",
+   "file": "kabam/rotmg/assets/custom/images/RingbornChars8x8.png",
+   "mask": null,
+   "w": 8,
+   "h": 8,
+   "sheet_w": 56,
+   "sheet_h": 8,
+   "dir": "right"
+  },
+  {
+   "name": "ringbornChars16x16",
+   "file": "kabam/rotmg/assets/custom/images/RingbornChars16x16.png",
+   "mask": null,
+   "w": 16,
+   "h": 16,
+   "sheet_w": 112,
+   "sheet_h": 16,
+   "dir": "right"
   }
  ],
  "models": [
@@ -4078,6 +4098,7 @@
   "kabam/rotmg/assets/custom/xmls/VaelithSkins.xml",
   "kabam/rotmg/assets/custom/xmls/SummonerSkins.xml",
   "kabam/rotmg/assets/custom/xmls/DuatObjects.xml",
+  "kabam/rotmg/assets/custom/xmls/RingbornObjects.xml",
   "kabam/rotmg/assets/custom/xmls/PassSkins.xml"
  ],
  "region_xml": [

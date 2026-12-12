@@ -27,6 +27,9 @@ Decisions taken (the owner can still change them):
 7. **It never goes stale:** 21 stages, seven to a tier, and no two draws of one alike: each draw
    is turned, mirrored, sized and counted afresh from a seed of its own.
 
+Since 2.7.4 the season also has a roster, bosses (the Ringborn) and a difficulty curve of its own,
+which this plan didn't have: SETUP-LOCAL.md, "Arena Season 3's own bosses and a steeper climb".
+
 Tick a box when it's built and tested.
 
 ## 1. The ring in the sky (map)
