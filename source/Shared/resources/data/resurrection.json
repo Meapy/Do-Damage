@@ -17,7 +17,7 @@
    "loot": [
     [
      "Pirate Cave Key",
-     0.02
+     0.01
     ],
     [
      "Pirate Rum",
@@ -25,11 +25,11 @@
     ],
     [
      "Elder Pirate Cave Key",
-     0.02
+     0.01
     ],
     [
      "Potion of Max Attack",
-     0.2
+     0.1
     ],
     [
      "Monkey Generator",
@@ -70,11 +70,11 @@
     ],
     [
      "Potion of Max Defense",
-     0.2
+     0.1
     ],
     [
      "Elder Spider Den Key",
-     0.02
+     0.01
     ],
     [
      "Sword Shield",
@@ -111,11 +111,11 @@
     ],
     [
      "Potion of Max Dexterity",
-     0.2
+     0.1
     ],
     [
      "Elder Jungle Key",
-     0.02
+     0.01
     ],
     [
      "Cracked Crystal Skull",
@@ -148,7 +148,7 @@
     ],
     [
      "Snake Pit Key",
-     0.2
+     0.02
     ],
     [
      "Wand of the Bulwark",
@@ -168,7 +168,7 @@
     ],
     [
      "Elder Snake Pit Key",
-     0.2
+     0.02
     ],
     [
      "Stheno Generator",
@@ -180,7 +180,7 @@
     ],
     [
      "Potion of Max Speed",
-     0.2
+     0.1
     ],
     [
      "Gorgon's Gaze",
@@ -209,11 +209,11 @@
     ],
     [
      "Undead Lair Key",
-     0.018
+     0.009
     ],
     [
      "Elder Undead Lair Key",
-     0.018
+     0.009
     ],
     [
      "Septavius Generator",
@@ -241,7 +241,7 @@
     ],
     [
      "Potion of Max Wisdom",
-     0.2
+     0.1
     ],
     [
      "Phylactery of the Ghost God",
@@ -266,7 +266,7 @@
     ],
     [
      "Sprite World Key",
-     0.2
+     0.02
     ],
     [
      "Potion of Defense",
@@ -290,7 +290,7 @@
     ],
     [
      "Elder Sprite World Key",
-     0.2
+     0.02
     ],
     [
      "Limon Generator",
@@ -318,11 +318,11 @@
     ],
     [
      "Potion of Max Dexterity",
-     0.2
+     0.05
     ],
     [
      "Potion of Max Defense",
-     0.2
+     0.05
     ],
     [
      "Necklace of Light",
@@ -359,7 +359,7 @@
     ],
     [
      "Elder Abyss Key",
-     0.02
+     0.01
     ],
     [
      "Malphas Generator",
@@ -371,11 +371,11 @@
     ],
     [
      "Potion of Max Defense",
-     0.2
+     0.05
     ],
     [
      "Potion of Max Vitality",
-     0.2
+     0.05
     ],
     [
      "Sword of the Abyss",
@@ -420,11 +420,11 @@
     ],
     [
      "Manor Key",
-     0.02
+     0.01
     ],
     [
      "Elder Manor Key",
-     0.02
+     0.01
     ],
     [
      "Potion of Attack",
@@ -501,11 +501,11 @@
     ],
     [
      "Potion of Max Speed",
-     0.2
+     0.1
     ],
     [
      "Elder Beach Key",
-     0.02
+     0.01
     ],
     [
      "Aceaku's Pet Generator",
@@ -574,7 +574,7 @@
     ],
     [
      "Davy's Key",
-     0.018
+     0.009
     ],
     [
      "Ruby Gemstone",
@@ -590,11 +590,11 @@
     ],
     [
      "Elder Davy Key",
-     0.018
+     0.009
     ],
     [
      "Potion of Max Wisdom",
-     0.2
+     0.1
     ],
     [
      "Lil' Davy Jones Generator",
@@ -651,7 +651,7 @@
     ],
     [
      "Potion of Max Speed",
-     0.24
+     0.1
     ],
     [
      "Armor of the Leaf",
@@ -659,11 +659,11 @@
     ],
     [
      "Draconis Key",
-     0.02
+     0.01
     ],
     [
      "Elder Draconis Key",
-     0.02
+     0.01
     ],
     [
      "Veridian Wyrmhide",
@@ -700,7 +700,7 @@
     ],
     [
      "Potion of Max Wisdom",
-     0.24
+     0.1
     ],
     [
      "Robe of Silk Water",
@@ -708,11 +708,11 @@
     ],
     [
      "Draconis Key",
-     0.02
+     0.01
     ],
     [
      "Elder Draconis Key",
-     0.02
+     0.01
     ],
     [
      "Azure Tempest Seal",
@@ -753,7 +753,7 @@
     ],
     [
      "Potion of Max Vitality",
-     0.24
+     0.1
     ],
     [
      "Momento of the Fire Dragon",
@@ -761,11 +761,11 @@
     ],
     [
      "Draconis Key",
-     0.02
+     0.01
     ],
     [
      "Elder Draconis Key",
-     0.02
+     0.01
     ],
     [
      "Wyrmfire Katana",
@@ -802,7 +802,7 @@
     ],
     [
      "Potion of Max Dexterity",
-     0.24
+     0.1
     ],
     [
      "Lightning Bow",
@@ -826,11 +826,11 @@
     ],
     [
      "Draconis Key",
-     0.02
+     0.01
     ],
     [
      "Elder Draconis Key",
-     0.02
+     0.01
     ],
     [
      "Obsidian Wyrmplate",
@@ -867,7 +867,7 @@
     ],
     [
      "Ocean Trench Key",
-     0.02
+     0.01
     ],
     [
      "Potion of Mana",
@@ -879,7 +879,7 @@
     ],
     [
      "Elder Ocean Trench Key",
-     0.02
+     0.01
     ],
     [
      "Lil' Thessal Generator",
@@ -899,7 +899,7 @@
     ],
     [
      "Potion of Max Mana",
-     0.25
+     0.075
     ],
     [
      "Scaled Robe",
@@ -956,7 +956,7 @@
     ],
     [
      "Tomb of the Ancients Key",
-     0.02
+     0.01
     ],
     [
      "Ring of the Pyramid",
@@ -1025,7 +1025,7 @@
     ],
     [
      "Tomb of the Ancients Key",
-     0.02
+     0.01
     ],
     [
      "Ring of the Sphinx",
@@ -1078,7 +1078,7 @@
     ],
     [
      "Tomb of the Ancients Key",
-     0.02
+     0.01
     ],
     [
      "Potion of Mana",
@@ -1143,11 +1143,11 @@
     ],
     [
      "Potion of Max Life",
-     0.1
+     0.05
     ],
     [
      "Potion of Max Mana",
-     0.2
+     0.075
     ],
     [
      "Robe of Silk Water",
@@ -1167,7 +1167,7 @@
     ],
     [
      "Elder Ivory Wyvern Key",
-     0.02
+     0.01
     ],
     [
      "Scepter of the Ivory Wyvern",
@@ -1192,15 +1192,15 @@
     ],
     [
      "Potion of Max Defense",
-     0.2
+     0.1
     ],
     [
      "Elder Shatters Key",
-     0.02
+     0.01
     ],
     [
      "Shatters Key",
-     0.004
+     0.002
     ],
     [
      "Potion of Defense",
@@ -1237,11 +1237,11 @@
     ],
     [
      "Potion of Max Mana",
-     0.2
+     0.075
     ],
     [
      "Elder Shatters Key",
-     0.02
+     0.01
     ],
     [
      "Potion of Mana",
@@ -1249,7 +1249,7 @@
     ],
     [
      "Shatters Key",
-     0.004
+     0.002
     ],
     [
      "The Twilight Gemstone",
@@ -1278,15 +1278,15 @@
     ],
     [
      "Potion of Max Life",
-     0.1
+     0.05
     ],
     [
      "Elder Shatters Key",
-     0.04
+     0.02
     ],
     [
      "Shatters Key",
-     0.004
+     0.002
     ],
     [
      "Potion of Life",
@@ -1363,11 +1363,11 @@
     ],
     [
      "Potion of Max Defense",
-     0.2
+     0.1
     ],
     [
      "Elder Lost Halls Key",
-     0.02
+     0.01
     ],
     [
      "Angel Generator",
@@ -1428,11 +1428,11 @@
     ],
     [
      "Potion of Max Attack",
-     0.2
+     0.1
     ],
     [
      "Elder Lost Halls Key",
-     0.02
+     0.01
     ],
     [
      "Staff of Unholy Sacrifice",
@@ -1497,11 +1497,11 @@
     ],
     [
      "Potion of Max Life",
-     0.1
+     0.05
     ],
     [
      "Elder Lost Halls Key",
-     0.04
+     0.02
     ],
     [
      "Bow of the Void",
@@ -1550,11 +1550,11 @@
     ],
     [
      "Potion of Max Speed",
-     0.2
+     0.1
     ],
     [
      "Elder Cemetery Key",
-     0.02
+     0.01
     ],
     [
      "Halo of the Ghost Bride",
@@ -1583,11 +1583,11 @@
     ],
     [
      "Potion of Max Wisdom",
-     0.2
+     0.1
     ],
     [
      "Elder Cemetery Key",
-     0.02
+     0.01
     ],
     [
      "The Gravekeeper's Censer",
@@ -1632,15 +1632,15 @@
     ],
     [
      "Cemetery Key",
-     0.016
+     0.008
     ],
     [
      "Potion of Max Vitality",
-     0.2
+     0.1
     ],
     [
      "Elder Cemetery Key",
-     0.04
+     0.02
     ],
     [
      "Plague Poison",
@@ -1709,11 +1709,11 @@
     ],
     [
      "Potion of Max Mana",
-     0.1
+     0.075
     ],
     [
      "Elder Ice Cave Key",
-     0.02
+     0.01
     ],
     [
      "Lil' Esben Generator",

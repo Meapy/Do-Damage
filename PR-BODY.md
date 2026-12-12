@@ -33,6 +33,9 @@ Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land 
 - **Adepts you already have** get a quill of their equipped spell's tier (tier 6 for an untiered spell). The spell moves to their inventory, but Adepts can't use spells any more. With a full inventory the swap waits until there's room.
 - **The Sharklord starts at the bottom:** a new Sharklord now starts with the Reef Tooth (tier 0) instead of the Jaws of the Abyss (tier 7). Sharklords you already have keep what they hold.
 
+### Empowered bosses
+- **Fewer Potions of Max and keys:** a raised Elder boss's bonus loot has a 10% chance of a Potion of Max (5% each from the two bosses that drop two kinds, 7.5% for Mana, 5% for Life); most had 20% or more. Its keys are as likely as from the Elder boss, 2% at most: half of before, and the Snake Pit's and Sprite World's down from 20%.
+
 ### Hard Mode
 - **More Necromantic Relics:** Elder bosses drop them 1.5 times as often for Hard Mode characters, before their loot boosts. The class page's list of what Hard Mode gains says so.
 - **The forge takes only what it carries:** a Hard Mode character forges and imprints with what's in its inventory alone, not with your vault, forge storage or potion storage. The Realmforge still uses the materials in your forge storage.
@@ -158,6 +161,12 @@ The Adept was a Wizard with a dagger: same spells, no mechanic of its own.
 - **Deploys:** world and account servers and a client release together: an older client has no sprites for the quills and shows no line. Nobody is disconnected.
 - **Redis:** characters change as they load, as above; nothing to run.
 
+### Empowered bosses' Potions of Max and keys
+The Empowered form's second roll still had the Potions of Max at their chances from before the Elder bosses' were halved on 2026-11-19. They're now set by kind, and keys follow the Elder boss's own chance, 2% at most. The first roll (the Elder boss's own drops) is unchanged.
+
+- **Files:** `resurrection.json` (edited in place), `tools/build_resurrection.py` (gives the same numbers); `SETUP-LOCAL.md`, `client-rs/CHANGELOG.md`. The wiki's pages are generated from the file.
+- **Deploys:** world server and website. Nobody is disconnected; no Redis change.
+
 ## Checks
 
 - **The Adept:** `dotnet test source/Tests` (809) and `cargo test -p bsk-client` (198) pass, among them loops, spinning on the spot, the three glyphs, the line tied off and the spell swap. On an isolated stack an Adept from before loaded with its tier 8 spell in the inventory and a tier 8 quill in its place, then ran loops in the vault: the line, the glyphs and the Grand Glyph drew. Each untiered quill was then cast there against a training dummy: the fire, the ink, the longer line and the healing quill's glyphs drew and hit. Not tried: the chime by ear, healing a hurt ally, in a real fight or with a group, another player's line by eye, and the Adept in the browser client.
@@ -175,3 +184,4 @@ The Adept was a Wizard with a dagger: same spells, no mechanic of its own.
 - Pet feeding: `dotnet test source/Tests` (784) and the client's `petlevels` tests pass with the doubled numbers on both sides, and the wiki builds. Not fed in game.
 - Pirate Caves from pirates: `dotnet test source/Tests` (784) passes, and the wiki builds with the Pirate and Piratess on the Pirate Cave's page. Not farmed in game.
 - White bag chances: every monster's drops as the server loads them, compared before and after: 488 halved (13 of them, the seven Elder drops and their Empowered copies, then raised), 7,359 unchanged. `dotnet test source/Tests` passes (803) and the wiki builds. Not farmed in game.
+- Empowered bosses' Potions of Max and keys: every monster's drops compared before and after, only these changed; the server tests pass and the wiki builds. Not farmed in game.

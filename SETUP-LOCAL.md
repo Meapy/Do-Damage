@@ -785,6 +785,12 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   free slot it waits for a later load. Sprites: the class's block in the doomed `players.png`
   (index 29), `AdeptQuills16x16.png`, and five skins (0xE205-0xE209, `AdeptSkins.xml`), all from
   `draw_adept.py`. World and account servers and client together.
+- **Empowered bosses' Potions of Max and keys** (2026-12-12, 2.7.4; `resurrection.json`,
+  `tools/build_resurrection.py` `MAX_POTION`, `MAX_POTIONS`, `KEY_MOST`): the second roll gives a stat's
+  Potion of Max 10% (5% each where a boss drops two), Mana's 7.5% and Life's 5%; it was 20-25% for most,
+  as it hadn't followed the Elder bosses' own halving of 2026-11-19. Its keys are as likely as from the
+  Elder boss, 2% at most (they were twice that, Stheno's and Limon's 20%). The first roll, the Elder
+  boss's own drops, is as it was. World server only.
 - **White bags at half the chance** (2026-12-12, 2.7.4; the drops in `BehaviorDb.*.cs`,
   `DoomedMonsters.cs` and `DoomedExtraLoot.cs`, `resurrection.json`, `DuatLoot.WhiteChance`): every
   named item that drops in a white bag (`BagType` 6, pets too) at 1% or more has half the chance, each

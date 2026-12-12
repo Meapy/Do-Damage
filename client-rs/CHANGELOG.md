@@ -23,6 +23,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **The Secluded Thicket, finished:** three bosses now, one behind another. Tezcacoatl calls up six Adult Basilisks and can't be hurt while they hold his web; El Dorado sends his three tribesmen after you while the masks in the walls shoot and the floor turns on you; and Xolotl, the Lightning God, waits at the end. Last of all nothing hurts him but his own lightning: when he's out of breath, lead it onto him.
 - **The Thicket's loot is split between them:** the Cracked Crystal Skull comes from El Dorado, the Mask of Lightning, Lightning in a Bottle and a sure Potion of Life from Xolotl, the rest from Tezcacoatl. The way out opens when Xolotl falls.
 
+### Empowered bosses
+- **Fewer Potions of Max and keys:** raised Elder bosses' bonus loot now has a 10% chance of a Potion of Max (5% each from bosses with two, 7.5% for Mana, 5% for Life), where most had 20% or more, and half the chance of a key, the Snake Pit's and Sprite World's down from 20% to 2%.
+
 ### Hard Mode
 - **More Necromantic Relics:** Elder bosses drop them 1.5 times as often for Hard Mode characters.
 - **The forge takes only what you carry:** a Hard Mode character no longer forges or imprints with items and shards from your vault, forge storage or potion storage. The Realmforge still uses the materials in your forge storage.
