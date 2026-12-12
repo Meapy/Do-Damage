@@ -60,19 +60,91 @@ namespace WorldServer.core.worlds.impl
 
         public void AddChest(Entity original)
         {
-            var vaultChest = new DbVaultSingle(Client.Account, Client.Account.VaultCount - 1);
-            var con = new Container(Client.GameServer, 0x0504, null, false, vaultChest)
+            VaultChests.Add(PlaceChest(new DbVaultSingle(Client.Account, Client.Account.VaultCount - 1), false, original.X, original.Y));
+            ClosedChests.Remove(original as ClosedVaultChest);
+            LeaveWorld(original);
+        }
+
+        // Stands a vault chest at (x, y): an ordinary one, or one of the Hard Mode section's.
+        private Container PlaceChest(DbVaultSingle vaultChest, bool hard, float x, float y)
+        {
+            var con = new Container(Client.GameServer, hard ? HardVault.ChestType : (ushort)0x0504, null, false, vaultChest)
             {
-                BagOwners = new int[] { Client.Account.AccountId }
+                BagOwners = new int[] { AccountId }
             };
             con.Inventory.SetItems(con.Inventory.ConvertTypeToItemArray(vaultChest.Items));
             con.Inventory.SetDataItems(vaultChest.ItemDatas);
             con.Inventory.InventoryChanged += (sender, e) => SaveChest(((Inventory)sender).Parent);
-            con.Move(original.X, original.Y);
-
+            con.Move(x, y);
             EnterWorld(con);
-            VaultChests.Add(con);
-            LeaveWorld(original);
+            return con;
+        }
+
+        // the Hard Mode court's places with no chest on them, and where the spawn is
+        private List<IntPoint> _hardFree = new List<IntPoint>();
+        private IntPoint _spawn;
+
+        private float FromSpawn(Entity e) => (e.X - _spawn.X) * (e.X - _spawn.X) + (e.Y - _spawn.Y) * (e.Y - _spawn.Y);
+
+        // Moves an empty chest (by number) to the Hard Mode section or back among the others: it
+        // leaves its place for one there. Returns why not, or null.
+        public string MoveChest(Player player, int chest, bool toHard)
+        {
+            if (player.AccountId != AccountId || chest < 0 || chest >= VaultChests.Count)
+                return "That isn't one of your vault chests.";
+            var con = VaultChests[chest];
+            var acc = Client.Account;
+            if (HardModeRules.IsHardChest(con) == toHard)
+                return null;
+            if (con.Inventory.Any(i => i != null))
+                return "Empty the chest first: only an empty one can move.";
+            if (!toHard && acc.HardVaults.Length <= 1)
+                return "Your Hard Mode section keeps its last chest.";
+
+            float x, y;
+            if (toHard)
+            {
+                if (_hardFree.Count == 0)
+                    return "There's no more room in the Hard Mode court.";
+                (x, y) = (_hardFree[0].X + 0.5f, _hardFree[0].Y + 0.5f);
+                _hardFree.RemoveAt(0);
+                // its old place has a chest to buy
+                if (CreateNewEntity(0x0505, con.X, con.Y) is ClosedVaultChest closed)
+                    ClosedChests.Add(closed);
+                PriceClosedChests();
+            }
+            else
+            {
+                var spot = ClosedChests.OrderBy(FromSpawn).FirstOrDefault();
+                if (spot == null)
+                    return "There's no more room in the chest garden.";
+                (x, y) = (spot.X, spot.Y);
+                ClosedChests.Remove(spot);
+                LeaveWorld(spot);
+                _hardFree.Insert(0, new IntPoint((int)con.X, (int)con.Y));
+            }
+
+            acc.HardVaults = (toHard ? acc.HardVaults.Append(chest) : acc.HardVaults.Where(c => c != chest)).OrderBy(c => c).ToArray();
+            acc.FlushAsync();
+            LeaveWorld(con);
+            VaultChests[chest] = PlaceChest((DbVaultSingle)con.DbLink, toHard, x, y);
+            return null;
+        }
+
+        // A Hard Mode character's first visit: the Hard Mode section's first chest, free.
+        public void OnPlayerEntered(Player player)
+        {
+            var acc = Client.Account;
+            if (!player.IsHardMode || player.AccountId != AccountId || acc.HardVaults.Length > 0
+                || _hardFree.Count == 0 || VaultChests.Count != acc.VaultCount)
+                return;
+            var chest = acc.VaultCount;
+            acc.VaultCount = chest + 1;
+            acc.HardVaults = new[] { chest };
+            acc.FlushAsync();
+            VaultChests.Add(PlaceChest(new DbVaultSingle(acc, chest), true, _hardFree[0].X + 0.5f, _hardFree[0].Y + 0.5f));
+            _hardFree.RemoveAt(0);
+            player.SendInfo("Your vault has a Hard Mode court now, through the gate to the east, with a chest in it for your Hard Mode characters.");
         }
 
         private readonly List<ClosedVaultChest> ClosedChests = new List<ClosedVaultChest>();
@@ -130,6 +202,7 @@ namespace WorldServer.core.worlds.impl
             var vaultChestPosition = new List<IntPoint>();
             var giftChestPosition = new List<IntPoint>();
             var specialChestPosition = new List<IntPoint>();
+            var hardChestPosition = new List<IntPoint>();
 
             var spawn = new IntPoint(0, 0);
             var w = Map.Width;
@@ -151,6 +224,10 @@ namespace WorldServer.core.worlds.impl
                             vaultChestPosition.Add(pos);
                             break;
 
+                        case TileRegion.Hard_Vault:
+                            hardChestPosition.Add(pos);
+                            break;
+
                         case TileRegion.Gifting_Chest:
                             giftChestPosition.Add(pos);
                             break;
@@ -162,26 +239,25 @@ namespace WorldServer.core.worlds.impl
                 }
 
             vaultChestPosition.Sort((x, y) => Comparer<int>.Default.Compare((x.X - spawn.X) * (x.X - spawn.X) + (x.Y - spawn.Y) * (x.Y - spawn.Y), (y.X - spawn.X) * (y.X - spawn.X) + (y.Y - spawn.Y) * (y.Y - spawn.Y)));
+            hardChestPosition = hardChestPosition.OrderBy(p => (p.X - spawn.X) * (p.X - spawn.X) + (p.Y - spawn.Y) * (p.Y - spawn.Y)).ToList();
             giftChestPosition.Sort((x, y) => Comparer<int>.Default.Compare((x.X - spawn.X) * (x.X - spawn.X) + (x.Y - spawn.Y) * (x.Y - spawn.Y), (y.X - spawn.X) * (y.X - spawn.X) + (y.Y - spawn.Y) * (y.Y - spawn.Y)));
             specialChestPosition.Sort((x, y) => Comparer<int>.Default.Compare((x.X - spawn.X) * (x.X - spawn.X) + (x.Y - spawn.Y) * (x.Y - spawn.Y), (y.X - spawn.X) * (y.X - spawn.X) + (y.Y - spawn.Y) * (y.Y - spawn.Y)));
 
-            for (var i = 0; i < Client.Account.VaultCount && vaultChestPosition.Count > 0; i++)
+            // the Hard Mode chests stand in their court (past its places, in the garden), the others
+            // in the garden
+            var vaultChests = HardVault.Arrange(Client.Account);
+            var hardChests = Client.Account.HardVaults;
+            for (var i = 0; i < vaultChests.Count; i++)
             {
-                var vaultChest = new DbVaultSingle(Client.Account, i);
-                var con = new Container(Client.GameServer, 0x0504, null, false, vaultChest)
-                {
-                    BagOwners = new int[] { AccountId },
-                };
-                con.Inventory.SetItems(con.Inventory.ConvertTypeToItemArray(vaultChest.Items));
-                con.Inventory.SetDataItems(vaultChest.ItemDatas);
-                con.Inventory.InventoryChanged += (sender, e) => SaveChest(((Inventory)sender).Parent);
-                con.Move(vaultChestPosition[0].X + 0.5f, vaultChestPosition[0].Y + 0.5f);
-
-                EnterWorld(con);
-                VaultChests.Add(con);
-
-                vaultChestPosition.RemoveAt(0);
+                var hard = hardChests.Contains(i);
+                var places = hard && hardChestPosition.Count > 0 ? hardChestPosition : vaultChestPosition;
+                if (places.Count == 0)
+                    break;
+                VaultChests.Add(PlaceChest(vaultChests[i], hard, places[0].X + 0.5f, places[0].Y + 0.5f));
+                places.RemoveAt(0);
             }
+            _hardFree = hardChestPosition;
+            _spawn = spawn;
 
             foreach (var i in vaultChestPosition)
                 if (CreateNewEntity(0x0505, i.X + 0.5f, i.Y + 0.5f) is ClosedVaultChest closed)

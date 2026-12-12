@@ -2079,5 +2079,15 @@
 "Button opacity": "Opacidad de los botones",
 "Drag the ability button to place it, and the minimap to turn the view. Tap the bars to see your character.": "Arrastra el botón de habilidad para colocarla, y el minimapa para girar la vista. Toca las barras para ver a tu personaje.",
 "Turn your phone sideways to play": "Gira el móvil en horizontal para jugar",
-"Auto": "Auto"
+"Auto": "Auto",
+"Put here by your Hard Mode {class}, who has died: it's free to take.": "Lo guardó tu {class} en Modo Difícil, que ha muerto: puedes cogerlo.",
+"Locked by your Hard Mode {class} (level {level}, {fame} fame): it stays in the vault until that character dies.": "Bloqueado por tu {class} en Modo Difícil (nivel {level}, {fame} de fama): se queda en el baúl hasta que muera ese personaje.",
+"Hard Mode: what's in the vault stays there.": "Modo Difícil: lo que hay en la bóveda se queda ahí.",
+"Hard Mode: this character's items go in the Hard Mode chests.": "Modo Difícil: los objetos de este personaje van en los cofres de Modo Difícil.",
+"Only a Hard Mode character's items go in the Hard Mode chests.": "En los cofres de Modo Difícil solo van objetos de personajes en Modo Difícil.",
+"Hard Mode chest {n}": "Cofre Difícil {n}",
+"Your Hard Mode chests are full.": "Tus cofres de Modo Difícil están llenos.",
+"Move to the garden": "Llevar al jardín",
+"Make it Hard Mode": "Pasar a Difícil",
+"Right-click: mark the chest": "Clic derecho: marcar el cofre"
 }

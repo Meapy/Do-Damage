@@ -367,6 +367,15 @@ fn vault_messages_match_vault_contents_handler() {
     assert_eq!((v.chests[0].gift, v.chests[1].gift), (false, true));
     let g = &v.items[0];
     assert_eq!((g.chest, g.slot, g.item), (1, 6, 0x0a01));
+    assert!(v.hard.is_none() && v.seals.is_none());
+    // a newer server: each chest's section, then the seals (chest, slot, class, level, fame, alive)
+    let mut body = body;
+    body.extend(B::default().i16(2).u8(1).u8(0).i16(1).i16(0).u8(3).i16(0x030e).i32(20).i32(1234).u8(1).0);
+    let ServerMessage::VaultContents(v) = ServerMessage::decode(115, &body).unwrap() else { panic!() };
+    assert_eq!(v.hard.unwrap().0, [true, false]);
+    let s = &v.seals.unwrap().0[0];
+    assert_eq!((s.chest, s.slot, s.class, s.level, s.fame, s.alive), (0, 3, 0x030e, 20, 1234, true));
+    assert_eq!(ClientMessage::from(VaultChestMove { chest: 2, hard: true }).to_frame(), B::default().i16(2).u8(1).frame(186));
 }
 
 #[test]

@@ -2260,6 +2260,7 @@ impl Game {
         match act {
             crate::vault::Act::Request => self.send(bsk_proto::VaultContentsRequest {}.into()),
             crate::vault::Act::Swap(a, b) => self.inv_swap(now, a, b),
+            crate::vault::Act::Move(chest, hard) => self.send(bsk_proto::VaultChestMove { chest, hard }.into()),
         }
     }
 

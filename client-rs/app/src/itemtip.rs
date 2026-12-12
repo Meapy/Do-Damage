@@ -697,7 +697,16 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
     // Sealed by a Hard Mode character
     if bsk_data::realm::sealed(st.data) {
         t.bands.push(Line::gap());
-        t.bands.push(Line::new(tr("Sealed: it stays in the vault until the Hard Mode character that put it there dies."), 12.0, false, crate::screens::HARD_RED));
+        let by = bsk_data::realm::sealed_by(st.data).and_then(|b| Some((data.objects.get(&b.0)?.display_id.as_str(), b.1, b.2, b.3)));
+        let (text, tint) = match by {
+            Some((class, _, _, false)) => (tf!("Put here by your Hard Mode {class}, who has died: it's free to take.", class), color::GOOD),
+            Some((class, level, fame, true)) => {
+                let fame = crate::npc::thousands(fame as i64);
+                (tf!("Locked by your Hard Mode {class} (level {level}, {fame} fame): it stays in the vault until that character dies.", class, level, fame), crate::screens::HARD_RED)
+            }
+            None => (tr("Sealed: it stays in the vault until the Hard Mode character that put it there dies.").to_owned(), crate::screens::HARD_RED),
+        };
+        t.bands.push(Line::new(&text, 12.0, false, tint));
     }
 
     // 9. Flavour, then binding, who uses it and how.

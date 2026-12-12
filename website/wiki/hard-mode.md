@@ -21,10 +21,23 @@ changed. Its card has a red edge, and the **Hard Mode** filter on the character 
 | Its own bags only | It takes only from bags its own kills dropped or it dropped itself. What it drops goes into a bag only it can open |
 | Nothing out of storage | Nothing comes out of your vault, gift chest, potion storage or the guild vault. Potions can still go **in** to potion storage |
 | It forges with what it carries | The Divine Forge and the Enchanter take nothing from your vault, forge storage or potion storage for it, so keep its shards in its inventory: one you use goes into storage for good. The Realmforge still works from your forge storage |
-| Eight vault slots | It may keep 8 items in your vault, **sealed** with a red padlock: nobody takes them out while it lives. When it dies, they're free for your other characters |
+| Eight vault slots | It may keep 8 items in your vault, in the [Hard Mode chests](#the-hard-mode-chests), **sealed** with a red padlock: nobody takes them out while it lives. When it dies, they're free for your other characters |
 | Pets at half | Its pet's shots, heals and help are half as strong |
 | Death is final | Resurrection amulets and Guardian Angel don't save it (and aren't used up) |
 | No way home | The Crucible and the Arena send other characters back to the Nexus when they fall. A Hard Mode character dies there for good (no Gilded save either), and is warned as it arrives |
+
+## The Hard Mode chests
+
+What your Hard Mode characters put in the vault goes in chests of their own, red and iron, in the
+court east of the vault garden (follow the path from the torii). The first one is free, and comes
+the first time a Hard Mode character visits your vault. Your other characters can't put anything
+in them, but can take out what a dead character left.
+
+Any **empty** chest can change sides: press <kbd>K</kbd> in your vault and use the button on its
+card, **Make it Hard Mode** or **Move to the garden**. The chest itself moves to the other court, and a
+marker shows you where. The last Hard Mode chest stays.
+
+A locked item says who locked it: the character's class, level and fame.
 
 ## What it earns
 

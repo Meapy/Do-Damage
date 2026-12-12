@@ -141,10 +141,12 @@ namespace WorldServer.core.commands.doomed
             }
         }
 
-        // Puts this item in the first empty slot. False when every chest is full.
+        // Puts this item in the first empty slot outside the Hard Mode section. False when every
+        // chest there is full.
         public bool Put(ushort type)
         {
-            foreach (var c in _chests)
+            var hard = _player.Client.Account.HardVaults;
+            foreach (var c in _chests.Where((_, i) => !hard.Contains(i)))
                 for (var s = 0; s < c.Items.Length; s++)
                     if (c.Items[s] == Empty)
                     {

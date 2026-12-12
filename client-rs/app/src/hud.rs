@@ -2814,7 +2814,7 @@ pub(crate) fn draw_data_marks(ui: &mut Ui, item_data: &str, r: [f32; 4], s: f32)
 }
 
 /// A Hard Mode seal (`bsk_data::realm::sealed`): a small red padlock in the slot's top right.
-fn draw_seal(ui: &mut Ui, r: [f32; 4], s: f32) {
+pub(crate) fn draw_seal(ui: &mut Ui, r: [f32; 4], s: f32) {
     let red = crate::screens::HARD_RED;
     let (w, h) = ((8.0 * s).round().max(6.0), (6.0 * s).round().max(5.0));
     let (x, y) = (r[0] + r[2] - w - 2.0 * s, r[1] + 2.0 * s + 4.0 * s);

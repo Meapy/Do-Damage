@@ -40,6 +40,9 @@ Tick a box when it is built and tested.
 
 ## 2. Stakes and rewards
 
+- [x] A section of its own in the vault: its chests stand in their own court, hold only what Hard
+      Mode characters put in, and an empty one moves in or out (`HardVault.cs`). Locked items say
+      which character locked them.
 - [x] One chest of vault space: at most 8 items sealed to a Hard Mode character at once
   (`HardMode.VaultSpace`, `HardModeRules.SealedCount`); `/hardmode` shows how many.
 - [x] The weekly top 10: the Hard Mode characters that earn the most base fame in the champions'

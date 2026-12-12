@@ -227,7 +227,8 @@ namespace WorldServer.core.net.handlers
                 Unique = data?.Unique,
                 Doses = data?.Doses,
                 // in the vault: still its Hard Mode character's
-                Sealed = data?.Sealed
+                Sealed = data?.Sealed,
+                SealedBy = data?.SealedBy
             };
         }
 

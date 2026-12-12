@@ -2079,5 +2079,15 @@
 "Button opacity": "Knopdekking",
 "Drag the ability button to place it, and the minimap to turn the view. Tap the bars to see your character.": "Sleep de vermogensknop om hem te plaatsen, en de minikaart om het beeld te draaien. Tik op de balken om je personage te zien.",
 "Turn your phone sideways to play": "Draai je telefoon op zijn kant om te spelen",
-"Auto": "Auto"
+"Auto": "Auto",
+"Put here by your Hard Mode {class}, who has died: it's free to take.": "Hier gelegd door je {class} in de Harde Modus, die is gestorven: je mag het pakken.",
+"Locked by your Hard Mode {class} (level {level}, {fame} fame): it stays in the vault until that character dies.": "Vergrendeld door je {class} in de Harde Modus (niveau {level}, {fame} roem): het blijft in de kluis tot dat personage sterft.",
+"Hard Mode: what's in the vault stays there.": "Harde Modus: wat in de kluis ligt, blijft daar.",
+"Hard Mode: this character's items go in the Hard Mode chests.": "Harde Modus: de spullen van dit personage gaan in de Harde Modus-kisten.",
+"Only a Hard Mode character's items go in the Hard Mode chests.": "Alleen spullen van een Harde Modus-personage gaan in de Harde Modus-kisten.",
+"Hard Mode chest {n}": "Harde Modus-kist {n}",
+"Your Hard Mode chests are full.": "Je Harde Modus-kisten zijn vol.",
+"Move to the garden": "Naar de tuin",
+"Make it Hard Mode": "Naar Harde Modus",
+"Right-click: mark the chest": "Rechtsklik: kist markeren"
 }

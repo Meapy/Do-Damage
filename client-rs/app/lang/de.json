@@ -2079,5 +2079,15 @@
 "Button opacity": "Tastendeckkraft",
 "Drag the ability button to place it, and the minimap to turn the view. Tap the bars to see your character.": "Zieh die Fähigkeitstaste, um sie zu platzieren, und die Minikarte, um die Ansicht zu drehen. Tippe auf die Balken, um deinen Charakter zu sehen.",
 "Turn your phone sideways to play": "Dreh dein Handy quer, um zu spielen",
-"Auto": "Auto"
+"Auto": "Auto",
+"Put here by your Hard Mode {class}, who has died: it's free to take.": "Von deinem Hardmodus-Charakter ({class}) hineingelegt, der gestorben ist: Du kannst es nehmen.",
+"Locked by your Hard Mode {class} (level {level}, {fame} fame): it stays in the vault until that character dies.": "Gesperrt von deinem Hardmodus-Charakter ({class}, Stufe {level}, {fame} Ruhm): Es bleibt im Tresor, bis er stirbt.",
+"Hard Mode: what's in the vault stays there.": "Hardmodus: Was im Tresor liegt, bleibt dort.",
+"Hard Mode: this character's items go in the Hard Mode chests.": "Hardmodus: Die Gegenstände dieses Charakters kommen in die Hardmodus-Truhen.",
+"Only a Hard Mode character's items go in the Hard Mode chests.": "Nur Gegenstände eines Hardmodus-Charakters kommen in die Hardmodus-Truhen.",
+"Hard Mode chest {n}": "Hardmodus-Truhe {n}",
+"Your Hard Mode chests are full.": "Deine Hardmodus-Truhen sind voll.",
+"Move to the garden": "In den Garten",
+"Make it Hard Mode": "Zum Hardmodus",
+"Right-click: mark the chest": "Rechtsklick: Truhe markieren"
 }

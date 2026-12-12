@@ -32,6 +32,9 @@ Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land 
 - **The forge takes only what it carries:** a Hard Mode character forges and imprints with what's in its inventory alone, not with your vault, forge storage or potion storage. The Realmforge still uses the materials in your forge storage.
 - **Sealed means sealed:** your other characters can't forge with items a living Hard Mode character sealed in your vault.
 - **Backpacks:** a Hard Mode character can buy the Backpack in the Specials shop.
+- **A vault court of its own:** Hard Mode characters put items only into Hard Mode chests, iron and red, which stand in a new court east of the vault garden and show as their own red section in the vault window. What they had in other chests is moved there the next time the vault opens. The court's first chest is free. An empty chest moves between the court and the garden with a button on its card, and a marker points to where it stands now.
+- **Locked by whom:** a locked item's tooltip names the Hard Mode character that holds it (class, level and fame), or says it has died and the item is free.
+- **No selling sealed items:** the Marketplace refuses what a living Hard Mode character sealed in your vault, and the Sell tab leaves it out.
 
 ### Pets
 - **Feeding costs twice the fame:** the Pen Keeper now asks 6 fame for each 100 food at level 1 (was 3), still rising as your pet levels. Feeding a pet from level 1 to its last comes to about 370 fame for a Tiny one and 13,640 for a Huge one. Pet Biscuits, Hearty Pet Stews and Royal Pet Feasts still cost none, and growing a pet or the pen costs what it did.
@@ -106,6 +109,19 @@ The Divine Forge took a recipe's missing ingredients from the account's vault an
 - **Files:** `HardModeRules.cs`, `ForgeVault.cs`, `ForgeStorage.cs`, `DoomedEconomyCommands.cs`, `ImprintHandlers.cs`, `BuyMessageHandler.cs`; `forge.rs`, `forge/imprints.rs`, the language files; the test bot (`!forge`, `!shop`).
 - **Deploys:** world server, and a client release. Nobody is disconnected; no Redis change.
 
+### Hard Mode: the vault's own section
+Sealed items sat among everyone else's, with nothing saying whose they were.
+
+- **The section:** `DbAccount.HardVaults` (`hardVaults`, chest numbers) says which vault chests are in it; a chest keeps its number and contents wherever it stands. `HardVault.Arrange` runs as the owner comes in: each item a living character sealed goes into the section's free slots, else into an empty chest moved there, else into a new chest, all in one Redis transaction. Freed items stay where they are. `VaultWorld.OnPlayerEntered` gives the first chest to the first Hard Mode character that visits.
+- **The rules** (`HardModeRules.CheckSwap`): a Hard Mode character's items go only into those chests (still 8 each), no one else's do, and a locked item can't leave them for another chest. `ForgeVault.Put` skips them.
+- **Moving a chest:** `VAULT_CHEST_MOVE` (186: chest number, to Hard Mode) and `VaultWorld.MoveChest`: an empty chest of your own, never the section's last. It leaves its place for one in the other court; a chest to buy takes its place in the garden.
+- **The map** (`tools/build_vault.py`, `Vault Garden.jm` rebuilt): 28 `Hard Vault` places in a fenced court east of the garden, reached by a path from the torii. The new chest is `Hard Mode Vault Chest` (0x0513, `tools/draw_hard_vault.py`, `HardVault8x8.png`, manifest regenerated).
+- **Who locked it:** `ItemData.SealedBy` (class, level, base fame, alive), brought up to date as the vault opens. `VaultContents` carries each chest's section and the seals in an optional tail.
+- **The Marketplace** sold straight from the vault without looking at the seal: `Marketplace.FromVault` refuses now.
+- **The client** (`vault.rs`, `itemtip.rs`, ten languages): the sections, padlocks, the button, and a click that sends an item to the right kind of chest. The chest marker stays clear of the HUD's bar.
+- **Deploys:** the world server and the client. Nobody is disconnected. An older client still works, without the sections. Redis: `hardVaults` is new; `vaultCount` grows by one for an account given the first chest. A world server from before this shows those chests among the others, the seals holding as before.
+- The free chest doesn't raise the price of the next one.
+
 ### Feeding pets costs twice the fame
 `PetLevels.FamePerFood` is 0.06 (was 0.03); the 15% more a level is unchanged, and so are the prices of growing a pet and the pen.
 
@@ -144,6 +160,7 @@ The Adept was a Wizard with a dagger: same spells, no mechanic of its own.
 - On an isolated stack `/arenatest probe` fought every new boss and those new to the Arena: each died in the ring, none went outside it. The Aurora Matron's wisps outlasted the probe's small strikes (in a real fight stragglers fade after 15 s). A wave 50 game ran with the bot and the client: Axiom in the middle. Waves 19 and 45 with the fuller rounds kept the server at its 100 ms tick with one player in the ring.
 - Not tried: a whole run by real players, so how hard the curve feels is still to be seen.
 - Phone play: the freeze and the misplaced presses were reproduced on the released client with an emulated iPhone (headless Edge, real touch events, the calls iPhones lack removed), and are gone on the new one. On an isolated stack: a play-through on an emulated iPhone and a slowed Android (ability, potions, ping, menu, chat, vault, card, quest log, three fingers at once, turning the phone), all 30 classes' abilities tapped, dragged and held, and a fight in the Godlands, with no frame lost. The client's 190 tests pass. Not tried on a real iPhone.
+- The Hard Mode vault, on an isolated stack: an ordinary character's visit moved two living characters' items out of a mixed chest into a new Hard Mode one and left a dead one's; it was refused taking them, putting its own in, and moving a chest with items, and moved an empty one there and back. A Hard Mode character was refused the ordinary chests, put an item in its own and couldn't take it out; its first visit gave the chest, which wouldn't move as the last. The window, tooltip, button, marker and court were looked at in screenshots. `HardVaultTests` checks that nothing is lost in the move. `dotnet test source/Tests` (807) and `cargo test -p bsk-client` (198) pass. Not tried: the Marketplace's refusal, and dropping a freed item out of the court.
 - Hard Mode forging, on an isolated stack with the bot: an ordinary character was refused two orbs a living Hard Mode character had sealed in the vault, and forged with them once the seal's owner wasn't alive; a Hard Mode character with one orb carried and two in the vault was refused, and with two carried forged, the vault untouched. It bought the Backpack and was refused two other items of the shop. The window seen in the client. Not tried: imprinting.
 - Necromantic Relics: `HardModeTests.WhiteBagsAndRelicsDropMoreOften` checks the relic's 1.5, a white bag's 2 and no change for another ethereal item; `dotnet test source/Tests` (784) and `cargo test -p bsk-client` (190) pass. Not farmed in game.
 - `dotnet test source/Tests`: 783 passed; `tools/build_wiki.py` builds. Not tried in game: a new Sharklord's starting gear.

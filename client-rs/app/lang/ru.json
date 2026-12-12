@@ -2079,5 +2079,15 @@
 "Button opacity": "Непрозрачность кнопок",
 "Drag the ability button to place it, and the minimap to turn the view. Tap the bars to see your character.": "Перетащите кнопку способности, чтобы указать место, а миникарту — чтобы повернуть вид. Нажмите на полоски, чтобы увидеть персонажа.",
 "Turn your phone sideways to play": "Поверните телефон горизонтально, чтобы играть",
-"Auto": "Авто"
+"Auto": "Авто",
+"Put here by your Hard Mode {class}, who has died: it's free to take.": "Положил ваш хардкорный персонаж ({class}), он погиб: можно забрать.",
+"Locked by your Hard Mode {class} (level {level}, {fame} fame): it stays in the vault until that character dies.": "Заперто вашим хардкорным персонажем ({class}, уровень {level}, слава {fame}): остаётся в хранилище, пока он не умрёт.",
+"Hard Mode: what's in the vault stays there.": "Хардкор: то, что лежит в хранилище, там и остаётся.",
+"Hard Mode: this character's items go in the Hard Mode chests.": "Хардкор: вещи этого персонажа кладут в хардкорные сундуки.",
+"Only a Hard Mode character's items go in the Hard Mode chests.": "В хардкорные сундуки кладут только вещи хардкорных персонажей.",
+"Hard Mode chest {n}": "Хардкорный сундук {n}",
+"Your Hard Mode chests are full.": "Хардкорные сундуки полны.",
+"Move to the garden": "В сад",
+"Make it Hard Mode": "В хардкорные",
+"Right-click: mark the chest": "ПКМ: отметить сундук"
 }

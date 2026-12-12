@@ -440,6 +440,9 @@ namespace WorldServer.core.market
             var datas = raw[1].IsNull ? null : Newtonsoft.Json.JsonConvert.DeserializeObject<ItemData[]>((string)raw[1]);
             var item = ItemOf(types[slot]);
             var data = datas != null && slot < datas.Length ? datas[slot] : null;
+            if (HardModeRules.SealHolds(player, data))
+                return (null, HardModeRules.Sealed);
+            data = HardModeRules.Unseal(data);
 
             types[slot] = 0xffff;
             var newBytes = new byte[bytes.Length];

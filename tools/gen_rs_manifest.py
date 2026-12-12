@@ -33,6 +33,8 @@ EMOTES = "kabam/rotmg/emotes/Emotes.as"
 EMOTES_XML = "kabam/rotmg/assets/custom/xmls/EmotesXML.xml"
 # (name, file, cell width, cell height): sheets the AIR client doesn't register
 RS_ONLY_SETS = [
+    # the vault's Hard Mode chest (tools/draw_hard_vault.py)
+    ("hardVault8x8", "kabam/rotmg/assets/custom/images/HardVault8x8.png", 8, 8),
     # the Black Between's floor, shots, walls of light, rift and planted sword (tools/build_black_between.py)
     ("blackBetween8x8", "kabam/rotmg/assets/custom/images/BlackBetween8x8.png", 8, 8),
     ("blackBetween16x16", "kabam/rotmg/assets/custom/images/BlackBetween16x16.png", 16, 16),

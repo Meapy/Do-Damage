@@ -96,6 +96,11 @@ enum VaultMove {
     Put(u8, u8),
     /// chest slot, inventory slot
     Take(u8, u8),
+    /// the same with the vault's first Hard Mode chest
+    HardPut(u8, u8),
+    HardTake(u8, u8),
+    /// move an empty chest (its number, from 0) to the Hard Mode section (1) or back (0)
+    MoveChest(u8, u8),
     Upgrade,
     /// a closed vault chest, with gold (0) or fame (1)
     BuyChest(u8),
@@ -161,6 +166,9 @@ fn parse_args() -> Result<Args, String> {
                     args.vault.push(match p[0] {
                         "put" => VaultMove::Put(n(1)?, n(2)?),
                         "take" => VaultMove::Take(n(1)?, n(2)?),
+                        "hardput" => VaultMove::HardPut(n(1)?, n(2)?),
+                        "hardtake" => VaultMove::HardTake(n(1)?, n(2)?),
+                        "movechest" => VaultMove::MoveChest(n(1)?, n(2)?),
                         "upgrade" => VaultMove::Upgrade,
                         "buychest" => VaultMove::BuyChest(if p.get(1) == Some(&"gold") { 0 } else { 1 }),
                         "goto" => VaultMove::Goto(n(1)? as f32 + 0.5, n(2)? as f32 + 0.5),
@@ -292,6 +300,7 @@ fn run(args: Args) -> Result<(), String> {
     // the vault's closed chests (0x0505), to buy the nearest
     let mut closed: Vec<(i32, WorldPos)> = Vec::new();
     let mut vault_at: Option<Instant> = None;
+    let mut hard_chest: Option<(i32, WorldPos)> = None;
     // --ping: the kinds still to send in this world, and when the next may go (once the server answered)
     let mut pings: Vec<u8> = Vec::new();
     let mut next_ping: Option<Instant> = None;
@@ -363,6 +372,8 @@ fn run(args: Args) -> Result<(), String> {
                 let d = |a: WorldPos| (a.x - p.x).powi(2) + (a.y - p.y).powi(2);
                 closed.iter().min_by(|a, b| d(a.1).total_cmp(&d(b.1))).map(|&(id, at)| (id, WorldPos { x: at.x, y: at.y + 0.8 }))
             }),
+            Some(VaultMove::HardPut(..) | VaultMove::HardTake(..)) => hard_chest.map(|(id, at)| (id, WorldPos { x: at.x, y: at.y + 0.8 })),
+            Some(VaultMove::MoveChest(..)) => session.position.map(|p| (0, p)),
             Some(&VaultMove::Goto(x, y)) => Some((0, WorldPos { x, y })),
             Some(VaultMove::Wait(_)) => Some((0, WorldPos { x: -1.0, y: -1.0 })),
             _ => chest.map(|(id, at)| (id, WorldPos { x: at.x, y: at.y + 0.8 })),
@@ -391,8 +402,12 @@ fn run(args: Args) -> Result<(), String> {
                             socket.send(&bsk_proto::Buy { object_id: target, currency: Some(currency) }.into());
                             closed.retain(|&(id, _)| id != target);
                         }
-                        VaultMove::Put(a, b) | VaultMove::Take(a, b) => {
-                            let put = matches!(mv, VaultMove::Put(..));
+                        VaultMove::MoveChest(chest, hard) => {
+                            log::info!("vault: chest {chest} to {}", if hard != 0 { "Hard Mode" } else { "the garden" });
+                            socket.send(&bsk_proto::VaultChestMove { chest: chest as u16, hard: hard != 0 }.into());
+                        }
+                        VaultMove::Put(a, b) | VaultMove::Take(a, b) | VaultMove::HardPut(a, b) | VaultMove::HardTake(a, b) => {
+                            let put = matches!(mv, VaultMove::Put(..) | VaultMove::HardPut(..));
                             let mine = bsk_proto::SlotObject { object_id: me, slot_id: if put { a } else { b }, object_type: 0 };
                             let theirs = bsk_proto::SlotObject { object_id: target, slot_id: if put { b } else { a }, object_type: 0 };
                             let (from, to) = if put { (mine, theirs) } else { (theirs, mine) };
@@ -486,6 +501,10 @@ fn run(args: Args) -> Result<(), String> {
                             }
                         }
                         // the guild vault's first chest: the top one, then the left (GuildHallWorld's order)
+                        if let Some(o) = u.new_objs.iter().find(|o| o.object_type == 0x0513) {
+                            log::info!("Hard Mode chest {} at ({}, {})", o.status.object_id, o.status.pos.x, o.status.pos.y);
+                            hard_chest.get_or_insert((o.status.object_id, o.status.pos));
+                        }
                         for o in u.new_objs.iter().filter(|o| o.object_type == 0x0504) {
                             let key = |p: WorldPos| (p.y as i32, p.x as i32);
                             if chest.is_none_or(|(_, at)| key(o.status.pos) < key(at)) {
@@ -515,6 +534,15 @@ fn run(args: Args) -> Result<(), String> {
                             "shot {name} ({}): projectile {} x{n}, {:.0} deg apart, from {:.0} deg, damage {}",
                             s.owner_id, s.bullet_type, inc.to_degrees(), s.angle.to_degrees(), s.damage
                         );
+                    }
+                    ServerMessage::VaultContents(v) => {
+                        for (i, c) in v.chests.iter().enumerate() {
+                            let hard = v.hard.as_ref().is_some_and(|h| h[i]);
+                            log::info!("vault: chest {i} at ({}, {}){}: {:?}", c.x, c.y, if hard { " Hard Mode" } else if c.gift { " gift" } else { "" }, v.items.iter().filter(|g| g.chest as usize == i).map(|g| (g.slot, g.item)).collect::<Vec<_>>());
+                        }
+                        for s in v.seals.iter().flat_map(|s| s.iter()) {
+                            log::info!("vault: sealed {s:?}");
+                        }
                     }
                     ServerMessage::InvResult(r) => log::info!("vault: InvResult {}", r.result),
                     ServerMessage::BuyResult(r) => log::info!("vault: BuyResult {} {}", r.result, r.result_string),

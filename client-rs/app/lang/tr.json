@@ -2079,5 +2079,15 @@
 "Button opacity": "Düğme opaklığı",
 "Drag the ability button to place it, and the minimap to turn the view. Tap the bars to see your character.": "Yeteneği yerleştirmek için yetenek düğmesini, görüşü döndürmek için mini haritayı sürükle. Karakterini görmek için çubuklara dokun.",
 "Turn your phone sideways to play": "Oynamak için telefonunu yan çevir",
-"Auto": "Oto"
+"Auto": "Oto",
+"Put here by your Hard Mode {class}, who has died: it's free to take.": "Bunu ölen Zor Mod karakterin ({class}) koydu: alabilirsin.",
+"Locked by your Hard Mode {class} (level {level}, {fame} fame): it stays in the vault until that character dies.": "Zor Mod karakterin kilitledi ({class}, seviye {level}, {fame} ün): o karakter ölene dek kasada kalır.",
+"Hard Mode: what's in the vault stays there.": "Zor Mod: kasadaki eşya orada kalır.",
+"Hard Mode: this character's items go in the Hard Mode chests.": "Zor Mod: bu karakterin eşyaları Zor Mod sandıklarına konur.",
+"Only a Hard Mode character's items go in the Hard Mode chests.": "Zor Mod sandıklarına yalnızca Zor Mod karakterlerinin eşyaları konur.",
+"Hard Mode chest {n}": "Zor Mod sandığı {n}",
+"Your Hard Mode chests are full.": "Zor Mod sandıkların dolu.",
+"Move to the garden": "Bahçeye taşı",
+"Make it Hard Mode": "Zor Mod yap",
+"Right-click: mark the chest": "Sağ tık: sandığı işaretle"
 }

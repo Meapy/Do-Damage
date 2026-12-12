@@ -32,7 +32,7 @@ namespace WorldServer.core.objects.containers
             if (Inventory == null)
                 return;
 
-            if (ObjectType == 0x504 || KeepsWhenEmpty)    //Vault chest, or one that stays (ArenaChest)
+            if (ObjectType == 0x504 || ObjectType == HardVault.ChestType || KeepsWhenEmpty)    //Vault chest, or one that stays (ArenaChest)
                 return;
 
             var hasItem = false;

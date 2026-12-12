@@ -28,6 +28,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **The forge takes only what you carry:** a Hard Mode character no longer forges or imprints with items and shards from your vault, forge storage or potion storage. The Realmforge still uses the materials in your forge storage.
 - **Sealed means sealed:** your other characters can no longer forge with items a living Hard Mode character sealed in your vault.
 - **Backpacks for Hard Mode:** a Hard Mode character can buy the Backpack in the Specials shop.
+- **A vault court of its own:** what your Hard Mode characters put in the vault now goes in Hard Mode chests, in a new court east of your vault, and everything they already had there has been moved in. The first chest is free, and an empty chest can move between the court and the garden with its button in the vault window; a marker shows where it went.
+- **Locked by whom:** a locked item says which of your Hard Mode characters holds it, with its level and fame.
+- **No selling sealed items:** the Marketplace no longer sells what a living Hard Mode character sealed in your vault.
 
 ### Pets
 - **Feeding costs twice the fame:** the Pen Keeper now asks 6 fame for each 100 food at level 1 (was 3), still rising as your pet levels. Pet Biscuits, Hearty Pet Stews and Royal Pet Feasts still cost none.

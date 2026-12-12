@@ -13,6 +13,8 @@ vault chest is **safe when a character dies**, so keep your best things here.
 
 - **Vault chests** hold eight items each. A new account has {{v:vault_chests}}. Walk up to a closed
   chest to buy another for {{v:vault_chest_price}} fame or {{v:vault_gold}} gold.
+- **Hard Mode chests** stand in the court to the east, and hold only what your
+  [Hard Mode characters](hard-mode.html#the-hard-mode-chests) put in them.
 - **Gift chests** are where rewards arrive: quests, community goals, the Realm Pass. You can only
   take items out.
 - **Potion storage** keeps spare stat potions, {{v:storage_base}} of each to start. Its window lets

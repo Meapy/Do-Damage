@@ -285,6 +285,8 @@ public enum MessageId : byte
     // would pay now, every few seconds while it shows, and the same id answers (DeathFame: the
     // fame, the total and every bonus, met or not). An older server ignores the ask.
     DEATH_FAME = 185,
+    // the vault window: move an empty chest to the Hard Mode section or back (chest number, to hard)
+    VAULT_CHEST_MOVE = 186,
     // The Crucible's climb (Rust client 2.6.4, CrucibleWorld.cs): lobby countdowns, ascents,
     // champions arriving, their phases, floors cleared and the victory, for its banners and sky.
     CRUCIBLE = 175,

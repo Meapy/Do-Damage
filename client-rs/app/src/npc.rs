@@ -337,7 +337,7 @@ const MEMBER_ROWS: usize = 10;
 /// The guild window's summary above its members, unscaled.
 const GUILD_HEAD: f32 = 88.0;
 
-fn thousands(n: i64) -> String {
+pub(crate) fn thousands(n: i64) -> String {
     crate::hud::group_digits(n.clamp(0, i32::MAX as i64) as i32)
 }
 

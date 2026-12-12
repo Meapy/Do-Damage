@@ -2079,5 +2079,15 @@
 "Button opacity": "Непрозорість кнопок",
 "Drag the ability button to place it, and the minimap to turn the view. Tap the bars to see your character.": "Перетягніть кнопку здібності, щоб вказати місце, а мінікарту — щоб повернути вигляд. Торкніться смуг, щоб побачити персонажа.",
 "Turn your phone sideways to play": "Поверніть телефон горизонтально, щоб грати",
-"Auto": "Авто"
+"Auto": "Авто",
+"Put here by your Hard Mode {class}, who has died: it's free to take.": "Поклав ваш хардкорний персонаж ({class}), він загинув: можна забрати.",
+"Locked by your Hard Mode {class} (level {level}, {fame} fame): it stays in the vault until that character dies.": "Замкнено вашим хардкорним персонажем ({class}, рівень {level}, слава {fame}): лишається у сховищі, доки він не помре.",
+"Hard Mode: what's in the vault stays there.": "Хардкор: те, що лежить у сховищі, там і лишається.",
+"Hard Mode: this character's items go in the Hard Mode chests.": "Хардкор: речі цього персонажа кладуть у хардкорні скрині.",
+"Only a Hard Mode character's items go in the Hard Mode chests.": "У хардкорні скрині кладуть лише речі хардкорних персонажів.",
+"Hard Mode chest {n}": "Хардкорна скриня {n}",
+"Your Hard Mode chests are full.": "Хардкорні скрині повні.",
+"Move to the garden": "До саду",
+"Make it Hard Mode": "До хардкорних",
+"Right-click: mark the chest": "ПКМ: позначити скриню"
 }

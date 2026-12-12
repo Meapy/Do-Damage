@@ -54,6 +54,9 @@ namespace WorldServer.core.net.handlers
                 client.State = ProtocolState.Ready;
                 client.GameServer.ConnectionManager.ClientConnected(client);
 
+                if (target is worlds.impl.VaultWorld vault)
+                    vault.OnPlayerEntered(player);
+
                 // what sold or ended on the Marketplace while they were away
                 if (target is worlds.impl.NexusWorld)
                     client.GameServer.Marketplace.OnEnterNexus(player);

@@ -168,6 +168,20 @@ wire_struct! {
 }
 
 wire_struct! {
+    /// An item in the vault a Hard Mode character sealed (`VaultContents`): its chest and slot,
+    /// and that character's class (0 when the server doesn't know), level, base fame and whether
+    /// it lives, when the item is locked.
+    pub struct VaultSeal {
+        pub chest: u16,
+        pub slot: u8,
+        pub class: u16,
+        pub level: i32,
+        pub fame: i32,
+        pub alive: bool,
+    }
+}
+
+wire_struct! {
     /// A vault or gift chest (`VaultContents`): its object id and where it stands, in our own
     /// vault (-1 for all three elsewhere), and whether it's a gift chest.
     pub struct VaultChest {

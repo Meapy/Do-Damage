@@ -818,7 +818,14 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     `InvDropHandler`, `UseItem`, potion storage).
   - What it puts in its own vault chests is sealed (`ItemData.Sealed` = its id), 8 at most
     (`HardMode.VaultSpace`); nobody takes a sealed item out while that id is in `alive.<account>`,
-    and the seal comes off as it leaves storage. The forge (`ForgeVault.Usable`) leaves them too.
+    and the seal comes off as it leaves storage. The forge (`ForgeVault.Usable`) and the
+    Marketplace (`FromVault`) leave them too.
+  - Those chests are the vault's Hard Mode section (`HardVault.cs`; `DbAccount.HardVaults`, their
+    numbers): `Hard Mode Vault Chest` (0x0513) in the court east of the garden (the map's 28
+    `Hard Vault` tiles). `HardVault.Arrange` moves sealed items there as the vault opens, the first
+    chest is free (`VaultWorld.OnPlayerEntered`), and an empty chest changes sides from the vault
+    window (message 186, `VaultWorld.MoveChest`). `ItemData.SealedBy` (class, level, fame, alive)
+    is for the tooltip.
   - It forges and imprints with its inventory alone: nothing of the vault (`ForgeVault.Read`), the
     forge storage (`ForgeStorage.Usable`) or the potion storage. The Realmforge's materials are
     only in the forge storage, so that still works.

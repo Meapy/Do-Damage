@@ -2079,5 +2079,15 @@
 "Button opacity": "Opacità dei pulsanti",
 "Drag the ability button to place it, and the minimap to turn the view. Tap the bars to see your character.": "Trascina il pulsante dell'abilità per piazzarla, e la minimappa per ruotare la visuale. Tocca le barre per vedere il tuo personaggio.",
 "Turn your phone sideways to play": "Gira il telefono in orizzontale per giocare",
-"Auto": "Auto"
+"Auto": "Auto",
+"Put here by your Hard Mode {class}, who has died: it's free to take.": "Messo qui dal tuo {class} in Modalità Difficile, che è morto: puoi prenderlo.",
+"Locked by your Hard Mode {class} (level {level}, {fame} fame): it stays in the vault until that character dies.": "Bloccato dal tuo {class} in Modalità Difficile (livello {level}, {fame} fama): resta nel caveau finché quel personaggio non muore.",
+"Hard Mode: what's in the vault stays there.": "Modalità Difficile: ciò che è nel caveau resta lì.",
+"Hard Mode: this character's items go in the Hard Mode chests.": "Modalità Difficile: gli oggetti di questo personaggio vanno nei forzieri Difficili.",
+"Only a Hard Mode character's items go in the Hard Mode chests.": "Nei forzieri Difficili vanno solo gli oggetti di un personaggio in Modalità Difficile.",
+"Hard Mode chest {n}": "Forziere Difficile {n}",
+"Your Hard Mode chests are full.": "I tuoi forzieri Difficili sono pieni.",
+"Move to the garden": "Sposta in giardino",
+"Make it Hard Mode": "Rendi Difficile",
+"Right-click: mark the chest": "Clic destro: segna il forziere"
 }

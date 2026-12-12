@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using Shared;
+using Shared.database.character.inventory;
 using WorldServer.core.commands.doomed;
+using WorldServer.core.objects;
 using WorldServer.core.objects.containers;
 using WorldServer.core.worlds;
 using WorldServer.core.worlds.impl;
@@ -22,13 +24,17 @@ namespace WorldServer.core.net.handlers
 
         public override void Handle(Client client, NetworkReader rdr, ref TickTime time)
         {
-            var player = client.Player;
-            if (player == null)
-                return;
+            if (client.Player != null)
+                Send(client.Player);
+        }
+
+        public static void Send(Player player)
+        {
             var vault = ForgeVault.Peek(player);
             var count = vault?.ChestCount ?? 0;
             var chests = Enumerable.Repeat((-1, -1f, -1f, false), count).ToList();
             var items = new List<(ushort, byte, ushort, int[])>();
+            var seals = new List<(ushort, byte, int[])>();
             var live = player.World is VaultWorld v && v.AccountId == player.AccountId ? v.VaultChests : new List<Container>();
             for (var c = 0; c < live.Count && c < count; c++)
             {
@@ -36,10 +42,19 @@ namespace WorldServer.core.net.handlers
                 var inv = live[c].Inventory;
                 for (var s = 0; s < inv.Length && s < 8; s++)
                     if (inv[s] != null)
-                        items.Add(((ushort)c, (byte)s, inv[s].ObjectType, s < inv.Data.Length ? inv.Data[s]?.Imprints : null));
+                    {
+                        var data = s < inv.Data.Length ? inv.Data[s] : null;
+                        items.Add(((ushort)c, (byte)s, inv[s].ObjectType, data?.Imprints));
+                        if (data?.Sealed != null)
+                            seals.Add(((ushort)c, (byte)s, data.SealedBy));
+                    }
             }
-            if (vault != null)
-                items.AddRange(vault.All().Where(i => i.Chest >= live.Count).Select(i => ((ushort)i.Chest, (byte)i.Slot, i.Type, i.Data?.Imprints)));
+            foreach (var i in vault?.All().Where(i => i.Chest >= live.Count) ?? Enumerable.Empty<(int Chest, int Slot, ushort Type, ItemData Data)>())
+            {
+                items.Add(((ushort)i.Chest, (byte)i.Slot, i.Type, i.Data?.Imprints));
+                if (i.Data?.Sealed != null)
+                    seals.Add(((ushort)i.Chest, (byte)i.Slot, i.Data.SealedBy));
+            }
 
             // The gift chests after them: in the vault the ones still holding something (you can
             // only take from them, InvSwapHandler.ValidateEntities), then the gifts waiting for room
@@ -72,7 +87,34 @@ namespace WorldServer.core.net.handlers
                     chests.Add((-1, -1f, -1f, true));
                 items.Add(((ushort)(chests.Count - 1), (byte)(i % 8), waiting[i], null));
             }
-            client.SendPacket(new VaultContents() { Chests = chests.ToArray(), Items = items.ToArray() });
+            var hard = player.Client.Account.HardVaults;
+            player.Client.SendPacket(new VaultContents()
+            {
+                Chests = chests.ToArray(),
+                Items = items.ToArray(),
+                Hard = chests.Select((_, i) => i < count && hard.Contains(i)).ToArray(),
+                Seals = seals.ToArray()
+            });
+        }
+    }
+
+    // The vault window's button on an empty chest: to the Hard Mode section, or back
+    // (VaultWorld.MoveChest). Answered by the vault as it is then.
+    public class VaultChestMoveHandler : IMessageHandler
+    {
+        public override MessageId MessageId => MessageId.VAULT_CHEST_MOVE;
+
+        public override void Handle(Client client, NetworkReader rdr, ref TickTime time)
+        {
+            var chest = rdr.ReadUInt16();
+            var hard = rdr.ReadBoolean();
+            var player = client.Player;
+            if (player?.World is not VaultWorld vault)
+                return;
+            var error = vault.MoveChest(player, chest, hard);
+            if (error != null)
+                player.SendError(error);
+            VaultContentsHandler.Send(player);
         }
     }
 }

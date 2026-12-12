@@ -2079,5 +2079,15 @@
 "Button opacity": "Krycie przycisków",
 "Drag the ability button to place it, and the minimap to turn the view. Tap the bars to see your character.": "Przeciągnij przycisk umiejętności, by ją umieścić, a minimapę, by obrócić widok. Dotknij pasków, by zobaczyć postać.",
 "Turn your phone sideways to play": "Obróć telefon poziomo, aby grać",
-"Auto": "Auto"
+"Auto": "Auto",
+"Put here by your Hard Mode {class}, who has died: it's free to take.": "Włożone przez twoją postać w Trybie Trudnym ({class}), która zginęła: możesz to zabrać.",
+"Locked by your Hard Mode {class} (level {level}, {fame} fame): it stays in the vault until that character dies.": "Zablokowane przez twoją postać w Trybie Trudnym ({class}, poziom {level}, sława {fame}): zostaje w skarbcu do jej śmierci.",
+"Hard Mode: what's in the vault stays there.": "Tryb Trudny: co jest w skarbcu, tam zostaje.",
+"Hard Mode: this character's items go in the Hard Mode chests.": "Tryb Trudny: przedmioty tej postaci trafiają do skrzyń Trybu Trudnego.",
+"Only a Hard Mode character's items go in the Hard Mode chests.": "Do skrzyń Trybu Trudnego trafiają tylko przedmioty postaci w Trybie Trudnym.",
+"Hard Mode chest {n}": "Skrzynia Trudna {n}",
+"Your Hard Mode chests are full.": "Twoje skrzynie Trybu Trudnego są pełne.",
+"Move to the garden": "Do ogrodu",
+"Make it Hard Mode": "Do Trybu Trudnego",
+"Right-click: mark the chest": "PPM: oznacz skrzynię"
 }

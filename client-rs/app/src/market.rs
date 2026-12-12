@@ -579,11 +579,13 @@ impl Market {
 
     pub fn vault_contents(&mut self, v: VaultContents) {
         self.vault_asked = false;
+        // what a living Hard Mode character sealed can't be sold
+        let locked = |chest: u16, slot: u8| v.seals.iter().flat_map(|s| s.iter()).any(|s| s.alive && s.chest == chest && s.slot == slot);
         self.vault = v
             .items
             .0
             .iter()
-            .filter(|g| (g.chest as usize) < v.chests.len() && !v.chests[g.chest as usize].gift)
+            .filter(|g| (g.chest as usize) < v.chests.len() && !v.chests[g.chest as usize].gift && !locked(g.chest, g.slot))
             .map(|g| (g.chest as i32, g.slot, g.item as i32, [g.offensive as u32, g.defensive as u32, g.misc as u32, 0]))
             .collect();
     }
