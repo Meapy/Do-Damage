@@ -30,6 +30,13 @@ namespace WorldServer.core
         public static bool DiesIn(worlds.World world) =>
             world.DefeatToNexus && (world is worlds.impl.crucible.CrucibleWorld || world is worlds.impl.doomed.DoomedBattleArena);
 
+        // What a Hard Mode character's own chance of an item is multiplied by, before the boosts
+        // (Loots): more for a white bag's item and for the Necromantic Relic (an ethereal bag's)
+        public static double DropRate(Shared.resources.Item item) =>
+            item.BagType == 6 ? Shared.resources.HardMode.WhiteBagMultiplier
+            : item.ObjectId == resurrection.BossResurrection.RelicId ? Shared.resources.HardMode.RelicMultiplier
+            : 1;
+
         public static readonly string VaultFull = $"Hard Mode: this character's vault space is full ({Shared.resources.HardMode.VaultSpace} items).";
 
         // the items sealed to this character in its vault's chests

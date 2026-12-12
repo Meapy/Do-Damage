@@ -47,6 +47,7 @@ Tick a box when it is built and tested.
       death screen and in the death-fame preview.
 - [x] White bags twice as likely: an item that drops in a white bag (`BagType == 6`) has its own
       chance doubled before boosts (`Loots.cs`), Crucible white bags too.
+- [x] Necromantic Relics 1.5 times as likely (`HardMode.RelicMultiplier`, `HardModeRules.DropRate`).
 - [x] Pets at half strength: `Pet.Hit`, `Pet.Rated`, `Pet.RatedMs` scaled by the owner's rate.
 - [x] Death is final: resurrection items don't save a Hard Mode character.
 - [x] No way home: the Crucible and the Battle Arena kill a Hard Mode character for good

@@ -24,6 +24,17 @@ namespace Tests
             Assert.Equal(5, HardMode.MarksFor(1000000));
         }
 
+        // What drops more often for it: white bags twice, the Necromantic Relic 1.5 times, nothing else
+        [Fact]
+        public void WhiteBagsAndRelicsDropMoreOften()
+        {
+            Item Drop(string id, int bag) => new Item(0x8C00, System.Xml.Linq.XElement.Parse(
+                $"<Object type=\"0x8C00\" id=\"{id}\"><Class>Equipment</Class><Item /><SlotType>10</SlotType><BagType>{bag}</BagType></Object>"));
+            Assert.Equal(1.5, HardModeRules.DropRate(Drop("Necromantic Relic", 9)));
+            Assert.Equal(2, HardModeRules.DropRate(Drop("A white bag's item", 6)));
+            Assert.Equal(1, HardModeRules.DropRate(Drop("Another ethereal", 9)));
+        }
+
         // The outline's metal, as client-rs stars.rs works it out (hard_metals): with 30 classes,
         // bronze at 15 marks, silver 45, gold 90, platinum only at all 150, moved up by a new class;
         // the wardrobe's dyes are solid colours.

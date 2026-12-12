@@ -781,8 +781,9 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   - What it puts in its own vault chests is sealed (`ItemData.Sealed` = its id), 8 at most
     (`HardMode.VaultSpace`); nobody takes a sealed item out while that id is in `alive.<account>`,
     and the seal comes off as it leaves storage.
-  - Fame at death x1.5 (`FameStats`' last line), white-bag items' own chance x2 (`Loots`), pets at
-    half (`Pet.RateOf`), no resurrection, the death spin a tier up, a server-wide death notice.
+  - Fame at death x1.5 (`FameStats`' last line), white-bag items' own chance x2 and the
+    Necromantic Relic's x1.5 (`HardModeRules.DropRate`, in `Loots`), pets at half (`Pet.RateOf`), no
+    resurrection, the death spin a tier up, a server-wide death notice.
   - Marks: `DbClassStatsEntry.HardBest` (base fame), counted live; the account's marks and the
     star's stage go out as stat 234 (`HardMode.StatValue`) and the char list's `<HardBest>`.
   - The weekly top 10 (`hardmode:week:<week>`, the champions' week and clock), paid once by the

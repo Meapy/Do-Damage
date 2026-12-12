@@ -16,6 +16,9 @@ Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land 
 ### Classes
 - **The Sharklord starts at the bottom:** a new Sharklord now starts with the Reef Tooth (tier 0) instead of the Jaws of the Abyss (tier 7). Sharklords you already have keep what they hold.
 
+### Hard Mode
+- **More Necromantic Relics:** Elder bosses drop them 1.5 times as often for Hard Mode characters, before their loot boosts. The class page's list of what Hard Mode gains says so.
+
 ## Details
 
 ### The Arena's Season 3 roster, the Ringborn and the curve
@@ -45,10 +48,18 @@ A new Sharklord's ability is now `Ripple` (0x581c, the Reef Tooth, T0) instead o
 - **Deploys:** world and account servers, and a client release (the XML is in it). Nobody is disconnected.
 - **Redis:** no change. Only characters made after the deploy start with it; existing Sharklords keep their items.
 
+### Necromantic Relics for Hard Mode characters
+The relic drops in an ethereal bag, so Hard Mode's doubled white bags never covered it.
+
+- **The chance:** `HardMode.RelicMultiplier` (1.5) on the relic's own chance (5%, so 7.5%), before loot boosts and on top of a timed event's `relicChance`. `HardModeRules.DropRate` now holds both Hard Mode drop rates and `Loots` asks it. The damage needed is the same.
+- **Files:** `HardMode.cs`, `HardModeRules.cs`, `Loots.cs`, `HardModeTests.cs`; `screens.rs` and the ten language files (the class page's line); `website/wiki/hard-mode.md`.
+- **Deploys:** world server, and a client release for the class page's line. Nobody is disconnected; no Redis change.
+
 ## Checks
 
 - **The Arena:** `dotnet test source/Tests` passes, with `ArenaRoundsTests` checking that every monster has a behaviour, that boss health and numbers rise with the waves, and that Axiom comes at waves 50 and 100 and nowhere else. `tools/check_shoot_projectiles.py`: no mismatches. The client's 188 tests pass and the wiki builds.
 - On an isolated stack `/arenatest probe` fought every new boss and those new to the Arena: each died in the ring, none went outside it. The Aurora Matron's wisps outlasted the probe's small strikes (in a real fight stragglers fade after 15 s). A wave 50 game ran with the bot and the client: Axiom in the middle. Waves 19 and 45 with the fuller rounds kept the server at its 100 ms tick with one player in the ring.
 - Not tried: a whole run by real players, so how hard the curve feels is still to be seen.
 - Phone play: the freeze and the misplaced presses were reproduced on the released client with an emulated iPhone (headless Edge, real touch events, the calls iPhones lack removed), and are gone on the new one. On an isolated stack: a play-through on an emulated iPhone and a slowed Android (ability, potions, ping, menu, chat, vault, card, quest log, three fingers at once, turning the phone), all 30 classes' abilities tapped, dragged and held, and a fight in the Godlands, with no frame lost. The client's 190 tests pass. Not tried on a real iPhone.
+- Necromantic Relics: `HardModeTests.WhiteBagsAndRelicsDropMoreOften` checks the relic's 1.5, a white bag's 2 and no change for another ethereal item; `dotnet test source/Tests` (784) and `cargo test -p bsk-client` (190) pass. Not farmed in game.
 - `dotnet test source/Tests`: 783 passed; `tools/build_wiki.py` builds. Not tried in game: a new Sharklord's starting gear.

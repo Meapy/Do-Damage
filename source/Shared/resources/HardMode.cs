@@ -14,6 +14,9 @@ namespace Shared.resources
         // an item that drops in a white bag: its own chance times this, before the boosts (Loots)
         public const double WhiteBagMultiplier = 2;
 
+        // the Necromantic Relic's chance from an Elder boss, times this in the same way
+        public const double RelicMultiplier = 1.5;
+
         // what a Hard Mode character's pet does, of what it would (Pet.Hit, Pet.Rated, Pet.RatedMs)
         public const float PetRate = 0.5f;
 

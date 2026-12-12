@@ -29,6 +29,8 @@ changed. Its card has a red edge, and the **Hard Mode** filter on the character 
 
 - **Fame at death x1.5**, the last line on the death screen.
 - **White bags twice as likely:** every white-bag item has double its chance, before your loot boosts.
+- **Necromantic Relics 1.5 times as likely** from the Elder bosses, before your loot boosts. What
+  they do: [Raising an Elder boss](endgame.html#raising-an-elder-boss).
 - **A better [death spin](how-to-play.html#the-death-spin):** a tier higher, at any fame.
 - **A death worth hearing about:** at level 20, or with 200 fame, it's announced to the server.
 

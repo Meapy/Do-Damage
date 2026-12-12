@@ -3021,7 +3021,7 @@ fn hard_rules(ui: &mut Ui, r: [f32; 4], s: f32, best: i32, class: &str) {
     ];
     let gains = [
         tr("Fame at death x1.5"),
-        tr("White bags twice as likely"),
+        tr("White bags x2, Necromantic Relics x1.5"),
         tr("A better death spin"),
         tr("Weekly top 10: up to 100 gold"),
         tr("Hard Mode marks: an iron to platinum star"),

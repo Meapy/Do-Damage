@@ -413,9 +413,9 @@ namespace WorldServer.logic.loot
                         var own = potion ? itemChance * potionChance
                             : Shared.crucible.CrucibleRules.IsWhiteBag(item.ObjectId) ? itemChance * crucibleWhite
                             : itemChance;
-                        // Hard Mode: a white bag's item twice as likely
-                        if (item.BagType == 6 && player.IsHardMode)
-                            own *= Shared.resources.HardMode.WhiteBagMultiplier;
+                        // Hard Mode: a white bag's item twice as likely, the Necromantic Relic 1.5 times
+                        if (player.IsHardMode)
+                            own *= core.HardModeRules.DropRate(item);
                         var forged = empoweredKill && item.Realmforged;
                         var probability = Chance(forged ? own * Shared.resources.RealmLines.EmpoweredForged : own,
                             forged ? totalBoost - enemy.LootBoost : totalBoost, myRate * PetRate(enemy, i, myWorldRate));
