@@ -1,4 +1,4 @@
-Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land right from the start; the Arena's Season 3 gets its own bosses, new rounds and a steeper climb; the Forbidden Jungle and the Secluded Thicket are finished; the Adept is remade around an arcane quill; and a new Sharklord starts with the tier 0 Reef Tooth. Deploys the world and account servers, client, website and Discord bot; nobody is disconnected.
+Release 2.7.4: the game no longer freezes on iPhones and iPads and presses land right from the start; the Arena's Season 3 gets its own bosses, new rounds and a steeper climb; the Forbidden Jungle and the Secluded Thicket are finished; the Adept is remade around an arcane quill; and a new Sharklord starts with the tier 0 Reef Tooth. Dragging potions onto their stacks works again, and errors found in the live servers' logs are fixed. Deploys the world and account servers, client, website and Discord bot; nobody is disconnected.
 
 ## For players
 

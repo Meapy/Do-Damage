@@ -12,7 +12,7 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
-## Unreleased
+## 2.7.4 (2026-12-12)
 
 ### Game
 - **Potions stack by hand again:** dragging a Health or Magic Potion onto its stack, or one back out into your inventory, works again. Since 2.7.3 it gave an error and disconnected you.
