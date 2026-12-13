@@ -1,4 +1,4 @@
-Release 2.7.5: phone autofire aims at the nearest enemy, phones fill the whole screen and show more of the world, and the Arena's stages leave far less lava, which now burns monsters too. Deploys the client and the world server; nobody is disconnected.
+Release 2.7.5: phone autofire aims at the nearest enemy, phones fill the whole screen and show more of the world, the Arena's stages leave far less lava, which now burns monsters too, and death replays show you in the blast that hit you. Deploys the client and the world server; nobody is disconnected.
 
 ## For players
 
@@ -11,6 +11,9 @@ Release 2.7.5: phone autofire aims at the nearest enemy, phones fill the whole s
 ### Arena
 - **Less lava, more fighting:** the Shifting Ring's stages (waves 11 on) leave far more floor to fight on. Every stage built over lava (the Shattered Isles, Crossroads, Twin Moons, Orbits, Narrow Halo, Serpent Coil, Shattered Crown, Galaxy, Needle, Broken Rim and Archipelago) keeps a solid stone floor 11 tiles out from the middle, and its isles, bridges, roads, rings and arms are about twice as wide. The Twin Moons has three or four moons, the Orbits' rings never leave a thread of lava between them, and the Bloom, the Frostglass and the Ember Steps reach further out before the lava starts. The hardest stages still have the least floor, but at least two fifths of the room monsters spawn in, where some draws had a sixth.
 - **Lava burns monsters too:** the Arena's lava (not its deep water) burns monsters, 4% of their health every half second, and they keep off it: they won't walk into it, slide along its edge instead, and one caught in it (the floor shifting under it, a knock) hurries out to the nearest floor. One held at the edge for 2 seconds crosses anyway, burning, so lava is never a wall to hide behind. A monster the lava finishes drops its loot for the nearest player. Bosses, Empowered bosses and monsters made for hurting ground are left alone. The Ember Steps' seams have a stone step over each side's middle, and the Lava Rivers' fords are two squares thick, so monsters can reach the whole floor without the lava.
+
+### Game
+- **Replays show you in the blast that hit you:** a death replay shows you a moment ahead of where the server last had you, as your own screen did, so shots line up with you. A boss's blast or strike (Aurel's divine lightning, a ground mark landing) is judged on where the server had you, though, so you could be seen dying a step or two outside the circle that killed you. Around each such hit the replay now eases back to the server's place, so you're standing in it as it lands.
 
 ## Details
 
@@ -46,9 +49,17 @@ Files: `DoomedBattleArena.Lava.cs` (new), `DoomedWorlds.cs`, `core/worlds/World.
 
 Files: `client-rs/web/index.html`, `client-rs/app/src/{web,hud,touch,events,main,login}.rs`, `client-rs/AGENTS.md`, `client-rs/CHANGELOG.md`, `website/wiki/how-to-play.md`. Client only (the web client mostly; desktop unchanged without `--safe`), nobody disconnected.
 
+### Replays: the server's own hits
+Shoop's death saved #113 (Aurel, the Dawn Blade, 178 at 99 health) showed him outside the gold circle that took him. Decoded, the recording has the divine lightning bolt landing at (15.42, 15.04), radius 1.3, with the server's place for him (16.22, 14.49), 0.97 tiles in: he was hit by it. The replay showed him there `Sync::lead` (290 ms for this one, found from the shots that hit him) ahead along his track, carried on past his last place as he was moving: (17.36, 15.63), 2 tiles out. The lead is right for shots, which his client judges, but `from::HIT` hits (`Player.Damage`: blasts, strikes, `Strike.Land`) are the server's, judged on its own place for him.
+
+`Sync::judged` holds those hits' times, and `Sync::lead_at(t)` eases the lead down to none over `EASE_MS` (500 ms) either side of each; the player's place (`Viewer::step_world`) and the keys use it. For #113 he's now shown at (16.52, 14.79) as the bolt lands, 1.13 tiles in. Shots and their hits are lined up as before.
+
+Files: `client-rs/app/src/replay.rs`, `client-rs/app/src/replay/sync.rs`, `client-rs/CHANGELOG.md`. Client only, nothing recorded changes: every saved replay plays this way once the client updates. Nobody disconnected, no Redis data touched.
+
 ## Checks
 - Arena lava: one run on an isolated stack (slot 3), a bot standing in `/god` through wave 1 on the Ember Steps with 75-120 monsters crowding it: on average 0.6 of them in the lava at a time, 4 at most, held-back ones crossing after 2 s, no errors in the log (from a temporary log line, since removed). After fixing the moat's Crystal Lava, missed at first (it's `Sink`, so it was taken for water; seen in game: monsters standing in it unhurt), a second run on the Galaxy: monsters held back at the moat lava's edge, 0.25 in it on average, 2 at most.
 - Arena stages: `dotnet test source/Tests --filter Arena` passes (150); the stage dumps read before and after (`BSK_STAGE_DUMP`), every stage's floor share in `summary.txt`. Not played in game.
 - Phone autofire: `cargo test -p bsk-client` passes (198). Not tried on a phone yet.
 - Touch camera: `cargo test -p bsk-client` passes. Not tried on a phone yet.
 - Full screen: `cargo test -p bsk-client` passes and the wasm build checks; on the iso stack, `--touch --size 852x393 --safe 59,0,59,21` and `59,0,16,21` shots in the Nexus show the bar, buttons, burger, chat and keys inside the insets, 20 tiles tall. Not tried on a real iPhone: which side `screen.orientation.angle` puts the notch on is from the spec, unconfirmed.
+- Replays: `cargo test -p bsk-client replay` passes (a new test of `lead_at`); `lines_up_a_saved_replay` on #113 (`/fame/replay saved=113`) prints him 1.13 tiles from the killing bolt's centre as it lands, where he was 2 out before. Not watched in the client.
