@@ -3292,6 +3292,16 @@
    "dir": "right"
   },
   {
+   "name": "theatreChars8x8",
+   "file": "kabam/rotmg/assets/custom/images/TheatreChars8x8.png",
+   "mask": null,
+   "w": 8,
+   "h": 8,
+   "sheet_w": 56,
+   "sheet_h": 24,
+   "dir": "right"
+  },
+  {
    "name": "docksChars16x16",
    "file": "kabam/rotmg/assets/custom/images/DocksChars16x16.png",
    "mask": null,
@@ -4144,6 +4154,7 @@
   "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
   "kabam/rotmg/assets/custom/xmls/ManorVault.xml",
   "kabam/rotmg/assets/custom/xmls/DeadwaterDocks.xml",
+  "kabam/rotmg/assets/custom/xmls/PuppetTheatre.xml",
   "kabam/rotmg/assets/custom/xmls/ElysiumObjects.xml",
   "kabam/rotmg/assets/custom/xmls/Realm2Objects.xml",
   "kabam/rotmg/assets/custom/xmls/NexusGardenObjects.xml",

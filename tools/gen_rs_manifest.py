@@ -169,6 +169,7 @@ RS_ONLY_CHARS = [
     ("elderHeroicChars8", "kabam/rotmg/assets/custom/images/ElderHeroicChars8x8.png", 8, 8, 56, 8, "right"),
     # the Deadwater Docks' crew (tools/draw_docks.py)
     ("docksChars8x8", "kabam/rotmg/assets/custom/images/DocksChars8x8.png", 8, 8, 56, 184, "right"),
+    ("theatreChars8x8", "kabam/rotmg/assets/custom/images/TheatreChars8x8.png", 8, 8, 56, 24, "right"),
     ("docksChars16x16", "kabam/rotmg/assets/custom/images/DocksChars16x16.png", 16, 16, 112, 160, "right"),
     # the Realm Pass's skins (tools/draw_pass_skins.py)
     ("passSkins16", "kabam/rotmg/assets/custom/images/PassSkins16x16.png", 16, 16, 112, 48, "right"),
@@ -275,6 +276,7 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
                       "kabam/rotmg/assets/custom/xmls/ManorVault.xml",
                       "kabam/rotmg/assets/custom/xmls/DeadwaterDocks.xml",
+                      "kabam/rotmg/assets/custom/xmls/PuppetTheatre.xml",
                       "kabam/rotmg/assets/custom/xmls/ElysiumObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/Realm2Objects.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusGardenObjects.xml",

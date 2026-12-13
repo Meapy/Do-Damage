@@ -1404,6 +1404,15 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   of theirs (2,500 and 4,000) and scale with the players near as the head does. The bats'
   spinners are theirs (80, Slowed 1.6 s). Oryx's lines for it are theirs. World server and
   client (the XML); nothing for Redis.
+- **The Puppet Master's Theatre from Exalted Sanctum** (2026-12-13; `core/worlds/impl/TheatreWorld.cs`,
+  `WorldManager.cs`, `logic/behaviors/TheatreFights.cs`, `logic/db/BehaviorDb.Puppet.cs`,
+  `Shared/terrain/TheatreLayout.cs`, `Shared/terrain/rooms/TheatreRooms.cs`,
+  `custom/PuppetTheatre.xml` (both copies), `TheatreChars8x8.png` (`tools/draw_theatre.py`),
+  `tools/gen_rs_manifest.py`, `Dungeons/Puppet Master's Theatre.jm`; `TheatreTests`): their map
+  generator, rooms and fights (AGPL-3.0). Rooms laid out anew each visit, halls of breakable
+  walls; a puppet of every class (new Druid and Summoner Puppets; no Kensei here, so Samurai);
+  the Puppet Master's rounds, clones and final act; the Oryx Puppet's treasure room. Our loot and
+  the Encore portal. World server and client.
 - **The Deadwater Docks from Exalted Sanctum** (2026-12-13; `core/worlds/impl/DocksWorld.cs`,
   `WorldManager.cs`, `logic/behaviors/DocksFights.cs`, `logic/db/BehaviorDb.DeadwaterDocks.cs`,
   `Shared/terrain/DocksLayout.cs`, `Shared/terrain/rooms/DocksRooms.cs`, `custom/DeadwaterDocks.xml`

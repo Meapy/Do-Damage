@@ -471,6 +471,12 @@ LOCKER_NOTE = ("The ship is laid out anew each visit: wide halls with cabins off
                "souls when it's low.")
 
 
+THEATRE_NOTE = ("Laid out anew each visit: a run of seven rooms from where you arrive to the Puppet "
+                "Master's stage, with a dozen more off it, joined by short halls blocked with breakable "
+                "walls. Most visits a side room or two holds an Oryx Puppet, a boss of its own that "
+                "can't be hurt below 40% and 25% until it has moved on, and calls four guardian elements "
+                "round it. The Puppet Master's helpers go when he dies.")
+
 DOCKS_NOTE = ("Laid out anew each visit: islands and ships joined by walkways over the sea, from where you "
               "arrive to Jon Bilgewater's ship, with a booty room and a wreck off to the side. Its chest stays "
               "shut until the Admirals, Captains and Lieutenants near it are dead. Explosive barrels blow up "
@@ -508,6 +514,7 @@ DUNGEON_FIGHT_NOTES = {
     "Cursed Library": LIBRARY_NOTE,
     "Tomb of the Ancients": TOMB_NOTE,
     "Deadwater Docks": DOCKS_NOTE,
+    "Puppet Master's Theatre": THEATRE_NOTE,
     "Elder Davy Jones' Locker": LOCKER_NOTE,
     "Elder Lost Halls": "Late in his second life, below two fifths of it, the Elder Marble Colossus goes back to "
                         "the heart of his hall for his Reckoning: wheels of marble turning one way round him, "
