@@ -2,6 +2,9 @@ Release 2.7.5: phone autofire aims at the nearest enemy, phones fill the whole s
 
 ## For players
 
+### Dungeons
+- **The Cursed Library, remade:** its rooms are laid out anew each visit, a run of seven from the entrance to Avalon's reading room (one of them a maze) with four branches off it, and the shelves hold new monsters: Enlightened Beholders, Poltergeists that fade from sight, Soulless Scribes and Bookwyrms that heal the monsters round them. The Deholder wakes its Eye, which burns whoever is close and dashes at you; the Lips spiral and leap; the Hand turns rock, paper or scissors, a new form each third of its health; and the three leave Vile Maggots when they die. Avalon the Archivist flies between the nine squares of her room leaving a Book Bomb on each (a silencing blast, then four walls of pages with a gap to slip through); below 70% she throws books from the middle with fireballs, and below 35% she calls the Soulless and hops square to square, her armour broken while she flies. Step on every corrupted switch at the branches' ends, beat Avalon, and the Realm Eye calls you back to the entrance: a wall burns away and the Corruption Phantom rises, cursing and healing whoever is in its room and bombing whoever keeps back, with four waves of wisps before its spiral of bolts and stars. Beat it to free the Eye, which thanks you and leaves a Realm Portal. The loot is as before.
+
 ### Phones and tablets
 - **Autofire aims for you:** with Auto on and the aim stick let go, shots go at the nearest enemy within 13 tiles (aim assist's reach), and the dotted aim line points at it. With no enemy that near, they keep going the last way you aimed. Holding the aim stick still aims by hand, with aim assist as set in Options.
 - **More of what's ahead:** playing by touch, you stand three quarters of the way down the world rather than just below the middle. The Touch tab in Options has its own Center on player switch to go back; the Graphics tab's one is for mouse play.
@@ -16,6 +19,16 @@ Release 2.7.5: phone autofire aims at the nearest enemy, phones fill the whole s
 - **Replays show you in the blast that hit you:** a death replay shows you a moment ahead of where the server last had you, as your own screen did, so shots line up with you. A boss's blast or strike (Aurel's divine lightning, a ground mark landing) is judged on where the server had you, though, so you could be seen dying a step or two outside the circle that killed you. Around each such hit the replay now eases back to the server's place, so you're standing in it as it lands.
 
 ## Details
+
+### The Cursed Library from Exalted Sanctum
+Ported from Exalted Sanctum (AGPL-3.0, as this repository): its map generator, rooms, world and fights, over the monsters and art already here, health and shots ours (every projectile already matched). Speeds turned into ours (5.55 x + 0.74 tiles a second).
+
+- *Map:* `Shared/terrain/LibraryLayout.cs` (their `CursedLibraryMapGenerator`) over `Shared/terrain/rooms/LibraryRooms.cs` (30 rooms, a one-off conversion of their `CursedLibraryPrefabs.cs`); `CursedLibraryWorld` lays one out per visit and falls back to the `.jm` should it fail. `Dungeons/Cursed Library.jm` is now a sample layout (`tools/library_jm.py`, from a `CursedLibraryTests` dump) for the wiki.
+- *World:* `core/worlds/impl/CursedLibraryWorld.cs`, registered in `WorldManager.cs`: switches pressed by standing on them (their trigger marks go), Avalon's death (Realm Portal, the unpressed switches marked), the secret wall and the Phantom 9.7 s after the last of both, and the Phantom's death (Purification Circle, the freed Eye's two lines in place of their long lore chat, its Sky Beam and Realm Portal, the Tome of Knowledge circling, the Portal of Cowardice turned into a Realm Portal after 30 s).
+- *Fights:* `logic/behaviors/LibraryFights.cs` (Avalon, the Phantom, Book Bomb fuses, wisp guards, dashes, aimed sweeps, spins, circling, healing others, puffs), `logic/transitions/InLibraryTransition.cs`, `logic/db/BehaviorDb.CursedLibrary.cs` rewritten with their monsters. Avalon, the Phantom and the candle keep their older fights where the Arena brings them (`ArenaRounds.cs`), which the transition picks.
+- Wiki: `tools/build_wiki.py` (`LIBRARY_NOTE`), `tools/wiki_data.py` (generated). Docs: `client-rs/CHANGELOG.md`, `SETUP-LOCAL.md`, `source/AGENTS.md`.
+
+World server only (the XML is unchanged): rolls with the deploy, nobody disconnected; a library already open keeps its map. No Redis data.
 
 ### Phone autofire aims itself
 Before, touch autofire kept firing along the last aim-stick direction and only picked the nearest enemy (at any distance) when nothing had been aimed yet and aim assist was on. Now, while autofire is on and the aim stick isn't held, it targets the nearest live enemy within `touch::ASSIST_RANGE`, whatever the aim assist setting, falling back to the last aim; the aim line follows the target (`Touch::auto_aim`). Desktop autofire is unchanged (mouse, or staff's `/autoaim`).
@@ -57,6 +70,7 @@ Shoop's death saved #113 (Aurel, the Dawn Blade, 178 at 99 health) showed him ou
 Files: `client-rs/app/src/replay.rs`, `client-rs/app/src/replay/sync.rs`, `client-rs/CHANGELOG.md`. Client only, nothing recorded changes: every saved replay plays this way once the client updates. Nobody disconnected, no Redis data touched.
 
 ## Checks
+- Cursed Library: `CursedLibraryTests` (40 layouts: tiles and objects all exist, one spawn, maze and boss room seven rooms on, four switch rooms, Avalon and every switch reached from the spawn, the Eye's place only once the wall goes, 40 different) and `ArenaRoundsTests` pass; `check_shoot_projectiles.py` and the wiki build. Two bot runs on an isolated stack: Avalon through her three phases to her death, the Eye's call and the Phantom through its wisps to the freed Eye's lines; and every switch pressed in turn (5 of 5) after a fix (the world now finds the map's switches before they join). One client run: the library drawn, Avalon's room and her Realm Portal.
 - Arena lava: one run on an isolated stack (slot 3), a bot standing in `/god` through wave 1 on the Ember Steps with 75-120 monsters crowding it: on average 0.6 of them in the lava at a time, 4 at most, held-back ones crossing after 2 s, no errors in the log (from a temporary log line, since removed). After fixing the moat's Crystal Lava, missed at first (it's `Sink`, so it was taken for water; seen in game: monsters standing in it unhurt), a second run on the Galaxy: monsters held back at the moat lava's edge, 0.25 in it on average, 2 at most.
 - Arena stages: `dotnet test source/Tests --filter Arena` passes (150); the stage dumps read before and after (`BSK_STAGE_DUMP`), every stage's floor share in `summary.txt`. Not played in game.
 - Phone autofire: `cargo test -p bsk-client` passes (198). Not tried on a phone yet.

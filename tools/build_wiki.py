@@ -471,6 +471,17 @@ LOCKER_NOTE = ("The ship is laid out anew each visit: wide halls with cabins off
                "souls when it's low.")
 
 
+LIBRARY_NOTE = ("Laid out anew each visit. Avalon the Archivist wakes when you come near and flies between "
+                "the nine squares of her reading room, leaving a Book Bomb on each she leaves: it goes off in a "
+                "blast that silences, then four walls of pages with a gap to slip through. Below 70% she stays "
+                "in the middle throwing books at the squares round her, with fireballs; below 35% she calls "
+                "the Soulless and hops square to square, her armour broken while she flies. Corrupted "
+                "switches wait in the rooms at the ends of the library's branches: step on each. With Avalon dead and every "
+                "switch pressed, the Realm Eye calls you back to the entrance, where a wall burns away and "
+                "the Corruption Phantom rises. It curses and heals whoever is in its room and bombs whoever "
+                "keeps back, calling waves of wisps (it can't be hurt while any is left) before its spiral "
+                "of bolts, spinners and stars. Beat it to free the Eye.")
+
 # what's particular about a dungeon's fight (a row of its card on the Dungeons page)
 DUNGEON_FIGHT_NOTES = {
     "Manor of the Immortals": MANOR_NOTE,
@@ -479,6 +490,7 @@ DUNGEON_FIGHT_NOTES = {
     "Forbidden Jungle": JUNGLE_NOTE,
     "Elder Jungle": JUNGLE_NOTE,
     "Secluded Thicket": THICKET_NOTE,
+    "Cursed Library": LIBRARY_NOTE,
     "Elder Davy Jones' Locker": LOCKER_NOTE,
     "Elder Lost Halls": "Late in his second life, below two fifths of it, the Elder Marble Colossus goes back to "
                         "the heart of his hall for his Reckoning: wheels of marble turning one way round him, "

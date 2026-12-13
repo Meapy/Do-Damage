@@ -130,8 +130,8 @@ class Data:
         return o["name"] if o else oid
 
     # worlds laid out anew by a world class of their own rather than <RandomLayout>
-    # (source/WorldServer/core/worlds/impl/CandylandWorld.cs)
-    GENERATED_WORLDS = {"Candyland Hunting Grounds"}
+    # (source/WorldServer/core/worlds/impl/CandylandWorld.cs, CursedLibraryWorld.cs)
+    GENERATED_WORLDS = {"Candyland Hunting Grounds", "Cursed Library"}
 
     def _load_worlds(self):
         for fn in ("Dungeons.xml", os.path.join("custom", "DoomedRealmsWorlds.xml")):

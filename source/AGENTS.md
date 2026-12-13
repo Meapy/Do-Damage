@@ -132,6 +132,12 @@ dotnet test source\Tests                                                        
   The Candyland (`CandylandWorld`) logs `[Candyland <id>]` lines (seed, each boss it calls, the
   Cupcake, the end). `/dungeon Candyland` then `/killall Unicorn` and the other kin call bosses
   quickly. Some of its glades' spots are in the shallow ponds (Candy Water is walkable).
+  The Cursed Library (`CursedLibraryWorld`) logs `[Cursed Library <id>]` lines (seed, each switch
+  pressed, Avalon's and the Phantom's deaths). `/tq` takes an object's id, not its name (`/tq
+  Library Avalon the Archivist`), and goes to the nearest: `/tq Library Corruption Trigger` said
+  again and again presses every switch in turn, as a pressed switch loses its trigger. A world's
+  `Init` runs before the map's objects join (they wait in `PendingEntities` until the first tick):
+  look there for what the map placed.
 - **Boss fights in the vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers, then
   `/smite <radius> <damage>` lines (the bot's `--say`, 3 s apart) to push it through its phases;
   `/killall <name>` (vault only) reports how many are left. A monster that has left its world

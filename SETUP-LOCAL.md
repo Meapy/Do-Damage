@@ -1404,6 +1404,22 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   of theirs (2,500 and 4,000) and scale with the players near as the head does. The bats'
   spinners are theirs (80, Slowed 1.6 s). Oryx's lines for it are theirs. World server and
   client (the XML); nothing for Redis.
+- **The Cursed Library from Exalted Sanctum** (2026-12-13;
+  `core/worlds/impl/CursedLibraryWorld.cs`, `WorldManager.cs`, `logic/behaviors/LibraryFights.cs`,
+  `logic/transitions/InLibraryTransition.cs`, `logic/db/BehaviorDb.CursedLibrary.cs`,
+  `Shared/terrain/LibraryLayout.cs`, `Shared/terrain/rooms/LibraryRooms.cs`,
+  `Dungeons/Cursed Library.jm`, `tools/library_jm.py`; `CursedLibraryTests`): its map generator,
+  rooms, world and fights (AGPL-3.0), over the monsters and art already here, health and shots
+  ours. *Map:* laid out anew each visit, a hub and a run of seven rooms (one a maze) to Avalon's,
+  four branches ending in switch rooms; the `.jm` is a sample for the wiki and the fallback.
+  *World:* switches pressed by standing on them; Avalon's death leaves a Realm Portal and marks the
+  switches left; with both done the corrupted Realm Eye calls everyone back, the spawn room's
+  secret wall goes and the Corruption Phantom rises; its death frees the Eye (two lines in place of
+  their lore chat), which leaves a Realm Portal, and the Portal of Cowardice turns into one.
+  *Fights:* their monsters (Beholder, Poltergeist, Scribe, Bookwyrm, maggots; the Hand's rock,
+  paper and scissors), Avalon on her grid of squares with Book Bombs, the Phantom's wisp waves.
+  Where the Arena brings Avalon or the Phantom, they fight their older way (`InLibraryTransition`).
+  Loot ours. World server only; nothing for Redis.
 - **The Secluded Thicket from Exalted Sanctum** (2026-12-12;
   `core/worlds/impl/SecludedThicketWorld.cs`, `WorldManager.cs`, `ArenaRounds.cs`,
   `logic/behaviors/ThicketFights.cs`, `logic/db/BehaviorDb.SecludedThicket.cs`,
