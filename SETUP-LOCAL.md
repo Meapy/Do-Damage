@@ -1422,6 +1422,15 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   fights (AGPL-3.0). Islands and ships laid out anew each visit; Jon on his own ship, breaking it
   up as he fights; Bartholomew; the Calamity Crab; explosive barrels; cannons; the booty. Our
   crew sprites, health and loot. Bilgewater's Grotto is no longer reached. World server and client.
+- **The Nest from Exalted Sanctum** (2026-12-13; `core/worlds/impl/NestWorld.cs`, `WorldManager.cs`,
+  `logic/behaviors/NestFights.cs`, `logic/db/BehaviorDb.Nest.cs`, `Shared/terrain/NestLayout.cs`,
+  `Shared/terrain/rooms/NestRooms.cs`, `Command.Nest.cs`, `Dungeons.xml`, `Dungeons/The Nest.jm`,
+  `epicHiveObjects` (both copies); `NestTests`): their map generator, rooms, world and fights
+  (AGPL-3.0). Laid out anew each visit (`tools/build_nest.py` is gone): a way of five rooms to the
+  Queen behind two rows of breakable seals, branches, the Beekeeper's laboratory opening as a
+  player reaches it. The Queen floods her room with venom (a ring of `EH Fake Partial Floor`,
+  now `Static` so it protects, closes and opens), hives, eggs, larvae and Beehemoths, eight
+  phases; the Beekeeper in four; his computer's password. Our bees' loot. World server and client.
 - **The Tomb of the Ancients from Exalted Sanctum** (2026-12-13; `core/worlds/impl/TombWorld.cs`,
   `WorldManager.cs`, `logic/behaviors/TombTraps.cs`, `logic/transitions/InTombTreasureTransition.cs`,
   `logic/db/BehaviorDb.Tomb.cs`, `Shared/terrain/TombLayout.cs`, `Shared/terrain/rooms/TombRooms.cs`,
@@ -2585,7 +2594,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   drill and Dwarf Miner and the Crystal Worm Mother placed on the map; the Mother is a segmented
   worm (`SpawnWorm`, `WormSegment`, `CircleArena`) in seven phases with her Father and Children;
   the mushroom leaders lost the Charger Leader's old boss loot and portal. **The Nest**
-  (`BehaviorDb.Nest.cs`, map by `tools/build_nest.py`, world in `Dungeons.xml`): it had no map or
+  (`BehaviorDb.Nest.cs`, map then by `tools/build_nest.py`, world in `Dungeons.xml`): it had no map or
   world; the Killer Bee Queen in eight phases; `RealmManager.OpenHive` opens it beside the Hive;
   The Nest Key sold in the Bazaar (400). **Breath** (`Player.Breath.cs`, replacing
   `HandleOxygen`): 16 s in the Ocean Trench, 14 in the Elder one, 9 in the Cnidarian Reef, refilled
@@ -2600,7 +2609,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `entrance` (a marker: the kept room is entered only by the doors nearest it), in
   `RandomLayoutDesc` and `DungeonGenerator`; `source/Tests/RandomDungeonTests.cs` checks 30
   layouts of each. The Fungal Cavern (20 crystals now, as RealmEye says, or as many as the layout
-  kept: `WorldCountTransition` with `of`), the Nest (`tools/build_nest.py` now draws a pool of
+  kept: `WorldCountTransition` with `of`), the Nest (`tools/build_nest.py`, since replaced by `NestWorld`, drew a pool of
   set pieces after RealmEye's screenshots, with Killer Honey and the Beekeeper's laboratory behind
   `EH Destructible Wall`s; `<Goal path="5">` keeps the Queen five rooms from the start), the new
   **Crystal Cavern** (`tools/build_crystal_cavern.py`, `BehaviorDb.CrystalCavern.cs`: caves,

@@ -147,6 +147,11 @@ dotnet test source\Tests                                                        
   Master's and Oryx Puppets' deaths). Not every visit has an Oryx Puppet (`/tq Oryx Puppet` then
   says there is none): fight one in a `/vault` with `/spawn Oryx Puppet`. A smite that takes a
   boss from above its last mark straight to nothing skips its dying state (and its last words).
+  The Nest (`NestWorld`) logs `[Nest <id>]` lines (seed, the Queen's phases, the flood and drain, the laboratory, the Beekeeper's phases); `/nest` gives
+  its spots, `/nest lab` opens the laboratory and goes there, `/nest seals` breaks the seals.
+  The ground under its seals (`EH Secret Floor`) is NoWalk, so a reach test walks it only with
+  the seals broken. A floor object only protects from ground damage when its XML is `Static`:
+  the server checks the tile's object and the Rust client only counts static ones.
 - **Boss fights in the vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers, then
   `/smite <radius> <damage>` lines (the bot's `--say`, 3 s apart) to push it through its phases;
   `/killall <name>` (vault only) reports how many are left. A monster that has left its world

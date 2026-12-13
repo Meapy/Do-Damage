@@ -505,18 +505,12 @@
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>
-	<!-- the Killer Bee Queen's hive: its rooms are built by tools/build_nest.py and joined anew for
-	     every visit, the Queen's room (always five rooms from the start, RealmEye) and the
-	     Beekeeper's laboratory (behind breakable blocks at the end of a dead-end room) each ending
-	     a branch -->
+	<!-- the Killer Bee Queen's hive: laid out anew each visit by NestWorld (NestLayout); the map is
+	     one such layout, used only should that fail -->
 	<World id="The Nest">
-		<Width>184</Width>
-		<Height>230</Height>
+		<Width>256</Width>
+		<Height>256</Height>
 		<MapJM>Dungeons/The Nest.jm</MapJM>
-		<RandomLayout passage="6" corridor="3" mainPath="0.8" keep="EH Destructible Wall" entrance="EH Waiting Floor">
-			<Goal path="5">EH King Bee</Goal>
-			<Goal>EH Beekeeper</Goal>
-		</RandomLayout>
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>

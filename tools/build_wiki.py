@@ -471,6 +471,16 @@ LOCKER_NOTE = ("The ship is laid out anew each visit: wide halls with cabins off
                "souls when it's low.")
 
 
+NEST_NOTE = ("Laid out anew each visit: five rooms from where you arrive to the Killer Bee Queen's "
+             "chamber, and three branches off them. Break the walls sealing the halls out of the first room. "
+             "Soldier Bees call Killer Bees and, below 30%, fly to the nearest Mini Killer Bee Nest to heal; "
+             "eggs break at the first hit into larvae. The Queen wakes when you come near. At 90% she floods "
+             "her room: anyone outside it is brought in, the way in turns to venom and the ring of floor "
+             "round her pool sinks; it all drains when she dies. At a quarter of her health three hives grow "
+             "along the walls: break them below 90% before they hatch Adolescent Beehemoths, which heal her. "
+             "At the end of one branch the Beekeeper's laboratory opens as you come up to it; his computer "
+             "asks for a password once he's dead.")
+
 THEATRE_NOTE = ("Laid out anew each visit: a run of seven rooms from where you arrive to the Puppet "
                 "Master's stage, with a dozen more off it, joined by short halls blocked with breakable "
                 "walls. Most visits a side room or two holds an Oryx Puppet, a boss of its own that "
@@ -515,6 +525,7 @@ DUNGEON_FIGHT_NOTES = {
     "Tomb of the Ancients": TOMB_NOTE,
     "Deadwater Docks": DOCKS_NOTE,
     "Puppet Master's Theatre": THEATRE_NOTE,
+    "The Nest": NEST_NOTE,
     "Elder Davy Jones' Locker": LOCKER_NOTE,
     "Elder Lost Halls": "Late in his second life, below two fifths of it, the Elder Marble Colossus goes back to "
                         "the heart of his hall for his Reckoning: wheels of marble turning one way round him, "
