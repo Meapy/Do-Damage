@@ -239,6 +239,9 @@ namespace WorldServer.core.worlds
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == SecludedThicketWorld.Name:
                     world = new SecludedThicketWorld(GameServer, nextId, worldResource, parent);
                     break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName == ParasiteWorld.Name:
+                    world = new ParasiteWorld(GameServer, nextId, worldResource, parent);
+                    break;
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == NestWorld.Name:
                     world = new NestWorld(GameServer, nextId, worldResource, parent);
                     break;

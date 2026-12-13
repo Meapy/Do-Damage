@@ -493,6 +493,19 @@ NEST_NOTE = ("Laid out anew each visit: five rooms from where you arrive to the 
              "At the end of one branch the Beekeeper's laboratory opens as you come up to it; his computer "
              "asks for a password once he's dead.")
 
+PARASITE_NOTE = ("Laid out anew each visit: five rooms from where you arrive to the Nightmare Colony's, "
+                 "and three chains of rooms off them, one now and then ending in the treasure room with the "
+                 "Infested Chest. Breakable blockades wall the halls. Barrels stand on their slots: walk into "
+                 "one and it rolls away from you and bursts where it stops or hits a monster, for about 1,000 "
+                 "damage, breaking armour round it, yours too. The colonies can't be hurt until a barrel "
+                 "bursts on them, and shield themselves again at half health; each lights its room as it "
+                 "dies. The Nightmare Colony sleeps in the north wall, shielded, until a barrel bursts on it, "
+                 "then fights in phases to 90, 75, 65, 50, 40, 25 and 15%: fans of shots, shielded again at "
+                 "the start of each until the next barrel; at 90% and 15% the maws beside it pour sweeping "
+                 "rays and bombs fall in threes; at 65% and 40% the maws open and rows of shots march down "
+                 "from the wall. From its first rays the Support below it throws quieting bombs, the faster "
+                 "the fewer colonies are left. Walking up to an obstacle makes it burst.")
+
 THEATRE_NOTE = ("Laid out anew each visit: a run of seven rooms from where you arrive to the Puppet "
                 "Master's stage, with a dozen more off it, joined by short halls blocked with breakable "
                 "walls. Most visits a side room or two holds an Oryx Puppet, a boss of its own that "
@@ -544,6 +557,7 @@ DUNGEON_FIGHT_NOTES = {
     "Deadwater Docks": DOCKS_NOTE,
     "Puppet Master's Theatre": THEATRE_NOTE,
     "The Nest": NEST_NOTE,
+    "Parasite Chambers": PARASITE_NOTE,
     "Elder Davy Jones' Locker": LOCKER_NOTE,
     "Elder Lost Halls": "Late in his second life, below two fifths of it, the Elder Marble Colossus goes back to "
                         "the heart of his hall for his Reckoning: wheels of marble turning one way round him, "
