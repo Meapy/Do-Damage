@@ -1404,6 +1404,15 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   of theirs (2,500 and 4,000) and scale with the players near as the head does. The bats'
   spinners are theirs (80, Slowed 1.6 s). Oryx's lines for it are theirs. World server and
   client (the XML); nothing for Redis.
+- **The Deadwater Docks from Exalted Sanctum** (2026-12-13; `core/worlds/impl/DocksWorld.cs`,
+  `WorldManager.cs`, `logic/behaviors/DocksFights.cs`, `logic/db/BehaviorDb.DeadwaterDocks.cs`,
+  `Shared/terrain/DocksLayout.cs`, `Shared/terrain/rooms/DocksRooms.cs`, `custom/DeadwaterDocks.xml`
+  and `DeadwaterDocksGrounds.xml` (both copies), `EpicPirateCave.xml` (both copies), the four
+  `Docks*.png` sheets (`tools/draw_docks.py`), `tools/gen_rs_manifest.py`, `Dungeons/Deadwater
+  Docks.jm`; `DocksTests`): their map generator, rooms, sheets (redrawn in our look), crew and
+  fights (AGPL-3.0). Islands and ships laid out anew each visit; Jon on his own ship, breaking it
+  up as he fights; Bartholomew; the Calamity Crab; explosive barrels; cannons; the booty. Our
+  crew sprites, health and loot. Bilgewater's Grotto is no longer reached. World server and client.
 - **The Tomb of the Ancients from Exalted Sanctum** (2026-12-13; `core/worlds/impl/TombWorld.cs`,
   `WorldManager.cs`, `logic/behaviors/TombTraps.cs`, `logic/transitions/InTombTreasureTransition.cs`,
   `logic/db/BehaviorDb.Tomb.cs`, `Shared/terrain/TombLayout.cs`, `Shared/terrain/rooms/TombRooms.cs`,

@@ -55,6 +55,9 @@ RS_ONLY_SETS = [
     ("imprintFx8x8", "kabam/rotmg/assets/custom/images/ImprintFx8x8.png", 8, 8),
     # the Tinkerer and the Chronicler, the quest NPCs (tools/draw_quest_npcs.py)
     ("questNpcs16x16", "kabam/rotmg/assets/custom/images/QuestNpcs16x16.png", 16, 16),
+    # the Deadwater Docks' floors, walls, furniture and shots (tools/draw_docks.py)
+    ("docksObjects8x8", "kabam/rotmg/assets/custom/images/DocksObjects8x8.png", 8, 8),
+    ("docksObjects16x16", "kabam/rotmg/assets/custom/images/DocksObjects16x16.png", 16, 16),
     # the Elder Undead Lair's new traps (tools/draw_elder_heroic.py)
     ("elderHeroicTraps8x8", "kabam/rotmg/assets/custom/images/ElderHeroicTraps8x8.png", 8, 8),
     # the Hall of Champions' monument and plinths (tools/draw_champions.py)
@@ -164,6 +167,9 @@ RS_ONLY_CHARS = [
     # (tools/draw_elder_heroic.py)
     ("elderHeroicChars16", "kabam/rotmg/assets/custom/images/ElderHeroicChars16x16.png", 16, 16, 112, 16, "right"),
     ("elderHeroicChars8", "kabam/rotmg/assets/custom/images/ElderHeroicChars8x8.png", 8, 8, 56, 8, "right"),
+    # the Deadwater Docks' crew (tools/draw_docks.py)
+    ("docksChars8x8", "kabam/rotmg/assets/custom/images/DocksChars8x8.png", 8, 8, 56, 184, "right"),
+    ("docksChars16x16", "kabam/rotmg/assets/custom/images/DocksChars16x16.png", 16, 16, 112, 160, "right"),
     # the Realm Pass's skins (tools/draw_pass_skins.py)
     ("passSkins16", "kabam/rotmg/assets/custom/images/PassSkins16x16.png", 16, 16, 112, 48, "right"),
     # the Mechanic's skins sold at the Armoire (tools/draw_mechanic_skins.py)
@@ -263,10 +269,12 @@ RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/BlackBetweenGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/CrucibleGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml",
-                      "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml"]
+                      "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml",
+                      "kabam/rotmg/assets/custom/xmls/DeadwaterDocksGrounds.xml"]
 RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
                       "kabam/rotmg/assets/custom/xmls/ManorVault.xml",
+                      "kabam/rotmg/assets/custom/xmls/DeadwaterDocks.xml",
                       "kabam/rotmg/assets/custom/xmls/ElysiumObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/Realm2Objects.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusGardenObjects.xml",

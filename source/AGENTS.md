@@ -140,6 +140,9 @@ dotnet test source\Tests                                                        
   look there for what the map placed. The Tomb (`TombWorld`) logs `[Tomb <id>]` lines (seed and
   shape, each sarcophagus broken, the gods waking, the end): `/tq Inactive Sarcophagus`, `/smite
   15 99999` (its priests), then `/smite 6 99999` once it opens, three times, wakes the gods.
+  The Docks (`DocksWorld`) log `[Docks <id>]` lines, Jon's, Bartholomew's and the crab's deaths
+  among them. A monster reaches `World.LeaveWorld` already marked `Dead`: don't skip dead ones
+  there. `/smite` hurts monsters only, not breakable objects (the Docks' barrels).
 - **Boss fights in the vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers, then
   `/smite <radius> <damage>` lines (the bot's `--say`, 3 s apart) to push it through its phases;
   `/killall <name>` (vault only) reports how many are left. A monster that has left its world

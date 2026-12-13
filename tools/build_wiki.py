@@ -471,6 +471,14 @@ LOCKER_NOTE = ("The ship is laid out anew each visit: wide halls with cabins off
                "souls when it's low.")
 
 
+DOCKS_NOTE = ("Laid out anew each visit: islands and ships joined by walkways over the sea, from where you "
+              "arrive to Jon Bilgewater's ship, with a booty room and a wreck off to the side. Its chest stays "
+              "shut until the Admirals, Captains and Lieutenants near it are dead. Explosive barrels blow up "
+              "when broken (120 damage round them) and cannons fire along the walkways. The Calamity Crab "
+              "walks from island to island and won't follow you onto a ship. Jon walls off the way back "
+              "below 80% and his ship breaks up as the fight goes on: cracks in the deck fall into the sea, "
+              "and below 60% his parrot Bartholomew must die before he can be hurt again.")
+
 TOMB_NOTE = ("Laid out anew each visit. You arrive in the gods' hall, beside the three statues; from it the "
              "tomb branches out to five sarcophagi, each guarded by its priests: kill them to open it. Break "
              "three and the gods wake, Bes first, then Geb and Nut. Mind the bomb traps on the floor: a "
@@ -499,6 +507,7 @@ DUNGEON_FIGHT_NOTES = {
     "Secluded Thicket": THICKET_NOTE,
     "Cursed Library": LIBRARY_NOTE,
     "Tomb of the Ancients": TOMB_NOTE,
+    "Deadwater Docks": DOCKS_NOTE,
     "Elder Davy Jones' Locker": LOCKER_NOTE,
     "Elder Lost Halls": "Late in his second life, below two fifths of it, the Elder Marble Colossus goes back to "
                         "the heart of his hall for his Reckoning: wheels of marble turning one way round him, "
