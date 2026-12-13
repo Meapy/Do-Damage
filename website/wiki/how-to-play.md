@@ -31,7 +31,7 @@ touch. Hold your phone sideways.
 | Touch | What it does |
 |---|---|
 | Thumb on the left of the world | A stick appears under it: move |
-| Drag on the right of the world | Aim and shoot the way you drag. **Auto** keeps shooting the last way |
+| Drag on the right of the world | Aim and shoot the way you drag. **Auto** keeps shooting by itself, at the nearest enemy (or the last way you aimed, with none near) |
 | Ability button (bottom right) | Tap to use your ability ahead of you; drag it to place it, and let go to cast |
 | Potion buttons | Drink a health or magic potion |
 | Tap an item | Click it; tap twice to equip it. Hold it to see its tooltip, then drag it |

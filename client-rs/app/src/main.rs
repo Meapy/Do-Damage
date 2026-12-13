@@ -4278,7 +4278,6 @@ impl App {
         }
         let wants_fire = (self.mouse_down && self.hud.drag.is_none()) || wants_fire_scripted;
         let touch_on = self.touch.on;
-        let touch_aim = if touch_on { self.touch.fire_angle().or(self.touch.last_aim.filter(|_| self.autofire)) } else { None };
         let touch_cast = if touch_on { self.touch.ability_target.take() } else { None };
         let assist = self.settings.aim_assist;
         // Over the HUD's boxes (and the interact area while it shows), not the world.
@@ -4343,19 +4342,26 @@ impl App {
                                 _ => auto.or(Some(game.camera_angle + (mouse.1 - camera.cy).atan2(mouse.0 - camera.cx))),
                             };
                         }
-                        // By touch: the aim stick's way (autofire keeps the last), nudged onto an
-                        // enemy close to it with aim assist; autofire with nothing aimed yet takes
-                        // the nearest with aim assist.
+                        // By touch: the aim stick's way while it's held, nudged onto an enemy
+                        // close to it with aim assist; autofire without it aims itself, at the
+                        // nearest enemy in range, else the way we last aimed.
                         if touch_on {
                             self.touch.player = (camera.cx, camera.cy);
                             self.touch.tile_px = scale;
+                            self.touch.auto_aim = None;
                             if !scripted_fire {
-                                fire = match touch_aim {
+                                fire = match self.touch.fire_angle() {
                                     Some(a) => {
                                         let a = game.camera_angle + a;
                                         Some(if assist { touch::assist(world, data, a, touch::ASSIST_CONE, touch::ASSIST_RANGE).unwrap_or(a) } else { a })
                                     }
-                                    None if self.autofire && assist => nearest_enemy_angle(world, data),
+                                    None if self.autofire => {
+                                        let target = world.player().and_then(|me| {
+                                            touch::nearest_enemy(world, data, touch::ASSIST_RANGE).map(|(x, y)| (y - me.y).atan2(x - me.x))
+                                        });
+                                        self.touch.auto_aim = target.map(|a| a - game.camera_angle);
+                                        target.or(self.touch.last_aim.map(|a| game.camera_angle + a))
+                                    }
                                     None => None,
                                 };
                             }

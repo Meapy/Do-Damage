@@ -12,6 +12,11 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## Unreleased
+
+### Phones and tablets
+- **Autofire aims for you:** with Auto on and your thumb off the aim stick, shots go at the nearest enemy in range instead of the last way you aimed (with no enemy near, they keep the last way). Holding the stick still aims by hand.
+
 ## 2.7.4 (2026-12-12)
 
 ### Game

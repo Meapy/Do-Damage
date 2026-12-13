@@ -179,6 +179,9 @@ pub struct Touch {
     events: Vec<(u64, Phase, (f64, f64))>,
     /// The aim's last direction on the screen (radians), kept for autofire and the ability.
     pub last_aim: Option<f64>,
+    /// Where autofire aims itself this frame (screen radians): the nearest enemy in range, while
+    /// the aim isn't held. `None`: no enemy, so it keeps `last_aim`.
+    pub auto_aim: Option<f64>,
     /// Where the player stands on the screen, and pixels a tile (the frame's camera).
     pub player: (f64, f64),
     pub tile_px: f64,
@@ -596,7 +599,8 @@ impl Touch {
             }
         }
         // a line out from the player the way the shots go
-        if let (Some(angle), true) = (self.last_aim, self.firing || state.autofire) {
+        let aim = if self.firing { self.last_aim } else { self.auto_aim.or(self.last_aim) };
+        if let (Some(angle), true) = (aim, self.firing || state.autofire) {
             let (px, py) = (self.player.0 as f32, self.player.1 as f32);
             let (c, s) = (angle.cos() as f32, angle.sin() as f32);
             for i in 0..4 {
