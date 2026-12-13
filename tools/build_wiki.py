@@ -471,6 +471,18 @@ LOCKER_NOTE = ("The ship is laid out anew each visit: wide halls with cabins off
                "souls when it's low.")
 
 
+MEGAMOTH_NOTE = ("Mama Megamoth trails stunning dust and charges, keeping Mini Megamoths about her; the minis "
+                 "heal the others. At half health she turns untouchable and calls six more: kill them all and she "
+                 "lets out a ring of stunning dust, then fights to the end with turning shotguns.")
+DREADSTUMP_NOTE = ("Dreadstump sleeps, untouchable, until you come near. Below 35% he takes to his spot and calls "
+                   "his cannons, which fire across his room from the walls until he dies; below 25% he is armoured "
+                   "and trades insults with volleys.")
+SEPTAVIUS_NOTE = ("Septavius' ghosts take their places round him: he can't be hurt until every ghost in his room is "
+                  "dead. He rises, untouchable for a moment, at 70% and at 33%, the second time with his own ghosts, "
+                  "whom you must kill before he fights on.")
+STHENO_NOTE = ("Stheno fights in rounds: fanned daggers and bombs on you, bombs in a diamond and a square round "
+               "her, then a turning ring of eyes. Between rounds she can't be hurt and throws out her swarm.")
+
 NEST_NOTE = ("Laid out anew each visit: five rooms from where you arrive to the Killer Bee Queen's "
              "chamber, and three branches off them. Break the walls sealing the halls out of the first room. "
              "Soldier Bees call Killer Bees and, below 30%, fly to the nearest Mini Killer Bee Nest to heal; "
@@ -515,6 +527,12 @@ LIBRARY_NOTE = ("Laid out anew each visit. Avalon the Archivist wakes when you c
 
 # what's particular about a dungeon's fight (a row of its card on the Dungeons page)
 DUNGEON_FIGHT_NOTES = {
+    "Forest Maze": MEGAMOTH_NOTE,
+    "Pirate Cave": DREADSTUMP_NOTE,
+    "Undead Lair": SEPTAVIUS_NOTE,
+    "Snake Pit": STHENO_NOTE,
+    "Elder Pirate Cave": DREADSTUMP_NOTE,
+    "Elder Snake Pit": STHENO_NOTE,
     "Manor of the Immortals": MANOR_NOTE,
     "Elder Manor": MANOR_NOTE,
     "Davy Jones' Locker": LOCKER_NOTE,

@@ -29,6 +29,24 @@
          <Size>90</Size>
          <ConditionEffect duration="3">Confused</ConditionEffect>
       </Projectile>
+      <Projectile id="1">
+         <ObjectId>Moth Dust</ObjectId>
+         <Damage>0</Damage>
+         <Speed>130</Speed>
+         <LifetimeMS>2000</LifetimeMS>
+         <Size>100</Size>
+         <MultiHit/>
+         <ConditionEffect duration="3">Stunned</ConditionEffect>
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Small Moth Bullet</ObjectId>
+         <Damage>15</Damage>
+         <Speed>65</Speed>
+         <LifetimeMS>3000</LifetimeMS>
+         <Size>100</Size>
+         <MultiHit/>
+         <ConditionEffect duration="1.4">Unstable</ConditionEffect>
+      </Projectile>
    </Object>
    <Object type="0x5e61" id="Mini Megamoth">
       <Enemy/>

@@ -1422,6 +1422,13 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   fights (AGPL-3.0). Islands and ships laid out anew each visit; Jon on his own ship, breaking it
   up as he fights; Bartholomew; the Calamity Crab; explosive barrels; cannons; the booty. Our
   crew sprites, health and loot. Bilgewater's Grotto is no longer reached. World server and client.
+- **Boss fights from Exalted Sanctum** (2026-12-13; `BehaviorDb.ForestMaze.cs`, `.PirateCave.cs`,
+  `.UndeadLair.cs`, `.SnakePit.cs`, `.EsSpeeds.cs`; `KeepChildren.cs`, `HealOthers.cs`,
+  `ChooseRandom.cs`, `Broadsides.cs`; the Forest Maze, Pirate Cave and Undead Lair XML,
+  `DoomedRealms.xml` and `Resurrection.xml`, all in both copies): Mama Megamoth, Dreadstump,
+  Septavius (not the Elder's) and Stheno fight as theirs (AGPL-3.0); new projectiles for the first
+  three. No ship in our Pirate Cave: `Broadsides` stands Dreadstump's cannons at his room's walls.
+  Our loot. World server and client.
 - **The Nest from Exalted Sanctum** (2026-12-13; `core/worlds/impl/NestWorld.cs`, `WorldManager.cs`,
   `logic/behaviors/NestFights.cs`, `logic/db/BehaviorDb.Nest.cs`, `Shared/terrain/NestLayout.cs`,
   `Shared/terrain/rooms/NestRooms.cs`, `Command.Nest.cs`, `Dungeons.xml`, `Dungeons/The Nest.jm`,

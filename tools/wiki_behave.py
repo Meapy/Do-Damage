@@ -866,11 +866,14 @@ SPECIAL = {
     "HealGroup": "heals its allies",
     "HealEntity": "heals its allies",
     "RealmHeal": "heals its allies",
+    "HealOthers": "heals its allies",
+    "Broadsides": "has cannons fire across its room from the walls",
+    "ShootRandomDirection": "leaves shots drifting every way",
 }
 
 MOVES = [  # the first that's there says how it moves
     ("Charge", "charges at you"), ("LeapStrike", None), ("Follow", "chases you"), ("NewFollow", "chases you"),
-    ("Protect", None), ("Orbit", None), ("Circle", "circles round"), ("CircleArena", "circles the room"),
+    ("Protect", None), ("Orbit", None), ("Circle", "circles round"), ("CircleArena", "circles the room"), ("CircleSpawn", "paces round its spot"),
     ("Swirl", None), ("StayBack", "keeps its distance"), ("BackAndForth", "paces back and forth"),
     ("MoveLine", "moves about the room"), ("MoveTo", "moves about the room"), ("MoveTo2", "moves about the room"),
     ("MoveTo3", "moves about the room"), ("Wander", "wanders"), ("NewWander", "wanders"),
@@ -1061,7 +1064,7 @@ class Describer:
         for b in everything:
             a = named(b)
             kids = []
-            if b.name in ("TossObject", "TossObject2", "InvisiToss", "SpawnRing", "KeepMinions"):
+            if b.name in ("TossObject", "TossObject2", "InvisiToss", "SpawnRing", "KeepMinions", "KeepChildren", "SpawnAt"):
                 kids = names(a.get("child"))
             elif b.name in ("Spawn", "Reproduce"):
                 kids = names(a.get("children"))

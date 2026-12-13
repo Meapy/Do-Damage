@@ -128,7 +128,11 @@ dotnet test source\Tests                                                        
   in `.Init(E("..."))`: a local constant there hides the monster's fight and loot.
 - **Porting Exalted Sanctum's behaviours:** its speeds aren't ours. It moves 5.55 x + 0.74 tiles
   a second for every movement; our `Follow`, `Wander`, `StayBack` and `Protect` move 5 x, and
-  `Charge` and `Orbit` x. Their `Reproduce` spawns with players near, ours doesn't (use `Spawn`).
+  `Charge` and `Orbit` x (`EsWalk` and `EsTps` in `BehaviorDb.EsSpeeds.cs`). Their `Reproduce`
+  spawns with players near, ours doesn't (use `Spawn`). The wiki reads one constant per
+  declaration: write a boss's projectile constants one to a line. A boss with an Empowered form
+  that gains projectiles needs them in `Resurrection.xml` too; don't rerun
+  `tools/build_resurrection.py` for that: its output has moved on (community sprites, new relics).
   The Candyland (`CandylandWorld`) logs `[Candyland <id>]` lines (seed, each boss it calls, the
   Cupcake, the end). `/dungeon Candyland` then `/killall Unicorn` and the other kin call bosses
   quickly. Some of its glades' spots are in the shallow ponds (Candy Water is walkable).
