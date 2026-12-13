@@ -7,8 +7,8 @@ using WorldServer.core.structures;
 
 namespace WorldServer.core.worlds.impl.doomed
 {
-    // The Arena's lava (the moat's, and the stages' seams, rivers and grates: ground that hurts,
-    // its deep water aside) burns its monsters as it burns players, and they keep off it: one on firm ground won't
+    // The Arena's lava (the moat's Crystal Lava, which fills whatever a stage leaves, and the
+    // stages' seams, rivers and grates: ground that hurts, the deep water aside) burns its monsters as it burns players, and they keep off it: one on firm ground won't
     // walk into it (MonsterShuns, Entity.ValidateAndMove), and one caught in it (the floor shifted
     // under it, it was knocked or teleported there) makes for the nearest floor while it burns.
     // Lava is never a wall to hide behind, though: one held at its edge LavaPatienceMs on end
@@ -39,9 +39,10 @@ namespace WorldServer.core.worlds.impl.doomed
         public static bool LavaProof(Enemy e) =>
             e.ObjectDesc.HealthBarBoss || e.ObjectDesc.Quest || e.ObjectDesc.ProtectFromGroundDamage || e.Empowered != null;
 
-        // ground that hurts and isn't water (the deep water stings, but it's waded, as before), as
-        // the floor is now (a stage shifting in changes it square by square)
-        public static bool Burns(Shared.resources.TileDesc desc) => desc.Damaging && !desc.Sink;
+        // ground that hurts and isn't the stages' deep water (which stings, but is waded, as before),
+        // as the floor is now (a stage shifting in changes it square by square). Not "Sink": the
+        // moat's Crystal Lava sinks you too, and it's most of the lava there is.
+        public static bool Burns(Shared.resources.TileDesc desc) => desc.Damaging && desc.ObjectId != ArenaStages.Tide;
 
         private bool IsLava(float x, float y)
         {

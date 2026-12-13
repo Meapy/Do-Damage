@@ -172,7 +172,7 @@ namespace WorldServer.core.worlds.impl
 
         private const string Lava = "Forge Lava";
         private const string Grate = "Molten Grate";
-        private const string Tide = "Deep Tide";
+        public const string Tide = "Deep Tide";
         private const string Shallows = "Sanctum Shallows";
         private const string Ice = "LH Ice Tile";
         private const string Pond = "Deep Pool";
