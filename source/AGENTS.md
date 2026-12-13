@@ -156,7 +156,9 @@ dotnet test source\Tests                                                        
   The ground under its seals (`EH Secret Floor`) is NoWalk, so a reach test walks it only with
   the seals broken. A floor object only protects from ground damage when its XML is `Static`:
   the server checks the tile's object and the Rust client only counts static ones.
-- **Boss fights in the vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers, then
+- **Boss fights in the vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers (by object id, or
+  part of one: a display name that isn't, such as `Mushroom Berserker` for `GC Mushroom Charger
+  Leader`, says "Unknown entity!"), then
   `/smite <radius> <damage>` lines (the bot's `--say`, 3 s apart) to push it through its phases;
   `/killall <name>` (vault only) reports how many are left. A monster that has left its world
   keeps its `World`: `LeaveWorld` only marks it `Dead`, so a check that something is gone must

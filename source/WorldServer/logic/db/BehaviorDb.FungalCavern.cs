@@ -16,94 +16,272 @@ namespace WorldServer.logic
         // (2026-11-13). The leaders of the six mushroom families drop the tribes' gear; the Mother
         // drops the dungeon's best.
         private _ FungalCavern = () => Behav()
+        #region The mushroom war bands and the cave crawlers
+        // as Exalted Sanctum fights them (AGPL-3.0, as this repository; its
+        // BehaviorDb.FungalCavern.cs, with FungalFights.cs); our health and loot
         .Init("GC Mushroom Slammer Melee",
             new State(
-                new Follow(0.7, 8, 1),
-                new Wander(0.3),
-                new Grenade(2.5, 100, range: 3, coolDown: 2000, color: 0x8B4513)
+                new Prioritize(new Follow(Gc(4.0), 12, 0.3), new Wander(Gc(1.0))),
+                new FungalSlam(2.0, 200, FungalOrange, 1600),
+                new FungalSlam(2.5, 160, FungalAmber, 1600, 400),
+                new FungalSlam(3.0, 120, FungalGold, 1600, 800)
                 ),
             new ItemLoot("Health Potion", 0.03)
             )
-        // the alchemists patch up the mushrooms around them
         .Init("GC Mushroom Slammer Mage",
             new State(
-                new StayCloseToSpawn(0.5, 4),
-                new Wander(0.4),
-                new HealEntity(8, "GC Mushroom", 250, coolDown: 3000)
+                new Prioritize(new Follow(Gc(2.5), 12, 3), new Wander(Gc(1.0))),
+                new FungalLob(3, 150, FungalGold, -3.0, 1.5, 1800, 0),
+                new FungalLob(3, 100, FungalOrange, 0, 0, 1800, 600),
+                new FungalLob(3, 150, FungalAmber, 2.1, 0, 1800, 1200)
                 ),
             new ItemLoot("Magic Potion", 0.05)
             )
         .Init("GC Mushroom Circler Melee",
             new State(
-                new Follow(0.7, 8, 2),
-                new Wander(0.3),
-                new Shoot(5, count: 1, projectileIndex: 0, coolDown: 800),
-                new Shoot(4, count: 3, shootAngle: 20, projectileIndex: 2, coolDown: 3000)
+                new Prioritize(new StayBack(Gc(2.15), 3), new Follow(Gc(2.15), 13, 6), new Wander(Gc(2.15))),
+                new Shoot(12.4, 2, 12, 2, coolDown: 2400),
+                new FungalDash(8.25, 3.3, 2400, 0, 12.4),
+                new Shoot(12.4, 3, 8, 0, coolDownOffset: 1200, coolDown: 2400)
                 ),
             new ItemLoot("Health Potion", 0.03)
+            )
+        .Init("GC Mushroom Circler Mage",
+            new State(
+                new State("Ring",
+                    new Swirl(Gc(2.75), 1.1, 23, false),
+                    new ShootTurning(23, 5, 72, 0, turn: 76, coolDown: 600),
+                    new TimedTransition(2400, "Keep")
+                    ),
+                new State("Keep",
+                    new Prioritize(new StayBack(Gc(2.75), 10), new Follow(Gc(7.0), 20, 13)),
+                    new Shoot(13, 5, 30, 0, coolDown: 800),
+                    new TimedTransition(5400, "Ring")
+                    )
+                ),
+            new ItemLoot("Magic Potion", 0.03)
+            )
+        .Init("GC Mushroom Passive Melee",
+            new State(
+                new Prioritize(new Follow(Gc(4.25), 11.5, 1), new Wander(Gc(2.0))),
+                new FungalBurst(0, 3, 15, 5, 200, 90, 3200, 0, 9, true)
+                ),
+            new ItemLoot("Health Potion", 0.03)
+            )
+        .Init("GC Mushroom Passive Mage",
+            new State(
+                new Prioritize(new StayBack(Gc(1.5), 6), new Follow(Gc(1.5), 12, 8), new Wander(Gc(1.0))),
+                new Shoot(12, 2, 40, 0, coolDown: 1600),
+                new Shoot(12, 2, 40, 1, coolDown: 1600),
+                new Shoot(12, 2, 40, 2, coolDown: 1600),
+                new Shoot(12, 2, 40, 3, coolDown: 1600),
+                new Shoot(12, 2, 40, 4, coolDown: 1600)
+                ),
+            new ItemLoot("Magic Potion", 0.03)
             )
         .Init("GC Mushroom Coward Melee",
             new State(
-                new StayBack(0.6, 6),
-                new Wander(0.3),
-                new Shoot(8, count: 1, projectileIndex: 0, coolDown: 1200),
-                new Shoot(8, count: 1, projectileIndex: 1, coolDown: 1200, coolDownOffset: 200),
-                new Shoot(8, count: 1, projectileIndex: 2, coolDown: 1200, coolDownOffset: 400)
+                new State("In", new Follow(Gc(4.0), 12, 4), new PlayerWithinTransition(5, "Burst")),
+                new State("Burst",
+                    new Shoot(8, 6, 12, 2, coolDown: 9999),
+                    new Shoot(8, 4, 15, 1, coolDownOffset: 400, coolDown: 9999),
+                    new Shoot(8, 3, 20, 0, coolDownOffset: 800, coolDown: 9999),
+                    new TimedTransition(1000, "Off")
+                    ),
+                new State("Off", new StayBack(Gc(4.0), 10), new TimedTransition(1500, "Wait")),
+                new State("Wait", new TimedTransition(3500, "In"))
                 ),
             new ItemLoot("Health Potion", 0.03)
             )
+        .Init("GC Mushroom Coward Mage",
+            new State(
+                new Prioritize(new StayBack(Gc(1.0), 8), new Follow(Gc(1.0), 14, 8)),
+                new Shoot(13.6, 1, 0, 0, coolDown: 400),
+                new Shoot(13.6, 5, 18, 1, coolDown: 1000)
+                ),
+            new ItemLoot("Magic Potion", 0.03)
+            )
         .Init("GC Mushroom Charger Melee",
             new State(
-                new Charge(2, 10, coolDown: 3000),
-                new Wander(0.3),
-                new Shoot(6, count: 3, shootAngle: 15, projectileIndex: 0, coolDown: 1500),
-                new Shoot(6, count: 1, projectileIndex: 1, coolDown: 1500, coolDownOffset: 300)
+                new Prioritize(new Follow(Gc(5.75), 10, 1), new Wander(Gc(2.0))),
+                new Shoot(8, 1, 0, 0, coolDown: 1000),
+                new Shoot(8, 2, 20, 1, coolDown: 1000),
+                new Shoot(8, 2, 40, 2, coolDown: 1000)
                 ),
             new ItemLoot("Health Potion", 0.03)
             )
         .Init("GC Mushroom Charger Mage",
             new State(
-                new StayCloseToSpawn(0.5, 5),
-                new Wander(0.4),
-                new Shoot(8, count: 1, projectileIndex: 0, coolDown: 1000)
+                new Wander(Gc(1.0)),
+                new FungalFlash(FungalRed, 0.2, 2, 1800),
+                new FungalLine(0, 4, 0.5, 1800, 400, 11.7),
+                new FungalDash(10, 6.75, 1800, 1000, 11.7)
                 ),
             new ItemLoot("Magic Potion", 0.03)
             )
         .Init("GC Mushroom Spiral Melee",
             new State(
-                new Follow(0.6, 8, 2),
-                new Wander(0.3),
-                new Shoot(8, count: 2, shootAngle: 10, projectileIndex: 0, coolDown: 900)
+                new Prioritize(new Follow(Gc(3.5), 12, 1), new Wander(Gc(1.0))),
+                new ShootTurning(10, 1, 0, 0, turn: 30, coolDown: 150)
                 ),
             new ItemLoot("Health Potion", 0.03)
             )
         .Init("GC Mushroom Spiral Mage",
             new State(
-                new StayCloseToSpawn(0.5, 5),
-                new Wander(0.4),
-                new Shoot(8, count: 1, projectileIndex: 0, coolDown: 1200),
-                new Shoot(0, count: 6, shootAngle: 60, projectileIndex: 1, fixedAngle: 0, coolDown: 3000)
+                new Wander(Gc(1.0)),
+                new ShootTurning(10, 3, 120, 1, turn: 12, coolDown: 300),
+                new ShootTurning(10, 3, 120, 0, turn: -20, coolDown: 900)
                 ),
             new ItemLoot("Magic Potion", 0.03)
             )
+        // theirs also fires a projectile 0 it doesn't have
         .Init("GC Cavecrawler Bat",
             new State(
-                new Follow(1.2, 9, 1),
-                new Wander(0.6),
-                new Shoot(6, count: 1, projectileIndex: 0, coolDown: 900),
-                new Shoot(0, count: 1, projectileIndex: 1, fixedAngle: 0, coolDown: 3000)
+                new Prioritize(new Follow(Gc(3.0), 12, 1), new Wander(Gc(1.5))),
+                new Shoot(12, 1, 0, 1, coolDown: 800)
                 ),
             new ItemLoot("Health Potion", 0.03)
             )
         .Init("GC Cavecrawler Webslinger",
             new State(
-                new StayCloseToSpawn(0.5, 5),
-                new Wander(0.3),
-                new Shoot(10, count: 3, shootAngle: 20, projectileIndex: 0, coolDown: 2000),
-                new Shoot(8, count: 1, projectileIndex: 1, coolDown: 1200)
+                new State("Threads", new Wander(Gc(1.0)), new Shoot(12, 3, 60, 0, coolDown: 600), new TimedTransition(6000, "Flash")),
+                new State("Flash", new FungalFlash(FungalRed, 0.2, 1, 9999), new TimedTransition(200, "Lunge")),
+                new State("Lunge",
+                    new FungalDash(8.8, 5.3, 9999, 0, 12),
+                    new ShootTurning(12, 3, 60, 1, startAngle: -40, turn: -40, coolDown: 200),
+                    new TimedTransition(2200, "Threads")
+                    )
                 ),
             new ItemLoot("Magic Potion", 0.05)
             )
+        #endregion
+
+        #region The mushroom families' leaders
+        // each turns, untouchable, at a share of its health ("Shift") and fights on harder; a big
+        // hit lifts it back to that share first (TheatreHold), so it doesn't skip the turn
+        // Mushroom Berserker (green): lunges, then rages with rings
+        .Init("GC Mushroom Charger Leader",
+            new State(
+                new State("Lunging",
+                    new FungalFlash(FungalRed, 0.25, 4, 2400),
+                    new FungalDash(6.8, 4, 2400, 1000, 12),
+                    new Shoot(12, 2, 60, 0, coolDownOffset: 1000, coolDown: 2400),
+                    new Shoot(12, 3, 15, 1, coolDownOffset: 1400, coolDown: 2400),
+                    new HpLessTransition(0.5, "Shift")
+                    ),
+                FungalShift(2000, "Rage", 0.5),
+                new State("Rage",
+                    new FungalFlash(FungalRed, 0.2, 2, 1200),
+                    new Shoot(12, 12, 30, 2, coolDownOffset: 400, coolDown: 1200),
+                    new Shoot(12, 2, 60, 0, coolDownOffset: 400, coolDown: 2400),
+                    new FungalDash(6.8, 4, 1200, 800, 12)
+                    )
+                ),
+            MushroomLeaderLoot()
+            )
+        // Mushroom Chieftain (brown): turning rings, then chases with blasts and slams
+        .Init("GC Mushroom Slammer Leader",
+            new State(
+                new State("Calm",
+                    new Prioritize(new StayCloseToSpawn(Gc(1.25), 1), new Wander(Gc(1.25))),
+                    new ShootTurning(26, 4, 90, 1, turn: 22.5, coolDown: 600),
+                    new ShootTurning(26, 5, 72, 3, turn: -36, coolDown: 800),
+                    new Shoot(12, 5, 40, 2, coolDown: 1200),
+                    new HpLessTransition(0.5, "Shift")
+                    ),
+                FungalShift(400, "Rage", 0.5),
+                new State("Rage",
+                    new Prioritize(new Follow(Gc(4.0), 14, 0.5), new Wander(Gc(1.0))),
+                    new State("Three", new Shoot(14, 3, 18, 0, coolDown: 9999), new TimedTransition(400, "Four")),
+                    new State("Four", new Shoot(14, 4, 18, 0, coolDown: 9999), new TimedTransition(400, "Five")),
+                    new State("Five", new Shoot(14, 5, 18, 0, coolDown: 9999), new TimedTransition(800, "Slams")),
+                    new State("Slams",
+                        new FungalSlam(2, 300, FungalOrange, 9999),
+                        new FungalSlam(3, 300, FungalOrange, 9999, 400),
+                        new FungalSlam(4, 300, FungalOrange, 9999, 800),
+                        new TimedTransition(1200, "Three")
+                        )
+                    )
+                ),
+            MushroomLeaderLoot()
+            )
+        // Mushroom Keeper (red): a fan that opens and closes, then runs you down and blasts
+        .Init("GC Mushroom Circler Leader",
+            new State(
+                new State("Calm",
+                    new Follow(Gc(0.75), 16, 1),
+                    new FungalSwing(0, 4, new double[] { 56, 56, 48, 40, 32, 24, 16, 8, 0, 0, 8, 16, 24, 32, 40, 48 }, 400),
+                    new ShootTurning(27, 3, 120, 1, turn: 40, coolDown: 1600),
+                    new HpLessTransition(0.6, "Shift")
+                    ),
+                FungalShift(2000, "Charge", 0.6),
+                new State("Charge",
+                    new ShootTurning(27, 3, 120, 1, turn: 40, coolDown: 1600),
+                    new State("Run", new Follow(Gc(8.0), 16, 0.7), new TimedTransition(2600, "Blast")),
+                    new State("Blast",
+                        new FungalFlash(FungalRed, 0.4, 1, 9999),
+                        new FungalSlam(3.5, 200, FungalRed, 9999, 400),
+                        new FungalSlam(3.5, 200, FungalRed, 9999, 1000),
+                        new TimedTransition(1200, "Run")
+                        )
+                    )
+                ),
+            MushroomLeaderLoot()
+            )
+        // Mushroom Guardian (blue): a slow-turning spray that speeds up
+        .Init("GC Mushroom Passive Leader",
+            new State(
+                new Follow(Gc(0.9), 11, 1),
+                new State("Calm",
+                    new ShootTurning(29, 3, 120, 0, turn: 15, coolDown: 400),
+                    new Shoot(12, 3, 120, 1, coolDown: 1600),
+                    new HpLessTransition(0.4, "Shift")
+                    ),
+                FungalShift(2000, "Fast", 0.4, new ShootTurning(29, 3, 120, 0, turn: 15, coolDown: 200)),
+                new State("Fast",
+                    new ShootTurning(29, 3, 120, 0, turn: 15, coolDown: 200),
+                    new Shoot(12, 3, 120, 1, coolDown: 1200)
+                    )
+                ),
+            MushroomLeaderLoot()
+            )
+        // Mushroom Sorcerer (yellow): keeps away; rings growing and shrinking, then a spiral and waves
+        .Init("GC Mushroom Coward Leader",
+            new State(
+                new Prioritize(new StayBack(Gc(1.0), 8), new Follow(Gc(1.0), 14, 8)),
+                new State("Rings",
+                    new State("R6", new Shoot(12, 6, 60, 0, coolDown: 800), new TimedTransition(1600, "R9")),
+                    new State("R9", new Shoot(12, 9, 40, 0, coolDown: 800), new TimedTransition(1600, "R12")),
+                    new State("R12", new Shoot(12, 12, 30, 0, coolDown: 800), new TimedTransition(1600, "R9b")),
+                    new State("R9b", new Shoot(12, 9, 40, 0, coolDown: 800), new TimedTransition(1600, "R6")),
+                    new HpLessTransition(0.5, "Shift")
+                    ),
+                FungalShift(1500, "Spiral", 0.5, new ShootTurning(12, 8, 45, 1, turn: 15, coolDown: 300)),
+                new State("Spiral", new ShootTurning(12, 8, 45, 2, turn: 15, coolDown: 300), new TimedTransition(2400, "Waves")),
+                new State("Waves",
+                    new Shoot(12, 3, 15, 3, coolDown: 1200),
+                    new Shoot(12, 3, 15, 4, angleOffset: 40, coolDownOffset: 400, coolDown: 1200),
+                    new Shoot(12, 3, 15, 5, angleOffset: -40, coolDownOffset: 800, coolDown: 1200)
+                    )
+                ),
+            MushroomLeaderLoot()
+            )
+        // Mushroom Shaman (purple): a turning barrage, then three spirals
+        .Init("GC Mushroom Spiral Leader",
+            new State(
+                new State("Barrage", new ShootTurning(12, 4, 90, 1, turn: 17, coolDown: 300), new HpLessTransition(0.5, "Shift")),
+                FungalShift(1500, "Swirl", 0.5),
+                new State("Swirl",
+                    new ShootTurning(12, 6, 60, 3, turn: 10, coolDown: 800),
+                    new ShootTurning(12, 6, 60, 4, startAngle: 20, turn: 10, coolDown: 800),
+                    new ShootTurning(12, 6, 60, 5, startAngle: 40, turn: 10, coolDown: 800)
+                    )
+                ),
+            MushroomLeaderLoot()
+            )
+        #endregion
+
+        #region The worms
         .Init("GC Red Worm",
             new State(
                 new StayCloseToSpawn(0.5, 8),
@@ -123,144 +301,6 @@ namespace WorldServer.logic
             new State(
                 new Shoot(6, count: 1, projectileIndex: 0, coolDown: 2000)
                 )
-            )
-        #region The mushroom families' leaders
-        // Mushroom Berserker (green): charges, and gets wilder as he weakens
-        .Init("GC Mushroom Charger Leader",
-            new State(
-                new State("Idle",
-                    new Wander(0.3),
-                    new PlayerWithinTransition(9, "Rally")
-                    ),
-                new State("Rally",
-                    new Taunt("The tribe will not fall!"),
-                    new Flash(0x00FF00, 0.5, 3),
-                    new TimedTransition(1500, "Charge")
-                    ),
-                new State("Charge",
-                    new Charge(2.5, 10, coolDown: 2500),
-                    new StayCloseToSpawn(0.6, 8),
-                    new Shoot(10, count: 5, shootAngle: 15, projectileIndex: 0, coolDown: 1500),
-                    new Shoot(0, count: 6, shootAngle: 60, projectileIndex: 1, fixedAngle: 0, coolDown: 2500),
-                    new HpLessTransition(0.4, "Frenzy")
-                    ),
-                new State("Frenzy",
-                    new Taunt("RRAAAGH!"),
-                    new Flash(0xFF0000, 0.5, 6),
-                    new Charge(3, 10, coolDown: 1800),
-                    new StayCloseToSpawn(0.6, 8),
-                    new Shoot(10, count: 5, shootAngle: 15, projectileIndex: 0, coolDown: 1000),
-                    new Shoot(0, count: 8, shootAngle: 45, projectileIndex: 1, fixedAngle: 22.5, coolDown: 2000),
-                    new Shoot(0, count: 4, shootAngle: 90, projectileIndex: 2, fixedAngle: 0, coolDown: 4000)
-                    )
-                ),
-            MushroomLeaderLoot()
-            )
-        // Mushroom Chieftain (brown): slams and scatters quieting spores
-        .Init("GC Mushroom Slammer Leader",
-            new State(
-                new Follow(0.6, 10, 2),
-                new Wander(0.3),
-                new State("Slam",
-                    new Shoot(8, count: 3, shootAngle: 20, projectileIndex: 0, predictive: 0.5, coolDown: 1400),
-                    new Grenade(3, 150, range: 6, coolDown: 2500, color: 0x8B4513),
-                    new TimedTransition(5000, "Spores")
-                    ),
-                new State("Spores",
-                    new Shoot(0, count: 8, shootAngle: 45, projectileIndex: 1, fixedAngle: 0, coolDown: 1500),
-                    new Shoot(0, count: 8, shootAngle: 45, projectileIndex: 2, fixedAngle: 22.5, coolDown: 1500, coolDownOffset: 500),
-                    new Shoot(10, count: 2, shootAngle: 30, projectileIndex: 3, coolDown: 1500, coolDownOffset: 1000),
-                    new TimedTransition(4000, "Slam")
-                    )
-                ),
-            MushroomLeaderLoot()
-            )
-        // Mushroom Keeper (red): circles its prey, breaking armour
-        .Init("GC Mushroom Circler Leader",
-            new State(
-                new Prioritize(
-                    new Orbit(0.8, 4, 12),
-                    new Wander(0.4)
-                    ),
-                new Shoot(10, count: 3, shootAngle: 12, projectileIndex: 0, coolDown: 900),
-                new Shoot(10, count: 1, projectileIndex: 1, predictive: 0.7, coolDown: 2400)
-                ),
-            MushroomLeaderLoot()
-            )
-        // Mushroom Guardian (blue): stands its ground, silencing whoever comes close
-        .Init("GC Mushroom Passive Leader",
-            new State(
-                new StayCloseToSpawn(0.4, 3),
-                new Wander(0.2),
-                new State("Watch",
-                    new PlayerWithinTransition(8, "Guard")
-                    ),
-                new State("Guard",
-                    new Shoot(10, count: 4, shootAngle: 12, projectileIndex: 0, coolDown: 1000),
-                    new Shoot(10, count: 2, shootAngle: 40, projectileIndex: 1, coolDown: 2600),
-                    new NoPlayerWithinTransition(12, "Watch")
-                    )
-                ),
-            MushroomLeaderLoot()
-            )
-        // Mushroom Sorcerer (yellow): keeps away, filling the air with slow blasts and waves
-        .Init("GC Mushroom Coward Leader",
-            new State(
-                new StayBack(0.6, 7),
-                new Wander(0.3),
-                new Shoot(12, count: 6, shootAngle: 60, projectileIndex: 0, fixedAngle: 0, rotateAngle: 20, coolDown: 1600),
-                new Shoot(10, count: 3, shootAngle: 15, projectileIndex: 3, coolDown: 2000),
-                new Shoot(10, count: 2, shootAngle: 25, projectileIndex: 4, coolDown: 2000, coolDownOffset: 400),
-                new Shoot(10, count: 1, projectileIndex: 5, predictive: 0.6, coolDown: 2000, coolDownOffset: 800)
-                ),
-            MushroomLeaderLoot()
-            )
-        // Mushroom Shaman (purple): weakening spore spirals
-        .Init("GC Mushroom Spiral Leader",
-            new State(
-                new StayCloseToSpawn(0.5, 5),
-                new Wander(0.3),
-                new Shoot(0, count: 4, shootAngle: 90, projectileIndex: 1, fixedAngle: 0, rotateAngle: 15, coolDown: 400)
-                ),
-            MushroomLeaderLoot()
-            )
-        #endregion
-
-        #region The other mushrooms the war bands bring
-        .Init("GC Mushroom Circler Mage",
-            new State(
-                new StayCloseToSpawn(0.5, 5),
-                new Wander(0.4),
-                new Shoot(9, count: 2, shootAngle: 15, projectileIndex: 0, coolDown: 1100)
-                ),
-            new ItemLoot("Magic Potion", 0.03)
-            )
-        .Init("GC Mushroom Passive Melee",
-            new State(
-                new Follow(0.6, 8, 1.5),
-                new Wander(0.3),
-                new Shoot(4, count: 2, shootAngle: 20, projectileIndex: 0, coolDown: 900)
-                ),
-            new ItemLoot("Health Potion", 0.03)
-            )
-        .Init("GC Mushroom Passive Mage",
-            new State(
-                new StayCloseToSpawn(0.5, 5),
-                new Wander(0.4),
-                new Shoot(8, count: 1, projectileIndex: 0, coolDown: 1500),
-                new Shoot(8, count: 1, projectileIndex: 2, coolDown: 1500, coolDownOffset: 300),
-                new Shoot(8, count: 1, projectileIndex: 4, coolDown: 1500, coolDownOffset: 600)
-                ),
-            new ItemLoot("Magic Potion", 0.03)
-            )
-        .Init("GC Mushroom Coward Mage",
-            new State(
-                new StayBack(0.6, 6),
-                new Wander(0.3),
-                new Shoot(10, count: 2, shootAngle: 20, projectileIndex: 0, coolDown: 1400),
-                new Shoot(10, count: 1, projectileIndex: 1, coolDown: 1400, coolDownOffset: 700)
-                ),
-            new ItemLoot("Magic Potion", 0.03)
             )
         #endregion
 
@@ -667,6 +707,21 @@ namespace WorldServer.logic
         }
 
         // what the six leaders drop (RealmEye): the Magic Mushroom and the Fungal Breastplate
+        // the war bands' speeds, as Exalted Sanctum's in tiles a second (none slower than their 0.74)
+        private static double Gc(double tilesPerSecond) => Math.Max(0.74, tilesPerSecond) / 5;
+
+        private const uint FungalOrange = 0xFF7D0C, FungalAmber = 0xFFA60F, FungalGold = 0xFFC518, FungalRed = 0xFF0000;
+
+        // a leader's turn: untouchable for `ms`, lifted to `share` of its health if a hit took it
+        // lower, then on to `next`
+        private static State FungalShift(int ms, string next, double share, params IStateChildren[] more) =>
+            new State("Shift", new IStateChildren[]
+            {
+                new TheatreHold(share),
+                new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                new TimedTransition(ms, next),
+            }.Concat(more).ToArray());
+
         private static Threshold MushroomLeaderLoot() =>
             new Threshold(0.01,
                 new ItemLoot("Magic Mushroom", 0.05),

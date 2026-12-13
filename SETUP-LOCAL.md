@@ -1422,6 +1422,9 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   fights (AGPL-3.0). Islands and ships laid out anew each visit; Jon on his own ship, breaking it
   up as he fights; Bartholomew; the Calamity Crab; explosive barrels; cannons; the booty. Our
   crew sprites, health and loot. Bilgewater's Grotto is no longer reached. World server and client.
+- **The Fungal Cavern's war bands from Exalted Sanctum** (2026-12-13; `BehaviorDb.FungalCavern.cs`,
+  `FungalFights.cs`): the mushrooms, cave crawlers and the six leaders fight as theirs (AGPL-3.0),
+  each leader turning at a share of its health. Our health and loot. World server.
 - **Boss fights from Exalted Sanctum** (2026-12-13; `BehaviorDb.ForestMaze.cs`, `.PirateCave.cs`,
   `.UndeadLair.cs`, `.SnakePit.cs`, `.EsSpeeds.cs`; `KeepChildren.cs`, `HealOthers.cs`,
   `ChooseRandom.cs`, `Broadsides.cs`; the Forest Maze, Pirate Cave and Undead Lair XML,

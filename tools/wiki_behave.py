@@ -845,7 +845,7 @@ COSMETIC = re.compile(r"^(SetAltTexture|Flash|ChangeSize|Decay|StayAbove|ScaleHP
                       r"Buzz|ApplySetpiece|PlaceMap|OpenGate|Order|OrderOnce|OrderOnDeath|RemoveEntity|"
                       r"RemoveConditionalEffect|Taunt|EncounterCue|CrucibleCue|CrucibleCaches|CacheCharge|SectorChime|"
                       r"Cooldown|Music|Sound|SetNoXp|Suicide|Despawn|RemoveObject|ConditionEffectBehavior|Pet.*|Ally.*|"
-                      r"KeepMinions|WormSegment)$")
+                      r"KeepMinions|WormSegment|FungalFlash|TheatreHold)$")
 
 # special attacks the behaviour files share, as a player sees them
 SPECIAL = {
@@ -869,6 +869,12 @@ SPECIAL = {
     "HealOthers": "heals its allies",
     "Broadsides": "has cannons fire across its room from the walls",
     "ShootRandomDirection": "leaves shots drifting every way",
+    "FungalSlam": "slams the ground round itself",
+    "FungalLob": "lobs bombs beside you",
+    "FungalDash": "dashes at you",
+    "FungalBurst": "fires bursts that turn as they go",
+    "FungalSwing": "fires a fan that opens and closes",
+    "FungalLine": "fires a wall of shots at once",
 }
 
 MOVES = [  # the first that's there says how it moves
