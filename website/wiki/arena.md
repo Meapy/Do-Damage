@@ -40,7 +40,9 @@ and builds itself again as a new **stage**, named on screen with what to watch o
 comes twice until its tier has all been played, and each is laid out afresh every time. Every
 stage leaves plenty of floor to fight on: those built over lava keep a broad stone floor round the
 middle, with wide roads and isles out from it, and even the last tier's leaves well over a third of
-the ring underfoot.
+the ring underfoot. The lava burns monsters as it burns you, so they keep off it and go round by the
+floor; one kept at the edge for a couple of seconds crosses anyway, burning as it goes. Bosses pay
+it no mind.
 
 | Waves | Stages |
 |---|---|

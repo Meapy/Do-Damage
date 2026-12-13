@@ -552,15 +552,20 @@ namespace WorldServer.core.worlds.impl
                         var amp = 3 + 2.5 * v.B;
                         var wave = amp * Math.Sin(along / (4.5 + 1.5 * v.A) + v.Angles[k].Angle);
                         if (Math.Abs(across - wave) <= 1.3 && r > DaisRadius + 1.5)
-                            return Mod((int)Math.Round(along), 7) == 0 ? Kind.Accent : Kind.Hazard;
+                            return Mod((int)Math.Round(along), 7) <= 1 ? Kind.Accent : Kind.Hazard; // a ford 2 thick
                     }
                     return Kind.Floor;
                 }
                 case ArenaStage.EmberSteps:
                 {
+                    // burning seams round square cells, a stone step over each side's middle (so
+                    // the monsters, who keep off the lava, can cross too)
                     var cell = v.Count + 1;
-                    if (Mod(ix, cell) == 0 || Mod(iy, cell) == 0)
+                    var (sx, sy) = (Mod(ix, cell) == 0, Mod(iy, cell) == 0);
+                    if (sx && sy)
                         return Kind.Hazard;
+                    if (sx || sy)
+                        return Mod(sx ? iy : ix, cell) == cell / 2 ? Kind.Accent : Kind.Hazard;
                     return Mod(ix, cell) == cell / 2 && Mod(iy, cell) == cell / 2 ? Kind.Accent : Kind.Floor;
                 }
                 case ArenaStage.Marsh:

@@ -1364,6 +1364,7 @@ namespace WorldServer.core.worlds.impl.doomed
             {
                 foreach (var e in Hostiles.Where(e => OutOfBounds(e.X, e.Y)).ToList())
                     BringBack(e);
+                TickLava(ref time); // DoomedBattleArena.Lava.cs
                 ClearStragglers(time.ElapsedMsDelta);
             }
         }

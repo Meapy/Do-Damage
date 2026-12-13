@@ -16,6 +16,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Arena
 - **Less lava, more fighting:** the Shifting Ring's stages leave far more floor to stand on. The stages built over lava keep a broad stone floor round the middle, and their isles, roads, rings and arms are about twice as wide, so a wave is about the monsters rather than keeping your footing. The Bloom, the Frostglass and the Ember Steps reach further out before the lava starts.
+- **Lava burns monsters too:** in the Arena the lava hurts monsters as it hurts you, so they keep off it, walking round by the floor and the Ember Steps' new stone steps. One kept at the edge too long crosses anyway, burning as it goes. Bosses don't mind it.
 
 ### Phones and tablets
 - **Autofire aims for you:** with Auto on and your thumb off the aim stick, shots go at the nearest enemy in range instead of the last way you aimed (with no enemy near, they keep the last way). Holding the stick still aims by hand.

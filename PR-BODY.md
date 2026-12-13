@@ -1,4 +1,4 @@
-Release 2.7.5: phone autofire aims at the nearest enemy, phones show more of what's ahead, and the Arena's stages leave far less lava. Deploys the client and the world server; nobody is disconnected.
+Release 2.7.5: phone autofire aims at the nearest enemy, phones show more of what's ahead, and the Arena's stages leave far less lava, which now burns monsters too. Deploys the client and the world server; nobody is disconnected.
 
 ## For players
 
@@ -8,6 +8,7 @@ Release 2.7.5: phone autofire aims at the nearest enemy, phones show more of wha
 
 ### Arena
 - **Less lava, more fighting:** the Shifting Ring's stages (waves 11 on) leave far more floor to fight on. Every stage built over lava (the Shattered Isles, Crossroads, Twin Moons, Orbits, Narrow Halo, Serpent Coil, Shattered Crown, Galaxy, Needle, Broken Rim and Archipelago) keeps a solid stone floor 11 tiles out from the middle, and its isles, bridges, roads, rings and arms are about twice as wide. The Twin Moons has three or four moons, the Orbits' rings never leave a thread of lava between them, and the Bloom, the Frostglass and the Ember Steps reach further out before the lava starts. The hardest stages still have the least floor, but at least two fifths of the room monsters spawn in, where some draws had a sixth.
+- **Lava burns monsters too:** the Arena's lava (not its deep water) burns monsters, 4% of their health every half second, and they keep off it: they won't walk into it, slide along its edge instead, and one caught in it (the floor shifting under it, a knock) hurries out to the nearest floor. One held at the edge for 2 seconds crosses anyway, burning, so lava is never a wall to hide behind. A monster the lava finishes drops its loot for the nearest player. Bosses, Empowered bosses and monsters made for hurting ground are left alone. The Ember Steps' seams have a stone step over each side's middle, and the Lava Rivers' fords are two squares thick, so monsters can reach the whole floor without the lava.
 
 ## Details
 
@@ -30,7 +31,16 @@ Touch play has its own `touch_centered` setting (`touchCentered=`, off by defaul
 
 Files: `client-rs/app/src/options.rs`, `client-rs/app/src/main.rs`, `client-rs/CHANGELOG.md`, `website/wiki/how-to-play.md`. Client only, nobody disconnected.
 
+### Arena lava burns monsters
+Monsters walked through the lava unharmed, so it only ever got in players' way. Now (`core/worlds/impl/doomed/DoomedBattleArena.Lava.cs`):
+- `World.MonsterShuns` (new, false outside the Arena): `Entity.ValidateAndMove` won't move a monster from ground it doesn't shun onto ground it does; it slides on one axis where that keeps it off, else stays put and tells the world (`World.MonsterHeldBack`). The Arena shuns its lava (`Burns`: hurting ground that isn't `Sink` water) while the gates are shut, for all but bosses (`HealthBarBoss`, `Quest`), Empowered bosses and `ProtectFromGroundDamage` monsters. Held back `LavaPatienceMs` (2 s) on end, a monster may cross for `LavaCrossMs` (2.5 s).
+- `TickLava`, during a fight: a monster in the lava moves out to the nearest firm floor at 4 tiles a second (not while crossing, Paralyzed or in Stasis), and every 500 ms takes 4% of its max health ignoring defense, credited to the nearest player (`Enemy.Damage` needs one; that player gets its loot).
+- Stages: the Ember Steps' seams get a stone step at each side's middle (cells were sealed), the Lava Rivers' fords are 2 thick (1 rasterized with holes). `ArenaSeason3Tests` now also fails a draw where monsters, keeping off the lava, reach under 95% of the floor (every stage reaches 100% in all 24 draws), and `summary.txt` lists it.
+
+Files: `DoomedBattleArena.Lava.cs` (new), `DoomedWorlds.cs`, `core/worlds/World.cs`, `core/objects/Entity.cs`, `ArenaStages.cs`, `ArenaSeason3Tests.cs`, `client-rs/CHANGELOG.md`, `website/wiki/arena.md`. World server only: rolls with the deploy, nobody disconnected; no Redis data.
+
 ## Checks
+- Arena lava: one run on an isolated stack (slot 3), a bot standing in `/god` through wave 1 on the Ember Steps with 75-120 monsters crowding it: on average 0.6 of them in the lava at a time, 4 at most, held-back ones crossing after 2 s, no errors in the log (from a temporary log line, since removed).
 - Arena stages: `dotnet test source/Tests --filter Arena` passes (150); the stage dumps read before and after (`BSK_STAGE_DUMP`), every stage's floor share in `summary.txt`. Not played in game.
 - Phone autofire: `cargo test -p bsk-client` passes (198). Not tried on a phone yet.
 - Touch camera: `cargo test -p bsk-client` passes. Not tried on a phone yet.
