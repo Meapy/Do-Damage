@@ -137,7 +137,9 @@ dotnet test source\Tests                                                        
   Library Avalon the Archivist`), and goes to the nearest: `/tq Library Corruption Trigger` said
   again and again presses every switch in turn, as a pressed switch loses its trigger. A world's
   `Init` runs before the map's objects join (they wait in `PendingEntities` until the first tick):
-  look there for what the map placed.
+  look there for what the map placed. The Tomb (`TombWorld`) logs `[Tomb <id>]` lines (seed and
+  shape, each sarcophagus broken, the gods waking, the end): `/tq Inactive Sarcophagus`, `/smite
+  15 99999` (its priests), then `/smite 6 99999` once it opens, three times, wakes the gods.
 - **Boss fights in the vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers, then
   `/smite <radius> <damage>` lines (the bot's `--say`, 3 s apart) to push it through its phases;
   `/killall <name>` (vault only) reports how many are left. A monster that has left its world

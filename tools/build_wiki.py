@@ -471,6 +471,13 @@ LOCKER_NOTE = ("The ship is laid out anew each visit: wide halls with cabins off
                "souls when it's low.")
 
 
+TOMB_NOTE = ("Laid out anew each visit. You arrive in the gods' hall, beside the three statues; from it the "
+             "tomb branches out to five sarcophagi, each guarded by its priests: kill them to open it. Break "
+             "three and the gods wake, Bes first, then Geb and Nut. Mind the bomb traps on the floor: a "
+             "switch nearby disarms the ones round it five seconds after you step on it. One visit in two a "
+             "treasure room takes a sarcophagus's place; hurt its coffin and it throws out canopic jars, a "
+             "scarab in each, before giving up its treasure.")
+
 LIBRARY_NOTE = ("Laid out anew each visit. Avalon the Archivist wakes when you come near and flies between "
                 "the nine squares of her reading room, leaving a Book Bomb on each she leaves: it goes off in a "
                 "blast that silences, then four walls of pages with a gap to slip through. Below 70% she stays "
@@ -491,6 +498,7 @@ DUNGEON_FIGHT_NOTES = {
     "Elder Jungle": JUNGLE_NOTE,
     "Secluded Thicket": THICKET_NOTE,
     "Cursed Library": LIBRARY_NOTE,
+    "Tomb of the Ancients": TOMB_NOTE,
     "Elder Davy Jones' Locker": LOCKER_NOTE,
     "Elder Lost Halls": "Late in his second life, below two fifths of it, the Elder Marble Colossus goes back to "
                         "the heart of his hall for his Reckoning: wheels of marble turning one way round him, "

@@ -1,10 +1,14 @@
-"""The Cursed Library's .jm: a sample of its random layout, for the wiki (which reads a dungeon's
-monsters from its .jm) and for CursedLibraryWorld to fall back on. The game lays the library out
-anew each visit (source/Shared/terrain/LibraryLayout.cs); this takes one layout the tests dumped:
+"""A generated dungeon's .jm: a sample of its random layout, for the wiki (which reads a dungeon's
+monsters from its .jm) and for its world to fall back on. The game lays these dungeons out anew
+each visit (source/Shared/terrain/LibraryLayout.cs, TombLayout.cs); this takes one layout their
+tests dumped:
 
     set BSK_LAYOUT_DUMP=<folder>
-    dotnet test source/Tests --filter CursedLibraryTests
-    python tools/library_jm.py <folder>/library0.json [--png <out.png>]
+    dotnet test source/Tests --filter "CursedLibraryTests|TombTests"
+    python tools/layout_jm.py <folder>/library0.json "Cursed Library" [--png <out.png>]
+    python tools/layout_jm.py <folder>/tomb0.json "Tomb of the Ancients"
+
+What a layout places as monsters between squares (the Tomb's) goes in at the square it stands on.
 """
 import argparse
 import base64
@@ -14,17 +18,23 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-JM = ROOT / "source/Shared/resources/worlds/Dungeons/Cursed Library.jm"
+DUNGEONS = ROOT / "source/Shared/resources/worlds/Dungeons"
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("layout")
+    ap.add_argument("dungeon", help="the .jm's name in worlds/Dungeons")
     ap.add_argument("--png", help="also draw it (needs Pillow)")
-    ap.add_argument("--out", default=str(JM))
+    ap.add_argument("--out", help="write here instead")
     a = ap.parse_args()
+    a.out = a.out or str(DUNGEONS / (a.dungeon + ".jm"))
     d = json.load(open(a.layout, encoding="utf-8"))
-    w, h, cells = d["w"], d["h"], d["cells"]
+    w, h, cells = d["w"], d["h"], [list(c) for c in d["cells"]]
+    for name, x, y in d.get("things", []):
+        c = cells[int(y) * w + int(x)]
+        if not c[1]:
+            c[1] = name
     sx, sy = d["spawn"]
     used = [(x, y) for y in range(h) for x in range(w) if cells[y * w + x][0] or cells[y * w + x][1]]
     x0 = min(x for x, _ in used) - 4
@@ -63,11 +73,11 @@ def main():
                     c = (40, 40, 60) if g == "Space" else (120, 100, 80) if "Very Dark" in g else (150, 130, 100)
                 if o:
                     c = (90, 50, 20) if ("Bookshelf" in o or "Wall" in o or "Pillar" in o) else (200, 200, 80)
-                    if o in ("Library Switch Corrupted",):
+                    if o in ("Library Switch Corrupted", "Active Sarcophagus", "Inactive Sarcophagus"):
                         c = (255, 0, 255)
-                    elif o == "Library Avalon the Archivist":
+                    elif o in ("Library Avalon the Archivist", "Tomb Boss Anchor"):
                         c = (255, 0, 0)
-                    elif o == "Portal of Cowardice":
+                    elif o in ("Portal of Cowardice", "Tomb Portal of Cowardice"):
                         c = (0, 255, 0)
                     elif o == "Library Corrupt Flame Wall":
                         c = (0, 200, 255)

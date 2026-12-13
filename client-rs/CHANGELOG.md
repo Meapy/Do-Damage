@@ -19,6 +19,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Dungeons
 - **The Cursed Library, remade:** laid out anew each visit, with new monsters on its shelves. Avalon the Archivist now flies between the squares of her reading room leaving Book Bombs behind, then throws them from the middle and calls the Soulless. Press the corrupted switches at the ends of the library's branches, beat Avalon, and the Realm Eye calls you back to the entrance, where the Corruption Phantom rises: beat it and its wisps to free the Eye.
+- **The Tomb of the Ancients, remade:** laid out anew each visit. You start in the gods' hall and head out to five sarcophagi, each opened by killing its priests; break three and Bes, Geb and Nut wake. Watch for bomb traps on the floor (a switch nearby disarms them), and one visit in two a treasure room hides canopic jars and loot.
 
 ### Arena
 - **Less lava, more fighting:** the Shifting Ring's stages leave far more floor to stand on. The stages built over lava keep a broad stone floor round the middle, and their isles, roads, rings and arms are about twice as wide, so a wave is about the monsters rather than keeping your footing. The Bloom, the Frostglass and the Ember Steps reach further out before the lava starts.

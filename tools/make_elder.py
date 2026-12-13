@@ -79,7 +79,9 @@ WALL_CLASSES = ("Wall", "ConnectedWall", "CaveWall")
 # every visit if its regular one is (its <RandomLayout>, with each goal swapped for its Elder
 # version: random_layout).
 DUNGEONS = {
-    "ElderTombMap": ("Dungeons/Tomb of the Ancients.jm", "BehaviorDb.Tomb.cs"),
+    # (the Tomb's own .jm is a sample of TombWorld's layouts: the rooms the Elder Tomb is built from
+    # are kept beside it)
+    "ElderTombMap": ("Dungeons/Tomb of the Ancients Rooms.jm", "BehaviorDb.Tomb.cs"),
     "ElderPirateCave": ("Dungeons/Pirate Cave.jm", "BehaviorDb.PirateCave.cs"),
     "ElderSpiderDen": ("Dungeons/Spider Den.jm", "BehaviorDb.SpiderDen.cs"),
     "ElderSnakePit": ("Dungeons/Snake Pit.jm", "BehaviorDb.SnakePit.cs"),
@@ -508,9 +510,15 @@ def build():
     return len(new_grounds), len(new_objects), len(sheet.sprites)
 
 
+# rooms kept beside a regular world's own map, which is now a sample of a layout its world class
+# makes: the regular world's <RandomLayout> is still under its map's name
+LAYOUT_OF = {"Dungeons/Tomb of the Ancients Rooms.jm": "Dungeons/Tomb of the Ancients.jm"}
+
+
 def random_layout(path, known):
     """The <RandomLayout> lines of the regular world whose map is path, with each goal swapped for
     its Elder version (known: the ids that exist), or None."""
+    path = LAYOUT_OF.get(path, path)
     for f in glob.glob(os.path.join(XML_DIR, "*.xml")):
         text = re.sub(r"<\?xml[^>]*\?>", "", open(f, encoding="utf-8-sig", errors="replace").read())
         try:
@@ -635,7 +643,7 @@ if __name__ == "__main__":
         path = DUNGEONS[cls][0]
         j = elder_map(path, cls in SCRIPTED_DUNGEONS)
         objects, _ = load(xml_files(include_elder=True))
-        name = sys.argv[3] if len(sys.argv) == 4 else "Elder " + os.path.basename(path)
+        name = sys.argv[3] if len(sys.argv) == 4 else "Elder " + os.path.basename(LAYOUT_OF.get(path, path))
         out = os.path.join(MAPS, MAPS_DIR, name)
         with open(out, "w", encoding="utf-8") as f:
             json.dump(j, f)

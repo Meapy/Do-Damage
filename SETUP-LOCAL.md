@@ -1404,11 +1404,20 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   of theirs (2,500 and 4,000) and scale with the players near as the head does. The bats'
   spinners are theirs (80, Slowed 1.6 s). Oryx's lines for it are theirs. World server and
   client (the XML); nothing for Redis.
+- **The Tomb of the Ancients from Exalted Sanctum** (2026-12-13; `core/worlds/impl/TombWorld.cs`,
+  `WorldManager.cs`, `logic/behaviors/TombTraps.cs`, `logic/transitions/InTombTreasureTransition.cs`,
+  `logic/db/BehaviorDb.Tomb.cs`, `Shared/terrain/TombLayout.cs`, `Shared/terrain/rooms/TombRooms.cs`,
+  `Dungeons/Tomb of the Ancients.jm` and `... Rooms.jm`, `tools/layout_jm.py`, `tools/make_elder.py`;
+  `TombTests`): their map generator and rooms (AGPL-3.0). Laid out anew each visit from the gods'
+  hall out to five sarcophagi (one may be the treasure room's); breaking three wakes the gods. Our
+  gods, sarcophagi and priests as they were; new: the treasure sarcophagus with canopic jars, bomb
+  traps (they go off when stepped on, theirs never did) and their switches, centre turrets. The
+  Elder Tomb is unchanged (its rooms are now `Tomb of the Ancients Rooms.jm`). World server only.
 - **The Cursed Library from Exalted Sanctum** (2026-12-13;
   `core/worlds/impl/CursedLibraryWorld.cs`, `WorldManager.cs`, `logic/behaviors/LibraryFights.cs`,
   `logic/transitions/InLibraryTransition.cs`, `logic/db/BehaviorDb.CursedLibrary.cs`,
   `Shared/terrain/LibraryLayout.cs`, `Shared/terrain/rooms/LibraryRooms.cs`,
-  `Dungeons/Cursed Library.jm`, `tools/library_jm.py`; `CursedLibraryTests`): its map generator,
+  `Dungeons/Cursed Library.jm`, `tools/layout_jm.py`; `CursedLibraryTests`): its map generator,
   rooms, world and fights (AGPL-3.0), over the monsters and art already here, health and shots
   ours. *Map:* laid out anew each visit, a hub and a run of seven rooms (one a maze) to Avalon's,
   four branches ending in switch rooms; the `.jm` is a sample for the wiki and the fallback.

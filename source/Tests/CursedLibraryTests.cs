@@ -74,7 +74,7 @@ namespace Tests
             Assert.Equal(40, shapes.Count);
         }
 
-        // BSK_LAYOUT_DUMP=<folder>: the first six layouts as JSON (tools/library_jm.py makes the
+        // BSK_LAYOUT_DUMP=<folder>: the first six layouts as JSON (tools/layout_jm.py makes the
         // .jm's sample of one, for the wiki)
         private static void Dump(int seed, RoomLayouts.Grid grid, LibraryLayout.Summary s)
         {
