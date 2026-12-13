@@ -42,8 +42,9 @@ touch. Hold your phone sideways.
 | Drag across the minimap | Turn the view; tap the minimap twice to turn it back |
 | **+** and **−** under the minimap | Zoom the minimap |
 
-Options has a **Touch** tab: when the controls show, their size and opacity, shooting where you
-touch instead of with a stick, **aim assist** (shots find an enemy near your aim), left-handed
+Playing by touch, you stand low on the screen so more of what's ahead shows. Options has a
+**Touch** tab: when the controls show, their size and opacity, **Center on player** (stand in the
+middle instead), shooting where you touch instead of with a stick, **aim assist** (shots find an enemy near your aim), left-handed
 controls and vibration. On an iPhone or iPad, tap **Share**, then **Add to Home Screen**, to play
 fullscreen: the game then opens like an app.
 

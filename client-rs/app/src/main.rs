@@ -3545,7 +3545,7 @@ impl App {
                         self.hud.page = if self.hud.page == hud::Page::Inventory { hud::Page::Backpack } else { hud::Page::Inventory };
                     }
                     Some(Bind::Center) => {
-                        self.settings.centered = !self.settings.centered;
+                        self.settings.toggle_centered(self.touch.on);
                         self.settings.save();
                     }
                     Some(Bind::Stats) => {
@@ -4319,7 +4319,7 @@ impl App {
                         // world fills the window left of the panel, the player centred in it a
                         // little below the middle, the map scaled to the space (hud::Layout).
                         let scale = lay.map_scale(self.settings.zoom);
-                        let (cx, cy) = lay.camera_point(self.settings.centered);
+                        let (cx, cy) = lay.camera_point(self.settings.centered(touch_on));
                         // on stacked floors, looking at the height we stand at
                         let z = if world.levels.is_some() { view::height_of(world, data, me) } else { 0.0 };
                         let camera = view::Camera::new(me.x + jitter.0, me.y + jitter.1, game.camera_angle, scale, cx, cy).at_height(z).snapped();
@@ -4462,7 +4462,7 @@ impl App {
                         renderer.world_done(filter);
                         let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
                         if let (None, Some(g)) = (&game.dying, &game.grave) {
-                            grave::draw_world(&mut ui, g, lay.camera_point(self.settings.centered), &lay, now);
+                            grave::draw_world(&mut ui, g, lay.camera_point(self.settings.centered(self.touch.on)), &lay, now);
                         }
                         self.signs.draw(&mut ui, world, &camera);
                         self.hall.draw(&mut ui, world, &camera);
@@ -4731,7 +4731,7 @@ impl App {
         if let Phase::Playing(Game { dying: Some(d), .. }) = &self.phase {
             let (w, h) = renderer.size();
             let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
-            death::draw(&mut ui, d, lay.camera_point(self.settings.centered), (w as f32, h as f32), now);
+            death::draw(&mut ui, d, lay.camera_point(self.settings.centered(self.touch.on)), (w as f32, h as f32), now);
         }
         if let Phase::Playing(Game { crawl: Some(at), crawl_skip, .. }) = &self.phase {
             let (w, h) = renderer.size();

@@ -1,9 +1,10 @@
-Release 2.7.5: phone autofire aims at the nearest enemy, and the Arena's stages leave far less lava. Deploys the client and the world server; nobody is disconnected.
+Release 2.7.5: phone autofire aims at the nearest enemy, phones show more of what's ahead, and the Arena's stages leave far less lava. Deploys the client and the world server; nobody is disconnected.
 
 ## For players
 
 ### Phones and tablets
 - **Autofire aims for you:** with Auto on and the aim stick let go, shots go at the nearest enemy within 13 tiles (aim assist's reach), and the dotted aim line points at it. With no enemy that near, they keep going the last way you aimed. Holding the aim stick still aims by hand, with aim assist as set in Options.
+- **More of what's ahead:** playing by touch, you stand three quarters of the way down the world rather than just below the middle. The Touch tab in Options has its own Center on player switch to go back; the Graphics tab's one is for mouse play.
 
 ### Arena
 - **Less lava, more fighting:** the Shifting Ring's stages (waves 11 on) leave far more floor to fight on. Every stage built over lava (the Shattered Isles, Crossroads, Twin Moons, Orbits, Narrow Halo, Serpent Coil, Shattered Crown, Galaxy, Needle, Broken Rim and Archipelago) keeps a solid stone floor 11 tiles out from the middle, and its isles, bridges, roads, rings and arms are about twice as wide. The Twin Moons has three or four moons, the Orbits' rings never leave a thread of lava between them, and the Bloom, the Frostglass and the Ember Steps reach further out before the lava starts. The hardest stages still have the least floor, but at least two fifths of the room monsters spawn in, where some draws had a sixth.
@@ -24,6 +25,12 @@ Players found some stages more about staying on the floor than fighting the wave
 
 Files: `source/WorldServer/core/worlds/impl/ArenaStages.cs`, `source/Tests/ArenaSeason3Tests.cs`, `source/AGENTS.md`, `client-rs/CHANGELOG.md`, `website/wiki/arena.md`. World server only (no message or client change): rolls with the deploy, nobody disconnected; a game under way keeps the stage it has and draws the new shapes from its next shift. No Redis data touched. The stage hints players read are unchanged (they still describe each stage against the others).
 
+### Phones not centered on the player
+Touch play has its own `touch_centered` setting (`touchCentered=`, off by default) beside the mouse's `centered`; `Settings::centered(touch)` picks one for the camera, the grave and the death screen, and the Center key toggles the one in use. It's in Options' Touch tab under the existing "Center on player" label, so no new translations. Existing players' saved `cameraCentered` is kept for mouse play; everyone on a phone starts off-center.
+
+Files: `client-rs/app/src/options.rs`, `client-rs/app/src/main.rs`, `client-rs/CHANGELOG.md`, `website/wiki/how-to-play.md`. Client only, nobody disconnected.
+
 ## Checks
 - Arena stages: `dotnet test source/Tests --filter Arena` passes (150); the stage dumps read before and after (`BSK_STAGE_DUMP`), every stage's floor share in `summary.txt`. Not played in game.
 - Phone autofire: `cargo test -p bsk-client` passes (198). Not tried on a phone yet.
+- Touch camera: `cargo test -p bsk-client` passes. Not tried on a phone yet.
