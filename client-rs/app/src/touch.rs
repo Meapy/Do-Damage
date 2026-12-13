@@ -139,6 +139,8 @@ pub struct Ctx {
     pub minimap: Option<[f32; 4]>,
     /// The character card open over the world beside the bar: the buttons keep clear of it.
     pub card: Option<[f32; 4]>,
+    /// The screen's edges kept clear (`hud::Layout::safe`): the buttons keep inside them.
+    pub safe: [f32; 4],
 }
 
 impl Ctx {
@@ -250,11 +252,12 @@ impl Touch {
         let margin = d(16.0);
         // the ability in the corner of the world by the HUD's bar, the potions and autofire
         // round it on the screen's side
-        let flip = |x: f32| if ctx.left_handed { ctx.view_w - x } else { x };
+        let left = ctx.safe[0];
+        let flip = |x: f32| if ctx.left_handed { left + ctx.view_w - x } else { x };
         // the world's right edge, or the open card's left (left-handed, they're across from it)
         let right = ctx.card.map_or(ctx.view_w, |r| r[0]);
         let corner = if ctx.left_handed { ctx.view_w } else { right };
-        let (ax, ay) = (corner - margin - d(ABILITY_R) - d(8.0), ctx.h - margin - d(ABILITY_R) - d(10.0));
+        let (ax, ay) = (corner - margin - d(ABILITY_R) - d(8.0), ctx.h - ctx.safe[3] - margin - d(ABILITY_R) - d(10.0));
         let ring = d(ABILITY_R + SMALL_R + 10.0);
         let around = |deg: f32| {
             let a = deg.to_radians();
@@ -277,9 +280,9 @@ impl Touch {
         let gap = d(10.0);
         let r = d(TOP_R);
         let width = top.len() as f32 * 2.0 * r + (top.len() - 1) as f32 * gap;
-        let mut x = ((ctx.view_w - width) / 2.0).min(right - margin - width) + r;
+        let mut x = ((left + ctx.view_w - width) / 2.0).min(right - margin - width) + r;
         for c in top {
-            out.push((c, circle(x, d(8.0) + r, r)));
+            out.push((c, circle(x, ctx.safe[1] + d(8.0) + r, r)));
             x += 2.0 * r + gap;
         }
         out
@@ -703,12 +706,25 @@ impl Touch {
 /// The page around the game: in the browser `web.rs`, elsewhere nothing.
 pub mod page {
     #[cfg(target_arch = "wasm32")]
-    pub use crate::web::{can_fullscreen, coarse_pointer, keyboard_took_focus, render_scale, toggle_fullscreen, vibrate};
+    pub use crate::web::{can_fullscreen, coarse_pointer, keyboard_took_focus, render_scale, safe_insets, toggle_fullscreen, vibrate};
 
     /// The screen is mainly touched (a phone or tablet).
     #[cfg(not(target_arch = "wasm32"))]
     pub fn coarse_pointer() -> bool {
         false
+    }
+
+    /// The screen's edges kept clear, in CSS pixels (left, top, right, bottom): a phone's notch,
+    /// rounded corners and home bar. On the desktop, `--safe l,t,r,b` (tests).
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn safe_insets() -> [f32; 4] {
+        static SAFE: std::sync::OnceLock<[f32; 4]> = std::sync::OnceLock::new();
+        *SAFE.get_or_init(|| {
+            let args: Vec<String> = std::env::args().collect();
+            let arg = args.windows(2).find(|w| w[0] == "--safe").map(|w| w[1].clone()).unwrap_or_default();
+            let v: Vec<f32> = arg.split(',').filter_map(|n| n.trim().parse().ok()).collect();
+            if v.len() == 4 { [v[0], v[1], v[2], v[3]] } else { [0.0; 4] }
+        })
     }
 
     /// The share of the window's pixels to draw.
@@ -839,7 +855,7 @@ mod tests {
     use super::*;
 
     fn ctx(controls: bool, scrollable: bool) -> Ctx {
-        Ctx { controls, scrollable, h: 800.0, view_w: 1200.0, px: 2.0, left_handed: false, aim_stick: true, fullscreen: false, size: 1.0, minimap: None, card: None }
+        Ctx { controls, scrollable, h: 800.0, view_w: 1200.0, px: 2.0, left_handed: false, aim_stick: true, fullscreen: false, size: 1.0, minimap: None, card: None, safe: [0.0; 4] }
     }
 
     fn centre(c: Control, ctx: &Ctx) -> (f64, f64) {

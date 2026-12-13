@@ -62,6 +62,8 @@ fresh worktree's first release build takes about 5 minutes.
   `coalescedEvents: [itself]` (winit reads only the coalesced list where the browser has one), or
   the finger never moves. The front screens can't be tried by `--fingers`: a test window in the
   background gets about one frame there, so the script never runs; use the browser.
+- **A new flag** must also be listed in `login::startup`, which refuses any other: the run then
+  stays on the main menu with no sign-in and nothing in the log.
 - **A whole phone, emulated:** drive a headless Edge over the DevTools protocol (Node has
   `WebSocket`; `--user-data-dir` must be a full path): `Emulation.setDeviceMetricsOverride`
   (844x390, scale 3, mobile), `setTouchEmulationEnabled`, `Input.dispatchTouchEvent` for real
@@ -204,6 +206,7 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--bench` | No vsync or frame cap, and every 2 s the frame rate, CPU time by section and draw calls in the log (measure a release build) |
 | `--shot <png> --shot-after <seconds>` | Save one frame, then quit |
 | `--size WxH` | Open the window at this size (physical pixels) |
+| `--safe l,t,r,b` | With `--touch`: keep those edges clear, as a phone's notch and home bar (`52,0,16,21`: an iPhone sideways, notch on the left) |
 | `--touch` | Play by touch: the touch controls, the phone layout (a window under 560 pixels tall at 100% scaling), the Touch tab, the window's touches as fingers |
 | `--fingers "down@ms:id:x,y;move@ms:id:x,y;up@ms:id:x,y"` | With `--touch`: fingers on the screen, timed as `--mouse-script` is |
 | `--look off\|glow\|vivid\|all` | The glow and colours for this run, whatever the options say |
@@ -450,10 +453,14 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
 - **HUD:** `hud::Layout` works everything out from the window size each frame: the world fills the
   window and the HUD is one bar down the right (minimap, bars, character card at the top; interact
   area, inventory, potions, equipment and the Nexus button at the foot). Played by touch on a
-  screen under 560 CSS pixels tall (`Layout::for_touch`, `compact`) the bar is the bars and its
+  screen under 560 CSS pixels tall (`Layout::fitted` by touch, `compact`) the bar is the bars and its
   foot, bigger; the minimap sits beside it at `mini_s`, and the card opens over the world when the
   bars are tapped (`HudState::card_open`), over the minimap and the counts, the touch buttons
-  moved beside it (`Layout::card_over`). The pieces (`group`,
+  moved beside it (`Layout::card_over`). In the browser the canvas fills the whole screen, under a
+  phone's notch and home bar: `Layout::safe` (from `web::safe_insets`, the page's `#safe`
+  element padded with `env(safe-area-inset-*)`, the side away from the notch cut to its corners)
+  is what the bar, the top-left lists, the chat and the touch buttons keep clear of; place a new
+  piece by the screen's edge from `left()` and `bottom()`, not 0 and `h`. The pieces (`group`,
   `hud_box`, `grid_slot`, `status_bar`, `draw_card`...) take a rectangle, so they can go anywhere.
 - **Swap-out row:** held back. The server keeps slots 20-23 for it (stats 144-147,
   `hud::SWAP_FIRST`, `InventoryConstants`); the client doesn't show them yet.

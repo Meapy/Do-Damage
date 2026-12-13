@@ -21,6 +21,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Phones and tablets
 - **Autofire aims for you:** with Auto on and your thumb off the aim stick, shots go at the nearest enemy in range instead of the last way you aimed (with no enemy near, they keep the last way). Holding the stick still aims by hand.
 - **More of what's ahead on a phone:** playing by touch, you now stand lower on the screen rather than in the middle. Options' Touch tab has its own Center on player to put you back.
+- **The whole screen, and more of the world:** the game now fills the screen edge to edge, the world running under an iPhone's notch and home bar while the buttons, lists, chat and bar keep clear of them; the bar sits against the edge away from the notch. A phone shows 20 tiles from top to bottom instead of 16, and chat that comes in while you play keeps to a short strip instead of covering the move stick (tap Chat to see it all).
 
 ## 2.7.4 (2026-12-12)
 

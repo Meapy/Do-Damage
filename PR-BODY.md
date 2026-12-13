@@ -1,10 +1,12 @@
-Release 2.7.5: phone autofire aims at the nearest enemy, phones show more of what's ahead, and the Arena's stages leave far less lava, which now burns monsters too. Deploys the client and the world server; nobody is disconnected.
+Release 2.7.5: phone autofire aims at the nearest enemy, phones fill the whole screen and show more of the world, and the Arena's stages leave far less lava, which now burns monsters too. Deploys the client and the world server; nobody is disconnected.
 
 ## For players
 
 ### Phones and tablets
 - **Autofire aims for you:** with Auto on and the aim stick let go, shots go at the nearest enemy within 13 tiles (aim assist's reach), and the dotted aim line points at it. With no enemy that near, they keep going the last way you aimed. Holding the aim stick still aims by hand, with aim assist as set in Options.
 - **More of what's ahead:** playing by touch, you stand three quarters of the way down the world rather than just below the middle. The Touch tab in Options has its own Center on player switch to go back; the Graphics tab's one is for mouse play.
+- **The whole screen:** on an iPhone the game left black strips at both sides and the bottom (where the notch and home bar are). It now fills the screen; the world runs under them, and the buttons, the top-left lists, the chat and the bar keep clear of them. The bar sits against the side away from the notch, so the world is wider.
+- **More of the world:** a phone shows 20 tiles from top to bottom instead of 16 (near a 1080p monitor's 21.6). Chat that comes in while playing keeps to 4 lines across half the world on the left, off the move stick; tapping Chat or scrolling back shows the whole box.
 
 ### Arena
 - **Less lava, more fighting:** the Shifting Ring's stages (waves 11 on) leave far more floor to fight on. Every stage built over lava (the Shattered Isles, Crossroads, Twin Moons, Orbits, Narrow Halo, Serpent Coil, Shattered Crown, Galaxy, Needle, Broken Rim and Archipelago) keeps a solid stone floor 11 tiles out from the middle, and its isles, bridges, roads, rings and arms are about twice as wide. The Twin Moons has three or four moons, the Orbits' rings never leave a thread of lava between them, and the Bloom, the Frostglass and the Ember Steps reach further out before the lava starts. The hardest stages still have the least floor, but at least two fifths of the room monsters spawn in, where some draws had a sixth.
@@ -39,8 +41,14 @@ Monsters walked through the lava unharmed, so it only ever got in players' way. 
 
 Files: `DoomedBattleArena.Lava.cs` (new), `DoomedWorlds.cs`, `core/worlds/World.cs`, `core/objects/Entity.cs`, `ArenaStages.cs`, `ArenaSeason3Tests.cs`, `client-rs/CHANGELOG.md`, `website/wiki/arena.md`. World server only: rolls with the deploy, nobody disconnected; no Redis data.
 
+### Phones fill the screen
+`web/index.html`'s canvas covered only the safe area (`env(safe-area-inset-*)`), leaving black strips on an iPhone held sideways. It now fills the viewport; a hidden `#safe` element padded with the insets is read by `web::safe_insets` (a few times a second), and since iOS reports the notch's inset on both sides in landscape, the side away from the notch (from `screen.orientation.angle`, else `window.orientation`, both through `Reflect`) keeps only 16 px for its rounded corners. `hud::Layout` gets `safe` (`Layout::fitted` replaces `for_touch`): the bar's contents end at the right inset with its glass running on to the edge, its scale fits the height between top and bottom insets, the foot sits above the bottom inset, and `left()`/`bottom()` place the quest's health, the realm events, the boss history, the keys and the chat. `touch::Ctx::safe` keeps the round buttons inside; the camera centres between the left inset and the bar. `--safe l,t,r,b` emulates insets on the desktop (listed in `login::startup`). `PHONE_TILES_TALL` 16 -> 20; the chat's passing lines on a phone are capped at 4 rows and half the world's width.
+
+Files: `client-rs/web/index.html`, `client-rs/app/src/{web,hud,touch,events,main,login}.rs`, `client-rs/AGENTS.md`, `client-rs/CHANGELOG.md`, `website/wiki/how-to-play.md`. Client only (the web client mostly; desktop unchanged without `--safe`), nobody disconnected.
+
 ## Checks
 - Arena lava: one run on an isolated stack (slot 3), a bot standing in `/god` through wave 1 on the Ember Steps with 75-120 monsters crowding it: on average 0.6 of them in the lava at a time, 4 at most, held-back ones crossing after 2 s, no errors in the log (from a temporary log line, since removed). After fixing the moat's Crystal Lava, missed at first (it's `Sink`, so it was taken for water; seen in game: monsters standing in it unhurt), a second run on the Galaxy: monsters held back at the moat lava's edge, 0.25 in it on average, 2 at most.
 - Arena stages: `dotnet test source/Tests --filter Arena` passes (150); the stage dumps read before and after (`BSK_STAGE_DUMP`), every stage's floor share in `summary.txt`. Not played in game.
 - Phone autofire: `cargo test -p bsk-client` passes (198). Not tried on a phone yet.
 - Touch camera: `cargo test -p bsk-client` passes. Not tried on a phone yet.
+- Full screen: `cargo test -p bsk-client` passes and the wasm build checks; on the iso stack, `--touch --size 852x393 --safe 59,0,59,21` and `59,0,16,21` shots in the Nexus show the bar, buttons, burger, chat and keys inside the insets, 20 tiles tall. Not tried on a real iPhone: which side `screen.orientation.angle` puts the notch on is from the spec, unconfirmed.

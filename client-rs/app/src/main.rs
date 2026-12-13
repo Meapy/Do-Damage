@@ -1050,9 +1050,11 @@ fn nearest_enemy_angle(world: &bsk_world::World, data: &bsk_data::GameData) -> O
         .map(|(dx, dy)| dy.atan2(dx))
 }
 
-/// The HUD's layout for the renderer's size: the compact bar on a phone played by touch.
+/// The HUD's layout for the renderer's size: the compact bar on a phone played by touch, kept
+/// clear of a phone's notch and home bar (`touch::page::safe_insets`).
 fn layout_for((w, h): (u32, u32), touch: bool, px: f32, card_open: bool) -> hud::Layout {
-    let mut lay = if touch { hud::Layout::for_touch(w, h, px) } else { hud::Layout::new(w, h) };
+    let safe = touch::page::safe_insets().map(|v| (v * px).round());
+    let mut lay = hud::Layout::fitted(w, h, safe, touch.then_some(px));
     lay.card_open = card_open;
     lay
 }
@@ -2513,6 +2515,7 @@ impl App {
             size: self.settings.touch_size,
             minimap: (controls && lay.card_over().is_none()).then(|| lay.minimap_box()),
             card: lay.card_over(),
+            safe: lay.safe,
         };
         let out = self.touch.update(now, ctx);
         if let (Some(m), false) = (out.mouse, self.mouse_fixed) {
