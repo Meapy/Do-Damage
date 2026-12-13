@@ -37,7 +37,10 @@ Clash or a Showdown, and the crowd of monsters round them grows with the waves.
 The Arena floats in the sky. Waves 1 to 10 are fought on the **Proving Ground**, the old ring. Then
 in the break before every eleventh wave (11, 21, 31 and on) the floor inside the walls breaks up
 and builds itself again as a new **stage**, named on screen with what to watch out for. No stage
-comes twice until its tier has all been played, and each is laid out afresh every time.
+comes twice until its tier has all been played, and each is laid out afresh every time. Every
+stage leaves plenty of floor to fight on: those built over lava keep a broad stone floor round the
+middle, with wide roads and isles out from it, and even the last tier's leaves well over a third of
+the ring underfoot.
 
 | Waves | Stages |
 |---|---|

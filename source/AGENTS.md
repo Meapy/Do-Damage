@@ -36,7 +36,8 @@ dotnet test source\Tests                                                        
   on failure: `if (!cond) Assert.Fail(...)`.
 - **Floor shapes** (the Arena's stages, `ArenaStages`): `BSK_STAGE_DUMP=<folder> dotnet test Tests
   --filter ArenaSeason3` writes three draws of each stage as text (`.` floor, `~` lava, `P`
-  pillar...): read it before a run in game, which shows only what's on screen. Every draw is
+  pillar...) and `summary.txt`, each stage's share of standable floor where monsters spawn (the
+  tests hold every draw to 45%, 40% in tier 3): read it before a run in game, which shows only what's on screen. Every draw is
   turned, sized and counted by its seed, so a shape fine in one draw can break in another: the
   tests check 24 draws of each, and a failure names the `<stage>:<seed>` to dump.
 - **A real death on a test stack:** a `/spawn`ed monster's kill is a "got rekt" (a gravestone, no

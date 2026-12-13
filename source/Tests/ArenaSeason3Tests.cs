@@ -62,6 +62,15 @@ namespace Tests
             return !tile.NoWalk && !tile.Damaging;
         }
 
+        // how much of the fighting room (within the spawn radius, 22, outside the dais) can be stood
+        // on without burning, sinking or being blocked
+        private static double FootingShare(XmlData data, Dictionary<(int, int), ArenaForms.Look> layout)
+        {
+            var room = layout.Keys.Where(k => k.Item1 * k.Item1 + k.Item2 * k.Item2 <= 22 * 22
+                && k.Item1 * k.Item1 + k.Item2 * k.Item2 > ArenaStages.DaisRadius * ArenaStages.DaisRadius).ToList();
+            return room.Count(k => Walkable(data, layout, k)) / (double)room.Count;
+        }
+
         public static IEnumerable<object[]> Stages => ArenaStages.All.Select(s => new object[] { s });
 
         private static IEnumerable<(int Seed, Dictionary<(int, int), ArenaForms.Look> Layout)> DrawsOf(ArenaStage stage) =>
@@ -101,6 +110,12 @@ namespace Tests
                 var spawnable = layout.Keys.Count(k => k.Item1 * k.Item1 + k.Item2 * k.Item2 <= 22 * 22 && Walkable(data, layout, k));
                 if (spawnable < 250)
                     Assert.Fail($"{stage}:{seed}: only {spawnable} squares to spawn on");
+                // a stage is about the wave, not the footing: nearly half the fighting room stands
+                // firm (in tier 3, the stages of little floor, two fifths)
+                var share = FootingShare(data, layout);
+                var least = ArenaStages.Tier(stage) >= 3 ? 0.4 : 0.45;
+                if (share < least)
+                    Assert.Fail($"{stage}:{seed}: only {share:P0} of the fighting room is floor");
                 // the Oryxes beside the middle (BesideMiddle, 8 squares out) stand on floor within 2 of it
                 foreach (var (sx, sy) in new[] { (-8, 0), (8, 0), (0, -8), (0, 8) })
                     if (!layout.Keys.Any(k => Math.Abs(k.Item1 - sx) <= 2 && Math.Abs(k.Item2 - sy) <= 2 && Walkable(data, layout, k)))
@@ -189,12 +204,15 @@ namespace Tests
                 return;
             Directory.CreateDirectory(folder);
             var data = Data.Value;
+            var summary = new StringBuilder();
             foreach (var stage in ArenaStages.All)
             {
+                var shares = DrawsOf(stage).Select(d => FootingShare(data, d.Layout)).ToList();
+                summary.AppendLine($"{stage,-16} tier {ArenaStages.Tier(stage)}  floor {shares.Average():P0} (least {shares.Min():P0})");
                 var sb = new StringBuilder();
                 foreach (var (seed, layout) in DrawsOf(stage).Take(3))
                 {
-                    sb.AppendLine($"== {stage}:{seed}");
+                    sb.AppendLine($"== {stage}:{seed}  floor {FootingShare(data, layout):P0}");
                     var r = ArenaStages.MorphReach;
                     for (var dy = -r; dy <= r; dy++)
                     {
@@ -212,6 +230,7 @@ namespace Tests
                 }
                 File.WriteAllText(Path.Combine(folder, stage + ".txt"), sb.ToString());
             }
+            File.WriteAllText(Path.Combine(folder, "summary.txt"), summary.ToString());
         }
     }
 }

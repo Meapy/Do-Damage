@@ -1,9 +1,12 @@
-Release 2.7.5: phone autofire aims at the nearest enemy. Deploys the client; nobody is disconnected.
+Release 2.7.5: phone autofire aims at the nearest enemy, and the Arena's stages leave far less lava. Deploys the client and the world server; nobody is disconnected.
 
 ## For players
 
 ### Phones and tablets
 - **Autofire aims for you:** with Auto on and the aim stick let go, shots go at the nearest enemy within 13 tiles (aim assist's reach), and the dotted aim line points at it. With no enemy that near, they keep going the last way you aimed. Holding the aim stick still aims by hand, with aim assist as set in Options.
+
+### Arena
+- **Less lava, more fighting:** the Shifting Ring's stages (waves 11 on) leave far more floor to fight on. Every stage built over lava (the Shattered Isles, Crossroads, Twin Moons, Orbits, Narrow Halo, Serpent Coil, Shattered Crown, Galaxy, Needle, Broken Rim and Archipelago) keeps a solid stone floor 11 tiles out from the middle, and its isles, bridges, roads, rings and arms are about twice as wide. The Twin Moons has three or four moons, the Orbits' rings never leave a thread of lava between them, and the Bloom, the Frostglass and the Ember Steps reach further out before the lava starts. The hardest stages still have the least floor, but at least two fifths of the room monsters spawn in, where some draws had a sixth.
 
 ## Details
 
@@ -12,5 +15,15 @@ Before, touch autofire kept firing along the last aim-stick direction and only p
 
 Files: `client-rs/app/src/main.rs`, `client-rs/app/src/touch.rs`, `client-rs/CHANGELOG.md`, `website/wiki/how-to-play.md`. Client only (the web client and desktop builds); no server change, nobody disconnected, no Redis data touched.
 
+### Arena stages: less lava
+Players found some stages more about staying on the floor than fighting the wave. Measured over 24 draws of each, the share of the fighting room (within the spawn radius, 22, outside the dais) that can be stood on was 19-38% for the Twin Moons, Crossroads, Shattered Isles and every tier 3 stage, with draws down to 15%. Now it is 43% at the least for tier 3 and 47% for the rest; the deep-water stages (Marsh, Tidal Ring) and the open ones are unchanged.
+
+- `ArenaStages.CoreRadius` (11): the stages made of shapes over the lava (`Cored`) keep plain floor that far out, its edge marked with accent; the Archipelago's tree grows from its edge.
+- Wider shapes: Shattered Isles' isles and bridges (5 wide), Crossroads' roads and outer ring, Twin Moons' moons, roads (10 wide) and count (3-4), Orbits' rings (about 5 wide, at least 7 apart, one broad band where only one fits) and spokes, Narrow Halo's halo and spokes, Serpent Coil's road (6 wide), Shattered Crown's isles and bridges, Galaxy's arms (about 7 wide, 4-5 of them), Needle's roads and ends, Broken Rim's rim, spokes (3-4) and size, Archipelago's isles and paths. Bloom 18 -> 24, Frostglass 20 -> 23, Ember Steps 22 -> 26 with wider cells.
+- `ArenaSeason3Tests.EveryDrawIsSound` now fails a draw with less than 45% of that room standable (40% for tier 3); `BSK_STAGE_DUMP` also writes `summary.txt` with each stage's share.
+
+Files: `source/WorldServer/core/worlds/impl/ArenaStages.cs`, `source/Tests/ArenaSeason3Tests.cs`, `source/AGENTS.md`, `client-rs/CHANGELOG.md`, `website/wiki/arena.md`. World server only (no message or client change): rolls with the deploy, nobody disconnected; a game under way keeps the stage it has and draws the new shapes from its next shift. No Redis data touched. The stage hints players read are unchanged (they still describe each stage against the others).
+
 ## Checks
+- Arena stages: `dotnet test source/Tests --filter Arena` passes (150); the stage dumps read before and after (`BSK_STAGE_DUMP`), every stage's floor share in `summary.txt`. Not played in game.
 - Phone autofire: `cargo test -p bsk-client` passes (198). Not tried on a phone yet.
