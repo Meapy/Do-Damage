@@ -847,7 +847,7 @@ COSMETIC = re.compile(r"^(SetAltTexture|Flash|ChangeSize|Decay|StayAbove|ScaleHP
                       r"Cooldown|Music|Sound|SetNoXp|Suicide|Despawn|RemoveObject|ConditionEffectBehavior|Pet.*|Ally.*|"
                       r"KeepMinions|WormSegment|FungalFlash|TheatreHold|"
                       r"RollingBarrel|ColonyLights|ObstacleFuse|RingOnce|NightmareColonyFight|"
-                      r"ArachnaBuffs|ArachnaSacs|ArachnaMode|ArachnaSpokes|ArachnaStarRun|ArachnaJoin|ArachnaDeath|CrawlingEggBreak)$")
+                      r"ArachnaBuffs|ArachnaSacs|ArachnaMode|ArachnaSpokes|ArachnaStarRun|ArachnaJoin|ArachnaDeath|CrawlingEggBreak|MwCover|MwClearTiles|MwGrow|MwFountainSpawns|MwStarLob|MwHeal)$")
 
 # special attacks the behaviour files share, as a player sees them
 SPECIAL = {
@@ -882,6 +882,9 @@ SPECIAL = {
     "StalkerTrail": "leaves a slowing web round itself",
     "ArachnaSpoke": "fires along its lines of web",
     "DropObject": "drops bombs",
+    "MwPulse": "bursts all round itself as it lands",
+    "MwLob": "lobs bombs at you",
+    "MwConeShoot": "fires fans of shots",
 }
 
 MOVES = [  # the first that's there says how it moves

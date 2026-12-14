@@ -504,6 +504,14 @@ CRAWLING_NOTE = ("Web-strewn tunnels down to the Son of Arachna's web. Eggs on t
                  "stars behind and spits where she stops; a Goliath, a Stalker and a Creeper spider join "
                  "her in turn. Her death opens a Realm Portal where she stood.")
 
+WOODS_NOTE = ("Laid out anew each visit: 12 to 14 glades joined by paths through the forest, four of them "
+              "on the way from where you arrive to the Fountain Spirit's, each with its fairies. She sleeps "
+              "under her fountain until you come near and greets you; the first blow wakes her, and from then "
+              "on the four small fountains round her send out fairies while she lives. Behind her fountain, "
+              "shielded and then armoured, she throws water four ways, straight and diagonal by turns. At seven "
+              "eighths of her health she rises from it, growing and healing while she can't be hurt, then "
+              "fights by turns, resting at her spot between them.")
+
 PARASITE_NOTE = ("Laid out anew each visit: five rooms from where you arrive to the Nightmare Colony's, "
                  "and three chains of rooms off them, one now and then ending in the treasure room with the "
                  "Infested Chest. Breakable blockades wall the halls. Barrels stand on their slots: walk into "
@@ -570,6 +578,7 @@ DUNGEON_FIGHT_NOTES = {
     "The Nest": NEST_NOTE,
     "Parasite Chambers": PARASITE_NOTE,
     "The Crawling Depths": CRAWLING_NOTE,
+    "Magic Woods": WOODS_NOTE,
     "Elder Davy Jones' Locker": LOCKER_NOTE,
     "Elder Lost Halls": "Late in his second life, below two fifths of it, the Elder Marble Colossus goes back to "
                         "the heart of his hall for his Reckoning: wheels of marble turning one way round him, "

@@ -1427,6 +1427,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `tools/draw_crawling.py`): their map, art and five new spiders; the Son of Arachna's four rounds
   opened by breaking her giant egg sacs, her web's spokes (AGPL-3.0). Our health and loot. World
   server and client.
+- **The Magic Woods from Exalted Sanctum** (2026-12-14; `MagicWoodsLayout.cs`,
+  `rooms/MagicWoodsRooms.cs`, `MagicWoodsWorld.cs`, `MagicWoodsFights.cs`, `BehaviorDb.MagicWoods.cs`):
+  laid out anew each visit, glades of fairies through a forest; every fairy's fight, the Fountain
+  Spirit asleep under her fountain, then rising from it (AGPL-3.0). Our health and loot; the boss
+  spawner is gone. World server only.
 - **The Parasite Chambers from Exalted Sanctum** (2026-12-13; `ParasiteLayout.cs`,
   `rooms/ParasiteRooms.cs`, `ParasiteWorld.cs`, `ParasiteFights.cs`, `BehaviorDb.ParasiteChambers.cs`):
   laid out anew each visit; barrels players roll break the colonies' and the Nightmare Colony's

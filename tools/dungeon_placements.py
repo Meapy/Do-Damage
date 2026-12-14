@@ -1,11 +1,10 @@
 """Objects placed by hand on dungeon maps that came without them (2026-11-13).
 
-Some upstream dungeon maps lack the controllers and set pieces their fights need: the Magic Woods
-had no boss spawner in its fountain, the Fungal Cavern no Cavern Crystals, drill, drill wall or
-Crystal Worm Mother; the Deadwater Docks names its breakable walls by an id the game lacks. This
-script renames those and puts each listed object on its tile of the `.jm` map, and is safe
-to run again: a tile that already holds the object is left alone, and one that holds anything
-else stops the script, so nothing on a map is overwritten by mistake.
+Some upstream dungeon maps lack the controllers and set pieces their fights need: the Fungal Cavern
+had no Cavern Crystals, drill, drill wall or Crystal Worm Mother; the Deadwater Docks names its
+breakable walls by an id the game lacks. This script renames those and puts each listed object on
+its tile of the `.jm` map, and is safe to run again: a tile that already holds the object is left
+alone, and one that holds anything else stops the script, so nothing on a map is overwritten by mistake.
 
     python tools/dungeon_placements.py [--check]
 
@@ -34,10 +33,6 @@ CAVERN_CRYSTALS = [
 ]
 
 PLACEMENTS = {
-    "Magic Woods.jm": [
-        # in the fountain's pool, four tiles above its spout (132, 116); BehaviorDb.MagicWoods.cs
-        (132, 112, "MW Boss Spawner"),
-    ],
     "Fungal Cavern.jm": (
         [(x, y, "GC Crystal") for x, y in CAVERN_CRYSTALS]
         + [

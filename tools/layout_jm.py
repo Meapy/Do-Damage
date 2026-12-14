@@ -4,10 +4,11 @@ each visit (source/Shared/terrain/LibraryLayout.cs, TombLayout.cs); this takes o
 tests dumped:
 
     set BSK_LAYOUT_DUMP=<folder>
-    dotnet test source/Tests --filter "CursedLibraryTests|TombTests"
+    dotnet test source/Tests --filter "CursedLibraryTests|TombTests|ParasiteTests|MagicWoodsTests"
     python tools/layout_jm.py <folder>/library0.json "Cursed Library" [--png <out.png>]
     python tools/layout_jm.py <folder>/tomb0.json "Tomb of the Ancients"
     python tools/layout_jm.py <folder>/parasite0.json "Parasite Chambers"
+    python tools/layout_jm.py <folder>/woods0.json "Magic Woods"
 
 What a layout places as monsters between squares (the Tomb's) goes in at the square it stands on.
 """

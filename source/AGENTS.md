@@ -164,7 +164,11 @@ dotnet test source\Tests                                                        
   Parasite Chambers' Nightmare Colony): `/spawn pD Boss` then `/spawn pD Barrel` on the bot, which
   touches the barrel; it rolls into the boss, and comes back to break each new shield. `/smite`
   hits everything in its radius, a boss's shields and parts too: smiting the Son of Arachna also
-  breaks her giant egg sacs, which moves her fight on; `/tppos 27 45` stands by her. A monster that has left its world
+  breaks her giant egg sacs, which moves her fight on; `/tppos 27 45` stands by her. A boss that's a
+  quest (the Fountain Spirit) in a dungeon laid out anew: `/tq` takes you to her. A dungeon's
+  boss may come Epic or Legendary, with two or three times the health: smite by a share of her
+  health, not a number from an earlier run. `BehaviorDb.InitGameData` is there only while the
+  behaviours load: in a tick, use `host.GameServer.Resources.GameData`. A monster that has left its world
   keeps its `World`: `LeaveWorld` only marks it `Dead`, so a check that something is gone must
   read `Dead` too (`FightShots.Gone`), or a phase waiting on it never ends.
 - **Logs:** `build/live/<slot>/logs/wServer/<date>/info.txt` and `error.txt` (`build/iso<N>/` on a
