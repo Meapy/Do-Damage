@@ -1427,6 +1427,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `tools/draw_crawling.py`): their map, art and five new spiders; the Son of Arachna's four rounds
   opened by breaking her giant egg sacs, her web's spokes (AGPL-3.0). Our health and loot. World
   server and client.
+- **The Mad Lab from Exalted Sanctum** (2026-12-14; `MadLabLayout.cs`, `RoomDungeon.cs`,
+  `rooms/MadLabRooms.cs`, `MadLabWorld.cs`, `LabFights.cs`, `BehaviorDb.Lab.cs`, the Tesla Coil in
+  both Mad Lab XMLs): laid out anew each visit; Dr Terrible's rounds and bubble, the vats' hex, and
+  the Horrific Creation behind a secret wall that opens once every Tesla Coil is broken, hurt only
+  as a pet in a green vat (AGPL-3.0). Our health and loot. World server and client XML.
 - **The Magic Woods from Exalted Sanctum** (2026-12-14; `MagicWoodsLayout.cs`,
   `rooms/MagicWoodsRooms.cs`, `MagicWoodsWorld.cs`, `MagicWoodsFights.cs`, `BehaviorDb.MagicWoods.cs`):
   laid out anew each visit, glades of fairies through a forest; every fairy's fight, the Fountain

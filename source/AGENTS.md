@@ -167,7 +167,7 @@ dotnet test source\Tests                                                        
   breaks her giant egg sacs, which moves her fight on; `/tppos 27 45` stands by her. A boss that's a
   quest (the Fountain Spirit) in a dungeon laid out anew: `/tq` takes you to her. A dungeon's
   boss may come Epic or Legendary, with two or three times the health: smite by a share of her
-  health, not a number from an earlier run. `BehaviorDb.InitGameData` is there only while the
+  health, not a number from an earlier run. The Horrific Creation can be hurt only as a pet (its leap landing in a green vat), so a smite "hits" it for nothing; spawn it by you (`/spawn Horrific Creation`) to watch it fight. `BehaviorDb.InitGameData` is there only while the
   behaviours load: in a tick, use `host.GameServer.Resources.GameData`. A monster that has left its world
   keeps its `World`: `LeaveWorld` only marks it `Dead`, so a check that something is gone must
   read `Dead` too (`FightShots.Gone`), or a phase waiting on it never ends.

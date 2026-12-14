@@ -847,7 +847,7 @@ COSMETIC = re.compile(r"^(SetAltTexture|Flash|ChangeSize|Decay|StayAbove|ScaleHP
                       r"Cooldown|Music|Sound|SetNoXp|Suicide|Despawn|RemoveObject|ConditionEffectBehavior|Pet.*|Ally.*|"
                       r"KeepMinions|WormSegment|FungalFlash|TheatreHold|"
                       r"RollingBarrel|ColonyLights|ObstacleFuse|RingOnce|NightmareColonyFight|"
-                      r"ArachnaBuffs|ArachnaSacs|ArachnaMode|ArachnaSpokes|ArachnaStarRun|ArachnaJoin|ArachnaDeath|CrawlingEggBreak|MwCover|MwClearTiles|MwGrow|MwFountainSpawns|MwStarLob|MwHeal)$")
+                      r"ArachnaBuffs|ArachnaSacs|ArachnaMode|ArachnaSpokes|ArachnaStarRun|ArachnaJoin|ArachnaDeath|CrawlingEggBreak|MwCover|MwClearTiles|MwGrow|MwFountainSpawns|MwStarLob|MwHeal|LabDeath|VatHex|DrTerribleFight|CreationFight)$")
 
 # special attacks the behaviour files share, as a player sees them
 SPECIAL = {

@@ -512,6 +512,19 @@ WOODS_NOTE = ("Laid out anew each visit: 12 to 14 glades joined by paths through
               "eighths of her health she rises from it, growing and healing while she can't be hurt, then "
               "fights by turns, resting at her spot between them.")
 
+LAB_NOTE = ("Laid out anew each visit: rooms of vats, cages and Tesla Coils from where you arrive to Dr "
+            "Terrible's, more off the way, some walled off by breakable walls. He can't be hurt until you "
+            "come near; then he fights in rounds: twenty seconds in the open, three of his four gas spawners "
+            "flashing a warning and then firing rings, a Green Potion thrown at you every two seconds and two "
+            "turrets, and twenty seconds in his bubble, out of reach, while his cages let out cyborgs, "
+            "escaped experiments and mini bots. Standing in a green vat near a Hexxer hexes, quickens and "
+            "stuns you for up to 30 seconds; a blue vat by a DeHexxer cures it. His death opens a Realm Portal "
+            "and wakes the Horrific Creation behind a secret wall, which opens once every Tesla Coil in the "
+            "lab is broken. It can't be hurt while it walks, fires waves and shock rings, leaps at you and "
+            "charges up rings of energy; lure its leap into a green vat and it turns into a pet for a few "
+            "seconds, open to hurt, before it runs to a blue vat to wash it off. Its death opens another "
+            "Realm Portal.")
+
 PARASITE_NOTE = ("Laid out anew each visit: five rooms from where you arrive to the Nightmare Colony's, "
                  "and three chains of rooms off them, one now and then ending in the treasure room with the "
                  "Infested Chest. Breakable blockades wall the halls. Barrels stand on their slots: walk into "
@@ -579,6 +592,7 @@ DUNGEON_FIGHT_NOTES = {
     "Parasite Chambers": PARASITE_NOTE,
     "The Crawling Depths": CRAWLING_NOTE,
     "Magic Woods": WOODS_NOTE,
+    "Mad Lab": LAB_NOTE,
     "Elder Davy Jones' Locker": LOCKER_NOTE,
     "Elder Lost Halls": "Late in his second life, below two fifths of it, the Elder Marble Colossus goes back to "
                         "the heart of his hall for his Reckoning: wheels of marble turning one way round him, "

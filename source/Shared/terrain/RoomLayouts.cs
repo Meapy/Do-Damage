@@ -71,7 +71,10 @@ namespace Shared.terrain
 
         // the squares in use, with a margin of empty ones round them (or, with crop false, the
         // whole grid, so its squares keep their places: the Candyland's world needs them)
-        public static TerrainTile[,] ToTiles(XmlData data, Grid g, bool crop = true)
+        public static TerrainTile[,] ToTiles(XmlData data, Grid g, bool crop = true) => ToTiles(data, g, out _, out _, crop);
+
+        // the same, saying where the grid's (0, 0) went: a square (x, y) of the grid is (x - dx, y - dy)
+        public static TerrainTile[,] ToTiles(XmlData data, Grid g, out int dx, out int dy, bool crop = true)
         {
             int x0 = g.W, y0 = g.H, x1 = -1, y1 = -1;
             for (var x = 0; x < g.W; x++)
@@ -88,6 +91,8 @@ namespace Shared.terrain
                 (x0, y0, x1, y1, margin) = (0, 0, g.W - 1, g.H - 1, 0);
             var w = x1 - x0 + 1 + 2 * margin;
             var h = y1 - y0 + 1 + 2 * margin;
+            dx = x0 - margin;
+            dy = y0 - margin;
             var spawn = new HashSet<(int, int)>(g.Spawn);
             var missing = new HashSet<string>();
             var tiles = new TerrainTile[w, h];

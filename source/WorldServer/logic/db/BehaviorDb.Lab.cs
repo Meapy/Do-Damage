@@ -5,183 +5,21 @@ using WorldServer.logic.transitions;
 
 namespace WorldServer.logic
 {
+    // The Mad Lab, fought as Exalted Sanctum fights it (its logic/db/BehaviorDb.MadLab.cs, AGPL-3.0,
+    // as this repository), with our health and loot. Its speeds are EsWalk's. Dr Terrible's and the
+    // Horrific Creation's fights are LabFights.cs; the coils, the door and the portals MadLabWorld's.
     partial class BehaviorDb
     {
-        private _ Lab = () => Behav()  // credits to sebastianfra12 and ossimc82 :3
-        .Init("Dr Terrible",
-            new State(
-                new DropPortalOnDeath("Realm Portal", 1),
-                new State("idle",
-                    new PlayerWithinTransition(12, "GP"),
-                    new HpLessTransition(.2, "rage")
+        private _ Lab = () => Behav()
+            // His spawners, cages and bubble play their parts in his fight; they can't be hurt.
+            .Init("Dr Terrible",
+                new State(
+                    new DrTerribleFight(),
+                    new LabDeath((lab, host) => lab.DrTerribleDied(host))
                     ),
-                new State("rage",
-                    new Order(100, "Monster Cage", "no spawn"),
-                    new Order(100, "Red Gas Spawner UL", "OFF"),
-                    new Order(100, "Red Gas Spawner UR", "OFF"),
-                    new Order(100, "Red Gas Spawner LL", "OFF"),
-                    new Order(100, "Red Gas Spawner LR", "OFF"),
-                    new Wander(0.5),
-                    new SetAltTexture(0),
-                    new TossObject("Green Potion", coolDown: 1500, coolDownOffset: 0),
-                    new TimedTransition(12000, "rage TA")
-                    ),
-                new State("rage TA",
-                    new Order(100, "Monster Cage", "no spawn"),
-                    new Order(100, "Red Gas Spawner UL", "OFF"),
-                    new Order(100, "Red Gas Spawner UR", "OFF"),
-                    new Order(100, "Red Gas Spawner LL", "OFF"),
-                    new Order(100, "Red Gas Spawner LR", "OFF"),
-                    new Wander(0.5),
-                    new SetAltTexture(0),
-                    new TossObject("Turret Attack", coolDown: 1500, coolDownOffset: 0),
-                    new TimedTransition(10000, "rage")
-                    ),
-                new State("GP",
-                    new Order(100, "Monster Cage", "no spawn"),
-                    new Order(100, "Red Gas Spawner UL", "OFF"),
-                    new Order(100, "Red Gas Spawner UR", "OFF"),
-                    new Order(100, "Red Gas Spawner LL", "OFF"),
-                    new Order(100, "Red Gas Spawner LR", "OFF"),
-                    new Wander(0.5),
-                    new SetAltTexture(0),
-                    new Taunt(0.5, "For Science!"),
-                    new TossObject("Green Potion", coolDown: 2000, coolDownOffset: 0),
-                    new TimedTransition(12000, "TA")
-                    ),
-                new State("TA",
-                    new Order(100, "Monster Cage", "no spawn"),
-                    new Order(100, "Red Gas Spawner UL", "OFF"),
-                    new Order(100, "Red Gas Spawner UR", "ON"),
-                    new Order(100, "Red Gas Spawner LL", "ON"),
-                    new Order(100, "Red Gas Spawner LR", "ON"),
-                    new Wander(0.5),
-                    new SetAltTexture(0),
-                    new TossObject("Turret Attack", coolDown: 2000, coolDownOffset: 0),
-                    new TimedTransition(10000, "hide")
-                    ),
-                new State("hide",
-                    new Order(100, "Monster Cage", "spawn"),
-                    new Order(100, "Red Gas Spawner UL", "OFF"),
-                    new Order(100, "Red Gas Spawner UR", "OFF"),
-                    new Order(100, "Red Gas Spawner LL", "OFF"),
-                    new Order(100, "Red Gas Spawner LR", "OFF"),
-                    new Order(10, "Dr Terrible Bubble", "spawning"),
-                    new ReturnToSpawn(speed: 1),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                    new SetAltTexture(1),
-
-                    new TimedTransition(15000, "nohide")
-                    ),
-                new State("nohide",
-                    new Order(100, "Monster Cage", "no spawn"),
-                    new Order(100, "Red Gas Spawner UL", "ON"),
-                    new Order(100, "Red Gas Spawner UR", "OFF"),
-                    new Order(100, "Red Gas Spawner LL", "ON"),
-                    new Order(100, "Red Gas Spawner LR", "ON"),
-                    new Order(10, "Dr Terrible Bubble", "idle"),
-                    new Wander(0.5),
-                    new SetAltTexture(0),
-                    new TossObject("Green Potion", coolDown: 2000, coolDownOffset: 0),
-                    new TimedTransition(12000, "TA2")
-                    ),
-                new State("TA2",
-                    new Order(100, "Monster Cage", "no spawn"),
-                    new Order(100, "Red Gas Spawner UL", "ON"),
-                    new Order(100, "Red Gas Spawner UR", "OFF"),
-                    new Order(100, "Red Gas Spawner LL", "ON"),
-                    new Order(100, "Red Gas Spawner LR", "ON"),
-                    new Wander(0.5),
-                    new SetAltTexture(0),
-                    new TossObject("Green Potion", coolDown: 2000, coolDownOffset: 0),
-                    new TimedTransition(10000, "hide2")
-                    ),
-                new State("hide2",
-                    new Order(100, "Monster Cage", "spawn"),
-                    new Order(100, "Red Gas Spawner UL", "OFF"),
-                    new Order(100, "Red Gas Spawner UR", "OFF"),
-                    new Order(100, "Red Gas Spawner LL", "OFF"),
-                    new Order(100, "Red Gas Spawner LR", "OFF"),
-                    new Order(10, "Dr Terrible Bubble", "spawning"),
-                    new ReturnToSpawn(speed: 1),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                    new SetAltTexture(1),
-                    new TimedTransition(15000, "nohide2")
-                    ),
-                new State("nohide2",
-                    new Order(100, "Monster Cage", "no spawn"),
-                    new Order(100, "Red Gas Spawner UL", "ON"),
-                    new Order(100, "Red Gas Spawner UR", "ON"),
-                    new Order(100, "Red Gas Spawner LL", "OFF"),
-                    new Order(100, "Red Gas Spawner LR", "ON"),
-                    new Order(10, "Dr Terrible Bubble", "idle"),
-                    new Wander(0.5),
-                    new SetAltTexture(0),
-                    new TossObject("Green Potion", coolDown: 2000, coolDownOffset: 0),
-                    new TimedTransition(12000, "TA3")
-                    ),
-                new State("TA3",
-                    new Order(100, "Monster Cage", "no spawn"),
-                    new Order(100, "Red Gas Spawner UL", "ON"),
-                    new Order(100, "Red Gas Spawner UR", "ON"),
-                    new Order(100, "Red Gas Spawner LL", "OFF"),
-                    new Order(100, "Red Gas Spawner LR", "ON"),
-                    new Wander(0.5),
-                    new SetAltTexture(0),
-                    new TossObject("Green Potion", coolDown: 2000, coolDownOffset: 0),
-                    new TimedTransition(10000, "hide3")
-                    ),
-                new State("hide3",
-                    new Order(100, "Monster Cage", "spawn"),
-                    new Order(100, "Red Gas Spawner UL", "OFF"),
-                    new Order(100, "Red Gas Spawner UR", "OFF"),
-                    new Order(100, "Red Gas Spawner LL", "OFF"),
-                    new Order(100, "Red Gas Spawner LR", "OFF"),
-                    new Order(10, "Dr Terrible Bubble", "spawning"),
-                    new ReturnToSpawn(speed: 1),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                    new SetAltTexture(1),
-                    new TimedTransition(15000, "nohide3")
-                    ),
-                new State("nohide3",
-                    new Order(100, "Monster Cage", "no spawn"),
-                    new Order(100, "Red Gas Spawner UL", "ON"),
-                    new Order(100, "Red Gas Spawner UR", "ON"),
-                    new Order(100, "Red Gas Spawner LL", "ON"),
-                    new Order(100, "Red Gas Spawner LR", "OFF"),
-                    new Order(10, "Dr Terrible Bubble", "idle"),
-                    new Wander(0.5),
-                    new SetAltTexture(0),
-                    new TossObject("Green Potion", coolDown: 2000, coolDownOffset: 0),
-                    new TimedTransition(12000, "TA4")
-                    ),
-                new State("TA4",
-                    new Order(100, "Monster Cage", "no spawn"),
-                    new Order(100, "Red Gas Spawner UL", "ON"),
-                    new Order(100, "Red Gas Spawner UR", "ON"),
-                    new Order(100, "Red Gas Spawner LL", "ON"),
-                    new Order(100, "Red Gas Spawner LR", "OFF"),
-                    new Wander(0.5),
-                    new SetAltTexture(0),
-                    new TossObject("Green Potion", coolDown: 2000, coolDownOffset: 0),
-                    new TimedTransition(10000, "hide4")
-                    ),
-                new State("hide4",
-                    new Order(100, "Monster Cage", "spawn"),
-                    new Order(100, "Red Gas Spawner UL", "OFF"),
-                    new Order(100, "Red Gas Spawner UR", "OFF"),
-                    new Order(100, "Red Gas Spawner LL", "OFF"),
-                    new Order(100, "Red Gas Spawner LR", "OFF"),
-                    new Order(10, "Dr Terrible Bubble", "spawning"),
-                    new ReturnToSpawn(speed: 1),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                    new SetAltTexture(1),
-                    new TimedTransition(15000, "idle")
-                    )
-                ),
                 new Threshold(0.005,
                     LootTemplates.BasicDrop()
-                ),
+                    ),
                 new Threshold(0.005,
                     new ItemLoot("Support Bot Generator", 0.015),
                     new ItemLoot("Potion of Wisdom", 1),
@@ -190,318 +28,133 @@ namespace WorldServer.logic
                     new ItemLoot("Robe of the Mad Scientist", 0.01),
                     new ItemLoot("Experimental Ring", 0.01)
                     )
-                )
-        .Init("Dr Terrible Bubble",
-            new State(
-                new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                new State("idle",
-                    new SetAltTexture(0)
-                    ),
-                new State("spawning",
-                    new SetAltTexture(1),
-                    new TimedTransition(500, "spawningTwo")
-                    ),
-                new State("spawningTwo",
-                    new SetAltTexture(2),
-                    new TimedTransition(500, "spawning")
-                    )
-                )
             )
-        .Init("Dr Terrible Mini Bot",
-            new State(
-                 new Wander(0.5),
-                 new Shoot(10, 2, 20, angleOffset: 0 / 2, projectileIndex: 0, coolDown: 1000)
-                 )
-            )
-        .Init("Dr Terrible Rampage Cyborg",
-            new State(
-                new State("idle",
-                    new PlayerWithinTransition(10, "normal"),
-                new State("normal",
-                    new Wander(0.5),
-                    new Follow(0.6, range: 1, duration: 5000, coolDown: 0),
-                    new Shoot(10, 1, 0, defaultAngle: 0, angleOffset: 0, projectileIndex: 0, predictive: 1,
-                    coolDown: 800, coolDownOffset: 0),
-                    new HpLessTransition(.2, "blink"),
-                    new TimedTransition(10000, "rage blink")
+            .Init("Horrific Creation",
+                new State(
+                    new ScaleHP2(20),
+                    new CreationFight(),
+                    new LabDeath((lab, host) => lab.CreationDied(host))
                     ),
-                new State("rage blink",
-                    new Wander(0.5),
-                    new Flash(0xf0e68c, flashRepeats: 5, flashPeriod: 0.1),
-                    new Follow(0.6, range: 1, duration: 5000, coolDown: 0),
-                    new Shoot(10, 1, 0, defaultAngle: 0, angleOffset: 0, projectileIndex: 1, predictive: 1,
-                    coolDown: 800, coolDownOffset: 0),
-                    new HpLessTransition(.2, "blink"),
-                    new TimedTransition(3000, "rage")
-                    ),
-                new State("rage",
-                     new Wander(0.5),
-                    new Flash(0xf0e68c, flashRepeats: 5, flashPeriod: 0.1),
-                    new Follow(0.6, range: 1, duration: 5000, coolDown: 0),
-                    new Shoot(10, 1, 0, defaultAngle: 0, angleOffset: 0, projectileIndex: 1, predictive: 1,
-                    coolDown: 800, coolDownOffset: 0),
-                    new HpLessTransition(.2, "blink")
-                    ),
-                new State("blink",
-                    new Wander(0.5),
-                    new Follow(0.6, range: 1, duration: 5000, coolDown: 0),
-                    new Flash(0xfFF0000, flashRepeats: 10000, flashPeriod: 0.1),
-                    new TimedTransition(2000, "explode")
-                    ),
-                new State("explode",
-                    new Flash(0xfFF0000, 1, 9000001),
-                    new Shoot(10, count: 8, projectileIndex: 2, fixedAngle: fixedAngle_RingAttack2),
-                    new Suicide()
-                )
+                new Threshold(0.01,
+                    new ItemLoot("Horrific Creation Generator", 0.01),
+                    new ItemLoot("Potion of Wisdom", 1)
                     )
             )
+            // every Tesla Coil in the lab must break before the Creation's door opens
+            .Init("Tesla Coil", new State(new LabDeath((lab, host) => lab.CoilDied(host))))
+            .Init("Hexxer", new State(new VatHex(true)))
+            .Init("DeHexxer", new State(new VatHex(false)))
+            .Init("Red Gas Spawner UL", new State(new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true)))
+            .Init("Red Gas Spawner UR", new State(new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true)))
+            .Init("Red Gas Spawner LL", new State(new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true)))
+            .Init("Red Gas Spawner LR", new State(new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true)))
+            .Init("Monster Cage", new State(new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true)))
+            .Init("Dr Terrible Bubble", new State(new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true)))
+            .Init("Green Potion",
+                new State(
+                    new Flash(0xF44336, 0.1, 15),
+                    new Shoot(0, 6, 60, 0, fixedAngle: 150, coolDownOffset: 1000, coolDown: 100000),
+                    new Decay(1200)
+                    )
             )
-        .Init("Dr Terrible Escaped Experiment",
-              new State(
-                  new Follow(0.5, 8, 1),
-                  new Shoot(10, 1, 0, defaultAngle: 0, angleOffset: 0, projectileIndex: 0, predictive: 1,
-                  coolDown: 800, coolDownOffset: 0)
-                  )
-               )
-            .Init("Mini Bot",
-            new State(
-                 new Wander(0.5),
-                 new Shoot(10, 2, 20, angleOffset: 0 / 2, projectileIndex: 0, coolDown: 1000)
-                 )
+            .Init("Turret Attack",
+                new State(
+                    new Shoot(12, 2, 60, 0, coolDown: 1000),
+                    new Decay(15000)
+                    )
             )
-         .Init("Rampage Cyborg",
-            new State(
-                new State("idle",
-                    new PlayerWithinTransition(10, "normal"),
-                new State("normal",
-                    new Wander(0.5),
-                    new Follow(0.6, range: 1, duration: 5000, coolDown: 0),
-                    new Shoot(10, 1, 0, defaultAngle: 0, angleOffset: 0, projectileIndex: 0, predictive: 1,
-                    coolDown: 800, coolDownOffset: 0),
-                    new HpLessTransition(.2, "blink"),
-                    new TimedTransition(10000, "rage blink")
-                    ),
-                new State("rage blink",
-                    new Wander(0.5),
-                    new Flash(0xf0e68c, flashRepeats: 5, flashPeriod: 0.1),
-                    new Follow(0.6, range: 1, duration: 5000, coolDown: 0),
-                    new Shoot(10, 1, 0, defaultAngle: 0, angleOffset: 0, projectileIndex: 1, predictive: 1,
-                    coolDown: 800, coolDownOffset: 0),
-                    new HpLessTransition(.2, "blink"),
-                    new TimedTransition(3000, "rage")
-                    ),
-                new State("rage",
-                    new Wander(0.5),
-                    new Flash(0xf0e68c, flashRepeats: 5, flashPeriod: 0.1),
-                    new Follow(0.6, range: 1, duration: 5000, coolDown: 0),
-                    new Shoot(10, 1, 0, defaultAngle: 0, angleOffset: 0, projectileIndex: 1, predictive: 1,
-                    coolDown: 800, coolDownOffset: 0),
-                    new HpLessTransition(.2, "blink")
-                    ),
-                new State("blink",
-                    new Wander(0.5),
-                    new Follow(0.6, range: 1, duration: 5000, coolDown: 0),
-                    new Flash(0xfFF0000, flashRepeats: 10000, flashPeriod: 0.1),
-                    new TimedTransition(2000, "explode")
-                    ),
-                new State("explode",
-                    new Flash(0xfFF0000, 1, 9000001),
-                    new Shoot(10, count: 8, projectileIndex: 2, fixedAngle: fixedAngle_RingAttack2),
-                    new Suicide()
-                )
-             )
+            .Init("Mini Bot", LabMiniBot())
+            .Init("Dr Terrible Mini Bot", LabMiniBot())
+            .Init("Rampage Cyborg", LabRampageCyborg())
+            .Init("Dr Terrible Rampage Cyborg", LabRampageCyborg())
+            .Init("Escaped Experiment",
+                new State(
+                    new Prioritize(new Follow(EsWalk(0.41), 10, 3), new Wander(EsWalk(0.41))),
+                    new Shoot(10, 1, projectileIndex: 0, coolDown: 600),
+                    new HealGroup(6, "Mad Lab", 2000, 300)
+                    )
             )
-                )
-        .Init("Escaped Experiment",
-              new State(
-                  new Wander(0.5),
-                  new Shoot(10, 1, 0, defaultAngle: 0, angleOffset: 0, projectileIndex: 0, predictive: 1,
-                  coolDown: 800, coolDownOffset: 0)
-                  )
+            .Init("Dr Terrible Escaped Experiment",
+                new State(
+                    new Prioritize(new Follow(EsWalk(0.41), 12, 3), new Wander(EsWalk(0.41))),
+                    new Shoot(10, 1, projectileIndex: 0, coolDown: 600)
+                    )
             )
-        .Init("West Automated Defense Turret",
+            .Init("Enforcer Bot 3000",
+                new State(
+                    new Prioritize(new Follow(EsWalk(0.41), 10, 4), new Wander(EsWalk(0.41))),
+                    new Shoot(8, 3, 30, 0, coolDown: 1600),
+                    new Shoot(2.4, 3, 45, 1, coolDown: 1600),
+                    new TransformOnDeath("Mini Bot"),
+                    new TransformOnDeath("Mini Bot", probability: 0.5),
+                    new TransformOnDeath("Mini Bot", probability: 0.5)
+                    )
+            )
+            .Init("Crusher Abomination",
+                new State(
+                    new Prioritize(new Follow(EsWalk(0.41), 10, 4), new Wander(EsWalk(0.41))),
+                    new State("full",
+                        new Shoot(10, 3, 30, 0, coolDown: 1000),
+                        new HpLessTransition(0.75, "hurt")
+                        ),
+                    new State("hurt",
+                        new ChangeSize(1, 200),
+                        new Shoot(10, 3, 30, 1, coolDown: 1200),
+                        new HpLessTransition(0.5, "half")
+                        ),
+                    new State("half",
+                        new ChangeSize(1, 200),
+                        new Shoot(10, 3, 30, 2, coolDown: 1200),
+                        new HpLessTransition(0.25, "last")
+                        ),
+                    new State("last",
+                        new ChangeSize(1, 200),
+                        new Shoot(10, 3, 30, 3, coolDown: 1000)
+                        )
+                    )
+            )
+            // the old map's turrets (the fixed map, should a layout fail)
+            .Init("West Automated Defense Turret",
                 new State(
                     new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
                     new Shoot(32, fixedAngle: 0, coolDown: new Cooldown(3000, 1000))
                     )
             )
-        .Init("East Automated Defense Turret",
+            .Init("East Automated Defense Turret",
                 new State(
                     new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
                     new Shoot(32, fixedAngle: 180, coolDown: new Cooldown(3000, 1000))
                     )
-            )
-        .Init("Crusher Abomination",
-            new State(
-                new State("1 step",
-                    new Wander(0.5),
-                    new Shoot(10, 3, 20, angleOffset: 0 / 3, projectileIndex: 0, coolDown: 1000),
-                    new HpLessTransition(.75, "2 step")
-                    ),
-                new State("2 step",
-                    new Wander(0.5),
-                    new ChangeSize(11, 150),
-                    new Shoot(10, 2, 20, angleOffset: 0 / 3, projectileIndex: 1, coolDown: 1000),
-                    new HpLessTransition(.5, "3 step")
-                    ),
-                new State("3 step",
-                     new Wander(0.5),
-                    new ChangeSize(11, 175),
-                    new Shoot(10, 2, 20, angleOffset: 0 / 3, projectileIndex: 2, coolDown: 1000),
-                    new HpLessTransition(.25, "4 step")
-                    ),
-                new State("4 step",
-                    new Wander(0.5),
-                    new ChangeSize(11, 200),
-                    new Shoot(10, 2, 20, angleOffset: 0 / 3, projectileIndex: 3, coolDown: 1000)
-                    )
-                )
-            )
-        .Init("Enforcer Bot 3000",
-            new State(
-                new Wander(0.5),
-                new Shoot(10, 3, 20, angleOffset: 0 / 3, projectileIndex: 0, coolDown: 1000),
-                new Shoot(10, 4, 20, angleOffset: 0 / 4, projectileIndex: 1, coolDown: 1000),
-                new TransformOnDeath("Mini Bot", 0, 3)
-
-                )
-            )
-        .Init("Green Potion",
-            new State(
-                new State("Idle",
-                    new TimedTransition(2000, "explode")
-                    ),
-                new State("explode",
-                      new Shoot(10, count: 6, projectileIndex: 0, fixedAngle: fixedAngle_RingAttack2),
-                      new Suicide()
-                    )
-                )
-            )
-        .Init("Red Gas Spawner UL",
-            new State(
-                new EntityNotExistsTransition("Dr Terrible", 50, "OFF"),
-                new State("OFF",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible)
-                    ),
-                new State("ON",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                    new Shoot(10, count: 20, projectileIndex: 0, fixedAngle: fixedAngle_RingAttack2)
-                )
-                )
-        )
-        .Init("Red Gas Spawner UR",
-           new State(
-               new EntityNotExistsTransition("Dr Terrible", 50, "OFF"),
-                new State("OFF",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible)
-                    ),
-                new State("ON",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                    new Shoot(10, count: 20, projectileIndex: 0, fixedAngle: fixedAngle_RingAttack2)
-                )
-                )
-        )
-        .Init("Red Gas Spawner LL",
-            new State(
-                new EntityNotExistsTransition("Dr Terrible", 50, "OFF"),
-                new State("OFF",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible)
-                    ),
-                new State("ON",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                    new Shoot(10, count: 20, projectileIndex: 0, fixedAngle: fixedAngle_RingAttack2)
-                )
-                )
-        )
-        .Init("Red Gas Spawner LR",
-            new State(
-                new EntityNotExistsTransition("Dr Terrible", 50, "OFF"),
-                new State("OFF",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible)
-                    ),
-                new State("ON",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                    new Shoot(10, count: 20, projectileIndex: 0, fixedAngle: fixedAngle_RingAttack2)
-                )
-                )
-        )
-        .Init("Turret Attack",
-            new State(
-                new Shoot(10, 2, 20, angleOffset: 0 / 2, projectileIndex: 0, coolDown: 1000)
-            )
-        )
-
-        .Init("Monster Cage",
-            new State(
-                new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                new State("no spawn"
-                //new SetAltTexture(0)
-                ),
-                new State("spawn",
-                    new Spawn("Dr Terrible Rampage Cyborg", maxChildren: 1, initialSpawn: 0.5),
-                    new Spawn("Dr Terrible Mini Bot", maxChildren: 1, initialSpawn: 0.5),
-                    new Spawn("Dr Terrible Escaped Experiment", maxChildren: 1, initialSpawn: 0.5)
-                    )
-                )
             );
 
-        // Horrific Creation waits in the room north of Dr Terrible, behind the Blue Torch Walls (row 21)
-        private _ LabHorrificCreation = () => Behav()
-        .Init("Mad Lab Open Wall",
+        private static State LabMiniBot() =>
             new State(
-                new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true),
-                new State("Init",
-                    new TimedTransition(2000, "Wait")
-                    ),
-                new State("Wait",
-                    new EntityNotExistsTransition("Dr Terrible", 50, "Open")
-                    ),
-                new State("Open",
-                    new RemoveObject("Blue Torch Wall", 3),
-                    new TimedTransition(1000, "Done")
-                    ),
-                new State("Done")
-                )
-            )
-        .Init("Horrific Creation",
+                new Prioritize(new Follow(EsWalk(0.41), 12, 2), new Wander(EsWalk(0.41))),
+                new Shoot(10, 2, 30, 0, coolDown: 1600)
+                );
+
+        // chases you; enraged below 65%, and below 40% it flashes and bursts
+        private static State LabRampageCyborg() =>
             new State(
-                new ScaleHP2(20),
-                new State("Idle",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new PlayerWithinTransition(8, "Wake")
+                new Prioritize(new Follow(EsWalk(0.32), 12, 1), new Wander(EsWalk(0.32))),
+                new State("chase",
+                    new Shoot(10, 1, projectileIndex: 0, coolDown: 800),
+                    new HpLessTransition(0.4, "fuse"),
+                    new HpLessTransition(0.65, "rage")
                     ),
-                new State("Wake",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Taunt("GRRAAAHHH!"),
-                    new Flash(0x00FF00, 0.5, 4),
-                    new TimedTransition(2000, "Lumber")
+                new State("rage",
+                    new Flash(0xFF0000, 0.1, 15),
+                    new Shoot(10, 1, projectileIndex: 1, coolDown: 1000),
+                    new HpLessTransition(0.4, "fuse")
                     ),
-                new State("Lumber",
-                    new Follow(0.3, 12, 2),
-                    new Shoot(12, count: 3, shootAngle: 15, projectileIndex: 1, coolDown: 1500),
-                    new Shoot(0, count: 8, shootAngle: 45, projectileIndex: 5, fixedAngle: 0, coolDown: 3000),
-                    new HpLessTransition(0.66, "Experiments")
+                new State("fuse",
+                    new Flash(0xFF0000, 0.1, 10),
+                    new TimedTransition(1000, "blow")
                     ),
-                new State("Experiments",
-                    new StayCloseToSpawn(0.5, 6),
-                    new Wander(0.4),
-                    new Shoot(12, count: 1, projectileIndex: 6, predictive: 0.5, coolDown: 800),
-                    new Shoot(0, count: 12, shootAngle: 30, projectileIndex: 2, fixedAngle: 15, coolDown: 4000),
-                    new HpLessTransition(0.33, "Rampage")
-                    ),
-                new State("Rampage",
-                    new Taunt("The experiment... is... COMPLETE!"),
-                    new Flash(0xFF0000, 0.5, 6),
-                    new Follow(0.5, 12, 1),
-                    new Shoot(12, count: 5, shootAngle: 12, projectileIndex: 4, coolDown: 1200),
-                    new Shoot(0, count: 16, shootAngle: 22.5, projectileIndex: 5, fixedAngle: 0, coolDown: 2000),
-                    new Shoot(12, count: 1, projectileIndex: 3, coolDown: 2500)
+                new State("blow",
+                    new Shoot(0, 8, 45, 2, fixedAngle: 0),
+                    new Suicide()
                     )
-                ),
-            new Threshold(0.01,
-                new ItemLoot("Horrific Creation Generator", 0.01),
-                new ItemLoot("Potion of Wisdom", 1)
-                )
-            );
+                );
     }
 }
