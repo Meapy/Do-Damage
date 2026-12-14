@@ -763,7 +763,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (`whiteStarMonument.obj`, texture `WhiteStarMonument128x128.png`, both registered in
   `gen_rs_manifest.py`): a marble knight (his best character is a Paladin of 25,185 fame) with a
   gilded greatsword on a stepped plinth, SHOOP and FIRST WHITE STAR painted on its panels in raised
-  gold letters; the 3 by 3 squares under it blocked. Its parts overlap at the same heights, so
+  gold letters, turned (`<Rotation>180</Rotation>`) to face the path in from the bridge along the
+  court's north side; the 3 by 3 squares under it blocked. Its parts overlap at the same heights, so
   `<ModelDepthSort/>` (new) has `view.rs` `draw_model` draw its faces back to front for the view
   instead of lowest first. `monument.rs` draws the white star over the statue and sparkles off the
   plinth, at the heights the tool prints (`PLINTH_TOP`, `STATUE_TOP`); older clients don't draw

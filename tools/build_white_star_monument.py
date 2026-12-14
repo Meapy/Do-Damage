@@ -13,7 +13,7 @@ draws the white star over the figure's head and the sparkles off the plinth (`mo
 `PLINTH_TOP` and `FIGURE_TOP` are the heights this prints).
 
 The statue is a knight in a tabard and pauldrons, a cape behind him, a plumed helmet, both hands on
-the pommel of a gilded greatsword planted point down before him, a gold star on his chest. Its parts
+the pommel of a gilded greatsword planted point down before him, in plain marble. Its parts
 overlap at the same heights, so the object asks the client to draw its faces back to front for the
 view (`<ModelDepthSort/>`) rather than lowest first.
 
@@ -53,12 +53,10 @@ R_MARBLE = (0, 0, 32, 32)
 R_MARBLE_TOP = (32, 0, 64, 32)
 R_GOLD = (64, 0, 96, 8)
 R_GOLD_FLAT = (64, 8, 96, 16)
-R_VISOR = (96, 0, 112, 16)
-R_CHEST = (96, 16, 128, 48)
 R_BAND = (0, 32, 128, 48)
 R_NAME = (0, 48, 64, 72)
 R_CAPE = (64, 48, 96, 80)
-R_FOLDS = (64, 16, 96, 48)    # the tabard's skirt
+R_FOLDS = (0, 80, 32, 112)    # the tabard's skirt
 
 MARBLE = [C("#6e7488"), C("#8e93a6"), C("#b2b6c6"), C("#d2d5e0"), C("#eceef4"), C("#fafbfe")]
 VEIN = C("#7c8296")
@@ -197,28 +195,6 @@ def texture():
     for y in range(v0, v1):
         for x in range(u0, u1):
             put(img, x, y, dither(GOLD, 0.62 + 0.12 * (hash2(x, y, 8) - 0.5), x, y))
-    # the helmet's face: a T-shaped visor
-    paint_marble(img, R_VISOR, 6, top=True)
-    u0, v0, u1, v1 = R_VISOR
-    for x in range(u0 + 3, u1 - 3):
-        put(img, x, v0 + 6, STONE[0])
-        put(img, x, v0 + 5, MARBLE[1])
-    for y in range(v0 + 6, v1 - 3):
-        put(img, u0 + 7, y, STONE[0])
-        put(img, u0 + 8, y, STONE[1])
-    # the tabard's front: a gold star on the chest
-    paint_marble(img, R_CHEST, 7, top=True)
-    u0, v0, u1, v1 = R_CHEST
-    cx, cy = (u0 + u1) // 2, v0 + 13
-    star = [(0, -5), (0, -4), (-1, -3), (0, -3), (1, -3), (-5, -2), (-4, -2), (-3, -2), (-2, -2), (-1, -2), (0, -2),
-            (1, -2), (2, -2), (3, -2), (4, -2), (-3, -1), (-2, -1), (-1, -1), (0, -1), (1, -1), (2, -1), (3, -1),
-            (-2, 0), (-1, 0), (0, 0), (1, 0), (2, 0), (-2, 1), (-1, 1), (1, 1), (2, 1), (-3, 2), (-2, 2), (2, 2),
-            (3, 2), (-3, 3), (3, 3)]
-    for dx, dy in star:
-        put(img, cx + dx, cy + dy, GOLD[4] if dy < -1 else GOLD[3])
-    for dx, dy in star:
-        if (dx + 1, dy + 1) not in star:
-            put(img, cx + dx + 1, cy + dy + 1, GOLD[1])
     folds(img, R_FOLDS, 9)
     folds(img, R_CAPE, 10, every=5)
     # the base's band: marble lips round a gold-framed dark panel and the inscription
@@ -296,7 +272,7 @@ def statue(m):
     # the tabard's skirt over his thighs, the gilded belt, the chest broadening to the shoulders
     tbox(m, 0, 0.0, 0.46, 0.8, 0.42, 0.3, 0.36, 0.26, side=R_FOLDS, front=R_FOLDS, back=R_FOLDS)
     tbox(m, 0, 0.0, 0.8, 0.86, 0.38, 0.28, side=R_GOLD_FLAT, top=R_GOLD_FLAT)
-    tbox(m, 0, 0.0, 0.86, 1.26, 0.36, 0.26, 0.48, 0.28, front=R_CHEST)
+    tbox(m, 0, 0.0, 0.86, 1.26, 0.36, 0.26, 0.48, 0.28)
     # the pauldrons, gold-rimmed
     for side in (-1, 1):
         tbox(m, side * 0.28, 0.0, 1.14, 1.2, 0.2, 0.3, side=R_GOLD_FLAT, top=R_GOLD_FLAT)
@@ -312,9 +288,9 @@ def statue(m):
     tbox(m, 0, 0.3, 0.74, 0.84, 0.05, 0.05, side=R_GOLD_FLAT, top=R_GOLD_FLAT)                # grip
     tbox(m, 0, 0.3, 0.69, 0.74, 0.4, 0.07, side=R_GOLD_FLAT, top=R_GOLD_FLAT)                 # guard
     tbox(m, 0, 0.3, 0.0, 0.69, 0.02, 0.03, 0.11, 0.035, side=R_GOLD, top=R_GOLD_FLAT)         # blade
-    # the neck and the helmet, its visor, its crown, a gilded crest from front to back
+    # the neck and the helmet, its crown, a gilded crest from front to back
     tbox(m, 0, 0.0, 1.26, 1.32, 0.13, 0.13)
-    tbox(m, 0, 0.0, 1.32, 1.6, 0.27, 0.27, 0.25, 0.25, front=R_VISOR)
+    tbox(m, 0, 0.0, 1.32, 1.6, 0.27, 0.27, 0.25, 0.25)
     tbox(m, 0, 0.0, 1.6, 1.66, 0.25, 0.25, 0.16, 0.16)
     tbox(m, 0, -0.01, 1.66, 1.8, 0.04, 0.3, 0.04, 0.2, side=R_GOLD_FLAT, top=R_GOLD_FLAT)
     return 1.8 * SCALE

@@ -662,6 +662,8 @@
 		<Class>Monument</Class>
 		<DisplayId>The First White Star</DisplayId>
 		<Model>White Star Monument</Model>
+		<!-- a half turn: facing the path in from the bridge, along the court's north side -->
+		<Rotation>180</Rotation>
 		<Texture>
 			<File>whiteStarMonument128x128</File>
 			<Index>0x00</Index>
