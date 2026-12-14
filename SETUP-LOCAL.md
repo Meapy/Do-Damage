@@ -1521,9 +1521,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   on the spawn, and the .jm map is only for a failure. *World:* each glade but the spawn's and the
   boss's starts with a group on each of its spots: Unicorns 17, Spilled Icecream 13 (three), Big
   Creampuff 12, Hard Candy 11 (four), Rototo 10, Beefy Fairy 9, Gumball Machine 6 and Wishing
-  Trolls 3 (two), by weight. 20 s after it last had a player in it, with one within 50 tiles, a
-  glade gets a group on a spot no one can see, swapping out its oldest unseen group (never a
-  Gumball Machine) when it has one more group than spots. A kin's death (`CandylandKill`) brings
+  Trolls 3 (two), by weight. Every 20 s without a player in it, however far off they are, a
+  glade gets a group on a spot no one can see (Exalted Sanctum's refill only within 50 tiles of a
+  player); within 50 tiles it swaps out its oldest unseen group (never a Gumball Machine) when it
+  has one more group than spots. A kin's death (`CandylandKill`) brings
   its boss 11 times in 28, one of each kind waiting at a time. The gnome (`Candyland Boss
   Spawner`, now only a speaker) says the boss's taunt, and the boss comes to the Boss glade, at
   once if the last has just died, else after up to 4 s. It is Invulnerable for 6.2 s from the
