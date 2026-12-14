@@ -670,7 +670,7 @@
 		</Texture>
 		<Static/>
 		<ShadowSize>0</ShadowSize>
-		<ModelContrast>0.6</ModelContrast>
+		<ModelContrast>0.42</ModelContrast>
 		<ModelShadow>0.2</ModelShadow>
 		<ModelDepthSort/>
 		<OccupySquare/>
