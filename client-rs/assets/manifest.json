@@ -1370,6 +1370,18 @@
    "h": 16
   },
   {
+   "name": "crawlingObjects8x8",
+   "file": "kabam/rotmg/assets/custom/images/CrawlingObjects8x8.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "name": "crawlingObjects16x16",
+   "file": "kabam/rotmg/assets/custom/images/CrawlingObjects16x16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
    "name": "elderHeroicTraps8x8",
    "file": "kabam/rotmg/assets/custom/images/ElderHeroicTraps8x8.png",
    "w": 8,
@@ -3312,6 +3324,26 @@
    "dir": "right"
   },
   {
+   "name": "crawlingChars8x8",
+   "file": "kabam/rotmg/assets/custom/images/CrawlingChars8x8.png",
+   "mask": null,
+   "w": 8,
+   "h": 8,
+   "sheet_w": 56,
+   "sheet_h": 296,
+   "dir": "right"
+  },
+  {
+   "name": "crawlingChars16x16",
+   "file": "kabam/rotmg/assets/custom/images/CrawlingChars16x16.png",
+   "mask": null,
+   "w": 16,
+   "h": 16,
+   "sheet_w": 112,
+   "sheet_h": 336,
+   "dir": "right"
+  },
+  {
    "name": "passSkins16",
    "file": "kabam/rotmg/assets/custom/images/PassSkins16x16.png",
    "mask": null,
@@ -4038,7 +4070,8 @@
   "kabam/rotmg/assets/custom/xmls/CrucibleGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml",
-  "kabam/rotmg/assets/custom/xmls/DeadwaterDocksGrounds.xml"
+  "kabam/rotmg/assets/custom/xmls/DeadwaterDocksGrounds.xml",
+  "kabam/rotmg/assets/custom/xmls/CrawlingDepthsGrounds.xml"
  ],
  "object_xml": [
   "kabam/rotmg/assets/custom/xmls/CustomItems.xml",
@@ -4154,6 +4187,7 @@
   "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
   "kabam/rotmg/assets/custom/xmls/ManorVault.xml",
   "kabam/rotmg/assets/custom/xmls/DeadwaterDocks.xml",
+  "kabam/rotmg/assets/custom/xmls/CrawlingDepths.xml",
   "kabam/rotmg/assets/custom/xmls/PuppetTheatre.xml",
   "kabam/rotmg/assets/custom/xmls/ElysiumObjects.xml",
   "kabam/rotmg/assets/custom/xmls/Realm2Objects.xml",

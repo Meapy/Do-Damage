@@ -162,7 +162,9 @@ dotnet test source\Tests                                                        
   `/smite <radius> <damage>` lines (the bot's `--say`, 3 s apart) to push it through its phases;
   `/killall <name>` (vault only) reports how many are left. A boss a barrel must wake (the
   Parasite Chambers' Nightmare Colony): `/spawn pD Boss` then `/spawn pD Barrel` on the bot, which
-  touches the barrel; it rolls into the boss, and comes back to break each new shield. A monster that has left its world
+  touches the barrel; it rolls into the boss, and comes back to break each new shield. `/smite`
+  hits everything in its radius, a boss's shields and parts too: smiting the Son of Arachna also
+  breaks her giant egg sacs, which moves her fight on; `/tppos 27 45` stands by her. A monster that has left its world
   keeps its `World`: `LeaveWorld` only marks it `Dead`, so a check that something is gone must
   read `Dead` too (`FightShots.Gone`), or a phase waiting on it never ends.
 - **Logs:** `build/live/<slot>/logs/wServer/<date>/info.txt` and `error.txt` (`build/iso<N>/` on a

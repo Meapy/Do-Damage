@@ -846,7 +846,8 @@ COSMETIC = re.compile(r"^(SetAltTexture|Flash|ChangeSize|Decay|StayAbove|ScaleHP
                       r"RemoveConditionalEffect|Taunt|EncounterCue|CrucibleCue|CrucibleCaches|CacheCharge|SectorChime|"
                       r"Cooldown|Music|Sound|SetNoXp|Suicide|Despawn|RemoveObject|ConditionEffectBehavior|Pet.*|Ally.*|"
                       r"KeepMinions|WormSegment|FungalFlash|TheatreHold|"
-                      r"RollingBarrel|ColonyLights|ObstacleFuse|RingOnce|NightmareColonyFight)$")
+                      r"RollingBarrel|ColonyLights|ObstacleFuse|RingOnce|NightmareColonyFight|"
+                      r"ArachnaBuffs|ArachnaSacs|ArachnaMode|ArachnaSpokes|ArachnaStarRun|ArachnaJoin|ArachnaDeath|CrawlingEggBreak)$")
 
 # special attacks the behaviour files share, as a player sees them
 SPECIAL = {
@@ -877,6 +878,9 @@ SPECIAL = {
     "FungalSwing": "fires a fan that opens and closes",
     "FungalLine": "fires a wall of shots at once",
     "BlastLeaving": "bursts beside you",
+    "ArachnaScatter": "scatters shots every way",
+    "StalkerTrail": "leaves a slowing web round itself",
+    "ArachnaSpoke": "fires along its lines of web",
     "DropObject": "drops bombs",
 }
 

@@ -493,6 +493,17 @@ NEST_NOTE = ("Laid out anew each visit: five rooms from where you arrive to the 
              "At the end of one branch the Beekeeper's laboratory opens as you come up to it; his computer "
              "asks for a password once he's dead.")
 
+CRAWLING_NOTE = ("Web-strewn tunnels down to the Son of Arachna's web. Eggs on the way hatch by colour: blue "
+                 "into hatchlings, the others into grey, spotted, green or red spiders. The web gate before "
+                 "her lair must be broken. She sleeps until you come near, then spins her web's nine spokes, "
+                 "which fire along their lines all fight long, and fights in four rounds. Each round opens "
+                 "with her shielded: break one of her four giant egg sacs to end it (once one is down to "
+                 "half, the others heal and shield). While the yellow sac lives she is fast, the red her "
+                 "shots hit harder, the silver she is armoured. Then she fights until 75, 50 and 25%: rings "
+                 "and aimed shots, scattered pairs; from the third round she runs across her lair leaving "
+                 "stars behind and spits where she stops; a Goliath, a Stalker and a Creeper spider join "
+                 "her in turn. Her death opens a Realm Portal where she stood.")
+
 PARASITE_NOTE = ("Laid out anew each visit: five rooms from where you arrive to the Nightmare Colony's, "
                  "and three chains of rooms off them, one now and then ending in the treasure room with the "
                  "Infested Chest. Breakable blockades wall the halls. Barrels stand on their slots: walk into "
@@ -558,6 +569,7 @@ DUNGEON_FIGHT_NOTES = {
     "Puppet Master's Theatre": THEATRE_NOTE,
     "The Nest": NEST_NOTE,
     "Parasite Chambers": PARASITE_NOTE,
+    "The Crawling Depths": CRAWLING_NOTE,
     "Elder Davy Jones' Locker": LOCKER_NOTE,
     "Elder Lost Halls": "Late in his second life, below two fifths of it, the Elder Marble Colossus goes back to "
                         "the heart of his hall for his Reckoning: wheels of marble turning one way round him, "

@@ -1422,6 +1422,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   fights (AGPL-3.0). Islands and ships laid out anew each visit; Jon on his own ship, breaking it
   up as he fights; Bartholomew; the Calamity Crab; explosive barrels; cannons; the booty. Our
   crew sprites, health and loot. Bilgewater's Grotto is no longer reached. World server and client.
+- **The Crawling Depths from Exalted Sanctum** (2026-12-14; `CrawlingDepthsWorld.cs`,
+  `CrawlingDepthsSpots.cs`, `CrawlingFights.cs`, `BehaviorDb.CrawlingDepths.cs`, `custom/CrawlingDepths.xml`,
+  `tools/draw_crawling.py`): their map, art and five new spiders; the Son of Arachna's four rounds
+  opened by breaking her giant egg sacs, her web's spokes (AGPL-3.0). Our health and loot. World
+  server and client.
 - **The Parasite Chambers from Exalted Sanctum** (2026-12-13; `ParasiteLayout.cs`,
   `rooms/ParasiteRooms.cs`, `ParasiteWorld.cs`, `ParasiteFights.cs`, `BehaviorDb.ParasiteChambers.cs`):
   laid out anew each visit; barrels players roll break the colonies' and the Nightmare Colony's

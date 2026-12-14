@@ -69,6 +69,18 @@ def _without_calls(text, call):
     return text
 
 
+
+# what a world's own code places on its map, which its .jm doesn't hold
+# (CrawlingDepthsWorld: its eggs, spiders, sacs and the Son of Arachna)
+WORLD_PLACED = {
+    "The Crawling Depths": ["Son of Arachna", "Yellow Son of Arachna Giant Egg Sac", "Red Son of Arachna Giant Egg Sac",
+                            "Silver Son of Arachna Giant Egg Sac", "Blue Son of Arachna Giant Egg Sac",
+                            "Crawling Depths Egg Sac", "Crawling Spider Hatchling", "Crawling Green Spider",
+                            "Crawling Grey Spider", "Crawling Grey Spotted Spider", "Crawling Red Spotted Spider",
+                            "Crawling Hunter Spider", "Crawling Weaver Spider", "Crawling Stalker Spider",
+                            "Crawling Goliath Spider", "Crawling Creeper Spider", "Crawling Skitter Spider"],
+}
+
 class Data:
     def __init__(self):
         self.objects = {}       # id -> dict (every Object in the server's XML)
@@ -176,6 +188,7 @@ class Data:
             for obj in tile.get("objs") or []:
                 if obj.get("id") and obj["id"] not in found:
                     found.append(obj["id"])
+        found += [o for o in WORLD_PLACED.get(world.get("id"), []) if o not in found]
         return found
 
     # --- behaviours --------------------------------------------------------------------------
