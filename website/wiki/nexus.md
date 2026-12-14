@@ -18,6 +18,15 @@ Guild Hall and the forge. The **realm portals** are south, with the Arena and th
 
 {{gen:nexus}}
 
+## The First White Star
+
+In the middle of the Arena court stands a marble statue of **Shoop**, the first player to earn the
+white star: every class quest of every class, 2,000 fame on the best character of each one. He
+stands as his Paladin, a knight in plumed helm and cape with both hands on a gilded greatsword, on a
+stepped marble plinth with SHOOP on its die and FIRST WHITE STAR round its base in raised gold
+letters, the white star itself turning over his head. The court's samurai statue now stands
+outside it, by the path in from the bridge.
+
 ## The shops
 
 The **Nexus Bazaar** is the shopping street on the market island. Each shop is a row of stalls:

@@ -33,6 +33,8 @@ EMOTES = "kabam/rotmg/emotes/Emotes.as"
 EMOTES_XML = "kabam/rotmg/assets/custom/xmls/EmotesXML.xml"
 # (name, file, cell width, cell height): sheets the AIR client doesn't register
 RS_ONLY_SETS = [
+    # the White Star Monument's model's texture (tools/build_white_star_monument.py)
+    ("whiteStarMonument128x128", "kabam/rotmg/assets/custom/images/WhiteStarMonument128x128.png", 128, 128),
     # the vault's Hard Mode chest (tools/draw_hard_vault.py)
     ("hardVault8x8", "kabam/rotmg/assets/custom/images/HardVault8x8.png", 8, 8),
     # the Black Between's floor, shots, walls of light, rift and planted sword (tools/build_black_between.py)
@@ -265,6 +267,8 @@ RS_ONLY_MODELS = [
     ("NI Bar", "kabam/rotmg/assets/custom/objects/nexusIslandsBar.obj"),
     ("NI Tower Cap", "kabam/rotmg/assets/custom/objects/nexusIslandsTowerCap.obj"),
     ("NX Great Christmas Tree", "kabam/rotmg/assets/custom/objects/nexusChristmasGreatTree.obj"),
+    # the White Star Monument in the Arena court (tools/build_white_star_monument.py)
+    ("White Star Monument", "kabam/rotmg/assets/custom/objects/whiteStarMonument.obj"),
 ]
 # game data only the Rust client loads
 RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",

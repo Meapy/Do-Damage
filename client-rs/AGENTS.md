@@ -311,7 +311,9 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
 - **Teleports:** `/tq <id>` lands beside the object; teleporting onto ground no one can walk on is
   refused by the client without a word. A random-layout dungeon's rooms differ each run, so reach
   one with `/tq <an object in it>` (`Lake Heart`, `Chasm Heart`, a keeper) and expect "There is
-  no ..." when that run didn't pick the room.
+  no ..." when that run didn't pick the room. It finds characters, not scenery: a statue or
+  monument says "There is no ...", so `/tq` someone beside it (the White Star Monument: `/tq The
+  Warcaller`) and `--walk-to` the rest.
 - **Two players on a fresh stack** (a card, the Scrying Glass): register a second account with
   `/account/register` (`newGuid`, `newPassword`, `name`) for the bot. The account server allows
   5 new accounts an hour from one address, in memory: past that it answers "Too many new

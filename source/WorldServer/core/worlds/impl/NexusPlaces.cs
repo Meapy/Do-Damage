@@ -7,10 +7,10 @@ using WorldServer.core.objects;
 namespace WorldServer.core.worlds.impl
 {
     // The places of the Nexus the minimap marks (the Rust client's events.rs, NEXUS_PLACES): those
-    // you talk to (the Warcaller, the Herald, the Divine Forge, the Market Broker, the Pen Keeper...)
-    // and the portals (the realms', the vault's, the Arena's), wherever the map puts them, so
-    // players can find the way to them before they've been there. Worked out once the map's objects
-    // are in. Each comes with the object the minimap draws for it.
+    // you talk to (the Warcaller, the Herald, the Divine Forge, the Market Broker, the Pen Keeper...),
+    // the White Star Monument, and the portals (the realms', the vault's, the Arena's), wherever the
+    // map puts them, so players can find the way to them before they've been there. Worked out once
+    // the map's objects are in. Each comes with the object the minimap draws for it.
     public static class NexusPlaces
     {
         // the classes of those you talk to, with what the map calls them when their name won't do
@@ -18,7 +18,7 @@ namespace WorldServer.core.worlds.impl
         {
             ["CommunityGoals"] = null, ["Herald"] = null, ["QuestMaster"] = null, ["Chronicler"] = null,
             ["Forge"] = "Divine Forge", ["MarketNPC"] = null, ["PetPen"] = null, ["ChampionsBoard"] = "Hall of Champions",
-            ["ReskinVendor"] = null, ["GuildRegister"] = null, ["ScryingGlass"] = null
+            ["ReskinVendor"] = null, ["GuildRegister"] = null, ["ScryingGlass"] = null, ["Monument"] = null
         };
 
         // the object drawn for those whose own sprite won't do (the islands' forge and Guild Hall door

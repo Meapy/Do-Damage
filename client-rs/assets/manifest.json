@@ -1268,6 +1268,12 @@
    "h": 16
   },
   {
+   "name": "whiteStarMonument128x128",
+   "file": "kabam/rotmg/assets/custom/images/WhiteStarMonument128x128.png",
+   "w": 128,
+   "h": 128
+  },
+  {
    "name": "hardVault8x8",
    "file": "kabam/rotmg/assets/custom/images/HardVault8x8.png",
    "w": 8,
@@ -4026,6 +4032,10 @@
   {
    "name": "NX Great Christmas Tree",
    "file": "kabam/rotmg/assets/custom/objects/nexusChristmasGreatTree.obj"
+  },
+  {
+   "name": "White Star Monument",
+   "file": "kabam/rotmg/assets/custom/objects/whiteStarMonument.obj"
   }
  ],
  "particles": "kabam/rotmg/assets/prod/objects/particles.dat",

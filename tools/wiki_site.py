@@ -74,6 +74,7 @@ REALM_BANDS = [("The shore", "Where you arrive. Nothing here is a threat.", ["Sh
 CONDITION_WORDS = {"ArmorBroken": "Armor Broken", "Paralyzed": "Paralyzed", "Quiet": "Silenced", "Unstable": "Unstable",
                    "Stunned": "Stunned", "Bleeding": "Bleeding", "Petrify": "Petrified", "Darkness": "Darkness"}
 # the Nexus's places, for its page: (object id for the sprite, name, what it's for, the wiki page)
+# (object, name, what it's for, page[, the object whose picture the card shows: a 3D model has none])
 NEXUS_PLACES = [
     ("Support Bot", "Support Bot", "Tips, XP gifts every few minutes, and now and then a free dungeon portal.", "getting-started.html"),
     ("Vault Portal", "Vault portal", "Your vault: chests that keep your items safe, your potion storage and your gifts.", "vault.html"),
@@ -94,6 +95,8 @@ NEXUS_PLACES = [
     ("The Pen Keeper", "The Pen Keeper", "Feed your pet to level it up, and grow it.", "pets.html"),
     ("Champions Monument", "Hall of Champions", "The server's leaderboards, with rewards for the top ten.", "champions.html"),
     ("The Herald", "The Herald", "The server's week in numbers.", "champions.html#the-herald"),
+    ("White Star Monument", "The First White Star", "Shoop's statue in the Arena court: the first to earn the white star.",
+     "nexus.html#the-first-white-star", "Paladin"),
 ]
 # links in the old wiki's generated sections (build_wiki.Gen), to the pages that took their place
 OLD_PAGES = {"progression.html": "how-to-play.html", "forge.html": "crafting.html", "imprints.html": "crafting.html#the-enchanter",
@@ -809,11 +812,13 @@ class Wiki:
 
     def gen_nexus(self, used):
         cards = []
-        for oid, name, what, page in NEXUS_PLACES:
-            if oid not in self.d.objects:
-                raise SystemExit("wiki: no object %s for the Nexus page" % oid)
+        for oid, name, what, page, *art in NEXUS_PLACES:
+            for o in [oid] + art:
+                if o not in self.d.objects:
+                    raise SystemExit("wiki: no object %s for the Nexus page" % o)
+            pic = self.d.texture(art[0] if art else oid)
             cards.append('<a class="place" href="%s"><span class="place-art">%s</span><span class="place-text"><b>%s</b>'
-                         '<span>%s</span></span></a>' % (page, self.sp.html(self.d.texture(oid), 56, name), esc(name), esc(what)))
+                         '<span>%s</span></span></a>' % (page, self.sp.html(pic, 56, name), esc(name), esc(what)))
         return '<div class="places">%s</div>' % "".join(cards)
 
     def pet_tip(self, p):

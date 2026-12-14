@@ -754,6 +754,24 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The White Star Monument** (2026-12-14, 2.7.5; `tools/build_white_star_monument.py`,
+  `tools/build_nexus_islands.py` `WHITE_STAR`, the Rust client's `monument.rs`): a statue of Shoop
+  (account 451), the first player to reach the white star (every class quest of every class), in
+  the middle of the Nexus islands' Arena court, where the samurai statue stood (moved out to
+  `SAMURAI`, by the path in from the bridge). The object is `White Star Monument` (0x4990, class
+  `Monument`, both `CustomObjects.xml` copies), a 3D model like the Great Christmas Tree
+  (`whiteStarMonument.obj`, texture `WhiteStarMonument128x128.png`, both registered in
+  `gen_rs_manifest.py`): a marble knight (his best character is a Paladin of 25,185 fame) with a
+  gilded greatsword on a stepped plinth, SHOOP and FIRST WHITE STAR painted on its panels in raised
+  gold letters; the 3 by 3 squares under it blocked. Its parts overlap at the same heights, so
+  `<ModelDepthSort/>` (new) has `view.rs` `draw_model` draw its faces back to front for the view
+  instead of lowest first. `monument.rs` draws the white star over the statue and sparkles off the
+  plinth, at the heights the tool prints (`PLINTH_TOP`, `STATUE_TOP`); older clients don't draw
+  models. The wiki's Nexus card shows the Paladin (a 5th, optional field of `NEXUS_PLACES`).
+  The Hall of Champions' statues now face out (`Sprites::front_row`): they showed the champions'
+  backs before.
+  `NexusPlaces` marks it on the minimap (class `Monument`). Another monument is another object of
+  that class with its own name.
 - **The Adept reworked: the arcane quill** (2026-12-12, 2.7.4; `Player.Glyph.cs`,
   `tools/draw_adept.py`, the Rust client's `particles/glyph.rs`): the Adept (0xD251) had a Wizard's
   spells. Slots now: dagger (2), quill (138, new), leather (6), ring (9). The quills (0x582C-0x5834,

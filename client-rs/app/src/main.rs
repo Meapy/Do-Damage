@@ -36,6 +36,7 @@ mod lute;
 mod forge;
 mod quests;
 mod market;
+mod monument;
 mod particles;
 mod pass;
 mod petlevels;
@@ -4469,6 +4470,7 @@ impl App {
                         }
                         self.signs.draw(&mut ui, world, &camera);
                         self.hall.draw(&mut ui, world, &camera);
+                        monument::draw(&mut ui, world, &camera, now);
                         self.vault.draw_marker(&mut ui, world, &camera, (lay.column()[0], lay.h));
                         if bag_preview {
                             hud::draw_bag_previews(&mut ui, world, &camera, lay.s);

@@ -11,7 +11,7 @@ use crate::redraw::{Dye, Redrawer, PAD};
 use crate::sprites::{SrcRect, Sprites};
 use crate::text::{Fonts, Style, Text};
 use bsk_assets::Facing;
-use bsk_data::{GameData, Model, ObjectClass, ObjectDesc, TextureData, TextureRef};
+use bsk_data::{GameData, Model, ModelFace, ObjectClass, ObjectDesc, TextureData, TextureRef};
 use bsk_render::{Filter, Quad, Renderer, Tint};
 use bsk_world::condition::{self, has};
 use bsk_world::{GameObj, Projectile, World};
@@ -2173,7 +2173,24 @@ fn draw_model(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &Obje
         .map(|(p, _)| [p[0] * c - p[1] * s + obj.x, p[0] * s + p[1] * c + obj.y, p[2] + base])
         .collect();
     let screen: Vec<[f32; 2]> = world.iter().map(|p| cam.to_screen(p[0], p[1], p[2])).collect();
-    for face in &model.faces {
+    // `<ModelDepthSort/>`: back to front for this view, for a model whose parts overlap at the
+    // same heights (the White Star Monument's statue); otherwise lowest first, as the model sorts
+    let mut order: Vec<&ModelFace> = model.faces.iter().collect();
+    if desc.xml.has("ModelDepthSort") {
+        let near = |f: &ModelFace| {
+            let n = f.indices.len() as f64;
+            let (mut x, mut y, mut z) = (0.0, 0.0, 0.0);
+            for &i in &f.indices {
+                x += world[i][0];
+                y += world[i][1];
+                z += world[i][2];
+            }
+            // toward the viewer: down the screen on the ground, and up
+            -x / n * cam.sin + y / n * cam.cos + z / n
+        };
+        order.sort_by(|a, b| near(a).total_cmp(&near(b)));
+    }
+    for face in order {
         let ix = &face.indices;
         let (i0, i1, il) = (ix[0], ix[1], ix[ix.len() - 1]);
         let (u, v) = (sub(screen[i1], screen[i0]), sub(screen[il], screen[i0]));

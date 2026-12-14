@@ -532,9 +532,10 @@ impl Hall {
 fn figure(ui: &mut Ui, e: &ChampionEntry, px: f32, feet: f32, k: f32, size: i32) -> Option<f32> {
     let desc = look(ui, e)?;
     let TextureRef::Animated { set, index } = &desc.texture.pick(0).main else { return None };
-    // row 2 faces the viewer when the sheet has it (right, left, down, up)
-    let src = ui.sprites.char_src(set, *index, 2, 0).or_else(|| ui.sprites.char_src(set, *index, 0, 0))?;
-    let mask = ui.sprites.char_mask_src(set, *index, 2, 0).or_else(|| ui.sprites.char_mask_src(set, *index, 0, 0));
+    // facing the viewer
+    let row = ui.sprites.front_row(set);
+    let src = ui.sprites.char_src(set, *index, row, 0)?;
+    let mask = ui.sprites.char_mask_src(set, *index, row, 0);
     let dye = mask.map(|mask| crate::redraw::Dye { mask, tex1: e.tex1, tex2: e.tex2 });
     let img = ui.redrawer.get_glowing(ui.sprites, ui.renderer, src, false, crate::redraw::fit_char(size, src), dye, GOLD)?;
     let (w, h) = (img.w as f32 * k, img.h as f32 * k);

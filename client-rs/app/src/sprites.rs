@@ -107,6 +107,15 @@ impl Sprites {
         Some(src(c.sheet, bx + frame * c.tile_w, by + row * c.tile_h, c.tile_w, c.tile_h))
     }
 
+    /// The row of character sheet `name` that faces the viewer (view.rs's `row_of` for down): the
+    /// second on a sheet drawn facing right (right, down, up), the first on one drawn facing down.
+    pub fn front_row(&self, name: &str) -> u32 {
+        match self.chars.get(name) {
+            Some(c) if matches!(c.facing, bsk_assets::Facing::Right) && c.rows() >= 2 => 1,
+            _ => 0,
+        }
+    }
+
     /// The dye mask for a character frame, if the sheet has one.
     pub fn char_mask_src(&self, name: &str, index: u32, row: u32, frame: u32) -> Option<SrcRect> {
         let c = self.chars.get(name)?;
