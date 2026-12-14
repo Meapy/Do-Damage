@@ -12,7 +12,7 @@ use bsk_world::World;
 /// Heights above the object's foot, in tiles (`build_white_star_monument.py` prints them): the
 /// plinth's top, where the statue stands, and the top of its helmet's crest.
 const PLINTH_TOP: f64 = 1.138;
-const STATUE_TOP: f64 = 3.928;
+const STATUE_TOP: f64 = 4.468;
 
 /// The star's glow: gold, so it shows against snow.
 const GLOW: u32 = 0xE0A030;

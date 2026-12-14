@@ -46,7 +46,7 @@ TRIM = (1.36, BAND[2], BAND[2] + 0.065)
 DIE = (0.65, TRIM[2], TRIM[2] + 24 * TEXEL)
 CORNICE = (0.8, DIE[2], DIE[2] + 0.1)
 FOOT = CORNICE[2]
-SCALE = 1.55                  # the statue's own measures below are a man's, made larger than life
+SCALE = 1.85                  # the statue's own measures below are a man's, made larger than life
 
 # texture regions (u0, v0, u1, v1)
 R_MARBLE = (0, 0, 32, 32)
