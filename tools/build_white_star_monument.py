@@ -13,7 +13,7 @@ draws the white star over the figure's head and the sparkles off the plinth (`mo
 `PLINTH_TOP` and `FIGURE_TOP` are the heights this prints).
 
 The statue is a knight in a tabard and pauldrons, a cape behind him, a plumed helmet, both hands on
-the pommel of a gilded greatsword planted point down before him, a raised gold cross on his tabard, gold trim on his armour, a T-shaped
+the pommel of a gilded greatsword planted point down before him, a white star on his chest, gold trim on his armour, a T-shaped
 visor in his helm. Its parts
 overlap at the same heights, so the object asks the client to draw its faces back to front for the
 view (`<ModelDepthSort/>`) rather than lowest first.
@@ -59,6 +59,7 @@ R_NAME = (0, 48, 64, 72)
 R_CAPE = (64, 48, 96, 80)
 R_FOLDS = (0, 80, 32, 112)    # the tabard's skirt
 R_FACE = (96, 0, 128, 32)     # the helm's face: a T-shaped visor
+R_EMBLEM = (32, 80, 64, 112)  # the white star on his chest
 
 MARBLE = [C("#6e7488"), C("#8e93a6"), C("#b2b6c6"), C("#d2d5e0"), C("#eceef4"), C("#fafbfe")]
 VEIN = C("#7c8296")
@@ -210,6 +211,26 @@ def texture():
         for x in (14, 15, 16):
             put(img, u0 + x, y, STONE[0])
         put(img, u0 + 17, y, STONE[1])
+    # the chest's emblem: a white star on dark stone in a gold frame
+    u0, v0, u1, v1 = R_EMBLEM
+    panel(img, R_EMBLEM)
+    import math
+    cx, cy = (u0 + u1) / 2 - 0.5, (v0 + v1) / 2
+    pts = [(cx + (13 if k % 2 == 0 else 5.2) * math.sin(k * math.pi / 5),
+            cy - (13 if k % 2 == 0 else 5.2) * math.cos(k * math.pi / 5)) for k in range(10)]
+
+    def inside(x, y):
+        hit = False
+        for k in range(10):
+            (ax, ay), (bx, by) = pts[k], pts[(k + 1) % 10]
+            if (ay > y) != (by > y) and x < ax + (y - ay) * (bx - ax) / (by - ay):
+                hit = not hit
+        return hit
+    for y in range(v0 + 2, v1 - 2):
+        for x in range(u0 + 2, u1 - 2):
+            if inside(x + 0.5, y + 0.5):
+                edge = not all(inside(x + 0.5 + dx, y + 0.5 + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                put(img, x, y, GOLD[3] if edge else (255, 255, 255) if y < cy + 2 else MARBLE[4])
     # the base's band: marble lips round a gold-framed dark panel and the inscription
     u0, v0, u1, v1 = R_BAND
     paint_marble(img, R_BAND, 3)
@@ -290,10 +311,9 @@ def statue(m):
     tbox(m, 0, 0.0, 0.46, 0.8, 0.42, 0.3, 0.36, 0.26, side=R_FOLDS, front=R_FOLDS, back=R_FOLDS)
     tbox(m, 0, 0.0, 0.8, 0.86, 0.38, 0.28, side=R_GOLD_FLAT, top=R_GOLD_FLAT)
     tbox(m, 0, 0.0, 0.86, 1.26, 0.36, 0.26, 0.48, 0.28)
-    # on the tabard, raised: the belt's buckle and a gilded cross
+    # on the tabard, raised: the belt's buckle and the white star
     tbox(m, 0, 0.155, 0.79, 0.87, 0.09, 0.03, side=R_GOLD_FLAT, top=R_GOLD_FLAT)
-    tbox(m, 0, 0.155, 0.9, 1.22, 0.06, 0.03, side=R_GOLD_FLAT, top=R_GOLD_FLAT)
-    tbox(m, 0, 0.155, 1.09, 1.14, 0.24, 0.03, side=R_GOLD_FLAT, top=R_GOLD_FLAT)
+    tbox(m, 0, 0.16, 0.97, 1.2, 0.23, 0.035, side=R_GOLD_FLAT, top=R_GOLD_FLAT, front=R_EMBLEM)
     # the pauldrons, gold-rimmed
     for side in (-1, 1):
         tbox(m, side * 0.28, 0.0, 1.14, 1.2, 0.2, 0.3, side=R_GOLD_FLAT, top=R_GOLD_FLAT)

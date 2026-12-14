@@ -22,7 +22,7 @@ Guild Hall and the forge. The **realm portals** are south, with the Arena and th
 
 In the middle of the Arena court stands a marble statue of **Shoop**, the first player to earn the
 white star: every class quest of every class, 2,000 fame on the best character of each one. He
-stands as his Paladin, a knight in a crested helm and cape with a gold cross on his tabard and both
+stands as his Paladin, a knight in a crested helm and cape with a white star on his chest and both
 hands on a gilded greatsword, on a
 stepped marble plinth with SHOOP on its die and FIRST WHITE STAR round its base in raised gold
 letters, the white star itself turning over his head. The court's samurai statue now stands
