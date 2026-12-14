@@ -278,7 +278,6 @@
         <Speed>50</Speed>
         <Size>100</Size>
         <LifetimeMS>2000</LifetimeMS>
-        <ConditionEffect duration=".5">Confused</ConditionEffect>
     </Projectile>
 
 
@@ -307,7 +306,6 @@
             <Speed>50</Speed>
             <Size>100</Size>
             <LifetimeMS>2000</LifetimeMS>
-            <ConditionEffect duration=".5">Confused</ConditionEffect>
         </Projectile>
 
 
@@ -566,7 +564,6 @@
             <Speed>40</Speed>
             <Damage>0</Damage>
             <LifetimeMS>5000</LifetimeMS>
-            <ConditionEffect duration=".5">Confused</ConditionEffect>
         </Projectile>
     </Object>
 
@@ -582,7 +579,6 @@
             <Speed>40</Speed>
             <Damage>0</Damage>
             <LifetimeMS>5000</LifetimeMS>
-            <ConditionEffect duration=".5">Confused</ConditionEffect>
         </Projectile>
     </Object>
 

@@ -330,7 +330,6 @@
          <Damage>150</Damage>
          <Speed>60</Speed>
          <LifetimeMS>1800</LifetimeMS>
-         <ConditionEffect duration="2.5">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="1">
          <ObjectId>BB Bunny Blaster</ObjectId>
@@ -351,14 +350,12 @@
          <Damage>150</Damage>
          <Speed>60</Speed>
          <LifetimeMS>2000</LifetimeMS>
-         <ConditionEffect duration="2.5">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="4">
          <ObjectId>BB Egg Cannon 1</ObjectId>
          <Damage>150</Damage>
          <Speed>60</Speed>
          <LifetimeMS>2200</LifetimeMS>
-         <ConditionEffect duration="2.5">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="5">
          <ObjectId>BB Bunny Blaster</ObjectId>
@@ -572,7 +569,6 @@
          <Damage>150</Damage>
          <Speed>60</Speed>
          <LifetimeMS>1800</LifetimeMS>
-         <ConditionEffect duration="2.5">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="1">
          <ObjectId>Alien Blaster</ObjectId>
@@ -593,14 +589,12 @@
          <Damage>150</Damage>
          <Speed>60</Speed>
          <LifetimeMS>2000</LifetimeMS>
-         <ConditionEffect duration="2.5">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="4">
          <ObjectId>Alien Cannon 1</ObjectId>
          <Damage>150</Damage>
          <Speed>60</Speed>
          <LifetimeMS>2200</LifetimeMS>
-         <ConditionEffect duration="2.5">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="5">
          <ObjectId>Alien Blaster</ObjectId>

@@ -1048,7 +1048,6 @@
 		<FameBonus>6</FameBonus>
 		<MpCost>95</MpCost>
 		<Activate effect="Invisible" duration="7.5">ConditionEffectSelf</Activate>
-		<Activate effect="Confused" duration="8">ConditionEffectSelf</Activate>
 		<Cooldown>10</Cooldown>
 	</Object>
 	<Object type="0xD03C" id="Orb of the Time Capsule">
@@ -13381,7 +13380,6 @@
 			<Size>200</Size>
 			<LifetimeMS>3500</LifetimeMS>
 			<MultiHit />
-			<ConditionEffect duration="5">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="3">
 			<ObjectId>Rainbow Magic Star</ObjectId>
@@ -13390,7 +13388,6 @@
 			<Size>100</Size>
 			<LifetimeMS>2250</LifetimeMS>
 			<MultiHit />
-			<ConditionEffect duration="2.5">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="4">
 			<ObjectId>Rainbow Blaster</ObjectId>
@@ -13989,7 +13986,6 @@
 			<Damage>20</Damage>
 			<Speed>35</Speed>
 			<LifetimeMS>2000</LifetimeMS>
-			<ConditionEffect duration="5">Confused</ConditionEffect>
 		</Projectile>
 	</Object>
 	<Object type="0xD2CE" id="Green Guardian Wisp">
@@ -14074,7 +14070,6 @@
 			<Speed>55</Speed>
 			<LifetimeMS>2000</LifetimeMS>
 			<Size>80</Size>
-			<ConditionEffect duration="5">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
 			<ObjectId>Red Power Orb</ObjectId>
@@ -14123,7 +14118,6 @@
 			<Speed>30</Speed>
 			<LifetimeMS>10000</LifetimeMS>
 			<Size>125</Size>
-			<ConditionEffect duration="5">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
 			<ObjectId>Red Power Orb</ObjectId>
@@ -14397,7 +14391,6 @@
 			<Size>200</Size>
 			<LifetimeMS>3500</LifetimeMS>
 			<MultiHit />
-			<ConditionEffect duration="5">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="3">
 			<ObjectId>Rainbow Magic Star</ObjectId>
@@ -14406,7 +14399,6 @@
 			<Size>100</Size>
 			<LifetimeMS>2250</LifetimeMS>
 			<MultiHit />
-			<ConditionEffect duration="2.5">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="4">
 			<ObjectId>Rainbow Blaster</ObjectId>
@@ -15542,7 +15534,6 @@
 			<Size>80</Size>
 			<LifetimeMS>3000</LifetimeMS>
 			<MultiHit />
-			<ConditionEffect duration="1.5">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="4">
 			<ObjectId>White Bullet</ObjectId>
@@ -15753,7 +15744,6 @@
 				<Damage>0</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>3000</LifetimeMS>
-				<ConditionEffect duration="3">Confused</ConditionEffect>
 			</Projectile>
 			<XpBonus>2</XpBonus>
 		</Object>
@@ -15781,7 +15771,6 @@
 				<Damage>0</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>3000</LifetimeMS>
-				<ConditionEffect duration="3">Confused</ConditionEffect>
 			</Projectile>
 			<XpBonus>2</XpBonus>
 		</Object>
@@ -18673,7 +18662,6 @@
 			<Damage>0</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>3000</LifetimeMS>
-			<ConditionEffect duration="3">Confused</ConditionEffect>
 		</Projectile>
 		<XpBonus>2</XpBonus>
 	</Object>
@@ -18701,7 +18689,6 @@
 			<Damage>0</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>3000</LifetimeMS>
-			<ConditionEffect duration="3">Confused</ConditionEffect>
 		</Projectile>
 		<XpBonus>2</XpBonus>
 	</Object>
@@ -18970,7 +18957,6 @@
 			<Damage>104</Damage>
 			<Size>130</Size>
 			<LifetimeMS>2200</LifetimeMS>
-			<ConditionEffect duration="3.4">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
 			<ObjectId>Coral Shot</ObjectId>
@@ -19247,7 +19233,6 @@
 			<Damage>84</Damage>
 			<Size>100</Size>
 			<LifetimeMS>3000</LifetimeMS>
-			<ConditionEffect duration="1.8">Confused</ConditionEffect>
 		</Projectile>
 		<Size>160</Size>
 		<Defense>50</Defense>
@@ -19484,7 +19469,6 @@
 			<Speed>0</Speed>
 			<Size>80</Size>
 			<LifetimeMS>100</LifetimeMS>
-			<ConditionEffect duration="3.6">Confused</ConditionEffect>
 		</Projectile>
 		<XpBonus>2</XpBonus>
 	</Object>
@@ -19584,7 +19568,6 @@
 			<Speed>0</Speed>
 			<Size>80</Size>
 			<LifetimeMS>100</LifetimeMS>
-			<ConditionEffect duration="3.6">Confused</ConditionEffect>
 		</Projectile>
 		<XpBonus>2</XpBonus>
 	</Object>
@@ -20078,7 +20061,6 @@
 			<ObjectId>Green Star</ObjectId>
 			<Damage>39</Damage>
 			<Speed>40</Speed>
-			<ConditionEffect duration="2">Confused</ConditionEffect>
 			<LifetimeMS>3500</LifetimeMS>
 			<Size>140</Size>
 		</Projectile>
@@ -21258,7 +21240,6 @@
 			<Speed>0</Speed>
 			<Size>80</Size>
 			<LifetimeMS>100</LifetimeMS>
-			<ConditionEffect duration="3">Confused</ConditionEffect>
 		</Projectile>
 		<XpBonus>2</XpBonus>
 	</Object>
@@ -22576,7 +22557,6 @@
 			<Size>200</Size>
 			<LifetimeMS>3500</LifetimeMS>
 			<MultiHit />
-			<ConditionEffect duration="5">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="3">
 			<ObjectId>Rainbow Magic Star</ObjectId>
@@ -22585,7 +22565,6 @@
 			<Size>100</Size>
 			<LifetimeMS>2250</LifetimeMS>
 			<MultiHit />
-			<ConditionEffect duration="2.5">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="4">
 			<ObjectId>Rainbow Blaster</ObjectId>

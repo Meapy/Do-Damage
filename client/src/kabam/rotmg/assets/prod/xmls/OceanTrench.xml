@@ -25,7 +25,6 @@
 	        <Damage>80</Damage>
 	        <Size>130</Size>
 	        <LifetimeMS>2200</LifetimeMS>
-			<ConditionEffect duration="3.4">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="2">
 			<ObjectId>Coral Shot</ObjectId>
@@ -357,7 +356,6 @@
 	        <Damage>65</Damage>
 	        <Size>100</Size>
 	        <LifetimeMS>3000</LifetimeMS>
-			<ConditionEffect duration="1.8">Confused</ConditionEffect>
 		</Projectile>
 		
 		<Size>100</Size>

@@ -500,7 +500,7 @@ class Gear:
 
     # a tome's own buffs reach the players around the priest too, as far as its heal reaches
     # (Player.UseItem.cs, ShareTomeCondition); its drawbacks stay on the priest
-    NEGATIVE = {"Slowed", "Paralyzed", "Weak", "Stunned", "Confused", "Blind", "Quiet", "ArmorBroken",
+    NEGATIVE = {"Slowed", "Paralyzed", "Weak", "Stunned", "Blind", "Quiet", "ArmorBroken",
                 "Bleeding", "Dazed", "Sick", "Drunk", "Hallucinating", "Hexed", "Curse", "Unstable"}
 
     def tome_share_range(self, it):

@@ -1,4 +1,4 @@
-Release 2.7.5: phone autofire aims at the nearest enemy, phones fill the whole screen and show more of the world, the Arena's stages leave far less lava, which now burns monsters too, and death replays show you in the blast that hit you. Deploys the client and the world server; nobody is disconnected.
+Release 2.7.5: phone autofire aims at the nearest enemy, phones fill the whole screen and show more of the world, the Arena's stages leave far less lava, which now burns monsters too, death replays show you in the blast that hit you, and the Confused effect is out of the game. Deploys the client and the world server; nobody is disconnected.
 
 ## For players
 
@@ -23,6 +23,7 @@ Release 2.7.5: phone autofire aims at the nearest enemy, phones fill the whole s
 - **Lava burns monsters too:** the Arena's lava (not its deep water) burns monsters, 4% of their health every half second, and they keep off it: they won't walk into it, slide along its edge instead, and one caught in it (the floor shifting under it, a knock) hurries out to the nearest floor. One held at the edge for 2 seconds crosses anyway, burning, so lava is never a wall to hide behind. A monster the lava finishes drops its loot for the nearest player. Bosses, Empowered bosses and monsters made for hurting ground are left alone. The Ember Steps' seams have a stone step over each side's middle, and the Lava Rivers' fords are two squares thick, so monsters can reach the whole floor without the lava.
 
 ### Game
+- **No more Confused:** the effect that turned your movement keys round is out of the game. Every shot, bomb and blast that gave it still comes, as fast and as hard as before and with any other effect it had (the Marble Colossus's still paralyze, the Bridge Sentinel's still slow), but nothing confuses you. The Cloak of the Joker, which confused its wearer for 8 seconds, now only makes them invisible.
 - **Replays show you in the blast that hit you:** a death replay shows you a moment ahead of where the server last had you, as your own screen did, so shots line up with you. A boss's blast or strike (Aurel's divine lightning, a ground mark landing) is judged on where the server had you, though, so you could be seen dying a step or two outside the circle that killed you. Around each such hit the replay now eases back to the server's place, so you're standing in it as it lands.
 
 ## Details
@@ -152,7 +153,21 @@ Shoop's death saved #113 (Aurel, the Dawn Blade, 178 at 99 health) showed him ou
 
 Files: `client-rs/app/src/replay.rs`, `client-rs/app/src/replay/sync.rs`, `client-rs/CHANGELOG.md`. Client only, nothing recorded changes: every saved replay plays this way once the client updates. Nobody disconnected, no Redis data touched.
 
+### Confused out of the game
+The condition is gone from the server, so nothing can put it on a player (or a monster). `Confused` is no longer in `ConditionEffectIndex`, so code naming it doesn't compile; its number, 11, stays unused, as clients count the effects by it. Data naming it (a monster brought in from elsewhere) reads as `Nothing` (`Utils.GetEffect`) rather than losing the rest of its file to a parse error, and `Entity.CanApplyCondition` refuses `Nothing`. `ConfusedTests` fails if any XML names it again.
+
+- 173 projectiles in 41 XML files, in both copies, lose `<ConditionEffect>Confused</ConditionEffect>` and nothing else: their damage, speed, looks and other effects are as they were. Some did no damage and only confused, so they're harmless now: the Lair Construct Giant's and Titan's (and the Elder ones'), the Undead Dwarf God's and the Mad Lab's two side turrets'.
+- Behaviours: the DS Goblin Sorcerer's bomb (30 damage) and the Twilight Archmage's Arcane Prison runes keep their damage. The Calamity Crab staggered and Jon Bilgewater resting no longer wear the icon.
+- Oryx 4's Infernal Officers had a copy of their shuriken without Confused (projectile 12, `COURT_CALM`) and a second set of states to throw it; with both shurikens alike, both are gone.
+- Items: the Cloak of the Joker (Invisible for 7.5 s, as before) and the Unshuriken, which nothing drops (held, it did nothing but confuse).
+- Client: the keys are never turned round, whatever an older server or a saved replay says; no icon.
+
+Generated files: `HashCellarObjects.xml` was regenerated. `CrucibleObjects.xml`, `ElderObjects.xml` and `Resurrection.xml` were edited in place with their scripts or sources changed to match, because rerunning `build_crucible.py`, `make_elder.py` and `build_resurrection.py` today also takes back later edits made in the files by hand (community sprites, gear balance, tooltips). That was so before this change and isn't fixed here.
+
+Names stay (Confuse Puppet, Confuse Shuriken), and the deprecated AIR client's code is untouched: it never gets the effect. World server and client; nobody is disconnected; nothing in Redis.
+
 ## Checks
+- Confused: the server suite (822, four of them new), `check_shoot_projectiles.py` (0 of 6,948 mismatched), the Rust client's tests, and the wiki built with no mention of the effect left. Not played in game.
 - Candyland refill: on an isolated stack the admin bot stood at the spawn and killed every monster on the map in turn; every glade, far ones included, came back one group per 20 s to its cap and stopped there, and the bosses and the Cupcake still came as before. (One run: all seven glades back to full within about two minutes, ticks still under 0.2 ms.) Build and the full suite (818).
 - Bosses: the full suite (816) and `check_shoot_projectiles.py` pass; the four wiki pages read. A bot run in a vault on an isolated stack: Mama Megamoth to her minis, her ring and death; Dreadstump through every phase and taunt to the cannons and his death; Septavius from his ghosts through both rises and his own ghosts to his death; Stheno waking and her swarm; no errors. Not checked in game: where the cannons stand in a real Pirate Cave room.
 - Parasite Chambers: the full suite (818, with `ParasiteTests`), `check_shoot_projectiles.py` and the wiki page. On an isolated stack, `/dungeon Parasite Chambers` laid out 16 rooms; a Nightmare Colony and a barrel spawned beside the bot: the barrel woke it, smites took it through every phase, each stopping at its floor (90.0%, 75.0% ...), respawned barrels broke its shield in each spreads phase, and it died; no errors. Not checked: rolling a barrel by walking, which the bot can't.

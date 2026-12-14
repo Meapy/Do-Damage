@@ -574,7 +574,7 @@ DUNGEON_FIGHT_NOTES = {
                           "Sentinel turns armoured and spins two spirals round itself, slowing blades one way and "
                           "heavy bolts the other, throwing Blobombs between its swarms. The Twilight Archmage "
                           "throws fire portals as well as ice ones, and after his last blast casts an Eclipse of "
-                          "piercing bolts, confusing blades and firebombs before going round his generators "
+                          "piercing bolts, blades and firebombs before going round his generators "
                           "again. The Forgotten King doesn't die at a tenth of his health: he comes out of "
                           "hiding for a last stand, fire and ice turning round him, with his guardians back at "
                           "his side.",

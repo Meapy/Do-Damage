@@ -572,7 +572,6 @@
          <Size>100</Size>
          <MultiHit/>
          <PassesCover/>
-         <ConditionEffect duration="1.5">Confused</ConditionEffect>
          <ConditionEffect duration="3">Slowed</ConditionEffect>
          <LifetimeMS>200</LifetimeMS>
       </Projectile>
@@ -659,7 +658,6 @@
          <LifetimeMS>2500</LifetimeMS>
          <MultiHit/>
          <FaceDir/>
-         <ConditionEffect duration="8">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x2725" id="Crystallised Follower">

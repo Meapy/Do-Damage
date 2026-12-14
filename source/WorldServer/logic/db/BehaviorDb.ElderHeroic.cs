@@ -26,7 +26,7 @@ namespace WorldServer.logic
         };
 
         // Septavius's shots (DoomedRealms.xml): 0 a quick white bolt, 1 a quieting boomerang, 2 a
-        // confusing star, 4 a big slow orb, 5 a white bolt
+        // star, 4 a big slow orb, 5 a white bolt
         private const int SepBolt = 0, SepBoomerang = 1, SepStar = 2, SepOrb = 4, SepShot = 5;
         private const uint SoulBlue = 0x4F94CD;
 

@@ -111,7 +111,6 @@
          <ArmorPiercing/>
          <Damage>80</Damage>
          <LifetimeMS>1000</LifetimeMS>
-         <ConditionEffect duration="2.0">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x748e" id="ic boss spawner live">
@@ -305,7 +304,6 @@
          <Speed>50</Speed>
          <Size>100</Size>
          <LifetimeMS>3000</LifetimeMS>
-         <ConditionEffect duration="3.0">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x0e5a" id="Snow Bat">

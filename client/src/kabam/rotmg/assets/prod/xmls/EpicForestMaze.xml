@@ -144,7 +144,6 @@
          <Speed>90</Speed>
          <LifetimeMS>1000</LifetimeMS>
          <Size>90</Size>
-         <ConditionEffect duration="0.8">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x704d" id="Woodland Ultimate Squirrel">

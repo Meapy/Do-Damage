@@ -158,7 +158,6 @@
 			<Size>68</Size>
 			<LifetimeMS>1500</LifetimeMS>
 			<Wavy/>
-			<ConditionEffect duration="1">Confused</ConditionEffect>
 		</Projectile>		
 
 

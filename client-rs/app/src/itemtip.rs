@@ -865,8 +865,8 @@ pub(crate) struct Row {
 }
 
 /// The bad conditions (the server's `Player.NegativeEffs`): a tome keeps these on its user.
-const NEGATIVE_EFFECTS: [&str; 16] = [
-    "Slowed", "Paralyzed", "Weak", "Stunned", "Confused", "Blind", "Quiet", "ArmorBroken", "Bleeding", "Dazed", "Sick", "Drunk",
+const NEGATIVE_EFFECTS: [&str; 15] = [
+    "Slowed", "Paralyzed", "Weak", "Stunned", "Blind", "Quiet", "ArmorBroken", "Bleeding", "Dazed", "Sick", "Drunk",
     "Hallucinating", "Hexed", "Curse", "Unstable",
 ];
 

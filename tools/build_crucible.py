@@ -271,7 +271,7 @@ def grounds(types, sheet):
 # [projectiles]). Health and defence here are the base: BossStats sets them in the fight.
 # Each champion's shots carry its own afflictions, so what hit you says who and what to watch:
 # Ferrogrim breaks armour, cuts (Bleeding) and rattles (Dazed, Stunned); Nerissa drags (Slowed),
-# drowns your voice (Quiet), spins you (Confused) and pulls you under (Paralyzed); Pyrrhax burns
+# drowns your voice (Quiet) and pulls you under (Paralyzed); Pyrrhax burns
 # (Sick: no healing), saps (Weak) and sets you in slag (Paralyzed); Chronarch steals time (Slowed,
 # Paralyzed, Dazed) and your moment (Silenced); Vaelith exposes, curses, blinds and breaks. The big
 # rings and spirals carry nothing: the afflictions ride on the shots aimed at you. Those aimed
@@ -297,13 +297,13 @@ CHAMPIONS = {
             trail=(T_IRON, 1.0, 600)),
         foe(4, "Rending Splinter", 130, 115, 1300, 90, effects=[("Bleeding", 3)], trail=(T_BLOOD, 0.4, 300)),
     ]),
-    # Nerissa: tridents, swaying orbs, bubbles; riptide tridents that spin you round, the
+    # Nerissa: tridents, swaying orbs, bubbles; quick riptide tridents, the
     # Undertow's whirlpools, and wave crests that roll out and wash back like the tide
     "Nerissa, the Tidecaller": ("Nerissa, the Tidecaller", 115, 180000, 50, ["Nerissa, Maelstrom"], [
         foe(0, "Trident Bolt", 230, 95, 2200, effects=[("Bleeding", 2)], trail=(T_FOAM, 0.5, 400)),
         foe(1, "Tide Orb", 150, 50, 3600, 120, effects=[("Slowed", 1.5)], amplitude=1.0, frequency=0.6),
         foe(2, "Crucible Bubble", 125, 40, 4000, 110, effects=[("Slowed", 1)]),
-        foe(3, "Riptide Trident", 210, 120, 1800, effects=[("Confused", 1)], trail=(T_RIPTIDE, 0.6, 400)),
+        foe(3, "Riptide Trident", 210, 120, 1800, trail=(T_RIPTIDE, 0.6, 400)),
         foe(4, "Crucible Undertow", 260, 42, 3800, 150, effects=[("Quiet", 2), ("Paralyzed", 0.8)], amplitude=0.6, frequency=0.4,
             trail=(T_FOAM, 1.0, 700)),
         foe(5, "Wave Crest", 170, 55, 3600, 150, effects=[("Slowed", 1)], boomerang=True, trail=(T_FOAM, 0.5, 500)),

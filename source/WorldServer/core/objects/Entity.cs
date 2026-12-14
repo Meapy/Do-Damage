@@ -321,6 +321,8 @@ namespace WorldServer.core.objects
 
         protected virtual bool CanApplyCondition(ConditionEffectIndex effect)
         {
+            if (effect == ConditionEffectIndex.Nothing)
+                return false;
             if (effect == ConditionEffectIndex.Stunned && HasConditionEffect(ConditionEffectIndex.StunImmune))
                 return false;
             if (effect == ConditionEffectIndex.Stasis && HasConditionEffect(ConditionEffectIndex.StasisImmune))

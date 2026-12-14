@@ -834,7 +834,7 @@ def effect(v):
 
 
 EFFECT_WORDS = {"ArmorBroken": "Armor Broken", "Bleeding": "Bleeding", "Paralyzed": "Paralyzed", "Stunned": "Stunned",
-                "Slowed": "Slowed", "Weak": "Weak", "Confused": "Confused", "Quiet": "Silenced", "Silenced": "Silenced",
+                "Slowed": "Slowed", "Weak": "Weak", "Quiet": "Silenced", "Silenced": "Silenced",
                 "Blind": "Blind", "Hallucinating": "Hallucinating", "Drunk": "Drunk", "Sick": "Sick", "Dazed": "Dazed",
                 "Petrify": "Petrified", "Petrified": "Petrified", "Curse": "Cursed", "Cursed": "Cursed",
                 "Darkness": "Darkness", "Exposed": "Exposed", "Unstable": "Unstable", "Bleed": "Bleeding"}

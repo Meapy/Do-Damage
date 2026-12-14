@@ -2492,7 +2492,6 @@
          <Size>150</Size>
          <PassesCover/>
          <MultiHit/>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="5">
          <ObjectId>Treasurer Trishot</ObjectId>
@@ -2541,7 +2540,6 @@
          <Size>150</Size>
          <PassesCover/>
          <MultiHit/>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="10">
          <ObjectId>Treasurer Trishot</ObjectId>
@@ -2612,7 +2610,6 @@
          <Size>150</Size>
          <PassesCover/>
          <MultiHit/>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="17">
          <ObjectId>Treasurer Trishot B</ObjectId>
@@ -2674,7 +2671,6 @@
          <Size>150</Size>
          <PassesCover/>
          <MultiHit/>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
          <Boomerang/>
       </Projectile>
       <Projectile id="23">
@@ -2719,7 +2715,6 @@
          <Size>150</Size>
          <PassesCover/>
          <MultiHit/>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="27">
          <ObjectId>Treasurer Bolt Y</ObjectId>
@@ -3840,7 +3835,6 @@
          <LifetimeMS>2400</LifetimeMS>
          <Amplitude>10</Amplitude>
          <Frequency>0.5</Frequency>
-         <ConditionEffect duration="3">Confused</ConditionEffect>
          <MultiHit/>
       </Projectile>
    </Object>

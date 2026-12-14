@@ -217,7 +217,6 @@
          <MultiHit/>
          <ArmorPiercing/>
          <ConditionEffect duration="4">Armor Broken</ConditionEffect>
-         <ConditionEffect duration=".8">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="3">
          <ObjectId>EH Red Glaive</ObjectId>
@@ -225,7 +224,6 @@
          <Speed>70</Speed>
          <Size>100</Size>
          <LifetimeMS>1500</LifetimeMS>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="4">
          <ObjectId>EH Red Glaive</ObjectId>
@@ -233,7 +231,6 @@
          <Speed>70</Speed>
          <Size>100</Size>
          <LifetimeMS>1000</LifetimeMS>
-         <ConditionEffect duration="4">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x1aa7" id="EH Large Blue Bee">
@@ -2796,7 +2793,6 @@
          <Speed>30</Speed>
          <Size>80</Size>
          <LifetimeMS>4000</LifetimeMS>
-         <ConditionEffect duration=".8">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="3">
          <ObjectId>EH Red Ball</ObjectId>
@@ -2806,7 +2802,6 @@
          <LifetimeMS>1500</LifetimeMS>
          <MultiHit/>
          <ArmorPiercing/>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
          <ConditionEffect duration="5">Armor Broken</ConditionEffect>
       </Projectile>
    </Object>
@@ -3015,7 +3010,6 @@
          <Size>120</Size>
          <LifetimeMS>3875</LifetimeMS>
          <Boomerang/>
-         <ConditionEffect duration=".6">Confused</ConditionEffect>
          <ArmorPiercing/>
       </Projectile>
       <Projectile id="2">
@@ -3272,7 +3266,6 @@
          <Speed>30</Speed>
          <Size>100</Size>
          <LifetimeMS>3000</LifetimeMS>
-         <ConditionEffect duration="3">Confused</ConditionEffect>
          <MultiHit/>
          <ArmorPiercing/>
       </Projectile>
@@ -3485,7 +3478,6 @@
          <Speed>40</Speed>
          <Size>100</Size>
          <LifetimeMS>1500</LifetimeMS>
-         <ConditionEffect duration="3">Confused</ConditionEffect>
          <MultiHit/>
          <ArmorPiercing/>
       </Projectile>
@@ -3523,7 +3515,6 @@
          <Speed>40</Speed>
          <Size>100</Size>
          <LifetimeMS>4000</LifetimeMS>
-         <ConditionEffect duration="3">Confused</ConditionEffect>
          <MultiHit/>
          <ArmorPiercing/>
       </Projectile>
@@ -3647,7 +3638,6 @@
          <Speed>40</Speed>
          <Size>100</Size>
          <LifetimeMS>2000</LifetimeMS>
-         <ConditionEffect duration="3">Confused</ConditionEffect>
          <ArmorPiercing/>
          <MultiHit/>
       </Projectile>
@@ -3820,7 +3810,6 @@
          <Speed>65</Speed>
          <Size>100</Size>
          <LifetimeMS>2500</LifetimeMS>
-         <ConditionEffect duration="1.4">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="3">
          <ObjectId>EH Red Ball</ObjectId>
@@ -3828,7 +3817,6 @@
          <Speed>40</Speed>
          <Size>100</Size>
          <LifetimeMS>4000</LifetimeMS>
-         <ConditionEffect duration=".6">Confused</ConditionEffect>
          <ConditionEffect duration="1">Armor Broken</ConditionEffect>
          <MultiHit/>
       </Projectile>

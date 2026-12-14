@@ -104,7 +104,6 @@
          <MultiHit/>
          <ArmorPiercing/>
          <Boomerang/>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="5">
          <ObjectId>BellaShot New</ObjectId>
@@ -123,7 +122,6 @@
          <MultiHit/>
          <ArmorPiercing/>
          <Boomerang/>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="7">
          <ObjectId>BellaLeaf New</ObjectId>
@@ -134,7 +132,6 @@
          <MultiHit/>
          <ArmorPiercing/>
          <Boomerang/>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="8">
          <ObjectId>BellaBerry New</ObjectId>

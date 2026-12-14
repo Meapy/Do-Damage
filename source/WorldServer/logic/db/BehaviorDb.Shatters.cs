@@ -642,7 +642,7 @@ namespace WorldServer.logic
                     elder ? new TimedTransition(2500, "Eclipse") : null
                     ),
                 // the Elder Archmage's Eclipse, after his last blast (where the regular one stands
-                // spent): piercing bolts turning one way and confusing blades the other, rings of
+                // spent): piercing bolts turning one way and blades the other, rings of
                 // heavy orbs and a rain of firebombs, then round the generators again
                 new State("Eclipse",
                     new Taunt(true, "Fire and ice were never enemies. Watch them DANCE!"),

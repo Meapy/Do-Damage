@@ -47,7 +47,6 @@
 			<Size>80</Size>
 			<LifetimeMS>3000</LifetimeMS>
 			<MultiHit/>
-			<ConditionEffect duration="1.5">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="4">
 			<ObjectId>White Bullet</ObjectId>
@@ -283,7 +282,6 @@
 			<Damage>0</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>3000</LifetimeMS>
-			<ConditionEffect duration="3">Confused</ConditionEffect>
 		</Projectile>
 	</Object>
 	<Object type="0x0d9a" id="Lair Construct Titan">
@@ -307,7 +305,6 @@
 			<Damage>0</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>3000</LifetimeMS>
-			<ConditionEffect duration="3">Confused</ConditionEffect>
 		</Projectile>
 	</Object>
 	<Object type="0x0d9b" id="Lair Big Black Slime">

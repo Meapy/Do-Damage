@@ -147,8 +147,12 @@ namespace Shared
             return null;
         }
 
+        // Confused is out of the game: data that still names it (a monster brought in from elsewhere,
+        // say) gives nothing, rather than failing to load the rest of its file
         public static ConditionEffectIndex GetEffect(string val)
-            => (ConditionEffectIndex)Enum.Parse(typeof(ConditionEffectIndex), val.Replace(" ", ""));
+            => val.Trim() == "Confused"
+                ? ConditionEffectIndex.Nothing
+                : (ConditionEffectIndex)Enum.Parse(typeof(ConditionEffectIndex), val.Replace(" ", ""));
 
         public static int GetInt(string x) => x.Contains("x") ? Convert.ToInt32(x, 16) : int.Parse(x);
 

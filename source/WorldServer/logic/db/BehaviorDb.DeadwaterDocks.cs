@@ -86,7 +86,6 @@ namespace WorldServer.logic
                     ),
                 new State("staggered",
                     new ConditionEffectBehavior(ConditionEffectIndex.Stunned),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Confused),
                     new ConditionEffectBehavior(ConditionEffectIndex.ArmorBroken),
                     new Wander(0.37),
                     new TimedTransition(4000, "spin")
@@ -267,7 +266,6 @@ namespace WorldServer.logic
                             new TimedTransition(8000, "special rest")
                             ),
                         new State("special rest",
-                            new ConditionEffectBehavior(ConditionEffectIndex.Confused),
                             new Wander(0.37),
                             new TimedTransition(4000, "switch 5")
                             )

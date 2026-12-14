@@ -16,7 +16,8 @@ namespace Shared.resources
         Blind = 8,
         Hallucinating = 9,
         Drunk = 10,
-        Confused = 11,
+        // 11 was Confused (a player's keys turned round), taken out of the game: the number stays
+        // unused, as clients count the effects by it
         StunImmune = 12,
         Invisible = 13,
         Paralyzed = 14,

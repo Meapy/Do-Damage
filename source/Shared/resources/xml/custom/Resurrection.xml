@@ -1604,7 +1604,6 @@
 			<Size>80</Size>
 			<LifetimeMS>3000</LifetimeMS>
 			<MultiHit />
-			<ConditionEffect duration="1.5">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="4">
 			<ObjectId>White Bullet</ObjectId>
@@ -1815,7 +1814,6 @@
 				<Damage>0</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>3000</LifetimeMS>
-				<ConditionEffect duration="3">Confused</ConditionEffect>
 			</Projectile>
 			<XpBonus>2</XpBonus>
 		</Object>
@@ -1843,7 +1841,6 @@
 				<Damage>0</Damage>
 				<Speed>80</Speed>
 				<LifetimeMS>3000</LifetimeMS>
-				<ConditionEffect duration="3">Confused</ConditionEffect>
 			</Projectile>
 			<XpBonus>2</XpBonus>
 		</Object>
@@ -4648,7 +4645,6 @@
 			<Speed>30</Speed>
 			<LifetimeMS>670</LifetimeMS>
 			<ConditionEffect duration="3">Slowed</ConditionEffect>
-			<ConditionEffect duration="3">Confused</ConditionEffect>
 			<ConditionEffect duration="3">Unstable</ConditionEffect>
 			<Boomerang />
 		</Projectile>
@@ -4799,7 +4795,6 @@
 			<Damage>65</Damage>
 			<Speed>35</Speed>
 			<LifetimeMS>6000</LifetimeMS>
-			<ConditionEffect duration="1.5">Confused</ConditionEffect>
 			<Size>150</Size>
 		</Projectile>
 		<Projectile id="6">
@@ -5138,7 +5133,6 @@
 			<Parametric />
 			<Magnitude>6</Magnitude>
 			<MultiHit />
-			<ConditionEffect duration="2.5">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="7">
 			<ObjectId>Colossal Wheel</ObjectId>
@@ -5201,7 +5195,6 @@
 			<Amplitude>0.25</Amplitude>
 			<Frequency>10</Frequency>
 			<ConditionEffect duration="3">Paralyzed</ConditionEffect>
-			<ConditionEffect duration="4">Confused</ConditionEffect>
 			<MultiHit />
 		</Projectile>
 		<Projectile id="15">
@@ -5255,7 +5248,6 @@
 			<Amplitude>0.25</Amplitude>
 			<Frequency>10</Frequency>
 			<ConditionEffect duration="1.4">Paralyzed</ConditionEffect>
-			<ConditionEffect duration="2">Confused</ConditionEffect>
 			<MultiHit />
 		</Projectile>
 		<Projectile id="21">
@@ -5855,7 +5847,6 @@
 			<LifetimeMS>4200</LifetimeMS>
 			<Size>120</Size>
 			<MultiHit />
-			<ConditionEffect duration="3">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="3">
 			<ObjectId>Void Shuriken</ObjectId>
@@ -5986,7 +5977,6 @@
 			<Size>120</Size>
 			<Amplitude>1</Amplitude>
 			<Frequency>2.5</Frequency>
-			<ConditionEffect duration="3">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="16">
 			<ObjectId>Void Spin</ObjectId>

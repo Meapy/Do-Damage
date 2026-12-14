@@ -646,7 +646,6 @@
             <Speed>120</Speed>
             <Damage>50</Damage>
             <LifetimeMS>1000</LifetimeMS>
-            <ConditionEffect duration="3">Confused</ConditionEffect>
         </Projectile>
     </Object>
     <Object type="0x711e" id="shtrs Glassier Archmage">
@@ -963,7 +962,6 @@
             <Speed>30</Speed>
             <Damage>150</Damage>
             <LifetimeMS>6000</LifetimeMS>
-            <ConditionEffect duration="4">Confused</ConditionEffect>
             <MultiHit/>
         </Projectile>
     </Object>
@@ -1072,7 +1070,6 @@
             <Speed>50</Speed>
             <LifetimeMS>7000</LifetimeMS>
             <ConditionEffect duration="3">Quiet</ConditionEffect>
-            <ConditionEffect duration="3">Confused</ConditionEffect>
             <ConditionEffect duration="3">Sick</ConditionEffect>
             <ConditionEffect duration="3">Hexed</ConditionEffect>
             <ConditionEffect duration="3">Weak</ConditionEffect>
@@ -1156,7 +1153,6 @@
             <Speed>30</Speed>
             <LifetimeMS>670</LifetimeMS>
             <ConditionEffect duration="3">Slowed</ConditionEffect>
-            <ConditionEffect duration="3">Confused</ConditionEffect>
             <ConditionEffect duration="3">Unstable</ConditionEffect>
             <Boomerang/>
         </Projectile>
@@ -1239,7 +1235,6 @@
             <Damage>50</Damage>
             <Speed>35</Speed>
             <LifetimeMS>6000</LifetimeMS>
-            <ConditionEffect duration="1.5">Confused</ConditionEffect>
             <Size>150</Size>
         </Projectile>
         <Projectile id="6">
@@ -1642,7 +1637,6 @@
             <Speed>30</Speed>
             <Damage>150</Damage>
             <LifetimeMS>6000</LifetimeMS>
-            <ConditionEffect duration="2.5">Confused</ConditionEffect>
             <MultiHit/>
         </Projectile>
     </Object>

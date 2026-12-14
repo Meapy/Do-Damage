@@ -15,6 +15,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ## Unreleased
 
 ### Game
+- **No more Confused:** nothing in the game turns your movement keys round any more. Every monster's shot and bomb that did still flies and hits for the same damage, with any other effect it had. The Cloak of the Joker no longer confuses whoever wears it.
 - **Replays show you in the blast that hit you:** when a boss's blast or strike lands (Aurel's divine lightning, say), a death replay now shows you where the server had you as it landed, so you're seen standing in it rather than a step or two outside.
 
 ### Dungeons

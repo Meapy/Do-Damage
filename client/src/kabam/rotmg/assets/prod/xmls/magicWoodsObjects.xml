@@ -649,7 +649,6 @@
          <Damage>60</Damage>
          <Speed>0</Speed>
          <LifetimeMS>100</LifetimeMS>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
          <ArmorPiercing/>
       </Projectile>
    </Object>
@@ -1487,7 +1486,6 @@
          <LifetimeMS>3000</LifetimeMS>
          <Amplitude>0.25</Amplitude>
          <Frequency>7</Frequency>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
          <Size>100</Size>
          <MultiHit/>
          <Boomerang/>

@@ -1218,7 +1218,6 @@
          <LifetimeMS>4250</LifetimeMS>
          <MultiHit/>
          <ConditionEffect duration="3">Armor Broken</ConditionEffect>
-         <ConditionEffect duration="3">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="11">
          <ObjectId>Oryx Daze Trap Proj</ObjectId>
@@ -1476,7 +1475,6 @@
          <LifetimeMS>160</LifetimeMS>
          <Size>80</Size>
          <ConditionEffect duration="3">Armor Broken</ConditionEffect>
-         <ConditionEffect duration="3">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x6faf" id="Thunder Helper">

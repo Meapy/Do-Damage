@@ -60,7 +60,6 @@ namespace WorldServer.core.objects
             ConditionEffectIndex.Paralyzed,
             ConditionEffectIndex.Weak,
             ConditionEffectIndex.Stunned,
-            ConditionEffectIndex.Confused,
             ConditionEffectIndex.Blind,
             ConditionEffectIndex.Quiet,
             ConditionEffectIndex.ArmorBroken,

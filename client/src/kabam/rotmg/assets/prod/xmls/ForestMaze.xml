@@ -27,7 +27,6 @@
          <Speed>5</Speed>
          <LifetimeMS>2000</LifetimeMS>
          <Size>90</Size>
-         <ConditionEffect duration="3">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="1">
          <ObjectId>Moth Dust</ObjectId>
@@ -69,7 +68,6 @@
          <Speed>45</Speed>
          <LifetimeMS>1000</LifetimeMS>
          <Size>90</Size>
-         <ConditionEffect duration="0.8">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x5e60" id="Armored Squirrel">

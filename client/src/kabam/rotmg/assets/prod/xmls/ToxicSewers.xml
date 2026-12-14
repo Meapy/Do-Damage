@@ -23,7 +23,6 @@
 			<Speed>0</Speed>
 			<Size>80</Size>
 			<LifetimeMS>100</LifetimeMS>
-			<ConditionEffect duration="3">Confused</ConditionEffect>
 		</Projectile>
 	</Object>
 	<Object type="0x714d" id="DS Rat">

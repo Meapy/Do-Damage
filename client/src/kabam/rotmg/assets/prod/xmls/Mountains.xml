@@ -435,7 +435,6 @@
          <Size>90</Size>
          <LifetimeMS>1700</LifetimeMS>
          <MultiHit/>
-         <ConditionEffect duration="1.0">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="3">
          <ObjectId>Blue Star</ObjectId>

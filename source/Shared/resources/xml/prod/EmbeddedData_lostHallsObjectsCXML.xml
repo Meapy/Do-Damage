@@ -872,7 +872,6 @@
          <Damage>100</Damage>
          <Speed>80</Speed>
          <LifetimeMS>1000</LifetimeMS>
-         <ConditionEffect duration="3">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="1">
          <ObjectId>Oryx Admiral Dagger</ObjectId>
@@ -1966,7 +1965,6 @@
          <Parametric/>
          <Magnitude>6</Magnitude>
          <MultiHit/>
-         <ConditionEffect duration="2.5">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="7">
          <ObjectId>Colossal Wheel</ObjectId>
@@ -2029,7 +2027,6 @@
          <Amplitude>0.25</Amplitude>
          <Frequency>10</Frequency>
          <ConditionEffect duration="3">Paralyzed</ConditionEffect>
-         <ConditionEffect duration="4">Confused</ConditionEffect>
          <MultiHit/>
       </Projectile>
       <Projectile id="15">
@@ -2083,7 +2080,6 @@
          <Amplitude>0.25</Amplitude>
          <Frequency>10</Frequency>
          <ConditionEffect duration="1.4">Paralyzed</ConditionEffect>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
          <MultiHit/>
       </Projectile>
       <Projectile id="21">
@@ -5146,7 +5142,6 @@
          <LifetimeMS>4200</LifetimeMS>
          <Size>120</Size>
          <MultiHit/>
-         <ConditionEffect duration="3">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="3">
          <ObjectId>Void Shuriken</ObjectId>
@@ -5277,7 +5272,6 @@
          <Size>120</Size>
          <Amplitude>1</Amplitude>
          <Frequency>2.5</Frequency>
-         <ConditionEffect duration="3">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="16">
          <ObjectId>Void Spin</ObjectId>
