@@ -28,6 +28,10 @@ stepped marble plinth with SHOOP on its die and FIRST WHITE STAR round its base 
 letters, the white star itself turning over his head. The court's samurai statue now stands
 outside it, by the path in from the bridge.
 
+Shoop also wears the statue: **The First White Star** is a Paladin skin of it come to life, a
+marble knight in a T-visored helm with a gilded crest and greatsword, standing in a ring of gold
+light with a star glinting over his helm. It's his alone, given rather than sold.
+
 ## The shops
 
 The **Nexus Bazaar** is the shopping street on the market island. Each shop is a row of stalls:

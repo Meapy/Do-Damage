@@ -181,6 +181,8 @@ RS_ONLY_CHARS = [
     ("crawlingChars16x16", "kabam/rotmg/assets/custom/images/CrawlingChars16x16.png", 16, 16, 112, 336, "right"),
     # the Realm Pass's skins (tools/draw_pass_skins.py)
     ("passSkins16", "kabam/rotmg/assets/custom/images/PassSkins16x16.png", 16, 16, 112, 48, "right"),
+    # the First White Star, the Paladin skin given to the first white star (tools/draw_white_star_skin.py)
+    ("whiteStarSkin16", "kabam/rotmg/assets/custom/images/WhiteStarSkin16x16.png", 16, 16, 112, 48, "right"),
     # the Mechanic's skins sold at the Armoire (tools/draw_mechanic_skins.py)
     ("mechanicSkins8", "kabam/rotmg/assets/custom/images/MechanicSkins8x8.png", 8, 8, 56, 24, "right"),
     ("mechanicSkins16", "kabam/rotmg/assets/custom/images/MechanicSkins16x16.png", 16, 16, 112, 48, "right"),
@@ -311,6 +313,7 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/SummonerSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/DuatObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/RingbornObjects.xml",
+                      "kabam/rotmg/assets/custom/xmls/WhiteStarSkin.xml",
                       "kabam/rotmg/assets/custom/xmls/PassSkins.xml"]
 ADD_EMOTE = re.compile(r'addEmote\("((?:[^"\\]|\\.)*)",\s*AssetLibrary\.getImageFromSet\("(\w+)",\s*(\d+)\)(?:,\s*([\d.]+))?')
 

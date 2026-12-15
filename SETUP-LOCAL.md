@@ -773,6 +773,17 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   backs before.
   `NexusPlaces` marks it on the minimap (class `Monument`). Another monument is another object of
   that class with its own name.
+- **Exclusive skins, and the First White Star** (2026-12-15, 2.7.5; `tools/draw_white_star_skin.py`):
+  a skin whose XML has `<Exclusive/>` is never sold (`/account/purchaseSkin` and the Armoire
+  refuse it) and the Rust client lists it only to accounts that own it; the account server gives
+  it, as it starts, to each account its `<GivenTo>` tags name (`Database.GiveExclusiveSkins`,
+  after `TakeBackGivenSkins`; an account that has it is left alone, so take the tag out before
+  taking a skin back by hand). The first: **The First White Star** (0xE2F0, `WhiteStarSkin.xml`
+  in both XML folders, sheet `WhiteStarSkin16x16.png` registered as `whiteStarSkin16`), a 16 by
+  16 Paladin skin of the White Star Monument's knight, drawn the Realm Pass skins' way, given to
+  Shoop (account 451); its `<SkinLook>whitestar</SkinLook>` (auras.rs) is a pale light ringed in
+  gold under him and a star glinting over his helm. `bsk-bot --skin <0x type>` makes its new
+  character in a skin.
 - **The Adept reworked: the arcane quill** (2026-12-12, 2.7.4; `Player.Glyph.cs`,
   `tools/draw_adept.py`, the Rust client's `particles/glyph.rs`): the Adept (0xD251) had a Wizard's
   spells. Slots now: dagger (2), quill (138, new), leather (6), ring (9). The quills (0x582C-0x5834,

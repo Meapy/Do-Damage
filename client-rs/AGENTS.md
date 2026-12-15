@@ -331,8 +331,11 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
 - **A class Tester has no character of:** the copied data's two slots are full ("Too many
   characters"; a new account has two as well). On the test copy, raise them
   (`HSET account.<id> maxCharSlot 20`) or `/char/delete` one (`guid`, `password`, `charId`), then
-  `bsk-bot --char new --class <name or 0x type>`; `--credentials` then plays it if it comes first
-  in `/char/list`.
+  `bsk-bot --char new --class <name or 0x type>` (`--skin <0x type>` dresses it in a skin the
+  account owns); `--credentials` then plays it if it comes first in `/char/list`, which isn't
+  newest first: on the test copy, take the others out of the account's `alive.<id>` set (its
+  members are 4-byte little-endian ids; `redis-cli` from Git Bash can't send them, a short
+  Python script over a socket can).
 - **`--effect` repeats** every half second, so two or three overlap in a shot: judge how heavy an
   effect looks from a real cast (`--mouse` on the target, `--hold space:150`).
 - **The Bard's lute** (`lute.rs`) is put together in the client from recordings

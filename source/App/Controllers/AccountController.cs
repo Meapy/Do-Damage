@@ -40,8 +40,9 @@ namespace App.Controllers
                 var classStats = _core.Database.ReadClassStats(acc);
 
                 // every skin is sold (SkinDesc.Cost, 200 gold) once its class has reached its
-                // level, but the Realm Pass's season skins: only the pass gives them
-                if (!_core.Resources.GameData.Skins.TryGetValue(type, out var skinDesc) || skinDesc.PassSkin
+                // level, but the Realm Pass's season skins (only the pass gives them) and the
+                // exclusive ones, given to players for something they did
+                if (!_core.Resources.GameData.Skins.TryGetValue(type, out var skinDesc) || skinDesc.PassSkin || skinDesc.Exclusive
                     || acc.Skins.Contains(type)
                     || skinDesc.UnlockLevel > classStats[skinDesc.PlayerClassType].BestLevel
                     || skinDesc.Cost > acc.Credits

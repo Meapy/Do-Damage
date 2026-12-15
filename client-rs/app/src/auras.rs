@@ -76,6 +76,9 @@
 //! - The Phantom Virtuoso: a pale mist under it, two candle flames floating at its shoulders.
 //! - The Grand Maestro: the staff's five lines in gold on the ground, a note riding them round,
 //!   and the tip of his lyre-bow glinting as he keeps time.
+//!
+//! The First White Star (the Paladin's, given to the first white star, tools/draw_white_star_skin.py):
+//! a pale marble light under him ringed in gold, and a white star glinting over his helm.
 
 use bsk_render::{Renderer, Tint};
 use std::collections::{HashMap, VecDeque};
@@ -129,6 +132,7 @@ pub enum SkinLook {
     Skald,
     Phantom,
     Maestro,
+    WhiteStar,
 }
 
 impl SkinLook {
@@ -170,6 +174,7 @@ impl SkinLook {
             "skald" => SkinLook::Skald,
             "phantom" => SkinLook::Phantom,
             "maestro" => SkinLook::Maestro,
+            "whitestar" => SkinLook::WhiteStar,
             _ => return None,
         })
     }
@@ -733,6 +738,11 @@ pub fn ground(r: &mut Renderer, w: &Wearer, trails: &Trails, to_screen: &dyn Fn(
             let (nx, ny) = (x + k * rx * a.cos(), y + k * ry * a.sin());
             p.dot(nx, ny, 0.04 * t, 0xFFE8A0, 0.75);
             p.line([nx + 0.035 * t, ny], [nx + 0.035 * t, ny - 0.14 * t], 0.016 * t, 0xFFE8A0, 0.75);
+        }
+        SkinLook::WhiteStar => {
+            // a pale marble light under him, a thin ring of gold round it
+            p.glow(x, y, 0.55 * t, 0.23 * t, 0xF4F6FF, 0.12 + 0.03 * (ms * 0.0015).sin());
+            p.band(x, y, 0.5 * t, 0.21 * t, 0.9, 1.0, 0.0, TAU, 0xFFD870, 0.22);
         }
         SkinLook::Warden | SkinLook::Hermit | SkinLook::Harlequin => {}
     }
@@ -1326,6 +1336,12 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
             let tw = (1.0 - k).powi(3);
             p.twinkle(x + 0.36 * t, y - 0.95 * t, 0.07 * t * (0.4 + tw), 0xFFE8A0, 0.3 + 0.6 * tw);
         }
+        SkinLook::WhiteStar => {
+            // a white star glinting over his helm, now and then
+            let k = (ms / 2400.0).fract();
+            let tw = (1.0 - (k * 4.0).min(1.0)).powi(2);
+            p.twinkle(x, y - 1.15 * t, 0.09 * t * (0.3 + tw), 0xFFFFFF, 0.2 + 0.75 * tw);
+        }
     }
 }
 
@@ -1359,6 +1375,8 @@ mod tests {
         }
         assert_eq!(SkinLook::named("maestro"), Some(SkinLook::Maestro));
         assert!(SkinLook::Maestro.sixteen());
+        assert_eq!(SkinLook::named("whitestar"), Some(SkinLook::WhiteStar));
+        assert!(SkinLook::WhiteStar.sixteen());
         let mut t = Trails::default();
         t.walk(1, 10.0, 10.0, 0);
         t.walk(1, 10.1, 10.0, 50);

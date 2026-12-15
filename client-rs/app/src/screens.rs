@@ -488,13 +488,15 @@ pub fn skin_cost(d: &ObjectDesc) -> i32 {
     d.xml.int("Cost", 200)
 }
 
-/// The skins of `class` that can be chosen (not `<NoSkinSelect>`), in type order.
+/// The skins of `class` that can be chosen (not `<NoSkinSelect>`), in type order; an
+/// `<Exclusive>` skin, given to players for something they did and never sold, only to its owners.
 pub fn class_skins<'a>(data: &'a bsk_data::GameData, class: u16, list: &CharList) -> Vec<SkinInfo<'a>> {
     let best = list.class_stats.get(&class).map_or(0, |s| s.0);
     let mut skins: Vec<SkinInfo> = data
         .objects
         .values()
         .filter(|d| d.xml.has("Skin") && !d.xml.has("NoSkinSelect"))
+        .filter(|d| !d.xml.has("Exclusive") || list.owned_skins.contains(&d.object_type))
         .filter(|d| bsk_data::xml::as3_int(d.xml.text_of("PlayerClassType").unwrap_or("0")) as u16 == class)
         .map(|d| {
             let level = d.xml.int("UnlockLevel", 0);

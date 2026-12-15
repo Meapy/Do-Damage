@@ -15,7 +15,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ## Unreleased
 
 ### Game
-- **The First White Star:** a marble statue of Shoop, the first player to earn the white star (every class quest of every class), now stands in the middle of the Arena court: a 3D knight in a crested helm and cape with a white star on his chest, both hands on a gilded greatsword, on a stepped marble plinth with SHOOP and FIRST WHITE STAR in raised gold letters, the white star turning over his head. The court's samurai statue moved out beside the path in.
+- **The First White Star:** a marble statue of Shoop, the first player to earn the white star (every class quest of every class), now stands in the middle of the Arena court: a 3D knight in a crested helm and cape with a white star on his chest, both hands on a gilded greatsword, on a stepped marble plinth with SHOOP and FIRST WHITE STAR in raised gold letters, the white star turning over his head. The court's samurai statue moved out beside the path in. Shoop also gets **The First White Star**, a Paladin skin of the statue come to life (a marble knight with a gilded greatsword, a ring of gold light under him); it isn't sold.
 - **The Hall of Champions' statues face you:** the champions on the tower's plinths showed their backs; they now face out.
 - **Replays show you in the blast that hit you:** when a boss's blast or strike lands (Aurel's divine lightning, say), a death replay now shows you where the server had you as it landed, so you're seen standing in it rather than a step or two outside.
 
