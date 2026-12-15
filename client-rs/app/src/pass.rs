@@ -1,4 +1,4 @@
-//! The Realm Pass (the world server's `PassTracker.cs`): a season a month of 30 tiers, a free
+//! The Realm Pass (the world server's `PassTracker.cs`): a season a month of 60 tiers, a free
 //! track and a Gilded one (1,000 gold), filled with pass XP from what players do anyway: quests,
 //! the daily reward, dungeons, bosses, the Arena, fame. It opens with Y, the HUD's pass button
 //! beside Quests, or the Wayfarer by the Nexus spawn.
@@ -10,6 +10,10 @@
 //! is earned, the looks (the auras, drawn by `auras.rs`, and the name colours) to wear, the pet
 //! effects (`petfx.rs`) and pet food, and the Gilded perks. The server checks every act; the
 //! window only asks.
+//!
+//! When the season changes, the next one opens over the whole window once (`draw_opening`): its
+//! sky, its prizes, and how the last one ended. In a season's last week a tab shows what comes
+//! next (`draw_next`).
 
 use crate::auras;
 use crate::petfx;
@@ -34,6 +38,8 @@ pub mod act {
     pub const TITLE: u8 = 6;
     /// A pet effect put on (from 2.6.6).
     pub const PET_FX: u8 = 7;
+    /// The new season was seen opening (from 2.7.6).
+    pub const SEEN: u8 = 8;
 }
 
 /// `PassReward` kinds (`PassRewardInfo.Kind*`).
@@ -74,6 +80,7 @@ mod code {
     pub const NOT_OWNED: u8 = 28;
     pub const NO_CACHE: u8 = 29;
     pub const NOT_GILDED: u8 = 33;
+    pub const SEASON_CHANGED: u8 = 34;
 }
 
 /// What earns pass XP (`PassSource`), named for the window and the pills.
@@ -108,6 +115,10 @@ const PILL_MS: i32 = 2600;
 const BANNER_MS: i32 = 4200;
 /// How long a reveal plays before it can be clicked away, and the most it stays.
 const REVEAL_MS: i32 = 9000;
+/// How long the banner of a season begun shows (ms).
+const BEGUN_MS: i32 = 9000;
+/// A season's last days, when the window shows the next (the server's `PassTracker.LastDays`).
+const LAST_DAYS: i64 = 7;
 /// The tiers the track shows at once.
 const COLUMNS: usize = 6;
 
@@ -125,6 +136,8 @@ pub enum Act {
     /// The Gilded chat title shown (true) or hidden.
     Title(bool),
     PetFx(u8),
+    /// The new season was seen opening.
+    Seen,
 }
 
 impl Act {
@@ -139,6 +152,7 @@ impl Act {
             Act::Caches => (act::CACHE, 0),
             Act::Title(show) => (act::TITLE, show as i32),
             Act::PetFx(id) => (act::PET_FX, id as i32),
+            Act::Seen => (act::SEEN, 0),
         }
     }
 }
@@ -159,10 +173,12 @@ pub enum Tab {
     Looks,
     Pets,
     Perks,
+    /// What the next season brings, in this one's last week.
+    Next,
 }
 
 impl Tab {
-    /// A tab by name (`--pass`): rewards, earn, looks, perks.
+    /// A tab by name (`--pass`): rewards, earn, looks, pets, perks, next.
     pub fn named(name: &str) -> Option<Tab> {
         Some(match name.to_ascii_lowercase().as_str() {
             "rewards" | "track" | "" => Tab::Rewards,
@@ -170,17 +186,19 @@ impl Tab {
             "looks" | "auras" => Tab::Looks,
             "pets" | "pet" => Tab::Pets,
             "perks" | "gilded" => Tab::Perks,
+            "next" => Tab::Next,
             _ => return None,
         })
     }
 }
 
-const TABS: [(Tab, &str); 5] = [
+const TABS: [(Tab, &str); 6] = [
     (Tab::Rewards, mark("Rewards")),
     (Tab::Earn, mark("Earn XP")),
     (Tab::Looks, mark("Looks")),
     (Tab::Pets, mark("Pets")),
     (Tab::Perks, mark("Gilded perks")),
+    (Tab::Next, mark("Coming next")),
 ];
 
 /// The Realm Pass's pet food and Growth Tonic (`Shared.pets.PetFood`), as the Pets tab shows them:
@@ -212,6 +230,8 @@ enum Hit {
     /// The Gilded chat title's switch.
     Title,
     Dismiss,
+    /// The season's opening, done with.
+    Begin,
 }
 
 /// What the mouse is over, for its tooltip.
@@ -266,6 +286,15 @@ pub struct Pass {
     pills: Vec<Pill>,
     /// A tier reached: which, and when.
     banner: Option<(usize, i32)>,
+    /// A season opening over the window, and since when.
+    opening: Option<i32>,
+    /// The season (its key) whose opening was seen: not shown again should older data come.
+    seen: String,
+    /// The banner of a season begun, and the season (its key) it was last shown for.
+    begun: Option<i32>,
+    announced: String,
+    /// An act the window wants sent that no click returned.
+    queue: Option<Act>,
     hover: Option<Hover>,
     now: i32,
     /// The key bound to the pass, for the banner.
@@ -335,7 +364,42 @@ impl Pass {
             self.tab = t;
         }
         self.centre();
+        if self.opens() {
+            self.opening = Some(self.now);
+        }
         self.data.is_none().then_some(Act::Request)
+    }
+
+    /// A season has begun that we haven't seen open.
+    fn opens(&self) -> bool {
+        self.data.as_ref().is_some_and(|d| d.active && d.opening == Some(true) && d.season_key != self.seen)
+    }
+
+    /// The opening is over: the server is told, so it never shows again.
+    fn end_opening(&mut self) {
+        if self.opening.take().is_none() {
+            return;
+        }
+        if let Some(d) = &self.data {
+            self.seen = d.season_key.clone();
+        }
+        self.queue = Some(Act::Seen);
+    }
+
+    /// What the window wants sent, if anything (every frame).
+    pub fn queued(&mut self) -> Option<Act> {
+        self.queue.take()
+    }
+
+    /// The season is in its last week and we know what the next brings.
+    fn shows_next(&self) -> bool {
+        self.data.as_ref().is_some_and(|d| d.active && d.next_prizes.as_ref().is_some_and(|p| !p.is_empty()) && d.ends_at as i64 - self.server_now() <= LAST_DAYS * 86400)
+    }
+
+    /// The tabs there are now.
+    fn tabs(&self) -> Vec<(Tab, &'static str)> {
+        let next = self.shows_next();
+        TABS.into_iter().filter(|&(t, _)| t != Tab::Next || next).collect()
     }
 
     /// Opens what `--pass <name>` names, once its data has come.
@@ -344,6 +408,7 @@ impl Pass {
     }
 
     pub fn close(&mut self) {
+        self.end_opening();
         self.open = false;
         self.confirm = false;
         self.reveal = None;
@@ -355,6 +420,10 @@ impl Pass {
         self.close();
         self.pills.clear();
         self.banner = None;
+        self.begun = None;
+        self.queue = None;
+        self.seen.clear();
+        self.announced.clear();
     }
 
     pub fn loaded(&self) -> bool {
@@ -381,7 +450,8 @@ impl Pass {
             frac: (into as f32 / size as f32).clamp(0.0, 1.0),
             gilded: d.gilded,
             accent: rgb(d.accent, color::ACCENT),
-            ready: self.ready(),
+            // a new season to see counts as something waiting
+            ready: self.ready().max(self.opens() as usize),
         })
     }
 
@@ -405,10 +475,27 @@ impl Pass {
             Event::Data(d) => {
                 log::info!("pass: {} ({}), {} XP, tier {}, gilded {}", d.season_name, d.season_key, d.xp, tier_of(&d), d.gilded);
                 let first = self.data.is_none();
+                let changed = self.data.as_ref().is_some_and(|was| was.season_key != d.season_key);
                 self.received = now;
                 self.data = Some(*d);
-                if first {
+                if changed {
+                    // nothing of the old season stays up: not a price asked for, nor what was won
+                    self.confirm = false;
+                    self.banner = None;
+                    self.reveal = None;
+                    self.tab = Tab::Rewards;
+                }
+                if first || changed {
                     self.centre();
+                }
+                if self.opens() {
+                    let key = self.data.as_ref().map_or(String::new(), |d| d.season_key.clone());
+                    if self.open {
+                        self.opening.get_or_insert(now);
+                    } else if self.announced != key {
+                        self.begun = Some(now);
+                    }
+                    self.announced = key;
                 }
             }
             Event::Xp(x) => {
@@ -471,6 +558,7 @@ impl Pass {
             code::TITLE_SHOWN => tr("Your [Gilded] title shows in chat.").into(),
             code::TITLE_HIDDEN => tr("Your [Gilded] title is hidden in chat.").into(),
             code::NOT_GILDED => tr("Only a Gilded pass has the chat title.").into(),
+            code::SEASON_CHANGED => tr("A new season has just begun: have a look at it before you Gild your pass.").into(),
             _ => r.message.clone(),
         }
     }
@@ -508,6 +596,7 @@ impl Pass {
             Hit::PetFx(id) => return Some(Act::PetFx(id)),
             Hit::Title => return d.and_then(|d| d.show_title).map(|shown| Act::Title(!shown)),
             Hit::Dismiss => self.reveal = None,
+            Hit::Begin => self.end_opening(),
         }
         None
     }
@@ -525,14 +614,17 @@ impl Pass {
     /// along the track, Tab changes tab.
     pub fn key(&mut self, code: KeyCode) {
         match code {
+            KeyCode::Escape | KeyCode::Enter if self.opening.is_some() => self.end_opening(),
+            _ if self.opening.is_some() => {}
             KeyCode::Escape if self.confirm => self.confirm = false,
             KeyCode::Escape if self.reveal.is_some() => self.reveal = None,
             KeyCode::Escape => self.close(),
             KeyCode::ArrowLeft => self.scroll(-1),
             KeyCode::ArrowRight => self.scroll(1),
             KeyCode::Tab => {
-                let at = TABS.iter().position(|&(t, _)| t == self.tab).unwrap_or(0);
-                self.tab = TABS[(at + 1) % TABS.len()].0;
+                let tabs = self.tabs();
+                let at = tabs.iter().position(|&(t, _)| t == self.tab).unwrap_or(0);
+                self.tab = tabs[(at + 1) % tabs.len()].0;
             }
             _ => {}
         }
@@ -560,6 +652,17 @@ impl Pass {
             self.close_button(ui, r, s, mouse);
             return;
         };
+        if let Some(since) = self.opening {
+            if d.active {
+                self.draw_opening(ui, &d, r, now - since, s, mouse, now);
+                self.draw_hover(ui, lay, &d, me, mouse);
+                return;
+            }
+            self.opening = None;
+        }
+        if self.tab == Tab::Next && !self.shows_next() {
+            self.tab = Tab::Rewards;
+        }
         // a reveal or the confirmation takes every click
         if self.reveal.as_ref().is_some_and(|v| now - v.since > REVEAL_MS) {
             self.reveal = None;
@@ -575,9 +678,15 @@ impl Pass {
         self.draw_header(ui, &d, head, s, now);
         // the tabs, and the Gilded pass's button or badge
         let ty = head[1] + head[3] + 12.0 * s;
-        let cs = font(13.0);
+        let tabs = self.tabs();
+        // (a smaller size where a language's words would run under the Gilded button)
+        let mut cs = font(13.0);
+        let room = r[2] * if d.gilded { 0.7 } else { 0.72 } - 44.0 * s;
+        while cs > 9.0 && tabs.iter().map(|&(_, l)| ui.measure(tr(l), cs, true) + 34.0 * s).sum::<f32>() > room {
+            cs -= 1.0;
+        }
         let mut x = r[0] + 22.0 * s;
-        for (t, label) in TABS {
+        for (t, label) in tabs {
             let label = tr(label);
             let badge = if t == Tab::Rewards { Some(self.ready()) } else { None };
             let w = ui.measure(label, cs, true) + if badge.unwrap_or(0) > 0 { 46.0 } else { 28.0 } * s;
@@ -592,7 +701,7 @@ impl Pass {
 
         let body = [r[0] + 22.0 * s, ty + 40.0 * s, r[2] - 44.0 * s, r[1] + r[3] - (ty + 40.0 * s) - 44.0 * s];
         if !d.active {
-            self.draw_between(ui, &d, body, s);
+            self.draw_between(ui, &d, body, s, mouse, now);
         } else {
             match self.tab {
                 Tab::Rewards => self.draw_track(ui, &d, body, s, mouse, now),
@@ -600,6 +709,7 @@ impl Pass {
                 Tab::Looks => self.draw_looks(ui, &d, me, body, s, mouse, now),
                 Tab::Pets => self.draw_pets(ui, &d, pet, body, s, mouse, now),
                 Tab::Perks => self.draw_perks(ui, &d, body, s, mouse, now),
+                Tab::Next => self.draw_next(ui, &d, body, s, mouse, now),
             }
         }
         let foot_y = r[1] + r[3] - 32.0 * s;
@@ -653,7 +763,7 @@ impl Pass {
         }
         ui.label(&d.season_name, tx, h[1] + 34.0 * s, font(34.0), true, 0xFFFFFF);
         let left = d.ends_at as i64 - self.server_now();
-        let ends = tf!("Ends in {time}", time = countdown(left));
+        let ends = if self.shows_next() { tf!("Ends in {time}, then {next}", time = countdown(left), next = d.next_name) } else { tf!("Ends in {time}", time = countdown(left)) };
         ui.label(&ends, tx, h[1] + 82.0 * s, font(14.0), true, light);
         if d.gilded {
             let ew = ui.measure(&ends, font(14.0), true);
@@ -766,12 +876,189 @@ impl Pass {
     }
 
     /// Between seasons: when the next comes.
-    fn draw_between(&mut self, ui: &mut Ui, d: &PassData, body: [f32; 4], s: f32) {
+    fn draw_between(&mut self, ui: &mut Ui, d: &PassData, body: [f32; 4], s: f32, mouse: (f64, f64), now: i32) {
         let font = |size: f32| (size * s).round().max(9.0);
+        if d.next_prizes.as_ref().is_some_and(|p| !p.is_empty()) {
+            self.draw_next(ui, d, body, s, mouse, now);
+            return;
+        }
         ui.label(tr("The roads are quiet between seasons."), body[0], body[1] + 10.0 * s, font(18.0), true, color::TEXT);
         if !d.next_name.is_empty() {
             let t = tf!("Next: {name}, in {time}.", name = d.next_name, time = countdown(d.next_starts_at as i64 - self.server_now()));
             ui.label(&t, body[0], body[1] + 42.0 * s, font(14.0), false, color::TEXT_DIM);
+        }
+    }
+
+    /// The next season under its own sky: when it begins, its prizes, and what becomes of this one.
+    fn draw_next(&mut self, ui: &mut Ui, d: &PassData, body: [f32; 4], s: f32, mouse: (f64, f64), now: i32) {
+        let font = |size: f32| (size * s).round().max(9.0);
+        let accent = rgb(d.next_accent.unwrap_or(0), color::ACCENT);
+        let dark = rgb(d.next_dark.unwrap_or(0), 0x120C20);
+        let light = rgb(d.next_light.unwrap_or(0), 0xF1ECFF);
+        theme::rounded(ui.renderer, body, 10.0 * s, (mix(dark, 0x000000, 0.35), 1.0), (mix(dark, accent, 0.28), 1.0));
+        sky(ui.renderer, body, &d.next_theme, accent, light, dark, now, s);
+        theme::split_ring(ui.renderer, body, 10.0 * s, s.max(1.0), &[(mix(accent, dark, 0.3), 0.9)]);
+        let x = body[0] + 22.0 * s;
+        ui.label(tr("COMING NEXT"), x, body[1] + 14.0 * s, font(12.0), true, mix(light, accent, 0.45));
+        ui.label(&d.next_name, x, body[1] + 30.0 * s, font(32.0), true, 0xFFFFFF);
+        let begins = tf!("Begins in {time}", time = countdown(d.next_starts_at as i64 - self.server_now()));
+        let w = ui.measure(&begins, font(15.0), true);
+        ui.label(&begins, body[0] + body[2] - 22.0 * s - w, body[1] + 24.0 * s, font(15.0), true, light);
+        let prizes = d.next_prizes.as_ref().map_or(Vec::new(), |p| p.0.clone());
+        self.draw_prizes(ui, &prizes, [body[0] + 16.0 * s, body[1] + 88.0 * s, body[2] - 32.0 * s, 0.0], accent, i32::MAX / 2, s, mouse, now);
+        if d.active {
+            let t = tf!("What you've reached in {season} is paid to you as it ends, claimed or not. A Gilded pass lasts its season.", season = d.season_name);
+            let size = ui.fit_size(&t, body[2] - 60.0 * s, font(12.0), false);
+            let w = ui.measure(&t, size, false);
+            let b = [body[0] + (body[2] - w) / 2.0 - 12.0 * s, body[1] + body[3] - 34.0 * s, w + 24.0 * s, 24.0 * s];
+            theme::fill(ui.renderer, b, 12.0 * s, mix(dark, 0x000000, 0.5), 0.75);
+            ui.label(&t, b[0] + 12.0 * s, b[1] + (b[3] - size * 1.22) / 2.0, size, false, light);
+        }
+    }
+
+    /// A season's prizes: its skins large with whose they are, its other looks and its pet under
+    /// them, each landing in its turn (`age`: ms since they began to). `at`'s height isn't used:
+    /// they take about 225.
+    #[allow(clippy::too_many_arguments)]
+    fn draw_prizes(&mut self, ui: &mut Ui, prizes: &[PassReward], at: [f32; 4], accent: u32, age: i32, s: f32, mouse: (f64, f64), now: i32) {
+        let font = |size: f32| (size * s).round().max(9.0);
+        let (skins, rest): (Vec<&PassReward>, Vec<&PassReward>) = prizes.iter().partition(|r| r.kind == kind::SKIN);
+        let mut order = 0;
+        for (row, tile, y) in [(&skins, 96.0 * s, at[1] + 50.0 * s), (&rest, 48.0 * s, at[1] + 176.0 * s)] {
+            let n = row.len().max(1) as f32;
+            let cell = (at[2] / n).min(if tile > 90.0 * s { 210.0 } else { 150.0 } * s);
+            let x0 = at[0] + (at[2] - cell * n) / 2.0;
+            for (i, rw) in row.iter().enumerate() {
+                let k = (age.saturating_sub(order * 130) as f32 / 420.0).clamp(0.0, 1.0);
+                order += 1;
+                if k <= 0.0 {
+                    continue;
+                }
+                let grow = ease_back(k);
+                let cx = x0 + cell * (i as f32 + 0.5);
+                if k < 1.0 {
+                    glow_disc(ui.renderer, cx, y, tile * (1.3 - k * 0.5), 0xFFFFFF, 0.5 * (1.0 - k));
+                }
+                let side = tile * grow;
+                let r = [cx - side / 2.0, y - side / 2.0, side, side];
+                if rw.kind == kind::SKIN {
+                    glow_disc(ui.renderer, cx, y + tile * 0.1, tile * 0.75, 0x000000, 0.4 * k);
+                }
+                if rw.kind == kind::ITEM {
+                    // the season's pet, standing free rather than in an item's slot
+                    glow_disc(ui.renderer, cx, y, tile * 0.7, accent, 0.35 * k);
+                    object_icon(ui, rw.item, cx, y, side * 1.1);
+                } else {
+                    draw_reward(ui, rw, r, accent, now, k);
+                }
+                if inside(r, mouse) {
+                    self.hover = Some(Hover::Reward((*rw).clone()));
+                }
+                let (cs, ty) = (font(if rw.kind == kind::SKIN { 13.5 } else { 11.5 }), y + tile / 2.0 + 5.0 * s);
+                let name = crate::npc::fit(ui, &caption(ui.data, rw), cs, cell - 8.0 * s);
+                let w = ui.measure(&name, cs, true);
+                ui.label_alpha(&name, cx - w / 2.0, ty, cs, true, 0xFFFFFF, k);
+                if rw.kind == kind::SKIN {
+                    let class = ui.data.objects.get(&(rw.amount as u16)).map_or(String::new(), |c| c.display_id.clone());
+                    let w = ui.measure(&class, font(11.0), false);
+                    ui.label_alpha(&class, cx - w / 2.0, ty + cs * 1.25, font(11.0), false, mix(accent, 0xFFFFFF, 0.55), k);
+                }
+            }
+        }
+    }
+
+    /// A new season, over the whole window: its sky and its name, its prizes landing one by one,
+    /// how the last season ended and what it paid, and the way in.
+    #[allow(clippy::too_many_arguments)]
+    fn draw_opening(&mut self, ui: &mut Ui, d: &PassData, r: [f32; 4], age: i32, s: f32, mouse: (f64, f64), now: i32) {
+        let font = |size: f32| (size * s).round().max(9.0);
+        let accent = rgb(d.accent, color::ACCENT);
+        let dark = rgb(d.dark, 0x120C20);
+        let light = rgb(d.light, 0xF1ECFF);
+        let since = |start: i32, ms: i32| ((age - start) as f32 / ms as f32).clamp(0.0, 1.0);
+        let cx = r[0] + r[2] / 2.0;
+        theme::rounded(ui.renderer, r, 12.0 * s, (mix(dark, 0x000000, 0.45), 1.0), (mix(dark, accent, 0.3), 1.0));
+        sky(ui.renderer, r, &d.theme, accent, light, dark, now, s);
+        theme::split_ring(ui.renderer, r, 12.0 * s, (1.5 * s).max(1.0), &[(accent, 0.9)]);
+
+        // its name, out of a burst of light
+        let k = since(250, 600);
+        let ny = r[1] + 96.0 * s;
+        glow_disc(ui.renderer, cx, ny, 84.0 * s, accent, 0.4 * k);
+        let burst = since(250, 900);
+        if burst > 0.0 && burst < 1.0 {
+            ring(ui.renderer, cx, ny, (20.0 + 72.0 * burst) * s, 3.0 * s, light, 0.6 * (1.0 - burst));
+        }
+        let centred = |ui: &mut Ui, t: &str, y: f32, size: f32, bold: bool, c: u32, a: f32| {
+            let size = ui.fit_size(t, r[2] - 60.0 * s, size, bold);
+            let w = ui.measure(t, size, bold);
+            ui.label_alpha(t, cx - w / 2.0, y, size, bold, c, a);
+        };
+        centred(ui, tr("A NEW SEASON"), r[1] + 34.0 * s, font(13.0), true, mix(light, accent, 0.4), since(0, 400));
+        centred(ui, &d.season_name, r[1] + 54.0 * s + 14.0 * s * (1.0 - k), font(56.0), true, 0xFFFFFF, k);
+        let left = countdown(d.ends_at as i64 - self.server_now());
+        centred(ui, &tf!("{n} new tiers of rewards. Ends in {time}.", n = d.tiers.len(), time = left), r[1] + 130.0 * s, font(15.0), true, light, since(700, 400));
+
+        let prizes = d.prizes.as_ref().map_or(Vec::new(), |p| p.0.clone());
+        self.draw_prizes(ui, &prizes, [r[0] + 30.0 * s, r[1] + 168.0 * s, r[2] - 60.0 * s, 0.0], accent, age - 1000, s, mouse, now);
+
+        // the season before
+        let k = since(2300, 500);
+        if let Some(name) = d.last_name.as_ref().filter(|n| !n.is_empty() && k > 0.0) {
+            let (w, h) = (680.0 * s, 78.0 * s);
+            let b = [cx - w / 2.0, r[1] + 416.0 * s + 10.0 * s * (1.0 - k), w, h];
+            theme::frame(ui.renderer, b, 9.0 * s, s.max(1.0), (mix(accent, dark, 0.4), k), ((mix(dark, 0x000000, 0.5), 0.88 * k), (mix(dark, 0x000000, 0.65), 0.88 * k)));
+            let gilded = d.last_gilded == Some(true);
+            let tier = d.last_tier.unwrap_or(0) as usize;
+            let (mx, my) = (b[0] + 44.0 * s, b[1] + h / 2.0);
+            disc(ui.renderer, mx, my, 27.0 * s, mix(dark, 0x000000, 0.3), k);
+            arc(ui.renderer, mx, my, 23.0 * s, 27.0 * s, -PI / 2.0, -PI / 2.0 + TAU * (tier as f32 / d.tiers.len().max(1) as f32).min(1.0), if gilded { GILD } else { accent }, k);
+            let t = tier.to_string();
+            let ts = font(21.0);
+            let tw = ui.measure(&t, ts, true);
+            ui.label_alpha(&t, mx - tw / 2.0, (my - ui.digit_middle(ts, true)).round(), ts, true, 0xFFFFFF, k);
+            if gilded {
+                ui_icon(ui, crate::hud::ui_icon::CROWN, mx, my - 27.0 * s, 18.0 * s);
+            }
+            let tx = b[0] + 86.0 * s;
+            let title = tf!("{season} has ended: you reached tier {n} of {all}", season = name, n = tier, all = d.tiers.len());
+            let size = ui.fit_size(&title, b[2] - 100.0 * s, font(14.0), true);
+            ui.label_alpha(&title, tx, b[1] + 10.0 * s, size, true, 0xFFFFFF, k);
+            let paid = d.last_paid.as_ref().map_or(Vec::new(), |p| p.0.clone());
+            let side = 32.0 * s;
+            let py = b[1] + 36.0 * s;
+            let sub = if paid.is_empty() { tr("Every reward you reached was claimed.") } else { tr("Unclaimed, and yours now:") };
+            let ss = font(12.0);
+            ui.label_alpha(sub, tx, py + (side - ss * 1.22) / 2.0, ss, false, light, k);
+            let mut x = tx + ui.measure(sub, ss, false) + 12.0 * s;
+            let fits = (((b[0] + b[2] - 46.0 * s - x) / (side + 5.0 * s)).floor() as usize).min(paid.len());
+            for rw in &paid[..fits] {
+                let tr_ = [x, py, side, side];
+                draw_reward(ui, rw, tr_, accent, now, k);
+                if inside(tr_, mouse) {
+                    self.hover = Some(Hover::Reward(rw.clone()));
+                }
+                x += side + 5.0 * s;
+            }
+            if fits < paid.len() {
+                ui.label_alpha(&format!("+{}", paid.len() - fits), x, py + (side - ss * 1.22) / 2.0, ss, true, light, k);
+            }
+        }
+
+        // the way in (a click anywhere once it has all landed)
+        let k = since(1600, 400);
+        if k > 0.0 {
+            let label = tr("See the rewards");
+            let w = (ui.measure(label, font(15.0), true) + 60.0 * s).max(220.0 * s);
+            let b = [cx - w / 2.0, r[1] + r[3] - 92.0 * s, w, 44.0 * s];
+            glow(ui, b, 0.5 + 0.5 * (now as f32 / 350.0).sin(), s);
+            ui.button(b, label, Kind::Primary, inside(b, mouse), s);
+            self.hits.push((Hit::Begin, b));
+        }
+        // a flash as it all begins
+        let flash = 1.0 - since(0, 500);
+        if flash > 0.0 {
+            theme::fill(ui.renderer, r, 12.0 * s, light, 0.5 * flash * flash);
         }
     }
 
@@ -861,7 +1148,7 @@ impl Pass {
                 let locked_ = gilded_row && !d.gilded;
                 let ready = reached && !claimed && !locked_ && !rewards.is_empty();
                 let cr = [x, *y, cw, row_h];
-                self.reward_cell(ui, cr, rewards, gilded_row, reached, claimed, locked_, ready, pulse, s, mouse, now);
+                self.reward_cell(ui, cr, rewards, gilded_row, reached, claimed, locked_, ready, pulse, accent, s, mouse, now);
                 if ready {
                     self.hits.push((Hit::Claim(t), cr));
                 }
@@ -917,7 +1204,7 @@ impl Pass {
 
     /// One tier's rewards on one track.
     #[allow(clippy::too_many_arguments)]
-    fn reward_cell(&mut self, ui: &mut Ui, r: [f32; 4], rewards: &[PassReward], gilded: bool, reached: bool, claimed: bool, locked_: bool, ready: bool, pulse: f32, s: f32, mouse: (f64, f64), now: i32) {
+    fn reward_cell(&mut self, ui: &mut Ui, r: [f32; 4], rewards: &[PassReward], gilded: bool, reached: bool, claimed: bool, locked_: bool, ready: bool, pulse: f32, accent: u32, s: f32, mouse: (f64, f64), now: i32) {
         let hover = inside(r, mouse);
         if ready {
             let g = 2.0 * s + pulse * 3.0 * s;
@@ -947,7 +1234,7 @@ impl Pass {
         let faded = claimed || locked_ || !reached;
         for rw in rewards {
             let tr_ = [x, cy - tile / 2.0, tile, tile];
-            draw_reward(ui, rw, tr_, s, now, if faded { 0.5 } else { 1.0 });
+            draw_reward(ui, rw, tr_, accent, now, if faded { 0.5 } else { 1.0 });
             if inside(tr_, mouse) || (rewards.len() == 1 && hover) {
                 self.hover = Some(Hover::Reward(rw.clone()));
             }
@@ -1010,7 +1297,7 @@ impl Pass {
                 let side = 28.0 * s;
                 x -= side + 4.0 * s;
                 let tr_ = [x, r[1] + (r[3] - side) / 2.0, side, side];
-                draw_reward(ui, rw, tr_, s * 0.6, self.now, 0.8);
+                draw_reward(ui, rw, tr_, rgb(d.accent, color::ACCENT), self.now, 0.8);
                 if inside(tr_, mouse) {
                     self.hover = Some(Hover::Reward(rw.clone()));
                 }
@@ -1430,7 +1717,7 @@ impl Pass {
                     glow_disc(ui.renderer, x, cy, tile * (1.6 - k * 0.6), 0xFFFFFF, 0.5 * (1.0 - k));
                 }
                 let tr_ = [x - side / 2.0, cy - side / 2.0, side, side];
-                draw_reward(ui, rw, tr_, s * grow, now, k);
+                draw_reward(ui, rw, tr_, rgb(d.accent, color::ACCENT), now, k);
                 if inside(tr_, mouse) {
                     self.hover = Some(Hover::Reward(rw.clone()));
                 }
@@ -1533,6 +1820,33 @@ impl Pass {
                 }
             }
         }
+        // a season begun
+        if let Some(since) = self.begun {
+            let age = now - since;
+            if age > BEGUN_MS || self.open {
+                self.begun = None;
+            } else if let Some(d) = &self.data {
+                let fade = (age as f32 / 400.0).min((BEGUN_MS - age) as f32 / 500.0).clamp(0.0, 1.0);
+                let (w, h) = (520.0 * s, 92.0 * s);
+                let r = [((lay.view_w() - w) / 2.0).round(), (below + (1.0 - fade) * -12.0 * s).round(), w, h];
+                let (dark, light) = (rgb(d.dark, 0x120C20), rgb(d.light, 0xF1ECFF));
+                theme::shadow(ui.renderer, r, 10.0 * s, 14.0 * s, 0.5 * fade);
+                theme::rounded(ui.renderer, r, 10.0 * s, (mix(dark, 0x000000, 0.3), fade), (mix(dark, accent, 0.35), fade));
+                if fade > 0.9 {
+                    sky(ui.renderer, r, &d.theme, accent, light, dark, now, s);
+                }
+                theme::split_ring(ui.renderer, r, 10.0 * s, (1.5 * s).max(1.0), &[(accent, fade)]);
+                let title = tf!("{season} has begun!", season = d.season_name);
+                let ts = ui.fit_size(&title, w - 40.0 * s, (25.0 * s).round(), true);
+                let tw = ui.measure(&title, ts, true);
+                ui.label_alpha(&title, r[0] + (w - tw) / 2.0, r[1] + 16.0 * s, ts, true, 0xFFFFFF, fade);
+                let sub = tf!("{n} new tiers of rewards. Press {key} to see them.", n = d.tiers.len(), key = self.key);
+                let ss = ui.fit_size(&sub, w - 40.0 * s, (13.0 * s).round(), true);
+                let sw = ui.measure(&sub, ss, true);
+                ui.label_alpha(&sub, r[0] + (w - sw) / 2.0, r[1] + 54.0 * s, ss, true, light, fade);
+                return;
+            }
+        }
         // the tier banner
         let Some((tier, since)) = self.banner else { return };
         let age = now - since;
@@ -1616,8 +1930,8 @@ fn reward_color(r: &PassReward) -> u32 {
 }
 
 /// A reward's picture in `r`: an item in its slot, fame or gold as coins, a skin standing in a
-/// glow, an aura's orb, a name colour's letters, a slot.
-fn draw_reward(ui: &mut Ui, rw: &PassReward, r: [f32; 4], s: f32, now: i32, alpha: f32) {
+/// glow of `accent`, an aura's orb, a name colour's letters, a slot.
+fn draw_reward(ui: &mut Ui, rw: &PassReward, r: [f32; 4], accent: u32, now: i32, alpha: f32) {
     let (cx, cy) = (r[0] + r[2] / 2.0, r[1] + r[3] / 2.0);
     let side = r[2];
     match rw.kind {
@@ -1646,7 +1960,7 @@ fn draw_reward(ui: &mut Ui, rw: &PassReward, r: [f32; 4], s: f32, now: i32, alph
         kind::SKIN => {
             // the season's prize: in a pool of light, sparkling
             let pulse = 0.5 + 0.5 * (now as f32 / 500.0).sin();
-            glow_disc(ui.renderer, cx, cy + side * 0.1, side * 0.62, 0x8FD0FF, (0.28 + 0.12 * pulse) * alpha);
+            glow_disc(ui.renderer, cx, cy + side * 0.1, side * 0.62, accent, (0.28 + 0.12 * pulse) * alpha);
             object_icon(ui, rw.item, cx, cy, side * 0.95);
             for i in 0..3u32 {
                 let ph = ((now as f32 / 900.0) + i as f32 / 3.0).fract();
@@ -1695,7 +2009,6 @@ fn draw_reward(ui: &mut Ui, rw: &PassReward, r: [f32; 4], s: f32, now: i32, alph
         }
         _ => {}
     }
-    let _ = s;
 }
 
 /// The icon of what earns XP.
@@ -1831,13 +2144,153 @@ fn chest(r: &mut Renderer, b: [f32; 4], ready: bool, pulse: f32, s: f32) {
     }
 }
 
-/// The season's weather in its header: snow and the northern lights for frost, embers for
-/// fire, stars and shooting stars otherwise; mountains along the foot.
+/// A straight stroke `w` wide.
+fn stroke(r: &mut Renderer, a: [f32; 2], b: [f32; 2], w: f32, rgb: u32, alpha: f32) {
+    let (dx, dy) = (b[0] - a[0], b[1] - a[1]);
+    let len = (dx * dx + dy * dy).sqrt();
+    if len < 0.01 || alpha <= 0.004 {
+        return;
+    }
+    let white = r.white();
+    let (nx, ny) = (-dy / len * w / 2.0, dx / len * w / 2.0);
+    let tint = Tint::color(rgb, alpha.min(1.0));
+    let (a0, a1, b0, b1) = ([a[0] + nx, a[1] + ny], [a[0] - nx, a[1] - ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny]);
+    r.triangle(white, [a0, b0, b1], [[0.5, 0.5]; 3], tint);
+    r.triangle(white, [a0, b1, a1], [[0.5, 0.5]; 3], tint);
+}
+
+/// Starfall's constellations, as parts of the sky's width and of its height: a hunter's bow and a
+/// swan. Each star joins the one before, but for the swan's wings.
+const BOW: [(f32, f32); 7] = [(0.30, 0.16), (0.345, 0.10), (0.39, 0.17), (0.41, 0.31), (0.395, 0.46), (0.35, 0.52), (0.30, 0.16)];
+const SWAN: [(f32, f32); 6] = [(0.70, 0.10), (0.735, 0.20), (0.765, 0.30), (0.80, 0.42), (0.715, 0.34), (0.81, 0.17)];
+
+/// Emberwake's volcano: its slopes, the crater's glow and its smoke, sparks thrown up, and lava
+/// running down to the plain. It stands two thirds of `land` tall.
+fn volcano(r: &mut Renderer, h: [f32; 4], land: f32, dark: u32, now: i32, s: f32) {
+    let white = r.white();
+    let ms = now as f32;
+    let (x0, y0, w, ht) = (h[0], h[1], h[2], h[3]);
+    let foot = y0 + ht - 2.0;
+    let (cx, top) = (x0 + w * 0.5, foot - land * 0.66);
+    let (rim, base) = (land * 0.17, (land * 1.3).min(w * 0.5 - 2.0));
+    let heat = 0.5 + 0.5 * (ms * 0.0016).sin();
+    // its light on the sky, kept inside the window
+    let room = (top - y0 - 2.0).max(1.0);
+    glow_disc(r, cx, top, room.min(land * 0.62), 0xFF6A1A, 0.5 + 0.15 * heat);
+    // smoke leaning on the wind
+    for i in 0..9u32 {
+        let t = (ms / 7000.0 + i as f32 / 9.0).fract();
+        let rad = land * (0.07 + 0.15 * t);
+        let y = top - t * (room - rad - 3.0 * s).max(0.0);
+        let x = cx + land * (0.9 * t * t + 0.06 * (t * 7.0 + i as f32).sin());
+        glow_disc(r, x, y, rad.min(y - y0 - 1.0).max(0.0), mix(0x6A3A34, 0x2A1A20, t), 0.6 * (t * PI).sin());
+    }
+    // the slopes, lit from within near the rim
+    let (hi, lo) = (Tint::color(mix(dark, 0x7A2A18, 0.55), 1.0).mul, Tint::color(mix(dark, 0x000000, 0.35), 1.0).mul);
+    let (tl, tr_, bl, br) = ([cx - rim, top], [cx + rim, top], [cx - base, foot], [cx + base, foot]);
+    r.triangle_colors(white, [tl, tr_, br], [[0.5, 0.5]; 3], [hi, hi, lo]);
+    r.triangle_colors(white, [tl, br, bl], [[0.5, 0.5]; 3], [hi, lo, lo]);
+    // the crater's lip
+    for (k, c) in [(1.0, 0xFF7A20), (0.6, 0xFFE08A)] {
+        stroke(r, [cx - rim * k, top + s], [cx + rim * k, top + s], 3.0 * s * k, c, 0.75 + 0.25 * heat);
+    }
+    // three rivers of lava, winding down, brighter where a wave of it passes
+    for (i, (from, to)) in [(-0.55f32, -0.62f32), (0.05, 0.1), (0.6, 0.55)].into_iter().enumerate() {
+        let at = |k: f32| {
+            let wide = rim + (base - rim) * k;
+            let bend = 0.07 * (k * 9.0 + i as f32 * 2.0).sin() * k;
+            [cx + (from * (1.0 - k) + (to + bend) * k) * wide, top + (foot - top) * k]
+        };
+        const N: usize = 14;
+        for j in 0..N {
+            let (k0, k1) = (j as f32 / N as f32, (j + 1) as f32 / N as f32);
+            let wave = (k0 * 2.0 - ms * 0.00035 + i as f32 * 0.37).rem_euclid(1.0);
+            let hot = (1.0 - (wave - 0.5).abs() * 2.0).powi(2);
+            let wd = (1.5 + 2.5 * k0) * s;
+            stroke(r, at(k0), at(k1), wd * 2.6, 0xFF4A10, 0.22);
+            stroke(r, at(k0), at(k1), wd, mix(0xE0401A, 0xFFD060, hot), 0.95);
+        }
+    }
+    // sparks thrown up, falling in arcs
+    for i in 0..12u32 {
+        let period = 1500 + (hash(i, 31) * 900.0) as i32;
+        let n = now + (hash(i, 32) * period as f32) as i32;
+        let (t, c) = (n.rem_euclid(period) as f32 / period as f32, n.div_euclid(period) as u32);
+        let up = room.min(land * 0.6) * (0.5 + 0.45 * hash(i, c));
+        let (x, y) = (cx + (hash(i + 7, c) - 0.5) * land * 1.1 * t, top - up * 4.0 * t * (1.0 - t));
+        let size = (2.6 - 1.2 * t) * s;
+        r.fill(x, y, size, size, mix(0xFFF0A0, 0xFF5020, t), 1.0 - t * t);
+    }
+}
+
+/// Starfall's night: the galaxy lying across it, a moon, two constellations, stars and one falling.
+fn night(r: &mut Renderer, h: [f32; 4], land: f32, light: u32, now: i32, s: f32) {
+    let ms = now as f32;
+    let (x0, y0, w, ht) = (h[0], h[1], h[2], h[3]);
+    // the galaxy: soft clouds along a slant, rose at its heart
+    for i in 0..34u32 {
+        let k = i as f32 / 33.0;
+        let (x, y) = (x0 + w * (0.06 + 0.88 * k), y0 + ht * (0.62 - 0.42 * k + 0.05 * (k * 9.0).sin()));
+        let rad = (land * (0.2 + 0.16 * hash(i, 41))).min(y - y0 - 2.0).min(y0 + ht - 2.0 - y).min(x - x0 - 2.0).min(x0 + w - 2.0 - x);
+        let mid = 1.0 - (2.0 * k - 1.0).abs();
+        glow_disc(r, x, y, rad, mix(0x4A4AD0, 0xE070C8, mid * (0.5 + 0.5 * hash(i, 42))), 0.1 + 0.14 * mid);
+    }
+    let many = (70.0 * (ht / (132.0 * s)).clamp(1.0, 2.6)) as u32;
+    for i in 0..many {
+        let (x, y) = (x0 + 4.0 + (w - 10.0) * hash(i, 3), y0 + 4.0 + ht * 0.78 * hash(i, 5));
+        let tw = 0.4 + 0.6 * (ms * 0.002 * (0.5 + hash(i, 6)) + i as f32).sin().abs();
+        let size = (1.0 + 1.5 * hash(i, 4)) * s;
+        r.fill(x, y, size, size, if i % 4 == 0 { light } else { 0xFFFFFF }, 0.8 * tw);
+    }
+    let star_at = |(fx, fy): (f32, f32)| [x0 + w * fx, y0 + ht * 0.95 * fy];
+    for j in 1..BOW.len() {
+        stroke(r, star_at(BOW[j - 1]), star_at(BOW[j]), s.max(1.0), 0xA8B4FF, 0.35);
+    }
+    for (a, b) in [(0, 1), (1, 2), (2, 3), (4, 2), (2, 5)] {
+        stroke(r, star_at(SWAN[a]), star_at(SWAN[b]), s.max(1.0), 0xA8B4FF, 0.35);
+    }
+    for (i, p) in BOW[1..].iter().chain(&SWAN).enumerate() {
+        let [x, y] = star_at(*p);
+        let tw = 0.65 + 0.35 * (ms * 0.0022 + i as f32 * 1.9).sin();
+        sparkle(r, x, y, 5.5 * s * tw, 0xFFFFFF, 0.95 * tw);
+    }
+    // the moon, its seas and its halo
+    // (over the whole window, and on the small banner, it stands aside, clear of the season's name)
+    let whole = ht > 500.0 * s;
+    let aside = whole || ht < 115.0 * s;
+    let rad = land * if whole { 0.11 } else { 0.15 };
+    let (mx, my) = (x0 + w * if aside { 0.87 } else { 0.53 }, y0 + (ht * if whole { 0.15 } else { 0.3 }).max(rad * 1.5));
+    glow_disc(r, mx, my, (rad * 2.6).min(my - y0 - 2.0), 0xE6DCFF, 0.35 + 0.05 * (ms * 0.001).sin());
+    disc(r, mx, my, rad, 0xFFF6DE, 1.0);
+    for (dx, dy, k) in [(-0.35, -0.2, 0.24), (0.25, 0.3, 0.2), (0.35, -0.35, 0.13), (-0.2, 0.45, 0.12)] {
+        disc(r, mx + dx * rad, my + dy * rad, k * rad, 0xE2D2C0, 0.8);
+    }
+    // a star falling now and then, its way changing
+    let t = now.rem_euclid(4200) as f32 / 4200.0;
+    if t < 0.2 {
+        let k = t / 0.2;
+        let from = 0.15 + 0.45 * hash(now.div_euclid(4200) as u32, 8);
+        let at = |k: f32| [x0 + w * (from + 0.3 * k), y0 + ht * (0.06 + 0.32 * k)];
+        for j in 0..10 {
+            let back = j as f32 * 0.022;
+            if k > back {
+                stroke(r, at(k - back), at((k - back - 0.022).max(0.0)), (3.0 - 0.28 * j as f32) * s, 0xFFFFFF, (1.0 - j as f32 / 10.0) * (1.0 - k));
+            }
+        }
+    }
+}
+
+/// A season's sky, in its header and over the window as it opens: snow and the northern lights
+/// for frost; a volcano, its lava and embers for fire; otherwise the night, its galaxy, moon and
+/// constellations. Mountains stand along the foot, no taller in a tall window than in the header.
 #[allow(clippy::too_many_arguments)]
 fn sky(r: &mut Renderer, h: [f32; 4], theme: &str, accent: u32, light: u32, dark: u32, now: i32, s: f32) {
     let white = r.white();
     let ms = now as f32;
     let (x0, y0, w, ht) = (h[0], h[1], h[2], h[3]);
+    let land = ht.min(190.0 * s);
+    // (the volcano and the moon do grow with a tall window)
+    let grand = land.max(ht * 0.7);
     match theme {
         "frost" => {
             // the northern lights: curtains rippling across the top
@@ -1866,34 +2319,19 @@ fn sky(r: &mut Renderer, h: [f32; 4], theme: &str, accent: u32, light: u32, dark
             }
         }
         "ember" => {
-            for i in 0..40u32 {
+            volcano(r, h, grand, dark, now, s);
+            let many = (40.0 * (ht / (132.0 * s)).clamp(1.0, 2.6)) as u32;
+            for i in 0..many {
                 let period = 2600 + (hash(i, 1) * 2000.0) as i32;
                 let t = ((now + (hash(i, 2) * period as f32) as i32).rem_euclid(period)) as f32 / period as f32;
-                let x = x0 + w * hash(i, 3) + 10.0 * s * (t * 5.0 + i as f32).sin();
-                let y = y0 + ht * (1.0 - t);
+                let x = (x0 + w * hash(i, 3) + 10.0 * s * (t * 5.0 + i as f32).sin()).clamp(x0 + 3.0, x0 + w - 6.0);
+                let y = y0 + ht * (1.0 - 0.96 * t) - 4.0 * s;
                 let size = (2.0 + 2.0 * hash(i, 4)) * s * (1.0 - 0.5 * t);
                 let c = mix(0xFFE08A, 0xFF5020, t);
                 r.fill(x, y, size, size, c, 0.8 * (1.0 - t));
             }
         }
-        _ => {
-            for i in 0..50u32 {
-                let x = x0 + w * hash(i, 3);
-                let y = y0 + ht * 0.75 * hash(i, 5);
-                let tw = 0.4 + 0.6 * (ms * 0.002 * (0.5 + hash(i, 6)) + i as f32).sin().abs();
-                let size = (1.0 + 1.5 * hash(i, 4)) * s;
-                r.fill(x, y, size, size, if i % 4 == 0 { light } else { 0xFFFFFF }, 0.8 * tw);
-            }
-            let t = (now.rem_euclid(4200)) as f32 / 4200.0;
-            if t < 0.2 {
-                let k = t / 0.2;
-                let (sx, sy) = (x0 + w * (0.3 + 0.5 * k), y0 + ht * (0.1 + 0.3 * k));
-                for j in 0..8 {
-                    let b = j as f32 * 5.0 * s;
-                    r.fill(sx - b, sy - b * 0.6, 2.5 * s, 2.5 * s, 0xFFFFFF, (1.0 - j as f32 / 8.0) * (1.0 - k));
-                }
-            }
-        }
+        _ => night(r, h, grand, light, now, s),
     }
     // mountains: a far, pale range and a near, dark one
     for (layer, c, top, seed) in [(0, mix(dark, accent, 0.25), 0.55, 11u32), (1, mix(dark, 0x000000, 0.45), 0.7, 23u32)] {
@@ -1903,7 +2341,7 @@ fn sky(r: &mut Renderer, h: [f32; 4], theme: &str, accent: u32, light: u32, dark
         let foot = y0 + ht - 2.0;
         for p in 0..=peaks {
             let px = x0 + p as f32 * step + (hash(p as u32, seed) - 0.5) * step * 0.6;
-            let peak = y0 + ht * (top + 0.25 * hash(p as u32, seed + 1));
+            let peak = foot + 2.0 - land * (1.0 - top - 0.25 * hash(p as u32, seed + 1));
             let half = step * (0.7 + 0.4 * hash(p as u32, seed + 2));
             let l = (px - half).max(x0 + 4.0);
             let rr = (px + half).min(x0 + w - 4.0);
@@ -2010,5 +2448,70 @@ mod tests {
         p.event(Event::Data(Box::new(d)), 0);
         p.hits = vec![(Hit::Title, [0.0, 0.0, 10.0, 10.0])];
         assert_eq!(p.click((5.0, 5.0)), Some(Act::Title(false)));
+    }
+
+    fn opening(key: &str) -> PassData {
+        let mut d = data(0, false);
+        d.season_key = key.into();
+        d.opening = Some(true);
+        d
+    }
+
+    #[test]
+    fn a_new_season_leaves_nothing_of_the_old_one_up() {
+        let mut p = Pass::default();
+        p.event(Event::Data(Box::new(data(25_000, false))), 0);
+        p.show(None);
+        p.scroll(12);
+        p.tab = Tab::Looks;
+        assert!(p.first > 0 && p.opening.is_none());
+        p.confirm = true;
+        p.event(Event::Data(Box::new(opening("emberwake"))), 10);
+        // the track starts over, the old price isn't asked for, and the season opens at once
+        assert_eq!((p.first, p.confirm, p.tab, p.opening), (0, false, Tab::Rewards, Some(10)));
+        // its end tells the server, once
+        assert_eq!(p.queued(), None);
+        p.key(KeyCode::Escape);
+        assert!(p.open && p.opening.is_none());
+        assert_eq!((p.queued(), p.queued()), (Some(Act::Seen), None));
+        assert_eq!(Act::Seen.wire(), (8, 0));
+        // data sent before the server heard doesn't bring it back
+        p.event(Event::Data(Box::new(opening("emberwake"))), 20);
+        assert!(p.opening.is_none());
+    }
+
+    #[test]
+    fn a_season_begun_while_the_window_is_shut_waits_for_it() {
+        let mut p = Pass::default();
+        p.event(Event::Data(Box::new(opening("emberwake"))), 5);
+        // a banner, and something waiting on the HUD's button, once
+        assert_eq!((p.begun, p.hud().unwrap().ready), (Some(5), 1));
+        p.begun = None;
+        p.event(Event::Data(Box::new(opening("emberwake"))), 50);
+        assert_eq!(p.begun, None);
+        p.show(None);
+        assert!(p.opening.is_some());
+        // shut by a click outside it: seen all the same
+        p.close();
+        assert_eq!((p.queued(), p.hud().unwrap().ready), (Some(Act::Seen), 0));
+        p.show(None);
+        assert!(p.opening.is_none());
+    }
+
+    #[test]
+    fn the_next_season_shows_in_the_last_week() {
+        let mut p = Pass::default();
+        let mut d = data(0, false);
+        d.ends_at = d.now + 8 * 86400;
+        d.next_prizes = Some(vec![reward(kind::SKIN, 0)].into());
+        p.event(Event::Data(Box::new(d.clone())), 0);
+        assert!(!p.tabs().iter().any(|t| t.0 == Tab::Next));
+        d.ends_at = d.now + 6 * 86400;
+        p.event(Event::Data(Box::new(d.clone())), 0);
+        assert!(p.tabs().iter().any(|t| t.0 == Tab::Next));
+        // an older server tells of no prizes
+        d.next_prizes = None;
+        p.event(Event::Data(Box::new(d)), 0);
+        assert!(!p.tabs().iter().any(|t| t.0 == Tab::Next));
     }
 }

@@ -2090,5 +2090,19 @@
 "Your Hard Mode chests are full.": "Хардкорные сундуки полны.",
 "Move to the garden": "В сад",
 "Make it Hard Mode": "В хардкорные",
-"Right-click: mark the chest": "ПКМ: отметить сундук"
+"Right-click: mark the chest": "ПКМ: отметить сундук",
+"Coming next": "Скоро",
+"COMING NEXT": "СКОРО",
+"Ends in {time}, then {next}": "Закончится через {time}, затем {next}",
+"Begins in {time}": "Начнётся через {time}",
+"What you've reached in {season} is paid to you as it ends, claimed or not. A Gilded pass lasts its season.": "Всё, чего вы достигли в сезоне {season}, вы получите в конце, даже если не забрали. Золотой пропуск действует один сезон.",
+"A NEW SEASON": "НОВЫЙ СЕЗОН",
+"{n} new tiers of rewards. Ends in {time}.": "{n} новых уровней наград. Закончится через {time}.",
+"{season} has ended: you reached tier {n} of {all}": "Сезон {season} завершён: вы достигли уровня {n} из {all}",
+"Every reward you reached was claimed.": "Вы забрали все достигнутые награды.",
+"Unclaimed, and yours now:": "Не забрано, а теперь ваше:",
+"See the rewards": "Посмотреть награды",
+"{season} has begun!": "Сезон {season} начался!",
+"{n} new tiers of rewards. Press {key} to see them.": "{n} новых уровней наград. Нажмите {key}, чтобы посмотреть.",
+"A new season has just begun: have a look at it before you Gild your pass.": "Только что начался новый сезон: взгляните на него, прежде чем золотить пропуск."
 }

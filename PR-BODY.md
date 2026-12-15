@@ -1,4 +1,4 @@
-Release 2.7.6: the First White Star's statue stands clear of the Arena court's signs, and his skin's animations and effects are redone. The Woodland Labyrinth is remade, and the Docks' and Crawling Depths' invisible monsters are drawn again. Deploys the client, the account server and the world server; nobody is disconnected.
+Release 2.7.6: the First White Star's statue stands clear of the Arena court's signs, and his skin's animations and effects are redone. The Woodland Labyrinth is remade, and the Docks' and Crawling Depths' invisible monsters are drawn again. The Realm Pass's January and February seasons, Emberwake and Starfall, are ready with eight skins and two pets. Deploys the client, the account server and the world server; nobody is disconnected. **To be live before 1 January 2027, 00:00 UTC, when Emberwake starts.**
 
 ## For players
 
@@ -9,6 +9,13 @@ Release 2.7.6: the First White Star's statue stands clear of the Arena court's s
 ### Dungeons
 - **The Woodland Labyrinth, remade:** laid out anew each visit: 20 to 26 autumn rooms joined by covered passages that hide whoever walks in them, with turrets, goblins, squirrels and moths. The Megamoth Larva, five or six rooms in, pukes pools that burn until the fight is over; killed, she rises as the Mammoth Megamoth, which flies from corner to corner and fires widening fans, and that as the Murderous Megamoth, which charges, circles and fills the room with leaves. Larvae killed near them come back as moths. In a treasure room down a dark passage a Swarm Tree sleeps until struck, with loot of its own and a way home.
 - **Invisible monsters fixed:** sixteen of the Deadwater Docks' crew (Bartholomew and the crabs among them), the Crawling Depths' five bigger spiders and two of the Druid's puppets weren't drawn at all in 2.7.5.
+
+### The Realm Pass
+- **Emberwake (January) and Starfall (February):** each has 60 tiers, four Gilded skins (tiers 1, 10, 22 and 60) and a season pet (tier 56), beside the auras, name colour, pet effects, gold and items.
+- **Eight new skins:** no two share a weapon, an attack or an effect. The Cinderblade Ronin draws from the hip in one flat cut of flame; the Slagborn Knight brings a molten maul down and the ground splits; Pyreheart throws a jet of fire; the Phoenix Reborn opens wings of fire and sends out a burning bird. The Stargazer calls down a comet; Voidstep comes apart into stardust and strikes with two crossed daggers; the Moonlit Huntress looses a crescent of moonlight; the Living Constellation reaps with a scythe strung from stars.
+- **Season pets:** the Cinderling and the Starling, Large pets only the pass gives.
+- **Shorter seasons cost less:** 1,500 XP a tier in Emberwake and 1,350 in Starfall (Frostfall stays at 2,000), so a full pass takes about the same play a day.
+- **A seamless change:** the new season starts while you play, with no relog. What you reached and didn't claim is paid at once, and the new season opens with its own scene, its prizes and what you were paid. In a season's last week the pass has a Coming next tab, and the Nexus reminds you once a day of the days left.
 
 ## Details
 
@@ -30,8 +37,20 @@ In 2.7.5 only his feet moved. `tools/draw_white_star_skin.py` now poses the movi
 - **Files:** `xml/custom/WoodlandLabyrinth.xml`, `WoodlandLabyrinthGrounds.xml`, EpicForestMaze, TTesting and Ground XML (both copies), `tools/draw_woodland.py` and its two sheets, `tools/gen_rs_manifest.py` (manifest regenerated), `ground.rs` and `view.rs`, the wiki's words.
 - **Redeploys:** the client and the world server together. No Redis data; a deploy disconnects nobody.
 
+### The Realm Pass's Emberwake and Starfall
+- **Skins:** `tools/pass_skins/rig.py` poses every frame from a standing drawing, as the First White Star's script does, and gives each weapon its own wind-up and blow, two cells wide on all three rows. The drawings are in `emberwake.py` and `starfall.py`, `tools/draw_pass_skins.py` writes `PassSkins16x16.png` and both `PassSkins.xml` (0xE103 to 0xE10A, fixed in `types.json`). Their live effects are in the client's `auras.rs`.
+- **Pets:** `tools/draw_season_pets.py` writes `SeasonPets16x16.png` and both `SeasonPets.xml` (0xE2A0 to 0xE2A3); behaviours in `BehaviorDb.DoomedPets.cs`. `<SeasonPet/>` keeps them out of mystery boxes.
+- **Seasons:** `pass.json`'s rewards; a season may set its own `xpPerTier` (`PassData.TierCost`). Frostfall is untouched: 2,000 XP a tier and the same rewards.
+- **The change of season:** `PassBook` closes the old season at its own tier cost and pays what was reached, once, and keeps a summary (`ended` in the account's `pass` JSON) until the player has seen the opening (`PassAct` 8). A player online when it happens gets it at once (`PassTracker`), and an unlock is refused for 10 seconds after a change, so nobody pays 1,000 gold for a season they didn't mean to. `PassData` (172) gains fields at its end: the season's prizes, the opening and the next season. Older clients stop reading before them.
+- **Client:** `pass.rs`: the opening, the Coming next tab, a banner when the window is shut, Emberwake's volcano and Starfall's night sky. 14 new lines in all ten languages.
+- **Wiki:** the Realm Pass page shows each season's dates, XP and skins; the pets page lists both season pets.
+- **Redeploys:** the client and the world server together; the account server for the skins' XML. A deploy disconnects nobody. **Redis:** nothing to migrate; `pass` gains two optional fields.
+- **For the owner:** it has to be live before 1 January 2027, 00:00 UTC. The Christmas Nexus ends at the same midnight.
+- **Not in it:** no seasonal Nexus decorations, and nothing new after February: from March the rotation brings Frostfall II, then Emberwake II and Starfall II.
+
 ## Checks
 - The redrawn skin: `cargo test -p bsk-client`; on an isolated stack, shots of a Paladin in it standing and walking in the Nexus, and firing right, down and up in the vault (the heave and the cut both seen).
 - The statue: on an isolated stack (slot 2), in the Christmas Nexus, shots of the court at three camera angles (the default, north up, and from the path's side): no sign, rack or banner over it. Not tried: the Nexus outside Christmas (same layout).
 - Pillow's skin: account 6 isn't in the test copy's data, so the gift runs first on the live server; the same code gave it to the test account for 2.7.5.
 - The Woodland Labyrinth: 40 layouts checked whole (`WoodlandLabyrinthTests`), the server and client tests, every Shoot's shot exists, its wiki page read. On an isolated stack: the three forms fought and killed in turn with no exceptions, and client shots of the passages' roofs, the monsters, each boss and the Swarm Tree's stars. The fixed Docks and Crawling Depths sheets are checked by the new test, not looked at in play.
+- The Realm Pass: on an isolated stack (slot 6) with the clock moved on (`/passadmin time`), both changes of season with a player online, Frostfall to Emberwake with the window open and Emberwake to Starfall with it shut: 47 and 56 tiers of both tracks paid once, the new season at 0 XP and not Gilded, the banner, the opening and its dismissal. All eight skins photographed walking and attacking, both pets hatched. Server tests (`PassBookTests` among them) and client tests pass. Not tried: the real midnight, with the Christmas Nexus ending at the same moment, as its clock can't be moved.

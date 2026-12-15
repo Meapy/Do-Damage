@@ -11,6 +11,9 @@ namespace WorldServer.logic
     partial class BehaviorDb
     {
         private _ DoomedPets = () => Behav()
+            // the Realm Pass's season pets (tools/draw_season_pets.py: their shots' damage, petDps)
+            .Init("Cinderling", new State(new PetFollow(), new PetHeal(false, 45, 45, 1500), new PetHeal(true, 45, 45, 1500), new PetShoot(9, 3, 8, 0, 0, 1000), new PetNova(580, 740, 4000, 9, 2.5, null, 0, 0xffff7a28)))
+            .Init("Starling", new State(new PetFollow(), new PetHeal(false, 45, 45, 1500), new PetHeal(true, 45, 45, 1500), new PetShoot(10, 2, 6, 0, 0, 800), new PetShoot(8, 8, 45, 0, 1, 500, rotateAngle: 17), new PetNova(340, 460, 4000, 10, 2, null, 0, 0xffb89bff)))
             .Init("Purple Penguin", new State(new PetFollow(), new PetHeal(false, 15, 15, 2000), new PetHeal(true, 15, 15, 2000), new PetShoot(8, 3, 12, 0, 0, 1200)))
             .Init("Karate Penguin Red", new State(new PetFollow(), new PetHeal(false, 20, 20, 2000), new PetHeal(true, 20, 20, 2000), new PetShoot(5.4, 1, 0, 0, 0, 700)))
             .Init("Karate Penguin Blue", new State(new PetFollow(), new PetHeal(false, 20, 20, 2000), new PetHeal(true, 20, 20, 2000), new PetShoot(8, 3, 15, 0, 0, 1100)))

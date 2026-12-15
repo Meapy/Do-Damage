@@ -3813,6 +3813,7 @@ impl App {
             }
             // The Realm Pass: while open it takes the mouse.
             let mut pass_acts = std::mem::take(&mut self.pass_acts);
+            pass_acts.extend(self.pass.queued());
             if self.pass.open {
                 for (down, pos) in std::mem::take(&mut self.clicks) {
                     if down {

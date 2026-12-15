@@ -185,6 +185,8 @@ RS_ONLY_CHARS = [
     ("crawlingChars16x16", "kabam/rotmg/assets/custom/images/CrawlingChars16x16.png", 16, 16, 112, 16, "right"),
     # the Realm Pass's skins (tools/draw_pass_skins.py)
     ("passSkins16", "kabam/rotmg/assets/custom/images/PassSkins16x16.png", 16, 16, 112, 48, "right"),
+    # the Realm Pass's season pets (tools/draw_season_pets.py)
+    ("seasonPets16", "kabam/rotmg/assets/custom/images/SeasonPets16x16.png", 16, 16, 112, 16, "right"),
     # the First White Star, the Paladin skin given to the first white star (tools/draw_white_star_skin.py)
     ("whiteStarSkin16", "kabam/rotmg/assets/custom/images/WhiteStarSkin16x16.png", 16, 16, 112, 48, "right"),
     # the Mechanic's skins sold at the Armoire (tools/draw_mechanic_skins.py)
@@ -307,6 +309,7 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/CrucibleObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/IceTombObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/PassSkins.xml",
+                      "kabam/rotmg/assets/custom/xmls/SeasonPets.xml",
                       "kabam/rotmg/assets/custom/xmls/MechanicSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/DruidSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/MonkSkins.xml",

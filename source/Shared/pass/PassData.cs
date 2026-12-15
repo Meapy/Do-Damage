@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -16,17 +17,18 @@ namespace Shared.pass
     // One reward: fame or gold to the account, an item (to the vault's gift chest), a skin (by
     // its id: tools/draw_pass_skins.py draws them), an aura, a name colour, a pet effect, or a
     // character slot.
+    // Written short where an account keeps some (PassEnded).
     public sealed class PassReward
     {
-        public int Fame { get; set; }
-        public int Gold { get; set; }
-        public string Item { get; set; }
-        public int Count { get; set; } = 1;
-        public string Skin { get; set; }
-        public int Aura { get; set; }
-        public int Color { get; set; }
-        public int PetFx { get; set; }
-        public int Slot { get; set; }
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] public int Fame { get; set; }
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] public int Gold { get; set; }
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] public string Item { get; set; }
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore), DefaultValue(1)] public int Count { get; set; } = 1;
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] public string Skin { get; set; }
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] public int Aura { get; set; }
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] public int Color { get; set; }
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] public int PetFx { get; set; }
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)] public int Slot { get; set; }
 
         public bool IsCosmetic => Skin != null || Aura > 0 || Color > 0 || PetFx > 0;
 
@@ -39,6 +41,24 @@ namespace Shared.pass
             : PetFx > 0 ? $"pet effect {PetFx}"
             : Slot > 0 ? $"{Slot} character slot{(Slot == 1 ? "" : "s")}"
             : Count > 1 ? $"{Count}x {Item}" : Item;
+
+        // The same rewards with the fame, gold, slots and each item added up, for a summary.
+        public static List<PassReward> Sum(IEnumerable<PassReward> rewards)
+        {
+            var all = rewards.ToList();
+            var sum = all.Where(r => r.IsCosmetic).ToList();
+            void Add(int n, Func<int, PassReward> make)
+            {
+                if (n > 0)
+                    sum.Add(make(n));
+            }
+            Add(all.Sum(r => r.Fame), n => new PassReward { Fame = n });
+            Add(all.Sum(r => r.Gold), n => new PassReward { Gold = n });
+            Add(all.Sum(r => r.Slot), n => new PassReward { Slot = n });
+            sum.AddRange(all.Where(r => r.Item != null).GroupBy(r => r.Item)
+                .Select(g => new PassReward { Item = g.Key, Count = g.Sum(r => Math.Max(1, r.Count)) }));
+            return sum;
+        }
     }
 
     // An aura, name colour or pet effect a season gives: its number (kept for good: accounts own
@@ -120,6 +140,9 @@ namespace Shared.pass
         // what the players had earned is scaled to the new cost once (PassBook.Rescale), so nobody's
         // tier moves
         public int XpPerTierWas { get; set; }
+        // what a tier costs in this season, when not the pass's own 'xpPerTier' (0): a shorter
+        // season's tiers cost less
+        public int XpPerTier { get; set; }
 
         [JsonIgnore] public DateTime StartsAt => Day(From) ?? DateTime.MinValue;
         [JsonIgnore] public DateTime EndsAt => Day(Until)?.AddDays(1) ?? DateTime.MinValue;
@@ -183,6 +206,37 @@ namespace Shared.pass
         public List<string> Rotation { get; set; } = new List<string>();
 
         public SeasonDef Def(string id) => Seasons.FirstOrDefault(s => s.Id == id);
+
+        // The XP a tier of a season costs.
+        public int TierCost(SeasonDef def) => def != null && def.XpPerTier > 0 ? def.XpPerTier : XpPerTier;
+
+        // A season's definition by the key a state holds: its id, or "<id>-yyyy-MM".
+        public SeasonDef DefOf(string key) => key == null ? null :
+            Seasons.Where(s => key == s.Id || key.StartsWith(s.Id + "-")).OrderByDescending(s => s.Id.Length).FirstOrDefault();
+
+        // A season's name by that key, its round included ("Frostfall II"), or null.
+        public string NameOf(string key)
+        {
+            var def = DefOf(key);
+            if (def == null || key == def.Id)
+                return def?.Name;
+            return DateTime.TryParseExact(key.Substring(def.Id.Length + 1), "yyyy-MM", CultureInfo.InvariantCulture,
+                DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var month)
+                // (its last day: the first of the rotation's may start mid-month)
+                ? At(month.AddMonths(1).AddHours(-1))?.Name ?? def.Name : def.Name;
+        }
+
+        // What a season is known by, best last tiers first: its skins, auras, pet effects and name
+        // colours, and the items `isPrize` names (its pet).
+        public static List<PassReward> Prizes(SeasonDef def, Func<string, bool> isPrize)
+        {
+            var all = def.Free.Concat(def.Gilded).SelectMany(t => t ?? new List<PassReward>()).ToList();
+            return all.Where(r => r.Skin != null).Reverse()
+                .Concat(all.Where(r => r.Item != null && isPrize(r.Item)))
+                .Concat(all.Where(r => r.Aura > 0).Reverse())
+                .Concat(all.Where(r => r.PetFx > 0).Reverse())
+                .Concat(all.Where(r => r.Color > 0)).ToList();
+        }
         public PassCosmetic Aura(int id) => Auras.FirstOrDefault(a => a.Id == id);
         public PassCosmetic Color(int id) => Colors.FirstOrDefault(c => c.Id == id);
         public PassCosmetic PetEffect(int id) => PetEffects.FirstOrDefault(c => c.Id == id);

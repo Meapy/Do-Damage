@@ -35,7 +35,13 @@ namespace Tests
             {
                 Assert.Contains(s.Gilded[^1], r => r.PetFx > 0);
                 Assert.Contains(s.Gilded[^1], r => r.Item == "Burning Amulet");
+                // ... and, since Emberwake, its finest skin, the last of four (Frostfall has three)
+                Assert.True(s.Id == "frostfall" || s.Gilded[^1].Any(r => r.Skin != null));
+                Assert.Equal(s.Id == "frostfall" ? 3 : 4, s.Gilded.SelectMany(g => g).Count(r => r.Skin != null));
             });
+            // no two seasons give the same skin
+            var skins = data.Seasons.SelectMany(s => s.Gilded).SelectMany(g => g).Where(r => r.Skin != null).Select(r => r.Skin).ToList();
+            Assert.Equal(skins.Count, skins.Distinct().Count());
             // every pet effect is given somewhere
             Assert.All(data.PetEffects, fx => Assert.True(
                 data.Seasons.Any(s => s.Free.Concat(s.Gilded).SelectMany(t => t).Any(r => r.PetFx == fx.Id))
@@ -310,6 +316,106 @@ namespace Tests
             Assert.DoesNotContain(left, r => r.Aura == 1);
             Assert.Contains(state.Auras, a => a == 2);
             Assert.True(left.Count >= 30 + 14);
+        }
+
+        private static readonly DateTime January = new DateTime(2027, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        private static readonly DateTime February = new DateTime(2027, 2, 1, 0, 0, 0, DateTimeKind.Utc);
+
+        [Fact]
+        public void AShorterSeasonsTiersCostLess()
+        {
+            var data = Data;
+            Assert.Equal(2000, data.TierCost(data.Def("frostfall")));
+            foreach (var (at, cost) in new[] { (Launch, 2000), (January, 1500), (February, 1350) })
+            {
+                var book = Book(at);
+                Assert.Equal(cost, book.XpPerTier);
+                Assert.Equal(cost, book.XpForTier);
+                // (Gain at the season's start adds no Momentum)
+                book.Gain(3 * cost + 7, book.Season.StartsAt);
+                Assert.Equal((3, 7), (book.Tier, book.XpIntoTier));
+                book.Gain((data.Tiers - 3) * cost + data.BonusXp, book.Season.StartsAt);
+                Assert.Equal((data.Tiers, 1, 7), (book.Tier, book.CachesReady, book.XpIntoTier));
+                // the same pace every season: 2,700 to 3,000 a day to finish
+                var days = (book.Season.EndsAt - at.Date).TotalDays;
+                Assert.InRange(data.Tiers * cost / days, 2700, 3000);
+            }
+        }
+
+        // The switch: the ended season's tiers and caches are counted at its own cost, whichever
+        // way the next one's goes, and its looks are paid once.
+        [Theory]
+        [InlineData("frostfall", "emberwake", 2000)]
+        [InlineData("emberwake", "starfall", 1500)]
+        public void ASeasonEndsAtItsOwnCost(string from, string to, int cost)
+        {
+            var data = Data;
+            var start = from == "frostfall" ? January : February;
+            var state = new PassState { Season = from, Xp = 40 * cost + cost - 1, Gilded = true, RescaledFor = from, FilledFor = from };
+            var book = new PassBook(data, state);
+            var last = book.Refresh(start.AddSeconds(-1), new Random(1));
+            Assert.Empty(last);
+            Assert.False(book.Opening);
+            var left = book.Refresh(start, new Random(1));
+            Assert.Equal((to, 0, 0, false), (state.Season, state.Xp, book.Tier, state.Gilded));
+            var def = data.Def(from);
+            var due = Enumerable.Range(0, 40).SelectMany(t => def.FreeAt(t).Concat(def.GildedAt(t))).ToList();
+            Assert.Equal(due.Count, left.Count);
+            Assert.Equal(due.Sum(r => r.Fame), left.Sum(r => r.Fame));
+            Assert.Equal(3, left.Count(r => r.Skin != null));
+            Assert.DoesNotContain(left, r => r.Item == "Burning Amulet");
+            // paid once only
+            Assert.Empty(book.Refresh(start.AddMinutes(1), new Random(1)));
+            // the new one opens, saying how it went, until it's been seen
+            Assert.True(book.Opening);
+            var again = new PassBook(data, PassState.FromJson(state.ToJson()));
+            Assert.Empty(again.Refresh(start.AddDays(3), new Random(1)));
+            Assert.True(again.Opening);
+            var ended = again.State.Ended;
+            Assert.Equal((from, 40, true), (ended.Key, ended.Tier, ended.Gilded));
+            Assert.Equal(left.Sum(r => r.Fame), Assert.Single(ended.Paid, r => r.Fame > 0).Fame);
+            Assert.Equal(left.Where(r => r.Item != null).Sum(r => Math.Max(1, r.Count)), ended.Paid.Where(r => r.Item != null).Sum(r => r.Count));
+            Assert.Equal(3, ended.Paid.Count(r => r.Skin != null));
+            again.SeenOpening();
+            Assert.False(again.Opening);
+            Assert.DoesNotContain("ended", again.State.ToJson());
+            // Gilding is asked afresh
+            Assert.True(again.CanUnlock(data.Price).Ok);
+        }
+
+        [Fact]
+        public void ASeasonMissedStillPaysTheOneBefore()
+        {
+            var state = new PassState { Season = "frostfall", Xp = 10 * 2000, RescaledFor = "frostfall", FilledFor = "frostfall" };
+            var book = new PassBook(Data, state);
+            var left = book.Refresh(February.AddDays(2), new Random(1));
+            Assert.NotEmpty(left);
+            Assert.Equal(("frostfall", "starfall", 10), (state.Ended.Key, state.Ended.Into, state.Ended.Tier));
+            Assert.True(book.Opening);
+            // someone new sees no opening: there was no season before
+            Assert.False(Book(February).Opening);
+            // nor does what they never looked at follow them into the season after
+            book.Refresh(new DateTime(2027, 3, 2, 0, 0, 0, DateTimeKind.Utc), new Random(1));
+            Assert.Equal("starfall", state.Ended.Key);
+        }
+
+        [Fact]
+        public void SeasonsAreNamedAndShowTheirPrizes()
+        {
+            var data = Data;
+            Assert.Equal("Frostfall", data.NameOf("frostfall"));
+            Assert.Equal("Frostfall II", data.NameOf("frostfall-2027-03"));
+            Assert.Null(data.NameOf("nothing"));
+            foreach (var (id, finest, pet) in new[] { ("emberwake", "The Phoenix Reborn", "Cinderling Generator"), ("starfall", "The Living Constellation", "Starling Generator") })
+            {
+                var prizes = PassData.Prizes(data.Def(id), item => item == pet);
+                Assert.Equal(finest, prizes[0].Skin);
+                Assert.Equal(4, prizes.Count(r => r.Skin != null));
+                Assert.Single(prizes, r => r.Item == pet);
+                Assert.Contains(prizes, r => r.Aura > 0);
+                Assert.Contains(prizes, r => r.PetFx > 0);
+                Assert.All(prizes, r => Assert.True(r.IsCosmetic || r.Item == pet));
+            }
         }
 
         [Fact]

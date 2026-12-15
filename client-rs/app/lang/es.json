@@ -2090,5 +2090,19 @@
 "Your Hard Mode chests are full.": "Tus cofres de Modo Difícil están llenos.",
 "Move to the garden": "Llevar al jardín",
 "Make it Hard Mode": "Pasar a Difícil",
-"Right-click: mark the chest": "Clic derecho: marcar el cofre"
+"Right-click: mark the chest": "Clic derecho: marcar el cofre",
+"Coming next": "Próximamente",
+"COMING NEXT": "PRÓXIMAMENTE",
+"Ends in {time}, then {next}": "Termina en {time}; después, {next}",
+"Begins in {time}": "Empieza en {time}",
+"What you've reached in {season} is paid to you as it ends, claimed or not. A Gilded pass lasts its season.": "Lo que hayas alcanzado en {season} se te entrega al terminar, reclamado o no. Un pase dorado dura su temporada.",
+"A NEW SEASON": "UNA NUEVA TEMPORADA",
+"{n} new tiers of rewards. Ends in {time}.": "{n} niveles nuevos de recompensas. Termina en {time}.",
+"{season} has ended: you reached tier {n} of {all}": "{season} ha terminado: llegaste al nivel {n} de {all}",
+"Every reward you reached was claimed.": "Reclamaste todas las recompensas alcanzadas.",
+"Unclaimed, and yours now:": "Sin reclamar, y ya tuyas:",
+"See the rewards": "Ver las recompensas",
+"{season} has begun!": "¡{season} ha empezado!",
+"{n} new tiers of rewards. Press {key} to see them.": "{n} niveles nuevos de recompensas. Pulsa {key} para verlos.",
+"A new season has just begun: have a look at it before you Gild your pass.": "Acaba de empezar una nueva temporada: échale un vistazo antes de dorar tu pase."
 }

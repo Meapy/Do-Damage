@@ -361,6 +361,12 @@ messages! {
             community_luck: u8, community_rolls: u8,
             show_title: Option<bool>,
             pet_effects: Option<List8<PassCosmetic>>, pet_effect: Option<u8>,
+            // from 2.7.6: the season's prizes; whether it has just begun and we haven't seen it
+            // open (PassAct 8 says we have), with the season before's name, the tier we reached,
+            // whether it was Gilded and what it paid at its end; the next season's colours and prizes
+            prizes: Option<List8<PassReward>>, opening: Option<bool>,
+            last_name: Option<String>, last_tier: Option<u8>, last_gilded: Option<bool>, last_paid: Option<List8<PassReward>>,
+            next_accent: Option<i32>, next_dark: Option<i32>, next_light: Option<i32>, next_prizes: Option<List8<PassReward>>,
         },
         // Pass XP gained (after PassAct 0): how much, from what (`pass::source`), the total and
         // tier now, and whether Momentum added to it.
@@ -567,7 +573,8 @@ messages! {
         // The Realm Pass: 0 ask for PassData (and from then on PassXp), 1 claim a tier (its
         // index; -1 every one waiting), 2 make the pass Gilded (the price shown, which must still
         // be the price), 3 wear an aura (its id; 0 none), 4 wear a name colour (its id; 0 none),
-        // 5 open the Wayfarer's Caches, 6 show (1) or hide (0) the Gilded chat title (from 2.6.3).
+        // 5 open the Wayfarer's Caches, 6 show (1) or hide (0) the Gilded chat title (from 2.6.3),
+        // 7 put a pet effect on (its id; 0 none), 8 the new season was seen opening (from 2.7.6).
         // An older server doesn't know it.
         171 => PassAct { kind: u8, value: i32 },
         // The keys we hold, for our death replay (`bsk_net::replay::keys` bits): 255, once in each

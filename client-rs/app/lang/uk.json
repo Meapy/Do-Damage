@@ -2090,5 +2090,19 @@
 "Your Hard Mode chests are full.": "Хардкорні скрині повні.",
 "Move to the garden": "До саду",
 "Make it Hard Mode": "До хардкорних",
-"Right-click: mark the chest": "ПКМ: позначити скриню"
+"Right-click: mark the chest": "ПКМ: позначити скриню",
+"Coming next": "Незабаром",
+"COMING NEXT": "НЕЗАБАРОМ",
+"Ends in {time}, then {next}": "Завершиться через {time}, далі {next}",
+"Begins in {time}": "Почнеться через {time}",
+"What you've reached in {season} is paid to you as it ends, claimed or not. A Gilded pass lasts its season.": "Усе, чого ви досягли в сезоні {season}, ви отримаєте наприкінці, навіть якщо не забрали. Золотий пропуск діє один сезон.",
+"A NEW SEASON": "НОВИЙ СЕЗОН",
+"{n} new tiers of rewards. Ends in {time}.": "{n} нових рівнів нагород. Завершиться через {time}.",
+"{season} has ended: you reached tier {n} of {all}": "Сезон {season} завершено: ви досягли рівня {n} із {all}",
+"Every reward you reached was claimed.": "Ви забрали всі досягнуті нагороди.",
+"Unclaimed, and yours now:": "Не забрано, а тепер ваше:",
+"See the rewards": "Переглянути нагороди",
+"{season} has begun!": "Сезон {season} почався!",
+"{n} new tiers of rewards. Press {key} to see them.": "{n} нових рівнів нагород. Натисніть {key}, щоб переглянути.",
+"A new season has just begun: have a look at it before you Gild your pass.": "Щойно почався новий сезон: погляньте на нього, перш ніж золотити пропуск."
 }

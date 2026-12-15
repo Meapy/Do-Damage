@@ -22,6 +22,7 @@ namespace Shared.pass
         PetFxWorn = 10, PetFxOff = 11,
         NoSeason = 20, Guest = 21, NotReached = 22, AlreadyClaimed = 23, NothingToClaim = 24, NotEnoughGold = 25,
         AlreadyGilded = 26, PriceChanged = 27, NotOwned = 28, NoCache = 29, Failed = 30, NotHere = 31, Busy = 32, NotGilded = 33,
+        SeasonChanged = 34,
     }
 
     public sealed class PassClaim
@@ -77,7 +78,9 @@ namespace Shared.pass
 
         // Moves to the season running at `now`. When one has ended, what was reached and never
         // claimed comes back to be paid (caches rolled with `rng`): nobody loses a reward to the
-        // calendar. Cosmetics stay; XP, claims and Gilded start afresh.
+        // calendar. Cosmetics stay; XP, claims and Gilded start afresh. What the last season came to
+        // is kept (State.Ended) until the player has seen the new one open. The caller must pay
+        // what comes back.
         public List<PassReward> Refresh(DateTime now, Random rng)
         {
             var leftover = new List<PassReward>();
@@ -95,13 +98,17 @@ namespace Shared.pass
                 Unmark(season);
                 return leftover;
             }
+            PassEnded ended = null;
             if (State.Season != null)
             {
+                ended = new PassEnded { Key = State.Season, Into = season.Key, Gilded = State.Gilded };
                 var old = DefOf(State.Season);
                 if (old != null)
                 {
                     Rescale(old, State.Season);
-                    var tier = TierOf(State.Xp);
+                    // at what the old season's tiers cost, not the new one's
+                    var tier = TierOf(State.Xp, old);
+                    ended.Tier = tier;
                     for (var t = 0; t < tier; t++)
                     {
                         if (!State.FreeTaken(t))
@@ -109,7 +116,7 @@ namespace Shared.pass
                         if (State.Gilded && !State.GildedTaken(t))
                             leftover.AddRange(old.GildedAt(t));
                     }
-                    for (var c = State.CachesOpened; c < CachesOf(State.Xp); c++)
+                    for (var c = State.CachesOpened; c < CachesOf(State.Xp, old); c++)
                         leftover.AddRange(RollCache(rng));
                 }
             }
@@ -124,8 +131,17 @@ namespace Shared.pass
             // earned at another XP per tier
             State.FilledFor = season.Key;
             State.RescaledFor = season.Key;
-            return Grant(leftover);
+            var paid = Grant(leftover);
+            if (ended != null)
+                ended.Paid = PassReward.Sum(paid);
+            State.Ended = ended;
+            return paid;
         }
+
+        // A new season has begun since the player last saw one, and they haven't seen it open.
+        public bool Opening => Active && State.Ended != null && State.Ended.Into == Season.Key;
+
+        public void SeenOpening() => State.Ended = null;
 
         // Once a season whose XP per tier changed while it ran (SeasonDef.XpPerTierWas): the XP
         // earned towards its tiers is scaled to the new cost, so everyone stays on the tier they
@@ -135,11 +151,12 @@ namespace Shared.pass
             if (State.RescaledFor == key)
                 return;
             var was = def?.XpPerTierWas ?? 0;
-            if (was > 0 && Data.XpPerTier > 0 && was != Data.XpPerTier && State.Xp > 0)
+            var cost = Data.TierCost(def);
+            if (was > 0 && cost > 0 && was != cost && State.Xp > 0)
             {
                 long top = (long)Data.Tiers * was;
                 long inTiers = Math.Min(State.Xp, top), past = State.Xp - inTiers;
-                State.Xp = (int)Math.Min(int.MaxValue, inTiers * Data.XpPerTier / was + past);
+                State.Xp = (int)Math.Min(int.MaxValue, inTiers * cost / was + past);
             }
             State.RescaledFor = key;
         }
@@ -157,25 +174,27 @@ namespace Shared.pass
         }
 
         // A season's definition by the key a state holds: its id, or "<id>-yyyy-MM".
-        public SeasonDef DefOf(string key) =>
-            Data.Seasons.Where(s => key == s.Id || key.StartsWith(s.Id + "-")).OrderByDescending(s => s.Id.Length).FirstOrDefault();
+        public SeasonDef DefOf(string key) => Data.DefOf(key);
 
         public bool Active => Season != null && State.Season == Season.Key;
 
-        public int TierOf(int xp) => Data.XpPerTier <= 0 ? 0 : Math.Min(Data.Tiers, xp / Data.XpPerTier);
-        public int Tier => TierOf(State.Xp);
+        // what a tier costs in the season running now
+        public int XpPerTier => Data.TierCost(Season?.Def);
+
+        private int TierOf(int xp, SeasonDef def) => Data.TierCost(def) <= 0 ? 0 : Math.Min(Data.Tiers, xp / Data.TierCost(def));
+        public int Tier => TierOf(State.Xp, Season?.Def);
 
         // XP into the tier being worked on (past the last: towards the next cache), and what it needs.
-        public int XpIntoTier => Tier < Data.Tiers ? State.Xp - Tier * Data.XpPerTier : Data.BonusXp <= 0 ? 0 : (State.Xp - Data.Tiers * Data.XpPerTier) % Data.BonusXp;
-        public int XpForTier => Tier < Data.Tiers ? Data.XpPerTier : Data.BonusXp;
+        public int XpIntoTier => Tier < Data.Tiers ? State.Xp - Tier * XpPerTier : Data.BonusXp <= 0 ? 0 : (State.Xp - Data.Tiers * XpPerTier) % Data.BonusXp;
+        public int XpForTier => Tier < Data.Tiers ? XpPerTier : Data.BonusXp;
 
-        public int CachesOf(int xp)
+        private int CachesOf(int xp, SeasonDef def)
         {
-            var past = xp - Data.Tiers * Data.XpPerTier;
+            var past = xp - Data.Tiers * Data.TierCost(def);
             return past < 0 || Data.BonusXp <= 0 ? 0 : past / Data.BonusXp;
         }
 
-        public int CachesReady => Math.Max(0, CachesOf(State.Xp) - State.CachesOpened);
+        public int CachesReady => Math.Max(0, CachesOf(State.Xp, Season?.Def) - State.CachesOpened);
 
         // The tier the season's pace has reached by `now`: every tier by Pace of the season.
         public double PaceTier(DateTime now)

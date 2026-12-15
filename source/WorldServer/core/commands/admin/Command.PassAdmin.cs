@@ -40,7 +40,7 @@ namespace WorldServer.core.commands
                     case "tier":
                         if (parts.Length < 2 || !int.TryParse(parts[1], out var tier))
                             return false;
-                        var target = Math.Clamp(tier, 0, book.Data.Tiers) * book.Data.XpPerTier;
+                        var target = Math.Clamp(tier, 0, book.Data.Tiers) * book.XpPerTier;
                         if (target > book.State.Xp)
                             pass.Gain(PassSource.Staff, target - book.State.Xp);
                         else
@@ -64,7 +64,7 @@ namespace WorldServer.core.commands
                         // every tier reached and the pass Gilded, its rewards to claim in the pass window
                         if (!book.Active)
                             return false;
-                        var full = book.Data.Tiers * book.Data.XpPerTier;
+                        var full = book.Data.Tiers * book.XpPerTier;
                         if (full > book.State.Xp)
                             pass.Gain(PassSource.Staff, full - book.State.Xp);
                         book.State.Xp = Math.Max(book.State.Xp, full);

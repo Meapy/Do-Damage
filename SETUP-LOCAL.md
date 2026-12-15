@@ -754,6 +754,23 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Realm Pass's Emberwake and Starfall** (2026-12-15, 2.7.6; `pass.json`, `Shared/pass/`,
+  `PassTracker.cs`, the Rust client's `pass.rs` and `auras.rs`): January's and February's seasons,
+  each with four Gilded skins (tiers 1, 10, 22, 60) and a season pet (tier 56).
+  - A season may set its own `xpPerTier` (Emberwake 1,500, Starfall 1,350: about 2,900 XP a day to
+    finish, as Frostfall's 2,000); set it before the season starts (`PassData.TierCost`).
+  - When a season ends, `PassBook` pays what was reached and not claimed, at the old season's cost,
+    and keeps a summary in the `pass` JSON (`ended`) for the new season's opening, until the client
+    says it was seen (`PassAct` 8). It happens to players online too, with no relog; unlocking is
+    refused for 10 s after it (`PassCode.SeasonChanged`). In the last 7 days `PASS_DATA` carries the
+    next season (the Coming next tab) and the Nexus reminds once a day.
+  - Skins: a standing drawing each way in `tools/pass_skins/emberwake.py` or `starfall.py`, posed by
+    `rig.py` (the First White Star's way), each with a weapon class of its own there that draws its
+    wind-up and blow; run `tools/draw_pass_skins.py`. A new skin needs a `SkinLook` in `auras.rs`
+    and a line in `SKIN_TEXT` (`tools/wiki_pass.py`).
+  - Pets: `tools/draw_season_pets.py` (`SeasonPets16x16.png`, both `SeasonPets.xml`); `<SeasonPet/>`
+    (`Item.SeasonPet`) marks them as the pass's prizes and keeps them out of mystery boxes.
+
 - **The White Star Monument** (2026-12-14, 2.7.5; `tools/build_white_star_monument.py`,
   `tools/build_nexus_islands.py` `WHITE_STAR`, the Rust client's `monument.rs`): a statue of Shoop
   (account 451), the first player to reach the white star (every class quest of every class), in

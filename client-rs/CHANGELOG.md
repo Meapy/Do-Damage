@@ -22,6 +22,13 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **The First White Star's statue stands clear:** it moved back in the Arena court, centred between the Arena's and the Crucible's records, so their signs no longer cover it.
 - **The First White Star skin moves like a champion:** his stone cape is fuller, with folds and a scalloped gold hem, and he marches with his arms swinging and the cape flying, and heaves his greatsword overhead before cutting an arc of golden light. The white star turns in a ring of gold under him, and stars glint where he steps.
 
+### The Realm Pass
+- **Emberwake and Starfall are ready:** the January season starts on 1 January and February's on 1 February, at midnight UTC, each with 60 tiers of its own, four new skins and a pet.
+- **Eight new skins, each with its own weapon and attack:** the Cinderblade Ronin, the Slagborn Knight, Pyreheart and the Phoenix Reborn in Emberwake; the Stargazer, Voidstep, the Moonlit Huntress and the Living Constellation in Starfall. They walk, wind up and strike in full, with effects that follow them around.
+- **Season pets:** the Cinderling and the Starling, at Gilded tier 56.
+- **Shorter seasons cost less:** a tier takes 1,500 XP in Emberwake and 1,350 in Starfall, down from 2,000.
+- **A season's change is seamless:** the new one opens while you play, and everything you reached but didn't claim is paid to you on the spot. In a season's last week the pass shows what's coming next.
+
 ## 2.7.5 (2026-12-15)
 
 ### Game

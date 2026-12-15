@@ -974,6 +974,9 @@ class Gen:
     def gen_pass_seasons(self, used):
         return self.realm_pass.seasons()
 
+    def gen_pass_prizes(self, used):
+        return self.realm_pass.prizes()
+
     def gen_pass_tracks(self, used):
         return self.realm_pass.tracks()
 
@@ -1048,7 +1051,8 @@ class Gen:
             "dungeon_count": len(self.dungeons()),
             **self.resurrection_values(),
             # the pets players can get (the Pets page leaves out the rest)
-            "pet_count": len([p for p in self.d.pets() if self.idx.get(p["item"]) or p["item"] in self.d.bazaar_pets()]),
+            "pet_count": len([p for p in self.d.pets() if self.idx.get(p["item"]) or p["item"] in self.d.bazaar_pets()
+                              or self.realm_pass.pet_source(p["item"])]),
             "pet_bazaar": len(self.d.bazaar_pets() & {p["item"] for p in self.d.pets()}),
             "summon_count": len([s for s in self.d.summons() if "Test" not in self.d.objects[s["item"]]["file"]]),
         }

@@ -3372,6 +3372,16 @@
    "dir": "right"
   },
   {
+   "name": "seasonPets16",
+   "file": "kabam/rotmg/assets/custom/images/SeasonPets16x16.png",
+   "mask": null,
+   "w": 16,
+   "h": 16,
+   "sheet_w": 112,
+   "sheet_h": 16,
+   "dir": "right"
+  },
+  {
    "name": "whiteStarSkin16",
    "file": "kabam/rotmg/assets/custom/images/WhiteStarSkin16x16.png",
    "mask": null,
@@ -4233,6 +4243,7 @@
   "kabam/rotmg/assets/custom/xmls/CrucibleObjects.xml",
   "kabam/rotmg/assets/custom/xmls/IceTombObjects.xml",
   "kabam/rotmg/assets/custom/xmls/PassSkins.xml",
+  "kabam/rotmg/assets/custom/xmls/SeasonPets.xml",
   "kabam/rotmg/assets/custom/xmls/MechanicSkins.xml",
   "kabam/rotmg/assets/custom/xmls/DruidSkins.xml",
   "kabam/rotmg/assets/custom/xmls/MonkSkins.xml",

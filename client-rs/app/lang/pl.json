@@ -2090,5 +2090,19 @@
 "Your Hard Mode chests are full.": "Twoje skrzynie Trybu Trudnego są pełne.",
 "Move to the garden": "Do ogrodu",
 "Make it Hard Mode": "Do Trybu Trudnego",
-"Right-click: mark the chest": "PPM: oznacz skrzynię"
+"Right-click: mark the chest": "PPM: oznacz skrzynię",
+"Coming next": "Wkrótce",
+"COMING NEXT": "WKRÓTCE",
+"Ends in {time}, then {next}": "Koniec za {time}, potem {next}",
+"Begins in {time}": "Początek za {time}",
+"What you've reached in {season} is paid to you as it ends, claimed or not. A Gilded pass lasts its season.": "To, co osiągniesz w {season}, dostaniesz na koniec, odebrane czy nie. Złota przepustka działa przez swój sezon.",
+"A NEW SEASON": "NOWY SEZON",
+"{n} new tiers of rewards. Ends in {time}.": "{n} nowych poziomów nagród. Koniec za {time}.",
+"{season} has ended: you reached tier {n} of {all}": "{season} dobiegł końca: osiągnięty poziom {n} z {all}",
+"Every reward you reached was claimed.": "Wszystkie osiągnięte nagrody zostały odebrane.",
+"Unclaimed, and yours now:": "Nieodebrane, a teraz twoje:",
+"See the rewards": "Zobacz nagrody",
+"{season} has begun!": "{season} się zaczyna!",
+"{n} new tiers of rewards. Press {key} to see them.": "{n} nowych poziomów nagród. Naciśnij {key}, by je zobaczyć.",
+"A new season has just begun: have a look at it before you Gild your pass.": "Właśnie zaczął się nowy sezon: obejrzyj go, zanim ozłocisz przepustkę."
 }

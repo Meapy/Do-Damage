@@ -39,4 +39,108 @@
 		<Size>65</Size>
 		<PassSkin>aurora</PassSkin>
 	</Object>
+	<Object type="0xE103" id="Cinderblade Ronin">
+		<DisplayId>Cinderblade Ronin</DisplayId>
+		<Skin />
+		<Class>Skin</Class>
+		<AnimatedTexture>
+			<File>passSkins16</File>
+			<Index>3</Index>
+		</AnimatedTexture>
+		<PlayerClassType>0x0311</PlayerClassType>
+		<UnlockLevel>0</UnlockLevel>
+		<Size>65</Size>
+		<PassSkin>ronin</PassSkin>
+	</Object>
+	<Object type="0xE104" id="Slagborn Knight">
+		<DisplayId>Slagborn Knight</DisplayId>
+		<Skin />
+		<Class>Skin</Class>
+		<AnimatedTexture>
+			<File>passSkins16</File>
+			<Index>4</Index>
+		</AnimatedTexture>
+		<PlayerClassType>0x031e</PlayerClassType>
+		<UnlockLevel>0</UnlockLevel>
+		<Size>65</Size>
+		<PassSkin>slagborn</PassSkin>
+	</Object>
+	<Object type="0xE105" id="Pyreheart">
+		<DisplayId>Pyreheart</DisplayId>
+		<Skin />
+		<Class>Skin</Class>
+		<AnimatedTexture>
+			<File>passSkins16</File>
+			<Index>5</Index>
+		</AnimatedTexture>
+		<PlayerClassType>0x0325</PlayerClassType>
+		<UnlockLevel>0</UnlockLevel>
+		<Size>65</Size>
+		<PassSkin>pyreheart</PassSkin>
+	</Object>
+	<Object type="0xE106" id="The Phoenix Reborn">
+		<DisplayId>The Phoenix Reborn</DisplayId>
+		<Skin />
+		<Class>Skin</Class>
+		<AnimatedTexture>
+			<File>passSkins16</File>
+			<Index>6</Index>
+		</AnimatedTexture>
+		<PlayerClassType>0x0310</PlayerClassType>
+		<UnlockLevel>0</UnlockLevel>
+		<Size>65</Size>
+		<PassSkin>phoenix</PassSkin>
+	</Object>
+	<Object type="0xE107" id="The Stargazer">
+		<DisplayId>The Stargazer</DisplayId>
+		<Skin />
+		<Class>Skin</Class>
+		<AnimatedTexture>
+			<File>passSkins16</File>
+			<Index>7</Index>
+		</AnimatedTexture>
+		<PlayerClassType>0x0323</PlayerClassType>
+		<UnlockLevel>0</UnlockLevel>
+		<Size>65</Size>
+		<PassSkin>stargazer</PassSkin>
+	</Object>
+	<Object type="0xE108" id="Voidstep">
+		<DisplayId>Voidstep</DisplayId>
+		<Skin />
+		<Class>Skin</Class>
+		<AnimatedTexture>
+			<File>passSkins16</File>
+			<Index>8</Index>
+		</AnimatedTexture>
+		<PlayerClassType>0x0320</PlayerClassType>
+		<UnlockLevel>0</UnlockLevel>
+		<Size>65</Size>
+		<PassSkin>voidstep</PassSkin>
+	</Object>
+	<Object type="0xE109" id="Moonlit Huntress">
+		<DisplayId>Moonlit Huntress</DisplayId>
+		<Skin />
+		<Class>Skin</Class>
+		<AnimatedTexture>
+			<File>passSkins16</File>
+			<Index>9</Index>
+		</AnimatedTexture>
+		<PlayerClassType>0x0322</PlayerClassType>
+		<UnlockLevel>0</UnlockLevel>
+		<Size>65</Size>
+		<PassSkin>moonlit</PassSkin>
+	</Object>
+	<Object type="0xE10A" id="The Living Constellation">
+		<DisplayId>The Living Constellation</DisplayId>
+		<Skin />
+		<Class>Skin</Class>
+		<AnimatedTexture>
+			<File>passSkins16</File>
+			<Index>10</Index>
+		</AnimatedTexture>
+		<PlayerClassType>0x0321</PlayerClassType>
+		<UnlockLevel>0</UnlockLevel>
+		<Size>65</Size>
+		<PassSkin>constellation</PassSkin>
+	</Object>
 </Objects>

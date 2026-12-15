@@ -2090,5 +2090,19 @@
 "Your Hard Mode chests are full.": "Je Harde Modus-kisten zijn vol.",
 "Move to the garden": "Naar de tuin",
 "Make it Hard Mode": "Naar Harde Modus",
-"Right-click: mark the chest": "Rechtsklik: kist markeren"
+"Right-click: mark the chest": "Rechtsklik: kist markeren",
+"Coming next": "Binnenkort",
+"COMING NEXT": "BINNENKORT",
+"Ends in {time}, then {next}": "Eindigt over {time}, daarna {next}",
+"Begins in {time}": "Begint over {time}",
+"What you've reached in {season} is paid to you as it ends, claimed or not. A Gilded pass lasts its season.": "Wat je in {season} hebt bereikt, krijg je aan het einde, opgehaald of niet. Een vergulde pass geldt voor zijn seizoen.",
+"A NEW SEASON": "EEN NIEUW SEIZOEN",
+"{n} new tiers of rewards. Ends in {time}.": "{n} nieuwe niveaus vol beloningen. Eindigt over {time}.",
+"{season} has ended: you reached tier {n} of {all}": "{season} is voorbij: je bereikte niveau {n} van {all}",
+"Every reward you reached was claimed.": "Je hebt elke bereikte beloning opgehaald.",
+"Unclaimed, and yours now:": "Niet opgehaald, en nu van jou:",
+"See the rewards": "Bekijk de beloningen",
+"{season} has begun!": "{season} is begonnen!",
+"{n} new tiers of rewards. Press {key} to see them.": "{n} nieuwe niveaus vol beloningen. Druk op {key} om ze te zien.",
+"A new season has just begun: have a look at it before you Gild your pass.": "Er is net een nieuw seizoen begonnen: bekijk het even voor je je pass verguldt."
 }

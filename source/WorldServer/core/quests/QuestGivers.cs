@@ -4,6 +4,7 @@ using System.Linq;
 using Shared.quests;
 using Shared.resources;
 using WorldServer.core.objects;
+using WorldServer.core.pass;
 using WorldServer.core.worlds;
 using WorldServer.networking.packets.outgoing;
 
@@ -133,11 +134,15 @@ namespace WorldServer.core.quests
                     ? $"{player.Name}! A reward from the {book.Season.Name} road waits for you. Press Y, or walk with me."
                     : $"{player.Name}! {ready} rewards from the {book.Season.Name} road wait for you. Press Y, or walk with me.";
             var left = book.Season.EndsAt - QuestTracker.Now;
+            if (left.TotalDays <= PassTracker.LastDays && book.Data.After(QuestTracker.Now) is { } next)
+                return $"The {book.Season.Name} road ends in {PassTracker.Left(left)}, {player.Name}: you stand at tier {book.Tier}. Beyond it I can see {next.Name}...";
+            if (book.Tier == 0 && (QuestTracker.Now - book.Season.StartsAt).TotalDays <= PassTracker.LastDays)
+                return $"The {book.Season.Name} road lies open, {player.Name}, and no one's walked far yet. Open your pass and see what waits along it.";
             if (book.Tier >= book.Data.Tiers)
                 return $"The whole {book.Season.Name} road walked, {player.Name}! Every {book.Data.BonusXp:N0} pass XP more fills a Wayfarer's Cache.";
             if (!book.State.Gilded && book.Tier >= 5)
                 return $"Tier {book.Tier} already, {player.Name}. Gild your pass, and every Gilded reward you've passed is yours at once.";
-            return $"{book.Season.Name}, tier {book.Tier} of {book.Data.Tiers}, {player.Name}. {(int)left.TotalDays} days left on this road.";
+            return $"{book.Season.Name}, tier {book.Tier} of {book.Data.Tiers}, {player.Name}. {PassTracker.Left(left)} left on this road.";
         }
 
         private static string Span(TimeSpan t) =>

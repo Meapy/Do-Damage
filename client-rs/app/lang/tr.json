@@ -2090,5 +2090,19 @@
 "Your Hard Mode chests are full.": "Zor Mod sandıkların dolu.",
 "Move to the garden": "Bahçeye taşı",
 "Make it Hard Mode": "Zor Mod yap",
-"Right-click: mark the chest": "Sağ tık: sandığı işaretle"
+"Right-click: mark the chest": "Sağ tık: sandığı işaretle",
+"Coming next": "Sırada",
+"COMING NEXT": "SIRADA",
+"Ends in {time}, then {next}": "Bitişe {time}, ardından {next}",
+"Begins in {time}": "Başlamasına {time}",
+"What you've reached in {season} is paid to you as it ends, claimed or not. A Gilded pass lasts its season.": "{season} sezonunda ulaştıkların, alsan da almasan da bitişte sana verilir. Yaldızlı pas kendi sezonu boyunca geçerlidir.",
+"A NEW SEASON": "YENİ BİR SEZON",
+"{n} new tiers of rewards. Ends in {time}.": "Ödül dolu {n} yeni kademe. Bitişe {time}.",
+"{season} has ended: you reached tier {n} of {all}": "{season} bitti: {all} kademeden {n}. kademeye ulaştın",
+"Every reward you reached was claimed.": "Ulaştığın her ödülü aldın.",
+"Unclaimed, and yours now:": "Alınmamıştı, artık senin:",
+"See the rewards": "Ödülleri gör",
+"{season} has begun!": "{season} başladı!",
+"{n} new tiers of rewards. Press {key} to see them.": "Ödül dolu {n} yeni kademe. Görmek için {key} tuşuna bas.",
+"A new season has just begun: have a look at it before you Gild your pass.": "Yeni bir sezon az önce başladı: pasını yaldızlamadan önce bir göz at."
 }
