@@ -538,8 +538,13 @@ def cmd_request(args):
             sys.stdout.write(data.decode("utf-8", "replace"))
             sys.stdout.flush()
         if done:
-            with open(result, encoding="utf-8") as f:
-                sys.exit(json.load(f).get("code", 1))
+            try:
+                with open(result, encoding="utf-8") as f:
+                    answer = json.load(f)
+            except ValueError:
+                answer = None  # the proxy made the file but hasn't filled it yet: look again
+            if answer is not None:
+                sys.exit(answer.get("code", 1))
         if os.path.exists(request) and time.time() - asked > 30 and not proxy_alive():
             sys.exit("the world proxy stopped before taking the request")
         if time.time() - asked > 3 * 3600:

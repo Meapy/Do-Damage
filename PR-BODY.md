@@ -200,6 +200,9 @@ New skin tags: `<Exclusive/>` (`SkinDesc.Exclusive`): never sold, refused by `/a
 
 The account server, the world server and the client together. **Redis: the account server adds 0xE2F0 to account 451's skins as it starts** (logged as "Skins: The First White Star given to account 451"); nothing else changes. Nobody disconnected. Older clients don't know the sheet: they'd draw him as a plain Paladin.
 
+### Deploys: an empty result file no longer fails one
+`rolling_restart.py request` waits for the world proxy's `deploy.result`, which the proxy creates and then fills; read in between, it was empty and the deploy stopped with a JSON error though the new world server was up (this pull request's first Testing deploy). It now looks again a second later. Only `tools/rolling_restart.py` changes, copied by each deploy; `world_proxy.py` is as it was, so the proxy isn't restarted and nobody is disconnected.
+
 ## Checks
 - White Star Monument: `cargo test -p bsk-client` passes, the world server builds, `build_wiki.py` puts its card (the Paladin) and section on the Nexus page. On an isolated stack (slot 2), in the Christmas Nexus, shots of the court: the knight drawn back to front with no parts showing through, his sword and visor, the star over him, SHOOP and FIRST WHITE STAR on the plinth, the leaderboards' signs clear of it, the samurai by the path in. Not tried: the islands' Nexus outside Christmas (same map and model).
 - The First White Star skin: the App and world server build, `cargo build` of the client and bot, `cargo test -p bsk-client`. On an isolated stack (slot 2), with `<GivenTo>` pointed at the test account for the run: the account server logged the skin given to it; `bsk-bot --char new --class paladin --skin 0xE2F0` made a Paladin in it; a shot in the Nexus shows the knight, his sword, the gold ring under him and the star over his helm. Account 451 isn't in the test copy's data, so the give to Shoop himself runs first on the live server.
@@ -222,3 +225,4 @@ The account server, the world server and the client together. **Redis: the accou
 - Full screen: `cargo test -p bsk-client` passes and the wasm build checks; on the iso stack, `--touch --size 852x393 --safe 59,0,59,21` and `59,0,16,21` shots in the Nexus show the bar, buttons, burger, chat and keys inside the insets, 20 tiles tall. Not tried on a real iPhone: which side `screen.orientation.angle` puts the notch on is from the spec, unconfirmed.
 - Replays: `cargo test -p bsk-client replay` passes (a new test of `lead_at`); `lines_up_a_saved_replay` on #113 (`/fame/replay saved=113`) prints him 1.13 tiles from the killing bolt's centre as it lands, where he was 2 out before. Not watched in the client.
 - The whole release: the server suite (821), `cargo test --workspace`, the server solution and the site (version 2.7.5) build.
+- Deploy result: `cmd_request` run against a result file left empty for two seconds and then filled: it waits and exits with the code.
