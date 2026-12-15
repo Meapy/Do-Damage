@@ -23,6 +23,9 @@ pub struct TileLayers {
     pub base: Option<(AtlasRect, AnimateKind, f64, f64)>,
     /// The blended corners, over the base.
     pub overlay: Option<AtlasRect>,
+    /// A `<Roof/>` ground's `<Top>`, drawn a tile up over whoever walks under it (the Woodland
+    /// Labyrinth's covered passages). Other grounds' tops aren't drawn.
+    pub roof: Option<(AtlasRect, AnimateKind, f64, f64)>,
     /// How far objects standing here sink, in sprite pixels (`Square.sink_`).
     pub sink: i32,
 }
@@ -266,7 +269,10 @@ impl Ground {
         } else {
             base_rect.map(|r| (r, AnimateKind::None, 0.0, 0.0))
         };
-        Some(TileLayers { base, overlay, sink })
+        let roof = ground.top.as_ref().filter(|_| ground.xml.has("Roof")).and_then(|(tex, a)| {
+            texture_rect(sprites, tex, bsk_data::ground::tile_hash(x, y)).map(|r| (r, a.kind, a.dx, a.dy))
+        });
+        Some(TileLayers { base, overlay, roof, sink })
     }
 
     /// `getCompositeSig` and `buildComposite`: each quarter shows the neighbour beside it with

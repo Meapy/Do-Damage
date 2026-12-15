@@ -1388,6 +1388,18 @@
    "h": 16
   },
   {
+   "name": "woodlandObjects8x8",
+   "file": "kabam/rotmg/assets/custom/images/WoodlandObjects8x8.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "name": "woodlandTree32x32",
+   "file": "kabam/rotmg/assets/custom/images/WoodlandTree32x32.png",
+   "w": 32,
+   "h": 32
+  },
+  {
    "name": "elderHeroicTraps8x8",
    "file": "kabam/rotmg/assets/custom/images/ElderHeroicTraps8x8.png",
    "w": 8,
@@ -3306,7 +3318,7 @@
    "w": 8,
    "h": 8,
    "sheet_w": 56,
-   "sheet_h": 184,
+   "sheet_h": 8,
    "dir": "right"
   },
   {
@@ -3316,7 +3328,7 @@
    "w": 8,
    "h": 8,
    "sheet_w": 56,
-   "sheet_h": 24,
+   "sheet_h": 8,
    "dir": "right"
   },
   {
@@ -3326,7 +3338,7 @@
    "w": 16,
    "h": 16,
    "sheet_w": 112,
-   "sheet_h": 160,
+   "sheet_h": 16,
    "dir": "right"
   },
   {
@@ -3336,7 +3348,7 @@
    "w": 8,
    "h": 8,
    "sheet_w": 56,
-   "sheet_h": 296,
+   "sheet_h": 8,
    "dir": "right"
   },
   {
@@ -3346,7 +3358,7 @@
    "w": 16,
    "h": 16,
    "sheet_w": 112,
-   "sheet_h": 336,
+   "sheet_h": 16,
    "dir": "right"
   },
   {
@@ -4091,7 +4103,8 @@
   "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/DeadwaterDocksGrounds.xml",
-  "kabam/rotmg/assets/custom/xmls/CrawlingDepthsGrounds.xml"
+  "kabam/rotmg/assets/custom/xmls/CrawlingDepthsGrounds.xml",
+  "kabam/rotmg/assets/custom/xmls/WoodlandLabyrinthGrounds.xml"
  ],
  "object_xml": [
   "kabam/rotmg/assets/custom/xmls/CustomItems.xml",
@@ -4208,6 +4221,7 @@
   "kabam/rotmg/assets/custom/xmls/ManorVault.xml",
   "kabam/rotmg/assets/custom/xmls/DeadwaterDocks.xml",
   "kabam/rotmg/assets/custom/xmls/CrawlingDepths.xml",
+  "kabam/rotmg/assets/custom/xmls/WoodlandLabyrinth.xml",
   "kabam/rotmg/assets/custom/xmls/PuppetTheatre.xml",
   "kabam/rotmg/assets/custom/xmls/ElysiumObjects.xml",
   "kabam/rotmg/assets/custom/xmls/Realm2Objects.xml",

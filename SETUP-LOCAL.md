@@ -1465,6 +1465,15 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   both Mad Lab XMLs): laid out anew each visit; Dr Terrible's rounds and bubble, the vats' hex, and
   the Horrific Creation behind a secret wall that opens once every Tesla Coil is broken, hurt only
   as a pet in a green vat (AGPL-3.0). Our health and loot. World server and client XML.
+- **The Woodland Labyrinth from Exalted Sanctum** (2026-12-15): `WoodlandLabyrinthWorld` lays it out each visit
+  (`WoodlandLayout`, its rooms in `terrain/rooms/WoodlandRooms.cs`): 20 to 26 rooms, the Epic Larva
+  five or six away, a Swarm Tree in a treasure room down a dark passage. The fights are in
+  `BehaviorDb.Woodland.cs` and `WoodlandFights.cs`: each form is raised by the last one's death
+  (`WoodlandNextForm`), her puke is put back as it was when the last dies (`WoodlandClear`), and
+  larvae and moths killed near a boss come back grown (`EvolveOnDeath`). The passages are covered: a
+  ground with `<Roof/>` has its `<Top>` drawn a tile up over whoever is under it (Rust client only;
+  other grounds' tops aren't drawn). Its art is the Crawling Depths' sheets and
+  `tools/draw_woodland.py`'s; `WoodlandLabyrinthTests` checks 40 layouts.
 - **The Magic Woods from Exalted Sanctum** (2026-12-14; `MagicWoodsLayout.cs`,
   `rooms/MagicWoodsRooms.cs`, `MagicWoodsWorld.cs`, `MagicWoodsFights.cs`, `BehaviorDb.MagicWoods.cs`):
   laid out anew each visit, glades of fairies through a forest; every fairy's fight, the Fountain

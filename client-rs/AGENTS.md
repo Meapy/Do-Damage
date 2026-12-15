@@ -245,6 +245,10 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
 
 - **Git Bash:** use `MSYS_NO_PATHCONV=1` and `C:/Users/...` paths for `--credentials` and
   `--shot`: a `/c/Users/...` path stays on the sign-in screen or saves nothing.
+- **A monster that isn't drawn** shows only its shadow and health bar, with nothing in the log (its
+  picture is past the end of its sheet, or the sheet isn't in the manifest): after new art, look for
+  the monsters themselves in a `--shot`. In `tools/gen_rs_manifest.py` an animated sheet's last two
+  sizes are one character's block (56x8 for a row of 8x8), not the whole sheet's.
 - **Window size changes from run to run** (1280x800 without `--size`; `--size 1280x720` gave
   2560x1369 once and 1024x576 on a scaled display): take a `--shot` first and read `--mouse` and
   `--mouse-script` positions off that run's size, or the aim lands off the floor. An ability aimed

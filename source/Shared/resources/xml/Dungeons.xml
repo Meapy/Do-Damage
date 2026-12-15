@@ -495,13 +495,12 @@
 		</RandomLayout>
 		<Dungeon/>
 	</World>
+	<!-- laid out anew each visit by WoodlandLabyrinthWorld (WoodlandLayout); the map is one such
+	     layout, used only should that fail -->
 	<World id="Woodland Labyrinth">
 		<Width>256</Width>
 		<Height>256</Height>
 		<MapJM>Dungeons/Woodland Labyrinth.jm</MapJM>
-		<RandomLayout passage="4" corridor="3">
-			<Goal>Epic Larva</Goal>
-		</RandomLayout>
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>

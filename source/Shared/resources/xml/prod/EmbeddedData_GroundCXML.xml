@@ -3114,12 +3114,12 @@
    </Ground>
    <Ground type="0x012b" id="Puke Water">
       <Texture>
-         <File>lofiObj3</File>
-         <Index>0x3fa</Index>
+         <File>crawlingObjects8x8</File>
+         <Index>0x18d</Index>
       </Texture>
-      <MinDamage>55</MinDamage>
-      <MaxDamage>55</MaxDamage>
-      <BlendPriority>-3</BlendPriority>
+      <MinDamage>40</MinDamage>
+      <MaxDamage>40</MaxDamage>
+      <BlendPriority>7</BlendPriority>
       <Speed>1.2</Speed>
    </Ground>
    <Ground type="0x012c" id="New Grass">

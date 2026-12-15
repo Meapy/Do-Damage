@@ -12,6 +12,10 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+### Dungeons
+- **The Woodland Labyrinth, remade:** laid out anew each visit, in autumn colours: 20 to 26 rooms joined by covered passages that hide whoever is in them. The Megamoth Larva pukes pools that burn, then rises as the Mammoth Megamoth, then as the Murderous Megamoth, each with new attacks, and larvae killed near them come back as moths. Down a dark passage a Swarm Tree sleeps, with loot of its own for whoever wakes it.
+- **Invisible monsters fixed:** most of the Deadwater Docks' crew, Bartholomew among them, the Crawling Depths' bigger spiders and two of the Druid's puppets weren't being drawn. They are now.
+
 ## Unreleased
 
 ### Game

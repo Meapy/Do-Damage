@@ -155,4 +155,31 @@ mod tests {
         let strike = &data.objects[&data.object_ids[shot.as_str()]];
         assert!(matches!(&strike.texture.main, TextureRef::Image { set, index } if set == "monkStrikes8x8" && *index == 7), "{:?}", strike.texture.main);
     }
+
+    /// Every monster's and player's picture is on its sheet. One past the end draws nothing: a
+    /// sheet registered in tools/gen_rs_manifest.py with the whole sheet's size, not one
+    /// character's block, holds one character, and the rest are invisible.
+    #[test]
+    fn animated_pictures_are_on_their_sheets() {
+        let source = AssetSource::locate().expect("run inside the repository");
+        let manifest = pollster::block_on(source.manifest()).unwrap();
+        let data = pollster::block_on(GameData::load(&source, &manifest)).unwrap();
+        let mut counts = std::collections::HashMap::new();
+        for c in &manifest.animated_chars {
+            let bytes = pollster::block_on(source.load(&c.file)).unwrap();
+            let image = bsk_assets::decode_image(&c.file, &bytes).unwrap();
+            counts.insert(c.name.as_str(), (image.width() / c.sheet_w).max(1) * (image.height() / c.sheet_h));
+        }
+        let mut missing = Vec::new();
+        for o in data.objects.values() {
+            for tex in std::iter::once(&o.texture).chain(o.texture.alt.values()) {
+                if let TextureRef::Animated { set, index } = &tex.main {
+                    if counts.get(set.as_str()).is_some_and(|n| index >= n) {
+                        missing.push(format!("{}: {set} {index}", o.id));
+                    }
+                }
+            }
+        }
+        assert!(missing.is_empty(), "{missing:?}");
+    }
 }

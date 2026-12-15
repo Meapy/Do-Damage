@@ -1065,7 +1065,7 @@ fn floors(scene: &Scene, renderer: &mut Renderer, ground: &mut Ground, x0: i32, 
                         Some(u) => {
                             let Some(g) = data.grounds.get(&u) else { continue };
                             let Some(rect) = crate::ground::plain(data, scene.sprites, u, t.x, t.y) else { continue };
-                            crate::ground::TileLayers { base: Some((rect, g.animate.kind, g.animate.dx, g.animate.dy)), overlay: None, sink: 0 }
+                            crate::ground::TileLayers { base: Some((rect, g.animate.kind, g.animate.dx, g.animate.dy)), overlay: None, roof: None, sink: 0 }
                         }
                         None => {
                             let Some(layers) = ground.layers_on(world, data, scene.sprites, renderer, level, t.x, t.y) else { continue };
@@ -1344,6 +1344,8 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     // Where each sprite's top is drawn (x, y), for its condition icons.
     let mut tops: Vec<(&GameObj, [f32; 2])> = Vec::new();
     let k = (cam.scale / TILE_PX) as f32;
+    // the covered passages' roofs, drawn once everything under them is
+    let mut roofs = Vec::new();
     // On stacked floors (World.levels) each floor in turn from the lowest: its ground at its
     // height, then what stands on it, with the faces where ground drops to it (a floor's open
     // edge, a stair's steps). A flat map is the one floor.
@@ -1380,8 +1382,9 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         // Ground: all base faces, then the blended overlays (Map.draw's two passes).
         let mut overlays = Vec::new();
         let (o, ex, ey) = cam.affine();
-        // Only squares on the screen: a tile's centre within a tile of the window's edges.
-        let (sw, sh, margin) = (w as f64, h as f64, cam.scale);
+        // Only squares on the screen: a tile's centre within two tiles of the window's edges (a
+        // roof is drawn a tile up from its square).
+        let (sw, sh, margin) = (w as f64, h as f64, 2.0 * cam.scale);
         let (lx, ly) = (vx as f64, vy as f64);
         for ty in y0.max(0)..=y1.min(world.height - 1) {
             let y = ty as f64;
@@ -1417,6 +1420,9 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
                 }
                 if let Some(rect) = layers.overlay {
                     overlays.push((rect, quad));
+                }
+                if let Some(roof) = layers.roof {
+                    roofs.push((roof, cam.quad([x, y, 1.0], [x + 1.0, y, 1.0], [x, y + 1.0, 1.0])));
                 }
             }
         }
@@ -1503,6 +1509,10 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
                 }
             }
         }
+    }
+    for ((rect, kind, dx, dy), quad) in roofs {
+        let (ox, oy) = crate::ground::scroll(kind, dx, dy, scene.time);
+        crate::ground::draw_scrolled(renderer, rect, quad, ox, oy, Tint::NONE);
     }
     // under see-through floors drawn over us, ourselves again over them, faint, so we're never
     // lost under them (inside a tower, under the bar)

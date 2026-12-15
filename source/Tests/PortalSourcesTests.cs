@@ -200,6 +200,9 @@ namespace Tests
                 for (var type = t; type != null && type != typeof(object); type = type.BaseType)
                     foreach (var f in type.GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.DeclaredOnly))
                     {
+                        // the bosses that must be near for it to happen, not what it makes
+                        if (name == "EvolveOnDeath" && f.Name == "_under")
+                            continue;
                         var value = f.GetValue(node);
                         // an object type, or several (TossObject's children), by type or id
                         var ids = value switch
