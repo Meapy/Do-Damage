@@ -2999,7 +2999,6 @@
          <Speed>50</Speed>
          <LifetimeMS>3000</LifetimeMS>
          <Size>100</Size>
-         <ConditionEffect duration="1.5">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0xaae1" id="Corrupted Monk">

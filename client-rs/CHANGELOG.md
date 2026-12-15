@@ -12,6 +12,31 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## Unreleased
+
+### Game
+- **No more Confused:** nothing in the game turns your movement keys round any more. Every monster's shot and bomb that did still flies and hits for the same damage, with any other effect it had. The Cloak of the Joker no longer confuses whoever wears it.
+- **Replays show you in the blast that hit you:** when a boss's blast or strike lands (Aurel's divine lightning, say), a death replay now shows you where the server had you as it landed, so you're seen standing in it rather than a step or two outside.
+
+### Dungeons
+- **Candyland's glades fill up again wherever you are:** a glade you've cleared refills every 20 seconds while no one is in it, even across the map, not only the glades near you.
+- **The Cursed Library, remade:** laid out anew each visit, with new monsters on its shelves. Avalon the Archivist now flies between the squares of her reading room leaving Book Bombs behind, then throws them from the middle and calls the Soulless. Press the corrupted switches at the ends of the library's branches, beat Avalon, and the Realm Eye calls you back to the entrance, where the Corruption Phantom rises: beat it and its wisps to free the Eye.
+- **The Puppet Master's Theatre, remade:** a new set of rooms each visit, with a puppet of every class (Druids and Summoners among them) fighting the way that class does. The Puppet Master fights in rounds, hides among his clones and calls his helpers back for a final act; and most visits a side room holds an Oryx Puppet with guardians of its own.
+- **The Deadwater Docks, remade:** islands and ships joined by walkways, laid out anew each visit, with new floors, walls and crew (Cooks, Doctors, Cannoneers, Buccaneers and more). Jon Bilgewater now fights on his own ship at the end and wrecks it as the fight goes on, sets his parrot Bartholomew on you, and the Calamity Crab roams the islands. Watch the explosive barrels and the cannons, and clear the officers to open Bilgewater's Booty.
+- **The Tomb of the Ancients, remade:** laid out anew each visit. You start in the gods' hall and head out to five sarcophagi, each opened by killing its priests; break three and Bes, Geb and Nut wake. Watch for bomb traps on the floor (a switch nearby disarms them), and one visit in two a treasure room hides canopic jars and loot.
+- **The Nest, remade:** laid out anew each visit, a way of hives from the entrance to the Killer Bee Queen, sealed off by breakable walls, with branches of bee rooms and the Beekeeper's laboratory off it. The Queen floods her room with venom as she wakes, leaving a ring of floor to stand on that closes and opens again, sets hives around the room that hatch bees as they break, and grows her Beehemoths. Find the laboratory to meet the Beekeeper himself, and the mini hives now swarm and spiral when angered.
+- **The Parasite Chambers, remade:** laid out anew each visit, sometimes with a treasure room. Walk into a barrel to roll it: it bursts on whatever it hits, and it's the only way through the colonies' and the Nightmare Colony's shields. The Nightmare Colony now sleeps in the wall until a barrel wakes it, then fights in seven phases, its maws pouring rays and rows of shots.
+- **Fuller boss fights:** Mama Megamoth (Forest Maze) now trails stunning dust, hides behind her Mini Megamoths at half health and ends with a stunning ring and turning shotguns. Dreadstump (Pirate Cave) keeps away, circles and eats cannonballs, then calls cannons that fire across his room. Septavius (Undead Lair) can't be hurt until his ghosts are dead, and rises twice more. Stheno (Snake Pit) fights in rounds of daggers, bomb patterns and a ring of eyes, resting between them behind her swarm. In the Fungal Cavern, the mushroom war bands and cave crawlers slam, lob bombs, dash and fire turning bursts, and each band's leader turns untouchable at a share of its health and fights on harder.
+
+### Arena
+- **Less lava, more fighting:** the Shifting Ring's stages leave far more floor to stand on. The stages built over lava keep a broad stone floor round the middle, and their isles, roads, rings and arms are about twice as wide, so a wave is about the monsters rather than keeping your footing. The Bloom, the Frostglass and the Ember Steps reach further out before the lava starts.
+- **Lava burns monsters too:** in the Arena the lava hurts monsters as it hurts you, so they keep off it, walking round by the floor and the Ember Steps' new stone steps. One kept at the edge too long crosses anyway, burning as it goes. Bosses don't mind it.
+
+### Phones and tablets
+- **Autofire aims for you:** with Auto on and your thumb off the aim stick, shots go at the nearest enemy in range instead of the last way you aimed (with no enemy near, they keep the last way). Holding the stick still aims by hand.
+- **More of what's ahead on a phone:** playing by touch, you now stand lower on the screen rather than in the middle. Options' Touch tab has its own Center on player to put you back.
+- **The whole screen, and more of the world:** the game now fills the screen edge to edge, the world running under an iPhone's notch and home bar while the buttons, lists, chat and bar keep clear of them; the bar sits against the edge away from the notch. A phone shows 20 tiles from top to bottom instead of 16, and chat that comes in while you play keeps to a short strip instead of covering the move stick (tap Chat to see it all).
+
 ## 2.7.4 (2026-12-12)
 
 ### Game

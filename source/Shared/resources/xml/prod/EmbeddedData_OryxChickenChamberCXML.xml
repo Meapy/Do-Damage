@@ -140,7 +140,6 @@
          <Size>200</Size>
          <LifetimeMS>3500</LifetimeMS>
          <MultiHit/>
-         <ConditionEffect duration="5">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="3">
          <ObjectId>Rainbow Magic Star</ObjectId>
@@ -149,7 +148,6 @@
          <Size>100</Size>
          <LifetimeMS>2250</LifetimeMS>
          <MultiHit/>
-         <ConditionEffect duration="2.5">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="4">
          <ObjectId>Rainbow Blaster</ObjectId>

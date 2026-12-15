@@ -29,6 +29,11 @@ namespace WorldServer.logic
             // copy: its artifacts orbit it and live as long as it does, as they do round the Elder one
             string Risen(string id) => elder && InitGameData.IdToObjectType.ContainsKey("Empowered " + N(id)) ? "Empowered " + N(id) : null;
             string[] Gods(string id) => Risen(id) is string risen ? new[] { N(id), risen } : new[] { N(id) };
+            // the treasure sarcophagus throws one canopic jar a second, round it
+            State TombJar(string name, string jar, double angle, string next) => next == null
+                ? new State(name, new TossObject(N(jar), 5, angle: angle, coolDown: 5000000))
+                : new State(name, new TossObject(N(jar), 5, angle: angle, coolDown: 5000000), new TimedTransition(1000, next));
+            State TombJarState() => new State(new TransformOnDeath(N("Scarab"), 1, 1, 1));
 
             return db
             .Init(E("Tomb Defender"),
@@ -694,20 +699,136 @@ namespace WorldServer.logic
                         )
                     ))
             // each sarcophagus opens once its own priests (within 15 tiles; the nearest other
-            // sarcophagus is over 28 tiles away) are dead
+            // sarcophagus is over 28 tiles away) are dead. The treasure room's (TombWorld) can be
+            // hurt at once: hurt, it throws out eight canopic jars, a scarab in each, and it drops
+            // treasure when broken.
             .Init(E("Inactive Sarcophagus"),
                 new State(
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable, true),
-                    new State("Init",
-                        new TimedTransition(2000, "Guarded")
+                    new State("which",
+                        new InTombTreasureTransition("Treasure", "Shut")
                         ),
-                    new State("Guarded",
-                        new EntitiesNotExistsTransition(15, "activate", N("Beam Priest"), N("Beam Priestess"))
+                    new State("Shut",
+                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                        new State("Init",
+                            new TimedTransition(2000, "Guarded")
+                            ),
+                        new State("Guarded",
+                            new EntitiesNotExistsTransition(15, "activate", N("Beam Priest"), N("Beam Priestess"))
+                            ),
+                        new State("activate",
+                            new Transform(N("Active Sarcophagus"))
+                            )
                         ),
-                    new State("activate",
-                        new Transform(N("Active Sarcophagus"))
+                    new State("Treasure",
+                        new State("Waiting",
+                            new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                            new PlayerWithinTransition(10, "Idle")
+                            ),
+                        new State("Idle",
+                            new Taunt("Those who damage me may find great treasure, but the gods will not forget this insult!"),
+                            new HpLessTransition(0.99, "Spawning1")
+                            ),
+                        TombJar("Spawning1", "Canopic Jar 1", 45, "Spawning2"),
+                        TombJar("Spawning2", "Canopic Jar 2", 90, "Spawning3"),
+                        TombJar("Spawning3", "Canopic Jar 3", 135, "Spawning4"),
+                        TombJar("Spawning4", "Canopic Jar 4", 180, "Spawning5"),
+                        TombJar("Spawning5", "Canopic Jar 1", 225, "Spawning6"),
+                        TombJar("Spawning6", "Canopic Jar 2", 270, "Spawning7"),
+                        TombJar("Spawning7", "Canopic Jar 3", 315, "Spawning8"),
+                        TombJar("Spawning8", "Canopic Jar 4", 360, null)
                         )
-                    ))
+                    ),
+                new Threshold(0.0001,
+                    new ItemLoot("Potion of Attack", 0.3),
+                    new ItemLoot("Potion of Speed", 0.3),
+                    new ItemLoot("Potion of Defense", 0.3),
+                    new TierLoot(8, ItemType.Armor, 0.08),
+                    new TierLoot(9, ItemType.Armor, 0.08),
+                    new TierLoot(9, ItemType.Weapon, 0.08),
+                    new TierLoot(10, ItemType.Weapon, 0.06),
+                    new TierLoot(4, ItemType.Ring, 0.08)
+                    )
+                )
+            // a canopic jar from the treasure sarcophagus: a scarab inside
+            .Init(E("Canopic Jar 1"), TombJarState(), new ItemLoot("Magic Potion", 0.3), new ItemLoot("Health Potion", 0.3))
+            .Init(E("Canopic Jar 2"), TombJarState(), new ItemLoot("Magic Potion", 0.3), new ItemLoot("Health Potion", 0.3))
+            .Init(E("Canopic Jar 3"), TombJarState(), new ItemLoot("Magic Potion", 0.3), new ItemLoot("Health Potion", 0.3))
+            .Init(E("Canopic Jar 4"), TombJarState(), new ItemLoot("Magic Potion", 0.3), new ItemLoot("Health Potion", 0.3))
+            // A bomb trap goes off under whoever steps on it (TombTrapBlast). Stepping on a switch
+            // starts a countdown that disarms the traps round it; a trap with no switch near is
+            // harmless from the start.
+            .Init(E("Tomb Bomb Trap"),
+                new State(
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true),
+                    new State("armed",
+                        new PlayerWithinTransition(0.8, "blow"),
+                        new EntityNotExistsTransition(N("Tomb Bomb Trap Switch"), 10, "off")
+                        ),
+                    new State("blow",
+                        new TombTrapBlast(),
+                        new Transform(N("Deactivated Tomb Bomb Trap"))
+                        ),
+                    new State("off",
+                        new Transform(N("Deactivated Tomb Bomb Trap"))
+                        )
+                    )
+                )
+            .Init(E("Tomb Bomb Trap Switch"),
+                new State(
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true),
+                    new State("Normal",
+                        new PlayerWithinTransition(1, "5")
+                        ),
+                    new State("5",
+                        new SetAltTexture(1),
+                        new Taunt("5"),
+                        new TimedTransition(1000, "4")
+                        ),
+                    new State("4",
+                        new Taunt("4"),
+                        new TimedTransition(1000, "3")
+                        ),
+                    new State("3",
+                        new Taunt("3"),
+                        new TimedTransition(1000, "2")
+                        ),
+                    new State("2",
+                        new Taunt("2"),
+                        new TimedTransition(1000, "1")
+                        ),
+                    new State("1",
+                        new Taunt("1"),
+                        new TimedTransition(1000, "Suicide")
+                        ),
+                    new State("Suicide",
+                        new Suicide()
+                        )
+                    )
+                )
+            .Init(E("Deactivated Tomb Bomb Trap"),
+                new State(
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true)
+                    )
+                )
+            // the turrets in the middle of a room fire all round
+            .Init(E("Center Tomb Frost Turret"),
+                new State(
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true),
+                    new Shoot(7.2, count: 5, shootAngle: 72, coolDown: Cd(300))
+                    )
+                )
+            .Init(E("Center Tomb Fire Turret"),
+                new State(
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true),
+                    new Shoot(6.4, count: 3, shootAngle: 120, coolDown: Cd(300))
+                    )
+                )
+            .Init(E("Center Tomb Thunder Turret"),
+                new State(
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true),
+                    new Shoot(20, count: 4, shootAngle: 90, coolDown: Cd(300))
+                    )
+                )
             .Init(E("Scarab"),
                 new State(
                     new NoPlayerWithinTransition(7, "Idle"),
@@ -723,6 +844,7 @@ namespace WorldServer.logic
                 )
             .Init(E("Active Sarcophagus"),
                 new State(
+                    new TombBroken(),
                     // three bursts as it opens, then it waits to be broken
                     new State("burst 1",
                         new Flash(0xFFD700, 0.25, 4),

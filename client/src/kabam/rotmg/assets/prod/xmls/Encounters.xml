@@ -38,7 +38,6 @@
          <Speed>30</Speed>
          <LifetimeMS>4000</LifetimeMS>
          <Size>100</Size>
-         <ConditionEffect duration="4">Confused</ConditionEffect>
          <ConditionEffect duration="4">Unstable</ConditionEffect>
       </Projectile>
       <Projectile id="1">

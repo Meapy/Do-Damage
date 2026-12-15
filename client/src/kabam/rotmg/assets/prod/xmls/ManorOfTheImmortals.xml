@@ -84,7 +84,6 @@
 			<Speed>0</Speed>
 			<Size>80</Size>
 			<LifetimeMS>100</LifetimeMS>
-			<ConditionEffect duration="3.6">Confused</ConditionEffect>
 		</Projectile>
 	</Object>
 	<Object type="0x1722" id="Coffin Creature">
@@ -190,7 +189,6 @@
 			<Speed>0</Speed>
 			<Size>80</Size>
 			<LifetimeMS>100</LifetimeMS>
-			<ConditionEffect duration="3.6">Confused</ConditionEffect>
 		</Projectile>
 	</Object>
 	<Object type="0x1725" id="Bat Swarm 2">
@@ -224,7 +222,6 @@
 			<Speed>0</Speed>
 			<Size>80</Size>
 			<LifetimeMS>100</LifetimeMS>
-			<ConditionEffect duration="3.6">Confused</ConditionEffect>
 		</Projectile>
 	</Object>
 	<Object type="0x1727" id="Vampire Bat Swarmer">
@@ -248,7 +245,6 @@
 			<Speed>0</Speed>
 			<Size>80</Size>
 			<LifetimeMS>100</LifetimeMS>
-			<ConditionEffect duration="3">Confused</ConditionEffect>
 		</Projectile>
 	</Object>
 	<Object type="0x1728" id="Nosferatu">

@@ -368,7 +368,6 @@
 			<LifetimeMS>1800</LifetimeMS>
 			<Size>100</Size>
 			<MultiHit />
-			<ConditionEffect duration="1">Confused</ConditionEffect>
 			<ParticleTrail intensity="0.6" lifetimeMS="400">0xA070FF</ParticleTrail>
 		</Projectile>
 		<Projectile id="4">

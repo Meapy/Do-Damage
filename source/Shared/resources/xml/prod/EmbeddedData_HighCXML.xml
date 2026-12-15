@@ -307,7 +307,6 @@
 			<Damage>0</Damage>
 			<Speed>60</Speed>
 			<LifetimeMS>2200</LifetimeMS>
-			<ConditionEffect duration="3">Confused</ConditionEffect>
 		</Projectile>
 	</Object>
 	<Object type="0x0900" id="Shield Orc Key">

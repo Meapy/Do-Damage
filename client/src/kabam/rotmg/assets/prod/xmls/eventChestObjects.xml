@@ -1386,7 +1386,6 @@
          <Speed>65</Speed>
          <Size>100</Size>
          <LifetimeMS>1600</LifetimeMS>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
          <MultiHit/>
       </Projectile>
       <StasisImmune/>
@@ -2878,7 +2877,6 @@
          <Size>100</Size>
          <MultiHit/>
          <PassesCover/>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x4b30" id="Prismimic Summoner">
@@ -3088,7 +3086,6 @@
          <Speed>70</Speed>
          <Size>100</Size>
          <LifetimeMS>1600</LifetimeMS>
-         <ConditionEffect duration="1.5">Confused</ConditionEffect>
          <ParticleTrail/>
       </Projectile>
       <Projectile id="22">
@@ -3473,7 +3470,6 @@
          <Size>80</Size>
          <LifetimeMS>3000</LifetimeMS>
          <MultiHit/>
-         <ConditionEffect duration="1.5">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="34">
          <ObjectId>White Big Spinner</ObjectId>
@@ -3500,7 +3496,6 @@
          <Damage>150</Damage>
          <Speed>60</Speed>
          <LifetimeMS>1800</LifetimeMS>
-         <ConditionEffect duration="2.5">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="38">
          <ObjectId>BB Bunny Blaster</ObjectId>
@@ -4279,7 +4274,6 @@
          <Size>140</Size>
          <MultiHit/>
          <PassesCover/>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="13">
          <ObjectId>Aqua Missile</ObjectId>
@@ -4290,7 +4284,6 @@
          <Frequency>0.95</Frequency>
          <Size>120</Size>
          <FaceDir/>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="14">
          <ObjectId>Yeti Snowball</ObjectId>
@@ -4417,7 +4410,6 @@
          <Size>140</Size>
          <MultiHit/>
          <PassesCover/>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="27">
          <ObjectId>Aqua Missile</ObjectId>
@@ -4428,7 +4420,6 @@
          <Frequency>0.95</Frequency>
          <Size>120</Size>
          <FaceDir/>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="28">
          <ObjectId>Yeti Snowball</ObjectId>
@@ -4555,7 +4546,6 @@
          <Size>140</Size>
          <MultiHit/>
          <PassesCover/>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="41">
          <ObjectId>Aqua Missile</ObjectId>
@@ -4566,7 +4556,6 @@
          <Frequency>0.95</Frequency>
          <Size>120</Size>
          <FaceDir/>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="42">
          <ObjectId>Yeti Snowball</ObjectId>
@@ -4693,7 +4682,6 @@
          <Size>140</Size>
          <MultiHit/>
          <PassesCover/>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="55">
          <ObjectId>Aqua Missile</ObjectId>
@@ -4704,7 +4692,6 @@
          <Frequency>0.95</Frequency>
          <Size>120</Size>
          <FaceDir/>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="56">
          <ObjectId>Yeti Snowball</ObjectId>
@@ -4831,7 +4818,6 @@
          <Size>140</Size>
          <MultiHit/>
          <PassesCover/>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="69">
          <ObjectId>Aqua Missile</ObjectId>
@@ -4842,7 +4828,6 @@
          <Frequency>0.95</Frequency>
          <Size>120</Size>
          <FaceDir/>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object id="RSM Melted Snowman Sand" type="0xb3de">

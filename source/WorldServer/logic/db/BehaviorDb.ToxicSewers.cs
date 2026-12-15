@@ -356,7 +356,7 @@ namespace WorldServer.logic
             new State(
                 new Wander(0.6),
                 new Shoot(10, 5, shootAngle: 20, projectileIndex: 0, coolDown: 1000),
-                new Grenade(3, 30, 4, coolDown: 1000, effect: ConditionEffectIndex.Confused, effectDuration: 3000)
+                new Grenade(3, 30, 4, coolDown: 1000)
                 )
             )
         .Init("DS Goblin Warlock",

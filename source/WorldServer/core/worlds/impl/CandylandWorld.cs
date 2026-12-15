@@ -13,9 +13,10 @@ namespace WorldServer.core.worlds.impl
     /// The Candyland Hunting Grounds, as Exalted Sanctum runs it (its realm/worlds/Candyland.cs,
     /// AGPL-3.0, as this repository). Laid out anew each visit (Shared.terrain.CandylandLayout).
     /// - Each glade but the spawn's and the boss's holds groups of candy creatures on its spots
-    ///   (one kind a group, by weight), and once 20 s have passed with a player within 50 tiles but
-    ///   none in the glade, it adds one on a spot out of sight, replacing its oldest group out of
-    ///   sight when it has one more group than spots.
+    ///   (one kind a group, by weight), and every 20 s without a player in it, it adds one on a spot
+    ///   out of sight, however far the players are (Exalted Sanctum's refill only glades within 50
+    ///   tiles of one). Full, with one more group than spots, a glade within 50 tiles of a player
+    ///   swaps its oldest group out of sight for a new one; one farther off is left as it is.
     /// - Killing a Unicorn, Wishing Troll, Big Creampuff, Rototo or Beefy Fairy brings its boss
     ///   (Gigacorn, Desire Troll, Spoiled Creampuff, MegaRototo, Swoll Fairy) 11 times in 28, once
     ///   a kind while it waits. The bosses come to the Boss glade one at a time: the gnome there
@@ -155,9 +156,8 @@ namespace WorldServer.core.worlds.impl
         private void StepGlade(Glade g, List<Player> players, int dt)
         {
             g.Groups.RemoveAll(x => !x.Members.Any(Here));
-            var near = players.Any(p => Dist(p, g.Room.X + 0.5, g.Room.Y + 0.5) <= ActiveRange);
             var inside = players.Any(p => g.Room.Inside((int)p.X, (int)p.Y));
-            if (!near || inside)
+            if (inside)
             {
                 g.SinceMs = 0;
                 return;
@@ -172,6 +172,9 @@ namespace WorldServer.core.worlds.impl
                 return;
             if (g.Groups.Count >= g.Cap)
             {
+                // swapping groups out only matters where someone may come by soon
+                if (!players.Any(p => Dist(p, g.Room.X + 0.5, g.Room.Y + 0.5) <= ActiveRange))
+                    return;
                 var old = g.Groups.Where(x => !x.Gumball && !x.Members.Any(m => Here(m) && players.Any(p => Dist(p, m.X, m.Y) <= SightRange)))
                     .OrderBy(x => x.Made).FirstOrDefault();
                 if (old == null)

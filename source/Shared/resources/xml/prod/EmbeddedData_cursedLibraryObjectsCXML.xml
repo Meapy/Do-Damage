@@ -436,7 +436,6 @@
          <LifetimeMS>1250</LifetimeMS>
          <Amplitude>1.75</Amplitude>
          <Frequency>0.56</Frequency>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
          <PassesCover/>
          <MultiHit/>
          <FaceDir/>
@@ -449,7 +448,6 @@
          <LifetimeMS>1000</LifetimeMS>
          <Amplitude>1.5</Amplitude>
          <Frequency>0.55</Frequency>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
          <PassesCover/>
          <MultiHit/>
          <FaceDir/>
@@ -462,7 +460,6 @@
          <LifetimeMS>750</LifetimeMS>
          <Amplitude>1.25</Amplitude>
          <Frequency>0.55</Frequency>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
          <PassesCover/>
          <MultiHit/>
          <FaceDir/>
@@ -475,7 +472,6 @@
          <LifetimeMS>500</LifetimeMS>
          <Amplitude>1</Amplitude>
          <Frequency>0.54</Frequency>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
          <PassesCover/>
          <MultiHit/>
          <FaceDir/>

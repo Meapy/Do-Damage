@@ -1050,9 +1050,11 @@ fn nearest_enemy_angle(world: &bsk_world::World, data: &bsk_data::GameData) -> O
         .map(|(dx, dy)| dy.atan2(dx))
 }
 
-/// The HUD's layout for the renderer's size: the compact bar on a phone played by touch.
+/// The HUD's layout for the renderer's size: the compact bar on a phone played by touch, kept
+/// clear of a phone's notch and home bar (`touch::page::safe_insets`).
 fn layout_for((w, h): (u32, u32), touch: bool, px: f32, card_open: bool) -> hud::Layout {
-    let mut lay = if touch { hud::Layout::for_touch(w, h, px) } else { hud::Layout::new(w, h) };
+    let safe = touch::page::safe_insets().map(|v| (v * px).round());
+    let mut lay = hud::Layout::fitted(w, h, safe, touch.then_some(px));
     lay.card_open = card_open;
     lay
 }
@@ -2513,6 +2515,7 @@ impl App {
             size: self.settings.touch_size,
             minimap: (controls && lay.card_over().is_none()).then(|| lay.minimap_box()),
             card: lay.card_over(),
+            safe: lay.safe,
         };
         let out = self.touch.update(now, ctx);
         if let (Some(m), false) = (out.mouse, self.mouse_fixed) {
@@ -3545,7 +3548,7 @@ impl App {
                         self.hud.page = if self.hud.page == hud::Page::Inventory { hud::Page::Backpack } else { hud::Page::Inventory };
                     }
                     Some(Bind::Center) => {
-                        self.settings.centered = !self.settings.centered;
+                        self.settings.toggle_centered(self.touch.on);
                         self.settings.save();
                     }
                     Some(Bind::Stats) => {
@@ -4278,7 +4281,6 @@ impl App {
         }
         let wants_fire = (self.mouse_down && self.hud.drag.is_none()) || wants_fire_scripted;
         let touch_on = self.touch.on;
-        let touch_aim = if touch_on { self.touch.fire_angle().or(self.touch.last_aim.filter(|_| self.autofire)) } else { None };
         let touch_cast = if touch_on { self.touch.ability_target.take() } else { None };
         let assist = self.settings.aim_assist;
         // Over the HUD's boxes (and the interact area while it shows), not the world.
@@ -4320,7 +4322,7 @@ impl App {
                         // world fills the window left of the panel, the player centred in it a
                         // little below the middle, the map scaled to the space (hud::Layout).
                         let scale = lay.map_scale(self.settings.zoom);
-                        let (cx, cy) = lay.camera_point(self.settings.centered);
+                        let (cx, cy) = lay.camera_point(self.settings.centered(touch_on));
                         // on stacked floors, looking at the height we stand at
                         let z = if world.levels.is_some() { view::height_of(world, data, me) } else { 0.0 };
                         let camera = view::Camera::new(me.x + jitter.0, me.y + jitter.1, game.camera_angle, scale, cx, cy).at_height(z).snapped();
@@ -4343,19 +4345,26 @@ impl App {
                                 _ => auto.or(Some(game.camera_angle + (mouse.1 - camera.cy).atan2(mouse.0 - camera.cx))),
                             };
                         }
-                        // By touch: the aim stick's way (autofire keeps the last), nudged onto an
-                        // enemy close to it with aim assist; autofire with nothing aimed yet takes
-                        // the nearest with aim assist.
+                        // By touch: the aim stick's way while it's held, nudged onto an enemy
+                        // close to it with aim assist; autofire without it aims itself, at the
+                        // nearest enemy in range, else the way we last aimed.
                         if touch_on {
                             self.touch.player = (camera.cx, camera.cy);
                             self.touch.tile_px = scale;
+                            self.touch.auto_aim = None;
                             if !scripted_fire {
-                                fire = match touch_aim {
+                                fire = match self.touch.fire_angle() {
                                     Some(a) => {
                                         let a = game.camera_angle + a;
                                         Some(if assist { touch::assist(world, data, a, touch::ASSIST_CONE, touch::ASSIST_RANGE).unwrap_or(a) } else { a })
                                     }
-                                    None if self.autofire && assist => nearest_enemy_angle(world, data),
+                                    None if self.autofire => {
+                                        let target = world.player().and_then(|me| {
+                                            touch::nearest_enemy(world, data, touch::ASSIST_RANGE).map(|(x, y)| (y - me.y).atan2(x - me.x))
+                                        });
+                                        self.touch.auto_aim = target.map(|a| a - game.camera_angle);
+                                        target.or(self.touch.last_aim.map(|a| game.camera_angle + a))
+                                    }
                                     None => None,
                                 };
                             }
@@ -4456,7 +4465,7 @@ impl App {
                         renderer.world_done(filter);
                         let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
                         if let (None, Some(g)) = (&game.dying, &game.grave) {
-                            grave::draw_world(&mut ui, g, lay.camera_point(self.settings.centered), &lay, now);
+                            grave::draw_world(&mut ui, g, lay.camera_point(self.settings.centered(self.touch.on)), &lay, now);
                         }
                         self.signs.draw(&mut ui, world, &camera);
                         self.hall.draw(&mut ui, world, &camera);
@@ -4725,7 +4734,7 @@ impl App {
         if let Phase::Playing(Game { dying: Some(d), .. }) = &self.phase {
             let (w, h) = renderer.size();
             let mut ui = hud::Ui { renderer: &mut *renderer, sprites, data, redrawer: &mut *redrawer, fonts, text: &mut *text };
-            death::draw(&mut ui, d, lay.camera_point(self.settings.centered), (w as f32, h as f32), now);
+            death::draw(&mut ui, d, lay.camera_point(self.settings.centered(self.touch.on)), (w as f32, h as f32), now);
         }
         if let Phase::Playing(Game { crawl: Some(at), crawl_skip, .. }) = &self.phase {
             let (w, h) = renderer.size();

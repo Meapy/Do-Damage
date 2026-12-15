@@ -471,14 +471,93 @@ LOCKER_NOTE = ("The ship is laid out anew each visit: wide halls with cabins off
                "souls when it's low.")
 
 
+MEGAMOTH_NOTE = ("Mama Megamoth trails stunning dust and charges, keeping Mini Megamoths about her; the minis "
+                 "heal the others. At half health she turns untouchable and calls six more: kill them all and she "
+                 "lets out a ring of stunning dust, then fights to the end with turning shotguns.")
+DREADSTUMP_NOTE = ("Dreadstump sleeps, untouchable, until you come near. Below 35% he takes to his spot and calls "
+                   "his cannons, which fire across his room from the walls until he dies; below 25% he is armoured "
+                   "and trades insults with volleys.")
+SEPTAVIUS_NOTE = ("Septavius' ghosts take their places round him: he can't be hurt until every ghost in his room is "
+                  "dead. He rises, untouchable for a moment, at 70% and at 33%, the second time with his own ghosts, "
+                  "whom you must kill before he fights on.")
+STHENO_NOTE = ("Stheno fights in rounds: fanned daggers and bombs on you, bombs in a diamond and a square round "
+               "her, then a turning ring of eyes. Between rounds she can't be hurt and throws out her swarm.")
+
+NEST_NOTE = ("Laid out anew each visit: five rooms from where you arrive to the Killer Bee Queen's "
+             "chamber, and three branches off them. Break the walls sealing the halls out of the first room. "
+             "Soldier Bees call Killer Bees and, below 30%, fly to the nearest Mini Killer Bee Nest to heal; "
+             "eggs break at the first hit into larvae. The Queen wakes when you come near. At 90% she floods "
+             "her room: anyone outside it is brought in, the way in turns to venom and the ring of floor "
+             "round her pool sinks; it all drains when she dies. At a quarter of her health three hives grow "
+             "along the walls: break them below 90% before they hatch Adolescent Beehemoths, which heal her. "
+             "At the end of one branch the Beekeeper's laboratory opens as you come up to it; his computer "
+             "asks for a password once he's dead.")
+
+PARASITE_NOTE = ("Laid out anew each visit: five rooms from where you arrive to the Nightmare Colony's, "
+                 "and three chains of rooms off them, one now and then ending in the treasure room with the "
+                 "Infested Chest. Breakable blockades wall the halls. Barrels stand on their slots: walk into "
+                 "one and it rolls away from you and bursts where it stops or hits a monster, for about 1,000 "
+                 "damage, breaking armour round it, yours too. The colonies can't be hurt until a barrel "
+                 "bursts on them, and shield themselves again at half health; each lights its room as it "
+                 "dies. The Nightmare Colony sleeps in the north wall, shielded, until a barrel bursts on it, "
+                 "then fights in phases to 90, 75, 65, 50, 40, 25 and 15%: fans of shots, shielded again at "
+                 "the start of each until the next barrel; at 90% and 15% the maws beside it pour sweeping "
+                 "rays and bombs fall in threes; at 65% and 40% the maws open and rows of shots march down "
+                 "from the wall. From its first rays the Support below it throws quieting bombs, the faster "
+                 "the fewer colonies are left. Walking up to an obstacle makes it burst.")
+
+THEATRE_NOTE = ("Laid out anew each visit: a run of seven rooms from where you arrive to the Puppet "
+                "Master's stage, with a dozen more off it, joined by short halls blocked with breakable "
+                "walls. Most visits a side room or two holds an Oryx Puppet, a boss of its own that "
+                "can't be hurt below 40% and 25% until it has moved on, and calls four guardian elements "
+                "round it. The Puppet Master's helpers go when he dies.")
+
+DOCKS_NOTE = ("Laid out anew each visit: islands and ships joined by walkways over the sea, from where you "
+              "arrive to Jon Bilgewater's ship, with a booty room and a wreck off to the side. Its chest stays "
+              "shut until the Admirals, Captains and Lieutenants near it are dead. Explosive barrels blow up "
+              "when broken (120 damage round them) and cannons fire along the walkways. The Calamity Crab "
+              "walks from island to island and won't follow you onto a ship. Jon walls off the way back "
+              "below 80% and his ship breaks up as the fight goes on: cracks in the deck fall into the sea, "
+              "and below 60% his parrot Bartholomew must die before he can be hurt again.")
+
+TOMB_NOTE = ("Laid out anew each visit. You arrive in the gods' hall, beside the three statues; from it the "
+             "tomb branches out to five sarcophagi, each guarded by its priests: kill them to open it. Break "
+             "three and the gods wake, Bes first, then Geb and Nut. Mind the bomb traps on the floor: a "
+             "switch nearby disarms the ones round it five seconds after you step on it. One visit in two a "
+             "treasure room takes a sarcophagus's place; hurt its coffin and it throws out canopic jars, a "
+             "scarab in each, before giving up its treasure.")
+
+LIBRARY_NOTE = ("Laid out anew each visit. Avalon the Archivist wakes when you come near and flies between "
+                "the nine squares of her reading room, leaving a Book Bomb on each she leaves: it goes off in a "
+                "blast that silences, then four walls of pages with a gap to slip through. Below 70% she stays "
+                "in the middle throwing books at the squares round her, with fireballs; below 35% she calls "
+                "the Soulless and hops square to square, her armour broken while she flies. Corrupted "
+                "switches wait in the rooms at the ends of the library's branches: step on each. With Avalon dead and every "
+                "switch pressed, the Realm Eye calls you back to the entrance, where a wall burns away and "
+                "the Corruption Phantom rises. It curses and heals whoever is in its room and bombs whoever "
+                "keeps back, calling waves of wisps (it can't be hurt while any is left) before its spiral "
+                "of bolts, spinners and stars. Beat it to free the Eye.")
+
 # what's particular about a dungeon's fight (a row of its card on the Dungeons page)
 DUNGEON_FIGHT_NOTES = {
+    "Forest Maze": MEGAMOTH_NOTE,
+    "Pirate Cave": DREADSTUMP_NOTE,
+    "Undead Lair": SEPTAVIUS_NOTE,
+    "Snake Pit": STHENO_NOTE,
+    "Elder Pirate Cave": DREADSTUMP_NOTE,
+    "Elder Snake Pit": STHENO_NOTE,
     "Manor of the Immortals": MANOR_NOTE,
     "Elder Manor": MANOR_NOTE,
     "Davy Jones' Locker": LOCKER_NOTE,
     "Forbidden Jungle": JUNGLE_NOTE,
     "Elder Jungle": JUNGLE_NOTE,
     "Secluded Thicket": THICKET_NOTE,
+    "Cursed Library": LIBRARY_NOTE,
+    "Tomb of the Ancients": TOMB_NOTE,
+    "Deadwater Docks": DOCKS_NOTE,
+    "Puppet Master's Theatre": THEATRE_NOTE,
+    "The Nest": NEST_NOTE,
+    "Parasite Chambers": PARASITE_NOTE,
     "Elder Davy Jones' Locker": LOCKER_NOTE,
     "Elder Lost Halls": "Late in his second life, below two fifths of it, the Elder Marble Colossus goes back to "
                         "the heart of his hall for his Reckoning: wheels of marble turning one way round him, "
@@ -495,7 +574,7 @@ DUNGEON_FIGHT_NOTES = {
                           "Sentinel turns armoured and spins two spirals round itself, slowing blades one way and "
                           "heavy bolts the other, throwing Blobombs between its swarms. The Twilight Archmage "
                           "throws fire portals as well as ice ones, and after his last blast casts an Eclipse of "
-                          "piercing bolts, confusing blades and firebombs before going round his generators "
+                          "piercing bolts, blades and firebombs before going round his generators "
                           "again. The Forgotten King doesn't die at a tenth of his health: he comes out of "
                           "hiding for a last stand, fire and ice turning round him, with his guardians back at "
                           "his side.",

@@ -11,7 +11,6 @@ pub const STUNNED: u32 = 7;
 pub const BLIND: u32 = 8;
 pub const HALLUCINATING: u32 = 9;
 pub const DRUNK: u32 = 10;
-pub const CONFUSED: u32 = 11;
 pub const STUN_IMMUNE: u32 = 12;
 pub const INVISIBLE: u32 = 13;
 pub const PARALYZED: u32 = 14;
@@ -76,7 +75,8 @@ pub const EFFECTS: [Effect; 62] = [
     e("Blind", &[0x29]),
     e("Hallucinating", &[0x2a]),
     e("Drunk", &[0x2b]),
-    e("Confused", &[0x02]),
+    // Confused, out of the game: the number stays, as the server counts the effects by it
+    e("", &[]),
     e("Stun Immune", &[]),
     e("Invisible", &[]),
     e("Paralyzed", &[0x35, 0x36]),

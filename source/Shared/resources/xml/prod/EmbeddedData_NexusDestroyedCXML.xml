@@ -88,7 +88,6 @@
          <Damage>160</Damage>
          <Speed>105</Speed>
          <LifetimeMS>1200</LifetimeMS>
-         <ConditionEffect duration="5">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="5">
          <ObjectId>Grey Star</ObjectId>

@@ -1358,6 +1358,18 @@
    "h": 16
   },
   {
+   "name": "docksObjects8x8",
+   "file": "kabam/rotmg/assets/custom/images/DocksObjects8x8.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "name": "docksObjects16x16",
+   "file": "kabam/rotmg/assets/custom/images/DocksObjects16x16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
    "name": "elderHeroicTraps8x8",
    "file": "kabam/rotmg/assets/custom/images/ElderHeroicTraps8x8.png",
    "w": 8,
@@ -3270,6 +3282,36 @@
    "dir": "right"
   },
   {
+   "name": "docksChars8x8",
+   "file": "kabam/rotmg/assets/custom/images/DocksChars8x8.png",
+   "mask": null,
+   "w": 8,
+   "h": 8,
+   "sheet_w": 56,
+   "sheet_h": 184,
+   "dir": "right"
+  },
+  {
+   "name": "theatreChars8x8",
+   "file": "kabam/rotmg/assets/custom/images/TheatreChars8x8.png",
+   "mask": null,
+   "w": 8,
+   "h": 8,
+   "sheet_w": 56,
+   "sheet_h": 24,
+   "dir": "right"
+  },
+  {
+   "name": "docksChars16x16",
+   "file": "kabam/rotmg/assets/custom/images/DocksChars16x16.png",
+   "mask": null,
+   "w": 16,
+   "h": 16,
+   "sheet_w": 112,
+   "sheet_h": 160,
+   "dir": "right"
+  },
+  {
    "name": "passSkins16",
    "file": "kabam/rotmg/assets/custom/images/PassSkins16x16.png",
    "mask": null,
@@ -3995,7 +4037,8 @@
   "kabam/rotmg/assets/custom/xmls/BlackBetweenGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/CrucibleGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml",
-  "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml"
+  "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml",
+  "kabam/rotmg/assets/custom/xmls/DeadwaterDocksGrounds.xml"
  ],
  "object_xml": [
   "kabam/rotmg/assets/custom/xmls/CustomItems.xml",
@@ -4110,6 +4153,8 @@
   "kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
   "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
   "kabam/rotmg/assets/custom/xmls/ManorVault.xml",
+  "kabam/rotmg/assets/custom/xmls/DeadwaterDocks.xml",
+  "kabam/rotmg/assets/custom/xmls/PuppetTheatre.xml",
   "kabam/rotmg/assets/custom/xmls/ElysiumObjects.xml",
   "kabam/rotmg/assets/custom/xmls/Realm2Objects.xml",
   "kabam/rotmg/assets/custom/xmls/NexusGardenObjects.xml",

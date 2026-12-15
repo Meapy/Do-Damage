@@ -52,10 +52,7 @@ impl World {
         if has(conditions, condition::PAUSED) {
             return None;
         }
-        let (mut rel_x, mut rel_y) = (input.x, input.y);
-        if has(conditions, condition::CONFUSED) {
-            (rel_x, rel_y) = (-rel_y, -rel_x);
-        }
+        let (rel_x, rel_y) = (input.x, input.y);
         let (mut vx, mut vy) = (0.0, 0.0);
         let mut speed = move_speed(player.stat_int(SPEED_STAT).unwrap_or(0), conditions, self.move_multiplier);
         if self.sink_level > 0 && !has(conditions, condition::SLOWED) {

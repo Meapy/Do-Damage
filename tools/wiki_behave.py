@@ -834,7 +834,7 @@ def effect(v):
 
 
 EFFECT_WORDS = {"ArmorBroken": "Armor Broken", "Bleeding": "Bleeding", "Paralyzed": "Paralyzed", "Stunned": "Stunned",
-                "Slowed": "Slowed", "Weak": "Weak", "Confused": "Confused", "Quiet": "Silenced", "Silenced": "Silenced",
+                "Slowed": "Slowed", "Weak": "Weak", "Quiet": "Silenced", "Silenced": "Silenced",
                 "Blind": "Blind", "Hallucinating": "Hallucinating", "Drunk": "Drunk", "Sick": "Sick", "Dazed": "Dazed",
                 "Petrify": "Petrified", "Petrified": "Petrified", "Curse": "Cursed", "Cursed": "Cursed",
                 "Darkness": "Darkness", "Exposed": "Exposed", "Unstable": "Unstable", "Bleed": "Bleeding"}
@@ -845,7 +845,8 @@ COSMETIC = re.compile(r"^(SetAltTexture|Flash|ChangeSize|Decay|StayAbove|ScaleHP
                       r"Buzz|ApplySetpiece|PlaceMap|OpenGate|Order|OrderOnce|OrderOnDeath|RemoveEntity|"
                       r"RemoveConditionalEffect|Taunt|EncounterCue|CrucibleCue|CrucibleCaches|CacheCharge|SectorChime|"
                       r"Cooldown|Music|Sound|SetNoXp|Suicide|Despawn|RemoveObject|ConditionEffectBehavior|Pet.*|Ally.*|"
-                      r"KeepMinions|WormSegment)$")
+                      r"KeepMinions|WormSegment|FungalFlash|TheatreHold|"
+                      r"RollingBarrel|ColonyLights|ObstacleFuse|RingOnce|NightmareColonyFight)$")
 
 # special attacks the behaviour files share, as a player sees them
 SPECIAL = {
@@ -866,12 +867,23 @@ SPECIAL = {
     "HealGroup": "heals its allies",
     "HealEntity": "heals its allies",
     "RealmHeal": "heals its allies",
+    "HealOthers": "heals its allies",
+    "Broadsides": "has cannons fire across its room from the walls",
+    "ShootRandomDirection": "leaves shots drifting every way",
+    "FungalSlam": "slams the ground round itself",
+    "FungalLob": "lobs bombs beside you",
+    "FungalDash": "dashes at you",
+    "FungalBurst": "fires bursts that turn as they go",
+    "FungalSwing": "fires a fan that opens and closes",
+    "FungalLine": "fires a wall of shots at once",
+    "BlastLeaving": "bursts beside you",
+    "DropObject": "drops bombs",
 }
 
 MOVES = [  # the first that's there says how it moves
     ("Charge", "charges at you"), ("LeapStrike", None), ("Follow", "chases you"), ("NewFollow", "chases you"),
-    ("Protect", None), ("Orbit", None), ("Circle", "circles round"), ("CircleArena", "circles the room"),
-    ("Swirl", None), ("StayBack", "keeps its distance"), ("BackAndForth", "paces back and forth"),
+    ("Protect", None), ("Orbit", None), ("Circle", "circles round"), ("CircleArena", "circles the room"), ("CircleSpawn", "paces round its spot"),
+    ("Swirl", None), ("TangentChase", "darts round you"), ("CircleInPlace", None), ("StayBack", "keeps its distance"), ("BackAndForth", "paces back and forth"),
     ("MoveLine", "moves about the room"), ("MoveTo", "moves about the room"), ("MoveTo2", "moves about the room"),
     ("MoveTo3", "moves about the room"), ("Wander", "wanders"), ("NewWander", "wanders"),
 ]
@@ -1061,7 +1073,7 @@ class Describer:
         for b in everything:
             a = named(b)
             kids = []
-            if b.name in ("TossObject", "TossObject2", "InvisiToss", "SpawnRing", "KeepMinions"):
+            if b.name in ("TossObject", "TossObject2", "InvisiToss", "SpawnRing", "KeepMinions", "KeepChildren", "SpawnAt", "ColonyPairs"):
                 kids = names(a.get("child"))
             elif b.name in ("Spawn", "Reproduce"):
                 kids = names(a.get("children"))

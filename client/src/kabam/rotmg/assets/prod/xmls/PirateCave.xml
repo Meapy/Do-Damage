@@ -28,6 +28,19 @@
 			<Speed>130</Speed>
 			<LifetimeMS>1100</LifetimeMS>
 		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Gold Shot</ObjectId>
+			<Damage>18</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>2000</LifetimeMS>
+		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Cannonball</ObjectId>
+			<Damage>25</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>2750</LifetimeMS>
+			<Size>160</Size>
+		</Projectile>
         
 		
 		

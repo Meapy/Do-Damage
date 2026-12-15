@@ -3973,7 +3973,6 @@
 			<Speed>50</Speed>
 			<Size>100</Size>
 			<LifetimeMS>3000</LifetimeMS>
-			<ConditionEffect duration="3.0">Confused</ConditionEffect>
 		</Projectile>
 		<DisplayId>Elder Snow Bat Mama</DisplayId>
 		<XpBonus>2</XpBonus>
@@ -4120,7 +4119,6 @@
 			<ArmorPiercing />
 			<Damage>104</Damage>
 			<LifetimeMS>1000</LifetimeMS>
-			<ConditionEffect duration="2.0">Confused</ConditionEffect>
 		</Projectile>
 		<XpBonus>2</XpBonus>
 	</Object>
@@ -7022,7 +7020,6 @@
 			<Parametric />
 			<Magnitude>6</Magnitude>
 			<MultiHit />
-			<ConditionEffect duration="2.5">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="7">
 			<ObjectId>Colossal Wheel</ObjectId>
@@ -7085,7 +7082,6 @@
 			<Amplitude>0.25</Amplitude>
 			<Frequency>10</Frequency>
 			<ConditionEffect duration="3">Paralyzed</ConditionEffect>
-			<ConditionEffect duration="4">Confused</ConditionEffect>
 			<MultiHit />
 		</Projectile>
 		<Projectile id="15">
@@ -7139,7 +7135,6 @@
 			<Amplitude>0.25</Amplitude>
 			<Frequency>10</Frequency>
 			<ConditionEffect duration="1.4">Paralyzed</ConditionEffect>
-			<ConditionEffect duration="2">Confused</ConditionEffect>
 			<MultiHit />
 		</Projectile>
 		<Projectile id="21">
@@ -7457,7 +7452,6 @@
 			<Damage>130</Damage>
 			<Speed>80</Speed>
 			<LifetimeMS>1000</LifetimeMS>
-			<ConditionEffect duration="3">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
 			<ObjectId>Oryx Admiral Dagger</ObjectId>
@@ -9026,7 +9020,6 @@
 			<Speed>30</Speed>
 			<LifetimeMS>670</LifetimeMS>
 			<ConditionEffect duration="3">Slowed</ConditionEffect>
-			<ConditionEffect duration="3">Confused</ConditionEffect>
 			<ConditionEffect duration="3">Unstable</ConditionEffect>
 			<Boomerang />
 		</Projectile>
@@ -9159,7 +9152,6 @@
 			<Speed>30</Speed>
 			<Damage>195</Damage>
 			<LifetimeMS>6000</LifetimeMS>
-			<ConditionEffect duration="4">Confused</ConditionEffect>
 			<MultiHit />
 		</Projectile>
 		<XpBonus>2</XpBonus>
@@ -9390,7 +9382,6 @@
 			<Speed>120</Speed>
 			<Damage>65</Damage>
 			<LifetimeMS>1000</LifetimeMS>
-			<ConditionEffect duration="3">Confused</ConditionEffect>
 		</Projectile>
 		<XpBonus>2</XpBonus>
 	</Object>
@@ -10028,7 +10019,6 @@
 			<Damage>65</Damage>
 			<Speed>35</Speed>
 			<LifetimeMS>6000</LifetimeMS>
-			<ConditionEffect duration="1.5">Confused</ConditionEffect>
 			<Size>150</Size>
 		</Projectile>
 		<Projectile id="6">
@@ -11065,7 +11055,6 @@
 			<LifetimeMS>4200</LifetimeMS>
 			<Size>120</Size>
 			<MultiHit />
-			<ConditionEffect duration="3">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="3">
 			<ObjectId>Void Shuriken</ObjectId>
@@ -11196,7 +11185,6 @@
 			<Size>120</Size>
 			<Amplitude>1</Amplitude>
 			<Frequency>2.5</Frequency>
-			<ConditionEffect duration="3">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="16">
 			<ObjectId>Void Spin</ObjectId>

@@ -185,7 +185,7 @@ namespace WorldServer.logic.doomed
     // Doomed Realms condition flag names, mapped to betterSkillys' ConditionEffectIndex by name.
     public enum ConditionEffects
     {
-        Dead, Quiet, Weak, Slowed, Sick, Dazed, Stunned, Blind, Hallucinating, Drunk, Confused, StunImmume,
+        Dead, Quiet, Weak, Slowed, Sick, Dazed, Stunned, Blind, Hallucinating, Drunk, StunImmume,
         Invisible, Paralyzed, Speedy, Bleeding, NotUsed, Healing, Damaging, Berserk, Paused, Stasis, StasisImmune,
         Invincible, Invulnerable, Armored, ArmorBroken
     }

@@ -62,6 +62,9 @@ namespace WorldServer.core.worlds.impl
         public const double StepReach = 9.5;
         // what fills the floor a stage leaves: the moat's lava
         public const string Fill = "Crystal Lava";
+        // the stages that leave lava between their shapes keep solid floor this far out from the
+        // middle (Cored), so a wave is fought there rather than balanced through
+        public const double CoreRadius = 11;
         // the largest a stage may be (inside the moat)
         public const double MaxSize = 29.5;
 
@@ -169,7 +172,7 @@ namespace WorldServer.core.worlds.impl
 
         private const string Lava = "Forge Lava";
         private const string Grate = "Molten Grate";
-        private const string Tide = "Deep Tide";
+        public const string Tide = "Deep Tide";
         private const string Shallows = "Sanctum Shallows";
         private const string Ice = "LH Ice Tile";
         private const string Pond = "Deep Pool";
@@ -194,16 +197,16 @@ namespace WorldServer.core.worlds.impl
         {
             ArenaStage.ShatteredIsles => 26.5,
             ArenaStage.Crossroads => 29.5,
-            ArenaStage.Bloom => 18,
+            ArenaStage.Bloom => 24,
             ArenaStage.TwinMoons => 28,
             ArenaStage.Colonnade => 24,
             ArenaStage.Orbits => 27,
             ArenaStage.Courtyard => 26,
             ArenaStage.MoltenCross => 29.5,
             ArenaStage.TidalRing => 24,
-            ArenaStage.Frostglass => 20,
+            ArenaStage.Frostglass => 23,
             ArenaStage.LavaRivers => 28,
-            ArenaStage.EmberSteps => 22,
+            ArenaStage.EmberSteps => 26,
             ArenaStage.Marsh => 27,
             ArenaStage.GlacierMaze => 25,
             ArenaStage.NarrowHalo => 19.6,
@@ -254,20 +257,20 @@ namespace WorldServer.core.worlds.impl
                     ArenaStage.ShatteredIsles => (rng.Next(5, 8), 0),
                     ArenaStage.Crossroads => (rng.Next(3), 0),
                     ArenaStage.Bloom => (rng.Next(6, 11), 0),
-                    ArenaStage.TwinMoons => (rng.Next(2, 4), 0),
+                    ArenaStage.TwinMoons => (rng.Next(3, 5), 0),
                     ArenaStage.Colonnade => (rng.Next(4, 7), 0),
                     ArenaStage.Orbits => (rng.Next(2, 4), rng.Next(3, 5)),
                     ArenaStage.MoltenCross => (rng.Next(2, 4), 0),
                     ArenaStage.TidalRing => (rng.Next(3, 6), 0),
                     ArenaStage.Frostglass => (rng.Next(7, 10), 0),
                     ArenaStage.LavaRivers => (rng.Next(2, 4), 0),
-                    ArenaStage.EmberSteps => (rng.Next(4, 6), 0),
+                    ArenaStage.EmberSteps => (rng.Next(6, 8), 0),
                     ArenaStage.GlacierMaze => (rng.Next(3, 5), 0),
                     ArenaStage.NarrowHalo => (rng.Next(3, 6), 0),
                     ArenaStage.ShatteredCrown => (rng.Next(3, 6), 0),
                     ArenaStage.Galaxy => (rng.Next(3, 6), 0),
                     ArenaStage.Needle => (rng.Next(3, 7), 0),
-                    ArenaStage.BrokenRim => (rng.Next(3, 6), rng.Next(2, 4)),
+                    ArenaStage.BrokenRim => (rng.Next(3, 6), rng.Next(3, 5)),
                     _ => (0, 0),
                 };
                 switch (s)
@@ -310,15 +313,15 @@ namespace WorldServer.core.worlds.impl
             }
 
             // isles scattered over the floor, each joined to the nearest of those already joined
-            // (a tree from the dais) by a path about 2 wide
+            // (a tree from the dais) by a path about 5 wide
             private void Scatter(Random rng)
             {
-                var nodes = new List<(double X, double Y, double Rad)> { (0, 0, DaisRadius) };
+                var nodes = new List<(double X, double Y, double Rad)> { (0, 0, CoreRadius) };
                 for (var tries = 0; tries < 400 && nodes.Count < 16; tries++)
                 {
-                    var r = 11 + (R - 3 - 11) * Math.Sqrt(rng.NextDouble());
+                    var r = 15 + (R - 4 - 15) * Math.Sqrt(rng.NextDouble());
                     var (x, y) = Polar(r, rng.NextDouble() * 2 * Math.PI);
-                    var rad = 2.3 + 1.2 * rng.NextDouble();
+                    var rad = 4 + 1.5 * rng.NextDouble();
                     if (nodes.All(n => Hyp(n.X - x, n.Y - y) >= n.Rad + rad + 3))
                         nodes.Add((x, y, rad));
                 }
@@ -384,6 +387,12 @@ namespace WorldServer.core.worlds.impl
             return top * (1 - fy) + bottom * fy;
         }
 
+        // the stages made of shapes over the lava, which keep a solid core (CoreRadius)
+        private static bool Cored(ArenaStage s) => s is ArenaStage.ShatteredIsles or ArenaStage.Crossroads
+            or ArenaStage.TwinMoons or ArenaStage.Orbits or ArenaStage.NarrowHalo or ArenaStage.SerpentCoil
+            or ArenaStage.ShatteredCrown or ArenaStage.Galaxy or ArenaStage.Needle or ArenaStage.BrokenRim
+            or ArenaStage.Archipelago;
+
         // what the draw makes of the square (dx, dy) from the middle
         private static Kind Shape(Variant v, int dx, int dy)
         {
@@ -402,11 +411,14 @@ namespace WorldServer.core.worlds.impl
             // the dais, its ring of accent
             if (r <= DaisRadius)
                 return Math.Abs(r - 4.5) < 0.5 ? Kind.Accent : Kind.Floor;
+            // the solid floor round it, its edge picked out
+            if (Cored(v.Stage) && r <= CoreRadius)
+                return Math.Abs(r - (CoreRadius - 0.5)) < 0.5 && Ang(a, Nearest(a, 12)) * r < 0.6 ? Kind.Accent : Kind.Floor;
             switch (v.Stage)
             {
                 case ArenaStage.ShatteredIsles:
                 {
-                    var rad = 4.8 + 1.2 * v.A;
+                    var rad = 6 + 1.5 * v.A;
                     var ring = R - rad;
                     for (var k = 0; k < v.Count; k++)
                     {
@@ -415,18 +427,18 @@ namespace WorldServer.core.worlds.impl
                         var d = Hyp(x - cx, y - cy);
                         if (d <= rad)
                             return d <= 1.5 ? Kind.Accent : Kind.Floor;
-                        // the bridge out to it, 3 wide
-                        if (r < ring - rad + 1 && Ang(a, ka) * r <= 1.5)
+                        // the bridge out to it, 5 wide
+                        if (r < ring - rad + 1 && Ang(a, ka) * r <= 2.5)
                             return Kind.Floor;
                     }
                     return Kind.Sky;
                 }
                 case ArenaStage.Crossroads:
                 {
-                    var w = 3 + v.Count;
+                    var w = 4 + v.Count;
                     if (minor <= w)
                         return minor == 0 && major % 3 == 0 ? Kind.Accent : Kind.Floor;
-                    var inner = R - 4.5 - v.B;
+                    var inner = R - 7 - v.B;
                     if (r >= inner)
                         return Math.Abs(r - (inner + R) / 2) < 0.5 && Ang(a, Nearest(a, 12)) * r < 0.6 ? Kind.Accent : Kind.Floor;
                     return Kind.Sky;
@@ -445,14 +457,14 @@ namespace WorldServer.core.worlds.impl
                 }
                 case ArenaStage.TwinMoons:
                 {
-                    var mr = 7 + 1.5 * v.A;
+                    var mr = 10 + 2 * v.A;
                     for (var k = 0; k < v.Count; k++)
                     {
                         var (cx, cy) = Polar(R - mr, 2 * Math.PI * k / v.Count);
                         var d = Hyp(x - cx, y - cy);
                         if (d <= mr)
                             return Math.Abs(d - (mr - 2)) < 0.5 || d < 1.2 ? Kind.Accent : Kind.Floor;
-                        if (ToSegment(x, y, (0, 0), (cx, cy)) <= 2.5)
+                        if (ToSegment(x, y, (0, 0), (cx, cy)) <= 5)
                             return Kind.Floor;
                     }
                     return Kind.Sky;
@@ -466,17 +478,19 @@ namespace WorldServer.core.worlds.impl
                 }
                 case ArenaStage.Orbits:
                 {
-                    // `Count` rings out to the rim, each joined to what's inside it by `Count2`
-                    // spokes turned their own way
-                    var n = v.Count;
-                    var step = (R - 1.6 - (DaisRadius + 4)) / Math.Max(1, n - 1);
-                    var inside = DaisRadius;
+                    // up to `Count` rings out to the rim, about 5 wide and at least 7 apart (no
+                    // thread of lava between them; where only one fits, one broad band), each
+                    // joined to what's inside it by `Count2` spokes turned their own way
+                    var (first, last) = (CoreRadius + 7, R - 2.4);
+                    var n = Math.Max(1, Math.Min(v.Count, 1 + (int)((last - first) / 7)));
+                    var half = n == 1 ? (last - first) / 2 + 2.4 : 2.4;
+                    var inside = CoreRadius;
                     for (var i = 0; i < n; i++)
                     {
-                        var ring = DaisRadius + 4 + step * i;
-                        if (Math.Abs(r - ring) <= 1.6)
+                        var ring = n == 1 ? (first + last) / 2 : first + (last - first) * i / (n - 1);
+                        if (Math.Abs(r - ring) <= half)
                             return Math.Abs(r - ring) < 0.5 && Ang(a, Nearest(a, 16)) * r < 0.6 ? Kind.Accent : Kind.Floor;
-                        if (r > inside && r < ring && Ang(a, Nearest(a, v.Count2, v.Angles[i].Angle)) * r <= 1.5)
+                        if (r > inside && r < ring && Ang(a, Nearest(a, v.Count2, v.Angles[i].Angle)) * r <= 2.5)
                             return Kind.Floor;
                         inside = ring;
                     }
@@ -538,15 +552,20 @@ namespace WorldServer.core.worlds.impl
                         var amp = 3 + 2.5 * v.B;
                         var wave = amp * Math.Sin(along / (4.5 + 1.5 * v.A) + v.Angles[k].Angle);
                         if (Math.Abs(across - wave) <= 1.3 && r > DaisRadius + 1.5)
-                            return Mod((int)Math.Round(along), 7) == 0 ? Kind.Accent : Kind.Hazard;
+                            return Mod((int)Math.Round(along), 7) <= 1 ? Kind.Accent : Kind.Hazard; // a ford 2 thick
                     }
                     return Kind.Floor;
                 }
                 case ArenaStage.EmberSteps:
                 {
+                    // burning seams round square cells, a stone step over each side's middle (so
+                    // the monsters, who keep off the lava, can cross too)
                     var cell = v.Count + 1;
-                    if (Mod(ix, cell) == 0 || Mod(iy, cell) == 0)
+                    var (sx, sy) = (Mod(ix, cell) == 0, Mod(iy, cell) == 0);
+                    if (sx && sy)
                         return Kind.Hazard;
+                    if (sx || sy)
+                        return Mod(sx ? iy : ix, cell) == cell / 2 ? Kind.Accent : Kind.Hazard;
                     return Mod(ix, cell) == cell / 2 && Mod(iy, cell) == cell / 2 ? Kind.Accent : Kind.Floor;
                 }
                 case ArenaStage.Marsh:
@@ -574,16 +593,16 @@ namespace WorldServer.core.worlds.impl
                 }
                 case ArenaStage.NarrowHalo:
                 {
-                    if (r >= R - 2.6)
-                        return Math.Abs(r - (R - 1.3)) < 0.5 && Ang(a, Nearest(a, 16)) * r < 0.6 ? Kind.Accent : Kind.Floor;
-                    if (Ang(a, Nearest(a, v.Count)) * r <= 1.5)
+                    if (r >= R - 4.5)
+                        return Math.Abs(r - (R - 2.2)) < 0.5 && Ang(a, Nearest(a, 16)) * r < 0.6 ? Kind.Accent : Kind.Floor;
+                    if (Ang(a, Nearest(a, v.Count)) * r <= 2.5)
                         return Kind.Floor;
                     return Kind.Sky;
                 }
                 case ArenaStage.SerpentCoil:
                 {
-                    // a coil out from the dais, its turns `pitch` apart: the road 4 wide, lava on its inner edge
-                    var pitch = 7.5 + 1.5 * v.A;
+                    // a coil out from the dais, its turns `pitch` apart: the road 6 wide, lava on its inner edge
+                    var pitch = 9 + 1.5 * v.A;
                     var turn = (a + Math.PI) / (2 * Math.PI); // 0 to 1 round
                     var best = double.MaxValue;
                     for (var n = 0; n < 4; n++)
@@ -592,9 +611,9 @@ namespace WorldServer.core.worlds.impl
                         if (Math.Abs(off) < Math.Abs(best))
                             best = off;
                     }
-                    if (best >= -1.5 && best <= 2.5)
+                    if (best >= -2.5 && best <= 3.5)
                         return Math.Abs(best - 0.5) < 0.5 && major % 6 == 0 ? Kind.Accent : Kind.Floor;
-                    if (best >= -2.5 && best < -1.5)
+                    if (best >= -3.5 && best < -2.5)
                         return Kind.Hazard;
                     // the road's start, from the dais
                     if (r < DaisRadius + 2 && turn < 0.2)
@@ -604,59 +623,59 @@ namespace WorldServer.core.worlds.impl
                 case ArenaStage.ShatteredCrown:
                 {
                     var n = v.Count;
-                    var outerR = R - 3.2;
-                    var innerR = Math.Max(11, outerR * 0.52);
+                    var outerR = R - 4.5;
+                    var innerR = Math.Max(15.5, outerR * 0.6);
                     var inner = Enumerable.Range(0, n).Select(k => Polar(innerR, Math.PI / n + 2 * Math.PI * k / n)).ToArray();
                     var outer = Enumerable.Range(0, n).Select(k => Polar(outerR, 2 * Math.PI * k / n)).ToArray();
                     foreach (var p in inner.Concat(outer))
                     {
                         var d = Hyp(x - p.X, y - p.Y);
-                        if (d <= 3.2)
+                        if (d <= 4.5)
                             return d <= 0.8 ? Kind.Accent : Kind.Floor;
                     }
                     for (var k = 0; k < n; k++)
-                        if (ToSegment(x, y, (0, 0), inner[k]) <= 0.75
-                            || ToSegment(x, y, inner[k], outer[k]) <= 0.75
-                            || ToSegment(x, y, inner[k], outer[(k + 1) % n]) <= 0.75)
+                        if (ToSegment(x, y, (0, 0), inner[k]) <= 1.5
+                            || ToSegment(x, y, inner[k], outer[k]) <= 1.5
+                            || ToSegment(x, y, inner[k], outer[(k + 1) % n]) <= 1.5)
                             return Kind.Floor;
                     return Kind.Sky;
                 }
                 case ArenaStage.Galaxy:
                 {
-                    // arms curling out from the dais, about 3.6 wide
+                    // arms curling out from the dais, about 7 wide
                     var twist = 0.07 + 0.05 * v.A;
                     for (var k = 0; k < v.Count; k++)
                     {
                         var off = Ang(a, 2 * Math.PI * k / v.Count + twist * (r - DaisRadius)) * r;
-                        if (off <= 1.8)
+                        if (off <= 3.5)
                             return off < 0.5 && Mod((int)Math.Round(r), 4) == 0 ? Kind.Accent : Kind.Floor;
                     }
                     return Kind.Sky;
                 }
                 case ArenaStage.Needle:
                 {
-                    var end = R - 3.5;
+                    var end = R - 5;
                     for (var k = 0; k < v.Count; k++)
                     {
                         var (cx, cy) = Polar(end, 2 * Math.PI * k / v.Count);
                         var d = Hyp(x - cx, y - cy);
-                        if (d <= 3.5)
+                        if (d <= 5)
                             return d <= 1 ? Kind.Accent : Kind.Floor;
-                        if (ToSegment(x, y, (0, 0), (cx, cy)) <= 1.4)
+                        if (ToSegment(x, y, (0, 0), (cx, cy)) <= 3)
                             return Kind.Floor;
                     }
                     return Kind.Sky;
                 }
                 case ArenaStage.BrokenRim:
                 {
-                    var rim = R - 2.2;
-                    if (Math.Abs(r - rim) <= 2.2)
+                    var rim = R - 3;
+                    if (Math.Abs(r - rim) <= 3)
                     {
                         if (v.Angles.Where(g => g.Ring == 0).Any(g => Ang(a, g.Angle) * rim <= 2.5))
                             return Kind.Sky;
                         return Math.Abs(r - rim) < 0.5 && Ang(a, Nearest(a, 20)) * r < 0.6 ? Kind.Accent : Kind.Floor;
                     }
-                    if (r < rim && v.Angles.Where(g => g.Ring == 1).Any(g => Ang(a, g.Angle) * r <= 1.5))
+                    if (r < rim && v.Angles.Where(g => g.Ring == 1).Any(g => Ang(a, g.Angle) * r <= 3))
                         return Kind.Floor;
                     return Kind.Sky;
                 }
@@ -669,7 +688,7 @@ namespace WorldServer.core.worlds.impl
                             return d <= 0.8 ? Kind.Accent : Kind.Floor;
                     }
                     foreach (var (from, to) in v.Links)
-                        if (ToSegment(x, y, from, to) <= 1.0)
+                        if (ToSegment(x, y, from, to) <= 2.5)
                             return Kind.Floor;
                     return Kind.Sky;
                 }

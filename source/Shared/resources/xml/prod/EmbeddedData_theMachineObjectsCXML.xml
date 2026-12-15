@@ -866,7 +866,6 @@
          <Speed>25</Speed>
          <Size>110</Size>
          <LifetimeMS>12000</LifetimeMS>
-         <ConditionEffect duration="0.4">Confused</ConditionEffect>
          <PassesCover/>
       </Projectile>
       <Projectile id="8">
@@ -1509,7 +1508,6 @@
          <Frequency>0.2</Frequency>
          <MultiHit/>
          <Boomerang/>
-         <ConditionEffect duration="1.8">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0xabdc" id="USSouth2">
@@ -2109,7 +2107,6 @@
          <MultiHit/>
          <ArmorPiercing/>
          <Boomerang/>
-         <ConditionEffect duration="0.4">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0xabf0" id="Australia Leap">

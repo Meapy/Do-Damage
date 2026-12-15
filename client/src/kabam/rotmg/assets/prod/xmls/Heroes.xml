@@ -1171,7 +1171,6 @@
 			<Size>80</Size>
 			<LifetimeMS>2000</LifetimeMS>
 			<ConditionEffect duration="4">Sick</ConditionEffect>
-			<ConditionEffect duration="1">Confused</ConditionEffect>
 		</Projectile>
 		<Projectile id="1">
 			<ObjectId>Specter Shot</ObjectId>

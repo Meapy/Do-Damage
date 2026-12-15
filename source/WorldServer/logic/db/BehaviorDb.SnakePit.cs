@@ -7,6 +7,10 @@ namespace WorldServer.logic
 {
     partial class BehaviorDb
     {
+        // Stheno's shots, by projectile
+        private const int SthenoDagger = 0;
+        private const int SthenoEyes = 1;
+
         private _ SnakePit = () => SnakePitBehaviours(Behav(), false);
         private _ ElderSnakePit = () => SnakePitBehaviours(Behav(), true);
 
@@ -25,52 +29,75 @@ namespace WorldServer.logic
                     // the regular dungeon leads to its Elder version half the time
                     new DropPortalOnDeath("Elder Snake Pit Portal", elder ? 0 : 0.5, xAdjustment: 3),
                     new ScaleHP2(20),
+                    // Exalted Sanctum's fight (AGPL-3.0): she wakes when a player comes, then in
+                    // turn: daggers fanned at you with bombs lobbed on you; a rest, untouchable,
+                    // tossing out her swarm; bombs in a diamond and a square round her; another
+                    // rest; a turning ring of eyes with bombs; a rest; and round again.
                     new State("Waiting Player",
-                        new PlayerWithinTransition(20, "Start")
-                        ),
-                    new State("Start",
                         new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new Taunt("Tssss..."),
-                        new TimedTransition(1000, "First Phase")
+                        new PlayerWithinTransition(13, "wake")
                         ),
-                    new State("First Phase",
-                        new Wander(0.3),
-                        new Reproduce(N("Stheno Swarm"), 15, 5, 1500),
-                        new Grenade(3.5, 150, 11, null, 1500, ConditionEffectIndex.Confused, 1000),
-                        new Shoot(2, 3, shootAngle: 15, projectileIndex: 0, coolDown: Cd(1500)),
-                        new HpLessTransition(0.66, "Second Phase Start")
-                        ),
-                    new State("Second Phase Start",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new ReturnToSpawn(0.7, 1),
-                        new Flash(0x008000, 0.5, 3),
-                        new TimedTransition(1500, "Second Phase")
-                        ),
-                    new State("Second Phase",
-                        new Grenade(3.5, 150, 11, null, 1000, ConditionEffectIndex.Confused, 1000),
-                        new Shoot(25, 4, null, 1, 0, 15, coolDown: Cd(250)),
-                        new HpLessTransition(0.33, "Third Phase Start")
-                        ),
-                    new State("Third Phase Start",
-                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                        new Flash(0xFF0000, 0.5, 5),
-                        new TimedTransition(1500, "Third Phase")
-                        ),
-                    new State("Third Phase",
-                        new Shoot(30, 3, shootAngle: 15, projectileIndex: 0, coolDown: Cd(1500)),
-                        new Shoot(25, 4, null, 1, 0, 15, coolDown: Cd(500)),
-
-                        /* 0-90-180-360 */
-                        new Grenade(1.5, 75, 6, _upAngle, 1500, ConditionEffectIndex.Petrify, 1000),
-                        new Grenade(1.5, 75, 6, _downAngle, 1500, ConditionEffectIndex.Petrify, 1000),
-                        new Grenade(1.5, 75, 6, _leftAngle, 1500, ConditionEffectIndex.Petrify, 1000),
-                        new Grenade(1.5, 75, 6, _rightAngle, 1500, ConditionEffectIndex.Petrify, 1000),
-
-                        /* 45 */
-                        new Grenade(1.5, 75, 6, _upAngle - 45, 3000, ConditionEffectIndex.Petrify, 1000),
-                        new Grenade(1.5, 75, 6, _downAngle + 45, 3000, ConditionEffectIndex.Petrify, 1000),
-                        new Grenade(1.5, 75, 6, _leftAngle + 45, 3000, ConditionEffectIndex.Petrify, 1000),
-                        new Grenade(1.5, 75, 6, _rightAngle + 45, 3000, ConditionEffectIndex.Petrify, 1000)
+                    new State("fight",
+                        new Prioritize(
+                            new StayCloseToSpawn(EsWalk(0.35), 1),
+                            new Wander(EsWalk(0.35))
+                            ),
+                        new State("wake",
+                            new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                            new Taunt("Tssss..."),
+                            new TimedTransition(3050, "phase 1")
+                            ),
+                        new State("phase 1",
+                            new Shoot(15, 2, 80, SthenoDagger, coolDown: Cd(615)),
+                            new Shoot(15, 4, 90, SthenoDagger, coolDown: Cd(615)),
+                            new Grenade(2.7, 100, 15, coolDown: Cd(1010)),
+                            new TimedTransition(10000, "rest 1")
+                            ),
+                        new State("rest 1",
+                            new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                            new TossObject(N("Stheno Swarm"), 3, coolDown: 700),
+                            new TimedTransition(2100, "phase 2")
+                            ),
+                        new State("phase 2",
+                            new State("diamond",
+                                new Grenade(2.7, 100, 4, 0, 100000),
+                                new Grenade(2.7, 100, 4, 90, 100000),
+                                new Grenade(2.7, 100, 4, 180, 100000),
+                                new Grenade(2.7, 100, 4, 270, 100000),
+                                new Grenade(2.7, 100, 8, 45, 100000),
+                                new Grenade(2.7, 100, 8, 135, 100000),
+                                new Grenade(2.7, 100, 8, 225, 100000),
+                                new Grenade(2.7, 100, 8, 315, 100000),
+                                new TimedTransition(1400, "square")
+                                ),
+                            new State("square",
+                                new Grenade(2.7, 100, 5.7, 45, 100000),
+                                new Grenade(2.7, 100, 5.7, 135, 100000),
+                                new Grenade(2.7, 100, 5.7, 225, 100000),
+                                new Grenade(2.7, 100, 5.7, 315, 100000),
+                                new Grenade(2.7, 100, 8, 0, 100000),
+                                new Grenade(2.7, 100, 8, 90, 100000),
+                                new Grenade(2.7, 100, 8, 180, 100000),
+                                new Grenade(2.7, 100, 8, 270, 100000),
+                                new TimedTransition(1400, "diamond")
+                                ),
+                            new TimedTransition(9800, "rest 2")
+                            ),
+                        new State("rest 2",
+                            new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                            new TossObject(N("Stheno Swarm"), 3, coolDown: 700),
+                            new TimedTransition(2100, "phase 3")
+                            ),
+                        new State("phase 3",
+                            new ShootTurning(15, 6, 60, SthenoEyes, startAngle: 0, turn: 12, coolDown: Cd(200)),
+                            new Grenade(2.7, 100, 15, coolDown: Cd(1500)),
+                            new TimedTransition(10000, "rest 3")
+                            ),
+                        new State("rest 3",
+                            new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                            new TossObject(N("Stheno Swarm"), 3, coolDown: 700),
+                            new TimedTransition(2100, "phase 1")
+                            )
                         )
                     ),
                 new Threshold(0.01,

@@ -357,7 +357,6 @@
          <MultiHit/>
          <ArmorPiercing/>
          <Boomerang/>
-         <ConditionEffect duration="0.4">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="9">
          <ObjectId>Great Basilisk Tooth</ObjectId>
@@ -505,7 +504,6 @@
          <Size>100</Size>
          <Speed>0</Speed>
          <LifetimeMS>5000</LifetimeMS>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x36a8" id="Adult Basilisk 2">
@@ -602,7 +600,6 @@
          <Size>100</Size>
          <Speed>0</Speed>
          <LifetimeMS>5000</LifetimeMS>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x36a9" id="Adult Basilisk 3">
@@ -699,7 +696,6 @@
          <Size>100</Size>
          <Speed>0</Speed>
          <LifetimeMS>5000</LifetimeMS>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x36aa" id="Adult Basilisk 4">
@@ -796,7 +792,6 @@
          <Size>100</Size>
          <Speed>0</Speed>
          <LifetimeMS>5000</LifetimeMS>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x36ab" id="Adult Basilisk 5">
@@ -893,7 +888,6 @@
          <Size>100</Size>
          <Speed>0</Speed>
          <LifetimeMS>5000</LifetimeMS>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x36ac" id="Adult Basilisk 6">
@@ -990,7 +984,6 @@
          <Size>100</Size>
          <Speed>0</Speed>
          <LifetimeMS>5000</LifetimeMS>
-         <ConditionEffect duration="1">Confused</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x36ad" id="El Dorado">
@@ -1178,7 +1171,6 @@
          <Speed>105</Speed>
          <LifetimeMS>1500</LifetimeMS>
          <Size>100</Size>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
          <Boomerang/>
          <MultiHit/>
       </Projectile>
@@ -1845,7 +1837,6 @@
          <Speed>85</Speed>
          <LifetimeMS>3700</LifetimeMS>
          <Size>100</Size>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
          <Boomerang/>
          <MultiHit/>
       </Projectile>
@@ -1874,7 +1865,6 @@
          <Speed>85</Speed>
          <LifetimeMS>3700</LifetimeMS>
          <Size>100</Size>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
          <Boomerang/>
          <MultiHit/>
       </Projectile>
@@ -1903,7 +1893,6 @@
          <Speed>85</Speed>
          <LifetimeMS>3700</LifetimeMS>
          <Size>100</Size>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
          <Boomerang/>
          <MultiHit/>
       </Projectile>
@@ -1932,7 +1921,6 @@
          <Speed>85</Speed>
          <LifetimeMS>3700</LifetimeMS>
          <Size>100</Size>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
          <Boomerang/>
          <MultiHit/>
       </Projectile>

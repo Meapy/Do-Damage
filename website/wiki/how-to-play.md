@@ -31,7 +31,7 @@ touch. Hold your phone sideways.
 | Touch | What it does |
 |---|---|
 | Thumb on the left of the world | A stick appears under it: move |
-| Drag on the right of the world | Aim and shoot the way you drag. **Auto** keeps shooting the last way |
+| Drag on the right of the world | Aim and shoot the way you drag. **Auto** keeps shooting by itself, at the nearest enemy (or the last way you aimed, with none near) |
 | Ability button (bottom right) | Tap to use your ability ahead of you; drag it to place it, and let go to cast |
 | Potion buttons | Drink a health or magic potion |
 | Tap an item | Click it; tap twice to equip it. Hold it to see its tooltip, then drag it |
@@ -42,8 +42,11 @@ touch. Hold your phone sideways.
 | Drag across the minimap | Turn the view; tap the minimap twice to turn it back |
 | **+** and **−** under the minimap | Zoom the minimap |
 
-Options has a **Touch** tab: when the controls show, their size and opacity, shooting where you
-touch instead of with a stick, **aim assist** (shots find an enemy near your aim), left-handed
+The game fills the whole screen and shows 20 tiles from top to bottom (the **World zoom** slider
+in Options draws them bigger). Playing by touch, you stand low on the screen so more of what's
+ahead shows. Options has a
+**Touch** tab: when the controls show, their size and opacity, **Center on player** (stand in the
+middle instead), shooting where you touch instead of with a stick, **aim assist** (shots find an enemy near your aim), left-handed
 controls and vibration. On an iPhone or iPad, tap **Share**, then **Add to Home Screen**, to play
 fullscreen: the game then opens like an app.
 

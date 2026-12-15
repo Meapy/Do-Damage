@@ -146,7 +146,7 @@ namespace WorldServer.core.resurrection
                         var at = Arena.P(p);
                         var off = a.RandomAngle();
                         for (var k = 0; k < 8; k++)
-                            a.Blast(Arena.At(at, off + k * Math.PI / 4, 3), 1.0, 1300, 1.2, TwilightViolet, ConditionEffectIndex.Confused, 1200);
+                            a.Blast(Arena.At(at, off + k * Math.PI / 4, 3), 1.0, 1300, 1.2, TwilightViolet);
                         a.Later(1300, () => a.Blast(at, 2.4, 1300, 2.0, ShattersBlue, ConditionEffectIndex.Quiet, 1500,
                             landed: () => a.ShootFrom(at, Arena.Sig1, Arena.AngleBetween(at, a.Pos) + Math.PI, 3, Arena.Deg(20))));
                     }

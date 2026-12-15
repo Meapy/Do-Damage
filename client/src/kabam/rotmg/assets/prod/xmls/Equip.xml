@@ -20781,7 +20781,6 @@
 		<Sound>spell/fire_spray</Sound>
 		<ExtraTooltipData>
 			<Keyword>Mistake</Keyword>
-			<EffectInfo name="While Held" description="You're Confused; drains 10 MP a second."/>
 			<EffectInfo name="When Released" when="50 MP" description="Throws the star."/>
 		</ExtraTooltipData>
 		<Projectile>
@@ -20799,7 +20798,7 @@
 		<FameBonus>5</FameBonus>
 		<MpCost>0</MpCost>
 		<MpEndCost>50</MpEndCost>
-		<Activate effect="Confused">ShurikenAbility</Activate>
+		<Activate effect="ManaDeplete">ShurikenAbility</Activate>
 		<MultiPhase/>
 		<feedPower>500</feedPower>
 		<Soulbound/>

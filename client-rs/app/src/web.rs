@@ -94,6 +94,61 @@ pub fn render_scale(scale_factor: f64) -> f64 {
     }
 }
 
+thread_local! {
+    // The safe area's insets and when they were last read (ms): read a few times a second, not
+    // every frame, as reading them asks the page to lay itself out.
+    static SAFE: Cell<([f32; 4], f64)> = const { Cell::new(([0.0; 4], f64::NEG_INFINITY)) };
+}
+
+/// The screen's edges kept clear, in CSS pixels (left, top, right, bottom): a phone's notch,
+/// rounded corners and home bar, as the page's `#safe` element is padded
+/// (`env(safe-area-inset-*)`). The canvas fills the whole screen; the game keeps its HUD inside.
+pub fn safe_insets() -> [f32; 4] {
+    let now = js_sys::Date::now();
+    let (last, at) = SAFE.with(|c| c.get());
+    if now - at < 250.0 {
+        return last;
+    }
+    let read = || -> Option<[f32; 4]> {
+        let w = web_sys::window()?;
+        let el = w.document()?.get_element_by_id("safe")?;
+        let style = w.get_computed_style(&el).ok()??;
+        let px = |side: &str| style.get_property_value(&format!("padding-{side}")).ok().and_then(|v| v.trim_end_matches("px").trim().parse::<f32>().ok()).unwrap_or(0.0).max(0.0);
+        Some([px("left"), px("top"), px("right"), px("bottom")])
+    };
+    let insets = one_notch(read().unwrap_or([0.0; 4]), turned());
+    SAFE.with(|c| c.set((insets, now)));
+    insets
+}
+
+/// What's kept clear of the side away from the notch: its rounded corners.
+const CORNER_PX: f32 = 16.0;
+
+/// An iPhone held sideways keeps both sides as clear as the notch's, but the notch is on one of
+/// them: the other keeps only its corners clear, giving the space to the bar and the world.
+/// `turned`: how far the screen is turned (degrees, 90 the notch on the left), when known.
+fn one_notch(mut i: [f32; 4], turned: Option<i32>) -> [f32; 4] {
+    if i[0] > CORNER_PX && (i[0] - i[2]).abs() < 1.0 {
+        match turned.map(|a| a.rem_euclid(360)) {
+            Some(90) => i[2] = CORNER_PX,
+            Some(270) => i[0] = CORNER_PX,
+            _ => {}
+        }
+    }
+    i
+}
+
+/// How far the screen is turned from upright (`screen.orientation.angle`, else Safari's older
+/// `window.orientation`), looked up so a browser without either is no error.
+fn turned() -> Option<i32> {
+    use wasm_bindgen::JsValue;
+    let w = web_sys::window()?;
+    let get = |o: &JsValue, k: &str| js_sys::Reflect::get(o, &JsValue::from_str(k)).ok().filter(|v| !v.is_undefined() && !v.is_null());
+    let screen = get(&w, "screen");
+    let angle = screen.and_then(|s| get(&s, "orientation")).and_then(|o| get(&o, "angle")).or_else(|| get(&w, "orientation"));
+    angle.and_then(|a| a.as_f64()).map(|a| a as i32)
+}
+
 /// Whether the page may go fullscreen (an iPhone's can't; installed to the home screen it
 /// already is).
 pub fn can_fullscreen() -> bool {

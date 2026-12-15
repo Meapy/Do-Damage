@@ -37,7 +37,7 @@ server messages it handles (`GameServerConnection.mapMessages`), the account ser
 | World, walls, objects, ground, 3D | `Map`, `Square`, objects | Done |
 | Particles and effects (`ShowEffect`, hit sparks, death bursts, flashes, camera shake) | `particles/*` | Done |
 | Objects' own effects (`<Effect>`: custom particles, XML particles, circles, explosions, fountains, vents, vortexes, sky beams, hearts, snowflakes) | `ParticleEffect.fromProps` | Done |
-| Condition effects: icons over players and monsters; grey (paused, stasis, petrified), red (cursed), faint (invisible), low-health pulse; the world blurred (drunk), dark (blind) or grey (paused); hallucinating, confused, unstable, paralyzed | `ConditionEffect`, `Map.getFilterIndex`, `Player.getTexture` | Done |
+| Condition effects: icons over players and monsters; grey (paused, stasis, petrified), red (cursed), faint (invisible), low-health pulse; the world blurred (drunk), dark (blind) or grey (paused); hallucinating, unstable, paralyzed (Confused is out of the game) | `ConditionEffect`, `Map.getFilterIndex`, `Player.getTexture` | Done |
 | Other players' names (party, guild and chosen-name colours, rank star); realm portals' names and player counts | `Player.drawName`, `Portal.draw` | Done |
 | Area attacks (`Aoe`) | `onAoe` | Done (the server applies the damage; the client draws the blast) |
 | Shooting, abilities, hits | `Player`, `Projectile` | Done |

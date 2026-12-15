@@ -672,7 +672,6 @@
          <Speed>30</Speed>
          <Size>80</Size>
          <LifetimeMS>4000</LifetimeMS>
-         <ConditionEffect duration=".8">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="3">
          <ObjectId>EH Red Ball</ObjectId>
@@ -682,7 +681,6 @@
          <LifetimeMS>1500</LifetimeMS>
          <MultiHit/>
          <ArmorPiercing/>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
          <ConditionEffect duration="5">Armor Broken</ConditionEffect>
       </Projectile>
    </Object>
@@ -862,7 +860,6 @@
          <Speed>40</Speed>
          <Size>100</Size>
          <LifetimeMS>5000</LifetimeMS>
-         <ConditionEffect duration="3">Confused</ConditionEffect>
          <ArmorPiercing/>
       </Projectile>
       <Projectile id="1">
@@ -872,7 +869,6 @@
          <Size>120</Size>
          <LifetimeMS>3875</LifetimeMS>
          <Boomerang/>
-         <ConditionEffect duration=".6">Confused</ConditionEffect>
          <ArmorPiercing/>
       </Projectile>
    </Object>
@@ -943,7 +939,6 @@
          <Speed>50</Speed>
          <Size>120</Size>
          <LifetimeMS>3500</LifetimeMS>
-         <ConditionEffect duration="3">Confused</ConditionEffect>
          <ArmorPiercing/>
       </Projectile>
       <Projectile id="4">
@@ -952,7 +947,6 @@
          <Speed>70</Speed>
          <Size>120</Size>
          <LifetimeMS>3500</LifetimeMS>
-         <ConditionEffect duration="3">Confused</ConditionEffect>
          <ArmorPiercing/>
       </Projectile>
    </Object>
@@ -1373,7 +1367,6 @@
          <Damage>150</Damage>
          <Speed>60</Speed>
          <LifetimeMS>1800</LifetimeMS>
-         <ConditionEffect duration="2.5">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="1">
          <ObjectId>BB Bunny Blaster</ObjectId>
@@ -1394,14 +1387,12 @@
          <Damage>150</Damage>
          <Speed>60</Speed>
          <LifetimeMS>2000</LifetimeMS>
-         <ConditionEffect duration="2.5">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="4">
          <ObjectId>BB Egg Cannon 1</ObjectId>
          <Damage>150</Damage>
          <Speed>60</Speed>
          <LifetimeMS>2200</LifetimeMS>
-         <ConditionEffect duration="2.5">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="5">
          <ObjectId>BB Bunny Blaster</ObjectId>
@@ -1889,7 +1880,6 @@
          <Size>100</Size>
          <LifetimeMS>3000</LifetimeMS>
          <MultiHit/>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="1">
          <ObjectId>Puppet Purple Wheel</ObjectId>
@@ -1900,7 +1890,6 @@
          <Amplitude>0.6</Amplitude>
          <Frequency>1</Frequency>
          <MultiHit/>
-         <ConditionEffect duration="2">Confused</ConditionEffect>
       </Projectile>
       <Projectile id="2">
          <ObjectId>Pink Swipe</ObjectId>
