@@ -78,7 +78,8 @@
 //!   and the tip of his lyre-bow glinting as he keeps time.
 //!
 //! The First White Star (the Paladin's, given to the first white star, tools/draw_white_star_skin.py):
-//! a pale marble light under him ringed in gold, and a white star glinting over his helm.
+//! the white star turning on the ground under him in a ring of gold on pale light, small stars
+//! rising off him, and stars left glinting where he stepped.
 
 use bsk_render::{Renderer, Tint};
 use std::collections::{HashMap, VecDeque};
@@ -376,6 +377,19 @@ impl Pen<'_> {
             let a1 = from + (to - from) * (i + 1) as f32 / n as f32;
             self.tri([at(a0, k0), at(a0, k1), at(a1, k1)], rgb, a);
             self.tri([at(a0, k0), at(a1, k1), at(a1, k0)], rgb, a);
+        }
+    }
+
+    /// A five-pointed star `r` across from its middle, `flat` as high as it is wide (1 upright,
+    /// less lying on the ground), turned by `turn`.
+    pub(crate) fn star(&mut self, x: f32, y: f32, r: f32, flat: f32, turn: f32, rgb: u32, a: f32) {
+        let at = |i: usize| {
+            let k = if i % 2 == 0 { r } else { r * 0.42 };
+            let ang = turn - PI / 2.0 + i as f32 * PI / 5.0;
+            [x + k * ang.cos(), y + flat * k * ang.sin()]
+        };
+        for i in 0..10 {
+            self.tri([[x, y], at(i), at(i + 1)], rgb, a);
         }
     }
 
@@ -740,9 +754,21 @@ pub fn ground(r: &mut Renderer, w: &Wearer, trails: &Trails, to_screen: &dyn Fn(
             p.line([nx + 0.035 * t, ny], [nx + 0.035 * t, ny - 0.14 * t], 0.016 * t, 0xFFE8A0, 0.75);
         }
         SkinLook::WhiteStar => {
-            // a pale marble light under him, a thin ring of gold round it
-            p.glow(x, y, 0.55 * t, 0.23 * t, 0xF4F6FF, 0.12 + 0.03 * (ms * 0.0015).sin());
-            p.band(x, y, 0.5 * t, 0.21 * t, 0.9, 1.0, 0.0, TAU, 0xFFD870, 0.22);
+            // stars left where he stepped, shrinking as they fade
+            for (mx, my, age, left) in trails.marks(w.id, now) {
+                let [sx, sy] = to_screen(mx, my);
+                let side = if left { -0.1 } else { 0.1 };
+                let (cx, cy, fade) = (sx + side * tile, sy + 0.3 * side * tile, 1.0 - age);
+                p.glow(cx, cy, 0.16 * tile, 0.08 * tile, 0xFFD870, 0.4 * fade);
+                p.star(cx, cy, 0.11 * tile * (0.4 + 0.6 * fade), 0.55, 0.4, 0xFFF0B0, fade);
+            }
+            // pale marble light, a double ring of gold, and the white star turning slowly in it
+            let breath = 0.5 + 0.5 * (ms * 0.0018).sin();
+            p.glow(x, y, 0.7 * t, 0.3 * t, 0xF4F6FF, 0.2 + 0.06 * breath);
+            p.band(x, y, 0.58 * t, 0.25 * t, 0.94, 1.0, 0.0, TAU, 0xFFD060, 0.6);
+            p.band(x, y, 0.58 * t, 0.25 * t, 0.84, 0.87, 0.0, TAU, 0xFFE9A0, 0.35);
+            p.star(x, y, 0.5 * t, 0.43, ms * 0.0005, 0xFFC040, 0.85);
+            p.star(x, y, 0.42 * t, 0.43, ms * 0.0005, 0xFFFFFF, 0.7 + 0.25 * breath);
         }
         SkinLook::Warden | SkinLook::Hermit | SkinLook::Harlequin => {}
     }
@@ -1337,10 +1363,15 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
             p.twinkle(x + 0.36 * t, y - 0.95 * t, 0.07 * t * (0.4 + tw), 0xFFE8A0, 0.3 + 0.6 * tw);
         }
         SkinLook::WhiteStar => {
-            // a white star glinting over his helm, now and then
-            let k = (ms / 2400.0).fract();
-            let tw = (1.0 - (k * 4.0).min(1.0)).powi(2);
-            p.twinkle(x, y - 1.15 * t, 0.09 * t * (0.3 + tw), 0xFFFFFF, 0.2 + 0.75 * tw);
+            // small stars rising off him from the ring, turning as they go
+            for i in 0..5u32 {
+                let (ph, c) = cycle(now, i, 2600);
+                let sx = x + (h(i, c) - 0.5) * 1.05 * t;
+                let sy = y - (0.1 + 1.0 * ph) * t;
+                let a = (ph * PI).sin();
+                p.glow(sx, sy, 0.07 * t, 0.07 * t, 0xFFE8B0, 0.35 * a);
+                p.star(sx, sy, (0.028 + 0.02 * h(i + 9, c)) * t * (0.5 + 0.5 * a), 1.0, ph * 2.0 + i as f32, if i % 2 == 0 { 0xFFFFFF } else { 0xFFE080 }, 0.95 * a);
+            }
         }
     }
 }

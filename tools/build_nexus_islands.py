@@ -176,11 +176,11 @@ COURT = (153, 88, 169, 100)
 # plinth is three squares across: the squares round its middle are blocked. Far back in the court:
 # the leaderboards' cards float over the world, and nearer than five squares they cover the statue
 # at some camera angle (the default one, for the Crucible's)
-WHITE_STAR = (158, 97)
+WHITE_STAR = (159, 97)                # halfway between the two leaderboards
 SAMURAI = (151, 88)                  # out on the meadow, greeting those who come over the bridge
 HERALD = (166, 92)
 LEADERBOARD = (162, 92)
-CRUCIBLE_LEADERBOARD = (155, 92)     # the Crucible's, west of the Arena's (far enough that the signs over them don't overlap)
+CRUCIBLE_LEADERBOARD = (156, 92)     # the Crucible's, west of the Arena's (far enough that the signs over them don't overlap)
 # the pet pen east of the court (PetPen.cs): packed earth in a bamboo fence, its gate west towards
 # the Warcaller and the Herald, the Pen Keeper outside it; pets come and go on its floor
 PEN = (174, 89, 188, 99)

@@ -29,8 +29,8 @@ letters, the white star itself turning over his head. The court's samurai statue
 outside it, by the path in from the bridge.
 
 Shoop also wears the statue: **The First White Star** is a Paladin skin of it come to life, a
-marble knight in a T-visored helm with a gilded crest and greatsword, standing in a ring of gold
-light with a star glinting over his helm. It isn't sold, only given.
+knight in a T-visored helm with a gilded crest, the white star turning in a ring of gold under
+him. His greatsword cuts an arc of golden light, and stars glint where he steps. It isn't sold, only given.
 
 ## The shops
 

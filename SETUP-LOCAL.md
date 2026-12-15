@@ -772,7 +772,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   The Hall of Champions' statues now face out (`Sprites::front_row`): they showed the champions'
   backs before.
   `NexusPlaces` marks it on the minimap (class `Monument`). Another monument is another object of
-  that class with its own name. Moved back to (158, 97) on 2026-12-15 (2.7.6): the leaderboards'
+  that class with its own name. Moved back to (159, 97), halfway between the leaderboards (the Crucible's now at (156, 92)), on 2026-12-15 (2.7.6): the leaderboards'
   cards float over the world and covered it at the default camera angle, so keep them five squares
   from it; the weapon racks behind it went to the court's west edge.
 - **Exclusive skins, and the First White Star** (2026-12-15, 2.7.5; `tools/draw_white_star_skin.py`):
@@ -782,9 +782,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   after `TakeBackGivenSkins`; an account that has it is left alone, so take the tag out before
   taking a skin back by hand). The first: **The First White Star** (0xE2F0, `WhiteStarSkin.xml`
   in both XML folders, sheet `WhiteStarSkin16x16.png` registered as `whiteStarSkin16`), a 16 by
-  16 Paladin skin of the White Star Monument's knight, drawn the Realm Pass skins' way, given to
-  Shoop (account 451) and, from 2.7.6, Pillow (account 6; `GIVEN_TO` in the tool); its `<SkinLook>whitestar</SkinLook>` (auras.rs) is a pale light ringed in
-  gold under him and a star glinting over his helm. `bsk-bot --skin <0x type>` makes its new
+  16 Paladin skin of the White Star Monument's knight (its moving frames redone for 2.7.6, posed from parts of the standing drawing; every way
+  he faces strikes two frames wide), given to
+  Shoop (account 451) and, from 2.7.6, Pillow (account 6; `GIVEN_TO` in the tool); its `<SkinLook>whitestar</SkinLook>` (auras.rs) is the
+  white star turning in a ring of gold under him, small stars rising off him and left in his steps. `bsk-bot --skin <0x type>` makes its new
   character in a skin.
 - **The Adept reworked: the arcane quill** (2026-12-12, 2.7.4; `Player.Glyph.cs`,
   `tools/draw_adept.py`, the Rust client's `particles/glyph.rs`): the Adept (0xD251) had a Wizard's

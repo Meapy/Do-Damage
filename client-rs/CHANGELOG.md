@@ -15,7 +15,8 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ## Unreleased
 
 ### Game
-- **The First White Star's statue stands clear:** it moved back in the Arena court, so the records' signs no longer cover it.
+- **The First White Star's statue stands clear:** it moved back in the Arena court, centred between the Arena's and the Crucible's records, so their signs no longer cover it.
+- **The First White Star skin moves like a champion:** his stone cape is fuller, with folds and a scalloped gold hem, and he marches with his arms swinging and the cape flying, and heaves his greatsword overhead before cutting an arc of golden light. The white star turns in a ring of gold under him, and stars glint where he steps.
 
 ## 2.7.5 (2026-12-15)
 
