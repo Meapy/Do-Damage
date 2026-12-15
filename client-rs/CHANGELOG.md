@@ -12,7 +12,7 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
-## Unreleased
+## 2.7.5 (2026-12-15)
 
 ### Game
 - **The First White Star:** a marble statue of Shoop, the first player to earn the white star (every class quest of every class), now stands in the middle of the Arena court: a 3D knight in a crested helm and cape with a white star on his chest, both hands on a gilded greatsword, on a stepped marble plinth with SHOOP and FIRST WHITE STAR in raised gold letters, the white star turning over his head. The court's samurai statue moved out beside the path in. Shoop also gets **The First White Star**, a Paladin skin of the statue come to life (a marble knight with a gilded greatsword, a ring of gold light under him); it isn't sold.

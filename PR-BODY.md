@@ -1,4 +1,4 @@
-Release 2.7.5: phone autofire aims at the nearest enemy, phones fill the whole screen and show more of the world, the Arena's stages leave far less lava, which now burns monsters too, death replays show you in the blast that hit you, and a statue of Shoop, the first white star, in the Arena court, with a skin of it for him. Deploys the client, the account server and the world server; nobody is disconnected.
+Release 2.7.5: nine dungeons remade, eight of them laid out anew each visit (the Cursed Library, the Puppet Master's Theatre, the Deadwater Docks, the Tomb of the Ancients, the Nest, the Magic Woods, the Mad Lab, the Parasite Chambers, and the Crawling Depths on a new map), fuller boss fights, Arena stages with far less lava, which now burns monsters too, phones that fill the whole screen and autofire that aims at the nearest enemy, death replays that show you in the blast that hit you, and a statue of Shoop, the first white star, in the Arena court, with a skin of it for him. Deploys the client, the account server, the world server and the website; nobody is disconnected.
 
 ## For players
 
@@ -221,3 +221,4 @@ The account server, the world server and the client together. **Redis: the accou
 - Touch camera: `cargo test -p bsk-client` passes. Not tried on a phone yet.
 - Full screen: `cargo test -p bsk-client` passes and the wasm build checks; on the iso stack, `--touch --size 852x393 --safe 59,0,59,21` and `59,0,16,21` shots in the Nexus show the bar, buttons, burger, chat and keys inside the insets, 20 tiles tall. Not tried on a real iPhone: which side `screen.orientation.angle` puts the notch on is from the spec, unconfirmed.
 - Replays: `cargo test -p bsk-client replay` passes (a new test of `lead_at`); `lines_up_a_saved_replay` on #113 (`/fame/replay saved=113`) prints him 1.13 tiles from the killing bolt's centre as it lands, where he was 2 out before. Not watched in the client.
+- The whole release: the server suite (821), `cargo test --workspace`, the server solution and the site (version 2.7.5) build.
