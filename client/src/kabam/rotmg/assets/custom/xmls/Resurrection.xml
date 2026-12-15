@@ -1168,6 +1168,19 @@
 			<Speed>130</Speed>
 			<LifetimeMS>1100</LifetimeMS>
 		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Gold Shot</ObjectId>
+			<Damage>23</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>2000</LifetimeMS>
+		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Cannonball</ObjectId>
+			<Damage>32</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>2750</LifetimeMS>
+			<Size>160</Size>
+		</Projectile>
 		<XpBonus>2</XpBonus>
 		<Effect color="0x7DFFCF" color2="0x148C5E" rate="10" minRadius="1.12" maxRadius="3.86" speed="0.05" rise="0.6" life="1.8" lifeVariance="0.45" size="5" zOffset="0.3">Souls</Effect>
 		<ParalyzeImmune />

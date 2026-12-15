@@ -36,7 +36,9 @@ dotnet test source\Tests                                                        
   on failure: `if (!cond) Assert.Fail(...)`.
 - **Floor shapes** (the Arena's stages, `ArenaStages`): `BSK_STAGE_DUMP=<folder> dotnet test Tests
   --filter ArenaSeason3` writes three draws of each stage as text (`.` floor, `~` lava, `P`
-  pillar...): read it before a run in game, which shows only what's on screen. Every draw is
+  pillar...) and `summary.txt`, each stage's share of standable floor where monsters spawn (the
+  tests hold every draw to 45%, 40% in tier 3) and how much of the floor monsters reach while
+  keeping off the lava (95%: shut seams trap them, `DoomedBattleArena.Lava.cs`): read it before a run in game, which shows only what's on screen. Every draw is
   turned, sized and counted by its seed, so a shape fine in one draw can break in another: the
   tests check 24 draws of each, and a failure names the `<stage>:<seed>` to dump.
 - **A real death on a test stack:** a `/spawn`ed monster's kill is a "got rekt" (a gravestone, no
@@ -126,13 +128,47 @@ dotnet test source\Tests                                                        
   in `.Init(E("..."))`: a local constant there hides the monster's fight and loot.
 - **Porting Exalted Sanctum's behaviours:** its speeds aren't ours. It moves 5.55 x + 0.74 tiles
   a second for every movement; our `Follow`, `Wander`, `StayBack` and `Protect` move 5 x, and
-  `Charge` and `Orbit` x. Their `Reproduce` spawns with players near, ours doesn't (use `Spawn`).
+  `Charge` and `Orbit` x (`EsWalk` and `EsTps` in `BehaviorDb.EsSpeeds.cs`). Their `Reproduce`
+  spawns with players near, ours doesn't (use `Spawn`). The wiki reads one constant per
+  declaration: write a boss's projectile constants one to a line. A boss with an Empowered form
+  that gains projectiles needs them in `Resurrection.xml` too; don't rerun
+  `tools/build_resurrection.py` for that: its output has moved on (community sprites, new relics).
   The Candyland (`CandylandWorld`) logs `[Candyland <id>]` lines (seed, each boss it calls, the
   Cupcake, the end). `/dungeon Candyland` then `/killall Unicorn` and the other kin call bosses
   quickly. Some of its glades' spots are in the shallow ponds (Candy Water is walkable).
-- **Boss fights in the vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers, then
+  The Cursed Library (`CursedLibraryWorld`) logs `[Cursed Library <id>]` lines (seed, each switch
+  pressed, Avalon's and the Phantom's deaths). `/tq` takes an object's id, not its name (`/tq
+  Library Avalon the Archivist`), and goes to the nearest: `/tq Library Corruption Trigger` said
+  again and again presses every switch in turn, as a pressed switch loses its trigger. A world's
+  `Init` runs before the map's objects join (they wait in `PendingEntities` until the first tick):
+  look there for what the map placed. The Tomb (`TombWorld`) logs `[Tomb <id>]` lines (seed and
+  shape, each sarcophagus broken, the gods waking, the end): `/tq Inactive Sarcophagus`, `/smite
+  15 99999` (its priests), then `/smite 6 99999` once it opens, three times, wakes the gods.
+  The Docks (`DocksWorld`) log `[Docks <id>]` lines, Jon's, Bartholomew's and the crab's deaths
+  among them. A monster reaches `World.LeaveWorld` already marked `Dead`: don't skip dead ones
+  there. `/smite` hurts monsters only, not breakable objects (the Docks' barrels).
+  The Theatre (`TheatreWorld`) logs `[Theatre <id>]` lines (seed, treasure rooms, the Puppet
+  Master's and Oryx Puppets' deaths). Not every visit has an Oryx Puppet (`/tq Oryx Puppet` then
+  says there is none): fight one in a `/vault` with `/spawn Oryx Puppet`. A smite that takes a
+  boss from above its last mark straight to nothing skips its dying state (and its last words).
+  The Nest (`NestWorld`) logs `[Nest <id>]` lines (seed, the Queen's phases, the flood and drain, the laboratory, the Beekeeper's phases); `/nest` gives
+  its spots, `/nest lab` opens the laboratory and goes there, `/nest seals` breaks the seals.
+  The ground under its seals (`EH Secret Floor`) is NoWalk, so a reach test walks it only with
+  the seals broken. A floor object only protects from ground damage when its XML is `Static`:
+  the server checks the tile's object and the Rust client only counts static ones.
+- **Boss fights in the vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers (by object id, or
+  part of one: a display name that isn't, such as `Mushroom Berserker` for `GC Mushroom Charger
+  Leader`, says "Unknown entity!"), then
   `/smite <radius> <damage>` lines (the bot's `--say`, 3 s apart) to push it through its phases;
-  `/killall <name>` (vault only) reports how many are left. A monster that has left its world
+  `/killall <name>` (vault only) reports how many are left. A boss a barrel must wake (the
+  Parasite Chambers' Nightmare Colony): `/spawn pD Boss` then `/spawn pD Barrel` on the bot, which
+  touches the barrel; it rolls into the boss, and comes back to break each new shield. `/smite`
+  hits everything in its radius, a boss's shields and parts too: smiting the Son of Arachna also
+  breaks her giant egg sacs, which moves her fight on; `/tppos 27 45` stands by her. A boss that's a
+  quest (the Fountain Spirit) in a dungeon laid out anew: `/tq` takes you to her. A dungeon's
+  boss may come Epic or Legendary, with two or three times the health: smite by a share of her
+  health, not a number from an earlier run. The Horrific Creation can be hurt only as a pet (its leap landing in a green vat), so a smite "hits" it for nothing; spawn it by you (`/spawn Horrific Creation`) to watch it fight. `BehaviorDb.InitGameData` is there only while the
+  behaviours load: in a tick, use `host.GameServer.Resources.GameData`. A monster that has left its world
   keeps its `World`: `LeaveWorld` only marks it `Dead`, so a check that something is gone must
   read `Dead` too (`FightShots.Gone`), or a phase waiting on it never ends.
 - **Logs:** `build/live/<slot>/logs/wServer/<date>/info.txt` and `error.txt` (`build/iso<N>/` on a

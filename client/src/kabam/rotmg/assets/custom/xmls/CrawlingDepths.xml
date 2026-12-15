@@ -1,0 +1,891 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Crawling Depths as Exalted Sanctum remade it (AGPL-3.0): their grounds, walls, webs, new
+     spiders and shots, on our sheets drawn from theirs by tools/draw_crawling.py. The world is
+     CrawlingDepthsWorld; our spiders, sacs and Son of Arachna are in EpicSpiderDen.xml. -->
+<Objects>
+	<Object type="0x25f3" id="Venom Spike">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x12c</Index>
+      </Texture>
+      <AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x25f5" id="Venom Bolt">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x12e</Index>
+      </Texture>
+      <AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x25f6" id="Web Sling">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x12f</Index>
+      </Texture>
+      <Rotation>80</Rotation>
+	</Object>
+	<Object type="0x25f7" id="White Spider Spike">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x180</Index>
+      </Texture>
+      <AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x25f8" id="Yellow Spider Bolt">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x181</Index>
+      </Texture>
+	</Object>
+	<Object type="0x25f9" id="Blue Spider Blob">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x182</Index>
+      </Texture>
+      <Rotation>-155</Rotation>
+	</Object>
+	<Object type="0x25fa" id="Red Spider Star">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x183</Index>
+      </Texture>
+      <Rotation>80</Rotation>
+	</Object>
+	<Object type="0x25fb" id="White Spider Blast">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x184</Index>
+      </Texture>
+      <AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0xc038" id="Red Spider Bite">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x185</Index>
+      </Texture>
+      <AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0xc039" id="Yellow Spider Bite">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x186</Index>
+      </Texture>
+      <AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0xc03a" id="Blue Spider Bite">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x187</Index>
+      </Texture>
+      <AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0xc03b" id="Green Spider Bite">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x188</Index>
+      </Texture>
+      <AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0xc03c" id="Pink Spider Bite">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x189</Index>
+      </Texture>
+      <AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0xd800" id="Arachna Star">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x19d</Index>
+      </Texture>
+      <Rotation>150</Rotation>
+	</Object>
+	<Object type="0x25ee" id="Crawling Hunter Spider">
+      <Class>Character</Class>
+      <Group>Greater Cave Spiders</Group>
+      <Enemy />
+      <AnimatedTexture>
+        <File>crawlingChars16x16</File>
+        <Index>7</Index>
+      </AnimatedTexture>
+      <HitSound>monster/spiders_hit</HitSound>
+      <DeathSound>monster/spiders_death</DeathSound>
+      <Size>120</Size>
+      <MaxHitPoints>3100</MaxHitPoints>
+      <Defense>30</Defense>
+      <Exp>1500</Exp>
+      <Projectile id="0">
+        <ObjectId>Blue Spider Blob</ObjectId>
+        <Size>110</Size>
+        <Damage>125</Damage>
+        <Speed>60</Speed>
+        <LifetimeMS>2300</LifetimeMS>
+        <ConditionEffect duration="5">Quiet</ConditionEffect>
+      </Projectile>
+	</Object>
+	<Object type="0x25ef" id="Crawling Weaver Spider">
+      <Class>Character</Class>
+      <Group>Greater Cave Spiders</Group>
+      <Enemy />
+      <AnimatedTexture>
+        <File>crawlingChars16x16</File>
+        <Index>8</Index>
+      </AnimatedTexture>
+      <HitSound>monster/spiders_hit</HitSound>
+      <DeathSound>monster/spiders_death</DeathSound>
+      <Size>120</Size>
+      <MaxHitPoints>3750</MaxHitPoints>
+      <Defense>30</Defense>
+      <Exp>1500</Exp>
+      <Projectile id="0">
+        <ObjectId>White Spider Blast</ObjectId>
+        <Size>120</Size>
+        <Speed>75</Speed>
+        <Damage>100</Damage>
+        <LifetimeMS>1100</LifetimeMS>
+        <ConditionEffect duration="2.5">Bleeding</ConditionEffect>
+      </Projectile>
+      <Projectile id="1">
+        <ObjectId>Web Sling</ObjectId>
+        <Damage>50</Damage>
+        <Speed>70</Speed>
+        <Size>90</Size>
+        <LifetimeMS>3000</LifetimeMS>
+        <ConditionEffect duration="2">Slowed</ConditionEffect>
+      </Projectile>
+	</Object>
+	<Object type="0x25f0" id="Crawling Creeper Spider">
+      <Class>Character</Class>
+      <Group>Greater Cave Spiders</Group>
+      <Enemy />
+      <AnimatedTexture>
+        <File>crawlingChars16x16</File>
+        <Index>9</Index>
+      </AnimatedTexture>
+      <HitSound>monster/spiders_hit</HitSound>
+      <DeathSound>monster/spiders_death</DeathSound>
+      <Size>120</Size>
+      <MaxHitPoints>4400</MaxHitPoints>
+      <Defense>30</Defense>
+      <Exp>1500</Exp>
+      <Projectile id="0">
+        <ObjectId>Red Spider Star</ObjectId>
+        <Size>110</Size>
+        <Damage>170</Damage>
+        <Speed>40</Speed>
+        <LifetimeMS>1500</LifetimeMS>
+        <Boomerang />
+        <PassesCover />
+        <ConditionEffect duration="3">Bleeding</ConditionEffect>
+      </Projectile>
+      <Projectile id="1">
+        <ObjectId>Red Spider Star</ObjectId>
+        <Size>110</Size>
+        <Damage>170</Damage>
+        <Speed>70</Speed>
+        <LifetimeMS>1500</LifetimeMS>
+        <Boomerang />
+        <PassesCover />
+        <ConditionEffect duration="3">Bleeding</ConditionEffect>
+      </Projectile>
+      <Projectile id="2">
+        <ObjectId>Red Spider Star</ObjectId>
+        <Size>110</Size>
+        <Damage>170</Damage>
+        <Speed>100</Speed>
+        <LifetimeMS>1500</LifetimeMS>
+        <Boomerang />
+        <PassesCover />
+        <ConditionEffect duration="3">Bleeding</ConditionEffect>
+      </Projectile>
+	</Object>
+	<Object type="0x25f1" id="Crawling Stalker Spider">
+      <Class>Character</Class>
+      <Group>Greater Cave Spiders</Group>
+      <Enemy />
+      <AnimatedTexture>
+        <File>crawlingChars16x16</File>
+        <Index>10</Index>
+      </AnimatedTexture>
+      <HitSound>monster/spiders_hit</HitSound>
+      <DeathSound>monster/spiders_death</DeathSound>
+      <Size>120</Size>
+      <MaxHitPoints>5000</MaxHitPoints>
+      <Defense>30</Defense>
+      <Exp>1500</Exp>
+      <Projectile id="0">
+        <ObjectId>Yellow Spider Bolt</ObjectId>
+        <Size>130</Size>
+        <Speed>80</Speed>
+        <Damage>155</Damage>
+        <LifetimeMS>1250</LifetimeMS>
+      </Projectile>
+      <Projectile id="1">
+        <ObjectId>Yellow Spider Bolt</ObjectId>
+        <Size>110</Size>
+        <Speed>65</Speed>
+        <Damage>140</Damage>
+        <LifetimeMS>1600</LifetimeMS>
+      </Projectile>
+	</Object>
+	<Object type="0x25f2" id="Crawling Goliath Spider">
+      <Class>Character</Class>
+      <Group>Greater Cave Spiders</Group>
+      <Enemy />
+      <AnimatedTexture>
+        <File>crawlingChars16x16</File>
+        <Index>11</Index>
+      </AnimatedTexture>
+      <HitSound>monster/spiders_hit</HitSound>
+      <DeathSound>monster/spiders_death</DeathSound>
+      <Size>120</Size>
+      <MaxHitPoints>5600</MaxHitPoints>
+      <Defense>30</Defense>
+      <Exp>1500</Exp>
+      <Projectile id="0">
+        <ObjectId>White Spider Spike</ObjectId>
+        <Damage>110</Damage>
+        <Speed>45</Speed>
+        <LifetimeMS>2000</LifetimeMS>
+        <Size>110</Size>
+        <ConditionEffect duration="2">Armor Broken</ConditionEffect>
+      </Projectile>
+      <Projectile id="1">
+        <ObjectId>White Spider Spike</ObjectId>
+        <Damage>110</Damage>
+        <Speed>55</Speed>
+        <LifetimeMS>2000</LifetimeMS>
+        <Size>110</Size>
+        <ConditionEffect duration="2">Armor Broken</ConditionEffect>
+      </Projectile>
+      <Projectile id="2">
+        <ObjectId>White Spider Spike</ObjectId>
+        <Damage>110</Damage>
+        <Speed>65</Speed>
+        <LifetimeMS>2000</LifetimeMS>
+        <Size>110</Size>
+        <ConditionEffect duration="2">Armor Broken</ConditionEffect>
+      </Projectile>
+	</Object>
+	<Object type="0x25ed" id="Crawling Skitter Spider">
+      <Class>Character</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x109</Index>
+      </Texture>
+      <Animation prob="1" period="0">
+        <Frame time="0.2">
+          <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x109</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.2">
+          <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x10a</Index>
+          </Texture>
+        </Frame>
+      </Animation>
+      <MinSize>30</MinSize>
+      <MaxSize>50</MaxSize>
+      <SizeStep>5</SizeStep>
+      <NoMiniMap />
+	</Object>
+	<Object type="0x25e0" id="Crawling Spider Remnants">
+      <Class>GameObject</Class>
+      <RandomTexture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x124</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x125</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x126</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x127</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x128</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x129</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x12a</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x12b</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x115</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x116</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x117</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x118</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x119</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x18a</Index>
+        </Texture>
+      </RandomTexture>
+      <MinSize>80</MinSize>
+      <MaxSize>100</MaxSize>
+      <SizeStep>5</SizeStep>
+      <ShadowSize>60</ShadowSize>
+      <Static />
+	</Object>
+	<Object type="0x25e1" id="Crawling Spider Foliage">
+      <Class>GameObject</Class>
+      <RandomTexture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x120</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x121</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x122</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x123</Index>
+        </Texture>
+      </RandomTexture>
+      <MinSize>70</MinSize>
+      <MaxSize>100</MaxSize>
+      <SizeStep>5</SizeStep>
+      <Static />
+	</Object>
+	<Object type="0x25e2" id="Crawling Spider Ground Web">
+      <Class>GameObject</Class>
+      <RandomTexture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0xf9</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0xfa</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0xfb</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0xfc</Index>
+        </Texture>
+      </RandomTexture>
+      <DrawOnGround />
+      <Static />
+	</Object>
+	<Object type="0x25e3" id="Crawling Spider Fungi">
+      <Class>GameObject</Class>
+      <RandomTexture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0xf5</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0xf6</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0xf7</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0xf8</Index>
+        </Texture>
+      </RandomTexture>
+      <MinSize>70</MinSize>
+      <MaxSize>100</MaxSize>
+      <SizeStep>5</SizeStep>
+      <Static />
+	</Object>
+	<Object type="0x25ec" id="Crawling Spider Stone">
+      <Class>GameObject</Class>
+      <RandomTexture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x10</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x11</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x12</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x13</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x14</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x15</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x16</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x17</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x1c</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x1d</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x1e</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x1f</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x10</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x11</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x12</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x13</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x14</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x15</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x16</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x17</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x2f</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x10</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x11</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x12</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x13</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x14</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x15</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x16</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x17</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x1c</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x1d</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x1e</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x1f</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x10</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x11</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x12</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x13</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x14</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x15</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x16</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects16x16</File>
+          <Index>0x17</Index>
+        </Texture>
+      </RandomTexture>
+      <OccupySquare />
+      <MinSize>80</MinSize>
+      <MaxSize>110</MaxSize>
+      <SizeStep>5</SizeStep>
+      <Static />
+      <NoMiniMap />
+	</Object>
+	<Object type="0x25e4" id="Crawling Spider Broken Sac Blue">
+      <Class>GameObject</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x110</Index>
+      </Texture>
+      <MinSize>70</MinSize>
+      <MaxSize>80</MaxSize>
+      <SizeStep>2</SizeStep>
+      <Static />
+	</Object>
+	<Object type="0x25e5" id="Crawling Spider Broken Sac Grey">
+      <Class>GameObject</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x113</Index>
+      </Texture>
+      <Size>100</Size>
+      <Static />
+	</Object>
+	<Object type="0x25e6" id="Crawling Spider Broken Sac Spotted">
+      <Class>GameObject</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x114</Index>
+      </Texture>
+      <Size>100</Size>
+      <Static />
+	</Object>
+	<Object type="0x25e7" id="Crawling Spider Broken Sac Green">
+      <Class>GameObject</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x111</Index>
+      </Texture>
+      <Size>100</Size>
+      <Static />
+	</Object>
+	<Object type="0x25e8" id="Crawling Spider Broken Sac Red">
+      <Class>GameObject</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x112</Index>
+      </Texture>
+      <Size>100</Size>
+      <Static />
+	</Object>
+	<Object type="0xc03f" id="Crawling Spider Broken Sac Yellow">
+      <Class>GameObject</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x199</Index>
+      </Texture>
+      <MinSize>90</MinSize>
+      <MaxSize>140</MaxSize>
+      <SizeStep>10</SizeStep>
+      <ShadowColor>0xEEB03D</ShadowColor>
+      <Static />
+	</Object>
+	<Object type="0xc040" id="Crawling Spider Broken Sac Yellow 2">
+      <Class>GameObject</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x19a</Index>
+      </Texture>
+      <MinSize>90</MinSize>
+      <MaxSize>140</MaxSize>
+      <SizeStep>10</SizeStep>
+      <ShadowColor>0xEEB03D</ShadowColor>
+      <Static />
+	</Object>
+	<Object type="0xc041" id="Crawling Spider Broken Sac Yellow 3">
+      <Class>GameObject</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x19b</Index>
+      </Texture>
+      <MinSize>90</MinSize>
+      <MaxSize>140</MaxSize>
+      <SizeStep>10</SizeStep>
+      <ShadowColor>0xEEB03D</ShadowColor>
+      <Static />
+	</Object>
+	<Object type="0x25e9" id="Crawling Spider Wall">
+      <Class>Wall</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x101</Index>
+      </Texture>
+      <RandomTexture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x101</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x105</Index>
+        </Texture>
+      </RandomTexture>
+      <Top>
+        <RandomTexture>
+          <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x102</Index>
+          </Texture>
+          <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x103</Index>
+          </Texture>
+          <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x104</Index>
+          </Texture>
+        </RandomTexture>
+      </Top>
+      <Static />
+      <FullOccupy />
+      <OccupySquare />
+      <EnemyOccupySquare />
+      <BlocksSight />
+	</Object>
+	<Object type="0x25ea" id="Crawling Spider Wall Decor">
+      <Class>Wall</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x106</Index>
+      </Texture>
+      <RandomTexture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x106</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x11b</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x11c</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x11d</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x11e</Index>
+        </Texture>
+        <Texture>
+          <File>crawlingObjects8x8</File>
+          <Index>0x11f</Index>
+        </Texture>
+      </RandomTexture>
+      <Top>
+        <RandomTexture>
+          <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x102</Index>
+          </Texture>
+          <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x103</Index>
+          </Texture>
+          <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x104</Index>
+          </Texture>
+        </RandomTexture>
+      </Top>
+      <Static />
+      <FullOccupy />
+      <OccupySquare />
+      <EnemyOccupySquare />
+      <BlocksSight />
+	</Object>
+	<Object type="0x25eb" id="Crawling Spider Wall Eyes">
+      <Class>Wall</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x106</Index>
+      </Texture>
+      <Top>
+        <RandomTexture>
+          <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x102</Index>
+          </Texture>
+          <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x103</Index>
+          </Texture>
+          <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x104</Index>
+          </Texture>
+        </RandomTexture>
+      </Top>
+      <Animation prob="0.4" period="1.2">
+        <Frame time="0.6">
+          <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x107</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.6">
+          <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x108</Index>
+          </Texture>
+        </Frame>
+      </Animation>
+      <Static />
+      <FullOccupy />
+      <OccupySquare />
+      <EnemyOccupySquare />
+      <BlocksSight />
+	</Object>
+	<Object type="0x374a" id="Blue Spider Venom">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x44</Index>
+      </Texture>
+	</Object>
+	<Object type="0x3748" id="Yellow Spider Venom">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x42</Index>
+      </Texture>
+	</Object>
+	<Object type="0x3747" id="Red Spider Venom">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x41</Index>
+      </Texture>
+	</Object>
+	<Object type="0x3746" id="Purple Spider Venom">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x40</Index>
+      </Texture>
+	</Object>
+	<Object type="0x3749" id="Green Spider Venom">
+    <Class>Projectile</Class>
+    <Texture>
+      <File>crawlingObjects8x8</File>
+      <Index>0x43</Index>
+    </Texture>
+	</Object>
+	<Object type="0x25f4" id="Venom Blob">
+    <Class>Projectile</Class>
+    <Texture>
+      <File>crawlingObjects8x8</File>
+      <Index>0x12d</Index>
+    </Texture>
+    <Rotation>-155</Rotation>
+	</Object>
+	<Object type="0x3743" id="Web Star">
+      <Class>Projectile</Class>
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x05</Index>
+      </Texture>
+      <Rotation>80</Rotation>
+	</Object>
+</Objects>

@@ -52,15 +52,39 @@
    <Object type="0x701a" id="Crawling Depths Egg Sac">
       <Enemy/>
       <Class>Character</Class>
-      <AnimatedTexture>
-         <File>chars8x8dEncounters</File>
-         <Index>28</Index>
-      </AnimatedTexture>
+      <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x10b</Index>
+      </Texture>
       <HitSound>monster/eggs_hit</HitSound>
       <DeathSound>monster/eggs_death</DeathSound>
       <Size>75</Size>
       <MaxHitPoints>400</MaxHitPoints>
       <Exp>0</Exp>
+      <AltTexture id="1">
+         <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x10e</Index>
+         </Texture>
+      </AltTexture>
+      <AltTexture id="2">
+         <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x10f</Index>
+         </Texture>
+      </AltTexture>
+      <AltTexture id="3">
+         <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x10c</Index>
+         </Texture>
+      </AltTexture>
+      <AltTexture id="4">
+         <Texture>
+            <File>crawlingObjects8x8</File>
+            <Index>0x10d</Index>
+         </Texture>
+      </AltTexture>
    </Object>
    <Object type="0x701b" id="Crawling Spider Hatchling">
       <Class>Character</Class>
@@ -76,14 +100,7 @@
       <Enemy/>
       <Exp>10</Exp>
       <Projectile id="0">
-         <ObjectId>Blue Magic</ObjectId>
-         <Speed>50</Speed>
-         <Damage>60</Damage>
-         <LifetimeMS>3000</LifetimeMS>
-         <ConditionEffect duration="1">Weak</ConditionEffect>
-      </Projectile>
-      <Projectile id="1">
-         <ObjectId>Blue Magic</ObjectId>
+         <ObjectId>Blue Spider Venom</ObjectId>
          <Speed>50</Speed>
          <Damage>60</Damage>
          <LifetimeMS>3000</LifetimeMS>
@@ -104,11 +121,13 @@
       <Defense>15</Defense>
       <Enemy/>
       <Projectile>
-         <ObjectId>Armor Sword Attack</ObjectId>
-         <Speed>70</Speed>
+         <ObjectId>Yellow Spider Venom</ObjectId>
          <Damage>110</Damage>
-         <LifetimeMS>2000</LifetimeMS>
-         <ConditionEffect duration="1">Armor Broken</ConditionEffect>
+         <Speed>70</Speed>
+         <LifetimeMS>1300</LifetimeMS>
+         <Amplitude>0.5</Amplitude>
+         <Frequency>2</Frequency>
+         <FaceDir />
       </Projectile>
    </Object>
    <Object type="0x701d" id="Crawling Red Spotted Spider">
@@ -125,10 +144,24 @@
       <Defense>15</Defense>
       <Exp>58</Exp>
       <Enemy/>
-      <Projectile>
-         <ObjectId>Red Star</ObjectId>
+      <Projectile id="0">
+         <ObjectId>Red Spider Venom</ObjectId>
+         <Speed>40</Speed>
+         <Damage>110</Damage>
+         <LifetimeMS>1250</LifetimeMS>
+         <ConditionEffect duration="2">Bleeding</ConditionEffect>
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Red Spider Venom</ObjectId>
+         <Speed>60</Speed>
+         <Damage>110</Damage>
+         <LifetimeMS>1250</LifetimeMS>
+         <ConditionEffect duration="2">Bleeding</ConditionEffect>
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Red Spider Venom</ObjectId>
          <Speed>80</Speed>
-         <Damage>150</Damage>
+         <Damage>110</Damage>
          <LifetimeMS>1250</LifetimeMS>
          <ConditionEffect duration="2">Bleeding</ConditionEffect>
       </Projectile>
@@ -146,10 +179,11 @@
       <Defense>15</Defense>
       <Enemy/>
       <Projectile>
-         <ObjectId>Purple Magic</ObjectId>
-         <Speed>80</Speed>
-         <Damage>150</Damage>
-         <LifetimeMS>1250</LifetimeMS>
+         <ObjectId>Purple Spider Venom</ObjectId>
+         <Speed>25</Speed>
+         <Damage>100</Damage>
+         <LifetimeMS>7500</LifetimeMS>
+         <ConditionEffect duration="2">Armor Broken</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x701f" id="Crawling Green Spider">
@@ -167,7 +201,7 @@
       <Exp>45</Exp>
       <Enemy/>
       <Projectile>
-         <ObjectId>Green Magic</ObjectId>
+         <ObjectId>Green Spider Venom</ObjectId>
          <Speed>80</Speed>
          <Damage>95</Damage>
          <LifetimeMS>1250</LifetimeMS>
@@ -196,56 +230,132 @@
       <EventChestBoss/>
       <TrackLoot/>
       <Projectile id="0">
-         <ObjectId>Green Magic</ObjectId>
+         <ObjectId>Venom Spike</ObjectId>
          <Speed>56</Speed>
          <Damage>200</Damage>
+         <Size>170</Size>
          <LifetimeMS>2600</LifetimeMS>
-         <MultiHit/>
+         <MultiHit />
       </Projectile>
       <Projectile id="1">
-         <ObjectId>Green Blob</ObjectId>
-         <Speed>100</Speed>
-         <Damage>230</Damage>
-         <Size>185</Size>
-         <LifetimeMS>3000</LifetimeMS>
-         <MultiHit/>
+         <ObjectId>Venom Blob</ObjectId>
+         <Speed>40</Speed>
+         <Damage>150</Damage>
+         <Size>135</Size>
+         <LifetimeMS>6000</LifetimeMS>
+         <MultiHit />
          <ConditionEffect duration="5">Weak</ConditionEffect>
+         <ParticleTrail intensity="1" lifetimeMS="400">0x00ff00</ParticleTrail>
+      </Projectile>
+      <Projectile id="11">
+         <ObjectId>Arachna Star</ObjectId>
+         <Speed>0</Speed>
+         <Damage>200</Damage>
+         <Size>100</Size>
+         <LifetimeMS>5000</LifetimeMS>
       </Projectile>
       <Projectile id="2">
-         <ObjectId>Armor Sword Attack</ObjectId>
-         <Speed>40</Speed>
-         <Damage>330</Damage>
-         <Size>130</Size>
-         <LifetimeMS>3000</LifetimeMS>
-         <MultiHit/>
-         <ConditionEffect duration="5">Armor Broken</ConditionEffect>
+         <ObjectId>Purple Spider Venom</ObjectId>
+         <Damage>250</Damage>
+         <Size>170</Size>
+         <LifetimeMS>7000</LifetimeMS>
+         <Magnitude>4</Magnitude>
+         <Parametric />
+         <FaceDir />
+         <MultiHit />
+         <ConditionEffect duration="4">Exposed</ConditionEffect>
       </Projectile>
       <Projectile id="3">
-         <ObjectId>Red Star</ObjectId>
-         <Speed>100</Speed>
+         <ObjectId>Red Spider Venom</ObjectId>
+         <Speed>65</Speed>
          <Damage>100</Damage>
          <Size>140</Size>
-         <LifetimeMS>3000</LifetimeMS>
-         <MultiHit/>
+         <LifetimeMS>5000</LifetimeMS>
+         <MultiHit />
          <ConditionEffect duration="5">Bleeding</ConditionEffect>
+         <ArmorPiercing />
       </Projectile>
       <Projectile id="4">
-         <ObjectId>Dark Blue Magic</ObjectId>
-         <Speed>100</Speed>
-         <Damage>100</Damage>
-         <Size>140</Size>
-         <LifetimeMS>3000</LifetimeMS>
-         <MultiHit/>
-         <ConditionEffect duration="5">Quiet</ConditionEffect>
+         <ObjectId>Blue Spider Venom</ObjectId>
+         <Speed>80</Speed>
+         <Damage>50</Damage>
+         <Size>110</Size>
+         <LifetimeMS>5000</LifetimeMS>
+         <MultiHit />
+         <Wavy />
+         <FaceDir />
+         <ConditionEffect duration="3">Quiet</ConditionEffect>
       </Projectile>
       <Projectile id="5">
-         <ObjectId>Yellow Energy Shot</ObjectId>
-         <Speed>40</Speed>
+         <ObjectId>Green Spider Venom</ObjectId>
+         <Speed>60</Speed>
          <Damage>100</Damage>
-         <Size>170</Size>
+         <Size>130</Size>
          <LifetimeMS>3000</LifetimeMS>
-         <MultiHit/>
-         <ConditionEffect duration="3">Paralyzed</ConditionEffect>
+         <MultiHit />
+         <ConditionEffect duration="4">Slowed</ConditionEffect>
+      </Projectile>
+      <Projectile id="6">
+         <ObjectId>Venom Spike</ObjectId>
+         <Speed>56</Speed>
+         <Damage>200</Damage>
+         <Size>200</Size>
+         <LifetimeMS>2600</LifetimeMS>
+         <MultiHit />
+         <ArmorPiercing />
+      </Projectile>
+      <Projectile id="7">
+         <ObjectId>Venom Blob</ObjectId>
+         <Speed>40</Speed>
+         <Damage>150</Damage>
+         <Size>165</Size>
+         <LifetimeMS>6000</LifetimeMS>
+         <MultiHit />
+         <ConditionEffect duration="5">Weak</ConditionEffect>
+         <ParticleTrail intensity="1" lifetimeMS="400">0x00ff00</ParticleTrail>
+         <ArmorPiercing />
+      </Projectile>
+      <Projectile id="12">
+         <ObjectId>Arachna Star</ObjectId>
+         <Speed>0</Speed>
+         <Damage>200</Damage>
+         <Size>130</Size>
+         <LifetimeMS>5000</LifetimeMS>
+         <ArmorPiercing />
+      </Projectile>
+      <Projectile id="8">
+         <ObjectId>Purple Spider Venom</ObjectId>
+         <Damage>250</Damage>
+         <Size>200</Size>
+         <LifetimeMS>7000</LifetimeMS>
+         <Magnitude>4</Magnitude>
+         <Parametric />
+         <FaceDir />
+         <MultiHit />
+         <ConditionEffect duration="4">Exposed</ConditionEffect>
+         <ArmorPiercing />
+      </Projectile>
+      <Projectile id="9">
+         <ObjectId>Blue Spider Venom</ObjectId>
+         <Speed>80</Speed>
+         <Damage>50</Damage>
+         <Size>140</Size>
+         <LifetimeMS>5000</LifetimeMS>
+         <MultiHit />
+         <Wavy />
+         <FaceDir />
+         <ConditionEffect duration="3">Quiet</ConditionEffect>
+         <ArmorPiercing />
+      </Projectile>
+      <Projectile id="10">
+         <ObjectId>Green Spider Venom</ObjectId>
+         <Speed>60</Speed>
+         <Damage>100</Damage>
+         <Size>160</Size>
+         <LifetimeMS>3000</LifetimeMS>
+         <MultiHit />
+         <ConditionEffect duration="4">Slowed</ConditionEffect>
+         <ArmorPiercing />
       </Projectile>
    </Object>
    <Object type="0x707d" id="Silver Son of Arachna Giant Egg Sac">
@@ -333,10 +443,27 @@
          <ObjectId>Web Thread</ObjectId>
          <Damage>0</Damage>
          <Size>170</Size>
-         <Speed>70</Speed>
-         <LifetimeMS>1450</LifetimeMS>
+         <Speed>50</Speed>
+         <LifetimeMS>3030</LifetimeMS>
          <ConditionEffect duration="3">Slowed</ConditionEffect>
-         <MultiHit/>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Web Star</ObjectId>
+         <Damage>80</Damage>
+         <Speed>20</Speed>
+         <Size>100</Size>
+         <LifetimeMS>5000</LifetimeMS>
+         <ConditionEffect duration="2">Slowed</ConditionEffect>
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Web Thread 2</ObjectId>
+         <Damage>40</Damage>
+         <Size>170</Size>
+         <Speed>50</Speed>
+         <LifetimeMS>3030</LifetimeMS>
+         <MultiHit />
+         <ArmorPiercing />
       </Projectile>
    </Object>
    <Object type="0x702c" id="Epic Arachna Web Spoke 2">
@@ -356,10 +483,27 @@
          <ObjectId>Web Thread</ObjectId>
          <Damage>0</Damage>
          <Size>170</Size>
-         <Speed>70</Speed>
-         <LifetimeMS>1450</LifetimeMS>
+         <Speed>50</Speed>
+         <LifetimeMS>3030</LifetimeMS>
          <ConditionEffect duration="3">Slowed</ConditionEffect>
-         <MultiHit/>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Web Star</ObjectId>
+         <Damage>80</Damage>
+         <Speed>20</Speed>
+         <Size>100</Size>
+         <LifetimeMS>5000</LifetimeMS>
+         <ConditionEffect duration="2">Slowed</ConditionEffect>
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Web Thread 2</ObjectId>
+         <Damage>40</Damage>
+         <Size>170</Size>
+         <Speed>50</Speed>
+         <LifetimeMS>3030</LifetimeMS>
+         <MultiHit />
+         <ArmorPiercing />
       </Projectile>
    </Object>
    <Object type="0x702d" id="Epic Arachna Web Spoke 3">
@@ -379,10 +523,27 @@
          <ObjectId>Web Thread</ObjectId>
          <Damage>0</Damage>
          <Size>170</Size>
-         <Speed>70</Speed>
-         <LifetimeMS>1450</LifetimeMS>
+         <Speed>50</Speed>
+         <LifetimeMS>3030</LifetimeMS>
          <ConditionEffect duration="3">Slowed</ConditionEffect>
-         <MultiHit/>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Web Star</ObjectId>
+         <Damage>80</Damage>
+         <Speed>20</Speed>
+         <Size>100</Size>
+         <LifetimeMS>5000</LifetimeMS>
+         <ConditionEffect duration="2">Slowed</ConditionEffect>
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Web Thread 2</ObjectId>
+         <Damage>40</Damage>
+         <Size>170</Size>
+         <Speed>50</Speed>
+         <LifetimeMS>3030</LifetimeMS>
+         <MultiHit />
+         <ArmorPiercing />
       </Projectile>
    </Object>
    <Object type="0x702e" id="Epic Arachna Web Spoke 4">
@@ -402,10 +563,27 @@
          <ObjectId>Web Thread</ObjectId>
          <Damage>0</Damage>
          <Size>170</Size>
-         <Speed>70</Speed>
-         <LifetimeMS>1450</LifetimeMS>
+         <Speed>50</Speed>
+         <LifetimeMS>3030</LifetimeMS>
          <ConditionEffect duration="3">Slowed</ConditionEffect>
-         <MultiHit/>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Web Star</ObjectId>
+         <Damage>80</Damage>
+         <Speed>20</Speed>
+         <Size>100</Size>
+         <LifetimeMS>5000</LifetimeMS>
+         <ConditionEffect duration="2">Slowed</ConditionEffect>
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Web Thread 2</ObjectId>
+         <Damage>40</Damage>
+         <Size>170</Size>
+         <Speed>50</Speed>
+         <LifetimeMS>3030</LifetimeMS>
+         <MultiHit />
+         <ArmorPiercing />
       </Projectile>
    </Object>
    <Object type="0x702f" id="Epic Arachna Web Spoke 5">
@@ -425,10 +603,27 @@
          <ObjectId>Web Thread</ObjectId>
          <Damage>0</Damage>
          <Size>170</Size>
-         <Speed>70</Speed>
-         <LifetimeMS>1450</LifetimeMS>
+         <Speed>50</Speed>
+         <LifetimeMS>3030</LifetimeMS>
          <ConditionEffect duration="3">Slowed</ConditionEffect>
-         <MultiHit/>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Web Star</ObjectId>
+         <Damage>80</Damage>
+         <Speed>20</Speed>
+         <Size>100</Size>
+         <LifetimeMS>5000</LifetimeMS>
+         <ConditionEffect duration="2">Slowed</ConditionEffect>
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Web Thread 2</ObjectId>
+         <Damage>40</Damage>
+         <Size>170</Size>
+         <Speed>50</Speed>
+         <LifetimeMS>3030</LifetimeMS>
+         <MultiHit />
+         <ArmorPiercing />
       </Projectile>
    </Object>
    <Object type="0x703a" id="Epic Arachna Web Spoke 6">
@@ -448,10 +643,27 @@
          <ObjectId>Web Thread</ObjectId>
          <Damage>0</Damage>
          <Size>170</Size>
-         <Speed>70</Speed>
-         <LifetimeMS>1450</LifetimeMS>
+         <Speed>50</Speed>
+         <LifetimeMS>3030</LifetimeMS>
          <ConditionEffect duration="3">Slowed</ConditionEffect>
-         <MultiHit/>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Web Star</ObjectId>
+         <Damage>80</Damage>
+         <Speed>20</Speed>
+         <Size>100</Size>
+         <LifetimeMS>5000</LifetimeMS>
+         <ConditionEffect duration="2">Slowed</ConditionEffect>
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Web Thread 2</ObjectId>
+         <Damage>40</Damage>
+         <Size>170</Size>
+         <Speed>50</Speed>
+         <LifetimeMS>3030</LifetimeMS>
+         <MultiHit />
+         <ArmorPiercing />
       </Projectile>
    </Object>
    <Object type="0x703b" id="Epic Arachna Web Spoke 7">
@@ -471,10 +683,27 @@
          <ObjectId>Web Thread</ObjectId>
          <Damage>0</Damage>
          <Size>170</Size>
-         <Speed>70</Speed>
-         <LifetimeMS>880</LifetimeMS>
+         <Speed>50</Speed>
+         <LifetimeMS>1630</LifetimeMS>
          <ConditionEffect duration="3">Slowed</ConditionEffect>
-         <MultiHit/>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Web Star</ObjectId>
+         <Damage>80</Damage>
+         <Speed>20</Speed>
+         <Size>100</Size>
+         <LifetimeMS>5000</LifetimeMS>
+         <ConditionEffect duration="2">Slowed</ConditionEffect>
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Web Thread 2</ObjectId>
+         <Damage>40</Damage>
+         <Size>170</Size>
+         <Speed>50</Speed>
+         <LifetimeMS>1630</LifetimeMS>
+         <MultiHit />
+         <ArmorPiercing />
       </Projectile>
    </Object>
    <Object type="0x703c" id="Epic Arachna Web Spoke 8">
@@ -494,10 +723,27 @@
          <ObjectId>Web Thread</ObjectId>
          <Damage>0</Damage>
          <Size>170</Size>
-         <Speed>70</Speed>
-         <LifetimeMS>880</LifetimeMS>
+         <Speed>50</Speed>
+         <LifetimeMS>1630</LifetimeMS>
          <ConditionEffect duration="3">Slowed</ConditionEffect>
-         <MultiHit/>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Web Star</ObjectId>
+         <Damage>80</Damage>
+         <Speed>20</Speed>
+         <Size>100</Size>
+         <LifetimeMS>5000</LifetimeMS>
+         <ConditionEffect duration="2">Slowed</ConditionEffect>
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Web Thread 2</ObjectId>
+         <Damage>40</Damage>
+         <Size>170</Size>
+         <Speed>50</Speed>
+         <LifetimeMS>1630</LifetimeMS>
+         <MultiHit />
+         <ArmorPiercing />
       </Projectile>
    </Object>
    <Object type="0x703d" id="Epic Arachna Web Spoke 9">
@@ -517,10 +763,27 @@
          <ObjectId>Web Thread</ObjectId>
          <Damage>0</Damage>
          <Size>170</Size>
-         <Speed>70</Speed>
-         <LifetimeMS>880</LifetimeMS>
+         <Speed>50</Speed>
+         <LifetimeMS>1630</LifetimeMS>
          <ConditionEffect duration="3">Slowed</ConditionEffect>
-         <MultiHit/>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Web Star</ObjectId>
+         <Damage>80</Damage>
+         <Speed>20</Speed>
+         <Size>100</Size>
+         <LifetimeMS>5000</LifetimeMS>
+         <ConditionEffect duration="2">Slowed</ConditionEffect>
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Web Thread 2</ObjectId>
+         <Damage>40</Damage>
+         <Size>170</Size>
+         <Speed>50</Speed>
+         <LifetimeMS>1630</LifetimeMS>
+         <MultiHit />
+         <ArmorPiercing />
       </Projectile>
    </Object>
 </Objects>

@@ -10,6 +10,11 @@
 //! much earlier (`Sync::lead`, found per replay as what brings the shots that hurt them closest
 //! to them), and each hit is shown when its shot meets them, with the shot that dealt it, which
 //! vanishes on them there. Monsters' other shots fly through them: on their screen they missed.
+//!
+//! The server's own hits (`from::HIT`: a blast, a strike) are the other way about: it judges them
+//! on the place it had for the player then, not on their client's word. Around each, the lead
+//! eases down to none (`Sync::lead_at`), so the player stands where the server counted them as it
+//! lands: in the blast that hit them, however far their own screen had taken them out of it.
 
 use bsk_data::GameData;
 use bsk_net::replay::{from, Hurt};
@@ -34,6 +39,8 @@ const SCORE_CAP: f64 = 1.5;
 const PRUNE_REACH: f64 = 5.0;
 /// Past their last place they carry on as they moved over this long before it (ms).
 const CARRY_JUDGE_MS: i32 = 200;
+/// How long before and after one of the server's own hits the lead eases down to none, ms.
+const EASE_MS: i32 = 500;
 
 /// The places the server had for the player, by when they came (ms from the start).
 #[derive(Default)]
@@ -105,6 +112,21 @@ pub struct Sync {
     /// For each hit (as `Viewer::hurts`): when it shows, ms from the start, and the shot that
     /// dealt it (its shooter and bullet id), when found.
     pub hurts: Vec<(i32, Option<(i32, i32)>)>,
+    /// When the server's own hits landed (ms from the start, in order): the lead is none there.
+    pub judged: Vec<i32>,
+}
+
+impl Sync {
+    /// How much earlier than they came the player's places are shown at `t`: `lead`, easing down
+    /// to none at each of the server's own hits.
+    pub fn lead_at(&self, t: i32) -> f64 {
+        let i = self.judged.partition_point(|&h| h < t);
+        let near = [i.checked_sub(1), Some(i)].into_iter().flatten().filter_map(|i| self.judged.get(i)).map(|&h| (h - t).abs()).min();
+        match near {
+            Some(d) if d < EASE_MS => self.lead as f64 * d as f64 / EASE_MS as f64,
+            _ => self.lead as f64,
+        }
+    }
 }
 
 /// Works out `Sync` for the player `target` from the replay's messages (the snapshot's at 0) and
@@ -239,7 +261,9 @@ pub fn sync<'a>(target: i32, messages: impl Iterator<Item = (i32, &'a ServerMess
     for i in 1..out.len() {
         out[i].0 = out[i].0.max(out[i - 1].0);
     }
-    Sync { lead, track, hurts: out }
+    let mut judged: Vec<i32> = hurts.iter().filter(|h| h.1.from == from::HIT).map(|h| h.0).collect();
+    judged.sort_unstable();
+    Sync { lead, track, hurts: out, judged }
 }
 
 fn desc<'a>(data: &'a GameData, container: u16, p: &Projectile) -> Option<&'a bsk_data::ProjectileDesc> {
@@ -285,6 +309,21 @@ mod tests {
         assert_eq!(t.at(250.0), Some((20.5, 20.0)));
         assert_eq!(t.at(1000.0), Some((21.0, 20.0)));
         assert_eq!(Track::default().at(0.0), None);
+    }
+
+    #[test]
+    fn lead_eases_to_none_at_the_servers_own_hits() {
+        let s = Sync { lead: 300, track: Track::default(), hurts: Vec::new(), judged: vec![2000, 2200] };
+        assert_eq!(s.lead_at(0), 300.0);
+        assert_eq!(s.lead_at(2000 - EASE_MS), 300.0);
+        assert_eq!(s.lead_at(2000 - EASE_MS / 2), 150.0);
+        assert_eq!(s.lead_at(2000), 0.0);
+        // between two, the nearer counts
+        assert_eq!(s.lead_at(2100), 300.0 * 100.0 / EASE_MS as f64);
+        assert_eq!(s.lead_at(2200), 0.0);
+        assert_eq!(s.lead_at(2200 + EASE_MS), 300.0);
+        let none = Sync { judged: Vec::new(), ..s };
+        assert_eq!(none.lead_at(2000), 300.0);
     }
 
     #[test]
@@ -347,6 +386,12 @@ mod tests {
         println!("lead {} ms", s.lead);
         for ((at, h), (shown, shot)) in hurts.iter().zip(&s.hurts) {
             println!("  hit at {at:6} ({} from {}): shown at {shown:6} ({:+} ms), shot {shot:?}", h.dealt, h.source_id, shown - at);
+            // the server's own: where the player is shown as it lands
+            if h.from == from::HIT {
+                if let Some((x, y)) = s.track.at(*shown as f64 + s.lead_at(*shown)) {
+                    println!("    the server's own hit: the player shown at {x:.2}, {y:.2}");
+                }
+            }
         }
         let shots = hurts.iter().filter(|h| h.1.from == from::SHOT).count();
         assert_eq!(s.hurts.iter().filter(|h| h.1.is_some()).count(), shots, "every shot's hit found its shot");

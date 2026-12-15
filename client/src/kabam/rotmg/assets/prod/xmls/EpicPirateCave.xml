@@ -48,20 +48,99 @@
       <EventChestBoss/>
       <TrackLoot/>
       <Projectile id="0">
-         <ObjectId>Golden Coin</ObjectId>
-         <Damage>150</Damage>
-         <Speed>70</Speed>
+         <ObjectId>Bilgewater Cutlass</ObjectId>
+         <Damage>160</Damage>
+         <Speed>100</Speed>
          <Size>100</Size>
-         <LifetimeMS>1600</LifetimeMS>
-         <ConditionEffect duration="1.5">Confused</ConditionEffect>
-         <ParticleTrail/>
+         <LifetimeMS>2000</LifetimeMS>
+         <MultiHit />
       </Projectile>
       <Projectile id="1">
-         <ObjectId>Black Ball</ObjectId>
-         <Damage>250</Damage>
+         <ObjectId>Bilgewater Cannonball</ObjectId>
+         <Damage>200</Damage>
          <Speed>80</Speed>
-         <Size>200</Size>
+         <Size>160</Size>
          <LifetimeMS>1800</LifetimeMS>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Bilgewater Coin Bronze</ObjectId>
+         <Damage>80</Damage>
+         <Speed>70</Speed>
+         <Size>100</Size>
+         <LifetimeMS>2500</LifetimeMS>
+         <ConditionEffect duration="2">Exposed</ConditionEffect>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="3">
+         <ObjectId>Bilgewater Cannonball Spike</ObjectId>
+         <Damage>150</Damage>
+         <Speed>60</Speed>
+         <Size>160</Size>
+         <LifetimeMS>3000</LifetimeMS>
+         <Amplitude>3</Amplitude>
+         <Frequency>1</Frequency>
+      </Projectile>
+      <Projectile id="4">
+         <ObjectId>Bilgewater Coin Silver</ObjectId>
+         <Damage>100</Damage>
+         <Speed>80</Speed>
+         <Size>100</Size>
+         <LifetimeMS>2500</LifetimeMS>
+         <ConditionEffect duration="2">Exposed</ConditionEffect>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="5">
+         <ObjectId>Bilgewater Cannonball Skull</ObjectId>
+         <Damage>150</Damage>
+         <Speed>60</Speed>
+         <Size>160</Size>
+         <LifetimeMS>1800</LifetimeMS>
+         <MultiHit />
+         <ArmorPiercing />
+      </Projectile>
+      <Projectile id="6">
+         <ObjectId>Bilgewater Cutlass</ObjectId>
+         <Size>100</Size>
+         <Damage>160</Damage>
+         <Speed>45</Speed>
+         <LifetimeMS>1750</LifetimeMS>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="7">
+         <ObjectId>Bilgewater Cutlass</ObjectId>
+         <Size>100</Size>
+         <Damage>160</Damage>
+         <Speed>70</Speed>
+         <LifetimeMS>1750</LifetimeMS>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="8">
+         <ObjectId>Bilgewater Cutlass</ObjectId>
+         <Size>100</Size>
+         <Damage>160</Damage>
+         <Speed>95</Speed>
+         <LifetimeMS>1750</LifetimeMS>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="9">
+         <ObjectId>Bilgewater Coin Gold</ObjectId>
+         <Damage>120</Damage>
+         <Speed>50</Speed>
+         <Size>100</Size>
+         <LifetimeMS>2500</LifetimeMS>
+         <ConditionEffect duration="5">Exposed</ConditionEffect>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="10">
+         <ObjectId>Bilgewater Cannonball Skull Red</ObjectId>
+         <Damage>100</Damage>
+         <Speed>40</Speed>
+         <Size>160</Size>
+         <LifetimeMS>3000</LifetimeMS>
+         <MultiHit />
+         <ArmorPiercing />
+         <ConditionEffect duration="2">Armor Broken</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x705d" id="Parrot Cage">
@@ -154,10 +233,12 @@
       <MaxHitPoints>3500</MaxHitPoints>
       <Defense>30</Defense>
       <Projectile id="0">
-         <ObjectId>Black Ball</ObjectId>
-         <Damage>150</Damage>
-         <Speed>125</Speed>
-         <LifetimeMS>500</LifetimeMS>
+         <ObjectId>Deadwater Banana</ObjectId>
+         <Damage>120</Damage>
+         <Speed>110</Speed>
+         <LifetimeMS>2000</LifetimeMS>
+         <Boomerang />
+         <MultiHit />
       </Projectile>
    </Object>
    <Object type="0x691" id="Deadwater Docks Commander">
@@ -174,10 +255,13 @@
       <MaxHitPoints>3500</MaxHitPoints>
       <Defense>30</Defense>
       <Projectile id="0">
-         <ObjectId>Black Ball</ObjectId>
-         <Damage>150</Damage>
-         <Speed>125</Speed>
-         <LifetimeMS>500</LifetimeMS>
+         <ObjectId>Deadwater Small Cannonball Orange</ObjectId>
+         <Damage>80</Damage>
+         <Speed>90</Speed>
+         <LifetimeMS>800</LifetimeMS>
+         <Size>120</Size>
+         <MultiHit />
+         <ArmorPiercing />
       </Projectile>
    </Object>
    <Object type="0x692" id="Deadwater Docks Captain">
@@ -194,10 +278,20 @@
       <MaxHitPoints>3500</MaxHitPoints>
       <Defense>20</Defense>
       <Projectile id="0">
-         <ObjectId>Black Ball</ObjectId>
-         <Damage>150</Damage>
-         <Speed>125</Speed>
-         <LifetimeMS>500</LifetimeMS>
+         <ObjectId>Deadwater Flintlock Shot</ObjectId>
+         <Damage>140</Damage>
+         <Speed>100</Speed>
+         <LifetimeMS>3000</LifetimeMS>
+         <Size>100</Size>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Deadwater Flintlock Shot</ObjectId>
+         <Damage>200</Damage>
+         <Speed>80</Speed>
+         <LifetimeMS>4000</LifetimeMS>
+         <Size>140</Size>
+         <MultiHit />
       </Projectile>
    </Object>
    <Object type="0x693" id="Deadwater Docks Admiral">
@@ -214,10 +308,35 @@
       <MaxHitPoints>3500</MaxHitPoints>
       <Defense>30</Defense>
       <Projectile id="0">
-         <ObjectId>Black Ball</ObjectId>
+         <ObjectId>Deadwater White Banana</ObjectId>
+         <Size>100</Size>
+         <Damage>90</Damage>
+         <Speed>45</Speed>
+         <LifetimeMS>1750</LifetimeMS>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Deadwater White Banana</ObjectId>
+         <Size>100</Size>
+         <Damage>120</Damage>
+         <Speed>70</Speed>
+         <LifetimeMS>1750</LifetimeMS>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Deadwater White Banana</ObjectId>
+         <Size>100</Size>
          <Damage>150</Damage>
-         <Speed>125</Speed>
-         <LifetimeMS>500</LifetimeMS>
+         <Speed>95</Speed>
+         <LifetimeMS>1750</LifetimeMS>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="3">
+         <ObjectId>Deadwater White Banana</ObjectId>
+         <Damage>150</Damage>
+         <Speed>75</Speed>
+         <LifetimeMS>1500</LifetimeMS>
+         <MultiHit />
       </Projectile>
    </Object>
    <Object type="0x694" id="Deadwater Docks Brawler">
@@ -235,9 +354,9 @@
       <MaxHitPoints>2500</MaxHitPoints>
       <Defense>20</Defense>
       <Projectile id="0">
-         <ObjectId>Skull Wave</ObjectId>
-         <Damage>100</Damage>
-         <Speed>80</Speed>
+         <ObjectId>Deadwater Crab Claw</ObjectId>
+         <Damage>125</Damage>
+         <Speed>100</Speed>
          <LifetimeMS>600</LifetimeMS>
       </Projectile>
    </Object>
@@ -256,10 +375,11 @@
       <Defense>30</Defense>
       <Exp>97</Exp>
       <Projectile id="0">
-         <ObjectId>Beer Bottle</ObjectId>
+         <ObjectId>Deadwater Blade</ObjectId>
          <Damage>90</Damage>
-         <Speed>150</Speed>
-         <LifetimeMS>500</LifetimeMS>
+         <Speed>100</Speed>
+         <LifetimeMS>800</LifetimeMS>
+         <MultiHit />
       </Projectile>
    </Object>
    <Object type="0x696" id="Deadwater Docks Veteran">
@@ -277,10 +397,11 @@
       <Defense>30</Defense>
       <Exp>97</Exp>
       <Projectile id="0">
-         <ObjectId>Blade</ObjectId>
-         <Damage>100</Damage>
-         <Speed>60</Speed>
-         <LifetimeMS>600</LifetimeMS>
+         <ObjectId>Deadwater Blade</ObjectId>
+         <Damage>120</Damage>
+         <Speed>80</Speed>
+         <LifetimeMS>1200</LifetimeMS>
+         <MultiHit />
       </Projectile>
    </Object>
    <Object type="0x705f" id="Bottled Evil Water">

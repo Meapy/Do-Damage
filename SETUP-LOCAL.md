@@ -754,6 +754,36 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The White Star Monument** (2026-12-14, 2.7.5; `tools/build_white_star_monument.py`,
+  `tools/build_nexus_islands.py` `WHITE_STAR`, the Rust client's `monument.rs`): a statue of Shoop
+  (account 451), the first player to reach the white star (every class quest of every class), in
+  the middle of the Nexus islands' Arena court, where the samurai statue stood (moved out to
+  `SAMURAI`, by the path in from the bridge). The object is `White Star Monument` (0x4990, class
+  `Monument`, both `CustomObjects.xml` copies), a 3D model like the Great Christmas Tree
+  (`whiteStarMonument.obj`, texture `WhiteStarMonument128x128.png`, both registered in
+  `gen_rs_manifest.py`): a marble knight (his best character is a Paladin of 25,185 fame) with a
+  gilded greatsword on a stepped plinth, SHOOP and FIRST WHITE STAR painted on its panels in raised
+  gold letters, turned (`<Rotation>180</Rotation>`) to face the path in from the bridge along the
+  court's north side; the 3 by 3 squares under it blocked. Its parts overlap at the same heights, so
+  `<ModelDepthSort/>` (new) has `view.rs` `draw_model` draw its faces back to front for the view
+  instead of lowest first. `monument.rs` draws the white star over the statue and sparkles off the
+  plinth, at the heights the tool prints (`PLINTH_TOP`, `STATUE_TOP`); older clients don't draw
+  models. The wiki's Nexus card shows the Paladin (a 5th, optional field of `NEXUS_PLACES`).
+  The Hall of Champions' statues now face out (`Sprites::front_row`): they showed the champions'
+  backs before.
+  `NexusPlaces` marks it on the minimap (class `Monument`). Another monument is another object of
+  that class with its own name.
+- **Exclusive skins, and the First White Star** (2026-12-15, 2.7.5; `tools/draw_white_star_skin.py`):
+  a skin whose XML has `<Exclusive/>` is never sold (`/account/purchaseSkin` and the Armoire
+  refuse it) and the Rust client lists it only to accounts that own it; the account server gives
+  it, as it starts, to each account its `<GivenTo>` tags name (`Database.GiveExclusiveSkins`,
+  after `TakeBackGivenSkins`; an account that has it is left alone, so take the tag out before
+  taking a skin back by hand). The first: **The First White Star** (0xE2F0, `WhiteStarSkin.xml`
+  in both XML folders, sheet `WhiteStarSkin16x16.png` registered as `whiteStarSkin16`), a 16 by
+  16 Paladin skin of the White Star Monument's knight, drawn the Realm Pass skins' way, given to
+  Shoop (account 451); its `<SkinLook>whitestar</SkinLook>` (auras.rs) is a pale light ringed in
+  gold under him and a star glinting over his helm. `bsk-bot --skin <0x type>` makes its new
+  character in a skin.
 - **The Adept reworked: the arcane quill** (2026-12-12, 2.7.4; `Player.Glyph.cs`,
   `tools/draw_adept.py`, the Rust client's `particles/glyph.rs`): the Adept (0xD251) had a Wizard's
   spells. Slots now: dagger (2), quill (138, new), leather (6), ring (9). The quills (0x582C-0x5834,
@@ -1404,6 +1434,87 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   of theirs (2,500 and 4,000) and scale with the players near as the head does. The bats'
   spinners are theirs (80, Slowed 1.6 s). Oryx's lines for it are theirs. World server and
   client (the XML); nothing for Redis.
+- **The Puppet Master's Theatre from Exalted Sanctum** (2026-12-13; `core/worlds/impl/TheatreWorld.cs`,
+  `WorldManager.cs`, `logic/behaviors/TheatreFights.cs`, `logic/db/BehaviorDb.Puppet.cs`,
+  `Shared/terrain/TheatreLayout.cs`, `Shared/terrain/rooms/TheatreRooms.cs`,
+  `custom/PuppetTheatre.xml` (both copies), `TheatreChars8x8.png` (`tools/draw_theatre.py`),
+  `tools/gen_rs_manifest.py`, `Dungeons/Puppet Master's Theatre.jm`; `TheatreTests`): their map
+  generator, rooms and fights (AGPL-3.0). Rooms laid out anew each visit, halls of breakable
+  walls; a puppet of every class (new Druid and Summoner Puppets; no Kensei here, so Samurai);
+  the Puppet Master's rounds, clones and final act; the Oryx Puppet's treasure room. Our loot and
+  the Encore portal. World server and client.
+- **The Deadwater Docks from Exalted Sanctum** (2026-12-13; `core/worlds/impl/DocksWorld.cs`,
+  `WorldManager.cs`, `logic/behaviors/DocksFights.cs`, `logic/db/BehaviorDb.DeadwaterDocks.cs`,
+  `Shared/terrain/DocksLayout.cs`, `Shared/terrain/rooms/DocksRooms.cs`, `custom/DeadwaterDocks.xml`
+  and `DeadwaterDocksGrounds.xml` (both copies), `EpicPirateCave.xml` (both copies), the four
+  `Docks*.png` sheets (`tools/draw_docks.py`), `tools/gen_rs_manifest.py`, `Dungeons/Deadwater
+  Docks.jm`; `DocksTests`): their map generator, rooms, sheets (redrawn in our look), crew and
+  fights (AGPL-3.0). Islands and ships laid out anew each visit; Jon on his own ship, breaking it
+  up as he fights; Bartholomew; the Calamity Crab; explosive barrels; cannons; the booty. Our
+  crew sprites, health and loot. Bilgewater's Grotto is no longer reached. World server and client.
+- **The Crawling Depths from Exalted Sanctum** (2026-12-14; `CrawlingDepthsWorld.cs`,
+  `CrawlingDepthsSpots.cs`, `CrawlingFights.cs`, `BehaviorDb.CrawlingDepths.cs`, `custom/CrawlingDepths.xml`,
+  `tools/draw_crawling.py`): their map, art and five new spiders; the Son of Arachna's four rounds
+  opened by breaking her giant egg sacs, her web's spokes (AGPL-3.0). Our health and loot. World
+  server and client.
+- **The Mad Lab from Exalted Sanctum** (2026-12-14; `MadLabLayout.cs`, `RoomDungeon.cs`,
+  `rooms/MadLabRooms.cs`, `MadLabWorld.cs`, `LabFights.cs`, `BehaviorDb.Lab.cs`, the Tesla Coil in
+  both Mad Lab XMLs): laid out anew each visit; Dr Terrible's rounds and bubble, the vats' hex, and
+  the Horrific Creation behind a secret wall that opens once every Tesla Coil is broken, hurt only
+  as a pet in a green vat (AGPL-3.0). Our health and loot. World server and client XML.
+- **The Magic Woods from Exalted Sanctum** (2026-12-14; `MagicWoodsLayout.cs`,
+  `rooms/MagicWoodsRooms.cs`, `MagicWoodsWorld.cs`, `MagicWoodsFights.cs`, `BehaviorDb.MagicWoods.cs`):
+  laid out anew each visit, glades of fairies through a forest; every fairy's fight, the Fountain
+  Spirit asleep under her fountain, then rising from it (AGPL-3.0). Our health and loot; the boss
+  spawner is gone. World server only.
+- **The Parasite Chambers from Exalted Sanctum** (2026-12-13; `ParasiteLayout.cs`,
+  `rooms/ParasiteRooms.cs`, `ParasiteWorld.cs`, `ParasiteFights.cs`, `BehaviorDb.ParasiteChambers.cs`):
+  laid out anew each visit; barrels players roll break the colonies' and the Nightmare Colony's
+  shields, and it fights in seven phases (AGPL-3.0). Our health and loot. World server.
+- **The Fungal Cavern's war bands from Exalted Sanctum** (2026-12-13; `BehaviorDb.FungalCavern.cs`,
+  `FungalFights.cs`): the mushrooms, cave crawlers and the six leaders fight as theirs (AGPL-3.0),
+  each leader turning at a share of its health. Our health and loot. World server.
+- **Boss fights from Exalted Sanctum** (2026-12-13; `BehaviorDb.ForestMaze.cs`, `.PirateCave.cs`,
+  `.UndeadLair.cs`, `.SnakePit.cs`, `.EsSpeeds.cs`; `KeepChildren.cs`, `HealOthers.cs`,
+  `ChooseRandom.cs`, `Broadsides.cs`; the Forest Maze, Pirate Cave and Undead Lair XML,
+  `DoomedRealms.xml` and `Resurrection.xml`, all in both copies): Mama Megamoth, Dreadstump,
+  Septavius (not the Elder's) and Stheno fight as theirs (AGPL-3.0); new projectiles for the first
+  three. No ship in our Pirate Cave: `Broadsides` stands Dreadstump's cannons at his room's walls.
+  Our loot. World server and client.
+- **The Nest from Exalted Sanctum** (2026-12-13; `core/worlds/impl/NestWorld.cs`, `WorldManager.cs`,
+  `logic/behaviors/NestFights.cs`, `logic/db/BehaviorDb.Nest.cs`, `Shared/terrain/NestLayout.cs`,
+  `Shared/terrain/rooms/NestRooms.cs`, `Command.Nest.cs`, `Dungeons.xml`, `Dungeons/The Nest.jm`,
+  `epicHiveObjects` (both copies); `NestTests`): their map generator, rooms, world and fights
+  (AGPL-3.0). Laid out anew each visit (`tools/build_nest.py` is gone): a way of five rooms to the
+  Queen behind two rows of breakable seals, branches, the Beekeeper's laboratory opening as a
+  player reaches it. The Queen floods her room with venom (a ring of `EH Fake Partial Floor`,
+  now `Static` so it protects, closes and opens), hives, eggs, larvae and Beehemoths, eight
+  phases; the Beekeeper in four; his computer's password. Our bees' loot. World server and client.
+- **The Tomb of the Ancients from Exalted Sanctum** (2026-12-13; `core/worlds/impl/TombWorld.cs`,
+  `WorldManager.cs`, `logic/behaviors/TombTraps.cs`, `logic/transitions/InTombTreasureTransition.cs`,
+  `logic/db/BehaviorDb.Tomb.cs`, `Shared/terrain/TombLayout.cs`, `Shared/terrain/rooms/TombRooms.cs`,
+  `Dungeons/Tomb of the Ancients.jm` and `... Rooms.jm`, `tools/layout_jm.py`, `tools/make_elder.py`;
+  `TombTests`): their map generator and rooms (AGPL-3.0). Laid out anew each visit from the gods'
+  hall out to five sarcophagi (one may be the treasure room's); breaking three wakes the gods. Our
+  gods, sarcophagi and priests as they were; new: the treasure sarcophagus with canopic jars, bomb
+  traps (they go off when stepped on, theirs never did) and their switches, centre turrets. The
+  Elder Tomb is unchanged (its rooms are now `Tomb of the Ancients Rooms.jm`). World server only.
+- **The Cursed Library from Exalted Sanctum** (2026-12-13;
+  `core/worlds/impl/CursedLibraryWorld.cs`, `WorldManager.cs`, `logic/behaviors/LibraryFights.cs`,
+  `logic/transitions/InLibraryTransition.cs`, `logic/db/BehaviorDb.CursedLibrary.cs`,
+  `Shared/terrain/LibraryLayout.cs`, `Shared/terrain/rooms/LibraryRooms.cs`,
+  `Dungeons/Cursed Library.jm`, `tools/layout_jm.py`; `CursedLibraryTests`): its map generator,
+  rooms, world and fights (AGPL-3.0), over the monsters and art already here, health and shots
+  ours. *Map:* laid out anew each visit, a hub and a run of seven rooms (one a maze) to Avalon's,
+  four branches ending in switch rooms; the `.jm` is a sample for the wiki and the fallback.
+  *World:* switches pressed by standing on them; Avalon's death leaves a Realm Portal and marks the
+  switches left; with both done the corrupted Realm Eye calls everyone back, the spawn room's
+  secret wall goes and the Corruption Phantom rises; its death frees the Eye (two lines in place of
+  their lore chat), which leaves a Realm Portal, and the Portal of Cowardice turns into one.
+  *Fights:* their monsters (Beholder, Poltergeist, Scribe, Bookwyrm, maggots; the Hand's rock,
+  paper and scissors), Avalon on her grid of squares with Book Bombs, the Phantom's wisp waves.
+  Where the Arena brings Avalon or the Phantom, they fight their older way (`InLibraryTransition`).
+  Loot ours. World server only; nothing for Redis.
 - **The Secluded Thicket from Exalted Sanctum** (2026-12-12;
   `core/worlds/impl/SecludedThicketWorld.cs`, `WorldManager.cs`, `ArenaRounds.cs`,
   `logic/behaviors/ThicketFights.cs`, `logic/db/BehaviorDb.SecludedThicket.cs`,
@@ -1455,9 +1566,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   on the spawn, and the .jm map is only for a failure. *World:* each glade but the spawn's and the
   boss's starts with a group on each of its spots: Unicorns 17, Spilled Icecream 13 (three), Big
   Creampuff 12, Hard Candy 11 (four), Rototo 10, Beefy Fairy 9, Gumball Machine 6 and Wishing
-  Trolls 3 (two), by weight. 20 s after it last had a player in it, with one within 50 tiles, a
-  glade gets a group on a spot no one can see, swapping out its oldest unseen group (never a
-  Gumball Machine) when it has one more group than spots. A kin's death (`CandylandKill`) brings
+  Trolls 3 (two), by weight. Every 20 s without a player in it, however far off they are, a
+  glade gets a group on a spot no one can see (Exalted Sanctum's refill only within 50 tiles of a
+  player); within 50 tiles it swaps out its oldest unseen group (never a Gumball Machine) when it
+  has one more group than spots. A kin's death (`CandylandKill`) brings
   its boss 11 times in 28, one of each kind waiting at a time. The gnome (`Candyland Boss
   Spawner`, now only a speaker) says the boss's taunt, and the boss comes to the Boss glade, at
   once if the last has just died, else after up to 4 s. It is Invulnerable for 6.2 s from the
@@ -2542,7 +2654,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   drill and Dwarf Miner and the Crystal Worm Mother placed on the map; the Mother is a segmented
   worm (`SpawnWorm`, `WormSegment`, `CircleArena`) in seven phases with her Father and Children;
   the mushroom leaders lost the Charger Leader's old boss loot and portal. **The Nest**
-  (`BehaviorDb.Nest.cs`, map by `tools/build_nest.py`, world in `Dungeons.xml`): it had no map or
+  (`BehaviorDb.Nest.cs`, map then by `tools/build_nest.py`, world in `Dungeons.xml`): it had no map or
   world; the Killer Bee Queen in eight phases; `RealmManager.OpenHive` opens it beside the Hive;
   The Nest Key sold in the Bazaar (400). **Breath** (`Player.Breath.cs`, replacing
   `HandleOxygen`): 16 s in the Ocean Trench, 14 in the Elder one, 9 in the Cnidarian Reef, refilled
@@ -2557,7 +2669,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `entrance` (a marker: the kept room is entered only by the doors nearest it), in
   `RandomLayoutDesc` and `DungeonGenerator`; `source/Tests/RandomDungeonTests.cs` checks 30
   layouts of each. The Fungal Cavern (20 crystals now, as RealmEye says, or as many as the layout
-  kept: `WorldCountTransition` with `of`), the Nest (`tools/build_nest.py` now draws a pool of
+  kept: `WorldCountTransition` with `of`), the Nest (`tools/build_nest.py`, since replaced by `NestWorld`, drew a pool of
   set pieces after RealmEye's screenshots, with Killer Honey and the Beekeeper's laboratory behind
   `EH Destructible Wall`s; `<Goal path="5">` keeps the Queen five rooms from the start), the new
   **Crystal Cavern** (`tools/build_crystal_cavern.py`, `BehaviorDb.CrystalCavern.cs`: caves,

@@ -653,6 +653,28 @@
 		<OccupySquare/>
 		<ShadowSize>60</ShadowSize>
 	</Object>
+	<!-- the White Star Monument in the Nexus's Arena court (tools/build_nexus_islands.py,
+	     WHITE_STAR): Shoop, the first player to reach the white star (every class quest of every
+	     class), a marble knight on a stepped plinth, a 3D model only the Rust client draws
+	     (tools/build_white_star_monument.py), back to front for the view (ModelDepthSort), with
+	     the white star over him and sparkles (monument.rs) -->
+	<Object type="0x4990" id="White Star Monument">
+		<Class>Monument</Class>
+		<DisplayId>The First White Star</DisplayId>
+		<Model>White Star Monument</Model>
+		<!-- a half turn: facing the path in from the bridge, along the court's north side -->
+		<Rotation>180</Rotation>
+		<Texture>
+			<File>whiteStarMonument128x128</File>
+			<Index>0x00</Index>
+		</Texture>
+		<Static/>
+		<ShadowSize>0</ShadowSize>
+		<ModelContrast>0.42</ModelContrast>
+		<ModelShadow>0.2</ModelShadow>
+		<ModelDepthSort/>
+		<OccupySquare/>
+	</Object>
 	<!-- the Scrying Glass on the Nexus spawn's north side (tools/build_nexus_islands.py): it shows
 	     a player out adventuring, and opens a big view with arrows through everyone and a chat
 	     of its own (core/spectate/SpectatorHub.cs). The Rust client draws its frame and picture

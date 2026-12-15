@@ -67,6 +67,11 @@ namespace WorldServer.core.net.handlers
                 player.SendError("Only the Realm Pass gives this skin.");
                 return false;
             }
+            if (skinDesc.Exclusive)
+            {
+                player.SendError("This skin isn't sold.");
+                return false;
+            }
 
             var best = player.FameCounter?.ClassStats?[skinDesc.PlayerClassType].BestLevel ?? 0;
             if (skinDesc.UnlockLevel > Math.Max(best, player.Level))

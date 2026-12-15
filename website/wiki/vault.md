@@ -49,7 +49,8 @@ device out.
 ## Skins and looks
 
 The **Armoire** on the spawn island sells skins for your class, for gold. A skin is yours for the
-whole account, for every character of that class. The **Name Changer** changes your name: the first
+whole account, for every character of that class. A few skins aren't sold: they're given for
+something a player did, like Shoop's First White Star. The **Name Changer** changes your name: the first
 time is free, after that it costs {{v:name_change}} fame.
 
 ## Character slots

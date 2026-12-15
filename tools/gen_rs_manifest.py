@@ -33,6 +33,8 @@ EMOTES = "kabam/rotmg/emotes/Emotes.as"
 EMOTES_XML = "kabam/rotmg/assets/custom/xmls/EmotesXML.xml"
 # (name, file, cell width, cell height): sheets the AIR client doesn't register
 RS_ONLY_SETS = [
+    # the White Star Monument's model's texture (tools/build_white_star_monument.py)
+    ("whiteStarMonument128x128", "kabam/rotmg/assets/custom/images/WhiteStarMonument128x128.png", 128, 128),
     # the vault's Hard Mode chest (tools/draw_hard_vault.py)
     ("hardVault8x8", "kabam/rotmg/assets/custom/images/HardVault8x8.png", 8, 8),
     # the Black Between's floor, shots, walls of light, rift and planted sword (tools/build_black_between.py)
@@ -55,6 +57,12 @@ RS_ONLY_SETS = [
     ("imprintFx8x8", "kabam/rotmg/assets/custom/images/ImprintFx8x8.png", 8, 8),
     # the Tinkerer and the Chronicler, the quest NPCs (tools/draw_quest_npcs.py)
     ("questNpcs16x16", "kabam/rotmg/assets/custom/images/QuestNpcs16x16.png", 16, 16),
+    # the Deadwater Docks' floors, walls, furniture and shots (tools/draw_docks.py)
+    ("docksObjects8x8", "kabam/rotmg/assets/custom/images/DocksObjects8x8.png", 8, 8),
+    ("docksObjects16x16", "kabam/rotmg/assets/custom/images/DocksObjects16x16.png", 16, 16),
+    # the Crawling Depths' floors, walls, webs, eggs and shots (tools/draw_crawling.py)
+    ("crawlingObjects8x8", "kabam/rotmg/assets/custom/images/CrawlingObjects8x8.png", 8, 8),
+    ("crawlingObjects16x16", "kabam/rotmg/assets/custom/images/CrawlingObjects16x16.png", 16, 16),
     # the Elder Undead Lair's new traps (tools/draw_elder_heroic.py)
     ("elderHeroicTraps8x8", "kabam/rotmg/assets/custom/images/ElderHeroicTraps8x8.png", 8, 8),
     # the Hall of Champions' monument and plinths (tools/draw_champions.py)
@@ -164,8 +172,17 @@ RS_ONLY_CHARS = [
     # (tools/draw_elder_heroic.py)
     ("elderHeroicChars16", "kabam/rotmg/assets/custom/images/ElderHeroicChars16x16.png", 16, 16, 112, 16, "right"),
     ("elderHeroicChars8", "kabam/rotmg/assets/custom/images/ElderHeroicChars8x8.png", 8, 8, 56, 8, "right"),
+    # the Deadwater Docks' crew (tools/draw_docks.py)
+    ("docksChars8x8", "kabam/rotmg/assets/custom/images/DocksChars8x8.png", 8, 8, 56, 184, "right"),
+    ("theatreChars8x8", "kabam/rotmg/assets/custom/images/TheatreChars8x8.png", 8, 8, 56, 24, "right"),
+    ("docksChars16x16", "kabam/rotmg/assets/custom/images/DocksChars16x16.png", 16, 16, 112, 160, "right"),
+    # the Crawling Depths' spiders (tools/draw_crawling.py)
+    ("crawlingChars8x8", "kabam/rotmg/assets/custom/images/CrawlingChars8x8.png", 8, 8, 56, 296, "right"),
+    ("crawlingChars16x16", "kabam/rotmg/assets/custom/images/CrawlingChars16x16.png", 16, 16, 112, 336, "right"),
     # the Realm Pass's skins (tools/draw_pass_skins.py)
     ("passSkins16", "kabam/rotmg/assets/custom/images/PassSkins16x16.png", 16, 16, 112, 48, "right"),
+    # the First White Star, the Paladin skin given to the first white star (tools/draw_white_star_skin.py)
+    ("whiteStarSkin16", "kabam/rotmg/assets/custom/images/WhiteStarSkin16x16.png", 16, 16, 112, 48, "right"),
     # the Mechanic's skins sold at the Armoire (tools/draw_mechanic_skins.py)
     ("mechanicSkins8", "kabam/rotmg/assets/custom/images/MechanicSkins8x8.png", 8, 8, 56, 24, "right"),
     ("mechanicSkins16", "kabam/rotmg/assets/custom/images/MechanicSkins16x16.png", 16, 16, 112, 48, "right"),
@@ -252,6 +269,8 @@ RS_ONLY_MODELS = [
     ("NI Bar", "kabam/rotmg/assets/custom/objects/nexusIslandsBar.obj"),
     ("NI Tower Cap", "kabam/rotmg/assets/custom/objects/nexusIslandsTowerCap.obj"),
     ("NX Great Christmas Tree", "kabam/rotmg/assets/custom/objects/nexusChristmasGreatTree.obj"),
+    # the White Star Monument in the Arena court (tools/build_white_star_monument.py)
+    ("White Star Monument", "kabam/rotmg/assets/custom/objects/whiteStarMonument.obj"),
 ]
 # game data only the Rust client loads
 RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",
@@ -263,10 +282,15 @@ RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/BlackBetweenGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/CrucibleGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml",
-                      "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml"]
+                      "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml",
+                      "kabam/rotmg/assets/custom/xmls/DeadwaterDocksGrounds.xml",
+                      "kabam/rotmg/assets/custom/xmls/CrawlingDepthsGrounds.xml"]
 RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
                       "kabam/rotmg/assets/custom/xmls/ManorVault.xml",
+                      "kabam/rotmg/assets/custom/xmls/DeadwaterDocks.xml",
+                      "kabam/rotmg/assets/custom/xmls/CrawlingDepths.xml",
+                      "kabam/rotmg/assets/custom/xmls/PuppetTheatre.xml",
                       "kabam/rotmg/assets/custom/xmls/ElysiumObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/Realm2Objects.xml",
                       "kabam/rotmg/assets/custom/xmls/NexusGardenObjects.xml",
@@ -289,6 +313,7 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/SummonerSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/DuatObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/RingbornObjects.xml",
+                      "kabam/rotmg/assets/custom/xmls/WhiteStarSkin.xml",
                       "kabam/rotmg/assets/custom/xmls/PassSkins.xml"]
 ADD_EMOTE = re.compile(r'addEmote\("((?:[^"\\]|\\.)*)",\s*AssetLibrary\.getImageFromSet\("(\w+)",\s*(\d+)\)(?:,\s*([\d.]+))?')
 

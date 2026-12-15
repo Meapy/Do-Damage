@@ -62,6 +62,8 @@ fresh worktree's first release build takes about 5 minutes.
   `coalescedEvents: [itself]` (winit reads only the coalesced list where the browser has one), or
   the finger never moves. The front screens can't be tried by `--fingers`: a test window in the
   background gets about one frame there, so the script never runs; use the browser.
+- **A new flag** must also be listed in `login::startup`, which refuses any other: the run then
+  stays on the main menu with no sign-in and nothing in the log.
 - **A whole phone, emulated:** drive a headless Edge over the DevTools protocol (Node has
   `WebSocket`; `--user-data-dir` must be a full path): `Emulation.setDeviceMetricsOverride`
   (844x390, scale 3, mobile), `setTouchEmulationEnabled`, `Input.dispatchTouchEvent` for real
@@ -204,6 +206,7 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--bench` | No vsync or frame cap, and every 2 s the frame rate, CPU time by section and draw calls in the log (measure a release build) |
 | `--shot <png> --shot-after <seconds>` | Save one frame, then quit |
 | `--size WxH` | Open the window at this size (physical pixels) |
+| `--safe l,t,r,b` | With `--touch`: keep those edges clear, as a phone's notch and home bar (`52,0,16,21`: an iPhone sideways, notch on the left) |
 | `--touch` | Play by touch: the touch controls, the phone layout (a window under 560 pixels tall at 100% scaling), the Touch tab, the window's touches as fingers |
 | `--fingers "down@ms:id:x,y;move@ms:id:x,y;up@ms:id:x,y"` | With `--touch`: fingers on the screen, timed as `--mouse-script` is |
 | `--look off\|glow\|vivid\|all` | The glow and colours for this run, whatever the options say |
@@ -308,7 +311,9 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
 - **Teleports:** `/tq <id>` lands beside the object; teleporting onto ground no one can walk on is
   refused by the client without a word. A random-layout dungeon's rooms differ each run, so reach
   one with `/tq <an object in it>` (`Lake Heart`, `Chasm Heart`, a keeper) and expect "There is
-  no ..." when that run didn't pick the room.
+  no ..." when that run didn't pick the room. It finds characters, not scenery: a statue or
+  monument says "There is no ...", so `/tq` someone beside it (the White Star Monument: `/tq The
+  Warcaller`) and `--walk-to` the rest.
 - **Two players on a fresh stack** (a card, the Scrying Glass): register a second account with
   `/account/register` (`newGuid`, `newPassword`, `name`) for the bot. The account server allows
   5 new accounts an hour from one address, in memory: past that it answers "Too many new
@@ -326,8 +331,11 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
 - **A class Tester has no character of:** the copied data's two slots are full ("Too many
   characters"; a new account has two as well). On the test copy, raise them
   (`HSET account.<id> maxCharSlot 20`) or `/char/delete` one (`guid`, `password`, `charId`), then
-  `bsk-bot --char new --class <name or 0x type>`; `--credentials` then plays it if it comes first
-  in `/char/list`.
+  `bsk-bot --char new --class <name or 0x type>` (`--skin <0x type>` dresses it in a skin the
+  account owns); `--credentials` then plays it if it comes first in `/char/list`, which isn't
+  newest first: on the test copy, take the others out of the account's `alive.<id>` set (its
+  members are 4-byte little-endian ids; `redis-cli` from Git Bash can't send them, a short
+  Python script over a socket can).
 - **`--effect` repeats** every half second, so two or three overlap in a shot: judge how heavy an
   effect looks from a real cast (`--mouse` on the target, `--hold space:150`).
 - **The Bard's lute** (`lute.rs`) is put together in the client from recordings
@@ -450,10 +458,14 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
 - **HUD:** `hud::Layout` works everything out from the window size each frame: the world fills the
   window and the HUD is one bar down the right (minimap, bars, character card at the top; interact
   area, inventory, potions, equipment and the Nexus button at the foot). Played by touch on a
-  screen under 560 CSS pixels tall (`Layout::for_touch`, `compact`) the bar is the bars and its
+  screen under 560 CSS pixels tall (`Layout::fitted` by touch, `compact`) the bar is the bars and its
   foot, bigger; the minimap sits beside it at `mini_s`, and the card opens over the world when the
   bars are tapped (`HudState::card_open`), over the minimap and the counts, the touch buttons
-  moved beside it (`Layout::card_over`). The pieces (`group`,
+  moved beside it (`Layout::card_over`). In the browser the canvas fills the whole screen, under a
+  phone's notch and home bar: `Layout::safe` (from `web::safe_insets`, the page's `#safe`
+  element padded with `env(safe-area-inset-*)`, the side away from the notch cut to its corners)
+  is what the bar, the top-left lists, the chat and the touch buttons keep clear of; place a new
+  piece by the screen's edge from `left()` and `bottom()`, not 0 and `h`. The pieces (`group`,
   `hud_box`, `grid_slot`, `status_bar`, `draw_card`...) take a rectangle, so they can go anywhere.
 - **Swap-out row:** held back. The server keeps slots 20-23 for it (stats 144-147,
   `hud::SWAP_FIRST`, `InventoryConstants`); the client doesn't show them yet.

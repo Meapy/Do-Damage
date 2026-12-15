@@ -570,6 +570,20 @@ namespace WorldServer.core.objects
             // (the world brings it back)
             if (this is Enemy && World != null && !World.MonsterMayStand(pos.X, pos.Y) && World.MonsterMayStand(X, Y))
                 return;
+            // nor does it step from firm ground onto ground it shuns (the Arena's lava): it slides
+            // along the edge where one way alone keeps it off
+            if (this is Enemy self && World != null && World.MonsterShuns(self, pos.X, pos.Y) && !World.MonsterShuns(self, X, Y))
+            {
+                if (pos.X != X && !World.MonsterShuns(self, pos.X, Y) && RegionUnblocked(pos.X, Y))
+                    pos.Y = Y;
+                else if (pos.Y != Y && !World.MonsterShuns(self, X, pos.Y) && RegionUnblocked(X, pos.Y))
+                    pos.X = X;
+                else
+                {
+                    World.MonsterHeldBack(self);
+                    return;
+                }
+            }
             Move(pos.X, pos.Y);
             // up or down a stair, on stacked floors
             if (World?.Levels != null)

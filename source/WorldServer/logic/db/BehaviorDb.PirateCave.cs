@@ -11,6 +11,13 @@ namespace WorldServer.logic
 {
     partial class BehaviorDb
     {
+        // Dreadstump's shots, by projectile: his cutlass, the cannonball he eats, his pistol shot
+        // and the cannons' balls
+        private const int DreadBlade = 0;
+        private const int DreadCannonball = 1;
+        private const int DreadShot = 2;
+        private const int DreadBroadside = 3;
+
         private _ PirateCave = () => PirateCaveBehaviours(Behav(), false);
         private _ ElderPirateCave = () => PirateCaveBehaviours(Behav(), true);
 
@@ -29,18 +36,93 @@ namespace WorldServer.logic
                     new DropPortalOnDeath("Realm Portal", probability: 1.0, timeout: null),
                     // the regular dungeon leads to its Elder version half the time
                     new DropPortalOnDeath("Elder Pirate Cave Portal", elder ? 0 : 0.5, xAdjustment: 3),
+                    // Exalted Sanctum's fight (AGPL-3.0): asleep and untouchable until a player
+                    // comes near; he keeps away, then circles with his cutlass and shot and eats
+                    // cannonballs; below 35% he takes to his mast (his spawn point: there is no ship
+                    // here) and calls the cannons (Broadsides), which fire across his room to the
+                    // end; below 25% he insults you between volleys, armoured.
                     new State("Idle",
-                        new PlayerWithinTransition(15, "swiggity")
+                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                        new Prioritize(
+                            new StayCloseToSpawn(EsWalk(0.2), 2),
+                            new Wander(EsWalk(0.01))
+                            ),
+                        new PlayerWithinTransition(8, "waking")
                         ),
-                    new State("swiggity",
-                        new StayCloseToSpawn(1, 7),
-                        new Wander(0.3),
-                        new Shoot(radius: 8, count: 1, projectileIndex: 1, coolDown: Cd(2000), predictive: 0.9),
-                        new Shoot(radius: 8, count: 1, projectileIndex: 0, coolDown: Cd(1000), predictive: 0.9),
-                        new Taunt(0.3, 14000,
-                            "Hah! I'll drink my rum out of your skull!",
-                            "Eat cannonballs!",
-                            "Arrrr..."
+                    new State("waking",
+                        new TimedTransition(2800, "keep away")
+                        ),
+                    new State("keep away",
+                        new Taunt("Hah! I'll drink my rum out of your skull!", "Hah! I'll cut ye into parrot crackers!"),
+                        new Prioritize(
+                            new StayBack(EsWalk(0.5), 7),
+                            new Wander(EsWalk(0.3))
+                            ),
+                        new Shoot(14, projectileIndex: DreadBlade, coolDownOffset: 1, coolDown: Cd(600)),
+                        new HpLessTransition(0.85, "circling")
+                        ),
+                    new State("circling",
+                        new Taunt("Arrrr..."),
+                        new Prioritize(
+                            new Orbit(EsTps(0.5), 5, 14, speedVariance: 0.3, radiusVariance: 0.5),
+                            new Wander(EsWalk(0.3))
+                            ),
+                        new HpLessTransition(0.35, "to the mast"),
+                        new State("cutlass and shot",
+                            new Shoot(14, projectileIndex: DreadShot, coolDownOffset: 1, coolDown: Cd(2000)),
+                            new Shoot(14, projectileIndex: DreadBlade, coolDownOffset: 600, coolDown: Cd(1000)),
+                            new TimedTransition(5000, "eat cannonballs")
+                            ),
+                        new State("eat cannonballs",
+                            new ConditionEffectBehavior(ConditionEffectIndex.Armored),
+                            new Flash(0xffff0000, 0.2, 9),
+                            new Taunt("Eat cannonballs!"),
+                            new Shoot(14, projectileIndex: DreadCannonball, coolDownOffset: 1800, coolDown: 10000),
+                            new Shoot(14, projectileIndex: DreadCannonball, coolDownOffset: 2400, coolDown: 10000),
+                            new Shoot(14, projectileIndex: DreadCannonball, coolDownOffset: 3000, coolDown: 10000),
+                            new Shoot(14, projectileIndex: DreadShot, coolDownOffset: 4000, coolDown: 10000),
+                            new TimedTransition(4200, "cutlass and shot")
+                            )
+                        ),
+                    new State("to the mast",
+                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                        new Taunt("I'll turn you into a hearth-rug!", "Ye trifle with the strongest fleet on the high seas!"),
+                        new CircleSpawn(EsWalk(0.77), 3),
+                        new TimedTransition(3200, "fire the cannons")
+                        ),
+                    new State("cannons",
+                        new Broadsides(DreadBroadside, 3, 4, new Cooldown(Cd(2800), 800)),
+                        new State("fire the cannons",
+                            new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                            new Taunt("Fire the cannons!"),
+                            new CircleSpawn(EsWalk(0.3), 3.5),
+                            new TimedTransition(2000, "at the mast")
+                            ),
+                        new State("at the mast",
+                            new CircleSpawn(EsWalk(0.3), 3.5),
+                            new Shoot(14, count: 2, shootAngle: 9, projectileIndex: DreadBlade, coolDownOffset: 1, coolDown: Cd(1000)),
+                            new Shoot(14, count: 3, shootAngle: 15, projectileIndex: DreadShot, coolDownOffset: 1, coolDown: Cd(2400)),
+                            new HpLessTransition(0.25, "insult")
+                            ),
+                        new State("last stand",
+                            new ConditionEffectBehavior(ConditionEffectIndex.Armored),
+                            new CircleSpawn(EsWalk(0.3), 3.5),
+                            new State("insult",
+                                new Flash(0xffff0000, 0.2, 8),
+                                new Taunt("Macrocephalic baboon!", "Antediluvian jobbernowl!", "Ten thousand thundering typhoons!", "You odd-toed ungulate!", "Blue-blistering barnacles!"),
+                                new Shoot(14, projectileIndex: DreadCannonball, coolDownOffset: 1600, coolDown: 10000),
+                                new Shoot(14, count: 3, shootAngle: 12, projectileIndex: DreadShot, coolDownOffset: 1600, coolDown: 10000),
+                                new Shoot(14, projectileIndex: DreadCannonball, coolDownOffset: 2400, coolDown: 10000),
+                                new Shoot(14, count: 3, shootAngle: 12, projectileIndex: DreadShot, coolDownOffset: 2400, coolDown: 10000),
+                                new Shoot(14, projectileIndex: DreadCannonball, coolDownOffset: 3200, coolDown: 10000),
+                                new Shoot(14, count: 3, shootAngle: 12, projectileIndex: DreadShot, coolDownOffset: 3200, coolDown: 10000),
+                                new TimedTransition(4200, "broadsides")
+                                ),
+                            new State("broadsides",
+                                new Shoot(14, count: 2, shootAngle: 9, projectileIndex: DreadBlade, coolDownOffset: 1, coolDown: Cd(1000)),
+                                new Shoot(14, count: 3, shootAngle: 15, projectileIndex: DreadShot, coolDownOffset: 1, coolDown: Cd(2400)),
+                                new TimedTransition(5000, "insult")
+                                )
                             )
                         )
                     ),

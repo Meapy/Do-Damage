@@ -16855,6 +16855,19 @@
 			<Speed>130</Speed>
 			<LifetimeMS>1100</LifetimeMS>
 		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Gold Shot</ObjectId>
+			<Damage>23</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>2000</LifetimeMS>
+		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Cannonball</ObjectId>
+			<Damage>32</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>2750</LifetimeMS>
+			<Size>160</Size>
+		</Projectile>
 		<XpBonus>2</XpBonus>
 	</Object>
 	<Object type="0xD326" id="Elder Draconis Key">

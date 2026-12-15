@@ -34,12 +34,16 @@ pub struct Layout {
     pub h: f32,
     /// HUD units (the AIR client's pixels) to screen pixels.
     pub s: f32,
-    /// A phone played by touch (`for_touch`): the bar holds the bars and its foot (equipment,
+    /// A phone played by touch (`fitted` with a `touch_px`): the bar holds the bars and its foot (equipment,
     /// potions, inventory, interact area) big enough for fingers; the minimap sits beside it,
     /// smaller, and the character card opens over the world when the bars are tapped.
     pub compact: bool,
     /// The compact bar's card is open (`HudState::card_open`).
     pub card_open: bool,
+    /// The screen's edges kept clear (left, top, right, bottom, renderer pixels): a phone's
+    /// notch, rounded corners and home bar. The world is drawn under them; the HUD's parts and
+    /// the touch controls keep inside.
+    pub safe: [f32; 4],
 }
 
 /// Windows on a phone: drawn big enough to read rather than shrunk to fit, and scrolled like a
@@ -180,9 +184,10 @@ pub mod page {
     }
 }
 
-/// Tiles from top to bottom on a phone at World zoom 100% (a 1080p monitor shows 21.6, but on a
-/// screen a third as tall those are too small to read; 1440p's 50-pixel tiles showed under 10).
-const PHONE_TILES_TALL: f64 = 16.0;
+/// Tiles from top to bottom on a phone at World zoom 100%: near a 1080p monitor's 21.6, as seeing
+/// what's coming matters more than big sprites (16 was too little to dodge by; 1440p's 50-pixel
+/// tiles showed under 10). The World zoom slider still draws them bigger.
+const PHONE_TILES_TALL: f64 = 20.0;
 
 /// The compact bar's design height: the bars, then its foot.
 const COMPACT_H: f32 = BARS_H + GAP + NEXUS_UP + GAP;
@@ -261,21 +266,33 @@ pub fn grid_slot(r: [f32; 4], s: f32, cols: u32, i: u32) -> [f32; 4] {
 
 impl Layout {
     pub fn new(w: u32, h: u32) -> Self {
-        let (w, h) = (w.max(1) as f32, h.max(1) as f32);
-        // The bar's parts fit the height, and the bar takes at most 30% of the width.
-        let s = (h / HUD_H).min(w * 0.3 / COL_W).clamp(0.45, 4.0);
-        Layout { w, h, s, compact: false, card_open: false }
+        Layout::fitted(w, h, [0.0; 4], None)
     }
 
-    /// For touch play, `px` renderer pixels a CSS pixel: a phone's short screen gets the compact
-    /// bar, its slots near a fingertip's size.
-    pub fn for_touch(w: u32, h: u32, px: f32) -> Self {
-        let mut l = Layout::new(w, h);
-        if l.h / px.max(0.1) < COMPACT_BELOW {
+    /// The HUD for a screen with edges kept clear (`safe`). For touch play, `Some(px)` renderer
+    /// pixels a CSS pixel: a phone's short screen gets the compact bar, its slots near a
+    /// fingertip's size.
+    pub fn fitted(w: u32, h: u32, safe: [f32; 4], touch_px: Option<f32>) -> Self {
+        let (w, h) = (w.max(1) as f32, h.max(1) as f32);
+        let room = (h - safe[1] - safe[3]).max(1.0);
+        // The bar's parts fit the height, and the bar takes at most 30% of the width.
+        let s = (room / HUD_H).min(w * 0.3 / COL_W).clamp(0.45, 4.0);
+        let mut l = Layout { w, h, s, compact: false, card_open: false, safe };
+        if touch_px.is_some_and(|px| h / px.max(0.1) < COMPACT_BELOW) {
             l.compact = true;
-            l.s = (l.h / COMPACT_H).min(l.w * 0.3 / COL_W).clamp(0.45, 4.0);
+            l.s = (room / COMPACT_H).min(w * 0.3 / COL_W).clamp(0.45, 4.0);
         }
         l
+    }
+
+    /// The left edge the HUD's parts keep to (the quest, the lists, the chat).
+    pub fn left(&self) -> f32 {
+        self.safe[0]
+    }
+
+    /// The bottom edge the HUD's parts keep to.
+    pub fn bottom(&self) -> f32 {
+        self.h - self.safe[3]
     }
 
     /// The minimap's scale: the bar's, or smaller beside the compact bar.
@@ -300,9 +317,9 @@ impl Layout {
         self.w
     }
 
-    /// The bar's left edge.
+    /// The bar's left edge (its glass runs on to the screen's edge, past what's kept clear).
     fn col_x(&self) -> f32 {
-        (self.w - COL_W * self.s).round()
+        (self.w - self.safe[2] - COL_W * self.s).round()
     }
 
     /// The whole bar down the right of the window.
@@ -314,20 +331,20 @@ impl Layout {
     /// A box in the bar, `y` HUD units below its top.
     fn col(&self, x: f32, y: f32, w: f32, h: f32) -> [f32; 4] {
         let s = self.s;
-        [self.col_x() + x * s, (y * s).round(), w * s, h * s]
+        [self.col_x() + x * s, (self.safe[1] + y * s).round(), w * s, h * s]
     }
 
     /// A box in the bar whose top is `up` HUD units above the screen's bottom.
     fn col_up(&self, x: f32, up: f32, w: f32, h: f32) -> [f32; 4] {
         let s = self.s;
-        [self.col_x() + x * s, (self.h - up * s).round(), w * s, h * s]
+        [self.col_x() + x * s, (self.bottom() - up * s).round(), w * s, h * s]
     }
 
     /// The minimap's box, square in the top right corner (beside the compact bar).
     pub fn minimap_box(&self) -> [f32; 4] {
         if self.compact {
             let side = (MAP_BOX * self.mini_s()).round();
-            return [self.col_x() - side - (GAP * self.s).round(), (GAP * self.s).round(), side, side];
+            return [self.col_x() - side - (GAP * self.s).round(), (self.safe[1] + GAP * self.s).round(), side, side];
         }
         self.col(0.0, 0.0, COL_W, MAP_BOX)
     }
@@ -346,8 +363,8 @@ impl Layout {
         if self.compact {
             // over the world beside the bar, from the top
             let (s, gap) = (self.s, (GAP * self.s).round());
-            let h = (self.h - 2.0 * gap).min(430.0 * s);
-            return [self.col_x() - (COL_W * s).round() - gap, gap, COL_W * s, h];
+            let h = (self.bottom() - self.safe[1] - 2.0 * gap).min(430.0 * s);
+            return [self.col_x() - (COL_W * s).round() - gap, self.safe[1] + gap, COL_W * s, h];
         }
         let top = self.col(0.0, MAP_BOX + BARS_H + GAP, COL_W, 0.0);
         let bottom = self.nexus_button()[1] - GAP * self.s;
@@ -490,13 +507,13 @@ impl Layout {
         50.0 * zoom as f64 * (self.h as f64 / 1440.0).max(1.0)
     }
 
-    /// Where the player stands (`Camera`'s screen rects): centred across the world left of the
-    /// bar (the world runs on under it, but that part is hidden), a little below the middle
+    /// Where the player stands (`Camera`'s screen rects): centred across the world between the
+    /// edge kept clear and the bar (the world runs on under both, but under the bar it's hidden), a little below the middle
     /// (`centered`) or three quarters of the way down, on a whole pixel so we're drawn on the
     /// same pixels every frame (`view::draw_object`).
     pub fn camera_point(&self, centered: bool) -> (f64, f64) {
         let down = if centered { 13.0 / 24.0 } else { 3.0 / 4.0 };
-        ((self.col_x() as f64 / 2.0).round(), (self.h as f64 * down).round())
+        (((self.left() + self.col_x()) as f64 / 2.0).round(), (self.h as f64 * down).round())
     }
 
     /// A font size in HUD units, on the screen (never unreadably small).
@@ -4150,7 +4167,7 @@ pub fn draw_quest(
         (Some(q), Some(desc)) if boss_showing(world, quest) => {
             let (hp, max) = (q.stat_int(stat::HP).unwrap_or(0), q.stat_int(stat::MAX_HP).unwrap_or(0));
             let me = world.player().map(|p| (p, tr("You")));
-            draw_boss(ui, lay, [0.0, 0.0], me, q, desc, hp, max, dealt, top.filter(|_| near), near) + GAP * lay.s
+            draw_boss(ui, lay, [lay.left(), lay.safe[1]], me, q, desc, hp, max, dealt, top.filter(|_| near), near) + GAP * lay.s
         }
         _ => 0.0,
     };
@@ -4164,15 +4181,15 @@ pub fn draw_history_and_keys(ui: &mut Ui, lay: &Layout, y: f32, keys: &[u32], hi
     let hl = history_layout(lay, history, state, y);
     draw_history(ui, lay, &hl, history, state, mouse);
     let r = hl.list.unwrap_or(hl.burger);
-    draw_keys(ui, lay.s, keys, r[1] + r[3]);
+    draw_keys(ui, lay.s, lay.left(), keys, r[1] + r[3]);
     y
 }
 
 /// The dungeon keys we hold (`KeysView`), in a row from `y` down.
-fn draw_keys(ui: &mut Ui, s: f32, keys: &[u32], y: f32) {
+fn draw_keys(ui: &mut Ui, s: f32, left: f32, keys: &[u32], y: f32) {
     for (i, &c) in keys.iter().enumerate() {
         // A key: a ring and a shaft, in the key's colour.
-        let (x, y) = (12.0 * s + i as f32 * 26.0 * s, y + 12.0 * s);
+        let (x, y) = (left + 12.0 * s + i as f32 * 26.0 * s, y + 12.0 * s);
         theme::fill(ui.renderer, [x - 3.0 * s, y - 3.0 * s, 24.0 * s, 24.0 * s], 6.0 * s, 0x000000, 0.45);
         theme::fill(ui.renderer, [x, y + 4.0 * s, 10.0 * s, 10.0 * s], 5.0 * s, c, 1.0);
         theme::fill(ui.renderer, [x + 8.0 * s, y + 7.0 * s, 10.0 * s, 4.0 * s], 1.0, c, 1.0);
@@ -4455,13 +4472,13 @@ impl HistoryLayout {
 /// under the one picked everyone who hit it.
 pub fn history_layout(lay: &Layout, history: &[crate::game::BossFight], state: &HudState, y0: f32) -> HistoryLayout {
     let s = lay.s;
-    let burger = [0.0, y0, BURGER * s, BURGER * s];
+    let burger = [lay.left(), y0, BURGER * s, BURGER * s];
     let mut hl = HistoryLayout { burger, list: None, buttons: vec![(Button::History, burger)], rows: Vec::new() };
     if !state.history_open {
         return hl;
     }
     let top = burger[1] + burger[3];
-    let (x, w) = (4.0 * s, (HISTORY_W - 8.0) * s);
+    let (x, w) = (lay.left() + 4.0 * s, (HISTORY_W - 8.0) * s);
     let mut y = top + 6.0 * s;
     hl.rows.push(HistoryRow::Title([x, y, w, 16.0 * s]));
     y += 18.0 * s;
@@ -5079,12 +5096,22 @@ pub fn draw_chat(
     let size = lay.font(14.0 * chat_size);
     let line_h = (size * 1.3).round();
     let margin = 10.0 * s;
-    let max_w = (lay.chat_right() - 2.0 * margin - 16.0 * s).min(620.0 * s * chat_size).max(120.0);
-    let max_rows = ((lay.h * (0.4 * chat_size).min(0.6)) / line_h).floor().max(3.0) as usize;
-    let mut bottom = lay.h - margin;
+    let left = lay.left() + margin;
+    let max_w = (lay.chat_right() - lay.left() - 2.0 * margin - 16.0 * s).min(620.0 * s * chat_size).max(120.0);
+    let mut max_rows = ((lay.h * (0.4 * chat_size).min(0.6)) / line_h).floor().max(3.0) as usize;
+    // On a phone, lines that come in while playing keep to a short strip, off the move stick's
+    // way; typing or scrolling back shows the whole box.
+    let peek = lay.compact && input.is_none() && scroll.is_none();
+    let max_w = if peek {
+        max_rows = max_rows.min(4);
+        max_w.min(((lay.chat_right() - lay.left()) * 0.5).max(120.0))
+    } else {
+        max_w
+    };
+    let mut bottom = lay.bottom() - margin;
     let mut button = None;
     if let Some(input) = input {
-        let r = [margin, bottom - line_h - 12.0 * s, max_w + 16.0 * s, line_h + 12.0 * s];
+        let r = [left, bottom - line_h - 12.0 * s, max_w + 16.0 * s, line_h + 12.0 * s];
         bottom = draw_chat_tabs(ui, r, channel, mouse, &mut clicks, size, s) - 6.0 * s;
         let b = draw_show_button(ui, r, (hidden, menu), mouse, &mut clicks, s);
         draw_line_edit(ui, input, [r[0] + 10.0 * s, r[1], b[0] - r[0] - 18.0 * s, r[3]], size, tr("Say something, or /help"), now);
@@ -5149,16 +5176,16 @@ pub fn draw_chat(
     // as dark as Options, Visuals, Chat background says (none at 0%)
     let back_alpha = if strong { 0.55 } else { 0.32 } * chat_alpha.clamp(0.0, 1.0);
     if back_alpha > 0.0 {
-        theme::fill(ui.renderer, [margin, bottom - back_h, back_w, back_h], 6.0 * s, 0x000000, back_alpha);
+        theme::fill(ui.renderer, [left, bottom - back_h, back_w, back_h], 6.0 * s, 0x000000, back_alpha);
     }
     if skip > 0 {
         let t = tn!(skip, "{n} newer line below (Page Down)|{n} newer lines below (Page Down)");
         let small = lay.font(11.0);
-        ui.label(&t, margin + 8.0 * s, bottom - back_h - small * 1.4, small, true, color::TEXT_DIM);
+        ui.label(&t, left + 8.0 * s, bottom - back_h - small * 1.4, small, true, color::TEXT_DIM);
     }
     // the scroll bar: where the rows shown are in all of it (Page Up and Down, or the wheel, move it)
     if bar {
-        let track = [margin + 5.0 * s, bottom - back_h + 5.0 * s, 4.0 * s, back_h - 10.0 * s];
+        let track = [left + 5.0 * s, bottom - back_h + 5.0 * s, 4.0 * s, back_h - 10.0 * s];
         theme::fill(ui.renderer, track, 2.0 * s, 0x000000, 0.55);
         let h = (track[3] * rows.len() as f32 / total as f32).max(10.0 * s);
         let from_bottom = (track[3] - h) * (skip as f32 / (total - rows.len()).max(1) as f32).min(1.0);
@@ -5166,7 +5193,7 @@ pub fn draw_chat(
     }
     for (i, (star, row, help_target)) in rows.iter().enumerate() {
         let y = bottom - 5.0 * s - line_h * (i as f32 + 1.0);
-        let mut x = margin + 8.0 * s + bar_w;
+        let mut x = left + 8.0 * s + bar_w;
         if let Some((stars, hard)) = *star {
             crate::stars::icon_hard(ui.renderer, x + 8.0 * star_k, y + line_h / 2.0, star_k, crate::stars::color(stars, classes), hard);
             x += star_w;

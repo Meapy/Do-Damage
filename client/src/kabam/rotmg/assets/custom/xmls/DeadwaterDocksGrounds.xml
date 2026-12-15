@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Deadwater Docks as Exalted Sanctum remade it (AGPL-3.0): their grounds, objects and new
+     crew, on our sheets drawn from theirs by tools/draw_docks.py. The map is laid out by
+     DocksWorld (Shared/terrain/DocksLayout.cs). -->
+<GroundTypes>
+	<Ground type="0xb0fb" id="Docks Crystal Wood">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0xb4</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <NoWalk />
+	</Ground>
+	<Ground type="0xb092" id="Docks Dark Sand">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x17</Index>
+      </Texture>
+      <BlendPriority>5</BlendPriority>
+	</Ground>
+	<Ground type="0xb094" id="Docks Dark Water">
+      <DisplayId>Dead Water</DisplayId>
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0xa3</Index>
+      </Texture>
+      <NoWalk />
+      <Sink />
+      <Speed>.666</Speed>
+      <Animate dx=".2" dy=".05">Wave</Animate>
+	</Ground>
+	<Ground type="0xb0e8" id="Docks Horizontal Wood Hallway L">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x8a</Index>
+      </Texture>
+      <BlendPriority>10</BlendPriority>
+	</Ground>
+	<Ground type="0xb0e9" id="Docks Horizontal Wood Hallway M">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x8b</Index>
+      </Texture>
+      <BlendPriority>10</BlendPriority>
+	</Ground>
+	<Ground type="0xb0ea" id="Docks Horizontal Wood Hallway R">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x8c</Index>
+      </Texture>
+      <BlendPriority>10</BlendPriority>
+	</Ground>
+	<Ground type="0xb0e0" id="Docks House Stone Bricks">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x39</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+	</Ground>
+	<Ground type="0xb0de" id="Docks House Stone Entrance">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x3f</Index>
+      </Texture>
+      <NoBlend />
+	</Ground>
+	<Ground type="0xb0dd" id="Docks House Wood">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x1d</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+	</Ground>
+	<Ground type="0xb0dc" id="Docks House Wood Entrance">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x1f</Index>
+      </Texture>
+      <NoBlend />
+	</Ground>
+	<Ground type="0xb0cf" id="Docks King Carpet B">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0xa1</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <Color>0xA5263F</Color>
+	</Ground>
+	<Ground type="0xb0ce" id="Docks King Carpet BL">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0xa0</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <Color>0xA5263F</Color>
+	</Ground>
+	<Ground type="0xb0d0" id="Docks King Carpet BR">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0xa2</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <Color>0xA5263F</Color>
+	</Ground>
+	<Ground type="0xb0d2" id="Docks King Carpet I BL">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x84</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <Color>0xA5263F</Color>
+	</Ground>
+	<Ground type="0xb0d1" id="Docks King Carpet I BR">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x83</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <Color>0xA5263F</Color>
+	</Ground>
+	<Ground type="0xb0d4" id="Docks King Carpet I TL">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x94</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <Color>0xA5263F</Color>
+	</Ground>
+	<Ground type="0xb0d3" id="Docks King Carpet I TR">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x93</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <Color>0xA5263F</Color>
+	</Ground>
+	<Ground type="0xb0cc" id="Docks King Carpet L">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x90</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <Color>0xA5263F</Color>
+	</Ground>
+	<Ground type="0xb0c8" id="Docks King Carpet M">
+      <RandomTexture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0x91</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0x70</Index>
+        </Texture>
+      </RandomTexture>
+      <BlendPriority>9</BlendPriority>
+	</Ground>
+	<Ground type="0xb0cd" id="Docks King Carpet R">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x92</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <Color>0xA5263F</Color>
+	</Ground>
+	<Ground type="0xb0d7" id="Docks King Carpet Stair L">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x49</Index>
+      </Texture>
+      <Speed>.8</Speed>
+      <BlendPriority>9</BlendPriority>
+      <Color>0xA5263F</Color>
+	</Ground>
+	<Ground type="0xb0d8" id="Docks King Carpet Stair M">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x4a</Index>
+      </Texture>
+      <Speed>.8</Speed>
+      <BlendPriority>9</BlendPriority>
+	</Ground>
+	<Ground type="0xb0d9" id="Docks King Carpet Stair R">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0xa4</Index>
+      </Texture>
+      <Speed>.8</Speed>
+      <BlendPriority>9</BlendPriority>
+      <Color>0xA5263F</Color>
+	</Ground>
+	<Ground type="0xb0ca" id="Docks King Carpet T">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x81</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <Color>0xA5263F</Color>
+	</Ground>
+	<Ground type="0xb0c9" id="Docks King Carpet TL">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x80</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <Color>0xA5263F</Color>
+	</Ground>
+	<Ground type="0xb0cb" id="Docks King Carpet TR">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x82</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <Color>0xA5263F</Color>
+	</Ground>
+	<Ground type="0xb0da" id="Docks King Wood">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x4b</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+	</Ground>
+	<Ground type="0xb0fd" id="Docks King Wood Crack">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x4b</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+	</Ground>
+	<Ground type="0xb0fe" id="Docks King Wood Cracked">
+      <RandomTexture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xbc</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xbd</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xbe</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xbf</Index>
+        </Texture>
+      </RandomTexture>
+      <BlendPriority>9</BlendPriority>
+	</Ground>
+	<Ground type="0xb000" id="Docks King Wood NoWalk">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x4b</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <NoWalk />
+	</Ground>
+	<Ground type="0xb0d6" id="Docks King Wood Reflection B">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x57</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <NoWalk />
+	</Ground>
+	<Ground type="0xb0d5" id="Docks King Wood Reflection BL">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x56</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <NoWalk />
+	</Ground>
+	<Ground type="0xb0e1" id="Docks King Wood Reflection BR">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x58</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <NoWalk />
+	</Ground>
+	<Ground type="0xb0e3" id="Docks King Wood Reflection T">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x54</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <NoWalk />
+	</Ground>
+	<Ground type="0xb0e2" id="Docks King Wood Reflection TL">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x53</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <NoWalk />
+	</Ground>
+	<Ground type="0xb0e4" id="Docks King Wood Reflection TR">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x55</Index>
+      </Texture>
+      <BlendPriority>9</BlendPriority>
+      <NoWalk />
+	</Ground>
+	<Ground type="0xb0db" id="Docks King Wood Stair">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x4c</Index>
+      </Texture>
+      <Speed>.8</Speed>
+      <BlendPriority>9</BlendPriority>
+	</Ground>
+	<Ground type="0xb091" id="Docks Sand">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x1a</Index>
+      </Texture>
+      <BlendPriority>6</BlendPriority>
+	</Ground>
+	<Ground type="0xb0f8" id="Docks Stone Full">
+      <SameTypeEdgeMode />
+      <RandomTexture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xa5</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xb5</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xa5</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xb6</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xa5</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xb7</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xa5</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xb8</Index>
+        </Texture>
+      </RandomTexture>
+      <Edge>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xa6</Index>
+        </Texture>
+      </Edge>
+      <Corner>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xab</Index>
+        </Texture>
+      </Corner>
+      <InnerCorner>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xa8</Index>
+        </Texture>
+      </InnerCorner>
+      <BlendPriority>10</BlendPriority>
+	</Ground>
+	<Ground type="0xb0fc" id="Docks Vault Tile">
+      <RandomTexture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xde</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0xdf</Index>
+        </Texture>
+      </RandomTexture>
+      <BlendPriority>9</BlendPriority>
+      <NoWalk />
+	</Ground>
+	<Ground type="0xb096" id="Docks Vertical Wood">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x12</Index>
+      </Texture>
+      <BlendPriority>10</BlendPriority>
+	</Ground>
+	<Ground type="0xb0ed" id="Docks Vertical Wood Blood">
+      <RandomTexture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0x7c</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0x7d</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0x7e</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0x7f</Index>
+        </Texture>
+      </RandomTexture>
+      <BlendPriority>10</BlendPriority>
+	</Ground>
+	<Ground type="0xb0ec" id="Docks Vertical Wood Cracked">
+      <RandomTexture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0x78</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0x79</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0x7a</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0x7b</Index>
+        </Texture>
+      </RandomTexture>
+      <BlendPriority>10</BlendPriority>
+	</Ground>
+	<Ground type="0xb0eb" id="Docks Vertical Wood Crystal">
+      <RandomTexture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0x74</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0x75</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0x76</Index>
+        </Texture>
+        <Texture>
+          <File>docksObjects8x8</File>
+          <Index>0x77</Index>
+        </Texture>
+      </RandomTexture>
+      <BlendPriority>10</BlendPriority>
+	</Ground>
+	<Ground type="0xb095" id="Docks Vertical Wood Edge L">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x11</Index>
+      </Texture>
+      <BlendPriority>10</BlendPriority>
+	</Ground>
+	<Ground type="0xb097" id="Docks Vertical Wood Edge R">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x13</Index>
+      </Texture>
+      <BlendPriority>10</BlendPriority>
+	</Ground>
+	<Ground type="0xb0e5" id="Docks Vertical Wood Hallway L">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x87</Index>
+      </Texture>
+      <BlendPriority>10</BlendPriority>
+	</Ground>
+	<Ground type="0xb0e6" id="Docks Vertical Wood Hallway M">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x88</Index>
+      </Texture>
+      <BlendPriority>10</BlendPriority>
+	</Ground>
+	<Ground type="0xb0e7" id="Docks Vertical Wood Hallway R">
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x89</Index>
+      </Texture>
+      <BlendPriority>10</BlendPriority>
+	</Ground>
+	<Ground type="0xb093" id="Docks Water">
+      <DisplayId>Dead Water</DisplayId>
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x10</Index>
+      </Texture>
+      <MinDamage>60</MinDamage>
+      <MaxDamage>60</MaxDamage>
+      <Sink />
+      <Speed>.5</Speed>
+      <Animate dx=".2" dy=".05">Wave</Animate>
+      <BlendPriority>10</BlendPriority>
+	</Ground>
+	<Ground type="0xb0fa" id="Docks Water Clean">
+      <DisplayId>Dead Water</DisplayId>
+      <Texture>
+        <File>docksObjects8x8</File>
+        <Index>0x10</Index>
+      </Texture>
+      <MinDamage>60</MinDamage>
+      <MaxDamage>60</MaxDamage>
+      <Sink />
+      <Speed>.5</Speed>
+      <Animate dx=".2" dy=".05">Wave</Animate>
+      <BlendPriority>10</BlendPriority>
+	</Ground>
+</GroundTypes>

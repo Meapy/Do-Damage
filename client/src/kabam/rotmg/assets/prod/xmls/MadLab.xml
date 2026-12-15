@@ -895,4 +895,21 @@
 
 
 
+    <!-- Exalted Sanctum's (AGPL-3.0): stands about the Mad Lab; every one must break before the
+         Horrific Creation's door opens (MadLabWorld) -->
+    <Object type="0x188a" id="Tesla Coil">
+        <Class>GameObject</Class>
+        <Model>Tesla</Model>
+        <Texture><File>lofiObjBig</File><Index>0x32</Index></Texture>
+        <HitSound>monster/trees_hit</HitSound>
+        <DeathSound>monster/trees_death</DeathSound>
+        <MaxHitPoints>600</MaxHitPoints>
+        <Exp>150</Exp>
+        <Size>100</Size>
+        <OccupySquare/>
+        <Enemy/>
+        <XpMult>0.0</XpMult>
+        <StasisImmune/>
+        <HealthBar>10</HealthBar>
+    </Object>
 </Objects>

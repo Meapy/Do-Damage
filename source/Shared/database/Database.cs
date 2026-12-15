@@ -805,6 +805,32 @@ namespace Shared.database
             return true;
         }
 
+        // The exclusive skins (`<Exclusive/>`, never sold) to the accounts their XML names
+        // (`<GivenTo>`), as the account server starts: an account that already has one is left
+        // as it is, so taking a skin away means taking its `<GivenTo>` out first.
+        public void GiveExclusiveSkins()
+        {
+            foreach (var skin in _resources.GameData.Skins.Values.Where(s => s.Exclusive))
+                foreach (var id in skin.GivenTo)
+                {
+                    try
+                    {
+                        if (!_db.KeyExists($"account.{id}"))
+                            continue;
+                        var acc = new DbAccount(_db, id);
+                        if (acc.Skins.Contains(skin.Type))
+                            continue;
+                        acc.Skins = acc.Skins.Append(skin.Type).Distinct().ToArray();
+                        acc.FlushAsync().Wait();
+                        Log.Info($"Skins: {skin.ObjectId} given to account {id}");
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Error($"Skins: {skin.ObjectId} not given to account {id}: {e.Message}");
+                    }
+                }
+        }
+
         // Every skin was given away (init.xml's old <SkinsUnlocked/>), the Realm Pass's too, until
         // 2.6.2 put a price on them. Once, at the account server's first start since: each account
         // keeps the skins its living characters wear (not the pass's) and the pass skins it

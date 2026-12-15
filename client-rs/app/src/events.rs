@@ -73,11 +73,12 @@ impl EventsPanel {
     fn parts(&self, lay: &Layout, y0: f32) -> Vec<(Part, [f32; 4])> {
         let s = lay.s;
         let w = WIDTH * s;
-        let mut out = vec![(Part::Header, [0.0, y0, w, HEADER * s])];
+        let x = lay.left();
+        let mut out = vec![(Part::Header, [x, y0, w, HEADER * s])];
         if self.unfolded() {
             let n = self.order.len();
             for (k, &i) in self.order.iter().skip(self.scroll.min(n)).take(ROWS).enumerate() {
-                out.push((Part::Entry(i), [0.0, y0 + (HEADER + 2.0 + k as f32 * ROW) * s, w, ROW * s]));
+                out.push((Part::Entry(i), [x, y0 + (HEADER + 2.0 + k as f32 * ROW) * s, w, ROW * s]));
             }
         }
         out

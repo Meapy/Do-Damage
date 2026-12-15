@@ -1,381 +1,202 @@
-﻿using Shared.resources;
+﻿using System.Collections.Generic;
+using Shared.resources;
 using WorldServer.logic.loot;
 using WorldServer.logic.behaviors;
 using WorldServer.logic.transitions;
 
 namespace WorldServer.logic
 {
+    // The Puppet Master's Theatre as Exalted Sanctum remade it (AGPL-3.0, as this repository; its
+    // BehaviorDb.PuppetTheatre.cs): the Puppet Master's rounds, clones and final act, the Oryx
+    // Puppet in its treasure room, and a puppet of every class. Our loot. Speeds: theirs x moves
+    // 5.55x + 0.74 tiles a second; our Follow, Wander, StayBack and ReturnToSpawn take a fifth of
+    // that, Orbit and TheatreStep all of it.
     partial class BehaviorDb
     {
+        private const uint PuppetRed = 0xffff0000;
+
+        // a puppet that walks at you at `tilesPerSecond`, and wanders half as fast
+        private static IStateChildren PuppetWalk(double tilesPerSecond) =>
+            new Prioritize(
+                new Follow(tilesPerSecond / 5, 9, 3),
+                new Wander(PuppetHalf(tilesPerSecond))
+                );
+
+        // one that keeps three tiles off, closing in from further (unless it only backs off)
+        private static IStateChildren PuppetKeepAway(double tilesPerSecond, bool advance = true) =>
+            advance
+                ? new Prioritize(new StayBack(tilesPerSecond / 5, 3), new Follow(tilesPerSecond / 5, 9, 4), new Wander(PuppetHalf(tilesPerSecond)))
+                : new Prioritize(new StayBack(tilesPerSecond / 5, 3));
+
+        // their wander is half their speed x, so (2.775x + 0.74) tiles a second
+        private static double PuppetHalf(double tilesPerSecond) => ((tilesPerSecond - 0.74) / 2 + 0.74) / 5;
+
+        private static IStateChildren PuppetCircle() =>
+            new Prioritize(
+                new Orbit(3.0, 3, 9),
+                new Wander(0.37)
+                );
+
+        private static MobDrops[] PuppetLoot() => new MobDrops[]
+        {
+            new ItemLoot("Health Potion", 0.1),
+            new ItemLoot("Magic Potion", 0.1),
+            new Threshold(0.01,
+                new TierLoot(7, ItemType.Weapon, 0.04),
+                new TierLoot(7, ItemType.Armor, 0.04),
+                new TierLoot(3, ItemType.Ability, 0.03),
+                new TierLoot(3, ItemType.Ring, 0.03)
+                )
+        };
+
+        // four turning streams of puppet strings from the Puppet Master
+        private static IStateChildren[] MasterSpiral() => new IStateChildren[]
+        {
+            new Shoot(30, 4, 90, 3, fixedAngle: 180, rotateAngle: 10, coolDown: 400),
+            new Shoot(30, 4, 90, 3, fixedAngle: 275, rotateAngle: -10, coolDown: 400)
+        };
+
+        // one round of his: spirals, a chase, three helpers, a single spiral; `cut` below which
+        // health he skips to the next round's `cutTo`
+        private static State MasterRound(string prefix, double? cut, string cutTo)
+        {
+            var children = new List<IStateChildren> { new HpLessTransition(0.55, "clones") };
+            if (cut != null)
+                children.Add(new HpLessTransition(cut.Value, cutTo));
+            var spiral = new List<IStateChildren>
+            {
+                new ConditionEffectBehavior(ConditionEffectIndex.Armored),
+                new TheatreStep(0, 5, 3.5),
+                new TimedTransition(8000, prefix + "chase")
+            };
+            spiral.AddRange(MasterSpiral());
+            children.Add(new State(prefix + "spiral", spiral.ToArray()));
+            children.Add(new State(prefix + "chase",
+                new Follow(1.0, 20, 2),
+                new Shoot(15, 1, projectileIndex: 2, coolDown: 450),
+                new TimedTransition(5000, prefix + "trio")
+                ));
+            children.Add(new State(prefix + "trio",
+                new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                new Taunt("Watch them dance, hero, as they drain your life away!"),
+                new TheatreSummon(new[] { "Puppet Wizard 2" }, 9, 1000, first: true),
+                new TheatreSummon(new[] { "Puppet Knight 2" }, 9, 1000, first: true),
+                new TheatreSummon(new[] { "Puppet Priest 2" }, 9, 1000, first: true),
+                new TimedTransition(4000, prefix + "single")
+                ));
+            children.Add(new State(prefix + "single",
+                new Shoot(30, 4, 90, 3, fixedAngle: 180, rotateAngle: 10, coolDown: 400),
+                new TimedTransition(8000, prefix + "spiral")
+                ));
+            return new State(prefix, children.ToArray());
+        }
+
+        private static State PuppetPriest() =>
+            new State(
+                new Orbit(4.07, 3, 15, "The Puppet Master"),
+                new HealGroup(10, "Master", coolDown: 5030, healAmount: 75)
+                );
+
+        private static State OryxPuppetRings(int offset) =>
+            new State(
+                new Shoot(12, 20, 18, 2, fixedAngle: 0, coolDownOffset: offset, coolDown: 4800),
+                new Shoot(12, 18, 20, 2, fixedAngle: 0, coolDownOffset: offset + 1600, coolDown: 4800),
+                new Shoot(12, 15, 24, 2, fixedAngle: 0, coolDownOffset: offset + 3200, coolDown: 4800)
+                );
+
+        // a bomb's fuse and blast: ten shots round it, then (the Sorcerer's own) two more bombs
+        private static State PuppetBomb(bool more) =>
+            new State(
+                new Flash(0xffe23006, 0.2, 5),
+                new State("lit", new TimedTransition(1600, "blow")),
+                new State("blow", new IStateChildren[]
+                    {
+                        new Shoot(30, 10, 36, 1, fixedAngle: 0, coolDown: 10000),
+                        more ? new TheatreSummon(new[] { "Sorc Bomb Thrower" }, 1, 100000, first: true) : null,
+                        new TimedTransition(100, "spent")
+                    }.Where0()),
+                new State("spent", new Decay(0))
+                );
+
         private _ Puppet = () => Behav()
-        .Init("Puppet Knight",
-            new State(
-                new Prioritize(
-                    new Follow(0.58, 8, 1),
-                    new Wander(0.2)
-                    ),
-                new Shoot(8.4, count: 1, projectileIndex: 0, coolDown: 1750),
-                new Shoot(8, count: 1, projectileIndex: 1, coolDown: 2000)
-                ),
-            new ItemLoot("Magic Potion", 0.1),
-            new Threshold(0.1,
-                new ItemLoot("Obsidian Dagger", 0.02),
-                new ItemLoot("Steel Helm", 0.02)
-                )
-            )
-        .Init("Archer Puppet",
-            new State(
-                new Wander(0.42),
-                new Shoot(8.4, count: 3, projectileIndex: 0, coolDown: 1550),
-                new Shoot(8, count: 1, projectileIndex: 1, coolDown: 2700)
-                ),
-            new ItemLoot("Magic Potion", 0.1),
-            new Threshold(0.1,
-                new ItemLoot("Obsidian Dagger", 0.02),
-                new ItemLoot("Steel Helm", 0.02)
-                )
-            )
-        .Init("Paladin Puppet",
-            new State(
-                new Prioritize(
-                    new Follow(0.35, 8, 1),
-                    new Wander(0.2)
-                    ),
-                new HealSelf(coolDown: 5000),
-                new Shoot(8.4, count: 1, projectileIndex: 0, coolDown: 1000)
-                ),
-            new ItemLoot("Health Potion", 0.1),
-            new Threshold(0.1,
-                new ItemLoot("Mithril Dagger", 0.02),
-                new ItemLoot("Mithril Chainmail", 0.02)
-                )
-            )
-        .Init("Assassin Puppet",
-            new State(
-                new Prioritize(
-                    new Follow(0.35, 8, 1),
-                    new Wander(0.2)
-                    ),
-                new Grenade(3, 100, 4, coolDown: 3000),
-                new Shoot(8.4, count: 1, projectileIndex: 0, coolDown: 1500)
-                ),
-            new ItemLoot("Health Potion", 0.1),
-            new Threshold(0.1,
-                new ItemLoot("Mithril Dagger", 0.02),
-                new ItemLoot("Mithril Chainmail", 0.02)
-                )
-            )
-        .Init("Warrior Puppet",
-            new State(
-                new State("jugg",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
-                    new Wander(0.6),
-                    new TimedTransition(4700, "berserk")
-                    ),
-                new State("berserk",
-                    new Shoot(8.4, count: 1, projectileIndex: 0, coolDown: 1),
-                    new TimedTransition(4700, "jugg")
-                    )
-                )
-            )
-        .Init("Rogue Puppet",
-            new State(
-                new State("jugg",
-                    new SetAltTexture(1),
-                    new Wander(0.6),
-                    new TimedTransition(3000, "berserk")
-                    ),
-                new State("berserk",
-                    new Wander(0.4),
-                    new SetAltTexture(0),
-                    new Shoot(8.4, count: 1, projectileIndex: 0, coolDown: 1500),
-                    new TimedTransition(3000, "jugg")
-                    )
-                )
-            )
-        .Init("Trickster Puppet",
-            new State(
-                new State("wait",
-                    new Wander(0.3),
-                    new PlayerWithinTransition(6, "start")
-                    ),
-                new State("start",
-                    new Reproduce("Trickster Decoys", densityMax: 1, densityRadius: 1, coolDown: 5250),
-                    new Prioritize(
-                        new Wander(0.6),
-                        new StayBack(0.3, 3)
-                        ),
-                    new Shoot(8.4, count: 1, projectileIndex: 0, coolDown: 1300)
-                    )
-
-                )
-            )
-        .Init("Trickster Decoys",
-            new State(
-                new Wander(0.31),
-                new Shoot(8.4, count: 1, projectileIndex: 0, coolDown: 1400)
-                ),
-            new ItemLoot("Health Potion", 0.1),
-            new Threshold(0.1,
-                new ItemLoot("Mithril Dagger", 0.02),
-                new ItemLoot("Mithril Chainmail", 0.02)
-                )
-            )
-        .Init("Mystic Puppet",
-            new State(
-                new Wander(0.27),
-                new Shoot(8.4, count: 1, projectileIndex: 0, coolDown: 1350),
-                new Shoot(8.4, count: 1, projectileIndex: 1, coolDown: 1950)
-                ),
-            new ItemLoot("Health Potion", 0.1),
-            new Threshold(0.1,
-                new ItemLoot("Mithril Dagger", 0.02),
-                new ItemLoot("Mithril Chainmail", 0.02)
-                )
-            )
-        .Init("Puppet Wizard",
-            new State(
-                new Prioritize(
-                    new Orbit(0.37, 4, 20, "The Puppet Master"),
-                    new Wander(0.4)
-                    ),
-                new Shoot(8.4, count: 10, projectileIndex: 0, coolDown: 2650)
-                ),
-            new ItemLoot("Health Potion", 0.1),
-            new Threshold(0.1,
-                new ItemLoot("Golden Bow", 0.02),
-                new ItemLoot("Demon Edge", 0.02)
-                )
-            )
-
-        .Init("Puppet Priest",
-            new State(
-                new Orbit(0.37, 4, 20, "The Puppet Master"),
-                new HealGroup(8, "Master", coolDown: 4500, healAmount: 75)
-                ),
-            new ItemLoot("Health Potion", 0.1),
-            new Threshold(0.1,
-                new ItemLoot("Golden Bow", 0.02),
-                new ItemLoot("Demon Edge", 0.02)
-                )
-            )
-
-        .Init("Healer Puppet",
-            new State(
-                new Wander(0.4),
-                new Shoot(8.4, count: 1, projectileIndex: 0, coolDown: 1250),
-                new HealGroup(10, "Healers", coolDown: 3000)
-                ),
-            new ItemLoot("Health Potion", 0.1),
-            new Threshold(0.1,
-                new ItemLoot("Golden Bow", 0.02),
-                new ItemLoot("Demon Edge", 0.02)
-                )
-            )
-
-        .Init("Sorcerer Puppet",
-            new State(
-                new Prioritize(
-                    new Follow(0.2, 8, 1),
-                    new Wander(0.6)
-                    ),
-                new TossObject("Puppet Bomb", 5, coolDown: 7500),
-                new Shoot(8.4, count: 1, projectileIndex: 0, coolDown: 2000)
-                ),
-            new ItemLoot("Magic Potion", 0.1)
-            )
-        .Init("Puppet Bomb",
-            new State(
-                new TransformOnDeath("Sorc Bomb Thrower", 1, 1, 1),
-                new State("BOUTTOEXPLODE",
-                    new TimedTransition(2750, "boom")
-                    ),
-                new State("boom",
-                    new Shoot(8.4, count: 1, fixedAngle: 0, projectileIndex: 1, coolDown: 1000),
-                    new Shoot(8.4, count: 1, fixedAngle: 90, projectileIndex: 1, coolDown: 1000),
-                    new Shoot(8.4, count: 1, fixedAngle: 180, projectileIndex: 1, coolDown: 1000),
-                    new Shoot(8.4, count: 1, fixedAngle: 270, projectileIndex: 1, coolDown: 1000),
-                    new Shoot(8.4, count: 1, fixedAngle: 45, projectileIndex: 1, coolDown: 1000),
-                    new Shoot(8.4, count: 1, fixedAngle: 135, projectileIndex: 1, coolDown: 1000),
-                    new Shoot(8.4, count: 1, fixedAngle: 235, projectileIndex: 1, coolDown: 1000),
-                    new Shoot(8.4, count: 1, fixedAngle: 315, projectileIndex: 1, coolDown: 1000),
-                    new Suicide()
-                    )
-                )
-            )
-        .Init("Puppet Bomb 2",
-            new State(
-                new State("BOUTTOEXPLODE",
-                    new TimedTransition(2750, "boom")
-                    ),
-                new State("boom",
-                    new Shoot(8.4, count: 1, fixedAngle: 0, projectileIndex: 1, coolDown: 1000),
-                    new Shoot(8.4, count: 1, fixedAngle: 90, projectileIndex: 1, coolDown: 1000),
-                    new Shoot(8.4, count: 1, fixedAngle: 180, projectileIndex: 1, coolDown: 1000),
-                    new Shoot(8.4, count: 1, fixedAngle: 270, projectileIndex: 1, coolDown: 1000),
-                    new Shoot(8.4, count: 1, fixedAngle: 45, projectileIndex: 1, coolDown: 1000),
-                    new Shoot(8.4, count: 1, fixedAngle: 135, projectileIndex: 1, coolDown: 1000),
-                    new Shoot(8.4, count: 1, fixedAngle: 235, projectileIndex: 1, coolDown: 1000),
-                    new Shoot(8.4, count: 1, fixedAngle: 315, projectileIndex: 1, coolDown: 1000),
-                    new Suicide()
-                    )
-                )
-            )
-        .Init("Sorc Bomb Thrower",
-            new State(
-                new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                new State("throw",
-                    new TossObject("Puppet Bomb 2", 5, angle: 135, coolDown: 1500),
-                    new TossObject("Puppet Bomb 2", 5, angle: 60, coolDown: 1500),
-                    new TimedTransition(1000, "die")
-                    ),
-                new State("die",
-                    new Suicide()
-                    )
-                )
-            )
-
-        .Init("False Puppet Master",
-            new State(
-                new TransformOnDeath("Rogue Puppet", 1, 1, 1),
-                new TransformOnDeath("Assassin Puppet", 1, 1, 1),
-                new State(
-                    new Swirl(0.45, 6, 6),
-                    new Shoot(8.4, count: 7, projectileIndex: 0, coolDown: 2850),
-                    new Shoot(8.4, count: 3, shootAngle: 30, projectileIndex: 2, coolDown: 3500),
-                    new HpLessTransition(0.11, "dead")
-                    ),
-                new State("dead",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Taunt(1.00, "You may have killed me, but I am only a pretender. Get ready for the plot twist!"),
-                    new TimedTransition(2500, "die")
-                    ),
-                new State("die",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Shoot(8.4, count: 8, projectileIndex: 1, coolDown: 2850),
-                    new Suicide()
-                    )
-                )
-            )
-
         .Init("The Puppet Master",
             new State(
                 new ScaleHP2(20),
                 new DropPortalOnDeath("Puppet Encore Portal", 1, 0, 0f, 2f, 120),
                 new DropPortalOnDeath("Realm Portal", probability: 1.0, timeout: null),
-                new State("default",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
-                    new PlayerWithinTransition(6, "move")
-                    ),
-                new State("move",
+                new State("asleep",
                     new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new MoveTo(speed: 1, x: 38, y: 65),
-                    new Taunt(1.00, "My puppets need life essence to live! Your sad, sad lives will have to do."),
-                    new TimedTransition(5250, "middleShots")
+                    new PlayerWithinTransition(6, "welcome")
                     ),
-                new State("middleShots",
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 2350, fixedAngle: 160, coolDownOffset: 700, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 2350, fixedAngle: 170, coolDownOffset: 800, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 2350, fixedAngle: 180, coolDownOffset: 900, shootAngle: 90),
-                    new Shoot(11, 8, projectileIndex: 3, coolDown: 2350, fixedAngle: 180, coolDownOffset: 1000, shootAngle: 45),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 2350, fixedAngle: 180, coolDownOffset: 0, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 2350, fixedAngle: 170, coolDownOffset: 200, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 2350, fixedAngle: 160, coolDownOffset: 400, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 2350, fixedAngle: 150, coolDownOffset: 600, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 2350, fixedAngle: 140, coolDownOffset: 800, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 2350, fixedAngle: 130, coolDownOffset: 1000, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 2350, fixedAngle: 120, coolDownOffset: 1200, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 2350, fixedAngle: 110, coolDownOffset: 1400, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 2350, fixedAngle: 100, coolDownOffset: 1600, shootAngle: 90),
-                    new DamageTakenTransition(5200, "sadTime")
-                    ),
-                new State("sadTime",
-                    new Follow(0.34, 8, 5),
-                    new Shoot(10, projectileIndex: 2, predictive: 0.5, coolDown: 1000),
-                    new TimedTransition(6000, "customspiral")
-                    ),
-                new State("customspiral",
-                    new Spawn("Puppet Wizard 2", initialSpawn: 1, maxChildren: 1, coolDown: 6000),
-                    new Spawn("Puppet Priest", initialSpawn: 1, maxChildren: 1, coolDown: 6000),
-                    new Spawn("Puppet Knight", initialSpawn: 1, maxChildren: 1, coolDown: 6000),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 10000, fixedAngle: 90, coolDownOffset: 0, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 10000, fixedAngle: 100, coolDownOffset: 200, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 10000, fixedAngle: 110, coolDownOffset: 400, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 10000, fixedAngle: 120, coolDownOffset: 600, shootAngle: 90),
-                    new Shoot(8.4, count: 1, fixedAngle: 0, projectileIndex: 0, coolDown: 1000),
-                    new Shoot(8.4, count: 1, fixedAngle: 90, projectileIndex: 0, coolDown: 4500),
-                    new Shoot(8.4, count: 1, fixedAngle: 180, projectileIndex: 0, coolDown: 4500),
-                    new Shoot(8.4, count: 1, fixedAngle: 270, projectileIndex: 0, coolDown: 4500),
-                    new Shoot(8.4, count: 1, fixedAngle: 45, projectileIndex: 0, coolDown: 4500),
-                    new Shoot(8.4, count: 1, fixedAngle: 135, projectileIndex: 0, coolDown: 2250),
-                    new Shoot(8.4, count: 1, fixedAngle: 235, projectileIndex: 0, coolDown: 2250),
-                    new Shoot(8.4, count: 1, fixedAngle: 315, projectileIndex: 0, coolDown: 2250),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 10000, fixedAngle: 90, coolDownOffset: 0, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 10000, fixedAngle: 100, coolDownOffset: 200, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 10000, fixedAngle: 110, coolDownOffset: 400, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 10000, fixedAngle: 120, coolDownOffset: 600, shootAngle: 90),
-                    new Shoot(8.4, count: 1, fixedAngle: 0, projectileIndex: 0, coolDown: 1000),
-                    new Shoot(8.4, count: 1, fixedAngle: 90, projectileIndex: 0, coolDown: 4500),
-                    new Shoot(8.4, count: 1, fixedAngle: 180, projectileIndex: 0, coolDown: 4500),
-                    new Shoot(8.4, count: 1, fixedAngle: 270, projectileIndex: 0, coolDown: 4500),
-                    new Shoot(8.4, count: 1, fixedAngle: 45, projectileIndex: 0, coolDown: 4500),
-                    new Shoot(8.4, count: 1, fixedAngle: 135, projectileIndex: 0, coolDown: 2250),
-                    new Shoot(8.4, count: 1, fixedAngle: 235, projectileIndex: 0, coolDown: 2250),
-                    new Shoot(8.4, count: 1, fixedAngle: 315, projectileIndex: 0, coolDown: 2250),
-                    new TimedTransition(7950, "spookclone")
-                    ),
-                new State("spookclone",
-                    new Spawn("False Puppet Master", maxChildren: 5, coolDown: 5500),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
-                    new Wander(0.3),
-                    new Shoot(12, count: 7, projectileIndex: 0, coolDown: 2250),
-                    new Shoot(12, count: 3, shootAngle: 16, projectileIndex: 2, coolDown: 1500),
-                    new TimedTransition(11000, "luckyguess")
-                    ),
-                new State("luckyguess",
-                    new RemoveEntity(9999, "False Puppet Master"),
-                    new Flash(0xFFFFFF, 2, 2),
-                    new Taunt(1.00, "Lucky guess hero, but I've run out of time to play games with you. It is time that you die!"),
+                new State("welcome",
                     new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new MoveTo(speed: 0.7f, x: 38, y: 54),
-                    new TimedTransition(3250, "OutofTime")
+                    new Taunt(true, "Welcome to the Final Act, my friends. My puppets require life essence in order to continue performing..."),
+                    new TimedTransition(4030, "essence")
                     ),
-                new State("OutofTime",
-                    new Spawn("Puppet Wizard", initialSpawn: 1, maxChildren: 2, coolDown: 4500),
-                    new Spawn("Puppet Priest", initialSpawn: 1, maxChildren: 1, coolDown: 5000),
-                    new Spawn("Puppet Knight", initialSpawn: 1, maxChildren: 1, coolDown: 5000),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 90, coolDownOffset: 0, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 100, coolDownOffset: 200, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 110, coolDownOffset: 400, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 120, coolDownOffset: 600, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 130, coolDownOffset: 800, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 140, coolDownOffset: 1000, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 150, coolDownOffset: 1200, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 160, coolDownOffset: 1400, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 170, coolDownOffset: 1600, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 180, coolDownOffset: 1800, shootAngle: 90),
-                    new Shoot(11, 8, projectileIndex: 3, coolDown: 4575, fixedAngle: 180, coolDownOffset: 2000, shootAngle: 45),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 180, coolDownOffset: 0, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 170, coolDownOffset: 200, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 160, coolDownOffset: 400, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 150, coolDownOffset: 600, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 140, coolDownOffset: 800, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 130, coolDownOffset: 1000, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 120, coolDownOffset: 1200, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 110, coolDownOffset: 1400, shootAngle: 90),
-                    new Shoot(11, 4, projectileIndex: 3, coolDown: 4575, fixedAngle: 100, coolDownOffset: 1600, shootAngle: 90),
-                    new TimedTransition(11000, "NopeImDead")
-                    ),
-                new State("NopeImDead",
+                new State("essence",
                     new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Flash(0xFFFFFF, 2, 2),
-                    new MoveTo(speed: 1, x: 38, y: 54),
-                    new Taunt(1.00, "NO!! This cannot be how my story ends!! I WILL HAVE MY ENCORE, HERO!"),
-                    new TimedTransition(3250, "YepDead")
+                    new Flash(0xffffffff, 0.2, 10),
+                    new Taunt(true, "It's not much, but your lives will have to do for now!"),
+                    new TimedTransition(2000, "Aspiral")
                     ),
-                new State("YepDead",
+                MasterRound("A", 0.95, "Bchase"),
+                MasterRound("B", 0.80, "Ctrio"),
+                MasterRound("C", null, null),
+                new State("clones",
+                    new HpLessTransition(0.25, "final"),
+                    new EntitiesNotExistsTransition(30, "final", "False Puppet Master"),
+                    new State("vanish",
+                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                        new Taunt(true, "Find me if you can hero, or die trying!"),
+                        new TheatreSummon(new[] { "False Puppet Master" }, 5, 200, first: true),
+                        new TimedTransition(3000, "guarded")
+                        ),
+                    new State("disguised",
+                        new Wander(0.81),
+                        new Shoot(15, 6, 60, 0, fixedAngle: 270, coolDown: 2500),
+                        new Shoot(12, 3, 9, 2, coolDown: 2000),
+                        new State("guarded",
+                            new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                            new TimedTransition(2000, "armored")
+                            ),
+                        new State("armored",
+                            new ConditionEffectBehavior(ConditionEffectIndex.Armored),
+                            new TimedTransition(3000, "guarded")
+                            )
+                        )
+                    ),
+                new State("final",
+                    new HpLessTransition(0.16, "dying"),
+                    new ReturnToSpawn(0.93),
+                    new Taunt(true, "Lucky guess hero, but I've run out of time to play games with you. It is time that you died!"),
+                    new Flash(0xffffffff, 0.2, 10),
+                    new State("brace",
+                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                        new TheatreSummon(new[] { "Puppet Wizard 2" }, 9, 1000, first: true),
+                        new TheatreSummon(new[] { "Puppet Knight 2" }, 9, 1000, first: true),
+                        new TheatreSummon(new[] { "Puppet Priest" }, 9, 1000, first: true),
+                        new TimedTransition(3000, "act")
+                        ),
+                    new State("act",
+                        new ConditionEffectBehavior(ConditionEffectIndex.Armored),
+                        new TheatreStep(0, 1.4, 3.5),
+                        new Shoot(30, 4, 90, 3, fixedAngle: 180, rotateAngle: 10, coolDown: 400),
+                        new Shoot(30, 4, 90, 3, fixedAngle: 275, rotateAngle: -10, coolDown: 400),
+                        new TheatreSummon(new[] { "Puppet Wizard 2" }, 9, 5030),
+                        new TheatreSummon(new[] { "Puppet Knight 2" }, 9, 5030),
+                        new TheatreSummon(new[] { "Puppet Priest 2" }, 9, 5030)
+                        )
+                    ),
+                new State("dying",
                     new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Shoot(7, count: 8, projectileIndex: 1, coolDown: 5000),
+                    new Taunt(true, "NO!!! This cannot be how my story ends!! I WILL HAVE MY ENCORE, HERO!"),
+                    new TimedTransition(4000, "curtain")
+                    ),
+                new State("curtain",
+                    new Shoot(30, 10, 36, 1, fixedAngle: 0, coolDown: 10000),
+                    new TimedTransition(100, "gone")
+                    ),
+                new State("gone",
                     new Suicide()
                     )
                 ),
@@ -392,18 +213,316 @@ namespace WorldServer.logic
                 new ItemLoot("Large Jester Argyle Cloth", 0.1),
                 new ItemLoot("Small Jester Argyle Cloth", 0.1),
                 new ItemLoot("Theatre Key", 0.01, 0, 0.03)
-                ));
-
-        private _ PuppetWizard2 = () => Behav()
+                ))
+        .Init("False Puppet Master",
+            new State(
+                new State("fooling",
+                    new Wander(0.70),
+                    new Shoot(15, 6, 60, 0, fixedAngle: 270, coolDown: 3000),
+                    new Shoot(12, 3, 9, 2, coolDown: 6000),
+                    new HpLessTransition(0.75, "found")
+                    ),
+                new State("found",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new Flash(0xffffffff, 0.5, 6),
+                    new Taunt(0.2, "You may have killed me, but I am only a pretender.", "I hope you're ready for a plot twist!"),
+                    new TimedTransition(3000, "ring")
+                    ),
+                new State("ring",
+                    new Shoot(30, 10, 36, 1, fixedAngle: 0, coolDown: 10000),
+                    new TimedTransition(100, "burst")
+                    ),
+                new State("burst", new TheatreBurst())
+                ))
         .Init("Puppet Wizard 2",
             new State(
-                new Prioritize(
-                    new Orbit(0.37, 4, 20, "The Puppet Master"),
-                    new Wander(0.4)
-                    ),
-                new Shoot(8.4, count: 10, projectileIndex: 0, coolDown: 2650)
+                PuppetWalk(5.0),
+                new Shoot(30, 15, 24, 0, fixedAngle: 282, coolDown: 3000)
                 ),
-            new ItemLoot("Health Potion", 0.1)
-            );
+            new ItemLoot("Health Potion", 0.1))
+        .Init("Puppet Knight 2",
+            new State(
+                PuppetWalk(5.0),
+                new Shoot(8, 1, projectileIndex: 1, coolDown: 1000),
+                new Shoot(8, 1, projectileIndex: 0, coolDown: 3600)
+                ),
+            new ItemLoot("Health Potion", 0.1))
+        .Init("Puppet Priest", PuppetPriest(), new ItemLoot("Health Potion", 0.1))
+        .Init("Puppet Priest 2", PuppetPriest(), new ItemLoot("Health Potion", 0.1))
+        .Init("Oryx Puppet",
+            new State(
+                new ScaleHP2(20),
+                new State("asleep",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new PlayerWithinTransition(6.5, "likeness")
+                    ),
+                new State("likeness",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new Taunt("Am I not an uncanny likeness of Oryx himself?"),
+                    new TimedTransition(3000, "show")
+                    ),
+                new State("show",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new Taunt("You don't see the similarity? Well then, let me show you!"),
+                    new Flash(0xffffffff, 0.2, 5),
+                    new TimedTransition(3000, "superblasts")
+                    ),
+                new State("superblasts",
+                    new Shoot(12, 8, 20, 0, coolDown: 1000),
+                    new State("open", new TimedTransition(1000, "braced")),
+                    new State("braced", new ConditionEffectBehavior(ConditionEffectIndex.Armored), new TimedTransition(7000, "minions"))
+                    ),
+                new State("minions",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new TheatreStep(0, -1, 3.5),
+                    new TheatreSummon(new[] { "Minion Puppet" }, 3, 1010, first: true),
+                    new TimedTransition(6050, "grenades")
+                    ),
+                new State("grenades",
+                    new HpLessTransition(0.40, "held40"),
+                    new Wander(1.2),
+                    new Grenade(2.7, 140, 8, coolDown: 600, color: PuppetRed),
+                    new Shoot(10, 1, projectileIndex: 1, fixedAngle: 24, coolDown: 6400),
+                    new Shoot(10, 1, projectileIndex: 1, fixedAngle: 153, coolDownOffset: 1600, coolDown: 6400),
+                    new Shoot(10, 1, projectileIndex: 1, fixedAngle: 72, coolDownOffset: 3200, coolDown: 6400),
+                    new Shoot(10, 1, projectileIndex: 1, fixedAngle: 215, coolDownOffset: 4800, coolDown: 6400)
+                    ),
+                new State("held40",
+                    new TheatreHold(0.40),
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new ReturnToSpawn(1.26),
+                    new TimedTransition(1000, "south")
+                    ),
+                new State("south",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new TheatreStep(0, 7, 6.3),
+                    new TimedTransition(1200, "guardians")
+                    ),
+                new State("guardians",
+                    new HpLessTransition(0.25, "held25"),
+                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
+                    new Taunt("I may not have all the power of Oryx, but my artifacts should still be enough to kill the likes of you!"),
+                    new TossObject("Mini Guardian Element", 2, 0, coolDown: 999999),
+                    new TossObject("Mini Guardian Element", 2, 90, coolDown: 999999),
+                    new TossObject("Mini Guardian Element", 2, 180, coolDown: 999999),
+                    new TossObject("Mini Guardian Element", 2, 270, coolDown: 999999),
+                    OryxPuppetRings(1400)
+                    ),
+                new State("held25",
+                    new TheatreHold(0.25),
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new TimedTransition(2000, "rings")
+                    ),
+                new State("rings",
+                    new HpLessTransition(0.16, "nooo"),
+                    OryxPuppetRings(0)
+                    ),
+                new State("nooo",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new Taunt("Nooooo! This cannot be!"),
+                    new TimedTransition(3000, "gone")
+                    ),
+                new State("gone", new Suicide())
+                ),
+            new Threshold(0.01,
+                new ItemLoot("Potion of Attack", 0.5),
+                new TierLoot(8, ItemType.Weapon, 0.2),
+                new TierLoot(9, ItemType.Weapon, 0.15),
+                new TierLoot(3, ItemType.Ability, 0.2),
+                new TierLoot(4, ItemType.Ability, 0.15),
+                new TierLoot(8, ItemType.Armor, 0.2),
+                new TierLoot(9, ItemType.Armor, 0.15),
+                new TierLoot(4, ItemType.Ring, 0.1),
+                new ItemLoot("Small Jester Argyle Cloth", 0.03),
+                new ItemLoot("Large Jester Argyle Cloth", 0.02),
+                new ItemLoot("Harlequin Armor", 0.005),
+                new ItemLoot("Prism of Dancing Swords", 0.005)
+                ))
+        .Init("Minion Puppet",
+            new State(
+                PuppetWalk(6.9),
+                new Shoot(8, 1, projectileIndex: 0, coolDown: 600),
+                new Shoot(8, 3, 9, 1, coolDown: 2200)
+                ),
+            new ItemLoot("Health Potion", 0.1))
+        .Init("Mini Guardian Element",
+            new State(
+                new Orbit(12.95, 2, 10, "Oryx Puppet"),
+                new Shoot(10, 3, 16, 0, coolDown: 1400)
+                ))
+        .Init("Archer Puppet",
+            new State(
+                PuppetWalk(3.0),
+                new Shoot(9, 3, 14, 0, coolDown: 2000),
+                new Shoot(15, 1, projectileIndex: 1, coolDownOffset: 12000, coolDown: 24000)
+                ), PuppetLoot())
+        .Init("Assassin Puppet",
+            new State(
+                PuppetWalk(6.0),
+                new Shoot(12, 1, projectileIndex: 0, coolDown: 1000),
+                new Grenade(2.7, 140, 8, coolDown: 3600, color: PuppetRed)
+                ), PuppetLoot())
+        .Init("Bard Puppet",
+            new State(
+                PuppetWalk(3.0),
+                new State("plain",
+                    new Shoot(8, 3, 9, 0, coolDown: 1400),
+                    new TimedTransition(6000, "buffed")
+                    ),
+                new State("buffed",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
+                    new ConditionEffectBehavior(ConditionEffectIndex.Inspired),
+                    new Shoot(12, 3, 9, 1, coolDown: 1400),
+                    new Flash(0xff2c6b80, 1.4, 4),
+                    new TimedTransition(6000, "plain")
+                    )
+                ), PuppetLoot())
+        .Init("Druid Puppet",
+            new State(
+                new State("human",
+                    PuppetKeepAway(3.0),
+                    new Shoot(8, 1, projectileIndex: 0, coolDown: 800),
+                    new HpLessTransition(0.5, "change")
+                    ),
+                new State("change",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new Flash(0xffffffff, 0.2, 5),
+                    new TimedTransition(800, "beast")
+                    ),
+                new State("beast",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Armored, true),
+                    new SetAltTexture(1),
+                    PuppetKeepAway(3.0),
+                    new Shoot(8, 3, 12, 1, coolDown: 800)
+                    )
+                ), PuppetLoot())
+        .Init("Healer Puppet",
+            new State(
+                PuppetWalk(2.75),
+                new Shoot(9, 1, projectileIndex: 0, coolDown: 1000),
+                new HealGroup(4.8, "Healers", coolDown: 4030, healAmount: 100)
+                ), PuppetLoot())
+        .Init("Huntress Puppet",
+            new State(
+                PuppetWalk(4.5),
+                new Shoot(10, 1, projectileIndex: 0, coolDown: 1300),
+                new Grenade(2.7, 0, 5, coolDown: 1600, effect: ConditionEffectIndex.Slowed, effectDuration: 1500, color: PuppetRed)
+                ), PuppetLoot())
+        .Init("Mystic Puppet",
+            new State(
+                PuppetKeepAway(2.5, false),
+                new Shoot(10, 1, projectileIndex: 0, coolDown: 800),
+                new Shoot(10, 1, projectileIndex: 1, coolDown: 1000)
+                ), PuppetLoot())
+        .Init("Necromancer Puppet",
+            new State(
+                PuppetKeepAway(2.5, false),
+                new Shoot(10, 1, projectileIndex: 0, coolDown: 800)
+                ), PuppetLoot())
+        .Init("Ninja Puppet",
+            new State(
+                PuppetWalk(3.2),
+                new Shoot(8, 1, projectileIndex: 0, coolDown: 1400)
+                ), PuppetLoot())
+        .Init("Paladin Puppet",
+            new State(
+                PuppetWalk(4.0),
+                new Shoot(8, 1, projectileIndex: 0, coolDown: 2000),
+                new HealSelf(coolDown: 600, amount: 175)
+                ), PuppetLoot())
+        .Init("Rogue Puppet",
+            new State(
+                new Shoot(9, 1, projectileIndex: 0, coolDown: 1000),
+                new State("waiting",
+                    new SetAltTexture(0),
+                    new PlayerWithinTransition(15, "seen")
+                    ),
+                new State("seen",
+                    new SetAltTexture(0),
+                    new NoPlayerWithinTransition(15, "waiting"),
+                    new TimedTransition(3000, "unseen")
+                    ),
+                new State("unseen",
+                    new SetAltTexture(1),
+                    new Wander(0.93),
+                    new TimedTransition(3000, "seen")
+                    )
+                ), PuppetLoot())
+        .Init("Samurai Puppet",
+            new State(
+                PuppetWalk(3.0),
+                new Shoot(8, 1, projectileIndex: 0, coolDown: 1000),
+                new TheatreWall(8, 1, 2200)
+                ), PuppetLoot())
+        .Init("Sorcerer Puppet",
+            new State(
+                PuppetWalk(3.0),
+                new Shoot(9, 1, projectileIndex: 0, coolDown: 800),
+                new TossObject("Puppet Bomb", 4, coolDown: 9000, coolDownOffset: 2000)
+                ), PuppetLoot())
+        .Init("Puppet Bomb", PuppetBomb(true))
+        .Init("Puppet Bomb 2", PuppetBomb(false))
+        .Init("Sorc Bomb Thrower",
+            new State(
+                new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
+                new TossObject("Puppet Bomb 2", 4, coolDown: 999999, minAngle: 0, maxAngle: 360),
+                new TossObject("Puppet Bomb 2", 3, coolDown: 999999, coolDownOffset: 200, minAngle: 0, maxAngle: 360),
+                new Decay(3200)
+                ))
+        .Init("Summoner Puppet",
+            new State(
+                PuppetKeepAway(2.1),
+                new Shoot(9, 1, projectileIndex: 0, coolDown: 1600),
+                new Shoot(9, 1, projectileIndex: 1, coolDownOffset: 800, coolDown: 1600),
+                new TheatreSummon(new[] { "Warrior Puppet", "Mystic Puppet", "Huntress Puppet", "Necromancer Puppet", "Ninja Puppet",
+                    "Healer Puppet", "Trickster Puppet", "Assassin Puppet", "Rogue Puppet" }, 2, 5500, 2500, first: true)
+                ), PuppetLoot())
+        .Init("Trickster Puppet",
+            new State(
+                PuppetCircle(),
+                new Shoot(8, 1, projectileIndex: 0, coolDown: 800),
+                new State("one",
+                    new TheatreSummon(new[] { "Trickster Decoys" }, 1, 1000, first: true),
+                    new HpLessTransition(0.8, "two")
+                    ),
+                new State("two",
+                    new TheatreSummon(new[] { "Trickster Decoys" }, 1, 1000, first: true)
+                    )
+                ), PuppetLoot())
+        .Init("Trickster Decoys",
+            new State(
+                PuppetCircle(),
+                new Shoot(8, 1, projectileIndex: 0, coolDown: 800)
+                ))
+        .Init("Warrior Puppet",
+            new State(
+                new State("calm",
+                    PuppetWalk(3.0),
+                    new Shoot(8, 1, projectileIndex: 0, coolDown: 2000),
+                    new TimedTransition(4030, "berserk")
+                    ),
+                new State("berserk",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
+                    new Shoot(8, 1, projectileIndex: 1, coolDown: 200),
+                    new TimedTransition(4030, "calm")
+                    )
+                ), PuppetLoot())
+        .Init("Puppet Wizard",
+            new State(
+                PuppetWalk(5.0),
+                new Shoot(32, 15, 24, 0, fixedAngle: 282, coolDown: 2000)
+                ), PuppetLoot())
+        .Init("Puppet Knight",
+            new State(
+                PuppetWalk(5.0),
+                new Shoot(8, 1, projectileIndex: 1, coolDown: 1000),
+                new Shoot(8, 1, projectileIndex: 0, coolDown: 3400)
+                ), PuppetLoot());
+    }
+
+    internal static class PuppetChildren
+    {
+        // the children given, those that are null left out
+        public static IStateChildren[] Where0(this IStateChildren[] children) => System.Array.FindAll(children, c => c != null);
     }
 }

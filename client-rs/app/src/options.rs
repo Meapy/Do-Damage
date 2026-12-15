@@ -234,6 +234,7 @@ pub enum Toggle {
     AimAssist,
     TouchLeft,
     TouchVibrate,
+    TouchCentered,
 }
 
 /// The Visuals tab's switches: what's shown in the world, under "World"...
@@ -315,7 +316,8 @@ const GRAPHICS: [(Toggle, &str); 8] = [
 ];
 
 /// Playing by touch (touch.rs).
-const TOUCH: [(Toggle, &str); 4] = [
+const TOUCH: [(Toggle, &str); 5] = [
+    (Toggle::TouchCentered, mark("Center on player")),
     (Toggle::AimStick, mark("Aim with a stick (off: shoot where you touch)")),
     (Toggle::AimAssist, mark("Aim assist: shots find an enemy near your aim")),
     (Toggle::TouchLeft, mark("Left-handed: move on the right, aim on the left")),
@@ -525,6 +527,8 @@ pub struct Settings {
     pub aim_assist: bool,
     pub touch_left: bool,
     pub touch_vibrate: bool,
+    /// `centered`, for touch play: off to begin with, so a phone shows more of what's ahead.
+    pub touch_centered: bool,
     /// The touch controls' size (1 as designed) and opacity (0 to 1).
     pub touch_size: f32,
     pub touch_alpha: f32,
@@ -592,6 +596,7 @@ impl Default for Settings {
             aim_assist: true,
             touch_left: false,
             touch_vibrate: true,
+            touch_centered: false,
             touch_size: 1.0,
             touch_alpha: 0.8,
             extra: Vec::new(),
@@ -626,6 +631,22 @@ impl Settings {
         }
     }
 
+    /// Whether the player stands a little below the middle (`centered`), or lower down: touch
+    /// play has its own choice.
+    pub fn centered(&self, touch: bool) -> bool {
+        if touch { self.touch_centered } else { self.centered }
+    }
+
+    fn centered_mut(&mut self, touch: bool) -> &mut bool {
+        if touch { &mut self.touch_centered } else { &mut self.centered }
+    }
+
+    /// `Bind::Center`: the camera's choice for how we play now.
+    pub fn toggle_centered(&mut self, touch: bool) {
+        let c = self.centered_mut(touch);
+        *c = !*c;
+    }
+
     fn toggle(&mut self, t: Toggle) -> &mut bool {
         match t {
             Toggle::Particles => &mut self.particles,
@@ -655,6 +676,7 @@ impl Settings {
             Toggle::AimAssist => &mut self.aim_assist,
             Toggle::TouchLeft => &mut self.touch_left,
             Toggle::TouchVibrate => &mut self.touch_vibrate,
+            Toggle::TouchCentered => &mut self.touch_centered,
         }
     }
 
@@ -700,6 +722,7 @@ impl Settings {
         flag("touchAimAssist", self.aim_assist);
         flag("touchLeftHanded", self.touch_left);
         flag("touchVibrate", self.touch_vibrate);
+        flag("touchCentered", self.touch_centered);
         out += &format!("speechBalloons={}
 ", self.bubbles);
         out += &format!("masterVolume={}\nsfxVolume={}\nmusicVolume={}\n", self.sound.master_volume, self.sound.sfx_volume, self.sound.music_volume);
@@ -799,6 +822,7 @@ impl Settings {
                 "touchAimAssist" => s.aim_assist = on,
                 "touchLeftHanded" => s.touch_left = on,
                 "touchVibrate" => s.touch_vibrate = on,
+                "touchCentered" => s.touch_centered = on,
                 "touchSize" => s.touch_size = value.parse::<f32>().ok().filter(|z| z.is_finite()).map_or(1.0, |z| z.clamp(TOUCH_SIZE_MIN, TOUCH_SIZE_MAX)),
                 "touchOpacity" => s.touch_alpha = value.parse::<f32>().ok().filter(|a| a.is_finite()).map_or(0.8, |a| a.clamp(TOUCH_ALPHA_MIN, 1.0)),
                 "masterVolume" => s.sound.master_volume = vol().unwrap_or(s.sound.master_volume),

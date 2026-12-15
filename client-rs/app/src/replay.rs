@@ -340,7 +340,7 @@ impl Viewer {
         // the keys come with the player's moves: as early as the player is shown
         for (at, e) in &mut self.events {
             if let Event::Keys(_) = e {
-                *at = (*at - s.lead).max(0);
+                *at = (*at - s.lead_at(*at).round() as i32).max(0);
             }
         }
         self.events.sort_by_key(|e| e.0);
@@ -457,9 +457,10 @@ impl Viewer {
             let s = (self.stepped + STEP_MS).min(to);
             let (now, dt) = (CLOCK + s, s - self.stepped);
             world.update(now, dt, &MoveInput::default(), data);
-            // the player along their recorded places, `lead` early (`sync`)
+            // the player along their recorded places, `lead` early (`sync`; none as the server's
+            // own hits land)
             if let (Some(sync), Some(o)) = (self.sync.as_ref(), world.objects.get_mut(&self.file.target_id)) {
-                let t = (s + sync.lead) as f64;
+                let t = s as f64 + sync.lead_at(s);
                 if let (Some((x, y)), Some((ax, ay)), Some((bx, by))) = (sync.track.at(t), sync.track.at(t - WALK_JUDGE_MS), sync.track.at(t + WALK_JUDGE_MS)) {
                     (o.x, o.y) = (x, y);
                     let speed = (bx - ax).hypot(by - ay) / (2.0 * WALK_JUDGE_MS);

@@ -22,7 +22,8 @@
 //! uses its ability, with the client's game logic and the game's XML (the client's assets,
 //! packaged beside the bot or the repository's). `--class <type>` is the class a new character
 //! gets (hex as in the XML, `0x0300`, or a name: rogue, archer, wizard, king, vaelith...), and
-//! `--char new` makes one even when the account has living characters. `--view <tiles>` is the
+//! `--char new` makes one even when the account has living characters (`--skin <0x type>` in a skin
+//! the account owns). `--view <tiles>` is the
 //! sight radius it asks for, as a large window does (default 15).
 //!
 //! `--enter <portals>` takes portals by object id (split by `;;`, the first that matches in each
@@ -87,6 +88,8 @@ struct Args {
     linger: bool,
     /// `--hard`: the new character (no `--char`) is a Hard Mode one.
     hard: bool,
+    /// `--skin <0x type>`: the skin the new character wears (one the account owns).
+    skin: u16,
 }
 
 /// One of `--vault`'s moves.
@@ -135,7 +138,7 @@ fn parse_class(v: &str) -> Result<u16, String> {
 
 fn parse_args() -> Result<Args, String> {
     let mut args =
-        Args { account: String::new(), credentials: String::new(), seconds: 60, char_id: None, gateway: None, say: Vec::new(), wander: 0.0, fight: false, class: 0x030e, view: 15, enter: Vec::new(), arena_vote: Vec::new(), vault: Vec::new(), visit_answer: None, ping: None, shots: false, death_fame: false, linger: false, hard: false };
+        Args { account: String::new(), credentials: String::new(), seconds: 60, char_id: None, gateway: None, say: Vec::new(), wander: 0.0, fight: false, class: 0x030e, view: 15, enter: Vec::new(), arena_vote: Vec::new(), vault: Vec::new(), visit_answer: None, ping: None, shots: false, death_fame: false, linger: false, hard: false, skin: 0 };
     let mut it = std::env::args().skip(1);
     while let Some(a) = it.next() {
         let mut value = || it.next().ok_or(format!("{a} needs a value"));
@@ -157,6 +160,10 @@ fn parse_args() -> Result<Args, String> {
             "--death-fame" => args.death_fame = true,
             "--linger" => args.linger = true,
             "--class" => args.class = parse_class(&value()?)?,
+            "--skin" => {
+                let v = value()?;
+                args.skin = u16::from_str_radix(v.trim_start_matches("0x").trim_start_matches("0X"), 16).map_err(|e| format!("--skin: {e}"))?;
+            }
             "--view" => args.view = value()?.parse().map_err(|e| format!("--view: {e}"))?,
             "--arena-vote" => {
                 args.arena_vote = value()?.split(';').filter(|v| !v.trim().is_empty()).map(|v| v.trim().parse().map_err(|e| format!("--arena-vote: {e}"))).collect::<Result<_, _>>()?
@@ -243,7 +250,7 @@ fn run(args: Args) -> Result<(), String> {
     let mut char_id = ch.map(|c| c.id);
     let join = |char_id: Option<i32>| match char_id {
         Some(char_id) => Join::Load { char_id },
-        None => Join::Create { class_type: args.class, skin_type: 0, hard: args.hard },
+        None => Join::Create { class_type: args.class, skin_type: args.skin, hard: args.hard },
     };
 
     // Through the gateway the same way the desktop client goes (wss with BSK_CA, as in its tests).

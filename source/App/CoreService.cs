@@ -60,6 +60,8 @@ namespace App
             _ = Database.HelloKey;
             // once: the skins every account was given for nothing are taken back (2.6.2)
             Database.TakeBackGivenSkins();
+            // the exclusive skins, to the accounts they're given to (`<GivenTo>`)
+            Database.GiveExclusiveSkins();
             // the players' sprites this release has in it (SpritesController)
             SpriteSubmissions.UseCatalog(Resources.ResourcePath);
 

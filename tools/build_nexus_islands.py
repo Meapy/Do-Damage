@@ -39,8 +39,8 @@ heights, joined by bridges; floor 1 is the lowest map (the game's `World.Levels[
   ground (blossom falls there): the elder cherry's dry garden in its west, the memorial clearing
   and the twins (`Nexus Twins`) in its east.
 - ARENA (east, floor 2), across an arched wooden bridge (as the garden's over its pond): the Arena
-  court (the dojo yard, the samurai statue, the Herald on `Nexus Herald` and the Arena Leaderboard
-  beside him), and a round stone tower: a spiral stair inside it (two turns round its core,
+  court (the dojo yard, the White Star Monument in its middle, the Herald on `Nexus Herald` and the
+  Arena Leaderboard beside him, the samurai statue out on the meadow by the bridge head), and a round stone tower: a spiral stair inside it (two turns round its core,
   `SPIRAL`, a quarter of a tile a twelfth of a turn, as the Stair Tower's) from its door up to its
   top two floors up, where a cap room stands on the core; round the top an oak balcony on brackets
   over the court (`<Column/>` walls below it), the Hall of Champions' plinths round it and its
@@ -171,10 +171,14 @@ MEMORIAL = (124, 162)
 # the Arena island: the court (the Arena Leaderboard beside the Herald, as in the garden), and
 # the round stone tower north-east of it
 COURT = (153, 88, 169, 100)
-SAMURAI = (158, 94)
+# the White Star Monument, where the samurai statue stood: Shoop, the first player to reach the
+# white star, a marble statue on a plinth (a 3D model, tools/build_white_star_monument.py). The
+# plinth is three squares across: the squares round its middle are blocked
+WHITE_STAR = (158, 94)
+SAMURAI = (151, 88)                  # out on the meadow, greeting those who come over the bridge
 HERALD = (166, 92)
 LEADERBOARD = (162, 92)
-CRUCIBLE_LEADERBOARD = (155, 92)     # the Crucible's, west of the statue (far enough that the signs over them don't overlap)
+CRUCIBLE_LEADERBOARD = (155, 92)     # the Crucible's, west of the monument (far enough that the signs over them don't overlap)
 # the pet pen east of the court (PetPen.cs): packed earth in a bamboo fence, its gate west towards
 # the Warcaller and the Herald, the Pen Keeper outside it; pets come and go on its floor
 PEN = (174, 89, 188, 99)
@@ -718,11 +722,17 @@ def lay_pen(g):
 def lay_arena(levels):
     g = levels[1]
     lay_island(g, ARENA, MEADOW)
-    # the court: raked sand in a border of slabs, the samurai statue, banners, racks, dummies, and
-    # the Arena Leaderboard beside the Herald
+    # the court: raked sand in a border of slabs, the White Star Monument, banners, racks, dummies,
+    # and the Arena Leaderboard beside the Herald; the samurai statue outside it
     ax0, ay0, ax1, ay1 = COURT
     g.rect(ax0, ay0, ax1, ay1, SLAB)
     g.rect(ax0 + 1, ay0 + 1, ax1 - 1, ay1 - 1, "NG Dojo Sand")
+    wx, wy = WHITE_STAR
+    g.place(wx, wy, "White Star Monument")
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            if dx or dy:
+                g.place(wx + dx, wy + dy, BLOCKER)
     g.place(*SAMURAI, "NG Samurai Statue")
     for i, x in enumerate(range(ax0 + 1, ax1, 3)):
         if g.empty(x, ay0):

@@ -7,6 +7,152 @@ namespace WorldServer.logic
 {
     partial class BehaviorDb
     {
+        // Septavius' shots, by projectile
+        private const int SeptWhite = 0;
+        private const int SeptRing = 4;
+        private const int SeptBlueBig = 6;
+        private const int SeptArrow = 7;
+        private const int SeptSpiral = 8;
+        private const int SeptTriple = 9;
+        private const int SeptBlue = 10;
+
+        // `n` volleys `step` ms apart, again every `period`: `count` shots `gap` degrees apart, at
+        // the nearest player or from `firstAngle` turning `turn` degrees a volley
+        private static IStateChildren[] SeptVolleys(int n, int step, int period, int projectile, int count = 1, double gap = 0,
+            double? firstAngle = null, double turn = 0, double angleOffset = 0, int start = 0)
+        {
+            var list = new IStateChildren[n];
+            for (var i = 0; i < n; i++)
+                list[i] = new Shoot(25, count, gap, projectile, fixedAngle: firstAngle + turn * i, angleOffset: angleOffset,
+                    coolDownOffset: start + step * i + 1, coolDown: period);
+            return list;
+        }
+
+        private static IStateChildren[] SeptWith(IStateChildren[] list, params IStateChildren[] more)
+        {
+            var all = new IStateChildren[list.Length + more.Length];
+            list.CopyTo(all, 0);
+            more.CopyTo(all, list.Length);
+            return all;
+        }
+
+        // a ring of twelve whose first shot is at `first` degrees
+        private static double SeptRingAt(double first) => first + 165;
+
+        // Septavius as Exalted Sanctum fights him (AGPL-3.0, as this repository; its
+        // BehaviorDb.UndeadLair.cs): his ghosts take their places round him; once a player comes he
+        // spirals, untouchable, until they are all dead. Then shielded spirals and triple shots,
+        // arrows and rings in turn; below 70% he rises and rings; below 50% blue magic; below 33%
+        // he rises again, untouchable, with his own ghosts, and once they are gone fights to the end.
+        private static State SeptaviusFight() => new State(
+            new DropPortalOnDeath("Elder Undead Lair Portal", 0.5, xAdjustment: 3),
+            new DropPortalOnDeath("Realm Portal", probability: 1.0, timeout: null),
+            new State("waiting",
+                new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
+                new State("look",
+                    new EntityExistsTransition("Lair Ghost Knight", 14, "room set"),
+                    new TimedTransition(600, "place")
+                    ),
+                new State("place",
+                    new TossObject("Lair Ghost Knight", 2.83, 135, coolDown: 999999),
+                    new TossObject("Lair Ghost Knight", 2.83, 315, coolDown: 999999),
+                    new TossObject("Lair Ghost Paladin", 2.83, 45, coolDown: 999999),
+                    new TossObject("Lair Ghost Paladin", 2.83, 225, coolDown: 999999),
+                    new Spawn("Lair Ghost Archer", 2, 1),
+                    new Spawn("Lair Ghost Mage", 2, 1),
+                    new Spawn("Lair Ghost Rogue", 2, 1),
+                    new Spawn("Lair Ghost Warrior", 2, 1),
+                    new TimedTransition(200, "room set")
+                    ),
+                new State("room set",
+                    new PlayerWithinTransition(10, "spiral")
+                    )
+                ),
+            new State("spiral", SeptWith(SeptVolleys(8, 400, 3200, SeptSpiral, 3, 120, 255 + 120, 15),
+                new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
+                new EntitiesNotExistsTransition(30, "1A", "Lair Ghost Archer", "Lair Ghost Knight", "Lair Ghost Mage",
+                    "Lair Ghost Paladin", "Lair Ghost Rogue", "Lair Ghost Warrior"))
+                ),
+            new State("phase 1",
+                new HpLessTransition(0.7, "rise 2"),
+                new State("1A", SeptWith(SeptVolleys(8, 400, 3200, SeptWhite, 3, 120, 255 + 120, 15),
+                    new Shoot(25, 3, 120, SeptTriple, coolDownOffset: 1, coolDown: 800),
+                    new StayCloseToSpawn(EsWalk(0.37), 4),
+                    new Wander(EsWalk(0.37)),
+                    new State("1A shield",
+                        new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                        new TimedTransition(2000, "1A open")
+                        ),
+                    new State("1A open",
+                        new TimedTransition(7300, "1B")
+                        ))
+                    ),
+                new State("1B",
+                    SeptWith(SeptVolleys(4, 610, 4060, SeptArrow, 3, 15),
+                        SeptWith(SeptVolleys(10, 200, 4060, SeptArrow, start: 2030),
+                            new Shoot(25, 12, 30, SeptRing, fixedAngle: SeptRingAt(270), coolDown: 2030),
+                            new Follow(EsWalk(0.46), 15, 3),
+                            new TimedTransition(7300, "1A")))
+                    )
+                ),
+            new State("phase 2",
+                new Shoot(25, 12, 30, SeptRing, fixedAngle: SeptRingAt(285), coolDownOffset: 2000, coolDown: 4830),
+                new Shoot(25, 12, 30, SeptRing, fixedAngle: SeptRingAt(300), coolDownOffset: 3610, coolDown: 4830),
+                new Shoot(25, 12, 30, SeptRing, fixedAngle: SeptRingAt(315), coolDownOffset: 5220, coolDown: 4830),
+                new StayCloseToSpawn(EsWalk(0.23), 3),
+                new Wander(EsWalk(0.23)),
+                new State("rise 2",
+                    new Flash(0x4F94CD, 0.2, 10),
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
+                    new TimedTransition(2000, "2 shield")
+                    ),
+                new State("2 shield",
+                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
+                    new TimedTransition(2000, "2 open")
+                    ),
+                new State("2 open",
+                    new HpLessTransition(0.5, "3B")
+                    )
+                ),
+            new State("phase 3",
+                new HpLessTransition(0.33, "rise 4"),
+                new ReturnToSpawn(EsWalk(0.5)),
+                new State("3B",
+                    SeptWith(SeptVolleys(7, 200, 2220, SeptBlue, 8, 45, 280 + 157.5, 10),
+                        new TimedTransition(8880, "3A"))
+                    ),
+                new State("3A",
+                    new Shoot(25, 8, 45, SeptBlueBig, fixedAngle: 202.5 + 157.5, coolDownOffset: 1, coolDown: 3620),
+                    new Shoot(25, 8, 45, SeptBlueBig, fixedAngle: 225 + 157.5, coolDownOffset: 1811, coolDown: 3620),
+                    new Shoot(25, 4, 90, SeptArrow, angleOffset: 45, coolDownOffset: 400, coolDown: 1000),
+                    new TimedTransition(8880, "3B")
+                    )
+                ),
+            new State("phase 4",
+                new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
+                new Shoot(25, 4, 90, SeptArrow, angleOffset: 45, coolDownOffset: 2400, coolDown: 1000),
+                new State("rise 4",
+                    new Flash(0x4F94CD, 0.2, 10),
+                    new TimedTransition(2000, "summon")
+                    ),
+                new State("summon",
+                    new Spawn("Ghost Warrior of Septavius", 3, 1),
+                    new Spawn("Ghost Mage of Septavius", 2, 1),
+                    new Spawn("Ghost Rogue of Septavius", 2, 1),
+                    new TimedTransition(400, "guarded")
+                    ),
+                new State("guarded",
+                    new EntitiesNotExistsTransition(30, "5", "Ghost Warrior of Septavius", "Ghost Mage of Septavius",
+                        "Ghost Rogue of Septavius")
+                    )
+                ),
+            new State("5",
+                new Shoot(25, 12, 30, SeptRing, fixedAngle: SeptRingAt(270), coolDownOffset: 1, coolDown: 1610),
+                new Shoot(25, 4, 90, SeptArrow, angleOffset: 45, coolDownOffset: 1000, coolDown: 1000),
+                new Wander(EsWalk(0.05))
+                )
+            );
+
         private _ UndeadLair = () => UndeadLairBehaviours(Behav(), false);
         private _ ElderUndeadLair = () => UndeadLairBehaviours(Behav(), true);
 
@@ -22,70 +168,7 @@ namespace WorldServer.logic
             return db
                 // the Elder one fights as the heroic lair's (BehaviorDb.ElderHeroic.cs)
                 .Init(E("Septavius the Ghost God"),
-                    elder ? HeroicSeptavius() : new State(
-                        // the regular dungeon leads to its Elder version half the time
-                        new DropPortalOnDeath("Elder Undead Lair Portal", elder ? 0 : 0.5, xAdjustment: 3),
-                        new DropPortalOnDeath("Realm Portal", probability: 1.0, timeout: null),
-                        new State(
-                            new PlayerWithinTransition(14, "transition1")
-                            ),
-                        new State(
-                            new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                            new Flash(0x00FF00, 0.25, 12),
-                            new Wander(0.1),
-                            new State("transition1",
-                                new TimedTransition(3000, "spiral")
-                                ),
-                            new State("transition2",
-                                new TimedTransition(3000, "ring")
-                                ),
-                            new State("transition3",
-                                new TimedTransition(3000, "quiet")
-                                ),
-                            new State("transition4",
-                                new TimedTransition(3000, "quiet")
-                                )
-                            ),
-                        new State("spiral",
-                            new Spawn(N("Lair Ghost Archer"), 1, 1),
-                            new Spawn(N("Lair Ghost Knight"), 2, 2),
-                            new Spawn(N("Lair Ghost Mage"), 1, 1),
-                            new Spawn(N("Lair Ghost Rogue"), 2, 2),
-                            new Spawn(N("Lair Ghost Paladin"), 1, 1),
-                            new Spawn(N("Lair Ghost Warrior"), 2, 2),
-                            new Shoot(20, 3, fixedAngle: 0, coolDownOffset: 0, coolDown: Cd(1000)),
-                            new Shoot(20, 3, fixedAngle: 5, coolDownOffset: 200, coolDown: Cd(1000)),
-                            new Shoot(20, 3, fixedAngle: 10, coolDownOffset: 400, coolDown: Cd(1000)),
-                            new Shoot(20, count: 5, shootAngle: 20, predictive: 1, coolDown: Cd(700)),
-
-                            new Shoot(10, 3, fixedAngle: 72, coolDownOffset: 600, coolDown: Cd(1000)),
-                            new Shoot(10, 3, fixedAngle: 96, coolDownOffset: 800, coolDown: Cd(1000)),
-                            new TimedTransition(10000, "transition2")
-                            ),
-                        new State("ring",
-                            new Wander(0.3),
-                            new Shoot(10, 12, projectileIndex: 4, coolDown: Cd(2000)),
-                            new TimedTransition(10000, "transition3")
-                            ),
-                        new State("quiet",
-                            new Wander(0.1),
-                            new Shoot(10, 8, projectileIndex: 1, coolDown: Cd(1000)),
-                            new Shoot(10, 8, projectileIndex: 1, coolDownOffset: 500, angleOffset: 22.5, coolDown: Cd(1000)),
-                            new Shoot(8, 3, shootAngle: 20, projectileIndex: 2, coolDown: Cd(2000)),
-                            new TimedTransition(10000, "transition4")
-                            ),
-                        new State("spawn",
-                            new Wander(0.1),
-                            new Spawn(N("Ghost Mage of Septavius"), 2, 2),
-                            new Spawn(N("Ghost Rogue of Septavius"), 2, 2),
-                            new Spawn(N("Ghost Warrior of Septavius"), 2, 2),
-                            new Reproduce(N("Ghost Mage of Septavius"), densityMax: 2, coolDown: Cd(1000)),
-                            new Reproduce(N("Ghost Rogue of Septavius"), densityMax: 2, coolDown: Cd(1000)),
-                            new Reproduce(N("Ghost Warrior of Septavius"), densityMax: 2, coolDown: Cd(1000)),
-                            new Shoot(8, 3, shootAngle: 10, projectileIndex: 1, coolDown: Cd(1000)),
-                            new TimedTransition(10000, "quiet")
-                            )
-                    ),
+                    elder ? HeroicSeptavius() : SeptaviusFight(),
                 new Threshold(0.01,
                     new ItemLoot("Septavius Generator", elder ? 0.02 : 0.01),
                     new ItemLoot("Kythal the Necromancer Generator", elder ? 0.03 : 0.015),

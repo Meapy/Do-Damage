@@ -1801,6 +1801,7 @@
          <Index>0x18</Index>
       </Texture>
       <DrawOnGround/>
+      <Static/>
       <ProtectFromGroundDamage/>
       <ProtectFromSink/>
    </Object>

@@ -239,6 +239,33 @@ namespace WorldServer.core.worlds
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == SecludedThicketWorld.Name:
                     world = new SecludedThicketWorld(GameServer, nextId, worldResource, parent);
                     break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName == CrawlingDepthsWorld.Name:
+                    world = new CrawlingDepthsWorld(GameServer, nextId, worldResource, parent);
+                    break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName == MagicWoodsWorld.Name:
+                    world = new MagicWoodsWorld(GameServer, nextId, worldResource, parent);
+                    break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName == MadLabWorld.Name:
+                    world = new MadLabWorld(GameServer, nextId, worldResource, parent);
+                    break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName == ParasiteWorld.Name:
+                    world = new ParasiteWorld(GameServer, nextId, worldResource, parent);
+                    break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName == NestWorld.Name:
+                    world = new NestWorld(GameServer, nextId, worldResource, parent);
+                    break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName == TheatreWorld.Name:
+                    world = new TheatreWorld(GameServer, nextId, worldResource, parent);
+                    break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName == DocksWorld.Name:
+                    world = new DocksWorld(GameServer, nextId, worldResource, parent);
+                    break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName == TombWorld.Name:
+                    world = new TombWorld(GameServer, nextId, worldResource, parent);
+                    break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName == CursedLibraryWorld.Name:
+                    world = new CursedLibraryWorld(GameServer, nextId, worldResource, parent);
+                    break;
                 default:
                     // ported Doomed Realms minigames and shop
                     world = impl.doomed.DoomedWorlds.Create(GameServer, nextId, worldResource, parent)

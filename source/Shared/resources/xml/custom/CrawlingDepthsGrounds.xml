@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Crawling Depths as Exalted Sanctum remade it (AGPL-3.0): their grounds, walls, webs, new
+     spiders and shots, on our sheets drawn from theirs by tools/draw_crawling.py. The world is
+     CrawlingDepthsWorld; our spiders, sacs and Son of Arachna are in EpicSpiderDen.xml. -->
+<GroundTypes>
+	<Ground type="0x62e7" id="Crawling Spider Dirt">
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x100</Index>
+      </Texture>
+      <Edge>
+        <Texture>
+          <File>lofiEnvironment2</File>
+          <Index>0x23</Index>
+        </Texture>
+      </Edge>
+      <Corner>
+        <Texture>
+          <File>lofiEnvironment2</File>
+          <Index>0x25</Index>
+        </Texture>
+      </Corner>
+      <Color>0x252134</Color>
+      <RandomOffset />
+	</Ground>
+	<Ground type="0x62e8" id="Crawling Spider Dirt Web">
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x100</Index>
+      </Texture>
+      <Edge>
+        <Texture>
+          <File>lofiEnvironment2</File>
+          <Index>0x23</Index>
+        </Texture>
+      </Edge>
+      <Corner>
+        <Texture>
+          <File>lofiEnvironment2</File>
+          <Index>0x25</Index>
+        </Texture>
+      </Corner>
+      <Speed>.35</Speed>
+      <Color>0x404040</Color>
+      <RandomOffset />
+	</Ground>
+	<Ground type="0x62e9" id="Crawling Spider Dirt Clean">
+      <Texture>
+        <File>crawlingObjects8x8</File>
+        <Index>0x100</Index>
+      </Texture>
+      <Edge>
+        <Texture>
+          <File>lofiEnvironment2</File>
+          <Index>0x23</Index>
+        </Texture>
+      </Edge>
+      <Corner>
+        <Texture>
+          <File>lofiEnvironment2</File>
+          <Index>0x25</Index>
+        </Texture>
+      </Corner>
+      <Color>0x252134</Color>
+      <RandomOffset />
+	</Ground>
+</GroundTypes>

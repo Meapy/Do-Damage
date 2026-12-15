@@ -703,6 +703,15 @@ namespace WorldServer.core.worlds
         /// ring (DoomedBattleArena); anywhere else, wherever its movement takes it.</summary>
         public virtual bool MonsterMayStand(float x, float y) => true;
 
+        /// <summary>Whether a monster keeps off (x, y) when it can: it won't walk onto it from
+        /// ground it doesn't shun (Entity.ValidateAndMove). The Arena's monsters shun its lava;
+        /// anywhere else, nothing.</summary>
+        public virtual bool MonsterShuns(Enemy e, float x, float y) => false;
+
+        /// <summary>A monster's move was refused for ground it shuns (so the world may let it
+        /// through after a while).</summary>
+        public virtual void MonsterHeldBack(Enemy e) { }
+
         // Ground that hurt and was just painted over (the Crucible's moving hazards, CrucibleFloor):
         // a client says it was hit on a square only once its message arrives, by when a quick
         // hazard (a tide rolling across, a clock hand) may have moved on, and the hit the player

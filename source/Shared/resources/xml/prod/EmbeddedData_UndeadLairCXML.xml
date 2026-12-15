@@ -64,6 +64,51 @@
 			<Size>60</Size>
 			<LifetimeMS>2000</LifetimeMS>
 			<MultiHit/>		
+		</Projectile>
+		<Projectile id="6">
+			<ObjectId>Dark Blue Magic</ObjectId>
+			<Damage>80</Damage>
+			<Speed>40</Speed>
+			<LifetimeMS>4000</LifetimeMS>
+			<Size>120</Size>
+			<MultiHit/>
+			<Frequency>1.2</Frequency>
+			<Amplitude>3.6</Amplitude>
+		</Projectile>
+		<Projectile id="7">
+			<ObjectId>Black Arrow</ObjectId>
+			<Damage>100</Damage>
+			<Speed>70</Speed>
+			<LifetimeMS>2000</LifetimeMS>
+			<Size>120</Size>
+			<MultiHit/>
+		</Projectile>
+		<Projectile id="8">
+			<ObjectId>White Bullet</ObjectId>
+			<Damage>75</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>2000</LifetimeMS>
+			<Size>80</Size>
+			<ArmorPiercing/>
+			<MultiHit/>
+		</Projectile>
+		<Projectile id="9">
+			<ObjectId>White Bullet</ObjectId>
+			<Damage>120</Damage>
+			<Speed>100</Speed>
+			<LifetimeMS>1500</LifetimeMS>
+			<Size>120</Size>
+			<MultiHit/>
+		</Projectile>
+		<Projectile id="10">
+			<ObjectId>Dark Blue Magic</ObjectId>
+			<Damage>90</Damage>
+			<Speed>40</Speed>
+			<LifetimeMS>5000</LifetimeMS>
+			<Size>100</Size>
+			<MultiHit/>
+			<Frequency>1.6</Frequency>
+			<Amplitude>1.3</Amplitude>
 		</Projectile>		
 		
 			
