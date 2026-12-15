@@ -772,7 +772,9 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   The Hall of Champions' statues now face out (`Sprites::front_row`): they showed the champions'
   backs before.
   `NexusPlaces` marks it on the minimap (class `Monument`). Another monument is another object of
-  that class with its own name.
+  that class with its own name. Moved back to (158, 97) on 2026-12-15 (2.7.6): the leaderboards'
+  cards float over the world and covered it at the default camera angle, so keep them five squares
+  from it; the weapon racks behind it went to the court's west edge.
 - **Exclusive skins, and the First White Star** (2026-12-15, 2.7.5; `tools/draw_white_star_skin.py`):
   a skin whose XML has `<Exclusive/>` is never sold (`/account/purchaseSkin` and the Armoire
   refuse it) and the Rust client lists it only to accounts that own it; the account server gives
@@ -781,7 +783,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   taking a skin back by hand). The first: **The First White Star** (0xE2F0, `WhiteStarSkin.xml`
   in both XML folders, sheet `WhiteStarSkin16x16.png` registered as `whiteStarSkin16`), a 16 by
   16 Paladin skin of the White Star Monument's knight, drawn the Realm Pass skins' way, given to
-  Shoop (account 451); its `<SkinLook>whitestar</SkinLook>` (auras.rs) is a pale light ringed in
+  Shoop (account 451) and, from 2.7.6, Pillow (account 6; `GIVEN_TO` in the tool); its `<SkinLook>whitestar</SkinLook>` (auras.rs) is a pale light ringed in
   gold under him and a star glinting over his helm. `bsk-bot --skin <0x type>` makes its new
   character in a skin.
 - **The Adept reworked: the arcane quill** (2026-12-12, 2.7.4; `Player.Glyph.cs`,
