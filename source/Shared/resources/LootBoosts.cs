@@ -7,6 +7,12 @@ namespace Shared.resources
         // a Loot Drop Potion's, while it lasts
         public const double LootDrop = 0.5;
 
+        // How long the loot boost runs (ms) once another of durationMs starts: they add up, but a
+        // Hard Mode character has one at a time, so /gear's starts the running one again (a potion
+        // is refused before it's spent: Player.UseItem).
+        public static int Started(int runningMs, int durationMs, bool oneAtATime) =>
+            oneAtATime ? System.Math.Max(runningMs, durationMs) : runningMs + durationMs;
+
         // an account with a character on a Legends board (top 20 by fame, this week, this month or
         // all time: Redis's "legend" hash, rebuilt by the account server every minute), checked on
         // entering a world like the legend glow

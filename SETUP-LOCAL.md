@@ -878,12 +878,17 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `stars.rs` and the class page in `screens.rs`):
   - `DbChar.HardMode` (`hard`), set at creation by CREATE's optional flags byte (bit 0). Trading,
     the Marketplace (`Marketplace.Refusal`) and buying items (`HardModeRules.MayBuy`: but vault chests,
-    guild upgrades and the Backpack) are refused; it takes only from bags tied to it (`Container.BagChar`: its
-    loot, Duat bags and what it drops) and nothing out of storage (`CanTakeFrom`, `InvSwapHandler`,
+    guild upgrades, the Backpack and, since 2.7.6, the Loot Drop Potion) are refused; it takes only from bags tied to it (`Container.BagChar`: its
+    loot, Duat bags and what it drops) and nothing out of storage but what it sealed itself (`CanTakeFrom`, `InvSwapHandler`,
     `InvDropHandler`, `UseItem`, potion storage).
   - What it puts in its own vault chests is sealed (`ItemData.Sealed` = its id), 8 at most
-    (`HardMode.VaultSpace`); nobody takes a sealed item out while that id is in `alive.<account>`,
-    and the seal comes off as it leaves storage. The forge (`ForgeVault.Usable`) and the
+    (`HardMode.VaultSpace`); while that id is in `alive.<account>` nobody takes
+    a sealed item out but that character (`HardModeRules.Own`, since 2.7.6; by a swap into its
+    inventory, not by using it in the chest), and the seal comes off as it leaves storage. Stacks
+    sealed by different characters don't join in the vault (`SealsDiffer`), so a dead one's can't
+    come out as a living one's. `VaultContents` ends with whether each seal is the player's own.
+    One loot boost at a time (2.7.6): an `<LDBoosted/>` item is refused, unspent, while
+    `LDBoostTime` runs (`Player.UseItem`), and `/gear`'s starts it again (`LootBoosts.Started`). The forge (`ForgeVault.Usable`) and the
     Marketplace (`FromVault`) leave them too.
   - Those chests are the vault's Hard Mode section (`HardVault.cs`; `DbAccount.HardVaults`, their
     numbers): `Hard Mode Vault Chest` (0x0513) in the court east of the garden (the map's 28

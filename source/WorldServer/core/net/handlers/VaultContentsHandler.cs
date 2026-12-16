@@ -34,7 +34,7 @@ namespace WorldServer.core.net.handlers
             var count = vault?.ChestCount ?? 0;
             var chests = Enumerable.Repeat((-1, -1f, -1f, false), count).ToList();
             var items = new List<(ushort, byte, ushort, int[])>();
-            var seals = new List<(ushort, byte, int[])>();
+            var seals = new List<(ushort, byte, int[], bool)>();
             var live = player.World is VaultWorld v && v.AccountId == player.AccountId ? v.VaultChests : new List<Container>();
             for (var c = 0; c < live.Count && c < count; c++)
             {
@@ -46,14 +46,14 @@ namespace WorldServer.core.net.handlers
                         var data = s < inv.Data.Length ? inv.Data[s] : null;
                         items.Add(((ushort)c, (byte)s, inv[s].ObjectType, data?.Imprints));
                         if (data?.Sealed != null)
-                            seals.Add(((ushort)c, (byte)s, data.SealedBy));
+                            seals.Add(((ushort)c, (byte)s, data.SealedBy, HardModeRules.Own(player, data)));
                     }
             }
             foreach (var i in vault?.All().Where(i => i.Chest >= live.Count) ?? Enumerable.Empty<(int Chest, int Slot, ushort Type, ItemData Data)>())
             {
                 items.Add(((ushort)i.Chest, (byte)i.Slot, i.Type, i.Data?.Imprints));
                 if (i.Data?.Sealed != null)
-                    seals.Add(((ushort)i.Chest, (byte)i.Slot, i.Data.SealedBy));
+                    seals.Add(((ushort)i.Chest, (byte)i.Slot, i.Data.SealedBy, HardModeRules.Own(player, i.Data)));
             }
 
             // The gift chests after them: in the vault the ones still holding something (you can

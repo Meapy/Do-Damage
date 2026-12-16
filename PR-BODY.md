@@ -1,4 +1,4 @@
-Release 2.7.6: the First White Star's statue stands clear of the Arena court's signs, and his skin's animations and effects are redone. The Woodland Labyrinth is remade, and the Docks' and Crawling Depths' invisible monsters are drawn again. The Realm Pass's January and February seasons, Emberwake and Starfall, are ready with eight skins and two pets. Phones get a big Nexus button. Swapping weapons while shooting no longer disconnects. Deploys the client, the account server and the world server; nobody is disconnected. **To be live before 1 January 2027, 00:00 UTC, when Emberwake starts.**
+Release 2.7.6: the First White Star's statue stands clear of the Arena court's signs, and his skin's animations and effects are redone. The Woodland Labyrinth is remade, and the Docks' and Crawling Depths' invisible monsters are drawn again. The Realm Pass's January and February seasons, Emberwake and Starfall, are ready with eight skins and two pets. Hard Mode characters can take back what they put in the vault and buy loot boosts. Phones get a big Nexus button. Swapping weapons while shooting no longer disconnects. Deploys the client, the account server and the world server; nobody is disconnected. **To be live before 1 January 2027, 00:00 UTC, when Emberwake starts.**
 
 ## For players
 
@@ -6,6 +6,10 @@ Release 2.7.6: the First White Star's statue stands clear of the Arena court's s
 - **The First White Star's statue stands clear:** it moved three squares back in the Arena court, centred between the Arena's and the Crucible's records, so their signs no longer cover it from any side. The weapon racks behind it moved to the court's west edge.
 - **The First White Star skin moves like a champion:** his marble and gold look stays, with a fuller stone cape in deep folds with a scalloped gold hem. Walking, his arms swing against his legs and the cape flies behind him; attacking, he sinks and heaves the greatsword level over his head, then lunges into a cut that leaves a crescent of golden light, whichever way he faces. Under him the white star turns in a double ring of gold, small stars rise off him, and stars glint and fade where he stepped.
 - **Swapping weapons while shooting:** swapping two weapons (or abilities) back and forth while firing could disconnect you, more often the higher your ping. It no longer does, and the weapon just put away doesn't jump back into your hand for a moment.
+
+### Hard Mode
+- **Take back your own:** a Hard Mode character can now take out of the Hard Mode chests what it put in itself, which frees its vault space. What your other Hard Mode characters sealed stays locked to them until they die, and what a dead one left still goes only to your ordinary characters.
+- **Loot boosts:** it can buy Loot Drop Potions (150 fame, in the Specials shop). It has one loot boost at a time: a Loot Drop Potion or Lucky Clover used while one runs is refused and not spent, where other characters' boosts add up.
 
 ### Phones and tablets
 - **A big Nexus button:** a round button by the right thumb, over Auto, goes back to the Nexus with one tap (left-handed, it's on the left). It's hidden in the Nexus itself. The small one in the bar stays, its picture larger and without the keyboard's key.
@@ -66,11 +70,19 @@ In 2.7.5 only his feet moved. `tools/draw_white_star_skin.py` now poses the movi
 - **Client** (`swaps.rs`): until the server answers a move (`InvResult`), ticks leave its slots as shown, so no shots are lost to it.
 - **Redeploys:** the world server and the client, in either order; nobody is disconnected. No Redis data.
 
+### Hard Mode: its own items back, and loot boosts
+- **Taking back** (`HardModeRules.CheckSwap`, `Own`): a swap out of the account's own vault chests is allowed for what this character sealed (`ItemData.Sealed` is its id); the seal comes off. It can't use an item straight from the chest, nor move it to an ordinary one. Changing one of its own for another works with all 8 slots used.
+- **Stacks:** tokens and stackables sealed by different characters no longer join inside the vault (`SealsDiffer`), or a dead character's could have come out as a living one's; two of the same character's keep their seal, which joining used to lose.
+- **Loot boosts:** `MayBuyItem` adds the Loot Drop Potion; `Player.UseItem` refuses any loot boost item while one runs; `/gear`'s starts the running one again at most (`LootBoosts.Started`). Boosts already stacked run out as they are.
+- **Client:** `VaultContents` gains a last list, whether each sealed item is the playing character's own; the vault window (`vault.rs`) lets those out. New words in the tooltips and on the class page, in all ten languages.
+- **Redeploys:** the world server and the client, in either order; nobody is disconnected. A 2.7.5 client takes its items back by walking up to the chest, but its vault window still refuses. No Redis data.
+
 ### The phone's Nexus button
 `touch::Control::Nexus`, 56 CSS pixels across (the bar's is about 23 tall), as `Bind::Nexus`; it acts as the finger lifts on it, so sliding off cancels. Where there's no room under the minimap's zoom buttons it goes beside the minimap and the top row moves over. The bar's button stays because the round ones hide while a window is open. Client only.
 
 ## Checks
 - The phone's Nexus button: `cargo test -p bsk-client` (203 pass; a new test keeps it clear of the other buttons and the minimap on four phone screens, at the smallest to largest button size, both hands). On an isolated stack, a scripted tap on it in the Vault went to the Nexus, where it's hidden. Not tried on a real phone.
+- Hard Mode's items and boosts: server tests (829) and client tests pass. On an isolated stack (slot 3), the bot as a Hard Mode character: a Loot Drop Potion started, a second and a Lucky Clover refused and kept; items put in the Hard Mode chest and taken back; another Hard Mode character and an ordinary one refused the same item, then its owner took it. The Specials stall's purchase (by a unit test of the allowed items) and the vault window's clicks (by its own test) weren't played.
 - The redrawn skin: `cargo test -p bsk-client`; on an isolated stack, shots of a Paladin in it standing and walking in the Nexus, and firing right, down and up in the vault (the heave and the cut both seen).
 - The statue: on an isolated stack (slot 2), in the Christmas Nexus, shots of the court at three camera angles (the default, north up, and from the path's side): no sign, rack or banner over it. Not tried: the Nexus outside Christmas (same layout).
 - Pillow's skin: account 6 isn't in the test copy's data, so the gift runs first on the live server; the same code gave it to the test account for 2.7.5.

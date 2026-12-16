@@ -221,8 +221,9 @@ messages! {
         // VaultContentsRequest): each chest's object id and where it stands (-1 unless we're in
         // our vault) and whether it's a gift chest, then each item by chest and slot; a newer server
         // adds whether each chest is in the Hard Mode section, and the items a Hard Mode character
-        // sealed.
-        115 => VaultContents { chests: List16<VaultChest>, items: List16<VaultGear>, hard: Option<List16<bool>>, seals: Option<List16<VaultSeal>> },
+        // sealed; a newer one still, whether each of those was sealed by the character we play, which
+        // may take it back.
+        115 => VaultContents { chests: List16<VaultChest>, items: List16<VaultGear>, hard: Option<List16<bool>>, seals: Option<List16<VaultSeal>>, own: Option<List16<bool>> },
         // A realm's events, for clients that asked (RealmEventsSubscribe), whenever they change:
         // how many are defeated and how many close it, the one our quest arrow follows (0: the
         // nearest), and the running events, side quests and waystones.

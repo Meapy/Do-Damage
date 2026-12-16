@@ -19,6 +19,10 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **The First White Star skin moves like a champion:** his stone cape is fuller, with folds and a scalloped gold hem, and he marches with his arms swinging and the cape flying, and heaves his greatsword overhead before cutting an arc of golden light. The white star turns in a ring of gold under him, and stars glint where he steps.
 - **Swapping weapons while shooting:** swapping two weapons back and forth as you fired could disconnect you. It no longer does, and the weapon you put away doesn't jump back into your hand for a moment on a slow connection.
 
+### Hard Mode
+- **Take back your own:** a Hard Mode character can take out of the Hard Mode chests what it put in itself. What your other Hard Mode characters sealed stays locked to them.
+- **Loot boosts:** it can buy Loot Drop Potions in the Specials shop, but has one loot boost at a time: another potion or clover can't be used until the first runs out.
+
 ### Dungeons
 - **The Woodland Labyrinth, remade:** laid out anew each visit, in autumn colours: 20 to 26 rooms joined by covered passages that hide whoever is in them. The Megamoth Larva pukes pools that burn, then rises as the Mammoth Megamoth, then as the Murderous Megamoth, each with new attacks, and larvae killed near them come back as moths. Down a dark passage a Swarm Tree sleeps, with loot of its own for whoever wakes it.
 - **Invisible monsters fixed:** most of the Deadwater Docks' crew, Bartholomew among them, the Crawling Depths' bigger spiders and two of the Druid's puppets weren't being drawn. They are now.

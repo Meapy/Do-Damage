@@ -702,9 +702,9 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
             Some((class, _, _, false)) => (tf!("Put here by your Hard Mode {class}, who has died: it's free to take.", class), color::GOOD),
             Some((class, level, fame, true)) => {
                 let fame = crate::npc::thousands(fame as i64);
-                (tf!("Locked by your Hard Mode {class} (level {level}, {fame} fame): it stays in the vault until that character dies.", class, level, fame), crate::screens::HARD_RED)
+                (tf!("Locked by your Hard Mode {class} (level {level}, {fame} fame): only that character can take it out, until it dies.", class, level, fame), crate::screens::HARD_RED)
             }
-            None => (tr("Sealed: it stays in the vault until the Hard Mode character that put it there dies.").to_owned(), crate::screens::HARD_RED),
+            None => (tr("Sealed: only the Hard Mode character that put it there can take it out, until it dies.").to_owned(), crate::screens::HARD_RED),
         };
         t.bands.push(Line::new(&text, 12.0, false, tint));
     }

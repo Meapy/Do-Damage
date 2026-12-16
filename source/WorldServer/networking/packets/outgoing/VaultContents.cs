@@ -14,9 +14,11 @@ namespace WorldServer.networking.packets.outgoing
 
         // Then, for a newer client, whether each of the chests above is in the Hard Mode section
         // (HardVault), and the items a Hard Mode character sealed: chest, slot and who (the
-        // character's class, level, base fame and whether it lives: ItemData.SealedBy).
+        // character's class, level, base fame and whether it lives: ItemData.SealedBy). Last, for a
+        // newer client still, whether each of those is the sealing character's own to take back: the
+        // one playing (HardModeRules.Own).
         public bool[] Hard { get; set; }
-        public (ushort Chest, byte Slot, int[] By)[] Seals { get; set; }
+        public (ushort Chest, byte Slot, int[] By, bool Own)[] Seals { get; set; }
 
         public override MessageId MessageId => MessageId.VAULT_CONTENTS;
 
@@ -43,7 +45,7 @@ namespace WorldServer.networking.packets.outgoing
             foreach (var hard in Hard)
                 wtr.Write(hard);
             wtr.Write((short)Seals.Length);
-            foreach (var (chest, slot, by) in Seals)
+            foreach (var (chest, slot, by, _) in Seals)
             {
                 int Of(int i) => by != null && i < by.Length ? by[i] : 0;
                 wtr.Write(chest);
@@ -53,6 +55,9 @@ namespace WorldServer.networking.packets.outgoing
                 wtr.Write(Of(2));
                 wtr.Write(by == null || Of(3) != 0);
             }
+            wtr.Write((short)Seals.Length);
+            foreach (var seal in Seals)
+                wtr.Write(seal.Own);
         }
     }
 }

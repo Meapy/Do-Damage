@@ -114,6 +114,16 @@ namespace Tests
             Assert.DoesNotContain("Sealed", plain.GetData());
         }
 
+        // The only items it buys; the XP Boosters beside them on the Specials' stalls are refused
+        [Fact]
+        public void ItBuysOnlyBackpacksAndLootDropPotions()
+        {
+            Assert.True(HardModeRules.MayBuyItem("Backpack"));
+            Assert.True(HardModeRules.MayBuyItem("Loot Drop Potion"));
+            Assert.False(HardModeRules.MayBuyItem("XP Booster"));
+            Assert.False(HardModeRules.MayBuyItem("Health Potion"));
+        }
+
         // The potion stacks are slots 254 and 255, past the inventory's 28: a swap with one is
         // allowed, not an exception (2.7.3 threw on every potion dragged onto or out of them).
         [Theory]

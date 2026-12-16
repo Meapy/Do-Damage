@@ -375,6 +375,11 @@ fn vault_messages_match_vault_contents_handler() {
     assert_eq!(v.hard.unwrap().0, [true, false]);
     let s = &v.seals.unwrap().0[0];
     assert_eq!((s.chest, s.slot, s.class, s.level, s.fame, s.alive), (0, 3, 0x030e, 20, 1234, true));
+    assert!(v.own.is_none());
+    // a newer one still: whether each seal is our character's own
+    body.extend(B::default().i16(1).u8(1).0);
+    let ServerMessage::VaultContents(v) = ServerMessage::decode(115, &body).unwrap() else { panic!() };
+    assert_eq!(v.own.unwrap().0, [true]);
     assert_eq!(ClientMessage::from(VaultChestMove { chest: 2, hard: true }).to_frame(), B::default().i16(2).u8(1).frame(186));
 }
 
