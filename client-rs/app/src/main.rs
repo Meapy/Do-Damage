@@ -58,6 +58,7 @@ mod sprite_editor;
 mod sprites;
 mod stars;
 mod sunset;
+mod swaps;
 mod voidsky;
 mod text;
 mod textedit;

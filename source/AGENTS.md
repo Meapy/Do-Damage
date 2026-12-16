@@ -45,6 +45,12 @@ dotnet test source\Tests                                                        
   death record, no replay). Set the character's health low on the copy
   (`redis-cli -p <port> hset char.1.<id> hp 1`) and send the bot to the Godlands
   (`--fight --say "/godlands"`): it dies within 30 s.
+- **What a player may shoot or wear needs an ordinary account:** Tester is an admin, who may fire
+  from any slot and skips the rate, bullet id and slot checks. Register another on the stack's
+  account server (`/account/register`: `guid`, `newGuid`, `newPassword`, `name`). Swapping while
+  firing is `--fight --say "/vault" --vault "wait 14;swap 0 4;swap 0 4"` (the Training Dummy is
+  the target). Write a character's whole `items` with `-x` from a file rather than patching what
+  `hget` gave: the Windows `redis-cli` turns each `0a` byte it prints into `0d0a`.
 - **Gear with imprints or corruption on a test stack:** no command makes it. With the character
   offline, write its `datas` (a JSON list, one `ItemData` or `null` a slot:
   `{"Imprints":[1,0,21,0],"Corruption":[2,0,0,0]}`, imprint ids by colour, Offensive, Defensive,

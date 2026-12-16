@@ -4640,6 +4640,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   every walkable tile reachable from the spawn, the kept stretches) and with `R2_PREVIEW=<folder>`
   writes each map as a picture, with and without eleven event lands drawn in. World server only.
 - **The Black Between: the path before the platform breaks** (2026-12-04): the Mysterious One's survival phases swap: the Black Between at 70% (first, silencing), over the whole platform (`T3 Black` and `T3 Eclipse` out of `T3 Broken`, the Eclipse's veil reaching `PlatformR`), and the Platform Breaks at 40% (last, sickening, after the realm's heal), so the rest of the fight is on the smaller platform. With the platform broken first, the path lit over the burnt rim and left players in the fire when it ended. The path moves 10% slower (363 ms a step).
+- **Swapping weapons while shooting** (2026-12-16; `PlayerShootHandler.cs`, the Rust client's
+  `swaps.rs`): a shot from an item that isn't equipped is passed over rather than disconnecting
+  the player, its bullet id, volley and damage roll used up as for any refused shot. The client
+  keeps a moved item's slots as shown until the server's `InvResult`, as a tick from before it
+  can carry an earlier swap's slots.
 
 ## Classes, minigames and the economy
 
