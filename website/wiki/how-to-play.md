@@ -34,6 +34,7 @@ touch. Hold your phone sideways.
 | Drag on the right of the world | Aim and shoot the way you drag. **Auto** keeps shooting by itself, at the nearest enemy (or the last way you aimed, with none near) |
 | Ability button (bottom right) | Tap to use your ability ahead of you; drag it to place it, and let go to cast |
 | Potion buttons | Drink a health or magic potion |
+| **Nexus** (over Auto) | Back to the Nexus. Slide your finger off before letting go to cancel |
 | Tap an item | Click it; tap twice to equip it. Hold it to see its tooltip, then drag it |
 | Drag a list up or down | Scroll it. A window taller than the screen scrolls first, then its list |
 | Tap the bars (phone) | Show your character's stats |

@@ -208,7 +208,7 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--size WxH` | Open the window at this size (physical pixels) |
 | `--safe l,t,r,b` | With `--touch`: keep those edges clear, as a phone's notch and home bar (`52,0,16,21`: an iPhone sideways, notch on the left) |
 | `--touch` | Play by touch: the touch controls, the phone layout (a window under 560 pixels tall at 100% scaling), the Touch tab, the window's touches as fingers |
-| `--fingers "down@ms:id:x,y;move@ms:id:x,y;up@ms:id:x,y"` | With `--touch`: fingers on the screen, timed as `--mouse-script` is |
+| `--fingers "down@ms:id:x,y;move@ms:id:x,y;up@ms:id:x,y"` | With `--touch`: fingers on the screen, timed as `--mouse-script` is, at the `--shot` picture's pixels (not `--size`'s) |
 | `--look off\|glow\|vivid\|all` | The glow and colours for this run, whatever the options say |
 | `--lang <code>` | Use that language for this run |
 | `--walk-to x,y[;x,y...]` | Walk to world positions in turn |
@@ -446,7 +446,7 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
   lands, kept until it lifts: the interface (the mouse: a tap clicks, held still for
   `HOLD_MS` it presses, dragged up or down where a list scrolls it scrolls, through
   `wheel_lines`), the move stick (low in the left of the world), the aim (the right of the world)
-  or a button (ability, potions, autofire, menu, chat, ping, fullscreen); on the minimap a
+  or a button (ability, potions, autofire, Nexus, menu, chat, ping, fullscreen); on the minimap a
   sideways drag turns the view and a double tap turns it back; after Ping the next finger is the
   middle button. Windows size themselves with `Layout::window` (or `hud::page::fit`): by touch
   they keep their text readable and scroll like a page when taller than the screen, so a new

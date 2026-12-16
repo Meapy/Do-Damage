@@ -1,4 +1,4 @@
-Release 2.7.6: the First White Star's statue stands clear of the Arena court's signs, and his skin's animations and effects are redone. The Woodland Labyrinth is remade, and the Docks' and Crawling Depths' invisible monsters are drawn again. The Realm Pass's January and February seasons, Emberwake and Starfall, are ready with eight skins and two pets. Swapping weapons while shooting no longer disconnects. Deploys the client, the account server and the world server; nobody is disconnected. **To be live before 1 January 2027, 00:00 UTC, when Emberwake starts.**
+Release 2.7.6: the First White Star's statue stands clear of the Arena court's signs, and his skin's animations and effects are redone. The Woodland Labyrinth is remade, and the Docks' and Crawling Depths' invisible monsters are drawn again. The Realm Pass's January and February seasons, Emberwake and Starfall, are ready with eight skins and two pets. Phones get a big Nexus button. Swapping weapons while shooting no longer disconnects. Deploys the client, the account server and the world server; nobody is disconnected. **To be live before 1 January 2027, 00:00 UTC, when Emberwake starts.**
 
 ## For players
 
@@ -6,6 +6,9 @@ Release 2.7.6: the First White Star's statue stands clear of the Arena court's s
 - **The First White Star's statue stands clear:** it moved three squares back in the Arena court, centred between the Arena's and the Crucible's records, so their signs no longer cover it from any side. The weapon racks behind it moved to the court's west edge.
 - **The First White Star skin moves like a champion:** his marble and gold look stays, with a fuller stone cape in deep folds with a scalloped gold hem. Walking, his arms swing against his legs and the cape flies behind him; attacking, he sinks and heaves the greatsword level over his head, then lunges into a cut that leaves a crescent of golden light, whichever way he faces. Under him the white star turns in a double ring of gold, small stars rise off him, and stars glint and fade where he stepped.
 - **Swapping weapons while shooting:** swapping two weapons (or abilities) back and forth while firing could disconnect you, more often the higher your ping. It no longer does, and the weapon just put away doesn't jump back into your hand for a moment.
+
+### Phones and tablets
+- **A big Nexus button:** a round button by the right thumb, over Auto, goes back to the Nexus with one tap (left-handed, it's on the left). It's hidden in the Nexus itself. The small one in the bar stays, its picture larger and without the keyboard's key.
 
 ### Dungeons
 - **The Woodland Labyrinth, remade:** laid out anew each visit: 20 to 26 autumn rooms joined by covered passages that hide whoever walks in them, with turrets, goblins, squirrels and moths. The Megamoth Larva, five or six rooms in, pukes pools that burn until the fight is over; killed, she rises as the Mammoth Megamoth, which flies from corner to corner and fires widening fans, and that as the Murderous Megamoth, which charges, circles and fills the room with leaves. Larvae killed near them come back as moths. In a treasure room down a dark passage a Swarm Tree sleeps until struck, with loot of its own and a way home.
@@ -63,7 +66,11 @@ In 2.7.5 only his feet moved. `tools/draw_white_star_skin.py` now poses the movi
 - **Client** (`swaps.rs`): until the server answers a move (`InvResult`), ticks leave its slots as shown, so no shots are lost to it.
 - **Redeploys:** the world server and the client, in either order; nobody is disconnected. No Redis data.
 
+### The phone's Nexus button
+`touch::Control::Nexus`, 56 CSS pixels across (the bar's is about 23 tall), as `Bind::Nexus`; it acts as the finger lifts on it, so sliding off cancels. Where there's no room under the minimap's zoom buttons it goes beside the minimap and the top row moves over. The bar's button stays because the round ones hide while a window is open. Client only.
+
 ## Checks
+- The phone's Nexus button: `cargo test -p bsk-client` (203 pass; a new test keeps it clear of the other buttons and the minimap on four phone screens, at the smallest to largest button size, both hands). On an isolated stack, a scripted tap on it in the Vault went to the Nexus, where it's hidden. Not tried on a real phone.
 - The redrawn skin: `cargo test -p bsk-client`; on an isolated stack, shots of a Paladin in it standing and walking in the Nexus, and firing right, down and up in the vault (the heave and the cut both seen).
 - The statue: on an isolated stack (slot 2), in the Christmas Nexus, shots of the court at three camera angles (the default, north up, and from the path's side): no sign, rack or banner over it. Not tried: the Nexus outside Christmas (same layout).
 - Pillow's skin: account 6 isn't in the test copy's data, so the gift runs first on the live server; the same code gave it to the test account for 2.7.5.

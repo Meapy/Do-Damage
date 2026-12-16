@@ -349,6 +349,14 @@ impl Layout {
         self.col(0.0, 0.0, COL_W, MAP_BOX)
     }
 
+    /// The minimap's zoom buttons (out, in) under it, beside the compact bar.
+    pub fn zoom_under(&self) -> [[f32; 4]; 2] {
+        let (s, mb) = (self.s, self.minimap_box());
+        let (side, gap) = ((28.0 * s).round(), (6.0 * s).round());
+        let y = mb[1] + mb[3] + gap;
+        [[mb[0] + mb[2] - 2.0 * side - gap, y, side, side], [mb[0] + mb[2] - side, y, side, side]]
+    }
+
     /// The experience, HP and MP bars' box, under the minimap (the compact bar's top).
     pub fn bars_box(&self) -> [f32; 4] {
         if self.compact {
@@ -1402,7 +1410,7 @@ pub struct HudState {
     pinned: Option<(i32, (f64, f64))>,
     /// Which of the minimap's zoom levels (`MiniMap.zoomIndex`): 0 is the closest.
     pub minimap_zoom: usize,
-    /// The key bound to the Nexus, for its button.
+    /// The key bound to the Nexus, for its button (empty by touch: the picture alone).
     pub nexus_key: String,
     /// The key bound to the quest log, and how many of its rewards wait, for its button.
     pub quests_key: String,
@@ -1690,10 +1698,9 @@ impl Panel {
         // (the map itself turns the view by touch)
         if covered {
         } else if lay.compact {
-            let (side, gap) = ((28.0 * s).round(), (6.0 * s).round());
-            let y = mb[1] + mb[3] + gap;
-            panel.buttons.push((Button::Zoom(-1), [mb[0] + mb[2] - 2.0 * side - gap, y, side, side]));
-            panel.buttons.push((Button::Zoom(1), [mb[0] + mb[2] - side, y, side, side]));
+            let [out, into] = lay.zoom_under();
+            panel.buttons.push((Button::Zoom(-1), out));
+            panel.buttons.push((Button::Zoom(1), into));
         } else {
             panel.buttons.push((Button::Zoom(-1), [mb[0] + mb[2] - 29.0 * s, mb[1] + 11.0 * s, 18.0 * s, 18.0 * s]));
             panel.buttons.push((Button::Zoom(1), [mb[0] + mb[2] - 29.0 * s, mb[1] + 31.0 * s, 18.0 * s, 18.0 * s]));
@@ -2220,6 +2227,10 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
                 // The Nexus's picture (its keep), then the key.
                 let hover = inside(*r, mouse);
                 ui.button(*r, "", Kind::Secondary, hover, s);
+                if state.nexus_key.is_empty() {
+                    ui_icon(ui, ui_icon::NEXUS, r[0] + r[2] / 2.0, r[1] + r[3] / 2.0, 24.0 * s);
+                    continue;
+                }
                 // Sized as the gold and fame are: a 16-unit picture, the key at 16, each centred
                 // on the button's middle (the key by the middle of its letters).
                 let size = lay.font(16.0);
@@ -4383,13 +4394,18 @@ pub mod ui_icon {
 
 /// One of the UI's icons (`ui_icon`), as big as fits in `px`, centred on (cx, cy).
 pub fn ui_icon(ui: &mut Ui, cell: u32, cx: f32, cy: f32, px: f32) {
+    ui_icon_faded(ui, cell, cx, cy, px, 1.0);
+}
+
+/// `ui_icon`, see-through by `alpha`.
+pub fn ui_icon_faded(ui: &mut Ui, cell: u32, cx: f32, cy: f32, px: f32, alpha: f32) {
     let Some(src) = ui.sprites.tile_src("uiIcons16x16", cell) else { return };
     let side = src.w.max(src.h).max(1) as f32;
     let size = ((px * 20.0 / side).floor() as i32).max(1);
     let Some(icon) = ui.redrawer.get(ui.sprites, ui.renderer, src, false, size, None) else { return };
     let (w, h) = (icon.w as f32, icon.h as f32);
     let lift = (crate::redraw::PAD as f32 - 1.0) / 2.0;
-    ui.renderer.sprite(icon.rect, Quad::rect((cx - w / 2.0).round(), (cy - h / 2.0 - lift).round(), w, h), Tint::NONE);
+    ui.renderer.sprite(icon.rect, Quad::rect((cx - w / 2.0).round(), (cy - h / 2.0 - lift).round(), w, h), Tint { mul: [alpha; 4], add: [0.0; 3] });
 }
 
 pub fn object_icon(ui: &mut Ui, object_type: u16, cx: f32, cy: f32, px: f32) {

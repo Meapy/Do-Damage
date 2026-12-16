@@ -9,7 +9,7 @@
 //! - **aiming**: the right part of the world. As a stick (the default), the shots go the way it's
 //!   pushed; or, `Settings::aim_stick` off, they go where the finger is.
 //! - **a button**: the ability (tap to use it ahead; drag from it to place it, lift to cast),
-//!   the potions, autofire and the top row (menu, chat, ping, fullscreen).
+//!   the potions, autofire, the way to the Nexus and the top row (menu, chat, ping, fullscreen).
 //! - **the minimap**: dragged sideways it turns the camera; tapped twice, it turns it back.
 //! - **a ping**: after the ping button, the next finger is the middle mouse button: a tap pings
 //!   what's under it, held it opens the ping wheel (`pings.rs`).
@@ -37,6 +37,7 @@ const DEAD: f64 = 0.22;
 /// The ability button's radius, the small buttons', and the top row's.
 const ABILITY_R: f32 = 40.0;
 const SMALL_R: f32 = 25.0;
+const NEXUS_R: f32 = 28.0;
 const TOP_R: f32 = 19.0;
 /// Dragging from the ability button this far (CSS pixels) reaches `REACH_TILES` away.
 const ABILITY_DRAG: f64 = 90.0;
@@ -57,6 +58,8 @@ pub enum Control {
     Health,
     Magic,
     Autofire,
+    /// Back to the Nexus: big, as it's pressed in a hurry.
+    Nexus,
     Menu,
     Chat,
     Ping,
@@ -137,10 +140,14 @@ pub struct Ctx {
     pub size: f32,
     /// The minimap, where a finger turns the camera.
     pub minimap: Option<[f32; 4]>,
+    /// Where the minimap ends, its zoom buttons under it included.
+    pub minimap_end: f32,
     /// The character card open over the world beside the bar: the buttons keep clear of it.
     pub card: Option<[f32; 4]>,
     /// The screen's edges kept clear (`hud::Layout::safe`): the buttons keep inside them.
     pub safe: [f32; 4],
+    /// There's a way to the Nexus: the button shows (not in the Nexus itself).
+    pub nexus: bool,
 }
 
 impl Ctx {
@@ -272,6 +279,20 @@ impl Touch {
             (Control::Magic, circle(flip(mx), my, d(SMALL_R))),
             (Control::Autofire, circle(flip(fx), fy, d(SMALL_R * 0.86))),
         ];
+        // where the top row ends at the latest
+        let mut row_end = right - margin;
+        // the way to the Nexus over autofire, by the bar: in the thumb's reach, but off where it
+        // aims. Beside the minimap where there's no room under it.
+        if ctx.nexus {
+            let r = d(NEXUS_R);
+            let mut x = corner - margin - r;
+            let y = (fy - d(SMALL_R * 0.86 + 12.0) - r).max(ctx.safe[1] + d(4.0) + r);
+            if let Some(m) = ctx.minimap.filter(|_| !ctx.left_handed && y - r < ctx.minimap_end + d(4.0)) {
+                x = x.min(m[0] - d(10.0) - r);
+                row_end = row_end.min(x - r - d(8.0));
+            }
+            out.push((Control::Nexus, circle(flip(x), y, r)));
+        }
         // the top row, in the middle of the world's top edge (or as far left as the card needs)
         let mut top = vec![Control::Menu, Control::Chat, Control::Ping];
         if ctx.fullscreen {
@@ -280,7 +301,7 @@ impl Touch {
         let gap = d(10.0);
         let r = d(TOP_R);
         let width = top.len() as f32 * 2.0 * r + (top.len() - 1) as f32 * gap;
-        let mut x = ((left + ctx.view_w - width) / 2.0).min(right - margin - width) + r;
+        let mut x = ((left + ctx.view_w - width) / 2.0).min(row_end - width) + r;
         for c in top {
             out.push((c, circle(x, ctx.safe[1] + d(8.0) + r, r)));
             x += 2.0 * r + gap;
@@ -635,7 +656,7 @@ impl Touch {
             // a dark glass disc, ringed, lit while held or on
             theme::fill(ui.renderer, circle(cx, cy, rad + d(2.0)), rad + d(2.0), 0x05030A, 0.55 * a);
             theme::fill(ui.renderer, *r, rad, if on { 0x3A2440 } else { color::PANEL_TOP }, 0.82 * a);
-            crate::pings::ring(ui, cx, cy, rad, rad, d(2.0).max(1.0), if on { color::ACCENT } else { color::BORDER_HI }, a);
+            crate::pings::ring(ui, cx, cy, rad, rad, d(2.0).max(1.0), if on || *c == Control::Nexus { color::ACCENT } else { color::BORDER_HI }, a);
             match c {
                 Control::Ability => {
                     if state.ability_item > 0 {
@@ -661,6 +682,14 @@ impl Touch {
                     let t = crate::i18n::tr("Auto");
                     let w = ui.measure(t, size, true);
                     ui.label(t, cx - w / 2.0, cy - size * 0.62, size, true, if on { color::ACCENT_HI } else { color::TEXT_DIM });
+                }
+                Control::Nexus => {
+                    // its keep, with its name under it
+                    crate::hud::ui_icon_faded(ui, crate::hud::ui_icon::NEXUS, cx, cy - rad * 0.2, rad * 1.05, a);
+                    let size = d(10.0);
+                    let t = crate::i18n::tr("Nexus");
+                    let w = ui.measure(t, size, true);
+                    ui.label(t, cx - w / 2.0, cy + rad * 0.34, size, true, color::TEXT);
                 }
                 Control::Menu => {
                     let (w, th) = (rad * 0.95, d(2.4).max(1.0));
@@ -855,7 +884,7 @@ mod tests {
     use super::*;
 
     fn ctx(controls: bool, scrollable: bool) -> Ctx {
-        Ctx { controls, scrollable, h: 800.0, view_w: 1200.0, px: 2.0, left_handed: false, aim_stick: true, fullscreen: false, size: 1.0, minimap: None, card: None, safe: [0.0; 4] }
+        Ctx { controls, scrollable, h: 800.0, view_w: 1200.0, px: 2.0, left_handed: false, aim_stick: true, fullscreen: false, size: 1.0, minimap: None, minimap_end: 0.0, card: None, safe: [0.0; 4], nexus: true }
     }
 
     fn centre(c: Control, ctx: &Ctx) -> (f64, f64) {
@@ -872,6 +901,33 @@ mod tests {
                 assert!(r[0] >= 0.0 && r[0] + r[2] <= card[0], "{b:?} at {r:?}, left-handed {left_handed}");
             }
         }
+    }
+
+    /// On phones, at every button size: the Nexus button overlaps no other button, nor the
+    /// minimap, and stays on the screen.
+    #[test]
+    fn the_nexus_button_is_clear_of_everything() {
+        for (w, h, safe) in [(852, 393, [59.0, 0.0, 16.0, 21.0]), (852, 393, [16.0, 0.0, 59.0, 21.0]), (667, 375, [0.0; 4]), (915, 412, [0.0; 4])] {
+            let lay = crate::hud::Layout::fitted(w, h, safe, Some(1.0));
+            for size in [crate::options::TOUCH_SIZE_MIN, 1.0, 1.15, crate::options::TOUCH_SIZE_MAX] {
+                for left_handed in [false, true] {
+                    let c = Ctx { h: h as f32, view_w: lay.column()[0], px: 1.0, size, left_handed, fullscreen: true, minimap: Some(lay.minimap_box()), minimap_end: lay.zoom_under()[0][1] + lay.zoom_under()[0][3], safe, ..ctx(true, false) };
+                    let all = Touch::layout(&c);
+                    let n = all.iter().find(|b| b.0 == Control::Nexus).unwrap().1;
+                    let at = format!("{w}x{h}, size {size}, left-handed {left_handed}: {n:?}");
+                    assert!(n[0] >= safe[0] && n[1] >= safe[1], "{at}");
+                    let m = lay.minimap_box();
+                    assert!(n[0] + n[2] <= m[0] || n[1] >= c.minimap_end, "over the minimap, {at}");
+                    for (b, r) in all.iter().filter(|b| b.0 != Control::Nexus) {
+                        let gap = (n[0] + n[2] / 2.0 - r[0] - r[2] / 2.0).hypot(n[1] + n[3] / 2.0 - r[1] - r[3] / 2.0) - (n[2] + r[2]) / 2.0;
+                        assert!(gap >= 4.0, "{b:?} {gap} away, {at}");
+                    }
+                }
+            }
+        }
+        // none in the Nexus itself
+        let c = Ctx { nexus: false, ..ctx(true, false) };
+        assert!(Touch::layout(&c).iter().all(|b| b.0 != Control::Nexus));
     }
 
     #[test]

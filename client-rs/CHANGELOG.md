@@ -23,6 +23,13 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **The Woodland Labyrinth, remade:** laid out anew each visit, in autumn colours: 20 to 26 rooms joined by covered passages that hide whoever is in them. The Megamoth Larva pukes pools that burn, then rises as the Mammoth Megamoth, then as the Murderous Megamoth, each with new attacks, and larvae killed near them come back as moths. Down a dark passage a Swarm Tree sleeps, with loot of its own for whoever wakes it.
 - **Invisible monsters fixed:** most of the Deadwater Docks' crew, Bartholomew among them, the Crawling Depths' bigger spiders and two of the Druid's puppets weren't being drawn. They are now.
 
+### Phones and tablets
+- **A big Nexus button:** a round button by your right thumb, over Auto, takes you back to the Nexus. The small one in the bar shows its picture larger, without the keyboard's key.
+
+### Dungeons
+- **The Woodland Labyrinth, remade:** laid out anew each visit, in autumn colours: 20 to 26 rooms joined by covered passages that hide whoever is in them. The Megamoth Larva pukes pools that burn, then rises as the Mammoth Megamoth, then as the Murderous Megamoth, each with new attacks, and larvae killed near them come back as moths. Down a dark passage a Swarm Tree sleeps, with loot of its own for whoever wakes it.
+- **Invisible monsters fixed:** most of the Deadwater Docks' crew, Bartholomew among them, the Crawling Depths' bigger spiders and two of the Druid's puppets weren't being drawn. They are now.
+
 ### Arena
 - **Two bosses that couldn't be beaten:** the Horrific Creation and the Nightmare Colony could only be hurt with their own dungeons' vats and barrels, so a wave with either never ended. In the Arena you can hurt them now, except for a moment as the Creation charges up and between the Colony's phases. And should a wave ever be left with nothing that can be hurt, it ends by itself after a minute.
 
