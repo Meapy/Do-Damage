@@ -553,6 +553,13 @@ namespace WorldServer.logic.behaviors
                 if (!f.Held)
                     NestFire.On(host, ConditionEffectIndex.Invulnerable, false);
             }
+            // the Arena has no barrels: there it wakes by itself, and is shielded only a moment between phases
+            if (f.Phase == Phase.Asleep && !Barrels(host) && f.Ms >= 1000)
+            {
+                f.Held = false;
+                NestFire.On(host, ConditionEffectIndex.Invulnerable, false);
+                Wake(host, f);
+            }
             if (f.Phase == Phase.Asleep)
             {
                 if (f.Ms >= f.FlashNext)
@@ -576,6 +583,8 @@ namespace WorldServer.logic.behaviors
             for (var i = 0; i < f.Rhythms.Count; i++)
                 f.Rhythms[i].Run(f.PhaseMs);
         }
+
+        private static bool Barrels(Entity host) => host.World is ParasiteWorld;
 
         private static void Hold(Entity host, Fight f)
         {
@@ -624,7 +633,10 @@ namespace WorldServer.logic.behaviors
                     Walls(host, f);
                     break;
                 default:
-                    Hold(host, f);
+                    if (Barrels(host))
+                        Hold(host, f);
+                    else
+                        Brief(host, f);
                     Spreads(host, f, 800, true);
                     break;
             }
@@ -770,8 +782,10 @@ namespace WorldServer.logic.behaviors
             var f = Of(host);
             int x = (int)host.X, y = (int)host.Y;
             Maws(host, false);
-            Chambers.Light(w, x - 2, y - 1, x + 2, y + 2);
-            NestFire.Make(w, "Realm Portal", host.X, host.Y + PortalDy);
+            if (Barrels(host))
+                Chambers.Light(w, x - 2, y - 1, x + 2, y + 2);
+            if (!w.IdName.Contains("Arena"))
+                NestFire.Make(w, "Realm Portal", host.X, host.Y + PortalDy);
             Chambers.Log(host, "the Nightmare Colony dies");
             var support = f?.Support;
             if (support != null)

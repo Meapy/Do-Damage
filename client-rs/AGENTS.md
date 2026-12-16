@@ -285,7 +285,9 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   with the bot, then read `ArenaProbe:` in `build/iso<N>/ws/logs` (about 25 s a boss). A boss whose
   helpers heal themselves can time out with only those left, as the probe's strikes are weak. For one
   wave, `/arenatest wave <n>;;GO`: the bot stands by the gate, out of sight of the middle, so
-  `--shots` misses a boss there; the client's `--shot` after 48 s shows it.
+  `--shots` misses a boss there; the client's `--shot` after 48 s shows it. Probe any
+  boss in `ArenaRounds.cs` whose fight changes: one that needs something of its dungeon's to be hurt
+  (a vat, a barrel) can't be beaten there.
 - **The Arena's stages:** `--say "/arena;;/god;;/arenatest stage <name>"` (an admin, before the
   game starts) shifts the ring about 10 s after the client starts; the shift takes 6.5 s, so
   `--shot-after 18` catches the title card and 30 the stage formed. Players arrive in the forest

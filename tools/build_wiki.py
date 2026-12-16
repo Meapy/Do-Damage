@@ -523,7 +523,7 @@ LAB_NOTE = ("Laid out anew each visit: rooms of vats, cages and Tesla Coils from
             "lab is broken. It can't be hurt while it walks, fires waves and shock rings, leaps at you and "
             "charges up rings of energy; lure its leap into a green vat and it turns into a pet for a few "
             "seconds, open to hurt, before it runs to a blue vat to wash it off. Its death opens another "
-            "Realm Portal.")
+            "Realm Portal. In the Arena, where there are no vats, it can be hurt except as it starts to charge up.")
 
 LABYRINTH_NOTE = ("Laid out anew each visit: 20 to 26 autumn rooms, the Megamoth Larva's five or six away from "
                   "where you arrive, entered from the south. Its turrets can't be hurt: walk between their "
@@ -551,7 +551,8 @@ PARASITE_NOTE = ("Laid out anew each visit: five rooms from where you arrive to 
                  "the start of each until the next barrel; at 90% and 15% the maws beside it pour sweeping "
                  "rays and bombs fall in threes; at 65% and 40% the maws open and rows of shots march down "
                  "from the wall. From its first rays the Support below it throws quieting bombs, the faster "
-                 "the fewer colonies are left. Walking up to an obstacle makes it burst.")
+                 "the fewer colonies are left. Walking up to an obstacle makes it burst. "
+                 "In the Arena, where there are no barrels, it wakes by itself and is shielded only for a second between phases.")
 
 THEATRE_NOTE = ("Laid out anew each visit: a run of seven rooms from where you arrive to the Puppet "
                 "Master's stage, with a dozen more off it, joined by short halls blocked with breakable "

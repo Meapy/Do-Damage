@@ -1482,6 +1482,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   both Mad Lab XMLs): laid out anew each visit; Dr Terrible's rounds and bubble, the vats' hex, and
   the Horrific Creation behind a secret wall that opens once every Tesla Coil is broken, hurt only
   as a pet in a green vat (AGPL-3.0). Our health and loot. World server and client XML.
+- **The Arena's bosses that need their room** (2026-12-16): the Horrific Creation (green vats) and the
+  Nightmare Colony (barrels) can be hurt without them outside `MadLabWorld` and `ParasiteWorld`.
+  `DoomedBattleArena.ClearStuck` ends a wave of which nothing left can be hurt for a minute, and
+  names it in the log as an error.
 - **The Woodland Labyrinth from Exalted Sanctum** (2026-12-15): `WoodlandLabyrinthWorld` lays it out each visit
   (`WoodlandLayout`, its rooms in `terrain/rooms/WoodlandRooms.cs`): 20 to 26 rooms, the Epic Larva
   five or six away, a Swarm Tree in a treasure room down a dark passage. The fights are in

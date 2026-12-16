@@ -952,6 +952,7 @@ namespace WorldServer.core.worlds.impl.doomed
             _fightNames = rounds.SelectMany(r => r.AllBosses.Concat(r.MinionPool).Concat(r.TierPool)).ToHashSet();
             _fightBosses = rounds.SelectMany(r => r.AllBosses).ToHashSet();
             _stragglerMs = 0;
+            _stuckMs = 0;
             _untouchableMs.Clear();
 
             _golden = rounds.Any(r => r.Twist == ArenaTwist.Golden);
@@ -1419,9 +1420,38 @@ namespace WorldServer.core.worlds.impl.doomed
                 NotifyAll(0xffff00ff, "The stragglers fade away.");
         }
 
+        // Should nothing left of a fight be possible to hurt for StuckMs, a player beside one of its
+        // bosses all that while, the wave could never end (a boss that needs something of its own
+        // dungeon's to be hurt, as the Horrific Creation did its vats): they fade, and it's over.
+        public const int StuckMs = 60000;
+        private const double StuckReach = 10;
+        private int _stuckMs;
+
+        private void ClearStuck(List<Enemy> left, int dt)
+        {
+            if (left.Count == 0 || _empoweredNext != null || _empowered != null || !left.Any(IsBoss) || !left.All(Untouchable))
+            {
+                _stuckMs = 0;
+                return;
+            }
+            // time spent away from them doesn't count: some sleep unhurt until someone comes near
+            if (!left.Any(e => IsBoss(e) && Players.Values.Any(p => p.DistTo(e) <= StuckReach)))
+                return;
+            _stuckMs += dt;
+            if (_stuckMs < StuckMs)
+                return;
+            _stuckMs = 0;
+            WorldServer.utils.StaticLogger.Instance.Error($"Arena wave {Wave}: nothing could be hurt for {StuckMs / 1000} s, so it was ended: {string.Join(", ", left.Select(e => e.ObjectDesc.IdName))}");
+            foreach (var e in left)
+                LeaveWorld(e);
+            NotifyAll(0xffff00ff, "Nothing here can be hurt: it fades away.");
+        }
+
         private void ClearStragglers(int dt)
         {
             var left = Hostiles.ToList();
+            ClearStuck(left, dt);
+            left = Hostiles.ToList();
             ClearUntouchable(left, dt);
             left = Hostiles.ToList();
             if (left.Count == 0 || _relay.Count > 0 || _empoweredNext != null || _empowered != null || left.Any(OfTheFight))

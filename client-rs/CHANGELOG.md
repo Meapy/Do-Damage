@@ -22,6 +22,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **The First White Star's statue stands clear:** it moved back in the Arena court, centred between the Arena's and the Crucible's records, so their signs no longer cover it.
 - **The First White Star skin moves like a champion:** his stone cape is fuller, with folds and a scalloped gold hem, and he marches with his arms swinging and the cape flying, and heaves his greatsword overhead before cutting an arc of golden light. The white star turns in a ring of gold under him, and stars glint where he steps.
 
+### Arena
+- **Two bosses that couldn't be beaten:** the Horrific Creation and the Nightmare Colony could only be hurt with their own dungeons' vats and barrels, so a wave with either never ended. In the Arena you can hurt them now, except for a moment as the Creation charges up and between the Colony's phases. And should a wave ever be left with nothing that can be hurt, it ends by itself after a minute.
+
 ### The Realm Pass
 - **Emberwake and Starfall are ready:** the January season starts on 1 January and February's on 1 February, at midnight UTC, each with 60 tiers of its own, four new skins and a pet.
 - **Eight new skins, each with its own weapon and attack:** the Cinderblade Ronin, the Slagborn Knight, Pyreheart and the Phoenix Reborn in Emberwake; the Stargazer, Voidstep, the Moonlit Huntress and the Living Constellation in Starfall. They walk, wind up and strike in full, with effects that follow them around.
