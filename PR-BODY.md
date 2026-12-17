@@ -16,6 +16,10 @@ Release 2.7.7: Realm 2 remade richer, with camps to find.
 - Files: `Realm2Camps.cs`, `RealmManager.Camps.cs`, `BehaviorDb.Realm2Camps.cs`, `RealmManager*.cs`, `RealmSnapshots.cs`, `Command.Realm2.cs`; `tools/realm2/camps_art.py` and `tools/build_realm2.py`, which regenerated `Realm2Chars*.png`, `Realm2Env8x8.png`, `Realm2Grounds.xml`, `Realm2Objects.xml` and `types.json`; the wiki's `gen_camps`.
 - World server and client (new art) redeploy; nobody is disconnected. The snapshot gains `Camps`; a realm saved without it gets fresh camps.
 
+### The camps' looks
+- Their bosses are drawn at 32x32 with walks, wind-ups and strikes (`tools/realm2/big.py`, `camps32.py`), their scenery is solid (`solid.py`, `camp_scenery.py`: 21 models with their own textures, some with live particles), and each floor has a picture 16 tiles across, four of them glowing.
+- New sheets `Realm2Chars32x32.png`, `Realm2Floors128x128.png`, `Realm2Models128x128.png` and `custom/objects/realm2*.obj`, all from `tools/build_realm2.py`; `tools/gen_rs_manifest.py` lists them.
+
 ### Everything counts, and Oryx's lines
 - `RealmManager.Score.cs` (what each kill is worth, the caps), `OryxLines.cs`, `RealmManager*.cs`, `RealmSnapshots.cs` (`Bonus`), `RealmEvents.cs` (a last byte, `Part`); client `events.rs` and the `proto` crate.
 - World server and client redeploy, in either order: an older client doesn't read the byte, and a newer one does without it.

@@ -15,6 +15,9 @@ Outputs (generated, don't edit):
   Encounters;
 - Realm2Grounds.xml and Realm2Objects.xml, in source/Shared/resources/xml/custom and the client's
   custom/xmls (the realm event bosses with their Empowered shots, tools/realm_empowered.py);
+- Realm2Chars32x32.png (the camps' bosses and the rest drawn big: realm2/big.py), Realm2Floors128x128.png
+  (the pictures painted across floors), Realm2Models128x128.png and custom/objects/realm2*.obj (solid
+  scenery, realm2/solid.py);
 - the sheets Realm2Env8x8.png (grounds, scenery, walls, the key), Realm2Env16x16.png (the portal),
   Realm2Chars8x8.png and Realm2Chars16x16.png (monsters and quest monsters, seven frames each) in
   the client's custom/images, registered for the Rust client by tools/gen_rs_manifest.py.
@@ -30,7 +33,7 @@ import xml.etree.ElementTree as ET
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from realm2 import adapt, adapted, art, art16, camps_art, setpieces  # noqa: E402
+from realm2 import adapt, adapted, art, art16, big, camp_scenery, camps32, camps_art, setpieces  # noqa: E402
 import realm_empowered  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -50,6 +53,11 @@ ENV8 = ("realm2Env8x8", "Realm2Env8x8.png")
 ENV16 = ("realm2Env16x16", "Realm2Env16x16.png")
 CHARS8 = ("realm2Chars8x8", "Realm2Chars8x8.png")
 CHARS16 = ("realm2Chars16x16", "Realm2Chars16x16.png")
+CHARS32 = ("realm2Chars32x32", "Realm2Chars32x32.png")
+FLOORS = ("realm2Floors128x128", "Realm2Floors128x128.png")
+MODELS = ("realm2Models128x128", "Realm2Models128x128.png")
+MODELS_DIR = os.path.join(CLIENT, "custom", "objects")
+BLOCKER = "R2 Blocker"      # invisible: fills the tiles round a model that takes up more than one
 COLS = 16           # cells across the environment sheets
 CHAR_COLS = 4       # characters across the character sheets (seven frames each)
 
@@ -474,7 +482,7 @@ GROUNDS = {
                        {"BlendPriority": "7"}, "0x9A7428"),
     "R2 Old Stones": ("falsword", p_flagstones(P["falsword"]["3"], P["falsword"]["1"], C("#b0b6c4")), 4,
                       {"BlendPriority": "7"}, "0x848A98"),
-    "R2 Forge Cinders": ("forge", p_cracks(P["forge"]["2"], C("#141216"), P["forge"]["5"], 0.16), 4,
+    "R2 Forge Cinders": ("forge", p_cracks(P["forge"]["2"], C("#1c1a20"), None, 0.1), 4,
                          {"BlendPriority": "7"}, "0x38343E"),
     "R2 Nest Mulch": ("brood", p_speckle(C("#4a3418"), P["brood"]["1"], P["brood"]["5"], 0.2), 4,
                       {"BlendPriority": "7"}, "0x4A3418"),
@@ -703,47 +711,47 @@ MOBS = {
     "R2 Frostfang Packmother": ("Frostfang Packmother", 13000, 20, 130, "", [
         shot("Frost Fang", 140, 120, 700, effect=("Bleeding", 2)), shot("Rime Shard", 110, 80, 1500, effect=("Slowed", 1.5))], 18),
     # --- the camps (BehaviorDb.Realm2Camps.cs): a boss each, a quest, and those round it
-    "R2 Haunted Piano": ("Haunted Piano", 7000, 10, 120, "s", [
+    "R2 Haunted Piano": ("Haunted Piano", 7000, 10, 100, "s", [
         shot("Harp Notes Small", 45, 50, 2400), shot("Harp Notes Large", 70, 75, 1600),
         shot("Beer Shockwave", 60, 55, 1500, multi=True)], 10),
     "R2 Tavern Brawler": ("Tavern Brawler", 900, 6, 90, "", [shot("Beer Bottle", 45, 70, 900)]),
     "R2 Tavern Cutlass": ("Tavern Cutlass", 1100, 10, 90, "", [shot("Blade", 60, 90, 450)]),
-    "R2 Pack Alpha": ("Pack Alpha", 9000, 14, 130, "", [
+    "R2 Pack Alpha": ("Pack Alpha", 9000, 14, 100, "", [
         shot("Blade", 80, 120, 450, multi=True), shot("Grey Star", 65, 60, 1800),
         shot("Sound Wave", 50, 70, 1500, effect=("Slowed", 1.5))], 12),
     "R2 Pack Wolf": ("Pack Wolf", 1300, 6, 90, "", [shot("Blade", 60, 100, 400)]),
-    "R2 Beast Merchant": ("Beast Merchant", 9000, 12, 110, "", [
+    "R2 Beast Merchant": ("Beast Merchant", 9000, 12, 90, "", [
         shot("ChainScytheProj", 65, 70, 1300), shot("Golden Coin", 55, 60, 1800)], 12),
     "R2 Smuggled Tiger": ("Smuggled Tiger", 2600, 8, 110, "", [shot("Blade", 75, 110, 450)]),
     "R2 Smuggled Basilisk": ("Smuggled Basilisk", 2600, 12, 100, "", [
         shot("Basilisk Acid", 60, 55, 1800, effect=("Slowed", 1.5))]),
     "R2 Smuggled Unicorn": ("Smuggled Unicorn", 2600, 8, 100, "", [shot("White Shard Bolt", 60, 80, 1300)]),
     "R2 Smuggled Parrot": ("Smuggled Parrot", 900, 2, 70, "f", [shot("Deadwater Parrot Feather", 45, 80, 900)]),
-    "R2 False Sword": ("False Sword in the Stone", 13000, 20, 130, "s", [
+    "R2 False Sword": ("False Sword in the Stone", 13000, 20, 115, "s", [
         shot("Gold Blade", 75, 70, 1700), shot("Purple Star", 70, 50, 2400), shot("Blade", 95, 110, 900, multi=True)], 14),
-    "R2 Rebel Commander": ("Rebel Commander", 15000, 20, 120, "", [
+    "R2 Rebel Commander": ("Rebel Commander", 15000, 20, 95, "", [
         shot("Silver Shield", 100, 65, 1300, multi=True), shot("Grey Missile", 80, 80, 1500), shot("Blue Bolt", 75, 60, 2000)], 15),
-    "R2 Rebel Engineer": ("Rebel Engineer", 2600, 12, 80, "", [shot("Iron Rivet", 65, 70, 1500)]),
-    "R2 Rebel Sharpshooter": ("Rebel Sharpshooter", 2200, 6, 80, "", [shot("Blue Arrow", 110, 130, 1300)]),
-    "R2 Rebel Brawler": ("Rebel Bruiser", 2600, 18, 80, "", [shot("Blade", 85, 100, 500)]),
-    "R2 Critter Brood": ("Giant Critter Brood", 20000, 18, 140, "s", [
+    "R2 Rebel Engineer": ("Rebel Engineer", 2600, 12, 110, "", [shot("Iron Rivet", 65, 70, 1500)]),
+    "R2 Rebel Sharpshooter": ("Rebel Sharpshooter", 2200, 6, 110, "", [shot("Blue Arrow", 110, 130, 1300)]),
+    "R2 Rebel Brawler": ("Rebel Bruiser", 2600, 18, 110, "", [shot("Blade", 85, 100, 500)]),
+    "R2 Critter Brood": ("Giant Critter Brood", 20000, 18, 130, "s", [
         shot("Insectile Spike", 100, 60, 2200), shot("Insectile Goo", 80, 45, 2600, effect=("Slowed", 2)),
         shot("Larva Spit", 110, 75, 1500)], 17),
     "R2 Critter Egg": ("Critter Egg", 700, 4, 100, "s", []),
     "R2 Critter Hatchling": ("Critter Hatchling", 500, 2, 70, "", [shot("Insectile Spike", 55, 80, 700)]),
     "R2 Critter Skitterer": ("Critter Skitterer", 3500, 14, 110, "", [shot("Green Spider Venom", 85, 65, 1500)]),
-    "R2 Critter Goliath": ("Critter Goliath", 9000, 20, 150, "", [
+    "R2 Critter Goliath": ("Critter Goliath", 9000, 20, 95, "", [
         shot("Larva Spit", 100, 60, 2000), shot("Insectile Goo", 80, 50, 2200, effect=("Slowed", 1.5))]),
-    "R2 Infernal Ironsmith": ("Infernal Ironsmith", 22000, 24, 130, "", [
+    "R2 Infernal Ironsmith": ("Infernal Ironsmith", 22000, 24, 115, "", [
         shot("Forge Hammer", 130, 80, 1400), shot("Forge Spark", 90, 60, 1800), shot("Fire Bolt", 100, 70, 1700)], 18),
-    "R2 Infernal Anvil": ("Infernal Anvil", 1000, 0, 130, "s", [shot("Forge Spark", 80, 50, 1900)]),
+    "R2 Infernal Anvil": ("Infernal Anvil", 1000, 0, 75, "s", [shot("Forge Spark", 80, 50, 1900)]),
     "R2 Forged Sword": ("Forged Sword", 3500, 18, 130, "f", [shot("Blade", 115, 110, 500), shot("Fire Bolt", 90, 60, 1400)]),
     "R2 Forged Axe": ("Forged Axe", 4500, 24, 130, "f", [shot("Fire Missile", 110, 60, 1300)]),
     "R2 Forged Spear": ("Forged Spear", 3500, 14, 130, "f", [shot("Fire Bolt", 100, 100, 1300)]),
-    "R2 Slumbering Dragon": ("Slumbering Dragon", 26000, 26, 160, "", [
+    "R2 Slumbering Dragon": ("Slumbering Dragon", 26000, 26, 135, "", [
         shot("Dragon Attack Red Small Fireball", 120, 70, 1900), shot("Gold Fireball", 95, 50, 2600),
         shot("Dragon Attack Red Firewave", 140, 60, 1500, multi=True)], 19),
-    "R2 Dragon's Treasure": ("Dragon's Treasure", 9000, 10, 150, "s", [shot("Golden Coin", 70, 50, 2000)]),
+    "R2 Dragon's Treasure": ("Dragon's Treasure", 9000, 10, 95, "s", [shot("Golden Coin", 70, 50, 2000)]),
     # --- the realm events' own monsters (both realms: RealmManager's events, BehaviorDb.RealmEvents.cs)
     # the Gilded Thief, its decoys (named as it is) and the coffers it drops, some of them mimics
     "Gilded Thief": ("Gilded Thief", 30000, 20, 130, "e", [
@@ -953,10 +961,56 @@ def paint_wall(area, face, top, style):
     return tile(face_px), tile(top_px)
 
 
+def model_file(name):
+    """The OBJ file a model is written to (tools/gen_rs_manifest.py lists them)."""
+    return "realm2" + re.sub(r"\W", "", name[3:]) + ".obj"
+
+
+def solid_scenery(types, sheets, models, floors):
+    """The models and the painted floors (camp_scenery.py), as objects."""
+    out = []
+    for name, (builder, fills, shadow, effect) in models.items():
+        mesh, img = builder()
+        cell = sheets[0].add(img)
+        with open(os.path.join(MODELS_DIR, model_file(name)), "w", newline="\n") as f:
+            f.write(mesh.obj(name).replace("build_nexus_garden.py", "build_realm2.py"))
+        o = ET.Element("Object", {"type": types.get("objects", name), "id": name})
+        sub(o, "Class", "GameObject")
+        sub(o, "Model", name)
+        texture(o, MODELS[0], cell)
+        for tag in ("Static", "OccupySquare", "EnemyOccupySquare"):
+            sub(o, tag)
+        sub(o, "ShadowSize", 0)
+        sub(o, "ModelContrast", 0.5)
+        sub(o, "ModelShadow", shadow)
+        if effect:
+            sub(o, "Effect", effect[0], **effect[1])
+        out.append(o)
+    for name, (paint, frames) in floors.items():
+        cells = [sheets[1].add(img) for img in camp_scenery.floor(paint, frames)]
+        o = ET.Element("Object", {"type": types.get("objects", name), "id": name})
+        sub(o, "Class", "GameObject")
+        texture(o, FLOORS[0], cells[0])
+        if frames > 1:
+            anim = sub(o, "Animation", prob="1.0")
+            for c in cells:
+                texture(sub(anim, "Frame", time="0.6"), FLOORS[0], c)
+        sub(o, "Size", 100)
+        sub(o, "DrawOnGround")
+        sub(o, "GroundSize", camp_scenery.SPAN)
+        sub(o, "ShadowSize", 0)
+        sub(o, "Static")
+        sub(o, "NoMiniMap")
+        out.append(o)
+    return out
+
+
 def build(preview=None):
     types = Types()
     env8, env16 = Sheet(8), Sheet(16)
     chars8, chars16 = Sheet(56, 8, CHAR_COLS), Sheet(112, 16, CHAR_COLS)
+    chars32 = Sheet(224, 32, CHAR_COLS)
+    models128, floors128 = Sheet(128, cols=8), Sheet(128, cols=8)
     grounds, objects = [], []
 
     # grounds
@@ -1019,6 +1073,16 @@ def build(preview=None):
             sub(o, tag)
         objects.append(o)
 
+    # solid scenery, painted floors, and what fills the tiles round a big model
+    objects += solid_scenery(types, (models128, floors128), camp_scenery.MODELS, camp_scenery.FLOORS)
+    o = ET.Element("Object", {"type": types.get("objects", BLOCKER), "id": BLOCKER})
+    sub(o, "Class", "GameObject")
+    texture(o, ENV8[0], env8.add(Image.new("RGBA", (8, 8), (0, 0, 0, 0))))
+    for tag in ("Static", "NoMiniMap", "OccupySquare", "EnemyOccupySquare"):
+        sub(o, tag)
+    sub(o, "ShadowSize", 0)
+    objects.append(o)
+
     # monsters
     # each a strip of seven frames: drawn here (art.py) or adapted from the game's art (adapted.py)
     pictures = {}
@@ -1039,12 +1103,16 @@ def build(preview=None):
             img = img.crop((0, 0, img.width, cell))
         pictures[name] = (cell, img)
 
+    for name, (area, draw) in camps32.SPRITES.items():
+        pictures[name] = (32, big.strip(draw))
+        AREAS[name] = area
+
     for name, entry in MOBS.items():
         shown, hp, defence, size, flags, shots = entry[:6]
         level = entry[6] if len(entry) > 6 else None
         area = AREAS[name]
         cell, strip = pictures[name]
-        sheet, sheet_name = (chars16, CHARS16[0]) if cell == 16 else (chars8, CHARS8[0])
+        sheet, sheet_name = {32: (chars32, CHARS32[0]), 16: (chars16, CHARS16[0]), 8: (chars8, CHARS8[0])}[cell]
         index = sheet.add(strip)
         o = ET.Element("Object", {"type": types.get("objects", name), "id": name})
         sub(o, "DisplayId", shown)
@@ -1165,7 +1233,7 @@ def build(preview=None):
     write_xml(OUT_XML["objects"], "Objects", objects, "Realm 2's scenery, walls, monsters, portal and key: generated by tools/build_realm2.py, don't edit")
 
     out = {}
-    for sheet, (_, fname) in ((env8, ENV8), (env16, ENV16), (chars8, CHARS8), (chars16, CHARS16)):
+    for sheet, (_, fname) in ((env8, ENV8), (env16, ENV16), (chars8, CHARS8), (chars16, CHARS16), (chars32, CHARS32), (floors128, FLOORS), (models128, MODELS)):
         out[fname] = sheet.save(os.path.join(IMAGES, fname))
     types.save()
     maps = setpieces.build(ROOT)

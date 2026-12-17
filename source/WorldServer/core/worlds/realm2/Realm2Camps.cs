@@ -39,110 +39,150 @@ namespace WorldServer.core.worlds.realm2
         {
             new Realm2Camp
             {
-                Key = "tavern", Name = "the Pirate's Tavern", Boss = "R2 Haunted Piano", Radius = 9, On = Low,
+                Key = "tavern", Name = "the Pirate's Tavern", Boss = "R2 Haunted Piano", Radius = 10, On = Low,
                 Ground = "R2 Tavern Boards",
                 Followers = Circle("R2 Tavern Brawler", 4, 4.5, 0.5).Concat(Circle("R2 Tavern Cutlass", 2, 5.5, 0)).ToArray(),
-                // a roofless common room: walls with a door on each side, tables to dodge round, kegs in the corners
+                // a roofless common room: a compass painted on its boards, the bar at the back, tables to
+                // dodge round, kegs in the corners, and the masts its roof hung from at the door
                 Paint = (c, at) =>
                 {
-                    const int half = 8;
+                    const int half = 9;
                     c.Square(at, half, "R2 Tavern Boards");
                     for (var i = -half; i <= half; i++)
                         if (Math.Abs(i) > 2)
                             foreach (var (x, y) in new[] { (i, -half), (i, half), (-half, i), (half, i) })
                                 c.Place(at.X + x, at.Y + y, "R2 Tavern Wall");
-                    foreach (var (x, y) in new[] { (-5, -3), (5, -3), (-5, 4), (5, 4) })
+                    c.Place(at.X, at.Y, "R2 Tavern Compass");
+                    Solid(c, at, 0, -6, "R2 Tavern Bar", 2, 1);
+                    foreach (var (x, y) in new[] { (-6, -2), (6, -2), (-6, 4), (6, 4) })
                         c.Place(at.X + x, at.Y + y, "R2 Tavern Table");
-                    foreach (var (x, y) in new[] { (-7, -7), (-6, -7), (7, -7), (7, -6), (-7, 7), (7, 7) })
+                    foreach (var (x, y) in new[] { (-7, -7), (7, -7), (-8, 7), (8, 7) })
+                        c.Place(at.X + x, at.Y + y, "R2 Keg Stack");
+                    foreach (var (x, y) in new[] { (-8, -5), (8, -5), (-7, 8), (7, 8) })
+                        c.Place(at.X + x, at.Y + y, "R2 Ale Keg");
+                    c.Place(at.X - 4, at.Y + 11, "R2 Ship Mast");
+                    c.Place(at.X + 4, at.Y + 11, "R2 Ship Mast");
+                },
+            },
+            new Realm2Camp
+            {
+                Key = "wolves", Name = "the Werewolf Pack's den", Boss = "R2 Pack Alpha", Radius = 11, On = Mid,
+                Ground = "R2 Trampled Earth",
+                Followers = Circle("R2 Pack Wolf", 5, 4, 0),
+                // a hollow under the moon stones, three dens round it, the bones of what they've caught
+                Paint = (c, at) =>
+                {
+                    c.Place(at.X, at.Y, "R2 Moon Circle");
+                    Solid(c, at, 0, -9, "R2 Wolf Den", 1, 1);
+                    Solid(c, at, -9, -2, "R2 Wolf Den", 1, 1);
+                    Solid(c, at, 9, -2, "R2 Wolf Den", 1, 1);
+                    foreach (var (x, y) in new[] { (-5, -7), (5, -7), (-8, 5), (8, 5) })
+                        c.Place(at.X + x, at.Y + y, "R2 Moon Stone");
+                    Strew(c, at, 9, "R2 Gnawed Bones", 12);
+                },
+            },
+            new Realm2Camp
+            {
+                Key = "merchant", Name = "the Illegal Animal Merchant", Boss = "R2 Beast Merchant", Radius = 11, On = Mid,
+                Ground = "R2 Trampled Earth",
+                Followers = new[] { ("R2 Smuggled Tiger", -5.0, 2.0), ("R2 Smuggled Basilisk", 0.0, -5.0), ("R2 Smuggled Unicorn", 5.0, 2.0) },
+                // a show ring strewn with straw, each beast before its burst cage; his wagons behind
+                Paint = (c, at) =>
+                {
+                    c.Place(at.X, at.Y, "R2 Show Ring");
+                    Solid(c, at, -4, -9, "R2 Merchant Wagon", 1, 1);
+                    Solid(c, at, 4, -9, "R2 Merchant Wagon", 1, 1);
+                    foreach (var (x, y) in new[] { (-8, 1), (-8, 4), (0, -8), (8, 1), (8, 4), (-9, -4), (9, -4) })
+                        c.Place(at.X + x, at.Y + y, "R2 Beast Cage");
+                    foreach (var (x, y) in new[] { (-7, -7), (7, -7), (-5, 9), (5, 9) })
                         c.Place(at.X + x, at.Y + y, "R2 Ale Keg");
                 },
             },
             new Realm2Camp
             {
-                Key = "wolves", Name = "the Werewolf Pack's den", Boss = "R2 Pack Alpha", Radius = 10, On = Mid,
-                Ground = "R2 Trampled Earth",
-                Followers = Circle("R2 Pack Wolf", 5, 4, 0),
-                Paint = (c, at) =>
-                {
-                    c.Ring(at, 8, 5, "R2 Wolf Den", 0.1);
-                    Strew(c, at, 8, "R2 Gnawed Bones", 10);
-                },
-            },
-            new Realm2Camp
-            {
-                Key = "merchant", Name = "the Illegal Animal Merchant", Boss = "R2 Beast Merchant", Radius = 10, On = Mid,
-                Ground = "R2 Trampled Earth",
-                Followers = new[] { ("R2 Smuggled Tiger", -5.0, 2.0), ("R2 Smuggled Basilisk", 0.0, -5.0), ("R2 Smuggled Unicorn", 5.0, 2.0) },
-                // each beast stands between two cages; the wagon behind
-                Paint = (c, at) =>
-                {
-                    foreach (var (x, y) in new[] { (-7, 2), (-5, 4), (-1, -7), (1, -7), (7, 2), (5, 4) })
-                        c.Place(at.X + x, at.Y + y, "R2 Beast Cage");
-                    c.Place(at.X - 5, at.Y - 6, "R2 Merchant Wagon");
-                    c.Place(at.X + 5, at.Y - 6, "R2 Merchant Wagon");
-                    Strew(c, at, 8, "R2 Gnawed Bones", 4);
-                },
-            },
-            new Realm2Camp
-            {
-                Key = "sword", Name = "the False Sword in the Stone", Boss = "R2 False Sword", Radius = 11, On = Mid,
+                Key = "sword", Name = "the False Sword in the Stone", Boss = "R2 False Sword", Radius = 12, On = Mid,
                 Ground = "R2 Old Stones",
+                // the circle it holds the stone with, standing stones round that, and the knights who tried it
                 Paint = (c, at) =>
                 {
-                    c.Ring(at, 9.5, 10, "R2 Broken Pillar");
-                    c.Circle(at, 6, "R2 Waystone Floor");
+                    c.Annulus(at, 8, 9.4, "R2 Waystone Floor");
+                    c.Place(at.X, at.Y, "R2 Sword Circle");
+                    c.Ring(at, 10.4, 8, "R2 Rune Stone", 0.5);
+                    foreach (var (x, y) in new[] { (-6, 4), (6, 3), (0, 8), (-7, -3), (7, -4) })
+                        c.Place(at.X + x, at.Y + y, "R2 Fallen Knight");
                 },
             },
             new Realm2Camp
             {
-                Key = "rebels", Name = "the Rebel Outpost", Boss = "R2 Rebel Commander", Radius = 12, On = High,
+                Key = "rebels", Name = "the Rebel Outpost", Boss = "R2 Rebel Commander", Radius = 13, On = High,
                 Ground = "R2 Trampled Earth",
                 Followers = new[]
                 {
                     ("R2 Rebel Engineer", 0.0, 3.0), ("R2 Rebel Sharpshooter", -8.0, -4.0),
                     ("R2 Rebel Sharpshooter", 8.0, -4.0), ("R2 Rebel Brawler", 3.0, 5.0),
                 },
-                // tents behind, sandbags at the sharpshooters' posts and either side of the way in
+                // the parade ground with the rebels' star, tents behind, lookouts at the sharpshooters'
+                // posts, sandbags either side of the way in
                 Paint = (c, at) =>
                 {
-                    foreach (var (x, y) in new[] { (-4, -8), (0, -9), (4, -8) })
-                        c.Place(at.X + x, at.Y + y, "R2 Rebel Tent");
-                    foreach (var (x, y) in new[] { (-9, -6), (-10, -4), (9, -6), (10, -4), (-5, 9), (-4, 9), (4, 9), (5, 9) })
+                    c.Place(at.X, at.Y, "R2 Rebel Star");
+                    foreach (var (x, y) in new[] { (-5, -9), (0, -10), (5, -9) })
+                        Solid(c, at, x, y, "R2 War Tent", 1, 1);
+                    foreach (var (x, y) in new[] { (-10, -5), (10, -5) })
+                        c.Place(at.X + x, at.Y + y, "R2 Watchtower");
+                    foreach (var (x, y) in new[] { (-9, -2), (-10, 0), (9, -2), (10, 0), (-6, 10), (-5, 10), (-4, 10), (4, 10), (5, 10), (6, 10) })
                         c.Place(at.X + x, at.Y + y, "R2 Sandbags");
-                    c.Place(at.X - 7, at.Y + 7, "R2 Rebel Banner");
-                    c.Place(at.X + 7, at.Y + 7, "R2 Rebel Banner");
+                    foreach (var (x, y) in new[] { (-3, 10), (3, 10), (-8, 7), (8, 7) })
+                        c.Place(at.X + x, at.Y + y, "R2 Rebel Banner");
                 },
             },
             new Realm2Camp
             {
-                Key = "brood", Name = "the Giant Critter Brood", Boss = "R2 Critter Brood", Radius = 12, On = Gods,
+                Key = "brood", Name = "the Giant Critter Brood", Boss = "R2 Critter Brood", Radius = 13, On = Gods,
                 Ground = "R2 Nest Mulch",
                 Followers = Circle("R2 Critter Egg", 8, 7, 0.5),
-                Paint = (c, at) => c.Ring(at, 10, 14, "R2 Egg Cluster", 0.3),
-            },
-            new Realm2Camp
-            {
-                Key = "smith", Name = "the Infernal Ironsmith", Boss = "R2 Infernal Ironsmith", Radius = 12, On = Gods,
-                Ground = "R2 Forge Cinders",
-                Followers = new[] { ("R2 Infernal Anvil", 0.0, 0.0) },
+                // her web, spires of chewed earth round it, clutches of eggs between them
                 Paint = (c, at) =>
                 {
-                    foreach (var (x, y) in new[] { (-8, -6), (8, -6), (-8, 6), (8, 6) })
-                        c.Place(at.X + x, at.Y + y, "R2 Coal Furnace");
-                    foreach (var (x, y) in new[] { (-3, -10), (0, -10), (3, -10) })
-                        c.Place(at.X + x, at.Y + y, "R2 Weapon Rack");
+                    c.Place(at.X, at.Y, "R2 Brood Web");
+                    c.Ring(at, 11.2, 7, "R2 Hive Spire", 0.25);
+                    c.Ring(at, 9.6, 7, "R2 Egg Pod", 0.7);
+                    Strew(c, at, 10, "R2 Gnawed Bones", 6);
                 },
             },
             new Realm2Camp
             {
-                Key = "dragon", Name = "the Slumbering Dragon", Boss = "R2 Slumbering Dragon", Radius = 13, On = Gods,
-                Ground = "R2 Obsidian Ground",
-                Followers = new[] { ("R2 Dragon's Treasure", 0.0, -2.0) },
+                Key = "smith", Name = "the Infernal Ironsmith", Boss = "R2 Infernal Ironsmith", Radius = 13, On = Gods,
+                Ground = "R2 Forge Cinders",
+                Followers = new[] { ("R2 Infernal Anvil", 0.0, 0.0) },
+                // a seal run with molten iron, a furnace on three sides, racks of his work, quenching troughs
                 Paint = (c, at) =>
                 {
-                    c.Disc(at, 6, "R2 Dragon Gold");
-                    c.Ring(at, 11, 9, "R2 Obsidian Spire", 0.2);
-                    Strew(c, at, 10, "R2 Dragon Bones", 5);
+                    c.Place(at.X, at.Y, "R2 Forge Seal");
+                    Solid(c, at, 0, -10, "R2 Great Furnace", 1, 1);
+                    Solid(c, at, -10, -3, "R2 Great Furnace", 1, 1);
+                    Solid(c, at, 10, -3, "R2 Great Furnace", 1, 1);
+                    foreach (var (x, y) in new[] { (-4, -9), (4, -9), (-6, -8), (6, -8), (-9, 5), (9, 5) })
+                        c.Place(at.X + x, at.Y + y, "R2 Forge Rack");
+                    foreach (var (x, y) in new[] { (-7, 8), (7, 8), (-9, 1), (9, 1) })
+                        c.Place(at.X + x, at.Y + y, "R2 Lava Trough");
+                },
+            },
+            new Realm2Camp
+            {
+                Key = "dragon", Name = "the Slumbering Dragon", Boss = "R2 Slumbering Dragon", Radius = 14, On = Gods,
+                Ground = "R2 Obsidian Ground",
+                Followers = new[] { ("R2 Dragon's Treasure", 0.0, -2.0) },
+                // its hoard, fangs of obsidian round it, the hall's broken pillars, and who came before
+                Paint = (c, at) =>
+                {
+                    c.Disc(at, 5, "R2 Dragon Gold");
+                    c.Place(at.X, at.Y, "R2 Hoard Floor");
+                    Solid(c, at, 0, -10, "R2 Dragon Skull", 1, 1);
+                    c.Ring(at, 12.2, 9, "R2 Obsidian Fang", 0.5);
+                    foreach (var (x, y) in new[] { (-7, -6), (7, -6), (-8, 4), (8, 4) })
+                        c.Place(at.X + x, at.Y + y, "R2 Gold Pillar");
+                    Strew(c, at, 11, "R2 Dragon Bones", 5);
                 },
             },
         };
@@ -156,13 +196,23 @@ namespace WorldServer.core.worlds.realm2
                 return (id, Math.Cos(a) * r, Math.Sin(a) * r);
             }).ToArray();
 
+        /// <summary>A model bigger than its tile, and what fills the ones beside (`side`) and behind it (`back`).</summary>
+        public static void Solid(Realm2Canvas c, IntPoint at, int x, int y, string obj, int side, int back)
+        {
+            for (var i = -side; i <= side; i++)
+                for (var j = -back; j <= 0; j++)
+                    c.Place(at.X + x + i, at.Y + y + j, i == 0 && j == 0 ? obj : "R2 Blocker");
+        }
+
         private static void Strew(Realm2Canvas c, IntPoint at, double r, string obj, int count)
         {
             for (var i = 0; i < count; i++)
             {
                 var a = c.Rand.NextDouble() * Math.PI * 2;
                 var d = 2 + c.Rand.NextDouble() * (r - 2);
-                c.Place((int)(at.X + Math.Cos(a) * d), (int)(at.Y + Math.Sin(a) * d), obj);
+                int x = (int)(at.X + Math.Cos(a) * d), y = (int)(at.Y + Math.Sin(a) * d);
+                if (c.Inside(x, y) && c.At(x, y).TileObj == null)
+                    c.Place(x, y, obj);
             }
         }
 

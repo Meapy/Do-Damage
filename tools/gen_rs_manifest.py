@@ -16,6 +16,7 @@ after the AIR client's.
 All paths in the manifest are relative to client/src.
 """
 
+import glob
 import json
 import os
 import re
@@ -145,6 +146,8 @@ RS_ONLY_SETS = [
     # Realm 2's grounds, scenery, walls, key and portal (tools/build_realm2.py)
     ("realm2Env8x8", "kabam/rotmg/assets/custom/images/Realm2Env8x8.png", 8, 8),
     ("realm2Env16x16", "kabam/rotmg/assets/custom/images/Realm2Env16x16.png", 16, 16),
+    ("realm2Floors128x128", "kabam/rotmg/assets/custom/images/Realm2Floors128x128.png", 128, 128),
+    ("realm2Models128x128", "kabam/rotmg/assets/custom/images/Realm2Models128x128.png", 128, 128),
     # the Nexus garden's grounds, scenery, floor portals and models' textures
     # (tools/build_nexus_garden.py)
     ("nexusGarden8x8", "kabam/rotmg/assets/custom/images/NexusGarden8x8.png", 8, 8),
@@ -242,6 +245,7 @@ RS_ONLY_CHARS = [
     # Realm 2's monsters and quest monsters (tools/build_realm2.py)
     ("realm2Chars8x8", "kabam/rotmg/assets/custom/images/Realm2Chars8x8.png", 8, 8, 56, 8, "right"),
     ("realm2Chars16x16", "kabam/rotmg/assets/custom/images/Realm2Chars16x16.png", 16, 16, 112, 16, "right"),
+    ("realm2Chars32x32", "kabam/rotmg/assets/custom/images/Realm2Chars32x32.png", 32, 32, 224, 32, "right"),
     # the Nexus's villagers and bees (tools/build_nexus_garden.py)
     ("nexusGardenChars8x8", "kabam/rotmg/assets/custom/images/NexusGardenChars8x8.png", 8, 8, 56, 8, "right"),
     ("nexusGardenChars16x16", "kabam/rotmg/assets/custom/images/NexusGardenChars16x16.png", 16, 16, 112, 16, "right"),
@@ -277,6 +281,10 @@ RS_ONLY_MODELS = [
     ("NX Great Christmas Tree", "kabam/rotmg/assets/custom/objects/nexusChristmasGreatTree.obj"),
     # the White Star Monument in the Arena court (tools/build_white_star_monument.py)
     ("White Star Monument", "kabam/rotmg/assets/custom/objects/whiteStarMonument.obj"),
+] + [
+    # Realm 2's solid scenery (tools/build_realm2.py, realm2/solid.py): every realm2*.obj, by its name inside
+    (open(p, encoding="utf-8").readlines()[1][2:].strip().replace("_", " "), "kabam/rotmg/assets/custom/objects/" + os.path.basename(p))
+    for p in sorted(glob.glob(os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "objects", "realm2*.obj")))
 ]
 # game data only the Rust client loads
 RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",

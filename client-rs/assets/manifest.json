@@ -1658,6 +1658,18 @@
    "h": 16
   },
   {
+   "name": "realm2Floors128x128",
+   "file": "kabam/rotmg/assets/custom/images/Realm2Floors128x128.png",
+   "w": 128,
+   "h": 128
+  },
+  {
+   "name": "realm2Models128x128",
+   "file": "kabam/rotmg/assets/custom/images/Realm2Models128x128.png",
+   "w": 128,
+   "h": 128
+  },
+  {
    "name": "nexusGarden8x8",
    "file": "kabam/rotmg/assets/custom/images/NexusGarden8x8.png",
    "w": 8,
@@ -3642,6 +3654,16 @@
    "dir": "right"
   },
   {
+   "name": "realm2Chars32x32",
+   "file": "kabam/rotmg/assets/custom/images/Realm2Chars32x32.png",
+   "mask": null,
+   "w": 32,
+   "h": 32,
+   "sheet_w": 224,
+   "sheet_h": 32,
+   "dir": "right"
+  },
+  {
    "name": "nexusGardenChars8x8",
    "file": "kabam/rotmg/assets/custom/images/NexusGardenChars8x8.png",
    "mask": null,
@@ -4068,6 +4090,90 @@
   {
    "name": "White Star Monument",
    "file": "kabam/rotmg/assets/custom/objects/whiteStarMonument.obj"
+  },
+  {
+   "name": "R2 Beast Cage",
+   "file": "kabam/rotmg/assets/custom/objects/realm2BeastCage.obj"
+  },
+  {
+   "name": "R2 Dragon Skull",
+   "file": "kabam/rotmg/assets/custom/objects/realm2DragonSkull.obj"
+  },
+  {
+   "name": "R2 Egg Pod",
+   "file": "kabam/rotmg/assets/custom/objects/realm2EggPod.obj"
+  },
+  {
+   "name": "R2 Fallen Knight",
+   "file": "kabam/rotmg/assets/custom/objects/realm2FallenKnight.obj"
+  },
+  {
+   "name": "R2 Forge Rack",
+   "file": "kabam/rotmg/assets/custom/objects/realm2ForgeRack.obj"
+  },
+  {
+   "name": "R2 Gold Pillar",
+   "file": "kabam/rotmg/assets/custom/objects/realm2GoldPillar.obj"
+  },
+  {
+   "name": "R2 Great Furnace",
+   "file": "kabam/rotmg/assets/custom/objects/realm2GreatFurnace.obj"
+  },
+  {
+   "name": "R2 Hive Spire",
+   "file": "kabam/rotmg/assets/custom/objects/realm2HiveSpire.obj"
+  },
+  {
+   "name": "R2 Keg Stack",
+   "file": "kabam/rotmg/assets/custom/objects/realm2KegStack.obj"
+  },
+  {
+   "name": "R2 Lava Trough",
+   "file": "kabam/rotmg/assets/custom/objects/realm2LavaTrough.obj"
+  },
+  {
+   "name": "R2 Merchant Wagon",
+   "file": "kabam/rotmg/assets/custom/objects/realm2MerchantWagon.obj"
+  },
+  {
+   "name": "R2 Moon Stone",
+   "file": "kabam/rotmg/assets/custom/objects/realm2MoonStone.obj"
+  },
+  {
+   "name": "R2 Obsidian Fang",
+   "file": "kabam/rotmg/assets/custom/objects/realm2ObsidianFang.obj"
+  },
+  {
+   "name": "R2 Rune Stone",
+   "file": "kabam/rotmg/assets/custom/objects/realm2RuneStone.obj"
+  },
+  {
+   "name": "R2 Sandbags",
+   "file": "kabam/rotmg/assets/custom/objects/realm2Sandbags.obj"
+  },
+  {
+   "name": "R2 Ship Mast",
+   "file": "kabam/rotmg/assets/custom/objects/realm2ShipMast.obj"
+  },
+  {
+   "name": "R2 Tavern Bar",
+   "file": "kabam/rotmg/assets/custom/objects/realm2TavernBar.obj"
+  },
+  {
+   "name": "R2 Tavern Table",
+   "file": "kabam/rotmg/assets/custom/objects/realm2TavernTable.obj"
+  },
+  {
+   "name": "R2 War Tent",
+   "file": "kabam/rotmg/assets/custom/objects/realm2WarTent.obj"
+  },
+  {
+   "name": "R2 Watchtower",
+   "file": "kabam/rotmg/assets/custom/objects/realm2Watchtower.obj"
+  },
+  {
+   "name": "R2 Wolf Den",
+   "file": "kabam/rotmg/assets/custom/objects/realm2WolfDen.obj"
   }
  ],
  "particles": "kabam/rotmg/assets/prod/objects/particles.dat",
