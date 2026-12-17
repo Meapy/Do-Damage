@@ -2755,6 +2755,12 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   scale 30% a player (`BossStats`); loot is tiered by area (`R2Camp`), the Godlands' a land quest's.
   The snapshot keeps each camp (`RealmSnapshot.Camps`: kind, place, ground's seed, found), so a deploy's
   hand-over brings it back at full health; one written before has none, and the realm gets fresh ones.
+  **Everything counts** (`RealmManager.Score.cs`): an event is 200, a waystone's guardian 50, a camp 40, a
+  land's quest 12, a god or a land's monster 1, the rest capped at 5 events' worth (`BonusEvents`) and
+  never below 8 events beaten (`LeastEvents`). Each kill also takes time off the wait for the next
+  event. `RealmEvents` counts whole events' worth, with the hundredths of the next in a last byte `Part`
+  (older clients don't read it); the snapshot keeps it as `Bonus`. Oryx's words on each event, in both
+  kinds of realm, are `OryxLines.cs`, at most one every 75 s while events stand.
   Admins: `/realm2 camp` lists them, `/realm2 camp <kind>` goes to one, raising it if none stands.
 
 - **The Necromantic items' looks** (2026-11-12; server `Player.RelicPowers.cs` `Fx`/`RelicFx`,

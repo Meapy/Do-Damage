@@ -70,11 +70,12 @@ namespace WorldServer.core.worlds
                 return;
             }
             AdoptHelpers(s.Helped);
-            if (s.Events <= _EventCount)
+            if (s.Events <= _EventCount && s.Bonus <= _bonus)
                 return;
-            _EventCount = s.Events;
+            _EventCount = Math.Max(_EventCount, s.Events);
+            _bonus = Math.Max(_bonus, s.Bonus);
             SendEventLists();
-            if (_EventCount >= EventsNeeded)
+            if (RealmProgress >= EventsNeeded)
                 World.CloseRealm();
         }
 
@@ -104,6 +105,7 @@ namespace WorldServer.core.worlds
                 At = RealmSnapshots.Now(),
                 By = World.GameServer.InstanceId,
                 Events = _EventCount,
+                Bonus = _bonus,
                 Helped = _eventHelpers.ToDictionary(p => p.Key, p => p.Value.ToList()),
             };
             foreach (var part in _parts)
@@ -139,6 +141,7 @@ namespace WorldServer.core.worlds
         public void Restore(RealmSnapshot s)
         {
             _EventCount = Math.Max(0, s.Events);
+            _bonus = Math.Max(0, s.Bonus);
             AdoptHelpers(s.Helped);
             if (Layout != null)
                 RestoreLayout(s);

@@ -16,6 +16,10 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Realm 2
 - **Camps to find:** eleven camps stand in every Realm 2, from the lowlands to the Godlands, each held by a small boss with a fight and loot of its own: a pirates' tavern, a werewolf pack, an animal smuggler, a sword in a stone, a rebel outpost, a critter brood, an infernal ironsmith and a dragon asleep on its gold. Come close and one goes on the map and the events list; new ones come as others are cleared.
+- **Everything counts a little:** events still close the realm, but camps, the lands' quests, gods and the lands' monsters now fill the bar too, up to five events' worth. Killing things also brings the next event sooner.
+
+### The Realm
+- **Oryx has opinions:** he speaks up as each event comes, taunts you while it stands and complains once it falls, by name if you land the last hit. In Realm 2 too.
 
 ## 2.7.6 (2026-12-17)
 

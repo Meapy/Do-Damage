@@ -74,7 +74,7 @@ namespace WorldServer.core.worlds
         private void LayoutWelcome(Player player)
         {
             player.SendInfo("Welcome to Realm 2!");
-            player.SendInfo($"Its events bring lands of their own as they come: defeat {EventsNeeded} and Oryx must face you.");
+            player.SendInfo($"Its events bring lands of their own as they come: defeat {EventsNeeded} and Oryx must face you. Quests, camps and gods count a little too.");
             player.SendInfo("Head out from the shore, through the midlands to the Godlands.");
             player.SendEnemy("Oryx the Mad God", "You wander into MY menagerie? Every beast here answers to me!");
 
@@ -337,9 +337,12 @@ namespace WorldServer.core.worlds
                     break;
             }
             if (announce)
+            {
                 RealmBroadcast(area.Theme != null
                     ? $"{EventTitle(name)} has risen, and {area.Name} with it!"
                     : $"{EventTitle(name)} has been spawned in {area.Name}!");
+                OryxOn(name, l => l.Comes);
+            }
         }
 
         private Entity Place(string id, float x, float y)
@@ -358,8 +361,8 @@ namespace WorldServer.core.worlds
         private static string EventTitle(string name)
         {
             foreach (var dat in CriticalEnemies)
-                if (dat.Item1 == name)
-                    return dat.Item2.NameOfDeath;
+                if (dat.Id == name)
+                    return dat.Title;
             return name;
         }
 
@@ -497,16 +500,20 @@ namespace WorldServer.core.worlds
 
         private bool _voiced;
 
+        // one event short of the end, someone who isn't Oryx speaks up
+        private void MaybeVoice(int needed)
+        {
+            if (_voiced || needed - EventsDone != 1)
+                return;
+            _voiced = true;
+            foreach (var player in World.Players.Values)
+                player.SendEnemy("Mysterious Voice", "This is interesting...");
+            World.StartNewTimer(3500, (w, t) => BroadcastMsg("Wait, who said that?! This is MY realm!"));
+        }
+
         private void LayoutEventDefeated(Entity at, int needed)
         {
-            // one event short of the end, someone who isn't Oryx speaks up
-            if (!_voiced && needed - _EventCount == 1)
-            {
-                _voiced = true;
-                foreach (var player in World.Players.Values)
-                    player.SendEnemy("Mysterious Voice", "This is interesting...");
-                World.StartNewTimer(3500, (w, t) => BroadcastMsg("Wait, who said that?! This is MY realm!"));
-            }
+            MaybeVoice(needed);
 
             _sinceBeacon++;
             if (at != null && _sinceBeacon >= 2)

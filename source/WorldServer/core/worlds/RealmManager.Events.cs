@@ -91,7 +91,7 @@ namespace WorldServer.core.worlds
                 if (entries == null)
                 {
                     entries = EventEntries();
-                    key = $"{_EventCount}/{EventsNeeded}:" + string.Join(",", entries.Select(e => $"{e.Kind}.{e.ObjectId}.{(int)e.X / 3}.{(int)e.Y / 3}"));
+                    key = $"{EventsDone}.{EventsPart / 4}/{EventsNeeded}:" + string.Join(",", entries.Select(e => $"{e.Kind}.{e.ObjectId}.{(int)e.X / 3}.{(int)e.Y / 3}"));
                 }
                 var mine = key + "|" + player.PickedQuestId;
                 if (mine == player.RealmEventsSent)
@@ -99,10 +99,11 @@ namespace WorldServer.core.worlds
                 player.RealmEventsSent = mine;
                 player.Client.SendPacket(new RealmEvents
                 {
-                    Defeated = _EventCount,
+                    Defeated = EventsDone,
                     Needed = EventsNeeded,
                     Picked = player.PickedQuestId,
                     Entries = entries.ToArray(),
+                    Part = (byte)EventsPart,
                 });
             }
         }
