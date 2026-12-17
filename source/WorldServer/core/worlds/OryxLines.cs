@@ -97,6 +97,18 @@ namespace WorldServer.core.worlds
                 new[] { "The Rime Herald walks, and the Ice Tomb stirs behind him. Dress warmly. It won't help." },
                 new[] { "His dead don't feel the cold. You will.", "Stand still a moment longer and you'll stand still for ever." },
                 new[] { "{KILLER} has broken the Herald, and opened a tomb that was shut for good reason!" }),
+            ["Plague Doctor"] = Of(
+                new[] { "My physician is holding a surgery today. No appointments. No survivors, either." },
+                new[] { "He says you'll feel better soon. He's never once been right.", "Don't spill his medicine. It's the only batch that might work!" },
+                new[] { "You've struck off my doctor, {KILLER}! Who will look at my BACK?" }),
+            ["Possessed Pumpkin"] = Of(
+                new[] { "I only carved it a face. It was the pumpkin's idea to use it." },
+                new[] { "Mind the little ones. They haven't been fed.", "When it shuts its eyes, that isn't a nap." },
+                new[] { "{KILLER} has smashed my pumpkin! Fine. Soup. There will be SOUP." }),
+            ["Ancient Kaiju"] = Of(
+                new[] { "That rumbling? Either my stomach, or something older than this realm. Run. It's the second one." },
+                new[] { "When its back glows, I would suggest being somewhere else.", "It was asleep for ten thousand years. And you WOKE it?" },
+                new[] { "It outlived the mountains, and {KILLER} happened to it. I almost feel sorry for the thing." }),
         };
 
         // Realm 2's hunting, and the realm's end drawing near

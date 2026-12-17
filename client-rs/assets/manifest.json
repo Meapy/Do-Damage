@@ -4098,6 +4098,10 @@
    "file": "kabam/rotmg/assets/custom/objects/whiteStarMonument.obj"
   },
   {
+   "name": "R2 Amber Stone",
+   "file": "kabam/rotmg/assets/custom/objects/realm2AmberStone.obj"
+  },
+  {
    "name": "R2 Beast Cage",
    "file": "kabam/rotmg/assets/custom/objects/realm2BeastCage.obj"
   },
@@ -4110,8 +4114,20 @@
    "file": "kabam/rotmg/assets/custom/objects/realm2BrokenThrone.obj"
   },
   {
+   "name": "R2 Church Front",
+   "file": "kabam/rotmg/assets/custom/objects/realm2ChurchFront.obj"
+  },
+  {
    "name": "R2 Coral Arch",
    "file": "kabam/rotmg/assets/custom/objects/realm2CoralArch.obj"
+  },
+  {
+   "name": "R2 Corn Shock",
+   "file": "kabam/rotmg/assets/custom/objects/realm2CornShock.obj"
+  },
+  {
+   "name": "R2 Crooked House",
+   "file": "kabam/rotmg/assets/custom/objects/realm2CrookedHouse.obj"
   },
   {
    "name": "R2 Cube Stack",
@@ -4128,6 +4144,10 @@
   {
    "name": "R2 Dragon Skull",
    "file": "kabam/rotmg/assets/custom/objects/realm2DragonSkull.obj"
+  },
+  {
+   "name": "R2 Egg Nest",
+   "file": "kabam/rotmg/assets/custom/objects/realm2EggNest.obj"
   },
   {
    "name": "R2 Egg Pod",
@@ -4178,12 +4198,24 @@
    "file": "kabam/rotmg/assets/custom/objects/realm2GreatFurnace.obj"
   },
   {
+   "name": "R2 Haunted Tree",
+   "file": "kabam/rotmg/assets/custom/objects/realm2HauntedTree.obj"
+  },
+  {
    "name": "R2 Hive Spire",
    "file": "kabam/rotmg/assets/custom/objects/realm2HiveSpire.obj"
   },
   {
    "name": "R2 Honey Comb",
    "file": "kabam/rotmg/assets/custom/objects/realm2HoneyComb.obj"
+  },
+  {
+   "name": "R2 Horned Skull",
+   "file": "kabam/rotmg/assets/custom/objects/realm2HornedSkull.obj"
+  },
+  {
+   "name": "R2 Jack Lantern",
+   "file": "kabam/rotmg/assets/custom/objects/realm2JackLantern.obj"
   },
   {
    "name": "R2 Keg Stack",
@@ -4198,12 +4230,20 @@
    "file": "kabam/rotmg/assets/custom/objects/realm2LavaTrough.obj"
   },
   {
+   "name": "R2 Leaning Graves",
+   "file": "kabam/rotmg/assets/custom/objects/realm2LeaningGraves.obj"
+  },
+  {
    "name": "R2 Merchant Wagon",
    "file": "kabam/rotmg/assets/custom/objects/realm2MerchantWagon.obj"
   },
   {
    "name": "R2 Moon Stone",
    "file": "kabam/rotmg/assets/custom/objects/realm2MoonStone.obj"
+  },
+  {
+   "name": "R2 Mourning Angel",
+   "file": "kabam/rotmg/assets/custom/objects/realm2MourningAngel.obj"
   },
   {
    "name": "R2 Obsidian Fang",
@@ -4214,8 +4254,20 @@
    "file": "kabam/rotmg/assets/custom/objects/realm2OpenSarcophagus.obj"
   },
   {
+   "name": "R2 Plague Cauldron",
+   "file": "kabam/rotmg/assets/custom/objects/realm2PlagueCauldron.obj"
+  },
+  {
+   "name": "R2 Plague Lamp",
+   "file": "kabam/rotmg/assets/custom/objects/realm2PlagueLamp.obj"
+  },
+  {
    "name": "R2 Prism Gate",
    "file": "kabam/rotmg/assets/custom/objects/realm2PrismGate.obj"
+  },
+  {
+   "name": "R2 Pumpkin Pile",
+   "file": "kabam/rotmg/assets/custom/objects/realm2PumpkinPile.obj"
   },
   {
    "name": "R2 Root Maw",
@@ -4244,6 +4296,10 @@
   {
    "name": "R2 Ship Prow",
    "file": "kabam/rotmg/assets/custom/objects/realm2ShipProw.obj"
+  },
+  {
+   "name": "R2 Small Volcano",
+   "file": "kabam/rotmg/assets/custom/objects/realm2SmallVolcano.obj"
   },
   {
    "name": "R2 Soul Beacon",
@@ -4276,6 +4332,10 @@
   {
    "name": "R2 Treasure Cart",
    "file": "kabam/rotmg/assets/custom/objects/realm2TreasureCart.obj"
+  },
+  {
+   "name": "R2 Tree Fern",
+   "file": "kabam/rotmg/assets/custom/objects/realm2TreeFern.obj"
   },
   {
    "name": "R2 Tusk Arch",

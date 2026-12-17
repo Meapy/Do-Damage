@@ -242,6 +242,9 @@ namespace WorldServer.core.worlds.impl
             E("The Bone Shrine", 1, ["R2 Shrine Keeper", "R2 Marrow Fiend"], ["R2 Bone Flayer", "R2 Skull Wisp", "R2 Blood Imp", "R2 Shrine Cultist"]),
             E("The Oni Gate", 1, ["R2 Oni Warlord", "R2 Jade Golem"], ["R2 Komainu", "R2 Oni Mask", "R2 Kitsune Spirit", "R2 Lantern Wisp"]),
             E("The Frozen Barrow", 1, ["R2 Barrow Colossus", "R2 Frostfang Packmother"], Barrow),
+            E("The Plague Ward", 1, ["R2 Hollow Bellringer", "R2 Plague Abbess"], ["R2 Plague Rat", "R2 Bell Penitent", "R2 Leech Bearer"]),
+            E("All Hallows", 1, ["R2 Headless Rider", "R2 Hollow Witch"], ["R2 Sickle Scarecrow", "R2 Hollow Bat", "R2 Harvest Ghost"]),
+            E("The Lost World", 1, ["R2 Tyrant King", "R2 Horned Elder"], ["R2 Raptor", "R2 Club Tail", "R2 Pterosaur"]),
 
             // 2: the Godlands and the first dungeons
             E("The Godlands", 2, ["Red Demon", "Phoenix Lord", "Actual Ghost King", "Cyclops God"], Godlands),
@@ -293,6 +296,9 @@ namespace WorldServer.core.worlds.impl
             E("The Ringwright's Yard", 4, ["The Ringwright"], ["Ring Mason", "R2 Ruin Golem", "R2 Stone Gargoyle"]),
             E("The Frozen March", 4, ["Rime Herald"], ["Herald's Dead", "Frozen Revenant", "Glacier Golem", "R2 Barrow Mummy"]),
             E("The Blight", 4, ["Blight Mother"], ["Sporeling", "R2 Rot Shambler", "R2 Shroom Brute", "R2 Blight Webspinner"]),
+            E("The Doctor's Surgery", 4, ["Plague Doctor"], ["R2 Plague Rat", "R2 Bell Penitent", "R2 Leech Bearer"]),
+            E("The Pumpkin Patch", 4, ["Possessed Pumpkin"], ["R2 Sickle Scarecrow", "R2 Hollow Bat", "R2 Harvest Ghost"]),
+            E("The Kaiju's Den", 4, ["Ancient Kaiju"], ["R2 Raptor", "R2 Club Tail", "R2 Pterosaur"]),
             E("The Starborn Crater", 4, ["Starborn Colossus"], ["R2 Astral Sentinel", "R2 Void Watcher", "R2 Meteorling", "R2 Star Mote"]),
 
             // 5: Oryx and the end of the realm

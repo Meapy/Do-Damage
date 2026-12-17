@@ -49,6 +49,9 @@ namespace WorldServer.core.worlds
             ("Starborn Colossus", "The Starborn Colossus"),
             ("Blight Mother", "The Blight Mother"),
             ("Rime Herald", "The Rime Herald"),
+            ("Plague Doctor", "The Plague Doctor"),
+            ("Possessed Pumpkin", "The Possessed Pumpkin"),
+            ("Ancient Kaiju", "The Ancient Kaiju"),
         };
 
         private static readonly Logger Log = LogManager.GetCurrentClassLogger();
@@ -211,7 +214,10 @@ namespace WorldServer.core.worlds
             Tuple.Create("Gilded Thief", (ISetPiece)RealmEventGrounds.ThievesHoard()),
             Tuple.Create("Starborn Colossus", (ISetPiece)RealmEventGrounds.StarfallCrater()),
             Tuple.Create("Blight Mother", (ISetPiece)RealmEventGrounds.Blightwood()),
-            Tuple.Create("Rime Herald", (ISetPiece)RealmEventGrounds.FrozenBarrow())
+            Tuple.Create("Rime Herald", (ISetPiece)RealmEventGrounds.FrozenBarrow()),
+            Tuple.Create("Plague Doctor", (ISetPiece)RealmEventGrounds.PlagueChurch()),
+            Tuple.Create("Possessed Pumpkin", (ISetPiece)RealmEventGrounds.HauntedHollow()),
+            Tuple.Create("Ancient Kaiju", (ISetPiece)RealmEventGrounds.PrimevalJungle())
         };
 
         // How some events announce themselves, in place of "... has been spawned!"
@@ -221,6 +227,9 @@ namespace WorldServer.core.worlds
             { "Starborn Colossus", "A star streaks across the sky... and crashes into the realm!" },
             { "Blight Mother", "A creeping blight takes root in the realm! Cut it out before it spreads!" },
             { "Rime Herald", "Frost spreads across the realm: the Rime Herald has come to open the way to the Ice Tomb!" },
+            { "Plague Doctor", "A bell tolls, and nobody is ringing it: the Plague Doctor is seeing patients!" },
+            { "Possessed Pumpkin", "Something in the pumpkin patch has just opened its eyes..." },
+            { "Ancient Kaiju", "The ground shakes. Then it shakes again, nearer. The Ancient Kaiju is awake!" },
             { "Dragon Head", "The Rock Dragon has been summoned. Beware my Rock Dragon: all who face him shall perish." },
         };
 
@@ -246,6 +255,9 @@ namespace WorldServer.core.worlds
             { "Starborn Colossus", new[] { "Starborn Colossus", "Star Satellite" } },
             { "Blight Mother", new[] { "Blight Mother" } },
             { "Rime Herald", new[] { "Rime Herald" } },
+            { "Plague Doctor", new[] { "Plague Doctor" } },
+            { "Possessed Pumpkin", new[] { "Possessed Pumpkin" } },
+            { "Ancient Kaiju", new[] { "Ancient Kaiju" } },
         };
 
         /// <summary>Every event's id.</summary>
@@ -261,7 +273,8 @@ namespace WorldServer.core.worlds
             // the Rock Dragon's body, which must be broken before its head can be hurt
             "Body Segment A", "Body Segment B", "Body Segment C", "Body Segment D", "Body Segment E", "Body Segment F",
             "Body Segment G", "LOD Rock Dragon Body Eye",
-            "Starborn Colossus", "Star Satellite", "Blight Mother", "Rime Herald"
+            "Starborn Colossus", "Star Satellite", "Blight Mother", "Rime Herald",
+            "Plague Doctor", "Possessed Pumpkin", "Ancient Kaiju"
         };
 
         // Events too hard for a small group: they only come once the realm has had this many players.

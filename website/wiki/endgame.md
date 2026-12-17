@@ -47,7 +47,11 @@ The next event comes 15 seconds after the last falls; a busy realm runs two at o
 and three from 12. A few play differently: the **Gilded Thief** runs and leaves decoys, and gets
 away after three minutes; the **Starborn Colossus** can only be hurt while its moons are down; the
 **Blight Mother**'s spore pods heal her and must be weeded; the **Rime Herald** is armoured while
-its four sarcophagi stand. Their fights are on the [Bosses](bosses.html) page.
+its four sarcophagi stand. The **Plague Doctor** sets out cures that sicken whoever is near and boil
+over if left; broken, what spills heals you. The **Possessed Pumpkin** shuts itself up at 60% health
+and can't be hurt until its small ones are smashed, or for 22 seconds. The **Ancient Kaiju**'s back
+lights up before it breathes: run the way the beam turns. These last three drop no Realmstone, core
+or Realmforged item yet, and don't come Empowered.
 
 ### Empowered events
 

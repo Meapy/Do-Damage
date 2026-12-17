@@ -44,6 +44,18 @@ namespace WorldServer.core.setpieces
             new RealmEventGrounds("Rime Herald", "R2 Snowfield", "R2 Rime Ice", "R2 Barrow Flagstones",
                 "R2 Frozen Grave", "R2 Frozen Grave", "R2 Ice Spire", "R2 Snow Drift", "R2 Icicle Cluster", "R2 Frost Brazier");
 
+        public static RealmEventGrounds PlagueChurch() =>
+            new RealmEventGrounds("Plague Doctor", "R2 Church Earth", "R2 Grave Moss", "R2 Nave Tiles",
+                "R2 Leaning Graves", "R2 Leaning Graves", "R2 Mourning Angel", "R2 Plague Lamp", "R2 Plague Weed");
+
+        public static RealmEventGrounds HauntedHollow() =>
+            new RealmEventGrounds("Possessed Pumpkin", "R2 Dusk Grass", "R2 Leaf Litter", "R2 Patch Soil",
+                "R2 Jack Lantern", "R2 Haunted Tree", "R2 Corn Shock", "R2 Blown Leaves", "R2 Blown Leaves");
+
+        public static RealmEventGrounds PrimevalJungle() =>
+            new RealmEventGrounds("Ancient Kaiju", "R2 Jungle Floor", "R2 Fern Loam", "R2 Fossil Rock",
+                "R2 Tree Fern", "R2 Fern Patch", "R2 Fern Patch", "R2 Horned Skull", "R2 Amber Stone");
+
         public override int Size => Radius * 2 + 1;
 
         public override void RenderSetPiece(World world, IntPoint pos)

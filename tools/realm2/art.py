@@ -71,6 +71,15 @@ PALETTES = {
     # the Frozen Barrow: the Ice Tomb's deep ice and snow, its steel, and the glow of its rime
     "frost": palette(_1="#1c3466", _2="#2f6fd0", _3="#5fb4f5", _4="#4c5f80", _5="#a8bcd8", _6="#eef6fc",
                      _7="#3ef0ff", _8="#dcfaff"),
+    # the Plaguebound Church: wet stone and moss, altar cloth, the green the Doctor's cures glow
+    "plague": palette(_1="#1c2018", _2="#3c4436", _3="#646c56", _4="#48101f", _5="#841c34", _6="#e8dcc0",
+                      _7="#74b420", _8="#f0ffb0"),
+    # the Haunted Hollow: pumpkins, autumn leaves and the dusk behind them
+    "hollow": palette(_1="#983408", _2="#dc6410", _3="#ff9828", _4="#20143c", _5="#644498", _6="#9c78d0",
+                      _7="#ffb020", _8="#fff8a0"),
+    # the Primeval Jungle: fern greens, warm loam and bone, amber
+    "primal": palette(_1="#0c3014", _2="#1c6c2c", _3="#48b44c", _4="#4c3820", _5="#80643c", _6="#ece0b8",
+                      _7="#f0a020", _8="#fff0a0"),
 }
 
 # ------------------------------------------------------------------------------------------------
@@ -1905,6 +1914,67 @@ DECOR8 = {
         "..kGk...",
         ".kgggk..",
     ]),
+    # the three newest lands' flat scenery; the rest of theirs is solid (land_scenery2.py)
+    "R2 Torn Prayers": ("plague", [
+        "........",
+        ".66.....",
+        "6e66....",
+        ".6e6.66.",
+        "..6..6e6",
+        "......66",
+        "..66....",
+        "..6.....",
+    ]),
+    "R2 Plague Weed": ("plague", [
+        "........",
+        "..7...7.",
+        ".787.78.",
+        "..7.2.7.",
+        "..2322..",
+        ".2.23.2.",
+        "2.232.2.",
+        "...2....",
+    ]),
+    "R2 Blown Leaves": ("hollow", [
+        "........",
+        ".2......",
+        "232..e..",
+        ".2..eEe.",
+        ".....e..",
+        "..3.....",
+        ".3y3..2.",
+        "..3..21.",
+    ]),
+    "R2 Spilt Candy": ("hollow", [
+        "........",
+        ".E......",
+        "EwE..6..",
+        ".E..656.",
+        ".....6..",
+        "..y.....",
+        ".y3y.wE.",
+        "..y..Ew.",
+    ]),
+    "R2 Fern Patch": ("primal", [
+        "3..3..3.",
+        ".2.3.2..",
+        "3.232.3.",
+        ".22222..",
+        "3.232.33",
+        ".22.22..",
+        "3..2..3.",
+        "........",
+    ]),
+    "R2 Old Footprint": ("primal", [
+        "........",
+        ".4..4..4",
+        ".44.4.44",
+        "..44444.",
+        "..44444.",
+        "...444..",
+        "...444..",
+        "........",
+    ]),
 }
 
 # Each area's wall, painted by build_realm2.py: (area, face colour letter, top colour letter, style)
@@ -1924,6 +1994,9 @@ WALLS = {
     "R2 Meteor Wall": ("star", "4", "5", "rough"),
     "R2 Blight Wall": ("blight", "2", "3", "rough"),
     "R2 Rime Wall": ("frost", "2", "3", "rough"),
+    "R2 Church Wall": ("plague", "2", "3", "brick"),
+    "R2 Hollow Wall": ("hollow", "4", "5", "planks"),
+    "R2 Jungle Wall": ("primal", "4", "2", "rough"),
 }
 
 # The Realm 2 portal, 16 by 16, four frames: a ring of the eleven areas' glows round a swirl.

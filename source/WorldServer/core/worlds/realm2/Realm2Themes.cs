@@ -204,11 +204,45 @@ namespace WorldServer.core.worlds.realm2
                 Quests = new[] { "R2 Barrow Colossus", "R2 Frostfang Packmother" },
                 Lair = new Realm2Lair("R2 Rime Lair", "R2 Rune Menhir", 0, 0, "R2 Frozen Warrior"),
             },
+            new Realm2Theme
+            {
+                // graves and mourning angels under lamps of sick light, gutters of what the Plague Doctor
+                // pours away, and the tiles of the nave where he sees his patients
+                Key = "plague", Name = "the Plaguebound Church", Event = "Plague Doctor",
+                Ground = "R2 Church Earth", Patches = "R2 Grave Moss", Arena = "R2 Nave Tiles", Pools = "R2 Plague Water",
+                Decor = new[] { ("R2 Leaning Graves", 2.5), ("R2 Mourning Angel", 1.0), ("R2 Plague Lamp", 1.0), ("R2 Torn Prayers", 2.0), ("R2 Plague Weed", 2.5) },
+                DecorDensity = 0.045, Wall = "R2 Church Wall",
+                Mobs = new[] { ("R2 Plague Rat", 2.0), ("R2 Bell Penitent", 2.0), ("R2 Leech Bearer", 1.5) },
+                Quests = new[] { "R2 Hollow Bellringer", "R2 Plague Abbess" },
+                Lair = new Realm2Lair("R2 Church Lair", "R2 Church Front", 1, 0, "R2 Plague Cauldron"),
+            },
+            new Realm2Theme
+            {
+                // a farm gone wrong in autumn: grinning pumpkins, corn, trees with faces, pools of brew
+                Key = "hollow", Name = "the Haunted Hollow", Event = "Possessed Pumpkin",
+                Ground = "R2 Dusk Grass", Patches = "R2 Leaf Litter", Arena = "R2 Patch Soil", Pools = "R2 Witch's Brew",
+                Decor = new[] { ("R2 Jack Lantern", 1.5), ("R2 Haunted Tree", 1.2), ("R2 Corn Shock", 2.0), ("R2 Blown Leaves", 3.0), ("R2 Spilt Candy", 0.8) },
+                DecorDensity = 0.045, Wall = "R2 Hollow Wall",
+                Mobs = new[] { ("R2 Sickle Scarecrow", 2.0), ("R2 Hollow Bat", 1.5), ("R2 Harvest Ghost", 2.0) },
+                Quests = new[] { "R2 Headless Rider", "R2 Hollow Witch" },
+                Lair = new Realm2Lair("R2 Pumpkin Lair", "R2 Crooked House", 1, 1, "R2 Pumpkin Pile"),
+            },
+            new Realm2Theme
+            {
+                // tree ferns over fern and loam, old bones, amber, and tar that won't let go of you
+                Key = "primal", Name = "the Primeval Jungle", Event = "Ancient Kaiju",
+                Ground = "R2 Jungle Floor", Patches = "R2 Fern Loam", Arena = "R2 Fossil Rock", Pools = "R2 Tar Pit",
+                Decor = new[] { ("R2 Tree Fern", 2.5), ("R2 Fern Patch", 3.0), ("R2 Horned Skull", 0.8), ("R2 Amber Stone", 0.8), ("R2 Old Footprint", 0.8) },
+                DecorDensity = 0.055, Wall = "R2 Jungle Wall",
+                Mobs = new[] { ("R2 Raptor", 2.0), ("R2 Club Tail", 1.5), ("R2 Pterosaur", 1.5) },
+                Quests = new[] { "R2 Tyrant King", "R2 Horned Elder" },
+                Lair = new Realm2Lair("R2 Footprint Lair", "R2 Small Volcano", 1, 1, "R2 Egg Nest"),
+            },
         };
 
         /// <summary>
         /// The lands a Realm 2 needs defeated to close (with the two Lucky gods): eleven of the
-        /// fifteen, so each Realm 2 shows a different handful of them, in a random order.
+        /// eighteen, so each Realm 2 shows a different handful of them, in a random order.
         /// </summary>
         public const int LandsToClose = 11;
 

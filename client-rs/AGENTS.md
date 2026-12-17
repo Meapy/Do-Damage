@@ -138,7 +138,9 @@ python tools\testclient\iso_stack.py --slot 1 stop
   local one, ESTABLISHED to some server): stop the slot and start the next one.
 - `/realm` goes into the Nexus's Realm 2, not a classic realm (that's a cavern portal in the
   Nexus, out of the bot's sight from its spawn). Realm 2 has every realm event as a land: bring
-  one with `/realm2 next <land> [empowered]`, then `/realm2 last` to stand beside its arena, and
+  one with `/realm2 next <land> [empowered]`, then `/realm2 last` to stand beside its arena
+  (`/realmevent ... here` does nothing in there; hold `d` 2.5 s, then `w` 1.3 s, to walk in to its
+  boss), and
   `/smite <radius> <damage>` to wear it down (`/nothing` lines pad `--say` out to wait). It closes
   after 11 lands, so test at most 10 a run.
 - No server is needed for the menu and sign-in screens (`--account http://127.0.0.1:1 --shot ...`)

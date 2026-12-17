@@ -186,6 +186,9 @@ namespace WorldServer.core.worlds
             "Starborn Colossus" => RealmEventGrounds.StarfallCrater(),
             "Blight Mother" => RealmEventGrounds.Blightwood(),
             "Rime Herald" => RealmEventGrounds.FrozenBarrow(),
+            "Plague Doctor" => RealmEventGrounds.PlagueChurch(),
+            "Possessed Pumpkin" => RealmEventGrounds.HauntedHollow(),
+            "Ancient Kaiju" => RealmEventGrounds.PrimevalJungle(),
             _ => null,
         };
 

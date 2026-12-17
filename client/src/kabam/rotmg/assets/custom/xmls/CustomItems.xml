@@ -4416,7 +4416,7 @@
 		<Class>Character</Class>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>68</Index>
+			<Index>60</Index>
 		</AnimatedTexture>
 		<Size>90</Size>
 		<Projectile id="0">
@@ -4433,7 +4433,7 @@
 		<Class>Character</Class>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>68</Index>
+			<Index>60</Index>
 		</AnimatedTexture>
 		<Size>90</Size>
 		<Projectile id="0">
@@ -4450,7 +4450,7 @@
 		<Class>Character</Class>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>68</Index>
+			<Index>60</Index>
 		</AnimatedTexture>
 		<Size>90</Size>
 		<Projectile id="0">

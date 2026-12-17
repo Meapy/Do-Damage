@@ -835,6 +835,12 @@ class Wiki:
         "R2 Rotcap Elder": "Grows fairy rings. Stand inside one or outside it, never on it.",
         "R2 Barrow Colossus": "Boulders three abreast, then a fist where you stand and a ring of ice round it.",
         "R2 Frostfang Packmother": "Circles, pounces and breathes ice. At half health she's shielded while her howl brings three wolves.",
+        "R2 Hollow Bellringer": "Each toll goes out over the floor in three rings. At 45% health it's midnight: he's armored and the bell never stops.",
+        "R2 Plague Abbess": "Her candles burn in a cross that turns an eighth each time. At half health three penitents shield her until they fall.",
+        "R2 Headless Rider": "Gallops straight across, leaving green fire on both sides, and throws his head where you stand.",
+        "R2 Hollow Witch": "Three brews in turn: spirals, a broom ride dropping hexes, and marks in six lines. At 45% health she tips them all out.",
+        "R2 Tyrant King": "Its roar is a wall of sound with a gap that changes sides. Then it charges, jaws first.",
+        "R2 Horned Elder": "Paws the ground, thunders across the lair and shakes it in three rings where it stops.",
     }
 
     def gen_lairs(self, used):

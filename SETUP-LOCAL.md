@@ -2730,7 +2730,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   comes with a ragged patch of its land's ground (`RealmEventGrounds`); in Realm 2 each brings a
   land (the Thieves' Bazaar, the Starfall Crater, the Blightwood) with three monsters, a small one
   and two quests. Realm 2 now needs 2 + `Realm2Themes.LandsToClose` (11) events, not every land's,
-  so a Realm 2 shows 11 of its 14 lands; its lands spread along the Godlands by that count.
+  so a Realm 2 shows 11 of its lands (18 now); its lands spread along the Godlands by that count.
   Their drops are UTs that had no source: the Heart of Gold Prism, Keychain Cutlass, Dueling Daggers,
   Comet of Calamity, Starlight Recurve, Moonbeam Blade, Gaseous Glaive, Corrosion Cutter and Sewer
   Cocktail (0.6% each). A fourth, the Rime Herald (2026-11-27), opens the Ice Tomb (its portal
@@ -2740,8 +2740,20 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   the Frozen Barrow (`frost`), has Barrow Mummies (with Ice Mites), Rime Wraiths and Frostfang
   Wolves, adapted from the Ice Tomb's art (`tools/realm2/adapted.py`), and quests the Barrow
   Colossus and Frostfang Packmother (Ice Cave Portal, 0.3); it drops the Ice Tomb's Frozen Wand,
-  Arctic Bow and Tome of Frigid Protection (0.4%). A Realm 2 shows 11 of 15 lands. Admins: `/realmevent <word> [here] [empowered]` starts one of the realm's events nearby (with `here`, 8 tiles east of you;
+  Arctic Bow and Tome of Frigid Protection (0.4%). Admins: `/realmevent <word> [here] [empowered]` starts one of the realm's events nearby (with `here`, 8 tiles east of you;
   with `empowered`, Empowered), `/realm2 next <land> [empowered]` brings that land next.
+
+- **Three more lands and events** (2026-12-17; `BehaviorDb.Realm2NewLands.cs`, `Realm2Themes`,
+  `RealmEventGrounds`, art `tools/realm2/lands32c.py`, `land_scenery2.py` (15 models, 3 floors)): the Plague
+  Doctor (`plague`, the Plaguebound Church; Toxic Sewers Portal), the Possessed Pumpkin (`hollow`, the Haunted
+  Hollow; Haunted Cemetery Portal) and the Ancient Kaiju (`primal`, the Primeval Jungle; Secluded Thicket
+  Portal), after Exalted Sanctum's bosses of those names (AGPL-3.0; art, shots, health, loot and the lands'
+  monsters are ours). Every monster is 32x32, most scenery solid. They come in both realms. The Doctor's
+  `Plague Cure` boils over after 17 s, or broken `TransformOnDeath` into a `Spilt Cure` that heals 70 every
+  0.8 s for 7 s; the pumpkin is shielded at 60% until its six `Possessed Pumpkinling` fall or 22 s pass. They
+  have no line in `RealmLines` and aren't in `EmpoweredLines`: no core, no Realmforged item, never Empowered
+  (giving them one takes a UT each, `tools/build_realm_lines.py`, and `tools/realm_empowered.py`).
+  `LandsToClose` stays 11, of 18.
 
 - **Realm 2's camps** (2026-12-17; `core/worlds/realm2/Realm2Camps.cs` what each is and how it's drawn,
   `RealmManager.Camps.cs` where and when, `BehaviorDb.Realm2Camps.cs` the fights, art

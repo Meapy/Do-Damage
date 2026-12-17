@@ -227,6 +227,33 @@ namespace WorldServer.core.worlds.realm2
                     _c.Ring(c, ArenaRadius + 1, 4, "R2 Frost Brazier", 0.39);
                     _c.Ring(c, ArenaRadius + 6, 12, "R2 Ice Spire", 0.1);
                     break;
+                case "plague":
+                    // the nave: an aisle of moss laid in a cross over the tiles, lamps down its sides, a
+                    // gutter of what the Doctor pours away round it, angels with their faces hidden
+                    _c.Cross(c, ArenaRadius - 1, "R2 Grave Moss", 1);
+                    _c.Annulus(c, ArenaRadius + 2, ArenaRadius + 3, "R2 Plague Water");
+                    _c.Cross(c, ArenaRadius + 4, "R2 Nave Tiles", 2);
+                    _c.Ring(c, ArenaRadius + 1, 8, "R2 Plague Lamp", 0.39);
+                    _c.Ring(c, ArenaRadius + 6, 12, "R2 Mourning Angel", 0.13);
+                    break;
+                case "hollow":
+                    // the patch: turned earth in rings of fallen leaves, lanterns grinning round it, the
+                    // trees that watch it beyond
+                    _c.Circle(c, ArenaRadius - 4, "R2 Leaf Litter");
+                    _c.Annulus(c, ArenaRadius + 1, ArenaRadius + 2, "R2 Leaf Litter");
+                    _c.Ring(c, ArenaRadius + 2, 12, "R2 Jack Lantern", 0.13);
+                    _c.Ring(c, ArenaRadius + 5, 10, "R2 Haunted Tree", 0.31);
+                    _c.Ring(c, ArenaRadius + 4, 6, "R2 Corn Shock", 0.6);
+                    break;
+                case "primal":
+                    // the Kaiju's bed: bare rock it has worn flat, a moat of tar with four ways over,
+                    // skulls of what came before it, and tree ferns shutting out the light
+                    _c.Circle(c, ArenaRadius - 3, "R2 Fern Loam");
+                    _c.Annulus(c, ArenaRadius + 2, ArenaRadius + 3, "R2 Tar Pit");
+                    _c.Cross(c, ArenaRadius + 4, "R2 Fossil Rock", 2);
+                    _c.Ring(c, ArenaRadius + 1, 4, "R2 Horned Skull", 0.79);
+                    _c.Ring(c, ArenaRadius + 6, 16, "R2 Tree Fern", 0.1);
+                    break;
             }
         }
 

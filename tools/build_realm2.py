@@ -13,6 +13,8 @@ Outputs (generated, don't edit):
   source/Shared/resources/worlds/Realm2;
 - the Pentaract Tower's sprite (realm2/art16.py), in its XML in the server's and the client's
   Encounters;
+- the number of the picture of each pet and ally that looks like a land's small monster (LOOKALIKES),
+  in the Permapets and CustomItems XML;
 - Realm2Grounds.xml and Realm2Objects.xml, in source/Shared/resources/xml/custom and the client's
   custom/xmls (the realm event bosses with their Empowered shots, tools/realm_empowered.py);
 - Realm2Chars32x32.png (the camps' bosses and the rest drawn big: realm2/big.py), Realm2Floors128x128.png
@@ -33,7 +35,7 @@ import xml.etree.ElementTree as ET
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from realm2 import adapt, adapted, art, art16, big, camp_scenery, camps32, camps_art, guards32, land_scenery, lands32, lands32b, setpieces  # noqa: E402
+from realm2 import adapt, adapted, art, art16, big, camp_scenery, camps32, camps_art, guards32, land_scenery, land_scenery2, lands32, lands32b, lands32c, setpieces  # noqa: E402
 import realm_empowered  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -473,6 +475,37 @@ GROUNDS = {
     "R2 Frigid Pool": ("frost", p_water(C("#0c2846"), C("#1e4a74"), C("#9fd2f0")), 3,
                        {"Sink": None, "Speed": "0.6", "MinDamage": "30", "MaxDamage": "30",
                         "Animate": ("Flow", {"dx": "0.05", "dy": "0.05"}), "BlendPriority": "4"}, "0x163A60"),
+    # the Plaguebound Church: wet earth and grave moss, the nave's tiles where the Plague Doctor works,
+    # and gutters of what he has poured away
+    "R2 Church Earth": ("plague", p_speckle(C("#3c4434"), C("#262c20"), C("#5a6448"), 0.2), 4,
+                        {"BlendPriority": "5"}, "0x3C4434"),
+    "R2 Grave Moss": ("plague", p_speckle(C("#50602c"), C("#34441c"), C("#7c9040"), 0.24), 4,
+                      {"BlendPriority": "6"}, "0x50602C"),
+    "R2 Nave Tiles": ("plague", p_flagstones(C("#6c7060"), C("#34382c"), C("#8c907c")), 4,
+                      {"BlendPriority": "7"}, "0x6C7060"),
+    "R2 Plague Water": ("plague", p_water(C("#3c6010"), C("#68981c"), C("#c8f048")), 3,
+                        {"Sink": None, "Speed": "0.6", "MinDamage": "25", "MaxDamage": "25",
+                         "Animate": ("Flow", {"dx": "0.05", "dy": "0.05"}), "BlendPriority": "4"}, "0x5A8418"),
+    # the Haunted Hollow: dusk-dark grass, leaves by the armful, the patch's turned earth, witch's brew
+    "R2 Dusk Grass": ("hollow", p_speckle(C("#5c4424"), C("#403018"), C("#86642c"), 0.2), 4,
+                      {"BlendPriority": "5"}, "0x5C4424"),
+    "R2 Leaf Litter": ("hollow", p_petals(C("#7c4418"), C("#5c300f"), (C("#d83820"), C("#f09020"), C("#d8b030"))), 4,
+                       {"BlendPriority": "6"}, "0x9A5418"),
+    "R2 Patch Soil": ("hollow", p_dunes(C("#4a2c1c"), C("#60402a"), C("#341c12")), 4,
+                      {"BlendPriority": "7"}, "0x4A2C1C"),
+    "R2 Witch's Brew": ("hollow", p_water(C("#3c1c6c"), C("#6434a8"), C("#d0a0ff")), 3,
+                        {"Sink": None, "Speed": "0.6", "MinDamage": "25", "MaxDamage": "25",
+                         "Animate": ("Flow", {"dx": "0.05", "dy": "0.05"}), "BlendPriority": "4"}, "0x5830A0"),
+    # the Primeval Jungle: ferny floor and loam, cracked rock with fossils in it, tar that holds on to you
+    "R2 Jungle Floor": ("primal", p_speckle(C("#2c6428"), C("#1c481c"), C("#4c8c3c"), 0.24), 4,
+                        {"BlendPriority": "5"}, "0x2C6428"),
+    "R2 Fern Loam": ("primal", p_speckle(C("#5c4628"), C("#40301a"), C("#48803a"), 0.26), 4,
+                     {"BlendPriority": "6"}, "0x5C4628"),
+    "R2 Fossil Rock": ("primal", p_cracks(C("#8c7850"), C("#5c4c30"), None, 0.16), 4,
+                       {"BlendPriority": "7"}, "0x8C7850"),
+    "R2 Tar Pit": ("primal", p_water(C("#14100e"), C("#241c1a"), C("#5c4c48")), 3,
+                   {"Sink": None, "Speed": "0.35",
+                    "Animate": ("Flow", {"dx": "0.02", "dy": "0.02"}), "BlendPriority": "4"}, "0x1C1614"),
     # the camps' (camps_art.py, Realm2Camps.cs): a tavern's boards, a pack's trampled earth, a hoard
     # spilled over rock, old weathered stone, a smith's cinders, a brood's mulch, a parade ground
     "R2 Tavern Boards": ("tavern", p_planks(P["tavern"]["3"], P["tavern"]["1"], C("#b07c4c")), 4,
@@ -527,6 +560,9 @@ DECOR = {
     "R2 Rot Stump": ("block", 100, 120), "R2 Spore Patch": ("flat", 100, 100), "R2 Glowcap": ("plain", 90, 110),
     "R2 Ice Spire": ("block", 110, 150), "R2 Frozen Grave": ("block", 90, 110), "R2 Snow Drift": ("flat", 100, 110),
     "R2 Icicle Cluster": ("plain", 90, 110), "R2 Frost Brazier": ("block", 90, 110),
+    "R2 Torn Prayers": ("flat", 100, 100), "R2 Plague Weed": ("plain", 90, 110),
+    "R2 Blown Leaves": ("flat", 100, 100), "R2 Spilt Candy": ("flat", 90, 100),
+    "R2 Fern Patch": ("plain", 110, 150), "R2 Old Footprint": ("flat", 130, 160),
     **camps_art.DECOR,
 }
 
@@ -738,6 +774,44 @@ MOBS = {
     "R2 Frostfang Packmother": ("Frostfang Packmother", 13000, 20, 130, "", [
         shot("Frost Fang", 140, 120, 700, effect=("Bleeding", 2)), shot("Rime Shard", 110, 80, 1500, effect=("Slowed", 1.5)),
         shot("White Shard Bolt", 100, 55, 2200)], 18),
+    # --- the Plaguebound Church: what the Plague Doctor's patients turned into
+    "R2 Plague Rat": ("Plague Rat", 1700, 10, 62, "g", [
+        shot("Green Spider Bite", 100, 100, 700, effect=("Bleeding", 1.5)), shot("Acid Bubble", 80, 50, 1800)]),
+    "R2 Bell Penitent": ("Bell Penitent", 2000, 14, 70, "g", [
+        shot("Sound Wave", 95, 60, 1900, multi=True), shot("Gold Fireball", 100, 70, 1500)]),
+    "R2 Leech Bearer": ("Leech Bearer", 2400, 18, 72, "g", [
+        shot("Blood Proj", 90, 65, 1700, effect=("Bleeding", 2)), shot("Acid Bubble Large", 110, 45, 2200)]),
+    "R2 Hollow Bellringer": ("The Hollow Bellringer", 15000, 28, 130, "", [
+        shot("Sun Shockwave", 130, 50, 2400, multi=True), shot("Sound Wave", 110, 75, 1900, effect=("Dazed", 1)),
+        shot("Gold Fireball", 120, 45, 3000)], 19),
+    "R2 Plague Abbess": ("The Plague Abbess", 13000, 20, 125, "", [
+        shot("Green Gas", 100, 35, 3200, effect=("Sick", 2)), shot("Poison Fireball", 130, 75, 1700),
+        shot("Candle Fireball", 110, 55, 2500)], 18),
+    # --- the Haunted Hollow
+    "R2 Sickle Scarecrow": ("Sickle Scarecrow", 2200, 14, 72, "g", [
+        shot("Scythe Dagger", 110, 90, 900), shot("Scythe Dagger Large", 95, 55, 2000)]),
+    "R2 Hollow Bat": ("Hollow Bat", 1700, 6, 62, "gf", [
+        shot("Orange Sonic Bat Wave", 90, 65, 1800, effect=("Confused", 0.8)), shot("Purple Batshot", 80, 90, 1300)]),
+    "R2 Harvest Ghost": ("Harvest Ghost", 1900, 10, 68, "gf", [
+        shot("Candle Fireball", 100, 65, 1800), shot("Ghostly Blast", 85, 45, 2400)]),
+    "R2 Headless Rider": ("The Headless Rider", 14000, 24, 135, "", [
+        shot("Pumpkin", 140, 70, 2000, size=110), shot("Green Magic", 110, 50, 2600), shot("Scythe Dagger Large", 120, 90, 1100)], 19),
+    "R2 Hollow Witch": ("The Hollow Witch", 12500, 18, 125, "", [
+        shot("Purple Magic", 120, 50, 2700), shot("Spooky Sparkle 9000", 100, 80, 1700, effect=("Hallucinating", 3)),
+        shot("Orange Pumpkin Blast", 130, 60, 2100)], 18),
+    # --- the Primeval Jungle
+    "R2 Raptor": ("Raptor", 1800, 10, 68, "g", [
+        shot("Brown Claw", 115, 110, 600, effect=("Bleeding", 1.5)), shot("Feather", 75, 70, 1500)]),
+    "R2 Club Tail": ("Club Tail", 2600, 28, 78, "g", [
+        shot("Small Mossy V", 100, 55, 2000), shot("Bone Proj", 90, 70, 1600)]),
+    "R2 Pterosaur": ("Pterosaur", 1600, 6, 72, "gf", [
+        shot("Deadwater Macaw Feather", 85, 85, 1500), shot("Feather", 100, 60, 1900)]),
+    "R2 Tyrant King": ("The Tyrant King", 15000, 24, 145, "", [
+        shot("Brown Claw", 160, 110, 800, size=140, effect=("Bleeding", 2)), shot("Sound Wave", 115, 60, 2300, multi=True),
+        shot("Bone Proj", 110, 70, 2000)], 19),
+    "R2 Horned Elder": ("The Horned Elder", 15000, 30, 140, "", [
+        shot("Slag Boulder", 140, 50, 2500, size=120), shot("Bone Proj", 120, 80, 1600, effect=("Armor Broken", 2)),
+        shot("Leaf Twirl", 100, 45, 2900)], 18),
     # --- the camps (BehaviorDb.Realm2Camps.cs): a boss each, a quest, and those round it
     "R2 Haunted Piano": ("Haunted Piano", 7000, 10, 100, "s", [
         shot("Harp Notes Small", 45, 50, 2400), shot("Harp Notes Large", 70, 75, 1600),
@@ -820,6 +894,21 @@ MOBS = {
     "Herald's Sarcophagus": ("Frozen Sarcophagus", 6000, 0, 130, "es", [shot("Tomb Snowflake", 80, 45, 1800)]),
     "Herald's Dead": ("Barrow Dead", 3000, 15, 100, "e", [
         shot("Rime Shard", 90, 70, 1500, effect=("Slowed", 1.5))]),
+    # the Plague Doctor, his cures (worse than what they're for) and the rats that come for what's spilt
+    "Plague Doctor": ("The Plague Doctor", 60000, 28, 150, "e", [
+        shot("Poison Fireball", 140, 80, 1700), shot("Green Gas", 100, 32, 3600, effect=("Sick", 2)),
+        shot("Acid Bubble Large", 120, 55, 2600), shot("Blood Proj", 110, 70, 2000, effect=("Bleeding", 2))], 20),
+    "Plague Cure": ("The Doctor's Cure", 4500, 10, 85, "es", [shot("Acid Bubble", 85, 45, 2100)]),
+    "Spilt Cure": ("Spilt Cure", 1000, 0, 80, "es", []),
+    # the Possessed Pumpkin and the small ones round it, which wake when it does
+    "Possessed Pumpkin": ("The Possessed Pumpkin", 60000, 32, 155, "e", [
+        shot("Pumpkin", 150, 60, 2400, size=130), shot("Flame Breath", 110, 75, 1500), shot("Orange Pumpkin Blast", 120, 48, 3200),
+        shot("Orange Pumpkin Wave", 130, 55, 2400, multi=True)], 20),
+    "Possessed Pumpkinling": ("Pumpkinling", 3000, 12, 75, "e", [shot("Orange Pumpkin Blast", 85, 70, 1400)]),
+    # the Ancient Kaiju: claws, a leap, and the light down its back that comes out of its mouth
+    "Ancient Kaiju": ("The Ancient Kaiju", 65000, 34, 180, "e", [
+        shot("Brown Claw", 150, 90, 1300, size=150), shot("Blue Power Wave", 130, 110, 1500),
+        shot("Colossal Rock", 130, 48, 3000), shot("Blue Star", 100, 60, 2800)], 20),
     # --- the newer gods of the Godlands, from the old myths (both realms: RealmManager's Mountains,
     # BehaviorDb.Godlands.cs)
     # Loki: plays a trick at random, and now and then it backfires
@@ -879,6 +968,9 @@ SOUNDS = {
     "star": ("monster/golems_hit", "monster/golems_death"),
     "blight": ("monster/slimes_hit", "monster/slimes_death"),
     "frost": ("monster/mummies_hit", "monster/mummies_death"),
+    "plague": ("monster/zombies_hit", "monster/zombies_death"),
+    "hollow": ("monster/ghosts_hit", "monster/ghosts_death"),
+    "primal": ("monster/lizard_god_hit", "monster/lizard_god_death"),
     # the camps
     "guard": ("monster/stone_walls_hit", "monster/stone_walls_death"),
     "tavern": ("monster/pirates_hit", "monster/pirates_death"),
@@ -895,6 +987,18 @@ PORTAL_ID = "Realm2"            # /spawn realm2 finds it by name
 BEACON_ID = "R2 Waystone Beacon"
 TOWER_XML = [os.path.join(XML_DIR, "prod", "EmbeddedData_EncountersCXML.xml"),
              os.path.join(CLIENT, "prod", "xmls", "Encounters.xml")]
+# pets and an ally drawn as a land's small monster, in XML of their own: each points at that monster's
+# 16x16 picture, which is kept on the sheet for it even where the monster itself is drawn at 32x32 now
+PERMAPETS_XML = [os.path.join(XML_DIR, "prod", "EmbeddedData_PermapetsCXML.xml"),
+                 os.path.join(CLIENT, "prod", "xmls", "Permapets.xml")]
+ITEMS_XML = [os.path.join(XML_DIR, "custom", "CustomItems.xml"),
+             os.path.join(CLIENT, "custom", "xmls", "CustomItems.xml")]
+LOOKALIKES = [(PERMAPETS_XML, oid + suffix, like) for oid, like in (
+                  ("Abyssal Krakenling", "R2 Abyssal Kraken"), ("Ember Matriarch", "R2 Wyrm Matriarch"),
+                  ("Kitsune Spirit", "R2 Kitsune Spirit"), ("Jade Golem", "R2 Jade Golem"),
+                  ("Ember Wyrmling", "R2 Ember Wyrm"), ("Oni Warlord", "R2 Oni Warlord"),
+                  ("Lantern Wisp", "R2 Lantern Wisp")) for suffix in ("", " Generator")] + \
+             [(ITEMS_XML, "Blight Mother Ally%s Summon" % kind, "Blight Mother") for kind in ("", " Forged", " Forged Bond")]
 # the eleven lands, in the order their gems go round the portal's arch
 LANDS = ["cube", "penta", "lost", "hermit", "ship", "sphinx", "skull", "garden", "dragon", "kingdom", "bees"]
 PORTAL_NAME = "Realm 2"
@@ -1115,7 +1219,7 @@ def build(preview=None):
         objects.append(o)
 
     # solid scenery, painted floors, and what fills the tiles round a big model
-    for part in (camp_scenery, guards32, land_scenery):
+    for part in (camp_scenery, guards32, land_scenery, land_scenery2):
         objects += solid_scenery(types, (models128, floors128), part.MODELS, part.FLOORS)
     o = ET.Element("Object", {"type": types.get("objects", BLOCKER), "id": BLOCKER})
     sub(o, "Class", "GameObject")
@@ -1145,7 +1249,8 @@ def build(preview=None):
             img = img.crop((0, 0, img.width, cell))
         pictures[name] = (cell, img)
 
-    for part in (camps32, guards32, lands32, lands32b):
+    small = dict(pictures)          # before the big ones take their names (LOOKALIKES)
+    for part in (camps32, guards32, lands32, lands32b, lands32c):
         for name, (area, draw) in part.SPRITES.items():
             pictures[name] = (32, big.strip(draw))
             AREAS[name] = area
@@ -1256,6 +1361,13 @@ def build(preview=None):
     corpse = env16.add(art16.tower_corpse())
     retexture_tower(tower, corpse)
 
+    # the pets and the ally that look like a small monster
+    cells = {}
+    for paths, oid, like in LOOKALIKES:
+        if like not in cells:
+            cells[like] = chars16.add(small[like][1])
+        point_at(paths, oid, cells[like])
+
     # the key
     o = ET.Element("Object", {"type": types.get("objects", KEY_ID), "id": KEY_ID})
     sub(o, "Class", "Equipment")
@@ -1315,6 +1427,20 @@ def retexture_tower(frames, corpse):
             t = re.search(r'\s*<Texture>.*?</Texture>', body, re.S)
             body = body[:t.start()] + nl + nl.join(lines) + body[t.end():]
             text = text[:m.start(2)] + body + text[m.end(2):]
+        with open(path, "w", encoding="iso-8859-1", newline="") as f:
+            f.write(text)
+
+
+def point_at(paths, oid, index):
+    """An object's animated picture in another XML (server's and client's), pointed at this cell of
+    the 16x16 monsters' sheet."""
+    for path in paths:
+        with open(path, encoding="iso-8859-1", newline="") as f:
+            text = f.read()
+        text, n = re.subn(r'(<Object type="[^"]+" id="%s">(?:(?!</Object>).)*?<File>%s</File>\s*<Index>)[^<]*' % (
+            re.escape(oid), CHARS16[0]), lambda m: m.group(1) + str(index), text, flags=re.S)
+        if n != 1:
+            raise SystemExit("%s: no %s drawn from %s" % (path, oid, CHARS16[0]))
         with open(path, "w", encoding="iso-8859-1", newline="") as f:
             f.write(text)
 
