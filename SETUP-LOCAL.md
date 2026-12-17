@@ -754,6 +754,23 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **The Realm Pass's Emberwake and Starfall** (2026-12-15, 2.7.6; `pass.json`, `Shared/pass/`,
+  `PassTracker.cs`, the Rust client's `pass.rs` and `auras.rs`): January's and February's seasons,
+  each with four Gilded skins (tiers 1, 10, 22, 60) and a season pet (tier 56).
+  - A season may set its own `xpPerTier` (Emberwake 1,500, Starfall 1,350: about 2,900 XP a day to
+    finish, as Frostfall's 2,000); set it before the season starts (`PassData.TierCost`).
+  - When a season ends, `PassBook` pays what was reached and not claimed, at the old season's cost,
+    and keeps a summary in the `pass` JSON (`ended`) for the new season's opening, until the client
+    says it was seen (`PassAct` 8). It happens to players online too, with no relog; unlocking is
+    refused for 10 s after it (`PassCode.SeasonChanged`). In the last 7 days `PASS_DATA` carries the
+    next season (the Coming next tab) and the Nexus reminds once a day.
+  - Skins: a standing drawing each way in `tools/pass_skins/emberwake.py` or `starfall.py`, posed by
+    `rig.py` (the First White Star's way), each with a weapon class of its own there that draws its
+    wind-up and blow; run `tools/draw_pass_skins.py`. A new skin needs a `SkinLook` in `auras.rs`
+    and a line in `SKIN_TEXT` (`tools/wiki_pass.py`).
+  - Pets: `tools/draw_season_pets.py` (`SeasonPets16x16.png`, both `SeasonPets.xml`); `<SeasonPet/>`
+    (`Item.SeasonPet`) marks them as the pass's prizes and keeps them out of mystery boxes.
+
 - **The White Star Monument** (2026-12-14, 2.7.5; `tools/build_white_star_monument.py`,
   `tools/build_nexus_islands.py` `WHITE_STAR`, the Rust client's `monument.rs`): a statue of Shoop
   (account 451), the first player to reach the white star (every class quest of every class), in
@@ -772,7 +789,9 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   The Hall of Champions' statues now face out (`Sprites::front_row`): they showed the champions'
   backs before.
   `NexusPlaces` marks it on the minimap (class `Monument`). Another monument is another object of
-  that class with its own name.
+  that class with its own name. Moved back to (159, 97), halfway between the leaderboards (the Crucible's now at (156, 92)), on 2026-12-15 (2.7.6): the leaderboards'
+  cards float over the world and covered it at the default camera angle, so keep them five squares
+  from it; the weapon racks behind it went to the court's west edge.
 - **Exclusive skins, and the First White Star** (2026-12-15, 2.7.5; `tools/draw_white_star_skin.py`):
   a skin whose XML has `<Exclusive/>` is never sold (`/account/purchaseSkin` and the Armoire
   refuse it) and the Rust client lists it only to accounts that own it; the account server gives
@@ -780,9 +799,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   after `TakeBackGivenSkins`; an account that has it is left alone, so take the tag out before
   taking a skin back by hand). The first: **The First White Star** (0xE2F0, `WhiteStarSkin.xml`
   in both XML folders, sheet `WhiteStarSkin16x16.png` registered as `whiteStarSkin16`), a 16 by
-  16 Paladin skin of the White Star Monument's knight, drawn the Realm Pass skins' way, given to
-  Shoop (account 451); its `<SkinLook>whitestar</SkinLook>` (auras.rs) is a pale light ringed in
-  gold under him and a star glinting over his helm. `bsk-bot --skin <0x type>` makes its new
+  16 Paladin skin of the White Star Monument's knight (its moving frames redone for 2.7.6, posed from parts of the standing drawing; every way
+  he faces strikes two frames wide), given to
+  Shoop (account 451) and, from 2.7.6, Pillow (account 6; `GIVEN_TO` in the tool); its `<SkinLook>whitestar</SkinLook>` (auras.rs) is the
+  white star turning in a ring of gold under him, small stars rising off him and left in his steps. `bsk-bot --skin <0x type>` makes its new
   character in a skin.
 - **The Adept reworked: the arcane quill** (2026-12-12, 2.7.4; `Player.Glyph.cs`,
   `tools/draw_adept.py`, the Rust client's `particles/glyph.rs`): the Adept (0xD251) had a Wizard's
@@ -858,12 +878,17 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `stars.rs` and the class page in `screens.rs`):
   - `DbChar.HardMode` (`hard`), set at creation by CREATE's optional flags byte (bit 0). Trading,
     the Marketplace (`Marketplace.Refusal`) and buying items (`HardModeRules.MayBuy`: but vault chests,
-    guild upgrades and the Backpack) are refused; it takes only from bags tied to it (`Container.BagChar`: its
-    loot, Duat bags and what it drops) and nothing out of storage (`CanTakeFrom`, `InvSwapHandler`,
+    guild upgrades, the Backpack and, since 2.7.6, the Loot Drop Potion) are refused; it takes only from bags tied to it (`Container.BagChar`: its
+    loot, Duat bags and what it drops) and nothing out of storage but what it sealed itself (`CanTakeFrom`, `InvSwapHandler`,
     `InvDropHandler`, `UseItem`, potion storage).
   - What it puts in its own vault chests is sealed (`ItemData.Sealed` = its id), 8 at most
-    (`HardMode.VaultSpace`); nobody takes a sealed item out while that id is in `alive.<account>`,
-    and the seal comes off as it leaves storage. The forge (`ForgeVault.Usable`) and the
+    (`HardMode.VaultSpace`); while that id is in `alive.<account>` nobody takes
+    a sealed item out but that character (`HardModeRules.Own`, since 2.7.6; by a swap into its
+    inventory, not by using it in the chest), and the seal comes off as it leaves storage. Stacks
+    sealed by different characters don't join in the vault (`SealsDiffer`), so a dead one's can't
+    come out as a living one's. `VaultContents` ends with whether each seal is the player's own.
+    One loot boost at a time (2.7.6): an `<LDBoosted/>` item is refused, unspent, while
+    `LDBoostTime` runs (`Player.UseItem`), and `/gear`'s starts it again (`LootBoosts.Started`). The forge (`ForgeVault.Usable`) and the
     Marketplace (`FromVault`) leave them too.
   - Those chests are the vault's Hard Mode section (`HardVault.cs`; `DbAccount.HardVaults`, their
     numbers): `Hard Mode Vault Chest` (0x0513) in the court east of the garden (the map's 28
@@ -1462,6 +1487,19 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   both Mad Lab XMLs): laid out anew each visit; Dr Terrible's rounds and bubble, the vats' hex, and
   the Horrific Creation behind a secret wall that opens once every Tesla Coil is broken, hurt only
   as a pet in a green vat (AGPL-3.0). Our health and loot. World server and client XML.
+- **The Arena's bosses that need their room** (2026-12-16): the Horrific Creation (green vats) and the
+  Nightmare Colony (barrels) can be hurt without them outside `MadLabWorld` and `ParasiteWorld`.
+  `DoomedBattleArena.ClearStuck` ends a wave of which nothing left can be hurt for a minute, and
+  names it in the log as an error.
+- **The Woodland Labyrinth from Exalted Sanctum** (2026-12-15): `WoodlandLabyrinthWorld` lays it out each visit
+  (`WoodlandLayout`, its rooms in `terrain/rooms/WoodlandRooms.cs`): 20 to 26 rooms, the Epic Larva
+  five or six away, a Swarm Tree in a treasure room down a dark passage. The fights are in
+  `BehaviorDb.Woodland.cs` and `WoodlandFights.cs`: each form is raised by the last one's death
+  (`WoodlandNextForm`), her puke is put back as it was when the last dies (`WoodlandClear`), and
+  larvae and moths killed near a boss come back grown (`EvolveOnDeath`). The passages are covered: a
+  ground with `<Roof/>` has its `<Top>` drawn a tile up over whoever is under it (Rust client only;
+  other grounds' tops aren't drawn). Its art is the Crawling Depths' sheets and
+  `tools/draw_woodland.py`'s; `WoodlandLabyrinthTests` checks 40 layouts.
 - **The Magic Woods from Exalted Sanctum** (2026-12-14; `MagicWoodsLayout.cs`,
   `rooms/MagicWoodsRooms.cs`, `MagicWoodsWorld.cs`, `MagicWoodsFights.cs`, `BehaviorDb.MagicWoods.cs`):
   laid out anew each visit, glades of fairies through a forest; every fairy's fight, the Fountain
@@ -3858,7 +3896,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **Name changes cost fame** (`ChooseNameHandler.NAME_CHANGE_FAME`; Rust client `npc::NAME_CHANGE_PRICE`): changing a chosen name costs 50,000 fame (it was 100 gold); the first name stays free. Deploy the world server and the client together, or the old client keeps saying 100 gold.
 - **Joining a started arena** (`World.Invite`, `World.CanEnter`, `Client.Reconnect`, `/summon`, `/visit`): an arena that has started (`ArenaWorld` after its countdown, a `DoomedMinigame` that isn't `Joinable`) only lets admins in, and a refused player used to be disconnected at the Hello ("Invalid Access Permissions"), which is what `/summon` did to a player it brought into a running arena, and `/arena` to anyone after the public game began. Now `Client.Reconnect` checks first for those worlds and says "That game has already started" instead, and `/summon` and `/visit` invite the account into the world for 60 s, which lets it in past `AllowedAccess` (`CanEnter`, used by the Hello as well). Someone brought in mid-game counts as taking part from the next wave, like anyone in the arena then.
 - **Arena votes and chests** (2026-10-28; `DoomedBattleArena` (`Vote`, `CheckNext`, `SpawnWave(count)`, `PlaceChests`), `ArenaPools` (`NextVotesNeeded`, `CombineVotesNeeded`, `CombineDecided`, `MaxCombineAt`, `WavePot`), `ArenaVoteHandler`, `ArenaVotes`, `ArenaChest`, `InvSwapHandler`; Rust client `hud.rs` `draw_arena_votes`, `signs.rs` `arena_chest_sign`; `Arena Chest` 0x4988 in both `CustomObjects.xml`; tests in `source/Tests/ArenaVotesTests.cs`): before the first wave and between waves the players vote. Next (message 119 `ARENA_VOTE` 0, a toggle; GO in chat adds one) cuts the countdown to 3 s once at least half the players want it (`(n + 1) / 2`), once per countdown, and the timer still starts the wave if they don't; a Next that started the game also skips the first wave's own wait. Combine picks (119 with 1-5, kept from break to break) decide how many waves the next fight is: the most k that more than half the players picked at least (no pick counts as 1), at most 5 before wave 30 and from wave 28 at most 2 (`CombineBeforeWave` 30, `LateCombine` 2; since 2026-11-25, when a second Oryx comes while the first lives it spawns at `BesideMiddle`, the floor nearest 8 tiles to one side of the middle, so two Oryxes never share it). A combined fight spawns every one of its waves' minions and bosses at once, counts each wave for quests, and the break after it pays each wave's pot it covered (`_paidWave`), so the fame equals one wave at a time. Clients that send 119 with 255 (the Rust client, on its first `ImminentArenaWave` in a world) get 120 `ARENA_VOTES` whenever the votes change: open, next wave, max and decided combine, the votes needed, starting, and each player's Next and pick. The AIR client and older Rust clients never subscribe and keep GO. Two `ArenaChest`s (8 slots each, nobody's in `BagOwners`, so everyone in that Arena; `Container.KeepsWhenEmpty`, so they don't expunge) stand on the floor nearest two tiles either side of 4 south of the middle (57.5 and 59.5, 66.5). Items move only by `InvSwap` (standing on the chest, as any bag), which refuses soulbound items (`Untradeable`) and Oryx 5's own gear with a message; whatever is left is lost when the Arena closes. `bsk-bot --arena-vote "5;0"` votes at each break and logs the votes. Both sides need redeploying (world server and client).
-- **The Arena's ring and gates** (`DoomedBattleArena`: `FindGates`, `SetGates`, `MoveInside`): the Arena plays on the Admin Arena's map (`Dungeons/Admin Arena.jm`, 124 by 127), not Doomed Realms' 34-tile room (`Doomed/Arena.jm`, deleted): a walled ring with lava inside its walls, four gateways (north, south, east, west), each shut by a pair of Oryx Doors, and the four spawn points outside in a dead forest. The Admin Arena itself keeps the map as it was. When the world is made, the Arena finds the doors, the gateway tiles beside and between them (along the wall, up to the next object), the middle (between the doors: 58, 62) and, by a flood fill from the middle with the gateways shut, the inside. The doors come off, so the gateways look and are open through the countdown. When it ends, the doors go back and `Iinvisible NoWalk` fills the tiles between them, as static tile objects, which both clients collide with. A placed tile object gets a new object id (`SetObject`), because players are only sent tile objects that have one. Anyone outside the inside then (outside, or in a gateway) is teleported to the nearest walkable tile inside that isn't lava, and so is anyone let in later (admins, `/summon`), at most every 2 s. Monsters spawn on floor within 18 tiles of the middle, an Oryx on the middle, and one that leaves the inside is removed, as before. A game doesn't restart, so the gates don't reopen: the portal opens a new Arena. Server only.
+- **The Arena's ring and gates** (`DoomedBattleArena`: `FindGates`, `SetGates`, `MoveInside`): the Arena plays on the Admin Arena's map (`Dungeons/Admin Arena.jm`, 124 by 127), not Doomed Realms' 34-tile room (`Doomed/Arena.jm`, deleted): a walled ring with lava inside its walls, four gateways (north, south, east, west), each shut by a pair of Oryx Doors, and the four spawn points outside in a dead forest. The Admin Arena itself keeps the map as it was. When the world is made, the Arena finds the doors, the gateway tiles beside and between them (along the wall, up to the next object), the middle (between the doors: 58, 62) and, by a flood fill from the middle with the gateways shut, the inside. The doors come off, so the gateways look and are open through the countdown. When it ends, the doors go back and `Iinvisible NoWalk` fills the tiles between them, as static tile objects, which both clients collide with. A placed tile object gets a new object id (`SetObject`), because players are only sent tile objects that have one. Anyone outside the inside then (outside, or in a gateway) is teleported to the nearest walkable tile inside that isn't lava, and so is anyone let in later (admins, `/summon`), at most every 2 s. Monsters spawn on floor within 18 tiles of the middle, an Oryx on the middle, and one that leaves the inside is removed, as before. The corner towers' floors, which lava cuts off, are no part of the ring's floor, and monsters keep out of them unless a player is in one (2026-12-17; `Joined`, `Nook` in `DoomedBattleArena.Lava.cs`). A game doesn't restart, so the gates don't reopen: the portal opens a new Arena. Server only.
 - **Arena countdowns and GO** (`ArenaWorld`, `DoomedBattleArena`, `DoomedMinigame.CutCountdown`, `World.ChatReceived`, now virtual): the rest before wave N lasts `ArenaPools.WaveGapSeconds(N)`, 5 s plus 10 s every 10 waves, at most 20 s (it was 5 s). A player saying "GO" (any case) cuts the running countdown, before a wave or before the game, to 3 s, once per countdown.
 
 - **Trading with the backpack** (`Player.Trade.cs`, `ChangeTradeHandler`, `AcceptTradeMessageHandler`; Rust client `hud.rs`): `TradeStart` lists 20 slots for a player with a backpack (12 without, `Player.TradeSlots`), and a trade puts what you get into your backpack too once the inventory is full. Offers from the client are cut to those slots, with equipment, empty slots and soulbound items left out (`Player.CleanTradeOffer`), in `ChangeTrade` and now `AcceptTrade` too (it took the client's offer as it came). Also fixed: `AcceptTrade` read the second offer with the first one's length, a missing trade target threw, and the partner's item data went through a transaction on the wrong inventory (the player's), so traded items' data could be lost or overwrite the player's; an item given away now takes its data with it. The Rust client shows the backpack as two more rows; older Rust clients show the first 12 and still trade. Deploy the world server and the client together.
@@ -4607,6 +4645,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   every walkable tile reachable from the spawn, the kept stretches) and with `R2_PREVIEW=<folder>`
   writes each map as a picture, with and without eleven event lands drawn in. World server only.
 - **The Black Between: the path before the platform breaks** (2026-12-04): the Mysterious One's survival phases swap: the Black Between at 70% (first, silencing), over the whole platform (`T3 Black` and `T3 Eclipse` out of `T3 Broken`, the Eclipse's veil reaching `PlatformR`), and the Platform Breaks at 40% (last, sickening, after the realm's heal), so the rest of the fight is on the smaller platform. With the platform broken first, the path lit over the burnt rim and left players in the fire when it ended. The path moves 10% slower (363 ms a step).
+- **Swapping weapons while shooting** (2026-12-16; `PlayerShootHandler.cs`, the Rust client's
+  `swaps.rs`): a shot from an item that isn't equipped is passed over rather than disconnecting
+  the player, its bullet id, volley and damage roll used up as for any refused shot. The client
+  keeps a moved item's slots as shown until the server's `InvResult`, as a tick from before it
+  can carry an earlier swap's slots.
 
 ## Classes, minigames and the economy
 

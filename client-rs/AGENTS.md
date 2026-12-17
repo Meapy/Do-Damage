@@ -173,13 +173,14 @@ logs the server's ping and the gaps between NewTicks. Its flags:
   fire, put a temporary `Console.WriteLine` in it and read `build/iso<N>/ws/ws.out`.
 - `--enter "Wine Cellar Portal;;Oryx's Sanctuary Portal"`: take the first portal with each id,
   once each (with `/tq` and `/smite` it walks the Oryx chain).
-- `--vault "put <inv> <chest>;take <chest> <inv>;hardput <inv> <chest>;hardtake <chest> <inv>;movechest <number from 0> <1 Hard Mode, 0 garden>;swap <inv> <inv>;upgrade;buychest [gold];goto x y;wait <s>"`: vault
+- `--vault "put <inv> <chest>;take <chest> <inv>;hardput <inv> <chest>;hardtake <chest> <inv>;movechest <number from 0> <1 Hard Mode, 0 garden>;swap <inv> <inv>;use <inv>;upgrade;buychest [gold];goto x y;wait <s>"`: vault
   moves in turn. In the vault (`--say "/vault"`, with `MSYS_NO_PATHCONV=1` from Git Bash) its
   chests are out of sight of the spawn (47, 75): start with `wait 5;goto 47 62;goto 47 50;goto 47 40`
   or no move ever runs, and for `hardput` and `hardtake` (the vault's first Hard Mode chest, in the
   court to the east) `goto 47 62;goto 47 54;goto 72 54`. `--hard` with `--char new` makes the new character Hard Mode.
   `swap` works in any world, between your own slots (254 and 255 are the health and magic potion
-  stacks: `swap 4 254`); each move logs the server's `InvResult` (0 done, 1 refused).
+  stacks: `swap 4 254`), as does `use` (a refused item answers `InvResult` 1 and says why in chat;
+  one used answers nothing); each move logs the server's `InvResult` (0 done, 1 refused).
 - `--arena-vote "5;0"`: vote at each Arena break (1-5 a combine pick, 0 Next) and log `ArenaVotes`.
 - `--visit-answer yes|no|wait`: answer `/visit` requests, logging each.
 - `--ping "1;3"`: ping those kinds (0 look, 1 danger, 2 go, 3 loot, 4 help) and log every
@@ -208,7 +209,7 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--size WxH` | Open the window at this size (physical pixels) |
 | `--safe l,t,r,b` | With `--touch`: keep those edges clear, as a phone's notch and home bar (`52,0,16,21`: an iPhone sideways, notch on the left) |
 | `--touch` | Play by touch: the touch controls, the phone layout (a window under 560 pixels tall at 100% scaling), the Touch tab, the window's touches as fingers |
-| `--fingers "down@ms:id:x,y;move@ms:id:x,y;up@ms:id:x,y"` | With `--touch`: fingers on the screen, timed as `--mouse-script` is |
+| `--fingers "down@ms:id:x,y;move@ms:id:x,y;up@ms:id:x,y"` | With `--touch`: fingers on the screen, timed as `--mouse-script` is, at the `--shot` picture's pixels (not `--size`'s) |
 | `--look off\|glow\|vivid\|all` | The glow and colours for this run, whatever the options say |
 | `--lang <code>` | Use that language for this run |
 | `--walk-to x,y[;x,y...]` | Walk to world positions in turn |
@@ -221,7 +222,7 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--champions <board>` | Open the Champions board at that board |
 | `--chat <channel>[:text]` | Open the chat box on `all`, `local`, `guild` or `party`, with the text typed in |
 | `--quests <tab>` | Open the quest log at `daily`, `weekly`, `monthly`, `login`, `achievements` or `customize` |
-| `--pass <tab>` | Open the Realm Pass at `rewards`, `earn`, `looks` or `pets` |
+| `--pass <tab>` | Open the Realm Pass at `rewards`, `earn`, `looks`, `pets`, `perks` or `next` (a season's last week). A season's opening covers it until dismissed. `/passadmin time <hours>` moves the pass's clock for the whole server until it restarts; the Christmas Nexus keeps the real one |
 | `--options <tab>` | Open Options at `controls`, `gameplay`, `graphics`, `visuals`, `crosshair`, `sound`, `touch` or `language` |
 | `--effect <type>` | Show that `ShowEffect` type on you every half second (40: a boss's arrival mark, every 1.5 s; 101 and up: the Necromantic, Ascendant and Father looks, `relic::look`, 133 to 138 the ward's; 140 to 148: the halos' forcefields, tier 0 to 8; 2xx: look xx, for the looks from 39 on (281 to 303: the Realmforged items' powers, `particles/realm.rs`; 304 to 308: the Black Between's gear, `particles/between.rs`, every 1.5 s; 309 and 310: Kheperu's end in the Duat, there too; 311 to 317: the Duat's gear, there too, each once through: 311 the cannon's cone, 312 the seal's heart, 313 to 315 a wall rising, struck and falling, 316 the ka stepping out and back, 317 the Stabilizer; 322 to 324: the Azure Tempest Seal's storm, an arc and its thunderclap, 322 the whole storm every 5 s); 243 plays the Vial of Cascading Dusk's whole cascade and 305 the Trinity Trap's whole throw, every 4 s, 309 Kheperu's swell and pop every 6 s, 310 the pop every 3 s) |
 | `--type <text>` | Type into the first NPC prompt, the guild board, the forge's or vault's search, the Marketplace's price or the Scrying Glass's chat |
@@ -245,6 +246,10 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
 
 - **Git Bash:** use `MSYS_NO_PATHCONV=1` and `C:/Users/...` paths for `--credentials` and
   `--shot`: a `/c/Users/...` path stays on the sign-in screen or saves nothing.
+- **A monster that isn't drawn** shows only its shadow and health bar, with nothing in the log (its
+  picture is past the end of its sheet, or the sheet isn't in the manifest): after new art, look for
+  the monsters themselves in a `--shot`. In `tools/gen_rs_manifest.py` an animated sheet's last two
+  sizes are one character's block (56x8 for a row of 8x8), not the whole sheet's.
 - **Window size changes from run to run** (1280x800 without `--size`; `--size 1280x720` gave
   2560x1369 once and 1024x576 on a scaled display): take a `--shot` first and read `--mouse` and
   `--mouse-script` positions off that run's size, or the aim lands off the floor. An ability aimed
@@ -281,7 +286,9 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   with the bot, then read `ArenaProbe:` in `build/iso<N>/ws/logs` (about 25 s a boss). A boss whose
   helpers heal themselves can time out with only those left, as the probe's strikes are weak. For one
   wave, `/arenatest wave <n>;;GO`: the bot stands by the gate, out of sight of the middle, so
-  `--shots` misses a boss there; the client's `--shot` after 48 s shows it.
+  `--shots` misses a boss there; the client's `--shot` after 48 s shows it. Probe any
+  boss in `ArenaRounds.cs` whose fight changes: one that needs something of its dungeon's to be hurt
+  (a vat, a barrel) can't be beaten there.
 - **The Arena's stages:** `--say "/arena;;/god;;/arenatest stage <name>"` (an admin, before the
   game starts) shifts the ring about 10 s after the client starts; the shift takes 6.5 s, so
   `--shot-after 18` catches the title card and 30 the stage formed. Players arrive in the forest
@@ -440,7 +447,7 @@ slot after it (check with `--no-raw`). The old Redis takes one field per `hset`.
   lands, kept until it lifts: the interface (the mouse: a tap clicks, held still for
   `HOLD_MS` it presses, dragged up or down where a list scrolls it scrolls, through
   `wheel_lines`), the move stick (low in the left of the world), the aim (the right of the world)
-  or a button (ability, potions, autofire, menu, chat, ping, fullscreen); on the minimap a
+  or a button (ability, potions, autofire, Nexus, menu, chat, ping, fullscreen); on the minimap a
   sideways drag turns the view and a double tap turns it back; after Ping the next finger is the
   middle button. Windows size themselves with `Layout::window` (or `hud::page::fit`): by touch
   they keep their text readable and scroll like a page when taller than the screen, so a new

@@ -80,6 +80,18 @@ namespace WorldServer.networking.packets.outgoing.pass
         // them unread)
         public List<PassCosmeticInfo> PetEffects = new List<PassCosmeticInfo>();
         public byte PetEffect;
+        // since 2.7.6 (older clients leave the rest unread): this season's prizes; a season just
+        // begun that the player hasn't seen open (PassAct 8 says they have), with how the one before
+        // ended: its name, the tier reached, whether it was Gilded and what it paid at its end; and
+        // the next season's colours and prizes
+        public List<PassRewardInfo> Prizes = new List<PassRewardInfo>();
+        public bool Opening;
+        public string LastName = "";
+        public byte LastTier;
+        public bool LastGilded;
+        public List<PassRewardInfo> LastPaid = new List<PassRewardInfo>();
+        public int NextAccent, NextDark, NextLight;
+        public List<PassRewardInfo> NextPrizes = new List<PassRewardInfo>();
 
         public override MessageId MessageId => MessageId.PASS_DATA;
 
@@ -133,6 +145,16 @@ namespace WorldServer.networking.packets.outgoing.pass
             wtr.Write(ShowTitle);
             WriteCosmetics(wtr, PetEffects);
             wtr.Write(PetEffect);
+            PassRewardInfo.WriteList(wtr, Prizes);
+            wtr.Write(Opening);
+            wtr.WriteUTF16(LastName);
+            wtr.Write(LastTier);
+            wtr.Write(LastGilded);
+            PassRewardInfo.WriteList(wtr, LastPaid);
+            wtr.Write(NextAccent);
+            wtr.Write(NextDark);
+            wtr.Write(NextLight);
+            PassRewardInfo.WriteList(wtr, NextPrizes);
         }
 
         private static void WriteCosmetics(NetworkWriter wtr, List<PassCosmeticInfo> list)

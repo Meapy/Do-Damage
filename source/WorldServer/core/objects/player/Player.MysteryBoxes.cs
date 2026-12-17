@@ -64,7 +64,7 @@ namespace WorldServer.core.objects
         private const double MysteryKeyOryxChance = 0.1;
 
         // What the Mystery Pet Stones give: a pet of these sizes at random (its generator, which
-        // gives the pet when used)
+        // gives the pet when used), but never a Realm Pass season's (Item.SeasonPet)
         private static readonly Dictionary<string, string[]> MysteryPetSizes = new Dictionary<string, string[]>
         {
             ["Mystery Pet Stone (Bronze)"] = new[] { "Tiny", "Small" },
@@ -97,7 +97,7 @@ namespace WorldServer.core.objects
                     ["Mystery Dye (Accessory)"] = Even(items.Where(i => i.ObjectId.EndsWith(" Accessory Dye")))
                 };
                 foreach (var (stone, sizes) in MysteryPetSizes)
-                    boxes[stone] = Even(items.Where(i => i.Consumable && i.ActivateEffects.Any(e =>
+                    boxes[stone] = Even(items.Where(i => i.Consumable && !i.SeasonPet && i.ActivateEffects.Any(e =>
                         e.Effect == ActivateEffects.PermaPet && e.PetSize != null && sizes.Contains(e.PetSize))));
                 foreach (var name in boxes.Where(b => b.Value.Length == 0).Select(b => b.Key).ToList())
                     boxes.Remove(name);

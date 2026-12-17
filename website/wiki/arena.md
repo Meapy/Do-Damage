@@ -42,7 +42,7 @@ stage leaves plenty of floor to fight on: those built over lava keep a broad sto
 middle, with wide roads and isles out from it, and even the last tier's leaves well over a third of
 the ring underfoot. The lava burns monsters as it burns you, so they keep off it and go round by the
 floor; one kept at the edge for a couple of seconds crosses anyway, burning as it goes. Bosses pay
-it no mind.
+it no mind. Nothing goes into the four corner towers past the lava unless a player is in there.
 
 | Waves | Stages |
 |---|---|

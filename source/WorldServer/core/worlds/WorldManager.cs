@@ -248,6 +248,9 @@ namespace WorldServer.core.worlds
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == MadLabWorld.Name:
                     world = new MadLabWorld(GameServer, nextId, worldResource, parent);
                     break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName == WoodlandLabyrinthWorld.Name:
+                    world = new WoodlandLabyrinthWorld(GameServer, nextId, worldResource, parent);
+                    break;
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == ParasiteWorld.Name:
                     world = new ParasiteWorld(GameServer, nextId, worldResource, parent);
                     break;

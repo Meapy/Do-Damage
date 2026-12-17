@@ -58,6 +58,7 @@ mod sprite_editor;
 mod sprites;
 mod stars;
 mod sunset;
+mod swaps;
 mod voidsky;
 mod text;
 mod textedit;
@@ -2515,8 +2516,10 @@ impl App {
             fullscreen: touch::page::can_fullscreen(),
             size: self.settings.touch_size,
             minimap: (controls && lay.card_over().is_none()).then(|| lay.minimap_box()),
+            minimap_end: lay.zoom_under()[0][1] + lay.zoom_under()[0][3],
             card: lay.card_over(),
             safe: lay.safe,
+            nexus: matches!(&self.phase, Phase::Playing(g) if g.map_name() != "Nexus"),
         };
         let out = self.touch.update(now, ctx);
         if let (Some(m), false) = (out.mouse, self.mouse_fixed) {
@@ -2562,6 +2565,7 @@ impl App {
             touch::Control::Health => self.touch_binds.push(Bind::HealthPotion),
             touch::Control::Magic => self.touch_binds.push(Bind::MagicPotion),
             touch::Control::Autofire => self.autofire = !self.autofire,
+            touch::Control::Nexus => self.touch_binds.push(Bind::Nexus),
             touch::Control::Menu => {
                 self.game_menu = !self.game_menu;
                 self.keys.clear();
@@ -3813,6 +3817,7 @@ impl App {
             }
             // The Realm Pass: while open it takes the mouse.
             let mut pass_acts = std::mem::take(&mut self.pass_acts);
+            pass_acts.extend(self.pass.queued());
             if self.pass.open {
                 for (down, pos) in std::mem::take(&mut self.clicks) {
                     if down {
@@ -4510,7 +4515,7 @@ impl App {
                             fame: &game.fame_stats,
                             pet: game.pet_out.as_ref(),
                         };
-                        self.hud.nexus_key = options::key_label(self.settings.key(options::Bind::Nexus));
+                        self.hud.nexus_key = if self.touch.on { String::new() } else { options::key_label(self.settings.key(options::Bind::Nexus)) };
                         self.hud.quests_key = options::key_label(self.settings.key(options::Bind::Quests));
                         self.hud.quests_ready = self.quests.ready();
                         self.hud.pass = self.pass.hud();

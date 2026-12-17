@@ -24,7 +24,7 @@ namespace WorldServer.core.net.handlers
                 return;
 
             var obj = player.World.GetEntity(objectId) as SellableObject;
-            // Hard Mode buys no items but a Backpack: vault chests and the guild's upgrades too
+            // Hard Mode buys no items but Backpacks and Loot Drop Potions: vault chests and the guild's upgrades too
             if (obj != null && player.IsHardMode && !HardModeRules.MayBuy(obj, client.GameServer.Resources.GameData))
             {
                 player.Client.SendPacket(new BuyResultMessage { Result = 1, ResultString = HardModeRules.NoShop });

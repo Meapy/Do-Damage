@@ -12,6 +12,35 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## 2.7.6 (2026-12-17)
+
+### Game
+- **The First White Star's statue stands clear:** it moved back in the Arena court, centred between the Arena's and the Crucible's records, so their signs no longer cover it.
+- **The First White Star skin moves like a champion:** his stone cape is fuller, with folds and a scalloped gold hem, and he marches with his arms swinging and the cape flying, and heaves his greatsword overhead before cutting an arc of golden light. The white star turns in a ring of gold under him, and stars glint where he steps.
+- **Swapping weapons while shooting:** swapping two weapons back and forth as you fired could disconnect you. It no longer does, and the weapon you put away doesn't jump back into your hand for a moment on a slow connection.
+
+### Hard Mode
+- **Take back your own:** a Hard Mode character can take out of the Hard Mode chests what it put in itself. What your other Hard Mode characters sealed stays locked to them.
+- **Loot boosts:** it can buy Loot Drop Potions in the Specials shop, but has one loot boost at a time: another potion or clover can't be used until the first runs out.
+
+### Dungeons
+- **The Woodland Labyrinth, remade:** laid out anew each visit, in autumn colours: 20 to 26 rooms joined by covered passages that hide whoever is in them. The Megamoth Larva pukes pools that burn, then rises as the Mammoth Megamoth, then as the Murderous Megamoth, each with new attacks, and larvae killed near them come back as moths. Down a dark passage a Swarm Tree sleeps, with loot of its own for whoever wakes it.
+- **Invisible monsters fixed:** most of the Deadwater Docks' crew, Bartholomew among them, the Crawling Depths' bigger spiders and two of the Druid's puppets weren't being drawn. They are now.
+
+### Phones and tablets
+- **A big Nexus button:** a round button by your right thumb, over Auto, takes you back to the Nexus. The small one in the bar shows its picture larger, without the keyboard's key.
+
+### Arena
+- **Two bosses that couldn't be beaten:** the Horrific Creation and the Nightmare Colony could only be hurt with their own dungeons' vats and barrels, so a wave with either never ended. In the Arena you can hurt them now, except for a moment as the Creation charges up and between the Colony's phases. And should a wave ever be left with nothing that can be hurt, it ends by itself after a minute.
+- **No more monsters hiding in the corners:** monsters fled the lava into the Arena's four corner towers and stayed there, out of reach. They keep out now, bosses too, unless you go in yourself.
+
+### The Realm Pass
+- **Emberwake and Starfall are ready:** the January season starts on 1 January and February's on 1 February, at midnight UTC, each with 60 tiers of its own, four new skins and a pet.
+- **Eight new skins, each with its own weapon and attack:** the Cinderblade Ronin, the Slagborn Knight, Pyreheart and the Phoenix Reborn in Emberwake; the Stargazer, Voidstep, the Moonlit Huntress and the Living Constellation in Starfall. They walk, wind up and strike in full, with effects that follow them around.
+- **Season pets:** the Cinderling and the Starling, at Gilded tier 56.
+- **Shorter seasons cost less:** a tier takes 1,500 XP in Emberwake and 1,350 in Starfall, down from 2,000.
+- **A season's change is seamless:** the new one opens while you play, and everything you reached but didn't claim is paid to you on the spot. In a season's last week the pass shows what's coming next.
+
 ## 2.7.5 (2026-12-15)
 
 ### Game

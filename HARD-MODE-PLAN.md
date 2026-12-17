@@ -7,8 +7,8 @@ bags drop twice as often, and it earns **Hard Mode marks** that change how the r
 Decisions taken (the owner can still change them):
 
 1. 1.5x applies to **fame at death** (a "Hard Mode" line at the end of the fame bonuses).
-2. **No shops**: a Hard Mode character buys no items, consumables included; the Backpack is the
-   one exception (2026-12-12).
+2. **No shops**: a Hard Mode character buys no items, consumables included, but the Backpack
+   (2026-12-12) and the Loot Drop Potion (2026-12-16), with one loot boost running at a time.
 3. **No "abandon Hard Mode"**: the mode can't be dropped once chosen.
 4. The name is **Hard Mode** everywhere players read it.
 
@@ -29,10 +29,11 @@ Tick a box when it is built and tested.
       loot bags and the bags it drops are tied to it; it takes from and puts into those only.
       No character but it takes from them.
 - [x] Storage: nothing taken out of the vault chests, the vault window, gift chests, the Nexus
-      vault chests, the guild vault or the special chest. Putting in: its own vault chests only.
+      vault chests, the guild vault or the special chest, but what it sealed itself in its own
+      vault chests (since 2026-12-16). Putting in: its own vault chests only.
 - [x] Sealing: an item a Hard Mode character puts in the vault is sealed to it
-      (`ItemData.Sealed = charId`). No character takes a sealed item out while that character
-      lives; once it dies the seal is gone (checked on taking, so nothing scans Redis).
+      (`ItemData.Sealed = charId`). No other character takes a sealed item out while that
+      character lives; once it dies the seal is gone (checked on taking, so nothing scans Redis).
 - [x] The forge and the Enchanter: what it carries only, nothing of the vault, forge storage or
       potion storage (the Realmforge's materials aside); sealed items are safe from other characters'
       forging too.

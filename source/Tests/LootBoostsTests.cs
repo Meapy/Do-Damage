@@ -25,5 +25,15 @@ namespace Tests
         {
             Assert.Equal(0.5, LootBoosts.Total(true, false, 0, 0), 10);
         }
+
+        // They add up, but a Hard Mode character has one at a time: never longer than one lasts.
+        [Fact]
+        public void AHardModeCharacterHasOneAtATime()
+        {
+            Assert.Equal(2_000_000, LootBoosts.Started(200_000, 1_800_000, false));
+            Assert.Equal(1_800_000, LootBoosts.Started(0, 1_800_000, true));
+            Assert.Equal(1_800_000, LootBoosts.Started(200_000, 1_800_000, true));
+            Assert.Equal(3_600_000, LootBoosts.Started(3_600_000, 1_800_000, true));
+        }
     }
 }

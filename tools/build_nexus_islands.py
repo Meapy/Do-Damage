@@ -173,12 +173,14 @@ MEMORIAL = (124, 162)
 COURT = (153, 88, 169, 100)
 # the White Star Monument, where the samurai statue stood: Shoop, the first player to reach the
 # white star, a marble statue on a plinth (a 3D model, tools/build_white_star_monument.py). The
-# plinth is three squares across: the squares round its middle are blocked
-WHITE_STAR = (158, 94)
+# plinth is three squares across: the squares round its middle are blocked. Far back in the court:
+# the leaderboards' cards float over the world, and nearer than five squares they cover the statue
+# at some camera angle (the default one, for the Crucible's)
+WHITE_STAR = (159, 97)                # halfway between the two leaderboards
 SAMURAI = (151, 88)                  # out on the meadow, greeting those who come over the bridge
 HERALD = (166, 92)
 LEADERBOARD = (162, 92)
-CRUCIBLE_LEADERBOARD = (155, 92)     # the Crucible's, west of the monument (far enough that the signs over them don't overlap)
+CRUCIBLE_LEADERBOARD = (156, 92)     # the Crucible's, west of the Arena's (far enough that the signs over them don't overlap)
 # the pet pen east of the court (PetPen.cs): packed earth in a bamboo fence, its gate west towards
 # the Warcaller and the Herald, the Pen Keeper outside it; pets come and go on its floor
 PEN = (174, 89, 188, 99)
@@ -739,8 +741,8 @@ def lay_arena(levels):
             g.place(x, ay0, "NG Nobori Red" if i % 2 == 0 else "NG Nobori Indigo")
     for x, y, lamp in ((ax0, ay1, PAPER), (ax1, ay1, PAPER_L)):
         g.place(x, y, lamp)
-    for x in (ax0 + 2, ax0 + 3):
-        g.place(x, ay1 - 1, "NG Weapon Rack")
+    for y in (ay0 + 7, ay0 + 8):                 # by the west edge, clear of the monument
+        g.place(ax0 + 1, y, "NG Weapon Rack")
     for x in (ax1 - 6, ax1 - 4, ax1 - 2):
         g.place(x, ay1 - 2, "NG Straw Dummy")
     g.place(*LEADERBOARD, "Arena Leaderboard")

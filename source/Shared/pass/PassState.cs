@@ -3,6 +3,18 @@ using Newtonsoft.Json;
 
 namespace Shared.pass
 {
+    // How the season before came out, kept from the moment the next one starts until its player has
+    // seen it open: its key, the season it gave way to, the tier reached, whether it was Gilded, and
+    // what it paid at its end (added up).
+    public sealed class PassEnded
+    {
+        [JsonProperty("s")] public string Key { get; set; }
+        [JsonProperty("to")] public string Into { get; set; }
+        [JsonProperty("t")] public int Tier { get; set; }
+        [JsonProperty("g")] public bool Gilded { get; set; }
+        [JsonProperty("paid")] public List<PassReward> Paid { get; set; } = new List<PassReward>();
+    }
+
     // An account's Realm Pass, kept as JSON in the account's "pass" field (DbAccount.Pass): this
     // season's XP and claims, and the cosmetics the account owns for good (auras, name colours,
     // pet effects). Short names keep it small.
@@ -38,6 +50,11 @@ namespace Shared.pass
         [JsonProperty("past")] public List<string> GildedSeasons { get; set; } = new List<string>();
         // the Gilded pass's [Gilded] chat title turned off (kept from season to season)
         [JsonProperty("notitle")] public bool HideTitle { get; set; }
+
+        // the season before, until the new one has been seen opening (PassBook.Opening)
+        [JsonProperty("ended", NullValueHandling = NullValueHandling.Ignore)] public PassEnded Ended { get; set; }
+        // the day (QuestPeriods.DayKey) the season's end was last mentioned in chat (PassTracker.Remind)
+        [JsonProperty("told")] public int ToldDay { get; set; } = int.MinValue;
 
         public bool FreeTaken(int tier) => (FreeClaimed & (1L << tier)) != 0;
         public bool GildedTaken(int tier) => (GildedClaimed & (1L << tier)) != 0;

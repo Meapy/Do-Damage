@@ -2,7 +2,8 @@
   "_about": [
     "The Realm Pass (Shared/pass/PassData.cs reads this; tools/wiki_pass.py builds the wiki's Realm Pass page from it).",
     "Seasons: 'from' and 'until' are UTC days (yyyy-MM-dd), both included, and mustn't overlap. After the last dated season the 'rotation' runs a calendar month each, round and round ('Frostfall II'...).",
-    "'free' and 'gilded': each of the 'tiers' tiers' rewards on that track ([] for none). A season's claims are kept by its id, so give a new season a new id. Filling a free tier that was empty while its season runs: list it in the season's 'filled' (an empty tier is marked claimed with its Gilded reward; those marks are cleared once). Changing 'xpPerTier' while a season runs: set the season's 'xpPerTierWas' to the old cost, and everyone's XP is scaled to the new one once, so nobody's tier moves.",
+    "'free' and 'gilded': each of the 'tiers' tiers' rewards on that track ([] for none). A season's claims are kept by its id, so give a new season a new id. Filling a free tier that was empty while its season runs: list it in the season's 'filled' (an empty tier is marked claimed with its Gilded reward; those marks are cleared once). Changing 'xpPerTier' while a season runs: set the season's 'xpPerTierWas' to the old cost, and everyone's XP is scaled to the new one once, so nobody's tier moves. A season's own 'xpPerTier' is used instead of the pass's (a shorter season costs less, about 2,900 XP a day to finish); set it before the season starts.",
+    "A season's prizes, which the window shows ahead of it and as it opens: its skins, auras, name colours, pet effects and season pets (items with <SeasonPet/>, tools/draw_season_pets.py).",
     "Rewards: {\"fame\": n} and {\"gold\": n} to the account, {\"item\": \"<id>\", \"count\": n} to the vault's gift chest, {\"skin\": \"<id>\"} a skin (tools/draw_pass_skins.py draws them; one the account has already pays 'repeatFame'), {\"aura\": id}, {\"color\": id}, {\"petFx\": id} (from 'auras', 'colors' and 'petEffects'), {\"slot\": n} character slots.",
     "An aura, name colour or pet effect the account owns already pays 'repeatFame' fame instead. Never renumber one: accounts own them by id (and the Rust client draws auras and pet effects by it: auras.rs, petfx.rs).",
     "'xp': pass XP for each thing (before Momentum). 'pace': every tier by this share of the season; behind it, XP comes 'momentum' percent faster. Past the last tier, every 'bonusXp' is a Wayfarer's Cache: a roll of 'cache' by weight.",
@@ -222,6 +223,7 @@
       "theme": "ember",
       "from": "2027-01-01",
       "until": "2027-01-31",
+      "xpPerTier": 1500,
       "accent": "0xFF8A3D",
       "dark": "0x2A0E08",
       "light": "0xFFE6B8",
@@ -288,7 +290,7 @@
         [ { "item": "Royal Pet Feast" }, { "fame": 750 } ]
       ],
       "gilded": [
-        [ { "item": "Potion of Max Life" }, { "item": "Lucky Clover" } ],
+        [ { "skin": "Cinderblade Ronin" } ],
         [ { "item": "Loot Drop Potion", "count": 2 } ],
         [ { "item": "Elder Pirate Cave Key" } ],
         [ { "item": "Potion of Max Dexterity" } ],
@@ -297,7 +299,7 @@
         [ { "item": "Lucky Clover" } ],
         [ { "gold": 100 } ],
         [ { "item": "Potion of Max Mana" } ],
-        [ { "item": "Elder Jungle Key" } ],
+        [ { "skin": "Slagborn Knight" } ],
         [ { "item": "Potion of Max Attack" } ],
         [ { "item": "Vault Chest Unlocker" } ],
         [ { "item": "Elder Davy Key" } ],
@@ -309,7 +311,7 @@
         [ { "item": "Potion of Max Speed" } ],
         [ { "color": 2 } ],
         [ { "item": "Elder Tomb Key" } ],
-        [ { "item": "Potion of Max Mana" } ],
+        [ { "skin": "Pyreheart" } ],
         [ { "item": "Loot Drop Potion", "count": 3 } ],
         [ { "gold": 100 } ],
         [ { "item": "Elder Shatters Key" } ],
@@ -343,11 +345,11 @@
         [ { "item": "Elder Lost Halls Key" } ],
         [ { "item": "Backpack" } ],
         [ { "item": "Royal Pet Feast", "count": 2 } ],
-        [ { "item": "Skull Shrine Generator" } ],
+        [ { "item": "Cinderling Generator" } ],
         [ { "item": "Potion of Maxy" } ],
         [ { "gold": 150 } ],
         [ { "item": "Growth Tonic" } ],
-        [ { "petFx": 4 }, { "item": "Burning Amulet" }, { "fame": 1500 } ]
+        [ { "skin": "The Phoenix Reborn" }, { "petFx": 4 }, { "item": "Burning Amulet" }, { "fame": 1500 } ]
       ]
     },
     {
@@ -356,6 +358,7 @@
       "theme": "star",
       "from": "2027-02-01",
       "until": "2027-02-28",
+      "xpPerTier": 1350,
       "accent": "0xB89BFF",
       "dark": "0x120A2C",
       "light": "0xF4ECFF",
@@ -422,7 +425,7 @@
         [ { "item": "Royal Pet Feast" }, { "fame": 750 } ]
       ],
       "gilded": [
-        [ { "item": "Potion of Max Mana" }, { "item": "Lucky Clover" } ],
+        [ { "skin": "The Stargazer" } ],
         [ { "item": "Loot Drop Potion", "count": 2 } ],
         [ { "item": "Elder Beach Key" } ],
         [ { "item": "Potion of Max Vitality" } ],
@@ -431,7 +434,7 @@
         [ { "item": "Lucky Clover" } ],
         [ { "gold": 100 } ],
         [ { "item": "Potion of Max Mana" } ],
-        [ { "item": "Elder Ocean Trench Key" } ],
+        [ { "skin": "Voidstep" } ],
         [ { "item": "Potion of Max Wisdom" } ],
         [ { "item": "Vault Chest Unlocker" } ],
         [ { "item": "Elder Undead Lair Key" } ],
@@ -443,7 +446,7 @@
         [ { "item": "Potion of Max Attack" } ],
         [ { "color": 3 } ],
         [ { "item": "Elder Tomb Key" } ],
-        [ { "item": "Potion of Max Mana" } ],
+        [ { "skin": "Moonlit Huntress" } ],
         [ { "item": "Loot Drop Potion", "count": 3 } ],
         [ { "gold": 100 } ],
         [ { "item": "Elder Shatters Key" } ],
@@ -477,11 +480,11 @@
         [ { "item": "Elder Lost Halls Key" } ],
         [ { "item": "Backpack" } ],
         [ { "item": "Royal Pet Feast", "count": 2 } ],
-        [ { "item": "Sphinx Generator" } ],
+        [ { "item": "Starling Generator" } ],
         [ { "item": "Potion of Maxy" } ],
         [ { "gold": 150 } ],
         [ { "item": "Growth Tonic" } ],
-        [ { "petFx": 6 }, { "item": "Burning Amulet" }, { "fame": 1500 } ]
+        [ { "skin": "The Living Constellation" }, { "petFx": 6 }, { "item": "Burning Amulet" }, { "fame": 1500 } ]
       ]
     }
   ],

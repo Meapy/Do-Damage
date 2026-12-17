@@ -523,7 +523,22 @@ LAB_NOTE = ("Laid out anew each visit: rooms of vats, cages and Tesla Coils from
             "lab is broken. It can't be hurt while it walks, fires waves and shock rings, leaps at you and "
             "charges up rings of energy; lure its leap into a green vat and it turns into a pet for a few "
             "seconds, open to hurt, before it runs to a blue vat to wash it off. Its death opens another "
-            "Realm Portal.")
+            "Realm Portal. In the Arena, where there are no vats, it can be hurt except as it starts to charge up.")
+
+LABYRINTH_NOTE = ("Laid out anew each visit: 20 to 26 autumn rooms, the Megamoth Larva's five or six away from "
+                  "where you arrive, entered from the south. Its turrets can't be hurt: walk between their "
+                  "bursts. Three fights in one, each form rising where the last fell, unhurt for three seconds "
+                  "as it goes home. The Megamoth Larva wakes as you come near; at a third of its health it goes home "
+                  "and pukes round itself, and the puke burns whoever stands in it until the Murderous Megamoth "
+                  "dies. The Mammoth Megamoth flies from corner to corner, then in circles, leaving slow shots "
+                  "that stun; at half health it goes home and fires four widening fans, the sides and the "
+                  "corners by turns. The Murderous Megamoth charges you between turning fans, then circles; "
+                  "somewhere between two thirds and a fifth of its health it goes home and sends out slow rings "
+                  "of leaves, which fill the room for ten seconds. Mini Larvae killed near the last two come "
+                  "back as Micro Megamoth Sentinels, and those killed near the Murderous Megamoth as Guardians. A dark "
+                  "passage off one of the rooms leads to the Swarm Tree, harmless until struck: then green stars "
+                  "grow round it, near or far, and burst a second later, while it throws bombs three ways. It has "
+                  "loot of its own and a Realm Portal, and six Sentinels fly out as it falls.")
 
 PARASITE_NOTE = ("Laid out anew each visit: five rooms from where you arrive to the Nightmare Colony's, "
                  "and three chains of rooms off them, one now and then ending in the treasure room with the "
@@ -536,7 +551,8 @@ PARASITE_NOTE = ("Laid out anew each visit: five rooms from where you arrive to 
                  "the start of each until the next barrel; at 90% and 15% the maws beside it pour sweeping "
                  "rays and bombs fall in threes; at 65% and 40% the maws open and rows of shots march down "
                  "from the wall. From its first rays the Support below it throws quieting bombs, the faster "
-                 "the fewer colonies are left. Walking up to an obstacle makes it burst.")
+                 "the fewer colonies are left. Walking up to an obstacle makes it burst. "
+                 "In the Arena, where there are no barrels, it wakes by itself and is shielded only for a second between phases.")
 
 THEATRE_NOTE = ("Laid out anew each visit: a run of seven rooms from where you arrive to the Puppet "
                 "Master's stage, with a dozen more off it, joined by short halls blocked with breakable "
@@ -593,6 +609,7 @@ DUNGEON_FIGHT_NOTES = {
     "The Crawling Depths": CRAWLING_NOTE,
     "Magic Woods": WOODS_NOTE,
     "Mad Lab": LAB_NOTE,
+    "Woodland Labyrinth": LABYRINTH_NOTE,
     "Elder Davy Jones' Locker": LOCKER_NOTE,
     "Elder Lost Halls": "Late in his second life, below two fifths of it, the Elder Marble Colossus goes back to "
                         "the heart of his hall for his Reckoning: wheels of marble turning one way round him, "
@@ -958,6 +975,9 @@ class Gen:
     def gen_pass_seasons(self, used):
         return self.realm_pass.seasons()
 
+    def gen_pass_prizes(self, used):
+        return self.realm_pass.prizes()
+
     def gen_pass_tracks(self, used):
         return self.realm_pass.tracks()
 
@@ -1032,7 +1052,8 @@ class Gen:
             "dungeon_count": len(self.dungeons()),
             **self.resurrection_values(),
             # the pets players can get (the Pets page leaves out the rest)
-            "pet_count": len([p for p in self.d.pets() if self.idx.get(p["item"]) or p["item"] in self.d.bazaar_pets()]),
+            "pet_count": len([p for p in self.d.pets() if self.idx.get(p["item"]) or p["item"] in self.d.bazaar_pets()
+                              or self.realm_pass.pet_source(p["item"])]),
             "pet_bazaar": len(self.d.bazaar_pets() & {p["item"] for p in self.d.pets()}),
             "summon_count": len([s for s in self.d.summons() if "Test" not in self.d.objects[s["item"]]["file"]]),
         }

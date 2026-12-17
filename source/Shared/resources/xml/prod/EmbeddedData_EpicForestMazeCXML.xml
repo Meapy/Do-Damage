@@ -45,59 +45,59 @@
    </Object>
    <Object type="0x703e" id="Woodland Paralyze Turret">
       <Class>Character</Class>
-      <Texture>
-         <File>lofiObjBig</File>
-         <Index>0xfe</Index>
-      </Texture>
+      <AnimatedTexture>
+         <File>crawlingChars8x8</File>
+         <Index>27</Index>
+      </AnimatedTexture>
       <Enemy/>
       <NoMiniMap/>
-      <Size>75</Size>
       <Invincible/>
+      <Size>100</Size>
       <Projectile id="0">
-         <ObjectId>Yellow Energy Shot</ObjectId>
-         <Speed>100</Speed>
+         <ObjectId>Yellow Bark Bolt</ObjectId>
+         <Speed>80</Speed>
          <Damage>80</Damage>
          <LifetimeMS>1000</LifetimeMS>
          <ConditionEffect duration="1.2">Paralyzed</ConditionEffect>
-         <MultiHit/>
+         <MultiHit />
       </Projectile>
    </Object>
    <Object type="0x703f" id="Woodland Silence Turret">
       <Class>Character</Class>
-      <Texture>
-         <File>lofiObjBig</File>
-         <Index>0xff</Index>
-      </Texture>
+      <AnimatedTexture>
+         <File>crawlingChars8x8</File>
+         <Index>26</Index>
+      </AnimatedTexture>
       <Enemy/>
       <NoMiniMap/>
-      <Size>75</Size>
       <Invincible/>
+      <Size>100</Size>
       <Projectile id="0">
-         <ObjectId>Yellow Energy Shot</ObjectId>
-         <Speed>100</Speed>
-         <Damage>120</Damage>
+         <ObjectId>Blue Bark Bolt</ObjectId>
+         <Speed>75</Speed>
+         <Damage>65</Damage>
          <LifetimeMS>1000</LifetimeMS>
-         <ConditionEffect duration="4">Quiet</ConditionEffect>
-         <MultiHit/>
+         <ConditionEffect duration="4">Silenced</ConditionEffect>
+         <MultiHit />
       </Projectile>
    </Object>
    <Object type="0x704a" id="Woodland Weakness Turret">
       <Class>Character</Class>
-      <Texture>
-         <File>lofiObjBig</File>
-         <Index>0x100</Index>
-      </Texture>
+      <AnimatedTexture>
+         <File>crawlingChars8x8</File>
+         <Index>28</Index>
+      </AnimatedTexture>
       <Enemy/>
       <NoMiniMap/>
-      <Size>75</Size>
       <Invincible/>
+      <Size>100</Size>
       <Projectile id="0">
-         <ObjectId>Yellow Energy Shot</ObjectId>
-         <Speed>100</Speed>
-         <Damage>100</Damage>
+         <ObjectId>Green Bark Bolt</ObjectId>
+         <Speed>70</Speed>
+         <Damage>90</Damage>
          <LifetimeMS>1000</LifetimeMS>
          <ConditionEffect duration="5">Weak</ConditionEffect>
-         <MultiHit/>
+         <MultiHit />
       </Projectile>
    </Object>
    <Object type="0x704b" id="Wooland Armor Squirrel">
@@ -105,8 +105,8 @@
       <Enemy/>
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>chars8x8dEncounters</File>
-         <Index>24</Index>
+         <File>crawlingChars8x8</File>
+         <Index>20</Index>
       </AnimatedTexture>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
@@ -115,11 +115,18 @@
       <Exp>97</Exp>
       <Size>110</Size>
       <Projectile id="0">
-         <ObjectId>Blade</ObjectId>
+         <ObjectId>Squirrel Slash</ObjectId>
          <Damage>90</Damage>
          <Speed>75</Speed>
          <LifetimeMS>1000</LifetimeMS>
          <Size>80</Size>
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Blunt Acorn</ObjectId>
+         <Damage>135</Damage>
+         <Speed>55</Speed>
+         <LifetimeMS>2400</LifetimeMS>
+         <Size>90</Size>
       </Projectile>
    </Object>
    <Object type="0x704c" id="Woodland Mini Megamoth">
@@ -127,24 +134,25 @@
       <Enemy/>
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>chars8x8dEncounters</File>
-         <Index>25</Index>
+         <File>crawlingChars8x8</File>
+         <Index>24</Index>
       </AnimatedTexture>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
       <MaxHitPoints>1500</MaxHitPoints>
       <Defense>5</Defense>
       <Exp>0</Exp>
-      <Size>100</Size>
       <Flying/>
       <Z>0.3</Z>
+      <Size>100</Size>
       <Projectile id="0">
-         <ObjectId>Small Moth Bullet</ObjectId>
-         <Damage>80</Damage>
-         <Speed>90</Speed>
-         <LifetimeMS>1000</LifetimeMS>
-         <Size>90</Size>
-         <ConditionEffect duration="0.8">Confused</ConditionEffect>
+         <ObjectId>Bright Autumn Glaive</ObjectId>
+         <Damage>100</Damage>
+         <Speed>50</Speed>
+         <LifetimeMS>1400</LifetimeMS>
+         <Size>70</Size>
+         <MultiHit />
+         <ConditionEffect duration="1.4">Unstable</ConditionEffect>
       </Projectile>
    </Object>
    <Object type="0x704d" id="Woodland Ultimate Squirrel">
@@ -152,22 +160,22 @@
       <Enemy/>
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>chars16x16dEncounters2</File>
-         <Index>61</Index>
+         <File>crawlingChars16x16</File>
+         <Index>14</Index>
       </AnimatedTexture>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
       <MaxHitPoints>10000</MaxHitPoints>
       <Defense>6</Defense>
-      <Size>120</Size>
       <TrackLoot/>
+      <Size>120</Size>
       <Projectile id="0">
          <ObjectId>Fire Acorn</ObjectId>
          <Damage>175</Damage>
          <Speed>75</Speed>
          <LifetimeMS>1300</LifetimeMS>
          <Size>90</Size>
-         <ParticleTrail/>
+         <ParticleTrail />
       </Projectile>
    </Object>
    <Object type="0x704e" id="Woodland Goblin Mage">
@@ -175,8 +183,8 @@
       <Enemy/>
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>chars8x8dEncounters</File>
-         <Index>26</Index>
+         <File>crawlingChars8x8</File>
+         <Index>22</Index>
       </AnimatedTexture>
       <HitSound>monster/cave_pirates_hit</HitSound>
       <DeathSound>monster/dark_elves_death</DeathSound>
@@ -185,9 +193,9 @@
       <Exp>75</Exp>
       <Size>120</Size>
       <Projectile id="0">
-         <ObjectId>Leaf Magic</ObjectId>
-         <Speed>100</Speed>
-         <Damage>85</Damage>
+         <ObjectId>Bright Leaf Magic</ObjectId>
+         <Speed>95</Speed>
+         <Damage>95</Damage>
          <LifetimeMS>1200</LifetimeMS>
          <Amplitude>0.1</Amplitude>
          <Frequency>6</Frequency>
@@ -199,8 +207,8 @@
       <Enemy/>
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>chars8x8dEncounters</File>
-         <Index>27</Index>
+         <File>crawlingChars8x8</File>
+         <Index>21</Index>
       </AnimatedTexture>
       <HitSound>monster/cave_pirates_hit</HitSound>
       <DeathSound>monster/dark_elves_death</DeathSound>
@@ -209,11 +217,31 @@
       <Exp>97</Exp>
       <Size>120</Size>
       <Projectile id="0">
-         <ObjectId>Blade</ObjectId>
+         <ObjectId>Bruiser Slice</ObjectId>
+         <Damage>100</Damage>
+         <Speed>40</Speed>
+         <LifetimeMS>700</LifetimeMS>
+         <Size>90</Size>
+         <Amplitude>1</Amplitude>
+         <Frequency>0.5</Frequency>
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Bruiser Slice</ObjectId>
+         <Damage>100</Damage>
+         <Speed>55</Speed>
+         <LifetimeMS>700</LifetimeMS>
+         <Size>90</Size>
+         <Amplitude>1</Amplitude>
+         <Frequency>0.5</Frequency>
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Bruiser Slice</ObjectId>
          <Damage>100</Damage>
          <Speed>70</Speed>
-         <LifetimeMS>1000</LifetimeMS>
+         <LifetimeMS>700</LifetimeMS>
          <Size>90</Size>
+         <Amplitude>1</Amplitude>
+         <Frequency>0.5</Frequency>
       </Projectile>
    </Object>
    <Object type="0x706b" id="Larva Puke">
@@ -230,25 +258,35 @@
       <Enemy/>
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>chars16x8dEncounters</File>
-         <Index>7</Index>
+         <File>crawlingChars16x16</File>
+         <Index>15</Index>
       </AnimatedTexture>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
-      <MaxHitPoints>45000</MaxHitPoints>
+      <MaxHitPoints>15000</MaxHitPoints>
       <Defense>15</Defense>
       <Exp>19</Exp>
-      <Size>140</Size>
       <StasisImmune/>
       <Quest/>
       <HealthBarBoss/>
+      <Size>140</Size>
+      <ParalyzeImmune/>
+      <StunImmune/>
       <Projectile id="1">
-         <ObjectId>Yellow Energy Shot</ObjectId>
+         <ObjectId>Leaf Twirl</ObjectId>
          <Damage>125</Damage>
          <Speed>60</Speed>
-         <Size>150</Size>
+         <Size>110</Size>
          <LifetimeMS>2000</LifetimeMS>
-         <ConditionEffect duration="2">Blind</ConditionEffect>
+         <MultiHit />
+         <ConditionEffect duration="2">Sick</ConditionEffect>
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Larva Spit</ObjectId>
+         <Damage>105</Damage>
+         <Speed>70</Speed>
+         <LifetimeMS>1000</LifetimeMS>
+         <Size>110</Size>
       </Projectile>
    </Object>
    <Object type="0x706d" id="Epic Mama Megamoth">
@@ -256,48 +294,143 @@
       <Enemy/>
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>chars16x16dEncounters2</File>
-         <Index>62</Index>
+         <File>crawlingChars16x16</File>
+         <Index>16</Index>
       </AnimatedTexture>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
-      <MaxHitPoints>45000</MaxHitPoints>
+      <MaxHitPoints>20000</MaxHitPoints>
       <Defense>15</Defense>
       <Exp>19</Exp>
-      <Size>140</Size>
       <StasisImmune/>
       <Quest/>
       <HealthBarBoss/>
       <Flying/>
       <Z>0.2</Z>
+      <Size>140</Size>
+      <ParalyzeImmune/>
+      <StunImmune/>
       <Projectile id="0">
-         <ObjectId>Moth Dust</ObjectId>
-         <Damage>125</Damage>
+         <ObjectId>Green Twirl</ObjectId>
+         <Damage>110</Damage>
          <Speed>70</Speed>
          <LifetimeMS>2000</LifetimeMS>
          <Size>90</Size>
-         <ConditionEffect duration="3">Quiet</ConditionEffect>
+         <MultiHit />
+         <ArmorPiercing />
+         <ConditionEffect duration="2">Stunned</ConditionEffect>
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Green Twirl</ObjectId>
+         <Damage>110</Damage>
+         <Speed>5</Speed>
+         <LifetimeMS>3500</LifetimeMS>
+         <Size>90</Size>
+         <MultiHit />
+         <ArmorPiercing />
+         <ConditionEffect duration="2">Stunned</ConditionEffect>
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Bright Leaf Magic</ObjectId>
+         <Speed>60</Speed>
+         <Damage>150</Damage>
+         <Size>150</Size>
+         <LifetimeMS>1600</LifetimeMS>
+         <MultiHit />
+         <Amplitude>2.8</Amplitude>
+         <Frequency>0.5</Frequency>
+      </Projectile>
+      <Projectile id="3">
+         <ObjectId>Bright Leaf Magic</ObjectId>
+         <Speed>60</Speed>
+         <Damage>150</Damage>
+         <Size>140</Size>
+         <LifetimeMS>1400</LifetimeMS>
+         <MultiHit />
+         <Amplitude>2.8</Amplitude>
+         <Frequency>0.5</Frequency>
+      </Projectile>
+      <Projectile id="4">
+         <ObjectId>Bright Leaf Magic</ObjectId>
+         <Speed>60</Speed>
+         <Damage>150</Damage>
+         <Size>130</Size>
+         <LifetimeMS>1200</LifetimeMS>
+         <MultiHit />
+         <Amplitude>2.8</Amplitude>
+         <Frequency>0.5</Frequency>
+      </Projectile>
+      <Projectile id="5">
+         <ObjectId>Bright Leaf Magic</ObjectId>
+         <Speed>60</Speed>
+         <Damage>150</Damage>
+         <Size>120</Size>
+         <LifetimeMS>1000</LifetimeMS>
+         <MultiHit />
+         <Amplitude>2.8</Amplitude>
+         <Frequency>0.5</Frequency>
+      </Projectile>
+      <Projectile id="6">
+         <ObjectId>Bright Leaf Magic</ObjectId>
+         <Speed>60</Speed>
+         <Damage>150</Damage>
+         <Size>110</Size>
+         <LifetimeMS>800</LifetimeMS>
+         <MultiHit />
+         <Amplitude>2.8</Amplitude>
+         <Frequency>0.5</Frequency>
+      </Projectile>
+      <Projectile id="7">
+         <ObjectId>Bright Leaf Magic</ObjectId>
+         <Speed>60</Speed>
+         <Damage>150</Damage>
+         <Size>100</Size>
+         <LifetimeMS>600</LifetimeMS>
+         <MultiHit />
+         <Amplitude>2.8</Amplitude>
+         <Frequency>0.5</Frequency>
+      </Projectile>
+      <Projectile id="8">
+         <ObjectId>Larva Fluid</ObjectId>
+         <Damage>100</Damage>
+         <Speed>80</Speed>
+         <LifetimeMS>2000</LifetimeMS>
+         <Size>125</Size>
+         <MultiHit />
+         <ArmorPiercing />
+         <Wavy />
       </Projectile>
    </Object>
    <Object type="0x706e" id="Mini Larva">
       <Enemy/>
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>chars16x8dEncounters</File>
-         <Index>9</Index>
+         <File>crawlingChars8x8</File>
+         <Index>23</Index>
       </AnimatedTexture>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
       <MaxHitPoints>1500</MaxHitPoints>
       <Defense>5</Defense>
       <Exp>0</Exp>
-      <Size>50</Size>
+      <MinSize>50</MinSize>
+      <MaxSize>75</MaxSize>
+      <SizeStep>5</SizeStep>
       <Projectile id="0">
-         <ObjectId>Dragon Attack Blue Bullet</ObjectId>
+         <ObjectId>Larva Spit</ObjectId>
          <Damage>80</Damage>
-         <Speed>90</Speed>
+         <Speed>55</Speed>
+         <LifetimeMS>1100</LifetimeMS>
+         <Size>70</Size>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Larva Ooze</ObjectId>
+         <Damage>20</Damage>
+         <Speed>20</Speed>
+         <LifetimeMS>300</LifetimeMS>
          <Size>50</Size>
-         <LifetimeMS>1000</LifetimeMS>
+         <ArmorPiercing />
       </Projectile>
    </Object>
    <Object type="0x707b" id="Murderous Megamoth">
@@ -305,15 +438,14 @@
       <Enemy/>
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>chars16x16dEncounters2</File>
-         <Index>67</Index>
+         <File>crawlingChars16x16</File>
+         <Index>17</Index>
       </AnimatedTexture>
       <HitSound>monster/bats_hit</HitSound>
       <DeathSound>monster/bats_death</DeathSound>
       <MaxHitPoints>30000</MaxHitPoints>
       <Defense>25</Defense>
       <Exp>5000</Exp>
-      <Size>170</Size>
       <EventChestBoss/>
       <TrackLoot/>
       <StasisImmune/>
@@ -322,23 +454,61 @@
       <HealthBarBoss/>
       <Flying/>
       <Z>0.2</Z>
+      <Size>170</Size>
+      <ParalyzeImmune/>
+      <StunImmune/>
       <Projectile id="0">
-         <ObjectId>Fire Boomerang</ObjectId>
+         <ObjectId>Bright Leaf Magic</ObjectId>
          <Damage>125</Damage>
-         <Speed>25</Speed>
-         <Size>75</Size>
-         <LifetimeMS>5000</LifetimeMS>
+         <Speed>80</Speed>
+         <Size>100</Size>
+         <LifetimeMS>3000</LifetimeMS>
          <ConditionEffect duration="3">Quiet</ConditionEffect>
-         <Boomerang/>
-         <MultiHit/>
+         <Boomerang />
+         <MultiHit />
       </Projectile>
       <Projectile id="1">
-         <ObjectId>Yellow Energy Shot</ObjectId>
-         <Damage>125</Damage>
-         <Speed>90</Speed>
+         <ObjectId>Leaf Arrow</ObjectId>
+         <Size>115</Size>
+         <Speed>20</Speed>
+         <Damage>220</Damage>
+         <LifetimeMS>10000</LifetimeMS>
+         <MultiHit />
+         <Wavy />
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Yellow Twirl</ObjectId>
+         <Damage>135</Damage>
+         <Speed>16</Speed>
+         <LifetimeMS>6000</LifetimeMS>
          <Size>100</Size>
-         <LifetimeMS>2000</LifetimeMS>
-         <ConditionEffect duration="3">Weak</ConditionEffect>
+         <MultiHit />
+         <Wavy />
+      </Projectile>
+      <Projectile id="3">
+         <ObjectId>Yellow Twirl</ObjectId>
+         <Damage>135</Damage>
+         <Speed>22</Speed>
+         <LifetimeMS>6000</LifetimeMS>
+         <Size>100</Size>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="4">
+         <ObjectId>Dark Autumn Glaive</ObjectId>
+         <Damage>155</Damage>
+         <LifetimeMS>10000</LifetimeMS>
+         <Magnitude>4</Magnitude>
+         <Parametric />
+         <Size>125</Size>
+      </Projectile>
+      <Projectile id="5">
+         <ObjectId>Green Twirl</ObjectId>
+         <Speed>75</Speed>
+         <Damage>135</Damage>
+         <Size>95</Size>
+         <LifetimeMS>3000</LifetimeMS>
+         <MultiHit />
+         <ArmorPiercing />
       </Projectile>
    </Object>
 </Objects>

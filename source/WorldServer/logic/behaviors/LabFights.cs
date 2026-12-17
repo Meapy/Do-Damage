@@ -434,7 +434,9 @@ namespace WorldServer.logic.behaviors
     // turns (from 60% a stream of blasts too); a player within 9 makes it leap at them, landing in a
     // shock ring. Landing in a green vat it turns into a pet for a while, then runs to a blue vat and
     // comes back. Otherwise it charges up, open to hurt only as it begins: two or three rings of
-    // energy, growing with each, the third a blast ring. Its shots are unhurt between.
+    // energy, growing with each, the third a blast ring. Its shots are unhurt between. Out of the Mad
+    // Lab (the Arena) there are no vats to lure it into, so there it can be hurt all along, but for
+    // the start of each charge until its first ring.
     internal class CreationFight : Behavior
     {
         private const int WaveId = 1, BlastRingId = 6, ShockId = 5, EnergyId = 4, BlastId = 6;
@@ -466,7 +468,7 @@ namespace WorldServer.logic.behaviors
         protected override void OnStateEntry(Entity host, TickTime time, ref object state)
         {
             state = new Fight();
-            LibraryShots.Effect(host, ConditionEffectIndex.Invulnerable, true);
+            Guard(host);
         }
 
         protected override void TickCore(Entity host, TickTime time, ref object state)
@@ -480,8 +482,9 @@ namespace WorldServer.logic.behaviors
             switch (f.Mode)
             {
                 case Mode.Asleep:
-                    if (LabFight.Nearest(host, Wake) == null)
+                    if (InLab(host) && LabFight.Nearest(host, Wake) == null)
                         return;
+                    Guard(host);
                     To(f, Mode.Walk);
                     f.ChargeCool = 0;
                     return;
@@ -569,7 +572,7 @@ namespace WorldServer.logic.behaviors
                 case Mode.Blue:
                     if (f.Ms >= 1200)
                     {
-                        LibraryShots.Effect(host, ConditionEffectIndex.Invulnerable, true);
+                        Guard(host);
                         host.AltTextureIndex = 0;
                         if (p != null)
                             LabFight.Aim(host, WaveId, p, 3, 25);
@@ -581,6 +584,11 @@ namespace WorldServer.logic.behaviors
                     return;
             }
         }
+
+        private static bool InLab(Entity host) => host.World is MadLabWorld;
+
+        private static void Guard(Entity host) =>
+            LibraryShots.Effect(host, ConditionEffectIndex.Invulnerable, InLab(host));
 
         private static void To(Fight f, Mode m)
         {
@@ -687,7 +695,7 @@ namespace WorldServer.logic.behaviors
                     if (f.RingsDone == 1)
                     {
                         LibraryShots.Effect(host, ConditionEffectIndex.Invincible, false);
-                        LibraryShots.Effect(host, ConditionEffectIndex.Invulnerable, true);
+                        Guard(host);
                     }
                     host.AltTextureIndex = 1;
                     if (f.RingsDone == 3)
@@ -702,7 +710,7 @@ namespace WorldServer.logic.behaviors
             {
                 host.AltTextureIndex = 0;
                 LibraryShots.Effect(host, ConditionEffectIndex.Invincible, false);
-                LibraryShots.Effect(host, ConditionEffectIndex.Invulnerable, true);
+                Guard(host);
                 f.ChargeCool = 8000;
                 f.NextAttack = 2000;
                 To(f, Mode.Walk);
@@ -712,7 +720,7 @@ namespace WorldServer.logic.behaviors
         private void BecomePet(Entity host, Fight f)
         {
             LibraryShots.Effect(host, ConditionEffectIndex.Invincible, false);
-            LibraryShots.Effect(host, ConditionEffectIndex.Invulnerable, true);
+            Guard(host);
             host.AltTextureIndex = 2 + Random.Next(6);
             f.Attack = 0;
             To(f, Mode.Pet);

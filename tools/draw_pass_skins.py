@@ -21,6 +21,10 @@ Outputs (generated, don't edit):
 - PassSkins.xml in source/Shared/resources/xml/custom and the client's custom/xmls (the Rust
   client's RS_ONLY_OBJECT_XML): the skin objects, which resources/data/pass.json gives by id
   ({"skin": "Frostcrown Archmage"}).
+Frostfall's three are drawn here. Emberwake's and Starfall's are in tools/pass_skins/emberwake.py
+and starfall.py, drawn standing and posed for every other frame by rig.py, as the First White Star
+is (tools/draw_white_star_skin.py): new skins go that way.
+
 Type codes are kept stable in tools/pass_skins/types.json (0xE100 on). Needs Pillow.
 `--preview` also saves the sheet as the game draws it (black outline, 8 times bigger).
 """
@@ -30,6 +34,9 @@ import sys
 import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageFilter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pass_skins import emberwake, rig, starfall  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets")
@@ -400,12 +407,13 @@ AURORA = {
     },
 }
 
-# name, drawing, and the look the Rust client gives it (auras.rs: its particles)
+# name, drawing, and the look the Rust client gives it (auras.rs: its particles): Frostfall's, then
+# the later seasons' (tools/pass_skins/). New ones go at the end: a skin's place is its sheet index
 SKINS = [
     ("Frostcrown Archmage", ARCHMAGE, "archmage"),
     ("Winterguard", WINTERGUARD, "winterguard"),
     ("Aurora Ranger", AURORA, "aurora"),
-]
+] + emberwake.SKINS + starfall.SKINS
 
 
 def grid(rows, width=CELL):
@@ -425,8 +433,11 @@ def put(g, parts):
                 g[y][px] = ch
 
 
-def shade(g):
-    """The text drawn: each material lit from above and the left, shadowed below and right."""
+def shade(g, materials=None, glows=None):
+    """The text drawn: each material lit from above and the left, shadowed below and right. A skin
+    may bring its own `materials` (over the shared ones) and `glows` (instead of them)."""
+    materials = {**MATERIALS, **(materials or {})}
+    glows = GLOWS if glows is None else glows
     h, w = len(g), len(g[0])
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
 
@@ -438,11 +449,11 @@ def shade(g):
             ch = g[y][x]
             if ch == ".":
                 continue
-            if ch in GLOWS:
-                img.putpixel((x, y), GLOWS[ch] + (255,))
+            if ch in glows:
+                img.putpixel((x, y), glows[ch] + (255,))
                 continue
             m = ch.lower()
-            ramp = MATERIALS[m]
+            ramp = materials[m]
 
             def out(dx, dy):
                 return at(x + dx, y + dy).lower() != m
@@ -465,6 +476,8 @@ def stepped(rows, legs):
 
 def block(skin):
     """A skin's 112 by 48 block: its three rows of seven frames."""
+    if isinstance(skin, rig.Skin):
+        return skin.block()
     out = Image.new("RGBA", (CELL * 7, CELL * 3), (0, 0, 0, 0))
     for r, way in enumerate(("right", "down", "up")):
         d = skin[way]
@@ -474,7 +487,7 @@ def block(skin):
         def draw(rows, parts, wide=False):
             g = grid(rows, CELL * 2 if wide else CELL)
             put(g, parts)
-            return shade(g)
+            return shade(g, skin.get("materials"), skin.get("glows"))
 
         # a skin may hold its weapon differently on each step (`step_holds`, one parts list a
         # step: the Megalodon's trident bobbing, tools/draw_sharklord.py); else as it stands
@@ -539,7 +552,7 @@ def main():
         at = sub(o, "AnimatedTexture")
         sub(at, "File", SHEET_NAME)
         sub(at, "Index", i)
-        sub(o, "PlayerClassType", "0x%04x" % skin["class"])
+        sub(o, "PlayerClassType", "0x%04x" % (skin.cls if isinstance(skin, rig.Skin) else skin["class"]))
         sub(o, "UnlockLevel", 0)
         sub(o, "Size", SIZE)
         # only the Realm Pass gives it, never sold (the account server checks); the Rust client

@@ -47,11 +47,12 @@ namespace WorldServer.core.net.handlers
                     break;
                 }
 
-            if (slot == -1)
-            {
-                client.Disconnect("Attempting to shoot a item that they dont have", true);
-                return;
-            }
+            // not equipped: the client fired before it heard of its last swap (two weapons swapped
+            // back and forth while shooting, or a swap refused here). The shot is passed over like
+            // any other refused one, below, so the bullet ids, volleys and rolls stay in step.
+            var equipped = slot != -1;
+            if (!equipped)
+                slot = item.SlotType == player.SlotTypes[1] ? 1 : 0;
 
             // an item that shoots nothing here: a client from before the item changed. Its shot is
             // passed over, and its bullet ids stay in step
@@ -80,6 +81,15 @@ namespace WorldServer.core.net.handlers
             {
                 while (newBulletId != bulletId)
                     newBulletId = player.GetNextBulletId();
+            }
+
+            if (!equipped)
+            {
+#if DEBUG
+                Log.Warn($"{player.Name} shot a {item.ObjectId} that isn't equipped");
+#endif
+                player.SkipShotRoll(desc);
+                return;
             }
 
             // Rate of fire and projectile count checks; admins are exempt, as they can fire

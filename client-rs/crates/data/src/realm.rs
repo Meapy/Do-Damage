@@ -37,8 +37,8 @@ fn int_of(data: &str, key: &str) -> Option<i32> {
     rest[..end].parse().ok()
 }
 
-/// Sealed in the vault by a Hard Mode character (the server's `ItemData.Sealed`): nobody takes it
-/// out until that character dies.
+/// Sealed in the vault by a Hard Mode character (the server's `ItemData.Sealed`): nobody else
+/// takes it out until that character dies.
 pub fn sealed(data: &str) -> bool {
     int_of(data, "Sealed").is_some()
 }

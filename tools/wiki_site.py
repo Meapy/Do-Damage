@@ -868,7 +868,8 @@ class Wiki:
             for p in group:
                 drops = bw.unique([(m, c) for m, c in self.gen.idx.get(p["item"], []) if c and not bw.HIDDEN_MONSTER.search(m)], d)
                 where = "Drops from " + bw.who(d, drops[0][0]) if drops else (
-                    "Nexus Bazaar, %d fame" % self.gen.bazaar[p["item"]][0] if p["item"] in self.gen.bazaar else "")
+                    "Nexus Bazaar, %d fame" % self.gen.bazaar[p["item"]][0] if p["item"] in self.gen.bazaar
+                    else self.gen.realm_pass.pet_source(p["item"]) or "")
                 if not where:
                     continue  # nothing gives it now
                 cards.append('<div class="pet" tabindex="0" data-search="%s">%s<span><b>%s</b><small>%s</small></span>%s</div>' % (

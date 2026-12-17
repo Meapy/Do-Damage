@@ -12,7 +12,8 @@ your tier and the time left.
 
 ## Earning pass XP
 
-Pass XP comes on its own as you play. Each tier takes {{v:pass_tier_xp}} XP.
+Pass XP comes on its own as you play. Each tier takes {{v:pass_tier_xp}}: a
+shorter season asks less of you.
 
 {{gen:pass-xp}}
 
@@ -30,8 +31,17 @@ The Gilded pass also gives perks while it lasts: extra `/visit` trips and `/back
 Crucible climb a day, a saved life in each Arena game, better community goal loot, a community
 goal to **rally** each week, and `/glass off` to keep you out of the Scrying Glass.
 
+## The seasons
+
+Each season starts at midnight UTC on its first day. In the last week of one, the pass has a
+**Coming next** tab with what the next one brings.
+
+{{gen:pass-seasons}}
+
+{{gen:pass-prizes}}
+
 ## Past the last tier
 
 Every {{v:pass_cache_xp}} XP past the last tier fills a **Wayfarer's Cache**, with another reward
-inside. When a season ends, anything you reached but never claimed is paid to you the next time you
-play, and skins, auras and name colours stay yours for good.
+inside. When a season ends, anything you reached but never claimed is paid to you, at once if you're
+playing or the next time you do. Skins, auras, pets and name colours stay yours for good.

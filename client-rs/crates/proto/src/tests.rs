@@ -375,6 +375,11 @@ fn vault_messages_match_vault_contents_handler() {
     assert_eq!(v.hard.unwrap().0, [true, false]);
     let s = &v.seals.unwrap().0[0];
     assert_eq!((s.chest, s.slot, s.class, s.level, s.fame, s.alive), (0, 3, 0x030e, 20, 1234, true));
+    assert!(v.own.is_none());
+    // a newer one still: whether each seal is our character's own
+    body.extend(B::default().i16(1).u8(1).0);
+    let ServerMessage::VaultContents(v) = ServerMessage::decode(115, &body).unwrap() else { panic!() };
+    assert_eq!(v.own.unwrap().0, [true]);
     assert_eq!(ClientMessage::from(VaultChestMove { chest: 2, hard: true }).to_frame(), B::default().i16(2).u8(1).frame(186));
 }
 
@@ -606,6 +611,14 @@ fn pass_messages_match_pass_tracker() {
     let ServerMessage::PassData(d) = ServerMessage::decode(172, &body).unwrap() else { panic!() };
     let fx = d.pet_effects.unwrap();
     assert_eq!((fx[0].id, fx[0].name.as_str(), fx[0].owned, d.pet_effect), (4, "Phoenix Wings", true, Some(4)));
+    assert!(d.opening.is_none() && d.next_prizes.is_none());
+    // and from 2.7.6 the prizes, a season opening with how the last one went, and the next one's
+    let more = reward(B(body).u8(1), 4, 0xE103, 0x0311, "Cinderblade Ronin").u8(1).utf("Frostfall").u8(47).u8(1);
+    let more = reward(more.u8(1), 0, 0, 900, "").i32(0xC9B4FF).i32(0x130F33).i32(0xF1ECFF);
+    let body = reward(more.u8(1), 1, 0xE2A3, 1, "").0;
+    let ServerMessage::PassData(d) = ServerMessage::decode(172, &body).unwrap() else { panic!() };
+    assert_eq!((d.prizes.unwrap()[0].item, d.opening, d.last_name.as_deref(), d.last_tier, d.last_gilded), (0xE103, Some(true), Some("Frostfall"), Some(47), Some(true)));
+    assert_eq!((d.last_paid.unwrap()[0].amount, d.next_accent, d.next_light, d.next_prizes.unwrap()[0].item), (900, Some(0xC9B4FF), Some(0xF1ECFF), 0xE2A3));
     // PassXp.Write and PassResult.Write
     let ServerMessage::PassXp(x) = ServerMessage::decode(173, &B::default().i32(150).u8(0).i32(2_650).u8(2).u8(1).0).unwrap() else { panic!() };
     assert_eq!((x.gained, x.source, x.xp, x.tier, x.momentum), (150, 0, 2_650, 2, true));

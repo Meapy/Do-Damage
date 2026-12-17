@@ -232,21 +232,53 @@
       <Enemy/>
       <Class>Character</Class>
       <Texture>
-         <File>mountainTempleObjects16x16</File>
-         <Index>0x06</Index>
+         <File>woodlandTree32x32</File>
+         <Index>0x00</Index>
       </Texture>
       <MaxHitPoints>16000</MaxHitPoints>
       <TrackLoot/>
       <Defense>20</Defense>
-      <Size>120</Size>
       <HitSound>monster/trees_hit</HitSound>
       <DeathSound>monster/trees_death</DeathSound>
-      <AltTexture id="1">
-         <Texture>
-            <File>mountainTempleObjects16x16</File>
-            <Index>0x35</Index>
-         </Texture>
-      </AltTexture>
+      <Size>130</Size>
+      <StasisImmune/>
+      <ParalyzeImmune/>
+      <StunImmune/>
+      <HealthBarBoss/>
+      <Projectile id="0">
+         <ObjectId>Sharp Green Star</ObjectId>
+         <Size>100</Size>
+         <Speed>0</Speed>
+         <Damage>0</Damage>
+         <LifetimeMS>1000</LifetimeMS>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="1">
+         <ObjectId>Sharp Pink Star</ObjectId>
+         <Size>130</Size>
+         <Speed>0</Speed>
+         <Damage>200</Damage>
+         <LifetimeMS>1000</LifetimeMS>
+         <ConditionEffect duration="4">Bleeding</ConditionEffect>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="2">
+         <ObjectId>Sharp Pink Star</ObjectId>
+         <Size>130</Size>
+         <Speed>28</Speed>
+         <Damage>200</Damage>
+         <LifetimeMS>2000</LifetimeMS>
+         <ConditionEffect duration="4">Bleeding</ConditionEffect>
+         <MultiHit />
+      </Projectile>
+      <Projectile id="3">
+         <ObjectId>Dark Leaf Magic</ObjectId>
+         <Damage>200</Damage>
+         <Speed>40</Speed>
+         <Size>150</Size>
+         <LifetimeMS>500</LifetimeMS>
+         <MultiHit />
+      </Projectile>
    </Object>
    <Object type="0x099b" id="Jeebs">
       <Class>Character</Class>

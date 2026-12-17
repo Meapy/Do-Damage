@@ -50,8 +50,8 @@ namespace Shared.database.character.inventory
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public int? Unique { get; set; }
 
-        // put in the vault by a Hard Mode character: its character id. No character takes it out
-        // while that one lives (WorldServer HardModeRules); the seal goes when it's taken after.
+        // put in the vault by a Hard Mode character: its character id. No other character takes
+        // it out while that one lives (WorldServer HardModeRules); the seal goes when it's taken after.
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public int? Sealed { get; set; }
 

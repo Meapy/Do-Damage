@@ -3015,7 +3015,7 @@ fn hard_rules(ui: &mut Ui, r: [f32; 4], s: f32, best: i32, class: &str) {
     let gives = [
         tr("Self-found: no trading, no Marketplace, no shops"),
         tr("Only the bags it finds or drops"),
-        tr("Nothing comes out of the vault"),
+        tr("Takes out of the vault only what it put in"),
         tr("What it puts in the vault is sealed until it dies"),
         tr("One chest of vault space: 8 items"),
         tr("Pets do half as much"),

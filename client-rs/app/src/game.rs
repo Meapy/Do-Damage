@@ -207,6 +207,8 @@ pub struct Game {
     /// A held ability (`MultiPhase`: the ninja stars) whose key is down: its item. Its release
     /// (`release_ability`) throws it.
     held_ability: Option<i32>,
+    /// Our item moves the server hasn't answered yet.
+    swaps: crate::swaps::Swaps,
     /// A teleport just asked for: when, and `next_teleport` before it, put back if the server
     /// refuses it (`teleport_refused`), so a teleport that never happened costs no cooldown.
     teleport_asked: Option<(i32, i32)>,
@@ -549,6 +551,7 @@ impl Game {
             ignored: Default::default(),
             next_teleport: 0,
             held_ability: None,
+            swaps: Default::default(),
             teleport_asked: None,
             keys: Vec::new(),
             gold_sale: None,
@@ -797,6 +800,7 @@ impl Game {
                 self.remember_map();
                 self.maps_entered += 1;
                 self.held_ability = None;
+                self.swaps.clear();
                 // the last world's quest: its id is some other object here (a building, a wall),
                 // whose picture the quest arrow drew at the view's edge until a new quest came
                 self.quest = None;
@@ -1128,7 +1132,7 @@ impl Game {
                 world.apply_update(u, data, now);
             }
             ServerMessage::NewTick(t) => {
-                world.apply_new_tick(t, now);
+                self.swaps.apply_new_tick(world, t, now);
                 // Player.levelUp: our level went up.
                 let level = world.player().and_then(|p| p.stat_int(crate::hud::stat::LEVEL)).unwrap_or(0);
                 if self.last_level > 0 && level > self.last_level {
@@ -1136,7 +1140,12 @@ impl Game {
                 }
                 self.last_level = level;
             }
-            ServerMessage::InvResult(r) if r.result != 0 => self.sounds.push(("error".into(), 1.0, false)),
+            ServerMessage::InvResult(r) => {
+                self.swaps.answered();
+                if r.result != 0 {
+                    self.sounds.push(("error".into(), 1.0, false));
+                }
+            }
             ServerMessage::PlaySound(p) => {
                 // GameObject.playSound: the object's <Sound id="n">.
                 let name = world.objects.get(&p.owner_id).and_then(|o| data.objects.get(&o.object_type)).and_then(|d| {
@@ -1740,6 +1749,7 @@ impl Game {
             slot_object2: SlotObject { object_id: b.0, slot_id: b.1, object_type: b.2 },
         };
         self.send(msg.into());
+        self.swaps.sent(now, &[(a.0, a.1), (b.0, b.1)]);
         self.predict(a.0, a.1, b.2);
         self.predict(b.0, b.1, a.2);
         self.sounds.push(("inventory_move_item".into(), 1.0, false));
@@ -1768,6 +1778,7 @@ impl Game {
             slot_object2: SlotObject { object_id: id, slot_id: *stack_slot, object_type: -1 },
         };
         self.send(msg.into());
+        self.swaps.sent(now, &[(from.0, from.1)]);
         self.predict(from.0, from.1, -1);
         if let Some(p) = self.world.as_mut().and_then(|w| w.objects.get_mut(&id)) {
             p.stats.insert(count_stat, bsk_proto::StatValue::Int(count + 1));
@@ -1822,6 +1833,7 @@ impl Game {
             return;
         }
         self.send(InvDrop { slot_object: SlotObject { object_id: owner, slot_id: slot, object_type: item } }.into());
+        self.swaps.sent(self.now, &[(owner, slot)]);
         self.predict(owner, slot, -1);
     }
 

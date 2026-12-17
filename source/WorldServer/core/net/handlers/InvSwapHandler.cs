@@ -65,8 +65,8 @@ namespace WorldServer.core.net.handlers
             var conFrom = (IContainer)from;
             var conTo = (IContainer)to;
 
-            // Hard Mode: its own bags only, nothing out of storage, and a sealed item stays in it
-            // while its Hard Mode character lives (HardModeRules)
+            // Hard Mode: its own bags only, nothing out of storage but what it put there, and a sealed
+            // item stays in it for everyone else while its character lives (HardModeRules)
             var hardWhy = HardModeRules.CheckSwap(player, from, to, slotFrom, slotTo, out var sealInto);
             if (hardWhy != null)
             {
@@ -226,7 +226,7 @@ namespace WorldServer.core.net.handlers
             conDataToTrans[slotTo] = dataFrom;
             conDataFromTrans[slotFrom] = dataTo;
 
-            if (ValidateStackable(dataTo, dataFrom, slotTo, slotFrom))
+            if (ValidateStackable(dataTo, dataFrom, slotTo, slotFrom) && !HardModeRules.SealsDiffer(from, to, dataFrom, dataTo))
             {
                 if (IsSameKindOfItem(itemTo, itemFrom, StackableItems))
                 {
@@ -261,7 +261,8 @@ namespace WorldServer.core.net.handlers
             // Hard Mode: what it puts in its vault is sealed to it; what leaves storage has no seal
             var storageFrom = HardModeRules.IsStorage(from);
             var storageTo = HardModeRules.IsStorage(to);
-            if (sealInto)
+            // (a slot left empty, its stack joined to the other's, has nothing to seal)
+            if (sealInto && (HardModeRules.IsOwnVaultChest(player, to) ? conToTrans[slotTo] : conFromTrans[slotFrom]) != null)
             {
                 if (HardModeRules.IsOwnVaultChest(player, to))
                     conDataToTrans[slotTo] = HardModeRules.Seal(player, conDataToTrans[slotTo]);
@@ -335,6 +336,13 @@ namespace WorldServer.core.net.handlers
             if (!TokenStacks.Of(player.GameServer.Resources.GameData).Join(onto, dropped, out var joined, out var rest))
                 return false;
 
+            // within the vault the joined token keeps its Hard Mode seal, and two characters' don't join
+            var sealFrom = slotFrom < conFrom.Inventory.Data.Length ? conFrom.Inventory.Data[slotFrom] : null;
+            var sealTo = slotTo < conTo.Inventory.Data.Length ? conTo.Inventory.Data[slotTo] : null;
+            if (HardModeRules.SealsDiffer(from, to, sealFrom, sealTo))
+                return false;
+            var keepSeal = HardModeRules.IsStorage(from) && HardModeRules.IsStorage(to) && sealTo?.Sealed != null;
+
             var fromTrans = conFrom.Inventory.CreateTransaction();
             var toTrans = from == to ? fromTrans : conTo.Inventory.CreateTransaction();
             fromTrans[slotFrom] = rest;
@@ -342,11 +350,11 @@ namespace WorldServer.core.net.handlers
             var done = from == to ? Inventory.Execute(fromTrans) : Inventory.Execute(fromTrans, toTrans);
             if (done)
             {
-                // a token carries nothing of its own
+                // a token carries nothing of its own but that seal
                 if (slotFrom < conFrom.Inventory.Data.Length)
-                    conFrom.Inventory.Data[slotFrom] = null;
+                    conFrom.Inventory.Data[slotFrom] = keepSeal && rest != null ? sealFrom : null;
                 if (slotTo < conTo.Inventory.Data.Length)
-                    conTo.Inventory.Data[slotTo] = null;
+                    conTo.Inventory.Data[slotTo] = keepSeal ? sealTo : null;
             }
 
             // the client guessed a swap: put both slots right

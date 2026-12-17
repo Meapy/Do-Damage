@@ -15,6 +15,10 @@ namespace WorldServer.core.worlds.impl.doomed
     // crosses anyway, burning as it goes.
     // Bosses, Empowered bosses and monsters made for hurting ground (ProtectFromGroundDamage) are
     // left alone: their fights are built round the floor as it is.
+    // The four corner towers (their floor and the lava round it) and any other floor lava cuts off
+    // from the middle (on most stages, the gateways' ends) are no refuge: no monster goes in, bosses
+    // too, and one that lands there (a toss, a teleport) makes for the ring's floor. Only a player
+    // standing there lets them follow.
     public sealed partial class DoomedBattleArena
     {
         // how often the lava burns, and how much of a monster's health each time (ignoring defense)
@@ -34,6 +38,57 @@ namespace WorldServer.core.worlds.impl.doomed
 
         private long LavaNow => _time.TotalElapsedMs;
 
+        // how near a player in a nook must be for monsters to be let into it
+        private const float NookReach = 15;
+        // how far round the floor the map itself cuts off (the towers') its lava is the nook's too
+        private const int NookLava = 3;
+        private readonly HashSet<IntPoint> _towers = new HashSet<IntPoint>();
+
+        // the squares of `inside` walked to from the middle without crossing lava
+        public static HashSet<IntPoint> Joined(IntPoint middle, HashSet<IntPoint> inside, Func<IntPoint, bool> burns)
+        {
+            var joined = new HashSet<IntPoint> { middle };
+            var todo = new Queue<IntPoint>(joined);
+            while (todo.Count > 0)
+            {
+                var p = todo.Dequeue();
+                foreach (var (dx, dy) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
+                {
+                    var n = new IntPoint(p.X + dx, p.Y + dy);
+                    if (inside.Contains(n) && !burns(n) && joined.Add(n))
+                        todo.Enqueue(n);
+                }
+            }
+            return joined;
+        }
+
+        // firm ground inside the ring that lava cuts off from the middle
+        private bool CutOff(float x, float y)
+        {
+            var p = new IntPoint((int)x, (int)y);
+            return _inside.Contains(p) && !_ground.Contains(p) && !IsLava(x, y);
+        }
+
+        // the corner towers, from the floor as the map has it (FindGates): what's cut off, and the
+        // lava round it
+        private void FindTowers()
+        {
+            foreach (var p in _inside.Where(p => CutOff(p.X, p.Y)))
+                for (var dy = -NookLava; dy <= NookLava; dy++)
+                    for (var dx = -NookLava; dx <= NookLava; dx++)
+                    {
+                        var q = new IntPoint(p.X + dx, p.Y + dy);
+                        if (dx * dx + dy * dy <= NookLava * NookLava && _inside.Contains(q) && !_ground.Contains(q))
+                            _towers.Add(q);
+                    }
+        }
+
+        private bool Nook(float x, float y) => _towers.Contains(new IntPoint((int)x, (int)y)) || CutOff(x, y);
+
+        // a nook with no player in it near: a monster there is out of the fight
+        private bool Stranded(float x, float y) =>
+            Nook(x, y) && !Players.Values.Any(p => p.DistTo(x, y) <= NookReach && Nook(p.X, p.Y));
+
         private bool Crossing(Enemy e) => _lavaCrossing.TryGetValue(e, out var until) && until > LavaNow;
 
         public static bool LavaProof(Enemy e) =>
@@ -52,10 +107,14 @@ namespace WorldServer.core.worlds.impl.doomed
                 && Burns(desc);
         }
 
-        public override bool MonsterShuns(Enemy e, float x, float y) => _closed && !LavaProof(e) && !Crossing(e) && IsLava(x, y);
+        public override bool MonsterShuns(Enemy e, float x, float y) =>
+            _closed && (!LavaProof(e) && !Crossing(e) && IsLava(x, y) || Stranded(x, y));
 
         public override void MonsterHeldBack(Enemy e)
         {
+            // crossing already: it's a nook that held it, which no waiting opens
+            if (Crossing(e))
+                return;
             var now = LavaNow;
             var first = _lavaHeld.TryGetValue(e, out var held) && now - held.Last <= 400 ? held.First : now;
             if (now - first >= LavaPatienceMs)
@@ -81,10 +140,14 @@ namespace WorldServer.core.worlds.impl.doomed
                 _lavaHeld.Remove(e);
             foreach (var e in _lavaCrossing.Where(c => c.Key.Dead || c.Value <= now).Select(c => c.Key).ToList())
                 _lavaCrossing.Remove(e);
-            foreach (var e in Hostiles.Where(e => !LavaProof(e) && IsLava(e.X, e.Y)).ToList())
+            foreach (var e in Hostiles.ToList())
             {
+                var burning = !LavaProof(e) && IsLava(e.X, e.Y);
+                var stranded = Stranded(e.X, e.Y);
+                if (!burning && !stranded)
+                    continue;
                 // one crossing on purpose goes its own way
-                if (!Crossing(e) && !e.HasConditionEffect(ConditionEffectIndex.Paralyzed) && !e.HasConditionEffect(ConditionEffectIndex.Stasis))
+                if ((stranded || !Crossing(e)) && !e.HasConditionEffect(ConditionEffectIndex.Paralyzed) && !e.HasConditionEffect(ConditionEffectIndex.Stasis))
                 {
                     var to = _floor.Where(f => !IsLava(f.X, f.Y))
                         .DefaultIfEmpty(_middle)
@@ -97,7 +160,7 @@ namespace WorldServer.core.worlds.impl.doomed
                         e.ValidateAndMove(e.X + dx * k, e.Y + dy * k);
                     }
                 }
-                if (!burn)
+                if (!burn || !burning)
                     continue;
                 var from = Players.Values.MinBy(p => (p.X - e.X) * (p.X - e.X) + (p.Y - e.Y) * (p.Y - e.Y));
                 if (from != null)

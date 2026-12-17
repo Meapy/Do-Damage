@@ -28,7 +28,7 @@ namespace WorldServer.core.pass
     public sealed class PassTracker
     {
         // PASS_ACT's kinds
-        public const byte REQUEST = 0, CLAIM = 1, UNLOCK = 2, AURA = 3, COLOR = 4, CACHE = 5, TITLE = 6, PETFX = 7;
+        public const byte REQUEST = 0, CLAIM = 1, UNLOCK = 2, AURA = 3, COLOR = 4, CACHE = 5, TITLE = 6, PETFX = 7, SEEN = 8;
 
         // the relic looks (ShowEffect 41's pos2.y) for a tier reached and the Gilded track bought
         // (the Rust client's particles/relic.rs)
@@ -74,6 +74,8 @@ namespace WorldServer.core.pass
         private bool _dirty;
         private float _saveIn = 30f, _checkIn = 15f;
         private DateTime _lastAct;
+        // when the season changed under a player in the game
+        private DateTime _seasonChanged = DateTime.MinValue;
         private readonly Random _rng = new Random();
 
         public PassTracker(Player player)
@@ -84,6 +86,7 @@ namespace WorldServer.core.pass
             Refresh();
             _player.Aura = Book.WornAura;
             _player.PetEffect = Book.WornPetEffect;
+            Remind();
         }
 
         private bool Connected => _player.Client?.Account == _account;
@@ -96,16 +99,52 @@ namespace WorldServer.core.pass
         {
             var before = Book.State.Season;
             var left = Book.Refresh(QuestTracker.Now, _rng);
-            if (Book.State.Season != before)
-                _dirty = true;
-            if (left.Count == 0 || _account.Guest)
+            if (Book.State.Season == before)
                 return;
-            var old = before == null ? "last season" : Book.DefOf(before)?.Name ?? "last season";
+            _dirty = true;
+            _seasonChanged = DateTime.UtcNow;
+            // what the ended season paid may be their first aura or pet effect, worn at once
+            _player.Aura = Book.WornAura;
+            _player.PetEffect = Book.WornPetEffect;
+            if (before == null || _account.Guest)
+                return;
+            // recorded before anything is paid, so nothing is paid twice
             Save();
-            Pay(left, $"what {old} left unclaimed");
-            _player.SendInfo($"<Realm Pass> {old} has ended: the rewards you had reached and not claimed are yours now.");
-            StaticLogger.Instance.Info($"Realm Pass: {_player.Name} got what {before} left: {string.Join(", ", left)}");
+            var old = Book.Data.NameOf(before) ?? "last season";
+            if (left.Count > 0)
+            {
+                Pay(left, $"what {old} left unclaimed");
+                _player.SendInfo($"<Realm Pass> {old} has ended: the rewards you had reached and not claimed are yours now.");
+                StaticLogger.Instance.Info($"Realm Pass: {_player.Name} got what {before} left: {string.Join(", ", left)}");
+            }
+            if (Book.Active)
+                _player.SendInfo($"<Realm Pass> {Book.Season.Name} has begun: {Book.Data.Tiers} new tiers of rewards. Open your pass to see them.");
         }
+
+        // In the season's last week, once a day as they come to the Nexus: how long is left, and
+        // what comes next.
+        private void Remind()
+        {
+            if (Off || !Book.Active || _player.World is not NexusWorld)
+                return;
+            var now = QuestTracker.Now;
+            var left = Book.Season.EndsAt - now;
+            var today = QuestPeriods.DayKey(now);
+            if (left.TotalDays > LastDays || Book.State.ToldDay == today)
+                return;
+            Book.State.ToldDay = today;
+            _dirty = true;
+            var next = Book.Data.After(now);
+            _player.SendInfo($"<Realm Pass> {Book.Season.Name} ends in {Left(left)}: you're on tier {Book.Tier} of {Book.Data.Tiers}." +
+                (Book.Tier > 0 ? " What you've reached is paid to you even if you don't claim it." : "") +
+                (next != null ? $" {next.Name} follows." : ""));
+        }
+
+        // the season's last days, when its end is talked about and the window shows the next
+        public const int LastDays = 7;
+
+        public static string Left(TimeSpan t) =>
+            t.TotalDays >= 2 ? $"{(int)t.TotalDays} days" : t.TotalHours >= 2 ? $"{(int)t.TotalHours} hours" : $"{Math.Max(1, (int)Math.Ceiling(t.TotalMinutes))} minutes";
 
         // What happened in the game (QuestTracker.Event passes everything on).
         public void Event(in QuestEvent e)
@@ -292,7 +331,8 @@ namespace WorldServer.core.pass
             {
                 if (Off)
                     return (0, 0);
-                Book.Refresh(QuestTracker.Now, _rng);
+                // (not the book's own: what an ended season left must be paid)
+                Refresh();
                 return Book.CommunityBoost;
             }
         }
@@ -312,6 +352,16 @@ namespace WorldServer.core.pass
                 SendData();
                 return;
             }
+            if (kind == SEEN)
+            {
+                // the new season was seen opening: never shown again
+                if (Book.Opening)
+                {
+                    Book.SeenOpening();
+                    Save();
+                }
+                return;
+            }
             PassClaim result;
             if (_account.Guest)
                 result = PassClaim.Fail(PassCode.Guest, "Register your account to play the Realm Pass.");
@@ -326,6 +376,9 @@ namespace WorldServer.core.pass
                 {
                     CLAIM => Book.Claim(value),
                     CACHE => Book.OpenCaches(_rng),
+                    // asked as the season changed: the last one was what they were shown
+                    UNLOCK when (DateTime.UtcNow - _seasonChanged).TotalSeconds < 10 =>
+                        PassClaim.Fail(PassCode.SeasonChanged, "A new season has just begun: have a look at it before you Gild your pass."),
                     UNLOCK => Unlock(value),
                     AURA => Book.WearAura(value),
                     COLOR => Book.WearColor(value),
@@ -552,6 +605,13 @@ namespace WorldServer.core.pass
             return list;
         }
 
+        // A season's prizes: its looks, and its pet (Item.SeasonPet).
+        private List<PassReward> Prizes(SeasonDef def)
+        {
+            var game = _player.GameServer.Resources.GameData;
+            return PassData.Prizes(def, id => game.IdToObjectType.TryGetValue(id, out var t) && game.Items.TryGetValue(t, out var item) && item.SeasonPet);
+        }
+
         // The pass window's data.
         public void SendData()
         {
@@ -575,7 +635,7 @@ namespace WorldServer.core.pass
                 msg.StartsAt = QuestPeriods.Unix(season.StartsAt);
                 msg.EndsAt = QuestPeriods.Unix(season.EndsAt);
                 msg.Xp = book.State.Xp;
-                msg.XpPerTier = data.XpPerTier;
+                msg.XpPerTier = book.XpPerTier;
                 msg.BonusXp = data.BonusXp;
                 msg.Gilded = book.State.Gilded;
                 msg.Momentum = (byte)(book.Momentum(now) ? data.Momentum : 0);
@@ -620,6 +680,21 @@ namespace WorldServer.core.pass
                 msg.NextName = next.Name;
                 msg.NextTheme = next.Def.Theme ?? "";
                 msg.NextStartsAt = QuestPeriods.Unix(next.StartsAt);
+                msg.NextAccent = PassCosmetic.ParseColor(next.Def.Accent);
+                msg.NextDark = PassCosmetic.ParseColor(next.Def.Dark);
+                msg.NextLight = PassCosmetic.ParseColor(next.Def.Light);
+                msg.NextPrizes = Rewards(Prizes(next.Def));
+            }
+            if (season != null && book.Active)
+                msg.Prizes = Rewards(Prizes(season.Def));
+            msg.Opening = book.Opening && !_account.Guest;
+            var ended = book.State.Ended;
+            if (msg.Opening)
+            {
+                msg.LastName = data.NameOf(ended.Key) ?? "";
+                msg.LastTier = (byte)ended.Tier;
+                msg.LastGilded = ended.Gilded;
+                msg.LastPaid = Rewards(ended.Paid);
             }
             _player.Client.SendPacket(msg);
         }

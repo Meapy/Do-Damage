@@ -847,10 +847,15 @@ COSMETIC = re.compile(r"^(SetAltTexture|Flash|ChangeSize|Decay|StayAbove|ScaleHP
                       r"Cooldown|Music|Sound|SetNoXp|Suicide|Despawn|RemoveObject|ConditionEffectBehavior|Pet.*|Ally.*|"
                       r"KeepMinions|WormSegment|FungalFlash|TheatreHold|"
                       r"RollingBarrel|ColonyLights|ObstacleFuse|RingOnce|NightmareColonyFight|"
-                      r"ArachnaBuffs|ArachnaSacs|ArachnaMode|ArachnaSpokes|ArachnaStarRun|ArachnaJoin|ArachnaDeath|CrawlingEggBreak|MwCover|MwClearTiles|MwGrow|MwFountainSpawns|MwStarLob|MwHeal|LabDeath|VatHex|DrTerribleFight|CreationFight)$")
+                      r"ArachnaBuffs|ArachnaSacs|ArachnaMode|ArachnaSpokes|ArachnaStarRun|ArachnaJoin|ArachnaDeath|CrawlingEggBreak|MwCover|MwClearTiles|MwGrow|MwFountainSpawns|MwStarLob|MwHeal|LabDeath|VatHex|DrTerribleFight|CreationFight|"
+                      r"WoodlandNextForm|WoodlandClear|EvolveOnDeath|SpawnCorners)$")
 
 # special attacks the behaviour files share, as a player sees them
 SPECIAL = {
+    "LarvaPuke": "pukes on the ground round itself",
+    "MammothFans": "fires four fans that widen",
+    "SwarmStars": "grows rings of stars round itself that burst",
+    "SwarmBombs": "throws bombs three ways",
     "Starfall": "calls down strikes on marked ground: step out of the marks before they fill",
     "LeapStrike": "leaps at a player and slams down where it lands",
     "SweepingArms": "sends arms of danger sweeping round the room",

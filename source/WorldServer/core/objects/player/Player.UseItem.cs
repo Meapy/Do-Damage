@@ -272,6 +272,13 @@ namespace WorldServer.core.objects
                 return;
             }
 
+            // a Hard Mode character has one loot boost at a time: another isn't spent while it runs
+            if (IsHardMode && LDBoostTime > 0 && (item.LDBoosted && item.Timer > 0 || item.ActivateEffects.Any(e => e.Effect == ActivateEffects.LDBoost)))
+            {
+                Refuse(HardModeRules.OneLootBoost);
+                return;
+            }
+
             // a forge shard goes to the forge storage, so with that full it isn't spent
             if (ForgeStorage.Full(this, item.ObjectId))
             {
@@ -1782,8 +1789,8 @@ namespace WorldServer.core.objects
             if (LDBoostTime <= 0)
                 SendInfo("Your Loot Drop Potion has been activated!");
             if (LDBoostTime > 0)
-                SendInfo("Your Loot Drop Potion has been stacked up!");
-            LDBoostTime = durationMS + LDBoostTime;
+                SendInfo(IsHardMode ? "Your loot boost has been started again!" : "Your Loot Drop Potion has been stacked up!");
+            LDBoostTime = LootBoosts.Started(LDBoostTime, durationMS, IsHardMode);
             InvokeStatChange(StatDataType.LDBoostTime, LDBoostTime / 1000, true);
         }
 

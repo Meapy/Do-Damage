@@ -15,7 +15,7 @@
 //! in the world (`draw_marker`).
 //!
 //! The Hard Mode chests (`HardVault.cs`) are a section of their own after the others, in red (first
-//! for a Hard Mode character, whose items go only there). An empty chest's button moves it to the
+//! for a Hard Mode character, whose items go only there, and which takes out only those). An empty chest's button moves it to the
 //! other section; the chest then stands in the other court, and the marker shows where.
 
 use crate::forge::Category;
@@ -24,7 +24,7 @@ use crate::i18n::{mark, tf, tn, tr};
 use crate::theme::{self, color, Kind};
 use bsk_proto::VaultContents;
 use bsk_world::{GameObj, World};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use winit::keyboard::KeyCode;
 
 /// What the window asks of the server.
@@ -121,6 +121,8 @@ pub struct Vault {
     items: Vec<[Option<(i32, [u32; 4])>; SLOTS]>,
     /// The items Hard Mode characters sealed, by chest and slot.
     seals: HashMap<(usize, usize), Seal>,
+    /// The sealed items the character we play put there itself: it may take them back.
+    own: HashSet<(usize, usize)>,
     /// Whether the server has a Hard Mode section (an older one doesn't say), and whether we play
     /// a Hard Mode character.
     sections: bool,
@@ -207,6 +209,7 @@ impl Vault {
             c.hard = hard;
         }
         self.seals = v.seals.iter().flat_map(|s| s.iter()).map(|s| ((s.chest as usize, s.slot as usize), (s.class, s.level, s.fame, s.alive))).collect();
+        self.own = v.seals.iter().flat_map(|s| s.iter()).zip(v.own.iter().flat_map(|o| o.iter())).filter(|(_, &own)| own).map(|(s, _)| (s.chest as usize, s.slot as usize)).collect();
         self.items = vec![[None; SLOTS]; self.chests.len()];
         for g in v.items.iter() {
             if let Some(slot) = self.items.get_mut(g.chest as usize).and_then(|c| c.get_mut(g.slot as usize)) {
@@ -285,13 +288,14 @@ impl Vault {
         }
         let (a, b) = (self.in_hard(from), self.in_hard(to));
         let vault = |p: Place| matches!(p, Place::Chest(..)) && !self.gift(p);
-        let locked = matches!(from, Place::Chest(c, s) if self.seals.get(&(c, s)).is_some_and(|s| s.3));
-        if self.hard && vault(from) && !(vault(to) && a == b) {
-            Some(tr("Hard Mode: what's in the vault stays there."))
+        let own = matches!(from, Place::Chest(c, s) if self.own.contains(&(c, s)));
+        let locked = !own && matches!(from, Place::Chest(c, s) if self.seals.get(&(c, s)).is_some_and(|s| s.3));
+        if self.hard && vault(from) && !(vault(to) && a == b) && !(own && !vault(to)) {
+            Some(tr("Hard Mode: this character takes out of the vault only what it put in."))
         } else if self.hard && vault(to) && !b {
             Some(tr("Hard Mode: this character's items go in the Hard Mode chests."))
         } else if locked && a != b {
-            Some(tr("Sealed: it stays in the vault until the Hard Mode character that put it there dies."))
+            Some(tr("Sealed: only the Hard Mode character that put it there can take it out, until it dies."))
         } else if b && !a && !self.hard {
             Some(tr("Only a Hard Mode character's items go in the Hard Mode chests."))
         } else {
@@ -434,6 +438,7 @@ impl Vault {
         for p in [a, b] {
             if let Place::Chest(c, s) = p {
                 self.seals.remove(&(c, s)); // until the answer
+                self.own.remove(&(c, s));
             }
         }
         // the window's own copy of the chests (the inventory comes from the player's stats)
@@ -975,9 +980,16 @@ mod tests {
         assert!(!moved(false, Place::Chest(1, 0), free) && moved(false, Place::Chest(1, 1), free));
         assert!(moved(false, Place::Chest(1, 1), Place::Chest(2, 0)) && !moved(false, Place::Chest(1, 0), Place::Chest(2, 0)));
         assert!(moved(false, Place::Chest(1, 0), Place::Chest(1, 7)));
-        // a Hard Mode one: only into them, and nothing out
+        // a Hard Mode one: only into them, and nothing out but what it put in itself
         assert!(moved(true, inv, Place::Chest(1, 5)) && !moved(true, inv, Place::Chest(2, 0)));
         assert!(!moved(true, Place::Chest(0, 0), free) && !moved(true, Place::Chest(1, 1), free));
+        let own = |a, b| {
+            let mut v = vault(true);
+            v.own.insert((1, 0));
+            !v.swap(a, b).is_empty()
+        };
+        assert!(!moved(true, Place::Chest(1, 0), free) && own(Place::Chest(1, 0), free) && own(inv, Place::Chest(1, 0)));
+        assert!(!own(Place::Chest(1, 1), free) && !own(Place::Chest(1, 0), Place::Chest(2, 0)) && own(Place::Chest(1, 0), Place::Chest(1, 7)));
         // a click sends an item to the right one
         assert_eq!(vault(true).send_across(inv)[0], Act::Swap((9, 4, 103), (2, 2, -1)));
         assert_eq!(vault(false).send_across(inv)[0], Act::Swap((9, 4, 103), (1, 1, -1)));

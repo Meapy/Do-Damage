@@ -6,7 +6,9 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using Shared.resources;
+using WorldServer.core.structures;
 using WorldServer.core.worlds.impl;
+using WorldServer.core.worlds.impl.doomed;
 using WorldServer.logic.behaviors;
 using Xunit;
 
@@ -23,29 +25,39 @@ namespace Tests
         private static readonly Lazy<XmlData> Data = new(() =>
             new Resources(Path.Combine(AppContext.BaseDirectory, "resources"), true, false).GameData);
 
-        // the ring's floor in the map, as offsets from its middle: what joins the middle within
-        // ArenaStages.OwnRadius (DoomedBattleArena.MakeMorph)
-        private static readonly Lazy<HashSet<(int, int)>> RingFloor = new(() =>
+        // the map's grounds and what stands on them, by offset from its middle (between the Oryx
+        // Doors, as DoomedBattleArena.FindGates)
+        private static readonly Lazy<Dictionary<(int, int), (string Ground, string Obj)>> Map = new(() =>
         {
             var path = Path.Combine(AppContext.BaseDirectory, "resources", "worlds", "Dungeons", "Arena Sky.jm");
             using var doc = JsonDocument.Parse(File.ReadAllText(path));
             var root = doc.RootElement;
             var (w, h) = (root.GetProperty("width").GetInt32(), root.GetProperty("height").GetInt32());
-            var dict = root.GetProperty("dict").EnumerateArray().Select(e => e.TryGetProperty("ground", out var g) ? g.GetString() : null).ToArray();
+            var dict = root.GetProperty("dict").EnumerateArray().Select(e => (e.TryGetProperty("ground", out var g) ? g.GetString() : null,
+                e.TryGetProperty("objs", out var o) ? o[0].GetProperty("id").GetString() : null)).ToArray();
             using var z = new ZLibStream(new MemoryStream(Convert.FromBase64String(root.GetProperty("data").GetString())), CompressionMode.Decompress);
             using var buf = new MemoryStream();
             z.CopyTo(buf);
             var bytes = buf.ToArray();
-            string GroundAt(int x, int y) => x < 0 || y < 0 || x >= w || y >= h ? null : dict[(bytes[(y * w + x) * 2] << 8) | bytes[(y * w + x) * 2 + 1]];
-            // the middle: between the Oryx Doors (as DoomedBattleArena.FindGates)
             var (mx, my) = (62, 66);
+            var map = new Dictionary<(int, int), (string, string)>();
+            for (var y = 0; y < h; y++)
+                for (var x = 0; x < w; x++)
+                    map[(x - mx, y - my)] = dict[(bytes[(y * w + x) * 2] << 8) | bytes[(y * w + x) * 2 + 1]];
+            return map;
+        });
+
+        // the ring's floor in the map, as offsets from its middle: what joins the middle within
+        // ArenaStages.OwnRadius (DoomedBattleArena.MakeMorph)
+        private static readonly Lazy<HashSet<(int, int)>> RingFloor = new(() =>
+        {
             var owned = new HashSet<(int, int)> { (0, 0) };
             var todo = new Queue<(int, int)>(owned);
             while (todo.Count > 0)
             {
                 var (x, y) = todo.Dequeue();
                 foreach (var q in new[] { (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1) })
-                    if (ArenaStages.Owned(q.Item1, q.Item2) && !owned.Contains(q) && GroundAt(mx + q.Item1, my + q.Item2) != null)
+                    if (ArenaStages.Owned(q.Item1, q.Item2) && !owned.Contains(q) && Map.Value.TryGetValue(q, out var t) && t.Ground != null)
                     {
                         owned.Add(q);
                         todo.Enqueue(q);
@@ -80,7 +92,7 @@ namespace Tests
                 if (!layout.TryGetValue(k, out var look) || look.Obj != null)
                     return false;
                 var tile = data.Tiles[data.IdToTileType[look.Ground]];
-                return !tile.NoWalk && !WorldServer.core.worlds.impl.doomed.DoomedBattleArena.Burns(tile);
+                return !tile.NoWalk && !DoomedBattleArena.Burns(tile);
             }
             var seen = new HashSet<(int, int)> { (0, 0) };
             var todo = new Queue<(int, int)>(seen);
@@ -147,6 +159,45 @@ namespace Tests
                 foreach (var (sx, sy) in new[] { (-8, 0), (8, 0), (0, -8), (0, 8) })
                     if (!layout.Keys.Any(k => Math.Abs(k.Item1 - sx) <= 2 && Math.Abs(k.Item2 - sy) <= 2 && Walkable(data, layout, k)))
                         Assert.Fail($"{stage}:{seed}: no floor near {sx},{sy}");
+            }
+        }
+
+        // The corner towers' floors lie past the lava: monsters that counted them as the ring's
+        // floor fled the lava onto them and stayed there, out of the fight.
+        [Fact]
+        public void TheCornerTowersAreNoPartOfTheRing()
+        {
+            var data = Data.Value;
+            bool Blocks(string obj) => obj != null && data.ObjectDescs[data.IdToObjectType[obj]] is var d
+                && (d.FullOccupy || d.OccupySquare || d.EnemyOccupySquare);
+            var towers = new[] { (-25, -25), (25, -25), (-25, 25), (25, 25) };
+            var forms = ArenaStages.All.SelectMany(s => DrawsOf(s).Take(8).Select(d => (Name: $"{s}:{d.Seed}", d.Layout)))
+                .Prepend((Name: "the Proving Ground", Layout: new Dictionary<(int, int), ArenaForms.Look>()));
+            foreach (var (name, layout) in forms)
+            {
+                (string Ground, string Obj) At(IntPoint p) =>
+                    layout.TryGetValue((p.X, p.Y), out var look) ? (look.Ground, look.Obj) : Map.Value[(p.X, p.Y)];
+                bool Burns(IntPoint p) => DoomedBattleArena.Burns(data.Tiles[data.IdToTileType[At(p).Ground]]);
+                // within the walls, lava and all (the gateways' outer ends aside)
+                var all = Map.Value.Keys.Where(k => Math.Abs(k.Item1) <= 34 && Math.Abs(k.Item2) <= 34)
+                    .Select(k => new IntPoint(k.Item1, k.Item2))
+                    .Where(p => At(p).Ground != null && !Blocks(At(p).Obj) && !data.Tiles[data.IdToTileType[At(p).Ground]].NoWalk).ToHashSet();
+                var inside = DoomedBattleArena.Joined(new IntPoint(0, 0), all, _ => false);
+                var ground = DoomedBattleArena.Joined(new IntPoint(0, 0), inside, Burns);
+                foreach (var (tx, ty) in towers)
+                    for (var dy = -2; dy <= 2; dy++)
+                        for (var dx = -2; dx <= 2; dx++)
+                        {
+                            var p = new IntPoint(tx + dx, ty + dy);
+                            if (inside.Contains(p) && !Burns(p) && ground.Contains(p))
+                                Assert.Fail($"{name}: the tower's square {p.X},{p.Y} counts as the ring's floor");
+                        }
+                // they're there to flee to: inside the walls, and firm
+                if (!towers.All(t => Enumerable.Range(-2, 5).Any(d => inside.Contains(new IntPoint(t.Item1 + d, t.Item2 + 1))
+                        && !Burns(new IntPoint(t.Item1 + d, t.Item2 + 1)))))
+                    Assert.Fail($"{name}: a corner tower has no floor inside the walls");
+                if (ground.Count < 250)
+                    Assert.Fail($"{name}: only {ground.Count} squares of floor");
             }
         }
 

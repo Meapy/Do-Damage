@@ -54,6 +54,26 @@ PET_FX_TEXT = {
 }
 
 
+# what each skin looks like and does (tools/draw_pass_skins.py, auras.rs's SkinLook), by its id
+SKIN_TEXT = {
+    "Frostcrown Archmage": "An archmage of the deep winter, snow and frost about them.",
+    "Winterguard": "A knight in ice-clad plate, his breath steaming from the helm.",
+    "Aurora Ranger": "An archer with the northern lights over her head.",
+    "Cinderblade Ronin": "Burnt lacquer and a red war mask. He draws from the hip in one flat cut of flame, and leaves a line of fire where he runs.",
+    "Slagborn Knight": "Cooling slag with lava in its cracks. His maul splits the ground open, and it glows under his feet.",
+    "Pyreheart": "Hair of flame to the waist and a heart you can see beating. Throws a jet of fire from his wand.",
+    "The Phoenix Reborn": "A beaked helm and wings of fire that open behind them. Each blow sends out a burning bird.",
+    "The Stargazer": "An old astrologer with the heavens in his staff, planets circling him. He calls down a comet.",
+    "Voidstep": "Two eyes in a hood, and stardust for feet. Comes apart into it to strike with two crossed daggers.",
+    "Moonlit Huntress": "Silver hair under a crescent moon of her own. Her bow looses another.",
+    "The Living Constellation": "The night sky standing up, a galaxy turning beneath it. It reaps with a scythe strung from stars.",
+}
+
+
+def and_list(parts):
+    return ", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else "".join(parts)
+
+
 def load():
     with open(PATH, encoding="utf-8") as f:
         return json.load(f)
@@ -115,6 +135,48 @@ class Pass:
         return ('<div class="table-wrap"><table><thead><tr><th>Season</th><th>Runs (UTC)</th></tr></thead>'
                 "<tbody>%s</tbody></table></div>" % "".join(rows))
 
+    def prizes(self):
+        """Each dated season's skins and pet, pictured, and the tiers they're at."""
+        gear, d = self.gen.equip, self.gen.d
+        out = []
+        for s in self.p.get("seasons", []):
+            if not s.get("from"):
+                continue
+            edge = s.get("accent", "#FFC65C").replace("0x", "#")
+            cards = []
+            for t, rs in enumerate(s.get("gilded", []), 1):
+                for r in rs:
+                    if r.get("skin"):
+                        el = d.elements[r["skin"]]
+                        who = int(el.findtext("PlayerClassType"), 0)
+                        kind = next(n for n, o in d.elements.items() if int(o.get("type"), 0) == who) + " skin"
+                        name, text, tex = r["skin"], SKIN_TEXT.get(r["skin"], ""), d.texture(r["skin"])
+                    elif r.get("item") and d.elements[r["item"]].find("SeasonPet") is not None:
+                        el = d.elements[r["item"]]
+                        kind, name, text, tex = "Pet", el.findtext("DisplayId"), el.findtext("Description"), d.texture(r["item"])
+                    else:
+                        continue
+                    cards.append('<article class="it">%s<div class="it-body"><h3><span>%s</span><span class="tag" style="--c:%s">%s</span></h3>'
+                                 '<p class="it-desc">%s</p><dl class="it-src"><div><dt>Gilded</dt><dd>Tier %d</dd></div></dl></div></article>'
+                                 % (gear.sprite(tex, edge), esc(name), edge, esc(kind), esc(text), t))
+            out.append('<h3 id="prizes-%s">%s</h3>\n<div class="its">%s</div>' % (esc(s["id"]), esc(s["name"]), "".join(cards)))
+        return "\n\n".join(out)
+
+    def pet_source(self, item):
+        """Where a season's pet comes from, for the pets page; None for any other item."""
+        for s in self.p.get("seasons", []):
+            for t, rs in enumerate(s.get("gilded", []), 1):
+                if any(r.get("item") == item for r in rs) and self.gen.d.elements[item].find("SeasonPet") is not None:
+                    return "Realm Pass, %s, Gilded tier %d" % (s["name"], t)
+        return None
+
+    def tier_xp(self):
+        """What a tier costs, season by season where they differ."""
+        each = [(s["name"], s.get("xpPerTier") or self.p.get("xpPerTier", 1000)) for s in self.p.get("seasons", []) if s.get("from")]
+        if len({n for _, n in each}) < 2:
+            return "{:,} XP".format(each[0][1] if each else self.p.get("xpPerTier", 1000))
+        return and_list(["{:,}{} in {}".format(n, " XP" if i == 0 else "", name) for i, (name, n) in enumerate(each)])
+
     def tracks(self):
         """Every season's tiers: the free reward and the Gilded one."""
         out = []
@@ -174,7 +236,7 @@ class Pass:
         com = p.get("community", {})
         return {
             "pass_price": "{:,}".format(p.get("price", 1000)), "pass_tiers": p.get("tiers", 30),
-            "pass_tier_xp": "{:,}".format(p.get("xpPerTier", 1000)), "pass_cache_xp": "{:,}".format(p.get("bonusXp", 1500)),
+            "pass_tier_xp": self.tier_xp(), "pass_cache_xp": "{:,}".format(p.get("bonusXp", 1500)),
             "pass_pace": round(p.get("pace", 0.75) * 100), "pass_momentum": p.get("momentum", 50),
             "pass_repeat_fame": "{:,}".format(p.get("repeatFame", 250)),
             "pass_luck": com.get("luck", 1), "pass_rolls": com.get("rolls", 1),

@@ -74,6 +74,8 @@ namespace Shared.resources
         public string RelicPower;
         public int SlotType;
         public bool Soulbound;
+        // a Realm Pass season's pet (its generator): no Mystery Pet Stone gives it
+        public bool SeasonPet;
         // can't be traded, sold on the market or dropped for others: admin items and the OP ones
         // around them. Everything else can, Soulbound or not (Soulbound now only means its loot
         // drops in a private bag). The client's copy of this rule is untradeable() in
@@ -119,6 +121,7 @@ namespace Shared.resources
             Description = e.GetValue<string>("Description");
             Consumable = e.HasElement("Consumable");
             Soulbound = e.HasElement("Soulbound");
+            SeasonPet = e.HasElement("SeasonPet");
             Realmforged = e.HasElement("Realmforged");
             Untradeable = e.HasElement("Admin") || OpItems.Contains(ObjectId) || Realmforged;
             Potion = e.HasElement("Potion");
