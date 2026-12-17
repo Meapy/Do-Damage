@@ -12,7 +12,7 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
-## Unreleased
+## 2.7.6 (2026-12-17)
 
 ### Game
 - **The First White Star's statue stands clear:** it moved back in the Arena court, centred between the Arena's and the Crucible's records, so their signs no longer cover it.
