@@ -318,7 +318,8 @@ namespace WorldServer.core.worlds.impl.doomed
         private List<(IntPoint At, ushort Type)> _doors;
         private List<IntPoint> _gates;      // the gateways' tiles between and beside the doors
         private HashSet<IntPoint> _inside;  // what's inside the ring, gateways not included
-        private List<IntPoint> _floor;      // inside, walkable and not lava
+        private HashSet<IntPoint> _ground;  // inside, and walked to from the middle without crossing lava
+        private List<IntPoint> _floor;      // of that, what can be stood on and doesn't hurt
         private IntPoint _middle;
         private bool _closed;
         private TickTime _time;
@@ -775,11 +776,13 @@ namespace WorldServer.core.worlds.impl.doomed
                 ? new IntPoint(Map.Width / 2, Map.Height / 2)
                 : new IntPoint((int)doors.Average(d => d.At.X), (int)doors.Average(d => d.At.Y));
             ComputeInside();
+            FindTowers();
             SetGates(false); // the doors were found shut (in the map); the inside, with them shut
         }
 
         // the inside of the ring as the floor is now (from the middle, gateways shut), and the floor
-        // monsters spawn on: inside, walkable, not hurting
+        // monsters spawn on and are set back on: joined to the middle, walkable, not hurting (the
+        // corner towers' floors past the lava are inside, but not part of it)
         private void ComputeInside()
         {
             var gates = _gates.ToHashSet();
@@ -799,7 +802,8 @@ namespace WorldServer.core.worlds.impl.doomed
                 }
             }
             var tiles = GameServer.Resources.GameData.Tiles;
-            _floor = _inside.Where(p => !tiles[Map[p.X, p.Y].TileId].Damaging && IsPassable(p.X, p.Y, true)).ToList();
+            _ground = Joined(_middle, _inside, p => Burns(tiles[Map[p.X, p.Y].TileId]));
+            _floor = _ground.Where(p => !tiles[Map[p.X, p.Y].TileId].Damaging && IsPassable(p.X, p.Y, true)).ToList();
             if (_floor.Count == 0)
                 _floor.Add(_middle);
         }

@@ -20,6 +20,7 @@ Release 2.7.6: the First White Star's statue stands clear of the Arena court's s
 
 ### Arena
 - **Two bosses that couldn't be beaten:** since 2.7.5 the Horrific Creation and the Nightmare Colony could only be hurt with their own dungeons' vats and barrels, which the Arena doesn't have, so a wave with either never ended. In the Arena they can be hurt now, except for a moment as the Creation charges up and between the Colony's phases. Should a wave ever be left with nothing that can be hurt, it ends by itself after a minute.
+- **No more monsters hiding in the corners:** since the lava began to burn monsters in 2.7.5, those caught in it near a wall fled into the four corner towers and stayed there, out of reach over the lava. Monsters and bosses keep out of the towers now, and one that lands in one comes back to the ring. They still follow a player who goes in.
 
 ### The Realm Pass
 - **Emberwake (January) and Starfall (February):** each has 60 tiers, four Gilded skins (tiers 1, 10, 22 and 60) and a season pet (tier 56), beside the auras, name colour, pet effects, gold and items.
@@ -64,6 +65,12 @@ In 2.7.5 only his feet moved. `tools/draw_white_star_skin.py` now poses the movi
 - `DoomedBattleArena.ClearStuck`: when everything left of a fight, a boss among it, has been untouchable for 60 s with a player within 10 tiles of a boss, it fades, an error names it in the log and the next wave comes.
 - Redeploys the world server only; nobody is disconnected; no Redis data.
 
+### The Arena's corner towers
+- **The bug:** each corner tower has a patch of 49 floor squares cut off by lava. `DoomedBattleArena` counted it as the ring's floor, so a monster in the lava near it made for it (`TickLava`), and then wouldn't step back into the lava.
+- **The fix:** the ring's floor is now only what can be walked to from the middle without crossing lava (`Joined`, in `ComputeInside`). The towers with the lava round them, and other floor cut off by a stage (the gateways' ends), are nooks (`Nook`, `Stranded`): no monster walks in, bosses too, and one that is in one makes for the ring's floor. A player in a nook lets those within 15 tiles of them in, so it's no safe spot.
+- Bosses still stand in the rest of the lava, as before.
+- **Files:** `DoomedBattleArena.Lava.cs`, `DoomedWorlds.cs`, `ArenaSeason3Tests.cs`, the wiki's Arena page. Redeploys the world server only; nobody is disconnected; no Redis data.
+
 ### Swapping weapons while shooting
 - **The bug:** the world server disconnected anyone whose shot came from an item not in their weapon or ability slot ("Attempting to shoot a item that they dont have": 118 times in the live logs from 7 November to 16 December, to more than two dozen players). The client shows a swap at once, but a tick carrying an earlier swap's result put the old weapon back for a moment, and the next shot was from it. A swap the server refused did the same.
 - **Server** (`PlayerShootHandler`): such a shot is passed over like one fired too soon, using up its bullet id, volley and damage roll so both sides stay in step. This alone ends the disconnects, for older clients too.
@@ -89,4 +96,5 @@ In 2.7.5 only his feet moved. `tools/draw_white_star_skin.py` now poses the movi
 - The Woodland Labyrinth: 40 layouts checked whole (`WoodlandLabyrinthTests`), the server and client tests, every Shoot's shot exists, its wiki page read. On an isolated stack: the three forms fought and killed in turn with no exceptions, and client shots of the passages' roofs, the monsters, each boss and the Swarm Tree's stars. The fixed Docks and Crawling Depths sheets are checked by the new test, not looked at in play.
 - The Realm Pass: on an isolated stack (slot 6) with the clock moved on (`/passadmin time`), both changes of season with a player online, Frostfall to Emberwake with the window open and Emberwake to Starfall with it shut: 47 and 56 tiers of both tracks paid once, the new season at 0 XP and not Gilded, the banner, the opening and its dismissal. All eight skins photographed walking and attacking, both pets hatched. Server tests (`PassBookTests` among them) and client tests pass. Not tried: the real midnight, with the Christmas Nexus ending at the same moment, as its clock can't be moved.
 - The Arena: on an isolated stack, `/arenatest probe`: before, the Creation and the Colony were untouched after 90 s and 75 s; after, dead in 24 s and 29 s. 22 other Arena bosses, most of those remade in 2.7.5 among them, can be hurt too. `ClearStuck` seen ending a real wave with the Creation made untouchable for the test.
+- The Arena's corner towers: a new test on the real map (the Proving Ground and 8 draws of each stage) and the server tests. On an isolated stack (slot 5), with temporary code starting half a wave's monsters in the towers, on the Needle: 14 were on the towers' floor at the start, none after a second or in the 88 s after, with no exceptions. Not tried in game: a player standing in a tower.
 - Swapping weapons: on an isolated stack (slot 4), the bot with an ordinary account firing at the vault's Training Dummy and swapping two staffs each second. Before, it was disconnected at the first swap with the live logs' message; after, 25 swaps, 30 shots passed over, no disconnect and no desync logged. The client's side by unit tests (`swaps.rs`), not played on a slow connection.

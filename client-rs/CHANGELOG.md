@@ -32,6 +32,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Arena
 - **Two bosses that couldn't be beaten:** the Horrific Creation and the Nightmare Colony could only be hurt with their own dungeons' vats and barrels, so a wave with either never ended. In the Arena you can hurt them now, except for a moment as the Creation charges up and between the Colony's phases. And should a wave ever be left with nothing that can be hurt, it ends by itself after a minute.
+- **No more monsters hiding in the corners:** monsters fled the lava into the Arena's four corner towers and stayed there, out of reach. They keep out now, bosses too, unless you go in yourself.
 
 ### The Realm Pass
 - **Emberwake and Starfall are ready:** the January season starts on 1 January and February's on 1 February, at midnight UTC, each with 60 tiers of its own, four new skins and a pet.
