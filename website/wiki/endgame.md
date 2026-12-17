@@ -50,8 +50,7 @@ away after three minutes; the **Starborn Colossus** can only be hurt while its m
 its four sarcophagi stand. The **Plague Doctor** sets out cures that sicken whoever is near and boil
 over if left; broken, what spills heals you. The **Possessed Pumpkin** shuts itself up at 60% health
 and can't be hurt until its small ones are smashed, or for 22 seconds. The **Ancient Kaiju**'s back
-lights up before it breathes: run the way the beam turns. These last three drop no Realmstone, core
-or Realmforged item yet, and don't come Empowered.
+lights up before it breathes: run the way the beam turns.
 
 ### Empowered events
 

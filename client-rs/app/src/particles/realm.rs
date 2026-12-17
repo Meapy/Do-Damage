@@ -1,5 +1,5 @@
 //! The realm's signature items at work (the server's `Player.Realmforged.cs` `RealmFx` and
-//! `Realmforge.cs`): `ShowEffect` 41 looks 81 to 103 (`relic::look::CUBES` to `LOOT`), each power's
+//! `Realmforge.cs`): `ShowEffect` 41 looks 81 to 103 (`relic::look::CUBES` to `LOOT`) and 127 to 129 (`CURE` to `TITAN`), each power's
 //! own. pos1 is where it happens, pos2.x its radius, `duration` how long it lasts (or how long it
 //! takes to fly), the target the object it stays on or flies to and `object_type` which part of the
 //! power it is (each look's comment says).
@@ -83,6 +83,22 @@ pub(super) enum Kind {
     Forge,
     /// An event's materials flying from its boss to a player.
     Loot,
+    /// Side Effects: an enemy going through one (`n` which: slowed, exposed, cursed).
+    Ailment,
+    /// Bedside Manner: the pool of cure where the flask broke.
+    Pool,
+    /// The Jack-o'-Lantern Trap set, grinning till it springs.
+    Lantern,
+    /// Trick: its face lighting up across the ground before it bursts again.
+    Grin,
+    /// Treat: `n` sweets flying to a player.
+    Sweet,
+    /// Atomic Breath: the plates over the Knight lighting one by one.
+    Plates,
+    /// Its beam, from its Knight along `heading`.
+    Beam,
+    /// Aftershock: the ground breaking out to `r` (`n` which shock).
+    Shock,
 }
 
 /// One look as it's drawn.
@@ -124,6 +140,8 @@ impl RealmLook {
 fn tail(kind: Kind) -> i32 {
     match kind {
         Kind::Field | Kind::Guard | Kind::Scales | Kind::Night | Kind::Shroom | Kind::Hive => 350,
+        Kind::Pool | Kind::Shock => 400,
+        Kind::Ailment | Kind::Plates => 200,
         Kind::Tesseract | Kind::AllSeeing | Kind::Brand | Kind::Refrain | Kind::Forge => 250,
         _ => 0,
     }
@@ -132,7 +150,11 @@ fn tail(kind: Kind) -> i32 {
 /// How often a look gives off particles while it lasts, ms (0: never).
 fn period(kind: Kind) -> i32 {
     match kind {
-        Kind::Haunt | Kind::Breath => 70,
+        Kind::Haunt | Kind::Breath | Kind::Grin => 70,
+        Kind::Plates | Kind::Beam => 30,
+        Kind::Ailment | Kind::Lantern => 130,
+        Kind::Pool => 90,
+        Kind::Sweet => 25,
         Kind::Overclock | Kind::Curse => 90,
         Kind::Field | Kind::Night | Kind::Blight | Kind::Shroom | Kind::Hive => 140,
         Kind::Glyphs | Kind::Jelly | Kind::Chill | Kind::JadeBind => 120,
@@ -173,9 +195,18 @@ const NIGHT: [u32; 3] = [0x0A0A28, 0x283070, 0xC8D0FF];
 const SPORE: [u32; 3] = [0xE8FFB0, 0x9AD040, 0x4A6A14];
 const SPORE_CAP: u32 = 0x8A4AB0;
 const RIME: [u32; 3] = [0xFFFFFF, 0xB8E8FF, 0x5A9AD0];
+const BREW: [u32; 3] = [0xE6FF9A, 0x96E250, 0x2E7A34];
+const GLASS: [u32; 3] = [0xFFFFFF, 0xD0F0E8, 0x7AA8A8];
+/// Side Effects, one after another: slowed, exposed, cursed.
+const AILMENTS: [u32; 3] = [0x58D8C8, 0xFF7058, 0xB050F0];
+const GOURD: [u32; 4] = [0xFFC060, 0xF28A20, 0xC05A10, 0x6A2C0A];
+const CANDLE: [u32; 3] = [0xFFFBD0, 0xFFD040, 0xFF7A18];
+const SWEETS: [u32; 5] = [0xFF5A8A, 0x60E0FF, 0xFFE050, 0x8AF060, 0xD080FF];
+const ATOMIC: [u32; 4] = [0xFFFFFF, 0xC0F4FF, 0x5AC8FF, 0x1A58D0];
+const EARTH: [u32; 3] = [0x8A7660, 0x5E4E40, 0x342A24];
 
 impl Particles {
-    /// Looks 81 to 103 (`relic` hands them here).
+    /// Looks 81 to 103 and 127 to 129 (`relic` hands them here).
     pub(super) fn realm_look(&mut self, e: &ShowEffect, which: u8, world: &World, now: i32) {
         let (x, y) = (e.pos1.x as f64, e.pos1.y as f64);
         let r = (e.pos2.x as f64).clamp(0.0, 10.0);
@@ -421,6 +452,64 @@ impl Particles {
                     self.chill(cx, cy);
                 }
             }
+            // The Flask of the Last Cure. 0: it breaks at pos1, pos2.x its splash; 1 + 4 x which:
+            // a side effect on the target for `duration`; 2: the pool of cure at pos1, pos2.x
+            // across, for `duration`
+            look::CURE => match kind % 4 {
+                1 => {
+                    let (cx, cy) = on.unwrap_or((x, y));
+                    let n = ((kind / 4) as u8).min(2);
+                    self.realms.retain(|l| !(l.kind == Kind::Ailment && l.follow == Some(id)));
+                    self.realm(Kind::Ailment, now, ms.max(400), (cx, cy), (cx, cy), Some(id), None, r.max(0.5), AILMENTS[n as usize], n, 0.0);
+                    self.puffs(cx, cy, 6, &[AILMENTS[n as usize], BREW[1], mix(AILMENTS[n as usize], WHITE, 0.4)], 170.0, 0.35, 0.8, 600, 0);
+                }
+                2 => {
+                    self.realm(Kind::Pool, now, ms.max(600), (x, y), (x, y), None, None, r.max(1.0), color, 0, 0.0);
+                    self.decal(DecalKind::Ring, x, y, r.max(1.0), BREW[0], now, 450, None);
+                }
+                _ => self.flask_break(x, y, r.max(1.0), now),
+            },
+            // The Jack-o'-Lantern Trap. 0: it sits at pos1 (the target the trap) for `duration`;
+            // 1: it springs, pos2.x the burst; 2: its face lights up there for `duration`; 3: and
+            // bursts again; 4 + 8 x sweets: they fly from pos1 to the target over `duration`
+            look::LANTERN => match kind % 8 {
+                0 => {
+                    self.realm(Kind::Lantern, now, ms.max(500), (x, y), (x, y), None, None, r.max(1.0), color, 0, 0.0);
+                    self.debris(x, y, 12, &EARTH, 80.0, 1.6, 2.5, 450, 0);
+                    self.add(Particle::new(x, y, 0.4, CANDLE[1], 420.0, 160, Motion::Spark));
+                }
+                2 => {
+                    self.realm(Kind::Grin, now, ms.max(400), (x, y), (x, y), None, None, r.max(1.5), color, 0, 0.0);
+                }
+                4 => {
+                    let to = on.unwrap_or((x - 2.0, y));
+                    let n = ((kind / 8) as u8).clamp(1, 8);
+                    self.realm(Kind::Sweet, now, ms.max(250), (x, y), to, None, Some(id), 0.0, color, n, 0.0);
+                }
+                again => {
+                    self.realms.retain(|l| !(l.kind == Kind::Lantern && (l.x - x).hypot(l.y - y) < 0.6));
+                    self.lantern_burst(x, y, r.max(1.5), again == 3, now);
+                }
+            },
+            // The Titan's Backplate. 0: light climbing the plates over the target for `duration`;
+            // 1 + 4 x degrees: the beam from pos1, pos2.x long, for `duration`; 2 + 4 x which: a
+            // shock round pos1, pos2.x across
+            look::TITAN => match kind % 4 {
+                1 => {
+                    let heading = ((kind / 4) as f64).to_radians();
+                    self.realm(Kind::Beam, now, ms.max(300), (x, y), (x + heading.cos() * r, y + heading.sin() * r), None, None, r.max(2.0), color, 0, heading);
+                    self.beam_fires(x, y, r.max(2.0), heading, ms.max(300), now);
+                }
+                2 => {
+                    self.realm(Kind::Shock, now, ms.max(400), (x, y), (x, y), None, None, r.max(1.5), color, ((kind / 4) as u8).min(3), 0.0);
+                    self.shock(x, y, r.max(1.5), now);
+                }
+                _ => {
+                    let (cx, cy) = on.unwrap_or((x, y));
+                    self.realms.retain(|l| !(l.kind == Kind::Plates && l.follow == Some(id)));
+                    self.realm(Kind::Plates, now, ms.max(250), (cx, cy), (cx, cy), Some(id), None, 1.0, color, 0, 0.0);
+                }
+            },
             // The Realmforge at work on the target: `object_type` the action (0 a UT forged, 1 a
             // Realmforged item, 2 tempered, 3 re-formed) + 16 x the rank, the line's colour
             look::FORGE => {
@@ -844,6 +933,104 @@ impl Particles {
         }
     }
 
+    /// The flask breaking: glass flung up, the brew thrown out in a splash and a fume off it.
+    fn flask_break(&mut self, x: f64, y: f64, r: f64, now: i32) {
+        for (size, c, life) in [(1100.0, BREW[1], 200), (560.0, BREW[0], 140)] {
+            self.add(Particle::new(x, y, 0.4, c, size, life, Motion::Spark));
+        }
+        self.debris(x, y, 22, &GLASS, 80.0, 3.2, 6.0, 750, 0);
+        self.debris(x, y, 26, &BREW, 130.0, r * 0.7, 4.0, 700, 0);
+        self.decal(DecalKind::Puddle, x, y, r * 0.55, BREW[1], now, 1400, None);
+        self.decal(DecalKind::Ring, x, y, r, BREW[1], now, 450, None);
+        self.puffs(x, y, 18, &[BREW[1], BREW[2], mix(BREW[1], WHITE, 0.4)], 300.0, r * 0.45, 0.9, 1100, 60);
+    }
+
+    /// The lantern going off: fire out of it on every side, its shell in pieces; `again` as the
+    /// face bursts with no shell left, in the ghost's green.
+    fn lantern_burst(&mut self, x: f64, y: f64, r: f64, again: bool, now: i32) {
+        let hot: [u32; 3] = if again { [0xF6FFD0, 0x9CF050, 0x2E8A30] } else { CANDLE };
+        for (size, c, life) in [(1500.0, hot[2], 240), (800.0, hot[1], 180), (400.0, WHITE, 120)] {
+            self.add(Particle::new(x, y, 0.5, c, size, life, Motion::Spark));
+        }
+        if !again {
+            self.debris(x, y, 26, &[GOURD[0], GOURD[1], GOURD[2], 0x508030], 150.0, r * 0.55, 6.5, 900, 0);
+        }
+        self.decal(DecalKind::Ring, x, y, r, hot[1], now, 420, None);
+        self.decal(DecalKind::Ring, x, y, r * 0.7, hot[0], now + 80, 350, None);
+        self.decal(DecalKind::Scorch, x, y, r * 0.6, hot[2], now, 1300, None);
+        for i in 0..12 {
+            let a = i as f64 * TAU / 12.0 + self.pm(0.15);
+            let s = r * (0.8 + 0.25 * self.random()) / 420.0;
+            let mut p = Particle::new(x, y, 0.35, hot[i % 3], 190.0, 420, Motion::Sparker).moving(a.cos() * s, a.sin() * s, 0.0008);
+            p.fade = true;
+            self.add(p);
+        }
+        self.flames(x, y, r * 0.35, 30, &hot, 190.0, 3.2, 650, 60);
+        // a wall of fire racing out
+        for i in 0..30 {
+            let a = i as f64 * TAU / 30.0;
+            let s = r / 460.0;
+            let mut p = Particle::new(x, y, 0.2, hot[i % 3], 260.0, 460, Motion::Plain).moving(a.cos() * s, a.sin() * s, 0.0006);
+            p.fade = true;
+            p.opacity = 0.85;
+            self.add(p);
+        }
+        // bats out of it
+        for i in 0..7 {
+            let a = i as f64 * TAU / 7.0 + self.random();
+            let motion = Motion::Soul { cx: x, cy: y, angle: a, speed: 0.06, rad: 0.3, out: 0.003, rise: 0.002 };
+            let mut p = Particle::new(x, y, 0.5, if again { 0x183018 } else { 0x2A1430 }, 190.0, 900, motion);
+            p.fade = true;
+            self.add(p);
+        }
+    }
+
+    /// The beam let go: the flash at the plates, the ground lit and scorched all its way, fire
+    /// thrown up off it and a burst where it ends.
+    fn beam_fires(&mut self, x: f64, y: f64, r: f64, heading: f64, ms: i32, now: i32) {
+        let (ux, uy) = (heading.cos(), heading.sin());
+        for (size, c, life) in [(1500.0, ATOMIC[2], 260), (850.0, ATOMIC[1], 180), (420.0, WHITE, 140)] {
+            self.add(Particle::new(x + ux * 0.4, y + uy * 0.4, 0.7, c, size, life, Motion::Spark));
+        }
+        self.decal(DecalKind::Ring, x, y, 1.6, ATOMIC[2], now, 350, None);
+        let n = (r * 1.3) as i32;
+        for i in 0..n {
+            let d = r * (i as f64 + 0.8) / n as f64;
+            let (px, py) = (x + ux * d, y + uy * d);
+            let delay = i * 12;
+            self.decal(DecalKind::Scorch, px, py, 0.95, ATOMIC[2], now + delay, 1300, None);
+            self.flames(px, py, 0.5, 3, &[ATOMIC[1], ATOMIC[2], ATOMIC[3]], 150.0, 2.6, 600, delay + ms / 3);
+            let side = if i % 2 == 0 { 1.0 } else { -1.0 };
+            let s = (0.002 + 0.003 * self.random()) * side;
+            let mut p = Particle::new(px, py, 0.4, ATOMIC[(i % 3) as usize], 130.0, 450, Motion::Ballistic { g: GRAVITY * 0.7 }).moving(-uy * s, ux * s, 0.004);
+            p.delay = delay;
+            p.fade = true;
+            self.add(p);
+        }
+        let (ex, ey) = (x + ux * r, y + uy * r);
+        let mut p = Particle::new(ex, ey, 0.6, ATOMIC[1], 1000.0, 300, Motion::Spark);
+        p.delay = 90;
+        self.add(p);
+        self.debris(ex, ey, 18, &ATOMIC, 110.0, 3.0, 5.0, 650, 90);
+    }
+
+    /// The ground breaking out to `r`: slabs heaved up round its edge, dust, light in the cracks.
+    fn shock(&mut self, x: f64, y: f64, r: f64, now: i32) {
+        self.add(Particle::new(x, y, 0.2, ATOMIC[2], 700.0, 160, Motion::Spark));
+        self.decal(DecalKind::Cracks, x, y, r, ATOMIC[2], now, 1100, None);
+        self.decal(DecalKind::Ring, x, y, r, ATOMIC[1], now, 420, None);
+        let n = (r * 5.0) as i32;
+        for i in 0..n {
+            let a = i as f64 * TAU / n as f64;
+            let d = r * (0.82 + 0.16 * self.random());
+            let (px, py) = (x + d * a.cos(), y + d * a.sin());
+            self.debris(px, py, 2, &EARTH, 170.0, 0.6, 4.5, 650, 90);
+            if i % 2 == 0 {
+                self.puffs(px, py, 1, &[0x9A8A78, 0x6E6054], 230.0, 0.3, 0.6, 800, 110);
+            }
+        }
+    }
+
     // ---- while they last ----
 
     pub(super) fn realm_update(&mut self, world: &World, now: i32) {
@@ -887,13 +1074,14 @@ impl Particles {
         let t = l.t(now);
         let (x, y) = (l.x, l.y);
         match l.kind {
-            Kind::CubeFly | Kind::CoinFly | Kind::SkullFly | Kind::BeeFly | Kind::Loot => {
+            Kind::CubeFly | Kind::CoinFly | Kind::SkullFly | Kind::BeeFly | Kind::Loot | Kind::Sweet => {
                 let (px, py, pz) = flight(l, t);
                 let colors: &[u32] = match l.kind {
                     Kind::CubeFly => &CUBE_FACES,
                     Kind::CoinFly => &GOLD,
                     Kind::SkullFly => &[BONE[0], 0x9AF0FF, 0x60C0E0],
                     Kind::BeeFly => &HONEY,
+                    Kind::Sweet => &SWEETS,
                     _ => &[l.color, WHITE],
                 };
                 let c = self.pick(colors);
@@ -951,6 +1139,51 @@ impl Particles {
             Kind::Glyphs => {
                 let a = TAU * self.random();
                 let mut p = Particle::new(x + 0.9 * a.cos(), y + 0.9 * a.sin(), 0.1, self.pick(&SAND), 70.0, 600, Motion::Plain).moving(-a.sin() * 0.002, a.cos() * 0.002, 0.0012);
+                p.fade = true;
+                self.add(p);
+            }
+            Kind::Ailment => {
+                // the brew bubbling off it
+                let a = TAU * self.random();
+                let mut p = Particle::new(x + 0.35 * a.cos(), y + 0.35 * a.sin(), 0.2, self.pick(&[l.color, BREW[1], mix(l.color, WHITE, 0.5)]), 100.0, 800, Motion::Rising { acc: 0.5 }).moving(0.0, 0.0, 0.0008);
+                p.fade = true;
+                p.opacity = 0.8;
+                self.add(p);
+            }
+            Kind::Pool => {
+                for _ in 0..2 {
+                    let (a, d) = (TAU * self.random(), l.r * 0.9 * self.random().sqrt());
+                    let c = self.pick(&[BREW[0], BREW[1], WHITE, 0xFFE890]);
+                    let mut p = Particle::new(x + d * a.cos(), y + d * a.sin(), 0.05, c, 90.0, 900, Motion::Rising { acc: 0.6 }).moving(0.0, 0.0, 0.0007);
+                    p.fade = true;
+                    self.add(p);
+                }
+            }
+            Kind::Lantern => {
+                // sparks off the candle
+                self.flames(x, y, 0.12, 1, &CANDLE, 90.0, 1.8, 500, 0);
+                if self.random() < 0.3 {
+                    self.puffs(x, y, 1, &[0x4A3040, 0x30202C], 150.0, 0.1, 1.2, 800, 0);
+                }
+            }
+            Kind::Grin => {
+                let (a, d) = (TAU * self.random(), l.r * 0.8 * self.random().sqrt());
+                self.flames(x + d * a.cos(), y + d * a.sin(), 0.2, 2, &[0xF6FFD0, 0x9CF050, CANDLE[1]], 110.0 + 90.0 * t, 2.2, 450, 0);
+            }
+            Kind::Plates => {
+                // light drawn in to the Knight's back, faster as it fills
+                let a = TAU * self.random();
+                let motion = Motion::Vortex { cx: x, cy: y, ax: 0.0, ay: 0.0, max_size: 170.0 };
+                let mut p = Particle::new(x + 1.7 * a.cos(), y + 1.7 * a.sin(), 0.7, self.pick(&ATOMIC), 60.0, 280, motion);
+                p.fade = true;
+                self.add(p);
+            }
+            Kind::Beam => {
+                // motes torn along it
+                let d = l.r * self.random();
+                let (ux, uy) = (l.heading.cos(), l.heading.sin());
+                let off = self.pm(0.5);
+                let mut p = Particle::new(x + ux * d - uy * off, y + uy * d + ux * off, 0.7, self.pick(&ATOMIC), 130.0, 320, Motion::Sparker).moving(ux * 0.012, uy * 0.012, 0.0);
                 p.fade = true;
                 self.add(p);
             }
@@ -1051,6 +1284,12 @@ impl Particles {
                 self.add(Particle::new(tx, ty, 0.6, mix(l.color, WHITE, 0.5), 460.0, 140, Motion::Spark));
                 self.decal(DecalKind::Ring, tx, ty, 0.9, l.color, now, 300, None);
             }
+            Kind::Sweet => {
+                // unwrapped: a burst of their colours
+                self.add(Particle::new(tx, ty, 0.6, WHITE, 420.0, 140, Motion::Spark));
+                self.debris(tx, ty, 6 + 2 * l.n as usize, &SWEETS, 80.0, 1.6, 4.0, 600, 0);
+                self.decal(DecalKind::Ring, tx, ty, 0.9, SWEETS[0], now, 300, None);
+            }
             Kind::Star => {
                 let (x, y, r) = (l.x, l.y, l.r);
                 for (size, c, life) in [(1200.0, l.color, 220), (650.0, WHITE, 150)] {
@@ -1113,6 +1352,7 @@ impl Particles {
                 Kind::Gunner => 1.7,
                 Kind::Hive | Kind::BeeFly => 1.7,
                 Kind::Shroom => 1.5,
+                Kind::Lantern | Kind::Sweet => 1.5,
                 _ => 1.0,
             };
             let mut up = Up { cam, r: &mut *renderer, dim: l.dim, zoom };
@@ -1136,7 +1376,7 @@ fn flight(l: &RealmLook, t: f64) -> (f64, f64, f64) {
         Kind::CoinFly => 0.6 + 0.25 * len,
         Kind::SkullFly => 0.4 + 0.15 * len,
         Kind::CubeFly => 0.5 + 0.2 * len,
-        Kind::Loot => 0.8 + 0.3 * len,
+        Kind::Loot | Kind::Sweet => 0.8 + 0.3 * len,
         _ => 0.2,
     };
     let e = match l.kind {
@@ -1275,6 +1515,107 @@ fn ground(pen: &mut Pen, l: &RealmLook, now: i32) {
                 glyph(pen, r * 0.76 * ang.cos(), r * 0.76 * ang.sin(), 0.16, i, SAND[0], 0.75 * a);
             }
         }
+        Kind::Ailment => {
+            // a sick little whirl under it, a notch for each effect it has come to
+            let a = envelope(t, 0.1, 0.0) * fade;
+            pen.disc(l.r * 0.95, mix(l.color, 0x081008, 0.55), 0.3 * a);
+            pen.arms(l.r, 3, secs * 3.0, &[l.color, BREW[1]], 0.4 * a);
+            for i in 0..=l.n {
+                let ang = secs * 1.5 + i as f64 * TAU / 3.0;
+                pen.disc_at(l.r * ang.cos(), l.r * ang.sin(), 0.11, AILMENTS[i as usize % 3], 0.85 * a);
+            }
+        }
+        Kind::Pool => {
+            // the cure spilt: a pool with a lapping edge, rings running out over it, the Doctor's
+            // cross lit in its middle
+            let a = envelope(t, 0.05, 0.0) * fade;
+            let r = l.r * ease(secs / 0.35);
+            let n = 40;
+            let edge = |i: usize, k: f64| {
+                let ang = i as f64 * TAU / n as f64;
+                (r * k * (1.0 + 0.045 * (ang * 5.0 + secs * 2.0).sin() + 0.03 * (ang * 9.0 - secs * 3.1).sin()), ang)
+            };
+            let c = pen.pt(0.0, 0.0);
+            for (k, rgb, alpha) in [(1.0, BREW[2], 0.34), (0.93, BREW[1], 0.22), (0.6, BREW[0], 0.12)] {
+                for i in 0..n {
+                    let (p, q) = (edge(i, k), edge(i + 1, k));
+                    pen.tri([c, pen.at(p.0, p.1), pen.at(q.0, q.1)], rgb, alpha * a);
+                }
+            }
+            for i in 0..n {
+                let (p, q) = (edge(i, 1.0), edge(i + 1, 1.0));
+                pen.line((p.0 * p.1.cos(), p.0 * p.1.sin()), (q.0 * q.1.cos(), q.0 * q.1.sin()), 0.08, BREW[0], 0.65 * a);
+            }
+            for k in 0..2 {
+                let ph = (secs / 1.5 + k as f64 * 0.5).fract();
+                pen.band(r * 0.95 * ph - 0.05, r * 0.95 * ph, WHITE, 0.35 * (1.0 - ph as f32) * a);
+            }
+            // a beat of the cross each time it heals
+            let beat = 1.0 + 0.16 * (1.0 - (secs / 0.5).fract()).powi(3);
+            let (long, wide) = (l.r * 0.34 * beat, l.r * 0.12 * beat);
+            pen.disc(long * 1.45, 0xF4FFE4, 0.25 * a);
+            for (w, h) in [(long, wide), (wide, long)] {
+                pen.quad([upright(pen, -w - 0.05, -h - 0.05), upright(pen, w + 0.05, -h - 0.05), upright(pen, w + 0.05, h + 0.05), upright(pen, -w - 0.05, h + 0.05)], WHITE, 0.6 * a);
+            }
+            for (w, h) in [(long, wide), (wide, long)] {
+                pen.quad([upright(pen, -w, -h), upright(pen, w, -h), upright(pen, w, h), upright(pen, -w, h)], 0xE8383C, 0.75 * a);
+            }
+            // bubbles swelling on it and gone
+            for i in 0..9u64 {
+                let ph = (secs * 0.9 + hash(l.seed, i)).fract();
+                let round = (secs * 0.9 + hash(l.seed, i)) as u64;
+                let (ang, d) = (hash(l.seed, i * 31 + round) * TAU, r * (0.35 + 0.55 * hash(l.seed, i * 17 + round + 5)));
+                pen.disc_at(d * ang.cos(), d * ang.sin(), 0.05 + 0.13 * ph, BREW[0], 0.5 * (1.0 - ph as f32) * a);
+            }
+        }
+        Kind::Lantern => {
+            // its light on the ground, flickering, the jaws round it
+            let a = envelope(t, 0.02, 0.0);
+            let flick = 0.8 + 0.2 * (secs * 11.0).sin() * (secs * 7.3).cos();
+            pen.disc(l.r * 0.5, CANDLE[2], (0.14 * flick) as f32 * a);
+            pen.disc(l.r * 0.28, CANDLE[1], (0.18 * flick) as f32 * a);
+            for i in 0..12 {
+                let ang = i as f64 * TAU / 12.0;
+                pen.tri([pen.at(0.78, ang - 0.14), pen.at(0.78, ang + 0.14), pen.at(0.5, ang)], 0xB8BECC, 0.8 * a);
+            }
+            pen.band(0.74, 0.84, 0x6A7080, 0.85 * a);
+        }
+        Kind::Grin => {
+            // the lantern's face across the ground, brighter and wider as its time runs out
+            let a = envelope(t, 0.1, 0.0);
+            let r = l.r;
+            let lit = (0.35 + 0.65 * t * (0.75 + 0.25 * (secs * 26.0).sin())) as f32 * a;
+            pen.disc(r, 0x14200C, 0.34 * a);
+            pen.band(r * 0.95, r, 0x9CF050, 0.7 * a);
+            pen.band(r * 0.95 * t, r * 0.95 * t + 0.08, 0xF6FFD0, 0.6 * a);
+            face_ground(pen, r * 0.72, 0x9CF050, 0xF6FFD0, lit);
+        }
+        Kind::Beam => {
+            // the ground lit along the beam
+            let a = beam_alpha(t);
+            let reach = l.r * ease(t / 0.16);
+            let (ux, uy) = (l.heading.cos(), l.heading.sin());
+            for (w, rgb, alpha) in [(2.5, ATOMIC[3], 0.22), (1.5, ATOMIC[2], 0.3), (0.7, ATOMIC[1], 0.35)] {
+                pen.line((0.0, 0.0), (ux * reach, uy * reach), w, rgb, alpha * a);
+                pen.disc_at(ux * reach, uy * reach, w * 0.5, rgb, alpha * a);
+            }
+        }
+        Kind::Shock => {
+            // slabs of the ground tilting up in a ring as it runs out
+            let e = ease(t);
+            let inner = if l.n == 0 { 0.4 } else { l.r - 2.2 };
+            let r = inner + (l.r - inner) * e;
+            let a = (1.0 - t * t) as f32;
+            let n = 18 + 7 * l.n as usize;
+            pen.band((r - 0.9).max(0.0), r, ATOMIC[3], 0.3 * a);
+            for i in 0..n {
+                let ang = i as f64 * TAU / n as f64 + hash(l.seed, i as u64) * 0.08;
+                let w = TAU / n as f64 * 0.42;
+                let d = 0.45 + 0.4 * hash(l.seed, i as u64 + 40);
+                pen.quad([pen.at(r - d, ang - w), pen.at(r, ang - w * 0.8), pen.at(r, ang + w * 0.8), pen.at(r - d, ang + w)], EARTH[i % 3], 0.75 * a);
+                pen.quad([pen.at(r - 0.1, ang - w), pen.at(r + 0.06, ang - w), pen.at(r + 0.06, ang + w), pen.at(r - 0.1, ang + w)], ATOMIC[1], 0.8 * a);
+            }
+        }
         Kind::TidePull => {
             let a = envelope(t, 0.1, 0.3);
             pen.arms(l.r, 4, -secs * 3.5, &[l.color, 0xEAFBFF], 0.4 * a);
@@ -1390,6 +1731,48 @@ fn ground(pen: &mut Pen, l: &RealmLook, now: i32) {
             }
         }
         _ => {}
+    }
+}
+
+/// The beam's strength over its life: at once, held, then thinning out.
+fn beam_alpha(t: f64) -> f32 {
+    (1.0 - ease((t - 0.45) / 0.55).powi(2)).clamp(0.0, 1.0) as f32
+}
+
+/// A point on the ground `x` across and `y` down the screen from the pen's spot, whichever way the
+/// camera is turned.
+fn upright(pen: &Pen, x: f64, y: f64) -> [f32; 2] {
+    let (o, e, s) = (pen.pt(0.0, 0.0), pen.pt(1.0, 0.0), pen.pt(0.0, 1.0));
+    let k = pen.cam.scale;
+    let turn = |p: [f32; 2]| ((p[0] - o[0]) as f64 / k, (p[1] - o[1]) as f64 / k);
+    let (e, s) = (turn(e), turn(s));
+    pen.pt(x * e.0 + y * e.1, x * s.0 + y * s.1)
+}
+
+/// A jack-o'-lantern's face flat on the ground, `s` from its middle to its edge: `rgb` the cuts,
+/// `hot` the light inside them.
+fn face_ground(pen: &mut Pen, s: f64, rgb: u32, hot: u32, alpha: f32) {
+    for (k, c, a) in [(1.0, rgb, 0.8), (0.6, hot, 0.9)] {
+        for side in [-1.0, 1.0] {
+            // a slanted eye
+            let (ex, ey) = (side * s * 0.45, -s * 0.32);
+            let p = |x: f64, y: f64| (ex + side * x * s * k, ey + y * s * k);
+            let pts = [p(-0.28, 0.12), p(0.34, -0.24), p(0.22, 0.2)];
+            pen.tri([upright(pen, pts[0].0, pts[0].1), upright(pen, pts[1].0, pts[1].1), upright(pen, pts[2].0, pts[2].1)], c, a * alpha);
+        }
+        // the grin: a crescent of teeth
+        let n = 12;
+        let at = |i: usize, low: bool| {
+            let u = i as f64 / n as f64 * 2.0 - 1.0;
+            let mid = 0.5 - 0.42 * u * u;
+            let half = 0.2 * (1.0 - u * u * 0.8) * k;
+            let tooth = if i % 2 == 0 { 0.4 } else { 1.0 };
+            (u * s * 0.85, s * (mid + if low { half * tooth } else { -half * (1.4 - tooth) }))
+        };
+        for i in 0..n {
+            let (a0, a1, b1, b0) = (at(i, false), at(i + 1, false), at(i + 1, true), at(i, true));
+            pen.quad([upright(pen, a0.0, a0.1), upright(pen, a1.0, a1.1), upright(pen, b1.0, b1.1), upright(pen, b0.0, b0.1)], c, a * alpha);
+        }
     }
 }
 
@@ -1599,6 +1982,105 @@ fn air(up: &mut Up, l: &RealmLook, now: i32) {
             let c = up.at(x, y, fz + z);
             up.glow(c, 0.45, CUBE_FACES[1], 1.0);
             cube(up, c, 0.24, secs * 9.0, 1.0);
+        }
+        Kind::Ailment => {
+            // a skull turning sicklier over it, bubbles of the brew going round
+            let a = envelope(t, 0.12, 0.0) * fade;
+            let bob = 0.05 * (secs * 4.0).sin();
+            let c = up.at(l.x, l.y, fz + 1.35 + bob);
+            up.glow(c, 0.4, l.color, a);
+            skull(up, c, 0.19, mix(l.color, WHITE, 0.45), mix(l.color, 0x100810, 0.8), a);
+            for i in 0..4 {
+                let ang = secs * 3.2 + i as f64 * TAU / 4.0;
+                let b = up.at(l.x + 0.5 * ang.cos(), l.y + 0.5 * ang.sin(), fz + 0.55 + 0.25 * (secs * 2.0 + i as f64).sin());
+                up.disc(b, 0.085, l.color, 0.85 * a);
+                let shine = up.off(b, -0.025, -0.025, 0.0);
+                up.disc(shine, 0.03, WHITE, 0.9 * a);
+            }
+        }
+        Kind::Pool => {
+            // little crosses rising off the cure
+            let a = fade;
+            for i in 0..7u64 {
+                let clock = secs * 0.75 + hash(l.seed, i + 70);
+                let (ph, round) = (clock.fract(), clock as u64);
+                let (ang, d) = (hash(l.seed, i * 13 + round) * TAU, l.r * (0.2 + 0.65 * hash(l.seed, i * 7 + round + 3)));
+                let c = up.at(l.x + d * ang.cos(), l.y + d * ang.sin(), fz + 0.15 + 1.3 * ph);
+                let s = 0.12;
+                let al = (ph / 0.15).min(1.0).min((1.0 - ph) / 0.4) as f32 * a;
+                for (w, h) in [(s, s * 0.36), (s * 0.36, s)] {
+                    up.shape(c, &[(-w - 0.03, -h - 0.03), (w + 0.03, -h - 0.03), (w + 0.03, h + 0.03), (-w - 0.03, h + 0.03)], 0.0, BREW[2], 0.8 * al);
+                }
+                for (w, h) in [(s, s * 0.36), (s * 0.36, s)] {
+                    up.shape(c, &[(-w, -h), (w, -h), (w, h), (-w, h)], 0.0, BREW[0], al);
+                }
+            }
+        }
+        Kind::Lantern => {
+            // it drops in, squashes and sits there grinning, rocking a little
+            let land = ease(secs / 0.22);
+            let squash = 1.0 + 0.22 * (1.0 - land) + 0.02 * (secs * 5.0).sin();
+            let c = up.at(l.x, l.y, fz + 0.5);
+            let flick = 0.75 + 0.25 * (secs * 11.0).sin() * (secs * 7.3).cos();
+            up.glow(c, 0.75, CANDLE[2], flick as f32);
+            jack(up, c, 0.46, squash, 0.07 * (secs * 2.3).sin(), flick as f32);
+        }
+        Kind::Sweet => {
+            if now >= l.start + l.ms {
+                return;
+            }
+            // the sweets one after another, tumbling
+            for i in (0..l.n as usize).rev() {
+                let ti = (t * 1.35 - i as f64 * 0.35 / l.n as f64).clamp(0.0, 1.0);
+                if ti <= 0.0 || ti >= 1.0 {
+                    continue;
+                }
+                let (x, y, z) = flight(l, ti);
+                let w = 0.16 * (hash(l.seed, i as u64) - 0.5) * 4.0 * (ti * PI).sin();
+                let c = up.at(x + w, y + w * 0.5, fz + z);
+                candy(up, c, 0.12, secs * 8.0 + i as f64 * 1.3, SWEETS[i % 5]);
+            }
+        }
+        Kind::Plates => {
+            // the Kaiju's plates standing up behind the Knight, lit one by one from the outside in
+            let rise = ease(t / 0.3);
+            let c = up.at(l.x, l.y, fz + 0.55);
+            up.glow(c, 0.6 + 0.9 * t, ATOMIC[2], t as f32 * fade);
+            for (order, k) in [0i32, 4, 1, 3, 2].into_iter().enumerate() {
+                let turn = (k - 2) as f64 * 0.52;
+                let size = (0.62 - 0.1 * (k - 2).abs() as f64) * rise;
+                let lit = ((t * 5.6 - order as f64) / 1.0).clamp(0.0, 1.0);
+                let foot = up.off(c, 0.42 * turn.sin(), -0.42 * turn.cos(), 0.0);
+                plate(up, foot, size, turn, lit, fade);
+            }
+        }
+        Kind::Beam => {
+            let a = beam_alpha(t);
+            let reach = l.r * ease(t / 0.16);
+            let (ux, uy) = (l.heading.cos(), l.heading.sin());
+            let z = fz + 0.65;
+            let (from, to) = (up.at(l.x + ux * 0.45, l.y + uy * 0.45, z), up.at(l.x + ux * reach, l.y + uy * reach, z));
+            let thick = (1.0 + 0.12 * (secs * 60.0).sin()) * (0.35 + 0.65 * a as f64);
+            for (w, rgb, alpha) in [(1.9, ATOMIC[3], 0.2), (1.25, ATOMIC[2], 0.45), (0.72, ATOMIC[1], 0.85), (0.34, WHITE, 1.0)] {
+                up.line(from, to, w * thick, rgb, alpha * a);
+                up.disc(from, w * thick * 0.55, rgb, alpha * a);
+                up.disc(to, w * thick * 0.62, rgb, alpha * a);
+            }
+            // two strands of it winding round the core
+            for s in [0.0, PI] {
+                let mut prev: Option<[f32; 2]> = None;
+                for i in 0..=26 {
+                    let f = i as f64 / 26.0;
+                    let off = 0.5 * thick * (f * 15.0 - secs * 30.0 + s).sin();
+                    let d = 0.45 + (reach - 0.45).max(0.0) * f;
+                    let p = up.at(l.x + ux * d - uy * off, l.y + uy * d + ux * off, z);
+                    if let Some(q) = prev {
+                        up.line(q, p, 0.08, ATOMIC[1], 0.9 * a);
+                    }
+                    prev = Some(p);
+                }
+            }
+            up.star(to, 0.95 * thick, 0.3, 6, secs * 9.0, ATOMIC[1], 0.7 * a);
         }
         Kind::Tesseract => {
             // two cubes, one in the other, turning against each other and closing in
@@ -2141,8 +2623,67 @@ fn snowflake(up: &mut Up, c: [f32; 2], r: f64, spin: f64, alpha: f32) {
     up.disc(c, r * 0.15, WHITE, alpha);
 }
 
+/// The trap's jack-o'-lantern at `c`, `s` its half width: ribs, a stem, its face lit by `glow`.
+fn jack(up: &mut Up, c: [f32; 2], s: f64, squash: f64, tilt: f64, glow: f32) {
+    let (w, h) = (s * squash, s * 0.82 / squash);
+    up.ellipse(c, w * 1.12, h * 1.12, tilt, GOURD[3], 1.0);
+    for (dx, rx, rgb) in [(-0.62, 0.42, GOURD[1]), (0.62, 0.42, GOURD[2]), (-0.3, 0.46, GOURD[0]), (0.32, 0.46, GOURD[1]), (0.0, 0.36, GOURD[0])] {
+        let p = up.off(c, dx * w, 0.0, tilt);
+        up.ellipse(p, rx * w, h * (1.0 - 0.14 * f64::abs(dx)), tilt, rgb, if dx == 0.0 { 0.75 } else { 1.0 });
+    }
+    up.shape(c, &[(-0.1 * w, -0.95 * h), (-0.02 * w, -1.45 * h), (0.2 * w, -1.5 * h), (0.13 * w, -0.95 * h)], tilt, 0x4E8430, 1.0);
+    // the face: dark cuts, the candle inside them
+    for (k, rgb, a) in [(1.25, 0x2A0C04, 1.0), (0.68, mix(CANDLE[2], CANDLE[0], glow as f64), 1.0)] {
+        for side in [-1.0, 1.0] {
+            let e = up.off(c, side * 0.4 * w, -0.2 * h, tilt);
+            up.shape(e, &[(-0.26 * side * w * k, 0.16 * h * k), (0.3 * side * w * k, -0.3 * h * k), (0.2 * side * w * k, 0.24 * h * k)], tilt, rgb, a);
+        }
+        let m = up.off(c, 0.0, 0.36 * h, tilt);
+        let n = 8;
+        let pt = |i: usize, low: bool| {
+            let u = i as f64 / n as f64 * 2.0 - 1.0;
+            let mid = -0.22 * u * u;
+            let half = 0.24 * (1.0 - 0.7 * u * u) * k;
+            let tooth = if i % 2 == 0 { 0.35 } else { 1.0 };
+            (u * 0.66 * w * k.max(0.9), h * (mid + if low { half * tooth } else { -half * (1.35 - tooth) }))
+        };
+        for i in 0..n {
+            let q = [pt(i, false), pt(i + 1, false), pt(i + 1, true), pt(i, true)].map(|p| up.off(m, p.0, p.1, tilt));
+            up.quad(q, rgb, a);
+        }
+    }
+}
+
+/// A wrapped sweet at `c`: a striped ball, a twist of paper either side.
+fn candy(up: &mut Up, c: [f32; 2], s: f64, rot: f64, rgb: u32) {
+    for side in [-1.0, 1.0] {
+        up.shape(up.off(c, side * s * 1.35, 0.0, rot), &[(-side * s * 0.6, 0.0), (side * s * 0.55, -s * 0.75), (side * s * 0.3, 0.0), (side * s * 0.55, s * 0.75)], rot, mix(rgb, WHITE, 0.45), 1.0);
+    }
+    up.disc(c, s * 1.12, mix(rgb, 0x201020, 0.6), 1.0);
+    up.disc(c, s, rgb, 1.0);
+    up.shape(c, &[(-s * 0.75, -s * 0.5), (-s * 0.35, -s * 0.85), (s * 0.75, s * 0.5), (s * 0.35, s * 0.85)], rot, WHITE, 0.9);
+}
+
+/// One of the Kaiju's plates standing at `foot`, `s` tall, leaning `turn`: dark, the light rising
+/// up it as `lit` goes from 0 to 1.
+fn plate(up: &mut Up, foot: [f32; 2], s: f64, turn: f64, lit: f64, alpha: f32) {
+    if s <= 0.01 {
+        return;
+    }
+    const LEAF: [(f64, f64); 11] = [(-0.16, 0.0), (-0.38, -0.22), (-0.3, -0.4), (-0.46, -0.58), (-0.24, -0.72), (0.0, -1.08), (0.24, -0.72), (0.46, -0.58), (0.3, -0.4), (0.38, -0.22), (0.16, 0.0)];
+    let mid = up.off(foot, 0.48 * s * turn.sin(), -0.48 * s * turn.cos(), 0.0);
+    let pts = |k: f64| LEAF.map(|(x, y)| (x * s * k, (y + 0.48) * s * k));
+    if lit > 0.0 {
+        up.glow(mid, s * 0.95, ATOMIC[2], lit as f32 * alpha);
+    }
+    up.shape(mid, &pts(1.12), turn, mix(0x0C1424, ATOMIC[2], lit), alpha);
+    up.shape(mid, &pts(0.96), turn, mix(0x26384E, ATOMIC[2], lit), alpha);
+    up.shape(mid, &pts(0.66), turn, mix(0x3A5470, ATOMIC[1], lit), alpha);
+    up.shape(mid, &pts(0.34), turn, mix(0x52708C, WHITE, lit), alpha);
+}
+
 impl Particles {
-    /// `--effect 2xx` for looks 81 to 103 (tests): each as the server would send it, on us or
+    /// `--effect 2xx` for looks 81 to 103 and 127 to 129 (tests): each as the server would send it, on us or
     /// beside us.
     pub(super) fn test_realm(&mut self, which: u8, world: &World, now: i32) {
         let Some(me) = world.player() else { return };
@@ -2182,6 +2723,9 @@ impl Particles {
             look::FROST => vec![(0, fx((mx, my), me.id, 0.8, 0xB8E8FF, 3000, 0)), (600, fx((mx, my), me.id, 8.0, 0xB8E8FF, 0, 1))],
             look::FORGE => vec![(0, fx((mx, my), me.id, 1.5, 0x60C8FF, 1500, 2 + 16 * 4))],
             look::LOOT => vec![(0, fx(beside, me.id, 0.6, 0xB070FF, 700, 3))],
+            look::CURE => vec![(0, fx(beside, -1, 4.0, 0x96E250, 0, 0)), (100, fx(beside, -1, 3.0, 0x96E250, 4000, 2)), (200, fx((mx, my), me.id, 0.7, 0x96E250, 2000, 1)), (2200, fx((mx, my), me.id, 0.7, 0x96E250, 2000, 5)), (4200, fx((mx, my), me.id, 0.7, 0x96E250, 2000, 9))],
+            look::LANTERN => vec![(0, fx(beside, -1, 4.0, 0xFF9828, 10_000, 0)), (1500, fx(beside, -1, 4.0, 0xFF9828, 0, 1)), (1500, fx(beside, me.id, 0.0, 0xFF9828, 700, 4 + 8 * 5)), (1600, fx(beside, -1, 4.0, 0xFF9828, 1000, 2)), (2600, fx(beside, -1, 4.0, 0xFF9828, 0, 3))],
+            look::TITAN => vec![(0, fx((mx, my), me.id, 1.0, 0x5AC8FF, 450, 0)), (450, fx((mx, my), me.id, 10.0, 0x5AC8FF, 600, 1 + 4 * 340)), (1700, fx((mx, my), me.id, 3.5, 0x5AC8FF, 700, 2)), (2100, fx((mx, my), me.id, 5.5, 0x5AC8FF, 700, 6)), (2500, fx((mx, my), me.id, 7.5, 0x5AC8FF, 700, 10))],
             _ => return,
         };
         for (at, e) in list {

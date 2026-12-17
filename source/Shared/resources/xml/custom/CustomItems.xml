@@ -3615,12 +3615,54 @@
 		<RealmMaterial/>
 		<BagType>4</BagType>
 	</Object>
-	<Object type="0x8e20" id="Realmforged Dirk of Cronus">
+	<Object type="0x8e50" id="Plague Phial">
 		<Class>Equipment</Class>
 		<Item/>
 		<Texture>
 			<File>realmLines8x8</File>
 			<Index>0x10</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>A phial out of the Plague Doctor's bag. Don't open it. The Realmforge makes the Flask of the Last Cure from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e51" id="Grinning Seed">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x11</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>A seed of the Possessed Pumpkin. It grins when you look away. The Realmforge makes the Jack-o'-Lantern Trap from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e52" id="Kaiju Scute">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x12</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Description>A plate off the Ancient Kaiju's back, still warm with its light. The Realmforge makes the Titan's Backplate from it. Use it to put it in your forge storage, which the Realmforge takes it from.</Description>
+		<Sound>use_potion</Sound>
+		<Consumable/>
+		<RealmMaterial/>
+		<BagType>4</BagType>
+	</Object>
+	<Object type="0x8e20" id="Realmforged Dirk of Cronus">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x13</Index>
 		</Texture>
 		<SlotType>2</SlotType>
 		<Description>The Dirk of Cronus, reforged in the realm's stone: three shots where it had one, further and faster.</Description>
@@ -3699,7 +3741,7 @@
 		<Item/>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x11</Index>
+			<Index>0x14</Index>
 		</Texture>
 		<SlotType>37</SlotType>
 		<Description>Woven through with the Lost Lands' crystals. It guards your friends as much as it drives you on.</Description>
@@ -3724,7 +3766,7 @@
 		<Item/>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x12</Index>
+			<Index>0x15</Index>
 		</Texture>
 		<SlotType>37</SlotType>
 		<Description>The Coat of the Lost Lands, reforged in the realm's stone. Its crystals answer when you're struck.</Description>
@@ -3752,7 +3794,7 @@
 		<Item/>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x13</Index>
+			<Index>0x16</Index>
 		</Texture>
 		<SlotType>5005</SlotType>
 		<Description>Cast from the Ghost Ship's own guns. Its ball passes through everything in its way.</Description>
@@ -3788,7 +3830,7 @@
 		<Item/>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x14</Index>
+			<Index>0x17</Index>
 		</Texture>
 		<SlotType>5005</SlotType>
 		<Description>The Vile Spirit Cannon, reforged in the realm's stone. Its dead crew still mans it.</Description>
@@ -3839,7 +3881,7 @@
 		<Item/>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x15</Index>
+			<Index>0x18</Index>
 		</Texture>
 		<SlotType>200</SlotType>
 		<Description>Wrapped in the Sphinx's riddles, written in sand. Its punches find the gaps in any armour.</Description>
@@ -3867,7 +3909,7 @@
 		<Item/>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x16</Index>
+			<Index>0x19</Index>
 		</Texture>
 		<SlotType>200</SlotType>
 		<Description>The Wraps of the Sand Riddle, reforged in the realm's stone. The riddle is answered with your fists.</Description>
@@ -3992,7 +4034,7 @@
 		<Item/>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x17</Index>
+			<Index>0x1a</Index>
 		</Texture>
 		<SlotType>25</SlotType>
 		<Description>Kageboshi, reforged in the realm's stone and the statues' jade.</Description>
@@ -4045,7 +4087,7 @@
 		<Item/>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x18</Index>
+			<Index>0x1b</Index>
 		</Texture>
 		<SlotType>27</SlotType>
 		<Description>Forged from the Dragon Head's scales. Four heavy blades where others throw five.</Description>
@@ -4076,7 +4118,7 @@
 		<Item/>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x19</Index>
+			<Index>0x1c</Index>
 		</Texture>
 		<SlotType>27</SlotType>
 		<Description>The Dragonscale Wakizashi, reforged in the realm's stone. The dragon's scales and breath are yours.</Description>
@@ -4212,7 +4254,7 @@
 		<Item/>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x1a</Index>
+			<Index>0x1d</Index>
 		</Texture>
 		<SlotType>36</SlotType>
 		<Description>The Gilded Thief's own, quick and light. Two blades at a time, reaching a little further.</Description>
@@ -4240,7 +4282,7 @@
 		<Item/>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x1b</Index>
+			<Index>0x1e</Index>
 		</Texture>
 		<SlotType>36</SlotType>
 		<Description>The Pickpocket's Twinblades, reforged in the realm's stone. They steal more than gold.</Description>
@@ -4321,7 +4363,7 @@
 		<Item/>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x1c</Index>
+			<Index>0x1f</Index>
 		</Texture>
 		<SlotType>128</SlotType>
 		<Description>Binds the Blight Mother herself to your will, for a while. Her spores pierce armour.</Description>
@@ -4343,7 +4385,7 @@
 		<Item/>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x1d</Index>
+			<Index>0x20</Index>
 		</Texture>
 		<SlotType>128</SlotType>
 		<Description>The Scroll of the Blight Mother, reforged in the realm's stone. Her blight spreads.</Description>
@@ -4411,6 +4453,171 @@
 		<ActivateOnEquip stat="3" amount="61">IncrementStat</ActivateOnEquip>
 		<Cooldown>0.5</Cooldown>
 		<MpCost>95</MpCost>
+	</Object>
+	<Object type="0x8e1d" id="Flask of the Last Cure">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x0e</Index>
+		</Texture>
+		<SlotType>18</SlotType>
+		<Description>The Plague Doctor swore by it. It bursts harder than any other poison and lingers less.</Description>
+		<RealmLine event="Plague Doctor" core="Plague Phial" ut="Flask of the Last Cure" forged="Realmforged Flask of the Last Cure"/>
+		<BagType>6</BagType>
+		<FameBonus>5</FameBonus>
+		<Soulbound/>
+		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<MpCost>120</MpCost>
+		<Activate radius="6.5" impactDamage="1000" totalDamage="2150" duration="5" throwTime="0.8" throwRange="28" color="0xFF96E250">PoisonGrenade</Activate>
+	</Object>
+	<Object type="0x8e2f" id="Realmforged Flask of the Last Cure">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x0f</Index>
+		</Texture>
+		<SlotType>18</SlotType>
+		<Description>The Flask of the Last Cure, reforged in the realm's stone. The Doctor is in.</Description>
+		<RealmLine event="Plague Doctor" core="Plague Phial" ut="Flask of the Last Cure" forged="Realmforged Flask of the Last Cure"/>
+		<Realmforged/>
+		<RealmForm name="Side Effects" awakened="Then Cursed for 2 s.">The enemies it lands on are Slowed for 2 s, then Exposed for 2 s.</RealmForm>
+		<RealmForm name="Bedside Manner" awakened="It stays for 6 s.">Where it lands, a pool of cure stays for 4 s: players within 3 tiles of its middle get 40 health every half second.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<ActivateOnEquip stat="27" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="61">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="61">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<MpCost>120</MpCost>
+		<Activate radius="7.5" impactDamage="800" totalDamage="2600" duration="5" throwTime="0.8" throwRange="28" color="0xFF96E250">PoisonGrenade</Activate>
+	</Object>
+	<Object type="0x8e1e" id="Jack-o'-Lantern Trap">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x10</Index>
+		</Texture>
+		<SlotType>20</SlotType>
+		<Description>Carved with care and left out in the dark. It lands quickly and goes off with a bang.</Description>
+		<RealmLine event="Possessed Pumpkin" core="Grinning Seed" ut="Jack-o'-Lantern Trap" forged="Realmforged Jack-o'-Lantern Trap"/>
+		<BagType>6</BagType>
+		<FameBonus>5</FameBonus>
+		<Soulbound/>
+		<ActivateOnEquip stat="20" amount="7">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<MpCost>115</MpCost>
+		<Activate radius="6.5" totalDamage="750" condDuration="5" throwTime="0.8">Trap</Activate>
+	</Object>
+	<Object type="0x8e30" id="Realmforged Jack-o'-Lantern Trap">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x11</Index>
+		</Texture>
+		<SlotType>20</SlotType>
+		<Description>The Jack-o'-Lantern Trap, reforged in the realm's stone. Its grin is wider now.</Description>
+		<RealmLine event="Possessed Pumpkin" core="Grinning Seed" ut="Jack-o'-Lantern Trap" forged="Realmforged Jack-o'-Lantern Trap"/>
+		<Realmforged/>
+		<RealmForm name="Trick" awakened="And a third time.">A second after it springs, its face lights up where it stood and it bursts again for 300, past defense.</RealmForm>
+		<RealmForm name="Treat" awakened="Up to 8 enemies.">For each enemy it catches, up to 5, a sweet flies to every player within 8 tiles: 20 health and 5 mana each.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<ActivateOnEquip stat="20" amount="8">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="61">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="61">IncrementStat</ActivateOnEquip>
+		<Usable/>
+		<MpCost>115</MpCost>
+		<Activate radius="7.5" totalDamage="700" condDuration="6" throwTime="0.8">Trap</Activate>
+	</Object>
+	<Object type="0x8e1f" id="Titan's Backplate">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x12</Index>
+		</Texture>
+		<SlotType>5</SlotType>
+		<Description>One plate from the Ancient Kaiju's back, and it takes both arms to lift. Four heavy waves, flung further than any other shield's.</Description>
+		<RealmLine event="Ancient Kaiju" core="Kaiju Scute" ut="Titan's Backplate" forged="Realmforged Titan's Backplate"/>
+		<BagType>6</BagType>
+		<FameBonus>5</FameBonus>
+		<Soulbound/>
+		<Sound>spell/fire_spray</Sound>
+		<Projectile>
+			<ObjectId>Realm Titan Wave</ObjectId>
+			<Speed>160</Speed>
+			<MinDamage>470</MinDamage>
+			<MaxDamage>540</MaxDamage>
+			<LifetimeMS>260</LifetimeMS>
+			<Size>140</Size>
+			<ConditionEffect duration="3">Stunned</ConditionEffect>
+			<ConditionEffect duration="3">Exposed</ConditionEffect>
+			<MultiHit/>
+			<PassesCover/>
+			<ParticleTrail intensity="0.8" lifetimeMS="300">0x5AC8FF</ParticleTrail>
+		</Projectile>
+		<ActivateOnEquip stat="21" amount="16">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<ConditionEffect duration="3">Stunned</ConditionEffect>
+		<ConditionEffect duration="3">Exposed</ConditionEffect>
+		<Usable/>
+		<MpCost>105</MpCost>
+		<Activate>Shoot</Activate>
+		<Activate effect="Armored" duration="2.5">ConditionEffectSelf</Activate>
+		<NumProjectiles>4</NumProjectiles>
+	</Object>
+	<Object type="0x8e31" id="Realmforged Titan's Backplate">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture>
+			<File>realmLines16x16</File>
+			<Index>0x13</Index>
+		</Texture>
+		<SlotType>5</SlotType>
+		<Description>The Titan's Backplate, reforged in the realm's stone. Light climbs its plates again.</Description>
+		<RealmLine event="Ancient Kaiju" core="Kaiju Scute" ut="Titan's Backplate" forged="Realmforged Titan's Backplate"/>
+		<Realmforged/>
+		<RealmForm name="Atomic Breath" awakened="1,300.">Every third bash, light climbs its plates and looses a beam the way you bash: 900 to every enemy within 10 tiles along it, past defense.</RealmForm>
+		<RealmForm name="Aftershock" awakened="A third shock, within 7.5.">The ground breaks round you after each bash: 150 to the enemies within 3.5 tiles, then again within 5.5, Slowing them for 2 s.</RealmForm>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound/>
+		<Sound>spell/fire_spray</Sound>
+		<Projectile>
+			<ObjectId>Realm Titan Wave</ObjectId>
+			<Speed>160</Speed>
+			<MinDamage>335</MinDamage>
+			<MaxDamage>390</MaxDamage>
+			<LifetimeMS>240</LifetimeMS>
+			<Size>140</Size>
+			<ConditionEffect duration="3">Stunned</ConditionEffect>
+			<ConditionEffect duration="3">Exposed</ConditionEffect>
+			<MultiHit/>
+			<PassesCover/>
+			<ParticleTrail intensity="0.8" lifetimeMS="300">0x5AC8FF</ParticleTrail>
+		</Projectile>
+		<ActivateOnEquip stat="21" amount="17">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="61">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="61">IncrementStat</ActivateOnEquip>
+		<ConditionEffect duration="3">Stunned</ConditionEffect>
+		<ConditionEffect duration="3">Exposed</ConditionEffect>
+		<Usable/>
+		<MpCost>105</MpCost>
+		<Activate>Shoot</Activate>
+		<Activate effect="Armored" duration="3">ConditionEffectSelf</Activate>
+		<NumProjectiles>6</NumProjectiles>
 	</Object>
 	<Object type="0x8e40" id="Blight Mother Ally Summon">
 		<Class>Character</Class>
@@ -4503,7 +4710,7 @@
 		<Class>Projectile</Class>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x1e</Index>
+			<Index>0x21</Index>
 		</Texture>
 		<Rotation>300</Rotation>
 	</Object>
@@ -4511,7 +4718,7 @@
 		<Class>Projectile</Class>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x1f</Index>
+			<Index>0x22</Index>
 		</Texture>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
@@ -4519,7 +4726,7 @@
 		<Class>Projectile</Class>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x20</Index>
+			<Index>0x23</Index>
 		</Texture>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
@@ -4527,7 +4734,7 @@
 		<Class>Projectile</Class>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x21</Index>
+			<Index>0x24</Index>
 		</Texture>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
@@ -4535,7 +4742,7 @@
 		<Class>Projectile</Class>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x22</Index>
+			<Index>0x25</Index>
 		</Texture>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
@@ -4543,7 +4750,7 @@
 		<Class>Projectile</Class>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x23</Index>
+			<Index>0x26</Index>
 		</Texture>
 		<Rotation>160</Rotation>
 	</Object>
@@ -4551,7 +4758,7 @@
 		<Class>Projectile</Class>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x24</Index>
+			<Index>0x27</Index>
 		</Texture>
 		<Rotation>160</Rotation>
 	</Object>
@@ -4559,7 +4766,7 @@
 		<Class>Projectile</Class>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x25</Index>
+			<Index>0x28</Index>
 		</Texture>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
@@ -4567,7 +4774,7 @@
 		<Class>Projectile</Class>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x26</Index>
+			<Index>0x29</Index>
 		</Texture>
 		<Rotation>220</Rotation>
 	</Object>
@@ -4575,7 +4782,15 @@
 		<Class>Projectile</Class>
 		<Texture>
 			<File>realmLines8x8</File>
-			<Index>0x27</Index>
+			<Index>0x2a</Index>
+		</Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x8e4f" id="Realm Titan Wave">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>realmLines8x8</File>
+			<Index>0x2b</Index>
 		</Texture>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>

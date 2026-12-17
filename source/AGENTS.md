@@ -30,7 +30,6 @@ dotnet test source\Tests                                                        
   `git diff --ignore-cr-at-eol` shows nothing, then restore the files it touched (it writes LF,
   so git lists them changed). `build_resurrection.py` doesn't reproduce `Resurrection.xml` (hand
   edits since, and it moves type codes in `resurrection.json`): patch the XML in place.
-  `build_realm_lines.py` stops at import (`draw_king.py`, `KeyError: 'hand'`).
 - **Slow tests:** an `Assert.True(cond, $"...")` message is built every time, even when the check
   passes (a map drawing in one made a 40-seed test take minutes a seed). Build such messages only
   on failure: `if (!cond) Assert.Fail(...)`.

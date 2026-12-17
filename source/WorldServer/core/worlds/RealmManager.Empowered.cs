@@ -40,6 +40,9 @@ namespace WorldServer.core.worlds
             ["Starborn Colossus"] = "Starborn Colossus",
             ["Blight Mother"] = "Blight Mother",
             ["Rime Herald"] = "Rime Herald",
+            ["Plague Doctor"] = "Plague Doctor",
+            ["Possessed Pumpkin"] = "Possessed Pumpkin",
+            ["Ancient Kaiju"] = "Ancient Kaiju",
         };
 
         // an event's monsters within this of its heart are its (its set piece), and its kills

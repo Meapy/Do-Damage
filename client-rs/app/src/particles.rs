@@ -242,7 +242,7 @@ pub struct Particles {
     pub chi: crate::chi::ChiMemory,
     /// The Crucible's caches' charges in flight to their champions (`cache.rs`, look 59).
     shells: Vec<cache::Shell>,
-    /// The realm's signature items' powers (`realm.rs`, looks 81 to 103).
+    /// The realm's signature items' powers (`realm.rs`, looks 81 to 103 and 127 to 129).
     realms: Vec<realm::RealmLook>,
     /// The Black Between's gear at work (`between.rs`, looks 104 to 108).
     betweens: Vec<between::BetweenLook>,

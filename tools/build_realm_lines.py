@@ -10,7 +10,7 @@ Two lines are UTs that were already there (the Dirk of Cronus and Kageboshi): on
 Realmforged items are made here.
 
 Writes:
-- the 16 materials (Realmstone and each event's core), the 13 new UTs, the 15 Realmforged items,
+- the 19 materials (Realmstone and each event's core), the 16 new UTs, the 18 Realmforged items,
   the Scroll of the Blight Mother's summons and the Defense System Turret's turrets into both
   copies of CustomItems.xml, between the BEGIN and END marks (replacing what's there). Each item's
   numbers start from its class's T8 (or T14 weapon) and are set in LINES below.
@@ -21,7 +21,8 @@ Writes:
   client): the materials drawn here (MATERIALS), then the UTs, the Realmforged items and the shots
   drawn by hand in tools/realm_line_art.py.
 
-Type codes 0x8E00 to 0x8E4F are kept: characters store items by type code, so never renumber them.
+Type codes 0x8E00 to 0x8E5F are kept (the materials past the sixteenth from 0x8E50): characters store
+items by type code, so never renumber them, and add lines, materials and shots at the end only.
 Needs Pillow.
 """
 
@@ -71,6 +72,9 @@ PALETTES = {
     "star": [(40, 44, 96), (120, 130, 210), (255, 244, 192), (255, 255, 255)],
     "spore": [(56, 72, 16), (110, 150, 40), (154, 208, 64), (232, 250, 180)],
     "rime": [(48, 88, 128), (110, 170, 220), (184, 232, 255), (250, 255, 255)],
+    "plague": [(40, 40, 60), (56, 130, 60), (150, 226, 80), (240, 255, 190)],
+    "pumpkin": [(120, 46, 12), (206, 96, 20), (255, 160, 48), (255, 240, 170)],
+    "titan": [(26, 38, 62), (50, 110, 180), (100, 206, 255), (236, 252, 255)],
 }
 
 # 8 by 8, a character a pixel: 1-4 the palette dark to light, . nothing
@@ -90,6 +94,9 @@ SHAPES = {
     "coin": ["..3333..", ".344443.", "34422443", "34233243", "34322443", "34444443", ".322223.", "..1111.."],
     "star": ["...4....", "...4....", "..444...", "4443444.", ".43332..", "..3.32..", ".3...2..", "........"],
     "spore": ["..3..3..", ".3....3.", "...44...", "3.4334.3", "..4332..", "3..33..3", ".3....3.", "..2..2.."],
+    "phial": ["..1111..", "...44...", "...32...", "..4..3..", ".4.4..3.", ".433332.", ".322222.", "..2222.."],
+    "seed": ["...44...", "..4333..", ".433332.", ".4.33.2.", ".332233.", ".3.44.2.", "..3222..", "...21..."],
+    "scute": ["...4....", "..434.4.", ".4332343", "43322332", ".3221321", "..22121.", "..1121..", "...11..."],
     "rime": ["...4....", ".4.4.4..", "..444...", "4444444.", "..444...", ".4.4.4..", "...4....", "........"],
 }
 
@@ -111,6 +118,9 @@ MATERIALS = [
     ("Starborn Fragment", "star", "star", "A fragment of the Starborn Colossus. The Realmforge makes the Starfallen Wings from it."),
     ("Blight Spore", "spore", "spore", "A spore of the Blight Mother. The Realmforge makes the Scroll of the Blight Mother from it."),
     ("Rime Crystal", "rime", "rime", "Frost from the Rime Herald's song. The Realmforge makes the Rimesong Lute from it."),
+    ("Plague Phial", "plague", "phial", "A phial out of the Plague Doctor's bag. Don't open it. The Realmforge makes the Flask of the Last Cure from it."),
+    ("Grinning Seed", "pumpkin", "seed", "A seed of the Possessed Pumpkin. It grins when you look away. The Realmforge makes the Jack-o'-Lantern Trap from it."),
+    ("Kaiju Scute", "titan", "scute", "A plate off the Ancient Kaiju's back, still warm with its light. The Realmforge makes the Titan's Backplate from it."),
 ]
 MATERIAL_DESC_END = " Use it to put it in your forge storage, which the Realmforge takes it from."
 
@@ -293,6 +303,43 @@ LINES = [
          forms=[("Barrow Chill", "The players its song Inspires also get 5 defense.", "8 defense."),
                 ("Frozen Refrain", "Every third song frees the players in range of Slowed, Paralyzed, Stunned and Dazed and makes them Speedy for 2 s.",
                  "Every second song.")]),
+    dict(event="Plague Doctor", palette="plague", source="Grimhydra Poison", ut="Flask of the Last Cure",
+         ut_desc="The Plague Doctor swore by it. It bursts harder than any other poison and lingers less.",
+         ut_set=[("Activate", "impactDamage", "1000"), ("Activate", "totalDamage", "2150"), ("Activate", "radius", "6.5"),
+                 ("Activate", "color", "0xFF96E250")],
+         forged="Realmforged Flask of the Last Cure",
+         forged_set=[("Activate", "impactDamage", "800"), ("Activate", "totalDamage", "2600"), ("Activate", "radius", "7.5"),
+                     ("Activate", "color", "0xFF96E250")],
+         forged_desc="The Flask of the Last Cure, reforged in the realm's stone. The Doctor is in.",
+         forms=[("Side Effects", "The enemies it lands on are Slowed for 2 s, then Exposed for 2 s.",
+                 "Then Cursed for 2 s."),
+                ("Bedside Manner", "Where it lands, a pool of cure stays for 4 s: players within 3 tiles of its middle get 40 health every half second.",
+                 "It stays for 6 s.")]),
+    dict(event="Possessed Pumpkin", palette="pumpkin", source="Mantlecrusher Trap", ut="Jack-o'-Lantern Trap",
+         ut_desc="Carved with care and left out in the dark. It lands quickly and goes off with a bang.",
+         ut_set=[("Activate", "totalDamage", "750"), ("Activate", "radius", "6.5"), ("Activate", "condDuration", "5"),
+                 ("Activate", "throwTime", "0.8")],
+         forged="Realmforged Jack-o'-Lantern Trap",
+         forged_set=[("Activate", "totalDamage", "700"), ("Activate", "radius", "7.5"), ("Activate", "condDuration", "6"),
+                     ("Activate", "throwTime", "0.8")],
+         forged_desc="The Jack-o'-Lantern Trap, reforged in the realm's stone. Its grin is wider now.",
+         forms=[("Trick", "A second after it springs, its face lights up where it stood and it bursts again for 300, past defense.",
+                 "And a third time."),
+                ("Treat", "For each enemy it catches, up to 5, a sweet flies to every player within 8 tiles: 20 health and 5 mana each.",
+                 "Up to 8 enemies.")]),
+    dict(event="Ancient Kaiju", palette="titan", source="Shield of Belligerence", ut="Titan's Backplate",
+         ut_desc="One plate from the Ancient Kaiju's back, and it takes both arms to lift. Four heavy waves, flung further than any other shield's.",
+         ut_set=[("NumProjectiles", None, "4"), ("Projectile/MinDamage", None, "470"), ("Projectile/MaxDamage", None, "540"),
+                 ("Projectile/LifetimeMS", None, "260"), ("Projectile/ObjectId", None, "Realm Titan Wave")],
+         forged="Realmforged Titan's Backplate",
+         forged_set=[("Projectile/MinDamage", None, "335"), ("Projectile/MaxDamage", None, "390"),
+                     ("Projectile/LifetimeMS", None, "240"), ("Projectile/ObjectId", None, "Realm Titan Wave"),
+                     ("Activate:ConditionEffectSelf", "duration", "3")],
+         forged_desc="The Titan's Backplate, reforged in the realm's stone. Light climbs its plates again.",
+         forms=[("Atomic Breath", "Every third bash, light climbs its plates and looses a beam the way you bash: 900 to every enemy within 10 tiles along it, past defense.",
+                 "1,300."),
+                ("Aftershock", "The ground breaks round you after each bash: 150 to the enemies within 3.5 tiles, then again within 5.5, Slowing them for 2 s.",
+                 "A third shock, within 7.5.")]),
 ]
 
 # the summons and turrets the scroll and the blueprint bring: id, damage, armour-piercing
@@ -300,7 +347,7 @@ SUMMONS = [("Blight Mother Ally Summon", 80), ("Blight Mother Ally Forged Summon
            ("Blight Mother Ally Forged Bond Summon", 75)]
 SENTRIES = [("Defense System Sentry", 110), ("Realmforged Defense System Sentry", 120)]
 
-CODE_MATERIALS, CODE_UT, CODE_FORGED, CODE_OBJECTS = 0x8E00, 0x8E10, 0x8E20, 0x8E40
+CODE_MATERIALS, CODE_UT, CODE_FORGED, CODE_OBJECTS, CODE_MORE = 0x8E00, 0x8E10, 0x8E20, 0x8E40, 0x8E50
 FAME_UT, FAME_FORGED = 5, 6
 
 
@@ -375,7 +422,7 @@ def element_lines(el, depth):
 
 
 KEEP = {"Sound", "Activate", "ActivateOnEquip", "Usable", "MpCost", "MpEndCost", "Cooldown", "Projectile",
-        "MultiPhase", "ExtraTooltipData", "OldSound", "ConditionEffect"}
+        "MultiPhase", "ExtraTooltipData", "OldSound", "ConditionEffect", "NumProjectiles", "ArcGap"}
 
 
 def ability(src, sets, bump):
@@ -493,12 +540,17 @@ def item_lines(code, name, at, slot, desc, body, extra):
     return lines + ["\t</Object>"]
 
 
+def material_code(n):
+    """The sixteen first materials fill 0x8E00 to 0x8E0F; the ones after are at 0x8E50."""
+    return CODE_MATERIALS + n if n < 0x10 else CODE_MORE + n - 0x10
+
+
 def block(items, at):
     out = ["\t" + BEGIN]
     for n, (name, _, _, desc) in enumerate(MATERIALS):
         sheet, index = at[name]
         out += [
-            f'\t<Object type="0x{CODE_MATERIALS + n:04x}" id="{esc(name)}">',
+            f'\t<Object type="0x{material_code(n):04x}" id="{esc(name)}">',
             "\t\t<Class>Equipment</Class>",
             "\t\t<Item/>",
             "\t\t<Texture>",
@@ -535,6 +587,7 @@ def block(items, at):
                           line["forged_desc"], body,
                           [mark, "\t\t<Realmforged/>"] + forms
                           + ["\t\t<BagType>6</BagType>", f"\t\t<FameBonus>{FAME_FORGED}</FameBonus>", "\t\t<Soulbound/>"])
+    assert CODE_UT + ut_n <= CODE_FORGED, "the UTs' type codes run into the Realmforged items'"
     code = CODE_OBJECTS
     blight = items["Blight Mother"]
     for name, dmg in SUMMONS:

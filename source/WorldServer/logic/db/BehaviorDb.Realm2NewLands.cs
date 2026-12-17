@@ -12,9 +12,12 @@ namespace WorldServer.logic
     // everything that lives in the lands are ours (tools/build_realm2.py, its MOBS lists).
     partial class BehaviorDb
     {
-        // a realm event's loot: the realm's gear and potions, its own two potions, and `rare`
-        private static MobDrops[] R2Event(string potionA, string potionB, params MobDrops[] rare) => new MobDrops[]
+        // a realm event's loot: its line's UT and Realmforged item, the realm's gear and potions, its own
+        // two potions, and `rare`
+        private static MobDrops[] R2Event(ItemLoot ut, ItemLoot forged, string potionA, string potionB, params MobDrops[] rare) => new MobDrops[]
         {
+            // the realm's signature line: its UT and Realmforged item (tools/build_realm_lines.py)
+            new Threshold(0.005, ut, forged),
             new Threshold(0.005, LootTemplates.BasicDrop()),
             new Threshold(0.005, LootTemplates.BasicPots()),
             new Threshold(0.01, new ItemLoot(potionA, 0.5), new ItemLoot(potionB, 0.5)),
@@ -131,7 +134,8 @@ namespace WorldServer.logic
                     new KeepMinions("R2 Plague Rat", 2, 6000)
                     )
                 ),
-            R2Event("Potion of Vitality", "Potion of Wisdom",
+            R2Event(new ItemLoot("Flask of the Last Cure", 0.005), new ItemLoot("Realmforged Flask of the Last Cure", 0.0005),
+                "Potion of Vitality", "Potion of Wisdom",
                 new ItemLoot("Plague Poison", 0.01),
                 new ItemLoot("Skull of Corrupted Souls", 0.003)
                 )
@@ -276,7 +280,8 @@ namespace WorldServer.logic
                     new Starfall(Starfall.Area.Players, 14, 2.2, 125, new Cooldown(2000, 300), color: 0xFFFF9828, fillMs: 1200)
                     )
                 ),
-            R2Event("Potion of Attack", "Potion of Vitality",
+            R2Event(new ItemLoot("Jack-o'-Lantern Trap", 0.005), new ItemLoot("Realmforged Jack-o'-Lantern Trap", 0.0005),
+                "Potion of Attack", "Potion of Vitality",
                 new ItemLoot("Candy Ring", 0.01),
                 new ItemLoot("Ghostly Prism", 0.004),
                 new ItemLoot("Candy Corn", 0.25)
@@ -401,7 +406,8 @@ namespace WorldServer.logic
                     R2Wave(0, 6, 3, 1.7, 130, 0xFFFF3020, 2600), R2Wave(1, 10, 5.5, 1.7, 130, 0xFFFF3020, 2600)
                     )
                 ),
-            R2Event("Potion of Attack", "Potion of Defense",
+            R2Event(new ItemLoot("Titan's Backplate", 0.005), new ItemLoot("Realmforged Titan's Backplate", 0.0005),
+                "Potion of Attack", "Potion of Defense",
                 new ItemLoot("Leaf Bow", 0.005),
                 new ItemLoot("Crystal Bone Ring", 0.005)
                 )

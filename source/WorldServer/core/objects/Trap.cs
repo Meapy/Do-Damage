@@ -1,4 +1,5 @@
-﻿using Shared.resources;
+﻿using System;
+using Shared.resources;
 using WorldServer.core.net.datas;
 using WorldServer.core.structures;
 using WorldServer.core.worlds;
@@ -19,6 +20,13 @@ namespace WorldServer.core.objects
         private float radius;
         private int t = 0;
 
+        // its ring's and its burst's colour, and what an item's own trap does beyond them
+        // (Player.Realmforged.cs): as it lands, and as it bursts, where and on how many enemies
+        public uint Color = 0xff9000ff;
+        public Action Landed;
+        public Action<Position, int> Sprung;
+        public float Radius => radius;
+
         public Trap(Player player, float radius, int dmg, ConditionEffectIndex eff, float effDuration) : base(player.GameServer, 0x0711, LIFETIME * 1000, true, true, false)
         {
             this.player = player;
@@ -31,12 +39,14 @@ namespace WorldServer.core.objects
 
         public override void Tick(ref TickTime time)
         {
+            if (t == 0 && p == 0)
+                Landed?.Invoke();
             if (t / 500 == p)
             {
                 World.BroadcastIfVisible(new ShowEffect()
                 {
                     EffectType = EffectType.Trap,
-                    Color = new ARGB(0xff9000ff),
+                    Color = new ARGB(Color),
                     TargetObjectId = Id,
                     Pos1 = new Position() { X = radius / 2 }
                 }, this);
@@ -67,15 +77,18 @@ namespace WorldServer.core.objects
             World.BroadcastIfVisible(new ShowEffect()
             {
                 EffectType = EffectType.AreaBlast,
-                Color = new ARGB(0xff9000ff),
+                Color = new ARGB(Color),
                 TargetObjectId = Id,
                 Pos1 = new Position() { X = radius }
             }, this);
 
+            var caught = 0;
             this.AOE(radius, false, enemy =>
             {
+                caught++;
                 (enemy as Enemy).Damage(player, ref time, dmg, false, false, new ConditionEffect(effect, duration));
             });
+            Sprung?.Invoke(new Position(X, Y), caught);
 
             World.LeaveWorld(this);
         }

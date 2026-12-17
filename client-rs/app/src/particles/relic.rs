@@ -271,7 +271,12 @@ pub mod look {
     /// quill's tier + 16 x which of the cast; and a line ending with nothing in it.
     pub const GLYPH: u8 = 125;
     pub const GLYPH_FADE: u8 = 126;
-    pub const LAST: u8 = 126;
+    /// The realm's signature items again (`realm.rs`): the Flask of the Last Cure, the
+    /// Jack-o'-Lantern Trap and the Titan's Backplate.
+    pub const CURE: u8 = 127;
+    pub const LANTERN: u8 = 128;
+    pub const TITAN: u8 = 129;
+    pub const LAST: u8 = 129;
 }
 
 /// Falling, tiles a millisecond each millisecond (12 tiles a second each second).
@@ -980,7 +985,7 @@ impl Particles {
             return;
         }
         // and the realm's signature items
-        if (look::CUBES..=look::LOOT).contains(&look) {
+        if (look::CUBES..=look::LOOT).contains(&look) || (look::CURE..=look::TITAN).contains(&look) {
             self.realm_look(e, look, world, now);
             return;
         }
@@ -2497,7 +2502,7 @@ impl Particles {
                 self.test_ballad(which, world, now);
                 return;
             }
-            look::CUBES..=look::LOOT => {
+            look::CUBES..=look::LOOT | look::CURE..=look::TITAN => {
                 self.test_realm(which, world, now);
                 return;
             }

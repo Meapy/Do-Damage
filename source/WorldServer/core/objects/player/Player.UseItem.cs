@@ -2080,6 +2080,8 @@ namespace WorldServer.core.objects
                         ((Enemy)entity).DamageCounter?.DebuffedBy(this, (int)(eff.EffectDuration * 1000));
                     }
                 });
+                if (world == World)
+                    RealmFlaskLands(item, target, eff.Radius);
             });
         }
 
@@ -2231,6 +2233,7 @@ namespace WorldServer.core.objects
                 var trap = new Trap(this, eff.Radius, AbilityDamage(eff.TotalDamage), eff.ConditionEffect ?? ConditionEffectIndex.Slowed, eff.EffectDuration);
                 trap.Move(target.X, target.Y);
                 trap.Z = Z;
+                RealmTrap(item, trap);
                 world.EnterWorld(trap);
             });
         }

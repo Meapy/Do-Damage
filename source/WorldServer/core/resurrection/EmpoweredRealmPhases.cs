@@ -24,6 +24,7 @@ namespace WorldServer.core.resurrection
             "Cube God", "Pentaract", "Lord of the Lost Lands", "Ghost Ship", "Grand Sphinx", "Hermit God",
             "Skull Shrine", "Garnet Statue", "Dragon Head", "shtrs Defense System", "EH Event Hive",
             "Gilded Thief", "Starborn Colossus", "Blight Mother", "Rime Herald",
+            "Plague Doctor", "Possessed Pumpkin", "Ancient Kaiju",
         };
 
         /// <summary>Below this share of its event's health the signature phase opens.</summary>
@@ -46,13 +47,17 @@ namespace WorldServer.core.resurrection
             "Starborn Colossus" => new[] { MeteorShower() },
             "Blight Mother" => new[] { BlightBloom() },
             "Rime Herald" => new[] { Whiteout() },
+            "Plague Doctor" => new[] { Quarantine() },
+            "Possessed Pumpkin" => new[] { TrickOrTreat() },
+            "Ancient Kaiju" => new[] { Meltdown() },
             _ => Array.Empty<SoulPhase>(),
         };
 
         private const uint CubeBlue = 0xFF4F7BFF, Silver = 0xFFE0E6FF, Crystal = 0xFF7FE8FF, GhostTeal = 0xFF5FFFD0,
             SandGold = 0xFFFFC04F, SeaBlue = 0xFF3FA9FF, BonePurple = 0xFFB04FFF, Garnet = 0xFFFF6B4F, Jade = 0xFF4FFF8B,
             DragonFire = 0xFFFF7A2F, AlarmRed = 0xFFFF3F3F, Honey = 0xFFFFD23F, Gold = 0xFFFFD700, StarLight = 0xFFB8C8FF,
-            Blight = 0xFF8BE04F, Rime = 0xFFBFEFFF;
+            Blight = 0xFF8BE04F, Rime = 0xFFBFEFFF,
+            Cure = 0xFF9BE04F, Lantern = 0xFFFF9828, Treat = 0xFF50FF70, Atomic = 0xFF5AC8FF;
 
         // every player stands in a cube of nine cells: the eight round them burst first, then the
         // middle one, so step out and back in
@@ -411,6 +416,90 @@ namespace WorldServer.core.resurrection
                     a.Wall(a.At(dir + Math.PI, 9), dir, 15, 1.25, Arena.Sig0, a.Gap(15, 3));
                 }, 1300);
                 a.Later(3300, () => a.Ring(Arena.Sig1, 10, aim));
+            },
+        };
+
+        // his ward closes in: three rings of spilt cure, each nearer, each with a doorway further
+        // round than the last, then a ring of his shots from the middle
+        private static SoulPhase Quarantine() => new SoulPhase
+        {
+            Name = "Quarantine", Below = Below, Color = Cure,
+            Line = "Nobody leaves the ward. Doctor's orders.",
+            Every = 11500, Busy = 4000,
+            Run = a =>
+            {
+                var door = a.RandomAngle();
+                var dir = a.Rng.Next(2) == 0 ? 1 : -1;
+                a.Gather(Cure, 5);
+                for (var k = 0; k < 3; k++)
+                {
+                    var r = 9.0 - 2.75 * k;
+                    var n = (int)Math.Round(Math.PI * 2 * r / 2.4);
+                    var open = Math.Max(1, (int)Math.Round(n * 0.2));
+                    var start = door + dir * k * Arena.Deg(55);
+                    for (var j = open; j < n; j++)
+                        a.Blast(a.At(start + (j - (open - 1) / 2.0) * Math.PI * 2 / n, r), 1.45, 1400 + 800 * k, 1.1, Cure,
+                            ConditionEffectIndex.Sick, 3000);
+                }
+                a.Repeat(2, 600, i => a.Ring(Arena.Sig0, 9, door + i * Math.PI / 9), 3200);
+                foreach (var p in a.Targets())
+                    a.Throw(Arena.P(p), Cure);
+            },
+        };
+
+        // eight lanterns round it and one under it: all but two light up and burst, and the two it
+        // marks in green are the treats, the only ground that's left
+        private static SoulPhase TrickOrTreat() => new SoulPhase
+        {
+            Name = "Trick or Treat", Below = Below, Color = Lantern,
+            Line = "TRICK... or treat? The green ones are treats. Run!",
+            Every = 11500, Busy = 3800,
+            Run = a =>
+            {
+                const int spots = 8, fuse = 2400;
+                var off = a.RandomAngle();
+                var treat = a.Rng.Next(spots);
+                for (var j = 0; j < spots; j++)
+                {
+                    var at = a.At(off + j * Math.PI * 2 / spots, 6.5);
+                    if (j == treat || j == (treat + spots / 2) % spots)
+                    {
+                        a.Mark(at, 2.2, fuse, Treat);
+                        continue;
+                    }
+                    a.Throw(at, Lantern);
+                    a.Blast(at, 2.6, fuse, 1.3, Lantern, landed: () => a.RingFrom(at, Arena.Sig1, 5, a.RandomAngle()));
+                }
+                a.Blast(a.Pos, 4.0, fuse, 1.3, Lantern);
+                a.Later(fuse + 500, () => a.Ring(Arena.Sig0, 10, off));
+            },
+        };
+
+        // the light gets out of it: four lines of fire run outward from it, the first at whoever's
+        // nearest, then four more between them
+        private static SoulPhase Meltdown() => new SoulPhase
+        {
+            Name = "Meltdown", Below = Below, Color = Atomic,
+            Line = "SKREEEEEONK!",
+            Every = 11000, Busy = 3800,
+            Run = a =>
+            {
+                var near = a.Nearest();
+                var aim = near != null ? a.AngleTo(Arena.P(near)) : a.RandomAngle();
+                a.Gather(Atomic, 5);
+                for (var pass = 0; pass < 2; pass++)
+                    for (var arm = 0; arm < 4; arm++)
+                    {
+                        var dir = aim + arm * Math.PI / 2 + pass * Math.PI / 4;
+                        for (var step = 0; step < 6; step++)
+                            a.Blast(a.At(dir, 2 + step * 2.0), 1.25, 1200 + pass * 1300 + step * 90, 1.35, Atomic);
+                    }
+                a.Later(1200, () => a.Wave(6, Atomic));
+                a.Later(3400, () =>
+                {
+                    a.Ring(Arena.Sig0, 12, aim);
+                    a.Ring(Arena.Sig1, 8, aim + Math.PI / 8);
+                });
             },
         };
     }

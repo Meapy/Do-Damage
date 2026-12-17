@@ -4240,13 +4240,15 @@ impl App {
                 // every 1.5 s; Kheperu's whole end, 309, every 6 s, and its pop, 310, every 3 s; the
                 // Duat's gear's, 311 to 317, each once through: the seal's heart every 6.5 s, the
                 // wall rising, struck and falling every 3.5 s, the others every 2.5 or 3 s; the
-                // Azure Tempest Seal's whole storm, 322, every 5 s, its arc and clap every 1.5 s)
+                // Azure Tempest Seal's whole storm, 322, every 5 s, its arc and clap every 1.5 s; the
+                // newer realm lines' items, 327 to 329, each once through)
                 let every = match *kind {
                     243 | 305 => 4000,
                     304 | 306..=308 => 1500,
                     309 => 6000,
                     310 => 3000,
-                    312 => 6500,
+                    312 | 327 => 6500,
+                    328 | 329 => 4000,
                     313..=315 => 3500,
                     316 => 3000,
                     311 | 317 => 2500,

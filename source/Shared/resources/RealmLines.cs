@@ -76,6 +76,15 @@ namespace Shared.resources
                 new[] { "Sporelings", "BlightedBond" }, new[] { "Sporelings", "Blighted Bond" }),
             new RealmLine("Rime Herald", new[] { "Rime Herald" }, "Rimesong Lute", "Realmforged Rimesong Lute",
                 "Rime Crystal", false, new[] { "BarrowChill", "FrozenRefrain" }, new[] { "Barrow Chill", "Frozen Refrain" }),
+            new RealmLine("Plague Doctor", new[] { "Plague Doctor" }, "Flask of the Last Cure",
+                "Realmforged Flask of the Last Cure", "Plague Phial", false,
+                new[] { "SideEffects", "BedsideManner" }, new[] { "Side Effects", "Bedside Manner" }),
+            new RealmLine("Possessed Pumpkin", new[] { "Possessed Pumpkin" }, "Jack-o'-Lantern Trap",
+                "Realmforged Jack-o'-Lantern Trap", "Grinning Seed", false,
+                new[] { "Trick", "Treat" }, new[] { "Trick", "Treat" }),
+            new RealmLine("Ancient Kaiju", new[] { "Ancient Kaiju" }, "Titan's Backplate",
+                "Realmforged Titan's Backplate", "Kaiju Scute", false,
+                new[] { "AtomicBreath", "Aftershock" }, new[] { "Atomic Breath", "Aftershock" }),
         };
 
         // The daily bounty: one line a day (UTC) whose event gives double cores.

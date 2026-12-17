@@ -1669,7 +1669,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **The realm's signature lines and the Realmforge** (2026-12-03; `Shared/resources/RealmLines.cs`,
   `tools/build_realm_lines.py`, `Player.Realmforged.cs`, `commands/doomed/Realmforge.cs`, the Rust
   client's `forge/realmforge.rs` and `particles/realm.rs`): the realm as the place to grind. Each
-  of 15 events (`RealmLines.All`: its bosses, UT, Realmforged item, core, weapon or ability, two
+  of 18 events (`RealmLines.All`: its bosses, UT, Realmforged item, core, weapon or ability, two
   forms) has a core; `Realmforge.Materials` (from `DamageCounter.Death`; only `RealmLines.OfBoss`
   bosses, not one a behaviour spawned) drops Realmstone and the core as items in the own loot bag
   (`Loot.DropOwn`) of each player past `Threshold` (0.5%) of the boss's health, damage and
@@ -1719,7 +1719,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   counted part (its heart, `EventParts`' first) arrives Empowered at
   `RealmLines.EmpoweredChance` (5%, half a percent more per player past 6, at most 12%), or when
   asked (`ComeEmpowered`, 15 s: `/realmevent <word> [here] empowered`, `/realm2 next <land>
-  empowered`, a snapshot's `RealmSnapshotEvent.Empowered`). Only the 15 lines' events
+  empowered`, a snapshot's `RealmSnapshotEvent.Empowered`). Only the 18 lines' events
   (`EmpoweredLines`, event to its line), not the Lucky gods. The realm event itself is Empowered,
   not a generated copy, so ids and behaviours stay: `Empowered` gained `EmpoweredRole`. The heart
   (`Heart`) takes the souls, the shared phases and a signature phase of its own below half
@@ -2751,9 +2751,27 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   monsters are ours). Every monster is 32x32, most scenery solid. They come in both realms. The Doctor's
   `Plague Cure` boils over after 17 s, or broken `TransformOnDeath` into a `Spilt Cure` that heals 70 every
   0.8 s for 7 s; the pumpkin is shielded at 60% until its six `Possessed Pumpkinling` fall or 22 s pass. They
-  have no line in `RealmLines` and aren't in `EmpoweredLines`: no core, no Realmforged item, never Empowered
-  (giving them one takes a UT each, `tools/build_realm_lines.py`, and `tools/realm_empowered.py`).
+  have lines of their own since (below).
   `LandsToClose` stays 11, of 18.
+
+- **The three new events' Realmforge lines** (2026-12-17; `tools/build_realm_lines.py` and
+  `realm_line_art.py`, `RealmLines.cs`, `Player.Realmforged.cs`, `Player.UseItem.cs`, `Trap.cs`,
+  `EmpoweredRealmPhases.cs`, `RealmManager.Empowered.cs`, `tools/realm_empowered.py`, client
+  `particles/realm.rs` and `relic.rs`): the Plague Doctor's Plague Phial and **Flask of the Last Cure**
+  (Assassin poison; forms Side Effects: Slowed, then Exposed, then at rank III Cursed, each 2 s, and
+  Bedside Manner: a pool healing 40 every half second within 3 tiles for 4 s, 6 s at III), the
+  Possessed Pumpkin's Grinning Seed and **Jack-o'-Lantern Trap** (Huntress trap; Trick: it bursts
+  again a second later for 300 past defense, twice at III; Treat: a sweet of 20 health and 5 mana to
+  each player within 8 tiles per enemy caught, up to 5, 8 at III) and the Ancient Kaiju's Kaiju Scute and
+  **Titan's Backplate** (Knight shield; Atomic Breath: every third bash a 10-tile beam for 900 past
+  defense, 1,300 at III; Aftershock: 150 within 3.5 tiles, then 5.5, Slowed 2 s, a third within 7.5
+  at III). Either of a line's items gets its looks (`RealmFlaskLands`, `RealmTrap`; `Trap.Landed`,
+  `Sprung`). Cores 0x8E50-0x8E52 (`material_code`: the first block was full), UTs 0x8E1D-0x8E1F,
+  forged 0x8E2F-0x8E31; looks 127 Cure, 128 Lantern, 129 Titan (`--effect 327`-`329`). Drops in
+  `BehaviorDb.Realm2NewLands.cs` (`R2Event`, spelled out per boss: the wiki and `build_collection.py`
+  read them as literals). Signature Empowered phases: Quarantine, Trick or Treat, Meltdown.
+  `draw_king.py`'s `animate` skips a way with no hand (the Bard), which stopped
+  `build_realm_lines.py` at import.
 
 - **Realm 2's camps** (2026-12-17; `core/worlds/realm2/Realm2Camps.cs` what each is and how it's drawn,
   `RealmManager.Camps.cs` where and when, `BehaviorDb.Realm2Camps.cs` the fights, art
