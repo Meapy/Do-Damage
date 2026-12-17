@@ -16,7 +16,8 @@ namespace WorldServer.core.commands
         // RealmManager.Empowered.cs), or
         // /realm2 <land> (its key or a word of its name: midlands, godlands, cube, penta, garden...;
         // last for the newest) to go there; /realm2 camp lists its camps, and /realm2 camp <camp>
-        // (tavern, wolves, dragon, sword, merchant, smith, brood, rebels) goes to one.
+        // (tavern, wolves, dragon, sword, merchant, smith, brood, rebels) goes to one; /realm2 lair
+        // [land] [1 or 2] goes to a quest's lair in a land (the newest by default).
         internal class Realm2 : Command
         {
             public override string CommandName => "realm2";
@@ -70,6 +71,20 @@ namespace WorldServer.core.commands
                         player.ResetNewbiePeriod();
                         player.TeleportPosition(time, camp.X + 0.5f, camp.Y + radius + 1.5f, true);
                     }
+                    return true;
+                }
+                if (args == "lair" || args.StartsWith("lair "))
+                {
+                    var words = args.Split(' ', System.StringSplitOptions.RemoveEmptyEntries).Skip(1).ToList();
+                    var n = words.Count > 0 && int.TryParse(words[^1], out var last) ? last : 1;
+                    var land = areas.LastOrDefault(a => a.Lairs.Count > 0 && (words.Count == 0 || char.IsDigit(words[0][0]) || a.Kind.StartsWith(words[0])));
+                    if (land == null || n < 1 || n > land.Lairs.Count)
+                    {
+                        player.SendError("No such lair.");
+                        return false;
+                    }
+                    player.ResetNewbiePeriod();
+                    player.TeleportPosition(time, land.Lairs[n - 1].X + 0.5f, land.Lairs[n - 1].Y + 9, true);
                     return true;
                 }
                 if (args.Length == 0)

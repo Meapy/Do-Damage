@@ -252,6 +252,7 @@ namespace WorldServer.core.worlds
             {
                 Index = Layout.Areas.Count, Theme = theme, Kind = theme.Key, Center = at, Radius = radius,
                 Link = linkTo == null ? null : pool ? "pool" : "bridge", LinkTo = linkTo, PainterSeed = painterSeed,
+                Lairs = painter.Lairs,
             };
             area.Events.Add((theme.Event, at));
             Layout.Areas.Add(area);
@@ -450,10 +451,21 @@ namespace WorldServer.core.worlds
             return theme.Mobs[^1].Id;
         }
 
-        // A land's quests apart from each other: in its middle ring, the second roughly across the
-        // land from the first, never within 22 tiles of another of its quests
+        // A land's quests, each in its lair; with no room for one there (players in it, or the land had
+        // none to spare), apart from each other in its middle ring, the second roughly across the land
+        // from the first, never within 22 tiles of another of its quests
         private void SpawnQuest(Realm2Area area, string id, List<IntPoint> others)
         {
+            var lair = Array.IndexOf(area.Theme.Quests, id);
+            if (lair >= 0 && lair < area.Lairs.Count)
+            {
+                var p = area.Lairs[lair];
+                if (!World.AnyPlayerNearby(p.X, p.Y, SpawnClear) && others.All(o => Realm2Canvas.Dist(o, p.X, p.Y) >= 8) && Place(id, p.X + 0.5f, p.Y + 0.5f) != null)
+                {
+                    others.Add(p);
+                    return;
+                }
+            }
             for (var tries = 0; tries < 80; tries++)
             {
                 var angle = others.Count == 0
@@ -481,7 +493,7 @@ namespace WorldServer.core.worlds
                 var x = (int)(area.Center.X + Math.Cos(angle) * dist);
                 var y = (int)(area.Center.Y + Math.Sin(angle) * dist);
                 if (Layout.AreaAt(x, y) != area || !World.IsPassable(x, y) || World.AnyPlayerNearby(x, y, SpawnClear)
-                    || NearBeacon(x, y, BeaconRadius + 8))
+                    || NearBeacon(x, y, BeaconRadius + 8) || area.Lairs.Any(l => Realm2Canvas.Dist(l, x, y) < Realm2EventPainter.LairRadius + 2))
                     continue;
                 var placed = 0;
                 for (var i = 0; i < size; i++)

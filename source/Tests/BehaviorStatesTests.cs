@@ -181,5 +181,20 @@ namespace Tests
                 .ToList();
             Assert.Empty(changing);
         }
+
+        // a shot of a kind the monster hasn't got is never fired, and nobody is told
+        [Fact]
+        public void RealmTwosMonstersFireWhatTheyHave()
+        {
+            var data = Db.Value.GameServer.Resources.GameData;
+            var wrong = new List<string>();
+            foreach (var (monster, state) in Monsters().Where(m => m.Monster.StartsWith("R2 ")))
+                foreach (var behavior in state.Behaviors)
+                    foreach (var name in new[] { "projectileIndex", "_projectileIndex", "projectile", "_projectile" })
+                        if (behavior.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(behavior) is int index
+                            && !data.ObjectDescs[data.IdToObjectType[monster]].Projectiles.ContainsKey(index))
+                            wrong.Add($"{monster}, {state.Name}: {behavior.GetType().Name} {index}");
+            Assert.True(wrong.Count == 0, string.Join("\n", wrong.Distinct()));
+        }
     }
 }

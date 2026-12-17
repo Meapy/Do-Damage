@@ -82,6 +82,10 @@ slowly heals you. Three stand sealed in the Godlands from the start, each held b
 [guardian](enemies.html#waystone-guardians): beat them and theirs opens for the whole realm. More come up
 in lands whose events have been beaten.
 
+**Lairs.** Each event's land has two quests, each in a lair of its own with its emblem painted on the
+floor ([all of them](enemies.html#the-lands-quests)). They sleep until you come close, change how they
+fight about half way, and mark the ground before anything lands on it.
+
 **Everything counts a little.** The bar on the events list also fills as you clear camps, beat the
 lands' quests and kill gods and the lands' monsters: a waystone's guardian is a quarter of an event, a camp a fifth, a quest about a
 sixteenth. Together they stand in for five events at most, so at least eight always have to be

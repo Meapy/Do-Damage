@@ -2761,6 +2761,12 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   again elsewhere every 4 minutes; those opened (`RealmSnapshot.Opened`) don't come back. They don't count
   towards the 8 camps. Open waystones heal 40 HP and 20 MP every 2 s within 6 tiles (`BeaconsHeal`), not
   while Sick or Quiet. `/realm2 camp marshal|magistrate|prophet` goes to one, sealed or open.
+  **Lairs** (`Realm2EventPainter.MakeLairs`, `Realm2Theme.Lair`): each of a land's two quests has a round
+  lair 9.5 tiles in radius (8.5 where that doesn't fit), 24 apart, with the land's emblem, its landmark and what stands
+  round it; the quest is put there unless a player is within 12 tiles. They come from the land's seed, so
+  the snapshot needn't keep them, but a change to the painter must raise `Realm2Generator.Version`. The
+  fights are `BehaviorDb.Realm2Quests.cs`, the art `tools/realm2/lands32.py`, `lands32b.py` and
+  `land_scenery.py`. Admins: `/realm2 lair [land] [1|2]` goes to one.
   **Everything counts** (`RealmManager.Score.cs`): an event is 200, a waystone's guardian 50, a camp 40, a
   land's quest 12, a god or a land's monster 1, the rest capped at 5 events' worth (`BonusEvents`) and
   never below 8 events beaten (`LeastEvents`). Each kill also takes time off the wait for the next

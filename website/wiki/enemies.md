@@ -31,3 +31,9 @@ and one goes on the map and the events list.
 Three [sealed waystones](endgame.html#realm-2) stand in every Realm 2's Godlands, each held by one of these.
 
 {{gen:guardians}}
+
+## The lands' quests
+
+Every event in a [Realm 2](endgame.html#realm-2) brings a land, and two of these live in it, each asleep in its lair.
+
+{{gen:lairs}}

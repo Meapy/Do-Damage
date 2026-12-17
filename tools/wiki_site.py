@@ -803,6 +803,57 @@ class Wiki:
         "dragon": "It sleeps until you come close. Breaking its treasure pays well, and drives it mad.",
     }
 
+    # each land's quests, the same way
+    LAIR_NOTES = {
+        "R2 Tesseract": "Its marks fall on the corners of a square, and the square turns: stand between them. At half health it folds in and can't be hurt for five seconds.",
+        "R2 Hypercube Warden": "Sends out walls with a gap, the gap changing sides, then charges after them.",
+        "R2 Eye of the Pentagram": "Draws its star on the ground: stand between the points. While it's shut it can't be hurt.",
+        "R2 Elder Watcher": "Its gaze sweeps one way, then back. Move against the sweep.",
+        "R2 Sentry Captain": "At half health he calls four sentries and is shielded until they fall.",
+        "R2 Forgotten Warlord": "He swings his flail in a circle, then brings it down where you stand, three times.",
+        "R2 Shellback Champion": "The tide comes in as rings of marks, from the outside to the middle. Its shell cracks at 40% health.",
+        "R2 Ancient Snapper": "Armored while it sits like a rock. It snaps straight at you after.",
+        "R2 Phantom Quartermaster": "Kegs land on the marks; his cannons fire walls of shots along the shore and across it.",
+        "R2 Abyssal Kraken": "Lays six arms along the ground and turns them. Its ink darkens your sight close by.",
+        "R2 Tomb Sentinel": "At noon he's armored and the sun strikes where you stand. Keep walking.",
+        "R2 Sand Scourge": "Digs in, follows you untouchable, and bursts up in the great circle it marks.",
+        "R2 Shrine Keeper": "His fires spread in three rings, one after another: step in behind each.",
+        "R2 Marrow Fiend": "At half health it stops to feed and heal, with its armor broken. Hit it hard then.",
+        "R2 Oni Warlord": "He counts: two swings, and the third shakes the ground where you stand.",
+        "R2 Jade Golem": "Slow, but the ground jumps in three rings, and stone flies in pairs of lanes.",
+        "R2 Wyrm Matriarch": "Lands to breathe fire across you, left then right, and calls her drakelings.",
+        "R2 Elder Drake": "Four cracks of fire run out from him. Stand between them; they turn each time.",
+        "R2 Forgotten Archmage": "Reads from three books in turn and blinks away between them. Below 40% he reads them all.",
+        "R2 King's Champion": "At 45% health he raises three knights and is shielded until they fall.",
+        "R2 Royal Guard Bee": "Lances straight through you, leaving a hedge of stings on both sides of his path. Step aside, not back.",
+        "R2 Hornet Queen": "Her marks build a honeycomb, cell by cell. Stand in the gaps.",
+        "R2 Bandit King": "Vanishes in smoke and comes out where the ground is marked.",
+        "R2 Gilded Effigy": "Coins rain on marked ground while it's armored, and fire comes from its four hands.",
+        "R2 Star Prism": "Sweeps a rainbow across you, then back. At 45% health it shatters into every colour at once.",
+        "R2 Comet Wraith": "Streaks across you three times, then strikes the ground round it.",
+        "R2 Mycelial Horror": "Its roots come up in curling lines, from the middle out. Its pink spores make you Sick.",
+        "R2 Rotcap Elder": "Grows fairy rings. Stand inside one or outside it, never on it.",
+        "R2 Barrow Colossus": "Boulders three abreast, then a fist where you stand and a ring of ice round it.",
+        "R2 Frostfang Packmother": "Circles, pounces and breathes ice. At half health she's shielded while her howl brings three wolves.",
+    }
+
+    def gen_lairs(self, used):
+        """Realm 2's lands' quests (Realm2Themes.cs), each in its lair: the land and how it fights."""
+        src = wd._read(os.path.join(wd.SRC, "WorldServer", "core", "worlds", "realm2", "Realm2Themes.cs"))
+        cards = []
+        for land, quests in re.findall(r'Key = "\w+", Name = "([^"]+)", Event = "[^"]+".*?Quests = new\[\] \{([^}]*)\}', src, re.S):
+            for boss in re.findall(r'"([^"]+)"', quests):
+                info = self.mon(boss)
+                ident = "e-" + slugify(info["name"])
+                used.add(ident)
+                note = self.LAIR_NOTES[boss]
+                cards.append('<article class="ev" id="%s" data-search="%s"><div class="ev-art">%s</div><div class="ev-text"><h3>%s</h3>'
+                             '<p class="muted">In %s.</p><p class="nums"><span><b>%s</b> HP</span><span><b>%d</b> DEF</span></p><p>%s</p></div></article>' % (
+                                 ident, esc((info["name"] + " " + land).lower()), self.mon_sprite(boss, 72), esc(info["name"]), esc(land),
+                                 "{:,}".format(info["hp"]), info["def"], esc(note)))
+                self.index.append({"p": "Enemies", "h": info["name"], "u": "enemies.html#" + ident, "t": "A quest of %s. %s" % (land, note)})
+        return '<div class="evs">%s</div>' % "".join(cards)
+
     @staticmethod
     def camp_kinds(src, guards):
         """(key, name, boss, area) of each camp in Realm2Camps.cs, or of each sealed waystone's guardian."""
@@ -947,7 +998,7 @@ class Wiki:
 
     GEN = {"home-tiles": gen_home_tiles, "nexus": gen_nexus, "pet-gallery": gen_pet_gallery, "classes": gen_classes, "class-picker": gen_class_picker,
            "potions": gen_potions, "bags": gen_bags, "tiers": gen_tiers, "dungeons": gen_dungeons,
-           "bosses": gen_bosses, "realm": gen_realm, "events": gen_events, "camps": gen_camps, "guardians": gen_guardians, "equipment": gen_equipment,
+           "bosses": gen_bosses, "realm": gen_realm, "events": gen_events, "camps": gen_camps, "guardians": gen_guardians, "lairs": gen_lairs, "equipment": gen_equipment,
            "empowered-items": gen_empowered_items}
 
     def generate(self, name, used):
