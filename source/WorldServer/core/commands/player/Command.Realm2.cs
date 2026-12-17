@@ -15,7 +15,8 @@ namespace WorldServer.core.commands
         // <land> for that land's: thief, star, blight...; `empowered` after it brings it Empowered,
         // RealmManager.Empowered.cs), or
         // /realm2 <land> (its key or a word of its name: midlands, godlands, cube, penta, garden...;
-        // last for the newest) to go there.
+        // last for the newest) to go there; /realm2 camp lists its camps, and /realm2 camp <camp>
+        // (tavern, wolves, dragon, sword, merchant, smith, brood, rebels) goes to one.
         internal class Realm2 : Command
         {
             public override string CommandName => "realm2";
@@ -58,6 +59,17 @@ namespace WorldServer.core.commands
                     if (empowered)
                         land = land[..^9].Trim();
                     player.SendInfo(realm.RealmManager.ForceLayoutEvent(land.Length > 0 ? land : null, empowered));
+                    return true;
+                }
+                if (args == "camp" || args == "camps" || args.StartsWith("camp "))
+                {
+                    var (says, at, radius) = realm.RealmManager.FindCamp(args.Length > 5 ? args[5..].Trim() : null);
+                    player.SendInfo(says);
+                    if (at is core.structures.IntPoint camp)
+                    {
+                        player.ResetNewbiePeriod();
+                        player.TeleportPosition(time, camp.X + 0.5f, camp.Y + radius + 1.5f, true);
+                    }
                     return true;
                 }
                 if (args.Length == 0)

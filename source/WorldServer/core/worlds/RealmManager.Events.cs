@@ -37,6 +37,9 @@ namespace WorldServer.core.worlds
             foreach (var side in _sideQuests)
                 list.Add((EntrySide, side.Id, side.ObjectType, side.ObjectDesc.DisplayId ?? side.ObjectDesc.IdName, side.X, side.Y));
 
+            foreach (var camp in _camps.Where(c => c.Found && c.Standing))
+                list.Add((EntrySide, camp.Boss.Id, camp.Boss.ObjectType, CampTitle(camp), camp.Boss.X, camp.Boss.Y));
+
             foreach (var beacon in Beacons())
                 list.Add((EntryBeacon, beacon.Id, beacon.ObjectType, beacon.Name, beacon.X, beacon.Y));
             return list;

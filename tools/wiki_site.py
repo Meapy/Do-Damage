@@ -788,6 +788,35 @@ class Wiki:
                                "t": "A realm event. It brings %s with it." % name})
         return '<div class="evs">%s</div>' % "".join(cards)
 
+    # each camp's fight in a line: the one thing to work out
+    CAMP_NOTES = {
+        "tavern": "The piano plays untouched until its drinkers are down, then faster as it goes.",
+        "wolves": "The alpha circles and pounces, and howls for four more wolves at 60% health.",
+        "merchant": "He's shielded while his tiger, basilisk and unicorn live. He lets them out one at a time.",
+        "sword": "It never moves. Keep off the marked ground: swords fall there, more of them as it weakens.",
+        "rebels": "The commander is armored until half health or until his crew is down. His engineer mends him.",
+        "brood": "Break its eggs first: it can't be hurt while one is left. A goliath hatches at 45% health.",
+        "smith": "He forges a sword, an axe and a spear, and is shielded while each still flies.",
+        "dragon": "It sleeps until you come close. Breaking its treasure pays well, and drives it mad.",
+    }
+
+    def gen_camps(self, used):
+        """Realm 2's camps (Realm2Camps.cs): the boss, where it's found and how it fights."""
+        src = wd._read(os.path.join(wd.SRC, "WorldServer", "core", "worlds", "realm2", "Realm2Camps.cs"))
+        where = {"Low": "The lowlands and midlands", "Mid": "The midlands", "High": "The midlands and Godlands", "Gods": "The Godlands"}
+        cards = []
+        for key, name, boss, on in re.findall(r'Key = "(\w+)", Name = "([^"]+)", Boss = "([^"]+)", Radius = \d+, On = (\w+)', src):
+            info = self.mon(boss)
+            ident = "e-" + slugify(info["name"])
+            used.add(ident)
+            title = name[4:] if name.startswith("the ") else name
+            cards.append('<article class="ev" id="%s" data-search="%s"><div class="ev-art">%s</div><div class="ev-text"><h3>%s</h3>'
+                         '<p class="muted">%s.</p><p class="nums"><span><b>%s</b> HP</span><span><b>%d</b> DEF</span></p><p>%s</p></div></article>' % (
+                             ident, esc((title + " " + info["name"]).lower()), self.mon_sprite(boss, 72), esc(title), where[on],
+                             "{:,}".format(info["hp"]), info["def"], esc(self.CAMP_NOTES[key])))
+            self.index.append({"p": "Enemies", "h": title, "u": "enemies.html#" + ident, "t": "A Realm 2 camp. " + self.CAMP_NOTES[key]})
+        return '<div class="evs">%s</div>' % "".join(cards)
+
     def gen_empowered_items(self, used):
         """Every Empowered boss's own item, a tile each, with the boss it comes from."""
         tiles = []
@@ -905,7 +934,7 @@ class Wiki:
 
     GEN = {"home-tiles": gen_home_tiles, "nexus": gen_nexus, "pet-gallery": gen_pet_gallery, "classes": gen_classes, "class-picker": gen_class_picker,
            "potions": gen_potions, "bags": gen_bags, "tiers": gen_tiers, "dungeons": gen_dungeons,
-           "bosses": gen_bosses, "realm": gen_realm, "events": gen_events, "equipment": gen_equipment,
+           "bosses": gen_bosses, "realm": gen_realm, "events": gen_events, "camps": gen_camps, "equipment": gen_equipment,
            "empowered-items": gen_empowered_items}
 
     def generate(self, name, used):

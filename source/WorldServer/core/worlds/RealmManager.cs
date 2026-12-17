@@ -560,7 +560,10 @@ namespace WorldServer.core.worlds
                         {
                             SendEventLists();
                             if (Layout != null)
+                            {
                                 SweepWater();
+                                CampTick();
+                            }
                             SnapshotTick();
                             _lastEventList = time.TotalElapsedMs;
                         }
@@ -900,6 +903,8 @@ namespace WorldServer.core.worlds
             // the Killer Bee Nest is one event, done when its third guardian bee dies (the hive
             // itself ends first, and a big hit can skip a bee's 10% call to OnProcEvent)
             var name = enemy.ObjectDesc.IdName;
+            if (CampCleared(enemy))
+                return;
             if (name == "EH Event Hive")
                 return;
             if (name is "EH Blue Guardian Bee" or "EH Yellow Guardian Bee" or "EH Red Guardian Bee")

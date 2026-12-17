@@ -30,7 +30,7 @@ import xml.etree.ElementTree as ET
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from realm2 import adapt, adapted, art, art16, setpieces  # noqa: E402
+from realm2 import adapt, adapted, art, art16, camps_art, setpieces  # noqa: E402
 import realm_empowered  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -464,6 +464,20 @@ GROUNDS = {
     "R2 Frigid Pool": ("frost", p_water(C("#0c2846"), C("#1e4a74"), C("#9fd2f0")), 3,
                        {"Sink": None, "Speed": "0.6", "MinDamage": "30", "MaxDamage": "30",
                         "Animate": ("Flow", {"dx": "0.05", "dy": "0.05"}), "BlendPriority": "4"}, "0x163A60"),
+    # the camps' (camps_art.py, Realm2Camps.cs): a tavern's boards, a pack's trampled earth, a hoard
+    # spilled over rock, old weathered stone, a smith's cinders, a brood's mulch, a parade ground
+    "R2 Tavern Boards": ("tavern", p_planks(P["tavern"]["3"], P["tavern"]["1"], C("#b07c4c")), 4,
+                         {"BlendPriority": "8"}, "0x8E5C34"),
+    "R2 Trampled Earth": ("pack", p_speckle(C("#5c4838"), C("#3a2c22"), C("#80684e"), 0.2), 4,
+                          {"BlendPriority": "6"}, "0x5C4838"),
+    "R2 Dragon Gold": ("hoard", p_hoard(C("#4a3a30"), C("#2c201a"), P["hoard"]["3"], P["hoard"]["8"]), 4,
+                       {"BlendPriority": "7"}, "0x9A7428"),
+    "R2 Old Stones": ("falsword", p_flagstones(P["falsword"]["3"], P["falsword"]["1"], C("#b0b6c4")), 4,
+                      {"BlendPriority": "7"}, "0x848A98"),
+    "R2 Forge Cinders": ("forge", p_cracks(P["forge"]["2"], C("#141216"), P["forge"]["5"], 0.16), 4,
+                         {"BlendPriority": "7"}, "0x38343E"),
+    "R2 Nest Mulch": ("brood", p_speckle(C("#4a3418"), P["brood"]["1"], P["brood"]["5"], 0.2), 4,
+                      {"BlendPriority": "7"}, "0x4A3418"),
 }
 
 # ------------------------------------------------------------------------------------------------
@@ -504,11 +518,12 @@ DECOR = {
     "R2 Rot Stump": ("block", 100, 120), "R2 Spore Patch": ("flat", 100, 100), "R2 Glowcap": ("plain", 90, 110),
     "R2 Ice Spire": ("block", 110, 150), "R2 Frozen Grave": ("block", 90, 110), "R2 Snow Drift": ("flat", 100, 110),
     "R2 Icicle Cluster": ("plain", 90, 110), "R2 Frost Brazier": ("block", 90, 110),
+    **camps_art.DECOR,
 }
 
 # braziers, vents and lanterns flicker: their glow letters swap for a second frame
 FLICKER = {"R2 Bone Brazier", "R2 Soul Brazier", "R2 Ember Vent", "R2 Stone Lantern", "R2 Glowcap", "R2 Star Shard",
-           "R2 Frost Brazier"}
+           "R2 Frost Brazier"} | camps_art.FLICKER
 
 # ------------------------------------------------------------------------------------------------
 # monsters: name -> (shown as, health, defence, size, flags, projectiles)
@@ -687,6 +702,48 @@ MOBS = {
         shot("Ice Boulder", 150, 45, 2400, size=140), shot("Steel Shard", 120, 70, 1600, effect=("Armor Broken", 2))], 19),
     "R2 Frostfang Packmother": ("Frostfang Packmother", 13000, 20, 130, "", [
         shot("Frost Fang", 140, 120, 700, effect=("Bleeding", 2)), shot("Rime Shard", 110, 80, 1500, effect=("Slowed", 1.5))], 18),
+    # --- the camps (BehaviorDb.Realm2Camps.cs): a boss each, a quest, and those round it
+    "R2 Haunted Piano": ("Haunted Piano", 7000, 10, 120, "s", [
+        shot("Harp Notes Small", 45, 50, 2400), shot("Harp Notes Large", 70, 75, 1600),
+        shot("Beer Shockwave", 60, 55, 1500, multi=True)], 10),
+    "R2 Tavern Brawler": ("Tavern Brawler", 900, 6, 90, "", [shot("Beer Bottle", 45, 70, 900)]),
+    "R2 Tavern Cutlass": ("Tavern Cutlass", 1100, 10, 90, "", [shot("Blade", 60, 90, 450)]),
+    "R2 Pack Alpha": ("Pack Alpha", 9000, 14, 130, "", [
+        shot("Blade", 80, 120, 450, multi=True), shot("Grey Star", 65, 60, 1800),
+        shot("Sound Wave", 50, 70, 1500, effect=("Slowed", 1.5))], 12),
+    "R2 Pack Wolf": ("Pack Wolf", 1300, 6, 90, "", [shot("Blade", 60, 100, 400)]),
+    "R2 Beast Merchant": ("Beast Merchant", 9000, 12, 110, "", [
+        shot("ChainScytheProj", 65, 70, 1300), shot("Golden Coin", 55, 60, 1800)], 12),
+    "R2 Smuggled Tiger": ("Smuggled Tiger", 2600, 8, 110, "", [shot("Blade", 75, 110, 450)]),
+    "R2 Smuggled Basilisk": ("Smuggled Basilisk", 2600, 12, 100, "", [
+        shot("Basilisk Acid", 60, 55, 1800, effect=("Slowed", 1.5))]),
+    "R2 Smuggled Unicorn": ("Smuggled Unicorn", 2600, 8, 100, "", [shot("White Shard Bolt", 60, 80, 1300)]),
+    "R2 Smuggled Parrot": ("Smuggled Parrot", 900, 2, 70, "f", [shot("Deadwater Parrot Feather", 45, 80, 900)]),
+    "R2 False Sword": ("False Sword in the Stone", 13000, 20, 130, "s", [
+        shot("Gold Blade", 75, 70, 1700), shot("Purple Star", 70, 50, 2400), shot("Blade", 95, 110, 900, multi=True)], 14),
+    "R2 Rebel Commander": ("Rebel Commander", 15000, 20, 120, "", [
+        shot("Silver Shield", 100, 65, 1300, multi=True), shot("Grey Missile", 80, 80, 1500), shot("Blue Bolt", 75, 60, 2000)], 15),
+    "R2 Rebel Engineer": ("Rebel Engineer", 2600, 12, 80, "", [shot("Iron Rivet", 65, 70, 1500)]),
+    "R2 Rebel Sharpshooter": ("Rebel Sharpshooter", 2200, 6, 80, "", [shot("Blue Arrow", 110, 130, 1300)]),
+    "R2 Rebel Brawler": ("Rebel Bruiser", 2600, 18, 80, "", [shot("Blade", 85, 100, 500)]),
+    "R2 Critter Brood": ("Giant Critter Brood", 20000, 18, 140, "s", [
+        shot("Insectile Spike", 100, 60, 2200), shot("Insectile Goo", 80, 45, 2600, effect=("Slowed", 2)),
+        shot("Larva Spit", 110, 75, 1500)], 17),
+    "R2 Critter Egg": ("Critter Egg", 700, 4, 100, "s", []),
+    "R2 Critter Hatchling": ("Critter Hatchling", 500, 2, 70, "", [shot("Insectile Spike", 55, 80, 700)]),
+    "R2 Critter Skitterer": ("Critter Skitterer", 3500, 14, 110, "", [shot("Green Spider Venom", 85, 65, 1500)]),
+    "R2 Critter Goliath": ("Critter Goliath", 9000, 20, 150, "", [
+        shot("Larva Spit", 100, 60, 2000), shot("Insectile Goo", 80, 50, 2200, effect=("Slowed", 1.5))]),
+    "R2 Infernal Ironsmith": ("Infernal Ironsmith", 22000, 24, 130, "", [
+        shot("Forge Hammer", 130, 80, 1400), shot("Forge Spark", 90, 60, 1800), shot("Fire Bolt", 100, 70, 1700)], 18),
+    "R2 Infernal Anvil": ("Infernal Anvil", 1000, 0, 130, "s", [shot("Forge Spark", 80, 50, 1900)]),
+    "R2 Forged Sword": ("Forged Sword", 3500, 18, 130, "f", [shot("Blade", 115, 110, 500), shot("Fire Bolt", 90, 60, 1400)]),
+    "R2 Forged Axe": ("Forged Axe", 4500, 24, 130, "f", [shot("Fire Missile", 110, 60, 1300)]),
+    "R2 Forged Spear": ("Forged Spear", 3500, 14, 130, "f", [shot("Fire Bolt", 100, 100, 1300)]),
+    "R2 Slumbering Dragon": ("Slumbering Dragon", 26000, 26, 160, "", [
+        shot("Dragon Attack Red Small Fireball", 120, 70, 1900), shot("Gold Fireball", 95, 50, 2600),
+        shot("Dragon Attack Red Firewave", 140, 60, 1500, multi=True)], 19),
+    "R2 Dragon's Treasure": ("Dragon's Treasure", 9000, 10, 150, "s", [shot("Golden Coin", 70, 50, 2000)]),
     # --- the realm events' own monsters (both realms: RealmManager's events, BehaviorDb.RealmEvents.cs)
     # the Gilded Thief, its decoys (named as it is) and the coffers it drops, some of them mimics
     "Gilded Thief": ("Gilded Thief", 30000, 20, 130, "e", [
@@ -775,6 +832,15 @@ SOUNDS = {
     "star": ("monster/golems_hit", "monster/golems_death"),
     "blight": ("monster/slimes_hit", "monster/slimes_death"),
     "frost": ("monster/mummies_hit", "monster/mummies_death"),
+    # the camps
+    "tavern": ("monster/pirates_hit", "monster/pirates_death"),
+    "pack": ("monster/lizard_god_hit", "monster/lizard_god_death"),
+    "merchant": ("monster/goblins_hit", "monster/goblins_death"),
+    "falsword": ("monster/stone_walls_hit", "monster/stone_walls_death"),
+    "rebel": ("monster/knights_hit", "monster/knights_death"),
+    "brood": ("monster/spiders_hit", "monster/spiders_death"),
+    "forge": ("monster/golems_hit", "monster/golems_death"),
+    "hoard": ("monster/lizard_god_hit", "monster/lizard_god_death"),
 }
 
 PORTAL_ID = "Realm2"            # /spawn realm2 finds it by name

@@ -71,6 +71,12 @@ Godlands to the far coast. Its events come quicker than the realm's, and each br
 its own that stays once its event is beaten. Thirteen events close it. A **Realm 2 Key** opens one
 of your own.
 
+**Camps** stand between the lands from the start, each held by a small boss: a pirates' tavern, a
+werewolf pack, a dragon asleep on its gold and more ([all eight](enemies.html#realm-2-s-camps)). They
+aren't announced: come across one and it goes on the map and the events list in light blue. Those in
+the lowlands and midlands suit a character still levelling; those in the Godlands drop what a land's
+quest does. New ones come as others are cleared.
+
 ## The Oryx chain
 
 When a realm closes, Oryx runs, and you can follow him six stages down. Every stage drops better

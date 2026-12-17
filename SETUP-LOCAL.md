@@ -2743,6 +2743,20 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   Arctic Bow and Tome of Frigid Protection (0.4%). A Realm 2 shows 11 of 15 lands. Admins: `/realmevent <word> [here] [empowered]` starts one of the realm's events nearby (with `here`, 8 tiles east of you;
   with `empowered`, Empowered), `/realm2 next <land> [empowered]` brings that land next.
 
+- **Realm 2's camps** (2026-12-17; `core/worlds/realm2/Realm2Camps.cs` what each is and how it's drawn,
+  `RealmManager.Camps.cs` where and when, `BehaviorDb.Realm2Camps.cs` the fights, art
+  `tools/realm2/camps_art.py`, XML `tools/build_realm2.py`). The ideas and fights follow the heroes' camps
+  of Exalted Sanctum's realm (AGPL-3.0); the art, names, health and loot are ours. Eleven camps are
+  placed on a realm's first tick: one of each of the eight kinds and three more of the Godlands'.
+  Each stands on dry, open ground of its area, 42 tiles from the others, 40 from the start, clear of
+  the Lucky gods. Within 26 tiles of a player it's "found": it joins `RealmEvents` as a side quest (kind 1,
+  so older clients show it). `PickSite` keeps a new land off a camp someone is at or fighting; one nobody
+  is at goes when a land covers it. Below 8 standing, another comes every 4 minutes, out of sight. Bosses
+  scale 30% a player (`BossStats`); loot is tiered by area (`R2Camp`), the Godlands' a land quest's.
+  The snapshot keeps each camp (`RealmSnapshot.Camps`: kind, place, ground's seed, found), so a deploy's
+  hand-over brings it back at full health; one written before has none, and the realm gets fresh ones.
+  Admins: `/realm2 camp` lists them, `/realm2 camp <kind>` goes to one, raising it if none stands.
+
 - **The Necromantic items' looks** (2026-11-12; server `Player.RelicPowers.cs` `Fx`/`RelicFx`,
   `ShowEffect.cs` `EffectType.Relic` (41), `Enemy.cs`; client `particles/relic.rs`,
   `particles.rs`, `crates/data` `Trail`; `tools/build_resurrection.py` `TRAILS`, `SHOTS`,

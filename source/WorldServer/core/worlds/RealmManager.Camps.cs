@@ -1,0 +1,171 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using WorldServer.core.objects;
+using WorldServer.core.setpieces;
+using WorldServer.core.structures;
+using WorldServer.core.worlds.realm2;
+using WorldServer.utils;
+
+namespace WorldServer.core.worlds
+{
+    // Realm 2's camps (Realm2Camps.cs): small bosses in places of their own, from the lowlands to the
+    // Godlands, so there's something to find between the events' lands. They stand from the start,
+    // each coming onto the map and the events list (as a side quest) once someone is near enough to
+    // see it. No land rises over a camp being fought; one nobody is at goes when a land covers it.
+    // Cleared ones make way for new ones, out of sight, after a while. The snapshot keeps them.
+    public sealed partial class RealmManager
+    {
+        private sealed class Camp
+        {
+            public Realm2Camp Kind;
+            public IntPoint At;
+            public int Seed;
+            public Enemy Boss;
+            public readonly List<Entity> Others = new List<Entity>();
+            public bool Found;
+
+            public bool Standing => Boss != null && !Boss.Dead && Boss.World != null;
+        }
+
+        private const double CampFoundAt = 26;          // tiles from a camp's heart that bring it onto the map
+        private const int CampsLow = 8;                 // fewer standing than this: new ones come
+        private const int CampAgainMs = 4 * 60000;      // at most one this often
+
+        private readonly List<Camp> _camps = new List<Camp>();
+        private bool _campsPlaced;
+        private long _lastCamp;
+
+        // with the events list, every 2 s
+        private void CampTick()
+        {
+            if (DisableSpawning)
+                return;
+            if (!_campsPlaced)
+            {
+                _campsPlaced = true;
+                _lastCamp = _now;
+                foreach (var kind in Realm2Camps.Fresh(Random.Shared))
+                    PlaceCamp(kind);
+            }
+
+            _camps.RemoveAll(c => !c.Standing);
+            foreach (var camp in _camps.Where(c => !c.Found))
+                foreach (var player in World.Players.Values)
+                    if (player.DistTo(camp.At.X, camp.At.Y) < CampFoundAt)
+                    {
+                        camp.Found = true;
+                        _snapshotDirty = true;
+                        player.SendInfo($"You've come upon {camp.Kind.Name}! It's on the realm's map now.");
+                        break;
+                    }
+
+            if (_camps.Count < CampsLow && _now - _lastCamp >= CampAgainMs)
+            {
+                _lastCamp = _now;
+                var standing = _camps.Select(c => c.Kind).ToHashSet();
+                var kinds = Realm2Camps.All.Where(k => !standing.Contains(k)).ToList();
+                if (kinds.Count > 0)
+                    PlaceCamp(kinds[Random.Shared.Next(kinds.Count)]);
+            }
+        }
+
+        private Camp PlaceCamp(Realm2Camp kind)
+        {
+            var taken = _camps.Select(c => c.At).Concat(Beacons().Select(b => new IntPoint((int)b.X, (int)b.Y))).ToList();
+            var apart = World.Enemies.Values.Where(e => e.ObjectDesc.IdName is "Mysterious Crystal").ToList();
+            var at = Realm2Camps.Site(Layout, kind, DryGround, taken, Random.Shared,
+                (x, y) => !World.AnyPlayerNearby(x, y, kind.Radius + 20) && apart.All(e => e.DistTo(x, y) > 24));
+            if (at == null)
+            {
+                Log.Warn("{0}: nowhere for {1}", World.IdName, kind.Name);
+                return null;
+            }
+            return RaiseCamp(kind, at.Value, Random.Shared.Next(), false);
+        }
+
+        // somewhere to stand, whatever scenery is on it (a camp's ground replaces it)
+        private bool DryGround(int x, int y) =>
+            World.GameServer.Resources.GameData.Tiles.TryGetValue(World.Map[x, y].TileId, out var tile) && !tile.NoWalk && tile.MaxDamage == 0 && !tile.Sink;
+
+        // also where a snapshot had one (RestoreLayout)
+        private Camp RaiseCamp(Realm2Camp kind, IntPoint at, int seed, bool found)
+        {
+            var c = Realm2Camps.Draw(World.GameServer.Resources.GameData, kind, at, seed);
+            SetPieces.RenderFromData(World, new IntPoint(c.X0 + c.W / 2, c.Y0 + c.H / 2), c.Export(), true);
+            foreach (var enemy in World.Enemies.Values.ToArray())
+                if (!_partTypes.ContainsKey(enemy.ObjectType) && !enemy.ObjectDesc.Quest && enemy.DistTo(at.X + 0.5f, at.Y + 0.5f) < kind.Radius + 3)
+                    World.LeaveWorld(enemy);
+
+            var camp = new Camp { Kind = kind, At = at, Seed = seed, Found = found };
+            foreach (var (id, x, y) in kind.Followers)
+                if (Place(id, at.X + 0.5f + (float)x, at.Y + 0.5f + (float)y) is Entity other)
+                    camp.Others.Add(other);
+            // in the middle, or beside what already stands there (the smith's anvil)
+            var aside = kind.Followers.Any(f => f.X == 0 && Math.Abs(f.Y) < 3) ? 3f : 0f;
+            camp.Boss = Place(kind.Boss, at.X + 0.5f, at.Y + 0.5f + aside) as Enemy;
+            if (camp.Boss == null)
+                return null;
+            _camps.Add(camp);
+            _snapshotDirty = true;
+            return camp;
+        }
+
+        private static bool CampBusy(Camp camp) =>
+            camp.Standing && camp.Boss.DamageCounter.TotalDamage > 0 || camp.Others.Any(o => o is Enemy e && e.DamageCounter.TotalDamage > 0);
+
+        // PickSite: whether a land here would rise over a camp someone is fighting, or stands at
+        private bool OverBusyCamp(int x, int y, double reach) => _camps.Any(c =>
+            c.Standing && Realm2Canvas.Dist(c.At, x, y) < reach + c.Kind.Radius
+            && World.Players.Values.Any(p => p.DistTo(c.At.X, c.At.Y) < c.Kind.Radius + 22)
+            || CampBusy(c) && Realm2Canvas.Dist(c.At, x, y) < reach + c.Kind.Radius && World.Players.Values.Any(p => p.DistTo(c.At.X, c.At.Y) < 60));
+
+        // DrawLand: the camps a new land lies over go, with everyone in them
+        private void ClearCampsUnder(HashSet<IntPoint> land)
+        {
+            foreach (var camp in _camps.ToArray())
+            {
+                var under = false;
+                for (var a = 0; a < 16 && !under; a++)
+                    under = land.Contains(new IntPoint((int)(camp.At.X + Math.Cos(a * Math.PI / 8) * camp.Kind.Radius), (int)(camp.At.Y + Math.Sin(a * Math.PI / 8) * camp.Kind.Radius)));
+                if (!under && !land.Contains(camp.At))
+                    continue;
+                _camps.Remove(camp);
+                foreach (var e in camp.Others.Append(camp.Boss).Where(e => e != null && e.World == World))
+                    World.LeaveWorld(e);
+            }
+        }
+
+        // OnEnemyKilled: a camp's boss fell
+        private bool CampCleared(Enemy enemy)
+        {
+            var camp = _camps.FirstOrDefault(c => c.Boss == enemy);
+            if (camp == null)
+                return false;
+            _camps.Remove(camp);
+            _snapshotDirty = true;
+            var name = camp.Kind.Name;
+            RealmBroadcast($"{char.ToUpperInvariant(name[0])}{name[1..]} has been cleared!");
+            SendEventLists();
+            return true;
+        }
+
+        private static string CampTitle(Camp camp) => camp.Kind.Name.StartsWith("the ") ? "The " + camp.Kind.Name[4..] : camp.Kind.Name;
+
+        /// <summary>
+        /// For /realm2 camp: the camps standing; with `what` (a word of one's key or name), where that one
+        /// is, a new one raised if none stands.
+        /// </summary>
+        public (string Says, IntPoint? At, int Radius) FindCamp(string what)
+        {
+            if (string.IsNullOrEmpty(what))
+                return ("Camps: " + string.Join(", ", _camps.Select(c => $"{c.Kind.Key} ({c.At.X}, {c.At.Y}){(c.Found ? "" : " not found")}")), null, 0);
+            var w = what.ToLowerInvariant();
+            var kind = Realm2Camps.All.FirstOrDefault(k => k.Key.StartsWith(w) || k.Name.ToLowerInvariant().Contains(w));
+            if (kind == null)
+                return ($"No camp '{what}': " + string.Join(", ", Realm2Camps.All.Select(k => k.Key)), null, 0);
+            var camp = _camps.FirstOrDefault(c => c.Kind == kind && c.Standing) ?? PlaceCamp(kind);
+            return camp == null ? ($"Nowhere fits {kind.Name}.", null, 0) : (kind.Name, camp.At, kind.Radius);
+        }
+    }
+}

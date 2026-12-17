@@ -4,7 +4,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xe3</Index>
+			<Index>0xfb</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>130</MaxSize>
@@ -17,7 +17,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xe4</Index>
+			<Index>0xfc</Index>
 		</Texture>
 		<MinSize>80</MinSize>
 		<MaxSize>100</MaxSize>
@@ -28,7 +28,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xe5</Index>
+			<Index>0xfd</Index>
 		</Texture>
 		<MinSize>120</MinSize>
 		<MaxSize>150</MaxSize>
@@ -41,7 +41,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xe6</Index>
+			<Index>0xfe</Index>
 		</Texture>
 		<Size>100</Size>
 		<DrawOnGround />
@@ -51,7 +51,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xe7</Index>
+			<Index>0xff</Index>
 		</Texture>
 		<MinSize>130</MinSize>
 		<MaxSize>160</MaxSize>
@@ -64,7 +64,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xe8</Index>
+			<Index>0x100</Index>
 		</Texture>
 		<MinSize>90</MinSize>
 		<MaxSize>110</MaxSize>
@@ -75,7 +75,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xe9</Index>
+			<Index>0x101</Index>
 		</Texture>
 		<MinSize>90</MinSize>
 		<MaxSize>120</MaxSize>
@@ -88,7 +88,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xea</Index>
+			<Index>0x102</Index>
 		</Texture>
 		<Size>100</Size>
 		<DrawOnGround />
@@ -98,7 +98,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xeb</Index>
+			<Index>0x103</Index>
 		</Texture>
 		<MinSize>110</MinSize>
 		<MaxSize>140</MaxSize>
@@ -111,7 +111,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xec</Index>
+			<Index>0x104</Index>
 		</Texture>
 		<MinSize>90</MinSize>
 		<MaxSize>120</MaxSize>
@@ -124,7 +124,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xed</Index>
+			<Index>0x105</Index>
 		</Texture>
 		<MinSize>90</MinSize>
 		<MaxSize>110</MaxSize>
@@ -137,7 +137,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xee</Index>
+			<Index>0x106</Index>
 		</Texture>
 		<MinSize>90</MinSize>
 		<MaxSize>110</MaxSize>
@@ -148,7 +148,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xef</Index>
+			<Index>0x107</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>130</MaxSize>
@@ -161,7 +161,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xf0</Index>
+			<Index>0x108</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>120</MaxSize>
@@ -174,7 +174,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xf1</Index>
+			<Index>0x109</Index>
 		</Texture>
 		<MinSize>90</MinSize>
 		<MaxSize>120</MaxSize>
@@ -185,7 +185,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xf2</Index>
+			<Index>0x10a</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>130</MaxSize>
@@ -198,7 +198,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xf3</Index>
+			<Index>0x10b</Index>
 		</Texture>
 		<MinSize>120</MinSize>
 		<MaxSize>150</MaxSize>
@@ -211,7 +211,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xf4</Index>
+			<Index>0x10c</Index>
 		</Texture>
 		<MinSize>110</MinSize>
 		<MaxSize>130</MaxSize>
@@ -224,7 +224,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xf5</Index>
+			<Index>0x10d</Index>
 		</Texture>
 		<MinSize>90</MinSize>
 		<MaxSize>110</MaxSize>
@@ -237,7 +237,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xf6</Index>
+			<Index>0x10e</Index>
 		</Texture>
 		<MinSize>80</MinSize>
 		<MaxSize>100</MaxSize>
@@ -250,7 +250,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xf7</Index>
+			<Index>0x10f</Index>
 		</Texture>
 		<MinSize>120</MinSize>
 		<MaxSize>150</MaxSize>
@@ -263,7 +263,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xf8</Index>
+			<Index>0x110</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>120</MaxSize>
@@ -276,7 +276,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xf9</Index>
+			<Index>0x111</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>110</MaxSize>
@@ -289,7 +289,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xfa</Index>
+			<Index>0x112</Index>
 		</Texture>
 		<MinSize>80</MinSize>
 		<MaxSize>100</MaxSize>
@@ -300,7 +300,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xfb</Index>
+			<Index>0x113</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>120</MaxSize>
@@ -313,7 +313,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xfc</Index>
+			<Index>0x114</Index>
 		</Texture>
 		<Size>100</Size>
 		<DrawOnGround />
@@ -323,19 +323,19 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xfd</Index>
+			<Index>0x115</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.25">
 				<Texture>
 					<File>realm2Env8x8</File>
-					<Index>0xfd</Index>
+					<Index>0x115</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.25">
 				<Texture>
 					<File>realm2Env8x8</File>
-					<Index>0xfe</Index>
+					<Index>0x116</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -350,7 +350,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0xff</Index>
+			<Index>0x117</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>130</MaxSize>
@@ -363,7 +363,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x100</Index>
+			<Index>0x118</Index>
 		</Texture>
 		<MinSize>130</MinSize>
 		<MaxSize>160</MaxSize>
@@ -376,19 +376,19 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x101</Index>
+			<Index>0x119</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.25">
 				<Texture>
 					<File>realm2Env8x8</File>
-					<Index>0x101</Index>
+					<Index>0x119</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.25">
 				<Texture>
 					<File>realm2Env8x8</File>
-					<Index>0x102</Index>
+					<Index>0x11a</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -403,7 +403,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x103</Index>
+			<Index>0x11b</Index>
 		</Texture>
 		<MinSize>110</MinSize>
 		<MaxSize>140</MaxSize>
@@ -416,7 +416,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x104</Index>
+			<Index>0x11c</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>120</MaxSize>
@@ -427,7 +427,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x105</Index>
+			<Index>0x11d</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>120</MaxSize>
@@ -439,7 +439,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x106</Index>
+			<Index>0x11e</Index>
 		</Texture>
 		<MinSize>110</MinSize>
 		<MaxSize>140</MaxSize>
@@ -452,19 +452,19 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x107</Index>
+			<Index>0x11f</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.25">
 				<Texture>
 					<File>realm2Env8x8</File>
-					<Index>0x107</Index>
+					<Index>0x11f</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.25">
 				<Texture>
 					<File>realm2Env8x8</File>
-					<Index>0x108</Index>
+					<Index>0x120</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -477,7 +477,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x109</Index>
+			<Index>0x121</Index>
 		</Texture>
 		<MinSize>120</MinSize>
 		<MaxSize>150</MaxSize>
@@ -490,7 +490,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x10a</Index>
+			<Index>0x122</Index>
 		</Texture>
 		<MinSize>80</MinSize>
 		<MaxSize>100</MaxSize>
@@ -503,7 +503,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x10b</Index>
+			<Index>0x123</Index>
 		</Texture>
 		<Size>100</Size>
 		<DrawOnGround />
@@ -513,7 +513,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x10c</Index>
+			<Index>0x124</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>110</MaxSize>
@@ -525,7 +525,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x10d</Index>
+			<Index>0x125</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>120</MaxSize>
@@ -538,7 +538,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x10e</Index>
+			<Index>0x126</Index>
 		</Texture>
 		<MinSize>110</MinSize>
 		<MaxSize>130</MaxSize>
@@ -551,19 +551,19 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x10f</Index>
+			<Index>0x127</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.25">
 				<Texture>
 					<File>realm2Env8x8</File>
-					<Index>0x10f</Index>
+					<Index>0x127</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.25">
 				<Texture>
 					<File>realm2Env8x8</File>
-					<Index>0x110</Index>
+					<Index>0x128</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -578,7 +578,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x111</Index>
+			<Index>0x129</Index>
 		</Texture>
 		<Size>100</Size>
 		<DrawOnGround />
@@ -588,7 +588,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x112</Index>
+			<Index>0x12a</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>140</MaxSize>
@@ -599,7 +599,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x113</Index>
+			<Index>0x12b</Index>
 		</Texture>
 		<MinSize>110</MinSize>
 		<MaxSize>140</MaxSize>
@@ -610,7 +610,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x114</Index>
+			<Index>0x12c</Index>
 		</Texture>
 		<Size>100</Size>
 		<Static />
@@ -621,7 +621,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x115</Index>
+			<Index>0x12d</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>120</MaxSize>
@@ -634,7 +634,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x116</Index>
+			<Index>0x12e</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>110</MaxSize>
@@ -647,7 +647,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x117</Index>
+			<Index>0x12f</Index>
 		</Texture>
 		<MinSize>90</MinSize>
 		<MaxSize>110</MaxSize>
@@ -660,7 +660,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x118</Index>
+			<Index>0x130</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>120</MaxSize>
@@ -671,7 +671,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x119</Index>
+			<Index>0x131</Index>
 		</Texture>
 		<MinSize>130</MinSize>
 		<MaxSize>160</MaxSize>
@@ -684,7 +684,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x11a</Index>
+			<Index>0x132</Index>
 		</Texture>
 		<MinSize>90</MinSize>
 		<MaxSize>110</MaxSize>
@@ -696,7 +696,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x11b</Index>
+			<Index>0x133</Index>
 		</Texture>
 		<MinSize>90</MinSize>
 		<MaxSize>100</MaxSize>
@@ -709,7 +709,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x11c</Index>
+			<Index>0x134</Index>
 		</Texture>
 		<MinSize>80</MinSize>
 		<MaxSize>100</MaxSize>
@@ -722,19 +722,19 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x11d</Index>
+			<Index>0x135</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.25">
 				<Texture>
 					<File>realm2Env8x8</File>
-					<Index>0x11d</Index>
+					<Index>0x135</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.25">
 				<Texture>
 					<File>realm2Env8x8</File>
-					<Index>0x11e</Index>
+					<Index>0x136</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -749,7 +749,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x11f</Index>
+			<Index>0x137</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>130</MaxSize>
@@ -762,7 +762,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x120</Index>
+			<Index>0x138</Index>
 		</Texture>
 		<Size>100</Size>
 		<DrawOnGround />
@@ -772,7 +772,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x121</Index>
+			<Index>0x139</Index>
 		</Texture>
 		<MinSize>120</MinSize>
 		<MaxSize>150</MaxSize>
@@ -785,7 +785,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x122</Index>
+			<Index>0x13a</Index>
 		</Texture>
 		<MinSize>130</MinSize>
 		<MaxSize>170</MaxSize>
@@ -798,7 +798,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x123</Index>
+			<Index>0x13b</Index>
 		</Texture>
 		<MinSize>90</MinSize>
 		<MaxSize>120</MaxSize>
@@ -809,7 +809,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x124</Index>
+			<Index>0x13c</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>120</MaxSize>
@@ -822,7 +822,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x125</Index>
+			<Index>0x13d</Index>
 		</Texture>
 		<Size>100</Size>
 		<DrawOnGround />
@@ -832,19 +832,19 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x126</Index>
+			<Index>0x13e</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.25">
 				<Texture>
 					<File>realm2Env8x8</File>
-					<Index>0x126</Index>
+					<Index>0x13e</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.25">
 				<Texture>
 					<File>realm2Env8x8</File>
-					<Index>0x127</Index>
+					<Index>0x13f</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -857,7 +857,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x128</Index>
+			<Index>0x140</Index>
 		</Texture>
 		<MinSize>110</MinSize>
 		<MaxSize>150</MaxSize>
@@ -870,7 +870,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x129</Index>
+			<Index>0x141</Index>
 		</Texture>
 		<MinSize>90</MinSize>
 		<MaxSize>110</MaxSize>
@@ -883,7 +883,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x12a</Index>
+			<Index>0x142</Index>
 		</Texture>
 		<MinSize>100</MinSize>
 		<MaxSize>110</MaxSize>
@@ -895,7 +895,7 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x12b</Index>
+			<Index>0x143</Index>
 		</Texture>
 		<MinSize>90</MinSize>
 		<MaxSize>110</MaxSize>
@@ -906,19 +906,19 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x12c</Index>
+			<Index>0x144</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.25">
 				<Texture>
 					<File>realm2Env8x8</File>
-					<Index>0x12c</Index>
+					<Index>0x144</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.25">
 				<Texture>
 					<File>realm2Env8x8</File>
-					<Index>0x12d</Index>
+					<Index>0x145</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -929,16 +929,177 @@
 		<OccupySquare />
 		<EnemyOccupySquare />
 	</Object>
+	<Object type="0x79C6" id="R2 Tavern Table">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>realm2Env8x8</File>
+			<Index>0x146</Index>
+		</Texture>
+		<MinSize>100</MinSize>
+		<MaxSize>110</MaxSize>
+		<SizeStep>5</SizeStep>
+		<Static />
+		<OccupySquare />
+		<EnemyOccupySquare />
+	</Object>
+	<Object type="0x79C7" id="R2 Ale Keg">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>realm2Env8x8</File>
+			<Index>0x147</Index>
+		</Texture>
+		<MinSize>80</MinSize>
+		<MaxSize>100</MaxSize>
+		<SizeStep>5</SizeStep>
+		<Static />
+		<OccupySquare />
+		<EnemyOccupySquare />
+	</Object>
+	<Object type="0x79C8" id="R2 Wolf Den">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>realm2Env8x8</File>
+			<Index>0x148</Index>
+		</Texture>
+		<MinSize>140</MinSize>
+		<MaxSize>160</MaxSize>
+		<SizeStep>5</SizeStep>
+		<Static />
+		<OccupySquare />
+		<EnemyOccupySquare />
+	</Object>
+	<Object type="0x79C9" id="R2 Gnawed Bones">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>realm2Env8x8</File>
+			<Index>0x149</Index>
+		</Texture>
+		<MinSize>90</MinSize>
+		<MaxSize>110</MaxSize>
+		<SizeStep>5</SizeStep>
+		<DrawOnGround />
+		<Static />
+	</Object>
+	<Object type="0x79CA" id="R2 Beast Cage">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>realm2Env8x8</File>
+			<Index>0x14a</Index>
+		</Texture>
+		<Size>130</Size>
+		<Static />
+		<OccupySquare />
+		<EnemyOccupySquare />
+	</Object>
+	<Object type="0x79CB" id="R2 Merchant Wagon">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>realm2Env8x8</File>
+			<Index>0x14b</Index>
+		</Texture>
+		<Size>150</Size>
+		<Static />
+		<OccupySquare />
+		<EnemyOccupySquare />
+	</Object>
+	<Object type="0x79CC" id="R2 Coal Furnace">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>realm2Env8x8</File>
+			<Index>0x14c</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.25">
+				<Texture>
+					<File>realm2Env8x8</File>
+					<Index>0x14c</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.25">
+				<Texture>
+					<File>realm2Env8x8</File>
+					<Index>0x14d</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Size>130</Size>
+		<Static />
+		<OccupySquare />
+		<EnemyOccupySquare />
+	</Object>
+	<Object type="0x79CD" id="R2 Weapon Rack">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>realm2Env8x8</File>
+			<Index>0x14e</Index>
+		</Texture>
+		<MinSize>100</MinSize>
+		<MaxSize>110</MaxSize>
+		<SizeStep>5</SizeStep>
+		<Static />
+		<OccupySquare />
+		<EnemyOccupySquare />
+	</Object>
+	<Object type="0x79CE" id="R2 Egg Cluster">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>realm2Env8x8</File>
+			<Index>0x14f</Index>
+		</Texture>
+		<MinSize>90</MinSize>
+		<MaxSize>120</MaxSize>
+		<SizeStep>5</SizeStep>
+		<Static />
+	</Object>
+	<Object type="0x79CF" id="R2 Rebel Tent">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>realm2Env8x8</File>
+			<Index>0x150</Index>
+		</Texture>
+		<MinSize>140</MinSize>
+		<MaxSize>150</MaxSize>
+		<SizeStep>5</SizeStep>
+		<Static />
+		<OccupySquare />
+		<EnemyOccupySquare />
+	</Object>
+	<Object type="0x79D0" id="R2 Rebel Banner">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>realm2Env8x8</File>
+			<Index>0x151</Index>
+		</Texture>
+		<MinSize>110</MinSize>
+		<MaxSize>120</MaxSize>
+		<SizeStep>5</SizeStep>
+		<Static />
+		<OccupySquare />
+		<EnemyOccupySquare />
+	</Object>
+	<Object type="0x79D1" id="R2 Sandbags">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>realm2Env8x8</File>
+			<Index>0x152</Index>
+		</Texture>
+		<MinSize>90</MinSize>
+		<MaxSize>100</MaxSize>
+		<SizeStep>5</SizeStep>
+		<Static />
+		<OccupySquare />
+		<EnemyOccupySquare />
+	</Object>
 	<Object type="0x792C" id="R2 Cube Wall">
 		<Class>Wall</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x12e</Index>
+			<Index>0x153</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>realm2Env8x8</File>
-				<Index>0x12f</Index>
+				<Index>0x154</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -953,12 +1114,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x130</Index>
+			<Index>0x155</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>realm2Env8x8</File>
-				<Index>0x131</Index>
+				<Index>0x156</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -973,12 +1134,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x132</Index>
+			<Index>0x157</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>realm2Env8x8</File>
-				<Index>0x133</Index>
+				<Index>0x158</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -993,12 +1154,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x134</Index>
+			<Index>0x159</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>realm2Env8x8</File>
-				<Index>0x135</Index>
+				<Index>0x15a</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -1013,12 +1174,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x136</Index>
+			<Index>0x15b</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>realm2Env8x8</File>
-				<Index>0x137</Index>
+				<Index>0x15c</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -1033,12 +1194,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x138</Index>
+			<Index>0x15d</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>realm2Env8x8</File>
-				<Index>0x139</Index>
+				<Index>0x15e</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -1053,12 +1214,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x13a</Index>
+			<Index>0x15f</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>realm2Env8x8</File>
-				<Index>0x13b</Index>
+				<Index>0x160</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -1073,12 +1234,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x13c</Index>
+			<Index>0x161</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>realm2Env8x8</File>
-				<Index>0x13d</Index>
+				<Index>0x162</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -1093,12 +1254,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x13e</Index>
+			<Index>0x163</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>realm2Env8x8</File>
-				<Index>0x13f</Index>
+				<Index>0x164</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -1113,12 +1274,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x140</Index>
+			<Index>0x165</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>realm2Env8x8</File>
-				<Index>0x141</Index>
+				<Index>0x166</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -1133,12 +1294,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x142</Index>
+			<Index>0x167</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>realm2Env8x8</File>
-				<Index>0x143</Index>
+				<Index>0x168</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -1153,12 +1314,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x144</Index>
+			<Index>0x169</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>realm2Env8x8</File>
-				<Index>0x145</Index>
+				<Index>0x16a</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -1173,12 +1334,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x146</Index>
+			<Index>0x16b</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>realm2Env8x8</File>
-				<Index>0x147</Index>
+				<Index>0x16c</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -1193,12 +1354,12 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x148</Index>
+			<Index>0x16d</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>realm2Env8x8</File>
-				<Index>0x149</Index>
+				<Index>0x16e</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -1213,12 +1374,32 @@
 		<Class>Wall</Class>
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x14a</Index>
+			<Index>0x16f</Index>
 		</Texture>
 		<Top>
 			<Texture>
 				<File>realm2Env8x8</File>
-				<Index>0x14b</Index>
+				<Index>0x170</Index>
+			</Texture>
+		</Top>
+		<HitSound>monster/stone_walls_hit</HitSound>
+		<DeathSound>monster/stone_walls_death</DeathSound>
+		<Static />
+		<FullOccupy />
+		<OccupySquare />
+		<EnemyOccupySquare />
+		<BlocksSight />
+	</Object>
+	<Object type="0x79D2" id="R2 Tavern Wall">
+		<Class>Wall</Class>
+		<Texture>
+			<File>realm2Env8x8</File>
+			<Index>0x171</Index>
+		</Texture>
+		<Top>
+			<Texture>
+				<File>realm2Env8x8</File>
+				<Index>0x172</Index>
 			</Texture>
 		</Top>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -3639,6 +3820,706 @@
 			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
 		</Projectile>
 	</Object>
+	<Object type="0x79D3" id="R2 Haunted Piano">
+		<DisplayId>Haunted Piano</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 tavern</Group>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>63</Index>
+		</AnimatedTexture>
+		<HitSound>monster/pirates_hit</HitSound>
+		<DeathSound>monster/pirates_death</DeathSound>
+		<Size>120</Size>
+		<MaxHitPoints>7000</MaxHitPoints>
+		<Defense>10</Defense>
+		<Level>10</Level>
+		<Quest />
+		<StasisImmune />
+		<Projectile id="0">
+			<ObjectId>Harp Notes Small</ObjectId>
+			<Damage>45</Damage>
+			<Speed>50</Speed>
+			<LifetimeMS>2400</LifetimeMS>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Harp Notes Large</ObjectId>
+			<Damage>70</Damage>
+			<Speed>75</Speed>
+			<LifetimeMS>1600</LifetimeMS>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Beer Shockwave</ObjectId>
+			<Damage>60</Damage>
+			<Speed>55</Speed>
+			<LifetimeMS>1500</LifetimeMS>
+			<MultiHit />
+		</Projectile>
+	</Object>
+	<Object type="0x79D4" id="R2 Tavern Brawler">
+		<DisplayId>Tavern Brawler</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 tavern</Group>
+		<AnimatedTexture>
+			<File>realm2Chars8x8</File>
+			<Index>28</Index>
+		</AnimatedTexture>
+		<HitSound>monster/pirates_hit</HitSound>
+		<DeathSound>monster/pirates_death</DeathSound>
+		<Size>90</Size>
+		<MaxHitPoints>900</MaxHitPoints>
+		<Defense>6</Defense>
+		<Projectile id="0">
+			<ObjectId>Beer Bottle</ObjectId>
+			<Damage>45</Damage>
+			<Speed>70</Speed>
+			<LifetimeMS>900</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79D5" id="R2 Tavern Cutlass">
+		<DisplayId>Tavern Cutlass</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 tavern</Group>
+		<AnimatedTexture>
+			<File>realm2Chars8x8</File>
+			<Index>29</Index>
+		</AnimatedTexture>
+		<HitSound>monster/pirates_hit</HitSound>
+		<DeathSound>monster/pirates_death</DeathSound>
+		<Size>90</Size>
+		<MaxHitPoints>1100</MaxHitPoints>
+		<Defense>10</Defense>
+		<Projectile id="0">
+			<ObjectId>Blade</ObjectId>
+			<Damage>60</Damage>
+			<Speed>90</Speed>
+			<LifetimeMS>450</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79D6" id="R2 Pack Alpha">
+		<DisplayId>Pack Alpha</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 pack</Group>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>64</Index>
+		</AnimatedTexture>
+		<HitSound>monster/lizard_god_hit</HitSound>
+		<DeathSound>monster/lizard_god_death</DeathSound>
+		<Size>130</Size>
+		<MaxHitPoints>9000</MaxHitPoints>
+		<Defense>14</Defense>
+		<Level>12</Level>
+		<Quest />
+		<StasisImmune />
+		<Projectile id="0">
+			<ObjectId>Blade</ObjectId>
+			<Damage>80</Damage>
+			<Speed>120</Speed>
+			<LifetimeMS>450</LifetimeMS>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Grey Star</ObjectId>
+			<Damage>65</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>1800</LifetimeMS>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Sound Wave</ObjectId>
+			<Damage>50</Damage>
+			<Speed>70</Speed>
+			<LifetimeMS>1500</LifetimeMS>
+			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
+		</Projectile>
+	</Object>
+	<Object type="0x79D7" id="R2 Pack Wolf">
+		<DisplayId>Pack Wolf</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 pack</Group>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>65</Index>
+		</AnimatedTexture>
+		<HitSound>monster/lizard_god_hit</HitSound>
+		<DeathSound>monster/lizard_god_death</DeathSound>
+		<Size>90</Size>
+		<MaxHitPoints>1300</MaxHitPoints>
+		<Defense>6</Defense>
+		<Projectile id="0">
+			<ObjectId>Blade</ObjectId>
+			<Damage>60</Damage>
+			<Speed>100</Speed>
+			<LifetimeMS>400</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79D8" id="R2 Beast Merchant">
+		<DisplayId>Beast Merchant</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 merchant</Group>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>66</Index>
+		</AnimatedTexture>
+		<HitSound>monster/goblins_hit</HitSound>
+		<DeathSound>monster/goblins_death</DeathSound>
+		<Size>110</Size>
+		<MaxHitPoints>9000</MaxHitPoints>
+		<Defense>12</Defense>
+		<Level>12</Level>
+		<Quest />
+		<StasisImmune />
+		<Projectile id="0">
+			<ObjectId>ChainScytheProj</ObjectId>
+			<Damage>65</Damage>
+			<Speed>70</Speed>
+			<LifetimeMS>1300</LifetimeMS>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Golden Coin</ObjectId>
+			<Damage>55</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>1800</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79D9" id="R2 Smuggled Tiger">
+		<DisplayId>Smuggled Tiger</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 merchant</Group>
+		<AnimatedTexture>
+			<File>realm2Chars8x8</File>
+			<Index>30</Index>
+		</AnimatedTexture>
+		<HitSound>monster/goblins_hit</HitSound>
+		<DeathSound>monster/goblins_death</DeathSound>
+		<Size>110</Size>
+		<MaxHitPoints>2600</MaxHitPoints>
+		<Defense>8</Defense>
+		<Projectile id="0">
+			<ObjectId>Blade</ObjectId>
+			<Damage>75</Damage>
+			<Speed>110</Speed>
+			<LifetimeMS>450</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79DA" id="R2 Smuggled Basilisk">
+		<DisplayId>Smuggled Basilisk</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 merchant</Group>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>67</Index>
+		</AnimatedTexture>
+		<HitSound>monster/goblins_hit</HitSound>
+		<DeathSound>monster/goblins_death</DeathSound>
+		<Size>100</Size>
+		<MaxHitPoints>2600</MaxHitPoints>
+		<Defense>12</Defense>
+		<Projectile id="0">
+			<ObjectId>Basilisk Acid</ObjectId>
+			<Damage>60</Damage>
+			<Speed>55</Speed>
+			<LifetimeMS>1800</LifetimeMS>
+			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
+		</Projectile>
+	</Object>
+	<Object type="0x79DB" id="R2 Smuggled Unicorn">
+		<DisplayId>Smuggled Unicorn</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 merchant</Group>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>68</Index>
+		</AnimatedTexture>
+		<HitSound>monster/goblins_hit</HitSound>
+		<DeathSound>monster/goblins_death</DeathSound>
+		<Size>100</Size>
+		<MaxHitPoints>2600</MaxHitPoints>
+		<Defense>8</Defense>
+		<Projectile id="0">
+			<ObjectId>White Shard Bolt</ObjectId>
+			<Damage>60</Damage>
+			<Speed>80</Speed>
+			<LifetimeMS>1300</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79DC" id="R2 Smuggled Parrot">
+		<DisplayId>Smuggled Parrot</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 merchant</Group>
+		<AnimatedTexture>
+			<File>realm2Chars8x8</File>
+			<Index>31</Index>
+		</AnimatedTexture>
+		<HitSound>monster/goblins_hit</HitSound>
+		<DeathSound>monster/goblins_death</DeathSound>
+		<Size>70</Size>
+		<MaxHitPoints>900</MaxHitPoints>
+		<Defense>2</Defense>
+		<Flying />
+		<Projectile id="0">
+			<ObjectId>Deadwater Parrot Feather</ObjectId>
+			<Damage>45</Damage>
+			<Speed>80</Speed>
+			<LifetimeMS>900</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79DD" id="R2 False Sword">
+		<DisplayId>False Sword in the Stone</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 falsword</Group>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>69</Index>
+		</AnimatedTexture>
+		<HitSound>monster/stone_walls_hit</HitSound>
+		<DeathSound>monster/stone_walls_death</DeathSound>
+		<Size>130</Size>
+		<MaxHitPoints>13000</MaxHitPoints>
+		<Defense>20</Defense>
+		<Level>14</Level>
+		<Quest />
+		<StasisImmune />
+		<Projectile id="0">
+			<ObjectId>Gold Blade</ObjectId>
+			<Damage>75</Damage>
+			<Speed>70</Speed>
+			<LifetimeMS>1700</LifetimeMS>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Purple Star</ObjectId>
+			<Damage>70</Damage>
+			<Speed>50</Speed>
+			<LifetimeMS>2400</LifetimeMS>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Blade</ObjectId>
+			<Damage>95</Damage>
+			<Speed>110</Speed>
+			<LifetimeMS>900</LifetimeMS>
+			<MultiHit />
+		</Projectile>
+	</Object>
+	<Object type="0x79DE" id="R2 Rebel Commander">
+		<DisplayId>Rebel Commander</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 rebel</Group>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>70</Index>
+		</AnimatedTexture>
+		<HitSound>monster/knights_hit</HitSound>
+		<DeathSound>monster/knights_death</DeathSound>
+		<Size>120</Size>
+		<MaxHitPoints>15000</MaxHitPoints>
+		<Defense>20</Defense>
+		<Level>15</Level>
+		<Quest />
+		<StasisImmune />
+		<Projectile id="0">
+			<ObjectId>Silver Shield</ObjectId>
+			<Damage>100</Damage>
+			<Speed>65</Speed>
+			<LifetimeMS>1300</LifetimeMS>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Grey Missile</ObjectId>
+			<Damage>80</Damage>
+			<Speed>80</Speed>
+			<LifetimeMS>1500</LifetimeMS>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Blue Bolt</ObjectId>
+			<Damage>75</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>2000</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79DF" id="R2 Rebel Engineer">
+		<DisplayId>Rebel Engineer</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 rebel</Group>
+		<AnimatedTexture>
+			<File>realm2Chars8x8</File>
+			<Index>32</Index>
+		</AnimatedTexture>
+		<HitSound>monster/knights_hit</HitSound>
+		<DeathSound>monster/knights_death</DeathSound>
+		<Size>80</Size>
+		<MaxHitPoints>2600</MaxHitPoints>
+		<Defense>12</Defense>
+		<Projectile id="0">
+			<ObjectId>Iron Rivet</ObjectId>
+			<Damage>65</Damage>
+			<Speed>70</Speed>
+			<LifetimeMS>1500</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79E0" id="R2 Rebel Sharpshooter">
+		<DisplayId>Rebel Sharpshooter</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 rebel</Group>
+		<AnimatedTexture>
+			<File>realm2Chars8x8</File>
+			<Index>33</Index>
+		</AnimatedTexture>
+		<HitSound>monster/knights_hit</HitSound>
+		<DeathSound>monster/knights_death</DeathSound>
+		<Size>80</Size>
+		<MaxHitPoints>2200</MaxHitPoints>
+		<Defense>6</Defense>
+		<Projectile id="0">
+			<ObjectId>Blue Arrow</ObjectId>
+			<Damage>110</Damage>
+			<Speed>130</Speed>
+			<LifetimeMS>1300</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79E1" id="R2 Rebel Brawler">
+		<DisplayId>Rebel Bruiser</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 rebel</Group>
+		<AnimatedTexture>
+			<File>realm2Chars8x8</File>
+			<Index>34</Index>
+		</AnimatedTexture>
+		<HitSound>monster/knights_hit</HitSound>
+		<DeathSound>monster/knights_death</DeathSound>
+		<Size>80</Size>
+		<MaxHitPoints>2600</MaxHitPoints>
+		<Defense>18</Defense>
+		<Projectile id="0">
+			<ObjectId>Blade</ObjectId>
+			<Damage>85</Damage>
+			<Speed>100</Speed>
+			<LifetimeMS>500</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79E2" id="R2 Critter Brood">
+		<DisplayId>Giant Critter Brood</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 brood</Group>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>71</Index>
+		</AnimatedTexture>
+		<HitSound>monster/spiders_hit</HitSound>
+		<DeathSound>monster/spiders_death</DeathSound>
+		<Size>140</Size>
+		<MaxHitPoints>20000</MaxHitPoints>
+		<Defense>18</Defense>
+		<Level>17</Level>
+		<Quest />
+		<StasisImmune />
+		<Projectile id="0">
+			<ObjectId>Insectile Spike</ObjectId>
+			<Damage>100</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>2200</LifetimeMS>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Insectile Goo</ObjectId>
+			<Damage>80</Damage>
+			<Speed>45</Speed>
+			<LifetimeMS>2600</LifetimeMS>
+			<ConditionEffect duration="2">Slowed</ConditionEffect>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Larva Spit</ObjectId>
+			<Damage>110</Damage>
+			<Speed>75</Speed>
+			<LifetimeMS>1500</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79E3" id="R2 Critter Egg">
+		<DisplayId>Critter Egg</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 brood</Group>
+		<AnimatedTexture>
+			<File>realm2Chars8x8</File>
+			<Index>35</Index>
+		</AnimatedTexture>
+		<HitSound>monster/spiders_hit</HitSound>
+		<DeathSound>monster/spiders_death</DeathSound>
+		<Size>100</Size>
+		<MaxHitPoints>700</MaxHitPoints>
+		<Defense>4</Defense>
+	</Object>
+	<Object type="0x79E4" id="R2 Critter Hatchling">
+		<DisplayId>Critter Hatchling</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 brood</Group>
+		<AnimatedTexture>
+			<File>realm2Chars8x8</File>
+			<Index>36</Index>
+		</AnimatedTexture>
+		<HitSound>monster/spiders_hit</HitSound>
+		<DeathSound>monster/spiders_death</DeathSound>
+		<Size>70</Size>
+		<MaxHitPoints>500</MaxHitPoints>
+		<Defense>2</Defense>
+		<Projectile id="0">
+			<ObjectId>Insectile Spike</ObjectId>
+			<Damage>55</Damage>
+			<Speed>80</Speed>
+			<LifetimeMS>700</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79E5" id="R2 Critter Skitterer">
+		<DisplayId>Critter Skitterer</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 brood</Group>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>72</Index>
+		</AnimatedTexture>
+		<HitSound>monster/spiders_hit</HitSound>
+		<DeathSound>monster/spiders_death</DeathSound>
+		<Size>110</Size>
+		<MaxHitPoints>3500</MaxHitPoints>
+		<Defense>14</Defense>
+		<Projectile id="0">
+			<ObjectId>Green Spider Venom</ObjectId>
+			<Damage>85</Damage>
+			<Speed>65</Speed>
+			<LifetimeMS>1500</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79E6" id="R2 Critter Goliath">
+		<DisplayId>Critter Goliath</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 brood</Group>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>73</Index>
+		</AnimatedTexture>
+		<HitSound>monster/spiders_hit</HitSound>
+		<DeathSound>monster/spiders_death</DeathSound>
+		<Size>150</Size>
+		<MaxHitPoints>9000</MaxHitPoints>
+		<Defense>20</Defense>
+		<Projectile id="0">
+			<ObjectId>Larva Spit</ObjectId>
+			<Damage>100</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>2000</LifetimeMS>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Insectile Goo</ObjectId>
+			<Damage>80</Damage>
+			<Speed>50</Speed>
+			<LifetimeMS>2200</LifetimeMS>
+			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
+		</Projectile>
+	</Object>
+	<Object type="0x79E7" id="R2 Infernal Ironsmith">
+		<DisplayId>Infernal Ironsmith</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 forge</Group>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>74</Index>
+		</AnimatedTexture>
+		<HitSound>monster/golems_hit</HitSound>
+		<DeathSound>monster/golems_death</DeathSound>
+		<Size>130</Size>
+		<MaxHitPoints>22000</MaxHitPoints>
+		<Defense>24</Defense>
+		<Level>18</Level>
+		<Quest />
+		<StasisImmune />
+		<Projectile id="0">
+			<ObjectId>Forge Hammer</ObjectId>
+			<Damage>130</Damage>
+			<Speed>80</Speed>
+			<LifetimeMS>1400</LifetimeMS>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Forge Spark</ObjectId>
+			<Damage>90</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>1800</LifetimeMS>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Fire Bolt</ObjectId>
+			<Damage>100</Damage>
+			<Speed>70</Speed>
+			<LifetimeMS>1700</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79E8" id="R2 Infernal Anvil">
+		<DisplayId>Infernal Anvil</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 forge</Group>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>75</Index>
+		</AnimatedTexture>
+		<HitSound>monster/golems_hit</HitSound>
+		<DeathSound>monster/golems_death</DeathSound>
+		<Size>130</Size>
+		<MaxHitPoints>1000</MaxHitPoints>
+		<Defense>0</Defense>
+		<Projectile id="0">
+			<ObjectId>Forge Spark</ObjectId>
+			<Damage>80</Damage>
+			<Speed>50</Speed>
+			<LifetimeMS>1900</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79E9" id="R2 Forged Sword">
+		<DisplayId>Forged Sword</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 forge</Group>
+		<AnimatedTexture>
+			<File>realm2Chars8x8</File>
+			<Index>37</Index>
+		</AnimatedTexture>
+		<HitSound>monster/golems_hit</HitSound>
+		<DeathSound>monster/golems_death</DeathSound>
+		<Size>130</Size>
+		<MaxHitPoints>3500</MaxHitPoints>
+		<Defense>18</Defense>
+		<Flying />
+		<Projectile id="0">
+			<ObjectId>Blade</ObjectId>
+			<Damage>115</Damage>
+			<Speed>110</Speed>
+			<LifetimeMS>500</LifetimeMS>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Fire Bolt</ObjectId>
+			<Damage>90</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>1400</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79EA" id="R2 Forged Axe">
+		<DisplayId>Forged Axe</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 forge</Group>
+		<AnimatedTexture>
+			<File>realm2Chars8x8</File>
+			<Index>38</Index>
+		</AnimatedTexture>
+		<HitSound>monster/golems_hit</HitSound>
+		<DeathSound>monster/golems_death</DeathSound>
+		<Size>130</Size>
+		<MaxHitPoints>4500</MaxHitPoints>
+		<Defense>24</Defense>
+		<Flying />
+		<Projectile id="0">
+			<ObjectId>Fire Missile</ObjectId>
+			<Damage>110</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>1300</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79EB" id="R2 Forged Spear">
+		<DisplayId>Forged Spear</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 forge</Group>
+		<AnimatedTexture>
+			<File>realm2Chars8x8</File>
+			<Index>39</Index>
+		</AnimatedTexture>
+		<HitSound>monster/golems_hit</HitSound>
+		<DeathSound>monster/golems_death</DeathSound>
+		<Size>130</Size>
+		<MaxHitPoints>3500</MaxHitPoints>
+		<Defense>14</Defense>
+		<Flying />
+		<Projectile id="0">
+			<ObjectId>Fire Bolt</ObjectId>
+			<Damage>100</Damage>
+			<Speed>100</Speed>
+			<LifetimeMS>1300</LifetimeMS>
+		</Projectile>
+	</Object>
+	<Object type="0x79EC" id="R2 Slumbering Dragon">
+		<DisplayId>Slumbering Dragon</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 hoard</Group>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>76</Index>
+		</AnimatedTexture>
+		<HitSound>monster/lizard_god_hit</HitSound>
+		<DeathSound>monster/lizard_god_death</DeathSound>
+		<Size>160</Size>
+		<MaxHitPoints>26000</MaxHitPoints>
+		<Defense>26</Defense>
+		<Level>19</Level>
+		<Quest />
+		<StasisImmune />
+		<Projectile id="0">
+			<ObjectId>Dragon Attack Red Small Fireball</ObjectId>
+			<Damage>120</Damage>
+			<Speed>70</Speed>
+			<LifetimeMS>1900</LifetimeMS>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Gold Fireball</ObjectId>
+			<Damage>95</Damage>
+			<Speed>50</Speed>
+			<LifetimeMS>2600</LifetimeMS>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Dragon Attack Red Firewave</ObjectId>
+			<Damage>140</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>1500</LifetimeMS>
+			<MultiHit />
+		</Projectile>
+	</Object>
+	<Object type="0x79ED" id="R2 Dragon's Treasure">
+		<DisplayId>Dragon's Treasure</DisplayId>
+		<Class>Character</Class>
+		<Enemy />
+		<Group>Realm 2 hoard</Group>
+		<AnimatedTexture>
+			<File>realm2Chars16x16</File>
+			<Index>77</Index>
+		</AnimatedTexture>
+		<HitSound>monster/lizard_god_hit</HitSound>
+		<DeathSound>monster/lizard_god_death</DeathSound>
+		<Size>150</Size>
+		<MaxHitPoints>9000</MaxHitPoints>
+		<Defense>10</Defense>
+		<Projectile id="0">
+			<ObjectId>Golden Coin</ObjectId>
+			<Damage>70</Damage>
+			<Speed>50</Speed>
+			<LifetimeMS>2000</LifetimeMS>
+		</Projectile>
+	</Object>
 	<Object type="0x79A5" id="Gilded Thief">
 		<DisplayId>Gilded Thief</DisplayId>
 		<Class>Character</Class>
@@ -3646,7 +4527,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>63</Index>
+			<Index>78</Index>
 		</AnimatedTexture>
 		<HitSound>monster/goblins_hit</HitSound>
 		<DeathSound>monster/goblins_death</DeathSound>
@@ -3732,7 +4613,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>64</Index>
+			<Index>79</Index>
 		</AnimatedTexture>
 		<HitSound>monster/goblins_hit</HitSound>
 		<DeathSound>monster/goblins_death</DeathSound>
@@ -3754,7 +4635,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>65</Index>
+			<Index>80</Index>
 		</AnimatedTexture>
 		<HitSound>monster/goblins_hit</HitSound>
 		<DeathSound>monster/goblins_death</DeathSound>
@@ -3770,7 +4651,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>66</Index>
+			<Index>81</Index>
 		</AnimatedTexture>
 		<HitSound>monster/goblins_hit</HitSound>
 		<DeathSound>monster/goblins_death</DeathSound>
@@ -3798,7 +4679,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>67</Index>
+			<Index>82</Index>
 		</AnimatedTexture>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
@@ -3895,7 +4776,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars8x8</File>
-			<Index>28</Index>
+			<Index>40</Index>
 		</AnimatedTexture>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
@@ -3918,7 +4799,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars8x8</File>
-			<Index>29</Index>
+			<Index>41</Index>
 		</AnimatedTexture>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
@@ -3941,7 +4822,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>68</Index>
+			<Index>83</Index>
 		</AnimatedTexture>
 		<HitSound>monster/slimes_hit</HitSound>
 		<DeathSound>monster/slimes_death</DeathSound>
@@ -4034,7 +4915,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars8x8</File>
-			<Index>30</Index>
+			<Index>42</Index>
 		</AnimatedTexture>
 		<HitSound>monster/slimes_hit</HitSound>
 		<DeathSound>monster/slimes_death</DeathSound>
@@ -4057,7 +4938,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars8x8</File>
-			<Index>31</Index>
+			<Index>43</Index>
 		</AnimatedTexture>
 		<HitSound>monster/slimes_hit</HitSound>
 		<DeathSound>monster/slimes_death</DeathSound>
@@ -4079,7 +4960,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>69</Index>
+			<Index>84</Index>
 		</AnimatedTexture>
 		<HitSound>monster/mummies_hit</HitSound>
 		<DeathSound>monster/mummies_death</DeathSound>
@@ -4173,7 +5054,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>70</Index>
+			<Index>85</Index>
 		</AnimatedTexture>
 		<HitSound>monster/mummies_hit</HitSound>
 		<DeathSound>monster/mummies_death</DeathSound>
@@ -4195,7 +5076,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>71</Index>
+			<Index>86</Index>
 		</AnimatedTexture>
 		<HitSound>monster/mummies_hit</HitSound>
 		<DeathSound>monster/mummies_death</DeathSound>
@@ -4218,7 +5099,7 @@
 		<Group>Gods</Group>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>72</Index>
+			<Index>87</Index>
 		</AnimatedTexture>
 		<HitSound>monster/djinn_hit</HitSound>
 		<DeathSound>monster/djinn_death</DeathSound>
@@ -4259,7 +5140,7 @@
 		<Group>Gods</Group>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>73</Index>
+			<Index>88</Index>
 		</AnimatedTexture>
 		<HitSound>monster/djinn_hit</HitSound>
 		<DeathSound>monster/djinn_death</DeathSound>
@@ -4280,7 +5161,7 @@
 		<Group>Gods</Group>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>74</Index>
+			<Index>89</Index>
 		</AnimatedTexture>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
@@ -4316,7 +5197,7 @@
 		<Group>Gods</Group>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>75</Index>
+			<Index>90</Index>
 		</AnimatedTexture>
 		<HitSound>monster/cube_god_hit</HitSound>
 		<DeathSound>monster/cube_god_death</DeathSound>
@@ -4354,7 +5235,7 @@
 		<Group>Gods</Group>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>76</Index>
+			<Index>91</Index>
 		</AnimatedTexture>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
@@ -4389,7 +5270,7 @@
 		<Group>Gods</Group>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>77</Index>
+			<Index>92</Index>
 		</AnimatedTexture>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
@@ -4426,7 +5307,7 @@
 		<Group>Gods</Group>
 		<AnimatedTexture>
 			<File>realm2Chars16x16</File>
-			<Index>78</Index>
+			<Index>93</Index>
 		</AnimatedTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
@@ -4468,7 +5349,7 @@
 		<Group>Gods</Group>
 		<AnimatedTexture>
 			<File>realm2Chars8x8</File>
-			<Index>32</Index>
+			<Index>44</Index>
 		</AnimatedTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
@@ -4563,7 +5444,7 @@
 		<Item />
 		<Texture>
 			<File>realm2Env8x8</File>
-			<Index>0x14c</Index>
+			<Index>0x173</Index>
 		</Texture>
 		<SlotType>10</SlotType>
 		<Description>A key woven from the eleven lands of Realm 2: opens a portal to a realm made afresh each time, with an area for every realm event and Oryx waiting for the last of them to fall.</Description>

@@ -35,6 +35,7 @@ namespace WorldServer.core.worlds
         public List<string> Upcoming;
         public List<RealmSnapshotLand> Lands;
         public List<RealmSnapshotPoint> Waystones;
+        public List<RealmSnapshotCamp> Camps;       // null in one written before there were camps
         public int SinceBeacon;
         public bool Voiced;
     }
@@ -55,6 +56,14 @@ namespace WorldServer.core.worlds
         public int? LinkX, LinkY;   // out in the void: where its bridge or pool joins the rest
         public bool Pool;
         public bool Sentry;         // its Lost Sentry still stands
+    }
+
+    public sealed class RealmSnapshotCamp
+    {
+        public string Key;          // Realm2Camp's
+        public int X, Y;
+        public int Seed;            // its ground's
+        public bool Found;
     }
 
     public sealed class RealmSnapshotPoint

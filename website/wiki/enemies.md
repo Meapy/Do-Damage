@@ -18,3 +18,10 @@ Events appear in the realm and are announced to everyone. Each brings a land of 
 own monsters. Beat enough of them and the realm closes.
 
 {{gen:events}}
+
+## Realm 2's camps
+
+Eleven camps stand in every [Realm 2](endgame.html#realm-2), from the lowlands to the Godlands. Come close
+and one goes on the map and the events list.
+
+{{gen:camps}}
