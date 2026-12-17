@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Shared.resources;
 using WorldServer.logic.behaviors;
@@ -37,6 +38,11 @@ namespace WorldServer.logic
                     new ItemLoot(potionA, 0.15 + 0.1 * t), new ItemLoot(potionB, 0.15 + 0.1 * t)),
             }.Concat(extra).ToArray();
         }
+
+        // a wall of shots side by side for ShootFormation, a tile and a bit apart: `left` either side of
+        // the gap, which is as wide as two players and lies `gap` places off the middle
+        private static double[] R2Wall(int left, int gap) =>
+            Enumerable.Range(-left - 1, left * 2 + 3).Where(i => Math.Abs(i - gap) > 1).SelectMany(i => new[] { 0.0, i * 1.1 }).ToArray();
 
         // a forged weapon's turn: the smith stands shielded by his anvil until it's broken
         private static State R2Forging(string name, string weapon, string line, string next) =>
@@ -713,6 +719,263 @@ namespace WorldServer.logic
             new Threshold(0.05,
                 new TierLoot(5, ItemType.Ring, 0.12), new TierLoot(4, ItemType.Ring, 0.2), new TierLoot(5, ItemType.Ability, 0.06),
                 new ItemLoot("Potion of Dexterity", 0.4), new ItemLoot("Potion of Speed", 0.4)))
+
+        // ---------------------------------------------------------------- the Iron Marshal, who holds a
+        // waystone with his file: they march round him and fire on his word, and their bodies take
+        // what's meant for him. With half of him gone he calls a second file, then draws his sabre
+        .Init("R2 Iron Marshal",
+            new State(
+                R2CampStats(30000, 26),
+                new State("On parade",
+                    R2Asleep(),
+                    new Taunt(new Cooldown(9000, 3000), "Left! Left! Left, right, left!", "This stone is closed, by order of a king you've never heard of.") { Chat = false },
+                    new PlayerWithinTransition(11, "To arms")
+                    ),
+                new State("To arms",
+                    new Taunt("Intruders at the stone! Company, form on ME!"),
+                    R2Shielded(),
+                    new Flash(0xC02020, 0.3, 4),
+                    new TimedTransition(1600, "March")
+                    ),
+                new State("Company",
+                    new HpLessTransition(0.5, "Second file"),
+                    new State("March",
+                        new Order(30, "R2 Marshal's Soldier", "Rank"),
+                        new Prioritize(new StayCloseToSpawn(0.7, 8), new Follow(0.5, 14, 5), new Wander(0.2)),
+                        new ShootTurning(15, 6, 60, 1, turn: 23, coolDown: 1100),
+                        new Shoot(13, 3, shootAngle: 14, projectileIndex: 2, coolDown: 1500),
+                        new TimedTransition(4200, "Present")
+                        ),
+                    new State("Present",
+                        new Taunt("PRESENT...") { Chat = false },
+                        new Order(30, "R2 Marshal's Soldier", "Level"),
+                        new Flash(0xFFD040, 0.2, 5),
+                        new TimedTransition(1100, "Fire")
+                        ),
+                    new State("Fire",
+                        new Taunt("FIRE!") { Chat = false },
+                        new Order(30, "R2 Marshal's Soldier", "Volley"),
+                        new ShootTurning(15, 12, 30, 1, turn: 15, coolDown: 900),
+                        new TimedTransition(2300, "March")
+                        )
+                    ),
+                new State("Second file",
+                    new Taunt("Second file, ADVANCE! Nobody relieves this company!"),
+                    R2Shielded(),
+                    new Flash(0xC02020, 0.25, 6),
+                    new SpawnRing("R2 Marshal's Soldier", 6, 5),
+                    new TimedTransition(1800, "Sabre")
+                    ),
+                new State("Last order",
+                    new State("Sabre",
+                        new Taunt("Sabres! With me!") { Chat = false },
+                        new Order(30, "R2 Marshal's Soldier", "Bayonets"),
+                        new Prioritize(new StayCloseToSpawn(1.5, 14), new Charge(3.0, 14, coolDown: 900), new Wander(0.4)),
+                        new Shoot(5, 5, shootAngle: 22, projectileIndex: 0, coolDown: 650),
+                        new Shoot(14, 10, projectileIndex: 1, coolDown: 1500, coolDownOffset: 500),
+                        new TimedTransition(4200, "Rally")
+                        ),
+                    new State("Rally",
+                        new Order(30, "R2 Marshal's Soldier", "Level"),
+                        new Prioritize(new StayCloseToSpawn(0.8, 8), new Wander(0.3)),
+                        new BombPattern(8, new[] { 3.5, 7.0 }, 1.7, 120, 0xFFC02020, coolDown: 1900, turn: 22.5, delayMs: 1100),
+                        new ShootTurning(15, 4, 90, 1, turn: 15, coolDown: 420),
+                        new TimedTransition(1200, "Rally fire")
+                        ),
+                    new State("Rally fire",
+                        new Order(30, "R2 Marshal's Soldier", "Volley"),
+                        new Prioritize(new StayCloseToSpawn(0.8, 8), new Wander(0.3)),
+                        new BombPattern(8, new[] { 3.5, 7.0 }, 1.7, 120, 0xFFC02020, coolDown: 1900, turn: 22.5, delayMs: 1100),
+                        new ShootTurning(15, 4, 90, 1, startAngle: 45, turn: 15, coolDown: 420),
+                        new TimedTransition(3400, "Sabre")
+                        )
+                    )
+                ),
+            R2Camp(3, "Potion of Attack", "Potion of Defense",
+                new Threshold(0.025, new ItemLoot("Potion of Life", 0.06))))
+        .Init("R2 Marshal's Soldier",
+            new State(
+                new EntityNotExistsTransition("R2 Iron Marshal", 45, "Dismissed"),
+                new State("At ease",
+                    R2Asleep(),
+                    new OrbitSlots(0.4, 3.4, 8, "R2 Iron Marshal")
+                    ),
+                new State("Rank",
+                    new OrbitSlots(0.8, 3.4, 8, "R2 Iron Marshal")
+                    ),
+                new State("Level",
+                    new OrbitSlots(0.35, 4.4, 8, "R2 Iron Marshal"),
+                    new Flash(0xFFD040, 0.2, 5)
+                    ),
+                new State("Volley",
+                    new OrbitSlots(0.35, 4.4, 8, "R2 Iron Marshal"),
+                    new Shoot(16, predictive: 0.4, coolDown: 1000),
+                    new TimedTransition(2300, "Rank")
+                    ),
+                new State("Bayonets",
+                    new Prioritize(new StayCloseToSpawn(1.2, 15), new Charge(2.4, 12, coolDown: 1500), new Orbit(1.0, 4, 12), new Wander(0.4)),
+                    new Shoot(5, 2, shootAngle: 20, coolDown: 1000)
+                    ),
+                new State("Dismissed", new Decay(400))
+                ),
+            R2Mob("Potion of Attack"))
+
+        // ---------------------------------------------------------------- the Gilded Magistrate: hops about
+        // his court behind walls of shots, each with one way through; from half health he leaves a
+        // double where he stood, and his gavel falls on whoever stands still
+        .Init("R2 Gilded Magistrate",
+            new State(
+                R2CampStats(28000, 20),
+                new State("Recess",
+                    R2Asleep(),
+                    new Taunt(new Cooldown(9000, 3000), "Court's in recess. The stone stays SEALED.", "Order. ORDER. Oh, nobody's here.") { Chat = false },
+                    new PlayerWithinTransition(11, "All rise")
+                    ),
+                new State("All rise",
+                    new Taunt("All rise! The court finds you GUILTY. We'll hear the case afterwards."),
+                    R2Shielded(),
+                    new Flash(0xC890FF, 0.3, 4),
+                    new TimedTransition(1600, "Walls")
+                    ),
+                new State("Hearing",
+                    new HpLessTransition(0.5, "Contempt"),
+                    new ThiefBlink(3600, 4, 9, 12, chased: 40),
+                    new State("Walls",
+                        new Prioritize(new StayCloseToSpawn(0.6, 10), new Wander(0.3)),
+                        new ShootFormation(18, 4, R2Wall(left: 4, gap: 0), projectileIndex: 0, fixedAngle: 0, rotateAngle: 45, coolDown: 1800),
+                        new Shoot(13, 3, shootAngle: 16, projectileIndex: 1, coolDown: 1200),
+                        new TimedTransition(7200, "Gavel")
+                        ),
+                    new State("Gavel",
+                        new Taunt("SUSTAINED!", "OVERRULED!", "STRUCK from the record!") { Chat = false },
+                        new Prioritize(new StayCloseToSpawn(0.6, 10), new Wander(0.3)),
+                        new BombPattern(1, new[] { 0.0 }, 2.4, 140, 0xFFFFC840, coolDown: 1300, delayMs: 1000, aimed: true),
+                        new Shoot(13, 10, projectileIndex: 2, coolDown: 1900, coolDownOffset: 900),
+                        new TimedTransition(5200, "Walls")
+                        )
+                    ),
+                new State("Contempt",
+                    new Taunt("Contempt! CONTEMPT OF COURT! I'll try you all at ONCE!"),
+                    R2Shielded(),
+                    new Flash(0xFFC840, 0.25, 7),
+                    new SpawnAt("R2 Magistrate's Double", -4, 0),
+                    new SpawnAt("R2 Magistrate's Double", 4, 0),
+                    new TimedTransition(1900, "Cross walls")
+                    ),
+                new State("Sentence",
+                    new ThiefBlink(3000, 4, 9, 12, chased: 40, decoy: "R2 Magistrate's Double"),
+                    new State("Cross walls",
+                        new Prioritize(new StayCloseToSpawn(0.8, 10), new Wander(0.3)),
+                        new ShootFormation(18, 4, R2Wall(left: 4, gap: 1), projectileIndex: 0, fixedAngle: 0, rotateAngle: 30, coolDown: 1500),
+                        new Shoot(13, 5, shootAngle: 14, projectileIndex: 1, coolDown: 1100),
+                        new TimedTransition(6400, "Hammering")
+                        ),
+                    new State("Hammering",
+                        new Taunt("Guilty! GUILTY! GUILTY!") { Chat = false },
+                        new Prioritize(new StayCloseToSpawn(0.8, 10), new Wander(0.3)),
+                        new BombPattern(1, new[] { 0.0 }, 2.4, 150, 0xFFFFC840, coolDown: 1000, delayMs: 950, aimed: true),
+                        new BombPattern(6, new[] { 5.0 }, 1.8, 120, 0xFFC890FF, coolDown: 2000, turn: 30, delayMs: 1100),
+                        new ShootTurning(15, 8, 45, 2, turn: 22, coolDown: 1300),
+                        new TimedTransition(5400, "Cross walls")
+                        )
+                    )
+                ),
+            R2Camp(3, "Potion of Wisdom", "Potion of Dexterity",
+                new Threshold(0.025, new ItemLoot("Potion of Mana", 0.06))))
+        .Init("R2 Magistrate's Double",
+            new State(
+                new EntityNotExistsTransition("R2 Gilded Magistrate", 45, "Dismissed"),
+                new State("Objection",
+                    new Prioritize(new StayCloseToSpawn(0.6, 6), new Wander(0.4)),
+                    new Shoot(13, 3, shootAngle: 16, coolDown: 1400),
+                    new TimedTransition(9000, "Dismissed")
+                    ),
+                new State("Dismissed", new Suicide())
+                ))
+
+        // ---------------------------------------------------------------- the Pale Prophet: light from one
+        // hand and dark from the other, ring after ring. The Orb of Dawn mends him and the Orb of Dusk
+        // dims those near it; he calls them back once
+        .Init("R2 Pale Prophet",
+            new State(
+                R2CampStats(28000, 18),
+                new State("Praying",
+                    R2Asleep(),
+                    new Taunt(new Cooldown(9000, 3000), "Day keeps the stone. Night keeps the stone.", "I have seen the end. You were in it.") { Chat = false },
+                    new PlayerWithinTransition(11, "Omen")
+                    ),
+                new State("Omen",
+                    new Taunt("You came. I said you would come. I also said how it ENDS."),
+                    R2Shielded(),
+                    new Flash(0xFFE890, 0.3, 4),
+                    new TimedTransition(1700, "Dawn")
+                    ),
+                new State("Two faiths",
+                    new HpLessTransition(0.5, "Eclipse"),
+                    new State("Dawn",
+                        new Prioritize(new StayCloseToSpawn(0.6, 7), new Wander(0.3)),
+                        new ShootTurning(16, 12, 30, 0, turn: 15, coolDown: 1500),
+                        new ShootTurning(16, 12, 30, 1, startAngle: 15, turn: 15, coolDown: 1500, coolDownOffset: 750),
+                        new Shoot(13, 3, shootAngle: 20, projectileIndex: 2, coolDown: 1700),
+                        new TimedTransition(6000, "Dusk")
+                        ),
+                    new State("Dusk",
+                        new Prioritize(new StayCloseToSpawn(0.9, 10), new Orbit(0.8, 6, 14), new Wander(0.3)),
+                        new ShootTurning(16, 3, 120, 0, turn: 12, coolDown: 240),
+                        new ShootTurning(16, 3, 120, 1, startAngle: 60, turn: -9, coolDown: 340),
+                        new TimedTransition(5600, "Dawn")
+                        )
+                    ),
+                new State("Eclipse",
+                    new Taunt("The sun goes OUT. I said this, too!"),
+                    R2Shielded(),
+                    new Flash(0x8A58F0, 0.25, 8),
+                    new SpawnAt("R2 Orb of Dawn", -4, 0),
+                    new SpawnAt("R2 Orb of Dusk", 4, 0),
+                    new ConditionAura(16, ConditionEffectIndex.Darkness, 2500, coolDown: 60000),
+                    new TimedTransition(2200, "Long night")
+                    ),
+                new State("Last verse",
+                    new State("Long night",
+                        new Prioritize(new StayCloseToSpawn(1.0, 10), new Follow(0.7, 14, 4), new Wander(0.3)),
+                        new ShootTurning(16, 4, 90, 1, turn: 11, coolDown: 260),
+                        new ShootTurning(16, 4, 90, 0, startAngle: 45, turn: -13, coolDown: 420),
+                        new Shoot(13, 3, shootAngle: 18, projectileIndex: 2, predictive: 0.3, coolDown: 1500),
+                        new TimedTransition(6200, "Falling stars")
+                        ),
+                    new State("Falling stars",
+                        new Prioritize(new StayCloseToSpawn(0.8, 7), new Wander(0.3)),
+                        new BombPattern(6, new[] { 3.0, 6.5 }, 1.8, 125, 0xFFFFE070, coolDown: 2000, turn: 30, delayMs: 1100),
+                        new BombPattern(6, new[] { 4.8, 8.2 }, 1.8, 125, 0xFF8A58F0, coolDown: 2000, coolDownOffset: 1000, startAngle: 30, turn: 30, delayMs: 1100),
+                        new ShootTurning(16, 14, 360.0 / 14, 0, turn: 13, coolDown: 1600),
+                        new TimedTransition(6000, "Long night")
+                        )
+                    )
+                ),
+            R2Camp(3, "Potion of Vitality", "Potion of Wisdom",
+                new Threshold(0.025, new ItemLoot("Potion of Life", 0.03), new ItemLoot("Potion of Mana", 0.03))))
+        .Init("R2 Orb of Dawn",
+            new State(
+                new EntityNotExistsTransition("R2 Pale Prophet", 45, "Out"),
+                new State("Shining",
+                    new OrbitSlots(1.0, 4.5, 2, "R2 Pale Prophet"),
+                    new HealEntity(12, "R2 Pale Prophet", 180, coolDown: 2000),
+                    new ShootTurning(14, 5, 72, 0, turn: 21, coolDown: 1300)
+                    ),
+                new State("Out", new Suicide())
+                ),
+            R2Mob("Potion of Vitality"))
+        .Init("R2 Orb of Dusk",
+            new State(
+                new EntityNotExistsTransition("R2 Pale Prophet", 45, "Out"),
+                new State("Dimming",
+                    new OrbitSlots(0.8, 7, 2, "R2 Pale Prophet", reverse: true),
+                    new ConditionAura(3.5, ConditionEffectIndex.Darkness, 1500, coolDown: 1000),
+                    new ShootTurning(14, 6, 60, 0, turn: -17, coolDown: 1500)
+                    ),
+                new State("Out", new Suicide())
+                ),
+            R2Mob("Potion of Wisdom"))
         ;
     }
 }

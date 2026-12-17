@@ -111,53 +111,6 @@ OBELISK = [C("#5a5470"), C("#8c86a6"), C("#bdb8d4"), C("#ecebf6")]
 CRYSTAL = [C("#1a6e8c"), C("#38c8e8"), C("#a8f4ff"), C("#ffffff")]
 
 
-def beacon_frames(frames=4):
-    out = []
-    for f in range(frames):
-        img = _img()
-        pulse = (math.sin(f * math.pi * 2 / frames) + 1) / 2      # 0 to 1
-        # the plinth: two wide steps
-        for y, (x0, x1) in ((15, (2, 13)), (14, (3, 12)), (13, (4, 11))):
-            for x in range(x0, x1 + 1):
-                c = OBELISK[1] if y == 15 else OBELISK[2]
-                if x <= x0 + 1:
-                    c = OBELISK[3] if y != 15 else OBELISK[2]
-                if x >= x1 - 1:
-                    c = OBELISK[0]
-                _put(img, x, y, c)
-        # the shaft, tapering, banded with gold and inscribed with a glowing rune
-        for y in range(6, 13):
-            hw = 1 if y < 8 else 2
-            x0, x1 = 8 - hw, 7 + hw
-            for x in range(x0, x1 + 1):
-                c = OBELISK[3] if x == x0 else OBELISK[2] if x < 8 else OBELISK[1] if x < x1 else OBELISK[0]
-                if y in (8, 11):
-                    c = GOLD[2] if x <= 7 else GOLD[1]
-                _put(img, x, y, c)
-        for y in (9, 10):
-            _put(img, 7, y, _mix(CRYSTAL[1], CRYSTAL[3], pulse * 0.6))
-        # the pointed cap
-        _put(img, 7, 5, OBELISK[3])
-        _put(img, 8, 5, OBELISK[1])
-        # the crystal over it, bobbing a pixel with the pulse
-        lift = 0 if pulse > 0.5 else 1
-        diamond = [(7, 0), (8, 0), (6, 1), (7, 1), (8, 1), (9, 1), (6, 2), (7, 2), (8, 2), (9, 2), (7, 3), (8, 3)]
-        for x, y in diamond:
-            c = CRYSTAL[2] if x <= 7 else CRYSTAL[1]
-            if y == 3:
-                c = CRYSTAL[0] if x == 8 else CRYSTAL[1]
-            if (x, y) == (7, 1):
-                c = CRYSTAL[3]
-            _put(img, x, y + lift, c)
-        # sparkles drifting round it, more as it brightens
-        sparks = [(4, 2), (11, 1), (3, 5), (12, 4), (5, 0), (10, 4)]
-        for i, (x, y) in enumerate(sparks):
-            if (i + f) % 3 == 0 or pulse > 0.8 and i % 2 == 0:
-                _put(img, x, y, CRYSTAL[2], 220)
-        out.append(img)
-    return out
-
-
 # ------------------------------------------------------------------------------------------------
 # the Pentaract Tower: an obsidian spire in tiers, red light burning in its windows and down veins
 # in its stone, a pentagram's points glowing at its foot and an ember at its tip. Its frames: dim,

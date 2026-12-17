@@ -18,7 +18,7 @@ Outputs (generated, don't edit):
 - Realm2Chars32x32.png (the camps' bosses and the rest drawn big: realm2/big.py), Realm2Floors128x128.png
   (the pictures painted across floors), Realm2Models128x128.png and custom/objects/realm2*.obj (solid
   scenery, realm2/solid.py);
-- the sheets Realm2Env8x8.png (grounds, scenery, walls, the key), Realm2Env16x16.png (the portal),
+- the sheets Realm2Env8x8.png (grounds, scenery, walls, the key), Realm2Env16x16.png (the portal), Realm2Env32x32.png (the waystones),
   Realm2Chars8x8.png and Realm2Chars16x16.png (monsters and quest monsters, seven frames each) in
   the client's custom/images, registered for the Rust client by tools/gen_rs_manifest.py.
 Type codes are kept stable in tools/realm2/types.json. Needs Pillow.
@@ -33,7 +33,7 @@ import xml.etree.ElementTree as ET
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from realm2 import adapt, adapted, art, art16, big, camp_scenery, camps32, camps_art, setpieces  # noqa: E402
+from realm2 import adapt, adapted, art, art16, big, camp_scenery, camps32, camps_art, guards32, setpieces  # noqa: E402
 import realm_empowered  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -51,6 +51,7 @@ GROUND_TYPES = (0x7800, 0x7900)
 OBJECT_TYPES = (0x7900, 0x7B00)
 ENV8 = ("realm2Env8x8", "Realm2Env8x8.png")
 ENV16 = ("realm2Env16x16", "Realm2Env16x16.png")
+ENV32 = ("realm2Env32x32", "Realm2Env32x32.png")
 CHARS8 = ("realm2Chars8x8", "Realm2Chars8x8.png")
 CHARS16 = ("realm2Chars16x16", "Realm2Chars16x16.png")
 CHARS32 = ("realm2Chars32x32", "Realm2Chars32x32.png")
@@ -752,6 +753,17 @@ MOBS = {
         shot("Dragon Attack Red Small Fireball", 120, 70, 1900), shot("Gold Fireball", 95, 50, 2600),
         shot("Dragon Attack Red Firewave", 140, 60, 1500, multi=True)], 19),
     "R2 Dragon's Treasure": ("Dragon's Treasure", 9000, 10, 95, "s", [shot("Golden Coin", 70, 50, 2000)]),
+    # the sealed waystones' guardians
+    "R2 Iron Marshal": ("Iron Marshal", 30000, 26, 130, "", [
+        shot("Blade", 130, 110, 700, multi=True), shot("Red BigBullet", 110, 60, 2000), shot("Gold Bullet", 95, 85, 1600)], 19),
+    "R2 Marshal's Soldier": ("Marshal's Soldier", 4200, 14, 100, "", [shot("Gold Bullet", 95, 95, 1300)]),
+    "R2 Gilded Magistrate": ("Gilded Magistrate", 28000, 20, 130, "f", [
+        shot("Gold Shot", 110, 45, 3200), shot("Purple Magic", 100, 65, 1900), shot("Golden Blast", 130, 50, 1800, size=120)], 19),
+    "R2 Magistrate's Double": ("Gilded Magistrate", 2500, 0, 130, "f", [shot("Purple Magic", 70, 60, 1700)]),
+    "R2 Pale Prophet": ("Pale Prophet", 28000, 18, 125, "f", [
+        shot("Sunspark", 100, 55, 2400), shot("Darkness Bolt", 100, 45, 2900), shot("White Star Stunner", 120, 70, 1500)], 19),
+    "R2 Orb of Dawn": ("Orb of Dawn", 6000, 10, 90, "f", [shot("Sun Bullet", 95, 60, 1800)]),
+    "R2 Orb of Dusk": ("Orb of Dusk", 6000, 10, 90, "f", [shot("Darkness Star", 85, 45, 2400, effect=("Slowed", 1.2))]),
     # --- the realm events' own monsters (both realms: RealmManager's events, BehaviorDb.RealmEvents.cs)
     # the Gilded Thief, its decoys (named as it is) and the coffers it drops, some of them mimics
     "Gilded Thief": ("Gilded Thief", 30000, 20, 130, "e", [
@@ -841,6 +853,7 @@ SOUNDS = {
     "blight": ("monster/slimes_hit", "monster/slimes_death"),
     "frost": ("monster/mummies_hit", "monster/mummies_death"),
     # the camps
+    "guard": ("monster/stone_walls_hit", "monster/stone_walls_death"),
     "tavern": ("monster/pirates_hit", "monster/pirates_death"),
     "pack": ("monster/lizard_god_hit", "monster/lizard_god_death"),
     "merchant": ("monster/goblins_hit", "monster/goblins_death"),
@@ -1010,6 +1023,7 @@ def build(preview=None):
     env8, env16 = Sheet(8), Sheet(16)
     chars8, chars16 = Sheet(56, 8, CHAR_COLS), Sheet(112, 16, CHAR_COLS)
     chars32 = Sheet(224, 32, CHAR_COLS)
+    env32 = Sheet(32)
     models128, floors128 = Sheet(128, cols=8), Sheet(128, cols=8)
     grounds, objects = [], []
 
@@ -1074,7 +1088,8 @@ def build(preview=None):
         objects.append(o)
 
     # solid scenery, painted floors, and what fills the tiles round a big model
-    objects += solid_scenery(types, (models128, floors128), camp_scenery.MODELS, camp_scenery.FLOORS)
+    for part in (camp_scenery, guards32):
+        objects += solid_scenery(types, (models128, floors128), part.MODELS, part.FLOORS)
     o = ET.Element("Object", {"type": types.get("objects", BLOCKER), "id": BLOCKER})
     sub(o, "Class", "GameObject")
     texture(o, ENV8[0], env8.add(Image.new("RGBA", (8, 8), (0, 0, 0, 0))))
@@ -1103,9 +1118,10 @@ def build(preview=None):
             img = img.crop((0, 0, img.width, cell))
         pictures[name] = (cell, img)
 
-    for name, (area, draw) in camps32.SPRITES.items():
-        pictures[name] = (32, big.strip(draw))
-        AREAS[name] = area
+    for part in (camps32, guards32):
+        for name, (area, draw) in part.SPRITES.items():
+            pictures[name] = (32, big.strip(draw))
+            AREAS[name] = area
 
     for name, entry in MOBS.items():
         shown, hp, defence, size, flags, shots = entry[:6]
@@ -1191,20 +1207,22 @@ def build(preview=None):
         texture(fr, ENV16[0], i)
     objects.append(o)
 
-    # the waystone beacon: where players arrive once the realm has one, and teleport to
-    frames = [env16.add(f) for f in art16.beacon_frames()]
-    o = ET.Element("Object", {"type": types.get("objects", BEACON_ID), "id": BEACON_ID})
-    sub(o, "DisplayId", "Waystone")
-    sub(o, "Class", "GameObject")
-    texture(o, ENV16[0], frames[0])
-    sub(o, "Size", 130)
-    anim = sub(o, "Animation", prob="1.0")
-    for i in frames:
-        fr = sub(anim, "Frame", time="0.3")
-        texture(fr, ENV16[0], i)
-    for tag in ("Static", "OccupySquare", "EnemyOccupySquare"):
-        sub(o, tag)
-    objects.append(o)
+    # the waystone beacon: where players arrive once the realm has one, and teleport to; and one still
+    # sealed, held by its guardian
+    for name, shown, sealed in ((BEACON_ID, "Waystone", False), ("R2 Sealed Waystone", "Sealed Waystone", True)):
+        frames = [env32.add(guards32.waystone(i, sealed).img) for i in range(4)]
+        o = ET.Element("Object", {"type": types.get("objects", name), "id": name})
+        sub(o, "DisplayId", shown)
+        sub(o, "Class", "GameObject")
+        texture(o, ENV32[0], frames[0])
+        sub(o, "Size", 130)
+        anim = sub(o, "Animation", prob="1.0")
+        for i in frames:
+            fr = sub(anim, "Frame", time="0.25")
+            texture(fr, ENV32[0], i)
+        for tag in ("Static", "OccupySquare", "EnemyOccupySquare"):
+            sub(o, tag)
+        objects.append(o)
 
     # the Pentaract Tower's frames (dim, lit, blazing, veins) and its corpse, written into its XML
     tower = [env16.add(f) for f in art16.tower_frames()]
@@ -1233,7 +1251,7 @@ def build(preview=None):
     write_xml(OUT_XML["objects"], "Objects", objects, "Realm 2's scenery, walls, monsters, portal and key: generated by tools/build_realm2.py, don't edit")
 
     out = {}
-    for sheet, (_, fname) in ((env8, ENV8), (env16, ENV16), (chars8, CHARS8), (chars16, CHARS16), (chars32, CHARS32), (floors128, FLOORS), (models128, MODELS)):
+    for sheet, (_, fname) in ((env8, ENV8), (env16, ENV16), (env32, ENV32), (chars8, CHARS8), (chars16, CHARS16), (chars32, CHARS32), (floors128, FLOORS), (models128, MODELS)):
         out[fname] = sheet.save(os.path.join(IMAGES, fname))
     types.save()
     maps = setpieces.build(ROOT)

@@ -25,3 +25,9 @@ Eleven camps stand in every [Realm 2](endgame.html#realm-2), from the lowlands t
 and one goes on the map and the events list.
 
 {{gen:camps}}
+
+### Waystone guardians
+
+Three [sealed waystones](endgame.html#realm-2) stand in every Realm 2's Godlands, each held by one of these.
+
+{{gen:guardians}}

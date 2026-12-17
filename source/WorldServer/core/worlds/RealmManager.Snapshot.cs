@@ -126,9 +126,10 @@ namespace WorldServer.core.worlds
                 LinkX = a.LinkTo?.X, LinkY = a.LinkTo?.Y, Pool = a.Link == "pool",
                 Sentry = _sideQuests.Any(e => !e.Dead && e.World == World && Layout.AreaAt((int)e.X, (int)e.Y) == a),
             }).ToList();
-            s.Waystones = Beacons().Select(b => new RealmSnapshotPoint { X = (int)b.X, Y = (int)b.Y }).ToList();
+            s.Waystones = Beacons().Select(b => new RealmSnapshotPoint { X = (int)b.X, Y = (int)b.Y, Name = b.Name }).ToList();
             if (_campsPlaced)
                 s.Camps = _camps.Where(c => c.Standing).Select(c => new RealmSnapshotCamp { Key = c.Kind.Key, X = c.At.X, Y = c.At.Y, Seed = c.Seed, Found = c.Found }).ToList();
+            s.Opened = _opened?.ToList();
             s.SinceBeacon = _sinceBeacon;
             s.Voiced = _voiced;
             return s;
@@ -209,6 +210,7 @@ namespace WorldServer.core.worlds
                 s.Lands = null;
                 s.Waystones = null;
                 s.Camps = null;
+                s.Opened = null;
                 s.Running?.RemoveAll(e => Realm2Themes.Events.Any(t => t.Event == e.Name));
             }
             foreach (var land in s.Lands ?? new List<RealmSnapshotLand>())
@@ -221,7 +223,7 @@ namespace WorldServer.core.worlds
             }
             foreach (var w in s.Waystones ?? new List<RealmSnapshotPoint>())
                 if (w.X >= 0 && w.Y >= 0 && w.X < Layout.Width && w.Y < Layout.Height)
-                    PlaceBeacon(new IntPoint(w.X, w.Y), Layout.AreaAt(w.X, w.Y), false);
+                    PlaceBeacon(new IntPoint(w.X, w.Y), Layout.AreaAt(w.X, w.Y), false, w.Name);
             if (s.Camps != null)
             {
                 _campsPlaced = true;
@@ -229,6 +231,8 @@ namespace WorldServer.core.worlds
                     if (Realm2Camps.Of(camp.Key) is Realm2Camp kind && camp.X >= 0 && camp.Y >= 0 && camp.X < Layout.Width && camp.Y < Layout.Height)
                         RaiseCamp(kind, new IntPoint(camp.X, camp.Y), camp.Seed, camp.Found);
             }
+            if (s.Opened != null)
+                _opened = s.Opened.ToHashSet();
             _sinceBeacon = s.SinceBeacon;
             _voiced = s.Voiced;
         }

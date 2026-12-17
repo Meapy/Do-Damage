@@ -2755,6 +2755,12 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   scale 30% a player (`BossStats`); loot is tiered by area (`R2Camp`), the Godlands' a land quest's.
   The snapshot keeps each camp (`RealmSnapshot.Camps`: kind, place, ground's seed, found), so a deploy's
   hand-over brings it back at full health; one written before has none, and the realm gets fresh ones.
+  **Sealed waystones** (`Realm2Camps.Waystones`, `OpenSealed`): three camps of the Godlands placed first, 90
+  tiles apart, whose boss guards a waystone in chains (`Seals` is its name). When the guardian falls the
+  `R2 Sealed Waystone` gives way to a waystone like those earned from events. One a land covers is tried
+  again elsewhere every 4 minutes; those opened (`RealmSnapshot.Opened`) don't come back. They don't count
+  towards the 8 camps. Open waystones heal 40 HP and 20 MP every 2 s within 6 tiles (`BeaconsHeal`), not
+  while Sick or Quiet. `/realm2 camp marshal|magistrate|prophet` goes to one, sealed or open.
   **Everything counts** (`RealmManager.Score.cs`): an event is 200, a waystone's guardian 50, a camp 40, a
   land's quest 12, a god or a land's monster 1, the rest capped at 5 events' worth (`BonusEvents`) and
   never below 8 events beaten (`LeastEvents`). Each kill also takes time off the wait for the next

@@ -21,7 +21,7 @@ namespace Tests
         public void EveryCampIsInTheData()
         {
             var data = Res.Value.GameData;
-            foreach (var camp in Realm2Camps.All)
+            foreach (var camp in Realm2Camps.All.Concat(Realm2Camps.Waystones))
             {
                 Assert.True(data.ObjectDescs[data.IdToObjectType[camp.Boss]].Quest, $"{camp.Boss} isn't a quest");
                 foreach (var (id, _, _) in camp.Followers)
@@ -47,6 +47,15 @@ namespace Tests
             var random = new Random(seed);
             var taken = new List<IntPoint>();
             bool Dry(int x, int y) => data.Tiles.TryGetValue(c.Tiles[x, y].TileId, out var t) && !t.NoWalk && t.MaxDamage == 0 && !t.Sink;
+            // the sealed waystones first, far from each other, as RealmManager does
+            foreach (var way in Realm2Camps.Waystones)
+            {
+                var ways = taken.ToList();
+                var at = Realm2Camps.Site(layout, way, Dry, taken, random, (x, y) => ways.All(w => Realm2Canvas.Dist(w, x, y) > Realm2Camps.WaystonesApart));
+                Assert.True(at != null, $"seed {seed}: nowhere for {way.Key}");
+                Assert.Equal(Realm2Themes.Godlands, layout.AreaAt(at.Value.X, at.Value.Y).Kind);
+                taken.Add(at.Value);
+            }
             foreach (var camp in Realm2Camps.Fresh(random))
             {
                 var at = Realm2Camps.Site(layout, camp, Dry, taken, random);
@@ -54,7 +63,7 @@ namespace Tests
                 Assert.Contains(layout.AreaAt(at.Value.X, at.Value.Y).Kind, camp.On);
                 taken.Add(at.Value);
             }
-            Assert.Equal(Realm2Camps.Wanted, taken.Count);
+            Assert.Equal(Realm2Camps.Wanted + Realm2Camps.Waystones.Length, taken.Count);
         }
 
         // from just outside to the boss, round the scenery
@@ -62,7 +71,7 @@ namespace Tests
         public void EachCanBeWalkedInto()
         {
             var data = Res.Value.GameData;
-            foreach (var camp in Realm2Camps.All)
+            foreach (var camp in Realm2Camps.All.Concat(Realm2Camps.Waystones))
                 for (var seed = 1; seed <= 5; seed++)
                 {
                     var c = Realm2Camps.Draw(data, camp, new IntPoint(50, 50), seed);
@@ -87,9 +96,11 @@ namespace Tests
         [Fact]
         public void ASnapshotKeepsThem()
         {
-            var s = new RealmSnapshot { Camps = new List<RealmSnapshotCamp> { new RealmSnapshotCamp { Key = "dragon", X = 3, Y = 4, Seed = 5, Found = true } } };
+            var s = new RealmSnapshot { Camps = new List<RealmSnapshotCamp> { new RealmSnapshotCamp { Key = "dragon", X = 3, Y = 4, Seed = 5, Found = true } }, Opened = new List<string> { "marshal" }, Waystones = new List<RealmSnapshotPoint> { new RealmSnapshotPoint { X = 1, Y = 2, Name = "The Marshal's Waystone" } } };
             var back = Newtonsoft.Json.JsonConvert.DeserializeObject<RealmSnapshot>(Newtonsoft.Json.JsonConvert.SerializeObject(s));
             Assert.Equal(("dragon", 3, 4, 5, true), (back.Camps[0].Key, back.Camps[0].X, back.Camps[0].Y, back.Camps[0].Seed, back.Camps[0].Found));
+            Assert.Equal(("marshal", "The Marshal's Waystone"), (back.Opened[0], back.Waystones[0].Name));
+            Assert.Same(Realm2Camps.Waystones[0], Realm2Camps.Of(back.Opened[0]));
             Assert.Null(Newtonsoft.Json.JsonConvert.DeserializeObject<RealmSnapshot>("{\"Key\":\"a\"}").Camps);
         }
     }

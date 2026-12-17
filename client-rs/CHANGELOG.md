@@ -16,7 +16,8 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ### Realm 2
 - **Camps to find:** eleven camps stand in every Realm 2, from the lowlands to the Godlands, each held by a small boss with a fight and loot of its own: a pirates' tavern, a werewolf pack, an animal smuggler, a sword in a stone, a rebel outpost, a critter brood, an infernal ironsmith and a dragon asleep on its gold, each in solid scenery round a great painted floor. Come close and one goes on the map and the events list; new ones come as others are cleared.
-- **Everything counts a little:** events still close the realm, but camps, the lands' quests, gods and the lands' monsters now fill the bar too, up to five events' worth. Killing things also brings the next event sooner.
+- **Sealed waystones:** three stand in the Godlands from the start, each held by a guardian: the Iron Marshal and his marching soldiers, the Gilded Magistrate behind his walls of shots, and the Pale Prophet with his sun and moon. Beat one and its waystone opens for everyone. Waystones look grander, and resting beside one heals you.
+- **Everything counts a little:** events still close the realm, but waystones, camps, the lands' quests, gods and the lands' monsters now fill the bar too, up to five events' worth. Killing things also brings the next event sooner.
 
 ### The Realm
 - **Oryx has opinions:** he speaks up as each event comes, taunts you while it stands and complains once it falls, by name if you land the last hit. In Realm 2 too.

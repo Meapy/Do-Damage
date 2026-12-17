@@ -43,8 +43,13 @@ def capsule(a, b, ra, rb):
 
 
 def joints(points, radii):
+    """A limb through `points`, as thick at each as `radii` says (spread along it when there are fewer)."""
+    n = len(points)
+    if len(radii) != n:
+        at = [i * (len(radii) - 1) / (n - 1) for i in range(n)]
+        radii = [radii[int(t)] + (radii[min(len(radii) - 1, int(t) + 1)] - radii[int(t)]) * (t % 1) for t in at]
     out = set()
-    for i in range(len(points) - 1):
+    for i in range(n - 1):
         out |= capsule(points[i], points[i + 1], radii[i], radii[i + 1])
     return out
 

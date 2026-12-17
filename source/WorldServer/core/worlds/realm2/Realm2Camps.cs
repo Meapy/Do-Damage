@@ -21,6 +21,7 @@ namespace WorldServer.core.worlds.realm2
         public string Ground, Patches;
         public (string Id, double X, double Y)[] Followers = Array.Empty<(string, double, double)>();
         public Action<Realm2Canvas, IntPoint> Paint;
+        public string Seals;                    // a guardian's: the waystone it holds shut, by name
     }
 
     public static class Realm2Camps
@@ -187,7 +188,7 @@ namespace WorldServer.core.worlds.realm2
             },
         };
 
-        public static Realm2Camp Of(string key) => All.FirstOrDefault(c => c.Key == key);
+        public static Realm2Camp Of(string key) => All.Concat(Waystones).FirstOrDefault(c => c.Key == key);
 
         private static (string, double, double)[] Circle(string id, int count, double r, double turn) =>
             Enumerable.Range(0, count).Select(i =>
@@ -203,6 +204,32 @@ namespace WorldServer.core.worlds.realm2
                 for (var j = -back; j <= 0; j++)
                     c.Place(at.X + x + i, at.Y + y + j, i == 0 && j == 0 ? obj : "R2 Blocker");
         }
+
+        // ---- the sealed waystones: three in the Godlands from the start, each with a guardian who must
+        // fall before it opens (RealmManager.Camps.cs)
+
+        public const double WaystonesApart = 90;
+
+        public static readonly Realm2Camp[] Waystones =
+        {
+            Sealed("marshal", "the Iron Marshal", "the Marshal's Waystone", "R2 Iron Marshal", Circle("R2 Marshal's Soldier", 8, 4, 0)),
+            Sealed("magistrate", "the Gilded Magistrate", "the Magistrate's Waystone", "R2 Gilded Magistrate"),
+            Sealed("prophet", "the Pale Prophet", "the Prophet's Waystone", "R2 Pale Prophet", ("R2 Orb of Dawn", -4, 0), ("R2 Orb of Dusk", 4, 0)),
+        };
+
+        // the waystone in chains in the middle of a broken ring of pylons, its guardian before it
+        private static Realm2Camp Sealed(string key, string name, string seals, string boss, params (string, double, double)[] followers) => new Realm2Camp
+        {
+            Key = key, Name = name, Seals = seals, Boss = boss, Radius = 13, On = Gods, Ground = "R2 Old Stones",
+            Followers = followers.Prepend(("R2 Sealed Waystone", 0, 0)).ToArray(),
+            Paint = (c, at) =>
+            {
+                c.Disc(at, 8.6, "R2 Waystone Floor");
+                c.Annulus(at, 10.2, 11.2, "R2 Waystone Floor");
+                c.Place(at.X, at.Y, "R2 Sealed Circle");
+                c.Ring(at, 10.7, 8, "R2 Waystone Pylon", Math.PI / 8);
+            },
+        };
 
         private static void Strew(Realm2Canvas c, IntPoint at, double r, string obj, int count)
         {

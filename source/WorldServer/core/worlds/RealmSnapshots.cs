@@ -37,6 +37,7 @@ namespace WorldServer.core.worlds
         public List<RealmSnapshotLand> Lands;
         public List<RealmSnapshotPoint> Waystones;
         public List<RealmSnapshotCamp> Camps;       // null in one written before there were camps
+        public List<string> Opened;                 // the sealed waystones opened; null before there were any
         public int SinceBeacon;
         public bool Voiced;
     }
@@ -70,6 +71,7 @@ namespace WorldServer.core.worlds
     public sealed class RealmSnapshotPoint
     {
         public int X, Y;
+        public string Name;         // a waystone's
     }
 
     public static class RealmSnapshots

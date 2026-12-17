@@ -790,6 +790,9 @@ class Wiki:
 
     # each camp's fight in a line: the one thing to work out
     CAMP_NOTES = {
+        "marshal": "His soldiers march round him and take the shots meant for him, then level their muskets and fire on his word. At half health a second file comes and he draws his sabre to charge.",
+        "magistrate": "Hops about behind walls of shots: find the gap in each. His gavel falls on whoever stands still, and from half health he leaves doubles of himself behind.",
+        "prophet": "Rings of light and dark, one after the other. The Orb of Dawn mends him, so kill it first; the Orb of Dusk blinds those near it. He calls both back at half health and the stars start to fall.",
         "tavern": "The piano plays untouched until its drinkers are down, then faster as it goes.",
         "wolves": "The alpha circles and pounces, and howls for four more wolves at 60% health.",
         "merchant": "He's shielded while his tiger, basilisk and unicorn live. He lets them out one at a time.",
@@ -800,12 +803,22 @@ class Wiki:
         "dragon": "It sleeps until you come close. Breaking its treasure pays well, and drives it mad.",
     }
 
-    def gen_camps(self, used):
+    @staticmethod
+    def camp_kinds(src, guards):
+        """(key, name, boss, area) of each camp in Realm2Camps.cs, or of each sealed waystone's guardian."""
+        if guards:
+            return [(k, n, b, "Gods") for k, n, b in re.findall(r'Sealed\("(\w+)", "([^"]+)", "[^"]+", "([^"]+)"', src)]
+        return re.findall(r'Key = "(\w+)", Name = "([^"]+)", Boss = "([^"]+)", Radius = \d+, On = (\w+)', src)
+
+    def gen_guardians(self, used):
+        return self.gen_camps(used, guards=True)
+
+    def gen_camps(self, used, guards=False):
         """Realm 2's camps (Realm2Camps.cs): the boss, where it's found and how it fights."""
         src = wd._read(os.path.join(wd.SRC, "WorldServer", "core", "worlds", "realm2", "Realm2Camps.cs"))
         where = {"Low": "The lowlands and midlands", "Mid": "The midlands", "High": "The midlands and Godlands", "Gods": "The Godlands"}
         cards = []
-        for key, name, boss, on in re.findall(r'Key = "(\w+)", Name = "([^"]+)", Boss = "([^"]+)", Radius = \d+, On = (\w+)', src):
+        for key, name, boss, on in self.camp_kinds(src, guards):
             info = self.mon(boss)
             ident = "e-" + slugify(info["name"])
             used.add(ident)
@@ -814,7 +827,7 @@ class Wiki:
                          '<p class="muted">%s.</p><p class="nums"><span><b>%s</b> HP</span><span><b>%d</b> DEF</span></p><p>%s</p></div></article>' % (
                              ident, esc((title + " " + info["name"]).lower()), self.mon_sprite(boss, 72), esc(title), where[on],
                              "{:,}".format(info["hp"]), info["def"], esc(self.CAMP_NOTES[key])))
-            self.index.append({"p": "Enemies", "h": title, "u": "enemies.html#" + ident, "t": "A Realm 2 camp. " + self.CAMP_NOTES[key]})
+            self.index.append({"p": "Enemies", "h": title, "u": "enemies.html#" + ident, "t": ("A sealed waystone's guardian. " if guards else "A Realm 2 camp. ") + self.CAMP_NOTES[key]})
         return '<div class="evs">%s</div>' % "".join(cards)
 
     def gen_empowered_items(self, used):
@@ -934,7 +947,7 @@ class Wiki:
 
     GEN = {"home-tiles": gen_home_tiles, "nexus": gen_nexus, "pet-gallery": gen_pet_gallery, "classes": gen_classes, "class-picker": gen_class_picker,
            "potions": gen_potions, "bags": gen_bags, "tiers": gen_tiers, "dungeons": gen_dungeons,
-           "bosses": gen_bosses, "realm": gen_realm, "events": gen_events, "camps": gen_camps, "equipment": gen_equipment,
+           "bosses": gen_bosses, "realm": gen_realm, "events": gen_events, "camps": gen_camps, "guardians": gen_guardians, "equipment": gen_equipment,
            "empowered-items": gen_empowered_items}
 
     def generate(self, name, used):

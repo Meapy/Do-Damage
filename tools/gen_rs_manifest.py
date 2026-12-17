@@ -146,6 +146,7 @@ RS_ONLY_SETS = [
     # Realm 2's grounds, scenery, walls, key and portal (tools/build_realm2.py)
     ("realm2Env8x8", "kabam/rotmg/assets/custom/images/Realm2Env8x8.png", 8, 8),
     ("realm2Env16x16", "kabam/rotmg/assets/custom/images/Realm2Env16x16.png", 16, 16),
+    ("realm2Env32x32", "kabam/rotmg/assets/custom/images/Realm2Env32x32.png", 32, 32),
     ("realm2Floors128x128", "kabam/rotmg/assets/custom/images/Realm2Floors128x128.png", 128, 128),
     ("realm2Models128x128", "kabam/rotmg/assets/custom/images/Realm2Models128x128.png", 128, 128),
     # the Nexus garden's grounds, scenery, floor portals and models' textures

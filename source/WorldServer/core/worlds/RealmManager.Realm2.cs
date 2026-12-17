@@ -522,17 +522,35 @@ namespace WorldServer.core.worlds
 
         // ---- beacons: every couple of events, a waystone in the heart of a land just cleared, far
         // from the shore and every other one. New arrivals come to the newest, so they don't walk the
-        // whole way again, and anyone can teleport to any of them (the events panel).
+        // whole way again, and anyone can teleport to any of them (the events panel). Three more stand
+        // sealed in the Godlands, each held by a guardian (RealmManager.Camps.cs). Resting beside an
+        // open one heals slowly.
 
         private readonly List<Entity> _beacons = new List<Entity>();
         private int _sinceBeacon;
         private const double BeaconApart = 110;
         private const int BeaconRadius = 5;
+        private const int BeaconHeal = 40, BeaconMana = 20;     // every 2 s
         private const int ArrivalInvulnerableMs = 3000;   // arriving beside a waystone (LayoutWelcome)
 
         private IEnumerable<Entity> Beacons() => _beacons.Where(b => b.World == World);
 
         public bool IsBeacon(Entity entity) => _beacons.Contains(entity);
+
+        // with the events list, every 2 s
+        private void BeaconsHeal()
+        {
+            foreach (var beacon in Beacons())
+                foreach (var player in World.Players.Values)
+                {
+                    if (player.Dead || player.DistTo(beacon) > BeaconRadius + 1)
+                        continue;
+                    if (!player.HasConditionEffect(ConditionEffectIndex.Sick))
+                        Player.ActivateHealHp(player, BeaconHeal);
+                    if (!player.HasConditionEffect(ConditionEffectIndex.Quiet))
+                        Player.ActivateHealMp(player, BeaconMana);
+                }
+        }
 
         private void TryBeacon(IntPoint fell)
         {
@@ -546,13 +564,17 @@ namespace WorldServer.core.worlds
         }
 
         // also where a snapshot had one (Restore), without the news
-        private bool PlaceBeacon(IntPoint at, Realm2Area area, bool announce)
+        private bool PlaceBeacon(IntPoint at, Realm2Area area, bool announce, string name = null)
         {
             var data = World.GameServer.Resources.GameData;
             var half = BeaconRadius + 2;
             var c = new Realm2Canvas(data, Random.Shared.Next(), at.X - half, at.Y - half, half * 2 + 1, half * 2 + 1, null);
             c.Disc(at, BeaconRadius, "R2 Waystone Floor", (x, y) => Layout.AreaAt(x, y) != null);
-            c.Circle(at, BeaconRadius - 1.5, "R2 Waystone Rune");
+            // its glowing circle, with a pylon at each corner
+            c.Place(at.X, at.Y, "R2 Waystone Circle");
+            foreach (var (x, y) in new[] { (-5, -5), (5, -5), (-5, 5), (5, 5) })
+                if (Layout.AreaAt(at.X + x, at.Y + y) != null)
+                    c.Place(at.X + x, at.Y + y, "R2 Waystone Pylon");
             SetPieces.RenderFromData(World, new IntPoint(c.X0 + c.W / 2, c.Y0 + c.H / 2), c.Export(), true);
 
             foreach (var enemy in World.Enemies.Values.ToArray())
@@ -562,7 +584,7 @@ namespace WorldServer.core.worlds
             var beacon = Place("R2 Waystone Beacon", at.X + 0.5f, at.Y + 0.5f);
             if (beacon == null)
                 return false;
-            beacon.Name = $"Waystone of {(area?.Name ?? "the Godlands")}";
+            beacon.Name = name != null ? char.ToUpperInvariant(name[0]) + name[1..] : $"Waystone of {(area?.Name ?? "the Godlands")}";
             _beacons.Add(beacon);
             _snapshotDirty = true;
             if (announce)

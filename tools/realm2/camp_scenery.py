@@ -585,7 +585,7 @@ def ring_runes(a, r, r0, r1, n, turn=0.0):
     return 0 <= u < 1 and 0 <= v < 1 and rune(int(t) * 3 + int(t) // 3, u, v)
 
 
-def magic(lit, deep, r_in, r_out, n, points, f):
+def magic(lit, deep, r_in, r_out, n, points, f=0):
     """A circle of power: two rings of writing between, a star of lines inside."""
     def paint(x, y, r, a, f, g):
         pulse = 1.0 if f == 0 else 0.72

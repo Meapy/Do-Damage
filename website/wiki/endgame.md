@@ -77,8 +77,13 @@ aren't announced: come across one and it goes on the map and the events list in 
 the lowlands and midlands suit a character still levelling; those in the Godlands drop what a land's
 quest does. New ones come as others are cleared.
 
+**Waystones** let everyone teleport across the island from the events list, and resting beside one
+slowly heals you. Three stand sealed in the Godlands from the start, each held by a
+[guardian](enemies.html#waystone-guardians): beat them and theirs opens for the whole realm. More come up
+in lands whose events have been beaten.
+
 **Everything counts a little.** The bar on the events list also fills as you clear camps, beat the
-lands' quests and kill gods and the lands' monsters: a camp is a fifth of an event, a quest about a
+lands' quests and kill gods and the lands' monsters: a waystone's guardian is a quarter of an event, a camp a fifth, a quest about a
 sixteenth. Together they stand in for five events at most, so at least eight always have to be
 beaten. Killing things also brings the next event sooner.
 

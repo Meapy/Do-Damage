@@ -1658,6 +1658,12 @@
    "h": 16
   },
   {
+   "name": "realm2Env32x32",
+   "file": "kabam/rotmg/assets/custom/images/Realm2Env32x32.png",
+   "w": 32,
+   "h": 32
+  },
+  {
    "name": "realm2Floors128x128",
    "file": "kabam/rotmg/assets/custom/images/Realm2Floors128x128.png",
    "w": 128,
@@ -4170,6 +4176,10 @@
   {
    "name": "R2 Watchtower",
    "file": "kabam/rotmg/assets/custom/objects/realm2Watchtower.obj"
+  },
+  {
+   "name": "R2 Waystone Pylon",
+   "file": "kabam/rotmg/assets/custom/objects/realm2WaystonePylon.obj"
   },
   {
    "name": "R2 Wolf Den",

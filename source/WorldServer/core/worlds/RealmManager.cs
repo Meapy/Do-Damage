@@ -384,6 +384,7 @@ namespace WorldServer.core.worlds
                             {
                                 SweepWater();
                                 CampTick();
+                                BeaconsHeal();
                             }
                             SnapshotTick();
                             _lastEventList = time.TotalElapsedMs;
@@ -730,10 +731,7 @@ namespace WorldServer.core.worlds
             // itself ends first, and a big hit can skip a bee's 10% call to OnProcEvent)
             var name = enemy.ObjectDesc.IdName;
             if (CampCleared(enemy))
-            {
-                AddBonus(CampWorth, 20000);
                 return;
-            }
             if (name == "EH Event Hive")
                 return;
             if (name is "EH Blue Guardian Bee" or "EH Yellow Guardian Bee" or "EH Red Guardian Bee")
