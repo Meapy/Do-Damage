@@ -83,6 +83,7 @@ WORLD_PLACED = {
                          "LOD Feargus the Obsidian Dragon", "LOD Crimson Soul Shard", "LOD Azure Soul Shard",
                          "LOD Blue Egg", "LOD Veridian Soul Shard", "LOD Abundant Shield", "LOD Obsidian Soul Shard",
                          "LOD Ivory Wyvern"],
+    "Belladonna's Garden": ["vlntns Botany Bella", "Bella Seed", "vlntns Bella Bud 1", "vlntns Red", "vlntns White", "vlntns Yellow"],
     "Beachzone": ["Captain Pinch", "Party Crab", "Giant Beach Ball", "Tiki Barkeep", "Sunburnt Tourist", "Coconut Monkey",
                   "Flaming Tiki", "The Big Kahuna", "Surfing Shark", "Masked Party God", "Conga Dancer", "Party Beach Ball"],
     "The Ivory Wyvern": ["LOD Ivory Wyvern"],

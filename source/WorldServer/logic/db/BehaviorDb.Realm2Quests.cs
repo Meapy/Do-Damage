@@ -927,7 +927,8 @@ namespace WorldServer.logic
                         new TimedTransition(2200, "Furious lance")
                         )
                     ),
-                new DropPortalOnDeath("Forest Maze Portal", 0.3)
+                new DropPortalOnDeath("Forest Maze Portal", 0.3),
+                new DropPortalOnDeath("Belladonna's Garden Portal", 0.2, xAdjustment: 2)
                 ),
             R2Quest("Potion of Speed", "Potion of Dexterity"))
         // the Queen builds: her marks make a comb, cell by cell, and her drones come out of it
@@ -969,7 +970,8 @@ namespace WorldServer.logic
                     new Shoot(11, 6, shootAngle: 10, projectileIndex: 1, predictive: 0.3, coolDown: 1000),
                     new BombPattern(6, new[] { 3.4, 6.8 }, 1.6, 120, 0xFFFFC040, coolDown: 2800, turn: 30, delayMs: 1100)
                     ),
-                new DropPortalOnDeath("Forest Maze Portal", 0.3)
+                new DropPortalOnDeath("Forest Maze Portal", 0.3),
+                new DropPortalOnDeath("Belladonna's Garden Portal", 0.2, xAdjustment: 2)
                 ),
             R2Quest("Potion of Dexterity", "Potion of Speed"))
 

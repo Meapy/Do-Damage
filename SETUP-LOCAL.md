@@ -1552,6 +1552,15 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   court are the world's constants: change both, the tests compare them. The Elder Beach Zone is the
   same class and builder; its map and monsters come from `make_elder.py` (`PLAIN_FLOORS`, as the world
   swaps tiles).
+- **Belladonna's Garden in full** (2026-12-18; `logic/behaviors/BelladonnaFights.cs`,
+  `logic/db/BehaviorDb.Belladonna.cs`, `Command.Belladonna.cs` (`/bella`), both copies of
+  `Belladonna.xml` and `BelladonnaGrounds.xml`, `tools/build_garden.py` (the map),
+  `Player.MysteryBoxes.cs`, `BehaviorDb.Realm2Quests.cs`, `BelladonnaTests`): not in Exalted Sanctum;
+  after the original's fight. A plain `World`: her behaviours run it all, from her spawn point, so the
+  Arena's works too. `SeedRing`, `GrowFlowers` and `BudGuard` sit on parent states and last through
+  the stages under them; `BudGuard` reads the state's name ("Locusts", "My Children") to know what
+  the buds do. The grove's radius and beds are `Garden`'s constants and the map builder's: change
+  both, the tests compare them. No Elder version.
 - **The Nexus freeze** (2026-12-18; `NexusVillagers.cs`): after a long tick a villager on a bridge
   could end on no floor, and its path-finding threw every tick, which stopped the whole Nexus.
 - **The Lair of Draconis from Exalted Sanctum** (2026-12-18; `core/worlds/impl/DraconisWorld*.cs`,

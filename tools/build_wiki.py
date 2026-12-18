@@ -398,6 +398,7 @@ BOSS_OVERRIDE = {"Tomb of the Ancients": "Tomb Defender", "Elder Tomb of the Anc
                  "Lost Halls": "LH Marble Colossus", "The Void": "LH Void Entity",
                  "Elder Lost Halls": "Elder LH Marble Colossus", "Elder Cultist Hideout": "Elder LH Malus 2",
                  "The Elder Void": "Elder LH Void Entity",
+                 "Belladonna's Garden": "vlntns Botany Bella",
                  "Beachzone": "Masked Party God", "Elder Beach Zone": "Elder Masked Party God",
                  "Lair of Draconis": "LOD Ivory Wyvern", "The Ivory Wyvern": "LOD Ivory Wyvern", "The Elder Ivory Wyvern": "Elder Ivory Wyvern",
                  "Lair of Elder Draconis": "Elder Ivory Wyvern",
@@ -614,8 +615,18 @@ BEACH_NOTE = ("Three hosts wait on the island, each with a game, in any order. C
               "calls one and means another. Defeat the conga line to leave him dizzy. Beach balls bounce until popped. At a "
               "quarter health his last song plays for 25 seconds: finish him by then, or he goes back to a quarter for an encore.")
 
+BELLA_NOTE = ("Belladonna sleeps as a bud until she's hurt, then heals and opens. She spins behind streams of spears and leaves, then "
+              "stands still for slow rings. At 85% she throws a ring of seeds that sprout and circle her: the spears go outwards, so "
+              "fight from inside the ring and step out of the marked berry bombs. At 70% nothing hurts her until every seed is dead, "
+              "with four walls of spears between you. Then flowers grow all over the garden, each marked by a circle while it opens: "
+              "red ones hurt, white ones quiet, yellow ones slow. At 36% four buds circle her, and at 26% they root in the four beds "
+              "and sweep the garden with spears: walk round with the arms. At 16% she can't be hurt and they can: kill all four. Then "
+              "she lunges at somebody again and again, to the circle on the ground, and can only be hurt between lunges. In her last "
+              "5% the flowers come back, with rings of bombs.")
+
 # what's particular about a dungeon's fight (a row of its card on the Dungeons page)
 DUNGEON_FIGHT_NOTES = {
+    "Belladonna's Garden": BELLA_NOTE,
     "Beachzone": BEACH_NOTE,
     "Elder Beach Zone": BEACH_NOTE + " The Elder hosts and god have twice the health, hit harder and attack a third more often.",
     "Forest Maze": MEGAMOTH_NOTE,

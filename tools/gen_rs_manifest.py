@@ -313,6 +313,7 @@ RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/BeachzoneGrounds.xml",
+                      "kabam/rotmg/assets/custom/xmls/BelladonnaGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/DeadwaterDocksGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/CrawlingDepthsGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/WoodlandLabyrinthGrounds.xml"]

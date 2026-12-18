@@ -49,7 +49,7 @@ namespace WorldServer.core.objects
                 "Toxic Sewers Portal", "Mad Lab Portal", "Beachzone Portal", "Cursed Library Portal", "Puppet Theatre Portal",
                 "Woodland Labyrinth", "Davy Jones' Locker Portal", "Lair of Draconis Portal", "Treasure Cave Portal",
                 "Haunted Cemetery Portal", "The Crawling Depths", "Ice Cave Portal", "Lair of Shaitan Portal", "Ice Tomb Portal",
-                "Mountain Temple Portal"
+                "Mountain Temple Portal", "Belladonna's Garden Portal"
             },
             ["Mystery Key (Gold)"] = new[]
             {
