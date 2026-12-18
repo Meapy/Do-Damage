@@ -1552,6 +1552,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   court are the world's constants: change both, the tests compare them. The Elder Beach Zone is the
   same class and builder; its map and monsters come from `make_elder.py` (`PLAIN_FLOORS`, as the world
   swaps tiles).
+- **The Nexus freeze** (2026-12-18; `NexusVillagers.cs`): after a long tick a villager on a bridge
+  could end on no floor, and its path-finding threw every tick, which stopped the whole Nexus.
 - **The Lair of Draconis from Exalted Sanctum** (2026-12-18; `core/worlds/impl/DraconisWorld*.cs`,
   `logic/behaviors/DraconisFights*.cs`, `logic/db/BehaviorDb.LairOfDraconis*.cs`, `WorldManager.cs`,
   `UsePortalHandler.cs`, `World.BossDied`, `Enemy.HpFloor`, `Command.Draconis.cs` (`/lod`), both
