@@ -86,6 +86,7 @@ WORLD_PLACED = {
     "Belladonna's Garden": ["vlntns Botany Bella", "Bella Seed", "vlntns Bella Bud 1", "vlntns Red", "vlntns White", "vlntns Yellow"],
     "Beachzone": ["Captain Pinch", "Party Crab", "Giant Beach Ball", "Tiki Barkeep", "Sunburnt Tourist", "Coconut Monkey",
                   "Flaming Tiki", "The Big Kahuna", "Surfing Shark", "Masked Party God", "Conga Dancer", "Party Beach Ball"],
+    "Hidden Interregnum": ["Black Blade Ozuchi", "Izel the Grand Shaman", "Pirate Queen Ramm", "Nefret the Pharaoh", "The Wanderer"],
     "The Ivory Wyvern": ["LOD Ivory Wyvern"],
     "The Elder Ivory Wyvern": ["Elder Ivory Wyvern"],
 }

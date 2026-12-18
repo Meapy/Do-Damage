@@ -1561,6 +1561,20 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   the stages under them; `BudGuard` reads the state's name ("Locusts", "My Children") to know what
   the buds do. The grove's radius and beds are `Garden`'s constants and the map builder's: change
   both, the tests compare them. No Elder version.
+- **The Hidden Interregnum from Exalted Sanctum** (2026-12-18; `core/worlds/impl/InterregnumWorld.cs`,
+  `logic/db/BehaviorDb.Interregnum.cs`, `logic/behaviors/InterregnumFights.cs`, `WorldManager.cs`,
+  `World.BossDied`, `Command.Interregnum.cs` (`/inter`), both copies of `Interregnum.xml` and
+  `InterregnumGrounds.xml`, `Dungeons.xml`, the `Interregnum` sheets, `InterregnumTests`): AGPL-3.0, as
+  this repository. The fight moves on by the world's `Stage`, which only goes up, and three flags (Izel
+  down, Nefret down, who is down in the finale). `LastPoint` keeps every boss at 1 health; their states
+  end them with `Suicide`. Gates are one object put into the state they serve (`Interregnum.Switch`).
+  The bosses' comings and goings are short-lived objects playing their `<Animation>` once while the boss
+  is hidden (`Arrive`, `Depart`, `Whirl`). Exalted Sanctum's `TurnRate` is degrees over a shot's life;
+  ours is a second's, so the XML has twice theirs over the life in seconds.
+- **Shots that circle or change speed** (2026-12-18; `ProjectileDesc.cs`, `ValidatedProjectile.cs`,
+  `client-rs/crates/data/src/object.rs`, `crates/world/src/combat.rs`, `ShotPathTests`): projectile tags
+  `CircleTurnAngle`, `CircleTurnDelay`, `Acceleration`, `AccelerationDelay`, `SpeedClamp`. The server's
+  and the client's sums must stay the same.
 - **The Nexus freeze** (2026-12-18; `NexusVillagers.cs`): after a long tick a villager on a bridge
   could end on no floor, and its path-finding threw every tick, which stopped the whole Nexus.
 - **The Lair of Draconis from Exalted Sanctum** (2026-12-18; `core/worlds/impl/DraconisWorld*.cs`,

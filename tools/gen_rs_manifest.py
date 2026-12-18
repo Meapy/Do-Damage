@@ -61,6 +61,10 @@ RS_ONLY_SETS = [
     # the Deadwater Docks' floors, walls, furniture and shots (tools/draw_docks.py)
     ("docksObjects8x8", "kabam/rotmg/assets/custom/images/DocksObjects8x8.png", 8, 8),
     ("docksObjects16x16", "kabam/rotmg/assets/custom/images/DocksObjects16x16.png", 16, 16),
+    # the Hidden Interregnum's room, shots, items and how its bosses come and go (from Exalted Sanctum)
+    ("interregnum8x8", "kabam/rotmg/assets/custom/images/Interregnum8x8.png", 8, 8),
+    ("interregnum16x16", "kabam/rotmg/assets/custom/images/Interregnum16x16.png", 16, 16),
+    ("interregnumFx48x32", "kabam/rotmg/assets/custom/images/InterregnumFx48x32.png", 48, 32),
     # the Beachzone's dance floor, court, bar, torches and shots (tools/draw_beachzone.py)
     ("beachzoneObjects8x8", "kabam/rotmg/assets/custom/images/BeachzoneObjects8x8.png", 8, 8),
     ("beachzoneObjects16x16", "kabam/rotmg/assets/custom/images/BeachzoneObjects16x16.png", 16, 16),
@@ -190,6 +194,9 @@ RS_ONLY_CHARS = [
     ("docksChars8x8", "kabam/rotmg/assets/custom/images/DocksChars8x8.png", 8, 8, 56, 8, "right"),
     ("theatreChars8x8", "kabam/rotmg/assets/custom/images/TheatreChars8x8.png", 8, 8, 56, 8, "right"),
     ("docksChars16x16", "kabam/rotmg/assets/custom/images/DocksChars16x16.png", 16, 16, 112, 16, "right"),
+    # the Wanderer, his shadow and his four companions (from Exalted Sanctum)
+    ("interregnumChars16x16", "kabam/rotmg/assets/custom/images/InterregnumChars16x16.png", 16, 16, 112, 16, "right"),
+    ("interregnumChars32x32", "kabam/rotmg/assets/custom/images/InterregnumChars32x32.png", 32, 32, 224, 32, "right"),
     # the Beachzone's party (tools/draw_beachzone.py)
     ("beachzoneChars8x8", "kabam/rotmg/assets/custom/images/BeachzoneChars8x8.png", 8, 8, 56, 8, "right"),
     ("beachzoneChars16x16", "kabam/rotmg/assets/custom/images/BeachzoneChars16x16.png", 16, 16, 112, 16, "right"),
@@ -314,6 +321,7 @@ RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/BeachzoneGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/BelladonnaGrounds.xml",
+                      "kabam/rotmg/assets/custom/xmls/InterregnumGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/DeadwaterDocksGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/CrawlingDepthsGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/WoodlandLabyrinthGrounds.xml"]
@@ -321,6 +329,7 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
                       "kabam/rotmg/assets/custom/xmls/ManorVault.xml",
                       "kabam/rotmg/assets/custom/xmls/Beachzone.xml",
+                      "kabam/rotmg/assets/custom/xmls/Interregnum.xml",
                       "kabam/rotmg/assets/custom/xmls/DeadwaterDocks.xml",
                       "kabam/rotmg/assets/custom/xmls/CrawlingDepths.xml",
                       "kabam/rotmg/assets/custom/xmls/WoodlandLabyrinth.xml",

@@ -400,6 +400,7 @@ BOSS_OVERRIDE = {"Tomb of the Ancients": "Tomb Defender", "Elder Tomb of the Anc
                  "The Elder Void": "Elder LH Void Entity",
                  "Belladonna's Garden": "vlntns Botany Bella",
                  "Beachzone": "Masked Party God", "Elder Beach Zone": "Elder Masked Party God",
+                 "Hidden Interregnum": "The Wanderer",
                  "Lair of Draconis": "LOD Ivory Wyvern", "The Ivory Wyvern": "LOD Ivory Wyvern", "The Elder Ivory Wyvern": "Elder Ivory Wyvern",
                  "Lair of Elder Draconis": "Elder Ivory Wyvern",
                  "Lair of Shaitan": "md1 Head of Shaitan",
@@ -624,10 +625,24 @@ BELLA_NOTE = ("Belladonna sleeps as a bud until she's hurt, then heals and opens
               "she lunges at somebody again and again, to the circle on the ground, and can only be hurt between lunges. In her last "
               "5% the flowers come back, with rings of bombs.")
 
+INTERREGNUM_NOTE = ("One round room and five bosses. Black Blade Ozuchi starts alone and can be hurt from about 19 seconds after he "
+                    "appears. At 66% he calls Izel and can't be hurt until she is under 30%: step out of her yellow lightning marks. "
+                    "When Ozuchi is under 33%, he, Izel and two gates circle the room behind crosses of shots, so walk round with "
+                    "them, while Pirate Queen Ramm whirls in the middle throwing bombs and Nefret circles with flaming skulls. "
+                    "Nefret comes first: Ramm can't be hurt until Nefret is under 30%. Then all four fight together: bring "
+                    "Izel, Ramm and Nefret under 5% and Ozuchi opens for the last time. They leave their loot, and the Wanderer "
+                    "steps out. He talks between four named attacks and can only be hurt during them. Dodge this!: spinners show "
+                    "where the axes will fly three seconds later. Ram Through!: he charges somebody new each second while his "
+                    "shadows dash in from the corners. Sword Flurry!: four gates circle and the middle fills with axes. Shadestep!: "
+                    "he walks after the nearest player and his shadows fan swords in from the sides. Standing right on him silences "
+                    "you. At his last point of health he heals fully for the finale: rings of gates close in, and swords land "
+                    "on the red circles and go off four times.")
+
 # what's particular about a dungeon's fight (a row of its card on the Dungeons page)
 DUNGEON_FIGHT_NOTES = {
     "Belladonna's Garden": BELLA_NOTE,
     "Beachzone": BEACH_NOTE,
+    "Hidden Interregnum": INTERREGNUM_NOTE,
     "Elder Beach Zone": BEACH_NOTE + " The Elder hosts and god have twice the health, hit harder and attack a third more often.",
     "Forest Maze": MEGAMOTH_NOTE,
     "Pirate Cave": DREADSTUMP_NOTE,

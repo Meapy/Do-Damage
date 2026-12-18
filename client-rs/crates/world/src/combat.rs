@@ -256,7 +256,7 @@ impl Projectile {
     /// unless its path bends otherwise (`Wavy`, `Parametric`, `Boomerang` or an `Amplitude`), then
     /// the direction between where it is a moment before and where it is.
     pub fn heading_at(&self, desc: &ProjectileDesc, elapsed: i32) -> f64 {
-        if !(desc.wavy || desc.parametric || desc.boomerang || desc.amplitude != 0.0) {
+        if !(desc.wavy || desc.parametric || desc.boomerang || desc.amplitude != 0.0 || desc.circle_delay != 0.0) {
             return if desc.turn_rate != 0.0 { bound_to_pi(self.angle + turn_per_ms(desc) * elapsed as f64) } else { self.angle };
         }
         let (a, b) = if elapsed >= 8 { (elapsed - 8, elapsed) } else { (elapsed, elapsed + 8) };
@@ -272,7 +272,7 @@ impl Projectile {
         let (mut x, mut y) = (self.start_x, self.start_y);
         let elapsed = elapsed as f64;
         let lifetime = desc.lifetime as f64;
-        let mut dist = elapsed * (desc.speed as f64 / 10000.0) * self.speed_mul;
+        let mut dist = desc.distance(elapsed, self.speed_mul);
         let phase = if self.bullet_id.rem_euclid(2) == 0 { 0.0 } else { PI };
         if desc.wavy {
             let theta = self.angle + PI / 64.0 * (phase + 6.0 * PI * elapsed / 1000.0).sin();
@@ -292,6 +292,13 @@ impl Projectile {
             let (a0, a1) = (self.angle, self.angle + w * elapsed);
             x += r * (a1.sin() - a0.sin());
             y += r * (a0.cos() - a1.cos());
+        } else if desc.circle_delay != 0.0 {
+            // straight out, then round where it was fired
+            let round = (elapsed - desc.circle_delay).max(0.0);
+            let a = self.angle + desc.circle_angle.to_radians() / desc.circle_delay * round;
+            dist = desc.distance(elapsed.min(desc.circle_delay), self.speed_mul);
+            x += dist * a.cos();
+            y += dist * a.sin();
         } else {
             if desc.boomerang {
                 let halfway = lifetime * ((desc.speed as f64 * self.speed_mul) / 10000.0) / 2.0;
@@ -775,6 +782,11 @@ mod tests {
             zigzag: false,
             magnitude: 3.0,
             turn_rate: 0.0,
+            circle_angle: 0.0,
+            circle_delay: 0.0,
+            acceleration: 0.0,
+            acceleration_delay: 0.0,
+            speed_clamp: 0.0,
             trail: None,
             harmless: false,
         }
@@ -878,6 +890,34 @@ mod tests {
         assert!((p.0 - (10.0 + r)).abs() < 1e-9 && (p.1 - (10.0 - r)).abs() < 1e-9, "{p:?}");
         assert!((proj(1, 0.0).heading_at(&d, 1000) - PI / 2.0).abs() < 1e-9);
         assert!((proj(1, 0.0).heading_at(&m, 1000) + PI / 2.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn a_circling_shot_flies_out_then_round() {
+        // 5 tiles out in 500 ms, then 45 degrees of the circle every 500 ms; the server's copy is
+        // ShotPathTests.cs
+        let d = ProjectileDesc { circle_angle: 45.0, circle_delay: 500.0, lifetime: 8000, ..desc() };
+        assert!(close(proj(1, 0.0).position_at(&d, 250), (12.5, 10.0)));
+        assert!(close(proj(1, 0.0).position_at(&d, 500), (15.0, 10.0)));
+        assert!(close(proj(1, 0.0).position_at(&d, 1500), (10.0, 15.0)));
+        assert!(close(proj(1, 0.0).position_at(&d, 4500), (15.0, 10.0)));
+        // it points along the circle
+        assert!((proj(1, 0.0).heading_at(&d, 1500).abs() - PI).abs() < 0.02, "{}", proj(1, 0.0).heading_at(&d, 1500));
+    }
+
+    #[test]
+    fn a_shot_speeds_up_or_stops_after_its_delay() {
+        // still for 200 ms, then 0 to 100 in 100 ms, then 100 on
+        let d = ProjectileDesc { speed: 0, acceleration: 1000.0, acceleration_delay: 200.0, speed_clamp: 100.0, ..desc() };
+        assert!(close(proj(1, 0.0).position_at(&d, 200), (10.0, 10.0)));
+        assert!(close(proj(1, 0.0).position_at(&d, 300), (10.5, 10.0)));
+        assert!(close(proj(1, 0.0).position_at(&d, 500), (12.5, 10.0)));
+        assert_eq!(proj(1, 0.3).heading_at(&d, 0), 0.3);
+        // and one that stops where it is
+        let s = ProjectileDesc { acceleration: -10000.0, acceleration_delay: 500.0, ..desc() };
+        assert!(close(proj(1, 0.0).position_at(&s, 500), (15.0, 10.0)));
+        assert!(close(proj(1, 0.0).position_at(&s, 510), (15.05, 10.0)));
+        assert!(close(proj(1, 0.0).position_at(&s, 900), (15.05, 10.0)));
     }
 
     #[test]

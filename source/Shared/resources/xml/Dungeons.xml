@@ -333,6 +333,13 @@
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>
+	<World id="Hidden Interregnum">
+		<!-- InterregnumWorld.cs runs the fight -->
+		<Width>36</Width>
+		<Height>36</Height>
+		<MapJM>Dungeons/Hidden Interregnum.jm</MapJM>
+		<Dungeon/>
+	</World>
 	<World id="Ice Cave">
 		<Width>256</Width>
 		<Height>256</Height>

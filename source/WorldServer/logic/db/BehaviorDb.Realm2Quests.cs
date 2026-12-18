@@ -408,7 +408,8 @@ namespace WorldServer.logic
                     new ShootFormation(14, 2, R2Wall(3, 0), 1, fixedAngle: 0, rotateAngle: 90, coolDown: 1900),
                     new Shoot(13, 5, shootAngle: 12, projectileIndex: 0, predictive: 0.4, coolDown: 1100)
                     ),
-                new DropPortalOnDeath("Pirate Cave Portal", 0.3)
+                new DropPortalOnDeath("Pirate Cave Portal", 0.3),
+                new DropPortalOnDeath("Interregnum Portal", 0.12, xAdjustment: 2)
                 ),
             R2Quest("Potion of Dexterity", "Potion of Speed"))
         // the Kraken lays its arms along the ground, six of them, and draws them round
@@ -489,7 +490,8 @@ namespace WorldServer.logic
                     new Shoot(12, 3, shootAngle: 18, projectileIndex: 1, predictive: 0.3, coolDown: 1300),
                     new BombPattern(8, new[] { 5.5 }, 1.7, 120, 0xFFF8B030, coolDown: 2500, turn: 22.5, delayMs: 1100)
                     ),
-                new DropPortalOnDeath("Ancient Ruins Portal", 0.3)
+                new DropPortalOnDeath("Ancient Ruins Portal", 0.3),
+                new DropPortalOnDeath("Interregnum Portal", 0.12, xAdjustment: 2)
                 ),
             R2Quest("Potion of Vitality", "Potion of Speed"))
         // the Scourge digs in, follows under the sand where nothing reaches it, and comes up
@@ -667,7 +669,8 @@ namespace WorldServer.logic
                     ),
                 new DropPortalOnDeath("Magic Woods Portal", 0.3),
                 // the realm's jungle temples (and their Great Coil Snakes) aren't in Realm 2
-                new DropPortalOnDeath("Forbidden Jungle Portal", 0.25, xAdjustment: 2)
+                new DropPortalOnDeath("Forbidden Jungle Portal", 0.25, xAdjustment: 2),
+                new DropPortalOnDeath("Interregnum Portal", 0.12, xAdjustment: -2)
                 ),
             R2Quest("Potion of Speed", "Potion of Wisdom", new ItemLoot("Oni Warlord Generator", 0.00125)))
         // the Golem is slow, and the garden moves round it: stone in lanes, then a quake

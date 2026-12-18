@@ -29,6 +29,12 @@ namespace Shared.resources
         // <TurnRate>: degrees a second it turns as it flies (positive clockwise), going round a
         // circle; the Rust client's `combat.rs` moves it the same way
         public float TurnRate;
+        // <CircleTurnAngle>, <CircleTurnDelay>: straight out for the delay (ms), then round where it was
+        // fired at that distance, the angle (degrees, positive clockwise) every delay's length
+        public float CircleTurnAngle, CircleTurnDelay;
+        // <Acceleration>, <AccelerationDelay>, <SpeedClamp>: from the delay (ms) on its Speed changes by
+        // this much a second, up to the clamp (down to it, if it slows; 0 stops it)
+        public float Acceleration, AccelerationDelay, SpeedClamp;
         // a bleed on the enemy it hits (pets' shots): <Bleed duration="seconds">total damage</Bleed>
         public int BleedDamage;
         public int BleedDurationMS;
@@ -75,6 +81,37 @@ namespace Shared.resources
             Frequency = e.GetValue<float>("Frequency", 1);
             Magnitude = e.GetValue<float>("Magnitude", 3);
             TurnRate = e.GetValue<float>("TurnRate", 0);
+            CircleTurnAngle = e.GetValue<float>("CircleTurnAngle", 0);
+            CircleTurnDelay = e.GetValue<float>("CircleTurnDelay", 0);
+            Acceleration = e.GetValue<float>("Acceleration", 0);
+            AccelerationDelay = e.GetValue<float>("AccelerationDelay", 0);
+            SpeedClamp = e.GetValue<float>("SpeedClamp", 0);
+        }
+
+        // how far along its path it is `elapsed` ms after it was fired (the Rust client's
+        // ProjectileDesc::distance)
+        public double Distance(double elapsed, double speedMult)
+        {
+            var v0 = Speed / 10000.0;
+            var d = elapsed * v0;
+            var t = elapsed - AccelerationDelay;
+            if (Acceleration != 0 && t > 0)
+            {
+                var a = Acceleration / 1e7;
+                var clamp = System.Math.Max(SpeedClamp, 0) / 10000.0;
+                var gain = (a > 0 ? System.Math.Max(clamp, v0) : System.Math.Min(clamp, v0)) - v0;
+                var until = gain / a;
+                d += t > until ? 0.5 * until * gain + (t - until) * gain : 0.5 * a * t * t;
+            }
+            return d * speedMult;
+        }
+
+        // where a circling shot (CircleTurnDelay) is, from where it was fired
+        public (double X, double Y) Circled(double elapsed, double angle, double speedMult)
+        {
+            var r = Distance(System.Math.Min(elapsed, CircleTurnDelay), speedMult);
+            var a = angle + CircleTurnAngle * System.Math.PI / 180 / CircleTurnDelay * System.Math.Max(0, elapsed - CircleTurnDelay);
+            return (r * System.Math.Cos(a), r * System.Math.Sin(a));
         }
 
         // how far its Amplitude sways it at `turn` (radians): a sine, or with ZigZag a triangle wave

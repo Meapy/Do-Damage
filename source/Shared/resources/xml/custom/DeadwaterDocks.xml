@@ -793,9 +793,6 @@
         <Damage>110</Damage>
         <Speed>50</Speed>
         <LifetimeMS>1800</LifetimeMS>
-        <Acceleration>-500</Acceleration>
-        <AccelerationDelay>600</AccelerationDelay>
-        <SpeedClamp>0</SpeedClamp>
         <MultiHit />
         <ConditionEffect duration="3">Exposed</ConditionEffect>
       </Projectile>
@@ -804,9 +801,6 @@
         <Damage>140</Damage>
         <Speed>50</Speed>
         <LifetimeMS>1800</LifetimeMS>
-        <Acceleration>500</Acceleration>
-        <AccelerationDelay>600</AccelerationDelay>
-        <SpeedClamp>100</SpeedClamp>
         <MultiHit />
         <ConditionEffect duration="3">Exposed</ConditionEffect>
       </Projectile>
@@ -1356,9 +1350,6 @@
         <MultiHit />
         <PassesCover />
         <ConditionEffect duration="6">Exposed</ConditionEffect>
-        <Acceleration>300</Acceleration>
-        <AccelerationDelay>600</AccelerationDelay>
-        <SpeedClamp>110</SpeedClamp>
       </Projectile>
       <Projectile id="11">
         <ObjectId>Bilgewater Cannonball Skull Red</ObjectId>
@@ -1513,9 +1504,6 @@
         <MultiHit />
         <PassesCover />
         <ConditionEffect duration="6">Exposed</ConditionEffect>
-        <Acceleration>300</Acceleration>
-        <AccelerationDelay>600</AccelerationDelay>
-        <SpeedClamp>110</SpeedClamp>
       </Projectile>
       <Projectile id="11">
         <ObjectId>Bilgewater Cannonball Skull Red</ObjectId>

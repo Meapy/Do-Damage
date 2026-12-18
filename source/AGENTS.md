@@ -23,7 +23,8 @@ dotnet test source\Tests                                                        
 - **Trying a change in game:** `tools/testclient/iso_stack.py start` builds App and WorldServer
   into `build/iso`, on Redis 6380 (a copy of `source/Redis/data`), account 8081 and world 2052;
   `--slot N` adds N, and in a worktree pass `--data-from <main checkout>\source\Redis\data` or it
-  starts empty. Play with the Rust client's scripted flags or the bot (client-rs/AGENTS.md,
+  starts empty. Each slot has a build of its own, so `--no-build` on slot 2 doesn't run what slot 1
+  just built. Play with the Rust client's scripted flags or the bot (client-rs/AGENTS.md,
   "Testing against the servers"); `iso_stack.py stop` when done.
 - **Content generators** (`tools/build_*.py`, named in the first line of what they write) take no
   arguments: `--help` runs them. Before changing one, rerun it as it is and check

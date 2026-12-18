@@ -1,0 +1,939 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Hidden Interregnum (InterregnumWorld.cs, BehaviorDb.Interregnum.cs): the Wanderer, his four companions and their items. From Exalted Sanctum
+     (AGPL-3.0, as this repository). -->
+<Objects>
+	<!-- shots -->
+	<Object type="0x4220" id="Wanderer Purple Axe">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>0</Index></Texture>
+		<Rotation>100</Rotation>
+	</Object>
+	<Object type="0x4221" id="Wanderer Blue Axe">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>1</Index></Texture>
+		<Rotation>-100</Rotation>
+	</Object>
+	<Object type="0x4222" id="Wanderer Big Sword">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum16x16</File><Index>0</Index></Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x4223" id="Wanderer Big Axe">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum16x16</File><Index>1</Index></Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x4224" id="White Morningstar">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum16x16</File><Index>2</Index></Texture>
+		<Rotation>40</Rotation>
+	</Object>
+	<Object type="0x4225" id="Ozuchi Wind Spiral">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>2</Index></Texture>
+		<Rotation>80</Rotation>
+	</Object>
+	<Object type="0x4226" id="Nefret's Flaming Skull">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum16x16</File><Index>3</Index></Texture>
+	</Object>
+	<Object type="0x4227" id="Ozuchi Red Spinner">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>3</Index></Texture>
+		<Rotation>-100</Rotation>
+	</Object>
+	<Object type="0x4228" id="Ozuchi Blue Spinner">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>4</Index></Texture>
+		<Rotation>100</Rotation>
+	</Object>
+	<Object type="0x4229" id="Interregnum Purple Magic">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>5</Index></Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x422a" id="Interregnum Red Magic">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>6</Index></Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x422b" id="Ozuchi Pink Star">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum16x16</File><Index>4</Index></Texture>
+	</Object>
+	<Object type="0x422c" id="Wanderer Portal Bolt">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>7</Index></Texture>
+	</Object>
+	<Object type="0x422d" id="Wanderer Portal Arrow">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum16x16</File><Index>5</Index></Texture>
+	</Object>
+	<Object type="0x422e" id="Wanderer Portal Spinner">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum16x16</File><Index>6</Index></Texture>
+		<Rotation>100</Rotation>
+	</Object>
+	<Object type="0x422f" id="Wanderer Dagger">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum16x16</File><Index>7</Index></Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x4230" id="Wanderer Warning Spinner">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>8</Index></Texture>
+		<Rotation>110</Rotation>
+	</Object>
+	<Object type="0x4231" id="Interregnum Gold Sword">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>9</Index></Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<!-- the four and the Wanderer; AltTexture 1 hides them while they come and go -->
+	<Object type="0x4232" id="Black Blade Ozuchi">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>interregnumChars32x32</File><Index>0</Index></AnimatedTexture>
+		<AltTexture id="1"><Texture><File>invisible</File><Index>0</Index></Texture></AltTexture>
+		<HitSound>monster/night_elves_hit</HitSound>
+		<DeathSound>monster/medusa_hit</DeathSound>
+		<Size>130</Size>
+		<MaxHitPoints>45000</MaxHitPoints>
+		<Defense>30</Defense>
+		<Quest/>
+		<God/>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<PetrifyImmune/>
+		<StunImmune/>
+		<Projectile id="25"><ObjectId>Bilgewater Cannonball Spike S</ObjectId><Damage>150</Damage><Speed>0</Speed><LifetimeMS>3500</LifetimeMS><Size>100</Size><MultiHit/><ArmorPiercing/><Amplitude>2.60</Amplitude><Frequency>0.5</Frequency><ConditionEffect duration="3">Quiet</ConditionEffect></Projectile>
+		<Projectile id="35"><ObjectId>Ozuchi Blue Spinner</ObjectId><Damage>120</Damage><Speed>40</Speed><LifetimeMS>10000</LifetimeMS><Size>120</Size><MultiHit/><ArmorPiercing/><CircleTurnAngle>-60</CircleTurnAngle><CircleTurnDelay>800</CircleTurnDelay><ConditionEffect duration="2">Quiet</ConditionEffect></Projectile>
+		<Projectile id="36"><ObjectId>Ozuchi Blue Spinner</ObjectId><Damage>120</Damage><Speed>51</Speed><LifetimeMS>10000</LifetimeMS><Size>120</Size><MultiHit/><ArmorPiercing/><CircleTurnAngle>-60</CircleTurnAngle><CircleTurnDelay>800</CircleTurnDelay><ConditionEffect duration="2">Quiet</ConditionEffect></Projectile>
+		<Projectile id="37"><ObjectId>Ozuchi Red Spinner</ObjectId><Damage>120</Damage><Speed>43</Speed><LifetimeMS>10000</LifetimeMS><Size>120</Size><MultiHit/><ArmorPiercing/><CircleTurnAngle>60</CircleTurnAngle><CircleTurnDelay>1200</CircleTurnDelay><ConditionEffect duration="2">Quiet</ConditionEffect></Projectile>
+		<Projectile id="38"><ObjectId>Ozuchi Wind Spiral</ObjectId><Damage>80</Damage><Speed>0</Speed><LifetimeMS>8600</LifetimeMS><Size>100</Size><MultiHit/><ArmorPiercing/><Amplitude>13</Amplitude><Frequency>0.5</Frequency></Projectile>
+		<Projectile id="40"><ObjectId>Interregnum Gold Sword</ObjectId><Damage>120</Damage><Speed>50</Speed><LifetimeMS>1335</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/></Projectile>
+		<Projectile id="41"><ObjectId>Ozuchi Red Spinner</ObjectId><Damage>120</Damage><Speed>45</Speed><LifetimeMS>10000</LifetimeMS><Size>120</Size><MultiHit/><ArmorPiercing/><CircleTurnAngle>60</CircleTurnAngle><CircleTurnDelay>2000</CircleTurnDelay><ConditionEffect duration="2">Quiet</ConditionEffect></Projectile>
+		<Projectile id="42"><ObjectId>Ozuchi Red Spinner</ObjectId><Damage>120</Damage><Speed>50</Speed><LifetimeMS>10000</LifetimeMS><Size>120</Size><MultiHit/><ArmorPiercing/><CircleTurnAngle>60</CircleTurnAngle><CircleTurnDelay>2000</CircleTurnDelay><ConditionEffect duration="2">Quiet</ConditionEffect></Projectile>
+		<Projectile id="43"><ObjectId>Ozuchi Blue Spinner</ObjectId><Damage>120</Damage><Speed>46</Speed><LifetimeMS>10000</LifetimeMS><Size>120</Size><MultiHit/><ArmorPiercing/><CircleTurnAngle>-60</CircleTurnAngle><CircleTurnDelay>2400</CircleTurnDelay><ConditionEffect duration="2">Quiet</ConditionEffect></Projectile>
+		<Projectile id="44"><ObjectId>Ozuchi Blue Spinner</ObjectId><Damage>120</Damage><Speed>50</Speed><LifetimeMS>10000</LifetimeMS><Size>120</Size><MultiHit/><ArmorPiercing/><CircleTurnAngle>-60</CircleTurnAngle><CircleTurnDelay>2400</CircleTurnDelay><ConditionEffect duration="2">Quiet</ConditionEffect></Projectile>
+		<Projectile id="45"><ObjectId>Ozuchi Red Spinner</ObjectId><Damage>120</Damage><Speed>46</Speed><LifetimeMS>10000</LifetimeMS><Size>120</Size><MultiHit/><ArmorPiercing/><CircleTurnAngle>60</CircleTurnAngle><CircleTurnDelay>2800</CircleTurnDelay><ConditionEffect duration="2">Quiet</ConditionEffect></Projectile>
+		<Projectile id="46"><ObjectId>Ozuchi Red Spinner</ObjectId><Damage>120</Damage><Speed>50</Speed><LifetimeMS>10000</LifetimeMS><Size>120</Size><MultiHit/><ArmorPiercing/><CircleTurnAngle>60</CircleTurnAngle><CircleTurnDelay>2800</CircleTurnDelay><ConditionEffect duration="2">Quiet</ConditionEffect></Projectile>
+		<Projectile id="47"><ObjectId>Ozuchi Pink Star</ObjectId><Damage>120</Damage><Speed>50</Speed><LifetimeMS>3000</LifetimeMS><Size>120</Size><MultiHit/><ArmorPiercing/><ConditionEffect duration="2">Quiet</ConditionEffect></Projectile>
+		<Projectile id="48"><ObjectId>Ozuchi Red Spinner</ObjectId><Damage>120</Damage><Speed>51</Speed><LifetimeMS>10000</LifetimeMS><Size>120</Size><MultiHit/><ArmorPiercing/><CircleTurnAngle>60</CircleTurnAngle><CircleTurnDelay>1200</CircleTurnDelay><ConditionEffect duration="2">Quiet</ConditionEffect></Projectile>
+		<Projectile id="49"><ObjectId>Ozuchi Blue Spinner</ObjectId><Damage>120</Damage><Speed>45</Speed><LifetimeMS>10000</LifetimeMS><Size>120</Size><MultiHit/><ArmorPiercing/><CircleTurnAngle>-60</CircleTurnAngle><CircleTurnDelay>1600</CircleTurnDelay><ConditionEffect duration="2">Quiet</ConditionEffect></Projectile>
+		<Projectile id="50"><ObjectId>Ozuchi Blue Spinner</ObjectId><Damage>120</Damage><Speed>50</Speed><LifetimeMS>10000</LifetimeMS><Size>120</Size><MultiHit/><ArmorPiercing/><CircleTurnAngle>-60</CircleTurnAngle><CircleTurnDelay>1600</CircleTurnDelay><ConditionEffect duration="2">Quiet</ConditionEffect></Projectile>
+	</Object>
+	<Object type="0x4233" id="Izel the Grand Shaman">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>interregnumChars32x32</File><Index>1</Index></AnimatedTexture>
+		<AltTexture id="1"><Texture><File>invisible</File><Index>0</Index></Texture></AltTexture>
+		<HitSound>monster/night_elves_hit</HitSound>
+		<DeathSound>monster/medusa_hit</DeathSound>
+		<Size>120</Size>
+		<MaxHitPoints>26000</MaxHitPoints>
+		<Defense>30</Defense>
+		<Quest/>
+		<God/>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<PetrifyImmune/>
+		<StunImmune/>
+		<Projectile id="1"><ObjectId>Interregnum Purple Magic</ObjectId><Damage>50</Damage><Speed>30</Speed><LifetimeMS>2200</LifetimeMS><Size>100</Size><MultiHit/><ArmorPiercing/></Projectile>
+		<Projectile id="2"><ObjectId>White Morningstar</ObjectId><Damage>100</Damage><Speed>30</Speed><LifetimeMS>5700</LifetimeMS><Size>100</Size></Projectile>
+		<Projectile id="5"><ObjectId>Interregnum Gold Sword</ObjectId><Damage>120</Damage><Speed>50</Speed><LifetimeMS>1335</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/></Projectile>
+	</Object>
+	<Object type="0x4234" id="Pirate Queen Ramm">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>interregnumChars32x32</File><Index>2</Index></AnimatedTexture>
+		<AltTexture id="1"><Texture><File>invisible</File><Index>0</Index></Texture></AltTexture>
+		<HitSound>monster/night_elves_hit</HitSound>
+		<DeathSound>monster/medusa_hit</DeathSound>
+		<Size>120</Size>
+		<MaxHitPoints>26000</MaxHitPoints>
+		<Defense>30</Defense>
+		<Quest/>
+		<God/>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<PetrifyImmune/>
+		<StunImmune/>
+		<Projectile id="1"><ObjectId>Interregnum Purple Magic</ObjectId><Damage>50</Damage><Speed>30</Speed><LifetimeMS>2200</LifetimeMS><Size>100</Size><MultiHit/><ArmorPiercing/></Projectile>
+	</Object>
+	<Object type="0x4235" id="Nefret the Pharaoh">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>interregnumChars32x32</File><Index>3</Index></AnimatedTexture>
+		<AltTexture id="1"><Texture><File>invisible</File><Index>0</Index></Texture></AltTexture>
+		<HitSound>monster/night_elves_hit</HitSound>
+		<DeathSound>monster/medusa_hit</DeathSound>
+		<Size>120</Size>
+		<MaxHitPoints>26000</MaxHitPoints>
+		<Defense>30</Defense>
+		<Quest/>
+		<God/>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<PetrifyImmune/>
+		<StunImmune/>
+		<Projectile id="1"><ObjectId>Interregnum Purple Magic</ObjectId><Damage>50</Damage><Speed>30</Speed><LifetimeMS>2200</LifetimeMS><Size>100</Size><MultiHit/><ArmorPiercing/></Projectile>
+		<Projectile id="3"><ObjectId>Nefret's Flaming Skull</ObjectId><Damage>100</Damage><Speed>50</Speed><LifetimeMS>3500</LifetimeMS><Size>120</Size><MultiHit/></Projectile>
+	</Object>
+	<Object type="0x4236" id="The Wanderer">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>interregnumChars16x16</File><Index>0</Index></AnimatedTexture>
+		<AltTexture id="1"><Texture><File>invisible</File><Index>0</Index></Texture></AltTexture>
+		<HitSound>monster/night_elves_hit</HitSound>
+		<DeathSound>monster/medusa_hit</DeathSound>
+		<Size>130</Size>
+		<MaxHitPoints>60000</MaxHitPoints>
+		<Defense>45</Defense>
+		<Quest/>
+		<God/>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<PetrifyImmune/>
+		<StunImmune/>
+		<Projectile id="0"><ObjectId>Wanderer Purple Axe</ObjectId><Damage>100</Damage><Speed>70</Speed><LifetimeMS>12000</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/><ArmorPiercing/><CircleTurnAngle>-45</CircleTurnAngle><CircleTurnDelay>1300</CircleTurnDelay></Projectile>
+		<Projectile id="1"><ObjectId>Wanderer Big Sword</ObjectId><Damage>150</Damage><Speed>50</Speed><LifetimeMS>7200</LifetimeMS><Size>160</Size><MultiHit/><CircleTurnAngle>48</CircleTurnAngle><CircleTurnDelay>1440</CircleTurnDelay></Projectile>
+		<Projectile id="2"><ObjectId>Wanderer Big Axe</ObjectId><Damage>160</Damage><Speed>50</Speed><LifetimeMS>3500</LifetimeMS><Size>130</Size><MultiHit/></Projectile>
+		<Projectile id="9"><ObjectId>Wanderer Big Sword</ObjectId><Damage>120</Damage><Speed>0</Speed><LifetimeMS>1250</LifetimeMS><MultiHit/><PassesCover/><ArmorPiercing/><Acceleration>1000</Acceleration><AccelerationDelay>250</AccelerationDelay><SpeedClamp>100</SpeedClamp></Projectile>
+		<Projectile id="21"><ObjectId>Wanderer Big Sword</ObjectId><Damage>120</Damage><Speed>90</Speed><LifetimeMS>2000</LifetimeMS><Size>95</Size><MultiHit/><PassesCover/></Projectile>
+		<Projectile id="26"><ObjectId>Wanderer Dagger</ObjectId><Damage>200</Damage><Speed>25</Speed><LifetimeMS>3000</LifetimeMS><Size>110</Size><MultiHit/></Projectile>
+		<Projectile id="28"><ObjectId>Wanderer Dagger</ObjectId><Damage>200</Damage><Speed>50</Speed><LifetimeMS>3000</LifetimeMS><Size>100</Size><MultiHit/></Projectile>
+		<Projectile id="29"><ObjectId>Wanderer Dagger</ObjectId><Damage>200</Damage><Speed>35</Speed><LifetimeMS>3000</LifetimeMS><Size>90</Size><MultiHit/></Projectile>
+		<Projectile id="30"><ObjectId>Wanderer Big Sword</ObjectId><Damage>120</Damage><Speed>70</Speed><LifetimeMS>2000</LifetimeMS><Size>95</Size><MultiHit/><PassesCover/></Projectile>
+		<Projectile id="31"><ObjectId>Wanderer Big Sword</ObjectId><Damage>120</Damage><Speed>50</Speed><LifetimeMS>2000</LifetimeMS><Size>95</Size><MultiHit/><PassesCover/></Projectile>
+		<Projectile id="32"><ObjectId>Wanderer Blue Axe</ObjectId><Damage>200</Damage><Speed>30</Speed><LifetimeMS>4000</LifetimeMS><Size>100</Size><MultiHit/><PassesCover/></Projectile>
+		<Projectile id="33"><ObjectId>Wanderer Blue Axe</ObjectId><Damage>200</Damage><Speed>30</Speed><LifetimeMS>5000</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/><TurnRate>20</TurnRate></Projectile>
+		<Projectile id="40"><ObjectId>Wanderer Blue Axe</ObjectId><Damage>175</Damage><Speed>28</Speed><LifetimeMS>12000</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/><CircleTurnAngle>40</CircleTurnAngle><CircleTurnDelay>700</CircleTurnDelay></Projectile>
+		<Projectile id="41"><ObjectId>Wanderer Blue Axe</ObjectId><Damage>175</Damage><Speed>35</Speed><LifetimeMS>12000</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/><CircleTurnAngle>40</CircleTurnAngle><CircleTurnDelay>700</CircleTurnDelay></Projectile>
+		<Projectile id="42"><ObjectId>Wanderer Blue Axe</ObjectId><Damage>175</Damage><Speed>38</Speed><LifetimeMS>12000</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/><CircleTurnAngle>40</CircleTurnAngle><CircleTurnDelay>700</CircleTurnDelay></Projectile>
+		<Projectile id="43"><ObjectId>Wanderer Blue Axe</ObjectId><Damage>175</Damage><Speed>43</Speed><LifetimeMS>12000</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/><CircleTurnAngle>40</CircleTurnAngle><CircleTurnDelay>700</CircleTurnDelay></Projectile>
+		<Projectile id="44"><ObjectId>Wanderer Blue Axe</ObjectId><Damage>175</Damage><Speed>36</Speed><LifetimeMS>12000</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/><CircleTurnAngle>40</CircleTurnAngle><CircleTurnDelay>700</CircleTurnDelay></Projectile>
+		<Projectile id="45"><ObjectId>Wanderer Blue Axe</ObjectId><Damage>175</Damage><Speed>50</Speed><LifetimeMS>12000</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/><CircleTurnAngle>40</CircleTurnAngle><CircleTurnDelay>700</CircleTurnDelay></Projectile>
+		<Projectile id="46"><ObjectId>Wanderer Blue Axe</ObjectId><Damage>175</Damage><Speed>57</Speed><LifetimeMS>12000</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/><CircleTurnAngle>40</CircleTurnAngle><CircleTurnDelay>700</CircleTurnDelay></Projectile>
+		<Projectile id="47"><ObjectId>Wanderer Blue Axe</ObjectId><Damage>175</Damage><Speed>64</Speed><LifetimeMS>12000</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/><CircleTurnAngle>40</CircleTurnAngle><CircleTurnDelay>700</CircleTurnDelay></Projectile>
+		<Projectile id="48"><ObjectId>Wanderer Blue Axe</ObjectId><Damage>175</Damage><Speed>71</Speed><LifetimeMS>12000</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/><CircleTurnAngle>40</CircleTurnAngle><CircleTurnDelay>700</CircleTurnDelay></Projectile>
+		<Projectile id="49"><ObjectId>Wanderer Blue Axe</ObjectId><Damage>175</Damage><Speed>78</Speed><LifetimeMS>12000</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/><CircleTurnAngle>40</CircleTurnAngle><CircleTurnDelay>700</CircleTurnDelay></Projectile>
+		<Projectile id="50"><ObjectId>Wanderer Blue Axe</ObjectId><Damage>175</Damage><Speed>86</Speed><LifetimeMS>12000</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/><CircleTurnAngle>40</CircleTurnAngle><CircleTurnDelay>700</CircleTurnDelay></Projectile>
+		<Projectile id="51"><ObjectId>Wanderer Blue Axe</ObjectId><Damage>175</Damage><Speed>93</Speed><LifetimeMS>12000</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/><CircleTurnAngle>40</CircleTurnAngle><CircleTurnDelay>700</CircleTurnDelay></Projectile>
+		<Projectile id="52"><ObjectId>Wanderer Blue Axe</ObjectId><Damage>175</Damage><Speed>100</Speed><LifetimeMS>12000</LifetimeMS><Size>80</Size><MultiHit/><PassesCover/><CircleTurnAngle>40</CircleTurnAngle><CircleTurnDelay>700</CircleTurnDelay></Projectile>
+		<Projectile id="53"><ObjectId>Wanderer Warning Spinner</ObjectId><Damage>0</Damage><Speed>28</Speed><LifetimeMS>3800</LifetimeMS><Size>100</Size><Harmless/><MultiHit/><PassesCover/><Acceleration>-10000</Acceleration><AccelerationDelay>700</AccelerationDelay></Projectile>
+		<Projectile id="54"><ObjectId>Wanderer Warning Spinner</ObjectId><Damage>0</Damage><Speed>35</Speed><LifetimeMS>3800</LifetimeMS><Size>100</Size><Harmless/><MultiHit/><PassesCover/><Acceleration>-10000</Acceleration><AccelerationDelay>700</AccelerationDelay></Projectile>
+		<Projectile id="55"><ObjectId>Wanderer Warning Spinner</ObjectId><Damage>0</Damage><Speed>38</Speed><LifetimeMS>3800</LifetimeMS><Size>100</Size><Harmless/><MultiHit/><PassesCover/><Acceleration>-10000</Acceleration><AccelerationDelay>700</AccelerationDelay></Projectile>
+		<Projectile id="56"><ObjectId>Wanderer Warning Spinner</ObjectId><Damage>0</Damage><Speed>43</Speed><LifetimeMS>3800</LifetimeMS><Size>100</Size><Harmless/><MultiHit/><PassesCover/><Acceleration>-10000</Acceleration><AccelerationDelay>700</AccelerationDelay></Projectile>
+		<Projectile id="57"><ObjectId>Wanderer Warning Spinner</ObjectId><Damage>0</Damage><Speed>36</Speed><LifetimeMS>3800</LifetimeMS><Size>100</Size><Harmless/><MultiHit/><PassesCover/><Acceleration>-10000</Acceleration><AccelerationDelay>700</AccelerationDelay></Projectile>
+		<Projectile id="58"><ObjectId>Wanderer Warning Spinner</ObjectId><Damage>0</Damage><Speed>50</Speed><LifetimeMS>3800</LifetimeMS><Size>100</Size><Harmless/><MultiHit/><PassesCover/><Acceleration>-10000</Acceleration><AccelerationDelay>700</AccelerationDelay></Projectile>
+		<Projectile id="59"><ObjectId>Wanderer Warning Spinner</ObjectId><Damage>0</Damage><Speed>57</Speed><LifetimeMS>3800</LifetimeMS><Size>100</Size><Harmless/><MultiHit/><PassesCover/><Acceleration>-10000</Acceleration><AccelerationDelay>700</AccelerationDelay></Projectile>
+		<Projectile id="60"><ObjectId>Wanderer Warning Spinner</ObjectId><Damage>0</Damage><Speed>64</Speed><LifetimeMS>3800</LifetimeMS><Size>100</Size><Harmless/><MultiHit/><PassesCover/><Acceleration>-10000</Acceleration><AccelerationDelay>700</AccelerationDelay></Projectile>
+		<Projectile id="61"><ObjectId>Wanderer Warning Spinner</ObjectId><Damage>0</Damage><Speed>71</Speed><LifetimeMS>3800</LifetimeMS><Size>100</Size><Harmless/><MultiHit/><PassesCover/><Acceleration>-10000</Acceleration><AccelerationDelay>700</AccelerationDelay></Projectile>
+		<Projectile id="62"><ObjectId>Wanderer Warning Spinner</ObjectId><Damage>0</Damage><Speed>78</Speed><LifetimeMS>3800</LifetimeMS><Size>100</Size><Harmless/><MultiHit/><PassesCover/><Acceleration>-10000</Acceleration><AccelerationDelay>700</AccelerationDelay></Projectile>
+		<Projectile id="63"><ObjectId>Wanderer Warning Spinner</ObjectId><Damage>0</Damage><Speed>86</Speed><LifetimeMS>3800</LifetimeMS><Size>100</Size><Harmless/><MultiHit/><PassesCover/><Acceleration>-10000</Acceleration><AccelerationDelay>700</AccelerationDelay></Projectile>
+		<Projectile id="64"><ObjectId>Wanderer Warning Spinner</ObjectId><Damage>0</Damage><Speed>93</Speed><LifetimeMS>3800</LifetimeMS><Size>100</Size><Harmless/><MultiHit/><PassesCover/><Acceleration>-10000</Acceleration><AccelerationDelay>700</AccelerationDelay></Projectile>
+		<Projectile id="65"><ObjectId>Wanderer Warning Spinner</ObjectId><Damage>0</Damage><Speed>100</Speed><LifetimeMS>3800</LifetimeMS><Size>100</Size><Harmless/><MultiHit/><PassesCover/><Acceleration>-10000</Acceleration><AccelerationDelay>700</AccelerationDelay></Projectile>
+		<Projectile id="66"><ObjectId>Wanderer Dagger</ObjectId><Damage>75</Damage><Speed>25</Speed><LifetimeMS>7500</LifetimeMS><Size>100</Size><MultiHit/><ArmorPiercing/><TurnRate>-13.33</TurnRate></Projectile>
+		<Projectile id="67"><ObjectId>Wanderer Dagger</ObjectId><Damage>75</Damage><Speed>25</Speed><LifetimeMS>7500</LifetimeMS><Size>100</Size><MultiHit/><ArmorPiercing/><TurnRate>13.33</TurnRate></Projectile>
+		<Projectile id="73"><ObjectId>Wanderer Dagger</ObjectId><Damage>75</Damage><Speed>45</Speed><LifetimeMS>6000</LifetimeMS><Size>100</Size><MultiHit/><ArmorPiercing/></Projectile>
+		<Projectile id="75"><ObjectId>Wanderer Warning Spinner</ObjectId><Damage>0</Damage><Speed>70</Speed><LifetimeMS>3400</LifetimeMS><Size>100</Size><Harmless/><MultiHit/><PassesCover/><Acceleration>-10000</Acceleration><AccelerationDelay>1300</AccelerationDelay></Projectile>
+	</Object>
+	<!-- gates (looks 1 to 5: opening) and what else fights beside them, never hurt -->
+	<Object type="0x4237" id="Interregnum Gate">
+		<Enemy/>
+		<Class>Character</Class>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<AltTexture id="1"><Texture><File>interregnum16x16</File><Index>80</Index></Texture></AltTexture>
+		<AltTexture id="2"><Texture><File>interregnum16x16</File><Index>81</Index></Texture></AltTexture>
+		<AltTexture id="3"><Texture><File>interregnum16x16</File><Index>82</Index></Texture></AltTexture>
+		<AltTexture id="4"><Texture><File>interregnum16x16</File><Index>83</Index></Texture></AltTexture>
+		<AltTexture id="5"><Texture><File>interregnum16x16</File><Index>84</Index></Texture></AltTexture>
+		<ShadowSize>0</ShadowSize>
+		<Size>120</Size>
+		<MaxHitPoints>1000</MaxHitPoints>
+		<Flying/>
+		<NoMiniMap/>
+		<Invincible/>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<PetrifyImmune/>
+		<StunImmune/>
+		<Projectile id="1"><ObjectId>Interregnum Gold Sword</ObjectId><Damage>120</Damage><Speed>50</Speed><LifetimeMS>1335</LifetimeMS><Size>120</Size><MultiHit/><PassesCover/></Projectile>
+	</Object>
+	<Object type="0x4238" id="Interregnum Blood Gate">
+		<Enemy/>
+		<Class>Character</Class>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<AltTexture id="1"><Texture><File>interregnum16x16</File><Index>85</Index></Texture></AltTexture>
+		<AltTexture id="2"><Texture><File>interregnum16x16</File><Index>86</Index></Texture></AltTexture>
+		<AltTexture id="3"><Texture><File>interregnum16x16</File><Index>87</Index></Texture></AltTexture>
+		<AltTexture id="4"><Texture><File>interregnum16x16</File><Index>88</Index></Texture></AltTexture>
+		<AltTexture id="5"><Texture><File>interregnum16x16</File><Index>89</Index></Texture></AltTexture>
+		<ShadowSize>0</ShadowSize>
+		<Size>110</Size>
+		<MaxHitPoints>1000</MaxHitPoints>
+		<Flying/>
+		<NoMiniMap/>
+		<Invincible/>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<PetrifyImmune/>
+		<StunImmune/>
+		<Projectile id="0"><ObjectId>Interregnum Red Magic</ObjectId><Damage>80</Damage><Speed>20</Speed><LifetimeMS>4000</LifetimeMS><Size>110</Size><ArmorPiercing/><Boomerang/><ConditionEffect duration="4">Bleeding</ConditionEffect></Projectile>
+	</Object>
+	<Object type="0x4239" id="Wanderer Gate">
+		<Enemy/>
+		<Class>Character</Class>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<AltTexture id="1"><Texture><File>interregnum16x16</File><Index>90</Index></Texture></AltTexture>
+		<AltTexture id="2"><Texture><File>interregnum16x16</File><Index>91</Index></Texture></AltTexture>
+		<AltTexture id="3"><Texture><File>interregnum16x16</File><Index>92</Index></Texture></AltTexture>
+		<AltTexture id="4"><Texture><File>interregnum16x16</File><Index>93</Index></Texture></AltTexture>
+		<AltTexture id="5"><Texture><File>interregnum16x16</File><Index>94</Index></Texture></AltTexture>
+		<ShadowSize>0</ShadowSize>
+		<Size>100</Size>
+		<MaxHitPoints>1000</MaxHitPoints>
+		<Flying/>
+		<NoMiniMap/>
+		<Invincible/>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<PetrifyImmune/>
+		<StunImmune/>
+		<Projectile id="0"><ObjectId>Wanderer Portal Spinner</ObjectId><Damage>120</Damage><Speed>25</Speed><LifetimeMS>2500</LifetimeMS><Size>100</Size><MultiHit/><ArmorPiercing/></Projectile>
+		<Projectile id="1"><ObjectId>Wanderer Portal Arrow</ObjectId><Damage>75</Damage><Speed>25</Speed><LifetimeMS>7500</LifetimeMS><Size>100</Size><MultiHit/><ArmorPiercing/></Projectile>
+		<Projectile id="2"><ObjectId>Wanderer Portal Bolt</ObjectId><Damage>120</Damage><Speed>25</Speed><LifetimeMS>27500</LifetimeMS><Size>100</Size><MultiHit/><ArmorPiercing/></Projectile>
+	</Object>
+	<Object type="0x423a" id="Wanderer Ring Gate">
+		<Enemy/>
+		<Class>Character</Class>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<AltTexture id="1"><Texture><File>interregnum16x16</File><Index>90</Index></Texture></AltTexture>
+		<AltTexture id="2"><Texture><File>interregnum16x16</File><Index>91</Index></Texture></AltTexture>
+		<AltTexture id="3"><Texture><File>interregnum16x16</File><Index>92</Index></Texture></AltTexture>
+		<AltTexture id="4"><Texture><File>interregnum16x16</File><Index>93</Index></Texture></AltTexture>
+		<AltTexture id="5"><Texture><File>interregnum16x16</File><Index>94</Index></Texture></AltTexture>
+		<ShadowSize>0</ShadowSize>
+		<Size>80</Size>
+		<MaxHitPoints>1000</MaxHitPoints>
+		<Flying/>
+		<NoMiniMap/>
+		<Invincible/>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<PetrifyImmune/>
+		<StunImmune/>
+		<Projectile id="1"><ObjectId>Wanderer Portal Arrow</ObjectId><Damage>75</Damage><Speed>25</Speed><LifetimeMS>7500</LifetimeMS><Size>80</Size><MultiHit/><ArmorPiercing/></Projectile>
+		<Projectile id="3"><ObjectId>Wanderer Portal Arrow</ObjectId><Damage>75</Damage><Speed>25</Speed><LifetimeMS>1200</LifetimeMS><Size>80</Size><MultiHit/><ArmorPiercing/></Projectile>
+	</Object>
+	<Object type="0x423b" id="Wanderer Shadow Gate">
+		<Enemy/>
+		<Class>Character</Class>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<AltTexture id="1"><Texture><File>interregnum16x16</File><Index>95</Index></Texture></AltTexture>
+		<AltTexture id="2"><Texture><File>interregnum16x16</File><Index>96</Index></Texture></AltTexture>
+		<AltTexture id="3"><Texture><File>interregnum16x16</File><Index>97</Index></Texture></AltTexture>
+		<AltTexture id="4"><Texture><File>interregnum16x16</File><Index>98</Index></Texture></AltTexture>
+		<AltTexture id="5"><Texture><File>interregnum16x16</File><Index>99</Index></Texture></AltTexture>
+		<ShadowSize>0</ShadowSize>
+		<Size>120</Size>
+		<MaxHitPoints>1000</MaxHitPoints>
+		<Flying/>
+		<NoMiniMap/>
+		<Invincible/>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<PetrifyImmune/>
+		<StunImmune/>
+	</Object>
+	<Object type="0x423c" id="Wanderer Shadow">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>interregnumChars16x16</File><Index>1</Index></AnimatedTexture>
+		<Size>130</Size>
+		<MaxHitPoints>1000</MaxHitPoints>
+		<NoMiniMap/>
+		<Invincible/>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<PetrifyImmune/>
+		<StunImmune/>
+		<Projectile id="8"><ObjectId>Wanderer Big Sword</ObjectId><Damage>120</Damage><Speed>0</Speed><LifetimeMS>2300</LifetimeMS><MultiHit/><PassesCover/><ArmorPiercing/><Acceleration>1000</Acceleration><AccelerationDelay>200</AccelerationDelay><SpeedClamp>60</SpeedClamp></Projectile>
+		<Projectile id="9"><ObjectId>Wanderer Big Sword</ObjectId><Damage>120</Damage><Speed>0</Speed><LifetimeMS>2400</LifetimeMS><MultiHit/><PassesCover/><ArmorPiercing/><Acceleration>1000</Acceleration><AccelerationDelay>300</AccelerationDelay><SpeedClamp>60</SpeedClamp></Projectile>
+		<Projectile id="10"><ObjectId>Wanderer Big Sword</ObjectId><Damage>120</Damage><Speed>0</Speed><LifetimeMS>2500</LifetimeMS><MultiHit/><PassesCover/><ArmorPiercing/><Acceleration>1000</Acceleration><AccelerationDelay>400</AccelerationDelay><SpeedClamp>60</SpeedClamp></Projectile>
+		<Projectile id="11"><ObjectId>Wanderer Big Sword</ObjectId><Damage>120</Damage><Speed>0</Speed><LifetimeMS>2600</LifetimeMS><MultiHit/><PassesCover/><ArmorPiercing/><Acceleration>1000</Acceleration><AccelerationDelay>500</AccelerationDelay><SpeedClamp>60</SpeedClamp></Projectile>
+		<Projectile id="12"><ObjectId>Wanderer Big Sword</ObjectId><Damage>120</Damage><Speed>0</Speed><LifetimeMS>2700</LifetimeMS><MultiHit/><PassesCover/><ArmorPiercing/><Acceleration>1000</Acceleration><AccelerationDelay>600</AccelerationDelay><SpeedClamp>60</SpeedClamp></Projectile>
+		<Projectile id="13"><ObjectId>Wanderer Big Sword</ObjectId><Damage>120</Damage><Speed>0</Speed><LifetimeMS>2800</LifetimeMS><MultiHit/><PassesCover/><ArmorPiercing/><Acceleration>1000</Acceleration><AccelerationDelay>700</AccelerationDelay><SpeedClamp>60</SpeedClamp></Projectile>
+		<Projectile id="14"><ObjectId>Wanderer Big Sword</ObjectId><Damage>120</Damage><Speed>0</Speed><LifetimeMS>2900</LifetimeMS><MultiHit/><PassesCover/><ArmorPiercing/><Acceleration>1000</Acceleration><AccelerationDelay>800</AccelerationDelay><SpeedClamp>60</SpeedClamp></Projectile>
+		<Projectile id="15"><ObjectId>Wanderer Big Sword</ObjectId><Damage>120</Damage><Speed>0</Speed><LifetimeMS>3000</LifetimeMS><MultiHit/><PassesCover/><ArmorPiercing/><Acceleration>1900</Acceleration><AccelerationDelay>900</AccelerationDelay><SpeedClamp>60</SpeedClamp></Projectile>
+		<Projectile id="16"><ObjectId>Wanderer Big Sword</ObjectId><Damage>120</Damage><Speed>0</Speed><LifetimeMS>3100</LifetimeMS><MultiHit/><PassesCover/><ArmorPiercing/><Acceleration>2000</Acceleration><AccelerationDelay>1000</AccelerationDelay><SpeedClamp>60</SpeedClamp></Projectile>
+		<Projectile id="17"><ObjectId>Wanderer Big Sword</ObjectId><Damage>120</Damage><Speed>0</Speed><LifetimeMS>3200</LifetimeMS><MultiHit/><PassesCover/><ArmorPiercing/><Acceleration>2100</Acceleration><AccelerationDelay>1100</AccelerationDelay><SpeedClamp>60</SpeedClamp></Projectile>
+		<Projectile id="18"><ObjectId>Wanderer Big Sword</ObjectId><Damage>120</Damage><Speed>0</Speed><LifetimeMS>3300</LifetimeMS><MultiHit/><PassesCover/><ArmorPiercing/><Acceleration>1000</Acceleration><AccelerationDelay>1200</AccelerationDelay><SpeedClamp>60</SpeedClamp></Projectile>
+		<Projectile id="21"><ObjectId>Wanderer Big Sword</ObjectId><Damage>145</Damage><Speed>80</Speed><LifetimeMS>2200</LifetimeMS><MultiHit/><PassesCover/></Projectile>
+	</Object>
+	<Object type="0x423d" id="Wanderer Sword Thrown">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum8x8</File><Index>15</Index></Texture>
+		<Size>120</Size>
+	</Object>
+	<Object type="0x423e" id="Wanderer Sword Landed">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum8x8</File><Index>16</Index></Texture>
+		<Size>160</Size>
+	</Object>
+	<!-- how they come, go and spin: pictures that play once where they stand -->
+	<Object type="0x423f" id="Ozuchi Arrives">
+		<Class>GameObject</Class>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<Size>130</Size>
+		<NoMiniMap/>
+		<Animation period="100" prob="1"><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>0</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>1</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>2</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>3</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>4</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>5</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>6</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>7</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>8</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>9</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>10</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>11</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>12</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>13</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>14</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>15</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>16</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>17</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>18</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>19</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>20</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>21</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>22</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>23</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>24</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>25</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>26</Index></Texture></Frame></Animation>
+	</Object>
+	<Object type="0x4240" id="Ozuchi Leaves">
+		<Class>GameObject</Class>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<Size>130</Size>
+		<NoMiniMap/>
+		<Animation period="100" prob="1"><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>27</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>28</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>29</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>30</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>31</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>32</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>33</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>34</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>35</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>36</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>37</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>38</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>39</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>39</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>40</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>40</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>41</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>42</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>43</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>44</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>45</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>46</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>47</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>48</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>49</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>50</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>51</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>52</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>53</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>54</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>55</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>56</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>57</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>58</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>59</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>60</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>61</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>62</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>63</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>64</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>65</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>66</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>67</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>68</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>69</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>70</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>71</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>72</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>73</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>74</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>75</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>76</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>77</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>78</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>79</Index></Texture></Frame></Animation>
+	</Object>
+	<Object type="0x4241" id="Izel Arrives">
+		<Class>GameObject</Class>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<Size>120</Size>
+		<NoMiniMap/>
+		<Animation period="100" prob="1"><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>80</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>81</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>82</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>83</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>84</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>85</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>86</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>87</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>88</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>89</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>90</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>91</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>92</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>93</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>94</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>95</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>96</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>97</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>98</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>99</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>100</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>101</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>102</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>103</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>103</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>104</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>105</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>106</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>107</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>108</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>109</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>110</Index></Texture></Frame></Animation>
+	</Object>
+	<Object type="0x4242" id="Izel Leaves">
+		<Class>GameObject</Class>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<Size>120</Size>
+		<NoMiniMap/>
+		<Animation period="100" prob="1"><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>111</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>112</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>113</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>114</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>115</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>116</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>117</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>118</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>119</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>120</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>121</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>122</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>123</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>124</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>125</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>126</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>127</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>128</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>129</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>130</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>131</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>132</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>133</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>134</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>135</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>136</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>137</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>138</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>139</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>140</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>141</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>142</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>143</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>144</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>145</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>146</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>147</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>148</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>149</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>150</Index></Texture></Frame></Animation>
+	</Object>
+	<Object type="0x4243" id="Ramm Arrives">
+		<Class>GameObject</Class>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<Size>120</Size>
+		<NoMiniMap/>
+		<Animation period="100" prob="1"><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>151</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>152</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>153</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>154</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>155</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>156</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>157</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>158</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>159</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>160</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>161</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>162</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>163</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>164</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>165</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>166</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>167</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>168</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>169</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>170</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>171</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>172</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>173</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>174</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>175</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>176</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>177</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>178</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>179</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>180</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>181</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>182</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>183</Index></Texture></Frame></Animation>
+	</Object>
+	<Object type="0x4244" id="Ramm Spins">
+		<Class>GameObject</Class>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<Size>120</Size>
+		<NoMiniMap/>
+		<Animation period="0" prob="1"><Frame time="0.08"><Texture><File>interregnumFx48x32</File><Index>184</Index></Texture></Frame><Frame time="0.08"><Texture><File>interregnumFx48x32</File><Index>185</Index></Texture></Frame><Frame time="0.08"><Texture><File>interregnumFx48x32</File><Index>186</Index></Texture></Frame><Frame time="0.08"><Texture><File>interregnumFx48x32</File><Index>187</Index></Texture></Frame></Animation>
+	</Object>
+	<Object type="0x4245" id="Ramm Leaves">
+		<Class>GameObject</Class>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<Size>120</Size>
+		<NoMiniMap/>
+		<Animation period="100" prob="1"><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>188</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>189</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>190</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>191</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>192</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>193</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>194</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>195</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>196</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>197</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>198</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>199</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>200</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>201</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>202</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>203</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>204</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>205</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>206</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>207</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>208</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>209</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>210</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>211</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>212</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>213</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>214</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>215</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>216</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>217</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>218</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>219</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>220</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>221</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>222</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>223</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>224</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>225</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>226</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>227</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>228</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>229</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>230</Index></Texture></Frame></Animation>
+	</Object>
+	<Object type="0x4246" id="Nefret Arrives">
+		<Class>GameObject</Class>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<Size>120</Size>
+		<NoMiniMap/>
+		<Animation period="100" prob="1"><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>80</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>231</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>232</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>233</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>234</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>235</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>236</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>237</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>238</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>239</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>240</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>241</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>242</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>243</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>244</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>245</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>246</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>247</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>248</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>249</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>250</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>251</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>252</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>253</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>254</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>255</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>256</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>257</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>258</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>259</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>260</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>261</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>262</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>263</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>264</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>265</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>266</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>267</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>268</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>269</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>270</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>271</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>272</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>273</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>274</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>275</Index></Texture></Frame></Animation>
+	</Object>
+	<Object type="0x4247" id="Nefret Leaves">
+		<Class>GameObject</Class>
+		<Texture><File>invisible</File><Index>0</Index></Texture>
+		<Size>120</Size>
+		<NoMiniMap/>
+		<Animation period="100" prob="1"><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>276</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>277</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>278</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>279</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>280</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>281</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>282</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>283</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>284</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>285</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>286</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>287</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>288</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>289</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>289</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>290</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>291</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>292</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>293</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>294</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>295</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>296</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>297</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>298</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>299</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>300</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>301</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>302</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>303</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>304</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>305</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>306</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>307</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>308</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>309</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>310</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>311</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>312</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>313</Index></Texture></Frame><Frame time="0.1"><Texture><File>interregnumFx48x32</File><Index>314</Index></Texture></Frame></Animation>
+	</Object>
+	<!-- the way in -->
+	<Object type="0x4248" id="Interregnum Portal">
+		<Class>Portal</Class>
+		<IntergamePortal/>
+		<DisplayId>Hidden Interregnum</DisplayId>
+		<DungeonName>Hidden Interregnum</DungeonName>
+		<Texture><File>interregnumFx48x32</File><Index>315</Index></Texture>
+		<Animation period="0" prob="1"><Frame time="0.085"><Texture><File>interregnumFx48x32</File><Index>315</Index></Texture></Frame><Frame time="0.085"><Texture><File>interregnumFx48x32</File><Index>316</Index></Texture></Frame><Frame time="0.085"><Texture><File>interregnumFx48x32</File><Index>317</Index></Texture></Frame><Frame time="0.085"><Texture><File>interregnumFx48x32</File><Index>318</Index></Texture></Frame><Frame time="0.085"><Texture><File>interregnumFx48x32</File><Index>319</Index></Texture></Frame><Frame time="0.085"><Texture><File>interregnumFx48x32</File><Index>320</Index></Texture></Frame></Animation>
+	</Object>
+	<!-- the room -->
+	<Object type="0x4249" id="Interregnum Ed Fl B">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum16x16</File><Index>8</Index></Texture>
+		<Animation prob="1" period="1.6" sync="true"><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>8</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>9</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>10</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>11</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>12</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>13</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>14</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>15</Index></Texture></Frame></Animation>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x424a" id="Interregnum Ed Fl BL">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum16x16</File><Index>16</Index></Texture>
+		<Animation prob="1" period="1.6" sync="true"><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>16</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>17</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>18</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>19</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>20</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>21</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>22</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>23</Index></Texture></Frame></Animation>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x424b" id="Interregnum Ed Fl BR">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum16x16</File><Index>24</Index></Texture>
+		<Animation prob="1" period="1.6" sync="true"><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>24</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>25</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>26</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>27</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>28</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>29</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>30</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>31</Index></Texture></Frame></Animation>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x424c" id="Interregnum Ed Fl L">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum16x16</File><Index>32</Index></Texture>
+		<Animation prob="1" period="1.6" sync="true"><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>32</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>33</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>34</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>35</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>36</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>37</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>38</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>39</Index></Texture></Frame></Animation>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x424d" id="Interregnum Ed Fl Ou BR">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum8x8</File><Index>17</Index></Texture>
+		<Animation prob="1" period="1.6" sync="true"><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>17</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>18</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>19</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>20</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>21</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>22</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>23</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>24</Index></Texture></Frame></Animation>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x424e" id="Interregnum Ed Fl Ou Bottom Left">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum8x8</File><Index>25</Index></Texture>
+		<Animation prob="1" period="1.6" sync="true"><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>25</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>26</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>27</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>28</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>29</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>30</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>31</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>32</Index></Texture></Frame></Animation>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x424f" id="Interregnum Ed Fl Ou TL">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum8x8</File><Index>33</Index></Texture>
+		<Animation prob="1" period="1.6" sync="true"><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>33</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>34</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>35</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>36</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>37</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>38</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>39</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>40</Index></Texture></Frame></Animation>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x4250" id="Interregnum Ed Fl Ou Top Right">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum8x8</File><Index>41</Index></Texture>
+		<Animation prob="1" period="1.6" sync="true"><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>41</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>42</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>43</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>44</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>45</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>46</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>47</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum8x8</File><Index>48</Index></Texture></Frame></Animation>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x4251" id="Interregnum Ed Fl R">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum16x16</File><Index>40</Index></Texture>
+		<Animation prob="1" period="1.6" sync="true"><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>40</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>41</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>42</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>43</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>44</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>45</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>46</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>47</Index></Texture></Frame></Animation>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x4252" id="Interregnum Ed Fl T">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum16x16</File><Index>48</Index></Texture>
+		<Animation prob="1" period="1.6" sync="true"><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>48</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>49</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>50</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>51</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>52</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>53</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>54</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>55</Index></Texture></Frame></Animation>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x4253" id="Interregnum Ed Fl TL">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum16x16</File><Index>56</Index></Texture>
+		<Animation prob="1" period="1.6" sync="true"><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>56</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>57</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>58</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>59</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>60</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>61</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>62</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>63</Index></Texture></Frame></Animation>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x4254" id="Interregnum Ed Fl TR">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum16x16</File><Index>64</Index></Texture>
+		<Animation prob="1" period="1.6" sync="true"><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>64</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>65</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>66</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>67</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>68</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>69</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>70</Index></Texture></Frame><Frame time="0.2"><Texture><File>interregnum16x16</File><Index>71</Index></Texture></Frame></Animation>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x4255" id="Interregnum Ind Rk Wl">
+		<Class>CaveWall</Class>
+		<RandomTexture><Texture><File>interregnum16x16</File><Index>72</Index></Texture><Texture><File>interregnum16x16</File><Index>73</Index></Texture><Texture><File>interregnum16x16</File><Index>74</Index></Texture></RandomTexture>
+		<Top><RandomTexture><Texture><File>interregnum16x16</File><Index>75</Index></Texture><Texture><File>interregnum16x16</File><Index>76</Index></Texture></RandomTexture></Top>
+		<Static/>
+		<FullOccupy/>
+		<OccupySquare/>
+		<EnemyOccupySquare/>
+		<BlocksSight/>
+	</Object>
+	<Object type="0x4256" id="Interregnum Tri BL">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum8x8</File><Index>49</Index></Texture>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x4257" id="Interregnum Tri BL Br Sd">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum8x8</File><Index>50</Index></Texture>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x4258" id="Interregnum Tri BL Sd">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum8x8</File><Index>51</Index></Texture>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x4259" id="Interregnum Tri BR">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum8x8</File><Index>52</Index></Texture>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x425a" id="Interregnum Tri BR Sd">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum8x8</File><Index>53</Index></Texture>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x425b" id="Interregnum Tri TL Br">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum8x8</File><Index>54</Index></Texture>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x425c" id="Interregnum Tri TL Sd">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum8x8</File><Index>55</Index></Texture>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x425d" id="Interregnum Tri TR">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum8x8</File><Index>56</Index></Texture>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<Object type="0x425e" id="Interregnum Tri TR Br">
+		<Class>GameObject</Class>
+		<Texture><File>interregnum8x8</File><Index>57</Index></Texture>
+		<DrawOnGround/>
+		<Static/>
+	</Object>
+	<!-- the items' shots -->
+	<Object type="0x425f" id="Interregnum Flail 1">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>58</Index></Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x4260" id="Interregnum Large Blade">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>59</Index></Texture>
+	</Object>
+	<Object type="0x4261" id="Interregnum Long Arrow">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>60</Index></Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x4262" id="Interregnum Spellblade Small">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>61</Index></Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x4263" id="Interregnum Star">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>62</Index></Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x4264" id="Interregnum Tachi 1">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>63</Index></Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x4265" id="Huntsman's Arrow">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>64</Index></Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x4266" id="Storied Blade Star">
+		<Class>Projectile</Class>
+		<Texture><File>interregnum8x8</File><Index>65</Index></Texture>
+		<Rotation>120</Rotation>
+	</Object>
+	<!-- the items -->
+	<Object type="0x4267" id="Ritual Khopesh">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>66</Index></Texture>
+		<SlotType>24</SlotType>
+		<Sound>weapon/long_sword</Sound>
+		<RateOfFire>1</RateOfFire>
+		<NumProjectiles>2</NumProjectiles>
+		<ArcGap>14</ArcGap>
+		<Projectile><ObjectId>Interregnum Tachi 1</ObjectId><Speed>120</Speed><MinDamage>100</MinDamage><MaxDamage>130</MaxDamage><LifetimeMS>410</LifetimeMS><MultiHit/></Projectile>
+		<ActivateOnEquip stat="20" amount="3">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="3">IncrementStat</ActivateOnEquip>
+		<ExtraTooltipData><EffectInfo name="Drop location" description="Nefret the Pharaoh and the Wanderer" /></ExtraTooltipData>
+		<Description>A pair of curved blades from the desert courts, kept for duels between noble houses. Nefret has never lost one.</Description>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<feedPower>800</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x4268" id="Royal Sekhem">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>67</Index></Texture>
+		<SlotType>17</SlotType>
+		<Sound>weapon/wand_of_death</Sound>
+		<RateOfFire>1</RateOfFire>
+		<NumProjectiles>2</NumProjectiles>
+		<ArcGap>5</ArcGap>
+		<Projectile><ObjectId>Interregnum Spellblade Small</ObjectId><Speed>150</Speed><MinDamage>98</MinDamage><MaxDamage>122</MaxDamage><LifetimeMS>450</LifetimeMS><Size>140</Size></Projectile>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+		<ExtraTooltipData><EffectInfo name="Drop location" description="Nefret the Pharaoh and the Wanderer" /></ExtraTooltipData>
+		<Description>A flat blade of gold on a wooden haft, carried by pharaohs who mean to become gods.</Description>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<feedPower>800</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x4269" id="Pirate's Sidearms">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>68</Index></Texture>
+		<SlotType>2</SlotType>
+		<Sound>weapon/fire_dagger</Sound>
+		<RateOfFire>1</RateOfFire>
+		<NumProjectiles>2</NumProjectiles>
+		<ArcGap>6</ArcGap>
+		<Projectile><ObjectId>Interregnum Large Blade</ObjectId><Speed>120</Speed><MinDamage>88</MinDamage><MaxDamage>118</MaxDamage><LifetimeMS>460</LifetimeMS><PassesCover/></Projectile>
+		<ActivateOnEquip stat="22" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="3">IncrementStat</ActivateOnEquip>
+		<ExtraTooltipData><EffectInfo name="Drop location" description="Pirate Queen Ramm and the Wanderer" /></ExtraTooltipData>
+		<Description>Two cutlass daggers, worn as a spare by people who can swing a real sword. In the right hands nobody misses the sword.</Description>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<feedPower>800</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x426a" id="Obsidian Macuahuitl">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>69</Index></Texture>
+		<SlotType>8</SlotType>
+		<Sound>weapon/wand_of_death</Sound>
+		<RateOfFire>1</RateOfFire>
+		<Projectile><ObjectId>Interregnum Star</ObjectId><Speed>160</Speed><MinDamage>195</MinDamage><MaxDamage>235</MaxDamage><LifetimeMS>400</LifetimeMS><Size>120</Size><MultiHit/></Projectile>
+		<ActivateOnEquip stat="20" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="40">IncrementStat</ActivateOnEquip>
+		<ExtraTooltipData><EffectInfo name="Drop location" description="Izel the Grand Shaman and the Wanderer" /></ExtraTooltipData>
+		<Description>A club toothed with volcanic glass, made by the jungle tribes. Crude to look at, and only to look at.</Description>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<feedPower>800</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x426b" id="Gilded Chain Scythe">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>70</Index></Texture>
+		<SlotType>1</SlotType>
+		<Sound>weapon/mithril_sword</Sound>
+		<RateOfFire>0.95</RateOfFire>
+		<NumProjectiles>3</NumProjectiles>
+		<ArcGap>12</ArcGap>
+		<Projectile><ObjectId>Interregnum Flail 1</ObjectId><Speed>100</Speed><MinDamage>88</MinDamage><MaxDamage>112</MaxDamage><LifetimeMS>420</LifetimeMS></Projectile>
+		<ActivateOnEquip stat="21" amount="3">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="26" amount="4">IncrementStat</ActivateOnEquip>
+		<ExtraTooltipData><EffectInfo name="Drop location" description="Black Blade Ozuchi and the Wanderer" /></ExtraTooltipData>
+		<Description>The gold says its owner has rank. The chain says they've had years of practice.</Description>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<feedPower>800</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x426c" id="Frangible Longbow">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>71</Index></Texture>
+		<SlotType>3</SlotType>
+		<Sound>weapon/golden_bow</Sound>
+		<RateOfFire>0.9</RateOfFire>
+		<NumProjectiles>4</NumProjectiles>
+		<ArcGap>4</ArcGap>
+		<Projectile><ObjectId>Interregnum Long Arrow</ObjectId><Speed>160</Speed><MinDamage>64</MinDamage><MaxDamage>84</MaxDamage><LifetimeMS>430</LifetimeMS></Projectile>
+		<ActivateOnEquip stat="28" amount="5">IncrementStat</ActivateOnEquip>
+		<ExtraTooltipData><EffectInfo name="Drop location" description="the Wanderer" /></ExtraTooltipData>
+		<Description>The limbs shatter every time it's drawn, and the Wanderer's magic puts them back before the next arrow.</Description>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<feedPower>800</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x426d" id="Storm Caller">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>72</Index></Texture>
+		<SlotType>23</SlotType>
+		<Sound>spell/magic_nova</Sound>
+		<Usable/>
+		<MpCost>85</MpCost>
+		<Activate totalDamage="430" decrDamage="40" wisDamageBase="90" maxTargets="7" condEffect="Slowed" condDuration="3">Lightning</Activate>
+		<ActivateOnEquip stat="20" amount="3">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+		<ExtraTooltipData><EffectInfo name="Drop location" description="Izel the Grand Shaman and the Wanderer" /></ExtraTooltipData>
+		<Description>A brooding scepter that keeps strangers away from a tribe of lightning worshippers.</Description>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<feedPower>800</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x426e" id="Rusted Barrel">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>73</Index></Texture>
+		<SlotType>18</SlotType>
+		<Usable/>
+		<MpCost>105</MpCost>
+		<Activate radius="8" impactDamage="250" totalDamage="2500" duration="6" throwTime="1.2" throwRange="28" color="0xb7410e">PoisonGrenade</Activate>
+		<ActivateOnEquip stat="20" amount="4">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+		<ExtraTooltipData><EffectInfo name="Drop location" description="Pirate Queen Ramm and the Wanderer" /></ExtraTooltipData>
+		<Description>It carried something foul across the sea. One drop on deck was enough to empty the ship.</Description>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<feedPower>800</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x426f" id="Huntsman's Volley">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>74</Index></Texture>
+		<SlotType>15</SlotType>
+		<Sound>spell/fire_spray</Sound>
+		<NumProjectiles>5</NumProjectiles>
+		<ArcGap>6</ArcGap>
+		<Projectile><ObjectId>Huntsman's Arrow</ObjectId><Speed>170</Speed><MinDamage>190</MinDamage><MaxDamage>240</MaxDamage><LifetimeMS>640</LifetimeMS><Size>130</Size><MultiHit/></Projectile>
+		<Usable/>
+		<MpCost>90</MpCost>
+		<Activate>Shoot</Activate>
+		<ActivateOnEquip stat="22" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="5">IncrementStat</ActivateOnEquip>
+		<ExtraTooltipData><EffectInfo name="Drop location" description="the Wanderer" /></ExtraTooltipData>
+		<Description>The Wanderer filled it once, long ago. It hasn't run out since.</Description>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<feedPower>800</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x4270" id="Storied Blades">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>65</Index></Texture>
+		<SlotType>25</SlotType>
+		<Sound>spell/fire_spray</Sound>
+		<Projectile><ObjectId>Storied Blade Star</ObjectId><Speed>200</Speed><MinDamage>950</MinDamage><MaxDamage>1150</MaxDamage><LifetimeMS>1000</LifetimeMS><Size>150</Size><MultiHit/><PassesCover/><Acceleration>-200</Acceleration><AccelerationDelay>1</AccelerationDelay></Projectile>
+		<Usable/>
+		<MpCost>110</MpCost>
+		<Activate>Shoot</Activate>
+		<ActivateOnEquip stat="26" amount="6">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="40">IncrementStat</ActivateOnEquip>
+		<ExtraTooltipData><EffectInfo name="Drop location" description="Black Blade Ozuchi and the Wanderer" /></ExtraTooltipData>
+		<Description>Nameless once. They have seen a thousand lives lost to Oryx, and they remember each of them.</Description>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<feedPower>800</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x4271" id="Heavy Syndicate Attire">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>75</Index></Texture>
+		<SlotType>7</SlotType>
+		<ActivateOnEquip stat="21" amount="24">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="22" amount="6">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="26" amount="6">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="0" amount="40">IncrementStat</ActivateOnEquip>
+		<ExtraTooltipData><EffectInfo name="Drop location" description="all four of the Wanderer's companions" /></ExtraTooltipData>
+		<Description>Plate worn by the Wanderer's Syndicate. Something not of this world runs along its seams.</Description>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<feedPower>800</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x4272" id="Light Syndicate Attire">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>76</Index></Texture>
+		<SlotType>6</SlotType>
+		<ActivateOnEquip stat="21" amount="18">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="7">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="6">IncrementStat</ActivateOnEquip>
+		<ExtraTooltipData><EffectInfo name="Drop location" description="all four of the Wanderer's companions" /></ExtraTooltipData>
+		<Description>Leather worn by the Wanderer's Syndicate. Something not of this world runs along its seams.</Description>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<feedPower>800</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x4273" id="Mystic Syndicate Attire">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>77</Index></Texture>
+		<SlotType>14</SlotType>
+		<ActivateOnEquip stat="21" amount="14">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="20" amount="7">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="6">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<ExtraTooltipData><EffectInfo name="Drop location" description="all four of the Wanderer's companions" /></ExtraTooltipData>
+		<Description>A robe worn by the Wanderer's Syndicate. Something not of this world runs along its seams.</Description>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<feedPower>800</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x4274" id="Sunken Fire Opal Ring">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>78</Index></Texture>
+		<SlotType>9</SlotType>
+		<ActivateOnEquip stat="0" amount="110">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="21" amount="6">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="22" amount="6">IncrementStat</ActivateOnEquip>
+		<ExtraTooltipData><EffectInfo name="Drop location" description="the Wanderer" /></ExtraTooltipData>
+		<Description>Lost in a battle on the open sea. The fire in the opal never went out.</Description>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<feedPower>800</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x4275" id="Faded Heart Scarab">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>79</Index></Texture>
+		<SlotType>9</SlotType>
+		<ActivateOnEquip stat="0" amount="80">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="12">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="20" amount="-4">IncrementStat</ActivateOnEquip>
+		<ExtraTooltipData><EffectInfo name="Drop location" description="the Wanderer" /></ExtraTooltipData>
+		<Description>Once the pride of Nefret's collection. Its colour has faded; its power hasn't.</Description>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<feedPower>800</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x4276" id="Fractured Hannya">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>80</Index></Texture>
+		<SlotType>9</SlotType>
+		<ActivateOnEquip stat="0" amount="80">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="20" amount="12">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="-4">IncrementStat</ActivateOnEquip>
+		<ExtraTooltipData><EffectInfo name="Drop location" description="the Wanderer" /></ExtraTooltipData>
+		<Description>A relic of the Oni Clan, cracked from brow to chin, and angrier for it.</Description>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<feedPower>800</feedPower>
+		<Soulbound/>
+	</Object>
+	<Object type="0x4277" id="Hidden Interregnum Key">
+		<Class>Equipment</Class>
+		<Item/>
+		<Texture><File>interregnum8x8</File><Index>81</Index></Texture>
+		<SlotType>10</SlotType>
+		<Description>A key which opens a portal to the Hidden Interregnum, where the Wanderer's Syndicate meets.\n\nKeys can only be used once you have 10 or more stars!</Description>
+		<Sound>use_key</Sound>
+		<Consumable/>
+		<Activate id="Interregnum Portal">CreatePortal</Activate>
+		<feedPower>200</feedPower>
+		<BagType>7</BagType>
+		<Track/>
+	</Object>
+</Objects>

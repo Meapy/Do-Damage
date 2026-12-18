@@ -62,7 +62,7 @@ namespace WorldServer.core.objects
                 var x = 0.0;
                 var y = 0.0;
 
-                var dist = elapsedTicks * (desc.Speed / 10000.0) * speedMult;
+                var dist = desc.Distance(elapsedTicks, speedMult);
                 var period = projId % 2 == 0 ? 0 : Math.PI;
 
                 if (desc.Wavy)
@@ -84,6 +84,12 @@ namespace WorldServer.core.objects
                 else if (desc.TurnRate != 0)
                 {
                     var (tx, ty) = desc.Turned(elapsedTicks, angle, speedMult);
+                    x += tx;
+                    y += ty;
+                }
+                else if (desc.CircleTurnDelay != 0)
+                {
+                    var (tx, ty) = desc.Circled(elapsedTicks, angle, speedMult);
                     x += tx;
                     y += ty;
                 }
@@ -115,7 +121,7 @@ namespace WorldServer.core.objects
 
                 var pX = (double)StartX;
                 var pY = (double)StartY;
-                var dist = elapsed * (desc.Speed / 10000.0) * speedMult;
+                var dist = desc.Distance(elapsed, speedMult);
                 var phase = bulletId % 2 == 0 ? 0 : Math.PI;
 
                 if (desc.Wavy)
@@ -139,6 +145,12 @@ namespace WorldServer.core.objects
                 else if (desc.TurnRate != 0)
                 {
                     var (tx, ty) = desc.Turned(elapsed, Angle, speedMult);
+                    pX += tx;
+                    pY += ty;
+                }
+                else if (desc.CircleTurnDelay != 0)
+                {
+                    var (tx, ty) = desc.Circled(elapsed, Angle, speedMult);
                     pX += tx;
                     pY += ty;
                 }

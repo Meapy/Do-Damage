@@ -54,7 +54,7 @@ namespace WorldServer.core.objects
             ["Mystery Key (Gold)"] = new[]
             {
                 "Ocean Trench Portal", "Parasite Chambers Portal", "Secluded Thicket Portal", "The Shatters",
-                "Tomb of the Ancients Portal", "Lost Halls Portal", "Cnidarian Reef Portal"
+                "Tomb of the Ancients Portal", "Lost Halls Portal", "Cnidarian Reef Portal", "Interregnum Portal"
             }
         };
 
