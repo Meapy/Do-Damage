@@ -1538,6 +1538,21 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   Septavius (not the Elder's) and Stheno fight as theirs (AGPL-3.0); new projectiles for the first
   three. No ship in our Pirate Cave: `Broadsides` stands Dreadstump's cannons at his room's walls.
   Our loot. World server and client.
+- **The Lair of Draconis from Exalted Sanctum** (2026-12-18; `core/worlds/impl/DraconisWorld*.cs`,
+  `logic/behaviors/DraconisFights*.cs`, `logic/db/BehaviorDb.LairOfDraconis*.cs`, `WorldManager.cs`,
+  `UsePortalHandler.cs`, `World.BossDied`, `Enemy.HpFloor`, `Command.Draconis.cs` (`/lod`), both
+  copies of `lairOfDraconisObjects.xml`, `Dungeons.xml`, the `lairOfDraconis` sheets,
+  `DraconisTests`): the regular lair is rebuilt after theirs (AGPL-3.0). Its 256x256 map holds the
+  hall and four 33x33 rooms. The world runs the hall: hitting a statue to its last point
+  (`LodStatue`, `HpFloor` 1) chooses its dragon, `Choose` sets the teleporter (a `Portal` the
+  handler passes to `DraconisWorld.Teleport`), `DragonDown` leaves the Death Statue, `SoulToLoot`
+  drops the dragon's loot from its soul for the dragon's hitters. `Killed` is the order the fights
+  read (`First`, `Second`, `Third`, `Fourth`): the tables' `If` conditions pick the variants. Floor
+  changes go through `SetGround`/`PutObject`, and everyone's view updates at the tick's end. "The
+  Ivory Wyvern" is the same class opened on the Wyvern, the order random. Only the Wyvern's death
+  clears the dungeon; the Altar then returns for a moment and breaks, half the time into the Elder
+  lair's portal. The Elder lair, the Elder Wyvern, the Empowered dragons and the Arena keep
+  `BehaviorDb.Draconis.cs`, `BehaviorDb.Wyvern.cs` and the old maps (`... Elder.jm`).
 - **The Nest from Exalted Sanctum** (2026-12-13; `core/worlds/impl/NestWorld.cs`, `WorldManager.cs`,
   `logic/behaviors/NestFights.cs`, `logic/db/BehaviorDb.Nest.cs`, `Shared/terrain/NestLayout.cs`,
   `Shared/terrain/rooms/NestRooms.cs`, `Command.Nest.cs`, `Dungeons.xml`, `Dungeons/The Nest.jm`,

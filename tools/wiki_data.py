@@ -79,6 +79,11 @@ WORLD_PLACED = {
                             "Crawling Grey Spider", "Crawling Grey Spotted Spider", "Crawling Red Spotted Spider",
                             "Crawling Hunter Spider", "Crawling Weaver Spider", "Crawling Stalker Spider",
                             "Crawling Goliath Spider", "Crawling Creeper Spider", "Crawling Skitter Spider"],
+    "Lair of Draconis": ["LOD Pyyr the Crimson Dragon", "LOD Nikao the Azure Dragon", "LOD Limoz the Veridian Dragon",
+                         "LOD Feargus the Obsidian Dragon", "LOD Crimson Soul Shard", "LOD Azure Soul Shard",
+                         "LOD Blue Egg", "LOD Veridian Soul Shard", "LOD Abundant Shield", "LOD Obsidian Soul Shard",
+                         "LOD Ivory Wyvern"],
+    "The Ivory Wyvern": ["LOD Ivory Wyvern"],
 }
 
 class Data:

@@ -21,6 +21,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Better fights in every land:** the thirty quests of Realm 2's older lands are drawn big and fight anew, each with an idea of its own: the Star Prism sweeps a rainbow across you, the Comet Wraith streaks through you, the Rotcap Elder grows fairy rings and the Marrow Fiend stops to feed. Each waits in its own lair, with the land's emblem across the floor and new landmarks round it. Fifteen of the lands' monsters have a new trick too. Bosses' helpers no longer pile up through a long fight, and leave when their boss falls.
 - **Everything counts a little:** events still close the realm, but waystones, camps, the lands' quests, gods and the lands' monsters now fill the bar too, up to five events' worth. Killing things also brings the next event sooner.
 
+### Dungeons
+- **The Lair of Draconis, rebuilt:** one great hall, four dragons' rooms and the order is yours: break a dragon's statue to choose it. Each dragon you slay changes the others' rooms and lends them its shots, every dragon has a new fight in stages, and its soul carries its loot back to the hall. Once all four are free, the Ivory Wyvern rises where the Altar stood, behind barriers its statues raise, with the last dragon you slew at its side. The Ivory Wyvern Key opens straight onto that last fight. The Elder lair and the Arena's dragons are as they were.
+
 ### The Realm
 - **Oryx has opinions:** he speaks up as each event comes, taunts you while it stands and complains once it falls, by name if you land the last hit. In Realm 2 too.
 

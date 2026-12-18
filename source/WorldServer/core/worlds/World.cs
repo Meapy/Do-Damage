@@ -1164,6 +1164,10 @@ namespace WorldServer.core.worlds
             // kinds have fallen, clears it, and opens the way out (CandylandWorld)
             if (IdName == "Candyland Hunting Grounds" && boss.ObjectDesc.IdName != "Cupcake")
                 return;
+            // the Lair of Draconis: between two dragons no boss is left standing; only the Wyvern's
+            // death clears it (DraconisWorld)
+            if (this is impl.DraconisWorld && boss.ObjectDesc.IdName != impl.DraconisWorld.Wyvern)
+                return;
             var (x, y) = (boss.X, boss.Y);
             StartNewTimer(2000, (world, t) =>
             {

@@ -2105,4 +2105,16 @@
       </Top>
       <Color>0x2A0093</Color>
    </Ground>
+   <Ground type="0xb1ad" id="Pyyr Lava">
+      <Texture>
+         <File>lairOfDraconisObjects8x8</File>
+         <Index>0xed</Index>
+      </Texture>
+      <MinDamage>45</MinDamage>
+      <MaxDamage>45</MaxDamage>
+      <Animate dx=".33" dy=".33">Flow</Animate>
+      <Sink/>
+      <Speed>.666</Speed>
+      <BlendPriority>1</BlendPriority>
+   </Ground>
 </GroundTypes>

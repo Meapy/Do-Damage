@@ -54,6 +54,9 @@ namespace WorldServer.core.objects
         // multiplies the experience it gives (below 1 while a realm event has less health than
         // its XML, so a smaller boss isn't worth as much)
         public float XpScale { get; set; } = 1f;
+        // the health no hit takes it below (the Lair of Draconis's statues and dragons, whose ends are
+        // their behaviours'): 0, and it can be killed
+        public int HpFloor { get; set; }
         // the Training Dummy's: tells each player their damage over 5 seconds
         public DpsMeter DpsMeter { get; private set; }
 
@@ -138,7 +141,7 @@ namespace WorldServer.core.objects
             {
                 if (_bleeding > 1)
                 {
-                    Health -= (int)_bleeding;
+                    Health = Math.Max(HpFloor, Health - (int)_bleeding);
                     _bleeding -= (int)_bleeding;
                 }
 
@@ -269,6 +272,10 @@ namespace WorldServer.core.objects
                 DamageCounter = whole.DamageCounter;
         }
 
+        /// <summary>Another's damage counter for its own: its loot goes to whoever fought that one (a
+        /// dragon's soul, DraconisWorld).</summary>
+        public void TakeCounter(DamageCounter counter) => DamageCounter = counter;
+
         public int Damage(Player from, ref TickTime time, int dmg, bool noDef, bool itsPoison = false, params ConditionEffect[] effs)
         {
             // the Empowered Forgotten King can always be hurt: his Elder fight's hiding and crystal
@@ -286,8 +293,8 @@ namespace WorldServer.core.objects
                 var whole = PartOf != null && PartOf.World == World && !PartOf.Dead ? PartOf : null;
                 var hurt = whole ?? this;
 
-                if (effDmg > hurt.Health)
-                    effDmg = hurt.Health;
+                if (effDmg > hurt.Health - hurt.HpFloor)
+                    effDmg = Math.Max(0, hurt.Health - hurt.HpFloor);
 
                 if (whole != null && (HasConditionEffect(ConditionEffectIndex.Invulnerable) || whole.HasConditionEffect(ConditionEffectIndex.Invulnerable)))
                     effDmg = 0;

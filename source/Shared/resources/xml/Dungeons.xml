@@ -244,18 +244,23 @@
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
 	</World>
+	<!-- the hall and the four dragons' rooms (DraconisWorld.cs): 33 squares across, seen whole from
+	     the middle -->
 	<World id="Lair of Draconis">
-		<Width>119</Width>
-		<Height>119</Height>
+		<Width>256</Width>
+		<Height>256</Height>
 		<MapJM>Dungeons/Lair of Draconis.jm</MapJM>
 		<VisibilityType>1</VisibilityType>
+		<MinSightRadius>24</MinSightRadius>
 		<Dungeon/>
 	</World>
 	<World id="The Ivory Wyvern">
 		<Width>256</Width>
 		<Height>256</Height>
-		<MapJM>Dungeons/Ivory Wyvern.jm</MapJM>
+		<!-- the same hall, the four dragons already slain -->
+		<MapJM>Dungeons/Lair of Draconis.jm</MapJM>
 		<VisibilityType>1</VisibilityType>
+		<MinSightRadius>24</MinSightRadius>
 		<Dungeon/>
 	</World>
 	<!-- the Ice Tomb; built by tools/build_ice_tomb.py. Laid out anew every visit: the three seal

@@ -93,8 +93,8 @@ DUNGEONS = {
     "ElderManor": ("Dungeons/Manor of the Immortals.jm", "BehaviorDb.Manor.cs"),
     "ElderSpriteWorld": ("Dungeons/Sprite World.jm", "BehaviorDb.SpriteWorld.cs"),
     "ElderDavy": ("Dungeons/Davy Jones' Locker.jm", "BehaviorDb.DavyJones.cs"),
-    "ElderDraconis": ("Dungeons/Lair of Draconis.jm", "BehaviorDb.Draconis.cs"),
-    "ElderIvoryWyvern": ("Dungeons/Ivory Wyvern.jm", "BehaviorDb.Wyvern.cs"),
+    "ElderDraconis": ("Dungeons/Lair of Draconis Elder.jm", "BehaviorDb.Draconis.cs"),
+    "ElderIvoryWyvern": ("Dungeons/Ivory Wyvern Elder.jm", "BehaviorDb.Wyvern.cs"),
     "ElderShatters": ("Dungeons/The Shatters.jm", "BehaviorDb.Shatters.cs"),
     # the Lost Halls and the two worlds it leads to (several behaviour files: "a+b")
     "ElderLostHalls": ("Dungeons/Lost Halls.jm", "BehaviorDb.LostHallsRooms.cs+BehaviorDb.LostHalls.cs"),

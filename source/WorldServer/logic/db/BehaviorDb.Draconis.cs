@@ -14,8 +14,8 @@ namespace WorldServer.logic
         // rooms round the altar, each behind a corridor of rubble. A dragon's soul stands before its
         // corridor: walking onto it takes you into the dragon's room. A slain dragon drops its loot
         // itself and clears the corridor back to the altar. Once all four are dead the altar
-        // opens the Ivory Wyvern, or the Elder Ivory Wyvern in the Elder lair (and, from the regular
-        // lair, the Elder lair half the time).
+        // opens the Elder Ivory Wyvern. The regular lair is a dungeon of its own (DraconisWorld.cs);
+        // these regular monsters are the Arena's.
         private static Ctor DraconisBehaviours(Ctor db, bool elder)
         {
             string N(string id) => ElderOr(id, elder);
@@ -137,8 +137,6 @@ namespace WorldServer.logic
             .Init(E("NM Altar of Draconis"),
                 new State(
                     new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true),
-                    // the regular lair leads to the Elder one half the time
-                    new DropPortalOnDeath("Elder Draconis Portal", elder ? 0 : 0.5, xAdjustment: -3, timeout: 120),
                     new State("Idle",
                         new PlayerWithinTransition(10, "Greet")
                         ),

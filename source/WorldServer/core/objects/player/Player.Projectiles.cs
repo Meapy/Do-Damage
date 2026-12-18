@@ -287,6 +287,8 @@ namespace WorldServer.core.objects
                 // client adds the same, combat.rs)
                 if (Tribute > 0 && dmg > 0)
                     dmg += TributeBonus(Tribute);
+                if (entity.HpFloor > 0)
+                    dmg = Math.Clamp(dmg, 0, Math.Max(0, entity.Health - entity.HpFloor));
                 entity.Health -= dmg;
                 EnterCombat();
 

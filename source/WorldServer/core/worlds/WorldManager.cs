@@ -266,6 +266,9 @@ namespace WorldServer.core.worlds
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == TombWorld.Name:
                     world = new TombWorld(GameServer, nextId, worldResource, parent);
                     break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName is DraconisWorld.Name or DraconisWorld.WyvernName:
+                    world = new DraconisWorld(GameServer, nextId, worldResource, parent);
+                    break;
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == CursedLibraryWorld.Name:
                     world = new CursedLibraryWorld(GameServer, nextId, worldResource, parent);
                     break;

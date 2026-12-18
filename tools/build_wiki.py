@@ -398,7 +398,7 @@ BOSS_OVERRIDE = {"Tomb of the Ancients": "Tomb Defender", "Elder Tomb of the Anc
                  "Lost Halls": "LH Marble Colossus", "The Void": "LH Void Entity",
                  "Elder Lost Halls": "Elder LH Marble Colossus", "Elder Cultist Hideout": "Elder LH Malus 2",
                  "The Elder Void": "Elder LH Void Entity",
-                 "The Ivory Wyvern": "LOD Ivory Wyvern", "The Elder Ivory Wyvern": "Elder lod Ivory Wyvern",
+                 "Lair of Draconis": "LOD Ivory Wyvern", "The Ivory Wyvern": "LOD Ivory Wyvern", "The Elder Ivory Wyvern": "Elder lod Ivory Wyvern",
                  "Lair of Shaitan": "md1 Head of Shaitan",
                  "Woodland Labyrinth": "Murderous Megamoth", "Magic Woods": "MW Fountain Spirit",
                  "Cave of A Thousand Treasures": "Golden Oryx Effigy", "The Black Between": "The Mysterious One",
@@ -492,6 +492,22 @@ NEST_NOTE = ("Laid out anew each visit: five rooms from where you arrive to the 
              "along the walls: break them below 90% before they hatch Adolescent Beehemoths, which heal her. "
              "At the end of one branch the Beekeeper's laboratory opens as you come up to it; his computer "
              "asks for a password once he's dead.")
+
+DRACONIS_NOTE = ("The Altar of Draconis stands in the middle of the hall, a dragon's statue on each side. Break a statue "
+                 "to choose that dragon, then step through the teleporter where it stood: the order is yours, and it "
+                 "shapes everything after. The first dragon slain changes the next ones' rooms (Pyyr's fire, Nikao's "
+                 "water, Limoz's poison, Feargus's dark), the second lends them his shots and the third turns on the "
+                 "last one's shards. Each dragon sleeps, armored, until hit, then fights in phases by his health: "
+                 "Pyyr charges round his room, Nikao dives under the flood and comes up elsewhere, Limoz hides behind "
+                 "circling shields, Feargus vanishes in smoke and sends his shades. Slain, he turns to stone: go "
+                 "through his Death Statue, and his soul brings his loot to the hall, for everyone who fought him. "
+                 "With all four souls free the Ivory Wyvern takes the Altar's place, with the last dragon slain at its "
+                 "side. At 80% and 40% the other three statues raise a barrier: break the statues to bring "
+                 "it down. Mirror Wyverns copy its attacks. Below 5% it falls at the next blow.")
+WYVERN_NOTE = ("The hall of the Lair of Draconis with the four dragons already slain, in an order picked at random "
+               "each visit, which decides the dragon at its side and the shots of the orbs and mirrors. At 80% and 40% "
+               "three dragon statues raise a barrier round it: break them to bring it down. Below 5% it falls at the "
+               "next blow.")
 
 CRAWLING_NOTE = ("Web-strewn tunnels down to the Son of Arachna's web. Eggs on the way hatch by colour: blue "
                  "into hatchlings, the others into grey, spotted, green or red spiders. The web gate before "
@@ -607,6 +623,8 @@ DUNGEON_FIGHT_NOTES = {
     "The Nest": NEST_NOTE,
     "Parasite Chambers": PARASITE_NOTE,
     "The Crawling Depths": CRAWLING_NOTE,
+    "Lair of Draconis": DRACONIS_NOTE,
+    "The Ivory Wyvern": WYVERN_NOTE,
     "Magic Woods": WOODS_NOTE,
     "Mad Lab": LAB_NOTE,
     "Woodland Labyrinth": LABYRINTH_NOTE,

@@ -11,11 +11,11 @@ namespace WorldServer.logic
 {
     partial class BehaviorDb
     {
-        private _ Wyvern = () => WyvernBehaviours(Behav(), false);
         private _ ElderWyvern = () => WyvernBehaviours(Behav(), true);
 
-        // The Ivory Wyvern and its Elder version (BehaviorDb.Elder.cs), which the Elder Lair of
-        // Draconis's altar opens and the Ivory Wyvern leads to half the time. The Elder Wyvern
+        // The Elder Ivory Wyvern (BehaviorDb.Elder.cs), which the Elder Lair of Draconis's altar opens
+        // and the Ivory Wyvern leads to half the time; the Ivory Wyvern itself fights in the Lair of
+        // Draconis's hall (BehaviorDb.LairOfDraconisWyvern.cs). The Elder Wyvern
         // attacks a third more often and can drop what the Elder lair's four dragons drop.
         private static Ctor WyvernBehaviours(Ctor db, bool elder)
         {
@@ -29,8 +29,6 @@ namespace WorldServer.logic
                 new State(
                     new ScaleHP2(15),
                     new HpLessTransition(0.05, "45"),
-                    // the regular Wyvern leads to the Elder one half the time
-                    new DropPortalOnDeath("Elder Ivory Wyvern Portal", elder ? 0 : 0.5, xAdjustment: 3, timeout: 120),
                     new State("1",
                         new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true),
                         new PlayerWithinTransition(5, "2", true)
