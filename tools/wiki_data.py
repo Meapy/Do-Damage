@@ -549,6 +549,10 @@ class Data:
                         lst.append((monster, chance))
                     elif (chance or 0) > (lst[at][1] or 0):
                         lst[at] = (monster, chance)
+        # what a set's box gives comes from whoever drops the box, at its share of the chance
+        for box, pieces in mystery_sets().items():
+            for piece in pieces:
+                idx.setdefault(piece, []).extend((m, c / len(pieces) if c else c) for m, c in idx.get(box, []))
         return idx
 
     # --- the Divine Forge ---------------------------------------------------------------------
@@ -1304,6 +1308,14 @@ def mystery_keys():
     if not m:
         return []
     return [(k, re.findall(r'"([^"]+)"', body)) for k, body in re.findall(r'\["([^"]+)"\]\s*=\s*new\[\]\s*\{(.*?)\}', m.group(1), re.S)]
+
+
+def mystery_sets():
+    """The boxes that give a piece of one set, evenly: {box: [item ids]} (Player.MysteryBoxes.cs MysterySets)."""
+    src = _read(os.path.join(SRC, "WorldServer", "core", "objects", "player", "Player.MysteryBoxes.cs"))
+    m = re.search(r'MysterySets\s*=\s*new Dictionary<string, string\[\]>\s*\{(.*?)\n        \};', src, re.S)
+    return {k: re.findall(r'"([^"]+)"', body)
+            for k, body in re.findall(r'\["([^"]+)"\]\s*=\s*new\[\]\s*\{(.*?)\}', m.group(1), re.S)} if m else {}
 
 
 def level_exp(level):

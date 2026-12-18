@@ -72,37 +72,41 @@ namespace WorldServer.core.objects
             ["Mystery Pet Stone (Gold)"] = new[] { "Large" }
         };
 
+        // The boxes that give a piece of one set, each as likely as the others (the wiki and the
+        // Collection read this list: tools/wiki_data.py mystery_sets)
+        private static readonly Dictionary<string, string[]> MysterySets = new Dictionary<string, string[]>
+        {
+            ["Valentine's Mystery Item"] = new[] { "Heartstruck Bow", "Quiver of Dazing Love", "Cupid's Garments", "Ring of Unbound Love" }
+        };
+
         // The reward pools of the mystery items that work, built once from the game data.
         private static Dictionary<string, (Item Item, int Weight)[]> _mysteryBoxes;
 
-        private Dictionary<string, (Item Item, int Weight)[]> MysteryBoxes
+        private Dictionary<string, (Item Item, int Weight)[]> MysteryBoxes => _mysteryBoxes ??= MysteryPools(GameServer.Resources.GameData);
+
+        internal static Dictionary<string, (Item Item, int Weight)[]> MysteryPools(XmlData gameData)
         {
-            get
+            var items = gameData.Items.Values;
+            (Item, int)[] Even(IEnumerable<Item> pool) => pool.Select(i => (i, 1)).ToArray();
+
+            var boxes = new Dictionary<string, (Item Item, int Weight)[]>
             {
-                if (_mysteryBoxes != null)
-                    return _mysteryBoxes;
-
-                var gameData = GameServer.Resources.GameData;
-                var items = gameData.Items.Values;
-                (Item, int)[] Even(IEnumerable<Item> pool) => pool.Select(i => (i, 1)).ToArray();
-
-                var boxes = new Dictionary<string, (Item Item, int Weight)[]>
-                {
-                    ["Mystery ST Crate"] = MysteryStCrate
-                        .Where(r => gameData.IdToObjectType.ContainsKey(r.Id))
-                        .Select(r => (gameData.Items[gameData.IdToObjectType[r.Id]], r.Weight)).ToArray(),
-                    // "a random ST item": any piece of an ST set
-                    ["Mystery ST Chest"] = Even(items.Where(i => StGearId.IsMatch(i.ObjectId) && i.SlotType != 10)),
-                    ["Mystery Dye (Clothing)"] = Even(items.Where(i => i.ObjectId.EndsWith(" Clothing Dye"))),
-                    ["Mystery Dye (Accessory)"] = Even(items.Where(i => i.ObjectId.EndsWith(" Accessory Dye")))
-                };
-                foreach (var (stone, sizes) in MysteryPetSizes)
-                    boxes[stone] = Even(items.Where(i => i.Consumable && !i.SeasonPet && i.ActivateEffects.Any(e =>
-                        e.Effect == ActivateEffects.PermaPet && e.PetSize != null && sizes.Contains(e.PetSize))));
-                foreach (var name in boxes.Where(b => b.Value.Length == 0).Select(b => b.Key).ToList())
-                    boxes.Remove(name);
-                return _mysteryBoxes = boxes;
-            }
+                ["Mystery ST Crate"] = MysteryStCrate
+                    .Where(r => gameData.IdToObjectType.ContainsKey(r.Id))
+                    .Select(r => (gameData.Items[gameData.IdToObjectType[r.Id]], r.Weight)).ToArray(),
+                // "a random ST item": any piece of an ST set
+                ["Mystery ST Chest"] = Even(items.Where(i => StGearId.IsMatch(i.ObjectId) && i.SlotType != 10)),
+                ["Mystery Dye (Clothing)"] = Even(items.Where(i => i.ObjectId.EndsWith(" Clothing Dye"))),
+                ["Mystery Dye (Accessory)"] = Even(items.Where(i => i.ObjectId.EndsWith(" Accessory Dye")))
+            };
+            foreach (var (box, pieces) in MysterySets)
+                boxes[box] = Even(pieces.Where(gameData.IdToObjectType.ContainsKey).Select(p => gameData.Items[gameData.IdToObjectType[p]]));
+            foreach (var (stone, sizes) in MysteryPetSizes)
+                boxes[stone] = Even(items.Where(i => i.Consumable && !i.SeasonPet && i.ActivateEffects.Any(e =>
+                    e.Effect == ActivateEffects.PermaPet && e.PetSize != null && sizes.Contains(e.PetSize))));
+            foreach (var name in boxes.Where(b => b.Value.Length == 0).Select(b => b.Key).ToList())
+                boxes.Remove(name);
+            return boxes;
         }
 
         private bool CanCarryOut(Item item)

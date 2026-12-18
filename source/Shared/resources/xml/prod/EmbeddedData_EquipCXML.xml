@@ -25471,7 +25471,7 @@
 			<Index>0x21c</Index>
 		</Texture>
 		<SlotType>10</SlotType>
-		<Description>Happy Valentine's Day! Open the box to receive one item of the Valentine's Day Archer Set!</Description>
+		<Description>Happy Valentine's Day! Open the box to receive one item of the Valentine's Day Archer Set!\n\n*Heartstruck Bow\n*Quiver of Dazing Love\n*Cupid's Garments\n*Ring of Unbound Love</Description>
 		<Activate>MysteryDyes</Activate>
 		<Consumable/>
 		<Soulbound/>

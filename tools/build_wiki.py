@@ -2174,9 +2174,9 @@ def build(out_root, values=None):
     print("wiki: %d pages, %d dungeons, %d gear items on %d gear pages, %d search entries" % (
         len(pages), len(gen.dungeons()), len(gen.equip.items), len(written) - len(pages), len(index)))
     return {"DUNGEONS": str(len(gen.dungeons())), "CLASSES": str(len(gen.d.classes())), "INDEX": stamp,
-            # gear players can get: not the future, set, reward, admin or retired items
+            # gear players can get: not the future, reward, admin or retired items
             "GEAR": "{:,}".format(sum(1 for it in gen.equip.items if it["group"] in
-                                      ("tiered", "untiered", "legendary", "ascended", "ethereal"))),
+                                      ("tiered", "untiered", "set", "legendary", "ascended", "ethereal"))),
             **stage_bosses(gen.d, out_root)}
 
 
