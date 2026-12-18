@@ -500,7 +500,7 @@ pub fn startup() -> Result<Startup, String> {
             "--stay" | "--bench" | "--resume" | "--no-update" | "--touch" => {}
             "--credentials" => credentials = it.next(),
             // Read by main (screenshots, scripted input).
-            "--shot" | "--shot-after" | "--look" | "--hold" | "--cast" | "--walk-to" | "--aim" | "--say" | "--type" | "--npc" | "--chat" | "--quests" | "--pass" | "--champions" | "--effect" | "--size" | "--safe" | "--mouse" | "--mouse-script" | "--fingers" | "--screen" => {
+            "--shot" | "--shot-after" | "--look" | "--brightness" | "--hold" | "--cast" | "--walk-to" | "--aim" | "--say" | "--type" | "--npc" | "--chat" | "--quests" | "--pass" | "--champions" | "--effect" | "--size" | "--safe" | "--mouse" | "--mouse-script" | "--fingers" | "--screen" => {
                 it.next();
             }
             // Read by i18n (the language for this run).

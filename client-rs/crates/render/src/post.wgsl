@@ -20,7 +20,9 @@ struct Post {
     // HDR: SDR white in scRGB units (0: SDR), and how far past it the glow reaches.
     paper: f32,
     headroom: f32,
-    _pad: vec2<f32>,
+    // The world's brightness (1: as drawn).
+    bright: f32,
+    _pad: f32,
 };
 
 @group(0) @binding(0) var scene: texture_2d<f32>;
@@ -31,10 +33,26 @@ struct Post {
 
 // The glow at a pixel: a tight halo that hugs small bright things (shots, sparks), over a wide
 // soft one that big ones (lava, fire) cast round them.
+// A wide stretch of pale brightness is ground in daylight (sand, shallow water, snow), not a
+// light: it mustn't light itself and all that stands on it up to white. There only what is
+// brighter than what's round it glows (a shot over sand). Lava is as wide but strongly coloured.
 fn glow_at(uv: vec2<f32>) -> vec3<f32> {
     let near = textureSampleLevel(tight, scene_sampler, uv, 0.0).rgb;
     let wide = textureSampleLevel(bloom, scene_sampler, uv, 0.0).rgb;
-    return (near * 0.4 + wide * 0.7) * post.glow;
+    let hi = max(wide.r, max(wide.g, wide.b));
+    let sat = (hi - min(wide.r, min(wide.g, wide.b))) / max(hi, 0.001);
+    let day = smoothstep(0.08, 0.3, hi) * (1.0 - smoothstep(0.75, 0.9, sat));
+    let spark = mix(near, max(near - wide, vec3<f32>(0.0)), day);
+    return (spark * 0.4 + wide * 0.7 * (1.0 - day)) * post.glow;
+}
+
+// The player's brightness. Down, everything dims alike; up, the darks and middles lift while
+// white stays white, so nothing bright is blown out.
+fn brighten(c: vec3<f32>) -> vec3<f32> {
+    if (post.bright > 1.0) {
+        return pow(clamp(c, vec3<f32>(0.0), vec3<f32>(1.0)), vec3<f32>(1.0 / post.bright));
+    }
+    return c * post.bright;
 }
 
 struct VertexOut {
@@ -105,6 +123,10 @@ fn fs_main(in: VertexOut) -> @location(0) vec4<f32> {
         let d = (in.uv - 0.5) * vec2<f32>(1.0, post.texel.x / post.texel.y);
         c *= 1.0 - 0.18 * post.vivid * smoothstep(0.45, 0.85, length(d) * 1.2);
     }
+    // Not while blind: turning it up would show what blindness hides.
+    if (post.mode < 1.5 || post.mode > 2.5 || post.bright < 1.0) {
+        c = brighten(c);
+    }
     // With HDR the world leaves alpha 0, so `fs_hdr` knows where the interface covers it.
     return vec4<f32>(c, select(1.0, 0.0, post.paper > 0.0));
 }
@@ -160,7 +182,7 @@ fn fs_hdr(in: VertexOut) -> @location(0) vec4<f32> {
     var c = to_linear(f.rgb) * post.paper;
     if (post.glow > 0.0) {
         let b = glow_at(in.uv);
-        c += to_linear(min(b, vec3<f32>(1.0))) * post.paper * post.headroom * (1.0 - f.a);
+        c += to_linear(min(b, vec3<f32>(1.0)) * min(post.bright, 1.0)) * post.paper * post.headroom * (1.0 - f.a);
     }
     return vec4<f32>(c, 1.0);
 }

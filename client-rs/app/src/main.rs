@@ -631,8 +631,15 @@ fn look_arg() -> Option<(bool, bool)> {
     Some((value == "glow" || all, value == "vivid" || all))
 }
 
-fn look(glow: bool, vivid: bool) -> bsk_render::Look {
-    bsk_render::Look { glow: if glow { 1.0 } else { 0.0 }, vivid: if vivid { 1.0 } else { 0.0 } }
+/// `--brightness <percent>`: the world's brightness for this run, as `--look`.
+fn brightness_arg() -> Option<f32> {
+    let args: Vec<String> = std::env::args().collect();
+    let value = args.iter().position(|a| a == "--brightness").and_then(|i| args.get(i + 1))?;
+    value.parse::<f32>().ok().map(|p| (p / 100.0).clamp(options::BRIGHT_MIN, options::BRIGHT_MAX))
+}
+
+fn look(glow: bool, vivid: bool, bright: f32) -> bsk_render::Look {
+    bsk_render::Look { glow: if glow { 1.0 } else { 0.0 }, vivid: if vivid { 1.0 } else { 0.0 }, bright }
 }
 
 /// A chat line being typed, starting from `text` (TextBox's limit: 128 characters).
@@ -3212,7 +3219,7 @@ impl App {
         let Loaded { renderer, sprites, data, redrawer, fonts, text, .. } = &mut **loaded;
         renderer.set_vsync(!(self.settings.unlock_fps || self.bench.is_some()));
         let (glow, vivid) = look_arg().unwrap_or((self.settings.glow, self.settings.vivid));
-        renderer.set_look(look(glow, vivid));
+        renderer.set_look(look(glow, vivid, brightness_arg().unwrap_or(self.settings.brightness)));
         // HDR: SDR white where Windows puts it, and the glow up to twice as bright again.
         let hdr = self.settings.hdr.then(|| bsk_render::Hdr { paper: self.hdr_paper.unwrap_or(1.0), headroom: 2.0 });
         renderer.set_hdr(hdr);
@@ -4883,7 +4890,7 @@ impl App {
             }
             // `--look compare`: the same frame again with the look off, beside it.
             if std::env::args().any(|a| a == "compare") {
-                renderer.set_look(look(false, false));
+                renderer.set_look(look(false, false, 1.0));
                 renderer.capture_next_frame();
                 let _ = renderer.present(0x000000);
                 if let Some(plain) = renderer.take_capture() {

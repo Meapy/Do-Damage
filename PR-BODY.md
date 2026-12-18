@@ -22,6 +22,10 @@ Release 2.7.7: Realm 2 remade richer, with camps to find, and the Blademaster re
 - **Jackets:** what else a jacket does (its auras, the Realmforged coats' powers, Stolen Hours) comes with Thousand Cuts. The Jacket of Balance no longer teleports on its own: its Thousand Cuts carry you to them. New pictures for all ten.
 - **Looks:** the class is redrawn, with five Armoire skins: the Straw Hat Wanderer, the Oni Duelist, the Snow Fox and the Viper (200 gold), and the Asura of a Thousand Cuts (800), each with a quiet effect of its own.
 
+### Graphics
+- **Bright places aren't blown out any more:** the glow took wide bright ground (beach sand, shallow water, snow) for a light, so it lit itself and everything on it toward white, and HDR added that light a second time. Such ground keeps its colours now; lava, fire, spells and shots glow as before.
+- **World brightness:** a slider in Options, Graphics, from 50% to 150%. Down, the whole world dims; up, the dark parts lift and white stays white. The interface keeps its brightness.
+
 ### Fixes
 - **The Nexus no longer freezes** (a black screen on arrival) after a server hiccup catches a villager on a bridge.
 
@@ -93,6 +97,10 @@ Release 2.7.7: Realm 2 remade richer, with camps to find, and the Blademaster re
 ### The Nexus freeze
 - `NexusVillagers.cs`, since 2.3.9: after a long tick a villager skipped a bridge's steps, ended on no floor, and `FindPath` threw every tick, so the Nexus stopped updating until a restart. It now walks half a square at a time and a start with no ground finds no path. World server only.
 
+### The glow and the world's brightness
+- `post.wgsl`: `glow_at` (shared by the SDR and HDR passes) leaves out wide pale brightness, told by how bright and how strongly coloured the wide blur is, and there keeps only what is brighter than its surroundings; `brighten` applies the slider (multiplied below 100%, a gamma curve above; never brighter while blind). `Look.bright` in `crates/render`, `Settings.brightness` (`worldBrightness` in `settings.txt`), the `--brightness` test flag, the label in all ten languages.
+- Client only; nobody is disconnected. No Redis change.
+
 ## Checks
 - `Realm2CampTests`: every camp's monsters and scenery are in the data, five seeds have room for all eleven, each camp can be walked into, and the snapshot keeps them.
 - `Realm2LairTests`: on twelve seeds and sizes every land has both its lairs, dry, clear of the arena and open to walk into. `BehaviorStatesTests` checks every Realm 2 monster fires only shots it has.
@@ -103,4 +111,5 @@ Release 2.7.7: Realm 2 remade richer, with camps to find, and the Blademaster re
 - `DraconisTests`: every volley in the fights' tables fires a shot its monster has, every minion exists, and each dragon has its teleporter, statue, soul and loot. On an isolated stack: a statue broken by hand, Pyyr from waking to the way back, Nikao, Limoz and Feargus each in another kill order, the Ivory Wyvern to the golden hall, and a soul's loot bag for the one who fought its dragon. `TheElderLairHasEveryBossAsAnElder`: twice the health, every shot, loot, remains and behaviour. On the stack the four Elder dragons were each fought in another order, Pyyr and Limoz to the end, the Elder Wyvern in its own dungeon to its loot, remains and way out, and an Empowered Pyyr was raised (by command) in the lair. A relic used on the new remains wasn't tried. Not tried: a whole run by hand, with a group, or every one of the 24 orders.
 - `BeachzoneTests`: both maps match the world's numbers, every colour can be reached in time from anywhere on the floor, the conga stays on it and the Elder party has every guest. On an isolated stack: each game and the god's stages to his death, and the Elder and Empowered gods. Not played by a group; how hard it is for one isn't measured.
 - The Nexus freeze happened on the test stack; with the fix, the server was paused eleven times for four seconds without it coming back.
+- The glow: a beach and the Abyss of Demons' lava shot before and after on an isolated stack (the sand and water keep their colours, the lava is the same), the beach at 70% and 140%, and the options page in English, German and Russian. Not looked at on an HDR display, whose picture a `--shot` can't hold; it uses the same glow.
 - All server tests (899) and client tests (348) pass. A Realm 2 on the test stack costs about 0.3 ms of a 100 ms tick, and its monster count levels off as its lands fill.

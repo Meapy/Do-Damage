@@ -21,7 +21,8 @@ blurb: The controls, your stats, loot, potions, and what's at stake.
 | Middle mouse | Ping a spot for your party and guild |
 | <kbd>Enter</kbd> | Chat. <kbd>Tab</kbd> whispers, <kbd>G</kbd> guild chat, <kbd>P</kbd> party chat; the menu by the chat box picks what it shows |
 
-Every key can be changed in Options (<kbd>O</kbd>).
+Every key can be changed in Options (<kbd>O</kbd>). Its **Graphics** tab has **World brightness**, if
+the world is too bright or too dark for you, and switches for the glow, vivid colours and HDR.
 
 ### On a phone or tablet
 

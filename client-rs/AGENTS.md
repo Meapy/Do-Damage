@@ -217,6 +217,7 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--touch` | Play by touch: the touch controls, the phone layout (a window under 560 pixels tall at 100% scaling), the Touch tab, the window's touches as fingers |
 | `--fingers "down@ms:id:x,y;move@ms:id:x,y;up@ms:id:x,y"` | With `--touch`: fingers on the screen, timed as `--mouse-script` is, at the `--shot` picture's pixels (not `--size`'s) |
 | `--look off\|glow\|vivid\|all` | The glow and colours for this run, whatever the options say |
+| `--brightness <percent>` | The world's brightness for this run (50 to 150), whatever the options say |
 | `--lang <code>` | Use that language for this run |
 | `--walk-to x,y[;x,y...]` | Walk to world positions in turn |
 | `--hold <key>:<ms>` | Hold keys in turn, from the first world joined: `w a s d q e r o z 0 1`-`8 space hp mp`, `f` fires toward `--aim`, `i` toggles autofire, `-` waits |
@@ -257,6 +258,9 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   picture is past the end of its sheet, or the sheet isn't in the manifest): after new art, look for
   the monsters themselves in a `--shot`. In `tools/gen_rs_manifest.py` an animated sheet's last two
   sizes are one character's block (56x8 for a row of 8x8), not the whole sheet's.
+- **A `--shot` that opens black** may be 1x1 pixels: the window had no size then (seen when a client
+  started the moment the last one quit). Check the picture's size, leave 5 s between runs and take
+  it again.
 - **Window size changes from run to run** (1280x800 without `--size`; `--size 1280x720` gave
   2560x1369 once and 1024x576 on a scaled display): take a `--shot` first and read `--mouse` and
   `--mouse-script` positions off that run's size, or the aim lands off the floor. An ability aimed
