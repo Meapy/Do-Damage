@@ -67,6 +67,8 @@ namespace WorldServer.logic.behaviors
             }
 
             entity.SummonedBy(host);
+
+            entity.Summoner = host;
             host.World.EnterWorld(entity);
             m.Alive.Add(entity);
             m.Wait = _coolDown.Next(Random);

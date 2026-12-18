@@ -55,6 +55,9 @@ namespace WorldServer.core.objects
         // of something it brought in: its attacks are softened with theirs (DamageEvent).
         public bool DamageEventSummon { get; private set; }
 
+        /// <summary>The monster whose Spawn, SpawnRing or KeepMinions brought this in (MinionsLeaveWithMe).</summary>
+        public Entity Summoner;
+
         public void SummonedBy(Entity host)
         {
             DamageEventSummon = host.DamageEventSummon || GameServer.DamageEvent.Names(host.ObjectType);

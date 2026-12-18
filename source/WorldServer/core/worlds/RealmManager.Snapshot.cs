@@ -70,6 +70,7 @@ namespace WorldServer.core.worlds
                 return;
             }
             AdoptHelpers(s.Helped);
+            AdoptOpened(s.Opened);
             if (s.Events <= _EventCount && s.Bonus <= _bonus)
                 return;
             _EventCount = Math.Max(_EventCount, s.Events);

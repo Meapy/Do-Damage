@@ -458,7 +458,7 @@ impl Particles {
             look::CURE => match kind % 4 {
                 1 => {
                     let (cx, cy) = on.unwrap_or((x, y));
-                    let n = ((kind / 4) as u8).min(2);
+                    let n = (kind / 4).min(2) as u8;
                     self.realms.retain(|l| !(l.kind == Kind::Ailment && l.follow == Some(id)));
                     self.realm(Kind::Ailment, now, ms.max(400), (cx, cy), (cx, cy), Some(id), None, r.max(0.5), AILMENTS[n as usize], n, 0.0);
                     self.puffs(cx, cy, 6, &[AILMENTS[n as usize], BREW[1], mix(AILMENTS[n as usize], WHITE, 0.4)], 170.0, 0.35, 0.8, 600, 0);
@@ -483,7 +483,7 @@ impl Particles {
                 }
                 4 => {
                     let to = on.unwrap_or((x - 2.0, y));
-                    let n = ((kind / 8) as u8).clamp(1, 8);
+                    let n = (kind / 8).clamp(1, 8) as u8;
                     self.realm(Kind::Sweet, now, ms.max(250), (x, y), to, None, Some(id), 0.0, color, n, 0.0);
                 }
                 again => {
@@ -501,7 +501,7 @@ impl Particles {
                     self.beam_fires(x, y, r.max(2.0), heading, ms.max(300), now);
                 }
                 2 => {
-                    self.realm(Kind::Shock, now, ms.max(400), (x, y), (x, y), None, None, r.max(1.5), color, ((kind / 4) as u8).min(3), 0.0);
+                    self.realm(Kind::Shock, now, ms.max(400), (x, y), (x, y), None, None, r.max(1.5), color, (kind / 4).min(3) as u8, 0.0);
                     self.shock(x, y, r.max(1.5), now);
                 }
                 _ => {

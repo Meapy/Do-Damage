@@ -25,6 +25,7 @@ Outputs (generated, don't edit):
   the client's custom/images, registered for the Rust client by tools/gen_rs_manifest.py.
 Type codes are kept stable in tools/realm2/types.json. Needs Pillow.
 """
+import glob
 import json
 import math
 import os
@@ -1219,8 +1220,15 @@ def build(preview=None):
         objects.append(o)
 
     # solid scenery, painted floors, and what fills the tiles round a big model
-    for part in (camp_scenery, guards32, land_scenery, land_scenery2):
+    parts = (camp_scenery, guards32, land_scenery, land_scenery2)
+    for part in parts:
         objects += solid_scenery(types, (models128, floors128), part.MODELS, part.FLOORS)
+    # an OBJ no model writes any more would still be listed and loaded (gen_rs_manifest.py)
+    files = [model_file(name) for part in parts for name in part.MODELS]
+    assert len(set(files)) == len(files), "two models write the same OBJ file"
+    for old in glob.glob(os.path.join(MODELS_DIR, "realm2*.obj")):
+        if os.path.basename(old) not in files:
+            os.remove(old)
     o = ET.Element("Object", {"type": types.get("objects", BLOCKER), "id": BLOCKER})
     sub(o, "Class", "GameObject")
     texture(o, ENV8[0], env8.add(Image.new("RGBA", (8, 8), (0, 0, 0, 0))))

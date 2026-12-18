@@ -116,20 +116,51 @@ fn shade_with(normal: [f64; 3], contrast: f64) -> f32 {
 /// view, and the outline of all of them filled. Drawn before anything stands on the ground.
 fn draw_model_shadow(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &ObjectDesc, model: &Model, alpha: f32) {
     let cam = scene.camera;
-    let (s, c) = desc.rotation.to_radians().sin_cos();
+    let hull = shadow_hull(model, desc.rotation);
+    if hull.len() < 3 {
+        return;
+    }
+    let white = renderer.white();
+    // on stacked floors, on its floor's ground
+    let base = if scene.world.levels.is_some() { obj.z } else { 0.0 };
+    let tint = Tint::color(0x0A0612, alpha);
+    let first = cam.to_screen(obj.x + hull[0][0], obj.y + hull[0][1], base);
+    let mut last = cam.to_screen(obj.x + hull[1][0], obj.y + hull[1][1], base);
+    for p in &hull[2..] {
+        let next = cam.to_screen(obj.x + p[0], obj.y + p[1], base);
+        renderer.triangle(white, [first, last, next], [[0.5, 0.5]; 3], tint);
+        last = next;
+    }
+}
+
+thread_local! {
+    /// Each model's shadow outline at each turn it's placed at (`shadow_hull`), by its vertex
+    /// list's address (models live as long as the game data) and the turn.
+    static SHADOW_HULLS: std::cell::RefCell<std::collections::HashMap<(usize, u32), std::rc::Rc<Vec<[f64; 2]>>>> =
+        Default::default();
+}
+
+/// The outline of a model's shadow around its own spot, turned `rotation` degrees: worked out
+/// once, as the models never change.
+fn shadow_hull(model: &Model, rotation: f64) -> std::rc::Rc<Vec<[f64; 2]>> {
+    let key = (model.vertices.as_ptr() as usize, (rotation as f32).to_bits());
+    if let Some(h) = SHADOW_HULLS.with(|m| m.borrow().get(&key).cloned()) {
+        return h;
+    }
+    let (s, c) = rotation.to_radians().sin_cos();
     let mut pts: Vec<[f64; 2]> = model
         .vertices
         .iter()
         .map(|(p, _)| {
             let (x, y) = (p[0] * c - p[1] * s, p[0] * s + p[1] * c);
-            [obj.x + x - p[2] * 0.42, obj.y + y + p[2] * 0.3]
+            [x - p[2] * 0.42, y + p[2] * 0.3]
         })
         .collect();
     // the convex hull (monotone chain)
     pts.sort_by(|a, b| a[0].total_cmp(&b[0]).then(a[1].total_cmp(&b[1])));
     pts.dedup_by(|a, b| (a[0] - b[0]).abs() < 1e-6 && (a[1] - b[1]).abs() < 1e-6);
     if pts.len() < 3 {
-        return;
+        pts.clear();
     }
     let cross = |o: [f64; 2], a: [f64; 2], b: [f64; 2]| (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
     let mut hull: Vec<[f64; 2]> = Vec::new();
@@ -144,14 +175,9 @@ fn draw_model_shadow(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc
         }
         hull.pop();
     }
-    let white = renderer.white();
-    // on stacked floors, on its floor's ground
-    let base = if scene.world.levels.is_some() { obj.z } else { 0.0 };
-    let screen: Vec<[f32; 2]> = hull.iter().map(|p| cam.to_screen(p[0], p[1], base)).collect();
-    let tint = Tint::color(0x0A0612, alpha);
-    for k in 1..screen.len().saturating_sub(1) {
-        renderer.triangle(white, [screen[0], screen[k], screen[k + 1]], [[0.5, 0.5]; 3], tint);
-    }
+    let hull = std::rc::Rc::new(hull);
+    SHADOW_HULLS.with(|m| m.borrow_mut().insert(key, hull.clone()));
+    hull
 }
 
 /// `Plane3D.computeNormalVec` for a face given by its first three corners.
@@ -2177,15 +2203,16 @@ fn draw_model(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &Obje
     let (s, c) = desc.rotation.to_radians().sin_cos();
     // on stacked floors, up on its floor
     let base = if scene.world.levels.is_some() { obj.z } else { 0.0 };
-    let world: Vec<[f64; 3]> = model
-        .vertices
-        .iter()
-        .map(|(p, _)| [p[0] * c - p[1] * s + obj.x, p[0] * s + p[1] * c + obj.y, p[2] + base])
-        .collect();
-    let screen: Vec<[f32; 2]> = world.iter().map(|p| cam.to_screen(p[0], p[1], p[2])).collect();
+    // (into buffers kept between models and frames: every model on screen is drawn each frame)
+    let (mut world, mut screen, mut order) = MODEL_SCRATCH.with(|b| b.take());
+    world.clear();
+    world.extend(model.vertices.iter().map(|(p, _)| [p[0] * c - p[1] * s + obj.x, p[0] * s + p[1] * c + obj.y, p[2] + base]));
+    screen.clear();
+    screen.extend(world.iter().map(|p| cam.to_screen(p[0], p[1], p[2])));
     // `<ModelDepthSort/>`: back to front for this view, for a model whose parts overlap at the
     // same heights (the White Star Monument's statue); otherwise lowest first, as the model sorts
-    let mut order: Vec<&ModelFace> = model.faces.iter().collect();
+    order.clear();
+    order.extend(0..model.faces.len());
     if desc.xml.has("ModelDepthSort") {
         let near = |f: &ModelFace| {
             let n = f.indices.len() as f64;
@@ -2198,9 +2225,10 @@ fn draw_model(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &Obje
             // toward the viewer: down the screen on the ground, and up
             -x / n * cam.sin + y / n * cam.cos + z / n
         };
-        order.sort_by(|a, b| near(a).total_cmp(&near(b)));
+        order.sort_by(|&a, &b| near(&model.faces[a]).total_cmp(&near(&model.faces[b])));
     }
-    for face in order {
+    for &f in &order {
+        let face = &model.faces[f];
         let ix = &face.indices;
         let (i0, i1, il) = (ix[0], ix[1], ix[ix.len() - 1]);
         let (u, v) = (sub(screen[i1], screen[i0]), sub(screen[il], screen[i0]));
@@ -2228,6 +2256,12 @@ fn draw_model(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &Obje
             renderer.triangle(src, [screen[i0], screen[a], screen[b]], [uv(i0), uv(a), uv(b)], tint);
         }
     }
+    MODEL_SCRATCH.with(|b| b.replace((world, screen, order)));
+}
+
+thread_local! {
+    /// `draw_model`'s working buffers: corners in the world, on the screen, and the faces' order.
+    static MODEL_SCRATCH: std::cell::RefCell<(Vec<[f64; 3]>, Vec<[f32; 2]>, Vec<usize>)> = Default::default();
 }
 
 /// `ConnectedObject.draw`: the faces for the shape the CONNECT stat gives, turned to fit. Faces

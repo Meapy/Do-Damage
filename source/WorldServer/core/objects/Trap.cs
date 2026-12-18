@@ -85,7 +85,9 @@ namespace WorldServer.core.objects
             var caught = 0;
             this.AOE(radius, false, enemy =>
             {
-                caught++;
+                // (what can't be hurt isn't caught: a pumpkin patch, a spilt cure)
+                if (enemy.ObjectDesc.Enemy && !enemy.HasConditionEffect(ConditionEffectIndex.Invincible) && !enemy.HasConditionEffect(ConditionEffectIndex.Invulnerable))
+                    caught++;
                 (enemy as Enemy).Damage(player, ref time, dmg, false, false, new ConditionEffect(effect, duration));
             });
             Sprung?.Invoke(new Position(X, Y), caught);

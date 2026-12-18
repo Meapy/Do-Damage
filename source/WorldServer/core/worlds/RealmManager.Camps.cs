@@ -37,6 +37,8 @@ namespace WorldServer.core.worlds
         private const int CampAgainMs = 4 * 60000;      // at most one this often
 
         private readonly List<Camp> _camps = new List<Camp>();
+        private readonly Queue<Realm2Camp> _campQueue = new Queue<Realm2Camp>();  // still to set out, a couple a tick
+        private const int CampsATick = 2;
         private bool _campsPlaced;
         private long _lastCamp, _lastSealed;
         private HashSet<string> _opened;                // the sealed waystones opened, by key; null: none set out yet
@@ -46,23 +48,26 @@ namespace WorldServer.core.worlds
         {
             if (DisableSpawning)
                 return;
-            if (!_campsPlaced)
-            {
-                _campsPlaced = true;
-                _lastCamp = _now;
-                foreach (var kind in Realm2Camps.Fresh(Random.Shared))
-                    PlaceCamp(kind);
-            }
-
             _camps.RemoveAll(c => !c.Standing);
+            // the sealed waystones first: they want the most room (far from each other and every camp)
             if (_opened == null || _now - _lastSealed >= CampAgainMs)
             {
                 _opened ??= new HashSet<string>();
                 _lastSealed = _now;
                 foreach (var kind in Realm2Camps.Waystones)
-                    if (!_opened.Contains(kind.Key) && _camps.All(c => c.Kind != kind))
-                        PlaceCamp(kind);
+                    if (!_opened.Contains(kind.Key) && _camps.All(c => c.Kind != kind) && !_campQueue.Contains(kind))
+                        _campQueue.Enqueue(kind);
             }
+            if (!_campsPlaced)
+            {
+                _campsPlaced = true;
+                _lastCamp = _now;
+                foreach (var kind in Realm2Camps.Fresh(Random.Shared))
+                    _campQueue.Enqueue(kind);
+            }
+            // a few a tick: finding each a site can take a while
+            for (var n = 0; n < CampsATick && _campQueue.Count > 0; n++)
+                PlaceCamp(_campQueue.Dequeue());
             foreach (var camp in _camps.Where(c => !c.Found))
                 foreach (var player in World.Players.Values)
                     if (player.DistTo(camp.At.X, camp.At.Y) < CampFoundAt)
@@ -71,11 +76,11 @@ namespace WorldServer.core.worlds
                         _snapshotDirty = true;
                         player.SendInfo(camp.Kind.Seals == null
                             ? $"You've come upon {camp.Kind.Name}! It's on the realm's map now."
-                            : $"You've come upon {camp.Kind.Name}, guarding a sealed waystone! Beat them to open it for everyone.");
+                            : $"You've come upon {camp.Kind.Name}, guarding a sealed waystone! Defeat the guardian to open it for everyone.");
                         break;
                     }
 
-            if (_camps.Count(c => c.Kind.Seals == null) < CampsLow && _now - _lastCamp >= CampAgainMs)
+            if (_campQueue.Count == 0 && _camps.Count(c => c.Kind.Seals == null) < CampsLow && _now - _lastCamp >= CampAgainMs)
             {
                 _lastCamp = _now;
                 var standing = _camps.Select(c => c.Kind).ToHashSet();
@@ -87,9 +92,9 @@ namespace WorldServer.core.worlds
 
         private Camp PlaceCamp(Realm2Camp kind)
         {
-            var taken = _camps.Select(c => c.At).Concat(Beacons().Select(b => new IntPoint((int)b.X, (int)b.Y))).ToList();
-            var ways = kind.Seals == null ? null : _camps.Where(c => c.Kind.Seals != null).Select(c => c.At)
-                .Concat(Beacons().Select(b => new IntPoint((int)b.X, (int)b.Y))).ToList();
+            var beacons = Beacons().Select(b => new IntPoint((int)b.X, (int)b.Y)).ToList();
+            var taken = _camps.Select(c => c.At).Concat(beacons).ToList();
+            var ways = kind.Seals == null ? null : _camps.Where(c => c.Kind.Seals != null).Select(c => c.At).Concat(beacons).ToList();
             var apart = World.Enemies.Values.Where(e => e.ObjectDesc.IdName is "Mysterious Crystal").ToList();
             var at = Realm2Camps.Site(Layout, kind, DryGround, taken, Random.Shared,
                 (x, y) => !World.AnyPlayerNearby(x, y, kind.Radius + 20) && apart.All(e => e.DistTo(x, y) > 24)
@@ -123,7 +128,11 @@ namespace WorldServer.core.worlds
             var aside = kind.Followers.Any(f => f.X == 0 && Math.Abs(f.Y) < 3) ? 3f : 0f;
             camp.Boss = Place(kind.Boss, at.X + 0.5f, at.Y + 0.5f + aside) as Enemy;
             if (camp.Boss == null)
+            {
+                foreach (var other in camp.Others)
+                    World.LeaveWorld(other);
                 return null;
+            }
             _camps.Add(camp);
             _snapshotDirty = true;
             return camp;
@@ -134,9 +143,9 @@ namespace WorldServer.core.worlds
 
         // PickSite: whether a land here would rise over a camp someone is fighting, or stands at
         private bool OverBusyCamp(int x, int y, double reach) => _camps.Any(c =>
-            c.Standing && Realm2Canvas.Dist(c.At, x, y) < reach + c.Kind.Radius
-            && World.Players.Values.Any(p => p.DistTo(c.At.X, c.At.Y) < c.Kind.Radius + 22)
-            || CampBusy(c) && Realm2Canvas.Dist(c.At, x, y) < reach + c.Kind.Radius && World.Players.Values.Any(p => p.DistTo(c.At.X, c.At.Y) < 60));
+            Realm2Canvas.Dist(c.At, x, y) < reach + c.Kind.Radius
+            && (c.Standing && World.Players.Values.Any(p => p.DistTo(c.At.X, c.At.Y) < c.Kind.Radius + 22)
+                || CampBusy(c) && World.Players.Values.Any(p => p.DistTo(c.At.X, c.At.Y) < 60)));
 
         // DrawLand: the camps a new land lies over go, with everyone in them
         private void ClearCampsUnder(HashSet<IntPoint> land)
@@ -149,6 +158,7 @@ namespace WorldServer.core.worlds
                 if (!under && !land.Contains(camp.At))
                     continue;
                 _camps.Remove(camp);
+                _snapshotDirty = true;
                 foreach (var e in camp.Others.Append(camp.Boss).Where(e => e != null && e.World == World))
                     World.LeaveWorld(e);
             }
@@ -168,25 +178,54 @@ namespace WorldServer.core.worlds
                 return true;
             }
             AddBonus(CampWorth, 20000);
-            var name = camp.Kind.Name;
-            RealmBroadcast($"{char.ToUpperInvariant(name[0])}{name[1..]} has been cleared!");
+            RealmBroadcast($"{CampTitle(camp)} is no more!");
             SendEventLists();
             return true;
         }
 
         // a guardian fell: the chains come off its waystone, and it's worth more than a camp
-        private void OpenSealed(Camp camp)
+        // (`adopted`: it fell on the other server, which counted it, Adopt)
+        private void OpenSealed(Camp camp, bool adopted = false)
         {
             _opened ??= new HashSet<string>();
             _opened.Add(camp.Kind.Key);
             foreach (var e in camp.Others.Where(e => e.World == World))
                 World.LeaveWorld(e);
             PlaceBeacon(camp.At, Layout.AreaAt(camp.At.X, camp.At.Y), false, camp.Kind.Seals);
-            var name = camp.Kind.Name;
-            RealmBroadcast($"{char.ToUpperInvariant(name[0])}{name[1..]} has fallen, and their waystone is open! Teleport to it from the events list, and rest beside it to heal.");
+            _snapshotDirty = true;
+            if (adopted)
+            {
+                SendEventLists();
+                return;
+            }
+            RealmBroadcast($"{CampTitle(camp)} has fallen, and their waystone is open! Teleport to it from the events list, and rest beside it to heal.");
             AddBonus(GuardianWorth, 25000);
             SendEventLists();
         }
+
+        // the sealed waystones the other server opened (Adopt): open here too, without counting them again
+        private void AdoptOpened(IEnumerable<string> opened)
+        {
+            if (Layout == null || opened == null)
+                return;
+            foreach (var key in opened)
+            {
+                if (_opened?.Contains(key) == true)
+                    continue;
+                var camp = _camps.FirstOrDefault(c => c.Kind.Key == key && c.Kind.Seals != null);
+                if (camp == null)
+                {
+                    (_opened ??= new HashSet<string>()).Add(key);
+                    continue;
+                }
+                _camps.Remove(camp);
+                OpenSealed(camp, true);
+            }
+        }
+
+        // the camps standing, for /realm2 and its status line
+        private string CampsStatus() =>
+            string.Join(", ", _camps.Select(c => $"{c.Kind.Key} ({c.At.X}, {c.At.Y}){(c.Found ? "" : " not found")}"));
 
         private static string CampTitle(Camp camp) => camp.Kind.Name.StartsWith("the ") ? "The " + camp.Kind.Name[4..] : camp.Kind.Name;
 
@@ -197,13 +236,15 @@ namespace WorldServer.core.worlds
         public (string Says, IntPoint? At, int Radius) FindCamp(string what)
         {
             if (string.IsNullOrEmpty(what))
-                return ("Camps: " + string.Join(", ", _camps.Select(c => $"{c.Kind.Key} ({c.At.X}, {c.At.Y}){(c.Found ? "" : " not found")}")), null, 0);
+                return ("Camps: " + CampsStatus(), null, 0);
             var w = what.ToLowerInvariant();
             var kind = Realm2Camps.All.Concat(Realm2Camps.Waystones).FirstOrDefault(k => k.Key.StartsWith(w) || k.Name.ToLowerInvariant().Contains(w));
             if (kind == null)
                 return ($"No camp '{what}': " + string.Join(", ", Realm2Camps.All.Concat(Realm2Camps.Waystones).Select(k => k.Key)), null, 0);
             if (kind.Seals != null && Beacons().FirstOrDefault(b => string.Equals(b.Name, kind.Seals, StringComparison.OrdinalIgnoreCase)) is Entity open)
                 return ($"{open.Name}, open", new IntPoint((int)open.X, (int)open.Y), kind.Radius);
+            if (kind.Seals != null && _opened?.Contains(kind.Key) == true)
+                return ($"{kind.Name}'s waystone is open already.", null, 0);
             var camp = _camps.FirstOrDefault(c => c.Kind == kind && c.Standing) ?? PlaceCamp(kind);
             return camp == null ? ($"Nowhere fits {kind.Name}.", null, 0) : (kind.Name, camp.At, kind.Radius);
         }

@@ -49,6 +49,7 @@ namespace WorldServer.logic
         // the Tesseract thinks in squares: its marks fall on the corners of one square after another
         .Init("R2 Tesseract",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Turning", "A SHAPE STANDS IN MY SHAPE.", "YOU HAVE ONLY THREE SIDES. PITIFUL."),
                 new State("Whole",
                     new HpLessTransition(0.5, "Folding in"),
@@ -121,6 +122,7 @@ namespace WorldServer.logic
         // the Eye draws its star on the ground; shut, it can't be hurt, and others look for it
         .Init("R2 Eye of the Pentagram",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Open", "Ah. You came to be seen."),
                 new State("Watching",
                     new HpLessTransition(0.4, "Weeping blood"),
@@ -139,7 +141,7 @@ namespace WorldServer.logic
                     new State("Shut",
                         new Taunt(0.5, "My little ones will look for me.", "I can see you with my eyes closed.") { Chat = false },
                         R2Shielded(),
-                        new Spawn("R2 Eye Swarmer", maxChildren: 4, initialSpawn: 1, coolDown: 9000, givesNoXp: false),
+                        new KeepMinions("R2 Eye Swarmer", 4, 4500),
                         new Shoot(13, 10, projectileIndex: 0, coolDown: 1200),
                         new TimedTransition(2600, "Open")
                         )
@@ -159,6 +161,7 @@ namespace WorldServer.logic
         // the Elder Watcher's gaze sweeps from side to side; its stalks look everywhere else
         .Init("R2 Elder Watcher",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Gaze", "Let me look at you. Let me look and look.", "I was old when the dark was young."),
                 new State("Lidded",
                     new HpLessTransition(0.5, "Every eye"),
@@ -177,7 +180,7 @@ namespace WorldServer.logic
                     new State("Blinking",
                         R2Shy(0.6, 6),
                         new Shoot(13, 3, shootAngle: 25, projectileIndex: 1, coolDown: 1400),
-                        new Spawn("R2 Floating Eye", maxChildren: 3, initialSpawn: 0, coolDown: 3500, givesNoXp: false),
+                        new KeepMinions("R2 Floating Eye", 3, 1750),
                         new BombPattern(1, new[] { 0.0 }, 2.2, 120, 0xFFB030E0, coolDown: 1200, delayMs: 1100, aimed: true),
                         new TimedTransition(3600, "Gaze")
                         )
@@ -199,6 +202,7 @@ namespace WorldServer.logic
         // the Captain still gives his orders: a spear drill in lanes, then a guard round him to be broken
         .Init("R2 Sentry Captain",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Drill", "Who goes there? Nobody has gone there in a thousand years."),
                 new State("On duty",
                     new HpLessTransition(0.5, "Call the guard"),
@@ -243,6 +247,7 @@ namespace WorldServer.logic
         // the Warlord's flail: a long swing with a tail of shots, then the head comes down
         .Init("R2 Forgotten Warlord",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Swing", "You know my name? ...No. No one does."),
                 new State("Warring",
                     new HpLessTransition(0.35, "Last stand"),
@@ -272,7 +277,7 @@ namespace WorldServer.logic
                     new ShootTurning(12, 3, 120, 1, turn: 21, coolDown: 300),
                     new Shoot(13, 10, projectileIndex: 0, rotateAngle: 9, coolDown: 1300),
                     new BombPattern(1, new[] { 0.0 }, 2.8, 150, 0xFFC060FF, coolDown: 2400, delayMs: 1100, aimed: true),
-                    new Spawn("R2 Lost Sentry", maxChildren: 2, initialSpawn: 0, coolDown: 12000, givesNoXp: false)
+                    new KeepMinions("R2 Lost Sentry", 2, 6000)
                     ),
                 new DropPortalOnDeath("Haunted Cemetery Portal", 0.3)
                 ),
@@ -369,6 +374,7 @@ namespace WorldServer.logic
         // the Quartermaster throws the stores at you; his guns fire along the shore from both sides
         .Init("R2 Phantom Quartermaster",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Inventory", "One hundred kegs of shot. Ninety-nine, in a moment."),
                 new State("Counting",
                     new HpLessTransition(0.4, "Everything must go"),
@@ -388,8 +394,8 @@ namespace WorldServer.logic
                         ),
                     new State("All hands",
                         R2Shy(0.7, 6),
-                        new Spawn("R2 Drowned Buccaneer", maxChildren: 2, initialSpawn: 1, coolDown: 9000, givesNoXp: false),
-                        new Spawn("R2 Spectral Gull", maxChildren: 2, initialSpawn: 1, coolDown: 9000, givesNoXp: false),
+                        new KeepMinions("R2 Drowned Buccaneer", 2, 4500),
+                        new KeepMinions("R2 Spectral Gull", 2, 4500),
                         new Shoot(13, 8, projectileIndex: 0, rotateAngle: 20, coolDown: 1200),
                         new TimedTransition(3600, "Inventory")
                         )
@@ -447,6 +453,7 @@ namespace WorldServer.logic
         // the Pharaoh rules by the sun's hours: morning's rays, noon's judgement, then no sun at all
         .Init("R2 Tomb Sentinel",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Morning", "Who disturbs the tomb? Kneel, and I may only bury you."),
                 new State("Reign",
                     new HpLessTransition(0.4, "Sunset"),
@@ -469,7 +476,7 @@ namespace WorldServer.logic
                         new Flash(0xF8D048, 0.3, 5),
                         new Starfall(Starfall.Area.Players, 13, 2.4, 130, new Cooldown(1100, 200), color: 0xFFF8B030, fillMs: 1100),
                         new Shoot(14, 14, projectileIndex: 0, rotateAngle: 13, coolDown: 1300),
-                        new Spawn("R2 Scarab", maxChildren: 4, initialSpawn: 0.5, coolDown: 3000, givesNoXp: false),
+                        new KeepMinions("R2 Scarab", 4, 1500),
                         new TimedTransition(4500, "Morning")
                         )
                     ),
@@ -535,6 +542,7 @@ namespace WorldServer.logic
         // the Keeper's fires spread out from him in rings; his wisps keep him whole
         .Init("R2 Shrine Keeper",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Rite", "The shrine is hungry. How good of you to come."),
                 new State("Keeping",
                     new HpLessTransition(0.35, "The shrine's hunger"),
@@ -542,7 +550,7 @@ namespace WorldServer.logic
                         R2Shy(0.5, 6),
                         new Shoot(13, 5, shootAngle: 15, projectileIndex: 0, predictive: 0.3, coolDown: 1200),
                         new ShootTurning(13, 4, 90, 1, turn: 17, coolDown: 480),
-                        new Spawn("R2 Skull Wisp", maxChildren: 3, initialSpawn: 0, coolDown: 4000, givesNoXp: false),
+                        new KeepMinions("R2 Skull Wisp", 3, 2000),
                         new TimedTransition(6000, "Pyre")
                         ),
                     new State("Pyre",
@@ -665,6 +673,7 @@ namespace WorldServer.logic
         // the Golem is slow, and the garden moves round it: stone in lanes, then a quake
         .Init("R2 Jade Golem",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Standing", "*moss falls off a fist*"),
                 new State("Carved",
                     new HpLessTransition(0.4, "Gold seams"),
@@ -681,7 +690,7 @@ namespace WorldServer.logic
                         R2Wave(0, 5, 2.4, 1.6, 130, 0xFF44BC80, 2600, 30),
                         R2Wave(1, 9, 4.8, 1.6, 130, 0xFF44BC80, 2600, 20),
                         R2Wave(2, 13, 7.2, 1.6, 130, 0xFF44BC80, 2600, 14),
-                        new Spawn("R2 Lantern Wisp", maxChildren: 2, initialSpawn: 0, coolDown: 2000, givesNoXp: false),
+                        new KeepMinions("R2 Lantern Wisp", 2, 1500),
                         new TimedTransition(5200, "Standing")
                         )
                     ),
@@ -701,6 +710,7 @@ namespace WorldServer.logic
         // the Matriarch strafes, lands to breathe across you, and calls her young
         .Init("R2 Wyrm Matriarch",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Strafing", "You smell like somebody who touches eggs."),
                 new State("Aloft",
                     new HpLessTransition(0.4, "Inferno"),
@@ -724,7 +734,7 @@ namespace WorldServer.logic
                     new State("Nesting",
                         new Taunt(0.6, "Children! Dinner has come to us!"),
                         R2Round(0.7, 5),
-                        new Spawn("R2 Drakeling", maxChildren: 3, initialSpawn: 1, coolDown: 9000, givesNoXp: false),
+                        new KeepMinions("R2 Drakeling", 3, 4500),
                         new Shoot(13, 12, projectileIndex: 2, rotateAngle: 15, coolDown: 1200),
                         new TimedTransition(3000, "Strafing")
                         )
@@ -778,6 +788,7 @@ namespace WorldServer.logic
         // the Archmage reads from a different book each time, and steps away between them
         .Init("R2 Forgotten Archmage",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("The violet book", "Shh. I have nearly finished the chapter."),
                 new State("Reading",
                     new HpLessTransition(0.4, "Every book at once"),
@@ -799,7 +810,7 @@ namespace WorldServer.logic
                         R2Shy(0.5, 6),
                         new ShootFormation(14, 3, R2Wall(2, 0), 2, coolDown: 1500, rotateAngle: 20),
                         new Shoot(12, 2, shootAngle: 12, projectileIndex: 1, predictive: 0.5, coolDown: 1500),
-                        new Spawn("R2 Soul Lantern", maxChildren: 2, initialSpawn: 0, coolDown: 2500, givesNoXp: false),
+                        new KeepMinions("R2 Soul Lantern", 2, 1500),
                         new TimedTransition(4800, "The violet book")
                         )
                     ),
@@ -818,6 +829,7 @@ namespace WorldServer.logic
         // the Champion's sword lights up a lane before he cuts down it
         .Init("R2 King's Champion",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Salute", "There is no king. There is still a champion."),
                 new State("Dueling",
                     new HpLessTransition(0.45, "The king's oath"),
@@ -866,6 +878,7 @@ namespace WorldServer.logic
         // the Guard's lance: straight through you and out the other side, a hedge of stings behind him
         .Init("R2 Royal Guard Bee",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("On guard", "Halt! Name, flower and busyness!"),
                 new State("Buzzing",
                     new HpLessTransition(0.4, "For the hive"),
@@ -894,7 +907,7 @@ namespace WorldServer.logic
                         ),
                     new State("Muster",
                         R2Still(),
-                        new Spawn("R2 Worker Bee", maxChildren: 4, initialSpawn: 0.75, coolDown: 4000, givesNoXp: false),
+                        new KeepMinions("R2 Worker Bee", 4, 2000),
                         new ShootTurning(13, 6, 60, 2, turn: 12, coolDown: 500),
                         new TimedTransition(3000, "On guard")
                         )
@@ -920,6 +933,7 @@ namespace WorldServer.logic
         // the Queen builds: her marks make a comb, cell by cell, and her drones come out of it
         .Init("R2 Hornet Queen",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Court", "One does not simply WALK into one's hive."),
                 new State("Holding court",
                     new HpLessTransition(0.4, "Fury"),
@@ -940,8 +954,8 @@ namespace WorldServer.logic
                     new State("Swarm",
                         new Taunt(0.6, "Bzzzz... protect your queen!", "Drones! EARN YOUR HONEY!"),
                         R2Round(0.9, 6),
-                        new Spawn("R2 Hornet Drone", maxChildren: 2, initialSpawn: 1, coolDown: 9000, givesNoXp: false),
-                        new Spawn("R2 Worker Bee", maxChildren: 4, initialSpawn: 0.5, coolDown: 1500, givesNoXp: false),
+                        new KeepMinions("R2 Hornet Drone", 2, 4500),
+                        new KeepMinions("R2 Worker Bee", 4, 1500),
                         new Shoot(13, 12, projectileIndex: 1, coolDown: 1200),
                         new TimedTransition(3200, "Court")
                         )
@@ -963,6 +977,7 @@ namespace WorldServer.logic
         // the Bandit King is never where you swung: smoke, then both blades
         .Init("R2 Bandit King",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Two blades", "Welcome to my bazaar! Everything is for sale. Except me. And that's a LIE."),
                 new State("Dealing",
                     new HpLessTransition(0.35, "Not the crown"),
@@ -990,7 +1005,7 @@ namespace WorldServer.logic
                         new Flash(0xD8A020, 0.2, 3),
                         new Prioritize(new StayCloseToSpawn(2, 13), new Charge(2.9, 13, coolDown: 800)),
                         new Shoot(8, 8, projectileIndex: 0, coolDown: 800),
-                        new Spawn("R2 Cutpurse", maxChildren: 2, initialSpawn: 0.5, coolDown: 12000, givesNoXp: false),
+                        new KeepMinions("R2 Cutpurse", 2, 6000),
                         new TimedTransition(2800, "Two blades")
                         )
                     ),
@@ -1045,6 +1060,7 @@ namespace WorldServer.logic
         // the Prism splits its light: a rainbow, one colour beside the next, swept across you
         .Init("R2 Star Prism",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("White light", "*the light leans toward you*"),
                 new State("Whole light",
                     new HpLessTransition(0.45, "Shattered"),
@@ -1152,6 +1168,7 @@ namespace WorldServer.logic
         // the Horror is the whole wood: its roots come up in curling lines, its spores come down
         .Init("R2 Mycelial Horror",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Roots", "We felt you step on us. We felt EVERY step."),
                 new State("Rooted",
                     new HpLessTransition(0.4, "Everywhere"),
@@ -1169,7 +1186,7 @@ namespace WorldServer.logic
                         new ShootTurning(13, 5, 72, 1, turn: 13, coolDown: 620),
                         new Starfall(Starfall.Area.Players, 13, 2.6, 100, new Cooldown(1600, 300), color: 0xFFE864A8, fillMs: 1200,
                             effect: ConditionEffectIndex.Sick, effectMs: 2500),
-                        new Spawn("R2 Spore Puff", maxChildren: 3, initialSpawn: 0, coolDown: 2500, givesNoXp: false),
+                        new KeepMinions("R2 Spore Puff", 3, 1500),
                         new TimedTransition(5000, "Roots")
                         )
                     ),
@@ -1233,6 +1250,7 @@ namespace WorldServer.logic
         // the Colossus throws the barrow at you in rows, then brings his fist down and it all jumps
         .Init("R2 Barrow Colossus",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Standing guard", "The barrow holds. I hold it."),
                 new State("Frozen",
                     new HpLessTransition(0.4, "Calving"),
@@ -1260,7 +1278,7 @@ namespace WorldServer.logic
                     new ShootFormation(14, 1, new[] { 0, -1.6, 0.6, 0, 0, 1.6 }, 0, coolDown: 1700),
                     new ShootTurning(14, 4, 90, 2, turn: 13, coolDown: 380),
                     new Starfall(Starfall.Area.Scatter, 9, 1.8, 130, new Cooldown(900, 200), perVolley: 2, color: 0xFF78C8E8, fillMs: 1200),
-                    new Spawn("R2 Barrow Mummy", maxChildren: 2, initialSpawn: 0, coolDown: 999999, givesNoXp: false)
+                    new KeepMinions("R2 Barrow Mummy", 2, 6000)
                     ),
                 new DropPortalOnDeath("Ice Cave Portal", 0.3)
                 ),
@@ -1268,6 +1286,7 @@ namespace WorldServer.logic
         // the Packmother hunts as a pack does: round, in, away; then a whiteout with her wolves in it
         .Init("R2 Frostfang Packmother",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Circling", "*a growl, low enough to feel through your boots*"),
                 new State("Hunting",
                     new HpLessTransition(0.5, "The pack's howl"),

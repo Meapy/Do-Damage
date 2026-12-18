@@ -44,6 +44,7 @@ namespace WorldServer.logic
         // quarter he drinks his own medicine.
         .Init("Plague Doctor",
             new State(
+                new MinionsLeaveWithMe(),
                 new DropPortalOnDeath("Toxic Sewers Portal", 1.0),
                 new OrderOnDeath(40, "Plague Cure", "Crumble"),
                 R2Waiting("Set out", "Ah. New patients.", "Do not be afraid. The mask is for MY protection.", "You look unwell. You will."),
@@ -180,6 +181,7 @@ namespace WorldServer.logic
         // them (or wait out 22 seconds) and it has to open its eyes.
         .Init("Possessed Pumpkin",
             new State(
+                new MinionsLeaveWithMe(),
                 new DropPortalOnDeath("Haunted Cemetery Portal", 1.0),
                 new OrderOnDeath(40, "Possessed Pumpkinling", "Wither"),
                 new State("Asleep in the patch",
@@ -317,6 +319,7 @@ namespace WorldServer.logic
         // breath its back lights up, blue, plate by plate: it turns with the beam, so run the way it turns.
         .Init("Ancient Kaiju",
             new State(
+                new MinionsLeaveWithMe(),
                 new DropPortalOnDeath("Secluded Thicket Portal", 1.0),
                 R2Waiting("Woken", "GWROOOAR!!"),
                 new State("Woken",
@@ -483,6 +486,7 @@ namespace WorldServer.logic
         // the Abbess's candles burn in a cross that turns as she says her office; her penitents shield her
         .Init("R2 Plague Abbess",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Matins", "Kneel, child. You'll be down there soon enough.", "Have you come to confess? Everyone coughs up in the end."),
                 new State("The office",
                     new HpLessTransition(0.5, "The procession"),
@@ -609,6 +613,7 @@ namespace WorldServer.logic
         // the Witch stirs three brews, and at the end tips them all over the floor
         .Init("R2 Hollow Witch",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Eye of newt", "You're early, dearie. The pot's not hot.", "Toe of frog. Finger of guest."),
                 new State("Stirring",
                     new HpLessTransition(0.45, "Tipping the pot"),
@@ -696,6 +701,7 @@ namespace WorldServer.logic
         // the Tyrant King stalks, roars (and the roar's gap moves), then comes through it, jaws first
         .Init("R2 Tyrant King",
             new State(
+                new MinionsLeaveWithMe(),
                 R2Waiting("Stalking", "*the water in your potion trembles*"),
                 new State("The hunt",
                     new HpLessTransition(0.45, "Blood in the air"),

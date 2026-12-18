@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using WorldServer.core.objects;
 
 namespace WorldServer.core.worlds
@@ -30,7 +31,9 @@ namespace WorldServer.core.worlds
         // OnEnemyKilled, Realm 2 only: what wasn't an event
         private void CountKill(Enemy enemy)
         {
-            if (enemy.Spawned || enemy.DamageCounter.TotalDamage <= 0)
+            // (spawned ones never come here: RealmWorld.EnemyKilled; nor an event's parts or a
+            // camp's own, which count with their event or camp)
+            if (enemy.DamageCounter.TotalDamage <= 0 || _partTypes.ContainsKey(enemy.ObjectType) || _camps.Any(c => c.Others.Contains(enemy)))
                 return;
             if (_areaMobs != null && _areaMobs.TryGetValue(enemy.ObjectType, out var kind))
                 AddBonus(kind.Quest ? QuestWorth : MobWorth, kind.Quest ? 8000 : 400);

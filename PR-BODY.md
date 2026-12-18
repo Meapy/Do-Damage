@@ -44,6 +44,14 @@ Release 2.7.7: Realm 2 remade richer, with camps to find.
 - Type codes: cores 0x8E50-0x8E52, UTs 0x8E1D-0x8E1F, forged 0x8E2F-0x8E31, the Kaiju's wave 0x8E4F (that block is now full).
 - World server and client redeploy together (new items and looks); nobody is disconnected. No Redis change.
 
+### Review fixes
+- Camps (`RealmManager.Camps.cs`): a fresh Realm 2 sets out its sealed waystones' guardians before its camps (they need the most room; the test already assumed it) and places two a tick rather than fourteen in one; followers of a camp whose boss can't be placed leave; `/realm2 camp` won't raise a guardian for a waystone already open; a guardian beaten on the old server during a hand-over opens its waystone on the new one too, without counting twice (`AdoptOpened`); wording of the camp and guardian lines.
+- Score (`RealmManager.Score.cs`): an event's parts and a camp's followers no longer count as Godlands kills on top of their event or camp.
+- Bosses' adds: the lands' quest bosses keep theirs to a number across their cycles (`KeepMinions`, no loot or XP from them) where `Spawn` added more every cycle; new `MinionsLeaveWithMe` (with `Entity.Summoner`, set by `Spawn`, `SpawnRing` and `KeepMinions`) sends a boss's adds off when it dies, on the quest bosses and the three new events.
+- Items: Treat counts only enemies that can be hurt (a shielded pumpkin patch gave the full sweets); the trap's lantern, Aftershock, Trick and Bedside Manner stop for a player who left or died.
+- Client: model shadows' outlines are worked out once per model and turn instead of every frame; models' repeated corners are merged when loaded (38% fewer in Realm 2's); `draw_model` reuses its buffers. `build_realm2.py` removes model files it no longer writes.
+- `BehaviorStatesTests` checks the realm events' monsters' shots too.
+
 ### Everything counts, and Oryx's lines
 - `RealmManager.Score.cs` (what each kill is worth, the caps), `OryxLines.cs`, `RealmManager*.cs`, `RealmSnapshots.cs` (`Bonus`), `RealmEvents.cs` (a last byte, `Part`); client `events.rs` and the `proto` crate.
 - World server and client redeploy, in either order: an older client doesn't read the byte, and a newer one does without it.
@@ -54,4 +62,4 @@ Release 2.7.7: Realm 2 remade richer, with camps to find.
 - Each of the thirty lairs was seen in the game on an isolated stack.
 - `RealmScoreTests`: the caps hold for any number of events needed, and Oryx has lines for every event.
 - The three new lands' lairs and bosses were seen on an isolated stack. How long a Realm 2 now takes to close, and how hard the three bosses are for a group, haven't been measured with players.
-- All server tests (862) and client tests pass.
+- All server tests (862) and client tests (345) pass. A Realm 2 on the test stack costs about 0.3 ms of a 100 ms tick, and its monster count levels off as its lands fill.

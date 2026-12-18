@@ -188,7 +188,10 @@ namespace Tests
         {
             var data = Db.Value.GameServer.Resources.GameData;
             var wrong = new List<string>();
-            foreach (var (monster, state) in Monsters().Where(m => m.Monster.StartsWith("R2 ")))
+            // Realm 2's own and the realm events' (the Plague Doctor's, say, has no "R2 " in its id)
+            bool Ours(string id) => id.StartsWith("R2 ")
+                || data.IdToObjectType.TryGetValue(id, out var type) && data.ObjectDescs[type].Group is "Realm events";
+            foreach (var (monster, state) in Monsters().Where(m => Ours(m.Monster)))
                 foreach (var behavior in state.Behaviors)
                     foreach (var name in new[] { "projectileIndex", "_projectileIndex", "projectile", "_projectile" })
                         if (behavior.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(behavior) is int index

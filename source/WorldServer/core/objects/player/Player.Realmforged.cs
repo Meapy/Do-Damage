@@ -926,6 +926,8 @@ namespace WorldServer.core.objects
                     for (var n = 1; n <= ms / 500; n++)
                         After(n * 500, (w, t) =>
                         {
+                            if (Dead)
+                                return;
                             foreach (var p in w.Players.Values)
                                 if (!p.Dead && p.DistTo(at.X, at.Y) <= pool)
                                     ActivateHealHp(p, heal, false, this);
@@ -943,7 +945,11 @@ namespace WorldServer.core.objects
             if (RealmLines.OfItem(item.ObjectId)?.Core != "Grinning Seed")
                 return;
             trap.Color = LanternOrange;
-            trap.Landed = () => RealmFx(RealmLook.Lantern, trap, PosOf(trap), trap.Radius, LanternOrange, 10000);
+            trap.Landed = () =>
+            {
+                if (World != null && World == trap.World)
+                    RealmFx(RealmLook.Lantern, trap, PosOf(trap), trap.Radius, LanternOrange, 10000);
+            };
             trap.Sprung = (at, caught) =>
             {
                 if (World == null || World != trap.World)
@@ -963,6 +969,8 @@ namespace WorldServer.core.objects
                                 RealmFx(RealmLook.Lantern, this, at, trap.Radius, LanternOrange, 1000, 2);
                                 After(1000, (w2, t2) =>
                                 {
+                                    if (Dead)
+                                        return;
                                     RealmFx(RealmLook.Lantern, this, at, trap.Radius, LanternOrange, 0, 3);
                                     foreach (var e in EnemiesNear(at.X, at.Y, trap.Radius))
                                         RelicDamage(e, damage, ref t2, true);
@@ -1025,6 +1033,8 @@ namespace WorldServer.core.objects
                 var stage = n;
                 After(250 + n * 400, (w, t) =>
                 {
+                    if (Dead)
+                        return;
                     RealmFx(RealmLook.Titan, this, at, radius, TitanBlue, 700, 2 + 4 * stage);
                     foreach (var e in EnemiesNear(at.X, at.Y, radius))
                     {
