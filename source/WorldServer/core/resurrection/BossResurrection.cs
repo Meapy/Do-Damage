@@ -98,6 +98,10 @@ namespace WorldServer.core.resurrection
                     drops.Add(new ItemLoot(l[0].GetString(), l[1].GetDouble(), 0, 0.01));
                 db.Definitions[info.EmpoweredType] = new Tuple<State, Loot>(def.Item1, new Loot(drops.ToArray()));
                 ByBoss[info.BossType] = info;
+                // others that leave the same remains: the Elder lair's dragons (DraconisWorld), raised
+                // as the dragons the lair had before them
+                if (b.TryGetProperty("fallen", out var fallen) && data.IdToObjectType.TryGetValue(fallen.GetString(), out var fallenType))
+                    ByBoss[fallenType] = info;
             }
             Log.Info($"Resurrection: {ByBoss.Count} bosses leave remains.");
         }
@@ -128,10 +132,16 @@ namespace WorldServer.core.resurrection
                 return;
             }
 
+            LeaveRemains(world, enemy, enemy.X, enemy.Y);
+        }
+
+        /// <summary>The boss's remains, at that spot, if it leaves any.</summary>
+        public static void LeaveRemains(World world, Enemy enemy, float x, float y)
+        {
             if (!ByBoss.TryGetValue(enemy.ObjectType, out var info))
                 return;
             var remains = new BossRemains(enemy.GameServer, info);
-            remains.Move(enemy.X, enemy.Y);
+            remains.Move(x, y);
             remains.Z = enemy.Z;
             world.EnterWorld(remains);
         }
@@ -220,7 +230,7 @@ namespace WorldServer.core.resurrection
         /// <summary>The bosses that can be raised whose id or name holds <paramref name="text"/> (/empower).</summary>
         public static List<BossInfo> Find(string text) =>
             ByBoss.Values.Where(b => b.Boss.Contains(text, StringComparison.OrdinalIgnoreCase)
-                || b.Name.Contains(text, StringComparison.OrdinalIgnoreCase)).ToList();
+                || b.Name.Contains(text, StringComparison.OrdinalIgnoreCase)).Distinct().ToList();
 
         // --- shared bits ---
 

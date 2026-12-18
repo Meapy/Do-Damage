@@ -1551,8 +1551,13 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   changes go through `SetGround`/`PutObject`, and everyone's view updates at the tick's end. "The
   Ivory Wyvern" is the same class opened on the Wyvern, the order random. Only the Wyvern's death
   clears the dungeon; the Altar then returns for a moment and breaks, half the time into the Elder
-  lair's portal. The Elder lair, the Elder Wyvern, the Empowered dragons and the Arena keep
-  `BehaviorDb.Draconis.cs`, `BehaviorDb.Wyvern.cs` and the old maps (`... Elder.jm`).
+  lair's portal. The Elder lair and the Elder Wyvern are the same class (`Elder`): `Id` swaps every
+  tile and monster for its Elder copy (`tools/make_elder.py` `ElderDraconisHall`, no braziers: the
+  world compares floors), `IdOf` gives the regular id back, and `LodFight.Volley` fires a third more
+  often. The Elder Wyvern's id is `Elder Ivory Wyvern`: ids ignore case, and `Elder lod Ivory Wyvern`
+  is the Arena's. An Elder boss leaves the remains of the old one named beside it in
+  `resurrection.json` (`fallen`); the Empowered dragons and the Arena keep `BehaviorDb.Draconis.cs`
+  and `BehaviorDb.Wyvern.cs`.
 - **The Nest from Exalted Sanctum** (2026-12-13; `core/worlds/impl/NestWorld.cs`, `WorldManager.cs`,
   `logic/behaviors/NestFights.cs`, `logic/db/BehaviorDb.Nest.cs`, `Shared/terrain/NestLayout.cs`,
   `Shared/terrain/rooms/NestRooms.cs`, `Command.Nest.cs`, `Dungeons.xml`, `Dungeons/The Nest.jm`,

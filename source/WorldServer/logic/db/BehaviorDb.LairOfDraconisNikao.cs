@@ -221,15 +221,28 @@ namespace WorldServer.logic
             };
         }
 
-        private _ LairOfDraconisNikao = () => Behav()
-            .Init("LOD Nikao the Azure Dragon", new State(new LodFight(NikaoFight()), new NikaoBody(NikaoP1(), NikaoP3()), new NikaoLook(), new ScaleHP2(15)),
-                LodNikaoLoot())
+        private _ LairOfDraconisNikao = () => LodNikao(Behav(), false);
+        private _ ElderLairOfDraconisNikao = () => LodNikao(Behav(), true);
+
+        private static Ctor LodNikao(Ctor db, bool elder)
+        {
+            string E(string id) => ElderDefines(id, elder);
+            MobDrops ElderLoot(double threshold, params MobDrops[] drops) => new Threshold(threshold, elder ? drops : new MobDrops[0]);
+
+            return db
+            .Init(E("LOD Nikao the Azure Dragon"), new State(new LodFight(NikaoFight()), new NikaoBody(NikaoP1(), NikaoP3()), new NikaoLook(), new ScaleHP2(15)),
+                new LootSet(LodNikaoLoot()), ElderLoot(0.01,
+                    new TierLoot(12, ItemType.Weapon, 0.08), new TierLoot(13, ItemType.Weapon, 0.04),
+                    new TierLoot(13, ItemType.Armor, 0.08), new TierLoot(14, ItemType.Armor, 0.04),
+                    new TierLoot(6, ItemType.Ability, 0.06), new TierLoot(6, ItemType.Ring, 0.06),
+                    new ItemLoot("Elder Draconis Key", 0.01),
+                    new ItemLoot("Potion of Max Wisdom", 0.03), new ItemLoot("Robe of Silk Water", 0.02)))
             // P4's Shot Spawners at the middle; gone 1.2 and 2.4 s after the last shard (NikaoSpawnerEnd)
-            .Init("LOD Nikao Shot Spawner 1", new State(
+            .Init(E("LOD Nikao Shot Spawner 1"), new State(
                 // b0 rings of 12, the first at 0, 10 on every 0.8 s
                 new LodShots(new LodVolley { Id = 0, Count = 12, Gap = 30, PeriodMs = 800, Aim = LodAim.Turn, Turn = 10, Range = NikaoRange }),
                 new NikaoSpawnerEnd(1200)))
-            .Init("LOD Nikao Shot Spawner 2", new State(
+            .Init(E("LOD Nikao Shot Spawner 2"), new State(
                 new LodShots(
                     // b0 sevens 12 apart both ways every 0.8 s, on 135/315 twice then 45/225 twice; sixes 14 apart 0.4 s after the
                     // first of each, on 134/314 then 44/224
@@ -238,10 +251,10 @@ namespace WorldServer.logic
                     new LodVolley { Id = 0, Count = 6, Gap = 14, PeriodMs = 1600, CycleMs = 3200, FromMs = 400, ToMs = 1600, Aim = LodAim.Fixed, Angle = 134, Also = new double[] { 180 }, Range = NikaoRange },
                     new LodVolley { Id = 0, Count = 6, Gap = 14, PeriodMs = 1600, CycleMs = 3200, FromMs = 2000, ToMs = 3200, Aim = LodAim.Fixed, Angle = 44, Also = new double[] { 180 }, Range = NikaoRange }),
                 new NikaoSpawnerEnd(2400)))
-            .Init("LOD Blue Egg", new State(new NikaoEgg()))
+            .Init(E("LOD Blue Egg"), new State(new NikaoEgg()))
             // two per hatched egg: Invulnerable 1.0 s, about 3 tiles a second to 3-4 tiles from the player, one aimed shot:
             // b6 every ~0.8-1.0 s, after Limoz third b5 every ~0.6-0.8 s
-            .Init("LOD Azure Soul Shard", new State(
+            .Init(E("LOD Azure Soul Shard"), new State(
                 new NikaoShardStart(),
                 new Follow(0.6, 20, 3.5),
                 new LodShots(
@@ -249,6 +262,7 @@ namespace WorldServer.logic
                     new LodVolley { Id = 5, PeriodMs = 700, If = NikaoThird(LodDragon.Limoz), Range = NikaoRange },
                     new LodVolley { Id = 4, Count = 8, Gap = 45, PeriodMs = 1800, If = NikaoThird(LodDragon.Feargus), Range = NikaoRange },
                     new LodVolley { Id = 3, Count = 3, Gap = 15, PeriodMs = 900, If = NikaoThird(LodDragon.Pyyr), Range = NikaoRange })));
+        }
 
         // his drops, which his soul brings to the hall (DraconisWorld.SoulToLoot)
         private static MobDrops[] LodNikaoLoot() => new MobDrops[] {

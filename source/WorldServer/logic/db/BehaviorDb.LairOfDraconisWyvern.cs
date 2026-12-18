@@ -286,33 +286,6 @@ namespace WorldServer.logic
             return new State(new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable, true), new LodShots(volleys));
         }
 
-        private _ LairOfDraconisWyvern = () => Behav()
-            .Init("LOD Ivory Wyvern", new State(new LodFight(LodWyvernDef()), new LodWyvernParallel(), new LodWyvernLook(), new ScaleHP2(15),
-                    new DropPortalOnDeath("Elder Ivory Wyvern Portal", 0.5, xAdjustment: 3, timeout: 120)),
-                LodWyvernLoot())
-            // the barriers' souls circle their guard statues
-            .Init("LOD Ivory Pyyr Soul", new State(new LodIvoryOrbit()))
-            .Init("LOD Ivory Nikao Soul", new State(new LodIvoryOrbit()))
-            .Init("LOD Ivory Limoz Soul", new State(new LodIvoryOrbit()))
-            .Init("LOD Ivory Feargus Soul", new State(new LodIvoryOrbit()))
-            .Init("LOD Mirror Wyvern", new State(new LodMirrorWyvern()))
-            // the guards: b0 fives 25 apart about every 1.4 s while hittable, partly aimed
-            .Init("LOD Pyyr Ivory Statue", new State(new LodIvoryGuard()))
-            .Init("LOD Nikao Ivory Statue", new State(new LodIvoryGuard()))
-            .Init("LOD Limoz Ivory Statue", new State(new LodIvoryGuard()))
-            .Init("LOD Feargus Ivory Statue", new State(new LodIvoryGuard()))
-            .Init("LOD Pyyr Ivory Support Statue", new State(new LodIvorySupport(LodSupport(LodDragon.Pyyr))))
-            .Init("LOD Nikao Ivory Support Statue", new State(new LodIvorySupport(LodSupport(LodDragon.Nikao))))
-            .Init("LOD Limoz Ivory Support Statue", new State(new LodIvorySupport(LodSupport(LodDragon.Limoz))))
-            .Init("LOD Feargus Ivory Support Statue", new State(new LodIvorySupport(LodSupport(LodDragon.Feargus))))
-            // the third-killed's orbs.
-            .Init("LOD Blue Dragon Orb", LodOrb(new LodVolley { Id = 0, Count = 2, Gap = 180, PeriodMs = 800, Aim = LodAim.Turn, Turn = 15 }))
-            .Init("LOD Green Dragon Orb", LodOrb(new LodVolley { Id = 0, Count = 4, Gap = 90, PeriodMs = 800, Aim = LodAim.Turn, Turn = 15 }))
-            .Init("LOD Red Dragon Orb", LodOrb(new LodVolley { Id = 0, Count = 8, Gap = 45, PeriodMs = 1250, Aim = LodAim.Turn, Turn = 22.5 }))
-            // Feargus third: the nearest covered (the Green orb's fours, whose ball flies alike) with its b0 Black Bullet.
-            // The White orb belongs to no order (the third is always one of the four) and is left out
-            .Init("LOD Black Dragon Orb", LodOrb(new LodVolley { Id = 0, Count = 4, Gap = 90, PeriodMs = 800, Aim = LodAim.Turn, Turn = 15 }));
-
         // its drops
         private static MobDrops[] LodWyvernLoot() => new MobDrops[] {
             new Threshold(0.01,
@@ -320,5 +293,56 @@ namespace WorldServer.logic
                 new TierLoot(12, ItemType.Weapon, 0.03125), new TierLoot(13, ItemType.Armor, 0.03125),
                 new ItemLoot("Large Ivory Dragon Scale Cloth", 0.4), new ItemLoot("Small Ivory Dragon Scale Cloth", 0.4),
                 new TierLoot(2, ItemType.Potion)) };
+
+        // the Elder Wyvern consumed the four dragons' powers: their Elder drops, and better gear
+        private static MobDrops[] LodElderWyvernLoot() => new MobDrops[] {
+            new Threshold(0.01,
+                new TierLoot(13, ItemType.Weapon, 0.06), new TierLoot(14, ItemType.Armor, 0.06),
+                new TierLoot(6, ItemType.Ability, 0.08), new TierLoot(6, ItemType.Ring, 0.08),
+                new ItemLoot("Potion of Max Life", 0.0125), new ItemLoot("Potion of Max Mana", 0.025),
+                new ItemLoot("Robe of Silk Water", 0.015), new ItemLoot("Momento of the Fire Dragon", 0.015),
+                new ItemLoot("Armor of the Leaf", 0.015), new ItemLoot("Lightning Bow", 0.015),
+                new ItemLoot("Elder Ivory Wyvern Key", 0.01)) };
+
+        private static State LodWyvernState(params IStateChildren[] more) => new State(new IStateChildren[] {
+            new LodFight(LodWyvernDef()), new LodWyvernParallel(), new LodWyvernLook(), new ScaleHP2(15) }.Concat(more).ToArray());
+
+        // (the Elder one under a name of its own: ids are read whatever their case, and the Arena's is
+        // "Elder lod Ivory Wyvern"). The regular Wyvern leads to the Elder one half the time.
+        private _ IvoryWyverns = () => Behav()
+            .Init("Elder Ivory Wyvern", LodWyvernState(), new LootSet(LodWyvernLoot()), new LootSet(LodElderWyvernLoot()))
+            .Init("LOD Ivory Wyvern", LodWyvernState(new DropPortalOnDeath("Elder Ivory Wyvern Portal", 0.5, xAdjustment: 3, timeout: 120)),
+                LodWyvernLoot());
+
+        private _ LairOfDraconisWyvern = () => LodWyvernStage(Behav(), false);
+        private _ ElderLairOfDraconisWyvern = () => LodWyvernStage(Behav(), true);
+
+        private static Ctor LodWyvernStage(Ctor db, bool elder)
+        {
+            string E(string id) => ElderDefines(id, elder);
+            return db
+            // the barriers' souls circle their guard statues
+            .Init(E("LOD Ivory Pyyr Soul"), new State(new LodIvoryOrbit()))
+            .Init(E("LOD Ivory Nikao Soul"), new State(new LodIvoryOrbit()))
+            .Init(E("LOD Ivory Limoz Soul"), new State(new LodIvoryOrbit()))
+            .Init(E("LOD Ivory Feargus Soul"), new State(new LodIvoryOrbit()))
+            .Init(E("LOD Mirror Wyvern"), new State(new LodMirrorWyvern()))
+            // the guards: b0 fives 25 apart about every 1.4 s while hittable, partly aimed
+            .Init(E("LOD Pyyr Ivory Statue"), new State(new LodIvoryGuard()))
+            .Init(E("LOD Nikao Ivory Statue"), new State(new LodIvoryGuard()))
+            .Init(E("LOD Limoz Ivory Statue"), new State(new LodIvoryGuard()))
+            .Init(E("LOD Feargus Ivory Statue"), new State(new LodIvoryGuard()))
+            .Init(E("LOD Pyyr Ivory Support Statue"), new State(new LodIvorySupport(LodSupport(LodDragon.Pyyr))))
+            .Init(E("LOD Nikao Ivory Support Statue"), new State(new LodIvorySupport(LodSupport(LodDragon.Nikao))))
+            .Init(E("LOD Limoz Ivory Support Statue"), new State(new LodIvorySupport(LodSupport(LodDragon.Limoz))))
+            .Init(E("LOD Feargus Ivory Support Statue"), new State(new LodIvorySupport(LodSupport(LodDragon.Feargus))))
+            // the third-killed's orbs.
+            .Init(E("LOD Blue Dragon Orb"), LodOrb(new LodVolley { Id = 0, Count = 2, Gap = 180, PeriodMs = 800, Aim = LodAim.Turn, Turn = 15 }))
+            .Init(E("LOD Green Dragon Orb"), LodOrb(new LodVolley { Id = 0, Count = 4, Gap = 90, PeriodMs = 800, Aim = LodAim.Turn, Turn = 15 }))
+            .Init(E("LOD Red Dragon Orb"), LodOrb(new LodVolley { Id = 0, Count = 8, Gap = 45, PeriodMs = 1250, Aim = LodAim.Turn, Turn = 22.5 }))
+            // Feargus third: the nearest covered (the Green orb's fours, whose ball flies alike) with its b0 Black Bullet.
+            // The White orb belongs to no order (the third is always one of the four) and is left out
+            .Init(E("LOD Black Dragon Orb"), LodOrb(new LodVolley { Id = 0, Count = 4, Gap = 90, PeriodMs = 800, Aim = LodAim.Turn, Turn = 15 }));
+        }
     }
 }

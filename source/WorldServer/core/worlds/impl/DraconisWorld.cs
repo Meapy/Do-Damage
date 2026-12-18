@@ -124,6 +124,10 @@ namespace WorldServer.core.worlds.impl
         }
 
         public const string Name = "Lair of Draconis", WyvernName = "The Ivory Wyvern", Wyvern = "LOD Ivory Wyvern";
+        public const string ElderName = "Lair of Elder Draconis", ElderWyvernName = "The Elder Ivory Wyvern", ElderWyvern = "Elder Ivory Wyvern";
+
+        /// <summary>The Elder lair: the same hall and fights, every tile and monster its Elder copy (Id).</summary>
+        internal readonly bool Elder;
 
         /// <summary>Dragons already dead as it opens, in order ("pyyr,feargus", for tests): their rooms and the Altar as those
         /// deaths leave them; "all" opens on the Wyvern, the four fallen in an order picked at random.</summary>
@@ -133,7 +137,8 @@ namespace WorldServer.core.worlds.impl
         public DraconisWorld(GameServer gameServer, int id, WorldResource resource, World parent)
             : base(gameServer, id, resource, parent)
         {
-            startAt = IdName == WyvernName ? "all" : "";
+            Elder = IdName is ElderName or ElderWyvernName;
+            startAt = IdName is WyvernName or ElderWyvernName ? "all" : "";
         }
 
         internal void Log(string text) => StaticLogger.Instance.Info($"[Draconis {Id}] {text}");
@@ -143,7 +148,7 @@ namespace WorldServer.core.worlds.impl
 
         internal Entity Add(string name, float x, float y)
         {
-            var e = CreateNewEntity(name, x, y);
+            var e = CreateNewEntity(Id(name), x, y);
             if (e == null) throw new InvalidOperationException("no object called " + name);
             return e;
         }
@@ -186,9 +191,26 @@ namespace WorldServer.core.worlds.impl
             });
         }
 
-        internal ushort Type(string id) { return GameServer.Resources.GameData.IdToObjectType[id]; }
+        internal ushort Type(string id) => GameServer.Resources.GameData.IdToObjectType[Id(id)];
 
-        internal ushort Ground(string id) { return GameServer.Resources.GameData.IdToTileType[id]; }
+        // a monster, wall or tile's id here: its Elder copy's in the Elder lair, where it has one
+        private string Id(string id)
+        {
+            if (!Elder) return id;
+            if (id == Wyvern) return ElderWyvern;
+            var data = GameServer.Resources.GameData;
+            var elder = "Elder " + id;
+            return data.IdToObjectType.ContainsKey(elder) || data.IdToTileType.ContainsKey(elder) ? elder : id;
+        }
+
+        /// <summary>The object's id, an Elder copy's regular one.</summary>
+        internal static string IdOf(Entity e)
+        {
+            var id = e.ObjectDesc?.IdName ?? "";
+            return id == ElderWyvern ? Wyvern : id.StartsWith("Elder LOD ", StringComparison.Ordinal) ? id.Substring(6) : id;
+        }
+
+        internal ushort Ground(string id) => GameServer.Resources.GameData.IdToTileType[Id(id)];
 
         /// <summary>A line to everyone in the world under the speaker's name.</summary>
         internal void Say(Entity who, string name, string text, int bubble = 10)

@@ -35,7 +35,7 @@ namespace Tests
             foreach (var (type, def) in db.Definitions)
             {
                 var id = data.ObjectTypeToId[type];
-                if (!id.StartsWith("LOD ", StringComparison.Ordinal))
+                if (!id.StartsWith("LOD ", StringComparison.Ordinal) && !id.StartsWith("Elder LOD ", StringComparison.Ordinal) && id != DraconisWorld.ElderWyvern)
                     continue;
                 var found = new List<object>();
                 Walk(def.Item1, found, new HashSet<object>(ReferenceEqualityComparer.Instance));
@@ -86,6 +86,35 @@ namespace Tests
             var missing = Parts().Select(p => p.Part).OfType<LodSpawnStep>().Where(s => !Game.Value.Data.IdToObjectType.ContainsKey(s.Name))
                 .Select(s => s.Name).Distinct().ToList();
             Assert.True(missing.Count == 0, string.Join(", ", missing));
+        }
+
+        // The Elder lair is the same hall, its monsters the Elder copies (DraconisWorld.Id): each with a
+        // behaviour, twice the health and the remains a Necromantic Relic raises.
+        [Fact]
+        public void TheElderLairHasEveryBossAsAnElder()
+        {
+            var (data, db) = Game.Value;
+            var json = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "resources", "data", "resurrection.json"));
+            using var doc = System.Text.Json.JsonDocument.Parse(json);
+            var fallen = doc.RootElement.GetProperty("bosses").EnumerateArray()
+                .Where(b => b.TryGetProperty("fallen", out _)).Select(b => b.GetProperty("fallen").GetString()).ToHashSet();
+            var bosses = DraconisWorld.Dragons.Select(d => (d.Dragon, Elder: "Elder " + d.Dragon)).Append((DraconisWorld.Wyvern, DraconisWorld.ElderWyvern));
+            foreach (var (regular, elder) in bosses)
+            {
+                var (a, b) = (data.ObjectDescs[data.IdToObjectType[regular]], data.ObjectDescs[data.IdToObjectType[elder]]);
+                Assert.Equal(2 * a.MaxHP, b.MaxHP);
+                Assert.Equal(a.Projectiles.Count, b.Projectiles.Count);
+                Assert.NotNull(db.Definitions[data.IdToObjectType[elder]].Item2);
+                Assert.Contains(elder, fallen);
+            }
+            // every monster of the lair with an Elder copy has that copy's behaviour too
+            foreach (var type in db.Definitions.Keys.ToList())
+            {
+                var id = data.ObjectTypeToId[type];
+                if (id.StartsWith("LOD ", StringComparison.Ordinal) && data.IdToObjectType.TryGetValue("Elder " + id, out var copy)
+                    && id != DraconisWorld.Wyvern)
+                    Assert.True(db.Definitions.ContainsKey(copy), "Elder " + id + " has no behaviour");
+            }
         }
 
         [Fact]

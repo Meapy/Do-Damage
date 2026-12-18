@@ -13,17 +13,31 @@ namespace WorldServer.logic
     // changes the shards'.
     partial class BehaviorDb
     {
-        private _ LairOfDraconisLimoz = () => Behav()
-            .Init("LOD Limoz the Veridian Dragon", new State(new LodFight(LimozFight()), new LodWakeLook(1420), new LimozControl(), new ScaleHP2(15)),
-                LodLimozLoot())
+        private _ LairOfDraconisLimoz = () => LodLimoz(Behav(), false);
+        private _ ElderLairOfDraconisLimoz = () => LodLimoz(Behav(), true);
+
+        private static Ctor LodLimoz(Ctor db, bool elder)
+        {
+            string E(string id) => ElderDefines(id, elder);
+            MobDrops ElderLoot(double threshold, params MobDrops[] drops) => new Threshold(threshold, elder ? drops : new MobDrops[0]);
+
+            return db
+            .Init(E("LOD Limoz the Veridian Dragon"), new State(new LodFight(LimozFight()), new LodWakeLook(1420), new LimozControl(), new ScaleHP2(15)),
+                new LootSet(LodLimozLoot()), ElderLoot(0.01,
+                    new TierLoot(12, ItemType.Weapon, 0.08), new TierLoot(13, ItemType.Weapon, 0.04),
+                    new TierLoot(13, ItemType.Armor, 0.08), new TierLoot(14, ItemType.Armor, 0.04),
+                    new TierLoot(6, ItemType.Ability, 0.06), new TierLoot(6, ItemType.Ring, 0.06),
+                    new ItemLoot("Elder Draconis Key", 0.01),
+                    new ItemLoot("Potion of Max Speed", 0.03), new ItemLoot("Armor of the Leaf", 0.02)))
             // the shields are moved and fired by the dragon (LimozControl)
-            .Init("LOD Abundant Shield Projectile", new State(new LimozShieldShot()))
-            .Init("LOD Limoz Shot Spawner", new State(new LimozSpawner()))
+            .Init(E("LOD Abundant Shield Projectile"), new State(new LimozShieldShot()))
+            .Init(E("LOD Limoz Shot Spawner"), new State(new LimozSpawner()))
             // wandering near where it came
-            .Init("LOD Veridian Soul Shard", new State(
+            .Init(E("LOD Veridian Soul Shard"), new State(
                 new LimozShard(),
                 new Prioritize(new StayCloseToSpawn(0.4, 6), new Wander(0.4)),
                 new LodShots(LimozShardShots())));
+        }
 
         private static LodVolley[] LimozShardShots()
         {

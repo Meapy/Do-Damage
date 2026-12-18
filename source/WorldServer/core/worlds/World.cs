@@ -1166,7 +1166,7 @@ namespace WorldServer.core.worlds
                 return;
             // the Lair of Draconis: between two dragons no boss is left standing; only the Wyvern's
             // death clears it (DraconisWorld)
-            if (this is impl.DraconisWorld && boss.ObjectDesc.IdName != impl.DraconisWorld.Wyvern)
+            if (this is impl.DraconisWorld && impl.DraconisWorld.IdOf(boss) != impl.DraconisWorld.Wyvern)
                 return;
             var (x, y) = (boss.X, boss.Y);
             StartNewTimer(2000, (world, t) =>

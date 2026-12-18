@@ -13,10 +13,9 @@ namespace WorldServer.logic
     {
         private _ ElderWyvern = () => WyvernBehaviours(Behav(), true);
 
-        // The Elder Ivory Wyvern (BehaviorDb.Elder.cs), which the Elder Lair of Draconis's altar opens
-        // and the Ivory Wyvern leads to half the time; the Ivory Wyvern itself fights in the Lair of
-        // Draconis's hall (BehaviorDb.LairOfDraconisWyvern.cs). The Elder Wyvern
-        // attacks a third more often and can drop what the Elder lair's four dragons drop.
+        // The Elder Ivory Wyvern of the Arena, and the Empowered one a Necromantic Relic raises
+        // (resurrection.json). Those of the Lair of Draconis, its Elder version and their own dungeons
+        // fight in the hall (BehaviorDb.LairOfDraconisWyvern.cs).
         private static Ctor WyvernBehaviours(Ctor db, bool elder)
         {
             string N(string id) => ElderOr(id, elder);

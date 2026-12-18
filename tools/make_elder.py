@@ -93,6 +93,10 @@ DUNGEONS = {
     "ElderManor": ("Dungeons/Manor of the Immortals.jm", "BehaviorDb.Manor.cs"),
     "ElderSpriteWorld": ("Dungeons/Sprite World.jm", "BehaviorDb.SpriteWorld.cs"),
     "ElderDavy": ("Dungeons/Davy Jones' Locker.jm", "BehaviorDb.DavyJones.cs"),
+    # the Elder lair and the Elder Ivory Wyvern, one hall (DraconisWorld)
+    "ElderDraconisHall": ("Dungeons/Lair of Draconis.jm", "+".join(
+        "BehaviorDb.LairOfDraconis%s.cs" % d for d in ("", "Pyyr", "Limoz", "Nikao", "Feargus", "Wyvern"))),
+    # the dragons of the lair before that one: the Arena's, and the Empowered ones relics raise
     "ElderDraconis": ("Dungeons/Lair of Draconis Elder.jm", "BehaviorDb.Draconis.cs"),
     "ElderIvoryWyvern": ("Dungeons/Ivory Wyvern Elder.jm", "BehaviorDb.Wyvern.cs"),
     "ElderShatters": ("Dungeons/The Shatters.jm", "BehaviorDb.Shatters.cs"),
@@ -115,6 +119,19 @@ DUNGEONS = {
 # objects watch the Elder ones.
 SCRIPTED_DUNGEONS = {"ElderShatters", "ElderLostHalls", "ElderCultistHideout", "ElderVoid", "ElderCemetery",
                      "ElderCemeteryGates", "ElderCemeteryGraves", "ElderCemeteryFinalBattle"}
+# Monsters only a world or a behaviour's C# class places: their Elder copies too
+EXTRA_MONSTERS = {"ElderDraconisHall": {"LOD Abundant Shield", "LOD Abundant Shield 2"}}
+# Elder copies under another name: the server reads ids whatever their case, and the Arena's Elder
+# Wyvern is already "Elder lod Ivory Wyvern"
+ELDER_NAMES = {"LOD Ivory Wyvern": "Elder Ivory Wyvern"}
+# objects that get no Elder copy: the Elder Tomb's behaviours use the regular ones, and the walls are
+# rubble or only on the old lair's map, which nothing loads
+NO_COPY = {"Canopic Jar 1", "Canopic Jar 2", "Canopic Jar 3", "Canopic Jar 4", "Center Tomb Fire Turret",
+           "Center Tomb Frost Turret", "Center Tomb Thunder Turret", "Tomb Bomb Trap", "Tomb Bomb Trap Switch",
+           "Spider Dirt Wall", "Ice Cave Wall", "Iron Brick", "Jungle Temple Walls", "Blue Wall"}
+# Dungeons whose world swaps the floor as it goes: no braziers (a lit tile would be one it doesn't
+# know), and the colours kept, only darker, as each tells a dragon's side
+PLAIN_FLOORS = {"ElderDraconisHall"}
 # where the Elder maps go, under source/Shared/resources/worlds
 MAPS_DIR = "Doomed"
 # Dungeons laid out anew from their own rooms (source/Shared/terrain, <RandomLayout generator=>):
@@ -448,20 +465,23 @@ def build():
         room_grounds, room_objects = room_ids(cls, grounds, objects)
         map_grounds, map_objects = map_grounds | room_grounds, map_objects | room_objects
         for gid in sorted(map_grounds):
-            if gid == "Empty" or gid.startswith("Elder "):
+            # (the miasma is a hazard: as bright as in the regular lair)
+            if gid == "Empty" or gid.startswith(("Elder ", "LOD Miasma")):
                 continue
             elder_ground(gid, FLOOR, "Elder " + gid)
-            if gid in grounds and grounds[gid].find("NoWalk") is None:
+            if cls not in PLAIN_FLOORS and gid in grounds and grounds[gid].find("NoWalk") is None:
                 for n, shade in enumerate(LIGHT, 1):
                     elder_ground(gid, shade, "Elder %s Lit %d" % (gid, n))
         monsters = set()
         defined = defined_ids(behaviours)
         all_defined = cls in SCRIPTED_DUNGEONS
-        for oid in sorted(map_objects | (defined if all_defined else behaviour_ids(behaviours))):
+        for oid in sorted(map_objects | (defined if all_defined else behaviour_ids(behaviours)) | EXTRA_MONSTERS.get(cls, set())):
+            if oid in NO_COPY:
+                continue
             o = objects.get(oid, by_lower.get(oid.lower()))
             if o is None or oid.startswith("Elder "):
                 continue
-            name = "Elder " + oid
+            name = ELDER_NAMES.get(oid, "Elder " + oid)
             if o.findtext("Class") in WALL_CLASSES and oid in map_objects:
                 # walls a behaviour opens or breaks by name (Davy's doors) stay as they are
                 if name in made_objects or name in objects or (oid in scripted and not (all_defined and oid in defined)):
@@ -469,7 +489,7 @@ def build():
                 w = copy.deepcopy(o)
                 w.set("id", name)
                 w.set("type", types.get(name, OBJECT_TYPES))
-                sheet.retexture(w, WALL)
+                sheet.retexture(w, FLOOR if cls in PLAIN_FLOORS else WALL)
                 new_objects.append(w)
                 made_objects.add(name)
             elif o.find("Enemy") is not None and name not in objects and name not in made_objects:
@@ -486,8 +506,9 @@ def build():
         copies = {}
         for oid in sorted(monsters):
             m = copy.deepcopy(objects.get(oid, by_lower.get(oid.lower())))
-            m.set("id", "Elder " + oid)
-            m.set("type", types.get("Elder " + oid, OBJECT_TYPES))
+            name = ELDER_NAMES.get(oid, "Elder " + oid)
+            m.set("id", name)
+            m.set("type", types.get(name, OBJECT_TYPES))
             display = m.find("DisplayId")
             if display is None:
                 display = ET.SubElement(m, "DisplayId")
@@ -499,7 +520,7 @@ def build():
         rebalance_elders(copies, dict(objects, **{oid: objects.get(oid, by_lower.get(oid.lower())) for oid in monsters}))
         for name, m in sorted(copies.items()):
             new_objects.append(m)
-            made_objects.add(name)
+            made_objects.add(m.get("id"))
 
     write_xml(OUTPUTS["grounds"], "GroundTypes", new_grounds,
               "Generated by tools/make_elder.py: the Elder dungeons' darker grounds. Do not edit.")
@@ -611,7 +632,7 @@ def place_braziers(j, brazier, walls, lit_grounds, avoid=frozenset()):
     j["data"] = base64.b64encode(zlib.compress(b"".join(struct.pack(">h", i) for i in grid), 9)).decode("ascii")
     return len(placed)
 
-def elder_map(path, dry_braziers=False):
+def elder_map(path, dry_braziers=False, braziers=True):
     """A .jm map with its grounds, walls and monsters swapped for their Elder versions, and braziers
     lighting its rooms. With dry_braziers none stands in lava or over a void (the Shatters has
     both along its walls)."""
@@ -626,6 +647,8 @@ def elder_map(path, dry_braziers=False):
                 if o["id"] in objects and objects[o["id"]].findtext("Class") in WALL_CLASSES:
                     walls.add("Elder " + o["id"])
                 o["id"] = "Elder " + o["id"]
+    if not braziers:
+        return j
     # (nor on the bridges, which open and shut)
     avoid = {gid for gid, g in grounds.items() if g.find("NoWalk") is not None or g.find("MinDamage") is not None
              or gid.endswith(" Bridge")} if dry_braziers else frozenset()
@@ -641,7 +664,7 @@ if __name__ == "__main__":
         if cls not in DUNGEONS:
             sys.exit("Not in DUNGEONS: %s (%s)" % (cls, ", ".join(sorted(DUNGEONS))))
         path = DUNGEONS[cls][0]
-        j = elder_map(path, cls in SCRIPTED_DUNGEONS)
+        j = elder_map(path, cls in SCRIPTED_DUNGEONS, cls not in PLAIN_FLOORS)
         objects, _ = load(xml_files(include_elder=True))
         name = sys.argv[3] if len(sys.argv) == 4 else "Elder " + os.path.basename(LAYOUT_OF.get(path, path))
         out = os.path.join(MAPS, MAPS_DIR, name)

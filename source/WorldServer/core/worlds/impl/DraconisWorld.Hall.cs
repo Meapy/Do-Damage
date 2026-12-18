@@ -59,7 +59,7 @@ namespace WorldServer.core.worlds.impl
 
         internal int Count(string name)
         {
-            if (!GameServer.Resources.GameData.IdToObjectType.TryGetValue(name, out var type)) return 0;
+            if (!GameServer.Resources.GameData.IdToObjectType.TryGetValue(Id(name), out var type)) return 0;
             return Everything.Count(e => e.ObjectType == type && Here(e));
         }
 
@@ -70,12 +70,10 @@ namespace WorldServer.core.worlds.impl
         {
             foreach (var name in names)
             {
-                if (!GameServer.Resources.GameData.IdToObjectType.TryGetValue(name, out var type)) continue;
+                if (!GameServer.Resources.GameData.IdToObjectType.TryGetValue(Id(name), out var type)) continue;
                 foreach (var e in Everything.Where(e => e.ObjectType == type).ToList()) Remove(e);
             }
         }
-
-        internal static string IdOf(Entity e) => e.ObjectDesc?.IdName ?? "";
 
         internal static string NameOf(Entity e) => !string.IsNullOrEmpty(e.Name) ? e.Name : e.ObjectDesc?.DisplayId ?? IdOf(e);
 
@@ -441,8 +439,7 @@ namespace WorldServer.core.worlds.impl
             // : a late tick or a long flight (3.6 tiles a second for 2 s) left the soul short of the tile and its bag with it
             if (arriving && (Math.Abs(s.X - flyX) > 0.01f || Math.Abs(s.Y - flyY) > 0.01f)) { s.Move(flyX, flyY); }
             // the dragon's loot, for whoever fought it, where its soul has come
-            if (counters[i] != null && GameServer.Resources.GameData.IdToObjectType.TryGetValue(Dragons[i].Dragon, out var type)
-                && GameServer.BehaviorDb.Definitions.TryGetValue(type, out var def))
+            if (counters[i] != null && GameServer.BehaviorDb.Definitions.TryGetValue(Type(Dragons[i].Dragon), out var def))
             {
                 s.TakeCounter(counters[i]);
                 def.Item2?.Handle(s, now);
@@ -499,6 +496,8 @@ namespace WorldServer.core.worlds.impl
             e.Death(ref time);
             dragon = null;
             deathStatue = Add(d.DeathStatue, x, y);
+            // an Elder dragon's remains, for a Necromantic Relic, clear of the way back
+            resurrection.BossResurrection.LeaveRemains(this, e, d.RoomX, d.RoomY + 4);
             // what all 17 kills sent: the dragon's own picture (its AnimatedTexture) at its <Size>180</Size>, named
             // s.teleporter, walking to the room's middle, then turned to stone by SetAlt1-4 0.2 s apart from 2.4 s, SetAlt4
             // stamped again at 5.0 s. A Portal has no ObjectDesc.
@@ -567,12 +566,12 @@ namespace WorldServer.core.worlds.impl
                 Later(800, () =>
                 {
                     wyvern.SetCondition(ConditionEffectIndex.Invincible, false);
-                    Say(wyvern, "Ivory Wyvern", "I owe you much, but I cannot let you leave. These walls will make a fine graveyard for your bones.");
+                    Say(wyvern, NameOf(wyvern), "I owe you much, but I cannot let you leave. These walls will make a fine graveyard for your bones.");
                 });
                 Later(3800, () =>
                 {
                     var four = Fourth.HasValue ? Of(Fourth.Value).Short : "?";
-                    Say(wyvern, "Ivory Wyvern", "Thanks to you, I have determined " + four + " to be the mightiest ally!");
+                    Say(wyvern, NameOf(wyvern), "Thanks to you, I have determined " + four + " to be the mightiest ally!");
                 });
                 Later(1000, IvoryStatues);
             });

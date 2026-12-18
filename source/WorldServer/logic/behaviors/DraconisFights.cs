@@ -375,7 +375,9 @@ namespace WorldServer.logic.behaviors
             if (v.If != null && !v.If(w)) return;
             double local;
             if (!In(v.FromMs, v.ToMs, v.CycleMs, clock, out local)) return;
-            long slot = (long)((local - v.FromMs) / Math.Max(1, v.PeriodMs));
+            // the Elder lair's attack a third more often
+            int period = Math.Max(1, w.Elder ? v.PeriodMs / 4 * 3 : v.PeriodMs);
+            long slot = (long)((local - v.FromMs) / period);
             if (v.CycleMs > 0) slot += (long)(clock / v.CycleMs) * 100000;
             long last;
             if (r.Slots.TryGetValue(v, out last) && last == slot) return;

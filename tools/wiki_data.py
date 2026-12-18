@@ -84,7 +84,11 @@ WORLD_PLACED = {
                          "LOD Blue Egg", "LOD Veridian Soul Shard", "LOD Abundant Shield", "LOD Obsidian Soul Shard",
                          "LOD Ivory Wyvern"],
     "The Ivory Wyvern": ["LOD Ivory Wyvern"],
+    "The Elder Ivory Wyvern": ["Elder Ivory Wyvern"],
 }
+# (the same hall, with Elder monsters)
+WORLD_PLACED["Lair of Elder Draconis"] = [
+    "Elder Ivory Wyvern" if m == "LOD Ivory Wyvern" else "Elder " + m for m in WORLD_PLACED["Lair of Draconis"]]
 
 class Data:
     def __init__(self):

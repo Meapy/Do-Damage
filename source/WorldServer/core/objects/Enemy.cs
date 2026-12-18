@@ -274,7 +274,14 @@ namespace WorldServer.core.objects
 
         /// <summary>Another's damage counter for its own: its loot goes to whoever fought that one (a
         /// dragon's soul, DraconisWorld).</summary>
-        public void TakeCounter(DamageCounter counter) => DamageCounter = counter;
+        public void TakeCounter(DamageCounter counter)
+        {
+            DamageCounter = counter;
+            PaysFor = counter.Host;
+        }
+
+        /// <summary>Whose loot this drops, when it isn't its own.</summary>
+        public Enemy PaysFor { get; private set; }
 
         public int Damage(Player from, ref TickTime time, int dmg, bool noDef, bool itsPoison = false, params ConditionEffect[] effs)
         {

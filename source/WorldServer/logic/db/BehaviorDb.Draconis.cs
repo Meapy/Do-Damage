@@ -10,41 +10,15 @@ namespace WorldServer.logic
         private _ Draconis = () => DraconisBehaviours(Behav(), false);
         private _ ElderDraconis = () => DraconisBehaviours(Behav(), true);
 
-        // The Lair of Draconis and its Elder version (BehaviorDb.Elder.cs). Four dragons sleep in
-        // rooms round the altar, each behind a corridor of rubble. A dragon's soul stands before its
-        // corridor: walking onto it takes you into the dragon's room. A slain dragon drops its loot
-        // itself and clears the corridor back to the altar. Once all four are dead the altar
-        // opens the Elder Ivory Wyvern. The regular lair is a dungeon of its own (DraconisWorld.cs);
-        // these regular monsters are the Arena's.
+        // The dragons the Lair of Draconis and its Elder version had before the hall both are now
+        // (DraconisWorld.cs, BehaviorDb.LairOfDraconis.cs): the Arena's, and, raised by a Necromantic
+        // Relic, the Elder lair's Empowered dragons (resurrection.json).
         private static Ctor DraconisBehaviours(Ctor db, bool elder)
         {
             string N(string id) => ElderOr(id, elder);
             string E(string id) => ElderDefines(id, elder);
             int Cd(int ms) => ElderCooldown(ms, elder);
             MobDrops ElderLoot(double threshold, params MobDrops[] drops) => new Threshold(threshold, elder ? drops : new MobDrops[0]);
-
-            // where each soul sends you, in its dragon's room
-            State Soul(string colour, float x, float y) =>
-                new State(
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true),
-                    new State("open",
-                        new TeleportPlayer(1, x, y, true),
-                        new EntityExistsTransition(N($"NM {colour} Dragon Dead"), 200, "gone")
-                        ),
-                    new State("gone",
-                        new Decay(1000)
-                        )
-                    );
-
-            // the corridor of rubble (one kind of wall per corridor) between a room and the altar
-            State OpenWall(string rubble) =>
-                new State(
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true),
-                    new State("closed"),
-                    new State("open",
-                        new RemoveTileObject(rubble, 22)
-                        )
-                    );
 
             State Marker() =>
                 new State(
@@ -134,40 +108,6 @@ namespace WorldServer.logic
                     )];
 
             return db
-            .Init(E("NM Altar of Draconis"),
-                new State(
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true),
-                    new State("Idle",
-                        new PlayerWithinTransition(10, "Greet")
-                        ),
-                    new State("Greet",
-                        new Taunt(true, "Choose the Dragon Soul you wish to commune with! Step onto a soul to enter its dragon's lair."),
-                        new TimedTransition(1000, "Waiting")
-                        ),
-                    new State("Waiting",
-                        new EntitiesNotExistsTransition(200, "Done",
-                            N("NM Blue Dragon God"), N("NM Red Dragon God"), N("NM Green Dragon God"), N("NM Black Dragon God"))
-                        ),
-                    new State("Done",
-                        new Taunt(true, elder
-                            ? "The four dragon souls are freed. The Elder Ivory Wyvern awaits you!"
-                            : "The four dragon souls are freed. The Ivory Wyvern awaits you!"),
-                        new TossObject(elder ? "Elder Ivory Wyvern Portal" : "Ivory Wyvern Portal", 3, 0, coolDown: 999999),
-                        new TimedTransition(2000, "Gone")
-                        ),
-                    new State("Gone",
-                        new Decay(0)
-                        )
-                    )
-                )
-            .Init(E("NM Blue Dragon Soul"), Soul("Blue", 59.5f, 25.5f))
-            .Init(E("NM Red Dragon Soul"), Soul("Red", 28.5f, 56.5f))
-            .Init(E("NM Green Dragon Soul"), Soul("Green", 90.5f, 56.5f))
-            .Init(E("NM Black Dragon Soul"), Soul("Black", 59.5f, 87.5f))
-            .Init(E("NM Blue Open Wall"), OpenWall("Ice Cave Wall"))
-            .Init(E("NM Red Open Wall"), OpenWall("Iron Brick"))
-            .Init(E("NM Green Open Wall"), OpenWall("Jungle Temple Walls"))
-            .Init(E("NM Black Open Wall"), OpenWall("Blue Wall"))
             .Init(E("NM Blue Dragon Dead"), Marker())
             .Init(E("NM Red Dragon Dead"), Marker())
             .Init(E("NM Green Dragon Dead"), Marker())
@@ -179,7 +119,6 @@ namespace WorldServer.logic
                     new ScaleHP2(15),
                     new StayCloseToSpawn(0.5, 12),
                     new TransformOnDeath(N("NM Blue Dragon Dead")),
-                    new OrderOnDeath(200, N("NM Blue Open Wall"), "open"),
                     new State("1",
                         new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true),
                         new SetAltTexture(1),
@@ -292,7 +231,6 @@ namespace WorldServer.logic
                     new ScaleHP2(15),
                     new StayCloseToSpawn(0.5, 12),
                     new TransformOnDeath(N("NM Red Dragon Dead")),
-                    new OrderOnDeath(200, N("NM Red Open Wall"), "open"),
                     new State("1",
                         new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true),
                         new SetAltTexture(1),
@@ -450,7 +388,6 @@ namespace WorldServer.logic
                     new ScaleHP2(15),
                     new StayCloseToSpawn(0.5, 14),
                     new TransformOnDeath(N("NM Black Dragon Dead")),
-                    new OrderOnDeath(200, N("NM Black Open Wall"), "open"),
                     new State("1",
                         new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true),
                         new SetAltTexture(1),
@@ -516,7 +453,6 @@ namespace WorldServer.logic
                     new ScaleHP2(15),
                     new StayCloseToSpawn(0.5, 12),
                     new TransformOnDeath(N("NM Green Dragon Dead")),
-                    new OrderOnDeath(200, N("NM Green Open Wall"), "open"),
                     new State("1",
                         new ConditionEffectBehavior(ConditionEffectIndex.Invincible, true),
                         new SetAltTexture(1),

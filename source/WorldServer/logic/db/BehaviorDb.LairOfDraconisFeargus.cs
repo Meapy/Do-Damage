@@ -210,20 +210,36 @@ namespace WorldServer.logic
             };
         }
 
-        private _ LairOfDraconisFeargus = () => Behav()
-            .Init("LOD Feargus the Obsidian Dragon", new State(new LodFight(FeargusFight()), new LodFeargusLook(), new LodFeargusDeathWalk(), new ScaleHP2(15)),
-                LodFeargusLoot())
-            .Init("LOD Shade of Feargus Ram", new State(new LodFeargusRam()))
-            .Init("LOD Shade of Feargus N", new State(new LodFeargusShade(270), FgShadeShots(270)))
-            .Init("LOD Shade of Feargus E", new State(new LodFeargusShade(0), FgShadeShots(0)))
-            .Init("LOD Shade of Feargus S", new State(new LodFeargusShade(90), FgShadeShots(90)))
-            .Init("LOD Shade of Feargus W", new State(new LodFeargusShade(180), FgShadeShots(180)))
-            .Init("LOD Obsidian Soul Shard", new State(new LodFeargusShard(FgShardShots())))
+        private _ LairOfDraconisFeargus = () => LodFeargus(Behav(), false);
+        private _ ElderLairOfDraconisFeargus = () => LodFeargus(Behav(), true);
+
+        private static Ctor LodFeargus(Ctor db, bool elder)
+        {
+            string E(string id) => ElderDefines(id, elder);
+            MobDrops ElderLoot(double threshold, params MobDrops[] drops) => new Threshold(threshold, elder ? drops : new MobDrops[0]);
+
+            return db
+            .Init(E("LOD Feargus the Obsidian Dragon"), new State(new LodFight(FeargusFight()), new LodFeargusLook(), new LodFeargusDeathWalk(), new ScaleHP2(15)),
+                new LootSet(LodFeargusLoot()), ElderLoot(0.01,
+                    new TierLoot(12, ItemType.Weapon, 0.08), new TierLoot(13, ItemType.Weapon, 0.04),
+                    new TierLoot(13, ItemType.Armor, 0.08), new TierLoot(14, ItemType.Armor, 0.04),
+                    new TierLoot(6, ItemType.Ability, 0.06), new TierLoot(6, ItemType.Ring, 0.06),
+                    new ItemLoot("Elder Draconis Key", 0.01),
+                    new ItemLoot("Potion of Max Dexterity", 0.03), new ItemLoot("Lightning Bow", 0.02),
+                    new ItemLoot("Celestial Blade", 0.005), new ItemLoot("Ray Katana", 0.02),
+                    new ItemLoot("Doku No Ken", 0.02), new ItemLoot("Midnight Star", 0.02)))
+            .Init(E("LOD Shade of Feargus Ram"), new State(new LodFeargusRam()))
+            .Init(E("LOD Shade of Feargus N"), new State(new LodFeargusShade(270), FgShadeShots(270)))
+            .Init(E("LOD Shade of Feargus E"), new State(new LodFeargusShade(0), FgShadeShots(0)))
+            .Init(E("LOD Shade of Feargus S"), new State(new LodFeargusShade(90), FgShadeShots(90)))
+            .Init(E("LOD Shade of Feargus W"), new State(new LodFeargusShade(180), FgShadeShots(180)))
+            .Init(E("LOD Obsidian Soul Shard"), new State(new LodFeargusShard(FgShardShots())))
             // the winds: only the first-killed dragon's fires in P4, its wall's bullet straight into the room (W 0, N 90, S 270, E 180)
-            .Init("LOD Feargus Wind N", new State(new LodFeargusWind(null, 90, true)))
-            .Init("LOD Feargus Wind W", new State(new LodFeargusWind(LodDragon.Pyyr, 0, false)))
-            .Init("LOD Feargus Wind S", new State(new LodFeargusWind(LodDragon.Nikao, 270, true)))
-            .Init("LOD Feargus Wind E", new State(new LodFeargusWind(LodDragon.Limoz, 180, false)));
+            .Init(E("LOD Feargus Wind N"), new State(new LodFeargusWind(null, 90, true)))
+            .Init(E("LOD Feargus Wind W"), new State(new LodFeargusWind(LodDragon.Pyyr, 0, false)))
+            .Init(E("LOD Feargus Wind S"), new State(new LodFeargusWind(LodDragon.Nikao, 270, true)))
+            .Init(E("LOD Feargus Wind E"), new State(new LodFeargusWind(LodDragon.Limoz, 180, false)));
+        }
 
         // his drops, which his soul brings to the hall (DraconisWorld.SoulToLoot)
         private static MobDrops[] LodFeargusLoot() => new MobDrops[] {

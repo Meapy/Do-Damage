@@ -227,7 +227,7 @@ namespace WorldServer.logic.loot
             var xmlitem = gameData.Items;
             var itemtoid = gameData.IdToObjectType;
 
-            if (enemy.ObjectDesc.HealthBarBoss == true)
+            if ((enemy.PaysFor ?? enemy).ObjectDesc.HealthBarBoss == true)
             {
                 if (TimeOfYear.CurrentMonth == TimeOfYear.Month.May ||
                     TimeOfYear.CurrentMonth == TimeOfYear.Month.January)
@@ -248,7 +248,7 @@ namespace WorldServer.logic.loot
             if (enemy.Legendary)*/
 
             // the Elder dungeons' bosses drop the Necromantic Relic (core/resurrection)
-            core.resurrection.BossResurrection.AddRelicDrop(enemy, list);
+            core.resurrection.BossResurrection.AddRelicDrop(enemy.PaysFor ?? enemy, list);
             return list;
         }
 

@@ -203,15 +203,28 @@ namespace WorldServer.logic
                 });
         }
 
-        private _ LairOfDraconisPyyr = () => Behav()
-            .Init("LOD Pyyr the Crimson Dragon", new State(
+        private _ LairOfDraconisPyyr = () => LodPyyr(Behav(), false);
+        private _ ElderLairOfDraconisPyyr = () => LodPyyr(Behav(), true);
+
+        private static Ctor LodPyyr(Ctor db, bool elder)
+        {
+            string E(string id) => ElderDefines(id, elder);
+            MobDrops ElderLoot(double threshold, params MobDrops[] drops) => new Threshold(threshold, elder ? drops : new MobDrops[0]);
+
+            return db
+            .Init(E("LOD Pyyr the Crimson Dragon"), new State(
                 new LodFight(PyyrFight()),
                 new LodWakeLook(PyyrOpeningMs, 0.2f, 15, 0x00FFFFFF),
                 new PyyrDiamond(PyyrMoveVolleys(), PyyrStopVolleys()), new ScaleHP2(15)),
-                LodPyyrLoot())
+                new LootSet(LodPyyrLoot()), ElderLoot(0.01,
+                    new TierLoot(12, ItemType.Weapon, 0.08), new TierLoot(13, ItemType.Weapon, 0.04),
+                    new TierLoot(13, ItemType.Armor, 0.08), new TierLoot(14, ItemType.Armor, 0.04),
+                    new TierLoot(6, ItemType.Ability, 0.06), new TierLoot(6, ItemType.Ring, 0.06),
+                    new ItemLoot("Elder Draconis Key", 0.01),
+                    new ItemLoot("Potion of Max Vitality", 0.03), new ItemLoot("Momento of the Fire Dragon", 0.02)))
             // one shot about at the player: b0 every 1.21 s, b1 every 1.81 s with Feargus third. Nikao or Limoz third: the
             // nearest covered (b0's cadence) with b2 / b3.
-            .Init("LOD Crimson Soul Shard", new State(
+            .Init(E("LOD Crimson Soul Shard"), new State(
                 new PyyrShard(),
                 new LodShots(
                     new LodVolley { Id = 0, PeriodMs = 1210, If = w => w.Third != LodDragon.Feargus && w.Third != LodDragon.Nikao && w.Third != LodDragon.Limoz },
@@ -220,9 +233,10 @@ namespace WorldServer.logic
                     new LodVolley { Id = 3, PeriodMs = 1210, If = w => w.Third == LodDragon.Limoz })))
             // a Feargus-first room's tornadoes: wobbling within 0.6 tile, b0 LOD Black Spin at the player every 1.21 s
             // within its 7.5-tile reach
-            .Init("LOD Shade Tornado", new State(
+            .Init(E("LOD Shade Tornado"), new State(
                 new Prioritize(new StayCloseToSpawn(0.2, 1), new Wander(0.1)),
                 new LodShots(new LodVolley { Id = 0, PeriodMs = 1210, Range = 7.5 })));
+        }
 
         // his drops, which his soul brings to the hall (DraconisWorld.SoulToLoot)
         private static MobDrops[] LodPyyrLoot() => new MobDrops[] {

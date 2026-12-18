@@ -398,7 +398,8 @@ BOSS_OVERRIDE = {"Tomb of the Ancients": "Tomb Defender", "Elder Tomb of the Anc
                  "Lost Halls": "LH Marble Colossus", "The Void": "LH Void Entity",
                  "Elder Lost Halls": "Elder LH Marble Colossus", "Elder Cultist Hideout": "Elder LH Malus 2",
                  "The Elder Void": "Elder LH Void Entity",
-                 "Lair of Draconis": "LOD Ivory Wyvern", "The Ivory Wyvern": "LOD Ivory Wyvern", "The Elder Ivory Wyvern": "Elder lod Ivory Wyvern",
+                 "Lair of Draconis": "LOD Ivory Wyvern", "The Ivory Wyvern": "LOD Ivory Wyvern", "The Elder Ivory Wyvern": "Elder Ivory Wyvern",
+                 "Lair of Elder Draconis": "Elder Ivory Wyvern",
                  "Lair of Shaitan": "md1 Head of Shaitan",
                  "Woodland Labyrinth": "Murderous Megamoth", "Magic Woods": "MW Fountain Spirit",
                  "Cave of A Thousand Treasures": "Golden Oryx Effigy", "The Black Between": "The Mysterious One",
@@ -424,6 +425,7 @@ OPENS_FROM = {
                       "open it (it drops from Malus and the Elder Malus).",
     # RealmManager.OpenHive, not a drop
     "The Nest": "The realm's Killer Bee Nest opens it, beside the Hive's portal, when its last guardian bee falls.",
+    "The Ivory Wyvern": "The Ivory Wyvern Key opens it: a reward for the week's community goals.",
 }
 
 
@@ -625,6 +627,10 @@ DUNGEON_FIGHT_NOTES = {
     "The Crawling Depths": CRAWLING_NOTE,
     "Lair of Draconis": DRACONIS_NOTE,
     "The Ivory Wyvern": WYVERN_NOTE,
+    "Lair of Elder Draconis": DRACONIS_NOTE + " The Elder dragons and the Elder Wyvern have twice the health, hit harder "
+                              "and attack a third more often.",
+    "The Elder Ivory Wyvern": WYVERN_NOTE.replace("The hall of the Lair of Draconis", "The hall of the Lair of Elder Draconis")
+                              + " The Elder Wyvern has twice the health, hits harder and attacks a third more often.",
     "Magic Woods": WOODS_NOTE,
     "Mad Lab": LAB_NOTE,
     "Woodland Labyrinth": LABYRINTH_NOTE,
@@ -696,11 +702,9 @@ RAISE_DUNGEON_NOTES = {
                       "hold the cornus: he circles the heart of the sanctum fighting as one with it, round and "
                       "round three turns (his own fans and rings of ice, then armoured with icicle crosses and "
                       "Frostfall, then rings of piercing bolts), and the Cornus Unbound still comes at a tenth.",
-    "Lair of Elder Draconis": "Each of the four Elder dragons leaves its own remains in its lair, so it takes a relic for "
-                              "each: a group with four can raise them all. Like the Elder dragon, the Empowered one turns "
-                              "into a loot balloon when it falls. The balloon holds the Elder dragon's loot at its "
-                              "usual chances; the doubled chances and the second roll below come with the dragon "
-                              "itself.",
+    "Lair of Elder Draconis": "Each of the four Elder dragons leaves its own remains in its room, near its Death Statue, "
+                              "and the Elder Ivory Wyvern leaves its own in the hall, so it takes a relic for each. A "
+                              "raised dragon fights in its Empowered form, with attacks of its own.",
     "Elder Tomb of the Ancients": "Bes, Nut and Geb each leave their own remains where they fall, and each needs a relic of "
                                   "its own. Raised, a god won't fight in the tomb: the first tears the boss room's wall open "
                                   "and a walled causeway lined with braziers builds itself across the dark to the Hall of "
@@ -710,9 +714,6 @@ RAISE_DUNGEON_NOTES = {
                                   "circle the sun together, all three at once if you raise them all, their artifacts with them.",
 }
 RAISE_NOTES = {
-    "Elder lod Ivory Wyvern": "Like the Elder Wyvern, the Empowered one turns into the Ivory Wyvern's loot when it "
-                              "falls. That holds the Elder Wyvern's loot at its usual chances; the doubled chances and "
-                              "the second roll below come with the Wyvern itself.",
 }
 
 class Gen:
@@ -1425,7 +1426,7 @@ class Gen:
             if dg:
                 rows.append(("Dungeon", '<a href="dungeons.html#d-%s">%s</a>' % (slugify(dg["id"]), esc(dname))))
             rows.append(("Health", "<strong>%s</strong> (the Elder boss has %s), %+d defense; more in a group, as for the Elder boss"
-                         % ("{:,}".format(emp), "{:,}".format(hp), bonus)))
+                         % ("{:,}".format(emp), "{:,}".format(d.boss_health(b.get("fallen", b["boss"]))), bonus)))
             rows.append(("Soul attacks", "Soul Nova bolts hit for <strong>%d</strong>, the Soul Storm's for %d and slow you 2 s; "
                          "Wailing Souls have %s health" % (b["soulDamage"], round(b["soulDamage"] * 0.7), "{:,}".format(soul_hp))))
             # a raid boss's (and the Trench's) phases of its own (EmpoweredSignatures.cs)

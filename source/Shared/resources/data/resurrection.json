@@ -623,6 +623,7 @@
   },
   {
    "boss": "Elder NM Green Dragon God",
+   "fallen": "Elder LOD Limoz the Veridian Dragon",
    "dungeon": "Lair of Elder Draconis",
    "name": "Limoz the Veridian Dragon",
    "corpse": "Elder NM Green Dragon God Remains",
@@ -676,6 +677,7 @@
   },
   {
    "boss": "Elder NM Blue Dragon God",
+   "fallen": "Elder LOD Nikao the Azure Dragon",
    "dungeon": "Lair of Elder Draconis",
    "name": "Nikao the Azure Dragon",
    "corpse": "Elder NM Blue Dragon God Remains",
@@ -725,6 +727,7 @@
   },
   {
    "boss": "Elder NM Red Dragon God",
+   "fallen": "Elder LOD Pyyr the Crimson Dragon",
    "dungeon": "Lair of Elder Draconis",
    "name": "Pyyr the Crimson Dragon",
    "corpse": "Elder NM Red Dragon God Remains",
@@ -778,6 +781,7 @@
   },
   {
    "boss": "Elder NM Black Dragon God",
+   "fallen": "Elder LOD Feargus the Obsidian Dragon",
    "dungeon": "Lair of Elder Draconis",
    "name": "Feargus the Obsidian Dragon",
    "corpse": "Elder NM Black Dragon God Remains",
@@ -1127,6 +1131,7 @@
   },
   {
    "boss": "Elder lod Ivory Wyvern",
+   "fallen": "Elder Ivory Wyvern",
    "dungeon": "The Elder Ivory Wyvern",
    "name": "Ivory Wyvern",
    "corpse": "Elder lod Ivory Wyvern Remains",
