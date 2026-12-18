@@ -509,6 +509,8 @@ pub struct Settings {
     pub glow: bool,
     /// Livelier colours and a little contrast in the world, its edges darker.
     pub vivid: bool,
+    /// How bright the world is (1: as drawn).
+    pub brightness: f32,
     /// Draw for an HDR display, the glow brighter than white (desktop). It follows Windows'
     /// HDR setting until the player picks (`hdr_chosen`), and only the pick is kept.
     pub hdr: bool,
@@ -544,6 +546,9 @@ pub const MAX_FPS: [u32; 8] = [0, 30, 60, 120, 144, 165, 240, 360];
 /// The world zoom's range (`Settings::zoom`).
 pub const ZOOM_MIN: f32 = 0.9;
 pub const ZOOM_MAX: f32 = 1.3;
+/// The world's brightness, darkest and brightest.
+pub const BRIGHT_MIN: f32 = 0.5;
+pub const BRIGHT_MAX: f32 = 1.5;
 
 /// The chat size's range (`Settings::chat_size`).
 pub const CHAT_MIN: f32 = 0.5;
@@ -585,6 +590,7 @@ impl Default for Settings {
             fullscreen: false,
             glow: true,
             vivid: true,
+            brightness: 1.0,
             hdr: crate::hdr::windows_hdr().is_some(),
             hdr_chosen: false,
             camera_angle: None,
@@ -727,6 +733,7 @@ impl Settings {
 ", self.bubbles);
         out += &format!("masterVolume={}\nsfxVolume={}\nmusicVolume={}\n", self.sound.master_volume, self.sound.sfx_volume, self.sound.music_volume);
         out += &format!("worldZoom={}\n", self.zoom);
+        out += &format!("worldBrightness={}\n", self.brightness);
         out += &format!("chatSize={}\nchatBackground={}\nchatHidden={}\n", self.chat_size, self.chat_alpha, self.chat_hidden);
         out += &format!("playerOpacity={}\npetOpacity={}\notherShotsOpacity={}\n", self.player_alpha, self.pet_alpha, self.others_shots);
         out += &format!("maxFps={}\n", self.max_fps);
@@ -832,6 +839,7 @@ impl Settings {
                 "chatSize" => s.chat_size = value.parse::<f32>().map_or(1.0, |z| z.clamp(CHAT_MIN, CHAT_MAX)),
                 "chatBackground" => s.chat_alpha = value.parse::<f32>().ok().filter(|a| a.is_finite()).map_or(1.0, |a| a.clamp(0.0, 1.0)),
                 "chatHidden" => s.chat_hidden = value.parse::<u8>().map_or(0, |m| m & crate::hud::ChatKind::EVERY),
+                "worldBrightness" => s.brightness = value.parse::<f32>().ok().filter(|b| b.is_finite()).map_or(1.0, |b| b.clamp(BRIGHT_MIN, BRIGHT_MAX)),
                 "maxFps" => s.max_fps = value.parse().unwrap_or(0),
                 "cameraAngle" => s.camera_angle = value.parse().ok().filter(|a: &f64| a.is_finite()),
                 "preferredServer" => s.preferred_server = value.to_owned(),
@@ -894,6 +902,7 @@ enum Slider {
     Sfx,
     Music,
     Zoom,
+    Brightness,
     MaxFps,
     PlayerAlpha,
     PetAlpha,
@@ -1003,6 +1012,7 @@ fn set_slider(slider: Slider, track: [f32; 4], x: f64, settings: &mut Settings) 
         Slider::Music => settings.sound.music_volume = v,
         Slider::Sfx => settings.sound.sfx_volume = v,
         Slider::Zoom => settings.zoom = ZOOM_MIN + v * (ZOOM_MAX - ZOOM_MIN),
+        Slider::Brightness => settings.brightness = BRIGHT_MIN + v * (BRIGHT_MAX - BRIGHT_MIN),
         Slider::PlayerAlpha => settings.player_alpha = v,
         Slider::PetAlpha => settings.pet_alpha = v,
         Slider::OthersShots => settings.others_shots = v,
@@ -1194,6 +1204,7 @@ impl OptionsUi {
                             *settings.toggle(t) = *d.clone().toggle(t);
                         }
                         settings.zoom = d.zoom;
+                        settings.brightness = d.brightness;
                         settings.max_fps = d.max_fps;
                         settings.hdr_chosen = false;
                     }
@@ -1421,7 +1432,12 @@ impl OptionsUi {
                         let i = MAX_FPS.iter().position(|&f| f == settings.max_fps).unwrap_or(0);
                         let fv = i as f32 / (MAX_FPS.len() - 1) as f32;
                         let fps = if settings.max_fps == 0 { tr("No limit").to_owned() } else { settings.max_fps.to_string() };
-                        vec![(Slider::Zoom, tr("World zoom"), v, pct(settings.zoom)), (Slider::MaxFps, tr("Max frame rate"), fv, fps)]
+                        let bv = (settings.brightness - BRIGHT_MIN) / (BRIGHT_MAX - BRIGHT_MIN);
+                        vec![
+                            (Slider::Brightness, tr("World brightness"), bv, pct(settings.brightness)),
+                            (Slider::Zoom, tr("World zoom"), v, pct(settings.zoom)),
+                            (Slider::MaxFps, tr("Max frame rate"), fv, fps),
+                        ]
                     }
                     Tab::Touch => {
                         let i = TouchMode::ALL.iter().position(|&m| m == settings.touch_mode).unwrap_or(1);
@@ -1761,6 +1777,10 @@ mod tests {
         assert_eq!(s.chat_size, CHAT_MIN);
         set_slider(Slider::ChatSize, track, 300.0, &mut s);
         assert_eq!(s.chat_size, CHAT_MAX);
+        set_slider(Slider::Brightness, track, 100.0, &mut s);
+        assert_eq!(s.brightness, BRIGHT_MIN);
+        set_slider(Slider::Brightness, track, 200.0, &mut s);
+        assert_eq!(s.brightness, 1.0, "the middle is as drawn");
         set_slider(Slider::ChatAlpha, track, 150.0, &mut s);
         assert_eq!(s.chat_alpha, 0.25);
         set_slider(Slider::Pings, track, 200.0, &mut s);
@@ -1782,6 +1802,7 @@ mod tests {
         s.sound.music_volume = 0.25;
         s.sound.master_volume = 0.6;
         s.zoom = 1.2;
+        s.brightness = 0.7;
         s.max_fps = 144;
         s.camera_angle = Some(1.5);
         s.preferred_server = "Europe".into();
@@ -1809,6 +1830,10 @@ mod tests {
         assert_eq!(t.key(Bind::MoveUp), Some(KeyCode::KeyQ));
         assert_eq!(t.key(Bind::RotateLeft), None, "Q went to moving up");
         assert!(t.to_text().contains("someFutureOption=7\n"));
+        // brightness stays within the slider, and nonsense is as drawn
+        for (text, want) in [("0", BRIGHT_MIN), ("9", BRIGHT_MAX), ("NaN", 1.0), ("", 1.0)] {
+            assert_eq!(Settings::from_text(&format!("worldBrightness={text}\n")).brightness, want);
+        }
         // before 2.5.5 other players' shots were a switch, their pets' another
         let old = Settings::from_text("allyShots=0\npetShots=0\n");
         assert_eq!(old.others_shots, 0.0);

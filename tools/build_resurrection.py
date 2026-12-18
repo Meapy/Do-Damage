@@ -61,6 +61,12 @@ SFX = os.path.join(ROOT, "source", "Shared", "resources", "web", "sfx", "monster
 TYPES = os.path.join(ROOT, "tools", "resurrection", "types.json")
 TYPE_RANGE = (0x8C00, 0x8D00)
 
+# the dungeon's own boss, where it isn't the one raised: it leaves the same remains
+FALLEN = {"Elder NM Green Dragon God": "Elder LOD Limoz the Veridian Dragon",
+          "Elder NM Blue Dragon God": "Elder LOD Nikao the Azure Dragon",
+          "Elder NM Red Dragon God": "Elder LOD Pyyr the Crimson Dragon",
+          "Elder NM Black Dragon God": "Elder LOD Feargus the Obsidian Dragon",
+          "Elder lod Ivory Wyvern": "Elder Ivory Wyvern"}
 RELIC = "Necromantic Relic"
 SOUL_BOLT = "Necromantic Soul Bolt"
 RITUAL_SOUL = "Necromantic Ritual Soul"
@@ -865,7 +871,7 @@ def build(objects, types):
             else:
                 loot.append((item, round(min(chance * 2, chance + 0.1, 1.0), 4)))
         loot.append((uts[boss_id], UT_CHANCE))
-        config.append({"boss": boss_id, "dungeon": dungeon, "name": name, "corpse": corpse_id, "empowered": emp_id,
+        config.append({"boss": boss_id, **({"fallen": FALLEN[boss_id]} if boss_id in FALLEN else {}), "dungeon": dungeon, "name": name, "corpse": corpse_id, "empowered": emp_id,
                        "soulDamage": dmg, "loot": [[i, c] for i, c in loot],
                        # for the wiki: its item, the top-tier item it's built on, and how much stronger
                        "item": uts[boss_id], "itemBase": BASES[boss_id], "itemStrength": STRENGTH[boss_id]})

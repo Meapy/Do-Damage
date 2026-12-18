@@ -631,7 +631,7 @@ class St:
 
 
 def is_transition(name):
-    return name.endswith("Transition")
+    return name.endswith("Transition") or name == "GuestsGone"
 
 
 def build(node, parent=None):
@@ -680,6 +680,8 @@ def targets(tr):
             out.extend(x for x in v if isinstance(x, str))
     if tr.name == "PlayerTextTransition":
         out = [a.get("targetState")] if isinstance(a.get("targetState"), str) else out[:1]
+    if tr.name == "GuestsGone":
+        out = [a.get("target")]
     if tr.name in ("EntitiesNotExistsTransition", "KilledSinceEntryTransition"):
         out = [a["targetState"]] if isinstance(a.get("targetState"), str) else []
     return [t for t in out if t]
@@ -890,6 +892,12 @@ SPECIAL = {
     "MwPulse": "bursts all round itself as it lands",
     "MwLob": "lobs bombs at you",
     "MwConeShoot": "fires fans of shots",
+    # Belladonna
+    "SeedRing": "is circled by a ring of seeds that fire spears outwards",
+    "GrowFlowers": "grows flowers all over the garden that fire all round themselves",
+    "BudGuard": "is guarded by four buds that fire spears",
+    "Lunge": "lunges at somebody and bursts where it lands",
+    "BombPattern": "throws bombs at marked circles",
 }
 
 MOVES = [  # the first that's there says how it moves
@@ -897,7 +905,7 @@ MOVES = [  # the first that's there says how it moves
     ("Protect", None), ("Orbit", None), ("Circle", "circles round"), ("CircleArena", "circles the room"), ("CircleSpawn", "paces round its spot"),
     ("Swirl", None), ("TangentChase", "darts round you"), ("CircleInPlace", None), ("StayBack", "keeps its distance"), ("BackAndForth", "paces back and forth"),
     ("MoveLine", "moves about the room"), ("MoveTo", "moves about the room"), ("MoveTo2", "moves about the room"),
-    ("MoveTo3", "moves about the room"), ("Wander", "wanders"), ("NewWander", "wanders"),
+    ("MoveTo3", "moves about the room"), ("Wander", "wanders"), ("NewWander", "wanders"), ("RoamGarden", "walks about the garden"),
 ]
 STAYS = ("StayCloseToSpawn", "ReturnToSpawn")
 
@@ -1167,7 +1175,7 @@ class Describer:
             if len(ts) == 1:
                 return "Once the %s are gone" % plural(ts[0])
             return ("Once %s are gone" % join(ts)) if ts else "Once its minions are gone"
-        if n == "GroupNotExistTransition":
+        if n in ("GroupNotExistTransition", "GuestsGone"):
             return "Once its minions are gone"
         if n == "KilledSinceEntryTransition":
             return "After its minions fall"

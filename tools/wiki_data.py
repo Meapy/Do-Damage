@@ -79,7 +79,21 @@ WORLD_PLACED = {
                             "Crawling Grey Spider", "Crawling Grey Spotted Spider", "Crawling Red Spotted Spider",
                             "Crawling Hunter Spider", "Crawling Weaver Spider", "Crawling Stalker Spider",
                             "Crawling Goliath Spider", "Crawling Creeper Spider", "Crawling Skitter Spider"],
+    "Lair of Draconis": ["LOD Pyyr the Crimson Dragon", "LOD Nikao the Azure Dragon", "LOD Limoz the Veridian Dragon",
+                         "LOD Feargus the Obsidian Dragon", "LOD Crimson Soul Shard", "LOD Azure Soul Shard",
+                         "LOD Blue Egg", "LOD Veridian Soul Shard", "LOD Abundant Shield", "LOD Obsidian Soul Shard",
+                         "LOD Ivory Wyvern"],
+    "Belladonna's Garden": ["vlntns Botany Bella", "Bella Seed", "vlntns Bella Bud 1", "vlntns Red", "vlntns White", "vlntns Yellow"],
+    "Beachzone": ["Captain Pinch", "Party Crab", "Giant Beach Ball", "Tiki Barkeep", "Sunburnt Tourist", "Coconut Monkey",
+                  "Flaming Tiki", "The Big Kahuna", "Surfing Shark", "Masked Party God", "Conga Dancer", "Party Beach Ball"],
+    "Hidden Interregnum": ["Black Blade Ozuchi", "Izel the Grand Shaman", "Pirate Queen Ramm", "Nefret the Pharaoh", "The Wanderer"],
+    "The Ivory Wyvern": ["LOD Ivory Wyvern"],
+    "The Elder Ivory Wyvern": ["Elder Ivory Wyvern"],
 }
+WORLD_PLACED["Elder Beach Zone"] = ["Elder " + m for m in WORLD_PLACED["Beachzone"]]
+# (the same hall, with Elder monsters)
+WORLD_PLACED["Lair of Elder Draconis"] = [
+    "Elder Ivory Wyvern" if m == "LOD Ivory Wyvern" else "Elder " + m for m in WORLD_PLACED["Lair of Draconis"]]
 
 class Data:
     def __init__(self):

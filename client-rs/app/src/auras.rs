@@ -93,6 +93,14 @@
 //! - The Grand Maestro: the staff's five lines in gold on the ground, a note riding them round,
 //!   and the tip of his lyre-bow glinting as he keeps time.
 //!
+//! The Blademaster's skins from the Armoire (`<SkinLook>`, tools/draw_blademaster.py), each a quiet thing:
+//! - The Straw Hat Wanderer: a breeze round them, a leaf now and then blown by on it.
+//! - The Oni Duelist: a dull red glow under them, dark smoke curling off it.
+//! - The Snow Fox: a cold light underfoot, two little foxfires circling.
+//! - The Viper: a green glow, a drop of venom now and then falling and spreading where it lands.
+//! - The Asura of a Thousand Cuts: three pale blades floating behind him, stirring one after
+//!   another, over a thin crimson ring.
+//!
 //! The First White Star (the Paladin's, given to the first white star, tools/draw_white_star_skin.py):
 //! the white star turning on the ground under him in a ring of gold on pale light, small stars
 //! rising off him, and stars left glinting where he stepped.
@@ -157,6 +165,11 @@ pub enum SkinLook {
     Skald,
     Phantom,
     Maestro,
+    Breeze,
+    Oni,
+    Kitsune,
+    Viper,
+    Asura,
     WhiteStar,
 }
 
@@ -207,6 +220,11 @@ impl SkinLook {
             "skald" => SkinLook::Skald,
             "phantom" => SkinLook::Phantom,
             "maestro" => SkinLook::Maestro,
+            "breeze" => SkinLook::Breeze,
+            "oni" => SkinLook::Oni,
+            "kitsune" => SkinLook::Kitsune,
+            "viper" => SkinLook::Viper,
+            "asura" => SkinLook::Asura,
             "whitestar" => SkinLook::WhiteStar,
             _ => return None,
         })
@@ -241,6 +259,10 @@ impl SkinLook {
                 | SkinLook::Harlequin
                 | SkinLook::Skald
                 | SkinLook::Phantom
+                | SkinLook::Breeze
+                | SkinLook::Oni
+                | SkinLook::Kitsune
+                | SkinLook::Viper
         )
     }
 }
@@ -942,6 +964,40 @@ pub fn ground(r: &mut Renderer, w: &Wearer, trails: &Trails, to_screen: &dyn Fn(
             p.dot(nx, ny, 0.04 * t, 0xFFE8A0, 0.75);
             p.line([nx + 0.035 * t, ny], [nx + 0.035 * t, ny - 0.14 * t], 0.016 * t, 0xFFE8A0, 0.75);
         }
+        SkinLook::Oni => {
+            p.glow(x, y, 0.48 * t, 0.2 * t, 0xD02028, 0.13 + 0.05 * (ms * 0.0021).sin());
+        }
+        SkinLook::Kitsune => {
+            p.glow(x, y, 0.46 * t, 0.19 * t, 0xA8E0FF, 0.13 + 0.03 * (ms * 0.0016).sin());
+        }
+        SkinLook::Viper => {
+            p.glow(x, y, 0.44 * t, 0.18 * t, 0x70D040, 0.11);
+            // where the last drop fell, spreading
+            let (ph, c) = cycle(now, 0, 2400);
+            if ph > 0.5 {
+                let k = (ph - 0.5) * 2.0;
+                let dx = x + (h(0, c) - 0.5) * 0.7 * t;
+                p.band(dx, y, (0.04 + 0.14 * k) * t, (0.02 + 0.06 * k) * t, 0.75, 1.0, 0.0, TAU, 0x98F040, 0.5 * (1.0 - k));
+            }
+        }
+        SkinLook::Asura => {
+            let breath = 0.5 + 0.5 * (ms * 0.0016).sin();
+            p.glow(x, y, 0.58 * t, 0.25 * t, 0xC01C30, 0.13 + 0.04 * breath);
+            p.band(x, y, 0.56 * t, 0.24 * t, 0.95, 1.0, 0.0, TAU, 0xFF5060, 0.3 + 0.1 * breath);
+            // three blades standing in the air behind him, fanned, each stirring in its turn
+            for i in 0..3 {
+                let lean = (i as f32 - 1.0) * 0.5;
+                let stir = 0.04 * t * (ms * 0.0019 + i as f32 * 1.7).sin();
+                let (ux, uy) = (lean.sin(), -lean.cos());
+                let from = [x + 0.5 * t * ux, y - 0.5 * t + 0.45 * t * uy + stir];
+                let guard = [from[0] + 0.1 * t * ux, from[1] + 0.1 * t * uy];
+                let tip = [from[0] + 0.62 * t * ux, from[1] + 0.62 * t * uy];
+                p.line(from, guard, 0.035 * t, 0x8A2030, 0.6);
+                p.line(guard, tip, 0.05 * t, 0xFF6070, 0.22);
+                p.line(guard, tip, 0.026 * t, 0xE8EEFF, 0.6);
+                p.line([guard[0] - 0.05 * t * uy, guard[1] + 0.05 * t * ux], [guard[0] + 0.05 * t * uy, guard[1] - 0.05 * t * ux], 0.025 * t, 0xFFD060, 0.65);
+            }
+        }
         SkinLook::WhiteStar => {
             // stars left where he stepped, shrinking as they fade
             for (mx, my, age, left) in trails.marks(w.id, now) {
@@ -959,7 +1015,7 @@ pub fn ground(r: &mut Renderer, w: &Wearer, trails: &Trails, to_screen: &dyn Fn(
             p.star(x, y, 0.5 * t, 0.43, ms * 0.0005, 0xFFC040, 0.85);
             p.star(x, y, 0.42 * t, 0.43, ms * 0.0005, 0xFFFFFF, 0.7 + 0.25 * breath);
         }
-        SkinLook::Warden | SkinLook::Hermit | SkinLook::Harlequin => {}
+        SkinLook::Warden | SkinLook::Hermit | SkinLook::Harlequin | SkinLook::Breeze => {}
     }
 }
 
@@ -1732,6 +1788,60 @@ pub fn air(r: &mut Renderer, w: &Wearer, now: i32) {
             let tw = (1.0 - k).powi(3);
             p.twinkle(x + 0.36 * t, y - 0.95 * t, 0.07 * t * (0.4 + tw), 0xFFE8A0, 0.3 + 0.6 * tw);
         }
+        SkinLook::Breeze => {
+            // a breath of wind passing, and a leaf on it
+            for i in 0..2u32 {
+                let (ph, c) = cycle(now, i, 3000);
+                let way = if h(i + 5, c) < 0.5 { -1.0 } else { 1.0 };
+                let at = |k: f32| [x + way * (k * 1.5 - 0.75) * t, y - (0.25 + 0.6 * h(i, c) + 0.06 * (k * 7.0).sin()) * t];
+                let a = (ph * PI).sin();
+                if i == 0 {
+                    for s in 0..4 {
+                        p.line(at((ph - 0.05 * s as f32).max(0.0)), at((ph - 0.05 * (s + 1) as f32).max(0.0)), 0.014 * t, 0xC8FFEC, a * (0.4 - 0.09 * s as f32));
+                    }
+                }
+                let [lx, ly] = at(ph);
+                p.diamond(lx, ly, 0.05 * t, 0.026 * t, ph * 8.0, 0x5CA848, 0xA8D870, 0.8 * a);
+            }
+        }
+        SkinLook::Oni => {
+            // dark smoke curling off them, its edge still red
+            for i in 0..3u32 {
+                let (ph, c) = cycle(now, i, 2300);
+                let sx = x + (h(i, c) - 0.5) * 0.7 * t + 0.07 * t * (ph * 6.0 + i as f32 * 2.0).sin();
+                let sy = y - (0.1 + 1.0 * ph) * t;
+                p.glow(sx, sy, (0.07 + 0.08 * ph) * t, (0.06 + 0.07 * ph) * t, ramp(&[0xE02830, 0x401420, 0x18101C], ph), 0.45 * (1.0 - ph));
+            }
+        }
+        SkinLook::Kitsune => {
+            // two foxfires circling, small blue flames
+            for i in 0..2 {
+                let a = ms * 0.0011 + i as f32 * PI;
+                let (cx, cy) = (x + 0.52 * t * a.cos(), y - 0.45 * t + 0.16 * t * a.sin() + 0.04 * t * (ms * 0.003 + i as f32).sin());
+                let flick = 0.85 + 0.15 * (ms * 0.015 + i as f32 * 2.0).sin();
+                p.glow(cx, cy, 0.11 * t, 0.11 * t, 0x60B8FF, 0.3 * flick);
+                p.tri([[cx - 0.03 * t, cy], [cx + 0.03 * t, cy], [cx + 0.01 * t * (ms * 0.009).sin(), cy - 0.11 * t * flick]], 0x90D8FF, 0.85);
+                p.dot(cx, cy - 0.01 * t, 0.024 * t, 0xFFFFFF, 0.9);
+            }
+        }
+        SkinLook::Viper => {
+            // a drop of venom falling off a blade
+            let (ph, c) = cycle(now, 0, 2400);
+            if ph < 0.5 {
+                let k = ph * 2.0;
+                let dx = x + (h(0, c) - 0.5) * 0.7 * t;
+                p.diamond(dx, y - 0.6 * t * (1.0 - k * k), 0.018 * t, 0.034 * t, 0.0, 0x70D030, 0xD0FF80, 0.9 * (k * 6.0).min(1.0));
+            }
+        }
+        SkinLook::Asura => {
+            // now and then a glint runs off the edge of one of the blades behind him
+            let (ph, c) = cycle(now, 0, 2100);
+            if ph < 0.25 {
+                let lean = ((h(0, c) * 3.0).floor() - 1.0) * 0.5;
+                let k = 0.6 + 0.5 * ph * 4.0;
+                p.twinkle(x + k * t * lean.sin(), y - 0.5 * t - (k - 0.05) * t * lean.cos(), 0.08 * t * (ph * 4.0 * PI).sin(), 0xFFE0E0, 0.9);
+            }
+        }
         SkinLook::WhiteStar => {
             // small stars rising off him from the ring, turning as they go
             for i in 0..5u32 {
@@ -1776,6 +1886,12 @@ mod tests {
         }
         assert_eq!(SkinLook::named("maestro"), Some(SkinLook::Maestro));
         assert!(SkinLook::Maestro.sixteen());
+        for (name, look) in [("breeze", SkinLook::Breeze), ("oni", SkinLook::Oni), ("kitsune", SkinLook::Kitsune), ("viper", SkinLook::Viper)] {
+            assert_eq!(SkinLook::named(name), Some(look));
+            assert!(!look.sixteen(), "{name}");
+        }
+        assert_eq!(SkinLook::named("asura"), Some(SkinLook::Asura));
+        assert!(SkinLook::Asura.sixteen());
         assert_eq!(SkinLook::named("whitestar"), Some(SkinLook::WhiteStar));
         assert!(SkinLook::WhiteStar.sixteen());
         // Emberwake's and Starfall's: 16-pixel skins all

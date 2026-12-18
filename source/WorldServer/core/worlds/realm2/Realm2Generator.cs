@@ -18,6 +18,7 @@ namespace WorldServer.core.worlds.realm2
         public int Tiles;
         public string Link;                 // an event land joined by a bridge or a pool (older maps')
         public IntPoint? LinkTo;            // and where (RealmSnapshot)
+        public List<IntPoint> Lairs = new List<IntPoint>();     // where its quests live (Realm2EventPainter)
         public int PainterSeed;             // an event land's (RealmSnapshot draws it again from it)
         // the midlands' clearings for the Lucky gods; an event land's arena
         public List<(string Event, IntPoint At)> Events = new List<(string, IntPoint)>();
@@ -68,7 +69,7 @@ namespace WorldServer.core.worlds.realm2
         /// Which map a seed makes: a snapshot written under another (RealmSnapshot.Map) has its
         /// lands somewhere this map doesn't, so they aren't drawn again.
         /// </summary>
-        public const int Version = 2;
+        public const int Version = 3;
 
         public const int Width = 640, Height = 480;
         private const int StarterDepth = 58;    // how far along the way out the lowlands reach from the spawn

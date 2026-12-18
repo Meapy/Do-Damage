@@ -13,13 +13,19 @@ Outputs (generated, don't edit):
   source/Shared/resources/worlds/Realm2;
 - the Pentaract Tower's sprite (realm2/art16.py), in its XML in the server's and the client's
   Encounters;
+- the number of the picture of each pet and ally that looks like a land's small monster (LOOKALIKES),
+  in the Permapets and CustomItems XML;
 - Realm2Grounds.xml and Realm2Objects.xml, in source/Shared/resources/xml/custom and the client's
   custom/xmls (the realm event bosses with their Empowered shots, tools/realm_empowered.py);
-- the sheets Realm2Env8x8.png (grounds, scenery, walls, the key), Realm2Env16x16.png (the portal),
+- Realm2Chars32x32.png (the camps' bosses and the rest drawn big: realm2/big.py), Realm2Floors128x128.png
+  (the pictures painted across floors), Realm2Models128x128.png and custom/objects/realm2*.obj (solid
+  scenery, realm2/solid.py);
+- the sheets Realm2Env8x8.png (grounds, scenery, walls, the key), Realm2Env16x16.png (the portal), Realm2Env32x32.png (the waystones),
   Realm2Chars8x8.png and Realm2Chars16x16.png (monsters and quest monsters, seven frames each) in
   the client's custom/images, registered for the Rust client by tools/gen_rs_manifest.py.
 Type codes are kept stable in tools/realm2/types.json. Needs Pillow.
 """
+import glob
 import json
 import math
 import os
@@ -30,7 +36,7 @@ import xml.etree.ElementTree as ET
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from realm2 import adapt, adapted, art, art16, setpieces  # noqa: E402
+from realm2 import adapt, adapted, art, art16, big, camp_scenery, camps32, camps_art, guards32, land_scenery, land_scenery2, lands32, lands32b, lands32c, setpieces  # noqa: E402
 import realm_empowered  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -48,8 +54,14 @@ GROUND_TYPES = (0x7800, 0x7900)
 OBJECT_TYPES = (0x7900, 0x7B00)
 ENV8 = ("realm2Env8x8", "Realm2Env8x8.png")
 ENV16 = ("realm2Env16x16", "Realm2Env16x16.png")
+ENV32 = ("realm2Env32x32", "Realm2Env32x32.png")
 CHARS8 = ("realm2Chars8x8", "Realm2Chars8x8.png")
 CHARS16 = ("realm2Chars16x16", "Realm2Chars16x16.png")
+CHARS32 = ("realm2Chars32x32", "Realm2Chars32x32.png")
+FLOORS = ("realm2Floors128x128", "Realm2Floors128x128.png")
+MODELS = ("realm2Models128x128", "Realm2Models128x128.png")
+MODELS_DIR = os.path.join(CLIENT, "custom", "objects")
+BLOCKER = "R2 Blocker"      # invisible: fills the tiles round a model that takes up more than one
 COLS = 16           # cells across the environment sheets
 CHAR_COLS = 4       # characters across the character sheets (seven frames each)
 
@@ -464,6 +476,51 @@ GROUNDS = {
     "R2 Frigid Pool": ("frost", p_water(C("#0c2846"), C("#1e4a74"), C("#9fd2f0")), 3,
                        {"Sink": None, "Speed": "0.6", "MinDamage": "30", "MaxDamage": "30",
                         "Animate": ("Flow", {"dx": "0.05", "dy": "0.05"}), "BlendPriority": "4"}, "0x163A60"),
+    # the Plaguebound Church: wet earth and grave moss, the nave's tiles where the Plague Doctor works,
+    # and gutters of what he has poured away
+    "R2 Church Earth": ("plague", p_speckle(C("#3c4434"), C("#262c20"), C("#5a6448"), 0.2), 4,
+                        {"BlendPriority": "5"}, "0x3C4434"),
+    "R2 Grave Moss": ("plague", p_speckle(C("#50602c"), C("#34441c"), C("#7c9040"), 0.24), 4,
+                      {"BlendPriority": "6"}, "0x50602C"),
+    "R2 Nave Tiles": ("plague", p_flagstones(C("#6c7060"), C("#34382c"), C("#8c907c")), 4,
+                      {"BlendPriority": "7"}, "0x6C7060"),
+    "R2 Plague Water": ("plague", p_water(C("#3c6010"), C("#68981c"), C("#c8f048")), 3,
+                        {"Sink": None, "Speed": "0.6", "MinDamage": "25", "MaxDamage": "25",
+                         "Animate": ("Flow", {"dx": "0.05", "dy": "0.05"}), "BlendPriority": "4"}, "0x5A8418"),
+    # the Haunted Hollow: dusk-dark grass, leaves by the armful, the patch's turned earth, witch's brew
+    "R2 Dusk Grass": ("hollow", p_speckle(C("#5c4424"), C("#403018"), C("#86642c"), 0.2), 4,
+                      {"BlendPriority": "5"}, "0x5C4424"),
+    "R2 Leaf Litter": ("hollow", p_petals(C("#7c4418"), C("#5c300f"), (C("#d83820"), C("#f09020"), C("#d8b030"))), 4,
+                       {"BlendPriority": "6"}, "0x9A5418"),
+    "R2 Patch Soil": ("hollow", p_dunes(C("#4a2c1c"), C("#60402a"), C("#341c12")), 4,
+                      {"BlendPriority": "7"}, "0x4A2C1C"),
+    "R2 Witch's Brew": ("hollow", p_water(C("#3c1c6c"), C("#6434a8"), C("#d0a0ff")), 3,
+                        {"Sink": None, "Speed": "0.6", "MinDamage": "25", "MaxDamage": "25",
+                         "Animate": ("Flow", {"dx": "0.05", "dy": "0.05"}), "BlendPriority": "4"}, "0x5830A0"),
+    # the Primeval Jungle: ferny floor and loam, cracked rock with fossils in it, tar that holds on to you
+    "R2 Jungle Floor": ("primal", p_speckle(C("#2c6428"), C("#1c481c"), C("#4c8c3c"), 0.24), 4,
+                        {"BlendPriority": "5"}, "0x2C6428"),
+    "R2 Fern Loam": ("primal", p_speckle(C("#5c4628"), C("#40301a"), C("#48803a"), 0.26), 4,
+                     {"BlendPriority": "6"}, "0x5C4628"),
+    "R2 Fossil Rock": ("primal", p_cracks(C("#8c7850"), C("#5c4c30"), None, 0.16), 4,
+                       {"BlendPriority": "7"}, "0x8C7850"),
+    "R2 Tar Pit": ("primal", p_water(C("#14100e"), C("#241c1a"), C("#5c4c48")), 3,
+                   {"Sink": None, "Speed": "0.35",
+                    "Animate": ("Flow", {"dx": "0.02", "dy": "0.02"}), "BlendPriority": "4"}, "0x1C1614"),
+    # the camps' (camps_art.py, Realm2Camps.cs): a tavern's boards, a pack's trampled earth, a hoard
+    # spilled over rock, old weathered stone, a smith's cinders, a brood's mulch, a parade ground
+    "R2 Tavern Boards": ("tavern", p_planks(P["tavern"]["3"], P["tavern"]["1"], C("#b07c4c")), 4,
+                         {"BlendPriority": "8"}, "0x8E5C34"),
+    "R2 Trampled Earth": ("pack", p_speckle(C("#5c4838"), C("#3a2c22"), C("#80684e"), 0.2), 4,
+                          {"BlendPriority": "6"}, "0x5C4838"),
+    "R2 Dragon Gold": ("hoard", p_hoard(C("#4a3a30"), C("#2c201a"), P["hoard"]["3"], P["hoard"]["8"]), 4,
+                       {"BlendPriority": "7"}, "0x9A7428"),
+    "R2 Old Stones": ("falsword", p_flagstones(P["falsword"]["3"], P["falsword"]["1"], C("#b0b6c4")), 4,
+                      {"BlendPriority": "7"}, "0x848A98"),
+    "R2 Forge Cinders": ("forge", p_cracks(P["forge"]["2"], C("#1c1a20"), None, 0.1), 4,
+                         {"BlendPriority": "7"}, "0x38343E"),
+    "R2 Nest Mulch": ("brood", p_speckle(C("#4a3418"), P["brood"]["1"], P["brood"]["5"], 0.2), 4,
+                      {"BlendPriority": "7"}, "0x4A3418"),
 }
 
 # ------------------------------------------------------------------------------------------------
@@ -504,11 +561,15 @@ DECOR = {
     "R2 Rot Stump": ("block", 100, 120), "R2 Spore Patch": ("flat", 100, 100), "R2 Glowcap": ("plain", 90, 110),
     "R2 Ice Spire": ("block", 110, 150), "R2 Frozen Grave": ("block", 90, 110), "R2 Snow Drift": ("flat", 100, 110),
     "R2 Icicle Cluster": ("plain", 90, 110), "R2 Frost Brazier": ("block", 90, 110),
+    "R2 Torn Prayers": ("flat", 100, 100), "R2 Plague Weed": ("plain", 90, 110),
+    "R2 Blown Leaves": ("flat", 100, 100), "R2 Spilt Candy": ("flat", 90, 100),
+    "R2 Fern Patch": ("plain", 110, 150), "R2 Old Footprint": ("flat", 130, 160),
+    **camps_art.DECOR,
 }
 
 # braziers, vents and lanterns flicker: their glow letters swap for a second frame
 FLICKER = {"R2 Bone Brazier", "R2 Soul Brazier", "R2 Ember Vent", "R2 Stone Lantern", "R2 Glowcap", "R2 Star Shard",
-           "R2 Frost Brazier"}
+           "R2 Frost Brazier"} | camps_art.FLICKER
 
 # ------------------------------------------------------------------------------------------------
 # monsters: name -> (shown as, health, defence, size, flags, projectiles)
@@ -532,7 +593,8 @@ MOBS = {
         shot("Crystal Shard", 120, 60, 2500), shot("Blue Star", 90, 45, 3000, effect=("Slowed", 2)),
         shot("Purple Magic", 140, 80, 1500)], 19),
     "R2 Hypercube Warden": ("Hypercube Warden", 12000, 25, 120, "", [
-        shot("Silver Shield", 150, 60, 1500, multi=True), shot("Blue Bolt", 100, 90, 1300)], 18),
+        shot("Silver Shield", 150, 60, 1500, multi=True), shot("Blue Bolt", 100, 90, 1300),
+        shot("Crystal Shard", 110, 40, 3200)], 18),
     # --- the Watching Dark
     "R2 Floating Eye": ("Floating Eye", 1800, 10, 100, "gf", [shot("Red Star", 90, 60, 1800)]),
     "R2 Eye Swarmer": ("Eye Swarmer", 700, 5, 70, "gf", [shot("Red Fire", 60, 90, 900)]),
@@ -544,7 +606,8 @@ MOBS = {
         shot("Red Star", 120, 60, 2500), shot("Darkness Bolt", 100, 40, 4000, effect=("Blind", 2)),
         shot("Red Shard Bolt", 150, 100, 1000)], 19),
     "R2 Elder Watcher": ("Elder Watcher", 12000, 18, 120, "f", [
-        shot("White Bolt", 140, 50, 3000, size=130), shot("Purple Star", 0, 70, 3000, effect=("Blind", 3))], 18),
+        shot("White Bolt", 140, 50, 3000, size=130), shot("Purple Star", 0, 70, 3000, effect=("Blind", 3)),
+        shot("Red Star", 110, 70, 1800)], 18),
     # --- the Lost Lands
     "R2 Lost Sentry": ("Lost Sentry", 2000, 16, 75, "g", [
         shot("Blade", 110, 90, 600), shot("White Shard Bolt", 90, 70, 1500)]),
@@ -555,7 +618,8 @@ MOBS = {
     "R2 Sentry Captain": ("Sentry Captain", 12000, 22, 120, "", [
         shot("Blade", 140, 90, 700), shot("White Shard Bolt", 110, 70, 1800), shot("Blue Arrow", 120, 120, 1300)], 18),
     "R2 Forgotten Warlord": ("Forgotten Warlord", 15000, 25, 130, "", [
-        shot("Dark Gray Spinner", 140, 50, 2500), shot("Silver Shield", 160, 70, 1200, multi=True)], 19),
+        shot("Dark Gray Spinner", 140, 50, 2500), shot("Silver Shield", 160, 70, 1200, multi=True),
+        shot("White Shard Bolt", 120, 80, 1600)], 19),
     # --- the Tidepools
     "R2 Hermit Brute": ("Hermit Brute", 2400, 22, 110, "g", [shot("Aqua Missile", 110, 60, 1500)]),
     "R2 Tide Snapper": ("Tide Snapper", 1600, 10, 90, "g", [
@@ -564,9 +628,11 @@ MOBS = {
     "R2 Kelp Lurker": ("Kelp Lurker", 1800, 8, 100, "g", [
         shot("Green Spinner", 90, 40, 2600, effect=("Slowed", 2))]),
     "R2 Shellback Champion": ("Shellback Champion", 14000, 30, 130, "", [
-        shot("Aqua Missile", 140, 60, 2000), shot("Blue Bolt", 110, 90, 1300)], 18),
+        shot("Aqua Missile", 140, 60, 2000), shot("Blue Bolt", 110, 90, 1300),
+        shot("Blue Boomerang", 130, 70, 1800, multi=True)], 18),
     "R2 Ancient Snapper": ("Ancient Snapper", 12000, 20, 130, "", [
-        shot("Blue Boomerang", 150, 80, 1600, multi=True), shot("Aqua Missile", 110, 55, 2200)], 19),
+        shot("Blue Boomerang", 150, 80, 1600, multi=True), shot("Aqua Missile", 110, 55, 2200),
+        shot("Deep Sea Blast", 130, 45, 2600)], 19),
     # --- the Wreck Coast
     "R2 Drowned Buccaneer": ("Drowned Buccaneer", 1900, 12, 75, "g", [
         shot("Blade", 120, 100, 500), shot("Grey Boomerang", 90, 70, 1200)]),
@@ -577,9 +643,11 @@ MOBS = {
     "R2 Phantom Sloop": ("Phantom Sloop", 2600, 15, 85, "g", [
         shot("Black Ball", 120, 55, 2000, size=110), shot("Green Magic", 80, 70, 1400)]),
     "R2 Phantom Quartermaster": ("Phantom Quartermaster", 13000, 20, 120, "", [
-        shot("Green Star", 130, 60, 2400), shot("Black Ball", 160, 45, 2500, size=140)], 18),
+        shot("Green Star", 130, 60, 2400), shot("Black Ball", 160, 45, 2500, size=140),
+        shot("Black Missile", 110, 70, 1800)], 18),
     "R2 Abyssal Kraken": ("Abyssal Kraken", 15000, 18, 140, "", [
-        shot("Deep Sea Blast", 150, 50, 2600), shot("Black Missile", 110, 70, 2000)], 19),
+        shot("Deep Sea Blast", 150, 50, 2600), shot("Black Missile", 110, 70, 2000),
+        shot("Aqua Missile", 110, 50, 2600)], 19),
     # --- the Sunken Tombs
     "R2 Scarab": ("Scarab", 700, 15, 70, "g", [shot("Yellow Shard Bolt", 70, 80, 800)]),
     "R2 Tomb Mummy": ("Tomb Mummy", 2000, 12, 75, "g", [
@@ -587,18 +655,22 @@ MOBS = {
     "R2 Jackal Guard": ("Jackal Guard", 1800, 16, 75, "g", [shot("Yellow Missile", 120, 90, 1200)]),
     "R2 Sun Obelisk": ("Sun Idol", 2200, 30, 80, "gs", [shot("Yellow Energy Shot", 110, 55, 2500)]),
     "R2 Tomb Sentinel": ("Tomb Pharaoh", 14000, 24, 130, "", [
-        shot("Yellow Energy Shot", 130, 55, 2600), shot("Yellow Missile", 140, 90, 1400)], 18),
+        shot("Yellow Energy Shot", 130, 55, 2600), shot("Yellow Missile", 140, 90, 1400),
+        shot("Blue Bolt", 100, 55, 2400)], 18),
     "R2 Sand Scourge": ("Sand Scourge", 12000, 18, 130, "", [
-        shot("Yellow Shard Bolt", 110, 80, 1200), shot("Brown Magic", 100, 50, 2400, effect=("Slowed", 3))], 19),
+        shot("Yellow Shard Bolt", 110, 80, 1200), shot("Brown Magic", 100, 50, 2400, effect=("Slowed", 3)),
+        shot("Green Bolt", 120, 70, 1700, effect=("Bleeding", 2))], 19),
     # --- the Bonefields
     "R2 Bone Flayer": ("Bone Flayer", 1900, 12, 100, "g", [shot("White Shard Bolt", 110, 90, 900)]),
     "R2 Skull Wisp": ("Skull Wisp", 900, 5, 90, "gf", [shot("Fire Bolt", 90, 70, 1400)]),
     "R2 Blood Imp": ("Blood Imp", 1500, 8, 90, "g", [shot("Red Fire", 90, 80, 1200)]),
     "R2 Shrine Cultist": ("Shrine Cultist", 1800, 10, 75, "g", [shot("Cultist Fire Shot", 110, 60, 2000)]),
     "R2 Shrine Keeper": ("Shrine Keeper", 14000, 20, 120, "", [
-        shot("Cultist Fire Shot", 140, 60, 2400), shot("Red Star", 110, 70, 1800)], 19),
+        shot("Cultist Fire Shot", 140, 60, 2400), shot("Red Star", 110, 70, 1800),
+        shot("White Shard Bolt", 110, 55, 2200)], 19),
     "R2 Marrow Fiend": ("Marrow Fiend", 12000, 22, 130, "", [
-        shot("White Shard Bolt", 120, 80, 1600), shot("Red Shard Bolt", 150, 100, 1000)], 18),
+        shot("White Shard Bolt", 120, 80, 1600), shot("Red Shard Bolt", 150, 100, 1000),
+        shot("White Bolt", 130, 45, 2600)], 18),
     # --- the Jade Garden
     "R2 Komainu": ("Komainu", 2000, 20, 75, "g", [shot("Grey Star", 110, 60, 1400)]),
     "R2 Oni Mask": ("Oni Mask", 1800, 10, 65, "gf", [shot("Red Fire", 100, 70, 1500)]),
@@ -606,9 +678,11 @@ MOBS = {
         shot("Cyan Magic", 90, 80, 1500), shot("Pink Bolt", 80, 60, 2000)]),
     "R2 Lantern Wisp": ("Blossom Wisp", 900, 5, 60, "gf", [shot("Fire Bullet", 80, 60, 1600)]),
     "R2 Oni Warlord": ("Oni Warlord", 14000, 24, 130, "", [
-        shot("Red Fire", 130, 75, 1700), shot("Silver Shield", 160, 65, 1200, multi=True)], 19),
+        shot("Red Fire", 130, 75, 1700), shot("Silver Shield", 160, 65, 1200, multi=True),
+        shot("Red Star", 110, 60, 2000)], 19),
     "R2 Jade Golem": ("Jade Golem", 15000, 30, 130, "", [
-        shot("Crystal Green Shard", 140, 50, 2400), shot("Green Bolt", 110, 80, 1400)], 18),
+        shot("Crystal Green Shard", 140, 50, 2400), shot("Green Bolt", 110, 80, 1400),
+        shot("Grey Star", 120, 42, 3000)], 18),
     # --- the Dragon's Roost
     "R2 Drakeling": ("Drakeling", 1700, 10, 70, "gf", [shot("Fire Bolt", 100, 80, 1200)]),
     "R2 Magma Salamander": ("Kobold Hoarder", 1800, 14, 75, "g", [shot("Fire Missile", 110, 60, 1600)]),
@@ -617,9 +691,11 @@ MOBS = {
     "R2 Obsidian Golem": ("Hoard Mimic", 3000, 30, 80, "g", [
         shot("LOD Red Big Fireball", 150, 40, 2500)]),
     "R2 Wyrm Matriarch": ("Wyrm Matriarch", 15000, 22, 140, "f", [
-        shot("Dragon Attack Red Firewave", 160, 60, 1600, multi=True), shot("Fire Bolt", 110, 70, 2000)], 19),
+        shot("Dragon Attack Red Firewave", 160, 60, 1600, multi=True), shot("Fire Bolt", 110, 70, 2000),
+        shot("Fire Missile", 120, 45, 2800)], 19),
     "R2 Elder Drake": ("Elder Drake", 13000, 24, 130, "", [
-        shot("LOD Red Spinning Fireball", 140, 55, 2200), shot("Fire Missile", 120, 70, 1800)], 18),
+        shot("LOD Red Spinning Fireball", 140, 55, 2200), shot("Fire Missile", 120, 70, 1800),
+        shot("Cultist Fire Shot", 130, 50, 2400)], 18),
     # --- the Forgotten Kingdom
     "R2 Shattered Knight": ("Shattered Knight", 2000, 22, 80, "g", [
         shot("Silver Shield", 120, 70, 800, multi=True), shot("Blade", 110, 90, 600)]),
@@ -628,9 +704,11 @@ MOBS = {
     "R2 Stone Gargoyle": ("Stone Gargoyle", 1800, 25, 80, "gf", [shot("Grey Star", 100, 70, 1300)]),
     "R2 Soul Lantern": ("Soul Lantern", 1100, 10, 90, "gf", [shot("Cyan Magic", 80, 50, 2400)]),
     "R2 Forgotten Archmage": ("Forgotten Archmage", 13000, 18, 120, "", [
-        shot("Violet Missile", 130, 70, 2200), shot("Purple Star", 90, 60, 2000, effect=("Quiet", 2))], 19),
+        shot("Violet Missile", 130, 70, 2200), shot("Purple Star", 90, 60, 2000, effect=("Quiet", 2)),
+        shot("Blue Magic", 110, 45, 2800)], 19),
     "R2 King's Champion": ("King's Champion", 15000, 28, 130, "", [
-        shot("Silver Shield", 160, 70, 1400, multi=True), shot("Blade", 130, 100, 700)], 18),
+        shot("Silver Shield", 160, 70, 1400, multi=True), shot("Blade", 130, 100, 700),
+        shot("Yellow Energy Shot", 130, 55, 2400)], 18),
     # --- the Honey Meadow
     "R2 Worker Bee": ("Worker Bee", 700, 4, 55, "gf", [shot("EH Yellow Stinger Small", 70, 90, 800)]),
     "R2 Hornet Drone": ("Hornet Drone", 1600, 10, 65, "gf", [shot("EH Red Stinger Small", 100, 100, 900)]),
@@ -639,18 +717,22 @@ MOBS = {
     "R2 Pollen Sprite": ("Pollen Sprite", 900, 4, 90, "gf", [
         shot("Green Spinner", 60, 50, 2000, effect=("Slowed", 1))]),
     "R2 Royal Guard Bee": ("Royal Guard Bee", 13000, 20, 130, "f", [
-        shot("EH Yellow Glaive", 140, 70, 1800, multi=True), shot("EH Yellow Stinger Small", 100, 90, 1100)], 18),
+        shot("EH Yellow Glaive", 140, 70, 1800, multi=True), shot("EH Yellow Stinger Small", 100, 90, 1100),
+        shot("EH Red Stinger Small", 90, 55, 2200)], 18),
     "R2 Hornet Queen": ("Hornet Queen", 15000, 18, 140, "f", [
-        shot("EH Red Glaive", 150, 70, 1800, multi=True), shot("EH Red Stinger Small", 110, 100, 1100)], 19),
+        shot("EH Red Glaive", 150, 70, 1800, multi=True), shot("EH Red Stinger Small", 110, 100, 1100),
+        shot("EH Yellow Stinger Small", 90, 50, 2400)], 19),
     # --- the Thieves' Bazaar
     "R2 Hoard Rat": ("Hoard Rat", 700, 4, 70, "g", [shot("Golden Coin", 60, 90, 700)]),
     "R2 Cutpurse": ("Cutpurse", 1700, 8, 90, "g", [shot("Gold Blade", 100, 110, 700)]),
     "R2 Bazaar Bruiser": ("Bazaar Bruiser", 2600, 22, 110, "g", [shot("Golden Blast", 130, 45, 2000, size=120)]),
     "R2 Gold Gremlin": ("Gold Gremlin", 1500, 6, 85, "g", [shot("Golden Coin", 80, 80, 1400)]),
     "R2 Bandit King": ("Bandit King", 14000, 22, 130, "", [
-        shot("Gold Blade", 150, 110, 900, multi=True), shot("Golden Coin", 110, 70, 1800)], 19),
+        shot("Gold Blade", 150, 110, 900, multi=True), shot("Golden Coin", 110, 70, 1800),
+        shot("Blade", 130, 80, 1100)], 19),
     "R2 Gilded Effigy": ("Gilded Effigy", 15000, 30, 130, "", [
-        shot("Gold Fireball", 140, 55, 2400), shot("Treasurer Star Y", 110, 80, 1600)], 18),
+        shot("Gold Fireball", 140, 55, 2400), shot("Treasurer Star Y", 110, 80, 1600),
+        shot("Golden Coin", 100, 50, 2600)], 18),
     # --- the Starfall Crater
     "R2 Star Mote": ("Star Mote", 800, 5, 70, "gf", [shot("Starbound Mote", 60, 80, 1000)]),
     "R2 Astral Sentinel": ("Astral Sentinel", 2600, 25, 100, "g", [
@@ -659,9 +741,11 @@ MOBS = {
     "R2 Void Watcher": ("Void Watcher", 2000, 12, 100, "gf", [
         shot("Purple Star", 100, 60, 2200), shot("Blue Star", 70, 40, 3000, effect=("Slowed", 2))]),
     "R2 Star Prism": ("Star Prism", 14000, 25, 130, "f", [
-        shot("White Prism", 140, 60, 2200), shot("Starbound Mote", 100, 90, 1400)], 19),
+        shot("White Prism", 140, 60, 2200), shot("Starbound Mote", 100, 90, 1400),
+        shot("Red Star", 110, 60, 2200), shot("Yellow Missile", 110, 60, 2200), shot("Green Star", 110, 60, 2200), shot("Purple Magic", 110, 60, 2200)], 19),
     "R2 Comet Wraith": ("Comet Wraith", 13000, 18, 120, "f", [
-        shot("LOD Blue Fireball", 140, 70, 1800), shot("Blue Star", 100, 60, 2000)], 18),
+        shot("LOD Blue Fireball", 140, 70, 1800), shot("Blue Star", 100, 60, 2000),
+        shot("White Bolt", 120, 50, 2400)], 18),
     # --- the Blightwood
     "R2 Spore Puff": ("Spore Puff", 800, 4, 75, "g", [
         shot("GC Purple Mushroom Spore", 60, 50, 1500)]),
@@ -672,9 +756,11 @@ MOBS = {
         shot("Purple Spit", 100, 70, 1500, effect=("Slowed", 2))]),
     "R2 Mycelial Horror": ("Mycelial Horror", 15000, 24, 140, "", [
         shot("GC Green Mushroom Blast", 140, 50, 2400),
-        shot("GC Purple Mushroom Spore", 100, 40, 3000, effect=("Sick", 3))], 19),
+        shot("GC Purple Mushroom Spore", 100, 40, 3000, effect=("Sick", 3)),
+        shot("Crystal Green Shard", 120, 55, 2200)], 19),
     "R2 Rotcap Elder": ("Rotcap Elder", 14000, 28, 140, "", [
-        shot("GC Green Mushroom Wave", 150, 55, 1800, multi=True), shot("Green Gas", 90, 30, 3200, effect=("Slowed", 2))], 18),
+        shot("GC Green Mushroom Wave", 150, 55, 1800, multi=True), shot("Green Gas", 90, 30, 3200, effect=("Slowed", 2)),
+        shot("GC Purple Mushroom Spore", 100, 42, 2800)], 18),
     # --- the Frozen Barrow: the Ice Tomb's dead (its shots), out in the realm
     "R2 Ice Mite": ("Ice Mite", 800, 10, 75, "g", [shot("Frost Fang", 60, 90, 500)]),
     "R2 Barrow Mummy": ("Barrow Mummy", 2400, 18, 100, "g", [
@@ -684,9 +770,102 @@ MOBS = {
     "R2 Frostfang Wolf": ("Frostfang Wolf", 1800, 12, 100, "g", [
         shot("Frost Fang", 110, 110, 600, effect=("Bleeding", 1.5))]),
     "R2 Barrow Colossus": ("Barrow Colossus", 15000, 28, 140, "", [
-        shot("Ice Boulder", 150, 45, 2400, size=140), shot("Steel Shard", 120, 70, 1600, effect=("Armor Broken", 2))], 19),
+        shot("Ice Boulder", 150, 45, 2400, size=140), shot("Steel Shard", 120, 70, 1600, effect=("Armor Broken", 2)),
+        shot("Rime Shard", 110, 50, 2600)], 19),
     "R2 Frostfang Packmother": ("Frostfang Packmother", 13000, 20, 130, "", [
-        shot("Frost Fang", 140, 120, 700, effect=("Bleeding", 2)), shot("Rime Shard", 110, 80, 1500, effect=("Slowed", 1.5))], 18),
+        shot("Frost Fang", 140, 120, 700, effect=("Bleeding", 2)), shot("Rime Shard", 110, 80, 1500, effect=("Slowed", 1.5)),
+        shot("White Shard Bolt", 100, 55, 2200)], 18),
+    # --- the Plaguebound Church: what the Plague Doctor's patients turned into
+    "R2 Plague Rat": ("Plague Rat", 1700, 10, 62, "g", [
+        shot("Green Spider Bite", 100, 100, 700, effect=("Bleeding", 1.5)), shot("Acid Bubble", 80, 50, 1800)]),
+    "R2 Bell Penitent": ("Bell Penitent", 2000, 14, 70, "g", [
+        shot("Sound Wave", 95, 60, 1900, multi=True), shot("Gold Fireball", 100, 70, 1500)]),
+    "R2 Leech Bearer": ("Leech Bearer", 2400, 18, 72, "g", [
+        shot("Blood Proj", 90, 65, 1700, effect=("Bleeding", 2)), shot("Acid Bubble Large", 110, 45, 2200)]),
+    "R2 Hollow Bellringer": ("The Hollow Bellringer", 15000, 28, 130, "", [
+        shot("Sun Shockwave", 130, 50, 2400, multi=True), shot("Sound Wave", 110, 75, 1900, effect=("Dazed", 1)),
+        shot("Gold Fireball", 120, 45, 3000)], 19),
+    "R2 Plague Abbess": ("The Plague Abbess", 13000, 20, 125, "", [
+        shot("Green Gas", 100, 35, 3200, effect=("Sick", 2)), shot("Poison Fireball", 130, 75, 1700),
+        shot("Candle Fireball", 110, 55, 2500)], 18),
+    # --- the Haunted Hollow
+    "R2 Sickle Scarecrow": ("Sickle Scarecrow", 2200, 14, 72, "g", [
+        shot("Scythe Dagger", 110, 90, 900), shot("Scythe Dagger Large", 95, 55, 2000)]),
+    "R2 Hollow Bat": ("Hollow Bat", 1700, 6, 62, "gf", [
+        shot("Orange Sonic Bat Wave", 90, 65, 1800, effect=("Confused", 0.8)), shot("Purple Batshot", 80, 90, 1300)]),
+    "R2 Harvest Ghost": ("Harvest Ghost", 1900, 10, 68, "gf", [
+        shot("Candle Fireball", 100, 65, 1800), shot("Ghostly Blast", 85, 45, 2400)]),
+    "R2 Headless Rider": ("The Headless Rider", 14000, 24, 135, "", [
+        shot("Pumpkin", 140, 70, 2000, size=110), shot("Green Magic", 110, 50, 2600), shot("Scythe Dagger Large", 120, 90, 1100)], 19),
+    "R2 Hollow Witch": ("The Hollow Witch", 12500, 18, 125, "", [
+        shot("Purple Magic", 120, 50, 2700), shot("Spooky Sparkle 9000", 100, 80, 1700, effect=("Hallucinating", 3)),
+        shot("Orange Pumpkin Blast", 130, 60, 2100)], 18),
+    # --- the Primeval Jungle
+    "R2 Raptor": ("Raptor", 1800, 10, 68, "g", [
+        shot("Brown Claw", 115, 110, 600, effect=("Bleeding", 1.5)), shot("Feather", 75, 70, 1500)]),
+    "R2 Club Tail": ("Club Tail", 2600, 28, 78, "g", [
+        shot("Small Mossy V", 100, 55, 2000), shot("Bone Proj", 90, 70, 1600)]),
+    "R2 Pterosaur": ("Pterosaur", 1600, 6, 72, "gf", [
+        shot("Deadwater Macaw Feather", 85, 85, 1500), shot("Feather", 100, 60, 1900)]),
+    "R2 Tyrant King": ("The Tyrant King", 15000, 24, 145, "", [
+        shot("Brown Claw", 160, 110, 800, size=140, effect=("Bleeding", 2)), shot("Sound Wave", 115, 60, 2300, multi=True),
+        shot("Bone Proj", 110, 70, 2000)], 19),
+    "R2 Horned Elder": ("The Horned Elder", 15000, 30, 140, "", [
+        shot("Slag Boulder", 140, 50, 2500, size=120), shot("Bone Proj", 120, 80, 1600, effect=("Armor Broken", 2)),
+        shot("Leaf Twirl", 100, 45, 2900)], 18),
+    # --- the camps (BehaviorDb.Realm2Camps.cs): a boss each, a quest, and those round it
+    "R2 Haunted Piano": ("Haunted Piano", 7000, 10, 100, "s", [
+        shot("Harp Notes Small", 45, 50, 2400), shot("Harp Notes Large", 70, 75, 1600),
+        shot("Beer Shockwave", 60, 55, 1500, multi=True)], 10),
+    "R2 Tavern Brawler": ("Tavern Brawler", 900, 6, 90, "", [shot("Beer Bottle", 45, 70, 900)]),
+    "R2 Tavern Cutlass": ("Tavern Cutlass", 1100, 10, 90, "", [shot("Blade", 60, 90, 450)]),
+    "R2 Pack Alpha": ("Pack Alpha", 9000, 14, 100, "", [
+        shot("Blade", 80, 120, 450, multi=True), shot("Grey Star", 65, 60, 1800),
+        shot("Sound Wave", 50, 70, 1500, effect=("Slowed", 1.5))], 12),
+    "R2 Pack Wolf": ("Pack Wolf", 1300, 6, 90, "", [shot("Blade", 60, 100, 400)]),
+    "R2 Beast Merchant": ("Beast Merchant", 9000, 12, 90, "", [
+        shot("ChainScytheProj", 65, 70, 1300), shot("Golden Coin", 55, 60, 1800)], 12),
+    "R2 Smuggled Tiger": ("Smuggled Tiger", 2600, 8, 110, "", [shot("Blade", 75, 110, 450)]),
+    "R2 Smuggled Basilisk": ("Smuggled Basilisk", 2600, 12, 100, "", [
+        shot("Basilisk Acid", 60, 55, 1800, effect=("Slowed", 1.5))]),
+    "R2 Smuggled Unicorn": ("Smuggled Unicorn", 2600, 8, 100, "", [shot("White Shard Bolt", 60, 80, 1300)]),
+    "R2 Smuggled Parrot": ("Smuggled Parrot", 900, 2, 70, "f", [shot("Deadwater Parrot Feather", 45, 80, 900)]),
+    "R2 False Sword": ("False Sword in the Stone", 13000, 20, 115, "s", [
+        shot("Gold Blade", 75, 70, 1700), shot("Purple Star", 70, 50, 2400), shot("Blade", 95, 110, 900, multi=True)], 14),
+    "R2 Rebel Commander": ("Rebel Commander", 15000, 20, 95, "", [
+        shot("Silver Shield", 100, 65, 1300, multi=True), shot("Grey Missile", 80, 80, 1500), shot("Blue Bolt", 75, 60, 2000)], 15),
+    "R2 Rebel Engineer": ("Rebel Engineer", 2600, 12, 110, "", [shot("Iron Rivet", 65, 70, 1500)]),
+    "R2 Rebel Sharpshooter": ("Rebel Sharpshooter", 2200, 6, 110, "", [shot("Blue Arrow", 110, 130, 1300)]),
+    "R2 Rebel Brawler": ("Rebel Bruiser", 2600, 18, 110, "", [shot("Blade", 85, 100, 500)]),
+    "R2 Critter Brood": ("Giant Critter Brood", 20000, 18, 130, "s", [
+        shot("Insectile Spike", 100, 60, 2200), shot("Insectile Goo", 80, 45, 2600, effect=("Slowed", 2)),
+        shot("Larva Spit", 110, 75, 1500)], 17),
+    "R2 Critter Egg": ("Critter Egg", 700, 4, 100, "s", []),
+    "R2 Critter Hatchling": ("Critter Hatchling", 500, 2, 70, "", [shot("Insectile Spike", 55, 80, 700)]),
+    "R2 Critter Skitterer": ("Critter Skitterer", 3500, 14, 110, "", [shot("Green Spider Venom", 85, 65, 1500)]),
+    "R2 Critter Goliath": ("Critter Goliath", 9000, 20, 95, "", [
+        shot("Larva Spit", 100, 60, 2000), shot("Insectile Goo", 80, 50, 2200, effect=("Slowed", 1.5))]),
+    "R2 Infernal Ironsmith": ("Infernal Ironsmith", 22000, 24, 115, "", [
+        shot("Forge Hammer", 130, 80, 1400), shot("Forge Spark", 90, 60, 1800), shot("Fire Bolt", 100, 70, 1700)], 18),
+    "R2 Infernal Anvil": ("Infernal Anvil", 1000, 0, 75, "s", [shot("Forge Spark", 80, 50, 1900)]),
+    "R2 Forged Sword": ("Forged Sword", 3500, 18, 130, "f", [shot("Blade", 115, 110, 500), shot("Fire Bolt", 90, 60, 1400)]),
+    "R2 Forged Axe": ("Forged Axe", 4500, 24, 130, "f", [shot("Fire Missile", 110, 60, 1300)]),
+    "R2 Forged Spear": ("Forged Spear", 3500, 14, 130, "f", [shot("Fire Bolt", 100, 100, 1300)]),
+    "R2 Slumbering Dragon": ("Slumbering Dragon", 26000, 26, 135, "", [
+        shot("Dragon Attack Red Small Fireball", 120, 70, 1900), shot("Gold Fireball", 95, 50, 2600),
+        shot("Dragon Attack Red Firewave", 140, 60, 1500, multi=True)], 19),
+    "R2 Dragon's Treasure": ("Dragon's Treasure", 9000, 10, 95, "s", [shot("Golden Coin", 70, 50, 2000)]),
+    # the sealed waystones' guardians
+    "R2 Iron Marshal": ("Iron Marshal", 30000, 26, 130, "", [
+        shot("Blade", 130, 110, 700, multi=True), shot("Red BigBullet", 110, 60, 2000), shot("Gold Bullet", 95, 85, 1600)], 19),
+    "R2 Marshal's Soldier": ("Marshal's Soldier", 4200, 14, 100, "", [shot("Gold Bullet", 95, 95, 1300)]),
+    "R2 Gilded Magistrate": ("Gilded Magistrate", 28000, 20, 130, "f", [
+        shot("Gold Shot", 110, 45, 3200), shot("Purple Magic", 100, 65, 1900), shot("Golden Blast", 130, 50, 1800, size=120)], 19),
+    "R2 Magistrate's Double": ("Gilded Magistrate", 2500, 0, 130, "f", [shot("Purple Magic", 70, 60, 1700)]),
+    "R2 Pale Prophet": ("Pale Prophet", 28000, 18, 125, "f", [
+        shot("Sunspark", 100, 55, 2400), shot("Darkness Bolt", 100, 45, 2900), shot("White Star Stunner", 120, 70, 1500)], 19),
+    "R2 Orb of Dawn": ("Orb of Dawn", 6000, 10, 90, "f", [shot("Sun Bullet", 95, 60, 1800)]),
+    "R2 Orb of Dusk": ("Orb of Dusk", 6000, 10, 90, "f", [shot("Darkness Star", 85, 45, 2400, effect=("Slowed", 1.2))]),
     # --- the realm events' own monsters (both realms: RealmManager's events, BehaviorDb.RealmEvents.cs)
     # the Gilded Thief, its decoys (named as it is) and the coffers it drops, some of them mimics
     "Gilded Thief": ("Gilded Thief", 30000, 20, 130, "e", [
@@ -716,6 +895,21 @@ MOBS = {
     "Herald's Sarcophagus": ("Frozen Sarcophagus", 6000, 0, 130, "es", [shot("Tomb Snowflake", 80, 45, 1800)]),
     "Herald's Dead": ("Barrow Dead", 3000, 15, 100, "e", [
         shot("Rime Shard", 90, 70, 1500, effect=("Slowed", 1.5))]),
+    # the Plague Doctor, his cures (worse than what they're for) and the rats that come for what's spilt
+    "Plague Doctor": ("The Plague Doctor", 60000, 28, 150, "e", [
+        shot("Poison Fireball", 140, 80, 1700), shot("Green Gas", 100, 32, 3600, effect=("Sick", 2)),
+        shot("Acid Bubble Large", 120, 55, 2600), shot("Blood Proj", 110, 70, 2000, effect=("Bleeding", 2))], 20),
+    "Plague Cure": ("The Doctor's Cure", 4500, 10, 85, "es", [shot("Acid Bubble", 85, 45, 2100)]),
+    "Spilt Cure": ("Spilt Cure", 1000, 0, 80, "es", []),
+    # the Possessed Pumpkin and the small ones round it, which wake when it does
+    "Possessed Pumpkin": ("The Possessed Pumpkin", 60000, 32, 155, "e", [
+        shot("Pumpkin", 150, 60, 2400, size=130), shot("Flame Breath", 110, 75, 1500), shot("Orange Pumpkin Blast", 120, 48, 3200),
+        shot("Orange Pumpkin Wave", 130, 55, 2400, multi=True)], 20),
+    "Possessed Pumpkinling": ("Pumpkinling", 3000, 12, 75, "e", [shot("Orange Pumpkin Blast", 85, 70, 1400)]),
+    # the Ancient Kaiju: claws, a leap, and the light down its back that comes out of its mouth
+    "Ancient Kaiju": ("The Ancient Kaiju", 65000, 34, 180, "e", [
+        shot("Brown Claw", 150, 90, 1300, size=150), shot("Blue Power Wave", 130, 110, 1500),
+        shot("Colossal Rock", 130, 48, 3000), shot("Blue Star", 100, 60, 2800)], 20),
     # --- the newer gods of the Godlands, from the old myths (both realms: RealmManager's Mountains,
     # BehaviorDb.Godlands.cs)
     # Loki: plays a trick at random, and now and then it backfires
@@ -775,12 +969,37 @@ SOUNDS = {
     "star": ("monster/golems_hit", "monster/golems_death"),
     "blight": ("monster/slimes_hit", "monster/slimes_death"),
     "frost": ("monster/mummies_hit", "monster/mummies_death"),
+    "plague": ("monster/zombies_hit", "monster/zombies_death"),
+    "hollow": ("monster/ghosts_hit", "monster/ghosts_death"),
+    "primal": ("monster/lizard_god_hit", "monster/lizard_god_death"),
+    # the camps
+    "guard": ("monster/stone_walls_hit", "monster/stone_walls_death"),
+    "tavern": ("monster/pirates_hit", "monster/pirates_death"),
+    "pack": ("monster/lizard_god_hit", "monster/lizard_god_death"),
+    "merchant": ("monster/goblins_hit", "monster/goblins_death"),
+    "falsword": ("monster/stone_walls_hit", "monster/stone_walls_death"),
+    "rebel": ("monster/knights_hit", "monster/knights_death"),
+    "brood": ("monster/spiders_hit", "monster/spiders_death"),
+    "forge": ("monster/golems_hit", "monster/golems_death"),
+    "hoard": ("monster/lizard_god_hit", "monster/lizard_god_death"),
 }
 
 PORTAL_ID = "Realm2"            # /spawn realm2 finds it by name
 BEACON_ID = "R2 Waystone Beacon"
 TOWER_XML = [os.path.join(XML_DIR, "prod", "EmbeddedData_EncountersCXML.xml"),
              os.path.join(CLIENT, "prod", "xmls", "Encounters.xml")]
+# pets and an ally drawn as a land's small monster, in XML of their own: each points at that monster's
+# 16x16 picture, which is kept on the sheet for it even where the monster itself is drawn at 32x32 now
+PERMAPETS_XML = [os.path.join(XML_DIR, "prod", "EmbeddedData_PermapetsCXML.xml"),
+                 os.path.join(CLIENT, "prod", "xmls", "Permapets.xml")]
+ITEMS_XML = [os.path.join(XML_DIR, "custom", "CustomItems.xml"),
+             os.path.join(CLIENT, "custom", "xmls", "CustomItems.xml")]
+LOOKALIKES = [(PERMAPETS_XML, oid + suffix, like) for oid, like in (
+                  ("Abyssal Krakenling", "R2 Abyssal Kraken"), ("Ember Matriarch", "R2 Wyrm Matriarch"),
+                  ("Kitsune Spirit", "R2 Kitsune Spirit"), ("Jade Golem", "R2 Jade Golem"),
+                  ("Ember Wyrmling", "R2 Ember Wyrm"), ("Oni Warlord", "R2 Oni Warlord"),
+                  ("Lantern Wisp", "R2 Lantern Wisp")) for suffix in ("", " Generator")] + \
+             [(ITEMS_XML, "Blight Mother Ally%s Summon" % kind, "Blight Mother") for kind in ("", " Forged", " Forged Bond")]
 # the eleven lands, in the order their gems go round the portal's arch
 LANDS = ["cube", "penta", "lost", "hermit", "ship", "sphinx", "skull", "garden", "dragon", "kingdom", "bees"]
 PORTAL_NAME = "Realm 2"
@@ -887,10 +1106,57 @@ def paint_wall(area, face, top, style):
     return tile(face_px), tile(top_px)
 
 
+def model_file(name):
+    """The OBJ file a model is written to (tools/gen_rs_manifest.py lists them)."""
+    return "realm2" + re.sub(r"\W", "", name[3:]) + ".obj"
+
+
+def solid_scenery(types, sheets, models, floors):
+    """The models and the painted floors (camp_scenery.py), as objects."""
+    out = []
+    for name, (builder, fills, shadow, effect) in models.items():
+        mesh, img = builder()
+        cell = sheets[0].add(img)
+        with open(os.path.join(MODELS_DIR, model_file(name)), "w", newline="\n") as f:
+            f.write(mesh.obj(name).replace("build_nexus_garden.py", "build_realm2.py"))
+        o = ET.Element("Object", {"type": types.get("objects", name), "id": name})
+        sub(o, "Class", "GameObject")
+        sub(o, "Model", name)
+        texture(o, MODELS[0], cell)
+        for tag in ("Static", "OccupySquare", "EnemyOccupySquare"):
+            sub(o, tag)
+        sub(o, "ShadowSize", 0)
+        sub(o, "ModelContrast", 0.5)
+        sub(o, "ModelShadow", shadow)
+        if effect:
+            sub(o, "Effect", effect[0], **effect[1])
+        out.append(o)
+    for name, (paint, frames) in floors.items():
+        cells = [sheets[1].add(img) for img in camp_scenery.floor(paint, frames)]
+        o = ET.Element("Object", {"type": types.get("objects", name), "id": name})
+        sub(o, "Class", "GameObject")
+        texture(o, FLOORS[0], cells[0])
+        if frames > 1:
+            anim = sub(o, "Animation", prob="1.0")
+            for c in cells:
+                texture(sub(anim, "Frame", time="0.6"), FLOORS[0], c)
+        sub(o, "Size", 100)
+        sub(o, "DrawOnGround")
+        sub(o, "GroundSize", camp_scenery.SPAN)
+        sub(o, "ShadowSize", 0)
+        sub(o, "Static")
+        sub(o, "NoMiniMap")
+        out.append(o)
+    return out
+
+
 def build(preview=None):
     types = Types()
     env8, env16 = Sheet(8), Sheet(16)
     chars8, chars16 = Sheet(56, 8, CHAR_COLS), Sheet(112, 16, CHAR_COLS)
+    chars32 = Sheet(224, 32, CHAR_COLS)
+    env32 = Sheet(32)
+    models128, floors128 = Sheet(128, cols=8), Sheet(128, cols=8)
     grounds, objects = [], []
 
     # grounds
@@ -953,6 +1219,24 @@ def build(preview=None):
             sub(o, tag)
         objects.append(o)
 
+    # solid scenery, painted floors, and what fills the tiles round a big model
+    parts = (camp_scenery, guards32, land_scenery, land_scenery2)
+    for part in parts:
+        objects += solid_scenery(types, (models128, floors128), part.MODELS, part.FLOORS)
+    # an OBJ no model writes any more would still be listed and loaded (gen_rs_manifest.py)
+    files = [model_file(name) for part in parts for name in part.MODELS]
+    assert len(set(files)) == len(files), "two models write the same OBJ file"
+    for old in glob.glob(os.path.join(MODELS_DIR, "realm2*.obj")):
+        if os.path.basename(old) not in files:
+            os.remove(old)
+    o = ET.Element("Object", {"type": types.get("objects", BLOCKER), "id": BLOCKER})
+    sub(o, "Class", "GameObject")
+    texture(o, ENV8[0], env8.add(Image.new("RGBA", (8, 8), (0, 0, 0, 0))))
+    for tag in ("Static", "NoMiniMap", "OccupySquare", "EnemyOccupySquare"):
+        sub(o, tag)
+    sub(o, "ShadowSize", 0)
+    objects.append(o)
+
     # monsters
     # each a strip of seven frames: drawn here (art.py) or adapted from the game's art (adapted.py)
     pictures = {}
@@ -973,12 +1257,18 @@ def build(preview=None):
             img = img.crop((0, 0, img.width, cell))
         pictures[name] = (cell, img)
 
+    small = dict(pictures)          # before the big ones take their names (LOOKALIKES)
+    for part in (camps32, guards32, lands32, lands32b, lands32c):
+        for name, (area, draw) in part.SPRITES.items():
+            pictures[name] = (32, big.strip(draw))
+            AREAS[name] = area
+
     for name, entry in MOBS.items():
         shown, hp, defence, size, flags, shots = entry[:6]
         level = entry[6] if len(entry) > 6 else None
         area = AREAS[name]
         cell, strip = pictures[name]
-        sheet, sheet_name = (chars16, CHARS16[0]) if cell == 16 else (chars8, CHARS8[0])
+        sheet, sheet_name = {32: (chars32, CHARS32[0]), 16: (chars16, CHARS16[0]), 8: (chars8, CHARS8[0])}[cell]
         index = sheet.add(strip)
         o = ET.Element("Object", {"type": types.get("objects", name), "id": name})
         sub(o, "DisplayId", shown)
@@ -1057,25 +1347,34 @@ def build(preview=None):
         texture(fr, ENV16[0], i)
     objects.append(o)
 
-    # the waystone beacon: where players arrive once the realm has one, and teleport to
-    frames = [env16.add(f) for f in art16.beacon_frames()]
-    o = ET.Element("Object", {"type": types.get("objects", BEACON_ID), "id": BEACON_ID})
-    sub(o, "DisplayId", "Waystone")
-    sub(o, "Class", "GameObject")
-    texture(o, ENV16[0], frames[0])
-    sub(o, "Size", 130)
-    anim = sub(o, "Animation", prob="1.0")
-    for i in frames:
-        fr = sub(anim, "Frame", time="0.3")
-        texture(fr, ENV16[0], i)
-    for tag in ("Static", "OccupySquare", "EnemyOccupySquare"):
-        sub(o, tag)
-    objects.append(o)
+    # the waystone beacon: where players arrive once the realm has one, and teleport to; and one still
+    # sealed, held by its guardian
+    for name, shown, sealed in ((BEACON_ID, "Waystone", False), ("R2 Sealed Waystone", "Sealed Waystone", True)):
+        frames = [env32.add(guards32.waystone(i, sealed).img) for i in range(4)]
+        o = ET.Element("Object", {"type": types.get("objects", name), "id": name})
+        sub(o, "DisplayId", shown)
+        sub(o, "Class", "GameObject")
+        texture(o, ENV32[0], frames[0])
+        sub(o, "Size", 130)
+        anim = sub(o, "Animation", prob="1.0")
+        for i in frames:
+            fr = sub(anim, "Frame", time="0.25")
+            texture(fr, ENV32[0], i)
+        for tag in ("Static", "OccupySquare", "EnemyOccupySquare"):
+            sub(o, tag)
+        objects.append(o)
 
     # the Pentaract Tower's frames (dim, lit, blazing, veins) and its corpse, written into its XML
     tower = [env16.add(f) for f in art16.tower_frames()]
     corpse = env16.add(art16.tower_corpse())
     retexture_tower(tower, corpse)
+
+    # the pets and the ally that look like a small monster
+    cells = {}
+    for paths, oid, like in LOOKALIKES:
+        if like not in cells:
+            cells[like] = chars16.add(small[like][1])
+        point_at(paths, oid, cells[like])
 
     # the key
     o = ET.Element("Object", {"type": types.get("objects", KEY_ID), "id": KEY_ID})
@@ -1099,7 +1398,7 @@ def build(preview=None):
     write_xml(OUT_XML["objects"], "Objects", objects, "Realm 2's scenery, walls, monsters, portal and key: generated by tools/build_realm2.py, don't edit")
 
     out = {}
-    for sheet, (_, fname) in ((env8, ENV8), (env16, ENV16), (chars8, CHARS8), (chars16, CHARS16)):
+    for sheet, (_, fname) in ((env8, ENV8), (env16, ENV16), (env32, ENV32), (chars8, CHARS8), (chars16, CHARS16), (chars32, CHARS32), (floors128, FLOORS), (models128, MODELS)):
         out[fname] = sheet.save(os.path.join(IMAGES, fname))
     types.save()
     maps = setpieces.build(ROOT)
@@ -1136,6 +1435,20 @@ def retexture_tower(frames, corpse):
             t = re.search(r'\s*<Texture>.*?</Texture>', body, re.S)
             body = body[:t.start()] + nl + nl.join(lines) + body[t.end():]
             text = text[:m.start(2)] + body + text[m.end(2):]
+        with open(path, "w", encoding="iso-8859-1", newline="") as f:
+            f.write(text)
+
+
+def point_at(paths, oid, index):
+    """An object's animated picture in another XML (server's and client's), pointed at this cell of
+    the 16x16 monsters' sheet."""
+    for path in paths:
+        with open(path, encoding="iso-8859-1", newline="") as f:
+            text = f.read()
+        text, n = re.subn(r'(<Object type="[^"]+" id="%s">(?:(?!</Object>).)*?<File>%s</File>\s*<Index>)[^<]*' % (
+            re.escape(oid), CHARS16[0]), lambda m: m.group(1) + str(index), text, flags=re.S)
+        if n != 1:
+            raise SystemExit("%s: no %s drawn from %s" % (path, oid, CHARS16[0]))
         with open(path, "w", encoding="iso-8859-1", newline="") as f:
             f.write(text)
 

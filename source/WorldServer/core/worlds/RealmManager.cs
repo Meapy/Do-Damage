@@ -28,209 +28,30 @@ namespace WorldServer.core.worlds
         public int _EventCount = 0;
         public RealmWorld World;
 
-        private static readonly Tuple<string, TauntData>[] CriticalEnemies = new Tuple<string, TauntData>[]
+        // the monsters whose deaths are an event defeated, and what the news calls them (Oryx's words
+        // on each are OryxLines')
+        private static readonly (string Id, string Title)[] CriticalEnemies =
         {
-            Tuple.Create("Lucky Djinn", new TauntData()
-            {
-                Spawn = new string[] {
-                    ""
-                },
-                NumberOfEnemies = new string[] {
-                    ""
-                },
-                Final = new string[] {
-                    ""
-                },
-                Killed = new string[] {
-                    ""
-                },
-                NameOfDeath = "Lucky Djinn"
-            }),
-            Tuple.Create("Lucky Ent God", new TauntData()
-            {
-                Spawn = new string[] {
-                    ""
-                },
-                NumberOfEnemies = new string[] {
-                    ""
-                },
-                Final = new string[] {
-                    ""
-                },
-                Killed = new string[] {
-                    ""
-                },
-                NameOfDeath = "Lucky Ent God"
-            }),
-            // Exalted Sanctum's Rock Dragon lines
-            Tuple.Create("Dragon Head", new TauntData()
-            {
-                Final = new string[] {
-                    "My Rock Dragon will end your pathetic existence!",
-                    "Fools, no one can withstand the power of my Rock Dragon!",
-                    "The Rock Dragon will guard his post until the bitter end.",
-                    "The Rock Dragon will never let you enter the Lair of Draconis."
-                },
-                NameOfDeath = "Dragon Head"
-            }),
-            Tuple.Create("EH Event Hive", new TauntData()
-            {
-                Spawn = new string[] {
-                    ""
-                },
-                NumberOfEnemies = new string[] {
-                    ""
-                },
-                Final = new string[] {
-                    ""
-                },
-                Killed = new string[] {
-                    ""
-                },
-                NameOfDeath = "Killer Bee Nest"
-            }),
-            Tuple.Create("Garnet Statue", new TauntData()
-            {
-                Spawn = new string[] {
-                    ""
-                },
-                NumberOfEnemies = new string[] {
-                    ""
-                },
-                Final = new string[] {
-                    ""
-                },
-                Killed = new string[] {
-                    ""
-                },
-                NameOfDeath = "The Statues"
-            }),
-            Tuple.Create("Skull Shrine", new TauntData()
-            {
-                Spawn = new string[] {
-                    ""
-                },
-                NumberOfEnemies = new string[] {
-                    ""
-                },
-                Final = new string[] {
-                    ""
-                },
-                Killed = new string[] {
-                    ""
-                },
-                NameOfDeath = "Skull Shrine"
-            }),
-            Tuple.Create("Cube God", new TauntData()
-            {
-                Spawn = new string[] {
-                    ""
-                },
-                NumberOfEnemies = new string[] {
-                    ""
-                },
-                Final = new string[] {
-                    ""
-                },
-                Killed = new string[] {
-                    ""
-                },
-                NameOfDeath = "Cube God"
-            }),
-            Tuple.Create("Pentaract", new TauntData()
-            {
-                Spawn = new string[] {
-                    ""
-                },
-                NumberOfEnemies = new string[] {
-                    ""
-                },
-                Final = new string[] {
-                    ""
-                },
-                Killed = new string[] {
-                    ""
-                },
-                NameOfDeath = "Pentaract"
-            }),
-            Tuple.Create("Grand Sphinx", new TauntData()
-            {
-                Spawn = new string[] {
-                    ""
-                },
-                NumberOfEnemies = new string[] {
-                    ""
-                },
-                Final = new string[] {
-                    ""
-                },
-                Killed = new string[] {
-                    ""
-                },
-                NameOfDeath = "Grand Sphinx"
-            }),
-            Tuple.Create("Lord of the Lost Lands", new TauntData()
-            {
-                Spawn = new string[] {
-                    ""
-                },
-                NumberOfEnemies = new string[] {
-                    ""
-                },
-                Final = new string[] {
-                    ""
-                },
-                Killed = new string[] {
-                    ""
-                },
-                NameOfDeath = "Lord of the Lost Lands"
-            }),
-            Tuple.Create("Hermit God", new TauntData()
-            {
-                Spawn = new string[] {
-                    ""
-                },
-                NumberOfEnemies = new string[] {
-                    ""
-                },
-                Final = new string[] {
-                    ""
-                },
-                Killed = new string[] {
-                    ""
-                },
-                NameOfDeath = "Hermit God"
-            }),
-            Tuple.Create("Ghost Ship", new TauntData()
-            {
-                Spawn = new string[] {
-                    ""
-                },
-                Final = new string[] {
-                    ""
-                },
-                Killed = new string[] {
-                    ""
-                },
-                NameOfDeath = "Ghost Ship"
-            }),
-            Tuple.Create("shtrs Defense System", new TauntData()
-            {
-                Spawn = new string[] {
-                    ""
-                },
-                Final = new string[] {
-                    ""
-                },
-                Killed = new string[] {
-                    ""
-                },
-                NameOfDeath = "Avatar"
-            }),
-            Tuple.Create("Gilded Thief", new TauntData() { NameOfDeath = "The Gilded Thief" }),
-            Tuple.Create("Starborn Colossus", new TauntData() { NameOfDeath = "The Starborn Colossus" }),
-            Tuple.Create("Blight Mother", new TauntData() { NameOfDeath = "The Blight Mother" }),
-            Tuple.Create("Rime Herald", new TauntData() { NameOfDeath = "The Rime Herald" })
+            ("Lucky Djinn", "Lucky Djinn"),
+            ("Lucky Ent God", "Lucky Ent God"),
+            ("Dragon Head", "Dragon Head"),
+            ("EH Event Hive", "Killer Bee Nest"),
+            ("Garnet Statue", "The Statues"),
+            ("Skull Shrine", "Skull Shrine"),
+            ("Cube God", "Cube God"),
+            ("Pentaract", "Pentaract"),
+            ("Grand Sphinx", "Grand Sphinx"),
+            ("Lord of the Lost Lands", "Lord of the Lost Lands"),
+            ("Hermit God", "Hermit God"),
+            ("Ghost Ship", "Ghost Ship"),
+            ("shtrs Defense System", "Avatar"),
+            ("Gilded Thief", "The Gilded Thief"),
+            ("Starborn Colossus", "The Starborn Colossus"),
+            ("Blight Mother", "The Blight Mother"),
+            ("Rime Herald", "The Rime Herald"),
+            ("Plague Doctor", "The Plague Doctor"),
+            ("Possessed Pumpkin", "The Possessed Pumpkin"),
+            ("Ancient Kaiju", "The Ancient Kaiju"),
         };
 
         private static readonly Logger Log = LogManager.GetCurrentClassLogger();
@@ -393,7 +214,10 @@ namespace WorldServer.core.worlds
             Tuple.Create("Gilded Thief", (ISetPiece)RealmEventGrounds.ThievesHoard()),
             Tuple.Create("Starborn Colossus", (ISetPiece)RealmEventGrounds.StarfallCrater()),
             Tuple.Create("Blight Mother", (ISetPiece)RealmEventGrounds.Blightwood()),
-            Tuple.Create("Rime Herald", (ISetPiece)RealmEventGrounds.FrozenBarrow())
+            Tuple.Create("Rime Herald", (ISetPiece)RealmEventGrounds.FrozenBarrow()),
+            Tuple.Create("Plague Doctor", (ISetPiece)RealmEventGrounds.PlagueChurch()),
+            Tuple.Create("Possessed Pumpkin", (ISetPiece)RealmEventGrounds.HauntedHollow()),
+            Tuple.Create("Ancient Kaiju", (ISetPiece)RealmEventGrounds.PrimevalJungle())
         };
 
         // How some events announce themselves, in place of "... has been spawned!"
@@ -403,6 +227,9 @@ namespace WorldServer.core.worlds
             { "Starborn Colossus", "A star streaks across the sky... and crashes into the realm!" },
             { "Blight Mother", "A creeping blight takes root in the realm! Cut it out before it spreads!" },
             { "Rime Herald", "Frost spreads across the realm: the Rime Herald has come to open the way to the Ice Tomb!" },
+            { "Plague Doctor", "A bell tolls, and nobody is ringing it: the Plague Doctor is seeing patients!" },
+            { "Possessed Pumpkin", "Something in the pumpkin patch has just opened its eyes..." },
+            { "Ancient Kaiju", "The ground shakes. Then it shakes again, nearer. The Ancient Kaiju is awake!" },
             { "Dragon Head", "The Rock Dragon has been summoned. Beware my Rock Dragon: all who face him shall perish." },
         };
 
@@ -428,7 +255,13 @@ namespace WorldServer.core.worlds
             { "Starborn Colossus", new[] { "Starborn Colossus", "Star Satellite" } },
             { "Blight Mother", new[] { "Blight Mother" } },
             { "Rime Herald", new[] { "Rime Herald" } },
+            { "Plague Doctor", new[] { "Plague Doctor" } },
+            { "Possessed Pumpkin", new[] { "Possessed Pumpkin" } },
+            { "Ancient Kaiju", new[] { "Ancient Kaiju" } },
         };
+
+        /// <summary>Every event's id.</summary>
+        public static IEnumerable<string> EventNames => EventParts.Keys;
 
         // The event monsters whose health follows the players near them (ScaleEventHealth).
         private static readonly string[] ScaledEventMonsters =
@@ -440,7 +273,8 @@ namespace WorldServer.core.worlds
             // the Rock Dragon's body, which must be broken before its head can be hurt
             "Body Segment A", "Body Segment B", "Body Segment C", "Body Segment D", "Body Segment E", "Body Segment F",
             "Body Segment G", "LOD Rock Dragon Body Eye",
-            "Starborn Colossus", "Star Satellite", "Blight Mother", "Rime Herald"
+            "Starborn Colossus", "Star Satellite", "Blight Mother", "Rime Herald",
+            "Plague Doctor", "Possessed Pumpkin", "Ancient Kaiju"
         };
 
         // Events too hard for a small group: they only come once the realm has had this many players.
@@ -516,7 +350,7 @@ namespace WorldServer.core.worlds
             var parts = string.Join(", ", _parts.Where(p => p.Enemy.World == World && !p.Enemy.Dead && (p.Counted || p.Scaled))
                 .Select(p => $"{p.Enemy.ObjectDesc.IdName} {p.Enemy.Health}/{p.Enemy.MaxHealth} ({(int)p.Enemy.X}, {(int)p.Enemy.Y})"));
             var spawned = World.Enemies.Values.Count(e => e.Spawned);
-            return $"{_EventCount}/{EventsNeeded} events defeated; {World.Players.Count} players now, scaled for {players}, " +
+            return $"{_EventCount}/{EventsNeeded} events defeated{(Layout != null ? $", {RealmProgress:0.00} with the hunting" : "")}; {World.Players.Count} players now, scaled for {players}, " +
                 $"{EventsAtOnce(players)} at once; {World.Enemies.Count} enemies, {spawned} spawned by others; running: {(parts.Length == 0 ? "none" : parts)}" +
                 (Layout != null ? "; " + LayoutStatus() : "");
         }
@@ -560,7 +394,11 @@ namespace WorldServer.core.worlds
                         {
                             SendEventLists();
                             if (Layout != null)
+                            {
                                 SweepWater();
+                                CampTick();
+                                BeaconsHeal();
+                            }
                             SnapshotTick();
                             _lastEventList = time.TotalElapsedMs;
                         }
@@ -660,7 +498,7 @@ namespace WorldServer.core.worlds
             if (Layout != null)
             {
                 var force = alive == 0 && _now - _lastEventChange >= Realm2DroughtMs;
-                if (_EventCount + alive < EventsNeeded && SpawnNextLayoutEvent(force))
+                if (EventsDone + alive < EventsNeeded && SpawnNextLayoutEvent(force))
                     _lastEventChange = _now;
                 return;
             }
@@ -816,15 +654,20 @@ namespace WorldServer.core.worlds
             _EventCount++;
             _snapshotDirty = true;
             var needed = EventsNeeded;
-            RealmBroadcast($"{eventDead} has been defeated! [{_EventCount}/{needed}]");
+            RealmBroadcast($"{eventDead} has been defeated! [{EventsDone}/{needed}]");
             // and to everyone elsewhere on the server (those here have the line above)
             World.GameServer.ChatManager.Realm($"{eventDead} killed in realm {World.GetDisplayName()}.", World);
-            if (needed - _EventCount > 0)
-                RealmBroadcast($"{needed - _EventCount} more {(needed - _EventCount == 1 ? "event" : "events")} until Oryx must face you.");
+            if (needed - EventsDone > 0)
+                RealmBroadcast($"{needed - EventsDone} more {(needed - EventsDone == 1 ? "event" : "events")} until Oryx must face you.");
             if (Layout != null)
                 LayoutEventDefeated(at, needed);
             SendEventLists();
-            if (_EventCount >= needed)
+            CloseIfDone(needed);
+        }
+
+        private void CloseIfDone(int needed)
+        {
+            if (RealmProgress >= needed)
             {
                 // everyone here helped close it (quests and achievements)
                 if (!World.Closed)
@@ -900,6 +743,8 @@ namespace WorldServer.core.worlds
             // the Killer Bee Nest is one event, done when its third guardian bee dies (the hive
             // itself ends first, and a big hit can skip a bee's 10% call to OnProcEvent)
             var name = enemy.ObjectDesc.IdName;
+            if (CampCleared(enemy))
+                return;
             if (name == "EH Event Hive")
                 return;
             if (name is "EH Blue Guardian Bee" or "EH Yellow Guardian Bee" or "EH Red Guardian Bee")
@@ -908,6 +753,7 @@ namespace WorldServer.core.worlds
                 {
                     OpenHive(enemy);
                     CountingEvents("Killer Bee Nest", enemy);
+                    OryxOn("EH Event Hive", l => l.Falls, killer?.Name);
                 }
                 return;
             }
@@ -916,17 +762,22 @@ namespace WorldServer.core.worlds
             {
                 var other = name == "Garnet Statue" ? "Jade Statue" : "Garnet Statue";
                 if (!World.Enemies.Values.Any(e => e != enemy && !e.Dead && e.ObjectDesc.IdName == other && e.DistTo(enemy) < 50))
+                {
                     CountingEvents("The Statues", enemy);
+                    OryxOn("Garnet Statue", l => l.Falls, killer?.Name);
+                }
                 return;
             }
 
             foreach (var dat in CriticalEnemies)
-                if (enemy.ObjectDesc.IdName == dat.Item1)
+                if (name == dat.Id)
                 {
-                    CountingEvents(dat.Item2.NameOfDeath, enemy);
-                    //AnnounceMVP(enemy, dat.Item2.NameOfDeath);
-                    break;
+                    CountingEvents(dat.Title, enemy);
+                    OryxOn(name, l => l.Falls, killer?.Name);
+                    return;
                 }
+            if (Layout != null)
+                CountKill(enemy);
         }
 
         // The third guardian bee is down: the hive's corpse goes, leaving its portals to the Hive and,
@@ -971,9 +822,10 @@ namespace WorldServer.core.worlds
                 return;
 
             foreach (var dat in CriticalEnemies)
-                if (enemy == dat.Item1)
+                if (enemy == dat.Id)
                 {
-                    CountingEvents(dat.Item2.NameOfDeath);
+                    CountingEvents(dat.Title);
+                    OryxOn(enemy, l => l.Falls, killer?.Name);
                     break;
                 }
         }
@@ -1139,48 +991,6 @@ namespace WorldServer.core.worlds
             return objType;
         }
 
-        private void HandleAnnouncements()
-        {
-            if (World.Closed)
-                return;
-
-            var taunt = CriticalEnemies[Random.Shared.Next(0, CriticalEnemies.Length)];
-            var count = 0;
-
-            foreach (var i in World.Enemies)
-            {
-                var desc = i.Value.ObjectDesc;
-
-                if (desc == null || desc.IdName != taunt.Item1)
-                    continue;
-
-                count++;
-            }
-
-            if (count == 0)
-                return;
-
-            if (count == 1 && taunt.Item2.Final != null || taunt.Item2.Final != null && taunt.Item2.NumberOfEnemies == null)
-            {
-                var arr = taunt.Item2.Final;
-                var msg = arr[Random.Shared.Next(0, arr.Length)];
-
-                BroadcastMsg(msg);
-            }
-            else
-            {
-                var arr = taunt.Item2.NumberOfEnemies;
-
-                if (arr == null)
-                    return;
-
-                var msg = arr[Random.Shared.Next(0, arr.Length)];
-                msg = msg.Replace("{COUNT}", count.ToString());
-
-                BroadcastMsg(msg);
-            }
-        }
-
         private void RecalculateEnemyCount()
         {
             for (var i = 0; i < EnemyCounts.Length; i++)
@@ -1317,16 +1127,10 @@ namespace WorldServer.core.worlds
             sp.RenderSetPiece(World, pt);
 
             if (announce)
-                RealmBroadcast(SpawnLines.TryGetValue(name, out var line) ? line : $"{name} has been spawned!");
-        }
-
-        private struct TauntData
-        {
-            public string[] Final;
-            public string[] Killed;
-            public string NameOfDeath;
-            public string[] NumberOfEnemies;
-            public string[] Spawn;
+            {
+                RealmBroadcast(SpawnLines.TryGetValue(name, out var line) ? line : $"{EventTitle(name)} has been spawned!");
+                OryxOn(name, l => l.Comes);
+            }
         }
     }
 }

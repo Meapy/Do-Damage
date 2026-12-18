@@ -226,8 +226,9 @@ messages! {
         115 => VaultContents { chests: List16<VaultChest>, items: List16<VaultGear>, hard: Option<List16<bool>>, seals: Option<List16<VaultSeal>>, own: Option<List16<bool>> },
         // A realm's events, for clients that asked (RealmEventsSubscribe), whenever they change:
         // how many are defeated and how many close it, the one our quest arrow follows (0: the
-        // nearest), and the running events, side quests and waystones.
-        117 => RealmEvents { defeated: i32, needed: i32, picked: i32, entries: List8<RealmEventEntry> },
+        // nearest), the running events, side quests and waystones, and how far on to the next one
+        // it is, in hundredths (Realm 2, whose quests, camps and gods count a little).
+        117 => RealmEvents { defeated: i32, needed: i32, picked: i32, entries: List8<RealmEventEntry>, part: Option<u8> },
         // The Arena's votes, for clients that asked (ArenaVote 255), whenever they change: whether
         // voting is open (before the first wave and between waves), the wave the next fight starts
         // at, the most waves it may combine and how many it combines as the votes stand, how many

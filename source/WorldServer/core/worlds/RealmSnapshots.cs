@@ -23,6 +23,7 @@ namespace WorldServer.core.worlds
         public long At;             // unix seconds it was written
         public string By;           // the world server that wrote it (GameServer.InstanceId)
         public int Events;          // defeated toward closing
+        public int Bonus;           // and what the rest fought there comes to (RealmManager.Score.cs)
         public List<RealmSnapshotEvent> Running = new List<RealmSnapshotEvent>();
         public List<string> Left;   // a realm's events it can still have (one-per-realm ones go)
         // who helped with which of its events (the core each gave, null for one without), by
@@ -35,6 +36,8 @@ namespace WorldServer.core.worlds
         public List<string> Upcoming;
         public List<RealmSnapshotLand> Lands;
         public List<RealmSnapshotPoint> Waystones;
+        public List<RealmSnapshotCamp> Camps;       // null in one written before there were camps
+        public List<string> Opened;                 // the sealed waystones opened; null before there were any
         public int SinceBeacon;
         public bool Voiced;
     }
@@ -57,9 +60,18 @@ namespace WorldServer.core.worlds
         public bool Sentry;         // its Lost Sentry still stands
     }
 
+    public sealed class RealmSnapshotCamp
+    {
+        public string Key;          // Realm2Camp's
+        public int X, Y;
+        public int Seed;            // its ground's
+        public bool Found;
+    }
+
     public sealed class RealmSnapshotPoint
     {
         public int X, Y;
+        public string Name;         // a waystone's
     }
 
     public static class RealmSnapshots

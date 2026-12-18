@@ -8009,64 +8009,72 @@
 		<Class>Equipment</Class>
 		<Item />
 		<Texture>
-			<File>drLofiObj6</File>
-			<Index>0x130</Index>
+			<File>blademasterCoats16x16</File>
+			<Index>0x0</Index>
 		</Texture>
 		<SlotType>37</SlotType>
 		<Tier>0</Tier>
-		<Description>A jacket once worn by the very first of Blademasters.</Description>
-		<Sound>spell/fire_nova</Sound>
+		<Description>A jacket worn by the very first Blademasters. Its wearer learns that the feet choose the cut.</Description>
+		<Sound>weapon/spear_woosh</Sound>
 		<Usable />
 		<BagType>1</BagType>
-		<MpCost>60</MpCost>
+		<MpCost>20</MpCost>
+		<Cooldown>0.45</Cooldown>
+		<Activate impactDamage="50" totalDamage="150" radius="2.5" maxDistance="5">BladeArts</Activate>
 		<Activate effect="Armored" duration="3" range="6">ConditionEffectAura</Activate>
 	</Object>
 	<Object type="0xD1A0" id="Darkness Jacket">
 		<Class>Equipment</Class>
 		<Item />
 		<Texture>
-			<File>drLofiObj6</File>
-			<Index>0x131</Index>
+			<File>blademasterCoats16x16</File>
+			<Index>0x1</Index>
 		</Texture>
 		<SlotType>37</SlotType>
 		<Tier>1</Tier>
-		<Description>A jacket that envelops the wearer with the protection of darkness.</Description>
-		<Sound>spell/fire_nova</Sound>
+		<Description>Sewn from shadow. Cuts come out of its sleeves before the arm has moved.</Description>
+		<Sound>weapon/spear_woosh</Sound>
 		<Usable />
 		<BagType>1</BagType>
-		<MpCost>65</MpCost>
+		<MpCost>22</MpCost>
+		<Cooldown>0.45</Cooldown>
+		<Activate impactDamage="65" totalDamage="200" radius="2.5" maxDistance="5.5">BladeArts</Activate>
 		<Activate effect="Armored" duration="3.5" range="6">ConditionEffectAura</Activate>
 	</Object>
 	<Object type="0xD1A1" id="Iron Jacket">
 		<Class>Equipment</Class>
 		<Item />
 		<Texture>
-			<File>drLofiObj6</File>
-			<Index>0x132</Index>
+			<File>blademasterCoats16x16</File>
+			<Index>0x2</Index>
 		</Texture>
 		<SlotType>37</SlotType>
 		<Tier>2</Tier>
-		<Description>A very uncomfortable, but strong, jacket.</Description>
-		<Sound>spell/fire_nova</Sound>
+		<Description>A very uncomfortable, but strong, jacket. Cutting in it is a lesson in balance.</Description>
+		<Sound>weapon/spear_woosh</Sound>
 		<Usable />
 		<BagType>1</BagType>
-		<MpCost>70</MpCost>
+		<MpCost>24</MpCost>
+		<Cooldown>0.45</Cooldown>
+		<Activate impactDamage="85" totalDamage="260" radius="2.75" maxDistance="5.5">BladeArts</Activate>
 		<Activate effect="Armored" duration="4" range="6.5">ConditionEffectAura</Activate>
 	</Object>
 	<Object type="0xD1A2" id="Lightweight Jacket">
 		<Class>Equipment</Class>
 		<Item />
 		<Texture>
-			<File>drLofiObj6</File>
-			<Index>0x133</Index>
+			<File>blademasterCoats16x16</File>
+			<Index>0x3</Index>
 		</Texture>
 		<SlotType>37</SlotType>
 		<Tier>3</Tier>
-		<Description>A jacket that makes the user feel as light as a feather.</Description>
-		<Sound>spell/fire_nova</Sound>
+		<Description>Light as a feather, so nothing comes between a step and the cut that follows it.</Description>
+		<Sound>weapon/spear_woosh</Sound>
 		<Usable />
 		<BagType>2</BagType>
-		<MpCost>75</MpCost>
+		<MpCost>26</MpCost>
+		<Cooldown>0.45</Cooldown>
+		<Activate impactDamage="110" totalDamage="330" radius="3" maxDistance="6">BladeArts</Activate>
 		<Activate effect="Armored" duration="4.5" range="6.5">ConditionEffectAura</Activate>
 		<Activate stat="20" amount="3" duration="3">StatBoostSelf</Activate>
 	</Object>
@@ -8074,16 +8082,18 @@
 		<Class>Equipment</Class>
 		<Item />
 		<Texture>
-			<File>drLofiObj6</File>
-			<Index>0x134</Index>
+			<File>blademasterCoats16x16</File>
+			<Index>0x4</Index>
 		</Texture>
 		<SlotType>37</SlotType>
 		<Tier>4</Tier>
-		<Description>A blood-stained jacket that has aided skilled Blademasters in the art of slaughter.</Description>
-		<Sound>spell/fire_nova</Sound>
+		<Description>A blood-stained jacket, handed down by Blademasters who never needed a second chain.</Description>
+		<Sound>weapon/spear_woosh</Sound>
 		<Usable />
 		<BagType>2</BagType>
-		<MpCost>80</MpCost>
+		<MpCost>28</MpCost>
+		<Cooldown>0.45</Cooldown>
+		<Activate impactDamage="135" totalDamage="410" radius="3" maxDistance="6">BladeArts</Activate>
 		<Activate effect="Armored" duration="5" range="7">ConditionEffectAura</Activate>
 		<Activate stat="20" amount="5" duration="4">StatBoostSelf</Activate>
 	</Object>
@@ -8091,16 +8101,18 @@
 		<Class>Equipment</Class>
 		<Item />
 		<Texture>
-			<File>drLofiObj6</File>
-			<Index>0x135</Index>
+			<File>blademasterCoats16x16</File>
+			<Index>0x5</Index>
 		</Texture>
 		<SlotType>37</SlotType>
 		<Tier>5</Tier>
-		<Description>An enchanted jacket made by ancient Blademasters that protects the user from serious harm.</Description>
-		<Sound>spell/fire_nova</Sound>
+		<Description>Enchanted by the ancient Blademasters, whose footwork is still stitched into its lining.</Description>
+		<Sound>weapon/spear_woosh</Sound>
 		<Usable />
 		<BagType>4</BagType>
-		<MpCost>85</MpCost>
+		<MpCost>30</MpCost>
+		<Cooldown>0.45</Cooldown>
+		<Activate impactDamage="165" totalDamage="500" radius="3.25" maxDistance="6.5">BladeArts</Activate>
 		<Activate effect="Armored" duration="5.5" range="7">ConditionEffectAura</Activate>
 		<Activate stat="20" amount="7" duration="5">StatBoostSelf</Activate>
 	</Object>
@@ -8108,20 +8120,22 @@
 		<Class>Equipment</Class>
 		<Item />
 		<Texture>
-			<File>drLofiObj6</File>
-			<Index>0x136</Index>
+			<File>blademasterCoats16x16</File>
+			<Index>0x6</Index>
 		</Texture>
 		<SlotType>37</SlotType>
 		<Tier>6</Tier>
-		<Description>A jacket with the tears of children sewn into its collar.</Description>
-		<Sound>spell/fire_nova</Sound>
+		<Description>A jacket with the tears of children sewn into its collar. Every cut draws a few more.</Description>
+		<Sound>weapon/spear_woosh</Sound>
 		<Usable />
 		<ActivateOnEquip stat="0" amount="20">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="20">IncrementStat</ActivateOnEquip>
 		<BagType>4</BagType>
-		<MpCost>85</MpCost>
+		<MpCost>31</MpCost>
+		<Cooldown>0.45</Cooldown>
 		<ActivateOnEquip stat="26" amount="2">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="27" amount="2">IncrementStat</ActivateOnEquip>
+		<Activate impactDamage="200" totalDamage="600" radius="3.5" maxDistance="7">BladeArts</Activate>
 		<Activate effect="Armored" duration="5.5" range="7.5">ConditionEffectAura</Activate>
 		<Activate stat="20" amount="10" duration="6">StatBoostSelf</Activate>
 	</Object>
@@ -8129,20 +8143,22 @@
 		<Class>Equipment</Class>
 		<Item />
 		<Texture>
-			<File>drLofiObj6</File>
-			<Index>0x137</Index>
+			<File>blademasterCoats16x16</File>
+			<Index>0x7</Index>
 		</Texture>
 		<SlotType>37</SlotType>
 		<Tier>7</Tier>
-		<Description>A jacket glowing with magical power harvested from the sun itself.</Description>
-		<Sound>spell/fire_nova</Sound>
+		<Description>A jacket glowing with power harvested from the sun itself. Its cuts fall like daylight.</Description>
+		<Sound>weapon/spear_woosh</Sound>
 		<Usable />
 		<ActivateOnEquip stat="0" amount="40">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="40">IncrementStat</ActivateOnEquip>
 		<BagType>9</BagType>
-		<MpCost>90</MpCost>
+		<MpCost>33</MpCost>
+		<Cooldown>0.45</Cooldown>
 		<ActivateOnEquip stat="26" amount="3">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="27" amount="3">IncrementStat</ActivateOnEquip>
+		<Activate impactDamage="235" totalDamage="720" radius="3.75" maxDistance="7.5">BladeArts</Activate>
 		<Activate effect="Armored" duration="6" range="7.5">ConditionEffectAura</Activate>
 		<Activate stat="20" amount="12" duration="7">StatBoostSelf</Activate>
 		<Soulbound />
@@ -8151,19 +8167,20 @@
 		<Class>Equipment</Class>
 		<Item />
 		<Texture>
-			<File>drLofiObj6</File>
-			<Index>0x139</Index>
+			<File>blademasterCoats16x16</File>
+			<Index>0x9</Index>
 		</Texture>
 		<SlotType>37</SlotType>
-		<Description>A black and white jacket that grants the user complete control over himself, allowing him to teleport.</Description>
-		<Sound>spell/fire_nova</Sound>
+		<Description>Half black, half white. Its wearer is wherever the last cut falls, and still where the first one was.</Description>
+		<Sound>weapon/spear_woosh</Sound>
 		<Usable />
 		<BagType>4</BagType>
-		<MpCost>100</MpCost>
+		<MpCost>33</MpCost>
+		<Cooldown>0.45</Cooldown>
 		<ActivateOnEquip stat="26" amount="3">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="27" amount="3">IncrementStat</ActivateOnEquip>
+		<Activate impactDamage="230" totalDamage="700" radius="3.5" maxDistance="8" look="9" carry="true">BladeArts</Activate>
 		<Activate duration="3">Decoy</Activate>
-		<Activate maxDistance="20">Teleport</Activate>
 		<Activate effect="Damaging" duration="6">ConditionEffectSelf</Activate>
 	</Object>
 
@@ -9525,7 +9542,7 @@
 			<Index>0xde</Index>
 		</Texture>
 		<SlotType>36</SlotType>
-		<Description>Twio blades that contradict each other, but somehow are incredibly powerful.</Description>
+		<Description>Two blades that contradict each other, but somehow are incredibly powerful.</Description>
 		<RateOfFire>1.3</RateOfFire>
 		<Sound>weapon/fire_dagger</Sound>
 		<Projectile>
@@ -10333,20 +10350,22 @@
 		<Class>Equipment</Class>
 		<Item />
 		<Texture>
-			<File>drLofiObj6</File>
-			<Index>0x138</Index>
+			<File>blademasterCoats16x16</File>
+			<Index>0x8</Index>
 		</Texture>
 		<SlotType>37</SlotType>
 		<Tier>8</Tier>
-		<Description>An extremely powerful jacket once used for evil by Oryx's blademasters to take down all intruders.</Description>
-		<Sound>spell/fire_nova</Sound>
+		<Description>Once worn by Oryx's own blademasters, who left intruders with a thousand cuts and no name.</Description>
+		<Sound>weapon/spear_woosh</Sound>
 		<Usable />
 		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
 		<BagType>9</BagType>
-		<MpCost>100</MpCost>
+		<MpCost>35</MpCost>
+		<Cooldown>0.45</Cooldown>
 		<ActivateOnEquip stat="26" amount="4">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+		<Activate impactDamage="270" totalDamage="850" radius="4" maxDistance="8">BladeArts</Activate>
 		<Activate effect="Armored" duration="6" range="8">ConditionEffectAura</Activate>
 		<Activate effect="Damaging" duration="6">ConditionEffectSelf</Activate>
 		<Activate stat="20" amount="15" duration="8">StatBoostSelf</Activate>
@@ -11549,7 +11568,7 @@
 	</Object>
 	<Object type="0xD246" id="Blademaster">
 		<Class>Player</Class>
-		<Description>The Blademaster Fights with dual blades and uses his jacket to provide several buffs for himself.</Description>
+		<Description>The Blademaster cuts with a blade in each hand, and their feet choose the cut: forward, aside, away or standing still, each is an art of its own. Three different arts in a row open Thousand Cuts.</Description>
 		<AnimatedTexture>
 			<File>drPlayers</File>
 			<Index>19</Index>
@@ -20033,9 +20052,56 @@
 		<DeathSound>monster/dark_elves_death</DeathSound>
 		<Size>140</Size>
 		<ShadowSize>70</ShadowSize>
-		<MaxHitPoints>60000</MaxHitPoints>
-		<Defense>20</Defense>
+		<MaxHitPoints>90000</MaxHitPoints>
+		<Defense>30</Defense>
 		<XpBonus>2</XpBonus>
+		<HealthBarBoss />
+		<Quest />
+		<StasisImmune />
+		<ParalyzeImmune />
+		<StunImmune />
+		<Projectile id="0">
+			<ObjectId>Party Confetti Pink</ObjectId>
+			<Damage>104</Damage>
+			<Speed>52</Speed>
+			<LifetimeMS>3000</LifetimeMS>
+			<Size>110</Size>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Party Confetti Blue</ObjectId>
+			<Damage>104</Damage>
+			<Speed>52</Speed>
+			<LifetimeMS>3000</LifetimeMS>
+			<Size>110</Size>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Party Confetti Green</ObjectId>
+			<Damage>104</Damage>
+			<Speed>52</Speed>
+			<LifetimeMS>3000</LifetimeMS>
+			<Size>110</Size>
+		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Party Confetti Yellow</ObjectId>
+			<Damage>104</Damage>
+			<Speed>52</Speed>
+			<LifetimeMS>3000</LifetimeMS>
+			<Size>110</Size>
+		</Projectile>
+		<Projectile id="4">
+			<ObjectId>Beach Ball Bullet</ObjectId>
+			<Damage>136</Damage>
+			<Speed>62</Speed>
+			<LifetimeMS>2600</LifetimeMS>
+			<Size>200</Size>
+		</Projectile>
+		<Projectile id="5">
+			<ObjectId>Party Note</ObjectId>
+			<Damage>117</Damage>
+			<Speed>75</Speed>
+			<LifetimeMS>2000</LifetimeMS>
+			<Size>120</Size>
+		</Projectile>
 	</Object>
 	<Object type="0xD39E" id="Elder Beach Key">
 		<Class>Equipment</Class>

@@ -11,7 +11,7 @@ hurt you here. Press <kbd>R</kbd> or type `/nexus` to get back from anywhere.
 
 It's a cluster of floating islands joined by bridges. You arrive on a wooden deck on the **spawn
 island**. The **market island** is west, with the shops, the Marketplace, the quest keepers, the
-Guild Hall and the forge. The **realm portals** are south, with the Arena and the Crucible. The
+Guild Hall and the forge. The **portal to Realm 2** is south, with the Arena and the Crucible. The
 **Arena island** is east, with the Warcaller, the pet pen and the Hall of Champions.
 
 ## Who's who

@@ -171,9 +171,15 @@ impl EventsPanel {
                     ui.label(if self.unfolded() { "-" } else { "+" }, r[0] + r[2] - 14.0 * s, r[1] + 4.0 * s, size, true, color::TEXT_DIM);
                     let bar = [r[0] + 8.0 * s, r[1] + 22.0 * s, r[2] - 16.0 * s, 6.0 * s];
                     theme::fill(ui.renderer, bar, 3.0 * s, color::TRACK, 1.0);
-                    let frac = if info.needed > 0 { (info.defeated as f32 / info.needed as f32).clamp(0.0, 1.0) } else { 0.0 };
+                    let frac = if info.needed > 0 { ((info.defeated as f32 + info.part.unwrap_or(0) as f32 / 100.0) / info.needed as f32).clamp(0.0, 1.0) } else { 0.0 };
                     if frac > 0.0 {
                         theme::fill(ui.renderer, [bar[0], bar[1], bar[2] * frac, bar[3]], 3.0 * s, color::ACCENT, 1.0);
+                    }
+                    // a notch at each event: in Realm 2 the bar also creeps between them
+                    if info.part.is_some_and(|_| info.needed > 1) {
+                        for k in 1..info.needed {
+                            ui.rect(bar[0] + bar[2] * k as f32 / info.needed as f32, bar[1], s.max(1.0), bar[3], 0x000000, 0.55);
+                        }
                     }
                 }
                 Part::Entry(i) => {

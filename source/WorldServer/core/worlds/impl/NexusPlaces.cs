@@ -8,7 +8,7 @@ namespace WorldServer.core.worlds.impl
 {
     // The places of the Nexus the minimap marks (the Rust client's events.rs, NEXUS_PLACES): those
     // you talk to (the Warcaller, the Herald, the Divine Forge, the Market Broker, the Pen Keeper...),
-    // the White Star Monument, and the portals (the realms', the vault's, the Arena's), wherever the
+    // the White Star Monument, and the portals (Realm 2's, the vault's, the Arena's), wherever the
     // map puts them, so players can find the way to them before they've been there. Worked out once
     // the map's objects are in. Each comes with the object the minimap draws for it.
     public static class NexusPlaces
@@ -74,7 +74,6 @@ namespace WorldServer.core.worlds.impl
                 if (tiles.Count > 0 && seen.Add(name))
                     places.Add((name, 1, (float)tiles.Average(t => t.Point.X) + 0.5f, (float)tiles.Average(t => t.Point.Y) + 0.5f, Type(icon)));
             }
-            Region(TileRegion.Realm_Portals, "Realm Portals", "Nexus Portal");
             Region(TileRegion.Realm2_Portal, "Realm 2", "Nexus Portal");
             Region(TileRegion.Arena_Portal, "The Arena", "Arena Portal");
             Region(TileRegion.Nexus_Bar, "Sky Bar", "NI Barman");

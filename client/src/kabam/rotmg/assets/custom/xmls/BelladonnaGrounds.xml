@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Belladonna's Garden (BelladonnaFights.cs): its beds, on lofiObj3 beside her flowers. The map is
+     built by tools/build_garden.py. -->
+<GroundTypes>
+	<Ground type="0x6000" id="Garden Soil">
+		<Texture><File>lofiObj3</File><Index>0x5dc</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+
+	<Ground type="0x6001" id="Garden White Flowers">
+		<Texture><File>lofiObj3</File><Index>0x5dd</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+
+	<Ground type="0x6002" id="Garden Yellow Flowers">
+		<Texture><File>lofiObj3</File><Index>0x5de</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+
+	<Ground type="0x6003" id="Garden Blue Flowers">
+		<Texture><File>lofiObj3</File><Index>0x5df</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+
+	<Ground type="0x6004" id="Garden Pink Flowers">
+		<Texture><File>lofiObj3</File><Index>0x5ed</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+
+	<Ground type="0x6005" id="Garden Red Flowers">
+		<Texture><File>lofiObj3</File><Index>0x5ee</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+</GroundTypes>

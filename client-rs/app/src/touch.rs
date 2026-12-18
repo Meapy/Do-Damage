@@ -844,6 +844,12 @@ fn pie(ui: &mut Ui, cx: f32, cy: f32, r: f32, part: f32, rgb: u32, alpha: f32) {
     }
 }
 
+/// An enemy a shot could hit: shots pass through an Invincible one (`combat.rs`), so aiming at it
+/// would waste them (the Beachzone's crabs, while their ball is what to shoot).
+pub fn hittable(o: &bsk_world::GameObj, data: &bsk_data::GameData) -> bool {
+    !o.dead && data.objects.get(&o.object_type).is_some_and(|d| d.enemy) && !bsk_world::condition::has(o.conditions(), bsk_world::condition::INVINCIBLE)
+}
+
 /// Of the enemies near the player, the one closest to `angle` (world radians) within `cone`,
 /// weighing nearness: the angle to it. Touch's aim assist (`Settings::aim_assist`).
 pub fn assist(world: &bsk_world::World, data: &bsk_data::GameData, angle: f64, cone: f64, range: f64) -> Option<f64> {
@@ -851,7 +857,7 @@ pub fn assist(world: &bsk_world::World, data: &bsk_data::GameData, angle: f64, c
     world
         .objects
         .values()
-        .filter(|o| !o.dead && data.objects.get(&o.object_type).is_some_and(|d| d.enemy))
+        .filter(|o| hittable(o, data))
         .filter_map(|o| {
             let (dx, dy) = (o.x - me.x, o.y - me.y);
             let d = dx.hypot(dy);
@@ -872,7 +878,7 @@ pub fn nearest_enemy(world: &bsk_world::World, data: &bsk_data::GameData, range:
     world
         .objects
         .values()
-        .filter(|o| !o.dead && data.objects.get(&o.object_type).is_some_and(|d| d.enemy))
+        .filter(|o| hittable(o, data))
         .map(|o| (o.x, o.y, (o.x - me.x).hypot(o.y - me.y)))
         .filter(|o| o.2 <= range)
         .min_by(|a, b| a.2.total_cmp(&b.2))

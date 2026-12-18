@@ -1359,11 +1359,12 @@
 		<SlotType>37</SlotType>
 		<Description>The Hour Thief's coat, its clock still running.</Description>
 		<ExtraTooltipData>
-			<EffectInfo name="Stolen Hours" description="enemies within 6 tiles Slowed, and you Speedy, for 3s" />
-			<EffectInfo name="Clock Hand" description="2 sweeps of 0.8s, 320 to each enemy within 6 tiles a sweep" />
+			<EffectInfo name="Stolen Hours" description="with Thousand Cuts, enemies within 6 tiles Slowed, and you Speedy, for 3s" />
+			<EffectInfo name="Clock Hand" description="then 2 sweeps of 0.8s, 320 to each enemy within 6 tiles a sweep" />
 		</ExtraTooltipData>
-		<Sound>spell/fire_nova</Sound>
+		<Sound>weapon/spear_woosh</Sound>
 		<Usable />
+		<Activate impactDamage="260" totalDamage="800" radius="4" maxDistance="8" look="10">BladeArts</Activate>
 		<Activate effect="Armored" duration="5" range="8">ConditionEffectAura</Activate>
 		<Activate effect="Damaging" duration="5">ConditionEffectSelf</Activate>
 		<Activate stat="20" amount="10" duration="6">StatBoostSelf</Activate>
@@ -1371,7 +1372,8 @@
 		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="26" amount="4">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="22" amount="4">IncrementStat</ActivateOnEquip>
-		<MpCost>110</MpCost>
+		<MpCost>36</MpCost>
+		<Cooldown>0.45</Cooldown>
 		<RelicPower>StolenHours</RelicPower>
 		<BagType>6</BagType>
 		<FameBonus>6</FameBonus>

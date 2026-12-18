@@ -74,7 +74,7 @@ namespace WorldServer.core.worlds
         private void LayoutWelcome(Player player)
         {
             player.SendInfo("Welcome to Realm 2!");
-            player.SendInfo($"Its events bring lands of their own as they come: defeat {EventsNeeded} and Oryx must face you.");
+            player.SendInfo($"Its events bring lands of their own as they come: defeat {EventsNeeded} and Oryx must face you. Quests, camps and gods count a little too.");
             player.SendInfo("Head out from the shore, through the midlands to the Godlands.");
             player.SendEnemy("Oryx the Mad God", "You wander into MY menagerie? Every beast here answers to me!");
 
@@ -190,6 +190,8 @@ namespace WorldServer.core.worlds
                         continue;
                     if (Layout.Untouched.Any(u => Realm2Canvas.Dist(u.At, x, y) < LandRadius * 1.25 + u.R))
                         continue;
+                    if (OverBusyCamp(x, y, LandRadius * 1.25))
+                        continue;
 
                     if (island && pass < 2)
                     {
@@ -250,6 +252,7 @@ namespace WorldServer.core.worlds
             {
                 Index = Layout.Areas.Count, Theme = theme, Kind = theme.Key, Center = at, Radius = radius,
                 Link = linkTo == null ? null : pool ? "pool" : "bridge", LinkTo = linkTo, PainterSeed = painterSeed,
+                Lairs = painter.Lairs,
             };
             area.Events.Add((theme.Event, at));
             Layout.Areas.Add(area);
@@ -264,6 +267,7 @@ namespace WorldServer.core.worlds
             }
             area.Tiles = mine.Count;
 
+            ClearCampsUnder(mine);
             foreach (var enemy in World.Enemies.Values.ToArray())
                 if (!_partTypes.ContainsKey(enemy.ObjectType) && mine.Contains(new IntPoint((int)enemy.X, (int)enemy.Y)))
                     World.LeaveWorld(enemy);
@@ -334,9 +338,12 @@ namespace WorldServer.core.worlds
                     break;
             }
             if (announce)
+            {
                 RealmBroadcast(area.Theme != null
                     ? $"{EventTitle(name)} has risen, and {area.Name} with it!"
                     : $"{EventTitle(name)} has been spawned in {area.Name}!");
+                OryxOn(name, l => l.Comes);
+            }
         }
 
         private Entity Place(string id, float x, float y)
@@ -355,8 +362,8 @@ namespace WorldServer.core.worlds
         private static string EventTitle(string name)
         {
             foreach (var dat in CriticalEnemies)
-                if (dat.Item1 == name)
-                    return dat.Item2.NameOfDeath;
+                if (dat.Id == name)
+                    return dat.Title;
             return name;
         }
 
@@ -444,10 +451,21 @@ namespace WorldServer.core.worlds
             return theme.Mobs[^1].Id;
         }
 
-        // A land's quests apart from each other: in its middle ring, the second roughly across the
-        // land from the first, never within 22 tiles of another of its quests
+        // A land's quests, each in its lair; with no room for one there (players in it, or the land had
+        // none to spare), apart from each other in its middle ring, the second roughly across the land
+        // from the first, never within 22 tiles of another of its quests
         private void SpawnQuest(Realm2Area area, string id, List<IntPoint> others)
         {
+            var lair = Array.IndexOf(area.Theme.Quests, id);
+            if (lair >= 0 && lair < area.Lairs.Count)
+            {
+                var p = area.Lairs[lair];
+                if (!World.AnyPlayerNearby(p.X, p.Y, SpawnClear) && others.All(o => Realm2Canvas.Dist(o, p.X, p.Y) >= 8) && Place(id, p.X + 0.5f, p.Y + 0.5f) != null)
+                {
+                    others.Add(p);
+                    return;
+                }
+            }
             for (var tries = 0; tries < 80; tries++)
             {
                 var angle = others.Count == 0
@@ -475,7 +493,7 @@ namespace WorldServer.core.worlds
                 var x = (int)(area.Center.X + Math.Cos(angle) * dist);
                 var y = (int)(area.Center.Y + Math.Sin(angle) * dist);
                 if (Layout.AreaAt(x, y) != area || !World.IsPassable(x, y) || World.AnyPlayerNearby(x, y, SpawnClear)
-                    || NearBeacon(x, y, BeaconRadius + 8))
+                    || NearBeacon(x, y, BeaconRadius + 8) || area.Lairs.Any(l => Realm2Canvas.Dist(l, x, y) < Realm2EventPainter.LairRadius + 2))
                     continue;
                 var placed = 0;
                 for (var i = 0; i < size; i++)
@@ -494,16 +512,20 @@ namespace WorldServer.core.worlds
 
         private bool _voiced;
 
+        // one event short of the end, someone who isn't Oryx speaks up
+        private void MaybeVoice(int needed)
+        {
+            if (_voiced || needed - EventsDone != 1)
+                return;
+            _voiced = true;
+            foreach (var player in World.Players.Values)
+                player.SendEnemy("Mysterious Voice", "This is interesting...");
+            World.StartNewTimer(3500, (w, t) => BroadcastMsg("Wait, who said that?! This is MY realm!"));
+        }
+
         private void LayoutEventDefeated(Entity at, int needed)
         {
-            // one event short of the end, someone who isn't Oryx speaks up
-            if (!_voiced && needed - _EventCount == 1)
-            {
-                _voiced = true;
-                foreach (var player in World.Players.Values)
-                    player.SendEnemy("Mysterious Voice", "This is interesting...");
-                World.StartNewTimer(3500, (w, t) => BroadcastMsg("Wait, who said that?! This is MY realm!"));
-            }
+            MaybeVoice(needed);
 
             _sinceBeacon++;
             if (at != null && _sinceBeacon >= 2)
@@ -512,17 +534,35 @@ namespace WorldServer.core.worlds
 
         // ---- beacons: every couple of events, a waystone in the heart of a land just cleared, far
         // from the shore and every other one. New arrivals come to the newest, so they don't walk the
-        // whole way again, and anyone can teleport to any of them (the events panel).
+        // whole way again, and anyone can teleport to any of them (the events panel). Three more stand
+        // sealed in the Godlands, each held by a guardian (RealmManager.Camps.cs). Resting beside an
+        // open one heals slowly.
 
         private readonly List<Entity> _beacons = new List<Entity>();
         private int _sinceBeacon;
         private const double BeaconApart = 110;
         private const int BeaconRadius = 5;
+        private const int BeaconHeal = 40, BeaconMana = 20;     // every 2 s
         private const int ArrivalInvulnerableMs = 3000;   // arriving beside a waystone (LayoutWelcome)
 
         private IEnumerable<Entity> Beacons() => _beacons.Where(b => b.World == World);
 
         public bool IsBeacon(Entity entity) => _beacons.Contains(entity);
+
+        // with the events list, every 2 s
+        private void BeaconsHeal()
+        {
+            foreach (var beacon in Beacons())
+                foreach (var player in World.Players.Values)
+                {
+                    if (player.Dead || player.DistTo(beacon) > BeaconRadius + 1)
+                        continue;
+                    if (!player.HasConditionEffect(ConditionEffectIndex.Sick))
+                        Player.ActivateHealHp(player, BeaconHeal);
+                    if (!player.HasConditionEffect(ConditionEffectIndex.Quiet))
+                        Player.ActivateHealMp(player, BeaconMana);
+                }
+        }
 
         private void TryBeacon(IntPoint fell)
         {
@@ -536,13 +576,17 @@ namespace WorldServer.core.worlds
         }
 
         // also where a snapshot had one (Restore), without the news
-        private bool PlaceBeacon(IntPoint at, Realm2Area area, bool announce)
+        private bool PlaceBeacon(IntPoint at, Realm2Area area, bool announce, string name = null)
         {
             var data = World.GameServer.Resources.GameData;
             var half = BeaconRadius + 2;
             var c = new Realm2Canvas(data, Random.Shared.Next(), at.X - half, at.Y - half, half * 2 + 1, half * 2 + 1, null);
             c.Disc(at, BeaconRadius, "R2 Waystone Floor", (x, y) => Layout.AreaAt(x, y) != null);
-            c.Circle(at, BeaconRadius - 1.5, "R2 Waystone Rune");
+            // its glowing circle, with a pylon at each corner
+            c.Place(at.X, at.Y, "R2 Waystone Circle");
+            foreach (var (x, y) in new[] { (-5, -5), (5, -5), (-5, 5), (5, 5) })
+                if (Layout.AreaAt(at.X + x, at.Y + y) != null)
+                    c.Place(at.X + x, at.Y + y, "R2 Waystone Pylon");
             SetPieces.RenderFromData(World, new IntPoint(c.X0 + c.W / 2, c.Y0 + c.H / 2), c.Export(), true);
 
             foreach (var enemy in World.Enemies.Values.ToArray())
@@ -552,7 +596,7 @@ namespace WorldServer.core.worlds
             var beacon = Place("R2 Waystone Beacon", at.X + 0.5f, at.Y + 0.5f);
             if (beacon == null)
                 return false;
-            beacon.Name = $"Waystone of {(area?.Name ?? "the Godlands")}";
+            beacon.Name = name != null ? char.ToUpperInvariant(name[0]) + name[1..] : $"Waystone of {(area?.Name ?? "the Godlands")}";
             _beacons.Add(beacon);
             _snapshotDirty = true;
             if (announce)
@@ -679,7 +723,7 @@ namespace WorldServer.core.worlds
             var lands = Layout.Areas.Where(a => a.Theme != null).Select(a => $"{a.Kind}{(a.Link != null ? " by " + a.Link : "")} ({a.Center.X}, {a.Center.Y}) quests: {Quests(a)}");
             var rare = World.Enemies.Values.Where(e => e.ObjectDesc.IdName is "Kage Kami" or "Red Demon" or "Phoenix Lord" or "Phoenix Reborn" or "Mysterious Crystal" or "Crystal Prisoner")
                 .Select(e => $"{e.ObjectDesc.IdName} ({(int)e.X}, {(int)e.Y})");
-            return $"Realm 2: next {string.Join(", ", _upcoming.Take(3).Select(EventTitle))}; lands: {string.Join(", ", lands)}; kept: {string.Join(", ", Layout.Untouched.Select(u => $"({u.At.X}, {u.At.Y})"))}; rare: {string.Join(", ", rare)}";
+            return $"Realm 2: next {string.Join(", ", _upcoming.Take(3).Select(EventTitle))}; lands: {string.Join(", ", lands)}; camps: {CampsStatus()}; kept: {string.Join(", ", Layout.Untouched.Select(u => $"({u.At.X}, {u.At.Y})"))}; rare: {string.Join(", ", rare)}";
         }
     }
 }

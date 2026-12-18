@@ -754,6 +754,15 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Only Realm 2 has a portal in the Nexus** (2026-12-18, 2.7.7; `PortalMonitor.cs`,
+  `GodlandsCommand`): `RealmPortalMonitor` still keeps the ordinary realms open and renews them as
+  they close (`RealmGone`, told by the realm rather than by its portal going), but puts no cavern
+  in the shrine for them. `/godlands` outside a realm goes to the Nexus's Realm 2, as `/realm`
+  does, and lands in its Godlands. The ordinary realms are reached only by the Realm Portal of a
+  dungeon that wasn't opened in a realm; to test in one, `/spawn Realm Portal` in a vault and walk
+  in. The shrine keeps its four `Realm Portals` tiles (a spare spot for Realm 2's) and the caverns'
+  objects stay in the XML, unused; `<RealmPortalNorth>` is gone.
+
 - **The Realm Pass's Emberwake and Starfall** (2026-12-15, 2.7.6; `pass.json`, `Shared/pass/`,
   `PassTracker.cs`, the Rust client's `pass.rs` and `auras.rs`): January's and February's seasons,
   each with four Gilded skins (tiers 1, 10, 22, 60) and a season pet (tier 56).
@@ -804,6 +813,25 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   Shoop (account 451) and, from 2.7.6, Pillow (account 6; `GIVEN_TO` in the tool); its `<SkinLook>whitestar</SkinLook>` (auras.rs) is the
   white star turning in a ring of gold under him, small stars rising off him and left in his steps. `bsk-bot --skin <0x type>` makes its new
   character in a skin.
+- **The Blademaster reworked: the Blade Arts** (2026-12-18, 2.7.7; `Player.BladeArts.cs`,
+  `tools/draw_blademaster.py`, the Rust client's `particles/blades.rs`): the jackets (slot 37, class
+  0xD246) were a buff aura with a dash. They now cast `BladeArts` (`impactDamage` an art's,
+  `totalDamage` Thousand Cuts', `maxDistance` the Gale Cut's flight, `radius` Thousand Cuts', `look`,
+  `carry`) on a 0.45 s `<Cooldown>`. The art follows the walk against the aim (`ArtOf`): within 60
+  degrees the Gale Cut, past 120 the Parting Cut (Speedy), between them the Whirl Cut (Armored),
+  standing the Still Cut (160%). The client says which in `UseItem`'s use type (4 and the art);
+  any other value (older clients, the bot) and the server goes by its last Move (`BladeMove`).
+  `ChainStep`: three different arts, each within `ChainMs` (4 s) of the last, open Thousand Cuts
+  where the third is aimed (eight cuts of a tenth, then the rest); the same art again starts the
+  chain from it. Everything ignores defense. The jacket's *other* `<Activate>`s, the Realmforged coats'
+  powers and the Coat of Stolen Hours' wait for Thousand Cuts (`BladesHold`), so an aura on a jacket
+  isn't cast every 0.45 s: put a new one after `BladeArts` and it does the same. `carry="true"` (the Jacket of
+  Balance, which lost its Teleport) takes the wearer along.
+  Stat 236 (`Blades`, packed by `BladesStat`: the arts done, the look, time left) shows the chain to
+  everyone; looks 130 (an art) and 131 (Thousand Cuts) draw the cuts. `--effect 330` shows the arts
+  by turns, `331` Thousand Cuts. Sprites: the class's block in the doomed `players.png` (index 19),
+  `BlademasterCoats16x16.png`, and five skins (0xE290-0xE294, `BlademasterSkins.xml`), all from
+  `draw_blademaster.py`. World and account servers and client together.
 - **The Adept reworked: the arcane quill** (2026-12-12, 2.7.4; `Player.Glyph.cs`,
   `tools/draw_adept.py`, the Rust client's `particles/glyph.rs`): the Adept (0xD251) had a Wizard's
   spells. Slots now: dagger (2), quill (138, new), leather (6), ring (9). The quills (0x582C-0x5834,
@@ -1519,6 +1547,65 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   Septavius (not the Elder's) and Stheno fight as theirs (AGPL-3.0); new projectiles for the first
   three. No ship in our Pirate Cave: `Broadsides` stands Dreadstump's cannons at his room's walls.
   Our loot. World server and client.
+- **The Beachzone, a party dungeon** (2026-12-18; `core/worlds/impl/BeachzoneWorld.cs`,
+  `logic/behaviors/BeachzoneFights.cs` and `PartyGodFights.cs`, `logic/db/BehaviorDb.Beachzone.cs`,
+  `WorldManager.cs`, `World.BossDied`, `Player.Leveling.cs`, `Command.Beachzone.cs` (`/beach`), both
+  copies of `Beachzone.xml` and `BeachzoneGrounds.xml`, `tools/build_beachzone.py` (the map),
+  `tools/draw_beachzone.py` (the art), `BeachzoneTests`): ours, on an island after Exalted
+  Sanctum's. The world places three hosts and the god. A host's death lights its torch (`Fell`),
+  the third ends the god's dance (`TorchesLit`). The giant ball (`RollBall`) is pushed by shots,
+  nudged towards a crab near its way, and looks for the states "Up" and "Flipped" by name.
+  `DanceFloor` calls a colour and burns everyone off it; away from his own floor (the Arena, the
+  Empowered god) it marks circles to stand in instead. `KeepHealth` stops each stage at its share of
+  health; `LastSong` gives 25 seconds, then he's back to a quarter. The map's floor colours and the
+  court are the world's constants: change both, the tests compare them. The Elder Beach Zone is the
+  same class and builder; its map and monsters come from `make_elder.py` (`PLAIN_FLOORS`, as the world
+  swaps tiles).
+- **Belladonna's Garden in full** (2026-12-18; `logic/behaviors/BelladonnaFights.cs`,
+  `logic/db/BehaviorDb.Belladonna.cs`, `Command.Belladonna.cs` (`/bella`), both copies of
+  `Belladonna.xml` and `BelladonnaGrounds.xml`, `tools/build_garden.py` (the map),
+  `Player.MysteryBoxes.cs`, `BehaviorDb.Realm2Quests.cs`, `BelladonnaTests`): not in Exalted Sanctum;
+  after the original's fight. A plain `World`: her behaviours run it all, from her spawn point, so the
+  Arena's works too. `SeedRing`, `GrowFlowers` and `BudGuard` sit on parent states and last through
+  the stages under them; `BudGuard` reads the state's name ("Locusts", "My Children") to know what
+  the buds do. The grove's radius and beds are `Garden`'s constants and the map builder's: change
+  both, the tests compare them. No Elder version.
+- **The Hidden Interregnum from Exalted Sanctum** (2026-12-18; `core/worlds/impl/InterregnumWorld.cs`,
+  `logic/db/BehaviorDb.Interregnum.cs`, `logic/behaviors/InterregnumFights.cs`, `WorldManager.cs`,
+  `World.BossDied`, `Command.Interregnum.cs` (`/inter`), both copies of `Interregnum.xml` and
+  `InterregnumGrounds.xml`, `Dungeons.xml`, the `Interregnum` sheets, `InterregnumTests`): AGPL-3.0, as
+  this repository. The fight moves on by the world's `Stage`, which only goes up, and three flags (Izel
+  down, Nefret down, who is down in the finale). `LastPoint` keeps every boss at 1 health; their states
+  end them with `Suicide`. Gates are one object put into the state they serve (`Interregnum.Switch`).
+  The bosses' comings and goings are short-lived objects playing their `<Animation>` once while the boss
+  is hidden (`Arrive`, `Depart`, `Whirl`). Exalted Sanctum's `TurnRate` is degrees over a shot's life;
+  ours is a second's, so the XML has twice theirs over the life in seconds.
+- **Shots that circle or change speed** (2026-12-18; `ProjectileDesc.cs`, `ValidatedProjectile.cs`,
+  `client-rs/crates/data/src/object.rs`, `crates/world/src/combat.rs`, `ShotPathTests`): projectile tags
+  `CircleTurnAngle`, `CircleTurnDelay`, `Acceleration`, `AccelerationDelay`, `SpeedClamp`. The server's
+  and the client's sums must stay the same.
+- **The Nexus freeze** (2026-12-18; `NexusVillagers.cs`): after a long tick a villager on a bridge
+  could end on no floor, and its path-finding threw every tick, which stopped the whole Nexus.
+- **The Lair of Draconis from Exalted Sanctum** (2026-12-18; `core/worlds/impl/DraconisWorld*.cs`,
+  `logic/behaviors/DraconisFights*.cs`, `logic/db/BehaviorDb.LairOfDraconis*.cs`, `WorldManager.cs`,
+  `UsePortalHandler.cs`, `World.BossDied`, `Enemy.HpFloor`, `Command.Draconis.cs` (`/lod`), both
+  copies of `lairOfDraconisObjects.xml`, `Dungeons.xml`, the `lairOfDraconis` sheets,
+  `DraconisTests`): the regular lair is rebuilt after theirs (AGPL-3.0). Its 256x256 map holds the
+  hall and four 33x33 rooms. The world runs the hall: hitting a statue to its last point
+  (`LodStatue`, `HpFloor` 1) chooses its dragon, `Choose` sets the teleporter (a `Portal` the
+  handler passes to `DraconisWorld.Teleport`), `DragonDown` leaves the Death Statue, `SoulToLoot`
+  drops the dragon's loot from its soul for the dragon's hitters. `Killed` is the order the fights
+  read (`First`, `Second`, `Third`, `Fourth`): the tables' `If` conditions pick the variants. Floor
+  changes go through `SetGround`/`PutObject`, and everyone's view updates at the tick's end. "The
+  Ivory Wyvern" is the same class opened on the Wyvern, the order random. Only the Wyvern's death
+  clears the dungeon; the Altar then returns for a moment and breaks, half the time into the Elder
+  lair's portal. The Elder lair and the Elder Wyvern are the same class (`Elder`): `Id` swaps every
+  tile and monster for its Elder copy (`tools/make_elder.py` `ElderDraconisHall`, no braziers: the
+  world compares floors), `IdOf` gives the regular id back, and `LodFight.Volley` fires a third more
+  often. The Elder Wyvern's id is `Elder Ivory Wyvern`: ids ignore case, and `Elder lod Ivory Wyvern`
+  is the Arena's. An Elder boss leaves the remains of the old one named beside it in
+  `resurrection.json` (`fallen`); the Empowered dragons and the Arena keep `BehaviorDb.Draconis.cs`
+  and `BehaviorDb.Wyvern.cs`.
 - **The Nest from Exalted Sanctum** (2026-12-13; `core/worlds/impl/NestWorld.cs`, `WorldManager.cs`,
   `logic/behaviors/NestFights.cs`, `logic/db/BehaviorDb.Nest.cs`, `Shared/terrain/NestLayout.cs`,
   `Shared/terrain/rooms/NestRooms.cs`, `Command.Nest.cs`, `Dungeons.xml`, `Dungeons/The Nest.jm`,
@@ -1669,7 +1756,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **The realm's signature lines and the Realmforge** (2026-12-03; `Shared/resources/RealmLines.cs`,
   `tools/build_realm_lines.py`, `Player.Realmforged.cs`, `commands/doomed/Realmforge.cs`, the Rust
   client's `forge/realmforge.rs` and `particles/realm.rs`): the realm as the place to grind. Each
-  of 15 events (`RealmLines.All`: its bosses, UT, Realmforged item, core, weapon or ability, two
+  of 18 events (`RealmLines.All`: its bosses, UT, Realmforged item, core, weapon or ability, two
   forms) has a core; `Realmforge.Materials` (from `DamageCounter.Death`; only `RealmLines.OfBoss`
   bosses, not one a behaviour spawned) drops Realmstone and the core as items in the own loot bag
   (`Loot.DropOwn`) of each player past `Threshold` (0.5%) of the boss's health, damage and
@@ -1719,7 +1806,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   counted part (its heart, `EventParts`' first) arrives Empowered at
   `RealmLines.EmpoweredChance` (5%, half a percent more per player past 6, at most 12%), or when
   asked (`ComeEmpowered`, 15 s: `/realmevent <word> [here] empowered`, `/realm2 next <land>
-  empowered`, a snapshot's `RealmSnapshotEvent.Empowered`). Only the 15 lines' events
+  empowered`, a snapshot's `RealmSnapshotEvent.Empowered`). Only the 18 lines' events
   (`EmpoweredLines`, event to its line), not the Lucky gods. The realm event itself is Empowered,
   not a generated copy, so ids and behaviours stay: `Empowered` gained `EmpoweredRole`. The heart
   (`Heart`) takes the souls, the shared phases and a signature phase of its own below half
@@ -2730,7 +2817,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   comes with a ragged patch of its land's ground (`RealmEventGrounds`); in Realm 2 each brings a
   land (the Thieves' Bazaar, the Starfall Crater, the Blightwood) with three monsters, a small one
   and two quests. Realm 2 now needs 2 + `Realm2Themes.LandsToClose` (11) events, not every land's,
-  so a Realm 2 shows 11 of its 14 lands; its lands spread along the Godlands by that count.
+  so a Realm 2 shows 11 of its lands (18 now); its lands spread along the Godlands by that count.
   Their drops are UTs that had no source: the Heart of Gold Prism, Keychain Cutlass, Dueling Daggers,
   Comet of Calamity, Starlight Recurve, Moonbeam Blade, Gaseous Glaive, Corrosion Cutter and Sewer
   Cocktail (0.6% each). A fourth, the Rime Herald (2026-11-27), opens the Ice Tomb (its portal
@@ -2740,8 +2827,70 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   the Frozen Barrow (`frost`), has Barrow Mummies (with Ice Mites), Rime Wraiths and Frostfang
   Wolves, adapted from the Ice Tomb's art (`tools/realm2/adapted.py`), and quests the Barrow
   Colossus and Frostfang Packmother (Ice Cave Portal, 0.3); it drops the Ice Tomb's Frozen Wand,
-  Arctic Bow and Tome of Frigid Protection (0.4%). A Realm 2 shows 11 of 15 lands. Admins: `/realmevent <word> [here] [empowered]` starts one of the realm's events nearby (with `here`, 8 tiles east of you;
+  Arctic Bow and Tome of Frigid Protection (0.4%). Admins: `/realmevent <word> [here] [empowered]` starts one of the realm's events nearby (with `here`, 8 tiles east of you;
   with `empowered`, Empowered), `/realm2 next <land> [empowered]` brings that land next.
+
+- **Three more lands and events** (2026-12-17; `BehaviorDb.Realm2NewLands.cs`, `Realm2Themes`,
+  `RealmEventGrounds`, art `tools/realm2/lands32c.py`, `land_scenery2.py` (15 models, 3 floors)): the Plague
+  Doctor (`plague`, the Plaguebound Church; Toxic Sewers Portal), the Possessed Pumpkin (`hollow`, the Haunted
+  Hollow; Haunted Cemetery Portal) and the Ancient Kaiju (`primal`, the Primeval Jungle; Secluded Thicket
+  Portal), after Exalted Sanctum's bosses of those names (AGPL-3.0; art, shots, health, loot and the lands'
+  monsters are ours). Every monster is 32x32, most scenery solid. They come in both realms. The Doctor's
+  `Plague Cure` boils over after 17 s, or broken `TransformOnDeath` into a `Spilt Cure` that heals 70 every
+  0.8 s for 7 s; the pumpkin is shielded at 60% until its six `Possessed Pumpkinling` fall or 22 s pass. They
+  have lines of their own since (below).
+  `LandsToClose` stays 11, of 18.
+
+- **The three new events' Realmforge lines** (2026-12-17; `tools/build_realm_lines.py` and
+  `realm_line_art.py`, `RealmLines.cs`, `Player.Realmforged.cs`, `Player.UseItem.cs`, `Trap.cs`,
+  `EmpoweredRealmPhases.cs`, `RealmManager.Empowered.cs`, `tools/realm_empowered.py`, client
+  `particles/realm.rs` and `relic.rs`): the Plague Doctor's Plague Phial and **Flask of the Last Cure**
+  (Assassin poison; forms Side Effects: Slowed, then Exposed, then at rank III Cursed, each 2 s, and
+  Bedside Manner: a pool healing 40 every half second within 3 tiles for 4 s, 6 s at III), the
+  Possessed Pumpkin's Grinning Seed and **Jack-o'-Lantern Trap** (Huntress trap; Trick: it bursts
+  again a second later for 300 past defense, twice at III; Treat: a sweet of 20 health and 5 mana to
+  each player within 8 tiles per enemy caught, up to 5, 8 at III) and the Ancient Kaiju's Kaiju Scute and
+  **Titan's Backplate** (Knight shield; Atomic Breath: every third bash a 10-tile beam for 900 past
+  defense, 1,300 at III; Aftershock: 150 within 3.5 tiles, then 5.5, Slowed 2 s, a third within 7.5
+  at III). Either of a line's items gets its looks (`RealmFlaskLands`, `RealmTrap`; `Trap.Landed`,
+  `Sprung`). Cores 0x8E50-0x8E52 (`material_code`: the first block was full), UTs 0x8E1D-0x8E1F,
+  forged 0x8E2F-0x8E31; looks 127 Cure, 128 Lantern, 129 Titan (`--effect 327`-`329`). Drops in
+  `BehaviorDb.Realm2NewLands.cs` (`R2Event`, spelled out per boss: the wiki and `build_collection.py`
+  read them as literals). Signature Empowered phases: Quarantine, Trick or Treat, Meltdown.
+  `draw_king.py`'s `animate` skips a way with no hand (the Bard), which stopped
+  `build_realm_lines.py` at import.
+
+- **Realm 2's camps** (2026-12-17; `core/worlds/realm2/Realm2Camps.cs` what each is and how it's drawn,
+  `RealmManager.Camps.cs` where and when, `BehaviorDb.Realm2Camps.cs` the fights, art
+  `tools/realm2/camps_art.py`, XML `tools/build_realm2.py`). The ideas and fights follow the heroes' camps
+  of Exalted Sanctum's realm (AGPL-3.0); the art, names, health and loot are ours. Eleven camps are
+  placed on a realm's first tick: one of each of the eight kinds and three more of the Godlands'.
+  Each stands on dry, open ground of its area, 42 tiles from the others, 40 from the start, clear of
+  the Lucky gods. Within 26 tiles of a player it's "found": it joins `RealmEvents` as a side quest (kind 1,
+  so older clients show it). `PickSite` keeps a new land off a camp someone is at or fighting; one nobody
+  is at goes when a land covers it. Below 8 standing, another comes every 4 minutes, out of sight. Bosses
+  scale 30% a player (`BossStats`); loot is tiered by area (`R2Camp`), the Godlands' a land quest's.
+  The snapshot keeps each camp (`RealmSnapshot.Camps`: kind, place, ground's seed, found), so a deploy's
+  hand-over brings it back at full health; one written before has none, and the realm gets fresh ones.
+  **Sealed waystones** (`Realm2Camps.Waystones`, `OpenSealed`): three camps of the Godlands placed first, 90
+  tiles apart, whose boss guards a waystone in chains (`Seals` is its name). When the guardian falls the
+  `R2 Sealed Waystone` gives way to a waystone like those earned from events. One a land covers is tried
+  again elsewhere every 4 minutes; those opened (`RealmSnapshot.Opened`) don't come back. They don't count
+  towards the 8 camps. Open waystones heal 40 HP and 20 MP every 2 s within 6 tiles (`BeaconsHeal`), not
+  while Sick or Quiet. `/realm2 camp marshal|magistrate|prophet` goes to one, sealed or open.
+  **Lairs** (`Realm2EventPainter.MakeLairs`, `Realm2Theme.Lair`): each of a land's two quests has a round
+  lair 9.5 tiles in radius (8.5 where that doesn't fit), 24 apart, with the land's emblem, its landmark and what stands
+  round it; the quest is put there unless a player is within 12 tiles. They come from the land's seed, so
+  the snapshot needn't keep them, but a change to the painter must raise `Realm2Generator.Version`. The
+  fights are `BehaviorDb.Realm2Quests.cs`, the art `tools/realm2/lands32.py`, `lands32b.py` and
+  `land_scenery.py`. Admins: `/realm2 lair [land] [1|2]` goes to one.
+  **Everything counts** (`RealmManager.Score.cs`): an event is 200, a waystone's guardian 50, a camp 40, a
+  land's quest 12, a god or a land's monster 1, the rest capped at 5 events' worth (`BonusEvents`) and
+  never below 8 events beaten (`LeastEvents`). Each kill also takes time off the wait for the next
+  event. `RealmEvents` counts whole events' worth, with the hundredths of the next in a last byte `Part`
+  (older clients don't read it); the snapshot keeps it as `Bonus`. Oryx's words on each event, in both
+  kinds of realm, are `OryxLines.cs`, at most one every 75 s while events stand.
+  Admins: `/realm2 camp` lists them, `/realm2 camp <kind>` goes to one, raising it if none stands.
 
 - **The Necromantic items' looks** (2026-11-12; server `Player.RelicPowers.cs` `Fx`/`RelicFx`,
   `ShowEffect.cs` `EffectType.Relic` (41), `Enemy.cs`; client `particles/relic.rs`,
@@ -4033,7 +4182,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     - Oryx 3's Protectors spawn on him and fly out to their orbits; tossed ones could fail to land (a toss needs a free target square) and leave the phase empty.
     - **Tested** on the isolated stack with the Rust client: realm close to the Castle, every stage's fight and phases (pushed through with `/smite`), each death's announcement and portals, and walking through Oryx 2's portal into the Sanctuary. Not yet played through by a group without admin help, so the numbers above are a first pass.
   - **Portal sources:** Ghost Ship drops Davy Jones' Locker, the Killer Bee Nest The Hive, Oryx 2 Lost Halls (10%), Lord of the Lost Lands Ice Tomb (25%), Hermit God Cnidarian Reef (25%), the Statues altar Magic Woods (25%). Rock Dragon drops Lair of Draconis (and Lair of Shaitan half the time; see "Lair of Draconis").
-  - **New boss fights** for bosses that stood still: Mixcoatl and its Boss Totems (Forbidden Jungle), Belladonna, the Masked Party God (Beachzone, no attacks), the Abyss Idols, and Horrific Creation in Mad Lab, whose room opens when Dr Terrible dies (`Mad Lab Open Wall` removes the Blue Torch Walls). Horrific Creation drops the Horrific Sorcerer set (`SorcererST0`-`3`).
+  - **New boss fights** for bosses that stood still: Mixcoatl and its Boss Totems (Forbidden Jungle), Belladonna, the Masked Party God (Beachzone, no attacks then; a full fight since 2026-12-18), the Abyss Idols, and Horrific Creation in Mad Lab, whose room opens when Dr Terrible dies (`Mad Lab Open Wall` removes the Blue Torch Walls). Horrific Creation drops the Horrific Sorcerer set (`SorcererST0`-`3`).
   - **Ancient Ruins** (`BehaviorDb.AncientRuins.cs`): every monster now has a behaviour. Cacti are ringed by invisible Cactus Burst traps, Monoliths summon Terracotta Paladins and Knights, and the Sandstone Titan (`Ruins Boss Golem`) fights in three phases: invulnerable while its three Ancient Spirits live, and it wakes the Sand Bombs in its chamber. It drops the golem Trickster set (`TricksterST0`-`3`), Sandstone Seal and the exit portal; the Realm Portal that the map placed beside it was removed. The Grand Sphinx has a 25% chance to drop the Ancient Ruins portal.
   - **Cursed Library** (`BehaviorDb.CursedLibrary.cs`): behaviours for every placed monster; the Eyes of the Edified heal the monsters around them. Avalon the Archivist fights in three phases, wakes the Book Bombs around her desk and tosses candles that spin slowing cyclones. She drops Mark of the Archivist, Scholar's Seal and the exit portal. The Skull Shrine has a 25% chance to drop the Cursed Library portal. Optional event: walking up to one of the four Corruption Triggers summons the Corruption Phantom when none is loose (each trigger fires once); it calls its four wisps at half health and drops Skull of Corrupted Souls.
   - **Fungal Cavern** (`BehaviorDb.FungalCavern.cs`): behaviours for every placed monster; the Mushroom Alchemists heal nearby mushrooms and the loose Red Worm segments act as turrets. The map has no Crystal Worm Mother (she belongs to the Crystal Cavern, which has no map here), so the Mushroom Berserker is the final fight: it drops the Mushroom Tribes set (Tome, Sporous Spray Spell, Fungal Breastplate, Cave Dweller Trap) and the exit portal. The Pentaract has a 25% chance to drop the Fungal Cavern portal.
@@ -4066,7 +4215,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **Monsters left alive that shots couldn't hit** (Rust client, world server): the client decides what its shots hit, and when it reckons a shot kills a monster it marks it dead until the server removes it: its shots pass through and its own shots are dropped (`GameObject.dead_`, as in the AIR client). When the server didn't kill it, it stayed that way for good: alive, unhittable by shots and silent, until an ability the server resolves (a Necromancer skull, poison) finished it. The client now takes a kill the server hasn't confirmed back after 1 s (`UNCONFIRMED_KILL_MS` in `client-rs/crates/world/src/combat.rs`). The server's `Player.EnemyHit` also kills at 0 health, as `Enemy.Damage` does; it killed only below 0, while the client counts 0 as a kill, so a shot leaving a monster on exactly 0 always caused it. Other ways the two disagree remain and now only cost a second: the monster turning invulnerable or healing before the shot arrives, and damage rolls that drift apart once the server refuses one shot (rate of fire, shot count or bullet id in `PlayerShootHandler`) the client already rolled for. Measured on a test stack: 3 of 8 Pirates left on 0 health before, none after; with drifted rolls, 2 of 8 mispredicted kills were shot again and killed a second later.
 - **Damage rolls kept in step** (world server, Rust client): the client and the world server roll each shot's and each ground hit's damage from one shared random sequence (`Random` in `client-rs/crates/world/src/random.rs`, `ClientRandom` as `Client.Random` on the server, seeded on MapInfo), and the client rolls before the server decides. `PlayerShootHandler` returned before `PlayerShoot` rolled when it refused a shot (rate of fire, shot count, bullet-id desync for non-admins), so after one refusal every later damage number and kill prediction was off for the rest of the connection. A refused shot now uses up its roll (`Player.SkipShotRoll`), and so does a refused ground hit (`ForceGroundHit` rolls before its Paused/Invincible check); the server's own ground-damage timer (`GroundEffect`, before the client's first GroundDamage) no longer draws from the shared sequence. The commonest refusal came from abilities: ability shots shared the weapon's rate-of-fire clock and per-time shot count, so using one while firing refused the ability's shot or the weapon's next volley. The ability slot now has its own clock, checked against the item's `Cooldown` as the client waits it out, and its own count (`Player.Shoot.cs`). The Rust client also applies the attack multiplier to ability shots, as `PlayerShoot` does (the AIR client leaves it out), so their numbers match. Measured on a test stack (Archer, Double Bow and Magic Quiver, firing with Space every 2 s, non-admin): before, 1 ability shot refused for count and 18 weapon shots for rate, and 416 of 433 accepted shots then rolled differently on the two sides; after, nothing refused and 452 of 452 matched, and with every 10th shot refused on purpose 407 of 407 still matched. Each side helps alone: an old client keeps working with the new server, only its ability numbers stay low.
 - **Nexus Support Bot** (`worlds/impl/NexusGuide.cs`): a Support Bot (Doomed Realms' pet sprite, its pet behaviour cleared, invincible) stands beside the spawn at (46.5, 46.5), left of the Armoire. It greets each player who comes within 5 tiles (/gear, /realm and /godlands; again after 5 minutes) and says the next of ten new-player tips every 45 s to players within 15 tiles. Every 10 minutes, if every gift of the last wave is dead, it puts out 100 XP Gifts (0x0940, what an admin's `/spawn 100 xp gift` makes: 600 HP, no attacks, the usual kill experience), one to a tile on the open plaza tiles 3.5 to 10 tiles from the spawn's middle. Between tips (every other line) it says how many gifts are left and when the next check is (`GiftNews`). Every 10 minutes too, 5 minutes after the gift checks, it opens a portal to a random dungeon at (48.5, 49.5), replacing the last one, and closes it once its dungeon is cleared: a quest monster died there (`World.QuestKills`, counted in `BossDied`) and none has been left for 15 s, or the dungeon closed with none left (`CheckCleared`; it logs "Nexus: opened a ... portal" and "... was cleared; its portal closed"). Players inside stay either way: a dungeon lives while it has players, whatever happens to its portal (`DungeonPortals`: the regular dungeons realm monsters drop and a few like them, Pirate Cave to Mountain Temple; a portal whose dungeon has no world is skipped). One tip gives the GitHub link (github.com/Meapy/Do-Damage). The first wave comes when the Nexus opens. World server only: both objects are in the client's XML already.
-- **/godlands from anywhere:** outside a realm it sends the player to the busiest realm that isn't full and, once they're in, to a random free Godlands tile (`GodlandsCommand.PendingArrivals`, checked in `RealmWorld.UpdateLogic`, good for a minute). Before, it only worked inside a realm.
+- **/godlands from anywhere:** outside a realm it sends the player to the Nexus's Realm 2 (until 2.7.7 the busiest ordinary realm) and, once they're in, to a random free Godlands tile (`GodlandsCommand.PendingArrivals`, checked in `RealmWorld.UpdateLogic`, good for a minute). Before, it only worked inside a realm.
 - **Arena defeats** (`Player.Death`, `World.DefeatToNexus`): in a world with `<DefeatToNexus/>` in its XML (or `DefeatToNexus = true` in its class), a lethal hit (shot, contact, ground, `/kill`) sends the player to the Nexus at full HP and MP with a chat line ("You were defeated in the arena..."), the way the test world and resurrecting items do: the character, its gear and fame stay, and there's no grave, death record, Legends or Recent Deaths entry, fame bonus or announcement. It comes before a Resurrect item, which isn't used up. On for the betterSkillys arena (`/arena`, `Worlds.xml`), the Admin Arena (`Dungeons.xml`, an empty room for admin-run fights) and Doomed Realms' Battle Arena and Free Battle Arena (`DoomedBattleArena`, whose world XML is generated). Leaving this way is the same as leaving the arena any other way: the waves go on for the others, the wave reached still goes on `/leaderboard` once everyone has left, and the arena resets when it empties. The flag belongs to the world, so a portal opened inside an arena leads to an ordinary world. Not on for Battle for the Nexus (a boss dungeon with loot) or the Zombies minigames.
 - **Tiered weapon rebalance** (item XML, both copies): "post tier N" below means the tiers above N. The top weapon tiers give stats, +2 a tier from T11 (T14: +8) and +2 a tier from T12 (T14: +6): Swords Def and Att, Daggers Dex and Att, Bows Dex and Att, Wands Att and Dex, Katanas Def and Att, Staves Def only, Dual Blades Def and Spd, the Monk's fists Att and Spd. Ranges (speed × `LifetimeMS` ÷ 10000, exact): Swords 4 from T13 (100 × 400), Daggers 6 (150 × 400), Bows 7.2 (160 × 450), Katanas 5.25 (150 × 350); every Wand 8 (200 × 400, was 180 × 500 = 9), every Dual Blades 5 (200 × 250) and the fists 5 (125 × 400). Speeds went up where the old one couldn't give the range in whole milliseconds (7.99, 6.01 and the like). Wands and Katanas do 10% more damage on every tier (rounded to whole numbers). Multi-shot bows' `ArcGap` is 10% narrower (8 to 7.2; the Double Bow, which used the default 11.25, gets 10.125). Rage Claw Blades (T9) fire at the normal rate (was 1.5x) for 105-168 damage (was 115-170), between T8 and T10. New in `CustomItems.xml` (both copies), 0x5800-0x5810: T13 Sovereign Blades and T14 Eclipse Blades (+5% damage a tier over Master Blades, Soulbound like the other T13/T14s), and the Monk's fists T0-T14 (Cloth Hand Wraps to Fists of the Eternal Master), whose damage follows the staves' curve from T12 = 140-200 (the T12 Dual Blades), range 5, with the Fists of Broken Bones sprite. The tier drops pick them up by slot and tier (`TierLoot`). Fists of Broken Bones, a boss drop that sat at T1 (so T1 tier drops could give a T14-strength weapon), is untiered. The items in the base weapon slots (Oryx Tooth Sword and the like) are unchanged.
 - **Tiered abilities** (`DoomedRealms.xml` and `CustomItems.xml`, both copies): every class's ability has one item at each tier from T0 to T8, all in the tier drops. The Doomed Realms copies in the betterSkillys classes' ability slots (a second T7 and T8 of every ability, a second T6 Quiver, the Samurai's slashes beside the Wakizashis at T0-T6, Sword Shield at T10, Skull of the Twizted at T9, the test item Class Test at "T53") never dropped, since the tier drops leave Doomed Realms items out of those slots, and are now untiered, as are Oceanic Curse (T9, no source) and Oceanic Nova (T10, still dropped by Oryx the Christmas God). The items stay in the data, as someone may hold one. Power of the Fountains, the Monk's only ability, moves from T1 to T7 (its 350 heal is a T7's). New in `CustomItems.xml`, 0x5811-0x5823: Halo of the Seraphim (T7) and Halo of the Archangel (T8) for the Ascendant, Scroll of the Mad God (T8, Oryx for 120 s) for the Summoner, the Monk's fountains T0-T6 and T8 (heal and range scaled from Power of the Fountains by the Tome's curve, teleport 10-21 tiles, the Tome's MP) and the Sharklord's oceanic spells T0-T6 and T8 (Ripple to Tsunami, damage scaled from Tidal Wave by the Spell's curve). The newer classes' tiered abilities use the betterSkillys abilities' bags by tier (brown T0-T2, pink T3-T4, purple T5-T6, Soulbound T7-T8), in the XML as well as at runtime (`Loots.Initialize`). A new Sharklord starts with the Ripple (T0, the Reef Tooth), as the other classes start with their first tier; it started with Tidal Wave (T7) before.
@@ -4289,7 +4438,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **The Black Between: two Unstable Essence for finishing** (2026-11-11): the Mysterious One's 1% threshold drops two Unstable Essence to everyone in it, then a third at 11.25% as before (`BehaviorDb.BlackBetween.cs`).
 - **Boss health scales back down** (2026-11-11; `BossStats.cs`): a counted player leaving the world takes their share of a boss's added health off again, the boss keeping the same fraction of its health; walking out of range changes nothing.
 - **Placed objects show** (2026-11-08; `PlaceObject.cs`): it set a square's object without an object id and never told the players round it to look again, so clients were never sent it: Oryx 5's Holy Gates and Oryx 3's gate stood in the way unseen. Each placed object now gets an id (`World.GetNextEntityId`) and players' squares are refreshed (`UpdateTiles`), as `RemoveObject` does; removal already sent the drop by id.
-- **/realm goes to Realm 2** (2026-11-12; `UnrankedCommands.RealmCommand`, `Command.Realm2.EnterNexusRealm2`): `/realm` does what `/realm2` does outside a Realm 2, taking the player into the Nexus's Realm 2 (or saying it's still being built or full), instead of the busiest realm. Realm 1 stays reachable by its Nexus portal; `/godlands` still picks the busiest realm.
+- **/realm goes to Realm 2** (2026-11-12; `UnrankedCommands.RealmCommand`, `Command.Realm2.EnterNexusRealm2`): `/realm` does what `/realm2` does outside a Realm 2, taking the player into the Nexus's Realm 2 (or saying it's still being built or full), instead of the busiest realm. `/godlands` does the same since 2.7.7, when Realm 1's portal went.
 - **Realm news for the whole server** (2026-11-12; `RealmManager.CountingEvents`, `RealmWorld.CloseRealm`, `ChatManager.Realm`): every counted realm event (Realm 2's too) tells everyone on the world server outside that realm "<event> killed in realm <name>." (those inside already get the "[n/m]" line), and a realm closing (by its events, `/closerealm` or adopting a closed snapshot) tells everyone "Realm <name> closed.", as Realm lines in the chat. Each world server tells its own players, so during a hand-over nobody hears one twice; the admin-only Testing server tells only its own.
 - **Other players' shots: a slider, and a tidier Visuals tab** (2026-11-12; Rust client `options.rs`
   `draw_visuals_tab`, `Settings::others_shots`, `particles.rs` `Particles::others`/`muting` and
@@ -4645,6 +4794,13 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   every walkable tile reachable from the spawn, the kept stretches) and with `R2_PREVIEW=<folder>`
   writes each map as a picture, with and without eleven event lands drawn in. World server only.
 - **The Black Between: the path before the platform breaks** (2026-12-04): the Mysterious One's survival phases swap: the Black Between at 70% (first, silencing), over the whole platform (`T3 Black` and `T3 Eclipse` out of `T3 Broken`, the Eclipse's veil reaching `PlatformR`), and the Platform Breaks at 40% (last, sickening, after the realm's heal), so the rest of the fight is on the smaller platform. With the platform broken first, the path lit over the burnt rim and left players in the fire when it ended. The path moves 10% slower (363 ms a step).
+- **The glow leaves daylight alone, and World brightness** (2026-12-18; Rust client `post.wgsl`
+  `glow_at` and `brighten`, `bsk_render::Look`, `options.rs` `brightness`): the glow took wide bright
+  ground (sand, shallow water, snow) for a light and lit it up to white, twice with HDR on. A wide
+  pale stretch adds no glow now, only what is brighter than what's round it; strongly coloured ones
+  (lava) do. The slider (Options, Graphics; `worldBrightness` in `settings.txt`, 0.5 to 1.5) dims the
+  world by multiplying and brightens it by a gamma curve, so nothing clips; the interface isn't
+  touched, and it never brightens what Blind hides.
 - **Swapping weapons while shooting** (2026-12-16; `PlayerShootHandler.cs`, the Rust client's
   `swaps.rs`): a shot from an item that isn't equipped is passed over rather than disconnecting
   the player, its bullet id, volley and damage roll used up as for any refused shot. The client

@@ -151,6 +151,8 @@ def animate(fig):
     sides = {"right": [0], "down": [0, 6], "up": [1, 7]}
     for way in ("right", "down", "up"):
         d = fig[way]
+        if "hand" not in d:  # (the Bard, whose bow takes both hands, stays as drawn)
+            continue
         body, legs, hand = d["body"], d["legs"], d["hand"]
         rest = d["weapon"]
         g = lambda: [list(r) for r in body]  # noqa: E731

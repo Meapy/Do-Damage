@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Shared.resources;
 using WorldServer.core.structures;
 
@@ -27,6 +28,9 @@ namespace WorldServer.core.worlds.realm2
         public List<IntPoint> Tiles { get; } = new List<IntPoint>();
         // the Lost Lands' sentry shrine, where the Lost Sentry stands (RealmManager.WakeSentry)
         public IntPoint? Shrine { get; private set; }
+        // where its quests live, one each, in the order of Realm2Theme.Quests
+        public List<IntPoint> Lairs { get; } = new List<IntPoint>();
+        public const double LairRadius = 9.5;
 
         public Realm2EventPainter(XmlData data, int seed, Realm2Theme theme, IntPoint at, double radius)
         {
@@ -67,6 +71,7 @@ namespace WorldServer.core.worlds.realm2
                 _c.Crossing(_at.X, _at.Y, to.X, to.Y, pool, (x, y) => !Own(x, y) && !land(x, y));
 
             Arena();
+            MakeLairs();
             Extras();
             Walls();
             Scenery();
@@ -222,7 +227,95 @@ namespace WorldServer.core.worlds.realm2
                     _c.Ring(c, ArenaRadius + 1, 4, "R2 Frost Brazier", 0.39);
                     _c.Ring(c, ArenaRadius + 6, 12, "R2 Ice Spire", 0.1);
                     break;
+                case "plague":
+                    // the nave: an aisle of moss laid in a cross over the tiles, lamps down its sides, a
+                    // gutter of what the Doctor pours away round it, angels with their faces hidden
+                    _c.Cross(c, ArenaRadius - 1, "R2 Grave Moss", 1);
+                    _c.Annulus(c, ArenaRadius + 2, ArenaRadius + 3, "R2 Plague Water");
+                    _c.Cross(c, ArenaRadius + 4, "R2 Nave Tiles", 2);
+                    _c.Ring(c, ArenaRadius + 1, 8, "R2 Plague Lamp", 0.39);
+                    _c.Ring(c, ArenaRadius + 6, 12, "R2 Mourning Angel", 0.13);
+                    break;
+                case "hollow":
+                    // the patch: turned earth in rings of fallen leaves, lanterns grinning round it, the
+                    // trees that watch it beyond
+                    _c.Circle(c, ArenaRadius - 4, "R2 Leaf Litter");
+                    _c.Annulus(c, ArenaRadius + 1, ArenaRadius + 2, "R2 Leaf Litter");
+                    _c.Ring(c, ArenaRadius + 2, 12, "R2 Jack Lantern", 0.13);
+                    _c.Ring(c, ArenaRadius + 5, 10, "R2 Haunted Tree", 0.31);
+                    _c.Ring(c, ArenaRadius + 4, 6, "R2 Corn Shock", 0.6);
+                    break;
+                case "primal":
+                    // the Kaiju's bed: bare rock it has worn flat, a moat of tar with four ways over,
+                    // skulls of what came before it, and tree ferns shutting out the light
+                    _c.Circle(c, ArenaRadius - 3, "R2 Fern Loam");
+                    _c.Annulus(c, ArenaRadius + 2, ArenaRadius + 3, "R2 Tar Pit");
+                    _c.Cross(c, ArenaRadius + 4, "R2 Fossil Rock", 2);
+                    _c.Ring(c, ArenaRadius + 1, 4, "R2 Horned Skull", 0.79);
+                    _c.Ring(c, ArenaRadius + 6, 16, "R2 Tree Fern", 0.1);
+                    break;
             }
+        }
+
+        // ---- the quests' lairs: each a round floor with the land's emblem across it, its landmark at
+        // the head and others round it, the second roughly across the land from the first
+
+        private void MakeLairs()
+        {
+            foreach (var _ in _theme.Quests)
+                if ((LairSpot(LairRadius + 0.5) ?? LairSpot(LairRadius - 1.5)) is IntPoint p)
+                    DrawLair(p);
+        }
+
+        private IntPoint? LairSpot(double room)
+        {
+            var across = Lairs.Count == 0 ? _c.Rand.NextDouble() * Math.PI * 2 : Math.Atan2(Lairs[0].Y - _at.Y, Lairs[0].X - _at.X) + Math.PI;
+            for (var tries = 0; tries < 400; tries++)
+            {
+                // further from straight across as tries go by
+                var a = across + (_c.Rand.NextDouble() - 0.5) * (1.2 + tries / 400.0 * 3);
+                var near = ArenaClear + room;
+                var d = near + _c.Rand.NextDouble() * Math.Max(1, _radius * 1.05 - room - near);
+                var p = new IntPoint((int)Math.Round(_at.X + Math.Cos(a) * d), (int)Math.Round(_at.Y + Math.Sin(a) * d));
+                if (Lairs.Any(o => Realm2Canvas.Dist(o, p.X, p.Y) < 24))
+                    continue;
+                var whole = true;
+                for (var i = 0; i < 24 && whole; i++)
+                {
+                    var e = Math.PI * 2 * i / 24;
+                    whole = Own((int)Math.Round(p.X + Math.Cos(e) * room), (int)Math.Round(p.Y + Math.Sin(e) * room));
+                }
+                if (whole)
+                    return p;
+            }
+            return null;
+        }
+
+        private void DrawLair(IntPoint p)
+        {
+            var lair = _theme.Lair;
+            _c.Disc(p, LairRadius, _theme.Arena, Own);
+            for (var x = p.X - 11; x <= p.X + 11; x++)
+                for (var y = p.Y - 11; y <= p.Y + 11; y++)
+                    if (_c.Inside(x, y) && Realm2Canvas.Dist(p, x, y) <= 11)
+                        _c.Reserve(x, y);
+            _c.Place(p.X, p.Y, lair.Floor);
+            Stand(p.X, p.Y - 8, lair.Landmark, lair.Beside, lair.Back);
+            var round = lair.RoundBeside > 0
+                ? new[] { (-7, -4), (7, -4), (-6, 6), (6, 6) }
+                : new[] { (-6, -6), (6, -6), (-9, 0), (9, 0), (-6, 6), (6, 6) };
+            foreach (var (dx, dy) in round)
+                Stand(p.X + dx, p.Y + dy, lair.Round, lair.RoundBeside, 0);
+            Lairs.Add(p);
+        }
+
+        // a model, and what fills the tiles beside and behind it
+        private void Stand(int x, int y, string obj, int beside, int back)
+        {
+            for (var i = -beside; i <= beside; i++)
+                for (var j = -back; j <= 0; j++)
+                    if (Own(x + i, y + j))
+                        _c.Place(x + i, y + j, i == 0 && j == 0 ? obj : "R2 Blocker");
         }
 
         // ---- what some lands have beyond their arena
@@ -269,6 +362,8 @@ namespace WorldServer.core.worlds.realm2
             {
                 if (OwnSpot(_radius * 0.5, _radius * 0.7) is not IntPoint p)
                     return;
+                if (Lairs.Any(o => Realm2Canvas.Dist(o, p.X, p.Y) < 20))
+                    continue;
                 if (!Own(p.X - 6, p.Y) || !Own(p.X + 6, p.Y) || !Own(p.X, p.Y - 6) || !Own(p.X, p.Y + 6))
                     continue;
                 _c.Square(p, 4, "R2 Lost Flagstones");
@@ -304,7 +399,7 @@ namespace WorldServer.core.worlds.realm2
                     for (var w = -1; w <= 0; w++)
                     {
                         int px = (int)Math.Round(x - Math.Sin(a) * w), py = (int)Math.Round(y + Math.Cos(a) * w);
-                        if (Own(px, py) && _c.Walkable(px, py))
+                        if (Own(px, py) && _c.Walkable(px, py) && !Lairs.Any(o => Realm2Canvas.Dist(o, px, py) < LairRadius + 1))
                         {
                             _c.Set(px, py, _c.Rand.NextDouble() < 0.8 ? "R2 Garden Stones" : "R2 Moss Grass");
                             _c.Reserve(px, py);
@@ -317,6 +412,8 @@ namespace WorldServer.core.worlds.realm2
             for (var i = 0; i < ruins; i++)
             {
                 if (OwnSpot(ArenaClear + 6, _radius * 0.85) is not IntPoint p)
+                    continue;
+                if (Lairs.Any(o => Realm2Canvas.Dist(o, p.X, p.Y) < 17))
                     continue;
                 int hw = 2 + _c.Rand.Next(3), hh = 2 + _c.Rand.Next(2);
                 if (!Own(p.X - hw - 1, p.Y - hh - 1) || !Own(p.X + hw + 1, p.Y + hh + 1))
@@ -370,6 +467,12 @@ namespace WorldServer.core.worlds.realm2
             {
                 if (_c.IsReserved(p.X, p.Y) || _c.At(p.X, p.Y).TileObj != null || !_c.Walkable(p.X, p.Y))
                     continue;
+                // now and then one of the lairs' lesser landmarks, out on its own
+                if (_theme.Lair.RoundBeside == 0 && _c.Rand.NextDouble() < 0.0016)
+                {
+                    _c.At(p.X, p.Y).TileObj = _theme.Lair.Round;
+                    continue;
+                }
                 var density = _theme.DecorDensity * (0.4 + _c.Noise(p.X, p.Y, 0.09, 2) * 1.4);
                 if (_c.Rand.NextDouble() < density)
                     _c.At(p.X, p.Y).TileObj = _c.Pick(_theme.Decor);

@@ -47,7 +47,10 @@ The next event comes 15 seconds after the last falls; a busy realm runs two at o
 and three from 12. A few play differently: the **Gilded Thief** runs and leaves decoys, and gets
 away after three minutes; the **Starborn Colossus** can only be hurt while its moons are down; the
 **Blight Mother**'s spore pods heal her and must be weeded; the **Rime Herald** is armoured while
-its four sarcophagi stand. Their fights are on the [Bosses](bosses.html) page.
+its four sarcophagi stand. The **Plague Doctor** sets out cures that sicken whoever is near and boil
+over if left; broken, what spills heals you. The **Possessed Pumpkin** shuts itself up at 60% health
+and can't be hurt until its small ones are smashed, or for 22 seconds. The **Ancient Kaiju**'s back
+lights up before it breathes: run the way the beam turns.
 
 ### Empowered events
 
@@ -70,6 +73,26 @@ one long island, built new every time it opens: the shore at one end, the midlan
 Godlands to the far coast. Its events come quicker than the realm's, and each brings a land of
 its own that stays once its event is beaten. Thirteen events close it. A **Realm 2 Key** opens one
 of your own.
+
+**Camps** stand between the lands from the start, each held by a small boss: a pirates' tavern, a
+werewolf pack, a dragon asleep on its gold and more ([all eight](enemies.html#realm-2-s-camps)). They
+aren't announced: come across one and it goes on the map and the events list in light blue. Those in
+the lowlands and midlands suit a character still levelling; those in the Godlands drop what a land's
+quest does. New ones come as others are cleared.
+
+**Waystones** let everyone teleport across the island from the events list, and resting beside one
+slowly heals you. Three stand sealed in the Godlands from the start, each held by a
+[guardian](enemies.html#waystone-guardians): beat them and theirs opens for the whole realm. More come up
+in lands whose events have been beaten.
+
+**Lairs.** Each event's land has two quests, each in a lair of its own with its emblem painted on the
+floor ([all of them](enemies.html#the-lands-quests)). They sleep until you come close, change how they
+fight about half way, and mark the ground before anything lands on it.
+
+**Everything counts a little.** The bar on the events list also fills as you clear camps, beat the
+lands' quests and kill gods and the lands' monsters: a waystone's guardian is a quarter of an event, a camp a fifth, a quest about a
+sixteenth. Together they stand in for five events at most, so at least eight always have to be
+beaten. Killing things also brings the next event sooner.
 
 ## The Oryx chain
 

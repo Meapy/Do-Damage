@@ -39,4 +39,8 @@
     </None>
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- the Lair of Draconis's fight tables (DraconisTests) -->
+    <InternalsVisibleTo Include="Tests" />
+  </ItemGroup>
 </Project>

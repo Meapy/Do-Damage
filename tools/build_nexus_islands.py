@@ -1078,7 +1078,7 @@ def build_art():
         texture(sub(anim, "Frame", time=str(t)), SHEET16[0], c)
     sub(o, "NoMiniMap")
     # the realms' caverns north of the vortex turned round, their steps to the north, so each
-    # faces away from the shrine's middle (testnexus's `<RealmPortalNorth>`, RealmPortalMonitor):
+    # faces away from the shrine's middle (no realm opens one now: only Realm 2 has a portal):
     # the garden's, a half turn
     garden_objects = ET.parse(os.path.join(ROOT, "source", "Shared", "resources", "xml", "custom", "NexusGardenObjects.xml")).getroot()
     cavern = next(o for o in garden_objects.iter("Object") if o.get("id") == garden.REALM_PORTAL)

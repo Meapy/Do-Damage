@@ -10,12 +10,12 @@ namespace WorldServer.core.worlds.impl
         public bool Closed { get; private set; }
         public RealmManager RealmManager { get; private set; }
 
-        /// <summary>A realm the Nexus lists, opens portals to and sends Realm Portals to: not Realm 2, which a key opens.</summary>
+        /// <summary>A realm the Nexus keeps open (RealmPortalMonitor) and sends Realm Portals to, with no portal of its own there: not Realm 2.</summary>
         public virtual bool ListedInNexus => true;
 
         /// <summary>
-        /// A portal in the Nexus leads here (every listed realm, and the Nexus's own Realm 2), so it
-        /// stays up while nobody is in it, until it closes (Realm 2's resource doesn't persist).
+        /// A portal in the Nexus leads here (the Nexus's own Realm 2), so it stays up while nobody is
+        /// in it, until it closes (Realm 2's resource doesn't persist, the realms' does).
         /// </summary>
         public bool HasNexusPortal
         {
@@ -108,6 +108,8 @@ namespace WorldServer.core.worlds.impl
             RealmManager.CurrentState = RealmState.Emptying;
             if (HasNexusPortal)
                 GameServer.WorldManager.Nexus.PortalMonitor.RemovePortal(Id);
+            if (ListedInNexus)
+                GameServer.WorldManager.Nexus.PortalMonitor.RealmGone(this);
             FlagForClose();
             return true;
         }

@@ -12,6 +12,36 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## 2.7.7 (2026-12-18)
+
+### Realm 2
+- **One way in:** the Nexus has one realm portal now, Realm 2's: Realm 1's is gone. `/godlands` takes you to Realm 2's Godlands too, from anywhere outside a realm.
+- **Three new lands, three new realm events:** the Plague Doctor brings the Plaguebound Church, the Possessed Pumpkin the Haunted Hollow, and the Ancient Kaiju the Primeval Jungle. Each has two quests and three monsters of its own, scenery in 3D and a pool to keep out of. Break the Doctor's cures and stand in what spills: they work. The three come in the ordinary realms too, sometimes Empowered, and each drops a core and an untiered item for the Realmforge: the Doctor's Flask of the Last Cure (Assassin), the Pumpkin's Jack-o'-Lantern Trap (Huntress) and the Kaiju's Titan's Backplate (Knight), each with two Realmforged forms. A Realm 2 now draws its eleven lands from eighteen.
+- **Camps to find:** eleven camps stand in every Realm 2, from the lowlands to the Godlands, each held by a small boss with a fight and loot of its own: a pirates' tavern, a werewolf pack, an animal smuggler, a sword in a stone, a rebel outpost, a critter brood, an infernal ironsmith and a dragon asleep on its gold, each in solid scenery round a great painted floor. Come close and one goes on the map and the events list; new ones come as others are cleared.
+- **Sealed waystones:** three stand in the Godlands from the start, each held by a guardian: the Iron Marshal and his marching soldiers, the Gilded Magistrate behind his walls of shots, and the Pale Prophet with his sun and moon. Beat one and its waystone opens for everyone. Waystones look grander, and resting beside one heals you.
+- **Better fights in every land:** the thirty quests of Realm 2's older lands are drawn big and fight anew, each with an idea of its own: the Star Prism sweeps a rainbow across you, the Comet Wraith streaks through you, the Rotcap Elder grows fairy rings and the Marrow Fiend stops to feed. Each waits in its own lair, with the land's emblem across the floor and new landmarks round it. Fifteen of the lands' monsters have a new trick too. Bosses' helpers no longer pile up through a long fight, and leave when their boss falls.
+- **Everything counts a little:** events still close the realm, but waystones, camps, the lands' quests, gods and the lands' monsters now fill the bar too, up to five events' worth. Killing things also brings the next event sooner.
+
+### Dungeons
+- **The Lair of Draconis, rebuilt:** one great hall, four dragons' rooms and the order is yours: break a dragon's statue to choose it. Each dragon you slay changes the others' rooms and lends them its shots, every dragon has a new fight in stages, and its soul carries its loot back to the hall. Once all four are free, the Ivory Wyvern rises where the Altar stood, behind barriers its statues raise, with the last dragon you slew at its side. The Ivory Wyvern Key opens straight onto that last fight. The Elder lair and the Elder Ivory Wyvern are the same dungeon now, darker, with twice the health, harder hits and quicker attacks, and the Elder Wyvern waits at the end of the Elder lair. Every Elder dragon still leaves its remains for a Necromantic Relic. The Arena's dragons are as they were.
+- **The Beachzone is a party now:** a new island with three games on it, in any order. Beat Captain Pinch's crabs at volleyball by shooting the giant beach ball at them, last three rounds at the Tiki Barkeep's bar, and find the gaps in the Big Kahuna's waves. Each win lights a torch; with all three lit, the Masked Party God finally fights: stand on the colour he calls (he bluffs later on), break up his conga line, pop his beach balls and finish him before his last song ends. The Elder Beach Zone is the same party, darker, with twice the health, harder hits and quicker attacks. The god always leaves a Potion of Speed and one of Dexterity, and can now drop the Beach Party Necromancer Skin.
+- **Belladonna's Garden, in full:** a gate, a hedged walk and a round grove, and at last her whole fight, in nine stages: seeds that circle her, flowers blooming under your feet, four buds that sweep the garden with spears, and her lunges at the end. The Hornet Queen and the Royal Guard Bee in Realm 2 can open the way, and so can a Silver Mystery Key. She now drops the Perennial Cranium, the Hanagasaku and five skins.
+- **A new dungeon, the Hidden Interregnum:** one round room where the Wanderer's Syndicate meets. Black Blade Ozuchi, Izel the Grand Shaman, Pirate Queen Ramm and Nefret the Pharaoh join the fight one after another, then take you on together, and the Wanderer himself steps out with four named attacks and a finale. Sixteen new items to find: six weapons, four abilities, three armors and three rings. The Oni Warlord, Phantom Quartermaster and Tomb Pharaoh in Realm 2 can open the way, as can the Gold Mystery Key, and the key is in the Bazaar.
+
+### The Realm
+- **Oryx has opinions:** he speaks up as each event comes, taunts you while it stands and complains once it falls, by name if you land the last hit. In Realm 2 too.
+
+### Classes
+- **The Blademaster, remade:** your jacket now cuts with both blades, and your feet choose the cut. Walk toward your aim and crossed blades of wind fly out; sideways, you cut everything round you and are Armored; away, a cross opens where you aim and you run faster; stand still for one heavy cut. Do three different cuts in a row and **Thousand Cuts** open where you aim, with the jacket's other powers. Marks over your head show your chain, and an arc at your feet which cut comes next. All of it ignores defense.
+- **Jackets and looks:** every jacket has new numbers and its own picture. The Jacket of Balance carries you into its Thousand Cuts, and the Coat of Stolen Hours and the Coat of the Lost Lands save their powers for them. The Blademaster is redrawn with a blade in each hand, with five new skins at the Armoire: the Straw Hat Wanderer, the Oni Duelist, the Snow Fox, the Viper and the Asura of a Thousand Cuts.
+
+### Graphics
+- **Bright places aren't blown out any more:** sand, shallow water and snow no longer light themselves up until they turn white, which was worst with HDR on. Lava, fire, spells and shots glow as before.
+- **World brightness:** a new slider in Options, Graphics, from 50% to 150%. Turning it up lifts the dark parts and leaves white as it is.
+
+### Fixes
+- **The Nexus no longer freezes:** after a server hiccup, a villager halfway over a bridge could lose the path and stop the whole Nexus, so you arrived to a black screen.
+
 ## 2.7.6 (2026-12-17)
 
 ### Game

@@ -352,6 +352,7 @@ namespace WorldServer.core.objects
             _frenzy = new StatTypeValue<int>(this, StatDataType.Frenzy, 0);
             _wings = new StatTypeValue<int>(this, StatDataType.Wings, 0);
             _glyph = new StatTypeValue<int>(this, StatDataType.Glyph, 0);
+            _blades = new StatTypeValue<int>(this, StatDataType.Blades, 0);
             _songStat = new StatTypeValue<int>(this, StatDataType.Song, 0);
 
             Name = account.Name;
@@ -535,7 +536,7 @@ namespace WorldServer.core.objects
                 foreach (var e in ServerEvents.Active(settings.events, DateTime.UtcNow))
                     SendInfo(e.Message());
                 if (owner.MapEvent == MapEvents.Christmas)
-                    SendInfo("Merry Christmas! The Nexus is snowed in until the end of December: find the Great Christmas Tree by the realm portals.");
+                    SendInfo("Merry Christmas! The Nexus is snowed in until the end of December: find the Great Christmas Tree by the realm portal.");
                 var freeGuildsUntil = GuildPrice.FreeUntil(settings);
                 if (GuildPrice.Free(freeGuildsUntil, DateTime.UtcNow))
                     SendInfo(GuildPrice.Message(freeGuildsUntil.Value));
@@ -651,6 +652,7 @@ namespace WorldServer.core.objects
                 FrenzyTick();
                 FoldTick(ref time);
                 GlyphTick(ref time);
+                BladesTick();
                 SongTick(ref time);
                 LastBreath();
                 UpdateStatTones();
@@ -819,6 +821,8 @@ namespace WorldServer.core.objects
                 stats[StatDataType.Wings] = Wings;
             if (Glyph != 0)
                 stats[StatDataType.Glyph] = Glyph;
+            if (Blades != 0)
+                stats[StatDataType.Blades] = Blades;
             if (SongStat != 0)
                 stats[StatDataType.Song] = SongStat;
             stats[StatDataType.InventoryData0] = Inventory.Data[0]?.GetData() ?? "{}";

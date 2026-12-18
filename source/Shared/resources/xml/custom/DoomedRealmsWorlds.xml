@@ -57,8 +57,8 @@
 		<Dungeon/>
 	</World>
 	<World id="Elder Beach Zone">
-		<Width>136</Width>
-		<Height>127</Height>
+		<Width>108</Width>
+		<Height>104</Height>
 		<MapJM>Doomed/Elder Beach Zone.jm</MapJM>
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>
@@ -107,17 +107,20 @@
 		<Dungeon/>
 	</World>
 	<World id="Lair of Elder Draconis">
-		<Width>119</Width>
-		<Height>119</Height>
+		<Width>256</Width>
+		<Height>256</Height>
 		<MapJM>Doomed/Lair of Elder Draconis.jm</MapJM>
 		<VisibilityType>1</VisibilityType>
+		<MinSightRadius>24</MinSightRadius>
 		<Dungeon/>
 	</World>
 	<World id="The Elder Ivory Wyvern">
-		<Width>27</Width>
-		<Height>28</Height>
-		<MapJM>Doomed/The Elder Ivory Wyvern.jm</MapJM>
+		<!-- the same hall, the four dragons already slain -->
+		<Width>256</Width>
+		<Height>256</Height>
+		<MapJM>Doomed/Lair of Elder Draconis.jm</MapJM>
 		<VisibilityType>1</VisibilityType>
+		<MinSightRadius>24</MinSightRadius>
 		<Dungeon/>
 	</World>
 	<!-- the Elder Ice Cave: the regular Esben leads to it half the time, and its Spawner opens

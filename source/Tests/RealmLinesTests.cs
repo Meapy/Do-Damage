@@ -52,7 +52,7 @@ namespace Tests
         [Fact]
         public void EveryLineIsInTheGame()
         {
-            Assert.Equal(15, RealmLines.All.Length);
+            Assert.Equal(18, RealmLines.All.Length);
             Assert.Equal(RealmLines.All.Length, RealmLines.All.Select(l => l.Core).Distinct().Count());
             foreach (var line in RealmLines.All)
             {
@@ -65,7 +65,8 @@ namespace Tests
                 Assert.Equal(2, line.Forms.Length);
                 Assert.Equal(2, line.FormNames.Length);
                 Assert.InRange(forged.ObjectType, 0x8E20, 0x8E3F);
-                Assert.InRange(core.ObjectType, 0x8E00, 0x8E0F);
+                // (the first sixteen materials filled their block: the rest are at 0x8E50)
+                Assert.True(core.ObjectType is >= 0x8E00 and <= 0x8E0F or >= 0x8E50 and <= 0x8E5F, line.Core);
                 // a weapon fires; an ability is used
                 Assert.Equal(line.Weapon, forged.ActivateEffects.Length == 0);
                 foreach (var boss in line.Bosses)

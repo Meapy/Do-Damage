@@ -50,7 +50,7 @@
       </AltTexture>
       <HitSound>monster/medusa_hit</HitSound>
       <DeathSound>monster/medusa_death</DeathSound>
-      <MaxHitPoints>85000</MaxHitPoints>
+      <MaxHitPoints>65000</MaxHitPoints>
       <Defense>60</Defense>
       <Exp>4000</Exp>
       <Size>200</Size>
@@ -212,7 +212,7 @@
       </Projectile>
    </Object>
    <Object type="0x65fb" id="Bella Seed">
-      <DisplayId>Bella Bud</DisplayId>
+      <DisplayId>Bella Seed</DisplayId>
       <Enemy/>
       <Class>Character</Class>
       <Texture>
@@ -221,7 +221,7 @@
       </Texture>
       <HitSound>monster/orcs_hit</HitSound>
       <DeathSound>monster/orcs_death</DeathSound>
-      <MaxHitPoints>5000</MaxHitPoints>
+      <MaxHitPoints>4000</MaxHitPoints>
       <Size>100</Size>
       <Defense>20</Defense>
       <Exp>0</Exp>
@@ -279,7 +279,7 @@
       </AnimatedTexture>
       <HitSound>monster/orcs_hit</HitSound>
       <DeathSound>monster/orcs_death</DeathSound>
-      <MaxHitPoints>7500</MaxHitPoints>
+      <MaxHitPoints>6000</MaxHitPoints>
       <Size>130</Size>
       <Defense>15</Defense>
       <Exp>500</Exp>
@@ -297,7 +297,7 @@
       <Projectile id="1">
          <ObjectId>BellaPetal New</ObjectId>
          <Speed>95</Speed>
-         <Damage>100</Damage>
+         <Damage>80</Damage>
          <LifetimeMS>1000</LifetimeMS>
          <Size>90</Size>
          <ArmorPiercing/>
@@ -306,7 +306,7 @@
       <Projectile id="2">
          <ObjectId>BellaShot New</ObjectId>
          <Speed>90</Speed>
-         <Damage>150</Damage>
+         <Damage>90</Damage>
          <LifetimeMS>1050</LifetimeMS>
          <Size>120</Size>
          <ArmorPiercing/>
@@ -323,7 +323,7 @@
       </AnimatedTexture>
       <HitSound>monster/orcs_hit</HitSound>
       <DeathSound>monster/orcs_death</DeathSound>
-      <MaxHitPoints>7500</MaxHitPoints>
+      <MaxHitPoints>6000</MaxHitPoints>
       <Size>130</Size>
       <Defense>15</Defense>
       <Exp>500</Exp>
@@ -341,7 +341,7 @@
       <Projectile id="1">
          <ObjectId>BellaPetal New</ObjectId>
          <Speed>95</Speed>
-         <Damage>100</Damage>
+         <Damage>80</Damage>
          <LifetimeMS>1000</LifetimeMS>
          <Size>90</Size>
          <ArmorPiercing/>
@@ -350,7 +350,7 @@
       <Projectile id="2">
          <ObjectId>BellaShot New</ObjectId>
          <Speed>90</Speed>
-         <Damage>150</Damage>
+         <Damage>90</Damage>
          <LifetimeMS>1050</LifetimeMS>
          <Size>120</Size>
          <ArmorPiercing/>
@@ -367,7 +367,7 @@
       </AnimatedTexture>
       <HitSound>monster/orcs_hit</HitSound>
       <DeathSound>monster/orcs_death</DeathSound>
-      <MaxHitPoints>7500</MaxHitPoints>
+      <MaxHitPoints>6000</MaxHitPoints>
       <Size>130</Size>
       <Defense>15</Defense>
       <Exp>500</Exp>
@@ -385,7 +385,7 @@
       <Projectile id="1">
          <ObjectId>BellaPetal New</ObjectId>
          <Speed>95</Speed>
-         <Damage>100</Damage>
+         <Damage>80</Damage>
          <LifetimeMS>1000</LifetimeMS>
          <Size>90</Size>
          <ArmorPiercing/>
@@ -394,7 +394,7 @@
       <Projectile id="2">
          <ObjectId>BellaShot New</ObjectId>
          <Speed>90</Speed>
-         <Damage>150</Damage>
+         <Damage>90</Damage>
          <LifetimeMS>1050</LifetimeMS>
          <Size>120</Size>
          <ArmorPiercing/>
@@ -411,7 +411,7 @@
       </AnimatedTexture>
       <HitSound>monster/orcs_hit</HitSound>
       <DeathSound>monster/orcs_death</DeathSound>
-      <MaxHitPoints>7500</MaxHitPoints>
+      <MaxHitPoints>6000</MaxHitPoints>
       <Size>130</Size>
       <Defense>15</Defense>
       <Exp>500</Exp>
@@ -429,7 +429,7 @@
       <Projectile id="1">
          <ObjectId>BellaPetal New</ObjectId>
          <Speed>95</Speed>
-         <Damage>100</Damage>
+         <Damage>80</Damage>
          <LifetimeMS>1000</LifetimeMS>
          <Size>90</Size>
          <ArmorPiercing/>
@@ -438,7 +438,7 @@
       <Projectile id="2">
          <ObjectId>BellaShot New</ObjectId>
          <Speed>90</Speed>
-         <Damage>150</Damage>
+         <Damage>90</Damage>
          <LifetimeMS>1050</LifetimeMS>
          <Size>120</Size>
          <ArmorPiercing/>
@@ -465,7 +465,7 @@
       </Texture>
       <HitSound>monster/elves_hit</HitSound>
       <DeathSound>monster/elves_death</DeathSound>
-      <MaxHitPoints>3500</MaxHitPoints>
+      <MaxHitPoints>1500</MaxHitPoints>
       <Exp>0</Exp>
       <ShadowSize>0</ShadowSize>
       <HealthBar>1</HealthBar>
@@ -474,7 +474,7 @@
       <Projectile id="0">
          <ObjectId>Red Star New</ObjectId>
          <Speed>15</Speed>
-         <Damage>115</Damage>
+         <Damage>75</Damage>
          <LifetimeMS>1000</LifetimeMS>
          <Size>60</Size>
          <MultiHit/>
@@ -527,7 +527,7 @@
       </Texture>
       <HitSound>monster/elves_hit</HitSound>
       <DeathSound>monster/elves_death</DeathSound>
-      <MaxHitPoints>3500</MaxHitPoints>
+      <MaxHitPoints>1500</MaxHitPoints>
       <Exp>0</Exp>
       <ShadowSize>0</ShadowSize>
       <HealthBar>1</HealthBar>
@@ -590,7 +590,7 @@
       </Texture>
       <HitSound>monster/elves_hit</HitSound>
       <DeathSound>monster/elves_death</DeathSound>
-      <MaxHitPoints>3500</MaxHitPoints>
+      <MaxHitPoints>1500</MaxHitPoints>
       <Exp>0</Exp>
       <ShadowSize>0</ShadowSize>
       <HealthBar>1</HealthBar>

@@ -76,6 +76,10 @@ namespace WorldServer.core.net.handlers
                 return;
             }
 
+            // the Lair of Draconis's teleporters: to a dragon's room and back, in the same world
+            if (player.World is DraconisWorld lair && lair.Teleport(player, portal))
+                return;
+
             WorldServer.core.worlds.impl.doomed.DoomedWorlds.RefreshPortal(portal);
             world = portal.WorldInstance;
             if (world == null)

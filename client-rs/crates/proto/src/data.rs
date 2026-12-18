@@ -750,6 +750,9 @@ pub mod stat {
     /// The line an Adept is drawing: the glyphs closed, the quill's look, how long it may be and the
     /// time left (the server's `Player.GlyphStat`; `particles/glyph.rs` reads and draws it).
     pub const GLYPH: u8 = 235;
+    /// A Blademaster's chain of arts: a bit for each in it, the jacket's look and the time left, 0 with
+    /// none (the server's `Player.BladesStat`; the app's `particles/blades.rs`).
+    pub const BLADES: u8 = 236;
     pub const fn equipment_cooldown(slot: u8) -> u8 {
         EQUIPMENT_COOLDOWN_BASE + slot
     }

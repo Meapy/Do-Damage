@@ -808,6 +808,243 @@ def sentry_shot():
     return cv
 
 
+# ---- the Plague Doctor's, the Possessed Pumpkin's and the Ancient Kaiju's (16x16) ---------------
+
+
+def shade(ramp_, t):
+    return ramp_[max(0, min(len(ramp_) - 1, int(t * len(ramp_))))]
+
+
+CURE = [(22, 58, 30), (40, 108, 44), (84, 170, 52), (156, 226, 70), (222, 255, 138)]
+CURE_FORGED = [(46, 20, 82), (92, 44, 150), (70, 170, 92), (150, 244, 96), (240, 255, 176)]
+GLASS = [(92, 120, 124), (150, 182, 182), (206, 230, 226), (246, 255, 252)]
+
+
+def flask(forged):
+    # a round-bellied flask from the Doctor's bag, half full of something that bubbles, a red cross
+    # on its label; remade, a cage of gold holds it, and his beaked mask looks out of the brew
+    cv = Canvas()
+    cx, cy, r = 7.5, 9.8, 5.6
+    brew = CURE_FORGED if forged else CURE
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x - cx, y - cy
+            d = math.hypot(dx, dy)
+            if d > r:
+                continue
+            lit = 0.55 - (dx + dy) * 0.075 - (d / r) ** 3 * 0.25
+            surface = 7.6 + 0.6 * math.sin(x * 1.1)
+            if y >= surface and d <= r - 0.9:
+                cv.set(x, y, shade(brew, lit + 0.1))
+            elif d > r - 0.9:
+                cv.set(x, y, shade(GLASS, lit))
+            else:
+                cv.set(x, y, shade(GLASS, lit + 0.15), 150)
+            if int(surface + 0.99) == y and d <= r - 0.9:
+                cv.set(x, y, brew[4])
+    # the neck, its lip and the cork
+    for y in range(2, 5):
+        for x, c in ((6, GLASS[3]), (7, GLASS[2]), (8, GLASS[1]), (9, GLASS[0])):
+            cv.set(x, y, c, 235)
+    for x in range(5, 11):
+        cv.set(x, 2, GLASS[3] if x < 8 else GLASS[1])
+    cork = GOLD if forged else [(84, 50, 26), (128, 82, 44), (172, 120, 70), (206, 158, 102)]
+    for x, k in ((6, 3), (7, 2), (8, 2), (9, 1)):
+        cv.set(x, 1, cork[k])
+        cv.set(x, 0, cork[min(3, k + 1)] if x in (7, 8) else cork[k - 1])
+    if forged:
+        # the cage: a band round its belly and two ribs down its sides
+        for x, y, k in ((2, 10, 3), (2, 8, 3), (3, 6, 3), (12, 6, 1), (13, 8, 1), (13, 10, 1), (3, 13, 2), (12, 13, 0),
+                        (2, 9, 4), (13, 9, 2), (2, 11, 2), (13, 11, 0), (5, 15, 2), (6, 15, 3), (7, 15, 3), (8, 15, 2),
+                        (9, 15, 2), (10, 15, 1), (4, 5, 3), (11, 5, 2), (5, 4, 3), (10, 4, 1)):
+            cv.set(x, y, GOLD[k])
+        # the mask in the brew: a hood, two round eyes, the beak
+        bone, dark = (236, 226, 200), (34, 18, 48)
+        for y, row in enumerate(("..hhhh..", ".hbbbbh.", "hbrbbrbh", "hbbbbbbh", ".hbddbh.", "..hbbh..", "...bb...")):
+            for x, ch in enumerate(row):
+                if ch != ".":
+                    cv.set(x + 4, y + 8, {"h": dark, "b": bone if x < 5 else (190, 176, 150), "r": (255, 60, 50), "d": (120, 104, 90)}[ch])
+        # what comes off it
+        for x, y, a in ((12, 2, 200), (13, 1, 150), (13, 3, 120), (3, 2, 170), (2, 1, 120), (14, 5, 130), (1, 4, 120)):
+            cv.set(x, y, brew[3], a)
+        sparkle(cv, 4, 7, WHITE, (255, 255, 220))
+        glow(cv, (140, 240, 90), 65)
+    else:
+        # the label, crossed in red
+        for y in range(9, 13):
+            for x in range(6, 10):
+                cv.set(x, y, (240, 232, 206) if x < 9 else (206, 194, 164))
+        for x, y in ((7, 9), (7, 10), (7, 11), (7, 12), (6, 10), (8, 10)):
+            cv.set(x, y, (206, 44, 48))
+        cv.set(4, 8, WHITE)
+        cv.set(4, 9, GLASS[3])
+        for x, y in ((11, 9), (10, 12), (4, 12)):
+            cv.set(x, y, brew[4])
+        glow(cv, (110, 210, 70), 40)
+    return cv
+
+
+PUMPKIN = [(104, 40, 12), (164, 70, 14), (216, 106, 22), (250, 148, 40), (255, 196, 92)]
+PUMPKIN_DARK = [(52, 22, 44), (96, 38, 44), (164, 62, 28), (226, 104, 30), (255, 166, 66)]
+IRON = [(48, 50, 60), (86, 90, 104), (136, 142, 158), (198, 206, 218)]
+
+# `d` the cut's dark edge, `e` the light behind it, `E` its brightest
+GRIN = [
+    "dd........dd",
+    "deed....deed",
+    "deEed..deEed",
+    ".dddd..dddd.",
+    "d....dd....d",
+    "ded.d..d.ded",
+    "deEeEeeEeEed",
+    ".ded.dd.ded.",
+]
+
+
+def lantern(forged):
+    # a jack-o'-lantern sat in the jaws of a huntress's trap, its candle lit; remade, the jaws are
+    # gold, its lid is blown off and the fire inside it stands up green and orange
+    cv = Canvas()
+    skin = PUMPKIN_DARK if forged else PUMPKIN
+    cx, cy, rx, ry = 7.5, 8.6, 7.0, 5.4
+    for y in range(16):
+        for x in range(16):
+            dx, dy = (x - cx) / rx, (y - cy) / ry
+            d = math.hypot(dx, dy)
+            if d > 1.0:
+                continue
+            # its ribs: three lobes, dark between them
+            lobe = abs(math.sin((dx / max(0.35, math.sqrt(max(0.0, 1 - dy * dy)))) * 1.5 * math.pi + math.pi / 2))
+            cv.set(x, y, shade(skin, 0.30 + 0.42 * lobe - 0.20 * dx - 0.28 * dy - 0.18 * d ** 4))
+    flame = [(255, 120, 30), (255, 200, 60), (255, 250, 190)] if not forged else [(70, 220, 90), (190, 255, 110), (250, 255, 220)]
+    cut = (44, 14, 10) if not forged else (30, 8, 30)
+    for y, row in enumerate(GRIN):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                cv.set(x + 2, y + 5, {"d": cut, "e": flame[1], "E": flame[2]}[ch])
+    if forged:
+        # no lid: the fire standing out of it
+        for x, y, c in ((5, 3, 0), (6, 3, 1), (7, 3, 2), (8, 3, 2), (9, 3, 1), (10, 3, 0), (6, 2, 0), (7, 2, 1), (8, 2, 2),
+                        (9, 2, 0), (7, 1, 0), (8, 1, 1), (8, 0, 0), (5, 1, 0), (10, 1, 0), (11, 2, 0)):
+            cv.set(x, y, ((255, 130, 30), (255, 206, 70), (255, 252, 200))[c])
+    else:
+        stem = [(46, 78, 30), (80, 126, 44), (128, 178, 70)]
+        for x, y, k in ((6, 3, 0), (7, 3, 1), (8, 3, 1), (9, 3, 0), (7, 2, 2), (8, 2, 1), (8, 1, 2), (9, 1, 1), (9, 0, 1),
+                        (4, 3, 1), (3, 4, 2), (5, 2, 1)):
+            cv.set(x, y, stem[k])
+    # the jaws: teeth standing up round its foot, a hinge at each end
+    jaw = GOLD if forged else IRON
+    for x in range(0, 16):
+        cv.set(x, 14, jaw[2] if x < 8 else jaw[1])
+        cv.set(x, 15, jaw[1] if x < 8 else jaw[0])
+    for x in (1, 4, 7, 10, 13):
+        cv.set(x, 13, jaw[3])
+        cv.set(x + 1, 13, jaw[1])
+        cv.set(x, 12, jaw[3])
+    for x in (0, 15):
+        cv.set(x, 13, jaw[2])
+        cv.clear(x, 15)
+    if forged:
+        for x, y, a in ((1, 3, 200), (14, 4, 170), (2, 1, 130), (13, 1, 150), (0, 6, 110)):
+            cv.set(x, y, flame[1], a)
+        glow(cv, (150, 255, 90), 60)
+    else:
+        glow(cv, (255, 140, 40), 45)
+    return cv
+
+
+HIDE = [(18, 26, 40), (34, 48, 68), (56, 76, 98), (88, 112, 132), (130, 158, 172)]
+FIN = [(40, 70, 110), (60, 130, 190), (110, 206, 250), (214, 250, 255)]
+FIN_FORGED = [(20, 90, 200), (60, 180, 255), (170, 244, 255), (255, 255, 255)]
+
+# a tall shield of hide (its left half: the right is its mirror, in shadow)
+BACK = [
+    "......hh",
+    "...hhhhh",
+    ".hhhhhhh",
+    ".hhhhhhh",
+    ".hhhhhhh",
+    ".hhhhhhh",
+    ".hhhhhhh",
+    ".hhhhhhh",
+    ".hhhhhhh",
+    ".hhhhhhh",
+    "..hhhhhh",
+    "..hhhhhh",
+    "...hhhhh",
+    "....hhhh",
+    ".....hhh",
+    ".......h",
+]
+
+# one great plate off its back, jagged as a torn leaf, and a small one either side of it
+PLATE = [
+    "....4....",
+    "...443...",
+    "...432...",
+    ".4.4322.3",
+    ".44433223",
+    "..443322.",
+    "4.443221.",
+    "444332213",
+    ".44332211",
+    "..433211.",
+    "...3221..",
+    "....21...",
+]
+SMALL = ["..4", ".43", "443", ".32", "..2"]
+
+
+def backplate(forged):
+    # a shield cut from the Kaiju's back: scaled hide, three of its plates standing down the middle;
+    # remade, the light has climbed them again
+    cv = Canvas()
+    for y, row in enumerate(BACK):
+        for x, ch in enumerate(row):
+            if ch == ".":
+                continue
+            for px, side in ((x, 0), (15 - x, 1)):
+                edge = x == 0 or row[x - 1] == "." or y in (0, 15) or BACK[y - 1][x] == "." or (y < 15 and BACK[y + 1][x] == ".")
+                scale = ((px + (y // 2 % 2) * 2) % 4 == 0) or y % 3 == 0
+                k = 3 - side - (1 if scale else 0)
+                c = HIDE[max(0, k)]
+                if edge:
+                    c = (GOLD[3] if not side else GOLD[1]) if forged else HIDE[4 if not side else 1]
+                cv.set(px, y, c)
+    fin = FIN_FORGED if forged else FIN
+    dark = HIDE[0]
+    for rows, top, left, flip in ((SMALL, 4, 1, False), (SMALL, 4, 12, True), (PLATE, 2, 3, False)):
+        cells = {(left + x, top + y): int(ch) - 1
+                 for y, row in enumerate(rows) for x, ch in enumerate(row[::-1] if flip else row) if ch != "."}
+        for (x, y) in cells:
+            for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if q not in cells and cv.get(*q) and cv.get(*q)[3] == 255:
+                    cv.set(q[0], q[1], dark)
+        for (x, y), k in cells.items():
+            cv.set(x, y, fin[max(0, k - 1) if flip else k])
+    if forged:
+        # spikes of it out past the rim, sparks of it coming off
+        for x, y in ((0, 4), (15, 4), (0, 8), (15, 8), (1, 11), (14, 11)):
+            cv.set(x, y, FIN_FORGED[2])
+        sparkle(cv, 7, 3, WHITE, (200, 250, 255))
+        for x, y, a in ((1, 1, 180), (13, 0, 150), (14, 14, 150), (2, 14, 130)):
+            cv.set(x, y, FIN_FORGED[1], a)
+        glow(cv, (70, 180, 255), 75)
+    else:
+        glow(cv, (70, 150, 220), 35)
+    return cv
+
+
+def titan_shot():
+    # a wave of the Kaiju's light off the shield's face
+    cv = Canvas(8)
+    arc(cv, 0.8, 7.2, 3.6, 7.0, 2, 88, [(40, 110, 220), (90, 200, 255), (200, 248, 255), (255, 255, 255)])
+    for x, y, a in ((2, 5, 170), (1, 6, 120), (3, 6, 120)):
+        cv.set(x, y, (90, 200, 255), a)
+    glow(cv, (70, 170, 255), 100)
+    return cv
+
+
 # ---- what build_realm_lines.py lays out -------------------------------------------------------
 
 # item id: its picture (the Realmforged items' and the UTs' by the line's names)
@@ -840,6 +1077,12 @@ ITEMS = {
     "Realmforged Scroll of the Blight Mother": scroll_forged,
     "Rimesong Lute": lambda: lute(False),
     "Realmforged Rimesong Lute": lambda: lute(True),
+    "Flask of the Last Cure": lambda: flask(False),
+    "Realmforged Flask of the Last Cure": lambda: flask(True),
+    "Jack-o'-Lantern Trap": lambda: lantern(False),
+    "Realmforged Jack-o'-Lantern Trap": lambda: lantern(True),
+    "Titan's Backplate": lambda: backplate(False),
+    "Realmforged Titan's Backplate": lambda: backplate(True),
 }
 
 # shot id: (picture, spin (ms a turn, 0 for none), particle trail (colour, intensity, ms) or None)
@@ -854,6 +1097,7 @@ SHOTS = {
     "Realm Dragonscale Blade": (scale_shot, 0, (0xFF6A28, 0.7, 350)),
     "Realm Blight Spore": (spore_shot, 220, (0x9AD040, 0.5, 400)),
     "Realm Sentry Bolt": (sentry_shot, 0, (0x60F0FF, 0.5, 250)),
+    "Realm Titan Wave": (titan_shot, 0, (0x5AC8FF, 0.8, 300)),
 }
 
 

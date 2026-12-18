@@ -88,6 +88,17 @@ pub struct ProjectileDesc {
     /// clockwise on screen), so it goes round a circle; a whole turn in its lifetime brings it
     /// back where it was fired (the Duat's Hour Keeper). 0: straight.
     pub turn_rate: f64,
+    /// `<CircleTurnAngle>` and `<CircleTurnDelay>`: it flies straight out for the delay (ms), then
+    /// circles where it was fired at that distance, the angle (degrees, positive clockwise) every
+    /// delay's length (the Hidden Interregnum's spinners and axes). 0: it doesn't.
+    pub circle_angle: f64,
+    pub circle_delay: f64,
+    /// `<Acceleration>`, `<AccelerationDelay>` and `<SpeedClamp>`: from the delay (ms) on its speed
+    /// changes by this much a second, up to the clamp (down to it, if it slows; 0 stops it). All in
+    /// `speed`'s units, 10 a tile a second. 0: it keeps its speed.
+    pub acceleration: f64,
+    pub acceleration_delay: f64,
+    pub speed_clamp: f64,
     /// `<ParticleTrail>`: sparks of a colour left behind it as it flies.
     pub trail: Option<Trail>,
     /// `<Harmless/>`: it hits no one and nothing stops it, only shows where something is (the
@@ -105,6 +116,22 @@ pub struct Trail {
 }
 
 impl ProjectileDesc {
+    /// How far along its path it is `elapsed` ms after it was fired, at `speed_mul` times its speed
+    /// (`ProjectileDesc.Distance` on the server).
+    pub fn distance(&self, elapsed: f64, speed_mul: f64) -> f64 {
+        let v0 = self.speed as f64 / 10000.0;
+        let mut d = elapsed * v0;
+        let t = elapsed - self.acceleration_delay;
+        if self.acceleration != 0.0 && t > 0.0 {
+            let a = self.acceleration / 1.0e7;
+            let clamp = self.speed_clamp.max(0.0) / 10000.0;
+            let gain = if a > 0.0 { clamp.max(v0) } else { clamp.min(v0) } - v0;
+            let until = gain / a;
+            d += if t > until { 0.5 * until * gain + (t - until) * gain } else { 0.5 * a * t * t };
+        }
+        d * speed_mul
+    }
+
     fn from_xml(xml: &Element) -> Self {
         let (min_damage, max_damage) = if xml.has("Damage") {
             (xml.int("Damage", 0), xml.int("Damage", 0))
@@ -131,6 +158,11 @@ impl ProjectileDesc {
             zigzag: xml.has("ZigZag"),
             magnitude: xml.number("Magnitude", 3.0),
             turn_rate: xml.number("TurnRate", 0.0),
+            circle_angle: xml.number("CircleTurnAngle", 0.0),
+            circle_delay: xml.number("CircleTurnDelay", 0.0),
+            acceleration: xml.number("Acceleration", 0.0),
+            acceleration_delay: xml.number("AccelerationDelay", 0.0),
+            speed_clamp: xml.number("SpeedClamp", 0.0),
             harmless: xml.has("Harmless"),
             trail: xml.child("ParticleTrail").map(|t| {
                 let color = crate::xml::as3_int(t.text.trim()) as u32 & 0xFF_FFFF;

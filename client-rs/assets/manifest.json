@@ -1376,6 +1376,36 @@
    "h": 16
   },
   {
+   "name": "interregnum8x8",
+   "file": "kabam/rotmg/assets/custom/images/Interregnum8x8.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "name": "interregnum16x16",
+   "file": "kabam/rotmg/assets/custom/images/Interregnum16x16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "interregnumFx48x32",
+   "file": "kabam/rotmg/assets/custom/images/InterregnumFx48x32.png",
+   "w": 48,
+   "h": 32
+  },
+  {
+   "name": "beachzoneObjects8x8",
+   "file": "kabam/rotmg/assets/custom/images/BeachzoneObjects8x8.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "name": "beachzoneObjects16x16",
+   "file": "kabam/rotmg/assets/custom/images/BeachzoneObjects16x16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
    "name": "crawlingObjects8x8",
    "file": "kabam/rotmg/assets/custom/images/CrawlingObjects8x8.png",
    "w": 8,
@@ -1574,6 +1604,12 @@
    "h": 16
   },
   {
+   "name": "blademasterCoats16x16",
+   "file": "kabam/rotmg/assets/custom/images/BlademasterCoats16x16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
    "name": "adeptQuills16x16",
    "file": "kabam/rotmg/assets/custom/images/AdeptQuills16x16.png",
    "w": 16,
@@ -1656,6 +1692,24 @@
    "file": "kabam/rotmg/assets/custom/images/Realm2Env16x16.png",
    "w": 16,
    "h": 16
+  },
+  {
+   "name": "realm2Env32x32",
+   "file": "kabam/rotmg/assets/custom/images/Realm2Env32x32.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "realm2Floors128x128",
+   "file": "kabam/rotmg/assets/custom/images/Realm2Floors128x128.png",
+   "w": 128,
+   "h": 128
+  },
+  {
+   "name": "realm2Models128x128",
+   "file": "kabam/rotmg/assets/custom/images/Realm2Models128x128.png",
+   "w": 128,
+   "h": 128
   },
   {
    "name": "nexusGarden8x8",
@@ -3342,6 +3396,46 @@
    "dir": "right"
   },
   {
+   "name": "interregnumChars16x16",
+   "file": "kabam/rotmg/assets/custom/images/InterregnumChars16x16.png",
+   "mask": null,
+   "w": 16,
+   "h": 16,
+   "sheet_w": 112,
+   "sheet_h": 16,
+   "dir": "right"
+  },
+  {
+   "name": "interregnumChars32x32",
+   "file": "kabam/rotmg/assets/custom/images/InterregnumChars32x32.png",
+   "mask": null,
+   "w": 32,
+   "h": 32,
+   "sheet_w": 224,
+   "sheet_h": 32,
+   "dir": "right"
+  },
+  {
+   "name": "beachzoneChars8x8",
+   "file": "kabam/rotmg/assets/custom/images/BeachzoneChars8x8.png",
+   "mask": null,
+   "w": 8,
+   "h": 8,
+   "sheet_w": 56,
+   "sheet_h": 8,
+   "dir": "right"
+  },
+  {
+   "name": "beachzoneChars16x16",
+   "file": "kabam/rotmg/assets/custom/images/BeachzoneChars16x16.png",
+   "mask": null,
+   "w": 16,
+   "h": 16,
+   "sheet_w": 112,
+   "sheet_h": 16,
+   "dir": "right"
+  },
+  {
    "name": "crawlingChars8x8",
    "file": "kabam/rotmg/assets/custom/images/CrawlingChars8x8.png",
    "mask": null,
@@ -3445,6 +3539,26 @@
    "name": "monkSkins16",
    "file": "kabam/rotmg/assets/custom/images/MonkSkins16x16.png",
    "mask": "kabam/rotmg/assets/custom/images/MonkSkinsMask16x16.png",
+   "w": 16,
+   "h": 16,
+   "sheet_w": 112,
+   "sheet_h": 48,
+   "dir": "right"
+  },
+  {
+   "name": "blademasterSkins8",
+   "file": "kabam/rotmg/assets/custom/images/BlademasterSkins8x8.png",
+   "mask": "kabam/rotmg/assets/custom/images/BlademasterSkinsMask8x8.png",
+   "w": 8,
+   "h": 8,
+   "sheet_w": 56,
+   "sheet_h": 24,
+   "dir": "right"
+  },
+  {
+   "name": "blademasterSkins16",
+   "file": "kabam/rotmg/assets/custom/images/BlademasterSkins16x16.png",
+   "mask": "kabam/rotmg/assets/custom/images/BlademasterSkinsMask16x16.png",
    "w": 16,
    "h": 16,
    "sheet_w": 112,
@@ -3639,6 +3753,16 @@
    "h": 16,
    "sheet_w": 112,
    "sheet_h": 16,
+   "dir": "right"
+  },
+  {
+   "name": "realm2Chars32x32",
+   "file": "kabam/rotmg/assets/custom/images/Realm2Chars32x32.png",
+   "mask": null,
+   "w": 32,
+   "h": 32,
+   "sheet_w": 224,
+   "sheet_h": 32,
    "dir": "right"
   },
   {
@@ -4068,6 +4192,274 @@
   {
    "name": "White Star Monument",
    "file": "kabam/rotmg/assets/custom/objects/whiteStarMonument.obj"
+  },
+  {
+   "name": "R2 Amber Stone",
+   "file": "kabam/rotmg/assets/custom/objects/realm2AmberStone.obj"
+  },
+  {
+   "name": "R2 Beast Cage",
+   "file": "kabam/rotmg/assets/custom/objects/realm2BeastCage.obj"
+  },
+  {
+   "name": "R2 Black Candles",
+   "file": "kabam/rotmg/assets/custom/objects/realm2BlackCandles.obj"
+  },
+  {
+   "name": "R2 Broken Throne",
+   "file": "kabam/rotmg/assets/custom/objects/realm2BrokenThrone.obj"
+  },
+  {
+   "name": "R2 Church Front",
+   "file": "kabam/rotmg/assets/custom/objects/realm2ChurchFront.obj"
+  },
+  {
+   "name": "R2 Coral Arch",
+   "file": "kabam/rotmg/assets/custom/objects/realm2CoralArch.obj"
+  },
+  {
+   "name": "R2 Corn Shock",
+   "file": "kabam/rotmg/assets/custom/objects/realm2CornShock.obj"
+  },
+  {
+   "name": "R2 Crooked House",
+   "file": "kabam/rotmg/assets/custom/objects/realm2CrookedHouse.obj"
+  },
+  {
+   "name": "R2 Cube Stack",
+   "file": "kabam/rotmg/assets/custom/objects/realm2CubeStack.obj"
+  },
+  {
+   "name": "R2 Deck Cannon",
+   "file": "kabam/rotmg/assets/custom/objects/realm2DeckCannon.obj"
+  },
+  {
+   "name": "R2 Dragon Ribs",
+   "file": "kabam/rotmg/assets/custom/objects/realm2DragonRibs.obj"
+  },
+  {
+   "name": "R2 Dragon Skull",
+   "file": "kabam/rotmg/assets/custom/objects/realm2DragonSkull.obj"
+  },
+  {
+   "name": "R2 Egg Nest",
+   "file": "kabam/rotmg/assets/custom/objects/realm2EggNest.obj"
+  },
+  {
+   "name": "R2 Egg Pod",
+   "file": "kabam/rotmg/assets/custom/objects/realm2EggPod.obj"
+  },
+  {
+   "name": "R2 Fallen Colossus",
+   "file": "kabam/rotmg/assets/custom/objects/realm2FallenColossus.obj"
+  },
+  {
+   "name": "R2 Fallen Knight",
+   "file": "kabam/rotmg/assets/custom/objects/realm2FallenKnight.obj"
+  },
+  {
+   "name": "R2 Fallen Star",
+   "file": "kabam/rotmg/assets/custom/objects/realm2FallenStar.obj"
+  },
+  {
+   "name": "R2 Fire Geyser",
+   "file": "kabam/rotmg/assets/custom/objects/realm2FireGeyser.obj"
+  },
+  {
+   "name": "R2 Forge Rack",
+   "file": "kabam/rotmg/assets/custom/objects/realm2ForgeRack.obj"
+  },
+  {
+   "name": "R2 Frozen Warrior",
+   "file": "kabam/rotmg/assets/custom/objects/realm2FrozenWarrior.obj"
+  },
+  {
+   "name": "R2 Giant Clam",
+   "file": "kabam/rotmg/assets/custom/objects/realm2GiantClam.obj"
+  },
+  {
+   "name": "R2 Giant Skull",
+   "file": "kabam/rotmg/assets/custom/objects/realm2GiantSkull.obj"
+  },
+  {
+   "name": "R2 Gold Pillar",
+   "file": "kabam/rotmg/assets/custom/objects/realm2GoldPillar.obj"
+  },
+  {
+   "name": "R2 Golden Idol",
+   "file": "kabam/rotmg/assets/custom/objects/realm2GoldenIdol.obj"
+  },
+  {
+   "name": "R2 Great Furnace",
+   "file": "kabam/rotmg/assets/custom/objects/realm2GreatFurnace.obj"
+  },
+  {
+   "name": "R2 Haunted Tree",
+   "file": "kabam/rotmg/assets/custom/objects/realm2HauntedTree.obj"
+  },
+  {
+   "name": "R2 Hive Spire",
+   "file": "kabam/rotmg/assets/custom/objects/realm2HiveSpire.obj"
+  },
+  {
+   "name": "R2 Honey Comb",
+   "file": "kabam/rotmg/assets/custom/objects/realm2HoneyComb.obj"
+  },
+  {
+   "name": "R2 Horned Skull",
+   "file": "kabam/rotmg/assets/custom/objects/realm2HornedSkull.obj"
+  },
+  {
+   "name": "R2 Jack Lantern",
+   "file": "kabam/rotmg/assets/custom/objects/realm2JackLantern.obj"
+  },
+  {
+   "name": "R2 Keg Stack",
+   "file": "kabam/rotmg/assets/custom/objects/realm2KegStack.obj"
+  },
+  {
+   "name": "R2 King's Banner",
+   "file": "kabam/rotmg/assets/custom/objects/realm2KingsBanner.obj"
+  },
+  {
+   "name": "R2 Lava Trough",
+   "file": "kabam/rotmg/assets/custom/objects/realm2LavaTrough.obj"
+  },
+  {
+   "name": "R2 Leaning Graves",
+   "file": "kabam/rotmg/assets/custom/objects/realm2LeaningGraves.obj"
+  },
+  {
+   "name": "R2 Merchant Wagon",
+   "file": "kabam/rotmg/assets/custom/objects/realm2MerchantWagon.obj"
+  },
+  {
+   "name": "R2 Moon Stone",
+   "file": "kabam/rotmg/assets/custom/objects/realm2MoonStone.obj"
+  },
+  {
+   "name": "R2 Mourning Angel",
+   "file": "kabam/rotmg/assets/custom/objects/realm2MourningAngel.obj"
+  },
+  {
+   "name": "R2 Obsidian Fang",
+   "file": "kabam/rotmg/assets/custom/objects/realm2ObsidianFang.obj"
+  },
+  {
+   "name": "R2 Open Sarcophagus",
+   "file": "kabam/rotmg/assets/custom/objects/realm2OpenSarcophagus.obj"
+  },
+  {
+   "name": "R2 Plague Cauldron",
+   "file": "kabam/rotmg/assets/custom/objects/realm2PlagueCauldron.obj"
+  },
+  {
+   "name": "R2 Plague Lamp",
+   "file": "kabam/rotmg/assets/custom/objects/realm2PlagueLamp.obj"
+  },
+  {
+   "name": "R2 Prism Gate",
+   "file": "kabam/rotmg/assets/custom/objects/realm2PrismGate.obj"
+  },
+  {
+   "name": "R2 Pumpkin Pile",
+   "file": "kabam/rotmg/assets/custom/objects/realm2PumpkinPile.obj"
+  },
+  {
+   "name": "R2 Root Maw",
+   "file": "kabam/rotmg/assets/custom/objects/realm2RootMaw.obj"
+  },
+  {
+   "name": "R2 Royal Hive",
+   "file": "kabam/rotmg/assets/custom/objects/realm2RoyalHive.obj"
+  },
+  {
+   "name": "R2 Rune Menhir",
+   "file": "kabam/rotmg/assets/custom/objects/realm2RuneMenhir.obj"
+  },
+  {
+   "name": "R2 Rune Stone",
+   "file": "kabam/rotmg/assets/custom/objects/realm2RuneStone.obj"
+  },
+  {
+   "name": "R2 Sandbags",
+   "file": "kabam/rotmg/assets/custom/objects/realm2Sandbags.obj"
+  },
+  {
+   "name": "R2 Ship Mast",
+   "file": "kabam/rotmg/assets/custom/objects/realm2ShipMast.obj"
+  },
+  {
+   "name": "R2 Ship Prow",
+   "file": "kabam/rotmg/assets/custom/objects/realm2ShipProw.obj"
+  },
+  {
+   "name": "R2 Small Volcano",
+   "file": "kabam/rotmg/assets/custom/objects/realm2SmallVolcano.obj"
+  },
+  {
+   "name": "R2 Soul Beacon",
+   "file": "kabam/rotmg/assets/custom/objects/realm2SoulBeacon.obj"
+  },
+  {
+   "name": "R2 Spirit Gate",
+   "file": "kabam/rotmg/assets/custom/objects/realm2SpiritGate.obj"
+  },
+  {
+   "name": "R2 Star Orrery",
+   "file": "kabam/rotmg/assets/custom/objects/realm2StarOrrery.obj"
+  },
+  {
+   "name": "R2 Sun Disc",
+   "file": "kabam/rotmg/assets/custom/objects/realm2SunDisc.obj"
+  },
+  {
+   "name": "R2 Tavern Bar",
+   "file": "kabam/rotmg/assets/custom/objects/realm2TavernBar.obj"
+  },
+  {
+   "name": "R2 Tavern Table",
+   "file": "kabam/rotmg/assets/custom/objects/realm2TavernTable.obj"
+  },
+  {
+   "name": "R2 Temple Bell",
+   "file": "kabam/rotmg/assets/custom/objects/realm2TempleBell.obj"
+  },
+  {
+   "name": "R2 Treasure Cart",
+   "file": "kabam/rotmg/assets/custom/objects/realm2TreasureCart.obj"
+  },
+  {
+   "name": "R2 Tree Fern",
+   "file": "kabam/rotmg/assets/custom/objects/realm2TreeFern.obj"
+  },
+  {
+   "name": "R2 Tusk Arch",
+   "file": "kabam/rotmg/assets/custom/objects/realm2TuskArch.obj"
+  },
+  {
+   "name": "R2 War Tent",
+   "file": "kabam/rotmg/assets/custom/objects/realm2WarTent.obj"
+  },
+  {
+   "name": "R2 Watchtower",
+   "file": "kabam/rotmg/assets/custom/objects/realm2Watchtower.obj"
+  },
+  {
+   "name": "R2 Waystone Pylon",
+   "file": "kabam/rotmg/assets/custom/objects/realm2WaystonePylon.obj"
+  },
+  {
+   "name": "R2 Weeping Idol",
+   "file": "kabam/rotmg/assets/custom/objects/realm2WeepingIdol.obj"
+  },
+  {
+   "name": "R2 Weeping Toadstool",
+   "file": "kabam/rotmg/assets/custom/objects/realm2WeepingToadstool.obj"
+  },
+  {
+   "name": "R2 Wolf Den",
+   "file": "kabam/rotmg/assets/custom/objects/realm2WolfDen.obj"
   }
  ],
  "particles": "kabam/rotmg/assets/prod/objects/particles.dat",
@@ -4112,6 +4504,9 @@
   "kabam/rotmg/assets/custom/xmls/CrucibleGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml",
+  "kabam/rotmg/assets/custom/xmls/BeachzoneGrounds.xml",
+  "kabam/rotmg/assets/custom/xmls/BelladonnaGrounds.xml",
+  "kabam/rotmg/assets/custom/xmls/InterregnumGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/DeadwaterDocksGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/CrawlingDepthsGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/WoodlandLabyrinthGrounds.xml"
@@ -4229,6 +4624,8 @@
   "kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
   "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
   "kabam/rotmg/assets/custom/xmls/ManorVault.xml",
+  "kabam/rotmg/assets/custom/xmls/Beachzone.xml",
+  "kabam/rotmg/assets/custom/xmls/Interregnum.xml",
   "kabam/rotmg/assets/custom/xmls/DeadwaterDocks.xml",
   "kabam/rotmg/assets/custom/xmls/CrawlingDepths.xml",
   "kabam/rotmg/assets/custom/xmls/WoodlandLabyrinth.xml",
@@ -4249,6 +4646,7 @@
   "kabam/rotmg/assets/custom/xmls/MonkSkins.xml",
   "kabam/rotmg/assets/custom/xmls/MonkStrikes.xml",
   "kabam/rotmg/assets/custom/xmls/AdeptSkins.xml",
+  "kabam/rotmg/assets/custom/xmls/BlademasterSkins.xml",
   "kabam/rotmg/assets/custom/xmls/KingSkins.xml",
   "kabam/rotmg/assets/custom/xmls/BardSkins.xml",
   "kabam/rotmg/assets/custom/xmls/SharklordSkins.xml",

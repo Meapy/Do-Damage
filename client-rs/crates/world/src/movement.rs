@@ -46,6 +46,7 @@ impl World {
         if self.ghost {
             return self.drift(dt, input, data);
         }
+        self.heading = None;
         let me = self.me?;
         let player = self.objects.get(&me)?;
         let conditions = player.conditions();
@@ -65,6 +66,9 @@ impl World {
             let angle = input.camera_angle + rel_y.atan2(rel_x);
             vx = speed * angle.cos();
             vy = speed * angle.sin();
+            if !has(conditions, condition::PARALYZED) && !has(conditions, condition::PETRIFIED) {
+                self.heading = Some(angle);
+            }
         }
         let (x, y) = (player.x, player.y);
         let ground = self.square_at(x as i32, y as i32, player.z, data).0.and_then(|t| data.grounds.get(&t));

@@ -15,8 +15,7 @@ server and in the client, so every heart carries them all the time, unused until
   faster), for its signature phase.
 
 This writes them into the hearts in the game's own XML (the server's prod XMLs and the client's
-copies), between marks, replacing what's there. Realm 2's event bosses (Gilded Thief, Starborn
-Colossus, Blight Mother, Rime Herald) get theirs from tools/build_realm2.py, which calls shots().
+copies), between marks, replacing what's there. Realm 2's event bosses (REALM2) get theirs from tools/build_realm2.py, which calls shots().
 """
 import os
 import re
@@ -56,8 +55,12 @@ SIGNATURE = {
     "Starborn Colossus": (None, ("Colossal Star", 120), ("Starbound Mote", 110)),
     "Blight Mother": (None, ("GC Purple Mushroom Spore", 130), ("Poison Fireball", 110)),
     "Rime Herald": (None, ("Glacial Lance", 120), ("Hailstone", 130)),
+    "Plague Doctor": (None, ("Acid Bubble Large", 120), ("Blood Proj", 110)),
+    "Possessed Pumpkin": (None, ("Pumpkin", 130), ("Orange Pumpkin Blast", 110)),
+    "Ancient Kaiju": (None, ("Blue Star", 130), ("Blue Power Wave", 120)),
 }
-REALM2 = ("Gilded Thief", "Starborn Colossus", "Blight Mother", "Rime Herald")
+REALM2 = ("Gilded Thief", "Starborn Colossus", "Blight Mother", "Rime Herald", "Plague Doctor", "Possessed Pumpkin",
+          "Ancient Kaiju")
 
 BEGIN = "<!-- Empowered realm event: the souls' and its signature shots (tools/realm_empowered.py) -->"
 END = "<!-- end of the Empowered realm event's shots -->"

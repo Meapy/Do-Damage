@@ -71,7 +71,7 @@ COMMAND_HELP = {
     "nexus": "Back to the Nexus from anywhere (the <kbd>R</kbd> key does the same).",
     "realm": "Into Realm 2, the one its Nexus portal leads to, from anywhere (as <code>/realm2</code>). See <a href=\"realm-2.html\">Realm 2</a>.",
     "realm2": "Into Realm 2, the one its Nexus portal leads to, from anywhere. See <a href=\"realm-2.html\">Realm 2</a>.",
-    "godlands": "To the Godlands, the realm's richest and most dangerous part. Works from anywhere: outside a realm it takes you to the busiest one first.",
+    "godlands": "To the Godlands, the realm's richest and most dangerous part. Works from anywhere: outside a realm it takes you to Realm 2 first.",
     "vault": "To your vault.",
     "hardmode": "The Hard Mode week: this week's ten most active Hard Mode characters and what each place pays, last week's winners, your place and your vault space. <code>/hardmode dye &lt;metal&gt; [clothing|accessory|both]</code> dyes the character you're on in a metal your Hard Mode marks have reached (<code>/hardmode dye</code> lists them). See <a href=\"hard-mode.html\">Hard Mode</a>.",
     "guildhall": "To your guild's hall, from anywhere (or <code>/ghall</code>). See <a href=\"guilds.html\">Guilds</a>.",
@@ -398,7 +398,11 @@ BOSS_OVERRIDE = {"Tomb of the Ancients": "Tomb Defender", "Elder Tomb of the Anc
                  "Lost Halls": "LH Marble Colossus", "The Void": "LH Void Entity",
                  "Elder Lost Halls": "Elder LH Marble Colossus", "Elder Cultist Hideout": "Elder LH Malus 2",
                  "The Elder Void": "Elder LH Void Entity",
-                 "The Ivory Wyvern": "LOD Ivory Wyvern", "The Elder Ivory Wyvern": "Elder lod Ivory Wyvern",
+                 "Belladonna's Garden": "vlntns Botany Bella",
+                 "Beachzone": "Masked Party God", "Elder Beach Zone": "Elder Masked Party God",
+                 "Hidden Interregnum": "The Wanderer",
+                 "Lair of Draconis": "LOD Ivory Wyvern", "The Ivory Wyvern": "LOD Ivory Wyvern", "The Elder Ivory Wyvern": "Elder Ivory Wyvern",
+                 "Lair of Elder Draconis": "Elder Ivory Wyvern",
                  "Lair of Shaitan": "md1 Head of Shaitan",
                  "Woodland Labyrinth": "Murderous Megamoth", "Magic Woods": "MW Fountain Spirit",
                  "Cave of A Thousand Treasures": "Golden Oryx Effigy", "The Black Between": "The Mysterious One",
@@ -424,6 +428,7 @@ OPENS_FROM = {
                       "open it (it drops from Malus and the Elder Malus).",
     # RealmManager.OpenHive, not a drop
     "The Nest": "The realm's Killer Bee Nest opens it, beside the Hive's portal, when its last guardian bee falls.",
+    "The Ivory Wyvern": "The Ivory Wyvern Key opens it: a reward for the week's community goals.",
 }
 
 
@@ -492,6 +497,22 @@ NEST_NOTE = ("Laid out anew each visit: five rooms from where you arrive to the 
              "along the walls: break them below 90% before they hatch Adolescent Beehemoths, which heal her. "
              "At the end of one branch the Beekeeper's laboratory opens as you come up to it; his computer "
              "asks for a password once he's dead.")
+
+DRACONIS_NOTE = ("The Altar of Draconis stands in the middle of the hall, a dragon's statue on each side. Break a statue "
+                 "to choose that dragon, then step through the teleporter where it stood: the order is yours, and it "
+                 "shapes everything after. The first dragon slain changes the next ones' rooms (Pyyr's fire, Nikao's "
+                 "water, Limoz's poison, Feargus's dark), the second lends them his shots and the third turns on the "
+                 "last one's shards. Each dragon sleeps, armored, until hit, then fights in phases by his health: "
+                 "Pyyr charges round his room, Nikao dives under the flood and comes up elsewhere, Limoz hides behind "
+                 "circling shields, Feargus vanishes in smoke and sends his shades. Slain, he turns to stone: go "
+                 "through his Death Statue, and his soul brings his loot to the hall, for everyone who fought him. "
+                 "With all four souls free the Ivory Wyvern takes the Altar's place, with the last dragon slain at its "
+                 "side. At 80% and 40% the other three statues raise a barrier: break the statues to bring "
+                 "it down. Mirror Wyverns copy its attacks. Below 5% it falls at the next blow.")
+WYVERN_NOTE = ("The hall of the Lair of Draconis with the four dragons already slain, in an order picked at random "
+               "each visit, which decides the dragon at its side and the shots of the orbs and mirrors. At 80% and 40% "
+               "three dragon statues raise a barrier round it: break them to bring it down. Below 5% it falls at the "
+               "next blow.")
 
 CRAWLING_NOTE = ("Web-strewn tunnels down to the Son of Arachna's web. Eggs on the way hatch by colour: blue "
                  "into hatchlings, the others into grey, spotted, green or red spiders. The web gate before "
@@ -586,8 +607,43 @@ LIBRARY_NOTE = ("Laid out anew each visit. Avalon the Archivist wakes when you c
                 "keeps back, calling waves of wisps (it can't be hurt while any is left) before its spiral "
                 "of bolts, spinners and stars. Beat it to free the Eye.")
 
+BEACH_NOTE = ("Three hosts wait on the island, each with a game, in any order. Captain Pinch: shots slide off his crabs, so "
+              "shoot the giant beach ball into them; a crab it bowls over lies belly up for a few seconds and can be hurt. With the "
+              "crew gone, do the same to him. The Tiki Barkeep: three rounds of guests, with a toast between them that heals "
+              "everyone nearby, then the barkeep. The Big Kahuna: five sets of waves, each with gaps marked by circles to stand in, "
+              "then he surfs at you and can be hurt while he's wiped out. Each win lights a torch; the third starts the Masked Party "
+              "God's fight. On the dance floor, stand on the colour he calls before the rest burns; the second time he sometimes "
+              "calls one and means another. Defeat the conga line to leave him dizzy. Beach balls bounce until popped. At a "
+              "quarter health his last song plays for 25 seconds: finish him by then, or he goes back to a quarter for an encore.")
+
+BELLA_NOTE = ("Belladonna sleeps as a bud until she's hurt, then heals and opens. She spins behind streams of spears and leaves, then "
+              "stands still for slow rings. At 85% she throws a ring of seeds that sprout and circle her: the spears go outwards, so "
+              "fight from inside the ring and step out of the marked berry bombs. At 70% nothing hurts her until every seed is dead, "
+              "with four walls of spears between you. Then flowers grow all over the garden, each marked by a circle while it opens: "
+              "red ones hurt, white ones quiet, yellow ones slow. At 36% four buds circle her, and at 26% they root in the four beds "
+              "and sweep the garden with spears: walk round with the arms. At 16% she can't be hurt and they can: kill all four. Then "
+              "she lunges at somebody again and again, to the circle on the ground, and can only be hurt between lunges. In her last "
+              "5% the flowers come back, with rings of bombs.")
+
+INTERREGNUM_NOTE = ("One round room and five bosses. Black Blade Ozuchi starts alone and can be hurt from about 19 seconds after he "
+                    "appears. At 66% he calls Izel and can't be hurt until she is under 30%: step out of her yellow lightning marks. "
+                    "When Ozuchi is under 33%, he, Izel and two gates circle the room behind crosses of shots, so walk round with "
+                    "them, while Pirate Queen Ramm whirls in the middle throwing bombs and Nefret circles with flaming skulls. "
+                    "Nefret comes first: Ramm can't be hurt until Nefret is under 30%. Then all four fight together: bring "
+                    "Izel, Ramm and Nefret under 5% and Ozuchi opens for the last time. They leave their loot, and the Wanderer "
+                    "steps out. He talks between four named attacks and can only be hurt during them. Dodge this!: spinners show "
+                    "where the axes will fly three seconds later. Ram Through!: he charges somebody new each second while his "
+                    "shadows dash in from the corners. Sword Flurry!: four gates circle and the middle fills with axes. Shadestep!: "
+                    "he walks after the nearest player and his shadows fan swords in from the sides. Standing right on him silences "
+                    "you. At his last point of health he heals fully for the finale: rings of gates close in, and swords land "
+                    "on the red circles and go off four times.")
+
 # what's particular about a dungeon's fight (a row of its card on the Dungeons page)
 DUNGEON_FIGHT_NOTES = {
+    "Belladonna's Garden": BELLA_NOTE,
+    "Beachzone": BEACH_NOTE,
+    "Hidden Interregnum": INTERREGNUM_NOTE,
+    "Elder Beach Zone": BEACH_NOTE + " The Elder hosts and god have twice the health, hit harder and attack a third more often.",
     "Forest Maze": MEGAMOTH_NOTE,
     "Pirate Cave": DREADSTUMP_NOTE,
     "Undead Lair": SEPTAVIUS_NOTE,
@@ -607,6 +663,12 @@ DUNGEON_FIGHT_NOTES = {
     "The Nest": NEST_NOTE,
     "Parasite Chambers": PARASITE_NOTE,
     "The Crawling Depths": CRAWLING_NOTE,
+    "Lair of Draconis": DRACONIS_NOTE,
+    "The Ivory Wyvern": WYVERN_NOTE,
+    "Lair of Elder Draconis": DRACONIS_NOTE + " The Elder dragons and the Elder Wyvern have twice the health, hit harder "
+                              "and attack a third more often.",
+    "The Elder Ivory Wyvern": WYVERN_NOTE.replace("The hall of the Lair of Draconis", "The hall of the Lair of Elder Draconis")
+                              + " The Elder Wyvern has twice the health, hits harder and attacks a third more often.",
     "Magic Woods": WOODS_NOTE,
     "Mad Lab": LAB_NOTE,
     "Woodland Labyrinth": LABYRINTH_NOTE,
@@ -678,11 +740,9 @@ RAISE_DUNGEON_NOTES = {
                       "hold the cornus: he circles the heart of the sanctum fighting as one with it, round and "
                       "round three turns (his own fans and rings of ice, then armoured with icicle crosses and "
                       "Frostfall, then rings of piercing bolts), and the Cornus Unbound still comes at a tenth.",
-    "Lair of Elder Draconis": "Each of the four Elder dragons leaves its own remains in its lair, so it takes a relic for "
-                              "each: a group with four can raise them all. Like the Elder dragon, the Empowered one turns "
-                              "into a loot balloon when it falls. The balloon holds the Elder dragon's loot at its "
-                              "usual chances; the doubled chances and the second roll below come with the dragon "
-                              "itself.",
+    "Lair of Elder Draconis": "Each of the four Elder dragons leaves its own remains in its room, near its Death Statue, "
+                              "and the Elder Ivory Wyvern leaves its own in the hall, so it takes a relic for each. A "
+                              "raised dragon fights in its Empowered form, with attacks of its own.",
     "Elder Tomb of the Ancients": "Bes, Nut and Geb each leave their own remains where they fall, and each needs a relic of "
                                   "its own. Raised, a god won't fight in the tomb: the first tears the boss room's wall open "
                                   "and a walled causeway lined with braziers builds itself across the dark to the Hall of "
@@ -692,9 +752,6 @@ RAISE_DUNGEON_NOTES = {
                                   "circle the sun together, all three at once if you raise them all, their artifacts with them.",
 }
 RAISE_NOTES = {
-    "Elder lod Ivory Wyvern": "Like the Elder Wyvern, the Empowered one turns into the Ivory Wyvern's loot when it "
-                              "falls. That holds the Elder Wyvern's loot at its usual chances; the doubled chances and "
-                              "the second roll below come with the Wyvern itself.",
 }
 
 class Gen:
@@ -1407,7 +1464,7 @@ class Gen:
             if dg:
                 rows.append(("Dungeon", '<a href="dungeons.html#d-%s">%s</a>' % (slugify(dg["id"]), esc(dname))))
             rows.append(("Health", "<strong>%s</strong> (the Elder boss has %s), %+d defense; more in a group, as for the Elder boss"
-                         % ("{:,}".format(emp), "{:,}".format(hp), bonus)))
+                         % ("{:,}".format(emp), "{:,}".format(d.boss_health(b.get("fallen", b["boss"]))), bonus)))
             rows.append(("Soul attacks", "Soul Nova bolts hit for <strong>%d</strong>, the Soul Storm's for %d and slow you 2 s; "
                          "Wailing Souls have %s health" % (b["soulDamage"], round(b["soulDamage"] * 0.7), "{:,}".format(soul_hp))))
             # a raid boss's (and the Trench's) phases of its own (EmpoweredSignatures.cs)

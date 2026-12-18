@@ -121,7 +121,7 @@ namespace WorldServer.core.commands.doomed
 
         // ---- the materials ----
 
-        // A boss died in a realm (DamageCounter.Death): only the 15 lines' event bosses
+        // A boss died in a realm (DamageCounter.Death): only the 18 lines' event bosses
         // (RealmLines.OfBoss; not the Lucky gods, nor other quest monsters, nor a copy a behaviour
         // spawned) drop their event's Realmstone and core, as items in the own loot bag of each
         // player past RealmLines.Threshold of its health (their damage and assists: the loot's

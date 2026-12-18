@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Hidden Interregnum (InterregnumWorld.cs, BehaviorDb.Interregnum.cs): its floor. From Exalted Sanctum
+     (AGPL-3.0, as this repository). -->
+<GroundTypes>
+	<Ground type="0x6010" id="Interregnum Fl Gr BR2">
+		<Texture><File>interregnum8x8</File><Index>82</Index></Texture>
+		<Animate dx="-.1" dy="-.1">Flow</Animate>
+	</Ground>
+	<Ground type="0x6011" id="Interregnum Fl Gr TL2">
+		<Texture><File>interregnum8x8</File><Index>83</Index></Texture>
+		<Animate dx=".1" dy=".1">Flow</Animate>
+	</Ground>
+	<Ground type="0x6012" id="Interregnum Fl Gr TR2">
+		<Texture><File>interregnum8x8</File><Index>84</Index></Texture>
+		<Animate dx="-.1" dy=".1">Flow</Animate>
+	</Ground>
+	<Ground type="0x6013" id="Interregnum Fl Gry BL">
+		<Texture><File>interregnum8x8</File><Index>85</Index></Texture>
+		<MinDamage>55</MinDamage>
+		<MaxDamage>55</MaxDamage>
+		<Speed>.666</Speed>
+		<Animate dx=".1" dy="-.1">Flow</Animate>
+		<Sink/>
+	</Ground>
+	<Ground type="0x6014" id="Interregnum Fl Gry BR">
+		<Texture><File>interregnum8x8</File><Index>86</Index></Texture>
+		<MinDamage>55</MinDamage>
+		<MaxDamage>55</MaxDamage>
+		<Speed>.666</Speed>
+		<Animate dx="-.1" dy="-.1">Flow</Animate>
+		<Sink/>
+	</Ground>
+	<Ground type="0x6015" id="Interregnum Fl Gry TL">
+		<Texture><File>interregnum8x8</File><Index>87</Index></Texture>
+		<MinDamage>55</MinDamage>
+		<MaxDamage>55</MaxDamage>
+		<Speed>.666</Speed>
+		<Animate dx=".1" dy=".1">Flow</Animate>
+		<Sink/>
+	</Ground>
+	<Ground type="0x6016" id="Interregnum Fl Gry TR">
+		<Texture><File>interregnum8x8</File><Index>88</Index></Texture>
+		<MinDamage>55</MinDamage>
+		<MaxDamage>55</MaxDamage>
+		<Speed>.666</Speed>
+		<Animate dx="-.1" dy=".1">Flow</Animate>
+		<Sink/>
+	</Ground>
+	<Ground type="0x6017" id="Interregnum Ind Sd">
+		<Texture><File>interregnum8x8</File><Index>89</Index></Texture>
+		<BlendPriority>2</BlendPriority>
+	</Ground>
+	<Ground type="0x6018" id="Interregnum Ind Sd Rd">
+		<RandomTexture><Texture><File>interregnum8x8</File><Index>89</Index></Texture><Texture><File>interregnum8x8</File><Index>90</Index></Texture><Texture><File>interregnum8x8</File><Index>91</Index></Texture><Texture><File>interregnum8x8</File><Index>92</Index></Texture><Texture><File>interregnum8x8</File><Index>93</Index></Texture></RandomTexture>
+	</Ground>
+	<Ground type="0x6019" id="Interregnum Sq">
+		<RandomTexture><Texture><File>interregnum8x8</File><Index>94</Index></Texture><Texture><File>interregnum8x8</File><Index>95</Index></Texture><Texture><File>interregnum8x8</File><Index>96</Index></Texture><Texture><File>interregnum8x8</File><Index>97</Index></Texture></RandomTexture>
+	</Ground>
+</GroundTypes>

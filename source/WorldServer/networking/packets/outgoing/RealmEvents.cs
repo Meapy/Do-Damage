@@ -11,6 +11,7 @@ namespace WorldServer.networking.packets.outgoing
         public int Needed { get; set; }
         public int Picked { get; set; }
         public (byte Kind, int ObjectId, ushort ObjectType, string Name, float X, float Y)[] Entries { get; set; }
+        public byte Part { get; set; }          // how far on to the next one, in hundredths (Realm 2); last, older clients don't read it
 
         public override MessageId MessageId => MessageId.REALM_EVENTS;
 
@@ -29,6 +30,7 @@ namespace WorldServer.networking.packets.outgoing
                 wtr.Write(x);
                 wtr.Write(y);
             }
+            wtr.Write(Part);
         }
     }
 }

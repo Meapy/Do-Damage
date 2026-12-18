@@ -1002,7 +1002,7 @@
       <Class>Character</Class>
       <AnimatedTexture>
          <File>realm2Chars16x16</File>
-         <Index>18</Index>
+         <Index>53</Index>
       </AnimatedTexture>
       <NoMiniMap/>
       <Projectile id="0">
@@ -1027,7 +1027,7 @@
       <Item/>
       <AnimatedTexture>
          <File>realm2Chars16x16</File>
-         <Index>18</Index>
+         <Index>53</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
       <Soulbound/>
@@ -1042,7 +1042,7 @@
       <Class>Character</Class>
       <AnimatedTexture>
          <File>realm2Chars16x16</File>
-         <Index>37</Index>
+         <Index>54</Index>
       </AnimatedTexture>
       <NoMiniMap/>
       <Projectile id="0">
@@ -1068,7 +1068,7 @@
       <Item/>
       <AnimatedTexture>
          <File>realm2Chars16x16</File>
-         <Index>37</Index>
+         <Index>54</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
       <Soulbound/>
@@ -1255,7 +1255,7 @@
       <Class>Character</Class>
       <AnimatedTexture>
          <File>realm2Chars16x16</File>
-         <Index>29</Index>
+         <Index>55</Index>
       </AnimatedTexture>
       <NoMiniMap/>
       <Projectile id="0">
@@ -1281,7 +1281,7 @@
       <Item/>
       <AnimatedTexture>
          <File>realm2Chars16x16</File>
-         <Index>29</Index>
+         <Index>55</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
       <Soulbound/>
@@ -1296,7 +1296,7 @@
       <Class>Character</Class>
       <AnimatedTexture>
          <File>realm2Chars16x16</File>
-         <Index>32</Index>
+         <Index>56</Index>
       </AnimatedTexture>
       <NoMiniMap/>
       <Projectile id="0">
@@ -1322,7 +1322,7 @@
       <Item/>
       <AnimatedTexture>
          <File>realm2Chars16x16</File>
-         <Index>32</Index>
+         <Index>56</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
       <Soulbound/>
@@ -1337,7 +1337,7 @@
       <Class>Character</Class>
       <AnimatedTexture>
          <File>realm2Chars16x16</File>
-         <Index>35</Index>
+         <Index>57</Index>
       </AnimatedTexture>
       <NoMiniMap/>
       <Projectile id="0">
@@ -1356,7 +1356,7 @@
       <Item/>
       <AnimatedTexture>
          <File>realm2Chars16x16</File>
-         <Index>35</Index>
+         <Index>57</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
       <Soulbound/>
@@ -1371,7 +1371,7 @@
       <Class>Character</Class>
       <AnimatedTexture>
          <File>realm2Chars16x16</File>
-         <Index>31</Index>
+         <Index>58</Index>
       </AnimatedTexture>
       <NoMiniMap/>
       <Projectile id="0">
@@ -1396,7 +1396,7 @@
       <Item/>
       <AnimatedTexture>
          <File>realm2Chars16x16</File>
-         <Index>31</Index>
+         <Index>58</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
       <Soulbound/>
@@ -1411,7 +1411,7 @@
       <Class>Character</Class>
       <AnimatedTexture>
          <File>realm2Chars16x16</File>
-         <Index>30</Index>
+         <Index>59</Index>
       </AnimatedTexture>
       <NoMiniMap/>
       <Projectile id="0">
@@ -1430,7 +1430,7 @@
       <Item/>
       <AnimatedTexture>
          <File>realm2Chars16x16</File>
-         <Index>30</Index>
+         <Index>59</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
       <Soulbound/>

@@ -23,14 +23,14 @@ dotnet test source\Tests                                                        
 - **Trying a change in game:** `tools/testclient/iso_stack.py start` builds App and WorldServer
   into `build/iso`, on Redis 6380 (a copy of `source/Redis/data`), account 8081 and world 2052;
   `--slot N` adds N, and in a worktree pass `--data-from <main checkout>\source\Redis\data` or it
-  starts empty. Play with the Rust client's scripted flags or the bot (client-rs/AGENTS.md,
+  starts empty. Each slot has a build of its own, so `--no-build` on slot 2 doesn't run what slot 1
+  just built. Play with the Rust client's scripted flags or the bot (client-rs/AGENTS.md,
   "Testing against the servers"); `iso_stack.py stop` when done.
 - **Content generators** (`tools/build_*.py`, named in the first line of what they write) take no
   arguments: `--help` runs them. Before changing one, rerun it as it is and check
   `git diff --ignore-cr-at-eol` shows nothing, then restore the files it touched (it writes LF,
   so git lists them changed). `build_resurrection.py` doesn't reproduce `Resurrection.xml` (hand
   edits since, and it moves type codes in `resurrection.json`): patch the XML in place.
-  `build_realm_lines.py` stops at import (`draw_king.py`, `KeyError: 'hand'`).
 - **Slow tests:** an `Assert.True(cond, $"...")` message is built every time, even when the check
   passes (a map drawing in one made a 40-seed test take minutes a seed). Build such messages only
   on failure: `if (!cond) Assert.Fail(...)`.

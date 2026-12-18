@@ -289,7 +289,10 @@ namespace WorldServer.core.worlds.impl
             {
                 var next = w.Path[0];
                 var d = Dist((x, y), next);
-                if (d <= left)
+                // half a square at most, so after a long tick it still takes every step of a
+                // bridge's deck: a height skipped leaves it on no floor at all
+                var step = Math.Min(left, 0.5f);
+                if (d <= step)
                 {
                     (x, y) = next;
                     left -= d;
@@ -297,11 +300,11 @@ namespace WorldServer.core.worlds.impl
                 }
                 else
                 {
-                    x += (next.X - x) / d * left;
-                    y += (next.Y - y) / d * left;
-                    left = 0;
+                    x += (next.X - x) / d * step;
+                    y += (next.Y - y) / d * step;
+                    left -= step;
                 }
-                // up or down a bridge's deck as it goes, a square at a time
+                // up or down a bridge's deck as it goes
                 if (Stacked)
                     w.Entity.Z = _world.SurfaceZ(x, y, w.Entity.Z);
             }
@@ -348,7 +351,7 @@ namespace WorldServer.core.worlds.impl
         private void SetOff(Walker w)
         {
             var from = ((int)w.Entity.X, (int)w.Entity.Y);
-            var fromLevel = LevelOf(from.Item1, from.Item2, w.Entity.Z) ?? 0;
+            var fromLevel = LevelOf(from.Item1, from.Item2, w.Entity.Z) ?? NearestLevel(from.Item1, from.Item2, w.Entity.Z);
             if (w.Area.HasValue)
             {
                 // a short stroll somewhere else on its own ground, then a long wait, so players
@@ -456,14 +459,17 @@ namespace WorldServer.core.worlds.impl
                 var c = queue.Dequeue();
                 if (c == goal)
                     break;
-                var here = Surface(c.X, c.Y, c.L);
+                // (no ground where it starts: nowhere to go, rather than an error every tick, which
+                // stopped the whole Nexus)
+                if (Surface(c.X, c.Y, c.L) is not float here)
+                    continue;
                 foreach (var (dx, dy) in dirs)
                     for (var l = 0; l < levels; l++)
                     {
                         var n = (c.X + dx, c.Y + dy, l);
                         if (prev.ContainsKey(n) || !Walkable(n.Item1, n.Item2, l))
                             continue;
-                        if (Stacked && (Surface(n.Item1, n.Item2, l) is not float s || MathF.Abs(s - here.Value) > STEP_UP))
+                        if (Stacked && (Surface(n.Item1, n.Item2, l) is not float s || MathF.Abs(s - here) > STEP_UP))
                             continue;
                         prev[n] = c;
                         queue.Enqueue(n);
@@ -501,6 +507,16 @@ namespace WorldServer.core.worlds.impl
                 return 0;
             var level = _world.LevelAt(x, y, z);
             return level < 0 ? null : level;
+        }
+
+        // the floor with ground at (x, y) nearest to height z, for one that's between floors (0 for none)
+        private int NearestLevel(int x, int y, float z)
+        {
+            var (best, off) = (0, float.MaxValue);
+            for (var l = 0; l < _world.Levels.Count; l++)
+                if (Surface(x, y, l) is float s && MathF.Abs(s - z) < off)
+                    (best, off) = (l, MathF.Abs(s - z));
+            return best;
         }
 
         private bool Walkable(int x, int y, int level)

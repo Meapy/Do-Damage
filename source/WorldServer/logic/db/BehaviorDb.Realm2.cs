@@ -75,57 +75,14 @@ namespace WorldServer.logic
             R2Mob("Potion of Dexterity"))
         .Init("R2 Cube Overseer",
             new State(
+                // its marks fall on a square's corners
+                new BombPattern(4, new[] { 4.2 }, 1.3, 85, 0xFF8D4FE0, new Cooldown(3600, 600), startAngle: 45, turn: 45, delayMs: 1100, coolDownOffset: 1500),
                 R2Keep(0.6, 6),
                 new Shoot(11, 4, shootAngle: 90, fixedAngle: 45, rotateAngle: 15, coolDown: 1100),
                 new Shoot(11, predictive: 0.5, coolDown: 1500),
                 new Spawn("R2 Cubelet", maxChildren: 3, initialSpawn: 0, coolDown: 7000, givesNoXp: false)
                 ),
             R2Mob("Potion of Wisdom"))
-        .Init("R2 Tesseract",
-            new State(
-                new State("Spin",
-                    new Prioritize(new StayCloseToSpawn(0.4, 10), new Wander(0.3)),
-                    new Shoot(14, 4, shootAngle: 90, projectileIndex: 0, fixedAngle: 0, rotateAngle: 9, coolDown: 250),
-                    new Shoot(12, 3, shootAngle: 14, projectileIndex: 2, predictive: 0.4, coolDown: 1400),
-                    new TimedTransition(7000, "Fold"),
-                    new HpLessTransition(0.35, "Unfold")
-                    ),
-                new State("Fold",
-                    new Flash(0x8D4FE0, 0.3, 4),
-                    new Prioritize(new Follow(1.0, 12, 2), new Wander(0.4)),
-                    new Shoot(12, 12, projectileIndex: 1, coolDown: 1000),
-                    new Spawn("R2 Prism Sentinel", maxChildren: 2, initialSpawn: 0, coolDown: 10000, givesNoXp: false),
-                    new TimedTransition(4000, "Spin"),
-                    new HpLessTransition(0.35, "Unfold")
-                    ),
-                new State("Unfold",
-                    new Taunt("THE FOURTH SIDE OPENS!"),
-                    new Prioritize(new Follow(0.9, 12, 4), new Wander(0.4)),
-                    new Shoot(14, 4, shootAngle: 90, projectileIndex: 0, fixedAngle: 0, rotateAngle: 13, coolDown: 200),
-                    new Shoot(14, 4, shootAngle: 90, projectileIndex: 0, fixedAngle: 45, rotateAngle: -13, coolDown: 200),
-                    new Shoot(12, 5, shootAngle: 12, projectileIndex: 2, predictive: 0.5, coolDown: 1100),
-                    new Shoot(12, 10, projectileIndex: 1, coolDown: 2600)
-                    ),
-                new DropPortalOnDeath("Mad Lab Portal", 0.3)
-                ),
-            R2Quest("Potion of Wisdom", "Potion of Dexterity"))
-        .Init("R2 Hypercube Warden",
-            new State(
-                new State("Guard",
-                    R2Walk(0.7, 11, 4),
-                    new Shoot(10, 3, shootAngle: 20, projectileIndex: 0, coolDown: 1300),
-                    new Shoot(12, 2, shootAngle: 8, projectileIndex: 1, predictive: 0.7, coolDown: 700),
-                    new TimedTransition(5000, "Ram")
-                    ),
-                new State("Ram",
-                    new Flash(0x5FC6E0, 0.25, 3),
-                    new Charge(2.4, 11, coolDown: 1200),
-                    new Shoot(10, 8, projectileIndex: 0, coolDown: 900),
-                    new TimedTransition(3000, "Guard")
-                    ),
-                new DropPortalOnDeath("Mad Lab Portal", 0.3)
-                ),
-            R2Quest("Potion of Dexterity", "Potion of Wisdom"))
         // ---------------------------------------------------------------- the Watching Dark
         .Init("R2 Floating Eye",
             new State(
@@ -142,6 +99,8 @@ namespace WorldServer.logic
             R2Mob("Potion of Attack"))
         .Init("R2 Gazer",
             new State(
+                // where it stares goes dark
+                new BombPattern(1, new[] { 0.0 }, 1.8, 70, 0xFFB030E0, new Cooldown(4200, 800), delayMs: 1100, effect: ConditionEffectIndex.Darkness, effectMs: 2500, coolDownOffset: 1500, aimed: true),
                 R2Walk(0.6, 10, 6),
                 new Shoot(12, 5, shootAngle: 72, projectileIndex: 0, predictive: 0.5, coolDown: 900),
                 new Shoot(10, projectileIndex: 1, predictive: 1, coolDown: 3000),
@@ -154,43 +113,6 @@ namespace WorldServer.logic
                 new Shoot(9, 3, shootAngle: 25, projectileIndex: 1, coolDown: 2600)
                 ),
             R2Mob("Potion of Attack"))
-        .Init("R2 Eye of the Pentagram",
-            new State(
-                new State("Watch",
-                    new Prioritize(new StayCloseToSpawn(0.4, 10), new Wander(0.25)),
-                    new Shoot(14, 5, shootAngle: 72, projectileIndex: 0, fixedAngle: 0, rotateAngle: 7, coolDown: 300),
-                    new Shoot(10, projectileIndex: 2, predictive: 0.7, coolDown: 800),
-                    new TimedTransition(6000, "Stare"),
-                    new HpLessTransition(0.4, "Bleed")
-                    ),
-                new State("Stare",
-                    new Flash(0xFF4030, 0.4, 3),
-                    new Shoot(14, 3, shootAngle: 10, projectileIndex: 1, predictive: 0.5, coolDown: 1200),
-                    new Shoot(12, 10, projectileIndex: 0, coolDown: 1500),
-                    new Spawn("R2 Eye Swarmer", maxChildren: 4, initialSpawn: 0, coolDown: 4000, givesNoXp: false),
-                    new TimedTransition(4500, "Watch"),
-                    new HpLessTransition(0.4, "Bleed")
-                    ),
-                new State("Bleed",
-                    new Taunt("I SEE ALL OF YOU."),
-                    new Prioritize(new Follow(0.6, 12, 5), new Wander(0.3)),
-                    new Shoot(14, 5, shootAngle: 72, projectileIndex: 0, fixedAngle: 0, rotateAngle: 11, coolDown: 220),
-                    new Shoot(14, 5, shootAngle: 72, projectileIndex: 0, fixedAngle: 36, rotateAngle: -11, coolDown: 220),
-                    new Shoot(10, 2, shootAngle: 8, projectileIndex: 2, predictive: 0.8, coolDown: 600),
-                    new Shoot(12, projectileIndex: 1, predictive: 0.5, coolDown: 2500)
-                    ),
-                new DropPortalOnDeath("Cursed Library Portal", 0.3)
-                ),
-            R2Quest("Potion of Attack", "Potion of Wisdom"))
-        .Init("R2 Elder Watcher",
-            new State(
-                R2Walk(0.5, 11, 6),
-                new Shoot(13, 6, shootAngle: 60, projectileIndex: 0, rotateAngle: 10, predictive: 0.3, coolDown: 800),
-                new Shoot(11, projectileIndex: 1, predictive: 1, coolDown: 3500),
-                new Spawn("R2 Floating Eye", maxChildren: 3, initialSpawn: 0, coolDown: 8000, givesNoXp: false),
-                new DropPortalOnDeath("Cursed Library Portal", 0.3)
-                ),
-            R2Quest("Potion of Wisdom", "Potion of Attack"))
         // ---------------------------------------------------------------- the Lost Lands
         .Init("R2 Lost Sentry",
             new State(
@@ -222,54 +144,13 @@ namespace WorldServer.logic
             R2Mob("Potion of Vitality"))
         .Init("R2 Ruin Golem",
             new State(
+                // every so often it stamps, and the flagstones jump round it
+                new BombPattern(6, new[] { 3.2 }, 1.3, 90, 0xFF5AD0D8, new Cooldown(4600, 800), turn: 30, delayMs: 1100, coolDownOffset: 2000),
                 R2Walk(0.4, 9, 2),
                 new Shoot(10, 6, shootAngle: 60, coolDown: 1800),
                 new Shoot(10, 2, shootAngle: 10, predictive: 0.4, coolDown: 1200)
                 ),
             R2Mob("Potion of Defense"))
-        .Init("R2 Sentry Captain",
-            new State(
-                new State("Drill",
-                    R2Walk(0.8, 12, 3),
-                    new Shoot(4, 3, shootAngle: 30, projectileIndex: 0, coolDown: 600),
-                    new Shoot(12, 5, shootAngle: 15, projectileIndex: 2, predictive: 0.6, coolDown: 1300),
-                    new TimedTransition(5000, "Formation")
-                    ),
-                new State("Formation",
-                    new Taunt("Sentries, to me!"),
-                    new Flash(0x5AA6B8, 0.3, 4),
-                    new Shoot(12, 12, projectileIndex: 1, coolDown: 900),
-                    new Spawn("R2 Lost Sentry", maxChildren: 3, initialSpawn: 0, coolDown: 9000, givesNoXp: false),
-                    new TimedTransition(3500, "Drill")
-                    ),
-                new DropPortalOnDeath("Haunted Cemetery Portal", 0.3)
-                ),
-            R2Quest("Potion of Defense", "Potion of Vitality"))
-        .Init("R2 Forgotten Warlord",
-            new State(
-                new State("Advance",
-                    R2Walk(0.6, 12, 4),
-                    new Shoot(13, 3, shootAngle: 20, projectileIndex: 0, predictive: 0.4, coolDown: 900),
-                    new Shoot(8, 5, shootAngle: 24, projectileIndex: 1, coolDown: 1600),
-                    new TimedTransition(6000, "Whirl"),
-                    new HpLessTransition(0.35, "Last Stand")
-                    ),
-                new State("Whirl",
-                    new Prioritize(new Follow(1.2, 12, 1), new Wander(0.5)),
-                    new Shoot(10, 8, projectileIndex: 1, rotateAngle: 22, coolDown: 450),
-                    new TimedTransition(3000, "Advance"),
-                    new HpLessTransition(0.35, "Last Stand")
-                    ),
-                new State("Last Stand",
-                    new Taunt("The lands forget. I DO NOT."),
-                    new Prioritize(new Follow(0.9, 12, 3), new Wander(0.5)),
-                    new Shoot(13, 10, projectileIndex: 0, rotateAngle: 9, coolDown: 600),
-                    new Shoot(8, 5, shootAngle: 24, projectileIndex: 1, coolDown: 1100),
-                    new Spawn("R2 Lost Sentry", maxChildren: 2, initialSpawn: 0, coolDown: 12000, givesNoXp: false)
-                    ),
-                new DropPortalOnDeath("Haunted Cemetery Portal", 0.3)
-                ),
-            R2Quest("Potion of Vitality", "Potion of Defense"))
         // ---------------------------------------------------------------- the Tidepools
         .Init("R2 Hermit Brute",
             new State(
@@ -300,44 +181,12 @@ namespace WorldServer.logic
             R2Mob("Potion of Defense"))
         .Init("R2 Kelp Lurker",
             new State(
+                // its weed takes hold of the ground round it
+                new BombPattern(5, new[] { 2.6 }, 1.3, 70, 0xFF38B878, new Cooldown(4200, 800), turn: 36, delayMs: 1100, effect: ConditionEffectIndex.Slowed, effectMs: 1500, coolDownOffset: 1500),
                 R2Keep(0.6, 5),
                 new Shoot(11, 3, shootAngle: 35, predictive: 0.3, coolDown: 1500)
                 ),
             R2Mob("Potion of Vitality"))
-        .Init("R2 Shellback Champion",
-            new State(
-                new State("Shell",
-                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
-                    R2Walk(0.4, 12, 3),
-                    new Shoot(12, 8, projectileIndex: 0, rotateAngle: 12, coolDown: 700),
-                    new TimedTransition(5000, "Out")
-                    ),
-                new State("Out",
-                    new Flash(0xE07858, 0.3, 3),
-                    new Prioritize(new Follow(1.0, 12, 2), new Wander(0.4)),
-                    new Shoot(12, 3, shootAngle: 14, projectileIndex: 1, predictive: 0.6, coolDown: 600),
-                    new Shoot(12, 12, projectileIndex: 0, coolDown: 1600),
-                    new TimedTransition(4500, "Shell")
-                    ),
-                new DropPortalOnDeath("Beachzone Portal", 0.3)
-                ),
-            R2Quest("Potion of Defense", "Potion of Vitality"))
-        .Init("R2 Ancient Snapper",
-            new State(
-                new State("Circle",
-                    new Prioritize(new StayCloseToSpawn(0.9, 12), new Orbit(0.9, 6, 12), new Wander(0.5)),
-                    new Shoot(12, 2, shootAngle: 40, projectileIndex: 0, predictive: 0.5, coolDown: 900),
-                    new Shoot(12, 5, shootAngle: 72, projectileIndex: 1, rotateAngle: 18, coolDown: 1300),
-                    new TimedTransition(5000, "Snap")
-                    ),
-                new State("Snap",
-                    new Charge(2.8, 12, coolDown: 900),
-                    new Shoot(8, 6, shootAngle: 60, projectileIndex: 0, coolDown: 700),
-                    new TimedTransition(2400, "Circle")
-                    ),
-                new DropPortalOnDeath("Beachzone Portal", 0.3)
-                ),
-            R2Quest("Potion of Vitality", "Potion of Defense"))
         // ---------------------------------------------------------------- the Wreck Coast
         .Init("R2 Drowned Buccaneer",
             new State(
@@ -355,6 +204,8 @@ namespace WorldServer.logic
             R2Mob("Potion of Speed"))
         .Init("R2 Bone Gunner",
             new State(
+                // a powder keg, thrown over arm
+                new Grenade(1.8, 90, 9, coolDown: new Cooldown(3800, 800), color: 0xFFFF9030, coolDownOffset: 1200),
                 R2Keep(0.6, 7),
                 new Shoot(12, predictive: 0.8, coolDown: 1400),
                 new Grenade(2.5, 110, 8, coolDown: 3000, color: 0x3a3a3a)
@@ -377,50 +228,6 @@ namespace WorldServer.logic
                 new Shoot(9, 3, shootAngle: 12, projectileIndex: 1, fixedAngle: 270, coolDown: 3200, coolDownOffset: 800)
                 ),
             R2Mob("Potion of Dexterity"))
-        .Init("R2 Phantom Quartermaster",
-            new State(
-                new State("Orders",
-                    R2Keep(0.7, 6),
-                    new Shoot(13, 4, shootAngle: 12, projectileIndex: 0, predictive: 0.5, coolDown: 1000),
-                    new Spawn("R2 Drowned Buccaneer", maxChildren: 3, initialSpawn: 0, coolDown: 8000, givesNoXp: false),
-                    new TimedTransition(5000, "Broadside")
-                    ),
-                new State("Broadside",
-                    new Taunt("Fire the cannons!"),
-                    new Shoot(13, 3, shootAngle: 30, projectileIndex: 1, predictive: 0.4, coolDown: 700),
-                    new Grenade(3, 140, 9, coolDown: 1200, color: 0x3a3a3a),
-                    new Spawn("R2 Spectral Gull", maxChildren: 4, initialSpawn: 0, coolDown: 2500, givesNoXp: false),
-                    new TimedTransition(3500, "Orders")
-                    ),
-                new DropPortalOnDeath("Pirate Cave Portal", 0.3)
-                ),
-            R2Quest("Potion of Dexterity", "Potion of Speed"))
-        .Init("R2 Abyssal Kraken",
-            new State(
-                new State("Lurk",
-                    new Prioritize(new StayCloseToSpawn(0.4, 8), new Wander(0.2)),
-                    new Shoot(13, 8, projectileIndex: 1, fixedAngle: 0, rotateAngle: 8, coolDown: 450),
-                    new Shoot(13, 2, shootAngle: 20, projectileIndex: 0, predictive: 0.4, coolDown: 1200),
-                    new TimedTransition(6000, "Rise"),
-                    new HpLessTransition(0.4, "Frenzy")
-                    ),
-                new State("Rise",
-                    new Flash(0x3AC080, 0.3, 4),
-                    new Prioritize(new Follow(0.8, 12, 3), new Wander(0.3)),
-                    new Shoot(13, 16, projectileIndex: 1, coolDown: 1000),
-                    new TimedTransition(3500, "Lurk"),
-                    new HpLessTransition(0.4, "Frenzy")
-                    ),
-                new State("Frenzy",
-                    new Taunt("The deep takes everything back."),
-                    new Prioritize(new Follow(0.7, 12, 3), new Wander(0.3)),
-                    new Shoot(13, 8, projectileIndex: 1, fixedAngle: 0, rotateAngle: 12, coolDown: 350),
-                    new Shoot(13, 8, projectileIndex: 1, fixedAngle: 22, rotateAngle: -12, coolDown: 350),
-                    new Shoot(13, 3, shootAngle: 15, projectileIndex: 0, predictive: 0.5, coolDown: 1000)
-                    ),
-                new DropPortalOnDeath("Pirate Cave Portal", 0.3)
-                ),
-            R2Quest("Potion of Speed", "Potion of Dexterity", new ItemLoot("Abyssal Krakenling Generator", 0.0025)))
         // ---------------------------------------------------------------- the Sunken Tombs
         .Init("R2 Scarab",
             new State(
@@ -452,43 +259,11 @@ namespace WorldServer.logic
             R2Mob("Potion of Speed"))
         .Init("R2 Sun Obelisk",
             new State(
+                // a sundial's hand of marks goes round it
+                new BombPattern(2, new[] { 2.0, 3.8, 5.6 }, 1.1, 85, 0xFFF8B030, 1600, turn: 25, delayMs: 1200),
                 new Shoot(11, 4, shootAngle: 90, fixedAngle: 0, rotateAngle: 10, coolDown: 400)
                 ),
             R2Mob("Potion of Vitality"))
-        .Init("R2 Tomb Sentinel",
-            new State(
-                new State("Rays",
-                    new Prioritize(new StayCloseToSpawn(0.5, 10), new Follow(0.5, 12, 5), new Wander(0.3)),
-                    new Shoot(14, 4, shootAngle: 90, projectileIndex: 0, fixedAngle: 0, rotateAngle: 8, coolDown: 300),
-                    new Shoot(12, 3, shootAngle: 10, projectileIndex: 1, predictive: 0.6, coolDown: 1000),
-                    new TimedTransition(7000, "Judgement")
-                    ),
-                new State("Judgement",
-                    new Taunt("Who disturbs the tomb?"),
-                    new Flash(0xD8A020, 0.3, 5),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
-                    new Shoot(14, 16, projectileIndex: 0, coolDown: 800),
-                    new Spawn("R2 Scarab", maxChildren: 5, initialSpawn: 0, coolDown: 3000, givesNoXp: false),
-                    new TimedTransition(3200, "Rays")
-                    ),
-                new DropPortalOnDeath("Ancient Ruins Portal", 0.3)
-                ),
-            R2Quest("Potion of Vitality", "Potion of Speed"))
-        .Init("R2 Sand Scourge",
-            new State(
-                new State("Coil",
-                    new Prioritize(new StayCloseToSpawn(1.0, 14), new Orbit(1.0, 7, 12), new Wander(0.6)),
-                    new Shoot(12, 6, shootAngle: 10, projectileIndex: 0, predictive: 0.3, coolDown: 900),
-                    new TimedTransition(5000, "Strike")
-                    ),
-                new State("Strike",
-                    new Charge(2.6, 12, coolDown: 800),
-                    new Shoot(9, 3, shootAngle: 30, projectileIndex: 1, coolDown: 700),
-                    new TimedTransition(2500, "Coil")
-                    ),
-                new DropPortalOnDeath("Ancient Ruins Portal", 0.3)
-                ),
-            R2Quest("Potion of Speed", "Potion of Vitality"))
         // ---------------------------------------------------------------- the Bonefields
         .Init("R2 Bone Flayer",
             new State(
@@ -511,53 +286,14 @@ namespace WorldServer.logic
             R2Mob("Potion of Defense"))
         .Init("R2 Shrine Cultist",
             new State(
+                // mends the flayers it prays for
+                new HealEntity(7, "R2 Bone Flayer", 60, 2000),
                 R2Keep(0.6, 6),
                 new Shoot(11, 3, shootAngle: 25, predictive: 0.3, coolDown: 1300),
                 new Grenade(2, 90, 7, coolDown: 3200, color: 0xE06010),
                 new HealGroup(8, "Realm 2 skull", coolDown: 4000, healAmount: 300)
                 ),
             R2Mob("Potion of Attack"))
-        .Init("R2 Shrine Keeper",
-            new State(
-                new State("Rite",
-                    R2Keep(0.5, 6),
-                    new Shoot(13, 5, shootAngle: 15, projectileIndex: 0, predictive: 0.4, coolDown: 1100),
-                    new Shoot(12, 6, shootAngle: 60, projectileIndex: 1, rotateAngle: 12, coolDown: 700),
-                    new Spawn("R2 Skull Wisp", maxChildren: 4, initialSpawn: 0, coolDown: 6000, givesNoXp: false),
-                    new TimedTransition(6000, "Pyre"),
-                    new HpLessTransition(0.3, "Ascend")
-                    ),
-                new State("Pyre",
-                    new Flash(0xFFC040, 0.25, 6),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Grenade(3, 150, 10, coolDown: 600, color: 0xE06010, scatter: 3),
-                    new TimedTransition(2000, "Rite")
-                    ),
-                new State("Ascend",
-                    new Taunt("The shrine wants more bones!"),
-                    new Prioritize(new Follow(0.7, 12, 4), new Wander(0.4)),
-                    new Shoot(13, 8, projectileIndex: 1, rotateAngle: 15, coolDown: 400),
-                    new Shoot(13, 5, shootAngle: 12, projectileIndex: 0, predictive: 0.5, coolDown: 900),
-                    new Grenade(3, 150, 10, coolDown: 2500, color: 0xE06010)
-                    ),
-                new DropPortalOnDeath("Undead Lair Portal", 0.3)
-                ),
-            R2Quest("Potion of Attack", "Potion of Defense"))
-        .Init("R2 Marrow Fiend",
-            new State(
-                new State("Stalk",
-                    R2Walk(0.8, 12, 3),
-                    new Shoot(11, 4, shootAngle: 12, projectileIndex: 0, coolDown: 900),
-                    new TimedTransition(4000, "Rend")
-                    ),
-                new State("Rend",
-                    new Charge(2.6, 11, coolDown: 700),
-                    new Shoot(7, 10, projectileIndex: 1, coolDown: 800),
-                    new TimedTransition(2500, "Stalk")
-                    ),
-                new DropPortalOnDeath("Undead Lair Portal", 0.3)
-                ),
-            R2Quest("Potion of Defense", "Potion of Attack"))
         // ---------------------------------------------------------------- the Jade Garden
         .Init("R2 Komainu",
             new State(
@@ -581,6 +317,8 @@ namespace WorldServer.logic
             R2Mob("Potion of Speed"))
         .Init("R2 Kitsune Spirit",
             new State(
+                // a fox is never quite where it was
+                new ThiefBlink(new Cooldown(5000, 1500), 3, 6, 14, 9),
                 R2Keep(1.0, 6),
                 new Shoot(11, 3, shootAngle: 40, projectileIndex: 0, rotateAngle: 20, coolDown: 700),
                 new Shoot(11, projectileIndex: 1, predictive: 0.7, coolDown: 1200)
@@ -593,44 +331,6 @@ namespace WorldServer.logic
                 new Shoot(9, 6, shootAngle: 60, rotateAngle: 10, coolDown: 1000)
                 ),
             R2Mob("Potion of Wisdom", new ItemLoot("Lantern Wisp Generator", 0.00125)))
-        .Init("R2 Oni Warlord",
-            new State(
-                new State("Rage",
-                    R2Walk(0.9, 12, 2),
-                    new Shoot(12, 5, shootAngle: 12, projectileIndex: 0, predictive: 0.3, coolDown: 800),
-                    new Shoot(6, 4, shootAngle: 30, projectileIndex: 1, coolDown: 1200),
-                    new TimedTransition(5000, "Storm")
-                    ),
-                new State("Storm",
-                    new Taunt("RAAAARGH!"),
-                    new Flash(0xFF5A6A, 0.2, 6),
-                    new Prioritize(new Follow(1.4, 12, 1), new Wander(0.6)),
-                    new Shoot(10, 10, projectileIndex: 0, rotateAngle: 18, coolDown: 500),
-                    new TimedTransition(3000, "Rage")
-                    ),
-                new DropPortalOnDeath("Magic Woods Portal", 0.3),
-                // the realm's jungle temples (and their Great Coil Snakes) aren't in Realm 2
-                new DropPortalOnDeath("Forbidden Jungle Portal", 0.25, xAdjustment: 2)
-                ),
-            R2Quest("Potion of Speed", "Potion of Wisdom", new ItemLoot("Oni Warlord Generator", 0.00125)))
-        .Init("R2 Jade Golem",
-            new State(
-                new State("Stand",
-                    R2Walk(0.35, 11, 3),
-                    new Shoot(13, 10, projectileIndex: 0, rotateAngle: 6, coolDown: 1000),
-                    new Shoot(11, 3, shootAngle: 15, projectileIndex: 1, predictive: 0.5, coolDown: 900),
-                    new TimedTransition(6000, "Harden")
-                    ),
-                new State("Harden",
-                    new Flash(0x90F0C0, 0.3, 4),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
-                    new Shoot(13, 20, projectileIndex: 0, coolDown: 1200),
-                    new Spawn("R2 Lantern Wisp", maxChildren: 3, initialSpawn: 0, coolDown: 2000, givesNoXp: false),
-                    new TimedTransition(3000, "Stand")
-                    ),
-                new DropPortalOnDeath("Magic Woods Portal", 0.3)
-                ),
-            R2Quest("Potion of Wisdom", "Potion of Speed", new ItemLoot("Jade Golem Generator", 0.00125)))
         // ---------------------------------------------------------------- the Dragon's Roost
         .Init("R2 Drakeling",
             new State(
@@ -657,6 +357,8 @@ namespace WorldServer.logic
         // comes close, then it snaps awake and gives chase
         .Init("R2 Obsidian Golem",
             new State(
+                // cracks run out from its feet
+                new BombPattern(4, new[] { 2.0, 3.6, 5.2 }, 1.1, 90, 0xFFFF6010, new Cooldown(4800, 800), turn: 45, delayMs: 1200, coolDownOffset: 2000),
                 new State("Lurk",
                     new PlayerWithinTransition(4, "Snap")
                     ),
@@ -668,50 +370,6 @@ namespace WorldServer.logic
                     )
                 ),
             R2Mob("Potion of Defense"))
-        .Init("R2 Wyrm Matriarch",
-            new State(
-                new State("Soar",
-                    new Prioritize(new StayCloseToSpawn(0.9, 12), new Orbit(0.9, 7, 13), new Wander(0.5)),
-                    new Shoot(13, 3, shootAngle: 20, projectileIndex: 0, predictive: 0.4, coolDown: 1000),
-                    new Shoot(13, 6, shootAngle: 60, projectileIndex: 1, rotateAngle: 14, coolDown: 600),
-                    new TimedTransition(6000, "Breath"),
-                    new HpLessTransition(0.35, "Inferno")
-                    ),
-                new State("Breath",
-                    new Flash(0xFF7010, 0.25, 5),
-                    new Prioritize(new Follow(0.6, 12, 5), new Wander(0.3)),
-                    new Shoot(12, 7, shootAngle: 9, projectileIndex: 0, predictive: 0.3, coolDown: 400),
-                    new Spawn("R2 Drakeling", maxChildren: 3, initialSpawn: 0, coolDown: 6000, givesNoXp: false),
-                    new TimedTransition(3000, "Soar"),
-                    new HpLessTransition(0.35, "Inferno")
-                    ),
-                new State("Inferno",
-                    new Taunt("My brood will feast on ashes!"),
-                    new Prioritize(new Orbit(1.1, 5, 13), new Wander(0.5)),
-                    new Shoot(13, 8, projectileIndex: 1, rotateAngle: 16, coolDown: 400),
-                    new Shoot(13, 5, shootAngle: 12, projectileIndex: 0, predictive: 0.4, coolDown: 900),
-                    new Grenade(3, 140, 9, coolDown: 2000, color: 0xFF7010)
-                    ),
-                new DropPortalOnDeath("Treasure Cave Portal", 0.3)
-                ),
-            R2Quest("Potion of Attack", "Potion of Dexterity", new ItemLoot("Ember Matriarch Generator", 0.0025)))
-        .Init("R2 Elder Drake",
-            new State(
-                new State("Prowl",
-                    R2Walk(0.6, 12, 4),
-                    new Shoot(12, 3, shootAngle: 25, projectileIndex: 0, coolDown: 1000),
-                    new Shoot(12, 2, shootAngle: 10, projectileIndex: 1, predictive: 0.6, coolDown: 800),
-                    new TimedTransition(5000, "Roar")
-                    ),
-                new State("Roar",
-                    new Taunt("Grrraaah!"),
-                    new Shoot(12, 12, projectileIndex: 0, coolDown: 900),
-                    new Spawn("R2 Drakeling", maxChildren: 2, initialSpawn: 0, coolDown: 9000, givesNoXp: false),
-                    new TimedTransition(2500, "Prowl")
-                    ),
-                new DropPortalOnDeath("Treasure Cave Portal", 0.3)
-                ),
-            R2Quest("Potion of Dexterity", "Potion of Attack"))
         // ---------------------------------------------------------------- the Forgotten Kingdom
         .Init("R2 Shattered Knight",
             new State(
@@ -729,6 +387,8 @@ namespace WorldServer.logic
             R2Mob("Potion of Wisdom"))
         .Init("R2 Stone Gargoyle",
             new State(
+                // it comes down hard
+                new Starfall(Starfall.Area.Host, 9, 2.4, 95, new Cooldown(4800, 800), color: 0xFF7090B8, fillMs: 1200, coolDownOffset: 2000),
                 new State("Perch",
                     new Prioritize(new StayCloseToSpawn(0.5, 10), new Wander(0.2)),
                     new Shoot(10, 2, shootAngle: 15, coolDown: 1200),
@@ -748,52 +408,6 @@ namespace WorldServer.logic
                 new Shoot(11, 8, projectileIndex: 0, rotateAngle: 12, coolDown: 1400)
                 ),
             R2Mob("Potion of Wisdom"))
-        .Init("R2 Forgotten Archmage",
-            new State(
-                new State("Weave",
-                    R2Keep(0.6, 7),
-                    new Shoot(14, 3, shootAngle: 120, projectileIndex: 0, rotateAngle: 11, coolDown: 200),
-                    new Shoot(12, 2, shootAngle: 10, projectileIndex: 1, predictive: 0.6, coolDown: 1400),
-                    new Spawn("R2 Soul Lantern", maxChildren: 3, initialSpawn: 0, coolDown: 6000, givesNoXp: false),
-                    new TimedTransition(6000, "Blink"),
-                    new HpLessTransition(0.35, "Unravel")
-                    ),
-                new State("Blink",
-                    new Flash(0xB898F0, 0.2, 4),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
-                    new Prioritize(new Follow(1.6, 12, 6), new Wander(0.8)),
-                    new Shoot(12, 10, projectileIndex: 0, coolDown: 700),
-                    new TimedTransition(1800, "Weave")
-                    ),
-                new State("Unravel",
-                    new Taunt("Remember the kingdom... in pieces!"),
-                    new Prioritize(new Follow(0.6, 12, 5), new Wander(0.4)),
-                    new Shoot(14, 3, shootAngle: 120, projectileIndex: 0, rotateAngle: 14, coolDown: 160),
-                    new Shoot(14, 3, shootAngle: 120, projectileIndex: 0, fixedAngle: 60, rotateAngle: -14, coolDown: 160),
-                    new Shoot(12, 3, shootAngle: 12, projectileIndex: 1, predictive: 0.5, coolDown: 1600)
-                    ),
-                new DropPortalOnDeath("Manor of the Immortals Portal", 0.3)
-                ),
-            R2Quest("Potion of Wisdom", "Potion of Defense"))
-        .Init("R2 King's Champion",
-            new State(
-                new State("Duel",
-                    R2Walk(0.8, 12, 2),
-                    new Shoot(8, 5, shootAngle: 20, projectileIndex: 0, coolDown: 1000),
-                    new Shoot(4, 3, shootAngle: 15, projectileIndex: 1, coolDown: 500),
-                    new TimedTransition(5000, "Rally")
-                    ),
-                new State("Rally",
-                    new Taunt("For the Forgotten King!"),
-                    new Flash(0xFFD24A, 0.3, 4),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
-                    new Shoot(12, 16, projectileIndex: 0, coolDown: 1100),
-                    new Spawn("R2 Shattered Knight", maxChildren: 2, initialSpawn: 0, coolDown: 10000, givesNoXp: false),
-                    new TimedTransition(3000, "Duel")
-                    ),
-                new DropPortalOnDeath("Manor of the Immortals Portal", 0.3)
-                ),
-            R2Quest("Potion of Defense", "Potion of Wisdom"))
         // ---------------------------------------------------------------- the Honey Meadow
         .Init("R2 Worker Bee",
             new State(
@@ -818,6 +432,8 @@ namespace WorldServer.logic
             R2Mob("Potion of Dexterity"))
         .Init("R2 Honey Slime",
             new State(
+                // spits honey that sticks
+                new BombPattern(1, new[] { 0.0 }, 1.6, 60, 0xFFFFC040, new Cooldown(3800, 800), delayMs: 1100, effect: ConditionEffectIndex.Slowed, effectMs: 1800, coolDownOffset: 1200, aimed: true),
                 R2Walk(0.4, 8, 2),
                 new Shoot(9, 5, shootAngle: 72, coolDown: 1600),
                 new Spawn("R2 Pollen Sprite", maxChildren: 2, initialSpawn: 0, coolDown: 8000, givesNoXp: false)
@@ -830,50 +446,6 @@ namespace WorldServer.logic
                 new Shoot(9, 4, shootAngle: 90, rotateAngle: 25, coolDown: 900)
                 ),
             R2Mob("Potion of Dexterity"))
-        .Init("R2 Royal Guard Bee",
-            new State(
-                new State("Patrol",
-                    new Prioritize(new StayCloseToSpawn(1.0, 12), new Orbit(1.0, 6, 12), new Wander(0.6)),
-                    new Shoot(12, 2, shootAngle: 30, projectileIndex: 0, predictive: 0.4, coolDown: 1100),
-                    new Shoot(10, 5, shootAngle: 10, projectileIndex: 1, coolDown: 800),
-                    new TimedTransition(5000, "Defend")
-                    ),
-                new State("Defend",
-                    new Flash(0xF8C030, 0.25, 5),
-                    new Charge(2.5, 12, coolDown: 900),
-                    new Shoot(10, 8, projectileIndex: 0, coolDown: 1000),
-                    new Spawn("R2 Worker Bee", maxChildren: 4, initialSpawn: 0, coolDown: 5000, givesNoXp: false),
-                    new TimedTransition(3500, "Patrol")
-                    ),
-                new DropPortalOnDeath("Forest Maze Portal", 0.3)
-                ),
-            R2Quest("Potion of Speed", "Potion of Dexterity"))
-        .Init("R2 Hornet Queen",
-            new State(
-                new State("Court",
-                    new Prioritize(new StayCloseToSpawn(0.7, 10), new Orbit(0.7, 5, 12), new Wander(0.4)),
-                    new Shoot(13, 3, shootAngle: 120, projectileIndex: 0, rotateAngle: 13, coolDown: 500),
-                    new Shoot(11, 4, shootAngle: 10, projectileIndex: 1, predictive: 0.5, coolDown: 900),
-                    new Spawn("R2 Hornet Drone", maxChildren: 3, initialSpawn: 0, coolDown: 7000, givesNoXp: false),
-                    new TimedTransition(6000, "Swarm"),
-                    new HpLessTransition(0.35, "Fury")
-                    ),
-                new State("Swarm",
-                    new Taunt("Bzzzz... protect your queen!"),
-                    new Shoot(13, 12, projectileIndex: 1, coolDown: 600),
-                    new Spawn("R2 Worker Bee", maxChildren: 6, initialSpawn: 0, coolDown: 1500, givesNoXp: false),
-                    new TimedTransition(3000, "Court"),
-                    new HpLessTransition(0.35, "Fury")
-                    ),
-                new State("Fury",
-                    new Flash(0xE04020, 0.3, 4),
-                    new Prioritize(new Follow(1.0, 12, 3), new Wander(0.5)),
-                    new Shoot(13, 3, shootAngle: 120, projectileIndex: 0, rotateAngle: 17, coolDown: 350),
-                    new Shoot(11, 6, shootAngle: 10, projectileIndex: 1, predictive: 0.5, coolDown: 700)
-                    ),
-                new DropPortalOnDeath("Forest Maze Portal", 0.3)
-                ),
-            R2Quest("Potion of Dexterity", "Potion of Speed"))
         ;
     }
 }

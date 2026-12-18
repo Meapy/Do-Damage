@@ -187,6 +187,9 @@ struct App {
     holds: Vec<(KeyCode, i32)>,
     holds_from: Option<i32>,
     last_scripted: Option<KeyCode>,
+    /// `--cast <ms>`: how often the --hold script also uses the ability, and the last beat it did.
+    cast_every: Option<i32>,
+    cast_beat: i32,
     walk_to: Option<(f64, f64)>,
     /// The points after it (`--walk-to x,y;x,y`).
     walk_more: Vec<(f64, f64)>,
@@ -628,8 +631,15 @@ fn look_arg() -> Option<(bool, bool)> {
     Some((value == "glow" || all, value == "vivid" || all))
 }
 
-fn look(glow: bool, vivid: bool) -> bsk_render::Look {
-    bsk_render::Look { glow: if glow { 1.0 } else { 0.0 }, vivid: if vivid { 1.0 } else { 0.0 } }
+/// `--brightness <percent>`: the world's brightness for this run, as `--look`.
+fn brightness_arg() -> Option<f32> {
+    let args: Vec<String> = std::env::args().collect();
+    let value = args.iter().position(|a| a == "--brightness").and_then(|i| args.get(i + 1))?;
+    value.parse::<f32>().ok().map(|p| (p / 100.0).clamp(options::BRIGHT_MIN, options::BRIGHT_MAX))
+}
+
+fn look(glow: bool, vivid: bool, bright: f32) -> bsk_render::Look {
+    bsk_render::Look { glow: if glow { 1.0 } else { 0.0 }, vivid: if vivid { 1.0 } else { 0.0 }, bright }
 }
 
 /// A chat line being typed, starting from `text` (TextBox's limit: 128 characters).
@@ -1046,7 +1056,7 @@ fn nearest_enemy_angle(world: &bsk_world::World, data: &bsk_data::GameData) -> O
     world
         .objects
         .values()
-        .filter(|o| !o.dead && data.objects.get(&o.object_type).is_some_and(|d| d.enemy))
+        .filter(|o| touch::hittable(o, data))
         .map(|o| (o.x - me.x, o.y - me.y))
         .min_by(|a, b| a.0.hypot(a.1).total_cmp(&b.0.hypot(b.1)))
         .map(|(dx, dy)| dy.atan2(dx))
@@ -3190,6 +3200,14 @@ impl App {
             }
             self.last_scripted = scripted;
         }
+        // `--cast <ms>`: the ability on a beat while the --hold script runs, so it can be cast walking
+        if let (Some(every), Some(from), Some(_)) = (self.cast_every, self.holds_from, scripted) {
+            let beat = (now - from) / every;
+            if beat != self.cast_beat {
+                self.cast_beat = beat;
+                self.pressed.extend(self.settings.key(options::Bind::Ability));
+            }
+        }
         let pressed = std::mem::take(&mut self.pressed);
         let scripted_fire = self.scripted_key(now) == Some(KeyCode::F23);
         let wants_fire_scripted = self.autofire || scripted_fire;
@@ -3201,7 +3219,7 @@ impl App {
         let Loaded { renderer, sprites, data, redrawer, fonts, text, .. } = &mut **loaded;
         renderer.set_vsync(!(self.settings.unlock_fps || self.bench.is_some()));
         let (glow, vivid) = look_arg().unwrap_or((self.settings.glow, self.settings.vivid));
-        renderer.set_look(look(glow, vivid));
+        renderer.set_look(look(glow, vivid, brightness_arg().unwrap_or(self.settings.brightness)));
         // HDR: SDR white where Windows puts it, and the glow up to twice as bright again.
         let hdr = self.settings.hdr.then(|| bsk_render::Hdr { paper: self.hdr_paper.unwrap_or(1.0), headroom: 2.0 });
         renderer.set_hdr(hdr);
@@ -4240,13 +4258,15 @@ impl App {
                 // every 1.5 s; Kheperu's whole end, 309, every 6 s, and its pop, 310, every 3 s; the
                 // Duat's gear's, 311 to 317, each once through: the seal's heart every 6.5 s, the
                 // wall rising, struck and falling every 3.5 s, the others every 2.5 or 3 s; the
-                // Azure Tempest Seal's whole storm, 322, every 5 s, its arc and clap every 1.5 s)
+                // Azure Tempest Seal's whole storm, 322, every 5 s, its arc and clap every 1.5 s; the
+                // newer realm lines' items, 327 to 329, each once through)
                 let every = match *kind {
                     243 | 305 => 4000,
                     304 | 306..=308 => 1500,
                     309 => 6000,
                     310 => 3000,
-                    312 => 6500,
+                    312 | 327 => 6500,
+                    328 | 329 => 4000,
                     313..=315 => 3500,
                     316 => 3000,
                     311 | 317 => 2500,
@@ -4302,6 +4322,7 @@ impl App {
         let mut fire = None;
         let mut ability_at = None;
         let mut ability_release = None;
+        let mut aim_at = None;
         let mut ping = None;
         // Pings wait while a window has the mouse.
         let windows_open = self.game_menu
@@ -4386,6 +4407,12 @@ impl App {
                         if unstable && fire.is_some() {
                             fire = Some(wild(1) * std::f64::consts::TAU);
                         }
+                        // the way we aim, for what a Blademaster's next cut would be
+                        aim_at = if touch_on {
+                            self.touch.fire_angle().or(self.touch.last_aim).map(|a| game.camera_angle + a)
+                        } else {
+                            Some(game.camera_angle + (mouse.1 - camera.cy).atan2(mouse.0 - camera.cx))
+                        };
                         if ability {
                             let (mx, my) = if unstable {
                                 (camera.cx + wild(2) * 600.0 - 300.0, camera.cy + wild(3) * 600.0 - 325.0)
@@ -4620,6 +4647,7 @@ impl App {
             if let Some(angle) = fire {
                 game.shoot(now, angle, data);
             }
+            game.aim_blades(aim_at, data);
             if let Some((x, y, angle)) = ability_at {
                 game.use_ability(now, x, y, angle, data);
             }
@@ -4862,7 +4890,7 @@ impl App {
             }
             // `--look compare`: the same frame again with the look off, beside it.
             if std::env::args().any(|a| a == "compare") {
-                renderer.set_look(look(false, false));
+                renderer.set_look(look(false, false, 1.0));
                 renderer.capture_next_frame();
                 let _ = renderer.present(0x000000);
                 if let Some(plain) = renderer.take_capture() {
@@ -5244,6 +5272,8 @@ fn main() {
         cursor_hidden: false,
         clicks: Vec::new(),
         map_colors: Default::default(),
+        cast_every: text_arg("--cast").and_then(|v| v.parse().ok()).filter(|&ms: &i32| ms > 0),
+        cast_beat: 0,
         walk_to: walk_to_arg().first().copied(),
         walk_more: walk_to_arg().into_iter().skip(1).collect(),
         mouse: mouse_arg().unwrap_or((0.0, 0.0)),

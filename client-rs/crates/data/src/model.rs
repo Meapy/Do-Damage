@@ -27,7 +27,8 @@ pub fn twinkle(turn: u8, time: i32) -> f32 {
 
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Model {
-    /// Position (x, y, z) and texture coordinate (u, v) of each distinct `v/vt` pair.
+    /// Position (x, y, z) and texture coordinate (u, v) of each distinct corner: `v/vt` pairs
+    /// naming the same position and coordinate are one (generated models repeat them per face).
     pub vertices: Vec<([f64; 3], [f64; 2])>,
     pub faces: Vec<ModelFace>,
 }
@@ -67,6 +68,9 @@ impl Model {
             }
         }
         let mut model = Model::default();
+        // each key's corner, the same position and coordinate kept once
+        let mut corner_of: Vec<usize> = Vec::with_capacity(keys.len());
+        let mut seen: std::collections::HashMap<[u64; 5], usize> = std::collections::HashMap::new();
         for key in &keys {
             let mut parts = key.split('/');
             let vi: usize = parts.next().unwrap_or("").parse().map_err(|_| format!("bad face vertex {key}"))?;
@@ -78,10 +82,15 @@ impl Model {
                 }
                 None => [0.0, 0.0],
             };
-            model.vertices.push((pos, uv));
+            let bits = [pos[0].to_bits(), pos[1].to_bits(), pos[2].to_bits(), uv[0].to_bits(), uv[1].to_bits()];
+            let at = *seen.entry(bits).or_insert_with(|| {
+                model.vertices.push((pos, uv));
+                model.vertices.len() - 1
+            });
+            corner_of.push(at);
         }
         for (keys, mtl) in faces {
-            let indices = keys.iter().map(|k| key_index[k]).collect();
+            let indices = keys.iter().map(|k| corner_of[key_index[k]]).collect();
             let textured = mtl.as_ref().is_none_or(|m| !m.starts_with("Solid"));
             let glow = mtl.as_ref().is_some_and(|m| m.starts_with("Glow"));
             let twinkle = mtl.as_ref().and_then(|m| m.strip_prefix("GlowTwinkle")).and_then(|n| n.parse::<u8>().ok()).map(|n| n % 4);

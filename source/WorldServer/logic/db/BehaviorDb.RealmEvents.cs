@@ -557,6 +557,8 @@ namespace WorldServer.logic
             R2Mob("Potion of Speed"))
         .Init("R2 Bazaar Bruiser",
             new State(
+                // brings both fists down where you stand
+                new BombPattern(1, new[] { 0.0 }, 2.0, 95, 0xFFD8A020, new Cooldown(4200, 800), delayMs: 1100, coolDownOffset: 1800, maxRange: 6, aimed: true),
                 R2Walk(0.6, 10, 2),
                 new Shoot(9, 3, shootAngle: 25, coolDown: 1500),
                 new Shoot(9, 8, shootAngle: 45, fixedAngle: 0, coolDown: 3000, coolDownOffset: 1500)
@@ -570,51 +572,6 @@ namespace WorldServer.logic
                 new Shoot(9, 1, predictive: 0.5, coolDown: 1000)
                 ),
             R2Mob("Potion of Speed"))
-        .Init("R2 Bandit King",
-            new State(
-                new State("Hold",
-                    R2Walk(0.7, 11, 4),
-                    new Shoot(11, 3, shootAngle: 12, projectileIndex: 0, predictive: 0.5, coolDown: 900),
-                    new Shoot(11, 6, shootAngle: 60, projectileIndex: 1, fixedAngle: 0, rotateAngle: 15, coolDown: 600),
-                    new Spawn("R2 Cutpurse", maxChildren: 2, initialSpawn: 0, coolDown: 12000, givesNoXp: false),
-                    new TimedTransition(5000, "Raid"),
-                    new HpLessTransition(0.3, "Desperate")
-                    ),
-                new State("Raid",
-                    new Taunt(0.5, "Stand and deliver!", "Your gold or your life!"),
-                    new Flash(0xD8A020, 0.25, 3),
-                    new Charge(2.6, 11, coolDown: 900),
-                    new Shoot(8, 8, shootAngle: 45, projectileIndex: 0, coolDown: 700),
-                    new TimedTransition(2500, "Hold")
-                    ),
-                new State("Desperate",
-                    new Taunt("You'll not take my crown!"),
-                    new Prioritize(new Follow(1.0, 12, 2), new Wander(0.4)),
-                    new Shoot(11, 4, shootAngle: 10, projectileIndex: 0, predictive: 0.6, coolDown: 600),
-                    new Shoot(11, 8, shootAngle: 45, projectileIndex: 1, fixedAngle: 0, rotateAngle: 13, coolDown: 450)
-                    ),
-                new DropPortalOnDeath("Pirate Cave Portal", 0.3)
-                ),
-            R2Quest("Potion of Speed", "Potion of Dexterity"))
-        .Init("R2 Gilded Effigy",
-            new State(
-                new State("Watch",
-                    new Prioritize(new StayCloseToSpawn(0.4, 10), new Wander(0.3)),
-                    new Shoot(13, 4, shootAngle: 90, projectileIndex: 1, fixedAngle: 0, rotateAngle: 10, coolDown: 300),
-                    new Shoot(12, 2, shootAngle: 14, projectileIndex: 0, predictive: 0.4, coolDown: 1500),
-                    new TimedTransition(6000, "Judge")
-                    ),
-                new State("Judge",
-                    new Taunt(0.5, "Your greed is weighed... and found wanting."),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
-                    new Flash(0xF8D860, 0.3, 4),
-                    new Shoot(13, 16, projectileIndex: 0, coolDown: 1200),
-                    new Starfall(Starfall.Area.Players, 13, 2.5, 110, new Cooldown(1400, 300), color: 0xFFFFD24A),
-                    new TimedTransition(4000, "Watch")
-                    ),
-                new DropPortalOnDeath("Pirate Cave Portal", 0.3)
-                ),
-            R2Quest("Potion of Dexterity", "Potion of Speed"))
 
         // ================================================================ the Starfall Crater
         .Init("R2 Star Mote",
@@ -649,47 +606,13 @@ namespace WorldServer.logic
             R2Mob("Potion of Attack"))
         .Init("R2 Void Watcher",
             new State(
+                // calls small stars down
+                new Starfall(Starfall.Area.Players, 10, 1.6, 85, new Cooldown(3600, 900), color: 0xFFC8A0FF, fillMs: 1200, coolDownOffset: 1200),
                 new Prioritize(new StayCloseToSpawn(0.6, 16), new Orbit(0.6, 6, 11), new Wander(0.4)),
                 new Shoot(11, 3, shootAngle: 14, projectileIndex: 0, predictive: 0.4, coolDown: 1100),
                 new Shoot(11, 6, shootAngle: 60, projectileIndex: 1, fixedAngle: 0, rotateAngle: 20, coolDown: 1800)
                 ),
             R2Mob("Potion of Attack"))
-        .Init("R2 Star Prism",
-            new State(
-                new State("Refract",
-                    new Prioritize(new StayCloseToSpawn(0.5, 10), new Orbit(0.5, 4, 12), new Wander(0.3)),
-                    new Shoot(14, 3, shootAngle: 120, projectileIndex: 0, fixedAngle: 0, rotateAngle: 14, coolDown: 280),
-                    new Shoot(12, 4, shootAngle: 10, projectileIndex: 1, predictive: 0.5, coolDown: 1100),
-                    new TimedTransition(6000, "Shatter"),
-                    new HpLessTransition(0.3, "Shatter")
-                    ),
-                new State("Shatter",
-                    new Flash(0xEFFCFF, 0.2, 6),
-                    new Shoot(14, 24, projectileIndex: 0, coolDown: 900),
-                    new Spawn("R2 Star Mote", maxChildren: 4, initialSpawn: 0, coolDown: 5000, givesNoXp: false),
-                    new TimedTransition(3000, "Refract")
-                    ),
-                new DropPortalOnDeath("Ice Cave Portal", 0.3)
-                ),
-            R2Quest("Potion of Wisdom", "Potion of Attack"))
-        .Init("R2 Comet Wraith",
-            new State(
-                new State("Circle",
-                    new Prioritize(new StayCloseToSpawn(0.9, 12), new Swirl(0.9, 6, 12), new Wander(0.4)),
-                    new Shoot(12, 3, shootAngle: 15, projectileIndex: 0, predictive: 0.5, coolDown: 1000),
-                    new Shoot(12, 2, shootAngle: 180, projectileIndex: 1, fixedAngle: 0, rotateAngle: 19, coolDown: 250),
-                    new TimedTransition(5000, "Streak")
-                    ),
-                new State("Streak",
-                    new Taunt(0.4, "Burn across the sky with me!"),
-                    new Charge(3.0, 13, coolDown: 800),
-                    new Starfall(Starfall.Area.Players, 12, 2, 100, new Cooldown(800, 200), color: 0xFFFFB040),
-                    new Shoot(8, 6, shootAngle: 60, projectileIndex: 1, coolDown: 600),
-                    new TimedTransition(2500, "Circle")
-                    ),
-                new DropPortalOnDeath("Ice Cave Portal", 0.3)
-                ),
-            R2Quest("Potion of Attack", "Potion of Wisdom"))
 
         // ================================================================ the Blightwood
         .Init("R2 Spore Puff",
@@ -722,48 +645,13 @@ namespace WorldServer.logic
             R2Mob("Potion of Defense"))
         .Init("R2 Blight Webspinner",
             new State(
+                // lays three webs at once
+                new BombPattern(3, new[] { 2.8 }, 1.5, 60, 0xFF8AE040, new Cooldown(4200, 800), turn: 40, delayMs: 1100, effect: ConditionEffectIndex.Slowed, effectMs: 1800, coolDownOffset: 1200),
                 R2Keep(0.9, 6),
                 new Shoot(10, 3, shootAngle: 16, predictive: 0.4, coolDown: 1200),
                 new Grenade(2.5, 70, 9, coolDown: 3500, effect: ConditionEffectIndex.Slowed, effectDuration: 2000, color: 0xFF8AE040)
                 ),
             R2Mob("Potion of Defense"))
-        .Init("R2 Mycelial Horror",
-            new State(
-                new State("Spread",
-                    new Prioritize(new StayCloseToSpawn(0.4, 10), new Wander(0.3)),
-                    new Shoot(13, 5, shootAngle: 72, projectileIndex: 1, fixedAngle: 0, rotateAngle: 11, coolDown: 600),
-                    new Shoot(12, 3, shootAngle: 14, projectileIndex: 0, predictive: 0.4, coolDown: 1300),
-                    new Spawn("R2 Spore Puff", maxChildren: 3, initialSpawn: 0, coolDown: 8000, givesNoXp: false),
-                    new TimedTransition(6000, "Bloom")
-                    ),
-                new State("Bloom",
-                    new Taunt(0.4, "We are many. We are one. We are everywhere."),
-                    new Flash(0x8AE040, 0.25, 6),
-                    new Shoot(13, 20, projectileIndex: 1, coolDown: 1100),
-                    new Starfall(Starfall.Area.Players, 13, 3, 90, new Cooldown(1500, 300), color: 0xFF8AE040,
-                        effect: ConditionEffectIndex.Sick, effectMs: 2500),
-                    new TimedTransition(3500, "Spread")
-                    ),
-                new DropPortalOnDeath("Toxic Sewers Portal", 0.3)
-                ),
-            R2Quest("Potion of Vitality", "Potion of Defense"))
-        .Init("R2 Rotcap Elder",
-            new State(
-                new State("Brood",
-                    R2Walk(0.5, 11, 3),
-                    new Shoot(12, 3, shootAngle: 30, projectileIndex: 0, predictive: 0.3, coolDown: 1200),
-                    new Shoot(12, 8, shootAngle: 45, projectileIndex: 1, fixedAngle: 0, rotateAngle: 22, coolDown: 1600),
-                    new TimedTransition(5000, "Slam")
-                    ),
-                new State("Slam",
-                    new Taunt(0.4, "Return to the soil!"),
-                    new Charge(2.0, 10, coolDown: 1000),
-                    new Shoot(6, 12, projectileIndex: 0, coolDown: 900),
-                    new TimedTransition(3000, "Brood")
-                    ),
-                new DropPortalOnDeath("Toxic Sewers Portal", 0.3)
-                ),
-            R2Quest("Potion of Defense", "Potion of Vitality"))
 
         // ================================================================ the Frozen Barrow
         .Init("R2 Ice Mite",
@@ -783,6 +671,8 @@ namespace WorldServer.logic
             R2Mob("Potion of Defense"))
         .Init("R2 Rime Wraith",
             new State(
+                // rime spreads from under it
+                new BombPattern(6, new[] { 1.8, 3.6 }, 1.0, 75, 0xFF78C8E8, new Cooldown(5000, 900), turn: 30, delayMs: 1200, coolDownOffset: 1800),
                 new Prioritize(new StayCloseToSpawn(0.7, 16), new Orbit(0.7, 5, 11, speedVariance: 0.2, radiusVariance: 0.6), new Wander(0.35)),
                 new Shoot(10, 2, shootAngle: 18, predictive: 0.4, coolDown: 1200)
                 ),
@@ -800,57 +690,7 @@ namespace WorldServer.logic
                     new TimedTransition(900, "Stalk")
                     )
                 ),
-            R2Mob("Potion of Speed"))
-        .Init("R2 Barrow Colossus",
-            new State(
-                new State("Guard",
-                    R2Walk(0.4, 12, 3),
-                    new Shoot(13, 3, shootAngle: 16, projectileIndex: 0, predictive: 0.3, coolDown: 2000),
-                    new Shoot(0, 12, shootAngle: 30, projectileIndex: 1, fixedAngle: 0, rotateAngle: 15, coolDown: 2600),
-                    new TimedTransition(6000, "Slam"),
-                    new HpLessTransition(0.3, "Calving")
-                    ),
-                new State("Slam",
-                    new Taunt(0.4, "The barrow holds. I hold it."),
-                    new Flash(0x9AB4D4, 0.2, 4),
-                    new Shoot(0, 3, shootAngle: 120, projectileIndex: 1, fixedAngle: 0, rotateAngle: 13, coolDown: 450),
-                    new Grenade(3, 150, 10, coolDown: 1600, color: 0xFF9AB4D4),
-                    new TimedTransition(4000, "Guard"),
-                    new HpLessTransition(0.3, "Calving")
-                    ),
-                new State("Calving",
-                    new Taunt("The glacier breaks. Let it bury you!"),
-                    new ConditionEffectBehavior(ConditionEffectIndex.Armored),
-                    new Prioritize(new StayCloseToSpawn(0.5, 10), new Follow(0.45, 12, 2)),
-                    new Shoot(13, 5, shootAngle: 12, projectileIndex: 0, predictive: 0.3, coolDown: 1700),
-                    new Shoot(0, 3, shootAngle: 120, projectileIndex: 1, fixedAngle: 0, rotateAngle: 13, coolDown: 400),
-                    new Spawn("R2 Barrow Mummy", maxChildren: 2, initialSpawn: 0, coolDown: 999999, givesNoXp: false)
-                    ),
-                new DropPortalOnDeath("Ice Cave Portal", 0.3)
-                ),
-            R2Quest("Potion of Defense", "Potion of Vitality"))
-        .Init("R2 Frostfang Packmother",
-            new State(
-                new State("Circle",
-                    new Prioritize(new StayCloseToSpawn(0.8, 12), new Orbit(0.8, 5, 13), new Wander(0.4)),
-                    new Shoot(12, 3, shootAngle: 14, projectileIndex: 1, predictive: 0.4, coolDown: 1300),
-                    new TimedTransition(3500, "Pounce")
-                    ),
-                new State("Pounce",
-                    new Flash(0x9FE8FF, 0.15, 3),
-                    new Charge(2.4, 12, coolDown: 3000),
-                    new Shoot(3, 4, shootAngle: 18, projectileIndex: 0, coolDown: 400),
-                    new TimedTransition(1100, "Howl")
-                    ),
-                new State("Howl",
-                    new Taunt(0.3, "*a howl that rattles the ice*"),
-                    new Shoot(0, 12, shootAngle: 30, projectileIndex: 1, fixedAngle: 0, coolDown: 9999),
-                    new Spawn("R2 Frostfang Wolf", maxChildren: 2, initialSpawn: 0, coolDown: 12000, givesNoXp: false),
-                    new TimedTransition(900, "Circle")
-                    ),
-                new DropPortalOnDeath("Ice Cave Portal", 0.3)
-                ),
-            R2Quest("Potion of Speed", "Potion of Dexterity"));
+            R2Mob("Potion of Speed"));
 
         // keeps away from players, inside its patch: the Gilded Thief and its decoys
         private static Prioritize ThiefRun(double speed, double distance) =>

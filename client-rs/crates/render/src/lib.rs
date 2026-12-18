@@ -135,18 +135,27 @@ pub enum ScreenFilter {
     Spirit(f32),
 }
 
-/// How the world looks over what the art draws (Options, Graphics): 0 is off.
-#[derive(Debug, Clone, Copy, PartialEq, Default)]
+/// How the world looks over what the art draws (Options, Graphics).
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Look {
-    /// A glow round bright colours (bloom), and how strong.
+    /// A glow round bright colours (bloom), and how strong (0: off).
     pub glow: f32,
-    /// Livelier colours (vibrance, a little contrast) and darker edges.
+    /// Livelier colours (vibrance, a little contrast) and darker edges (0: off).
     pub vivid: f32,
+    /// How bright the world is (1: as drawn). Below, everything dims alike; above, the darks
+    /// lift and white stays white.
+    pub bright: f32,
+}
+
+impl Default for Look {
+    fn default() -> Self {
+        Look { glow: 0.0, vivid: 0.0, bright: 1.0 }
+    }
 }
 
 impl Look {
     fn on(&self) -> bool {
-        self.glow > 0.0 || self.vivid > 0.0
+        self.glow > 0.0 || self.vivid > 0.0 || self.bright != 1.0
     }
 }
 
@@ -161,7 +170,8 @@ struct PostParams {
     vivid: f32,
     paper: f32,
     headroom: f32,
-    _pad: [f32; 2],
+    bright: f32,
+    _pad: f32,
 }
 
 /// HDR output: SDR white in scRGB units (1.0 is 80 nits) and how many times brighter than that
@@ -897,7 +907,7 @@ impl Renderer {
         let (paper, headroom) = self.hdr.map_or((0.0, 0.0), |h| (h.paper, h.headroom));
         // Without the world (the menus) there's nothing to glow.
         let glow = if self.split.is_some() { self.look.glow } else { 0.0 };
-        let params = PostParams { mode, radius, texel, dir: [0.0; 2], glow, vivid: self.look.vivid, paper, headroom, _pad: [0.0; 2] };
+        let params = PostParams { mode, radius, texel, dir: [0.0; 2], glow, vivid: self.look.vivid, paper, headroom, bright: self.look.bright, _pad: 0.0 };
         self.queue.write_buffer(&self.post_params, 0, bytemuck::bytes_of(&params));
         // With HDR the frame goes to `frame` first, then through `fs_hdr` to the screen.
         let target = match (&self.offscreen, self.hdr) {

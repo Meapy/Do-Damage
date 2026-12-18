@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Shared.database.character.inventory;
@@ -34,7 +34,7 @@ namespace WorldServer.core.objects
             ShellTeal = 0xFF80E0D0, BoneWhite = 0xFFE8E0C8, BrandRed = 0xFFFF4030, JadeGreen = 0xFF50E090,
             GarnetRed = 0xFFD02848, ScaleRed = 0xFFE05030, SentryCyan = 0xFF60F0FF, HoneyGold = 0xFFFFC830,
             StarWhite = 0xFFFFF4C0, SporeGreen = 0xFF9AD040, RimeBlue = 0xFFB8E8FF, NightBlue = 0xFF7868D8,
-            StoneViolet = 0xFFA496EC;
+            StoneViolet = 0xFFA496EC, CureGreen = 0xFF96E250, LanternOrange = 0xFFFF9828, TitanBlue = 0xFF5AC8FF;
 
         // each line's colour, by its core: the Realmforge's sparks and its materials' flight
         private static readonly Dictionary<string, uint> LineColors = new Dictionary<string, uint>
@@ -44,6 +44,7 @@ namespace WorldServer.core.objects
             ["Shrine Ember"] = 0xFFFF9A40, ["Jade Sliver"] = JadeGreen, ["Dragon Scale"] = ScaleRed,
             ["Sentry Core"] = SentryCyan, ["Royal Honeycomb"] = HoneyGold, ["Gilded Coin"] = CoinGold,
             ["Starborn Fragment"] = StarWhite, ["Blight Spore"] = SporeGreen, ["Rime Crystal"] = RimeBlue,
+            ["Plague Phial"] = CureGreen, ["Grinning Seed"] = LanternOrange, ["Kaiju Scute"] = TitanBlue,
         };
 
         public static uint LineColor(RealmLine line) =>
@@ -56,6 +57,7 @@ namespace WorldServer.core.objects
             Cubes = 81, Tesseract = 82, Eye = 83, Guard = 84, Field = 85, Haunt = 86, Gunner = 87, Sand = 88,
             Coin = 89, TidePull = 90, Bone = 91, Jade = 92, Scales = 93, Breath = 94, Sentry = 95, Bees = 96,
             Jelly = 97, Star = 98, Night = 99, Spore = 100, Frost = 101, Forge = 102, Loot = 103,
+            Cure = 127, Lantern = 128, Titan = 129,
         }
 
         // on: the object it follows or flies to; at: where it is (or starts); kind: what it is (the
@@ -346,6 +348,7 @@ namespace WorldServer.core.objects
         private readonly Dictionary<int, long> _barrowUntil = new Dictionary<int, long>();
         private readonly Dictionary<int, int> _blight = new Dictionary<int, int>();
         private int _starfalls;
+        private int _bashes;
 
         // the ability was used, at pos (after its effects)
         private void RealmAbility(Item item, Position pos, ref TickTime time)
@@ -409,6 +412,17 @@ namespace WorldServer.core.objects
                 // the wings' lances call down stars
                 case "Starfall":
                     _starfalls = awake ? 3 : 2;
+                    break;
+                // every third bash the light climbs the plates and the beam goes the way of the bash
+                case "AtomicBreath":
+                    if (++_bashes % 3 != 0)
+                        break;
+                    AtomicBreath(MathF.Atan2(pos.Y - Y, pos.X - X),
+                        Bonded((awake ? 1300 : 900) * RealmLines.AbilityPercent(r.Temper) / 100));
+                    break;
+                // the ground breaks round the Knight, further out each time
+                case "Aftershock":
+                    Aftershock(awake ? 3 : 2, Bonded(150 * RealmLines.AbilityPercent(r.Temper) / 100));
                     break;
                 // the night folds round the Vaelith for as long as the wings do
                 case "LongNight":
@@ -863,6 +877,173 @@ namespace WorldServer.core.objects
                 _barrowUntil.Clear();
             p.TimedStatBoost(21, Bonded(RealmAwakened(1) ? 8 : 5), 3000);
             RealmFx(RealmLook.Frost, p, PosOf(p), 0.6f, RimeBlue, 3000);
+        }
+
+        // ---- the Flask of the Last Cure (Player.UseItem.cs, AEPoisonGrenade) ----
+
+        // the glass breaks where the flask landed, on either of the line's flasks, then the form's part
+        private void RealmFlaskLands(Item item, Position at, float radius)
+        {
+            if (World == null || RealmLines.OfItem(item.ObjectId)?.Core != "Plague Phial")
+                return;
+            RealmFx(RealmLook.Cure, this, at, radius, CureGreen);
+            if (Inventory[1] != item)
+                return;
+            var awake = RealmAwakened(1);
+            switch (RealmPower(1))
+            {
+                // the enemies it landed on go through its side effects, one after another
+                case "SideEffects":
+                    var sick = EnemiesNear(at.X, at.Y, radius);
+                    var stage = BondedMs(2000);
+                    for (var n = 0; n < (awake ? 3 : 2); n++)
+                    {
+                        var which = n;
+                        After(n * stage, (w, t) =>
+                        {
+                            foreach (var e in sick)
+                            {
+                                if (e.Dead || e.World != w)
+                                    continue;
+                                e.ApplyConditionEffect(which switch
+                                {
+                                    0 => ConditionEffectIndex.Slowed,
+                                    1 => ConditionEffectIndex.Exposed,
+                                    _ => ConditionEffectIndex.Curse,
+                                }, stage);
+                                e.DamageCounter?.DebuffedBy(this, stage);
+                                RealmFx(RealmLook.Cure, e, PosOf(e), 0.7f, CureGreen, stage, 1 + 4 * which);
+                            }
+                        });
+                    }
+                    break;
+                // the cure pools where it landed and heals whoever stands in it
+                case "BedsideManner":
+                    const float pool = 3;
+                    var ms = awake ? 6000 : 4000;
+                    var heal = Bonded(40);
+                    RealmFx(RealmLook.Cure, this, at, pool, CureGreen, ms, 2);
+                    for (var n = 1; n <= ms / 500; n++)
+                        After(n * 500, (w, t) =>
+                        {
+                            if (Dead)
+                                return;
+                            foreach (var p in w.Players.Values)
+                                if (!p.Dead && p.DistTo(at.X, at.Y) <= pool)
+                                    ActivateHealHp(p, heal, false, this);
+                        });
+                    break;
+            }
+        }
+
+        // ---- the Jack-o'-Lantern Trap (Trap.cs) ----
+
+        // what a trap of this item's does beyond a trap's: either of the line's is a lantern that
+        // grins till it springs, and the Realmforged one plays its form
+        private void RealmTrap(Item item, Trap trap)
+        {
+            if (RealmLines.OfItem(item.ObjectId)?.Core != "Grinning Seed")
+                return;
+            trap.Color = LanternOrange;
+            trap.Landed = () =>
+            {
+                if (World != null && World == trap.World)
+                    RealmFx(RealmLook.Lantern, trap, PosOf(trap), trap.Radius, LanternOrange, 10000);
+            };
+            trap.Sprung = (at, caught) =>
+            {
+                if (World == null || World != trap.World)
+                    return;
+                RealmFx(RealmLook.Lantern, trap, at, trap.Radius, LanternOrange, 0, 1);
+                if (Inventory[1] != item)
+                    return;
+                var awake = RealmAwakened(1);
+                switch (RealmPower(1))
+                {
+                    // the face lights up where it stood, and it bursts again
+                    case "Trick":
+                        var damage = Bonded(300 * RealmLines.AbilityPercent(Realm(1)?.Temper ?? 0) / 100);
+                        for (var n = 0; n < (awake ? 2 : 1); n++)
+                            After(n * 1000, (w, t) =>
+                            {
+                                RealmFx(RealmLook.Lantern, this, at, trap.Radius, LanternOrange, 1000, 2);
+                                After(1000, (w2, t2) =>
+                                {
+                                    if (Dead)
+                                        return;
+                                    RealmFx(RealmLook.Lantern, this, at, trap.Radius, LanternOrange, 0, 3);
+                                    foreach (var e in EnemiesNear(at.X, at.Y, trap.Radius))
+                                        RelicDamage(e, damage, ref t2, true);
+                                });
+                            });
+                        break;
+                    // a sweet to every player near for each enemy caught
+                    case "Treat":
+                        var sweets = Math.Min(caught, awake ? 8 : 5);
+                        if (sweets == 0)
+                            break;
+                        foreach (var p in World.Players.Values)
+                        {
+                            if (p.Dead || p.DistTo(at.X, at.Y) > 8)
+                                continue;
+                            var to = p;
+                            var fly = FlightMs(at, PosOf(p), 350);
+                            RealmFx(RealmLook.Lantern, p, at, 0, LanternOrange, fly, 4 + 8 * sweets);
+                            After(fly, (w, t) =>
+                            {
+                                if (to.Dead || to.World != w)
+                                    return;
+                                ActivateHealHp(to, Bonded(20 * sweets), false, this);
+                                ActivateHealMp(to, Bonded(5 * sweets), false, this);
+                            });
+                        }
+                        break;
+                }
+            };
+        }
+
+        // ---- the Titan's Backplate ----
+
+        // light climbs the plates, then the beam: 10 tiles the way of the bash, 1.2 to either side
+        private void AtomicBreath(float aim, int damage)
+        {
+            const float reach = 10, half = 1.2f;
+            const int charge = 450;
+            RealmFx(RealmLook.Titan, this, Here, 1, TitanBlue, charge);
+            After(charge, (w, t) =>
+            {
+                if (Dead)
+                    return;
+                var from = Here;
+                var end = new Position(from.X + MathF.Cos(aim) * reach, from.Y + MathF.Sin(aim) * reach);
+                RealmFx(RealmLook.Titan, this, from, reach, TitanBlue, 600, 1 + 4 * Degrees(aim));
+                foreach (var e in EnemiesNear((from.X + end.X) / 2, (from.Y + end.Y) / 2, reach / 2 + half))
+                    if (TidePearl.OnWay(from.X, from.Y, end.X, end.Y, e.X, e.Y, half, out _))
+                        RelicDamage(e, damage, ref t, true);
+            });
+        }
+
+        // the ground breaking round where the Knight bashed: 3.5 tiles, then 5.5, then 7.5
+        private void Aftershock(int shocks, int damage)
+        {
+            var at = Here;
+            for (var n = 0; n < shocks; n++)
+            {
+                var radius = 3.5f + 2 * n;
+                var stage = n;
+                After(250 + n * 400, (w, t) =>
+                {
+                    if (Dead)
+                        return;
+                    RealmFx(RealmLook.Titan, this, at, radius, TitanBlue, 700, 2 + 4 * stage);
+                    foreach (var e in EnemiesNear(at.X, at.Y, radius))
+                    {
+                        RelicDamage(e, damage, ref t, false);
+                        if (!e.Dead)
+                            e.ApplyConditionEffect(ConditionEffectIndex.Slowed, BondedMs(2000));
+                    }
+                });
+            }
         }
 
         // ---- the Chronicle ----

@@ -114,12 +114,11 @@ namespace WorldServer.core.worlds
                 {
                     Threads.Add(world.Id, new RootWorldThread(this, world));
                 }
-                GameServer.WorldManager.Nexus.PortalMonitor.AddPortal(world);
                 return world;
             });
         }
 
-        /// <summary>The Nexus's own Realm 2 (RealmPortalMonitor), built on a pool thread like a realm, its portal beside the realms'.</summary>
+        /// <summary>The Nexus's own Realm 2 (RealmPortalMonitor), built on a pool thread like a realm, with its portal in the Nexus.</summary>
         public void CreateNewRealm2Async(string name, Action<World> failed, RealmSnapshot restore = null)
         {
             var worldResource = GameServer.Resources.GameData.GetWorld("Realm 2");
@@ -266,6 +265,16 @@ namespace WorldServer.core.worlds
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == TombWorld.Name:
                     world = new TombWorld(GameServer, nextId, worldResource, parent);
                     break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName is DraconisWorld.Name or DraconisWorld.WyvernName
+                    or DraconisWorld.ElderName or DraconisWorld.ElderWyvernName:
+                    world = new DraconisWorld(GameServer, nextId, worldResource, parent);
+                    break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName == InterregnumWorld.Name:
+                    world = new InterregnumWorld(GameServer, nextId, worldResource, parent);
+                    break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName is BeachzoneWorld.Name or BeachzoneWorld.ElderName:
+                    world = new BeachzoneWorld(GameServer, nextId, worldResource, parent);
+                    break;
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == CursedLibraryWorld.Name:
                     world = new CursedLibraryWorld(GameServer, nextId, worldResource, parent);
                     break;
@@ -324,6 +333,8 @@ namespace WorldServer.core.worlds
             // portal never leads to a world that's gone (and the Nexus opens a new Realm 2)
             if (world is RealmWorld { HasNexusPortal: true })
                 Nexus?.PortalMonitor.RemovePortal(world.Id);
+            if (world is RealmWorld { ListedInNexus: true, Closed: false })
+                Nexus?.PortalMonitor.RealmGone(world);
 
             if (world is RealmWorld or NexusWorld)
             {

@@ -112,6 +112,7 @@ namespace WorldServer.core.net.handlers
                 //    }
                 //}
 
+                player.BladeMove(newX - player.X, newY - player.Y);
                 player.Move(newX, newY);
                 player.GlyphMove();
                 player.MovedForAfk();

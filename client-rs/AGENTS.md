@@ -126,6 +126,9 @@ cargo run -p bsk-bot -- --account http://127.0.0.1:8095/api --gateway ws://127.0
 python tools\testclient\iso_stack.py --slot 1 stop
 ```
 
+- `--aim auto` sends `/autoaim`, which is a toggle the account keeps: the next run turns it off (the
+  chat line says which). `/god` heals after each hit but doesn't stop one burst from killing: don't stand
+  on a boss that fires rings (`/empower`, then `/tppos` a few tiles away).
 - `iso_stack.py start` makes Tester (account 1) an admin, so `/dungeon`, `/tq`, `/empower` work;
   with no account 1 in the data (a fresh stack) it says so. Start a client only once the world
   server takes players: port 2052 (plus the slot) listens and its log (`build/iso<N>/ws/ws.out`)
@@ -136,9 +139,11 @@ python tools\testclient\iso_stack.py --slot 1 stop
 - A world server that dies at start with `SocketException (10048)` in `ws.out` found its port
   taken, sometimes by another program's outgoing connection (`netstat -ano` shows the port as a
   local one, ESTABLISHED to some server): stop the slot and start the next one.
-- `/realm` goes into the Nexus's Realm 2, not a classic realm (that's a cavern portal in the
-  Nexus, out of the bot's sight from its spawn). Realm 2 has every realm event as a land: bring
-  one with `/realm2 next <land> [empowered]`, then `/realm2 last` to stand beside its arena, and
+- `/realm` goes into the Nexus's Realm 2, as `/godlands` does, not a classic realm (no portal
+  in the Nexus: `/vault`, `/spawn Realm Portal` and `--enter "Realm Portal"`). Realm 2 has every realm event as a land: bring
+  one with `/realm2 next <land> [empowered]`, then `/realm2 last` to stand beside its arena
+  (`/realmevent ... here` does nothing in there; hold `d` 2.5 s, then `w` 1.3 s, to walk in to its
+  boss), and
   `/smite <radius> <damage>` to wear it down (`/nothing` lines pad `--say` out to wait). It closes
   after 11 lands, so test at most 10 a run.
 - No server is needed for the menu and sign-in screens (`--account http://127.0.0.1:1 --shot ...`)
@@ -166,7 +171,8 @@ logs the server's ping and the gaps between NewTicks. Its flags:
   beside it, or the repository's. It uses the ability it has equipped, and `/give` only drops a
   Soulbound Loot Bag, which the bot doesn't open: to fight with a given item, write it into the
   character's `items` in the stack's own Redis while it's offline (`HGET char.<account>.<char>
-  items`: two bytes a slot, little-endian, slot 1 the ability), then join with `--char <id>`. The
+  items`: two bytes a slot, little-endian, 28 slots, slot 1 the ability; from Python use a socket, as
+  `redis-cli` on Windows turns each 0x0A byte into two, and a wrong length closes the connection at `LOAD`), then join with `--char <id>`. The
   vault's Training Dummy (1,000,000 health, not Invincible) is an enemy too: the bot may fight it
   rather than what you `/spawn`, and it has the most health of anything there. Every class gets
   `ServerPlayerShoot`s, so their count at the end doesn't show a power's own shots: to see one
@@ -211,9 +217,11 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--touch` | Play by touch: the touch controls, the phone layout (a window under 560 pixels tall at 100% scaling), the Touch tab, the window's touches as fingers |
 | `--fingers "down@ms:id:x,y;move@ms:id:x,y;up@ms:id:x,y"` | With `--touch`: fingers on the screen, timed as `--mouse-script` is, at the `--shot` picture's pixels (not `--size`'s) |
 | `--look off\|glow\|vivid\|all` | The glow and colours for this run, whatever the options say |
+| `--brightness <percent>` | The world's brightness for this run (50 to 150), whatever the options say |
 | `--lang <code>` | Use that language for this run |
 | `--walk-to x,y[;x,y...]` | Walk to world positions in turn |
 | `--hold <key>:<ms>` | Hold keys in turn, from the first world joined: `w a s d q e r o z 0 1`-`8 space hp mp`, `f` fires toward `--aim`, `i` toggles autofire, `-` waits |
+| `--cast <ms>` | Use the ability that often while the `--hold` script runs, so it can be cast walking (a Blademaster's cuts follow the walk) |
 | `--aim <degrees>` / `--aim auto` | Where `f` fires, or at the nearest enemy (turns on `/autoaim`, which needs an admin) |
 | `--mouse x,y` | Put the mouse there and ignore the real one: tooltips, aiming |
 | `--mouse-script "down@ms:x,y;move@ms:x,y;up@ms:x,y;right@ms:x,y"` | Mouse steps after joining (also `middle`, `mdown`, `mup` for pings), timed from the first world joined; with `--stay` from the character list, the main menu or a `--screen class:0x...` page instead |
@@ -250,6 +258,9 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   picture is past the end of its sheet, or the sheet isn't in the manifest): after new art, look for
   the monsters themselves in a `--shot`. In `tools/gen_rs_manifest.py` an animated sheet's last two
   sizes are one character's block (56x8 for a row of 8x8), not the whole sheet's.
+- **A `--shot` that opens black** may be 1x1 pixels: the window had no size then (seen when a client
+  started the moment the last one quit). Check the picture's size, leave 5 s between runs and take
+  it again.
 - **Window size changes from run to run** (1280x800 without `--size`; `--size 1280x720` gave
   2560x1369 once and 1024x576 on a scaled display): take a `--shot` first and read `--mouse` and
   `--mouse-script` positions off that run's size, or the aim lands off the floor. An ability aimed

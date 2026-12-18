@@ -51,6 +51,7 @@
         RoyalDecree,
         Judgement,
         DrawGlyph,
+        BladeArts,
         Ballad,
         DeepMaw,
         MonsterToss,

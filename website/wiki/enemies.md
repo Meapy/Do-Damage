@@ -18,3 +18,22 @@ Events appear in the realm and are announced to everyone. Each brings a land of 
 own monsters. Beat enough of them and the realm closes.
 
 {{gen:events}}
+
+## Realm 2's camps
+
+Eleven camps stand in every [Realm 2](endgame.html#realm-2), from the lowlands to the Godlands. Come close
+and one goes on the map and the events list.
+
+{{gen:camps}}
+
+### Waystone guardians
+
+Three [sealed waystones](endgame.html#realm-2) stand in every Realm 2's Godlands, each held by one of these.
+
+{{gen:guardians}}
+
+## The lands' quests
+
+Every event in a [Realm 2](endgame.html#realm-2) brings a land, and two of these live in it, each asleep in its lair.
+
+{{gen:lairs}}

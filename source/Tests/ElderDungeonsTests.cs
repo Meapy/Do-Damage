@@ -43,6 +43,12 @@ namespace Tests
             { "Elder NM Red Dragon God", "Potion of Max Vitality" },
             { "Elder NM Black Dragon God", "Potion of Max Dexterity" },
             { "Elder NM Green Dragon God", "Potion of Max Speed" },
+            { "Elder LOD Nikao the Azure Dragon", "Potion of Max Wisdom" },
+            { "Elder LOD Pyyr the Crimson Dragon", "Potion of Max Vitality" },
+            { "Elder LOD Feargus the Obsidian Dragon", "Potion of Max Dexterity" },
+            { "Elder LOD Limoz the Veridian Dragon", "Potion of Max Speed" },
+            { "Elder Ivory Wyvern", "Potion of Max Life" },
+            { "Elder Ivory Wyvern", "Potion of Max Mana" },
             { "Elder lod Ivory Wyvern", "Potion of Max Life" },
             { "Elder lod Ivory Wyvern", "Potion of Max Mana" },
             { "Elder shtrs Bridge Sentinel", "Potion of Max Defense" },
@@ -67,6 +73,8 @@ namespace Tests
             { "Elder Limon the Sprite God", "Elder Sprite World Key", 0.1 },
             { "Elder Archdemon Malphas", "Elder Abyss Key", 0.01 },
             { "Elder NM Blue Dragon God", "Elder Draconis Key", 0.01 },
+            { "Elder LOD Nikao the Azure Dragon", "Elder Draconis Key", 0.01 },
+            { "Elder Ivory Wyvern", "Elder Ivory Wyvern Key", 0.01 },
             { "Elder Thessal the Mermaid Goddess", "Elder Ocean Trench Key", 0.01 },
             { "Elder Lord Ruthven", "Elder Manor Key", 0.01 },
             { "Elder Mixcoatl the Masked God", "Elder Jungle Key", 0.01 },
@@ -151,6 +159,8 @@ namespace Tests
         [Theory]
         [InlineData("Elder NM Blue Dragon God", "Elder Ivory Wyvern Key")]
         [InlineData("Elder lod Ivory Wyvern", "Elder Draconis Key")]
+        [InlineData("Elder LOD Nikao the Azure Dragon", "Elder Ivory Wyvern Key")]
+        [InlineData("Elder Ivory Wyvern", "Elder Draconis Key")]
         public void ElderDungeonLootDoesNotIncludeAnotherDungeonsKey(string boss, string key)
         {
             Assert.True(Data.Value.Loot.TryGetValue(boss, out var drops), $"{boss} has no loot");

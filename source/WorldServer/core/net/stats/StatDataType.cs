@@ -180,6 +180,9 @@
         // the line may be, the time left), 0 when not, sent to everyone: the Rust client draws the
         // line behind them (particles/glyph.rs); an older client ignores it
         Glyph = 235,
+        // a Blademaster's chain of arts (Player.BladesStat: the arts in it, the jacket's look, the time
+        // left), 0 with none; sent to everyone, the Rust client draws it over them
+        Blades = 236,
         None = 255
     }
 }

@@ -16,6 +16,7 @@ after the AIR client's.
 All paths in the manifest are relative to client/src.
 """
 
+import glob
 import json
 import os
 import re
@@ -60,6 +61,13 @@ RS_ONLY_SETS = [
     # the Deadwater Docks' floors, walls, furniture and shots (tools/draw_docks.py)
     ("docksObjects8x8", "kabam/rotmg/assets/custom/images/DocksObjects8x8.png", 8, 8),
     ("docksObjects16x16", "kabam/rotmg/assets/custom/images/DocksObjects16x16.png", 16, 16),
+    # the Hidden Interregnum's room, shots, items and how its bosses come and go (from Exalted Sanctum)
+    ("interregnum8x8", "kabam/rotmg/assets/custom/images/Interregnum8x8.png", 8, 8),
+    ("interregnum16x16", "kabam/rotmg/assets/custom/images/Interregnum16x16.png", 16, 16),
+    ("interregnumFx48x32", "kabam/rotmg/assets/custom/images/InterregnumFx48x32.png", 48, 32),
+    # the Beachzone's dance floor, court, bar, torches and shots (tools/draw_beachzone.py)
+    ("beachzoneObjects8x8", "kabam/rotmg/assets/custom/images/BeachzoneObjects8x8.png", 8, 8),
+    ("beachzoneObjects16x16", "kabam/rotmg/assets/custom/images/BeachzoneObjects16x16.png", 16, 16),
     # the Crawling Depths' floors, walls, webs, eggs and shots (tools/draw_crawling.py)
     ("crawlingObjects8x8", "kabam/rotmg/assets/custom/images/CrawlingObjects8x8.png", 8, 8),
     ("crawlingObjects16x16", "kabam/rotmg/assets/custom/images/CrawlingObjects16x16.png", 16, 16),
@@ -119,6 +127,9 @@ RS_ONLY_SETS = [
     ("sharklordMaws16x16", "kabam/rotmg/assets/custom/images/SharklordMaws16x16.png", 16, 16),
     # the Vaelith's wings, the Sovereign's Descent's icons by tier (tools/draw_vaelith.py)
     ("vaelithWings16x16", "kabam/rotmg/assets/custom/images/VaelithWings16x16.png", 16, 16),
+    # the Blademaster's jackets: the Blade Arts' by tier, then the Jacket of Balance
+    # (tools/draw_blademaster.py)
+    ("blademasterCoats16x16", "kabam/rotmg/assets/custom/images/BlademasterCoats16x16.png", 16, 16),
     # the Adept's quills, their glyphs' icons by tier (tools/draw_adept.py)
     ("adeptQuills16x16", "kabam/rotmg/assets/custom/images/AdeptQuills16x16.png", 16, 16),
     # sprites players drew in the Sprite Editor and admins approved (tools/community_sprites.py)
@@ -145,6 +156,9 @@ RS_ONLY_SETS = [
     # Realm 2's grounds, scenery, walls, key and portal (tools/build_realm2.py)
     ("realm2Env8x8", "kabam/rotmg/assets/custom/images/Realm2Env8x8.png", 8, 8),
     ("realm2Env16x16", "kabam/rotmg/assets/custom/images/Realm2Env16x16.png", 16, 16),
+    ("realm2Env32x32", "kabam/rotmg/assets/custom/images/Realm2Env32x32.png", 32, 32),
+    ("realm2Floors128x128", "kabam/rotmg/assets/custom/images/Realm2Floors128x128.png", 128, 128),
+    ("realm2Models128x128", "kabam/rotmg/assets/custom/images/Realm2Models128x128.png", 128, 128),
     # the Nexus garden's grounds, scenery, floor portals and models' textures
     # (tools/build_nexus_garden.py)
     ("nexusGarden8x8", "kabam/rotmg/assets/custom/images/NexusGarden8x8.png", 8, 8),
@@ -180,6 +194,12 @@ RS_ONLY_CHARS = [
     ("docksChars8x8", "kabam/rotmg/assets/custom/images/DocksChars8x8.png", 8, 8, 56, 8, "right"),
     ("theatreChars8x8", "kabam/rotmg/assets/custom/images/TheatreChars8x8.png", 8, 8, 56, 8, "right"),
     ("docksChars16x16", "kabam/rotmg/assets/custom/images/DocksChars16x16.png", 16, 16, 112, 16, "right"),
+    # the Wanderer, his shadow and his four companions (from Exalted Sanctum)
+    ("interregnumChars16x16", "kabam/rotmg/assets/custom/images/InterregnumChars16x16.png", 16, 16, 112, 16, "right"),
+    ("interregnumChars32x32", "kabam/rotmg/assets/custom/images/InterregnumChars32x32.png", 32, 32, 224, 32, "right"),
+    # the Beachzone's party (tools/draw_beachzone.py)
+    ("beachzoneChars8x8", "kabam/rotmg/assets/custom/images/BeachzoneChars8x8.png", 8, 8, 56, 8, "right"),
+    ("beachzoneChars16x16", "kabam/rotmg/assets/custom/images/BeachzoneChars16x16.png", 16, 16, 112, 16, "right"),
     # the Crawling Depths' spiders (tools/draw_crawling.py)
     ("crawlingChars8x8", "kabam/rotmg/assets/custom/images/CrawlingChars8x8.png", 8, 8, 56, 8, "right"),
     ("crawlingChars16x16", "kabam/rotmg/assets/custom/images/CrawlingChars16x16.png", 16, 16, 112, 16, "right"),
@@ -202,6 +222,11 @@ RS_ONLY_CHARS = [
      "kabam/rotmg/assets/custom/images/MonkSkinsMask8x8.png"),
     ("monkSkins16", "kabam/rotmg/assets/custom/images/MonkSkins16x16.png", 16, 16, 112, 48, "right",
      "kabam/rotmg/assets/custom/images/MonkSkinsMask16x16.png"),
+    # the Blademaster's skins sold at the Armoire, with their dye masks (tools/draw_blademaster.py)
+    ("blademasterSkins8", "kabam/rotmg/assets/custom/images/BlademasterSkins8x8.png", 8, 8, 56, 24, "right",
+     "kabam/rotmg/assets/custom/images/BlademasterSkinsMask8x8.png"),
+    ("blademasterSkins16", "kabam/rotmg/assets/custom/images/BlademasterSkins16x16.png", 16, 16, 112, 48, "right",
+     "kabam/rotmg/assets/custom/images/BlademasterSkinsMask16x16.png"),
     # the Adept's skins sold at the Armoire, with their dye masks (tools/draw_adept.py)
     ("adeptSkins8", "kabam/rotmg/assets/custom/images/AdeptSkins8x8.png", 8, 8, 56, 24, "right",
      "kabam/rotmg/assets/custom/images/AdeptSkinsMask8x8.png"),
@@ -242,6 +267,7 @@ RS_ONLY_CHARS = [
     # Realm 2's monsters and quest monsters (tools/build_realm2.py)
     ("realm2Chars8x8", "kabam/rotmg/assets/custom/images/Realm2Chars8x8.png", 8, 8, 56, 8, "right"),
     ("realm2Chars16x16", "kabam/rotmg/assets/custom/images/Realm2Chars16x16.png", 16, 16, 112, 16, "right"),
+    ("realm2Chars32x32", "kabam/rotmg/assets/custom/images/Realm2Chars32x32.png", 32, 32, 224, 32, "right"),
     # the Nexus's villagers and bees (tools/build_nexus_garden.py)
     ("nexusGardenChars8x8", "kabam/rotmg/assets/custom/images/NexusGardenChars8x8.png", 8, 8, 56, 8, "right"),
     ("nexusGardenChars16x16", "kabam/rotmg/assets/custom/images/NexusGardenChars16x16.png", 16, 16, 112, 16, "right"),
@@ -277,6 +303,10 @@ RS_ONLY_MODELS = [
     ("NX Great Christmas Tree", "kabam/rotmg/assets/custom/objects/nexusChristmasGreatTree.obj"),
     # the White Star Monument in the Arena court (tools/build_white_star_monument.py)
     ("White Star Monument", "kabam/rotmg/assets/custom/objects/whiteStarMonument.obj"),
+] + [
+    # Realm 2's solid scenery (tools/build_realm2.py, realm2/solid.py): every realm2*.obj, by its name inside
+    (open(p, encoding="utf-8").readlines()[1][2:].strip().replace("_", " "), "kabam/rotmg/assets/custom/objects/" + os.path.basename(p))
+    for p in sorted(glob.glob(os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", "objects", "realm2*.obj")))
 ]
 # game data only the Rust client loads
 RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",
@@ -289,12 +319,17 @@ RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/CrucibleGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml",
+                      "kabam/rotmg/assets/custom/xmls/BeachzoneGrounds.xml",
+                      "kabam/rotmg/assets/custom/xmls/BelladonnaGrounds.xml",
+                      "kabam/rotmg/assets/custom/xmls/InterregnumGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/DeadwaterDocksGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/CrawlingDepthsGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/WoodlandLabyrinthGrounds.xml"]
 RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
                       "kabam/rotmg/assets/custom/xmls/ManorVault.xml",
+                      "kabam/rotmg/assets/custom/xmls/Beachzone.xml",
+                      "kabam/rotmg/assets/custom/xmls/Interregnum.xml",
                       "kabam/rotmg/assets/custom/xmls/DeadwaterDocks.xml",
                       "kabam/rotmg/assets/custom/xmls/CrawlingDepths.xml",
                       "kabam/rotmg/assets/custom/xmls/WoodlandLabyrinth.xml",
@@ -315,6 +350,8 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/MonkSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/MonkStrikes.xml",
                       "kabam/rotmg/assets/custom/xmls/AdeptSkins.xml",
+                      # the Blademaster's, the same way (tools/draw_blademaster.py)
+                      "kabam/rotmg/assets/custom/xmls/BlademasterSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/KingSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/BardSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/SharklordSkins.xml",

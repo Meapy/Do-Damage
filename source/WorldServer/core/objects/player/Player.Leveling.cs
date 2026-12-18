@@ -363,6 +363,9 @@ namespace WorldServer.core.objects
                 // (the Ice Tomb's seals, the arrow kept on a broken one)
                 if (quest.Dead || quest.ObjectDesc == null || !quest.ObjectDesc.Quest)
                     continue;
+                // the Beachzone's god while he can't be fought yet: the arrow leads to the games
+                if (World is BeachzoneWorld beach && beach.Waits(quest))
+                    continue;
 
                 var maxVisibleLevel = Math.Min(quest.ObjectDesc.Level + 5, 20);
                 var minVisibleLevel = Math.Max(quest.ObjectDesc.Level - 5, 1);
