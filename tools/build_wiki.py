@@ -398,6 +398,7 @@ BOSS_OVERRIDE = {"Tomb of the Ancients": "Tomb Defender", "Elder Tomb of the Anc
                  "Lost Halls": "LH Marble Colossus", "The Void": "LH Void Entity",
                  "Elder Lost Halls": "Elder LH Marble Colossus", "Elder Cultist Hideout": "Elder LH Malus 2",
                  "The Elder Void": "Elder LH Void Entity",
+                 "Beachzone": "Masked Party God", "Elder Beach Zone": "Elder Masked Party God",
                  "Lair of Draconis": "LOD Ivory Wyvern", "The Ivory Wyvern": "LOD Ivory Wyvern", "The Elder Ivory Wyvern": "Elder Ivory Wyvern",
                  "Lair of Elder Draconis": "Elder Ivory Wyvern",
                  "Lair of Shaitan": "md1 Head of Shaitan",
@@ -604,8 +605,19 @@ LIBRARY_NOTE = ("Laid out anew each visit. Avalon the Archivist wakes when you c
                 "keeps back, calling waves of wisps (it can't be hurt while any is left) before its spiral "
                 "of bolts, spinners and stars. Beat it to free the Eye.")
 
+BEACH_NOTE = ("Three hosts wait on the island, each with a game, in any order. Captain Pinch: shots slide off his crabs, so "
+              "shoot the giant beach ball into them; a crab it bowls over lies belly up for a few seconds and can be hurt. With the "
+              "crew gone, do the same to him. The Tiki Barkeep: three rounds of guests, with a toast between them that heals "
+              "everyone nearby, then the barkeep. The Big Kahuna: five sets of waves, each with gaps marked by circles to stand in, "
+              "then he surfs at you and can be hurt while he's wiped out. Each win lights a torch; the third starts the Masked Party "
+              "God's fight. On the dance floor, stand on the colour he calls before the rest burns; the second time he sometimes "
+              "calls one and means another. Defeat the conga line to leave him dizzy. Beach balls bounce until popped. At a "
+              "quarter health his last song plays for 25 seconds: finish him by then, or he goes back to a quarter for an encore.")
+
 # what's particular about a dungeon's fight (a row of its card on the Dungeons page)
 DUNGEON_FIGHT_NOTES = {
+    "Beachzone": BEACH_NOTE,
+    "Elder Beach Zone": BEACH_NOTE + " The Elder hosts and god have twice the health, hit harder and attack a third more often.",
     "Forest Maze": MEGAMOTH_NOTE,
     "Pirate Cave": DREADSTUMP_NOTE,
     "Undead Lair": SEPTAVIUS_NOTE,

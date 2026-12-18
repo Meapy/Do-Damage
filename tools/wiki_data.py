@@ -83,9 +83,12 @@ WORLD_PLACED = {
                          "LOD Feargus the Obsidian Dragon", "LOD Crimson Soul Shard", "LOD Azure Soul Shard",
                          "LOD Blue Egg", "LOD Veridian Soul Shard", "LOD Abundant Shield", "LOD Obsidian Soul Shard",
                          "LOD Ivory Wyvern"],
+    "Beachzone": ["Captain Pinch", "Party Crab", "Giant Beach Ball", "Tiki Barkeep", "Sunburnt Tourist", "Coconut Monkey",
+                  "Flaming Tiki", "The Big Kahuna", "Surfing Shark", "Masked Party God", "Conga Dancer", "Party Beach Ball"],
     "The Ivory Wyvern": ["LOD Ivory Wyvern"],
     "The Elder Ivory Wyvern": ["Elder Ivory Wyvern"],
 }
+WORLD_PLACED["Elder Beach Zone"] = ["Elder " + m for m in WORLD_PLACED["Beachzone"]]
 # (the same hall, with Elder monsters)
 WORLD_PLACED["Lair of Elder Draconis"] = [
     "Elder Ivory Wyvern" if m == "LOD Ivory Wyvern" else "Elder " + m for m in WORLD_PLACED["Lair of Draconis"]]

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Beachzone's party (BeachzoneWorld, BehaviorDb.Beachzone.cs, BeachzoneFights.cs): its floors,
+     on sheets drawn by tools/draw_beachzone.py. The map is built by tools/build_beachzone.py. -->
+<GroundTypes>
+	<Ground type="0xba40" id="Party Floor Pink">
+		<Texture><File>beachzoneObjects8x8</File><Index>0x0</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+
+	<Ground type="0xba41" id="Party Floor Blue">
+		<Texture><File>beachzoneObjects8x8</File><Index>0x1</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+
+	<Ground type="0xba42" id="Party Floor Green">
+		<Texture><File>beachzoneObjects8x8</File><Index>0x2</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+
+	<Ground type="0xba43" id="Party Floor Yellow">
+		<Texture><File>beachzoneObjects8x8</File><Index>0x3</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+
+	<Ground type="0xba44" id="Party Floor Pink Lit">
+		<Texture><File>beachzoneObjects8x8</File><Index>0x4</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+
+	<Ground type="0xba45" id="Party Floor Blue Lit">
+		<Texture><File>beachzoneObjects8x8</File><Index>0x5</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+
+	<Ground type="0xba46" id="Party Floor Green Lit">
+		<Texture><File>beachzoneObjects8x8</File><Index>0x6</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+
+	<Ground type="0xba47" id="Party Floor Yellow Lit">
+		<Texture><File>beachzoneObjects8x8</File><Index>0x7</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+
+	<Ground type="0xba48" id="Party Floor Off">
+		<Texture><File>beachzoneObjects8x8</File><Index>0x8</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+
+	<Ground type="0xba49" id="Party Floor Hot">
+		<Texture><File>beachzoneObjects8x8</File><Index>0x9</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+
+	<Ground type="0xba4a" id="Party Floor Rim">
+		<Texture><File>beachzoneObjects8x8</File><Index>0xa</Index></Texture>
+		<BlendPriority>-1</BlendPriority>
+	</Ground>
+
+	<Ground type="0xba4b" id="Beach Court Sand">
+		<Texture><File>beachzoneObjects8x8</File><Index>0xb</Index></Texture>
+		<BlendPriority>30</BlendPriority>
+	</Ground>
+
+	<Ground type="0xba4c" id="Beach Court Line">
+		<Texture><File>beachzoneObjects8x8</File><Index>0xc</Index></Texture>
+		<BlendPriority>30</BlendPriority>
+	</Ground>
+
+	<Ground type="0xba4d" id="Beach Court Side">
+		<Texture><File>beachzoneObjects8x8</File><Index>0xd</Index></Texture>
+		<BlendPriority>30</BlendPriority>
+	</Ground>
+
+	<Ground type="0xba4e" id="Beach Court Corner">
+		<Texture><File>beachzoneObjects8x8</File><Index>0xe</Index></Texture>
+		<BlendPriority>30</BlendPriority>
+	</Ground>
+</GroundTypes>

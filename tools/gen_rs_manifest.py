@@ -61,6 +61,9 @@ RS_ONLY_SETS = [
     # the Deadwater Docks' floors, walls, furniture and shots (tools/draw_docks.py)
     ("docksObjects8x8", "kabam/rotmg/assets/custom/images/DocksObjects8x8.png", 8, 8),
     ("docksObjects16x16", "kabam/rotmg/assets/custom/images/DocksObjects16x16.png", 16, 16),
+    # the Beachzone's dance floor, court, bar, torches and shots (tools/draw_beachzone.py)
+    ("beachzoneObjects8x8", "kabam/rotmg/assets/custom/images/BeachzoneObjects8x8.png", 8, 8),
+    ("beachzoneObjects16x16", "kabam/rotmg/assets/custom/images/BeachzoneObjects16x16.png", 16, 16),
     # the Crawling Depths' floors, walls, webs, eggs and shots (tools/draw_crawling.py)
     ("crawlingObjects8x8", "kabam/rotmg/assets/custom/images/CrawlingObjects8x8.png", 8, 8),
     ("crawlingObjects16x16", "kabam/rotmg/assets/custom/images/CrawlingObjects16x16.png", 16, 16),
@@ -187,6 +190,9 @@ RS_ONLY_CHARS = [
     ("docksChars8x8", "kabam/rotmg/assets/custom/images/DocksChars8x8.png", 8, 8, 56, 8, "right"),
     ("theatreChars8x8", "kabam/rotmg/assets/custom/images/TheatreChars8x8.png", 8, 8, 56, 8, "right"),
     ("docksChars16x16", "kabam/rotmg/assets/custom/images/DocksChars16x16.png", 16, 16, 112, 16, "right"),
+    # the Beachzone's party (tools/draw_beachzone.py)
+    ("beachzoneChars8x8", "kabam/rotmg/assets/custom/images/BeachzoneChars8x8.png", 8, 8, 56, 8, "right"),
+    ("beachzoneChars16x16", "kabam/rotmg/assets/custom/images/BeachzoneChars16x16.png", 16, 16, 112, 16, "right"),
     # the Crawling Depths' spiders (tools/draw_crawling.py)
     ("crawlingChars8x8", "kabam/rotmg/assets/custom/images/CrawlingChars8x8.png", 8, 8, 56, 8, "right"),
     ("crawlingChars16x16", "kabam/rotmg/assets/custom/images/CrawlingChars16x16.png", 16, 16, 112, 16, "right"),
@@ -306,12 +312,14 @@ RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/CrucibleGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml",
+                      "kabam/rotmg/assets/custom/xmls/BeachzoneGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/DeadwaterDocksGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/CrawlingDepthsGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/WoodlandLabyrinthGrounds.xml"]
 RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
                       "kabam/rotmg/assets/custom/xmls/ManorVault.xml",
+                      "kabam/rotmg/assets/custom/xmls/Beachzone.xml",
                       "kabam/rotmg/assets/custom/xmls/DeadwaterDocks.xml",
                       "kabam/rotmg/assets/custom/xmls/CrawlingDepths.xml",
                       "kabam/rotmg/assets/custom/xmls/WoodlandLabyrinth.xml",

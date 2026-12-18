@@ -1049,7 +1049,7 @@ fn nearest_enemy_angle(world: &bsk_world::World, data: &bsk_data::GameData) -> O
     world
         .objects
         .values()
-        .filter(|o| !o.dead && data.objects.get(&o.object_type).is_some_and(|d| d.enemy))
+        .filter(|o| touch::hittable(o, data))
         .map(|o| (o.x - me.x, o.y - me.y))
         .min_by(|a, b| a.0.hypot(a.1).total_cmp(&b.0.hypot(b.1)))
         .map(|(dx, dy)| dy.atan2(dx))

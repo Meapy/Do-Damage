@@ -1168,6 +1168,9 @@ namespace WorldServer.core.worlds
             // death clears it (DraconisWorld)
             if (this is impl.DraconisWorld && impl.DraconisWorld.IdOf(boss) != impl.DraconisWorld.Wyvern)
                 return;
+            // the Beachzone: the three games' hosts only open the way to the Party God
+            if (this is impl.BeachzoneWorld beach && impl.BeachzoneWorld.Hosts.Contains(impl.BeachzoneWorld.Plain(boss.ObjectDesc.IdName)) && !beach.PartyGod.Dead)
+                return;
             var (x, y) = (boss.X, boss.Y);
             StartNewTimer(2000, (world, t) =>
             {

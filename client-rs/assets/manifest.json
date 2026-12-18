@@ -1376,6 +1376,18 @@
    "h": 16
   },
   {
+   "name": "beachzoneObjects8x8",
+   "file": "kabam/rotmg/assets/custom/images/BeachzoneObjects8x8.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "name": "beachzoneObjects16x16",
+   "file": "kabam/rotmg/assets/custom/images/BeachzoneObjects16x16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
    "name": "crawlingObjects8x8",
    "file": "kabam/rotmg/assets/custom/images/CrawlingObjects8x8.png",
    "w": 8,
@@ -3366,6 +3378,26 @@
    "dir": "right"
   },
   {
+   "name": "beachzoneChars8x8",
+   "file": "kabam/rotmg/assets/custom/images/BeachzoneChars8x8.png",
+   "mask": null,
+   "w": 8,
+   "h": 8,
+   "sheet_w": 56,
+   "sheet_h": 8,
+   "dir": "right"
+  },
+  {
+   "name": "beachzoneChars16x16",
+   "file": "kabam/rotmg/assets/custom/images/BeachzoneChars16x16.png",
+   "mask": null,
+   "w": 16,
+   "h": 16,
+   "sheet_w": 112,
+   "sheet_h": 16,
+   "dir": "right"
+  },
+  {
    "name": "crawlingChars8x8",
    "file": "kabam/rotmg/assets/custom/images/CrawlingChars8x8.png",
    "mask": null,
@@ -4434,6 +4466,7 @@
   "kabam/rotmg/assets/custom/xmls/CrucibleGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/IceTombGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/DuatGrounds.xml",
+  "kabam/rotmg/assets/custom/xmls/BeachzoneGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/DeadwaterDocksGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/CrawlingDepthsGrounds.xml",
   "kabam/rotmg/assets/custom/xmls/WoodlandLabyrinthGrounds.xml"
@@ -4551,6 +4584,7 @@
   "kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
   "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
   "kabam/rotmg/assets/custom/xmls/ManorVault.xml",
+  "kabam/rotmg/assets/custom/xmls/Beachzone.xml",
   "kabam/rotmg/assets/custom/xmls/DeadwaterDocks.xml",
   "kabam/rotmg/assets/custom/xmls/CrawlingDepths.xml",
   "kabam/rotmg/assets/custom/xmls/WoodlandLabyrinth.xml",

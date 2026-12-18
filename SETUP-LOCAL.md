@@ -1538,6 +1538,20 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   Septavius (not the Elder's) and Stheno fight as theirs (AGPL-3.0); new projectiles for the first
   three. No ship in our Pirate Cave: `Broadsides` stands Dreadstump's cannons at his room's walls.
   Our loot. World server and client.
+- **The Beachzone, a party dungeon** (2026-12-18; `core/worlds/impl/BeachzoneWorld.cs`,
+  `logic/behaviors/BeachzoneFights.cs` and `PartyGodFights.cs`, `logic/db/BehaviorDb.Beachzone.cs`,
+  `WorldManager.cs`, `World.BossDied`, `Player.Leveling.cs`, `Command.Beachzone.cs` (`/beach`), both
+  copies of `Beachzone.xml` and `BeachzoneGrounds.xml`, `tools/build_beachzone.py` (the map),
+  `tools/draw_beachzone.py` (the art), `BeachzoneTests`): ours, on an island after Exalted
+  Sanctum's. The world places three hosts and the god. A host's death lights its torch (`Fell`),
+  the third ends the god's dance (`TorchesLit`). The giant ball (`RollBall`) is pushed by shots,
+  nudged towards a crab near its way, and looks for the states "Up" and "Flipped" by name.
+  `DanceFloor` calls a colour and burns everyone off it; away from his own floor (the Arena, the
+  Empowered god) it marks circles to stand in instead. `KeepHealth` stops each stage at its share of
+  health; `LastSong` gives 25 seconds, then he's back to a quarter. The map's floor colours and the
+  court are the world's constants: change both, the tests compare them. The Elder Beach Zone is the
+  same class and builder; its map and monsters come from `make_elder.py` (`PLAIN_FLOORS`, as the world
+  swaps tiles).
 - **The Lair of Draconis from Exalted Sanctum** (2026-12-18; `core/worlds/impl/DraconisWorld*.cs`,
   `logic/behaviors/DraconisFights*.cs`, `logic/db/BehaviorDb.LairOfDraconis*.cs`, `WorldManager.cs`,
   `UsePortalHandler.cs`, `World.BossDied`, `Enemy.HpFloor`, `Command.Draconis.cs` (`/lod`), both
@@ -4134,7 +4148,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     - Oryx 3's Protectors spawn on him and fly out to their orbits; tossed ones could fail to land (a toss needs a free target square) and leave the phase empty.
     - **Tested** on the isolated stack with the Rust client: realm close to the Castle, every stage's fight and phases (pushed through with `/smite`), each death's announcement and portals, and walking through Oryx 2's portal into the Sanctuary. Not yet played through by a group without admin help, so the numbers above are a first pass.
   - **Portal sources:** Ghost Ship drops Davy Jones' Locker, the Killer Bee Nest The Hive, Oryx 2 Lost Halls (10%), Lord of the Lost Lands Ice Tomb (25%), Hermit God Cnidarian Reef (25%), the Statues altar Magic Woods (25%). Rock Dragon drops Lair of Draconis (and Lair of Shaitan half the time; see "Lair of Draconis").
-  - **New boss fights** for bosses that stood still: Mixcoatl and its Boss Totems (Forbidden Jungle), Belladonna, the Masked Party God (Beachzone, no attacks), the Abyss Idols, and Horrific Creation in Mad Lab, whose room opens when Dr Terrible dies (`Mad Lab Open Wall` removes the Blue Torch Walls). Horrific Creation drops the Horrific Sorcerer set (`SorcererST0`-`3`).
+  - **New boss fights** for bosses that stood still: Mixcoatl and its Boss Totems (Forbidden Jungle), Belladonna, the Masked Party God (Beachzone, no attacks then; a full fight since 2026-12-18), the Abyss Idols, and Horrific Creation in Mad Lab, whose room opens when Dr Terrible dies (`Mad Lab Open Wall` removes the Blue Torch Walls). Horrific Creation drops the Horrific Sorcerer set (`SorcererST0`-`3`).
   - **Ancient Ruins** (`BehaviorDb.AncientRuins.cs`): every monster now has a behaviour. Cacti are ringed by invisible Cactus Burst traps, Monoliths summon Terracotta Paladins and Knights, and the Sandstone Titan (`Ruins Boss Golem`) fights in three phases: invulnerable while its three Ancient Spirits live, and it wakes the Sand Bombs in its chamber. It drops the golem Trickster set (`TricksterST0`-`3`), Sandstone Seal and the exit portal; the Realm Portal that the map placed beside it was removed. The Grand Sphinx has a 25% chance to drop the Ancient Ruins portal.
   - **Cursed Library** (`BehaviorDb.CursedLibrary.cs`): behaviours for every placed monster; the Eyes of the Edified heal the monsters around them. Avalon the Archivist fights in three phases, wakes the Book Bombs around her desk and tosses candles that spin slowing cyclones. She drops Mark of the Archivist, Scholar's Seal and the exit portal. The Skull Shrine has a 25% chance to drop the Cursed Library portal. Optional event: walking up to one of the four Corruption Triggers summons the Corruption Phantom when none is loose (each trigger fires once); it calls its four wisps at half health and drops Skull of Corrupted Souls.
   - **Fungal Cavern** (`BehaviorDb.FungalCavern.cs`): behaviours for every placed monster; the Mushroom Alchemists heal nearby mushrooms and the loose Red Worm segments act as turrets. The map has no Crystal Worm Mother (she belongs to the Crystal Cavern, which has no map here), so the Mushroom Berserker is the final fight: it drops the Mushroom Tribes set (Tome, Sporous Spray Spell, Fungal Breastplate, Cave Dweller Trap) and the exit portal. The Pentaract has a 25% chance to drop the Fungal Cavern portal.

@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Beachzone's party (BeachzoneWorld, BehaviorDb.Beachzone.cs, BeachzoneFights.cs): its guests, things and shots,
+     on sheets drawn by tools/draw_beachzone.py. The map is built by tools/build_beachzone.py. -->
+<Objects>
+	<Object type="0xb935" id="Party Confetti Pink">
+		<Class>Projectile</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x10</Index></Texture>
+		<Rotation>400</Rotation>
+	</Object>
+
+	<Object type="0xb936" id="Party Confetti Blue">
+		<Class>Projectile</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x11</Index></Texture>
+		<Rotation>400</Rotation>
+	</Object>
+
+	<Object type="0xb937" id="Party Confetti Green">
+		<Class>Projectile</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x12</Index></Texture>
+		<Rotation>400</Rotation>
+	</Object>
+
+	<Object type="0xb938" id="Party Confetti Yellow">
+		<Class>Projectile</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x13</Index></Texture>
+		<Rotation>400</Rotation>
+	</Object>
+
+	<Object type="0xb939" id="Party Coconut">
+		<Class>Projectile</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x14</Index></Texture>
+		<Rotation>500</Rotation>
+	</Object>
+
+	<Object type="0xb93a" id="Party Crab Claw Shot">
+		<Class>Projectile</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x15</Index></Texture>
+	</Object>
+
+	<Object type="0xb93b" id="Party Sun Lotion">
+		<Class>Projectile</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x16</Index></Texture>
+	</Object>
+
+	<Object type="0xb93c" id="Party Ice Cube">
+		<Class>Projectile</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x17</Index></Texture>
+		<Rotation>300</Rotation>
+	</Object>
+
+	<Object type="0xb93d" id="Party Note">
+		<Class>Projectile</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x18</Index></Texture>
+	</Object>
+
+	<Object type="0xb93e" id="Party Surf Wave">
+		<Class>Projectile</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x19</Index></Texture>
+	</Object>
+
+	<Object type="0xb93f" id="Party Shark Tooth">
+		<Class>Projectile</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x1a</Index></Texture>
+	</Object>
+
+	<Object type="0xb940" id="Party Cocktail Pink">
+		<Class>Projectile</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x20</Index></Texture>
+		<Rotation>600</Rotation>
+	</Object>
+
+	<Object type="0xb941" id="Party Cocktail Blue">
+		<Class>Projectile</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x21</Index></Texture>
+		<Rotation>600</Rotation>
+	</Object>
+
+	<Object type="0xb942" id="Party Cocktail Green">
+		<Class>Projectile</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x22</Index></Texture>
+		<Rotation>600</Rotation>
+	</Object>
+
+	<Object type="0xb943" id="Party Cocktail Orange">
+		<Class>Projectile</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x23</Index></Texture>
+		<Rotation>600</Rotation>
+	</Object>
+
+	<Object type="0xb944" id="Party Torch">
+		<Class>GameObject</Class>
+		<Texture><File>beachzoneObjects16x16</File><Index>0x0</Index></Texture>
+		<Static/>
+		<OccupySquare/>
+		<NoMiniMap/>
+		<Size>110</Size>
+	</Object>
+
+	<Object type="0xb945" id="Party Torch Lit">
+		<Class>GameObject</Class>
+		<Texture><File>beachzoneObjects16x16</File><Index>0x1</Index></Texture>
+		<Animation prob="1" period="0.45">
+			<Frame time="0.15"><Texture><File>beachzoneObjects16x16</File><Index>0x1</Index></Texture></Frame>
+			<Frame time="0.15"><Texture><File>beachzoneObjects16x16</File><Index>0x2</Index></Texture></Frame>
+			<Frame time="0.15"><Texture><File>beachzoneObjects16x16</File><Index>0x3</Index></Texture></Frame>
+		</Animation>
+		<Static/>
+		<OccupySquare/>
+		<NoMiniMap/>
+		<Size>110</Size>
+	</Object>
+
+	<Object type="0xb946" id="Party Speaker">
+		<Class>GameObject</Class>
+		<Texture><File>beachzoneObjects16x16</File><Index>0x4</Index></Texture>
+		<Static/>
+		<OccupySquare/>
+		<NoMiniMap/>
+		<Size>100</Size>
+	</Object>
+
+	<Object type="0xb947" id="Surfboard Pink">
+		<Class>GameObject</Class>
+		<Texture><File>beachzoneObjects16x16</File><Index>0x5</Index></Texture>
+		<Static/>
+		<OccupySquare/>
+		<NoMiniMap/>
+		<Size>110</Size>
+	</Object>
+
+	<Object type="0xb948" id="Surfboard Blue">
+		<Class>GameObject</Class>
+		<Texture><File>beachzoneObjects16x16</File><Index>0x6</Index></Texture>
+		<Static/>
+		<OccupySquare/>
+		<NoMiniMap/>
+		<Size>110</Size>
+	</Object>
+
+	<Object type="0xb949" id="Surfboard Yellow">
+		<Class>GameObject</Class>
+		<Texture><File>beachzoneObjects16x16</File><Index>0x7</Index></Texture>
+		<Static/>
+		<OccupySquare/>
+		<NoMiniMap/>
+		<Size>110</Size>
+	</Object>
+
+	<Object type="0xb94a" id="Tiki Bar Counter">
+		<Class>GameObject</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x24</Index></Texture>
+		<Static/>
+		<OccupySquare/>
+		<NoMiniMap/>
+		<Size>100</Size>
+	</Object>
+
+	<Object type="0xb94b" id="Tiki Bar Drinks">
+		<Class>GameObject</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x25</Index></Texture>
+		<Static/>
+		<OccupySquare/>
+		<NoMiniMap/>
+		<Size>100</Size>
+	</Object>
+
+	<Object type="0xb94c" id="Tiki Bar Stool">
+		<Class>GameObject</Class>
+		<Texture><File>beachzoneObjects8x8</File><Index>0x26</Index></Texture>
+		<Static/>
+		<OccupySquare/>
+		<NoMiniMap/>
+		<Size>80</Size>
+	</Object>
+
+	<Object type="0xb94d" id="Sandcastle">
+		<Class>GameObject</Class>
+		<Texture><File>lofiObj3</File><Index>0x193</Index></Texture>
+		<Static/>
+		<OccupySquare/>
+		<NoMiniMap/>
+		<Size>110</Size>
+	</Object>
+
+	<Object type="0xb94e" id="Captain Pinch">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>beachzoneChars16x16</File><Index>0</Index></AnimatedTexture>
+		<AltTexture id="1"><AnimatedTexture><File>beachzoneChars16x16</File><Index>1</Index></AnimatedTexture></AltTexture>
+		<HitSound>monster/crab_hit</HitSound>
+		<DeathSound>monster/crab_death</DeathSound>
+		<Size>110</Size>
+		<MaxHitPoints>14000</MaxHitPoints>
+		<Defense>20</Defense>
+		<Quest/>
+		<MinimapIcon piece="Miniboss"/>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<StunImmune/>
+		<Projectile id="0"><ObjectId>Party Crab Claw Shot</ObjectId><Damage>85</Damage><Speed>75</Speed><LifetimeMS>1500</LifetimeMS><Size>120</Size></Projectile>
+		<Projectile id="1"><ObjectId>Party Crab Claw Shot</ObjectId><Damage>70</Damage><Speed>50</Speed><LifetimeMS>2600</LifetimeMS><Size>90</Size></Projectile>
+	</Object>
+
+	<Object type="0xb94f" id="Party Crab">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>beachzoneChars8x8</File><Index>0</Index></AnimatedTexture>
+		<AltTexture id="1"><AnimatedTexture><File>beachzoneChars8x8</File><Index>1</Index></AnimatedTexture></AltTexture>
+		<HitSound>monster/crab_hit</HitSound>
+		<DeathSound>monster/crab_death</DeathSound>
+		<Size>120</Size>
+		<MaxHitPoints>1600</MaxHitPoints>
+		<Defense>12</Defense>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<StunImmune/>
+		<Projectile id="0"><ObjectId>Party Crab Claw Shot</ObjectId><Damage>60</Damage><Speed>65</Speed><LifetimeMS>1300</LifetimeMS><Size>80</Size></Projectile>
+		<Projectile id="1"><ObjectId>Party Crab Claw Shot</ObjectId><Damage>45</Damage><Speed>45</Speed><LifetimeMS>1800</LifetimeMS><Size>70</Size></Projectile>
+	</Object>
+
+	<Object type="0xb950" id="Giant Beach Ball">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>beachzoneChars16x16</File><Index>5</Index></AnimatedTexture>
+		<HitSound>monster/default_hit</HitSound>
+		<DeathSound>monster/default_death</DeathSound>
+		<Size>130</Size>
+		<MaxHitPoints>100000</MaxHitPoints>
+		<Defense>0</Defense>
+		<Exp>0</Exp>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<StunImmune/>
+		<DazedImmune/>
+	</Object>
+
+	<Object type="0xb951" id="Tiki Barkeep">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>beachzoneChars16x16</File><Index>3</Index></AnimatedTexture>
+		<HitSound>monster/default_hit</HitSound>
+		<DeathSound>monster/default_death</DeathSound>
+		<Size>120</Size>
+		<MaxHitPoints>15000</MaxHitPoints>
+		<Defense>20</Defense>
+		<Quest/>
+		<MinimapIcon piece="Miniboss"/>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<StunImmune/>
+		<Projectile id="0"><ObjectId>Party Ice Cube</ObjectId><Damage>75</Damage><Speed>80</Speed><LifetimeMS>1500</LifetimeMS><Size>90</Size></Projectile>
+		<Projectile id="1"><ObjectId>Party Cocktail Pink</ObjectId><Damage>80</Damage><Speed>55</Speed><LifetimeMS>2600</LifetimeMS><Size>110</Size></Projectile>
+		<Projectile id="2"><ObjectId>Party Cocktail Blue</ObjectId><Damage>80</Damage><Speed>55</Speed><LifetimeMS>2600</LifetimeMS><Size>110</Size></Projectile>
+		<Projectile id="3"><ObjectId>Party Cocktail Green</ObjectId><Damage>80</Damage><Speed>55</Speed><LifetimeMS>2600</LifetimeMS><Size>110</Size></Projectile>
+		<Projectile id="4"><ObjectId>Party Cocktail Orange</ObjectId><Damage>80</Damage><Speed>55</Speed><LifetimeMS>2600</LifetimeMS><Size>110</Size></Projectile>
+	</Object>
+
+	<Object type="0xb952" id="Sunburnt Tourist">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>beachzoneChars8x8</File><Index>2</Index></AnimatedTexture>
+		<HitSound>monster/default_hit</HitSound>
+		<DeathSound>monster/default_death</DeathSound>
+		<Size>110</Size>
+		<MaxHitPoints>1100</MaxHitPoints>
+		<Defense>8</Defense>
+		<Projectile id="0"><ObjectId>Party Sun Lotion</ObjectId><Damage>50</Damage><Speed>70</Speed><LifetimeMS>1000</LifetimeMS><Size>90</Size><ConditionEffect duration="1">Slowed</ConditionEffect></Projectile>
+	</Object>
+
+	<Object type="0xb953" id="Coconut Monkey">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>beachzoneChars8x8</File><Index>3</Index></AnimatedTexture>
+		<HitSound>monster/default_hit</HitSound>
+		<DeathSound>monster/default_death</DeathSound>
+		<Size>100</Size>
+		<MaxHitPoints>900</MaxHitPoints>
+		<Defense>5</Defense>
+		<Projectile id="0"><ObjectId>Party Coconut</ObjectId><Damage>60</Damage><Speed>70</Speed><LifetimeMS>1400</LifetimeMS><Size>90</Size></Projectile>
+	</Object>
+
+	<Object type="0xb954" id="Flaming Tiki">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>beachzoneChars16x16</File><Index>4</Index></AnimatedTexture>
+		<HitSound>monster/default_hit</HitSound>
+		<DeathSound>monster/default_death</DeathSound>
+		<Size>100</Size>
+		<MaxHitPoints>2400</MaxHitPoints>
+		<Defense>25</Defense>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<StunImmune/>
+		<Projectile id="0"><ObjectId>Fire Missile</ObjectId><Damage>65</Damage><Speed>50</Speed><LifetimeMS>2600</LifetimeMS><Size>90</Size></Projectile>
+	</Object>
+
+	<Object type="0xb955" id="The Big Kahuna">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>beachzoneChars16x16</File><Index>2</Index></AnimatedTexture>
+		<HitSound>monster/default_hit</HitSound>
+		<DeathSound>monster/default_death</DeathSound>
+		<Size>130</Size>
+		<MaxHitPoints>17000</MaxHitPoints>
+		<Defense>20</Defense>
+		<Quest/>
+		<MinimapIcon piece="Miniboss"/>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<StunImmune/>
+		<Projectile id="0"><ObjectId>Party Shark Tooth</ObjectId><Damage>85</Damage><Speed>90</Speed><LifetimeMS>1500</LifetimeMS><Size>110</Size></Projectile>
+		<Projectile id="1"><ObjectId>Party Surf Wave</ObjectId><Damage>90</Damage><Speed>42</Speed><LifetimeMS>4000</LifetimeMS><Size>150</Size><MultiHit/><PassesCover/></Projectile>
+		<Projectile id="2"><ObjectId>Party Surf Wave</ObjectId><Damage>75</Damage><Speed>60</Speed><LifetimeMS>1300</LifetimeMS><Size>120</Size><PassesCover/></Projectile>
+	</Object>
+
+	<Object type="0xb956" id="Surfing Shark">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>beachzoneChars8x8</File><Index>4</Index></AnimatedTexture>
+		<HitSound>monster/default_hit</HitSound>
+		<DeathSound>monster/default_death</DeathSound>
+		<Size>120</Size>
+		<MaxHitPoints>1500</MaxHitPoints>
+		<Defense>10</Defense>
+		<Projectile id="0"><ObjectId>Party Shark Tooth</ObjectId><Damage>65</Damage><Speed>80</Speed><LifetimeMS>900</LifetimeMS><Size>90</Size></Projectile>
+	</Object>
+
+	<Object type="0xb957" id="Conga Dancer">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>beachzoneChars8x8</File><Index>5</Index></AnimatedTexture>
+		<AltTexture id="1"><AnimatedTexture><File>beachzoneChars8x8</File><Index>6</Index></AnimatedTexture></AltTexture>
+		<AltTexture id="2"><AnimatedTexture><File>beachzoneChars8x8</File><Index>7</Index></AnimatedTexture></AltTexture>
+		<AltTexture id="3"><AnimatedTexture><File>beachzoneChars8x8</File><Index>8</Index></AnimatedTexture></AltTexture>
+		<HitSound>monster/default_hit</HitSound>
+		<DeathSound>monster/default_death</DeathSound>
+		<Size>120</Size>
+		<MaxHitPoints>2600</MaxHitPoints>
+		<Defense>15</Defense>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<StunImmune/>
+		<Projectile id="0"><ObjectId>Party Note</ObjectId><Damage>65</Damage><Speed>65</Speed><LifetimeMS>1700</LifetimeMS><Size>90</Size></Projectile>
+	</Object>
+
+	<Object type="0xb958" id="Party Beach Ball">
+		<Enemy/>
+		<Class>Character</Class>
+		<AnimatedTexture><File>beachzoneChars16x16</File><Index>5</Index></AnimatedTexture>
+		<HitSound>monster/default_hit</HitSound>
+		<DeathSound>monster/default_death</DeathSound>
+		<Size>90</Size>
+		<MaxHitPoints>3200</MaxHitPoints>
+		<Defense>0</Defense>
+		<StasisImmune/>
+		<ParalyzeImmune/>
+		<StunImmune/>
+		<Projectile id="0"><ObjectId>Party Confetti Pink</ObjectId><Damage>65</Damage><Speed>55</Speed><LifetimeMS>1800</LifetimeMS><Size>80</Size></Projectile>
+		<Projectile id="1"><ObjectId>Party Confetti Yellow</ObjectId><Damage>65</Damage><Speed>55</Speed><LifetimeMS>1800</LifetimeMS><Size>80</Size></Projectile>
+	</Object>
+</Objects>

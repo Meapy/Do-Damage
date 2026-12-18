@@ -270,6 +270,9 @@ namespace WorldServer.core.worlds
                     or DraconisWorld.ElderName or DraconisWorld.ElderWyvernName:
                     world = new DraconisWorld(GameServer, nextId, worldResource, parent);
                     break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName is BeachzoneWorld.Name or BeachzoneWorld.ElderName:
+                    world = new BeachzoneWorld(GameServer, nextId, worldResource, parent);
+                    break;
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == CursedLibraryWorld.Name:
                     world = new CursedLibraryWorld(GameServer, nextId, worldResource, parent);
                     break;

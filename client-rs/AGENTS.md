@@ -126,6 +126,9 @@ cargo run -p bsk-bot -- --account http://127.0.0.1:8095/api --gateway ws://127.0
 python tools\testclient\iso_stack.py --slot 1 stop
 ```
 
+- `--aim auto` sends `/autoaim`, which is a toggle the account keeps: the next run turns it off (the
+  chat line says which). `/god` heals after each hit but doesn't stop one burst from killing: don't stand
+  on a boss that fires rings (`/empower`, then `/tppos` a few tiles away).
 - `iso_stack.py start` makes Tester (account 1) an admin, so `/dungeon`, `/tq`, `/empower` work;
   with no account 1 in the data (a fresh stack) it says so. Start a client only once the world
   server takes players: port 2052 (plus the slot) listens and its log (`build/iso<N>/ws/ws.out`)

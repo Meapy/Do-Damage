@@ -57,8 +57,8 @@
 		<Dungeon/>
 	</World>
 	<World id="Elder Beach Zone">
-		<Width>136</Width>
-		<Height>127</Height>
+		<Width>108</Width>
+		<Height>104</Height>
 		<MapJM>Doomed/Elder Beach Zone.jm</MapJM>
 		<VisibilityType>1</VisibilityType>
 		<Dungeon/>

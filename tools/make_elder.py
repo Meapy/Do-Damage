@@ -131,7 +131,7 @@ NO_COPY = {"Canopic Jar 1", "Canopic Jar 2", "Canopic Jar 3", "Canopic Jar 4", "
            "Spider Dirt Wall", "Ice Cave Wall", "Iron Brick", "Jungle Temple Walls", "Blue Wall"}
 # Dungeons whose world swaps the floor as it goes: no braziers (a lit tile would be one it doesn't
 # know), and the colours kept, only darker, as each tells a dragon's side
-PLAIN_FLOORS = {"ElderDraconisHall"}
+PLAIN_FLOORS = {"ElderDraconisHall", "ElderBeachZone"}
 # where the Elder maps go, under source/Shared/resources/worlds
 MAPS_DIR = "Doomed"
 # Dungeons laid out anew from their own rooms (source/Shared/terrain, <RandomLayout generator=>):

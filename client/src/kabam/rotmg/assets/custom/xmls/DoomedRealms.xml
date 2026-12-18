@@ -20052,9 +20052,56 @@
 		<DeathSound>monster/dark_elves_death</DeathSound>
 		<Size>140</Size>
 		<ShadowSize>70</ShadowSize>
-		<MaxHitPoints>60000</MaxHitPoints>
-		<Defense>20</Defense>
+		<MaxHitPoints>90000</MaxHitPoints>
+		<Defense>30</Defense>
 		<XpBonus>2</XpBonus>
+		<HealthBarBoss />
+		<Quest />
+		<StasisImmune />
+		<ParalyzeImmune />
+		<StunImmune />
+		<Projectile id="0">
+			<ObjectId>Party Confetti Pink</ObjectId>
+			<Damage>104</Damage>
+			<Speed>52</Speed>
+			<LifetimeMS>3000</LifetimeMS>
+			<Size>110</Size>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Party Confetti Blue</ObjectId>
+			<Damage>104</Damage>
+			<Speed>52</Speed>
+			<LifetimeMS>3000</LifetimeMS>
+			<Size>110</Size>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Party Confetti Green</ObjectId>
+			<Damage>104</Damage>
+			<Speed>52</Speed>
+			<LifetimeMS>3000</LifetimeMS>
+			<Size>110</Size>
+		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Party Confetti Yellow</ObjectId>
+			<Damage>104</Damage>
+			<Speed>52</Speed>
+			<LifetimeMS>3000</LifetimeMS>
+			<Size>110</Size>
+		</Projectile>
+		<Projectile id="4">
+			<ObjectId>Beach Ball Bullet</ObjectId>
+			<Damage>136</Damage>
+			<Speed>62</Speed>
+			<LifetimeMS>2600</LifetimeMS>
+			<Size>200</Size>
+		</Projectile>
+		<Projectile id="5">
+			<ObjectId>Party Note</ObjectId>
+			<Damage>117</Damage>
+			<Speed>75</Speed>
+			<LifetimeMS>2000</LifetimeMS>
+			<Size>120</Size>
+		</Projectile>
 	</Object>
 	<Object type="0xD39E" id="Elder Beach Key">
 		<Class>Equipment</Class>
