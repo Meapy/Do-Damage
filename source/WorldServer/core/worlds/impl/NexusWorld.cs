@@ -36,14 +36,14 @@ namespace WorldServer.core.worlds.impl
 
     /// <summary>
     /// The Nexus. Everything in it is placed where its map puts it: the shops on their `Store N`
-    /// tiles, the market's stalls, the realm portals, and the people (the Support Bot, the quest
+    /// tiles, the market's stalls, Realm 2's portal, and the people (the Support Bot, the quest
     /// givers, the Broker, the villagers, the Arena's portal) on their marker regions (Nexus_Bot
     /// and so on), on whichever floor they are: the islands (tools/build_nexus_islands.py) are
     /// floors at several heights (World.Levels), the garden (tools/build_nexus.py) one.
     ///
     /// The game's Nexus is WorldManager.Nexus (<see cref="IsMain"/>). An admin can open another with
     /// /dungeon (the world `oldnexus`, the garden the islands replaced): a copy shows the
-    /// real Nexus's realm portals (RealmPortalMonitor's mirror), sells from its own stock
+    /// real Nexus's Realm 2 portal (RealmPortalMonitor's mirror), sells from its own stock
     /// (MerchantLists.Stock) and keeps its vault chests' items apart (DbNexusChest's space), its
     /// Arena portal leads to the real Nexus's Arena; everything that sends players "to the Nexus"
     /// still means the real one.
@@ -107,7 +107,7 @@ namespace WorldServer.core.worlds.impl
         public NexusWorld(GameServer gameServer, int id, WorldResource resource, World parent = null)
             : base(gameServer, id, resource, parent)
         {
-            PortalMonitor = new RealmPortalMonitor(gameServer, this, resource.RealmPortalNorth);
+            PortalMonitor = new RealmPortalMonitor(gameServer, this);
         }
 
         public override void Init()

@@ -536,7 +536,7 @@ namespace WorldServer.core.objects
                 foreach (var e in ServerEvents.Active(settings.events, DateTime.UtcNow))
                     SendInfo(e.Message());
                 if (owner.MapEvent == MapEvents.Christmas)
-                    SendInfo("Merry Christmas! The Nexus is snowed in until the end of December: find the Great Christmas Tree by the realm portals.");
+                    SendInfo("Merry Christmas! The Nexus is snowed in until the end of December: find the Great Christmas Tree by the realm portal.");
                 var freeGuildsUntil = GuildPrice.FreeUntil(settings);
                 if (GuildPrice.Free(freeGuildsUntil, DateTime.UtcNow))
                     SendInfo(GuildPrice.Message(freeGuildsUntil.Value));

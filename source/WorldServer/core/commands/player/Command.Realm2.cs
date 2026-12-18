@@ -22,7 +22,7 @@ namespace WorldServer.core.commands
         {
             public override string CommandName => "realm2";
 
-            /// <summary>Sends the player into the Nexus's Realm 2 (for /realm2 and /realm).</summary>
+            /// <summary>Sends the player into the Nexus's Realm 2 (for /realm2, /realm and /godlands).</summary>
             internal static bool EnterNexusRealm2(Player player)
             {
                 var open = player.GameServer.WorldManager.Nexus.PortalMonitor.Realm2();

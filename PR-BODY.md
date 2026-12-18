@@ -1,8 +1,9 @@
-Release 2.7.7: Realm 2 remade richer, with camps to find, and the Blademaster remade.
+Release 2.7.7: Realm 2 remade richer, with camps to find, and the Blademaster remade. Realm 2 is the Nexus's one realm portal now, and where `/godlands` leads. The Lair of Draconis, the Beachzone and Belladonna's Garden are rebuilt, and the Hidden Interregnum is a new dungeon. Bright ground is no longer blown out, with a World brightness slider, and the Nexus no longer freezes after a server hiccup. Deploys the client, the account server and the world server; nobody is disconnected.
 
 ## For players
 
 ### Realm 2
+- **One way in:** Realm 1's portal is gone from the Nexus, which leaves Realm 2's, and `/godlands` from outside a realm goes to Realm 2's Godlands rather than Realm 1's. Realm 1 itself stays open: the Realm Portal of a dungeon that wasn't opened in a realm still leads there.
 - **Three new lands, three new realm events:** in the ordinary realms and Realm 2 alike. The **Plague Doctor** sets his cures round him and treats you three ways; leave a cure and it boils over, break it and what spills heals you. At half health he operates behind eight of them. The **Possessed Pumpkin** sleeps among six small ones, breathes fire, rolls across its patch and shuts itself up until the small ones are smashed. The **Ancient Kaiju** picks from claws, a leap, stomps and a breath its back lights up for. They bring the Plaguebound Church, the Haunted Hollow and the Primeval Jungle, each with three monsters and two quests (the Hollow Bellringer, the Plague Abbess, the Headless Rider, the Hollow Witch, the Tyrant King, the Horned Elder). Eleven lands still close a Realm 2, now out of eighteen.
 - **Camps to find:** eleven camps stand in every Realm 2 from the moment it opens, one of each of eight kinds and three more in the Godlands. The Pirate's Tavern (lowlands and midlands): a haunted piano nobody can hurt until its drinkers are down. The Werewolf Pack's den, the Illegal Animal Merchant (who lets a tiger, a basilisk and a unicorn out in turn) and the False Sword in the Stone (swords fall on the marked ground): midlands. The Rebel Outpost: midlands and Godlands. The Giant Critter Brood, the Infernal Ironsmith (who forges his weapons against you) and the Slumbering Dragon, whose treasure can be robbed at a price: Godlands. A camp goes on the map and the events list once someone comes within sight, and new ones come as others are cleared.
 - **Sealed waystones:** three waystones stand in chains in the Godlands from the start, far from each other, each held by a guardian. The Iron Marshal's soldiers march round him, take the shots meant for him and fire on his word; the Gilded Magistrate hops about behind walls of shots with one gap, then leaves doubles; the Pale Prophet's light and dark rings alternate while one orb mends him and another blinds. Beat one and its waystone opens for the whole realm to teleport to. Resting beside any open waystone heals about 20 HP and 10 MP a second. Waystones are redrawn, with a glowing circle and pylons.
@@ -32,6 +33,11 @@ Release 2.7.7: Realm 2 remade richer, with camps to find, and the Blademaster re
 - **The Nexus no longer freezes** (a black screen on arrival) after a server hiccup catches a villager on a bridge.
 
 ## Details
+
+### One realm portal in the Nexus
+- `RealmPortalMonitor` adds a portal for Realm 2 only. The ordinary realms are opened and renewed as before, but the name of a closed one is now freed by the realm itself (`RealmGone`), since it has no portal to go with it. `GodlandsCommand` uses `EnterNexusRealm2`. The minimap's "Realm Portals" mark, the Support Bot's line, `/visit`'s message and the wiki follow.
+- Files: `PortalMonitor.cs`, `WorldManager.cs`, `RealmWorld.cs`, `NexusWorld.cs`, `NexusPlaces.cs`, `NexusGuide.cs`, `UnrankedCommands.cs`, `WorldResource.cs` and `Worlds.xml` (`<RealmPortalNorth>` is gone). Nothing was regenerated.
+- World server only; nobody is disconnected. No Redis change: the realms' snapshots reopen as before.
 
 ### Realm 2's camps
 - Inspired by the heroes' camps of Exalted Sanctum's realm; art, names, health and loot are this game's. See SETUP-LOCAL.md, "Realm 2's camps".
@@ -113,6 +119,7 @@ Exalted Sanctum hasn't got this dungeon (its roster leaves it out), so this foll
 - Client only; nobody is disconnected. No Redis change.
 
 ## Checks
+- One realm portal: on an isolated stack `/godlands` from the Nexus landed in Realm 2's Godlands, a Realm Portal spawned in a vault led to the ordinary realm, and closing that realm opened another by itself. The shrine without its caverns wasn't looked at in the client.
 - `Realm2CampTests`: every camp's monsters and scenery are in the data, five seeds have room for all eleven, each camp can be walked into, and the snapshot keeps them.
 - `Realm2LairTests`: on twelve seeds and sizes every land has both its lairs, dry, clear of the arena and open to walk into. `BehaviorStatesTests` checks every Realm 2 monster fires only shots it has.
 - Each of the thirty lairs was seen in the game on an isolated stack.

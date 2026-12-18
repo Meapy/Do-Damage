@@ -12,9 +12,10 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
-## Unreleased
+## 2.7.7 (2026-12-18)
 
 ### Realm 2
+- **One way in:** the Nexus has one realm portal now, Realm 2's: Realm 1's is gone. `/godlands` takes you to Realm 2's Godlands too, from anywhere outside a realm.
 - **Three new lands, three new realm events:** the Plague Doctor brings the Plaguebound Church, the Possessed Pumpkin the Haunted Hollow, and the Ancient Kaiju the Primeval Jungle. Each has two quests and three monsters of its own, scenery in 3D and a pool to keep out of. Break the Doctor's cures and stand in what spills: they work. The three come in the ordinary realms too, sometimes Empowered, and each drops a core and an untiered item for the Realmforge: the Doctor's Flask of the Last Cure (Assassin), the Pumpkin's Jack-o'-Lantern Trap (Huntress) and the Kaiju's Titan's Backplate (Knight), each with two Realmforged forms. A Realm 2 now draws its eleven lands from eighteen.
 - **Camps to find:** eleven camps stand in every Realm 2, from the lowlands to the Godlands, each held by a small boss with a fight and loot of its own: a pirates' tavern, a werewolf pack, an animal smuggler, a sword in a stone, a rebel outpost, a critter brood, an infernal ironsmith and a dragon asleep on its gold, each in solid scenery round a great painted floor. Come close and one goes on the map and the events list; new ones come as others are cleared.
 - **Sealed waystones:** three stand in the Godlands from the start, each held by a guardian: the Iron Marshal and his marching soldiers, the Gilded Magistrate behind his walls of shots, and the Pale Prophet with his sun and moon. Beat one and its waystone opens for everyone. Waystones look grander, and resting beside one heals you.

@@ -11,8 +11,8 @@ namespace WorldServer.core.worlds.impl
     /// Realm 2 (SETUP-LOCAL.md, "Realm 2"): a realm made afresh each time its key opens one, with
     /// the Godlands, and a land for each realm event drawn into it when the event comes
     /// (Realm2Generator, Realm2EventPainter). It closes as a realm does, once its events are
-    /// defeated (RealmManager with a layout). The Nexus keeps one open behind a portal beside the
-    /// realms' (RealmPortalMonitor), but doesn't list it among them (no Realm Portals lead here).
+    /// defeated (RealmManager with a layout). The Nexus keeps one open behind its one realm portal
+    /// (RealmPortalMonitor), but doesn't list it among the realms (no Realm Portals lead here).
     /// </summary>
     public sealed class Realm2World : RealmWorld
     {

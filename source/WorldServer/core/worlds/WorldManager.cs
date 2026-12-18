@@ -114,12 +114,11 @@ namespace WorldServer.core.worlds
                 {
                     Threads.Add(world.Id, new RootWorldThread(this, world));
                 }
-                GameServer.WorldManager.Nexus.PortalMonitor.AddPortal(world);
                 return world;
             });
         }
 
-        /// <summary>The Nexus's own Realm 2 (RealmPortalMonitor), built on a pool thread like a realm, its portal beside the realms'.</summary>
+        /// <summary>The Nexus's own Realm 2 (RealmPortalMonitor), built on a pool thread like a realm, with its portal in the Nexus.</summary>
         public void CreateNewRealm2Async(string name, Action<World> failed, RealmSnapshot restore = null)
         {
             var worldResource = GameServer.Resources.GameData.GetWorld("Realm 2");
@@ -334,6 +333,8 @@ namespace WorldServer.core.worlds
             // portal never leads to a world that's gone (and the Nexus opens a new Realm 2)
             if (world is RealmWorld { HasNexusPortal: true })
                 Nexus?.PortalMonitor.RemovePortal(world.Id);
+            if (world is RealmWorld { ListedInNexus: true, Closed: false })
+                Nexus?.PortalMonitor.RealmGone(world);
 
             if (world is RealmWorld or NexusWorld)
             {

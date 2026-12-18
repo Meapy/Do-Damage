@@ -139,8 +139,8 @@ python tools\testclient\iso_stack.py --slot 1 stop
 - A world server that dies at start with `SocketException (10048)` in `ws.out` found its port
   taken, sometimes by another program's outgoing connection (`netstat -ano` shows the port as a
   local one, ESTABLISHED to some server): stop the slot and start the next one.
-- `/realm` goes into the Nexus's Realm 2, not a classic realm (that's a cavern portal in the
-  Nexus, out of the bot's sight from its spawn). Realm 2 has every realm event as a land: bring
+- `/realm` goes into the Nexus's Realm 2, as `/godlands` does, not a classic realm (no portal
+  in the Nexus: `/vault`, `/spawn Realm Portal` and `--enter "Realm Portal"`). Realm 2 has every realm event as a land: bring
   one with `/realm2 next <land> [empowered]`, then `/realm2 last` to stand beside its arena
   (`/realmevent ... here` does nothing in there; hold `d` 2.5 s, then `w` 1.3 s, to walk in to its
   boss), and

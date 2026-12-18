@@ -39,14 +39,11 @@ namespace WorldServer.core.worlds
             "Nebula", "Halcyon", "Umbra", "Verdance", "Maelstrom", "Empyrean"
         };
 
-        // The portals sink into the Nexus garden's floor (tools/build_nexus_garden.py): a cavern for
-        // each realm on the shrine's `Realm Portals` tiles, Realm 2's vortex on its `Realm2 Portal`
-        // tile. Drawn flat several tiles across by the Rust client (`GroundSize`).
-        private const string REALM_PORTAL = "NG Realm Cavern";
+        // Only Realm 2 has a portal in the Nexus: its vortex, sunk into the shrine's floor on the
+        // `Realm2 Portal` tile (tools/build_nexus_garden.py), drawn flat several tiles across by the
+        // Rust client (`GroundSize`). The other realms are kept open here without one: the
+        // Realm Portals of dungeons not opened in a realm lead to them.
         private const string REALM2_PORTAL = "NG Realm2 Vortex";
-        // this Nexus's realm portal north of its Realm 2 portal (its world's `<RealmPortalNorth>`,
-        // a cavern turned round so its steps face away from the shrine's middle), else REALM_PORTAL
-        private readonly string _realmPortalNorth;
 
         private readonly object _access = new object();
         private readonly GameServer _gameServer;
@@ -57,16 +54,11 @@ namespace WorldServer.core.worlds
         private bool _realm2Building;       // the Nexus's Realm 2 is being built
         private int _realm2Failures;
 
-        public RealmPortalMonitor(GameServer manager, World world, string realmPortalNorth = null)
+        public RealmPortalMonitor(GameServer manager, World world)
         {
             _gameServer = manager;
             _world = world;
-            _realmPortalNorth = string.IsNullOrEmpty(realmPortalNorth) ? REALM_PORTAL : realmPortalNorth;
         }
-
-        // the cavern for a spot: turned north of the Realm 2 portal (its steps to the north)
-        private string RealmPortalAt(Position pos) =>
-            _world.Marker(TileRegion.Realm2_Portal) is { } middle && pos.Y < middle.Y ? _realmPortalNorth : REALM_PORTAL;
 
         public void CreateNewRealm()
         {
@@ -80,29 +72,24 @@ namespace WorldServer.core.worlds
             }
         }
 
-        public void AddPortal(World world)
+        public void AddPortal(Realm2World world)
         {
             lock (_access)
             {
                 if (_portals.ContainsKey(world.Id))
                     return;
 
-                var realm2 = world is Realm2World;
-                var pos = realm2 ? Realm2Spot() : GetRandPosition();
-
                 // on the islands, on the portals' floor (the ground there)
-                var kind = realm2 ? REALM2_PORTAL : RealmPortalAt(pos);
-                if (_world.CreateNewEntity(kind, pos.X + 0.5f, pos.Y + 0.5f) is not Portal portal)
+                var pos = Realm2Spot();
+                if (_world.CreateNewEntity(REALM2_PORTAL, pos.X + 0.5f, pos.Y + 0.5f) is not Portal portal)
                 {
-                    WorldServer.utils.StaticLogger.Instance.Error($"{_world.IdName}: no portal {kind} to {PortalName(world)}");
+                    WorldServer.utils.StaticLogger.Instance.Error($"{_world.IdName}: no portal {REALM2_PORTAL} to {PortalName(world)}");
                     return;
                 }
                 portal.WorldInstance = world;
                 portal.Name = $"{PortalName(world)} (0/{MAX_PER_REALM})";
-                if (world is RealmWorld realm)
-                    realm.HasNexusPortal = true;
-                if (realm2)
-                    _realm2Building = false;
+                world.HasNexusPortal = true;
+                _realm2Building = false;
 
                 _portals.Add(world.Id, portal);
             }
@@ -189,9 +176,10 @@ namespace WorldServer.core.worlds
                 }
                 foreach (var (world, usable) in theirs)
                 {
-                    if (!_portals.ContainsKey(world.Id))
-                        AddPortal(world);
-                    var portal = _portals[world.Id];
+                    if (!_portals.ContainsKey(world.Id) && world is Realm2World realm2)
+                        AddPortal(realm2);
+                    if (!_portals.TryGetValue(world.Id, out var portal))
+                        continue;
                     portal.Usable = usable;
                     var count = 0;
                     world.GetPlayerCount(ref count);
@@ -249,44 +237,31 @@ namespace WorldServer.core.worlds
                 if (!_portals.TryGetValue(worldId, out var portal))
                     return;
 
-                if (portal.WorldInstance is not Realm2World)
-                {
-                    var name = portal.WorldInstance.DisplayName;
-                    _actives.Remove(name);
-                    Names.Add(name);
-                }
-
                 _world.LeaveWorld(portal);
                 _portals.Remove(worldId);
             }
         }
 
-        // Realm 2's own tile, else beside the realms' portals
+        /// <summary>A realm (not a Realm 2) has closed: its name is free, and another opens in its place.</summary>
+        public void RealmGone(World realm)
+        {
+            lock (_access)
+            {
+                _actives.Remove(realm.DisplayName);
+                Names.Add(realm.DisplayName);
+            }
+        }
+
+        // Realm 2's own tile, else a free `Realm Portals` one
         private Position Realm2Spot()
         {
             foreach (var (t, _) in _world.RegionTiles(TileRegion.Realm2_Portal))
                 if (!_portals.Values.Any(p => p.X == t.X + 0.5f && p.Y == t.Y + 0.5f))
                     return new Position(t.X, t.Y);
-            return NextToRealms();
+            return GetRandPosition();
         }
 
-        // the free realm portal spot nearest a realm's portal (beside Realm 1's), or any free one
-        private Position NextToRealms()
-        {
-            var free = _world.RegionTiles(TileRegion.Realm_Portals)
-                .Select(t => t.Point)
-                .Where(k => !_portals.Values.Any(p => p.X == k.X + 0.5f && p.Y == k.Y + 0.5f))
-                .ToList();
-            if (free.Count == 0)
-                return GetRandPosition();
-            var realms = _portals.Values.Where(p => p.WorldInstance is not Realm2World).ToList();
-            if (realms.Count == 0)
-                return GetRandPosition();
-            var best = free.OrderBy(k => realms.Min(p => Math.Abs(p.X - k.X - 0.5f) + Math.Abs(p.Y - k.Y - 0.5f) * 1.5f)).First();
-            return new Position(best.X, best.Y);
-        }
-
-        // a free `Realm Portals` tile at random (the realms' caverns), or any of them when all are taken
+        // a free `Realm Portals` tile at random, or any of them when all are taken
         private Position GetRandPosition()
         {
             var tiles = _world.RegionTiles(TileRegion.Realm_Portals).Select(t => t.Point).ToList();

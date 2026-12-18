@@ -735,7 +735,7 @@ namespace WorldServer.core.commands.player
     }
 
     // In a realm, a jump to a random spot in its godlands. Anywhere else (the Nexus, a dungeon), a
-    // trip to the busiest realm, landing in its godlands (RealmWorld picks up PendingArrivals).
+    // trip to the Nexus's Realm 2, landing in its godlands (RealmWorld picks up PendingArrivals).
     internal class GodlandsCommand : Command
     {
         public override string CommandName => "godlands";
@@ -748,16 +748,11 @@ namespace WorldServer.core.commands.player
         {
             if (!(player.World is RealmWorld))
             {
-                var realm = player.GameServer.WorldManager.GetRealms().Where(w => !w.IsPlayersMax())
-                    .OrderByDescending(w => w.Players.Count).FirstOrDefault();
-                if (realm == null)
-                {
-                    player.SendError("No realm is open right now.");
-                    return false;
-                }
                 PendingArrivals[player.AccountId] = DateTime.UtcNow.AddMinutes(1);
-                player.Reconnect(realm);
-                return true;
+                if (Command.Realm2.EnterNexusRealm2(player))
+                    return true;
+                PendingArrivals.TryRemove(player.AccountId, out _);
+                return false;
             }
 
             if (!player.CanTeleport())
@@ -1161,7 +1156,7 @@ namespace WorldServer.core.commands.player
         }
     }
 
-    // /realm: into the Nexus's Realm 2, as /realm2 from outside one (Realm 1 is its Nexus portal).
+    // /realm: into the Nexus's Realm 2, as /realm2 from outside one.
     internal class RealmCommand : Command
     {
         public override string CommandName => "realm";

@@ -9,7 +9,7 @@ blurb: Endless waves of bosses, and a five-floor boss tower.
 ## The Arena
 
 Waves of bosses and their monsters, harder each time, until everyone has fallen. Walk into the sand
-pit in the Nexus's shrine of realm portals, or type `/arena`. Everyone who goes in before the
+pit beside Realm 2's portal in the Nexus, or type `/arena`. Everyone who goes in before the
 countdown ends plays the same game. `/arenas` lists the games running.
 
 **How it goes:**

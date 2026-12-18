@@ -70,7 +70,7 @@ namespace WorldServer.core.worlds.impl
             "The spawn heals you while you stand on it, and so do the stone water basins around it.",
             "Type /vault to store items in your vault; they stay safe when a character dies.",
             "Type /shop to see the shops: abilities, weapons, armor, potions and keys for fame.",
-            "The realm portals are sunk into the floor of the shrine, north-west across the cobbled bridge: walk onto one to enter.",
+            "The realm portal is sunk into the floor of the shrine, north-west across the cobbled bridge: walk onto it to enter.",
             "The Divine Forge, in the village east of the spawn just north of the shopping street, forges items and buys the ones you don't need for fame. /forge takes you there.",
             "The Marketplace is in the village east of the spawn: talk to the Market Broker to sell your items to other players for fame, or buy theirs. /market takes you there.",
             "Type /tell <name> <message> to whisper, and /trade <name> to trade.",
@@ -81,7 +81,7 @@ namespace WorldServer.core.worlds.impl
 
         // the same on the islands (a Nexus of floors), where the places are elsewhere
         private static readonly string[] IslandLines = Lines.Select(l =>
-            l.StartsWith("The realm portals") ? "The realm portals are sunk into the floor of the shrine on the island below, south down the stone bridge: walk onto one to enter."
+            l.StartsWith("The realm portal") ? "The realm portal is sunk into the floor of the shrine on the island below, south down the stone bridge: walk onto it to enter."
             : l.StartsWith("The Divine Forge") ? "The Divine Forge is in the smithy at the south-west of the market island, west across the bridge. It forges items and buys the ones you don't need for fame. /forge takes you there."
             : l.StartsWith("The Marketplace") ? "The Marketplace is on the market island, west across the bridge: talk to the Market Broker to sell your items to other players for fame, or buy theirs. /market takes you there."
             : l).Concat(new[] { "The Hall of Champions is on top of the Arena tower, east across the bridge. There's a bar up there too: mind the barman." }).ToArray();

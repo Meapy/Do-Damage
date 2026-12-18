@@ -64,7 +64,7 @@ namespace Shared
             {
                 case Kind.Gone: return $"{target} is between worlds: try again in a moment.";
                 case Kind.Nexus: return $"{target} is in the Nexus: go there the usual way.";
-                case Kind.Realm: return $"{target} is in a realm, which /visit doesn't reach: take a realm portal from the Nexus (or /realm2).";
+                case Kind.Realm: return $"{target} is in a realm, which /visit doesn't reach: try /realm.";
                 case Kind.Vault: return $"{target} is in their vault, which only they can enter.";
                 case Kind.GuildHall: return $"{target} is in their guild hall, which only its guild can enter.";
                 case Kind.Test: return $"{target} can't be visited there.";
