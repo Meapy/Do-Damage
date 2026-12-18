@@ -168,7 +168,8 @@ logs the server's ping and the gaps between NewTicks. Its flags:
   beside it, or the repository's. It uses the ability it has equipped, and `/give` only drops a
   Soulbound Loot Bag, which the bot doesn't open: to fight with a given item, write it into the
   character's `items` in the stack's own Redis while it's offline (`HGET char.<account>.<char>
-  items`: two bytes a slot, little-endian, slot 1 the ability), then join with `--char <id>`. The
+  items`: two bytes a slot, little-endian, 28 slots, slot 1 the ability; from Python use a socket, as
+  `redis-cli` on Windows turns each 0x0A byte into two, and a wrong length closes the connection at `LOAD`), then join with `--char <id>`. The
   vault's Training Dummy (1,000,000 health, not Invincible) is an enemy too: the bot may fight it
   rather than what you `/spawn`, and it has the most health of anything there. Every class gets
   `ServerPlayerShoot`s, so their count at the end doesn't show a power's own shots: to see one
@@ -216,6 +217,7 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--lang <code>` | Use that language for this run |
 | `--walk-to x,y[;x,y...]` | Walk to world positions in turn |
 | `--hold <key>:<ms>` | Hold keys in turn, from the first world joined: `w a s d q e r o z 0 1`-`8 space hp mp`, `f` fires toward `--aim`, `i` toggles autofire, `-` waits |
+| `--cast <ms>` | Use the ability that often while the `--hold` script runs, so it can be cast walking (a Blademaster's cuts follow the walk) |
 | `--aim <degrees>` / `--aim auto` | Where `f` fires, or at the nearest enemy (turns on `/autoaim`, which needs an admin) |
 | `--mouse x,y` | Put the mouse there and ignore the real one: tooltips, aiming |
 | `--mouse-script "down@ms:x,y;move@ms:x,y;up@ms:x,y;right@ms:x,y"` | Mouse steps after joining (also `middle`, `mdown`, `mup` for pings), timed from the first world joined; with `--stay` from the character list, the main menu or a `--screen class:0x...` page instead |

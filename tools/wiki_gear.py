@@ -664,6 +664,21 @@ class Gear:
                     "for each Chi spent (every third punch that lands builds one, up to five); with all five, the "
                     "enemies are Armor Broken for 3s and you go Berserk for 4s; you can't be hurt while you flow, and each enemy struck on the way gives back a Chi, up to two"
                     % (n("maxDistance", "6"), n("totalDamage"), n("impactDamage"), n("radius"), n("amount"), n("range")))
+        if e == "BladeArts":
+            # a Blademaster's jacket (Player.BladeArts.cs): the art by the walk against the aim
+            # (toward within 60 degrees, away past 120), WhirlRadius, PartingRadius, StillPercent,
+            # ArtMomentMs, the chain's ChainMs and ChainLinks; the jacket's other effects wait for the third
+            still = int(float(g("impactDamage") or 0) * 1.6)
+            return ("cuts with both blades, past defense, the cut chosen by how you walk. Toward your aim: the Gale Cut, "
+                    "crossed blades of wind flying %s tiles, %s damage to every enemy in the way. Sideways: the Whirl "
+                    "Cut, %s damage within 3.2 tiles of you, and you're Armored for 1.5s. Away: the Parting Cut, %s "
+                    "damage within 2.2 tiles of your aim, and you're Speedy for 1.5s. Standing still: the Still Cut, %d "
+                    "damage to the enemy nearest your aim. Three different cuts, each within 4s of the last, open "
+                    "Thousand Cuts where you aim: %s damage within %s tiles%s; the same cut twice starts the "
+                    "chain again%s"
+                    % (n("maxDistance"), n("impactDamage"), n("impactDamage"), n("impactDamage"), still,
+                       n("totalDamage"), n("radius"), ", and they carry you there" if g("carry") == "true" else "",
+                       ". What follows comes only with Thousand Cuts"))
         if e == "DrawGlyph":
             # an Adept's quill (Player.Glyph.cs): GlyphMax, GlyphStepPercent, GlyphKnotPercent,
             # GlyphMinLine, GlyphSlowMs and GlyphBreakMs; an untiered one's twist is its EffectInfo

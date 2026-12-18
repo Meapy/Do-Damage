@@ -1,4 +1,4 @@
-Release 2.7.7: Realm 2 remade richer, with camps to find.
+Release 2.7.7: Realm 2 remade richer, with camps to find, and the Blademaster remade.
 
 ## For players
 
@@ -11,6 +11,11 @@ Release 2.7.7: Realm 2 remade richer, with camps to find.
 
 ### The Realm
 - **Oryx has opinions:** he had no lines for nearly every event. He now speaks as each comes, taunts you now and then while it stands and complains when it falls, naming whoever landed the last hit.
+
+### Classes
+- **The Blademaster, remade:** the jacket is now the Blade Arts, four cuts chosen by how you walk against your aim, a use every 0.45 s at about half the old cost. Toward: the **Gale Cut**, crossed blades of wind that fly on through everything. Sideways: the **Whirl Cut** round you, and Armored for 1.5 s. Away: the **Parting Cut**, a cross that opens at your aim, and Speedy for 1.5 s. Standing still: the **Still Cut**, 60% harder on the enemy nearest your aim. Three different cuts, each within 4 s of the last, open **Thousand Cuts** at your aim; repeating one starts the chain again. All ignore defense. Everyone sees a Blademaster's chain over their head; your own feet show the next cut.
+- **Jackets:** what else a jacket does (its auras, the Realmforged coats' powers, Stolen Hours) comes with Thousand Cuts. The Jacket of Balance no longer teleports on its own: its Thousand Cuts carry you to them. New pictures for all ten.
+- **Looks:** the class is redrawn, with five Armoire skins: the Straw Hat Wanderer, the Oni Duelist, the Snow Fox and the Viper (200 gold), and the Asura of a Thousand Cuts (800), each with a quiet effect of its own.
 
 ## Details
 
@@ -56,10 +61,18 @@ Release 2.7.7: Realm 2 remade richer, with camps to find.
 - `RealmManager.Score.cs` (what each kill is worth, the caps), `OryxLines.cs`, `RealmManager*.cs`, `RealmSnapshots.cs` (`Bonus`), `RealmEvents.cs` (a last byte, `Part`); client `events.rs` and the `proto` crate.
 - World server and client redeploy, in either order: an older client doesn't read the byte, and a newer one does without it.
 
+### The Blademaster's Blade Arts
+- Server: `Player.BladeArts.cs` (new), `Player.UseItem.cs`, `Player.cs`, `MoveHandler.cs`, `ActivateEffect(s).cs`, `StatDataType.cs` (stat 236, `Blades`); numbers in both copies of `DoomedRealms.xml`, `CrucibleObjects.xml` and `CustomItems.xml`.
+- Client: `particles/blades.rs` (new; looks 130 and 131), `auras.rs` (five skins' effects), the tooltip and its ten translations, `game.rs` (a cut's art goes in `UseItem`'s use type, 4 and up).
+- Art: `tools/draw_blademaster.py` (new) draws the class's block in the doomed `players.png`, the skins (0xE290-0xE294) and the jackets' icons; `tools/gen_rs_manifest.py` lists them.
+- `tools/build_crucible.py` and `tools/build_realm_lines.py` hold the two lines' new numbers, but weren't rerun whole: both now undo committed changes to other items (community sprites among them), so only the three coats were taken from them. Worth mending before the next rerun.
+- World and account servers and client redeploy together; nobody is disconnected and no data changes. An older client's jacket still works: the server picks the cut from its last move, without the new effects.
+
 ## Checks
 - `Realm2CampTests`: every camp's monsters and scenery are in the data, five seeds have room for all eleven, each camp can be walked into, and the snapshot keeps them.
 - `Realm2LairTests`: on twelve seeds and sizes every land has both its lairs, dry, clear of the arena and open to walk into. `BehaviorStatesTests` checks every Realm 2 monster fires only shots it has.
 - Each of the thirty lairs was seen in the game on an isolated stack.
 - `RealmScoreTests`: the caps hold for any number of events needed, and Oryx has lines for every event.
 - The three new lands' lairs and bosses were seen on an isolated stack. How long a Realm 2 now takes to close, and how hard the three bosses are for a group, haven't been measured with players.
-- All server tests (862) and client tests (345) pass. A Realm 2 on the test stack costs about 0.3 ms of a 100 ms tick, and its monster count levels off as its lands fill.
+- `BladeArtsTests`: every jacket has its Blade Arts first, tiers only rise, the arts follow the angle, the chain needs three different cuts, and Thousand Cuts add up to their damage. Seen in a vault on an isolated stack: cutting while walking each way (the client's new `--cast` test flag), the chain, the Still Cut, Thousand Cuts, the tooltip and two of the skins. How the new jackets compare with other classes over a long fight hasn't been measured with players.
+- All server tests (879) and client tests (348) pass. A Realm 2 on the test stack costs about 0.3 ms of a 100 ms tick, and its monster count levels off as its lands fill.

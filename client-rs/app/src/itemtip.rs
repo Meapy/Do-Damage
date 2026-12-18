@@ -583,8 +583,14 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
     let mut bases: Vec<String> = Vec::new();
     let mut wis_scaled: Option<f64> = None;
     let mut wis_modded = false;
+    // a Blademaster's jacket: what follows its cuts comes only with Thousand Cuts (`Player.BladeArts.cs`)
+    let mut cuts = false;
     for a in xml.children_named("Activate") {
         let effect = a.text.trim();
+        if std::mem::take(&mut cuts) {
+            t.numbers.push(sentence(tr("And with Thousand Cuts:"), 13.0));
+        }
+        cuts = effect == "BladeArts";
         if effect == "PermaPet" {
             pet_rows(&mut t, a, st.pet);
             continue;
@@ -1075,6 +1081,27 @@ pub(crate) fn activate_rows(a: &Element, share: f64, dmg: f64, wis: Option<i32>)
                 row(tr("Thrown back"), tf!("Every shot your wings catch flies back at whoever fired it, {p}% of its damage", p = a.attr_int("reflectPercent", 0))),
                 Row { label: tr("Burst").to_owned(), value: tf!("{n} damage within {range}", n = burst, range = tiles(num_of("radius"))), changed: c2, base: b2 },
             ]
+        }
+        // a Blademaster's jacket (the server's `Player.BladeArts.cs`)
+        "BladeArts" => {
+            use crate::particles::blades::{LINKS, MOMENT_MS, PARTING_RADIUS, STILL_PERCENT, WHIRL_RADIUS};
+            keywords.push(tr("Ignores Defense").to_owned());
+            let (cut, c1, b1) = hurt("impactDamage");
+            let still = num(((num_of("impactDamage") * dmg).floor() * STILL_PERCENT as f64 / 100.0).floor());
+            let (storm, c2, b2) = hurt("totalDamage");
+            let moment = secs(MOMENT_MS as f64 / 1000.0);
+            let reach = tiles(num_of("maxDistance"));
+            let mut r = vec![
+                Row { label: tr("Gale Cut").to_owned(), value: tf!("Walking toward your aim: {n} damage to everything on its way, {range} far", n = cut.clone(), range = reach), changed: c1, base: b1 },
+                row(tr("Whirl Cut"), tf!("Walking sideways: {n} damage within {range} of you, and you're Armored for {time}", n = cut.clone(), range = tiles(WHIRL_RADIUS), time = moment.clone())),
+                row(tr("Parting Cut"), tf!("Walking away: {n} damage within {range} of your aim, and you're Speedy for {time}", n = cut, range = tiles(PARTING_RADIUS), time = moment)),
+                row(tr("Still Cut"), tf!("Standing still: {n} damage to the enemy nearest your aim", n = still)),
+                Row { label: tr("Thousand Cuts").to_owned(), value: tf!("{k} different cuts in a row: {n} more damage within {range} of your aim", k = LINKS, n = storm, range = tiles(num_of("radius"))), changed: c2, base: b2 },
+            ];
+            if a.attr("carry") == Some("true") {
+                r.push(row("", tr("Thousand Cuts take you to where you aim").to_owned()));
+            }
+            r
         }
         // an Adept's quill (the server's `Player.Glyph.cs`)
         "DrawGlyph" => {

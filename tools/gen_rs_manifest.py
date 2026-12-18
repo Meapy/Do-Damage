@@ -120,6 +120,9 @@ RS_ONLY_SETS = [
     ("sharklordMaws16x16", "kabam/rotmg/assets/custom/images/SharklordMaws16x16.png", 16, 16),
     # the Vaelith's wings, the Sovereign's Descent's icons by tier (tools/draw_vaelith.py)
     ("vaelithWings16x16", "kabam/rotmg/assets/custom/images/VaelithWings16x16.png", 16, 16),
+    # the Blademaster's jackets: the Blade Arts' by tier, then the Jacket of Balance
+    # (tools/draw_blademaster.py)
+    ("blademasterCoats16x16", "kabam/rotmg/assets/custom/images/BlademasterCoats16x16.png", 16, 16),
     # the Adept's quills, their glyphs' icons by tier (tools/draw_adept.py)
     ("adeptQuills16x16", "kabam/rotmg/assets/custom/images/AdeptQuills16x16.png", 16, 16),
     # sprites players drew in the Sprite Editor and admins approved (tools/community_sprites.py)
@@ -206,6 +209,11 @@ RS_ONLY_CHARS = [
      "kabam/rotmg/assets/custom/images/MonkSkinsMask8x8.png"),
     ("monkSkins16", "kabam/rotmg/assets/custom/images/MonkSkins16x16.png", 16, 16, 112, 48, "right",
      "kabam/rotmg/assets/custom/images/MonkSkinsMask16x16.png"),
+    # the Blademaster's skins sold at the Armoire, with their dye masks (tools/draw_blademaster.py)
+    ("blademasterSkins8", "kabam/rotmg/assets/custom/images/BlademasterSkins8x8.png", 8, 8, 56, 24, "right",
+     "kabam/rotmg/assets/custom/images/BlademasterSkinsMask8x8.png"),
+    ("blademasterSkins16", "kabam/rotmg/assets/custom/images/BlademasterSkins16x16.png", 16, 16, 112, 48, "right",
+     "kabam/rotmg/assets/custom/images/BlademasterSkinsMask16x16.png"),
     # the Adept's skins sold at the Armoire, with their dye masks (tools/draw_adept.py)
     ("adeptSkins8", "kabam/rotmg/assets/custom/images/AdeptSkins8x8.png", 8, 8, 56, 24, "right",
      "kabam/rotmg/assets/custom/images/AdeptSkinsMask8x8.png"),
@@ -324,6 +332,8 @@ RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/MonkSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/MonkStrikes.xml",
                       "kabam/rotmg/assets/custom/xmls/AdeptSkins.xml",
+                      # the Blademaster's, the same way (tools/draw_blademaster.py)
+                      "kabam/rotmg/assets/custom/xmls/BlademasterSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/KingSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/BardSkins.xml",
                       "kabam/rotmg/assets/custom/xmls/SharklordSkins.xml",

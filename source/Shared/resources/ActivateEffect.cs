@@ -136,6 +136,9 @@ namespace Shared.resources
         public readonly int LineDamage;
         public readonly int LingerMS;
         public readonly int Look;
+        // a Blademaster's jacket (Player.BladeArts.cs): Thousand Cuts takes its wearer along (the Jacket of
+        // Balance's)
+        public readonly bool Carry;
 
         public ActivateEffect(XElement e)
         {
@@ -251,6 +254,7 @@ namespace Shared.resources
             LineDamage = e.GetAttribute<int>("lineDamage");
             LingerMS = (int)(e.GetAttribute<float>("linger") * 1000);
             Look = e.GetAttribute<int>("look", -1);
+            Carry = e.Attribute("carry")?.Value == "true";
 
             if (e.Attribute("totalDamage") != null)
                 TotalDamage = Utils.FromString(e.Attribute("totalDamage").Value);

@@ -24,6 +24,10 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### The Realm
 - **Oryx has opinions:** he speaks up as each event comes, taunts you while it stands and complains once it falls, by name if you land the last hit. In Realm 2 too.
 
+### Classes
+- **The Blademaster, remade:** your jacket now cuts with both blades, and your feet choose the cut. Walk toward your aim and crossed blades of wind fly out; sideways, you cut everything round you and are Armored; away, a cross opens where you aim and you run faster; stand still for one heavy cut. Do three different cuts in a row and **Thousand Cuts** open where you aim, with the jacket's other powers. Marks over your head show your chain, and an arc at your feet which cut comes next. All of it ignores defense.
+- **Jackets and looks:** every jacket has new numbers and its own picture. The Jacket of Balance carries you into its Thousand Cuts, and the Coat of Stolen Hours and the Coat of the Lost Lands save their powers for them. The Blademaster is redrawn with a blade in each hand, with five new skins at the Armoire: the Straw Hat Wanderer, the Oni Duelist, the Snow Fox, the Viper and the Asura of a Thousand Cuts.
+
 ## 2.7.6 (2026-12-17)
 
 ### Game

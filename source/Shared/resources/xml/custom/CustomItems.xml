@@ -3749,13 +3749,15 @@
 		<BagType>6</BagType>
 		<FameBonus>5</FameBonus>
 		<Soulbound/>
-		<Sound>spell/fire_nova</Sound>
+		<Sound>weapon/spear_woosh</Sound>
 		<Usable/>
 		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
-		<MpCost>100</MpCost>
+		<MpCost>35</MpCost>
+		<Cooldown>0.45</Cooldown>
 		<ActivateOnEquip stat="26" amount="4">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="27" amount="4">IncrementStat</ActivateOnEquip>
+		<Activate impactDamage="270" totalDamage="900" radius="4" maxDistance="8" look="11">BladeArts</Activate>
 		<Activate effect="Armored" duration="4.5" range="8">ConditionEffectAura</Activate>
 		<Activate effect="Damaging" duration="4.5">ConditionEffectSelf</Activate>
 		<Activate stat="20" amount="15" duration="6">StatBoostSelf</Activate>
@@ -3772,18 +3774,20 @@
 		<Description>The Coat of the Lost Lands, reforged in the realm's stone. Its crystals answer when you're struck.</Description>
 		<RealmLine event="Lord of the Lost Lands" core="Lost Crystal" ut="Coat of the Lost Lands" forged="Realmforged Coat of the Lost Lands"/>
 		<Realmforged/>
-		<RealmForm name="Crystal Guard" awakened="The next 5.">Your next 3 hits taken within 6 s are halved.</RealmForm>
-		<RealmForm name="Crystal Wall" awakened="They stand for 6 s.">Crystals rise round you for 4 s: everyone within 3 tiles takes 15% less from every blow. No defense aura.</RealmForm>
+		<RealmForm name="Crystal Guard" awakened="The next 5.">After Thousand Cuts, your next 3 hits taken within 6 s are halved.</RealmForm>
+		<RealmForm name="Crystal Wall" awakened="They stand for 6 s.">Thousand Cuts raises crystals round you for 4 s: everyone within 3 tiles takes 15% less from every blow. No defense aura.</RealmForm>
 		<BagType>6</BagType>
 		<FameBonus>6</FameBonus>
 		<Soulbound/>
-		<Sound>spell/fire_nova</Sound>
+		<Sound>weapon/spear_woosh</Sound>
 		<Usable/>
 		<ActivateOnEquip stat="0" amount="61">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="3" amount="61">IncrementStat</ActivateOnEquip>
-		<MpCost>100</MpCost>
+		<MpCost>35</MpCost>
+		<Cooldown>0.45</Cooldown>
 		<ActivateOnEquip stat="26" amount="5">IncrementStat</ActivateOnEquip>
 		<ActivateOnEquip stat="27" amount="5">IncrementStat</ActivateOnEquip>
+		<Activate impactDamage="285" totalDamage="900" radius="4" maxDistance="8" look="11">BladeArts</Activate>
 		<Activate effect="Armored" duration="5" range="8">ConditionEffectAura</Activate>
 		<Activate effect="Damaging" duration="5">ConditionEffectSelf</Activate>
 		<Activate stat="20" amount="15" duration="7">StatBoostSelf</Activate>

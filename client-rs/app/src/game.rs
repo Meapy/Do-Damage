@@ -1394,6 +1394,11 @@ impl Game {
                         80 => (crate::i18n::tr("Finale!"), 0xFFC850),
                         // our own Adept's third glyph (`particles/glyph.rs`)
                         125 if e.object_type & 128 != 0 => (crate::i18n::tr("Grand Glyph!"), 0xFFC850),
+                        // our own Blademaster's third art (`particles/blades.rs`)
+                        131 => {
+                            self.sounds.push(("weapon/mithril_sword".into(), 1.0, false));
+                            (crate::i18n::tr("Thousand Cuts!"), 0xFFC850)
+                        }
                         _ => ("", 0),
                     };
                     if !text.is_empty() {
@@ -1925,13 +1930,21 @@ impl Game {
         }
         self.next_ability = now + (xml.number("Cooldown", 0.5) * 1000.0) as i32;
         let shoots = xml.children_named("Activate").any(|a| a.text.trim() == "Shoot");
+        // a Blademaster's cut: which of the arts, by how we walk against the aim
+        let art = is_jacket(xml).then(|| crate::particles::blades::art_of(self.world.as_ref().and_then(|w| w.heading), angle));
         let msg = UseItem {
             time: now,
             slot_object: SlotObject { object_id: id, slot_id: 1, object_type: item },
             item_use_pos: WorldPos { x: x as f32, y: y as f32 },
-            use_type: 1,
+            use_type: art.map_or(1, |a| crate::particles::blades::ART_USE + a as u8),
         };
         self.send(msg.into());
+        // our blades cut with it
+        if let (Some(_), Some(world)) = (art, &mut self.world) {
+            if let Some(me) = world.me.and_then(|id| world.objects.get_mut(&id)) {
+                me.note_attack(now, angle);
+            }
+        }
         if shoots {
             let last_move = self.session.last_move_time().unwrap_or(now);
             let to_cursor = xml.has("ToCursor");
@@ -1962,6 +1975,15 @@ impl Game {
     /// harp), or a song plays near.
     pub fn bard_near(&self) -> bool {
         self.bard
+    }
+
+    /// What our Blademaster's next cut would be, aiming along `aim` (a world angle), for the mark at
+    /// our feet (`particles/blades.rs`); nothing for anyone else.
+    pub fn aim_blades(&mut self, aim: Option<f64>, data: &GameData) {
+        let world = self.world.as_ref();
+        let item = world.and_then(|w| w.player()).and_then(|me| me.stat_int(crate::hud::slot_stat(1))).unwrap_or(-1);
+        let jacket = data.objects.get(&(item as u16)).is_some_and(|d| is_jacket(&d.xml)) && !self.haunting();
+        self.particles.blade_aim = aim.filter(|_| jacket).map(|a| (a, crate::particles::blades::art_of(world.and_then(|w| w.heading), a)));
     }
 
     /// Whether a held ability's key is down (`use_ability` started a `MultiPhase` one).
@@ -2516,3 +2538,8 @@ fn clone_hello(h: &HelloParams) -> HelloParams {
         key: h.key.clone(),
     }
 }
+/// Whether an item is a Blademaster's jacket: its first use is one of the Blade Arts.
+fn is_jacket(xml: &bsk_data::xml::Element) -> bool {
+    xml.children_named("Activate").any(|a| a.text.trim() == "BladeArts")
+}
+

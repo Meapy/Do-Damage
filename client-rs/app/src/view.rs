@@ -1555,6 +1555,8 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     scene.particles.draw_realm_air(&cam, renderer);
     // and the Black Between's gear's
     scene.particles.draw_between_air(&cam, renderer);
+    // and the Blademasters' cuts
+    scene.particles.draw_blades_air(&cam, renderer);
     crate::prof::mark("v.particles");
     // the Realm Pass's auras and skins: what floats round their wearers
     for (_, item) in items.iter() {
@@ -1636,6 +1638,20 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         let alpha = fade(scene, obj, desc) * if Some(obj.id) == world.me { 1.0 } else { scene.show.player_alpha };
         let z = scene.height(obj) + 0.45;
         crate::particles::judgement::draw_wings(renderer, &cam, obj.x, obj.y, z, blades, scene.particles.fold_start(obj.id), scene.time, alpha);
+    }
+    // a Blademaster's chain (`particles/blades.rs`): its marks over their head, and at our own feet
+    // the art a cut would be (both ours with particles off too: they're for playing by)
+    for (_, item) in items.iter() {
+        let Item::Sprite { obj, desc } = item else { continue };
+        let mine = Some(obj.id) == world.me;
+        let chain = scene.particles.chain(obj.id);
+        let aim = scene.particles.blade_aim.filter(|_| mine);
+        if !desc.player || (chain.is_none() && aim.is_none()) || hidden(obj) || (scene.particles.disabled && !mine) {
+            continue;
+        }
+        let alpha = fade(scene, obj, desc) * if mine { 1.0 } else { scene.show.player_alpha };
+        let z = scene.height(obj) + 0.45;
+        crate::particles::blades::draw_chain(renderer, &cam, obj.x, obj.y, z, chain, aim, scene.time, alpha);
     }
     // a Bard's song (`particles/ballad.rs`): the staff round them, the Crescendo over their head,
     // and round our own the beat to play on

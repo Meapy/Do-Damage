@@ -507,14 +507,16 @@ WHITES = {
               ("Meteors", "4 round its crater, 280 each within 1.6 tiles"),
               ("Slag", "90 every 0.5s within 2.5 tiles, for 3s")]),
     "Chronarch's Coat of Stolen Hours": dict(
-        slot=37, sound="spell/fire_nova", mp=110, cooldown=0, power="StolenHours",
+        slot=37, sound="weapon/spear_woosh", mp=36, cooldown=0.45, power="StolenHours",
         stats=[(0, 60), (3, 60), (26, 4), (22, 4)],
-        activate=[("ConditionEffectAura", dict(effect="Armored", duration=5, range=8)),
+        # (its arts first; the rest, and its power, come with Thousand Cuts: Player.BladeArts.cs)
+        activate=[("BladeArts", dict(impactDamage=260, totalDamage=800, radius=4, maxDistance=8, look=10)),
+                  ("ConditionEffectAura", dict(effect="Armored", duration=5, range=8)),
                   ("ConditionEffectSelf", dict(effect="Damaging", duration=5)),
                   ("StatBoostSelf", dict(stat=20, amount=10, duration=6))],
         description="The Hour Thief's coat, its clock still running.",
-        info=[("Stolen Hours", "enemies within 6 tiles Slowed, and you Speedy, for 3s"),
-              ("Clock Hand", "2 sweeps of 0.8s, 320 to each enemy within 6 tiles a sweep")]),
+        info=[("Stolen Hours", "with Thousand Cuts, enemies within 6 tiles Slowed, and you Speedy, for 3s"),
+              ("Clock Hand", "then 2 sweeps of 0.8s, 320 to each enemy within 6 tiles a sweep")]),
     "Vaelith's Final Aria": dict(
         slot=28, sound="spell/major_heal", mp=100, cooldown=0.5, power="FinalAria",
         stats=[(0, 60), (3, 60), (20, 5), (28, 5)],

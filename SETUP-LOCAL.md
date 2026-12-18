@@ -804,6 +804,25 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   Shoop (account 451) and, from 2.7.6, Pillow (account 6; `GIVEN_TO` in the tool); its `<SkinLook>whitestar</SkinLook>` (auras.rs) is the
   white star turning in a ring of gold under him, small stars rising off him and left in his steps. `bsk-bot --skin <0x type>` makes its new
   character in a skin.
+- **The Blademaster reworked: the Blade Arts** (2026-12-18, 2.7.7; `Player.BladeArts.cs`,
+  `tools/draw_blademaster.py`, the Rust client's `particles/blades.rs`): the jackets (slot 37, class
+  0xD246) were a buff aura with a dash. They now cast `BladeArts` (`impactDamage` an art's,
+  `totalDamage` Thousand Cuts', `maxDistance` the Gale Cut's flight, `radius` Thousand Cuts', `look`,
+  `carry`) on a 0.45 s `<Cooldown>`. The art follows the walk against the aim (`ArtOf`): within 60
+  degrees the Gale Cut, past 120 the Parting Cut (Speedy), between them the Whirl Cut (Armored),
+  standing the Still Cut (160%). The client says which in `UseItem`'s use type (4 and the art);
+  any other value (older clients, the bot) and the server goes by its last Move (`BladeMove`).
+  `ChainStep`: three different arts, each within `ChainMs` (4 s) of the last, open Thousand Cuts
+  where the third is aimed (eight cuts of a tenth, then the rest); the same art again starts the
+  chain from it. Everything ignores defense. The jacket's *other* `<Activate>`s, the Realmforged coats'
+  powers and the Coat of Stolen Hours' wait for Thousand Cuts (`BladesHold`), so an aura on a jacket
+  isn't cast every 0.45 s: put a new one after `BladeArts` and it does the same. `carry="true"` (the Jacket of
+  Balance, which lost its Teleport) takes the wearer along.
+  Stat 236 (`Blades`, packed by `BladesStat`: the arts done, the look, time left) shows the chain to
+  everyone; looks 130 (an art) and 131 (Thousand Cuts) draw the cuts. `--effect 330` shows the arts
+  by turns, `331` Thousand Cuts. Sprites: the class's block in the doomed `players.png` (index 19),
+  `BlademasterCoats16x16.png`, and five skins (0xE290-0xE294, `BlademasterSkins.xml`), all from
+  `draw_blademaster.py`. World and account servers and client together.
 - **The Adept reworked: the arcane quill** (2026-12-12, 2.7.4; `Player.Glyph.cs`,
   `tools/draw_adept.py`, the Rust client's `particles/glyph.rs`): the Adept (0xD251) had a Wizard's
   spells. Slots now: dagger (2), quill (138, new), leather (6), ring (9). The quills (0x582C-0x5834,

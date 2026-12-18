@@ -266,6 +266,9 @@ pub struct World {
     /// Our velocity carried over from the last step (tiles/ms), for sliding on slippery ground
     /// (`<SlideAmount>`, the Ice Tomb's lake ice).
     slide: (f64, f64),
+    /// The way our keys walk us, a world angle, or none standing still (or held there): a wall or a
+    /// push doesn't change it. A Blademaster's cut depends on it.
+    pub heading: Option<f64>,
     pub projectiles: Vec<Projectile>,
     /// Where projectiles struck since the app last took them (for the sparks).
     pub impacts: Vec<combat::Impact>,
@@ -321,6 +324,7 @@ impl World {
             ground_speed: 1.0,
             sink_level: 0,
             slide: (0.0, 0.0),
+            heading: None,
             projectiles: Vec::new(),
             impacts: Vec::new(),
             random: Random::new(seed),

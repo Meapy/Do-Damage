@@ -476,9 +476,13 @@ namespace WorldServer.core.objects
                     {
                         AbilityBoosts();
                         RelicAbility(pos, ref time);
-                        RealmAbility(item, pos, ref time);
+                        // (a Blademaster's coat gives these with Thousand Cuts alone)
+                        var full = !BladesHold(item);
+                        if (full)
+                            RealmAbility(item, pos, ref time);
                         BetweenAbility(pos, ref time);
-                        CrucibleAbility(pos, ref time);
+                        if (full)
+                            CrucibleAbility(pos, ref time);
                         DuatAbility(pos, hpBefore, ref time);
                     }
                 }
@@ -726,6 +730,9 @@ namespace WorldServer.core.objects
                 // was held: the Crystal Shield's slowing, say, isn't applied a second time
                 if (useType == END_USE && eff.Effect != ActivateEffects.ShurikenAbility)
                     continue;
+                // the rest of a Blademaster's jacket comes with Thousand Cuts (Player.BladeArts.cs)
+                if (eff.Effect != ActivateEffects.BladeArts && BladesHold(item))
+                    continue;
                 switch (eff.Effect)
                 {
                     case ActivateEffects.XPBoost:
@@ -862,6 +869,9 @@ namespace WorldServer.core.objects
                         break;
                     case ActivateEffects.DrawGlyph:
                         AEDrawGlyph(item, eff);
+                        break;
+                    case ActivateEffects.BladeArts:
+                        AEBladeArts(time, item, target, eff, useType);
                         break;
                     case ActivateEffects.Ballad:
                         AEBallad(time, item, target, eff);

@@ -1574,6 +1574,12 @@
    "h": 16
   },
   {
+   "name": "blademasterCoats16x16",
+   "file": "kabam/rotmg/assets/custom/images/BlademasterCoats16x16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
    "name": "adeptQuills16x16",
    "file": "kabam/rotmg/assets/custom/images/AdeptQuills16x16.png",
    "w": 16,
@@ -3470,6 +3476,26 @@
    "dir": "right"
   },
   {
+   "name": "blademasterSkins8",
+   "file": "kabam/rotmg/assets/custom/images/BlademasterSkins8x8.png",
+   "mask": "kabam/rotmg/assets/custom/images/BlademasterSkinsMask8x8.png",
+   "w": 8,
+   "h": 8,
+   "sheet_w": 56,
+   "sheet_h": 24,
+   "dir": "right"
+  },
+  {
+   "name": "blademasterSkins16",
+   "file": "kabam/rotmg/assets/custom/images/BlademasterSkins16x16.png",
+   "mask": "kabam/rotmg/assets/custom/images/BlademasterSkinsMask16x16.png",
+   "w": 16,
+   "h": 16,
+   "sheet_w": 112,
+   "sheet_h": 48,
+   "dir": "right"
+  },
+  {
    "name": "adeptSkins8",
    "file": "kabam/rotmg/assets/custom/images/AdeptSkins8x8.png",
    "mask": "kabam/rotmg/assets/custom/images/AdeptSkinsMask8x8.png",
@@ -4545,6 +4571,7 @@
   "kabam/rotmg/assets/custom/xmls/MonkSkins.xml",
   "kabam/rotmg/assets/custom/xmls/MonkStrikes.xml",
   "kabam/rotmg/assets/custom/xmls/AdeptSkins.xml",
+  "kabam/rotmg/assets/custom/xmls/BlademasterSkins.xml",
   "kabam/rotmg/assets/custom/xmls/KingSkins.xml",
   "kabam/rotmg/assets/custom/xmls/BardSkins.xml",
   "kabam/rotmg/assets/custom/xmls/SharklordSkins.xml",

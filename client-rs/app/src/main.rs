@@ -187,6 +187,9 @@ struct App {
     holds: Vec<(KeyCode, i32)>,
     holds_from: Option<i32>,
     last_scripted: Option<KeyCode>,
+    /// `--cast <ms>`: how often the --hold script also uses the ability, and the last beat it did.
+    cast_every: Option<i32>,
+    cast_beat: i32,
     walk_to: Option<(f64, f64)>,
     /// The points after it (`--walk-to x,y;x,y`).
     walk_more: Vec<(f64, f64)>,
@@ -3190,6 +3193,14 @@ impl App {
             }
             self.last_scripted = scripted;
         }
+        // `--cast <ms>`: the ability on a beat while the --hold script runs, so it can be cast walking
+        if let (Some(every), Some(from), Some(_)) = (self.cast_every, self.holds_from, scripted) {
+            let beat = (now - from) / every;
+            if beat != self.cast_beat {
+                self.cast_beat = beat;
+                self.pressed.extend(self.settings.key(options::Bind::Ability));
+            }
+        }
         let pressed = std::mem::take(&mut self.pressed);
         let scripted_fire = self.scripted_key(now) == Some(KeyCode::F23);
         let wants_fire_scripted = self.autofire || scripted_fire;
@@ -4304,6 +4315,7 @@ impl App {
         let mut fire = None;
         let mut ability_at = None;
         let mut ability_release = None;
+        let mut aim_at = None;
         let mut ping = None;
         // Pings wait while a window has the mouse.
         let windows_open = self.game_menu
@@ -4388,6 +4400,12 @@ impl App {
                         if unstable && fire.is_some() {
                             fire = Some(wild(1) * std::f64::consts::TAU);
                         }
+                        // the way we aim, for what a Blademaster's next cut would be
+                        aim_at = if touch_on {
+                            self.touch.fire_angle().or(self.touch.last_aim).map(|a| game.camera_angle + a)
+                        } else {
+                            Some(game.camera_angle + (mouse.1 - camera.cy).atan2(mouse.0 - camera.cx))
+                        };
                         if ability {
                             let (mx, my) = if unstable {
                                 (camera.cx + wild(2) * 600.0 - 300.0, camera.cy + wild(3) * 600.0 - 325.0)
@@ -4622,6 +4640,7 @@ impl App {
             if let Some(angle) = fire {
                 game.shoot(now, angle, data);
             }
+            game.aim_blades(aim_at, data);
             if let Some((x, y, angle)) = ability_at {
                 game.use_ability(now, x, y, angle, data);
             }
@@ -5246,6 +5265,8 @@ fn main() {
         cursor_hidden: false,
         clicks: Vec::new(),
         map_colors: Default::default(),
+        cast_every: text_arg("--cast").and_then(|v| v.parse().ok()).filter(|&ms: &i32| ms > 0),
+        cast_beat: 0,
         walk_to: walk_to_arg().first().copied(),
         walk_more: walk_to_arg().into_iter().skip(1).collect(),
         mouse: mouse_arg().unwrap_or((0.0, 0.0)),

@@ -22,6 +22,7 @@ pub(crate) mod turret;
 pub(crate) mod decree;
 pub(crate) mod maw;
 pub(crate) mod glyph;
+pub(crate) mod blades;
 pub(crate) mod judgement;
 pub(crate) mod ballad;
 mod between;
@@ -232,6 +233,11 @@ pub struct Particles {
     glyphs: Vec<glyph::GlyphLook>,
     /// The ground a Devil's Signature set burning.
     cinders: Vec<glyph::Cinder>,
+    /// The Blademasters' arts and Thousand Cuts (`blades.rs`, looks 130 and 131), and everyone's chains.
+    blades: Vec<blades::BladeLook>,
+    chains: Vec<blades::Chain>,
+    /// The way our own Blademaster aims and the art a cut would be now (`Game::aim_blades`).
+    pub blade_aim: Option<(f64, i32)>,
     /// The Bards' songs (`ballad.rs`, looks 77 to 80): when each one's beats fall.
     songs: Vec<ballad::SongClock>,
     /// The songs' sounds to play (`ballad.rs`, made by `lute.rs`); the game plays them.
@@ -398,6 +404,9 @@ impl Particles {
         self.lines.clear();
         self.glyphs.clear();
         self.cinders.clear();
+        self.blades.clear();
+        self.chains.clear();
+        self.blade_aim = None;
         self.shells.clear();
         self.realms.clear();
         self.betweens.clear();
@@ -802,6 +811,7 @@ impl Particles {
         self.between_update(world, now);
         self.judgement_update(now);
         self.glyph_update(world, now);
+        self.blades_update(world, now);
         self.ballad_update(world, now);
         self.cache_update(world, now);
         // the steps of everyone in a skin (only the Realm Pass's leave marks, `auras.rs`), and of
@@ -1275,6 +1285,7 @@ impl Particles {
         self.draw_maws(cam, renderer, level);
         self.draw_stars(cam, renderer, level);
         self.draw_glyphs(cam, renderer, level);
+        self.draw_blades_ground(cam, renderer, level);
         self.draw_realm_ground(cam, renderer, level);
         self.draw_between_ground(cam, renderer, level);
         for m in self.marks.iter().filter(|m| m.level == level) {
@@ -1763,7 +1774,7 @@ mod tests {
                 now += 50;
                 p.update(&world, now, 50);
             }
-            assert!(p.list.is_empty() && p.decals.is_empty() && p.auras.is_empty() && p.turrets.is_empty() && p.pools.is_empty() && p.flows.is_empty() && p.seals.is_empty() && p.crowns.is_empty() && p.maws.is_empty() && p.realms.is_empty() && p.betweens.is_empty(), "look {look} stays");
+            assert!(p.list.is_empty() && p.decals.is_empty() && p.auras.is_empty() && p.turrets.is_empty() && p.pools.is_empty() && p.flows.is_empty() && p.seals.is_empty() && p.crowns.is_empty() && p.maws.is_empty() && p.realms.is_empty() && p.betweens.is_empty() && p.blades.is_empty(), "look {look} stays");
         }
         // an unknown look does nothing, and particles off shows nothing
         p.show_effect(&effect(41, 99, (5.0, 5.0), (2.0, 250.0)), &world, 0);
