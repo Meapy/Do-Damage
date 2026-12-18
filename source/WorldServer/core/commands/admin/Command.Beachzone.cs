@@ -4,12 +4,14 @@ using Shared;
 using WorldServer.core.objects;
 using WorldServer.core.worlds;
 using WorldServer.core.worlds.impl;
+using WorldServer.logic.behaviors;
 
 namespace WorldServer.core.commands
 {
     public abstract partial class Command
     {
-        // Testing the Beachzone (BeachzoneWorld), admins only, inside it: `/beach` says where it stands,
+        // Testing the Beachzone (BeachzoneWorld), admins only, inside it: `/beach` says where it stands
+        // (here and in the server's log) and which crabs are off the court, where the ball can't reach,
         // `/beach win` ends the next game, `/beach go pinch` (or barkeep, kahuna, god) goes there,
         // `/beach hp 0.3` sets the nearest host's or the god's health.
         internal class BeachTest : Command
@@ -44,9 +46,13 @@ namespace WorldServer.core.commands
                             near.Health = Math.Max(1, (int)(near.MaxHealth * part));
                         break;
                 }
-                player.SendInfo($"{beach.Won} of {BeachzoneWorld.Hosts.Length} games won; " + string.Join(", ",
+                var off = beach.Enemies.Values.Where(e => !e.Dead && RollBall.IsCrab(e) && !Court.Beachzone.Holds(e.X, e.Y, 0)).ToList();
+                var told = $"{beach.Won} of {BeachzoneWorld.Hosts.Length} games won; " + string.Join(", ",
                     hosts.Where(e => !e.Dead).Select(e => $"{e.ObjectDesc.IdName} {e.Health}/{e.MaxHealth} ({e.CurrentState?.Name})"))
-                    + "; " + string.Join(", ", beach.Enemies.Values.Where(e => !e.Dead && !hosts.Contains(e)).GroupBy(e => e.ObjectDesc.IdName).Select(g => $"{g.Count()} {g.Key}")));
+                    + "; " + string.Join(", ", beach.Enemies.Values.Where(e => !e.Dead && !hosts.Contains(e)).GroupBy(e => e.ObjectDesc.IdName).Select(g => $"{g.Count()} {g.Key}"))
+                    + $"; {off.Count} off the court" + string.Concat(off.Select(e => $" ({e.X:0.0},{e.Y:0.0})"));
+                player.SendInfo(told);
+                beach.Log(told);
                 return true;
             }
         }

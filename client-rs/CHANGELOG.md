@@ -12,6 +12,11 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## Unreleased
+
+### Dungeons
+- **The Beachzone's crabs stay on the court:** Captain Pinch and his crew could turn up on the grass, where the giant beach ball never goes, and the match couldn't be won. They keep inside the lines now, in the Elder Beach Zone too.
+
 ## 2.7.7 (2026-12-18)
 
 ### Realm 2

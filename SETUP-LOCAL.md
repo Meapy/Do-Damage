@@ -1554,7 +1554,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `tools/draw_beachzone.py` (the art), `BeachzoneTests`): ours, on an island after Exalted
   Sanctum's. The world places three hosts and the god. A host's death lights its torch (`Fell`),
   the third ends the god's dance (`TorchesLit`). The giant ball (`RollBall`) is pushed by shots,
-  nudged towards a crab near its way, and looks for the states "Up" and "Flipped" by name.
+  nudged towards a crab near its way, and looks for the states "Up" and "Flipped" by name. `Court` is
+  where it rolls, and where the crabs arrive and stay, so it can reach them all.
   `DanceFloor` calls a colour and burns everyone off it; away from his own floor (the Arena, the
   Empowered god) it marks circles to stand in instead. `KeepHealth` stops each stage at its share of
   health; `LastSong` gives 25 seconds, then he's back to a quarter. The map's floor colours and the

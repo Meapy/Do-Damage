@@ -43,7 +43,7 @@ namespace WorldServer.logic
                     new State("Whistle",
                         new ConditionEffectBehavior(ConditionEffectIndex.Invincible),
                         new Taunt("Game on! Your shots just slide off our shells... so shoot the BALL at us, if you can aim!"),
-                        new InviteGuests(3.5, 9, 0, new Guests(crab, 4, 1, 9)),
+                        new InviteGuests(3.5, 9, 0, new Guests(crab, 4, 1, 9)) { OnCourt = true },
                         new InviteGuests(1.5, 3, 0, new Guests(ball, 1)),
                         new TimedTransition(1400, "Match")
                         ),
