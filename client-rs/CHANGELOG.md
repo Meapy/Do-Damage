@@ -14,6 +14,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ## Unreleased
 
+### Realm 2
+- **No more crowds of the same boss:** a land's boss, such as the Hornet Queen, could come again every minute while the last still lived, until dozens stood on one spot. Each land keeps one of each now.
+
 ### Dungeons
 - **The Beachzone's crabs stay on the court:** Captain Pinch and his crew could turn up on the grass, where the giant beach ball never goes, and the match couldn't be won. They keep inside the lines now, in the Elder Beach Zone too.
 

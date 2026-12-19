@@ -2881,7 +2881,9 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   while Sick or Quiet. `/realm2 camp marshal|magistrate|prophet` goes to one, sealed or open.
   **Lairs** (`Realm2EventPainter.MakeLairs`, `Realm2Theme.Lair`): each of a land's two quests has a round
   lair 9.5 tiles in radius (8.5 where that doesn't fit), 24 apart, with the land's emblem, its landmark and what stands
-  round it; the quest is put there unless a player is within 12 tiles. They come from the land's seed, so
+  round it; the quest is put there unless a player is within 12 tiles or a later land was drawn over it
+  (`Realm2Layout.LairOf`). Each land follows the quests it placed (`Realm2Area.Quests`), wherever they
+  go, and brings another only once that one is gone. They come from the land's seed, so
   the snapshot needn't keep them, but a change to the painter must raise `Realm2Generator.Version`. The
   fights are `BehaviorDb.Realm2Quests.cs`, the art `tools/realm2/lands32.py`, `lands32b.py` and
   `land_scenery.py`. Admins: `/realm2 lair [land] [1|2]` goes to one.

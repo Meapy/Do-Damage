@@ -18,6 +18,24 @@ namespace Tests
 
         public static IEnumerable<object[]> Lands() => Realm2Themes.Events.Select(t => new object[] { t.Key });
 
+        // a later land may be drawn over an earlier one's lair: its quest must not go there, on
+        // ground that isn't its land's
+        [Fact]
+        public void ALairUnderALaterLandIsGone()
+        {
+            var theme = Realm2Themes.Events.First(t => t.Quests.Contains("R2 Hornet Queen"));
+            var layout = new Realm2Layout { Width = 40, Height = 40, AreaOf = new int[40, 40] };
+            var first = new Realm2Area { Index = 0, Theme = theme, Lairs = { new IntPoint(10, 10), new IntPoint(30, 30) } };
+            layout.Areas.Add(first);
+            layout.Areas.Add(new Realm2Area { Index = 1, Theme = Realm2Themes.Events.First(t => t != theme) });
+            Assert.Equal(first.Lairs[0], layout.LairOf(first, theme.Quests[0]));
+            Assert.Equal(first.Lairs[1], layout.LairOf(first, theme.Quests[1]));
+            layout.AreaOf[30, 30] = 1;
+            Assert.Equal(first.Lairs[0], layout.LairOf(first, theme.Quests[0]));
+            Assert.Null(layout.LairOf(first, theme.Quests[1]));
+            Assert.Null(layout.LairOf(first, "Pirate"));
+        }
+
         [Theory]
         [MemberData(nameof(Lands))]
         public void EveryQuestHasALairToWalkInto(string key)

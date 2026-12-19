@@ -384,35 +384,31 @@ namespace WorldServer.core.worlds
         private void Populate(Realm2Area area)
         {
             var count = 0;
-            var quests = new HashSet<ushort>();
-            var questsAt = new List<IntPoint>();
             foreach (var enemy in World.Enemies.Values)
-            {
-                if (!_areaMobs.TryGetValue(enemy.ObjectType, out var kind) || Layout.AreaAt((int)enemy.X, (int)enemy.Y) != area)
-                    continue;
-                if (kind.Quest)
-                {
-                    quests.Add(enemy.ObjectType);
-                    questsAt.Add(new IntPoint((int)enemy.X, (int)enemy.Y));
-                }
-                else
+                if (_areaMobs.TryGetValue(enemy.ObjectType, out var kind) && !kind.Quest && Layout.AreaAt((int)enemy.X, (int)enemy.Y) == area)
                     count++;
-            }
 
             // in groups of two to four, as the gods come
             var target = area.Tiles / TilesPerMob;
             if (count < target * PopulationLow)
                 while (count < target)
                 {
-                    var placed = SpawnGroup(area, PickMob(area.Theme), 2 + Random.Shared.Next(3));
+                    var placed = SpawnGroup(area, PickMob(area.Theme), 2 + Random.Shared.Next(3)).Count;
                     if (placed == 0)
                         break;
                     count += placed;
                 }
+            // each quest is followed by itself, not looked for on its land: one lured over the border,
+            // or standing where a later land was drawn, still lives, and a second must not come
             var data = World.GameServer.Resources.GameData;
+            bool Lives(string quest) => area.Quests.TryGetValue(quest, out var e) && !e.Dead && e.World == World;
+            var questsAt = area.Theme.Quests.Where(Lives).Select(q => new IntPoint((int)area.Quests[q].X, (int)area.Quests[q].Y)).ToList();
             foreach (var quest in area.Theme.Quests)
-                if (data.IdToObjectType.TryGetValue(quest, out var type) && !quests.Contains(type))
-                    SpawnQuest(area, quest, questsAt);
+                if (data.IdToObjectType.ContainsKey(quest) && !Lives(quest) && SpawnQuest(area, quest, questsAt) is Entity placed)
+                {
+                    area.Quests[quest] = placed;
+                    questsAt.Add(new IntPoint((int)placed.X, (int)placed.Y));
+                }
             if (area.Theme.Afloat is (string afloat, int wanted))
                 KeepAfloat(area, afloat, wanted);
         }
@@ -451,21 +447,14 @@ namespace WorldServer.core.worlds
             return theme.Mobs[^1].Id;
         }
 
-        // A land's quests, each in its lair; with no room for one there (players in it, or the land had
-        // none to spare), apart from each other in its middle ring, the second roughly across the land
-        // from the first, never within 22 tiles of another of its quests
-        private void SpawnQuest(Realm2Area area, string id, List<IntPoint> others)
+        // A land's quests, each in its lair; with no room for one there (players in it, a later land over
+        // it, or the land had none to spare), apart from each other in its middle ring, the second roughly across the land
+        // from the first, never within 22 tiles of another of its quests. Null if it found no place.
+        private Entity SpawnQuest(Realm2Area area, string id, List<IntPoint> others)
         {
-            var lair = Array.IndexOf(area.Theme.Quests, id);
-            if (lair >= 0 && lair < area.Lairs.Count)
-            {
-                var p = area.Lairs[lair];
-                if (!World.AnyPlayerNearby(p.X, p.Y, SpawnClear) && others.All(o => Realm2Canvas.Dist(o, p.X, p.Y) >= 8) && Place(id, p.X + 0.5f, p.Y + 0.5f) != null)
-                {
-                    others.Add(p);
-                    return;
-                }
-            }
+            if (Layout.LairOf(area, id) is IntPoint p && !World.AnyPlayerNearby(p.X, p.Y, SpawnClear)
+                && others.All(o => Realm2Canvas.Dist(o, p.X, p.Y) >= 8))
+                return Place(id, p.X + 0.5f, p.Y + 0.5f);
             for (var tries = 0; tries < 80; tries++)
             {
                 var angle = others.Count == 0
@@ -477,15 +466,14 @@ namespace WorldServer.core.worlds
                 if (Layout.AreaAt(x, y) != area || !World.IsPassable(x, y) || World.AnyPlayerNearby(x, y, SpawnClear)
                     || others.Any(o => Realm2Canvas.Dist(o, x, y) < 22))
                     continue;
-                if (Place(id, x + 0.5f, y + 0.5f) != null)
-                    others.Add(new IntPoint(x, y));
-                return;
+                return Place(id, x + 0.5f, y + 0.5f);
             }
-            SpawnGroup(area, id, 1);
+            return SpawnGroup(area, id, 1).FirstOrDefault();
         }
 
-        private int SpawnGroup(Realm2Area area, string id, int size)
+        private List<Entity> SpawnGroup(Realm2Area area, string id, int size)
         {
+            var placed = new List<Entity>();
             for (var tries = 0; tries < 60; tries++)
             {
                 var angle = Random.Shared.NextDouble() * Math.PI * 2;
@@ -495,17 +483,16 @@ namespace WorldServer.core.worlds
                 if (Layout.AreaAt(x, y) != area || !World.IsPassable(x, y) || World.AnyPlayerNearby(x, y, SpawnClear)
                     || NearBeacon(x, y, BeaconRadius + 8) || area.Lairs.Any(l => Realm2Canvas.Dist(l, x, y) < Realm2EventPainter.LairRadius + 2))
                     continue;
-                var placed = 0;
                 for (var i = 0; i < size; i++)
                 {
                     var px = x + Random.Shared.Next(-3, 4);
                     var py = y + Random.Shared.Next(-3, 4);
-                    if (Layout.AreaAt(px, py) == area && World.IsPassable(px, py) && Place(id, px + 0.5f, py + 0.5f) != null)
-                        placed++;
+                    if (Layout.AreaAt(px, py) == area && World.IsPassable(px, py) && Place(id, px + 0.5f, py + 0.5f) is Entity one)
+                        placed.Add(one);
                 }
                 return placed;
             }
-            return 0;
+            return placed;
         }
 
         // ---- as events fall
@@ -717,13 +704,16 @@ namespace WorldServer.core.worlds
 
         private string LayoutStatus()
         {
-            string Quests(Realm2Area a) => string.Join(" ", World.Enemies.Values
-                .Where(e => _areaMobs.TryGetValue(e.ObjectType, out var k) && k.Quest && Layout.AreaAt((int)e.X, (int)e.Y) == a)
+            string Quests(Realm2Area a) => string.Join(" ", a.Quests.Values.Where(e => !e.Dead && e.World == World)
                 .Select(e => $"{e.ObjectDesc.DisplayId ?? e.ObjectDesc.IdName} ({(int)e.X}, {(int)e.Y})"));
+            // quests of the lands' kinds that no land keeps (an admin's, say): there should be no others
+            var kept = Layout.Areas.SelectMany(a => a.Quests.Values).ToHashSet();
+            var strays = World.Enemies.Values.Where(e => !e.Dead && _areaMobs.TryGetValue(e.ObjectType, out var k) && k.Quest && !kept.Contains(e))
+                .Select(e => $"{e.ObjectDesc.DisplayId ?? e.ObjectDesc.IdName} ({(int)e.X}, {(int)e.Y}) by {e.ParentEntity?.ObjectDesc.IdName ?? "none"}").ToList();
             var lands = Layout.Areas.Where(a => a.Theme != null).Select(a => $"{a.Kind}{(a.Link != null ? " by " + a.Link : "")} ({a.Center.X}, {a.Center.Y}) quests: {Quests(a)}");
             var rare = World.Enemies.Values.Where(e => e.ObjectDesc.IdName is "Kage Kami" or "Red Demon" or "Phoenix Lord" or "Phoenix Reborn" or "Mysterious Crystal" or "Crystal Prisoner")
                 .Select(e => $"{e.ObjectDesc.IdName} ({(int)e.X}, {(int)e.Y})");
-            return $"Realm 2: next {string.Join(", ", _upcoming.Take(3).Select(EventTitle))}; lands: {string.Join(", ", lands)}; camps: {CampsStatus()}; kept: {string.Join(", ", Layout.Untouched.Select(u => $"({u.At.X}, {u.At.Y})"))}; rare: {string.Join(", ", rare)}";
+            return $"Realm 2: next {string.Join(", ", _upcoming.Take(3).Select(EventTitle))}; lands: {string.Join(", ", lands)}; strays: {string.Join(" ", strays)}; {Layout.Areas.Where(a => a.Theme != null).Sum(a => a.Theme.Quests.Count(q => Layout.LairOf(a, q) == null))} without a lair; camps: {CampsStatus()}; kept: {string.Join(", ", Layout.Untouched.Select(u => $"({u.At.X}, {u.At.Y})"))}; rare: {string.Join(", ", rare)}";
         }
     }
 }
