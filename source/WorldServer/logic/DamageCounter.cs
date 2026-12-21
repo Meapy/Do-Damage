@@ -104,6 +104,9 @@ namespace WorldServer.logic
 
                 if (player.Level < 20 && player.XPBoostTime != 0)
                     playerXp *= 1.5f;
+                // a new account's first character, on its first two steps up to level 20
+                if (player.Level < 20 && player.Guides?.DoubleXp == true)
+                    playerXp *= 2;
 
                 var xpEvent = player.Client.GameServer.Configuration.serverSettings.expEvent;
                 if (xpEvent > 0)

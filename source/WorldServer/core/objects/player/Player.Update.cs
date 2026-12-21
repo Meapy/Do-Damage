@@ -105,7 +105,7 @@ namespace WorldServer.core.objects
                 if (entity is Player && (entity as Player).CanBeSeenBy(this))
                     continue;
 
-                if (entity is Player || StaysInSight((int)entity.X, (int)entity.Y))
+                if (entity is Player || StaysInSight((int)entity.X, (int)entity.Y) && entity.CanBeSeenBy(this))
                     continue;
 
                 drops.Add(entity.Id);
@@ -429,7 +429,7 @@ namespace WorldServer.core.objects
             var intPoint = new IntPoint(0, 0);
             foreach (var entity in World.EnemiesCollision.HitTest(x, y, SightRadius))
             {
-                if (entity.Dead || entity is Container)
+                if (entity.Dead || entity is Container || !entity.CanBeSeenBy(this))
                     continue;
 
                 intPoint.X = (int)entity.X;

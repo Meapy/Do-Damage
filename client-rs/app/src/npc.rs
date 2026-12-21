@@ -73,6 +73,8 @@ pub enum NpcKind {
     PetPen,
     /// The Scrying Glass north of the Nexus spawn: its big view (`glass.rs`).
     ScryingGlass,
+    /// A new player's guide, of the Lantern Company (`newcomer.rs`).
+    Guide,
 }
 
 impl NpcKind {
@@ -101,6 +103,7 @@ impl NpcKind {
             "PetPen" => Self::PetPen,
             "CosmicAnvil" => Self::CosmicAnvil,
             "ScryingGlass" => Self::ScryingGlass,
+            "CompanyGuide" => Self::Guide,
             _ => return None,
         })
     }
@@ -187,6 +190,7 @@ pub fn interact_text(kind: NpcKind, me: &GameObj, rank_req: i32, price: Option<i
         NpcKind::Collection => open(tr("Every piece of gear you've had"), tr("View")),
         NpcKind::PetPen => open(tr("Feed and swap your pets"), tr("Open")),
         NpcKind::ScryingGlass => open(tr("Watch adventurers out in the realm"), tr("Watch")),
+        NpcKind::Guide => open(tr("Your guide, of the Lantern Company"), tr("Talk")),
     }
 }
 

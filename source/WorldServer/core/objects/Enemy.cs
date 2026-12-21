@@ -337,6 +337,25 @@ namespace WorldServer.core.objects
             return 0;
         }
 
+        /// <summary>
+        /// Takes health off it with no player to credit (the Lantern Company's fights): nothing on its
+        /// damage counter, no defence, and never below `floor` or its own HpFloor. At nothing it's
+        /// gone, without a death: no experience, loot, portal, quest or record for anyone. True then.
+        /// </summary>
+        public bool Wear(int amount, int floor = 0)
+        {
+            floor = Math.Max(floor, HpFloor);
+            if (Dead || World == null || amount <= 0 || Health <= floor
+                || HasConditionEffect(ConditionEffectIndex.Invulnerable) || HasConditionEffect(ConditionEffectIndex.Invincible))
+                return false;
+            Health = Math.Max(floor, Health - amount);
+            if (Health > 0)
+                return false;
+            GivesNoXp = true;
+            World.LeaveWorld(this);
+            return true;
+        }
+
         private Dictionary<int, BleedState> _bleeds;
 
         private sealed class BleedState

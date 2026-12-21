@@ -37,7 +37,8 @@ namespace WorldServer.networking.packets.outgoing.quests
     }
 
     // Progress that changed since the last QUESTS_DATA or QUEST_PROGRESS: a quest (kind 0) or an
-    // achievement (1) by its place in QUESTS_DATA's lists, and its progress now.
+    // achievement (1) by its place in QUESTS_DATA's lists, or the current First Step (2, at
+    // QuestChange.NewcomerIndex), and its progress now.
     public class QuestProgress : OutgoingMessage
     {
         public List<QuestChange> Changes = new List<QuestChange>();

@@ -164,6 +164,10 @@ namespace WorldServer.core.worlds
 
         public virtual bool AllowedAccess(Client client) => true;
 
+        /// <summary>The account this dungeon is for alone (a new player's First Steps, core/adventurers/Guides.Doors.cs);
+        /// 0 for everyone's. Nobody else gets in, invited or not.</summary>
+        public int OwnedBy { get; set; }
+
         // accounts brought here by /summon or /visit, until when: they may enter even when
         // AllowedAccess would turn them away (an arena game that has already started)
         private readonly ConcurrentDictionary<int, DateTime> _invited = new ConcurrentDictionary<int, DateTime>();
@@ -224,6 +228,8 @@ namespace WorldServer.core.worlds
             if (SealedDungeons.WhyAdminsOnly(IdName) != null && !client.Account.IsAdmin)
                 return false;
             var id = client.Account.AccountId;
+            if (OwnedBy != 0 && OwnedBy != id)
+                return client.Account.Admin;
             if ((!Begun || _comped.ContainsKey(id)) && _invited.TryGetValue(id, out var until))
             {
                 if (DateTime.UtcNow < until)

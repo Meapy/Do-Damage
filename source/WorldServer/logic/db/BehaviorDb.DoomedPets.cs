@@ -162,6 +162,8 @@ namespace WorldServer.logic
             .Init("Jade Golem", new State(new PetFollow(), new PetHeal(false, 30, 30, 2000), new PetHeal(true, 30, 30, 2000), new PetShoot(8, 1, 0, 0, 0, 900), new PetShoot(8, 3, 15, 0, 1, 1600)))
             .Init("Ember Wyrmling", new State(new PetFollow(), new PetHeal(false, 30, 30, 2000), new PetHeal(true, 30, 30, 2000), new PetShoot(8, 2, 8, 0, 0, 1000), new PetNova(128, 172, 4000, 9, 2, null, 0, 0xffff6600)))
             .Init("Oni Warlord", new State(new PetFollow(), new PetHeal(false, 30, 30, 2000), new PetHeal(true, 30, 30, 2000), new PetShoot(8, 3, 15, 0, 0, 900), new PetShoot(8, 1, 0, 0, 1, 2200)))
+            // a new player's from the Lantern Company, with the Lantern Wisp's numbers (tools/draw_company.py)
+            .Init("Company Lantern", new State(new PetFollow(), new PetHeal(false, 30, 30, 2000), new PetHeal(true, 30, 30, 2000), new PetShoot(8, 3, 15, 0, 0, 1000), new PetNova(304, 411, 5000, 9, 3, null, 0, 0xff39d0c8)))
             .Init("Lantern Wisp", new State(new PetFollow(), new PetHeal(false, 30, 30, 2000), new PetHeal(true, 30, 30, 2000), new PetShoot(8, 3, 15, 0, 0, 1000), new PetNova(304, 411, 5000, 9, 3, null, 0, 0xffffaa33)))
             .Init("Lil' Flying Brain", new State(new PetFollow(), new PetHeal(false, 30, 30, 2000), new PetHeal(true, 30, 30, 2000), new PetShoot(8, 5, 72, 0, 0, 1000), new PetStrike(200, 269, 2500, 8)));
     }

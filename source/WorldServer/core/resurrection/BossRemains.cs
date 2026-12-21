@@ -78,7 +78,9 @@ namespace WorldServer.core.resurrection
                 return;
             }
 
-            _left -= time.ElapsedMsDelta;
+            // in a new player's own dungeon they wait as long as it takes (core/adventurers/Guides.Doors.cs)
+            if (World.OwnedBy == 0)
+                _left -= time.ElapsedMsDelta;
             if (_left <= 0)
             {
                 Scatter();

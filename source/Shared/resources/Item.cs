@@ -123,7 +123,7 @@ namespace Shared.resources
             Soulbound = e.HasElement("Soulbound");
             SeasonPet = e.HasElement("SeasonPet");
             Realmforged = e.HasElement("Realmforged");
-            Untradeable = e.HasElement("Admin") || OpItems.Contains(ObjectId) || Realmforged;
+            Untradeable = e.HasElement("Admin") || OpItems.Contains(ObjectId) || Realmforged || e.HasElement("Untradeable");
             Potion = e.HasElement("Potion");
             Usable = e.HasElement("Usable");
             Resurrects = e.HasElement("Resurrects");

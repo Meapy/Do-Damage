@@ -7,6 +7,9 @@ namespace WorldServer.core.objects
     public partial class Player
     {
         private int _newbiePeriod;
+        // a new player just come into the realm, still where they arrived (GuideRules.ArrivalStandMs)
+        private int _standMs;
+        private float _standX, _standY;
 
         public bool IsVisibleToEnemy(bool ignoreInvisible = false)
         {
@@ -83,7 +86,12 @@ namespace WorldServer.core.objects
             else
                 SpeedMult = 100;
 
-            if (_newbiePeriod > 0)
+            // (where they stand isn't set yet as they come in: on the first tick)
+            if (float.IsNaN(_standX))
+                (_standX, _standY) = (X, Y);
+            if (_standMs > 0)
+                _standMs = Math.Abs(X - _standX) + Math.Abs(Y - _standY) < 0.5f ? _standMs - time.ElapsedMsDelta : 0;
+            else if (_newbiePeriod > 0)
             {
                 _newbiePeriod -= time.ElapsedMsDelta;
                 if (_newbiePeriod < 0)

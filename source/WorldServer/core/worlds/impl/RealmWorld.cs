@@ -10,6 +10,9 @@ namespace WorldServer.core.worlds.impl
         public bool Closed { get; private set; }
         public RealmManager RealmManager { get; private set; }
 
+        /// <summary>The Lantern Company here, in the Nexus's own Realm 2; null in any other.</summary>
+        public adventurers.RealmCompany Company { get; private set; }
+
         /// <summary>A realm the Nexus keeps open (RealmPortalMonitor) and sends Realm Portals to, with no portal of its own there: not Realm 2.</summary>
         public virtual bool ListedInNexus => true;
 
@@ -73,6 +76,8 @@ namespace WorldServer.core.worlds.impl
             }
 
             RealmManager.Update(ref time);
+            if (HasNexusPortal && RealmManager.Layout != null)
+                (Company ??= new adventurers.RealmCompany(this)).Update(ref time);
             base.UpdateLogic(ref time);
 
             // players who typed /godlands outside the realm land in the godlands once they're in
@@ -95,14 +100,20 @@ namespace WorldServer.core.worlds.impl
                 RealmManager.OnEnemyKilled(enemy, killer);
         }
 
-        public bool CloseRealm()
+        /// <param name="byCompany">the Lantern Company's doing, with nobody there: news of its own, and not in
+        /// the week's count of realms players closed</param>
+        public bool CloseRealm(bool byCompany = false)
         {
             if (Closed)
                 return false;
             Closed = true;
             // to everyone on this server (during a hand-over each server tells its own players)
-            GameServer.ChatManager.Realm($"Realm {GetDisplayName()} closed.");
-            WeeklyStats.Count(Shared.database.leaderboard.DbWeeklyStats.RealmsClosed);
+            GameServer.ChatManager.Realm(byCompany
+                ? $"The Lantern Company closed {GetDisplayName()} while nobody was there. A new one opens in the Nexus."
+                : $"Realm {GetDisplayName()} closed.");
+            if (!byCompany)
+                WeeklyStats.Count(Shared.database.leaderboard.DbWeeklyStats.RealmsClosed);
+            Company?.Disband();
             RealmManager.SnapshotClosed();
             RealmManager.DisableSpawning = true;
             RealmManager.CurrentState = RealmState.Emptying;

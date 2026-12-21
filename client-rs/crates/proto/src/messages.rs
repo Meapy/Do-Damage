@@ -198,19 +198,24 @@ messages! {
         // ranks, each period's reset and bonus, the quests, the daily reward track, the
         // achievements, the gifts open now, the Customize window's choices and whether the
         // account came first in an ended Arena season, the hot pink glow (which older servers
-        // leave out).
+        // leave out). Then (a server from before them leaves it out) a new account's First Steps
+        // (none once they're done), which one it's at, that one's progress, and whether the
+        // rewards wait until we register.
         104 => QuestsData {
             now: i32, rank: u8, points: i32, color_rank: u8, ranks: List8<QuestRankInfo>,
             periods: List8<QuestPeriodInfo>, quests: List8<QuestInfo>, login_day: u8, login_ready: bool,
             login_streak: i32, login_total: i32, login_next_at: i32, login_days: List8<LoginDayInfo>,
             achievements: List8<AchievementInfo>, gifts: Option<List8<QuestGiftInfo>>,
             looks: Option<QuestLooks>, arena_first: Option<bool>, arena_glows: Option<List8<ArenaGlowInfo>>,
+            first_steps: Option<List8<FirstStepInfo>>, first_step_at: Option<u8>, first_step_progress: Option<i32>,
+            first_steps_held: Option<bool>,
         },
         // The answer to QuestClaim.
         106 => QuestResult { success: bool, message: String },
         // A popup: a quest done (0), an achievement earned (1), a new rank (3), a bonus (4).
         107 => QuestNotice { kind: u8, title: String, text: String },
-        // Progress that changed since QuestsData, by place in its lists.
+        // Progress that changed since QuestsData, by place in its lists: a quest's (0), an
+        // achievement's (1) or the current First Step's (2, at 65535).
         108 => QuestProgress { changes: List16<QuestChange> },
         // The answer to Imprint: whether it worked, the inventory slot, what went wrong.
         111 => ImprintResult { success: bool, slot: u8, message: String },
@@ -388,6 +393,13 @@ messages! {
         177 => DungeonGuide { object_type: u16, x: f32, y: f32, length: i32, points: List16<GuidePoint> },
         // The answer to ReplayKeys 255: this world keeps death replays, so say which keys we hold.
         184 => ReplayKeysWanted {},
+        // A new player's guide says a line over its head (after GuideHello): the line's id, for our
+        // own words in our language, the number in it, and the server's English for one we don't know.
+        187 => GuideLine { object_id: i32, line: String, n: i32, text: String },
+        // Who of the Lantern Company is guiding us (its place in `newcomer::COMPANY`, 255: nobody), its
+        // object and where it is, whether there's something to talk to it for, whether we sent the
+        // guides away, and whether the Company is about at all.
+        188 => GuideState { who: u8, object_id: i32, x: f32, y: f32, news: bool, off: bool, on: bool },
         // The answer to DeathFameAsk: what our death would pay now (the fame, the total, and every
         // bonus with what it would add, met or not).
         185 => DeathFame { base_fame: i32, total: i32, lines: List8<FameBonusLine> },
@@ -535,6 +547,9 @@ messages! {
         // Whether we can show the Gilded dungeon guide (1), or no longer want it (0): said once in
         // each world. An older server doesn't know it.
         176 => GuideSubscribe { on: bool },
+        // We know a new player's guide (GuideLine, GuideState): once in each world, when the quest
+        // data has First Steps to do.
+        187 => GuideHello {},
         // How high we walk, in tiles, just before each Move in a world of stacked floors (only
         // once Layers came, so never to a server without it).
         133 => Height { z: f32 },

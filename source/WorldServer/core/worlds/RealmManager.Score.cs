@@ -20,7 +20,7 @@ namespace WorldServer.core.worlds
         public static double Progress(int events, int bonus, int needed) =>
             events + Math.Min(bonus / (double)EventWorth, Math.Clamp(needed - LeastEvents, 0, BonusEvents));
 
-        private double RealmProgress => Layout == null ? _EventCount : Progress(_EventCount, _bonus, EventsNeeded);
+        private double RealmProgress => Layout == null ? _EventCount : Progress(_EventCount, _bonus + _companyKills, EventsNeeded);
 
         /// <summary>The whole events' worth of it, as the list and the news count.</summary>
         public int EventsDone => (int)(RealmProgress + 1e-6);

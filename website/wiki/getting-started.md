@@ -33,9 +33,28 @@ In the Nexus, type `/gear`. You get a weapon, ability, armor and ring from the m
 above tier {{v:gear_max_tier}}), plus {{v:gear_boosters}}. It works once per character, below level
 {{v:gear_level}}, and only ever upgrades what you have.
 
+## Your First Steps
+
+A new account has {{v:quests_steps}} **First Steps**, and a guide for each: one of the **Lantern
+Company**, eight NPC adventurers. Only you see your guide. The box at the top left says what to do
+next, and its button takes you there. Each step pays as you do it, and the last gives you a
+[pet](pets.html), a **lantern of your own**. As a guest you can do them too: most rewards
+wait until you register.
+
+{{gen:quests-newcomer}}
+
+Until level 20 your experience counts double. Kestrel hunts beside you and wears monsters down for
+you to finish. The Sprite World and the Elder Sprite World are your own, with nobody else in them;
+drink Dorrin's potion before the Elder one. Get back to the Nexus when your health runs low: that's
+<kbd>R</kbd> unless you change it in Options, or the Nexus button on a phone. Sister Oda can pull you
+out of a death twice, but not in [Hard Mode](hard-mode.html).
+
+Click the box's header to fold it away. The quest log (<kbd>J</kbd>) lists every step. If you know
+your way, talk to your guide and choose **I know my way**; the log brings them back.
+
 ## Your first hour
 
-1. Shoot the **XP gifts** the Support Bot leaves around the spawn for a few quick levels.
+1. Shoot the **XP ducks** on the pond around the spawn for a few quick levels.
 2. Type `/realm`. You arrive on the shore, where the monsters are weakest.
 3. Walk inland as you level. The further from the shore, the harder it gets.
 4. Take the **dungeon portals** monsters drop. The [Dungeons](dungeons.html) page says which are easy.

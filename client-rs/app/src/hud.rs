@@ -1137,6 +1137,8 @@ pub enum Button {
     BuyGold(i32),
     /// The NPC's button (open its window, or go to the character list).
     Npc(crate::npc::NpcKind),
+    /// "I know my way", to a new player's guide.
+    GuideOff,
     /// A nearby player in the party list: opens the player menu.
     Member(i32),
     /// An option of the player menu, for that player.
@@ -1360,9 +1362,11 @@ pub fn interact_target(world: &World, data: &GameData) -> Option<Interact> {
             let big = matches!(kind, InteractKind::Npc { kind: crate::npc::NpcKind::Forge | crate::npc::NpcKind::Enchanter | crate::npc::NpcKind::ChampionsBoard, .. });
             // the statues fill their squares: reach them from beside
             let statue = matches!(kind, InteractKind::Npc { kind: crate::npc::NpcKind::ChampionStatue, .. });
+            // a guide walks up to us, so anything else in reach comes before it
+            let guide = matches!(kind, InteractKind::Npc { kind: crate::npc::NpcKind::Guide, .. });
             // a portal sunk into the floor is entered from anywhere on it
-            let reach = if big { FORGE_REACH } else if statue { 1.6 } else { (d.ground_size / 2.0 * 0.9).max(1.0) };
-            (dist < reach).then_some((dist, o, d, kind))
+            let reach = if big { FORGE_REACH } else if statue { 1.6 } else if guide { 2.0 } else { (d.ground_size / 2.0 * 0.9).max(1.0) };
+            (dist < reach).then_some((if guide { dist + 100.0 } else { dist }, o, d, kind))
         })
         .min_by(|a, b| a.0.total_cmp(&b.0))
         .map(|(_, o, d, kind)| Interact {
@@ -1738,7 +1742,10 @@ impl Panel {
             } else if target.kind == InteractKind::Portal {
                 panel.buttons.push((Button::Enter(target.id), ia(32.0, 42.0, 120.0, 34.0)));
             } else if let InteractKind::Npc { kind, rank_req, price } = target.kind {
-                if crate::npc::interact_text(kind, me, rank_req, price).1.is_some() {
+                if kind == crate::npc::NpcKind::Guide {
+                    panel.buttons.push((Button::Npc(kind), ia(8.0, 52.0, 70.0, 34.0)));
+                    panel.buttons.push((Button::GuideOff, ia(82.0, 52.0, 94.0, 34.0)));
+                } else if crate::npc::interact_text(kind, me, rank_req, price).1.is_some() {
                     panel.buttons.push((Button::Npc(kind), ia(8.0, 52.0, 168.0, 34.0)));
                 }
             } else {
@@ -1970,7 +1977,7 @@ impl Panel {
                 state.page = p;
             }
             // The interact area's buttons only once it has settled on what it shows.
-            if matches!(button, Button::Enter(_) | Button::Buy(_) | Button::BuyGold(_) | Button::Npc(_))
+            if matches!(button, Button::Enter(_) | Button::Buy(_) | Button::BuyGold(_) | Button::Npc(_) | Button::GuideOff)
                 && !self.interact.as_ref().is_some_and(|t| state.interact_settled(t.id, now))
             {
                 return true;
@@ -2312,6 +2319,10 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
             },
             Button::InviteYes => (if matches!(social.invite, Some(crate::game::Invite::Trade { .. })) { tr("Trade") } else { tr("Join") }.to_owned(), Kind::Primary),
             Button::InviteNo => (tr("Decline").to_owned(), Kind::Secondary),
+            Button::GuideOff => {
+                ui.button(*r, tr("I know my way"), Kind::Secondary, inside(*r, mouse), s * 0.85);
+                continue;
+            }
             _ => continue,
         };
         ui.button(*r, &label, kind, inside(*r, mouse), s);
@@ -4215,11 +4226,17 @@ pub fn boss_showing(world: &World, quest: Option<i32>) -> bool {
 
 /// `QuestArrow`: an arrow at the view's edge pointing to the quest, when it's off screen.
 fn draw_quest_arrow(ui: &mut Ui, lay: &Layout, camera: &crate::view::Camera, q: Option<&GameObj>, desc: Option<&ObjectDesc>) {
+    if let (Some(q), Some(_)) = (q, desc) {
+        edge_arrow(ui, lay, camera, (q.x, q.y, q.z), q.object_type, [0x5A1010, 0xF98441]);
+    }
+}
+
+/// An arrow at the view's edge (its rim's colour and its own) pointing to a place that's off
+/// screen, with an object's picture behind it.
+pub fn edge_arrow(ui: &mut Ui, lay: &Layout, camera: &crate::view::Camera, at: (f64, f64, f64), object_type: u16, colors: [u32; 2]) {
     let s = lay.s;
-    let (Some(q), Some(desc)) = (q, desc) else { return };
     let vw = lay.view_w();
-    // The arrow, when it's off screen.
-    let [px, py] = camera.to_screen(q.x, q.y, q.z);
+    let [px, py] = camera.to_screen(at.0, at.1, at.2);
     let margin = 26.0 * s;
     let (l, t, r, b) = (margin, margin + 60.0 * s, vw - margin, lay.h - margin);
     if px >= l && px <= r && py >= t && py <= b {
@@ -4240,12 +4257,11 @@ fn draw_quest_arrow(ui: &mut Ui, lay: &Layout, camera: &crate::view::Camera, q: 
         [[ax + ca * len, ay + sa * len], [ax - sa * wide, ay + ca * wide], [ax + sa * wide, ay - ca * wide]]
     };
     let white = ui.renderer.white();
-    ui.renderer.triangle(white, tri(16.0 * s, 11.0 * s), [[0.5, 0.5]; 3], Tint::color(0x5A1010, 1.0));
-    ui.renderer.triangle(white, tri(13.0 * s, 8.5 * s), [[0.5, 0.5]; 3], Tint::color(0xF98441, 1.0));
+    ui.renderer.triangle(white, tri(16.0 * s, 11.0 * s), [[0.5, 0.5]; 3], Tint::color(colors[0], 1.0));
+    ui.renderer.triangle(white, tri(13.0 * s, 8.5 * s), [[0.5, 0.5]; 3], Tint::color(colors[1], 1.0));
     // its picture behind the arrow, as the boss box draws it, fitted to 34 pixels (a big sprite
     // drawn at its own size covered the corner)
-    let _ = desc;
-    object_icon(ui, q.object_type, ax - ca * 30.0 * s, ay - sa * 30.0 * s, 34.0 * s);
+    object_icon(ui, object_type, ax - ca * 30.0 * s, ay - sa * 30.0 * s, 34.0 * s);
 }
 
 /// The Scrying Glass's picture: the watched player's quest (`world`'s object `quest`), as their

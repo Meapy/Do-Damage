@@ -37,6 +37,8 @@ namespace WorldServer.core.objects
         public FameCounter FameCounter { get; private set; }
         // quests, daily login rewards and achievements
         public quests.QuestTracker Quests { get; private set; }
+        /// <summary>A new player's guides through their First Steps.</summary>
+        public adventurers.Guides Guides { get; private set; }
         public pass.PassTracker Pass { get; private set; }
         public ConcurrentQueue<InboundBuffer> IncomingMessages { get; private set; } = new ConcurrentQueue<InboundBuffer>();
         public Pet Pet { get; set; }
@@ -501,6 +503,8 @@ namespace WorldServer.core.objects
 
             FameCounter = new FameCounter(this);
             Quests = new quests.QuestTracker(this);
+            Guides = new adventurers.Guides(this);
+            Guides.Arrived();
             Pass = new pass.PassTracker(this);
             InitChampion();
             FameGoal = GetFameGoal(FameCounter.ClassStats[ObjectType].BestFame);
@@ -556,6 +560,12 @@ namespace WorldServer.core.objects
             commands.Command.AutoAim.Resend(this);
 
             ResetNewbiePeriod();
+            if (Guides.Covered)
+            {
+                _newbiePeriod = adventurers.GuideRules.ArrivalCoverMs;
+                _standMs = adventurers.GuideRules.ArrivalStandMs;
+                _standX = float.NaN;
+            }
             TakeArrivalShield();
             InitializeUpdate();
         }
@@ -661,6 +671,7 @@ namespace WorldServer.core.objects
                 TickSlotCooldowns(time);
                 FameCounter.Tick(time);
                 Quests?.Tick(ref time);
+                Guides?.Tick(ref time);
                 Pass?.Tick(ref time);
                 TickChampion(time.DeltaTime);
                 TickNexusAfk(time);

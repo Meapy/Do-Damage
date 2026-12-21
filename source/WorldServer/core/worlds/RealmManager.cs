@@ -398,6 +398,7 @@ namespace WorldServer.core.worlds
                                 SweepWater();
                                 CampTick();
                                 BeaconsHeal();
+                                CompanyTick();
                             }
                             SnapshotTick();
                             _lastEventList = time.TotalElapsedMs;
@@ -661,6 +662,7 @@ namespace WorldServer.core.worlds
                 RealmBroadcast($"{needed - EventsDone} more {(needed - EventsDone == 1 ? "event" : "events")} until Oryx must face you.");
             if (Layout != null)
                 LayoutEventDefeated(at, needed);
+            World.Company?.EventFell(at);
             SendEventLists();
             CloseIfDone(needed);
         }

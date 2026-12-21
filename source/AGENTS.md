@@ -321,7 +321,18 @@ dotnet test source\Tests                                                        
   `Shared/resources/data/quests.json`; the game side is `core/quests/QuestTracker.cs`, one per
   player, fed through `Player.Quests.Event`. State is the `progress` field of `account.<id>`
   (JSON), saved on leaving; claims save before paying. Admins test with `/questadmin time <hours>`,
-  `add <event> [n] [flags]`, `done`, `reset`.
+  `add <event> [n] [flags]`, `done`, `reset`. A new account's First Steps (`newcomer` in
+  `quests.json`, `QuestTracker.TickNewcomer`) start again with `reset`; `step` finishes the
+  current one. A test stack puts every character at level 20, which ends them (nor does `/gear` give
+  anything): test them with `iso_stack.py start --no-max` and a guest, made admin in the stack's
+  Redis (`admin` is one byte, `rank` 6) for `/questadmin`. The client has its own words for them
+  (`newcomer.rs`): a test compares the two.
+- **The Lantern Company** (`core/adventurers/`): numbers and rules in `CompanyRules` and
+  `GuideRules` (`CompanyTests`), nothing tunable elsewhere. `/company here` brings the realm's party
+  to you for 20 s, `/company status` says what it's at; to watch it at an event, `/tppos` there and
+  wait. The Nexus and the realm tick on different threads: only `Company` is shared, under its lock.
+  In the guides' Elder Sprite World, which is laid out afresh each visit, `/tq Elder Limon the Sprite
+  God Remains` finds the remains; `/smite` does nothing to him while he rises (about 20 s).
 - **The Realm Pass:** rules in `Shared/pass/` (`PassBookTests`), everything tunable in
   `Shared/resources/data/pass.json` (its `_about`); the game side is `core/pass/PassTracker.cs`,
   fed by the same hooks as the quests. State is the `pass` field of `account.<id>` (JSON), saved

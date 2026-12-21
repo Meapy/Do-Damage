@@ -294,6 +294,7 @@ namespace WorldServer.core.worlds
                 return;
             _spawned++;
             _snapshotDirty = true;
+            _placing = _eventPieces[name] = new List<Entity>();
             switch (name)
             {
                 case "Pentaract":
@@ -337,6 +338,7 @@ namespace WorldServer.core.worlds
                     Place(name, at.X + 0.5f, at.Y + 0.5f);
                     break;
             }
+            _placing = null;
             if (announce)
             {
                 RealmBroadcast(area.Theme != null
@@ -356,6 +358,7 @@ namespace WorldServer.core.worlds
             }
             entity.Move(x, y);
             World.EnterWorld(entity);
+            _placing?.Add(entity);
             return entity;
         }
 

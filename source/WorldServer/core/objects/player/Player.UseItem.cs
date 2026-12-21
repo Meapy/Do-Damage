@@ -302,7 +302,13 @@ namespace WorldServer.core.objects
                     return;
                 }
 
-            // a Necromantic Relic only beside the remains of a boss it can raise (BossResurrection)
+            // a Necromantic Relic only beside the remains of a boss it can raise (BossResurrection), a
+            // new player's one only in the dungeon that's theirs
+            if (item.ObjectId == adventurers.Guides.Relic && World?.OwnedBy != AccountId)
+            {
+                Refuse("Morrow's Relic only raises Elder Limon, in the Elder Sprite World Morrow opens for you.");
+                return;
+            }
             foreach (var eff in item.ActivateEffects)
                 if (eff.Effect == ActivateEffects.Resurrect && resurrection.BossResurrection.RemainsNear(this, eff.Radius, out var noRemains) == null)
                 {

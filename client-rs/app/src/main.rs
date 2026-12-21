@@ -34,6 +34,7 @@ mod itemtip;
 mod login;
 mod lute;
 mod forge;
+mod newcomer;
 mod quests;
 mod market;
 mod monument;
@@ -315,6 +316,7 @@ struct App {
     forge: forge::Forge,
     /// The realm's events list at the top left (`events.rs`).
     events: events::EventsPanel,
+    first_steps: newcomer::Panel,
     forge_acts: Vec<forge::Act>,
     /// The vault window: every vault chest's items at once.
     vault: vault::Vault,
@@ -447,6 +449,10 @@ fn npc_open(kind: npc::NpcKind, game: &Game, npcs: &mut npc::Npcs, market: &mut 
         NpcKind::PetPen => {
             let (_, window, acts) = keepers;
             acts.push(KeeperAct::PetPen(window.show(), 0));
+            return false;
+        }
+        NpcKind::Guide => {
+            quests.1.push(quests::Act::Say("/guide talk"));
             return false;
         }
         NpcKind::ScryingGlass => {
@@ -873,7 +879,7 @@ fn apply_action(game: &mut Game, panel: &hud::Panel, action: hud::Action, now: i
         Action::Button(Button::VisitYes) => game.answer_visit(true),
         Action::Button(Button::VisitNo) => game.answer_visit(false),
         Action::Button(Button::Member(_)) => {}
-        Action::Button(Button::Page(_) | Button::Npc(_) | Button::Quests | Button::Pass | Button::Vault | Button::Zoom(_) | Button::CardTab(_) | Button::Card | Button::DeathFame | Button::History | Button::HistoryBoss(_)) => {}
+        Action::Button(Button::Page(_) | Button::Npc(_) | Button::GuideOff | Button::Quests | Button::Pass | Button::Vault | Button::Zoom(_) | Button::CardTab(_) | Button::Card | Button::DeathFame | Button::History | Button::HistoryBoss(_)) => {}
     }
     None
 }
@@ -3247,6 +3253,7 @@ impl App {
             pet_alpha: self.settings.pet_alpha,
             damage_numbers: self.settings.damage_numbers,
             others_damage: self.settings.others_damage,
+            adventurers: self.settings.adventurers,
         };
         if matches!(self.phase, Phase::Menu) {
             // The crosshair is only for the game: however it was left (a death, a disconnect,
@@ -4088,6 +4095,19 @@ impl App {
                             self.mouse_down = false;
                             continue;
                         }
+                        // a new account's First Steps: fold, or do the step
+                        if let Some(act) = self.first_steps.click(pos) {
+                            match act {
+                                newcomer::Act::Fold => {
+                                    self.settings.first_steps_folded = !self.settings.first_steps_folded;
+                                    self.settings.save();
+                                }
+                                newcomer::Act::Nexus => game.escape(),
+                                newcomer::Act::Say(command) => game.say(command),
+                            }
+                            self.mouse_down = false;
+                            continue;
+                        }
                         // a waystone on the minimap: teleport there
                         let waystone = p.minimap().and_then(|mini| events::minimap_click(lay.s, &mini, game.realm_events.as_ref(), pos));
                         if let Some(id) = waystone {
@@ -4194,6 +4214,10 @@ impl App {
                         self.keys.clear();
                         continue;
                     }
+                    if let hud::Action::Button(hud::Button::GuideOff) = action {
+                        game.say("/guide off");
+                        continue;
+                    }
                     if let Some(line) = apply_action(game, p, action, now, data) {
                         self.chat_history.reset_navigation();
                         self.chat_input = Some(chat_line(line));
@@ -4237,6 +4261,11 @@ impl App {
             prof::mark("pre");
             game.linger = self.settings.linger;
             game.set_guide(self.settings.dungeon_guide);
+            game.adventurers = self.settings.adventurers;
+            let nexus_key = self.settings.key(options::Bind::Nexus).filter(|_| !self.touch.on).map_or(String::new(), |k| options::key_label(Some(k)));
+            game.nexus_key.clone_from(&nexus_key);
+            self.quests.nexus_key = nexus_key;
+            self.quests.guided = game.first_guide.as_ref().filter(|g| g.on).map(|g| !g.off);
             game.poll(now, data);
             prof::mark("poll");
             if reset_angle {
@@ -4521,6 +4550,27 @@ impl App {
                                 y = self.events.draw(&mut ui, &lay, y, near, world.player().map(|p| (p.x, p.y)), game.quest, info, mouse) + 4.0 * lay.s;
                             }
                             None => self.events.hide(),
+                        }
+                        // a new account's First Steps, only their header beside the quest's boss
+                        match self.quests.first_steps().filter(|_| !game.haunting()) {
+                            Some(steps) => {
+                                let folded = self.settings.first_steps_folded || near;
+                                let guide = game.first_guide.as_ref();
+                                let me = world.player();
+                                let int = |id: u8| me.and_then(|m| m.stat_int(id)).unwrap_or(0);
+                                let here = newcomer::Here {
+                                    map: game.map_name(),
+                                    level: int(hud::stat::LEVEL),
+                                    low: int(hud::stat::HP) * 5 < int(hud::stat::MAX_HP) * 2,
+                                    guide: guide.filter(|g| g.who != 255).map(|g| g.who),
+                                    nexus_key: &game.nexus_key,
+                                };
+                                y = self.first_steps.draw(&mut ui, &lay, y, folded, steps, here, mouse) + 4.0 * lay.s;
+                                if let Some(g) = guide {
+                                    newcomer::draw_guide(&mut ui, &lay, world, &camera, g, now);
+                                }
+                            }
+                            None => self.first_steps.hide(),
                         }
                         self.hud.history_y = hud::draw_history_and_keys(&mut ui, &lay, y, &game.keys, &game.boss_history, &self.hud, mouse);
                         prof::mark("quest");
@@ -5323,6 +5373,7 @@ fn main() {
         market: Default::default(),
         forge: Default::default(),
         events: Default::default(),
+        first_steps: Default::default(),
         quests: Default::default(),
         quest_acts: Vec::new(),
         pass: Default::default(),

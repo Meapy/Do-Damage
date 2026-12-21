@@ -287,6 +287,12 @@ public enum MessageId : byte
     DEATH_FAME = 185,
     // the vault window: move an empty chest to the Hard Mode section or back (chest number, to hard)
     VAULT_CHEST_MOVE = 186,
+    // A new player's guide (the Rust client; core/adventurers/Guides.cs): the client says once in
+    // each world that it knows them (GUIDE_LINE, no body), when the quest data has First Steps to
+    // do; from then on the guide's lines come as GUIDE_LINE, in place of English balloons, and who
+    // is guiding and where as GUIDE_STATE.
+    GUIDE_LINE = 187,
+    GUIDE_STATE = 188,
     // The Crucible's climb (Rust client 2.6.4, CrucibleWorld.cs): lobby countdowns, ascents,
     // champions arriving, their phases, floors cleared and the victory, for its banners and sky.
     CRUCIBLE = 175,

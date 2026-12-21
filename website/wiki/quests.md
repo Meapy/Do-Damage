@@ -13,6 +13,9 @@ gift chest.
 Two keepers walk about the market square: **the Tinkerer** keeps your quests, **the Chronicler**
 your daily reward and achievements. You can claim from anywhere, though.
 
+New here? Your [First Steps](getting-started.html#your-first-steps) come first: they show in the
+log's own tab until you've done them, and pay by themselves.
+
 ## Quests
 
 You get **{{v:quests_daily}} daily**, **{{v:quests_weekly}} weekly** and **{{v:quests_monthly}}

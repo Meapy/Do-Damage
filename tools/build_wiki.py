@@ -79,6 +79,7 @@ COMMAND_HELP = {
     "guildvault": "The guild vault's log: who put in or took out what, the newest first: <code>/gvault [count]</code>.",
     "arena": "Into the Arena's next game, the one its Nexus portal leads to.",
     "crucible": "Into the Crucible, the boss-only tower over the Arena (round 50 of the Arena or a Gilded Realm Pass; one climb a day, two with the Pass). <code>/crucible status</code>: whether it's open to you, your climbs left today and the best climbs. See <a href=\"crucible.html\">The Crucible</a>.",
+    "guide": "Your guide through the <a href=\"getting-started.html#your-first-steps\">First Steps</a>: <code>/guide talk</code>, <code>/guide go</code> (where your step is done), <code>/guide off</code> and <code>/guide on</code>.",
     "gear": "Free starter gear for your class, and a couple of boosters. See below for its limits.",
     "shop": "Opens a shop: weapons, abilities, armor, rings, consumables, keys and pets for fame, and the gold shops (elderkeys for the Elder dungeons' keys). With no name it lists the shops.",
     "sellfame": "Selling items for fame is now done at the Divine Forge in the Nexus; this points you to it.",
@@ -990,6 +991,9 @@ class Gen:
 
     def gen_quests_monthly(self, used):
         return self.quests.pool("monthly")
+
+    def gen_quests_newcomer(self, used):
+        return self.quests.newcomer()
 
     def gen_quests_bonuses(self, used):
         return self.quests.bonuses()

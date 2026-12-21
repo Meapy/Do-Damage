@@ -37,6 +37,14 @@ namespace Shared.quests
         public static readonly string[] All =
             { Kill, Dungeon, RealmClosed, ArenaWave, Potion, Fame, Level, Forge, WhiteBag, Trade, Login, Quest, Classes, MaxedStats,
               Realmforge, Temper, RealmMaterial, EmpoweredKill, HardMarks };
+
+        // How things stand, for First Steps only (QuestData.Newcomer): QuestTracker looks at them
+        // every second while a step waits for one, so a step already true when it comes up is done.
+        public const string Here = "here";              // the world you're in (Name: nexus, vault, realm)
+        public const string Geared = "geared";          // this character has had its /gear
+        public const string CharLevel = "charLevel";    // the character's level (Value)
+        public const string Talk = "talk";              // talked to one of the Lantern Company (Name)
+        public static readonly string[] Standing = { Here, Geared, CharLevel, Talk };
     }
 
     // One thing that happened: a type, how much it adds, a value for "max" counters, and what it
@@ -73,6 +81,8 @@ namespace Shared.quests
         public int Count { get; set; } = 1;
         // community goals only: this many rolls of the goal's loot table (CommunityData.Resolve)
         public int Roll { get; set; }
+        // First Steps only: a guest has it at once, not when they register (it can't be passed on)
+        public bool Now { get; set; }
 
         public override string ToString() => Fame > 0 ? $"{Fame} fame" : Roll > 0 ? $"{Roll} loot roll{(Roll == 1 ? "" : "s")}" : Count > 1 ? $"{Count}x {Item}" : Item;
     }
@@ -123,6 +133,8 @@ namespace Shared.quests
         public string Mode { get; set; }
         public EventFilter Filter { get; set; }
         public int Goal { get; set; }
+        // First Steps only: the level a character needs before its guide takes it there
+        public int Level { get; set; }
         public List<RewardDef> Rewards { get; set; } = new List<RewardDef>();
 
         [JsonIgnore] public QuestPeriod PeriodKind { get; set; }
@@ -149,6 +161,14 @@ namespace Shared.quests
         public string Describe(int goal) => QuestData.Fill(Text, goal);
 
         public bool Counts(in QuestEvent e) => e.Type == Event && (Filter == null || Filter.Matches(e));
+    }
+
+    // Something a new player's guide says: its id (<step>.<moment>), who says it and the English.
+    public sealed class GuideLineDef
+    {
+        public string Id { get; set; }
+        public string Who { get; set; }
+        public string Text { get; set; }
     }
 
     // A gift for a while: every account can claim it once, from "from" to "until" (UTC days,
@@ -200,6 +220,11 @@ namespace Shared.quests
         public string[] TierNames { get; set; } = Array.Empty<string>();
         public List<RankDef> Ranks { get; set; } = new List<RankDef>();
         public List<GiftDef> Gifts { get; set; } = new List<GiftDef>();
+        // First Steps: a new account's steps, one after another
+        public List<QuestDef> Newcomer { get; set; } = new List<QuestDef>();
+        // and what their guides say
+        public List<GuideLineDef> GuideLines { get; set; } = new List<GuideLineDef>();
+        public GuideLineDef GuideLine(string id) => GuideLines.FirstOrDefault(l => l.Id == id);
 
         public static readonly string[] PeriodNames = { "daily", "weekly", "monthly" };
 
@@ -292,6 +317,16 @@ namespace Shared.quests
             }
             foreach (var dup in Gifts.GroupBy(g => g.Id).Where(g => g.Count() > 1))
                 problems.Add($"gift id {dup.Key} is used twice");
+            foreach (var q in Newcomer)
+            {
+                if (!QuestEvents.All.Contains(q.Event) && !QuestEvents.Standing.Contains(q.Event))
+                    problems.Add($"first step {q.Id}: unknown event \"{q.Event}\"");
+                if (q.Goal <= 0)
+                    problems.Add($"first step {q.Id}: no goal");
+                Rewards($"first step {q.Id}", q.Rewards);
+            }
+            foreach (var dup in Newcomer.GroupBy(q => q.Id).Where(g => g.Count() > 1))
+                problems.Add($"first step id {dup.Key} is used twice");
             foreach (QuestPeriod p in Enum.GetValues(typeof(QuestPeriod)))
                 if (Pool(p).Select(q => q.Group ?? q.Id).Distinct().Count() < SlotsOf(p))
                     problems.Add($"{Name(p)}: fewer quest groups than slots");

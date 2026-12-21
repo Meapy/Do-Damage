@@ -95,7 +95,10 @@ namespace WorldServer.core.quests
             Event(new QuestEvent(QuestEvents.MaxedStats) { Value = player.GetMaxedStats() });
             if (hardMarks > 0)
                 Event(new QuestEvent(QuestEvents.HardMarks) { Value = hardMarks });
-            CheckClasses();
+            var classes = CheckClasses();
+            // First Steps are for new accounts: none with a character that ever reached level 20
+            if (Book.StartNewcomer(classes == 0))
+                _dirty = true;
         }
 
         // The player's connection still holds the account: false once they've left (a kill or a
@@ -146,11 +149,11 @@ namespace WorldServer.core.quests
         }
 
         // Classes with a character at level 20, ever (the account's class stats, and this one).
-        public void CheckClasses()
+        public int CheckClasses()
         {
             var stats = _player.FameCounter?.ClassStats;
             if (stats == null)
-                return;
+                return 0;
             var classes = new HashSet<ushort>();
             foreach (var key in stats.AllKeys)
                 if (ushort.TryParse(key.ToString(), out var type) && stats[type].BestLevel >= 20)
@@ -158,10 +161,85 @@ namespace WorldServer.core.quests
             if (_player.Level >= 20)
                 classes.Add(_player.ObjectType);
             Event(new QuestEvent(QuestEvents.Classes) { Value = classes.Count });
+            return classes.Count;
         }
+
+        // Whether this character has had its /gear: read once, then GearCommand says so.
+        private bool? _geared;
+        public void Geared() => _geared = true;
+
+        private void CountNewcomer(QuestEvent e)
+        {
+            if (!Book.CountNewcomer(e))
+                return;
+            _dirty = true;
+            _pending[(QuestChange.Newcomer, QuestChange.NewcomerIndex)] = Book.State.Newcomer.Progress;
+        }
+
+        // First Steps, every second: how things stand for a step that asks, then on to the next
+        // step and its rewards. Guests take the steps too; what they earn waits until they've
+        // registered, and is paid as they next come in.
+        private void TickNewcomer()
+        {
+            if (Book.State.Newcomer == null || !Connected || _player.World is null or TestWorld)
+                return;
+            switch (Book.NewcomerStep?.Event)
+            {
+                case QuestEvents.Here:
+                    var here = _player.World switch { NexusWorld => "nexus", VaultWorld => "vault", RealmWorld => "realm", _ => null };
+                    CountNewcomer(new QuestEvent(QuestEvents.Here) { Name = here });
+                    break;
+                case QuestEvents.Geared:
+                    // (/gear is for characters below its level)
+                    _geared ??= commands.doomed.GearCommand.Had(_player);
+                    if (_geared == true || _player.Level >= commands.doomed.GearCommand.MAX_LEVEL)
+                        CountNewcomer(new QuestEvent(QuestEvents.Geared));
+                    break;
+                case QuestEvents.CharLevel:
+                    CountNewcomer(new QuestEvent(QuestEvents.CharLevel) { Value = _player.Level });
+                    break;
+            }
+            var done = Book.FinishNewcomerStep();
+            var rewards = Book.TakeNewcomerRewards(_account.Guest);
+            if (done == null && rewards.Count == 0)
+                return;
+            _pending.Remove((QuestChange.Newcomer, QuestChange.NewcomerIndex));
+            // recorded before anything is paid, so a step is never paid twice (marked changed, or a
+            // guest's isn't stored: Off)
+            _dirty = true;
+            Save();
+            if (done != null)
+            {
+                var next = Book.NewcomerStep;
+                _player.SendInfo($"First Steps: {done.Title}, done!" + (_account.Guest ? " Your rewards wait for you to register." : ""));
+                // a client with the box has it there, naming the player's own keys
+                if (next != null && _player.Guides?.Knows != true)
+                    _player.SendInfo($"Next: {next.Describe()}");
+                _player.Guides?.Done(done);
+                StaticLogger.Instance.Info($"Quests: {_player.Name} did first step {done.Id}{(next == null ? ", the last" : "")}: {string.Join(", ", rewards)}");
+            }
+            // what can't be passed on goes straight into the bag, as the Company hands it over; the
+            // rest, or without room for it, to the gift chest
+            var data = _player.GameServer.Resources.GameData;
+            rewards.RemoveAll(r => r.Item != null && data.IdToObjectType.TryGetValue(r.Item, out var type) && data.Items.TryGetValue(type, out var item)
+                && item.Untradeable && _player.Guides?.Hand(type) == true);
+            Pay(rewards);
+            if (done != null && Book.State.Newcomer.Over && !_account.Guest)
+                _player.SendInfo("Your lantern is a pet: use it, and it follows you.");
+            if (Subscribed)
+                SendData();
+        }
+
+        /// <summary>Its state changed outside the steps' counting (Guides): saved with the rest.</summary>
+        public void Changed() => _dirty = true;
+
+        /// <summary>They've talked to one of the Lantern Company, for a step that asks it.</summary>
+        public void Talked(string who) => CountNewcomer(new QuestEvent(QuestEvents.Talk) { Name = who });
 
         public void Event(QuestEvent e)
         {
+            if (Connected && _player.World is not TestWorld)
+                CountNewcomer(e);
             if (Off)
                 return;
             e.HardMode = _player.IsHardMode;
@@ -199,6 +277,7 @@ namespace WorldServer.core.quests
             if (_flushIn <= 0)
             {
                 _flushIn = 1f;
+                TickNewcomer();
                 if (Subscribed && _pending.Count > 0)
                     _player.Client.SendPacket(new QuestProgress() { Changes = _pending.Select(p => new QuestChange(p.Key.Item1, p.Key.Item2, p.Value)).ToList() });
                 _pending.Clear();
@@ -245,6 +324,7 @@ namespace WorldServer.core.quests
         {
             Book = new QuestBook(Book.Data, new QuestState { Seeded = true }, _account.AccountId) { HardMode = Book.HardMode };
             Book.Refresh(Now);
+            Book.StartNewcomer(true);
             _pending.Clear();
             Save();
             if (Subscribed)
@@ -526,6 +606,20 @@ namespace WorldServer.core.quests
                 .Where(s => Shared.database.leaderboard.ArenaFirsts.Glow(s.Number) != 0)
                 .Select(s => ((byte)s.Number, Shared.database.leaderboard.ArenaFirsts.Glow(s.Number), System.Array.IndexOf(_player.ArenaFirstSeasons, s.Number) >= 0))
                 .ToList();
+            if (Book.NewcomerStep is { } step)
+            {
+                msg.Newcomer = data.Newcomer.Select(q => new NewcomerStepInfo
+                {
+                    Id = q.Id,
+                    Title = q.Title,
+                    Text = q.Describe(),
+                    Goal = q.Goal,
+                    Rewards = Rewards(q.Rewards),
+                }).ToList();
+                msg.NewcomerAt = (byte)data.Newcomer.IndexOf(step);
+                msg.NewcomerProgress = Book.State.Newcomer.Progress;
+                msg.NewcomerHeld = _account.Guest;
+            }
             _player.Client.SendPacket(msg);
         }
 

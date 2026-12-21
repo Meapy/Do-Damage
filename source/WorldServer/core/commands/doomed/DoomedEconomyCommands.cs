@@ -791,6 +791,8 @@ namespace WorldServer.core.commands.doomed
             foreach (var (slot, item) in upgrades)
                 player.Inventory[slot] = item;
             var used = player.StartStarterBoosts(boosters);
+            if (Limited)
+                player.Quests?.Geared();
 
             static string Name(Item it) => string.IsNullOrEmpty(it.DisplayName) ? it.ObjectId : it.DisplayName;
             var names = string.Join(", ", upgrades.Select(u => Name(u.Item)));
@@ -804,6 +806,9 @@ namespace WorldServer.core.commands.doomed
             }
             return true;
         }
+
+        // Whether this character has taken its starter gear.
+        public static bool Had(Player player) => player.GameServer.Database.Conn.SetContains(GEAR_CLAIMS, ClaimKey(player));
 
         private static string ClaimKey(Player player) => $"{player.AccountId}.{player.Client.Character.CharId}";
 

@@ -13,6 +13,14 @@ namespace WorldServer.core.net.handlers
         public override void Handle(Client client, NetworkReader rdr, ref TickTime time) => client.Player?.Quests?.Subscribe();
     }
 
+    // The client knows a new player's guide: its lines, its face and its mark (Guides.cs).
+    public class GuideHelloHandler : IMessageHandler
+    {
+        public override MessageId MessageId => MessageId.GUIDE_LINE;
+
+        public override void Handle(Client client, NetworkReader rdr, ref TickTime time) => client.Player?.Guides?.Hello();
+    }
+
     // Claim a quest, a period's bonus, the daily reward or an achievement, swap a quest, or pick a
     // name colour (QuestTracker.CLAIM_QUEST and the rest), from anywhere: the server checks it all.
     public class QuestClaimHandler : IMessageHandler

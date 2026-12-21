@@ -24,6 +24,8 @@ namespace WorldServer.core.worlds
         public string By;           // the world server that wrote it (GameServer.InstanceId)
         public int Events;          // defeated toward closing
         public int Bonus;           // and what the rest fought there comes to (RealmManager.Score.cs)
+        // what the Lantern Company did of it (RealmManager.Company.cs): kills beside Bonus, events in Events
+        public int CompanyKills, CompanyEvents;
         public List<RealmSnapshotEvent> Running = new List<RealmSnapshotEvent>();
         public List<string> Left;   // a realm's events it can still have (one-per-realm ones go)
         // who helped with which of its events (the core each gave, null for one without), by

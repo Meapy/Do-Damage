@@ -146,11 +146,13 @@ namespace WorldServer.core.resurrection
             world.EnterWorld(remains);
         }
 
+        // (a new player's own relic only raises a boss in the dungeon that's theirs)
         public static bool Holds(Player player)
         {
+            var own = player.World != null && player.World.OwnedBy == player.AccountId;
             var inv = player.Inventory;
             for (var i = 0; i < inv.Length; i++)
-                if (inv[i]?.ObjectId == RelicId)
+                if (inv[i]?.ObjectId is { } id && (id == RelicId || own && id == adventurers.Guides.Relic))
                     return true;
             return false;
         }

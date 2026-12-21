@@ -15,6 +15,7 @@
 use crate::forge::{fame_text, fame_width};
 use crate::hud::{Layout, SlotKind, Ui};
 use crate::i18n::{mark, tf, tn, tr};
+use crate::newcomer;
 use crate::theme::{self, color, Kind};
 use bsk_proto::{QuestChange, QuestReward, QuestsData};
 use bsk_world::GameObj;
@@ -63,12 +64,16 @@ const NOTICE_LOGIN: u8 = 2;
 const NOTICE_RANK: u8 = 3;
 /// The client's own popup for a gift waiting (the server sends none).
 const NOTICE_GIFT: u8 = 200;
+/// The client's own popup for a First Step done.
+const NOTICE_STEP: u8 = 201;
 
 /// What the window asks of the server.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Act {
     Request,
     Claim(u8, String),
+    /// A chat command: a new player's guide sent away or brought back.
+    Say(&'static str),
 }
 
 /// What the server said.
@@ -88,10 +93,12 @@ pub enum Tab {
     Monthly,
     Login,
     Achievements,
+    /// A new account's First Steps (`newcomer.rs`), while it's on them.
+    First,
 }
 
 impl Tab {
-    /// A tab by name (`--quests`): daily, weekly, monthly, login, achievements.
+    /// A tab by name (`--quests`): daily, weekly, monthly, login, achievements, first.
     pub fn named(name: &str) -> Option<Tab> {
         Some(match name.to_ascii_lowercase().as_str() {
             "daily" => Tab::Daily,
@@ -99,6 +106,7 @@ impl Tab {
             "monthly" => Tab::Monthly,
             "login" | "rewards" => Tab::Login,
             "achievements" => Tab::Achievements,
+            "first" => Tab::First,
             _ => return None,
         })
     }
@@ -140,6 +148,8 @@ enum Hit {
     Glow(u8),
     Up,
     Down,
+    /// First Steps: the guide sent away, or brought back.
+    Guide(bool),
 }
 
 struct Toast {
@@ -199,6 +209,10 @@ pub struct Quests {
     hover_item: Option<i32>,
     /// The day (Unix days) we last said the daily reward was ready.
     login_said: i64,
+    /// Whether a new player's guide is with them or was sent away; none where the server has none.
+    pub guided: Option<bool>,
+    /// The key set to go to the Nexus (empty: none to name).
+    pub nexus_key: String,
     /// The gifts we said were waiting, by id.
     gifts_said: Vec<String>,
     now: i32,
@@ -233,9 +247,35 @@ impl Quests {
         }
     }
 
-    /// The tab to open at by default: one with something to claim, else the dailies.
+    /// The tab to open at by default: one with something to claim, else the First Steps while
+    /// we're on them, else the dailies.
     pub fn best_tab(&self) -> Tab {
-        TABS.iter().map(|&(t, _)| t).find(|&t| self.ready_in(t) > 0).unwrap_or(Tab::Daily)
+        let rest = if self.first_steps().is_some() { Tab::First } else { Tab::Daily };
+        TABS.iter().map(|&(t, _)| t).find(|&t| self.ready_in(t) > 0).unwrap_or(rest)
+    }
+
+    /// A new account's First Steps, while it's on them.
+    pub fn first_steps(&self) -> Option<newcomer::Steps<'_>> {
+        self.data.as_ref().and_then(newcomer::steps)
+    }
+
+    /// The tabs there are: the First Steps' first, while we're on them.
+    fn tabs(&self) -> Vec<(Tab, &'static str)> {
+        let first = self.first_steps().map(|_| (Tab::First, mark("First Steps")));
+        first.into_iter().chain(TABS).collect()
+    }
+
+    /// Says a First Step done since the last data, or that they all are.
+    fn say_steps(&mut self, new: &QuestsData, now: i32) {
+        let Some(was) = self.first_steps() else { return };
+        let done = newcomer::title(&was.all[was.at]);
+        let (title, text) = match newcomer::steps(new) {
+            Some(is) if is.at == was.at => return,
+            Some(is) => (tf!("{step}: done!", step = done), tf!("Next: {step}", step = newcomer::title(&is.all[is.at]))),
+            None if was.held => (tr("First Steps complete!").to_owned(), tr("Register, and your rewards and your pet are yours.").to_owned()),
+            None => (tr("First Steps complete!").to_owned(), tr("Your pet is in your vault's gift chest: type /vault.").to_owned()),
+        };
+        self.toast(NOTICE_STEP, title, text, now);
     }
 
     pub fn close(&mut self) {
@@ -269,6 +309,8 @@ impl Quests {
             }
             Tab::Login => usize::from(d.login_ready) + self.gifts().iter().filter(|g| !g.claimed).count(),
             Tab::Achievements => d.achievements.iter().filter(|a| earned(&a.goals, a.progress) > a.claimed as usize).count(),
+            // paid as they're done: nothing to claim
+            Tab::First => 0,
         }
     }
 
@@ -306,7 +348,11 @@ impl Quests {
                     self.gifts_said.push(g.id.clone());
                     self.toast(NOTICE_GIFT, tf!("A gift: {title}!", title = g.title), tr("Claim it on the Daily Rewards tab: press J.").into(), now);
                 }
+                self.say_steps(&d, now);
                 self.data = Some(*d);
+                if self.tab == Tab::First && self.first_steps().is_none() {
+                    self.tab = Tab::Daily;
+                }
                 let max = self.achievement_order().len();
                 self.row = self.row.min(max.saturating_sub(1));
             }
@@ -319,6 +365,7 @@ impl Quests {
                                 q.progress = c.progress;
                             }
                         }
+                        2 => d.first_step_progress = Some(c.progress),
                         _ => {
                             if let Some(a) = d.achievements.get_mut(c.index as usize) {
                                 a.progress = c.progress;
@@ -344,6 +391,7 @@ impl Quests {
         match kind {
             NOTICE_ACHIEVEMENT | NOTICE_RANK => Tab::Achievements,
             NOTICE_LOGIN | NOTICE_GIFT => Tab::Login,
+            NOTICE_STEP if self.first_steps().is_some() => Tab::First,
             NOTICE_QUEST => [Tab::Daily, Tab::Weekly, Tab::Monthly].into_iter().find(|&t| self.ready_in(t) > 0).unwrap_or(Tab::Daily),
             _ => self.best_tab(),
         }
@@ -433,6 +481,7 @@ impl Quests {
                 self.ready_only = !self.ready_only;
                 self.row = 0;
             }
+            Hit::Guide(on) => return Some(Act::Say(if on { "/guide on" } else { "/guide off" })),
             Hit::Up => self.row = self.row.saturating_sub(self.rows.max(1)),
             Hit::Down => self.scroll(self.rows.max(1) as i32),
         }
@@ -450,12 +499,13 @@ impl Quests {
     /// A key while the window is open: Escape (or the window's own key) closes it, the arrows
     /// change tab.
     pub fn key(&mut self, code: KeyCode) {
-        let at = TABS.iter().position(|&(t, _)| t == self.tab).unwrap_or(0);
+        let tabs = self.tabs();
+        let at = tabs.iter().position(|&(t, _)| t == self.tab).unwrap_or(0);
         match code {
             KeyCode::Escape => self.close(),
             _ if self.customize => {}
-            KeyCode::ArrowLeft => self.tab = TABS[(at + TABS.len() - 1) % TABS.len()].0,
-            KeyCode::ArrowRight => self.tab = TABS[(at + 1) % TABS.len()].0,
+            KeyCode::ArrowLeft => self.tab = tabs[(at + tabs.len() - 1) % tabs.len()].0,
+            KeyCode::ArrowRight => self.tab = tabs[(at + 1) % tabs.len()].0,
             KeyCode::ArrowUp => self.scroll(-1),
             KeyCode::ArrowDown => self.scroll(1),
             _ => {}
@@ -483,13 +533,24 @@ impl Quests {
         let ts = font(22.0);
         ui.label(tr("Quest Log"), r[0] + 22.0 * s, (mid - ui.digit_middle(ts, true)).round(), ts, true, color::GOLD);
 
-        // The tabs, each with a count of what waits on it.
-        let cs = font(13.0);
-        let widths: Vec<f32> = TABS.iter().map(|(t, l)| ui.measure(tr(l), cs, true) + if self.ready_in(*t) > 0 { 46.0 } else { 28.0 } * s).collect();
+        // The tabs, each with a count of what waits on it; smaller when they wouldn't all fit.
+        let tabs = self.tabs();
         let gap = 6.0 * s;
-        let total = widths.iter().sum::<f32>() + gap * (TABS.len() - 1) as f32;
-        let mut x = (r[0] + 170.0 * s + (r[2] - 170.0 * s - 56.0 * s - total) / 2.0).round();
-        for ((t, label), w) in TABS.into_iter().zip(widths) {
+        let left = 40.0 * s + ui.measure(tr("Quest Log"), ts, true);
+        let room = r[2] - left - 56.0 * s;
+        let mut cs = font(13.0);
+        let mut pad = 1.0;
+        let (widths, total) = loop {
+            let widths: Vec<f32> = tabs.iter().map(|(t, l)| ui.measure(tr(l), cs, true) + if self.ready_in(*t) > 0 { 18.0 + 28.0 * pad } else { 28.0 * pad } * s).collect();
+            let total = widths.iter().sum::<f32>() + gap * (tabs.len() - 1) as f32;
+            if total <= room || cs <= 8.0 {
+                break (widths, total);
+            }
+            cs -= 0.5;
+            pad = 0.6;
+        };
+        let mut x = (r[0] + left + (room - total) / 2.0).round();
+        for ((t, label), w) in tabs.into_iter().zip(widths) {
             let tr = [x, (mid - 14.0 * s).round(), w, 28.0 * s];
             let on = t == self.tab;
             chip(ui, tr, crate::i18n::tr(label), on, inside(tr, mouse), cs, Some(self.ready_in(t)), s);
@@ -512,6 +573,14 @@ impl Quests {
                 Tab::Daily | Tab::Weekly | Tab::Monthly => self.draw_period(ui, body, self.tab as u8, s, mouse, now),
                 Tab::Login => self.draw_login(ui, body, s, mouse, now),
                 Tab::Achievements => self.draw_achievements(ui, body, s, mouse, now),
+                Tab::First => {
+                    if let Some(steps) = self.data.as_ref().and_then(newcomer::steps) {
+                        let r = newcomer::draw_tab(ui, body, steps, self.guided, &self.nexus_key, s, mouse, &mut self.hover_item);
+                        if let (Some(r), Some(on)) = (r, self.guided) {
+                            self.hits.push((Hit::Guide(!on), r));
+                        }
+                    }
+                }
             }
         }
         let foot_y = r[1] + r[3] - 34.0 * s;
@@ -884,7 +953,7 @@ impl Quests {
             // the badge: a star for deeds, a scroll's seal for quests
             let (bx, by) = (r[0] + 28.0 * s, r[1] + h / 2.0);
             theme::fill(ui.renderer, [bx - 16.0 * s, by - 16.0 * s, 32.0 * s, 32.0 * s], 16.0 * s, accent, 0.22 * fade);
-            if kind == NOTICE_QUEST || kind == 4 {
+            if kind == NOTICE_QUEST || kind == NOTICE_STEP || kind == 4 {
                 check(ui, bx, by, 8.0 * s, s);
             } else {
                 theme::star(ui.renderer, bx, by + 1.0 * s, 10.0 * s, accent);
@@ -1310,7 +1379,48 @@ mod tests {
             looks: None,
             arena_first: None,
             arena_glows: None,
+            first_steps: None,
+            first_step_at: None,
+            first_step_progress: None,
+            first_steps_held: None,
         }
+    }
+
+    /// The First Steps: their tab while we're on them, a popup for each done, and gone at the end.
+    #[test]
+    fn first_steps_come_and_go() {
+        let step = |id: &str| bsk_proto::FirstStepInfo { id: id.into(), title: "T".into(), text: "x".into(), goal: 5, rewards: vec![].into() };
+        let at = |k: u8, held: bool| {
+            let mut d = data();
+            d.login_ready = false;
+            d.quests = vec![].into();
+            d.achievements = vec![].into();
+            d.first_steps = Some(vec![step("gear"), step("gods")].into());
+            (d.first_step_at, d.first_step_progress, d.first_steps_held) = (Some(k), Some(0), Some(held));
+            d
+        };
+        let over = || {
+            let mut d = at(0, false);
+            d.first_steps = Some(vec![].into());
+            d
+        };
+        let mut q = Quests::default();
+        q.event(Event::Data(Box::new(at(0, false))), 0);
+        assert_eq!((q.best_tab(), q.tabs().len(), q.toasts.len()), (Tab::First, 6, 0));
+        // progress comes at a place no achievement has
+        q.event(Event::Progress(vec![QuestChange { kind: 2, index: u16::MAX, progress: 3 }]), 1);
+        assert_eq!(q.first_steps().unwrap().progress, 3);
+        // the same step again says nothing, the next one does
+        q.event(Event::Data(Box::new(at(0, false))), 2);
+        assert_eq!(q.toasts.len(), 0);
+        q.event(Event::Data(Box::new(at(1, false))), 3);
+        assert_eq!((q.toasts.len(), q.toast_tab(NOTICE_STEP)), (1, Tab::First));
+        q.show(Some(Tab::First));
+        q.event(Event::Data(Box::new(over())), 4);
+        assert_eq!((q.toasts.len(), q.tab, q.best_tab(), q.tabs().len()), (2, Tab::Daily, Tab::Daily, 5));
+        // an account that never had them hears nothing
+        q.event(Event::Data(Box::new(over())), 5);
+        assert_eq!(q.toasts.len(), 2);
     }
 
     #[test]

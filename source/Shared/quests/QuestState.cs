@@ -18,6 +18,9 @@ namespace Shared.quests
         // the gifts claimed (QuestData.Gifts), by id
         [JsonProperty("gifts")] public List<string> Gifts { get; set; } = new List<string>();
 
+        // First Steps (QuestData.Newcomer); null until QuestTracker has seen whether the account is new
+        [JsonProperty("new", NullValueHandling = NullValueHandling.Ignore)] public NewcomerState Newcomer { get; set; }
+
         public PeriodState Of(QuestPeriod p) => Periods[(int)p];
 
         public string ToJson() => JsonConvert.SerializeObject(this);
@@ -36,6 +39,13 @@ namespace Shared.quests
                 s.Login ??= new LoginState();
                 s.Achievements ??= new Dictionary<string, AchievementState>();
                 s.Gifts ??= new List<string>();
+                if (s.Newcomer != null)
+                {
+                    s.Newcomer.Done ??= new List<string>();
+                    s.Newcomer.Owed ??= new List<string>();
+                    s.Newcomer.Given ??= new List<string>();
+                    s.Newcomer.Rescues ??= new List<string>();
+                }
                 return s;
             }
             catch (JsonException)
@@ -43,6 +53,35 @@ namespace Shared.quests
                 return new QuestState();
             }
         }
+    }
+
+    // The steps are kept by id, so the list can be changed while accounts are on it.
+    public sealed class NewcomerState
+    {
+        // nothing (more) to do: every step done, or an account from before them
+        [JsonProperty("over")] public bool Over { get; set; }
+        [JsonProperty("done")] public List<string> Done { get; set; } = new List<string>();
+        // done, but not paid yet: a guest's wait until they register
+        [JsonProperty("owed")] public List<string> Owed { get; set; } = new List<string>();
+        // of those owed, what a guest was given at once (RewardDef.Now)
+        [JsonProperty("given")] public List<string> Given { get; set; } = new List<string>();
+        // the current step's progress
+        [JsonProperty("p")] public int Progress { get; set; }
+
+        // ---- their guide (WorldServer/core/adventurers/Guides.cs)
+        // sent away with "I know my way": the steps go on without
+        [JsonProperty("off")] public bool Off { get; set; }
+        // deaths one of the Company has saved them from, once each (GuideRules.Rescue)
+        [JsonProperty("saved")] public List<string> Rescues { get; set; } = new List<string>();
+        // a line waiting for them in the Nexus: "rescue" or "death"
+        [JsonProperty("say", NullValueHandling = NullValueHandling.Ignore)] public string Say { get; set; }
+        // the first character, whose experience counts double, and the one last seen
+        [JsonProperty("first")] public int FirstChar { get; set; } = -1;
+        [JsonProperty("char")] public int LastChar { get; set; } = -1;
+        // potions of max defense given again after a death
+        [JsonProperty("kits")] public int Kits { get; set; }
+        // the character that has had one
+        [JsonProperty("kit")] public int KitChar { get; set; } = -1;
     }
 
     public sealed class PeriodState

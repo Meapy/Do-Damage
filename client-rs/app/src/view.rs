@@ -335,6 +335,8 @@ pub struct Show {
     /// How opaque other players and other players' pets are.
     pub player_alpha: f32,
     pub pet_alpha: f32,
+    /// The Lantern Company's NPC adventurers (`<Company/>`), but a new player's own guide.
+    pub adventurers: bool,
     pub damage_numbers: bool,
     /// Damage numbers from other players' hits.
     pub others_damage: bool,
@@ -1814,6 +1816,9 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     // speaker.
     for b in scene.bubbles.iter().filter(|b| scene.show.bubbles & b.kind != 0) {
         let Some(obj) = world.objects.get(&b.object_id).filter(|o| !hidden(o)) else { continue };
+        if !scene.show.adventurers && scene.data.objects.get(&obj.object_type).is_some_and(is_adventurer) {
+            continue;
+        }
         let size = (14.0 * k).round().max(9.0);
         let style = Style { size, bold: false, color: b.colors[2] };
         let max_w = 150.0 * k;
@@ -1862,6 +1867,15 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         if !(desc.show_name || player || realm_portal) || fade(scene, obj, desc) <= 0.0 || hidden(obj) {
             continue;
         }
+        // the Lantern Company: in their own colour, with "NPC" under it, so nobody takes one for a player
+        if !player && desc.xml.has("Company") {
+            let [px, py] = scene.stand(obj);
+            let style = Style { size: (16.0 * k).round().max(9.0), bold: true, color: COMPANY_COLOR };
+            text.draw_centered(fonts, renderer, &desc.display_id, px, py, style);
+            let small = Style { size: (11.0 * k).round().max(8.0), bold: true, color: 0xB9C9C7 };
+            text.draw_centered(fonts, renderer, crate::i18n::tr("NPC"), px, py + 17.0 * k, small);
+            continue;
+        }
         let Some(name) = obj.name() else { continue };
         let ignored = player
             && scene.ignored.is_some_and(|set| {
@@ -1907,9 +1921,24 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
 }
 
 /// `GameObject.draw` for sprite objects. Returns where the sprite's top centre is drawn.
+/// One of the Lantern Company, strolling about: not a new player's own guide (`newcomer.rs`).
+pub fn is_adventurer(desc: &ObjectDesc) -> bool {
+    desc.show_name && !desc.player && desc.xml.has("Company") && !is_guide(desc)
+}
+
+/// The Company's teal, for their names.
+pub const COMPANY_COLOR: u32 = 0x6FE3D8;
+
+fn is_guide(desc: &ObjectDesc) -> bool {
+    matches!(&desc.class, ObjectClass::Other(c) if c == "CompanyGuide")
+}
+
 /// How opaque the options draw this object: other players and other players' pets can be
 /// faded (1 for everything else).
 fn fade(scene: &Scene, obj: &GameObj, desc: &ObjectDesc) -> f32 {
+    if !scene.show.adventurers && is_adventurer(desc) {
+        return 0.0;
+    }
     let own = if desc.player && Some(obj.id) != scene.world.me {
         scene.show.player_alpha
     } else if scene.world.others_pet(obj) {

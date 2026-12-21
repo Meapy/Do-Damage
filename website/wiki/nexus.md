@@ -18,6 +18,18 @@ Guild Hall and the forge. The **portal to Realm 2** is south, with the Arena and
 
 {{gen:nexus}}
 
+## The Lantern Company
+
+Eight adventurers with lanterns walk about the Nexus and Realm 2: **Bram**, **Tilly**, **Old Fenn**,
+**Sister Oda**, **Pip**, **Dorrin**, **Kestrel** and **Morrow**. They're NPCs, with a teal name and
+"NPC" under it. In the realm they travel together from event to event and fight there; come and join
+them. They won't finish it for you: they never take an event below half its health, never touch a
+monster you've hit, and take no loot, experience or damage credit from anyone. The more players in the
+realm, the fewer of them. New players get one of them as a guide for their
+[First Steps](getting-started.html#your-first-steps).
+
+To see none of them, turn off **NPC adventurers** in Options.
+
 ## The First White Star
 
 At the back of the Arena court stands a marble statue of **Shoop**, the first player to earn the

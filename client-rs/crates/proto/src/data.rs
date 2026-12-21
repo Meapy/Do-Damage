@@ -340,6 +340,17 @@ wire_struct! {
 }
 
 wire_struct! {
+    /// One of a new account's First Steps (`QuestsData`): its id, English words, goal and rewards.
+    pub struct FirstStepInfo {
+        pub id: String,
+        pub title: String,
+        pub text: String,
+        pub goal: i32,
+        pub rewards: List8<QuestReward>,
+    }
+}
+
+wire_struct! {
     /// A gift for a while (`QuestsData`): every account claims it once, until `ends_at` (Unix
     /// seconds).
     pub struct QuestGiftInfo {

@@ -55,6 +55,14 @@ class Quests:
         return ('<div class="table-wrap"><table><thead><tr><th>Quest</th><th>What to do</th><th>Reward</th></tr></thead>'
                 "<tbody>%s</tbody></table></div>" % "".join(rows))
 
+    def newcomer(self):
+        rows = []
+        for i, q in enumerate(self.q["newcomer"], 1):
+            rows.append("<tr><td>%d</td><td><b>%s</b></td><td>%s</td><td>%s</td></tr>"
+                        % (i, esc(q["title"]), esc(fill(q["text"], q["goal"])), self.rewards(q.get("rewards", []))))
+        return ('<div class="table-wrap"><table><thead><tr><th></th><th>Step</th><th>What to do</th><th>Reward</th></tr></thead>'
+                "<tbody>%s</tbody></table></div>" % "".join(rows))
+
     def bonuses(self):
         rows = []
         for p in PERIODS:
@@ -123,5 +131,5 @@ class Quests:
             "quests_login_days": len(q["login"]), "quests_login_fame": "{:,}".format(login_fame),
             "quests_achievements": len(q["achievements"]), "quests_tiers": tiers,
             "quests_max_points": "{:,}".format(len(q["achievements"]) * sum(q["tierPoints"])),
-            "quests_pool": len(q["quests"]),
+            "quests_pool": len(q["quests"]), "quests_steps": len(q["newcomer"]),
         }

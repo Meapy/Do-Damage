@@ -58,6 +58,9 @@ namespace Shared
         // Timed events, each with its name, start, end and effects (Shared/resources/ServerEvents.cs),
         // such as Halloween Sweet Treats' doubled potion drops. Each runs only between its dates.
         public resources.ServerEvent[] events { get; set; } = new resources.ServerEvent[] { };
+        // The Lantern Company, the NPC adventurers who walk about the Nexus and Realm 2 and guide new
+        // players (WorldServer/core/adventurers); an admin's /company off does it until a restart.
+        public bool adventurers { get; set; } = true;
         public int[] whitelist { get; set; } = new int[] { };
         // A player who stands still in the Nexus this long is saved and sent back to the
         // character list (Shared/NexusAfk.cs); admins are exempt. 0: never.

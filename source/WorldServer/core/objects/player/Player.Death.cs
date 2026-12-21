@@ -134,6 +134,13 @@ namespace WorldServer.core.objects
                 return;
             }
 
+            // a new player's guides carry them out, twice in all, before anything of theirs is spent on it
+            if (Guides?.Rescue(killer) == true)
+            {
+                ReconnectToNexus();
+                return;
+            }
+
             if (TryResurrect(out var saver, out var angel))
             {
                 RecordSave(killer, saver, angel);

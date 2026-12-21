@@ -207,6 +207,9 @@ RS_ONLY_CHARS = [
     ("passSkins16", "kabam/rotmg/assets/custom/images/PassSkins16x16.png", 16, 16, 112, 48, "right"),
     # the Realm Pass's season pets (tools/draw_season_pets.py)
     ("seasonPets16", "kabam/rotmg/assets/custom/images/SeasonPets16x16.png", 16, 16, 112, 16, "right"),
+    # the Lantern Company, the NPC adventurers, and the lantern pet they give (tools/draw_company.py)
+    ("companyChars8x8", "kabam/rotmg/assets/custom/images/Company8x8.png", 8, 8, 56, 24, "right"),
+    ("companyLantern16x16", "kabam/rotmg/assets/custom/images/CompanyLantern16x16.png", 16, 16, 112, 16, "right"),
     # the First White Star, the Paladin skin given to the first white star (tools/draw_white_star_skin.py)
     ("whiteStarSkin16", "kabam/rotmg/assets/custom/images/WhiteStarSkin16x16.png", 16, 16, 112, 48, "right"),
     # the Mechanic's skins sold at the Armoire (tools/draw_mechanic_skins.py)
@@ -327,6 +330,7 @@ RS_ONLY_GROUND_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarGrounds.xml",
                       "kabam/rotmg/assets/custom/xmls/WoodlandLabyrinthGrounds.xml"]
 RS_ONLY_OBJECT_XML = ["kabam/rotmg/assets/custom/xmls/HashCellarObjects.xml",
                       "kabam/rotmg/assets/custom/xmls/ElderHeroic.xml",
+                      "kabam/rotmg/assets/custom/xmls/LanternCompany.xml",
                       "kabam/rotmg/assets/custom/xmls/ManorVault.xml",
                       "kabam/rotmg/assets/custom/xmls/Beachzone.xml",
                       "kabam/rotmg/assets/custom/xmls/Interregnum.xml",

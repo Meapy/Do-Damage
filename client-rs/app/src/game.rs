@@ -76,6 +76,14 @@ pub struct Game {
     /// the server last showed, and whether our world has said it knows it.
     pub guide_on: bool,
     pub guide: crate::guide::Guide,
+    /// Who of the Lantern Company is guiding us through the First Steps, in this world, and
+    /// whether we told it we know their lines (`newcomer.rs`).
+    pub first_guide: Option<bsk_proto::GuideState>,
+    first_guide_hello: bool,
+    /// The option to see the Lantern Company's adventurers (their shots too).
+    pub adventurers: bool,
+    /// The key set to go to the Nexus, for a guide's words (empty: none to name).
+    pub nexus_key: String,
     /// The keys we hold, as told for our death replay (`hold_keys`).
     held_keys: HeldKeys,
     /// When a white bag last landed near us (its flash round the view, `whitebag`).
@@ -486,6 +494,10 @@ impl Game {
             linger: true,
             guide_on: true,
             guide: crate::guide::Guide::default(),
+            first_guide: None,
+            first_guide_hello: false,
+            adventurers: true,
+            nexus_key: String::new(),
             held_keys: HeldKeys::default(),
             white_bag_at: None,
             crawl: None,
@@ -805,6 +817,8 @@ impl Game {
                 // whose picture the quest arrow drew at the view's edge until a new quest came
                 self.quest = None;
                 self.guide.clear();
+                self.first_guide = None;
+                self.first_guide_hello = false;
                 self.white_bag_at = None;
                 self.crawl = None;
                 self.map_key = (self.hello.game_id, info.name.clone(), info.width as i32, info.height as i32);
@@ -1105,6 +1119,19 @@ impl Game {
                 });
             }
         }
+        // our guide's words, in our language
+        if let ServerMessage::GuideLine(g) = msg {
+            self.bubbles.retain(|b| b.object_id != g.object_id);
+            self.bubbles.push(crate::view::Bubble {
+                object_id: g.object_id,
+                text: crate::newcomer::line(&g.line, g.n, &g.text, &self.nexus_key),
+                colors: [0xE1DEDC, crate::view::COMPANY_COLOR, 0x3A4644],
+                kind: crate::options::bubble::NPCS,
+                at: now,
+                life: 6500,
+            });
+            return;
+        }
         let Some(world) = &mut self.world else { return };
         match msg {
             ServerMessage::Update(u) => {
@@ -1203,7 +1230,13 @@ impl Game {
             ServerMessage::ImprintResult(r) => {
                 self.forge_events.push(crate::forge::Event::Imprint { success: r.success, message: r.message.clone() })
             }
-            ServerMessage::QuestsData(d) => self.quest_events.push(crate::quests::Event::Data(Box::new(d.clone()))),
+            ServerMessage::QuestsData(d) => {
+                if crate::newcomer::steps(d).is_some() && !std::mem::replace(&mut self.first_guide_hello, true) {
+                    self.socket.send(&bsk_proto::GuideHello {}.into());
+                }
+                self.quest_events.push(crate::quests::Event::Data(Box::new(d.clone())));
+            }
+            ServerMessage::GuideState(g) => self.first_guide = Some(g.clone()),
             ServerMessage::QuestProgress(p) => self.quest_events.push(crate::quests::Event::Progress(p.changes.0.clone())),
             ServerMessage::QuestResult(r) => self.quest_events.push(crate::quests::Event::Result(r.success, r.message.clone())),
             ServerMessage::QuestNotice(n) => self.quest_events.push(crate::quests::Event::Notice(n.kind, n.title.clone(), n.text.clone())),
@@ -1263,6 +1296,9 @@ impl Game {
             }
             ServerMessage::AllyShoot(a) => {
                 let Some(owner) = world.objects.get_mut(&a.owner_id).filter(|o| !o.dead) else { return };
+                if !self.adventurers && data.objects.get(&owner.object_type).is_some_and(crate::view::is_adventurer) {
+                    return;
+                }
                 owner.note_attack(now, a.angle as f64);
                 let (x, y) = (owner.x, owner.y);
                 let p = Projectile::new(a.owner_id, a.bullet_id, a.container_type as u16, 0, a.angle as f64, now, x, y, 1.0, 0, false);
@@ -2311,6 +2347,7 @@ impl Game {
         let msg: ClientMessage = match act {
             Act::Request => bsk_proto::QuestsRequest {}.into(),
             Act::Claim(kind, id) => bsk_proto::QuestClaim { kind, id }.into(),
+            Act::Say(command) => return self.say(command),
         };
         self.send(msg);
     }
