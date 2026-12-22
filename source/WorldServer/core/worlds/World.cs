@@ -83,6 +83,9 @@ namespace WorldServer.core.worlds
         public Dictionary<int, Enemy> Enemies { get; private set; } = new Dictionary<int, Enemy>();
         public Dictionary<int, Enemy> Quests { get; private set; } = new Dictionary<int, Enemy>();
         public Dictionary<int, StaticObject> StaticObjects { get; private set; } = new Dictionary<int, StaticObject>();
+        /// <summary>The Lantern Company here (they're StaticObjects too): players have them on their map wherever
+        /// they are, as they have each other (Player.GetNewObjects).</summary>
+        public List<adventurers.Adventurer> Adventurers { get; } = new List<adventurers.Adventurer>();
         public Dictionary<int, Container> Containers { get; private set; } = new Dictionary<int, Container>();
         public Dictionary<int, Portal> Portals { get; private set; } = new Dictionary<int, Portal>();
         public Dictionary<int, Pet> Pets { get; private set; } = new Dictionary<int, Pet>();
@@ -877,6 +880,8 @@ namespace WorldServer.core.worlds
             else if (entity is StaticObject)
             {
                 StaticObjects.TryAdd(entity.Id, entity as StaticObject);
+                if (entity is adventurers.Adventurer adventurer)
+                    Adventurers.Add(adventurer);
                 if (entity is Decoy)
                     PlayersCollision.Insert(entity, entity.X, entity.Y);
                 else
@@ -920,6 +925,8 @@ namespace WorldServer.core.worlds
             else if (entity is StaticObject)
             {
                 StaticObjects.Remove(entity.Id);
+                if (entity is adventurers.Adventurer adventurer)
+                    Adventurers.Remove(adventurer);
                 if (entity is Decoy)
                     PlayersCollision.Remove(entity);
                 else

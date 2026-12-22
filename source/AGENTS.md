@@ -329,8 +329,8 @@ dotnet test source\Tests                                                        
   (`newcomer.rs`): a test compares the two.
 - **The Lantern Company** (`core/adventurers/`): numbers and rules in `CompanyRules` and
   `GuideRules` (`CompanyTests`), nothing tunable elsewhere. `/company here` brings the realm's party
-  to you for 20 s, `/company status` says what it's at; to watch it at an event, `/tppos` there and
-  wait. The Nexus and the realm tick on different threads: only `Company` is shared, under its lock.
+  to you for 20 s, `/company status` says what it's at; to watch it at an event, `/tp <name>` one of
+  them. Don't judge how often players meet it by `/company here`: walk in and wait a minute. The Nexus and the realm tick on different threads: only `Company` is shared, under its lock.
   In the guides' Elder Sprite World, which is laid out afresh each visit, `/tq Elder Limon the Sprite
   God Remains` finds the remains; `/smite` does nothing to him while he rises (about 20 s).
 - **The Realm Pass:** rules in `Shared/pass/` (`PassBookTests`), everything tunable in

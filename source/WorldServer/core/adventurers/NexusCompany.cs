@@ -152,7 +152,12 @@ namespace WorldServer.core.adventurers
                 w.Path = _paths.To(e, friend.X + 1, friend.Y, friend.Z) ?? new List<(float X, float Y)>();
             if (w.Path.Count == 0)
             {
-                var near = _waypoints.Where(p => Dist(e, p.X, p.Y) is > 3 and < 45).ToList();
+                // mostly to where somebody is, so they're met
+                var near = Random.Shared.NextDouble() < 0.7
+                    ? _waypoints.Where(p => Dist(e, p.X, p.Y) > 3 && _world.Players.Values.Any(o => o.DistTo(p.X, p.Y) < 12)).ToList()
+                    : new List<(int X, int Y, float Z)>();
+                if (near.Count == 0)
+                    near = _waypoints.Where(p => Dist(e, p.X, p.Y) is > 3 and < 45).ToList();
                 if (near.Count == 0)
                     near = _waypoints;
                 var to = near[Random.Shared.Next(near.Count)];

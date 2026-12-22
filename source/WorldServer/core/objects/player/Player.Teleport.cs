@@ -43,7 +43,7 @@ namespace WorldServer.core.objects
                     return;
                 }
 
-                if (obj is not Player && !IsBeacon(obj))
+                if (obj is not Player && !IsBeacon(obj) && !(obj is adventurers.Adventurer && obj.CanBeSeenBy(this)))
                 {
                     SendError("Can only teleport to players.");
                     return;

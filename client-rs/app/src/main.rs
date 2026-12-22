@@ -4599,6 +4599,7 @@ impl App {
                         self.hud.pass_key = options::key_label(self.settings.key(options::Bind::Pass));
                         self.pass.key = self.hud.pass_key.clone();
                         self.hud.in_vault = vault::is_vault(game.map_name());
+                        self.hud.hide_adventurers = !self.settings.adventurers;
                         self.hud.interact_key = self.settings.key(options::Bind::Interact).map_or(String::new(), |k| options::key_label(Some(k)));
                         self.hud.tabs_key = self.settings.key(options::Bind::SwitchTabs).map_or(String::new(), |k| options::key_label(Some(k)));
                         self.hud.potion_keys = [
@@ -4610,7 +4611,7 @@ impl App {
                         if let Some(mini) = p.minimap() {
                             events::draw_minimap_marks(&mut ui, lay.mini_s(), &mini, game.realm_events.as_ref(), mouse);
                             events::draw_nexus_places(&mut ui, lay.mini_s(), &mini, &game.nexus_places, mouse);
-                            hud::draw_minimap_top(&mut ui, &lay, world, game.camera_angle, &mini, game.quest);
+                            hud::draw_minimap_top(&mut ui, &lay, world, p, game.camera_angle, &mini, game.quest);
                             game.pings.draw_minimap(&mut ui, &mini, lay.mini_s(), self.settings.pings_from, now);
                         }
                         prof::mark("panel");

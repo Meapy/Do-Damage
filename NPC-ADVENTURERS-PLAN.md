@@ -9,7 +9,8 @@ They also lead new players through their first evening, into an Elder dungeon an
 
 **Built 2026-12-21** (SETUP-LOCAL.md, "The Lantern Company" and "First Steps"), with every decision below
 at its recommendation. One thing changed as it was built: the owner wanted them to act as players do, so
-in Realm 2 they are one party that goes from event to event and fights there (section 3).
+in Realm 2 they are one party that goes from event to event and fights there (section 3). Since
+2026-12-22 they go where the players are, and the minimap shows them, to teleport to.
 
 ## Decisions for the owner
 
@@ -40,7 +41,7 @@ These are the rules the code is held to, with a test for each that can be tested
 
 | Rule | How |
 |---|---|
-| Never mistaken for a player | Own sprites with a lantern; name in teal with an "NPC" tag where a player's rank star goes; no guild, no minimap dot, no health bar |
+| Never mistaken for a player | Own sprites with a lantern; name in teal with an "NPC" tag where a player's rank star goes; no guild, a minimap dot of their own colour and shape, no health bar |
 | Never counted as a player | They're not `Player`s: the portal's count, server status, Discord, event health, events needed and the damage list all count players only |
 | Never take a kill | They leave alone any monster a player has hit or stands within 8 tiles of, and break off the moment a player hits theirs |
 | Never take or give rewards | Their kills give no experience, loot, fame, quest or pass progress to anyone, and don't count in the weekly statistics |

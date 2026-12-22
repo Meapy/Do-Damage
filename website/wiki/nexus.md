@@ -28,6 +28,9 @@ monster you've hit, and take no loot, experience or damage credit from anyone. T
 realm, the fewer of them. New players get one of them as a guide for their
 [First Steps](getting-started.html#your-first-steps).
 
+The minimap shows each of them as a teal dot. Click it and choose **Teleport** to go to them, or type
+`/tp` and their name, such as `/tp Tilly`: it works as teleporting to a player does.
+
 To see none of them, turn off **NPC adventurers** in Options.
 
 ## The First White Star

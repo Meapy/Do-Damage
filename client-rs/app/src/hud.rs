@@ -1414,6 +1414,8 @@ pub struct HudState {
     pinned: Option<(i32, (f64, f64))>,
     /// Which of the minimap's zoom levels (`MiniMap.zoomIndex`): 0 is the closest.
     pub minimap_zoom: usize,
+    /// The option hides the Lantern Company: off the minimap too.
+    pub hide_adventurers: bool,
     /// The key bound to the Nexus, for its button (empty by touch: the picture alone).
     pub nexus_key: String,
     /// The key bound to the quest log, and how many of its rewards wait, for its button.
@@ -1548,6 +1550,8 @@ pub struct Panel {
     members: Vec<(i32, String, i32, u32)>,
     /// Other players on the minimap: id, name, where.
     minimap_players: Vec<(i32, String, (f32, f32))>,
+    /// The Lantern Company's NPCs on it, at its edge when they're out of it.
+    minimap_company: Vec<(i32, String, (f32, f32))>,
     minimap: Option<MiniView>,
     /// The boss history's button and list, when they show.
     history: Vec<[f32; 4]>,
@@ -1580,6 +1584,7 @@ impl Panel {
             pinned: None,
             members: Vec::new(),
             minimap_players: Vec::new(),
+            minimap_company: Vec::new(),
             minimap: None,
             history: Vec::new(),
         };
@@ -1710,10 +1715,17 @@ impl Panel {
             panel.buttons.push((Button::Zoom(1), [mb[0] + mb[2] - 29.0 * s, mb[1] + 31.0 * s, 18.0 * s, 18.0 * s]));
         }
         for o in world.objects.values().filter(|_| !covered) {
-            if o.id == me.id || !data.objects.get(&o.object_type).is_some_and(|d| d.player) {
+            let Some(desc) = data.objects.get(&o.object_type) else { continue };
+            let (px, py) = mini.to_map(o.x, o.y);
+            if crate::view::on_minimap(desc, !state.hide_adventurers) {
+                let ([x0, y0, side, _], d) = (mini.rect, 4.0 * s);
+                let at = (px.clamp(x0 + d, x0 + side - d), py.clamp(y0 + d, y0 + side - d));
+                panel.minimap_company.push((o.id, desc.display_id.clone(), at));
                 continue;
             }
-            let (px, py) = mini.to_map(o.x, o.y);
+            if o.id == me.id || !desc.player {
+                continue;
+            }
             if inside(mini.rect, (px as f64, py as f64)) {
                 panel.minimap_players.push((o.id, o.name().unwrap_or("?").to_owned(), (px, py)));
             }
@@ -1794,20 +1806,23 @@ impl Panel {
         if let Some((id, at)) = state.menu {
             if let (Some(p), Some(me)) = (world.objects.get(&id), world.player()) {
                 let mut opts = vec![MenuOpt::Teleport];
+                let npc = !data.objects.get(&p.object_type).is_some_and(|d| d.player);
                 let my_rank = me.stat_int(63).unwrap_or(0);
-                if my_rank >= 20 && p.stat_str(62).unwrap_or("").is_empty() {
+                if !npc && my_rank >= 20 && p.stat_str(62).unwrap_or("").is_empty() {
                     opts.push(MenuOpt::GuildInvite);
                 }
                 let acc = account_id(p);
-                opts.push(if acc.as_ref().is_some_and(|a| social.locked.contains(a)) { MenuOpt::Unlock } else { MenuOpt::Lock });
-                opts.extend([MenuOpt::Whisper, MenuOpt::Trade, MenuOpt::Party]);
-                opts.push(if acc.as_ref().is_some_and(|a| social.ignored.contains(a)) {
-                    MenuOpt::Unignore
-                } else if state.ignore_asked == Some(id) {
-                    MenuOpt::ConfirmIgnore
-                } else {
-                    MenuOpt::Ignore
-                });
+                if !npc {
+                    opts.push(if acc.as_ref().is_some_and(|a| social.locked.contains(a)) { MenuOpt::Unlock } else { MenuOpt::Lock });
+                    opts.extend([MenuOpt::Whisper, MenuOpt::Trade, MenuOpt::Party]);
+                    opts.push(if acc.as_ref().is_some_and(|a| social.ignored.contains(a)) {
+                        MenuOpt::Unignore
+                    } else if state.ignore_asked == Some(id) {
+                        MenuOpt::ConfirmIgnore
+                    } else {
+                        MenuOpt::Ignore
+                    });
+                }
                 let s = lay.s;
                 let (w, row) = (160.0 * s, 28.0 * s);
                 let h = row * opts.len() as f32 + 34.0 * s;
@@ -1834,6 +1849,14 @@ impl Panel {
             .iter()
             .filter(|(_, _, (x, y))| (*x - pos.0 as f32).abs() <= reach && (*y - pos.1 as f32).abs() <= reach)
             .collect()
+    }
+
+    /// The Lantern Company's NPCs on the minimap under `pos`, the nearest it first.
+    fn minimap_company_at(&self, pos: (f64, f64), s: f32) -> Vec<&(i32, String, (f32, f32))> {
+        let off = |(x, y): (f32, f32)| (x - pos.0 as f32).abs().max((y - pos.1 as f32).abs());
+        let mut near: Vec<_> = self.minimap_company.iter().filter(|c| off(c.2) <= 6.0 * s).collect();
+        near.sort_by(|a, b| off(a.2).total_cmp(&off(b.2)));
+        near
     }
 
     /// The HUD's boxes over the world: the bar's, and the lists and windows it shows.
@@ -1955,6 +1978,11 @@ impl Panel {
         // A player on the minimap: their menu.
         if let Some((id, _, _)) = self.minimap_players_at(pos, lay.s).first() {
             state.menu = Some((*id, (pos.0 as f32, pos.1 as f32)));
+            return true;
+        }
+        // One of the Company's: theirs, which only teleports.
+        if let Some((id, _, _)) = self.minimap_company_at(pos, lay.s).first() {
+            state.open_menu(*id, pos);
             return true;
         }
         if let Some(slot) = self.slot_at(pos) {
@@ -3407,8 +3435,9 @@ pub fn draw_bag_previews(ui: &mut Ui, world: &World, camera: &crate::view::Camer
 }
 
 /// The minimap's top layer, over the realm's marks (events::draw_minimap_marks): the player's
-/// quest in a red box, the other players in yellow, outlined so they stand out, and the player.
-pub fn draw_minimap_top(ui: &mut Ui, lay: &Layout, world: &World, camera_angle: f64, mini: &MiniView, quest: Option<i32>) {
+/// quest in a red box, the Lantern Company's NPCs as teal dots, the other players in yellow,
+/// outlined so they stand out, and the player.
+pub fn draw_minimap_top(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, camera_angle: f64, mini: &MiniView, quest: Option<i32>) {
     let Some(me) = world.player() else { return };
     let [x0, y0, side, _] = mini.rect;
     let s = lay.s;
@@ -3418,6 +3447,12 @@ pub fn draw_minimap_top(ui: &mut Ui, lay: &Layout, world: &World, camera_angle: 
         let (px, py) = edge(mini.to_map(q.x, q.y), d);
         ui.rect(px - d - s, py - d - s, 2.0 * (d + s), 2.0 * (d + s), 0x000000, 0.85);
         ui.rect(px - d, py - d, 2.0 * d, 2.0 * d, 0xE02020, 1.0);
+    }
+    for &(_, _, (px, py)) in &panel.minimap_company {
+        let d = 2.5 * s;
+        let ring = d + s;
+        theme::fill(ui.renderer, [px - ring, py - ring, 2.0 * ring, 2.0 * ring], ring, 0x000000, 0.9);
+        theme::fill(ui.renderer, [px - d, py - d, 2.0 * d, 2.0 * d], d, crate::view::COMPANY_COLOR, 1.0);
     }
     for o in world.objects.values() {
         if Some(o.id) == world.me || !ui.data.objects.get(&o.object_type).is_some_and(|d| d.player && !d.no_mini_map) {
@@ -3502,6 +3537,15 @@ pub fn draw_overlay(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, sta
     if !near.is_empty() {
         let mut lines = vec![Line::new(tr("Players"), 12.0, true, color::TEXT_DIM)];
         lines.extend(near.iter().map(|(_, name, _)| Line::new(name, 14.0, true, 0xFFFF00)));
+        lines.push(Line::new(tr("Click for options"), 11.0, false, color::TEXT_MUTED));
+        draw_tooltip(ui, lay, &lines, None, None, mouse);
+        return;
+    }
+    let near = panel.minimap_company_at(mouse, lay.s);
+    // (not over the menu a click there opened)
+    if !near.is_empty() && panel.menu_rect.is_none() {
+        let mut lines = vec![Line::new(tr("NPC adventurers"), 12.0, true, color::TEXT_DIM)];
+        lines.extend(near.iter().map(|(_, name, _)| Line::new(name, 14.0, true, crate::view::COMPANY_COLOR)));
         lines.push(Line::new(tr("Click for options"), 11.0, false, color::TEXT_MUTED));
         draw_tooltip(ui, lay, &lines, None, None, mouse);
         return;
@@ -4131,7 +4175,10 @@ pub fn draw_windows(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, soc
             .iter()
             .find_map(|(b, _)| if let Button::Menu(_, id) = b { Some(*id) } else { None })
             .and_then(|id| world.objects.get(&id))
-            .and_then(|o| o.name())
+            .and_then(|o| {
+                let npc = ui.data.objects.get(&o.object_type).filter(|d| !d.player);
+                npc.map(|d| d.display_id.as_str()).or(o.name())
+            })
             .unwrap_or("")
             .to_owned();
         ui.label(&name, r[0] + 10.0 * s, r[1] + 7.0 * s, lay.font(14.0), true, color::ACCENT_HI);
@@ -5832,6 +5879,33 @@ mod tests {
     }
 
     #[test]
+    fn a_company_dot_opens_its_menu() {
+        let lay = Layout::new(1920, 1080);
+        let panel = Panel {
+            slots: Vec::new(),
+            buttons: Vec::new(),
+            interact: None,
+            has_backpack: false,
+            shop_icon: None,
+            trade_rect: None,
+            menu_rect: None,
+            pinned: None,
+            members: Vec::new(),
+            minimap_players: vec![(3, "Bob".into(), (300.0, 100.0))],
+            minimap_company: vec![(8, "Pip".into(), (104.0, 100.0)), (9, "Tilly".into(), (101.0, 100.0)), (10, "Bram".into(), (301.0, 100.0))],
+            minimap: None,
+            history: Vec::new(),
+        };
+        let menu = |x: f64| {
+            let (mut state, mut actions) = (HudState::default(), Vec::new());
+            panel.press(&mut state, &lay, (x, 100.0), false, 0, &mut actions);
+            state.menu.map(|m| m.0)
+        };
+        // the nearest of them; a player there comes first
+        assert_eq!((menu(100.0), menu(301.0), menu(200.0)), (Some(9), Some(3), None));
+    }
+
+    #[test]
     fn ignore_asks_for_a_second_click() {
         let lay = Layout::new(1920, 1080);
         let menu = |opt: MenuOpt| Panel {
@@ -5845,6 +5919,7 @@ mod tests {
             pinned: None,
             members: Vec::new(),
             minimap_players: Vec::new(),
+            minimap_company: Vec::new(),
             minimap: None,
             history: Vec::new(),
         };

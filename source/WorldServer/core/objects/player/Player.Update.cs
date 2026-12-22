@@ -105,6 +105,10 @@ namespace WorldServer.core.objects
                 if (entity is Player && (entity as Player).CanBeSeenBy(this))
                     continue;
 
+                // on the map wherever they are, as players are
+                if (entity is adventurers.Adventurer && entity.CanBeSeenBy(this))
+                    continue;
+
                 if (entity is Player || StaysInSight((int)entity.X, (int)entity.Y) && entity.CanBeSeenBy(this))
                     continue;
 
@@ -421,6 +425,10 @@ namespace WorldServer.core.objects
                         break;
                 }
             }
+
+            foreach (var adventurer in World.Adventurers)
+                if (!adventurer.Dead && adventurer.CanBeSeenBy(this) && _newObjects.Add(adventurer))
+                    update.NewObjs.Add(adventurer.ToDefinition());
 
             foreach (var entity in World.PlayersCollision.HitTest(x, y, SightRadius))
                 if ((entity is Decoy || entity is Pet) && _newObjects.Add(entity))

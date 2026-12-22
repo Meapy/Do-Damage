@@ -3918,12 +3918,14 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **The Lantern Company** (2026-12-21; `core/adventurers/`, `RealmManager.Company.cs`,
   `tools/draw_company.py`): eight NPC adventurers. Up to three stroll the Nexus (`NexusCompany`) and
   leave by the realm's portal; five are in Realm 2, three from 5 players on, two from 10, none from
-  20 (`CompanyRules.InRealm`). There they are one party (`RealmCompany`): to the nearest event
-  together, fight it until it falls, about the place for 20 s, on to the next; between events they
+  20 (`CompanyRules.InRealm`). There they are one party (`RealmCompany`): to the event
+  a player is at, else the one nearest a player, and by whoever hasn't met them for a while (`Join`);
+  together, they fight it until it falls, about the place for 20 s, on to the next; between events they
   hunt ordinary monsters and rest. Their damage is `Enemy.Wear`, which is on nobody's damage counter:
   an event never goes below half its health by it, and a monster a player has hit or stands by is
-  the player's. After 25 s at half with no player there, or 7 minutes, they leave an event for 15
-  minutes. They come, go and skip ahead out of everyone's sight. In a realm empty for 10 minutes they
+  the player's. They're on everyone's minimap wherever they are (`World.Adventurers`), a teal dot
+  that opens a menu to teleport to them; `/tp <name>` does too. After 25 s at half with no
+  player there, or 7 minutes, they leave an event for 15 minutes. They come, go and skip ahead out of everyone's sight. In a realm empty for 10 minutes they
   beat an event every 12 (`RealmManager.TakeEvent`: its monsters are removed, nothing drops); of one
   players helped with three at most, never its close. The server setting `adventurers` turns them
   off; `/company` (admins) switches them, says where they are, brings the party to you or plays an

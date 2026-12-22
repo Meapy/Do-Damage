@@ -1290,6 +1290,14 @@ namespace WorldServer.core.commands.player
                 return true;
             }
 
+            // one of the Lantern Company
+            var npc = player.World.Adventurers.FirstOrDefault(a => a.CanBeSeenBy(player) && a.ObjectDesc.DisplayName.EqualsIgnoreCase(args));
+            if (npc != null)
+            {
+                player.Teleport(time, npc.Id, player.Client.Account.Admin);
+                return true;
+            }
+
             player.SendError($"Unable to find player: {args}");
             return false;
         }

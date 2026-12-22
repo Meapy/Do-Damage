@@ -1929,6 +1929,12 @@ pub fn is_adventurer(desc: &ObjectDesc) -> bool {
 /// The Company's teal, for their names.
 pub const COMPANY_COLOR: u32 = 0x6FE3D8;
 
+/// Whether the minimap marks them: the Company, unless the options hide them, and always a new
+/// player's own guide.
+pub fn on_minimap(desc: &ObjectDesc, adventurers: bool) -> bool {
+    adventurers && is_adventurer(desc) || is_guide(desc)
+}
+
 fn is_guide(desc: &ObjectDesc) -> bool {
     matches!(&desc.class, ObjectClass::Other(c) if c == "CompanyGuide")
 }

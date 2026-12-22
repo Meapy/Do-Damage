@@ -41,6 +41,18 @@ namespace WorldServer.core.adventurers
         public const float LostAfterS = 60;         // late by this much: they give that event up
         public const float AtEvent = 11;            // from its heart: there
         public const float WithPlayers = 22;        // a player this near is at it too
+
+        // where the players are (RealmCompany.Join)
+        public const float Met = 13;                // one of them this near is on a player's screen
+        public const float JoinAfterS = 8;          // unseen for so long, they go to the event a player is at
+        public const float MeetFirstS = 25;         // or by a player, after the realm was empty
+        public const float MeetAgainS = 120;        // and again
+        public const float VisitS = 40;
+
+        /// <summary>How long they're on the way, out of sight: with players there it's cut short, or a far event
+        /// would be over before they came.</summary>
+        public static float WalkSeconds(float tiles, bool players) => players ? Math.Min(tiles / TravelSpeed, 15) : tiles / TravelSpeed;
+
         public const float LeaveAfterS = 25;        // half beaten and nobody else come: the rest is a player's
         public const float MostAtEventS = 420;
         public const float LeftForS = 900;          // and not back for so long

@@ -61,6 +61,16 @@ namespace Tests
             }
         }
 
+        // a player isn't long in the realm before they meet the party, wherever its events are
+        [Fact]
+        public void TheyComeWhereThePlayersAre()
+        {
+            Assert.InRange(CompanyRules.WalkSeconds(800, true), 1, 20);
+            Assert.True(CompanyRules.WalkSeconds(800, false) > 120);
+            Assert.Equal(CompanyRules.WalkSeconds(20, false), CompanyRules.WalkSeconds(20, true));
+            Assert.True(CompanyRules.JoinAfterS < CompanyRules.MeetFirstS && CompanyRules.MeetFirstS < CompanyRules.MeetAgainS);
+        }
+
         [Fact]
         public void EveryoneHasALineForTheRoad()
         {

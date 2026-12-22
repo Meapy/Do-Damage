@@ -9,8 +9,9 @@ namespace WorldServer.core.adventurers
 {
     /// <summary>
     /// The Lantern Company out in Realm 2 (the Nexus's own): one party, as players would go about it.
-    /// They travel together to the nearest of its events, shooting what's in the way, fight it with
-    /// whoever is there, stay till it falls (or, with no player come to it, until it's half beaten:
+    /// They go where the players are: to the event someone is fighting, else the one nearest somebody,
+    /// and by whoever hasn't met them for a while. They travel together, shooting what's in the way,
+    /// fight the event with whoever is there, stay till it falls (or, with no player come to it, until it's half beaten:
     /// the rest is a player's), stand about where it fell, and go on to the next. Between events they
     /// stroll, rest, talk and hunt the realm's ordinary monsters. They come and go, and skip ahead
     /// on a long way, only where nobody can see it. How many depends on the players there
@@ -53,6 +54,9 @@ namespace WorldServer.core.adventurers
         private (float X, float Y) _place;          // where that is, or was
         private float _eta;                         // out of sight, when it would have walked there
         private float _alone;                       // half beaten, with no player there, for so long
+        private float _unmet;                       // no player has seen any of them for so long
+        private bool _met;                          // someone has, since the realm was last empty
+        private readonly Dictionary<Enemy, float> _lost = new Dictionary<Enemy, float>();  // no way there until then
         private readonly Dictionary<Enemy, float> _left = new Dictionary<Enemy, float>();  // left for players until then
 
         public RealmCompany(RealmWorld world)
@@ -127,7 +131,7 @@ namespace WorldServer.core.adventurers
                 }
                 if (m.Path.Count > 0)
                 {
-                    _paths.Step(e, m.Path, Company.Speed(e.Who) * dt);
+                    _paths.Step(e, m.Path, (e.DistTo(m.Home.X, m.Home.Y) > ROAM + 2 ? CompanyRules.TravelSpeed : Company.Speed(e.Who)) * dt);
                     if (m.Path.Count == 0)
                         m.Wait = 4 + (float)Random.Shared.NextDouble() * 8;
                     continue;
@@ -154,8 +158,10 @@ namespace WorldServer.core.adventurers
         {
             if (Lead is not { } lead)
                 return;
-            foreach (var e in _left.Where(l => l.Value <= _clock || l.Key.Dead || l.Key.World != _world).Select(l => l.Key).ToArray())
-                _left.Remove(e);
+            foreach (var off in new[] { _left, _lost })
+                foreach (var e in off.Where(l => l.Value <= _clock || l.Key.Dead || l.Key.World != _world).Select(l => l.Key).ToArray())
+                    off.Remove(e);
+            Meeting();
             if (_doing is Doing.Travel or Doing.Event && (_event.Dead || _event.World != _world))
             {
                 // it has fallen: about the place for a moment, as anyone would for the bags
@@ -165,6 +171,8 @@ namespace WorldServer.core.adventurers
                     Rove(4);
                 return;
             }
+            if (Join())
+                return;
             switch (_doing)
             {
                 case Doing.After:
@@ -174,19 +182,10 @@ namespace WorldServer.core.adventurers
                 case Doing.Roam:
                     if (--_for > 0)
                         return;
-                    var next = Realm.CompanyEventsUp().Where(t => !_left.ContainsKey(t.Core)).OrderBy(t => t.Core.DistTo(lead.Entity)).FirstOrDefault();
-                    if (next.Core == null)
-                        return;
-                    (_event, _eventName) = next;
-                    _place = (_event.X, _event.Y);
-                    _eta = (float)_event.DistTo(lead.Entity) / CompanyRules.TravelSpeed;
-                    _doing = Doing.Travel;
-                    foreach (var m in _members.Values)
-                    {
-                        m.Path.Clear();
-                        m.SearchIn = 0;
-                    }
-                    _talk.Say(lead.Entity, CompanyLines.When.Go, _event.ObjectDesc.DisplayName ?? _eventName);
+                    var next = Open().Where(t => !_left.ContainsKey(t.Core))
+                        .OrderBy(t => _world.Players.Count == 0 ? t.Core.DistTo(lead.Entity) : Nearest(t.Core.X, t.Core.Y)).FirstOrDefault();
+                    if (next.Core != null)
+                        Off(next);
                     return;
                 case Doing.Travel:
                     _place = (_event.X, _event.Y);
@@ -202,7 +201,7 @@ namespace WorldServer.core.adventurers
                     // no way there on foot, with somebody looking: another one
                     if (_eta < -CompanyRules.LostAfterS)
                     {
-                        _left[_event] = _clock + CompanyRules.LeftForS;
+                        _lost[_event] = _clock + CompanyRules.LeftForS;
                         Rove(5);
                         return;
                     }
@@ -227,6 +226,87 @@ namespace WorldServer.core.adventurers
                     }
                     return;
             }
+        }
+
+        private IEnumerable<(Enemy Core, string Event)> Open() => Realm.CompanyEventsUp().Where(t => !_lost.ContainsKey(t.Core));
+
+        // off to an event, all together
+        private void Off((Enemy Core, string Event) next)
+        {
+            (_event, _eventName) = next;
+            _place = (_event.X, _event.Y);
+            _eta = CompanyRules.WalkSeconds((float)_event.DistTo(Lead.Entity), _world.Players.Count > 0);
+            _doing = Doing.Travel;
+            foreach (var m in _members.Values)
+            {
+                m.Path.Clear();
+                m.Foe = null;
+                m.SearchIn = 0;
+            }
+            _talk.Say(Lead.Entity, CompanyLines.When.Go, _event.ObjectDesc.DisplayName ?? _eventName);
+        }
+
+        // how long since a player had one of them on their screen
+        private void Meeting()
+        {
+            if (_world.Players.Count == 0)
+                (_unmet, _met) = (0, false);
+            else if (_members.Values.Any(m => Nearest(m.Entity.X, m.Entity.Y) < CompanyRules.Met))
+                (_unmet, _met) = (0, true);
+            else
+                _unmet++;
+        }
+
+        // With nobody seeing them: off to the event a player is at, or by somebody who hasn't met them
+        // for a while. Whether they changed what they're about.
+        private bool Join()
+        {
+            if (_world.Players.Count == 0 || _unmet < CompanyRules.JoinAfterS || Seen())
+                return false;
+            var at = Open().Where(t => Nearest(t.Core.X, t.Core.Y) < CompanyRules.WithPlayers)
+                .OrderBy(t => Nearest(t.Core.X, t.Core.Y)).FirstOrDefault();
+            if (at.Core != null)
+            {
+                if (at.Core == Event)
+                    return false;
+                Off(at);
+                return true;
+            }
+            if (_unmet < (_met ? CompanyRules.MeetAgainS : CompanyRules.MeetFirstS) || Beyond() is not { } by)
+                return false;
+            Set(by.From);
+            Rove(CompanyRules.VisitS);
+            foreach (var m in _members.Values)
+            {
+                m.Home = by.To;
+                m.Wait = (float)Random.Shared.NextDouble() * 2;
+            }
+            _unmet = 0;
+            return true;
+        }
+
+        // Out of everyone's sight, with a way to some player: From there To within their screen, but not on top of them.
+        private ((float X, float Y) From, (float X, float Y) To)? Beyond()
+        {
+            var players = _world.Players.Values.ToArray();
+            if (players.Length == 0)
+                return null;
+            var p = players[Random.Shared.Next(players.Length)];
+            var turn = Random.Shared.NextDouble() * Math.PI * 2;
+            var searches = 0;
+            for (var i = 0; i < 16 && searches < 3; i++)
+            {
+                var a = turn + i * Math.PI / 8;
+                var d = Math.Max(p.SightRadius, 15) + 5;
+                var (x, y) = ((int)(p.X + Math.Cos(a) * d), (int)(p.Y + Math.Sin(a) * d));
+                var (tx, ty) = ((int)(p.X + Math.Cos(a) * 7), (int)(p.Y + Math.Sin(a) * 7));
+                if (!_paths.Walkable(x, y, 0) || !_paths.Walkable(tx, ty, 0) || Adventurer.Watched(_world, x, y))
+                    continue;
+                searches++;
+                if (_paths.Find((x, y), 0, (tx, ty), 0, 30) != null)
+                    return ((x + 0.5f, y + 0.5f), (tx + 0.5f, ty + 0.5f));
+            }
+            return null;
         }
 
         private void Gather(float seconds)
@@ -543,7 +623,7 @@ namespace WorldServer.core.adventurers
                 var (x, y) = (hx + (float)(Math.Cos(a) * d), hy + (float)(Math.Sin(a) * d));
                 if (_doing == Doing.Roam && Realm.CompanyKeepsOff((int)x, (int)y) && !Realm.CompanyKeepsOff((int)e.X, (int)e.Y))
                     continue;
-                m.Path = _paths.To(e, x, y, within: 20) ?? new List<(float X, float Y)>();
+                m.Path = _paths.To(e, x, y, within: 30) ?? new List<(float X, float Y)>();
             }
             if (m.Path.Count == 0)
                 m.Wait = 4;
@@ -648,7 +728,7 @@ namespace WorldServer.core.adventurers
         }
 
         /// <summary>For /company status.</summary>
-        public string Status() => $"{_doing}{(Event is { } at ? $" {_eventName} ({at.X:0}, {at.Y:0}) {at.Health}/{at.MaxHealth}, eta {_eta:0}" : "")}: " + string.Join(", ", _members.Values.Select(m =>
+        public string Status() => $"{_doing}{(Event is { } at ? $" {_eventName} ({at.X:0}, {at.Y:0}) {at.Health}/{at.MaxHealth}, eta {_eta:0}" : "")}, unmet {_unmet:0} s: " + string.Join(", ", _members.Values.Select(m =>
             $"{Company.Names[m.Entity.Who]} ({m.Entity.X:0}, {m.Entity.Y:0}{(m.Foe != null ? $", fighting {m.Foe.ObjectDesc.IdName} {m.Foe.Health}/{m.Foe.MaxHealth}" : "")})"));
     }
 }
