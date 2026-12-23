@@ -12,7 +12,7 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
-## Unreleased
+## 2.7.8 (2026-12-23)
 
 ### Your vault
 - **Key & Pet Storage:** a new cabinet beside the Potion Storage, in your vault and in the larger guild halls, keeps your dungeon keys and pets out of your chests. It holds 1 of each key and 1 of each pet, and pets keep their level. Hold 1 more of each key, or of each pet, for 500 fame or 100 gold; the two are upgraded separately, and the fame price doubles after every five bought with fame.
