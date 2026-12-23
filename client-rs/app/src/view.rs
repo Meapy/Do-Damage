@@ -1355,6 +1355,11 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
             ground.void_sky.draw(renderer, &cam, scene.time, &crate::voidsky::DUAT);
             Some(&crate::islands::DUAT)
         }
+        // no rock under this one: its floor just stops
+        crate::machinesky::SKY_MACHINE => {
+            ground.machine_sky.draw(renderer, &cam, scene.time);
+            None
+        }
         _ => None,
     };
     if let Some(style) = islands {

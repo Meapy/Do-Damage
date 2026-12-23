@@ -269,6 +269,9 @@ namespace WorldServer.core.worlds
                     or DraconisWorld.ElderName or DraconisWorld.ElderWyvernName:
                     world = new DraconisWorld(GameServer, nextId, worldResource, parent);
                     break;
+                case WorldResourceInstanceType.Dungeon when worldResource.IdName == MachineWorld.Name:
+                    world = new MachineWorld(GameServer, nextId, worldResource, parent);
+                    break;
                 case WorldResourceInstanceType.Dungeon when worldResource.IdName == InterregnumWorld.Name:
                     world = new InterregnumWorld(GameServer, nextId, worldResource, parent);
                     break;

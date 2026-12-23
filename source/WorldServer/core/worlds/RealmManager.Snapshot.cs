@@ -129,7 +129,7 @@ namespace WorldServer.core.worlds
             {
                 Key = a.Kind, X = a.Center.X, Y = a.Center.Y, Radius = a.Radius, Seed = a.PainterSeed,
                 LinkX = a.LinkTo?.X, LinkY = a.LinkTo?.Y, Pool = a.Link == "pool",
-                Sentry = _sideQuests.Any(e => !e.Dead && e.World == World && Layout.AreaAt((int)e.X, (int)e.Y) == a),
+                Sentry = _sideQuests.Any(e => !e.Dead && e.World == World && e.ObjectDesc.IdName == "LH Lost Sentry" && Layout.AreaAt((int)e.X, (int)e.Y) == a),
             }).ToList();
             s.Waystones = Beacons().Select(b => new RealmSnapshotPoint { X = (int)b.X, Y = (int)b.Y, Name = b.Name }).ToList();
             if (_campsPlaced)

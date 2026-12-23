@@ -1571,6 +1571,21 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   the stages under them; `BudGuard` reads the state's name ("Locusts", "My Children") to know what
   the buds do. The grove's radius and beds are `Garden`'s constants and the map builder's: change
   both, the tests compare them. No Elder version.
+- **The Machine from Exalted Sanctum** (2026-12-23; `core/worlds/impl/MachineWorld.cs`,
+  `logic/db/BehaviorDb.TheMachine.cs`, `logic/behaviors/MachineFights.cs`, `RealmManager.Glitch.cs`,
+  `WorldManager.cs`, `Command.Machine.cs` (`/machine`, `/glitch`), both copies of
+  `theMachineObjects.xml` and `Equip.xml`, `Dungeons.xml`, `Dungeons/The Machine.jm`, the client's
+  `machinesky.rs`, `TheMachineTests`): AGPL-3.0, as this repository. The data was here, unused. The
+  fight's states are Null's; the world keeps its `Stage` and works the floor: Exposed Code, a quarter
+  that flashes and is gone (tile 0xff, which clients draw as sky and nobody can walk), and `Fall`, ours,
+  which throws whoever stood there clear. `FloorBack` ends whatever was planned for the floor. A mark of
+  Null's health is held by `KeepHealth` until his next state takes over, so no burst skips a call. The
+  firewall spawners and the Glitch's corpse are `Character` in the XML, not `GameObject`, so that
+  `Interregnum.Alive` finds them. The Glitch is ours: 15% of the events that fall bring it (`GlitchChance`),
+  as a side quest beside the Lost Sentry; it isn't in the realm's snapshot. The items were jokes with
+  joke numbers: they are balanced against the T13 to T15 and untiered ones of their kind, and the six
+  weapons' second versions (0x932D-0x9332) are forge-only (`ForgeRecipes.ForgeOnly`). Not brought over:
+  the Inner Workings, the puzzle after Null.
 - **The Hidden Interregnum from Exalted Sanctum** (2026-12-18; `core/worlds/impl/InterregnumWorld.cs`,
   `logic/db/BehaviorDb.Interregnum.cs`, `logic/behaviors/InterregnumFights.cs`, `WorldManager.cs`,
   `World.BossDied`, `Command.Interregnum.cs` (`/inter`), both copies of `Interregnum.xml` and

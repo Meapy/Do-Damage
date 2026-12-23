@@ -269,7 +269,7 @@ namespace WorldServer.core.worlds
             "Cube God", "Pentaract Tower", "Lord of the Lost Lands", "Ghost Ship", "Grand Sphinx", "Hermit God",
             "Skull Shrine", "Garnet Statue", "Jade Statue", "Lucky Ent God", "Lucky Djinn", "Dragon Head",
             "shtrs Defense System", "EH Event Hive", "EH Blue Guardian Bee", "EH Yellow Guardian Bee", "EH Red Guardian Bee",
-            "LH Lost Sentry", "Gilded Thief",
+            "LH Lost Sentry", "Gilded Thief", "The Glitch",
             // the Rock Dragon's body, which must be broken before its head can be hurt
             "Body Segment A", "Body Segment B", "Body Segment C", "Body Segment D", "Body Segment E", "Body Segment F",
             "Body Segment G", "LOD Rock Dragon Body Eye",
@@ -663,6 +663,7 @@ namespace WorldServer.core.worlds
             if (Layout != null)
                 LayoutEventDefeated(at, needed);
             World.Company?.EventFell(at);
+            MaybeGlitch(at);
             SendEventLists();
             CloseIfDone(needed);
         }
@@ -745,7 +746,7 @@ namespace WorldServer.core.worlds
             // the Killer Bee Nest is one event, done when its third guardian bee dies (the hive
             // itself ends first, and a big hit can skip a bee's 10% call to OnProcEvent)
             var name = enemy.ObjectDesc.IdName;
-            if (CampCleared(enemy))
+            if (CampCleared(enemy) || GlitchFell(enemy))
                 return;
             if (name == "EH Event Hive")
                 return;

@@ -543,6 +543,7 @@
       <ShadowSize>0</ShadowSize>
    </Object>
    <Object type="0xabf4" id="The Glitch">
+      <DisplayId>The Glitch</DisplayId>
       <Enemy/>
       <Class>Character</Class>
       <Texture>
@@ -679,8 +680,10 @@
       <DeathSound>death_screen</DeathSound>
       <Size>0</Size>
       <MaxHitPoints>55000</MaxHitPoints>
-      <Defense>1</Defense>
-      <Exp>1</Exp>
+      <Defense>25</Defense>
+      <Exp>2000</Exp>
+      <Level>20</Level>
+      <HealthBarBoss/>
       <Terrain>Mountains</Terrain>
       <God/>
       <Z>0.2</Z>
@@ -723,7 +726,7 @@
    </Object>
    <Object id="Glitch Corpse" type="0xabf5">
       <DisplayId>The Glitch</DisplayId>
-      <Class>GameObject</Class>
+      <Class>Character</Class>
       <Enemy/>
       <Invincible/>
       <Texture>
@@ -930,7 +933,7 @@
    </Object>
    <Object type="0xabdf" id="Firewall North Spawner">
       <DisplayId>Firewall</DisplayId>
-      <Class>GameObject</Class>
+      <Class>Character</Class>
       <Enemy/>
       <Invincible/>
       <NoMiniMap/>
@@ -978,7 +981,7 @@
    </Object>
    <Object type="0xabe0" id="Firewall South Spawner">
       <DisplayId>Firewall</DisplayId>
-      <Class>GameObject</Class>
+      <Class>Character</Class>
       <Enemy/>
       <Invincible/>
       <NoMiniMap/>
@@ -2266,5 +2269,44 @@
          <Index>0x94</Index>
       </Texture>
       <Size>0</Size>
+   </Object>
+   <Object type="0x9333" id="Rosepoke Slash">
+      <Class>Projectile</Class>
+      <Texture><File>theMachineObjects8x8</File><Index>0x132</Index></Texture>
+      <AngleCorrection>1</AngleCorrection>
+   </Object>
+   <Object type="0x9334" id="K.I.D.D. Force Energy 2.0">
+      <Class>Projectile</Class>
+      <RandomTexture>
+         <Texture><File>theMachineObjects8x8</File><Index>0x136</Index></Texture>
+         <Texture><File>theMachineObjects8x8</File><Index>0x137</Index></Texture>
+         <Texture><File>theMachineObjects8x8</File><Index>0x138</Index></Texture>
+         <Texture><File>theMachineObjects8x8</File><Index>0x139</Index></Texture>
+         <Texture><File>theMachineObjects8x8</File><Index>0x13a</Index></Texture>
+         <Texture><File>theMachineObjects8x8</File><Index>0x13b</Index></Texture>
+         <Texture><File>theMachineObjects8x8</File><Index>0x13d</Index></Texture>
+         <Texture><File>theMachineObjects8x8</File><Index>0x13e</Index></Texture>
+         <Texture><File>theMachineObjects8x8</File><Index>0x13f</Index></Texture>
+      </RandomTexture>
+      <Rotation>170</Rotation>
+   </Object>
+   <Object type="0x9335" id="FFlail">
+      <Class>Projectile</Class>
+      <Texture><File>theMachineObjects16x16</File><Index>0xc</Index></Texture>
+      <Rotation>100</Rotation>
+   </Object>
+   <Object type="0x9336" id="Groovy Mango Shot">
+      <Class>Projectile</Class>
+      <Texture><File>theMachineObjects8x8</File><Index>0x131</Index></Texture>
+      <AngleCorrection>1</AngleCorrection>
+   </Object>
+   <Object type="0x9337" id="Butter My Biscuits">
+      <Class>Projectile</Class>
+      <RandomTexture>
+         <Texture><File>theMachineObjects8x8</File><Index>0x133</Index></Texture>
+         <Texture><File>theMachineObjects8x8</File><Index>0x134</Index></Texture>
+         <Texture><File>theMachineObjects8x8</File><Index>0x135</Index></Texture>
+      </RandomTexture>
+      <AngleCorrection>1</AngleCorrection>
    </Object>
 </Objects>

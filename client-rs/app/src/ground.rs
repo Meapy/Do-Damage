@@ -61,6 +61,8 @@ pub struct Ground {
     pub crucible_sky: crate::cruciblesky::CrucibleSky,
     /// The polar night round the Ice Tomb (`aurorasky`).
     pub aurora_sky: crate::aurorasky::AuroraSky,
+    /// The falling code round The Machine (`machinesky`).
+    pub machine_sky: crate::machinesky::MachineSky,
 }
 
 /// What a connected wall draws: its faces, its side and top textures.

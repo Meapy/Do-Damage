@@ -22,9 +22,11 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **No more crowds of the same boss:** a land's boss, such as the Hornet Queen, could come again every minute while the last still lived, until dozens stood on one spot. Each land keeps one of each now.
 
 ### Dungeons
+- **A new dungeon, The Machine:** a round room adrift in falling code, where Null keeps The Servers. He wakes a different group of them each run, sets the edge of the floor on fire, and disconnects a quarter of the room under your feet. The way in is **The Glitch**: when an event falls in a realm it sometimes breaks in there, jumping about and leaving patches of nothing that burst. Beat it and the portal is yours. The Machine Key is sold for fame, and the Gold Mystery Key can open it.
 - **The Beachzone's crabs stay on the court:** Captain Pinch and his crew could turn up on the grass, where the giant beach ball never goes, and the match couldn't be won. They keep inside the lines now, in the Elder Beach Zone too.
 
 ### Items
+- **Null's mistakes, fixed:** twenty-four untiered items from The Machine, each odd in its own way and all worth wearing: six weapons, thirteen abilities, the Omni-Impotence Ring, and the Golden Archer's bow, quiver, leather and ring. Two of the same weapon make its second version at the Divine Forge, such as the K.I.D.D. Force 2.0 and the Blade of Blooming, with a look of its own.
 - **The Valentine's Mystery Item opens:** Belladonna's box said it didn't work yet. It now gives one of the Valentine's Day Archer Set's four pieces, each as likely: the Heartstruck Bow, the Quiver of Dazing Love, Cupid's Garments or the Ring of Unbound Love. One you kept works too, and the four are in the Collection.
 
 ## 2.7.7 (2026-12-18)

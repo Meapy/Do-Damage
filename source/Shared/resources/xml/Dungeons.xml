@@ -340,6 +340,14 @@
 		<MapJM>Dungeons/Hidden Interregnum.jm</MapJM>
 		<Dungeon/>
 	</World>
+	<World id="The Machine">
+		<!-- MachineWorld.cs runs the fight; the sky is falling code (client machinesky.rs) -->
+		<Width>65</Width>
+		<Height>65</Height>
+		<MapJM>Dungeons/The Machine.jm</MapJM>
+		<Background>14</Background>
+		<Dungeon/>
+	</World>
 	<World id="Ice Cave">
 		<Width>256</Width>
 		<Height>256</Height>

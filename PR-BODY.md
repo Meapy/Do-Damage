@@ -1,4 +1,4 @@
-Release 2.7.8: the Lantern Company, NPC adventurers who roam the Nexus and Realm 2 and guide new players through their First Steps, the Beachzone's volleyball can always be won, the Valentine's Mystery Item opens, and Realm 2's lands keep one of each boss. Deploys the world server and the client; nobody is disconnected.
+Release 2.7.8: the Lantern Company, NPC adventurers who roam the Nexus and Realm 2 and guide new players through their First Steps, a new dungeon (The Machine), the Beachzone's volleyball can always be won, the Valentine's Mystery Item opens, and Realm 2's lands keep one of each boss. Deploys the world server and the client; nobody is disconnected.
 
 ## For players
 
@@ -17,9 +17,12 @@ Release 2.7.8: the Lantern Company, NPC adventurers who roam the Nexus and Realm
 - **No more crowds of the same boss:** a land's boss, such as the Hornet Queen, could come again every minute while the last still lived, until dozens stood on one spot, all talking and shooting at once. Each land keeps one of each now, and another comes only once it's beaten. One lured out of its land isn't replaced while it lives either.
 
 ### Dungeons
+- **The Machine, a new dungeon:** one round room adrift in falling code, with Null in the middle and 23 servers asleep round the edge. At 80, 60, 40 and 20% of his health he wakes one group of them, picked at random, each with a fight of its own: a snake to kill from the tail, three rings to open from the outside, Australia upside down. Between them the edge of the floor burns while firewalls sweep in, a quarter of the room at a time flashes and is gone (150 health and a throw to solid ground for whoever stood there), and at the end four rifts open and everything reboots.
+- **The Glitch, the way in:** about one event in seven that falls in a realm lets it in, on the same spot, a few seconds later (light blue on the map; it doesn't count for the realm's close). It jumps about to marked places, leaves patches of nothing that grow and burst, and gets worse as it's hurt. Its death always leaves The Machine's portal. The Machine Key is 1,500 fame, and the Gold Mystery Key can open it.
 - **The Beachzone's crabs stay on the court:** Captain Pinch's crew could arrive on the grass up to 9 tiles from him, where the giant beach ball never rolls. As only the ball can flip them, the match, and with it the Masked Party God, was out of reach. Pinch and his crabs now arrive and stay inside the court's lines, in the Elder Beach Zone too.
 
 ### Items
+- **The Machine's items:** 24 untiered ones. Null drops the six weapons (Mister Mango, Butter Bow, Caduceus of Current Craziness, K.I.D.D. Force, MMace MMurderer, Blade of Ages; about T13 to T14 in damage, 1% each), the Omni-Impotence Ring (5 of all six stats for 40 health and magic) and the Golden Archer's four; the servers drop the thirteen abilities. Two of the same weapon forge into its second version, a little under T15, each with its own look. Null and The Glitch also drop the Server Heart and Futuristic Cloths.
 - **The Valentine's Mystery Item opens:** Belladonna has dropped it (5%) but it was refused with "This item doesn't work yet". It gives one piece of the Valentine's Day Archer Set, a quarter of the time each: the Heartstruck Bow, the Quiver of Dazing Love, Cupid's Garments or the Ring of Unbound Love. Boxes players kept work too. With the inventory full the piece goes to the Gift Chest.
 
 ## Details
@@ -44,6 +47,13 @@ Release 2.7.8: the Lantern Company, NPC adventurers who roam the Nexus and Realm
 - The Support Bot's tips no longer say to type `/nexus`, and it leaves a player with a guide alone.
 - The rewards are the owner's to tune in `quests.json`. Not done: replays and spectators may show a guide's shots.
 
+### The Machine
+- What and why: the next Exalted Sanctum dungeon (AGPL-3.0, as this repository), picked by the owner. Its objects, floors and items were already in our XML, unused. `MachineWorld.cs` (the floor, the stages), `BehaviorDb.TheMachine.cs` and `MachineFights.cs` (Null, the servers, the firewalls, the rifts, The Glitch), `RealmManager.Glitch.cs`, `Command.Machine.cs` (`/machine` in the dungeon, `/glitch` in a realm, admins), `Dungeons/The Machine.jm`, `Dungeons.xml` (sky 14), `machinesky.rs`.
+- Ours, not theirs: standing on a quarter as it goes (theirs only blocked the way), Null held at each mark so a burst can't skip a call, the sky, and The Glitch's fight and coming (in theirs the portal has no way in from a realm).
+- Items (both copies of `Equip.xml`): every number set against the T13 to T15 and untiered items of its kind; skins and pets some of them called up are gone. Second versions: types 0x932D-0x9332, projectiles 0x9333-0x9337, art in free squares of the `theMachineObjects` sheets; recipes in `ForgeRecipes.ForgeOnly` (1,500 fame and two of the first). Players could not have had any of these items, so nobody's gear changes.
+- Kept out: the Cheater armours, the Fool's Prism (a fake white bag), the Mystery Stat Pot and the Toaster Pet Stone (neither works here). Not brought over: the Inner Workings, the secret puzzle after Null.
+- World server and client redeploy; nobody is disconnected. An older client gets no sky there and no art for the second versions. The Glitch isn't in the realm's snapshot: one alive during a rolling deploy is gone after it. No Redis changes.
+
 ### Realm 2's piled-up quests
 - Every minute `RealmManager.Populate` brings back a land's missing quests, and looked for them on the land's own tiles. Lands may overlap, so a later one could be drawn over an earlier one's lair: the quest was still put there, on ground no longer its land's, was never seen, and came again each minute on the same spot. One lured over the border was replaced the same way.
 - `Realm2Area.Quests` now keeps the quest each land last placed, wherever it goes; another comes only when that one is gone. `Realm2Layout.LairOf` gives no lair once a later land covers it, so the quest lives elsewhere in its land. `/realmstatus` lists each land's quests, any living ones no land keeps (`strays`) and how many have no lair. Files: `RealmManager.Realm2.cs`, `Realm2Generator.cs`, `Realm2LairTests.cs`.
@@ -59,6 +69,7 @@ Release 2.7.8: the Lantern Company, NPC adventurers who roam the Nexus and Realm
 - World server only; no data changes. A Beachzone already open keeps its old crabs until it closes.
 
 ## Checks
+- The Machine: `TheMachineTests` (the map holds the fight, every plate can flash, every server is in a call, every shot exists), all server and client tests, the wiki's pages for it. On a test server, as an admin in god mode: one run from Null's first line to the Realm Portal, his health set down to each mark and each call's servers cleared by command; quarters of the floor going and coming back, and a player without god mode thrown clear of one; the firewalls; EUNorth's fight; The Glitch arriving, jumping, falling and leaving its portal; four items' tooltips. Not tried: the fight by players at full health, the other server groups' attacks looked at one by one, going in through The Glitch's portal, and the abilities cast.
 - Server tests: 909 pass; client tests: 350 pass. Wiki built and the set's entries read.
 - The box, on a test server: six opened with the inventory's keys gave the Garments, the Bow and the Quiver, two each; the ring didn't come up, the test has it in the pool. Icons and the tooltip looked at, the pieces not worn in a fight.
 - On a test server, a match each in the regular and the Elder Beachzone, asked every 3 seconds for 24 (`/beach` now says how many crabs are off the court): never one off it, and the ball bowled crabs over in both. Not played to the end.

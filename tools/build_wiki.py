@@ -402,7 +402,7 @@ BOSS_OVERRIDE = {"Tomb of the Ancients": "Tomb Defender", "Elder Tomb of the Anc
                  "The Elder Void": "Elder LH Void Entity",
                  "Belladonna's Garden": "vlntns Botany Bella",
                  "Beachzone": "Masked Party God", "Elder Beach Zone": "Elder Masked Party God",
-                 "Hidden Interregnum": "The Wanderer",
+                 "Hidden Interregnum": "The Wanderer", "The Machine": "Null",
                  "Lair of Draconis": "LOD Ivory Wyvern", "The Ivory Wyvern": "LOD Ivory Wyvern", "The Elder Ivory Wyvern": "Elder Ivory Wyvern",
                  "Lair of Elder Draconis": "Elder Ivory Wyvern",
                  "Lair of Shaitan": "md1 Head of Shaitan",
@@ -640,11 +640,24 @@ INTERREGNUM_NOTE = ("One round room and five bosses. Black Blade Ozuchi starts a
                     "you. At his last point of health he heals fully for the finale: rings of gates close in, and swords land "
                     "on the red circles and go off four times.")
 
+MACHINE_NOTE = ("One round room adrift in falling code, with Null in the middle and twenty-three servers asleep round the edge. He "
+                "throws rings of stars from the middle, then blinks to a side of the room and closes two lines of spikes on you. At "
+                "80%, 60%, 40% and 20% of his health he can't be hurt and wakes one group of The Servers, picked at random, so no two "
+                "runs meet the same ones; he's back when the last of them falls. Some guard each other: kill the snake from its tail, "
+                "the three rings from the outermost in. \"Enable the firewalls!\": the edge of the floor burns and walls sweep in "
+                "from both sides, so stay inside and step out of his bombs. \"Prepare to feel the DISCONNECT\": a quarter of the "
+                "floor flashes twice and is gone for a second and a half. Whoever stands on it loses 150 health, armour or not, and "
+                "is thrown to the nearest floor. \"I hope you're ready to crash and burn!\" brings both together, and \"The system is "
+                "crashing!\" five streams of shots that wind one way and then back. At 10% he's beaten: keep out of what comes "
+                "through the four rifts for ten seconds until everything reboots. The way in is The Glitch: when an event falls in a "
+                "realm it sometimes breaks in there, and its death always leaves the portal.")
+
 # what's particular about a dungeon's fight (a row of its card on the Dungeons page)
 DUNGEON_FIGHT_NOTES = {
     "Belladonna's Garden": BELLA_NOTE,
     "Beachzone": BEACH_NOTE,
     "Hidden Interregnum": INTERREGNUM_NOTE,
+    "The Machine": MACHINE_NOTE,
     "Elder Beach Zone": BEACH_NOTE + " The Elder hosts and god have twice the health, hit harder and attack a third more often.",
     "Forest Maze": MEGAMOTH_NOTE,
     "Pirate Cave": DREADSTUMP_NOTE,

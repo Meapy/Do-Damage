@@ -84,7 +84,8 @@ namespace WorldServer.core.objects.vendors
             ("Cult Key", 450), ("Ice Tomb Key", 450), ("Shaitan's Key", 900), ("Draconis Key", 900),
             ("Puppet Master's Encore Key", 900), ("Oryx's Castle Key", 900), ("Shatters Key", 1200), ("Oryx Chamber Key", 1200),
             ("Battle Nexus Key", 1200), ("Tomb of the Ancients Key", 1500), ("Lost Halls Key", 1500), ("The Nest Key", 1200),
-            ("Oryx Chicken Chamber Key", 1200), ("Hidden Interregnum Key", 1500)
+            ("Oryx Chicken Chamber Key", 1200), ("Hidden Interregnum Key", 1500),
+            ("The Machine Key", 1500)
         };
 
         // the Christmas Key isn't sold (it still opens its dungeon); sold for fame beside the

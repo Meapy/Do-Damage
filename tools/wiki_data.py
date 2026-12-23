@@ -87,6 +87,10 @@ WORLD_PLACED = {
     "Beachzone": ["Captain Pinch", "Party Crab", "Giant Beach Ball", "Tiki Barkeep", "Sunburnt Tourist", "Coconut Monkey",
                   "Flaming Tiki", "The Big Kahuna", "Surfing Shark", "Masked Party God", "Conga Dancer", "Party Beach Ball"],
     "Hidden Interregnum": ["Black Blade Ozuchi", "Izel the Grand Shaman", "Pirate Queen Ramm", "Nefret the Pharaoh", "The Wanderer"],
+    "The Machine": ["Null", "USWest", "USWest2", "USWest3", "USNorthWest", "USSouthWest", "USSouth", "USSouth2",
+                    "USSouth3", "USMidWest", "USMidWest2", "EUWest", "EUWest2", "USEast", "USEast2", "USEast3",
+                    "EUEast", "EUSouth", "EUSouthWest", "EUNorth", "EUNorth2", "AsiaEast", "AsiaSouthEast",
+                    "Australia"],
     "The Ivory Wyvern": ["LOD Ivory Wyvern"],
     "The Elder Ivory Wyvern": ["Elder Ivory Wyvern"],
 }
@@ -153,7 +157,8 @@ class Data:
             if not hasattr(self, "_by_lower"):
                 self._by_lower = {k.lower(): v for k, v in self.objects.items()}
             o = self._by_lower.get(oid.lower())
-        return o["name"] if o else oid
+        # (a name kept in the language file, as the cloths', is its id)
+        return o["name"] if o and not o["name"].startswith("{") else oid
 
     # worlds laid out anew by a world class of their own rather than <RandomLayout>
     # (source/WorldServer/core/worlds/impl/CandylandWorld.cs, CursedLibraryWorld.cs, TombWorld.cs, DocksWorld.cs, TheatreWorld.cs,
