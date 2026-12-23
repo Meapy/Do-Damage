@@ -764,9 +764,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     ones erase the rolls when they save.
   - A roll may be worse than the plain item, the whole never is (`ShinyRolls.Better`). The amounts
     are stored, so changing the ranges leaves the items found as they are.
+  - A Shiny never comes back from a death (`Player.MayComeBack`).
   - Redis: `shiny:count` (how many of each item), `shiny:best` and `shiny:found` (`/shinies`).
 - **Gear back after a death keeps what's its own** (2026-12-23, 2.7.8; `Player.DeathSpin.cs`): the
-  Gift Chest stores only item types, so imprinted, corrupted, Realmforged and Shiny items go to the
+  Gift Chest stores only item types, so imprinted, corrupted and Realmforged items go to the
   account's Marketplace box instead.
 
 - **Only Realm 2 has a portal in the Nexus** (2026-12-18, 2.7.7; `PortalMonitor.cs`,

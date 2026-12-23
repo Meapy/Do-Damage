@@ -1185,7 +1185,7 @@ class Gen:
                 "close it came to the best rolls there are), and which one it is and who found it.</p>"
                 "<p>Shinies can be traded and sold: the <a href=\"marketplace.html\">Marketplace</a> has a <b>Shiny</b> filter while any are for sale. "
                 "They don't fill buy orders, and the Divine Forge won't melt or break them down. A Realmforged item made from a Shiny one keeps its "
-                "rolls. <code>/shinies</code> lists the best ever found.</p>"
+                "rolls. <b>A Shiny never comes back when its character dies</b>, Realmforged or not. <code>/shinies</code> lists the best ever found.</p>"
                 % ((round(1 / chance), r["LeastDps"], table) + tuple(map(int, r["FewPoints"] + r["ManyPoints"]))))
 
     # --- commands ----------------------------------------------------------------------------

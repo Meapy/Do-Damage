@@ -231,14 +231,22 @@ namespace WorldServer.core.objects
             "Minor Magic Potion", "Magic Potion", "Greater Magic Potion"
         };
 
+        // Whether an item may come back from a death: not those potions, and nothing Shiny (nor what was
+        // Realmforged from one), which is lost with its character (ShinyRolls.cs).
+        public static bool MayComeBack(Item item, ItemData data) =>
+            item != null && !DeathKeepExcluded.Contains(item.ObjectId) && data?.IsShiny != true;
+
         // Picks the items it died with that come back: random slots of its equipment, inventory
-        // and backpack, leaving out health and magic potions.
+        // and backpack, of those that may.
         private List<(Item Item, ItemData Data)> RollDeathKeep(Random rand, int baseFame)
         {
             var carried = new List<(Item, ItemData)>();
             for (var i = 0; i < Inventory.Length; i++)
-                if (Inventory[i] != null && !DeathKeepExcluded.Contains(Inventory[i].ObjectId))
-                    carried.Add((Inventory[i], i < Inventory.Data.Length ? Inventory.Data[i] : null));
+            {
+                var data = i < Inventory.Data.Length ? Inventory.Data[i] : null;
+                if (MayComeBack(Inventory[i], data))
+                    carried.Add((Inventory[i], data));
+            }
             var step = DeathKeepStep(baseFame);
             var count = Math.Max(0, step - 1);
             if (rand.Next(step == 0 ? 4 : 2) == 0)
@@ -288,7 +296,7 @@ namespace WorldServer.core.objects
 
         // A death's rewards: the spin's prize and the items it gets back go to the Gift Chest, and
         // what they were into the death record. The Gift Chest keeps only an item's type, so one with
-        // something of its own (Shiny, imprinted, corrupted, Realmforged...) goes to the account's
+        // something of its own (imprinted, corrupted, Realmforged...) goes to the account's
         // Marketplace box instead, whole.
         private Action<DbDeath> RollDeathRewards()
         {

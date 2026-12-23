@@ -144,6 +144,18 @@ namespace Tests
             }
         }
 
+        // A Shiny is lost with its character; what else it carried may come back
+        [Fact]
+        public void ADeathNeverGivesAShinyBack()
+        {
+            var item = Named("Dirk of Cronus");
+            var shiny = ShinyRolls.Roll(ShinyKind.Weapon, item, new Random(1), 1, "Finder");
+            Assert.False(WorldServer.core.objects.Player.MayComeBack(item, shiny));
+            Assert.True(WorldServer.core.objects.Player.MayComeBack(item, null));
+            Assert.True(WorldServer.core.objects.Player.MayComeBack(item, new ItemData { ObjectId = item.ObjectId, Imprints = new[] { 1, 0, 0, 0 } }));
+            Assert.False(WorldServer.core.objects.Player.MayComeBack(Named("Health Potion"), null));
+        }
+
         [Fact]
         public void TheChanceIsTheSettingTimesTheEvent()
         {

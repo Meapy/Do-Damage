@@ -146,10 +146,10 @@ namespace Tests
         [Fact]
         public void TheBoxTakesAnItemWithItsData()
         {
-            _store.PutInBox(1, Sword, new ItemData { ObjectId = "Sword", Shiny = new[] { 1, 80, 50, 50, 0, 0, 500 }, ShinyBy = "Finder" }, "death", Now);
+            _store.PutInBox(1, Sword, new ItemData { ObjectId = "Sword", Imprints = new[] { 1, 0, 21, 0 } }, "death", Now);
             var entry = Assert.Single(_store.Box(1)).Item;
             Assert.Equal((Sword, "death"), (entry.ItemType, entry.Why));
-            Assert.Equal("Finder", ItemData.CreateData(entry.ItemData).ShinyBy);
+            Assert.Equal(new[] { 1, 0, 21, 0 }, ItemData.CreateData(entry.ItemData).Imprints);
         }
 
         [Fact]

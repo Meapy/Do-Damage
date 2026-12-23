@@ -115,9 +115,9 @@ on dodmg.com uses the live Redis. So the fields ship **one release before** the 
 
 **Never lose one by accident**
 
-- [x] **Death:** items returned by the death spin go through the gift chest, which stores only item
-      types, so a Shiny would come back plain. Send items with data to the Marketplace's Collection
-      box, which keeps it. This also fixes imprinted and corrupted gear, which is lost this way today.
+- [x] **Death:** a Shiny is lost with its character: it's never among the items a death gives back
+      (`Player.MayComeBack`), nor is a Realmforged item made from one. Imprinted, corrupted and other
+      Realmforged gear comes back whole, in the Marketplace's box (it came back plain before).
 - [x] **Divine Forge:** never takes a Shiny from the vault (`ForgeVault.Usable`), and refuses one from
       the inventory, for forging and selling.
 - [x] **Break down:** refused.
