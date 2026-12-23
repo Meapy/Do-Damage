@@ -139,6 +139,10 @@ python tools\testclient\iso_stack.py --slot 1 stop
 - A world server that dies at start with `SocketException (10048)` in `ws.out` found its port
   taken, sometimes by another program's outgoing connection (`netstat -ano` shows the port as a
   local one, ESTABLISHED to some server): stop the slot and start the next one.
+- `no account 1 in this stack's data` right after a start with good data, and `bind: No such file or
+  directory` in `redis.out`: Windows has reserved the slot's Redis port (`netsh interface ipv4 show
+  excludedportrange protocol=tcp`; the ranges change with a restart of the PC, and one can cover
+  every low slot). Take a slot past the range: `--slot 22` for 6402 when it ends at 6401.
 - `/realm` goes into the Nexus's Realm 2, as `/godlands` does, not a classic realm (no portal
   in the Nexus: `/vault`, `/spawn Realm Portal` and `--enter "Realm Portal"`). Realm 2 has every realm event as a land: bring
   one with `/realm2 next <land> [empowered]`, then `/realm2 last` to stand beside its arena
@@ -226,14 +230,14 @@ logs the server's ping and the gaps between NewTicks. Its flags:
 | `--mouse x,y` | Put the mouse there and ignore the real one: tooltips, aiming |
 | `--mouse-script "down@ms:x,y;move@ms:x,y;up@ms:x,y;right@ms:x,y"` | Mouse steps after joining (also `middle`, `mdown`, `mup` for pings), timed from the first world joined; with `--stay` from the character list, the main menu or a `--screen class:0x...` page instead |
 | `--say <text>` | Chat lines or commands split by `;;`, each once another world is joined or 3 s after the last |
-| `--npc <class>` | Open that NPC's window once in the game (`GuildBoard`, `PotionStorage`, `Vault` in a vault, `ScryingGlass`, `CommunityGoals`...); `MarketNPC:<tab>` opens the Marketplace at `browse`, `wanted`, `sell`, `mine`, `offers`, `box` or `history`, and `Forge:<tab>` the Divine Workbench at `shards`, `sell` or `realmforge` |
+| `--npc <class>` | Open that NPC's window once in the game (`GuildBoard`, `PotionStorage`, `KeyPetStorage` in a vault, `Vault` in a vault, `ScryingGlass`, `CommunityGoals`...); `MarketNPC:<tab>` opens the Marketplace at `browse`, `wanted`, `sell`, `mine`, `offers`, `box` or `history`, and `Forge:<tab>` the Divine Workbench at `shards`, `sell` or `realmforge` |
 | `--champions <board>` | Open the Champions board at that board |
 | `--chat <channel>[:text]` | Open the chat box on `all`, `local`, `guild` or `party`, with the text typed in |
 | `--quests <tab>` | Open the quest log at `daily`, `weekly`, `monthly`, `login`, `achievements`, `first` (a new account's First Steps) or `customize` |
 | `--pass <tab>` | Open the Realm Pass at `rewards`, `earn`, `looks`, `pets`, `perks` or `next` (a season's last week). A season's opening covers it until dismissed. `/passadmin time <hours>` moves the pass's clock for the whole server until it restarts; the Christmas Nexus keeps the real one |
 | `--options <tab>` | Open Options at `controls`, `gameplay`, `graphics`, `visuals`, `crosshair`, `sound`, `touch` or `language` |
 | `--effect <type>` | Show that `ShowEffect` type on you every half second (40: a boss's arrival mark, every 1.5 s; 101 and up: the Necromantic, Ascendant and Father looks, `relic::look`, 133 to 138 the ward's; 140 to 148: the halos' forcefields, tier 0 to 8; 2xx: look xx, for the looks from 39 on (281 to 303: the Realmforged items' powers, `particles/realm.rs`; 304 to 308: the Black Between's gear, `particles/between.rs`, every 1.5 s; 309 and 310: Kheperu's end in the Duat, there too; 311 to 317: the Duat's gear, there too, each once through: 311 the cannon's cone, 312 the seal's heart, 313 to 315 a wall rising, struck and falling, 316 the ka stepping out and back, 317 the Stabilizer; 322 to 324: the Azure Tempest Seal's storm, an arc and its thunderclap, 322 the whole storm every 5 s); 243 plays the Vial of Cascading Dusk's whole cascade and 305 the Trinity Trap's whole throw, every 4 s, 309 Kheperu's swell and pop every 6 s, 310 the pop every 3 s) |
-| `--type <text>` | Type into the first NPC prompt, the guild board, the forge's or vault's search, the Marketplace's price or the Scrying Glass's chat |
+| `--type <text>` | Type into the first NPC prompt, the guild board, the forge's, vault's or Key & Pet Storage's search, the Marketplace's price or the Scrying Glass's chat |
 | `--display-of <text>` | Open on the display that window is on (Windows only; by default Visual Studio Code's) |
 
 Runs with `--shot`, `--hold` or `--mouse-script` open without taking focus. A run without

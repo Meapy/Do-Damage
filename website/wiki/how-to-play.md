@@ -120,7 +120,7 @@ with good loot. Beat enough of them ({{v:realm_close}}) and the realm closes, se
 Death is permanent. The character and everything it wore and carried are gone. You keep:
 
 - its **fame**, added to your account;
-- everything in your **vault** and potion storage;
+- everything in your **vault**, potion storage and Key & Pet Storage;
 - your rank stars.
 
 > **Careful:** Don't take your best gear somewhere you aren't ready for. Put it in your vault

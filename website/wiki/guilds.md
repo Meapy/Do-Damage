@@ -38,8 +38,8 @@ and **every member gets the hall's buffs everywhere**, not just inside it:
 | **4** | +3% | +15% | +60 HP and MP, +4 VIT and WIS | 75,000 guild fame |
 
 **Guild fame** comes from members: when a character dies, its fame is added to the guild's. Bigger
-halls also have a training yard, the Armoire and potion storage, and the last one its own Divine
-Workbench.
+halls also have a training yard, the Armoire, potion storage and the Key & Pet Storage, and
+the last one its own Divine Workbench.
 
 ## The guild vault
 

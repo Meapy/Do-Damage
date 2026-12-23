@@ -44,6 +44,7 @@ mod petlevels;
 mod petfx;
 mod machinesky;
 mod petpen;
+mod keypets;
 mod petals;
 mod pings;
 mod prof;
@@ -348,6 +349,7 @@ struct App {
     /// server: a Collection request, the Pen Keeper's acts (act, inventory slot).
     collection: collection::Collection,
     pet_pen: petpen::PetPen,
+    key_pets: keypets::KeyPets,
     keeper_acts: Vec<KeeperAct>,
     /// Key bindings, graphics and sound settings, and their window.
     settings: options::Settings,
@@ -426,31 +428,37 @@ fn guild_register_price(world: &bsk_world::World, data: &bsk_data::GameData) -> 
     })
 }
 
-/// What the Collection's and the Pen Keeper's windows ask of the server.
+/// What the Collection's, the Pen Keeper's and the Key & Pet Storage's windows ask of the server.
 #[derive(Debug, Clone)]
 enum KeeperAct {
     Collection,
     PetPen(u8, u8),
     PetFeed(Vec<u8>),
+    KeyPets(keypets::Act),
     /// The Scrying Glass's big view.
     Glass,
 }
 
-fn npc_open(kind: npc::NpcKind, game: &Game, npcs: &mut npc::Npcs, market: &mut market::Market, forge: &mut forge::Forge, forge_acts: &mut Vec<forge::Act>, quests: (&mut quests::Quests, &mut Vec<quests::Act>), pass: (&mut pass::Pass, &mut Vec<pass::Act>), community: (&mut community::Community, &mut Vec<community::Act>), keepers: (&mut collection::Collection, &mut petpen::PetPen, &mut Vec<KeeperAct>), list: Option<&bsk_net::account::CharList>, data: &bsk_data::GameData) -> bool {
+fn npc_open(kind: npc::NpcKind, game: &Game, npcs: &mut npc::Npcs, market: &mut market::Market, forge: &mut forge::Forge, forge_acts: &mut Vec<forge::Act>, quests: (&mut quests::Quests, &mut Vec<quests::Act>), pass: (&mut pass::Pass, &mut Vec<pass::Act>), community: (&mut community::Community, &mut Vec<community::Act>), keepers: (&mut collection::Collection, &mut petpen::PetPen, &mut keypets::KeyPets, &mut Vec<KeeperAct>), list: Option<&bsk_net::account::CharList>, data: &bsk_data::GameData) -> bool {
     use npc::{NpcKind, Prompt, Window};
     let Some(me) = game.world.as_ref().and_then(|w| w.player()) else { return false };
     let window = match kind {
         NpcKind::CharacterChanger => return true,
         NpcKind::Collection => {
-            let (window, _, acts) = keepers;
+            let (window, _, _, acts) = keepers;
             if window.show() {
                 acts.push(KeeperAct::Collection);
             }
             return false;
         }
         NpcKind::PetPen => {
-            let (_, window, acts) = keepers;
+            let (_, window, _, acts) = keepers;
             acts.push(KeeperAct::PetPen(window.show(), 0));
+            return false;
+        }
+        NpcKind::KeyPetStorage => {
+            let (_, _, window, acts) = keepers;
+            acts.push(KeeperAct::KeyPets(window.show()));
             return false;
         }
         NpcKind::Guide => {
@@ -458,7 +466,7 @@ fn npc_open(kind: npc::NpcKind, game: &Game, npcs: &mut npc::Npcs, market: &mut 
             return false;
         }
         NpcKind::ScryingGlass => {
-            keepers.2.push(KeeperAct::Glass);
+            keepers.3.push(KeeperAct::Glass);
             return false;
         }
         NpcKind::Market => {
@@ -1792,6 +1800,7 @@ impl App {
         }
         self.collection.reset();
         self.pet_pen.reset();
+        self.key_pets.reset();
         self.npc_request = None;
         self.keys.clear();
     }
@@ -1854,6 +1863,7 @@ impl App {
         }
         self.collection.reset();
         self.pet_pen.reset();
+        self.key_pets.reset();
         self.npc_request = None;
         self.mouse_down = false;
         self.front.message = why.map(|w| (w, true));
@@ -2483,6 +2493,7 @@ impl App {
             || self.community.open
             || self.collection.open
             || self.pet_pen.open
+            || self.key_pets.open
             || self.npcs.window.is_some()
             || self.chat_input.is_some()
             || self.replay_over_game
@@ -2647,6 +2658,13 @@ impl App {
                 let notches = self.wheel.trunc();
                 self.wheel -= notches;
                 self.collection.scroll(-notches as i32);
+            }
+            _ if self.key_pets.open && matches!(self.phase, Phase::Playing(_)) => {
+                // the Key & Pet Storage too
+                self.wheel += lines;
+                let notches = self.wheel.trunc();
+                self.wheel -= notches;
+                self.key_pets.scroll(-notches as i32);
             }
             _ if self.replay_over_game && matches!(self.phase, Phase::Playing(_)) => {
                 self.wheel += lines;
@@ -2884,6 +2902,13 @@ impl App {
         if self.community.open && matches!(self.phase, Phase::Playing(_)) {
             if pressed {
                 self.community.key(code);
+            }
+            self.keys.remove(&code);
+            return;
+        }
+        if self.key_pets.open && matches!(self.phase, Phase::Playing(_)) {
+            if pressed {
+                self.key_pets.key(code, text.as_deref());
             }
             self.keys.remove(&code);
             return;
@@ -3430,6 +3455,7 @@ impl App {
                 self.community.open = false;
                 self.collection.open = false;
                 self.pet_pen.open = false;
+                self.key_pets.open = false;
                 self.options_ui.open = false;
             }
         }
@@ -3471,6 +3497,7 @@ impl App {
                 self.vault.open = false;
                 self.collection.open = false;
                 self.pet_pen.open = false;
+                self.key_pets.open = false;
                 if game.grave.as_ref().is_some_and(|g| g.leaving_at.is_some()) {
                     self.game_menu = false;
                     self.chat_input = None;
@@ -3565,7 +3592,7 @@ impl App {
                         Some(hud::Interact { id, kind: hud::InteractKind::Portal, .. }) => game.enter_portal(id, data),
                         Some(hud::Interact { id, kind: hud::InteractKind::Shop { .. }, .. }) => game.buy(id, None),
                         Some(hud::Interact { kind: hud::InteractKind::Npc { kind, .. }, .. }) => {
-                            to_chars |= npc_open(kind, game, &mut self.npcs, &mut self.market, &mut self.forge, &mut self.forge_acts, (&mut self.quests, &mut self.quest_acts), (&mut self.pass, &mut self.pass_acts), (&mut self.community, &mut self.community_acts), (&mut self.collection, &mut self.pet_pen, &mut self.keeper_acts), self.front.list.as_ref(), data);
+                            to_chars |= npc_open(kind, game, &mut self.npcs, &mut self.market, &mut self.forge, &mut self.forge_acts, (&mut self.quests, &mut self.quest_acts), (&mut self.pass, &mut self.pass_acts), (&mut self.community, &mut self.community_acts), (&mut self.collection, &mut self.pet_pen, &mut self.key_pets, &mut self.keeper_acts), self.front.list.as_ref(), data);
                             self.keys.clear();
                         }
                         _ => {}
@@ -3660,7 +3687,7 @@ impl App {
                 if let Some(arg) = self.npc_test.take_if(|c| c != "Vault") {
                     let (class, tab) = arg.split_once(':').unwrap_or((arg.as_str(), ""));
                     if let Some(kind) = npc::NpcKind::of_class(class) {
-                        to_chars |= npc_open(kind, game, &mut self.npcs, &mut self.market, &mut self.forge, &mut self.forge_acts, (&mut self.quests, &mut self.quest_acts), (&mut self.pass, &mut self.pass_acts), (&mut self.community, &mut self.community_acts), (&mut self.collection, &mut self.pet_pen, &mut self.keeper_acts), self.front.list.as_ref(), data);
+                        to_chars |= npc_open(kind, game, &mut self.npcs, &mut self.market, &mut self.forge, &mut self.forge_acts, (&mut self.quests, &mut self.quest_acts), (&mut self.pass, &mut self.pass_acts), (&mut self.community, &mut self.community_acts), (&mut self.collection, &mut self.pet_pen, &mut self.key_pets, &mut self.keeper_acts), self.front.list.as_ref(), data);
                         if kind == npc::NpcKind::Market && !tab.is_empty() {
                             self.market.open_tab(tab);
                         }
@@ -3913,6 +3940,21 @@ impl App {
                 }
                 self.mouse_down = false;
             }
+            if self.key_pets.open {
+                // --type: into its search
+                if let Some(t) = self.type_text.take() {
+                    self.key_pets.key(KeyCode::KeyA, Some(&t));
+                }
+                for (down, pos) in std::mem::take(&mut self.clicks) {
+                    if down {
+                        self.keeper_acts.extend(self.key_pets.click(pos).map(KeeperAct::KeyPets));
+                    }
+                }
+                self.mouse_down = false;
+            }
+            if let Some(k) = game.key_pets.take() {
+                self.key_pets.answer(k);
+            }
             if let Some(c) = game.collection.take() {
                 self.collection.contents(c, data);
             }
@@ -3946,6 +3988,7 @@ impl App {
                     KeeperAct::Collection => game.collection_request(),
                     KeeperAct::PetPen(action, slot) => game.pet_pen(action, slot),
                     KeeperAct::PetFeed(slots) => game.pet_feed(slots),
+                    KeeperAct::KeyPets(act) => game.key_pets_act(act),
                     KeeperAct::Glass => self.glass.show(),
                 }
             }
@@ -4213,7 +4256,7 @@ impl App {
                         continue;
                     }
                     if let hud::Action::Button(hud::Button::Npc(kind)) = action {
-                        to_chars |= npc_open(kind, game, &mut self.npcs, &mut self.market, &mut self.forge, &mut self.forge_acts, (&mut self.quests, &mut self.quest_acts), (&mut self.pass, &mut self.pass_acts), (&mut self.community, &mut self.community_acts), (&mut self.collection, &mut self.pet_pen, &mut self.keeper_acts), self.front.list.as_ref(), data);
+                        to_chars |= npc_open(kind, game, &mut self.npcs, &mut self.market, &mut self.forge, &mut self.forge_acts, (&mut self.quests, &mut self.quest_acts), (&mut self.pass, &mut self.pass_acts), (&mut self.community, &mut self.community_acts), (&mut self.collection, &mut self.pet_pen, &mut self.key_pets, &mut self.keeper_acts), self.front.list.as_ref(), data);
                         self.keys.clear();
                         continue;
                     }
@@ -4772,6 +4815,7 @@ impl App {
                 self.community.draw(&mut ui, &lay, world.player(), mouse, now);
                 self.collection.draw(&mut ui, &lay, world.player(), mouse, now);
                 self.pet_pen.draw(&mut ui, &lay, world.player(), mouse);
+                self.key_pets.draw(&mut ui, &lay, world.player(), mouse, now);
                 self.glass.draw_big(&mut ui, &lay, show, &game.chat, world.player().and_then(|p| p.name()).unwrap_or(""), world.player(), mouse, now);
                 if game.dying.is_none() {
                     let below = self.quests.toasts_end(&lay);
@@ -4807,6 +4851,7 @@ impl App {
             && !self.gold_sale.on(mouse)
             && !self.collection.open
             && !self.pet_pen.open
+            && !self.key_pets.open
             && self.npcs.window.is_none()
             && self.hud.drag.is_none()
             && !self.pings.wheel_open(mouse, lay.s, now)
@@ -5389,6 +5434,7 @@ fn main() {
         gold_sale: Default::default(),
         collection: Default::default(),
         pet_pen: Default::default(),
+        key_pets: Default::default(),
         keeper_acts: Vec::new(),
         forge_acts: Vec::new(),
         vault: Default::default(),

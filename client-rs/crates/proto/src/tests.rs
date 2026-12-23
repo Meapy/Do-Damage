@@ -296,6 +296,17 @@ fn forge_messages_match_forge_handlers() {
 }
 
 #[test]
+fn the_key_and_pet_storage_matches_its_handler() {
+    // KeyPets.Write: ok, message, each half (holds, fame, gold), then the short-counted copies
+    // (item, data); KeyPetsHandler reads the action, the item, where and the price.
+    let body = B::default().u8(1).utf("ok").i32(2).i32(500).i32(100).i32(7).i32(1000).i32(100).i16(2).i16(0x0a01).utf("").i16(0x0a02).utf("{}").0;
+    let ServerMessage::KeyPets(k) = ServerMessage::decode(190, &body).unwrap() else { panic!() };
+    assert_eq!((k.ok, k.message.as_str(), k.keys.holds, k.keys.fame, k.pets.holds, k.pets.fame, k.pets.gold), (true, "ok", 2, 500, 7, 1000, 100));
+    assert_eq!((k.items.len(), k.items[1].item, k.items[1].data.as_str()), (2, 0x0a02, "{}"));
+    assert_eq!(ClientMessage::from(KeyPetsAct { action: 4, item: 0x0a01, at: 1, price: 500 }).to_frame(), B::default().u8(4).i16(0x0a01).i16(1).i32(500).frame(189));
+}
+
+#[test]
 fn collection_and_pet_pen_match_their_handlers() {
     // CollectionContents.Write: short-counted types (all, have), then short-counted groups (name,
     // icon, level, short-counted items).

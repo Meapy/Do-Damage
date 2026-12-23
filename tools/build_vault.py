@@ -13,7 +13,7 @@ In the Rust client blossom falls all over the vault (`petals::map_strength`).
 From the south up:
 - the spawn on a deck of pink-stained planks, the Glowing Portal of Cowardice back to the Nexus,
   the Training Dummy east of the spawn (`DpsMeter`: in reach of every weapon from the spawn);
-- a stone court with the Potion Storage, the Armoire, the Guild Chronicle and the Guild Hall
+- a stone court with the Potion Storage, the Key & Pet Storage, the Armoire, the Guild Chronicle and the Guild Hall
   Portal;
 - the gift chests in two bamboo-fenced yards of tatami either side of the path;
 - under a torii, the chest garden: raked gravel, the chests in eight rows on stone pads either side
@@ -92,6 +92,7 @@ def build():
             if g[x, y]["ground"] == SLAB and not cm.inside(OUTLINE, x + 0.5, y + 0.5):
                 g.ground(x, y, SEA)
     g.place(sx - 8, 32 + D, "Potion Storage")
+    g.place(sx - 5, 32 + D, "Key and Pet Storage")
     g.place(sx + 8, 32 + D, "NG Armoire")
     g.place(sx - 12, 32 + D, "Guild Chronicle")
     g.place(sx + 12, 32 + D, "Guild Hall Portal")
@@ -181,8 +182,8 @@ def check(g):
     spawn = (SPAWN[0] + SEA_MARGIN, SPAWN[1] + SEA_MARGIN)
     tiles = [(x, y) for y in range(g.h) for x in range(g.w) if g[x, y]["region"] in ("Vault", "Hard Vault", "Gifting Chest")]
     npcs = gh.all_of(g, {"Potion Storage", "NG Armoire", "Guild Chronicle", "Guild Hall Portal", "Glowing Portal of Cowardice",
-                         "Daily Quest Portal", "Training Dummy"})
-    assert len(npcs) == 6, npcs
+                         "Daily Quest Portal", "Training Dummy", "Key and Pet Storage"})
+    assert len(npcs) == 7, npcs
     gh.reach(g, spawn, tiles + npcs)
 
 

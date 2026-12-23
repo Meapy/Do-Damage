@@ -482,6 +482,26 @@ wire_struct! {
 }
 
 wire_struct! {
+    /// Half of the Key & Pet Storage (`KeyPets`): how many of each key, or of each pet, it holds,
+    /// and what one more costs in fame and in gold.
+    #[derive(Copy)]
+    pub struct StorageHalf {
+        pub holds: i32,
+        pub fame: i32,
+        pub gold: i32,
+    }
+}
+
+wire_struct! {
+    /// A copy of an item in the Key & Pet Storage (`KeyPets`), and its data (`ItemData` as JSON:
+    /// a pet's food; empty for a plain one).
+    pub struct KeptItem {
+        pub item: u16,
+        pub data: String,
+    }
+}
+
+wire_struct! {
     /// One tile of the dungeon guide's path (`DungeonGuide`).
     #[derive(Copy)]
     pub struct GuidePoint {

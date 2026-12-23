@@ -41,6 +41,8 @@ pub enum NpcKind {
     GuildBoard,
     GuildChronicle,
     PotionStorage,
+    /// The Key & Pet Storage beside it (`keypets.rs`).
+    KeyPetStorage,
     /// `MarketNPC`: the marketplace.
     Market,
     /// The Arena Leaderboard trophy in the Nexus's south yard: the best arena runs.
@@ -87,6 +89,7 @@ impl NpcKind {
             "GuildBoard" => Self::GuildBoard,
             "GuildChronicle" => Self::GuildChronicle,
             "PotionStorage" => Self::PotionStorage,
+            "KeyPetStorage" => Self::KeyPetStorage,
             "MarketNPC" => Self::Market,
             "ArenaLeaderboard" => Self::ArenaLeaderboard,
             "CrucibleLeaderboard" => Self::CrucibleLeaderboard,
@@ -175,6 +178,7 @@ pub fn interact_text(kind: NpcKind, me: &GameObj, rank_req: i32, price: Option<i
         NpcKind::GuildBoard => open(tr("The guild's notices"), tr("View")),
         NpcKind::GuildChronicle => open(tr("The guild's members"), tr("View")),
         NpcKind::PotionStorage => open(tr("Store stat potions"), tr("Open")),
+        NpcKind::KeyPetStorage => open(tr("Store dungeon keys and pets"), tr("Open")),
         NpcKind::Market => open(tr("Buy and sell items"), tr("Manage")),
         NpcKind::ArenaLeaderboard => open(tr("The arena's best runs"), tr("View")),
         NpcKind::CrucibleLeaderboard => open(tr("The Crucible's best climbs"), tr("View")),

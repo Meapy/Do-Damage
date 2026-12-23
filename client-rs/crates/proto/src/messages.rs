@@ -403,6 +403,10 @@ messages! {
         // object and where it is, whether there's something to talk to it for, whether we sent the
         // guides away, and whether the Company is about at all.
         188 => GuideState { who: u8, object_id: i32, x: f32, y: f32, news: bool, off: bool, on: bool },
+        // The Key & Pet Storage (after KeyPetsAct): whether the act worked and what to say about it
+        // (empty for a plain ask), what each half holds and what one more costs, and every copy kept,
+        // an item's together, in the order KeyPetsAct 2 counts them by.
+        190 => KeyPets { ok: bool, message: String, keys: StorageHalf, pets: StorageHalf, items: List16<KeptItem> },
         // The answer to DeathFameAsk: what our death would pay now (the fame, the total, and every
         // bonus with what it would add, met or not).
         185 => DeathFame { base_fame: i32, total: i32, lines: List8<FameBonusLine> },
@@ -601,6 +605,11 @@ messages! {
         // world, offers them; only once the server answers (ReplayKeysWanted) is each change sent.
         // An older server doesn't know it (one unknown message per world, and no answer).
         184 => ReplayKeys { keys: u8 },
+        // The Key & Pet Storage: 0 asks, 1 stores the item in inventory slot `at`, 2 takes copy `at` of
+        // an item out, 3 stores all of the inventory's keys (`at` 0) or pets (1), 4 and 5 hold one
+        // more of each key or pet (`at`), for fame and for gold, at the price seen. Answered by
+        // KeyPets. An older server doesn't know it (`keypets.rs` stops waiting).
+        189 => KeyPetsAct { action: u8, item: u16, at: u16, price: i32 },
         // Ask what our death would pay now (the Records' Death fame), answered by DeathFame. An
         // older server ignores it.
         185 => DeathFameAsk {},

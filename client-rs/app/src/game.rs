@@ -117,6 +117,8 @@ pub struct Game {
     /// The Collection's (`Collection`) and the Pen Keeper's (`PetPen`) answers, likewise.
     pub collection: Option<bsk_proto::Collection>,
     pub pet_pen: Option<bsk_proto::PetPen>,
+    /// The Key & Pet Storage's answer (`KeyPets`), likewise.
+    pub key_pets: Option<bsk_proto::KeyPets>,
     /// The pet out as the Pen Keeper last told it (every `PetPen`, kept), for the character
     /// card's pet page, and when that page last asked for it.
     pub pet_out: Option<bsk_proto::PetPen>,
@@ -519,6 +521,7 @@ impl Game {
             vault_contents: None,
             collection: None,
             pet_pen: None,
+            key_pets: None,
             pet_out: None,
             pet_asked: None,
             death_fame: None,
@@ -1211,6 +1214,7 @@ impl Game {
             ServerMessage::ForgeVault(v) => self.forge_events.push(crate::forge::Event::Vault(v.items.0.clone())),
             ServerMessage::VaultContents(v) => self.vault_contents = Some(v.clone()),
             ServerMessage::Collection(c) => self.collection = Some(c.clone()),
+            ServerMessage::KeyPets(k) => self.key_pets = Some(k.clone()),
             ServerMessage::PetPen(p) => {
                 self.pet_out = Some(p.clone());
                 self.pet_pen = Some(p.clone());
@@ -2323,6 +2327,11 @@ impl Game {
 
     pub fn collection_request(&mut self) {
         self.send(bsk_proto::CollectionRequest {}.into());
+    }
+
+    /// Ask the Key & Pet Storage, or act on it (`KeyPetsHandler.cs`).
+    pub fn key_pets_act(&mut self, a: crate::keypets::Act) {
+        self.send(bsk_proto::KeyPetsAct { action: a.action, item: a.item, at: a.at, price: a.price }.into());
     }
 
     /// Ask the Pen Keeper, or have him act (`PetPenActHandler.cs`).

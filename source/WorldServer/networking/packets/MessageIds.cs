@@ -293,6 +293,11 @@ public enum MessageId : byte
     // is guiding and where as GUIDE_STATE.
     GUIDE_LINE = 187,
     GUIDE_STATE = 188,
+    // The Key & Pet Storage in the vault and the larger guild halls (Rust client 2.7.8,
+    // core/keypets/KeyPetStorage.cs): the client asks or acts (KEY_PETS_ACT), and gets everything
+    // kept in it, its limits and what the next ones cost, with what the act came to (KEY_PETS).
+    KEY_PETS_ACT = 189,
+    KEY_PETS = 190,
     // The Crucible's climb (Rust client 2.6.4, CrucibleWorld.cs): lobby countdowns, ascents,
     // champions arriving, their phases, floors cleared and the victory, for its banners and sky.
     CRUCIBLE = 175,

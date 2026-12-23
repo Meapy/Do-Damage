@@ -20,7 +20,7 @@ changed. Its card has a red edge, and the **Hard Mode** filter on the character 
 | No Marketplace, no shops | It can browse, not buy. Backpacks, Loot Drop Potions, vault chests and guild hall upgrades are the exceptions |
 | One loot boost at a time | A Loot Drop Potion or a Lucky Clover can't be used while another one's boost is running: they don't add up as they do for other characters. The one you tried to use isn't spent |
 | Its own bags only | It takes only from bags its own kills dropped or it dropped itself. What it drops goes into a bag only it can open |
-| Only its own out of storage | It takes back what it put in the [Hard Mode chests](#the-hard-mode-chests) itself, and nothing else comes out of your vault, gift chest, potion storage or the guild vault. Potions can still go **in** to potion storage |
+| Only its own out of storage | It takes back what it put in the [Hard Mode chests](#the-hard-mode-chests) itself, and nothing else comes out of your vault, gift chest, potion storage or the guild vault. Potions can still go **in** to potion storage; the Key & Pet Storage is closed to it both ways |
 | It forges with what it carries | The Divine Forge and the Enchanter take nothing from your vault, forge storage or potion storage for it, so keep its shards in its inventory: one you use goes into storage for good. The Realmforge still works from your forge storage |
 | Eight vault slots | It may keep 8 items in your vault, in the [Hard Mode chests](#the-hard-mode-chests), **sealed** with a red padlock: only it can take them out while it lives. When it dies, they're free for your other characters |
 | Pets at half | Its pet's shots, heals and help are half as strong |

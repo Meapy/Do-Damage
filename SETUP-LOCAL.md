@@ -754,6 +754,17 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Key & Pet Storage** (2026-12-23, 2.7.8; `Shared/database/keypets/KeyPetStore.cs`,
+  `core/keypets/KeyPetStorage.cs`, the Rust client's `keypets.rs`): a cabinet beside the Potion
+  Storage in the vault and guild halls 3 and 4 (`Key and Pet Storage`, 0x4991), holding 1 of each
+  dungeon key and 1 of each pet stone.
+  - Each half is upgraded by itself, 1 more of everything in it: `UnlockPrices.StorageFame` (500,
+    doubling every five bought with fame, as chests and slots do) or `StorageGold` (100, flat).
+  - `KeyPetStore.KindOf` says what goes in; the client's `keypets.rs` `half_of` must agree.
+  - Redis: `keyPets.<account>`, a hash of item type to a JSON list of each copy's `ItemData` (null
+    for a plain one), and the account's `keyStorageLevel`, `petStorageLevel`, `keyStorageFame` and
+    `petStorageFame`. Moves are one script with the character's inventory, under the account's lock.
+  - Hard Mode characters may only upgrade it (`HardModeRules.NoKeyPets`).
 - **Shiny items, switched off** (2026-12-23, 2.7.8; `Shared/resources/ShinyRolls.cs`,
   `logic/loot/ShinyDrops.cs`, `Player.Shiny.cs`, the Rust client's two `shiny.rs`; design in
   `SHINY-PLAN.md`): an untiered weapon, ability, armor or ring a monster drops may come out Shiny,

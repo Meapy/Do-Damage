@@ -24,7 +24,7 @@ From the south up, every hall has:
   row per two chests.
 
 Then by level: 2 adds a training yard of dojo sand (Training Dummies, which measure damage), 3 the
-guild's quarters on tatami (the Armoire and Potion Storage) and a koi pond, 4 the guild's own
+guild's quarters on tatami (the Armoire, Potion Storage and Key & Pet Storage) and a koi pond, 4 the guild's own
 smithy with the Divine Forge and the Enchanter (the Divine Workbench), as the Nexus's, and
 Amatsumara at his anvil.
 
@@ -210,8 +210,8 @@ def build_hall(level):
             g.place(x, ry0 + 2, lamp, slot=nx.FLAME)
             g.place(x, ry1 - 2, lamp, slot=nx.FLAME)
 
-    # from level 3, below the wings: the guild's quarters on tatami to the west (the Armoire and
-    # the Potion Storage) and a koi pond to the east (in the last hall, below the smithy)
+    # from level 3, below the wings: the guild's quarters on tatami to the west (the Armoire,
+    # the Potion Storage and the Key & Pet Storage) and a koi pond to the east (in the last hall, below the smithy)
     if level >= 3:
         qy0 = (ry1 if level >= 4 else max(vy1, ty1)) + 3
         qy1 = min(qy0 + 8, sy - 4)
@@ -221,6 +221,7 @@ def build_hall(level):
             g.ground(x, qy1 - 1, BEAM, keep=True)
         g.place(wx0 + 3, (qy0 + qy1) // 2, "NG Armoire")
         g.place(wx0 + 6, (qy0 + qy1) // 2, "Potion Storage")
+        g.place(wx0 + 9, (qy0 + qy1) // 2, "Key and Pet Storage")
         g.place(wx0 + 1, qy0 + 1, PAPER, slot=nx.FLAME)
         g.place(wx0 + 1, qy1 - 1, PAPER, slot=nx.FLAME)
         g.place(west_x1 - 1, qy0 + 1, "NG Bonsai")
@@ -327,7 +328,7 @@ def check_hall(g, level):
     if level >= 2:
         want.add("Training Dummy")
     if level >= 3:
-        want |= {"NG Armoire", "Potion Storage"}
+        want |= {"NG Armoire", "Potion Storage", "Key and Pet Storage"}
     if level >= 4:
         want |= {"NG Divine Forge", "NG Enchanter"}
     assert want <= names, (g.name, want - names)

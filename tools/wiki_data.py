@@ -1253,6 +1253,9 @@ def account():
         "unlock_doubles": const("DoublesEvery", unlocks),
         "slot_gold": const("SlotGold", unlocks),
         "vault_gold": const("VaultGold", unlocks),
+        "keypet_base": 1,  # DbAccount.StorageCapacity
+        "keypet_fame": const("StorageFame", unlocks),
+        "keypet_gold": const("StorageGold", unlocks),
     }
 
 
