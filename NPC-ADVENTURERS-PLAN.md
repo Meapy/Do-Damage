@@ -10,7 +10,10 @@ They also lead new players through their first evening, into an Elder dungeon an
 **Built 2026-12-21** (SETUP-LOCAL.md, "The Lantern Company" and "First Steps"), with every decision below
 at its recommendation. One thing changed as it was built: the owner wanted them to act as players do, so
 in Realm 2 they are one party that goes from event to event and fights there (section 3). Since
-2026-12-22 they go where the players are, and the minimap shows them, to teleport to.
+2026-12-22 the minimap shows them, to teleport to. Since 2026-12-23 they play with people rather than
+beside them, as the owner asked: they hunt the Godlands, teleport to players near events, come along
+into dungeons and Oryx's chain, answer `/help`, heal and shout a little, and may finish a monster a
+player has hit (it pays the player). Where the sections below say otherwise, this is what holds.
 
 ## Decisions for the owner
 

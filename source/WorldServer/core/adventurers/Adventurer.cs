@@ -75,6 +75,45 @@ namespace WorldServer.core.adventurers
                     p.Client.SendPacket(message);
         }
 
+        /// <summary>A ring of its colour about it: what it does for those by it.</summary>
+        public void Ring(uint color, float radius) =>
+            Show(new ShowEffect { EffectType = EffectType.AreaBlast, TargetObjectId = Id, Pos1 = new Position(radius, 0), Color = new ARGB(color) });
+
+        /// <summary>A teleport's flash, where it is.</summary>
+        public void Flash() =>
+            Show(new ShowEffect { EffectType = EffectType.Teleport, TargetObjectId = Id, Pos1 = new Position(X, Y), Color = new ARGB(0xFFFFFFFF) });
+
+        /// <summary>It teleports, as a player does (Player.TeleportPosition).</summary>
+        public void Jump(worlds.TickTime time, worlds.WalkPaths paths, float x, float y, float z)
+        {
+            Flash();
+            Z = z;
+            paths.MoveTo(this, x, y);
+            if (World == null)
+                return;
+            foreach (var p in World.Players.Values)
+                if (CanBeSeenBy(p) && p.Client != null)
+                {
+                    p.AwaitGotoAck(time.TotalElapsedMs);
+                    p.Client.SendPacket(new GotoMessage(Id, new Position(X, Y)));
+                }
+            Flash();
+        }
+
+        private long _heard;
+
+        /// <summary>A player says something: the nearest of them has an answer to a hello or a thank you.</summary>
+        public override void OnChatTextReceived(Player player, string text)
+        {
+            var now = Environment.TickCount64;
+            if (this is Companion || World == null || CompanyLines.Answers(text) is not { } when || now - _heard < 8000 || !CanBeSeenBy(player)
+                || this.DistTo(player) > 9 || World.Adventurers.Any(a => a != this && a is not Companion && a.DistTo(player) < this.DistTo(player)))
+                return;
+            _heard = now;
+            var lines = CompanyLines.Of(Who, when);
+            World.StartNewTimer(1100 + Random.Shared.Next(1200), (w, t) => Say(lines[Random.Shared.Next(lines.Length)]));
+        }
+
         /// <summary>
         /// A step round a foe at its weapon's reach, stepping in and out; it turns round where the
         /// ground ends. Whether it could take it.
@@ -97,9 +136,8 @@ namespace WorldServer.core.adventurers
             return false;
         }
 
-        /// <summary>Whether any player is close enough to see it, or a spot it means to stand on.</summary>
-        public static bool Watched(worlds.World world, float x, float y, float margin = 4) =>
-            world.Players.Values.Any(p => p.DistTo(x, y) <= Math.Max(p.SightRadius, 15) + margin);
+        /// <summary>Whether somebody would hear it.</summary>
+        public bool Heard() => World != null && World.Players.Values.Any(p => p.SqDistTo(this) <= CompanyRules.HearRange * CompanyRules.HearRange);
 
         /// <summary>Whether it may speak now: someone hears, and nobody who would is in a fight.</summary>
         public bool Audience() =>

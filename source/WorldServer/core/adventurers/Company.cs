@@ -6,9 +6,9 @@ namespace WorldServer.core.adventurers
 {
     /// <summary>
     /// The Lantern Company: who they are and where each one is. One roster a server; the Nexus and
-    /// the realm tick on different threads, so it's locked, and each world makes and removes only its
-    /// own objects (NexusCompany, RealmCompany): one of them "goes" by being written down here as
-    /// somewhere else.
+    /// the realm (each with the dungeons opened from it) tick on different threads, so it's locked, and
+    /// each world makes and removes only its own objects (NexusCompany, RealmCompany, Band): one of
+    /// them "goes" by being written down here as somewhere else.
     /// </summary>
     public sealed class Company
     {
@@ -38,12 +38,15 @@ namespace WorldServer.core.adventurers
         public static float Speed(int who) => Arms[who].Speed;
         public static ushort Weapon(GameServer server, int who) => server.Resources.GameData.IdToObjectType[Arms[who].Weapon];
 
-        public enum Place { Away, Nexus, Realm }
+        public enum Place { Away, Nexus, Realm, Dungeon }
 
         private readonly GameServer _server;
         private readonly object _lock = new object();
         private readonly Place[] _at = new Place[Names.Length];
         private readonly long[] _since = new long[Names.Length];
+        private readonly worlds.World[] _in = new worlds.World[Names.Length];      // which dungeon
+        // who may follow a player (account) into the dungeon they went to, until when
+        private readonly Dictionary<int, (int[] Who, long Until)> _invited = new Dictionary<int, (int[] Who, long Until)>();
         private int _wanted;            // how many the realm has room for (0 without one)
         private volatile bool _off;     // /company off
 
@@ -71,10 +74,85 @@ namespace WorldServer.core.adventurers
         public void Move(int who, Place to)
         {
             lock (_lock)
+                Put(who, to, null);
+        }
+
+        private void Put(int who, Place to, worlds.World dungeon)
+        {
+            _at[who] = to;
+            _in[who] = dungeon;
+            _since[who] = Environment.TickCount64;
+        }
+
+        // ---- dungeons (Band)
+
+        /// <summary>The realm's party is with a player just now, and isn't called away from them.</summary>
+        public volatile bool BusyInRealm;
+
+        public bool IsIn(int who, worlds.World dungeon)
+        {
+            lock (_lock)
+                return _at[who] == Place.Dungeon && _in[who] == dungeon;
+        }
+
+        /// <summary>Up to so many go to a dungeon: whoever is free first, Oda before the rest, then the realm's
+        /// party (`all`: even from others' side). Never one who's in another dungeon.</summary>
+        public int[] Take(int count, worlds.World dungeon, bool all)
+        {
+            lock (_lock)
             {
-                _at[who] = to;
-                _since[who] = Environment.TickCount64;
+                Forget();
+                var free = Shuffled().Where(w => _at[w] is Place.Away or Place.Nexus || _at[w] == Place.Realm && (all || !BusyInRealm))
+                    .OrderBy(w => _at[w] == Place.Realm ? 1 : 0).ThenBy(w => w == Oda ? 0 : 1).Take(Math.Max(0, count)).ToArray();
+                foreach (var who in free)
+                    Put(who, Place.Dungeon, dungeon);
+                return free;
             }
+        }
+
+        /// <summary>Those by a player as they left a world: they'll be let in after them.</summary>
+        public void Invite(int account, int[] who)
+        {
+            lock (_lock)
+                _invited[account] = (who, Environment.TickCount64 + 60000);
+        }
+
+        public int[] Follow(int account, worlds.World dungeon, int room)
+        {
+            lock (_lock)
+            {
+                Forget();
+                if (!_invited.Remove(account, out var with) || with.Until < Environment.TickCount64)
+                    return Array.Empty<int>();
+                // (not one who has gone off with somebody else meanwhile)
+                var who = with.Who.Where(w => _at[w] != Place.Dungeon || _in[w].Players.Count == 0 || _in[w].Band?.Finished == true).Take(Math.Max(0, room)).ToArray();
+                foreach (var w in who)
+                    Put(w, Place.Dungeon, dungeon);
+                return who;
+            }
+        }
+
+        /// <summary>A dungeon's are free again, and first in line for the realm.</summary>
+        public void Release(worlds.World dungeon)
+        {
+            lock (_lock)
+                for (var w = 0; w < _at.Length; w++)
+                    if (_at[w] == Place.Dungeon && _in[w] == dungeon)
+                    {
+                        Put(w, Place.Away, null);
+                        _since[w] = 0;
+                    }
+        }
+
+        // those whose dungeon closed over them
+        private void Forget()
+        {
+            for (var w = 0; w < _at.Length; w++)
+                if (_at[w] == Place.Dungeon && (_in[w] == null || _in[w].Deleted))
+                {
+                    Put(w, Place.Away, null);
+                    _since[w] = 0;
+                }
         }
 
         /// <summary>The realm's room for them, told each second (RealmCompany); 0 as it closes.</summary>
@@ -93,17 +171,18 @@ namespace WorldServer.core.adventurers
         }
 
         /// <summary>
-        /// The first time a realm has room, as a server starts: those it has room for are already
-        /// out there, rather than setting out one by one.
+        /// The realm's turn, each second: while it has room, whoever is away is out there again, but
+        /// for one who has only just gone home. The rest walk out through the Nexus's portal.
         /// </summary>
-        public void SetOut()
+        public void FillRealm()
         {
             lock (_lock)
             {
-                if (_at.Any(p => p == Place.Realm))
-                    return;
-                foreach (var who in Shuffled().Where(w => _at[w] == Place.Away).Take(_wanted))
-                    _at[who] = Place.Realm;
+                Forget();
+                var now = Environment.TickCount64;
+                foreach (var who in Shuffled())
+                    if (_at[who] == Place.Away && (_since[who] == 0 || now - _since[who] > 45000) && _at.Count(p => p == Place.Realm) < _wanted)
+                        Put(who, Place.Realm, null);
             }
         }
 
@@ -135,7 +214,7 @@ namespace WorldServer.core.adventurers
         public string Status()
         {
             lock (_lock)
-                return (On ? "On" : "Off") + ": " + string.Join(", ", Enumerable.Range(0, Names.Length).Select(w => $"{Names[w]} {(_at[w] == Place.Away ? "away" : _at[w] == Place.Nexus ? "in the Nexus" : "in Realm 2")}"))
+                return (On ? "On" : "Off") + ": " + string.Join(", ", Enumerable.Range(0, Names.Length).Select(w => $"{Names[w]} {(_at[w] == Place.Away ? "away" : _at[w] == Place.Nexus ? "in the Nexus" : _at[w] == Place.Realm ? "in Realm 2" : $"in {_in[w]?.GetDisplayName()}")}"))
                     + $"; the realm has room for {_wanted}";
         }
     }

@@ -328,9 +328,13 @@ dotnet test source\Tests                                                        
   Redis (`admin` is one byte, `rank` 6) for `/questadmin`. The client has its own words for them
   (`newcomer.rs`): a test compares the two.
 - **The Lantern Company** (`core/adventurers/`): numbers and rules in `CompanyRules` and
-  `GuideRules` (`CompanyTests`), nothing tunable elsewhere. `/company here` brings the realm's party
-  to you for 20 s, `/company status` says what it's at; to watch it at an event, `/tp <name>` one of
-  them. Don't judge how often players meet it by `/company here`: walk in and wait a minute. The Nexus and the realm tick on different threads: only `Company` is shared, under its lock.
+  `GuideRules` (`CompanyTests`), nothing tunable elsewhere. Shared moves (following,
+  teleporting, fighting, helping) are in `Party`, the realm's in `RealmCompany`, a dungeon's in `Band`.
+  `/company here` brings the realm's party to you for 20 s, `/company status` says where each is, at
+  which monster and in which dungeon. With the bot: `/realm2 next` then `/realm2 last` for an event;
+  `/spawn Undead Lair Portal` with `--enter`, or `/dungeon <name>`, for a dungeon; `--fight` there, as they
+  shoot only what a player has hit, or its kind. Say `/god` again after every world change. `/help` in
+  the realm has a minute's cooldown for the whole party, so a second run on the same stack may meet it. The Nexus and the realm tick on different threads: only `Company` is shared, under its lock.
   In the guides' Elder Sprite World, which is laid out afresh each visit, `/tq Elder Limon the Sprite
   God Remains` finds the remains; `/smite` does nothing to him while he rises (about 20 s).
 - **The Realm Pass:** rules in `Shared/pass/` (`PassBookTests`), everything tunable in

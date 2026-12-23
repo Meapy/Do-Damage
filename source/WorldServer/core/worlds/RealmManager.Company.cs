@@ -26,9 +26,11 @@ namespace WorldServer.core.worlds
 
         // ---- what they may do
 
-        /// <summary>Whether one of them may fight it, with the nearest player so far off.</summary>
-        public bool CompanyMayFight(Enemy enemy, float nearestPlayer) =>
-            CompanyRules.MayFight(Kept(enemy), enemy.MaxHealth, enemy.DamageCounter.TotalDamage, nearestPlayer);
+        /// <summary>Whether it's for players to begin on: an event's, a camp's, a land's quest.</summary>
+        public bool CompanyKeeps(Enemy enemy) => Kept(enemy);
+
+        /// <summary>Whether it's a part of one of the running events.</summary>
+        public bool CompanyEventPart(Enemy enemy) => _parts.Any(p => p.Enemy == enemy);
 
         /// <summary>Whether a new player's guide may wear it down for them (GuideRules.Wears).</summary>
         public bool CompanyMayWear(Enemy enemy) => !Kept(enemy);

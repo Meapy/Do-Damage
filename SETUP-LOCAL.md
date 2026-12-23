@@ -3917,15 +3917,21 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 - **Quests, daily login rewards and achievements** (`Shared/quests/`, `resources/data/quests.json`, `WorldServer/core/quests/`, `client-rs/app/src/quests.rs`): all tuned in `quests.json` (its `_about` says how). Each account draws 3 daily, 3 weekly and 3 monthly quests from the pool (resets at UTC midnight, Monday, the 1st; one swap a period; a bonus for claiming a period's all), has a 28-day login reward track that moves on only when claimed, and 22 achievements in 4 tiers with points, ranks (Wanderer to Mythic) and chat name colours (`DbAccount.ColorNameChat`). The state is one JSON field, `progress`, on `account.<id>`, saved on every claim (before paying), every 30 s while it changes and on leaving; achievements start from the account's characters' old kills, god and Oryx kills, fame and levels (`QuestTracker.Seed`, once). Hooks: kills near you (`DamageCounter.Death`; not in the Nexus, vaults, minigames including the Arena, nor `Spawned` or XP-less monsters), dungeon clears (`World.BossDied`, once per instance, for players in it near a boss when it died; difficulty from the strongest boss's `MaxHP`, as the wiki rates it), realm closes (`RealmManager.CountingEvents`), Arena waves, stat potions that raise a stat (stored ones don't, as storage gives them back), base fame, levels, forging, white bags and trades that move an item. Rewards: fame to the account, items to the inventory or the vault's gift chest. Messages 103-108 (`QUESTS_REQUEST` ... `QUEST_PROGRESS`) are sent only to a client that asked, so the AIR client and older Rust clients are unaffected (they get chat lines for completions instead). The Tinkerer and the Chronicler (`QuestGivers.cs`, sprites by `tools/draw_quest_npcs.py` in `QuestNpcs16x16.png`, objects 0x497b and 0x497c in both `CustomObjects.xml`) stand either side of the spawn and greet players with what waits. `/quests` lists it all in chat; `/questadmin` (admins, test servers) moves the quests' clock, counts events, finishes quests or starts afresh. Unit tests: `dotnet test source\Tests` (outside the solution). The wiki's Quests page comes from the data (`tools/wiki_quests.py`).
 - **The Lantern Company** (2026-12-21; `core/adventurers/`, `RealmManager.Company.cs`,
   `tools/draw_company.py`): eight NPC adventurers. Up to three stroll the Nexus (`NexusCompany`) and
-  leave by the realm's portal; five are in Realm 2, three from 5 players on, two from 10, none from
-  20 (`CompanyRules.InRealm`). There they are one party (`RealmCompany`): to the event
-  a player is at, else the one nearest a player, and by whoever hasn't met them for a while (`Join`);
-  together, they fight it until it falls, about the place for 20 s, on to the next; between events they
-  hunt ordinary monsters and rest. Their damage is `Enemy.Wear`, which is on nobody's damage counter:
-  an event never goes below half its health by it, and a monster a player has hit or stands by is
-  the player's. They're on everyone's minimap wherever they are (`World.Adventurers`), a teal dot
-  that opens a menu to teleport to them; `/tp <name>` does too. After 25 s at half with no
-  player there, or 7 minutes, they leave an event for 15 minutes. They come, go and skip ahead out of everyone's sight. In a realm empty for 10 minutes they
+  leave by the realm's portal; five are in Realm 2, four from 5 players on, three from 10, none from
+  20 (`CompanyRules.InRealm`). There they are one party (`RealmCompany`): they hunt the Godlands, near a
+  player hunting there; teleport to a player who comes within 45 tiles of an event (every 20 s at
+  most) and fight it with them; and, with nobody hunting, go to one by themselves now and then,
+  leaving it at half its health. In dungeons (`Band`, `World.Band`; `Band.Goes` says which) and on Oryx's
+  chain they follow a player: those by a player who took a portal come after them, five to a closing
+  realm's castle, and `/help` calls who is free; numbers in `CompanyRules.InDungeon` and `ForHelp`. They
+  go on with players from a place that's done, and home 20 s after it empties. They shoot what a player
+  has hit, or its kind, never a sleeping boss. `/help` in Realm 2 brings the party for 150 s, once a
+  minute; `/dismiss` ends it. By a player, Oda heals 5% every 4 s, Dorrin gives Berserk and Bram Armored
+  for 4 s every 18 s; Hard Mode characters get none of it. Their damage is on nobody's damage counter:
+  `Enemy.Wear` for a monster no player hit in the realm (gone, nothing dropped), else `Enemy.Strike`,
+  which lets it die properly and pays the players who hit it (no experience if none did). An event or
+  boss with players there never goes below a quarter by it. They're on everyone's minimap wherever they
+  are (`World.Adventurers`), a teal dot that opens a menu to teleport to them; `/tp <name>` does too. In a realm empty for 10 minutes they
   beat an event every 12 (`RealmManager.TakeEvent`: its monsters are removed, nothing drops); of one
   players helped with three at most, never its close. The server setting `adventurers` turns them
   off; `/company` (admins) switches them, says where they are, brings the party to you or plays an

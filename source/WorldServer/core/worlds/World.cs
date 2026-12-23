@@ -86,6 +86,8 @@ namespace WorldServer.core.worlds
         /// <summary>The Lantern Company here (they're StaticObjects too): players have them on their map wherever
         /// they are, as they have each other (Player.GetNewObjects).</summary>
         public List<adventurers.Adventurer> Adventurers { get; } = new List<adventurers.Adventurer>();
+        /// <summary>Those of them with the players in this dungeon; null until some come.</summary>
+        public adventurers.Band Band { get; set; }
         public Dictionary<int, Container> Containers { get; private set; } = new Dictionary<int, Container>();
         public Dictionary<int, Portal> Portals { get; private set; } = new Dictionary<int, Portal>();
         public Dictionary<int, Pet> Pets { get; private set; } = new Dictionary<int, Pet>();
@@ -863,6 +865,7 @@ namespace WorldServer.core.worlds
                 }
                 Players.TryAdd(entity.Id, player);
                 PlayersCollision.Insert(entity, entity.X, entity.Y);
+                adventurers.Band.PlayerIn(this, player);
             }
             else if (entity is SellableObject)
                 SellableObjects.TryAdd(entity.Id, entity as SellableObject);
@@ -901,6 +904,7 @@ namespace WorldServer.core.worlds
                 Players.Remove(entity.Id);
                 PlayersCollision.Remove(entity);
                 Player.NoteLeft(player, this); // the dungeon /back returns to
+                adventurers.Band.PlayerOut(this, player);
 
                 // if in trade, cancel it...
                 if (player != null && player.TradeTarget != null)
@@ -1112,6 +1116,7 @@ namespace WorldServer.core.worlds
                 if (IsPastLifetime(ref time))
                     return true;
                 UpdateLogic(ref time);
+                Band?.Update(ref time);
                 return false;
             }
             catch (Exception e)
@@ -1154,6 +1159,7 @@ namespace WorldServer.core.worlds
         public void BossDied(Enemy boss)
         {
             QuestKills++;
+            Band?.BossDown();
             var stageBoss = _stageBossName ?? OryxChain.BossFor(IdName, DateTime.UtcNow);
             if (stageBoss != null && boss.ObjectDesc.IdName == stageBoss)
             {

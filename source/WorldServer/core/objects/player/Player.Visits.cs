@@ -279,7 +279,12 @@ namespace WorldServer.core.objects
             }
             if (global)
                 GameServer.ChatManager.HelpCall(this);
-            SendInfo(requests.Count == 0
+            // the Lantern Company answers a call to everyone too
+            var company = global ? adventurers.Band.Help(this) : null;
+            if (company != null)
+                SendInfo(company);
+            if (company == null || requests.Count > 0)
+                SendInfo(requests.Count == 0
                 ? "No available players can join your world right now."
                 : $"Asked {requests.Count} players to come to your {placeName}.");
             return requests;

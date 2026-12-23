@@ -22,10 +22,22 @@ Guild Hall and the forge. The **portal to Realm 2** is south, with the Arena and
 
 Eight adventurers with lanterns walk about the Nexus and Realm 2: **Bram**, **Tilly**, **Old Fenn**,
 **Sister Oda**, **Pip**, **Dorrin**, **Kestrel** and **Morrow**. They're NPCs, with a teal name and
-"NPC" under it. In the realm they travel together from event to event and fight there; come and join
-them. They won't finish it for you: they never take an event below half its health, never touch a
-monster you've hit, and take no loot, experience or damage credit from anyone. The more players in the
-realm, the fewer of them. New players get one of them as a guide for their
+"NPC" under it.
+
+- **In the Godlands** they hunt together, near whoever else is hunting there.
+- **At an event:** come near one and they teleport to you and fight it with you.
+- **In dungeons:** those beside you when you take a portal in Realm 2 come along, and go on with you to
+  the next. When a realm closes, up to five join the fight in Oryx's Castle and on through his chamber.
+  They follow a player and shoot what players shoot; they don't wake a boss.
+- **`/help`** in a dungeon calls some of them to you, and in Realm 2 all who are there. `/dismiss`
+  sends them off.
+- **Beside you** Sister Oda heals you a little every few seconds, and in a fight Dorrin's shout makes
+  you Berserk and Bram's shield makes you Armored for a moment. Say hello, and they answer.
+
+They take no loot, experience or damage credit from anyone: a monster you've hit pays you as if
+you'd killed it, even if they finish it. A boss's last quarter is always yours to beat. The more
+players there are, the fewer of them. They stay out of the Arena, the minigames and the Crucible, and
+leave Hard Mode characters to themselves. New players get one of them as a guide for their
 [First Steps](getting-started.html#your-first-steps).
 
 The minimap shows each of them as a teal dot. Click it and choose **Teleport** to go to them, or type

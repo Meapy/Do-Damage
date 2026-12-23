@@ -21,16 +21,26 @@ namespace Tests
         [Fact]
         public void FewerAdventurersTheMorePlayers()
         {
-            Assert.Equal(new[] { 5, 5, 3, 3, 2, 2, 0, 0 }, new[] { 0, 4, 5, 9, 10, 19, 20, 80 }.Select(CompanyRules.InRealm));
+            Assert.Equal(new[] { 5, 5, 4, 4, 3, 3, 0, 0 }, new[] { 0, 4, 5, 9, 10, 19, 20, 80 }.Select(CompanyRules.InRealm));
+            foreach (var chain in new[] { false, true })
+            {
+                var by = Enumerable.Range(1, 30).Select(n => CompanyRules.InDungeon(n, chain)).ToArray();
+                Assert.Equal(by.OrderByDescending(n => n), by);
+                Assert.Equal(0, by[^1]);
+                Assert.Equal(0, CompanyRules.ForHelp(30, chain));
+                Assert.InRange(CompanyRules.ForHelp(1, chain), by[0], Company.Names.Length);
+            }
+            Assert.True(CompanyRules.InDungeon(1, true) > CompanyRules.InDungeon(1, false));
         }
 
         [Fact]
         public void AMonsterAPlayerWantsIsThePlayers()
         {
-            Assert.True(CompanyRules.MayFight(false, 1000, 0, 20));
-            Assert.False(CompanyRules.MayFight(false, 1000, 1, 20));
-            Assert.False(CompanyRules.MayFight(false, 1000, 0, CompanyRules.Hands));
-            Assert.False(CompanyRules.MayFight(true, 1000, 0, 20));
+            // nobody's: theirs; a player by it who hasn't hit it yet: the rest is theirs; one a player hit pays the player
+            Assert.Equal(0, CompanyRules.Floor(1000, false, 20));
+            Assert.Equal(250, CompanyRules.Floor(1000, false, CompanyRules.Hands));
+            Assert.Equal(1, CompanyRules.Floor(1, false, 1));
+            Assert.Equal(0, CompanyRules.Floor(1000, true, 1));
             Assert.InRange(CompanyRules.FightSeconds(50), 12, 14);
             Assert.Equal(45, CompanyRules.FightSeconds(100000));
         }
@@ -47,28 +57,43 @@ namespace Tests
                 }
         }
 
-        // the party fights an event and never takes it: half of it at most, over minutes, however many they are
+        // the party fights an event or a boss and never takes it, over minutes, however many they are
         [Fact]
         public void AnEventsKillIsAPlayers()
         {
             foreach (var max in new[] { 1, 7, 40000, 900000 })
-                Assert.True(CompanyRules.EventFloor(max) * 2 >= max);
+            {
+                Assert.True(CompanyRules.EventFloor(max, false) * 2 >= max);
+                Assert.True(CompanyRules.EventFloor(max, true) * 4 >= max);
+                Assert.True(CompanyRules.BossFloor(max) * 4 >= max);
+            }
             foreach (var party in new[] { 2, 3, 5 })
             {
                 const int Max = 60000;
-                var aSecond = Enumerable.Range(0, party).Sum(who => CompanyRules.EventHit(Max, Company.Cadence(who), party) / Company.Cadence(who));
-                Assert.InRange((Max - CompanyRules.EventFloor(Max)) / aSecond, 200, 300);
+                float ASecond(Func<float, int> hit) => Enumerable.Range(0, party).Sum(who => hit(Company.Cadence(who)) / Company.Cadence(who));
+                Assert.InRange((Max - CompanyRules.EventFloor(Max, false)) / ASecond(c => CompanyRules.EventHit(Max, c, party, false)), 200, 300);
+                Assert.InRange((Max - CompanyRules.EventFloor(Max, true)) / ASecond(c => CompanyRules.EventHit(Max, c, party, true)), 150, 220);
+                Assert.InRange((Max - CompanyRules.BossFloor(Max)) / ASecond(c => CompanyRules.BossHit(Max, c, party)), 180, 280);
             }
         }
 
-        // a player isn't long in the realm before they meet the party, wherever its events are
         [Fact]
-        public void TheyComeWhereThePlayersAre()
+        public void TheyAnswerAHelloAndNotEveryWord()
         {
-            Assert.InRange(CompanyRules.WalkSeconds(800, true), 1, 20);
-            Assert.True(CompanyRules.WalkSeconds(800, false) > 120);
-            Assert.Equal(CompanyRules.WalkSeconds(20, false), CompanyRules.WalkSeconds(20, true));
-            Assert.True(CompanyRules.JoinAfterS < CompanyRules.MeetFirstS && CompanyRules.MeetFirstS < CompanyRules.MeetAgainS);
+            Assert.Equal(CompanyLines.When.Greet, CompanyLines.Answers("Hello!"));
+            Assert.Equal(CompanyLines.When.Thanks, CompanyLines.Answers("ty oda"));
+            Assert.Null(CompanyLines.Answers("anyone selling a potion of defense, hi"));
+            Assert.Null(CompanyLines.Answers("behind you"));
+            Assert.Null(CompanyLines.Answers(""));
+        }
+
+        // Oda is a help, not a second priest: a slow fight's worth, never a tank's
+        [Fact]
+        public void WhatTheyDoForPlayersIsALittle()
+        {
+            foreach (var max in new[] { 100, 670, 1200 })
+                Assert.InRange(CompanyRules.Heals(max) / CompanyRules.HealEveryS / max, 0.005, 0.04);
+            Assert.True(CompanyRules.ShoutMs / 1000f < CompanyRules.ShoutEveryS / 3);
         }
 
         [Fact]

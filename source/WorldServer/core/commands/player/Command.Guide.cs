@@ -60,6 +60,8 @@ namespace WorldServer.core.commands
                 case "status":
                     player.SendInfo(company.Status());
                     player.SendInfo($"Nexus: {worlds.Nexus.Company?.Status()}");
+                    foreach (var dungeon in worlds.GetWorlds().Where(w => w.Band != null && !w.Deleted))
+                        player.SendInfo($"{dungeon.GetDisplayName()}: {dungeon.Band.Status()}");
                     foreach (var realm in worlds.GetWorlds().OfType<RealmWorld>().Where(r => r.Company != null))
                     {
                         player.SendInfo($"{realm.GetDisplayName()}: {realm.Company.Status()}");

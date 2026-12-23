@@ -9,17 +9,22 @@ namespace WorldServer.core.adventurers
     /// isn't fighting, and nobody the same line twice running.</summary>
     public sealed class CompanyTalk
     {
-        private float _quiet = 10;
+        private float _quiet = 10, _lately;
         private readonly Dictionary<int, string> _last = new Dictionary<int, string>();
 
-        public void Tick(float dt) => _quiet -= dt;
+        public void Tick(float dt)
+        {
+            _quiet -= dt;
+            _lately -= dt;
+        }
 
         public bool Ready => _quiet <= 0;
 
-        /// <summary>`about`: what a line's {0} is, an event's name.</summary>
-        public bool Say(Adventurer speaker, CompanyLines.When when, string about = null)
+        /// <summary>`about`: what a line's {0} is, an event's name. `now`: there's a reason for it (a boss,
+        /// somebody nearly dead), so in the middle of a fight too.</summary>
+        public bool Say(Adventurer speaker, CompanyLines.When when, string about = null, bool now = false)
         {
-            if (!Ready || !speaker.Audience())
+            if (now ? _lately > 0 || !speaker.Heard() : !Ready || !speaker.Audience())
                 return false;
             var lines = CompanyLines.Of(speaker.Who, when);
             _last.TryGetValue(speaker.Who, out var last);
@@ -45,6 +50,10 @@ namespace WorldServer.core.adventurers
             return true;
         }
 
-        private void Spoken() => _quiet = CompanyRules.SpeakEveryS + (float)Random.Shared.NextDouble() * 25;
+        private void Spoken()
+        {
+            _quiet = CompanyRules.SpeakEveryS + (float)Random.Shared.NextDouble() * 25;
+            _lately = 6;
+        }
     }
 }
