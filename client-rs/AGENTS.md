@@ -311,7 +311,7 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
 - **Your own shots:** the Nexus lets nobody shoot. Without `--aim`, `--hold f` sent no
   `PlayerShoot`; `--hold i:100` (autofire) with `--mouse` does. The `--hold` steps start at the
   first world joined, after `--shot-after`'s clock has started, so keep a leading `--hold -:<ms>`
-  short (3000). Your Lil' Oryx pet fights the vault's dummy too (its grey blades fly from where
+  short (3000) and `--shot-after` late: a debug build can load for 18 s before joining (32 worked). Your Lil' Oryx pet fights the vault's dummy too (its grey blades fly from where
   you stand, its hits count in `EnemyHit`), so neither shows that you fired. A test stack gives
   every character a Lil' Oryx in each world (`TestStackStart`), so clearing `petId` doesn't take
   it away. Its readings on the dummy repeat from run to run (20,057, 21,683, 17,888...): for a

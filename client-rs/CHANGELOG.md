@@ -32,6 +32,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Items
 - **Your own gear comes back as it was:** an imprinted, corrupted or Realmforged item you got back after dying came back plain. It now keeps everything and waits in your Marketplace box.
 - **Null's mistakes, fixed:** twenty-four untiered items from The Machine, each odd in its own way and all worth wearing: six weapons, thirteen abilities, the Omni-Impotence Ring, and the Golden Archer's bow, quiver, leather and ring. Two of the same weapon make its second version at the Divine Forge, such as the K.I.D.D. Force 2.0 and the Blade of Blooming, with a look of its own.
+- **New shots for the Enthroned weapons:** the Sword, Dagger, Bow, Wand, Katana, Dual Blades and Staff each fire two shots of their own, a pink one and then a teal one that pierces and ignores defense, in place of the violet Rift they all shared. Their numbers are the same.
 - **The Valentine's Mystery Item opens:** Belladonna's box said it didn't work yet. It now gives one of the Valentine's Day Archer Set's four pieces, each as likely: the Heartstruck Bow, the Quiver of Dazing Love, Cupid's Garments or the Ring of Unbound Love. One you kept works too, and the four are in the Collection.
 
 ## 2.7.7 (2026-12-18)
