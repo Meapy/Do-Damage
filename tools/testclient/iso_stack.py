@@ -26,7 +26,8 @@ with --port 8081 to use it.
   copy only), so scripted runs can use admin commands.
 - The world server runs with serverSettings.testStack: every character that enters a world is
   maxed (level 20, stats at their caps, full health and mana) with a Lil' Oryx pet, which heals
-  health and mana, so tests never run dry.
+  health and mana, so tests never run dry. `start --no-max` leaves characters as they are, to test
+  what a new player meets.
 - The processes don't use the live servers' image names (App.exe, WorldServer.exe,
   redis-server.exe): Run Server.bat skips starting a server when a process with its name is
   already running, so a test stack with those names would stop the live servers from starting.
@@ -211,7 +212,7 @@ def start(args):
         d["serverInfo"]["port"] = WORLD_PORT
         d["serverInfo"]["address"] = "127.0.0.1"
         # every character maxed, with a Lil' Oryx (Player.TestStackStart)
-        d["serverSettings"]["testStack"] = True
+        d["serverSettings"]["testStack"] = not args.no_max
     if not args.rolling:
         set_json(os.path.join(world_dir, "wServer.json"), world_cfg)
 
@@ -320,6 +321,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("start")
     s.add_argument("--fresh-data", action="store_true", help="copy the live database again")
+    s.add_argument("--no-max", action="store_true", help="leave characters as they are, not at level 20 with a Lil' Oryx")
     s.add_argument("--no-build", action="store_true", help="reuse the last build in build/iso")
     s.add_argument("--data-from", help="copy the Redis data from this folder")
     s.add_argument("--main-data", action="store_true",

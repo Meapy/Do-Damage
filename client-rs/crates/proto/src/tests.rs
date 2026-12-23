@@ -296,6 +296,17 @@ fn forge_messages_match_forge_handlers() {
 }
 
 #[test]
+fn the_key_and_pet_storage_matches_its_handler() {
+    // KeyPets.Write: ok, message, each half (holds, fame, gold), then the short-counted copies
+    // (item, data); KeyPetsHandler reads the action, the item, where and the price.
+    let body = B::default().u8(1).utf("ok").i32(2).i32(500).i32(100).i32(7).i32(1000).i32(100).i16(2).i16(0x0a01).utf("").i16(0x0a02).utf("{}").0;
+    let ServerMessage::KeyPets(k) = ServerMessage::decode(190, &body).unwrap() else { panic!() };
+    assert_eq!((k.ok, k.message.as_str(), k.keys.holds, k.keys.fame, k.pets.holds, k.pets.fame, k.pets.gold), (true, "ok", 2, 500, 7, 1000, 100));
+    assert_eq!((k.items.len(), k.items[1].item, k.items[1].data.as_str()), (2, 0x0a02, "{}"));
+    assert_eq!(ClientMessage::from(KeyPetsAct { action: 4, item: 0x0a01, at: 1, price: 500 }).to_frame(), B::default().u8(4).i16(0x0a01).i16(1).i32(500).frame(189));
+}
+
+#[test]
 fn collection_and_pet_pen_match_their_handlers() {
     // CollectionContents.Write: short-counted types (all, have), then short-counted groups (name,
     // icon, level, short-counted items).
@@ -515,6 +526,14 @@ fn quest_messages_match_quest_handlers() {
     let ServerMessage::QuestsData(d) = ServerMessage::decode(104, &b.0).unwrap() else { panic!() };
     let glows = d.arena_glows.as_ref().unwrap();
     assert_eq!((glows.len(), glows[1].season, glows[1].color, glows[1].held, glows[0].held), (2, 2, 0x40F0FF, false, true));
+    assert_eq!(d.first_steps, None);
+    // then the First Steps (id, title, text, goal, rewards), the one we're at, its progress, and
+    // whether the rewards wait
+    let b = b.u8(1).utf("gear").utf("Gear up").utf("Type /gear").i32(1).u8(1).u8(0).u16(0).i32(50).u8(0).i32(7).u8(1);
+    let ServerMessage::QuestsData(d) = ServerMessage::decode(104, &b.0).unwrap() else { panic!() };
+    let step = &d.first_steps.as_ref().unwrap()[0];
+    assert_eq!((step.id.as_str(), step.title.as_str(), step.goal, step.rewards[0].amount), ("gear", "Gear up", 1, 50));
+    assert_eq!((d.first_step_at, d.first_step_progress, d.first_steps_held), (Some(0), Some(7), Some(true)));
     assert_eq!((d.now, d.rank, d.points, d.color_rank), (1_800_000_000, 1, 120, 255));
     assert_eq!((d.ranks[0].name.as_str(), d.ranks[0].color), ("Adventurer", 0xCD8A4E));
     assert_eq!((d.periods[0].rerolls_left, d.periods[0].bonus[0].item), (1, 0x0c69));
@@ -738,6 +757,18 @@ fn rally_and_guide_match_server() {
     assert_eq!((g.points[0].x, g.points[0].y, g.points[1].x, g.points[1].y), (10, 12, 14, 12));
     let ServerMessage::DungeonGuide(none) = ServerMessage::decode(177, &B::default().i16(0).f32(0.0).f32(0.0).i32(0).i16(0).0).unwrap() else { panic!() };
     assert!(none.points.is_empty());
+}
+
+#[test]
+fn new_players_guide_matches_server() {
+    // GuideHelloHandler reads nothing; GuideMessages.cs writes the other two.
+    assert_eq!(ClientMessage::from(GuideHello {}).to_frame(), B::default().frame(187));
+    let line = B::default().i32(41).utf("level10.open").i32(10).utf("See the ducks?").0;
+    let ServerMessage::GuideLine(l) = ServerMessage::decode(187, &line).unwrap() else { panic!() };
+    assert_eq!((l.object_id, l.line.as_str(), l.n, l.text.as_str()), (41, "level10.open", 10, "See the ducks?"));
+    let state = B::default().u8(1).i32(41).f32(80.5).f32(41.5).u8(1).u8(0).u8(1).0;
+    let ServerMessage::GuideState(g) = ServerMessage::decode(188, &state).unwrap() else { panic!() };
+    assert_eq!((g.who, g.object_id, g.x, g.y, g.news, g.off, g.on), (1, 41, 80.5, 41.5, true, false, true));
 }
 
 #[test]

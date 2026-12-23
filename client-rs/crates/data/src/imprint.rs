@@ -388,6 +388,10 @@ pub struct Shot {
     pub sigil: bool,
     /// A staff's reversed corruption: each shot starts at the far end of its range and flies back.
     pub reversed: bool,
+    /// A Shiny item's rolls ([`crate::shiny`]), after all the rest: tenths of a percent more
+    /// damage and range.
+    pub shiny_damage: i32,
+    pub shiny_range: i32,
 }
 
 impl Default for Shot {
@@ -402,6 +406,8 @@ impl Default for Shot {
             battle_mage: false,
             sigil: false,
             reversed: false,
+            shiny_damage: 0,
+            shiny_range: 0,
         }
     }
 }
@@ -458,14 +464,23 @@ impl Shot {
         self
     }
 
+    /// These shots from a Shiny item, its rolls in tenths of a percent: the last thing applied, as
+    /// the server's `ImprintShot.Shined`.
+    pub fn shined(mut self, damage: i32, rate: i32, range: i32) -> Shot {
+        self.shiny_damage = damage;
+        self.shiny_range = range;
+        self.rate_mult *= 1.0 + rate as f64 / 1000.0;
+        self
+    }
+
     pub fn damage(&self, roll: i32) -> i32 {
-        self.damage_percents.iter().fold(roll, |r, p| r * p / 100)
+        crate::shiny::raise(self.damage_percents.iter().fold(roll, |r, p| r * p / 100), self.shiny_damage)
     }
 
     /// The shot's lifetime in ms: the range it's set to, else the weapon's, then scaled.
     pub fn lifetime(&self, speed: i32, lifetime: i32) -> i32 {
         let life = if self.range_tenths > 0 && speed > 0 { self.range_tenths * 1000 / speed } else { lifetime };
-        life * self.range_percent / 100
+        crate::shiny::raise(life * self.range_percent / 100, self.shiny_range)
     }
 
     pub fn num_projectiles(&self, own: i32) -> i32 {

@@ -41,6 +41,8 @@ pub struct Collection {
     pub open: bool,
     data: Option<bsk_proto::Collection>,
     have: HashSet<u16>,
+    /// The pieces we've had Shiny.
+    shiny: HashSet<u16>,
     view: View,
     /// The kind "All" shows (a slot type), or every kind.
     slot: Option<i32>,
@@ -88,6 +90,7 @@ impl Collection {
     pub fn contents(&mut self, c: bsk_proto::Collection, data: &bsk_data::GameData) {
         self.asked = None;
         self.have = c.have.iter().copied().collect();
+        self.shiny = c.shiny.iter().flat_map(|s| s.iter()).copied().collect();
         self.slots.clear();
         for &item in c.all.iter() {
             let slot = slot_of(data, item);
@@ -162,6 +165,9 @@ impl Collection {
         let (cx, cy) = (sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0);
         if got {
             ui.item_icon(item as i32, 80, cx, cy, s * sr[2] / (40.0 * s));
+            if self.shiny.contains(&item) {
+                crate::shiny::mark(ui, sr, s);
+            }
         } else {
             ui.item_icon_tinted(item as i32, 80, cx, cy, s * sr[2] / (40.0 * s), Tint { mul: [0.16, 0.15, 0.2, 0.8], add: [0.0; 3] });
         }
@@ -211,7 +217,10 @@ impl Collection {
             ui.label(msg, r[0] + 22.0 * s, r[1] + 70.0 * s, font(13.0), false, color::TEXT_MUTED);
             return;
         };
-        let count = tf!("{have} of {all} collected", have = self.have.len(), all = data.all.len());
+        let mut count = tf!("{have} of {all} collected", have = self.have.len(), all = data.all.len());
+        if !self.shiny.is_empty() {
+            count = format!("{count} · {}", tf!("{n} Shiny", n = self.shiny.len()));
+        }
         let cw = ui.measure(&count, font(13.0), true);
         ui.label(&count, cb[0] - 14.0 * s - cw, (mid - ui.digit_middle(font(13.0), true)).round(), font(13.0), true, color::TEXT_DIM);
 
@@ -236,6 +245,9 @@ impl Collection {
             lines.push(crate::hud::Line::gap());
             if self.have.contains(&item) {
                 lines.push(crate::hud::Line::new(tr("Collected"), 12.0, true, color::GOOD));
+                if self.shiny.contains(&item) {
+                    lines.push(crate::hud::Line::new(tr("Collected Shiny too"), 12.0, true, crate::shiny::COLOR));
+                }
             } else {
                 lines.push(crate::hud::Line::new(tr("Not collected yet"), 12.0, true, color::TEXT_MUTED));
             }

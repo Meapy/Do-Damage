@@ -88,9 +88,9 @@ namespace WorldServer.core.commands.doomed
 
         private ItemData Data(Chest c, int slot) => c.Datas != null && slot < c.Datas.Length ? c.Datas[slot] : null;
 
-        // An item the forge can take: not a stack of several, nor one a living Hard Mode character
+        // An item the forge can take: not a stack of several, nor a Shiny one, nor one a living Hard Mode character
         // sealed (HardModeRules.SealHolds).
-        private bool Usable(Chest c, int slot) => c.Items[slot] != Empty && (Data(c, slot)?.Stack ?? 0) <= 1 && !Held(Data(c, slot));
+        private bool Usable(Chest c, int slot) => c.Items[slot] != Empty && (Data(c, slot)?.Stack ?? 0) <= 1 && Data(c, slot)?.IsShiny != true && !Held(Data(c, slot));
 
         // each sealing character's answer is asked for once
         private readonly Dictionary<int, bool> _held = new Dictionary<int, bool>();

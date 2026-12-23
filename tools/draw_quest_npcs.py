@@ -6,7 +6,8 @@ Warcaller (community goals) and the Pen Keeper (pet upgrades), two frames each.
 
 Writes `QuestNpcs16x16.png` (client/src/kabam/rotmg/assets/custom/images), 16 by 16 pixels a
 cell: cells 0-1 the Tinkerer, 2-3 the Chronicler, 4-5 the Market Broker, 6-7 the Herald, 8-9 the
-Warcaller, 10-11 the Pen Keeper (the pet pen by the Arena court), 12-13 the Wayfarer (the Realm Pass). The objects (`The Tinkerer`, `The Chronicler`, `Market Broker`, `The Herald`,
+Warcaller, 10-11 the Pen Keeper (the pet pen by the Arena court), 12-13 the Wayfarer (the Realm Pass),
+14 the Key & Pet Storage (a cabinet in the vault's court, one frame). The objects (`The Tinkerer`, `The Chronicler`, `Market Broker`, `The Herald`,
 `The Warcaller`, CustomObjects.xml) animate between their two. At Size 100 a 16-pixel cell draws at
 the same pixel size as the 8-pixel characters, so they stand a head taller than players. The art
 is drawn here rather than in an editor so it can be changed and redrawn; it needs Pillow.
@@ -354,6 +355,28 @@ WAYFARER = [
     ],
 ]
 
+# The Key & Pet Storage: a cabinet with keys hung on its upper shelf and a paw on its lower door.
+KEY_PETS = [
+    [
+        "..oooooooooooo..",
+        ".oHHHHHHHHHHHHo.",
+        ".ohhhhhhhhhhhho.",
+        "ojjjjjjjjjjjjjjo",
+        "ohfGGGfnnnfcccho",
+        "ohfGfGfnfnfcfcho",
+        "ohfgggfmmmfCCCho",
+        "ohffgfffmfffCfho",
+        "ohffggffmmffCCho",
+        "oHHHHHHHHHHHHHHo",
+        "ohfffwfwwfwfffho",
+        "ohffffffffffffho",
+        "ohffffwwwwffffho",
+        "ohfffwwwwwwfffho",
+        "ojjjjjjjjjjjjjjo",
+        ".oo..........oo.",
+    ],
+]
+
 
 def cell(rows):
     img = Image.new("RGBA", (CELL, CELL), (0, 0, 0, 0))
@@ -367,7 +390,7 @@ def cell(rows):
 
 
 def main():
-    frames = TINKERER + CHRONICLER + BROKER + HERALD + WARCALLER + PEN_KEEPER + WAYFARER
+    frames = TINKERER + CHRONICLER + BROKER + HERALD + WARCALLER + PEN_KEEPER + WAYFARER + KEY_PETS
     sheet = Image.new("RGBA", (CELL * len(frames), CELL), (0, 0, 0, 0))
     for i, rows in enumerate(frames):
         sheet.paste(cell(rows), (i * CELL, 0))

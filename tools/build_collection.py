@@ -52,12 +52,16 @@ def build():
     untiered = {it["id"] for it in gear if it["tier"] < 0}
     gear.sort(key=lambda it: (it["slot"], it["tier"] if it["tier"] >= 0 else 99, it["name"].lower()))
 
+    boxes = bw.wd.mystery_sets()
+
     def ut_drops(monsters):
         out = []
         for m in monsters:
             for kind, oid, chance in d.drops(m):
-                if kind == "item" and oid in untiered and oid not in out:
-                    out.append(oid)
+                # a set's box counts as its pieces
+                for i in boxes.get(oid, [oid]) if kind == "item" else []:
+                    if i in untiered and i not in out:
+                        out.append(i)
         return out
 
     groups = []

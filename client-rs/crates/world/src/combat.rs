@@ -3,7 +3,7 @@
 
 use crate::condition::{self, has};
 use crate::{World, LEVEL_REACH, NO_TILE};
-use bsk_data::{imprint, realm, wisdom};
+use bsk_data::{imprint, realm, shiny, wisdom};
 use bsk_data::{GameData, ObjectClass, ProjectileDesc};
 use std::collections::HashSet;
 use std::f64::consts::PI;
@@ -403,6 +403,11 @@ impl World {
         } else {
             imprint::Shot::default()
         };
+        // a Shiny one's rolls after all of that (`ShinyAt`)
+        let imprints = match shiny::parse(data0) {
+            Some(s) => imprints.shined(s.damage, s.rate, s.range),
+            None => imprints,
+        };
         let attack_period = 1.0 / self.attack_frequency(player.stat_int(STAT_DEXTERITY).unwrap_or(0), conditions)
             * (1.0 / (weapon.rate_of_fire() * imprints.rate_mult));
         if (time as f64) < player.attack_start as f64 + attack_period {
@@ -460,12 +465,17 @@ impl World {
         let att_mult = self.attack_multiplier(player.stat_int(STAT_ATTACK).unwrap_or(0), player.conditions()) * wis_mult;
         // a tempered Realmforged ability's shots, less what its form takes for its power
         // (`Player.RealmAbilityShot`)
+        let ability_data = player.stat_str(STAT_INVENTORY_DATA_1).unwrap_or("");
         let tempered = data.objects.get(&(item_type as u16)).filter(|d| d.xml.has("Realmforged")).map(|d| {
-            let item_data = player.stat_str(STAT_INVENTORY_DATA_1).unwrap_or("");
-            let form = realm::form_name(&d.xml, item_data).unwrap_or("");
-            imprint::Shot::percent(realm::ability_percent(realm::temper(item_data)) * realm::form_shot_percent(form) / 100)
+            let form = realm::form_name(&d.xml, ability_data).unwrap_or("");
+            imprint::Shot::percent(realm::ability_percent(realm::temper(ability_data)) * realm::form_shot_percent(form) / 100)
         });
-        self.do_shoot_with(time, item_type, 0, angle, att_mult, last_move, data, tempered.as_ref())
+        // a Shiny one's power on top
+        let shot = match shiny::parse(ability_data).filter(|s| s.power != 0) {
+            Some(s) => Some(tempered.unwrap_or_default().shined(s.power, 0, 0)),
+            None => tempered,
+        };
+        self.do_shoot_with(time, item_type, 0, angle, att_mult, last_move, data, shot.as_ref())
     }
 
     /// Shots that come down where they were aimed (an ability with `<ToCursor/>`, the Quiver of

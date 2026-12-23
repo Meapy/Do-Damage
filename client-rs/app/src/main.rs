@@ -34,6 +34,7 @@ mod itemtip;
 mod login;
 mod lute;
 mod forge;
+mod newcomer;
 mod quests;
 mod market;
 mod monument;
@@ -41,7 +42,9 @@ mod particles;
 mod pass;
 mod petlevels;
 mod petfx;
+mod machinesky;
 mod petpen;
+mod keypets;
 mod petals;
 mod pings;
 mod prof;
@@ -51,6 +54,7 @@ mod options;
 mod redraw;
 mod replay;
 mod screens;
+mod shiny;
 mod signs;
 #[allow(dead_code)] // lookups the game screens will use
 mod sky;
@@ -315,6 +319,7 @@ struct App {
     forge: forge::Forge,
     /// The realm's events list at the top left (`events.rs`).
     events: events::EventsPanel,
+    first_steps: newcomer::Panel,
     forge_acts: Vec<forge::Act>,
     /// The vault window: every vault chest's items at once.
     vault: vault::Vault,
@@ -344,6 +349,7 @@ struct App {
     /// server: a Collection request, the Pen Keeper's acts (act, inventory slot).
     collection: collection::Collection,
     pet_pen: petpen::PetPen,
+    key_pets: keypets::KeyPets,
     keeper_acts: Vec<KeeperAct>,
     /// Key bindings, graphics and sound settings, and their window.
     settings: options::Settings,
@@ -422,35 +428,45 @@ fn guild_register_price(world: &bsk_world::World, data: &bsk_data::GameData) -> 
     })
 }
 
-/// What the Collection's and the Pen Keeper's windows ask of the server.
+/// What the Collection's, the Pen Keeper's and the Key & Pet Storage's windows ask of the server.
 #[derive(Debug, Clone)]
 enum KeeperAct {
     Collection,
     PetPen(u8, u8),
     PetFeed(Vec<u8>),
+    KeyPets(keypets::Act),
     /// The Scrying Glass's big view.
     Glass,
 }
 
-fn npc_open(kind: npc::NpcKind, game: &Game, npcs: &mut npc::Npcs, market: &mut market::Market, forge: &mut forge::Forge, forge_acts: &mut Vec<forge::Act>, quests: (&mut quests::Quests, &mut Vec<quests::Act>), pass: (&mut pass::Pass, &mut Vec<pass::Act>), community: (&mut community::Community, &mut Vec<community::Act>), keepers: (&mut collection::Collection, &mut petpen::PetPen, &mut Vec<KeeperAct>), list: Option<&bsk_net::account::CharList>, data: &bsk_data::GameData) -> bool {
+fn npc_open(kind: npc::NpcKind, game: &Game, npcs: &mut npc::Npcs, market: &mut market::Market, forge: &mut forge::Forge, forge_acts: &mut Vec<forge::Act>, quests: (&mut quests::Quests, &mut Vec<quests::Act>), pass: (&mut pass::Pass, &mut Vec<pass::Act>), community: (&mut community::Community, &mut Vec<community::Act>), keepers: (&mut collection::Collection, &mut petpen::PetPen, &mut keypets::KeyPets, &mut Vec<KeeperAct>), list: Option<&bsk_net::account::CharList>, data: &bsk_data::GameData) -> bool {
     use npc::{NpcKind, Prompt, Window};
     let Some(me) = game.world.as_ref().and_then(|w| w.player()) else { return false };
     let window = match kind {
         NpcKind::CharacterChanger => return true,
         NpcKind::Collection => {
-            let (window, _, acts) = keepers;
+            let (window, _, _, acts) = keepers;
             if window.show() {
                 acts.push(KeeperAct::Collection);
             }
             return false;
         }
         NpcKind::PetPen => {
-            let (_, window, acts) = keepers;
+            let (_, window, _, acts) = keepers;
             acts.push(KeeperAct::PetPen(window.show(), 0));
             return false;
         }
+        NpcKind::KeyPetStorage => {
+            let (_, _, window, acts) = keepers;
+            acts.push(KeeperAct::KeyPets(window.show()));
+            return false;
+        }
+        NpcKind::Guide => {
+            quests.1.push(quests::Act::Say("/guide talk"));
+            return false;
+        }
         NpcKind::ScryingGlass => {
-            keepers.2.push(KeeperAct::Glass);
+            keepers.3.push(KeeperAct::Glass);
             return false;
         }
         NpcKind::Market => {
@@ -873,7 +889,7 @@ fn apply_action(game: &mut Game, panel: &hud::Panel, action: hud::Action, now: i
         Action::Button(Button::VisitYes) => game.answer_visit(true),
         Action::Button(Button::VisitNo) => game.answer_visit(false),
         Action::Button(Button::Member(_)) => {}
-        Action::Button(Button::Page(_) | Button::Npc(_) | Button::Quests | Button::Pass | Button::Vault | Button::Zoom(_) | Button::CardTab(_) | Button::Card | Button::DeathFame | Button::History | Button::HistoryBoss(_)) => {}
+        Action::Button(Button::Page(_) | Button::Npc(_) | Button::GuideOff | Button::Quests | Button::Pass | Button::Vault | Button::Zoom(_) | Button::CardTab(_) | Button::Card | Button::DeathFame | Button::History | Button::HistoryBoss(_)) => {}
     }
     None
 }
@@ -1784,6 +1800,7 @@ impl App {
         }
         self.collection.reset();
         self.pet_pen.reset();
+        self.key_pets.reset();
         self.npc_request = None;
         self.keys.clear();
     }
@@ -1846,6 +1863,7 @@ impl App {
         }
         self.collection.reset();
         self.pet_pen.reset();
+        self.key_pets.reset();
         self.npc_request = None;
         self.mouse_down = false;
         self.front.message = why.map(|w| (w, true));
@@ -2475,6 +2493,7 @@ impl App {
             || self.community.open
             || self.collection.open
             || self.pet_pen.open
+            || self.key_pets.open
             || self.npcs.window.is_some()
             || self.chat_input.is_some()
             || self.replay_over_game
@@ -2639,6 +2658,13 @@ impl App {
                 let notches = self.wheel.trunc();
                 self.wheel -= notches;
                 self.collection.scroll(-notches as i32);
+            }
+            _ if self.key_pets.open && matches!(self.phase, Phase::Playing(_)) => {
+                // the Key & Pet Storage too
+                self.wheel += lines;
+                let notches = self.wheel.trunc();
+                self.wheel -= notches;
+                self.key_pets.scroll(-notches as i32);
             }
             _ if self.replay_over_game && matches!(self.phase, Phase::Playing(_)) => {
                 self.wheel += lines;
@@ -2880,6 +2906,13 @@ impl App {
             self.keys.remove(&code);
             return;
         }
+        if self.key_pets.open && matches!(self.phase, Phase::Playing(_)) {
+            if pressed {
+                self.key_pets.key(code, text.as_deref());
+            }
+            self.keys.remove(&code);
+            return;
+        }
         if (self.collection.open || self.pet_pen.open) && matches!(self.phase, Phase::Playing(_)) {
             if pressed {
                 self.collection.key(code);
@@ -3037,6 +3070,7 @@ impl App {
 
     fn frame(&mut self) {
         let now = self.now();
+        shiny::set_time(now);
         let dt = (now - self.last_frame).clamp(0, 200);
         self.last_frame = now;
         self.touch_frame(now);
@@ -3247,6 +3281,7 @@ impl App {
             pet_alpha: self.settings.pet_alpha,
             damage_numbers: self.settings.damage_numbers,
             others_damage: self.settings.others_damage,
+            adventurers: self.settings.adventurers,
         };
         if matches!(self.phase, Phase::Menu) {
             // The crosshair is only for the game: however it was left (a death, a disconnect,
@@ -3420,6 +3455,7 @@ impl App {
                 self.community.open = false;
                 self.collection.open = false;
                 self.pet_pen.open = false;
+                self.key_pets.open = false;
                 self.options_ui.open = false;
             }
         }
@@ -3461,6 +3497,7 @@ impl App {
                 self.vault.open = false;
                 self.collection.open = false;
                 self.pet_pen.open = false;
+                self.key_pets.open = false;
                 if game.grave.as_ref().is_some_and(|g| g.leaving_at.is_some()) {
                     self.game_menu = false;
                     self.chat_input = None;
@@ -3555,7 +3592,7 @@ impl App {
                         Some(hud::Interact { id, kind: hud::InteractKind::Portal, .. }) => game.enter_portal(id, data),
                         Some(hud::Interact { id, kind: hud::InteractKind::Shop { .. }, .. }) => game.buy(id, None),
                         Some(hud::Interact { kind: hud::InteractKind::Npc { kind, .. }, .. }) => {
-                            to_chars |= npc_open(kind, game, &mut self.npcs, &mut self.market, &mut self.forge, &mut self.forge_acts, (&mut self.quests, &mut self.quest_acts), (&mut self.pass, &mut self.pass_acts), (&mut self.community, &mut self.community_acts), (&mut self.collection, &mut self.pet_pen, &mut self.keeper_acts), self.front.list.as_ref(), data);
+                            to_chars |= npc_open(kind, game, &mut self.npcs, &mut self.market, &mut self.forge, &mut self.forge_acts, (&mut self.quests, &mut self.quest_acts), (&mut self.pass, &mut self.pass_acts), (&mut self.community, &mut self.community_acts), (&mut self.collection, &mut self.pet_pen, &mut self.key_pets, &mut self.keeper_acts), self.front.list.as_ref(), data);
                             self.keys.clear();
                         }
                         _ => {}
@@ -3650,7 +3687,7 @@ impl App {
                 if let Some(arg) = self.npc_test.take_if(|c| c != "Vault") {
                     let (class, tab) = arg.split_once(':').unwrap_or((arg.as_str(), ""));
                     if let Some(kind) = npc::NpcKind::of_class(class) {
-                        to_chars |= npc_open(kind, game, &mut self.npcs, &mut self.market, &mut self.forge, &mut self.forge_acts, (&mut self.quests, &mut self.quest_acts), (&mut self.pass, &mut self.pass_acts), (&mut self.community, &mut self.community_acts), (&mut self.collection, &mut self.pet_pen, &mut self.keeper_acts), self.front.list.as_ref(), data);
+                        to_chars |= npc_open(kind, game, &mut self.npcs, &mut self.market, &mut self.forge, &mut self.forge_acts, (&mut self.quests, &mut self.quest_acts), (&mut self.pass, &mut self.pass_acts), (&mut self.community, &mut self.community_acts), (&mut self.collection, &mut self.pet_pen, &mut self.key_pets, &mut self.keeper_acts), self.front.list.as_ref(), data);
                         if kind == npc::NpcKind::Market && !tab.is_empty() {
                             self.market.open_tab(tab);
                         }
@@ -3903,6 +3940,21 @@ impl App {
                 }
                 self.mouse_down = false;
             }
+            if self.key_pets.open {
+                // --type: into its search
+                if let Some(t) = self.type_text.take() {
+                    self.key_pets.key(KeyCode::KeyA, Some(&t));
+                }
+                for (down, pos) in std::mem::take(&mut self.clicks) {
+                    if down {
+                        self.keeper_acts.extend(self.key_pets.click(pos).map(KeeperAct::KeyPets));
+                    }
+                }
+                self.mouse_down = false;
+            }
+            if let Some(k) = game.key_pets.take() {
+                self.key_pets.answer(k);
+            }
             if let Some(c) = game.collection.take() {
                 self.collection.contents(c, data);
             }
@@ -3936,6 +3988,7 @@ impl App {
                     KeeperAct::Collection => game.collection_request(),
                     KeeperAct::PetPen(action, slot) => game.pet_pen(action, slot),
                     KeeperAct::PetFeed(slots) => game.pet_feed(slots),
+                    KeeperAct::KeyPets(act) => game.key_pets_act(act),
                     KeeperAct::Glass => self.glass.show(),
                 }
             }
@@ -4088,6 +4141,19 @@ impl App {
                             self.mouse_down = false;
                             continue;
                         }
+                        // a new account's First Steps: fold, or do the step
+                        if let Some(act) = self.first_steps.click(pos) {
+                            match act {
+                                newcomer::Act::Fold => {
+                                    self.settings.first_steps_folded = !self.settings.first_steps_folded;
+                                    self.settings.save();
+                                }
+                                newcomer::Act::Nexus => game.escape(),
+                                newcomer::Act::Say(command) => game.say(command),
+                            }
+                            self.mouse_down = false;
+                            continue;
+                        }
                         // a waystone on the minimap: teleport there
                         let waystone = p.minimap().and_then(|mini| events::minimap_click(lay.s, &mini, game.realm_events.as_ref(), pos));
                         if let Some(id) = waystone {
@@ -4190,8 +4256,12 @@ impl App {
                         continue;
                     }
                     if let hud::Action::Button(hud::Button::Npc(kind)) = action {
-                        to_chars |= npc_open(kind, game, &mut self.npcs, &mut self.market, &mut self.forge, &mut self.forge_acts, (&mut self.quests, &mut self.quest_acts), (&mut self.pass, &mut self.pass_acts), (&mut self.community, &mut self.community_acts), (&mut self.collection, &mut self.pet_pen, &mut self.keeper_acts), self.front.list.as_ref(), data);
+                        to_chars |= npc_open(kind, game, &mut self.npcs, &mut self.market, &mut self.forge, &mut self.forge_acts, (&mut self.quests, &mut self.quest_acts), (&mut self.pass, &mut self.pass_acts), (&mut self.community, &mut self.community_acts), (&mut self.collection, &mut self.pet_pen, &mut self.key_pets, &mut self.keeper_acts), self.front.list.as_ref(), data);
                         self.keys.clear();
+                        continue;
+                    }
+                    if let hud::Action::Button(hud::Button::GuideOff) = action {
+                        game.say("/guide off");
                         continue;
                     }
                     if let Some(line) = apply_action(game, p, action, now, data) {
@@ -4237,6 +4307,11 @@ impl App {
             prof::mark("pre");
             game.linger = self.settings.linger;
             game.set_guide(self.settings.dungeon_guide);
+            game.adventurers = self.settings.adventurers;
+            let nexus_key = self.settings.key(options::Bind::Nexus).filter(|_| !self.touch.on).map_or(String::new(), |k| options::key_label(Some(k)));
+            game.nexus_key.clone_from(&nexus_key);
+            self.quests.nexus_key = nexus_key;
+            self.quests.guided = game.first_guide.as_ref().filter(|g| g.on).map(|g| !g.off);
             game.poll(now, data);
             prof::mark("poll");
             if reset_angle {
@@ -4522,6 +4597,27 @@ impl App {
                             }
                             None => self.events.hide(),
                         }
+                        // a new account's First Steps, only their header beside the quest's boss
+                        match self.quests.first_steps().filter(|_| !game.haunting()) {
+                            Some(steps) => {
+                                let folded = self.settings.first_steps_folded || near;
+                                let guide = game.first_guide.as_ref();
+                                let me = world.player();
+                                let int = |id: u8| me.and_then(|m| m.stat_int(id)).unwrap_or(0);
+                                let here = newcomer::Here {
+                                    map: game.map_name(),
+                                    level: int(hud::stat::LEVEL),
+                                    low: int(hud::stat::HP) * 5 < int(hud::stat::MAX_HP) * 2,
+                                    guide: guide.filter(|g| g.who != 255).map(|g| g.who),
+                                    nexus_key: &game.nexus_key,
+                                };
+                                y = self.first_steps.draw(&mut ui, &lay, y, folded, steps, here, mouse) + 4.0 * lay.s;
+                                if let Some(g) = guide {
+                                    newcomer::draw_guide(&mut ui, &lay, world, &camera, g, now);
+                                }
+                            }
+                            None => self.first_steps.hide(),
+                        }
                         self.hud.history_y = hud::draw_history_and_keys(&mut ui, &lay, y, &game.keys, &game.boss_history, &self.hud, mouse);
                         prof::mark("quest");
                     }
@@ -4549,6 +4645,7 @@ impl App {
                         self.hud.pass_key = options::key_label(self.settings.key(options::Bind::Pass));
                         self.pass.key = self.hud.pass_key.clone();
                         self.hud.in_vault = vault::is_vault(game.map_name());
+                        self.hud.hide_adventurers = !self.settings.adventurers;
                         self.hud.interact_key = self.settings.key(options::Bind::Interact).map_or(String::new(), |k| options::key_label(Some(k)));
                         self.hud.tabs_key = self.settings.key(options::Bind::SwitchTabs).map_or(String::new(), |k| options::key_label(Some(k)));
                         self.hud.potion_keys = [
@@ -4560,7 +4657,7 @@ impl App {
                         if let Some(mini) = p.minimap() {
                             events::draw_minimap_marks(&mut ui, lay.mini_s(), &mini, game.realm_events.as_ref(), mouse);
                             events::draw_nexus_places(&mut ui, lay.mini_s(), &mini, &game.nexus_places, mouse);
-                            hud::draw_minimap_top(&mut ui, &lay, world, game.camera_angle, &mini, game.quest);
+                            hud::draw_minimap_top(&mut ui, &lay, world, p, game.camera_angle, &mini, game.quest);
                             game.pings.draw_minimap(&mut ui, &mini, lay.mini_s(), self.settings.pings_from, now);
                         }
                         prof::mark("panel");
@@ -4718,6 +4815,7 @@ impl App {
                 self.community.draw(&mut ui, &lay, world.player(), mouse, now);
                 self.collection.draw(&mut ui, &lay, world.player(), mouse, now);
                 self.pet_pen.draw(&mut ui, &lay, world.player(), mouse);
+                self.key_pets.draw(&mut ui, &lay, world.player(), mouse, now);
                 self.glass.draw_big(&mut ui, &lay, show, &game.chat, world.player().and_then(|p| p.name()).unwrap_or(""), world.player(), mouse, now);
                 if game.dying.is_none() {
                     let below = self.quests.toasts_end(&lay);
@@ -4753,6 +4851,7 @@ impl App {
             && !self.gold_sale.on(mouse)
             && !self.collection.open
             && !self.pet_pen.open
+            && !self.key_pets.open
             && self.npcs.window.is_none()
             && self.hud.drag.is_none()
             && !self.pings.wheel_open(mouse, lay.s, now)
@@ -4762,9 +4861,9 @@ impl App {
             crosshair::draw(renderer, (mouse.0 as f32, mouse.1 as f32), lay.s.max(0.75) * look.size, look);
         }
         hide_pointer(&self.window, &mut self.cursor_hidden, crosshair, "game");
-        if let Phase::Playing(Game { white_bag_at: Some(at), .. }) = &self.phase {
+        if let Phase::Playing(Game { white_bag_at: Some((at, shiny)), .. }) = &self.phase {
             let (_, h) = renderer.size();
-            whitebag::draw(renderer, [0.0, 0.0, lay.column()[0], h as f32], lay.s, now - at);
+            whitebag::draw(renderer, [0.0, 0.0, lay.column()[0], h as f32], lay.s, now - at, *shiny);
         }
         if let Phase::Playing(Game { dying: Some(d), .. }) = &self.phase {
             let (w, h) = renderer.size();
@@ -5323,6 +5422,7 @@ fn main() {
         market: Default::default(),
         forge: Default::default(),
         events: Default::default(),
+        first_steps: Default::default(),
         quests: Default::default(),
         quest_acts: Vec::new(),
         pass: Default::default(),
@@ -5334,6 +5434,7 @@ fn main() {
         gold_sale: Default::default(),
         collection: Default::default(),
         pet_pen: Default::default(),
+        key_pets: Default::default(),
         keeper_acts: Vec::new(),
         forge_acts: Vec::new(),
         vault: Default::default(),

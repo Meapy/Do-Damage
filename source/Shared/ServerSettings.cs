@@ -10,6 +10,9 @@ namespace Shared
         public double lootEvent { get; set; } = 0; // .5 gives 50%
         public double expEvent { get; set; } = 0;
         public double wkndBoost { get; set; } = 0.30;
+        // The chance an untiered item a monster drops is Shiny (Shared/resources/ShinyRolls.cs), .025 is
+        // 1 in 40. 0: none drop; those found stay as they are.
+        public double shinyChance { get; set; } = 0;
         // A damage event: the enemies named (object ids) deal this much less damage, .2 is 20%
         // (WorldServer/core/DamageEvent.cs). 0: none.
         public double damageEvent { get; set; } = 0;
@@ -58,6 +61,9 @@ namespace Shared
         // Timed events, each with its name, start, end and effects (Shared/resources/ServerEvents.cs),
         // such as Halloween Sweet Treats' doubled potion drops. Each runs only between its dates.
         public resources.ServerEvent[] events { get; set; } = new resources.ServerEvent[] { };
+        // The Lantern Company, the NPC adventurers who walk about the Nexus and Realm 2 and guide new
+        // players (WorldServer/core/adventurers); an admin's /company off does it until a restart.
+        public bool adventurers { get; set; } = true;
         public int[] whitelist { get; set; } = new int[] { };
         // A player who stands still in the Nexus this long is saved and sent back to the
         // character list (Shared/NexusAfk.cs); admins are exempt. 0: never.

@@ -1774,6 +1774,62 @@
 		</Texture>
 		<AngleCorrection>1</AngleCorrection>
 	</Object>
+	<Object type="0x5866" id="Enthroned Sword Rift">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>enthronedItems8x8</File>
+			<Index>0x0e</Index>
+		</Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x5867" id="Enthroned Wand Rift">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>enthronedItems8x8</File>
+			<Index>0x0f</Index>
+		</Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x5868" id="Enthroned Bow Rift">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>enthronedItems8x8</File>
+			<Index>0x10</Index>
+		</Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x5869" id="Enthroned Dagger Rift">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>enthronedItems8x8</File>
+			<Index>0x11</Index>
+		</Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x586a" id="Enthroned Staff Rift">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>enthronedItems8x8</File>
+			<Index>0x12</Index>
+		</Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x586b" id="Enthroned Katana Rift">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>enthronedItems8x8</File>
+			<Index>0x13</Index>
+		</Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
+	<Object type="0x586c" id="Enthroned Dual Blades Rift">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>enthronedItems8x8</File>
+			<Index>0x14</Index>
+		</Texture>
+		<AngleCorrection>1</AngleCorrection>
+	</Object>
 	<Object type="0x5850" id="Enthroned Sword">
 		<Class>Equipment</Class>
 		<Item/>
@@ -1799,7 +1855,7 @@
 			<MultiHit/>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Enthroned Rift</ObjectId>
+			<ObjectId>Enthroned Sword Rift</ObjectId>
 			<Speed>100</Speed>
 			<MinDamage>333</MinDamage>
 			<MaxDamage>358</MaxDamage>
@@ -1839,7 +1895,7 @@
 			<LifetimeMS>400</LifetimeMS>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Enthroned Rift</ObjectId>
+			<ObjectId>Enthroned Dagger Rift</ObjectId>
 			<Speed>150</Speed>
 			<MinDamage>184</MinDamage>
 			<MaxDamage>265</MaxDamage>
@@ -1880,7 +1936,7 @@
 			<MultiHit/>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Enthroned Rift</ObjectId>
+			<ObjectId>Enthroned Bow Rift</ObjectId>
 			<Speed>160</Speed>
 			<MinDamage>102</MinDamage>
 			<MaxDamage>110</MaxDamage>
@@ -1923,7 +1979,7 @@
 			<MultiHit/>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Enthroned Rift</ObjectId>
+			<ObjectId>Enthroned Wand Rift</ObjectId>
 			<Speed>200</Speed>
 			<LifetimeMS>400</LifetimeMS>
 			<MinDamage>213</MinDamage>
@@ -1964,7 +2020,7 @@
 			<MultiHit/>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Enthroned Rift</ObjectId>
+			<ObjectId>Enthroned Katana Rift</ObjectId>
 			<Speed>150</Speed>
 			<LifetimeMS>350</LifetimeMS>
 			<MinDamage>243</MinDamage>
@@ -2006,7 +2062,7 @@
 			<ArmorPiercing/>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Enthroned Rift</ObjectId>
+			<ObjectId>Enthroned Dual Blades Rift</ObjectId>
 			<Speed>200</Speed>
 			<MinDamage>205</MinDamage>
 			<MaxDamage>259</MaxDamage>
@@ -2089,7 +2145,7 @@
 			<Frequency>2</Frequency>
 		</Projectile>
 		<Projectile id="1">
-			<ObjectId>Enthroned Rift</ObjectId>
+			<ObjectId>Enthroned Staff Rift</ObjectId>
 			<Speed>180</Speed>
 			<MinDamage>100</MinDamage>
 			<MaxDamage>135</MaxDamage>

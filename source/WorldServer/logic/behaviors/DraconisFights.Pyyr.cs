@@ -86,7 +86,7 @@ namespace WorldServer.logic.behaviors
                 state = o;
             }
             Entity centre = o.OnPlayer ? host.GetNearestEntity(LodFight.RoomReach, null) as Player : w.CurrentDragon;
-            if (centre == null || centre.World != w) return;
+            if (!w.Here(centre)) return;
             double radius = o.OnPlayer ? 4 : 5;
             if (double.IsNaN(o.Angle)) o.Angle = Math.Atan2(host.Y - centre.Y, host.X - centre.X);
             o.Angle += o.DegPerSec * Math.PI / 180 * time.ElapsedMsDelta / 1000.0;

@@ -79,6 +79,17 @@ namespace WorldServer.networking.packets.outgoing.quests
         public List<QuestReward> Rewards = new List<QuestReward>();
     }
 
+    // One of a new account's First Steps (QuestData.Newcomer); the client has its own words, in
+    // its language, for the ids it knows.
+    public sealed class NewcomerStepInfo
+    {
+        public string Id;
+        public string Title;
+        public string Text;
+        public int Goal;
+        public List<QuestReward> Rewards = new List<QuestReward>();
+    }
+
     // Everything the quest window shows (QuestTracker.BuildData), after QUESTS_REQUEST, a claim,
     // or a reset: the time, the rank and its colours, each period's reset and bonus, the quests,
     // the daily reward track, the achievements and the gifts open now, and the Customize window's
@@ -117,6 +128,14 @@ namespace WorldServer.networking.packets.outgoing.quests
         // after it (older clients stop before it): every ended season's glow, its colour, and
         // whether the account came first in it (glow source LookChoice.GlowArenaOf(season))
         public List<(byte Season, int Color, bool Held)> ArenaGlows = new List<(byte, int, bool)>();
+
+        // after them (older clients stop before it): the First Steps while the account is on them
+        // (else none), which one it's at, that one's progress, and whether the rewards wait until
+        // the player registers (a guest)
+        public List<NewcomerStepInfo> Newcomer = new List<NewcomerStepInfo>();
+        public byte NewcomerAt;
+        public int NewcomerProgress;
+        public bool NewcomerHeld;
 
         public override MessageId MessageId => MessageId.QUESTS_DATA;
 
@@ -204,6 +223,18 @@ namespace WorldServer.networking.packets.outgoing.quests
                 wtr.Write(color);
                 wtr.Write(held);
             }
+            wtr.Write((byte)Newcomer.Count);
+            foreach (var q in Newcomer)
+            {
+                wtr.WriteUTF16(q.Id);
+                wtr.WriteUTF16(q.Title);
+                wtr.WriteUTF16(q.Text);
+                wtr.Write(q.Goal);
+                QuestReward.WriteList(wtr, q.Rewards);
+            }
+            wtr.Write(NewcomerAt);
+            wtr.Write(NewcomerProgress);
+            wtr.Write(NewcomerHeld);
         }
     }
 }

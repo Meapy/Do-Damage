@@ -33,6 +33,9 @@ the Arena island. Talk to him to:
 
 ## Where to get one
 
+Your first can be a **lantern of your own**, for finishing your
+[First Steps](getting-started.html#your-first-steps) as a new player.
+
 Pets drop in white bags from the monster they belong with, and some are sold in the Nexus Bazaar or
 come from the [Realm Pass](realm-pass.html). The biggest are the Lil' Oryxes and the boss pets: the
 Black Between's three bosses, the Frozen Court and the

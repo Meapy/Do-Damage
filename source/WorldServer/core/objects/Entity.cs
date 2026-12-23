@@ -391,7 +391,7 @@ namespace WorldServer.core.objects
             _spawnPoint ??= new Position(X, Y);
         }
 
-        public void OnChatTextReceived(Player player, string text)
+        public virtual void OnChatTextReceived(Player player, string text)
         {
             // ChatEvent behaviours of monsters ported from Doomed Realms
             WorldServer.logic.doomed.DoomedRuntime.OnChat(this, player, text, default);

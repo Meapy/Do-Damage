@@ -24,7 +24,7 @@ namespace WorldServer.core.commands
                 var parts = (args ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
                 if (tracker == null || parts.Length == 0)
                 {
-                    player.SendInfo("Usage: /questadmin time <hours> | add <event> [amount] [god boss oryx cube realmEvent elder group d=<difficulty> value=<n> name=<name>] | done | reset");
+                    player.SendInfo("Usage: /questadmin time <hours> | add <event> [amount] [god boss oryx cube realmEvent elder group d=<difficulty> value=<n> name=<name>] | done | step | reset");
                     return true;
                 }
                 switch (parts[0].ToLowerInvariant())
@@ -74,9 +74,18 @@ namespace WorldServer.core.commands
                             tracker.SendData();
                         player.SendInfo("Every quest you have is done.");
                         break;
+                    case "step":
+                        // finishes the current First Step (reset starts them again)
+                        if (tracker.Book.NewcomerStep is not { } step)
+                        {
+                            player.SendInfo("You have no First Steps left: /questadmin reset starts them again.");
+                            break;
+                        }
+                        tracker.Book.State.Newcomer.Progress = step.Goal;
+                        break;
                     case "reset":
                         tracker.ResetState();
-                        player.SendInfo("Your quests, daily rewards and achievements start afresh.");
+                        player.SendInfo("Your quests, daily rewards, achievements and First Steps start afresh.");
                         break;
                     default:
                         return false;

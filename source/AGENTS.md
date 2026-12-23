@@ -44,7 +44,8 @@ dotnet test source\Tests                                                        
 - **A real death on a test stack:** a `/spawn`ed monster's kill is a "got rekt" (a gravestone, no
   death record, no replay). Set the character's health low on the copy
   (`redis-cli -p <port> hset char.1.<id> hp 1`) and send the bot to the Godlands
-  (`--fight --say "/godlands"`): it dies within 30 s.
+  (`--fight --say "/godlands"`): it dies within 30 s, unless its pet or ring heals it (a maxed test
+  character standing there outlived three tries).
 - **What a player may shoot or wear needs an ordinary account:** Tester is an admin, who may fire
   from any slot and skips the rate, bullet id and slot checks. Register another on the stack's
   account server (`/account/register`: `guid`, `newGuid`, `newPassword`, `name`). Swapping while
@@ -57,6 +58,13 @@ dotnet test source\Tests                                                        
   Misc, Apotheosis; corruption's damage, range, rate, stats) from a file with
   `redis-cli -p <port> -x hset char.<account>.<char> datas < file`. The Enchanter picks only
   Enthroned gear: a starter weapon shows its ring there but can't be picked.
+- **Shiny items on a test stack:** `/shiny weapon` (or `ability`, `armor`, `ring`, a slot 1-16)
+  rolls the one there, `/shiny off` undoes it. For real drops set `shinyChance` to 1 in
+  `build/iso<N>/ws/wServer.json`, then `iso_stack.py --slot N start --no-build` (a build copies the
+  repository's 0 back), and `/spawn 8 Arachna the Spider Queen` in a `/vault`: she drops untiered
+  items at 20%. Whether shots are refused needs an ordinary account (above), or `hdel account.1
+  admin` and `rank` 0 on the copy. The Arena's, the Duat's and the realms' loot all go through
+  `ShinyDrops.Roll`; loot that builds its own bag must call it too.
 - **`/empower` where the boss's helpers still stand** runs its Elder fight as if it had just
   started: in the Elder Inner Sanctum the Empowered Esben takes the crosses' path, since the
   generator is there. Raise a boss in a `/vault` to see what its real revival does (Esben's Risen
@@ -162,6 +170,13 @@ dotnet test source\Tests                                                        
   The ground under its seals (`EH Secret Floor`) is NoWalk, so a reach test walks it only with
   the seals broken. A floor object only protects from ground damage when its XML is `Static`:
   the server checks the tile's object and the Rust client only counts static ones.
+- **The Lair of Draconis** (`/dungeon Lair of Draconis`): `/god`, `/lod` (twice, while the Altar speaks),
+  `/lod pyyr` (counts it slain, for a later room), `/lod fight limoz`, `/lod go`, `/lod hp 0.9` wakes
+  the dragon, and `/lod` alone says its health and phase. `/lod hp` also jumps past what ends a phase
+  otherwise (shields, shards), so it hid that Limoz's first never ended: let such phases end by
+  themselves once. Smite shards and shields with a few thousand, not 99999: a second smite takes the
+  dragon with it. The stack's pet kills Feargus some 10 s into his last phase: with `/lod limoz` first,
+  shoot the miasma within that.
 - **Boss fights in the vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers (by object id, or
   part of one: a display name that isn't, such as `Mushroom Berserker` for `GC Mushroom Charger
   Leader`, says "Unknown entity!"), then
@@ -321,7 +336,22 @@ dotnet test source\Tests                                                        
   `Shared/resources/data/quests.json`; the game side is `core/quests/QuestTracker.cs`, one per
   player, fed through `Player.Quests.Event`. State is the `progress` field of `account.<id>`
   (JSON), saved on leaving; claims save before paying. Admins test with `/questadmin time <hours>`,
-  `add <event> [n] [flags]`, `done`, `reset`.
+  `add <event> [n] [flags]`, `done`, `reset`. A new account's First Steps (`newcomer` in
+  `quests.json`, `QuestTracker.TickNewcomer`) start again with `reset`; `step` finishes the
+  current one. A test stack puts every character at level 20, which ends them (nor does `/gear` give
+  anything): test them with `iso_stack.py start --no-max` and a guest, made admin in the stack's
+  Redis (`admin` is one byte, `rank` 6) for `/questadmin`. The client has its own words for them
+  (`newcomer.rs`): a test compares the two.
+- **The Lantern Company** (`core/adventurers/`): numbers and rules in `CompanyRules` and
+  `GuideRules` (`CompanyTests`), nothing tunable elsewhere. Shared moves (following,
+  teleporting, fighting, helping) are in `Party`, the realm's in `RealmCompany`, a dungeon's in `Band`.
+  `/company here` brings the realm's party to you for 20 s, `/company status` says where each is, at
+  which monster and in which dungeon. With the bot: `/realm2 next` then `/realm2 last` for an event;
+  `/spawn Undead Lair Portal` with `--enter`, or `/dungeon <name>`, for a dungeon; `--fight` there, as they
+  shoot only what a player has hit, or its kind. Say `/god` again after every world change. `/help` in
+  the realm has a minute's cooldown for the whole party, so a second run on the same stack may meet it. The Nexus and the realm tick on different threads: only `Company` is shared, under its lock.
+  In the guides' Elder Sprite World, which is laid out afresh each visit, `/tq Elder Limon the Sprite
+  God Remains` finds the remains; `/smite` does nothing to him while he rises (about 20 s).
 - **The Realm Pass:** rules in `Shared/pass/` (`PassBookTests`), everything tunable in
   `Shared/resources/data/pass.json` (its `_about`); the game side is `core/pass/PassTracker.cs`,
   fed by the same hooks as the quests. State is the `pass` field of `account.<id>` (JSON), saved

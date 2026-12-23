@@ -17,7 +17,8 @@ pub mod boxes {
         /// Where it is on the screen (renderer pixels).
         pub rect: [f32; 4],
         pub text: String,
-        pub password: bool,
+        /// What's typed is hidden (a password), so the keyboard hides it too.
+        pub masked: bool,
         /// It takes the keys now (the chat being typed, an NPC asking a name): the keyboard
         /// opens for it by itself; the others open it when tapped.
         pub typing: bool,
@@ -36,10 +37,10 @@ pub mod boxes {
     }
 
     /// A text box drawn this frame.
-    pub fn shown(rect: [f32; 4], text: &str, password: bool, typing: bool) {
+    pub fn shown(rect: [f32; 4], text: &str, masked: bool, typing: bool) {
         let dy = OFFSET.with(|o| o.get());
         let rect = [rect[0], rect[1] + dy, rect[2], rect[3]];
-        SHOWN.with(|s| s.borrow_mut().push(TextBox { rect, text: text.to_owned(), password, typing }));
+        SHOWN.with(|s| s.borrow_mut().push(TextBox { rect, text: text.to_owned(), masked, typing }));
     }
 
     /// The frame's text boxes, kept as the last frame's.

@@ -77,9 +77,6 @@ namespace WorldServer.core.worlds.impl
         private const float CHILD_SPEED = 2.6f;
         private const float TALK_RANGE = 3.5f;
         private const float HEAR_RANGE = 14f;       // players this near see the balloons
-        // on stacked floors, how much higher or lower the next square of a path may be (a bridge's
-        // deck rises a quarter of a tile a square)
-        private const float STEP_UP = 0.5f;
 
         // what villagers say to each other: a line, and the answer
         private static readonly (string, string)[] Talk =
@@ -141,7 +138,13 @@ namespace WorldServer.core.worlds.impl
         private Entity _smith;
         private float _smithTalk = 8f;
 
-        public NexusVillagers(World world) => _world = world;
+        private readonly WalkPaths _paths;
+
+        public NexusVillagers(World world)
+        {
+            _world = world;
+            _paths = new WalkPaths(world);
+        }
 
         private bool Stacked => _world.Levels != null;
 
@@ -273,42 +276,9 @@ namespace WorldServer.core.worlds.impl
             }
         }
 
-        // a step to (x, y), on stacked floors at the height of the ground there
-        private void MoveTo(Entity e, float x, float y)
-        {
-            e.Move(x, y);
-            if (Stacked)
-                e.Z = _world.SurfaceZ(x, y, e.Z);
-        }
-
         private void Step(Walker w, float dt)
         {
-            var left = w.Speed * dt;
-            var (x, y) = (w.Entity.X, w.Entity.Y);
-            while (left > 0 && w.Path.Count > 0)
-            {
-                var next = w.Path[0];
-                var d = Dist((x, y), next);
-                // half a square at most, so after a long tick it still takes every step of a
-                // bridge's deck: a height skipped leaves it on no floor at all
-                var step = Math.Min(left, 0.5f);
-                if (d <= step)
-                {
-                    (x, y) = next;
-                    left -= d;
-                    w.Path.RemoveAt(0);
-                }
-                else
-                {
-                    x += (next.X - x) / d * step;
-                    y += (next.Y - y) / d * step;
-                    left -= step;
-                }
-                // up or down a bridge's deck as it goes
-                if (Stacked)
-                    w.Entity.Z = _world.SurfaceZ(x, y, w.Entity.Z);
-            }
-            MoveTo(w.Entity, x, y);
+            _paths.Step(w.Entity, w.Path, w.Speed * dt);
             if (w.Path.Count == 0)
             {
                 w.Wait = 6f + (float)Random.Shared.NextDouble() * 14f;
@@ -330,7 +300,7 @@ namespace WorldServer.core.worlds.impl
             if (d < 0.35f)
                 return;
             var step = Math.Min(d, w.Speed * 1.15f * dt);
-            MoveTo(w.Entity, x + (goal.X - x) / d * step, y + (goal.Y - y) / d * step);
+            _paths.MoveTo(w.Entity, x + (goal.X - x) / d * step, y + (goal.Y - y) / d * step);
         }
 
         // a free walkable tile within an area, on its floor
@@ -342,7 +312,7 @@ namespace WorldServer.core.worlds.impl
                 var a = Random.Shared.NextDouble() * Math.PI * 2;
                 var d = Random.Shared.NextDouble() * r;
                 var (tx, ty) = ((int)(x + Math.Cos(a) * d), (int)(y + Math.Sin(a) * d));
-                if (LevelOf(tx, ty, z) is int level && Walkable(tx, ty, level))
+                if (_paths.LevelOf(tx, ty, z) is int level && _paths.Walkable(tx, ty, level))
                     return (tx + 0.5f, ty + 0.5f);
             }
             return (x, y);
@@ -351,14 +321,14 @@ namespace WorldServer.core.worlds.impl
         private void SetOff(Walker w)
         {
             var from = ((int)w.Entity.X, (int)w.Entity.Y);
-            var fromLevel = LevelOf(from.Item1, from.Item2, w.Entity.Z) ?? NearestLevel(from.Item1, from.Item2, w.Entity.Z);
+            var fromLevel = _paths.LevelOf(from.Item1, from.Item2, w.Entity.Z) ?? _paths.NearestLevel(from.Item1, from.Item2, w.Entity.Z);
             if (w.Area.HasValue)
             {
                 // a short stroll somewhere else on its own ground, then a long wait, so players
                 // can catch the changers
                 var (tx, ty) = Near(w.Area.Value);
-                var toLevel = LevelOf((int)tx, (int)ty, w.Area.Value.Z) ?? fromLevel;
-                var stroll = (int)tx == from.Item1 && (int)ty == from.Item2 ? null : FindPath(from, fromLevel, ((int)tx, (int)ty), toLevel);
+                var toLevel = _paths.LevelOf((int)tx, (int)ty, w.Area.Value.Z) ?? fromLevel;
+                var stroll = (int)tx == from.Item1 && (int)ty == from.Item2 ? null : _paths.Find(from, fromLevel, ((int)tx, (int)ty), toLevel);
                 w.Path = stroll ?? new List<(float X, float Y)>();
                 w.Wait = w.Chats ? 6f : 5f + (float)Random.Shared.NextDouble() * (w.Speed < 1.5f ? 10f : 4f);
                 w.Talked = false;
@@ -374,7 +344,7 @@ namespace WorldServer.core.worlds.impl
                 return;
             }
             var to = choices[Random.Shared.Next(choices.Count)];
-            var path = FindPath(from, fromLevel, (to.X, to.Y), LevelOf(to.X, to.Y, to.Z) ?? 0);
+            var path = _paths.Find(from, fromLevel, (to.X, to.Y), _paths.LevelOf(to.X, to.Y, to.Z) ?? 0);
             if (path == null)
             {
                 w.Wait = 5f;
@@ -439,104 +409,6 @@ namespace WorldServer.core.worlds.impl
             foreach (var p in _world.Players.Values)
                 if (p.SqDistTo(speaker) <= HEAR_RANGE * HEAR_RANGE)
                     p.Client.SendPacket(new Text { Name = "#" + speaker.ObjectDesc.DisplayName, ObjectId = speaker.Id, NumStars = -1, BubbleTime = 4, Recipient = "*Bubble*", Txt = text });
-        }
-
-        // Breadth-first over the walkable squares, not through water nor anything standing; the
-        // path is then cut to the turns that matter (the square middles between straight runs). On
-        // stacked floors a square is on a floor, and the next may be on another where the ground
-        // meets it within STEP_UP (a bridge's end), so paths cross the bridges between the islands.
-        private List<(float X, float Y)> FindPath((int X, int Y) from, int fromLevel, (int X, int Y) to, int toLevel)
-        {
-            var start = (from.X, from.Y, fromLevel);
-            var goal = (to.X, to.Y, toLevel);
-            var prev = new Dictionary<(int X, int Y, int L), (int X, int Y, int L)> { [start] = start };
-            var queue = new Queue<(int X, int Y, int L)>();
-            queue.Enqueue(start);
-            var dirs = new[] { (1, 0), (-1, 0), (0, 1), (0, -1) };
-            var levels = Stacked ? _world.Levels.Count : 1;
-            while (queue.Count > 0 && prev.Count < 9000)
-            {
-                var c = queue.Dequeue();
-                if (c == goal)
-                    break;
-                // (no ground where it starts: nowhere to go, rather than an error every tick, which
-                // stopped the whole Nexus)
-                if (Surface(c.X, c.Y, c.L) is not float here)
-                    continue;
-                foreach (var (dx, dy) in dirs)
-                    for (var l = 0; l < levels; l++)
-                    {
-                        var n = (c.X + dx, c.Y + dy, l);
-                        if (prev.ContainsKey(n) || !Walkable(n.Item1, n.Item2, l))
-                            continue;
-                        if (Stacked && (Surface(n.Item1, n.Item2, l) is not float s || MathF.Abs(s - here) > STEP_UP))
-                            continue;
-                        prev[n] = c;
-                        queue.Enqueue(n);
-                    }
-            }
-            if (!prev.ContainsKey(goal))
-                return null;
-            var tiles = new List<(int X, int Y, int L)>();
-            for (var c = goal; c != start; c = prev[c])
-                tiles.Add(c);
-            tiles.Reverse();
-            var path = new List<(float X, float Y)>();
-            for (var i = 0; i < tiles.Count; i++)
-            {
-                var last = i == tiles.Count - 1;
-                if (!last)
-                {
-                    var a = i == 0 ? start : tiles[i - 1];
-                    var b = tiles[i + 1];
-                    if (b.X - tiles[i].X == tiles[i].X - a.X && b.Y - tiles[i].Y == tiles[i].Y - a.Y)
-                        continue;   // still going straight
-                }
-                path.Add((tiles[i].X + 0.5f, tiles[i].Y + 0.5f));
-            }
-            return path;
-        }
-
-        // the ground's height on a floor (0 on a flat map), or null where it has none
-        private float? Surface(int x, int y, int level) => Stacked ? _world.FloorZ(level, x, y) : 0f;
-
-        // the floor at (x, y) whose ground is within reach of height z, or null (0 on a flat map)
-        private int? LevelOf(int x, int y, float z)
-        {
-            if (!Stacked)
-                return 0;
-            var level = _world.LevelAt(x, y, z);
-            return level < 0 ? null : level;
-        }
-
-        // the floor with ground at (x, y) nearest to height z, for one that's between floors (0 for none)
-        private int NearestLevel(int x, int y, float z)
-        {
-            var (best, off) = (0, float.MaxValue);
-            for (var l = 0; l < _world.Levels.Count; l++)
-                if (Surface(x, y, l) is float s && MathF.Abs(s - z) < off)
-                    (best, off) = (l, MathF.Abs(s - z));
-            return best;
-        }
-
-        private bool Walkable(int x, int y, int level)
-        {
-            if (!_world.Map.Contains(x, y))
-                return false;
-            if (!Stacked)
-            {
-                if (!_world.IsPassable(x, y, true))
-                    return false;
-                var flat = _world.GameServer.Resources.GameData.Tiles[_world.Map[x, y].TileId];
-                return !flat.Sink && flat.Speed >= 1f;
-            }
-            var tile = _world.Levels[level][x, y];
-            if (!tile.Exists || tile.TileId == 0xFF)
-                return false;
-            if (tile.ObjType != 0 && tile.ObjDesc != null && (tile.ObjDesc.FullOccupy || tile.ObjDesc.EnemyOccupySquare || tile.ObjDesc.OccupySquare))
-                return false;
-            var desc = _world.GameServer.Resources.GameData.Tiles[tile.TileId];
-            return !desc.NoWalk && !desc.Sink && desc.Speed >= 1f;
         }
 
         private static float Dist((float X, float Y) a, (float X, float Y) b) => MathF.Sqrt((a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y));

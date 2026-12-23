@@ -12,6 +12,29 @@ Keep each version short: changes go under `### ` group headings (Oryx 5, Arena, 
 on), one line per change players notice, summed up rather than item by item (the wiki has the
 details). Add to a group's line when a change adds to it, rather than adding another line.
 
+## 2.7.8 (2026-12-23)
+
+### Your vault
+- **Key & Pet Storage:** a new cabinet beside the Potion Storage, in your vault and in the larger guild halls, keeps your dungeon keys and pets out of your chests. It holds 1 of each key and 1 of each pet, and pets keep their level. Hold 1 more of each key, or of each pet, for 500 fame or 100 gold; the two are upgraded separately, and the fame price doubles after every five bought with fame.
+
+### New players
+- **The Lantern Company:** eight NPC adventurers now live among us: Bram, Tilly, Old Fenn, Sister Oda, Pip, Dorrin, Kestrel and Morrow. They stroll the Nexus, hunt the Godlands together, and teleport to you when you come near an event, to fight it with you. Take a portal with them beside you and they come along, through dungeons and Oryx's castle, chamber and beyond. /help calls some of them to your dungeon, or to your side in the realm, and /dismiss sends them off. Sister Oda heals you a little, Dorrin's shout and Bram's shield help in a fight, and they answer a hello. The minimap shows each as a teal dot: click one to teleport to them, or type /tp and their name. They are marked NPC and never count as players. The loot is all yours, and so is every boss's last quarter. The busier it is, the fewer of them. In an empty realm they slowly beat its events, so it isn't the same stale one all night. Options can hide them.
+- **First Steps:** the Company guides every new account through ten steps: free gear, level 20 with double experience, the vault, the gods, a Sprite World and an Elder Sprite World of your own, and raising Elder Limon with a relic while all eight fight beside you. Each step pays as you do it: 1,850 fame in all, stat potions, a potion that maxes your defense, and at the end a lantern pet of your own. A small box says what to do next and which key takes you back to the Nexus. Guests can do them too: their rewards wait until they register.
+
+### Realm 2
+- **No more crowds of the same boss:** a land's boss, such as the Hornet Queen, could come again every minute while the last still lived, until dozens stood on one spot. Each land keeps one of each now.
+
+### Dungeons
+- **A new dungeon, The Machine:** a round room adrift in falling code, where Null keeps The Servers. He wakes a different group of them each run, sets the edge of the floor on fire, and disconnects a quarter of the room under your feet. The way in is **The Glitch**: when an event falls in a realm it sometimes breaks in there, jumping about and leaving patches of nothing that burst. Beat it and the portal is yours. The Machine Key is sold for fame, and the Gold Mystery Key can open it.
+- **The Beachzone's crabs stay on the court:** Captain Pinch and his crew could turn up on the grass, where the giant beach ball never goes, and the match couldn't be won. They keep inside the lines now, in the Elder Beach Zone too.
+- **The Lair of Draconis can be finished again:** Limoz, the green dragon, stayed behind his shields for good and couldn't be hurt. He now comes out once four of them are gone. The miasma that hurts you in Feargus's room and round the Ivory Wyvern couldn't be seen; now it can.
+
+### Items
+- **Your own gear comes back as it was:** an imprinted, corrupted or Realmforged item you got back after dying came back plain. It now keeps everything and waits in your Marketplace box.
+- **Null's mistakes, fixed:** twenty-four untiered items from The Machine, each odd in its own way and all worth wearing: six weapons, thirteen abilities, the Omni-Impotence Ring, and the Golden Archer's bow, quiver, leather and ring. Two of the same weapon make its second version at the Divine Forge, such as the K.I.D.D. Force 2.0 and the Blade of Blooming, with a look of its own.
+- **New shots for the Enthroned weapons:** the Sword, Dagger, Bow, Wand, Katana, Dual Blades and Staff each fire two shots of their own, a pink one and then a teal one that pierces and ignores defense, in place of the violet Rift they all shared. Their numbers are the same.
+- **The Valentine's Mystery Item opens:** Belladonna's box said it didn't work yet. It now gives one of the Valentine's Day Archer Set's four pieces, each as likely: the Heartstruck Bow, the Quiver of Dazing Love, Cupid's Garments or the Ring of Unbound Love. One you kept works too, and the four are in the Collection.
+
 ## 2.7.7 (2026-12-18)
 
 ### Realm 2

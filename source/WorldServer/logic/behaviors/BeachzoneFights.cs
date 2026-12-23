@@ -122,6 +122,9 @@ namespace WorldServer.logic.behaviors
         private readonly double _near, _far, _dy;
         private readonly Guests[] _guests;
 
+        // only where the ball can reach them (Court)
+        public bool OnCourt { get; init; }
+
         private sealed class Plan
         {
             public int Ms;
@@ -150,10 +153,12 @@ namespace WorldServer.logic.behaviors
                 var players = Math.Max(1, Beach.PlayersNear(host, 25).Count());
                 foreach (var g in _guests)
                     for (var i = Math.Min(g.Most, g.Count + (int)(g.PerPlayer * (players - 1))); i > 0; i--)
-                        for (var tries = 0; tries < 30; tries++)
+                        for (var tries = 0; tries < (OnCourt ? 200 : 30); tries++)
                         {
                             double a = Random.NextDouble() * Math.PI * 2, d = _near + Random.NextDouble() * (_far - _near);
                             float x = (float)Math.Floor(home.X + Math.Cos(a) * d) + 0.5f, y = (float)Math.Floor(home.Y + _dy + Math.Sin(a) * d) + 0.5f;
+                            if (OnCourt && !Court.Of(host).Holds(x, y))
+                                continue;
                             if (!host.World.IsPassable(x, y, true) || p.Places.Any(o => o.X == x && o.Y == y))
                                 continue;
                             p.Places.Add((g.Name, x, y));
@@ -201,8 +206,34 @@ namespace WorldServer.logic.behaviors
 
     // ---- Captain Pinch's volleyball ------------------------------------------------------------------
 
+    // where the ball rolls and the crabs stay, so it can always reach them: the Beachzone's court, or a
+    // square round where Captain Pinch (or a ball or crab put there without him) started
+    internal readonly record struct Court(double Left, double Top, double Right, double Bottom)
+    {
+        // a crab's middle keeps this far inside, the ball's `BallEdge`
+        public const double CrabEdge = 1, BallEdge = 0.8;
+        private const double Half = 9;
+
+        public static Court Beachzone => new Court(BeachzoneWorld.CourtLeft, BeachzoneWorld.CourtTop, BeachzoneWorld.CourtRight, BeachzoneWorld.CourtBottom);
+
+        public static Court Of(Entity host)
+        {
+            if (host.World is BeachzoneWorld)
+                return Beachzone;
+            var pinch = host.World?.Enemies.Values.Where(e => Beach.Plain(e) == BeachzoneWorld.Pinch && e.DistTo(host) < 30).MinBy(e => e.DistTo(host));
+            var home = Beach.Home(pinch ?? host);
+            return new Court(home.X - Half, home.Y - Half, home.X + Half, home.Y + Half);
+        }
+
+        public bool Holds(double x, double y, double edge = CrabEdge) =>
+            x >= Left + edge && x <= Right - edge && y >= Top + edge && y <= Bottom - edge;
+
+        public (double X, double Y) Keep(double x, double y, double edge = CrabEdge) =>
+            (Math.Clamp(x, Left + edge, Right - edge), Math.Clamp(y, Top + edge, Bottom - edge));
+    }
+
     // the ball: no shot hurts it, each only knocks it away from whoever fired it. It rolls until it
-    // slows, bounces off the court's edges (off the Beachzone, a square round where it started), and
+    // slows, bounces off the court's edges (Court), and
     // bowls over every crab it meets at speed (into their state "Flipped"); one it comes to slowly
     // spikes it back with a ring of shots. A ball nobody has touched for a while is served: the
     // nearest crab sends it to the nearest player
@@ -320,20 +351,16 @@ namespace WorldServer.logic.behaviors
 
         private static void Bounce(Entity host, Roll r, ref double x, ref double y)
         {
-            var home = Beach.Home(host);
-            var (left, top, right, bottom) = host.World is BeachzoneWorld
-                ? (BeachzoneWorld.CourtLeft + 0.8, BeachzoneWorld.CourtTop + 0.8, BeachzoneWorld.CourtRight - 0.8, BeachzoneWorld.CourtBottom - 0.8)
-                : (home.X - 8.0, home.Y - 8.0, home.X + 8.0, home.Y + 8.0);
-            if (x < left || x > right)
-                r.Vx = x < left ? Math.Abs(r.Vx) : -Math.Abs(r.Vx);
-            if (y < top || y > bottom)
-                r.Vy = y < top ? Math.Abs(r.Vy) : -Math.Abs(r.Vy);
-            x = Math.Clamp(x, left, right);
-            y = Math.Clamp(y, top, bottom);
+            var (inX, inY) = Court.Of(host).Keep(x, y, Court.BallEdge);
+            if (x != inX)
+                r.Vx = x < inX ? Math.Abs(r.Vx) : -Math.Abs(r.Vx);
+            if (y != inY)
+                r.Vy = y < inY ? Math.Abs(r.Vy) : -Math.Abs(r.Vy);
+            (x, y) = (inX, inY);
         }
     }
 
-    // sideways along the sand and back, as crabs go, keeping near its own row
+    // sideways along the sand and back, as crabs go, keeping near its own row and on the court
     internal class Scuttle : Behavior
     {
         private readonly double _speed, _range;
@@ -361,7 +388,12 @@ namespace WorldServer.logic.behaviors
                 g.Dy = (Random.NextDouble() - 0.5) * 0.7 + (home.Y - host.Y) * 0.25;
             }
             var step = _speed * time.ElapsedMsDelta / 1000.0;
-            host.ValidateAndMove((float)(host.X + g.Way * step), (float)(host.Y + g.Dy * step));
+            double toX = host.X + g.Way * step, toY = host.Y + g.Dy * step;
+            var (x, y) = Court.Of(host).Keep(toX, toY);
+            // turned back at the line
+            if (x != toX)
+                g.Way = x < toX ? -1 : 1;
+            host.ValidateAndMove((float)x, (float)y);
         }
     }
 

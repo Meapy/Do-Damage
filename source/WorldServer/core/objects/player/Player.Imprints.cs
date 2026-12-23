@@ -44,9 +44,11 @@ namespace WorldServer.core.objects
 
         // (a Realmforged weapon's are its temper and the Realm Bond's: Player.Realmforged.cs, and
         // its corruption on top)
-        public ImprintShot WeaponImprints => Inventory[0]?.Realmforged == true
+        // (and a Shiny one's rolls after all of that: Player.Shiny.cs)
+        public ImprintShot WeaponImprints => (Inventory[0]?.Realmforged == true
             ? RealmWeaponShot.Corrupted(CorruptionAt(0))
-            : ImprintShot.Of(ImprintsAt(0), Inventory[0], CorruptionAt(0));
+            : ImprintShot.Of(ImprintsAt(0), Inventory[0], CorruptionAt(0)))
+            .Shined(ShinyAt(0, ShinyRolls.Damage), ShinyAt(0, ShinyRolls.Rate), ShinyAt(0, ShinyRolls.Range));
 
         // the corruption of the item in this slot (Corruption.cs), or null
         public int[] CorruptionAt(int slot) => slot >= 0 && slot < Inventory.Length ? Inventory.Data[slot]?.Corruption : null;
@@ -77,6 +79,9 @@ namespace WorldServer.core.objects
                     if (b.Value > 0)
                         yield return ((StatDataType)b.Key, by);
             }
+            // Shiny gear's (Player.Shiny.cs)
+            foreach (var s in ShinyStats())
+                yield return s;
             for (var slot = 0; slot < 4; slot++)
             {
                 if (HasImprint(slot, Imprint.Vigor))

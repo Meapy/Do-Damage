@@ -734,7 +734,8 @@ namespace WorldServer.core.worlds.impl
             if (Here(dragon))
             {
                 var e = (Enemy)dragon;
-                hp.Add("dragon=" + Of(Fighting.Value).Short + ":" + e.Health + "/" + e.MaxHealth + Conds(e));
+                e.StateStorage.TryGetValue(LodFight.PhaseKey, out var phase);
+                hp.Add("dragon=" + Of(Fighting.Value).Short + ":" + e.Health + "/" + e.MaxHealth + Conds(e) + " phase=" + phase);
             }
             if (Here(wyvern))
             {

@@ -19,6 +19,8 @@ namespace WorldServer.core.worlds.realm2
         public string Link;                 // an event land joined by a bridge or a pool (older maps')
         public IntPoint? LinkTo;            // and where (RealmSnapshot)
         public List<IntPoint> Lairs = new List<IntPoint>();     // where its quests live (Realm2EventPainter)
+        // its quests as they were last put there (RealmManager.Populate), wherever they've gone since
+        public Dictionary<string, objects.Entity> Quests = new Dictionary<string, objects.Entity>();
         public int PainterSeed;             // an event land's (RealmSnapshot draws it again from it)
         // the midlands' clearings for the Lucky gods; an event land's arena
         public List<(string Event, IntPoint At)> Events = new List<(string, IntPoint)>();
@@ -47,6 +49,13 @@ namespace WorldServer.core.worlds.realm2
 
         public Realm2Area AreaAt(int x, int y) =>
             x >= 0 && y >= 0 && x < Width && y < Height && AreaOf[x, y] >= 0 ? Areas[AreaOf[x, y]] : null;
+
+        /// <summary>A land's lair for one of its quests; null without one, or once a later land has been drawn over it.</summary>
+        public IntPoint? LairOf(Realm2Area area, string quest)
+        {
+            var lair = Array.IndexOf(area.Theme.Quests, quest);
+            return lair >= 0 && lair < area.Lairs.Count && AreaAt(area.Lairs[lair].X, area.Lairs[lair].Y) == area ? area.Lairs[lair] : null;
+        }
 
         /// <summary>How far along the way out a point is.</summary>
         public double Along(double x, double y) => (x - Start.X) * AxisX + (y - Start.Y) * AxisY;

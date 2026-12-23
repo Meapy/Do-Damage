@@ -785,8 +785,8 @@ impl Glass {
 
         self.draw_chat(ui, [r[0] + r[2] - pad - chat_w, top, chat_w, r[1] + r[3] - top - pad], s, game_chat, me, mouse, now);
 
-        if let Some((item, imprints)) = hovered {
-            let lines = crate::hud::item_tooltip_imprinted(ui.data, item, me_obj, crate::hud::SlotKind::Shop, imprints);
+        if let Some((item, item_data)) = hovered {
+            let lines = crate::hud::item_tooltip_with(ui.data, item, me_obj, crate::hud::SlotKind::Shop, &crate::hud::ItemState::of(&item_data, me_obj));
             crate::hud::draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
         }
     }
@@ -832,7 +832,7 @@ impl Glass {
     /// What the one watched wears, in a box at the picture's foot on the left: their level and
     /// class over their four equipment slots and their pet. The item under the mouse, with its
     /// imprints (for the pet, its stone).
-    fn draw_gear(&mut self, ui: &mut Ui, pic: [f32; 4], s: f32, mouse: (f64, f64)) -> Option<(i32, [u32; 4])> {
+    fn draw_gear(&mut self, ui: &mut Ui, pic: [f32; 4], s: f32, mouse: (f64, f64)) -> Option<(i32, String)> {
         let p = self.picture.as_ref()?;
         let target = p.target()?;
         let pet = crate::hud::pet_of(&p.world, target.id);
@@ -860,15 +860,17 @@ impl Glass {
                 let imprints = crate::hud::slot_imprints(target, i);
                 ui.item_icon(item, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s);
                 crate::hud::draw_item_marks(ui, imprints, crate::hud::slot_corruption(target, i) != [0; 4], sr, s);
+                let item_data = target.stat_str(crate::hud::slot_data_stat(i)).unwrap_or("");
+                crate::shiny::mark_data(ui, item_data, sr, s);
                 if over {
-                    hovered = Some((item, imprints));
+                    hovered = Some((item, item_data.to_owned()));
                 }
             }
             hits.push((Hit::Gear(i), sr));
         }
         let sr = [r[0] + pad + 4.0 * (slot + gap) + pet_gap, r[1] + pad + ls * 1.3 + 4.0 * s, slot, slot];
         if let Some(stone) = crate::hud::draw_pet_slot(ui, pet, sr, inside(sr, mouse), s) {
-            hovered = Some((stone, [0; 4]));
+            hovered = Some((stone, String::new()));
         }
         hits.push((Hit::Gear(4), sr));
         self.hits.extend(hits);

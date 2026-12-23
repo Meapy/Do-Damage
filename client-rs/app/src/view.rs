@@ -335,6 +335,8 @@ pub struct Show {
     /// How opaque other players and other players' pets are.
     pub player_alpha: f32,
     pub pet_alpha: f32,
+    /// The Lantern Company's NPC adventurers (`<Company/>`), but a new player's own guide.
+    pub adventurers: bool,
     pub damage_numbers: bool,
     /// Damage numbers from other players' hits.
     pub others_damage: bool,
@@ -1091,7 +1093,7 @@ fn floors(scene: &Scene, renderer: &mut Renderer, ground: &mut Ground, x0: i32, 
                         Some(u) => {
                             let Some(g) = data.grounds.get(&u) else { continue };
                             let Some(rect) = crate::ground::plain(data, scene.sprites, u, t.x, t.y) else { continue };
-                            crate::ground::TileLayers { base: Some((rect, g.animate.kind, g.animate.dx, g.animate.dy)), overlay: None, roof: None, sink: 0 }
+                            crate::ground::TileLayers { base: Some((rect, g.animate.kind, g.animate.dx, g.animate.dy)), overlay: None, roof: None, film: None, sink: 0 }
                         }
                         None => {
                             let Some(layers) = ground.layers_on(world, data, scene.sprites, renderer, level, t.x, t.y) else { continue };
@@ -1278,6 +1280,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
             items.push((depth, Item::Sprite { obj, desc }));
         }
     }
+    let shiny_shooters = if scene.particles.disabled { Default::default() } else { crate::shiny::shooters(world, scene.data) };
     for p in &world.projectiles {
         let ally = !p.damages_players && Some(p.owner_id) != world.me;
         if ally && scene.show.others_shots <= 0.0 {
@@ -1353,6 +1356,11 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
             ground.void_sky.draw(renderer, &cam, scene.time, &crate::voidsky::DUAT);
             Some(&crate::islands::DUAT)
         }
+        // no rock under this one: its floor just stops
+        crate::machinesky::SKY_MACHINE => {
+            ground.machine_sky.draw(renderer, &cam, scene.time);
+            None
+        }
         _ => None,
     };
     if let Some(style) = islands {
@@ -1407,6 +1415,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         } else {
         // Ground: all base faces, then the blended overlays (Map.draw's two passes).
         let mut overlays = Vec::new();
+        let mut films = Vec::new();
         let (o, ex, ey) = cam.affine();
         // Only squares on the screen: a tile's centre within two tiles of the window's edges (a
         // roof is drawn a tile up from its square).
@@ -1447,6 +1456,9 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
                 if let Some(rect) = layers.overlay {
                     overlays.push((rect, quad));
                 }
+                if let Some(film) = layers.film {
+                    films.push((film, quad));
+                }
                 if let Some(roof) = layers.roof {
                     roofs.push((roof, cam.quad([x, y, 1.0], [x + 1.0, y, 1.0], [x, y + 1.0, 1.0])));
                 }
@@ -1454,6 +1466,10 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         }
         for (rect, quad) in overlays {
             renderer.sprite(rect, quad, Tint::NONE);
+        }
+        for ((rect, kind, dx, dy), quad) in films {
+            let (ox, oy) = crate::ground::scroll(kind, dx, dy, scene.time);
+            crate::ground::draw_scrolled(renderer, rect, quad, ox, oy, Tint::NONE);
         }
         crate::prof::mark("v.ground");
         }
@@ -1519,7 +1535,15 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
                 Item::Wall { obj, desc } => draw_wall(scene, renderer, obj, desc),
                 Item::Connected { obj, desc } => draw_connected(scene, renderer, ground, obj, desc),
                 Item::Model { obj, desc, model } => draw_model(scene, renderer, obj, desc, model),
-                Item::Projectile(p) => draw_projectile(scene, renderer, redrawer, p),
+                Item::Projectile(p) => {
+                    // a Shiny weapon's shots glow
+                    if !p.damages_players && shiny_shooters.get(&p.owner_id) == Some(&(p.container_type as i32)) {
+                        let [px, py] = cam.to_screen(p.x, p.y, p.z + p.floor);
+                        let alpha = if Some(p.owner_id) == world.me { 1.0 } else { scene.show.others_shots };
+                        crate::shiny::shot(renderer, px, py, crate::auras::TILE * k, p.bullet_id, scene.time, alpha);
+                    }
+                    draw_projectile(scene, renderer, redrawer, p)
+                }
                 Item::Face { plate, .. } => renderer.sprite(plate.rect, plate.quad, plate.tint),
                 Item::Tri { pts, tint, .. } => renderer.triangle(renderer.white(), *pts, [[0.5, 0.5]; 3], *tint),
                 Item::Sprite { obj, desc } if scene.glass.is_some() && is_glass(desc) => {
@@ -1566,6 +1590,25 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         }
         if let Some(w) = pet_wearer(scene, obj, desc, k).filter(|_| !hidden(obj)) {
             crate::petfx::air(renderer, &w, scene.time);
+        }
+    }
+    // Shiny items: a bag with one in it sparkles, and whoever wears one glints (`shiny.rs`)
+    for (_, item) in items.iter() {
+        let Item::Sprite { obj, desc } = item else { continue };
+        let bag = matches!(desc.class, ObjectClass::Container | ObjectClass::OneWayContainer) && desc.xml.has("Loot");
+        if !(bag || desc.player) || hidden(obj) || scene.particles.disabled || is_ghost(scene, obj, desc) || !crate::shiny::holds(obj, if bag { 8 } else { 4 }) {
+            continue;
+        }
+        let alpha = fade(scene, obj, desc);
+        if alpha <= 0.0 {
+            continue;
+        }
+        let [px, py] = scene.stand(obj);
+        if bag {
+            crate::shiny::bag(renderer, px, py, crate::auras::TILE * k, scene.time, alpha);
+        } else {
+            let size = obj.stat_int(2).unwrap_or(100) as f32 / 100.0;
+            crate::shiny::wearer(renderer, px, py, crate::auras::TILE * k * size, obj.id, scene.time, alpha);
         }
     }
     // the Father's ward round whoever has one: a shell of steel plates (`ward.rs`)
@@ -1814,6 +1857,9 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     // speaker.
     for b in scene.bubbles.iter().filter(|b| scene.show.bubbles & b.kind != 0) {
         let Some(obj) = world.objects.get(&b.object_id).filter(|o| !hidden(o)) else { continue };
+        if !scene.show.adventurers && scene.data.objects.get(&obj.object_type).is_some_and(is_adventurer) {
+            continue;
+        }
         let size = (14.0 * k).round().max(9.0);
         let style = Style { size, bold: false, color: b.colors[2] };
         let max_w = 150.0 * k;
@@ -1862,6 +1908,15 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         if !(desc.show_name || player || realm_portal) || fade(scene, obj, desc) <= 0.0 || hidden(obj) {
             continue;
         }
+        // the Lantern Company: in their own colour, with "NPC" under it, so nobody takes one for a player
+        if !player && desc.xml.has("Company") {
+            let [px, py] = scene.stand(obj);
+            let style = Style { size: (16.0 * k).round().max(9.0), bold: true, color: COMPANY_COLOR };
+            text.draw_centered(fonts, renderer, &desc.display_id, px, py, style);
+            let small = Style { size: (11.0 * k).round().max(8.0), bold: true, color: 0xB9C9C7 };
+            text.draw_centered(fonts, renderer, crate::i18n::tr("NPC"), px, py + 17.0 * k, small);
+            continue;
+        }
         let Some(name) = obj.name() else { continue };
         let ignored = player
             && scene.ignored.is_some_and(|set| {
@@ -1907,9 +1962,30 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
 }
 
 /// `GameObject.draw` for sprite objects. Returns where the sprite's top centre is drawn.
+/// One of the Lantern Company, strolling about: not a new player's own guide (`newcomer.rs`).
+pub fn is_adventurer(desc: &ObjectDesc) -> bool {
+    desc.show_name && !desc.player && desc.xml.has("Company") && !is_guide(desc)
+}
+
+/// The Company's teal, for their names.
+pub const COMPANY_COLOR: u32 = 0x6FE3D8;
+
+/// Whether the minimap marks them: the Company, unless the options hide them, and always a new
+/// player's own guide.
+pub fn on_minimap(desc: &ObjectDesc, adventurers: bool) -> bool {
+    adventurers && is_adventurer(desc) || is_guide(desc)
+}
+
+fn is_guide(desc: &ObjectDesc) -> bool {
+    matches!(&desc.class, ObjectClass::Other(c) if c == "CompanyGuide")
+}
+
 /// How opaque the options draw this object: other players and other players' pets can be
 /// faded (1 for everything else).
 fn fade(scene: &Scene, obj: &GameObj, desc: &ObjectDesc) -> f32 {
+    if !scene.show.adventurers && is_adventurer(desc) {
+        return 0.0;
+    }
     let own = if desc.player && Some(obj.id) != scene.world.me {
         scene.show.player_alpha
     } else if scene.world.others_pet(obj) {

@@ -9,7 +9,7 @@
 
 use base64::Engine;
 use rsa::pkcs8::DecodePublicKey;
-use rsa::{Oaep, Pkcs1v15Encrypt, RsaPublicKey};
+use rsa::{Oaep, Pkcs1v15Encrypt, PublicKey};
 
 const LEGACY_KEY: &str = "-----BEGIN PUBLIC KEY-----
 MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDTa2VXtjKzQ8HO2hCRuXZPhezl
@@ -34,18 +34,18 @@ pub fn seal(hello_key: &str, text: &str) -> String {
     let server_key = b64
         .decode(hello_key.trim())
         .ok()
-        .and_then(|der| RsaPublicKey::from_public_key_der(&der).ok());
+        .and_then(|der| PublicKey::from_public_key_der(&der).ok());
     if let Some(key) = server_key {
-        match key.encrypt(&mut rand::thread_rng(), Oaep::new::<sha2::Sha256>(), text.as_bytes()) {
+        match key.encrypt(&mut rand::rng(), Oaep::<sha2::Sha256>::new(), text.as_bytes()) {
             Ok(data) => return format!("{SEALED}{}", b64.encode(data)),
             Err(e) => log::warn!("sealing for Hello with the server's key: {e}; using the legacy key"),
         }
     } else if !hello_key.is_empty() {
         log::warn!("the server's Hello key doesn't read; using the legacy key");
     }
-    let key = RsaPublicKey::from_public_key_pem(LEGACY_KEY).expect("built-in key parses");
+    let key = PublicKey::from_public_key_pem(LEGACY_KEY).expect("built-in key parses");
     let data = key
-        .encrypt(&mut rand::thread_rng(), Pkcs1v15Encrypt, text.as_bytes())
+        .encrypt(&mut rand::rng(), Pkcs1v15Encrypt, text.as_bytes())
         .expect("account names and passwords fit one RSA block");
     b64.encode(data)
 }
@@ -76,7 +76,7 @@ aaLMuU/Y0INAj0MidC1vxVhS69+ceUK9WDxuAGULPYDYNw==
 
     #[test]
     fn without_a_server_key_the_legacy_key() {
-        let private = rsa::RsaPrivateKey::from_pkcs1_pem(LEGACY_PRIVATE).unwrap();
+        let private = rsa::PrivateKey::from_pkcs1_pem(LEGACY_PRIVATE).unwrap();
         for given in ["", "not a key"] {
             let sealed = seal(given, "someone@example.com");
             assert!(!sealed.starts_with(SEALED));
@@ -89,15 +89,16 @@ aaLMuU/Y0INAj0MidC1vxVhS69+ceUK9WDxuAGULPYDYNw==
     #[test]
     fn with_the_server_key_only_it_opens() {
         // as the server makes it (RSA 2048) and gives it (base64 DER SubjectPublicKeyInfo)
-        let private = rsa::RsaPrivateKey::new(&mut rand::thread_rng(), 2048).unwrap();
+        let private = rsa::PrivateKey::new(&mut rand::rng(), 2048).unwrap();
         let given = base64::engine::general_purpose::STANDARD.encode(private.to_public_key().to_public_key_der().unwrap().as_bytes());
         let sealed = seal(&given, "bsk1.a-token");
         let data = base64::engine::general_purpose::STANDARD.decode(sealed.strip_prefix(SEALED).expect("marked")).unwrap();
-        assert_eq!(private.decrypt(Oaep::new::<sha2::Sha256>(), &data).unwrap(), b"bsk1.a-token");
+        assert_eq!(private.decrypt(Oaep::<sha2::Sha256>::new(), &data).unwrap(), b"bsk1.a-token");
         // not with the legacy key's padding, nor by anyone else
-        assert!(private.decrypt(Pkcs1v15Encrypt, &data).is_err());
-        let legacy = rsa::RsaPrivateKey::from_pkcs1_pem(LEGACY_PRIVATE).unwrap();
-        assert!(legacy.decrypt(Oaep::new::<sha2::Sha256>(), &data).is_err());
+        // (wrong v1.5 padding opens as made-up bytes, not an error, so its timing tells nothing)
+        assert_ne!(private.decrypt(Pkcs1v15Encrypt, &data).ok().as_deref(), Some(&b"bsk1.a-token"[..]));
+        let legacy = rsa::PrivateKey::from_pkcs1_pem(LEGACY_PRIVATE).unwrap();
+        assert!(legacy.decrypt(Oaep::<sha2::Sha256>::new(), &data).is_err());
         assert_ne!(seal(&given, "bsk1.a-token"), seal(&given, "bsk1.a-token"));
         assert_eq!(seal(&given, ""), "");
     }

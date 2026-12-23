@@ -69,6 +69,34 @@ namespace Tests
             }
         }
 
+        // wherever a crab stands on the court, a ball within it gets near enough to bowl it over; the
+        // grass round the court is out of its reach, and no crab's place
+        [Fact]
+        public void TheBallReachesEveryCrab()
+        {
+            var court = Court.Beachzone;
+            for (var x = court.Left - 6; x <= court.Right + 6; x += 0.25)
+                for (var y = court.Top - 6; y <= court.Bottom + 6; y += 0.25)
+                {
+                    var (cx, cy) = court.Keep(x, y);
+                    Assert.True(court.Holds(cx, cy));
+                    var (bx, by) = court.Keep(cx, cy, Court.BallEdge);
+                    Assert.True(Math.Sqrt((bx - cx) * (bx - cx) + (by - cy) * (by - cy)) < RollBall.Reach, $"{cx},{cy}");
+                }
+            Assert.True(court.Holds(BeachzoneWorld.PinchSpot.X, BeachzoneWorld.PinchSpot.Y));
+            Assert.False(court.Holds(BeachzoneWorld.PinchSpot.X, BeachzoneWorld.PinchSpot.Y - 7));
+            // room for a full party's nine, clear of Pinch
+            var free = 0;
+            for (var x = court.Left + 0.5; x < court.Right; x++)
+                for (var y = court.Top + 0.5; y < court.Bottom; y++)
+                {
+                    double dx = x - BeachzoneWorld.PinchSpot.X, dy = y - BeachzoneWorld.PinchSpot.Y, d = Math.Sqrt(dx * dx + dy * dy);
+                    if (court.Holds(x, y) && d >= 3.5 && d <= 9)
+                        free++;
+                }
+            Assert.True(free >= 40, $"{free} squares");
+        }
+
         [Fact]
         public void EveryColourIsInEveryRowAndColumn()
         {

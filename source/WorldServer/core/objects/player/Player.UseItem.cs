@@ -302,7 +302,13 @@ namespace WorldServer.core.objects
                     return;
                 }
 
-            // a Necromantic Relic only beside the remains of a boss it can raise (BossResurrection)
+            // a Necromantic Relic only beside the remains of a boss it can raise (BossResurrection), a
+            // new player's one only in the dungeon that's theirs
+            if (item.ObjectId == adventurers.Guides.Relic && World?.OwnedBy != AccountId)
+            {
+                Refuse("Morrow's Relic only raises Elder Limon, in the Elder Sprite World Morrow opens for you.");
+                return;
+            }
             foreach (var eff in item.ActivateEffects)
                 if (eff.Effect == ActivateEffects.Resurrect && resurrection.BossResurrection.RemainsNear(this, eff.Radius, out var noRemains) == null)
                 {
@@ -974,7 +980,7 @@ namespace WorldServer.core.objects
                 fPos.Y += eff.GapTiles * (float)Math.Cos(-eff.GapAngle * (Math.PI / 180)) * i;
 
                 var nextBulletId = GetNextBulletId(1, true);
-                var damage = AbilityDamage(Random.Shared.Next(prjDesc.MinDamage, prjDesc.MaxDamage));
+                var damage = ShinyPowered(item, AbilityDamage(Random.Shared.Next(prjDesc.MinDamage, prjDesc.MaxDamage)));
                 shoots.Add(new ServerPlayerShoot(Id, nextBulletId, item.ObjectType, fPos, (float)angle, damage, prjDesc));
             }
             World.BroadcastIfVisible(shoots, ref target);
@@ -1149,7 +1155,7 @@ namespace WorldServer.core.objects
 
                 var angle = (float)(i * (Math.PI * 2) / numShots);
 
-                var damage = AbilityDamage(Random.Shared.Next(projectileDesc.MinDamage, projectileDesc.MaxDamage));
+                var damage = ShinyPowered(item, AbilityDamage(Random.Shared.Next(projectileDesc.MinDamage, projectileDesc.MaxDamage)));
                 shoots.Add(new ServerPlayerShoot(Id, nextBulletId, item.ObjectType, target, angle, damage, projectileDesc));
             }
 

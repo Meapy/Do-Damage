@@ -36,8 +36,10 @@ GROUPS = [
     ("future", "Future additions", "UT", "Untiered items that nothing drops, sells or forges yet: they'll get a source in a later update."),
     ("unobtainable", "Unobtainable", "Unobtainable",
      "Nothing drops, sells or forges these any more. Ones players already have still work."),
-    ("set", "Set pieces (ST): future additions", "ST",
-     "One piece of a set of four for one class: weapon, ability, armor and ring. None can be found for now."),
+    ("set", "Set pieces (ST)", "ST",
+     "One piece of a set of four for one class: weapon, ability, armor and ring."),
+    ("future-set", "Set pieces (ST): future additions", "ST",
+     "One piece of a set of four for one class: weapon, ability, armor and ring. None of these can be found for now."),
     ("legendary", "Legendary", "Legendary", "Rare untiered items with the gold slot edge."),
     ("ascended", "Untiered (UT): Enthroned", "Enthroned",
      "Oryx the Ascended God's own gear, with the red slot edge: nothing drops it, the Divine Forge makes it from his top tier and an Ascended shard."),
@@ -217,6 +219,7 @@ class Gear:
     def __init__(self, gen, h):
         self.gen, self.h, self.d = gen, h, gen.d
         self.items = self.d.gear()
+        self.set_boxes = wd.mystery_sets()
         self.classes = self.d.classes()
         self.shop = {}
         for shop, item, price, currency in wd.shop_items():
@@ -254,10 +257,10 @@ class Gear:
         for r in self.gen.forge:
             if not r["chain"]:
                 self.forged.setdefault(r["result"], []).append(r)
-        # untiered items with no source yet are future additions
+        # untiered items and set pieces with no source yet are future additions
         for it in self.items:
-            if it["group"] == "untiered" and not self.sources(it):
-                it["group"] = "future"
+            if it["group"] in ("untiered", "set") and not self.sources(it):
+                it["group"] = "future" if it["group"] == "untiered" else "future-set"
         self.by_slot = {}
         for it in self.items:
             self.by_slot.setdefault(it["slot"], []).append(it)
@@ -327,6 +330,8 @@ class Gear:
             return e.get("top", SPECIAL_EDGE)
         if it["group"] in ("set", "untiered", "ascended"):
             return e.get(it["group"], SPECIAL_EDGE)
+        if it["group"] == "future-set":
+            return e.get("set", SPECIAL_EDGE)
         if it["group"] in ("test", "future", "reward"):
             return e.get("untiered", SPECIAL_EDGE)
         return e.get("special", SPECIAL_EDGE)
@@ -362,6 +367,9 @@ class Gear:
             if len(drops) > 4:
                 names.append("%d more" % (len(drops) - 4))
             rows.append(("Drops from", ", ".join(names)))
+        for box, pieces in self.set_boxes.items():
+            if oid in pieces:
+                rows.append(("Out of", "%s, which gives one of %d pieces" % (h.esc(d.name(box)), len(pieces))))
         if it["tier_loot"]:
             ms = self.tier_loot.get((it["tier_loot"], it["pool_tier"]), [])
             names = []

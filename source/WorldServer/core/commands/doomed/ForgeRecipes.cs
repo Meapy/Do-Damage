@@ -72,6 +72,13 @@ namespace WorldServer.core.commands.doomed
             ("Sword of Illumination", 100, false, new[] { "Demon Blade" }),
             ("Demon Blade", 100, false, new[] { "Sword of Illumination" }),
             ("ST Spell", 1000, false, new[] { "Elemental Detonation Spell", "Elemental Detonation Spell" }),
+            // The Machine's weapons, the second version
+            ("K.I.D.D. Force 2.0", 3000, false, new[] { "K.I.D.D. Force", "K.I.D.D. Force" }),
+            ("FFabulous FFlail", 3000, false, new[] { "MMace MMurderer", "MMace MMurderer" }),
+            ("Groovy Mango", 3000, false, new[] { "Mister Mango", "Mister Mango" }),
+            ("Baked Bow", 3000, false, new[] { "Butter Bow", "Butter Bow" }),
+            ("Caduceus of Enlightened Chaos", 3000, false, new[] { "Caduceus of Current Craziness", "Caduceus of Current Craziness" }),
+            ("Blade of Blooming", 3000, false, new[] { "Blade of Ages", "Blade of Ages" }),
             ("Helm of the Jack-o'-naut", 100, false, new[] { "Helm of the Juggernaut" }),
             ("Helm of the Juggernaut", 100, false, new[] { "Helm of the Jack-o'-naut" }),
         };

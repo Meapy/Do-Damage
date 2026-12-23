@@ -87,6 +87,10 @@ WORLD_PLACED = {
     "Beachzone": ["Captain Pinch", "Party Crab", "Giant Beach Ball", "Tiki Barkeep", "Sunburnt Tourist", "Coconut Monkey",
                   "Flaming Tiki", "The Big Kahuna", "Surfing Shark", "Masked Party God", "Conga Dancer", "Party Beach Ball"],
     "Hidden Interregnum": ["Black Blade Ozuchi", "Izel the Grand Shaman", "Pirate Queen Ramm", "Nefret the Pharaoh", "The Wanderer"],
+    "The Machine": ["Null", "USWest", "USWest2", "USWest3", "USNorthWest", "USSouthWest", "USSouth", "USSouth2",
+                    "USSouth3", "USMidWest", "USMidWest2", "EUWest", "EUWest2", "USEast", "USEast2", "USEast3",
+                    "EUEast", "EUSouth", "EUSouthWest", "EUNorth", "EUNorth2", "AsiaEast", "AsiaSouthEast",
+                    "Australia"],
     "The Ivory Wyvern": ["LOD Ivory Wyvern"],
     "The Elder Ivory Wyvern": ["Elder Ivory Wyvern"],
 }
@@ -153,7 +157,8 @@ class Data:
             if not hasattr(self, "_by_lower"):
                 self._by_lower = {k.lower(): v for k, v in self.objects.items()}
             o = self._by_lower.get(oid.lower())
-        return o["name"] if o else oid
+        # (a name kept in the language file, as the cloths', is its id)
+        return o["name"] if o and not o["name"].startswith("{") else oid
 
     # worlds laid out anew by a world class of their own rather than <RandomLayout>
     # (source/WorldServer/core/worlds/impl/CandylandWorld.cs, CursedLibraryWorld.cs, TombWorld.cs, DocksWorld.cs, TheatreWorld.cs,
@@ -549,6 +554,10 @@ class Data:
                         lst.append((monster, chance))
                     elif (chance or 0) > (lst[at][1] or 0):
                         lst[at] = (monster, chance)
+        # what a set's box gives comes from whoever drops the box, at its share of the chance
+        for box, pieces in mystery_sets().items():
+            for piece in pieces:
+                idx.setdefault(piece, []).extend((m, c / len(pieces) if c else c) for m, c in idx.get(box, []))
         return idx
 
     # --- the Divine Forge ---------------------------------------------------------------------
@@ -1086,6 +1095,30 @@ def nexus_afk_minutes():
         return 20.0
 
 
+def shiny_chance():
+    """The chance an untiered drop is Shiny (serverSettings.shinyChance in wServer.json; 0: none
+    drop, and the wiki says nothing of them)."""
+    try:
+        cfg = json.loads(_read(os.path.join(SRC, "WorldServer", "wServer.json")).lstrip("﻿"))
+        return float(cfg["serverSettings"].get("shinyChance", 0))
+    except (OSError, ValueError, KeyError):
+        return 0.0
+
+
+def shiny_rolls():
+    """The ranges of a Shiny item's rolls (Shared/resources/ShinyRolls.cs): name -> (low, high), in
+    percent for the rolls and in points for the bonus stats."""
+    src = _read(os.path.join(SRC, "Shared", "resources", "ShinyRolls.cs"))
+    out = {}
+    for name, low, high in re.findall(r"(\w+(?:Range|Flaw|Points)) = \((-?\d+), (-?\d+)\)", src):
+        k = 1 if name.endswith("Points") else 10.0
+        out[name] = (int(low) / k, int(high) / k)
+    for name in ("OwnMin", "OwnMax", "OwnFlawMin", "OwnFlawMax"):
+        out[name] = float(re.search(name + r" = ([\d.]+)", src).group(1)) * 100
+    out["LeastDps"] = (float(re.search(r"LeastDps = ([\d.]+)", src).group(1)) - 1) * 100
+    return out
+
+
 def server_events():
     """The timed events in wServer.json (serverSettings.events, Shared/resources/ServerEvents.cs):
     each a dict with its name, start and end (aware UTC datetimes) and its effects."""
@@ -1220,6 +1253,9 @@ def account():
         "unlock_doubles": const("DoublesEvery", unlocks),
         "slot_gold": const("SlotGold", unlocks),
         "vault_gold": const("VaultGold", unlocks),
+        "keypet_base": 1,  # DbAccount.StorageCapacity
+        "keypet_fame": const("StorageFame", unlocks),
+        "keypet_gold": const("StorageGold", unlocks),
     }
 
 
@@ -1304,6 +1340,14 @@ def mystery_keys():
     if not m:
         return []
     return [(k, re.findall(r'"([^"]+)"', body)) for k, body in re.findall(r'\["([^"]+)"\]\s*=\s*new\[\]\s*\{(.*?)\}', m.group(1), re.S)]
+
+
+def mystery_sets():
+    """The boxes that give a piece of one set, evenly: {box: [item ids]} (Player.MysteryBoxes.cs MysterySets)."""
+    src = _read(os.path.join(SRC, "WorldServer", "core", "objects", "player", "Player.MysteryBoxes.cs"))
+    m = re.search(r'MysterySets\s*=\s*new Dictionary<string, string\[\]>\s*\{(.*?)\n        \};', src, re.S)
+    return {k: re.findall(r'"([^"]+)"', body)
+            for k, body in re.findall(r'\["([^"]+)"\]\s*=\s*new\[\]\s*\{(.*?)\}', m.group(1), re.S)} if m else {}
 
 
 def level_exp(level):

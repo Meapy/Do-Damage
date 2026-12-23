@@ -47,8 +47,37 @@ namespace WorldServer.core.commands
         {
             public override string CommandName => "help";
 
-            protected override bool Process(Player player, TickTime time, string args) =>
-                HelpCall.CanCall(player) && HelpCall.Call(player, HelpCall.Available(player), global: true);
+            protected override bool Process(Player player, TickTime time, string args)
+            {
+                if (!HelpCall.CanCall(player))
+                    return false;
+                // in Realm 2 the Lantern Company comes; players find each other there by themselves
+                if (player.World is worlds.impl.RealmWorld { Company: { } company } && player.GameServer.Company.On)
+                {
+                    player.SendInfo(company.Help(player));
+                    return true;
+                }
+                return HelpCall.Call(player, HelpCall.Available(player), global: true);
+            }
+        }
+
+        /// <summary>The Lantern Company leaves whoever they're with to it.</summary>
+        internal class DismissCommand : Command
+        {
+            public override string CommandName => "dismiss";
+
+            protected override bool Process(Player player, TickTime time, string args)
+            {
+                var with = player.World.Adventurers.Any(a => a is not adventurers.Companion);
+                if (player.World is worlds.impl.RealmWorld { Company: { } company })
+                    with = company.Dismiss(player);
+                else if (with && player.World.Band is { } band)
+                    band.GoHome();
+                else
+                    with = false;
+                player.SendInfo(with ? "The Lantern Company leaves you to it. /help calls them back." : "None of the Lantern Company is with you.");
+                return with;
+            }
         }
 
         internal class PartyHelpCommand : Command

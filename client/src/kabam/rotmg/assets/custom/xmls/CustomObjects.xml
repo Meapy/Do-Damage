@@ -8,6 +8,19 @@
 		<Static />
 		<ShadowSize>75</ShadowSize>
 	</Object>
+	<!-- beside the Potion Storage in the vault and the guild halls from level 3
+	     (tools/build_vault.py, build_guild_halls.py): dungeon keys and pets, so many of each
+	     (KeyPetStorage.cs, the Rust client's keypets.rs); drawn by tools/draw_quest_npcs.py -->
+	<Object type="0x4991" id="Key and Pet Storage">
+		<Class>KeyPetStorage</Class>
+		<DisplayId>Key &amp; Pet Storage</DisplayId>
+		<Texture>
+			<File>questNpcs16x16</File>
+			<Index>0x0e</Index>
+		</Texture>
+		<Static />
+		<ShadowSize>75</ShadowSize>
+	</Object>
 	<!-- the Market Broker in the Nexus's market square (tools/build_nexus.py): walking up to
 	     it opens the Marketplace window in the Rust client (Marketplace.cs); drawn by
 	     tools/draw_quest_npcs.py -->

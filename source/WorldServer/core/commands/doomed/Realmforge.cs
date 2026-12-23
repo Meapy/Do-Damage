@@ -53,8 +53,10 @@ namespace WorldServer.core.commands.doomed
                 {
                     if (!data.Items.TryGetValue(type, out var forged) || RealmLines.OfItem(forged.ObjectId) is not { } line || line.Forged != forged.ObjectId)
                         return "The Realmforge doesn't make that.";
+                    // (the one picked, else the first carried, a plain one before a Shiny)
                     if (slot >= max || inv[slot]?.ObjectId != line.Ut)
-                        slot = (byte)Enumerable.Range(0, max).FirstOrDefault(s => inv[s]?.ObjectId == line.Ut, 255);
+                        slot = (byte)Enumerable.Range(0, max).Where(s => inv[s]?.ObjectId == line.Ut)
+                            .OrderBy(s => inv.Data[s]?.IsShiny == true).FirstOrDefault(255);
                     if (slot >= max)
                         return $"Bring a {Name(data, line.Ut)} in your inventory: it's forged from one.";
                     if (form > 1)
@@ -63,12 +65,18 @@ namespace WorldServer.core.commands.doomed
                     if (Missing(player, cost, RealmLines.ForgedFame) is { } missing)
                         return missing;
                     Pay(player, cost, RealmLines.ForgedFame);
+                    // a Shiny UT's rolls stay on what's forged from it
+                    var from = inv.Data[slot];
                     inv[slot] = forged;
                     inv.Data[slot] = new ItemData
                     {
                         ObjectId = forged.ObjectId,
                         Form = form == 1 ? 1 : null,
                         Forger = player.Name,
+                        Shiny = from?.Shiny,
+                        ShinyStats = from?.ShinyStats,
+                        ShinyNo = from?.ShinyNo,
+                        ShinyBy = from?.ShinyBy,
                     };
                     made = forged.ObjectType;
                     WeeklyStats.Count(player, DbWeeklyStats.Realmforged);

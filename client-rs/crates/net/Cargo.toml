@@ -11,11 +11,11 @@ base64 = "0.22"
 flate2 = "1"
 bsk-proto.workspace = true
 log.workspace = true
-rand = "0.8"
+rand = "0.10"
 roxmltree = "0.20"
-rsa = { version = "0.9", features = ["pem"] }
+rsa = { version = "0.10", features = ["pkcs1v15"] }
 # OAEP's hash, sealing Hello with the server's own key (`login.rs`)
-sha2 = "0.10"
+sha2 = "0.11"
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 # The account server over http(s), the game over wss through the gateway, with one rustls setup.
@@ -25,7 +25,7 @@ ureq = { version = "2", default-features = false, features = ["tls"] }
 webpki-roots = "0.26"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-getrandom = { version = "0.2", features = ["js"] }
+getrandom = { version = "0.4", features = ["wasm_js"] }
 js-sys.workspace = true
 wasm-bindgen.workspace = true
 wasm-bindgen-futures.workspace = true

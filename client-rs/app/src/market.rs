@@ -193,6 +193,8 @@ enum Hit {
     Tier(Tier),
     /// Show only what our class can wear; again, everything.
     Equipable,
+    /// Show only Shiny items; again, everything.
+    Shiny,
     /// Show only this kind of sale; again, both.
     Sale(Sale),
     Sort(Sort),
@@ -319,6 +321,13 @@ pub struct Market {
     tier: Tier,
     /// Only what our class can wear, and the slot types its equipment slots take.
     equipable: bool,
+    /// Only Shiny items (`crate::shiny`; its chip shows while one is for sale).
+    only_shiny: bool,
+    /// The Shiny items' data (`ItemData` JSON): the listings' by id, our box's by its ids, and the
+    /// vault's by chest and slot.
+    shiny: HashMap<i32, String>,
+    shiny_box: HashMap<i32, String>,
+    shiny_vault: HashMap<(i32, u8), String>,
     equip_slots: Vec<i32>,
     sale: Sale,
     sort: Sort,
@@ -346,7 +355,7 @@ pub struct Market {
     message: Option<(String, bool)>,
     rect: Option<[f32; 4]>,
     hits: Vec<(Hit, [f32; 4])>,
-    hover: Option<(i32, [u32; 4], String)>,
+    hover: Option<(i32, [u32; 4], String, String)>,
     now: i32,
 }
 
@@ -581,6 +590,7 @@ impl Market {
         self.vault_asked = false;
         // what a living Hard Mode character sealed can't be sold
         let locked = |chest: u16, slot: u8| v.seals.iter().flat_map(|s| s.iter()).any(|s| s.alive && s.chest == chest && s.slot == slot);
+        self.shiny_vault = v.shiny.iter().flat_map(|s| s.iter()).map(|s| ((s.chest as i32, s.slot), s.data.clone())).collect();
         self.vault = v
             .items
             .0
@@ -624,6 +634,9 @@ impl Market {
                     self.no_offers = m.listings.0.iter().zip(auctions.iter()).filter(|(_, a)| !a.auction && !a.offers).map(|(l, _)| l.id).collect();
                     self.auctions = m.listings.0.iter().zip(auctions).filter(|(_, a)| a.auction).map(|(l, a)| (l.id, a)).collect();
                     self.listings = m.listings.0;
+                    self.shiny = m.shiny.map(|s| s.0).unwrap_or_default().into_iter().map(|s| (s.id, s.data)).collect();
+                    // (its chip goes with the last of them)
+                    self.only_shiny &= !self.shiny.is_empty();
                     self.orders = m.orders.map(|o| o.0).unwrap_or_default();
                     self.prices = m.prices.map(|p| p.0).unwrap_or_default().into_iter().map(|p| ((p.item_type, p.currency == 0), p)).collect();
                     self.version = m.version;
@@ -639,6 +652,7 @@ impl Market {
                 }
                 self.loaded = true;
                 self.boxed = m.boxed.0;
+                self.shiny_box = m.shiny_box.map(|s| s.0).unwrap_or_default().into_iter().map(|s| (s.id, s.data)).collect();
                 let currencies = m.history_currencies.map(|c| c.0).unwrap_or_default();
                 self.history_gold = (0..m.history.0.len()).map(|i| currencies.get(i) == Some(&0)).collect();
                 self.history = m.history.0;
@@ -766,7 +780,7 @@ impl Market {
         let mut shown: Vec<usize> = (0..self.listings.len())
             .filter(|&i| {
                 let l = &self.listings[i];
-                if !self.sale_shown(l.id) {
+                if !self.sale_shown(l.id) || self.only_shiny && !self.shiny.contains_key(&l.id) {
                     return false;
                 }
                 let Some(d) = data.objects.get(&l.item_type) else { return false };
@@ -849,6 +863,11 @@ impl Market {
             }
             Hit::Equipable => {
                 self.equipable = !self.equipable;
+                self.dirty = true;
+                self.row = 0;
+            }
+            Hit::Shiny => {
+                self.only_shiny = !self.only_shiny;
                 self.dirty = true;
                 self.row = 0;
             }
@@ -1142,12 +1161,27 @@ impl Market {
         self.hits.push((Hit::Focus(focus), r));
     }
 
-    /// An item's slot: its icon, stack count and the hover tooltip.
+    /// A listing's Shiny data, or nothing.
+    fn data_of(&self, listing: i32) -> String {
+        self.shiny.get(&listing).cloned().unwrap_or_default()
+    }
+
+    /// The data of a Shiny item we could list, or nothing.
+    fn pick_data(&self, me: Option<&GameObj>, pick: Pick) -> String {
+        let data = match pick {
+            Pick::Inv(slot) => me.and_then(|m| m.stat_str(crate::hud::slot_data_stat(slot))).filter(|d| bsk_data::shiny::is(d)),
+            Pick::Vault(chest, slot) => self.shiny_vault.get(&(chest, slot)).map(String::as_str),
+        };
+        data.unwrap_or_default().to_owned()
+    }
+
+    /// An item's slot: its icon, stack count and the hover tooltip; `item_data`: a Shiny one's.
     #[allow(clippy::too_many_arguments)]
-    fn item(&mut self, ui: &mut Ui, r: [f32; 4], item: i32, stack: i16, imprints: [u32; 4], edge: Option<u32>, mouse: (f64, f64), s: f32, note: &str) {
+    fn item(&mut self, ui: &mut Ui, r: [f32; 4], item: i32, stack: i16, imprints: [u32; 4], item_data: &str, edge: Option<u32>, mouse: (f64, f64), s: f32, note: &str) {
         let over = inside(r, mouse);
         ui.slot_box(r, edge.or_else(|| crate::screens::tier_edge(ui.data, item)), over, s);
         ui.item_icon(item, 80, r[0] + r[2] / 2.0, r[1] + r[3] / 2.0, s * r[2] / (56.0 * s));
+        crate::shiny::mark_data(ui, item_data, r, s);
         if stack > 1 {
             let t = format!("{stack}");
             let fs = (11.0 * s).round().max(9.0);
@@ -1155,7 +1189,7 @@ impl Market {
             ui.label(&t, r[0] + r[2] - w - 4.0 * s, r[1] + r[3] - fs * 1.3, fs, true, color::TEXT);
         }
         if over {
-            self.hover = Some((item, imprints, note.to_owned()));
+            self.hover = Some((item, imprints, item_data.to_owned(), note.to_owned()));
         }
     }
 
@@ -1295,8 +1329,9 @@ impl Market {
         };
         ui.label_fit(&text, r[0] + 22.0 * s, foot_y, r[2] - 44.0 * s, font(13.0), true, col);
 
-        if let Some((item, imprints, note)) = self.hover.clone() {
-            let mut lines = crate::hud::item_tooltip_imprinted(ui.data, item, me, SlotKind::Shop, imprints);
+        if let Some((item, imprints, item_data, note)) = self.hover.clone() {
+            let state = crate::hud::ItemState { imprints, ..crate::hud::ItemState::of(&item_data, me) };
+            let mut lines = crate::hud::item_tooltip_with(ui.data, item, me, SlotKind::Shop, &state);
             if !note.is_empty() {
                 lines.push(crate::hud::Line::gap());
                 for part in note.split('\n') {
@@ -1341,6 +1376,7 @@ impl Market {
         let tiers: Vec<(Hit, &str, bool)> = TIERS.iter().map(|&(t, l)| (Hit::Tier(t), tr(l), t == self.tier)).collect();
         let x = self.chips(ui, b[0], b[1] + 42.0 * s, &tiers, s, mouse);
         let x = self.chips(ui, x + 10.0 * s, b[1] + 42.0 * s, &[(Hit::Equipable, tr("Equipable"), self.equipable)], s, mouse);
+        let x = if self.shiny.is_empty() { x } else { self.chips(ui, x, b[1] + 42.0 * s, &[(Hit::Shiny, tr("Shiny"), self.only_shiny)], s, mouse) };
         // the sort chips start after the label, however long it is in this language
         let sort_w = ui.measure(tr("Sort"), font(12.0), true);
         ui.label(tr("Sort"), x + 10.0 * s, b[1] + 46.0 * s, font(12.0), true, color::TEXT_MUTED);
@@ -1390,13 +1426,14 @@ impl Market {
                 note.push('\n');
                 note.push_str(tr("Click the row to see who's bidding."));
             }
-            self.item(ui, ir, l.item_type as i32, l.stack, imprints, None, mouse, s, &note);
-            let name = name_of(ui.data, l.item_type as i32);
+            let item_data = self.data_of(l.id);
+            self.item(ui, ir, l.item_type as i32, l.stack, imprints, &item_data, None, mouse, s, &note);
+            let name = crate::shiny::name(name_of(ui.data, l.item_type as i32), &item_data);
             let name = if l.stack > 1 { format!("{name} ×{}", l.stack) } else { name };
             let tx = ir[0] + ir[2] + 12.0 * s;
             let buttons_w = if self.deals && !self.mine(l) { 200.0 } else { 118.0 } * s;
             let name_w = rr[2] - (tx - rr[0]) - buttons_w - 150.0 * s;
-            ui.label_fit(&name, tx, rr[1] + 6.0 * s, name_w, font(14.0), true, color::TEXT);
+            ui.label_fit(&name, tx, rr[1] + 6.0 * s, name_w, font(14.0), true, if item_data.is_empty() { color::TEXT } else { crate::shiny::COLOR });
             if auction.is_some() {
                 // a gold tag after the name, so auctions stand out from fixed prices
                 let tag = tr("Auction");
@@ -1681,7 +1718,7 @@ impl Market {
         inv.iter()
             .find(|&&(_, i)| i == item)
             .map(|&(slot, _)| Pick::Inv(slot))
-            .or_else(|| self.vault.iter().find(|v| v.2 == item).map(|v| Pick::Vault(v.0, v.1)))
+            .or_else(|| self.vault.iter().find(|v| v.2 == item && !self.shiny_vault.contains_key(&(v.0, v.1))).map(|v| Pick::Vault(v.0, v.1)))
     }
 
     /// The inventory slots holding each item type (4-19), for selling to buy orders.
@@ -1694,7 +1731,8 @@ impl Market {
     #[allow(clippy::too_many_arguments)]
     fn draw_wanted(&mut self, ui: &mut Ui, b: [f32; 4], s: f32, me: Option<&GameObj>, mouse: (f64, f64), now: i32) {
         let font = |size: f32| (size * s).round().max(9.0);
-        let inv = Self::inventory(me);
+        // (a buy order takes no Shiny one: it's worth more than any price asked for the plain one)
+        let inv: Vec<(u8, i32)> = Self::inventory(me).into_iter().filter(|&(slot, _)| self.pick_data(me, Pick::Inv(slot)).is_empty()).collect();
         let left_w = b[2] * 0.58;
         // The buy orders.
         let fillable = |o: &MarketOrder| self.fill_from(&inv, o.item_type as i32);
@@ -1725,7 +1763,7 @@ impl Market {
             let gold = o.currency == 0;
             let ir = [rr[0] + 4.0 * s, rr[1] + 2.0 * s, rr[3] - 4.0 * s, rr[3] - 4.0 * s];
             let note = self.average_note(o.item_type, gold).unwrap_or_default();
-            self.item(ui, ir, o.item_type as i32, 0, [0; 4], None, mouse, s, &note);
+            self.item(ui, ir, o.item_type as i32, 0, [0; 4], "", None, mouse, s, &note);
             let tx = ir[0] + ir[2] + 10.0 * s;
             let text_w = rr[2] - (tx - rr[0]) - 230.0 * s;
             let wanted = (o.qty - o.filled).max(0);
@@ -1781,7 +1819,7 @@ impl Market {
         for (i, item) in found.iter().enumerate() {
             let cr = [ix + i as f32 * (cell + 5.0 * s), y, cell, cell];
             let picked = self.order_item == Some(*item);
-            self.item(ui, cr, *item as i32, 0, [0; 4], if picked { Some(color::GOOD) } else { None }, mouse, s, "");
+            self.item(ui, cr, *item as i32, 0, [0; 4], "", if picked { Some(color::GOOD) } else { None }, mouse, s, "");
             if picked {
                 theme::fill(ui.renderer, [cr[0] + s, cr[1] + s, cr[2] - 2.0 * s, cr[3] - 2.0 * s], 4.0 * s, color::GOOD, 0.2);
             }
@@ -1793,7 +1831,7 @@ impl Market {
             Some(item) => {
                 self.want_sales = Some(item);
                 let ir = [ix, y, 36.0 * s, 36.0 * s];
-                self.item(ui, ir, item as i32, 0, [0; 4], Some(color::ACCENT), mouse, s, "");
+                self.item(ui, ir, item as i32, 0, [0; 4], "", Some(color::ACCENT), mouse, s, "");
                 ui.label_fit(&name_of(ui.data, item as i32), ix + 46.0 * s, y + 1.0 * s, iw - 46.0 * s, font(14.0), true, color::TEXT);
                 let p = self.prices.get(&(item, gold)).or_else(|| self.prices.get(&(item, !gold))).cloned();
                 match p {
@@ -1882,7 +1920,8 @@ impl Market {
             let sr = [b[0] + (i % cols) as f32 * (cell + gap), gy + (i / cols) as f32 * (cell + gap), cell, cell];
             let picked = self.pick.is_some_and(|(p, _)| p == *pick);
             let untradeable = ui.data.objects.get(&(*item as u16)).is_some_and(|d| d.untradeable());
-            self.item(ui, sr, *item, 0, *imprints, if picked { Some(color::GOOD) } else { None }, mouse, s, note);
+            let item_data = self.pick_data(me, *pick);
+            self.item(ui, sr, *item, 0, *imprints, &item_data, if picked { Some(color::GOOD) } else { None }, mouse, s, note);
             if picked {
                 theme::fill(ui.renderer, [sr[0] + s, sr[1] + s, sr[2] - 2.0 * s, sr[3] - 2.0 * s], 4.0 * s, color::GOOD, 0.2);
             }
@@ -1918,10 +1957,11 @@ impl Market {
         let iw = pr[2] - 36.0 * s;
         let mut y = pr[1] + 16.0 * s;
         match self.pick {
-            Some((_, item)) if item > 0 => {
+            Some((pick, item)) if item > 0 => {
+                let item_data = self.pick_data(me, pick);
                 let ir = [ix, y, 56.0 * s, 56.0 * s];
-                self.item(ui, ir, item, 0, [0; 4], Some(color::ACCENT), mouse, s, "");
-                ui.label_fit(&name_of(ui.data, item), ix + 68.0 * s, y + 8.0 * s, iw - 68.0 * s, font(16.0), true, color::TEXT);
+                self.item(ui, ir, item, 0, [0; 4], &item_data, Some(color::ACCENT), mouse, s, "");
+                ui.label_fit(&crate::shiny::name(name_of(ui.data, item), &item_data), ix + 68.0 * s, y + 8.0 * s, iw - 68.0 * s, font(16.0), true, color::TEXT);
                 let tier = tier_label(ui.data, item);
                 let sub = if self.from_vault { tf!("{tier} · from your vault", tier) } else { tf!("{tier} · from your inventory", tier) };
                 ui.label(sub.trim_start_matches(" · "), ix + 68.0 * s, y + 32.0 * s, font(12.0), false, color::TEXT_MUTED);
@@ -2037,10 +2077,11 @@ impl Market {
                 theme::fill(ui.renderer, rr, 6.0 * s, 0xFFFFFF, 0.025);
             }
             let ir = [rr[0] + 4.0 * s, rr[1] + 2.0 * s, rr[3] - 4.0 * s, rr[3] - 4.0 * s];
-            self.item(ui, ir, l.item_type as i32, l.stack, [l.offensive as u32, l.defensive as u32, l.misc as u32, 0], None, mouse, s, "");
+            let item_data = self.data_of(l.id);
+            self.item(ui, ir, l.item_type as i32, l.stack, [l.offensive as u32, l.defensive as u32, l.misc as u32, 0], &item_data, None, mouse, s, "");
             let tx = ir[0] + ir[2] + 12.0 * s;
             let tw = rr[2] - (tx - rr[0]) - 130.0 * s;
-            ui.label_fit(&name_of(ui.data, l.item_type as i32), tx, rr[1] + 6.0 * s, tw, font(14.0), true, color::TEXT);
+            ui.label_fit(&crate::shiny::name(name_of(ui.data, l.item_type as i32), &item_data), tx, rr[1] + 6.0 * s, tw, font(14.0), true, color::TEXT);
             let gold = self.gold.contains(&l.id);
             let time = left(l.end as i64 - now);
             let auction = self.auctions.get(&l.id);
@@ -2093,10 +2134,11 @@ impl Market {
             Self::row_back(ui, rr, i, mouse, s);
             let gold = self.gold.contains(&l.id);
             let ir = [rr[0] + 4.0 * s, rr[1] + 2.0 * s, rr[3] - 4.0 * s, rr[3] - 4.0 * s];
-            self.item(ui, ir, l.item_type as i32, l.stack, [l.offensive as u32, l.defensive as u32, l.misc as u32, 0], None, mouse, s, "");
+            let item_data = self.data_of(l.id);
+            self.item(ui, ir, l.item_type as i32, l.stack, [l.offensive as u32, l.defensive as u32, l.misc as u32, 0], &item_data, None, mouse, s, "");
             let tx = ir[0] + ir[2] + 10.0 * s;
             let tw = rr[2] - (tx - rr[0]) - 220.0 * s;
-            ui.label_fit(&name_of(ui.data, l.item_type as i32), tx, rr[1] + 4.0 * s, tw, font(13.5), true, color::TEXT);
+            ui.label_fit(&crate::shiny::name(name_of(ui.data, l.item_type as i32), &item_data), tx, rr[1] + 4.0 * s, tw, font(13.5), true, color::TEXT);
             let auction = self.auctions.contains_key(&l.id);
             let line = if auction {
                 tf!("{bidder} leads with {amount} · ends in {time}", bidder = o.bidder, amount = amount(o.amount, gold), time = left(l.end as i64 - now))
@@ -2138,10 +2180,11 @@ impl Market {
             Self::row_back(ui, rr, i, mouse, s);
             let gold = self.gold.contains(&l.id);
             let ir = [rr[0] + 4.0 * s, rr[1] + 2.0 * s, rr[3] - 4.0 * s, rr[3] - 4.0 * s];
-            self.item(ui, ir, l.item_type as i32, l.stack, [l.offensive as u32, l.defensive as u32, l.misc as u32, 0], None, mouse, s, "");
+            let item_data = self.data_of(l.id);
+            self.item(ui, ir, l.item_type as i32, l.stack, [l.offensive as u32, l.defensive as u32, l.misc as u32, 0], &item_data, None, mouse, s, "");
             let tx = ir[0] + ir[2] + 10.0 * s;
             let tw = rr[2] - (tx - rr[0]) - 130.0 * s;
-            ui.label_fit(&name_of(ui.data, l.item_type as i32), tx, rr[1] + 4.0 * s, tw, font(13.5), true, color::TEXT);
+            ui.label_fit(&crate::shiny::name(name_of(ui.data, l.item_type as i32), &item_data), tx, rr[1] + 4.0 * s, tw, font(13.5), true, color::TEXT);
             let auction = self.auctions.contains_key(&l.id);
             let time = left(l.end as i64 - now);
             let line = if auction {
@@ -2181,13 +2224,15 @@ impl Market {
                 theme::fill(ui.renderer, rr, 6.0 * s, 0xFFFFFF, 0.025);
             }
             let ir = [rr[0] + 4.0 * s, rr[1] + 2.0 * s, rr[3] - 4.0 * s, rr[3] - 4.0 * s];
-            self.item(ui, ir, it.item_type as i32, it.stack, [it.offensive as u32, it.defensive as u32, it.misc as u32, 0], None, mouse, s, "");
+            let item_data = self.shiny_box.get(&it.box_id).cloned().unwrap_or_default();
+            self.item(ui, ir, it.item_type as i32, it.stack, [it.offensive as u32, it.defensive as u32, it.misc as u32, 0], &item_data, None, mouse, s, "");
             let tx = ir[0] + ir[2] + 12.0 * s;
-            ui.label(&name_of(ui.data, it.item_type as i32), tx, rr[1] + 6.0 * s, font(14.0), true, color::TEXT);
+            ui.label(&crate::shiny::name(name_of(ui.data, it.item_type as i32), &item_data), tx, rr[1] + 6.0 * s, font(14.0), true, color::TEXT);
             let why = match it.why {
                 1 => tr("Bought"),
                 2 => tr("Taken back"),
                 3 => tr("Didn't sell in time"),
+                4 => tr("Kept safe from a character that died"),
                 _ => tr("Waiting"),
             };
             ui.label(&format!("{why} · {}", ago(now - it.time as i64)), tx, rr[1] + 26.0 * s, font(12.0), false, color::TEXT_MUTED);
@@ -2219,7 +2264,7 @@ impl Market {
                 theme::fill(ui.renderer, rr, 6.0 * s, 0xFFFFFF, 0.025);
             }
             let ir = [rr[0] + 4.0 * s, rr[1] + 2.0 * s, rr[3] - 4.0 * s, rr[3] - 4.0 * s];
-            self.item(ui, ir, h.item_type as i32, 0, [0; 4], None, mouse, s, "");
+            self.item(ui, ir, h.item_type as i32, 0, [0; 4], "", None, mouse, s, "");
             let name = name_of(ui.data, h.item_type as i32);
             let a = amount(h.price, *gold);
             let (text, col) = match h.kind {
@@ -2285,6 +2330,8 @@ mod tests {
             prices: None,
             my_offers: None,
             offers_to_me: None,
+            shiny: None,
+            shiny_box: None,
         })
     }
 
@@ -2430,6 +2477,25 @@ mod tests {
         hit(&mut m, Hit::Bids(2));
         m.event(with_deals(answer(vec![listing(1, 500, 1, 9, "A")], 4, false), vec![fixed()]));
         assert!(m.bids_for.is_none());
+    }
+
+    #[test]
+    fn shiny_shows_only_shiny_items_while_one_is_for_sale() {
+        let mut m = Market { open: true, ..Default::default() };
+        let answer = |listings, version, shiny: Vec<bsk_proto::MarketShiny>| {
+            let Event::Listings(mut l) = answer(listings, version, false) else { unreachable!() };
+            l.shiny = Some(List16(shiny));
+            Event::Listings(l)
+        };
+        let shiny = bsk_proto::MarketShiny { id: 2, data: r#"{"Shiny":[1,40,20,20,0,0,500]}"#.into() };
+        m.event(answer(vec![listing(1, 5, 0, 9, "A"), listing(2, 5, 0, 9, "B")], 1, vec![shiny]));
+        hit(&mut m, Hit::Shiny);
+        assert!(m.only_shiny && m.dirty);
+        assert_eq!(m.data_of(1), "");
+        assert!(bsk_data::shiny::is(&m.data_of(2)));
+        // it sold: the filter goes with the last of them
+        m.event(answer(vec![listing(1, 5, 0, 9, "A")], 2, Vec::new()));
+        assert!(!m.only_shiny && m.shiny.is_empty());
     }
 
     #[test]

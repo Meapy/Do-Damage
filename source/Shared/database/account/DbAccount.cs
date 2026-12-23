@@ -2,6 +2,7 @@
 using System;
 using System.Linq;
 using Shared;
+using Shared.database.keypets;
 
 namespace Shared.database.account
 {
@@ -32,6 +33,8 @@ namespace Shared.database.account
         // the Collection (WorldServer core/collection): every piece of gear the account has had, by
         // type; null until it's first worked out from what the account holds
         public ushort[] Collection { get => GetValue<ushort[]>("collection"); set => SetValue("collection", value); }
+        // the pieces of it the account has had Shiny (Shared/resources/ShinyRolls.cs)
+        public ushort[] CollectionShiny { get => GetValue<ushort[]>("collectionShiny") ?? new ushort[0]; set => SetValue("collectionShiny", value); }
         // the Shards of the Mad God the Pen Keeper keeps for the account (WorldServer Player.PetPen.cs)
         public int PenShards { get => GetValue<int>("penShards"); set => SetValue("penShards", value); }
         // the biggest pets the Pen Keeper feeds for the account (Shared.pets.PetLevels.Sizes: 0 Tiny,
@@ -100,6 +103,20 @@ namespace Shared.database.account
         public const int PotionStorageBase = 50;
         public const int PotionStoragePerLevel = 50;
         public const int PotionStorageUpgradeCost = 500;
+        // The Key & Pet Storage's upgrades (KeyPetStore), its keys' and its pets' apart: how many were
+        // bought, and how many of those with fame. Only the purchase's script writes them.
+        public static string StorageLevelField(KeyPetKind kind) => kind == KeyPetKind.Pet ? "petStorageLevel" : "keyStorageLevel";
+        public static string StorageFameField(KeyPetKind kind) => kind == KeyPetKind.Pet ? "petStorageFame" : "keyStorageFame";
+        public int StorageLevel(KeyPetKind kind) => Math.Max(0, GetValue<int>(StorageLevelField(kind)));
+        public int StorageBoughtWithFame(KeyPetKind kind) => Math.Max(0, GetValue<int>(StorageFameField(kind)));
+        // how many of each key, or of each pet, it holds
+        public int StorageCapacity(KeyPetKind kind) => 1 + StorageLevel(kind);
+        public int StorageFamePrice(KeyPetKind kind) => UnlockPrices.FamePrice(UnlockPrices.StorageFame, StorageBoughtWithFame(kind));
+        public void ReloadStorage(KeyPetKind kind)
+        {
+            Reload(StorageLevelField(kind));
+            Reload(StorageFameField(kind));
+        }
         // the forge shards stored, in the order of ForgeStorage.Shards (the world server's)
         public int[] ForgeShards { get => GetValue<int[]>("forgeShards") ?? new int[0]; set => SetValue("forgeShards", value); }
         // quests, daily login rewards and achievements (Shared.quests.QuestState, as JSON)

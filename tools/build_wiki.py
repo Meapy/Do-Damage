@@ -79,6 +79,7 @@ COMMAND_HELP = {
     "guildvault": "The guild vault's log: who put in or took out what, the newest first: <code>/gvault [count]</code>.",
     "arena": "Into the Arena's next game, the one its Nexus portal leads to.",
     "crucible": "Into the Crucible, the boss-only tower over the Arena (round 50 of the Arena or a Gilded Realm Pass; one climb a day, two with the Pass). <code>/crucible status</code>: whether it's open to you, your climbs left today and the best climbs. See <a href=\"crucible.html\">The Crucible</a>.",
+    "guide": "Your guide through the <a href=\"getting-started.html#your-first-steps\">First Steps</a>: <code>/guide talk</code>, <code>/guide go</code> (where your step is done), <code>/guide off</code> and <code>/guide on</code>.",
     "gear": "Free starter gear for your class, and a couple of boosters. See below for its limits.",
     "shop": "Opens a shop: weapons, abilities, armor, rings, consumables, keys and pets for fame, and the gold shops (elderkeys for the Elder dungeons' keys). With no name it lists the shops.",
     "sellfame": "Selling items for fame is now done at the Divine Forge in the Nexus; this points you to it.",
@@ -91,11 +92,13 @@ COMMAND_HELP = {
     "market": "To the Market Broker in the Nexus's market square, from anywhere: the <a href=\"marketplace.html\">Marketplace</a>, where players sell to each other for fame.",
     "sell": "Lists an item on the <a href=\"marketplace.html\">Marketplace</a> without opening it: <code>/sell &lt;slot&gt; &lt;price&gt; [days]</code>, the slot 1-8 (9-16 for the backpack), for 1 to 7 days (3 if not given).",
     "forgelist": "The recipes are in the Divine Forge's window, in the Nexus; this points you to it.",
+    "shinies": "The best <a href=\"equipment.html#shiny-items\">Shiny items</a> ever found, and how many dropped for you.",
     "trade": "Asks a player to trade: <code>/trade &lt;name&gt;</code>. Needs 2 rank stars; clicking a player's name and choosing Trade doesn't.",
     "visit": "Asks a player to let you join them in their dungeon, the Arena or another instance: <code>/visit &lt;name&gt;</code> (<code>/visit cancel</code> takes it back). See <a href=\"#visiting-a-friend\">Visiting a friend</a>.",
     "summon": "Asks a player to come to your dungeon, the Arena or another instance: <code>/summon &lt;name&gt;</code> (<code>/summon cancel</code> takes it back). See <a href=\"#visiting-a-friend\">Visiting a friend</a>.",
     "back": "With a Gilded <a href=\"realm-pass.html\">Realm Pass</a>: takes you back into the last dungeon, Arena or other instance you left, once for each, apart from <code>/visit</code>'s and <code>/summon</code>'s trips. See <a href=\"#visiting-a-friend\">Visiting a friend</a>.",
-    "help": "From a dungeon or instance, asks online players in the Nexus or a realm to join you. See <a href=\"#visiting-a-friend\">help calls</a>.",
+    "help": "From a dungeon or instance, asks online players in the Nexus or a realm to join you, and calls some of the Lantern Company; in Realm 2 the Company comes to you. See <a href=\"#visiting-a-friend\">help calls</a>.",
+    "dismiss": "Sends off the Lantern Company, the NPC adventurers <code>/help</code> brings.",
     "phelp": "Like <code>/help</code>, but asks online party members in the Nexus or a realm.",
     "ghelp": "Like <code>/help</code>, but asks online guild members in the Nexus or a realm.",
     "yes": "Says yes to the player asking to visit or summon you (the <b>Yes</b> of the box in the corner).",
@@ -400,7 +403,7 @@ BOSS_OVERRIDE = {"Tomb of the Ancients": "Tomb Defender", "Elder Tomb of the Anc
                  "The Elder Void": "Elder LH Void Entity",
                  "Belladonna's Garden": "vlntns Botany Bella",
                  "Beachzone": "Masked Party God", "Elder Beach Zone": "Elder Masked Party God",
-                 "Hidden Interregnum": "The Wanderer",
+                 "Hidden Interregnum": "The Wanderer", "The Machine": "Null",
                  "Lair of Draconis": "LOD Ivory Wyvern", "The Ivory Wyvern": "LOD Ivory Wyvern", "The Elder Ivory Wyvern": "Elder Ivory Wyvern",
                  "Lair of Elder Draconis": "Elder Ivory Wyvern",
                  "Lair of Shaitan": "md1 Head of Shaitan",
@@ -638,11 +641,24 @@ INTERREGNUM_NOTE = ("One round room and five bosses. Black Blade Ozuchi starts a
                     "you. At his last point of health he heals fully for the finale: rings of gates close in, and swords land "
                     "on the red circles and go off four times.")
 
+MACHINE_NOTE = ("One round room adrift in falling code, with Null in the middle and twenty-three servers asleep round the edge. He "
+                "throws rings of stars from the middle, then blinks to a side of the room and closes two lines of spikes on you. At "
+                "80%, 60%, 40% and 20% of his health he can't be hurt and wakes one group of The Servers, picked at random, so no two "
+                "runs meet the same ones; he's back when the last of them falls. Some guard each other: kill the snake from its tail, "
+                "the three rings from the outermost in. \"Enable the firewalls!\": the edge of the floor burns and walls sweep in "
+                "from both sides, so stay inside and step out of his bombs. \"Prepare to feel the DISCONNECT\": a quarter of the "
+                "floor flashes twice and is gone for a second and a half. Whoever stands on it loses 150 health, armour or not, and "
+                "is thrown to the nearest floor. \"I hope you're ready to crash and burn!\" brings both together, and \"The system is "
+                "crashing!\" five streams of shots that wind one way and then back. At 10% he's beaten: keep out of what comes "
+                "through the four rifts for ten seconds until everything reboots. The way in is The Glitch: when an event falls in a "
+                "realm it sometimes breaks in there, and its death always leaves the portal.")
+
 # what's particular about a dungeon's fight (a row of its card on the Dungeons page)
 DUNGEON_FIGHT_NOTES = {
     "Belladonna's Garden": BELLA_NOTE,
     "Beachzone": BEACH_NOTE,
     "Hidden Interregnum": INTERREGNUM_NOTE,
+    "The Machine": MACHINE_NOTE,
     "Elder Beach Zone": BEACH_NOTE + " The Elder hosts and god have twice the health, hit harder and attack a third more often.",
     "Forest Maze": MEGAMOTH_NOTE,
     "Pirate Cave": DREADSTUMP_NOTE,
@@ -991,6 +1007,9 @@ class Gen:
     def gen_quests_monthly(self, used):
         return self.quests.pool("monthly")
 
+    def gen_quests_newcomer(self, used):
+        return self.quests.newcomer()
+
     def gen_quests_bonuses(self, used):
         return self.quests.bonuses()
 
@@ -1089,6 +1108,7 @@ class Gen:
             "slot_cost": "%d %s" % (a["slot_cost"], a["slot_currency"]),
             "vault_chest_price": a["vault_chest_price"], "potion_stack": a["potion_stack"],
             "unlock_doubles": a["unlock_doubles"], "slot_gold": a["slot_gold"], "vault_gold": a["vault_gold"],
+            "keypet_base": a["keypet_base"], "keypet_fame": a["keypet_fame"], "keypet_gold": a["keypet_gold"],
             "storage_base": a["storage_base"], "storage_step": a["storage_step"], "storage_cost": a["storage_cost"],
             "gear_level": g["max_level"], "gear_max_tier": g["max_tier"],
             "gear_boosters": joined([with_article(self.d.name(b))
@@ -1135,6 +1155,40 @@ class Gen:
             raise SystemExit("wiki: no generator for {{gen:%s}}" % name)
         return fn(used)
 
+    # --- Shiny items, {{gen:shiny}} --------------------------------------------------------------
+
+    def gen_shiny(self, used):
+        """What a Shiny item is (Shared/resources/ShinyRolls.cs); nothing until they drop."""
+        chance = wd.shiny_chance()
+        if chance <= 0:
+            return ""
+        r = wd.shiny_rolls()
+
+        def span(good, bad):
+            return "+%g to +%g%%" % r[good], "&minus;%g to &minus;%g%%" % (-r[bad][1], -r[bad][0])
+
+        rows = [("Weapon", "Damage") + span("DamageRange", "DamageFlaw"),
+                ("", "Rate of fire") + span("RateRange", "RateFlaw"),
+                ("", "Range") + span("RangeRange", "RangeFlaw"),
+                ("Ability", "Power: its damage, heals and shields") + span("PowerRange", "PowerFlaw"),
+                ("", "Mana cost", "&minus;%g to &minus;%g%%" % r["ManaRange"], "+%g to +%g%%" % (-r["ManaFlaw"][1], -r["ManaFlaw"][0])),
+                ("Armor, ring", "Each stat it gives", "+%g to +%g%%" % (r["OwnMin"], r["OwnMax"]), "&minus;%g to &minus;%g%%" % (r["OwnFlawMin"], r["OwnFlawMax"]))]
+        table = "".join("<tr><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td></tr>" % row for row in rows)
+        return ('<h2 id="shiny-items">Shiny items</h2>'
+                "<p>About 1 in %d untiered items a monster drops for you comes out <b>Shiny</b>: always better than the plain item, "
+                "by numbers rolled for that one alone, so two the same are very rare. It comes in a white bag or better.</p>"
+                "<p>Not every roll is a gain. One of them may be a little worse than on the plain item, and a stat may drop by a few "
+                "points, but the item as a whole never is: a Shiny weapon does at least %g%% more damage a second.</p>"
+                '<div class="table-wrap"><table><thead><tr><th>Item</th><th>Roll</th><th>Usually</th><th>When it\'s the worse one</th></tr></thead>'
+                "<tbody>%s</tbody></table></div>"
+                "<p>Each also gives %d to %d points of bonus stats over two stats, or %d to %d over three on armor, rings and abilities that "
+                "do no damage or healing (a point is 1 of a stat, or about 10 HP or MP). Its tooltip lists every roll, its <b>quality</b> (how "
+                "close it came to the best rolls there are), and which one it is and who found it.</p>"
+                "<p>Shinies can be traded and sold: the <a href=\"marketplace.html\">Marketplace</a> has a <b>Shiny</b> filter while any are for sale. "
+                "They don't fill buy orders, and the Divine Forge won't melt or break them down. A Realmforged item made from a Shiny one keeps its "
+                "rolls. <b>A Shiny never comes back when its character dies</b>, Realmforged or not. <code>/shinies</code> lists the best ever found.</p>"
+                % ((round(1 / chance), r["LeastDps"], table) + tuple(map(int, r["FewPoints"] + r["ManyPoints"]))))
+
     # --- commands ----------------------------------------------------------------------------
     def gen_commands(self, used):
         rows = []
@@ -1144,7 +1198,7 @@ class Gen:
             if rank != "Regular":
                 staff += 1
                 continue
-            if name in COMMAND_HIDDEN or not listed:
+            if name in COMMAND_HIDDEN or not listed or name == "shinies" and wd.shiny_chance() <= 0:
                 continue
             words = COMMAND_HELP.get(name)
             if not words:
@@ -2174,9 +2228,9 @@ def build(out_root, values=None):
     print("wiki: %d pages, %d dungeons, %d gear items on %d gear pages, %d search entries" % (
         len(pages), len(gen.dungeons()), len(gen.equip.items), len(written) - len(pages), len(index)))
     return {"DUNGEONS": str(len(gen.dungeons())), "CLASSES": str(len(gen.d.classes())), "INDEX": stamp,
-            # gear players can get: not the future, set, reward, admin or retired items
+            # gear players can get: not the future, reward, admin or retired items
             "GEAR": "{:,}".format(sum(1 for it in gen.equip.items if it["group"] in
-                                      ("tiered", "untiered", "legendary", "ascended", "ethereal"))),
+                                      ("tiered", "untiered", "set", "legendary", "ascended", "ethereal"))),
             **stage_bosses(gen.d, out_root)}
 
 

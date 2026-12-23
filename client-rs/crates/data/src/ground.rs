@@ -58,6 +58,9 @@ pub struct Ground {
     pub inner_corner: Option<TextureData>,
     pub same_type_edge_mode: bool,
     pub top: Option<(TextureData, Animate)>,
+    /// `<Top>` lies on the ground, over the tile (the Lair of Draconis's miasma): always where the
+    /// ground hurts, so no hazard goes unseen, and where the XML has `<TopOnGround/>` (its edges).
+    pub top_on_ground: bool,
     /// `<Color>`: the minimap colour, if given (otherwise the texture's most common colour).
     pub color: Option<u32>,
     pub xml: Element,
@@ -94,6 +97,7 @@ impl Ground {
             top: xml.child("Top").map(|t| {
                 (TextureData::from_xml(t), xml.child("TopAnimate").map(Animate::from_xml).unwrap_or_default())
             }),
+            top_on_ground: xml.has("Top") && !xml.has("Roof") && (xml.has("TopOnGround") || xml.int("MaxDamage", 0) > 0),
             color: xml.child("Color").map(|c| crate::xml::as3_int(&c.text) as u32),
             xml: xml.clone(),
         }

@@ -230,6 +230,7 @@ pub enum Toggle {
     OthersDamage,
     Linger,
     DungeonGuide,
+    Adventurers,
     AimStick,
     AimAssist,
     TouchLeft,
@@ -238,12 +239,13 @@ pub enum Toggle {
 }
 
 /// The Visuals tab's switches: what's shown in the world, under "World"...
-const VISUALS_WORLD: [(Toggle, &str); 5] = [
+const VISUALS_WORLD: [(Toggle, &str); 6] = [
     (Toggle::Particles, mark("Particles and effects")),
     (Toggle::Shadows, mark("Shadows")),
     (Toggle::HpBars, mark("Health bars")),
     (Toggle::DamageNumbers, mark("Damage numbers")),
     (Toggle::Crosshair, mark("Crosshair")),
+    (Toggle::Adventurers, mark("NPC adventurers")),
 ];
 
 /// ...and other players' things, under "Other players" (their sliders above them).
@@ -476,6 +478,9 @@ pub struct Settings {
     /// A Gilded Realm Pass shows the shortest way to a dungeon's boss as a trail of arrows
     /// (guide.rs); off, the server isn't asked for it.
     pub dungeon_guide: bool,
+    /// The Lantern Company, the NPC adventurers of the Nexus and Realm 2 (a new player's guide
+    /// shows either way).
+    pub adventurers: bool,
     /// A crosshair at the mouse over the world, instead of the pointer.
     pub crosshair: bool,
     /// Its style, colour and size, and the player's own (the Crosshair tab).
@@ -490,6 +495,8 @@ pub struct Settings {
     pub centered: bool,
     /// The frame rate on screen.
     pub show_fps: bool,
+    /// The First Steps' box (`newcomer.rs`) folded to its header.
+    pub first_steps_folded: bool,
     /// Draw as many frames as the computer can, not waiting for the display (vsync off).
     pub unlock_fps: bool,
     /// How big the world is drawn: 1 is the AIR client's 50 pixels a tile; less shows more.
@@ -573,6 +580,7 @@ impl Default for Settings {
             auto_realm: false,
             linger: true,
             dungeon_guide: true,
+            adventurers: true,
             crosshair: true,
             crosshair_look: Look::default(),
             player_alpha: 1.0,
@@ -581,6 +589,7 @@ impl Default for Settings {
             rotation: true,
             centered: true,
             show_fps: false,
+            first_steps_folded: false,
             zoom: 1.0,
             chat_size: 1.0,
             chat_alpha: 1.0,
@@ -677,6 +686,7 @@ impl Settings {
             Toggle::AutoRealm => &mut self.auto_realm,
             Toggle::Linger => &mut self.linger,
             Toggle::DungeonGuide => &mut self.dungeon_guide,
+            Toggle::Adventurers => &mut self.adventurers,
             Toggle::OthersDamage => &mut self.others_damage,
             Toggle::AimStick => &mut self.aim_stick,
             Toggle::AimAssist => &mut self.aim_assist,
@@ -708,6 +718,7 @@ impl Settings {
         flag("allowRotation", self.rotation);
         flag("cameraCentered", self.centered);
         flag("showStatistics", self.show_fps);
+        flag("firstStepsFolded", self.first_steps_folded);
         flag("unlockFps", self.unlock_fps);
         flag("fullscreen", self.fullscreen);
         flag("glow", self.glow);
@@ -723,6 +734,7 @@ impl Settings {
         flag("autoUseRealmMaterials", self.auto_realm);
         flag("lingerAtGrave", self.linger);
         flag("dungeonGuide", self.dungeon_guide);
+        flag("npcAdventurers", self.adventurers);
         flag("othersDamageNumbers", self.others_damage);
         flag("touchAimStick", self.aim_stick);
         flag("touchAimAssist", self.aim_assist);
@@ -813,6 +825,7 @@ impl Settings {
                 "allowRotation" => s.rotation = on,
                 "cameraCentered" => s.centered = on,
                 "showStatistics" => s.show_fps = on,
+                "firstStepsFolded" => s.first_steps_folded = on,
                 "unlockFps" => s.unlock_fps = on,
                 "fullscreen" => s.fullscreen = on,
                 "playSFX" => s.sound.sfx = on,
@@ -823,6 +836,7 @@ impl Settings {
                 "autoUseRealmMaterials" => s.auto_realm = on,
                 "lingerAtGrave" => s.linger = on,
                 "dungeonGuide" => s.dungeon_guide = on,
+                "npcAdventurers" => s.adventurers = on,
                 "pingsFrom" => s.pings_from = PingsFrom::from_name(value).unwrap_or_default(),
                 "touchControls" => s.touch_mode = TouchMode::from_name(value).unwrap_or_default(),
                 "touchAimStick" => s.aim_stick = on,
@@ -1822,6 +1836,7 @@ mod tests {
         s.ping_sounds = false;
         s.linger = false;
         s.dungeon_guide = false;
+        s.adventurers = false;
         let back = Settings::from_text(&s.to_text());
         assert_eq!(back, s);
         // Lines another version wrote stay, and its keys don't take a key this one gives.

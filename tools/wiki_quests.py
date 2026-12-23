@@ -33,6 +33,9 @@ class Quests:
     def __init__(self, gen):
         self.gen = gen
         self.q = load()
+        # (the Shiny achievement shows in the game once they drop)
+        if wd.shiny_chance() <= 0:
+            self.q["achievements"] = [a for a in self.q["achievements"] if a["event"] != "shiny"]
 
     def reward(self, r):
         if r.get("item"):
@@ -53,6 +56,14 @@ class Quests:
             rows.append("<tr><td><b>%s</b>%s</td><td>%s</td><td>%s</td></tr>"
                         % (esc(q["title"]), note, esc(fill(q["text"], q["goal"])), self.rewards(q.get("rewards", []))))
         return ('<div class="table-wrap"><table><thead><tr><th>Quest</th><th>What to do</th><th>Reward</th></tr></thead>'
+                "<tbody>%s</tbody></table></div>" % "".join(rows))
+
+    def newcomer(self):
+        rows = []
+        for i, q in enumerate(self.q["newcomer"], 1):
+            rows.append("<tr><td>%d</td><td><b>%s</b></td><td>%s</td><td>%s</td></tr>"
+                        % (i, esc(q["title"]), esc(fill(q["text"], q["goal"])), self.rewards(q.get("rewards", []))))
+        return ('<div class="table-wrap"><table><thead><tr><th></th><th>Step</th><th>What to do</th><th>Reward</th></tr></thead>'
                 "<tbody>%s</tbody></table></div>" % "".join(rows))
 
     def bonuses(self):
@@ -123,5 +134,5 @@ class Quests:
             "quests_login_days": len(q["login"]), "quests_login_fame": "{:,}".format(login_fame),
             "quests_achievements": len(q["achievements"]), "quests_tiers": tiers,
             "quests_max_points": "{:,}".format(len(q["achievements"]) * sum(q["tierPoints"])),
-            "quests_pool": len(q["quests"]),
+            "quests_pool": len(q["quests"]), "quests_steps": len(q["newcomer"]),
         }

@@ -28,6 +28,7 @@ namespace Tests
         {
             Assert.Equal(500, UnlockPrices.SlotGold);
             Assert.Equal(250, UnlockPrices.VaultGold);
+            Assert.Equal(100, UnlockPrices.StorageGold);
         }
     }
 }

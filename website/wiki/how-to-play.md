@@ -120,7 +120,7 @@ with good loot. Beat enough of them ({{v:realm_close}}) and the realm closes, se
 Death is permanent. The character and everything it wore and carried are gone. You keep:
 
 - its **fame**, added to your account;
-- everything in your **vault** and potion storage;
+- everything in your **vault**, potion storage and Key & Pet Storage;
 - your rank stars.
 
 > **Careful:** Don't take your best gear somewhere you aren't ready for. Put it in your vault
@@ -151,7 +151,8 @@ reel on the death screen. More base fame means a better reel:
 Some of what the character carried comes back too, picked at random: a one-in-four chance of the
 first item (one in two from 400 base fame, and one sure from 800, two from 1,600, three from
 3,000, four from 6,000), each further item at half the chance of the one before. Health and magic
-potions never come back.
+potions never come back. What does waits in your Gift Chest, or, when it's imprinted, corrupted or
+Realmforged, in your [Marketplace](marketplace.html) box just as it was.
 
 ### Legends and replays
 

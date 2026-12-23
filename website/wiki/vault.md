@@ -3,7 +3,7 @@ title: Your vault and the shops
 nav: 31
 section: The Nexus
 icon: Vault Portal
-summary: Your vault in Do Damage: vault chests, gift chests, potion storage, the Collection, plus the shops, keys, skins and gold.
+summary: Your vault in Do Damage: vault chests, gift chests, potion storage, key and pet storage, the Collection, plus the shops, keys, skins and gold.
 blurb: Where your items stay safe, and where to spend your fame.
 ---
 ## Your vault
@@ -19,6 +19,11 @@ vault chest is **safe when a character dies**, so keep your best things here.
   take items out.
 - **Potion storage** keeps spare stat potions, {{v:storage_base}} of each to start. Its window lets
   you drink just enough to max a stat, so nothing is wasted.
+- **Key & Pet Storage**, the cabinet beside it, keeps dungeon keys and pets: {{v:keypet_base}} of each
+  key and {{v:keypet_base}} of each pet to start. Holding 1 more of every key, or of every pet, costs
+  {{v:keypet_fame}} fame or {{v:keypet_gold}} gold, and the two are upgraded separately. The fame price
+  doubles after every {{v:unlock_doubles}} bought with fame; the gold price stays. Pets keep their
+  level in there. Take a key or a pet out to use it.
 - **The Collection** is a golden trophy showing every piece of gear in the game, lit up once your
   account has had it.
 - **A Training Dummy** tells you your damage a second when you shoot it.

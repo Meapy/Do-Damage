@@ -66,7 +66,7 @@ namespace WorldServer.core.worlds.impl
         {
             "New here? Type /gear for free starter gear!",
             "Type /godlands to jump straight to the Godlands, the realm's toughest and richest part. Get some levels first!",
-            "Type /realm to go to a realm, and /nexus to come back here from anywhere.",
+            "Type /realm to go to a realm. Your Nexus key, or the Nexus button on a phone, brings you back here from anywhere.",
             "The spawn heals you while you stand on it, and so do the stone water basins around it.",
             "Type /vault to store items in your vault; they stay safe when a character dies.",
             "Type /shop to see the shops: abilities, weapons, armor, potions and keys for fame.",
@@ -171,7 +171,7 @@ namespace WorldServer.core.worlds.impl
                 {
                     var lines = _world.Levels != null ? IslandLines : Lines;
                     _line %= lines.Length;
-                    SayNear(lines[_line]);
+                    SayNear(lines[_line], tip: true);
                     _line = (_line + 1) % lines.Length;
                 }
                 _giftNewsNext = !_giftNewsNext;
@@ -242,6 +242,24 @@ namespace WorldServer.core.worlds.impl
             return m == 1 ? "1 minute" : $"{m} minutes";
         }
 
+        /// <summary>Dry ground at the island's edge by the duck nearest a spot; null without ducks.</summary>
+        public (float X, float Y, float? Z)? Shore(float x, float y)
+        {
+            var duck = _gifts.Where(g => !g.Dead && g.World == _world).OrderBy(g => (g.X - x) * (g.X - x) + (g.Y - y) * (g.Y - y)).FirstOrDefault();
+            if (duck == null)
+                return null;
+            var paths = new WalkPaths(_world);
+            var (cx, cy) = _centre;
+            var a = MathF.Atan2(duck.Y - cy, duck.X - cx);
+            for (var r = 13f; r > 3; r -= 0.5f)
+            {
+                var (sx, sy) = (cx + MathF.Cos(a) * r, cy + MathF.Sin(a) * r);
+                if (paths.Walkable((int)sx, (int)sy, _pondLevel))
+                    return (sx, sy, _pondLevel * _world.LevelHeight);
+            }
+            return null;
+        }
+
         // GIFT_COUNT ducks, each on its own open tile of the pond (no object on it) round the island,
         // on the spawn's floor: its water, or at Christmas its ice
         private void SpawnGifts()
@@ -286,18 +304,24 @@ namespace WorldServer.core.worlds.impl
                 if (_greeted.ContainsKey(player.Id) || player.SqDistTo(_bot) > GREET_RANGE * GREET_RANGE)
                     continue;
                 _greeted[player.Id] = _clock + GREET_AGAIN;
-                var line = player.Level < commands.doomed.GearCommand.MAX_LEVEL
+                // someone on their First Steps has a guide; without one, they hear which comes next
+                if (player.Guides?.HasGuide == true)
+                    continue;
+                var line = player.Quests?.Book.NewcomerStep is { } step
+                    ? $"Hi {player.Name}! Your next step: {step.Describe()}"
+                    : player.Level < commands.doomed.GearCommand.MAX_LEVEL
                     ? $"Hi {player.Name}! Type /gear for free starter gear, then /realm to go fight. /godlands takes you to the Godlands."
                     : $"Hi {player.Name}! Type /godlands to go straight to the Godlands.";
                 player.Client.SendPacket(Speech(line));
             }
         }
 
-        private void SayNear(string text)
+        // (a tip isn't for someone whose guide is telling them what to do next)
+        private void SayNear(string text, bool tip = false)
         {
             var packet = Speech(text);
             foreach (var player in _world.Players.Values)
-                if (player.SqDistTo(_bot) < TALK_RANGE * TALK_RANGE)
+                if (player.SqDistTo(_bot) < TALK_RANGE * TALK_RANGE && !(tip && player.Guides?.HasGuide == true))
                     player.Client.SendPacket(packet);
         }
 

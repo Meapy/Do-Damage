@@ -151,9 +151,14 @@ namespace Shared.resources
         public readonly bool NoPierce;
         public readonly bool Gathered;          // one arrow for all of them
         public readonly float RateMult;
+        // a Shiny item's (ShinyRolls.cs), after all the rest: tenths of a percent more damage and range
+        public readonly int ShinyDamage, ShinyRange;
 
-        private ImprintShot(int[] damage, int rangePercent, int rangeTenths, bool noPierce, bool gathered, float rateMult)
+        private ImprintShot(int[] damage, int rangePercent, int rangeTenths, bool noPierce, bool gathered, float rateMult,
+            int shinyDamage = 0, int shinyRange = 0)
         {
+            ShinyDamage = shinyDamage;
+            ShinyRange = shinyRange;
             DamagePercents = damage;
             RangePercent = rangePercent;
             RangeTenths = rangeTenths;
@@ -244,6 +249,12 @@ namespace Shared.resources
                 RateMult * (1 + 2 * c[Corruption.RateOfFire] / 100f));
         }
 
+        // these shots from a Shiny item, its rolls in tenths of a percent: the last thing applied (the
+        // client's `Shot::shined`)
+        public ImprintShot Shined(int damage, int rate, int range) =>
+            damage == 0 && rate == 0 && range == 0 ? this
+                : new ImprintShot(DamagePercents, RangePercent, RangeTenths, NoPierce, Gathered, RateMult * (1 + rate / 1000f), damage, range);
+
         // an ability's own shots at `percent` of their damage (a tempered Realmforged ability)
         public static ImprintShot Percent(int percent) =>
             percent == 100 ? None : new ImprintShot(new[] { percent }, 100, 0, false, false, 1);
@@ -252,7 +263,7 @@ namespace Shared.resources
         {
             foreach (var p in DamagePercents)
                 roll = roll * p / 100;
-            return roll;
+            return ShinyRolls.Raise(roll, ShinyDamage);
         }
 
         // the shot's lifetime in ms: the range it's set to, else the weapon's, then scaled (whole
@@ -261,7 +272,7 @@ namespace Shared.resources
         {
             var speed = (int)desc.Speed;
             var life = RangeTenths > 0 && speed > 0 ? RangeTenths * 1000 / speed : (int)desc.LifetimeMS;
-            return life * RangePercent / 100;
+            return ShinyRolls.Raise(life * RangePercent / 100, ShinyRange);
         }
 
         public int NumProjectiles(Item weapon) => Gathered ? 1 : weapon.NumProjectiles;

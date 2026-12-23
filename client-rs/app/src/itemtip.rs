@@ -26,6 +26,7 @@ use crate::hud::{
 };
 use crate::i18n::{tf, tn, tr};
 use crate::theme::{self, color};
+use bsk_data::shiny::Shiny;
 use bsk_data::xml::Element;
 use bsk_data::{GameData, ObjectDesc};
 use crate::hud::stat;
@@ -81,6 +82,14 @@ pub struct ItemState<'a> {
     pub doses: Option<i32>,
     /// Whose it is, for the Apotheosis imprints' share of their stats.
     pub owner: Option<&'a GameObj>,
+}
+
+impl<'a> ItemState<'a> {
+    /// All that an item's data (`ItemData` JSON) says, `owner` as `ItemState::owner` has it.
+    pub fn of(data: &'a str, owner: Option<&'a GameObj>) -> Self {
+        use bsk_data::imprint;
+        ItemState { imprints: imprint::parse(data), corruption: imprint::corruption(data), reversed: imprint::reversed(data), data, owner, ..Default::default() }
+    }
 }
 
 pub fn item_tooltip(data: &GameData, item: i32, me: Option<&GameObj>, kind: SlotKind) -> Vec<Line> {
@@ -157,7 +166,8 @@ fn arrow(mine: Option<f64>, worn: Option<f64>, higher_is_better: bool, unit: &st
     Some((format!(" {mark}{}{unit}", num((a - b).abs())), if better { color::GOOD } else { WORSE }))
 }
 
-/// What an item's tooltip compares with another's: its own numbers, before any bonus.
+/// What an item's tooltip compares with another's: its own numbers (a Shiny one's rolls among
+/// them), before any bonus.
 #[derive(Default)]
 struct ItemNumbers {
     /// An item was there to compare with.
@@ -173,17 +183,18 @@ struct ItemNumbers {
     boosts: Vec<(i32, i32)>,
 }
 
-fn item_numbers(desc: &ObjectDesc) -> ItemNumbers {
+fn item_numbers(desc: &ObjectDesc, shiny: &Shiny) -> ItemNumbers {
     let xml = &desc.xml;
+    let up = |v: f64, tenths: i32| v * (1000 + tenths) as f64 / 1000.0;
     let mut n = ItemNumbers { present: true, ..Default::default() };
     if let Some(p) = desc.projectiles.get(&0) {
         n.shots = Some(desc.num_projectiles() as f64);
-        n.damage = Some((p.min_damage + p.max_damage) as f64 / 2.0);
-        n.range = Some(p.speed as f64 * p.lifetime as f64 / 10000.0);
-        n.rate_of_fire = Some(desc.rate_of_fire());
+        n.damage = Some(up((p.min_damage + p.max_damage) as f64 / 2.0, shiny.damage + shiny.power));
+        n.range = Some(up(p.speed as f64 * p.lifetime as f64 / 10000.0, shiny.range));
+        n.rate_of_fire = Some(up(desc.rate_of_fire(), shiny.rate));
     }
     if xml.has("Usable") {
-        n.mp_cost = xml.text_of("MpCost").and_then(|c| c.trim().parse().ok());
+        n.mp_cost = xml.text_of("MpCost").and_then(|c| c.trim().parse().ok()).map(|c: i32| bsk_data::shiny::mp_cost(c, shiny.mana) as f64);
         n.cooldown = Some(xml.number("Cooldown", 0.5));
     }
     n.fame_bonus = xml.text_of("FameBonus").and_then(|f| f.trim().parse().ok());
@@ -191,14 +202,15 @@ fn item_numbers(desc: &ObjectDesc) -> ItemNumbers {
         .children_named("ActivateOnEquip")
         .filter(|a| a.text.trim() == "IncrementStat")
         .map(|b| (b.attr_int("stat", -1), b.attr_int("amount", 0)))
+        .chain(shiny.stats.iter().copied())
         .collect();
     n
 }
 
 /// What this item is compared with: `None` when there's nothing to compare (it's the one worn,
-/// the same item is worn, or we can't wear it); otherwise the item worn in the slot it would go
-/// in, `Some(None)` for an empty slot.
-fn worn_for(data: &GameData, item: i32, me: Option<&GameObj>, kind: SlotKind) -> Option<Option<i32>> {
+/// the same item is worn, neither of them Shiny, or we can't wear it); otherwise the item worn in
+/// the slot it would go in and its data, `Some(None)` for an empty slot.
+fn worn_for<'a>(data: &GameData, item: i32, item_data: &str, me: Option<&'a GameObj>, kind: SlotKind) -> Option<Option<(i32, &'a str)>> {
     if matches!(kind, SlotKind::Equip(_)) {
         return None;
     }
@@ -207,8 +219,12 @@ fn worn_for(data: &GameData, item: i32, me: Option<&GameObj>, kind: SlotKind) ->
     let types = class_slot_types(data.objects.get(&me.object_type));
     let i = types.iter().take(4).position(|&t| t == slot_type && t != 0)?;
     match me.stat_int(slot_stat(i as u8)).filter(|&w| w > 0) {
-        Some(w) if w == item => None,
-        worn => Some(worn),
+        Some(w) => {
+            let worn = me.stat_str(crate::hud::slot_data_stat(i as u8)).unwrap_or("");
+            let shiny = bsk_data::shiny::is(item_data) || bsk_data::shiny::is(worn);
+            (w != item || shiny).then_some(Some((w, worn)))
+        }
+        None => Some(None),
     }
 }
 
@@ -387,11 +403,13 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
     let mut t = Tip::default();
 
     // Compared with what's worn in its slot.
-    let mine = item_numbers(desc);
-    let worn = match worn_for(data, item, me, kind) {
+    let shiny = bsk_data::shiny::parse(st.data);
+    let rolls = shiny.clone().unwrap_or_default();
+    let mine = item_numbers(desc, &rolls);
+    let worn = match worn_for(data, item, st.data, me, kind) {
         None => ItemNumbers::default(),
         Some(None) => ItemNumbers { present: true, ..Default::default() },
-        Some(Some(w)) => data.objects.get(&(w as u16)).map(item_numbers).unwrap_or_default(),
+        Some(Some((w, worn))) => data.objects.get(&(w as u16)).map(|d| item_numbers(d, &bsk_data::shiny::parse(worn).unwrap_or_default())).unwrap_or_default(),
     };
 
     // Who can wear it: the classes with its slot type among their four equipment slots.
@@ -407,9 +425,15 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
         .iter()
         .find(|(t, _)| xml.has(t))
         .map_or(0xFFFFFF, |(_, c)| *c);
-    t.head.push(Line::new(&desc.display_id, 16.0, true, title_color));
+    if shiny.is_some() {
+        t.head.push(Line::new(&tf!("Shiny {item}", item = desc.display_id), 16.0, true, crate::shiny::COLOR));
+    } else {
+        t.head.push(Line::new(&desc.display_id, 16.0, true, title_color));
+    }
     let mut tag: Vec<(String, u32)> = Vec::new();
-    if let Some((text, c)) = tier_tag(xml) {
+    if shiny.is_some() {
+        tag.push((tr("Shiny UT").to_owned(), crate::shiny::COLOR));
+    } else if let Some((text, c)) = tier_tag(xml) {
         tag.push((text, c));
     }
     if gear {
@@ -479,7 +503,7 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
     let shoots = xml.children_named("Activate").find(|a| matches!(a.text.trim(), "Shoot" | "BulletNova" | "BulletCreate"));
     if let Some(p) = desc.projectiles.get(&0) {
         let weapon = WEAPON_SLOTS.contains(&slot_type);
-        let shot = item_shot(desc, st);
+        let shot = item_shot(desc, st).shined(if weapon { rolls.damage } else { rolls.power }, rolls.rate, rolls.range);
         // Attack: a weapon's shots and an ability's Shoot; Wisdom: an ability's shots, half
         // when Attack raises them too
         let shoot = shoots.is_some_and(|a| a.text.trim() == "Shoot");
@@ -539,6 +563,9 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
             t.details.push((row(tr("Base"), vec![val(span(p.min_damage, p.max_damage), false)]), true));
             // how it's worked out: the roll, then each bonus
             let mut factors: Vec<String> = shot.damage_percents.iter().map(|p| format!("×{}", num(*p as f64 / 100.0))).collect();
+            if shot.shiny_damage != 0 {
+                factors.push(format!("×{}", num(1.0 + shot.shiny_damage as f64 / 1000.0)));
+            }
             if att_mult != 1.0 {
                 factors.push(format!("×{}", num(att_mult)));
             }
@@ -614,7 +641,16 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
         if wis.is_some_and(|w| w >= 50) {
             wis_modded = true;
         }
-        let (rows, keywords) = activate_rows(a, share, dmg, wis);
+        let (mut rows, keywords) = activate_rows(a, share, dmg, wis);
+        // a Shiny's power raises what it does
+        if rolls.power != 0 {
+            let plain = rows;
+            rows = activate_rows(&powered(a, rolls.power), share, dmg, wis).0;
+            for (r, p) in rows.iter_mut().zip(&plain).filter(|(r, p)| r.value != p.value) {
+                r.changed = true;
+                r.base = if p.base.is_empty() { p.value.clone() } else { p.base.clone() };
+            }
+        }
         for r in rows {
             if r.changed && !r.base.is_empty() {
                 bases.push(r.base.clone());
@@ -643,8 +679,8 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
 
     // 4. Cost and fame.
     if xml.has("Usable") {
-        if let Some(cost) = xml.text_of("MpCost").and_then(|c| c.trim().parse::<f64>().ok()) {
-            let mut value = vec![val(num(cost), false)];
+        if let Some(cost) = mine.mp_cost {
+            let mut value = vec![val(num(cost), rolls.mana != 0)];
             value.extend(arrow(Some(cost), worn.mp_cost, false, ""));
             t.costs.push(row(tr("MP Cost"), value));
         }
@@ -685,7 +721,7 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
             for &s in four {
                 let (amount, other) = (total(&mine.boosts, s), total(&worn.boosts, s));
                 let name = if STAT_IDS.contains(&s) { short_stat(s) } else { stat_name(s) };
-                values.push((format!("{amount:+} {name}"), if amount == 0 { color::TEXT_MUTED } else { VALUE }));
+                values.push((format!("{amount:+} {name}"), if amount == 0 { color::TEXT_MUTED } else if rolls.stats.iter().any(|r| r.0 == s) { MODIFIED } else { VALUE }));
                 let mark = if comparing { arrow(Some(amount as f64), Some(other as f64), true, "") } else { None };
                 marks.push(mark.map_or((String::new(), 0), |(text, c)| (text.trim_start().to_owned(), c)));
             }
@@ -696,7 +732,10 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
         }
     }
 
-    // 7. Its imprints, corruption and Realmforged bands.
+    // 7. Its Shiny rolls, imprints, corruption and Realmforged bands.
+    if let Some(s) = &shiny {
+        t.bands.extend(crate::shiny::lines(s));
+    }
     t.bands.extend(imprint_lines(data, item, st.imprints, st.owner));
     t.bands.extend(corruption_lines(data, item, st.corruption, st.reversed));
     t.bands.extend(realm_lines(data, item, st.data, st.bond));
@@ -775,6 +814,22 @@ pub fn item_tooltip_with(data: &GameData, item: i32, me: Option<&GameObj>, kind:
         t.foot.push(Line::new(&tf!("Sprite by {name}", name = by), 12.0, false, theme::color::GOLD));
     }
     t.assemble()
+}
+
+/// An `<Activate>` with a Shiny's power in it, `power` tenths of a percent: its damage and its heals
+/// or shields, as the server's `ActivateEffect.ScaledTenths`, and its allies' shots.
+fn powered(a: &Element, power: i32) -> Element {
+    const SCALED: [&str; 7] = ["impactDamage", "totalDamage", "pulseDamage", "pulseHeal", "lanceDamage", "noteDamage", "lineDamage"];
+    const AMOUNTS: [&str; 8] = ["Ward", "Forcefield", "FlowStrike", "TidePearl", "Ballad", "DrawGlyph", "Heal", "HealNova"];
+    let heals = AMOUNTS.contains(&a.text.trim());
+    let mut a = a.clone();
+    for (k, v) in &mut a.attrs {
+        if SCALED.contains(&k.as_str()) || k == "allyDamage" || k == "amount" && heals {
+            let up = |n: &str| n.trim().parse::<i32>().map_or_else(|_| n.to_owned(), |n| bsk_data::shiny::raise(n, power).to_string());
+            *v = v.split('-').map(up).collect::<Vec<_>>().join("-");
+        }
+    }
+    a
 }
 
 /// "Inflicts Dazed (4s)".
@@ -1306,6 +1361,22 @@ mod tests {
 
     fn text(lines: &[Line]) -> Vec<String> {
         lines.iter().map(|l| l.pieces.iter().map(|p| p.0.as_str()).collect()).collect()
+    }
+
+    /// The worn ability's numbers with a Shiny's power in them, as the server scales them.
+    #[test]
+    fn a_shinys_power_raises_damage_and_heals_only() {
+        let act = |name: &str, attrs: &[(&str, &str)]| Element {
+            name: "Activate".into(),
+            attrs: attrs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(),
+            text: name.into(),
+            children: Vec::new(),
+        };
+        let a = powered(&act("HealNova", &[("range", "5"), ("amount", "150"), ("allyDamage", "100-200")]), 100);
+        assert_eq!((a.attr("range"), a.attr("amount"), a.attr("allyDamage")), (Some("5"), Some("165"), Some("110-220")));
+        // a stat's boost isn't power
+        assert_eq!(powered(&act("StatBoostSelf", &[("amount", "10")]), 100).attr("amount"), Some("10"));
+        assert_eq!(powered(&act("VampireBlast", &[("totalDamage", "433"), ("radius", "3")]), 83).attr("totalDamage"), Some("468"));
     }
 
     /// Every item's tooltip as text, for reading a change to the item XML through:

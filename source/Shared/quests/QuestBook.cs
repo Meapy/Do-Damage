@@ -25,7 +25,10 @@ namespace Shared.quests
     // shows (Current, Data.Achievements): for QUEST_PROGRESS.
     public readonly struct QuestChange
     {
-        public const byte Quest = 0, Achievement = 1;
+        // Newcomer: the current First Step, always at NewcomerIndex: clients from before it take
+        // any kind but 0 for an achievement's, and have none at that place
+        public const byte Quest = 0, Achievement = 1, Newcomer = 2;
+        public const int NewcomerIndex = ushort.MaxValue;
 
         public readonly byte Kind;
         public readonly int Index;
@@ -353,6 +356,66 @@ namespace Shared.quests
                 return ClaimResult.Fail("That gift has ended.");
             State.Gifts.Add(g.Id);
             return new ClaimResult { Ok = true, Message = $"{g.Title} claimed!", Rewards = g.Rewards.ToList() };
+        }
+
+        // First Steps, once: they start for a new account, and are over for any other.
+        public bool StartNewcomer(bool isNew)
+        {
+            if (State.Newcomer != null)
+                return false;
+            State.Newcomer = new NewcomerState { Over = !isNew || Data.Newcomer.Count == 0 };
+            return true;
+        }
+
+        // The step to do now; null when there's none.
+        public QuestDef NewcomerStep => State.Newcomer == null || State.Newcomer.Over ? null
+            : Data.Newcomer.FirstOrDefault(q => !State.Newcomer.Done.Contains(q.Id));
+
+        // Counts an event towards the current step: whether its progress changed.
+        public bool CountNewcomer(in QuestEvent e)
+        {
+            var step = NewcomerStep;
+            if (step == null || !step.Counts(e))
+                return false;
+            var st = State.Newcomer;
+            var before = st.Progress;
+            st.Progress = Math.Min(step.Goal, step.IsMax ? Math.Max(before, e.Value) : (int)Math.Min((long)before + e.Amount, int.MaxValue));
+            return st.Progress != before;
+        }
+
+        // Moves on once the current step's goal is reached: the step done (its rewards are owed
+        // from now on), or null.
+        public QuestDef FinishNewcomerStep()
+        {
+            var step = NewcomerStep;
+            var st = State.Newcomer;
+            if (step == null || st.Progress < step.Goal)
+                return null;
+            st.Done.Add(step.Id);
+            st.Owed.Add(step.Id);
+            st.Progress = 0;
+            if (NewcomerStep == null)
+                st.Over = true;
+            return step;
+        }
+
+        // The rewards owed for the steps done, each given out once. A guest's wait, but for those
+        // it can have at once (RewardDef.Now).
+        public List<RewardDef> TakeNewcomerRewards(bool guest = false)
+        {
+            var st = State.Newcomer;
+            if (st == null || st.Owed.Count == 0)
+                return new List<RewardDef>();
+            var owed = Data.Newcomer.Where(q => st.Owed.Contains(q.Id)).ToList();
+            var rewards = owed.SelectMany(q => q.Rewards.Where(r => guest ? r.Now && !st.Given.Contains(q.Id) : !(r.Now && st.Given.Contains(q.Id)))).ToList();
+            if (guest)
+                st.Given.AddRange(owed.Where(q => !st.Given.Contains(q.Id) && q.Rewards.Any(r => r.Now)).Select(q => q.Id));
+            else
+            {
+                st.Owed.Clear();
+                st.Given.Clear();
+            }
+            return rewards;
         }
 
         // Swaps an unfinished quest for another of its period, a few times a period.

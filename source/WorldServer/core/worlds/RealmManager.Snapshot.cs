@@ -71,8 +71,10 @@ namespace WorldServer.core.worlds
             }
             AdoptHelpers(s.Helped);
             AdoptOpened(s.Opened);
-            if (s.Events <= _EventCount && s.Bonus <= _bonus)
+            _companyEvents = Math.Max(_companyEvents, s.CompanyEvents);
+            if (s.Events <= _EventCount && s.Bonus <= _bonus && s.CompanyKills <= _companyKills)
                 return;
+            _companyKills = Math.Max(_companyKills, s.CompanyKills);
             _EventCount = Math.Max(_EventCount, s.Events);
             _bonus = Math.Max(_bonus, s.Bonus);
             SendEventLists();
@@ -107,6 +109,8 @@ namespace WorldServer.core.worlds
                 By = World.GameServer.InstanceId,
                 Events = _EventCount,
                 Bonus = _bonus,
+                CompanyKills = _companyKills,
+                CompanyEvents = _companyEvents,
                 Helped = _eventHelpers.ToDictionary(p => p.Key, p => p.Value.ToList()),
             };
             foreach (var part in _parts)
@@ -125,7 +129,7 @@ namespace WorldServer.core.worlds
             {
                 Key = a.Kind, X = a.Center.X, Y = a.Center.Y, Radius = a.Radius, Seed = a.PainterSeed,
                 LinkX = a.LinkTo?.X, LinkY = a.LinkTo?.Y, Pool = a.Link == "pool",
-                Sentry = _sideQuests.Any(e => !e.Dead && e.World == World && Layout.AreaAt((int)e.X, (int)e.Y) == a),
+                Sentry = _sideQuests.Any(e => !e.Dead && e.World == World && e.ObjectDesc.IdName == "LH Lost Sentry" && Layout.AreaAt((int)e.X, (int)e.Y) == a),
             }).ToList();
             s.Waystones = Beacons().Select(b => new RealmSnapshotPoint { X = (int)b.X, Y = (int)b.Y, Name = b.Name }).ToList();
             if (_campsPlaced)
@@ -144,6 +148,8 @@ namespace WorldServer.core.worlds
         {
             _EventCount = Math.Max(0, s.Events);
             _bonus = Math.Max(0, s.Bonus);
+            _companyKills = Math.Clamp(s.CompanyKills, 0, adventurers.CompanyRules.MostKills);
+            _companyEvents = Math.Max(0, s.CompanyEvents);
             AdoptHelpers(s.Helped);
             if (Layout != null)
                 RestoreLayout(s);

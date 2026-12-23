@@ -952,6 +952,11 @@ pub fn slot_doses(o: &GameObj, slot: u8) -> Option<i32> {
     crate::petlevels::data_int(o.stat_str(slot_data_stat(slot)).unwrap_or(""), "Doses")
 }
 
+/// Whether the item in a slot is Shiny (`bsk_data::shiny`).
+pub fn slot_shiny(o: &GameObj, slot: u8) -> bool {
+    bsk_data::shiny::is(o.stat_str(slot_data_stat(slot)).unwrap_or(""))
+}
+
 /// The health and magic potions kept in stacks (`PotionInventoryModel`): item, slot id.
 pub const POTIONS: [(i32, u8); 2] = [(2594, 254), (2595, 255)];
 
@@ -992,6 +997,8 @@ pub struct Slot {
     /// The doses an item of many doses with no next one (the super elixirs) has left, from its
     /// data (`ItemData.Doses`); none while it's full or for any other item.
     pub doses: Option<i32>,
+    /// A Shiny item (`crate::shiny`).
+    pub shiny: bool,
     rect: [f32; 4],
 }
 
@@ -1137,6 +1144,8 @@ pub enum Button {
     BuyGold(i32),
     /// The NPC's button (open its window, or go to the character list).
     Npc(crate::npc::NpcKind),
+    /// "I know my way", to a new player's guide.
+    GuideOff,
     /// A nearby player in the party list: opens the player menu.
     Member(i32),
     /// An option of the player menu, for that player.
@@ -1360,9 +1369,11 @@ pub fn interact_target(world: &World, data: &GameData) -> Option<Interact> {
             let big = matches!(kind, InteractKind::Npc { kind: crate::npc::NpcKind::Forge | crate::npc::NpcKind::Enchanter | crate::npc::NpcKind::ChampionsBoard, .. });
             // the statues fill their squares: reach them from beside
             let statue = matches!(kind, InteractKind::Npc { kind: crate::npc::NpcKind::ChampionStatue, .. });
+            // a guide walks up to us, so anything else in reach comes before it
+            let guide = matches!(kind, InteractKind::Npc { kind: crate::npc::NpcKind::Guide, .. });
             // a portal sunk into the floor is entered from anywhere on it
-            let reach = if big { FORGE_REACH } else if statue { 1.6 } else { (d.ground_size / 2.0 * 0.9).max(1.0) };
-            (dist < reach).then_some((dist, o, d, kind))
+            let reach = if big { FORGE_REACH } else if statue { 1.6 } else if guide { 2.0 } else { (d.ground_size / 2.0 * 0.9).max(1.0) };
+            (dist < reach).then_some((if guide { dist + 100.0 } else { dist }, o, d, kind))
         })
         .min_by(|a, b| a.0.total_cmp(&b.0))
         .map(|(_, o, d, kind)| Interact {
@@ -1410,6 +1421,8 @@ pub struct HudState {
     pinned: Option<(i32, (f64, f64))>,
     /// Which of the minimap's zoom levels (`MiniMap.zoomIndex`): 0 is the closest.
     pub minimap_zoom: usize,
+    /// The option hides the Lantern Company: off the minimap too.
+    pub hide_adventurers: bool,
     /// The key bound to the Nexus, for its button (empty by touch: the picture alone).
     pub nexus_key: String,
     /// The key bound to the quest log, and how many of its rewards wait, for its button.
@@ -1544,6 +1557,8 @@ pub struct Panel {
     members: Vec<(i32, String, i32, u32)>,
     /// Other players on the minimap: id, name, where.
     minimap_players: Vec<(i32, String, (f32, f32))>,
+    /// The Lantern Company's NPCs on it, at its edge when they're out of it.
+    minimap_company: Vec<(i32, String, (f32, f32))>,
     minimap: Option<MiniView>,
     /// The boss history's button and list, when they show.
     history: Vec<[f32; 4]>,
@@ -1576,6 +1591,7 @@ impl Panel {
             pinned: None,
             members: Vec::new(),
             minimap_players: Vec::new(),
+            minimap_company: Vec::new(),
             minimap: None,
             history: Vec::new(),
         };
@@ -1595,6 +1611,7 @@ impl Panel {
                 corruption: slot_corruption(me, i),
                 reversed: slot_reversed(me, i),
                 doses: slot_doses(me, i),
+                shiny: slot_shiny(me, i),
                 rect: grid_slot(equip, s, 4, i as u32),
             });
         }
@@ -1611,6 +1628,7 @@ impl Panel {
                 corruption: slot_corruption(me, first + i),
                 reversed: slot_reversed(me, first + i),
                 doses: slot_doses(me, first + i),
+                shiny: slot_shiny(me, first + i),
                 rect: grid_slot(lay.inventory_box(), s, 4, i as u32),
             });
         }
@@ -1628,6 +1646,7 @@ impl Panel {
                 corruption: [0; 4],
                 reversed: false,
                 doses: None,
+                shiny: false,
                 rect: grid_slot(lay.potion_box(), s, 2, k as u32),
             });
         }
@@ -1706,10 +1725,17 @@ impl Panel {
             panel.buttons.push((Button::Zoom(1), [mb[0] + mb[2] - 29.0 * s, mb[1] + 31.0 * s, 18.0 * s, 18.0 * s]));
         }
         for o in world.objects.values().filter(|_| !covered) {
-            if o.id == me.id || !data.objects.get(&o.object_type).is_some_and(|d| d.player) {
+            let Some(desc) = data.objects.get(&o.object_type) else { continue };
+            let (px, py) = mini.to_map(o.x, o.y);
+            if crate::view::on_minimap(desc, !state.hide_adventurers) {
+                let ([x0, y0, side, _], d) = (mini.rect, 4.0 * s);
+                let at = (px.clamp(x0 + d, x0 + side - d), py.clamp(y0 + d, y0 + side - d));
+                panel.minimap_company.push((o.id, desc.display_id.clone(), at));
                 continue;
             }
-            let (px, py) = mini.to_map(o.x, o.y);
+            if o.id == me.id || !desc.player {
+                continue;
+            }
             if inside(mini.rect, (px as f64, py as f64)) {
                 panel.minimap_players.push((o.id, o.name().unwrap_or("?").to_owned(), (px, py)));
             }
@@ -1731,6 +1757,7 @@ impl Panel {
                             corruption: slot_corruption(bag, i),
                             reversed: slot_reversed(bag, i),
                             doses: slot_doses(bag, i),
+                            shiny: slot_shiny(bag, i),
                             rect: grid_slot(ib, s, 4, i as u32),
                         });
                     }
@@ -1738,7 +1765,10 @@ impl Panel {
             } else if target.kind == InteractKind::Portal {
                 panel.buttons.push((Button::Enter(target.id), ia(32.0, 42.0, 120.0, 34.0)));
             } else if let InteractKind::Npc { kind, rank_req, price } = target.kind {
-                if crate::npc::interact_text(kind, me, rank_req, price).1.is_some() {
+                if kind == crate::npc::NpcKind::Guide {
+                    panel.buttons.push((Button::Npc(kind), ia(8.0, 52.0, 70.0, 34.0)));
+                    panel.buttons.push((Button::GuideOff, ia(82.0, 52.0, 94.0, 34.0)));
+                } else if crate::npc::interact_text(kind, me, rank_req, price).1.is_some() {
                     panel.buttons.push((Button::Npc(kind), ia(8.0, 52.0, 168.0, 34.0)));
                 }
             } else {
@@ -1787,20 +1817,23 @@ impl Panel {
         if let Some((id, at)) = state.menu {
             if let (Some(p), Some(me)) = (world.objects.get(&id), world.player()) {
                 let mut opts = vec![MenuOpt::Teleport];
+                let npc = !data.objects.get(&p.object_type).is_some_and(|d| d.player);
                 let my_rank = me.stat_int(63).unwrap_or(0);
-                if my_rank >= 20 && p.stat_str(62).unwrap_or("").is_empty() {
+                if !npc && my_rank >= 20 && p.stat_str(62).unwrap_or("").is_empty() {
                     opts.push(MenuOpt::GuildInvite);
                 }
                 let acc = account_id(p);
-                opts.push(if acc.as_ref().is_some_and(|a| social.locked.contains(a)) { MenuOpt::Unlock } else { MenuOpt::Lock });
-                opts.extend([MenuOpt::Whisper, MenuOpt::Trade, MenuOpt::Party]);
-                opts.push(if acc.as_ref().is_some_and(|a| social.ignored.contains(a)) {
-                    MenuOpt::Unignore
-                } else if state.ignore_asked == Some(id) {
-                    MenuOpt::ConfirmIgnore
-                } else {
-                    MenuOpt::Ignore
-                });
+                if !npc {
+                    opts.push(if acc.as_ref().is_some_and(|a| social.locked.contains(a)) { MenuOpt::Unlock } else { MenuOpt::Lock });
+                    opts.extend([MenuOpt::Whisper, MenuOpt::Trade, MenuOpt::Party]);
+                    opts.push(if acc.as_ref().is_some_and(|a| social.ignored.contains(a)) {
+                        MenuOpt::Unignore
+                    } else if state.ignore_asked == Some(id) {
+                        MenuOpt::ConfirmIgnore
+                    } else {
+                        MenuOpt::Ignore
+                    });
+                }
                 let s = lay.s;
                 let (w, row) = (160.0 * s, 28.0 * s);
                 let h = row * opts.len() as f32 + 34.0 * s;
@@ -1827,6 +1860,14 @@ impl Panel {
             .iter()
             .filter(|(_, _, (x, y))| (*x - pos.0 as f32).abs() <= reach && (*y - pos.1 as f32).abs() <= reach)
             .collect()
+    }
+
+    /// The Lantern Company's NPCs on the minimap under `pos`, the nearest it first.
+    fn minimap_company_at(&self, pos: (f64, f64), s: f32) -> Vec<&(i32, String, (f32, f32))> {
+        let off = |(x, y): (f32, f32)| (x - pos.0 as f32).abs().max((y - pos.1 as f32).abs());
+        let mut near: Vec<_> = self.minimap_company.iter().filter(|c| off(c.2) <= 6.0 * s).collect();
+        near.sort_by(|a, b| off(a.2).total_cmp(&off(b.2)));
+        near
     }
 
     /// The HUD's boxes over the world: the bar's, and the lists and windows it shows.
@@ -1950,6 +1991,11 @@ impl Panel {
             state.menu = Some((*id, (pos.0 as f32, pos.1 as f32)));
             return true;
         }
+        // One of the Company's: theirs, which only teleports.
+        if let Some((id, _, _)) = self.minimap_company_at(pos, lay.s).first() {
+            state.open_menu(*id, pos);
+            return true;
+        }
         if let Some(slot) = self.slot_at(pos) {
             if slot.item > 0 {
                 if shift {
@@ -1970,7 +2016,7 @@ impl Panel {
                 state.page = p;
             }
             // The interact area's buttons only once it has settled on what it shows.
-            if matches!(button, Button::Enter(_) | Button::Buy(_) | Button::BuyGold(_) | Button::Npc(_))
+            if matches!(button, Button::Enter(_) | Button::Buy(_) | Button::BuyGold(_) | Button::Npc(_) | Button::GuideOff)
                 && !self.interact.as_ref().is_some_and(|t| state.interact_settled(t.id, now))
             {
                 return true;
@@ -2312,6 +2358,10 @@ pub fn draw_panel(ui: &mut Ui, lay: &Layout, world: &World, colors: &mut MapColo
             },
             Button::InviteYes => (if matches!(social.invite, Some(crate::game::Invite::Trade { .. })) { tr("Trade") } else { tr("Join") }.to_owned(), Kind::Primary),
             Button::InviteNo => (tr("Decline").to_owned(), Kind::Secondary),
+            Button::GuideOff => {
+                ui.button(*r, tr("I know my way"), Kind::Secondary, inside(*r, mouse), s * 0.85);
+                continue;
+            }
             _ => continue,
         };
         ui.button(*r, &label, kind, inside(*r, mouse), s);
@@ -2751,6 +2801,9 @@ fn draw_slot(ui: &mut Ui, lay: &Layout, slot: &Slot, dragged: bool, target: bool
     }
     if !empty {
         draw_item_marks(ui, slot.imprints, slot.corruption != [0; 4], slot.rect, s);
+        if slot.shiny {
+            crate::shiny::mark(ui, slot.rect, s);
+        }
     }
     if !empty && !matches!(slot.kind, SlotKind::Potion(_)) {
         let doses = slot.doses.map(|n| n.to_string()).or_else(|| ui.data.objects.get(&(slot.item as u16)).and_then(|d| d.xml.text_of("Doses").or(d.xml.text_of("Quantity")).map(str::to_owned)));
@@ -2832,10 +2885,12 @@ fn draw_cooldown_ring(renderer: &mut Renderer, cx: f32, cy: f32, radius: f32, wi
     }
 }
 
-/// The marks of an item from its slot's data (`ItemData` JSON): its imprints and its corruption.
+/// The marks of an item from its slot's data (`ItemData` JSON): its imprints, its corruption, and
+/// whether it's Shiny.
 pub(crate) fn draw_data_marks(ui: &mut Ui, item_data: &str, r: [f32; 4], s: f32) {
     let corrupted = bsk_data::imprint::corruption(item_data) != [0; 4];
     draw_item_marks(ui, bsk_data::imprint::parse(item_data), corrupted, r, s);
+    crate::shiny::mark_data(ui, item_data, r, s);
     if bsk_data::realm::sealed(item_data) {
         draw_seal(ui, r, s);
     }
@@ -3396,8 +3451,9 @@ pub fn draw_bag_previews(ui: &mut Ui, world: &World, camera: &crate::view::Camer
 }
 
 /// The minimap's top layer, over the realm's marks (events::draw_minimap_marks): the player's
-/// quest in a red box, the other players in yellow, outlined so they stand out, and the player.
-pub fn draw_minimap_top(ui: &mut Ui, lay: &Layout, world: &World, camera_angle: f64, mini: &MiniView, quest: Option<i32>) {
+/// quest in a red box, the Lantern Company's NPCs as teal dots, the other players in yellow,
+/// outlined so they stand out, and the player.
+pub fn draw_minimap_top(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, camera_angle: f64, mini: &MiniView, quest: Option<i32>) {
     let Some(me) = world.player() else { return };
     let [x0, y0, side, _] = mini.rect;
     let s = lay.s;
@@ -3407,6 +3463,12 @@ pub fn draw_minimap_top(ui: &mut Ui, lay: &Layout, world: &World, camera_angle: 
         let (px, py) = edge(mini.to_map(q.x, q.y), d);
         ui.rect(px - d - s, py - d - s, 2.0 * (d + s), 2.0 * (d + s), 0x000000, 0.85);
         ui.rect(px - d, py - d, 2.0 * d, 2.0 * d, 0xE02020, 1.0);
+    }
+    for &(_, _, (px, py)) in &panel.minimap_company {
+        let d = 2.5 * s;
+        let ring = d + s;
+        theme::fill(ui.renderer, [px - ring, py - ring, 2.0 * ring, 2.0 * ring], ring, 0x000000, 0.9);
+        theme::fill(ui.renderer, [px - d, py - d, 2.0 * d, 2.0 * d], d, crate::view::COMPANY_COLOR, 1.0);
     }
     for o in world.objects.values() {
         if Some(o.id) == world.me || !ui.data.objects.get(&o.object_type).is_some_and(|d| d.player && !d.no_mini_map) {
@@ -3446,7 +3508,7 @@ pub fn draw_overlay(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, sta
                 let item = slot.map_or(-1, |i| p.stat_int(slot_stat(i)).unwrap_or(-1));
                 if let (Some(i), true) = (slot, item > 0) {
                     // (another's imprints: no Apotheosis share of our stats)
-                    let state = ItemState { imprints: slot_imprints(p, i), ..Default::default() };
+                    let state = ItemState { owner: None, ..ItemState::of(p.stat_str(slot_data_stat(i)).unwrap_or(""), None) };
                     let lines = item_tooltip_with(ui.data, item, world.player(), SlotKind::Shop, &state);
                     draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
                 } else if inside(player_card_pet_slot(lay, p, r), mouse) {
@@ -3491,6 +3553,15 @@ pub fn draw_overlay(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, sta
     if !near.is_empty() {
         let mut lines = vec![Line::new(tr("Players"), 12.0, true, color::TEXT_DIM)];
         lines.extend(near.iter().map(|(_, name, _)| Line::new(name, 14.0, true, 0xFFFF00)));
+        lines.push(Line::new(tr("Click for options"), 11.0, false, color::TEXT_MUTED));
+        draw_tooltip(ui, lay, &lines, None, None, mouse);
+        return;
+    }
+    let near = panel.minimap_company_at(mouse, lay.s);
+    // (not over the menu a click there opened)
+    if !near.is_empty() && panel.menu_rect.is_none() {
+        let mut lines = vec![Line::new(tr("NPC adventurers"), 12.0, true, color::TEXT_DIM)];
+        lines.extend(near.iter().map(|(_, name, _)| Line::new(name, 14.0, true, crate::view::COMPANY_COLOR)));
         lines.push(Line::new(tr("Click for options"), 11.0, false, color::TEXT_MUTED));
         draw_tooltip(ui, lay, &lines, None, None, mouse);
         return;
@@ -3734,6 +3805,7 @@ fn draw_player_card(ui: &mut Ui, lay: &Layout, p: &GameObj, pet: Option<&GameObj
         if item > 0 {
             ui.item_icon(item, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s);
             draw_item_marks(ui, slot_imprints(p, i), slot_corruption(p, i) != [0; 4], sr, s);
+            crate::shiny::mark_data(ui, p.stat_str(slot_data_stat(i)).unwrap_or(""), sr, s);
         }
     }
     let pet_slot = player_card_pet_slot(lay, p, r);
@@ -4081,14 +4153,13 @@ pub fn draw_windows(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, soc
                 }
                 if item.item > 0 {
                     let dim = !item.tradeable;
-                    let imprints = bsk_data::imprint::parse(&item.item_data);
                     ui.item_icon(item.item, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s);
                     draw_data_marks(ui, &item.item_data, sr, s);
                     if dim {
                         theme::fill(ui.renderer, sr, 5.0 * s, 0x000000, 0.5);
                     }
                     if over {
-                        hovered = Some((item.item, imprints));
+                        hovered = Some((item.item, item.item_data.as_str()));
                     }
                 }
             }
@@ -4107,8 +4178,8 @@ pub fn draw_windows(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, soc
                 _ => {}
             }
         }
-        if let Some((item, imprints)) = hovered {
-            let lines = item_tooltip_imprinted(ui.data, item, world.player(), SlotKind::Shop, imprints);
+        if let Some((item, item_data)) = hovered {
+            let lines = item_tooltip_with(ui.data, item, world.player(), SlotKind::Shop, &ItemState::of(item_data, world.player()));
             draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
         }
     }
@@ -4120,7 +4191,10 @@ pub fn draw_windows(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, soc
             .iter()
             .find_map(|(b, _)| if let Button::Menu(_, id) = b { Some(*id) } else { None })
             .and_then(|id| world.objects.get(&id))
-            .and_then(|o| o.name())
+            .and_then(|o| {
+                let npc = ui.data.objects.get(&o.object_type).filter(|d| !d.player);
+                npc.map(|d| d.display_id.as_str()).or(o.name())
+            })
             .unwrap_or("")
             .to_owned();
         ui.label(&name, r[0] + 10.0 * s, r[1] + 7.0 * s, lay.font(14.0), true, color::ACCENT_HI);
@@ -4215,11 +4289,17 @@ pub fn boss_showing(world: &World, quest: Option<i32>) -> bool {
 
 /// `QuestArrow`: an arrow at the view's edge pointing to the quest, when it's off screen.
 fn draw_quest_arrow(ui: &mut Ui, lay: &Layout, camera: &crate::view::Camera, q: Option<&GameObj>, desc: Option<&ObjectDesc>) {
+    if let (Some(q), Some(_)) = (q, desc) {
+        edge_arrow(ui, lay, camera, (q.x, q.y, q.z), q.object_type, [0x5A1010, 0xF98441]);
+    }
+}
+
+/// An arrow at the view's edge (its rim's colour and its own) pointing to a place that's off
+/// screen, with an object's picture behind it.
+pub fn edge_arrow(ui: &mut Ui, lay: &Layout, camera: &crate::view::Camera, at: (f64, f64, f64), object_type: u16, colors: [u32; 2]) {
     let s = lay.s;
-    let (Some(q), Some(desc)) = (q, desc) else { return };
     let vw = lay.view_w();
-    // The arrow, when it's off screen.
-    let [px, py] = camera.to_screen(q.x, q.y, q.z);
+    let [px, py] = camera.to_screen(at.0, at.1, at.2);
     let margin = 26.0 * s;
     let (l, t, r, b) = (margin, margin + 60.0 * s, vw - margin, lay.h - margin);
     if px >= l && px <= r && py >= t && py <= b {
@@ -4240,12 +4320,11 @@ fn draw_quest_arrow(ui: &mut Ui, lay: &Layout, camera: &crate::view::Camera, q: 
         [[ax + ca * len, ay + sa * len], [ax - sa * wide, ay + ca * wide], [ax + sa * wide, ay - ca * wide]]
     };
     let white = ui.renderer.white();
-    ui.renderer.triangle(white, tri(16.0 * s, 11.0 * s), [[0.5, 0.5]; 3], Tint::color(0x5A1010, 1.0));
-    ui.renderer.triangle(white, tri(13.0 * s, 8.5 * s), [[0.5, 0.5]; 3], Tint::color(0xF98441, 1.0));
+    ui.renderer.triangle(white, tri(16.0 * s, 11.0 * s), [[0.5, 0.5]; 3], Tint::color(colors[0], 1.0));
+    ui.renderer.triangle(white, tri(13.0 * s, 8.5 * s), [[0.5, 0.5]; 3], Tint::color(colors[1], 1.0));
     // its picture behind the arrow, as the boss box draws it, fitted to 34 pixels (a big sprite
     // drawn at its own size covered the corner)
-    let _ = desc;
-    object_icon(ui, q.object_type, ax - ca * 30.0 * s, ay - sa * 30.0 * s, 34.0 * s);
+    object_icon(ui, object_type, ax - ca * 30.0 * s, ay - sa * 30.0 * s, 34.0 * s);
 }
 
 /// The Scrying Glass's picture: the watched player's quest (`world`'s object `quest`), as their
@@ -5816,6 +5895,33 @@ mod tests {
     }
 
     #[test]
+    fn a_company_dot_opens_its_menu() {
+        let lay = Layout::new(1920, 1080);
+        let panel = Panel {
+            slots: Vec::new(),
+            buttons: Vec::new(),
+            interact: None,
+            has_backpack: false,
+            shop_icon: None,
+            trade_rect: None,
+            menu_rect: None,
+            pinned: None,
+            members: Vec::new(),
+            minimap_players: vec![(3, "Bob".into(), (300.0, 100.0))],
+            minimap_company: vec![(8, "Pip".into(), (104.0, 100.0)), (9, "Tilly".into(), (101.0, 100.0)), (10, "Bram".into(), (301.0, 100.0))],
+            minimap: None,
+            history: Vec::new(),
+        };
+        let menu = |x: f64| {
+            let (mut state, mut actions) = (HudState::default(), Vec::new());
+            panel.press(&mut state, &lay, (x, 100.0), false, 0, &mut actions);
+            state.menu.map(|m| m.0)
+        };
+        // the nearest of them; a player there comes first
+        assert_eq!((menu(100.0), menu(301.0), menu(200.0)), (Some(9), Some(3), None));
+    }
+
+    #[test]
     fn ignore_asks_for_a_second_click() {
         let lay = Layout::new(1920, 1080);
         let menu = |opt: MenuOpt| Panel {
@@ -5829,6 +5935,7 @@ mod tests {
             pinned: None,
             members: Vec::new(),
             minimap_players: Vec::new(),
+            minimap_company: Vec::new(),
             minimap: None,
             history: Vec::new(),
         };

@@ -94,6 +94,7 @@ namespace WorldServer.logic.behaviors
         public int ClearFromMs;                 // counted only from this far into the phase before (what it waits on may land late)
         public int ClearDelayMs;                // and starts this long after the last is gone
         public int StartAfterMs = -1;           // starts this long into the phase before
+        public Func<DraconisWorld, bool> StartWhen; // starts once the world says so
         public double SetHp = -1;               // the HP share it is set to on entry
         public int InvulnerableMs, InvincibleMs;// from entry
         public bool Invincible, Invulnerable;   // the whole phase
@@ -251,6 +252,7 @@ namespace WorldServer.logic.behaviors
                 else if (r.ClearedAt < 0) r.ClearedAt = r.Clock;
                 bool go = next.StartBelow >= 0 && e.Health <= e.MaxHealth * next.StartBelow
                           || next.StartAfterMs >= 0 && r.Clock >= next.StartAfterMs
+                          || next.StartWhen != null && next.StartWhen(w)
                           || cleared && r.Clock - r.ClearedAt >= next.ClearDelayMs;
                 if (go)
                 {

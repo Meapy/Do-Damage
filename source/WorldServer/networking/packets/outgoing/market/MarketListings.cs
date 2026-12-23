@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using Shared;
 using Shared.database.character.inventory;
 using Shared.database.market;
@@ -163,6 +165,21 @@ namespace WorldServer.networking.packets.outgoing.market
                 wtr.Write(o.Amount);
                 wtr.Write(o.Time);
             }
+            // last, for a newer client still, the Shiny items' data (ItemData, whole): the
+            // listings' (when they changed), by listing id, then the box's, by box id
+            WriteShiny(wtr, Unchanged ? System.Array.Empty<(int, string)>() : Listings.Select(l => (l.Id, l.ItemData)));
+            WriteShiny(wtr, Box.Select(b => (b.BoxId, b.ItemData)));
+        }
+
+        private static void WriteShiny(NetworkWriter wtr, IEnumerable<(int Id, string Data)> items)
+        {
+            var shiny = items.Where(i => i.Data != null && i.Data.Contains("\"Shiny\":[")).ToArray();
+            wtr.Write((short)shiny.Length);
+            foreach (var (id, data) in shiny)
+            {
+                wtr.Write(id);
+                wtr.WriteUTF16(data);
+            }
         }
 
         private static byte Currency(Shared.resources.CurrencyType c) => (byte)(c == Shared.resources.CurrencyType.Gold ? 0 : 1);
@@ -180,7 +197,7 @@ namespace WorldServer.networking.packets.outgoing.market
         }
 
         // 1 bought, 2 taken back, 3 ended
-        private static byte Why(string why) => why switch { "bought" => 1, "cancelled" => 2, "expired" => 3, _ => 0 };
+        private static byte Why(string why) => why switch { "bought" => 1, "cancelled" => 2, "expired" => 3, "death" => 4, _ => 0 };
 
         // 1 listed, 2 sold, 3 bought, 4 taken back, 5 ended; 2.6.12: 6 offered, 7 bid, 8 outbid,
         // 9 declined, 10 an offer back (the listing went), 11 withdrawn, 12 buy order posted (net:

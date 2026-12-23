@@ -337,6 +337,48 @@ namespace WorldServer.core.objects
             return 0;
         }
 
+        /// <summary>
+        /// Takes health off it with no player to credit (the Lantern Company's fights): nothing on its
+        /// damage counter, no defence, and never below `floor` or its own HpFloor. At nothing it's
+        /// gone, without a death: no experience, loot, portal, quest or record for anyone. True then.
+        /// </summary>
+        public bool Wear(int amount, int floor = 0)
+        {
+            floor = Math.Max(floor, HpFloor);
+            if (Dead || World == null || amount <= 0 || Health <= floor
+                || HasConditionEffect(ConditionEffectIndex.Invulnerable) || HasConditionEffect(ConditionEffectIndex.Invincible))
+                return false;
+            Health = Math.Max(floor, Health - amount);
+            if (Health > 0)
+                return false;
+            GivesNoXp = true;
+            World.LeaveWorld(this);
+            return true;
+        }
+
+        /// <summary>
+        /// Wear, for a monster whose death matters (the Lantern Company beside players): finished by it,
+        /// it dies as it would by a player's hand, and pays those who hit it their loot, experience and
+        /// quests. One no player hit gives no experience. True when it died.
+        /// </summary>
+        public bool Strike(ref TickTime time, int amount, int floor = 0)
+        {
+            // a boss's part shares its whole's health: the players' to hit
+            if (PartOf != null)
+                return false;
+            floor = Math.Max(floor, HpFloor);
+            if (Dead || World == null || amount <= 0 || Health <= floor || HasConditionEffect(ConditionEffectIndex.Stasis)
+                || HasConditionEffect(ConditionEffectIndex.Invulnerable) || HasConditionEffect(ConditionEffectIndex.Invincible))
+                return false;
+            Health = Math.Max(floor, Health - amount);
+            if (Health > 0)
+                return false;
+            if (DamageCounter.TotalDamage <= 0)
+                GivesNoXp = true;
+            Death(ref time);
+            return true;
+        }
+
         private Dictionary<int, BleedState> _bleeds;
 
         private sealed class BleedState

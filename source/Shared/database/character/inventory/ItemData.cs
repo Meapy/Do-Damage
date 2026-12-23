@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -81,6 +82,37 @@ namespace Shared.database.character.inventory
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public int[] Chronicle { get; set; }
 
+        // a Shiny item (Shared/resources/ShinyRolls.cs): its rolls in tenths of a percent, the stats it
+        // adds (stat, amount, ...), which Shiny of its kind it was and who found it; left out for others
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public int[] Shiny { get; set; }
+
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public int[] ShinyStats { get; set; }
+
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public int? ShinyNo { get; set; }
+
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public string ShinyBy { get; set; }
+
+        // whatever a newer server wrote that this one doesn't know: kept, and written back with the rest
+        // (an old server running beside a new one, or the Testing server, would erase it otherwise)
+        [JsonExtensionData]
+        public IDictionary<string, JToken> Newer { get; set; }
+
+        [JsonIgnore]
+        public bool IsShiny => Shiny != null && Shiny.Length > 0;
+        // one of its rolls (ShinyRolls.Damage...), 0 for none
+        public int ShinyOf(int place) => Shiny != null && place < Shiny.Length ? Shiny[place] : 0;
+
+        // Something of its own that the item's type alone doesn't say, beyond a stack's count or the
+        // doses left: it must never be handed back as a plain one (Player.DeathSpin.cs).
+        [JsonIgnore]
+        public bool HasOwn => IsShiny || Imprints != null && Imprints.Any(i => i != 0) || resources.Corruption.Any(Corruption)
+            || Unique != null || Form != null || Temper != null || Forger != null || Chronicle != null
+            || PetXp != null || PetGrown != null || PetTune != null || PetUpgrade != null;
+
         [JsonIgnore]
         public int FormIndex => Form is int f && f == 1 ? 1 : 0;
         [JsonIgnore]
@@ -101,7 +133,7 @@ namespace Shared.database.character.inventory
         {
             if (left <= 0)
                 return null;
-            var after = data == null ? new ItemData { ObjectId = item.ObjectId } : CreateData(data.GetData());
+            var after = data == null ? new ItemData { ObjectId = item.ObjectId } : data.Copy();
             after.Doses = left;
             return after;
         }
@@ -109,6 +141,9 @@ namespace Shared.database.character.inventory
         public int Imprint(ImprintKind kind) => Imprints != null && (int)kind < Imprints.Length ? Imprints[(int)kind] : 0;
 
         public string GetData() => JsonConvert.SerializeObject(this);
+
+        // one of its own, with all it carries
+        public ItemData Copy() => CreateData(GetData());
 
         public static ItemData CreateData(string json) => JsonConvert.DeserializeObject<ItemData>(json);
     }

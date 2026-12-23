@@ -25,6 +25,7 @@ namespace WorldServer.core
         public const string TakeFirst = "Hard Mode: take it out of the vault before using it.";
         public const string NoBag = "Hard Mode: this character uses only the bags it found or dropped.";
         public const string NoStorage = "Hard Mode: this character can put things in, not take them out.";
+        public const string NoKeyPets = "Hard Mode: this character can't use the Key & Pet Storage.";
         public const string Sealed = "Sealed by a Hard Mode character: it's freed when that character dies.";
         public const string OwnChest = "Hard Mode: this character's items go in the Hard Mode chests, in the court east of your vault.";
         public const string NotHardChest = "Hard Mode chests hold only what your Hard Mode characters put in them.";

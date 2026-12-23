@@ -132,6 +132,8 @@ namespace WorldServer.core.commands.doomed
             if (!ValidSlots(player, slots, true))
                 return "Put the ingredients in your inventory first.";
             var inv = player.Inventory;
+            if (slots.Any(s => inv.Data[s]?.IsShiny == true))
+                return ShinyKept;
             var data = player.GameServer.Resources.GameData;
             ForgeVault vault = null;
             var vaultRead = false;
@@ -214,6 +216,8 @@ namespace WorldServer.core.commands.doomed
             return null;
         }
 
+        private const string ShinyKept = "The forge won't melt down a Shiny item: take it out first.";
+
         // Sells the items in these slots for their fame (DoomedEconomyData.SellPrices). Returns what
         // went wrong, or null.
         public static string Sell(Player player, byte[] slots, out int fame)
@@ -222,6 +226,8 @@ namespace WorldServer.core.commands.doomed
             if (!ValidSlots(player, slots))
                 return "Pick items to sell first.";
             var inv = player.Inventory;
+            if (slots.Any(s => inv.Data[s]?.IsShiny == true))
+                return ShinyKept;
             if (slots.Any(s => SellPrice(inv[s].ObjectId) <= 0))
                 return "The forge doesn't buy some of those items.";
             fame = slots.Sum(s => SellPrice(inv[s].ObjectId));
@@ -791,6 +797,8 @@ namespace WorldServer.core.commands.doomed
             foreach (var (slot, item) in upgrades)
                 player.Inventory[slot] = item;
             var used = player.StartStarterBoosts(boosters);
+            if (Limited)
+                player.Quests?.Geared();
 
             static string Name(Item it) => string.IsNullOrEmpty(it.DisplayName) ? it.ObjectId : it.DisplayName;
             var names = string.Join(", ", upgrades.Select(u => Name(u.Item)));
@@ -804,6 +812,9 @@ namespace WorldServer.core.commands.doomed
             }
             return true;
         }
+
+        // Whether this character has taken its starter gear.
+        public static bool Had(Player player) => player.GameServer.Database.Conn.SetContains(GEAR_CLAIMS, ClaimKey(player));
 
         private static string ClaimKey(Player player) => $"{player.AccountId}.{player.Client.Character.CharId}";
 

@@ -304,22 +304,32 @@ namespace Shared.resources
         // A Realmforged ability tempered (RealmLines.AbilityPercent): a copy with what it does, its
         // damage and its heals or shields, at `percent` of the item's own. Counts (pearls, blades,
         // turrets), ranges and times stay as they are.
-        public ActivateEffect Scaled(int percent)
+        public ActivateEffect Scaled(int percent) => ScaledTenths(percent * 10);
+
+        // the same in tenths of a percent (a Shiny ability's power, ShinyRolls.cs)
+        public ActivateEffect ScaledTenths(int permille)
         {
-            if (percent == 100)
+            if (permille == 1000)
                 return this;
             var copy = (ActivateEffect)MemberwiseClone();
             foreach (var name in ScaledFields)
             {
                 var f = typeof(ActivateEffect).GetField(name);
-                f.SetValue(copy, (int)f.GetValue(this) * percent / 100);
+                f.SetValue(copy, (int)f.GetValue(this) * permille / 1000);
             }
             // a ward's, a forcefield's or a fountain's, a pearl's, a song's and a glyph's heal or shield
-            if (Effect == ActivateEffects.Ward || Effect == ActivateEffects.Forcefield || Effect == ActivateEffects.FlowStrike
-                || Effect == ActivateEffects.TidePearl || Effect == ActivateEffects.Ballad || Effect == ActivateEffects.DrawGlyph)
-                typeof(ActivateEffect).GetField(nameof(Amount)).SetValue(copy, Amount * percent / 100);
+            if (AmountHeals)
+                typeof(ActivateEffect).GetField(nameof(Amount)).SetValue(copy, Amount * permille / 1000);
             return copy;
         }
+
+        private bool AmountHeals => Effect is ActivateEffects.Ward or ActivateEffects.Forcefield or ActivateEffects.FlowStrike
+            or ActivateEffects.TidePearl or ActivateEffects.Ballad or ActivateEffects.DrawGlyph
+            or ActivateEffects.Heal or ActivateEffects.HealNova;
+
+        // whether scaling it changes anything: it does damage, heals or shields
+        public bool Powered => AmountHeals && Amount > 0
+            || System.Array.Exists(ScaledFields, name => (int)typeof(ActivateEffect).GetField(name).GetValue(this) > 0);
 
         // a copy with one field set (a Realmforged form's own numbers, Player.Realmforged.cs)
         public ActivateEffect With(string field, object value)

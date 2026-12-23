@@ -24,8 +24,11 @@ pub struct TileLayers {
     /// The blended corners, over the base.
     pub overlay: Option<AtlasRect>,
     /// A `<Roof/>` ground's `<Top>`, drawn a tile up over whoever walks under it (the Woodland
-    /// Labyrinth's covered passages). Other grounds' tops aren't drawn.
+    /// Labyrinth's covered passages).
     pub roof: Option<(AtlasRect, AnimateKind, f64, f64)>,
+    /// A `<Top>` that lies on the ground (`Ground::top_on_ground`), over the tile and its blended
+    /// corners. Other grounds' tops aren't drawn.
+    pub film: Option<(AtlasRect, AnimateKind, f64, f64)>,
     /// How far objects standing here sink, in sprite pixels (`Square.sink_`).
     pub sink: i32,
 }
@@ -61,6 +64,8 @@ pub struct Ground {
     pub crucible_sky: crate::cruciblesky::CrucibleSky,
     /// The polar night round the Ice Tomb (`aurorasky`).
     pub aurora_sky: crate::aurorasky::AuroraSky,
+    /// The falling code round The Machine (`machinesky`).
+    pub machine_sky: crate::machinesky::MachineSky,
 }
 
 /// What a connected wall draws: its faces, its side and top textures.
@@ -269,10 +274,11 @@ impl Ground {
         } else {
             base_rect.map(|r| (r, AnimateKind::None, 0.0, 0.0))
         };
-        let roof = ground.top.as_ref().filter(|_| ground.xml.has("Roof")).and_then(|(tex, a)| {
+        let top = ground.top.as_ref().and_then(|(tex, a)| {
             texture_rect(sprites, tex, bsk_data::ground::tile_hash(x, y)).map(|r| (r, a.kind, a.dx, a.dy))
         });
-        Some(TileLayers { base, overlay, roof, sink })
+        let (roof, film) = (top.filter(|_| ground.xml.has("Roof")), top.filter(|_| ground.top_on_ground));
+        Some(TileLayers { base, overlay, roof, film, sink })
     }
 
     /// `getCompositeSig` and `buildComposite`: each quarter shows the neighbour beside it with

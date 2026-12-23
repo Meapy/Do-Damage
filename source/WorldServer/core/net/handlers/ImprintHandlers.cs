@@ -212,24 +212,11 @@ namespace WorldServer.core.net.handlers
                 for (var i = 0; i < imprints.Length && i < data.Imprints.Length; i++)
                     imprints[i] = data.Imprints[i];
             imprints[(int)imprint.Kind] = value;
-            return new ItemData()
-            {
-                ObjectId = data?.ObjectId ?? item.ObjectId,
-                Stack = data?.Stack ?? 0,
-                MaxStack = data?.MaxStack ?? 0,
-                Imprints = imprints,
-                // what else the item carries stays on it (a pet's food, its corruption)
-                PetXp = data?.PetXp,
-                PetGrown = data?.PetGrown,
-                PetTune = data?.PetTune,
-                PetUpgrade = data?.PetUpgrade,
-                Corruption = data?.Corruption,
-                Unique = data?.Unique,
-                Doses = data?.Doses,
-                // in the vault: still its Hard Mode character's
-                Sealed = data?.Sealed,
-                SealedBy = data?.SealedBy
-            };
+            // what else the item carries stays on it (its corruption, a Hard Mode character's seal)
+            var with = data?.Copy() ?? new ItemData();
+            with.ObjectId ??= item.ObjectId;
+            with.Imprints = imprints;
+            return with;
         }
 
         // The vault's Enthroned gear, to the window (IMPRINT_VAULT): nothing while its owner is in it.

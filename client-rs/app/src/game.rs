@@ -76,10 +76,19 @@ pub struct Game {
     /// the server last showed, and whether our world has said it knows it.
     pub guide_on: bool,
     pub guide: crate::guide::Guide,
+    /// Who of the Lantern Company is guiding us through the First Steps, in this world, and
+    /// whether we told it we know their lines (`newcomer.rs`).
+    pub first_guide: Option<bsk_proto::GuideState>,
+    first_guide_hello: bool,
+    /// The option to see the Lantern Company's adventurers (their shots too).
+    pub adventurers: bool,
+    /// The key set to go to the Nexus, for a guide's words (empty: none to name).
+    pub nexus_key: String,
     /// The keys we hold, as told for our death replay (`hold_keys`).
     held_keys: HeldKeys,
-    /// When a white bag last landed near us (its flash round the view, `whitebag`).
-    pub white_bag_at: Option<i32>,
+    /// When a white bag last landed near us, and whether a Shiny item was in it (its flash round
+    /// the view, `whitebag`).
+    pub white_bag_at: Option<(i32, bool)>,
     /// When the Duat's opening crawl began, while it plays (`crawl`).
     pub crawl: Option<i32>,
     /// Whether the server lets us skip it (we've seen it in this Duat, or the fight has begun).
@@ -108,6 +117,8 @@ pub struct Game {
     /// The Collection's (`Collection`) and the Pen Keeper's (`PetPen`) answers, likewise.
     pub collection: Option<bsk_proto::Collection>,
     pub pet_pen: Option<bsk_proto::PetPen>,
+    /// The Key & Pet Storage's answer (`KeyPets`), likewise.
+    pub key_pets: Option<bsk_proto::KeyPets>,
     /// The pet out as the Pen Keeper last told it (every `PetPen`, kept), for the character
     /// card's pet page, and when that page last asked for it.
     pub pet_out: Option<bsk_proto::PetPen>,
@@ -486,6 +497,10 @@ impl Game {
             linger: true,
             guide_on: true,
             guide: crate::guide::Guide::default(),
+            first_guide: None,
+            first_guide_hello: false,
+            adventurers: true,
+            nexus_key: String::new(),
             held_keys: HeldKeys::default(),
             white_bag_at: None,
             crawl: None,
@@ -506,6 +521,7 @@ impl Game {
             vault_contents: None,
             collection: None,
             pet_pen: None,
+            key_pets: None,
             pet_out: None,
             pet_asked: None,
             death_fame: None,
@@ -805,6 +821,8 @@ impl Game {
                 // whose picture the quest arrow drew at the view's edge until a new quest came
                 self.quest = None;
                 self.guide.clear();
+                self.first_guide = None;
+                self.first_guide_hello = false;
                 self.white_bag_at = None;
                 self.crawl = None;
                 self.map_key = (self.hello.game_id, info.name.clone(), info.width as i32, info.height as i32);
@@ -1105,6 +1123,19 @@ impl Game {
                 });
             }
         }
+        // our guide's words, in our language
+        if let ServerMessage::GuideLine(g) = msg {
+            self.bubbles.retain(|b| b.object_id != g.object_id);
+            self.bubbles.push(crate::view::Bubble {
+                object_id: g.object_id,
+                text: crate::newcomer::line(&g.line, g.n, &g.text, &self.nexus_key),
+                colors: [0xE1DEDC, crate::view::COMPANY_COLOR, 0x3A4644],
+                kind: crate::options::bubble::NPCS,
+                at: now,
+                life: 6500,
+            });
+            return;
+        }
         let Some(world) = &mut self.world else { return };
         match msg {
             ServerMessage::Update(u) => {
@@ -1113,6 +1144,7 @@ impl Game {
                 if let Some(me) = world.player() {
                     let mut near_loot = false;
                     let mut white = false;
+                    let mut shiny = false;
                     for o in &u.new_objs.0 {
                         let Some(d) = data.objects.get(&(o.object_type as u16)) else { continue };
                         if d.class == ObjectClass::Container && d.xml.has("Loot")
@@ -1120,11 +1152,15 @@ impl Game {
                         {
                             near_loot = true;
                             white |= crate::whitebag::BAGS.contains(&d.id.as_str());
+                            shiny |= o.status.stats.iter().any(|s| {
+                                matches!(&s.value, bsk_proto::StatValue::Str(data) if (0..8).any(|i| crate::hud::slot_data_stat(i) == s.id) && bsk_data::shiny::is(data))
+                            });
                         }
                     }
-                    if white {
-                        self.sounds.push((crate::whitebag::SOUND.into(), 1.0, false));
-                        self.white_bag_at = Some(now);
+                    if white || shiny {
+                        let sound = if shiny { crate::whitebag::SHINY_SOUND } else { crate::whitebag::SOUND };
+                        self.sounds.push((sound.into(), 1.0, false));
+                        self.white_bag_at = Some((now, shiny));
                     } else if near_loot {
                         self.sounds.push(("loot_appears".into(), 1.0, false));
                     }
@@ -1178,6 +1214,7 @@ impl Game {
             ServerMessage::ForgeVault(v) => self.forge_events.push(crate::forge::Event::Vault(v.items.0.clone())),
             ServerMessage::VaultContents(v) => self.vault_contents = Some(v.clone()),
             ServerMessage::Collection(c) => self.collection = Some(c.clone()),
+            ServerMessage::KeyPets(k) => self.key_pets = Some(k.clone()),
             ServerMessage::PetPen(p) => {
                 self.pet_out = Some(p.clone());
                 self.pet_pen = Some(p.clone());
@@ -1203,7 +1240,13 @@ impl Game {
             ServerMessage::ImprintResult(r) => {
                 self.forge_events.push(crate::forge::Event::Imprint { success: r.success, message: r.message.clone() })
             }
-            ServerMessage::QuestsData(d) => self.quest_events.push(crate::quests::Event::Data(Box::new(d.clone()))),
+            ServerMessage::QuestsData(d) => {
+                if crate::newcomer::steps(d).is_some() && !std::mem::replace(&mut self.first_guide_hello, true) {
+                    self.socket.send(&bsk_proto::GuideHello {}.into());
+                }
+                self.quest_events.push(crate::quests::Event::Data(Box::new(d.clone())));
+            }
+            ServerMessage::GuideState(g) => self.first_guide = Some(g.clone()),
             ServerMessage::QuestProgress(p) => self.quest_events.push(crate::quests::Event::Progress(p.changes.0.clone())),
             ServerMessage::QuestResult(r) => self.quest_events.push(crate::quests::Event::Result(r.success, r.message.clone())),
             ServerMessage::QuestNotice(n) => self.quest_events.push(crate::quests::Event::Notice(n.kind, n.title.clone(), n.text.clone())),
@@ -1263,6 +1306,9 @@ impl Game {
             }
             ServerMessage::AllyShoot(a) => {
                 let Some(owner) = world.objects.get_mut(&a.owner_id).filter(|o| !o.dead) else { return };
+                if !self.adventurers && data.objects.get(&owner.object_type).is_some_and(crate::view::is_adventurer) {
+                    return;
+                }
                 owner.note_attack(now, a.angle as f64);
                 let (x, y) = (owner.x, owner.y);
                 let p = Projectile::new(a.owner_id, a.bullet_id, a.container_type as u16, 0, a.angle as f64, now, x, y, 1.0, 0, false);
@@ -1868,6 +1914,8 @@ impl Game {
         } else {
             xml.int("MpCost", 0)
         };
+        // a Shiny one takes less (the server's `MpCostOf`)
+        let cost = bsk_data::shiny::parse(me.stat_str(123).unwrap_or("")).map_or(cost, |s| bsk_data::shiny::mp_cost(cost, s.mana));
         // a Bard's lute while its song plays: a note (the server's `Player.Ballad.cs`), for
         // `NOTE_MP` and with no cooldown but a moment's, so every beat can be played
         let singing = me.stat_int(bsk_proto::stat::SONG).unwrap_or(0) > 0 && xml.children_named("Activate").any(|a| a.text.trim() == "Ballad");
@@ -2281,6 +2329,11 @@ impl Game {
         self.send(bsk_proto::CollectionRequest {}.into());
     }
 
+    /// Ask the Key & Pet Storage, or act on it (`KeyPetsHandler.cs`).
+    pub fn key_pets_act(&mut self, a: crate::keypets::Act) {
+        self.send(bsk_proto::KeyPetsAct { action: a.action, item: a.item, at: a.at, price: a.price }.into());
+    }
+
     /// Ask the Pen Keeper, or have him act (`PetPenActHandler.cs`).
     pub fn pet_pen(&mut self, action: u8, slot: u8) {
         self.send(bsk_proto::PetPenAct { action, slot, slots: bsk_proto::Rest::default() }.into());
@@ -2311,6 +2364,7 @@ impl Game {
         let msg: ClientMessage = match act {
             Act::Request => bsk_proto::QuestsRequest {}.into(),
             Act::Claim(kind, id) => bsk_proto::QuestClaim { kind, id }.into(),
+            Act::Say(command) => return self.say(command),
         };
         self.send(msg);
     }

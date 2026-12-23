@@ -51,6 +51,8 @@ namespace WorldServer.core
         public RemoteVisits RemoteVisits { get; private set; }
         // the Scrying Glass in the Nexus: who watches whom (core/spectate)
         public core.spectate.SpectatorHub Spectators { get; }
+        /// <summary>The Lantern Company: the NPC adventurers of the Nexus and Realm 2.</summary>
+        public core.adventurers.Company Company { get; }
 
         public GameServer(string[] appArgs)
         {
@@ -86,6 +88,7 @@ namespace WorldServer.core
             ChatManager = new ChatManager(this);
             Spectators = new core.spectate.SpectatorHub(this);
             BehaviorDb = new BehaviorDb(this);
+            Company = new core.adventurers.Company(this);
             CommandManager = new CommandManager();
             DbEvents = new DbEvents(this);
             core.champions.ChampionCache.Start(this);

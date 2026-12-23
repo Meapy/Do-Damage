@@ -18,5 +18,7 @@ Type a command in chat, starting with `/`. `/commands` lists them in the game to
 - You can get into any one instance this way once, twice with a Gilded [Realm Pass](realm-pass.html).
 - `/back`, with a Gilded pass, takes you straight back into the last dungeon you left, once a
   dungeon.
-- `/help` from inside a dungeon asks players in the Nexus and the realms to come and help.
+- `/help` from inside a dungeon asks players in the Nexus and the realms to come and help, and calls
+  some of [the Lantern Company](nexus.html#the-lantern-company). In Realm 2 it brings the Company to
+  you, once a minute, for a few minutes. `/dismiss` sends them off again.
   `/phelp` and `/ghelp` ask only your party or your guild.

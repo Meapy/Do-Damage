@@ -83,6 +83,11 @@ namespace WorldServer.core.worlds
         public Dictionary<int, Enemy> Enemies { get; private set; } = new Dictionary<int, Enemy>();
         public Dictionary<int, Enemy> Quests { get; private set; } = new Dictionary<int, Enemy>();
         public Dictionary<int, StaticObject> StaticObjects { get; private set; } = new Dictionary<int, StaticObject>();
+        /// <summary>The Lantern Company here (they're StaticObjects too): players have them on their map wherever
+        /// they are, as they have each other (Player.GetNewObjects).</summary>
+        public List<adventurers.Adventurer> Adventurers { get; } = new List<adventurers.Adventurer>();
+        /// <summary>Those of them with the players in this dungeon; null until some come.</summary>
+        public adventurers.Band Band { get; set; }
         public Dictionary<int, Container> Containers { get; private set; } = new Dictionary<int, Container>();
         public Dictionary<int, Portal> Portals { get; private set; } = new Dictionary<int, Portal>();
         public Dictionary<int, Pet> Pets { get; private set; } = new Dictionary<int, Pet>();
@@ -164,6 +169,10 @@ namespace WorldServer.core.worlds
 
         public virtual bool AllowedAccess(Client client) => true;
 
+        /// <summary>The account this dungeon is for alone (a new player's First Steps, core/adventurers/Guides.Doors.cs);
+        /// 0 for everyone's. Nobody else gets in, invited or not.</summary>
+        public int OwnedBy { get; set; }
+
         // accounts brought here by /summon or /visit, until when: they may enter even when
         // AllowedAccess would turn them away (an arena game that has already started)
         private readonly ConcurrentDictionary<int, DateTime> _invited = new ConcurrentDictionary<int, DateTime>();
@@ -224,6 +233,8 @@ namespace WorldServer.core.worlds
             if (SealedDungeons.WhyAdminsOnly(IdName) != null && !client.Account.IsAdmin)
                 return false;
             var id = client.Account.AccountId;
+            if (OwnedBy != 0 && OwnedBy != id)
+                return client.Account.Admin;
             if ((!Begun || _comped.ContainsKey(id)) && _invited.TryGetValue(id, out var until))
             {
                 if (DateTime.UtcNow < until)
@@ -854,6 +865,7 @@ namespace WorldServer.core.worlds
                 }
                 Players.TryAdd(entity.Id, player);
                 PlayersCollision.Insert(entity, entity.X, entity.Y);
+                adventurers.Band.PlayerIn(this, player);
             }
             else if (entity is SellableObject)
                 SellableObjects.TryAdd(entity.Id, entity as SellableObject);
@@ -871,6 +883,8 @@ namespace WorldServer.core.worlds
             else if (entity is StaticObject)
             {
                 StaticObjects.TryAdd(entity.Id, entity as StaticObject);
+                if (entity is adventurers.Adventurer adventurer)
+                    Adventurers.Add(adventurer);
                 if (entity is Decoy)
                     PlayersCollision.Insert(entity, entity.X, entity.Y);
                 else
@@ -890,6 +904,7 @@ namespace WorldServer.core.worlds
                 Players.Remove(entity.Id);
                 PlayersCollision.Remove(entity);
                 Player.NoteLeft(player, this); // the dungeon /back returns to
+                adventurers.Band.PlayerOut(this, player);
 
                 // if in trade, cancel it...
                 if (player != null && player.TradeTarget != null)
@@ -914,6 +929,8 @@ namespace WorldServer.core.worlds
             else if (entity is StaticObject)
             {
                 StaticObjects.Remove(entity.Id);
+                if (entity is adventurers.Adventurer adventurer)
+                    Adventurers.Remove(adventurer);
                 if (entity is Decoy)
                     PlayersCollision.Remove(entity);
                 else
@@ -1099,6 +1116,7 @@ namespace WorldServer.core.worlds
                 if (IsPastLifetime(ref time))
                     return true;
                 UpdateLogic(ref time);
+                Band?.Update(ref time);
                 return false;
             }
             catch (Exception e)
@@ -1141,6 +1159,7 @@ namespace WorldServer.core.worlds
         public void BossDied(Enemy boss)
         {
             QuestKills++;
+            Band?.BossDown();
             var stageBoss = _stageBossName ?? OryxChain.BossFor(IdName, DateTime.UtcNow);
             if (stageBoss != null && boss.ObjectDesc.IdName == stageBoss)
             {

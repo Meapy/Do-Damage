@@ -335,10 +335,10 @@ const OP_ITEMS: [&str; 36] = [
 
 impl ObjectDesc {
     /// Whether the server refuses to let this item be traded, sold on the market or dropped for
-    /// others: admin items and the OP ones around them, and the Realmforged items. Everything else
-    /// can, Soulbound or not.
+    /// others: admin items and the OP ones around them, the Realmforged items, and what's marked
+    /// `<Untradeable/>` (the Lantern Company's gifts). Everything else can, Soulbound or not.
     pub fn untradeable(&self) -> bool {
-        self.xml.has("Admin") || self.xml.has("Realmforged") || OP_ITEMS.contains(&self.id.as_str())
+        self.xml.has("Admin") || self.xml.has("Realmforged") || self.xml.has("Untradeable") || OP_ITEMS.contains(&self.id.as_str())
     }
 
     /// Weapons: `<NumProjectiles>` (1), `<ArcGap>` in degrees (11.25), `<RateOfFire>` (1).

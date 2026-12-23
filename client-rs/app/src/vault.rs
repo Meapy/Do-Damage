@@ -121,6 +121,8 @@ pub struct Vault {
     items: Vec<[Option<(i32, [u32; 4])>; SLOTS]>,
     /// The items Hard Mode characters sealed, by chest and slot.
     seals: HashMap<(usize, usize), Seal>,
+    /// The Shiny items' data, by chest and slot.
+    shinies: HashMap<(usize, usize), String>,
     /// The sealed items the character we play put there itself: it may take them back.
     own: HashSet<(usize, usize)>,
     /// Whether the server has a Hard Mode section (an older one doesn't say), and whether we play
@@ -210,6 +212,7 @@ impl Vault {
         }
         self.seals = v.seals.iter().flat_map(|s| s.iter()).map(|s| ((s.chest as usize, s.slot as usize), (s.class, s.level, s.fame, s.alive))).collect();
         self.own = v.seals.iter().flat_map(|s| s.iter()).zip(v.own.iter().flat_map(|o| o.iter())).filter(|(_, &own)| own).map(|(s, _)| (s.chest as usize, s.slot as usize)).collect();
+        self.shinies = v.shiny.iter().flat_map(|s| s.iter()).map(|s| ((s.chest as usize, s.slot as usize), s.data.clone())).collect();
         self.items = vec![[None; SLOTS]; self.chests.len()];
         for g in v.items.iter() {
             if let Some(slot) = self.items.get_mut(g.chest as usize).and_then(|c| c.get_mut(g.slot as usize)) {
@@ -439,6 +442,7 @@ impl Vault {
             if let Place::Chest(c, s) = p {
                 self.seals.remove(&(c, s)); // until the answer
                 self.own.remove(&(c, s));
+                self.shinies.remove(&(c, s));
             }
         }
         // the window's own copy of the chests (the inventory comes from the player's stats)
@@ -644,6 +648,9 @@ impl Vault {
                     if self.seals.get(&(c, k)).is_some_and(|s| s.3) {
                         crate::hud::draw_seal(ui, sr, s);
                     }
+                    if self.shinies.contains_key(&(c, k)) {
+                        crate::shiny::mark(ui, sr, s);
+                    }
                 }
                 if over && dragging.is_none() {
                     self.hover = Some((p, item, imprints));
@@ -675,6 +682,9 @@ impl Vault {
                 ui.item_icon(item, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s);
                 if self.seals.get(&(c, k)).is_some_and(|s| s.3) {
                     crate::hud::draw_seal(ui, sr, s);
+                }
+                if self.shinies.contains_key(&(c, k)) {
+                    crate::shiny::mark(ui, sr, s);
                 }
             }
             // the chest's number, on a dark tab in the corner
@@ -870,7 +880,13 @@ impl Vault {
                 Place::Inv(_) => None,
             };
             let seal = seal.map_or(String::new(), |(class, level, fame, alive)| format!(r#"{{"Sealed":0,"SealedBy":[{class},{level},{fame},{}]}}"#, i32::from(alive)));
-            let state = crate::hud::ItemState { imprints, owner: me, data: &seal, ..Default::default() };
+            // a Shiny's data after the seal: whoever reads a key takes the first
+            let shiny = match place {
+                Place::Chest(c, k) => self.shinies.get(&(c, k)).map(String::as_str),
+                Place::Inv(slot) => me.and_then(|m| m.stat_str(crate::hud::slot_data_stat(slot))).filter(|d| bsk_data::shiny::is(d)),
+            };
+            let item_data = seal + shiny.unwrap_or("");
+            let state = crate::hud::ItemState { imprints, ..crate::hud::ItemState::of(&item_data, me) };
             let mut lines = crate::hud::item_tooltip_with(ui.data, item, me, SlotKind::Shop, &state);
             if let Place::Chest(chest, _) = place {
                 lines.push(crate::hud::Line::gap());

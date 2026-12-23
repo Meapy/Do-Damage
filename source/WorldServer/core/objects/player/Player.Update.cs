@@ -105,7 +105,11 @@ namespace WorldServer.core.objects
                 if (entity is Player && (entity as Player).CanBeSeenBy(this))
                     continue;
 
-                if (entity is Player || StaysInSight((int)entity.X, (int)entity.Y))
+                // on the map wherever they are, as players are
+                if (entity is adventurers.Adventurer && entity.CanBeSeenBy(this))
+                    continue;
+
+                if (entity is Player || StaysInSight((int)entity.X, (int)entity.Y) && entity.CanBeSeenBy(this))
                     continue;
 
                 drops.Add(entity.Id);
@@ -422,6 +426,10 @@ namespace WorldServer.core.objects
                 }
             }
 
+            foreach (var adventurer in World.Adventurers)
+                if (!adventurer.Dead && adventurer.CanBeSeenBy(this) && _newObjects.Add(adventurer))
+                    update.NewObjs.Add(adventurer.ToDefinition());
+
             foreach (var entity in World.PlayersCollision.HitTest(x, y, SightRadius))
                 if ((entity is Decoy || entity is Pet) && _newObjects.Add(entity))
                     update.NewObjs.Add(entity.ToDefinition());
@@ -429,7 +437,7 @@ namespace WorldServer.core.objects
             var intPoint = new IntPoint(0, 0);
             foreach (var entity in World.EnemiesCollision.HitTest(x, y, SightRadius))
             {
-                if (entity.Dead || entity is Container)
+                if (entity.Dead || entity is Container || !entity.CanBeSeenBy(this))
                     continue;
 
                 intPoint.X = (int)entity.X;

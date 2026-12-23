@@ -198,19 +198,24 @@ messages! {
         // ranks, each period's reset and bonus, the quests, the daily reward track, the
         // achievements, the gifts open now, the Customize window's choices and whether the
         // account came first in an ended Arena season, the hot pink glow (which older servers
-        // leave out).
+        // leave out). Then (a server from before them leaves it out) a new account's First Steps
+        // (none once they're done), which one it's at, that one's progress, and whether the
+        // rewards wait until we register.
         104 => QuestsData {
             now: i32, rank: u8, points: i32, color_rank: u8, ranks: List8<QuestRankInfo>,
             periods: List8<QuestPeriodInfo>, quests: List8<QuestInfo>, login_day: u8, login_ready: bool,
             login_streak: i32, login_total: i32, login_next_at: i32, login_days: List8<LoginDayInfo>,
             achievements: List8<AchievementInfo>, gifts: Option<List8<QuestGiftInfo>>,
             looks: Option<QuestLooks>, arena_first: Option<bool>, arena_glows: Option<List8<ArenaGlowInfo>>,
+            first_steps: Option<List8<FirstStepInfo>>, first_step_at: Option<u8>, first_step_progress: Option<i32>,
+            first_steps_held: Option<bool>,
         },
         // The answer to QuestClaim.
         106 => QuestResult { success: bool, message: String },
         // A popup: a quest done (0), an achievement earned (1), a new rank (3), a bonus (4).
         107 => QuestNotice { kind: u8, title: String, text: String },
-        // Progress that changed since QuestsData, by place in its lists.
+        // Progress that changed since QuestsData, by place in its lists: a quest's (0), an
+        // achievement's (1) or the current First Step's (2, at 65535).
         108 => QuestProgress { changes: List16<QuestChange> },
         // The answer to Imprint: whether it worked, the inventory slot, what went wrong.
         111 => ImprintResult { success: bool, slot: u8, message: String },
@@ -223,7 +228,7 @@ messages! {
         // adds whether each chest is in the Hard Mode section, and the items a Hard Mode character
         // sealed; a newer one still, whether each of those was sealed by the character we play, which
         // may take it back.
-        115 => VaultContents { chests: List16<VaultChest>, items: List16<VaultGear>, hard: Option<List16<bool>>, seals: Option<List16<VaultSeal>>, own: Option<List16<bool>> },
+        115 => VaultContents { chests: List16<VaultChest>, items: List16<VaultGear>, hard: Option<List16<bool>>, seals: Option<List16<VaultSeal>>, own: Option<List16<bool>>, shiny: Option<List16<VaultShiny>> },
         // A realm's events, for clients that asked (RealmEventsSubscribe), whenever they change:
         // how many are defeated and how many close it, the one our quest arrow follows (0: the
         // nearest), the running events, side quests and waystones, and how far on to the next one
@@ -268,6 +273,9 @@ messages! {
             prices: Option<List16<MarketPrice>>,
             my_offers: Option<List16<MarketMyOffer>>,
             offers_to_me: Option<List16<MarketOfferIn>>,
+            // the Shiny items' data: the listings' (when they came) and our box's
+            shiny: Option<List16<MarketShiny>>,
+            shiny_box: Option<List16<MarketShiny>>,
         },
         // An item's last sales, newest first (after MarketDeal 8).
         179 => MarketPrices { item_type: u16, sales: List16<MarketSale> },
@@ -311,7 +319,7 @@ messages! {
         135 => PingShow { player_id: i32, name: String, kind: u8, x: f32, y: f32, z: f32, target_id: i32, relation: u8 },
         // The Collection (after CollectionRequest): every piece of gear there is to collect, the ones
         // the account has had, and where the untiered gear comes from.
-        137 => Collection { all: List16<u16>, have: List16<u16>, groups: List16<CollectionGroup> },
+        137 => Collection { all: List16<u16>, have: List16<u16>, groups: List16<CollectionGroup>, shiny: Option<List16<u16>> },
         // The Pen Keeper's answer (after PetPenAct): the pet (0 for none), its size (0 Tiny to 3
         // Large, 255 any other; base_size the same), the shards he keeps for the account and how
         // many an Ambrosia takes, whether the act worked and what to say about it (empty for a plain
@@ -388,6 +396,17 @@ messages! {
         177 => DungeonGuide { object_type: u16, x: f32, y: f32, length: i32, points: List16<GuidePoint> },
         // The answer to ReplayKeys 255: this world keeps death replays, so say which keys we hold.
         184 => ReplayKeysWanted {},
+        // A new player's guide says a line over its head (after GuideHello): the line's id, for our
+        // own words in our language, the number in it, and the server's English for one we don't know.
+        187 => GuideLine { object_id: i32, line: String, n: i32, text: String },
+        // Who of the Lantern Company is guiding us (its place in `newcomer::COMPANY`, 255: nobody), its
+        // object and where it is, whether there's something to talk to it for, whether we sent the
+        // guides away, and whether the Company is about at all.
+        188 => GuideState { who: u8, object_id: i32, x: f32, y: f32, news: bool, off: bool, on: bool },
+        // The Key & Pet Storage (after KeyPetsAct): whether the act worked and what to say about it
+        // (empty for a plain ask), what each half holds and what one more costs, and every copy kept,
+        // an item's together, in the order KeyPetsAct 2 counts them by.
+        190 => KeyPets { ok: bool, message: String, keys: StorageHalf, pets: StorageHalf, items: List16<KeptItem> },
         // The answer to DeathFameAsk: what our death would pay now (the fame, the total, and every
         // bonus with what it would add, met or not).
         185 => DeathFame { base_fame: i32, total: i32, lines: List8<FameBonusLine> },
@@ -535,6 +554,9 @@ messages! {
         // Whether we can show the Gilded dungeon guide (1), or no longer want it (0): said once in
         // each world. An older server doesn't know it.
         176 => GuideSubscribe { on: bool },
+        // We know a new player's guide (GuideLine, GuideState): once in each world, when the quest
+        // data has First Steps to do.
+        187 => GuideHello {},
         // How high we walk, in tiles, just before each Move in a world of stacked floors (only
         // once Layers came, so never to a server without it).
         133 => Height { z: f32 },
@@ -583,6 +605,11 @@ messages! {
         // world, offers them; only once the server answers (ReplayKeysWanted) is each change sent.
         // An older server doesn't know it (one unknown message per world, and no answer).
         184 => ReplayKeys { keys: u8 },
+        // The Key & Pet Storage: 0 asks, 1 stores the item in inventory slot `at`, 2 takes copy `at` of
+        // an item out, 3 stores all of the inventory's keys (`at` 0) or pets (1), 4 and 5 hold one
+        // more of each key or pet (`at`), for fame and for gold, at the price seen. Answered by
+        // KeyPets. An older server doesn't know it (`keypets.rs` stops waiting).
+        189 => KeyPetsAct { action: u8, item: u16, at: u16, price: i32 },
         // Ask what our death would pay now (the Records' Death fame), answered by DeathFame. An
         // older server ignores it.
         185 => DeathFameAsk {},

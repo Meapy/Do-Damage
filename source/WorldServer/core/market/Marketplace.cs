@@ -281,6 +281,13 @@ namespace WorldServer.core.market
 
         public string Name(ushort type) => ItemOf(type)?.DisplayName ?? "an item";
 
+        // An item's name as players read it, a Shiny one's saying so: "Shiny Doom Bow (87%)"
+        private static string Named(Item item, ItemData data) =>
+            data?.IsShiny == true ? $"Shiny {item.DisplayName} ({data.ShinyOf(ShinyRolls.Quality) / 10}%)" : item.DisplayName;
+
+        private string Name(DbMarketData listing) =>
+            ItemOf(listing.ItemType) is { } item ? Named(item, DataOf(listing.ItemData)) : Name(listing.ItemType);
+
         private static ItemData DataOf(string json)
         {
             if (string.IsNullOrEmpty(json))
@@ -365,7 +372,7 @@ namespace WorldServer.core.market
             Changed();
             Announce(player, listing, item, hours, now);
             StaticLogger.Instance.Info($"Marketplace: <{player.Name} {acc.AccountId}> listed {item.ObjectId} for {price} {Unit(currency)} ({listing.Id}, {hours} h{(auction ? $", auction, buy now {buyout}" : "")})");
-            return (true, Listed(listing, item.DisplayName, ""));
+            return (true, Listed(listing, Named(item, DataOf(listing.ItemData)), ""));
         }
 
         // Lists the item in a vault chest's slot, from Redis (as the Divine Forge takes from the
@@ -403,7 +410,7 @@ namespace WorldServer.core.market
             Changed();
             Announce(player, listing, item, hours, now);
             StaticLogger.Instance.Info($"Marketplace: <{player.Name} {acc.AccountId}> listed {item.ObjectId} from vault chest {chest} for {price} {Unit(currency)} ({listing.Id}, {hours} h{(auction ? $", auction, buy now {buyout}" : "")})");
-            return (true, Listed(listing, item.DisplayName, " from your vault"));
+            return (true, Listed(listing, Named(item, DataOf(listing.ItemData)), " from your vault"));
         }
 
         // A vault chest's item as Redis holds it, and the chest's fields as they were (Items,
@@ -472,7 +479,7 @@ namespace WorldServer.core.market
         {
             if (player.Client.Account.Hidden)
                 return;
-            var name = item.DisplayName;
+            var name = Named(item, DataOf(listing.ItemData));
             var unit = Unit(listing.Currency);
             _server.ChatManager.MarketListed(player.AccountId, !listing.Auction
                 ? $"{player.Name} listed {name} for {listing.Price:N0} {unit}."
@@ -496,7 +503,7 @@ namespace WorldServer.core.market
         // A purchase, told to everyone like a listing: a chat line and a feed entry for #marketplace.
         // Not when the buyer is a hidden admin.
         private void AnnounceSale(Player buyer, DbMarketData listing, Item item, int price) =>
-            AnnounceSale(buyer.AccountId, buyer.Name, buyer.Client.Account.Hidden, listing.SellerName, item.DisplayName, price, Paid(listing.Currency));
+            AnnounceSale(buyer.AccountId, buyer.Name, buyer.Client.Account.Hidden, listing.SellerName, Named(item, DataOf(listing.ItemData)), price, Paid(listing.Currency));
 
         // A sale however it came about (bought, an offer taken, a buy order filled, or an auction
         // won: `won`), told as a purchase: who bought what from whom, and for how much.
@@ -648,8 +655,8 @@ namespace WorldServer.core.market
             AnnounceSale(player, listing, item, r.Price);
             StaticLogger.Instance.Info($"Marketplace: <{player.Name} {acc.AccountId}> bought {item.ObjectId} ({id}) for {r.Price} {unit} from <{listing.SellerName} {listing.SellerId}>");
             return (true, r.InInventory
-                ? $"Bought {item.DisplayName} for {r.Price:N0} {unit}."
-                : $"Bought {item.DisplayName} for {r.Price:N0} {unit}. Your inventory is full: it's waiting in your Marketplace box.");
+                ? $"Bought {Named(item, data)} for {r.Price:N0} {unit}."
+                : $"Bought {Named(item, data)} for {r.Price:N0} {unit}. Your inventory is full: it's waiting in your Marketplace box.");
         }
 
         // Takes one of the player's listings back, into the inventory or the box.
@@ -685,7 +692,7 @@ namespace WorldServer.core.market
                 SetSlot(player, slot, item, data);
             NotifyAll(r.Touched);
             StaticLogger.Instance.Info($"Marketplace: <{player.Name} {acc.AccountId}> took back {listing.ItemType:x4} ({id})");
-            return (true, r.InInventory ? $"Took back {Name(listing.ItemType)}." : $"Took back {Name(listing.ItemType)}: your inventory is full, so it's in your Marketplace box.");
+            return (true, r.InInventory ? $"Took back {Name(listing)}." : $"Took back {Name(listing)}: your inventory is full, so it's in your Marketplace box.");
         }
 
         private DbMarketData ReadListing(int id)
@@ -731,7 +738,7 @@ namespace WorldServer.core.market
                 if (r == MarketStore.Result.Ok)
                 {
                     SetSlot(player, slot, item, data);
-                    took.Add(item.DisplayName);
+                    took.Add(Named(item, data));
                 }
                 else if (r == MarketStore.Result.NotOwner)
                     return (false, Describe(r));
@@ -859,7 +866,7 @@ namespace WorldServer.core.market
                     if (r.WinnerId > 0)
                     {
                         Notify(r.WinnerId);
-                        AnnounceSale(r.WinnerId, l.TopBidder ?? "?", HiddenAccount(r.WinnerId), l.SellerName, Name(l.ItemType), r.Price, Paid(l.Currency), won: true);
+                        AnnounceSale(r.WinnerId, l.TopBidder ?? "?", HiddenAccount(r.WinnerId), l.SellerName, Name(l), r.Price, Paid(l.Currency), won: true);
                         StaticLogger.Instance.Info($"Marketplace: auction {l.Id} ({l.ItemType:x4}) won by {r.WinnerId} for {r.Price} {Unit(l.Currency)}");
                     }
                 }

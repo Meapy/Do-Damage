@@ -432,6 +432,100 @@ namespace Tests
             Assert.False(book.ClaimGift(gift.Id, open).Ok);
         }
 
+        // First Steps: one after another for a new account, each owed once, a pet at the end
+        [Fact]
+        public void FirstStepsGoOneByOneToAPet()
+        {
+            var book = NewBook();
+            Assert.Null(book.NewcomerStep);
+            Assert.True(book.StartNewcomer(true));
+            Assert.False(book.StartNewcomer(false));
+            var ids = new List<string>();
+            var rewards = new List<RewardDef>();
+            while (book.NewcomerStep is { } step)
+            {
+                // not done before its goal, and only what it asks for counts
+                Assert.Null(book.FinishNewcomerStep());
+                Assert.False(book.CountNewcomer(new QuestEvent(QuestEvents.Trade)));
+                var e = new QuestEvent(step.Event, step.Goal) { Name = step.Filter?.Names?[0], God = true };
+                Assert.True(book.CountNewcomer(e), step.Id);
+                Assert.Equal(step.Goal, book.State.Newcomer.Progress);
+                Assert.Same(step, book.FinishNewcomerStep());
+                Assert.Equal(0, book.State.Newcomer.Progress);
+                rewards = book.TakeNewcomerRewards();
+                Assert.Equal(step.Rewards, rewards);
+                Assert.Empty(book.TakeNewcomerRewards());
+                ids.Add(step.Id);
+                // kept over a reload
+                book = new QuestBook(Data, QuestState.FromJson(book.State.ToJson()), 7);
+            }
+            Assert.Equal(Data.Newcomer.Select(q => q.Id), ids);
+            Assert.True(book.State.Newcomer.Over);
+            Assert.Contains(rewards, r => r.Item == "Company Lantern Generator");
+            Assert.False(book.StartNewcomer(true));
+        }
+
+        [Fact]
+        public void FirstStepsWaitForTheirTurnAndForGuests()
+        {
+            var book = NewBook();
+            book.StartNewcomer(true);
+            // the Nexus is the fourth step: being there before it's asked for does nothing
+            Assert.False(book.CountNewcomer(new QuestEvent(QuestEvents.Here) { Name = "nexus" }));
+            // a level is a best, not a sum
+            book.CountNewcomer(new QuestEvent(QuestEvents.Geared));
+            Assert.Equal("gear", book.FinishNewcomerStep().Id);
+            book.CountNewcomer(new QuestEvent(QuestEvents.CharLevel) { Value = 3 });
+            Assert.False(book.CountNewcomer(new QuestEvent(QuestEvents.CharLevel) { Value = 3 }));
+            Assert.False(book.CountNewcomer(new QuestEvent(QuestEvents.CharLevel) { Value = 1 }));
+            book.CountNewcomer(new QuestEvent(QuestEvents.CharLevel) { Value = 20 });
+            Assert.Equal("level10", book.FinishNewcomerStep().Id);
+            book.CountNewcomer(new QuestEvent(QuestEvents.CharLevel) { Value = 20 });
+            Assert.Equal("level20", book.FinishNewcomerStep().Id);
+            // the wrong world, then the right one
+            Assert.False(book.CountNewcomer(new QuestEvent(QuestEvents.Here) { Name = "vault" }));
+            Assert.True(book.CountNewcomer(new QuestEvent(QuestEvents.Here) { Name = "nexus" }));
+            // a guest's rewards pile up until they're taken, over a reload too
+            var back = new QuestBook(Data, QuestState.FromJson(book.State.ToJson()), 7);
+            Assert.Equal(new[] { "gear", "level10", "level20" }, back.State.Newcomer.Owed);
+            Assert.Equal(300, back.TakeNewcomerRewards().Sum(r => r.Fame));
+            Assert.Empty(back.TakeNewcomerRewards());
+            Assert.Equal("nexus", back.NewcomerStep.Id);
+        }
+
+        // Dorrin's potion is for the next fight, so a guest has it at once, and never again on registering
+        [Fact]
+        public void AGuestDrinksThePotionNow()
+        {
+            var book = NewBook();
+            book.StartNewcomer(true);
+            while (book.NewcomerStep.Id != "elder")
+            {
+                var step = book.NewcomerStep;
+                Assert.Empty(book.TakeNewcomerRewards(true));
+                book.CountNewcomer(new QuestEvent(step.Event, step.Goal) { Name = step.Filter?.Names?[0], God = true });
+                book.FinishNewcomerStep();
+            }
+            Assert.Equal(new[] { "Dorrin's Potion of Max Defense" }, book.TakeNewcomerRewards(true).Select(r => r.Item));
+            Assert.Empty(book.TakeNewcomerRewards(true));
+            book = new QuestBook(Data, QuestState.FromJson(book.State.ToJson()), 7);
+            var rest = book.TakeNewcomerRewards();
+            Assert.DoesNotContain(rest, r => r.Now);
+            Assert.Equal(950, rest.Sum(r => r.Fame));
+        }
+
+        [Fact]
+        public void FirstStepsAreForNewAccountsOnly()
+        {
+            var old = NewBook();
+            Assert.True(old.StartNewcomer(false));
+            Assert.Null(old.NewcomerStep);
+            Assert.False(old.CountNewcomer(new QuestEvent(QuestEvents.Geared)));
+            Assert.Null(old.FinishNewcomerStep());
+            Assert.Empty(old.TakeNewcomerRewards());
+            Assert.False(old.StartNewcomer(true));
+        }
+
         [Fact]
         public void DifficultyFollowsBossHealth()
         {

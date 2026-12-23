@@ -11,12 +11,13 @@ and an Ascended shard (ForgeRecipes.Ascended), marked <Ascended/> (the red slot 
 Ascended group, and a drop bag only their owner sees); all are named Enthroned, and each gives a
 10% fame bonus (FAME_BONUS). Each has the numbers of the item it's forged from (its stats, its
 ability, its shots' damage and what they do: a katana's still pierce, dual blades' still ignore
-defense), but for STATS. Every Enthroned weapon flies the same two shots of Oryx 5's (SHOTS, drawn
-here at 16 by 16), whose volleys take turns (<AlternateProjectiles/>, Player.NoteWeaponShot): his
-gold Radiance with the weapon's own numbers, then his violet Rift, the same but piercing and
-ignoring defense. A third, his crystal Sigil, is what the imprints' own shots look like (the
-Battle Mage's bolts, the Gathered Shot's arrow, the Spearform thrust). All but the Fists fly a
-shot of their own in place of the Radiance (OWN_SHOTS). The weapons, their shots, the armours and
+defense), but for STATS. Every Enthroned weapon has two shots, whose volleys take turns
+(<AlternateProjectiles/>, Player.NoteWeaponShot, SHOTS): the first with the weapon's own numbers,
+the second, Oryx's Rift, the same but piercing and ignoring defense. All but the Fists have a look
+of their own for each, the first pink and the Rift teal (OWN_SHOTS, OWN_RIFTS); the Fists fly the
+gold Radiance and the violet Rift, drawn here at 16 by 16. A third drawn here, the crystal Sigil,
+is what the imprints' own shots look like (the Battle Mage's bolts, the Gathered Shot's arrow, the
+Spearform thrust). The weapons, their shots, the armours and
 the boots are hand-drawn by the owner on EnthronedItems8x8.png (ITEMS8); the Fists keep their
 source's sprite, with a few purple sparkles added round it (SPARKLE); his helm (and the robe and
 boots no longer used) is drawn here at 8 by 8, and his staff (no longer used), two rings and the
@@ -59,8 +60,8 @@ SHEET16 = "ascendedItems16x16"
 # 16 by 16 cells are still drawn but no longer used
 RINGS8 = "enthronedRings8x8"
 # the Enthroned weapons, their shots, armours and boots, hand-drawn by the owner
-# (EnthronedItems8x8.png, 7 cells a row): the weapons on the top row and each one's shot under it,
-# in the order of OWN_SHOTS; the Hide, Robe and Plate on the fourth row; the Boots on the sixth
+# (EnthronedItems8x8.png, 7 cells a row): the weapons on the top row, each one's shot under it and
+# its Rift under that, in the order of OWN_SHOTS; the Hide, Robe and Plate on the fourth row; the Boots on the sixth
 ITEMS8 = "enthronedItems8x8"
 ITEMS8_COLS = 7
 CELL = 8
@@ -276,11 +277,10 @@ ASCENDED = [
     (0x585e, "Enthroned Ring of Grace", "Ring of Absolute Defense", (RINGS8, 1), None),
 ]
 
-# Oryx 5's shots for the Enthroned weapons, every one of them the same: (projectile object, type
-# code, 16 by 16 cell). A weapon's volleys take turns with the first two (SHOTS); the third is the
+# Oryx 5's shots, drawn here: (projectile object, type code, 16 by 16 cell). The Fists' volleys
+# take turns with the first two (SHOTS; the other weapons have their own); the third is the
 # imprints' (Imprints.cs: the Battle Mage Bolt Shot in CustomObjects.xml, and the client's look for
-# the Gathered Shot's arrow and the Spearform thrust). The codes 0x5866-0x586f were the shots of
-# before (a gold and a silver one for each kind of weapon): projectiles, which nothing stores.
+# the Gathered Shot's arrow and the Spearform thrust).
 SHOT_OBJECTS = [
     ("Enthroned Radiance", 0x5870, "shot radiance"),
     ("Enthroned Rift", 0x5871, "shot rift"),
@@ -298,6 +298,17 @@ OWN_SHOTS = [
     ("Enthroned Katana Shot", 0x5879, "Enthroned Katana"),
     ("Enthroned Dual Blades Shot", 0x587a, "Enthroned Dual Blades"),
 ]
+# each weapon's own Rift, its second volley, hand-drawn under its shot (cell 2 * ITEMS8_COLS + n);
+# the Fists keep the violet one. 0x586d-0x586f are free.
+OWN_RIFTS = [
+    ("Enthroned Sword Rift", 0x5866, "Enthroned Sword"),
+    ("Enthroned Wand Rift", 0x5867, "Enthroned Wand"),
+    ("Enthroned Bow Rift", 0x5868, "Enthroned Bow"),
+    ("Enthroned Dagger Rift", 0x5869, "Enthroned Dagger"),
+    ("Enthroned Staff Rift", 0x586a, "Enthroned Staff"),
+    ("Enthroned Katana Rift", 0x586b, "Enthroned Katana"),
+    ("Enthroned Dual Blades Rift", 0x586c, "Enthroned Dual Blades"),
+]
 # what the second shot adds to the weapon's own projectile
 RIFT_FLAGS = {"MultiHit": True, "ArmorPiercing": True}
 # each Enthroned weapon's shots, in the order its volleys fire them: (projectile object, flags added)
@@ -306,6 +317,8 @@ SHOTS = {name: [("Enthroned Radiance", {}), ("Enthroned Rift", RIFT_FLAGS)]
                       "Enthroned Dual Blades", "Enthroned Fists", "Enthroned Staff")}
 for _shot, _, _weapon in OWN_SHOTS:
     SHOTS[_weapon][0] = (_shot, {})
+for _shot, _, _weapon in OWN_RIFTS:
+    SHOTS[_weapon][1] = (_shot, RIFT_FLAGS)
 
 # The stats of an Ascended item where they aren't its source's: (stat, amount) in place of all of
 # them. The Ring of Grace: 200 health and magic, 10 of every other stat; the Boots: 50 speed.
@@ -424,7 +437,8 @@ def block(items):
             "\t</Object>",
         ]
     shots = [(shot, code, SHEET16, SPRITES16.index(cell)) for shot, code, cell in SHOT_OBJECTS] + \
-            [(shot, code, ITEMS8, ITEMS8_COLS + n) for n, (shot, code, _) in enumerate(OWN_SHOTS)]
+            [(shot, code, ITEMS8, ITEMS8_COLS + n) for n, (shot, code, _) in enumerate(OWN_SHOTS)] + \
+            [(shot, code, ITEMS8, 2 * ITEMS8_COLS + n) for n, (shot, code, _) in enumerate(OWN_RIFTS)]
     for shot, code, sheet, index in shots:
         out += [
             f'\t<Object type="0x{code:04x}" id="{shot}">',

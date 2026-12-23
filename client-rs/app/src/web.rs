@@ -351,7 +351,7 @@ fn place(input: &web_sys::HtmlInputElement, b: &crate::textedit::boxes::TextBox,
     let _ = style.set_property("top", &format!("{}px", rect.top() + b.rect[1] as f64 / k));
     let _ = style.set_property("width", &format!("{}px", (b.rect[2] as f64 / k).max(1.0)));
     let _ = style.set_property("height", &format!("{}px", (b.rect[3] as f64 / k).max(1.0)));
-    let kind = if b.password { "password" } else { "text" };
+    let kind = if b.masked { "password" } else { "text" };
     if input.type_() != kind {
         input.set_type(kind);
     }

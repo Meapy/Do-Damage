@@ -54,6 +54,7 @@ DIFFICULTY = bw.DIFFICULTY_WORDS
 # the equipment groups players can get, in the order a kind's page shows them
 EQUIP_GROUPS = [("tiered", "Tiered", "Drop all over the game. The higher the tier, the better."),
                 ("untiered", "Untiered", "Each drops from particular bosses, with an effect or numbers of its own."),
+                ("set", "Sets", "One piece of a set of four for one class."),
                 ("legendary", "Legendary", "Rare untiered items."),
                 ("ethereal", "Ethereal", "Rare untiered items."),
                 ("ascended", "Ascended", "Oryx the Ascended God's gear, made at the Divine Forge.")]
