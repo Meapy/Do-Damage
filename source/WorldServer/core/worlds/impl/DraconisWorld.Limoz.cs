@@ -21,6 +21,8 @@ namespace WorldServer.core.worlds.impl
         internal int LimozPhase;
         internal double LimozAt;
         internal bool LimozExcursion;
+        // four of the first phase's shields are gone: the chase starts
+        internal bool LimozShieldsDown;
 
         internal void LimozEnter(int phase)
         {
@@ -98,6 +100,7 @@ namespace WorldServer.core.worlds.impl
             LimozPhase = 0;
             LimozAt = Clock;
             LimozExcursion = false;
+            LimozShieldsDown = false;
             switch (First)
             {
                 case LodDragon.Pyyr:

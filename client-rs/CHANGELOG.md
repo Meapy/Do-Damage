@@ -24,6 +24,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Dungeons
 - **A new dungeon, The Machine:** a round room adrift in falling code, where Null keeps The Servers. He wakes a different group of them each run, sets the edge of the floor on fire, and disconnects a quarter of the room under your feet. The way in is **The Glitch**: when an event falls in a realm it sometimes breaks in there, jumping about and leaving patches of nothing that burst. Beat it and the portal is yours. The Machine Key is sold for fame, and the Gold Mystery Key can open it.
 - **The Beachzone's crabs stay on the court:** Captain Pinch and his crew could turn up on the grass, where the giant beach ball never goes, and the match couldn't be won. They keep inside the lines now, in the Elder Beach Zone too.
+- **The Lair of Draconis can be finished again:** Limoz, the green dragon, stayed behind his shields for good and couldn't be hurt. He now comes out once four of them are gone. The miasma that hurts you in Feargus's room and round the Ivory Wyvern couldn't be seen; now it can.
 
 ### Items
 - **Your own gear comes back as it was:** an imprinted, corrupted or Realmforged item you got back after dying came back plain. It now keeps everything and waits in your Marketplace box.

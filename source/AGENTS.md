@@ -170,6 +170,13 @@ dotnet test source\Tests                                                        
   The ground under its seals (`EH Secret Floor`) is NoWalk, so a reach test walks it only with
   the seals broken. A floor object only protects from ground damage when its XML is `Static`:
   the server checks the tile's object and the Rust client only counts static ones.
+- **The Lair of Draconis** (`/dungeon Lair of Draconis`): `/god`, `/lod` (twice, while the Altar speaks),
+  `/lod pyyr` (counts it slain, for a later room), `/lod fight limoz`, `/lod go`, `/lod hp 0.9` wakes
+  the dragon, and `/lod` alone says its health and phase. `/lod hp` also jumps past what ends a phase
+  otherwise (shields, shards), so it hid that Limoz's first never ended: let such phases end by
+  themselves once. Smite shards and shields with a few thousand, not 99999: a second smite takes the
+  dragon with it. The stack's pet kills Feargus some 10 s into his last phase: with `/lod limoz` first,
+  shoot the miasma within that.
 - **Boss fights in the vault:** `/vault`, `/god`, `/spawn <boss>` and its helpers (by object id, or
   part of one: a display name that isn't, such as `Mushroom Berserker` for `GC Mushroom Charger
   Leader`, says "Unknown entity!"), then

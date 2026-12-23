@@ -24,7 +24,7 @@ namespace WorldServer.logic.behaviors
         internal static double Share(DraconisWorld w)
         {
             var e = w.TheWyvern as Enemy;
-            if (e == null || e.World != w || e.MaxHealth <= 0) return -1;
+            if (!w.Here(e) || e.MaxHealth <= 0) return -1;
             return (double)e.Health / e.MaxHealth;
         }
 

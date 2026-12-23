@@ -85,9 +85,9 @@ namespace WorldServer.logic
             p1.Volleys.Add(LimozExtra(LimozV(10, 10, 36, 1210, 6420, LodAim.Turn, 141, 12), LodDragon.Nikao));
             def.Phases.Add(p1);
 
-            // P2, the chase: from the growth cue, Invulnerable 4.0 s more; from 2.0 s the attacks, three shards 1.0 s apart,
+            // P2, the chase: once four shields are gone (LimozControl; P1 is Invulnerable, so only /lod hp gets there by health); from the growth cue, Invulnerable 4.0 s more; from 2.0 s the attacks, three shards 1.0 s apart,
             // the chase and the throws (LimozControl)
-            var p2 = new LodPhase { Name = "chase", StartBelow = 0.99999, SetHp = 1, InvulnerableMs = 4000, OnEntry = (e, w) => w.LimozEnter(2) };
+            var p2 = new LodPhase { Name = "chase", StartWhen = w => w.LimozShieldsDown, StartBelow = 0.99, SetHp = 1, InvulnerableMs = 4000, OnEntry = (e, w) => w.LimozEnter(2) };
             // a ring of ten from 282, 12 on a volley, every 0.82 s, paused through the throws
             p2.Volleys.Add(LimozCycle(LimozV(0, 10, 36, 820, 2000, LodAim.Turn, 282, 12), 7500, 10000));
             // three fans of five Green Spines 120 apart, one at her, every 1.42 s
@@ -107,7 +107,7 @@ namespace WorldServer.logic
             // 1.8 and 2.7 s after they land; from 5.0 s a five-arm spiral of Green Balls and a half-ring of Green Spin Balls
             var p3 = new LodPhase
             {
-                Name = "shards", StartBelow = 2.0 / 3, SetHp = 0.75, RemoveOnEntry = new[] { "LOD Veridian Soul Shard" }, RemoveAfterMs = 1000,
+                Name = "shards", StartBelow = 2.0 / 3, SetHp = 0.75, Invulnerable = true, RemoveOnEntry = new[] { "LOD Veridian Soul Shard" }, RemoveAfterMs = 1000,
                 OnEntry = (e, w) => w.LimozEnter(3)
             };
             p3.Moves.Add(new LodMoveStep { Move = LodMove.Home, Speed = 10 });

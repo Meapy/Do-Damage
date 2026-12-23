@@ -1602,6 +1602,12 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   joke numbers: they are balanced against the T13 to T15 and untiered ones of their kind, and the six
   weapons' second versions (0x932D-0x9332) are forge-only (`ForgeRecipes.ForgeOnly`). Not brought over:
   the Inner Workings, the puzzle after Null.
+- **The Lair of Draconis: Limoz's shields, the miasma seen** (2026-12-23; `DraconisFights*.cs`,
+  `DraconisWorld.Limoz.cs`, `BehaviorDb.LairOfDraconisLimoz.cs`, `client-rs` `ground.rs` and `view.rs`,
+  both copies of `lairOfDraconisGround.xml`): Limoz's first phase ends once four shields are gone
+  (`DraconisWorld.Here`, not `World`, says what is), by a flag (`LodPhase.StartWhen`) rather than by his
+  health. The Rust client draws a ground's `<Top>` flat on it where the ground hurts or has
+  `<TopOnGround/>`; `<Roof/>` ones a tile up, as before; others not at all.
 - **The Hidden Interregnum from Exalted Sanctum** (2026-12-18; `core/worlds/impl/InterregnumWorld.cs`,
   `logic/db/BehaviorDb.Interregnum.cs`, `logic/behaviors/InterregnumFights.cs`, `WorldManager.cs`,
   `World.BossDied`, `Command.Interregnum.cs` (`/inter`), both copies of `Interregnum.xml` and

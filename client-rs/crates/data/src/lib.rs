@@ -143,6 +143,13 @@ mod tests {
         assert_eq!(water.id, "Black Water Light");
         assert_eq!(water.animate.kind, AnimateKind::Wave);
         assert!(water.sink && (water.speed - 0.7).abs() < 1e-9 && water.blend_priority == 2);
+        // a ground that hurts shows what hurts: the Lair of Draconis's miasma is all in its <Top>
+        for g in data.grounds.values().filter(|g| g.top.is_some()) {
+            let miasma = g.id.starts_with("LOD Miasma");
+            assert!(g.top_on_ground || !(miasma || g.max_damage > 0), "{} hides its top", g.id);
+        }
+        assert!(data.grounds.values().filter(|g| g.id.starts_with("LOD Miasma") && g.top_on_ground).count() > 60);
+
         let wizard = &data.objects[&data.object_ids["Wizard"]];
         assert_eq!(wizard.class, ObjectClass::Player);
         assert!(matches!(&wizard.texture.main, TextureRef::Animated { set, .. } if set == "players"));

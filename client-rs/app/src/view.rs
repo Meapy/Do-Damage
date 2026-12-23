@@ -1093,7 +1093,7 @@ fn floors(scene: &Scene, renderer: &mut Renderer, ground: &mut Ground, x0: i32, 
                         Some(u) => {
                             let Some(g) = data.grounds.get(&u) else { continue };
                             let Some(rect) = crate::ground::plain(data, scene.sprites, u, t.x, t.y) else { continue };
-                            crate::ground::TileLayers { base: Some((rect, g.animate.kind, g.animate.dx, g.animate.dy)), overlay: None, roof: None, sink: 0 }
+                            crate::ground::TileLayers { base: Some((rect, g.animate.kind, g.animate.dx, g.animate.dy)), overlay: None, roof: None, film: None, sink: 0 }
                         }
                         None => {
                             let Some(layers) = ground.layers_on(world, data, scene.sprites, renderer, level, t.x, t.y) else { continue };
@@ -1415,6 +1415,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         } else {
         // Ground: all base faces, then the blended overlays (Map.draw's two passes).
         let mut overlays = Vec::new();
+        let mut films = Vec::new();
         let (o, ex, ey) = cam.affine();
         // Only squares on the screen: a tile's centre within two tiles of the window's edges (a
         // roof is drawn a tile up from its square).
@@ -1455,6 +1456,9 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
                 if let Some(rect) = layers.overlay {
                     overlays.push((rect, quad));
                 }
+                if let Some(film) = layers.film {
+                    films.push((film, quad));
+                }
                 if let Some(roof) = layers.roof {
                     roofs.push((roof, cam.quad([x, y, 1.0], [x + 1.0, y, 1.0], [x, y + 1.0, 1.0])));
                 }
@@ -1462,6 +1466,10 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         }
         for (rect, quad) in overlays {
             renderer.sprite(rect, quad, Tint::NONE);
+        }
+        for ((rect, kind, dx, dy), quad) in films {
+            let (ox, oy) = crate::ground::scroll(kind, dx, dy, scene.time);
+            crate::ground::draw_scrolled(renderer, rect, quad, ox, oy, Tint::NONE);
         }
         crate::prof::mark("v.ground");
         }

@@ -292,6 +292,7 @@
             <Index>0x71</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb17d" id="LOD Miasma Black Down">
@@ -324,6 +325,7 @@
             <Index>0x72</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb17e" id="LOD Miasma Black Left">
@@ -356,6 +358,7 @@
             <Index>0x73</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb17f" id="LOD Miasma Black Up">
@@ -388,6 +391,7 @@
             <Index>0x74</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb180" id="LOD Miasma Black TR">
@@ -420,6 +424,7 @@
             <Index>0x75</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb181" id="LOD Miasma Black BR">
@@ -452,6 +457,7 @@
             <Index>0x76</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb182" id="LOD Miasma Black BL">
@@ -484,6 +490,7 @@
             <Index>0x77</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb183" id="LOD Miasma Black TL">
@@ -516,6 +523,7 @@
             <Index>0x78</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb16c" id="LOD Miasma Black Inner BR">
@@ -548,6 +556,7 @@
             <Index>0x79</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb16b" id="LOD Miasma Black Inner BL">
@@ -580,6 +589,7 @@
             <Index>0x7a</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb16a" id="LOD Miasma Black Inner TL">
@@ -612,6 +622,7 @@
             <Index>0x7b</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb169" id="LOD Miasma Black Inner TR">
@@ -644,6 +655,7 @@
             <Index>0x7c</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb184" id="LOD Miasma Blue">
@@ -711,6 +723,7 @@
             <Index>0x81</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x001586</Color>
    </Ground>
    <Ground type="0xb186" id="LOD Miasma Blue Down">
@@ -743,6 +756,7 @@
             <Index>0x82</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x001586</Color>
    </Ground>
    <Ground type="0xb187" id="LOD Miasma Blue Left">
@@ -775,6 +789,7 @@
             <Index>0x83</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x001586</Color>
    </Ground>
    <Ground type="0xb188" id="LOD Miasma Blue Up">
@@ -807,6 +822,7 @@
             <Index>0x84</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x001586</Color>
    </Ground>
    <Ground type="0xb189" id="LOD Miasma Blue TR">
@@ -839,6 +855,7 @@
             <Index>0x85</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x001586</Color>
    </Ground>
    <Ground type="0xb18a" id="LOD Miasma Blue BR">
@@ -871,6 +888,7 @@
             <Index>0x86</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x001586</Color>
    </Ground>
    <Ground type="0xb18b" id="LOD Miasma Blue BL">
@@ -903,6 +921,7 @@
             <Index>0x87</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x001586</Color>
    </Ground>
    <Ground type="0xb18c" id="LOD Miasma Blue TL">
@@ -935,6 +954,7 @@
             <Index>0x88</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x001586</Color>
    </Ground>
    <Ground type="0xb168" id="LOD Miasma Blue Inner BR">
@@ -967,6 +987,7 @@
             <Index>0x89</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x001586</Color>
    </Ground>
    <Ground type="0xb167" id="LOD Miasma Blue Inner BL">
@@ -999,6 +1020,7 @@
             <Index>0x8a</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x001586</Color>
    </Ground>
    <Ground type="0xb166" id="LOD Miasma Blue Inner TL">
@@ -1031,6 +1053,7 @@
             <Index>0x8b</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x001586</Color>
    </Ground>
    <Ground type="0xb165" id="LOD Miasma Blue Inner TR">
@@ -1063,6 +1086,7 @@
             <Index>0x8c</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x001586</Color>
    </Ground>
    <Ground type="0xb18d" id="LOD Miasma Red">
@@ -1130,6 +1154,7 @@
             <Index>0x91</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x900000</Color>
    </Ground>
    <Ground type="0xb18f" id="LOD Miasma Red Down">
@@ -1162,6 +1187,7 @@
             <Index>0x92</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x900000</Color>
    </Ground>
    <Ground type="0xb190" id="LOD Miasma Red Left">
@@ -1194,6 +1220,7 @@
             <Index>0x93</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x900000</Color>
    </Ground>
    <Ground type="0xb191" id="LOD Miasma Red Up">
@@ -1226,6 +1253,7 @@
             <Index>0x94</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x900000</Color>
    </Ground>
    <Ground type="0xb192" id="LOD Miasma Red TR">
@@ -1258,6 +1286,7 @@
             <Index>0x95</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x900000</Color>
    </Ground>
    <Ground type="0xb193" id="LOD Miasma Red BR">
@@ -1290,6 +1319,7 @@
             <Index>0x96</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x900000</Color>
    </Ground>
    <Ground type="0xb194" id="LOD Miasma Red BL">
@@ -1322,6 +1352,7 @@
             <Index>0x97</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x900000</Color>
    </Ground>
    <Ground type="0xb195" id="LOD Miasma Red TL">
@@ -1354,6 +1385,7 @@
             <Index>0x98</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x900000</Color>
    </Ground>
    <Ground type="0xb164" id="LOD Miasma Red Inner BR">
@@ -1386,6 +1418,7 @@
             <Index>0x99</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x900000</Color>
    </Ground>
    <Ground type="0xb163" id="LOD Miasma Red Inner BL">
@@ -1418,6 +1451,7 @@
             <Index>0x9a</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x900000</Color>
    </Ground>
    <Ground type="0xb162" id="LOD Miasma Red Inner TL">
@@ -1450,6 +1484,7 @@
             <Index>0x9b</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x900000</Color>
    </Ground>
    <Ground type="0xb161" id="LOD Miasma Red Inner TR">
@@ -1482,6 +1517,7 @@
             <Index>0x9c</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x900000</Color>
    </Ground>
    <Ground type="0xb196" id="LOD Miasma Green">
@@ -1549,6 +1585,7 @@
             <Index>0xa1</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x0C3B00</Color>
    </Ground>
    <Ground type="0xb198" id="LOD Miasma Green Up">
@@ -1581,6 +1618,7 @@
             <Index>0xa2</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x0C3B00</Color>
    </Ground>
    <Ground type="0xb199" id="LOD Miasma Green Right">
@@ -1613,6 +1651,7 @@
             <Index>0xa3</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x0C3B00</Color>
    </Ground>
    <Ground type="0xb19a" id="LOD Miasma Green Down">
@@ -1645,6 +1684,7 @@
             <Index>0xa4</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x0C3B00</Color>
    </Ground>
    <Ground type="0xb19b" id="LOD Miasma Green TR">
@@ -1677,6 +1717,7 @@
             <Index>0xa5</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x0C3B00</Color>
    </Ground>
    <Ground type="0xb19c" id="LOD Miasma Green BR">
@@ -1709,6 +1750,7 @@
             <Index>0xa6</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x0C3B00</Color>
    </Ground>
    <Ground type="0xb19d" id="LOD Miasma Green BL">
@@ -1741,6 +1783,7 @@
             <Index>0xa7</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x0C3B00</Color>
    </Ground>
    <Ground type="0xb19e" id="LOD Miasma Green TL">
@@ -1773,6 +1816,7 @@
             <Index>0xa8</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x0C3B00</Color>
    </Ground>
    <Ground type="0xb160" id="LOD Miasma Green Inner BR">
@@ -1805,6 +1849,7 @@
             <Index>0xa9</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x0C3B00</Color>
    </Ground>
    <Ground type="0xb15f" id="LOD Miasma Green Inner BL">
@@ -1837,6 +1882,7 @@
             <Index>0xaa</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x0C3B00</Color>
    </Ground>
    <Ground type="0xb15e" id="LOD Miasma Green Inner TL">
@@ -1869,6 +1915,7 @@
             <Index>0xab</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x0C3B00</Color>
    </Ground>
    <Ground type="0xb15d" id="LOD Miasma Green Inner TR">
@@ -1901,6 +1948,7 @@
             <Index>0xac</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x0C3B00</Color>
    </Ground>
    <Ground type="0xb1ab" id="LOD Miasma Ivory">
@@ -1949,6 +1997,7 @@
             <Index>0x71</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb1a0" id="LOD Miasma Ivory Down">
@@ -1963,6 +2012,7 @@
             <Index>0x72</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb1a1" id="LOD Miasma Ivory Left">
@@ -1977,6 +2027,7 @@
             <Index>0x73</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb1a2" id="LOD Miasma Ivory Up">
@@ -1991,6 +2042,7 @@
             <Index>0x74</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb1a3" id="LOD Miasma Ivory Right Light">
@@ -2005,6 +2057,7 @@
             <Index>0x71</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb1a4" id="LOD Miasma Ivory Down Light">
@@ -2019,6 +2072,7 @@
             <Index>0x72</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb1a5" id="LOD Miasma Ivory Left Light">
@@ -2033,6 +2087,7 @@
             <Index>0x73</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb1a6" id="LOD Miasma Ivory Up Light">
@@ -2047,6 +2102,7 @@
             <Index>0x74</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb1a7" id="LOD Miasma Ivory Inner BR">
@@ -2061,6 +2117,7 @@
             <Index>0x79</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb1a8" id="LOD Miasma Ivory Inner BL">
@@ -2075,6 +2132,7 @@
             <Index>0x7a</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb1a9" id="LOD Miasma Ivory Inner TL">
@@ -2089,6 +2147,7 @@
             <Index>0x7b</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb1aa" id="LOD Miasma Ivory Inner TR">
@@ -2103,6 +2162,7 @@
             <Index>0x7c</Index>
          </Texture>
       </Top>
+      <TopOnGround/>
       <Color>0x2A0093</Color>
    </Ground>
    <Ground type="0xb1ad" id="Pyyr Lava">

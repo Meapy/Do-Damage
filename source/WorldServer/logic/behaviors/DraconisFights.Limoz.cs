@@ -158,7 +158,7 @@ namespace WorldServer.logic.behaviors
                         int size = 180 + 2 * k;
                         w.Later(200 * k, () => { e.Size = size; });
                     }
-                    w.Later(2000, () => { if (w.LimozPhase == 2 && e.World == w) LodShot.Flash(e, 1.0f, 2, 0xFFFFFFFF); });
+                    w.Later(2000, () => { if (w.LimozPhase == 2 && w.Here(e)) LodShot.Flash(e, 1.0f, 2, 0xFFFFFFFF); });
                     r.Throws = 0;
                     break;
                 case 3:
@@ -167,7 +167,6 @@ namespace WorldServer.logic.behaviors
                     RetireAll(w, r, 1150);
                     LodShot.Flash(e, 0.5f, 4, 0x00497024);
                     LimozFx.FlashShards(w);
-                    e.SetCondition(ConditionEffectIndex.Invulnerable, true);
                     for (int i = 0; i < 8; i++)
                     {
                         int k = i;
@@ -223,12 +222,12 @@ namespace WorldServer.logic.behaviors
 
         private static void ThrowShield(Enemy e, DraconisWorld w, Run r, int phase, string name, int kind, double angle, double radius, float seconds)
         {
-            if (e.World != w || w.LimozPhase != phase) return;
+            if (!w.Here(e) || w.LimozPhase != phase) return;
             float x = Cx + (float) (Math.Cos(angle * Math.PI / 180) * radius), y = Cy + (float) (Math.Sin(angle * Math.PI / 180) * radius);
             LimozFx.Throw(e, x, y, e.X, e.Y, seconds, name);
             w.Later((int) Math.Round(seconds * 1000), () =>
             {
-                if (e.World != w || w.LimozPhase != phase) return;
+                if (!w.Here(e) || w.LimozPhase != phase) return;
                 var s = new Shield { E = w.Add(name, x, y) as Enemy, Kind = kind, Born = w.Clock, Angle = angle, Radius = radius, Goal = radius };
                 if (s.E == null) return;
                 s.LastX = x;
@@ -268,7 +267,7 @@ namespace WorldServer.logic.behaviors
             s.E.Health = s.E.MaxHealth;
             w.Later(ms, () =>
             {
-                if (s.E.World != w) return;
+                if (!w.Here(s.E)) return;
                 LodShot.Fire(s.E, 1, s.E.X, s.E.Y, 0, 6, 60);
                 w.Remove(s.E);
             });
@@ -285,7 +284,8 @@ namespace WorldServer.logic.behaviors
             for (int i = r.Shields.Count - 1; i >= 0; i--)
             {
                 var s = r.Shields[i];
-                if (s.E.World != w)
+                // killed, thrown or gone after its chase
+                if (!w.Here(s.E))
                 {
                     r.Shields.RemoveAt(i);
                     if (s.Kind == 1) r.P1Gone++;
@@ -366,11 +366,7 @@ namespace WorldServer.logic.behaviors
                 Leave(e, w, r, 1);
             }
             if (r.P1Gone >= 4 && r.CueAt < 0) r.CueAt = w.Clock + CueAfterFourthMs;
-            if (r.CueAt >= 0 && w.Clock >= r.CueAt && e.Health >= e.MaxHealth)
-            {
-                // the table's P2 starts one point under full HP (LimozFight: the engine has no start by count)
-                e.Health = e.MaxHealth - 1;
-            }
+            if (r.CueAt >= 0 && w.Clock >= r.CueAt) w.LimozShieldsDown = true; // the table's P2 starts
         }
 
         private void P2(Enemy e, DraconisWorld w, Run r, double t, TickTime time)
@@ -436,7 +432,7 @@ namespace WorldServer.logic.behaviors
                     w.Later(300, () =>
                     {
                         if (w.LimozPhase != 3 || r.ShardsDone) return;
-                        var left = r.Shields.Where(s => s.Kind == 3 && !s.Retired && s.E.World == w).ToList();
+                        var left = r.Shields.Where(s => s.Kind == 3 && !s.Retired && w.Here(s.E)).ToList();
                         if (left.Count == 0) return;
                         var s0 = left[Random.Next(left.Count)];
                         LimozFx.ThrowShot(e, w, s0.E.X, s0.E.Y, 1);
@@ -519,7 +515,7 @@ namespace WorldServer.logic.behaviors
                 }
                 w.Later(1230, () =>
                 {
-                    if (w.LimozPhase != 4 || e.World != w) return;
+                    if (w.LimozPhase != 4 || !w.Here(e)) return;
                     e.ApplyConditionEffect(new ConditionEffect(ConditionEffectIndex.Invulnerable, 3000));
                     LodShot.Flash(e, 0.5f, 2, 0x00FF00FF);
                     for (int i = 0; i < 8; i++)
