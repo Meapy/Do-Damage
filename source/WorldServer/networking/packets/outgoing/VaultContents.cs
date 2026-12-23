@@ -20,6 +20,9 @@ namespace WorldServer.networking.packets.outgoing
         public bool[] Hard { get; set; }
         public (ushort Chest, byte Slot, int[] By, bool Own)[] Seals { get; set; }
 
+        // Last, for a newer client still, the Shiny items' data (ItemData, whole): chest, slot, JSON.
+        public (ushort Chest, byte Slot, string Data)[] Shiny { get; set; }
+
         public override MessageId MessageId => MessageId.VAULT_CONTENTS;
 
         public override void Write(NetworkWriter wtr)
@@ -58,6 +61,13 @@ namespace WorldServer.networking.packets.outgoing
             wtr.Write((short)Seals.Length);
             foreach (var seal in Seals)
                 wtr.Write(seal.Own);
+            wtr.Write((short)Shiny.Length);
+            foreach (var (chest, slot, data) in Shiny)
+            {
+                wtr.Write(chest);
+                wtr.Write(slot);
+                wtr.WriteUTF16(data);
+            }
         }
     }
 }

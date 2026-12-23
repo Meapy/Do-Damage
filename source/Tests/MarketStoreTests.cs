@@ -127,6 +127,31 @@ namespace Tests
             return l;
         }
 
+        // A Shiny item's price isn't the plain one's: neither its sale nor its ending unsold counts
+        [Fact]
+        public void AShinyItemsPriceIsntRecorded()
+        {
+            var shiny = new ItemData { ObjectId = "Sword", Shiny = new[] { 1, 80, 50, 50, 0, 0, 500 }, ShinyNo = 3 };
+            var seller = Player(1, 0);
+            var buyer = Player(2, 5000);
+            var l = List(seller, Sword, 900, shiny);
+            Assert.Equal(MarketStore.Result.Ok, _store.Buy(buyer, "Buyer", l.Id, Sword, 900, 5, 10, Inv(Sword), new ItemData[28], Now).Result);
+            Assert.Empty(_store.Prices());
+            var plain = List(seller, Sword, 100);
+            Assert.Equal(MarketStore.Result.Ok, _store.Buy(buyer, "Buyer", plain.Id, Sword, 100, 5, 10, Inv(Sword), new ItemData[28], Now).Result);
+            Assert.Equal(100, Assert.Single(_store.Prices()).Last);
+        }
+
+        // What a death gives back with its data on it
+        [Fact]
+        public void TheBoxTakesAnItemWithItsData()
+        {
+            _store.PutInBox(1, Sword, new ItemData { ObjectId = "Sword", Shiny = new[] { 1, 80, 50, 50, 0, 0, 500 }, ShinyBy = "Finder" }, "death", Now);
+            var entry = Assert.Single(_store.Box(1)).Item;
+            Assert.Equal((Sword, "death"), (entry.ItemType, entry.Why));
+            Assert.Equal("Finder", ItemData.CreateData(entry.ItemData).ShinyBy);
+        }
+
         [Fact]
         public void TheFeedKeepsTheNewestListingsForTheDiscordBot()
         {

@@ -32,6 +32,8 @@ namespace Shared.database.account
         // the Collection (WorldServer core/collection): every piece of gear the account has had, by
         // type; null until it's first worked out from what the account holds
         public ushort[] Collection { get => GetValue<ushort[]>("collection"); set => SetValue("collection", value); }
+        // the pieces of it the account has had Shiny (Shared/resources/ShinyRolls.cs)
+        public ushort[] CollectionShiny { get => GetValue<ushort[]>("collectionShiny") ?? new ushort[0]; set => SetValue("collectionShiny", value); }
         // the Shards of the Mad God the Pen Keeper keeps for the account (WorldServer Player.PetPen.cs)
         public int PenShards { get => GetValue<int>("penShards"); set => SetValue("penShards", value); }
         // the biggest pets the Pen Keeper feeds for the account (Shared.pets.PetLevels.Sizes: 0 Tiny,

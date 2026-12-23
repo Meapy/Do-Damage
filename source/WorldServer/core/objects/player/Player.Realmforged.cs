@@ -130,14 +130,15 @@ namespace WorldServer.core.objects
                 : ImprintShot.None;
 
         // the ability's own shots (a star, the blades, a cannonball): its temper, and its form's cut
+        // (a Shiny one's power on top)
         private ImprintShot RealmAbilityShot =>
-            Realm(1) is { } r
+            (Realm(1) is { } r
                 ? ImprintShot.Percent(RealmLines.AbilityPercent(r.Temper) * FormShotPercent(r.Line.Forms[r.Form]) / 100)
-                : ImprintShot.None;
+                : ImprintShot.None).Shined(ShinyAt(1, ShinyRolls.Power), 0, 0);
 
         // its summons' and turret's hits (Entity.AllyDamagePercent), tempered as its own shots are
         private int RealmAllyPercent(Item item) =>
-            item.Realmforged && Inventory[1] == item && Realm(1) is { } r ? RealmLines.AbilityPercent(r.Temper) : 100;
+            ShinyPowered(item, item.Realmforged && Inventory[1] == item && Realm(1) is { } r ? RealmLines.AbilityPercent(r.Temper) : 100);
 
         // the forms that pay for their power with their ability's own shots
         private static int FormShotPercent(string power) => power switch
@@ -155,13 +156,16 @@ namespace WorldServer.core.objects
         // (nothing while the Arena's Overcharge lasts, Player.ArenaPowers.cs)
         private int MpCostOf(Item item, int slot) =>
             slot == 1 && Overcharged ? 0 :
-            slot == 1 && item.Realmforged && Inventory[1] == item && Realm(1) is { } r ? RealmLines.MpCost(item.MpCost, r.Temper) : item.MpCost;
+            slot == 1 && Inventory[1] == item
+                ? ShinyRolls.MpCost(Realm(1) is { } r ? RealmLines.MpCost(item.MpCost, r.Temper) : item.MpCost, ShinyAt(1, ShinyRolls.Mana))
+                : item.MpCost;
 
         // The ability's effects as this one does them: tempered, and as its form changes them.
+        // (and a Shiny one's power: Player.Shiny.cs)
         private IEnumerable<ActivateEffect> RealmEffects(Item item, int slot) =>
-            slot != 1 || !item.Realmforged || Realm(1) is not { } r
+            ShinyEffects(item, slot, slot != 1 || !item.Realmforged || Realm(1) is not { } r
                 ? item.ActivateEffects
-                : RealmEffectsOf(item, r.Line.Forms[r.Form], r.Temper);
+                : RealmEffectsOf(item, r.Line.Forms[r.Form], r.Temper));
 
         /// <summary>A Realmforged ability's effects in this form (its power) at this temper rank.</summary>
         public static List<ActivateEffect> RealmEffectsOf(Item item, string power, int temper)

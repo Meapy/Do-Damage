@@ -571,6 +571,10 @@ namespace WorldServer.core.quests
             foreach (var a in data.Achievements)
             {
                 var st = Book.AchievementOf(a.Id);
+                // not shown while none can drop, unless they have found one (the last in the list, as
+                // QUEST_PROGRESS counts them by place)
+                if (a.Event == QuestEvents.Shiny && st.Progress == 0 && !(_player.GameServer.Configuration.serverSettings.shinyChance > 0))
+                    continue;
                 var next = Math.Min(st.Claimed, a.Tiers.Length - 1);
                 msg.Achievements.Add(new AchievementInfo
                 {

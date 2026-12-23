@@ -35,6 +35,9 @@ namespace Shared.resources
         // crucibleWhiteChance (at most a sure drop). 1: unchanged.
         public double crucibleWhiteChance { get; set; } = 1;
 
+        // Shiny drops (ShinyRolls.Chance): serverSettings.shinyChance times shinyChance. 1: unchanged.
+        public double shinyChance { get; set; } = 1;
+
         public bool ActiveAt(DateTime utcNow) => utcNow >= start && utcNow < end;
 
         // "until the end of 6 November (UTC)" for an end at midnight, as GuildPrice.Message says it
@@ -56,6 +59,8 @@ namespace Shared.resources
                 parts.Add($"you may climb the Crucible {Times(crucibleClimbs)} as often each day");
             if (crucibleWhiteChance > 1)
                 parts.Add($"its champions' white bags drop {Times(crucibleWhiteChance)} as often");
+            if (shinyChance > 1)
+                parts.Add($"untiered items drop Shiny {Times(shinyChance)} as often");
             if (mysteriousOne)
                 parts.Add("the Mysterious One opens his Rift every time Oryx the Ascended God falls");
             return string.Join(", and ", parts);
@@ -108,6 +113,11 @@ namespace Shared.resources
         // two overlap), before the loot boosts, as a stat potion's chance
         public static double CrucibleWhiteChance(ServerEvent[] events, DateTime utcNow) =>
             Active(events, utcNow).Aggregate(1.0, (m, e) => m * Math.Max(1, e.crucibleWhiteChance));
+
+        // What the events running now multiply the chance of a Shiny drop by (both multiply when two
+        // overlap)
+        public static double ShinyChance(ServerEvent[] events, DateTime utcNow) =>
+            Active(events, utcNow).Aggregate(1.0, (m, e) => m * Math.Max(1, e.shinyChance));
 
         public static int PotionAmount(ServerEvent[] events, DateTime utcNow) =>
             Active(events, utcNow).Aggregate(1, (m, e) => m * Math.Max(1, e.potionAmount));

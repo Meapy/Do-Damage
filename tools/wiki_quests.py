@@ -33,6 +33,9 @@ class Quests:
     def __init__(self, gen):
         self.gen = gen
         self.q = load()
+        # (the Shiny achievement shows in the game once they drop)
+        if wd.shiny_chance() <= 0:
+            self.q["achievements"] = [a for a in self.q["achievements"] if a["event"] != "shiny"]
 
     def reward(self, r):
         if r.get("item"):

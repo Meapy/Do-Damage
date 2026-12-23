@@ -26,6 +26,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **The Beachzone's crabs stay on the court:** Captain Pinch and his crew could turn up on the grass, where the giant beach ball never goes, and the match couldn't be won. They keep inside the lines now, in the Elder Beach Zone too.
 
 ### Items
+- **Your own gear comes back as it was:** an imprinted, corrupted or Realmforged item you got back after dying came back plain. It now keeps everything and waits in your Marketplace box.
 - **Null's mistakes, fixed:** twenty-four untiered items from The Machine, each odd in its own way and all worth wearing: six weapons, thirteen abilities, the Omni-Impotence Ring, and the Golden Archer's bow, quiver, leather and ring. Two of the same weapon make its second version at the Divine Forge, such as the K.I.D.D. Force 2.0 and the Blade of Blooming, with a look of its own.
 - **The Valentine's Mystery Item opens:** Belladonna's box said it didn't work yet. It now gives one of the Valentine's Day Archer Set's four pieces, each as likely: the Heartstruck Bow, the Quiver of Dazing Love, Cupid's Garments or the Ring of Unbound Love. One you kept works too, and the four are in the Collection.
 

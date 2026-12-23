@@ -6,6 +6,7 @@
     "Rewards: {\"fame\": n} goes to the account, {\"item\": \"<id>\", \"count\": n} to the inventory or else the vault's gift chest.",
     "Text: {n} is the goal. Changing a quest's id drops it from everyone's current list at the next reset.",
     "Gifts: each account can claim one once while it's open, 'from' (optional) to 'until', UTC days (yyyy-MM-dd) both included. A claim is kept by id, so give a new gift a new id.",
+    "The 'shiny' achievement stays last: it is hidden while no Shiny can drop (serverSettings.shinyChance 0) and the others are known by their place in the list.",
     "Newcomer: a new account's First Steps, one after another, paid as each is done. Besides the quests' events a step can ask how things stand: 'here' (filter names: nexus, vault, realm), 'geared' (/gear taken) and 'charLevel' (mode max). 'level' is what a step wants of the character first; a reward with \"now\" is a guest's at once. guideLines is what the Lantern Company says as they guide them (WorldServer/core/adventurers/Guides.cs): <step>.<moment>, 'who' empty for whoever is there. The Rust client words the steps' and lines' ids it knows itself, in every language (newcomer.rs): change both."
   ],
   "slots": { "daily": 3, "weekly": 3, "monthly": 3 },
@@ -131,7 +132,9 @@
     { "id": "hm_dungeons", "category": "Hard Mode", "title": "Lone Delver", "text": "Clear {n} dungeon{s} on Hard Mode characters.", "event": "dungeon", "filter": { "hardMode": true }, "tiers": [ 10, 100, 500, 2000 ] },
     { "id": "hm_gods", "category": "Hard Mode", "title": "Iron Godslayer", "text": "Defeat {n} gods on Hard Mode characters.", "event": "kill", "filter": { "god": true, "hardMode": true }, "tiers": [ 100, 1000, 5000, 20000 ] },
     { "id": "hm_oryx", "category": "Hard Mode", "title": "The Mad God's Equal", "text": "Help defeat Oryx the Mad God {n} time{s} on Hard Mode characters.", "event": "kill", "filter": { "oryx": true, "hardMode": true }, "tiers": [ 1, 10, 50, 200 ] },
-    { "id": "hm_whitebags", "category": "Hard Mode", "title": "Hard-Won Treasure", "text": "Get {n} white bag drop{s} on Hard Mode characters.", "event": "whiteBag", "filter": { "hardMode": true }, "tiers": [ 1, 10, 50, 200 ] }
+    { "id": "hm_whitebags", "category": "Hard Mode", "title": "Hard-Won Treasure", "text": "Get {n} white bag drop{s} on Hard Mode characters.", "event": "whiteBag", "filter": { "hardMode": true }, "tiers": [ 1, 10, 50, 200 ] },
+
+    { "id": "shiny", "category": "Collection", "title": "All That Glitters", "text": "Have {n} Shiny item{s} drop for you.", "event": "shiny", "tiers": [ 1, 5, 25, 100 ] }
   ],
   "tierPoints": [ 10, 20, 40, 80 ],
   "tierRewards": [

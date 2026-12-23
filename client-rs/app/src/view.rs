@@ -1280,6 +1280,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
             items.push((depth, Item::Sprite { obj, desc }));
         }
     }
+    let shiny_shooters = if scene.particles.disabled { Default::default() } else { crate::shiny::shooters(world, scene.data) };
     for p in &world.projectiles {
         let ally = !p.damages_players && Some(p.owner_id) != world.me;
         if ally && scene.show.others_shots <= 0.0 {
@@ -1526,7 +1527,15 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
                 Item::Wall { obj, desc } => draw_wall(scene, renderer, obj, desc),
                 Item::Connected { obj, desc } => draw_connected(scene, renderer, ground, obj, desc),
                 Item::Model { obj, desc, model } => draw_model(scene, renderer, obj, desc, model),
-                Item::Projectile(p) => draw_projectile(scene, renderer, redrawer, p),
+                Item::Projectile(p) => {
+                    // a Shiny weapon's shots glow
+                    if !p.damages_players && shiny_shooters.get(&p.owner_id) == Some(&(p.container_type as i32)) {
+                        let [px, py] = cam.to_screen(p.x, p.y, p.z + p.floor);
+                        let alpha = if Some(p.owner_id) == world.me { 1.0 } else { scene.show.others_shots };
+                        crate::shiny::shot(renderer, px, py, crate::auras::TILE * k, p.bullet_id, scene.time, alpha);
+                    }
+                    draw_projectile(scene, renderer, redrawer, p)
+                }
                 Item::Face { plate, .. } => renderer.sprite(plate.rect, plate.quad, plate.tint),
                 Item::Tri { pts, tint, .. } => renderer.triangle(renderer.white(), *pts, [[0.5, 0.5]; 3], *tint),
                 Item::Sprite { obj, desc } if scene.glass.is_some() && is_glass(desc) => {
@@ -1573,6 +1582,25 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         }
         if let Some(w) = pet_wearer(scene, obj, desc, k).filter(|_| !hidden(obj)) {
             crate::petfx::air(renderer, &w, scene.time);
+        }
+    }
+    // Shiny items: a bag with one in it sparkles, and whoever wears one glints (`shiny.rs`)
+    for (_, item) in items.iter() {
+        let Item::Sprite { obj, desc } = item else { continue };
+        let bag = matches!(desc.class, ObjectClass::Container | ObjectClass::OneWayContainer) && desc.xml.has("Loot");
+        if !(bag || desc.player) || hidden(obj) || scene.particles.disabled || is_ghost(scene, obj, desc) || !crate::shiny::holds(obj, if bag { 8 } else { 4 }) {
+            continue;
+        }
+        let alpha = fade(scene, obj, desc);
+        if alpha <= 0.0 {
+            continue;
+        }
+        let [px, py] = scene.stand(obj);
+        if bag {
+            crate::shiny::bag(renderer, px, py, crate::auras::TILE * k, scene.time, alpha);
+        } else {
+            let size = obj.stat_int(2).unwrap_or(100) as f32 / 100.0;
+            crate::shiny::wearer(renderer, px, py, crate::auras::TILE * k * size, obj.id, scene.time, alpha);
         }
     }
     // the Father's ward round whoever has one: a shell of steel plates (`ward.rs`)

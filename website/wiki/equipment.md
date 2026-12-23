@@ -10,4 +10,6 @@ Each class wears one kind of weapon, ability and armor, and a ring. Pick a kind 
 it: **tiered** items drop everywhere, and the higher the tier the better; **untiered** ones come
 from particular bosses.
 
+{{gen:shiny}}
+
 {{gen:equipment}}

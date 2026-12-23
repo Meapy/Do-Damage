@@ -1095,6 +1095,30 @@ def nexus_afk_minutes():
         return 20.0
 
 
+def shiny_chance():
+    """The chance an untiered drop is Shiny (serverSettings.shinyChance in wServer.json; 0: none
+    drop, and the wiki says nothing of them)."""
+    try:
+        cfg = json.loads(_read(os.path.join(SRC, "WorldServer", "wServer.json")).lstrip("﻿"))
+        return float(cfg["serverSettings"].get("shinyChance", 0))
+    except (OSError, ValueError, KeyError):
+        return 0.0
+
+
+def shiny_rolls():
+    """The ranges of a Shiny item's rolls (Shared/resources/ShinyRolls.cs): name -> (low, high), in
+    percent for the rolls and in points for the bonus stats."""
+    src = _read(os.path.join(SRC, "Shared", "resources", "ShinyRolls.cs"))
+    out = {}
+    for name, low, high in re.findall(r"(\w+(?:Range|Flaw|Points)) = \((-?\d+), (-?\d+)\)", src):
+        k = 1 if name.endswith("Points") else 10.0
+        out[name] = (int(low) / k, int(high) / k)
+    for name in ("OwnMin", "OwnMax", "OwnFlawMin", "OwnFlawMax"):
+        out[name] = float(re.search(name + r" = ([\d.]+)", src).group(1)) * 100
+    out["LeastDps"] = (float(re.search(r"LeastDps = ([\d.]+)", src).group(1)) - 1) * 100
+    return out
+
+
 def server_events():
     """The timed events in wServer.json (serverSettings.events, Shared/resources/ServerEvents.cs):
     each a dict with its name, start and end (aware UTC datetimes) and its effects."""

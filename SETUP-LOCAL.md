@@ -754,6 +754,21 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
 
 ## Changes from upstream
 
+- **Shiny items, switched off** (2026-12-23, 2.7.8; `Shared/resources/ShinyRolls.cs`,
+  `logic/loot/ShinyDrops.cs`, `Player.Shiny.cs`, the Rust client's two `shiny.rs`; design in
+  `SHINY-PLAN.md`): an untiered weapon, ability, armor or ring a monster drops may come out Shiny,
+  with rolls of its own kept in its `ItemData`.
+  - `serverSettings.shinyChance` in `wServer.json` is the chance, 0 for now; 0.025 is 1 in 40. A
+    timed event's `shinyChance` multiplies it. While it's 0 the achievement and the wiki's section
+    are hidden. Turn it on only once every world server on that Redis has 2.7.8 or later: older
+    ones erase the rolls when they save.
+  - A roll may be worse than the plain item, the whole never is (`ShinyRolls.Better`). The amounts
+    are stored, so changing the ranges leaves the items found as they are.
+  - Redis: `shiny:count` (how many of each item), `shiny:best` and `shiny:found` (`/shinies`).
+- **Gear back after a death keeps what's its own** (2026-12-23, 2.7.8; `Player.DeathSpin.cs`): the
+  Gift Chest stores only item types, so imprinted, corrupted, Realmforged and Shiny items go to the
+  account's Marketplace box instead.
+
 - **Only Realm 2 has a portal in the Nexus** (2026-12-18, 2.7.7; `PortalMonitor.cs`,
   `GodlandsCommand`): `RealmPortalMonitor` still keeps the ordinary realms open and renews them as
   they close (`RealmGone`, told by the realm rather than by its portal going), but puts no cavern

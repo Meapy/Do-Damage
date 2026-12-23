@@ -336,14 +336,21 @@ namespace WorldServer.logic.behaviors
                 }
                 items.RemoveAll(i => i == null);
                 var dropped = 0;
-                foreach (var kind in items.GroupBy(i => i.BagType).OrderByDescending(g => g.Key))
+                // the whites may come out Shiny, as any monster's loot (ShinyDrops)
+                var rolled = items.Select(i => (Item: i, Shiny: ShinyDrops.Roll(p, i))).ToList();
+                foreach (var (item, shiny) in rolled.Where(r => r.Shiny != null))
+                    ShinyDrops.Announce(p, item, shiny, null);
+                foreach (var kind in rolled.GroupBy(r => r.Item.BagType).OrderByDescending(g => g.Key))
                     foreach (var bagful in kind.Chunk(8))
                     {
-                        if (!data.IdToObjectType.TryGetValue(Loot.GetBagType(bagful, false), out var bag))
+                        if (!data.IdToObjectType.TryGetValue(Loot.GetBagType(bagful.Select(r => r.Item), false, bagful.Any(r => r.Shiny != null)), out var bag))
                             continue;
                         var c = new Container(world.GameServer, bag, 120000, true) { BagOwners = new[] { p.AccountId }, BagChar = WorldServer.core.HardModeRules.BagCharFor(p) };
                         for (var i = 0; i < bagful.Length; i++)
-                            c.Inventory[i] = bagful[i];
+                        {
+                            c.Inventory.Data[i] = bagful[i].Shiny;
+                            c.Inventory[i] = bagful[i].Item;
+                        }
                         // side by side, a little scattered
                         c.Move(x + (dropped - 1) * 0.9f + (float)(Random.Shared.NextDouble() - 0.5) * 0.6f, y + (float)(Random.Shared.NextDouble() - 0.5));
                         c.Z = z;

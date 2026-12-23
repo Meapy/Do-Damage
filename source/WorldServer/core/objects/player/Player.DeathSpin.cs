@@ -1,4 +1,5 @@
 using Shared.database.character;
+using Shared.database.character.inventory;
 using Shared.resources;
 using System;
 using System.Collections.Generic;
@@ -232,12 +233,12 @@ namespace WorldServer.core.objects
 
         // Picks the items it died with that come back: random slots of its equipment, inventory
         // and backpack, leaving out health and magic potions.
-        private List<Item> RollDeathKeep(Random rand, int baseFame)
+        private List<(Item Item, ItemData Data)> RollDeathKeep(Random rand, int baseFame)
         {
-            var carried = new List<Item>();
+            var carried = new List<(Item, ItemData)>();
             for (var i = 0; i < Inventory.Length; i++)
                 if (Inventory[i] != null && !DeathKeepExcluded.Contains(Inventory[i].ObjectId))
-                    carried.Add(Inventory[i]);
+                    carried.Add((Inventory[i], i < Inventory.Data.Length ? Inventory.Data[i] : null));
             var step = DeathKeepStep(baseFame);
             var count = Math.Max(0, step - 1);
             if (rand.Next(step == 0 ? 4 : 2) == 0)
@@ -286,7 +287,9 @@ namespace WorldServer.core.objects
         }
 
         // A death's rewards: the spin's prize and the items it gets back go to the Gift Chest, and
-        // what they were into the death record.
+        // what they were into the death record. The Gift Chest keeps only an item's type, so one with
+        // something of its own (Shiny, imprinted, corrupted, Realmforged...) goes to the account's
+        // Marketplace box instead, whole.
         private Action<DbDeath> RollDeathRewards()
         {
             var baseFame = Client.Character.Fame;
@@ -294,14 +297,18 @@ namespace WorldServer.core.objects
             var kept = RollDeathKeep(rand, baseFame);
             var spin = RollDeathSpin(rand, baseFame);
 
-            var gifts = kept.Select(i => i.ObjectType).ToList();
+            var own = kept.Where(k => k.Data?.HasOwn == true).ToList();
+            var gifts = kept.Where(k => k.Data?.HasOwn != true).Select(k => k.Item.ObjectType).ToList();
             if (spin != null)
                 gifts.Add(spin.Value.Prize.ObjectType);
-            if (gifts.Count == 0)
+            if (gifts.Count == 0 && own.Count == 0)
                 return null;
             try
             {
-                GameServer.Database.AddGifts(Client.Account, gifts);
+                if (gifts.Count > 0)
+                    GameServer.Database.AddGifts(Client.Account, gifts);
+                foreach (var (item, data) in own)
+                    GameServer.Marketplace.Store.PutInBox(AccountId, item.ObjectType, data, "death", (int)DateTimeOffset.UtcNow.ToUnixTimeSeconds());
             }
             catch (Exception e)
             {
@@ -310,7 +317,7 @@ namespace WorldServer.core.objects
             }
 
             if (kept.Count > 0)
-                StaticLogger.Instance.Info($"Death keep: {Name} ({baseFame} base fame) got back {string.Join(", ", kept.Select(i => i.ObjectId))}");
+                StaticLogger.Instance.Info($"Death keep: {Name} ({baseFame} base fame) got back {string.Join(", ", kept.Select(k => k.Item.ObjectId + (k.Data?.HasOwn == true ? $" {k.Data.GetData()} (box)" : "")))}");
             if (spin is { } won)
             {
                 StaticLogger.Instance.Info($"Death spin: {Name} ({baseFame} base fame, {DeathSpinTiers[won.Tier].Name}) won {DeathSpinRarities[won.Rarity]} {won.Prize.ObjectId}");
@@ -322,7 +329,7 @@ namespace WorldServer.core.objects
                 }
             }
 
-            var keptText = string.Join(",", kept.Select(i => (int)i.ObjectType));
+            var keptText = string.Join(",", kept.Select(k => (int)k.Item.ObjectType));
             return death =>
             {
                 death.Kept = keptText;

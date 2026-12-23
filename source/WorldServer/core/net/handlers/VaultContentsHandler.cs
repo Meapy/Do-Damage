@@ -35,6 +35,7 @@ namespace WorldServer.core.net.handlers
             var chests = Enumerable.Repeat((-1, -1f, -1f, false), count).ToList();
             var items = new List<(ushort, byte, ushort, int[])>();
             var seals = new List<(ushort, byte, int[], bool)>();
+            var shiny = new List<(ushort, byte, string)>();
             var live = player.World is VaultWorld v && v.AccountId == player.AccountId ? v.VaultChests : new List<Container>();
             for (var c = 0; c < live.Count && c < count; c++)
             {
@@ -47,6 +48,8 @@ namespace WorldServer.core.net.handlers
                         items.Add(((ushort)c, (byte)s, inv[s].ObjectType, data?.Imprints));
                         if (data?.Sealed != null)
                             seals.Add(((ushort)c, (byte)s, data.SealedBy, HardModeRules.Own(player, data)));
+                        if (data?.IsShiny == true)
+                            shiny.Add(((ushort)c, (byte)s, data.GetData()));
                     }
             }
             foreach (var i in vault?.All().Where(i => i.Chest >= live.Count) ?? Enumerable.Empty<(int Chest, int Slot, ushort Type, ItemData Data)>())
@@ -54,6 +57,8 @@ namespace WorldServer.core.net.handlers
                 items.Add(((ushort)i.Chest, (byte)i.Slot, i.Type, i.Data?.Imprints));
                 if (i.Data?.Sealed != null)
                     seals.Add(((ushort)i.Chest, (byte)i.Slot, i.Data.SealedBy, HardModeRules.Own(player, i.Data)));
+                if (i.Data?.IsShiny == true)
+                    shiny.Add(((ushort)i.Chest, (byte)i.Slot, i.Data.GetData()));
             }
 
             // The gift chests after them: in the vault the ones still holding something (you can
@@ -93,7 +98,8 @@ namespace WorldServer.core.net.handlers
                 Chests = chests.ToArray(),
                 Items = items.ToArray(),
                 Hard = chests.Select((_, i) => i < count && hard.Contains(i)).ToArray(),
-                Seals = seals.ToArray()
+                Seals = seals.ToArray(),
+                Shiny = shiny.ToArray()
             });
         }
     }

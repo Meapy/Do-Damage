@@ -61,6 +61,12 @@ namespace WorldServer.core.net.handlers
             if (item == null)
                 return;
 
+            if (container.Inventory.Data[slot]?.IsShiny == true)
+            {
+                player.SendError("A Shiny item can't be broken down.");
+                return;
+            }
+
             if (TryFameBreakdown(player, container, slot, item))
                 return;
 

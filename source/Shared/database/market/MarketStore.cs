@@ -112,6 +112,10 @@ local function cur(o)
   if o.currency == 0 then return 0 end
   return 1
 end
+-- A Shiny item's price says nothing of the plain one's: it isn't recorded
+local function shiny(o)
+  return type(o.itemData) == 'string' and string.find(o.itemData, '""Shiny"":[', 1, true) ~= nil
+end
 -- A sale's price (or, expired, the asking price of a listing that ended unsold) among the item's
 -- last 20, and the average of the sales in each currency, with how many, the last price and when
 -- (market.prices: <type>:<currency> -> avg|count|last|time; none for a currency none of the 20
@@ -219,7 +223,7 @@ local function settle(o, buyerId, buyerName, price, now, day, ttl, taxFame, taxG
   local sold = entry('sold', o, price, net, buyerName, now)
   hist(o.sellerId, sold)
   if tellSeller then news(o.sellerId, sold) end
-  record(o.itemType, price, cur(o), now, false)
+  if not shiny(o) then record(o.itemType, price, cur(o), now, false) end
   return net
 end
 -- what this bidder has offered on the listing (0 for nothing): it counts towards a new offer
@@ -350,7 +354,7 @@ if o.auction and winner > 0 and tonumber(@force) == 0 then
 end
 refund_offers(@id, 'offer_back', now, touched, '')
 -- unsold at its price (an auction at its starting bid): a hint for whoever sells one next
-if tonumber(@force) == 0 then record(o.itemType, o.price, cur(o), now, true) end
+if tonumber(@force) == 0 and not shiny(o) then record(o.itemType, o.price, cur(o), now, true) end
 box(o.sellerId, o, 'expired', tonumber(@boxId), now)
 local e = entry('expired', o, o.price, 0, '', now)
 hist(o.sellerId, e)
@@ -629,6 +633,14 @@ return all
         public List<(MarketBoxItem Item, string Raw)> Box(int accountId) =>
             _db.ListRange(BoxKey(accountId)).Select(v => (string)v).Select(s => (Parse<MarketBoxItem>(s), s)).Where(e => e.Item1 != null).ToList();
 
+        // Puts an item in the account's box, with its data (what a death gives back: the gift chest keeps
+        // only an item's type).
+        public void PutInBox(int accountId, ushort itemType, ItemData data, string why, int now) =>
+            _db.ListRightPush(BoxKey(accountId), JsonConvert.SerializeObject(new MarketBoxItem
+            {
+                BoxId = NextId(), ItemType = itemType, ItemData = data?.GetData(), Why = why, Time = now
+            }));
+
         public long BoxCount(int accountId) => _db.ListLength(BoxKey(accountId));
 
         // Takes this box entry into the inventory (items/datas: the inventory with it).
@@ -734,7 +746,7 @@ return all
         [JsonProperty("boxId")] public int BoxId;
         [JsonProperty("itemType")] public ushort ItemType;
         [JsonProperty("itemData")] public string ItemData;
-        // bought, cancelled or expired
+        // bought, cancelled, expired, or death (given back by one)
         [JsonProperty("why")] public string Why;
         [JsonProperty("time")] public int Time;
     }

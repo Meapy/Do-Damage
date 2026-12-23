@@ -118,6 +118,23 @@ namespace WorldServer.core.objects
                     added = true;
             if (added)
                 Client.Account.Collection = _collection.ToArray();
+            CollectShiny(catalogue);
+        }
+
+        /// <summary>The Shiny gear in our slots: collected as Shiny too (Player.Shiny.cs).</summary>
+        private void CollectShiny(CollectionCatalogue catalogue)
+        {
+            if (Inventory == null)
+                return;
+            ushort[] had = null;
+            for (var i = 0; i < Inventory.Length; i++)
+            {
+                if (Inventory[i] == null || Inventory.Data[i]?.IsShiny != true || !catalogue.Collectible.Contains(Inventory[i].ObjectType))
+                    continue;
+                had ??= Client.Account.CollectionShiny;
+                if (!had.Contains(Inventory[i].ObjectType))
+                    Client.Account.CollectionShiny = had = had.Append(Inventory[i].ObjectType).ToArray();
+            }
         }
     }
 }

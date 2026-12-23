@@ -23,7 +23,8 @@ namespace WorldServer.core.net.handlers
             {
                 All = catalogue.All,
                 Have = catalogue.All.Where(player.Collection.Contains).ToArray(),
-                Groups = catalogue.Groups
+                Groups = catalogue.Groups,
+                Shiny = client.Account.CollectionShiny.Where(catalogue.Collectible.Contains).ToArray()
             });
         }
     }

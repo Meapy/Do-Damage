@@ -86,8 +86,9 @@ pub struct Game {
     pub nexus_key: String,
     /// The keys we hold, as told for our death replay (`hold_keys`).
     held_keys: HeldKeys,
-    /// When a white bag last landed near us (its flash round the view, `whitebag`).
-    pub white_bag_at: Option<i32>,
+    /// When a white bag last landed near us, and whether a Shiny item was in it (its flash round
+    /// the view, `whitebag`).
+    pub white_bag_at: Option<(i32, bool)>,
     /// When the Duat's opening crawl began, while it plays (`crawl`).
     pub crawl: Option<i32>,
     /// Whether the server lets us skip it (we've seen it in this Duat, or the fight has begun).
@@ -1140,6 +1141,7 @@ impl Game {
                 if let Some(me) = world.player() {
                     let mut near_loot = false;
                     let mut white = false;
+                    let mut shiny = false;
                     for o in &u.new_objs.0 {
                         let Some(d) = data.objects.get(&(o.object_type as u16)) else { continue };
                         if d.class == ObjectClass::Container && d.xml.has("Loot")
@@ -1147,11 +1149,15 @@ impl Game {
                         {
                             near_loot = true;
                             white |= crate::whitebag::BAGS.contains(&d.id.as_str());
+                            shiny |= o.status.stats.iter().any(|s| {
+                                matches!(&s.value, bsk_proto::StatValue::Str(data) if (0..8).any(|i| crate::hud::slot_data_stat(i) == s.id) && bsk_data::shiny::is(data))
+                            });
                         }
                     }
-                    if white {
-                        self.sounds.push((crate::whitebag::SOUND.into(), 1.0, false));
-                        self.white_bag_at = Some(now);
+                    if white || shiny {
+                        let sound = if shiny { crate::whitebag::SHINY_SOUND } else { crate::whitebag::SOUND };
+                        self.sounds.push((sound.into(), 1.0, false));
+                        self.white_bag_at = Some((now, shiny));
                     } else if near_loot {
                         self.sounds.push(("loot_appears".into(), 1.0, false));
                     }
@@ -1904,6 +1910,8 @@ impl Game {
         } else {
             xml.int("MpCost", 0)
         };
+        // a Shiny one takes less (the server's `MpCostOf`)
+        let cost = bsk_data::shiny::parse(me.stat_str(123).unwrap_or("")).map_or(cost, |s| bsk_data::shiny::mp_cost(cost, s.mana));
         // a Bard's lute while its song plays: a note (the server's `Player.Ballad.cs`), for
         // `NOTE_MP` and with no cooldown but a moment's, so every beat can be played
         let singing = me.stat_int(bsk_proto::stat::SONG).unwrap_or(0) > 0 && xml.children_named("Activate").any(|a| a.text.trim() == "Ballad");

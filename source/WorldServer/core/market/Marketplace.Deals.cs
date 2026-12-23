@@ -68,7 +68,7 @@ namespace WorldServer.core.market
                 return (false, "The Marketplace didn't answer: nothing was offered. Try again.");
             }
             Changed();
-            var name = Name(listing.ItemType);
+            var name = Name(listing);
             switch (r.Result)
             {
                 case MarketStore.Result.Ok:
@@ -282,11 +282,14 @@ namespace WorldServer.core.market
                 return FillFromVault(player, order, chest, slot, expected);
             if (!Slots(player).Contains(slot) || player.Inventory[slot]?.ObjectType != order.ItemType)
             {
-                // the first slot holding one
-                slot = Slots(player).Where(s => player.Inventory[s]?.ObjectType == order.ItemType).DefaultIfEmpty(-1).First();
+                // the first slot holding one, a plain one before a Shiny
+                slot = Slots(player).Where(s => player.Inventory[s]?.ObjectType == order.ItemType)
+                    .OrderBy(s => player.Inventory.Data[s]?.IsShiny == true).DefaultIfEmpty(-1).First();
                 if (slot < 0)
                     return (false, $"You have no {Name(order.ItemType)} in your inventory.");
             }
+            if (player.Inventory.Data[slot]?.IsShiny == true)
+                return (false, ShinyForOrder);
             var item = player.Inventory[slot];
             var data = player.Inventory.Data[slot];
             var why = CantList(item);
@@ -313,6 +316,9 @@ namespace WorldServer.core.market
             return Sold(player, order, item, r, "");
         }
 
+        // a buy order's price is a plain item's
+        private const string ShinyForOrder = "That one is Shiny, worth more than a buy order for a plain one: list it instead.";
+
         // Sells a vault chest's item to a buy order, from Redis (as listing from the vault does).
         private (bool Ok, string Message) FillFromVault(Player player, MarketOrder order, int chest, int slot, int expected)
         {
@@ -321,6 +327,8 @@ namespace WorldServer.core.market
                 return (false, refused);
             if (v.Item?.ObjectType != order.ItemType)
                 return (false, $"That isn't {Name(order.ItemType)}: look again.");
+            if (v.Data?.IsShiny == true)
+                return (false, ShinyForOrder);
             var why = CantList(v.Item);
             if (why != null)
                 return (false, why);

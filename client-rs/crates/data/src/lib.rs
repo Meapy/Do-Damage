@@ -7,6 +7,7 @@ pub mod ground;
 pub mod model;
 pub mod object;
 pub mod realm;
+pub mod shiny;
 pub mod texture;
 pub mod wisdom;
 pub mod xml;

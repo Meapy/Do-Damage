@@ -23,6 +23,7 @@ namespace Shared.quests
         public const string Level = "level";            // a character level gained
         public const string Forge = "forge";            // an item forged
         public const string WhiteBag = "whiteBag";      // a white bag item dropped for you
+        public const string Shiny = "shiny";            // a Shiny item dropped for you (ShinyRolls)
         public const string Trade = "trade";            // a trade completed
         public const string Login = "login";            // a daily reward collected
         public const string Quest = "quest";            // a quest claimed
@@ -35,7 +36,7 @@ namespace Shared.quests
         public const string HardMarks = "hardMarks";    // the account's Hard Mode marks (Value; HardMode.MarksFor)
 
         public static readonly string[] All =
-            { Kill, Dungeon, RealmClosed, ArenaWave, Potion, Fame, Level, Forge, WhiteBag, Trade, Login, Quest, Classes, MaxedStats,
+            { Kill, Dungeon, RealmClosed, ArenaWave, Potion, Fame, Level, Forge, WhiteBag, Shiny, Trade, Login, Quest, Classes, MaxedStats,
               Realmforge, Temper, RealmMaterial, EmpoweredKill, HardMarks };
 
         // How things stand, for First Steps only (QuestData.Newcomer): QuestTracker looks at them

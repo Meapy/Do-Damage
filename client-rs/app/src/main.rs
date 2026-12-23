@@ -53,6 +53,7 @@ mod options;
 mod redraw;
 mod replay;
 mod screens;
+mod shiny;
 mod signs;
 #[allow(dead_code)] // lookups the game screens will use
 mod sky;
@@ -3044,6 +3045,7 @@ impl App {
 
     fn frame(&mut self) {
         let now = self.now();
+        shiny::set_time(now);
         let dt = (now - self.last_frame).clamp(0, 200);
         self.last_frame = now;
         self.touch_frame(now);
@@ -4814,9 +4816,9 @@ impl App {
             crosshair::draw(renderer, (mouse.0 as f32, mouse.1 as f32), lay.s.max(0.75) * look.size, look);
         }
         hide_pointer(&self.window, &mut self.cursor_hidden, crosshair, "game");
-        if let Phase::Playing(Game { white_bag_at: Some(at), .. }) = &self.phase {
+        if let Phase::Playing(Game { white_bag_at: Some((at, shiny)), .. }) = &self.phase {
             let (_, h) = renderer.size();
-            whitebag::draw(renderer, [0.0, 0.0, lay.column()[0], h as f32], lay.s, now - at);
+            whitebag::draw(renderer, [0.0, 0.0, lay.column()[0], h as f32], lay.s, now - at, *shiny);
         }
         if let Phase::Playing(Game { dying: Some(d), .. }) = &self.phase {
             let (w, h) = renderer.size();

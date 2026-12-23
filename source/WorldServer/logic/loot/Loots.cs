@@ -502,11 +502,13 @@ namespace WorldServer.logic.loot
                 DropBag(enemy, ownerIds, bagType, items, false);
         }
 
+        private const int WhiteBag = 6;
         private static readonly int[] LOOT_BAG_WEIGHTS = [0, 1, 2, 3, 4, 5, 9, 6, 7, 8];
 
-        public static string GetBagType(IEnumerable<Item> loots, bool boosted)
+        // shiny: one of them is Shiny, so it's a white bag at least
+        public static string GetBagType(IEnumerable<Item> loots, bool boosted, bool shiny = false)
         {
-            var bagType = 0;
+            var bagType = shiny ? WhiteBag : 0;
             foreach (var item in loots)
                 bagType = LOOT_BAG_WEIGHTS[item.BagType] <= LOOT_BAG_WEIGHTS[bagType] ? bagType : item.BagType;
 
@@ -532,7 +534,9 @@ namespace WorldServer.logic.loot
             var boosted = owners.Length == 1 && player.LDBoostTime > 0;
             // a Hard Mode character's loot: its alone (HardModeRules)
             var bagChar = owners.Length == 1 && player != null ? HardModeRules.BagCharFor(player) : 0;
-            var bag = GetBagType(loots, boosted);
+            // the untiered items among it that come out Shiny (ShinyDrops)
+            var drops = loots.Select(i => (Item: i, Shiny: owners.Length == 1 ? ShinyDrops.Roll(player, i) : null)).ToList();
+            var bag = GetBagType(drops.Select(d => d.Item), boosted, drops.Any(d => d.Shiny != null));
 
             if (!enemy.GameServer.Resources.GameData.IdToObjectType.TryGetValue(bag, out var bagType))
             {
@@ -541,35 +545,30 @@ namespace WorldServer.logic.loot
             }
 
             var items = new Item[8];
-            foreach (var i in loots)
+            var datas = new ItemData[8];
+            foreach (var (i, shiny) in drops)
             {
-                if (player != null)
-                {
-                    if (player != null && i.BagType == 6) // white bag
-                    {
-                        var msg = new StringBuilder($" {player.Client.Account.Name} has obtained:");
-                        msg.Append($" [{i.DisplayId ?? i.ObjectId}], by doing {Math.Round(100.0 * share, 0)}% damage{(enemy.DamageCounter.AssistedBy(player) ? " and assists" : "")}!");
-                        gameServer.ChatManager.AnnounceLoot(msg.ToString());
-                        player.Quests?.Event(new Shared.quests.QuestEvent(Shared.quests.QuestEvents.WhiteBag) { Name = i.ObjectId });
-                    }
-                }
-                
+                if (player != null && (i.BagType == WhiteBag || shiny != null))
+                    ShinyDrops.Announce(player, i, shiny, share, enemy.DamageCounter.AssistedBy(player));
+
                 items[idx] = i;
+                datas[idx] = shiny;
                 idx++;
 
                 if (idx == 8)
                 {
-                    DropBag(enemy, owners.Select(x => x.AccountId).ToArray(), bagType, items, boosted, bagChar);
+                    DropBag(enemy, owners.Select(x => x.AccountId).ToArray(), bagType, items, boosted, bagChar, datas);
                     items = new Item[8];
+                    datas = new ItemData[8];
                     idx = 0;
                 }
             }
 
             if (idx > 0)
-                DropBag(enemy, owners.Select(x => x.AccountId).ToArray(), bagType, items, boosted, bagChar);
+                DropBag(enemy, owners.Select(x => x.AccountId).ToArray(), bagType, items, boosted, bagChar, datas);
         }
 
-        private static void DropBag(Enemy enemy, int[] owners, ushort bagType, Item[] items, bool boosted, int bagChar = 0)
+        private static void DropBag(Enemy enemy, int[] owners, ushort bagType, Item[] items, bool boosted, int bagChar = 0, ItemData[] datas = null)
         {
             var container = new Container(enemy.GameServer, bagType, 120000, true);
             for (int j = 0; j < 8; j++)
@@ -580,6 +579,8 @@ namespace WorldServer.logic.loot
                         Stack = items[j].Quantity,
                         MaxStack = items[j].QuantityLimit
                     };
+                else if (datas?[j] != null)
+                    container.Inventory.Data[j] = datas[j];
                 container.Inventory[j] = items[j];
             }
 

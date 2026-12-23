@@ -92,6 +92,7 @@ COMMAND_HELP = {
     "market": "To the Market Broker in the Nexus's market square, from anywhere: the <a href=\"marketplace.html\">Marketplace</a>, where players sell to each other for fame.",
     "sell": "Lists an item on the <a href=\"marketplace.html\">Marketplace</a> without opening it: <code>/sell &lt;slot&gt; &lt;price&gt; [days]</code>, the slot 1-8 (9-16 for the backpack), for 1 to 7 days (3 if not given).",
     "forgelist": "The recipes are in the Divine Forge's window, in the Nexus; this points you to it.",
+    "shinies": "The best <a href=\"equipment.html#shiny-items\">Shiny items</a> ever found, and how many dropped for you.",
     "trade": "Asks a player to trade: <code>/trade &lt;name&gt;</code>. Needs 2 rank stars; clicking a player's name and choosing Trade doesn't.",
     "visit": "Asks a player to let you join them in their dungeon, the Arena or another instance: <code>/visit &lt;name&gt;</code> (<code>/visit cancel</code> takes it back). See <a href=\"#visiting-a-friend\">Visiting a friend</a>.",
     "summon": "Asks a player to come to your dungeon, the Arena or another instance: <code>/summon &lt;name&gt;</code> (<code>/summon cancel</code> takes it back). See <a href=\"#visiting-a-friend\">Visiting a friend</a>.",
@@ -1153,6 +1154,40 @@ class Gen:
             raise SystemExit("wiki: no generator for {{gen:%s}}" % name)
         return fn(used)
 
+    # --- Shiny items, {{gen:shiny}} --------------------------------------------------------------
+
+    def gen_shiny(self, used):
+        """What a Shiny item is (Shared/resources/ShinyRolls.cs); nothing until they drop."""
+        chance = wd.shiny_chance()
+        if chance <= 0:
+            return ""
+        r = wd.shiny_rolls()
+
+        def span(good, bad):
+            return "+%g to +%g%%" % r[good], "&minus;%g to &minus;%g%%" % (-r[bad][1], -r[bad][0])
+
+        rows = [("Weapon", "Damage") + span("DamageRange", "DamageFlaw"),
+                ("", "Rate of fire") + span("RateRange", "RateFlaw"),
+                ("", "Range") + span("RangeRange", "RangeFlaw"),
+                ("Ability", "Power: its damage, heals and shields") + span("PowerRange", "PowerFlaw"),
+                ("", "Mana cost", "&minus;%g to &minus;%g%%" % r["ManaRange"], "+%g to +%g%%" % (-r["ManaFlaw"][1], -r["ManaFlaw"][0])),
+                ("Armor, ring", "Each stat it gives", "+%g to +%g%%" % (r["OwnMin"], r["OwnMax"]), "&minus;%g to &minus;%g%%" % (r["OwnFlawMin"], r["OwnFlawMax"]))]
+        table = "".join("<tr><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td></tr>" % row for row in rows)
+        return ('<h2 id="shiny-items">Shiny items</h2>'
+                "<p>About 1 in %d untiered items a monster drops for you comes out <b>Shiny</b>: always better than the plain item, "
+                "by numbers rolled for that one alone, so two the same are very rare. It comes in a white bag or better.</p>"
+                "<p>Not every roll is a gain. One of them may be a little worse than on the plain item, and a stat may drop by a few "
+                "points, but the item as a whole never is: a Shiny weapon does at least %g%% more damage a second.</p>"
+                '<div class="table-wrap"><table><thead><tr><th>Item</th><th>Roll</th><th>Usually</th><th>When it\'s the worse one</th></tr></thead>'
+                "<tbody>%s</tbody></table></div>"
+                "<p>Each also gives %d to %d points of bonus stats over two stats, or %d to %d over three on armor, rings and abilities that "
+                "do no damage or healing (a point is 1 of a stat, or about 10 HP or MP). Its tooltip lists every roll, its <b>quality</b> (how "
+                "close it came to the best rolls there are), and which one it is and who found it.</p>"
+                "<p>Shinies can be traded and sold: the <a href=\"marketplace.html\">Marketplace</a> has a <b>Shiny</b> filter while any are for sale. "
+                "They don't fill buy orders, and the Divine Forge won't melt or break them down. A Realmforged item made from a Shiny one keeps its "
+                "rolls. <code>/shinies</code> lists the best ever found.</p>"
+                % ((round(1 / chance), r["LeastDps"], table) + tuple(map(int, r["FewPoints"] + r["ManyPoints"]))))
+
     # --- commands ----------------------------------------------------------------------------
     def gen_commands(self, used):
         rows = []
@@ -1162,7 +1197,7 @@ class Gen:
             if rank != "Regular":
                 staff += 1
                 continue
-            if name in COMMAND_HIDDEN or not listed:
+            if name in COMMAND_HIDDEN or not listed or name == "shinies" and wd.shiny_chance() <= 0:
                 continue
             words = COMMAND_HELP.get(name)
             if not words:

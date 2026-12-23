@@ -29,6 +29,7 @@
         "lootEvent": 0,
         "expEvent": 0,
         "wkndBoost": 0.3,
+        "shinyChance": 0,
         "damageEvent": 0,
         "damageEventEnemies": [],
         "mapEvent": "",

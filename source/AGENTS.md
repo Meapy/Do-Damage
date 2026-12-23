@@ -44,7 +44,8 @@ dotnet test source\Tests                                                        
 - **A real death on a test stack:** a `/spawn`ed monster's kill is a "got rekt" (a gravestone, no
   death record, no replay). Set the character's health low on the copy
   (`redis-cli -p <port> hset char.1.<id> hp 1`) and send the bot to the Godlands
-  (`--fight --say "/godlands"`): it dies within 30 s.
+  (`--fight --say "/godlands"`): it dies within 30 s, unless its pet or ring heals it (a maxed test
+  character standing there outlived three tries).
 - **What a player may shoot or wear needs an ordinary account:** Tester is an admin, who may fire
   from any slot and skips the rate, bullet id and slot checks. Register another on the stack's
   account server (`/account/register`: `guid`, `newGuid`, `newPassword`, `name`). Swapping while
@@ -57,6 +58,13 @@ dotnet test source\Tests                                                        
   Misc, Apotheosis; corruption's damage, range, rate, stats) from a file with
   `redis-cli -p <port> -x hset char.<account>.<char> datas < file`. The Enchanter picks only
   Enthroned gear: a starter weapon shows its ring there but can't be picked.
+- **Shiny items on a test stack:** `/shiny weapon` (or `ability`, `armor`, `ring`, a slot 1-16)
+  rolls the one there, `/shiny off` undoes it. For real drops set `shinyChance` to 1 in
+  `build/iso<N>/ws/wServer.json`, then `iso_stack.py --slot N start --no-build` (a build copies the
+  repository's 0 back), and `/spawn 8 Arachna the Spider Queen` in a `/vault`: she drops untiered
+  items at 20%. Whether shots are refused needs an ordinary account (above), or `hdel account.1
+  admin` and `rank` 0 on the copy. The Arena's, the Duat's and the realms' loot all go through
+  `ShinyDrops.Roll`; loot that builds its own bag must call it too.
 - **`/empower` where the boss's helpers still stand** runs its Elder fight as if it had just
   started: in the Elder Inner Sanctum the Empowered Esben takes the crosses' path, since the
   generator is there. Raise a boss in a `/vault` to see what its real revival does (Esben's Risen

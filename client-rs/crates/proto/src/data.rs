@@ -182,6 +182,25 @@ wire_struct! {
 }
 
 wire_struct! {
+    /// A Shiny item in the vault (`VaultContents`): its chest and slot, and its data (the server's
+    /// `ItemData` JSON, whole).
+    pub struct VaultShiny {
+        pub chest: u16,
+        pub slot: u8,
+        pub data: String,
+    }
+}
+
+wire_struct! {
+    /// A Shiny item on the Marketplace (`MarketListings`): its listing's id (or its id in our box),
+    /// and its data as `VaultShiny` has it.
+    pub struct MarketShiny {
+        pub id: i32,
+        pub data: String,
+    }
+}
+
+wire_struct! {
     /// A vault or gift chest (`VaultContents`): its object id and where it stands, in our own
     /// vault (-1 for all three elsewhere), and whether it's a gift chest.
     pub struct VaultChest {
@@ -606,7 +625,7 @@ wire_struct! {
 
 wire_struct! {
     /// An item waiting in our Marketplace box: its id there, the item as a listing has it, why
-    /// (1 bought, 2 taken back, 3 ended unsold) and when.
+    /// (1 bought, 2 taken back, 3 ended unsold, 4 given back by a death) and when.
     pub struct MarketBoxItem {
         pub box_id: i32,
         pub item_type: u16,

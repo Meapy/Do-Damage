@@ -952,6 +952,11 @@ pub fn slot_doses(o: &GameObj, slot: u8) -> Option<i32> {
     crate::petlevels::data_int(o.stat_str(slot_data_stat(slot)).unwrap_or(""), "Doses")
 }
 
+/// Whether the item in a slot is Shiny (`bsk_data::shiny`).
+pub fn slot_shiny(o: &GameObj, slot: u8) -> bool {
+    bsk_data::shiny::is(o.stat_str(slot_data_stat(slot)).unwrap_or(""))
+}
+
 /// The health and magic potions kept in stacks (`PotionInventoryModel`): item, slot id.
 pub const POTIONS: [(i32, u8); 2] = [(2594, 254), (2595, 255)];
 
@@ -992,6 +997,8 @@ pub struct Slot {
     /// The doses an item of many doses with no next one (the super elixirs) has left, from its
     /// data (`ItemData.Doses`); none while it's full or for any other item.
     pub doses: Option<i32>,
+    /// A Shiny item (`crate::shiny`).
+    pub shiny: bool,
     rect: [f32; 4],
 }
 
@@ -1604,6 +1611,7 @@ impl Panel {
                 corruption: slot_corruption(me, i),
                 reversed: slot_reversed(me, i),
                 doses: slot_doses(me, i),
+                shiny: slot_shiny(me, i),
                 rect: grid_slot(equip, s, 4, i as u32),
             });
         }
@@ -1620,6 +1628,7 @@ impl Panel {
                 corruption: slot_corruption(me, first + i),
                 reversed: slot_reversed(me, first + i),
                 doses: slot_doses(me, first + i),
+                shiny: slot_shiny(me, first + i),
                 rect: grid_slot(lay.inventory_box(), s, 4, i as u32),
             });
         }
@@ -1637,6 +1646,7 @@ impl Panel {
                 corruption: [0; 4],
                 reversed: false,
                 doses: None,
+                shiny: false,
                 rect: grid_slot(lay.potion_box(), s, 2, k as u32),
             });
         }
@@ -1747,6 +1757,7 @@ impl Panel {
                             corruption: slot_corruption(bag, i),
                             reversed: slot_reversed(bag, i),
                             doses: slot_doses(bag, i),
+                            shiny: slot_shiny(bag, i),
                             rect: grid_slot(ib, s, 4, i as u32),
                         });
                     }
@@ -2790,6 +2801,9 @@ fn draw_slot(ui: &mut Ui, lay: &Layout, slot: &Slot, dragged: bool, target: bool
     }
     if !empty {
         draw_item_marks(ui, slot.imprints, slot.corruption != [0; 4], slot.rect, s);
+        if slot.shiny {
+            crate::shiny::mark(ui, slot.rect, s);
+        }
     }
     if !empty && !matches!(slot.kind, SlotKind::Potion(_)) {
         let doses = slot.doses.map(|n| n.to_string()).or_else(|| ui.data.objects.get(&(slot.item as u16)).and_then(|d| d.xml.text_of("Doses").or(d.xml.text_of("Quantity")).map(str::to_owned)));
@@ -2871,10 +2885,12 @@ fn draw_cooldown_ring(renderer: &mut Renderer, cx: f32, cy: f32, radius: f32, wi
     }
 }
 
-/// The marks of an item from its slot's data (`ItemData` JSON): its imprints and its corruption.
+/// The marks of an item from its slot's data (`ItemData` JSON): its imprints, its corruption, and
+/// whether it's Shiny.
 pub(crate) fn draw_data_marks(ui: &mut Ui, item_data: &str, r: [f32; 4], s: f32) {
     let corrupted = bsk_data::imprint::corruption(item_data) != [0; 4];
     draw_item_marks(ui, bsk_data::imprint::parse(item_data), corrupted, r, s);
+    crate::shiny::mark_data(ui, item_data, r, s);
     if bsk_data::realm::sealed(item_data) {
         draw_seal(ui, r, s);
     }
@@ -3492,7 +3508,7 @@ pub fn draw_overlay(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, sta
                 let item = slot.map_or(-1, |i| p.stat_int(slot_stat(i)).unwrap_or(-1));
                 if let (Some(i), true) = (slot, item > 0) {
                     // (another's imprints: no Apotheosis share of our stats)
-                    let state = ItemState { imprints: slot_imprints(p, i), ..Default::default() };
+                    let state = ItemState { owner: None, ..ItemState::of(p.stat_str(slot_data_stat(i)).unwrap_or(""), None) };
                     let lines = item_tooltip_with(ui.data, item, world.player(), SlotKind::Shop, &state);
                     draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
                 } else if inside(player_card_pet_slot(lay, p, r), mouse) {
@@ -3789,6 +3805,7 @@ fn draw_player_card(ui: &mut Ui, lay: &Layout, p: &GameObj, pet: Option<&GameObj
         if item > 0 {
             ui.item_icon(item, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s);
             draw_item_marks(ui, slot_imprints(p, i), slot_corruption(p, i) != [0; 4], sr, s);
+            crate::shiny::mark_data(ui, p.stat_str(slot_data_stat(i)).unwrap_or(""), sr, s);
         }
     }
     let pet_slot = player_card_pet_slot(lay, p, r);
@@ -4136,14 +4153,13 @@ pub fn draw_windows(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, soc
                 }
                 if item.item > 0 {
                     let dim = !item.tradeable;
-                    let imprints = bsk_data::imprint::parse(&item.item_data);
                     ui.item_icon(item.item, 80, sr[0] + sr[2] / 2.0, sr[1] + sr[3] / 2.0, s);
                     draw_data_marks(ui, &item.item_data, sr, s);
                     if dim {
                         theme::fill(ui.renderer, sr, 5.0 * s, 0x000000, 0.5);
                     }
                     if over {
-                        hovered = Some((item.item, imprints));
+                        hovered = Some((item.item, item.item_data.as_str()));
                     }
                 }
             }
@@ -4162,8 +4178,8 @@ pub fn draw_windows(ui: &mut Ui, lay: &Layout, world: &World, panel: &Panel, soc
                 _ => {}
             }
         }
-        if let Some((item, imprints)) = hovered {
-            let lines = item_tooltip_imprinted(ui.data, item, world.player(), SlotKind::Shop, imprints);
+        if let Some((item, item_data)) = hovered {
+            let lines = item_tooltip_with(ui.data, item, world.player(), SlotKind::Shop, &ItemState::of(item_data, world.player()));
             draw_tooltip(ui, lay, &lines, Some(item), crate::screens::tier_edge(ui.data, item), mouse);
         }
     }

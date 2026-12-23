@@ -228,7 +228,7 @@ messages! {
         // adds whether each chest is in the Hard Mode section, and the items a Hard Mode character
         // sealed; a newer one still, whether each of those was sealed by the character we play, which
         // may take it back.
-        115 => VaultContents { chests: List16<VaultChest>, items: List16<VaultGear>, hard: Option<List16<bool>>, seals: Option<List16<VaultSeal>>, own: Option<List16<bool>> },
+        115 => VaultContents { chests: List16<VaultChest>, items: List16<VaultGear>, hard: Option<List16<bool>>, seals: Option<List16<VaultSeal>>, own: Option<List16<bool>>, shiny: Option<List16<VaultShiny>> },
         // A realm's events, for clients that asked (RealmEventsSubscribe), whenever they change:
         // how many are defeated and how many close it, the one our quest arrow follows (0: the
         // nearest), the running events, side quests and waystones, and how far on to the next one
@@ -273,6 +273,9 @@ messages! {
             prices: Option<List16<MarketPrice>>,
             my_offers: Option<List16<MarketMyOffer>>,
             offers_to_me: Option<List16<MarketOfferIn>>,
+            // the Shiny items' data: the listings' (when they came) and our box's
+            shiny: Option<List16<MarketShiny>>,
+            shiny_box: Option<List16<MarketShiny>>,
         },
         // An item's last sales, newest first (after MarketDeal 8).
         179 => MarketPrices { item_type: u16, sales: List16<MarketSale> },
@@ -316,7 +319,7 @@ messages! {
         135 => PingShow { player_id: i32, name: String, kind: u8, x: f32, y: f32, z: f32, target_id: i32, relation: u8 },
         // The Collection (after CollectionRequest): every piece of gear there is to collect, the ones
         // the account has had, and where the untiered gear comes from.
-        137 => Collection { all: List16<u16>, have: List16<u16>, groups: List16<CollectionGroup> },
+        137 => Collection { all: List16<u16>, have: List16<u16>, groups: List16<CollectionGroup>, shiny: Option<List16<u16>> },
         // The Pen Keeper's answer (after PetPenAct): the pet (0 for none), its size (0 Tiny to 3
         // Large, 255 any other; base_size the same), the shards he keeps for the account and how
         // many an Ambrosia takes, whether the act worked and what to say about it (empty for a plain
