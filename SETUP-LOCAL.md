@@ -2123,7 +2123,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (between the T14's 278 and the T15's 346), the slash alone 200 at range (a T9's, for twice a
   sword's reach); was 170-190 at 150% and range 8, 270 a second. Its type code is kept; its icon,
   once a gold sword (`drLofiObj4` 0xaa), is the tomb's own now: platinum with a teal guard, drawn
-  in `tools/ice_tomb/art.py` (`PLATINUM_SWORD`) onto `IceTomb8x8.png` at 0x80 by
+  in `tools/ice_tomb/art.py` (`PLATINUM_SWORD`) onto `IceTomb8x8.png` at 0x00 by
   `tools/build_ice_tomb.py`, which stops if the cell moves (`PLATINUM_SWORD_CELL`).
 - **The Ice Tomb harder, taller, busier and guided** (2026-11-27; `Dungeons.xml`, `tools/build_ice_tomb.py`,
   `tools/ice_tomb/art.py`, `custom/IceTomb*.xml`, `BehaviorDb.IceTomb.cs`, `IceTomb.cs`
@@ -2156,6 +2156,16 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   all from a Megalodon, `Player.Frozen`, and Slowed 2 s on all; 360 / 620 within 3.25, 55 HP).
   An untiered scepter or spell takes the top tier's look and its Activate's `color`. World server
   and client together (the cues, walls and items' icons are the client's).
+- **The Ice Tomb redrawn** (2026-12-24; `tools/ice_tomb/court.py`, `dead.py`, `props.py`,
+  `shots.py`, `tools/build_ice_tomb.py`, `custom/IceTomb*.xml`): the Court and the Seal Keepers at
+  80x80, monsters, relics and scenery at 48x48, shots at 32x32 with three frames, all drawn with
+  `tools/crucible/forge.py`; `art.py` keeps the 8x8 floors and walls and three item icons. A
+  character's or a prop's `Size` goes down as its cells grow (80px at 53 stands as tall as 32px at
+  130); a shot's doesn't depend on its cell. A quest
+  monster's rare roll adds a flat 25 to `Size` a step, so one on big cells needs a smaller
+  `<RollSize>` (`ObjectDesc`, `Enemy.ClasifyEnemy`; the Crucible's champions have one too). The icons other XML names by cell (Platinum Sword,
+  Edict, Rimejaw) come first on their sheets, so they never move. Realm 2 and the Ringborn use some
+  of the shots and props by name. World server and client together.
 - **The Ice Tomb remade** (2026-11-27; `tools/build_ice_tomb.py`, `tools/ice_tomb/`,
   `Dungeons/Ice Tomb.jm`, `custom/IceTomb*.xml`, `Dungeons.xml`, `BehaviorDb.IceTomb.cs`,
   `IceTomb.cs`, `IceCourt.cs`, `Tests/IceTombTests.cs`): a random layout of twenty shaped rooms

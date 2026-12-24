@@ -857,6 +857,7 @@
 		<MaxHitPoints>150000</MaxHitPoints>
 		<Defense>60</Defense>
 		<Quest />
+		<RollSize>10</RollSize>
 		<HealthBarBoss />
 		<Level>20</Level>
 		<God />
@@ -940,6 +941,7 @@
 		<MaxHitPoints>180000</MaxHitPoints>
 		<Defense>50</Defense>
 		<Quest />
+		<RollSize>10</RollSize>
 		<HealthBarBoss />
 		<Level>20</Level>
 		<God />
@@ -1036,6 +1038,7 @@
 		<MaxHitPoints>210000</MaxHitPoints>
 		<Defense>70</Defense>
 		<Quest />
+		<RollSize>10</RollSize>
 		<HealthBarBoss />
 		<Level>20</Level>
 		<God />
@@ -1127,6 +1130,7 @@
 		<MaxHitPoints>240000</MaxHitPoints>
 		<Defense>80</Defense>
 		<Quest />
+		<RollSize>10</RollSize>
 		<HealthBarBoss />
 		<Level>20</Level>
 		<God />
@@ -1224,6 +1228,7 @@
 		<MaxHitPoints>340000</MaxHitPoints>
 		<Defense>90</Defense>
 		<Quest />
+		<RollSize>10</RollSize>
 		<HealthBarBoss />
 		<Level>20</Level>
 		<God />
@@ -3792,6 +3797,7 @@
 		<MaxHitPoints>370000</MaxHitPoints>
 		<Defense>72</Defense>
 		<Quest />
+		<RollSize>10</RollSize>
 		<HealthBarBoss />
 		<Level>20</Level>
 		<God />
@@ -3871,6 +3877,7 @@
 		<MaxHitPoints>400000</MaxHitPoints>
 		<Defense>74</Defense>
 		<Quest />
+		<RollSize>10</RollSize>
 		<HealthBarBoss />
 		<Level>20</Level>
 		<God />
@@ -3957,6 +3964,7 @@
 		<MaxHitPoints>435000</MaxHitPoints>
 		<Defense>76</Defense>
 		<Quest />
+		<RollSize>10</RollSize>
 		<HealthBarBoss />
 		<Level>20</Level>
 		<God />
@@ -4054,6 +4062,7 @@
 		<MaxHitPoints>470000</MaxHitPoints>
 		<Defense>78</Defense>
 		<Quest />
+		<RollSize>10</RollSize>
 		<HealthBarBoss />
 		<Level>20</Level>
 		<God />
@@ -4150,6 +4159,7 @@
 		<MaxHitPoints>560000</MaxHitPoints>
 		<Defense>80</Defense>
 		<Quest />
+		<RollSize>10</RollSize>
 		<HealthBarBoss />
 		<Level>20</Level>
 		<God />

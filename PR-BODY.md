@@ -14,6 +14,9 @@ Release 2.7.9: the Crucible goes on to ten floors, with five new champions, and 
 - **Heard as well as seen:** all ten champions, the first five too, have music of their own, sounds for what they do, and a wordless voice as they speak. Ferrogrim marches to anvils, Nerissa sings, Pyrrhax has drums and shouting, Chronarch a clockwork fugue that's played backwards when he turns time back, and Vaelith a great organ that brings back the tune of each champion she calls up. You can hear the tide draw back, the hours about to strike and the gates coming up.
 - **The first five champions, redrawn:** Ferrogrim is a walking castle with a furnace behind its gate, Nerissa rides her own wave, Pyrrhax carries a white-hot cleaver, Chronarch has a tower's clock turning behind him, and Vaelith has six wings of fire. Each has its other forms redrawn too, and all thirty of their shots are new and animated. Their pets wear the new look.
 
+### The Ice Tomb
+- **Redrawn from the door to the thrones:** Kaldrun stands in the glacier's own plate, Ysolde wears the northern lights and turns to an eclipse at half health, and Hrimgar's armour shatters off a frozen heart. The three Seal Keepers, nine monsters and the serpent under the ice, the relics, the seals and their lanterns, the coffins that crack as you come near, the thrones and the gate are all new, and the fourteen kinds of shot are bigger drawings that move. The pets match. Nothing in the fights changed.
+
 ### Your vault
 - **Key & Pet Storage takes more:** what unlocks the way to a dungeon now goes in with your keys: the Vial of Pure Darkness, Oryx's incantations (the Inferno's and Elysium's among them) and the Sword, Shield and Helmet Runes. It holds as many of each as it does of each key, and "Store all" takes them too.
 
@@ -42,6 +45,14 @@ Release 2.7.9: the Crucible goes on to ten floors, with five new champions, and 
 - Client: `bosssound.rs` (look 137, cues 1 to 28, five more voices).
 - World server, account server and client redeploy; nobody is disconnected. Older clients hear the music and the hit and death sounds, and ignore the rest.
 
+### The Ice Tomb redrawn
+- **What and why:** its art was 8 to 32 pixels a side and looked flat next to the Crucible's champions. The bosses and keepers are 80x80 now, monsters, relics and scenery 48x48, shots 32x32 with three frames, drawn with the Crucible's `forge.py`. Sizes in the XML are scaled so everything stands as tall as before; health, damage, patterns and types are untouched.
+- **Files:** new `tools/ice_tomb/court.py` (the Court), `dead.py` (keepers, monsters, relics), `props.py`, `shots.py`; `art.py` keeps the floors, walls and three item icons, `pixels.py` is gone. `tools/build_ice_tomb.py`, `tools/gen_rs_manifest.py`, `draw_layout.py`. Regenerated: both copies of `IceTombObjects.xml` and `IceTombGrounds.xml`, the sheets, `manifest.json`. `IceTombChars16x16.png` and `IceTombChars32x32.png` are replaced by the 48, 80 and shot sheets. The Platinum Sword's, Edict's and Rimejaw's icons moved to the front of their sheets (`DoomedRealms.xml`, `CustomItems.xml`, both copies).
+- **Rare, epic and legendary bosses:** the roll added a flat 25 to 75 to `Size`, which on the new smaller `Size`s would have more than doubled a boss. `<RollSize>` (`ObjectDesc.cs`, `Enemy.cs`) sets the step, 25 as before when absent; the tomb's and all ten Crucible champions' are scaled to their cells. `tools/build_crucible.py` and both copies of `CrucibleObjects.xml` too, with a test in `IceTombTests.cs`.
+- **Elsewhere:** Realm 2's frozen monsters and the Ringborn throw some of the same shots, and Realm 2 places the same brazier and coffin, so they get the new look too.
+- **Redeploy:** client and world server together (sizes are the server's, sheets the client's). Nobody is disconnected by the deploy; no Redis data.
+- **Not done:** the floors and walls are the 8x8 ones they were.
+
 ### Vials, incantations and runes in the Key & Pet Storage
 - What and why: asked for by the owner. A consumable whose effect is `ChangeObject` (it opens a locked portal, or lights a monument) now counts as a key, next to those that make a portal. In `KeyPetStore.KindOf` and the client's `keypets.rs` `half_of`, which must agree; `KeyPetStorage.cs` says so when it refuses something else.
 - World server and client redeploy; nobody is disconnected. With only one side new, these items just can't be stored or aren't shown. No Redis changes: they're kept in `keyPets.<account>` like any key.
@@ -53,3 +64,4 @@ Release 2.7.9: the Crucible goes on to ten floors, with five new champions, and 
 - The first five's music and sounds: floors I to V on an isolated stack with sound on, every phase of each fight; the client's log shows each track, cue, sound and voice as its moment came, no errors in the world server's log.
 - Not checked: how hard the new floors are for real players, alone or in a group; the five white bags, the new pets, and Mirabel's "House Broken" in game. Nobody has judged the music by ear before this was written.
 - `KeyPetStoreTests` names nine of these items as keys, from the game's own data. The client's storage tests pass, the world server builds without warnings, and the wiki's vault page was built. Not tried in game.
+- Ice Tomb: the regenerated XML compared with the old, object by object: only textures, animations and sizes differ (`RollSize` came after). All 1,041 server tests and the client tests pass; the site and the wiki build. In game on a test server: the three keepers with their monsters and seals, the coffins, the Heart, and the Court frozen, awake and in its second forms with their shots and relics. The Sealed Door's gate and lanterns and the thrones were only checked as drawings.

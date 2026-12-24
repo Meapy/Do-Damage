@@ -293,10 +293,12 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   little-endian int32s: the 8 shards, Realmstone, then the 15 cores) through `redis-cli -x`.
 - **Looking at monsters:** Tester's character on the copied data is a Mechanic, and its turrets
   and pet kill what you `/spawn` in a vault within seconds (a Court boss inside 20 s), and the
-  monsters crowd onto you. For a sprite's look, render the sheet with an outline instead (as
-  `tools/ice_tomb/pixels.py`'s were checked); for a shot in game, take it a few seconds after the
+  monsters crowd onto you. For a sprite's look, render the sheet with an outline instead
+  (`outlined` in `tools/crucible/forge.py`); for a shot in game, take it a few seconds after the
   last `/spawn`. For a target that lasts, give it the health:
-  `/spawn {"spawns":[{"name":"Skull Shrine","hp":5000000}]}`.
+  `/spawn {"spawns":[{"name":"Skull Shrine","hp":5000000}]}`. A quest
+  monster larger than its `Size` is a rare, epic or legendary roll (`RollSize`), one in five. The Ice Tomb's Court needs no seals broken: in the
+  tomb, `/spawn` the Heart of Winter and the three, then `/smite 10 24000` breaks the Heart.
 - **A whole fight in one run:** `python tools/testclient/film.py <prefix> <seconds,...> <client flags>`
   runs the debug client and saves its own window at each of those seconds after it joins (a `--shot`
   saves one frame and quits). For the Crucible, `--say "/crucible;;/god;;/crucible floor 6;;/nothing;;/nothing;;/smite 40 140000;;..."`:

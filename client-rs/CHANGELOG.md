@@ -24,6 +24,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Hear them:** all ten champions now have music of their own, sounds for what they do and a voice as they speak, from Ferrogrim's marching anvils, Nerissa's siren song, Pyrrhax's drums, Chronarch's clockwork fugue (played backwards when he turns time back) and Vaelith's great organ, which brings back the tune of each champion she calls up, to a storm in drums and guitars, a music box in the dark, a hunt that goes quiet inside the serpent, a swing band, and the tower's own theme rising with the sun.
 - **The first five champions, redrawn:** Ferrogrim, Nerissa, Pyrrhax, Chronarch and Vaelith now stand as tall and as detailed as the champions above them, in every form they take, and all thirty of their shots are new and animated. Their pets, and their echoes on the Apex, wear the new look too.
 
+### The Ice Tomb
+- **Redrawn from the door to the thrones:** Kaldrun, Ysolde and Hrimgar are drawn as finely as the Crucible's champions, in the ice, out of it and in their second forms. So are the Seal Keepers, every monster, relic, seal, coffin and brazier, and all fourteen kinds of shot, which are animated now. Their pets wear the new look too. The fights, loot and everything's size are the same.
+
 ### Your vault
 - **Key & Pet Storage takes more:** Vials of Pure Darkness, Oryx's incantations (the Inferno's and Elysium's among them) and the Sword, Shield and Helmet Runes now go in with your keys.
 

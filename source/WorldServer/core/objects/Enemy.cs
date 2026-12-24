@@ -191,7 +191,7 @@ namespace WorldServer.core.objects
                         break;
                 }
 
-                Size += (type + 1) * 25;
+                Size += (type + 1) * ObjectDesc.RollSize;
                 MaxHealth *= type + 1;
                 Health = MaxHealth;
             }

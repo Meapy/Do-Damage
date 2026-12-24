@@ -53,6 +53,8 @@ RS_ONLY_SETS = [
     # the Ice Tomb's floors, walls, scenery and shots (tools/build_ice_tomb.py)
     ("iceTomb8x8", "kabam/rotmg/assets/custom/images/IceTomb8x8.png", 8, 8),
     ("iceTomb16x16", "kabam/rotmg/assets/custom/images/IceTomb16x16.png", 16, 16),
+    ("iceTombShots32x32", "kabam/rotmg/assets/custom/images/IceTombShots32x32.png", 32, 32),
+    ("iceTomb48x48", "kabam/rotmg/assets/custom/images/IceTomb48x48.png", 48, 48),
     # the Duat's floors and temple, its shots, the trials' things and the sealed Rift (tools/build_duat.py)
     ("duat8x8", "kabam/rotmg/assets/custom/images/Duat8x8.png", 8, 8),
     ("duat16x16", "kabam/rotmg/assets/custom/images/Duat16x16.png", 16, 16),
@@ -289,8 +291,8 @@ RS_ONLY_CHARS = [
     ("crucibleChars48x48", "kabam/rotmg/assets/custom/images/CrucibleChars48x48.png", 48, 48, 336, 48, "right"),
     ("crucibleChars80x80", "kabam/rotmg/assets/custom/images/CrucibleChars80x80.png", 80, 80, 560, 80, "right"),
     # the Ice Tomb's monsters, keepers and the Frozen Court (tools/build_ice_tomb.py)
-    ("iceTombChars16x16", "kabam/rotmg/assets/custom/images/IceTombChars16x16.png", 16, 16, 112, 16, "right"),
-    ("iceTombChars32x32", "kabam/rotmg/assets/custom/images/IceTombChars32x32.png", 32, 32, 224, 32, "right"),
+    ("iceTombChars48x48", "kabam/rotmg/assets/custom/images/IceTombChars48x48.png", 48, 48, 336, 48, "right"),
+    ("iceTombChars80x80", "kabam/rotmg/assets/custom/images/IceTombChars80x80.png", 80, 80, 560, 80, "right"),
     # Kheperu, his copies, the keepers and the minions of the Duat (tools/build_duat.py)
     ("duatChars16x16", "kabam/rotmg/assets/custom/images/DuatChars16x16.png", 16, 16, 112, 16, "right"),
     ("duatChars32x32", "kabam/rotmg/assets/custom/images/DuatChars32x32.png", 32, 32, 224, 32, "right"),

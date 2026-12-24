@@ -3316,7 +3316,7 @@
 		<Item/>
 		<Texture>
 			<File>iceTomb16x16</File>
-			<Index>0x36</Index>
+			<Index>0x00</Index>
 		</Texture>
 		<SlotType>134</SlotType>
 		<Description>The scepter Kaldrun, Ysolde and Hrimgar passed between them while the Court of Winter still ruled, cold enough to burn the hand that holds it. What it condemns, the winter keeps.</Description>
@@ -3342,7 +3342,7 @@
 		<Item/>
 		<Texture>
 			<File>iceTomb16x16</File>
-			<Index>0x37</Index>
+			<Index>0x01</Index>
 		</Texture>
 		<SlotType>5000</SlotType>
 		<Description>A jaw torn from something that swam under the Frozen Lake long before the tomb was sealed over it. Its teeth are ice, and they never melt.</Description>

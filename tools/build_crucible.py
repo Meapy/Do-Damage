@@ -909,6 +909,8 @@ def objects(types, s8, s16, s32, c16, f80, shots32, s48, c48, c80):
         sub(e, "MaxHitPoints", hp)
         sub(e, "Defense", defense)
         sub(e, "Quest")
+        # a rare roll adds 25 to a Size on 32 pixel cells: the same share on 80 pixel ones
+        sub(e, "RollSize", 10)
         sub(e, "HealthBarBoss")
         sub(e, "Level", 20)
         sub(e, "God")

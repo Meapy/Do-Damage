@@ -140,6 +140,29 @@ namespace Tests
             Assert.InRange(squares, 80, 400);
         }
 
+        // One quest monster in five rolls rare, epic or legendary and grows. The Court, its keepers and
+        // the Crucible's champions are on 48 and 80 pixel cells with Sizes to match, so the roll has to
+        // add less (RollSize), or a legendary one stands more than twice its height.
+        [Fact]
+        public void RollsNeverMoreThanGrowABossByTwoThirds()
+        {
+            var names = new[]
+            {
+                "Kaldrun, the Rime Warden", "Ysolde, the Aurora Oracle", "Hrimgar, the Frost Reaver",
+                "Rime Colossus", "Aurora Matron", "Frostfang Alpha", "Seal of the Warden", "Seal of the Oracle",
+                "Seal of the Reaver", "Ferrogrim, the Iron Warden", "Nerissa, the Tidecaller", "Pyrrhax, the Forge Tyrant",
+                "Chronarch, the Hour Thief", "Vaelith, the Crucible Sovereign", "Tavrex, the Storm Warden",
+                "Nocthul, the Unlit", "Ouroveth, the Sky-Eater", "Mirabel, the Last Wager", "Caedryn, the First Climber",
+            };
+            var data = Res.Value.GameData;
+            foreach (var name in names)
+            {
+                var d = data.ObjectDescs[data.IdToObjectType[name]];
+                Assert.True(d.Quest, name);
+                Assert.True(d.RollSize > 0 && 3 * d.RollSize <= d.Size * 2 / 3, $"{name}: Size {d.Size}, RollSize {d.RollSize}");
+            }
+        }
+
         private static string Draw(TerrainTile[,] tiles, TombCourtPlan plan)
         {
             var sb = new StringBuilder();

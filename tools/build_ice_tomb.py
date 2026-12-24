@@ -33,9 +33,9 @@ server can tell them apart.
 
 Outputs (generated, don't edit): the map, source/Shared/resources/worlds/Dungeons/Ice Tomb.jm;
 IceTombGrounds.xml and IceTombObjects.xml in source/Shared/resources/xml/custom and the client's
-custom/xmls; the sheets IceTomb8x8.png, IceTomb16x16.png, IceTombChars16x16.png and
-IceTombChars32x32.png in the client's custom/images (registered for the Rust client by
-tools/gen_rs_manifest.py). Art: tools/ice_tomb/art.py. Type codes stay in tools/ice_tomb/types.json.
+custom/xmls; the sheets IceTomb8x8.png, 16x16 and 48x48, IceTombShots32x32.png and
+IceTombChars48x48.png and 80x80 in the client's custom/images (registered for the Rust client by
+tools/gen_rs_manifest.py). Art: tools/ice_tomb/ (art.py names what each file draws). Type codes stay in tools/ice_tomb/types.json.
 Needs Pillow.
 """
 import base64
@@ -51,8 +51,8 @@ import zlib
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ice_tomb import art  # noqa: E402
-from black_between.small import pet_icon  # noqa: E402
+from ice_tomb import art, court, dead, props, shots as shot_art  # noqa: E402
+from crucible.upper import pet_icon  # noqa: E402
 from build_black_between import Grid, Chars, sub, texture, shot, foe, write_xml  # noqa: E402
 import boss_pets  # noqa: E402
 
@@ -72,12 +72,14 @@ GROUND_TYPES = (0xCA00, 0xCA40)
 OBJECT_TYPES = (0xCA40, 0xCC00)
 SHEET8 = ("iceTomb8x8", "IceTomb8x8.png")
 SHEET16 = ("iceTomb16x16", "IceTomb16x16.png")
-CHARS16 = ("iceTombChars16x16", "IceTombChars16x16.png")
-CHARS32 = ("iceTombChars32x32", "IceTombChars32x32.png")
-PLATINUM_SWORD_CELL = 0x80  # the Platinum Sword's icon on IceTomb8x8.png (main)
-# the Court's white-bag treasures' icons on IceTomb16x16.png (their XML, CustomItems.xml, both
-# copies, names these cells): last on the sheet, so cells added before them would move them
-EDICT_CELL, RIMEJAW_CELL = 0x36, 0x37
+SHOTS32 = ("iceTombShots32x32", "IceTombShots32x32.png")
+SHEET48 = ("iceTomb48x48", "IceTomb48x48.png")
+CHARS48 = ("iceTombChars48x48", "IceTombChars48x48.png")
+CHARS80 = ("iceTombChars80x80", "IceTombChars80x80.png")
+# icons other XML names by their cell: the first on their sheets, so they never move
+PLATINUM_SWORD_CELL = 0x00  # on IceTomb8x8.png (DoomedRealms.xml, both copies)
+# the Court's white-bag treasures, on IceTomb16x16.png (CustomItems.xml, both copies)
+EDICT_CELL, RIMEJAW_CELL = 0x00, 0x01
 # the tomb's walls stand this many tiles tall (<WallHeight>, the Rust client's draw_wall), their
 # frosted brow on top and plain blocks below (<WallBase>, cells after the sword's)
 WALL_HEIGHT = 2
@@ -205,47 +207,47 @@ RIBBON = dict(amplitude=1.0, frequency=1.1)
 HOSTILE_PROJECTILE_SCALE = 1.3
 
 MINIONS = {
-    "Rimebound Mummy": (3200, 20, 125, (), [
+    "Rimebound Mummy": (3200, 20, 42, (), [
         shot(0, "Rime Shard", 95, 60, 1700, effects=[SLOW]),
         shot(1, "Tomb Snowflake", 70, 45, 2300)]),
-    "Frost Wraith": (2200, 8, 115, (), [
+    "Frost Wraith": (2200, 8, 38, (), [
         shot(0, "Wraith Wisp", 85, 70, 1900, effects=[("Darkness", 1)], **WAVY)]),
-    "Glacial Scarab": (900, 25, 100, (), [
+    "Glacial Scarab": (900, 25, 33, (), [
         shot(0, "Frost Fang", 65, 90, 450)]),
-    "Frostfang Hound": (1600, 10, 115, (), [
+    "Frostfang Hound": (1600, 10, 38, (), [
         shot(0, "Frost Fang", 90, 110, 500, effects=[("Bleeding", 1.5)])]),
-    "Glacier Golem": (7000, 35, 175, (), [
+    "Glacier Golem": (7000, 35, 58, (), [
         shot(0, "Ice Boulder", 140, 45, 2400, 140),
         shot(1, "Rime Shard", 80, 70, 1500)]),
-    "Icicle Gargoyle": (4000, 30, 140, ("static",), [
+    "Icicle Gargoyle": (4000, 30, 47, ("static",), [
         shot(0, "Hailstone", 100, 55, 2600, 110),
         shot(1, "Tomb Snowflake", 60, 40, 3200)]),
-    "Aurora Wisp": (1400, 0, 105, (), [
+    "Aurora Wisp": (1400, 0, 35, (), [
         shot(0, "Aurora Spark", 70, 80, 1600)]),
-    "Frozen Revenant": (4500, 40, 125, (), [
+    "Frozen Revenant": (4500, 40, 42, (), [
         shot(0, "Glacial Lance", 120, 100, 900, 110),
         shot(1, "Steel Shard", 80, 60, 1300)]),
     # under the ice it can't be hurt; it surfaces to fire (AltTexture 1: below)
-    "Rime Serpent": (3500, 15, 125, (), [
+    "Rime Serpent": (3500, 15, 42, (), [
         shot(0, "Frost Bolt", 100, 65, 1900, effects=[("Slowed", 1)]),
         shot(1, "Tomb Snowflake", 60, 50, 2100)]),
 }
-# the three Seal Keepers (16x16, drawn large)
+# the three Seal Keepers (80x80)
 KEEPERS = {
-    "Rime Colossus": (30000, 40, 240, ("quest", "immune"), [
+    "Rime Colossus": (30000, 40, 48, ("quest", "immune"), [
         foe(0, "Ice Boulder", 160, 50, 2600, 140),
         foe(1, "Steel Shard", 115, 70, 1700, effects=[("Armor Broken", 2)]),
         foe(2, "Tomb Snowflake", 85, 45, 3000)]),
-    "Aurora Matron": (24000, 20, 230, ("quest", "immune"), [
+    "Aurora Matron": (24000, 20, 46, ("quest", "immune"), [
         foe(0, "Aurora Ribbon", 130, 70, 2100, **RIBBON),
         foe(1, "Violet Ribbon", 120, 60, 2300, effects=[("Quiet", 2)], **RIBBON),
         foe(2, "Aurora Spark", 95, 55, 2600)]),
-    "Frostfang Alpha": (26000, 25, 230, ("quest", "immune"), [
+    "Frostfang Alpha": (26000, 25, 46, ("quest", "immune"), [
         foe(0, "Frost Fang", 150, 120, 650, effects=[("Bleeding", 2)]),
         foe(1, "Rime Shard", 110, 80, 1500, effects=[SLOW]),
         foe(2, "Tomb Snowflake", 85, 45, 3000)]),
 }
-# the Frozen Court (32x32): name -> (art, alt arts, health, defence, display, [projectiles]).
+# the Frozen Court (80x80): name -> (art, alt arts, health, defence, display, [projectiles]).
 # Health and defence here are the base: BossStats sets them in the fight.
 COURT = {
     "Kaldrun, the Rime Warden": ("Kaldrun, the Rime Warden", ["Kaldrun, Permafrost", "Kaldrun Encased"], 90000, 55, None, [
@@ -275,15 +277,15 @@ COURT = {
     "Hrimgar's Shade": ("Hrimgar Shade", [], 100000, 0, "Hrimgar, the Frost Reaver", [
         foe(0, "Frozen Soul", 150, 55, 2800, 110)]),
 }
-# the Court's relics (16x16), out at 40% and 25% of each one's health and in its rage, circling it
+# the Court's relics (48x48), out at 40% and 25% of each one's health and in its rage, circling it
 # as the Tomb of the Ancients' artifacts do (BehaviorDb.IceTomb.cs Relic): name -> (health, defence,
 # size, sound, [projectiles])
 RELICS = {
-    "Rime Relic": (5000, 45, 125, "monster/stone_walls", [
+    "Rime Relic": (5000, 45, 42, "monster/stone_walls", [
         foe(0, "Rime Shard", 130, 75, 1500, effects=[SLOW])]),
-    "Aurora Relic": (4000, 25, 125, "monster/ghosts", [
+    "Aurora Relic": (4000, 25, 42, "monster/ghosts", [
         foe(0, "Aurora Spark", 120, 80, 1500, effects=[("Darkness", 1)])]),
-    "Reaver Relic": (4500, 35, 125, "monster/stone_walls", [
+    "Reaver Relic": (4500, 35, 42, "monster/stone_walls", [
         foe(0, "Frost Fang", 140, 110, 1000, effects=[("Bleeding", 1.5)])]),
 }
 BOSSES = ("Kaldrun, the Rime Warden", "Ysolde, the Aurora Oracle", "Hrimgar, the Frost Reaver")
@@ -302,7 +304,7 @@ PETS = {
     # every 10 s Permafrost: a spiral of snowflakes. 450 / 1.4 s + 3 x 160 / 1.2 s + 1,300 / 4 s
     # + 3 x 23/360 x 220 / 0.3 s x 0.4
     "Lil' Kaldrun": ("Kaldrun, the Rime Warden", ["Kaldrun, Permafrost"], dict(
-        size=50, dps=1137,
+        size=22, dps=1137,
         effects=["Glacial lances break armor for 2s", "Avalanche strikes all enemies within 2.5 tiles of its target",
                  "Permafrost: a spiral of snowflakes every 10s", "Makes you Armored for 2s every 10s"],
         description="The Rime Warden, glacier and all, frozen down to a size that follows you about. He still won't let anyone past.",
@@ -314,7 +316,7 @@ PETS = {
     # aurora ribbons, a turning ring of sparks (quieting), the aurora's heal on you, and every 10 s
     # Polar Night: a spiral of violet ribbons. 3 x 230 / 1.1 s + 8 x 23/360 x 260 / 2.4 s + 3 x 23/360 x 240 / 0.3 s x 0.4
     "Lil' Ysolde": ("Ysolde, the Aurora Oracle", ["Ysolde, Polar Night"], dict(
-        size=50, dps=1004,
+        size=22, dps=1004,
         effects=["Sparks Quiet for 1.5s", "Heals you a little more than other pets",
                  "Polar Night: a spiral of violet ribbons every 10s", "Makes you Healing for 2s every 10s"],
         description="The Aurora Oracle, veil and mantle, light enough to carry. The northern lights follow her still.",
@@ -326,7 +328,7 @@ PETS = {
     # thrown axes that bleed, fang volleys, a hail of stones on the enemy, and every 10 s the
     # Shattering: a spiral of axes. 2 x 380 / 1 s + 3 x 150 / 0.9 s + 1,200 / 3.5 s + 3 x 23/360 x 260 / 0.3 s x 0.4
     "Lil' Hrimgar": ("Hrimgar, the Frost Reaver", ["Hrimgar, Shattered"], dict(
-        size=50, dps=1365,
+        size=22, dps=1365,
         effects=["Axes make enemies Bleed for 2s", "Hailstorm strikes all enemies within 2 tiles of its target",
                  "The Shattering: a spiral of axes every 10s", "Makes you Berserk for 2s every 10s"],
         description="The Frost Reaver, both axes and the wolf's pelt, cut down to a pup's size. He is no calmer for it.",
@@ -338,16 +340,7 @@ PETS = {
 }
 
 
-def projectile(types, sheet, name, img, file=SHEET8[0], rotation=None):
-    e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
-    sub(e, "Class", "Projectile")
-    texture(e, file, sheet.add(img))
-    if rotation:
-        sub(e, "Rotation", rotation)
-    return e
-
-
-def animated_static(types, sheet, name, frames, time, size=100, blocks=True, full=False, file=SHEET16[0],
+def animated_static(types, sheet, name, frames, time, size=100, blocks=True, full=False, file=SHEET48[0],
                     cls="GameObject", extra=(), static=True):
     e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
     sub(e, "Class", cls)
@@ -383,10 +376,21 @@ def invisible(types, name):
 WALLS = []   # (the wall's element, a glacier wall?), for main() to give each its <WallBase>
 
 
-def objects(types, s8, s16, c16, c32):
+def objects(types, s8, s16, shots32, s48, c48, c80):
     out = []
-    for name, fn in art.SHOTS.items():
-        out.append(projectile(types, s8, name, fn(), rotation=360 if name in ("Frost Axe", "Tomb Snowflake") else None))
+    for name, (frames, time, ghosts) in shot_art.shots().items():
+        e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
+        sub(e, "Class", "Projectile")
+        cells = [shots32.add(f) for f in frames]
+        texture(e, SHOTS32[0], cells[0])
+        anim = sub(e, "Animation", prob="1.0")
+        for idx in cells:
+            texture(sub(anim, "Frame", time=time), SHOTS32[0], idx)
+        if name in shot_art.SPIN:
+            sub(e, "Rotation", shot_art.SPIN[name])
+        if ghosts:
+            sub(e, "Afterimage", ghosts)
+        out.append(e)
 
     # the walls: blocks of old ice, frosted on top; some with a sconce of blue flame
     for name, sconce in (("Ice Tomb Wall", False), ("Ice Tomb Sconce Wall", True), ("Glacier Wall", None)):
@@ -414,36 +418,36 @@ def objects(types, s8, s16, c16, c32):
 
     # scenery
     for name, frames, time, size, blocks in (
-            ("Frozen Pillar", [art.pillar(0)], None, 100, True),
-            ("Frost Brazier", [art.brazier(f) for f in range(3)], "0.15", 110, True),
-            ("Ice Crystals", [art.crystals(0), art.crystals(1)], "0.6", 100, False),
-            ("Burial Urn", [art.urn()], None, 90, True),
-            ("Frozen Statue", [art.statue()], None, 120, True),
-            ("Bones", [art.bones()], None, 90, False),
-            ("Icefall", [art.icefall(f) for f in range(3)], "0.3", 130, True),
-            ("Warden's Throne", [art.throne("warden")], None, 190, True),
-            ("Oracle's Throne", [art.throne("oracle")], None, 190, True),
-            ("Reaver's Throne", [art.throne("reaver")], None, 190, True)):
-        e, _ = animated_static(types, s16, name, frames, time, size, blocks)
+            ("Frozen Pillar", [props.pillar(0)], None, 33, True),
+            ("Frost Brazier", [props.brazier(f) for f in range(3)], "0.15", 37, True),
+            ("Ice Crystals", [props.crystals(0), props.crystals(1)], "0.6", 33, False),
+            ("Burial Urn", [props.urn()], None, 30, True),
+            ("Frozen Statue", [props.statue()], None, 40, True),
+            ("Bones", [props.bones()], None, 30, False),
+            ("Icefall", [props.icefall(f) for f in range(3)], "0.3", 43, True),
+            ("Warden's Throne", [props.throne("warden")], None, 63, True),
+            ("Oracle's Throne", [props.throne("oracle")], None, 63, True),
+            ("Reaver's Throne", [props.throne("reaver")], None, 63, True)):
+        e, _ = animated_static(types, s48, name, frames, time, size, blocks)
         out.append(e)
     # walls of ice raised in the Court (Kaldrun's Glacial Bulwark)
-    e, _ = animated_static(types, s16, "Court Ice Wall", [art.ice_wall(f) for f in range(3)], "0.25", 100, True, True)
+    e, _ = animated_static(types, s48, "Court Ice Wall", [props.ice_wall(f) for f in range(3)], "0.25", 33, True, True)
     sub(e, "ShadowSize", 0)
     out.append(e)
 
     # the Seal Lanterns by the Sealed Door: dark, then lit (the map's square changes to the lit one)
     # as their seal breaks
     for who, name in (("warden", "Warden's Lantern"), ("oracle", "Oracle's Lantern"), ("reaver", "Reaver's Lantern")):
-        e, _ = animated_static(types, s16, name, [art.lantern(who)], None, 110, True)
+        e, _ = animated_static(types, s48, name, [props.lantern(who)], None, 37, True)
         out.append(e)
-        e, _ = animated_static(types, s16, name + " Lit", [art.lantern(who, True, f) for f in (0, 1)], "0.3", 110, True)
+        e, _ = animated_static(types, s48, name + " Lit", [props.lantern(who, True, f) for f in (0, 1)], "0.3", 37, True)
         sub(e, "DisplayId", name)
         out.append(e)
 
     # the sarcophagi of the crypts (an entity, for its behaviour): sealed, cracking (1), open (2)
-    e, _ = animated_static(types, s16, "Frozen Sarcophagus", [art.sarcophagus(0)], None, 120, True, static=False)
+    e, _ = animated_static(types, s48, "Frozen Sarcophagus", [props.sarcophagus(0)], None, 40, True, static=False)
     for k in (1, 2):
-        texture(sub(e, "AltTexture", id=k), SHEET16[0], s16.add(art.sarcophagus(k)))
+        texture(sub(e, "AltTexture", id=k), SHEET48[0], s48.add(props.sarcophagus(k)))
     out.append(e)
 
     # the chasms' mist: invisible, on every square of a chasm, so the layout keeps both sides of it
@@ -470,6 +474,8 @@ def objects(types, s8, s16, c16, c32):
         sub(e, "Defense", defense)
         if "quest" in flags:
             sub(e, "Quest")
+            # a rare roll adds 25 to a Size on 8 to 32 pixel cells: the same share here
+            sub(e, "RollSize", 5 if name in KEEPERS else 10)
             sub(e, "Level", 20)
             sub(e, "ShowName")
         if "god" in flags:
@@ -493,38 +499,39 @@ def objects(types, s8, s16, c16, c32):
         return e
 
     # the tomb's dead
-    art16 = art.minions()
-    rows16 = {name: c16.add(frames, attack) for name, (frames, attack) in art16.items()}
+    rows48 = {name: c48.add(frames, attack) for name, (frames, attack) in dead.minions().items()}
     for name, (hp, defense, size, flags, shots) in MINIONS.items():
-        alts = [rows16["Rime Serpent Below"]] if name == "Rime Serpent" else []
-        e = character(name, CHARS16[0], rows16[name], size, hp, defense, shots, flags, alts, sound=SOUNDS.get(name))
+        alts = [rows48["Rime Serpent Below"]] if name == "Rime Serpent" else []
+        e = character(name, CHARS48[0], rows48[name], size, hp, defense, shots, flags, alts, sound=SOUNDS.get(name))
         # the Aurora Wisps mend the tomb's dead (HealGroup)
         sub(e, "Group", "Ice Tomb Dead")
         out.append(e)
+    keepers = dead.keepers()
     for name, (hp, defense, size, flags, shots) in KEEPERS.items():
-        out.append(character(name, CHARS16[0], rows16[name], size, hp, defense, shots, flags))
-    for name, frames in art.relics().items():
+        out.append(character(name, CHARS80[0], c80.add(*keepers[name]), size, hp, defense, shots, flags))
+    for name, frames in dead.relics().items():
         hp, defense, size, sound, shots = RELICS[name]
-        out.append(character(name, CHARS16[0], c16.add(*frames), size, hp, defense, shots, ("noxp",), sound=sound))
+        out.append(character(name, CHARS48[0], c48.add(*frames), size, hp, defense, shots, ("noxp",), sound=sound))
 
     # breakables: the seals (warded 0, bare 1, cracked 2), the Rime Pillars, the Heart of Winter
-    seal_cells = [s16.add(art.seal(0, f)) for f in range(4)]
+    seal_cells = [s48.add(props.seal(0, f)) for f in range(4)]
     for name in ("Seal of the Warden", "Seal of the Oracle", "Seal of the Reaver"):
         e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
         sub(e, "Class", "Character")
         sub(e, "Enemy")
-        texture(e, SHEET16[0], seal_cells[0])
+        texture(e, SHEET48[0], seal_cells[0])
         anim = sub(e, "Animation", prob="1.0")
         for idx in seal_cells:
-            texture(sub(anim, "Frame", time="0.2"), SHEET16[0], idx)
+            texture(sub(anim, "Frame", time="0.2"), SHEET48[0], idx)
         for k in (1, 2):
-            texture(sub(e, "AltTexture", id=k), SHEET16[0], s16.add(art.seal(k)))
-        for tag, v in (("Size", 150), ("MaxHitPoints", 12000), ("Defense", 0)):
+            texture(sub(e, "AltTexture", id=k), SHEET48[0], s48.add(props.seal(k)))
+        for tag, v in (("Size", 50), ("MaxHitPoints", 12000), ("Defense", 0)):
             sub(e, tag, v)
         for tag in ("Static", "StasisImmune", "OccupySquare", "EnemyOccupySquare"):
             sub(e, tag)
         # a quest: the arrow leads to the nearest seal or keeper left
         sub(e, "Quest")
+        sub(e, "RollSize", 8)
         sub(e, "Level", 20)
         sub(e, "ShowName")
         sub(e, "XpMult", 0)
@@ -534,8 +541,8 @@ def objects(types, s8, s16, c16, c32):
     e = ET.Element("Object", {"type": types.get("Rime Pillar", OBJECT_TYPES), "id": "Rime Pillar"})
     sub(e, "Class", "Character")
     sub(e, "Enemy")
-    texture(e, SHEET16[0], s16.add(art.rime_pillar(0)))
-    for tag, v in (("Size", 130), ("MaxHitPoints", 6000), ("Defense", 0), ("XpMult", 0)):
+    texture(e, SHEET48[0], s48.add(props.rime_pillar(0)))
+    for tag, v in (("Size", 43), ("MaxHitPoints", 6000), ("Defense", 0), ("XpMult", 0)):
         sub(e, tag, v)
     for tag in ("Static", "StasisImmune"):
         sub(e, tag)
@@ -545,14 +552,14 @@ def objects(types, s8, s16, c16, c32):
     e = ET.Element("Object", {"type": types.get("Heart of Winter", OBJECT_TYPES), "id": "Heart of Winter"})
     sub(e, "Class", "Character")
     sub(e, "Enemy")
-    heart = [s16.add(art.heart_of_winter(0, f)) for f in (0, 1)]
-    texture(e, SHEET16[0], heart[0])
+    heart = [s48.add(props.heart_of_winter(0, f)) for f in (0, 1)]
+    texture(e, SHEET48[0], heart[0])
     anim = sub(e, "Animation", prob="1.0")
     for idx in heart:
-        texture(sub(anim, "Frame", time="0.4"), SHEET16[0], idx)
+        texture(sub(anim, "Frame", time="0.4"), SHEET48[0], idx)
     for k in range(1, 6):
-        texture(sub(e, "AltTexture", id=k), SHEET16[0], s16.add(art.heart_of_winter(k)))
-    for tag, v in (("Size", 170), ("MaxHitPoints", 20000), ("Defense", 0), ("XpMult", 0)):
+        texture(sub(e, "AltTexture", id=k), SHEET48[0], s48.add(props.heart_of_winter(k)))
+    for tag, v in (("Size", 57), ("MaxHitPoints", 20000), ("Defense", 0), ("XpMult", 0)):
         sub(e, tag, v)
     for tag in ("Static", "StasisImmune", "ShowName"):
         sub(e, tag)
@@ -561,40 +568,36 @@ def objects(types, s8, s16, c16, c32):
     out.append(e)
 
     # the Frozen Court
-    sprites = art.court_sprites()
-    for b in BOSSES:
-        sprites[b.split(",")[0] + " Encased"] = [art.encased(sprites[b][0])] * 4
-    sprites["Kaldrun Shade"] = art.spectral_court(sprites["Kaldrun, the Rime Warden"], (170, 200, 255))
-    sprites["Ysolde Shade"] = art.spectral_court(sprites["Ysolde, the Aurora Oracle"], (170, 255, 220))
-    sprites["Hrimgar Shade"] = art.spectral_court(sprites["Hrimgar, the Frost Reaver"], (200, 235, 255))
+    sprites = court.all_sprites()
     rows = {}
 
     def row(a):
         if a not in rows:
             fr = sprites[a]
-            rows[a] = c32.add(fr[:3], fr[3])
+            rows[a] = c80.add(fr[:3], fr[3])
         return rows[a]
 
     for name, (a, alts, hp, defense, display, shots) in COURT.items():
         boss = name in BOSSES
         flags = ("quest", "god", "immune") if boss else ("noxp", "immune")
-        out.append(character(name, CHARS32[0], row(a), 130 if boss else 110, hp, defense, shots, flags,
+        out.append(character(name, CHARS80[0], row(a), 53 if boss else 45, hp, defense, shots, flags,
                              [row(x) for x in alts], display))
 
     # the bosses' pets and their generators
     for name, (boss, forms, spec) in PETS.items():
-        icon = s16.add(pet_icon(sprites[boss][0]))
-        out += boss_pets.pet_objects(lambda n: types.get(n, OBJECT_TYPES), name, spec, CHARS32[0], row(boss),
+        icon = s16.add(pet_icon(boss, sprites, court.HEADS))
+        out += boss_pets.pet_objects(lambda n: types.get(n, OBJECT_TYPES), name, spec, CHARS80[0], row(boss),
                                      [row(f) for f in forms], SHEET16[0], icon)
 
     # the Court's Gate: rises at the Sealed Door once its three lanterns burn, the quest that
     # leads everyone back there, gone as the Court rises (IceTomb.cs SealedDoor)
-    e, _ = animated_static(types, s16, "Court Gate", [art.rime_gate(f) for f in range(3)], "0.25", 130, False,
+    e, _ = animated_static(types, s48, "Court Gate", [props.rime_gate(f) for f in range(3)], "0.25", 43, False,
                            cls="Character", static=False)
     sub(e, "DisplayId", "The Sealed Door")
     sub(e, "Enemy")
     for tag, v in (("MaxHitPoints", 1000), ("Defense", 0), ("XpMult", 0), ("Level", 20)):
         sub(e, tag, v)
+    sub(e, "RollSize", 8)
     for tag in ("Quest", "ShowName", "StasisImmune", "NoMiniMap"):
         sub(e, tag)
     out.append(e)
@@ -1171,7 +1174,7 @@ def preview(m, out):
                 img.putpixel((x * 4 + 1, y * 4 + 1), (255, 60, 60))
                 img.putpixel((x * 4 + 2, y * 4 + 2), (255, 60, 60))
     img.save(os.path.join(out, "ice_tomb_map.png"))
-    for fname in (SHEET8[1], SHEET16[1], CHARS16[1], CHARS32[1]):
+    for fname in (SHEET8[1], SHEET16[1], SHOTS32[1], SHEET48[1], CHARS48[1], CHARS80[1]):
         sheet = Image.open(os.path.join(IMAGES, fname))
         k = 6 if "8x8" in fname else 3
         bg = Image.new("RGBA", sheet.size, (40, 44, 60, 255))
@@ -1181,32 +1184,27 @@ def preview(m, out):
 
 def main():
     types = Types()
-    s8, s16 = Grid(8, 16), Grid(16, 8)
-    c16, c32 = Chars(16), Chars(32)
+    s8, s16, shots32, s48 = Grid(8, 16), Grid(16, 8), Grid(32, 6), Grid(48, 8)
+    c48, c80 = Chars(48), Chars(80)
+    # the icons other XML names by cell: the Platinum Sword's, the Court's white bags'
+    cells = (s8.add(art.platinum_sword()), s16.add(art.edict_scepter()), s16.add(art.rimejaw()))
+    assert cells == (PLATINUM_SWORD_CELL, EDICT_CELL, RIMEJAW_CELL), cells
     m = build_map()
     g = grounds(types, s8)
-    o = objects(types, s8, s16, c16, c32)
-    # the Platinum Sword's icon (the Court's treasure; its XML, DoomedRealms.xml, both copies,
-    # names this cell): last on the sheet, so cells added before it would move it
-    cell = s8.add(art.platinum_sword())
-    assert cell == PLATINUM_SWORD_CELL, ("the Platinum Sword's icon moved to cell 0x%x: change its "
-                                         "<Index> in DoomedRealms.xml (both copies) and PLATINUM_SWORD_CELL" % cell)
-    # the tall walls' lower faces, after the sword so it keeps its cell
+    o = objects(types, s8, s16, shots32, s48, c48, c80)
+    # the tall walls' lower faces
     bases = {False: s8.add(art.wall_base(0)), True: s8.add(art.glacier_base(0))}
     for e, glacier in WALLS:
         base = ET.Element("WallBase")
         texture(base, SHEET8[0], bases[glacier])
         e.insert(list(e).index(e.find("WallHeight")) + 1, base)
-    # the white-bag treasures' icons, last on the 16x16 sheet
-    cells = (s16.add(art.edict_scepter()), s16.add(art.rimejaw()))
-    assert cells == (EDICT_CELL, RIMEJAW_CELL), ("the Court's treasures' icons moved to cells %s: change their "
-                                                 "<Index> in CustomItems.xml (both copies) and EDICT_CELL, "
-                                                 "RIMEJAW_CELL" % (cells,))
     os.makedirs(IMAGES, exist_ok=True)
     s8.write(os.path.join(IMAGES, SHEET8[1]))
     s16.write(os.path.join(IMAGES, SHEET16[1]))
-    c16.write(os.path.join(IMAGES, CHARS16[1]))
-    c32.write(os.path.join(IMAGES, CHARS32[1]))
+    shots32.write(os.path.join(IMAGES, SHOTS32[1]))
+    s48.write(os.path.join(IMAGES, SHEET48[1]))
+    c48.write(os.path.join(IMAGES, CHARS48[1]))
+    c80.write(os.path.join(IMAGES, CHARS80[1]))
     write_xml(OUT_XML["grounds"], "GroundTypes", g,
               "Generated by tools/build_ice_tomb.py: the Ice Tomb's floors. Do not edit.")
     write_xml(OUT_XML["objects"], "Objects", o,

@@ -19,7 +19,8 @@ IMG = os.path.join(ROOT, "client", "src", "kabam", "rotmg", "assets", "custom", 
 XML = os.path.join(ROOT, "source", "Shared", "resources", "xml", "custom")
 S = 4
 SHEETS = {"iceTomb8x8": ("IceTomb8x8.png", 8), "iceTomb16x16": ("IceTomb16x16.png", 16),
-          "iceTombChars16x16": ("IceTombChars16x16.png", 16), "iceTombChars32x32": ("IceTombChars32x32.png", 32)}
+          "iceTomb48x48": ("IceTomb48x48.png", 48), "iceTombChars48x48": ("IceTombChars48x48.png", 48),
+          "iceTombChars80x80": ("IceTombChars80x80.png", 80)}
 sheets = {k: (Image.open(os.path.join(IMG, f)).convert("RGBA"), n) for k, (f, n) in SHEETS.items()}
 
 

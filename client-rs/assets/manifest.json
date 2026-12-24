@@ -1346,6 +1346,18 @@
    "h": 16
   },
   {
+   "name": "iceTombShots32x32",
+   "file": "kabam/rotmg/assets/custom/images/IceTombShots32x32.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "iceTomb48x48",
+   "file": "kabam/rotmg/assets/custom/images/IceTomb48x48.png",
+   "w": 48,
+   "h": 48
+  },
+  {
    "name": "duat8x8",
    "file": "kabam/rotmg/assets/custom/images/Duat8x8.png",
    "w": 8,
@@ -3894,23 +3906,23 @@
    "dir": "right"
   },
   {
-   "name": "iceTombChars16x16",
-   "file": "kabam/rotmg/assets/custom/images/IceTombChars16x16.png",
+   "name": "iceTombChars48x48",
+   "file": "kabam/rotmg/assets/custom/images/IceTombChars48x48.png",
    "mask": null,
-   "w": 16,
-   "h": 16,
-   "sheet_w": 112,
-   "sheet_h": 16,
+   "w": 48,
+   "h": 48,
+   "sheet_w": 336,
+   "sheet_h": 48,
    "dir": "right"
   },
   {
-   "name": "iceTombChars32x32",
-   "file": "kabam/rotmg/assets/custom/images/IceTombChars32x32.png",
+   "name": "iceTombChars80x80",
+   "file": "kabam/rotmg/assets/custom/images/IceTombChars80x80.png",
    "mask": null,
-   "w": 32,
-   "h": 32,
-   "sheet_w": 224,
-   "sheet_h": 32,
+   "w": 80,
+   "h": 80,
+   "sheet_w": 560,
+   "sheet_h": 80,
    "dir": "right"
   },
   {
