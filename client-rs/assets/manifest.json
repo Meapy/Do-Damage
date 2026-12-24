@@ -3786,26 +3786,6 @@
    "dir": "down"
   },
   {
-   "name": "realm2Chars8x8",
-   "file": "kabam/rotmg/assets/custom/images/Realm2Chars8x8.png",
-   "mask": null,
-   "w": 8,
-   "h": 8,
-   "sheet_w": 56,
-   "sheet_h": 8,
-   "dir": "right"
-  },
-  {
-   "name": "realm2Chars16x16",
-   "file": "kabam/rotmg/assets/custom/images/Realm2Chars16x16.png",
-   "mask": null,
-   "w": 16,
-   "h": 16,
-   "sheet_w": 112,
-   "sheet_h": 16,
-   "dir": "right"
-  },
-  {
    "name": "realm2Chars32x32",
    "file": "kabam/rotmg/assets/custom/images/Realm2Chars32x32.png",
    "mask": null,
@@ -3813,6 +3793,26 @@
    "h": 32,
    "sheet_w": 224,
    "sheet_h": 32,
+   "dir": "right"
+  },
+  {
+   "name": "realm2Chars48x48",
+   "file": "kabam/rotmg/assets/custom/images/Realm2Chars48x48.png",
+   "mask": null,
+   "w": 48,
+   "h": 48,
+   "sheet_w": 336,
+   "sheet_h": 48,
+   "dir": "right"
+  },
+  {
+   "name": "realm2Chars80x80",
+   "file": "kabam/rotmg/assets/custom/images/Realm2Chars80x80.png",
+   "mask": null,
+   "w": 80,
+   "h": 80,
+   "sheet_w": 560,
+   "sheet_h": 80,
    "dir": "right"
   },
   {

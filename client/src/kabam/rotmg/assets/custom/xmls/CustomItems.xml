@@ -4682,10 +4682,10 @@
 	<Object type="0x8e40" id="Blight Mother Ally Summon">
 		<Class>Character</Class>
 		<AnimatedTexture>
-			<File>realm2Chars16x16</File>
-			<Index>60</Index>
+			<File>realm2Chars80x80</File>
+			<Index>3</Index>
 		</AnimatedTexture>
-		<Size>90</Size>
+		<Size>18</Size>
 		<Projectile id="0">
 			<ObjectId>Realm Blight Spore</ObjectId>
 			<Speed>90</Speed>
@@ -4699,10 +4699,10 @@
 	<Object type="0x8e41" id="Blight Mother Ally Forged Summon">
 		<Class>Character</Class>
 		<AnimatedTexture>
-			<File>realm2Chars16x16</File>
-			<Index>60</Index>
+			<File>realm2Chars80x80</File>
+			<Index>3</Index>
 		</AnimatedTexture>
-		<Size>90</Size>
+		<Size>18</Size>
 		<Projectile id="0">
 			<ObjectId>Realm Blight Spore</ObjectId>
 			<Speed>90</Speed>
@@ -4716,10 +4716,10 @@
 	<Object type="0x8e42" id="Blight Mother Ally Forged Bond Summon">
 		<Class>Character</Class>
 		<AnimatedTexture>
-			<File>realm2Chars16x16</File>
-			<Index>60</Index>
+			<File>realm2Chars80x80</File>
+			<Index>3</Index>
 		</AnimatedTexture>
-		<Size>90</Size>
+		<Size>18</Size>
 		<Projectile id="0">
 			<ObjectId>Realm Blight Spore</ObjectId>
 			<Speed>90</Speed>

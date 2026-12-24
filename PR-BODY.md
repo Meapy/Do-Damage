@@ -1,4 +1,4 @@
-Release 2.7.9: the Crucible goes on to ten floors, with five new champions, and the Key & Pet Storage takes Vials, Oryx's incantations and runes. Deploys the world server, the account server and the client; nobody is disconnected.
+Release 2.7.9: the Crucible goes on to ten floors, with five new champions, the Ice Tomb and 98 of Realm 2's monsters are redrawn, and the Key & Pet Storage takes Vials, Oryx's incantations and runes. Deploys the world server, the account server and the client; nobody is disconnected.
 
 ## For players
 
@@ -16,6 +16,9 @@ Release 2.7.9: the Crucible goes on to ten floors, with five new champions, and 
 
 ### The Ice Tomb
 - **Redrawn from the door to the thrones:** Kaldrun stands in the glacier's own plate, Ysolde wears the northern lights and turns to an eclipse at half health, and Hrimgar's armour shatters off a frozen heart. The three Seal Keepers, nine monsters and the serpent under the ice, the relics, the seals and their lanterns, the coffins that crack as you come near, the thrones and the gate are all new, and the fourteen kinds of shot are bigger drawings that move. The pets match. Nothing in the fights changed.
+
+### Realm 2
+- **98 monsters redrawn:** the smaller monsters of all its lands and camps, the six newer gods of the Godlands with Loki's illusions and Fenrir's pups, and the Gilded Thief, Starborn Colossus, Blight Mother and Rime Herald with everything they bring. They were 8 or 16 pixels a side, many of them recolours of other monsters. Each is now its own drawing at 48 or 80, with its own strike. The smallest stand a little bigger so the detail shows; what hits them, and what they do, is the same. The pets and the Blight Mother's allies that look like them match.
 
 ### Your vault
 - **Key & Pet Storage takes more:** what unlocks the way to a dungeon now goes in with your keys: the Vial of Pure Darkness, Oryx's incantations (the Inferno's and Elysium's among them) and the Sword, Shield and Helmet Runes. It holds as many of each as it does of each key, and "Store all" takes them too.
@@ -53,6 +56,12 @@ Release 2.7.9: the Crucible goes on to ten floors, with five new champions, and 
 - **Redeploy:** client and world server together (sizes are the server's, sheets the client's). Nobody is disconnected by the deploy; no Redis data.
 - **Not done:** the floors and walls are the 8x8 ones they were.
 
+### Realm 2's smaller monsters, gods and event bosses redrawn
+- **What and why:** asked for by the owner. Every monster of `Realm2Objects.xml` that was drawn at 8x8 or 16x16 (98 of them) is now at 48x48, or 80x80 for the gods and the four event bosses, drawn with the Crucible's `forge.py`. Compared object by object with before, only pictures, `Size` and the big quests' `RollSize` changed: health, damage, shots, behaviours and type numbers are untouched. The old 8x8 ones stand somewhat taller than before; hit areas don't depend on `Size`.
+- **Files:** new `tools/realm2/drawn/` (`kit.py` the shared body parts, `lands1.py` to `lands3.py`, `camps.py`, `gods.py`, `events.py`); `adapt.py` and `adapted.py` (the recolours) are gone, and the pixel maps in `art.py` and `camps_art.py` they replace. `tools/build_realm2.py`, `tools/gen_rs_manifest.py`. Regenerated: both copies of `Realm2Objects.xml`, the pets' and `CustomItems.xml` entries that borrow these pictures, `manifest.json`. `Realm2Chars8x8.png` and `Realm2Chars16x16.png` are replaced by `Realm2Chars48x48.png` and `Realm2Chars80x80.png`.
+- **Redeploy:** client and world server together (sizes are the server's, sheets the client's). Nobody is disconnected by the deploy; no Redis data.
+- **Not done:** the 69 at 32x32 (the lands' and camps' bosses, and the newest lands), the shots, scenery and grounds, and the original game's own realm monsters.
+
 ### Vials, incantations and runes in the Key & Pet Storage
 - What and why: asked for by the owner. A consumable whose effect is `ChangeObject` (it opens a locked portal, or lights a monument) now counts as a key, next to those that make a portal. In `KeyPetStore.KindOf` and the client's `keypets.rs` `half_of`, which must agree; `KeyPetStorage.cs` says so when it refuses something else.
 - World server and client redeploy; nobody is disconnected. With only one side new, these items just can't be stored or aren't shown. No Redis changes: they're kept in `keyPets.<account>` like any key.
@@ -65,3 +74,4 @@ Release 2.7.9: the Crucible goes on to ten floors, with five new champions, and 
 - Not checked: how hard the new floors are for real players, alone or in a group; the five white bags, the new pets, and Mirabel's "House Broken" in game. Nobody has judged the music by ear before this was written.
 - `KeyPetStoreTests` names nine of these items as keys, from the game's own data. The client's storage tests pass, the world server builds without warnings, and the wiki's vault page was built. Not tried in game.
 - Ice Tomb: the regenerated XML compared with the old, object by object: only textures, animations and sizes differ (`RollSize` came after). All 1,041 server tests and the client tests pass; the site and the wiki build. In game on a test server: the three keepers with their monsters and seals, the coffins, the Heart, and the Court frozen, awake and in its second forms with their shots and relics. The Sealed Door's gate and lanterns and the thrones were only checked as drawings.
+- Realm 2's redrawn monsters: the regenerated XML compared with the old, object by object: only pictures and sizes differ. All 1,041 server tests and the client tests pass; the site and the wiki build. In game on a test server: about 40 of the 98 spawned in Realm 2, all the gods and the four event bosses among them, no errors in the world server's log. The rest were judged from their drawings, not in game; the matching pets weren't looked at in game.

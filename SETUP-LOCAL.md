@@ -1904,7 +1904,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `client-rs/app/sounds/lute/`, built into the client and pitched to the song there;
   the beat under our own Bard, notes heard as pressed, fuller with each Perfect note in a row.
 - **The newer Godlands gods** (2026-12-03; `logic/db/BehaviorDb.Godlands.cs`, drawn and written by
-  `tools/build_realm2.py` with the realm events' monsters: `tools/realm2/art.py`, flag `o` for the
+  `tools/build_realm2.py` with the realm events' monsters: `tools/realm2/drawn/gods.py`, flag `o` for the
   group Gods, `OWN_SOUNDS`): five gods from the old myths in RealmManager's Mountains table, at
   5.5% each beside the older gods' 6.5%, each spawning alone. Loki (id `Trickster Loki`, as
   `Loki` is a player skin) picks a random trick every few seconds, one of them a backfire that
@@ -2156,6 +2156,14 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   all from a Megalodon, `Player.Frozen`, and Slowed 2 s on all; 360 / 620 within 3.25, 55 HP).
   An untiered scepter or spell takes the top tier's look and its Activate's `color`. World server
   and client together (the cues, walls and items' icons are the client's).
+- **Realm 2's smaller monsters redrawn** (2026-12-24; `tools/realm2/drawn/`, `tools/build_realm2.py`,
+  `custom/Realm2Objects.xml`): the 98 that were 8x8 or 16x16 are at 48x48 (`realm2Chars48x48`), the
+  gods and the Gilded Thief, Starborn Colossus, Blight Mother and Rime Herald at 80x80
+  (`realm2Chars80x80`), each a function of its pose in `lands1.py` to `lands3.py`, `camps.py`,
+  `gods.py` or `events.py`, on the body parts of `kit.py`. The lands' and camps' bosses are still
+  32x32 (`lands32*.py`, `camps32.py`, `guards32.py`, `big.py`). The pets and allies that borrow a picture are pointed at it by the
+  builder's `LOOKALIKES`, with a `Size` of their own there. Running the builder also rewrites the
+  models and `types.json` with LF endings: check `git diff --ignore-cr-at-eol` before staging those.
 - **The Ice Tomb redrawn** (2026-12-24; `tools/ice_tomb/court.py`, `dead.py`, `props.py`,
   `shots.py`, `tools/build_ice_tomb.py`, `custom/IceTomb*.xml`): the Court and the Seal Keepers at
   80x80, monsters, relics and scenery at 48x48, shots at 32x32 with three frames, all drawn with
@@ -2960,7 +2968,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   stands, each `TransformOnDeath` into a Herald's Dead; it raises them again 20 s after they fall
   (or 30 s on); below 30% a whiteout, then it stalks and charges under `Starfall` hail. Its land,
   the Frozen Barrow (`frost`), has Barrow Mummies (with Ice Mites), Rime Wraiths and Frostfang
-  Wolves, adapted from the Ice Tomb's art (`tools/realm2/adapted.py`), and quests the Barrow
+  Wolves (`tools/realm2/drawn/lands3.py`, the Ice Tomb's own dead), and quests the Barrow
   Colossus and Frostfang Packmother (Ice Cave Portal, 0.3); it drops the Ice Tomb's Frozen Wand,
   Arctic Bow and Tome of Frigid Protection (0.4%). Admins: `/realmevent <word> [here] [empowered]` starts one of the realm's events nearby (with `here`, 8 tiles east of you;
   with `empowered`, Empowered), `/realm2 next <land> [empowered]` brings that land next.
@@ -3909,7 +3917,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     tab (`forge/imprints.rs`): the colour tabs 94 units under its header (clear of the Enchanter's
     picture), the list centred between them and the price when it all fits; `hud::draw_imprint_marks`
     draws each mark as its colour filling a gold frame on whole pixels.
-  - *Art* (`tools/realm2/adapt.py`, `adapted.py`, `art.py`'s `MOBS16`): 42 monsters redrawn 16 by 16,
+  - *Art* (replaced 2026-12-24 by `tools/realm2/drawn/`, above): 42 monsters redrawn 16 by 16,
     most adapted from the game's own art (a base monster's seven frames recoloured into the land's
     palette by brightness, rule by rule: `adapted.ADAPTED` names each base), seven drawn new in
     `art.py` where a recolour stayed too close to its original: the Shard Walker and Hypercube Warden
