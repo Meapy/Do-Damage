@@ -2512,13 +2512,16 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     position), `<Lit/>` (bright on a darkened floor), `<Animation>` and `<Afterimage>` on a shot's object
     (it plays its frames, and leaves fading copies of itself), `<Restless/>` (a character that moves while standing). Older clients
     draw all of it plainly.
-  - **What floors VI to X sound like:** `tools/crucible/boss_sound.py [name]` writes each champion's
+  - **What the champions sound like:** `tools/crucible/boss_sound.py [name]` writes each champion's
     music (`web/music/crucible_<name>.mp3`), sounds and wordless voice (`web/sfx/crucible/`) from
     `sound_<name>.py` and `boss_voice.py`, all with the instruments in `synth.py` (needs numpy, scipy
     and ffmpeg). The world plays the track as the champion comes (`CrucibleRules.Music`,
     `SwitchMusic`) and the tower's once they fall; the client fades between tracks (`audio.rs`) and
     picks sounds by effect, cue and spoken line (`bosssound.rs`, whose test wants every file used and
-    every sound there). Older clients hear the music and their hit and death sounds.
+    every sound there). Older clients hear the music and their hit and death sounds. The upper five's
+    sounds go with effects of their own; the first five's come from `ChampionSounds.cs` (a `ShowEffect`
+    that shows nothing, look 137): `.Heard(strikes, warns)` on a `CrucibleFloor`, `heard:` on a
+    `Starfall` or `LeapStrike`, or a `ChampionSound` in a state.
     `/crucible up` (admins) walks you up every way, to test a whole climb.
   - **VI, Tavrex** (`BehaviorDb.CrucibleUpper.cs`, `behaviors/Stormspire.cs`): `BaitedBolts` (a ground
     mark that follows its target, `ShowEffect` GroundMark with pos2.y -10, then an ordinary one),
@@ -2570,7 +2573,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   `tools/build_crucible.py` (the map, `CrucibleGrounds.xml` and `CrucibleObjects.xml` in both
   copies, the sheets `Crucible8x8`, `Crucible16x16`, `Crucible32x32`, `CrucibleChars16x16`;
   art in `tools/crucible/small.py`, the champions' in `first.py`, type numbers kept in `tools/crucible/types.json`,
-  0xC600-0xC73F) and `tools/crucible/sound.py` (the music; needs numpy). Rules in
+  0xC600-0xC73F) and `tools/crucible/sound.py` (the tower's music, between the fights; needs numpy). Rules in
   `Shared/crucible/CrucibleRules.cs`: open at Arena round 50 (`DbAccount.arenaBest`, kept as rounds
   begin and filled once from every season's leaderboard) or a Gilded pass, admins always; one climb
   a UTC day, two Gilded (`crucibleDay`, `crucibleClimbs`, spent as a climb begins). The world

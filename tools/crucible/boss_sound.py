@@ -1,4 +1,4 @@
-"""The upper champions' music and sounds, each made by its own module (sound_<name>.py) with the
+"""The champions' music and sounds, each made by its own module (sound_<name>.py) with the
 instruments in synth.py:
 
     python tools/crucible/boss_sound.py [name ...]
@@ -16,7 +16,7 @@ import synth  # noqa: E402
 from boss_voice import voices_of  # noqa: E402
 
 WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "source", "Shared", "resources", "web")
-NAMES = ["tavrex", "nocthul", "ouroveth", "mirabel", "caedryn"]
+NAMES = ["ferrogrim", "nerissa", "pyrrhax", "chronarch", "vaelith", "tavrex", "nocthul", "ouroveth", "mirabel", "caedryn"]
 
 
 def make(name):

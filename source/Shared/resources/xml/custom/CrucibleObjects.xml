@@ -851,8 +851,8 @@
 				<Index>1</Index>
 			</AnimatedTexture>
 		</AltTexture>
-		<HitSound>monster/golems_hit</HitSound>
-		<DeathSound>monster/golems_death</DeathSound>
+		<HitSound>crucible/ferrogrim_hit</HitSound>
+		<DeathSound>crucible/ferrogrim_death</DeathSound>
 		<Size>52</Size>
 		<MaxHitPoints>150000</MaxHitPoints>
 		<Defense>60</Defense>
@@ -934,8 +934,8 @@
 				<Index>3</Index>
 			</AnimatedTexture>
 		</AltTexture>
-		<HitSound>monster/snake_queen_hit</HitSound>
-		<DeathSound>monster/snake_queen_death</DeathSound>
+		<HitSound>crucible/nerissa_hit</HitSound>
+		<DeathSound>crucible/nerissa_death</DeathSound>
 		<Size>52</Size>
 		<MaxHitPoints>180000</MaxHitPoints>
 		<Defense>50</Defense>
@@ -1030,8 +1030,8 @@
 				<Index>5</Index>
 			</AnimatedTexture>
 		</AltTexture>
-		<HitSound>monster/demons_hit</HitSound>
-		<DeathSound>monster/demons_death</DeathSound>
+		<HitSound>crucible/pyrrhax_hit</HitSound>
+		<DeathSound>crucible/pyrrhax_death</DeathSound>
 		<Size>55</Size>
 		<MaxHitPoints>210000</MaxHitPoints>
 		<Defense>70</Defense>
@@ -1121,8 +1121,8 @@
 				<Index>7</Index>
 			</AnimatedTexture>
 		</AltTexture>
-		<HitSound>monster/golems_hit</HitSound>
-		<DeathSound>monster/golems_death</DeathSound>
+		<HitSound>crucible/chronarch_hit</HitSound>
+		<DeathSound>crucible/chronarch_death</DeathSound>
 		<Size>53</Size>
 		<MaxHitPoints>240000</MaxHitPoints>
 		<Defense>80</Defense>
@@ -1218,8 +1218,8 @@
 				<Index>10</Index>
 			</AnimatedTexture>
 		</AltTexture>
-		<HitSound>monster/ghost_god_hit</HitSound>
-		<DeathSound>monster/ghost_god_death</DeathSound>
+		<HitSound>crucible/vaelith_hit</HitSound>
+		<DeathSound>crucible/vaelith_death</DeathSound>
 		<Size>60</Size>
 		<MaxHitPoints>340000</MaxHitPoints>
 		<Defense>90</Defense>

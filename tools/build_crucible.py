@@ -714,9 +714,11 @@ CACHES = {
 IMMUNE = ("StunImmune", "ParalyzeImmune", "PetrifyImmune", "SlowedImmune", "DazedImmune")
 # who sounds like whom (existing sounds)
 SOUNDS = {
-    "Ferrogrim, the Iron Warden": "monster/golems_hit", "Nerissa, the Tidecaller": "monster/snake_queen_hit",
-    "Pyrrhax, the Forge Tyrant": "monster/demons_hit", "Chronarch, the Hour Thief": "monster/golems_hit",
-    "Vaelith, the Crucible Sovereign": "monster/ghost_god_hit",
+    "Ferrogrim, the Iron Warden": "crucible/ferrogrim_hit",
+    "Nerissa, the Tidecaller": "crucible/nerissa_hit",
+    "Pyrrhax, the Forge Tyrant": "crucible/pyrrhax_hit",
+    "Chronarch, the Hour Thief": "crucible/chronarch_hit",
+    "Vaelith, the Crucible Sovereign": "crucible/vaelith_hit",
     "Tavrex, the Storm Warden": "crucible/tavrex_hit",
     "Nocthul, the Unlit": "crucible/nocthul_hit",
     "Ouroveth, the Sky-Eater": "crucible/ouroveth_hit",

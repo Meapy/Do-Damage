@@ -11,7 +11,7 @@ Release 2.7.9: the Crucible goes on to ten floors, with five new champions, and 
 - **IX. The Gilded Table, Mirabel, the Last Wager:** she deals three cards, each a gain for you and one for her, and you pick by standing on one. There's a roulette wheel to ride, dice, and a marked card that catches her cheating.
 - **X. The Summit, Caedryn, the First Climber:** he fights with your own class's craft, and dodging it puts him off balance. The tower's other champions come back beside him, there's one last stair to run while it falls away, and the sun comes up as you win.
 - **Something to keep from each:** a Life or Mana potion for certain; a white bag, Tavrex's Conductor (Sorcerer), Nocthul's Brush (Ninja), Ouroveth's Fang (Summoner), Mirabel's Marked Deck (Trickster) and The First Climber's Band (a ring for any class); and a pet, Lil' Tavrex, Nocthul, Ouroveth, Mirabel and Caedryn.
-- **Heard as well as seen:** each new champion has music of their own, sounds for what they do, and a wordless voice as they speak.
+- **Heard as well as seen:** all ten champions, the first five too, have music of their own, sounds for what they do, and a wordless voice as they speak. Ferrogrim marches to anvils, Nerissa sings, Pyrrhax has drums and shouting, Chronarch a clockwork fugue that's played backwards when he turns time back, and Vaelith a great organ that brings back the tune of each champion she calls up. You can hear the tide draw back, the hours about to strike and the gates coming up.
 - **The first five champions, redrawn:** Ferrogrim is a walking castle with a furnace behind its gate, Nerissa rides her own wave, Pyrrhax carries a white-hot cleaver, Chronarch has a tower's clock turning behind him, and Vaelith has six wings of fire. Each has its other forms redrawn too, and all thirty of their shots are new and animated. Their pets wear the new look.
 
 ### Your vault
@@ -36,6 +36,12 @@ Release 2.7.9: the Crucible goes on to ten floors, with five new champions, and 
 - Every champion already dropped its Lil' pet (1 in 200): a test now holds all ten to it.
 - Client and world server redeploy; nobody is disconnected. Older clients keep the old look.
 
+### Music, sounds and voices for the first five champions
+- What and why: asked for by the owner, so that floors I to V are heard as VI to X are. Five pieces of music (80 to 103 s, each a loop), 33 sounds, 20 lines of voice and a hit and a death each: about 12 MB of MP3s, made in code (`tools/crucible/sound_<name>.py`, `boss_voice.py`, `synth.py`) by `tools/crucible/boss_sound.py`. The tower's own theme now plays between fights.
+- Server: these five fight with moving floors and marks that other places use, so the server says when something's heard: `ChampionSounds.cs` sends a `ShowEffect` that shows nothing (look 137). A `CrucibleFloor` tells its own beats (`Heard`), so a sound can't drift from its wave or bell; `Starfall` and `LeapStrike` take one for their landing. No fight changed. `CrucibleRules.Music` names the tracks, and `CrucibleObjects.xml` (both copies, from `tools/build_crucible.py`) the hit and death sounds.
+- Client: `bosssound.rs` (look 137, cues 1 to 28, five more voices).
+- World server, account server and client redeploy; nobody is disconnected. Older clients hear the music and the hit and death sounds, and ignore the rest.
+
 ### Vials, incantations and runes in the Key & Pet Storage
 - What and why: asked for by the owner. A consumable whose effect is `ChangeObject` (it opens a locked portal, or lights a monument) now counts as a key, next to those that make a portal. In `KeyPetStore.KindOf` and the client's `keypets.rs` `half_of`, which must agree; `KeyPetStorage.cs` says so when it refuses something else.
 - World server and client redeploy; nobody is disconnected. With only one side new, these items just can't be stored or aren't shown. No Redis changes: they're kept in `keyPets.<account>` like any key.
@@ -44,5 +50,6 @@ Release 2.7.9: the Crucible goes on to ten floors, with five new champions, and 
 
 - The Crucible: a whole climb on an isolated stack, floor I to X, walking every way up and ending in victory (champions beaten with admin commands), then all five new fights with sound on, no errors in the world server's log. All server tests (1,040) and client tests pass, the browser client compiles, the wiki was built. Every sound the client names has its file, and every floor its music (tests).
 - The redrawn champions: floors I to V on an isolated stack, each champion and its shots seen in its fight, no errors in the world server's log.
+- The first five's music and sounds: floors I to V on an isolated stack with sound on, every phase of each fight; the client's log shows each track, cue, sound and voice as its moment came, no errors in the world server's log.
 - Not checked: how hard the new floors are for real players, alone or in a group; the five white bags, the new pets, and Mirabel's "House Broken" in game. Nobody has judged the music by ear before this was written.
 - `KeyPetStoreTests` names nine of these items as keys, from the game's own data. The client's storage tests pass, the world server builds without warnings, and the wiki's vault page was built. Not tried in game.

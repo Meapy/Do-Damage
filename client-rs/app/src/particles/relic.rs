@@ -290,6 +290,10 @@ pub mod look {
     /// Caedryn's crafts, the relics and memories he calls up, and the First Climber's Band
     /// (`Summit.cs`; drawn by `summit.rs`).
     pub const SUMMIT: u8 = 136;
+    /// The Crucible's first five champions heard, with nothing to see (`ChampionSounds.cs`;
+    /// `bosssound.rs`).
+    pub const HEARD: u8 = 137;
+    /// (the last that's drawn)
     pub const LAST: u8 = 136;
 }
 

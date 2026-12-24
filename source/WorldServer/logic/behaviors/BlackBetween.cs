@@ -166,13 +166,15 @@ namespace WorldServer.logic.behaviors
         private readonly bool _lightning;
         private readonly int _style;
         private readonly bool _twoTone;
+        private readonly byte _heard;
 
         public Starfall(Area area, double extent, double radius, int damage, Cooldown coolDown = new Cooldown(), int perVolley = 1,
             uint color = 0xFFFF3030, ConditionEffectIndex effect = 0, int effectMs = 0, string[] origins = null,
             int fillMs = Strike.ThrowMs, int coolDownOffset = 0, uint throwColor = 0, bool lightning = false, int style = 0,
-            bool twoTone = false)
+            bool twoTone = false, byte heard = 0)
         {
             _twoTone = twoTone;
+            _heard = heard;
             _lightning = lightning;
             _style = style;
             _throwColor = throwColor == 0 ? color : throwColor;
@@ -264,6 +266,8 @@ namespace WorldServer.logic.behaviors
                 if (_lightning && host.World == world)
                     Strike.Bolt(host, at, _color);
                 Strike.Land(world, host, at, _radius, _damage, color, _effect, _effectMs);
+                if (host.World == world)
+                    ChampionSounds.Play(world, host.Id, at, _heard);
             });
         }
     }
@@ -1165,7 +1169,7 @@ namespace WorldServer.logic.behaviors
     // With an `echo` (an object that looks just like him), a second mark goes down on another
     // player (alone: across the arena from the first), the echo leaps to one and he to the other,
     // which at random, so no one can tell which is him; the echo then strikes and is gone (its own
-    // behaviour).
+    // behaviour). `heard`: what his landing sounds like (ChampionSounds).
     internal class LeapStrike : Behavior
     {
         private readonly double _range;
@@ -1177,11 +1181,13 @@ namespace WorldServer.logic.behaviors
         private readonly int _ring;
 
         private readonly string _echo;
+        private readonly byte _heard;
 
         public LeapStrike(double range, double radius, int damage, int fillMs, Cooldown coolDown, int projectile, int ring = 12,
-            string echo = null)
+            string echo = null, byte heard = 0)
         {
             _echo = echo;
+            _heard = heard;
             _range = range;
             _radius = radius;
             _damage = damage;
@@ -1263,6 +1269,7 @@ namespace WorldServer.logic.behaviors
             {
                 Strike.Land(world, owner, at, _radius, _damage, 0xFFFFD24A, ConditionEffectIndex.ArmorBroken, 3000);
                 Strike.Fire(who, who == owner ? _projectile : 0, 0, _ring, 2 * Math.PI / _ring);
+                ChampionSounds.Play(world, who.Id, at, _heard);
             }
             // the blast alone once his Cyclone has begun
             if (!CycloneDash.Running(who) && Strike.Walkable(who, at.X, at.Y))

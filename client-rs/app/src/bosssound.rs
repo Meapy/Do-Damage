@@ -1,6 +1,7 @@
-//! What the Crucible's upper champions sound like: which of `sfx/crucible/<name>_<sound>.mp3`
-//! (`tools/crucible/boss_sound.py`) goes with each of their effects (`ShowEffect` 41, looks 132 to
-//! 136: `particles/storm.rs`, `ink.rs`, `wyrm.rs`, `wager.rs`, `summit.rs`), their phases (the cues
+//! What the Crucible's champions sound like: which of `sfx/crucible/<name>_<sound>.mp3`
+//! (`tools/crucible/boss_sound.py`) goes with each of their effects (`ShowEffect` 41: looks 132 to
+//! 136 for the upper five, `particles/storm.rs`, `ink.rs`, `wyrm.rs`, `wager.rs`, `summit.rs`; look
+//! 137, only heard, for the first five, `ChampionSounds.cs`), their phases (the cues to 28 and
 //! from 64) and the lines they speak. Their music comes from the server (`CrucibleWorld`,
 //! `SwitchMusic`).
 
@@ -10,6 +11,25 @@ use crate::particles::relic::look;
 /// again with none as they end.
 pub fn effect(look: u8, kind: u16, told: i32, out: f64, ms: i32) -> Option<(&'static str, f32)> {
     Some(match (look, kind) {
+        (look::HEARD, 10) => ("ferrogrim_slam", 0.9),
+        (look::HEARD, 11) => ("ferrogrim_charge", 0.9),
+        (look::HEARD, 12) => ("ferrogrim_wall", 0.7),
+        (look::HEARD, 13) => ("ferrogrim_blades", 0.5),
+        (look::HEARD, 14) => ("ferrogrim_gates", 1.0),
+        (look::HEARD, 20) => ("nerissa_draw", 0.7),
+        (look::HEARD, 21) => ("nerissa_wave", 0.8),
+        (look::HEARD, 22) => ("nerissa_whirl", 0.55),
+        (look::HEARD, 23) => ("nerissa_flood", 1.0),
+        (look::HEARD, 30) => ("pyrrhax_meteor", 0.65),
+        (look::HEARD, 31) => ("pyrrhax_crack", 0.8),
+        (look::HEARD, 32) => ("pyrrhax_quake", 1.0),
+        (look::HEARD, 33) => ("pyrrhax_pour", 0.9),
+        (look::HEARD, 40) => ("chronarch_ticking", 0.7),
+        (look::HEARD, 41) => ("chronarch_bell", 0.8),
+        (look::HEARD, 42) => ("chronarch_blink", 0.9),
+        (look::HEARD, 43) => ("chronarch_hands", 0.45),
+        (look::HEARD, 50) => ("vaelith_judgment", 0.75),
+        (look::HEARD, 51) => ("vaelith_flame", 0.5),
         (look::STORM, 0) => ("tavrex_bolt", 0.8),
         (look::STORM, 1) => ("tavrex_charge", 0.8),
         (look::STORM, 2) => ("tavrex_overload", 1.0),
@@ -58,6 +78,22 @@ pub fn effect(look: u8, kind: u16, told: i32, out: f64, ms: i32) -> Option<(&'st
 /// A phase begun.
 pub fn cue(cue: u8) -> Option<&'static str> {
     Some(match cue {
+        // (the gates are heard rising, the sea too)
+        2 | 6 => return None,
+        1 | 3 | 18 => "ferrogrim_cue",
+        4 | 24 => "ferrogrim_tempest",
+        5 | 7 | 19 => "nerissa_cue",
+        8 | 25 => "nerissa_maelstrom",
+        9..=11 | 20 => "pyrrhax_cue",
+        12 | 26 => "pyrrhax_molten",
+        13 | 15 | 21 => "chronarch_cue",
+        14 => "chronarch_midnight",
+        16 => "chronarch_reversal",
+        27 => "chronarch_zero",
+        17 => "vaelith_cue",
+        22 => "vaelith_breaks",
+        23 => "vaelith_unbound",
+        28 => "vaelith_aria",
         // (told by an effect of their own)
         69 | 75 | 81 | 82 | 87 | 88 | 94 => return None,
         64..=68 => "tavrex_cue",
@@ -71,9 +107,11 @@ pub fn cue(cue: u8) -> Option<&'static str> {
     })
 }
 
+const WHO: [&str; 10] = ["Ferrogrim", "Nerissa", "Pyrrhax", "Chronarch", "Vaelith", "Tavrex", "Nocthul", "Ouroveth", "Mirabel", "Caedryn"];
+
 /// One of them speaking (`tools/crucible/boss_voice.py`): the longer the line, the longer it takes.
 pub fn voice(name: &str, line: &str) -> Option<String> {
-    let who = ["Tavrex", "Nocthul", "Ouroveth", "Mirabel", "Caedryn"].into_iter().find(|w| name.trim_start_matches('#').starts_with(&format!("{w}, ")))?;
+    let who = WHO.into_iter().find(|w| name.trim_start_matches('#').starts_with(&format!("{w}, ")))?;
     let n = match line.chars().count() {
         0..=28 => 1,
         29..=48 => 2,
@@ -86,8 +124,8 @@ pub fn voice(name: &str, line: &str) -> Option<String> {
 /// Everything one of them (`tavrex`) can be heard doing, to have it in before the fight.
 pub fn all(who: &str) -> std::collections::BTreeSet<String> {
     let mut named = std::collections::BTreeSet::new();
-    for look in [look::STORM, look::INK, look::WYRM, look::WAGER, look::SUMMIT] {
-        for kind in 0..24 {
+    for look in [look::HEARD, look::STORM, look::INK, look::WYRM, look::WAGER, look::SUMMIT] {
+        for kind in 0..64 {
             for told in 0..5 {
                 for ms in [0, 500] {
                     named.extend(effect(look, kind, told, 4.0, ms).map(|s| s.0.to_owned()));
@@ -97,7 +135,9 @@ pub fn all(who: &str) -> std::collections::BTreeSet<String> {
     }
     named.extend((0..=255).filter_map(cue).map(str::to_owned));
     named.extend(["hit", "death", "voice1", "voice2", "voice3", "voice4"].map(|s| format!("{who}_{s}")));
-    named.retain(|s| s.starts_with(who));
+    // (Vaelith calls up the four before her, and they're heard again)
+    let echoes = ["ferrogrim_cue", "ferrogrim_blades", "nerissa_cue", "nerissa_draw", "nerissa_wave", "pyrrhax_cue", "pyrrhax_crack", "chronarch_cue", "chronarch_hands"];
+    named.retain(|s| s.starts_with(who) || who == "vaelith" && echoes.contains(&s.as_str()));
     named
 }
 
@@ -109,7 +149,7 @@ mod tests {
     #[test]
     fn every_sound_is_there() {
         let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../source/Shared/resources/web/sfx/crucible");
-        let named: std::collections::BTreeSet<String> = ["tavrex", "nocthul", "ouroveth", "mirabel", "caedryn"].iter().flat_map(|who| all(who)).collect();
+        let named: std::collections::BTreeSet<String> = WHO.iter().flat_map(|who| all(&who.to_lowercase())).collect();
         let there: std::collections::BTreeSet<String> = std::fs::read_dir(dir)
             .unwrap()
             .filter_map(|f| f.ok()?.path().file_stem()?.to_str().map(str::to_owned))
@@ -122,6 +162,7 @@ mod tests {
         assert_eq!(voice("#Mirabel, the Last Wager", "Ante up.").as_deref(), Some("mirabel_voice1"));
         assert_eq!(voice("#Caedryn, the First Climber", &"a".repeat(90)).as_deref(), Some("caedryn_voice4"));
         assert_eq!(voice("Mirabel", "hello"), None); // a player's name
-        assert_eq!(voice("#Ferrogrim, the Iron Warden", "hello"), None);
+        assert_eq!(voice("#Ferrogrim, the Iron Warden", "Stand aside!").as_deref(), Some("ferrogrim_voice1"));
+        assert_eq!(voice("#Iron Sentinel, of the Bastion", "hello"), None);
     }
 }

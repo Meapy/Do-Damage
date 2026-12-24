@@ -1,4 +1,4 @@
-"""The instruments and the desk that the upper champions' music and sounds are made with (no samples:
+"""The instruments and the desk that the champions' music and sounds are made with (no samples:
 everything here is worked out from sines, saws, noise and a plucked string).
 
 `Song` is a loop: whatever is placed past its end comes round to its start, its hall included, so
@@ -569,3 +569,103 @@ def speak(words, m, rate=5.0, size=1.0, whisper=0.0, lilt=2.0, drop=4.0, rough=0
     for k, (g, q) in enumerate(((1, 5), (.7, 7), (.3, 8))):
         out += g * sweep(src, curve([(at, SAID[v][k] * size) for at, v in marks], n), q, 128)
     return (out * low(np.clip(curve(loud, n), 0, 1), 30, 1) + hiss) * .8
+
+
+# ---- more to play, for the first five ----
+
+@functools.lru_cache(2048)
+def organ(m, secs, stops=((.5, .5), (1, 1), (2, .7), (3, .25), (4, .45), (6, .12), (8, .25)), breath=.03, release=.12):
+    """Pipes: a rank to every (times the note, how loud), each a hair off the rest, wind in them all."""
+    n = len(T(secs))
+    out = np.zeros(n)
+    f = hz(m)
+    for k, (q, a) in enumerate(stops):
+        if f * q > 9000:
+            continue
+        w = f * q * (1 + .0011 * ((k * 7) % 5 - 2))
+        out += a * (sine(w, n, .13 * k) + .3 * sine(w * 2, n, .21 * k) + .12 * sine(w * 3, n, .05 * k))
+    out += breath * band(rng.standard_normal(n), max(200, f), max(900, f * 5))
+    out += .25 * band(rng.standard_normal(n), 900, 4000) * fall(n, .012)   # the pallets opening
+    return out * shape(n, .022, release) * .16
+
+
+@functools.lru_cache(2048)
+def harpsichord(m, secs):
+    """Plucked by a quill, near the end of the string; the jack falls back as the key's let go."""
+    n = len(T(secs))
+    x = pluck(m, secs, 1.0, .9972, .06) * .8 + .5 * np.pad(pluck(m + 12, max(.05, secs - .004), 1.0, .996, .08), (n - len(T(max(.05, secs - .004))), 0))
+    x = low(high(x, 140), 3600, 1) + .16 * peak(x, 2900, 1.5) + .55 * sine(hz(m), n) * fall(n, .4) * shape(n, .002)
+    return x * fall(n, .55) * shape(n, .0004, .02) * .7
+
+
+def soprano(m, secs, vowel="ah", slide=None, attack=.09, release=.18, to=None):
+    """One woman singing: straight at first, then the note begins to shake."""
+    n = len(T(secs))
+    t = np.arange(n) / SR
+    f = np.full(n, hz(m))
+    if slide is not None:
+        k = np.clip(t / min(.16, secs / 3), 0, 1)
+        k = k * k * (3 - 2 * k)
+        f = hz(slide) ** (1 - k) * hz(m) ** k
+    shake = np.clip((t - .22) / .4, 0, 1)
+    f = f * (1 + .013 * shake * sine(5.7, n) + .003 * low(rng.standard_normal(n), 5, 1) * 20)
+    x = sum(sine(f * q, n) * a for q, a in ((1, 1), (2, .5), (3, .34), (4, .22), (5, .13), (6, .08), (7, .05)) if hz(m) * q < 12000)
+
+    def said(v):
+        return .55 * low(x, 1100) + sum(a * .8 * peak(x, q, k * .6) for q, a, k in VOWELS[v]) + .35 * peak(x, 3000, 4)
+    out = said(vowel)
+    if to:
+        k = np.clip(t / secs * 1.8 - .5, 0, 1)
+        out = out * (1 - k) + said(to) * k
+    out += .035 * band(rng.standard_normal(n), 1500, 6000)
+    return out * (1 + .12 * shake * sine(5.7, n, .1)) * shape(n, attack, release) * .34
+
+
+def tick(f=2300, body=.012):
+    """A clock's escapement."""
+    n = len(T(.09))
+    x = sine(f, n) * fall(n, body) + .6 * sine(f * 2.7, n) * fall(n, body * .5) + band(rng.standard_normal(n), 1800, 9000) * fall(n, .003)
+    return (x + .5 * np.pad(x, (int(.011 * SR), 0))[:n]) * shape(n, .0002, .02) * .5
+
+
+def surf(secs, top=.55, dark=3800):
+    """A sea: gathering, breaking at `top` of the way along, and running out in foam."""
+    n = len(T(secs))
+    k = np.arange(n) / n
+    e = np.where(k < top, (k / top) ** 2.2, np.exp(-(k - top) / (1 - top) * 3.2))
+    x = sweep(rng.standard_normal(n), 260 + dark * e, .8) + .9 * low(rng.standard_normal(n), 150) * e
+    return (x * e + .35 * high(rng.standard_normal(n), 4200) * np.where(k > top, np.exp(-(k - top) / (1 - top) * 2.2), 0) * .5) * shape(n, .02, secs * .2) * .8
+
+
+def bubbles(secs, per_second=14, lo=250, hi=1100):
+    """Air coming up through something: each a note that rises as it goes."""
+    out = np.zeros(len(T(secs)))
+    for _ in range(max(1, int(secs * per_second))):
+        d = .03 + .07 * rng.random()
+        n = len(T(d))
+        i = int(rng.random() * max(1, len(out) - n))
+        f = lo * (hi / lo) ** rng.random()
+        out[i:i + n] += (sine(f * (1 + 1.1 * np.arange(n) / n), n) * np.hanning(n) * (.3 + .7 * rng.random()))[:len(out) - i]
+    return out * .6
+
+
+def fire(secs, roar=1.0):
+    """A furnace: its breath, and what it spits."""
+    n = len(T(secs))
+    w = 1 + .8 * low(rng.standard_normal(n), 7, 1) * 25
+    return (low(rng.standard_normal(n), 420) * np.clip(w, .1, 3) * roar * .9 + crackle(secs, 34, .004) * .8 + .12 * band(rng.standard_normal(n), 700, 2600)) * .7
+
+
+def chain(secs=.8, links=16):
+    """Iron links running."""
+    parts = [(secs * (i + .6 * rng.random()) / links, .25 + .5 * rng.random(), anvil(1500 + 1900 * rng.random(), .13)) for i in range(links)]
+    return over(*parts)
+
+
+def ringing(x, notes, q=30, wet=.8):
+    """A sound heard inside something hollow that has notes of its own."""
+    return x * (1 - wet * .5) + wet * sum(peak(x, hz(m), q) for m in notes) * 2.2
+
+
+def backwards(x):
+    return x[..., ::-1].copy()

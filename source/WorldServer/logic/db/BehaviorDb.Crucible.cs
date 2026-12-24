@@ -5,6 +5,7 @@ using WorldServer.logic.behaviors;
 using WorldServer.logic.behaviors.doomed;
 using WorldServer.logic.loot;
 using WorldServer.logic.transitions;
+using Heard = WorldServer.logic.behaviors.ChampionSounds;
 
 namespace WorldServer.logic
 {
@@ -64,18 +65,19 @@ namespace WorldServer.logic
                     new State("Idle"),
                     new State("Fight",
                         new ArenaForm(),
-                        new State("Hammerfall", new FloorWave("Molten Grate", G(13.5), 6.5, 3, 80, everyMs: 3000)),
+                        new State("Hammerfall", new FloorWave("Molten Grate", G(13.5), 6.5, 3, 80, everyMs: 3000).Heard(Heard.Wall)),
                         new State("Lockdown",
                             // the drawbridges raised: nobody reaches him on his dais
+                            new ChampionSound(Heard.Gates),
                             new Rampart("Bastion Grate", G(13.5), (dx, dy) => Drawbridge(ArenaForms.Design(dx), ArenaForms.Design(dy))),
                             new SpawnRing("Iron Sentinel", 4, G(14), 45, aroundSpawn: true),
                             new RemoveEntitiesOnExit(20, "Iron Sentinel")
                         ),
-                        new State("Blades", new SweepingArms("Grinding Blade", 2, G(3), G(15.5), 2.2, 22)),
+                        new State("Blades", new SweepingArms("Grinding Blade", 2, G(3), G(15.5), 2.2, 22).Heard(Heard.Blades)),
                         // the whirlwind drags two blades round the star fort, against his spirals
-                        new State("Tempest", new SweepingArms("Grinding Blade", 2, G(4), G(17), 2.2, -22)),
+                        new State("Tempest", new SweepingArms("Grinding Blade", 2, G(4), G(17), 2.2, -22).Heard(Heard.Blades)),
                         // the keep's walls closing in, one at a time, two gates in each
-                        new State("Bastion", new ClosingWalls("Molten Grate", G(9), G(2), G(1.6), 2, 3.2, everyMs: 6500))
+                        new State("Bastion", new ClosingWalls("Molten Grate", G(9), G(2), G(1.6), 2, 3.2, everyMs: 6500).Heard(Heard.Wall))
                     )
                 )
             )
@@ -107,6 +109,7 @@ namespace WorldServer.logic
                             ),
                             new State("SC Run",
                                 new Charge(2.6, (float)CrucibleSight, 6000),
+                                new ChampionSound(Heard.Charge),
                                 // rivets shaken off his armour as he runs
                                 new Shoot(0, 6, 60, fixedAngle: 0, rotateAngle: 30, projectileIndex: 2, coolDown: 300),
                                 new TimedTransition(1100, "SC Burst")
@@ -160,7 +163,7 @@ namespace WorldServer.logic
                             new Order(40, "Bastion Heart", "Blades"),
                             new Prioritize(new StayCloseToSpawn(0.7, Gi(8)), new Follow(0.6, CrucibleSight, 3)),
                             IronKit(0.9),
-                            new LeapStrike(CrucibleSight, 2.8, 320, 1500, 5000, 2, 14),
+                            new LeapStrike(CrucibleSight, 2.8, 320, 1500, 5000, 2, 14, heard: Heard.Slam),
                             new TimedTransition(9000, "Blades Slam")
                         ),
                         new State("Blades Slam",
@@ -206,7 +209,7 @@ namespace WorldServer.logic
                         ),
                         new State("Tempest Bare",
                             new Taunt(true, "My standards... no matter. I need no banner.") { Bubble = false },
-                            new LeapStrike(CrucibleSight, 2.8, 320, 1500, 6000, 2, 14)
+                            new LeapStrike(CrucibleSight, 2.8, 320, 1500, 6000, 2, 14, heard: Heard.Slam)
                         )
                     ),
                     new State("Bastion Rise",
@@ -287,17 +290,18 @@ namespace WorldServer.logic
                     new State("Idle"),
                     new State("Fight",
                         new ArenaForm(),
-                        new State("Lanes", new TideSweep("Surging Tide", G(15), 3, 7.5, 2, 3.5, warnMs: 1700, everyMs: 5500)),
+                        new State("Lanes", new TideSweep("Surging Tide", G(15), 3, 7.5, 2, 3.5, warnMs: 1700, everyMs: 5500).Heard(Heard.Wave, Heard.Draw)),
                         // the wheel's ring and channels are the deep sea (ArenaForms), the eels in it
                         new State("Flood",
+                            new ChampionSound(Heard.Flood),
                             new SpawnRing("Riptide Eel", 3, G(12.5), 0, aroundSpawn: true),
                             new RemoveEntitiesOnExit(25, "Riptide Eel")
                         ),
-                        new State("Whirlpool", new SweepingArms("Surging Tide", 2, G(3), G(17), 2.2, 24, curve: 10)),
-                        new State("Maelstrom", new SweepingArms("Surging Tide", 2, G(3), G(16.5), 2.2, -28, curve: -11)),
+                        new State("Whirlpool", new SweepingArms("Surging Tide", 2, G(3), G(17), 2.2, 24, curve: 10).Heard(Heard.Whirl)),
+                        new State("Maelstrom", new SweepingArms("Surging Tide", 2, G(3), G(16.5), 2.2, -28, curve: -11).Heard(Heard.Whirl)),
                         // great waves, one lane through each
                         new State("Tsunami",
-                            new TideSweep("Surging Tide", G(15.5), 4, 4.5, 1, 5, warnMs: 1800, everyMs: 6500),
+                            new TideSweep("Surging Tide", G(15.5), 4, 4.5, 1, 5, warnMs: 1800, everyMs: 6500).Heard(Heard.Wave, Heard.Draw),
                             new SpawnRing("Riptide Eel", 2, G(6), 45, aroundSpawn: true),
                             new RemoveEntitiesOnExit(25, "Riptide Eel")
                         )
@@ -449,21 +453,21 @@ namespace WorldServer.logic
                     new State("Idle"),
                     new State("Fight",
                         new ArenaForm(),
-                        new State("Veins", new LavaVeins("Forge Lava", "Cooling Slag", 2, (int)G(11), G(15), everyMs: 3800, growMs: 60, warnMs: 1100)),
+                        new State("Veins", new LavaVeins("Forge Lava", "Cooling Slag", 2, (int)G(11), G(15), everyMs: 3800, growMs: 60, warnMs: 1100).Heard(Heard.Crack)),
                         new State("Meteors",
-                            new Starfall(Starfall.Area.Scatter, G(15), 2.2, 340, 900, color: LavaGlow)
+                            new Starfall(Starfall.Area.Scatter, G(15), 2.2, 340, 900, color: LavaGlow, heard: Heard.Meteor)
                         ),
                         // the anvil rings: his hammer falls where each of you stands, marked first
-                        new State("Hammer", new Starfall(Starfall.Area.Players, CrucibleSight, 2, 300, 2400, color: LavaGlow)),
+                        new State("Hammer", new Starfall(Starfall.Area.Players, CrucibleSight, 2, 300, 2400, color: LavaGlow, heard: Heard.Meteor)),
                         // the forge falls away but for its crucible (ArenaForms)
                         new State("Broken",
                             // as the forge falls, its embers rain over what's left
-                            new State("Pour", new Starfall(Starfall.Area.Scatter, G(9), 1.8, 280, 600, color: LavaGlow)),
+                            new State("Pour", new Starfall(Starfall.Area.Scatter, G(9), 1.8, 280, 600, color: LavaGlow, heard: Heard.Meteor)),
                             new State("Molten",
-                                new Starfall(Starfall.Area.Players, CrucibleSight, 1.8, 300, 3200, color: LavaGlow)
+                                new Starfall(Starfall.Area.Players, CrucibleSight, 1.8, 300, 3200, color: LavaGlow, heard: Heard.Meteor)
                             ),
                             // the crucible fills but for a drifting island (the spout and all)
-                            new State("Sea", new SafeIsland("Forge Lava", "Cooling Slag", G(14.5), G(3.2), G(5.5), G(1)))
+                            new State("Sea", new SafeIsland("Forge Lava", "Cooling Slag", G(14.5), G(3.2), G(5.5), G(1)).Heard(Heard.Pour))
                         )
                     )
                 )
@@ -486,7 +490,7 @@ namespace WorldServer.logic
                         ForgeKit(1.0),
                         // a fan of meteor fragments now and then, weaving as they burn
                         new Shoot(CrucibleSight, 3, 20, projectileIndex: 5, coolDown: 3300, coolDownOffset: 2600),
-                        new LeapStrike(CrucibleSight, 3, 350, 1400, 7500, 2, 16)
+                        new LeapStrike(CrucibleSight, 3, 350, 1400, 7500, 2, 16, heard: Heard.Quake)
                     ),
                     new State("Storm",
                         new ConditionEffectBehavior(ConditionEffectIndex.Invulnerable),
@@ -512,7 +516,7 @@ namespace WorldServer.logic
                         // walls of three cinders side by side, in a cross that turns 30 degrees a throw
                         new ShootFormation(0, 4, new[] { 0.0, -0.9, 0.0, 0.0, 0.0, 0.9 }, projectileIndex: 2,
                             fixedAngle: 0, rotateAngle: 30, coolDown: 1600),
-                        new LeapStrike(CrucibleSight, 3, 350, 1400, 7000, 2, 16),
+                        new LeapStrike(CrucibleSight, 3, 350, 1400, 7000, 2, 16, heard: Heard.Quake),
                         new Spawn("Molten Golem", 2, 0, 10000)
                     ),
                     new State("Pour",
@@ -615,16 +619,16 @@ namespace WorldServer.logic
                         new State("Chime", new SectorChime("Chime Light", 12, G(3), G(15.8), new[]
                         {
                             "101010101010", "010101010101", "110011001100", "001100110011", "111000111000", "000111000111",
-                        }, warnMs: 1200, gapMs: 800)),
+                        }, warnMs: 1200, gapMs: 800).Heard(Heard.Bell, Heard.Ticking)),
                         // the fractured clock strikes at random: half its hours at a time, each lit by an
                         // Hour Echo blinking onto it, with time to get off it
                         new State("Fracture", new SectorChime("Chime Light", 12, G(3), G(16.5), null, warnMs: 2800, litMs: 1100, gapMs: 1400,
-                            casters: "Hour Echo", color: ChronoGlow)),
+                            casters: "Hour Echo", color: ChronoGlow).Heard(Heard.Bell, Heard.Ticking)),
                         new State("Reversal", ClockHands(G(17.5), -1.15)),
                         // the hours counting down in thirds, the hands slowly over them
                         new State("Zero", new FloorLayers(
                             new SectorChime("Chime Light", 12, G(3), G(15.8), new[] { "100100100100", "010010010010", "001001001001" },
-                                warnMs: 1400, litMs: 1300, gapMs: 1300),
+                                warnMs: 1400, litMs: 1300, gapMs: 1300).Heard(Heard.Bell, Heard.Ticking),
                             ClockHands(G(15.8), 0.7)))
                     )
                 )
@@ -679,6 +683,7 @@ namespace WorldServer.logic
                         new State("Fracture Blink",
                             // where he'll be is marked first, and he blinks there once it fills
                             new BlinkAround(G(4), G(11), warnMs: 800, color: ChronoGlow),
+                            new ChampionSound(Heard.Blink, 800),
                             new Flash(ChronoGlow, 0.2, 4),
                             new Shoot(0, 12, fixedAngle: 0, projectileIndex: 0, coolDown: 90000000, coolDownOffset: 1100),
                             new TimedTransition(1300, "Fracture Fight")
@@ -731,6 +736,7 @@ namespace WorldServer.logic
                         ),
                         new State("Zero Blink",
                             new BlinkAround(G(3), G(8), warnMs: 800, color: ChronoGlow),
+                            new ChampionSound(Heard.Blink, 800),
                             new Flash(ChronoGlow, 0.2, 4),
                             new Shoot(0, 12, fixedAngle: 0, projectileIndex: 0, coolDown: 90000000, coolDownOffset: 1100),
                             new TimedTransition(1300, "Zero Fight")
@@ -795,20 +801,20 @@ namespace WorldServer.logic
                     new State("Fight",
                         new ArenaForm(reach: 25, spreadMs: 2600),
                         new State("Decree",
-                            new Starfall(Starfall.Area.Players, CrucibleSight, 1.7, 320, 3200, color: SovereignGlow)
+                            new Starfall(Starfall.Area.Players, CrucibleSight, 1.7, 320, 3200, color: SovereignGlow, heard: Heard.Judgment)
                         ),
                         // each echo brings back one thing of its floor, slowly
                         new State("Iron",
                             new State("Iron Turn", new TimedTransition(3800, "Iron Go")),
-                            new State("Iron Go", new SweepingArms("Grinding Blade", 2, G(3), G(19), 2.2, 22))
+                            new State("Iron Go", new SweepingArms("Grinding Blade", 2, G(3), G(19), 2.2, 22).Heard(Heard.Blades))
                         ),
                         new State("Tide",
                             new State("Tide Turn", new TimedTransition(3800, "Tide Go")),
-                            new State("Tide Go", new TideSweep("Surging Tide", G(20), 3, 7.5, 2, 3.5, warnMs: 1700, everyMs: 6500))
+                            new State("Tide Go", new TideSweep("Surging Tide", G(20), 3, 7.5, 2, 3.5, warnMs: 1700, everyMs: 6500).Heard(Heard.Wave, Heard.Draw))
                         ),
                         new State("Forge",
                             new State("Forge Turn", new TimedTransition(3800, "Forge Go")),
-                            new State("Forge Go", new LavaVeins("Forge Lava", "Cooling Slag", 2, (int)G(14), G(21), everyMs: 3800, growMs: 60, warnMs: 1100))
+                            new State("Forge Go", new LavaVeins("Forge Lava", "Cooling Slag", 2, (int)G(14), G(21), everyMs: 3800, growMs: 60, warnMs: 1100).Heard(Heard.Crack))
                         ),
                         new State("Hours",
                             new State("Hours Turn", new TimedTransition(3800, "Hours Go")),
@@ -816,13 +822,13 @@ namespace WorldServer.logic
                         ),
                         new State("Broken",
                             new State("Breaks",
-                                new Starfall(Starfall.Area.Scatter, G(8), 1.8, 300, 1400, color: SovereignGlow)
+                                new Starfall(Starfall.Area.Scatter, G(8), 1.8, 300, 1400, color: SovereignGlow, heard: Heard.Judgment)
                             ),
-                            new State("Unbound", new SweepingArms("Sovereign Flame", 2, G(5), G(16), 2.2, 24)),
+                            new State("Unbound", new SweepingArms("Sovereign Flame", 2, G(5), G(16), 2.2, 24).Heard(Heard.Flame)),
                             // three arms the other way, and gold falling on each of you
                             new State("Aria",
-                                new SweepingArms("Sovereign Flame", 3, G(5), G(16), 2.0, -20),
-                                new Starfall(Starfall.Area.Players, CrucibleSight, 1.7, 320, 2800, color: SovereignGlow)
+                                new SweepingArms("Sovereign Flame", 3, G(5), G(16), 2.0, -20).Heard(Heard.Flame),
+                                new Starfall(Starfall.Area.Players, CrucibleSight, 1.7, 320, 2800, color: SovereignGlow, heard: Heard.Judgment)
                             )
                         )
                     )
@@ -1027,7 +1033,7 @@ namespace WorldServer.logic
         // Chronarch's clock: its broad hour hand sweeping slowly, its narrower minute hand a little
         // over twice as fast, `pace` times (negative: backwards); both hurt whoever they cross
         private static FloorLayers ClockHands(double outer, double pace) => new FloorLayers(
-            new SweepingArms("Hour Hand", 1, G(2.5), outer, 2.8, 14 * pace),
+            new SweepingArms("Hour Hand", 1, G(2.5), outer, 2.8, 14 * pace).Heard(Heard.Hands),
             new SweepingArms("Hour Hand", 1, G(2.5), outer, 2.0, 32 * pace));
 
         // Lockdown's raised drawbridges (the towers form's), in its design squares

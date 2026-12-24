@@ -95,11 +95,16 @@ namespace Shared.crucible
         /// ServerEvents.CrucibleWhiteChance).
         public static bool IsWhiteBag(string itemId) => itemId != null && WhiteBagIds.Contains(itemId);
 
-        // the music of a floor's fight (web/music): the upper champions have their own
-        // (tools/crucible/boss_sound.py), everything else is the tower's
+        // the music of a floor's fight (web/music): each champion's own (tools/crucible/boss_sound.py);
+        // the tower's between them
         public const string TowerMusic = "the_crucible";
         public static string Music(int floor) => floor switch
         {
+            1 => "crucible_ferrogrim",
+            2 => "crucible_nerissa",
+            3 => "crucible_pyrrhax",
+            4 => "crucible_chronarch",
+            5 => "crucible_vaelith",
             6 => "crucible_tavrex",
             7 => "crucible_nocthul",
             8 => "crucible_ouroveth",

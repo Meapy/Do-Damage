@@ -236,7 +236,7 @@ impl Audio {
 
     /// `Music.load`: the music for this map ("" for none).
     pub fn music(&mut self, name: &str) {
-        // an upper champion's: their sounds with it (`bosssound.rs`)
+        // a Crucible champion's: their sounds with it (`bosssound.rs`)
         if let Some(who) = name.strip_prefix("crucible_").filter(|_| name != self.music_wanted) {
             for s in crate::bosssound::all(who) {
                 self.fetch(&format!("sfx/crucible/{s}"));

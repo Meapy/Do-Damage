@@ -1455,7 +1455,7 @@ impl Game {
                         self.floaters.push(crate::view::Floater { object_id: e.target_object_id, text: text.to_owned(), color, at: now, life: 700, others: false });
                     }
                 }
-                // the Crucible's upper champions, and what they leave behind (quieter from others)
+                // the Crucible's champions, and what the upper five leave behind (quieter from others)
                 if e.effect_type == 41 {
                     if let Some((sound, volume)) = crate::bosssound::effect(look as u8, e.object_type, e.source_id.unwrap_or(0), e.pos2.x as f64, e.duration) {
                         self.sounds.push((format!("crucible/{sound}"), if others && player(e.source_id.unwrap_or(0)) { volume * 0.4 } else { volume }, false));
@@ -1491,7 +1491,7 @@ impl Game {
     #[allow(clippy::too_many_arguments)]
     pub fn add_chat(&mut self, name: &str, recipient: &str, text: &str, name_color: i32, text_color: i32, stars: i32, now: i32) {
         log::debug!("chat {name}: {text}"); // scripted tests read results from here (RUST_LOG=debug)
-        // the Crucible's upper champions are heard saying it
+        // the Crucible's champions are heard saying it
         if let Some(sound) = crate::bosssound::voice(name, text) {
             self.sounds.push((format!("crucible/{sound}"), 0.9, false));
         }

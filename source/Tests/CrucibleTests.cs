@@ -64,14 +64,14 @@ namespace Tests
         }
 
         // the numbers the clients are sent: 10 and 11 are the encounters outside the Crucible
-        /// the upper champions' own music, and the tower's for the rest, each with its file
+        /// each champion's own music, with its file
         [Fact]
         public void EveryFloorHasItsMusic()
         {
             var tracks = CrucibleRules.Floors.Select(f => CrucibleRules.Music(f.Number)).ToList();
             Assert.All(tracks, t => Assert.True(File.Exists(Path.Combine(AppContext.BaseDirectory, "resources", "web", "music", t + ".mp3")), t));
-            Assert.Equal(5, tracks.Count(t => t == CrucibleRules.TowerMusic));
-            Assert.Equal(6, tracks.Distinct().Count());
+            Assert.DoesNotContain(CrucibleRules.TowerMusic, tracks);
+            Assert.Equal(tracks.Count, tracks.Distinct().Count());
         }
 
         [Fact]

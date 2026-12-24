@@ -129,7 +129,8 @@ bring friends.
 
 Each champion fights in phases, called out on screen. Beat one and you're healed, then the path to
 the next floor builds itself out of the sky. Fall and you're sent back to the Nexus, alive, but your
-climb is over. The champions drop white bags and pets of their own (1 in 200),
+climb is over. Each has music, sounds and a voice of their own, and many of their attacks can be
+heard coming: the tide drawing back, the hours ticking before they strike. The champions drop white bags and pets of their own (1 in 200),
 and the best climbs go on the Crucible leaderboards.
 
 ### The upper floors
@@ -138,7 +139,6 @@ Beat Vaelith and a **portal to the Nexus** opens beside the way up. Leave by it,
 and your climb still counts for every floor you cleared. Fall before the fifth floor is cleared and
 it doesn't. The upper champions are harder than Vaelith, a little more with each floor. Each
 has one trick that the whole fight turns on, and using it against them is the fastest way to win.
-They have music, sounds and a voice of their own too, and many of their tricks can be heard coming.
 
 - **VI. Tavrex, the Storm Warden.** A yellow ring follows you, stops, and lightning strikes
   there a moment later. Lead it to one of the four **storm rods** and the rod is charged: three
