@@ -3864,13 +3864,13 @@
    "dir": "right"
   },
   {
-   "name": "crucibleChars32x32",
-   "file": "kabam/rotmg/assets/custom/images/CrucibleChars32x32.png",
+   "name": "crucibleFirst80x80",
+   "file": "kabam/rotmg/assets/custom/images/CrucibleFirst80x80.png",
    "mask": null,
-   "w": 32,
-   "h": 32,
-   "sheet_w": 224,
-   "sheet_h": 32,
+   "w": 80,
+   "h": 80,
+   "sheet_w": 560,
+   "sheet_h": 80,
    "dir": "right"
   },
   {

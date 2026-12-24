@@ -2493,8 +2493,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   so browser and https players picking Testing landed on Europe 2 (`client-rs/gateway/src/world.rs`,
   `is_local_proxy`). Testing lets in rank 6 as well as the `admin` flag (`DbAccount.IsAdmin`, in
   `HelloHandler` and `MessageHandlers.IsEnabledOrAdminOnly`).
-- **The Crucible's upper floors** (2026-12-24): the tower grows past the Apex; the first five floors are as
-  they were. `CrucibleRules.Floors` has them all; `ExitFloor` (5) is where a way home first opens (a
+- **The Crucible's upper floors** (2026-12-24): the tower grows past the Apex; the first five floors fight as
+  they did, their champions and shots redrawn to match. `CrucibleRules.Floors` has them all; `ExitFloor` (5) is where a way home first opens (a
   Nexus Portal four south of the middle, `CrucibleWorld.OpenExit`, after each floor from there on).
   - **The board:** each floor cleared banks it for everyone standing (`_banked`), and
     `CrucibleRules.Standings` makes the climb's entries as the world closes: falling below the fifth
@@ -2502,10 +2502,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   - **Floor numbers sent:** 10 and 11 were taken by the Ice Tomb and the Duat, so the tenth floor goes
     as 20 (`CrucibleRules.WireFloor`, the client's `crucible.rs` `step`). Cues 64 and up are theirs.
   - **Art:** `tools/crucible/forge.py` (the drawing engine: shapes shaded by a light, outlines in a
-    darker shade of their own colour), `upper.py` (the champions, 80x80, strikes 160x80) and a module a
+    darker shade of their own colour), `first.py` and `upper.py` (the champions, 80x80, strikes 160x80, and the first five's shots) and a module a
     floor (`stormspire.py`: shots, props, scenery, tiles), built by `tools/build_crucible.py` into
     `CrucibleTiles16x16`, `CrucibleShots32x32`, `Crucible48x48`, `CrucibleChars48x48` and
-    `CrucibleChars80x80`. The map grows northward: a floor's middle is counted up from the south edge
+    `CrucibleChars80x80` (the first five on `CrucibleFirst80x80`). The client puts black under every
+    see-through pixel of a character or shot, so a glow shows only on what's solid (`Figure.halo`). The map grows northward: a floor's middle is counted up from the south edge
     (`RISE`); the size in Dungeons.xml has to match `W, H`.
   - **What the Rust client reads for them:** `<Mosaic w h/>` on a ground (its pictures are one, laid by
     position), `<Lit/>` (bright on a darkened floor), `<Animation>` and `<Afterimage>` on a shot's object
@@ -2567,8 +2568,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (`Dungeons/The Crucible/The Crucible.jm`, 72 wide, `<World id="The Crucible">` in Dungeons.xml:
   Background 9, DefeatToNexus, Capacity 4 (`CrucibleRules.MaxClimbers`), music `the_crucible`). Everything of its own is made by
   `tools/build_crucible.py` (the map, `CrucibleGrounds.xml` and `CrucibleObjects.xml` in both
-  copies, the sheets `Crucible8x8`, `Crucible16x16`, `Crucible32x32`, `CrucibleChars16x16`, `CrucibleChars32x32`;
-  art in `tools/crucible/bosses.py` and `small.py`, type numbers kept in `tools/crucible/types.json`,
+  copies, the sheets `Crucible8x8`, `Crucible16x16`, `Crucible32x32`, `CrucibleChars16x16`;
+  art in `tools/crucible/small.py`, the champions' in `first.py`, type numbers kept in `tools/crucible/types.json`,
   0xC600-0xC73F) and `tools/crucible/sound.py` (the music; needs numpy). Rules in
   `Shared/crucible/CrucibleRules.cs`: open at Arena round 50 (`DbAccount.arenaBest`, kept as rounds
   begin and filled once from every season's leaderboard) or a Gilded pass, admins always; one climb

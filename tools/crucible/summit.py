@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-from crucible import bosses
+from crucible import first
 from crucible.caedryn import BLADE, CAPE, CRAFTS, DAWN, GOLD, LEATHER, STEEL, SUN, along, ghost_book, ghost_bow, ghost_knives, ghost_staff, ghost_sword
 from crucible.forge import Figure, mix, ramp, rgb
 from crucible.gallery import _liquid
@@ -181,8 +181,6 @@ EMBLEMS = [
 def _memory(img, f):
     """A champion as the tower remembers it: its shape in blue light, brightest at its edges,
     breaking up towards the feet."""
-    if img.size[0] < 48:
-        img = img.resize((img.size[0] * 2, img.size[1] * 2), Image.NEAREST)
     a = np.array(img.convert("RGBA")).astype(float)
     on = a[..., 3] > 150
     lum = (a[..., 0] * .35 + a[..., 1] * .5 + a[..., 2] * .15) / 255
@@ -217,7 +215,7 @@ def _of(fn, *a):
 
 def memories():
     from crucible import upper
-    looks = [bosses.ferrogrim, bosses.nerissa, bosses.pyrrhax, bosses.chronarch, bosses.vaelith,
+    looks = [first.ferrogrim, first.nerissa, first.pyrrhax, first.chronarch, first.vaelith,
              upper.tavrex, upper.nocthul, upper.ouroveth, upper.mirabel]
     return [[_memory(fn(f), f) for f in range(3)] for fn in looks]
 

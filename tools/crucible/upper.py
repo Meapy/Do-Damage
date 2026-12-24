@@ -703,10 +703,10 @@ HEADS = {"Tavrex, the Storm Warden": (20, 5, 32), "Nocthul, the Unlit": (24, 4, 
          "Caedryn, the First Climber": (22, 0, 32)}
 
 
-def pet_icon(name, sprites):
+def pet_icon(name, sprites, heads=HEADS):
     """The champion's head, halved to 16x16 (its generator's icon): each pixel the commonest of its
     four, so the lines stay lines."""
-    x, y, w = HEADS[name]
+    x, y, w = heads[name]
     head = sprites[name][0].crop((x, y, x + w, y + w))
     k = w // 16
     out = Image.new("RGBA", (16, 16), (0, 0, 0, 0))

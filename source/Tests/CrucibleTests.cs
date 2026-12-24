@@ -10,6 +10,7 @@ using Shared.resources;
 using WorldServer.core;
 using WorldServer.core.objects;
 using WorldServer.logic;
+using WorldServer.logic.loot;
 using Xunit;
 using Xunit.Abstractions;
 
@@ -674,6 +675,24 @@ namespace Tests
             // the rules know it as its champion's (an event's crucibleWhiteChance covers it)
             Assert.Equal(item, CrucibleRules.Floors.Single(f => f.Champion == champion).WhiteBag);
             Assert.True(CrucibleRules.IsWhiteBag(item));
+        }
+
+        // every champion drops the little copy of itself: 1 in 200 (Loot.PetDropRate halves a pet's chance)
+        [Fact]
+        public void EveryChampionDropsItsLittlePet()
+        {
+            var (data, db) = Game.Value;
+            Assert.All(CrucibleRules.Floors, floor =>
+            {
+                var pet = $"Lil' {floor.Champion.Split(',')[0]}";
+                var drops = new List<LootDef>();
+                foreach (var loot in db.Definitions[data.IdToObjectType[floor.Champion]].Item2)
+                    loot.Populate(drops);
+                var drop = Assert.Single(drops.Where(d => d.Item == $"{pet} Generator"));
+                Assert.Equal(0.005, drop.Probabilty * Loot.PetDropRate, 6);
+                Assert.Contains($"{pet} Generator", data.Items.Values.Select(i => i.ObjectId));
+                Assert.Contains(pet, data.IdToObjectType.Keys);
+            });
         }
 
         [Fact]

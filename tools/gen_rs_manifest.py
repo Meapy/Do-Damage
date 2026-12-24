@@ -285,7 +285,7 @@ RS_ONLY_CHARS = [
     ("blackBetweenChars32x32", "kabam/rotmg/assets/custom/images/BlackBetweenChars32x32.png", 32, 32, 224, 32, "right"),
     # the Crucible's champions, their echoes and its minions (tools/build_crucible.py)
     ("crucibleChars16x16", "kabam/rotmg/assets/custom/images/CrucibleChars16x16.png", 16, 16, 112, 16, "right"),
-    ("crucibleChars32x32", "kabam/rotmg/assets/custom/images/CrucibleChars32x32.png", 32, 32, 224, 32, "right"),
+    ("crucibleFirst80x80", "kabam/rotmg/assets/custom/images/CrucibleFirst80x80.png", 80, 80, 560, 80, "right"),
     ("crucibleChars48x48", "kabam/rotmg/assets/custom/images/CrucibleChars48x48.png", 48, 48, 336, 48, "right"),
     ("crucibleChars80x80", "kabam/rotmg/assets/custom/images/CrucibleChars80x80.png", 80, 80, 560, 80, "right"),
     # the Ice Tomb's monsters, keepers and the Frozen Court (tools/build_ice_tomb.py)

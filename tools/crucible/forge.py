@@ -80,6 +80,7 @@ class Figure:
         self.rid = np.full((h, w), -1, int)
         self.lv = np.zeros((h, w), float)
         self.over = {}  # (x, y) -> (colour, alpha), painted after the materials
+        self.glow = set()  # where soft light has fallen (image() keeps it to what's solid)
         self.under = {}  # behind everything
         yy, xx = np.mgrid[0:h * SS, 0:w * SS]
         self.xs, self.ys = (xx + 0.5) / SS, (yy + 0.5) / SS
@@ -271,7 +272,9 @@ class Figure:
                 self.over[(x, y)] = self._blend(self.over.get((x, y)), rgb(c) if isinstance(c, str) else c, a)
 
     def halo(self, x, y, r, c, a=120, only_empty=False):
-        """Soft light round a point, in three steps."""
+        """Soft light round a point, in three steps: it lights what it falls on. On empty space it
+        isn't kept: the client's black outline goes under every see-through pixel, so a glow there
+        would be a dark blot (image())."""
         for dy in range(-int(r) - 1, int(r) + 2):
             for dx in range(-int(r) - 1, int(r) + 2):
                 d = math.hypot(dx, dy)
@@ -284,6 +287,7 @@ class Figure:
                     continue
                 k = (3 - int(d / r * 3)) / 3
                 self.over[q] = self._blend(self.over.get(q), rgb(c) if isinstance(c, str) else c, int(a * k))
+                self.glow.add(q)
 
     def bolt(self, x0, y0, x1, y1, seed, core, mid, glow=None, jag=2.2, fork=0.0, step=3.2):
         """Lightning: a crooked line, white-hot, its colour beside it."""
@@ -305,6 +309,7 @@ class Figure:
                     q = (x + ex, y + ey)
                     if q not in on and 0 <= q[0] < self.w and 0 <= q[1] < self.h:
                         self.over[q] = self._blend(self.over.get(q), rgb(glow), 120)
+                        self.glow.add(q)
         for i, (x, y) in enumerate(walk):
             if 0 <= x < self.w and 0 <= y < self.h:
                 self.over[(x, y)] = (rgb(core if i % 4 else mid), 255)
@@ -336,6 +341,8 @@ class Figure:
                     p[x, y] = tuple(self.ramps[self.rid[y, x]][int(self.lv[y, x])]) + (255,)
         for (x, y), (c, a) in self.over.items():
             old = p[x, y]
+            if a < 170 and old[3] == 0 and (x, y) in self.glow:
+                continue
             if a >= 255 or old[3] == 0:
                 p[x, y] = tuple(c) + (min(255, a),)
             else:
@@ -344,12 +351,13 @@ class Figure:
 
 
 def outlined(img, pad=1):
-    """As the client shows it: a black line round the figure (previews only)."""
+    """As the client shows it: a black line round the figure, and black under anything see-through
+    (previews only)."""
     w, h = img.size
     out = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
     a = np.zeros((h + 2 * pad, w + 2 * pad), bool)
-    a[pad:-pad, pad:-pad] = np.array(img)[..., 3] > 100
-    ring = ndimage.binary_dilation(a, np.ones((3, 3), bool)) & ~a
+    a[pad:-pad, pad:-pad] = np.array(img)[..., 3] > 0
+    ring = ndimage.binary_dilation(a, np.ones((3, 3), bool))
     o = np.array(out)
     o[ring] = (0, 0, 0, 255)
     out = Image.fromarray(o)

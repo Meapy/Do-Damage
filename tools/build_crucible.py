@@ -45,11 +45,10 @@ Outputs (generated, don't edit):
 - the map, source/Shared/resources/worlds/Dungeons/The Crucible/The Crucible.jm;
 - CrucibleGrounds.xml and CrucibleObjects.xml, in source/Shared/resources/xml/custom and the
   client's custom/xmls;
-- the sheets Crucible8x8.png, Crucible16x16.png, Crucible32x32.png, CrucibleChars16x16.png and
-  CrucibleChars32x32.png in the client's custom/images (registered for the Rust client by
+- the sheets Crucible*.png in the client's custom/images (registered for the Rust client by
   tools/gen_rs_manifest.py).
-The art is drawn by tools/crucible/bosses.py (the champions, 32x32) and small.py (everything
-else). Each champion drops a little copy of itself as a pet (PETS, tools/boss_pets.py). Type
+The art is drawn by tools/crucible/first.py and upper.py (the champions, 80x80, and the first five's
+shots), a file a floor for the upper floors' (UPPER) and small.py (everything else). Each champion drops a little copy of itself as a pet (PETS, tools/boss_pets.py). Type
 codes are kept stable in tools/crucible/types.json (0xC600-0xC7FF). Needs Pillow.
 """
 import base64
@@ -64,9 +63,7 @@ import zlib
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from crucible import bosses, coil, gallery, small, stormspire, summit, table, upper  # noqa: E402
-from black_between.bosses import spectral  # noqa: E402
-from black_between import small as bb_small  # noqa: E402
+from crucible import coil, first, gallery, small, stormspire, summit, table, upper  # noqa: E402
 import boss_pets  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -89,7 +86,6 @@ SHEET8 = ("crucible8x8", "Crucible8x8.png")
 SHEET16 = ("crucible16x16", "Crucible16x16.png")
 SHEET32 = ("crucible32x32", "Crucible32x32.png")
 CHARS16 = ("crucibleChars16x16", "CrucibleChars16x16.png")
-CHARS32 = ("crucibleChars32x32", "CrucibleChars32x32.png")
 # the upper floors' (VI to X), drawn with crucible/forge.py: floors cut from pictures of several
 # tiles, shots with frames of their own, scenery, and champions 80 pixels tall
 TILES16 = ("crucibleTiles16x16", "CrucibleTiles16x16.png")
@@ -97,6 +93,8 @@ SHOTS32 = ("crucibleShots32x32", "CrucibleShots32x32.png")
 SHEET48 = ("crucible48x48", "Crucible48x48.png")
 CHARS48 = ("crucibleChars48x48", "CrucibleChars48x48.png")
 CHARS80 = ("crucibleChars80x80", "CrucibleChars80x80.png")
+# the first five champions, as tall (a sheet of their own: a texture may not be much over 2048 pixels)
+FIRST80 = ("crucibleFirst80x80", "CrucibleFirst80x80.png")
 UPPER = [stormspire, gallery, coil, table, summit]  # each upper floor's art but for its champion (upper.py)
 
 
@@ -375,7 +373,7 @@ T_GOLD, T_VOID = "0xFFD04A", "0xE040FF"
 CHAMPIONS = {
     # Ferrogrim: hot iron shards, rings of rivets, hammer waves, and in his Tempest a hammer he
     # throws that spins out and comes back to his hand
-    "Ferrogrim, the Iron Warden": ("Ferrogrim, the Iron Warden", 120, 150000, 60, ["Ferrogrim, Iron Tempest"], [
+    "Ferrogrim, the Iron Warden": ("Ferrogrim, the Iron Warden", 52, 150000, 60, ["Ferrogrim, Iron Tempest"], [
         foe(0, "Iron Shard", 210, 80, 2200, effects=[("Bleeding", 1.5)], trail=(T_IRON, 0.5, 400)),
         foe(1, "Hammer Wave", 270, 55, 3000, 160, effects=[("Armor Broken", 3), ("Dazed", 1.5)], trail=(T_IRON, 0.8, 500)),
         foe(2, "Iron Rivet", 140, 60, 2600),
@@ -385,7 +383,7 @@ CHAMPIONS = {
     ]),
     # Nerissa: tridents, swaying orbs, bubbles; riptide tridents that spin you round, the
     # Undertow's whirlpools, and wave crests that roll out and wash back like the tide
-    "Nerissa, the Tidecaller": ("Nerissa, the Tidecaller", 115, 180000, 50, ["Nerissa, Maelstrom"], [
+    "Nerissa, the Tidecaller": ("Nerissa, the Tidecaller", 52, 180000, 50, ["Nerissa, Maelstrom"], [
         foe(0, "Trident Bolt", 230, 95, 2200, effects=[("Bleeding", 2)], trail=(T_FOAM, 0.5, 400)),
         foe(1, "Tide Orb", 150, 50, 3600, 120, effects=[("Slowed", 1.5)], amplitude=1.0, frequency=0.6),
         foe(2, "Crucible Bubble", 125, 40, 4000, 110, effects=[("Slowed", 1)]),
@@ -396,7 +394,7 @@ CHAMPIONS = {
     ]),
     # Pyrrhax: magma, cinders, rings of embers, drops of the melt, slag boulders, and the pieces of
     # his meteors, weaving as they burn
-    "Pyrrhax, the Forge Tyrant": ("Pyrrhax, the Forge Tyrant", 125, 210000, 70, ["Pyrrhax, Molten Core"], [
+    "Pyrrhax, the Forge Tyrant": ("Pyrrhax, the Forge Tyrant", 55, 210000, 70, ["Pyrrhax, Molten Core"], [
         foe(0, "Magma Ball", 290, 60, 2800, 150, effects=[("Weak", 2.5)], trail=(T_LAVA, 0.8, 600)),
         foe(1, "Cinder", 200, 100, 1800, effects=[("Sick", 2)], trail=(T_FLAME, 0.5, 350)),
         foe(2, "Ember", 150, 70, 2400),
@@ -407,7 +405,7 @@ CHAMPIONS = {
     ]),
     # Chronarch: brass gears, steel cogs, hand-blades, chrono orbs, the Stolen Moment's pocket
     # watch, and blades that run out and back again, time rewinding
-    "Chronarch, the Hour Thief": ("Chronarch, the Hour Thief", 115, 240000, 80, ["Chronarch, Reversal"], [
+    "Chronarch, the Hour Thief": ("Chronarch, the Hour Thief", 53, 240000, 80, ["Chronarch, Reversal"], [
         foe(0, "Gear Shot", 155, 60, 3000, 110),
         foe(1, "Hand Blade", 240, 110, 2000, effects=[("Bleeding", 2)], trail=(T_BLOOD, 0.4, 300)),
         foe(2, "Chrono Orb", 220, 45, 4000, 120, effects=[("Slowed", 2), ("Dazed", 2)], trail=(T_CHRONO, 0.8, 700)),
@@ -417,7 +415,7 @@ CHAMPIONS = {
     ]),
     # Vaelith: lances, flame feathers, stars, void embers, gilded quills, the Final Decree's winged
     # lance, and halo shards that loop round where he threw them
-    "Vaelith, the Crucible Sovereign": ("Vaelith, the Crucible Sovereign", 125, 340000, 90,
+    "Vaelith, the Crucible Sovereign": ("Vaelith, the Crucible Sovereign", 60, 340000, 90,
                                         ["Vaelith, Ascendant", "Vaelith, Unbound"], [
         foe(0, "Sovereign Lance", 280, 120, 2200, effects=[("Exposed", 3)], trail=(T_GOLD, 0.5, 400)),
         foe(1, "Flame Feather", 175, 70, 3000, 110, amplitude=1.2, frequency=0.5),
@@ -516,7 +514,7 @@ PETS = {
     # and the Iron Tempest's spiral of hammer waves:
     # 3 x 170 / 1.2 s + 300 / 2.6 s + 150 / 3.2 s + 1,400 / 4 s + 3 x 23/360 x 200 / 0.3 s x 0.4
     "Lil' Ferrogrim": ("Ferrogrim, the Iron Warden", ["Ferrogrim, Iron Tempest"], dict(
-        size=50, dps=988,
+        size=25, dps=988,
         effects=["Hammer waves and Hammerfall break armor", "Hammerfall strikes all enemies within 2.5 tiles of its target",
                  "Iron Tempest: a spiral of hammer waves every 10s", "Makes you Armored for 2s every 10s"],
         description="The Iron Warden, Bastion and all, cut down to a size that fits at your heel. It still holds the line.",
@@ -530,7 +528,7 @@ PETS = {
     # and round it, and the Maelstrom's two arms of bubbles:
     # 3 x 210 / 1.1 s + 10 x 23/360 x 300 / 2.8 s + 250 / 3.6 s + 2 x 23/360 x 220 / 0.3 s x 0.4 + 1,600 / 4.5 s
     "Lil' Nerissa": ("Nerissa, the Tidecaller", ["Nerissa, Maelstrom"], dict(
-        size=50, dps=1104,
+        size=25, dps=1104,
         effects=["Tide orbs, bubbles and her waves slow", "Her waves strike all enemies within 3 tiles of its target",
                  "Maelstrom: a whirl of bubbles every 10s", "Heals you over 2s every 8s"],
         description="The Tidecaller, with a sea of her own in a shell. The tide still answers to her.",
@@ -543,7 +541,7 @@ PETS = {
     # his magma ball, cinder fans and rings, a meteor on the enemy and round it, and Molten Core's
     # spiral of magma: 420 / 1.8 s + 3 x 180 / 1.1 s + 200 / 3 s + 3 x 23/360 x 250 / 0.4 s x 0.4 + 1,250 / 3.5 s
     "Lil' Pyrrhax": ("Pyrrhax, the Forge Tyrant", ["Pyrrhax, Molten Core"], dict(
-        size=50, dps=1196,
+        size=25, dps=1196,
         effects=["Meteors strike all enemies within 2.2 tiles of its target", "Molten Core: a spiral of magma every 10s",
                  "Makes you Berserk for 2s every 10s"],
         description="The Forge Tyrant, still hot from the furnace. It burns whatever stands between you and the loot.",
@@ -557,7 +555,7 @@ PETS = {
     # and round it, and Reversal's four arms of gears turning back:
     # 12 x 23/360 x 220 / 2.4 s + 3 x 245 / 1.3 s + 500 / 3.5 s + 4 x 23/360 x 200 / 0.5 s x 0.4 + 1,925 / 4 s
     "Lil' Chronarch": ("Chronarch, the Hour Thief", ["Chronarch, Reversal"], dict(
-        size=50, dps=1301,
+        size=25, dps=1301,
         effects=["Chrono orbs and the chime slow", "The chime strikes all enemies within 2.5 tiles of its target",
                  "Reversal: a spiral of gears every 10s", "Makes you Speedy for 2s every 8s"],
         description="The Hour Thief, small enough for a pocket watch. It steals a little time for you now and then.",
@@ -571,7 +569,7 @@ PETS = {
     # enemy and round it, and Unbound's fans of void embers (armour-breaking):
     # 3 x 285 / 1 s + 16 x 23/360 x 300 / 2.6 s + 2 x 23/360 x 200 / 0.42 s + 5 x 180 / 0.8 s x 0.4 + 1,000 / 3 s
     "Lil' Vaelith": ("Vaelith, the Crucible Sovereign", ["Vaelith, Unbound"], dict(
-        size=55, dps=1817,
+        size=27, dps=1817,
         effects=["Void embers break armor for 2s", "Gold strikes all enemies within 2.5 tiles of its target",
                  "Unbound: fans of void embers every 10s", "Makes you Damaging for 2s every 10s"],
         description="The Crucible Sovereign. He built a tower to find the worthy, and it seems he found you.",
@@ -647,12 +645,12 @@ PETS = {
 # copies that fight beside a champion: name -> (art, size, [projectiles])
 ECHOES = {
     # Chronarch's echoes in his Time Fracture: him to the life, but untouchable
-    "Hour Echo": ("Hour Echo", 115, [foe(0, "Hand Blade", 190, 100, 2000, effects=[("Bleeding", 1.5)]), foe(1, "Gear Shot", 120, 60, 2600)]),
+    "Hour Echo": ("Hour Echo", 53, [foe(0, "Hand Blade", 190, 100, 2000, effects=[("Bleeding", 1.5)]), foe(1, "Gear Shot", 120, 60, 2600)]),
     # the fallen champions' ghosts on the Apex
-    "Echo of Ferrogrim": ("Echo of Ferrogrim", 110, [foe(0, "Hammer Wave", 210, 55, 3000, 150, effects=[ARMOR_BROKEN])]),
-    "Echo of Nerissa": ("Echo of Nerissa", 110, [foe(0, "Tide Orb", 180, 50, 3600, 120, effects=[("Slowed", 1), ("Quiet", 1.5)])]),
-    "Echo of Pyrrhax": ("Echo of Pyrrhax", 110, [foe(0, "Magma Ball", 210, 55, 3000, 140, effects=[("Sick", 2)])]),
-    "Echo of Chronarch": ("Echo of Chronarch", 110, [foe(0, "Chrono Orb", 180, 45, 4000, 120, effects=[("Slowed", 1.5), ("Dazed", 1.5)])]),
+    "Echo of Ferrogrim": ("Echo of Ferrogrim", 48, [foe(0, "Hammer Wave", 210, 55, 3000, 150, effects=[ARMOR_BROKEN])]),
+    "Echo of Nerissa": ("Echo of Nerissa", 48, [foe(0, "Tide Orb", 180, 50, 3600, 120, effects=[("Slowed", 1), ("Quiet", 1.5)])]),
+    "Echo of Pyrrhax": ("Echo of Pyrrhax", 48, [foe(0, "Magma Ball", 210, 55, 3000, 140, effects=[("Sick", 2)])]),
+    "Echo of Chronarch": ("Echo of Chronarch", 48, [foe(0, "Chrono Orb", 180, 45, 4000, 120, effects=[("Slowed", 1.5), ("Dazed", 1.5)])]),
 }
 # minions (16x16): name -> (health, defence, size, static, [projectiles])
 MINIONS = {
@@ -860,15 +858,6 @@ ALLIES = {
 }
 
 
-def projectile(types, sheet, name, img):
-    e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
-    sub(e, "Class", "Projectile")
-    texture(e, SHEET16[0], sheet.add(img))
-    if name in small.SPIN:
-        sub(e, "Rotation", small.SPIN[name])  # they spin as they fly
-    return e
-
-
 def animated(e, sheet, file, frames, time):
     first = sheet.add(frames[0])
     texture(e, file, first)
@@ -877,20 +866,31 @@ def animated(e, sheet, file, frames, time):
         texture(sub(anim, "Frame", time=str(time)), file, idx)
 
 
-def objects(types, s8, s16, s32, c16, c32, shots32, s48, c48, c80):
-    out = []
-    for name, img in small.shots().items():
-        out.append(projectile(types, s16, name, img))
+def shot_objects(types, shots32, mod, out):
+    """A drawing module's shots: animated, and trailing copies of themselves or spinning as it says."""
+    for name, (frames, time, ghosts) in mod.shots().items():
+        e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
+        sub(e, "Class", "Projectile")
+        animated(e, shots32, SHOTS32[0], frames, time)
+        if name in getattr(mod, "SPIN", {}):
+            sub(e, "Rotation", mod.SPIN[name])  # they spin as they fly
+        if ghosts:
+            sub(e, "Afterimage", ghosts)
+        out.append(e)
 
-    sprites = bosses.all_sprites()
-    sprites.update(bosses.echoes(sprites))
-    sprites["Hour Echo"] = [spectral(f, (255, 220, 140)) for f in sprites["Chronarch, the Hour Thief"]]
+
+def objects(types, s8, s16, s32, c16, f80, shots32, s48, c48, c80):
+    out = []
+    shot_objects(types, shots32, first, out)
+
+    sprites = first.all_sprites()
+    sprites.update(first.echoes(sprites))
     rows = {}
 
     def row(art):
         if art not in rows:
             fr = sprites[art]
-            rows[art] = c32.add(fr[:3], fr[3])
+            rows[art] = f80.add(fr[:3], fr[3])
         return rows[art]
 
     def champion(name, art, size, hp, defense, alts, shots, sheet, row):
@@ -913,8 +913,7 @@ def objects(types, s8, s16, s32, c16, c32, shots32, s48, c48, c80):
         sub(e, "ShowName")
         sub(e, "NoArticle")
         sub(e, "StasisImmune")
-        if sheet is CHARS80:
-            sub(e, "Restless")  # it never holds still
+        sub(e, "Restless")  # it never holds still
         for flag in IMMUNE:
             sub(e, flag)
         for p in shots:
@@ -922,13 +921,14 @@ def objects(types, s8, s16, s32, c16, c32, shots32, s48, c48, c80):
         out.append(e)
 
     for name, spec in CHAMPIONS.items():
-        champion(name, *spec, CHARS32, row)
+        champion(name, *spec, FIRST80, row)
 
     for name, (art, size, shots) in ECHOES.items():
         e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
         sub(e, "Class", "Character")
         sub(e, "Enemy")
-        texture(e, CHARS32[0], row(art), "AnimatedTexture")
+        texture(e, FIRST80[0], row(art), "AnimatedTexture")
+        sub(e, "Restless")
         sub(e, "HitSound", "monster/ghost_god_hit")
         sub(e, "DeathSound", "monster/ghost_god_death")
         sub(e, "Size", size)
@@ -1109,8 +1109,8 @@ def objects(types, s8, s16, s32, c16, c32, shots32, s48, c48, c80):
     for name, (owner, forms, spec) in PETS.items():
         if owner in upper.SPRITES:
             continue
-        icon = s16.add(bb_small.pet_icon(sprites[owner][0]))
-        out += boss_pets.pet_objects(lambda n: types.get(n, OBJECT_TYPES), name, spec, CHARS32[0], row(owner),
+        icon = s16.add(upper.pet_icon(owner, sprites, first.HEADS))
+        out += boss_pets.pet_objects(lambda n: types.get(n, OBJECT_TYPES), name, spec, FIRST80[0], row(owner),
                                      [row(f) for f in forms], SHEET16[0], icon)
 
     # the caches (last on the sheet, so nothing above moves): enemies that never move or fight
@@ -1139,13 +1139,7 @@ def objects(types, s8, s16, s32, c16, c32, shots32, s48, c48, c80):
 def upper_objects(types, out, champion, white, s16, shots32, s48, c48, c80):
     """The upper floors' shots, champions, minions, props, scenery, pets and white bags."""
     for mod in UPPER:
-        for name, (frames, time, ghosts) in mod.shots().items():
-            e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
-            sub(e, "Class", "Projectile")
-            animated(e, shots32, SHOTS32[0], frames, time)
-            if ghosts:
-                sub(e, "Afterimage", ghosts)
-            out.append(e)
+        shot_objects(types, shots32, mod, out)
     sprites = upper.all_sprites()
     rows = {}
 
@@ -1877,7 +1871,7 @@ def preview(m, out):
             if m.obj[y][x]:
                 img.paste((255, 210, 74), (x * 8 + 2, y * 8 + 2, x * 8 + 6, y * 8 + 6))
     img.save(os.path.join(out, "crucible_map.png"))
-    for fname in (SHEET8[1], SHEET16[1], CHARS16[1], CHARS32[1]):
+    for fname in (SHEET8[1], SHEET16[1], CHARS16[1], FIRST80[1]):
         sheet = Image.open(os.path.join(IMAGES, fname))
         k = 6 if "8x8" in fname else 4
         bg = Image.new("RGBA", sheet.size, (40, 36, 56, 255))
@@ -1888,18 +1882,18 @@ def preview(m, out):
 def main():
     types = Types()
     s8, s16, s32 = Grid(8, 16), Grid(16, 8), Grid(32, 8)
-    c16, c32 = Chars(16), Chars(32)
+    c16, f80 = Chars(16), Chars(80)
     tiles, shots32, s48 = Grid(16, 16), Grid(32, 8), Grid(48, 8)
     c48, c80 = Chars(48), Chars(80)
     m = build_map()
     g = grounds(types, s8, tiles)
-    o = objects(types, s8, s16, s32, c16, c32, shots32, s48, c48, c80)
+    o = objects(types, s8, s16, s32, c16, f80, shots32, s48, c48, c80)
     os.makedirs(IMAGES, exist_ok=True)
     s8.write(os.path.join(IMAGES, SHEET8[1]))
     s16.write(os.path.join(IMAGES, SHEET16[1]))
     s32.write(os.path.join(IMAGES, SHEET32[1]))
     c16.write(os.path.join(IMAGES, CHARS16[1]))
-    c32.write(os.path.join(IMAGES, CHARS32[1]))
+    f80.write(os.path.join(IMAGES, FIRST80[1]))
     for sheet, (_, file) in ((tiles, TILES16), (shots32, SHOTS32), (s48, SHEET48), (c48, CHARS48), (c80, CHARS80)):
         sheet.write(os.path.join(IMAGES, file))
     write_xml(OUT_XML["grounds"], "GroundTypes", g,

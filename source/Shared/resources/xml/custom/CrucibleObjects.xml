@@ -3,238 +3,857 @@
 	<Object type="0xC640" id="Iron Shard">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
+			<File>crucibleShots32x32</File>
 			<Index>0x00</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x00</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x01</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x02</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC681" id="Rending Splinter">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x01</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x03</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x03</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x04</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x05</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC682" id="Iron Rivet">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x02</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x06</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x06</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x07</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x08</Index>
+				</Texture>
+			</Frame>
+		</Animation>
 		<Rotation>70</Rotation>
 	</Object>
 	<Object type="0xC641" id="Hammer Wave">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x03</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x09</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x09</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x0a</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x0b</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC683" id="Forge Hammer">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x04</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x0c</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x0c</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x0d</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x0e</Index>
+				</Texture>
+			</Frame>
+		</Animation>
 		<Rotation>45</Rotation>
+		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC642" id="Trident Bolt">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x05</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x0f</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x0f</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x10</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x11</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC684" id="Riptide Trident">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x06</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x12</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x12</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x13</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x14</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC643" id="Tide Orb">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x07</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x15</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x15</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x16</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x17</Index>
+				</Texture>
+			</Frame>
+		</Animation>
 	</Object>
 	<Object type="0xC644" id="Crucible Bubble">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x08</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x18</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.14">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x18</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.14">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x19</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.14">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x1a</Index>
+				</Texture>
+			</Frame>
+		</Animation>
 	</Object>
 	<Object type="0xC685" id="Crucible Undertow">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x09</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x1b</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.09">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x1b</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.09">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x1c</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.09">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x1d</Index>
+				</Texture>
+			</Frame>
+		</Animation>
 		<Rotation>70</Rotation>
 	</Object>
 	<Object type="0xC686" id="Wave Crest">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x0a</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x1e</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.09">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x1e</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.09">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x1f</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.09">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x20</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC645" id="Magma Ball">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x0b</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x21</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x21</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x22</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x23</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC646" id="Cinder">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x0c</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x24</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x24</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x25</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x26</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xC687" id="Ember">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x0d</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x27</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x27</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x28</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x29</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC688" id="Molten Drop">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x0e</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x2a</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x2a</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x2b</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x2c</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>1</Afterimage>
 	</Object>
 	<Object type="0xC689" id="Slag Boulder">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x0f</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x2d</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x2d</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x2e</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x2f</Index>
+				</Texture>
+			</Frame>
+		</Animation>
 		<Rotation>90</Rotation>
 	</Object>
 	<Object type="0xC68A" id="Meteor Fragment">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x10</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x30</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x30</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x31</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x32</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC647" id="Gear Shot">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x11</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x33</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x33</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x34</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x35</Index>
+				</Texture>
+			</Frame>
+		</Animation>
 		<Rotation>60</Rotation>
 	</Object>
 	<Object type="0xC68B" id="Cog">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x12</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x36</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x36</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x37</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x38</Index>
+				</Texture>
+			</Frame>
+		</Animation>
 		<Rotation>80</Rotation>
 	</Object>
 	<Object type="0xC648" id="Chrono Orb">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x13</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x39</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x39</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x3a</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x3b</Index>
+				</Texture>
+			</Frame>
+		</Animation>
 	</Object>
 	<Object type="0xC649" id="Hand Blade">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x14</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x3c</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x3c</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x3d</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x3e</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC68C" id="Rewind Blade">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x15</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x3f</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x3f</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x40</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x41</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC68D" id="Stolen Moment">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x16</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x42</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.14">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x42</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.14">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x43</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.14">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x44</Index>
+				</Texture>
+			</Frame>
+		</Animation>
 		<Rotation>140</Rotation>
 	</Object>
 	<Object type="0xC64A" id="Sovereign Lance">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x17</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x45</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x45</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x46</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x47</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC68E" id="Decree Lance">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x18</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x48</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x48</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x49</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x4a</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC64B" id="Sovereign Star">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x19</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x4b</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x4b</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x4c</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x4d</Index>
+				</Texture>
+			</Frame>
+		</Animation>
 		<Rotation>60</Rotation>
 	</Object>
 	<Object type="0xC64C" id="Flame Feather">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x1a</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x4e</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x4e</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x4f</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x50</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC68F" id="Gilded Quill">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x1b</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x51</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x51</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x52</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x53</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
 	</Object>
 	<Object type="0xC64D" id="Void Ember">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x1c</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x54</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x54</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x55</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x56</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
 	</Object>
 	<Object type="0xC690" id="Halo Shard">
 		<Class>Projectile</Class>
 		<Texture>
-			<File>crucible16x16</File>
-			<Index>0x1d</Index>
+			<File>crucibleShots32x32</File>
+			<Index>0x57</Index>
 		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x57</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x58</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x59</Index>
+				</Texture>
+			</Frame>
+		</Animation>
 		<Rotation>50</Rotation>
 	</Object>
 	<Object type="0xC64E" id="Ferrogrim, the Iron Warden">
 		<Class>Character</Class>
 		<Enemy />
 		<AnimatedTexture>
-			<File>crucibleChars32x32</File>
+			<File>crucibleFirst80x80</File>
 			<Index>0</Index>
 		</AnimatedTexture>
 		<AltTexture id="1">
 			<AnimatedTexture>
-				<File>crucibleChars32x32</File>
+				<File>crucibleFirst80x80</File>
 				<Index>1</Index>
 			</AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
-		<Size>120</Size>
+		<Size>52</Size>
 		<MaxHitPoints>150000</MaxHitPoints>
 		<Defense>60</Defense>
 		<Quest />
@@ -244,6 +863,7 @@
 		<ShowName />
 		<NoArticle />
 		<StasisImmune />
+		<Restless />
 		<StunImmune />
 		<ParalyzeImmune />
 		<PetrifyImmune />
@@ -305,18 +925,18 @@
 		<Class>Character</Class>
 		<Enemy />
 		<AnimatedTexture>
-			<File>crucibleChars32x32</File>
+			<File>crucibleFirst80x80</File>
 			<Index>2</Index>
 		</AnimatedTexture>
 		<AltTexture id="1">
 			<AnimatedTexture>
-				<File>crucibleChars32x32</File>
+				<File>crucibleFirst80x80</File>
 				<Index>3</Index>
 			</AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/snake_queen_hit</HitSound>
 		<DeathSound>monster/snake_queen_death</DeathSound>
-		<Size>115</Size>
+		<Size>52</Size>
 		<MaxHitPoints>180000</MaxHitPoints>
 		<Defense>50</Defense>
 		<Quest />
@@ -326,6 +946,7 @@
 		<ShowName />
 		<NoArticle />
 		<StasisImmune />
+		<Restless />
 		<StunImmune />
 		<ParalyzeImmune />
 		<PetrifyImmune />
@@ -400,18 +1021,18 @@
 		<Class>Character</Class>
 		<Enemy />
 		<AnimatedTexture>
-			<File>crucibleChars32x32</File>
+			<File>crucibleFirst80x80</File>
 			<Index>4</Index>
 		</AnimatedTexture>
 		<AltTexture id="1">
 			<AnimatedTexture>
-				<File>crucibleChars32x32</File>
+				<File>crucibleFirst80x80</File>
 				<Index>5</Index>
 			</AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/demons_hit</HitSound>
 		<DeathSound>monster/demons_death</DeathSound>
-		<Size>125</Size>
+		<Size>55</Size>
 		<MaxHitPoints>210000</MaxHitPoints>
 		<Defense>70</Defense>
 		<Quest />
@@ -421,6 +1042,7 @@
 		<ShowName />
 		<NoArticle />
 		<StasisImmune />
+		<Restless />
 		<StunImmune />
 		<ParalyzeImmune />
 		<PetrifyImmune />
@@ -490,18 +1112,18 @@
 		<Class>Character</Class>
 		<Enemy />
 		<AnimatedTexture>
-			<File>crucibleChars32x32</File>
+			<File>crucibleFirst80x80</File>
 			<Index>6</Index>
 		</AnimatedTexture>
 		<AltTexture id="1">
 			<AnimatedTexture>
-				<File>crucibleChars32x32</File>
+				<File>crucibleFirst80x80</File>
 				<Index>7</Index>
 			</AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
-		<Size>115</Size>
+		<Size>53</Size>
 		<MaxHitPoints>240000</MaxHitPoints>
 		<Defense>80</Defense>
 		<Quest />
@@ -511,6 +1133,7 @@
 		<ShowName />
 		<NoArticle />
 		<StasisImmune />
+		<Restless />
 		<StunImmune />
 		<ParalyzeImmune />
 		<PetrifyImmune />
@@ -580,24 +1203,24 @@
 		<Class>Character</Class>
 		<Enemy />
 		<AnimatedTexture>
-			<File>crucibleChars32x32</File>
+			<File>crucibleFirst80x80</File>
 			<Index>8</Index>
 		</AnimatedTexture>
 		<AltTexture id="1">
 			<AnimatedTexture>
-				<File>crucibleChars32x32</File>
+				<File>crucibleFirst80x80</File>
 				<Index>9</Index>
 			</AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
 			<AnimatedTexture>
-				<File>crucibleChars32x32</File>
+				<File>crucibleFirst80x80</File>
 				<Index>10</Index>
 			</AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>125</Size>
+		<Size>60</Size>
 		<MaxHitPoints>340000</MaxHitPoints>
 		<Defense>90</Defense>
 		<Quest />
@@ -607,6 +1230,7 @@
 		<ShowName />
 		<NoArticle />
 		<StasisImmune />
+		<Restless />
 		<StunImmune />
 		<ParalyzeImmune />
 		<PetrifyImmune />
@@ -690,12 +1314,13 @@
 		<Class>Character</Class>
 		<Enemy />
 		<AnimatedTexture>
-			<File>crucibleChars32x32</File>
+			<File>crucibleFirst80x80</File>
 			<Index>11</Index>
 		</AnimatedTexture>
+		<Restless />
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>115</Size>
+		<Size>53</Size>
 		<MaxHitPoints>100000</MaxHitPoints>
 		<Defense>0</Defense>
 		<StasisImmune />
@@ -727,12 +1352,13 @@
 		<Class>Character</Class>
 		<Enemy />
 		<AnimatedTexture>
-			<File>crucibleChars32x32</File>
+			<File>crucibleFirst80x80</File>
 			<Index>12</Index>
 		</AnimatedTexture>
+		<Restless />
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>110</Size>
+		<Size>48</Size>
 		<MaxHitPoints>100000</MaxHitPoints>
 		<Defense>0</Defense>
 		<StasisImmune />
@@ -756,12 +1382,13 @@
 		<Class>Character</Class>
 		<Enemy />
 		<AnimatedTexture>
-			<File>crucibleChars32x32</File>
+			<File>crucibleFirst80x80</File>
 			<Index>13</Index>
 		</AnimatedTexture>
+		<Restless />
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>110</Size>
+		<Size>48</Size>
 		<MaxHitPoints>100000</MaxHitPoints>
 		<Defense>0</Defense>
 		<StasisImmune />
@@ -786,12 +1413,13 @@
 		<Class>Character</Class>
 		<Enemy />
 		<AnimatedTexture>
-			<File>crucibleChars32x32</File>
+			<File>crucibleFirst80x80</File>
 			<Index>14</Index>
 		</AnimatedTexture>
+		<Restless />
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>110</Size>
+		<Size>48</Size>
 		<MaxHitPoints>100000</MaxHitPoints>
 		<Defense>0</Defense>
 		<StasisImmune />
@@ -815,12 +1443,13 @@
 		<Class>Character</Class>
 		<Enemy />
 		<AnimatedTexture>
-			<File>crucibleChars32x32</File>
+			<File>crucibleFirst80x80</File>
 			<Index>15</Index>
 		</AnimatedTexture>
+		<Restless />
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>110</Size>
+		<Size>48</Size>
 		<MaxHitPoints>100000</MaxHitPoints>
 		<Defense>0</Defense>
 		<StasisImmune />
@@ -1090,19 +1719,19 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x1e</Index>
+			<Index>0x00</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x1e</Index>
+					<Index>0x00</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x1f</Index>
+					<Index>0x01</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -1115,25 +1744,25 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x20</Index>
+			<Index>0x02</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x20</Index>
+					<Index>0x02</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x21</Index>
+					<Index>0x03</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x22</Index>
+					<Index>0x04</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -1146,31 +1775,31 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x23</Index>
+			<Index>0x05</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x23</Index>
+					<Index>0x05</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x24</Index>
+					<Index>0x06</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x25</Index>
+					<Index>0x07</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x26</Index>
+					<Index>0x08</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -1183,31 +1812,31 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x27</Index>
+			<Index>0x09</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x27</Index>
+					<Index>0x09</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x28</Index>
+					<Index>0x0a</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x29</Index>
+					<Index>0x0b</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x2a</Index>
+					<Index>0x0c</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -1220,19 +1849,19 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x2b</Index>
+			<Index>0x0d</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x2b</Index>
+					<Index>0x0d</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x2c</Index>
+					<Index>0x0e</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -1245,25 +1874,25 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x2d</Index>
+			<Index>0x0f</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x2d</Index>
+					<Index>0x0f</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x2e</Index>
+					<Index>0x10</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.35">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x2f</Index>
+					<Index>0x11</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -1426,25 +2055,25 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x30</Index>
+			<Index>0x12</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.2">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x30</Index>
+					<Index>0x12</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x31</Index>
+					<Index>0x13</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.2">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x32</Index>
+					<Index>0x14</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -1459,31 +2088,31 @@
 		<Class>GameObject</Class>
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x33</Index>
+			<Index>0x15</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.12">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x33</Index>
+					<Index>0x15</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.12">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x34</Index>
+					<Index>0x16</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.12">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x35</Index>
+					<Index>0x17</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.12">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x36</Index>
+					<Index>0x18</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -1660,12 +2289,12 @@
 	<Object type="0xC672" id="Lil' Ferrogrim">
 		<Class>Character</Class>
 		<AnimatedTexture>
-			<File>crucibleChars32x32</File>
+			<File>crucibleFirst80x80</File>
 			<Index>0</Index>
 		</AnimatedTexture>
 		<AltTexture id="1">
 			<AnimatedTexture>
-				<File>crucibleChars32x32</File>
+				<File>crucibleFirst80x80</File>
 				<Index>1</Index>
 			</AnimatedTexture>
 		</AltTexture>
@@ -1702,7 +2331,7 @@
 			<Size>130</Size>
 			<MultiHit />
 		</Projectile>
-		<Size>50</Size>
+		<Size>25</Size>
 		<ShadowSize>100</ShadowSize>
 	</Object>
 	<Object type="0xC673" id="Lil' Ferrogrim Generator">
@@ -1711,7 +2340,7 @@
 		<Item />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x37</Index>
+			<Index>0x19</Index>
 		</Texture>
 		<SlotType>10</SlotType>
 		<Soulbound />
@@ -1725,12 +2354,12 @@
 	<Object type="0xC674" id="Lil' Nerissa">
 		<Class>Character</Class>
 		<AnimatedTexture>
-			<File>crucibleChars32x32</File>
+			<File>crucibleFirst80x80</File>
 			<Index>2</Index>
 		</AnimatedTexture>
 		<AltTexture id="1">
 			<AnimatedTexture>
-				<File>crucibleChars32x32</File>
+				<File>crucibleFirst80x80</File>
 				<Index>3</Index>
 			</AnimatedTexture>
 		</AltTexture>
@@ -1768,7 +2397,7 @@
 			<LifetimeMS>1200</LifetimeMS>
 			<Size>100</Size>
 		</Projectile>
-		<Size>50</Size>
+		<Size>25</Size>
 		<ShadowSize>100</ShadowSize>
 	</Object>
 	<Object type="0xC675" id="Lil' Nerissa Generator">
@@ -1777,7 +2406,7 @@
 		<Item />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x38</Index>
+			<Index>0x1a</Index>
 		</Texture>
 		<SlotType>10</SlotType>
 		<Soulbound />
@@ -1791,12 +2420,12 @@
 	<Object type="0xC676" id="Lil' Pyrrhax">
 		<Class>Character</Class>
 		<AnimatedTexture>
-			<File>crucibleChars32x32</File>
+			<File>crucibleFirst80x80</File>
 			<Index>4</Index>
 		</AnimatedTexture>
 		<AltTexture id="1">
 			<AnimatedTexture>
-				<File>crucibleChars32x32</File>
+				<File>crucibleFirst80x80</File>
 				<Index>5</Index>
 			</AnimatedTexture>
 		</AltTexture>
@@ -1831,7 +2460,7 @@
 			<Size>120</Size>
 			<MultiHit />
 		</Projectile>
-		<Size>50</Size>
+		<Size>25</Size>
 		<ShadowSize>100</ShadowSize>
 	</Object>
 	<Object type="0xC677" id="Lil' Pyrrhax Generator">
@@ -1840,7 +2469,7 @@
 		<Item />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x39</Index>
+			<Index>0x1b</Index>
 		</Texture>
 		<SlotType>10</SlotType>
 		<Soulbound />
@@ -1854,12 +2483,12 @@
 	<Object type="0xC678" id="Lil' Chronarch">
 		<Class>Character</Class>
 		<AnimatedTexture>
-			<File>crucibleChars32x32</File>
+			<File>crucibleFirst80x80</File>
 			<Index>6</Index>
 		</AnimatedTexture>
 		<AltTexture id="1">
 			<AnimatedTexture>
-				<File>crucibleChars32x32</File>
+				<File>crucibleFirst80x80</File>
 				<Index>7</Index>
 			</AnimatedTexture>
 		</AltTexture>
@@ -1894,7 +2523,7 @@
 			<LifetimeMS>1300</LifetimeMS>
 			<Size>100</Size>
 		</Projectile>
-		<Size>50</Size>
+		<Size>25</Size>
 		<ShadowSize>100</ShadowSize>
 	</Object>
 	<Object type="0xC679" id="Lil' Chronarch Generator">
@@ -1903,7 +2532,7 @@
 		<Item />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x3a</Index>
+			<Index>0x1c</Index>
 		</Texture>
 		<SlotType>10</SlotType>
 		<Soulbound />
@@ -1917,12 +2546,12 @@
 	<Object type="0xC67A" id="Lil' Vaelith">
 		<Class>Character</Class>
 		<AnimatedTexture>
-			<File>crucibleChars32x32</File>
+			<File>crucibleFirst80x80</File>
 			<Index>8</Index>
 		</AnimatedTexture>
 		<AltTexture id="1">
 			<AnimatedTexture>
-				<File>crucibleChars32x32</File>
+				<File>crucibleFirst80x80</File>
 				<Index>10</Index>
 			</AnimatedTexture>
 		</AltTexture>
@@ -1961,7 +2590,7 @@
 			<MultiHit />
 			<ConditionEffect duration="2">Armor Broken</ConditionEffect>
 		</Projectile>
-		<Size>55</Size>
+		<Size>27</Size>
 		<ShadowSize>100</ShadowSize>
 	</Object>
 	<Object type="0xC67B" id="Lil' Vaelith Generator">
@@ -1970,7 +2599,7 @@
 		<Item />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x3b</Index>
+			<Index>0x1d</Index>
 		</Texture>
 		<SlotType>10</SlotType>
 		<Soulbound />
@@ -1986,31 +2615,31 @@
 		<Enemy />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x3c</Index>
+			<Index>0x1e</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x3c</Index>
+					<Index>0x1e</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x3d</Index>
+					<Index>0x1f</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x3e</Index>
+					<Index>0x20</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x3f</Index>
+					<Index>0x21</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -2029,31 +2658,31 @@
 		<Enemy />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x40</Index>
+			<Index>0x22</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x40</Index>
+					<Index>0x22</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x41</Index>
+					<Index>0x23</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x42</Index>
+					<Index>0x24</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x43</Index>
+					<Index>0x25</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -2072,31 +2701,31 @@
 		<Enemy />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x44</Index>
+			<Index>0x26</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x44</Index>
+					<Index>0x26</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x45</Index>
+					<Index>0x27</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x46</Index>
+					<Index>0x28</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x47</Index>
+					<Index>0x29</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -2115,31 +2744,31 @@
 		<Enemy />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x48</Index>
+			<Index>0x2a</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x48</Index>
+					<Index>0x2a</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x49</Index>
+					<Index>0x2b</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x4a</Index>
+					<Index>0x2c</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x4b</Index>
+					<Index>0x2d</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -2158,31 +2787,31 @@
 		<Enemy />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x4c</Index>
+			<Index>0x2e</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x4c</Index>
+					<Index>0x2e</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x4d</Index>
+					<Index>0x2f</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x4e</Index>
+					<Index>0x30</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x4f</Index>
+					<Index>0x31</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -2201,31 +2830,31 @@
 		<Enemy />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x50</Index>
+			<Index>0x32</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x50</Index>
+					<Index>0x32</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x51</Index>
+					<Index>0x33</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x52</Index>
+					<Index>0x34</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.18">
 				<Texture>
 					<File>crucible16x16</File>
-					<Index>0x53</Index>
+					<Index>0x35</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -2243,838 +2872,9 @@
 		<Class>Projectile</Class>
 		<Texture>
 			<File>crucibleShots32x32</File>
-			<Index>0x00</Index>
+			<Index>0x5a</Index>
 		</Texture>
 		<Animation prob="1.0">
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x00</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x01</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x02</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>3</Afterimage>
-	</Object>
-	<Object type="0xC699" id="Static Orb">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x03</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.08">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x03</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.08">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x04</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.08">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x05</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-	</Object>
-	<Object type="0xC69A" id="Storm Spark">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x06</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.09">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x06</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.09">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x07</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-	</Object>
-	<Object type="0xC69B" id="Thunder Javelin">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x08</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x08</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x09</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x0a</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>4</Afterimage>
-	</Object>
-	<Object type="0xC69C" id="Drum Beat">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x0b</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.08">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x0b</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.08">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x0c</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.08">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x0d</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>2</Afterimage>
-	</Object>
-	<Object type="0xC69D" id="Storm Feather">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x0e</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x0e</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x0f</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x10</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>2</Afterimage>
-	</Object>
-	<Object type="0xC6A6" id="Ink Lash">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x11</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x11</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x12</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x13</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>3</Afterimage>
-	</Object>
-	<Object type="0xC6A7" id="Living Blot">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x14</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.12">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x14</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.12">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x15</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.12">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x16</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-	</Object>
-	<Object type="0xC6A8" id="Pure Pigment">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x17</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x17</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x18</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x19</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-	</Object>
-	<Object type="0xC6A9" id="Palette Knife">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x1a</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.12">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x1a</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.12">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x1b</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.12">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x1c</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>2</Afterimage>
-	</Object>
-	<Object type="0xC6AA" id="Master's Stroke">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x1d</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x1d</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x1e</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x1f</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>5</Afterimage>
-	</Object>
-	<Object type="0xC6AB" id="Gilt Splinter">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x20</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x20</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x21</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x22</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>2</Afterimage>
-	</Object>
-	<Object type="0xC6B5" id="Sky Fang">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x23</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x23</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x24</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x25</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>3</Afterimage>
-	</Object>
-	<Object type="0xC6B6" id="Plume Dart">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x26</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x26</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x27</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x28</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>2</Afterimage>
-	</Object>
-	<Object type="0xC6B7" id="Wind Scale">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x29</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x29</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x2a</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x2b</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-	</Object>
-	<Object type="0xC6B8" id="Swallowed Star">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x2c</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x2c</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x2d</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x2e</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>4</Afterimage>
-	</Object>
-	<Object type="0xC6B9" id="Acid Gob">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x2f</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.1">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x2f</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x30</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x31</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-	</Object>
-	<Object type="0xC6BA" id="Blood Pearl">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x32</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.1">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x32</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x33</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x34</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-	</Object>
-	<Object type="0xC6BB" id="Coil Shock">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x35</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x35</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x36</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x37</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>2</Afterimage>
-	</Object>
-	<Object type="0xC6C9" id="Razor Card">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x38</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x38</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x39</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x3a</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>2</Afterimage>
-	</Object>
-	<Object type="0xC6CA" id="High Chip">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x3b</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.08">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x3b</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.08">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x3c</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.08">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x3d</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-	</Object>
-	<Object type="0xC6CB" id="Burning Heart">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x3e</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.08">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x3e</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.08">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x3f</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.08">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x40</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>2</Afterimage>
-	</Object>
-	<Object type="0xC6CC" id="Black Spade">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x41</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x41</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x42</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x43</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>3</Afterimage>
-	</Object>
-	<Object type="0xC6CD" id="Loaded Die">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x44</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.08">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x44</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.08">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x45</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.08">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x46</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-	</Object>
-	<Object type="0xC6CE" id="Lucky Coin">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x47</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x47</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x48</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x49</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-	</Object>
-	<Object type="0xC6CF" id="House Ball">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x4a</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x4a</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x4b</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x4c</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>4</Afterimage>
-	</Object>
-	<Object type="0xC6D8" id="Dawn Crescent">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x4d</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x4d</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x4e</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x4f</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>3</Afterimage>
-	</Object>
-	<Object type="0xC6D9" id="Pathfinder">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x50</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x50</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x51</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x52</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>3</Afterimage>
-	</Object>
-	<Object type="0xC6DA" id="Climbing Star">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x53</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x53</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x54</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.07">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x55</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-	</Object>
-	<Object type="0xC6DB" id="Shadow Knife">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x56</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x56</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x57</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x58</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Afterimage>2</Afterimage>
-	</Object>
-	<Object type="0xC6DC" id="Sun Lance">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x59</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.06">
-				<Texture>
-					<File>crucibleShots32x32</File>
-					<Index>0x59</Index>
-				</Texture>
-			</Frame>
 			<Frame time="0.06">
 				<Texture>
 					<File>crucibleShots32x32</File>
@@ -3087,22 +2887,22 @@
 					<Index>0x5b</Index>
 				</Texture>
 			</Frame>
-		</Animation>
-		<Afterimage>4</Afterimage>
-	</Object>
-	<Object type="0xC6DD" id="Dawn Spark">
-		<Class>Projectile</Class>
-		<Texture>
-			<File>crucibleShots32x32</File>
-			<Index>0x5c</Index>
-		</Texture>
-		<Animation prob="1.0">
-			<Frame time="0.08">
+			<Frame time="0.06">
 				<Texture>
 					<File>crucibleShots32x32</File>
 					<Index>0x5c</Index>
 				</Texture>
 			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
+	</Object>
+	<Object type="0xC699" id="Static Orb">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x5d</Index>
+		</Texture>
+		<Animation prob="1.0">
 			<Frame time="0.08">
 				<Texture>
 					<File>crucibleShots32x32</File>
@@ -3115,31 +2915,860 @@
 					<Index>0x5e</Index>
 				</Texture>
 			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x5f</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC69A" id="Storm Spark">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x60</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.09">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x60</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.09">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x61</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC69B" id="Thunder Javelin">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x62</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x62</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x63</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x64</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>4</Afterimage>
+	</Object>
+	<Object type="0xC69C" id="Drum Beat">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x65</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x65</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x66</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x67</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC69D" id="Storm Feather">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x68</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x68</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x69</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x6a</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC6A6" id="Ink Lash">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x6b</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x6b</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x6c</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x6d</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
+	</Object>
+	<Object type="0xC6A7" id="Living Blot">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x6e</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x6e</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x6f</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x70</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6A8" id="Pure Pigment">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x71</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x71</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x72</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x73</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6A9" id="Palette Knife">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x74</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x74</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x75</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x76</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC6AA" id="Master's Stroke">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x77</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x77</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x78</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x79</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>5</Afterimage>
+	</Object>
+	<Object type="0xC6AB" id="Gilt Splinter">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x7a</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x7a</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x7b</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x7c</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC6B5" id="Sky Fang">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x7d</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x7d</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x7e</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x7f</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
+	</Object>
+	<Object type="0xC6B6" id="Plume Dart">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x80</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x80</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x81</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x82</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC6B7" id="Wind Scale">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x83</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x83</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x84</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x85</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6B8" id="Swallowed Star">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x86</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x86</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x87</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x88</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>4</Afterimage>
+	</Object>
+	<Object type="0xC6B9" id="Acid Gob">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x89</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x89</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x8a</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x8b</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6BA" id="Blood Pearl">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x8c</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x8c</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x8d</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x8e</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6BB" id="Coil Shock">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x8f</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x8f</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x90</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x91</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC6C9" id="Razor Card">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x92</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x92</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x93</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x94</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC6CA" id="High Chip">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x95</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x95</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x96</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x97</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6CB" id="Burning Heart">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x98</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x98</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x99</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x9a</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC6CC" id="Black Spade">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x9b</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x9b</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x9c</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x9d</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
+	</Object>
+	<Object type="0xC6CD" id="Loaded Die">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x9e</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x9e</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x9f</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xa0</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6CE" id="Lucky Coin">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0xa1</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xa1</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xa2</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xa3</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6CF" id="House Ball">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0xa4</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xa4</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xa5</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xa6</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>4</Afterimage>
+	</Object>
+	<Object type="0xC6D8" id="Dawn Crescent">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0xa7</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xa7</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xa8</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xa9</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
+	</Object>
+	<Object type="0xC6D9" id="Pathfinder">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0xaa</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xaa</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xab</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xac</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
+	</Object>
+	<Object type="0xC6DA" id="Climbing Star">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0xad</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xad</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xae</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xaf</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6DB" id="Shadow Knife">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0xb0</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xb0</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xb1</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xb2</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC6DC" id="Sun Lance">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0xb3</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xb3</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xb4</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xb5</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>4</Afterimage>
+	</Object>
+	<Object type="0xC6DD" id="Dawn Spark">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0xb6</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xb6</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xb7</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0xb8</Index>
+				</Texture>
+			</Frame>
 		</Animation>
 	</Object>
 	<Object type="0xC6DE" id="Echo Shard">
 		<Class>Projectile</Class>
 		<Texture>
 			<File>crucibleShots32x32</File>
-			<Index>0x5f</Index>
+			<Index>0xb9</Index>
 		</Texture>
 		<Animation prob="1.0">
 			<Frame time="0.07">
 				<Texture>
 					<File>crucibleShots32x32</File>
-					<Index>0x5f</Index>
+					<Index>0xb9</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.07">
 				<Texture>
 					<File>crucibleShots32x32</File>
-					<Index>0x60</Index>
+					<Index>0xba</Index>
 				</Texture>
 			</Frame>
 			<Frame time="0.07">
 				<Texture>
 					<File>crucibleShots32x32</File>
-					<Index>0x61</Index>
+					<Index>0xbb</Index>
 				</Texture>
 			</Frame>
 		</Animation>
@@ -4293,7 +4922,7 @@
 		<Item />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x54</Index>
+			<Index>0x36</Index>
 		</Texture>
 		<SlotType>10</SlotType>
 		<Soulbound />
@@ -4350,7 +4979,7 @@
 		<Item />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x55</Index>
+			<Index>0x37</Index>
 		</Texture>
 		<SlotType>10</SlotType>
 		<Soulbound />
@@ -4407,7 +5036,7 @@
 		<Item />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x56</Index>
+			<Index>0x38</Index>
 		</Texture>
 		<SlotType>10</SlotType>
 		<Soulbound />
@@ -4464,7 +5093,7 @@
 		<Item />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x57</Index>
+			<Index>0x39</Index>
 		</Texture>
 		<SlotType>10</SlotType>
 		<Soulbound />
@@ -4530,7 +5159,7 @@
 		<Item />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x58</Index>
+			<Index>0x3a</Index>
 		</Texture>
 		<SlotType>10</SlotType>
 		<Soulbound />
@@ -4546,7 +5175,7 @@
 		<Item />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x59</Index>
+			<Index>0x3b</Index>
 		</Texture>
 		<SlotType>23</SlotType>
 		<Description>The Storm Warden's own rod. Lightning has always known its way to it.</Description>
@@ -4574,7 +5203,7 @@
 		<Item />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x5a</Index>
+			<Index>0x3c</Index>
 		</Texture>
 		<SlotType>25</SlotType>
 		<Description>The brush the Unlit painted the dark with. It would like to try something brighter.</Description>
@@ -4612,7 +5241,7 @@
 		<Item />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x5b</Index>
+			<Index>0x3d</Index>
 		</Texture>
 		<SlotType>128</SlotType>
 		<Description>It still has a taste for the sky. Feed it something else.</Description>
@@ -4639,7 +5268,7 @@
 		<Item />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x5c</Index>
+			<Index>0x3e</Index>
 		</Texture>
 		<SlotType>22</SlotType>
 		<Description>Four cards, all of them hers. She marked them so that she would always know. Now you do.</Description>
@@ -4668,7 +5297,7 @@
 		<Item />
 		<Texture>
 			<File>crucible16x16</File>
-			<Index>0x5d</Index>
+			<Index>0x3f</Index>
 		</Texture>
 		<SlotType>9</SlotType>
 		<Description>Plain gold, worn thin on the inside. He had nothing engraved on it: there was nobody above him to read it.</Description>
