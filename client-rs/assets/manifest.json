@@ -3786,16 +3786,6 @@
    "dir": "down"
   },
   {
-   "name": "realm2Chars32x32",
-   "file": "kabam/rotmg/assets/custom/images/Realm2Chars32x32.png",
-   "mask": null,
-   "w": 32,
-   "h": 32,
-   "sheet_w": 224,
-   "sheet_h": 32,
-   "dir": "right"
-  },
-  {
    "name": "realm2Chars48x48",
    "file": "kabam/rotmg/assets/custom/images/Realm2Chars48x48.png",
    "mask": null,

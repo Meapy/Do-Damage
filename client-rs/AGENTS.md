@@ -305,7 +305,10 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   the champion comes about 8 s after `floor`, can't be hurt for 3 s, and `/smite` past two phases at once skips the first.
   It uses this PC's saved options (Music off there is off in the test): set `CLIENT_APPDATA` to a
   folder with its own `betterSkillys-rs/settings.txt` for others. `music:` and `sound:` lines in the log
-  say what played. `/tppos x y` puts you where a phase wants you (whole numbers, on ground that's there). A whole climb:
+  say what played. `/tppos x y` puts you where a phase wants you (whole numbers, on ground that's there:
+  onto a realm's sea it does nothing and says nothing, so follow it with `/pos`). To see monsters side by side, `/spawn
+  {"spawns":[{"name":"..","x":[..],"y":[..]}]}` round that spot; `/realm2 camp <name>` stops at the
+  camp's edge, its boss out of sight. A whole climb:
   `/crucible;;/god;;GO;;/crucible up` (walks you up every way) and a `/smite 60 9999999` every line after.
 - **The Arena's fights:** `--say "/arena;;/god;;/arenatest probe 70 <names, split by commas>"`
   with the bot, then read `ArenaProbe:` in `build/iso<N>/ws/logs` (about 25 s a boss). A boss whose

@@ -28,7 +28,7 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 - **Redrawn from the door to the thrones:** Kaldrun, Ysolde and Hrimgar are drawn as finely as the Crucible's champions, in the ice, out of it and in their second forms. So are the Seal Keepers, every monster, relic, seal, coffin and brazier, and all fourteen kinds of shot, which are animated now. Their pets wear the new look too. The fights, loot and everything's size are the same.
 
 ### Realm 2
-- **98 monsters redrawn:** every smaller monster of its lands and camps, from Cubelets and Drowned Buccaneers to the smuggled tiger, now has a drawing of its own with far more detail, and its own way of striking. So do Loki, Chronos, Raijin, Apollo, Artemis and Fenrir, and the Gilded Thief, Starborn Colossus, Blight Mother and Rime Herald with all they bring. The smallest stand a little bigger so you can see them; they hit and are hit as before. Pets made in their likeness match.
+- **Every one of its own monsters redrawn:** all 167, each with a drawing of its own, far more detail and its own way of striking. That's both quest bosses of every land, from the Tesseract and the Abyssal Kraken to the Tyrant King; the Plague Doctor, Possessed Pumpkin and Ancient Kaiju; the bosses waiting in the camps and by the waystones; Loki, Chronos, Raijin, Apollo, Artemis and Fenrir; and everything smaller, down to the Cubelets. Bosses stand as tall as they did and the smallest a little taller so you can see them; all hit and are hit as before. Pets made in their likeness match.
 
 ### Your vault
 - **Key & Pet Storage takes more:** Vials of Pure Darkness, Oryx's incantations (the Inferno's and Elysium's among them) and the Sword, Shield and Helmet Runes now go in with your keys.

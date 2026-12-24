@@ -2156,12 +2156,12 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   all from a Megalodon, `Player.Frozen`, and Slowed 2 s on all; 360 / 620 within 3.25, 55 HP).
   An untiered scepter or spell takes the top tier's look and its Activate's `color`. World server
   and client together (the cues, walls and items' icons are the client's).
-- **Realm 2's smaller monsters redrawn** (2026-12-24; `tools/realm2/drawn/`, `tools/build_realm2.py`,
-  `custom/Realm2Objects.xml`): the 98 that were 8x8 or 16x16 are at 48x48 (`realm2Chars48x48`), the
-  gods and the Gilded Thief, Starborn Colossus, Blight Mother and Rime Herald at 80x80
-  (`realm2Chars80x80`), each a function of its pose in `lands1.py` to `lands3.py`, `camps.py`,
-  `gods.py` or `events.py`, on the body parts of `kit.py`. The lands' and camps' bosses are still
-  32x32 (`lands32*.py`, `camps32.py`, `guards32.py`, `big.py`). The pets and allies that borrow a picture are pointed at it by the
+- **Realm 2's monsters redrawn** (2026-12-24; `tools/realm2/drawn/`, `tools/build_realm2.py`,
+  `custom/Realm2Objects.xml`): all 167, the small ones and helpers at 48x48 (`realm2Chars48x48`), the
+  bosses and gods at 80x80 (`realm2Chars80x80`), each a function of its pose: `lands1.py` to
+  `lands3.py`, `camps.py`, `gods.py`, `events.py`, and the lands', camps' and newest events' bosses in
+  `bosses1.py` to `bosses5.py`, on the body parts of `kit.py`. The waystones stay 32x32
+  (`waystone.py`, `big.py`). The pets and allies that borrow a picture are pointed at it by the
   builder's `LOOKALIKES`, with a `Size` of their own there. Running the builder also rewrites the
   models and `types.json` with LF endings: check `git diff --ignore-cr-at-eol` before staging those.
 - **The Ice Tomb redrawn** (2026-12-24; `tools/ice_tomb/court.py`, `dead.py`, `props.py`,
@@ -2974,11 +2974,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   with `empowered`, Empowered), `/realm2 next <land> [empowered]` brings that land next.
 
 - **Three more lands and events** (2026-12-17; `BehaviorDb.Realm2NewLands.cs`, `Realm2Themes`,
-  `RealmEventGrounds`, art `tools/realm2/lands32c.py`, `land_scenery2.py` (15 models, 3 floors)): the Plague
+  `RealmEventGrounds`, art `tools/realm2/drawn/bosses5.py`, `land_scenery2.py` (15 models, 3 floors)): the Plague
   Doctor (`plague`, the Plaguebound Church; Toxic Sewers Portal), the Possessed Pumpkin (`hollow`, the Haunted
   Hollow; Haunted Cemetery Portal) and the Ancient Kaiju (`primal`, the Primeval Jungle; Secluded Thicket
   Portal), after Exalted Sanctum's bosses of those names (AGPL-3.0; art, shots, health, loot and the lands'
-  monsters are ours). Every monster is 32x32, most scenery solid. They come in both realms. The Doctor's
+  monsters are ours). Most scenery is solid. They come in both realms. The Doctor's
   `Plague Cure` boils over after 17 s, or broken `TransformOnDeath` into a `Spilt Cure` that heals 70 every
   0.8 s for 7 s; the pumpkin is shielded at 60% until its six `Possessed Pumpkinling` fall or 22 s pass. They
   have lines of their own since (below).
@@ -3027,7 +3027,7 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   (`Realm2Layout.LairOf`). Each land follows the quests it placed (`Realm2Area.Quests`), wherever they
   go, and brings another only once that one is gone. They come from the land's seed, so
   the snapshot needn't keep them, but a change to the painter must raise `Realm2Generator.Version`. The
-  fights are `BehaviorDb.Realm2Quests.cs`, the art `tools/realm2/lands32.py`, `lands32b.py` and
+  fights are `BehaviorDb.Realm2Quests.cs`, the art `tools/realm2/drawn/bosses1.py` to `bosses3.py` and
   `land_scenery.py`. Admins: `/realm2 lair [land] [1|2]` goes to one.
   **Everything counts** (`RealmManager.Score.cs`): an event is 200, a waystone's guardian 50, a camp 40, a
   land's quest 12, a god or a land's monster 1, the rest capped at 5 events' worth (`BonusEvents`) and

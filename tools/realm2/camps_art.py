@@ -1,6 +1,6 @@
 """Realm 2's camps (tools/build_realm2.py): a palette for each, and the pixel-map scenery of the small
-fights that wait between its lands (RealmManager.Camps.cs). Their monsters are in camps32.py (the
-bosses) and drawn/camps.py.
+fights that wait between its lands (RealmManager.Camps.cs). Their monsters are in drawn/camps.py
+(the small ones) and drawn/bosses4.py.
 """
 from . import art
 

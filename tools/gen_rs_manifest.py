@@ -274,7 +274,6 @@ RS_ONLY_CHARS = [
     ("elysiumChars16x16", "kabam/rotmg/assets/custom/images/ElysiumChars16x16.png", 16, 16, 112, 16, "right"),
     ("elysiumOryx16x16", "kabam/rotmg/assets/custom/images/ElysiumOryx16x16.png", 16, 16, 112, 16, "down"),
     # Realm 2's monsters and quest monsters (tools/build_realm2.py)
-    ("realm2Chars32x32", "kabam/rotmg/assets/custom/images/Realm2Chars32x32.png", 32, 32, 224, 32, "right"),
     ("realm2Chars48x48", "kabam/rotmg/assets/custom/images/Realm2Chars48x48.png", 48, 48, 336, 48, "right"),
     ("realm2Chars80x80", "kabam/rotmg/assets/custom/images/Realm2Chars80x80.png", 80, 80, 560, 80, "right"),
     # the Nexus's villagers and bees (tools/build_nexus_garden.py)

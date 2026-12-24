@@ -1001,7 +1001,7 @@
    <Object type="0x6c0c" id="Abyssal Krakenling">
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>realm2Chars32x32</File>
+         <File>realm2Chars80x80</File>
          <Index>9</Index>
       </AnimatedTexture>
       <NoMiniMap/>
@@ -1018,7 +1018,7 @@
          <Speed>140</Speed>
          <LifetimeMS>800</LifetimeMS>
       </Projectile>
-      <Size>35</Size>
+      <Size>14</Size>
       <ShadowSize>100</ShadowSize>
    </Object>
    <Object type="0x6c0d" id="Abyssal Krakenling Generator">
@@ -1026,7 +1026,7 @@
       <Class>Equipment</Class>
       <Item/>
       <AnimatedTexture>
-         <File>realm2Chars32x32</File>
+         <File>realm2Chars80x80</File>
          <Index>9</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
@@ -1041,7 +1041,7 @@
    <Object type="0x6c0e" id="Ember Matriarch">
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>realm2Chars32x32</File>
+         <File>realm2Chars80x80</File>
          <Index>16</Index>
       </AnimatedTexture>
       <NoMiniMap/>
@@ -1059,7 +1059,7 @@
          <LifetimeMS>700</LifetimeMS>
          <Bleed duration="3">83</Bleed>
       </Projectile>
-      <Size>35</Size>
+      <Size>14</Size>
       <ShadowSize>100</ShadowSize>
    </Object>
    <Object type="0x6c0f" id="Ember Matriarch Generator">
@@ -1067,7 +1067,7 @@
       <Class>Equipment</Class>
       <Item/>
       <AnimatedTexture>
-         <File>realm2Chars32x32</File>
+         <File>realm2Chars80x80</File>
          <Index>16</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
@@ -1295,7 +1295,7 @@
    <Object type="0x6c1c" id="Jade Golem">
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>realm2Chars32x32</File>
+         <File>realm2Chars80x80</File>
          <Index>15</Index>
       </AnimatedTexture>
       <NoMiniMap/>
@@ -1313,7 +1313,7 @@
          <Speed>100</Speed>
          <LifetimeMS>800</LifetimeMS>
       </Projectile>
-      <Size>27</Size>
+      <Size>11</Size>
       <ShadowSize>100</ShadowSize>
    </Object>
    <Object type="0x6c1d" id="Jade Golem Generator">
@@ -1321,7 +1321,7 @@
       <Class>Equipment</Class>
       <Item/>
       <AnimatedTexture>
-         <File>realm2Chars32x32</File>
+         <File>realm2Chars80x80</File>
          <Index>15</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>
@@ -1370,7 +1370,7 @@
    <Object type="0x6c20" id="Oni Warlord">
       <Class>Character</Class>
       <AnimatedTexture>
-         <File>realm2Chars32x32</File>
+         <File>realm2Chars80x80</File>
          <Index>14</Index>
       </AnimatedTexture>
       <NoMiniMap/>
@@ -1387,7 +1387,7 @@
          <LifetimeMS>800</LifetimeMS>
          <ConditionEffect duration="1">Armor Broken</ConditionEffect>
       </Projectile>
-      <Size>27</Size>
+      <Size>11</Size>
       <ShadowSize>100</ShadowSize>
    </Object>
    <Object type="0x6c21" id="Oni Warlord Generator">
@@ -1395,7 +1395,7 @@
       <Class>Equipment</Class>
       <Item/>
       <AnimatedTexture>
-         <File>realm2Chars32x32</File>
+         <File>realm2Chars80x80</File>
          <Index>14</Index>
       </AnimatedTexture>
       <SlotType>10</SlotType>

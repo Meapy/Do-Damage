@@ -303,6 +303,6 @@ class Zoom:
         return self.raw.image()
 
 
-def big():
-    """An 80x80 cell, drawn in 48x48 units."""
-    return Zoom(Figure(80, 80), 5 / 3)
+def big(wide=False):
+    """An 80x80 cell, drawn in 48x48 units: twice as wide for a strike that reaches."""
+    return Zoom(Figure(160 if wide else 80, 80), 5 / 3)

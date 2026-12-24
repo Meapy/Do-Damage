@@ -1,19 +1,16 @@
-"""Drawing for Realm 2's 32 by 32 monsters (camps32.py and the rest): shapes filled with a ramp and
-lit as if they were solid, the light from the upper left, as the Black Between's bosses are
-(black_between/bosses.py, whose canvas and wings these use). The client draws the black outline.
+"""Drawing at 32 by 32 (the waystones: waystone.py): shapes filled with a ramp and lit as if they were
+solid, the light from the upper left, as the Black Between's bosses are (black_between/bosses.py, whose
+canvas and wings these use). The client draws the black outline.
 
 `Fig` is a canvas with a drawing for each part of a body: `vol` fills a set of pixels as a rounded
 solid, `limb` a tapering arm or leg through its joints, `ball`, `poly`, `line` and `dots` the rest.
-Hand-placed pixels (`map`) go on last. A monster is a function of its pose (STAND, WALK1, WALK2, WIND,
-STRIKE) that returns a Fig; `strip` lays the poses out as an animated sheet's seven frames.
-"""
+Hand-placed pixels (`map`) go on last."""
 import math
 
 from PIL import Image
 
 from black_between import bosses as bb
 
-STAND, WALK1, WALK2, WIND, STRIKE = range(5)
 C, R = bb.C, bb.R
 SIZE = 32
 
@@ -166,30 +163,3 @@ class Fig(bb.Canvas):
         out.paste(self.img, (dx, dy))
         self.img = out
         return self
-
-
-def strip(draw, size=SIZE):
-    """A monster's seven frames: stand, two steps, (none), wind up, and the strike, two cells wide."""
-    out = Image.new("RGBA", (size * 7, size), (0, 0, 0, 0))
-    for pose, cell in ((STAND, 0), (WALK1, 1), (WALK2, 2), (WIND, 4)):
-        out.paste(draw(pose).img, (cell * size, 0))
-    last = draw(STRIKE).img
-    out.paste(last, (5 * size, 0))
-    return out
-
-
-def preview(figs, path, zoom=8, cols=5, back=(74, 92, 58)):
-    """Every pose of each monster, with the client's outline, enlarged."""
-    rows = []
-    for draw in figs:
-        row = Image.new("RGBA", ((cols + 1) * (SIZE + 4), SIZE + 4), back + (255,))
-        for p in range(cols):
-            img = bb.outline(draw(p).img) if hasattr(bb, "outline") else draw(p).img
-            row.alpha_composite(img, (p * (SIZE + 4) + 2, 2))
-        rows.append(row)
-    out = Image.new("RGB", (rows[0].width, sum(r.height for r in rows)), back)
-    y = 0
-    for r in rows:
-        out.paste(r.convert("RGB"), (0, y))
-        y += r.height
-    out.resize((out.width * zoom, out.height * zoom), 0).save(path)

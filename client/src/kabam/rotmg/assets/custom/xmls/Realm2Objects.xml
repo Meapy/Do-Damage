@@ -3123,17 +3123,18 @@
 		<Enemy />
 		<Group>Realm 2 cube</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>0</Index>
 		</AnimatedTexture>
 		<HitSound>monster/cube_god_hit</HitSound>
 		<DeathSound>monster/cube_god_death</DeathSound>
-		<Size>120</Size>
+		<Size>48</Size>
 		<MaxHitPoints>14000</MaxHitPoints>
 		<Defense>22</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Flying />
 		<Projectile id="0">
 			<ObjectId>Crystal Shard</ObjectId>
@@ -3161,17 +3162,18 @@
 		<Enemy />
 		<Group>Realm 2 cube</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>1</Index>
 		</AnimatedTexture>
 		<HitSound>monster/cube_god_hit</HitSound>
 		<DeathSound>monster/cube_god_death</DeathSound>
-		<Size>120</Size>
+		<Size>48</Size>
 		<MaxHitPoints>12000</MaxHitPoints>
 		<Defense>25</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Silver Shield</ObjectId>
 			<Damage>150</Damage>
@@ -3304,17 +3306,18 @@
 		<Enemy />
 		<Group>Realm 2 penta</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>2</Index>
 		</AnimatedTexture>
 		<HitSound>monster/beholder_hit</HitSound>
 		<DeathSound>monster/beholder_death</DeathSound>
-		<Size>120</Size>
+		<Size>48</Size>
 		<MaxHitPoints>15000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Flying />
 		<Projectile id="0">
 			<ObjectId>Red Star</ObjectId>
@@ -3342,17 +3345,18 @@
 		<Enemy />
 		<Group>Realm 2 penta</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>3</Index>
 		</AnimatedTexture>
 		<HitSound>monster/beholder_hit</HitSound>
 		<DeathSound>monster/beholder_death</DeathSound>
-		<Size>120</Size>
+		<Size>48</Size>
 		<MaxHitPoints>12000</MaxHitPoints>
 		<Defense>18</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Flying />
 		<Projectile id="0">
 			<ObjectId>White Bolt</ObjectId>
@@ -3477,17 +3481,18 @@
 		<Enemy />
 		<Group>Realm 2 lost</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>4</Index>
 		</AnimatedTexture>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>120</Size>
+		<Size>48</Size>
 		<MaxHitPoints>12000</MaxHitPoints>
 		<Defense>22</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Blade</ObjectId>
 			<Damage>140</Damage>
@@ -3513,17 +3518,18 @@
 		<Enemy />
 		<Group>Realm 2 lost</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>5</Index>
 		</AnimatedTexture>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>15000</MaxHitPoints>
 		<Defense>25</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Dark Gray Spinner</ObjectId>
 			<Damage>140</Damage>
@@ -3640,17 +3646,18 @@
 		<Enemy />
 		<Group>Realm 2 hermit</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>6</Index>
 		</AnimatedTexture>
 		<HitSound>monster/crab_hit</HitSound>
 		<DeathSound>monster/crab_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>14000</MaxHitPoints>
 		<Defense>30</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Aqua Missile</ObjectId>
 			<Damage>140</Damage>
@@ -3677,17 +3684,18 @@
 		<Enemy />
 		<Group>Realm 2 hermit</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>7</Index>
 		</AnimatedTexture>
 		<HitSound>monster/crab_hit</HitSound>
 		<DeathSound>monster/crab_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>12000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Blue Boomerang</ObjectId>
 			<Damage>150</Damage>
@@ -3841,17 +3849,18 @@
 		<Enemy />
 		<Group>Realm 2 ship</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>8</Index>
 		</AnimatedTexture>
 		<HitSound>monster/pirates_hit</HitSound>
 		<DeathSound>monster/pirates_death</DeathSound>
-		<Size>120</Size>
+		<Size>48</Size>
 		<MaxHitPoints>13000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Green Star</ObjectId>
 			<Damage>130</Damage>
@@ -3878,17 +3887,18 @@
 		<Enemy />
 		<Group>Realm 2 ship</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>9</Index>
 		</AnimatedTexture>
 		<HitSound>monster/pirates_hit</HitSound>
 		<DeathSound>monster/pirates_death</DeathSound>
-		<Size>140</Size>
+		<Size>56</Size>
 		<MaxHitPoints>15000</MaxHitPoints>
 		<Defense>18</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Deep Sea Blast</ObjectId>
 			<Damage>150</Damage>
@@ -4003,17 +4013,18 @@
 		<Enemy />
 		<Group>Realm 2 sphinx</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>10</Index>
 		</AnimatedTexture>
 		<HitSound>monster/mummy_hit</HitSound>
 		<DeathSound>monster/mummy_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>14000</MaxHitPoints>
 		<Defense>24</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Yellow Energy Shot</ObjectId>
 			<Damage>130</Damage>
@@ -4039,17 +4050,18 @@
 		<Enemy />
 		<Group>Realm 2 sphinx</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>11</Index>
 		</AnimatedTexture>
 		<HitSound>monster/mummy_hit</HitSound>
 		<DeathSound>monster/mummy_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>12000</MaxHitPoints>
 		<Defense>18</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Yellow Shard Bolt</ObjectId>
 			<Damage>110</Damage>
@@ -4166,17 +4178,18 @@
 		<Enemy />
 		<Group>Realm 2 skull</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>12</Index>
 		</AnimatedTexture>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
-		<Size>120</Size>
+		<Size>48</Size>
 		<MaxHitPoints>14000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Cultist Fire Shot</ObjectId>
 			<Damage>140</Damage>
@@ -4202,17 +4215,18 @@
 		<Enemy />
 		<Group>Realm 2 skull</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>13</Index>
 		</AnimatedTexture>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>12000</MaxHitPoints>
 		<Defense>22</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>White Shard Bolt</ObjectId>
 			<Damage>120</Damage>
@@ -4334,17 +4348,18 @@
 		<Enemy />
 		<Group>Realm 2 garden</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>14</Index>
 		</AnimatedTexture>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>14000</MaxHitPoints>
 		<Defense>24</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Red Fire</ObjectId>
 			<Damage>130</Damage>
@@ -4371,17 +4386,18 @@
 		<Enemy />
 		<Group>Realm 2 garden</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>15</Index>
 		</AnimatedTexture>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>15000</MaxHitPoints>
 		<Defense>30</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Crystal Green Shard</ObjectId>
 			<Damage>140</Damage>
@@ -4499,17 +4515,18 @@
 		<Enemy />
 		<Group>Realm 2 dragon</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>16</Index>
 		</AnimatedTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
-		<Size>140</Size>
+		<Size>56</Size>
 		<MaxHitPoints>15000</MaxHitPoints>
 		<Defense>22</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Flying />
 		<Projectile id="0">
 			<ObjectId>Dragon Attack Red Firewave</ObjectId>
@@ -4537,17 +4554,18 @@
 		<Enemy />
 		<Group>Realm 2 dragon</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>17</Index>
 		</AnimatedTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>13000</MaxHitPoints>
 		<Defense>24</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>LOD Red Spinning Fireball</ObjectId>
 			<Damage>140</Damage>
@@ -4676,17 +4694,18 @@
 		<Enemy />
 		<Group>Realm 2 kingdom</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>18</Index>
 		</AnimatedTexture>
 		<HitSound>monster/knights_hit</HitSound>
 		<DeathSound>monster/knights_death</DeathSound>
-		<Size>120</Size>
+		<Size>48</Size>
 		<MaxHitPoints>13000</MaxHitPoints>
 		<Defense>18</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Violet Missile</ObjectId>
 			<Damage>130</Damage>
@@ -4713,17 +4732,18 @@
 		<Enemy />
 		<Group>Realm 2 kingdom</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>19</Index>
 		</AnimatedTexture>
 		<HitSound>monster/knights_hit</HitSound>
 		<DeathSound>monster/knights_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>15000</MaxHitPoints>
 		<Defense>28</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Silver Shield</ObjectId>
 			<Damage>160</Damage>
@@ -4843,17 +4863,18 @@
 		<Enemy />
 		<Group>Realm 2 bees</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>20</Index>
 		</AnimatedTexture>
 		<HitSound>monster/flies_hit</HitSound>
 		<DeathSound>monster/flies_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>13000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Flying />
 		<Projectile id="0">
 			<ObjectId>EH Yellow Glaive</ObjectId>
@@ -4881,17 +4902,18 @@
 		<Enemy />
 		<Group>Realm 2 bees</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>21</Index>
 		</AnimatedTexture>
 		<HitSound>monster/flies_hit</HitSound>
 		<DeathSound>monster/flies_death</DeathSound>
-		<Size>140</Size>
+		<Size>56</Size>
 		<MaxHitPoints>15000</MaxHitPoints>
 		<Defense>18</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Flying />
 		<Projectile id="0">
 			<ObjectId>EH Red Glaive</ObjectId>
@@ -5008,17 +5030,18 @@
 		<Enemy />
 		<Group>Realm 2 thief</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>22</Index>
 		</AnimatedTexture>
 		<HitSound>monster/goblins_hit</HitSound>
 		<DeathSound>monster/goblins_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>14000</MaxHitPoints>
 		<Defense>22</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Gold Blade</ObjectId>
 			<Damage>150</Damage>
@@ -5045,17 +5068,18 @@
 		<Enemy />
 		<Group>Realm 2 thief</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>23</Index>
 		</AnimatedTexture>
 		<HitSound>monster/goblins_hit</HitSound>
 		<DeathSound>monster/goblins_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>15000</MaxHitPoints>
 		<Defense>30</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Gold Fireball</ObjectId>
 			<Damage>140</Damage>
@@ -5185,17 +5209,18 @@
 		<Enemy />
 		<Group>Realm 2 star</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>24</Index>
 		</AnimatedTexture>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>14000</MaxHitPoints>
 		<Defense>25</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Flying />
 		<Projectile id="0">
 			<ObjectId>White Prism</ObjectId>
@@ -5240,17 +5265,18 @@
 		<Enemy />
 		<Group>Realm 2 star</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>25</Index>
 		</AnimatedTexture>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
-		<Size>120</Size>
+		<Size>48</Size>
 		<MaxHitPoints>13000</MaxHitPoints>
 		<Defense>18</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Flying />
 		<Projectile id="0">
 			<ObjectId>LOD Blue Fireball</ObjectId>
@@ -5367,17 +5393,18 @@
 		<Enemy />
 		<Group>Realm 2 blight</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>26</Index>
 		</AnimatedTexture>
 		<HitSound>monster/slimes_hit</HitSound>
 		<DeathSound>monster/slimes_death</DeathSound>
-		<Size>140</Size>
+		<Size>56</Size>
 		<MaxHitPoints>15000</MaxHitPoints>
 		<Defense>24</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>GC Green Mushroom Blast</ObjectId>
 			<Damage>140</Damage>
@@ -5404,17 +5431,18 @@
 		<Enemy />
 		<Group>Realm 2 blight</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>27</Index>
 		</AnimatedTexture>
 		<HitSound>monster/slimes_hit</HitSound>
 		<DeathSound>monster/slimes_death</DeathSound>
-		<Size>140</Size>
+		<Size>56</Size>
 		<MaxHitPoints>14000</MaxHitPoints>
 		<Defense>28</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>GC Green Mushroom Wave</ObjectId>
 			<Damage>150</Damage>
@@ -5542,17 +5570,18 @@
 		<Enemy />
 		<Group>Realm 2 frost</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>28</Index>
 		</AnimatedTexture>
 		<HitSound>monster/mummies_hit</HitSound>
 		<DeathSound>monster/mummies_death</DeathSound>
-		<Size>140</Size>
+		<Size>56</Size>
 		<MaxHitPoints>15000</MaxHitPoints>
 		<Defense>28</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Ice Boulder</ObjectId>
 			<Damage>150</Damage>
@@ -5580,17 +5609,18 @@
 		<Enemy />
 		<Group>Realm 2 frost</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
+			<File>realm2Chars80x80</File>
 			<Index>29</Index>
 		</AnimatedTexture>
 		<HitSound>monster/mummies_hit</HitSound>
 		<DeathSound>monster/mummies_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>13000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Frost Fang</ObjectId>
 			<Damage>140</Damage>
@@ -5618,12 +5648,12 @@
 		<Enemy />
 		<Group>Realm 2 plague</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>30</Index>
+			<File>realm2Chars48x48</File>
+			<Index>61</Index>
 		</AnimatedTexture>
 		<HitSound>monster/zombies_hit</HitSound>
 		<DeathSound>monster/zombies_death</DeathSound>
-		<Size>62</Size>
+		<Size>41</Size>
 		<MaxHitPoints>1700</MaxHitPoints>
 		<Defense>10</Defense>
 		<God />
@@ -5647,12 +5677,12 @@
 		<Enemy />
 		<Group>Realm 2 plague</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>31</Index>
+			<File>realm2Chars48x48</File>
+			<Index>62</Index>
 		</AnimatedTexture>
 		<HitSound>monster/zombies_hit</HitSound>
 		<DeathSound>monster/zombies_death</DeathSound>
-		<Size>70</Size>
+		<Size>47</Size>
 		<MaxHitPoints>2000</MaxHitPoints>
 		<Defense>14</Defense>
 		<God />
@@ -5676,12 +5706,12 @@
 		<Enemy />
 		<Group>Realm 2 plague</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>32</Index>
+			<File>realm2Chars48x48</File>
+			<Index>63</Index>
 		</AnimatedTexture>
 		<HitSound>monster/zombies_hit</HitSound>
 		<DeathSound>monster/zombies_death</DeathSound>
-		<Size>72</Size>
+		<Size>48</Size>
 		<MaxHitPoints>2400</MaxHitPoints>
 		<Defense>18</Defense>
 		<God />
@@ -5705,17 +5735,18 @@
 		<Enemy />
 		<Group>Realm 2 plague</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>33</Index>
+			<File>realm2Chars80x80</File>
+			<Index>30</Index>
 		</AnimatedTexture>
 		<HitSound>monster/zombies_hit</HitSound>
 		<DeathSound>monster/zombies_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>15000</MaxHitPoints>
 		<Defense>28</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Sun Shockwave</ObjectId>
 			<Damage>130</Damage>
@@ -5743,17 +5774,18 @@
 		<Enemy />
 		<Group>Realm 2 plague</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>34</Index>
+			<File>realm2Chars80x80</File>
+			<Index>31</Index>
 		</AnimatedTexture>
 		<HitSound>monster/zombies_hit</HitSound>
 		<DeathSound>monster/zombies_death</DeathSound>
-		<Size>125</Size>
+		<Size>50</Size>
 		<MaxHitPoints>13000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Green Gas</ObjectId>
 			<Damage>100</Damage>
@@ -5780,12 +5812,12 @@
 		<Enemy />
 		<Group>Realm 2 hollow</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>35</Index>
+			<File>realm2Chars48x48</File>
+			<Index>64</Index>
 		</AnimatedTexture>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
-		<Size>72</Size>
+		<Size>48</Size>
 		<MaxHitPoints>2200</MaxHitPoints>
 		<Defense>14</Defense>
 		<God />
@@ -5808,12 +5840,12 @@
 		<Enemy />
 		<Group>Realm 2 hollow</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>36</Index>
+			<File>realm2Chars48x48</File>
+			<Index>65</Index>
 		</AnimatedTexture>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
-		<Size>62</Size>
+		<Size>41</Size>
 		<MaxHitPoints>1700</MaxHitPoints>
 		<Defense>6</Defense>
 		<God />
@@ -5838,12 +5870,12 @@
 		<Enemy />
 		<Group>Realm 2 hollow</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>37</Index>
+			<File>realm2Chars48x48</File>
+			<Index>66</Index>
 		</AnimatedTexture>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
-		<Size>68</Size>
+		<Size>45</Size>
 		<MaxHitPoints>1900</MaxHitPoints>
 		<Defense>10</Defense>
 		<God />
@@ -5867,17 +5899,18 @@
 		<Enemy />
 		<Group>Realm 2 hollow</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>38</Index>
+			<File>realm2Chars80x80</File>
+			<Index>32</Index>
 		</AnimatedTexture>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
-		<Size>135</Size>
+		<Size>54</Size>
 		<MaxHitPoints>14000</MaxHitPoints>
 		<Defense>24</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Pumpkin</ObjectId>
 			<Damage>140</Damage>
@@ -5904,17 +5937,18 @@
 		<Enemy />
 		<Group>Realm 2 hollow</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>39</Index>
+			<File>realm2Chars80x80</File>
+			<Index>33</Index>
 		</AnimatedTexture>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
-		<Size>125</Size>
+		<Size>50</Size>
 		<MaxHitPoints>12500</MaxHitPoints>
 		<Defense>18</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Purple Magic</ObjectId>
 			<Damage>120</Damage>
@@ -5941,12 +5975,12 @@
 		<Enemy />
 		<Group>Realm 2 primal</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>40</Index>
+			<File>realm2Chars48x48</File>
+			<Index>67</Index>
 		</AnimatedTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
-		<Size>68</Size>
+		<Size>45</Size>
 		<MaxHitPoints>1800</MaxHitPoints>
 		<Defense>10</Defense>
 		<God />
@@ -5970,12 +6004,12 @@
 		<Enemy />
 		<Group>Realm 2 primal</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>41</Index>
+			<File>realm2Chars48x48</File>
+			<Index>68</Index>
 		</AnimatedTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
-		<Size>78</Size>
+		<Size>52</Size>
 		<MaxHitPoints>2600</MaxHitPoints>
 		<Defense>28</Defense>
 		<God />
@@ -5998,12 +6032,12 @@
 		<Enemy />
 		<Group>Realm 2 primal</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>42</Index>
+			<File>realm2Chars48x48</File>
+			<Index>69</Index>
 		</AnimatedTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
-		<Size>72</Size>
+		<Size>48</Size>
 		<MaxHitPoints>1600</MaxHitPoints>
 		<Defense>6</Defense>
 		<God />
@@ -6027,17 +6061,18 @@
 		<Enemy />
 		<Group>Realm 2 primal</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>43</Index>
+			<File>realm2Chars80x80</File>
+			<Index>34</Index>
 		</AnimatedTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
-		<Size>145</Size>
+		<Size>58</Size>
 		<MaxHitPoints>15000</MaxHitPoints>
 		<Defense>24</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Brown Claw</ObjectId>
 			<Damage>160</Damage>
@@ -6066,17 +6101,18 @@
 		<Enemy />
 		<Group>Realm 2 primal</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>44</Index>
+			<File>realm2Chars80x80</File>
+			<Index>35</Index>
 		</AnimatedTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
-		<Size>140</Size>
+		<Size>56</Size>
 		<MaxHitPoints>15000</MaxHitPoints>
 		<Defense>30</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Slag Boulder</ObjectId>
 			<Damage>140</Damage>
@@ -6104,17 +6140,18 @@
 		<Enemy />
 		<Group>Realm 2 tavern</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>45</Index>
+			<File>realm2Chars80x80</File>
+			<Index>36</Index>
 		</AnimatedTexture>
 		<HitSound>monster/pirates_hit</HitSound>
 		<DeathSound>monster/pirates_death</DeathSound>
-		<Size>100</Size>
+		<Size>40</Size>
 		<MaxHitPoints>7000</MaxHitPoints>
 		<Defense>10</Defense>
 		<Level>10</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Harp Notes Small</ObjectId>
 			<Damage>45</Damage>
@@ -6142,7 +6179,7 @@
 		<Group>Realm 2 tavern</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>61</Index>
+			<Index>70</Index>
 		</AnimatedTexture>
 		<HitSound>monster/pirates_hit</HitSound>
 		<DeathSound>monster/pirates_death</DeathSound>
@@ -6163,7 +6200,7 @@
 		<Group>Realm 2 tavern</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>62</Index>
+			<Index>71</Index>
 		</AnimatedTexture>
 		<HitSound>monster/pirates_hit</HitSound>
 		<DeathSound>monster/pirates_death</DeathSound>
@@ -6183,17 +6220,18 @@
 		<Enemy />
 		<Group>Realm 2 pack</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>46</Index>
+			<File>realm2Chars80x80</File>
+			<Index>37</Index>
 		</AnimatedTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
-		<Size>100</Size>
+		<Size>40</Size>
 		<MaxHitPoints>9000</MaxHitPoints>
 		<Defense>14</Defense>
 		<Level>12</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Blade</ObjectId>
 			<Damage>80</Damage>
@@ -6222,7 +6260,7 @@
 		<Group>Realm 2 pack</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>63</Index>
+			<Index>72</Index>
 		</AnimatedTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
@@ -6242,17 +6280,18 @@
 		<Enemy />
 		<Group>Realm 2 merchant</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>47</Index>
+			<File>realm2Chars80x80</File>
+			<Index>38</Index>
 		</AnimatedTexture>
 		<HitSound>monster/goblins_hit</HitSound>
 		<DeathSound>monster/goblins_death</DeathSound>
-		<Size>90</Size>
+		<Size>36</Size>
 		<MaxHitPoints>9000</MaxHitPoints>
 		<Defense>12</Defense>
 		<Level>12</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>ChainScytheProj</ObjectId>
 			<Damage>65</Damage>
@@ -6273,7 +6312,7 @@
 		<Group>Realm 2 merchant</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>64</Index>
+			<Index>73</Index>
 		</AnimatedTexture>
 		<HitSound>monster/goblins_hit</HitSound>
 		<DeathSound>monster/goblins_death</DeathSound>
@@ -6294,7 +6333,7 @@
 		<Group>Realm 2 merchant</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>65</Index>
+			<Index>74</Index>
 		</AnimatedTexture>
 		<HitSound>monster/goblins_hit</HitSound>
 		<DeathSound>monster/goblins_death</DeathSound>
@@ -6316,7 +6355,7 @@
 		<Group>Realm 2 merchant</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>66</Index>
+			<Index>75</Index>
 		</AnimatedTexture>
 		<HitSound>monster/goblins_hit</HitSound>
 		<DeathSound>monster/goblins_death</DeathSound>
@@ -6337,7 +6376,7 @@
 		<Group>Realm 2 merchant</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>67</Index>
+			<Index>76</Index>
 		</AnimatedTexture>
 		<HitSound>monster/goblins_hit</HitSound>
 		<DeathSound>monster/goblins_death</DeathSound>
@@ -6358,17 +6397,18 @@
 		<Enemy />
 		<Group>Realm 2 falsword</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>48</Index>
+			<File>realm2Chars80x80</File>
+			<Index>39</Index>
 		</AnimatedTexture>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<Size>115</Size>
+		<Size>46</Size>
 		<MaxHitPoints>13000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Level>14</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Gold Blade</ObjectId>
 			<Damage>75</Damage>
@@ -6395,17 +6435,18 @@
 		<Enemy />
 		<Group>Realm 2 rebel</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>49</Index>
+			<File>realm2Chars80x80</File>
+			<Index>40</Index>
 		</AnimatedTexture>
 		<HitSound>monster/knights_hit</HitSound>
 		<DeathSound>monster/knights_death</DeathSound>
-		<Size>95</Size>
+		<Size>38</Size>
 		<MaxHitPoints>15000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Level>15</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Silver Shield</ObjectId>
 			<Damage>100</Damage>
@@ -6433,7 +6474,7 @@
 		<Group>Realm 2 rebel</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>68</Index>
+			<Index>77</Index>
 		</AnimatedTexture>
 		<HitSound>monster/knights_hit</HitSound>
 		<DeathSound>monster/knights_death</DeathSound>
@@ -6454,7 +6495,7 @@
 		<Group>Realm 2 rebel</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>69</Index>
+			<Index>78</Index>
 		</AnimatedTexture>
 		<HitSound>monster/knights_hit</HitSound>
 		<DeathSound>monster/knights_death</DeathSound>
@@ -6475,7 +6516,7 @@
 		<Group>Realm 2 rebel</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>70</Index>
+			<Index>79</Index>
 		</AnimatedTexture>
 		<HitSound>monster/knights_hit</HitSound>
 		<DeathSound>monster/knights_death</DeathSound>
@@ -6495,17 +6536,18 @@
 		<Enemy />
 		<Group>Realm 2 brood</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>50</Index>
+			<File>realm2Chars80x80</File>
+			<Index>41</Index>
 		</AnimatedTexture>
 		<HitSound>monster/spiders_hit</HitSound>
 		<DeathSound>monster/spiders_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Defense>18</Defense>
 		<Level>17</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Insectile Spike</ObjectId>
 			<Damage>100</Damage>
@@ -6533,7 +6575,7 @@
 		<Group>Realm 2 brood</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>71</Index>
+			<Index>80</Index>
 		</AnimatedTexture>
 		<HitSound>monster/spiders_hit</HitSound>
 		<DeathSound>monster/spiders_death</DeathSound>
@@ -6548,7 +6590,7 @@
 		<Group>Realm 2 brood</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>72</Index>
+			<Index>81</Index>
 		</AnimatedTexture>
 		<HitSound>monster/spiders_hit</HitSound>
 		<DeathSound>monster/spiders_death</DeathSound>
@@ -6569,7 +6611,7 @@
 		<Group>Realm 2 brood</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>73</Index>
+			<Index>82</Index>
 		</AnimatedTexture>
 		<HitSound>monster/spiders_hit</HitSound>
 		<DeathSound>monster/spiders_death</DeathSound>
@@ -6589,12 +6631,12 @@
 		<Enemy />
 		<Group>Realm 2 brood</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>51</Index>
+			<File>realm2Chars48x48</File>
+			<Index>83</Index>
 		</AnimatedTexture>
 		<HitSound>monster/spiders_hit</HitSound>
 		<DeathSound>monster/spiders_death</DeathSound>
-		<Size>95</Size>
+		<Size>63</Size>
 		<MaxHitPoints>9000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Projectile id="0">
@@ -6617,17 +6659,18 @@
 		<Enemy />
 		<Group>Realm 2 forge</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>52</Index>
+			<File>realm2Chars80x80</File>
+			<Index>42</Index>
 		</AnimatedTexture>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
-		<Size>115</Size>
+		<Size>46</Size>
 		<MaxHitPoints>22000</MaxHitPoints>
 		<Defense>24</Defense>
 		<Level>18</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Forge Hammer</ObjectId>
 			<Damage>130</Damage>
@@ -6653,12 +6696,12 @@
 		<Enemy />
 		<Group>Realm 2 forge</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>53</Index>
+			<File>realm2Chars48x48</File>
+			<Index>84</Index>
 		</AnimatedTexture>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
-		<Size>75</Size>
+		<Size>50</Size>
 		<MaxHitPoints>1000</MaxHitPoints>
 		<Defense>0</Defense>
 		<Projectile id="0">
@@ -6675,7 +6718,7 @@
 		<Group>Realm 2 forge</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>74</Index>
+			<Index>85</Index>
 		</AnimatedTexture>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
@@ -6703,7 +6746,7 @@
 		<Group>Realm 2 forge</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>75</Index>
+			<Index>86</Index>
 		</AnimatedTexture>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
@@ -6725,7 +6768,7 @@
 		<Group>Realm 2 forge</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>76</Index>
+			<Index>87</Index>
 		</AnimatedTexture>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
@@ -6746,17 +6789,18 @@
 		<Enemy />
 		<Group>Realm 2 hoard</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>54</Index>
+			<File>realm2Chars80x80</File>
+			<Index>43</Index>
 		</AnimatedTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
-		<Size>135</Size>
+		<Size>54</Size>
 		<MaxHitPoints>26000</MaxHitPoints>
 		<Defense>26</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Dragon Attack Red Small Fireball</ObjectId>
 			<Damage>120</Damage>
@@ -6783,12 +6827,12 @@
 		<Enemy />
 		<Group>Realm 2 hoard</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>55</Index>
+			<File>realm2Chars48x48</File>
+			<Index>88</Index>
 		</AnimatedTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
-		<Size>95</Size>
+		<Size>63</Size>
 		<MaxHitPoints>9000</MaxHitPoints>
 		<Defense>10</Defense>
 		<Projectile id="0">
@@ -6804,17 +6848,18 @@
 		<Enemy />
 		<Group>Realm 2 guard</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>56</Index>
+			<File>realm2Chars80x80</File>
+			<Index>44</Index>
 		</AnimatedTexture>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>30000</MaxHitPoints>
 		<Defense>26</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Blade</ObjectId>
 			<Damage>130</Damage>
@@ -6841,12 +6886,12 @@
 		<Enemy />
 		<Group>Realm 2 guard</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>57</Index>
+			<File>realm2Chars48x48</File>
+			<Index>89</Index>
 		</AnimatedTexture>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<Size>100</Size>
+		<Size>67</Size>
 		<MaxHitPoints>4200</MaxHitPoints>
 		<Defense>14</Defense>
 		<Projectile id="0">
@@ -6862,17 +6907,18 @@
 		<Enemy />
 		<Group>Realm 2 guard</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>58</Index>
+			<File>realm2Chars80x80</File>
+			<Index>45</Index>
 		</AnimatedTexture>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>28000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Flying />
 		<Projectile id="0">
 			<ObjectId>Gold Shot</ObjectId>
@@ -6900,12 +6946,12 @@
 		<Enemy />
 		<Group>Realm 2 guard</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>59</Index>
+			<File>realm2Chars80x80</File>
+			<Index>46</Index>
 		</AnimatedTexture>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<Size>130</Size>
+		<Size>52</Size>
 		<MaxHitPoints>2500</MaxHitPoints>
 		<Defense>0</Defense>
 		<Flying />
@@ -6922,17 +6968,18 @@
 		<Enemy />
 		<Group>Realm 2 guard</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>60</Index>
+			<File>realm2Chars80x80</File>
+			<Index>47</Index>
 		</AnimatedTexture>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<Size>125</Size>
+		<Size>50</Size>
 		<MaxHitPoints>28000</MaxHitPoints>
 		<Defense>18</Defense>
 		<Level>19</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Flying />
 		<Projectile id="0">
 			<ObjectId>Sunspark</ObjectId>
@@ -6959,12 +7006,12 @@
 		<Enemy />
 		<Group>Realm 2 guard</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>61</Index>
+			<File>realm2Chars48x48</File>
+			<Index>90</Index>
 		</AnimatedTexture>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<Size>90</Size>
+		<Size>60</Size>
 		<MaxHitPoints>6000</MaxHitPoints>
 		<Defense>10</Defense>
 		<Flying />
@@ -6981,12 +7028,12 @@
 		<Enemy />
 		<Group>Realm 2 guard</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>62</Index>
+			<File>realm2Chars48x48</File>
+			<Index>91</Index>
 		</AnimatedTexture>
 		<HitSound>monster/stone_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
-		<Size>90</Size>
+		<Size>60</Size>
 		<MaxHitPoints>6000</MaxHitPoints>
 		<Defense>10</Defense>
 		<Flying />
@@ -7005,7 +7052,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars80x80</File>
-			<Index>0</Index>
+			<Index>48</Index>
 		</AnimatedTexture>
 		<HitSound>monster/goblins_hit</HitSound>
 		<DeathSound>monster/goblins_death</DeathSound>
@@ -7092,7 +7139,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars80x80</File>
-			<Index>1</Index>
+			<Index>49</Index>
 		</AnimatedTexture>
 		<HitSound>monster/goblins_hit</HitSound>
 		<DeathSound>monster/goblins_death</DeathSound>
@@ -7114,7 +7161,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>77</Index>
+			<Index>92</Index>
 		</AnimatedTexture>
 		<HitSound>monster/goblins_hit</HitSound>
 		<DeathSound>monster/goblins_death</DeathSound>
@@ -7130,7 +7177,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>78</Index>
+			<Index>93</Index>
 		</AnimatedTexture>
 		<HitSound>monster/goblins_hit</HitSound>
 		<DeathSound>monster/goblins_death</DeathSound>
@@ -7158,7 +7205,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars80x80</File>
-			<Index>2</Index>
+			<Index>50</Index>
 		</AnimatedTexture>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
@@ -7256,7 +7303,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>79</Index>
+			<Index>94</Index>
 		</AnimatedTexture>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
@@ -7279,7 +7326,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>80</Index>
+			<Index>95</Index>
 		</AnimatedTexture>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
@@ -7302,7 +7349,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars80x80</File>
-			<Index>3</Index>
+			<Index>51</Index>
 		</AnimatedTexture>
 		<HitSound>monster/slimes_hit</HitSound>
 		<DeathSound>monster/slimes_death</DeathSound>
@@ -7396,7 +7443,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>81</Index>
+			<Index>96</Index>
 		</AnimatedTexture>
 		<HitSound>monster/slimes_hit</HitSound>
 		<DeathSound>monster/slimes_death</DeathSound>
@@ -7419,7 +7466,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>82</Index>
+			<Index>97</Index>
 		</AnimatedTexture>
 		<HitSound>monster/slimes_hit</HitSound>
 		<DeathSound>monster/slimes_death</DeathSound>
@@ -7441,7 +7488,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars80x80</File>
-			<Index>4</Index>
+			<Index>52</Index>
 		</AnimatedTexture>
 		<HitSound>monster/mummies_hit</HitSound>
 		<DeathSound>monster/mummies_death</DeathSound>
@@ -7536,7 +7583,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>83</Index>
+			<Index>98</Index>
 		</AnimatedTexture>
 		<HitSound>monster/mummies_hit</HitSound>
 		<DeathSound>monster/mummies_death</DeathSound>
@@ -7558,7 +7605,7 @@
 		<Group>Realm events</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>84</Index>
+			<Index>99</Index>
 		</AnimatedTexture>
 		<HitSound>monster/mummies_hit</HitSound>
 		<DeathSound>monster/mummies_death</DeathSound>
@@ -7580,17 +7627,18 @@
 		<Enemy />
 		<Group>Realm events</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>63</Index>
+			<File>realm2Chars80x80</File>
+			<Index>53</Index>
 		</AnimatedTexture>
 		<HitSound>monster/zombies_hit</HitSound>
 		<DeathSound>monster/zombies_death</DeathSound>
-		<Size>150</Size>
+		<Size>60</Size>
 		<MaxHitPoints>60000</MaxHitPoints>
 		<Defense>28</Defense>
 		<Level>20</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Poison Fireball</ObjectId>
 			<Damage>140</Damage>
@@ -7673,12 +7721,12 @@
 		<Enemy />
 		<Group>Realm events</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>64</Index>
+			<File>realm2Chars48x48</File>
+			<Index>100</Index>
 		</AnimatedTexture>
 		<HitSound>monster/zombies_hit</HitSound>
 		<DeathSound>monster/zombies_death</DeathSound>
-		<Size>85</Size>
+		<Size>57</Size>
 		<MaxHitPoints>4500</MaxHitPoints>
 		<Defense>10</Defense>
 		<StasisImmune />
@@ -7695,12 +7743,12 @@
 		<Enemy />
 		<Group>Realm events</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>65</Index>
+			<File>realm2Chars48x48</File>
+			<Index>101</Index>
 		</AnimatedTexture>
 		<HitSound>monster/zombies_hit</HitSound>
 		<DeathSound>monster/zombies_death</DeathSound>
-		<Size>80</Size>
+		<Size>53</Size>
 		<MaxHitPoints>1000</MaxHitPoints>
 		<Defense>0</Defense>
 		<StasisImmune />
@@ -7711,17 +7759,18 @@
 		<Enemy />
 		<Group>Realm events</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>66</Index>
+			<File>realm2Chars80x80</File>
+			<Index>54</Index>
 		</AnimatedTexture>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
-		<Size>155</Size>
+		<Size>62</Size>
 		<MaxHitPoints>60000</MaxHitPoints>
 		<Defense>32</Defense>
 		<Level>20</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Pumpkin</ObjectId>
 			<Damage>150</Damage>
@@ -7804,12 +7853,12 @@
 		<Enemy />
 		<Group>Realm events</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>67</Index>
+			<File>realm2Chars48x48</File>
+			<Index>102</Index>
 		</AnimatedTexture>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
-		<Size>75</Size>
+		<Size>50</Size>
 		<MaxHitPoints>3000</MaxHitPoints>
 		<Defense>12</Defense>
 		<StasisImmune />
@@ -7826,17 +7875,18 @@
 		<Enemy />
 		<Group>Realm events</Group>
 		<AnimatedTexture>
-			<File>realm2Chars32x32</File>
-			<Index>68</Index>
+			<File>realm2Chars80x80</File>
+			<Index>55</Index>
 		</AnimatedTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
-		<Size>180</Size>
+		<Size>72</Size>
 		<MaxHitPoints>65000</MaxHitPoints>
 		<Defense>34</Defense>
 		<Level>20</Level>
 		<Quest />
 		<StasisImmune />
+		<RollSize>5</RollSize>
 		<Projectile id="0">
 			<ObjectId>Brown Claw</ObjectId>
 			<Damage>150</Damage>
@@ -7919,7 +7969,7 @@
 		<Group>Gods</Group>
 		<AnimatedTexture>
 			<File>realm2Chars80x80</File>
-			<Index>5</Index>
+			<Index>56</Index>
 		</AnimatedTexture>
 		<HitSound>monster/djinn_hit</HitSound>
 		<DeathSound>monster/djinn_death</DeathSound>
@@ -7960,7 +8010,7 @@
 		<Group>Gods</Group>
 		<AnimatedTexture>
 			<File>realm2Chars80x80</File>
-			<Index>6</Index>
+			<Index>57</Index>
 		</AnimatedTexture>
 		<HitSound>monster/djinn_hit</HitSound>
 		<DeathSound>monster/djinn_death</DeathSound>
@@ -7981,7 +8031,7 @@
 		<Group>Gods</Group>
 		<AnimatedTexture>
 			<File>realm2Chars80x80</File>
-			<Index>7</Index>
+			<Index>58</Index>
 		</AnimatedTexture>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
@@ -8017,7 +8067,7 @@
 		<Group>Gods</Group>
 		<AnimatedTexture>
 			<File>realm2Chars80x80</File>
-			<Index>8</Index>
+			<Index>59</Index>
 		</AnimatedTexture>
 		<HitSound>monster/cube_god_hit</HitSound>
 		<DeathSound>monster/cube_god_death</DeathSound>
@@ -8055,7 +8105,7 @@
 		<Group>Gods</Group>
 		<AnimatedTexture>
 			<File>realm2Chars80x80</File>
-			<Index>9</Index>
+			<Index>60</Index>
 		</AnimatedTexture>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
@@ -8090,7 +8140,7 @@
 		<Group>Gods</Group>
 		<AnimatedTexture>
 			<File>realm2Chars80x80</File>
-			<Index>10</Index>
+			<Index>61</Index>
 		</AnimatedTexture>
 		<HitSound>monster/medusa_hit</HitSound>
 		<DeathSound>monster/medusa_death</DeathSound>
@@ -8127,7 +8177,7 @@
 		<Group>Gods</Group>
 		<AnimatedTexture>
 			<File>realm2Chars80x80</File>
-			<Index>11</Index>
+			<Index>62</Index>
 		</AnimatedTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
@@ -8169,7 +8219,7 @@
 		<Group>Gods</Group>
 		<AnimatedTexture>
 			<File>realm2Chars48x48</File>
-			<Index>85</Index>
+			<Index>103</Index>
 		</AnimatedTexture>
 		<HitSound>monster/lizard_god_hit</HitSound>
 		<DeathSound>monster/lizard_god_death</DeathSound>
