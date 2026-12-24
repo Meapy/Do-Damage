@@ -143,7 +143,7 @@ namespace WorldServer.core.keypets
         {
             var item = player.Inventory[slot];
             if (KeyPetStore.KindOf(item) is not { } kind)
-                return (false, false, "The storage takes only dungeon keys and pets.");
+                return (false, false, "The storage takes only pets, dungeon keys, and what unlocks a dungeon: Vials, incantations and runes.");
             var acc = player.Client.Account;
             var store = Store(player);
             var was = store.Read(acc.AccountId, item.ObjectType);
