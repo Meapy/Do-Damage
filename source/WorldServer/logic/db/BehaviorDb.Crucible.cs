@@ -9,7 +9,8 @@ using WorldServer.logic.transitions;
 namespace WorldServer.logic
 {
     // The Crucible (tools/build_crucible.py, CrucibleWorld.cs, Shared.crucible.CrucibleRules): the
-    // boss-only tower over the Arena, five floors and five champions, for players who reached round
+    // boss-only tower over the Arena, a champion on each floor (I to V here, the ones above in
+    // BehaviorDb.CrucibleUpper.cs), for players who reached round
     // 50 of the Arena (or hold a Gilded Realm Pass).
     //
     // Each floor's invisible Heart, at its centre, changes the floor: the champions Order it into

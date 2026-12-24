@@ -58,7 +58,36 @@ namespace Shared.crucible
             new CrucibleFloor(3, "The Ember Foundry", "Foundry Heart", "Pyrrhax, the Forge Tyrant", "Pyrrhax's Meteor Mortar"),
             new CrucibleFloor(4, "The Clockwork Orrery", "Orrery Heart", "Chronarch, the Hour Thief", "Chronarch's Coat of Stolen Hours"),
             new CrucibleFloor(5, "The Apex", "Apex Heart", "Vaelith, the Crucible Sovereign", "Vaelith's Final Aria"),
+            // the tower goes on above the Sovereign's throne: the climbers from before him
+            new CrucibleFloor(6, "The Stormspire", "Stormspire Heart", "Tavrex, the Storm Warden", "Tavrex's Conductor"),
+            new CrucibleFloor(7, "The Lightless Gallery", "Gallery Heart", "Nocthul, the Unlit", "Nocthul's Brush"),
+            new CrucibleFloor(8, "The Wyrmcoil", "Wyrmcoil Heart", "Ouroveth, the Sky-Eater", "Ouroveth's Fang"),
+            new CrucibleFloor(9, "The Gilded Table", "Table Heart", "Mirabel, the Last Wager", "Mirabel's Marked Deck"),
+            new CrucibleFloor(10, "The Summit", "Summit Heart", "Caedryn, the First Climber", "The First Climber's Band"),
         };
+
+        /// The floor from which a climb may be left with what it earned: a portal home opens there
+        /// as each champion falls, and the floors a climber has cleared by then stay on the board
+        /// even if they go on and fall (Standings).
+        public const int ExitFloor = 5;
+
+        /// A floor's number as the clients are told it: 10 and 11 were already the encounters
+        /// outside the Crucible (CrucibleCues.IceTombFloor), so the tenth floor goes as 20
+        /// (client-rs crucible.rs `step`).
+        public static byte WireFloor(int floor) => (byte)(floor == 10 ? 20 : floor);
+
+        /// Who goes on the leaderboard for a climb, and for what: `banked` holds the last floor each
+        /// climber was there to clear and the seconds into the climb it fell at. Those there for the
+        /// climb's last floor share its entry unless they fell after it; from ExitFloor up a floor
+        /// cleared is kept whatever comes after, so whoever left by its portal, or fell further up,
+        /// has an entry of their own for it. Best first.
+        public static List<CrucibleStanding> Standings(IReadOnlyDictionary<string, (int Floor, int Seconds)> banked,
+            int cleared, ISet<string> fallen) =>
+            banked.Where(b => b.Value.Floor >= ExitFloor || b.Value.Floor > 0 && b.Value.Floor == cleared && !fallen.Contains(b.Key))
+                .GroupBy(b => b.Value)
+                .Select(g => new CrucibleStanding(g.Key.Floor, g.Key.Seconds, g.Select(b => b.Key).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList()))
+                .OrderByDescending(s => s.Floor).ThenBy(s => s.Seconds)
+                .ToList();
 
         private static readonly HashSet<string> WhiteBagIds = new HashSet<string>(Floors.Select(f => f.WhiteBag));
 
@@ -66,11 +95,27 @@ namespace Shared.crucible
         /// ServerEvents.CrucibleWhiteChance).
         public static bool IsWhiteBag(string itemId) => itemId != null && WhiteBagIds.Contains(itemId);
 
+        // the music of a floor's fight (web/music): the upper champions have their own
+        // (tools/crucible/boss_sound.py), everything else is the tower's
+        public const string TowerMusic = "the_crucible";
+        public static string Music(int floor) => floor switch
+        {
+            6 => "crucible_tavrex",
+            7 => "crucible_nocthul",
+            8 => "crucible_ouroveth",
+            9 => "crucible_mirabel",
+            10 => "crucible_caedryn",
+            _ => TowerMusic,
+        };
+
         public static CrucibleFloor Floor(int number) => Floors.FirstOrDefault(f => f.Number == number);
 
         /// Every champion's name (the tests check each has a behaviour).
         public static IEnumerable<string> Champions => Floors.Select(f => f.Champion);
     }
+
+    /// One entry a climb puts on the leaderboard (CrucibleRules.Standings).
+    public sealed record CrucibleStanding(int Floor, int Seconds, List<string> Players);
 
     /// A floor of the tower: its number, its name as players read it, the invisible Heart at its
     /// centre (where its champion arrives) and the champion. It pays no fame: the champions' loot is
@@ -128,6 +173,21 @@ namespace Shared.crucible
             [58] = "Break the Mirror", [59] = "Before the Hours Run Out", [60] = "Hold the Marks",
             // (the Duat) Kheperu's third boss phase, and his finale and its last stretch
             [61] = "The Narrow Way", [62] = "Rebirth", [63] = "Dawn",
+            // VI. Tavrex
+            [64] = "Lightning Rods", [65] = "Blackout", [66] = "Live Wires", [67] = "Thunderhead", [68] = "Grounded",
+            [69] = "Overload",
+            // VII. Nocthul (75: his canvas lit, and he with it)
+            [70] = "First Stroke", [71] = "The Unfinished Portrait", [72] = "Negative", [73] = "Blot", [74] = "Lights Out",
+            [75] = "Unveiled",
+            // VIII. Ouroveth (81: his coil broken, 82: his heart stopped)
+            [76] = "Sky-Eater", [77] = "Constrict", [78] = "Swallowed", [79] = "Thrash", [80] = "Ouroboros",
+            [81] = "Coil Broken", [82] = "Heart Stopped",
+            // IX. Mirabel (87: her marked card called, 88: her wheel beaten)
+            [83] = "Opening Bets", [84] = "The Wheel", [85] = "High Stakes", [86] = "All In",
+            [87] = "Bluff Called", [88] = "House Broken",
+            // X. Caedryn (94: the first of his crafts to hit nobody)
+            [89] = "The Duel", [90] = "Five Relics", [91] = "The Tower Remembers", [92] = "The Last Ascent", [93] = "The Crown",
+            [94] = "Off Balance",
         };
 
         /// The "floor" an Ice Tomb banner carries: clients from 2.6.9 show floors from 10 on as

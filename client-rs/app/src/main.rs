@@ -7,6 +7,7 @@ mod audio;
 mod auras;
 mod champions;
 mod chi;
+mod bosssound;
 mod changelog;
 mod collection;
 mod community;
@@ -73,6 +74,7 @@ mod update;
 mod vault;
 mod version;
 mod view;
+mod wager;
 mod ward;
 #[cfg(target_arch = "wasm32")]
 mod web;
@@ -4543,6 +4545,7 @@ impl App {
                         });
                         let scene = view::Scene { sprites, data, world, camera, time: now, floaters: &game.floaters, bubbles: &game.bubbles, particles: &game.particles, show, hallucinating, roof, me_alpha, inset: None, glass: Some(&glass_draw), ignored: Some(&game.ignored) };
                         prof::mark("pre-world");
+                        ground.crucible_sky.dawn = game.crucible.as_ref().map_or(0.0, |c| c.dawn(now));
                         ground.crucible_sky.state = if world.background == arena::SKY_ARENA {
                             game.arena_ring.sky(now)
                         } else {

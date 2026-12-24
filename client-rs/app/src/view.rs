@@ -428,7 +428,8 @@ impl Scene<'_> {
         let attack_phase = obj.attack_phase(self.time);
         let attacking = attack_phase.is_some();
         let facing = if attacking && !desc.dont_face_attacks { obj.attack_angle } else { obj.facing };
-        let rel = bound_to_pi(facing - self.camera.angle);
+        // (turned by hand, its one row is always the one that points right)
+        let rel = if desc.heading.is_some() { 0.0 } else { bound_to_pi(facing - self.camera.angle) };
         let sec = ((rel / std::f64::consts::FRAC_PI_4 + 4.0) as i32).rem_euclid(8) as usize;
         let dirs = SEC_TO_DIRS[sec];
         let (dir, (row, mirror)) = dirs.iter().find_map(|&d| row_of(d).map(|r| (d, r)))?;
@@ -454,6 +455,9 @@ impl Scene<'_> {
             } else {
                 0
             }
+        } else if desc.restless {
+            // a slow breath through all three: stand, first, second, first
+            [0, 1, 2, 1][((self.time + obj.id * 97).rem_euclid(880) / 220) as usize]
         } else {
             0
         };
@@ -1268,7 +1272,11 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         if (obj.x - cam.x).abs() > reach || (obj.y - cam.y).abs() > reach {
             continue;
         }
-        let depth = cam.to_screen(obj.x, obj.y, 0.0)[1];
+        let mut depth = cam.to_screen(obj.x, obj.y, 0.0)[1];
+        // a serpent's head goes over the neck behind it, whichever way it's going
+        if desc.heading.is_some() && !desc.id.contains("coil") && !desc.id.contains("Coil") && !desc.id.contains("Tail") {
+            depth += (1.4 * cam.scale) as f32 * obj.stat_int(2).unwrap_or(desc.min_size) as f32 / 62.0;
+        }
         let model = desc.model.as_ref().and_then(|m| scene.data.models.get(m));
         if let Some(model) = model {
             items.push((depth, Item::Model { obj, desc, model }));
@@ -1414,6 +1422,8 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
             }
         } else {
         // Ground: all base faces, then the blended overlays (Map.draw's two passes).
+        let gloom = scene.particles.gloom;
+        let dim = Tint { mul: [1.0 - 0.78 * gloom, 1.0 - 0.78 * gloom, 1.0 - 0.66 * gloom, 1.0], add: [0.0; 3] };
         let mut overlays = Vec::new();
         let mut films = Vec::new();
         let (o, ex, ey) = cam.affine();
@@ -1447,14 +1457,17 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
                     continue;
                 }
                 let Some(layers) = ground.layers(world, scene.data, scene.sprites, renderer, tx, ty) else { continue };
+                // the dark on the floor, which what gives its own light burns through
+                let lit = gloom <= 0.0 || world.tile(tx, ty).and_then(|t| scene.data.grounds.get(&t)).is_some_and(|g| g.lit);
+                let tint = if lit { Tint::NONE } else { dim };
                 let origin = [(o[0] + x * ex[0] + y * ey[0]) as f32, (o[1] + x * ex[1] + y * ey[1]) as f32];
                 let quad = Quad { origin, x_axis: [ex[0] as f32, ex[1] as f32], y_axis: [ey[0] as f32, ey[1] as f32] };
                 if let Some((rect, kind, dx, dy)) = layers.base {
                     let (ox, oy) = crate::ground::scroll(kind, dx, dy, scene.time);
-                    crate::ground::draw_scrolled(renderer, rect, quad, ox, oy, Tint::NONE);
+                    crate::ground::draw_scrolled(renderer, rect, quad, ox, oy, tint);
                 }
                 if let Some(rect) = layers.overlay {
-                    overlays.push((rect, quad));
+                    overlays.push((rect, quad, tint));
                 }
                 if let Some(film) = layers.film {
                     films.push((film, quad));
@@ -1464,8 +1477,8 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
                 }
             }
         }
-        for (rect, quad) in overlays {
-            renderer.sprite(rect, quad, Tint::NONE);
+        for (rect, quad, tint) in overlays {
+            renderer.sprite(rect, quad, tint);
         }
         for ((rect, kind, dx, dy), quad) in films {
             let (ox, oy) = crate::ground::scroll(kind, dx, dy, scene.time);
@@ -1581,6 +1594,8 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     scene.particles.draw_between_air(&cam, renderer);
     // and the Blademasters' cuts
     scene.particles.draw_blades_air(&cam, renderer);
+    // and the Stormspire's lightning
+    scene.particles.draw_bolts(&cam, renderer);
     crate::prof::mark("v.particles");
     // the Realm Pass's auras and skins: what floats round their wearers
     for (_, item) in items.iter() {
@@ -1993,7 +2008,8 @@ fn fade(scene: &Scene, obj: &GameObj, desc: &ObjectDesc) -> f32 {
     } else if Some(obj.id) == scene.world.me {
         scene.me_alpha
     } else {
-        1.0
+        // (gone in smoke: Caedryn's Shadow craft)
+        scene.particles.shown(obj.id)
     };
     let (remaining, warning_ms) = if matches!(desc.class, ObjectClass::Portal | ObjectClass::GuildHallPortal) {
         (
@@ -2099,6 +2115,9 @@ fn draw_sprite_faded(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redr
         return None;
     }
     let mut look = scene.look(obj, desc)?;
+    if headed(obj, desc) {
+        return draw_headed(scene, renderer, redrawer, obj, desc, look.src, alpha);
+    }
     if desc.draw_on_ground {
         // Flat on its square, like a tile; or, `GroundSize` tiles across, centred on it. On
         // stacked floors, on its floor.
@@ -2219,6 +2238,30 @@ fn draw_sprite_faded(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redr
     Some([px.round(), quad.origin[1]])
 }
 
+/// Whether it's drawn turned the way it's going now (`<Heading/>`), by its look.
+fn headed(obj: &GameObj, desc: &ObjectDesc) -> bool {
+    desc.heading.is_some_and(|most| obj.stat_int(61).unwrap_or(0) <= most)
+}
+
+/// Something seen from above that flies (`<Heading/>`): its art, which points right, turned the way
+/// it's going, centred over its spot at the height its shots leave from. Returns where its bars go.
+fn draw_headed(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, obj: &GameObj, desc: &ObjectDesc, src: SrcRect, alpha: f32) -> Option<[f32; 2]> {
+    let size = obj.stat_int(2).unwrap_or(desc.min_size);
+    let sprite = redrawer.get_padded(scene.sprites, renderer, src, false, size, None, true)?;
+    let cam = scene.camera;
+    let k = (cam.scale / TILE_PX) as f32;
+    // it rides up and down a little, each length after the one before
+    let bob = (scene.time as f64 / 420.0 - obj.id as f64 * 0.55).sin() * 0.07;
+    let [px, py] = cam.to_screen(obj.x, obj.y, scene.height(obj) + 0.5 + 0.35 * size as f64 / 62.0 + bob);
+    let (w, h) = (sprite.w as f32 * k, sprite.h as f32 * k);
+    let quad = Quad::rotated(px, py, w, h, (obj.heading.unwrap_or(0.0) - cam.angle) as f32);
+    let mut tint = scene.particles.flash_tint(obj.id, scene.time).unwrap_or(Tint::NONE);
+    tint.mul[3] *= alpha;
+    let filter = if has(obj.conditions(), condition::STASIS) { Filter::Grey } else { Filter::None };
+    renderer.sprite_filtered(sprite.rect, [0.0, 0.0, 1.0, 1.0], quad, tint, filter);
+    Some([px.round(), py - h * 0.42])
+}
+
 /// A Mechanic's turret's head (`<TurretHead>`, an index in its texture's sheet): seen from above,
 /// turned the way it aims (particles/turret.rs), kicked back by a shot, on its base's turntable
 /// `turret::HEAD_Z` tiles up, where its shots leave the barrel.
@@ -2252,7 +2295,9 @@ fn draw_projectile(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redraw
     let Some(look_desc) = look.and_then(|t| scene.data.objects.get(&t)) else {
         return;
     };
-    let Some(src) = scene.texture_src(&look_desc.texture, p.bullet_id) else { return };
+    // the frame of its own animation, if it has one (the upper Crucible's shots crackle as they fly)
+    let texture = bsk_data::shot_frame(&look_desc.animations, scene.time, p.bullet_id).unwrap_or(&look_desc.texture);
+    let Some(src) = scene.texture_src(texture, p.bullet_id) else { return };
     let mut size = if desc.size > 0 {
         desc.size
     } else {
@@ -2277,9 +2322,19 @@ fn draw_projectile(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redraw
     let spin = if look_desc.rotation == 0.0 { 0.0 } else { scene.time as f64 / look_desc.rotation };
     let angle = p.heading - cam.angle + look_desc.angle_correction + spin;
     let k = (cam.scale / TILE_PX) as f32;
-    let [px, py] = cam.to_screen(p.x, p.y, p.z + p.floor);
-    let quad = Quad::rotated(px, py, sprite.w as f32 * k, sprite.h as f32 * k, angle as f32);
-    renderer.sprite(sprite.rect, quad, tint);
+    let mut at = |x: f64, y: f64, tint: Tint| {
+        let [px, py] = cam.to_screen(x, y, p.z + p.floor);
+        let quad = Quad::rotated(px, py, sprite.w as f32 * k, sprite.h as f32 * k, angle as f32);
+        renderer.sprite(sprite.rect, quad, tint);
+    };
+    // the copies fading behind it, the furthest first: only a look, the shot itself is what hits
+    let step = 0.2 * sprite.w as f64 / TILE_PX;
+    for i in (1..=look_desc.afterimages).rev() {
+        let mut ghost = tint;
+        ghost.mul[3] *= 0.42 * (1.0 - i as f32 / (look_desc.afterimages + 1) as f32);
+        at(p.x - p.heading.cos() * step * i as f64, p.y - p.heading.sin() * step * i as f64, ghost);
+    }
+    at(p.x, p.y, tint);
 }
 
 /// `Object3D.draw`: the model turned by the object's Rotation (degrees) and placed at it; faces

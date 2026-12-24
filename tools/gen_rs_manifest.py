@@ -46,6 +46,10 @@ RS_ONLY_SETS = [
     ("crucible8x8", "kabam/rotmg/assets/custom/images/Crucible8x8.png", 8, 8),
     ("crucible16x16", "kabam/rotmg/assets/custom/images/Crucible16x16.png", 16, 16),
     ("crucible32x32", "kabam/rotmg/assets/custom/images/Crucible32x32.png", 32, 32),
+    # its upper floors' (VI to X): their floors' mosaics, their shots and their scenery
+    ("crucibleTiles16x16", "kabam/rotmg/assets/custom/images/CrucibleTiles16x16.png", 16, 16),
+    ("crucibleShots32x32", "kabam/rotmg/assets/custom/images/CrucibleShots32x32.png", 32, 32),
+    ("crucible48x48", "kabam/rotmg/assets/custom/images/Crucible48x48.png", 48, 48),
     # the Ice Tomb's floors, walls, scenery and shots (tools/build_ice_tomb.py)
     ("iceTomb8x8", "kabam/rotmg/assets/custom/images/IceTomb8x8.png", 8, 8),
     ("iceTomb16x16", "kabam/rotmg/assets/custom/images/IceTomb16x16.png", 16, 16),
@@ -282,6 +286,8 @@ RS_ONLY_CHARS = [
     # the Crucible's champions, their echoes and its minions (tools/build_crucible.py)
     ("crucibleChars16x16", "kabam/rotmg/assets/custom/images/CrucibleChars16x16.png", 16, 16, 112, 16, "right"),
     ("crucibleChars32x32", "kabam/rotmg/assets/custom/images/CrucibleChars32x32.png", 32, 32, 224, 32, "right"),
+    ("crucibleChars48x48", "kabam/rotmg/assets/custom/images/CrucibleChars48x48.png", 48, 48, 336, 48, "right"),
+    ("crucibleChars80x80", "kabam/rotmg/assets/custom/images/CrucibleChars80x80.png", 80, 80, 560, 80, "right"),
     # the Ice Tomb's monsters, keepers and the Frozen Court (tools/build_ice_tomb.py)
     ("iceTombChars16x16", "kabam/rotmg/assets/custom/images/IceTombChars16x16.png", 16, 16, 112, 16, "right"),
     ("iceTombChars32x32", "kabam/rotmg/assets/custom/images/IceTombChars32x32.png", 32, 32, 224, 32, "right"),

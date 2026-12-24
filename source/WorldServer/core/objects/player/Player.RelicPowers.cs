@@ -168,6 +168,8 @@ namespace WorldServer.core.objects
             // forgotten by the Realm (the Shroud's ability): a fifth more, past its defense
             if (!killed && Now < _forgottenUntil && Power(1) == "Forgotten")
                 RelicDamage(enemy, Math.Max(1, dmg / 5), ref time, true);
+            if (!killed)
+                ClimbHit(enemy, dmg, ref time);
             // the Blood Pact pays its wearer near death: 15% more, past its defense
             if (!killed && Power(3) == "BloodPact" && Health > 0 && Health < Stats[0] / 2)
                 RelicDamage(enemy, Math.Max(1, dmg * 15 / 100), ref time, true);
@@ -585,6 +587,7 @@ namespace WorldServer.core.objects
 
             GraveFlamesTick();
             JudgementTick();
+            ClimbTick();
 
             // the Elder Guardian's bracer braces: under half health, +12 defense for 5 s, every 20 s
             if (Power(3) == "Bulwark" && Health > 0 && Health < Stats[0] / 2 && Now >= _bulwarkReadyAt)

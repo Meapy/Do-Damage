@@ -2493,13 +2493,83 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   so browser and https players picking Testing landed on Europe 2 (`client-rs/gateway/src/world.rs`,
   `is_local_proxy`). Testing lets in rank 6 as well as the `admin` flag (`DbAccount.IsAdmin`, in
   `HelloHandler` and `MessageHandlers.IsEnabledOrAdminOnly`).
-- **The Crucible** (2026-11-21): a boss-only tower over the Arena, five floors of one map
-  (`Dungeons/The Crucible/The Crucible.jm`, 56x460, `<World id="The Crucible">` in Dungeons.xml:
+- **The Crucible's upper floors** (2026-12-24): the tower grows past the Apex; the first five floors are as
+  they were. `CrucibleRules.Floors` has them all; `ExitFloor` (5) is where a way home first opens (a
+  Nexus Portal four south of the middle, `CrucibleWorld.OpenExit`, after each floor from there on).
+  - **The board:** each floor cleared banks it for everyone standing (`_banked`), and
+    `CrucibleRules.Standings` makes the climb's entries as the world closes: falling below the fifth
+    loses the climb, from there up you keep the floors you cleared.
+  - **Floor numbers sent:** 10 and 11 were taken by the Ice Tomb and the Duat, so the tenth floor goes
+    as 20 (`CrucibleRules.WireFloor`, the client's `crucible.rs` `step`). Cues 64 and up are theirs.
+  - **Art:** `tools/crucible/forge.py` (the drawing engine: shapes shaded by a light, outlines in a
+    darker shade of their own colour), `upper.py` (the champions, 80x80, strikes 160x80) and a module a
+    floor (`stormspire.py`: shots, props, scenery, tiles), built by `tools/build_crucible.py` into
+    `CrucibleTiles16x16`, `CrucibleShots32x32`, `Crucible48x48`, `CrucibleChars48x48` and
+    `CrucibleChars80x80`. The map grows northward: a floor's middle is counted up from the south edge
+    (`RISE`); the size in Dungeons.xml has to match `W, H`.
+  - **What the Rust client reads for them:** `<Mosaic w h/>` on a ground (its pictures are one, laid by
+    position), `<Lit/>` (bright on a darkened floor), `<Animation>` and `<Afterimage>` on a shot's object
+    (it plays its frames, and leaves fading copies of itself), `<Restless/>` (a character that moves while standing). Older clients
+    draw all of it plainly.
+  - **What floors VI to X sound like:** `tools/crucible/boss_sound.py [name]` writes each champion's
+    music (`web/music/crucible_<name>.mp3`), sounds and wordless voice (`web/sfx/crucible/`) from
+    `sound_<name>.py` and `boss_voice.py`, all with the instruments in `synth.py` (needs numpy, scipy
+    and ffmpeg). The world plays the track as the champion comes (`CrucibleRules.Music`,
+    `SwitchMusic`) and the tower's once they fall; the client fades between tracks (`audio.rs`) and
+    picks sounds by effect, cue and spoken line (`bosssound.rs`, whose test wants every file used and
+    every sound there). Older clients hear the music and their hit and death sounds.
+    `/crucible up` (admins) walks you up every way, to test a whole climb.
+  - **VI, Tavrex** (`BehaviorDb.CrucibleUpper.cs`, `behaviors/Stormspire.cs`): `BaitedBolts` (a ground
+    mark that follows its target, `ShowEffect` GroundMark with pos2.y -10, then an ordinary one),
+    the rods' charge kept as their `AltTextureIndex`, `LiveWires`, `FlashSweeps`; forms `dynamo`,
+    `thunderhead`, `eye`. Look 132 (`particles/storm.rs`) draws his lightning, and the client darkens
+    the floor from cue 65 to the next (`Climb::darkness`, `Particles::gloom`). Tavrex's Conductor:
+    `Player.CruciblePowers.cs`.
+  - **VII, Nocthul** (`behaviors/Gallery.cs`; the canvas's rules, tested, in `InkCanvas.cs`): the Gallery
+    Heart's `InkFloor` paints the canvas for the whole fight, its state's name saying what the ink does,
+    and his own behaviours (`BrushStrokes`, `InkBlots`, `TurnOver`, `UnfinishedPortraits`) change it
+    through `Gallery.Of(world)`. Forms `palette`, `blot`, `iris`. The bar is `CrucibleMessage` kind 10
+    (`CanvasLit`; older clients ignore it), his looks 133 (`particles/ink.rs`), and cue 74 darkens the
+    floor as 65 does. Nocthul's Brush paints from `Player.Effects.cs` while it's held (`BrushPaint`).
+  - **VIII, Ouroveth** (`behaviors/Wyrmcoil.cs`; its rules, tested, in `WyrmRules`): he is the head, and
+    `Serpent.Of(world)` lays his body (`Wyrmcoil`, `Wyrmcoil Tail`: enemies of their own, Invincible
+    unless open) along the way the head came. A state gives him a course (`Flies`: `Weave`, `Round`,
+    `Lie`), and bites and dives go first as errands. He bites slices out of the floor as the form has
+    it (`FloorMorph.Cut` / `Mend`), so the heart's `ArenaForm` has `moveFoes: false`. Forms `gullet`
+    (there at once, `FloorMorph.AtOnce`: it changes behind his jaws), `bitten`, `ring`; `WyrmFloor`
+    paints the marks and the acid. In the client: `<Heading>n` on an object (seen from above, art
+    pointing right, drawn turned the way it goes, for its looks up to `AltTexture` n), look 134
+    (`particles/wyrm.rs`), and from cue 78 to 79 his jaws over the screen and his throat for a sky
+    (`crucible.rs` `draw_jaws`, `cruciblesky::THROAT`). Older clients draw him unturned. Ouroveth's Fang:
+    `Player.CruciblePowers.cs`, its wyrmling fed from `Enemy.Death`.
+  - **IX, Mirabel** (`behaviors/Wager.cs`; its rules, tested, in `WagerRules`): `House.Of(world)` holds
+    what's in play. `TheDeal` lays three `Dealt Card`s (their `AltTextureIndex` the face, in the order of
+    `Card`, `tools/crucible/table.py` `FACES` and the client's `wager.rs` `DECK`: change all together) and
+    settles them by who stands where; `CardsInPlay` does what each card does, so a new one is a line in
+    `Card`, there, the art and the client's table; `DealerShots` fires all her shots, so that a card can
+    change their pace and count. `Roulette` runs the wheel (form `roulette`, twelve pockets), `TableFloor`
+    paints it and the running felt (`<Push/>`), and Short Stack cuts the edge off the form
+    (`FloorMorph.Cut`). Forms `club` (a leaf under each card) and `chip`. `Enemy.HitsTaken` counts hits for
+    Blackjack. In the client: `CrucibleMessage` kinds 11 to 13 (`Deal`, `Hand`, `Votes`; older clients
+    ignore them and see only the cards on the floor), the panel in `wager.rs`, look 135
+    (`particles/wager.rs`), Blind Bet darkening the floor as a Blackout does. Mirabel's Marked Deck:
+    `Player.CruciblePowers.cs`.
+  - **X, Caedryn** (`behaviors/Summit.cs`; its rules, tested, in `SummitRules`): `FirstClimber` calls the
+    crafts (`Craft`, from the party's ability slots: a new class's slot goes in `SummitRules.Of`), each
+    marked, counts whom it hit and puts him off balance when it hit nobody. `FiveRelics` and
+    `Remembers` bring back the nine floors under him; the last four reuse those floors' own behaviours
+    (`BaitedBolts(grounded: true)`, `TheDeal`, `CardsInPlay`). `LastAscent` runs the stair: the whole of it is
+    the form `ascent`, cut and mended a window at a time as it moves on. Forms `compass`, `rose`, `ascent`,
+    `crown`. In the client: look 136 (`particles/summit.rs`), `Particles::shown` hides him in his smoke,
+    and the Summit's sky takes the sun's height from his phase's cue (`Climb::dawn`,
+    `cruciblesky.rs` `summit`). The First Climber's Band: `Player.CruciblePowers.cs` (`ClimbTick`).
+- **The Crucible** (2026-11-21): a boss-only tower over the Arena, at first five floors of one map
+  (`Dungeons/The Crucible/The Crucible.jm`, 72 wide, `<World id="The Crucible">` in Dungeons.xml:
   Background 9, DefeatToNexus, Capacity 4 (`CrucibleRules.MaxClimbers`), music `the_crucible`). Everything of its own is made by
   `tools/build_crucible.py` (the map, `CrucibleGrounds.xml` and `CrucibleObjects.xml` in both
   copies, the sheets `Crucible8x8`, `Crucible16x16`, `Crucible32x32`, `CrucibleChars16x16`, `CrucibleChars32x32`;
   art in `tools/crucible/bosses.py` and `small.py`, type numbers kept in `tools/crucible/types.json`,
-  0xC600-0xC7FF) and `tools/crucible/sound.py` (the music; needs numpy). Rules in
+  0xC600-0xC73F) and `tools/crucible/sound.py` (the music; needs numpy). Rules in
   `Shared/crucible/CrucibleRules.cs`: open at Arena round 50 (`DbAccount.arenaBest`, kept as rounds
   begin and filled once from every season's leaderboard) or a Gilded pass, admins always; one climb
   a UTC day, two Gilded (`crucibleDay`, `crucibleClimbs`, spent as a climb begins). The world

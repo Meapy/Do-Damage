@@ -18,7 +18,7 @@ namespace App.Controllers
         }
 
         /// The best Crucible climbs (DbCrucibleRuns), best first: the Nexus's Crucible Leaderboard
-        /// in the Rust client. Each run has the floors it cleared (5: conquered), its time in seconds
+        /// in the Rust client. Each run has the floors it cleared (all of them, `floors`: conquered), its time in seconds
         /// and when it ended (unix ms), whether a group began it, then its players (those there
         /// when its last floor fell who never fell). `players` "solo" or "group" gives only
         /// those climbs; without it, all of them.

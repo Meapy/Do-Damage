@@ -1607,6 +1607,56 @@
 		<ShadowSize>0</ShadowSize>
 		<Size>0</Size>
 	</Object>
+	<Object type="0xC697" id="Stormspire Heart">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>invisible</File>
+			<Index>0x00</Index>
+		</Texture>
+		<NoMiniMap />
+		<ShadowSize>0</ShadowSize>
+		<Size>0</Size>
+	</Object>
+	<Object type="0xC6A5" id="Gallery Heart">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>invisible</File>
+			<Index>0x00</Index>
+		</Texture>
+		<NoMiniMap />
+		<ShadowSize>0</ShadowSize>
+		<Size>0</Size>
+	</Object>
+	<Object type="0xC6B4" id="Wyrmcoil Heart">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>invisible</File>
+			<Index>0x00</Index>
+		</Texture>
+		<NoMiniMap />
+		<ShadowSize>0</ShadowSize>
+		<Size>0</Size>
+	</Object>
+	<Object type="0xC6C8" id="Table Heart">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>invisible</File>
+			<Index>0x00</Index>
+		</Texture>
+		<NoMiniMap />
+		<ShadowSize>0</ShadowSize>
+		<Size>0</Size>
+	</Object>
+	<Object type="0xC6D7" id="Summit Heart">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>invisible</File>
+			<Index>0x00</Index>
+		</Texture>
+		<NoMiniMap />
+		<ShadowSize>0</ShadowSize>
+		<Size>0</Size>
+	</Object>
 	<Object type="0xC672" id="Lil' Ferrogrim">
 		<Class>Character</Class>
 		<AnimatedTexture>
@@ -2188,5 +2238,2457 @@
 		<StunImmune />
 		<ParalyzeImmune />
 		<XpMult>0</XpMult>
+	</Object>
+	<Object type="0xC698" id="Storm Lance">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x00</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x00</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x01</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x02</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
+	</Object>
+	<Object type="0xC699" id="Static Orb">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x03</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x03</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x04</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x05</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC69A" id="Storm Spark">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x06</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.09">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x06</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.09">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x07</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC69B" id="Thunder Javelin">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x08</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x08</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x09</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x0a</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>4</Afterimage>
+	</Object>
+	<Object type="0xC69C" id="Drum Beat">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x0b</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x0b</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x0c</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x0d</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC69D" id="Storm Feather">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x0e</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x0e</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x0f</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x10</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC6A6" id="Ink Lash">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x11</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x11</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x12</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x13</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
+	</Object>
+	<Object type="0xC6A7" id="Living Blot">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x14</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x14</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x15</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x16</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6A8" id="Pure Pigment">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x17</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x17</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x18</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x19</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6A9" id="Palette Knife">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x1a</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x1a</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x1b</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.12">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x1c</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC6AA" id="Master's Stroke">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x1d</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x1d</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x1e</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x1f</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>5</Afterimage>
+	</Object>
+	<Object type="0xC6AB" id="Gilt Splinter">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x20</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x20</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x21</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x22</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC6B5" id="Sky Fang">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x23</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x23</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x24</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x25</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
+	</Object>
+	<Object type="0xC6B6" id="Plume Dart">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x26</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x26</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x27</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x28</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC6B7" id="Wind Scale">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x29</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x29</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x2a</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x2b</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6B8" id="Swallowed Star">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x2c</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x2c</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x2d</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x2e</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>4</Afterimage>
+	</Object>
+	<Object type="0xC6B9" id="Acid Gob">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x2f</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x2f</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x30</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x31</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6BA" id="Blood Pearl">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x32</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x32</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x33</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.1">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x34</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6BB" id="Coil Shock">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x35</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x35</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x36</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x37</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC6C9" id="Razor Card">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x38</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x38</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x39</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x3a</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC6CA" id="High Chip">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x3b</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x3b</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x3c</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x3d</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6CB" id="Burning Heart">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x3e</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x3e</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x3f</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x40</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC6CC" id="Black Spade">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x41</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x41</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x42</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x43</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
+	</Object>
+	<Object type="0xC6CD" id="Loaded Die">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x44</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x44</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x45</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x46</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6CE" id="Lucky Coin">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x47</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x47</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x48</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x49</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6CF" id="House Ball">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x4a</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x4a</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x4b</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x4c</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>4</Afterimage>
+	</Object>
+	<Object type="0xC6D8" id="Dawn Crescent">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x4d</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x4d</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x4e</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x4f</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
+	</Object>
+	<Object type="0xC6D9" id="Pathfinder">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x50</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x50</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x51</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x52</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>3</Afterimage>
+	</Object>
+	<Object type="0xC6DA" id="Climbing Star">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x53</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x53</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x54</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x55</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6DB" id="Shadow Knife">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x56</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x56</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x57</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x58</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>2</Afterimage>
+	</Object>
+	<Object type="0xC6DC" id="Sun Lance">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x59</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x59</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x5a</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.06">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x5b</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Afterimage>4</Afterimage>
+	</Object>
+	<Object type="0xC6DD" id="Dawn Spark">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x5c</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x5c</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x5d</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.08">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x5e</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC6DE" id="Echo Shard">
+		<Class>Projectile</Class>
+		<Texture>
+			<File>crucibleShots32x32</File>
+			<Index>0x5f</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x5f</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x60</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.07">
+				<Texture>
+					<File>crucibleShots32x32</File>
+					<Index>0x61</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+	</Object>
+	<Object type="0xC69E" id="Tavrex, the Storm Warden">
+		<Class>Character</Class>
+		<Enemy />
+		<AnimatedTexture>
+			<File>crucibleChars80x80</File>
+			<Index>0</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>1</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<HitSound>crucible/tavrex_hit</HitSound>
+		<DeathSound>crucible/tavrex_death</DeathSound>
+		<Size>62</Size>
+		<MaxHitPoints>370000</MaxHitPoints>
+		<Defense>72</Defense>
+		<Quest />
+		<HealthBarBoss />
+		<Level>20</Level>
+		<God />
+		<ShowName />
+		<NoArticle />
+		<StasisImmune />
+		<Restless />
+		<StunImmune />
+		<ParalyzeImmune />
+		<PetrifyImmune />
+		<SlowedImmune />
+		<DazedImmune />
+		<Projectile id="0">
+			<ObjectId>Storm Lance</ObjectId>
+			<Damage>260</Damage>
+			<Speed>115</Speed>
+			<LifetimeMS>2100</LifetimeMS>
+			<Size>165</Size>
+			<MultiHit />
+			<ConditionEffect duration="2">Bleeding</ConditionEffect>
+			<ParticleTrail intensity="0.7" lifetimeMS="350">0x8A6CFF</ParticleTrail>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Static Orb</ObjectId>
+			<Damage>185</Damage>
+			<Speed>48</Speed>
+			<LifetimeMS>4200</LifetimeMS>
+			<Size>150</Size>
+			<MultiHit />
+			<ConditionEffect duration="1">Slowed</ConditionEffect>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Storm Spark</ObjectId>
+			<Damage>170</Damage>
+			<Speed>78</Speed>
+			<LifetimeMS>2700</LifetimeMS>
+			<Size>125</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Thunder Javelin</ObjectId>
+			<Damage>385</Damage>
+			<Speed>125</Speed>
+			<LifetimeMS>2300</LifetimeMS>
+			<Size>300</Size>
+			<MultiHit />
+			<ConditionEffect duration="1">Stunned</ConditionEffect>
+			<ConditionEffect duration="3">Armor Broken</ConditionEffect>
+			<ParticleTrail intensity="1.6" lifetimeMS="600">0xFFE45A</ParticleTrail>
+		</Projectile>
+		<Projectile id="4">
+			<ObjectId>Drum Beat</ObjectId>
+			<Damage>230</Damage>
+			<Speed>72</Speed>
+			<LifetimeMS>2900</LifetimeMS>
+			<Size>210</Size>
+			<MultiHit />
+			<ConditionEffect duration="1.5">Dazed</ConditionEffect>
+		</Projectile>
+	</Object>
+	<Object type="0xC6AC" id="Nocthul, the Unlit">
+		<Class>Character</Class>
+		<Enemy />
+		<AnimatedTexture>
+			<File>crucibleChars80x80</File>
+			<Index>2</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>3</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<HitSound>crucible/nocthul_hit</HitSound>
+		<DeathSound>crucible/nocthul_death</DeathSound>
+		<Size>62</Size>
+		<MaxHitPoints>400000</MaxHitPoints>
+		<Defense>74</Defense>
+		<Quest />
+		<HealthBarBoss />
+		<Level>20</Level>
+		<God />
+		<ShowName />
+		<NoArticle />
+		<StasisImmune />
+		<Restless />
+		<StunImmune />
+		<ParalyzeImmune />
+		<PetrifyImmune />
+		<SlowedImmune />
+		<DazedImmune />
+		<Projectile id="0">
+			<ObjectId>Ink Lash</ObjectId>
+			<Damage>270</Damage>
+			<Speed>112</Speed>
+			<LifetimeMS>2200</LifetimeMS>
+			<Size>165</Size>
+			<MultiHit />
+			<ConditionEffect duration="2">Weak</ConditionEffect>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Pure Pigment</ObjectId>
+			<Damage>190</Damage>
+			<Speed>50</Speed>
+			<LifetimeMS>4200</LifetimeMS>
+			<Size>145</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Palette Knife</ObjectId>
+			<Damage>245</Damage>
+			<Speed>118</Speed>
+			<LifetimeMS>1900</LifetimeMS>
+			<Size>150</Size>
+			<MultiHit />
+			<ConditionEffect duration="2">Bleeding</ConditionEffect>
+		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Master's Stroke</ObjectId>
+			<Damage>390</Damage>
+			<Speed>118</Speed>
+			<LifetimeMS>2400</LifetimeMS>
+			<Size>310</Size>
+			<MultiHit />
+			<ConditionEffect duration="3">Armor Broken</ConditionEffect>
+			<ParticleTrail intensity="1.4" lifetimeMS="600">0x7AF0FF</ParticleTrail>
+		</Projectile>
+		<Projectile id="4">
+			<ObjectId>Living Blot</ObjectId>
+			<Damage>215</Damage>
+			<Speed>46</Speed>
+			<LifetimeMS>5200</LifetimeMS>
+			<Size>170</Size>
+			<Boomerang />
+			<MultiHit />
+			<ConditionEffect duration="1.5">Quiet</ConditionEffect>
+		</Projectile>
+		<Projectile id="5">
+			<ObjectId>Gilt Splinter</ObjectId>
+			<Damage>180</Damage>
+			<Speed>80</Speed>
+			<LifetimeMS>2600</LifetimeMS>
+			<Size>130</Size>
+			<MultiHit />
+		</Projectile>
+	</Object>
+	<Object type="0xC6BC" id="Ouroveth, the Sky-Eater">
+		<Class>Character</Class>
+		<Enemy />
+		<AnimatedTexture>
+			<File>crucibleChars80x80</File>
+			<Index>4</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>5</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<HitSound>crucible/ouroveth_hit</HitSound>
+		<DeathSound>crucible/ouroveth_death</DeathSound>
+		<Size>62</Size>
+		<MaxHitPoints>435000</MaxHitPoints>
+		<Defense>76</Defense>
+		<Quest />
+		<HealthBarBoss />
+		<Level>20</Level>
+		<God />
+		<ShowName />
+		<NoArticle />
+		<StasisImmune />
+		<Restless />
+		<StunImmune />
+		<ParalyzeImmune />
+		<PetrifyImmune />
+		<SlowedImmune />
+		<DazedImmune />
+		<Projectile id="0">
+			<ObjectId>Sky Fang</ObjectId>
+			<Damage>280</Damage>
+			<Speed>112</Speed>
+			<LifetimeMS>2300</LifetimeMS>
+			<Size>165</Size>
+			<MultiHit />
+			<ConditionEffect duration="2">Bleeding</ConditionEffect>
+			<ParticleTrail intensity="0.7" lifetimeMS="350">0x3CB4E4</ParticleTrail>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Plume Dart</ObjectId>
+			<Damage>200</Damage>
+			<Speed>62</Speed>
+			<LifetimeMS>2600</LifetimeMS>
+			<Size>140</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Wind Scale</ObjectId>
+			<Damage>190</Damage>
+			<Speed>46</Speed>
+			<LifetimeMS>3600</LifetimeMS>
+			<Size>150</Size>
+			<MultiHit />
+			<ConditionEffect duration="1">Slowed</ConditionEffect>
+		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Swallowed Star</ObjectId>
+			<Damage>400</Damage>
+			<Speed>112</Speed>
+			<LifetimeMS>2600</LifetimeMS>
+			<Size>300</Size>
+			<MultiHit />
+			<ConditionEffect duration="3">Armor Broken</ConditionEffect>
+			<ParticleTrail intensity="1.5" lifetimeMS="600">0xFFD23A</ParticleTrail>
+		</Projectile>
+		<Projectile id="4">
+			<ObjectId>Acid Gob</ObjectId>
+			<Damage>265</Damage>
+			<Speed>82</Speed>
+			<LifetimeMS>2600</LifetimeMS>
+			<Size>165</Size>
+			<MultiHit />
+			<ConditionEffect duration="2">Sick</ConditionEffect>
+		</Projectile>
+		<Projectile id="5">
+			<ObjectId>Blood Pearl</ObjectId>
+			<Damage>200</Damage>
+			<Speed>50</Speed>
+			<LifetimeMS>4400</LifetimeMS>
+			<Size>145</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="6">
+			<ObjectId>Coil Shock</ObjectId>
+			<Damage>215</Damage>
+			<Speed>74</Speed>
+			<LifetimeMS>1500</LifetimeMS>
+			<Size>150</Size>
+			<MultiHit />
+			<ConditionEffect duration="1">Dazed</ConditionEffect>
+		</Projectile>
+		<Heading>0</Heading>
+		<ShadowSize>220</ShadowSize>
+	</Object>
+	<Object type="0xC6D0" id="Mirabel, the Last Wager">
+		<Class>Character</Class>
+		<Enemy />
+		<AnimatedTexture>
+			<File>crucibleChars80x80</File>
+			<Index>6</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>7</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<HitSound>crucible/mirabel_hit</HitSound>
+		<DeathSound>crucible/mirabel_death</DeathSound>
+		<Size>62</Size>
+		<MaxHitPoints>470000</MaxHitPoints>
+		<Defense>78</Defense>
+		<Quest />
+		<HealthBarBoss />
+		<Level>20</Level>
+		<God />
+		<ShowName />
+		<NoArticle />
+		<StasisImmune />
+		<Restless />
+		<StunImmune />
+		<ParalyzeImmune />
+		<PetrifyImmune />
+		<SlowedImmune />
+		<DazedImmune />
+		<Projectile id="0">
+			<ObjectId>Razor Card</ObjectId>
+			<Damage>295</Damage>
+			<Speed>118</Speed>
+			<LifetimeMS>2200</LifetimeMS>
+			<Size>165</Size>
+			<MultiHit />
+			<ConditionEffect duration="2">Bleeding</ConditionEffect>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>High Chip</ObjectId>
+			<Damage>200</Damage>
+			<Speed>50</Speed>
+			<LifetimeMS>4400</LifetimeMS>
+			<Size>150</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Burning Heart</ObjectId>
+			<Damage>270</Damage>
+			<Speed>66</Speed>
+			<LifetimeMS>3200</LifetimeMS>
+			<Size>150</Size>
+			<Amplitude>1.1</Amplitude>
+			<Frequency>1.4</Frequency>
+			<MultiHit />
+			<ConditionEffect duration="2">Sick</ConditionEffect>
+		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Black Spade</ObjectId>
+			<Damage>290</Damage>
+			<Speed>132</Speed>
+			<LifetimeMS>2000</LifetimeMS>
+			<Size>165</Size>
+			<MultiHit />
+			<ConditionEffect duration="1.5">Quiet</ConditionEffect>
+		</Projectile>
+		<Projectile id="4">
+			<ObjectId>Loaded Die</ObjectId>
+			<Damage>235</Damage>
+			<Speed>80</Speed>
+			<LifetimeMS>2500</LifetimeMS>
+			<Size>145</Size>
+			<MultiHit />
+			<ConditionEffect duration="1">Dazed</ConditionEffect>
+		</Projectile>
+		<Projectile id="5">
+			<ObjectId>Lucky Coin</ObjectId>
+			<Damage>195</Damage>
+			<Speed>66</Speed>
+			<LifetimeMS>3000</LifetimeMS>
+			<Size>125</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="6">
+			<ObjectId>House Ball</ObjectId>
+			<Damage>410</Damage>
+			<Speed>122</Speed>
+			<LifetimeMS>2400</LifetimeMS>
+			<Size>290</Size>
+			<MultiHit />
+			<ConditionEffect duration="3">Armor Broken</ConditionEffect>
+			<ParticleTrail intensity="1.4" lifetimeMS="600">0xFFE48A</ParticleTrail>
+		</Projectile>
+	</Object>
+	<Object type="0xC6DF" id="Caedryn, the First Climber">
+		<Class>Character</Class>
+		<Enemy />
+		<AnimatedTexture>
+			<File>crucibleChars80x80</File>
+			<Index>8</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>9</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<HitSound>crucible/caedryn_hit</HitSound>
+		<DeathSound>crucible/caedryn_death</DeathSound>
+		<Size>62</Size>
+		<MaxHitPoints>560000</MaxHitPoints>
+		<Defense>80</Defense>
+		<Quest />
+		<HealthBarBoss />
+		<Level>20</Level>
+		<God />
+		<ShowName />
+		<NoArticle />
+		<StasisImmune />
+		<Restless />
+		<StunImmune />
+		<ParalyzeImmune />
+		<PetrifyImmune />
+		<SlowedImmune />
+		<DazedImmune />
+		<Projectile id="0">
+			<ObjectId>Dawn Crescent</ObjectId>
+			<Damage>305</Damage>
+			<Speed>112</Speed>
+			<LifetimeMS>2300</LifetimeMS>
+			<Size>190</Size>
+			<MultiHit />
+			<ConditionEffect duration="2">Bleeding</ConditionEffect>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Pathfinder</ObjectId>
+			<Damage>285</Damage>
+			<Speed>142</Speed>
+			<LifetimeMS>1900</LifetimeMS>
+			<Size>160</Size>
+			<MultiHit />
+			<ConditionEffect duration="1">Slowed</ConditionEffect>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Climbing Star</ObjectId>
+			<Damage>240</Damage>
+			<Speed>62</Speed>
+			<LifetimeMS>2900</LifetimeMS>
+			<Size>150</Size>
+			<MultiHit />
+			<ConditionEffect duration="1">Quiet</ConditionEffect>
+		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Shadow Knife</ObjectId>
+			<Damage>295</Damage>
+			<Speed>126</Speed>
+			<LifetimeMS>1500</LifetimeMS>
+			<Size>150</Size>
+			<MultiHit />
+			<ConditionEffect duration="2">Sick</ConditionEffect>
+		</Projectile>
+		<Projectile id="4">
+			<ObjectId>Sun Lance</ObjectId>
+			<Damage>430</Damage>
+			<Speed>128</Speed>
+			<LifetimeMS>2400</LifetimeMS>
+			<Size>300</Size>
+			<MultiHit />
+			<ConditionEffect duration="3">Armor Broken</ConditionEffect>
+			<ParticleTrail intensity="1.6" lifetimeMS="600">0xFFB04A</ParticleTrail>
+		</Projectile>
+		<Projectile id="5">
+			<ObjectId>Dawn Spark</ObjectId>
+			<Damage>210</Damage>
+			<Speed>54</Speed>
+			<LifetimeMS>4400</LifetimeMS>
+			<Size>125</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="6">
+			<ObjectId>Echo Shard</ObjectId>
+			<Damage>230</Damage>
+			<Speed>58</Speed>
+			<LifetimeMS>4200</LifetimeMS>
+			<Size>140</Size>
+			<MultiHit />
+			<ConditionEffect duration="1">Dazed</ConditionEffect>
+		</Projectile>
+	</Object>
+	<Object type="0xC69F" id="Thunderhawk">
+		<Class>Character</Class>
+		<Enemy />
+		<AnimatedTexture>
+			<File>crucibleChars48x48</File>
+			<Index>0</Index>
+		</AnimatedTexture>
+		<HitSound>monster/greater_pit_snakes_hit</HitSound>
+		<DeathSound>monster/greater_pit_snakes_death</DeathSound>
+		<Size>34</Size>
+		<MaxHitPoints>5200</MaxHitPoints>
+		<Defense>20</Defense>
+		<StasisImmune />
+		<Restless />
+		<XpMult>0.5</XpMult>
+		<Projectile id="0">
+			<ObjectId>Storm Feather</ObjectId>
+			<Damage>175</Damage>
+			<Speed>95</Speed>
+			<LifetimeMS>900</LifetimeMS>
+			<Size>110</Size>
+			<MultiHit />
+			<ConditionEffect duration="1.5">Bleeding</ConditionEffect>
+		</Projectile>
+	</Object>
+	<Object type="0xC6AD" id="Inkling">
+		<Class>Character</Class>
+		<Enemy />
+		<AnimatedTexture>
+			<File>crucibleChars48x48</File>
+			<Index>1</Index>
+		</AnimatedTexture>
+		<HitSound>monster/greater_pit_snakes_hit</HitSound>
+		<DeathSound>monster/greater_pit_snakes_death</DeathSound>
+		<Size>36</Size>
+		<MaxHitPoints>4600</MaxHitPoints>
+		<Defense>15</Defense>
+		<StasisImmune />
+		<Restless />
+		<XpMult>0.5</XpMult>
+		<Projectile id="0">
+			<ObjectId>Living Blot</ObjectId>
+			<Damage>180</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>450</LifetimeMS>
+			<Size>80</Size>
+			<MultiHit />
+			<ConditionEffect duration="1.5">Slowed</ConditionEffect>
+		</Projectile>
+	</Object>
+	<Object type="0xC6AE" id="Half-Painted Shade">
+		<Class>Character</Class>
+		<Enemy />
+		<AnimatedTexture>
+			<File>crucibleChars48x48</File>
+			<Index>2</Index>
+		</AnimatedTexture>
+		<HitSound>monster/greater_pit_snakes_hit</HitSound>
+		<DeathSound>monster/greater_pit_snakes_death</DeathSound>
+		<Size>56</Size>
+		<MaxHitPoints>14000</MaxHitPoints>
+		<Defense>40</Defense>
+		<StasisImmune />
+		<Restless />
+		<XpMult>0.5</XpMult>
+		<Projectile id="0">
+			<ObjectId>Ink Lash</ObjectId>
+			<Damage>215</Damage>
+			<Speed>95</Speed>
+			<LifetimeMS>2000</LifetimeMS>
+			<Size>130</Size>
+			<MultiHit />
+			<ConditionEffect duration="2">Weak</ConditionEffect>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Living Blot</ObjectId>
+			<Damage>170</Damage>
+			<Speed>45</Speed>
+			<LifetimeMS>3000</LifetimeMS>
+			<Size>110</Size>
+			<MultiHit />
+		</Projectile>
+	</Object>
+	<Object type="0xC6BD" id="Skymite">
+		<Class>Character</Class>
+		<Enemy />
+		<AnimatedTexture>
+			<File>crucibleChars48x48</File>
+			<Index>3</Index>
+		</AnimatedTexture>
+		<HitSound>monster/greater_pit_snakes_hit</HitSound>
+		<DeathSound>monster/greater_pit_snakes_death</DeathSound>
+		<Size>34</Size>
+		<MaxHitPoints>5000</MaxHitPoints>
+		<Defense>20</Defense>
+		<StasisImmune />
+		<Restless />
+		<XpMult>0.5</XpMult>
+		<Projectile id="0">
+			<ObjectId>Acid Gob</ObjectId>
+			<Damage>185</Damage>
+			<Speed>60</Speed>
+			<LifetimeMS>450</LifetimeMS>
+			<Size>80</Size>
+			<MultiHit />
+			<ConditionEffect duration="1.5">Sick</ConditionEffect>
+		</Projectile>
+	</Object>
+	<Object type="0xC6D1" id="Court Card">
+		<Class>Character</Class>
+		<Enemy />
+		<AnimatedTexture>
+			<File>crucibleChars48x48</File>
+			<Index>4</Index>
+		</AnimatedTexture>
+		<HitSound>monster/greater_pit_snakes_hit</HitSound>
+		<DeathSound>monster/greater_pit_snakes_death</DeathSound>
+		<Size>40</Size>
+		<MaxHitPoints>5600</MaxHitPoints>
+		<Defense>25</Defense>
+		<StasisImmune />
+		<Restless />
+		<XpMult>0.5</XpMult>
+		<Projectile id="0">
+			<ObjectId>Black Spade</ObjectId>
+			<Damage>195</Damage>
+			<Speed>62</Speed>
+			<LifetimeMS>480</LifetimeMS>
+			<Size>90</Size>
+			<MultiHit />
+			<ConditionEffect duration="1.5">Quiet</ConditionEffect>
+		</Projectile>
+	</Object>
+	<Object type="0xC6E0" id="Iron Memory">
+		<Class>Character</Class>
+		<Enemy />
+		<AnimatedTexture>
+			<File>crucibleChars48x48</File>
+			<Index>5</Index>
+		</AnimatedTexture>
+		<HitSound>monster/greater_pit_snakes_hit</HitSound>
+		<DeathSound>monster/greater_pit_snakes_death</DeathSound>
+		<Size>46</Size>
+		<MaxHitPoints>15000</MaxHitPoints>
+		<Defense>40</Defense>
+		<StasisImmune />
+		<Restless />
+		<XpMult>0.5</XpMult>
+		<Projectile id="0">
+			<ObjectId>Echo Shard</ObjectId>
+			<Damage>215</Damage>
+			<Speed>62</Speed>
+			<LifetimeMS>3000</LifetimeMS>
+			<Size>130</Size>
+			<MultiHit />
+			<ConditionEffect duration="1">Dazed</ConditionEffect>
+		</Projectile>
+	</Object>
+	<Object type="0xC6A0" id="Storm Rod">
+		<Class>GameObject</Class>
+		<AnimatedTexture>
+			<File>crucibleChars48x48</File>
+			<Index>6</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>7</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<Size>85</Size>
+		<Restless />
+	</Object>
+	<Object type="0xC6AF" id="Unfinished Portrait">
+		<Class>GameObject</Class>
+		<AnimatedTexture>
+			<File>crucibleChars48x48</File>
+			<Index>8</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>9</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="2">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>10</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="3">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>11</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<Size>72</Size>
+		<Restless />
+	</Object>
+	<Object type="0xC6D2" id="Dealt Card">
+		<Class>GameObject</Class>
+		<AnimatedTexture>
+			<File>crucibleChars48x48</File>
+			<Index>12</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>13</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="2">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>14</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="3">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>15</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="4">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>16</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="5">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>17</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="6">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>18</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="7">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>19</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="8">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>20</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="9">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>21</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="10">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>22</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<Size>72</Size>
+		<Restless />
+	</Object>
+	<Object type="0xC6E1" id="Craft Emblem">
+		<Class>GameObject</Class>
+		<AnimatedTexture>
+			<File>crucibleChars48x48</File>
+			<Index>23</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>24</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="2">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>25</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="3">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>26</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="4">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>27</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<Size>46</Size>
+		<Z>5.4</Z>
+		<ShadowSize>0</ShadowSize>
+		<Restless />
+	</Object>
+	<Object type="0xC6E2" id="Dawn Light">
+		<Class>GameObject</Class>
+		<AnimatedTexture>
+			<File>crucibleChars48x48</File>
+			<Index>28</Index>
+		</AnimatedTexture>
+		<Size>44</Size>
+		<Restless />
+	</Object>
+	<Object type="0xC6E3" id="Memory of the Tower">
+		<Class>GameObject</Class>
+		<AnimatedTexture>
+			<File>crucibleChars80x80</File>
+			<Index>10</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>11</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="2">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>12</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="3">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>13</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="4">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>14</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="5">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>15</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="6">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>16</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="7">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>17</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="8">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>18</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<Size>62</Size>
+		<Restless />
+	</Object>
+	<Object type="0xC6A1" id="Storm Pylon">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>crucible48x48</File>
+			<Index>0x00</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.16">
+				<Texture>
+					<File>crucible48x48</File>
+					<Index>0x00</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.16">
+				<Texture>
+					<File>crucible48x48</File>
+					<Index>0x01</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.16">
+				<Texture>
+					<File>crucible48x48</File>
+					<Index>0x02</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.16">
+				<Texture>
+					<File>crucible48x48</File>
+					<Index>0x03</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Size>48</Size>
+		<Static />
+		<OccupySquare />
+		<EnemyOccupySquare />
+	</Object>
+	<Object type="0xC6B0" id="Lightless Lamp">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>crucible48x48</File>
+			<Index>0x04</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.3">
+				<Texture>
+					<File>crucible48x48</File>
+					<Index>0x04</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.3">
+				<Texture>
+					<File>crucible48x48</File>
+					<Index>0x05</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.3">
+				<Texture>
+					<File>crucible48x48</File>
+					<Index>0x06</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Size>48</Size>
+		<Static />
+		<OccupySquare />
+		<EnemyOccupySquare />
+	</Object>
+	<Object type="0xC6BE" id="Coil Totem">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>crucible48x48</File>
+			<Index>0x07</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.14">
+				<Texture>
+					<File>crucible48x48</File>
+					<Index>0x07</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.14">
+				<Texture>
+					<File>crucible48x48</File>
+					<Index>0x08</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.14">
+				<Texture>
+					<File>crucible48x48</File>
+					<Index>0x09</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Size>48</Size>
+		<Static />
+		<OccupySquare />
+		<EnemyOccupySquare />
+	</Object>
+	<Object type="0xC6D3" id="Chip Tower">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>crucible48x48</File>
+			<Index>0x0a</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.15">
+				<Texture>
+					<File>crucible48x48</File>
+					<Index>0x0a</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.15">
+				<Texture>
+					<File>crucible48x48</File>
+					<Index>0x0b</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.15">
+				<Texture>
+					<File>crucible48x48</File>
+					<Index>0x0c</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Size>48</Size>
+		<Static />
+		<OccupySquare />
+		<EnemyOccupySquare />
+	</Object>
+	<Object type="0xC6E4" id="Summit Banner">
+		<Class>GameObject</Class>
+		<Texture>
+			<File>crucible48x48</File>
+			<Index>0x0d</Index>
+		</Texture>
+		<Animation prob="1.0">
+			<Frame time="0.2">
+				<Texture>
+					<File>crucible48x48</File>
+					<Index>0x0d</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.2">
+				<Texture>
+					<File>crucible48x48</File>
+					<Index>0x0e</Index>
+				</Texture>
+			</Frame>
+			<Frame time="0.2">
+				<Texture>
+					<File>crucible48x48</File>
+					<Index>0x0f</Index>
+				</Texture>
+			</Frame>
+		</Animation>
+		<Size>48</Size>
+		<Static />
+		<OccupySquare />
+		<EnemyOccupySquare />
+	</Object>
+	<Object type="0xC6BF" id="Wyrmcoil">
+		<Class>Character</Class>
+		<Enemy />
+		<AnimatedTexture>
+			<File>crucibleChars48x48</File>
+			<Index>29</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>30</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<AltTexture id="2">
+			<AnimatedTexture>
+				<File>crucibleChars48x48</File>
+				<Index>31</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<HitSound>monster/snake_queen_hit</HitSound>
+		<DeathSound>monster/snake_queen_death</DeathSound>
+		<Size>62</Size>
+		<MaxHitPoints>7000</MaxHitPoints>
+		<Defense>45</Defense>
+		<StasisImmune />
+		<StunImmune />
+		<ParalyzeImmune />
+		<PetrifyImmune />
+		<SlowedImmune />
+		<DazedImmune />
+		<Restless />
+		<Heading>2</Heading>
+		<ShadowSize>220</ShadowSize>
+		<XpMult>0</XpMult>
+	</Object>
+	<Object type="0xC6C0" id="Wyrmcoil Tail">
+		<Class>Character</Class>
+		<Enemy />
+		<AnimatedTexture>
+			<File>crucibleChars48x48</File>
+			<Index>32</Index>
+		</AnimatedTexture>
+		<HitSound>monster/snake_queen_hit</HitSound>
+		<DeathSound>monster/snake_queen_death</DeathSound>
+		<Size>62</Size>
+		<MaxHitPoints>7000</MaxHitPoints>
+		<Defense>45</Defense>
+		<StasisImmune />
+		<StunImmune />
+		<ParalyzeImmune />
+		<PetrifyImmune />
+		<SlowedImmune />
+		<DazedImmune />
+		<Restless />
+		<Heading>0</Heading>
+		<ShadowSize>220</ShadowSize>
+		<XpMult>0</XpMult>
+	</Object>
+	<Object type="0xC6C1" id="Wyrm's Artery">
+		<Class>Character</Class>
+		<Enemy />
+		<AnimatedTexture>
+			<File>crucibleChars48x48</File>
+			<Index>33</Index>
+		</AnimatedTexture>
+		<HitSound>monster/snake_queen_hit</HitSound>
+		<DeathSound>monster/snake_queen_death</DeathSound>
+		<Size>62</Size>
+		<MaxHitPoints>12000</MaxHitPoints>
+		<Defense>40</Defense>
+		<StasisImmune />
+		<StunImmune />
+		<ParalyzeImmune />
+		<PetrifyImmune />
+		<SlowedImmune />
+		<DazedImmune />
+		<Restless />
+		<XpMult>0</XpMult>
+	</Object>
+	<Object type="0xC6C2" id="Wyrmling Summon">
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>crucibleChars80x80</File>
+			<Index>4</Index>
+		</AnimatedTexture>
+		<Size>25</Size>
+		<Restless />
+		<Heading>0</Heading>
+		<Projectile id="0">
+			<ObjectId>Sky Fang</ObjectId>
+			<Speed>140</Speed>
+			<Damage>260</Damage>
+			<LifetimeMS>800</LifetimeMS>
+			<Size>110</Size>
+		</Projectile>
+		<NoMiniMap />
+	</Object>
+	<Object type="0xC6C3" id="Wyrmling Coil">
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>crucibleChars48x48</File>
+			<Index>34</Index>
+		</AnimatedTexture>
+		<Size>26</Size>
+		<Restless />
+		<Heading>0</Heading>
+		<NoMiniMap />
+	</Object>
+	<Object type="0xC6C4" id="Wyrmling Tail">
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>crucibleChars48x48</File>
+			<Index>35</Index>
+		</AnimatedTexture>
+		<Size>26</Size>
+		<Restless />
+		<Heading>0</Heading>
+		<NoMiniMap />
+	</Object>
+	<Object type="0xC6A2" id="Lil' Tavrex">
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>crucibleChars80x80</File>
+			<Index>0</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>1</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<NoMiniMap />
+		<Projectile id="0">
+			<ObjectId>Storm Lance</ObjectId>
+			<Damage>300</Damage>
+			<Speed>150</Speed>
+			<LifetimeMS>750</LifetimeMS>
+			<Size>110</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Static Orb</ObjectId>
+			<Damage>260</Damage>
+			<Speed>65</Speed>
+			<LifetimeMS>1600</LifetimeMS>
+			<Size>100</Size>
+			<MultiHit />
+			<ConditionEffect duration="1">Slowed</ConditionEffect>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Storm Spark</ObjectId>
+			<Damage>260</Damage>
+			<Speed>90</Speed>
+			<LifetimeMS>1200</LifetimeMS>
+			<Size>90</Size>
+		</Projectile>
+		<Size>25</Size>
+		<ShadowSize>100</ShadowSize>
+	</Object>
+	<Object type="0xC6A3" id="Lil' Tavrex Generator">
+		<DisplayId>Lil' Tavrex</DisplayId>
+		<Class>Equipment</Class>
+		<Item />
+		<Texture>
+			<File>crucible16x16</File>
+			<Index>0x54</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Soulbound />
+		<Consumable />
+		<Description>The Storm Warden, drums and all. It rains a little wherever it goes.</Description>
+		<BagType>6</BagType>
+		<Sound>spell/light_heal</Sound>
+		<Activate objectId="Lil' Tavrex" cooldown="10" petDps="1499" petSize="Huge" petEffects="Its lightning strikes all enemies within 2.5 tiles of its target; Static orbs slow; Overcharged: two arms of sparks every 10s; Makes you Berserk for 2s every 9s" petHp="38" petHpMs="1500" petMp="24" petMpMs="2000">PermaPet</Activate>
+		<InvUse />
+	</Object>
+	<Object type="0xC6B1" id="Lil' Nocthul">
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>crucibleChars80x80</File>
+			<Index>2</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>3</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<NoMiniMap />
+		<Projectile id="0">
+			<ObjectId>Ink Lash</ObjectId>
+			<Damage>305</Damage>
+			<Speed>150</Speed>
+			<LifetimeMS>750</LifetimeMS>
+			<Size>110</Size>
+			<MultiHit />
+			<ConditionEffect duration="2">Weak</ConditionEffect>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Pure Pigment</ObjectId>
+			<Damage>270</Damage>
+			<Speed>65</Speed>
+			<LifetimeMS>1600</LifetimeMS>
+			<Size>100</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Pure Pigment</ObjectId>
+			<Damage>270</Damage>
+			<Speed>90</Speed>
+			<LifetimeMS>1200</LifetimeMS>
+			<Size>80</Size>
+		</Projectile>
+		<Size>25</Size>
+		<ShadowSize>100</ShadowSize>
+	</Object>
+	<Object type="0xC6B2" id="Lil' Nocthul Generator">
+		<DisplayId>Lil' Nocthul</DisplayId>
+		<Class>Equipment</Class>
+		<Item />
+		<Texture>
+			<File>crucible16x16</File>
+			<Index>0x55</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Soulbound />
+		<Consumable />
+		<Description>The Unlit, small enough to hang on a wall. It has started a portrait of you.</Description>
+		<BagType>6</BagType>
+		<Sound>spell/light_heal</Sound>
+		<Activate objectId="Lil' Nocthul" cooldown="10" petDps="1540" petSize="Huge" petEffects="Its blots burst on all enemies within 2.5 tiles of its target; Ink lashes weaken; In Negative: two arms of colour every 10s; Makes you Speedy for 2.5s every 9s" petHp="37" petHpMs="1500" petMp="41" petMpMs="4000">PermaPet</Activate>
+		<InvUse />
+	</Object>
+	<Object type="0xC6C5" id="Lil' Ouroveth">
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>crucibleChars80x80</File>
+			<Index>19</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>20</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<NoMiniMap />
+		<Projectile id="0">
+			<ObjectId>Sky Fang</ObjectId>
+			<Damage>312</Damage>
+			<Speed>150</Speed>
+			<LifetimeMS>750</LifetimeMS>
+			<Size>110</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Wind Scale</ObjectId>
+			<Damage>280</Damage>
+			<Speed>65</Speed>
+			<LifetimeMS>1600</LifetimeMS>
+			<Size>100</Size>
+			<MultiHit />
+			<ConditionEffect duration="1">Slowed</ConditionEffect>
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Plume Dart</ObjectId>
+			<Damage>280</Damage>
+			<Speed>90</Speed>
+			<LifetimeMS>1200</LifetimeMS>
+			<Size>80</Size>
+		</Projectile>
+		<Size>25</Size>
+		<ShadowSize>100</ShadowSize>
+	</Object>
+	<Object type="0xC6C6" id="Lil' Ouroveth Generator">
+		<DisplayId>Lil' Ouroveth</DisplayId>
+		<Class>Equipment</Class>
+		<Item />
+		<Texture>
+			<File>crucible16x16</File>
+			<Index>0x56</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Soulbound />
+		<Consumable />
+		<Description>The Sky-Eater, before the sky. It has already eaten your map.</Description>
+		<BagType>6</BagType>
+		<Sound>spell/light_heal</Sound>
+		<Activate objectId="Lil' Ouroveth" cooldown="10" petDps="1580" petSize="Huge" petEffects="The stars it spits burst on all enemies within 2.5 tiles of its target; Wind scales slow; Sky-Eater: two arms of plumes every 10s; Heals you over 2s every 8s" petHp="55" petHpMs="2000" petMp="57" petMpMs="4000">PermaPet</Activate>
+		<InvUse />
+	</Object>
+	<Object type="0xC6D4" id="Lil' Mirabel">
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>crucibleChars80x80</File>
+			<Index>6</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>7</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<NoMiniMap />
+		<Projectile id="0">
+			<ObjectId>Razor Card</ObjectId>
+			<Damage>320</Damage>
+			<Speed>150</Speed>
+			<LifetimeMS>750</LifetimeMS>
+			<Size>110</Size>
+			<MultiHit />
+			<ConditionEffect duration="2">Bleeding</ConditionEffect>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>High Chip</ObjectId>
+			<Damage>288</Damage>
+			<Speed>65</Speed>
+			<LifetimeMS>1600</LifetimeMS>
+			<Size>100</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Lucky Coin</ObjectId>
+			<Damage>288</Damage>
+			<Speed>90</Speed>
+			<LifetimeMS>1200</LifetimeMS>
+			<Size>85</Size>
+		</Projectile>
+		<Size>25</Size>
+		<ShadowSize>100</ShadowSize>
+	</Object>
+	<Object type="0xC6D5" id="Lil' Mirabel Generator">
+		<DisplayId>Lil' Mirabel</DisplayId>
+		<Class>Equipment</Class>
+		<Item />
+		<Texture>
+			<File>crucible16x16</File>
+			<Index>0x57</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Soulbound />
+		<Consumable />
+		<Description>The house, in miniature. It still always wins, but now it's on your side.</Description>
+		<BagType>6</BagType>
+		<Sound>spell/light_heal</Sound>
+		<Activate objectId="Lil' Mirabel" cooldown="10" petDps="1622" petSize="Huge" petEffects="Her jackpots burst on all enemies within 2.5 tiles of its target; Razor cards make enemies bleed; All In: two arms of coins every 10s; Makes you Damaging for 2s every 9s" petHp="48" petHpMs="2000" petMp="56" petMpMs="4000">PermaPet</Activate>
+		<InvUse />
+	</Object>
+	<Object type="0xC6E5" id="Lil' Caedryn">
+		<Class>Character</Class>
+		<AnimatedTexture>
+			<File>crucibleChars80x80</File>
+			<Index>8</Index>
+		</AnimatedTexture>
+		<AltTexture id="1">
+			<AnimatedTexture>
+				<File>crucibleChars80x80</File>
+				<Index>9</Index>
+			</AnimatedTexture>
+		</AltTexture>
+		<NoMiniMap />
+		<Projectile id="0">
+			<ObjectId>Dawn Crescent</ObjectId>
+			<Damage>330</Damage>
+			<Speed>150</Speed>
+			<LifetimeMS>750</LifetimeMS>
+			<Size>115</Size>
+			<MultiHit />
+			<ConditionEffect duration="2">Bleeding</ConditionEffect>
+		</Projectile>
+		<Projectile id="1">
+			<ObjectId>Pathfinder</ObjectId>
+			<Damage>270</Damage>
+			<Speed>170</Speed>
+			<LifetimeMS>700</LifetimeMS>
+			<Size>100</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="2">
+			<ObjectId>Dawn Spark</ObjectId>
+			<Damage>290</Damage>
+			<Speed>65</Speed>
+			<LifetimeMS>1600</LifetimeMS>
+			<Size>85</Size>
+			<MultiHit />
+		</Projectile>
+		<Projectile id="3">
+			<ObjectId>Sun Lance</ObjectId>
+			<Damage>620</Damage>
+			<Speed>150</Speed>
+			<LifetimeMS>900</LifetimeMS>
+			<Size>150</Size>
+			<MultiHit />
+		</Projectile>
+		<Size>25</Size>
+		<ShadowSize>100</ShadowSize>
+	</Object>
+	<Object type="0xC6E6" id="Lil' Caedryn Generator">
+		<DisplayId>Lil' Caedryn</DisplayId>
+		<Class>Equipment</Class>
+		<Item />
+		<Texture>
+			<File>crucible16x16</File>
+			<Index>0x58</Index>
+		</Texture>
+		<SlotType>10</SlotType>
+		<Soulbound />
+		<Consumable />
+		<Description>The first to climb the tower, and he'd do it again. This time he has company.</Description>
+		<BagType>6</BagType>
+		<Sound>spell/light_heal</Sound>
+		<Activate objectId="Lil' Caedryn" cooldown="10" petDps="1665" petSize="Huge" petEffects="Calls the craft of whoever it climbs with: cuts, arrows and stars by turns; Cuts of the dawn make enemies bleed; Crowned: sun lances every 10s; Makes you Speedy for 2s every 9s" petHp="35" petHpMs="1500" petMp="35" petMpMs="3000">PermaPet</Activate>
+		<InvUse />
+	</Object>
+	<Object type="0xC6A4" id="Tavrex's Conductor">
+		<Class>Equipment</Class>
+		<Item />
+		<Texture>
+			<File>crucible16x16</File>
+			<Index>0x59</Index>
+		</Texture>
+		<SlotType>23</SlotType>
+		<Description>The Storm Warden's own rod. Lightning has always known its way to it.</Description>
+		<ExtraTooltipData>
+			<EffectInfo name="Conductor" description="a cast plants a rod up to 8 tiles off, for 6s" />
+			<EffectInfo name="Discharge" description="each cast while it stands also bursts from the rod: 420 to enemies within 5 tiles of it" />
+			<EffectInfo name="Overload" description="its third burst is its last: 900, and Paralyzed for 1s" />
+		</ExtraTooltipData>
+		<Sound>spell/magic_nova</Sound>
+		<Usable />
+		<Activate totalDamage="560" decrDamage="60" wisDamageBase="110" maxTargets="6" color="0xffffe45a">Lightning</Activate>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="20" amount="5">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="5">IncrementStat</ActivateOnEquip>
+		<MpCost>100</MpCost>
+		<Cooldown>0.5</Cooldown>
+		<RelicPower>Conductor</RelicPower>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound />
+	</Object>
+	<Object type="0xC6B3" id="Nocthul's Brush">
+		<Class>Equipment</Class>
+		<Item />
+		<Texture>
+			<File>crucible16x16</File>
+			<Index>0x5a</Index>
+		</Texture>
+		<SlotType>25</SlotType>
+		<Description>The brush the Unlit painted the dark with. It would like to try something brighter.</Description>
+		<ExtraTooltipData>
+			<EffectInfo name="While Held" description="You're Speedy; drains 10 MP a second. You paint where you run, wet for 3s: 130 every 0.5s to enemies within 1.4 tiles of it, and allies on it are Speedy." />
+			<EffectInfo name="When Released" when="110 MP" description="Throws the master's stroke." />
+		</ExtraTooltipData>
+		<Sound>spell/fire_spray</Sound>
+		<Usable />
+		<Activate>ShurikenAbility</Activate>
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="22" amount="6">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="5">IncrementStat</ActivateOnEquip>
+		<Projectile>
+			<ObjectId>Master's Stroke</ObjectId>
+			<Speed>150</Speed>
+			<MinDamage>1050</MinDamage>
+			<MaxDamage>1150</MaxDamage>
+			<LifetimeMS>1000</LifetimeMS>
+			<Size>170</Size>
+			<MultiHit />
+			<PassesCover />
+		</Projectile>
+		<MpCost>0</MpCost>
+		<MpEndCost>110</MpEndCost>
+		<MultiPhase />
+		<RelicPower>Brush</RelicPower>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound />
+	</Object>
+	<Object type="0xC6C7" id="Ouroveth's Fang">
+		<Class>Equipment</Class>
+		<Item />
+		<Texture>
+			<File>crucible16x16</File>
+			<Index>0x5b</Index>
+		</Texture>
+		<SlotType>128</SlotType>
+		<Description>It still has a taste for the sky. Feed it something else.</Description>
+		<ExtraTooltipData>
+			<EffectInfo name="Wyrmling" description="first cast: a young sky-eater hunts beside you for 30s" />
+			<EffectInfo name="Devour" description="each cast after, it dives where you aim, up to 9 tiles off: 700 within 2.5 tiles, and its 30s begin again" />
+			<EffectInfo name="Growth" description="a length longer for each bite that lands and each enemy that dies within 12 tiles of it, up to 6: +15% to its damage each" />
+		</ExtraTooltipData>
+		<Sound>spell/magic_nova</Sound>
+		<Usable />
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="27" amount="6">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="26" amount="5">IncrementStat</ActivateOnEquip>
+		<MpCost>100</MpCost>
+		<Cooldown>0.5</Cooldown>
+		<RelicPower>Wyrmling</RelicPower>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound />
+	</Object>
+	<Object type="0xC6D6" id="Mirabel's Marked Deck">
+		<Class>Equipment</Class>
+		<Item />
+		<Texture>
+			<File>crucible16x16</File>
+			<Index>0x5c</Index>
+		</Texture>
+		<SlotType>22</SlotType>
+		<Description>Four cards, all of them hers. She marked them so that she would always know. Now you do.</Description>
+		<ExtraTooltipData>
+			<EffectInfo name="The Deal" description="each use plays the top card, and the next one shows over your head; all four are dealt before it shuffles" />
+			<EffectInfo name="Hearts" description="heals you and allies within 7 tiles for 180" />
+			<EffectInfo name="Diamonds" description="a fall of coins where you aim, up to 9 tiles off: 950 to enemies within 3 tiles" />
+			<EffectInfo name="Clubs" description="you and allies within 7 tiles are Damaging and Berserk for 4s" />
+			<EffectInfo name="Spades" description="you're there, up to 7 tiles off, and where you stood a spade bursts: 700 within 3.5 tiles, a decoy left in it" />
+		</ExtraTooltipData>
+		<Sound>spell/magic_nova</Sound>
+		<Usable />
+		<ActivateOnEquip stat="0" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="60">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="22" amount="6">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="20" amount="6">IncrementStat</ActivateOnEquip>
+		<MpCost>90</MpCost>
+		<Cooldown>0.5</Cooldown>
+		<RelicPower>MarkedDeck</RelicPower>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound />
+	</Object>
+	<Object type="0xC6E7" id="The First Climber's Band">
+		<Class>Equipment</Class>
+		<Item />
+		<Texture>
+			<File>crucible16x16</File>
+			<Index>0x5d</Index>
+		</Texture>
+		<SlotType>9</SlotType>
+		<Description>Plain gold, worn thin on the inside. He had nothing engraved on it: there was nobody above him to read it.</Description>
+		<ExtraTooltipData>
+			<EffectInfo name="The Climb" description="in a fight, each 3s nothing hurts you is a step up, to 10: your weapon's hits do 2.5% more for each" />
+			<EffectInfo name="Footing" description="a blow costs you 4 steps, not all of them" />
+			<EffectInfo name="The Summit" description="on the 10th step you're Speedy, and every 12th weapon hit calls down the dawn: 900 to enemies within 2.5 tiles of it" />
+		</ExtraTooltipData>
+		<Sound>use_potion</Sound>
+		<Usable />
+		<ActivateOnEquip stat="0" amount="180">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="3" amount="180">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="20" amount="7">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="21" amount="7">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="22" amount="7">IncrementStat</ActivateOnEquip>
+		<ActivateOnEquip stat="28" amount="7">IncrementStat</ActivateOnEquip>
+		<MpCost>0</MpCost>
+		<RelicPower>FirstClimb</RelicPower>
+		<BagType>6</BagType>
+		<FameBonus>6</FameBonus>
+		<Soulbound />
 	</Object>
 </Objects>

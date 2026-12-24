@@ -211,6 +211,15 @@ pub struct ObjectDesc {
     pub color: Option<u32>,
     pub show_name: bool,
     pub dont_face_attacks: bool,
+    /// `<Restless/>`: it goes through its walking frames where it stands too, slowly (the upper
+    /// Crucible's champions, whose cloaks and lightning never hold still; a lit storm rod).
+    pub restless: bool,
+    /// `<Heading/>`: seen from above, its art pointing right, and drawn turned the way it's going, a
+    /// little off the ground (Ouroveth, the Crucible's serpent, and every length of him): for its
+    /// looks up to this `AltTexture`; past it, it stands as others do.
+    pub heading: Option<i32>,
+    /// `<Afterimage>`: a shot's look leaves this many copies of itself fading behind it in flight.
+    pub afterimages: i32,
     pub dont_face_movement: bool,
     pub min_size: i32,
     pub max_size: i32,
@@ -399,6 +408,9 @@ impl ObjectDesc {
             color: xml.child("Color").map(|c| crate::xml::as3_int(&c.text) as u32),
             show_name: xml.has("ShowName"),
             dont_face_attacks: xml.has("DontFaceAttacks"),
+            restless: xml.has("Restless"),
+            heading: xml.child("Heading").map(|h| crate::xml::as3_int(&h.text)),
+            afterimages: xml.int("Afterimage", 0).clamp(0, 6),
             dont_face_movement: xml.has("DontFaceMovement"),
             min_size,
             max_size,

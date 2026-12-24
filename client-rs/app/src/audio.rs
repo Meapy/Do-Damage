@@ -21,6 +21,8 @@ const LATE_MS: i32 = 600;
 /// The same effect again this soon after it started is dropped: a volley hitting several
 /// enemies at once is one sound, not several stacked into one loud one, ms.
 const SAME_GAP_MS: i32 = 45;
+/// How long a piece of music takes to die away under the next, ms.
+const FADE_MS: f32 = 1600.0;
 /// At most this many copies of one effect play at once.
 const MAX_SAME: usize = 3;
 /// At most this many effects play at once.
@@ -113,6 +115,9 @@ pub struct Audio {
     /// Whether opening the output was tried (it isn't tried again after failing).
     tried: bool,
     music: Option<rodio::Sink>,
+    /// The piece before it, dying away: how loud it still is (1 to 0), and the last update.
+    fading: Option<(rodio::Sink, f32)>,
+    last_update: i32,
     /// The Bard's lute's recordings, once in (`lute.rs`), and whether they've been asked for.
     lute: Option<crate::lute::Bank>,
     lute_wanted: bool,
@@ -135,6 +140,8 @@ impl Audio {
             voices: Voices::default(),
             tried: false,
             music: None,
+            fading: None,
+            last_update: 0,
             lute: None,
             lute_wanted: false,
             lute_decoded: Vec::new(),
@@ -229,6 +236,12 @@ impl Audio {
 
     /// `Music.load`: the music for this map ("" for none).
     pub fn music(&mut self, name: &str) {
+        // an upper champion's: their sounds with it (`bosssound.rs`)
+        if let Some(who) = name.strip_prefix("crucible_").filter(|_| name != self.music_wanted) {
+            for s in crate::bosssound::all(who) {
+                self.fetch(&format!("sfx/crucible/{s}"));
+            }
+        }
         self.music_wanted = name.to_owned();
     }
 
@@ -270,16 +283,32 @@ impl Audio {
             _ => false,
         });
 
-        // Music: start the wanted piece once it's here; stop when none is wanted.
+        // Music: start the wanted piece once it's here, the one before it dying away under it (it
+        // plays on until then); stop when none is wanted.
+        let dt = (now - self.last_update).clamp(0, 100) as f32;
+        self.last_update = now;
+        if let Some((sink, left)) = &mut self.fading {
+            *left -= dt / FADE_MS;
+            if *left <= 0.0 {
+                sink.stop();
+                self.fading = None;
+            } else {
+                sink.set_volume(self.settings.music_level() * *left);
+            }
+        }
         let wanted = if self.settings.music && self.settings.music_level() > 0.0 { self.music_wanted.clone() } else { String::new() };
         if wanted != self.music_playing {
-            if let Some(sink) = self.music.take() {
-                sink.stop();
-            }
-            self.music_playing.clear();
+            let path = format!("music/{wanted}");
             if !wanted.is_empty() {
-                let path = format!("music/{wanted}");
                 self.fetch(&path);
+            }
+            if wanted.is_empty() || !matches!(self.clips.get(&path), Some(Clip::Loading(_))) {
+                if let Some(sink) = self.music.take() {
+                    self.fading = Some((sink, 1.0));
+                }
+                self.music_playing.clear();
+            }
+            if !wanted.is_empty() {
                 if let (Some(Clip::Ready(bytes)), Some(output)) = (self.clips.get(&path), &self.output) {
                     if let Ok(source) = rodio::Decoder::new_looped(Cursor::new(bytes.clone())) {
                         let sink = rodio::Sink::connect_new(output.mixer());

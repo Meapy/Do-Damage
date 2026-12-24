@@ -145,7 +145,8 @@ fn texture_rect(sprites: &Sprites, tex: &TextureData, pick: i32) -> Option<Atlas
 /// A ground's own texture at a square, with no blending or edges (the floors of a world of
 /// stacked floors, `view::floors`).
 pub fn plain(data: &GameData, sprites: &Sprites, tile: u16, x: i32, y: i32) -> Option<AtlasRect> {
-    texture_rect(sprites, &data.grounds.get(&tile)?.texture, bsk_data::ground::tile_hash(x, y))
+    let ground = data.grounds.get(&tile)?;
+    texture_rect(sprites, &ground.texture, ground.picture(x, y))
 }
 
 /// Every picture a ground has, in its XML's order (one, unless it's a `<RandomTexture>`).
@@ -256,7 +257,7 @@ impl Ground {
         let tile = world.tile(x, y)?;
         let ground = data.grounds.get(&tile)?;
         let animated = ground.animate.kind != AnimateKind::None;
-        let base_rect = texture_rect(sprites, &ground.texture, bsk_data::ground::tile_hash(x, y));
+        let base_rect = texture_rect(sprites, &ground.texture, ground.picture(x, y));
         // TileRedrawer.redraw: composite, else edges, else blending.
         let overlay = if tile == COMPOSITE {
             self.composite(world, data, sprites, renderer, x, y)

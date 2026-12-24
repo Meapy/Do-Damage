@@ -1316,6 +1316,24 @@
    "h": 32
   },
   {
+   "name": "crucibleTiles16x16",
+   "file": "kabam/rotmg/assets/custom/images/CrucibleTiles16x16.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "name": "crucibleShots32x32",
+   "file": "kabam/rotmg/assets/custom/images/CrucibleShots32x32.png",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "name": "crucible48x48",
+   "file": "kabam/rotmg/assets/custom/images/Crucible48x48.png",
+   "w": 48,
+   "h": 48
+  },
+  {
    "name": "iceTomb8x8",
    "file": "kabam/rotmg/assets/custom/images/IceTomb8x8.png",
    "w": 8,
@@ -3853,6 +3871,26 @@
    "h": 32,
    "sheet_w": 224,
    "sheet_h": 32,
+   "dir": "right"
+  },
+  {
+   "name": "crucibleChars48x48",
+   "file": "kabam/rotmg/assets/custom/images/CrucibleChars48x48.png",
+   "mask": null,
+   "w": 48,
+   "h": 48,
+   "sheet_w": 336,
+   "sheet_h": 48,
+   "dir": "right"
+  },
+  {
+   "name": "crucibleChars80x80",
+   "file": "kabam/rotmg/assets/custom/images/CrucibleChars80x80.png",
+   "mask": null,
+   "w": 80,
+   "h": 80,
+   "sheet_w": 560,
+   "sheet_h": 80,
    "dir": "right"
   },
   {

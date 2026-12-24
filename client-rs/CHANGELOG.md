@@ -14,6 +14,15 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 
 ## Unreleased
 
+### The Crucible
+- **The tower goes on past Vaelith:** the way up now builds itself on from the Apex, to harder champions, each with a trick of their own that you can turn against them. A portal home opens after the fifth floor, and your climb counts for every floor you cleared, even if you fall further up.
+- **VI. The Stormspire, Tavrex, the Storm Warden:** his lightning follows you. Lead it to the storm rods, and three charged rods strike him instead. He drops a Life potion for certain, a new Sorcerer scepter, **Tavrex's Conductor**, which plants a rod your next casts burst from, and a pet, Lil' Tavrex.
+- **VII. The Lightless Gallery, Nocthul, the Unlit:** he floods the floor with living ink, and wherever you walk it turns to light. Light enough of it and he is laid bare. He drops a Mana potion for certain, a new Ninja star, **Nocthul's Brush**, which paints a trail that hurts enemies and speeds up allies while you hold it, and a pet, Lil' Nocthul.
+- **VIII. The Wyrmcoil, Ouroveth, the Sky-Eater:** a serpent as long as the arena who eats the floor out from under you, and then eats you: part of the fight is inside him, against his heart. Burst the length of him a bite went into and the floor falls back. He drops a Life potion for certain, a new Summoner's summon, **Ouroveth's Fang**, a young sky-eater that grows with everything it's fed, and a pet, Lil' Ouroveth.
+- **IX. The Gilded Table, Mirabel, the Last Wager:** she deals three cards, each with a gain for you and one for her, and you choose by standing on one. Ride her roulette wheel, and catch her cheating: stay on the marked card and you call her bluff. She drops a Mana potion for certain, a new Trickster prism, **Mirabel's Marked Deck**, which deals a different suit each time you use it and shows you the next, and a pet, Lil' Mirabel.
+- **X. The Summit, Caedryn, the First Climber:** the top of the tower, with the sun coming up as you fight. He knows your class's craft and uses it on you. Dodge it and he's off balance. Then the whole tower comes back to fight beside him, and there's one more stair to climb while it falls away behind you. He drops a Life potion for certain, a new ring for any class, **The First Climber's Band**, which makes you stronger for every few seconds you go unhurt, and a pet, Lil' Caedryn.
+- **Hear them:** each of the five new champions has music of their own (a storm in drums and strings, a music box in the dark, a seven-beat hunt that goes quiet inside the serpent, a swing band, and the tower's theme rising with the sun), sounds for everything they do, and a voice as they speak.
+
 ### Your vault
 - **Key & Pet Storage takes more:** Vials of Pure Darkness, Oryx's incantations (the Inferno's and Elysium's among them) and the Sword, Shield and Helmet Runes now go in with your keys.
 

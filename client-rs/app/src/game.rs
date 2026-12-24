@@ -1342,6 +1342,9 @@ impl Game {
             ServerMessage::Crucible(c) => {
                 // a phase begun: its burst round the champion (particles/relic.rs)
                 if c.kind == crate::crucible::kind::CUE {
+                    if let Some(sound) = crate::bosssound::cue(c.cue) {
+                        self.sounds.push((format!("crucible/{sound}"), 1.0, false));
+                    }
                     if let Some(world) = &self.world {
                         self.particles.champion_cue(c.cue, c.champion, world, now);
                     }
@@ -1452,6 +1455,12 @@ impl Game {
                         self.floaters.push(crate::view::Floater { object_id: e.target_object_id, text: text.to_owned(), color, at: now, life: 700, others: false });
                     }
                 }
+                // the Crucible's upper champions, and what they leave behind (quieter from others)
+                if e.effect_type == 41 {
+                    if let Some((sound, volume)) = crate::bosssound::effect(look as u8, e.object_type, e.source_id.unwrap_or(0), e.pos2.x as f64, e.duration) {
+                        self.sounds.push((format!("crucible/{sound}"), if others && player(e.source_id.unwrap_or(0)) { volume * 0.4 } else { volume }, false));
+                    }
+                }
                 if !others {
                     self.particles.show_effect(e, world, now);
                 } else if self.particles.others > 0.0 {
@@ -1482,6 +1491,10 @@ impl Game {
     #[allow(clippy::too_many_arguments)]
     pub fn add_chat(&mut self, name: &str, recipient: &str, text: &str, name_color: i32, text_color: i32, stars: i32, now: i32) {
         log::debug!("chat {name}: {text}"); // scripted tests read results from here (RUST_LOG=debug)
+        // the Crucible's upper champions are heard saying it
+        if let Some(sound) = crate::bosssound::voice(name, text) {
+            self.sounds.push((format!("crucible/{sound}"), 0.9, false));
+        }
         // TextBox.tellers_: who we last whispered with, newest last.
         let me = self.world.as_ref().and_then(|w| w.player()).and_then(|p| p.name()).unwrap_or("").to_owned();
         let other = if !recipient.is_empty() && recipient == me {
@@ -1738,6 +1751,10 @@ impl Game {
         self.update_projectiles(now, data);
         if let Some(world) = &mut self.world {
             self.particles.impacts(world);
+            if let Some(climb) = &mut self.crucible {
+                climb.wager.look(world, data);
+            }
+            self.particles.gloom = self.crucible.as_ref().map_or(0.0, |c| c.darkness(now));
             self.particles.update(world, now, dt);
             self.bard = self.particles.singing() || world.player().is_some_and(|me| data.objects.get(&me.object_type).is_some_and(|d| d.id == "Bard" || d.id == "Adept"));
             let everywhere = crate::petals::map_strength(self.session.map.as_ref().map_or("", |m| m.name.as_str()));

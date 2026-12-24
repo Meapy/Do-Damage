@@ -297,6 +297,14 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   `tools/ice_tomb/pixels.py`'s were checked); for a shot in game, take it a few seconds after the
   last `/spawn`. For a target that lasts, give it the health:
   `/spawn {"spawns":[{"name":"Skull Shrine","hp":5000000}]}`.
+- **A whole fight in one run:** `python tools/testclient/film.py <prefix> <seconds,...> <client flags>`
+  runs the debug client and saves its own window at each of those seconds after it joins (a `--shot`
+  saves one frame and quits). For the Crucible, `--say "/crucible;;/god;;/crucible floor 6;;/nothing;;/nothing;;/smite 40 140000;;..."`:
+  the champion comes about 8 s after `floor`, can't be hurt for 3 s, and `/smite` past two phases at once skips the first.
+  It uses this PC's saved options (Music off there is off in the test): set `CLIENT_APPDATA` to a
+  folder with its own `betterSkillys-rs/settings.txt` for others. `music:` and `sound:` lines in the log
+  say what played. `/tppos x y` puts you where a phase wants you (whole numbers, on ground that's there). A whole climb:
+  `/crucible;;/god;;GO;;/crucible up` (walks you up every way) and a `/smite 60 9999999` every line after.
 - **The Arena's fights:** `--say "/arena;;/god;;/arenatest probe 70 <names, split by commas>"`
   with the bot, then read `ArenaProbe:` in `build/iso<N>/ws/logs` (about 25 s a boss). A boss whose
   helpers heal themselves can time out with only those left, as the probe's strikes are weak. For one

@@ -201,6 +201,8 @@ namespace WorldServer.core.objects
             dmg = VowedDamage(dmg);
             Health -= dmg;
             EnterCombat();
+            if (dmg > 0)
+                ClimbSlip();
 
             // items' damageThreshold ("Shots above 50 damage": the Chancellor's Cranium, the Diplomatic
             // Robe) is the shot's damage, before defense: after it, players in good armour hardly ever

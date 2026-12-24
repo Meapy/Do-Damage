@@ -61,6 +61,12 @@ pub struct Ground {
     /// `<Top>` lies on the ground, over the tile (the Lair of Draconis's miasma): always where the
     /// ground hurts, so no hazard goes unseen, and where the XML has `<TopOnGround/>` (its edges).
     pub top_on_ground: bool,
+    /// `<Mosaic w="4" h="4"/>`: its pictures are one, cut into tiles row by row, laid over the
+    /// ground by position (the upper Crucible's floors), not picked at random.
+    pub mosaic: Option<(i32, i32)>,
+    /// `<Lit/>`: it gives its own light: the dark that falls on a floor (the Stormspire's Blackout)
+    /// leaves it bright.
+    pub lit: bool,
     /// `<Color>`: the minimap colour, if given (otherwise the texture's most common colour).
     pub color: Option<u32>,
     pub xml: Element,
@@ -98,8 +104,18 @@ impl Ground {
                 (TextureData::from_xml(t), xml.child("TopAnimate").map(Animate::from_xml).unwrap_or_default())
             }),
             top_on_ground: xml.has("Top") && !xml.has("Roof") && (xml.has("TopOnGround") || xml.int("MaxDamage", 0) > 0),
+            mosaic: xml.child("Mosaic").map(|m| (m.attr_int("w", 1).max(1), m.attr_int("h", 1).max(1))),
+            lit: xml.has("Lit"),
             color: xml.child("Color").map(|c| crate::xml::as3_int(&c.text) as u32),
             xml: xml.clone(),
+        }
+    }
+
+    /// Which of its pictures the square (x, y) shows (`TextureData::pick`).
+    pub fn picture(&self, x: i32, y: i32) -> i32 {
+        match self.mosaic {
+            Some((w, h)) => x.rem_euclid(w) + y.rem_euclid(h) * w,
+            None => tile_hash(x, y),
         }
     }
 }
@@ -116,6 +132,13 @@ pub fn tile_hash(x: i32, y: i32) -> i32 {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_mosaic_is_laid_by_position() {
+        let doc = roxmltree::Document::parse(r#"<Ground type="0x1" id="a"><Mosaic w="4" h="2"/></Ground>"#).unwrap();
+        let g = super::Ground::from_xml(&crate::xml::Element::from_node(doc.root_element()));
+        assert_eq!([g.picture(0, 0), g.picture(3, 0), g.picture(4, 1), g.picture(5, 3)], [0, 3, 4, 5]);
+    }
+
     #[test]
     fn tile_hash_matches_as3() {
         // (0,0): (0 ^ 81397550) * 26171 % 65535, computed in doubles.

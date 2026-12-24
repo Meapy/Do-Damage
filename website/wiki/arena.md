@@ -3,8 +3,8 @@ title: The Arena and the Crucible
 nav: 36
 section: The Nexus
 icon: Battle Arena Portal
-summary: The Do Damage Arena, waves of bosses from every dungeon that get harder until everyone falls, and the Crucible, a five-floor boss tower.
-blurb: Endless waves of bosses, and a five-floor boss tower.
+summary: The Do Damage Arena, waves of bosses from every dungeon that get harder until everyone falls, and the Crucible, a ten-floor boss tower.
+blurb: Endless waves of bosses, and a ten-floor boss tower.
 ---
 ## The Arena
 
@@ -103,7 +103,7 @@ Season 2's ghostly cyan, and a new colour for each season after.
 
 ## The Crucible
 
-A tower of five floors, each with one champion and no waves: up to four of you climb together.
+A tower of floors in the sky, each with one champion and no waves: up to four of you climb together.
 
 - **Who:** anyone who has reached **wave 50 of the Arena**, or has a Gilded [Realm Pass](realm-pass.html).
 - **How often:** one climb a day, two with the Gilded pass. A new day starts at midnight UTC.
@@ -121,8 +121,105 @@ bring friends.
 | III. The Ember Foundry | Pyrrhax, the Forge Tyrant |
 | IV. The Clockwork Orrery | Chronarch, the Hour Thief |
 | V. The Apex | Vaelith, the Crucible Sovereign |
+| VI. The Stormspire | Tavrex, the Storm Warden |
+| VII. The Lightless Gallery | Nocthul, the Unlit |
+| VIII. The Wyrmcoil | Ouroveth, the Sky-Eater |
+| IX. The Gilded Table | Mirabel, the Last Wager |
+| X. The Summit | Caedryn, the First Climber |
 
 Each champion fights in phases, called out on screen. Beat one and you're healed, then the path to
 the next floor builds itself out of the sky. Fall and you're sent back to the Nexus, alive, but your
 climb is over. The champions drop white bags and pets of their own (1 in 200),
 and the best climbs go on the Crucible leaderboards.
+
+### The upper floors
+
+Beat Vaelith and a **portal to the Nexus** opens beside the way up. Leave by it, or fall further up,
+and your climb still counts for every floor you cleared. Fall before the fifth floor is cleared and
+it doesn't. The upper champions are harder than Vaelith, a little more with each floor. Each
+has one trick that the whole fight turns on, and using it against them is the fastest way to win.
+They have music, sounds and a voice of their own too, and many of their tricks can be heard coming.
+
+- **VI. Tavrex, the Storm Warden.** A yellow ring follows you, stops, and lightning strikes
+  there a moment later. Lead it to one of the four **storm rods** and the rod is charged: three
+  charged rods discharge into Tavrex, taking a piece of his health and breaking his armor for 8
+  seconds. Stand apart, because a bolt that hits someone jumps to whoever is near.
+    - **Blackout (65%):** the lights go out and he can't be hurt until three rods are charged. A flash
+      shows where the floor will be struck. Remember it: the dark comes back before the strike does.
+    - **Live Wires:** the rods circle him, and a current runs from each charged rod to the middle and
+      to its charged neighbour.
+    - **Thunderhead (30%):** the deck blows away, and two bolts come at a time.
+    - **Grounded (12%):** the rods are gone. Lead his lightning back onto him.
+- **VII. Nocthul, the Unlit.** His canvas is flooded with ink, and wherever you walk it turns to
+  light. Ink slows you, light speeds you up, and the more ink there is, the more of it bursts at
+  you. A bar shows how much is lit: at two thirds he is **unveiled**, losing a piece of his health and
+  his armor for 8 seconds, and then he spills the ink again. Step out of anything that cracks white.
+    - **The Unfinished Portrait (70%):** he can't be hurt while four portraits paint themselves. Keep
+      the floor in front of one lit for a couple of seconds and it's wiped. Wipe all four and he is
+      unveiled. Any left after 24 seconds step out of their frames and fight you.
+    - **Negative:** every 8 seconds light and ink change places, and the light burns. When it cracks,
+      get onto the ink. A turn never lights enough by itself: the rest is yours to walk.
+    - **Blot (30%):** red pools spread and hurt to stand in. Walk along their edges to cut them back.
+      Half the canvas is enough to unveil him here.
+    - **Lights Out (12%):** only your own trail is lit, and it fades. Run a full circle round him to
+      burn him.
+- **VIII. Ouroveth, the Sky-Eater.** A serpent as long as the arena, and he eats the floor. When a
+  slice of it fills with fangs, get off: he bites it out of the sky. The bite glows in a length of his
+  body as it goes down. **Burst that length** and the floor falls back into place, and Ouroveth
+  loses a piece of his health and his armor for 3.5 seconds. He can hold three slices at once.
+    - **Constrict (60%):** he coils round you and tightens, and he can't be hurt. Every length of him is
+      open, so burst three before he closes and his back is broken: 6 seconds with no armor. If he
+      closes, everyone inside is crushed.
+    - **Swallowed:** either way, he eats you. You fight his heart, from the inside. Each beat throws out
+      a ring of blood with ways through it, faster as he weakens, and tides of acid sweep across,
+      each with one dry way through. Burst the three **arteries** and his heart stops for 7
+      seconds, with no armor.
+    - **Thrash (25%):** he spits you out onto half a floor and dives along lanes of fangs. Every third
+      dive he drives his head into the stone and is stuck there: hit him.
+    - **Ouroboros (12%):** he closes round the whole floor with his tail in front of his teeth, and
+      tightens. Every length you burst hurts him.
+- **IX. Mirabel, the Last Wager.** Every 13 seconds she deals three cards onto the table, each with
+  something for you and something for her. **Stand on the one you want.** After five and a half seconds
+  the card with the most players on it is taken, and it changes the fight until the next deal. Choosing
+  costs her a sliver of health. If nobody chooses, the house does, for free.
+    - **The Wheel (65%):** the floor becomes a roulette wheel and she can't be hurt. Watch the ball:
+      it slows, a pocket lights up gold, and a second and a half later everything else burns. Stand in the
+      gold three times and the house is broken: a piece of her health and 6 seconds with no armor. After
+      six balls she moves on anyway, having paid for the ones you won.
+    - **High Stakes:** the last two cards count at once, and one card in each deal is **marked**. It turns
+      over a second before the deal closes. Still on it? You've called her bluff: she loses three times as
+      much and her armor for 5 seconds, but you pay the new card's price and get nothing for it.
+    - **All In (12%):** she stakes everything on one last chip and plays every card you took again,
+      6 seconds each.
+- **X. Caedryn, the First Climber.** He was the first to climb the tower, and he knows your craft. He
+  calls one by name, most often one of your party's, and its shield lights up over his head. The floor
+  shows where it will land: get out of the way. **If it hits nobody he is off balance**, losing a
+  piece of his health and his armor for 2.6 seconds. With a group, more than half of you have to dodge it.
+    - **His crafts:** a **blade** charges along a lane, a **bow** shoots down several, a **staff** bursts
+      where you stand, **knives** vanish and come out of the smoke behind you, and a **book** prays to
+      heal him. Hit him enough while he prays and he loses his place.
+    - **Five Relics (75%):** the champions of the first five floors stand at the edge in turn, and what they
+      left behind is used on you. Break Ferrogrim's turret and it hurts Caedryn. When Vaelith sings,
+      stand in the light.
+    - **The Tower Remembers (48%):** the next four take a turn each. Lead Tavrex's lightning back to him,
+      stand in Nocthul's ink to wipe it before it bursts, get off the slices Ouroveth bites, and pick one
+      of Mirabel's cards.
+    - **The Last Ascent (25%):** the summit falls, and there is one more stair, winding in to the crown.
+      It appears just ahead of you and falls away behind, so keep running. Every light you reach on
+      it heals you and hurts him.
+    - **The Crown (12%):** crowned, on the last of the tower, he uses his crafts three at a time.
+
+#### Mirabel's cards
+
+| Card | You get | She gets |
+|---|---|---|
+| Glass Table | She takes a quarter more damage | She deals a quarter more |
+| Loaded Dice | She can't move | She attacks a third faster |
+| Double or Nothing | Purses land near you: 140 health and Damaging | A bomb lands on you with each |
+| Short Stack | Half as many shots from her | The edge of the table falls away |
+| High Tide | Healing | The felt slides under your feet |
+| Joker | What one other card gives | What another one costs |
+| Blackjack | Every 21st hit (for each player) costs her a piece of her health | 21 coins thrown at a time |
+| Court Cards | Armored | Her knaves join the fight |
+| Quick Shuffle | Speedy | She vanishes and turns up elsewhere |
+| Blind Bet | Berserk | The lights go out |

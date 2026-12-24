@@ -279,7 +279,18 @@ pub mod look {
     /// A Blademaster's arts and their Thousand Cuts (`Player.BladeArts.cs`; drawn by `blades.rs`).
     pub const BLADE_ART: u8 = 130;
     pub const BLADE_STORM: u8 = 131;
-    pub const LAST: u8 = 131;
+    /// The Stormspire's lightning and Tavrex's Conductor (`Stormspire.cs`; drawn by `storm.rs`).
+    pub const STORM: u8 = 132;
+    /// The Lightless Gallery's ink and Nocthul's Brush (`Gallery.cs`; drawn by `ink.rs`).
+    pub const INK: u8 = 133;
+    /// Ouroveth, his bites and his heart, and his Fang's wyrmling (`Wyrmcoil.cs`; drawn by `wyrm.rs`).
+    pub const WYRM: u8 = 134;
+    /// Mirabel's cards, dice and wheel, and her Marked Deck (`Wager.cs`; drawn by `wager.rs`).
+    pub const WAGER: u8 = 135;
+    /// Caedryn's crafts, the relics and memories he calls up, and the First Climber's Band
+    /// (`Summit.cs`; drawn by `summit.rs`).
+    pub const SUMMIT: u8 = 136;
+    pub const LAST: u8 = 136;
 }
 
 /// Falling, tiles a millisecond each millisecond (12 tiles a second each second).
@@ -955,6 +966,31 @@ impl Particles {
         // and the Druid's pearls
         if (look::PEARL_THROW..=look::PEARL_HOME).contains(&look) {
             self.tide_look(e, look, world, now);
+            return;
+        }
+        // and the Stormspire's lightning
+        if look == look::STORM {
+            self.storm_look(e, world, now);
+            return;
+        }
+        // and the Lightless Gallery's ink
+        if look == look::INK {
+            self.ink_look(e, world, now);
+            return;
+        }
+        // and the Wyrmcoil's serpent
+        if look == look::WYRM {
+            self.wyrm_look(e, world, now);
+            return;
+        }
+        // and the Gilded Table's cards
+        if look == look::WAGER {
+            self.wager_look(e, world, now);
+            return;
+        }
+        // and the Summit's
+        if look == look::SUMMIT {
+            self.summit_look(e, world, now);
             return;
         }
         // and the Monk's Flowing Strike
@@ -3192,6 +3228,24 @@ enum Champion {
     Pyrrhax,
     Chronarch,
     Vaelith,
+    Tavrex,
+    /// one of his storm rods
+    StormRod,
+    Nocthul,
+    /// one of his unfinished portraits
+    Portrait,
+    /// the way his head is going
+    Ouroveth(f64),
+    /// a length of him
+    Wyrmcoil,
+    Mirabel,
+    /// a card she has dealt
+    Dealt,
+    Caedryn,
+    /// one of the nine as the tower remembers them
+    Memory,
+    /// a light on his last stair
+    Lamp,
     /// one of the four ghosts on the Apex, in its floor's colour
     Echo(u32),
     /// the Crucible Portal, sunk into the Nexus's floor
@@ -3228,6 +3282,17 @@ fn champion(id: &str) -> Option<Champion> {
         "Pyrrhax, the Forge Tyrant" => Champion::Pyrrhax,
         "Chronarch, the Hour Thief" => Champion::Chronarch,
         "Vaelith, the Crucible Sovereign" => Champion::Vaelith,
+        "Tavrex, the Storm Warden" => Champion::Tavrex,
+        "Storm Rod" => Champion::StormRod,
+        "Nocthul, the Unlit" => Champion::Nocthul,
+        "Unfinished Portrait" => Champion::Portrait,
+        "Ouroveth, the Sky-Eater" => Champion::Ouroveth(0.0),
+        "Wyrmcoil" => Champion::Wyrmcoil,
+        "Mirabel, the Last Wager" => Champion::Mirabel,
+        "Dealt Card" => Champion::Dealt,
+        "Caedryn, the First Climber" => Champion::Caedryn,
+        "Memory of the Tower" => Champion::Memory,
+        "Dawn Light" => Champion::Lamp,
         "Echo of Ferrogrim" => Champion::Echo(0xBEC8E6),
         "Echo of Nerissa" => Champion::Echo(0x78F0DC),
         "Echo of Pyrrhax" => Champion::Echo(0xFFAA5A),
@@ -3258,7 +3323,10 @@ impl Particles {
             .values()
             .filter(|o| (o.x - mx).hypot(o.y - my) <= 18.0)
             .filter_map(|o| {
-                let c = champion(&data.objects.get(&o.object_type)?.id)?;
+                let mut c = champion(&data.objects.get(&o.object_type)?.id)?;
+                if let Champion::Ouroveth(heading) = &mut c {
+                    *heading = o.heading.unwrap_or(0.0);
+                }
                 let (max, hp) = (o.stat_int(0).unwrap_or(0), o.stat_int(1).unwrap_or(0));
                 let fury = if max > 0 { (1.0 - hp as f64 / max as f64).clamp(0.0, 1.0) } else { 0.0 };
                 Some((o.id, o.x, o.y, o.z, c, o.stat_int(61).unwrap_or(0), fury))
@@ -3283,6 +3351,19 @@ impl Particles {
             let (wounded, desperate) = (fury >= 0.34, fury >= 0.66);
             let now = self.now;
             match who {
+                Champion::Tavrex => self.tavrex_aura(id, x, y, form > 0, fury, now, dt as i32),
+                Champion::StormRod if form == 1 => self.rod_aura(x, y, now, dt as i32),
+                Champion::StormRod => {}
+                Champion::Nocthul => self.nocthul_aura(id, x, y, form > 0, fury, now, dt as i32),
+                Champion::Portrait => self.portrait_aura(x, y, form, dt as i32),
+                Champion::Ouroveth(heading) => self.wyrm_aura(x, y, form, heading, fury, dt as i32),
+                Champion::Wyrmcoil if form == 1 => self.coil_aura(x, y, dt as i32),
+                Champion::Wyrmcoil => {}
+                Champion::Mirabel => self.mirabel_aura(id, x, y, form > 0, fury, now, dt as i32),
+                Champion::Dealt => self.dealt_aura(x, y, dt as i32),
+                Champion::Caedryn => self.caedryn_aura(id, x, y, form > 0, fury, dt as i32),
+                Champion::Memory => self.memory_aura(x, y, dt as i32),
+                Champion::Lamp => self.lamp_aura(x, y, dt as i32),
                 Champion::Ferrogrim => {
                     // sparks spat from the forge in his chest and off his hammer
                     for _ in 0..due(self, if form > 0 { 26.0 } else { 9.0 }) {
@@ -3777,6 +3858,87 @@ impl Particles {
                 }
                 if matches!(cue, 55 | 62 | 63) {
                     self.add(Particle::new(x, y, 0.6, 0xFFFFFF, 1200.0, 200, Motion::Spark));
+                }
+            }
+            // Tavrex: thunder: bolts down all round him, a ring of thundercloud thrown out, the deck
+            // cracking with light; in his Blackout only the ring, dark, the light drawn in
+            64..=68 => {
+                let dark = cue == 65;
+                self.decal(DecalKind::Ring, x, y, 7.0, if dark { 0x2A1846 } else { 0xFFE45A }, now, 640, None);
+                self.decal(DecalKind::Ring, x, y, 4.0, 0x8A6CFF, now + 120, 520, None);
+                if !dark {
+                    self.decal(DecalKind::Cracks, x, y, 4.5, 0xC8B4FF, now, 2000, None);
+                    for i in 0..6 {
+                        let a = 2.0 * PI * i as f64 / 6.0;
+                        self.storm_bolt(x + 2.6 * a.cos(), y + 2.6 * a.sin(), if i % 2 == 0 { 0xFFE45A } else { 0x8A6CFF }, 1.1);
+                    }
+                    self.debris(x, y, 34, &[0xFFFFFF, 0xFFE45A, 0xC8B4FF], 110.0, 7.0, 6.0, 900, 0);
+                }
+                for i in 0..14 {
+                    let a = 2.0 * PI * i as f64 / 14.0;
+                    self.puffs(x + 1.6 * a.cos(), y + 1.6 * a.sin(), 2, &[0x3E3868, 0x625A98, 0x948CC8], 420.0, 1.8, 0.6, 1300, 0);
+                }
+            }
+            // the rods' discharge draws its own (`storm.rs`)
+            69 => {}
+            // Nocthul: ink thrown out over the canvas from under him, colour in it; unveiled, his own
+            // (`ink.rs`)
+            70..=74 => {
+                let light = cue == 72;
+                self.decal(DecalKind::Ring, x, y, 7.5, if light { 0xFFFFFF } else { 0x29244A }, now, 720, None);
+                self.decal(DecalKind::Ring, x, y, 4.5, 0x8A5CFF, now + 120, 560, None);
+                self.decal(DecalKind::Puddle, x, y, 4.5, if cue == 73 { 0x6A1434 } else { 0x0A0814 }, now, 2200, None);
+                self.debris(x, y, 40, &[0x0A0814, 0x29244A, 0x4C5A96, 0x7AF0FF], 170.0, 7.0, 8.0, 1000, 0);
+                self.debris(x, y, 18, &[0xFF3D6E, 0xFFB02E, 0x26D6C4, 0x8A5CFF], 120.0, 6.0, 7.0, 950, 80);
+            }
+            75 => {}
+            // Ouroveth: a gale off him, scales and plumes in it; as he swallows, his jaws are the
+            // screen's (`crucible.rs`)
+            76..=77 | 79..=82 => {
+                let c = if matches!(cue, 77 | 79) { 0xEE4C42 } else { 0x6EE4BC };
+                self.decal(DecalKind::Ring, x, y, 8.0, c, now, 700, None);
+                self.decal(DecalKind::Ring, x, y, 5.0, 0xFFD23A, now + 110, 560, None);
+                self.debris(x, y, 40, &[0x24A68E, 0x9FF4D8, 0xFFD23A, 0xFFFFFF], 150.0, 8.0, 8.0, 1000, 0);
+                self.debris(x, y, 26, &[0xEE4C42, 0x92265E, 0xFFB0A0], 140.0, 5.0, 9.0, 1500, 60);
+                if cue >= 81 {
+                    self.add(Particle::new(x, y, 1.0, 0xFFFFFF, 1700.0, 240, Motion::Spark));
+                    self.decal(DecalKind::Cracks, x, y, 5.0, 0xFFD23A, now, 3000, None);
+                }
+            }
+            78 => {}
+            // Mirabel: chips and coins thrown up off the felt, her colours by turns; the house broken
+            // or her bluff called, all of it at once
+            83..=88 => {
+                let c = if cue == 87 { 0x9A6CFF } else { 0xEC4048 };
+                self.decal(DecalKind::Ring, x, y, 8.0, 0xFFD860, now, 700, None);
+                self.decal(DecalKind::Ring, x, y, 5.5, c, now + 90, 600, None);
+                self.decal(DecalKind::Ring, x, y, 3.5, 0xF8F0DC, now + 180, 480, None);
+                self.debris(x, y, 46, &[0xFFD860, 0xFFF4C0, 0xC8862A], 135.0, 6.5, 11.0, 1300, 0);
+                self.debris(x, y, 26, &[0xE02C48, 0xF8F0DC, 0x241E30], 170.0, 8.0, 7.0, 1000, 60);
+                if cue >= 86 {
+                    self.add(Particle::new(x, y, 1.0, 0xFFFFFF, 1700.0, 240, Motion::Spark));
+                    self.debris(x, y, 60, &[0xFFD860, 0xFFFFFF, 0xC8862A], 150.0, 4.0, 15.0, 1700, 200);
+                }
+            }
+            // Caedryn: snow blown off the summit and the first of the sun through it; the tower
+            // remembering in its own blue; crowned, all of the sunrise
+            89..=94 => {
+                let c = if matches!(cue, 90 | 91) { 0x7CC4FF } else { 0xFFB04A };
+                self.decal(DecalKind::Ring, x, y, 8.0, c, now, 720, None);
+                self.decal(DecalKind::Ring, x, y, 5.2, 0xFFFFFF, now + 90, 560, None);
+                self.debris(x, y, 46, &[0xFFFFFF, 0xD4E4FA, c], 130.0, 8.0, 8.0, 1100, 0);
+                for i in 0..60 {
+                    let a = 2.0 * PI * i as f64 / 60.0;
+                    let gold = self.pick(&[0xFFF4C0, 0xFFC84A, c]);
+                    let mut p = Particle::new(x + 2.2 * a.cos(), y + 2.2 * a.sin(), 0.1, gold, 130.0, 1000, Motion::Rising { acc: 7.0 });
+                    p.delay = i * 6;
+                    p.fade = true;
+                    self.add(p);
+                }
+                if cue == 93 {
+                    self.add(Particle::new(x, y, 1.0, 0xFFFFFF, 2400.0, 320, Motion::Spark));
+                    self.decal(DecalKind::Ring, x, y, 12.0, 0xFFE07A, now + 200, 1000, None);
+                    self.debris(x, y, 60, &[0xFFE07A, 0xFFFFFF, 0xFF8A2C], 150.0, 5.0, 15.0, 1700, 200);
                 }
             }
             // Vaelith: the Sovereign's decree: his star drawn on the floor, a column of light; the

@@ -283,6 +283,9 @@ namespace WorldServer.core.objects
         /// <summary>Whose loot this drops, when it isn't its own.</summary>
         public Enemy PaysFor { get; private set; }
 
+        // how many times it's been hurt by a player (Mirabel's Blackjack counts them: Wager.cs)
+        public int HitsTaken { get; private set; }
+
         public int Damage(Player from, ref TickTime time, int dmg, bool noDef, bool itsPoison = false, params ConditionEffect[] effs)
         {
             // the Empowered Forgotten King can always be hurt: his Elder fight's hiding and crystal
@@ -323,6 +326,8 @@ namespace WorldServer.core.objects
                 }, this);
 
                 hurt.DamageCounter?.HitBy(from, effDmg);
+                if (effDmg > 0)
+                    hurt.HitsTaken++;
                 from?.EnterCombat();
                 if (hurt.Health <= 0)
                     from?.RelicKill(hurt);
@@ -485,7 +490,11 @@ namespace WorldServer.core.objects
                 // the Scroll of the Unwilling raises it as a thrall (Player.Unwilling.cs)
                 if (World != null)
                     foreach (var p in World.Players.Values)
+                    {
                         p.UnwillingDeath(this);
+                        // and Ouroveth's Fang's wyrmling grows by it (Player.CruciblePowers.cs)
+                        p.WyrmlingFeeds(this);
+                    }
             }
             Dead = true;
             World.LeaveWorld(this);

@@ -4488,10 +4488,16 @@ pub fn ui_icon_faded(ui: &mut Ui, cell: u32, cx: f32, cy: f32, px: f32, alpha: f
 }
 
 pub fn object_icon(ui: &mut Ui, object_type: u16, cx: f32, cy: f32, px: f32) {
+    alt_icon(ui, object_type, 0, cx, cy, px);
+}
+
+/// The same in one of its other looks (its `<AltTexture>`; 0, or one it hasn't, is its own).
+pub fn alt_icon(ui: &mut Ui, object_type: u16, alt: i32, cx: f32, cy: f32, px: f32) {
     let Some(desc) = ui.data.objects.get(&object_type) else { return };
-    let src = match &desc.texture.pick(0).main {
+    let texture = desc.texture.alt.get(&alt).unwrap_or(&desc.texture);
+    let src = match &texture.pick(0).main {
         TextureRef::Animated { set, index } => ui.sprites.char_src(set, *index, 0, 0),
-        _ => ui.src(&desc.texture),
+        _ => ui.src(texture),
     };
     let Some(src) = src else { return };
     // Redrawn at the size it shows, the sprite itself (not its padded canvas) as big as fits in

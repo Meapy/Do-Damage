@@ -459,6 +459,8 @@ namespace WorldServer.core.objects
                 dmg = WardAbsorb(dmg);
                 dmg = VowedDamage(dmg);
                 Health -= dmg;
+                if (dmg > 0)
+                    ClimbSlip();
             }
 
             World.BroadcastIfVisibleExclude(new DamageMessage()

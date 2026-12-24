@@ -65,6 +65,21 @@ impl AnimationData {
     }
 }
 
+/// The frame of a shot's `<Animation>` that shows at `time`: they run without a pause, each shot
+/// (`id`) from a frame of its own, so a ring of them doesn't blink as one.
+pub fn shot_frame(anims: &[AnimationData], time: i32, id: i32) -> Option<&TextureData> {
+    let frames = &anims.first()?.frames;
+    let total: i32 = frames.iter().map(|f| f.time.max(1)).sum();
+    if total <= 0 {
+        return None;
+    }
+    let mut at = (time as i64 + id as i64 * 37).rem_euclid(total as i64) as i32;
+    frames.iter().find(|f| {
+        at -= f.time.max(1);
+        at < 0
+    }).map(|f| &f.texture)
+}
+
 /// One object's animation state (`Animations.as`).
 #[derive(Debug, Clone, Default)]
 pub struct Animations {

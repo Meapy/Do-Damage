@@ -20,13 +20,13 @@ namespace WorldServer.core.worlds.impl.crucible
     // reached round 50 of the Arena or hold a Gilded Realm Pass (CrucibleAccess).
     //
     // One climb at a time per portal, as the Arena: players gather on the Threshold, the landing at
-    // the foot of the tower, for a minute (GO in chat cuts it to 3 s), then climb its five floors in
+    // the foot of the tower, for a minute (GO in chat cuts it to 3 s), then climb its floors in
     // order, each a floating platform far above the last with a champion of its own. Nobody joins
     // once the climb has begun (but admins). A champion's lethal hit sends a player back to the
     // Nexus, as in the Arena; once nobody is left, the climb ends where it got to.
     //
     // The floors are climbed on foot. Nothing above the Threshold is there when the world opens:
-    // the five floors and the ways up between them (the map's `Crucible Way` squares, winding from
+    // the floors and the ways up between them (the map's `Crucible Way` squares, winding from
     // each floor's northern edge to the next one's southern edge) are taken away (`_held`) and
     // come back square by square as the climb gets to them.
     //
@@ -46,11 +46,15 @@ namespace WorldServer.core.worlds.impl.crucible
     // - the champion falls: the floor is quiet again (its Heart back to Idle) and whatever it left
     //   is taken away; everyone healed (Cleared); the Ascension Sigil turns in the middle, and a
     //   moment later the way up opens. Everyone is safe from the clear until the next champion.
-    // After the Sovereign on the fifth floor: the victory (Victory), its time announced to everyone,
-    // and a portal home. A climb goes on the Crucible's leaderboard (DbCrucibleRuns) by the floors
+    // From the Sovereign's fifth floor on (CrucibleRules.ExitFloor) a portal home stands beside the
+    // sigil until the floor falls away: leave with what the climb has earned, or go on up.
+    // After the last champion: the victory (Victory), its time announced to everyone, and a portal
+    // home. A climb goes on the Crucible's leaderboard (DbCrucibleRuns) by the floors
     // it cleared and the time to the last of them, with the players there when that floor fell
-    // who never fell themselves (Fell), solo or group as it began; not a climb that cleared
-    // nothing, nor one an admin was in, before it began or after (_staff). Admins'
+    // who never fell themselves (Fell), solo or group as it began; those who left by a portal, or
+    // fell above the fifth floor, keep an entry for the last floor they cleared (CrucibleRules.
+    // Standings). Not a climb that cleared nothing, nor one an admin was in, before it began or
+    // after (_staff). Admins'
     // /crucible floor still jumps (the ascent: CrucibleMessage.Ascend, everyone moved up at once).
     public sealed class CrucibleWorld : DoomedMinigame
     {
@@ -72,13 +76,15 @@ namespace WorldServer.core.worlds.impl.crucible
         private bool _counting;
         private int _floor;                   // 0: the Threshold
         private int _cleared;
-        // when the last floor cleared fell (seconds into the climb), who was there, and who has fallen
+        // when the last floor cleared fell (seconds into the climb), the last floor each climber was
+        // there to clear and when, and who has fallen
         private int _clearedSecs;
-        private readonly List<string> _atLastClear = new List<string>();
+        private readonly Dictionary<string, (int Floor, int Seconds)> _banked = new Dictionary<string, (int, int)>(StringComparer.OrdinalIgnoreCase);
         private readonly HashSet<string> _fallen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<int, (Entity Heart, Position Centre)> _hearts = new Dictionary<int, (Entity, Position)>();
         private Enemy _champion;
         private Entity _sigil;
+        private Entity _exit; // the portal home on a cleared floor (ExitFloor up), gone as the floor falls
         private long _now;
         private long _climbStart, _floorStart;
         private readonly List<string> _climbers = new List<string>();
@@ -135,7 +141,7 @@ namespace WorldServer.core.worlds.impl.crucible
             _crack = data.IdToTileType.TryGetValue("Crumbling Floor", out var crack) ? crack : _sky;
             var way = new HashSet<(int, int)>(Map.Regions.Where(r => r.Value == TileRegion.Crucible_Way).Select(r => (r.Key.X, r.Key.Y)));
 
-            // the platforms: the Threshold (round its Spawn squares) and the five floors (round their Hearts)
+            // the platforms: the Threshold (round its Spawn squares) and the floors (round their Hearts)
             var spawn = Map.Regions.Where(r => r.Value == TileRegion.Spawn).Select(r => r.Key).ToList();
             if (spawn.Count > 0)
                 _centres[0] = new Position((float)spawn.Average(q => q.X) + 0.5f, (float)spawn.Average(q => q.Y) + 0.5f);
@@ -359,7 +365,7 @@ namespace WorldServer.core.worlds.impl.crucible
         private CrucibleMessage StatusFor() => new CrucibleMessage
         {
             Kind = CrucibleMessage.Status,
-            FloorNumber = (byte)_floor,
+            FloorNumber = CrucibleRules.WireFloor(_floor),
             Champion = _champion?.ObjectType ?? 0,
             Seconds = _floor == 0 ? 0 : Seconds(_climbStart),
             Text = CrucibleRules.Floor(_floor)?.Name ?? "",
@@ -370,11 +376,25 @@ namespace WorldServer.core.worlds.impl.crucible
             Send(new CrucibleMessage
             {
                 Kind = CrucibleMessage.Cue,
-                FloorNumber = (byte)_floor,
+                FloorNumber = CrucibleRules.WireFloor(_floor),
                 CueId = cue,
                 Champion = champion?.ObjectType ?? 0,
                 Text = CrucibleCues.Name(cue),
             });
+
+        // Nocthul's canvas (logic/behaviors/Gallery.cs): the bar of light against ink
+        public void Canvas(int lit, int needed) =>
+            Send(new CrucibleMessage
+            {
+                Kind = CrucibleMessage.CanvasLit,
+                FloorNumber = CrucibleRules.WireFloor(_floor),
+                CueId = (byte)needed,
+                Seconds = lit,
+            });
+
+        // Mirabel's cards (logic/behaviors/Wager.cs): CrucibleMessage.Deal, Hand and Votes
+        public void Cards(byte kind, byte cue, ushort cards, int seconds) =>
+            Send(new CrucibleMessage { Kind = kind, FloorNumber = CrucibleRules.WireFloor(_floor), CueId = cue, Champion = cards, Seconds = seconds });
 
         public override void AddToWorld(Entity entity)
         {
@@ -385,7 +405,7 @@ namespace WorldServer.core.worlds.impl.crucible
                     _staff = true;
                 Send(StatusFor(), p);
                 if (_stage == Stage.Lobby && !_counting)
-                    p.SendInfo("The Crucible: five floors, five champions. The climb begins a minute after the first arrives; say GO to begin sooner. " +
+                    p.SendInfo($"The Crucible: {CrucibleRules.Floors.Count} floors, a champion on each, and a way home from the {Nth(CrucibleRules.ExitFloor)} on. The climb begins a minute after the first arrives; say GO to begin sooner. " +
                         "Each climb begun is one of your day's (one a day, two with a Gilded Realm Pass); leaving before it begins costs nothing.");
             }
         }
@@ -484,7 +504,7 @@ namespace WorldServer.core.worlds.impl.crucible
             _sentPercent = -1;
             _assembly = null;
             var spec = CrucibleRules.Floor(floor);
-            Send(new CrucibleMessage { Kind = CrucibleMessage.Way, FloorNumber = (byte)floor, Seconds = 0, Text = spec?.Name ?? "" });
+            Send(new CrucibleMessage { Kind = CrucibleMessage.Way, FloorNumber = CrucibleRules.WireFloor(floor), Seconds = 0, Text = spec?.Name ?? "" });
             NotifyAll(0xFFFFB03A, $"The way up opens: follow it to {spec?.Name ?? "the next floor"}.");
             Crucible.Shake(this);
             Walk();
@@ -500,10 +520,21 @@ namespace WorldServer.core.worlds.impl.crucible
             return _platforms.TryGetValue(w.To, out var above) && above.Contains(q) ? w.Last + 1 : -1;
         }
 
+        // an admin's /crucible up, to test a whole climb: they're walked up every way there is from here
+        private int _carried = -1;
+        private long _carriedAt;
+
+        public void Carry(Player player) => _carried = _carried == player.Id ? -1 : player.Id;
+
         private void Walk()
         {
             var w = _way;
             var players = Players.Values.ToList();
+            if (_carried >= 0 && w.Head >= 0 && _now >= _carriedAt && Players.TryGetValue(_carried, out var carried) && Along(carried, w) <= w.Last)
+            {
+                _carriedAt = _now + 300;
+                carried.TeleportPosition(_time, w.Head >= w.Last && _assembled > 0 ? new Position(_assembly[0].Q.X + 0.5f, _assembly[0].Q.Y + 0.5f) : Middle(w.Steps[w.Head]), true);
+            }
             int lead = -1, tail = int.MaxValue, up = 0;
             foreach (var p in players)
             {
@@ -559,9 +590,7 @@ namespace WorldServer.core.worlds.impl.crucible
                 if (!_belowFell && tail >= 2)
                 {
                     _belowFell = true;
-                    if (_sigil?.World == this)
-                        LeaveWorld(_sigil);
-                    _sigil = null;
+                    ClearMiddle();
                     FallPlatform(w.From, w.Mouth, 2600);
                     Crucible.Shake(this);
                 }
@@ -582,7 +611,7 @@ namespace WorldServer.core.worlds.impl.crucible
             if (percent >= _sentPercent + 3 || percent == 100 && _sentPercent != 100)
             {
                 _sentPercent = percent;
-                Send(new CrucibleMessage { Kind = CrucibleMessage.Way, FloorNumber = (byte)w.To, Seconds = percent, Text = CrucibleRules.Floor(w.To)?.Name ?? "" });
+                Send(new CrucibleMessage { Kind = CrucibleMessage.Way, FloorNumber = CrucibleRules.WireFloor(w.To), Seconds = percent, Text = CrucibleRules.Floor(w.To)?.Name ?? "" });
             }
 
             // everyone up and the floor whole: the champion comes; stragglers are brought up
@@ -592,6 +621,17 @@ namespace WorldServer.core.worlds.impl.crucible
             if (whole && up == players.Count || late)
                 Arrived(w, players);
         }
+
+        // what stands on a cleared floor while its climbers rest, gone as it falls away
+        private void ClearMiddle()
+        {
+            foreach (var e in new[] { _sigil, _exit })
+                if (e?.World == this)
+                    LeaveWorld(e);
+            _sigil = _exit = null;
+        }
+
+        private static string Nth(int n) => n switch { 1 => "1st", 2 => "2nd", 3 => "3rd", _ => $"{n}th" };
 
         // the nearest built square on the way or the floor above
         private Position? Nearest(Player p, Way w)
@@ -647,9 +687,7 @@ namespace WorldServer.core.worlds.impl.crucible
             if (!_belowFell)
             {
                 _belowFell = true;
-                if (_sigil?.World == this)
-                    LeaveWorld(_sigil);
-                _sigil = null;
+                ClearMiddle();
                 FallPlatform(w.From, w.Mouth, 2000);
             }
             _way = null;
@@ -662,7 +700,7 @@ namespace WorldServer.core.worlds.impl.crucible
         {
             _stage = Stage.Ascending;
             var spec = CrucibleRules.Floor(floor);
-            Send(new CrucibleMessage { Kind = CrucibleMessage.Ascend, FloorNumber = (byte)floor, Text = spec?.Name ?? "" });
+            Send(new CrucibleMessage { Kind = CrucibleMessage.Ascend, FloorNumber = CrucibleRules.WireFloor(floor), Text = spec?.Name ?? "" });
             Crucible.Shake(this);
             foreach (var p in Players.Values)
                 p.ApplyConditionEffect(ConditionEffectIndex.Invulnerable, AscendMs + ArriveMs + 1500);
@@ -714,6 +752,15 @@ namespace WorldServer.core.worlds.impl.crucible
             }
         }
 
+        private void PlayMusic(string music)
+        {
+            if (Music == music)
+                return;
+            Music = music;
+            foreach (var p in Players.Values)
+                p.Client.SendPacket(new SwitchMusic { Music = music });
+        }
+
         private void Arrive(int floor)
         {
             _stage = Stage.Arriving;
@@ -724,8 +771,9 @@ namespace WorldServer.core.worlds.impl.crucible
                 StaticLogger.Instance.Error($"The Crucible: no floor {floor}");
                 return;
             }
+            PlayMusic(CrucibleRules.Music(floor));
             var type = GameServer.Resources.GameData.IdToObjectType.TryGetValue(spec.Champion, out var t) ? t : (ushort)0;
-            Send(new CrucibleMessage { Kind = CrucibleMessage.Floor, FloorNumber = (byte)floor, Champion = type, Seconds = Seconds(_climbStart), Text = spec.Name });
+            Send(new CrucibleMessage { Kind = CrucibleMessage.Floor, FloorNumber = CrucibleRules.WireFloor(floor), Champion = type, Seconds = Seconds(_climbStart), Text = spec.Name });
             StartNewTimer(ArriveMs, (w, tt) =>
             {
                 if (Players.Count == 0)
@@ -747,15 +795,15 @@ namespace WorldServer.core.worlds.impl.crucible
             var spec = CrucibleRules.Floor(floor);
             _cleared = floor;
             _clearedSecs = Seconds(_climbStart);
-            _atLastClear.Clear();
-            _atLastClear.AddRange(Players.Values.Select(p => p.Name));
+            foreach (var p in Players.Values)
+                _banked[p.Name] = (floor, _clearedSecs);
             var fell = _champion == null ? (Position?)null : new Position(_champion.X, _champion.Y);
             _champion = null;
             ResetFloor(floor);
             if (fell != null)
                 Landing(floor, fell.Value);
             var secs = Seconds(_floorStart);
-            Send(new CrucibleMessage { Kind = CrucibleMessage.Cleared, FloorNumber = (byte)floor, Seconds = secs, Text = spec?.Name ?? "" });
+            Send(new CrucibleMessage { Kind = CrucibleMessage.Cleared, FloorNumber = CrucibleRules.WireFloor(floor), Seconds = secs, Text = spec?.Name ?? "" });
             foreach (var p in Players.Values)
             {
                 p.Health = p.Stats[0];
@@ -771,8 +819,13 @@ namespace WorldServer.core.worlds.impl.crucible
             }
 
             _stage = Stage.Resting;
+            PlayMusic(CrucibleRules.TowerMusic);
             if (_hearts.TryGetValue(floor, out var h))
+            {
                 _sigil = Spawn("Ascension Sigil", h.Centre.X, h.Centre.Y);
+                if (floor >= CrucibleRules.ExitFloor)
+                    OpenExit(floor, h.Centre);
+            }
             StartNewTimer(OpenWayMs, (w, t) =>
             {
                 if (_stage == Stage.Resting && _floor == floor && Players.Count > 0)
@@ -780,11 +833,24 @@ namespace WorldServer.core.worlds.impl.crucible
             });
         }
 
+        // the way home from a cleared floor, for those who'd rather keep what they have: south of
+        // the middle, away from the way up
+        private void OpenExit(int floor, Position centre)
+        {
+            _exit = Spawn("Nexus Portal", centre.X, centre.Y + 4);
+            if (floor == CrucibleRules.ExitFloor && !_forced)
+                GameServer.ChatManager.Arena($"{string.Join(", ", Players.Values.Select(p => p.Name))} brought down the Sovereign in {DbArenaRuns.FormatTime(_clearedSecs)}. The Crucible goes on above.");
+            foreach (var p in Players.Values)
+                p.SendInfo(p.IsHardMode
+                    ? $"The portal home stands open until this floor falls. Your {Nth(floor)} floor is on the board already; going on, a defeat still ends a Hard Mode character for good."
+                    : $"The portal home stands open until this floor falls. Your {Nth(floor)} floor is on the board already: leave with it, or climb on.");
+        }
+
         private void Won()
         {
             _stage = Stage.Won;
             var secs = Seconds(_climbStart);
-            Send(new CrucibleMessage { Kind = CrucibleMessage.Victory, FloorNumber = (byte)_floor, Seconds = secs, Text = "The Crucible is conquered" });
+            Send(new CrucibleMessage { Kind = CrucibleMessage.Victory, FloorNumber = CrucibleRules.WireFloor(_floor), Seconds = secs, Text = "The Crucible is conquered" });
             Crucible.Shake(this);
             var names = string.Join(", ", Players.Values.Select(p => p.Name));
             if (!_forced)
@@ -802,24 +868,28 @@ namespace WorldServer.core.worlds.impl.crucible
             if (_recorded || _climbers.Count == 0)
                 return;
             _recorded = true;
-            // the floors cleared and the time to the last of them, for those there when it fell who
-            // never fell themselves; solo or group as the climb began
-            var finishers = _atLastClear.Where(n => !_fallen.Contains(n)).ToList();
+            // the floors cleared and the time to the last of them (CrucibleRules.Standings); solo or
+            // group as the climb began
+            var standings = CrucibleRules.Standings(_banked, _cleared, _fallen);
             var group = _climbers.Count > 1;
-            if (_cleared > 0 && finishers.Count > 0 && !_staff)
+            if (!_staff)
                 try
                 {
                     var db = GameServer.Database.Conn;
-                    var best = DbCrucibleRuns.RankOf(db, _cleared, _clearedSecs, group) == 0;
-                    DbCrucibleRuns.Add(db, _cleared, _clearedSecs, finishers, group);
-                    if (best)
-                        GameServer.ChatManager.Arena($"New {(group ? "group" : "solo")} Crucible record: {(_cleared >= CrucibleRules.Floors.Count ? "conquered" : $"floor {_cleared}")} in {DbArenaRuns.FormatTime(_clearedSecs)} by {string.Join(", ", finishers)}!");
+                    foreach (var s in standings)
+                    {
+                        var best = DbCrucibleRuns.RankOf(db, s.Floor, s.Seconds, group) == 0;
+                        DbCrucibleRuns.Add(db, s.Floor, s.Seconds, s.Players, group);
+                        if (best && s == standings[0])
+                            GameServer.ChatManager.Arena($"New {(group ? "group" : "solo")} Crucible record: {(s.Floor >= CrucibleRules.Floors.Count ? "conquered" : $"floor {s.Floor}")} in {DbArenaRuns.FormatTime(s.Seconds)} by {string.Join(", ", s.Players)}!");
+                    }
                 }
                 catch (Exception e)
                 {
                     StaticLogger.Instance.Error($"The Crucible: recording the climb failed: {e.Message}");
                 }
-            var why = _cleared == 0 ? "nothing cleared" : _staff ? "an admin in it" : finishers.Count == 0 ? "everyone there fell" : $"on the board for {string.Join(", ", finishers)}";
+            var why = _cleared == 0 ? "nothing cleared" : _staff ? "an admin in it" : standings.Count == 0 ? "everyone there fell"
+                : "on the board: " + string.Join("; ", standings.Select(s => $"floor {s.Floor} for {string.Join(", ", s.Players)}"));
             StaticLogger.Instance.Info($"The Crucible: a climb ended at floor {_cleared} ({_clearedSecs} s to it; {string.Join(", ", _climbers)}): {why}");
         }
 
@@ -931,9 +1001,7 @@ namespace WorldServer.core.worlds.impl.crucible
             _champion = null;
             if (_floor > 0)
                 ResetFloor(_floor);
-            if (_sigil?.World == this)
-                LeaveWorld(_sigil);
-            _sigil = null;
+            ClearMiddle();
             Ascend(floor);
             return true;
         }

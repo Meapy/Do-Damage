@@ -152,13 +152,13 @@ namespace Shared.champions
             new ChampionBoardDef
             {
                 Tab = ChampionTab.CrucibleSolo, Id = "crucibleSolo", Name = "Crucible Solo", Unit = "floors",
-                Description = "Your best Crucible climb alone: the floors cleared, then the quicker climb. Fall on the way and it isn't yours.",
+                Description = "Your best Crucible climb alone: the floors cleared, then the quicker climb. Fall before the 5th floor is cleared and it isn't yours.",
                 Reward = ChampionReward.CrucibleLoot, Values = new[] { 0.10, 0.06, 0.03 },
             },
             new ChampionBoardDef
             {
                 Tab = ChampionTab.CrucibleGroup, Id = "crucibleGroup", Name = "Crucible Group", Unit = "floors",
-                Description = "Your group's best Crucible climb: the floors cleared, then the quicker climb. Those who fell on the way aren't on it.",
+                Description = "Your group's best Crucible climb: the floors cleared, then the quicker climb. Those who fell before the 5th floor was cleared aren't on it.",
                 Reward = ChampionReward.CrucibleLoot, Values = new[] { 0.10, 0.06, 0.03 },
             },
             // the Hard Mode week (DbHardModeWeek): one place per character, not per account; its

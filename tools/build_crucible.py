@@ -1,4 +1,4 @@
-"""Builds the Crucible, the boss-only tower over the Arena: five floors floating one above another in
+"""Builds the Crucible, the boss-only tower over the Arena: its floors floating one above another in
 an ember-lit sky, each with a champion of its own, climbed in one run.
 
     python tools/build_crucible.py [--preview <folder>]
@@ -64,7 +64,7 @@ import zlib
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from crucible import bosses, small  # noqa: E402
+from crucible import bosses, coil, gallery, small, stormspire, summit, table, upper  # noqa: E402
 from black_between.bosses import spectral  # noqa: E402
 from black_between import small as bb_small  # noqa: E402
 import boss_pets  # noqa: E402
@@ -82,12 +82,22 @@ OUT_XML = {
 }
 TYPES = os.path.join(ROOT, "tools", "crucible", "types.json")
 GROUND_TYPES = (0xC600, 0xC640)
-OBJECT_TYPES = (0xC640, 0xC800)
+# (the first sixty-four are taken: the grounds after them)
+MORE_GROUNDS = (0xC7C0, 0xC800)
+OBJECT_TYPES = (0xC640, 0xC740)  # (from 0xC740 on they are the Ringborn's, tools/build_arena_bosses.py)
 SHEET8 = ("crucible8x8", "Crucible8x8.png")
 SHEET16 = ("crucible16x16", "Crucible16x16.png")
 SHEET32 = ("crucible32x32", "Crucible32x32.png")
 CHARS16 = ("crucibleChars16x16", "CrucibleChars16x16.png")
 CHARS32 = ("crucibleChars32x32", "CrucibleChars32x32.png")
+# the upper floors' (VI to X), drawn with crucible/forge.py: floors cut from pictures of several
+# tiles, shots with frames of their own, scenery, and champions 80 pixels tall
+TILES16 = ("crucibleTiles16x16", "CrucibleTiles16x16.png")
+SHOTS32 = ("crucibleShots32x32", "CrucibleShots32x32.png")
+SHEET48 = ("crucible48x48", "Crucible48x48.png")
+CHARS48 = ("crucibleChars48x48", "CrucibleChars48x48.png")
+CHARS80 = ("crucibleChars80x80", "CrucibleChars80x80.png")
+UPPER = [stormspire, gallery, coil, table, summit]  # each upper floor's art but for its champion (upper.py)
 
 
 # ------------------------------------------------------------------------------------------------
@@ -136,9 +146,23 @@ class Chars:
         self.size, self.rows = size, []
 
     def add(self, frames, attack):
+        """A row, its cells centred on the sheet's and stood on their feet; the attack may be twice
+        as wide (it reaches out to the right)."""
+        s = self.size
+        frames = [self._stand(img, s) for img in frames]
+        attack = self._stand(attack, s if attack.size[0] <= s else s * 2)
         f = list(frames) + [frames[0]] * (3 - len(frames))
         self.rows.append([f[0], f[1], f[2], f[0], f[1], attack])
         return len(self.rows) - 1
+
+    @staticmethod
+    def _stand(img, w):
+        h = w if w != 160 else 80
+        if img.size == (w, h):
+            return img
+        cell = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        cell.paste(img, ((w - img.size[0]) // 2, h - img.size[1]))
+        return cell
 
     def write(self, path):
         s = self.size
@@ -244,14 +268,76 @@ small.TILES["Unbound Marble"] = (small.pattern(["#1c1030", "#2a1846", "#3a2260",
 small.TILES["Unbound Rim"] = (small.pattern(["#5a2a8a", "#d8a428", "#2a1846"], lambda x, y, s: (x + y * 2 + s) % 3, fleck="#ffe68a"), 3)
 
 
-def grounds(types, sheet):
+# the upper floors': tools/crucible/<floor>.py `tiles()`, each a picture several tiles across
+UPPER_GROUNDS = {
+    "Storm Deck": ("0x2A3052", {}),
+    "Storm Rim": ("0x964822", {}),
+    "Storm Glass": ("0x4C3AA8", {}),
+    "Live Wire": ("0xC8B4FF", {"MinDamage": 85, "MaxDamage": 105}),
+    "Packed Thunderhead": ("0x433C74", {}),
+    "Storm Omen": ("0xC4C0F8", {}),
+    "Lit Thunderhead": ("0x8A78E6", {}),
+    # Nocthul's (Gallery.cs): ink slows, light quickens
+    "Gallery Marble": ("0xB9B2C2", {}),
+    "Gallery Rim": ("0xC4852A", {}),
+    "Gallery Inlay": ("0x302646", {}),
+    "Bare Canvas": ("0xC8B89C", {}),
+    "Living Ink": ("0x151024", {"Speed": 0.72}),
+    "Devouring Ink": ("0x6A1434", {"Speed": 0.72, "MinDamage": 90, "MaxDamage": 110}),
+    "Gallery Light": ("0xFFDC80", {"Speed": 1.2}),
+    "Ink Omen": ("0xB094FF", {}),
+    "Ink Turning": ("0xE4D4FF", {}),
+    # Ouroveth's (Wyrmcoil.cs): what he's about to bite; the acid, and the froth ahead of it
+    "Coil Stone": ("0xC8B496", {}),
+    "Coil Rim": ("0xD09A34", {}),
+    "Coil Scale": ("0x1E8C7C", {}),
+    "Fang Mark": ("0xFF6A4A", {}),
+    "Throat Flesh": ("0x8C2440", {}),
+    "Throat Rib": ("0xD0A890", {}),
+    "Stomach Acid": ("0xB4E83C", {"Speed": 0.8, "MinDamage": 95, "MaxDamage": 115}),
+    "Acid Froth": ("0xE4F4A0", {}),
+    # Mirabel's (Wager.cs): the great wheel's pockets, the one the ball drops in, a lost stake; the
+    # felt running under your feet (High Tide)
+    "Table Felt": ("0x176A48", {}),
+    "Table Rail": ("0x8A3820", {}),
+    "Table Inlay": ("0xE8A838", {}),
+    "Wheel Red": ("0xB82034", {}),
+    "Wheel Black": ("0x241E30", {}),
+    "Lucky Pocket": ("0xFFD860", {}),
+    "Burning Stake": ("0xA83014", {}),
+    "Sliding Felt": ("0x58CCF0", {"Push": None, "Animate": ("Flow", {"dx": "0", "dy": "-2.2"})}),
+    # Caedryn's (Summit.cs): the summit, the snow at its edge, the last stair and what it leads to
+    "Summit Stone": ("0x7E5874", {}),
+    "Summit Snow": ("0xD4E4FA", {}),
+    "Summit Sigil": ("0xF4BC48", {}),
+    "Ascent Step": ("0xD0A89C", {}),
+    "Crown Stone": ("0xF8E6C8", {}),
+}
+
+
+# those that give their own light, bright in a Blackout
+LIT = {"Live Wire", "Storm Omen", "Lit Thunderhead", "Gallery Light", "Ink Omen", "Ink Turning", "Devouring Ink", "Fang Mark", "Stomach Acid", "Acid Froth", "Lucky Pocket", "Burning Stake", "Summit Sigil"}
+
+
+def grounds(types, sheet, tiles):
     art = small.tiles()
     out = []
-    for name, (colour, extra) in GROUNDS.items():
-        e = ET.Element("Ground", {"type": types.get(name, GROUND_TYPES), "id": name})
+    mosaics = {name: (cells, mod.SPAN) for mod in UPPER for name, cells in mod.tiles().items()}
+    assert set(mosaics) == set(UPPER_GROUNDS), set(mosaics) ^ set(UPPER_GROUNDS)
+    for name, (colour, extra) in list(GROUNDS.items()) + list(UPPER_GROUNDS.items()):
+        full = name not in types.types and sum(int(v, 16) < OBJECT_TYPES[0] for v in types.types.values()) >= GROUND_TYPES[1] - GROUND_TYPES[0]
+        e = ET.Element("Ground", {"type": types.get(name, MORE_GROUNDS if full else GROUND_TYPES), "id": name})
         rt = sub(e, "RandomTexture")
-        for img in art[name]:
-            texture(rt, SHEET8[0], sheet.add(img))
+        if name in mosaics:
+            cells, span = mosaics[name]
+            for img in cells:
+                texture(rt, TILES16[0], tiles.add(img))
+            sub(e, "Mosaic", w=span, h=len(cells) // span)
+            if name in LIT:
+                sub(e, "Lit")
+        else:
+            for img in art[name]:
+                texture(rt, SHEET8[0], sheet.add(img))
         for k, v in extra.items():
             if k == "Animate":
                 sub(e, "Animate", v[0], **v[1])
@@ -343,6 +429,84 @@ CHAMPIONS = {
         foe(6, "Halo Shard", 180, 60, 3200, 120, loop=4.5, trail=(T_GOLD, 0.4, 500)),
     ]),
 }
+# the upper floors' champions (crucible/upper.py, 80 pixels tall), as above; `size` 62 is 6.2 tiles.
+# Their shots are 32 pixels across (crucible/<floor>.py), so 100 is a tile's width
+T_STORM, T_BOLT, T_INK = "0x8A6CFF", "0xFFE45A", "0x7AF0FF"
+T_SKY, T_STAR = "0x3CB4E4", "0xFFD23A"
+T_HOUSE = "0xFFE48A"
+T_DAWN = "0xFFB04A"
+UPPER_CHAMPIONS = {
+    # Tavrex: storm lances, rings of static that leave you slowed, sparks, the thunder javelin
+    # (his signature), the drums' crescents that rattle you
+    "Tavrex, the Storm Warden": ("Tavrex, the Storm Warden", 62, 370000, 72, ["Tavrex, Overcharged"], [
+        foe(0, "Storm Lance", 260, 115, 2100, 165, effects=[("Bleeding", 2)], trail=(T_STORM, 0.7, 350)),
+        foe(1, "Static Orb", 185, 48, 4200, 150, effects=[("Slowed", 1)]),
+        foe(2, "Storm Spark", 170, 78, 2700, 125),
+        foe(3, "Thunder Javelin", 385, 125, 2300, 300, effects=[("Stunned", 1), ("Armor Broken", 3)], trail=(T_BOLT, 1.6, 600)),
+        foe(4, "Drum Beat", 230, 72, 2900, 210, effects=[("Dazed", 1.5)]),
+    ]),
+    # Nocthul: ink lashes, turning colour, palette knives, the master's stroke (his signature),
+    # blots that go out and come back, splinters of his frame
+    "Nocthul, the Unlit": ("Nocthul, the Unlit", 62, 400000, 74, ["Nocthul, the Negative"], [
+        foe(0, "Ink Lash", 270, 112, 2200, 165, effects=[("Weak", 2)]),
+        foe(1, "Pure Pigment", 190, 50, 4200, 145),
+        foe(2, "Palette Knife", 245, 118, 1900, 150, effects=[("Bleeding", 2)]),
+        foe(3, "Master's Stroke", 390, 118, 2400, 310, effects=[("Armor Broken", 3)], trail=(T_INK, 1.4, 600)),
+        foe(4, "Living Blot", 215, 46, 5200, 170, effects=[("Quiet", 1.5)], boomerang=True),
+        foe(5, "Gilt Splinter", 180, 80, 2600, 130),
+    ]),
+    # Ouroveth: fangs of sky, the plumes and wind-scales off his flanks, a star he swallowed (his
+    # signature), gobs of acid, his heart's pearls of blood, the stone his dives throw up. His body
+    # is UPPER_PARTS; his other look is his heart, from inside
+    "Ouroveth, the Sky-Eater": ("Ouroveth, the Sky-Eater", 62, 435000, 76, ["Ouroveth's Heart"], [
+        foe(0, "Sky Fang", 280, 112, 2300, 165, effects=[("Bleeding", 2)], trail=(T_SKY, 0.7, 350)),
+        foe(1, "Plume Dart", 200, 62, 2600, 140),
+        foe(2, "Wind Scale", 190, 46, 3600, 150, effects=[("Slowed", 1)]),
+        foe(3, "Swallowed Star", 400, 112, 2600, 300, effects=[("Armor Broken", 3)], trail=(T_STAR, 1.5, 600)),
+        foe(4, "Acid Gob", 265, 82, 2600, 165, effects=[("Sick", 2)]),
+        foe(5, "Blood Pearl", 200, 50, 4400, 145),
+        foe(6, "Coil Shock", 215, 74, 1500, 150, effects=[("Dazed", 1)]),
+    ]),
+    # Mirabel: razor cards, turning rings of chips, burning hearts that sway, black spades straight
+    # and fast, what falls out of a thrown die, coins, and the ball off her wheel (her signature)
+    "Mirabel, the Last Wager": ("Mirabel, the Last Wager", 62, 470000, 78, ["Mirabel, All In"], [
+        foe(0, "Razor Card", 295, 118, 2200, 165, effects=[("Bleeding", 2)]),
+        foe(1, "High Chip", 200, 50, 4400, 150),
+        foe(2, "Burning Heart", 270, 66, 3200, 150, effects=[("Sick", 2)], amplitude=1.1, frequency=1.4),
+        foe(3, "Black Spade", 290, 132, 2000, 165, effects=[("Quiet", 1.5)]),
+        foe(4, "Loaded Die", 235, 80, 2500, 145, effects=[("Dazed", 1)]),
+        foe(5, "Lucky Coin", 195, 66, 3000, 125),
+        foe(6, "House Ball", 410, 122, 2400, 290, effects=[("Armor Broken", 3)], trail=(T_HOUSE, 1.4, 600)),
+    ]),
+    # Caedryn: cuts of the dawn, a pathfinder's arrows, stars drawn out of a spell, knives from
+    # nowhere, the sun lance (his signature), sparks off the sunrise, splinters of what he remembers
+    "Caedryn, the First Climber": ("Caedryn, the First Climber", 62, 560000, 80, ["Caedryn, Crowned"], [
+        foe(0, "Dawn Crescent", 305, 112, 2300, 190, effects=[("Bleeding", 2)]),
+        foe(1, "Pathfinder", 285, 142, 1900, 160, effects=[("Slowed", 1)]),
+        foe(2, "Climbing Star", 240, 62, 2900, 150, effects=[("Quiet", 1)]),
+        foe(3, "Shadow Knife", 295, 126, 1500, 150, effects=[("Sick", 2)]),
+        foe(4, "Sun Lance", 430, 128, 2400, 300, effects=[("Armor Broken", 3)], trail=(T_DAWN, 1.6, 600)),
+        foe(5, "Dawn Spark", 210, 54, 4400, 125),
+        foe(6, "Echo Shard", 230, 58, 4200, 140, effects=[("Dazed", 1)]),
+    ]),
+}
+# champions the client turns the way they're going (its <Heading/>), seen from above: up to which
+# of their looks
+HEADING = {"Ouroveth, the Sky-Eater": 0}
+# what a champion has besides itself, and can be hurt: name -> (looks, size, hp, defense, whether
+# the client turns it the way it's going)
+UPPER_PARTS = {
+    # Ouroveth's body (Wyrmcoil.cs Serpent): whole, gorged, burst; and the vessels round his heart
+    "Wyrmcoil": ([[coil.coil(f, k) for f in range(3)] for k in range(3)], 62, 7000, 45, True),
+    "Wyrmcoil Tail": ([[coil.tail(f) for f in range(3)]], 62, 7000, 45, True),
+    "Wyrm's Artery": ([[coil.artery(f) for f in range(3)]], 62, 12000, 40, False),
+}
+# the Wyrmling of Ouroveth's Fang (Player.CruciblePowers.cs): his head and body, small, a player's
+UPPER_ALLIES = {
+    "Wyrmling Summon": (None, 25, [("Sky Fang", 260, 140, 800, 110)]),
+    "Wyrmling Coil": (coil.coil, 26, []),
+    "Wyrmling Tail": (coil.tail, 26, []),
+}
 # the champions' pets (tools/boss_pets.py), each a little copy that fights as its champion does,
 # taking on the champion's last form for its signature spiral (4 s in every 10), as the champion
 # does for its last phase (its behaviour beside the champion's in BehaviorDb.Crucible.cs; change
@@ -417,6 +581,68 @@ PETS = {
             boss_pets.shot(2, "Sovereign Star", 200, 70, 1400, 100),
             boss_pets.shot(3, "Void Ember", 180, 100, 1000, 110, effects=[ARMOR_BROKEN], multi=True),
         ])),
+    # his lances, a ring of static turning, a bolt out of the sky on the enemy and round it, and
+    # Overcharged's two arms of sparks:
+    # 3 x 300 / 1 s + 12 x 23/360 x 260 / 2.6 s + 2 x 23/360 x 260 / 0.26 s x 0.4 + 1,650 / 3.5 s
+    "Lil' Tavrex": ("Tavrex, the Storm Warden", ["Tavrex, Overcharged"], dict(
+        size=25, dps=1499,
+        effects=["Its lightning strikes all enemies within 2.5 tiles of its target", "Static orbs slow",
+                 "Overcharged: two arms of sparks every 10s", "Makes you Berserk for 2s every 9s"],
+        description="The Storm Warden, drums and all. It rains a little wherever it goes.",
+        shots=[
+            boss_pets.shot(0, "Storm Lance", 300, 150, 750, 110, multi=True),
+            boss_pets.shot(1, "Static Orb", 260, 65, 1600, 100, effects=[("Slowed", 1)], multi=True),
+            boss_pets.shot(2, "Storm Spark", 260, 90, 1200, 90),
+        ])),
+    # his lashes, a ring of colour, a blot, and in Negative two arms of colour:
+    # 3 x 305 / 1 s + 10 x 23/360 x 270 / 2.4 s + 2 x 23/360 x 270 / 0.26 s x 0.4 + 1,750 / 3.5 s
+    "Lil' Nocthul": ("Nocthul, the Unlit", ["Nocthul, the Negative"], dict(
+        size=25, dps=1540,
+        effects=["Its blots burst on all enemies within 2.5 tiles of its target", "Ink lashes weaken",
+                 "In Negative: two arms of colour every 10s", "Makes you Speedy for 2.5s every 9s"],
+        description="The Unlit, small enough to hang on a wall. It has started a portrait of you.",
+        shots=[
+            boss_pets.shot(0, "Ink Lash", 305, 150, 750, 110, effects=[("Weak", 2)], multi=True),
+            boss_pets.shot(1, "Pure Pigment", 270, 65, 1600, 100, multi=True),
+            boss_pets.shot(2, "Pure Pigment", 270, 90, 1200, 80),
+        ])),
+    # his fangs, a ring of wind-scales, a star spat on the enemy, and two arms of plumes:
+    # 3 x 312 / 1 s + 10 x 23/360 x 280 / 2.4 s + 2 x 23/360 x 280 / 0.26 s x 0.4 + 1,800 / 3.5 s
+    "Lil' Ouroveth": ("Ouroveth, Hatchling", ["Ouroveth, Hatchling Proud"], dict(
+        size=25, dps=1580,
+        effects=["The stars it spits burst on all enemies within 2.5 tiles of its target", "Wind scales slow",
+                 "Sky-Eater: two arms of plumes every 10s", "Heals you over 2s every 8s"],
+        description="The Sky-Eater, before the sky. It has already eaten your map.",
+        shots=[
+            boss_pets.shot(0, "Sky Fang", 312, 150, 750, 110, multi=True),
+            boss_pets.shot(1, "Wind Scale", 280, 65, 1600, 100, effects=[("Slowed", 1)], multi=True),
+            boss_pets.shot(2, "Plume Dart", 280, 90, 1200, 80),
+        ])),
+    # razor cards, a ring of chips, a jackpot on the enemy, and all in two arms of coins:
+    # 3 x 320 / 1 s + 10 x 23/360 x 288 / 2.4 s + 2 x 23/360 x 288 / 0.26 s x 0.4 + 1,850 / 3.5 s
+    "Lil' Mirabel": ("Mirabel, the Last Wager", ["Mirabel, All In"], dict(
+        size=25, dps=1622,
+        effects=["Her jackpots burst on all enemies within 2.5 tiles of its target", "Razor cards make enemies bleed",
+                 "All In: two arms of coins every 10s", "Makes you Damaging for 2s every 9s"],
+        description="The house, in miniature. It still always wins, but now it's on your side.",
+        shots=[
+            boss_pets.shot(0, "Razor Card", 320, 150, 750, 110, effects=[("Bleeding", 2)], multi=True),
+            boss_pets.shot(1, "High Chip", 288, 65, 1600, 100, multi=True),
+            boss_pets.shot(2, "Lucky Coin", 288, 90, 1200, 85),
+        ])),
+    # cuts of the dawn, pairs of arrows, a ring of sparks, and crowned, the sun lance:
+    # 3 x 330 / 1 s + 2 x 270 / 1.7 s + 10 x 23/360 x 290 / 2.4 s + 1 x 620 / 0.75 s x 0.3
+    "Lil' Caedryn": ("Caedryn, the First Climber", ["Caedryn, Crowned"], dict(
+        size=25, dps=1665,
+        effects=["Calls the craft of whoever it climbs with: cuts, arrows and stars by turns", "Cuts of the dawn make enemies bleed",
+                 "Crowned: sun lances every 10s", "Makes you Speedy for 2s every 9s"],
+        description="The first to climb the tower, and he'd do it again. This time he has company.",
+        shots=[
+            boss_pets.shot(0, "Dawn Crescent", 330, 150, 750, 115, effects=[("Bleeding", 2)], multi=True),
+            boss_pets.shot(1, "Pathfinder", 270, 170, 700, 100, multi=True),
+            boss_pets.shot(2, "Dawn Spark", 290, 65, 1600, 85, multi=True),
+            boss_pets.shot(3, "Sun Lance", 620, 150, 900, 150, multi=True),
+        ])),
 }
 # copies that fight beside a champion: name -> (art, size, [projectiles])
 ECHOES = {
@@ -443,6 +669,37 @@ MINIONS = {
     "Clockwork Mite": (3000, 20, 80, False, [foe(0, "Gear Shot", 140, 60, 450, effects=[("Dazed", 1.5)])]),
     "Gilded Wisp": (3800, 15, 85, False, [foe(0, "Flame Feather", 170, 60, 450, effects=[("Quiet", 1.5)])]),
 }
+# the upper floors' minions (their floor's module: function, size drawn on 48x48 cells)
+UPPER_MINIONS = {
+    "Thunderhawk": (stormspire.hawk, 5200, 20, 34, [foe(0, "Storm Feather", 175, 95, 900, 110, effects=[("Bleeding", 1.5)])]),
+    "Inkling": (gallery.inkling, 4600, 15, 36, [foe(0, "Living Blot", 180, 60, 450, 80, effects=[("Slowed", 1.5)])]),
+    # what steps out of a portrait left unwiped
+    "Half-Painted Shade": (gallery.shade, 14000, 40, 56, [
+        foe(0, "Ink Lash", 215, 95, 2000, 130, effects=[("Weak", 2)]), foe(1, "Living Blot", 170, 45, 3000, 110)]),
+    # what lives on Ouroveth
+    "Skymite": (coil.mite48, 5000, 20, 34, [foe(0, "Acid Gob", 185, 60, 450, 80, effects=[("Sick", 1.5)])]),
+    # the knaves of Mirabel's pack
+    "Court Card": (table.court_card, 5600, 25, 40, [foe(0, "Black Spade", 195, 62, 480, 90, effects=[("Quiet", 1.5)])]),
+    # the Iron Warden's turret as the summit remembers it (Summit.cs, broken by the climbers)
+    "Iron Memory": (summit.iron, 15000, 40, 46, [foe(0, "Echo Shard", 215, 62, 3000, 130, effects=[("Dazed", 1)])]),
+}
+# what a fight is played with, standing on its floor: nothing hurts it (its frames, then those of
+# each of its other looks)
+UPPER_PROPS = {
+    # Tavrex's rods: dark, then charged (behaviors/Stormspire.cs Stormspire.Rods)
+    "Storm Rod": ([[stormspire.rod(f) for f in (0, 1, 0)], [stormspire.rod(f, True) for f in range(3)]], 85),
+    # Nocthul's portraits: a sketch, half painted, all but done, wiped (Gallery.cs UnfinishedPortraits)
+    "Unfinished Portrait": ([[gallery.portrait(f, s) for f in range(3)] for s in range(4)], 72),
+    # the cards Mirabel deals: the back, then the deck in the order of Wager.cs `Card`
+    "Dealt Card": ([[face(f) for f in range(3)] for face in [table.face_back] + table.FACES], 72),
+    # whose craft Caedryn calls (Summit.cs `Craft`), and the lights on his last stair
+    "Craft Emblem": ([[draw(f) for f in range(3)] for draw in summit.EMBLEMS], 46),  # over his head (ABOVE)
+    "Dawn Light": ([[summit.light(f) for f in range(3)]], 44),
+    # the nine below him, as the tower remembers them, in the order of their floors
+    "Memory of the Tower": (summit.memories(), 62, 80),
+}
+# those of them held up off the floor, this many tiles
+ABOVE = {"Craft Emblem": 5.4}
 # the tower's caches (16x16, small.caches()), dropped beside the climbers in every champion's fight
 # (CrucibleCaches.cs): broken, each launches its charge at the champion. name -> (health, size,
 # sound). Each is as tough as its payoff is big (CrucibleCache.Kinds, in the same order as here and
@@ -462,9 +719,14 @@ SOUNDS = {
     "Ferrogrim, the Iron Warden": "monster/golems_hit", "Nerissa, the Tidecaller": "monster/snake_queen_hit",
     "Pyrrhax, the Forge Tyrant": "monster/demons_hit", "Chronarch, the Hour Thief": "monster/golems_hit",
     "Vaelith, the Crucible Sovereign": "monster/ghost_god_hit",
+    "Tavrex, the Storm Warden": "crucible/tavrex_hit",
+    "Nocthul, the Unlit": "crucible/nocthul_hit",
+    "Ouroveth, the Sky-Eater": "crucible/ouroveth_hit",
+    "Mirabel, the Last Wager": "crucible/mirabel_hit",
+    "Caedryn, the First Climber": "crucible/caedryn_hit",
 }
 # the floors' Hearts (invisible): the champions order them to change the floor
-HEARTS = ["Bastion Heart", "Sanctum Heart", "Foundry Heart", "Orrery Heart", "Apex Heart"]
+HEARTS = ["Bastion Heart", "Sanctum Heart", "Foundry Heart", "Orrery Heart", "Apex Heart", "Stormspire Heart", "Gallery Heart", "Wyrmcoil Heart", "Table Heart", "Summit Heart"]
 # scenery: name -> (art frames, size, blocks)
 SCENERY = {
     "Bastion Pillar": ([small.pillar("iron", f) for f in range(2)], 140, True),
@@ -473,6 +735,16 @@ SCENERY = {
     "Orrery Pylon": ([small.pillar("orrery", f) for f in range(4)], 130, True),
     "Apex Obelisk": ([small.pillar("apex", f) for f in range(2)], 150, True),
     "Threshold Brazier": ([small.brazier(f) for f in range(3)], 120, True),
+}
+
+
+# the upper floors' (48x48): name -> (frames, size, seconds a frame)
+UPPER_SCENERY = {
+    "Storm Pylon": ([stormspire.pylon(f) for f in range(4)], 48, 0.16),
+    "Lightless Lamp": ([gallery.lamp(f) for f in range(3)], 48, 0.3),
+    "Coil Totem": ([coil.totem48(f) for f in range(3)], 48, 0.14),
+    "Chip Tower": ([table.chip_tower(f) for f in range(3)], 48, 0.15),
+    "Summit Banner": ([summit.banner(f) for f in range(3)], 48, 0.2),
 }
 
 
@@ -526,7 +798,60 @@ WHITES = {
         info=[("On Use", "Final Aria \u00b7 its finale", "Her aria, in rings of light from you: 4 verses 0.6s apart, "
                "following you, 250 within 6 tiles, 320 within 7, 400 within 8; the last 700 within 9 tiles, Armor "
                "Broken for 3s, and allies within 9 tiles Berserk for 3s.")]),
+    # a Sorcerer's scepter, and a rod of its own planted where it's aimed that every cast after goes
+    # through too (Player.CruciblePowers.cs, Conductor*)
+    "Tavrex's Conductor": dict(
+        slot=23, sound="spell/magic_nova", mp=100, cooldown=0.5, power="Conductor", icon=stormspire.conductor,
+        stats=[(0, 60), (3, 60), (20, 5), (27, 5)],
+        activate=[("Lightning", dict(totalDamage=560, decrDamage=60, wisDamageBase=110, maxTargets=6, color="0xffffe45a"))],
+        description="The Storm Warden's own rod. Lightning has always known its way to it.",
+        info=[("Conductor", "a cast plants a rod up to 8 tiles off, for 6s"),
+              ("Discharge", "each cast while it stands also bursts from the rod: 420 to enemies within 5 tiles of it"),
+              ("Overload", "its third burst is its last: 900, and Paralyzed for 1s")]),
+    # a Ninja's star that paints while it's held (Player.CruciblePowers.cs, Brush*)
+    "Nocthul's Brush": dict(
+        slot=25, sound="spell/fire_spray", mp=0, mp_end=110, cooldown=0, power="Brush", icon=gallery.brush_icon,
+        stats=[(0, 60), (3, 60), (22, 6), (28, 5)],
+        activate=[("ShurikenAbility", {})],
+        projectile=dict(shot="Master's Stroke", damage=(1050, 1150), speed=150, life=1000, size=170),
+        description="The brush the Unlit painted the dark with. It would like to try something brighter.",
+        info=[("While Held", "", "You're Speedy; drains 10 MP a second. You paint where you run, wet for 3s: 130 every "
+               "0.5s to enemies within 1.4 tiles of it, and allies on it are Speedy."),
+              ("When Released", "110 MP", "Throws the master's stroke.")]),
+    # a Summoner's scroll with one beast in it, and every meal makes it longer (Player.
+    # CruciblePowers.cs, Wyrmling*)
+    "Ouroveth's Fang": dict(
+        slot=128, sound="spell/magic_nova", mp=100, cooldown=0.5, power="Wyrmling", icon=coil.fang_icon,
+        stats=[(0, 60), (3, 60), (27, 6), (26, 5)],
+        activate=[],
+        description="It still has a taste for the sky. Feed it something else.",
+        info=[("Wyrmling", "first cast: a young sky-eater hunts beside you for 30s"),
+              ("Devour", "each cast after, it dives where you aim, up to 9 tiles off: 700 within 2.5 tiles, and its 30s begin again"),
+              ("Growth", "a length longer for each bite that lands and each enemy that dies within 12 tiles of it, up to 6: +15% to its damage each")]),
+    # a Trickster's pack of four, dealt in turn (Player.CruciblePowers.cs, MarkedDeck*)
+    "Mirabel's Marked Deck": dict(
+        slot=22, sound="spell/magic_nova", mp=90, cooldown=0.5, power="MarkedDeck", icon=table.deck_icon,
+        stats=[(0, 60), (3, 60), (22, 6), (20, 6)],
+        activate=[],
+        description="Four cards, all of them hers. She marked them so that she would always know. Now you do.",
+        info=[("The Deal", "each use plays the top card, and the next one shows over your head; all four are dealt before it shuffles"),
+              ("Hearts", "heals you and allies within 7 tiles for 180"),
+              ("Diamonds", "a fall of coins where you aim, up to 9 tiles off: 950 to enemies within 3 tiles"),
+              ("Clubs", "you and allies within 7 tiles are Damaging and Berserk for 4s"),
+              ("Spades", "you're there, up to 7 tiles off, and where you stood a spade bursts: 700 within 3.5 tiles, a decoy left in it")]),
+    # a ring for anyone (Player.CruciblePowers.cs, Climb*)
+    "The First Climber's Band": dict(
+        slot=9, sound="use_potion", mp=0, cooldown=0, power="FirstClimb", icon=summit.band_icon,
+        stats=[(0, 180), (3, 180), (20, 7), (21, 7), (22, 7), (28, 7)],
+        activate=[],
+        description="Plain gold, worn thin on the inside. He had nothing engraved on it: there was nobody above him to read it.",
+        info=[("The Climb", "in a fight, each 3s nothing hurts you is a step up, to 10: your weapon's hits do 2.5% more for each"),
+              ("Footing", "a blow costs you 4 steps, not all of them"),
+              ("The Summit", "on the 10th step you're Speedy, and every 12th weapon hit calls down the dawn: 900 to enemies within 2.5 tiles of it")]),
 }
+# items wearing a sprite the players drew (community_sprites.py put it in the XML: kept here too, so
+# running this again doesn't take it off): name -> (sheet, index, whose)
+SPRITE_BY = {"Vaelith's Final Aria": ("communitySprites8x8", 8, "pooflinger")}
 
 # the white bags' allies: the turret (Ferrogrim's sentinel: a Mechanic's turret, Turret.cs, its
 # base and the head the Rust client turns in tools/draw_turrets.py's row 3)
@@ -552,7 +877,7 @@ def animated(e, sheet, file, frames, time):
         texture(sub(anim, "Frame", time=str(time)), file, idx)
 
 
-def objects(types, s8, s16, s32, c16, c32):
+def objects(types, s8, s16, s32, c16, c32, shots32, s48, c48, c80):
     out = []
     for name, img in small.shots().items():
         out.append(projectile(types, s16, name, img))
@@ -568,13 +893,13 @@ def objects(types, s8, s16, s32, c16, c32):
             rows[art] = c32.add(fr[:3], fr[3])
         return rows[art]
 
-    for name, (art, size, hp, defense, alts, shots) in CHAMPIONS.items():
+    def champion(name, art, size, hp, defense, alts, shots, sheet, row):
         e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
         sub(e, "Class", "Character")
         sub(e, "Enemy")
-        texture(e, CHARS32[0], row(art), "AnimatedTexture")
+        texture(e, sheet[0], row(art), "AnimatedTexture")
         for k, alt in enumerate(alts, start=1):
-            texture(sub(e, "AltTexture", id=k), CHARS32[0], row(alt), "AnimatedTexture")
+            texture(sub(e, "AltTexture", id=k), sheet[0], row(alt), "AnimatedTexture")
         hit = SOUNDS.get(name, "monster/ghost_god_hit")
         sub(e, "HitSound", hit)
         sub(e, "DeathSound", hit.replace("_hit", "_death"))
@@ -588,11 +913,16 @@ def objects(types, s8, s16, s32, c16, c32):
         sub(e, "ShowName")
         sub(e, "NoArticle")
         sub(e, "StasisImmune")
+        if sheet is CHARS80:
+            sub(e, "Restless")  # it never holds still
         for flag in IMMUNE:
             sub(e, flag)
         for p in shots:
             e.append(p)
         out.append(e)
+
+    for name, spec in CHAMPIONS.items():
+        champion(name, *spec, CHARS32, row)
 
     for name, (art, size, shots) in ECHOES.items():
         e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
@@ -650,18 +980,28 @@ def objects(types, s8, s16, s32, c16, c32):
 
     # the white bags: each its class's ability (WHITES), what it does beyond its numbers its
     # <RelicPower> (Player.CruciblePowers.cs)
-    for name, w in WHITES.items():
+    def white(name, w):
         e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
         sub(e, "Class", "Equipment")
         sub(e, "Item")
-        texture(e, SHEET8[0], s8.add(small.item_icon(name)))
+        if w.get("icon"):
+            texture(e, SHEET16[0], s16.add(w["icon"]()))
+        else:
+            index = s8.add(small.item_icon(name))
+            if name in SPRITE_BY:
+                sheet, index, by = SPRITE_BY[name]
+                t = texture(e, sheet, index)
+                t.find("Index").text = "0x%x" % index
+                sub(e, "SpriteBy", by)
+            else:
+                texture(e, SHEET8[0], index)
         sub(e, "SlotType", w["slot"])
         sub(e, "Description", w["description"])
         # each row (name, description), or (trigger, when, description) for a power (client-rs itemtip.rs)
         extra = sub(e, "ExtraTooltipData")
         for info in w["info"]:
             if len(info) == 3:
-                sub(extra, "EffectInfo", name=info[0], when=info[1], description=info[2])
+                sub(extra, "EffectInfo", name=info[0], **({"when": info[1]} if info[1] else {}), description=info[2])
             else:
                 sub(extra, "EffectInfo", name=info[0], description=info[1])
         sub(e, "Sound", w["sound"])
@@ -670,7 +1010,21 @@ def objects(types, s8, s16, s32, c16, c32):
             sub(e, "Activate", text, **attrs)
         for stat, amount in w["stats"]:
             sub(e, "ActivateOnEquip", "IncrementStat", stat=stat, amount=amount)
+        if w.get("projectile"):
+            p = w["projectile"]
+            pr = sub(e, "Projectile")
+            sub(pr, "ObjectId", p["shot"])
+            sub(pr, "Speed", p["speed"])
+            sub(pr, "MinDamage", p["damage"][0])
+            sub(pr, "MaxDamage", p["damage"][1])
+            sub(pr, "LifetimeMS", p["life"])
+            sub(pr, "Size", p["size"])
+            sub(pr, "MultiHit")
+            sub(pr, "PassesCover")
         sub(e, "MpCost", w["mp"])
+        if w.get("mp_end"):  # held, and thrown as it's let go
+            sub(e, "MpEndCost", w["mp_end"])
+            sub(e, "MultiPhase")
         if w["cooldown"]:
             sub(e, "Cooldown", w["cooldown"])
         sub(e, "RelicPower", w["power"])
@@ -678,6 +1032,10 @@ def objects(types, s8, s16, s32, c16, c32):
         sub(e, "FameBonus", 6)
         sub(e, "Soulbound")
         out.append(e)
+
+    for name, w in WHITES.items():
+        if not w.get("icon"):
+            white(name, w)
     for name, a in ALLIES.items():
         e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
         sub(e, "Class", "Character")
@@ -748,9 +1106,11 @@ def objects(types, s8, s16, s32, c16, c32):
         out.append(e)
 
     # the champions' pets and their generators (tools/boss_pets.py)
-    for name, (champion, forms, spec) in PETS.items():
-        icon = s16.add(bb_small.pet_icon(sprites[champion][0]))
-        out += boss_pets.pet_objects(lambda n: types.get(n, OBJECT_TYPES), name, spec, CHARS32[0], row(champion),
+    for name, (owner, forms, spec) in PETS.items():
+        if owner in upper.SPRITES:
+            continue
+        icon = s16.add(bb_small.pet_icon(sprites[owner][0]))
+        out += boss_pets.pet_objects(lambda n: types.get(n, OBJECT_TYPES), name, spec, CHARS32[0], row(owner),
                                      [row(f) for f in forms], SHEET16[0], icon)
 
     # the caches (last on the sheet, so nothing above moves): enemies that never move or fight
@@ -772,13 +1132,133 @@ def objects(types, s8, s16, s32, c16, c32):
         sub(e, "ParalyzeImmune")
         sub(e, "XpMult", 0)
         out.append(e)
+    upper_objects(types, out, champion, white, s16, shots32, s48, c48, c80)
     return out
+
+
+def upper_objects(types, out, champion, white, s16, shots32, s48, c48, c80):
+    """The upper floors' shots, champions, minions, props, scenery, pets and white bags."""
+    for mod in UPPER:
+        for name, (frames, time, ghosts) in mod.shots().items():
+            e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
+            sub(e, "Class", "Projectile")
+            animated(e, shots32, SHOTS32[0], frames, time)
+            if ghosts:
+                sub(e, "Afterimage", ghosts)
+            out.append(e)
+    sprites = upper.all_sprites()
+    rows = {}
+
+    def row(art):
+        if art not in rows:
+            rows[art] = c80.add(sprites[art][:3], sprites[art][3])
+        return rows[art]
+
+    def turned(e, name):
+        if name in HEADING:
+            sub(e, "Heading", HEADING[name])
+            sub(e, "ShadowSize", 220)
+
+    for name, spec in UPPER_CHAMPIONS.items():
+        champion(name, *spec, CHARS80, row)
+        turned(out[-1], name)
+    for name, (draw, hp, defense, size, shots) in UPPER_MINIONS.items():
+        e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
+        sub(e, "Class", "Character")
+        sub(e, "Enemy")
+        texture(e, CHARS48[0], c48.add([draw(f) for f in range(3)], draw(0, True)), "AnimatedTexture")
+        sub(e, "HitSound", "monster/greater_pit_snakes_hit")
+        sub(e, "DeathSound", "monster/greater_pit_snakes_death")
+        sub(e, "Size", size)
+        sub(e, "MaxHitPoints", hp)
+        sub(e, "Defense", defense)
+        sub(e, "StasisImmune")
+        sub(e, "Restless")
+        sub(e, "XpMult", 0.5)
+        for p in shots:
+            e.append(p)
+        out.append(e)
+    for name, (looks, size, *cell) in UPPER_PROPS.items():
+        sheet, chars = (CHARS80, c80) if cell else (CHARS48, c48)
+        e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
+        sub(e, "Class", "GameObject")
+        for k, frames in enumerate(looks):
+            at = e if k == 0 else sub(e, "AltTexture", id=k)
+            texture(at, sheet[0], chars.add(frames, frames[0]), "AnimatedTexture")
+        sub(e, "Size", size)
+        if name in ABOVE:
+            sub(e, "Z", ABOVE[name])
+            sub(e, "ShadowSize", 0)
+        sub(e, "Restless")
+        out.append(e)
+    for name, (frames, size, time) in UPPER_SCENERY.items():
+        e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
+        sub(e, "Class", "GameObject")
+        animated(e, s48, SHEET48[0], frames, time)
+        sub(e, "Size", size)
+        sub(e, "Static")
+        sub(e, "OccupySquare")
+        sub(e, "EnemyOccupySquare")
+        out.append(e)
+    for name, (looks, size, hp, defense, turns) in UPPER_PARTS.items():
+        e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
+        sub(e, "Class", "Character")
+        sub(e, "Enemy")
+        for k, frames in enumerate(looks):
+            at = e if k == 0 else sub(e, "AltTexture", id=k)
+            texture(at, CHARS48[0], c48.add(frames, frames[0]), "AnimatedTexture")
+        sub(e, "HitSound", "monster/snake_queen_hit")
+        sub(e, "DeathSound", "monster/snake_queen_death")
+        sub(e, "Size", size)
+        sub(e, "MaxHitPoints", hp)
+        sub(e, "Defense", defense)
+        sub(e, "StasisImmune")
+        for flag in IMMUNE:
+            sub(e, flag)
+        sub(e, "Restless")
+        if turns:
+            sub(e, "Heading", len(looks) - 1)
+            sub(e, "ShadowSize", 220)
+        sub(e, "XpMult", 0)
+        out.append(e)
+    for name, (draw, size, shots) in UPPER_ALLIES.items():
+        e = ET.Element("Object", {"type": types.get(name, OBJECT_TYPES), "id": name})
+        sub(e, "Class", "Character")
+        if draw:
+            frames = [draw(f) for f in range(3)]
+            texture(e, CHARS48[0], c48.add(frames, frames[0]), "AnimatedTexture")
+        else:
+            texture(e, CHARS80[0], row("Ouroveth, the Sky-Eater"), "AnimatedTexture")
+        sub(e, "Size", size)
+        sub(e, "Restless")
+        sub(e, "Heading", 0)
+        for k, (shot, damage, speed, life, across) in enumerate(shots):
+            pr = sub(e, "Projectile", id=k)
+            sub(pr, "ObjectId", shot)
+            sub(pr, "Speed", speed)
+            sub(pr, "Damage", damage)
+            sub(pr, "LifetimeMS", life)
+            sub(pr, "Size", across)
+        sub(e, "NoMiniMap")
+        out.append(e)
+    for name, (owner, forms, spec) in PETS.items():
+        if owner in upper.SPRITES:
+            icon = s16.add(upper.pet_icon(owner, sprites))
+            out += boss_pets.pet_objects(lambda n: types.get(n, OBJECT_TYPES), name, spec, CHARS80[0], row(owner),
+                                         [row(f) for f in forms], SHEET16[0], icon)
+    for name, w in WHITES.items():
+        if w.get("icon"):
+            white(name, w)
 
 
 # ------------------------------------------------------------------------------------------------
 # the map
 
-W, H = 72, 460
+# the floors' middles, in rows up from the map's south edge, so the tower can grow northward
+RISE = {"Threshold": 20, "Bastion Heart": 90, "Sanctum Heart": 160, "Foundry Heart": 230, "Orrery Heart": 300,
+        "Apex Heart": 378, "Stormspire Heart": 461, "Gallery Heart": 535, "Wyrmcoil Heart": 611,
+        "Table Heart": 687, "Summit Heart": 764}
+W, H = 72, 811
 CX = 36
 # The floors are drawn at their design size round DCX on a sketch (everything below: shapes,
 # reaches, pillars), then grown GROW times onto the map (each square takes the nearest sketch
@@ -801,13 +1281,18 @@ def near(v):
 
 # (heart, centre row, reach, shape, floor, rim): each floor's shape is `SHAPES[shape]`, true for
 # the squares (dx, dy) from its middle that are floor (at design size)
-THRESHOLD = (CX, 440, 8)
+THRESHOLD = (CX, H - RISE["Threshold"], 8)
 FLOORS = [
-    ("Bastion Heart", 370, 17, "fort", "Bastion Flagstone", "Bastion Rim"),
-    ("Sanctum Heart", 300, 17, "atoll", "Sanctum Mosaic", "Sanctum Rim"),
-    ("Foundry Heart", 230, 17, "cross", "Foundry Plate", "Foundry Rim"),
-    ("Orrery Heart", 160, 17, "orrery", "Orrery Dial", "Orrery Rim"),
-    ("Apex Heart", 82, 23, "star", "Apex Marble", "Apex Rim"),
+    ("Bastion Heart", H - RISE["Bastion Heart"], 17, "fort", "Bastion Flagstone", "Bastion Rim"),
+    ("Sanctum Heart", H - RISE["Sanctum Heart"], 17, "atoll", "Sanctum Mosaic", "Sanctum Rim"),
+    ("Foundry Heart", H - RISE["Foundry Heart"], 17, "cross", "Foundry Plate", "Foundry Rim"),
+    ("Orrery Heart", H - RISE["Orrery Heart"], 17, "orrery", "Orrery Dial", "Orrery Rim"),
+    ("Apex Heart", H - RISE["Apex Heart"], 23, "star", "Apex Marble", "Apex Rim"),
+    ("Stormspire Heart", H - RISE["Stormspire Heart"], 19, "pinwheel", "Storm Deck", "Storm Rim"),
+    ("Gallery Heart", H - RISE["Gallery Heart"], 18, "gallery", "Gallery Marble", "Gallery Rim"),
+    ("Wyrmcoil Heart", H - RISE["Wyrmcoil Heart"], 16, "coil", "Coil Stone", "Coil Rim"),
+    ("Table Heart", H - RISE["Table Heart"], 16, "table", "Table Felt", "Table Rail"),
+    ("Summit Heart", H - RISE["Summit Heart"], 17, "summit", "Summit Stone", "Summit Snow"),
 ]
 
 
@@ -861,7 +1346,56 @@ def _star(dx, dy):
     return r <= 15.0 + 8.0 * abs(math.cos(4 * a)) ** 3
 
 
-SHAPES = {"fort": _fort, "atoll": _atoll, "cross": _cross, "orrery": _orrery, "star": _star}
+PINWHEEL_TURN = math.radians(7)  # how far its blades have turned, a square further out
+
+
+def _pinwheel(dx, dy):
+    # a disc with four blades swept round from it, each ending in a landing
+    r, a = math.hypot(dx, dy), math.atan2(dy, dx)
+    if r <= 12.3:
+        return True
+    for k in range(4):
+        blade = k * math.pi / 2 + (r - 12) * PINWHEEL_TURN
+        off = (a - blade + math.pi) % (2 * math.pi) - math.pi
+        if r <= 17 and abs(off) * r <= 3.4:
+            return True
+        end = k * math.pi / 2 + 4.4 * PINWHEEL_TURN
+        if math.hypot(dx - math.cos(end) * 15.8, dy - math.sin(end) * 15.8) <= 3.3:
+            return True
+    return False
+
+
+def _gallery(dx, dy):
+    # a great room, its corners rounded off, an apse out of the middle of each wall
+    ax, ay = abs(dx), abs(dy)
+    if math.hypot(min(ax, ay), max(ax, ay) - 13.4) <= 4.4:
+        return True
+    return max(ax, ay) <= 13.3 and (min(ax, ay) <= 8.5 or math.hypot(ax - 8.5, ay - 8.5) <= 5)
+
+
+def _coil(dx, dy):
+    # a round of stone with ten teeth to its edge, one for each slice he eats it in (Wyrmcoil.cs
+    # WyrmRules.Slices)
+    r, a = math.hypot(dx, dy), math.atan2(dy, dx) / (2 * math.pi) * 10 % 1
+    return r <= 13.2 + 1.8 * (1 - abs(a - 0.5) * 2)
+
+
+def _table(dx, dy):
+    # a card table: square, its corners well rounded, a place cut into the rail between the seats
+    ax, ay = abs(dx), abs(dy)
+    if ax ** 4 + ay ** 4 > 15.4 ** 4:
+        return False
+    return math.hypot(ax - 6, ay - 16.4) > 2.2 and math.hypot(ax - 16.4, ay - 6) > 2.2
+
+
+def _summit(dx, dy):
+    # the top of a mountain: seven ridges run out from it, some further than others
+    r, a = math.hypot(dx, dy), math.atan2(dy, dx) + math.pi / 2
+    ridge = abs(math.cos(3.5 * a)) ** 1.6
+    return r <= 12.4 + (3.9 if round(a / (2 * math.pi) * 7) % 2 == 0 else 2.6) * ridge
+
+
+SHAPES = {"summit": _summit, "table": _table, "coil": _coil, "gallery": _gallery, "fort": _fort, "atoll": _atoll, "cross": _cross, "orrery": _orrery, "star": _star, "pinwheel": _pinwheel}
 
 
 # The ways up between them (CrucibleWorld builds each square by square ahead of whoever walks it,
@@ -877,6 +1411,11 @@ WAYS = [
     (("Foundry Plate", "Foundry Rim", "Cooling Slag", "Foundry Brazier"), ("zigzag", 3, 11.0), 2.5),
     (("Orrery Dial", None, "Dial Numeral", "Orrery Pylon"), ("wave", 2, 14.0), 2.5),
     (("Apex Marble", "Apex Rim", "Apex Sigil", "Apex Obelisk"), ("wave", 1, 14.0), 3.0),
+    (("Storm Deck", "Storm Rim", "Storm Glass", "Storm Pylon"), ("zigzag", 3, 13.0), 2.5),
+    (("Gallery Marble", "Gallery Rim", "Gallery Inlay", "Lightless Lamp"), ("wave", 1, 10.0), 2.5),
+    (("Coil Stone", "Coil Rim", "Coil Scale", "Coil Totem"), ("wave", 3, 13.0), 2.5),
+    (("Table Felt", "Table Rail", "Table Inlay", "Chip Tower"), ("zigzag", 2, 12.0), 2.5),
+    (("Ascent Step", "Summit Snow", "Summit Sigil", "Summit Banner"), ("wave", 3, 14.0), 3.0),
 ]
 # the ways' straight runs out of a floor and into the next: from its edge to this many squares
 # past its reach, so they wind only clear of both
@@ -1014,6 +1553,87 @@ def sketch(heart, cy, r, shape, floor, rim):
                     m.ground[y][x] = "Dial Numeral"
         for (x, y) in ring(cy, 9.2, 4, math.pi / 4):
             m.place(x, y, "Orrery Pylon")
+    elif heart == "Stormspire Heart":
+        # storm-glass: a ring where the rods stand, the blades' lines running in to the spire
+        # between them, and the storm's own mark round the middle; a pylon at each blade's end
+        for y in range(cy - r, cy + r + 1):
+            for x in range(CX - r, CX + r + 1):
+                dx, dy = x - CX, y - cy
+                d, a = math.hypot(dx, dy), math.atan2(dy, dx)
+                if m.ground[y][x] != floor or d < 1.5:
+                    continue
+                line = min(abs((a - k * math.pi / 2 - (d - 12) * PINWHEEL_TURN + math.pi) % (2 * math.pi) - math.pi) for k in range(4)) * d
+                if abs(d - 8.5) < 0.5 or abs(d - 3) < 0.5 or (d > 3 and line < 0.6 and d < 14):
+                    m.ground[y][x] = "Storm Glass"
+        for k in range(4):
+            a = k * math.pi / 2 + 4.4 * PINWHEEL_TURN
+            m.place(round(CX + math.cos(a) * 15.8), round(cy + math.sin(a) * 15.8), "Storm Pylon")
+    elif heart == "Gallery Heart":
+        # his canvas, 12 squares out (InkFloor floods it), set in a frame of black marble; a line of
+        # it into each apse, a lamp gone out at each apse's end and in each corner
+        for y in range(cy - r, cy + r + 1):
+            for x in range(CX - r, CX + r + 1):
+                d = math.hypot(x - CX, y - cy)
+                if m.ground[y][x] != floor:
+                    continue
+                if d <= 12:
+                    m.ground[y][x] = "Bare Canvas"
+                elif d <= 13 or min(abs(x - CX), abs(y - cy)) == 0:
+                    m.ground[y][x] = "Gallery Inlay"
+        for (gx, gy) in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+            for side in (-1, 1):
+                m.place(CX + gx * 15 + gy * 3 * side, cy + gy * 15 + gx * 3 * side, "Lightless Lamp")
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                m.place(CX + sx * 10, cy + sy * 10, "Lightless Lamp")
+    elif heart == "Wyrmcoil Heart":
+        # himself in scales, inlaid: a coil wound out from the middle to the rim, and the lines the
+        # slices part along
+        for y in range(cy - r, cy + r + 1):
+            for x in range(CX - r, CX + r + 1):
+                dx, dy = x - CX, y - cy
+                d, a = math.hypot(dx, dy), math.atan2(dy, dx) / (2 * math.pi) % 1
+                if m.ground[y][x] != floor:
+                    continue
+                wound = (d - 1.5) / 4.2 - a
+                if d < 1.5 or 2 < d < 10.7 and abs(wound - round(wound)) * 4.2 < 0.75:
+                    m.ground[y][x] = "Coil Scale"
+        for k in range(5):
+            a = 2 * math.pi * (2 * k + 1.5) / 10
+            m.place(near(CX + math.cos(a) * 13), near(cy + math.sin(a) * 13), "Coil Totem")
+    elif heart == "Table Heart":
+        # the game marked out in gold: a ring where she stands, a box for each of the three cards
+        # she deals (Wager.cs `Spots`), a line round it all inside the rail
+        spots = [(8 * math.cos(math.radians(q)), 8 * math.sin(math.radians(q))) for q in (-90, 30, 150)]
+        for y in range(cy - r, cy + r + 1):
+            for x in range(CX - r, CX + r + 1):
+                dx, dy = x - CX, y - cy
+                if m.ground[y][x] != floor:
+                    continue
+                d = math.hypot(dx, dy)
+                round_ = (dx ** 4 + dy ** 4) ** 0.25
+                if abs(d - 3) < 0.7 or 12.5 <= round_ < 13.6 or any(abs(math.hypot(dx - u, dy - v) - 2.8) < 0.7 for u, v in spots):
+                    m.ground[y][x] = "Table Inlay"
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                m.place(CX + sx * 10, cy + sy * 10, "Chip Tower")
+    elif heart == "Summit Heart":
+        # a sun set in the stone in gold, nine rays to it: one for each floor under this one; snow
+        # blown in drifts against the edge, a climber's banner at the head of each ridge
+        for y in range(cy - r, cy + r + 1):
+            for x in range(CX - r, CX + r + 1):
+                dx, dy = x - CX, y - cy
+                if m.ground[y][x] != floor:
+                    continue
+                d, a = math.hypot(dx, dy), math.atan2(dy, dx) + math.pi / 2
+                off = abs((a / (2 * math.pi) * 9 + .5) % 1 - .5) / 9 * 2 * math.pi * d
+                if abs(d - 3.4) < 0.6 or 4 < d < 9.6 and off < max(0.35, 1.5 - (d - 4) * .28):
+                    m.ground[y][x] = "Summit Sigil"
+                elif d > 11.6 + 1.2 * math.sin(a * 5):
+                    m.ground[y][x] = "Summit Snow"
+        for k in range(7):
+            a = -math.pi / 2 + 2 * math.pi * k / 7
+            m.place(near(CX + math.cos(a) * 12.4), near(cy + math.sin(a) * 12.4), "Summit Banner")
     else:
         # the tower's sigil inlaid in gold round the middle, out along each point
         for y in range(cy - r, cy + r + 1):
@@ -1246,7 +1866,7 @@ def write_xml(paths, root_tag, elements, comment):
 def preview(m, out):
     """Each floor at 8 pixels a tile in its own ground's colours, and the sheets enlarged."""
     os.makedirs(out, exist_ok=True)
-    colours = {name: int(c, 16) for name, (c, _) in GROUNDS.items()}
+    colours = {name: int(c, 16) for name, (c, _) in list(GROUNDS.items()) + list(UPPER_GROUNDS.items())}
     img = Image.new("RGB", (W * 8, H * 8), (20, 14, 24))
     for y in range(H):
         for x in range(W):
@@ -1269,15 +1889,19 @@ def main():
     types = Types()
     s8, s16, s32 = Grid(8, 16), Grid(16, 8), Grid(32, 8)
     c16, c32 = Chars(16), Chars(32)
+    tiles, shots32, s48 = Grid(16, 16), Grid(32, 8), Grid(48, 8)
+    c48, c80 = Chars(48), Chars(80)
     m = build_map()
-    g = grounds(types, s8)
-    o = objects(types, s8, s16, s32, c16, c32)
+    g = grounds(types, s8, tiles)
+    o = objects(types, s8, s16, s32, c16, c32, shots32, s48, c48, c80)
     os.makedirs(IMAGES, exist_ok=True)
     s8.write(os.path.join(IMAGES, SHEET8[1]))
     s16.write(os.path.join(IMAGES, SHEET16[1]))
     s32.write(os.path.join(IMAGES, SHEET32[1]))
     c16.write(os.path.join(IMAGES, CHARS16[1]))
     c32.write(os.path.join(IMAGES, CHARS32[1]))
+    for sheet, (_, file) in ((tiles, TILES16), (shots32, SHOTS32), (s48, SHEET48), (c48, CHARS48), (c80, CHARS80)):
+        sheet.write(os.path.join(IMAGES, file))
     write_xml(OUT_XML["grounds"], "GroundTypes", g,
               "Generated by tools/build_crucible.py: the Crucible's floors. Do not edit.")
     write_xml(OUT_XML["objects"], "Objects", o,

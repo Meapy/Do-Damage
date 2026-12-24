@@ -12,7 +12,7 @@ pub mod texture;
 pub mod wisdom;
 pub mod xml;
 
-pub use animation::{AnimationData, Animations};
+pub use animation::{shot_frame, AnimationData, Animations};
 pub use ground::{Animate, AnimateKind, Ground};
 pub use model::{Model, ModelFace};
 pub use object::{EffectProps, ObjectClass, ObjectDesc, ParticleDesc, ProjectileDesc};
