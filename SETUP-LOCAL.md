@@ -766,6 +766,8 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   - To change or add one: its builder and its line in `garden()`, `islands()` or `christmas()`, look at
     it (`python tools/nexus_garden/scenery3d.py out.png "nx fir"`), then `build_nexus_garden.py`,
     `build_nexus_islands.py` (which runs the Christmas one) and `gen_rs_manifest.py`.
+  - A tree's builder ends with `m.thin()`, which leaves out the faces its clumps hide from every side.
+    Much more than its default share opens holes between the clumps: compare before and after.
   - The camera looks down as steeply as across and can stand anywhere: a front eave hides the wall
     under it, a flat disc looks round, and a sign needs its picture on both sides.
 - **Key & Pet Storage** (2026-12-23, 2.7.8; `Shared/database/keypets/KeyPetStore.cs`,

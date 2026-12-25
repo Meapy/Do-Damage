@@ -8,7 +8,8 @@ build_nexus_christmas.py write them. Look at them without the game:
 
     python tools/nexus_garden/scenery3d.py <picture.png> [name...]
 
-Faces: a tree is seen forty at a time, so keep one to about 160 and a small piece to 60."""
+Faces: a tree is seen forty at a time, so keep one to about 160 triangles and a small piece to
+100. `Solid.thin` leaves out what a tree's clumps hide of each other: end a tree's builder with it."""
 import math
 import os
 import sys
@@ -51,6 +52,7 @@ def sakura(seed, ramp=BLOSSOM, size=1.0, clumps=5, specks=None):
         d = (0.84 + 0.2 * r(k + 6)) * size
         m.crown(math.cos(a) * d, math.sin(a) * d, (1.28 + 0.3 * r(k + 12)) * size, (0.62 + 0.2 * r(k + 20)) * size, 0.7 * size, pics, 6, seed + k)
     m.crown(0.2 * r(30) * size, 0.1 * r(31) * size, 1.72 * size, 0.84 * size, 0.86 * size, pics, 8, seed + 9)
+    m.thin(0.0015 if size <= 1 else 0.001)
     return m, m.img
 
 
@@ -86,6 +88,7 @@ def weeping_sakura(seed):
         a = k / 4 * math.tau + seed
         m.crown(math.cos(a) * 0.62, math.sin(a) * 0.62, 1.68 + 0.12 * hash2(k, seed, 9), 0.6, 0.55, pics, 6, seed + k)
     m.crown(0, 0, 1.95, 0.72, 0.72, pics, 7, seed + 9)
+    m.thin()
     return m, m.img
 
 
@@ -103,7 +106,8 @@ def black_pine(seed, snow=False):
         x, y = x + 0.2 * r(k), y + 0.2 * r(k + 9)
         if k < 4:
             m.limb([(0, 0, z - 0.42), (x * 0.8, y * 0.8, z + 0.05)], [0.1, 0.05], b, 4)
-        m.crown(x, y, z, rad * 1.16, 0.34, pics, 8, seed + k, 0.56)
+        m.crown(x, y, z, rad * 1.16, 0.34, pics, 7, seed + k, 0.56)
+    m.thin()
     return m, m.img
 
 
@@ -137,6 +141,7 @@ def elder_sakura(seed=61):
         d = 7.0 * out + 0.7 * r(k + 70)
         f = min(2, int(up * 2.2 + 0.35 + 0.5 * r(k + 30)))
         m.crown(math.cos(a) * d, math.sin(a) * d * 0.74, 8.9 + 4.4 * up + 0.9 * r(k + 130), rad, rad * 0.86, shades[f:f + 3], 7, seed + k)
+    m.thin(0.0005)
     return m, m.img
 
 
@@ -179,7 +184,7 @@ def bamboo(seed, snow=False):
         y = (k % 3 - 1) * 0.56 + 0.2 * (hash2(k, seed, 2) - 0.5)
         lean = 0.14 * (hash2(k, seed, 3) - 0.5)
         tall = 1.2 + 0.5 * hash2(k, seed, 4)
-        m.limb([(x, y, 0), (x + lean, y, tall)], [0.11, 0.09], cane, 4)
+        m.limb([(x, y, 0), (x + lean, y, tall)], [0.12, 0.1], cane, 3)
         if k % 5 < 3:
             z = tall - 0.1 - 0.35 * hash2(k, seed, 5)
             turn = hash2(k, seed, 6) * 6

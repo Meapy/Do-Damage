@@ -269,6 +269,12 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   Compare `v.objects` (or the section you changed) and `tri verts`, not only fps, which swings by a
   third with what else the PC is doing, and run old and new in turn. After a `pointer shown` in the
   log, drop the rest: someone's mouse came into the window, and a click walks the character off.
+- **Timing the browser client:** serve each build with its own gateway and drive a headless Edge
+  (`--disable-frame-rate-limit --disable-gpu-vsync`; it uses the real graphics card), wrapping
+  `requestAnimationFrame` before the page loads to time each frame. `window.bskLogin` signs in but
+  stops at the character list: click a card, or what you type goes in its search box and you time
+  the menu. Draw calls seem to cost far more there than on the desktop, so compare `draws` in a desktop
+  `--bench` too.
 - **The camera's angle is saved** (`cameraAngle` in `settings.txt`): delete the line for the angle
   players start at (315 degrees). Models show their backs from the other side; sprites never do.
 - **A `--shot` that opens black** may be 1x1 pixels: the window had no size then (seen when a client

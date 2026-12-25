@@ -12,36 +12,65 @@ def model(out, mesh, tex, ox, oy, scale=50, turn=0.0, angle=0.0, contrast=0.45):
     """Draws `mesh` onto `out` (an array, rows of RGB) with its foot at pixel (ox, oy)."""
     t = np.asarray(tex.convert("RGBA"))
     th, tw = t.shape[:2]
-    c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
-    ca, sa = math.cos(angle), math.sin(angle)
     drawn = 0
-    faces = []
-    for f, mat in mesh.faces:
-        w = [mesh.vs[i - 1] for i, _ in f]
-        w = [(x * c - y * s, x * s + y * c, z) for x, y, z in w]
-        near = sum(-p[0] * sa + p[1] * ca + p[2] for p in w) / len(w) + (0.6 if mat and mat.startswith("Decal") else 0)
-        faces.append((near, w, [mesh.vts[k - 1] for _, k in f], mat))
-    faces.sort(key=lambda k: k[0])
-    for _, w, uv, mat in faces:
-        p = [(ox + (x * ca + y * sa) * scale, oy + (-x * sa + y * ca - z) * scale) for x, y, z in w]
-        if (p[1][0] - p[0][0]) * (p[-1][1] - p[0][1]) - (p[1][1] - p[0][1]) * (p[-1][0] - p[0][0]) < 0:
-            continue
+    for _, w, p, uv, mat in order(mesh, ox, oy, scale, turn, angle):
         drawn += 1
         a = [w[1][i] - w[0][i] for i in range(3)]
         b = [w[-1][i] - w[0][i] for i in range(3)]
         n = (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
         lit = 1.0 if mat and "Glow" in mat else shade(n, contrast)
         for k in range(1, len(p) - 1):
-            tri(out, t, tw, th, (p[0], p[k], p[k + 1]), (uv[0], uv[k], uv[k + 1]), lit)
+            for at, px, hit in tri(out.shape, t, tw, th, (p[0], p[k], p[k + 1]), (uv[0], uv[k], uv[k + 1])):
+                out[at][hit] = (px[..., :3] * lit)[hit].astype(np.uint8)
     return drawn
 
 
-def tri(out, t, tw, th, p, uv, lit):
+def seen(mesh, tex, views=32, scale=30):
+    """For each of `mesh`'s faces, the most of the model's picture it ever takes up, from `views`
+    sides: 0 for one always hidden."""
+    t = np.asarray(tex.convert("RGBA"))
+    th, tw = t.shape[:2]
+    r = max(math.hypot(v[0], v[1]) for v in mesh.vs) + 0.2
+    shape = (int((2 * r + max(v[2] for v in mesh.vs)) * scale) + 1, int(2 * r * scale) + 1)
+    most = np.zeros(len(mesh.faces))
+    for q in range(views):
+        top = np.full(shape, -1)
+        for i, _, p, uv, _ in order(mesh, r * scale, shape[0] - r * scale, scale, 0.0, q / views * math.tau):
+            for k in range(1, len(p) - 1):
+                for at, _, hit in tri(shape, t, tw, th, (p[0], p[k], p[k + 1]), (uv[0], uv[k], uv[k + 1])):
+                    top[at][hit] = i
+        shown = np.bincount(top[top >= 0], minlength=len(mesh.faces))
+        most = np.maximum(most, shown / max(1, shown.sum()))
+    return most
+
+
+def order(mesh, ox, oy, scale, turn, angle):
+    """The faces turned our way as they're drawn, furthest first: (its number, its corners, where
+    they are in the picture, its texture coordinates, its material)."""
+    c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+    ca, sa = math.cos(angle), math.sin(angle)
+    faces = []
+    for i, (f, mat) in enumerate(mesh.faces):
+        w = [mesh.vs[i - 1] for i, _ in f]
+        w = [(x * c - y * s, x * s + y * c, z) for x, y, z in w]
+        near = sum(-p[0] * sa + p[1] * ca + p[2] for p in w) / len(w) + (0.6 if mat and mat.startswith("Decal") else 0)
+        faces.append((near, i, w, [mesh.vts[k - 1] for _, k in f], mat))
+    faces.sort(key=lambda k: k[0])
+    for _, i, w, uv, mat in faces:
+        p = [(ox + (x * ca + y * sa) * scale, oy + (-x * sa + y * ca - z) * scale) for x, y, z in w]
+        if (p[1][0] - p[0][0]) * (p[-1][1] - p[0][1]) - (p[1][1] - p[0][1]) * (p[-1][0] - p[0][0]) < 0:
+            continue
+        yield i, w, p, uv, mat
+
+
+def tri(shape, t, tw, th, p, uv):
+    """The part of a picture of `shape` a triangle's box covers, the texture there, and which of
+    those pixels it draws (nothing if it's off the picture)."""
     (x0, y0), (x1, y1), (x2, y2) = p
     den = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2)
     if abs(den) < 1e-9:
         return
-    h, w = out.shape[:2]
+    h, w = shape[:2]
     ax, bx = max(0, int(min(x0, x1, x2))), min(w, int(max(x0, x1, x2)) + 1)
     ay, by = max(0, int(min(y0, y1, y2))), min(h, int(max(y0, y1, y2)) + 1)
     if ax >= bx or ay >= by:
@@ -54,7 +83,7 @@ def tri(out, t, tw, th, p, uv, lit):
     v = np.clip((a * uv[0][1] + b * uv[1][1] + c * uv[2][1]) * th, 0, th - 1).astype(int)
     px = t[v, u]
     hit = (a >= -1e-6) & (b >= -1e-6) & (c >= -1e-6) & (px[..., 3] > 0)
-    out[ay:by, ax:bx][hit] = (px[..., :3] * lit)[hit].astype(np.uint8)
+    yield (slice(ay, by), slice(ax, bx)), px, hit
 
 
 def sheet(path, entries, names=(), cell=(230, 250), scale=50):
