@@ -33,21 +33,37 @@ struct Instance {
 #[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
 struct Globals {
     screen: [f32; 2],
-    _pad: [f32; 2],
+    /// One pixel of an atlas page, in page coordinates.
+    atlas_px: f32,
+    _pad: f32,
 }
 
 #[repr(C)]
 #[derive(Debug, Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
 struct TriVertex {
     pos: [f32; 2],
-    /// Within `rect`: 0..1 across it, repeating if `wrap` is 1.
+    /// Within the source rectangle: 0..1 across it, repeating if it wraps.
     uv: [f32; 2],
-    /// The source rectangle on the atlas page (x, y, w, h), in page coordinates.
-    rect: [f32; 4],
-    mul: [f32; 4],
-    wrap: f32,
-    /// Which page of its group.
-    page: u32,
+    /// `TriVertex::source`.
+    source: [u16; 4],
+    /// `TriVertex::colour`.
+    mul: [u16; 4],
+}
+
+/// Sent anew each frame, tens of thousands of them, so kept small: in a browser copying them to the
+/// GPU was a third of the frame's work.
+impl TriVertex {
+    /// The source rectangle on its atlas page (x, y, w, h) in pixels, with which page of its group
+    /// in the top three bits of x and whether it repeats in the top bit of y (a page is 4096 at
+    /// most).
+    fn source(src: AtlasRect, wrap: bool) -> [u16; 4] {
+        [src.x | (src.page % GROUP as u16) << 13, src.y | (wrap as u16) << 15, src.w, src.h]
+    }
+
+    /// A colour multiplier in steps of 1/8192, up to 8 (triangle.wgsl's `COLOUR`).
+    fn colour(mul: [f32; 4]) -> [u16; 4] {
+        mul.map(|v| (v * 8192.0 + 0.5) as u16)
+    }
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -388,7 +404,7 @@ impl Renderer {
                 buffers: &[wgpu::VertexBufferLayout {
                     array_stride: std::mem::size_of::<TriVertex>() as u64,
                     step_mode: wgpu::VertexStepMode::Vertex,
-                    attributes: &wgpu::vertex_attr_array![0 => Float32x2, 1 => Float32x2, 2 => Float32x4, 3 => Float32x4, 4 => Float32, 5 => Uint32],
+                    attributes: &wgpu::vertex_attr_array![0 => Float32x2, 1 => Float32x2, 2 => Uint16x4, 3 => Unorm16x4],
                 }],
             },
             fragment: Some(wgpu::FragmentState {
@@ -789,13 +805,12 @@ impl Renderer {
     /// Many textured triangles from one picture, moved by `at`: a model's (points, texture
     /// coordinates, how lit), quicker than `triangle` for each.
     pub fn triangles(&mut self, src: AtlasRect, at: [f32; 2], alpha: f32, tris: impl Iterator<Item = ([[f32; 2]; 3], [[f32; 2]; 3], f32)>) {
-        let inv = 1.0 / self.atlas.size as f32;
-        let rect = [src.x as f32 * inv, src.y as f32 * inv, src.w as f32 * inv, src.h as f32 * inv];
-        let page = (src.page as usize % GROUP) as u32;
+        let source = TriVertex::source(src, false);
         let [ox, oy] = [self.offset[0] + at[0], self.offset[1] + at[1]];
         let start = self.tri_vertices.len() as u32;
         self.tri_vertices.extend(tris.flat_map(|(pts, uvs, lit)| {
-            [0, 1, 2].map(|k| TriVertex { pos: [pts[k][0] + ox, pts[k][1] + oy], uv: uvs[k], rect, mul: [lit, lit, lit, alpha], wrap: 0.0, page })
+            let mul = TriVertex::colour([lit, lit, lit, alpha]);
+            [0, 1, 2].map(|k| TriVertex { pos: [pts[k][0] + ox, pts[k][1] + oy], uv: uvs[k], source, mul })
         }));
         let end = self.tri_vertices.len() as u32;
         if end > start {
@@ -819,12 +834,11 @@ impl Renderer {
     }
 
     fn push_triangle_muls(&mut self, src: AtlasRect, pts: [[f32; 2]; 3], uvs: [[f32; 2]; 3], muls: [[f32; 4]; 3], wrap: bool) {
-        let inv = 1.0 / self.atlas.size as f32;
-        let rect = [src.x as f32 * inv, src.y as f32 * inv, src.w as f32 * inv, src.h as f32 * inv];
+        let source = TriVertex::source(src, wrap);
         let start = self.tri_vertices.len() as u32;
         let [ox, oy] = self.offset;
         for ((p, uv), mul) in pts.iter().zip(uvs).zip(muls) {
-            self.tri_vertices.push(TriVertex { pos: [p[0] + ox, p[1] + oy], uv, rect, mul, wrap: if wrap { 1.0 } else { 0.0 }, page: (src.page as usize % GROUP) as u32 });
+            self.tri_vertices.push(TriVertex { pos: [p[0] + ox, p[1] + oy], uv, source, mul: TriVertex::colour(mul) });
         }
         self.extend_run(Kind::Triangles, src.page, start, start + 3);
     }
@@ -883,7 +897,7 @@ impl Renderer {
         };
         let view = frame.texture.create_view(&Default::default());
 
-        let globals = Globals { screen: [self.config.width as f32, self.config.height as f32], _pad: [0.0; 2] };
+        let globals = Globals { screen: [self.config.width as f32, self.config.height as f32], atlas_px: 1.0 / self.atlas.size as f32, _pad: 0.0 };
         self.queue.write_buffer(&self.globals, 0, bytemuck::bytes_of(&globals));
         if self.instances.len() > self.instance_capacity {
             self.instance_capacity = self.instances.len().next_power_of_two();
@@ -1201,4 +1215,32 @@ fn new_page(device: &wgpu::Device, size: u32) -> Page {
         view_formats: &[],
     });
     Page::new(texture)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// What triangle.wgsl makes of a corner: the rectangle, its page, whether it wraps, its colour.
+    fn unpacked(v: &TriVertex) -> ([u16; 4], u16, bool, [f32; 4]) {
+        let [x, y, w, h] = v.source;
+        ([x & 0x1fff, y & 0x7fff, w, h], x >> 13, y >> 15 == 1, v.mul.map(|m| m as f32 / 65535.0 * (65535.0 / 8192.0)))
+    }
+
+    #[test]
+    fn a_corner_keeps_its_picture_and_colour() {
+        assert_eq!(std::mem::size_of::<TriVertex>(), 32);
+        let colour = [0.0, 0.3337, 1.0, 1.75];
+        for (page, wrap, x, y) in [(0, false, 0, 0), (7, true, 4095, 4095), (13, false, 2050, 1), (21, true, 1, 4094)] {
+            let src = AtlasRect { page, x, y, w: 4095, h: 3 };
+            let v = TriVertex { pos: [0.0; 2], uv: [0.0; 2], source: TriVertex::source(src, wrap), mul: TriVertex::colour(colour) };
+            let (rect, in_group, wraps, mul) = unpacked(&v);
+            assert_eq!((rect, in_group, wraps), ([x, y, 4095, 3], page % GROUP as u16, wrap));
+            for (a, b) in mul.iter().zip(colour) {
+                assert!((a - b).abs() < 0.0001, "{a} for {b}");
+            }
+        }
+        // out of range: as near as it goes
+        assert_eq!(TriVertex::colour([-1.0, 9.0, 0.0, 1.0]), [0, 65535, 0, 8192]);
+    }
 }

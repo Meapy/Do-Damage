@@ -278,7 +278,8 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   (wrap `GPURenderPassEncoder.prototype.draw` to tell them apart), and take a CPU profile
   (`Profiler.start`; the wasm keeps its function names). What costs there is the bytes sent each frame
   (`writeBuffer` and wgpu's copy for it: 30% of the work in the Nexus's forest), not draw calls:
-  joining 168 into 46 saved nothing.
+  joining 168 into 46 saved nothing, a corner of 32 bytes instead of 56 saved 1.3 ms of 7.6. Try
+  WebGL2 too, with `navigator.gpu` hidden before the page loads.
 - **The camera's angle is saved** (`cameraAngle` in `settings.txt`): delete the line for the angle
   players start at (315 degrees). Models show their backs from the other side; sprites never do.
 - **A `--shot` that opens black** may be 1x1 pixels: the window had no size then (seen when a client
