@@ -273,8 +273,12 @@ Example, the Arena (portal in the shrine's floor north-west of the spawn; monste
   (`--disable-frame-rate-limit --disable-gpu-vsync`; it uses the real graphics card), wrapping
   `requestAnimationFrame` before the page loads to time each frame. `window.bskLogin` signs in but
   stops at the character list: click a card, or what you type goes in its search box and you time
-  the menu. Draw calls seem to cost far more there than on the desktop, so compare `draws` in a desktop
-  `--bench` too.
+  the menu. Separate runs differ by 20% with what else the PC does: for a small change, build a
+  throwaway client that switches it on and off every 128 frames and compare neighbouring stretches
+  (wrap `GPURenderPassEncoder.prototype.draw` to tell them apart), and take a CPU profile
+  (`Profiler.start`; the wasm keeps its function names). What costs there is the bytes sent each frame
+  (`writeBuffer` and wgpu's copy for it: 30% of the work in the Nexus's forest), not draw calls:
+  joining 168 into 46 saved nothing.
 - **The camera's angle is saved** (`cameraAngle` in `settings.txt`): delete the line for the angle
   players start at (315 degrees). Models show their backs from the other side; sprites never do.
 - **A `--shot` that opens black** may be 1x1 pixels: the window had no size then (seen when a client
