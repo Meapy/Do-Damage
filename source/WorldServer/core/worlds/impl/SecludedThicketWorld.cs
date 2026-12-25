@@ -120,13 +120,13 @@ namespace WorldServer.core.worlds.impl
         protected override void UpdateLogic(ref TickTime time)
         {
             base.UpdateLogic(ref time);
-            Step(_south, time, _doradoDead);
-            Step(_corridor, time, _xolotlDead);
+            StepDoor(_south, time, _doradoDead);
+            StepDoor(_corridor, time, _xolotlDead);
         }
 
         // ---- the doors -----------------------------------------------------------------------------
 
-        private void Step(Door door, TickTime time, bool over)
+        private void StepDoor(Door door, TickTime time, bool over)
         {
             if (!door.Armed)
                 return;

@@ -37,6 +37,9 @@ Release 2.7.9: the Crucible goes on to ten floors, with five new champions, the 
 ### Your vault
 - **Key & Pet Storage takes more:** what unlocks the way to a dungeon now goes in with your keys: the Vial of Pure Darkness, Oryx's incantations (the Inferno's and Elysium's among them) and the Sword, Shield and Helmet Runes. It holds as many of each as it does of each key, and "Store all" takes them too.
 
+### Game
+- **Ghosts shake off what killed them:** a player lingering at their grave kept every effect they died with, such as Slowed or Paralyzed, until it ran out, and for good if it never does. They're all cleared as the ghost rises.
+
 ## Details
 
 ### The Crucible's floors VI to X
@@ -113,6 +116,14 @@ Release 2.7.9: the Crucible goes on to ten floors, with five new champions, the 
 - What and why: asked for by the owner. A consumable whose effect is `ChangeObject` (it opens a locked portal, or lights a monument) now counts as a key, next to those that make a portal. In `KeyPetStore.KindOf` and the client's `keypets.rs` `half_of`, which must agree; `KeyPetStorage.cs` says so when it refuses something else.
 - World server and client redeploy; nobody is disconnected. With only one side new, these items just can't be stored or aren't shown. No Redis changes: they're kept in `keyPets.<account>` like any key.
 
+### Every build warning fixed
+- What and why: asked for by the owner. The servers built with 10 warnings, the server tests with 3 more, and each GitHub run warned that its actions use Node.js 20. The Rust client, desktop and browser, had none.
+- One was a bug: `Player.ArenaPowers.cs` had its own `RemoveCondition`, which hid `Entity`'s for all of `Player` and worked by giving the effect for 0 ms. A ghost refuses every effect, so `Player.Grave.cs` cleared nothing (since 2.7.3). It's gone; `Entity`'s takes an effect off at once.
+- The rest change nothing: unused angles in `BehaviorDb.cs`, a check that was never true in `SkuldArena.cs`, a needless `new` in `NexusMerchant.cs`, a missing one in `Command.Duat.cs`, and two methods renamed so they don't hide `World`'s (`DraconisWorld.IdHere`, `SecludedThicketWorld.StepDoor`).
+- Tests: `GoldStoreTests.CreditsRacingEachOtherPayOnce` ran its 16 credits one after another; they do race now, and still pay once.
+- GitHub: checkout v5, setup-python v6, setup-dotnet v5, upload-artifact v6, download-artifact v7, build-push-action v7 and setup-buildx-action v4, the first of each on Node.js 24.
+- World server redeploys; nobody is disconnected. No Redis data.
+
 ## Checks
 
 - The Crucible: a whole climb on an isolated stack, floor I to X, walking every way up and ending in victory (champions beaten with admin commands), then all five new fights with sound on, no errors in the world server's log. All server tests (1,040) and client tests pass, the browser client compiles, the wiki was built. Every sound the client names has its file, and every floor its music (tests).
@@ -129,3 +140,4 @@ Release 2.7.9: the Crucible goes on to ten floors, with five new champions, the 
 - The Elder dungeons' shots, floors and walls: compared one by one with the last commit, only looks changed, the same in both copies; all 1,041 server tests and the client tests pass (new ones cover the mosaics, the lamplight, the flowing pictures and a shot's `<Body>` and `<Glow>`), the browser client compiles, the site and the wiki build, and rerunning `make_elder.py` reproduces the files. In game on a test server: the rooms round the way in of all 19 Elder dungeons, most with their boss firing, at 240 to 760 frames a second, no errors in the world log. The wall tops were then darkened and the Void's floor dimmed, so walls and shots stand out, and seven of the dungeons looked at again. After everything was calmed, nine of the dungeons were looked at once more. Most shots, and rooms further in, were judged from their drawings. Not measured: how it runs on a slow PC or in the browser.
 - The pass: all 1,041 server tests and 228 client tests pass, the site, the wiki and the browser client build. In game: five auras (Snowfall only as code and drawing), Frostfall's three skins and the Phoenix with their effects; the strikes, and the other seven skins' softened sparks, weren't looked at in game.
 - The Nexus's scenery in 3D: compared object by object with the last commit, only the model tags are new, the same in both copies, and the regenerated maps are unchanged. All 1,041 server tests and the client tests pass (a new one covers how a copy's model, turn and picture are picked), the browser client compiles, the wiki builds. In game on two test servers, the everyday maps and the Christmas ones: the forest, the spawn, the village, the Arena court, the vault and a level 4 guild hall. Frame rate at 1080p in the densest forest: on the desktop about 330, as with the flat pictures (335); in the browser (Edge) about 135 against 165, until the corners were packed: swapping the two formats every 128 frames in one session, 6.3 ms a frame against 7.6 (158 fps against 131), and 32 against 36 with the processor slowed to a quarter, so about as quick as the flat pictures were. No clear difference on the snowed-in map on the desktop. Thinning the trees by 10 to 40% made no clear difference in the browser, nor did joining their draws (168 calls down to 46, 0.2 ms a frame slower, so left out). After the packing, screenshots of the forest and the village match the client before it but for what moves (shades within 2 of 255), and it runs on WebGPU and WebGL2. Not checked: Oryx's Chamber at Christmas, the sky bar's stools and telescope from its own floor, and how fast it runs on a phone or in Safari.
+- The warnings: the servers, the server tests and the Rust client (desktop and browser) build with none, and all 1,041 server tests pass. Not checked: a ghost losing its effects in game, and the newer GitHub actions, which first run on this pull request (the deploy's own on the merge).

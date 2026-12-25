@@ -65,13 +65,13 @@ jobs:
             echo "ref=$HEAD_SHA" >> "$GITHUB_OUTPUT"
             echo "label=pull request #$NUMBER" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ steps.what.outputs.ref }}
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: "8.0.x"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Set up the deploy (secrets)
@@ -102,20 +102,20 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: client-rs
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Build the client
         env:
           ACCOUNT: ${{ vars.TESTING_CLIENT_ACCOUNT || 'http://play.dodmg.com:8080' }}
         run: python tools/build_client_rs.py --account "$ACCOUNT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Do-Damage-testing-${{ github.event.pull_request.number && format('pr{0}', github.event.pull_request.number) || format('run{0}', github.run_number) }}
           path: build/client-rs/native

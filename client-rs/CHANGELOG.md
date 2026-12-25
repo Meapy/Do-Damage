@@ -47,6 +47,9 @@ details). Add to a group's line when a change adds to it, rather than adding ano
 ### Your vault
 - **Key & Pet Storage takes more:** Vials of Pure Darkness, Oryx's incantations (the Inferno's and Elysium's among them) and the Sword, Shield and Helmet Runes now go in with your keys.
 
+### Game
+- **Ghosts shake off what killed them:** lingering at your grave, you no longer stay slowed, paralyzed or under any other effect you died with.
+
 ## 2.7.8 (2026-12-23)
 
 ### Your vault

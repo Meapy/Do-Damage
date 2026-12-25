@@ -16,10 +16,6 @@ namespace WorldServer.logic
     {
         private static readonly Logger Log = LogManager.GetCurrentClassLogger();
 
-        private static float _rightAngle = 0;
-        private static float _leftAngle = 180;
-        private static float _upAngle = -90;
-        private static float _downAngle = 90;
         public GameServer GameServer { get; private set; }
 
         private static int _initializing;

@@ -373,8 +373,8 @@ namespace Tests
             Assert.Equal(128, scroll.SlotType);
             Assert.Equal("Unwilling", scroll.RelicPower);
             Assert.Equal(6, scroll.BagType);
-            Assert.True(a.Defined.Contains(data.IdToObjectType["Unwilling Shade Summon"]));
-            Assert.True(a.Defined.Contains(data.IdToObjectType["Unwilling Thrall"]));
+            Assert.Contains(data.IdToObjectType["Unwilling Shade Summon"], a.Defined);
+            Assert.Contains(data.IdToObjectType["Unwilling Thrall"], a.Defined);
             Assert.Contains(a.Loot["Elder ic Esben the Unwilling"], d => d.Item == "Scroll of the Unwilling");
             Assert.DoesNotContain(a.Loot["ic Esben the Unwilling"], d => d.Item == "Scroll of the Unwilling");
             Assert.Contains(a.Loot["Empowered Elder ic Esben the Unwilling"], d => d.Item == "Scroll of the Unwilling" && d.Probabilty >= 0.015);

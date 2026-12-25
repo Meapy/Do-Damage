@@ -1043,6 +1043,9 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   "N tiles". The format is in source/AGENTS.md, "Content". The wiki's gear cards show the same
   rows, keywords and powers, and tag Oryx's top gear Enthroned as the game does. Client and
   website only: the world server reads none of this text.
+- **A ghost's effects are cleared** (2026-12-25, 2.7.9; `Player.ArenaPowers.cs`): `Player` had a
+  `RemoveCondition` of its own that a ghost refused, so it kept what it died with (Slowed,
+  Paralyzed). `Entity`'s is the only one now.
 - **A ghost earns nothing after its death** (2026-12-09, 2.7.3; `DamageCounter.Death`,
   `Client.Save`): a kill near a ghost at its grave no longer gives it experience, fame, assists,
   quest or quest book progress, and a ghost moving on doesn't save its dead character again (the

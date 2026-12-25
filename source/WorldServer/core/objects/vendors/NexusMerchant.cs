@@ -104,7 +104,7 @@ namespace WorldServer.core.objects.vendors
             PurchaseItem(player, item);
         }
 
-        protected new BuyResult ValidateCustomer(Player player, Item item)
+        protected BuyResult ValidateCustomer(Player player, Item item)
         {
             if (World is TestWorld)
                 return BuyResult.IsTestMap;

@@ -219,7 +219,7 @@ namespace WorldServer.core.resurrection
             foreach (var e in world.StaticObjects.Values.ToList())
             {
                 int ex = (int)e.X, ey = (int)e.Y;
-                if (e is Enemy || ex < nx0 || ex > nx1 || ey < ny0 || ey > ny1 || InOld(ex, ey) || OnOld(ex, ey))
+                if (ex < nx0 || ex > nx1 || ey < ny0 || ey > ny1 || InOld(ex, ey) || OnOld(ex, ey))
                     continue;
                 var tree = e;
                 var i = trees++;

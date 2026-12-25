@@ -159,12 +159,6 @@ namespace WorldServer.core.objects
             }
         }
 
-        private void RemoveCondition(ConditionEffectIndex c)
-        {
-            if (HasConditionEffect(c))
-                ApplyConditionEffect(c, 0);
-        }
-
         private void EndArenaPower(ArenaPower p)
         {
             if (!_arenaPowers.Remove(p))
