@@ -1724,10 +1724,10 @@
    "h": 48
   },
   {
-   "name": "elderShots32x32",
-   "file": "kabam/rotmg/assets/custom/images/ElderShots32x32.png",
-   "w": 32,
-   "h": 32
+   "name": "elderShots48x48",
+   "file": "kabam/rotmg/assets/custom/images/ElderShots48x48.png",
+   "w": 48,
+   "h": 48
   },
   {
    "name": "elderTiles16x16",

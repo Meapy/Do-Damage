@@ -4,6 +4,7 @@ Realm 2's (tools/realm2/drawn/shots.py) and those below. As there, a shape says 
 sharp flies straight, round comes in rings, a wide crescent sweeps. A shot that was one colour among several
 of its dungeon keeps it, so that a pattern is read as it was."""
 import math
+import zlib
 
 import numpy as np
 from PIL import Image
@@ -71,16 +72,43 @@ def boomerang(f, mat, trim=None, eye=None):
 
 
 def dagger(f, mat, hilt=GOLD, grip=LEATHER, trail=None, curve=0.0):
-    """A knife, point first."""
+    """A knife, point first: a long blade with a groove down it, a guard wider than the hand."""
     g = cell()
-    if trail:
-        streaks(g, f, trail, 2, 5, 5, 3)
-    g.part(g.limb([(2, 16), (10, 16)], 3.4, smooth=False), grip, "round", bias=.3)
-    g.part(g.ell(2.4, 16, 2.2), hilt, "round", bias=.4)
-    g.part(g.poly([(11, 10.6), (21, 10 - curve), (31.8, 16 - curve * .6), (21, 21 + curve * .2), (11, 20.6)]), mat, "flat", bias=.8)
-    g.part(g.poly([(11, 16), (22, 16 - curve * .5), (31.8, 16 - curve * .6), (21, 21 + curve * .2), (11, 20.6)]), mat, "flat", bias=-1, line=False, shadow=False)
-    g.part(g.poly([(8.6, 8.4), (12, 8.8), (12, 23), (8.6, 23.4)]), hilt, "bevel", bevel=1.3, bias=.3)
-    g.stroke([(14, 12.4), (21 + f * 2, 12.6)], "#ffffff", smooth=False)
+    c = curve
+    g.part(g.limb([(2.4, 16), (9, 16)], 3, smooth=False), grip, "round", bias=.3)
+    for x in (4.6, 6.8):
+        g.crease([(x, 14), (x + .8, 18)], -2, smooth=False)
+    g.part(g.ell(1.8, 16, 2), hilt, "round", bias=.5)
+    up = [(10, 12.6), (17, 11.6 - c * .5), (24, 11.4 - c * .9), (31.9, 16 - c * .9)]
+    low = [(24, 19.4 - c * .1), (17, 20 + c * .2), (10, 19.4)]
+    g.part(g.poly(up + low), mat, "flat", bias=1.1)
+    g.part(g.poly([(10, 16), (18, 16 - c * .2), (25, 15.8 - c * .55), (31.9, 16 - c * .9)] + low), mat, "flat", bias=-.9, line=False, shadow=False)
+    g.crease([(12, 16), (18, 16 - c * .2), (25, 15.6 - c * .5)], -2, smooth=False)
+    g.stroke([(12, 13), (17, 12.6 - c * .5), (25, 12.8 - c * .85)], "#ffffff", smooth=False)
+    g.part(g.poly([(8, 7.4), (10.6, 6.6), (12, 12), (12, 20), (10.6, 25.4), (8, 24.6), (9.2, 16)]), hilt, "bevel", bevel=1.2, bias=.4)
+    g.part(g.ell(10.2, 16, 1.7), trail and FIRE or hilt, "round", bias=1.2)
+    return g.image()
+
+
+def shard(f, mat, deep=None, w=6.4, x0=4, wings=True, glow="#ffffff"):
+    """A long crystal lying along its flight, cut in facets, a light running through it."""
+    g = cell()
+    deep = deep or mat
+    if wings:
+        for a in (-130, -50):
+            P = along(11, 16, a)
+            q = 12.4 + (f == 1)
+            g.part(g.poly([P(0, -2.6), P(q * .7, -2), P(q, 0), P(q * .7, 2), P(0, 2.6)]), deep, "bevel", bevel=1.4, bias=.3)
+    up = [(x0, 15), (x0 + 6, 16 - w), (21, 16 - w * .92), (31.9, 16)]
+    low = [(21, 16 + w * .92), (x0 + 6, 16 + w), (x0, 17)]
+    g.part(g.poly(up + low), mat, "flat", bias=.4)
+    for pts, b in (([(x0 + 6, 16 - w), (14, 16 - w * .97), (17, 14.4), (10, 14)], 1.5), ([(14, 16 - w * .97), (21, 16 - w * .92), (24, 14.6), (17, 14.4)], .7), ([(21, 16 - w * .92), (31.9, 16), (24, 14.6)], 1.9),
+                   ([(x0, 16), (10, 14), (17, 14.4), (16, 17.8), (9, 17.6)], -.1), ([(17, 14.4), (24, 14.6), (31.9, 16), (23, 17.4), (16, 17.8)], .9),
+                   ([(x0, 17), (9, 17.6), (12, 16 + w), (x0 + 6, 16 + w)], -.9), ([(9, 17.6), (16, 17.8), (20, 16 + w * .93), (12, 16 + w)], -.5), ([(16, 17.8), (23, 17.4), (31.9, 16), (21, 16 + w * .92), (20, 16 + w * .93)], -1.2)):
+        g.part(g.poly(pts) & g.poly(up + low), mat, "flat", bias=b, line=False, shadow=False)
+    g.stroke([(9, 16 - w + 1.4), (15 + f, 16 - w + 1.3)], glow, smooth=False)
+    g.stroke([(18, 15.5), (29, 15.5)], glow, smooth=False)
+    g.dots([((8, 13, 18)[f], 16), ((9, 14, 19)[f], 16)], glow)
     return g.image()
 
 
@@ -445,6 +473,7 @@ HEAVY = (boulder, page, spinner, cloud, orbit, ring, shield)
 def _(fn, *a, **kw):
     def draw(f):
         return fn(f, *a, **kw)
+    draw.form, draw.args = fn.__name__, a
     draw.ghosts = GHOSTS.get(fn, 0)
     draw.time = .12 if fn in HEAVY else .08
     return draw
@@ -630,3 +659,40 @@ def raised(img):
     out = np.where((lum < .16)[..., None], np.array(SHROUD[1], float), out)
     a[..., :3] = np.where((a[..., 3] > 0)[..., None], np.round(out / 4) * 4, 0)
     return Image.fromarray(np.clip(a, 0, 255).astype("uint8"), "RGBA")
+
+
+NAMES = {id(v): k for k, v in list(globals().items()) if isinstance(v, list) and len(v) == 6}
+
+
+def look_of(theme, stock):
+    """What `charge` puts round a dungeon's shot: its form's wake in the colours of its first material that
+    burns or shines, and that dungeon's bits, or the material's own."""
+    from .charge import BITS, Look, OWN, seen
+    spec = THEMES[theme][stock]
+    draw, spin = spec[1], len(spec) > 2
+    form, args = getattr(draw, "form", draw.__name__), getattr(draw, "args", ())
+    mats = [a for a in args if id(a) in NAMES]
+    # a skull's fire, a lance's head: the wake is its fire's where it has one, and its own light where not
+    lit = WAKES.get(spec[0]) or (mats[1] if form in ("skullshot", "cross") and len(mats) > 1 else mats[-1] if form == "masks" else mats[0] if mats else None)
+    if form == "boulder" and len(args) > 1 and args[1]:
+        form = "lantern"        # it's alight inside: it burns as one does
+        lit = lit if lit is not mats[0] else {"MARBLE": GOLD, "STONE": SKY, "IRON": FIRE}.get(NAMES[id(mats[0])], FIRE)
+    if lit is None:
+        lit = seen(draw(0))
+    if form in ("lance", "arrow", "dagger", "shard", "slash", "orb", "bolt", "star") and lit in (INKY, STONE, IRON, WOOD, SLATE) and len(mats) > 1:
+        lit = mats[1] if mats[1] not in (INKY, STONE, IRON, WOOD, SLATE, LEATHER) else lit
+    kind = OWN.get(NAMES.get(id(lit)), BITS[theme])
+    if kind == "drip" and form not in ("drop", "bolt", "tentacle", "fang", "wave", "spiral", "beam", "cloud", "page", "orb", "shard"):
+        kind = BITS[theme]
+    if form in ("beachball", "beam", "bubble"):
+        kind = {"bubble": "bubble"}.get(form)
+    return Look(form, lit, kind, spin, zlib.crc32(spec[0].encode()))
+
+
+# wakes of their own
+WAKES = {"Grapeshot": FIRE, "Cursed Doubloon": GOLD, "Boarding Cutlass": SKY, "Flying Coffin": VIOLET, "Troll's Club": MOSS, "Viper Fang": TOXIC, "Emerald Fang": TOXIC, "Amber Fang": ORANGE, "Ivory Fang": SKY, "Petrifying Glare": TOXIC}
+
+
+def soul_bolt_look():
+    from .charge import Look
+    return Look("skullshot", SOUL, "soul", False, 7)

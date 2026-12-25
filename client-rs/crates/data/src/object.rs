@@ -115,6 +115,46 @@ pub struct Trail {
     pub life: i32,
 }
 
+impl Trail {
+    fn of(xml: &Element) -> Option<Trail> {
+        xml.child("ParticleTrail").map(|t| {
+            let color = crate::xml::as3_int(t.text.trim()) as u32 & 0xFF_FFFF;
+            Trail {
+                color: if color == 0 { 0xFF00FF } else { color },
+                intensity: t.attr_number("intensity", 1.0).clamp(0.05, 4.0),
+                life: t.attr_int("lifetimeMS", 600).clamp(50, 3000),
+            }
+        })
+    }
+}
+
+/// What a shot's look is besides its picture (the Elder dungeons' shots: tools/elder/shots.py).
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct ShotLook {
+    /// `<Body w="32" back="8"/>`: only so many pixels of its picture's width are the shot, the rest
+    /// its wake, so its `Size` is measured by them; and the shot's middle, where it hits, is
+    /// `back` pixels ahead of the picture's.
+    pub body: Option<(i32, i32)>,
+    /// `<Glow size="1.2" strength="0.4">0xff8030</Glow>`: the light it throws on the floor under it:
+    /// its colour, how wide next to the shot's body and how strong.
+    pub glow: Option<(u32, f32, f32)>,
+    /// `<ParticleTrail>` on the look: the sparks every such shot leaves, whoever fires it.
+    pub trail: Option<Trail>,
+}
+
+impl ShotLook {
+    fn of(xml: &Element) -> ShotLook {
+        ShotLook {
+            body: xml.child("Body").map(|b| (b.attr_int("w", 32).clamp(1, 256), b.attr_int("back", 0).clamp(-128, 128))),
+            glow: xml.child("Glow").map(|g| {
+                let color = crate::xml::as3_int(g.text.trim()) as u32 & 0xFF_FFFF;
+                (color, g.attr_number("size", 1.0).clamp(0.1, 6.0) as f32, g.attr_number("strength", 0.4).clamp(0.0, 1.0) as f32)
+            }),
+            trail: Trail::of(xml),
+        }
+    }
+}
+
 impl ProjectileDesc {
     /// How far along its path it is `elapsed` ms after it was fired, at `speed_mul` times its speed
     /// (`ProjectileDesc.Distance` on the server).
@@ -164,14 +204,7 @@ impl ProjectileDesc {
             acceleration_delay: xml.number("AccelerationDelay", 0.0),
             speed_clamp: xml.number("SpeedClamp", 0.0),
             harmless: xml.has("Harmless"),
-            trail: xml.child("ParticleTrail").map(|t| {
-                let color = crate::xml::as3_int(t.text.trim()) as u32 & 0xFF_FFFF;
-                Trail {
-                    color: if color == 0 { 0xFF00FF } else { color },
-                    intensity: t.attr_number("intensity", 1.0).clamp(0.05, 4.0),
-                    life: t.attr_int("lifetimeMS", 600).clamp(50, 3000),
-                }
-            }),
+            trail: Trail::of(xml),
         }
     }
 }
@@ -224,6 +257,8 @@ pub struct ObjectDesc {
     pub heading: Option<i32>,
     /// `<Afterimage>`: a shot's look leaves this many copies of itself fading behind it in flight.
     pub afterimages: i32,
+    /// A shot's look, besides its picture.
+    pub shot: ShotLook,
     pub dont_face_movement: bool,
     pub min_size: i32,
     pub max_size: i32,
@@ -416,6 +451,7 @@ impl ObjectDesc {
             detail: xml.number("Detail", 1.0).max(0.1) as f32,
             heading: xml.child("Heading").map(|h| crate::xml::as3_int(&h.text)),
             afterimages: xml.int("Afterimage", 0).clamp(0, 6),
+            shot: ShotLook::of(xml),
             dont_face_movement: xml.has("DontFaceMovement"),
             min_size,
             max_size,
@@ -444,5 +480,23 @@ pub(crate) fn display_name(display_id: Option<&str>, id: Option<&str>) -> String
     match display_id {
         Some(d) if !(d.starts_with('{') && d.ends_with('}')) => d.to_owned(),
         _ => id.or(display_id).unwrap_or("").to_owned(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_shot_look_has_a_body_and_a_glow() {
+        let look = |s: &str| {
+            let doc = roxmltree::Document::parse(s).unwrap();
+            ShotLook::of(&Element::from_node(doc.root_element()))
+        };
+        let all = look(r#"<Object><Body w="32" back="8"/><Glow size="1.1" strength="0.5">0xFF8000</Glow><ParticleTrail intensity="0.2" lifetimeMS="300">0x00FF00</ParticleTrail></Object>"#);
+        assert_eq!((all.body, all.glow), (Some((32, 8)), Some((0xFF8000, 1.1, 0.5))));
+        assert!(all.trail.is_some());
+        let plain = look("<Object/>");
+        assert!(plain.body.is_none() && plain.glow.is_none() && plain.trail.is_none());
     }
 }

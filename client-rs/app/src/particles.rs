@@ -1135,8 +1135,16 @@ impl Particles {
         }
         self.floor = world.my_z();
         let mut due = Vec::new();
+        // a look's own sparks thin out when the air is full of shots
+        let crowd = (150.0 / world.projectiles.len().max(1) as f64).min(1.0);
         for p in &world.projectiles {
-            let Some(trail) = world.projectile_desc(p, data).and_then(|d| d.trail) else { continue };
+            let Some(desc) = world.projectile_desc(p, data) else { continue };
+            let look = || {
+                let t = p.look.or_else(|| data.object_ids.get(&desc.object_id).copied())?;
+                let trail = data.objects.get(&t)?.shot.trail?;
+                Some(bsk_data::Trail { intensity: trail.intensity * crowd, ..trail })
+            };
+            let Some(trail) = desc.trail.or_else(look) else { continue };
             let ally = !p.damages_players && Some(p.owner_id) != world.me;
             if (ally && self.others <= 0.0) || (world.pet_shot(p, data) && (self.hide_pets || self.pet_shots == crate::options::PetShots::Hidden)) {
                 continue;

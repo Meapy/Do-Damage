@@ -15,7 +15,7 @@ pub mod xml;
 pub use animation::{shot_frame, AnimationData, Animations};
 pub use ground::{Animate, AnimateKind, Ground};
 pub use model::{Model, ModelFace};
-pub use object::{EffectProps, ObjectClass, ObjectDesc, ParticleDesc, ProjectileDesc};
+pub use object::{EffectProps, ObjectClass, ObjectDesc, ParticleDesc, ProjectileDesc, ShotLook, Trail};
 pub use texture::{TextureData, TextureRef};
 
 use bsk_assets::{AssetSource, Manifest};

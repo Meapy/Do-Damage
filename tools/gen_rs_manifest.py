@@ -162,7 +162,7 @@ RS_ONLY_SETS = [
     # what the Elder bosses change to in their fights (tools/elder/looks.py)
     ("elderStates48x48", "kabam/rotmg/assets/custom/images/ElderStates48x48.png", 48, 48),
     ("elderThings48x48", "kabam/rotmg/assets/custom/images/ElderThings48x48.png", 48, 48),
-    ("elderShots32x32", "kabam/rotmg/assets/custom/images/ElderShots32x32.png", 32, 32),
+    ("elderShots48x48", "kabam/rotmg/assets/custom/images/ElderShots48x48.png", 48, 48),
     ("elderTiles16x16", "kabam/rotmg/assets/custom/images/ElderTiles16x16.png", 16, 16),
     # Realm 2's grounds, scenery, walls, key and portal (tools/build_realm2.py)
     ("realm2Env8x8", "kabam/rotmg/assets/custom/images/Realm2Env8x8.png", 8, 8),

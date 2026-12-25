@@ -2160,9 +2160,11 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   raised, and their fights' states from their own 16x16 pictures (`looks.py`: `RAISABLE` and `OTHERS` name
   each one's painter, `originals.json` its pictures; `drawn/lift.py` makes a pose twice as fine and lights
   it, `drawn/bosses.py` adds its eyes, fire and strike; all-new 80x80 drawings were turned down as too far
-  from the bosses players know), a shot for each stock shot of each dungeon at 32x32 (`shots.py`,
-  `drawn/shots.py` `THEMES`, `raised()` for the Necromantic one, `custom/ElderShots.xml`), and their floors
-  and walls at 16x16 (`tiles.py`, `drawn/tiles.py` `FLOORS`, `WALLS`). Each script draws its sheet and points
+  from the bosses players know), a shot for each stock shot of each dungeon (`shots.py`,
+  `drawn/shots.py` `THEMES`, `raised()` for the Necromantic one, `custom/ElderShots.xml`: 32x32 in a 48x48 cell,
+  with the wake `drawn/charge.py` draws round it), and their floors and walls at 16x16 a square (`tiles.py`;
+  `drawn/floors.py` `FLOORS`: pictures up to eight squares wide on `ground.py`'s toolkit; `drawn/walls.py`
+  `WALLS`: looks, frames and the time each is up). Each script draws its sheet and points
   the XML at it; `make_elder.py` and `build_resurrection.py` run them last. A new Elder monster goes in
   `dungeons.json`, and a stock shot its dungeon doesn't have yet in `THEMES` (the build stops and says so).
   The smaller monsters, traps and scenery are `monsters.py`'s, made the same way from their own 8x8 and 16x16
@@ -2555,6 +2557,12 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
     position), `<Lit/>` (bright on a darkened floor), `<Animation>` and `<Afterimage>` on a shot's object
     (it plays its frames, and leaves fading copies of itself), `<Restless/>` (a character that moves while standing). Older clients
     draw all of it plainly.
+  - **And for the Elder dungeons:** on a ground, `<Mosaic w h run="true"/>` with one `<Texture>` (the rest follow
+    it in the sheet), also inside its `<Top>`; either may flow (`<Animate>`, `<TopAnimate>`) without a seam.
+    `<Light>r,g,b</Light>` multiplies its colours, and `<TopOnGround/>` draws its `<Top>` over a floor you walk on
+    (a floor that hurts always has it). On a shot's object, `<Body>` (how big the shot is in its picture, the
+    rest being its wake), `<Glow>` and `<ParticleTrail>`, whoever fires it. A wall plays its `<Animation>`, the
+    stock torches' and candles' too.
   - **What the champions sound like:** `tools/crucible/boss_sound.py [name]` writes each champion's
     music (`web/music/crucible_<name>.mp3`), sounds and wordless voice (`web/sfx/crucible/`) from
     `sound_<name>.py` and `boss_voice.py`, all with the instruments in `synth.py` (needs numpy, scipy

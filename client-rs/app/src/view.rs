@@ -787,6 +787,8 @@ struct Chunk {
 /// deck's corners on the screen.
 struct TopDraw {
     base: Option<(bsk_render::AtlasRect, bsk_data::AnimateKind, f64, f64)>,
+    /// Which part of the base's picture is this square's.
+    part: crate::ground::Part,
     overlay: Option<bsk_render::AtlasRect>,
     quad: Quad,
     corners: Option<[[f32; 2]; 4]>,
@@ -801,10 +803,13 @@ impl TopDraw {
     fn draw(&self, renderer: &mut Renderer, rect: bsk_render::AtlasRect, scroll: Option<(f64, f64)>) {
         match (self.corners, scroll) {
             (Some(c), _) => {
-                renderer.triangle(rect, [c[0], c[1], c[2]], [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0]], self.tint);
-                renderer.triangle(rect, [c[0], c[2], c[3]], [[0.0, 0.0], [1.0, 1.0], [0.0, 1.0]], self.tint);
+                // (only its own picture is cut up: a blended corner is all this square's)
+                let part = if scroll.is_some() { self.part } else { crate::ground::Part::WHOLE };
+                let uv = |u: f64, v: f64| [(part.at[0] + u * part.size[0]) as f32, (part.at[1] + v * part.size[1]) as f32];
+                renderer.triangle(rect, [c[0], c[1], c[2]], [uv(0.0, 0.0), uv(1.0, 0.0), uv(1.0, 1.0)], self.tint);
+                renderer.triangle(rect, [c[0], c[2], c[3]], [uv(0.0, 0.0), uv(1.0, 1.0), uv(0.0, 1.0)], self.tint);
             }
-            (None, Some((ox, oy))) => crate::ground::draw_scrolled(renderer, rect, self.quad, ox, oy, self.tint),
+            (None, Some((ox, oy))) => crate::ground::draw_scrolled(renderer, rect, self.part, self.quad, ox, oy, self.tint),
             (None, None) => renderer.sprite(rect, self.quad, self.tint),
         }
     }
@@ -1097,7 +1102,7 @@ fn floors(scene: &Scene, renderer: &mut Renderer, ground: &mut Ground, x0: i32, 
                         Some(u) => {
                             let Some(g) = data.grounds.get(&u) else { continue };
                             let Some(rect) = crate::ground::plain(data, scene.sprites, u, t.x, t.y) else { continue };
-                            crate::ground::TileLayers { base: Some((rect, g.animate.kind, g.animate.dx, g.animate.dy)), overlay: None, roof: None, film: None, sink: 0 }
+                            crate::ground::TileLayers { base: Some((rect, g.animate.kind, g.animate.dx, g.animate.dy)), base_part: crate::ground::Part::WHOLE, film_part: crate::ground::Part::WHOLE, light: g.light, overlay: None, roof: None, film: None, sink: 0 }
                         }
                         None => {
                             let Some(layers) = ground.layers_on(world, data, scene.sprites, renderer, level, t.x, t.y) else { continue };
@@ -1111,7 +1116,7 @@ fn floors(scene: &Scene, renderer: &mut Renderer, ground: &mut Ground, x0: i32, 
                     });
                     let tint = Tint { mul: [lit, lit, lit, alpha(keep(t.solid, t.s))], add: [0.0; 3] };
                     let raised = t.s - level as f64 * floor_h;
-                    tops[level as usize].push(TopDraw { base: layers.base, overlay: layers.overlay, quad, corners, tint, raised });
+                    tops[level as usize].push(TopDraw { base: layers.base, part: layers.base_part, overlay: layers.overlay, quad, corners, tint: if layers.base.is_some() { lamplit(tint, layers.light) } else { tint }, raised });
                 }
                 for e in &chunk.edges {
                     let (a, b) = (e.a, e.b);
@@ -1464,13 +1469,20 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
                 let quad = Quad { origin, x_axis: [ex[0] as f32, ex[1] as f32], y_axis: [ey[0] as f32, ey[1] as f32] };
                 if let Some((rect, kind, dx, dy)) = layers.base {
                     let (ox, oy) = crate::ground::scroll(kind, dx, dy, scene.time);
-                    crate::ground::draw_scrolled(renderer, rect, quad, ox, oy, tint);
+                    crate::ground::draw_scrolled(renderer, rect, layers.base_part, quad, ox, oy, lamplit(tint, layers.light));
                 }
                 if let Some(rect) = layers.overlay {
                     overlays.push((rect, quad, tint));
                 }
                 if let Some(film) = layers.film {
-                    films.push((film, quad));
+                    if layers.film_part == crate::ground::Part::WHOLE {
+                        films.push((film, layers.film_part, quad));
+                    } else {
+                        // a flowing mosaic's (the crust on the lava): under the shore's corners
+                        let (rect, kind, dx, dy) = film;
+                        let (ox, oy) = crate::ground::scroll(kind, dx, dy, scene.time);
+                        crate::ground::draw_scrolled(renderer, rect, layers.film_part, quad, ox, oy, tint);
+                    }
                 }
                 if let Some(roof) = layers.roof {
                     roofs.push((roof, cam.quad([x, y, 1.0], [x + 1.0, y, 1.0], [x, y + 1.0, 1.0])));
@@ -1480,14 +1492,23 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
         for (rect, quad, tint) in overlays {
             renderer.sprite(rect, quad, tint);
         }
-        for ((rect, kind, dx, dy), quad) in films {
+        for ((rect, kind, dx, dy), part, quad) in films {
             let (ox, oy) = crate::ground::scroll(kind, dx, dy, scene.time);
-            crate::ground::draw_scrolled(renderer, rect, quad, ox, oy, Tint::NONE);
+            crate::ground::draw_scrolled(renderer, rect, part, quad, ox, oy, Tint::NONE);
         }
         crate::prof::mark("v.ground");
         }
         // the ground marks (the bosses' telegraphs, the Black Between's gear) on this floor's ground
         scene.particles.draw_marks(&cam, renderer, level);
+        if !scene.particles.disabled {
+            for (_, item) in &items {
+                if let Item::Projectile(p) = item {
+                    if item_level(item) == level {
+                        shot_light(scene, renderer, redrawer, p);
+                    }
+                }
+            }
+        }
         let here = |item: &Item| item_level(item) == level && !sky_under(item);
         for (_, item) in items.iter().filter(|(_, i)| under(i) && here(i)) {
             match item {
@@ -1575,7 +1596,7 @@ pub fn draw(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, gro
     }
     for ((rect, kind, dx, dy), quad) in roofs {
         let (ox, oy) = crate::ground::scroll(kind, dx, dy, scene.time);
-        crate::ground::draw_scrolled(renderer, rect, quad, ox, oy, Tint::NONE);
+        crate::ground::draw_scrolled(renderer, rect, crate::ground::Part::WHOLE, quad, ox, oy, Tint::NONE);
     }
     // under see-through floors drawn over us, ourselves again over them, faint, so we're never
     // lost under them (inside a tower, under the bar)
@@ -2285,6 +2306,42 @@ fn draw_turret_head(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redra
     renderer.sprite(sprite.rect, quad, tint);
 }
 
+/// A tile's tint with a lamp's light on it (`Ground::light`).
+fn lamplit(mut tint: Tint, light: Option<[f32; 3]>) -> Tint {
+    if let Some(light) = light {
+        for (c, l) in light.iter().enumerate() {
+            tint.mul[c] *= l;
+        }
+    }
+    tint
+}
+
+/// A shot's `<Size>`, or whoever fired it's.
+fn shot_size(scene: &Scene, p: &Projectile, desc: &bsk_data::ProjectileDesc) -> i32 {
+    if desc.size > 0 {
+        desc.size
+    } else {
+        scene.data.objects.get(&p.container_type).map_or(100, |c| c.xml.int("Size", 100))
+    }
+}
+
+/// The light a shot throws on the floor under it (its look's `<Glow>`), flickering a little; none
+/// from a pet's or another player's, which are drawn faint.
+fn shot_light(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redrawer, p: &Projectile) {
+    if !p.damages_players {
+        return;
+    }
+    let Some(desc) = scene.world.projectile_desc(p, scene.data) else { return };
+    let look = p.look.or_else(|| scene.data.object_ids.get(&desc.object_id).copied());
+    let Some((color, wide, strong)) = look.and_then(|t| scene.data.objects.get(&t)).and_then(|d| d.shot.glow) else { return };
+    let Some(light) = redrawer.shadow(renderer) else { return };
+    let flicker = 1.0 + 0.1 * ((scene.time.wrapping_add(p.bullet_id.wrapping_mul(271)) as f64) / 70.0).sin() as f32;
+    // the shot is 40 of a tile's 50 pixels across at a Size of 100
+    let r = scene.camera.scale as f32 * 0.8 * shot_size(scene, p, desc) as f32 / 100.0 * wide * flicker;
+    let [x, y] = scene.camera.to_screen(p.x, p.y, p.z + p.floor);
+    renderer.sprite(light, Quad::rect(x - r, y - r, 2.0 * r, 2.0 * r), Tint::color(color, strong * flicker));
+}
+
 /// `Projectile.draw` with projOutline (the AIR client's default): the outlined texture centred
 /// on the projectile (half a tile up), turned the way it's moving (plus the object's
 /// AngleCorrection, and its spin if it has a Rotation).
@@ -2295,16 +2352,14 @@ fn draw_projectile(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redraw
     let Some(look_desc) = look.and_then(|t| scene.data.objects.get(&t)) else {
         return;
     };
+    let mut size = shot_size(scene, p, desc);
     // the frame of its own animation, if it has one (the upper Crucible's shots crackle as they fly)
     let texture = bsk_data::shot_frame(&look_desc.animations, scene.time, p.bullet_id).unwrap_or(&look_desc.texture);
     let Some(src) = scene.texture_src(texture, p.bullet_id) else { return };
-    let mut size = if desc.size > 0 {
-        desc.size
-    } else {
-        scene.data.objects.get(&p.container_type).map_or(100, |c| c.xml.int("Size", 100))
-    };
-    if src.w >= 16 {
-        size = (size as f64 / (src.w as f64 / 8.0)) as i32;
+    // (its wake, round the shot itself, doesn't count)
+    let (body, back) = look_desc.shot.body.unwrap_or((src.w as i32, 0));
+    if body >= 16 {
+        size = (size as f64 / (body as f64 / 8.0)) as i32;
     }
     // Pets' shots (a boss pet's are its boss's) smaller and see-through, as the options say:
     // never as solid as a monster's, so they don't hide the fight or pass for a danger.
@@ -2322,9 +2377,12 @@ fn draw_projectile(scene: &Scene, renderer: &mut Renderer, redrawer: &mut Redraw
     let spin = if look_desc.rotation == 0.0 { 0.0 } else { scene.time as f64 / look_desc.rotation };
     let angle = p.heading - cam.angle + look_desc.angle_correction + spin;
     let k = (cam.scale / TILE_PX) as f32;
+    // how far the picture's middle trails the shot's, on the screen
+    let behind = back as f32 * size as f32 / 100.0 * 5.0 * k;
+    let (bx, by) = (angle.cos() as f32 * behind, angle.sin() as f32 * behind);
     let mut at = |x: f64, y: f64, tint: Tint| {
         let [px, py] = cam.to_screen(x, y, p.z + p.floor);
-        let quad = Quad::rotated(px, py, sprite.w as f32 * k, sprite.h as f32 * k, angle as f32);
+        let quad = Quad::rotated(px - bx, py - by, sprite.w as f32 * k, sprite.h as f32 * k, angle as f32);
         renderer.sprite(sprite.rect, quad, tint);
     };
     // the copies fading behind it, the furthest first: only a look, the shot itself is what hits
@@ -2536,7 +2594,9 @@ fn draw_wall(scene: &Scene, renderer: &mut Renderer, obj: &GameObj, desc: &Objec
     let (xi, yi) = (obj.x.floor(), obj.y.floor());
     // on stacked floors, up on its floor
     let z = if scene.world.levels.is_some() { obj.z } else { 0.0 };
-    let side = scene.texture_src(&desc.texture, obj.id).and_then(|s| scene.sprites.atlas(s));
+    // the frame of its <Animation> that plays, if one does: a torch on it burning
+    let face = obj.anim_frame.and_then(|(a, f)| desc.animations.get(a)?.frames.get(f)).map_or(&desc.texture, |f| &f.texture);
+    let side = scene.texture_src(face, obj.id).and_then(|s| scene.sprites.atlas(s));
     let top = desc
         .top
         .as_ref()

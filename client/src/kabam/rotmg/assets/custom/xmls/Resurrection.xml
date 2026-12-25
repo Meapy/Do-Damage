@@ -22,12 +22,15 @@
 	</Object>
 	<Object type="0x8C01" id="Necromantic Soul Bolt">
 		<Class>Projectile</Class>
-		<Texture><File>elderShots32x32</File><Index>0</Index></Texture>
+		<Texture><File>elderShots48x48</File><Index>0</Index></Texture>
 		<Animation prob="1.0">
-			<Frame time="0.08"><Texture><File>elderShots32x32</File><Index>0</Index></Texture></Frame>
-			<Frame time="0.08"><Texture><File>elderShots32x32</File><Index>1</Index></Texture></Frame>
-			<Frame time="0.08"><Texture><File>elderShots32x32</File><Index>2</Index></Texture></Frame>
+			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>0</Index></Texture></Frame>
+			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>1</Index></Texture></Frame>
+			<Frame time="0.08"><Texture><File>elderShots48x48</File><Index>2</Index></Texture></Frame>
 		</Animation>
+		<Body w="32" back="8" />
+		<Glow size="1.1" strength="0.50">0x45FFBF</Glow>
+		<ParticleTrail intensity="0.16" lifetimeMS="380">0x45FFBF</ParticleTrail>
 	</Object>
 	<Object type="0x8C02" id="Necromantic Ritual Soul">
 		<Class>GameObject</Class>

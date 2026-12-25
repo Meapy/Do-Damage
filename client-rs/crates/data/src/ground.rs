@@ -1,7 +1,7 @@
 //! Ground tiles (`GroundProperties.as`, `GroundLibrary.as`).
 
 use crate::object::display_name;
-use crate::texture::TextureData;
+use crate::texture::{TextureData, TextureRef};
 use crate::xml::Element;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -64,12 +64,36 @@ pub struct Ground {
     /// `<Mosaic w="4" h="4"/>`: its pictures are one, cut into tiles row by row, laid over the
     /// ground by position (the upper Crucible's floors), not picked at random.
     pub mosaic: Option<(i32, i32)>,
+    /// The same of its `<Top>` (`<Top>…<Mosaic w="4" h="4"/></Top>`).
+    pub top_mosaic: Option<(i32, i32)>,
     /// `<Lit/>`: it gives its own light: the dark that falls on a floor (the Stormspire's Blackout)
     /// leaves it bright.
     pub lit: bool,
+    /// `<Light>r,g,b</Light>`: a lamp shines on it, its picture this many times as bright in each
+    /// colour (the Elder dungeons' floors round a brazier, each the plain floor's own picture).
+    pub light: Option<[f32; 3]>,
     /// `<Color>`: the minimap colour, if given (otherwise the texture's most common colour).
     pub color: Option<u32>,
     pub xml: Element,
+}
+
+fn mosaic(xml: &Element) -> Option<(i32, i32)> {
+    xml.child("Mosaic").map(|m| (m.attr_int("w", 1).max(1), m.attr_int("h", 1).max(1)))
+}
+
+/// A ground's pictures, or its Top's. A `<Mosaic … run="true"/>` names only the first: the rest
+/// follow it in its sheet.
+fn texture(xml: &Element) -> TextureData {
+    let first = TextureData::from_xml(xml);
+    let run = xml.child("Mosaic").is_some_and(|m| m.attr("run") == Some("true"));
+    match (&first.main, mosaic(xml)) {
+        (TextureRef::Image { set, index }, Some((w, h))) if run => {
+            let nth = |i: u32| TextureData { main: TextureRef::Image { set: set.clone(), index: index + i }, ..first.clone() };
+            let all = (0..(w * h).min(256) as u32).map(nth).collect();
+            TextureData { main: TextureRef::Random(all), ..first }
+        }
+        _ => first,
+    }
 }
 
 impl Ground {
@@ -80,7 +104,7 @@ impl Ground {
             tile_type: xml.attr_int("type", 0) as u16,
             id: xml.attr("id").unwrap_or("").to_owned(),
             display_id: display_name(xml.text_of("DisplayId"), xml.attr("id")),
-            texture: TextureData::from_xml(xml),
+            texture: texture(xml),
             no_walk: xml.has("NoWalk"),
             min_damage: xml.int("MinDamage", 0),
             max_damage: xml.int("MaxDamage", 0),
@@ -101,11 +125,16 @@ impl Ground {
             edge,
             same_type_edge_mode: xml.has("SameTypeEdgeMode"),
             top: xml.child("Top").map(|t| {
-                (TextureData::from_xml(t), xml.child("TopAnimate").map(Animate::from_xml).unwrap_or_default())
+                (texture(t), xml.child("TopAnimate").map(Animate::from_xml).unwrap_or_default())
             }),
             top_on_ground: xml.has("Top") && !xml.has("Roof") && (xml.has("TopOnGround") || xml.int("MaxDamage", 0) > 0),
-            mosaic: xml.child("Mosaic").map(|m| (m.attr_int("w", 1).max(1), m.attr_int("h", 1).max(1))),
+            mosaic: mosaic(xml),
+            top_mosaic: xml.child("Top").and_then(mosaic),
             lit: xml.has("Lit"),
+            light: xml.text_of("Light").and_then(|t| {
+                let mut v = t.split(',').map(|n| n.trim().parse::<f32>().ok().filter(|n| (0.0..=4.0).contains(n)));
+                Some([v.next()??, v.next()??, v.next()??])
+            }),
             color: xml.child("Color").map(|c| crate::xml::as3_int(&c.text) as u32),
             xml: xml.clone(),
         }
@@ -137,6 +166,35 @@ mod tests {
         let doc = roxmltree::Document::parse(r#"<Ground type="0x1" id="a"><Mosaic w="4" h="2"/></Ground>"#).unwrap();
         let g = super::Ground::from_xml(&crate::xml::Element::from_node(doc.root_element()));
         assert_eq!([g.picture(0, 0), g.picture(3, 0), g.picture(4, 1), g.picture(5, 3)], [0, 3, 4, 5]);
+        assert_eq!(g.top_mosaic, None);
+        let doc = roxmltree::Document::parse(r#"<Ground type="0x1" id="a"><Top><Mosaic w="4" h="2"/></Top></Ground>"#).unwrap();
+        let g = super::Ground::from_xml(&crate::xml::Element::from_node(doc.root_element()));
+        assert_eq!((g.mosaic, g.top_mosaic), (None, Some((4, 2))));
+    }
+
+    #[test]
+    fn a_mosaic_may_name_its_first_picture_only() {
+        let doc = roxmltree::Document::parse(
+            r#"<Ground type="0x1" id="a"><Texture><File>f</File><Index>0x10</Index></Texture><Mosaic w="3" h="2" run="true"/></Ground>"#,
+        )
+        .unwrap();
+        let g = super::Ground::from_xml(&crate::xml::Element::from_node(doc.root_element()));
+        let index = |i: i32| match &g.texture.pick(i).main {
+            crate::texture::TextureRef::Image { index, .. } => *index,
+            _ => u32::MAX,
+        };
+        assert_eq!([index(0), index(2), index(5)], [16, 18, 21]);
+    }
+
+    #[test]
+    fn a_floor_may_be_lit_by_a_lamp() {
+        let light = |s: &str| {
+            let doc = roxmltree::Document::parse(s).unwrap();
+            super::Ground::from_xml(&crate::xml::Element::from_node(doc.root_element())).light
+        };
+        assert_eq!(light(r#"<Ground type="0x1" id="a"><Light>1.2, 1.1,0.9</Light></Ground>"#), Some([1.2, 1.1, 0.9]));
+        assert_eq!(light(r#"<Ground type="0x1" id="a"><Light>bright</Light></Ground>"#), None);
+        assert_eq!(light(r#"<Ground type="0x1" id="a"/>"#), None);
     }
 
     #[test]

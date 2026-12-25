@@ -16,11 +16,34 @@ const OUTER: usize = 3;
 const INNER_P1: usize = 4;
 const INNER_P2: usize = 5;
 
+/// The part of a picture a square shows: its corner and size, of the whole picture's 0 to 1. All
+/// of it, but for a flowing mosaic, whose pictures are one that runs on under every square.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Part {
+    pub at: [f64; 2],
+    pub size: [f64; 2],
+}
+
+impl Part {
+    pub const WHOLE: Part = Part { at: [0.0, 0.0], size: [1.0, 1.0] };
+
+    /// Square (x, y)'s of a picture `w` by `h` squares big.
+    fn of((w, h): (i32, i32), x: i32, y: i32) -> Part {
+        let (fw, fh) = (w as f64, h as f64);
+        Part { at: [x.rem_euclid(w) as f64 / fw, y.rem_euclid(h) as f64 / fh], size: [1.0 / fw, 1.0 / fh] }
+    }
+}
+
 /// What to draw for one square.
 #[derive(Clone, Copy)]
 pub struct TileLayers {
     /// The tile's own texture (scrolling if animated), unless the blended image replaces it.
     pub base: Option<(AtlasRect, AnimateKind, f64, f64)>,
+    /// Which part of `base`'s picture, and of `film`'s, this square shows.
+    pub base_part: Part,
+    pub film_part: Part,
+    /// The lamplight on it (`Ground::light`); the blended image has its own in it.
+    pub light: Option<[f32; 3]>,
     /// The blended corners, over the base.
     pub overlay: Option<AtlasRect>,
     /// A `<Roof/>` ground's `<Top>`, drawn a tile up over whoever walks under it (the Woodland
@@ -37,10 +60,14 @@ pub struct TileLayers {
 pub struct Ground {
     /// Per quadrant (0..4): the six mask sets, each a list of 4×4 alpha images.
     masks: Option<Vec<[Vec<RgbaImage>; 6]>>,
-    cache: rustc_hash::FxHashMap<([u16; 9], bool), Option<AtlasRect>>,
-    composites: rustc_hash::FxHashMap<[u16; 4], Option<AtlasRect>>,
-    /// Edged tiles by (type, which of the eight neighbours need no edge).
-    edges: rustc_hash::FxHashMap<(u16, u8), Option<AtlasRect>>,
+    /// Blended tiles by the nine types, whether over the tile's own picture, and which picture
+    /// each mosaic among them shows there (0 for the rest).
+    cache: rustc_hash::FxHashMap<([u16; 9], bool, [u8; 9]), Option<AtlasRect>>,
+    composites: rustc_hash::FxHashMap<([u16; 4], [u8; 4]), Option<AtlasRect>>,
+    /// Edged tiles by (type, which of the eight neighbours need no edge, a mosaic's picture).
+    edges: rustc_hash::FxHashMap<(u16, u8, u8), Option<AtlasRect>>,
+    /// The flowing mosaics' pictures (a ground's own, or its Top's: true) put together as one.
+    flows: rustc_hash::FxHashMap<(u16, bool), Option<AtlasRect>>,
     /// Each square's layers once worked out (outer None: not yet), a list per floor (one on a
     /// flat map), for the World `world_id`, up to `log_seen` of its tile log and `layers_seen`
     /// of its floors (`World::layers_gen`). A square is worked out again when it or a neighbour
@@ -108,13 +135,28 @@ fn rotate(img: &RgbaImage, turns: i32) -> RgbaImage {
     })
 }
 
-fn texture0(data: &GameData, sprites: &Sprites, tile: u16) -> Option<RgbaImage> {
-    // GroundLibrary.getBitmapData(type): texture 0, even for random textures.
+/// Which of its pictures a ground lends the squares it's blended into or edged at (x, y):
+/// texture 0, even for random textures (`GroundLibrary.getBitmapData(type)`), but a mosaic's own
+/// one there, so that its pattern runs on to the seam.
+fn picture_at(data: &GameData, tile: u16, x: i32, y: i32) -> u8 {
+    data.grounds.get(&tile).filter(|g| g.mosaic.is_some()).map_or(0, |g| g.picture(x, y).clamp(0, 255) as u8)
+}
+
+/// A ground's `picture_at`, as its lamp lights it.
+fn lit_texture(data: &GameData, sprites: &Sprites, tile: u16, picture: u8) -> Option<RgbaImage> {
     let ground = data.grounds.get(&tile)?;
-    match &ground.texture.pick(0).main {
+    let mut img = match &ground.texture.pick(picture as i32).main {
         TextureRef::Image { set, index } => sprites.tile_src(set, *index).map(|r| sprites.pixels(r)),
         _ => None,
+    }?;
+    if let Some(light) = ground.light {
+        for p in img.pixels_mut() {
+            for (c, l) in light.iter().enumerate() {
+                p[c] = (p[c] as f32 * l).round().min(255.0) as u8;
+            }
+        }
     }
+    Some(img)
 }
 
 /// `TextureData.getTexture(0)` of a ground's Edge, Corner or InnerCorner.
@@ -257,7 +299,13 @@ impl Ground {
         let tile = world.tile(x, y)?;
         let ground = data.grounds.get(&tile)?;
         let animated = ground.animate.kind != AnimateKind::None;
-        let base_rect = texture_rect(sprites, &ground.texture, ground.picture(x, y));
+        let mut base_rect = texture_rect(sprites, &ground.texture, ground.picture(x, y));
+        let (mut base_part, mut film_part) = (Part::WHOLE, Part::WHOLE);
+        if let Some(size) = ground.mosaic.filter(|_| animated) {
+            if let Some(whole) = self.flow(sprites, renderer, (tile, false), &ground.texture, size) {
+                (base_rect, base_part) = (Some(whole), Part::of(size, x, y));
+            }
+        }
         // TileRedrawer.redraw: composite, else edges, else blending.
         let overlay = if tile == COMPOSITE {
             self.composite(world, data, sprites, renderer, x, y)
@@ -276,10 +324,31 @@ impl Ground {
             base_rect.map(|r| (r, AnimateKind::None, 0.0, 0.0))
         };
         let top = ground.top.as_ref().and_then(|(tex, a)| {
+            if let Some(size) = ground.top_mosaic {
+                if let Some(whole) = self.flow(sprites, renderer, (tile, true), tex, size) {
+                    film_part = Part::of(size, x, y);
+                    return Some((whole, a.kind, a.dx, a.dy));
+                }
+            }
             texture_rect(sprites, tex, bsk_data::ground::tile_hash(x, y)).map(|r| (r, a.kind, a.dx, a.dy))
         });
         let (roof, film) = (top.filter(|_| ground.xml.has("Roof")), top.filter(|_| ground.top_on_ground));
-        Some(TileLayers { base, overlay, roof, film, sink })
+        Some(TileLayers { base, base_part, film_part, light: ground.light, overlay, roof, film, sink })
+    }
+
+    /// A mosaic's pictures put together, so that it can flow on from square to square.
+    fn flow(&mut self, sprites: &Sprites, renderer: &mut Renderer, key: (u16, bool), tex: &TextureData, (w, h): (i32, i32)) -> Option<AtlasRect> {
+        *self.flows.entry(key).or_insert_with(|| {
+            let mut out: Option<RgbaImage> = None;
+            for i in 0..w * h {
+                let TextureRef::Image { set, index } = &tex.pick(i).main else { return None };
+                let piece = sprites.pixels(sprites.tile_src(set, *index)?);
+                let (pw, ph) = piece.dimensions();
+                let out = out.get_or_insert_with(|| RgbaImage::new(pw * w as u32, ph * h as u32));
+                image::imageops::replace(out, &piece, ((i % w) as u32 * pw) as i64, ((i / w) as u32 * ph) as i64);
+            }
+            renderer.add_image(&out?)
+        })
     }
 
     /// `getCompositeSig` and `buildComposite`: each quarter shows the neighbour beside it with
@@ -305,15 +374,16 @@ impl Ground {
             pick(p3, n3, p7, n7, (-1, 1)),
             pick(p5, n5, p7, n7, (1, 1)),
         ];
-        if let Some(cached) = self.composites.get(&sig) {
+        let shown = sig.map(|t| picture_at(data, t, x, y));
+        if let Some(cached) = self.composites.get(&(sig, shown)) {
             return *cached;
         }
         // Opaque black, as fine as the finest neighbour, with each neighbour's quarter copied in.
-        let fine = sig.iter().filter(|&&t| t != NONE).filter_map(|&t| texture0(data, sprites, t)).map(|t| t.width() / 8).max().unwrap_or(1).clamp(1, 4);
+        let fine = sig.iter().zip(shown).filter(|(&t, _)| t != NONE).filter_map(|(&t, p)| lit_texture(data, sprites, t, p)).map(|t| t.width() / 8).max().unwrap_or(1).clamp(1, 4);
         let mut out = RgbaImage::from_pixel(8 * fine, 8 * fine, image::Rgba([0, 0, 0, 255]));
         let half = 4 * fine;
         for (q, &t) in sig.iter().enumerate() {
-            let Some(tex) = (t != NONE).then(|| texture0(data, sprites, t)).flatten() else { continue };
+            let Some(tex) = (t != NONE).then(|| lit_texture(data, sprites, t, shown[q])).flatten() else { continue };
             let tex = finer(tex, fine);
             let (px, py) = ((q as u32 % 2) * half, (q as u32 / 2) * half);
             for yy in py..py + half {
@@ -324,7 +394,7 @@ impl Ground {
             }
         }
         let result = renderer.add_image(&out);
-        self.composites.insert(sig, result);
+        self.composites.insert((sig, shown), result);
         result
     }
 
@@ -356,18 +426,19 @@ impl Ground {
         }
         // Pack the eight neighbours into a byte for the cache.
         let key = ((bits & 0b1111) | ((bits >> 1) & 0b1111_0000)) as u8;
-        if let Some(cached) = self.edges.get(&(tile, key)) {
+        let picture = picture_at(data, tile, x, y);
+        if let Some(cached) = self.edges.get(&(tile, key, picture)) {
             return *cached;
         }
-        let result = self.draw_edges(data, sprites, tile, bits).and_then(|img| renderer.add_image(&img));
-        self.edges.insert((tile, key), result);
+        let result = self.draw_edges(data, sprites, tile, picture, bits).and_then(|img| renderer.add_image(&img));
+        self.edges.insert((tile, key, picture), result);
         result
     }
 
-    fn draw_edges(&mut self, data: &GameData, sprites: &Sprites, tile: u16, bits: u16) -> Option<RgbaImage> {
+    fn draw_edges(&mut self, data: &GameData, sprites: &Sprites, tile: u16, picture: u8, bits: u16) -> Option<RgbaImage> {
         let ground = data.grounds.get(&tile)?;
         let sig = |i: usize| bits & (1 << i) != 0;
-        let mut out = texture0(data, sprites, tile)?;
+        let mut out = lit_texture(data, sprites, tile, picture)?;
         // getEdges: the edge faces west (3), turned for north, east and south.
         let edge = image0(sprites, ground.edge.as_ref()?)?;
         let mut edges: [Option<RgbaImage>; 9] = Default::default();
@@ -437,15 +508,16 @@ impl Ground {
         if sig.iter().all(|&t| t == tile) {
             return None;
         }
-        if let Some(cached) = self.cache.get(&(sig, with_background)) {
+        let shown = sig.map(|t| picture_at(data, t, x, y));
+        if let Some(cached) = self.cache.get(&(sig, with_background, shown)) {
             return *cached;
         }
-        let result = self.build(data, sprites, &sig, with_background).and_then(|img| renderer.add_image(&img));
-        self.cache.insert((sig, with_background), result);
+        let result = self.build(data, sprites, &sig, &shown, with_background).and_then(|img| renderer.add_image(&img));
+        self.cache.insert((sig, with_background, shown), result);
         result
     }
 
-    fn build(&mut self, data: &GameData, sprites: &Sprites, sig: &[u16; 9], with_background: bool) -> Option<RgbaImage> {
+    fn build(&mut self, data: &GameData, sprites: &Sprites, sig: &[u16; 9], shown: &[u8; 9], with_background: bool) -> Option<RgbaImage> {
         let base = sig[4];
         let s = |i: usize| sig[i] != base;
         let mut redraw = [false; 4];
@@ -473,8 +545,8 @@ impl Ground {
             return None;
         }
         // as fine as the finest of the floors that meet here (8×8, or 16×16 as Realm 2's)
-        let fine = sig.iter().filter_map(|&t| texture0(data, sprites, t)).map(|t| t.width() / 8).max()?.clamp(1, 4);
-        let orig = finer(texture0(data, sprites, base)?, fine);
+        let fine = sig.iter().zip(shown).filter_map(|(&t, &p)| lit_texture(data, sprites, t, p)).map(|t| t.width() / 8).max()?.clamp(1, 4);
+        let orig = finer(lit_texture(data, sprites, base, shown[4])?, fine);
         let mut out = if with_background { orig } else { RgbaImage::new(orig.width(), orig.height()) };
         // Quadrant, its corner, and the neighbours (n0, n1, n2) around it.
         let quads = [(0, (0, 0), (3, 0, 1)), (1, (4, 0), (1, 2, 5)), (2, (0, 4), (7, 6, 3)), (3, (4, 4), (5, 8, 7))];
@@ -482,35 +554,36 @@ impl Ground {
         for (q, (px, py), (a, b, c)) in quads {
             if redraw[q] {
                 let pick = (seed.wrapping_add(q as u32 * 7919)) as usize;
-                self.redraw_rect(data, sprites, &mut out, q, px, py, base, sig[a], sig[b], sig[c], pick);
+                self.redraw_rect(data, sprites, &mut out, q, px, py, base, (sig[a], shown[a]), (sig[b], shown[b]), (sig[c], shown[c]), pick);
             }
         }
         Some(out)
     }
 
     #[allow(clippy::too_many_arguments)]
-    fn redraw_rect(&mut self, data: &GameData, sprites: &Sprites, out: &mut RgbaImage, q: usize, px: u32, py: u32, base: u16, n0: u16, n1: u16, n2: u16, pick: usize) {
+    fn redraw_rect(&mut self, data: &GameData, sprites: &Sprites, out: &mut RgbaImage, q: usize, px: u32, py: u32, base: u16, a: (u16, u8), b: (u16, u8), c: (u16, u8), pick: usize) {
+        let (n0, n2) = (a.0, c.0);
         let masks = self.masks(sprites)[q].clone();
         let choose = |kind: usize| masks[kind].get(pick % masks[kind].len().max(1)).cloned();
         let (blend, mask) = if base == n0 && base == n2 {
-            (n1, choose(OUTER))
+            (b, choose(OUTER))
         } else if base != n0 && base != n2 {
             if n0 != n2 {
-                if let (Some(t0), Some(m0)) = (texture0(data, sprites, n0), choose(INNER_P1)) {
+                if let (Some(t0), Some(m0)) = (lit_texture(data, sprites, a.0, a.1), choose(INNER_P1)) {
                     copy_masked(out, &t0, &m0, px, py);
                 }
-                if let (Some(t2), Some(m2)) = (texture0(data, sprites, n2), choose(INNER_P2)) {
+                if let (Some(t2), Some(m2)) = (lit_texture(data, sprites, c.0, c.1), choose(INNER_P2)) {
                     copy_masked(out, &t2, &m2, px, py);
                 }
                 return;
             }
-            (n0, choose(INNER))
+            (a, choose(INNER))
         } else if base != n0 {
-            (n0, choose(SIDE0))
+            (a, choose(SIDE0))
         } else {
-            (n2, choose(SIDE1))
+            (c, choose(SIDE1))
         };
-        if let (Some(tex), Some(mask)) = (texture0(data, sprites, blend), mask) {
+        if let (Some(tex), Some(mask)) = (lit_texture(data, sprites, blend.0, blend.1), mask) {
             copy_masked(out, &tex, &mask, px, py);
         }
     }
@@ -571,15 +644,10 @@ fn grown(q: Quad, px: f32) -> Quad {
 
 /// Draw a tile texture over `quad`, its texture shifted by (ox, oy) tiles and wrapping, as
 /// `SquareFace` does for animated ground. Up to four pieces.
-pub fn draw_scrolled(renderer: &mut Renderer, rect: AtlasRect, quad: Quad, ox: f64, oy: f64, tint: Tint) {
-    let ox = ox.rem_euclid(1.0) as f32;
-    let oy = oy.rem_euclid(1.0) as f32;
-    // Along each axis: (start, end) on the tile, and where that piece starts in the texture.
-    let spans = |o: f32| -> Vec<(f32, f32, f32)> {
-        if o == 0.0 { vec![(0.0, 1.0, 0.0)] } else { vec![(0.0, 1.0 - o, o), (1.0 - o, 1.0, 0.0)] }
-    };
-    for &(x0, x1, u0) in &spans(ox) {
-        for &(y0, y1, v0) in &spans(oy) {
+pub fn draw_scrolled(renderer: &mut Renderer, rect: AtlasRect, part: Part, quad: Quad, ox: f64, oy: f64, tint: Tint) {
+    let [tw, th] = part.size.map(|s| s as f32);
+    for (x0, x1, u0) in spans(part.at[0], part.size[0], ox).into_iter().flatten() {
+        for (y0, y1, v0) in spans(part.at[1], part.size[1], oy).into_iter().flatten() {
             let origin = [
                 quad.origin[0] + quad.x_axis[0] * x0 + quad.y_axis[0] * y0,
                 quad.origin[1] + quad.x_axis[1] * x0 + quad.y_axis[1] * y0,
@@ -589,9 +657,22 @@ pub fn draw_scrolled(renderer: &mut Renderer, rect: AtlasRect, quad: Quad, ox: f
                 x_axis: [quad.x_axis[0] * (x1 - x0), quad.x_axis[1] * (x1 - x0)],
                 y_axis: [quad.y_axis[0] * (y1 - y0), quad.y_axis[1] * (y1 - y0)],
             };
-            renderer.sprite_part(rect, [u0, v0, u0 + (x1 - x0), v0 + (y1 - y0)], grown(piece, 0.3), tint);
+            renderer.sprite_part(rect, [u0, v0, u0 + (x1 - x0) * tw, v0 + (y1 - y0) * th], grown(piece, 0.3), tint);
         }
     }
+}
+
+/// Along one axis of a square showing `size` of a picture from `at`, scrolled by `offset` squares:
+/// one piece, or two where the picture starts again. Each is (start, end) on the square, and where
+/// it starts in the picture.
+fn spans(at: f64, size: f64, offset: f64) -> [Option<(f32, f32, f32)>; 2] {
+    let u = (at + offset * size).rem_euclid(1.0);
+    // how far along the square the picture runs out
+    let end = (1.0 - u) / size;
+    if end >= 1.0 - 1e-6 {
+        return [Some((0.0, 1.0, u as f32)), None];
+    }
+    [Some((0.0, end as f32, u as f32)), Some((end as f32, 1.0, 0.0))]
 }
 
 /// `SquareFace.draw`'s texture offset for an animated tile at `time` ms.
@@ -616,6 +697,18 @@ mod tests {
         assert_eq!(rotate(&img, 1).get_pixel(3, 3)[3], 255);
         assert_eq!(rotate(&img, -1).get_pixel(0, 0)[3], 255);
         assert_eq!(rotate(&img, 2).get_pixel(0, 3)[3], 255);
+    }
+
+    #[test]
+    fn a_flowing_picture_runs_on() {
+        // a square's own picture, half a square along: its second half, then its first
+        assert_eq!(spans(0.0, 1.0, 0.5), [Some((0.0, 0.5, 0.5)), Some((0.5, 1.0, 0.0))]);
+        assert_eq!(spans(0.0, 1.0, 0.0), [Some((0.0, 1.0, 0.0)), None]);
+        // the last of a mosaic of four: on into the first
+        assert_eq!(spans(0.75, 0.25, 0.0), [Some((0.0, 1.0, 0.75)), None]);
+        assert_eq!(spans(0.75, 0.25, 0.5), [Some((0.0, 0.5, 0.875)), Some((0.5, 1.0, 0.0))]);
+        assert_eq!(spans(0.25, 0.25, -1.0), [Some((0.0, 1.0, 0.0)), None]);
+        assert_eq!(Part::of((4, 2), 5, -1), Part { at: [0.25, 0.5], size: [0.25, 0.5] });
     }
 
     #[test]
