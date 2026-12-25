@@ -143,7 +143,7 @@ def poses(look):
     if ims[0].width >= 7 * n:
         im, w = ims[0], ims[0].width // 7
         rows = [im.crop((x * w, 0, (x + (2 if x == 5 else 1)) * w, n)) for x in (0, 1, 2, 4, 5)]
-        if move and not any(q.getbbox() for q in rows[1:]):
+        if move and all(not q.getbbox() or q.tobytes() == rows[0].tobytes() for q in rows[1:]):      # one picture, said over
             return [(seated(rows[0], x == 4), move) for x in range(5)], n
         # some have no strike of their own
         return [(seated(q if q.getbbox() else rows[0], x == 4), None) for x, q in enumerate(rows)], n
