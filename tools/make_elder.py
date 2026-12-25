@@ -532,8 +532,9 @@ def build():
     sheet.write()
     types.save()
     # the bosses' own looks, the dungeons' shots, their floors and walls (tools/elder)
-    from elder import looks, shots, tiles
+    from elder import looks, monsters, shots, tiles
     looks.apply(("ElderObjects.xml",))
+    monsters.apply(("ElderObjects.xml",))
     shots.apply(("ElderObjects.xml",))
     tiles.build()
     return len(new_grounds), len(new_objects), len(sheet.sprites)

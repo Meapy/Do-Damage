@@ -213,5 +213,21 @@ mod tests {
             }
         }
         assert!(wrong.is_empty(), "{wrong:?}");
+        // every picture they name is in a sheet the client loads
+        fn files(e: &xml::Element, out: &mut Vec<String>) {
+            if e.name == "Texture" || e.name == "AnimatedTexture" {
+                out.extend(e.text_of("File").map(str::to_string));
+            }
+            e.children.iter().for_each(|c| files(c, out));
+        }
+        let sheets: std::collections::HashSet<&str> =
+            manifest.image_sets.iter().map(|s| s.name.as_str()).chain(manifest.animated_chars.iter().map(|c| c.name.as_str())).collect();
+        for o in data.objects.values() {
+            let mut named = Vec::new();
+            files(&o.xml, &mut named);
+            named.retain(|f| (f.starts_with("elder") || f.starts_with("raised")) && !sheets.contains(f.as_str()));
+            wrong.extend(named.iter().map(|f| format!("{}: {f}", o.id)));
+        }
+        assert!(wrong.is_empty(), "{wrong:?}");
     }
 }

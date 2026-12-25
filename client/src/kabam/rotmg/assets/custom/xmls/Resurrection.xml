@@ -5271,7 +5271,7 @@
 			<AnimatedTexture><File>raisedBosses80x80</File><Index>0x25</Index></AnimatedTexture>
 		</Portrait>
 		<AnimatedTexture><File>raisedBosses80x80</File><Index>0x25</Index></AnimatedTexture>
-		<Detail>1.667</Detail>
+		<Detail>2</Detail>
 		<Restless/>
 		<AltTexture id="1">
 			<Texture><File>elderStates80x80</File><Index>0x64</Index></Texture>

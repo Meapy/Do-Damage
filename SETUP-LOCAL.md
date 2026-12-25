@@ -2163,6 +2163,10 @@ The remotes `upstream` (HaloCelsius) and `aurusenth` share no history with `main
   and walls at 16x16 (`tiles.py`, `drawn/tiles.py` `FLOORS`, `WALLS`). Each script draws its sheet and points
   the XML at it; `make_elder.py` and `build_resurrection.py` run them last. A new Elder monster goes in
   `dungeons.json`, and a stock shot its dungeon doesn't have yet in `THEMES` (the build stops and says so).
+  The smaller monsters, traps and scenery are `monsters.py`'s: `drawn/mobs1.py` to `mobs5.py` each fill
+  `LOOKS` with `put(id without "Elder ", look, alts, old=the old picture's side, tall=how much taller)`, at
+  48x48, or 80x80 when the painter is marked `@large`; an id with no object, or an `AltTexture` with no
+  look, stops it. A new Elder monster needs an entry there, or it keeps the stock picture.
   `<Detail>` on an object says how many times finer its picture is than its `Size` counts on, so a boss whose
   behaviour or shots use its `Size` keeps it (`object.rs`, `view.rs`).
 - **Realm 2's monsters redrawn** (2026-12-24; `tools/realm2/drawn/`, `tools/build_realm2.py`,

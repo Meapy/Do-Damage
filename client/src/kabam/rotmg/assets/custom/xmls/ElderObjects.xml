@@ -33,10 +33,8 @@
 		<Group>Greater Demons</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>drChars16x16dMountains1</File>
-			<Index>0x00</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x52</Index></AnimatedTexture>
+		<Detail>2.609</Detail>
 		<HitSound>monster/greater_demons_hit</HitSound>
 		<DeathSound>monster/greater_demons_death</DeathSound>
 		<Size>100</Size>
@@ -59,15 +57,10 @@
 	<Object type="0xF188" id="Elder Captain Pinch">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>beachzoneChars16x16</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x72</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>beachzoneChars16x16</File>
-				<Index>1</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x73</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/crab_hit</HitSound>
 		<DeathSound>monster/crab_death</DeathSound>
@@ -99,10 +92,8 @@
 	<Object type="0xF189" id="Elder Coconut Monkey">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>beachzoneChars8x8</File>
-			<Index>3</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x7a</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<HitSound>monster/default_hit</HitSound>
 		<DeathSound>monster/default_death</DeathSound>
 		<Size>100</Size>
@@ -121,27 +112,17 @@
 	<Object type="0xF18A" id="Elder Conga Dancer">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>beachzoneChars8x8</File>
-			<Index>5</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x7c</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>beachzoneChars8x8</File>
-				<Index>6</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x7d</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>beachzoneChars8x8</File>
-				<Index>7</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x7e</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>beachzoneChars8x8</File>
-				<Index>8</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x7f</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/default_hit</HitSound>
 		<DeathSound>monster/default_death</DeathSound>
@@ -164,10 +145,9 @@
 	<Object type="0xF18B" id="Elder Flaming Tiki">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>beachzoneChars16x16</File>
-			<Index>4</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x75</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<HitSound>monster/default_hit</HitSound>
 		<DeathSound>monster/default_death</DeathSound>
 		<Size>100</Size>
@@ -189,10 +169,8 @@
 	<Object type="0xF18C" id="Elder Giant Beach Ball">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>beachzoneChars16x16</File>
-			<Index>5</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x76</Index></AnimatedTexture>
+		<Detail>2.857</Detail>
 		<HitSound>monster/default_hit</HitSound>
 		<DeathSound>monster/default_death</DeathSound>
 		<Size>130</Size>
@@ -209,10 +187,8 @@
 	<Object type="0xF18D" id="Elder Party Beach Ball">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>beachzoneChars16x16</File>
-			<Index>5</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x76</Index></AnimatedTexture>
+		<Detail>2.857</Detail>
 		<HitSound>monster/default_hit</HitSound>
 		<DeathSound>monster/default_death</DeathSound>
 		<Size>90</Size>
@@ -241,15 +217,10 @@
 	<Object type="0xF18E" id="Elder Party Crab">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>beachzoneChars8x8</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x77</Index></AnimatedTexture>
+		<Detail>4.615</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>beachzoneChars8x8</File>
-				<Index>1</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x78</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/crab_hit</HitSound>
 		<DeathSound>monster/crab_death</DeathSound>
@@ -279,10 +250,8 @@
 	<Object type="0xF18F" id="Elder Sunburnt Tourist">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>beachzoneChars8x8</File>
-			<Index>2</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x79</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<HitSound>monster/default_hit</HitSound>
 		<DeathSound>monster/default_death</DeathSound>
 		<Size>110</Size>
@@ -302,10 +271,9 @@
 	<Object type="0xF190" id="Elder Surfing Shark">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>beachzoneChars8x8</File>
-			<Index>4</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x7b</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
+		<Restless/>
 		<HitSound>monster/default_hit</HitSound>
 		<DeathSound>monster/default_death</DeathSound>
 		<Size>120</Size>
@@ -324,10 +292,8 @@
 	<Object type="0xF191" id="Elder The Big Kahuna">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>beachzoneChars16x16</File>
-			<Index>2</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x07</Index></AnimatedTexture>
+		<Detail>4.348</Detail>
 		<HitSound>monster/default_hit</HitSound>
 		<DeathSound>monster/default_death</DeathSound>
 		<Size>130</Size>
@@ -368,10 +334,8 @@
 	<Object type="0xF192" id="Elder Tiki Barkeep">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>beachzoneChars16x16</File>
-			<Index>3</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x74</Index></AnimatedTexture>
+		<Detail>2.857</Detail>
 		<HitSound>monster/default_hit</HitSound>
 		<DeathSound>monster/default_death</DeathSound>
 		<Size>120</Size>
@@ -516,21 +480,13 @@
 		<DisplayId>Elder Deadly Mushroom</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>lofiObj3</File>
-			<Index>0x311</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x29</Index></Texture>
+		<Detail>4.8</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lofiObj3</File>
-				<Index>0x312</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x2a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lofiObj3</File>
-				<Index>0x313</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x2b</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/slimes_hit</HitSound>
 		<DeathSound>monster/slimes_death</DeathSound>
@@ -567,10 +523,8 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>75</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x49</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
 		<Size>125</Size>
@@ -618,10 +572,8 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>83</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x3a</Index></AnimatedTexture>
+		<Detail>2.609</Detail>
 		<HitSound>monster/demons_hit</HitSound>
 		<DeathSound>monster/demons_death</DeathSound>
 		<Size>100</Size>
@@ -642,10 +594,8 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>85</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x3b</Index></AnimatedTexture>
+		<Detail>2.609</Detail>
 		<HitSound>monster/dwarf_god_hit</HitSound>
 		<DeathSound>monster/dwarf_god_death</DeathSound>
 		<Size>125</Size>
@@ -667,10 +617,8 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>84</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x3c</Index></AnimatedTexture>
+		<Detail>2.609</Detail>
 		<HitSound>monster/dragons_hit</HitSound>
 		<DeathSound>monster/dragons_death</DeathSound>
 		<Size>175</Size>
@@ -718,10 +666,8 @@
 	<Object type="0xF123" id="Elder Blue Zombie">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>66</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x37</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<Size>110</Size>
 		<ShadowSize>80</ShadowSize>
 		<HitSound>monster/abyss_demons_hit</HitSound>
@@ -743,15 +689,11 @@
 		<Enemy />
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>67</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x42</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>75</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x34</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.3">XMLEffect</Effect>
 		</AltTexture>
 		<HitSound>monster/beholder_hit</HitSound>
@@ -777,15 +719,11 @@
 	<Object type="0xF125" id="Elder Flying Flame Skull">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>75</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x34</Index></AnimatedTexture>
+		<Detail>3.158</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>75</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x34</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.3">XMLEffect</Effect>
 		</AltTexture>
 		<Size>110</Size>
@@ -913,10 +851,8 @@
 		<Group>Hallowrena</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>64</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x39</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<HitSound>monster/undead_hobbits_hit</HitSound>
 		<DeathSound>monster/goblins_hit</DeathSound>
 		<Size>100</Size>
@@ -937,10 +873,8 @@
 		<Enemy />
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>79</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x38</Index></AnimatedTexture>
+		<Detail>2.609</Detail>
 		<HitSound>monster/demons_hit</HitSound>
 		<DeathSound>monster/cyclops_death</DeathSound>
 		<Size>120</Size>
@@ -960,15 +894,10 @@
 		<Enemy />
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>77</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x35</Index></AnimatedTexture>
+		<Detail>2.609</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>78</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x36</Index></AnimatedTexture>
 		</AltTexture>
 		<Size>110</Size>
 		<ShadowSize>80</ShadowSize>
@@ -1136,10 +1065,9 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>68</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x43</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
+		<Restless/>
 		<HitSound>monster/ghosts_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
 		<Size>125</Size>
@@ -1164,21 +1092,14 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>74</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x44</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>lofiObj3</File>
-				<Index>0x30f</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x27</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lofiObj3</File>
-				<Index>0x310</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x28</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/ghost_god_death</DeathSound>
@@ -1241,10 +1162,9 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>86</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x3d</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<HitSound>monster/elves_hit</HitSound>
 		<DeathSound>monster/elves_death</DeathSound>
 		<Size>125</Size>
@@ -1266,15 +1186,10 @@
 		<DisplayId>Elder Fate</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>91</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x3e</Index></AnimatedTexture>
+		<Detail>2.609</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x97</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x3f</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/rocks_hit</HitSound>
 		<DeathSound>monster/rocks_death</DeathSound>
@@ -1296,15 +1211,10 @@
 		<DisplayId>Elder Glory</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>92</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x40</Index></AnimatedTexture>
+		<Detail>2.609</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x98</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x41</Index></AnimatedTexture>
 		</AltTexture>
 		<HitSound>monster/ogres_hit</HitSound>
 		<DeathSound>monster/ogres_death</DeathSound>
@@ -1373,10 +1283,9 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>78</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x4a</Index></AnimatedTexture>
+		<Detail>5</Detail>
+		<Restless/>
 		<HitSound>monster/sprites_hit</HitSound>
 		<DeathSound>monster/sprites_death</DeathSound>
 		<Size>75</Size>
@@ -1431,10 +1340,8 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>72</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x47</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<HitSound>monster/orcs_hit</HitSound>
 		<DeathSound>monster/orcs_death</DeathSound>
 		<Size>125</Size>
@@ -1462,10 +1369,8 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>73</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x48</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<HitSound>monster/pirates_hit</HitSound>
 		<DeathSound>monster/pirates_death</DeathSound>
 		<Size>150</Size>
@@ -1486,10 +1391,8 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>71</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x46</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<HitSound>monster/undead_dwarves_hit</HitSound>
 		<DeathSound>monster/undead_dwarves_death</DeathSound>
 		<Size>125</Size>
@@ -1510,10 +1413,8 @@
 		<Class>Character</Class>
 		<Group>Hallowrena</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>70</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x45</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<HitSound>monster/undead_dwarves_hit</HitSound>
 		<DeathSound>monster/undead_dwarves_death</DeathSound>
 		<Size>125</Size>
@@ -1543,33 +1444,19 @@
 		<Class>Character</Class>
 		<Enemy />
 		<HealthBarBoss />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>14</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x0d</Index></AnimatedTexture>
+		<Detail>4.545</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x0c</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x12</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x0d</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x13</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x0f</Index>
-			</Texture>
+			<AnimatedTexture><File>elderGreater80x80</File><Index>0x0e</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<Size>100</Size>
 		<DisplayId>Elder Argus</DisplayId>
@@ -1596,10 +1483,9 @@
 		<Class>Character</Class>
 		<Enemy />
 		<HealthBarBoss />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>24</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x94</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<Size>120</Size>
 		<DisplayId>Elder Balaam</DisplayId>
 		<MaxHitPoints>60000</MaxHitPoints>
@@ -1641,10 +1527,9 @@
 		<Class>Character</Class>
 		<Enemy />
 		<HealthBarBoss />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>25</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x94</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<Size>120</Size>
 		<DisplayId>Elder Balaam</DisplayId>
 		<MaxHitPoints>40000</MaxHitPoints>
@@ -1671,10 +1556,9 @@
 		<Class>Character</Class>
 		<Enemy />
 		<HealthBarBoss />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>26</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x94</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<Size>120</Size>
 		<DisplayId>Elder Balaam</DisplayId>
 		<MaxHitPoints>40000</MaxHitPoints>
@@ -1699,10 +1583,9 @@
 		<Class>Character</Class>
 		<Enemy />
 		<HealthBarBoss />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>27</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x94</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<Size>120</Size>
 		<DisplayId>Elder Balaam</DisplayId>
 		<MaxHitPoints>40000</MaxHitPoints>
@@ -1727,33 +1610,19 @@
 		<Class>Character</Class>
 		<Enemy />
 		<HealthBarBoss />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>15</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x0f</Index></AnimatedTexture>
+		<Detail>4.545</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x0c</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x12</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x0d</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x13</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x10</Index>
-			</Texture>
+			<AnimatedTexture><File>elderGreater80x80</File><Index>0x10</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<Size>100</Size>
 		<DisplayId>Elder Basaran</DisplayId>
@@ -1780,10 +1649,8 @@
 		<Class>Character</Class>
 		<Group>Cult Cultists</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>34</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x9a</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<DisplayId>Elder Follower of Valus</DisplayId>
 		<MaxHitPoints>10000</MaxHitPoints>
 		<Defense>40</Defense>
@@ -1805,10 +1672,8 @@
 		<Class>Character</Class>
 		<Group>Cult Cultists</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>18</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x97</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<DisplayId>Elder Follower of Basaran</DisplayId>
 		<MaxHitPoints>8000</MaxHitPoints>
 		<Defense>35</Defense>
@@ -1851,33 +1716,19 @@
 		<Class>Character</Class>
 		<Enemy />
 		<HealthBarBoss />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>17</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x13</Index></AnimatedTexture>
+		<Detail>4.545</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x0c</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x12</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x0d</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x13</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x12</Index>
-			</Texture>
+			<AnimatedTexture><File>elderGreater80x80</File><Index>0x14</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<Size>100</Size>
 		<DisplayId>Elder Dirge</DisplayId>
@@ -1903,10 +1754,9 @@
 	<Object type="0xF0BA" id="Elder LH Fire Demon">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>21</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x9c</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
+		<Restless/>
 		<DisplayId>Elder Fire Demon</DisplayId>
 		<MaxHitPoints>4500</MaxHitPoints>
 		<Defense>25</Defense>
@@ -1936,33 +1786,19 @@
 		<Class>Character</Class>
 		<Enemy />
 		<HealthBarBoss />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>16</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x11</Index></AnimatedTexture>
+		<Detail>4.545</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x0c</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x12</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x0d</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x13</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x11</Index>
-			</Texture>
+			<AnimatedTexture><File>elderGreater80x80</File><Index>0x12</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<Size>100</Size>
 		<DisplayId>Elder Gaius</DisplayId>
@@ -1989,10 +1825,8 @@
 		<Class>Character</Class>
 		<Group>Cult Cultists</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>35</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x9b</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<DisplayId>Elder Follower of Phaedra</DisplayId>
 		<MaxHitPoints>6500</MaxHitPoints>
 		<Defense>30</Defense>
@@ -2013,10 +1847,9 @@
 	<Object type="0xF0BD" id="Elder LH Ice Demon">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>22</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x9d</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
+		<Restless/>
 		<DisplayId>Elder Ice Demon</DisplayId>
 		<MaxHitPoints>4500</MaxHitPoints>
 		<Defense>25</Defense>
@@ -2037,10 +1870,9 @@
 	<Object type="0xF0BE" id="Elder LH Lightning Demon">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>23</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x9e</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
+		<Restless/>
 		<DisplayId>Elder Lightning Demon</DisplayId>
 		<MaxHitPoints>4500</MaxHitPoints>
 		<Defense>25</Defense>
@@ -2261,10 +2093,8 @@
 		<Class>Character</Class>
 		<Enemy />
 		<HealthBarBoss />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>23</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x15</Index></AnimatedTexture>
+		<Detail>4.167</Detail>
 		<Size>120</Size>
 		<DisplayId>Elder Molek</DisplayId>
 		<MaxHitPoints>120000</MaxHitPoints>
@@ -2304,36 +2134,9 @@
 	<Object type="0xF0C2" id="Elder LH Molek Flame">
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>summerNexusObjects16x16</File>
-			<Index>0x4f</Index>
-		</Texture>
-		<Animation prob="1.0" period="0.8">
-			<Frame time="0.2">
-				<Texture>
-					<File>summerNexusObjects16x16</File>
-					<Index>0x50</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>summerNexusObjects16x16</File>
-					<Index>0x51</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>summerNexusObjects16x16</File>
-					<Index>0x52</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>summerNexusObjects16x16</File>
-					<Index>0x4f</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x9f</Index></AnimatedTexture>
+		<Detail>3</Detail>
+		<Restless/>
 		<DisplayId>Elder Molek</DisplayId>
 		<Size>100</Size>
 		<Invincible />
@@ -2360,10 +2163,8 @@
 		<Class>Character</Class>
 		<Group>Cult Cultists</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>17</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x96</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<DisplayId>Elder Follower of Argus</DisplayId>
 		<MaxHitPoints>10000</MaxHitPoints>
 		<Defense>40</Defense>
@@ -2385,10 +2186,8 @@
 		<Class>Character</Class>
 		<Group>Cult Cultists</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>16</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x95</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<DisplayId>Elder Follower of Malus</DisplayId>
 		<MaxHitPoints>8000</MaxHitPoints>
 		<Defense>35</Defense>
@@ -2427,10 +2226,8 @@
 		<Class>Character</Class>
 		<Group>Cult Cultists</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>19</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x98</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<DisplayId>Elder Follower of Dirge</DisplayId>
 		<MaxHitPoints>6500</MaxHitPoints>
 		<Defense>30</Defense>
@@ -2453,10 +2250,8 @@
 		<Class>Character</Class>
 		<Group>Cult Cultists</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>20</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x99</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<DisplayId>Elder Follower of Gaius</DisplayId>
 		<MaxHitPoints>8000</MaxHitPoints>
 		<Defense>35</Defense>
@@ -2638,10 +2433,8 @@
 		<NoMiniMap />
 		<StasisImmune />
 		<Group>GhostShip Lamps</Group>
-		<Texture>
-			<File>lofiObj3</File>
-			<Index>0xad</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x8c</Index></AnimatedTexture>
+		<Detail>5</Detail>
 		<HitSound>monster/traps_hit</HitSound>
 		<DeathSound>spell/fire_nova</DeathSound>
 		<MaxHitPoints>7000</MaxHitPoints>
@@ -2657,10 +2450,9 @@
 		<Enemy />
 		<NoMiniMap />
 		<Group>GhostShip Lamps</Group>
-		<Texture>
-			<File>lofiObj3</File>
-			<Index>0xac</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x8b</Index></AnimatedTexture>
+		<Detail>5</Detail>
+		<Restless/>
 		<Invincible />
 		<MaxHitPoints>2000</MaxHitPoints>
 		<Projectile id="0">
@@ -2679,15 +2471,11 @@
 	<Object type="0xF149" id="Elder Ghost Pirate Sr">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>31</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x80</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars16x16rEncounters</File>
-				<Index>32</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters48x48</File><Index>0x81</Index></AnimatedTexture>
 			<Effect particle="SwirlingMist" cooldown="0.2">XMLEffect</Effect>
 		</AltTexture>
 		<NoMiniMap />
@@ -2709,16 +2497,8 @@
 	</Object>
 	<Object type="0xF017" id="Elder GhostShip Barrel">
 		<Class>GameObject</Class>
-		<RandomTexture>
-			<Texture>
-				<File>lofiObj3</File>
-				<Index>0x87</Index>
-			</Texture>
-			<Texture>
-				<File>lofiObj3</File>
-				<Index>0x88</Index>
-			</Texture>
-		</RandomTexture>
+		<RandomTexture><Texture><File>elderThings48x48</File><Index>0x11</Index></Texture><Texture><File>elderThings48x48</File><Index>0x12</Index></Texture></RandomTexture>
+		<Detail>5.455</Detail>
 		<Static />
 		<OccupySquare />
 		<HitSound>monster/wooden_walls_hit</HitSound>
@@ -2737,10 +2517,8 @@
 		<TrackLoot />
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/ghosts_death</DeathSound>
-		<Texture>
-			<File>d3LofiObjBigEmbed</File>
-			<Index>0x02</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x10</Index></Texture>
+		<Detail>2.857</Detail>
 		<MaxHitPoints>24000</MaxHitPoints>
 		<Defense>40</Defense>
 		<Size>100</Size>
@@ -2852,63 +2630,12 @@
 		<EventChestBoss />
 		<Invincible />
 		<Color>0x30BBFB</Color>
-		<Texture>
-			<File>lofiObjBig</File>
-			<Index>0xda</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x33</Index></AnimatedTexture>
+		<Detail>3.75</Detail>
+		<Restless/>
 		<Size>120</Size>
 		<Z>1.2</Z>
 		<ShadowSize>0</ShadowSize>
-		<Animation prob="1" period="1.8">
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObjBig</File>
-					<Index>0xda</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObjBig</File>
-					<Index>0xdb</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.4">
-				<Texture>
-					<File>lofiObjBig</File>
-					<Index>0xdc</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObjBig</File>
-					<Index>0xdb</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObjBig</File>
-					<Index>0xda</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObjBig</File>
-					<Index>0xd9</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.4">
-				<Texture>
-					<File>lofiObjBig</File>
-					<Index>0xdd</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObjBig</File>
-					<Index>0xd9</Index>
-				</Texture>
-			</Frame>
-		</Animation>
 		<XpBonus>2</XpBonus>
 	</Object>
 	<Object type="0xF03E" id="Elder NM Black Dragon Dead">
@@ -3038,15 +2765,10 @@
 		<DisplayId>Elder Obsidian Soul Shard</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>lofiObj3</File>
-			<Index>0x3ad</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x10</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars8x8rEncounters</File>
-				<Index>102</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x10</Index></AnimatedTexture>
 		</AltTexture>
 		<Size>150</Size>
 		<MaxHitPoints>8000</MaxHitPoints>
@@ -3066,41 +2788,11 @@
 		<Group>Dragon Souls</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>lofiObj3</File>
-			<Index>0x3a9</Index>
-		</Texture>
-		<Animation prob="1.0" period="0.8">
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x3a9</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x3c9</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x3ca</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x3cb</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x2e</Index></AnimatedTexture>
+		<Detail>3.158</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<Size>100</Size>
 		<ShadowSize>60</ShadowSize>
@@ -3214,10 +2906,8 @@
 		<DisplayId>Elder Azure Soul Shard</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars8x8dEncounters</File>
-			<Index>20</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x0d</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<Size>100</Size>
 		<MaxHitPoints>6000</MaxHitPoints>
 		<Defense>30</Defense>
@@ -3265,41 +2955,11 @@
 		<Group>Dragon Souls</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>lofiObj3</File>
-			<Index>0x3a6</Index>
-		</Texture>
-		<Animation prob="1.0" period="0.8">
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x3a6</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x3c0</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x3c1</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x3c2</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x1f</Index></AnimatedTexture>
+		<Detail>3.158</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<NoMiniMap />
 		<Size>100</Size>
@@ -3421,10 +3081,8 @@
 		<DisplayId>Elder Veridian Hatchling</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>101</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x0f</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<Size>100</Size>
 		<MaxHitPoints>6000</MaxHitPoints>
 		<Defense>30</Defense>
@@ -3473,41 +3131,11 @@
 		<Group>Dragon Souls</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>lofiObj3</File>
-			<Index>0x3a8</Index>
-		</Texture>
-		<Animation prob="1.0" period="0.8">
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x3a8</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x3c6</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x3c7</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x3c8</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x29</Index></AnimatedTexture>
+		<Detail>3.158</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<NoMiniMap />
 		<Size>100</Size>
@@ -3672,10 +3300,8 @@
 		<DisplayId>Elder Crimson Soul Shard</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars8x8dEncounters</File>
-			<Index>21</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x0e</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<Size>150</Size>
 		<MaxHitPoints>5000</MaxHitPoints>
 		<Exp>0</Exp>
@@ -3696,41 +3322,11 @@
 		<Group>Dragon Souls</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>lofiObj3</File>
-			<Index>0x3a7</Index>
-		</Texture>
-		<Animation prob="1.0" period="0.8">
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x3a7</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x3c3</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x3c4</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x3c5</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x24</Index></AnimatedTexture>
+		<Detail>3.158</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<Size>100</Size>
 		<ShadowSize>60</ShadowSize>
@@ -3818,33 +3414,20 @@
 		<DisplayId>Elder Abundant Shield</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>lairOfDraconisObjects16x16</File>
-			<Index>0x6b</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x1b</Index></AnimatedTexture>
+		<Detail>3.158</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>lairOfDraconisObjects16x16</File>
-				<Index>0x6c</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x1c</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lairOfDraconisObjects16x16</File>
-				<Index>0x6d</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x1d</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lairOfDraconisObjects16x16</File>
-				<Index>0x6e</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x1e</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<Size>100</Size>
 		<Z>0.25</Z>
@@ -3912,33 +3495,20 @@
 		<DisplayId>Elder Abundant Shield</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>lairOfDraconisObjects16x16</File>
-			<Index>0x6b</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x1b</Index></AnimatedTexture>
+		<Detail>3.158</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>lairOfDraconisObjects16x16</File>
-				<Index>0x6c</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x1c</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lairOfDraconisObjects16x16</File>
-				<Index>0x6d</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x1d</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lairOfDraconisObjects16x16</File>
-				<Index>0x6e</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x1e</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<Size>100</Size>
 		<Z>0.25</Z>
@@ -4006,15 +3576,11 @@
 		<DisplayId>Elder Abundant Shield</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>lairOfDraconisObjects16x16</File>
-			<Index>0x6b</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x1b</Index></AnimatedTexture>
+		<Detail>3.158</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x1c</Index></AnimatedTexture>
 		</AltTexture>
 		<Size>100</Size>
 		<Invincible />
@@ -4035,15 +3601,11 @@
 		<DisplayId>Elder Azure Soul Shard</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>lairOfDraconisChars8x8</File>
-			<Index>1</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x12</Index></AnimatedTexture>
+		<Detail>4.615</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<HitSound>monster/orcs_hit</HitSound>
 		<DeathSound>monster/orcs_death</DeathSound>
@@ -4111,60 +3673,9 @@
 		<DisplayId>Elder Black Dragon Orb</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>lairOfDraconisObjects16x16</File>
-			<Index>0x45</Index>
-		</Texture>
-		<Animation prob="1" period="0">
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x46</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x45</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x47</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.4">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x48</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x47</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x45</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x46</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.4">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x49</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x17</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
+		<Restless/>
 		<MaxHitPoints>60000</MaxHitPoints>
 		<Defense>60</Defense>
 		<Exp>0</Exp>
@@ -4190,60 +3701,9 @@
 		<DisplayId>Elder Blue Dragon Orb</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>lairOfDraconisObjects16x16</File>
-			<Index>0x4a</Index>
-		</Texture>
-		<Animation prob="1" period="0">
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x4b</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x4a</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x4c</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.4">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x4d</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x4c</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x4a</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x4b</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.4">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x4e</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x18</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
+		<Restless/>
 		<MaxHitPoints>60000</MaxHitPoints>
 		<Defense>60</Defense>
 		<Exp>0</Exp>
@@ -4275,53 +3735,16 @@
 		<Size>140</Size>
 		<HitSound>monster/eggs_hit</HitSound>
 		<DeathSound>monster/eggs_death</DeathSound>
-		<Texture>
-			<File>lairOfDraconisObjects8x8</File>
-			<Index>0x01</Index>
-		</Texture>
-		<Animation prob="1" period="0.0" id="blink">
-			<Frame time=".3">
-				<Texture>
-					<File>lairOfDraconisObjects8x8</File>
-					<Index>0xf1</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.3">
-				<Texture>
-					<File>lairOfDraconisObjects8x8</File>
-					<Index>0xf2</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.3">
-				<Texture>
-					<File>lairOfDraconisObjects8x8</File>
-					<Index>0xf3</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.3">
-				<Texture>
-					<File>lairOfDraconisObjects8x8</File>
-					<Index>0xf2</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<Texture><File>elderThings48x48</File><Index>0x23</Index></Texture>
+		<Detail>5.455</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lairOfDraconisObjects8x8</File>
-				<Index>0x5d</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x24</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lairOfDraconisObjects8x8</File>
-				<Index>0xcb</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x25</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lairOfDraconisObjects8x8</File>
-				<Index>0xcc</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x26</Index></Texture>
 		</AltTexture>
 		<Color>0x68DEFF</Color>
 		<Sound id="0">monster/eggs_death</Sound>
@@ -4332,10 +3755,9 @@
 		<DisplayId>Elder Crimson Soul Shard</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>lairOfDraconisChars8x8</File>
-			<Index>3</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x14</Index></AnimatedTexture>
+		<Detail>4.615</Detail>
+		<Restless/>
 		<Size>150</Size>
 		<HitSound>monster/orcs_hit</HitSound>
 		<DeathSound>monster/orcs_death</DeathSound>
@@ -4719,60 +4141,9 @@
 		<DisplayId>Elder Green Dragon Orb</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>lairOfDraconisObjects16x16</File>
-			<Index>0x50</Index>
-		</Texture>
-		<Animation prob="1" period="0">
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x51</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x50</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x52</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.4">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x53</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x52</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x50</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x51</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.4">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x54</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x19</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
+		<Restless/>
 		<MaxHitPoints>60000</MaxHitPoints>
 		<Defense>60</Defense>
 		<Exp>0</Exp>
@@ -5747,15 +5118,11 @@
 		<DisplayId>Elder Obsidian Soul Shard</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>lairOfDraconisChars8x8</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x11</Index></AnimatedTexture>
+		<Detail>4.615</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>lairOfDraconisObjects8x8</File>
-				<Index>0x00</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x21</Index></Texture>
 		</AltTexture>
 		<Size>150</Size>
 		<HitSound>monster/orcs_hit</HitSound>
@@ -6078,60 +5445,9 @@
 		<DisplayId>Elder Red Dragon Orb</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>lairOfDraconisObjects16x16</File>
-			<Index>0x55</Index>
-		</Texture>
-		<Animation prob="1" period="0">
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x56</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x55</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x57</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.4">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x58</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x57</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x55</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x56</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.4">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x59</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x1a</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
+		<Restless/>
 		<MaxHitPoints>60000</MaxHitPoints>
 		<Defense>60</Defense>
 		<Exp>0</Exp>
@@ -6157,24 +5473,9 @@
 		<DisplayId>Elder Shade Tornado</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>lairOfDraconisObjects16x16</File>
-			<Index>0x3e</Index>
-		</Texture>
-		<Animation prob="1" period="0.8">
-			<Frame time="0.4">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x3e</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.4">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x3f</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x15</Index></AnimatedTexture>
+		<Detail>2.857</Detail>
+		<Restless/>
 		<Flying />
 		<Size>160</Size>
 		<Invincible />
@@ -6408,10 +5709,9 @@
 		<DisplayId>Elder Veridian Soul Shard</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>lairOfDraconisChars8x8</File>
-			<Index>2</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x13</Index></AnimatedTexture>
+		<Detail>4.615</Detail>
+		<Restless/>
 		<Size>120</Size>
 		<MaxHitPoints>7500</MaxHitPoints>
 		<Defense>30</Defense>
@@ -6456,60 +5756,9 @@
 		<DisplayId>Elder White Dragon Orb</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>lairOfDraconisObjects16x16</File>
-			<Index>0x40</Index>
-		</Texture>
-		<Animation prob="1" period="0">
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x41</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x40</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x42</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.4">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x43</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x42</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x40</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x41</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.4">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x44</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x16</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
+		<Restless/>
 		<MaxHitPoints>60000</MaxHitPoints>
 		<Defense>60</Defense>
 		<Exp>0</Exp>
@@ -6569,10 +5818,8 @@
 	<Object type="0xF13B" id="Elder Big Yeti">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>123</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x4b</Index></AnimatedTexture>
+		<Detail>2.609</Detail>
 		<HitSound>monster/ogres_hit</HitSound>
 		<DeathSound>monster/ogres_death</DeathSound>
 		<Size>120</Size>
@@ -6604,10 +5851,9 @@
 		<Enemy />
 		<DisplayId>Elder Crystallised Cyclops</DisplayId>
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>crystalCaveChars16x16</File>
-			<Index>4</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x50</Index></AnimatedTexture>
+		<Detail>3</Detail>
+		<Restless/>
 		<NoArticle />
 		<HitSound>monster/rocks_hit</HitSound>
 		<DeathSound>monster/rocks_death</DeathSound>
@@ -6694,10 +5940,8 @@
 	<Object type="0xF13D" id="Elder Mini Yeti">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>118</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x4c</Index></AnimatedTexture>
+		<Detail>4.8</Detail>
 		<HitSound>monster/orcs_hit</HitSound>
 		<DeathSound>monster/orcs_death</DeathSound>
 		<Size>100</Size>
@@ -6718,10 +5962,9 @@
 	<Object type="0xF13E" id="Elder Snow Bat">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>119</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x4e</Index></AnimatedTexture>
+		<Detail>4</Detail>
+		<Restless/>
 		<HitSound>monster/bats_hit</HitSound>
 		<DeathSound>monster/bats_death</DeathSound>
 		<MaxHitPoints>1600</MaxHitPoints>
@@ -6745,10 +5988,9 @@
 	<Object type="0xF13F" id="Elder Snow Bat Mama">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>124</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x4d</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<HitSound>monster/bats_hit</HitSound>
 		<DeathSound>monster/bats_death</DeathSound>
 		<MaxHitPoints>7000</MaxHitPoints>
@@ -6800,10 +6042,8 @@
 		<DisplayId>Elder Creepy Weird Dark Spirit Mirror Image Monster</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>122</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x0a</Index></AnimatedTexture>
+		<Detail>4.348</Detail>
 		<Effect particle="SwirlingMist" cooldown="0.6">XMLEffect</Effect>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -6903,10 +6143,9 @@
 		<DisplayId>Elder Icy Whirlwind</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>117</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x4f</Index></AnimatedTexture>
+		<Detail>4.615</Detail>
+		<Restless/>
 		<HitSound>monster/dark_elves_hit</HitSound>
 		<DeathSound>monster/dark_elves_death</DeathSound>
 		<Size>100</Size>
@@ -6964,10 +6203,8 @@
 		<DisplayId>Elder Creepy Weird Dark Spirit Mirror Image Monster</DisplayId>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>122</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x0a</Index></AnimatedTexture>
+		<Detail>4.348</Detail>
 		<Effect particle="SwirlingMist" cooldown="0.6">XMLEffect</Effect>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
@@ -7037,10 +6274,9 @@
 		<Class>Character</Class>
 		<Group>Souls</Group>
 		<Enemy />
-		<Texture>
-			<File>lofiObjBig</File>
-			<Index>0x162</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x2f</Index></AnimatedTexture>
+		<Detail>2.857</Detail>
+		<Restless/>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
 		<Size>100</Size>
@@ -7051,22 +6287,13 @@
 		<StasisImmune />
 		<StunImmune />
 		<AltTexture id="1">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x163</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x30</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x164</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x31</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x162</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x32</Index></AnimatedTexture>
 		</AltTexture>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Obsidian Splinter</ObjectId>
@@ -7084,10 +6311,9 @@
 		<Class>Character</Class>
 		<Group>Souls</Group>
 		<Enemy />
-		<Texture>
-			<File>lofiObjBig</File>
-			<Index>0x15F</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x20</Index></AnimatedTexture>
+		<Detail>2.857</Detail>
+		<Restless/>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
 		<Size>100</Size>
@@ -7098,22 +6324,13 @@
 		<StunImmune />
 		<StasisImmune />
 		<AltTexture id="1">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x160</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x21</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x161</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x22</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x15F</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x23</Index></AnimatedTexture>
 		</AltTexture>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Nikao's Breath</ObjectId>
@@ -7131,10 +6348,9 @@
 		<Class>Character</Class>
 		<Group>Souls</Group>
 		<Enemy />
-		<Texture>
-			<File>lofiObjBig</File>
-			<Index>0x165</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x2a</Index></AnimatedTexture>
+		<Detail>2.857</Detail>
+		<Restless/>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
 		<Size>100</Size>
@@ -7144,22 +6360,13 @@
 		<Exp>487</Exp>
 		<StunImmune />
 		<AltTexture id="1">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x166</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x2b</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x167</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x2c</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x165</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x2d</Index></AnimatedTexture>
 		</AltTexture>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Verdant Seed</ObjectId>
@@ -7578,10 +6785,9 @@
 		<Class>Character</Class>
 		<Group>Souls</Group>
 		<Enemy />
-		<Texture>
-			<File>lofiObjBig</File>
-			<Index>0x15C</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x25</Index></AnimatedTexture>
+		<Detail>2.857</Detail>
+		<Restless/>
 		<HitSound>monster/skeletons_hit</HitSound>
 		<DeathSound>monster/skeletons_death</DeathSound>
 		<Size>100</Size>
@@ -7592,22 +6798,13 @@
 		<StasisImmune />
 		<StunImmune />
 		<AltTexture id="1">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x15D</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x26</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x15E</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x27</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x15C</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x28</Index></AnimatedTexture>
 		</AltTexture>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Cinder</ObjectId>
@@ -7624,60 +6821,9 @@
 		<DisplayId>Elder White Dragon Orb</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>lairOfDraconisObjects16x16</File>
-			<Index>0x40</Index>
-		</Texture>
-		<Animation prob="1" period="0">
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x41</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x40</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x42</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.4">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x43</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x42</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x40</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x41</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.4">
-				<Texture>
-					<File>lairOfDraconisObjects16x16</File>
-					<Index>0x44</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x16</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
+		<Restless/>
 		<MaxHitPoints>60000</MaxHitPoints>
 		<Defense>60</Defense>
 		<Exp>0</Exp>
@@ -7707,10 +6853,8 @@
 	<Object type="0xF14F" id="Elder Basilisk">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>33</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x27</Index></AnimatedTexture>
+		<Detail>2.5</Detail>
 		<HitSound>monster/slimes_death</HitSound>
 		<DeathSound>monster/flying_brain_death</DeathSound>
 		<Size>100</Size>
@@ -7756,10 +6900,8 @@
 	<Object type="0xF150" id="Elder Basilisk Baby">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars16x8dEncounters</File>
-			<Index>1</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x28</Index></AnimatedTexture>
+		<Detail>6</Detail>
 		<HitSound>monster/slimes_death</HitSound>
 		<DeathSound>monster/flying_brain_death</DeathSound>
 		<Size>100</Size>
@@ -7781,50 +6923,9 @@
 	<Object type="0xF151" id="Elder Jungle Fire">
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>lofiObjBig</File>
-			<Index>0x0a</Index>
-		</Texture>
-		<Animation prob="1.0" period="0.0">
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObjBig</File>
-					<Index>0x0b</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObjBig</File>
-					<Index>0x0c</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObjBig</File>
-					<Index>0x0d</Index>
-				</Texture>
-			</Frame>
-		</Animation>
-		<Animation prob="1.0" period="0.0">
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObjBig</File>
-					<Index>0x0e</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObjBig</File>
-					<Index>0x0f</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObjBig</File>
-					<Index>0x10</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x29</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
+		<Restless/>
 		<HitSound>monster/slimes_death</HitSound>
 		<DeathSound>monster/flying_brain_death</DeathSound>
 		<Size>100</Size>
@@ -7852,20 +6953,8 @@
 	</Object>
 	<Object type="0xF152" id="Elder Jungle Plant Solid">
 		<Class>GameObject</Class>
-		<RandomTexture>
-			<Texture>
-				<File>lofiEnvironment3</File>
-				<Index>0x6b</Index>
-			</Texture>
-			<Texture>
-				<File>lofiEnvironment3</File>
-				<Index>0x6c</Index>
-			</Texture>
-			<Texture>
-				<File>lofiEnvironment3</File>
-				<Index>0x6d</Index>
-			</Texture>
-		</RandomTexture>
+		<RandomTexture><Texture><File>elderThings48x48</File><Index>0x03</Index></Texture><Texture><File>elderThings48x48</File><Index>0x04</Index></Texture><Texture><File>elderThings48x48</File><Index>0x05</Index></Texture></RandomTexture>
+		<Detail>4.615</Detail>
 		<Static />
 		<OccupySquare />
 		<MaxHitPoints>1000</MaxHitPoints>
@@ -7880,10 +6969,8 @@
 	<Object type="0xF153" id="Elder Jungle Totem">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>32</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x24</Index></AnimatedTexture>
+		<Detail>2.857</Detail>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<Size>130</Size>
@@ -7904,10 +6991,8 @@
 		<Enemy />
 		<Class>Character</Class>
 		<Group>Jungle Men</Group>
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>25</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x20</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<HitSound>monster/slimes_death</HitSound>
 		<DeathSound>monster/flying_brain_death</DeathSound>
 		<Size>100</Size>
@@ -7928,10 +7013,8 @@
 		<Enemy />
 		<Class>Character</Class>
 		<Group>Jungle Men</Group>
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>23</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x1e</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<HitSound>monster/slimes_death</HitSound>
 		<DeathSound>monster/flying_brain_death</DeathSound>
 		<Size>100</Size>
@@ -7954,10 +7037,8 @@
 		<Enemy />
 		<Class>Character</Class>
 		<Group>Jungle Men</Group>
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>24</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x1f</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<HitSound>monster/slimes_death</HitSound>
 		<DeathSound>monster/flying_brain_death</DeathSound>
 		<Size>100</Size>
@@ -8057,10 +7138,8 @@
 	<Object type="0xF0D0" id="Elder LH Agonized Titan">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>3</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x6e</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
 		<DisplayId>Elder Agonized Titan</DisplayId>
 		<Size>140</Size>
 		<MaxHitPoints>50000</MaxHitPoints>
@@ -8141,10 +7220,8 @@
 	<Object type="0xF0D1" id="Elder LH Champion of Oryx">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>7</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x7f</Index></AnimatedTexture>
+		<Detail>4</Detail>
 		<Group>Oryx Infantry</Group>
 		<DisplayId>Elder Champion of Oryx</DisplayId>
 		<HitSound>monster/minion_of_oryx_hit</HitSound>
@@ -8173,63 +7250,34 @@
 		<ShadowSize>80</ShadowSize>
 		<HitSound>monster/rocks_hit</HitSound>
 		<DeathSound>monster/rocks_death</DeathSound>
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>6</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x81</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>7</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x82</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>8</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x83</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>9</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x84</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>10</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x85</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>11</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x86</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>12</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x87</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="7">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>35</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x88</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="8">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>36</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x89</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="9">
-			<AnimatedTexture>
-				<File>lostHallsChars16x16</File>
-				<Index>41</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8a</Index></AnimatedTexture>
 		</AltTexture>
 		<MaxHitPoints>18000</MaxHitPoints>
 		<Defense>45</Defense>
@@ -8434,15 +7482,10 @@
 		<Class>Character</Class>
 		<NoMiniMap />
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>31</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x2c</Index></Texture>
+		<Detail>5.455</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects8x8</File>
-				<Index>0x1e3</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Invincible />
@@ -8465,51 +7508,29 @@
 		<Class>Character</Class>
 		<NoMiniMap />
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>25</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8b</Index></AnimatedTexture>
+		<Detail>5.217</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>26</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8c</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>27</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8d</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>28</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8e</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>29</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8f</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>30</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x90</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>31</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x91</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="7">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>32</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x92</Index></AnimatedTexture>
 		</AltTexture>
 		<Invincible />
 		<Z>0.2</Z>
@@ -8594,51 +7615,29 @@
 		<Class>Character</Class>
 		<NoMiniMap />
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>25</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8b</Index></AnimatedTexture>
+		<Detail>5.217</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>26</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8c</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>27</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8d</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>28</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8e</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>29</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8f</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>30</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x90</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>31</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x91</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="7">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>32</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x92</Index></AnimatedTexture>
 		</AltTexture>
 		<Invincible />
 		<Z>0.2</Z>
@@ -8723,51 +7722,29 @@
 		<Class>Character</Class>
 		<NoMiniMap />
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>25</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8b</Index></AnimatedTexture>
+		<Detail>5.217</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>26</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8c</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>27</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8d</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>28</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8e</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>29</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8f</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>30</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x90</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>31</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x91</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="7">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>32</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x92</Index></AnimatedTexture>
 		</AltTexture>
 		<Invincible />
 		<Z>0.2</Z>
@@ -8852,51 +7829,29 @@
 		<Class>Character</Class>
 		<NoMiniMap />
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>25</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8b</Index></AnimatedTexture>
+		<Detail>5.217</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>26</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8c</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>27</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8d</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>28</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8e</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>29</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8f</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>30</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x90</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>31</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x91</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="7">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>32</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x92</Index></AnimatedTexture>
 		</AltTexture>
 		<Invincible />
 		<MaxHitPoints>20000</MaxHitPoints>
@@ -8981,51 +7936,29 @@
 		<Class>Character</Class>
 		<NoMiniMap />
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>25</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8b</Index></AnimatedTexture>
+		<Detail>5.217</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>26</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8c</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="2">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>27</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8d</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="3">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>28</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8e</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="4">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>29</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x8f</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="5">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>30</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x90</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="6">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>31</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x91</Index></AnimatedTexture>
 		</AltTexture>
 		<AltTexture id="7">
-			<AnimatedTexture>
-				<File>lostHallsChars8x8</File>
-				<Index>32</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x92</Index></AnimatedTexture>
 		</AltTexture>
 		<Invincible />
 		<MaxHitPoints>20000</MaxHitPoints>
@@ -9110,15 +8043,10 @@
 		<Class>Character</Class>
 		<NoMiniMap />
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>31</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x2c</Index></Texture>
+		<Detail>5.455</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects8x8</File>
-				<Index>0x1e3</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Invincible />
@@ -9141,15 +8069,10 @@
 		<Class>Character</Class>
 		<NoMiniMap />
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>31</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x2c</Index></Texture>
+		<Detail>5.455</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects8x8</File>
-				<Index>0x1e3</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Invincible />
@@ -9172,15 +8095,10 @@
 		<Class>Character</Class>
 		<NoMiniMap />
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>31</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x2c</Index></Texture>
+		<Detail>5.455</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects8x8</File>
-				<Index>0x1e3</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Invincible />
@@ -9203,15 +8121,10 @@
 		<Class>Character</Class>
 		<NoMiniMap />
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>31</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x2c</Index></Texture>
+		<Detail>5.455</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects8x8</File>
-				<Index>0x1e3</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Invincible />
@@ -9234,15 +8147,10 @@
 		<Class>Character</Class>
 		<NoMiniMap />
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>31</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x2c</Index></Texture>
+		<Detail>5.455</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects8x8</File>
-				<Index>0x1e3</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Invincible />
@@ -9265,15 +8173,10 @@
 		<Class>Character</Class>
 		<NoMiniMap />
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>31</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x2c</Index></Texture>
+		<Detail>5.455</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects8x8</File>
-				<Index>0x1e3</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<Invincible />
 		<MaxHitPoints>20000</MaxHitPoints>
@@ -9296,15 +8199,10 @@
 		<Class>Character</Class>
 		<NoMiniMap />
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>31</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x2c</Index></Texture>
+		<Detail>5.455</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects8x8</File>
-				<Index>0x1e3</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<Invincible />
 		<Z>0.2</Z>
@@ -9327,15 +8225,10 @@
 		<Class>Character</Class>
 		<NoMiniMap />
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>31</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x2c</Index></Texture>
+		<Detail>5.455</Detail>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects8x8</File>
-				<Index>0x1e3</Index>
-			</Texture>
+			<Texture><File>elderThings48x48</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<Invincible />
 		<MaxHitPoints>20000</MaxHitPoints>
@@ -9356,10 +8249,8 @@
 	<Object type="0xF0E1" id="Elder LH Commander of the Crusade">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>3</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x7b</Index></AnimatedTexture>
+		<Detail>4</Detail>
 		<Group>Lost Crusaders</Group>
 		<DisplayId>Elder Commander of the Crusade</DisplayId>
 		<HitSound>monster/pirates_hit</HitSound>
@@ -9383,10 +8274,8 @@
 	<Object type="0xF0E2" id="Elder LH Crusade Explorer">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>2</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x7a</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<Group>Lost Crusaders</Group>
 		<DisplayId>Elder Crusade Explorer</DisplayId>
 		<HitSound>monster/pirate_king_hit</HitSound>
@@ -9409,10 +8298,8 @@
 	<Object type="0xF0E3" id="Elder LH Crusade Shipwright">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>1</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x79</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<Group>Lost Crusaders</Group>
 		<DisplayId>Elder Crusade Shipwright</DisplayId>
 		<HitSound>monster/pirate_king_hit</HitSound>
@@ -9433,10 +8320,8 @@
 	<Object type="0xF0E4" id="Elder LH Crusade Soldier">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x78</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<Group>Lost Crusaders</Group>
 		<DisplayId>Elder Crusade Soldier</DisplayId>
 		<HitSound>monster/pirate_king_hit</HitSound>
@@ -9457,10 +8342,9 @@
 	<Object type="0xF0E5" id="Elder LH Evil Spirit 1">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>24</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x80</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
+		<Restless/>
 		<DisplayId>Elder Evil Spirit</DisplayId>
 		<HitSound>monster/ghost_god_hit</HitSound>
 		<DeathSound>monster/beholder_death</DeathSound>
@@ -9483,10 +8367,8 @@
 	<Object type="0xF0E6" id="Elder LH Golem of Anger">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>11</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x70</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<Group>Lost Golems</Group>
 		<DisplayId>Elder Golem of Anger</DisplayId>
 		<Size>120</Size>
@@ -9519,10 +8401,8 @@
 	<Object type="0xF0E7" id="Elder LH Golem of Fear">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>12</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x71</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<Group>Lost Golems</Group>
 		<DisplayId>Elder Golem of Fear</DisplayId>
 		<Size>120</Size>
@@ -9551,10 +8431,8 @@
 	<Object type="0xF0E8" id="Elder LH Golem of Sorrow">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>13</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x72</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<Group>Lost Golems</Group>
 		<DisplayId>Elder Golem of Sorrow</DisplayId>
 		<Size>120</Size>
@@ -9586,10 +8464,8 @@
 	<Object type="0xF0E9" id="Elder LH Grenade Trap">
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>0x1ac</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x2e</Index></Texture>
+		<Detail>6</Detail>
 		<DisplayId>Elder Lost Grenade Trap</DisplayId>
 		<DrawOnGround />
 		<NoMiniMap />
@@ -9599,10 +8475,9 @@
 	<Object type="0xF0EA" id="Elder LH Grotto Bat">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>8</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x76</Index></AnimatedTexture>
+		<Detail>4</Detail>
+		<Restless/>
 		<Group>Grotto Beasts</Group>
 		<DisplayId>Elder Grotto Bat</DisplayId>
 		<Size>105</Size>
@@ -9626,10 +8501,9 @@
 	<Object type="0xF0EB" id="Elder LH Grotto Blob">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>33</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x74</Index></AnimatedTexture>
+		<Detail>3.158</Detail>
+		<Restless/>
 		<Group>Grotto Beasts</Group>
 		<DisplayId>Elder Grotto Blob</DisplayId>
 		<Size>120</Size>
@@ -9654,10 +8528,8 @@
 	<Object type="0xF0EC" id="Elder LH Grotto Rat">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>9</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x77</Index></AnimatedTexture>
+		<Detail>4.615</Detail>
 		<Group>Grotto Beasts</Group>
 		<DisplayId>Elder Grotto Rat</DisplayId>
 		<Size>105</Size>
@@ -9679,10 +8551,8 @@
 	<Object type="0xF0ED" id="Elder LH Grotto Slime">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>10</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x75</Index></AnimatedTexture>
+		<Detail>5.217</Detail>
 		<Group>Grotto Beasts</Group>
 		<DisplayId>Elder Grotto Slime</DisplayId>
 		<Size>105</Size>
@@ -10028,10 +8898,9 @@
 	<Object type="0xF0F1" id="Elder LH Marble Core 1">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>33</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x93</Index></AnimatedTexture>
+		<Detail>5.455</Detail>
+		<Restless/>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
 		<Size>120</Size>
@@ -10049,10 +8918,9 @@
 	<Object type="0xF0F2" id="Elder LH Marble Core 2">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>33</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x93</Index></AnimatedTexture>
+		<Detail>5.455</Detail>
+		<Restless/>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
 		<Size>120</Size>
@@ -10070,10 +8938,9 @@
 	<Object type="0xF0F3" id="Elder LH Marble Core 3">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>33</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x93</Index></AnimatedTexture>
+		<Detail>5.455</Detail>
+		<Restless/>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
 		<Size>120</Size>
@@ -10091,10 +8958,9 @@
 	<Object type="0xF0F4" id="Elder LH Marble Core 4">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>33</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x93</Index></AnimatedTexture>
+		<Detail>5.455</Detail>
+		<Restless/>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
 		<Size>120</Size>
@@ -10112,10 +8978,9 @@
 	<Object type="0xF0F5" id="Elder LH Marble Core 5">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>33</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x93</Index></AnimatedTexture>
+		<Detail>5.455</Detail>
+		<Restless/>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
 		<Size>120</Size>
@@ -10133,10 +8998,9 @@
 	<Object type="0xF0F6" id="Elder LH Marble Core 6">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>33</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x93</Index></AnimatedTexture>
+		<Detail>5.455</Detail>
+		<Restless/>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
 		<Size>120</Size>
@@ -10154,10 +9018,9 @@
 	<Object type="0xF0F7" id="Elder LH Marble Core 7">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>33</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x93</Index></AnimatedTexture>
+		<Detail>5.455</Detail>
+		<Restless/>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
 		<Size>120</Size>
@@ -10175,10 +9038,9 @@
 	<Object type="0xF0F8" id="Elder LH Marble Core 8">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>33</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x93</Index></AnimatedTexture>
+		<Detail>5.455</Detail>
+		<Restless/>
 		<HitSound>monster/golems_hit</HitSound>
 		<DeathSound>monster/golems_death</DeathSound>
 		<Size>120</Size>
@@ -10196,10 +9058,8 @@
 	<Object type="0xF0F9" id="Elder LH Marble Defender">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>34</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x6f</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
 		<DisplayId>Elder Marble Defender</DisplayId>
 		<Size>140</Size>
 		<MaxHitPoints>40000</MaxHitPoints>
@@ -10240,10 +9100,8 @@
 	<Object type="0xF0FA" id="Elder LH Oryx Admiral">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>6</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x7e</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<Group>Oryx Infantry</Group>
 		<DisplayId>Elder Oryx Admiral</DisplayId>
 		<HitSound>monster/abyss_demons_hit</HitSound>
@@ -10273,10 +9131,8 @@
 	<Object type="0xF0FB" id="Elder LH Oryx Armorbearer">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>5</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x7d</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<Group>Oryx Infantry</Group>
 		<DisplayId>Elder Oryx Armorbearer</DisplayId>
 		<HitSound>monster/flaming_skulls_hit</HitSound>
@@ -10297,10 +9153,8 @@
 	<Object type="0xF0FC" id="Elder LH Oryx Swordsman">
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>4</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x7c</Index></AnimatedTexture>
+		<Detail>4.286</Detail>
 		<Group>Oryx Infantry</Group>
 		<DisplayId>Elder Oryx Swordsman</DisplayId>
 		<HitSound>monster/flaming_skulls_hit</HitSound>
@@ -10321,10 +9175,8 @@
 	<Object type="0xF0FD" id="Elder LH Pot 1">
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>0x61</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x2f</Index></Texture>
+		<Detail>5.455</Detail>
 		<DisplayId>Elder Treasure Pot</DisplayId>
 		<Size>120</Size>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -10338,10 +9190,8 @@
 	<Object type="0xF0FE" id="Elder LH Pot 2">
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>0x61</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x30</Index></Texture>
+		<Detail>5.455</Detail>
 		<DisplayId>Elder Treasure Pot</DisplayId>
 		<Size>120</Size>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -10355,10 +9205,8 @@
 	<Object type="0xF0FF" id="Elder LH Pot 3">
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>0x61</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x31</Index></Texture>
+		<Detail>5.455</Detail>
 		<DisplayId>Elder Treasure Pot</DisplayId>
 		<Size>120</Size>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -10372,10 +9220,8 @@
 	<Object type="0xF100" id="Elder LH Pot 4">
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>0x61</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x32</Index></Texture>
+		<Detail>5.455</Detail>
 		<DisplayId>Elder Treasure Pot</DisplayId>
 		<Size>120</Size>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -10389,10 +9235,8 @@
 	<Object type="0xF101" id="Elder LH Pot 5">
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>0x61</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x33</Index></Texture>
+		<Detail>5.455</Detail>
 		<DisplayId>Elder Treasure Pot</DisplayId>
 		<Size>120</Size>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -10406,10 +9250,8 @@
 	<Object type="0xF102" id="Elder LH Pot 6">
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>0x61</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x34</Index></Texture>
+		<Detail>5.455</Detail>
 		<DisplayId>Elder Treasure Pot</DisplayId>
 		<Size>120</Size>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -10423,10 +9265,8 @@
 	<Object type="0xF103" id="Elder LH Pot 7">
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>lostHallsObjects8x8</File>
-			<Index>0x61</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x35</Index></Texture>
+		<Detail>5.455</Detail>
 		<DisplayId>Elder Treasure Pot</DisplayId>
 		<Size>120</Size>
 		<HitSound>monster/stone_walls_hit</HitSound>
@@ -10443,10 +9283,9 @@
 		<Class>Character</Class>
 		<Invincible />
 		<Size>140</Size>
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>1</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x73</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<Color>0x1B006D</Color>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Spectral Blue Cut</ObjectId>
@@ -10483,10 +9322,9 @@
 	<Object type="0xF105" id="Elder LH Spectral Sentry S">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>1</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x73</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<DisplayId>Elder Spectral Sentry</DisplayId>
 		<Size>140</Size>
 		<Exp>0</Exp>
@@ -10526,10 +9364,8 @@
 	<Object type="0xF106" id="Elder LH Tormented Golem">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>0</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x6d</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
 		<Group>Lost Golems</Group>
 		<DisplayId>Elder Tormented Golem</DisplayId>
 		<Size>120</Size>
@@ -10752,42 +9588,9 @@
 	<Object type="0xF14E" id="Elder Helmet Head">
 		<Enemy />
 		<Class>Character</Class>
-		<Texture>
-			<File>lofiObj2</File>
-			<Index>0x4e</Index>
-		</Texture>
-		<Animation prob="1" period="0">
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObj2</File>
-					<Index>0x4e</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObj2</File>
-					<Index>0x4f</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj2</File>
-					<Index>0x5a</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObj2</File>
-					<Index>0x5b</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObj2</File>
-					<Index>0x5c</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters48x48</File><Index>0x71</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
+		<Restless/>
 		<HitSound>monster/wooden_walls_hit</HitSound>
 		<DeathSound>monster/stone_walls_death</DeathSound>
 		<MaxHitPoints>700</MaxHitPoints>
@@ -11134,10 +9937,9 @@
 	<Object type="0xF073" id="Elder shtrs Abandoned Switch 1">
 		<Class>GameObject</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>70</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x51</Index></AnimatedTexture>
+		<Detail>2.857</Detail>
+		<Restless/>
 		<MaxHitPoints>10000</MaxHitPoints>
 		<Defense>210</Defense>
 		<Exp>0</Exp>
@@ -11147,10 +9949,9 @@
 	<Object type="0xF074" id="Elder shtrs Abandoned Switch 2">
 		<Class>GameObject</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>70</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x51</Index></AnimatedTexture>
+		<Detail>2.857</Detail>
+		<Restless/>
 		<MaxHitPoints>10000</MaxHitPoints>
 		<Defense>210</Defense>
 		<Exp>0</Exp>
@@ -11160,10 +9961,9 @@
 	<Object type="0xF075" id="Elder shtrs Abandoned Switch 3">
 		<Class>GameObject</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>70</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x51</Index></AnimatedTexture>
+		<Detail>2.857</Detail>
+		<Restless/>
 		<MaxHitPoints>10000</MaxHitPoints>
 		<Defense>210</Defense>
 		<Exp>0</Exp>
@@ -11175,10 +9975,8 @@
 		<Class>Character</Class>
 		<Group>Archmages</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>97</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x5f</Index></AnimatedTexture>
+		<Detail>4</Detail>
 		<Size>125</Size>
 		<MaxHitPoints>24000</MaxHitPoints>
 		<Defense>55</Defense>
@@ -11217,10 +10015,9 @@
 		<Class>Character</Class>
 		<Group>Archmage Phoenixes</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>113</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x0c</Index></AnimatedTexture>
+		<Detail>4.167</Detail>
+		<Restless/>
 		<Size>125</Size>
 		<MaxHitPoints>60000</MaxHitPoints>
 		<StunImmune />
@@ -11242,10 +10039,9 @@
 		<DisplayId>Elder Blobomb</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>108</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x55</Index></AnimatedTexture>
+		<Detail>3.158</Detail>
+		<Restless/>
 		<MaxHitPoints>10000</MaxHitPoints>
 		<Defense>40</Defense>
 		<Exp>0</Exp>
@@ -11266,10 +10062,9 @@
 		<Class>Character</Class>
 		<Group>Crystals</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8dEncounters</File>
-			<Index>58</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x68</Index></AnimatedTexture>
+		<Detail>5</Detail>
+		<Restless/>
 		<Size>150</Size>
 		<MaxHitPoints>30000</MaxHitPoints>
 		<Defense>70</Defense>
@@ -11326,10 +10121,9 @@
 		<Class>Character</Class>
 		<Group>Spawners</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>73</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x52</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<Size>150</Size>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Defense>60</Defense>
@@ -11351,10 +10145,9 @@
 		<Class>Character</Class>
 		<Group>Spawners</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>73</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x52</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<Size>150</Size>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Defense>60</Defense>
@@ -11376,10 +10169,9 @@
 		<Class>Character</Class>
 		<Group>Spawners</Group>
 		<Enemy />
-		<Texture>
-			<File>lofiObjBig</File>
-			<Index>0x141</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x54</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<Size>150</Size>
 		<MaxHitPoints>40000</MaxHitPoints>
 		<Defense>75</Defense>
@@ -11399,10 +10191,9 @@
 		<Class>Character</Class>
 		<Group>Spawners</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>73</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x52</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<Size>150</Size>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Defense>60</Defense>
@@ -11424,10 +10215,9 @@
 		<Class>Character</Class>
 		<Group>Spawners</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>73</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x52</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<Size>150</Size>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Defense>60</Defense>
@@ -11449,10 +10239,9 @@
 		<Class>Character</Class>
 		<Group>Spawners</Group>
 		<Enemy />
-		<Texture>
-			<File>lofiObjBig</File>
-			<Index>0x141</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x54</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<Size>150</Size>
 		<MaxHitPoints>40000</MaxHitPoints>
 		<Defense>75</Defense>
@@ -11598,10 +10387,8 @@
 		<Class>Character</Class>
 		<Group>Fire Mages</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>96</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x5e</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<Size>125</Size>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Defense>35</Defense>
@@ -11633,10 +10420,8 @@
 		<Class>Character</Class>
 		<Group>Fire Mages</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>95</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x5d</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<Size>120</Size>
 		<MaxHitPoints>18000</MaxHitPoints>
 		<Defense>35</Defense>
@@ -11667,10 +10452,9 @@
 		<Class>Character</Class>
 		<Group>Ice Mages</Group>
 		<Enemy />
-		<Texture>
-			<File>lofiObjBig</File>
-			<Index>0x14a</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x6a</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Exp>0</Exp>
@@ -11692,120 +10476,9 @@
 		<Exp>0</Exp>
 		<Size>100</Size>
 		<Invincible />
-		<Texture>
-			<File>lofiObj3</File>
-			<Index>0x45e</Index>
-		</Texture>
-		<Animation prob="1" period="0">
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x45e</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x45f</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x460</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x461</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.2">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x462</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x463</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x464</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x463</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x464</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x463</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x464</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x463</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x464</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x463</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x464</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x463</Index>
-				</Texture>
-			</Frame>
-			<Frame time="0.1">
-				<Texture>
-					<File>lofiObj3</File>
-					<Index>0x464</Index>
-				</Texture>
-			</Frame>
-			<Frame time="2">
-				<Texture>
-					<File>invisible</File>
-					<Index>0</Index>
-				</Texture>
-			</Frame>
-		</Animation>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x64</Index></AnimatedTexture>
+		<Detail>5.455</Detail>
+		<Restless/>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Lava Burst</ObjectId>
 			<Speed>20</Speed>
@@ -11822,20 +10495,15 @@
 		<Group>Archmages</Group>
 		<Enemy />
 		<StunImmune />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>93</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x60</Index></AnimatedTexture>
+		<Detail>4</Detail>
 		<Size>125</Size>
 		<MaxHitPoints>24000</MaxHitPoints>
 		<Defense>55</Defense>
 		<Exp>250</Exp>
 		<God />
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars8x8rEncounters</File>
-				<Index>94</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x61</Index></AnimatedTexture>
 		</AltTexture>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Royal Star</ObjectId>
@@ -11873,10 +10541,9 @@
 		<Class>Character</Class>
 		<Group>Crystals</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8dEncounters</File>
-			<Index>55</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x65</Index></AnimatedTexture>
+		<Detail>5</Detail>
+		<Restless/>
 		<Size>150</Size>
 		<MaxHitPoints>30000</MaxHitPoints>
 		<Defense>70</Defense>
@@ -11888,10 +10555,8 @@
 		<Class>Character</Class>
 		<Group>Ice Mages</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>92</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x5c</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<Size>125</Size>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Defense>35</Defense>
@@ -11924,10 +10589,8 @@
 		<Class>Character</Class>
 		<Group>Ice Mages</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>91</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x5b</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<Size>125</Size>
 		<MaxHitPoints>18000</MaxHitPoints>
 		<Defense>35</Defense>
@@ -11950,10 +10613,9 @@
 		<Class>Character</Class>
 		<Group>Ice Mages</Group>
 		<Enemy />
-		<Texture>
-			<File>lofiObjBig</File>
-			<Index>0x149</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x69</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Defense>20</Defense>
 		<Exp>0</Exp>
@@ -11973,10 +10635,9 @@
 		<Class>Character</Class>
 		<Group>Ice Mages</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8dEncounters</File>
-			<Index>54</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x62</Index></AnimatedTexture>
+		<Detail>5.455</Detail>
+		<Restless/>
 		<MaxHitPoints>28000</MaxHitPoints>
 		<Defense>35</Defense>
 		<Exp>0</Exp>
@@ -12004,10 +10665,9 @@
 		<Group>Ice Mages</Group>
 		<Enemy />
 		<Size>150</Size>
-		<AnimatedTexture>
-			<File>chars8x8dEncounters</File>
-			<Index>54</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x62</Index></AnimatedTexture>
+		<Detail>5.455</Detail>
+		<Restless/>
 		<MaxHitPoints>28000</MaxHitPoints>
 		<Defense>35</Defense>
 		<Exp>0</Exp>
@@ -12033,10 +10693,9 @@
 		<Class>Character</Class>
 		<Group>Archmage Phoenixes</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>112</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderGreater80x80</File><Index>0x0b</Index></AnimatedTexture>
+		<Detail>4.167</Detail>
+		<Restless/>
 		<Size>125</Size>
 		<MaxHitPoints>60000</MaxHitPoints>
 		<ParalyzeImmune />
@@ -12065,10 +10724,9 @@
 		<DisplayId>Elder Helpless Souls</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8dEncounters</File>
-			<Index>59</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x63</Index></AnimatedTexture>
+		<Detail>4.8</Detail>
+		<Restless/>
 		<Size>100</Size>
 		<MaxHitPoints>6000</MaxHitPoints>
 		<Defense>25</Defense>
@@ -12101,10 +10759,9 @@
 		<DisplayId>Elder Magi-Generator</DisplayId>
 		<Class>Character</Class>
 		<Enemy />
-		<Texture>
-			<File>lofiObjBig</File>
-			<Index>0x151</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x6b</Index></AnimatedTexture>
+		<Detail>2.857</Detail>
+		<Restless/>
 		<Size>150</Size>
 		<MaxHitPoints>14000</MaxHitPoints>
 		<Defense>65</Defense>
@@ -12114,10 +10771,7 @@
 		<DazedImmune />
 		<Exp>39</Exp>
 		<AltTexture id="1">
-			<Texture>
-				<File>lofiObjBig</File>
-				<Index>0x152</Index>
-			</Texture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x6c</Index></AnimatedTexture>
 		</AltTexture>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Twilight Ward</ObjectId>
@@ -12147,10 +10801,9 @@
 		<Class>Character</Class>
 		<Group>Spawners</Group>
 		<Enemy />
-		<Texture>
-			<File>lofiObjBig</File>
-			<Index>0x141</Index>
-		</Texture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x54</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<Size>150</Size>
 		<MaxHitPoints>60000</MaxHitPoints>
 		<Defense>75</Defense>
@@ -12166,10 +10819,9 @@
 		<Class>Character</Class>
 		<Group>Crystals</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8dEncounters</File>
-			<Index>57</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x67</Index></AnimatedTexture>
+		<Detail>5</Detail>
+		<Restless/>
 		<Size>150</Size>
 		<MaxHitPoints>30000</MaxHitPoints>
 		<Defense>70</Defense>
@@ -12181,10 +10833,8 @@
 		<Class>Character</Class>
 		<Group>Stone Monster</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>114</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x56</Index></AnimatedTexture>
+		<Detail>2.609</Detail>
 		<Size>100</Size>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Defense>55</Defense>
@@ -12204,10 +10854,8 @@
 		<Class>Character</Class>
 		<Group>Stone Monster</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16rEncounters</File>
-			<Index>114</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x57</Index></AnimatedTexture>
+		<Detail>2.609</Detail>
 		<Size>150</Size>
 		<MaxHitPoints>40000</MaxHitPoints>
 		<Defense>55</Defense>
@@ -12235,20 +10883,15 @@
 		<Group>Archmages</Group>
 		<Enemy />
 		<StunImmune />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>93</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x60</Index></AnimatedTexture>
+		<Detail>4</Detail>
 		<Size>125</Size>
 		<MaxHitPoints>24000</MaxHitPoints>
 		<Defense>55</Defense>
 		<Exp>250</Exp>
 		<God />
 		<AltTexture id="1">
-			<AnimatedTexture>
-				<File>chars8x8rEncounters</File>
-				<Index>94</Index>
-			</AnimatedTexture>
+			<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x61</Index></AnimatedTexture>
 		</AltTexture>
 		<Projectile id="0">
 			<ObjectId>Elder Shot: Royal Star</ObjectId>
@@ -12330,10 +10973,8 @@
 		<Class>Character</Class>
 		<Group>Stone Monster</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>99</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x5a</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<HitSound>monster/pirates_hit</HitSound>
 		<DeathSound>monster/pirates_death</DeathSound>
 		<Size>140</Size>
@@ -12358,10 +10999,8 @@
 		<Class>Character</Class>
 		<Group>Stone Monster</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>98</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x59</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<Size>140</Size>
 		<MaxHitPoints>16000</MaxHitPoints>
 		<Defense>60</Defense>
@@ -12391,10 +11030,8 @@
 		<Class>Character</Class>
 		<Group>Stone Paladin</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8rEncounters</File>
-			<Index>100</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x58</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
 		<Size>140</Size>
 		<MaxHitPoints>20000</MaxHitPoints>
 		<Defense>75</Defense>
@@ -12475,10 +11112,9 @@
 		<Class>Character</Class>
 		<Group>Spawners</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars16x16dEncounters2</File>
-			<Index>73</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x53</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<Size>150</Size>
 		<MaxHitPoints>50000</MaxHitPoints>
 		<Defense>70</Defense>
@@ -12609,10 +11245,9 @@
 		<Class>Character</Class>
 		<Group>Crystals</Group>
 		<Enemy />
-		<AnimatedTexture>
-			<File>chars8x8dEncounters</File>
-			<Index>56</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x66</Index></AnimatedTexture>
+		<Detail>5</Detail>
+		<Restless/>
 		<Size>150</Size>
 		<MaxHitPoints>30000</MaxHitPoints>
 		<Defense>70</Defense>
@@ -12810,10 +11445,8 @@
 	</Object>
 	<Object type="0xF026" id="Elder Blue Sprite Tree">
 		<Class>GameObject</Class>
-		<Texture>
-			<File>lofiEnvironment2</File>
-			<Index>0x43</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x1e</Index></Texture>
+		<Detail>5.217</Detail>
 		<HitSound>monster/trees_hit</HitSound>
 		<DeathSound>monster/trees_death</DeathSound>
 		<MaxHitPoints>200</MaxHitPoints>
@@ -12828,10 +11461,8 @@
 	</Object>
 	<Object type="0xF027" id="Elder Green Sprite Tree">
 		<Class>GameObject</Class>
-		<Texture>
-			<File>lofiEnvironment2</File>
-			<Index>0x44</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x1f</Index></Texture>
+		<Detail>5.217</Detail>
 		<HitSound>monster/trees_hit</HitSound>
 		<DeathSound>monster/trees_death</DeathSound>
 		<MaxHitPoints>200</MaxHitPoints>
@@ -12848,10 +11479,9 @@
 		<Group>Sprites</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars8x8rMid</File>
-			<Index>0x01</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x00</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
+		<Restless/>
 		<HitSound>monster/sprites_hit</HitSound>
 		<DeathSound>monster/sprites_death</DeathSound>
 		<Size>100</Size>
@@ -12875,10 +11505,9 @@
 		<Group>Sprites</Group>
 		<Enemy />
 		<Class>Character</Class>
-		<AnimatedTexture>
-			<File>chars8x8rMid</File>
-			<Index>0x02</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0x01</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
+		<Restless/>
 		<HitSound>monster/sprites_hit</HitSound>
 		<DeathSound>monster/sprites_death</DeathSound>
 		<Size>100</Size>
@@ -12899,10 +11528,8 @@
 	</Object>
 	<Object type="0xF02A" id="Elder Purple Sprite Tree">
 		<Class>GameObject</Class>
-		<Texture>
-			<File>lofiEnvironment2</File>
-			<Index>0x41</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x1c</Index></Texture>
+		<Detail>5.217</Detail>
 		<HitSound>monster/trees_hit</HitSound>
 		<DeathSound>monster/trees_death</DeathSound>
 		<MaxHitPoints>200</MaxHitPoints>
@@ -12917,10 +11544,8 @@
 	</Object>
 	<Object type="0xF02B" id="Elder Red Sprite Tree">
 		<Class>GameObject</Class>
-		<Texture>
-			<File>lofiEnvironment2</File>
-			<Index>0x42</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x1d</Index></Texture>
+		<Detail>5.217</Detail>
 		<HitSound>monster/trees_hit</HitSound>
 		<DeathSound>monster/trees_death</DeathSound>
 		<MaxHitPoints>200</MaxHitPoints>
@@ -12935,10 +11560,8 @@
 	</Object>
 	<Object type="0xF02C" id="Elder Yellow Sprite Tree">
 		<Class>GameObject</Class>
-		<Texture>
-			<File>lofiEnvironment2</File>
-			<Index>0x45</Index>
-		</Texture>
+		<Texture><File>elderThings48x48</File><Index>0x20</Index></Texture>
+		<Detail>5.217</Detail>
 		<HitSound>monster/trees_hit</HitSound>
 		<DeathSound>monster/trees_death</DeathSound>
 		<MaxHitPoints>200</MaxHitPoints>
@@ -13037,10 +11660,9 @@
 	<Object type="0xF10C" id="Elder LH Greater Void Shade">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>2</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0xa0</Index></AnimatedTexture>
+		<Detail>2.727</Detail>
+		<Restless/>
 		<DisplayId>Elder Greater Void Shade</DisplayId>
 		<Size>120</Size>
 		<MaxHitPoints>24000</MaxHitPoints>
@@ -13407,189 +12029,98 @@
 	<Object type="0xF10E" id="Elder LH Void Entity E">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>5</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2a</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x01</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x19</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x02</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x03</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x04</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x05</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x14</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x15</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x16</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x20</Index></Texture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x17</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x21</Index></Texture>
 		</AltTexture>
 		<AltTexture id="10">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x18</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x22</Index></Texture>
 		</AltTexture>
 		<AltTexture id="11">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x19</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x23</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1a</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x24</Index></Texture>
 		</AltTexture>
 		<AltTexture id="13">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1b</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x25</Index></Texture>
 		</AltTexture>
 		<AltTexture id="14">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1c</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x26</Index></Texture>
 		</AltTexture>
 		<AltTexture id="15">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1d</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x27</Index></Texture>
 		</AltTexture>
 		<AltTexture id="16">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1e</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x28</Index></Texture>
 		</AltTexture>
 		<AltTexture id="17">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1f</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x29</Index></Texture>
 		</AltTexture>
 		<AltTexture id="18">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x25</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="19">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x26</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="20">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x27</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="21">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x28</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="22">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x29</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="23">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2a</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="24">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2b</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x30</Index></Texture>
 		</AltTexture>
 		<AltTexture id="25">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2c</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x31</Index></Texture>
 		</AltTexture>
 		<AltTexture id="26">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2d</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x32</Index></Texture>
 		</AltTexture>
 		<AltTexture id="27">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2e</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x33</Index></Texture>
 		</AltTexture>
 		<AltTexture id="28">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2f</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x34</Index></Texture>
 		</AltTexture>
 		<AltTexture id="29">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x30</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x35</Index></Texture>
 		</AltTexture>
 		<AltTexture id="30">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<DisplayId>Elder Void Entity</DisplayId>
 		<Size>200</Size>
@@ -13635,189 +12166,98 @@
 	<Object type="0xF10F" id="Elder LH Void Entity N">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>5</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2a</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x01</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x19</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x02</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x03</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x04</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x05</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x14</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x15</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x16</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x20</Index></Texture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x17</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x21</Index></Texture>
 		</AltTexture>
 		<AltTexture id="10">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x18</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x22</Index></Texture>
 		</AltTexture>
 		<AltTexture id="11">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x19</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x23</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1a</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x24</Index></Texture>
 		</AltTexture>
 		<AltTexture id="13">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1b</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x25</Index></Texture>
 		</AltTexture>
 		<AltTexture id="14">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1c</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x26</Index></Texture>
 		</AltTexture>
 		<AltTexture id="15">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1d</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x27</Index></Texture>
 		</AltTexture>
 		<AltTexture id="16">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1e</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x28</Index></Texture>
 		</AltTexture>
 		<AltTexture id="17">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1f</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x29</Index></Texture>
 		</AltTexture>
 		<AltTexture id="18">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x25</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="19">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x26</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="20">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x27</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="21">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x28</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="22">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x29</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="23">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2a</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="24">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2b</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x30</Index></Texture>
 		</AltTexture>
 		<AltTexture id="25">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2c</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x31</Index></Texture>
 		</AltTexture>
 		<AltTexture id="26">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2d</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x32</Index></Texture>
 		</AltTexture>
 		<AltTexture id="27">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2e</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x33</Index></Texture>
 		</AltTexture>
 		<AltTexture id="28">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2f</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x34</Index></Texture>
 		</AltTexture>
 		<AltTexture id="29">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x30</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x35</Index></Texture>
 		</AltTexture>
 		<AltTexture id="30">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<DisplayId>Elder Void Entity</DisplayId>
 		<Size>200</Size>
@@ -13863,189 +12303,98 @@
 	<Object type="0xF110" id="Elder LH Void Entity S">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>5</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2a</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x01</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x19</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x02</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x03</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x04</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x05</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x14</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x15</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x16</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x20</Index></Texture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x17</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x21</Index></Texture>
 		</AltTexture>
 		<AltTexture id="10">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x18</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x22</Index></Texture>
 		</AltTexture>
 		<AltTexture id="11">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x19</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x23</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1a</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x24</Index></Texture>
 		</AltTexture>
 		<AltTexture id="13">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1b</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x25</Index></Texture>
 		</AltTexture>
 		<AltTexture id="14">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1c</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x26</Index></Texture>
 		</AltTexture>
 		<AltTexture id="15">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1d</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x27</Index></Texture>
 		</AltTexture>
 		<AltTexture id="16">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1e</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x28</Index></Texture>
 		</AltTexture>
 		<AltTexture id="17">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1f</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x29</Index></Texture>
 		</AltTexture>
 		<AltTexture id="18">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x25</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="19">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x26</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="20">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x27</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="21">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x28</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="22">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x29</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="23">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2a</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="24">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2b</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x30</Index></Texture>
 		</AltTexture>
 		<AltTexture id="25">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2c</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x31</Index></Texture>
 		</AltTexture>
 		<AltTexture id="26">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2d</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x32</Index></Texture>
 		</AltTexture>
 		<AltTexture id="27">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2e</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x33</Index></Texture>
 		</AltTexture>
 		<AltTexture id="28">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2f</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x34</Index></Texture>
 		</AltTexture>
 		<AltTexture id="29">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x30</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x35</Index></Texture>
 		</AltTexture>
 		<AltTexture id="30">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<DisplayId>Elder Void Entity</DisplayId>
 		<Size>200</Size>
@@ -14091,189 +12440,98 @@
 	<Object type="0xF111" id="Elder LH Void Entity W">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars16x16</File>
-			<Index>5</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderBosses80x80</File><Index>0x2a</Index></AnimatedTexture>
+		<Detail>3.333</Detail>
+		<Restless/>
 		<AltTexture id="1">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x01</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x19</Index></Texture>
 		</AltTexture>
 		<AltTexture id="2">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x02</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="3">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x03</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="4">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x04</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="5">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x05</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="6">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x14</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="7">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x15</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x1f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="8">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x16</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x20</Index></Texture>
 		</AltTexture>
 		<AltTexture id="9">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x17</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x21</Index></Texture>
 		</AltTexture>
 		<AltTexture id="10">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x18</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x22</Index></Texture>
 		</AltTexture>
 		<AltTexture id="11">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x19</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x23</Index></Texture>
 		</AltTexture>
 		<AltTexture id="12">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1a</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x24</Index></Texture>
 		</AltTexture>
 		<AltTexture id="13">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1b</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x25</Index></Texture>
 		</AltTexture>
 		<AltTexture id="14">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1c</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x26</Index></Texture>
 		</AltTexture>
 		<AltTexture id="15">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1d</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x27</Index></Texture>
 		</AltTexture>
 		<AltTexture id="16">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1e</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x28</Index></Texture>
 		</AltTexture>
 		<AltTexture id="17">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x1f</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x29</Index></Texture>
 		</AltTexture>
 		<AltTexture id="18">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x25</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2a</Index></Texture>
 		</AltTexture>
 		<AltTexture id="19">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x26</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2b</Index></Texture>
 		</AltTexture>
 		<AltTexture id="20">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x27</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2c</Index></Texture>
 		</AltTexture>
 		<AltTexture id="21">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x28</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2d</Index></Texture>
 		</AltTexture>
 		<AltTexture id="22">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x29</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2e</Index></Texture>
 		</AltTexture>
 		<AltTexture id="23">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2a</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x2f</Index></Texture>
 		</AltTexture>
 		<AltTexture id="24">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2b</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x30</Index></Texture>
 		</AltTexture>
 		<AltTexture id="25">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2c</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x31</Index></Texture>
 		</AltTexture>
 		<AltTexture id="26">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2d</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x32</Index></Texture>
 		</AltTexture>
 		<AltTexture id="27">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2e</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x33</Index></Texture>
 		</AltTexture>
 		<AltTexture id="28">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x2f</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x34</Index></Texture>
 		</AltTexture>
 		<AltTexture id="29">
-			<Texture>
-				<File>lostHallsObjects16x16</File>
-				<Index>0x30</Index>
-			</Texture>
+			<Texture><File>elderStates80x80</File><Index>0x35</Index></Texture>
 		</AltTexture>
 		<AltTexture id="30">
-			<Texture>
-				<File>invisible</File>
-				<Index>0</Index>
-			</Texture>
+			<Texture><File>invisible</File><Index>0</Index></Texture>
 		</AltTexture>
 		<DisplayId>Elder Void Entity</DisplayId>
 		<Size>200</Size>
@@ -14319,10 +12577,9 @@
 	<Object type="0xF112" id="Elder LH Void Fragment">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>14</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0xa2</Index></AnimatedTexture>
+		<Detail>5</Detail>
+		<Restless/>
 		<DisplayId>Elder Void Fragment</DisplayId>
 		<Size>100</Size>
 		<MaxHitPoints>6000</MaxHitPoints>
@@ -14352,10 +12609,9 @@
 	<Object type="0xF113" id="Elder LH Void Shade">
 		<Class>Character</Class>
 		<Enemy />
-		<AnimatedTexture>
-			<File>lostHallsChars8x8</File>
-			<Index>15</Index>
-		</AnimatedTexture>
+		<AnimatedTexture><File>elderMonsters2x48x48</File><Index>0xa1</Index></AnimatedTexture>
+		<Detail>4.444</Detail>
+		<Restless/>
 		<DisplayId>Elder Void Shade</DisplayId>
 		<Size>140</Size>
 		<MaxHitPoints>12000</MaxHitPoints>

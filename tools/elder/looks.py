@@ -112,6 +112,8 @@ OTHERS = {
     **{"Elder lod Mirror Wyvern%d" % k: (dragon("wyvern"), {}, GREAT) for k in (1, 2, 3, 4)},
     **{"Elder LOD Shade of Feargus " + k: (dragon("feargus"), {}, GREAT) for k in ("E", "N", "S", "W", "Ram")},
     "Elder LH Malus": (walk("third", "malus"), {1: still("dot", "#020206"), 2: still("slit", "#020206"), 3: still("shade", "third", "malus", "#020206", state=0), 4: HIDDEN}, MAN),
+    **{"Elder LH Void Entity " + k: (walk("fourth", "void_entity"), VOID_ALTS, GREAT) for k in "ENSW"},
+    "Elder Green Dragon God": (dragon("limoz"), {1: still("dragons", "limoz", 0, **SLEEP), 3: dragon("limoz")}, GREAT),
 }
 for _n, _p in (("Limoz", "limoz"), ("Nikao", "nikao"), ("Pyyr", "pyyr"), ("Feargus", "feargus")):
     _asleep, _awake = still("dragons", _p, 0, ivory=True, **SLEEP), still("dragons", _p, 0, ivory=True, **WAKE)
@@ -219,7 +221,7 @@ def detail(size, px):
 ART = r"<(?P<art>AnimatedTexture|Texture|RandomTexture)>.*?</(?P=art)>"
 RESTLESS = {"Elder Mixcoatl the Masked God", "Elder Septavius the Ghost God", "Elder Limon the Sprite God", "Elder Archdemon Malphas",
             "Elder Davy Jones", "Elder Thessal the Mermaid Goddess", "Elder shtrs Twilight Archmage", "Elder LH Malus 2", "Elder LH Malus",
-            "Elder LH Void Entity", "Elder Arena Ghost Bride", "Elder Ghost of Skuld", "Elder Masked Party God", "Elder Tomb Support",
+            "Elder LH Void Entity", *("Elder LH Void Entity " + k for k in "ENSW"), "Elder Arena Ghost Bride", "Elder Ghost of Skuld", "Elder Masked Party God", "Elder Tomb Support",
             "Elder shtrs The Forgotten King", "Elder ic Esben the Unwilling"}
 
 
@@ -239,7 +241,8 @@ def patch(block, look, alts, dead, px, where, restless):
     block = re.sub(r'<AltTexture id="(\w+)">.*?</AltTexture>', keep, block, flags=re.S)
     block = re.sub(r"<Portrait>.*?</Portrait>", portrait, block, count=1, flags=re.S)
     block = re.sub(r"[ \t]*<(Detail|Restless)\b[^>]*(/>|>[^<]*</\1>)\r?\n?", "", block)
-    size = int(re.search(r"<Size>(\d+)</Size>", block).group(1))
+    # its own, not one of its shots'
+    size = int(re.search(r"<Size>(\d+)</Size>", re.sub(r"<Projectile\b.*?</Projectile>", "", block, flags=re.S)).group(1))
     m = re.search(r"([ \t]*)" + ART, block, flags=re.S)
     nl = "\r\n" if "\r\n" in block else "\n"
     extra = nl + m.group(1) + "<Detail>%s</Detail>" % detail(size, px) + ((nl + m.group(1) + "<Restless/>") if restless else "")

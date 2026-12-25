@@ -161,6 +161,7 @@ RS_ONLY_SETS = [
     ("abilityFx8x8", "kabam/rotmg/assets/custom/images/AbilityFx8x8.png", 8, 8),
     # what the Elder bosses change to in their fights (tools/elder/looks.py)
     ("elderStates80x80", "kabam/rotmg/assets/custom/images/ElderStates80x80.png", 80, 80),
+    ("elderThings48x48", "kabam/rotmg/assets/custom/images/ElderThings48x48.png", 48, 48),
     ("elderShots32x32", "kabam/rotmg/assets/custom/images/ElderShots32x32.png", 32, 32),
     ("elderTiles16x16", "kabam/rotmg/assets/custom/images/ElderTiles16x16.png", 16, 16),
     # Realm 2's grounds, scenery, walls, key and portal (tools/build_realm2.py)
@@ -282,6 +283,10 @@ RS_ONLY_CHARS = [
     # the Elder bosses and their Necromantic forms (tools/elder/looks.py)
     ("elderBosses80x80", "kabam/rotmg/assets/custom/images/ElderBosses80x80.png", 80, 80, 560, 80, "right"),
     ("raisedBosses80x80", "kabam/rotmg/assets/custom/images/RaisedBosses80x80.png", 80, 80, 560, 80, "right"),
+    # and the dungeons' smaller monsters (tools/elder/monsters.py)
+    ("elderMonsters48x48", "kabam/rotmg/assets/custom/images/ElderMonsters48x48.png", 48, 48, 336, 48, "right"),
+    ("elderMonsters2x48x48", "kabam/rotmg/assets/custom/images/ElderMonsters2x48x48.png", 48, 48, 336, 48, "right"),
+    ("elderGreater80x80", "kabam/rotmg/assets/custom/images/ElderGreater80x80.png", 80, 80, 560, 80, "right"),
     # Realm 2's monsters and quest monsters (tools/build_realm2.py)
     ("realm2Chars48x48", "kabam/rotmg/assets/custom/images/Realm2Chars48x48.png", 48, 48, 336, 48, "right"),
     ("realm2Chars80x80", "kabam/rotmg/assets/custom/images/Realm2Chars80x80.png", 80, 80, 560, 80, "right"),
